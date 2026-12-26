@@ -8,6 +8,31 @@ module.exports = (t) => {
 
   t.suite("layout");
 
+  t.test("Rauchglas: Nur der Rand bricht den Hintergrund, alle vier Seiten nach innen", { tier: "fast" }, () => {
+    const orig = sb.document.createElement;
+    const ctx = {
+      createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+      putImageData(image) { this.pixels = image.data; }
+    };
+    try {
+      sb.document.createElement = () => ({ getContext: () => ctx, toDataURL: () => "data:map" });
+      for (const width of [293, 440]) {
+        assert.equal(sb.makeCapsuleLensMap(width, 56), "data:map");
+        const pixel = (x, y) => Array.from(ctx.pixels.slice((y * width + x) * 4, (y * width + x + 1) * 4));
+        const x = Math.floor(width / 2);
+        assert.ok(pixel(0, 27)[0] > 220 && pixel(width - 1, 27)[0] < 35);
+        assert.ok(pixel(x, 0)[1] > 220 && pixel(x, 55)[1] < 35);
+        assert.ok(pixel(x, 0)[2] > pixel(x, 4)[2] && pixel(x, 4)[2] > pixel(x, 12)[2]);
+        const [r, g, a] = pixel(x, 27);
+        assert.ok(Math.abs(r - 128) < 2 && Math.abs(g - 128) < 2 && a === 0);
+      }
+      sb.document.createElement = () => ({ getContext: () => null });
+      assert.equal(sb.makeCapsuleLensMap(320, 56), null);
+    } finally {
+      sb.document.createElement = orig;
+    }
+  });
+
   t.test("Kopfzeile: Nur gescrollte Ansichten blenden oben aus, oben angekommen nicht mehr", { tier: "fast" }, () => {
     const classes = new Set(["view-container"]);
     const view = {

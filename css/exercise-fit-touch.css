@@ -1307,10 +1307,28 @@
   --capsule-rim: var(--border-strong);
   --capsule-shadow: 0 6px 22px rgba(20, 22, 34, 0.16);
   --capsule-fade: var(--bg-base);
+  --glass-choice: var(--sage);
+  --glass-recess: var(--surface-warm);
+  --glass-glint: rgba(255, 255, 255, 0.8);
+  --glass-relief: inset 0 1px 1px var(--glass-glint), inset 0 -1px 1px rgba(27, 38, 48, 0.09), 0 2px 6px rgba(10, 25, 30, 0.14);
 }
 
 :root[data-appearance="dark"] {
-  --capsule-shadow: 0 8px 26px rgba(0, 0, 0, 0.44);
+  --capsule-shadow: 0 9px 22px rgba(4, 8, 16, 0.36), 0 2px 5px rgba(4, 8, 16, 0.28);
+  --glass-glint: rgba(226, 250, 255, 0.23);
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  :root {
+    --glass-choice: radial-gradient(ellipse at 22% 0%, rgba(255, 255, 255, 0.32), transparent 67%),
+      linear-gradient(165deg, var(--sage), color-mix(in srgb, var(--sage) 90%, var(--sage-strong)));
+    --glass-recess: color-mix(in srgb, var(--surface-warm) 72%, var(--border-strong));
+  }
+  :root[data-appearance="dark"] {
+    --glass-choice: radial-gradient(ellipse at 22% 0%, rgba(215, 250, 245, 0.11), transparent 65%),
+      linear-gradient(165deg, var(--sage), var(--sage-soft));
+    --glass-recess: color-mix(in srgb, var(--bg-base) 85%, black);
+  }
 }
 
 @media (max-height: 660px) {
@@ -1336,23 +1354,54 @@
 @supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:not([data-transparency="reduced"]) {
     --capsule-bg:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 46%),
-      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 86%, var(--sage)) 62%, transparent);
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.68), transparent 56%),
+      linear-gradient(165deg, rgba(255, 255, 255, 0.2), transparent 75%),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 94%, var(--sage)) 68%, transparent);
     --capsule-light: rgba(255, 255, 255, 0.92);
     --capsule-rim: color-mix(in srgb, var(--raccoon-dark) 16%, transparent);
   }
 
   :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
     --capsule-bg:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 46%),
-      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 86%, var(--sage)) 62%, transparent);
-    --capsule-light: rgba(255, 255, 255, 0.30);
+      radial-gradient(ellipse at 12% 0%, rgba(211, 235, 255, 0.12), transparent 54%),
+      linear-gradient(165deg, rgba(131, 155, 190, 0.08), transparent 40%, rgba(10, 12, 24, 0.08)),
+      color-mix(in srgb, color-mix(in srgb, var(--surface-white) 90%, var(--sage)) 66%, transparent);
+    --capsule-light: rgba(225, 248, 255, 0.18);
+    --capsule-rim: rgba(195, 212, 241, 0.12);
   }
 
   /* Feste Werte statt Variablen: Ältere Safari-Versionen lösen var() in -webkit-backdrop-filter nicht zuverlässig auf */
-  :root:not([data-transparency="reduced"]) #appBottomBar > :is(#bottomNav, .dock-bar) {
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+  /* Zwei Schichten: Nur die unterste liest den Hintergrund. Schrift und Symbole
+     bleiben darüber, ohne Kopie der Ansicht und ohne Arbeit beim Scrollen. */
+  :root:not([data-transparency="reduced"]) #appBottomBar > #bottomNav.bottom-nav {
+    background: transparent;
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav::before,
+  :root:not([data-transparency="reduced"]) #bottomNav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav::before {
+    z-index: -3;
+    -webkit-backdrop-filter: blur(12px) saturate(1.55);
+    backdrop-filter: blur(12px) saturate(1.55);
+  }
+  :root:not([data-transparency="reduced"]) #bottomNav.has-capsule-lens::before {
+    -webkit-backdrop-filter: blur(2.35px) saturate(1.45);
+    backdrop-filter: blur(2.35px) saturate(1.45);
+    filter: url(#capsuleLens);
+  }
+  #bottomNav::after {
+    background: var(--capsule-bg);
+    box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 -1px 4px var(--capsule-rim);
+    /* Die Tönung über den Symbolen bleibt dicht. Nur am gewölbten Rand
+       scheint mehr von den gebrochenen Konturen durch. */
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.48), #000 7px, #000 calc(100% - 7px), rgba(0, 0, 0, 0.6));
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.48), #000 7px, #000 calc(100% - 7px), rgba(0, 0, 0, 0.6));
   }
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -1361,9 +1410,11 @@
       --capsule-light: transparent !important;
       --capsule-rim: var(--border-strong) !important;
     }
-    #appBottomBar > :is(#bottomNav, .dock-bar) {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
+    #appBottomBar > #bottomNav.bottom-nav {
+      background: var(--surface-white) !important;
+    }
+    #bottomNav::before, #bottomNav::after {
+      content: none !important;
     }
   }
 }
@@ -1419,9 +1470,9 @@
   z-index: -1;
   height: calc(var(--bottom-bar-h) + 14px);
   background: var(--capsule-fade);
-  opacity: 0.96;
-  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
-  mask-image: linear-gradient(to top, #000 calc(var(--capsule-gap) - 5px), rgba(0, 0, 0, 0.3) calc(var(--capsule-gap) + 24px), transparent 100%);
+  --fade-mask: linear-gradient(to top, #000 var(--capsule-gap), rgba(0, 0, 0, 0.84) calc(var(--capsule-gap) + 7px), rgba(0, 0, 0, 0.1) calc(var(--capsule-gap) + 48px), transparent 100%);
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
   pointer-events: none;
 }
 
@@ -1444,6 +1495,8 @@
 /* Die Kapsel selbst: eine Fläche für Menü, Übungen und Einsingen */
 #appBottomBar > #bottomNav.bottom-nav,
 #appBottomBar > .dock-bar {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 440px;
   height: var(--capsule-h);
@@ -1489,6 +1542,28 @@
   width: 100%;
   height: 100%;
   border-radius: 999px;
+}
+
+/* Die vier Spezialthemen haben eigene Materialien für die aktive Taste. */
+:root:not(:is([data-theme="konzertsaal"], [data-theme="analogstudio"], [data-theme="klangkosmos"], [data-theme="mitternacht"])) #bottomNav {
+  --glass-seg: 1;
+}
+
+:root:not(:is([data-theme="konzertsaal"], [data-theme="analogstudio"], [data-theme="klangkosmos"], [data-theme="mitternacht"])) #bottomNav .nav-tab.active .nav-icon-pill,
+#bottomNav .glass-seg-ghost {
+  background: var(--glass-choice);
+  border-radius: 999px;
+  box-shadow: var(--glass-relief), inset 0 -1px 0 var(--capsule-light);
+  animation: none;
+}
+
+#appBottomBar #bottomNav .nav-tab.is-seg-sliding {
+  position: relative;
+}
+
+#appBottomBar #bottomNav .nav-tab.is-seg-sliding .nav-icon-pill {
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar)
@@ -1596,7 +1671,7 @@
   border-radius: 999px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
-  box-shadow: none;
+  box-shadow: var(--glass-relief);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -7068,19 +7143,21 @@
    GLAS-KNÖPFE, REGLER & SCHALTER
    ==========================================
    Gleiche Fläche wie die Kapsel unten (--capsule-*). Ohne Weichzeichner, denn unter Kopfzeile und Fensterköpfen läuft
-   kein Inhalt durch. Beim Drücken wölbt sich das Glas auf und federt zurück. */
+   kein Inhalt durch. Beim Drücken gibt die Oberfläche leicht nach. */
 :root {
-  --glass-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glass-spring: cubic-bezier(0.2, 0.8, 0.24, 1);
   --glass-shadow: 0 2px 8px rgba(20, 22, 34, 0.12);
-  --glass-knob: #FFFFFF;
-  --glass-knob-lens: rgba(255, 255, 255, 0.34);
+  --glass-knob: linear-gradient(165deg, #fcfffc 27%, #e2eee8);
+  --glass-grip: linear-gradient(rgba(27, 67, 62, 0.4), rgba(27, 67, 62, 0.33));
+  --glass-slider: var(--glass-grip) calc(50% - 3px) center / 1px 5px no-repeat,
+    var(--glass-grip) center / 1px 10px no-repeat, var(--glass-grip) calc(50% + 3px) center / 1px 6px no-repeat,
+    var(--glass-knob);
   --glass-knob-rim: rgba(20, 22, 34, 0.20);
 }
 
 :root[data-appearance="dark"] {
   --glass-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
-  --glass-knob: #F4F4F6;
-  --glass-knob-lens: rgba(255, 255, 255, 0.24);
+  --glass-knob: linear-gradient(165deg, #d2e8e0 27%, #a6c4bb);
   --glass-knob-rim: rgba(255, 255, 255, 0.36);
 }
 
@@ -7095,7 +7172,7 @@
   border: 0;
   border-radius: 999px;
   box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
-  transition: transform 420ms var(--glass-spring), box-shadow 260ms ease, filter 260ms ease;
+  transition: transform 280ms var(--glass-spring), box-shadow 260ms ease, filter 260ms ease;
 }
 
 #settingsBackdrop .settings-sub-back {
@@ -7111,13 +7188,13 @@
 #settingsBackdrop .settings-sub-back:active,
 .btn-tool.welcome-back-btn:active,
 .btn-tool.about-legal-back-btn:active {
-  transform: scale(1.12);
-  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 14px var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
+  transform: scale(0.965);
+  box-shadow: inset 0 1px 0 var(--capsule-light), inset 0 0 6px var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
   transition-duration: 130ms;
 }
 
 :is(#settingsBackdrop .settings-sub-back, .btn-tool.welcome-back-btn, .btn-tool.about-legal-back-btn):active {
-  transform: scale(1.05);
+  transform: scale(0.985);
 }
 
 /* Geöffnetes Fenster am Knopf (z. B. Fortschritt verwalten) */
@@ -7125,7 +7202,7 @@
   background: var(--sage);
 }
 
-/* ---------- Regler: schmale Spur, beim Ziehen wird der Knopf zur Glaslinse ----------
+/* ---------- Regler: schmale Spur, satinierter Griff mit drei kurzen Linien ----------
    Füllstand --range-fill (0…1) und .is-dragging setzt js/glass-controls.js. Außen bleibt die gewohnte Höhe von 16 px,
    der Rest ist Tippfläche (negativer Rand). */
 input[type="range"]:not(.cp-range) {
@@ -7171,9 +7248,9 @@ input[type="range"]:not(.cp-range)::-webkit-slider-thumb {
   margin-top: -7px;
   border: 0;
   border-radius: 999px;
-  background: var(--glass-knob);
-  box-shadow: 0 0 0 1px var(--glass-knob-rim), 0 2px 6px rgba(0, 0, 0, 0.22);
-  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+  background: var(--glass-slider);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
 }
 
 input[type="range"]:not(.cp-range)::-moz-range-thumb {
@@ -7181,22 +7258,20 @@ input[type="range"]:not(.cp-range)::-moz-range-thumb {
   height: 20px;
   border: 0;
   border-radius: 999px;
-  background: var(--glass-knob);
-  box-shadow: 0 0 0 1px var(--glass-knob-rim), 0 2px 6px rgba(0, 0, 0, 0.22);
-  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+  background: var(--glass-slider);
+  box-shadow: 0 0 0 1px var(--glass-knob-rim), var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
 }
 
 input[type="range"]:is(:active, .is-dragging):not(:disabled)::-webkit-slider-thumb {
-  transform: scale(1.42);
-  background-color: var(--glass-knob-lens);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
+  transform: scale(1.09);
+  box-shadow: var(--glass-relief), 0 3px 8px rgba(0, 0, 0, 0.2);
   transition-duration: 160ms;
 }
 
 input[type="range"]:is(:active, .is-dragging):not(:disabled)::-moz-range-thumb {
-  transform: scale(1.42);
-  background-color: var(--glass-knob-lens);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
+  transform: scale(1.09);
+  box-shadow: var(--glass-relief), 0 3px 8px rgba(0, 0, 0, 0.2);
   transition-duration: 160ms;
 }
 
@@ -7218,41 +7293,31 @@ input[type="range"].metro-mix-slider {
 
 /* Farbdesigner: runder Knopf auf der Farbspur, die Linse zeigt beim Ziehen die Farbe darunter */
 .cp-range::-webkit-slider-thumb {
-  transition: transform 420ms var(--glass-spring), background-color 240ms ease;
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease;
 }
 
 .cp-range::-moz-range-thumb {
-  transition: transform 420ms var(--glass-spring), background-color 240ms ease;
+  transition: transform 280ms var(--glass-spring), background-color 240ms ease;
 }
 
-/* ---------- Schalter: Knopf als Glaspille ---------- */
+/* Schalter: Die 20-px-Kugel und der Weg (auch RTL) kommen aus account-categories-hubs.css. */
+.account-switch {
+  box-shadow: inset 0 1px 3px rgba(12, 21, 31, 0.18), inset 0 -1px 0 var(--capsule-rim);
+}
+
 .account-switch::after {
-  width: 25px;
-  border-radius: 999px;
-  transition: transform 420ms var(--glass-spring), background-color 240ms ease, box-shadow 240ms ease;
+  background: var(--glass-knob);
+  box-shadow: var(--glass-relief);
+  transition: transform 280ms var(--glass-spring), box-shadow 180ms ease;
 }
 
 .account-switch[aria-checked="true"]::after {
-  transform: translateX(13px);
+  background: linear-gradient(#fff, #e3f2eb);
 }
 
-[dir="rtl"] .account-switch[aria-checked="true"]::after {
-  transform: translateX(-13px);
-}
-
-.account-switch:active::after {
-  transform: scale(1.3);
-  background-color: var(--glass-knob-lens);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(255, 255, 255, 0.35), 0 0 0 0.75px var(--glass-knob-rim), 0 4px 12px rgba(0, 0, 0, 0.26);
-  transition-duration: 160ms;
-}
-
-.account-switch[aria-checked="true"]:active::after {
-  transform: translateX(13px) scale(1.3);
-}
-
-[dir="rtl"] .account-switch[aria-checked="true"]:active::after {
-  transform: translateX(-13px) scale(1.3);
+:root[data-appearance="dark"] .account-switch[aria-checked="true"] {
+  background: var(--sage);
+  background: color-mix(in srgb, var(--sage) 55%, var(--sage-strong));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7325,8 +7390,7 @@ input[type="range"].metro-mix-slider {
    UMSCHALTER: AUSWAHL ALS GLASPILLE
    ==========================================
    Alle Segment-Leisten. Beim Wechsel gleitet die Pille zur neuen Auswahl: js/glass-controls.js legt sie für
-   den Moment als .glass-seg-ghost in den Knopf, überall wo --glass-seg gilt. Analog-Studio behält seine Tastenkappen. Höchstens 22 px Rundung:
-   einzeilig eine Pille, mehrzeilig ein weiches Rechteck. */
+   den Moment als .glass-seg-ghost in den Knopf, überall wo --glass-seg gilt. Analog-Studio behält seine Tastenkappen. Weich gerundete Segmente in einem vertieften Bett. */
 :root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
   #viewWarmup .warmup-phase-pills, #viewExercise .ss-reveal-compare, :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))),
   :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs, :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group, #viewTuner .tuner-view-toggle, #viewTuner .tuner-mode-toggle,
@@ -7334,7 +7398,9 @@ input[type="range"].metro-mix-slider {
   #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
   #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) {
   --glass-seg: 1;
-  border-radius: 26px;
+  background: var(--glass-recess);
+  box-shadow: inset 0 1px 3px rgba(8, 15, 24, 0.11), 0 1px 0 var(--border-soft);
+  border-radius: 16px;
 }
 
 :root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
@@ -7343,7 +7409,7 @@ input[type="range"].metro-mix-slider {
   #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
   #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
   #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button {
-  border-radius: 22px;
+  border-radius: 12px;
 }
 
 :root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
@@ -7352,8 +7418,8 @@ input[type="range"].metro-mix-slider {
   #viewFreeplay .freeplay-mode-group, :is(#viewNashville, #viewCapo) .nns-mode-toggle, #viewTranspose .transpose-dir-group, #viewCircle .k-filter-row, #viewMetronome .metro-subdiv-pills, .tuner-ctx-group, .ach-status-row,
   #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup), :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child),
   #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:is(:nth-child(2), :nth-child(3)):last-child)) > button:is(.active, .is-active) {
-  background: var(--capsule-bg);
-  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  background: var(--glass-choice);
+  box-shadow: var(--glass-relief);
 }
 
 :root:not([data-theme="analogstudio"]) :is(#settingsBackdrop .settings-seg, .exam-seg, #viewKnowledge .knowledge-tabs, #viewSpace .btn-group.account-segmented, #mixerBackdrop .mixer-tabs, .rw-seg-bar,
@@ -7373,9 +7439,9 @@ input[type="range"].metro-mix-slider {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 22px;
-  background: var(--capsule-bg);
-  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--glass-shadow);
+  border-radius: 12px;
+  background: var(--glass-choice);
+  box-shadow: var(--glass-relief);
   pointer-events: none;
 }
 
@@ -7404,7 +7470,7 @@ input[type="range"].metro-mix-slider {
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.3;
-  transition: transform 420ms var(--glass-spring), box-shadow 200ms ease;
+  transition: transform 280ms var(--glass-spring), box-shadow 200ms ease;
 }
 
 :is(#viewKnowledge .knowledge-search-input, #viewKnowledgeDetail .nts-search-input)::placeholder {
@@ -7463,13 +7529,13 @@ input[type="range"].metro-mix-slider {
 @supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:not([data-transparency="reduced"]) {
     --menu-glass:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 40%),
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.48), transparent 55%),
       color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
   }
 
   :root[data-appearance="dark"]:not([data-transparency="reduced"]) {
     --menu-glass:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 40%),
+      radial-gradient(ellipse at 12% 0%, rgba(211, 235, 255, 0.09), transparent 55%),
       color-mix(in srgb, color-mix(in srgb, var(--surface-white) 88%, var(--sage)) 78%, transparent);
   }
 
