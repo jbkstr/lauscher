@@ -360,7 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProfileAccountView();
   populateMixCreatorControls();
 
-  pickRandomQuote();
   state.updateQuickStartLabel();
   if (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded()) {
     renderKnowledgeHub();
@@ -652,12 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
     performFullAppReset();
   });
 
-  const triggerHeroQuoteRefresh = () => {
-    pickRandomQuote();
-    const item = getLocalizedQuotes()[state.currentQuoteIndex];
-    if (item) announceForScreenReader(item.cat + ". " + item.text);
-    rotateMascotSlot("heroMascotSvg", "listening", { slot: "hero", forceRotate: true });
-  };
+  const triggerHeroQuoteRefresh = () => state.updateQuickStartLabel({ nextQuote: true });
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
 

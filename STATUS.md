@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/hero-impulse` · Startseite mit sitzendem Lauschebären, Sprechblase und Notenlinie umgesetzt. Offen sind die neuen übungsbezogenen Gedanken, Tests und der Web/Native-Abgleich.
+- Codex · `codex/hero-impulse` · Startseite mit sitzendem Lauschebären, Sprechblase und Notenlinie umgesetzt. 38 übungsbezogene und allgemeine Gedanken in DE/EN, Batch-Werkzeug und Logiktests fertig. Offen sind elf Übersetzungen, Browserprüfungen und Web/Native-Abgleich.
 
 ## Offen am Mac
 

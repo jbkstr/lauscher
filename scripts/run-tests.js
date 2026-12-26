@@ -2072,7 +2072,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
 });
 
 suite("navigation");
-runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes", () => {
+runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () => {
   const iconPaths = getLex("LAUSCHER_ICON_PATHS");
   const requiredIcons = ["ui-help", "nav-home", "nav-tools", "nav-knowledge", "nav-space", "ui-volume", "ui-settings"];
   requiredIcons.forEach(id => {
@@ -2091,9 +2091,6 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
   assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
 
   const quotesDE = getLex("LAUSCHEBAER_QUOTES");
-  const helpQuotesDE = quotesDE.filter(q => q && typeof q.text === "string" && q.text.includes("Über Lauscher") && q.text.includes("Hilfe"));
-  assert.ok(helpQuotesDE.length >= 4, `Mindestens 4 Hilfe-Heroquotes erwartet, gefunden: ${helpQuotesDE.length}`);
-
   const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
   for (const lang of langs) {
     const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
@@ -2107,6 +2104,45 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
     assert.ok(captured.staticStrings["about.linkHelp"], `about.linkHelp fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTitle"], `about.helpTitle fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTipDesc"], `about.helpTipDesc fehlt in ${lang}`);
+  }
+});
+
+runTest("Startseite: passende Gedanken ohne Druck, Wiederholung oder fremde Übungsmodi", () => {
+  const st = getLex("state");
+  const quotes = getLex("LAUSCHEBAER_QUOTES");
+  const old = { currentQuoteIndex: st.currentQuoteIndex, heroQuoteContext: st.heroQuoteContext, heroQuoteRemaining: st.heroQuoteRemaining };
+  try {
+    assert.equal(new Set(quotes.map(q => q.id)).size, quotes.length);
+    assert.equal(new Set(quotes.map(q => q.text)).size, quotes.length);
+    for (const q of quotes) {
+      assert.ok(q.cat && q.text && !q.weight);
+      for (const mode of q.modes || []) assert.ok(sb.getExerciseModeSpec(mode), mode);
+    }
+    st.heroQuoteContext = null;
+    sb.pickHeroQuote("interval-melodic", true);
+    assert.equal(quotes[st.currentQuoteIndex].badge, "hero.welcome");
+    sb.pickHeroQuote("interval-melodic", true, true);
+    assert.ok(quotes[st.currentQuoteIndex].modes.includes("interval-melodic"));
+    for (const mode of ["notation-bass", "rhythm-tap", "prod-eq-noise", "voice-listening", ""]) {
+      sb.pickHeroQuote(mode, false);
+      const first = st.currentQuoteIndex;
+      if (mode) assert.ok(quotes[first].modes.includes(mode));
+      sb.pickHeroQuote(mode, false);
+      assert.equal(st.currentQuoteIndex, first, "Erneutes Rendern behält den Gedanken");
+      const seen = new Set([first]);
+      const pool = sb.getHeroQuotePool(mode);
+      for (let i = 1; i < pool.length; i++) {
+        sb.pickHeroQuote(mode, false, true);
+        seen.add(st.currentQuoteIndex);
+      }
+      assert.equal(seen.size, pool.length);
+      for (const i of seen) assert.ok(!quotes[i].modes || quotes[i].modes.includes(mode));
+      const last = st.currentQuoteIndex;
+      sb.pickHeroQuote(mode, false, true);
+      assert.notEqual(st.currentQuoteIndex, last);
+    }
+  } finally {
+    Object.assign(st, old);
   }
 });
 

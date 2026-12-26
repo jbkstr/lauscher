@@ -154,6 +154,7 @@ const filterSet = filterFiles.length ? new Set(filterFiles) : null;
 
 // 1. i18n-Quellen laden (Source of Truth, unabhängig von i18n/dist)
 const staticMap = {};
+const quoteKeys = new Set();
 const phrasesByKey = {}; // key -> { file, map }
 
 const i18nDir = path.join(root, "i18n");
@@ -182,7 +183,12 @@ const sandbox = {
       Object.assign(phrasesByKey[deKey].map, byLang);
     }
   },
-  registerColocatedQuotes() {},
+  registerColocatedQuotes(entries) {
+    for (const [key, values] of Object.entries(entries)) {
+      quoteKeys.add(key);
+      staticMap[key] = values;
+    }
+  },
   registerColocatedTables() {},
 };
 sandbox.globalThis = sandbox;
@@ -421,9 +427,11 @@ if (includeUnreferenced && (!filterSet || [...filterSet].some(f => f.startsWith(
 // 5. Fehlende statische Keys (index.html + unvollständige Einträge in i18n/static.js)
 const missingStatic = [];
 const checkStatic = !filterSet || filterSet.has("index.html") || filterSet.has("i18n/static.js");
-if (checkStatic) {
+const checkQuotes = !filterSet || filterSet.has("i18n/quotes.js");
+if (checkStatic || checkQuotes) {
   const allStaticKeys = new Set([...indexStaticKeys, ...Object.keys(staticMap)]);
   for (const key of [...allStaticKeys].sort()) {
+    if (quoteKeys.has(key) ? !checkQuotes : !checkStatic) continue;
     const rec = staticMap[key] || {};
     const missingBase = [];
     if (typeof rec.de !== "string" || !rec.de.trim()) missingBase.push("de");
@@ -436,6 +444,7 @@ if (checkStatic) {
       }
       missingStatic.push({
         key,
+        targetFile: quoteKeys.has(key) ? "i18n/quotes.js" : "i18n/static.js",
         de: typeof rec.de === "string" ? rec.de : "",
         en: typeof rec.en === "string" ? rec.en : "",
         existsInFile: Object.prototype.hasOwnProperty.call(staticMap, key),
@@ -526,7 +535,7 @@ def scan_missing(root: Path, filter_files: list[str] | None = None, include_unre
             "key": item["key"],
             "de": item["de"],
             "en": item["en"],
-            "targetFile": "i18n/static.js",
+            "targetFile": item["targetFile"],
             "placeholders": ph,
             "missing": item["missing"],
             "translations": translations,
@@ -580,7 +589,7 @@ def validate_payload(payload: dict, allow_partial: bool = False) -> list[str]:
                 errors.append(f"{prefix}: 'key' fehlt oder ist leer.")
                 continue
             target = item.get("targetFile") or ("i18n/static.js" if section == "static" else "i18n/phrases-core.js")
-            if section == "static" and target != "i18n/static.js":
+            if section == "static" and target not in ("i18n/static.js", "i18n/quotes.js"):
                 errors.append(f"{prefix} ({key}): ungültige targetFile '{target}' für static.")
             if section == "phrases" and target not in ALLOWED_PHRASE_FILES:
                 errors.append(f"{prefix} ({key}): ungültige targetFile '{target}' (erlaubt: {', '.join(sorted(ALLOWED_PHRASE_FILES))}).")
@@ -628,7 +637,7 @@ def find_top_level_entry_block(src: str, key: str) -> tuple[int, int] | None:
 
     Gibt (open_brace_idx, close_brace_idx) zurück oder None, falls der Schlüssel noch nicht existiert.
     """
-    for m in re.finditer(r"registerColocated(?:Phrases|Static)\s*\(\s*\{", src):
+    for m in re.finditer(r"registerColocated(?:Phrases|Static|Quotes)\s*\(\s*\{", src):
         span = find_entry_in_object(src, key, m.end())
         if span is not None:
             return span
@@ -920,6 +929,9 @@ def apply_payload(root: Path, payload: dict, *, dry_run: bool = False, no_build:
                 if count > 0:
                     updated_existing += 1
                     added_langs += count
+            elif rel == "i18n/quotes.js":
+                print(f"Fehler: unbekannter Gedanke {key} in {rel}", file=sys.stderr)
+                return 1
             else:
                 new_entries.append((key, values))
 
@@ -981,14 +993,14 @@ def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool =
     s_count = len(data["static"])
     achievements = data["achievements"]
     if p_count == 0 and s_count == 0 and not achievements:
-        print(f"✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen {len(ALL_LANGS)} Sprachen vollständig.")
+        print(f"✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n, Startseite & Meilensteine) sind in allen {len(ALL_LANGS)} Sprachen vollständig.")
         return 0
     print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys, {len(achievements)} Meilenstein-Texte.")
     by_target: dict[str, int] = {}
     for item in data["phrases"]:
         by_target[item["targetFile"]] = by_target.get(item["targetFile"], 0) + 1
-    if s_count:
-        by_target["i18n/static.js"] = s_count
+    for item in data["static"]:
+        by_target[item["targetFile"]] = by_target.get(item["targetFile"], 0) + 1
     for target, cnt in sorted(by_target.items()):
         print(f"  - {target}: {cnt}")
     if achievements:

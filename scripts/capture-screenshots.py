@@ -1014,9 +1014,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       const shotId = {json.dumps(shot_id)};
 
       if (shotId === "01" || shotId === "14") {{
-        state.currentQuoteIndex = shotId === "01" ? 0 : 84;
         switchView("home", {{ skipHistoryPush: true }});
-        if (typeof refreshCurrentQuoteLocalization === "function") refreshCurrentQuoteLocalization();
         if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
         if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
         if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
@@ -1164,9 +1162,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         document.getElementById("mixerTabReverbBtn")?.click();
 
       }} else if (shotId === "16") {{
-        state.currentQuoteIndex = 0;
         switchView("home", {{ skipHistoryPush: true }});
-        if (typeof refreshCurrentQuoteLocalization === "function") refreshCurrentQuoteLocalization();
         if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
         if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
 

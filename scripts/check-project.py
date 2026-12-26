@@ -266,13 +266,16 @@ for (const [lang, list] of Object.entries(missingStaticByLang)) {
   }
 }
 
-// 2. Check LAUSCHEBAER_QUOTES count parity across all 8 languages
-for (const lang of ["en", ...langs]) {
-  const q = LOCALIZED_TABLES_BY_LANG[lang]?.quotes;
+// 2. Eine fehlende Übersetzung darf die folgenden Gedanken nicht verschieben.
+for (const lang of ["de", "en", ...langs]) {
+  const q = lang === "de" ? deQuotes : LOCALIZED_TABLES_BY_LANG[lang]?.quotes;
   if (!Array.isArray(q)) {
     pushLangIssue(lang, `Fehlende quotes-Tabelle in ${lang}`);
   } else if (q.length !== deQuotes.length) {
     pushLangIssue(lang, `LAUSCHEBAER_QUOTES Länge abweichend in ${lang}: ${q.length} statt ${deQuotes.length} (de)`);
+  } else {
+    const missing = q.filter(item => !item?.cat?.trim() || !item?.text?.trim()).length;
+    if (missing) pushLangIssue(lang, `Fehlende Startseiten-Gedanken in ${lang}: ${missing}`);
   }
 }
 
