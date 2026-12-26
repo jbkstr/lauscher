@@ -4,26 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 113 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 114 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt | [114](https://github.com/jbkstr/lauscher/pull/114) |
 | 26.12.2026 | Gemini | Verbindliches Musik- und UI-Glossar (`i18n/glossary.json`, 13 Sprachen, 67 Begriffe) samt `scripts/glossary.py`, Tests und Anbindung an `context.py`, Batch- und Prüfskripte | [113](https://github.com/jbkstr/lauscher/pull/113) |
 | 26.12.2026 | Account 1 | Norwegisch musikdidaktisch geprüft (Fachbegriffe, Tonnamen, Übungsnamen), je 418 fehlende Texte auf Norwegisch und Niederländisch ergänzt, `check-project.py` meldet solche Lücken jetzt | [112](https://github.com/jbkstr/lauscher/pull/112) |
 | 26.12.2026 | Account 1 | Einstellungen teilen per QR-Code und Link (in allen 13 Sprachen), „Link einfügen“ für die installierte App, geteilte Einstellungen beim ersten Start, Datenschutztext ergänzt | [111](https://github.com/jbkstr/lauscher/pull/111) |
 | 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | [110](https://github.com/jbkstr/lauscher/pull/110) |
-| 26.12.2026 | Codex | Rauchglas und höhere Leiste in Menü, Übungen und Einsingen (auf allen Geräten getestet) | [109](https://github.com/jbkstr/lauscher/pull/109) |
 
 ## Gerade in Arbeit
 
-**Glossar robust machen** (Account 1, Zweig `claude/project-thread-pstydg`)
-
-- Fertig: Prüfung für Sprachen ohne Leerzeichen, Tonnamen je Verwendung, 128 statt 67 Begriffe, Abgleich mit den App-Texten (`glossary.py --audit`), berichtigte Texte (Urdu „Akkord“, „Meilensteine“ in vier Sprachen, Ukrainisch „Leitton“)
-- Fehlt: Pull Request nach Ja des Nutzers. Danach Sprachprofil für Japanisch als Entwurf
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
@@ -39,6 +34,12 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Größere Änderungen**
 
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
+
+**Übersetzungen**
+
+- [ ] Französisch: rund 146 Texte siezen, vorgesehen ist Du
+- [ ] Englisch: Schlussarten heißen in den Übungen britisch (perfect, imperfect, interrupted), im Wissen amerikanisch
+- [ ] Japanisch: Sprachprofil und Begriffe als Entwurf im Glossar anlegen und abstimmen
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
