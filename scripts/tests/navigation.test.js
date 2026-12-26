@@ -1117,12 +1117,19 @@ module.exports = (t) => {
     assert.equal(closedModal, 1, "Sheet bleibt nach Schließen des Mix-Dropdowns offen");
   });
 
-  t.test("Griffbrett: Dropdowns im App-Stil statt <select>, „Zurück“ schließt zuerst die offene Liste", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
-    const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  t.test("Auswahlfelder: Dropdowns im App-Stil statt <select>, „Zurück“ schließt zuerst die offene Liste", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const view = html.slice(html.indexOf('id="viewFretboard"')).split("</main>")[0];
     assert.ok(!/<select/.test(view), "#viewFretboard enthält wieder ein natives <select>");
     for (const id of ["fbTuning", "fbReverseTuning", "fbScaleTuning", "fbBass"]) {
       assert.ok(view.includes(`id="${id}Dropdown"`) && view.includes(`id="${id}Label"`), `#${id}Dropdown oder #${id}Label fehlt`);
+    }
+
+    // App-weit: <select> nur noch unsichtbar als Wertspeicher
+    const nativeFields = [...html.matchAll(/<select[^>]*>/g)].map(m => m[0]).filter(tag => !/class="[^"]*\bhidden\b/.test(tag));
+    assert.deepStrictEqual(nativeFields, [], "Sichtbares natives <select> in index.html, stattdessen renderFieldDropdown nutzen");
+    for (const f of fs.readdirSync(path.join(ROOT, "js")).filter(n => n.endsWith(".js"))) {
+      assert.ok(!/<select[^>]*(?:class|data-|id)=/.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")), `js/${f} baut ein natives <select>`);
     }
 
     setupDom(ctx);
@@ -1137,6 +1144,13 @@ module.exports = (t) => {
     assert.equal(redrawn, 1, "Auswahlfelder wurden neu gezeichnet");
     assert.equal(renderedProfile, 0, "Das Konto wird dafür nicht neu gezeichnet");
     assert.equal(sb.closeFieldDropdown(), false, "Ohne offene Liste gibt es nichts zu schließen");
+
+    // Im Farbdesigner schließt „Zurück“ die Liste, das Fenster bleibt offen
+    sb.getOpenModalName = () => "accountSheet";
+    sb.closeActiveModal = () => { throw new Error("Fenster darf noch nicht schließen"); };
+    vm.runInContext('_openProfileDropdownKey = "field-theme-template"', sb);
+    assert.equal(sb.handleNativeBackButton(), true);
+    assert.equal(getLex("_openProfileDropdownKey"), null, "Vorlagen-Liste muss geschlossen sein");
   });
 
   t.test("N-15: stopAllAudioSessionsForBackground() stoppt Auto-Advance & Balken auf welcomeStepGreet im Hintergrund", { tier: "fast" }, (ctx) => {

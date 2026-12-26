@@ -343,108 +343,137 @@ function getLauschebaerExamBadge(percent) {
   };
 }
 
-function buildExamCustomIntervalScopeOptionsHtml(scaleId, curScope) {
-  return getIntervalCustomScopeIds(scaleId).map(scope =>
-    `<option value="${escapeHtml(scope)}" ${curScope === scope ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScopeLabel(scope))}</option>`
-  ).join("");
+// „Eigene Auswahl“: Felder als Dropdowns im App-Stil. renderExamCustomControls() füllt sie nach dem Aufbau der Seite.
+function buildExamCustomFieldsHtml(fields, gridClass = "") {
+  return `
+    <div class="exam-custom-config">
+      <div class="exam-custom-grid${gridClass}">
+        ${fields.map(([id, label]) => `
+        <div class="exam-custom-field">
+          <span id="examCustom-${id}Label">${escapeHtml(label)}</span>
+          <div class="field-dropdown-host" data-exam-custom-field="${id}"></div>
+        </div>`).join("")}
+      </div>
+      <div class="exam-custom-preview" data-exam-custom-preview></div>
+    </div>
+  `;
 }
 
 function buildExamCustomIntervalControlsHtml() {
-  const curRoot = String(state?.settings?.intervalCustomRoot ?? "random");
-  const curScale = String(state?.settings?.intervalCustomScale || "ionian");
-  const curScope = getEffectiveIntervalCustomScope(curScale, String(state?.settings?.intervalCustomScope || "full"));
-
-  const rootOptions = [
-    `<option value="random" ${curRoot === "random" ? "selected" : ""}>${escapeHtml(tr("Zufall (alle 12)", "Random (all 12)"))}</option>`,
-    ...MODES_ROOT_MIDI_BY_PC.map((midi, pc) => {
-      const val = String(pc);
-      return `<option value="${val}" ${curRoot === val ? "selected" : ""}>${escapeHtml(getModesRootDisplayName(midi))}</option>`;
-    })
-  ].join("");
-
-  const scaleOptions = Object.keys(INTERVAL_SCALE_PRESETS).map(scaleId =>
-    `<option value="${escapeHtml(scaleId)}" ${curScale === scaleId ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScaleLabel(scaleId))}</option>`
-  ).join("");
-
-  const scopeOptions = buildExamCustomIntervalScopeOptionsHtml(curScale, curScope);
-
-  const activePool = getActiveIntervalCustomPool();
-  const poolText = activePool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ");
-
-  return `
-    <div class="exam-custom-config" data-exam-custom-box>
-      <div class="exam-custom-grid">
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Grundton", "Root Key"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="root">${rootOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonleiter / Modus", "Scale / Mode"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="scale">${scaleOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Umfang", "Range"))}</span>
-          <select class="account-select exam-custom-select" data-exam-custom-select="scope">${scopeOptions}</select>
-        </label>
-      </div>
-      <div class="exam-custom-preview" data-exam-custom-preview>${escapeHtml(tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", { n: activePool.length, list: poolText }))}</div>
-    </div>
-  `;
+  return buildExamCustomFieldsHtml([
+    ["interval-root", tr("Grundton", "Root Key")],
+    ["interval-scale", tr("Tonleiter / Modus", "Scale / Mode")],
+    ["interval-scope", tr("Umfang", "Range")]
+  ]);
 }
 
 function buildExamCustomSolfegeControlsHtml() {
-  const curTonality = state?.settings?.solfegeCustomTonality === "minor" ? "minor" : "major";
-  const curKey = String(state?.settings?.solfegeCustomKey || "C");
-  const curRange = ["do-fa", "sol-do", "full"].includes(state?.settings?.solfegeCustomRange)
-    ? state.settings.solfegeCustomRange
-    : "full";
-  const curOct = state?.settings?.solfegeCustomOctave === "multi" ? "multi" : "single";
+  return buildExamCustomFieldsHtml([
+    ["solfege-tonality", tr("Tongeschlecht", "Tonality")],
+    ["solfege-key", tr("Tonart", "Key")],
+    ["solfege-range", tr("Tonraum", "Scale Range")],
+    ["solfege-octave", tr("Oktave", "Octave")]
+  ], " is-cols-2");
+}
+
+function renderExamCustomField(container, id, options, selectedKey, applyChoice) {
+  renderFieldDropdown({
+    containerEl: container.querySelector(`[data-exam-custom-field="${id}"]`),
+    key: `field-exam-${id}`,
+    ariaLabelledBy: `examCustom-${id}Label`,
+    options,
+    selectedKey,
+    onSelect: (nextKey) => {
+      applyChoice(nextKey);
+      renderExamCustomControls(container);
+    }
+  });
+}
+
+function setExamCustomPreview(container, fieldId, text) {
+  const previewEl = container.querySelector(`[data-exam-custom-field="${fieldId}"]`)?.closest(".exam-custom-config")
+    ?.querySelector("[data-exam-custom-preview]");
+  if (previewEl) previewEl.textContent = text;
+}
+
+function renderExamCustomControls(container) {
+  if (container.querySelector('[data-exam-custom-field="interval-root"]')) renderExamCustomIntervalControls(container);
+  if (container.querySelector('[data-exam-custom-field="solfege-key"]')) renderExamCustomSolfegeControls(container);
+}
+
+function renderExamCustomIntervalControls(container) {
+  const settings = state.settings;
+  const curScale = String(settings.intervalCustomScale || "ionian");
+
+  renderExamCustomField(container, "interval-root", [
+    { key: "random", label: tr("Zufall (alle 12)", "Random (all 12)") },
+    ...MODES_ROOT_MIDI_BY_PC.map((midi, pc) => ({ key: String(pc), label: getModesRootDisplayName(midi) }))
+  ], String(settings.intervalCustomRoot ?? "random"), (root) => {
+    settings.intervalCustomRoot = root;
+  });
+
+  renderExamCustomField(container, "interval-scale", Object.keys(INTERVAL_SCALE_PRESETS).map(scaleId => ({
+    key: scaleId, label: getLocalizedIntervalCustomScaleLabel(scaleId)
+  })), curScale, (scaleId) => {
+    settings.intervalCustomScale = scaleId;
+    settings.intervalCustomScope = getEffectiveIntervalCustomScope(scaleId, settings.intervalCustomScope);
+    settings.intervalCustomPool = null;
+  });
+
+  renderExamCustomField(container, "interval-scope", getIntervalCustomScopeIds(curScale).map(scope => ({
+    key: scope, label: getLocalizedIntervalCustomScopeLabel(scope)
+  })), getEffectiveIntervalCustomScope(curScale, String(settings.intervalCustomScope || "full")), (scope) => {
+    settings.intervalCustomScope = scope;
+    settings.intervalCustomPool = null;
+  });
+
+  const pool = getActiveIntervalCustomPool();
+  setExamCustomPreview(container, "interval-root", tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", {
+    n: pool.length,
+    list: pool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ")
+  }));
+}
+
+function renderExamCustomSolfegeControls(container) {
+  const settings = state.settings;
+  const curTonality = settings.solfegeCustomTonality === "minor" ? "minor" : "major";
+  const curRange = ["do-fa", "sol-do", "full"].includes(settings.solfegeCustomRange) ? settings.solfegeCustomRange : "full";
   const keyOrder = ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"];
 
-  const keyOptions = keyOrder.map(k => {
-    const lbl = k === "random" ? tr("Zufall (alle 12)", "Random (all 12)") : getKeyDisplayName(k, curTonality);
-    return `<option value="${escapeHtml(k)}" ${curKey === k ? "selected" : ""}>${escapeHtml(lbl)}</option>`;
-  }).join("");
+  renderExamCustomField(container, "solfege-tonality", [
+    { key: "major", label: tr("Dur", "Major") },
+    { key: "minor", label: tr("Moll", "Minor") }
+  ], curTonality, (tonality) => {
+    settings.solfegeCustomTonality = tonality;
+  });
+
+  renderExamCustomField(container, "solfege-key", keyOrder.map(k => ({
+    key: k, label: k === "random" ? tr("Zufall (alle 12)", "Random (all 12)") : getKeyDisplayName(k, curTonality)
+  })), String(settings.solfegeCustomKey || "C"), (key) => {
+    settings.solfegeCustomKey = key;
+  });
+
+  renderExamCustomField(container, "solfege-range", [
+    { key: "do-fa", label: tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)") },
+    { key: "sol-do", label: tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)") },
+    { key: "full", label: tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)") }
+  ], curRange, (range) => {
+    settings.solfegeCustomRange = range;
+  });
+
+  renderExamCustomField(container, "solfege-octave", [
+    { key: "single", label: tr("1 Oktave", "1 Octave") },
+    { key: "multi", label: tr("Mehrere Oktaven", "Multi-Octave") }
+  ], settings.solfegeCustomOctave === "multi" ? "multi" : "single", (octave) => {
+    settings.solfegeCustomOctave = octave;
+  });
 
   const scaleSteps = getSolfegeScaleSteps(curTonality);
-  const activeSteps = curRange === "do-fa"
-    ? scaleSteps.slice(0, 4)
-    : (curRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
-  const stepText = activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ");
-
-  return `
-    <div class="exam-custom-config" data-exam-solfege-custom-box>
-      <div class="exam-custom-grid is-cols-2">
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tongeschlecht", "Tonality"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="tonality">
-            <option value="major" ${curTonality === "major" ? "selected" : ""}>${escapeHtml(tr("Dur", "Major"))}</option>
-            <option value="minor" ${curTonality === "minor" ? "selected" : ""}>${escapeHtml(tr("Moll", "Minor"))}</option>
-          </select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonart", "Key"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="key">${keyOptions}</select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Tonraum", "Scale Range"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="range">
-            <option value="do-fa" ${curRange === "do-fa" ? "selected" : ""}>${escapeHtml(tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)"))}</option>
-            <option value="sol-do" ${curRange === "sol-do" ? "selected" : ""}>${escapeHtml(tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)"))}</option>
-            <option value="full" ${curRange === "full" ? "selected" : ""}>${escapeHtml(tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)"))}</option>
-          </select>
-        </label>
-        <label class="exam-custom-field">
-          <span>${escapeHtml(tr("Oktave", "Octave"))}</span>
-          <select class="account-select exam-custom-select" data-exam-solf-custom="oct">
-            <option value="single" ${curOct === "single" ? "selected" : ""}>${escapeHtml(tr("1 Oktave", "1 Octave"))}</option>
-            <option value="multi" ${curOct === "multi" ? "selected" : ""}>${escapeHtml(tr("Mehrere Oktaven", "Multi-Octave"))}</option>
-          </select>
-        </label>
-      </div>
-      <div class="exam-custom-preview" data-exam-solf-custom-preview>${escapeHtml(tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", { n: activeSteps.length, list: stepText }))}</div>
-    </div>
-  `;
+  const activeSteps = curRange === "do-fa" ? scaleSteps.slice(0, 4) : (curRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
+  setExamCustomPreview(container, "solfege-key", tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", {
+    n: activeSteps.length,
+    list: activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ")
+  }));
 }
 
 function isExamMinorPreset(preset) {
@@ -606,7 +635,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         <div class="exam-sec-head">
           <h2 class="exam-sec-title">${escapeHtml(tr("Eigene Zusammenstellung", "Custom Setup"))}</h2>
         </div>
-        <div class="exam-card-group">
+        <div class="exam-card-group exam-custom-card">
           <div class="exam-custom-card-body">
             <div class="exam-custom-head">
               ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
@@ -795,62 +824,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   `;
   container.querySelector("[data-open-mixed-exams]")?.addEventListener("click", () => openExamSetupPage("mixed"));
 
-  container.querySelectorAll("[data-exam-custom-select]").forEach(sel => {
-    sel.addEventListener("change", () => {
-      const kind = sel.dataset.examCustomSelect;
-      if (kind === "root") {
-        state.settings.intervalCustomRoot = sel.value;
-      } else if (kind === "scale") {
-        state.settings.intervalCustomScale = sel.value;
-        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(sel.value, state.settings.intervalCustomScope);
-        state.settings.intervalCustomPool = null;
-        const scopeSel = container.querySelector('[data-exam-custom-select="scope"]');
-        if (scopeSel) scopeSel.innerHTML = buildExamCustomIntervalScopeOptionsHtml(sel.value, state.settings.intervalCustomScope);
-      } else if (kind === "scope") {
-        state.settings.intervalCustomScope = sel.value;
-        state.settings.intervalCustomPool = null;
-      }
-      const previewEl = container.querySelector("[data-exam-custom-preview]");
-      if (previewEl) {
-        const pool = getActiveIntervalCustomPool();
-        const poolText = pool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ");
-        previewEl.textContent = tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", { n: pool.length, list: poolText });
-      }
-    });
-  });
-
-  container.querySelectorAll("[data-exam-solf-custom]").forEach(sel => {
-    sel.addEventListener("change", () => {
-      const kind = sel.dataset.examSolfCustom;
-      if (kind === "tonality") {
-        state.settings.solfegeCustomTonality = sel.value === "minor" ? "minor" : "major";
-        const keySel = container.querySelector('[data-exam-solf-custom="key"]');
-        if (keySel) {
-          const curTonality = state.settings.solfegeCustomTonality;
-          Array.from(keySel.options).forEach(opt => {
-            opt.textContent = opt.value === "random"
-              ? tr("Zufall (alle 12)", "Random (all 12)")
-              : getKeyDisplayName(opt.value, curTonality);
-          });
-        }
-      } else if (kind === "key") {
-        state.settings.solfegeCustomKey = sel.value;
-      } else if (kind === "range") {
-        state.settings.solfegeCustomRange = sel.value;
-      } else if (kind === "oct") {
-        state.settings.solfegeCustomOctave = sel.value === "multi" ? "multi" : "single";
-      }
-      const previewEl = container.querySelector("[data-exam-solf-custom-preview]");
-      if (previewEl) {
-        const curTonality = state.settings.solfegeCustomTonality === "minor" ? "minor" : "major";
-        const curRange = state.settings.solfegeCustomRange || "full";
-        const steps = getSolfegeScaleSteps(curTonality);
-        const activeSteps = curRange === "do-fa" ? steps.slice(0, 4) : (curRange === "sol-do" ? steps.slice(4, 8) : steps);
-        const stepText = activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ");
-        previewEl.textContent = tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", { n: activeSteps.length, list: stepText });
-      }
-    });
-  });
+  renderExamCustomControls(container);
 
   container.querySelectorAll("[data-exam-count]").forEach(btn => {
     btn.addEventListener("click", () => {

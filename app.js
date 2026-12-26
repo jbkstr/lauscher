@@ -428,9 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("customThemeLoadTemplateBtn")?.addEventListener("click", () => {
-    const sel = document.getElementById("customThemeTemplateSelect");
-    const tplKey = sel?.value || "waldlichtung-light";
-    state.customThemeEditor.colors = getThemeEditorTemplateColors(tplKey);
+    state.customThemeEditor.colors = getThemeEditorTemplateColors(getSelectedCustomThemeTemplateKey());
     if (state.customThemeEditor.activeRole) {
       const activeRgba = parseCssColorToRgba(state.customThemeEditor.colors[state.customThemeEditor.activeRole]);
       state.customThemeEditor.pickerHsv = rgbToHsv(activeRgba);

@@ -11,7 +11,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
-- On the fretboard, the menus for tuning and bass note now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
+- The menus for tuning and bass note on the fretboard, for your own setup in the exams and for the template in the theme designer now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
 
 **Fixed**
 - In the welcome assistant, the step counter ("Step 2 of 5") now appears in the language you chose instead of staying in English.

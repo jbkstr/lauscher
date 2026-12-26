@@ -1370,6 +1370,7 @@ function minimizeOrExitNativeApp() {
 
 function closeOpenModalDropdown(modalName) {
   if (typeof _openProfileDropdownKey === "undefined" || !_openProfileDropdownKey) return false;
+  if (typeof closeFieldDropdown === "function" && closeFieldDropdown()) return true;
   const openKey = String(_openProfileDropdownKey);
   if (modalName === "settings" && (openKey === "settings-language" || openKey === "settings-midi-device")) {
     _openProfileDropdownKey = null;

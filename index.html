@@ -4372,19 +4372,9 @@
               <input id="customThemeNameInput" class="account-input" type="text" maxlength="28" placeholder="z. B. Studio Warm" data-i18n-placeholder="space.customThemeNamePlaceholder">
             </div>
             <div class="account-field">
-              <label class="account-label" for="customThemeTemplateSelect" data-i18n="space.templateLabel">Basis-Vorlage</label>
+              <span id="customThemeTemplateLabel" class="account-label" data-i18n="space.templateLabel">Basis-Vorlage</span>
               <div class="cp-template-row">
-                <select id="customThemeTemplateSelect" class="account-select">
-                  <option value="waldlichtung-light" data-i18n="space.tplForestLight">Folk • Hell</option>
-                  <option value="waldlichtung-dark" data-i18n="space.tplForestDark">Folk • Dunkel</option>
-                  <option value="morgentau-light" data-i18n="space.tplCoastLight">Klassik • Hell</option>
-                  <option value="morgentau-dark" data-i18n="space.tplCoastDark">Klassik • Dunkel</option>
-                  <option value="abenddaemmerung-light" data-i18n="space.tplDuskLight">Jazz • Hell</option>
-                  <option value="abenddaemmerung-dark" data-i18n="space.tplDuskDark">Jazz • Dunkel</option>
-                  <option value="ambient-light" data-i18n="space.tplAmbientLight">Ambient • Hell</option>
-                  <option value="ambient-dark" data-i18n="space.tplAmbientDark">Ambient • Dunkel</option>
-                  <option value="metal-dark" data-i18n="space.tplMetal">Metal • Dunkel</option>
-                </select>
+                <div id="customThemeTemplateDropdown" class="field-dropdown-host"></div>
                 <button id="customThemeLoadTemplateBtn" type="button" class="btn-tool" data-i18n="space.loadTemplateBtn">Laden</button>
               </div>
             </div>
