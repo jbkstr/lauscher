@@ -3915,7 +3915,7 @@ registerColocatedPhrases({
     nl: "Ankerkwint",
     sv: "Utgångskvint",
     no: "Utgangskvint",
-    el: "Αρχική πέμπτη"
+    el: "Πέμπτη-άγκυρα"
   },
   "Ausgangston": {
     fr: "Note de départ",
@@ -5952,7 +5952,7 @@ registerColocatedPhrases({
     nl: "Tik op “▶ Afspelen” of druk op de spatiebalk",
     sv: "Tryck på ”▶ Spela” eller mellanslag",
     no: "Trykk «▶ Spill av» eller trykk på mellomromstasten",
-    el: "Πάτησε «▶ Άκου» ή το πλήκτρο διαστήματος"
+    el: "Πάτησε «▶ Αναπαραγωγή» ή το πλήκτρο διαστήματος"
   },
   "Ton {n}": {
     fr: "Note {n}",
@@ -8486,7 +8486,7 @@ registerColocatedPhrases({
     nl: "Speel de grondtoon van de modus als aangehouden strijkerspad",
     sv: "Låt skalans grundton klinga som en liggande stråkmatta",
     no: "Legg modusens grunntone under som strykerflate",
-    el: "Η θεμέλιος του τρόπου ηχεί ως κρατημένο χαλί εγχόρδων"
+    el: "Η τονική του τρόπου ηχεί ως κρατημένο χαλί εγχόρδων"
   },
   "exakt": {
     fr: "exact",
@@ -9660,7 +9660,7 @@ registerColocatedPhrases({
     tr: "Doryen",
     ar: "دوري",
     sv: "Dorisk",
-    el: "Δωρικός"
+    el: "Δώριος"
   },
   "Phrygisch": {
     fr: "Phrygien",
@@ -9672,7 +9672,7 @@ registerColocatedPhrases({
     tr: "Frigyen",
     ar: "فريجي",
     sv: "Frygisk",
-    el: "Φρυγικός"
+    el: "Φρύγιος"
   },
   "Lydisch": {
     fr: "Lydien",
@@ -9684,7 +9684,7 @@ registerColocatedPhrases({
     tr: "Lidyen",
     ar: "ليدي",
     sv: "Lydisk",
-    el: "Λυδικός"
+    el: "Λύδιος"
   },
   "Mixolydisch": {
     fr: "Mixolydien",
@@ -9696,7 +9696,7 @@ registerColocatedPhrases({
     tr: "Miksolidyen",
     ar: "ميكسوليدي",
     sv: "Mixolydisk",
-    el: "Μιξολυδικός"
+    el: "Μιξολύδιος"
   },
   "Lokrisch": {
     fr: "Locrien",
@@ -9708,7 +9708,7 @@ registerColocatedPhrases({
     tr: "Lokriyen",
     ar: "لوكري",
     sv: "Lokrisk",
-    el: "Λοκρικός"
+    el: "Λόκριος"
   },
   "Chromatisch": {
     fr: "Chromatique",
@@ -9820,7 +9820,7 @@ registerColocatedPhrases({
     nl: "Grondtoon & modus kiezen",
     sv: "Välj grundton och modus",
     no: "Velg grunntone & modus",
-    el: "Επιλογή θεμέλιου και τρόπου"
+    el: "Επιλογή τονικής και τρόπου"
   },
   "Zwei Töne erklingen nacheinander vom Ausgangston nach oben": {
     fr: "Deux notes jouées l’une après l’autre vers le haut depuis la note de départ",
@@ -16974,7 +16974,7 @@ registerColocatedPhrases({
     fr: "Swing (long – court)", es: "Swing (largo – corto)", it: "Swing (lungo – corto)", pl: "Swing (długo – krótko)",
     uk: "Свінг (довго – коротко)", ur: "سوئنگ (لمبا – مختصر)", tr: "Swing (uzun – kısa)", ar: "سوينغ (طويل – قصير)",
     nl: "Swing (lang – kort)", sv: "Swing (lång – kort)",
-    no: "Swing (lang – kort)", el: "Σουίνγκ (μακρύ – κοντό)"
+    no: "Swing (lang – kort)", el: "Swing (μακρύ – κοντό)"
   },
   "Akkorde verstehen": {
     fr: "Comprendre les accords", es: "Entender los acordes", it: "Capire gli accordi", pl: "Zrozumieć akordy",
@@ -18078,7 +18078,7 @@ registerColocatedPhrases({
     fr: "Écoute Droit vs. Swing !", es: "¡Oye Recto vs. Swing!", it: "Ascolta Dritto vs. Swing!", pl: "Posłuchaj: Prosto vs. Swing!",
     uk: "Послухай: Рівно чи Свінг!", ur: "سیدھا بمقابلہ سوئنگ سنیں!", tr: "Düz ve Swing farkını dinle!", ar: "اسمع المستقيم مقابل السوينغ!",
     nl: "Recht vs. swing horen!", sv: "Hör rakt mot swing!",
-    no: "Hør rett mot swing!", el: "Άκου ίσια και σουίνγκ!"
+    no: "Hør rett mot swing!", el: "Άκου ίσια και swing!"
   },
   "Tippe beide Beispiele abwechselnd an und zähle kurz im Kopf mit!": {
     fr: "Alterne les deux exemples et compte brièvement dans ta tête !", es: "¡Alterna ambos ejemplos y cuenta brevemente en tu cabeza!", it: "Alterna i due esempi e conta piano a mente!", pl: "Przełączaj oba przykłady na zmianę i policz chwilę w myślach!",
@@ -18180,7 +18180,7 @@ registerColocatedPhrases({
     fr: "Swing (balancé)", es: "Swing (con rebote)", it: "Swing (oscillante)", pl: "Swing (kołyszący)",
     uk: "Свінг (пружний)", ur: "سوئنگ (جھولتا ہوا)", tr: "Swing (salınımlı)", ar: "سوينغ (متأرجح)",
     nl: "Swing (swingend)", sv: "Swing (gungande)",
-    no: "Swing (swingende)", el: "Σουίνγκ (λικνιστό)"
+    no: "Swing (swingende)", el: "Swing (λικνιστό)"
   },
   "lang – kurz · Jazz-Feel": {
     fr: "long – court · esprit jazz", es: "largo – corto · aire jazz", it: "lungo – corto · feel jazz", pl: "długo – krótko · jazz",
@@ -18222,7 +18222,7 @@ registerColocatedPhrases({
     fr: "Écoute le groove et l’accent – droit, balancé ou à contretemps ?", es: "Escucha el groove y el acento: ¿recto, con swing o a contratiempo?", it: "Ascolta il groove e l’accento: dritto, swing o in levare?", pl: "Wsłuchaj się w groove i akcent – prosto, swingowo czy pomiędzy?",
     uk: "Слухай ґрув і акцент — рівно, зі свінгом чи між частками?", ur: "گروو اور زور سنیں – سیدھا، جھولتا ہوا یا درمیان میں؟", tr: "Groove hissine ve vurguya kulak ver – düz mü, swing mi, arada mı?", ar: "أنصت للإحساس والتشديد – مستقيم أم متأرجح أم بين النبضات؟",
     nl: "Luister naar het basisgevoel en het accent – recht, swingend of ertussenin?", sv: "Lyssna på svänget och accenten – rakt, swingande eller offbeat?",
-    no: "Lytt til grunnfølelsen og aksenten – rett, swingende eller imellom?", el: "Άκου την αίσθηση και τον τονισμό του γκρουβ: ίσιο, σουίνγκ ή off-beat;"
+    no: "Lytt til grunnfølelsen og aksenten – rett, swingende eller imellom?", el: "Άκου την αίσθηση και τον τονισμό του γκρουβ: ίσιο, swing ή off-beat;"
   },
   "Stark! Gleich starten 2 Aufgaben mit kleinen Stützrädern.": {
     fr: "Bravo ! 2 exercices avec petites aides arrivent tout de suite.", es: "¡Genial! Enseguida empiezan 2 ejercicios con pequeñas ayudas.", it: "Ottimo! Ora partono 2 esercizi con un piccolo aiuto.", pl: "Świetnie! Zaraz ruszają 2 zadania z delikatnym wsparciem.",
@@ -21959,7 +21959,7 @@ registerColocatedPhrases({
     nl: "Melodisch dictee (vrij)",
     sv: "Melodidiktat (fritt)",
     no: "Melodidiktat (fritt)",
-    el: "Μελωδική υπαγόρευση (ελεύθερη)"
+    el: "Ελεύθερη μελωδική υπαγόρευση"
   },
   "Höre die Melodie und notiere Tonhöhe und Rhythmus Takt für Takt.": {
     fr: "Écoute la mélodie et note la hauteur et le rythme mesure par mesure.",
@@ -22995,7 +22995,7 @@ registerColocatedPhrases({
     nl: "Probeer het gerust nog eens of tik op “Melodie voorbeluisteren”.",
     sv: "Försök igen eller tryck på ”Lyssna på melodin”.",
     no: "Prøv gjerne igjen, eller trykk på «Forhåndslytt melodien».",
-    el: "Δοκίμασε ξανά ή πάτησε «Άκου τη μελωδία»."
+    el: "Δοκίμασε ξανά ή πάτησε «Άκου πρώτα τη μελωδία»."
   },
   "Vom Blatt singen": {
     fr: "Chant à vue",
@@ -25983,7 +25983,7 @@ registerColocatedPhrases({
     nl: "Luister eerst naar de tonica en de hele progressie. Werk daarna positie voor positie af.",
     sv: "Lyssna först på tonikan och hela ackordföljden och gå sedan igenom plats för plats.",
     no: "Lytt først til tonika og hele rekken. Deretter jobber du deg gjennom posisjon for posisjon.",
-    el: "Άκου πρώτα τη θεμέλιο και όλη τη διαδοχή και μετά προχώρα θέση θέση."
+    el: "Άκου πρώτα την τονική και όλη τη διαδοχή και μετά προχώρα θέση θέση."
   },
   "So löst du Akkordfolgen sicher": {
     fr: "Comment réussir les enchaînements d'accords",
@@ -26053,7 +26053,7 @@ registerColocatedPhrases({
     nl: "Luister eerst naar de tonica en daarna naar de twee slotakkoorden in C-majeur (dominant → tonica).",
     sv: "Lyssna först på tonikan, sedan på de två slutackorden i C-dur (dominant → tonika).",
     no: "Lytt først til tonika og deretter de to sluttakkordene i C-dur (dominant → tonika).",
-    el: "Άκου πρώτα τη θεμέλιο και μετά τις δύο συγχορδίες κατάληξης σε Ντο μείζονα (δεσπόζουσα → τονική)."
+    el: "Άκου πρώτα την τονική και μετά τις δύο συγχορδίες κατάληξης σε Ντο μείζονα (δεσπόζουσα → τονική)."
   },
   "Beide Symbole eintragen": {
     fr: "Saisir les deux symboles",
@@ -26109,7 +26109,7 @@ registerColocatedPhrases({
     nl: "Eerst tonica en hele progressie beluisteren, dan positie voor positie invullen.",
     sv: "Lyssna först på tonikan och hela följden och skriv sedan in plats för plats.",
     no: "Lytt til tonika og hele rekken først, og fyll deretter inn posisjon for posisjon.",
-    el: "Άκου πρώτα τη θεμέλιο και όλη τη διαδοχή και μετά συμπλήρωνε θέση θέση."
+    el: "Άκου πρώτα την τονική και όλη τη διαδοχή και μετά συμπλήρωνε θέση θέση."
   },
   "Nutze bei Bedarf die Hilfe für Bass oder Außenstimmen.": {
     fr: "Utilise l'aide pour la basse ou les voix extrêmes si besoin.",

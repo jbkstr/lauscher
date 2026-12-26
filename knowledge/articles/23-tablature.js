@@ -989,8 +989,8 @@ registerArticle({
           <h4>Το παράδειγμά μας</h4>
           <p>Έτσι γράφει το ριφ η ταμπλατούρα. Στο παίξιμο ένα σημείο ακούγεται διαφορετικό. Το βρίσκεις πριν συνεχίσεις;</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως είναι γραμμένο</span></button>
-            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίζεται</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως γράφει</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίχτηκε</span></button>
           </div>
         </div>
 
@@ -1031,8 +1031,8 @@ registerArticle({
           <h4>Η λύση</h4>
           <p>Λάθος ήταν η τρίτη νότα: στην ταμπλατούρα γράφει τάστο 2 στη χορδή λα, αλλά παίζεται το τάστο 3.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως είναι γραμμένο</span></button>
-            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίζεται</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως γράφει</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίχτηκε</span></button>
           </div>
         </div>
 

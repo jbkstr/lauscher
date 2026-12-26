@@ -73,7 +73,7 @@ The **Tools** tab holds standalone utilities:
 
 ## Knowledge Hub
 
-The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 12 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
+The **Knowledge** tab contains interactive theory modules with playable audio examples — including intervals, chords, cadences, **counterpoint**, **intonation**, sound physics, solfège, rhythm (with an interactive **Rhythm Wheel**), modes, keys, note names & octaves, circle of fifths, notation and guitar and bass tablature — plus an **Instruments** encyclopedia (8 families with pitch-range charts, A/B listening comparisons and multi-instrument ensemble demos) and a notation symbol reference, all in 14 languages. Direct *"Why does this sound like that?"* and *"Train your ear now"* bridges connect theory and exercises.
 
 ---
 
@@ -89,7 +89,7 @@ The **Knowledge** tab contains interactive theory modules with playable audio ex
 
 ## Languages, Themes & Account
 
-- **12 languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Svenska, Türkçe, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
+- **14 languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Norsk, Polski, Svenska, Türkçe, Ελληνικά, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
 - **Themes:** 5 standard themes (*Forest Glade*, *Morning Dew*, *Dusk*, *Ambient*, *Metal*) + **4 unlockable milestone bonus themes** (*Concert Hall*, *Midnight*, *Analog Studio*, *Sound Cosmos*) + **4 color vision themes** (*Red-weak*, *Green-weak*, *Blue-weak*, *No color*), each with light/dark/system modes, plus 3 custom theme slots.
 - **Account:** musician profile, role, weekly goal, break reminder, milestones and musician titles.
 - **Stored on your device:** profile, practice progress and settings are kept in `localStorage` and are not sent to the developer. The web version also caches its files for offline use, and the native apps keep a backup copy in the app's own storage. Device backups may include app data. See the [privacy policy](https://jbkstr.github.io/lauscher/privacy.html?lang=en) and [legal notice](https://jbkstr.github.io/lauscher/imprint.html?lang=en). Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.

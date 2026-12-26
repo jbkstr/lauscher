@@ -18,7 +18,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "لِڈین (Lydian • ٹھاٹ کلیان)",
       "ar": "ليدي (Lydian)",
       sv: "Lydisk",
-      el: "Λυδικός"
+      el: "Λύδιος"
     }),
     family: "major",
     familyLabel: text({
@@ -339,7 +339,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "مکسولیڈین (Mixolydian • ٹھاٹ کھماج)",
       "ar": "ميكسوليدي (Mixolydian)",
       sv: "Mixolydisk",
-      el: "Μιξολυδικός"
+      el: "Μιξολύδιος"
     }),
     family: "major",
     familyLabel: text({
@@ -507,7 +507,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "ڈورین (Dorian • ٹھاٹ کافی)",
       "ar": "دوري (Dorian)",
       sv: "Dorisk",
-      el: "Δωρικός"
+      el: "Δώριος"
     }),
     family: "minor",
     familyLabel: text({
@@ -843,7 +843,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "فریجین (Phrygian • ٹھاٹ بھیرویں)",
       "ar": "فريجي (Phrygian)",
       sv: "Frygisk",
-      el: "Φρυγικός"
+      el: "Φρύγιος"
     }),
     family: "minor",
     familyLabel: text({
@@ -1011,7 +1011,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ur": "لوکرین (Locrian)",
       "ar": "لوكري (Locrian)",
       sv: "Lokrisk",
-      el: "Λοκρικός"
+      el: "Λόκριος"
     }),
     family: "minor",
     familyLabel: text({

@@ -19,7 +19,7 @@ registerArticle({
     "ur": "جاز فریزنگ اور سوئنگ",
     "ar": "صياغة الجاز والسوينغ",
     sv: "Jazzfrasering och swing",
-    el: "Φρασεολογία της τζαζ και σουίνγκ"
+    el: "Φρασεολογία της τζαζ και swing"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -35,7 +35,7 @@ registerArticle({
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
     "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ",
     sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar",
-    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή σουίνγκ όγδοα"
+    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα"
   }),
   tag: text({
     "de": "Jazz & Melodie",

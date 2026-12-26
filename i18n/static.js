@@ -1698,7 +1698,7 @@ registerColocatedStatic({
     nl: "Stijgend, dalend & harmonisch",
     sv: "Uppåt, nedåt och harmoniskt",
     no: "Oppover, nedover og harmonisk",
-    el: "Προς τα πάνω, προς τα κάτω και αρμονικά"
+    el: "Πάνω, κάτω και αρμονικά"
   },
   "home.catChords": {
     de: "Akkorde",
@@ -1730,7 +1730,7 @@ registerColocatedStatic({
     nl: "Arpeggio's, blokakkoorden, omkeringen",
     sv: "Arpeggion, hela ackord, omvändningar",
     no: "Arpeggioer, samklanger, omvendinger",
-    el: "Αρπισμοί, ταυτόχρονες συγχορδίες, αναστροφές"
+    el: "Αρπισμοί, συνηχήσεις, αναστροφές"
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
@@ -1938,7 +1938,7 @@ registerColocatedStatic({
     nl: "Noten lezen, dictees & tabulatuur",
     sv: "Notläsning, diktat och tabulatur",
     no: "Notelesing, diktat og tabulatur",
-    el: "Ανάγνωση νοτών, υπαγόρευση και ταμπλατούρα"
+    el: "Ανάγνωση, υπαγόρευση, ταμπλατούρα"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -6322,7 +6322,7 @@ registerColocatedStatic({
     nl: "Opgeslagen op",
     sv: "Sparad den",
     no: "Lagret",
-    el: "Αποθηκεύτηκε στις"
+    el: "Ημερομηνία"
   },
   "profileImport.examsLabel": {
     de: "Prüfungen",
@@ -6418,7 +6418,7 @@ registerColocatedStatic({
     nl: "Laden & vervangen",
     sv: "Läs in och ersätt",
     no: "Last inn og erstatt",
-    el: "Φόρτωση και αντικατάσταση"
+    el: "Αντικατάσταση"
   },
   "space.resetBtn": {
     de: "Profil zurücksetzen",
@@ -8706,7 +8706,7 @@ registerColocatedStatic({
     nl: "Neuriepauze na het afspelen (3 sec.)",
     sv: "Nynnpaus efter uppspelningen (3 sek.)",
     no: "Nynnepause etter avspilling (3 sek.)",
-    el: "Παύση για μουρμούρισμα μετά την αναπαραγωγή (3 δευτ.)"
+    el: "Παύση για μουρμούρισμα μετά την αναπαραγωγή (3 δευτ.)"
   },
   "settings.autoNextOn": {
     de: "Ein",
@@ -9282,7 +9282,7 @@ registerColocatedStatic({
     nl: "Jazz",
     sv: "Jazz",
     no: "Jazz",
-    el: "Jazz"
+    el: "Τζαζ"
   },
   "settings.themeAmbient": {
     de: "Ambient",
@@ -9346,7 +9346,7 @@ registerColocatedStatic({
     nl: "Middernacht-jazz",
     sv: "Midnattsjazz",
     no: "Midnatts-jazz",
-    el: "Jazz τα μεσάνυχτα"
+    el: "Τζαζ τα μεσάνυχτα"
   },
   "settings.themeStudio": {
     de: "Analog-Studio",
@@ -9922,7 +9922,7 @@ registerColocatedStatic({
     nl: "Jazz • Licht",
     sv: "Jazz • Ljust",
     no: "Jazz • Lys",
-    el: "Jazz • Φωτεινό"
+    el: "Τζαζ • Φωτεινό"
   },
   "space.tplDuskDark": {
     de: "Jazz • Dunkel",
@@ -9938,7 +9938,7 @@ registerColocatedStatic({
     nl: "Jazz • Donker",
     sv: "Jazz • Mörkt",
     no: "Jazz • Mørk",
-    el: "Jazz • Σκοτεινό"
+    el: "Τζαζ • Σκοτεινό"
   },
   "space.tplAmbientLight": {
     de: "Ambient • Hell",
@@ -11938,7 +11938,7 @@ registerColocatedStatic({
     nl: "Neuriepauze (3 sec.)",
     sv: "Nynnpaus (3 sek.)",
     no: "Nynnepause (3 sek.)",
-    el: "Παύση για μουρμούρισμα (3 δευτ.)"
+    el: "Παύση για μουρμούρισμα (3 δευτ.)"
   },
   "settings.singPauseSub": {
     de: "Kurze Pause nach dem Abspielen",
@@ -13634,7 +13634,7 @@ registerColocatedStatic({
     nl: "Ontdekkersmodus",
     sv: "Upptäckarläge",
     no: "Utforsker-modus",
-    el: "Λειτουργία εξερεύνησης"
+    el: "Εξερεύνηση"
   },
   "explorer.settingsHeading": {
     de: "Entdecker-Modus (Kinder & Einsteiger)",

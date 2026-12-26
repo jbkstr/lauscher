@@ -3010,11 +3010,11 @@ registerRenderers("physics", {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>Hertz (Hz) = ταχύτητα</strong>
-          <span>Τα <code>65 Hz</code> (το χαμηλό <code>Ντο2</code>) πάλλονται 65 φορές το δευτερόλεπτο, ένα κύμα αέρα με μήκος <strong>5,24 μέτρα</strong>! Στα <code>440 Hz</code> (<code>Λα4</code>) το κύμα έχει μήκος μόλις <strong>78 εκατοστά</strong>.</span>
+          <span>Τα <code>65 Hz</code> (το χαμηλό <code>Ντο2</code>) πάλλονται 65 φορές το δευτερόλεπτο, ένα κύμα αέρα με μήκος <strong>5,24 μέτρα</strong>! Στα <code>440 Hz</code> (<code>Λα4</code>) το κύμα έχει μήκος μόλις <strong>78 εκατοστά</strong>.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Οκτάβα = διπλάσια ταχύτητα</strong>
-          <span>Το αυτί σου ακούει αναλογίες, όχι σκέτα Hz: τα πηδήματα <code>220 → 440 Hz</code> (+220 Hz) και <code>440 → 880 Hz</code> (+440 Hz) μοιάζουν με ακριβώς το ίδιο βήμα, 2:1!</span>
+          <span>Το αυτί σου ακούει αναλογίες, όχι σκέτα Hz: τα πηδήματα <code>220 → 440 Hz</code> (+220 Hz) και <code>440 → 880 Hz</code> (+440 Hz) μοιάζουν με ακριβώς το ίδιο βήμα, 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Πλάτος = ένταση</strong>
@@ -3027,7 +3027,7 @@ registerRenderers("physics", {
       </div>
 
       <div class="k-meta-box">
-        <strong>Άκου: πηδήματα οκτάβας και σχήματα κύματος στο Ντο4 (261,6 Hz):</strong>
+        <strong>Άκου: πηδήματα οκτάβας και σχήματα κύματος στο Ντο4 (261,6 Hz):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
           <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Καθαρό ημίτονο</button>
@@ -3078,19 +3078,19 @@ registerRenderers("physics", {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Υπομπάσα και μπάσα (20 – 250 Hz)</strong>
+          <strong>Υπομπάσα και μπάσα (20 – 250 Hz)</strong>
           <span>Kick, γραμμές μπάσου, χαμηλό θεμέλιο. Μακριά κύματα που συχνά τα νιώθεις στο στήθος πριν τα ακούσεις συνειδητά.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Μεσαία και ζεστασιά (250 Hz – 2 kHz)</strong>
+          <strong>Μεσαία και ζεστασιά (250 Hz – 2 kHz)</strong>
           <span>Φωνή, σώμα του πιάνου, συγχορδίες κιθάρας. Εδώ χτίζεται η πληρότητα. Με υπερβολή ακούγεται σαν μέσα από κουτί.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Παρουσία και δάγκωμα (2 – 6 kHz)</strong>
+          <strong>Παρουσία και δάγκωμα (2 – 6 kHz)</strong>
           <span>Σύμφωνα («τ», «κ»), κλικ της πένας, σκάσιμο του snare. Εδώ το ανθρώπινο αυτί είναι ιδιαίτερα ευαίσθητο.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Αέρας και λάμψη (6 – 20 kHz)</strong>
+          <strong>Αέρας και λάμψη (6 – 20 kHz)</strong>
           <span>Θρόισμα των πιατινιών, ανάσα της φωνής, λεπτή λάμψη ως το πάνω όριο της ανθρώπινης ακοής.</span>
         </div>
       </div>
@@ -3145,7 +3145,7 @@ registerRenderers("physics", {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <p class="k-meta-text"><strong>Γιατί η μείζονα ακούγεται τόσο γειωμένη:</strong> Οι αρμονικοί <strong>4 : 5 : 6</strong> σχηματίζουν από μόνοι τους μια φωτεινή μείζονα συγχορδία ήδη χαμηλά στη σειρά. Μια καθαρή ελάσσονα κρύβεται πολύ πιο ψηλά, στο <strong>10 : 12 : 15</strong>!</p>
+        <p class="k-meta-text"><strong>Γιατί η μείζονα ακούγεται τόσο γειωμένη:</strong> Οι αρμονικοί <strong>4 : 5 : 6</strong> σχηματίζουν από μόνοι τους μια φωτεινή μείζονα συγχορδία ήδη χαμηλά στη σειρά. Μια καθαρή ελάσσονα κρύβεται πολύ πιο ψηλά, στο <strong>10 : 12 : 15</strong>!</p>
       </div>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_EL.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Όλη η σειρά (1–12)</button>
@@ -3164,24 +3164,24 @@ registerRenderers("physics", {
         Παίξε δύο χορδές κουρδισμένες σχεδόν ίδια: οι κορυφές των κυμάτων για λίγο συμπίπτουν (διπλάσια δύναμη) και μετά συγκρούονται ανάποδα (πιο σιγά). Αυτός ο αργός παλμός «ουά-ουά-ουά» λέγεται <strong>διακρότημα</strong>. Οι παλμοί που ακούς σε κάθε δευτερόλεπτο είναι ακριβώς η <strong>διαφορά σε Hz</strong> ανάμεσα στις νότες. Μόλις κουρδίσουν, το τρεμόπαιγμα εξαφανίζεται!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ακίνητο)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 παλμοί/δευτ.)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · γρήγορο τρέμουλο)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · τραχιά τριβή)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ακίνητο)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 παλμοί/δευτ.)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · γρήγορο τρέμουλο)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · τραχιά τριβή)</button>
       </div>
     </article>
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">6. Κούρδισμα και ο συμβιβασμός του πιάνου</span>
-        <span class="k-ratio-chip">Διαφορά +23,5 σεντς</span>
+        <span class="k-ratio-chip">Διαφορά +23,5 σεντς</span>
       </div>
       <h4>Γιατί κανένα πιάνο στον κόσμο δεν είναι «απόλυτα καθαρό»</h4>
       <p>
-        Ένα παράξενο παιχνίδι των μαθηματικών: αν στοιβάξεις 12 φυσικές πέμπτες (3:2), ξεπερνάς τις 7 οκτάβες κατά περίπου <strong>23,5 σεντς</strong>! Αν κουρδίσεις ένα πιάνο απόλυτα καθαρά για τη Ντο μείζονα, μακρινές τονικότητες όπως η Φα♯ μείζονα ακούγονται οδυνηρά ξεκούρδιστες.
+        Ένα παράξενο παιχνίδι των μαθηματικών: αν στοιβάξεις 12 φυσικές πέμπτες (3:2), ξεπερνάς τις 7 οκτάβες κατά περίπου <strong>23,5 σεντς</strong>! Αν κουρδίσεις ένα πιάνο απόλυτα καθαρά για τη Ντο μείζονα, μακρινές τονικότητες όπως η Φα♯ μείζονα ακούγονται οδυνηρά ξεκούρδιστες.
       </p>
       <p>
-        Η έξυπνη λύση πίσω από τη σημερινή μουσική είναι το <strong>συγκερασμένο κούρδισμα</strong>: η οκτάβα χωρίζεται σε 12 απολύτως ίσα μικρά βήματα. Έτσι κάθε τραγούδι λειτουργεί σε κάθε τονικότητα, αν και η μεγάλη τρίτη του πιάνου (ντο–μι) είναι <strong>14 σεντς πιο ψηλή</strong> από τη φυσική. Σύγκρινε το θεωρητικό φυσικό κούρδισμα με αληθινά δείγματα πιάνου από το στούντιο:
+        Η έξυπνη λύση πίσω από τη σημερινή μουσική είναι το <strong>συγκερασμένο κούρδισμα</strong>: η οκτάβα χωρίζεται σε 12 απολύτως ίσα μικρά βήματα. Έτσι κάθε τραγούδι λειτουργεί σε κάθε τονικότητα, αν και η μεγάλη τρίτη του πιάνου (ντο–μι) είναι <strong>14 σεντς πιο ψηλή</strong> από τη φυσική. Σύγκρινε το θεωρητικό φυσικό κούρδισμα με αληθινά δείγματα πιάνου από το στούντιο:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

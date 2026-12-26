@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Griechisch (el) als 14. Sprache** · Account 1 · Zweig `claude/project-thread-wqxlyx`. Fertig: Sprachprofil und 128 Begriffe als Entwurf im Glossar, griechische Zeichen für Lauscher Sans samt Lizenzhinweis. Fehlt: Freigabe des Entwurfs durch Jens, Sprache aktivieren, App-Texte, Wissen, Didaktik-Prüfung.
+- **Griechisch (el) als 14. Sprache** · Account 1 · Zweig `claude/project-thread-wqxlyx`. Fertig: Glossar freigegeben, alle App- und Wissenstexte übersetzt und eingebaut, Sprache aktiv, Schrift mit griechischen Zeichen. Fehlt: Didaktik-Prüfung, Prüfung im Browser, Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

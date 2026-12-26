@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.63.0-beta-b82-1eb4b33db644";
+const CACHE_NAME = "lauscher-0.63.0-beta-b82-c6ee06fd1cf4";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -182,7 +182,7 @@ const PRECACHE_KEYS = {
   "./i18n.js": "./i18n.js?h=d3af45f2a9cd",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=84f066cbfef0",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=fcbadf4e7930",
-  "./knowledge.js": "./knowledge.js?h=4e03caa68f3e",
+  "./knowledge.js": "./knowledge.js?h=c24c9c5ad718",
   "./version.js": "./version.js?h=787278701573",
   "./js/music-utils.js": "./js/music-utils.js?h=8f7db72d614c",
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=cce52a57df2d",
@@ -321,7 +321,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=fcd632b65856",
   "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=502e1f839ae9",
   "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=757fac81e5b8",
-  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=83ec16aa44b1",
+  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=8e0194555e36",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=a76a7405aaf6",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=630c4dc882d3",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=d858ccb5dff3",
@@ -335,7 +335,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-ur.js": "./knowledge/dist/knowledge-ur.js?h=97e5e32ad402",
   "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=5704e32225b9",
   "./knowledge/dist/knowledge-sv.js": "./knowledge/dist/knowledge-sv.js?h=42722526dc08",
-  "./knowledge/dist/knowledge-el.js": "./knowledge/dist/knowledge-el.js?h=0ab0f246dbc0",
+  "./knowledge/dist/knowledge-el.js": "./knowledge/dist/knowledge-el.js?h=2831621b4d6b",
   "./legal.js": "./legal.js?h=b2e6ddd0b7ee",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",

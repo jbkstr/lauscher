@@ -288,7 +288,7 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "ur": "پاؤں سے کنٹرول ہونے والی دو جھانجھیں (ہائی ہیٹ) آٹھویں یا سولہویں تقسیم گنتی ہیں۔ رائڈ سمبل جاز سوئنگ اٹھاتا ہے اور کریش کورس کی شروعات چمکاتا ہے۔",
       "ar": "صنجان يُتحكم بهما بالقدم (الهاي-هات) يقسّمان الإيقاع بسلاسة إلى أثمان أو أجزاء من ستة عشر. يحمل صنج الرايد الكبير تمايل الجاز (swing)، بينما تُشعل صنوج الكراش مداخل اللازمة.",
       sv: "Två cymbaler som styrs med foten (hi-hat) tickar flytande åttondelar eller sextondelar. Den stora ridecymbalen bär jazzens skimrande swing, och crashcymbaler tänder refrängens första slag.",
-      el: "Δύο πιατίνια με πεντάλ (hi-hat) μετρούν συνεχή όγδοα ή δέκατα έκτα. Το μεγάλο ride κρατά το λαμπερό σουίνγκ της τζαζ, ενώ τα crash ανάβουν την αρχή του ρεφρέν."
+      el: "Δύο πιατίνια με πεντάλ (hi-hat) μετρούν συνεχή όγδοα ή δέκατα έκτα. Το μεγάλο ride κρατά το λαμπερό swing της τζαζ, ενώ τα crash ανάβουν την αρχή του ρεφρέν."
     }),
     rhythmKey: "inst-hat",
     btnLabel: text({

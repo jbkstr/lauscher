@@ -5388,7 +5388,7 @@ registerColocatedPhrases({
     sv: "Mollblues",
     no: "Mollblues",
     nl: "Mineurblues",
-    el: "Ελάσσονα blues"
+    el: "Ελάσσονα μπλουζ"
   },
   "Dur-Blues": {
     fr: "Blues majeur",
@@ -5402,7 +5402,7 @@ registerColocatedPhrases({
     sv: "Durblues",
     no: "Durblues",
     nl: "Majeurblues",
-    el: "Μείζονα blues"
+    el: "Μείζονα μπλουζ"
   },
   "Dur (Ionisch)": {
     fr: "Majeur (Ionien)",
@@ -5466,7 +5466,7 @@ registerColocatedPhrases({
     sv: "Frygisk dominant",
     no: "Frygisk dominant",
     nl: "Frygisch dominant",
-    el: "Φρυγικός με μεγάλη τρίτη"
+    el: "Φρύγιος με μεγάλη τρίτη"
   },
   "Nashville-Zahlensystem": {
     fr: "Système numérique de Nashville",
@@ -6429,7 +6429,7 @@ registerColocatedPhrases({
     sv: "4–7–8-avslappning, Farinellis andningsstege (4–10 s), lång väsande utandning (upp till 20 s) och stödövning",
     no: "4–7–8-avspenning, Farinelli-pustetrapp (4–10 s), lang s-utpust (opptil 20 s) & øvelse i støttet luftstrøm",
     nl: "4–7–8-ontspanning, Farinelli-ademladder (4–10 s), lange sis-uitademing (tot 20 s) & oefening in gesteunde ademstroom",
-    el: "Χαλάρωση 4–7–8, αναπνευστική σκάλα του Φαρινέλι (4–10 δευτ.), μακριά εκπνοή με σφύριγμα (έως 20 δευτ.) και άσκηση στήριξης"
+    el: "Χαλάρωση 4–7–8, αναπνευστική σκάλα του Φαρινέλι (4–10 δευτ.), μακριά εκπνοή με σφύριγμα (έως 20 δευτ.) και άσκηση στήριξης"
   },
   "Sirenen & Register-Flow": {
     fr: "Sirènes & passage de registres",
@@ -6499,7 +6499,7 @@ registerColocatedPhrases({
     sv: "Lugnar pulsen och den höga andningen före sången: andas in lugnt i 4 s, håll avspänt i 7 s, låt luften strömma mjukt ut i 8 s.",
     no: "Roer ned pulsen og høy pust før du synger: pust rolig inn i 4 s, hold avspent i 7 s, slipp mykt ut i 8 s.",
     nl: "Kalmeert je hartslag en hoge ademhaling voor het zingen: 4 s rustig inademen, 7 s ontspannen vasthouden, 8 s zacht laten wegstromen.",
-    el: "Ηρεμεί τον παλμό και την ψηλή αναπνοή πριν από το τραγούδι: 4 δευτ. ήρεμη εισπνοή, 7 δευτ. χαλαρό κράτημα, 8 δευτ. απαλή εκπνοή."
+    el: "Ηρεμεί τον παλμό και την ψηλή αναπνοή πριν από το τραγούδι: 4 δευτ. ήρεμη εισπνοή, 7 δευτ. χαλαρό κράτημα, 8 δευτ. απαλή εκπνοή."
   },
   "4 s ruhig durch die Nase in den Bauch": {
     fr: "4 s calme par le nez vers le ventre",
@@ -6513,7 +6513,7 @@ registerColocatedPhrases({
     sv: "4 s lugnt genom näsan ner i magen",
     no: "4 s rolig gjennom nesen ned i magen",
     nl: "4 s rustig door je neus naar je buik",
-    el: "4 δευτ. ήρεμα από τη μύτη στην κοιλιά"
+    el: "4 δευτ. ήρεμα από τη μύτη στην κοιλιά"
   },
   "7 s weit und entspannt halten – kein Druck": {
     fr: "7 s retenir souplement sans pression",
@@ -6527,7 +6527,7 @@ registerColocatedPhrases({
     sv: "7 s vitt och avspänt – ingen press",
     no: "7 s hold vidt og avspent – uten press",
     nl: "7 s ruim en ontspannen vasthouden – geen druk",
-    el: "7 δευτ. κράτα ανοιχτά και χαλαρά, χωρίς πίεση"
+    el: "7 δευτ. κράτα ανοιχτά και χαλαρά, χωρίς πίεση"
   },
   "8 s sanft und gleichmäßig auf ffff / ssss": {
     fr: "8 s d’expiration douce et régulière sur ffff / ssss",
@@ -6541,7 +6541,7 @@ registerColocatedPhrases({
     sv: "8 s mjukt och jämnt på ffff / ssss",
     no: "8 s mykt og jevnt på ffff / ssss",
     nl: "8 s zacht en gelijkmatig op ffff / ssss",
-    el: "8 δευτ. απαλά και ομοιόμορφα με φφφφ / σσσσ"
+    el: "8 δευτ. απαλά και ομοιόμορφα με φφφφ / σσσσ"
   },
   "Schultern & Bauchdecke komplett lösen": {
     fr: "Relâcher complètement épaules et ventre",
@@ -6583,7 +6583,7 @@ registerColocatedPhrases({
     sv: "4 → 6 → 8 → 10 sek.",
     no: "4 → 6 → 8 → 10 sek.",
     nl: "4 → 6 → 8 → 10 sec.",
-    el: "4 → 6 → 8 → 10 δευτ."
+    el: "4 → 6 → 8 → 10 δευτ."
   },
   "Klassische Sänger-Steigerung: Einatmen, Rippen offen halten und Ausströmen werden jede Runde 2 Sekunden länger.": {
     fr: "Exercice classique des chanteurs : inspiration, suspension des côtes et expiration gagnent 2 s à chaque tour.",
@@ -6616,7 +6616,7 @@ registerColocatedPhrases({
     sv: "Andas in jämnt ut i sidorna i 4 s",
     no: "4 s jevn innpust helt ut i sidene",
     nl: "4 s gelijkmatig inademen tot in je flanken",
-    el: "4 δευτ. ομοιόμορφη εισπνοή ως τα πλευρά"
+    el: "4 δευτ. ομοιόμορφη εισπνοή ως τα πλευρά"
   },
   "4 s Rippen weit & Kehlkopf offen halten": {
     fr: "4 s garder les côtes larges et la gorge ouverte",
@@ -6630,7 +6630,7 @@ registerColocatedPhrases({
     sv: "4 s vida revben och öppet struphuvud",
     no: "4 s hold ribbeina vide & halsen åpen",
     nl: "4 s ribben wijd & keel open houden",
-    el: "4 δευτ. πλευρά ανοιχτά και λάρυγγας ελεύθερος"
+    el: "4 δευτ. πλευρά ανοιχτά και λάρυγγας ελεύθερος"
   },
   "4 s ruhiger Luftstrom auf ssss": {
     fr: "4 s de flux d’air régulier sur ssss",
@@ -6644,7 +6644,7 @@ registerColocatedPhrases({
     sv: "4 s lugn luftström på ssss",
     no: "4 s rolig luftstrøm på ssss",
     nl: "4 s rustige luchtstroom op ssss",
-    el: "4 δευτ. ήρεμη ροή αέρα με σσσσ"
+    el: "4 δευτ. ήρεμη ροή αέρα με σσσσ"
   },
   "Kurz entspannen vor der nächsten Stufe": {
     fr: "Relâcher brièvement avant le palier suivant",
@@ -6672,7 +6672,7 @@ registerColocatedPhrases({
     sv: "Fyll på långsamt och kontrollerat i 6 s",
     no: "6 s langsom og kontrollert innpust",
     nl: "6 s langzaam en gedoseerd inademen",
-    el: "6 δευτ. γέμισε αργά και με μέτρο"
+    el: "6 δευτ. γέμισε αργά και με μέτρο"
   },
   "6 s ruhig aufgespannt bleiben": {
     fr: "6 s rester ouvert et détendu",
@@ -6686,7 +6686,7 @@ registerColocatedPhrases({
     sv: "6 s lugnt och vidgat",
     no: "6 s bli rolig utvidet",
     nl: "6 s rustig verwijd blijven",
-    el: "6 δευτ. μείνε ήρεμα με ανοιχτά πλευρά"
+    el: "6 δευτ. μείνε ήρεμα με ανοιχτά πλευρά"
   },
   "6 s fein dosiert auf ssss ausströmen": {
     fr: "6 s d’expiration contrôlée sur ssss",
@@ -6700,7 +6700,7 @@ registerColocatedPhrases({
     sv: "Låt luften strömma fint på ssss i 6 s",
     no: "6 s jevn, kontrollert utpust på ssss",
     nl: "6 s fijn gedoseerd uitademen op ssss",
-    el: "6 δευτ. λεπτή, ελεγχόμενη εκπνοή με σσσσ"
+    el: "6 δευτ. λεπτή, ελεγχόμενη εκπνοή με σσσσ"
   },
   "Bauchdecke weich fallen lassen": {
     fr: "Laisser le ventre se relâcher doucement",
@@ -6728,7 +6728,7 @@ registerColocatedPhrases({
     sv: "Fördela väl i 8 s – bli inte full för tidigt",
     no: "8 s fordel luften godt – ikke bli full for tidlig",
     nl: "8 s goed verdelen – niet te vroeg vol zitten",
-    el: "8 δευτ. μοίρασε καλά τον αέρα, μη γεμίσεις πολύ νωρίς"
+    el: "8 δευτ. μοίρασε καλά τον αέρα, μη γεμίσεις πολύ νωρίς"
   },
   "8 s offen halten ohne den Hals zu schließen": {
     fr: "8 s maintenir ouvert sans fermer la gorge",
@@ -6742,7 +6742,7 @@ registerColocatedPhrases({
     sv: "8 s öppet utan att stänga halsen",
     no: "8 s hold åpent uten å lukke halsen",
     nl: "8 s open houden zonder je keel te sluiten",
-    el: "8 δευτ. κράτα ανοιχτά χωρίς να κλείνει ο λαιμός"
+    el: "8 δευτ. κράτα ανοιχτά χωρίς να κλείνει ο λαιμός"
   },
   "8 s konstanter Stützstrom auf ssss": {
     fr: "8 s de soutien constant sur ssss",
@@ -6756,7 +6756,7 @@ registerColocatedPhrases({
     sv: "8 s jämn stödström på ssss",
     no: "8 s jevn, støttet luftstrøm på ssss",
     nl: "8 s constante, gesteunde luchtstroom op ssss",
-    el: "8 δευτ. σταθερή ροή στήριξης με σσσσ"
+    el: "8 δευτ. σταθερή ροή στήριξης με σσσσ"
   },
   "Kurz nachatmen für die Finalrunde": {
     fr: "Respirer librement avant le dernier tour",
@@ -6784,7 +6784,7 @@ registerColocatedPhrases({
     sv: "10 s ytterst lugnt ut i rygg och sidor",
     no: "10 s helt rolig ut i rygg & sider",
     nl: "10 s heel rustig tot in je rug & flanken",
-    el: "10 δευτ. πολύ ήρεμα ως την πλάτη και τα πλευρά"
+    el: "10 δευτ. πολύ ήρεμα ως την πλάτη και τα πλευρά"
   },
   "10 s Weite halten – Gesicht bleibt weich": {
     fr: "10 s garder l’espace — visage détendu",
@@ -6798,7 +6798,7 @@ registerColocatedPhrases({
     sv: "Håll vidden i 10 s – ansiktet är mjukt",
     no: "10 s hold vidden – ansiktet forblir mykt",
     nl: "10 s wijd houden – je gezicht blijft zacht",
-    el: "10 δευτ. κράτα το άνοιγμα, το πρόσωπο μένει χαλαρό"
+    el: "10 δευτ. κράτα το άνοιγμα, το πρόσωπο μένει χαλαρό"
   },
   "10 s gleichmäßig bis zum letzten Moment": {
     fr: "10 s régulier jusqu’à la dernière seconde",
@@ -6812,7 +6812,7 @@ registerColocatedPhrases({
     sv: "10 s jämnt ända till sista stund",
     no: "10 s jevnt helt til siste slutt",
     nl: "10 s gelijkmatig tot het laatste moment",
-    el: "10 δευτ. ομοιόμορφα ως την τελευταία στιγμή"
+    el: "10 δευτ. ομοιόμορφα ως την τελευταία στιγμή"
   },
   "Stark! Tief durchatmen und lösen": {
     fr: "Bravo ! Respire librement et relâche",
@@ -6854,7 +6854,7 @@ registerColocatedPhrases({
     sv: "8 → 12 → 16 → 20 sek.",
     no: "8 → 12 → 16 → 20 sek.",
     nl: "8 → 12 → 16 → 20 sec.",
-    el: "8 → 12 → 16 → 20 δευτ."
+    el: "8 → 12 → 16 → 20 δευτ."
   },
   "Kurz und reflexartig einatmen (2 s), dann auf „ssss“ möglichst lange und gleichmäßig ohne Druckverlust ausströmen.": {
     fr: "Inspiration courte et réflexe (2 s), puis souffle long et constant sur « ssss » sans faiblir.",
@@ -6868,12 +6868,12 @@ registerColocatedPhrases({
     sv: "Andas in kort och reflexmässigt (2 s) och låt sedan luften strömma ut på ”ssss” så länge och jämnt som möjligt utan att tappa trycket.",
     no: "Pust raskt og avspent inn (2 s), og slipp så luften ut på «ssss» så lenge og jevnt du kan uten å miste trykket.",
     nl: "Adem kort en vanzelf in (2 s) en laat de lucht daarna zo lang en gelijkmatig mogelijk wegstromen op “ssss”, zonder drukverlies.",
-    el: "Σύντομη, αντανακλαστική εισπνοή (2 δευτ.) και μετά εκπνοή με «σσσσ», όσο πιο μακριά και ομοιόμορφη γίνεται, χωρίς να πέφτει η πίεση."
+    el: "Σύντομη, αντανακλαστική εισπνοή (2 δευτ.) και μετά εκπνοή με «σσσσ», όσο πιο μακριά και ομοιόμορφη γίνεται, χωρίς να πέφτει η πίεση."
   },
-  "Ausdauer 8 s": { fr: "Endurance 8 s", es: "Resistencia 8 s", it: "Tenuta 8 s", pl: "Wytrzymałość 8 s", uk: "Витримка 8 с", ur: "برداشت 8 سیکنڈ", tr: "Dayanıklılık 8 sn", ar: "تحمّل 8 ثوانٍ", sv: "Uthållighet 8 s", no: "Utholdenhet 8 s", nl: "Uithouding 8 s", el: "Αντοχή 8 δευτ." },
-  "Ausdauer 12 s": { fr: "Endurance 12 s", es: "Resistencia 12 s", it: "Tenuta 12 s", pl: "Wytrzymałość 12 s", uk: "Витримка 12 с", ur: "برداشت 12 سیکنڈ", tr: "Dayanıklılık 12 sn", ar: "تحمّل 12 ثانية", sv: "Uthållighet 12 s", no: "Utholdenhet 12 s", nl: "Uithouding 12 s", el: "Αντοχή 12 δευτ." },
-  "Ausdauer 16 s": { fr: "Endurance 16 s", es: "Resistencia 16 s", it: "Tenuta 16 s", pl: "Wytrzymałość 16 s", uk: "Витримка 16 с", ur: "برداشت 16 سیکنڈ", tr: "Dayanıklılık 16 sn", ar: "تحمّل 16 ثانية", sv: "Uthållighet 16 s", no: "Utholdenhet 16 s", nl: "Uithouding 16 s", el: "Αντοχή 16 δευτ." },
-  "Ausdauer 20 s": { fr: "Endurance 20 s", es: "Resistencia 20 s", it: "Tenuta 20 s", pl: "Wytrzymałość 20 s", uk: "Витримка 20 с", ur: "برداشت 20 سیکنڈ", tr: "Dayanıklılık 20 sn", ar: "تحمّل 20 ثانية", sv: "Uthållighet 20 s", no: "Utholdenhet 20 s", nl: "Uithouding 20 s", el: "Αντοχή 20 δευτ." },
+  "Ausdauer 8 s": { fr: "Endurance 8 s", es: "Resistencia 8 s", it: "Tenuta 8 s", pl: "Wytrzymałość 8 s", uk: "Витримка 8 с", ur: "برداشت 8 سیکنڈ", tr: "Dayanıklılık 8 sn", ar: "تحمّل 8 ثوانٍ", sv: "Uthållighet 8 s", no: "Utholdenhet 8 s", nl: "Uithouding 8 s", el: "Αντοχή 8 δευτ." },
+  "Ausdauer 12 s": { fr: "Endurance 12 s", es: "Resistencia 12 s", it: "Tenuta 12 s", pl: "Wytrzymałość 12 s", uk: "Витримка 12 с", ur: "برداشت 12 سیکنڈ", tr: "Dayanıklılık 12 sn", ar: "تحمّل 12 ثانية", sv: "Uthållighet 12 s", no: "Utholdenhet 12 s", nl: "Uithouding 12 s", el: "Αντοχή 12 δευτ." },
+  "Ausdauer 16 s": { fr: "Endurance 16 s", es: "Resistencia 16 s", it: "Tenuta 16 s", pl: "Wytrzymałość 16 s", uk: "Витримка 16 с", ur: "برداشت 16 سیکنڈ", tr: "Dayanıklılık 16 sn", ar: "تحمّل 16 ثانية", sv: "Uthållighet 16 s", no: "Utholdenhet 16 s", nl: "Uithouding 16 s", el: "Αντοχή 16 δευτ." },
+  "Ausdauer 20 s": { fr: "Endurance 20 s", es: "Resistencia 20 s", it: "Tenuta 20 s", pl: "Wytrzymałość 20 s", uk: "Витримка 20 с", ur: "برداشت 20 سیکنڈ", tr: "Dayanıklılık 20 sn", ar: "تحمّل 20 ثانية", sv: "Uthållighet 20 s", no: "Utholdenhet 20 s", nl: "Uithouding 20 s", el: "Αντοχή 20 δευτ." },
   "Einfallen": { fr: "Laisser entrer", es: "Tomar aire", it: "Lascia entrare", pl: "Wdech", uk: "Вдих", ur: "سانس لیں", tr: "Nefesi al", ar: "شهيق تلقائي", sv: "Släpp in", no: "Slipp inn", nl: "Laten invallen", el: "Είσοδος αέρα" },
   "ssss…": { fr: "ssss…", es: "ssss…", it: "ssss…", pl: "ssss…", uk: "ssss…", ur: "ssss…", tr: "ssss…", ar: "ssss…", sv: "ssss…", no: "ssss…", nl: "ssss…", el: "σσσσ…" },
   "2 s entspannt tief einfallen lassen": {
@@ -6888,7 +6888,7 @@ registerColocatedPhrases({
     sv: "Låt luften falla in djupt och avspänt i 2 s",
     no: "2 s la luften falle avspent og dypt inn",
     nl: "2 s de lucht ontspannen en diep laten invallen",
-    el: "2 δευτ. άφησε τον αέρα να πέσει βαθιά και χαλαρά"
+    el: "2 δευτ. άφησε τον αέρα να πέσει βαθιά και χαλαρά"
   },
   "8 s völlig gleichmäßiger Luftstrom auf ssss": {
     fr: "8 s de flux parfaitement régulier sur ssss",
@@ -6902,7 +6902,7 @@ registerColocatedPhrases({
     sv: "8 s helt jämn luftström på ssss",
     no: "8 s helt jevn luftstrøm på ssss",
     nl: "8 s volkomen gelijkmatige luchtstroom op ssss",
-    el: "8 δευτ. εντελώς ομοιόμορφη ροή αέρα με σσσσ"
+    el: "8 δευτ. εντελώς ομοιόμορφη ροή αέρα με σσσσ"
   },
   "Bauchdecke lösen – Luft strömt von selbst nach": {
     fr: "Relâcher le ventre — l’air revient tout seul",
@@ -6930,7 +6930,7 @@ registerColocatedPhrases({
     sv: "Andas in avspänt ut i sidorna i 2 s",
     no: "2 s lett innpust ut i sidene",
     nl: "2 s losjes inademen naar je flanken",
-    el: "2 δευτ. χαλαρή εισπνοή στα πλευρά"
+    el: "2 δευτ. χαλαρή εισπνοή στα πλευρά"
   },
   "12 s schmal & sparsam dosieren – Rippen weit": {
     fr: "12 s flux fin et économe — côtes ouvertes",
@@ -6944,7 +6944,7 @@ registerColocatedPhrases({
     sv: "12 s smalt och sparsamt – vida revben",
     no: "12 s smal & sparsom luftstrøm – hold ribbeina vide",
     nl: "12 s smal & zuinig doseren – ribben wijd",
-    el: "12 δευτ. λεπτή, οικονομική ροή με ανοιχτά πλευρά"
+    el: "12 δευτ. λεπτή, οικονομική ροή με ανοιχτά πλευρά"
   },
   "Kurz entspannen vor 16 Sekunden": {
     fr: "Relâcher un instant avant les 16 secondes",
@@ -6972,7 +6972,7 @@ registerColocatedPhrases({
     sv: "Andas in djupt och ljudlöst i 2 s",
     no: "2 s dyp og lydløs innpust",
     nl: "2 s diep en geruisloos inademen",
-    el: "2 δευτ. βαθιά και αθόρυβη εισπνοή"
+    el: "2 δευτ. βαθιά και αθόρυβη εισπνοή"
   },
   "16 s halten: feiner Strahl, nicht verschenken": {
     fr: "16 s tenir : filet fin sans gaspiller l’air",
@@ -6986,7 +6986,7 @@ registerColocatedPhrases({
     sv: "Håll i 16 s: fin stråle, slösa inte",
     no: "16 s hold: tynn stråle, ikke sløs med luften",
     nl: "16 s volhouden: fijne straal, geen lucht verspillen",
-    el: "16 δευτ. κράτα λεπτή ροή, μη σπαταλάς αέρα"
+    el: "16 δευτ. κράτα λεπτή ροή, μη σπαταλάς αέρα"
   },
   "Schultern lockern für die 20-s-Runde": {
     fr: "Détendre les épaules pour le tour de 20 s",
@@ -7000,7 +7000,7 @@ registerColocatedPhrases({
     sv: "Lossa axlarna inför 20-sekundersrundan",
     no: "Løs opp skuldrene før 20-sekundersrunden",
     nl: "Maak je schouders los voor de ronde van 20 s",
-    el: "Χαλάρωσε τους ώμους για τον γύρο των 20 δευτ."
+    el: "Χαλάρωσε τους ώμους για τον γύρο των 20 δευτ."
   },
   "2,5 s tief & weit einatmen": {
     fr: "2,5 s d’inspiration profonde et ample",
@@ -7014,7 +7014,7 @@ registerColocatedPhrases({
     sv: "Andas in djupt och vitt i 2,5 s",
     no: "2,5 s dyp & vid innpust",
     nl: "2,5 s diep & ruim inademen",
-    el: "2,5 δευτ. βαθιά και ανοιχτή εισπνοή"
+    el: "2,5 δευτ. βαθιά και ανοιχτή εισπνοή"
   },
   "20 s Königsklasse: ruhig & gleichmäßig halten": {
     fr: "20 s maîtrise : garder un souffle calme et stable",
@@ -7028,7 +7028,7 @@ registerColocatedPhrases({
     sv: "20 s, kungsklassen: håll lugnt och jämnt",
     no: "20 s mesterklasse: hold rolig & jevnt",
     nl: "20 s topklasse: rustig & gelijkmatig volhouden",
-    el: "20 δευτ. η κορυφή: κράτα ήρεμα και ομοιόμορφα"
+    el: "20 δευτ. η κορυφή: κράτα ήρεμα και ομοιόμορφα"
   },
   "Hervorragend! Frei weiteratmen": {
     fr: "Excellent ! Respire librement",

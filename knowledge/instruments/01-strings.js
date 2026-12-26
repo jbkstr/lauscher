@@ -666,7 +666,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "ur": "انگلیوں کی رسائی کے لیے ففتھس کے بجائے <em>فورتھس میں ٹیون</em> ہوتا ہے اور لکھے سے <strong>ایک آکٹیو نیچے</strong> بجتا ہے۔ کمان سے گہری گونج اور انگلی سے جاز کا جھول دیتا ہے۔",
         "ar": "يُضبط على مسافات <em>الرابعة</em> بدلاً من الخامسة لتبقى مسافات أصابع اليد اليسرى مريحة، ويُسمع <strong>أخفض بأوكتاف</strong> مما هو مكتوب. بالقوس يمنح الأوركسترا عمقاً مهيباً، وبالنقر (Pizzicato) يدفع موسيقى الجاز والسوِينغ للأمام.",
         sv: "Stäms i <em>kvarter</em> i stället för kvinter, så att avstånden går att greppa, och klingar <strong>en oktav lägre</strong> än noterat. Med långsam stråke ger den orkestern stort djup, och knäppt i pizzicato driver den jazz och akustisk swing.",
-        el: "Κουρδίζεται <em>σε τέταρτες</em> και όχι σε πέμπτες, για να φτάνουν τα δάχτυλα, και ηχεί <strong>μία οκτάβα πιο χαμηλά</strong> από ό,τι γράφεται. Με αργό δοξάρι δίνει στην ορχήστρα απέραντο βάθος, με pizzicato κινεί την τζαζ και το ακουστικό σουίνγκ."
+        el: "Κουρδίζεται <em>σε τέταρτες</em> και όχι σε πέμπτες, για να φτάνουν τα δάχτυλα, και ηχεί <strong>μία οκτάβα πιο χαμηλά</strong> από ό,τι γράφεται. Με αργό δοξάρι δίνει στην ορχήστρα απέραντο βάθος, με pizzicato κινεί την τζαζ και το ακουστικό swing."
       }),
       demos: [
         {

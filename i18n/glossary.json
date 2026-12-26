@@ -517,7 +517,8 @@
         "el": "Λειτουργία εξερεύνησης"
       },
       "variants": {
-        "no": ["utforskermodus"]
+        "no": ["utforskermodus"],
+        "el": ["Εξερεύνηση"]
       }
     },
     "ui.listen_only": {
@@ -1323,7 +1324,7 @@
       },
       "avoid": {
         "no": ["moduser*"],
-        "el": ["μόντες"]
+        "el": ["μόντες", "δωρικ*", "φρυγικ*", "λυδικ*", "μιξολυδικ*", "λοκρικ*"]
       }
     },
     "music.circle_of_fifths": {

@@ -1845,7 +1845,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "ur": "سوئنگ اسٹینڈرڈ (I–vi–ii–V)",
       "ar": "معيار السوينغ (I–vi–ii–V)",
       sv: "Swingstandarden (I–vi–ii–V)",
-      el: "Το στάνταρ του σουίνγκ (I–vi–ii–V)"
+      el: "Το στάνταρ του swing (I–vi–ii–V)"
     }),
     formula: "Imaj7 – vi – ii – V7 – Imaj7",
     tag: text({
@@ -1862,7 +1862,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "ur": "سوئنگ اور اسٹینڈرڈز",
       "ar": "سوينغ ومعايير",
       sv: "Swing & standards",
-      el: "Σουίνγκ και στάνταρ"
+      el: "Swing και στάνταρ"
     }),
     tagClass: "tag-lilac",
     bars: ["Imaj7", "vi", "ii", "V7", "Imaj7"],

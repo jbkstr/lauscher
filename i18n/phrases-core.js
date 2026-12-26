@@ -768,7 +768,7 @@ registerColocatedPhrases({
     nl: "Alle 7 modi (+ Lydisch, Frygisch, Lokrisch)",
     sv: "Alla 7 modus (+ lydisk, frygisk, lokrisk)",
     no: "Alle 7 modi (+ lydisk, frygisk, lokrisk)",
-    el: "Και οι 7 τρόποι (+ λυδικός, φρυγικός, λοκρικός)"
+    el: "Και οι 7 τρόποι (+ λύδιος, φρύγιος, λόκριος)"
   },
   "Alle 7 Modi + Harmonisch Moll": {
     fr: "Les 7 modes + Mineur harmonique",
@@ -1320,7 +1320,7 @@ registerColocatedPhrases({
     nl: "Drie tot vijf tonen tegelijk als samenklank – van eenvoudige drieklanken tot jazzakkoorden",
     sv: "Tre till fem toner som ett samlat ackord – från enkla treklanger till jazzvoicingar",
     no: "Tre til fem toner samtidig som full klang – fra enkle treklanger til jazzakkorder",
-    el: "Τρεις έως πέντε νότες ηχούν μαζί ως συγχορδία, από απλές τρίφωνες ως jazz voicings"
+    el: "Τρεις έως πέντε νότες ηχούν μαζί ως συγχορδία, από απλές τρίφωνες ως voicings της τζαζ"
   },
   "Dreiklänge": {
     fr: "Triades",
@@ -2188,7 +2188,7 @@ registerColocatedPhrases({
     nl: "Incl. Lydisch (I–II) &amp; Frygisch (i–♭II)",
     sv: "Inkl. lydisk (I–II) &amp; frygisk (i–♭II)",
     no: "Inkl. lydisk (I–II) &amp; frygisk (i–♭II)",
-    el: "Μαζί με λυδικό (I–II) και φρυγικό (i–♭II)"
+    el: "Μαζί με λύδιο (I–II) και φρύγιο (i–♭II)"
   },
   "Inklusive 5/4 (3+2) &amp; 7/8": {
     fr: "Avec 5/4 (3+2) &amp; 7/8",
@@ -2310,7 +2310,7 @@ registerColocatedPhrases({
     nl: "Ionisch vs. Lydisch vs. Mixolydisch",
     sv: "Jonisk, lydisk eller mixolydisk",
     no: "Jonisk vs. lydisk vs. miksolydisk",
-    el: "Ιωνικός, λυδικός ή μιξολυδικός"
+    el: "Ιωνικός, λύδιος ή μιξολύδιος"
   },
   "Ionisch, Dorisch, Mixolydisch &amp; Äolisch": {
     fr: "Ionien, Dorien, Mixolydien &amp; Éolien",
@@ -2324,7 +2324,7 @@ registerColocatedPhrases({
     nl: "Ionisch, Dorisch, Mixolydisch &amp; Eolisch",
     sv: "Jonisk, dorisk, mixolydisk &amp; eolisk",
     no: "Jonisk, dorisk, miksolydisk &amp; eolisk",
-    el: "Ιωνικός, δωρικός, μιξολυδικός και αιολικός"
+    el: "Ιωνικός, δώριος, μιξολύδιος και αιολικός"
   },
   "Ionisch, Äolisch, Dorisch &amp; Mixolydisch": {
     fr: "Ionien, Éolien, Dorien &amp; Mixolydien",
@@ -2338,7 +2338,7 @@ registerColocatedPhrases({
     nl: "Ionisch, Eolisch, Dorisch &amp; Mixolydisch",
     sv: "Jonisk, eolisk, dorisk &amp; mixolydisk",
     no: "Jonisk, eolisk, dorisk &amp; miksolydisk",
-    el: "Ιωνικός, αιολικός, δωρικός και μιξολυδικός"
+    el: "Ιωνικός, αιολικός, δώριος και μιξολύδιος"
   },
   "Jazz & Optionstöne": {
     fr: "Tensions jazz",
@@ -2352,7 +2352,7 @@ registerColocatedPhrases({
     nl: "Jazz & extensies",
     sv: "Jazz och färgtoner",
     no: "Jazz & tensjoner",
-    el: "Jazz και εντάσεις"
+    el: "Τζαζ και εντάσεις"
   },
   "Jazz & Tritonus": {
     fr: "Jazz & Triton",
@@ -2366,7 +2366,7 @@ registerColocatedPhrases({
     nl: "Jazz & tritonus",
     sv: "Jazz och tritonus",
     no: "Jazz & tritonus",
-    el: "Jazz και τρίτονο"
+    el: "Τζαζ και τρίτονο"
   },
   "Jazz &amp; Blues": {
     fr: "Jazz &amp; Blues",
@@ -2380,7 +2380,7 @@ registerColocatedPhrases({
     nl: "Jazz &amp; Blues",
     sv: "Jazz &amp; blues",
     no: "Jazz &amp; blues",
-    el: "Jazz και blues"
+    el: "Τζαζ και μπλουζ"
   },
   "Jedes Beispiel spielt zuerst eine Kadenz (<strong>I – vi – IV – V</strong>), damit dein Ohr weiß, wo „zu Hause“ ist. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre natürliche <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts!": {
     fr: "Chaque exemple commence par une cadence (<strong>I – vi – IV – V</strong>) pour ancrer ton oreille dans la tonalité. Après une courte pause, tu entends le degré suivi de sa <strong>résolution naturelle vers Do</strong> — en descendant de <em>Do–Fa</em> et en montant de <em>Sol–Ti</em> !",
@@ -4948,7 +4948,7 @@ registerColocatedPhrases({
     nl: "Niveau 4: Jazz & Tritonus",
     sv: "Nivå 4: Jazz och tritonus",
     no: "Nivå 4: Jazz & tritonus",
-    el: "Επίπεδο 4: Jazz και τρίτονο"
+    el: "Επίπεδο 4: Τζαζ και τρίτονο"
   },
   "Stufe 4: Jazz &amp; Optionstöne": {
     fr: "Niveau 4 : Jazz &amp; Tensions",
@@ -4962,7 +4962,7 @@ registerColocatedPhrases({
     nl: "Niveau 4: Jazz &amp; extensies",
     sv: "Nivå 4: Jazz &amp; färgtoner",
     no: "Nivå 4: Jazz &amp; fargetoner",
-    el: "Επίπεδο 4: Jazz και εντάσεις"
+    el: "Επίπεδο 4: Τζαζ και εντάσεις"
   },
   "Stufe 4: Profi-Timing": {
     fr: "Niveau 4 : Timing Pro",
@@ -5774,7 +5774,7 @@ registerColocatedPhrases({
     nl: "Eolisch, Dorisch, Frygisch &amp; Lokrisch",
     sv: "Eolisk, dorisk, frygisk &amp; lokrisk",
     no: "Eolisk, dorisk, frygisk &amp; lokrisk",
-    el: "Αιολικός, δωρικός, φρυγικός και λοκρικός"
+    el: "Αιολικός, δώριος, φρύγιος και λόκριος"
   },
   "Übungen": {
     fr: "Accueil",
@@ -7053,7 +7053,7 @@ registerColocatedPhrases({
     sv: "Inkl. lokrisk och harmonisk moll med fria grundtoner",
     no: "Inkl. lokrisk & harmonisk moll med frie grunntoner",
     nl: "Incl. locrisch & harmonisch mineur met vrije grondtonen",
-    el: "Μαζί με λοκρικό και αρμονική ελάσσονα, με ελεύθερη θεμέλιο"
+    el: "Μαζί με λόκριο και αρμονική ελάσσονα, με ελεύθερη θεμέλιο"
   },
   "Intervalle (Abwärts)": {
     fr: "Intervalles (Descendant)",
@@ -7095,7 +7095,7 @@ registerColocatedPhrases({
     sv: "Jonisk, eolisk, dorisk och mixolydisk (skala, karaktärston och ackordslinga)",
     no: "Jonisk, eolisk, dorisk & miksolydisk (skala, karaktertone & akkordpendel)",
     nl: "Ionisch, eolisch, dorisch & mixolydisch (toonladder, karaktertoon & akkoordpendel)",
-    el: "Ιωνικός, αιολικός, δωρικός και μιξολυδικός (κλίμακα, χαρακτηριστική νότα και λούπες συγχορδιών)"
+    el: "Ιωνικός, αιολικός, δώριος και μιξολύδιος (κλίμακα, χαρακτηριστική νότα και λούπες συγχορδιών)"
   },
   "Kategorie-Prüfung ablegen": {
     fr: "Passer l’examen de la catégorie",
@@ -7723,7 +7723,7 @@ registerColocatedPhrases({
     sv: "Dessutom lydisk och frygisk i lätta tonarter",
     no: "I tillegg lydisk & frygisk i lette tonearter",
     nl: "Daarnaast lydisch & frygisch in makkelijke toonsoorten",
-    el: "Επιπλέον λυδικός και φρυγικός σε εύκολες τονικότητες"
+    el: "Επιπλέον λύδιος και φρύγιος σε εύκολες τονικότητες"
   },
   "{cat} • Prüfung": {
     fr: "{cat} • Examen",
@@ -10007,7 +10007,7 @@ registerColocatedPhrases({
     nl: "Dorisch",
     sv: "Dorisk",
     no: "Dorisk",
-    el: "Δωρικός"
+    el: "Δώριος"
   },
   "Mixolydisch": {
     fr: "Mixolydien",
@@ -10021,7 +10021,7 @@ registerColocatedPhrases({
     nl: "Mixolydisch",
     sv: "Mixolydisk",
     no: "Miksolydisk",
-    el: "Μιξολυδικός"
+    el: "Μιξολύδιος"
   },
   "Lydisch": {
     fr: "Lydien",
@@ -10035,7 +10035,7 @@ registerColocatedPhrases({
     nl: "Lydisch",
     sv: "Lydisk",
     no: "Lydisk",
-    el: "Λυδικός"
+    el: "Λύδιος"
   },
   "Phrygisch": {
     fr: "Phrygien",
@@ -10049,7 +10049,7 @@ registerColocatedPhrases({
     nl: "Frygisch",
     sv: "Frygisk",
     no: "Frygisk",
-    el: "Φρυγικός"
+    el: "Φρύγιος"
   },
   "Lokrisch": {
     fr: "Locrien",
@@ -10063,7 +10063,7 @@ registerColocatedPhrases({
     nl: "Lokrisch",
     sv: "Lokrisk",
     no: "Lokrisk",
-    el: "Λοκρικός"
+    el: "Λόκριος"
   },
   "Streicher": {
     fr: "Cordes",
@@ -15438,7 +15438,7 @@ registerColocatedPhrases({
     nl: "Jazzprogressies begrijpen",
     sv: "Förstå jazzförbindelser",
     no: "Forstå jazzprogresjoner",
-    el: "Κατανόησε τις διαδοχές της jazz"
+    el: "Κατανόησε τις διαδοχές της τζαζ"
   },
   "Stufen": {
     fr: "Degrés",
@@ -16236,7 +16236,7 @@ registerColocatedPhrases({
     nl: "Jazz-voicings verkennen",
     sv: "Förstå jazzvoicingar",
     no: "Forstå jazz-voicings",
-    el: "Κατανόησε τα jazz voicings"
+    el: "Κατανόησε τα voicings της τζαζ"
   },
   "Kurze Jazzmotive vom Hören bis zum Swing-Diktat mit Begleitung – Tonart und Startton sind angegeben.": {
     fr: "Courts motifs jazz de l’écoute à la dictée swing avec accompagnement – tonalité et note de départ indiquées.",
@@ -16250,7 +16250,7 @@ registerColocatedPhrases({
     nl: "Korte jazzmotieven, van luisteren tot swingdictee met begeleiding – toonsoort en starttoon staan aangegeven.",
     sv: "Korta jazzmotiv, från lyssnande till swingdiktat med komp. Tonart och startton är givna.",
     no: "Korte jazzmotiver fra lytting til swing-diktat med akkompagnement – toneart og starttone er oppgitt.",
-    el: "Σύντομα μοτίβα της jazz, από την ακρόαση ως την υπαγόρευση swing με συνοδεία. Η τονικότητα και η αρχική νότα δίνονται."
+    el: "Σύντομα μοτίβα της τζαζ, από την ακρόαση ως την υπαγόρευση swing με συνοδεία. Η τονικότητα και η αρχική νότα δίνονται."
   },
   "Jazzmotive erkennen": {
     fr: "Reconnaître des motifs jazz",
@@ -16264,7 +16264,7 @@ registerColocatedPhrases({
     nl: "Jazzmotieven herkennen",
     sv: "Känn igen jazzmotiv",
     no: "Gjenkjenne jazzmotiver",
-    el: "Αναγνώριση μοτίβων της jazz"
+    el: "Αναγνώριση μοτίβων της τζαζ"
   },
   "Jazzphrasen ergänzen": {
     fr: "Compléter des phrases jazz",
@@ -16278,7 +16278,7 @@ registerColocatedPhrases({
     nl: "Jazzfrases aanvullen",
     sv: "Komplettera jazzfraser",
     no: "Fullføre jazzfraser",
-    el: "Συμπλήρωση φράσεων της jazz"
+    el: "Συμπλήρωση φράσεων της τζαζ"
   },
   "Jazzdiktat über ii–V–I": {
     fr: "Dictée jazz sur ii–V–I",
@@ -16292,7 +16292,7 @@ registerColocatedPhrases({
     nl: "Jazzdictee over ii–V–I",
     sv: "Jazzdiktat över ii–V–I",
     no: "Jazzdiktat over ii–V–I",
-    el: "Υπαγόρευση jazz πάνω σε ii–V–I"
+    el: "Υπαγόρευση τζαζ πάνω σε ii–V–I"
   },
   "Swing-Diktat": {
     fr: "Dictée swing",
@@ -16852,7 +16852,7 @@ registerColocatedPhrases({
     nl: "Voorbeeld van een jazzfrase",
     sv: "Exempel på en jazzfras",
     no: "Eksempel på en jazzfrase",
-    el: "Παράδειγμα φράσης της jazz"
+    el: "Παράδειγμα φράσης της τζαζ"
   },
   "Motive hören, Phrasen notieren": {
     fr: "Écouter des motifs, noter des phrases",
@@ -17062,7 +17062,7 @@ registerColocatedPhrases({
     nl: "Je hebt het jazzmotief herkend!",
     sv: "Du kände igen jazzmotivet!",
     no: "Du gjenkjente jazzmotivet!",
-    el: "Αναγνώρισες το μοτίβο της jazz!"
+    el: "Αναγνώρισες το μοτίβο της τζαζ!"
   },
   "Puls mittippen": {
     fr: "Taper la pulsation",
@@ -18966,7 +18966,7 @@ registerColocatedPhrases({
     nl: "Tik op “▶ Afspelen”",
     sv: "Tryck på ”▶ Spela”",
     no: "Trykk på «▶ Spill av»",
-    el: "Πάτησε «▶ Άκου»"
+    el: "Πάτησε «▶ Αναπαραγωγή»"
   },
   "Tippe auf das Pad": {
     fr: "Touche le pad",

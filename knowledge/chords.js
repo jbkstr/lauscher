@@ -829,7 +829,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ur": "سوئنگ، بیٹلز کے اختتام («She Loves You»)، ہوائی گٹار اور ٹونک پر maj7 کا نرم متبادل۔",
       "ar": "السوينغ، نهايات البيتلز («She Loves You»)، جيتار هاواي، وكبديل لطيف لـ maj7 على الدرجة الأولى.",
       sv: "Swing, klassiska Beatlesslut (”She Loves You”), hawaiigitarr, chanson och som ett mjukt alternativ till maj7 på tonikan.",
-      el: "Σουίνγκ, κλασικά φινάλε των Beatles («She Loves You»), χαβανέζικη κιθάρα, γαλλικό τραγούδι και απαλή εναλλακτική της maj7 στην τονική."
+      el: "Swing, κλασικά φινάλε των Beatles («She Loves You»), χαβανέζικη κιθάρα, γαλλικό τραγούδι και απαλή εναλλακτική της maj7 στην τονική."
     }),
     offsets: [0, 4, 7, 9],
     bassMidi: 48

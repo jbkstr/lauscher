@@ -1176,7 +1176,7 @@ registerColocatedPhrases({
     nl: "Ionisch, Dorisch, Frygisch, Lydisch, Mixolydisch, Eolisch, Lokrisch",
     sv: "Jonisk, dorisk, frygisk, lydisk, mixolydisk, eolisk, lokrisk",
     no: "Jonisk, dorisk, frygisk, lydisk, miksolydisk, eolisk, lokrisk",
-    el: "Ιωνικός, δωρικός, φρυγικός, λυδικός, μιξολυδικός, αιολικός, λοκρικός"
+    el: "Ιωνικός, δώριος, φρύγιος, λύδιος, μιξολύδιος, αιολικός, λόκριος"
   },
   "Stufe 3: Erweitert &amp; alle 12 Tonarten": {
     fr: "Niveau 3 : Avancé &amp; 12 tonalités",
@@ -2070,7 +2070,7 @@ registerColocatedPhrases({
     sv: "Spela jonisk till lokrisk uppåt med felgenomgång steg för steg",
     no: "Spill fra jonisk til lokrisk oppover, med feilgjennomgang trinn for trinn",
     nl: "Speel van ionisch tot locrisch omhoog, met een foutenoverzicht per trap",
-    el: "Από τον ιωνικό ως τον λοκρικό προς τα πάνω, με ανασκόπηση λαθών για κάθε βαθμίδα"
+    el: "Από τον ιωνικό ως τον λόκριο προς τα πάνω, με ανασκόπηση λαθών για κάθε βαθμίδα"
   },
   "Skalen spielen • Erweitert (+ Pent./Harm.)": {
     fr: "Jouer les gammes • Étendu (+ pent./harm.)",

@@ -3498,7 +3498,7 @@ const NOTATION_TERMS_I18N = {
       tr: "Pop, caz, davul ve bas notalarında çok sık kullanılır!",
       ar: "شائعة جداً في مدونات البوب والجاز والإيقاع والباص!",
       sv: "Mycket vanligt i noter för pop, jazz, trummor och bas!",
-      el: "Πολύ συνηθισμένο σε παρτιτούρες pop, jazz, ντραμς και μπάσου!"
+      el: "Πολύ συνηθισμένο σε παρτιτούρες pop, τζαζ, ντραμς και μπάσου!"
     }
   },
   "multi-rest": {

@@ -414,7 +414,7 @@ registerColocatedTables({
       ur: "جاز وائسنگز",
       ar: "توزيعات الجاز",
       sv: "Jazzvoicings",
-      el: "Jazz voicings"
+      el: "Voicings της τζαζ"
     },
     "jazz-progressions": {
       en: "Jazz progressions",
@@ -429,7 +429,7 @@ registerColocatedTables({
       ur: "جاز پروگریشنز",
       ar: "تتابعات الجاز",
       sv: "Jazzkadenser",
-      el: "Διαδοχές της jazz"
+      el: "Διαδοχές της τζαζ"
     },
     "aural-pulse": {
       en: "Pulse and echo",
@@ -489,7 +489,7 @@ registerColocatedTables({
       ur: "جاز فقرے",
       ar: "عبارات الجاز",
       sv: "Jazzfraser",
-      el: "Φράσεις της jazz"
+      el: "Φράσεις της τζαζ"
     },
     "modulation": {
       en: "Identify the modulation",
@@ -583,7 +583,7 @@ registerColocatedTables({
       tr: "Akor Dizisi Diktesi",
       ar: "إملاء تتابعات الكوردات",
       sv: "Ackordföljdsdiktat",
-      el: "Υπαγόρευση διαδοχής συγχορδιών"
+      el: "Υπαγόρευση συγχορδιών"
     },
     "interval-melodic": {
       en: "Intervals (Ascending)",
@@ -3891,7 +3891,7 @@ registerColocatedTables({
       tr: { roman: "Doryen", short: "♮6'lı Minör", label: "Doryen (1 2 ♭3 4 5 6 ♭7)" },
       ar: { roman: "دوري", short: "صغير مع ⁦♮6⁩", label: "دوري (⁦1 2 ♭3 4 5 6 ♭7⁩)" },
       sv: { roman: "Dorisk", short: "Moll med ♮6", label: "Dorisk (1 2 ♭3 4 5 6 ♭7)" },
-      el: { roman: "Δωρικός", short: "Ελάσσονα με ♮6", label: "Δωρικός (1 2 ♭3 4 5 6 ♭7)" }
+      el: { roman: "Δώριος", short: "Ελάσσονα με ♮6", label: "Δώριος (1 2 ♭3 4 5 6 ♭7)" }
     },
     "phrygian": {
       en: { roman: "Phrygian", short: "Minor w/ ♭2", label: "Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
@@ -3906,7 +3906,7 @@ registerColocatedTables({
       tr: { roman: "Frigyen", short: "♭2'li Minör", label: "Frigyen (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       ar: { roman: "فريجي", short: "صغير مع ⁦♭2⁩", label: "فريجي (⁦1 ♭2 ♭3 4 5 ♭6 ♭7⁩)" },
       sv: { roman: "Frygisk", short: "Moll med ♭2", label: "Frygisk (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
-      el: { roman: "Φρυγικός", short: "Ελάσσονα με ♭2", label: "Φρυγικός (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
+      el: { roman: "Φρύγιος", short: "Ελάσσονα με ♭2", label: "Φρύγιος (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
     },
     "lydian": {
       en: { roman: "Lydian", short: "Major w/ ♯4", label: "Lydian (1 2 3 ♯4 5 6 7)" },
@@ -3921,7 +3921,7 @@ registerColocatedTables({
       tr: { roman: "Lidyen", short: "♯4'lü Majör", label: "Lidyen (1 2 3 ♯4 5 6 7)" },
       ar: { roman: "ليدي", short: "كبير مع ⁦♯4⁩", label: "ليدي (⁦1 2 3 ♯4 5 6 7⁩)" },
       sv: { roman: "Lydisk", short: "Dur med ♯4", label: "Lydisk (1 2 3 ♯4 5 6 7)" },
-      el: { roman: "Λυδικός", short: "Μείζονα με ♯4", label: "Λυδικός (1 2 3 ♯4 5 6 7)" }
+      el: { roman: "Λύδιος", short: "Μείζονα με ♯4", label: "Λύδιος (1 2 3 ♯4 5 6 7)" }
     },
     "mixolydian": {
       en: { roman: "Mixolydian", short: "Major w/ ♭7", label: "Mixolydian (1 2 3 4 5 6 ♭7)" },
@@ -3936,7 +3936,7 @@ registerColocatedTables({
       tr: { roman: "Miksolidyen", short: "♭7'li Majör", label: "Miksolidyen (1 2 3 4 5 6 ♭7)" },
       ar: { roman: "ميكسوليدي", short: "كبير مع ⁦♭7⁩", label: "ميكسوليدي (⁦1 2 3 4 5 6 ♭7⁩)" },
       sv: { roman: "Mixolydisk", short: "Dur med ♭7", label: "Mixolydisk (1 2 3 4 5 6 ♭7)" },
-      el: { roman: "Μιξολυδικός", short: "Μείζονα με ♭7", label: "Μιξολυδικός (1 2 3 4 5 6 ♭7)" }
+      el: { roman: "Μιξολύδιος", short: "Μείζονα με ♭7", label: "Μιξολύδιος (1 2 3 4 5 6 ♭7)" }
     },
     "aeolian": {
       en: { roman: "Aeolian", short: "Natural Minor (♭6, ♭7)", label: "Aeolian (1 2 ♭3 4 5 ♭6 ♭7)" },
@@ -3966,7 +3966,7 @@ registerColocatedTables({
       tr: { roman: "Lokriyen", short: "♭2 ve ♭5'li Minör", label: "Lokriyen (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       ar: { roman: "لوكري", short: "صغير مع ⁦♭2⁩ و⁦♭5⁩", label: "لوكري (⁦1 ♭2 ♭3 4 ♭5 ♭6 ♭7⁩)" },
       sv: { roman: "Lokrisk", short: "Moll med ♭2 och ♭5", label: "Lokrisk (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
-      el: { roman: "Λοκρικός", short: "Ελάσσονα με ♭2 και ♭5", label: "Λοκρικός (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
+      el: { roman: "Λόκριος", short: "Ελάσσονα με ♭2 και ♭5", label: "Λόκριος (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
     },
     "harm_minor": {
       en: { roman: "Harm. Minor", short: "Minor w/ ♯7", label: "Harmonic Minor (♭6 & leading 7)" },
