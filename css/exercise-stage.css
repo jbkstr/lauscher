@@ -211,11 +211,10 @@
 }
 
 /* Temporäre Einstellungs-Popovers im Übungsmodul schweben als Overlay unter dem Kopf,
-   damit Öffnen und Schließen weder die Modulhöhe noch das Fit-Layout (Notensystem/Kacheln) verschieben */
-#exerciseModuleCard {
-  z-index: 20;
-}
-
+   damit Öffnen und Schließen weder die Modulhöhe noch das Fit-Layout (Notensystem/Kacheln) verschieben.
+   #exerciseModuleCard selbst bekommt bewusst keinen eigenen z-index (kein Stacking Context), damit der
+   Bühnen-Sticker (.stage-wrapper, z-index: 2) immer über dem Aufgabenmodul liegt und nicht abgeschnitten
+   wird, während Popovers (z-index: 35) und Hinweis-Blasen (.modes-root-hint-bubble, z-index: 30) darüber bleiben. */
 #exerciseModuleCard > .module-inline-popover {
   position: absolute;
   top: 3.2rem;
