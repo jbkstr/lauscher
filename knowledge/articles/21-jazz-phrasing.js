@@ -304,9 +304,9 @@ registerArticle({
     sv: `
       <div class="article-body">
         <h2>Ackordtoner och måltoner</h2>
-        <p class="article-lead">En jazzmelodi vandrar sällan planlöst genom skalan. Den siktar på hörbara ankarpunkter i ackordet, framför allt ters och septima. När ett motiv över Cmaj7 landar på den stora septiman H hör du direkt den typiska jazzfärgen.</p>
+        <p class="article-lead">En jazzmelodi vandrar sällan planlöst genom skalan. Den siktar på hörbara ankarpunkter i ackordet, framför allt ters och septima. När ett motiv över Cmaj7 landar på den stora septiman B hör du direkt den typiska jazzfärgen.</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv över Cmaj7 (målton H)</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv över Cmaj7 (målton B)</button>
           <p>Börja med att lyssna på den första tonen och kontrollera vilken ackordton frasen vilar på.</p>
         </div>
         <h3>Kromatiska närmandetoner och synkoper</h3>

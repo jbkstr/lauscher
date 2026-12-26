@@ -555,7 +555,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <h3>Skriv själv</h3>
       <ul class="article-steps-list">
         <li><strong>Skriva intervall:</strong> Tryck in den andra noten i systemet, välj dess förtecken och kontrollera den.</li>
-        <li><strong>Skriva ackord:</strong> Sätt ut de toner som saknas i tätt läge ovanför basen. Vill du ändra något väljer du en ton längst ner.</li>
+        <li><strong>Skriva ackord:</strong> Sätt ut de toner som saknas i sammanträngt läge ovanför basen. Vill du ändra något väljer du en ton längst ner.</li>
       </ul>
 
       <h3>Diktat</h3>
@@ -571,13 +571,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>Bestäm tonarten:</strong> Läs av tonarten på förtecknen. Samma förtecken kan stå för dur eller moll.</li>
         <li><strong>Känn igen skalan:</strong> Halvtonsstegen avslöjar typen.</li>
         <li><strong>Läs taktarten:</strong> Varje klammer markerar ett slag. Så känner du till exempel igen två halvnotsslag i 2/2-takt (alla breve) och fyra fjärdedelsslag i 4/4-takt.</li>
-        <li><strong>Symboler &amp; spelanvisningar:</strong> Dynamik, tempo, artikulation, ornament och formtecken som <strong>Segno</strong> och <strong>Coda</strong>. Vill du slå upp något finns <strong>Föredragsbeteckningar och symboler</strong> med ljudexempel under Kunskap.</li>
+        <li><strong>Symboler och spelanvisningar:</strong> Dynamik, tempo, artikulation, ornament och formtecken som <strong>Segno</strong> och <strong>Coda</strong>. Vill du slå upp något finns <strong>Föredragsbeteckningar och symboler</strong> med ljudexempel under Kunskap.</li>
         <li><strong>Tabulatur:</strong> Läs siffror och ackord för gitarr och bas, sätt grepp och skriv ner fraser på gehör. Det finns egna anvisningar för det.</li>
       </ul>
 
       <h3>Svårighetsnivåer &amp; fasta förtecken</h3>
       <ul class="article-steps-list">
-        <li><strong>Enskilda noter:</strong> Nivå 1 (5 linjer &amp; 4 mellanrum), nivå 2 (<code>±2 hjälplinjer</code>), nivå 3 (<code>±3 hjälplinjer</code>) och nivå 4 med tillfälliga förtecken (<code>♯</code>/<code>♭</code> eller återställningstecken <code>♮</code> när en tonart är vald), med tyskt (<code>H / B / Fiss</code>) eller internationellt skrivsätt (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Enskilda noter:</strong> Nivå 1 (5 linjer &amp; 4 mellanrum), nivå 2 (<code>±2 hjälplinjer</code>), nivå 3 (<code>±3 hjälplinjer</code>) och nivå 4 med tillfälliga förtecken (<code>♯</code>/<code>♭</code> eller återställningstecken <code>♮</code> när en tonart är vald), med traditionellt (<code>H / B / Fiss</code>) eller internationellt skrivsätt (<code>B / B♭ / F♯</code>).</li>
         <li><strong>Fasta förtecken (1–6 ♯/♭):</strong> Välj högst upp på urvalssidan, eller under övningen med knappen <strong>Tonart</strong>, enskilda tonarter eller växlande grupper (lätt, medel, alla 12). Förtecknen står i början av systemet precis som i ett riktigt nothäfte.</li>
       </ul>
 

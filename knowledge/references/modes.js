@@ -968,7 +968,7 @@ registerRenderers("modes", {
       </div>
       <h4>Vad är egentligen modus (kyrkotonarter)?</h4>
       <p>
-        Ett <strong>modus</strong> uppstår när vi använder samma tonförråd men gör en annan ton till vilande <strong>grundton (toncentrum)</strong>. På pianots vita tangenter (tonerna i C-dur) får man beroende på startton en helt annan följd av hel- och halvtonssteg: från <code>D</code> blir det <em>dorisk</em>, från <code>E</code> <em>frygisk</em>, från <code>F</code> <em>lydisk</em>, från <code>G</code> <em>mixolydisk</em>, från <code>A</code> <em>eolisk</em> och från <code>H</code> <em>lokrisk</em>.
+        Ett <strong>modus</strong> uppstår när vi använder samma tonförråd men gör en annan ton till vilande <strong>grundton (toncentrum)</strong>. På pianots vita tangenter (tonerna i C-dur) får man beroende på startton en helt annan följd av hel- och halvtonssteg: från <code>D</code> blir det <em>dorisk</em>, från <code>E</code> <em>frygisk</em>, från <code>F</code> <em>lydisk</em>, från <code>G</code> <em>mixolydisk</em>, från <code>A</code> <em>eolisk</em> och från <code>B</code> <em>lokrisk</em>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -977,7 +977,7 @@ registerRenderers("modes", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>2. Parallellt (samma grundton!)</h5>
-          <p><strong>Nyckeln för gehöret:</strong> Spela alla 7 modus från <code>C</code>! Då visar en enda karaktärston direkt hur stämningen byts (t.ex. <code>C → fiss</code> = lydisk, <code>C → b</code> = mixolydisk).</p>
+          <p><strong>Nyckeln för gehöret:</strong> Spela alla 7 modus från <code>C</code>! Då visar en enda karaktärston direkt hur stämningen byts (t.ex. <code>C → fiss</code> = lydisk, <code>C → bess</code> = mixolydisk).</p>
         </div>
       </div>
     </article>
@@ -1037,7 +1037,7 @@ registerRenderers("modes", {
       </div>
       <h4>Komponera modalt utan att tippa över i vanlig dur</h4>
       <ul class="k-physics-list">
-        <li><strong>Undvik tritonusfällan:</strong> I klassisk C-dur bildar <code>F</code> och <code>H</code> tillsammans tritonus i G7-ackordet, som drar hårt mot C. Undvik i dorisk (D) och mixolydisk (G) långa V7→I-vändningar från den ursprungliga durtonarten, annars tappar ditt modus sitt eget hem.</li>
+        <li><strong>Undvik tritonusfällan:</strong> I klassisk C-dur bildar <code>F</code> och <code>B</code> tillsammans tritonus i G7-ackordet, som drar hårt mot C. Undvik i dorisk (D) och mixolydisk (G) långa V7→I-vändningar från den ursprungliga durtonarten, annars tappar ditt modus sitt eget hem.</li>
         <li><strong>Använd modala ackordslingor:</strong> I stället för komplexa funktionskedjor med 4 ackord pendlar modala stycken oftast mellan grundackordet och just det grannackord som bär <strong>karaktärstonen</strong> (t.ex. innehåller <code>Cm – F</code> i C-dorisk det ljusa <code>A</code>).</li>
         <li><strong>Orgelpunkt (bordun):</strong> En liggande grundton + kvint i basen förankrar moduset direkt. Örat hör varje skalsteg som en spänning i förhållande till det centrumet.</li>
       </ul>

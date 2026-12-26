@@ -1676,15 +1676,15 @@ registerArticle({
         </p>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>Korstonarter (1♯ till 6♯): G – D – A – E – H – Fiss</h5>
+            <h5>Korstonarter (1♯ till 6♯): G – D – A – E – B – Fiss</h5>
             <p>
-              <strong>”<u>G</u>ustav <u>D</u>rog <u>A</u>lltid <u>E</u>fter <u>H</u>ungriga <u>Fis</u>kar”</strong><br> <em>Alternativ:</em> ”<strong>G</strong>lada <strong>D</strong>ansare <strong>A</strong>nvänder <strong>E</strong>gna <strong>H</strong>alkiga <strong>Fis</strong>kskor”.<br> Börja på C-dur (0 förtecken) → 1♯ = G-dur, 2♯ = D-dur, 3♯ = A-dur, 4♯ = E-dur, 5♯ = H-dur, 6♯ = Fiss-dur.
+              <strong>”<u>G</u>ustav <u>D</u>rog <u>A</u>lltid <u>E</u>fter <u>B</u>usiga <u>Fis</u>kar”</strong><br> <em>Alternativ:</em> ”<strong>G</strong>lada <strong>D</strong>ansare <strong>A</strong>nvänder <strong>E</strong>gna <strong>B</strong>ekväma <strong>Fis</strong>kskor”.<br> Börja på C-dur (0 förtecken) → 1♯ = G-dur, 2♯ = D-dur, 3♯ = A-dur, 4♯ = E-dur, 5♯ = B-dur, 6♯ = Fiss-dur.
             </p>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>B-tonarter (1♭ till 6♭): F – B – Ess – Ass – Dess – Gess</h5>
+            <h5>♭-tonarter (1♭ till 6♭): F – Bess – Ess – Ass – Dess – Gess</h5>
             <p>
-              <strong>”<u>F</u>ru <u>B</u>ergs <u>Ess</u>enser <u>Ass</u>isterar <u>Dess</u>ertens <u>Ges</u>ter”</strong><br> <em>Knep:</em> efter <strong>F</strong> och <strong>B</strong> kommer <strong>E</strong>, <strong>A</strong>, <strong>D</strong>, <strong>G</strong>, precis som gitarrens fyra mörkaste strängar, fast med -ss på slutet.<br> 1♭ = F-dur, 2♭ = B-dur, 3♭ = Ess-dur, 4♭ = Ass-dur, 5♭ = Dess-dur, 6♭ = Gess-dur.
+              <strong>”<u>F</u>ru <u>Bess</u> <u>Ess</u>enser <u>Ass</u>isterar <u>Dess</u>ertens <u>Ges</u>ter”</strong><br> <em>Knep:</em> efter <strong>F</strong> kommer <strong>B</strong>, <strong>E</strong>, <strong>A</strong>, <strong>D</strong>, <strong>G</strong>, precis som strängarna på en femsträngad bas, fast med -ss på slutet.<br> 1♭ = F-dur, 2♭ = Bess-dur, 3♭ = Ess-dur, 4♭ = Ass-dur, 5♭ = Dess-dur, 6♭ = Gess-dur.
             </p>
           </div>
         </div>
@@ -1693,7 +1693,7 @@ registerArticle({
           <h4>Två proffsknep för att läsa av tonarten i början av noterna</h4>
           <ul class="article-steps-list">
             <li><strong>Med kors (♯):</strong> Det <em>allra sista korset</em> till höger bland de fasta förtecknen är alltid <strong>ledtonen (7:e steget)</strong>. Gå <strong>en halvton uppåt</strong> därifrån, så har du durtonarten! (Exempel: sista korset på <em>Ciss</em> → en halvton upp = <strong>D-dur</strong>).</li>
-            <li><strong>Med b (♭):</strong> Det <em>näst sista ♭</em> avslöjar direkt durtonartens namn! (Exempel: 3 b = B, <strong>Ess</strong>, Ass → <strong>Ess-dur</strong>. Att bara 1♭ = <strong>F-dur</strong> får du komma ihåg för sig).</li>
+            <li><strong>Med b (♭):</strong> Det <em>näst sista ♭</em> avslöjar direkt durtonartens namn! (Exempel: 3 b = Bess, <strong>Ess</strong>, Ass → <strong>Ess-dur</strong>. Att bara 1♭ = <strong>F-dur</strong> får du komma ihåg för sig).</li>
             <li><strong>Hitta parallelltonarten i moll:</strong> Räkna <strong>3 halvtoner (en liten ters) nedåt</strong> från durtonartens grundton (eller läs av på 6:e steget: C-dur → a-moll, G-dur → e-moll).</li>
           </ul>
           <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Direkt till den interaktiva kvintcirkeln</button>
@@ -1712,14 +1712,14 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>G-klav • 5 linjer: E – G – H – D – F</strong>
-              <span><em>”<strong>E</strong>n <strong>G</strong>ammal <strong>H</strong>äst <strong>D</strong>ansar <strong>F</strong>int”</em> eller <em>”<strong>E</strong>lva <strong>G</strong>lada <strong>H</strong>undar <strong>D</strong>rog <strong>F</strong>örbi”</em>.</span>
+              <strong>G-klav • 5 linjer: E – G – B – D – F</strong>
+              <span><em>”<strong>E</strong>n <strong>G</strong>ammal <strong>B</strong>jörn <strong>D</strong>ansar <strong>F</strong>int”</em> eller <em>”<strong>E</strong>lva <strong>G</strong>lada <strong>B</strong>jörnar <strong>D</strong>rog <strong>F</strong>örbi”</em>.</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Basklav • 5 linjer: G – H – D – F – A</strong>
-              <span><em>”<strong>G</strong>ustavs <strong>H</strong>und <strong>D</strong>rack <strong>F</strong>em <strong>A</strong>pelsinläskar”</em> eller <em>”<strong>G</strong>lada <strong>H</strong>undar <strong>D</strong>ansar <strong>F</strong>int <strong>A</strong>lltid”</em>.</span>
+              <strong>Basklav • 5 linjer: G – B – D – F – A</strong>
+              <span><em>”<strong>G</strong>ustavs <strong>B</strong>jörn <strong>D</strong>rack <strong>F</strong>em <strong>A</strong>pelsinläskar”</em> eller <em>”<strong>G</strong>lada <strong>B</strong>jörnar <strong>D</strong>ansar <strong>F</strong>int <strong>A</strong>lltid”</em>.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1741,7 +1741,7 @@ registerArticle({
           Alla strängramsor läses från <strong>den mörkaste (tjockaste) till den ljusaste (tunnaste) strängen</strong>:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Gitarr (6 strängar: E – A – D – G – H – E):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna <strong>H</strong>ela <strong>E</strong>ftermiddagen”</em> (eller <em>”<strong>E</strong>n <strong>A</strong>nnan <strong>D</strong>ag <strong>G</strong>år <strong>H</strong>on <strong>E</strong>nsam”</em>).</li>
+          <li><strong>Gitarr (6 strängar: E – A – D – G – B – E):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna <strong>B</strong>alett <strong>E</strong>nsam”</em> (eller <em>”<strong>E</strong>n <strong>A</strong>nnan <strong>D</strong>ag <strong>G</strong>år <strong>B</strong>jörn <strong>E</strong>nsam”</em>).</li>
           <li><strong>Elbas &amp; kontrabas (4 strängar: E – A – D – G):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna”</em>, precis som gitarrens fyra mörkaste strängar (alla i rena kvarter uppåt).</li>
           <li><strong>Violin / fiol (4 strängar: G – D – A – E):</strong> <em>”<strong>G</strong>ustav <strong>D</strong>rog <strong>A</strong>lltid <strong>E</strong>fter”</em>, exakt de fyra första stegen i kvintcirkeln, i rena kvinter uppåt!</li>
           <li><strong>Viola &amp; cello (4 strängar: C – G – D – A):</strong> <em>”<strong>C</strong>yklande <strong>G</strong>rodor <strong>D</strong>ansar <strong>A</strong>lltid”</em> (eller <em>”<strong>C</strong>lowner <strong>G</strong>ör <strong>D</strong>et <strong>A</strong>lltid”</em>, också rena kvinter uppåt från C).</li>
@@ -1788,7 +1788,7 @@ registerArticle({
           <div class="k-compare-box is-lilac">
             <h5>De 7 kyrkotonarterna (modus) i rätt ordning</h5>
             <p>
-              Härledda från de vita tangenterna <strong>C – D – E – F – G – A – H</strong>:<br> <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>ixolydisk – <u>E</u>olisk – <u>L</u>okrisk</strong><br> Ramsa: <em>”<strong>J</strong>ag <strong>D</strong>ansar <strong>F</strong>aktiskt <strong>L</strong>ite <strong>M</strong>ed <strong>E</strong>n <strong>L</strong>ejoninna”</em>.<br> <strong>Lyssna efter karaktärstonen:</strong><br> • Dur + hög <strong>♯4</strong> (svävande) = <strong>lydisk</strong><br> • Dur + låg <strong>♭7</strong> (bluesig rock) = <strong>mixolydisk</strong><br> • Moll + ljus <strong>♮6</strong> = <strong>dorisk</strong><br> • Moll + mörk <strong>♭2</strong> (flamenco) = <strong>frygisk</strong>
+              Härledda från de vita tangenterna <strong>C – D – E – F – G – A – B</strong>:<br> <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>ixolydisk – <u>E</u>olisk – <u>L</u>okrisk</strong><br> Ramsa: <em>”<strong>J</strong>ag <strong>D</strong>ansar <strong>F</strong>aktiskt <strong>L</strong>ite <strong>M</strong>ed <strong>E</strong>n <strong>L</strong>ejoninna”</em>.<br> <strong>Lyssna efter karaktärstonen:</strong><br> • Dur + hög <strong>♯4</strong> (svävande) = <strong>lydisk</strong><br> • Dur + låg <strong>♭7</strong> (bluesig rock) = <strong>mixolydisk</strong><br> • Moll + ljus <strong>♮6</strong> = <strong>dorisk</strong><br> • Moll + mörk <strong>♭2</strong> (flamenco) = <strong>frygisk</strong>
             </p>
           </div>
           <div class="k-compare-box is-sage">

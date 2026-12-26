@@ -5056,7 +5056,7 @@ registerColocatedStatic({
     tr: "Alman Sistemi (H / B / Cis)",
     ar: "الألمانية (H / B / Cis)",
     nl: "Duits (H / B / Cis)",
-    sv: "Tysk (H / B / Cis)"
+    sv: "Traditionell (H / B / Ciss)"
   },
   "space.notationIntl": {
     de: "International (B / Bb / C#)",
@@ -5980,7 +5980,7 @@ registerColocatedStatic({
     tr: "Kolay Tonlar (Sol, Fa, Re, Si♭)",
     ar: "مقامات سهلة (G, F, D, Bb)",
     nl: "Makkelijke (G, F, D, Bes)",
-    sv: "Lätta (G, F, D, B)"
+    sv: "Lätta (G, F, D, Bess)"
   },
   "ex.keyAll": {
     de: "Alle 12 (Zufall)",

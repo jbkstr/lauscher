@@ -586,7 +586,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <ul class="article-steps-list">
         <li><strong>Lös sträng</strong> <code>0</code>: Du spelar strängen utan att trycka ner den.</li>
         <li><strong>Dämpad ton</strong> <code>x</code>: Greppfingrarna rör bara vid strängen. Det klickar till, utan klar ton.</li>
-        <li><strong>Siffror ovanför varandra:</strong> Alla toner slås an samtidigt.</li>
+        <li><strong>Siffror ovanpå varandra:</strong> Alla toner slås an samtidigt.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bara an den första tonen. För den andra slår ett greppfinger ner på strängen.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Du drar av fingret, och den lägre tonen klingar.</li>
         <li><strong>Slide</strong> <code>5/7</code> och <code>7&#92;5</code>: Fingret glider på strängen till nästa band, uppåt eller nedåt.</li>

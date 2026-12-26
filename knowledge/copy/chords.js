@@ -590,7 +590,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "uk": "▶ Спадний бас (C – G/B – Am – C/G – F)",
     "ur": "▶ اترتی باس لائن (C – G/B – Am – C/G – F)",
     "ar": "▶ باص هابط (C – G/B – Am – C/G – F)",
-    sv: "▶ Basgång nedåt (C – G/H – Am – C/G – F)"
+    sv: "▶ Basgång nedåt (C – G/B – Am – C/G – F)"
   }),
   sec4Tag: text({
     "de": "4. Diatonische Stufenakkorde",
@@ -889,7 +889,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "uk": "B°",
         "ur": "B°",
         "ar": "B°",
-        sv: "H°"
+        sv: "B°"
       }),
       sub: text({
         "de": "Hm7♭5 • Verm.",
@@ -903,7 +903,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "uk": "Bm7♭5 • Зм.",
         "ur": "Bm7♭5 • ڈمنشڈ",
         "ar": "Bm7♭5 • ناقص",
-        sv: "Hm7♭5 • förm."
+        sv: "Bm7♭5 • förm."
       }),
       cls: "is-dim",
       seq: "59:71,74,77"
@@ -957,7 +957,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "uk": "B°",
         "ur": "B°",
         "ar": "B°",
-        sv: "H°"
+        sv: "B°"
       }),
       sub: text({
         "de": "Hm7♭5 • Verm.",
@@ -971,7 +971,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "uk": "Bm7♭5 • Зм.",
         "ur": "Bm7♭5 • ڈمنشڈ",
         "ar": "Bm7♭5 • ناقص",
-        sv: "Hm7♭5 • förm."
+        sv: "Bm7♭5 • förm."
       }),
       cls: "is-dim",
       seq: "47:59,62,65"
@@ -1552,7 +1552,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "uk": "<strong>Звертайте увагу на регістр і систему H/B:</strong> <code>CM7</code> (велика M) означає <em>Major 7</em>, а <code>Cm7</code> (мала m) — <em>Minor 7</em>. У німецькій та східноєвропейській традиції міжнародна нота <code>B</code> пишеться як <code>H</code>, а <code>B♭</code> — як <code>B</code>; стиль запису можна обрати в Налаштуваннях.",
     "ur": "<strong>بڑے/چھوٹے حروف اور علاقائی ناموں پر دھیان دیں:</strong> <code>CM7</code> (بڑا M) کا مطلب <em>Major 7</em> اور <code>Cm7</code> (چھوٹا m) کا مطلب <em>Minor 7</em> ہے۔ جرمن نظام میں بین الاقوامی <code>B</code> کو <code>H</code> اور <code>B♭</code> کو <code>B</code> لکھا جاتا ہے — آپ سیٹنگز میں اپنا پسندیدہ انداز چن سکتے ہیں۔",
     "ar": "<strong>انتبه لحالة الأحرف والتسميات الإقليمية:</strong> يعني <code>CM7</code> (حرف M كبير) <em>Major 7</em>، بينما يعني <code>Cm7</code> (حرف m صغير) <em>Minor 7</em>. وفي التدوين الألماني تُكتب <code>B</code> الدولية بحرف <code>H</code> وتُكتب <code>B♭</code> بحرف <code>B</code> — ويمكنك اختيار نظامك المفضّل من الإعدادات.",
-    sv: "<strong>Se upp med stora och små bokstäver och med olika länders notnamn:</strong> <code>CM7</code> (stort M) betyder <em>major 7</em>, medan <code>Cm7</code> (litet m) betyder <em>moll 7</em>. På engelska heter <code>H</code> i stället <code>B</code>, och <code>B</code> heter <code>B♭</code>. Vilket skrivsätt du vill se väljer du i inställningarna."
+    sv: "<strong>Se upp med stora och små bokstäver och med olika länders notnamn:</strong> <code>CM7</code> (stort M) betyder <em>major 7</em>, medan <code>Cm7</code> (litet m) betyder <em>moll 7</em>. Med det äldre svenska skrivsättet heter <code>B</code> i stället <code>H</code>, och <code>B♭</code> heter <code>B</code>. Vilket skrivsätt du vill se väljer du i inställningarna."
   }),
   sec7Tag: text({
     "de": "7. Gehörbildungs-Kompass",

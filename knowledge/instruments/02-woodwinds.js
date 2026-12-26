@@ -387,7 +387,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "Bb3 – A6 (англійський ріжок у F: реально E3 – C6)",
         "ur": "Bb3 – A6 (انگلش ہارن F میں: اصل آواز E3 – C6)",
         "ar": "Bb3 – A6 (الكورنو الإنجليزي في F: فعلياً E3 – C6)",
-        sv: "b – a³ (engelskt horn i F: klingande e – c³)"
+        sv: "bess – a³ (engelskt horn i F: klingande e – c³)"
       }),
       rangeMidi: variants({de: [58, 93]}),
       tuning: text({
@@ -513,7 +513,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "D3 – Bb6, реально (бас-кларнет до Bb1)",
         "ur": "D3 – Bb6 اصل آواز (باس کلارنیٹ تا Bb1)",
         "ar": "D3 – Bb6 فعلياً (الباص كلارينيت حتى Bb1)",
-        sv: "d – b³ (klingande; basklarinett ner till B₁)"
+        sv: "d – bess³ (klingande; basklarinett ner till Bess₁)"
       }),
       rangeMidi: variants({de: [50, 94]}),
       tuning: text({
@@ -528,7 +528,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "Зазвичай у Bb або A (транспонуючий)",
         "ur": "عموماً Bb یا A میں (ٹرانسپوزنگ)",
         "ar": "غالباً في Bb أو A (آلة ناقلة للطبقة)",
-        sv: "Oftast i B eller A (transponerande)"
+        sv: "Oftast i B♭ eller A (transponerande)"
       }),
       role: text({
         "de": "Von samtiger Tiefe bis zu brillantem Jazz & Klezmer",
@@ -639,7 +639,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "Bb1 – E5 (Контра до Bb0)",
         "ur": "Bb1 – E5 (کانٹرا تا Bb0)",
         "ar": "Bb1 – E5 (الكونتراباصون حتى Bb0)",
-        sv: "B₁ – e² (kontrafagott från B₂)"
+        sv: "Bess₁ – e² (kontrafagott från Bess₂)"
       }),
       rangeMidi: variants({de: [34, 76]}),
       tuning: text({
@@ -696,7 +696,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "Майже 2,60 м конічної дерев’яної трубки, складеної петлею навпіл. На короткому стакато внизу фагот звучить лукаво й виразно, а на кантиленному легато в середині співає тепло, немов баритон. Контрафагот звучить на октаву нижче написаного й спускається аж до субконтр-Сі♭ (Bb0).",
         "ur": "تقریباً 2.60 میٹر لمبی لکڑی کی نلی U شکل میں مڑی ہوتی ہے۔ نیچے کٹیلے انداز میں بجے تو مزاحیہ، اور درمیان میں گائے تو انسانی بیریٹون جیسی گرم لگتی ہے۔ کانٹرا بسون لکھے سے ایک آکٹیو نیچے بجتا ہے اور سب کانٹرا Bb0 تک اترتا ہے۔",
         "ar": "أنبوب خشبي مخروطي يبلغ طوله نحو 2.60 متر ومطوي على شكل حرف U. في الجهير يبدو مرحاً ورشيقاً بالعزف المتقطع (Staccato)، وفي المنطقة الوسطى بالعزف المتصل (Legato) يغني بدفء قريب من صوت الباريتون البشري. ويُسمع الكونتراباصون أخفض بأوكتاف مما هو مكتوب ويصل نزولاً حتى Bb0.",
-        sv: "Nästan 2,60 m koniskt rör viks till ett handigt format med en U-böj. I djupet ger fagotten torra, humoristiskt spänstiga staccaton. Bundet i mellanläget sjunger den varmt som en mänsklig baryton. Kontrafagotten klingar en oktav lägre än noterat och når ner till subkontra-B (B₂)."
+        sv: "Nästan 2,60 m koniskt rör viks till ett handigt format med en U-böj. I djupet ger fagotten torra, humoristiskt spänstiga staccaton. Bundet i mellanläget sjunger den varmt som en mänsklig baryton. Kontrafagotten klingar en oktav lägre än noterat och når ner till subkontra-B (Bess₂)."
       }),
       demos: [
         {
@@ -801,7 +801,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "uk": "Чергування Eb (Альт/Баритон) і Bb (Сопрано/Тенор)",
         "ur": "باری باری Eb (آلٹو/بیری) اور Bb (سوپ/ٹینر)",
         "ar": "بالتناوب Eb (ألتو/باريتون) وBb (سوبرانو/تينور)",
-        sv: "Oftast Ess (alt/baryton) eller B (sopran/tenor)"
+        sv: "Oftast Ess (alt/baryton) eller Bess (sopran/tenor)"
       }),
       role: text({
         "de": "Jazz, Bigband, Funk, Soul & Pop-Solo",
@@ -929,7 +929,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "uk": "Навіщо духові пишуть у Bb, Eb чи F?",
           "ur": "Bb، Eb یا F میں تحریر کیوں؟",
           "ar": "لماذا تُكتب بعض آلات النفخ في Bb أو Eb أو F؟",
-          sv: "Varför finns det B-, Ess- och F-instrument i noterna?"
+          sv: "Varför finns det Bess-, Ess- och F-instrument i noterna?"
         }),
         text: text({
           "de": "Damit Musiker zwischen verschiedenen Baugrößen (z. B. Alt- und Baritonsaxophon) exakt dieselben Fingersätze behalten! Steht ein geschriebenes <em>C</em> auf einem B-Instrument, klingt ein reales <em>B</em> (einen Ganzton tiefer).",
@@ -943,7 +943,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "uk": "Щоб саксофоніст при переході з альта на баритон — чи кларнетист на іншому кларнеті — зберігав ту саму аплікатуру пальців! Натискаєш написане <em>До</em> на трубі Bb чи тенор-саксі, а реально звучить <em>Сі♭</em> (на велику секунду нижче).",
           "ur": "تاکہ آلٹو اور ٹینر سیکس بدلنے پر انگلیوں کا انداز یکساں رہے! Bb ٹرمپٹ یا ٹینر سیکس پر لکھا ہوا <em>C</em> بجانے پر اصل آواز <em>Bb</em> نکلتی ہے۔",
           "ar": "لكي يحتفظ عازف الساكسفون المنتقل بين الألتو والباريتون — أو عازف الكلارينيت بين أحجامه — بنفس مواضع الأصابع تماماً! فعزف نغمة <em>C</em> مكتوبة على ترومبيت Bb أو تينور ساكسفون يُصدر فعلياً نغمة <em>Bb</em> (أخفض ببُعد كامل).",
-          sv: "För att musiker ska kunna byta mellan olika storlekar (t.ex. alt- och barytonsaxofon) med exakt samma fingersättning! Står det ett skrivet <em>C</em> för ett B-instrument klingar ett riktigt <em>B</em> (en helton lägre)."
+          sv: "För att musiker ska kunna byta mellan olika storlekar (t.ex. alt- och barytonsaxofon) med exakt samma fingersättning! Står det ett skrivet <em>C</em> för ett B♭-instrument klingar ett riktigt <em>Bess</em> (en helton lägre)."
         })
       },
       {

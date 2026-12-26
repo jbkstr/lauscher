@@ -308,7 +308,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>
-        <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. De båda ledtonerna H och F från G7 finns kvar i klangen. I Dess7 heter H nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
+        <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. De båda ledtonerna B och F från G7 finns kvar i klangen. I Dess7 heter B nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Dess7 – Cmaj7</button>
       </div>`

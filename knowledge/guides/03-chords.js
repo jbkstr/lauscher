@@ -785,7 +785,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>Ackord (samtidigt)</h5>
-          <p>Tre till fem toner klingar samtidigt. Lyssna på helhetens karaktär. Efter rätt svar spelar ett arpeggio alla enskilda toner (t.ex. <code>C4 · E4 · G4 · H4</code>) tydligt.</p>
+          <p>Tre till fem toner klingar samtidigt. Lyssna på helhetens karaktär. Efter rätt svar spelar ett arpeggio alla enskilda toner (t.ex. <code>C4 · E4 · G4 · B4</code>) tydligt.</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Ackordomvändningar</h5>
@@ -812,7 +812,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivå 2 – septima &amp; sus:</strong> Dessutom kvartförhållning (<code>sus4</code>), dominantseptimackord (<code>7</code>), stort septimackord (<code>maj7</code>) och mollseptimackord (<code>m7</code>).</li>
         <li><strong>Nivå 3 – utökade fyrklanger:</strong> Med <code>sus2</code>, halvförminskat (<code>m7♭5</code>), helförminskat (<code>°7</code>) och moll med stor septima (<code>m(maj7)</code>).</li>
         <li><strong>Nivå 4 – jazz &amp; färgtoner:</strong> Alla 15 ackordtyper, ända till färgrika jazzspänningar som <code>maj9</code>, <code>7♭9</code> och <code>7♯9</code>.</li>
-        <li><strong>Nivå 5 – fyrstämmigt som i prov:</strong> Dur, moll, överstigande, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur och moll med stor sext (<code>6</code>, <code>m6</code>, sixte ajoutée), i grundläge, fyrstämmigt i tätt läge mellan g och c³.</li>
+        <li><strong>Nivå 5 – fyrstämmigt som i prov:</strong> Dur, moll, överstigande, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur och moll med stor sext (<code>6</code>, <code>m6</code>, sixte ajoutée), i grundläge, fyrstämmigt i sammanträngt läge mellan g och c³.</li>
       </ul>
 
       <h3>Svårighetsnivåer: ackordomvändningar</h3>
@@ -821,7 +821,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivå 2 – dur &amp; moll (3):</strong> Alla tre lägena med både ljusa durtreklanger och mjuka molltreklanger.</li>
         <li><strong>Nivå 3 – septimackord (4):</strong> Fyrstämmiga septimackord (<code>7</code>, <code>maj7</code>, <code>m7</code>), även 3:e omvändningen med septiman i basen (<code>Bas: 7</code>).</li>
         <li><strong>Nivå 4 – dur, moll &amp; förminskad (3):</strong> Nu också den förminskade treklangen. Den överstigande saknas med flit: dess omvändningar låter som andra överstigande treklanger i grundläge.</li>
-        <li><strong>Nivå 5 – fyrstämmigt, tätt läge:</strong> Bas plus tre överstämmor inom en oktav, med bastonen dubblerad.</li>
+        <li><strong>Nivå 5 – fyrstämmigt, sammanträngt läge:</strong> Bas plus tre överstämmor inom en oktav, med bastonen dubblerad.</li>
         <li><strong>Nivå 6 – fyrstämmigt, spritt läge:</strong> Överstämmorna sträcker sig över mer än en oktav, som i en körsats.</li>
       </ul>
 

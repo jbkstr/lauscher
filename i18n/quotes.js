@@ -730,7 +730,7 @@ registerColocatedQuotes([
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«جب ڈومیننٹ کارڈ (V) گھر (I) لوٹنے کے بجائے اچانک مائنر (vi) کی طرف مڑ جائے تو اسے دھوکا دہی کیڈینس (Deceptive Cadence) کہتے ہیں۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Bir dominant akor (V) toniğe çözülmek yerine aniden minöre (vi) saparsa, buna ‘Kırık Kadans’ denir.”" },
     ar: { cat: "هل تعلم؟", text: "«عندما تنعطف السائدة (V) فجأة نحو الصغير (vi) بدلاً من العودة للتونيك، تُسمّى هذه «قفلة خادعة».»" },
-    sv: { cat: "Visste du?", text: "”När ett dominantackord (V) svänger av till moll (vi) i stället för att gå hem kallas det bedrägligt slut.”" }
+    sv: { cat: "Visste du?", text: "”När ett dominantackord (V) svänger av till moll (vi) i stället för att gå hem kallas det bedräglig kadens.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Bei einer reinen Quinte schwingen die zwei Töne genau im Verhältnis 3:2 – darum klingt sie so offen und klar.“" },
@@ -1696,7 +1696,7 @@ registerColocatedQuotes([
     ur: { cat: "مشورہ", text: "«بی فلیٹ ٹرمپٹ، ای فلیٹ آلٹو سیکس یا ایف ہارن؟ «ٹرانسپوزنگ انسٹرومنٹس» ٹول کنسرٹ کی اور لکھی ہوئی کی کو دونوں سمتوں میں بدلتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Si♭ trompet, Mi♭ alto saksafon ya da Fa korno? ‘Transpoze Enstrümanlar’ aracı konser tonu ile yazılı tonu her iki yönde anında çevirir.”" },
     ar: { cat: "نصيحة", text: "«بوق في سي بيمول، ساكسفون ألتو في مي بيمول أم هورن في فا؟ أداة «الآلات الناقلة» تترجم السلم الفعلي والمكتوب في الاتجاهين.»" },
-    sv: { cat: "Tips", text: "”B-trumpet, altsax i Ess eller horn i F? ’Transponerande instrument’ översätter mellan klingande och noterad tonart åt båda håll.”" }
+    sv: { cat: "Tips", text: "”B♭-trumpet, altsax i E♭ eller horn i F? ’Transponerande instrument’ översätter mellan klingande och noterad tonart åt båda håll.”" }
   },
   {
     de: { cat: "Tipp", text: "„Suchst du schnell einen bestimmten Begriff wie ‚Dorisch‘, ‚EQ‘ oder ‚Kadenz‘? Oben im Wissensbereich durchsuchst du alle Theorie-Module, Artikel und Instrumente gleichzeitig.“" },

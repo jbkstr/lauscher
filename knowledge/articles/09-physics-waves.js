@@ -1407,7 +1407,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Kritisk bandbredd (cochlea):</strong> I hörselsnäckan ligger receptorerna för olika frekvenser bredvid varandra på basilarmembranet. Ligger två toner för nära varandra (mindre än ungefär 15–20 % frekvensavstånd) stressas exakt samma hårceller samtidigt, och vi upplever ett strävt fladder (”roughness”).</li>
           <li><strong>Baseffekten (Lower Interval Limit):</strong> Långt ner i basen ligger tonerna extremt nära varandra i hertz! Mellan <code>C2</code> (65 Hz) och <code>E2</code> (82 Hz) är det bara 17 Hz. Den egentligen ”vänliga” stora tersen hamnar där i samma kritiska band och börjar bli grötig. I mellanläget (<code>C4 + E4</code>, över 67 Hz avstånd) låter samma intervall strålande klart.</li>
-          <li><strong>Övertoner som skaver (Helmholtzeffekten):</strong> Varje naturlig ton har svaga övertoner med sig. Vid <code>C4 + H4</code> (stor septima) är den första övertonen till C4 just <code>C5</code>, och den skaver bara en enda halvton ovanför <code>H4</code>!</li>
+          <li><strong>Övertoner som skaver (Helmholtzeffekten):</strong> Varje naturlig ton har svaga övertoner med sig. Vid <code>C4 + B4</code> (stor septima) är den första övertonen till C4 just <code>C5</code>, och den skaver bara en enda halvton ovanför <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1431,11 +1431,11 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Experiment: den stora septiman C + H (15 : 8)</h4>
-          <p>Ensamma skaver <strong>C4 + H4</strong> vasst i örat. Lägger du E4 och G4 emellan (<strong>Cmaj7</strong>) hör hjärnan ett varmt, sammanhållet ackord, och skärpan blir till gyllene jazzglans!</p>
+          <h4>Experiment: den stora septiman C + B (15 : 8)</h4>
+          <p>Ensamma skaver <strong>C4 + B4</strong> vasst i örat. Lägger du E4 och G4 emellan (<strong>Cmaj7</strong>) hör hjärnan ett varmt, sammanhållet ackord, och skärpan blir till gyllene jazzglans!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ För sig: C4 + H4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ I sammanhang: Cmaj7 (C–E–G–H)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ För sig: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ I sammanhang: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>

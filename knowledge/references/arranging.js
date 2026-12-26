@@ -1618,7 +1618,7 @@ registerRenderers("arranging", {
       </p>
       <ul class="k-physics-list">
         <li><strong>Övertonsregeln (glest nere, tätt uppe):</strong> I det djupa registret under <code>C3</code> hamnar toner som ligger nära varandra i samma frekvensgrupp för örat (kritisk bandbredd). Täta terser eller sekunder i basen låter genast grumliga och mullrande (<em>low interval limit</em>). Därför hör bara <strong>grundtoner, oktaver och kvinter</strong> hemma i källaren, medan terser, septimor och färgtoner (<code>9, 11, 13</code>) lyser i mellanläget och höjden!</li>
-        <li><strong>Tätt läge (close voicing) och spritt läge (open / drop 2):</strong> Om man flyttar den näst högsta tonen i en tät fyrklang en oktav ner (<em>drop 2</em>) öppnar sig ackordet direkt, brett, varmt och genomskinligt för blås-, stråk- eller körsatser.</li>
+        <li><strong>Sammanträngt läge (close voicing) och spritt läge (open / drop 2):</strong> Om man flyttar den näst högsta tonen i en tät fyrklang en oktav ner (<em>drop 2</em>) öppnar sig ackordet direkt, brett, varmt och genomskinligt för blås-, stråk- eller körsatser.</li>
         <li><strong>Rytmisk arbetsfördelning:</strong> Om två instrument spelar i liknande register bör de komplettera varandra rytmiskt. Stråkmattan kan till exempel hålla lugna helnoter medan den akustiska gitarren lägger korta sextondelsaccenter.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">

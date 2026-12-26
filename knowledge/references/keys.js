@@ -1708,7 +1708,7 @@ registerRenderers("keys", {
       </div>
       <h4>Skala eller tonart: vad är det som gör en tonart?</h4>
       <p>
-        En <strong>skala</strong> är bara toner sorterade efter tonhöjd (t.ex. C–D–E–F–G–A–H–C). En <strong>tonart</strong> beskriver däremot hela det <em>musikaliska nätverket</em> runt ett centrum: vilken ton som är vår vilopunkt (<strong>grundton / tonika</strong>), om tonkönet är <strong>dur</strong> (stor ters, ljust och öppet) eller <strong>moll</strong> (liten ters, allvarligt och djupt) och vilka toner som med <strong>förtecken</strong> alltid höjs (♯) eller sänks (♭).
+        En <strong>skala</strong> är bara toner sorterade efter tonhöjd (t.ex. C–D–E–F–G–A–B–C). En <strong>tonart</strong> beskriver däremot hela det <em>musikaliska nätverket</em> runt ett centrum: vilken ton som är vår vilopunkt (<strong>grundton / tonika</strong>), om tonkönet är <strong>dur</strong> (stor ters, ljust och öppet) eller <strong>moll</strong> (liten ters, allvarligt och djupt) och vilka toner som med <strong>förtecken</strong> alltid höjs (♯) eller sänks (♭).
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -1732,16 +1732,16 @@ registerRenderers("keys", {
       </div>
       <h4>Varför alla 12 tonarter ordnar sig i en cirkel</h4>
       <p>
-        Efter oktaven (2:1) är den <strong>rena kvinten (3:2)</strong> det starkaste akustiska släktskapet. Staplar man nya kvinter ovanpå varandra (<code>C → G → D → A → E → H → Fiss</code>) vandrar man <strong>medurs</strong> i kvintcirkeln, och för varje steg tillkommer ett enda <strong>kors (♯)</strong>. Går man åt andra hållet i kvarter (<code>C → F → B → Ess → Ass → Dess → Gess</code>) tillkommer ett nytt <strong>b (♭)</strong> för varje steg.
+        Efter oktaven (2:1) är den <strong>rena kvinten (3:2)</strong> det starkaste akustiska släktskapet. Staplar man nya kvinter ovanpå varandra (<code>C → G → D → A → E → B → Fiss</code>) vandrar man <strong>medurs</strong> i kvintcirkeln, och för varje steg tillkommer ett enda <strong>kors (♯)</strong>. Går man åt andra hållet i kvarter (<code>C → F → Bess → Ess → Ass → Dess → Gess</code>) tillkommer ett nytt <strong>b (♭)</strong> för varje steg.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger: korstonarter (♯)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em> (G, D, A, E, H, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Drog Alltid Efter Busiga Fiskar”</em> (G, D, A, E, B, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster: b-tonarter (♭)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em> (F, B, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>b – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bess Essenser Assisterar Dessertens Gester”</em> (F, Bess, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>bess – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
         </div>
       </div>
       <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 halvtoner, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>
@@ -1755,7 +1755,7 @@ registerRenderers("keys", {
       <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alla 12 centrum</button>
       <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / a (0 förtecken)</button>
       <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kors (♯)</button>
-      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">B (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">b (♭)</button>
     </div>
 
     <div class="knowledge-list">
@@ -1787,7 +1787,7 @@ registerRenderers("keys", {
         Dur har alltid exakt en form, men i moll arbetar den europeiska musiken med tre varianter. Orsaken är att ledtonen, halvtonen från 7:e till 8:e steget, saknas i naturlig moll (<code>G → A</code> är en helton och drar svagare än <code>Giss → A</code>):
       </p>
       <ul class="k-physics-list">
-        <li><strong>Naturlig (ren) moll:</strong> Använder strikt parallelltonartens förtecken i dur (<code>a-h-c-d-e-f-g-a</code>). Mjuk, ålderdomlig, folkviselik.</li>
+        <li><strong>Naturlig (ren) moll:</strong> Använder strikt parallelltonartens förtecken i dur (<code>a-b-c-d-e-f-g-a</code>). Mjuk, ålderdomlig, folkviselik.</li>
         <li><strong>Harmonisk moll:</strong> Höjer 7:e steget (<code>g → giss</code>) så att det blir en riktig <strong>durdominant (E7)</strong> på V:e steget. Mellan <code>f</code> och <code>giss</code> uppstår ett typiskt dramatiskt steg på en och en halv ton.</li>
         <li><strong>Melodisk moll:</strong> Slätar ut det språnget för smidiga sång- och baslinjer genom att uppåt höja även 6:e steget (<code>f → fiss, g → giss</code>). Klassiskt går den oftast naturligt ner igen. I jazz behålls den höjda formen åt båda håll.</li>
       </ul>
@@ -1834,8 +1834,8 @@ registerRenderers("keys", {
         Piano, fiol och tvärflöjt noteras <strong>i C (klingande)</strong>, men många blåsinstrument läser transponerat, så att samma grepp på olika stora instrument alltid motsvarar samma skrivna ton:
       </p>
       <ul class="k-physics-list">
-        <li><strong>B-instrument (trumpet, klarinett, tenorsaxofon):</strong> Ett skrivet <code>C</code> låter som ett klingande <code>B (Bb)</code>, på trumpet och klarinett en stor sekund lägre, på tenorsaxofon dessutom en oktav lägre (stor nona). När orkestern klingar i <code>B-dur (2♭)</code> läser trumpetaren bekvämt i <code>C-dur (0 förtecken)</code>!</li>
-        <li><strong>Ess-instrument (altsaxofon, barytonsaxofon):</strong> Ett skrivet <code>C</code> låter som <code>Ess (Eb)</code> (på altsaxofon en stor sext lägre, på barytonsaxofon dessutom en oktav). För klingande <code>Ess-dur (3♭)</code> läser altsaxofonen avslappnat <code>C-dur</code>.</li>
+        <li><strong>B♭-instrument (trumpet, klarinett, tenorsaxofon):</strong> Ett skrivet <code>C</code> låter som ett klingande <code>Bess (Bb)</code>, på trumpet och klarinett en stor sekund lägre, på tenorsaxofon dessutom en oktav lägre (stor nona). När orkestern klingar i <code>Bess-dur (2♭)</code> läser trumpetaren bekvämt i <code>C-dur (0 förtecken)</code>!</li>
+        <li><strong>E♭-instrument (altsaxofon, barytonsaxofon):</strong> Ett skrivet <code>C</code> låter som <code>Ess (Eb)</code> (på altsaxofon en stor sext lägre, på barytonsaxofon dessutom en oktav). För klingande <code>Ess-dur (3♭)</code> läser altsaxofonen avslappnat <code>C-dur</code>.</li>
         <li><strong>F-instrument (valthorn, engelskt horn):</strong> Ett skrivet <code>C</code> låter som <code>F</code>, alltså en ren kvint lägre än noterat.</li>
       </ul>
       <p class="k-tip"><strong>Tonarternas klangkaraktär:</strong> Före den moderna liksvävande stämningen lät varje tonart märkbart olika genom lätt ojämna terser och kvinter (<em>Dess-dur sammetsmjuk</em>, <em>D-dur strålande</em>). I dag är alla 12 tonarter matematiskt exakt lika, men deras särskilda karaktär präglas fortfarande av <strong>röstens och instrumentens lägen</strong> (lösa strängar, resonanser och invanda voicings).</p>

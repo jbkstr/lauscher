@@ -963,7 +963,7 @@ registerArticle({
         <h3>Vad stämapparaten har med det att göra</h3>
         <ul class="article-steps-list">
           <li><strong>Liksvävande:</strong> standardinställningen. Varje sträng stäms till sin liksvävande tonhöjd.</li>
-          <li><strong>Sweetened (gitarr, under ”Intonation”):</strong> Banden sitter liksvävande, men när du greppar drar strängspänningen och fingertrycket upp många toner lite. Därför stämmer Sweetened de flesta strängarna 0,5 till drygt 2 cent lägre, medan H-strängen är referens. Då låter öppna ackord i första läget rundare.</li>
+          <li><strong>Sweetened (gitarr, under ”Intonation”):</strong> Banden sitter liksvävande, men när du greppar drar strängspänningen och fingertrycket upp många toner lite. Därför stämmer Sweetened de flesta strängarna 0,5 till drygt 2 cent lägre, medan B-strängen är referens. Då låter öppna ackord i första läget rundare.</li>
           <li><strong>Railsback (piano, under ”Sträckning”):</strong> Pianosträngar är styva, och deras övertoner ligger lite för högt. Därför tänjer pianostämmare ut oktaverna: basen lägre, diskanten högre, vid ytterkanterna med upp till 30 cent. Kurvan har fått sitt namn efter fysikern O. L. Railsback.</li>
           <li><strong>Kammarton:</strong> 440 Hz för A är internationell standard. Många orkestrar stämmer lite högre, till 442 eller 443 Hz, och barockensembler ofta lägre, till 415 Hz. I stämapparaten ställer du in värdet med reglaget för A.</li>
         </ul>

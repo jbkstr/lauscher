@@ -362,7 +362,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>Nivå 5 &amp; 6 – flera oktaver:</strong> Måltonen hoppar även till lägre eller högre oktaver, fast i <code>C-dur</code> / <code>c-moll</code> (nivå 5) eller i en fast slumpad tonart (nivå 6).</li>
         <li><strong>Nivå 7 &amp; 8 – tonartsbyten:</strong> Efter varje rätt svar byts tonarten, först inom en oktav (nivå 7), sedan över flera oktaver (nivå 8).</li>
         <li><strong>Komplett i dur &amp; moll:</strong> Alla nivåer finns på samma sätt för dur och naturlig moll.</li>
-        <li><strong>Egen tonart (dur &amp; moll):</strong> Välj tonkön (dur/moll), valfri tonart (alla 12 eller slump), tonområde (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>hela tonarten</code>) och oktavläge fritt, före start eller när som helst via märket uppe till höger i övningen.</li>
+        <li><strong>Egen tonart (dur och moll):</strong> Välj tonkön (dur/moll), valfri tonart (alla 12 eller slump), tonområde (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>hela tonarten</code>) och oktavläge fritt, före start eller när som helst via märket uppe till höger i övningen.</li>
       </ul>
 
       <div class="article-highlight-box">

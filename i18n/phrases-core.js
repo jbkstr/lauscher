@@ -7530,7 +7530,7 @@ registerColocatedPhrases({
     tr: "Porte başında Sol, Re, Fa &amp; Si♭ Majör",
     ar: "G وD وF &amp; Bb كبير في بداية المدرج",
     nl: "G-, D-, F- &amp; Bes-majeur aan het begin van de balk",
-    sv: "G-, D-, F- &amp; B-dur i början av systemet"
+    sv: "G-, D-, F- &amp; Bess-dur i början av systemet"
   },
   "Mittlere Tonarten (3–4 ♯/♭)": {
     fr: "Tonalités intermédiaires (3–4 ♯/♭)",
@@ -7666,7 +7666,7 @@ registerColocatedPhrases({
     ur: "اسٹاف پر G, D, F اور Bb میجر کی سگنیچر (±2 لیجر لائنز)",
     tr: "Portede donanım işaretli Sol, Re, Fa ve Si♭ Majör (±2 ek çizgi)",
     ar: "G وD وF وBb كبير على المدرج (±2 خطان إضافيان) بدليل سلم محدّد",
-    sv: "G-, D-, F- och B-dur i notsystemet (±2 hjälplinjer) med givna förtecken"
+    sv: "G-, D-, F- och Bess-dur i notsystemet (±2 hjälplinjer) med givna förtecken"
   },
   "Stufe 6 • Alle Tonarten + ♮ (1–6 ♯/♭)": {
     fr: "Niveau 6 • Toutes armures + ♮ (1–6 ♯/♭)",
@@ -14711,7 +14711,7 @@ registerColocatedPhrases({
     tr: "Cümle Cmaj7 üzerinde C4 ile başlar ve B4 (büyük yedili) sesini hedefler.",
     ar: "تبدأ العبارة على C4 فوق Cmaj7 وتستهدف B4 (السابعة الكبيرة).",
     nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (grote septiem).",
-    sv: "Frasen börjar på C4 över Cmaj7 och siktar på H4 (stor septima)."
+    sv: "Frasen börjar på C4 över Cmaj7 och siktar på B4 (stor septima)."
   },
   "Wähle das passende Notenbild": {
     fr: "Choisis la partition correspondante",
@@ -14735,7 +14735,7 @@ registerColocatedPhrases({
     tr: "C – E – G – B gösteren karta dokun.",
     ar: "اضغط على البطاقة التي تعرض C – E – G – B.",
     nl: "Tik op de kaart met C – E – G – B.",
-    sv: "Tryck på kortet med C – E – G – H."
+    sv: "Tryck på kortet med C – E – G – B."
   },
   "Du hast das Jazzmotiv erkannt!": {
     fr: "Tu as reconnu le motif jazz !",
@@ -16245,7 +16245,7 @@ registerColocatedPhrases({
     ur: "مکمل یا نصف کیڈنس",
     tr: "Tam ya da yarım kadans",
     ar: "قفلة تامة أم نصف قفلة",
-    sv: "Helslut eller halvslut"
+    sv: "Helkadens eller halvkadens"
   },
   "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll": {
     fr: "Fin sur la tonique ou en suspens sur la dominante – état fondamental, majeur et mineur",
@@ -16267,7 +16267,7 @@ registerColocatedPhrases({
     ur: "مکمل، نصف یا فریبی کیڈنس",
     tr: "Tam, yarım ya da aldatıcı kadans",
     ar: "تامة أم نصف أم خادعة",
-    sv: "Helslut, halvslut eller bedrägligt slut"
+    sv: "Helkadens, halvkadens eller bedräglig kadens"
   },
   "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten": {
     fr: "Trois types de cadences à l’état fondamental, majeur et mineur en tonalités simples",
@@ -16300,7 +16300,7 @@ registerColocatedPhrases({
     ur: "مکمل، نصف، فریبی اور پلیگل، I⁶، ii⁶، کیڈنشل سکس-فور اور V⁷ کے ساتھ – تمام 12 کلیدیں",
     tr: "I⁶, ii⁶, kadans altı-dörtlüsü ve V⁷ ile tam, yarım, aldatıcı ve plagal kadans – tüm 12 tonalite",
     ar: "تامة ونصف وخادعة وبلاغالية مع I⁶ وii⁶ والسادسة والرابعة القفلية وV⁷ – جميع السلالم الـ 12",
-    sv: "Helslut, halvslut, bedrägligt och plagalt slut med I⁶, ii⁶, kvartsextförhållning och V⁷ – alla 12 tonarter"
+    sv: "Helkadens, halvkadens, bedräglig och plagal kadens med I⁶, ii⁶, kvartsextförhållning och V⁷ – alla 12 tonarter"
   },
   "Kadenzakkorde mit Stellung": {
     fr: "Accords de cadence et renversements",
@@ -16428,7 +16428,7 @@ registerColocatedPhrases({
     tr: "Tam kadansta dominant toniğe gider. Son iki akoru dinle.",
     ar: "في القفلة التامة تقود المسيطرة إلى درجة القرار. استمع إلى آخر تآلفين.",
     nl: "Bij een volkomen cadens leidt de dominant naar de tonica. Luister naar de laatste twee akkoorden.",
-    sv: "I ett helslut leder dominanten till tonikan. Lyssna på de två sista ackorden."
+    sv: "I en helkadens leder dominanten till tonikan. Lyssna på de två sista ackorden."
   },
   "Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?": {
     fr: "La demi-cadence reste en suspens sur la dominante. La fin sonne-t-elle ainsi ?",
@@ -16440,7 +16440,7 @@ registerColocatedPhrases({
     tr: "Yarım kadans dominantta açık kalır. Bitiş böyle mi duyuluyor?",
     ar: "تتوقف نصف القفلة مفتوحةً على المسيطرة. هل تبدو النهاية هكذا؟",
     nl: "Een halve cadens blijft open op de dominant staan. Klinkt het einde zo?",
-    sv: "Ett halvslut stannar öppet på dominanten. Låter slutet så?"
+    sv: "En halvkadens stannar öppet på dominanten. Låter slutet så?"
   },
   "Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?": {
     fr: "Dans la cadence rompue, le dernier accord évite la tonique. La fin sonne-t-elle ainsi ?",
@@ -16452,7 +16452,7 @@ registerColocatedPhrases({
     tr: "Aldatıcı kadansta son akor tonikten kaçınır. Bitiş böyle mi duyuluyor?",
     ar: "في القفلة الخادعة يتجنّب التآلف الأخير درجة القرار. هل تبدو النهاية هكذا؟",
     nl: "Bij een bedrieglijke cadens ontwijkt het laatste akkoord de tonica. Klinkt het einde zo?",
-    sv: "I ett bedrägligt slut undviker det sista ackordet tonikan. Låter slutet så?"
+    sv: "I en bedräglig kadens undviker det sista ackordet tonikan. Låter slutet så?"
   },
   "Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?": {
     fr: "Dans la cadence plagale, la sous-dominante va à la tonique, sans sensible. La fin sonne-t-elle ainsi ?",
@@ -16464,7 +16464,7 @@ registerColocatedPhrases({
     tr: "Plagal kadansta subdominant, yeden ses olmadan toniğe gider. Bitiş böyle mi duyuluyor?",
     ar: "في القفلة البلاغالية تنتقل تحت المسيطرة إلى درجة القرار دون نغمة حساسة. هل تبدو النهاية هكذا؟",
     nl: "Bij een plagale cadens gaat de subdominant naar de tonica, zonder leidtoon. Klinkt het einde zo?",
-    sv: "I ett plagalt slut går subdominanten till tonikan utan ledton. Låter slutet så?"
+    sv: "I en plagal kadens går subdominanten till tonikan utan ledton. Låter slutet så?"
   },
   "Vergleiche nur die Lautstärke am Anfang und am Ende.": {
     fr: "Compare seulement le volume au début et à la fin.",

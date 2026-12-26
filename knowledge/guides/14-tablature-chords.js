@@ -368,7 +368,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     sv: `
       <h3>Så går en omgång till</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Titta:</strong> Siffror ovanför varandra slår du an tillsammans, siffror bredvid varandra efter varandra. På en linje utan siffra klingar strängen inte med.</li>
+        <li><strong>1. Titta:</strong> Siffror ovanpå varandra slår du an tillsammans, siffror bredvid varandra efter varandra. På en linje utan siffra klingar strängen inte med.</li>
         <li><strong>2. Lyssna om du vill:</strong> <strong>Lyssna på ackordet</strong> spelar greppet. Då hör du också om det låter som dur eller moll.</li>
         <li><strong>3. Svara:</strong> Tryck på namnet som passar. Sedan visas tonerna i greppet.</li>
         <li><strong>4. Fel:</strong> Du får veta hur du skulle känna igen ackordet du valde. Med <strong>Ditt val</strong> och <strong>Rätt svar</strong> jämför du hur båda låter.</li>

@@ -638,7 +638,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Känn igen slutfall</h3>
-      <p>Här är takt 3 och 4 dolda. Du bestämmer <strong>hur frasen slutar</strong>: <strong>helslut</strong> (<code>V → I</code>, framme), <strong>halvslut</strong> (<code>… → V</code>, öppet), <strong>bedrägligt slut</strong> (<code>V → vi</code> eller <code>V → VI</code>, överraskande) och <strong>plagalt slut</strong> (<code>IV → I</code> eller <code>iv → i</code>, som ett ”Amen”). Nivå 1 börjar med hel- och halvslut, och nivå 4 blandar alla fyra med omvändningar och kvartsextförhållning. I moll hörs alltid durdominanten med ledton.</p>
+      <p>Här är takt 3 och 4 dolda. Du bestämmer <strong>hur frasen slutar</strong>: <strong>helkadens</strong> (<code>V → I</code>, framme), <strong>halvkadens</strong> (<code>… → V</code>, öppet), <strong>bedräglig kadens</strong> (<code>V → vi</code> eller <code>V → VI</code>, överraskande) och <strong>plagal kadens</strong> (<code>IV → I</code> eller <code>iv → i</code>, som ett ”Amen”). Nivå 1 börjar med hel- och halvkadens, och nivå 4 blandar alla fyra med omvändningar och kvartsextförhållning. I moll hörs alltid durdominanten med ledton.</p>
 
       <h3>Känn igen modulation</h3>
       <p>Fyra ackord slår fast utgångstonarten. Fyra till leder till en ny tonart. Från C-dur leder dominanten till G-dur, subdominanten till F-dur och parallelltonarten till a-moll. Från a-moll är målen e-moll, d-moll och C-dur. De två sista ackorden bekräftar den nya tonikan.</p>

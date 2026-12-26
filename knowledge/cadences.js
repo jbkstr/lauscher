@@ -217,7 +217,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Половинний каданс (Відкрите запитання)",
       "ur": "ہاف کیڈینس (کھلا سوال)",
       "ar": "نصف القفلة (السؤال المفتوح)",
-      sv: "Halvslutet (öppen fråga)"
+      sv: "Halvkadensen (öppen fråga)"
     }),
     formula: "I – IV – ii – V",
     tag: text({
@@ -248,7 +248,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Зупинка посеред фрази просто на **Домінанті (V)** працює як двокрапка в тексті: «…⁠зачекай, зараз почнеться найголовніше!» Перед приспівом таке зависання робить повернення **I** неймовірно вибуховим.",
       "ur": "درمیان ہی میں **ڈومیننٹ (V)** پر ٹھہر جانا موسیقی کے کوما یا سوالیہ نشان جیسا ہے: «…⁠ٹھہرو، اصل حصہ اب آتا ہے!» پری کورس میں اس کا استعمال کورس کو دھماکے دار بنا دیتا ہے۔",
       "ar": "التوقف في منتصف الجملة مباشرةً على **الدرجة المسيطرة (V)** يعمل مثل نقطتين رأسيتين في الموسيقى: «…⁠ترقّب، ها هو قادم!» وفي المقطع أو ما قبل اللازمة، تجعل نصف القفلة دخول اللازمة على **I** يبدو مبهجاً للغاية.",
-      sv: "Att stanna mitt i frasen på **dominanten (V)** fungerar som ett musikaliskt kolon: ”…⁠vänta, nu kommer det!” I en vers eller brygga gör halvslutet att refrängen på **I** känns befriande."
+      sv: "Att stanna mitt i frasen på **dominanten (V)** fungerar som ett musikaliskt kolon: ”…⁠vänta, nu kommer det!” I en vers eller brygga gör halvkadensen att refrängen på **I** känns befriande."
     }),
     songs: [
       text({
@@ -450,7 +450,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Ймовірно, найуспішніший зворот останніх 50 років! Його таємниця: усередині схований **перерваний зворот (V → vi)**, який миттєво додає теплого щему. А відкрита **IV** наприкінці дозволяє приспіву кружляти без кінця.",
       "ur": "شاید پچھلی نصف صدی کا کامیاب ترین سلسلہ! اس کا راز بیچ میں چھپا **دھوکا دہی کیڈینس (V → vi)** ہے جو فوری جذباتی کَسک دیتا ہے، اور کھلے **IV** پر رکنا اسے بار بار دوہرانے کے قابل بناتا ہے۔",
       "ar": "ربما يكون أنجح تتابع هارموني في آخر 50 عاماً! سرّه: في منتصفه تختبئ **قفلة مخادعة (V → vi)** تمنح شحنة عاطفية فورية. والختام على **IV** المفتوح يبقيه دون استقرار تام فتدور اللازمة بسلاسة إلى الأبد.",
-      sv: "Kanske de senaste 50 årens mest framgångsrika ackordföljd! Hemligheten: mitt i den finns ett **bedrägligt slut (V → vi)** som direkt ger en känslomässig stöt. Och eftersom **IV** på slutet lämnar allt öppet kan refrängen gå runt i all oändlighet."
+      sv: "Kanske de senaste 50 årens mest framgångsrika ackordföljd! Hemligheten: mitt i den finns en **bedräglig kadens (V → vi)** som direkt ger en känslomässig stöt. Och eftersom **IV** på slutet lämnar allt öppet kan refrängen gå runt i all oändlighet."
     }),
     songs: [
       text({
@@ -1078,7 +1078,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "В акорді **Vsus4** велику терцію домінанти (**B** в акорді G) тимчасово замінює чиста кварта (**C**). Це прозоре, дзвінке зависання чисто опускається на півтон (**C → B**) у справжню **V**, а далі розв’язується в **I**.",
       "ur": "**Vsus4** پر ڈومیننٹ کا میجر تھرڈ (G کارڈ میں **B**) روک کر اس کی جگہ فورتھ (**C**) بجایا جاتا ہے۔ یہ دھاتی چمک نرمی سے آدھا قدم نیچے (**C → B**) اتر کر خالص **V** اور پھر **I** بن جاتی ہے۔",
       "ar": "في **Vsus4**، تُؤجَّل الثالثة الكبيرة للدرجة المسيطرة (**B** في تآلف G) وتحلّ محلها الرابعة (**C**). ثم يذوب هذا التعليق المتلألئ بسلاسة نصف خطوة إلى الأسفل (**C → B**) نحو **V** النقي قبل أن ينفرج إلى **I**.",
-      sv: "I **Vsus4** hålls dominantackordets stora ters (**H** i G-dur) tillbaka en stund och ersätts av kvarten (**C**). Det ger en svävande, metallisk spänning som i nästa slag löses upp med det lilla steget **C → H** till den riktiga dominanten **V** och sedan till **I**."
+      sv: "I **Vsus4** hålls dominantackordets stora ters (**B** i G-dur) tillbaka en stund och ersätts av kvarten (**C**). Det ger en svävande, metallisk spänning som i nästa slag löses upp med det lilla steget **C → B** till den riktiga dominanten **V** och sedan till **I**."
     }),
     songs: [
       text({
@@ -1140,7 +1140,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Перерваний каданс",
       "ur": "دھوکا دہی کیڈینس (Deceptive)",
       "ar": "القفلة المخادعة",
-      sv: "Det bedrägliga slutet"
+      sv: "Den bedrägliga kadensen"
     }),
     formula: "I – IV – V – vi",
     tag: text({
@@ -1264,7 +1264,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Два яскраві мажорні тризвуки з однойменного мінору — **♭VI (ля♭ мажор)** і **♭VII (сі♭ мажор)** — впевнено крокують цілими тонами вгору (**Ab → Bb → C**), даруючи чистий тріумф і завершення рівня!",
       "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کارڈز — **⁦♭VI⁩ (Ab میجر)** اور **⁦♭VII⁩ (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
       "ar": "تآلفان كبيران جريئان مستعاران مباشرةً من السلم الصغير الموازي — **⁦♭VI⁩ (لا بيمول كبير)** و **⁦♭VII⁩ (سي بيمول كبير)** — يصعدان بخطوات كاملة (**Ab → Bb → C**)، ليمنحا دفعة فورية من الانتصار والمغامرة وإتمام المرحلة!",
-      sv: "Här dyker två kraftiga durackord från mollvärlden plötsligt upp: **♭VI (Ass-dur)** och **♭VII (B-dur)**. När basen hjältemodigt marscherar uppåt i heltonssteg (**Ass → B → C**) kommer direkt den där triumferande känslan av seger, äventyr och avklarad bana!"
+      sv: "Här dyker två kraftiga durackord från mollvärlden plötsligt upp: **♭VI (Ass-dur)** och **♭VII (Bess-dur)**. När basen hjältemodigt marscherar uppåt i heltonssteg (**Ass → Bess → C**) kommer direkt den där triumferande känslan av seger, äventyr och avklarad bana!"
     }),
     songs: [
       text({
@@ -1357,7 +1357,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Жодного книжного ввідного тону: заміна V на **♭VII (Bb у тональності C)** надає тоніці земної міксолідійської зухвалості. Від **I** легко падаєш на тон нижче до **♭VII** і могутньо повертаєшся крізь **IV**.",
       "ur": "نہ کوئی کلاسیکی لیڈنگ ٹون، نہ نصابی سختی: V کی جگہ **⁦♭VII⁩ (C میں Bb میجر)** لانے سے بے باک مکسولیڈین راک چال پیدا ہوتی ہے اور **IV** سے ہوتے ہوئے طاقت سے گھر واپسی ہوتی ہے۔",
       "ar": "بلا نغمة حساسة كلاسيكية وبلا رسمية أكاديمية: استبدال V بـ **⁦♭VII⁩ (سي بيمول كبير في دو)** يمنح درجة القرار خطوة روك ميكسوليدية متمردة وأصيلة. تهبط بسلاسة خطوة كاملة من **I** إلى **⁦♭VII⁩** وتعود بقوة إلى البيت عبر **IV**.",
-      sv: "Ingen vass ledton, inget stelt slut ur läroboken: med **♭VII (B-dur, med b i stället för ledtonen h)** får C-dur en jordig, rebellisk rockkaraktär (mixolydisk skala). Från **I** faller du avslappnat en helton till **♭VII** och rullar sedan tungt hem via **IV**."
+      sv: "Ingen vass ledton, inget stelt slut ur läroboken: med **♭VII (Bess-dur, med bess i stället för ledtonen b)** får C-dur en jordig, rebellisk rockkaraktär (mixolydisk skala). Från **I** faller du avslappnat en helton till **♭VII** och rullar sedan tungt hem via **IV**."
     }),
     songs: [
       text({
@@ -1757,7 +1757,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "uk": "Чому **Db7 (♭II7)** легко підміняє **G7 (V7)** у до мажорі? Тому що обидва септакорди містять точно той самий **тритон** напрямних звуків (**F і B/Cb**)! Водночас бас спускається бездоганною хроматичною лінією: **D → Db → C**.",
       "ur": "C میجر میں **Db7 (⁦♭II7⁩)** کیسے **G7 (V7)** کی جگہ لے سکتا ہے؟ کیونکہ دونوں میں عین ایک جیسے **ٹرائی ٹون** رہنما سُر (**F اور B/Cb**) موجود ہوتے ہیں! اس دوران باس کرومیٹک انداز میں سیدھا اترتا ہے: **D → Db → C**۔",
       "ar": "كيف يمكن لـ **Db7 (⁦♭II7⁩)** أن يحلّ محل **G7 (V7)** في دو الكبير؟ لأن التآلفين يشتركان في نغمتَي **الترايتون** الدليليتين نفسيهما (**F و B/Cb**)! وفي الأثناء، ينزلق الباس كروماتياً مباشرةً نحو القرار: **D → Db → C**.",
-      sv: "Varför får du i C-dur byta **G7 (V7)** mot **D♭7 (♭II7)**? För att båda ackorden bär på exakt samma **tritonus (F och H / Cess)**! Samtidigt glider basen mjukt nedåt i halvtonssteg: **D → Dess → C**."
+      sv: "Varför får du i C-dur byta **G7 (V7)** mot **D♭7 (♭II7)**? För att båda ackorden bär på exakt samma **tritonus (F och B / Cess)**! Samtidigt glider basen mjukt nedåt i halvtonssteg: **D → Dess → C**."
     }),
     songs: [
       text({

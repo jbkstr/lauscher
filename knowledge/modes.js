@@ -386,7 +386,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "uk": "Низька (мала) септима (♭7, напр. Bb від C)",
       "ur": "کومل نی / فلیٹ سیونتھ (⁦♭7⁩، مثلاً C پر Bb)",
       "ar": "سابعة صغيرة (⁦♭7⁩، مثل Bb فوق C)",
-      sv: "Liten septima (♭7, t.ex. b över C)"
+      sv: "Liten septima (♭7, t.ex. bess över C)"
     }),
     vamp: text({
       "de": "I – ♭VII (C – Bb)",
@@ -949,7 +949,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "uk": "7-й лад мажорної гами (як До мажор, якщо почати від Сі)",
       "ur": "میجر اسکیل کا ساتواں موڈ (گویا C میجر کو B سے شروع کرنا)",
       "ar": "النمط السابع للسلم الكبير (مثل C كبير بدءاً من B)",
-      sv: "7:e steget i stamtonsraden (som C-dur från H)"
+      sv: "7:e steget i stamtonsraden (som C-dur från B)"
     }),
     formula: "1 · ♭2 · ♭3 · 4 · ♭5 · ♭6 · ♭7",
     steps: text({

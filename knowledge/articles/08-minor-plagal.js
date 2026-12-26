@@ -412,7 +412,7 @@ registerArticle({
         <h3>Kända låtar med just den effekten</h3>
         <ul class="article-steps-list">
           <li><strong>The Beatles – ”In My Life”</strong></li>
-          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – H – C – Cm)</li>
+          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
           <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
         </ul>

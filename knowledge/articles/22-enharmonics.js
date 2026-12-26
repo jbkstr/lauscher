@@ -1158,14 +1158,14 @@ registerArticle({
 
         <h3>De här tonerna delar tangent</h3>
         <ul class="article-steps-list">
-          <li><strong>Svarta tangenter:</strong> Ciss = Dess, Diss = Ess, Fiss = Gess, Giss = Ass, Aiss = B. Svenskt B heter B♭ internationellt.</li>
-          <li><strong>Vita tangenter:</strong> Eiss = F, Fess = E, Hiss = C, Cess = H. Även de kan alltså ha förtecken.</li>
-          <li><strong>Dubbla förtecken:</strong> Fississ (F med dubbelkors) = G, Hessess (H med dubbel-b) = A.</li>
+          <li><strong>Svarta tangenter:</strong> Ciss = Dess, Diss = Ess, Fiss = Gess, Giss = Ass, Aiss = Bess (B♭). I äldre svenska noter kan samma ton heta B.</li>
+          <li><strong>Vita tangenter:</strong> Eiss = F, Fess = E, Biss = C, Cess = B. Även de kan alltså ha förtecken.</li>
+          <li><strong>Dubbla förtecken:</strong> Fississ (F med dubbelkors) = G, Bessess (B med dubbel-b) = A.</li>
         </ul>
 
         <h3>Varför ett namn inte räcker</h3>
         <p>
-          Dur- och mollskalor använder varje stamton exakt en gång. Därför heter D-dur D – E – <strong>Fiss</strong> – G – A – H – Ciss. Med Gess skulle det finnas två olika G i skalan och inget F alls. I Dess-dur är det tvärtom: Dess – Ess – F – <strong>Gess</strong> – Ass – B – C. Där skulle Fiss störa ordningen.
+          Dur- och mollskalor använder varje stamton exakt en gång. Därför heter D-dur D – E – <strong>Fiss</strong> – G – A – B – Ciss. Med Gess skulle det finnas två olika G i skalan och inget F alls. I Dess-dur är det tvärtom: Dess – Ess – F – <strong>Gess</strong> – Ass – Bess – C. Där skulle Fiss störa ordningen.
         </p>
         <p>
           Samma sak gäller ackord. Treklanger byggs av terser, alltså av varannan stamton. c-moll skrivs C – Ess – G. C – Diss – G låter likadant på pianot men ser inte längre ut som en treklang.
@@ -1192,11 +1192,11 @@ registerArticle({
 
         <h3>En tritonus, två mål</h3>
         <p>
-          Extra spännande blir det med tritonus. Tangenterna H och F finns i G7 och, skrivna som Cess och F, även i Dess7. De båda ackorden delar alltså sin mest spänningsfyllda kärna och löses ändå upp i helt olika tonarter.
+          Extra spännande blir det med tritonus. Tangenterna B och F finns i G7 och, skrivna som Cess och F, även i Dess7. De båda ackorden delar alltså sin mest spänningsfyllda kärna och löses ändå upp i helt olika tonarter.
         </p>
         <div class="article-highlight-box">
           <h4>Lyssningstest: samma spänning, två upplösningar</h4>
-          <p>H – F är en förminskad kvint och drar ihop sig till C – E. Cess – F är en överstigande kvart och öppnar sig till B – Gess.</p>
+          <p>B – F är en förminskad kvint och drar ihop sig till C – E. Cess – F är en överstigande kvart och öppnar sig till Bess – Gess.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Bara tritonus</button>
           </div>
@@ -1211,7 +1211,7 @@ registerArticle({
 
         <h3>Även tonarter har dubbelgångare</h3>
         <p>
-          Fiss-dur (6 ♯) och Gess-dur (6 ♭) ligger på samma tangenter och möts längst ner i kvintcirkeln. Hos andra par vinner oftast stavningen med färre förtecken: Dess-dur (5 ♭) i stället för Ciss-dur (7 ♯), H-dur (5 ♯) i stället för Cess-dur (7 ♭).
+          Fiss-dur (6 ♯) och Gess-dur (6 ♭) ligger på samma tangenter och möts längst ner i kvintcirkeln. Hos andra par vinner oftast stavningen med färre förtecken: Dess-dur (5 ♭) i stället för Ciss-dur (7 ♯), B-dur (5 ♯) i stället för Cess-dur (7 ♭).
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Till kvintcirkeln →</button>

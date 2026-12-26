@@ -697,7 +697,7 @@ registerData("INTONATION_REFERENCE_COPY", {
       "uk": "<strong>Ввідні тони (горизонтально):</strong> У мелодії ввідний тон (наприклад, Сі перед До) часто тяжіє трохи вгору до цільового звука — це підсилює мелодичну напругу.",
       "ur": "<strong>لیڈنگ ٹونز (افقی):</strong> دھن میں ساتواں سُر (مثلاً <span dir=\"ltr\">C</span> سے پہلے <span dir=\"ltr\">B</span>) اکثر ہلکا سا اوپر کی طرف کھنچتا ہے تاکہ منزل کے سُر کی کشش بڑھے۔",
       "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار.",
-      sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. H på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget."
+      sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. B på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget."
     }),
     text({
       "de": "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",

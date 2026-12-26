@@ -24,7 +24,7 @@ const TRANSPOSE_INSTRUMENTS = [
     uk: "Труба in B",
     ur: "بی فلیٹ ٹرمپٹ",
     ar: "ترومبيت في Si♭",
-    sv: "B-trumpet"
+    sv: "B♭-trumpet"
   },
   {
     id: "bb-clarinet",
@@ -42,7 +42,7 @@ const TRANSPOSE_INSTRUMENTS = [
     uk: "Кларнет in B",
     ur: "بی فلیٹ کلارینیٹ",
     ar: "كلارينيت في Si♭",
-    sv: "B-klarinett"
+    sv: "B♭-klarinett"
   },
   {
     id: "bb-tenor-sax",
@@ -60,7 +60,7 @@ const TRANSPOSE_INSTRUMENTS = [
     uk: "Тенор-саксофон in B",
     ur: "بی فلیٹ ٹینر سیکسوفون",
     ar: "ساكسفون تينور في Si♭",
-    sv: "Tenorsaxofon i B"
+    sv: "Tenorsaxofon i B♭"
   },
   {
     id: "eb-alto-sax",
@@ -78,7 +78,7 @@ const TRANSPOSE_INSTRUMENTS = [
     uk: "Альт-саксофон in Es",
     ur: "ای فلیٹ آلٹو سیکسوفون",
     ar: "ساكسفون ألتو في Mi♭",
-    sv: "Altsaxofon i Ess"
+    sv: "Altsaxofon i E♭"
   },
   {
     id: "eb-bari-sax",
@@ -96,7 +96,7 @@ const TRANSPOSE_INSTRUMENTS = [
     uk: "Баритон-саксофон in Es",
     ur: "ای فلیٹ بیریٹون سیکسوفون",
     ar: "ساكسفون باريتون في Mi♭",
-    sv: "Barytonsaxofon i Ess"
+    sv: "Barytonsaxofon i E♭"
   },
   {
     id: "f-horn",

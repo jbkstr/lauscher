@@ -490,7 +490,7 @@ registerArticle({
             <strong>Takt 2 – dominant (V):</strong> Det öppnar sig, och ett första driv framåt uppstår.
           </li>
           <li>
-            <strong>Takt 3 – parallelltonarten i moll (vi):</strong> Här händer det magiska! I stället för att gå tillbaka till tonikan viker musiken av till ett <em>bedrägligt slut</em>. Plötsligt blandas en varm, lätt vemodig känsla in i låten.
+            <strong>Takt 3 – parallelltonarten i moll (vi):</strong> Här händer det magiska! I stället för att gå tillbaka till tonikan viker musiken av till en <em>bedräglig kadens</em>. Plötsligt blandas en varm, lätt vemodig känsla in i låten.
           </li>
           <li>
             <strong>Takt 4 – subdominant (IV):</strong> Den fjärde takten besvarar inte frågan helt utan känns som en öppen inandning, perfekt för att hoppa tillbaka till takt 1 utan skarv!

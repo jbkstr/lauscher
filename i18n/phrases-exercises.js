@@ -27,7 +27,7 @@ registerColocatedPhrases({
     ur: "بیس کے اوپر باقی سُر قریب قریب لگائیں۔ تبدیلی کے لیے نیچے سے سُر چنیں۔",
     ar: "أضف النغمات الناقصة فوق الباص في وضع متقارب. لتعديل نغمة اخترها في الأسفل.",
     nl: "Zet de ontbrekende tonen in nauwe ligging boven de bas. Kies onderaan een toon om te wijzigen.",
-    sv: "Lägg till de noter som saknas i tätt läge ovanför bastonen. Välj en not nedan för att ändra den."
+    sv: "Lägg till de noter som saknas i sammanträngt läge ovanför bastonen. Välj en not nedan för att ändra den."
   },
   "{note} fehlt": {
     fr: "Il manque {note}",
@@ -148,7 +148,7 @@ registerColocatedPhrases({
     ur: "فلیٹ",
     ar: "بيمول",
     nl: "Mol",
-    sv: "B-förtecken"
+    sv: "♭-förtecken"
   },
   "Auflösungszeichen": {
     fr: "Bécarre",
@@ -716,7 +716,7 @@ registerColocatedPhrases({
     ur: "مکمل اور نصف",
     ar: "تامة ونصف قفلة",
     nl: "Volmaakte & halve cadens",
-    sv: "Helslut och halvslut"
+    sv: "Helkadens och halvkadens"
   },
   "+ Trugschluss": {
     fr: "+ cadence rompue",
@@ -728,7 +728,7 @@ registerColocatedPhrases({
     ur: "+ فریبی کیڈنس",
     ar: "+ القفلة الخادعة",
     nl: "+ Bedrieglijke cadens",
-    sv: "+ bedrägligt slut"
+    sv: "+ bedräglig kadens"
   },
   "Alle vier": {
     fr: "Les quatre",
@@ -884,7 +884,7 @@ registerColocatedPhrases({
     ur: "سطح 1: مکمل یا نصف",
     ar: "المستوى 1: تامة أم نصف قفلة",
     nl: "Niveau 1: Heel of half slot",
-    sv: "Nivå 1: Helslut eller halvslut"
+    sv: "Nivå 1: Helkadens eller halvkadens"
   },
   "Endet die Phrase auf der Tonika oder offen auf der Dominante?": {
     fr: "La phrase finit-elle sur la tonique ou reste-t-elle ouverte sur la dominante ?",
@@ -908,7 +908,7 @@ registerColocatedPhrases({
     ur: "سطح 2: + فریبی کیڈنس",
     ar: "المستوى 2: + القفلة الخادعة",
     nl: "Niveau 2: + Bedrieglijk slot",
-    sv: "Nivå 2: + bedrägligt slut"
+    sv: "Nivå 2: + bedräglig kadens"
   },
   "Die Dominante biegt überraschend auf die Parallele ab": {
     fr: "La dominante bifurque par surprise vers le relatif",
@@ -944,7 +944,7 @@ registerColocatedPhrases({
     ur: "ساتھ میں پلیگل کیڈنس (سب ڈومیننٹ ← ٹانک)",
     ar: "ومعها القفلة البلاغالية (تحت المسيطر ← القرار)",
     nl: "Plus het plagale slot (subdominant → tonica)",
-    sv: "Dessutom plagalt slut (subdominant → tonika)"
+    sv: "Dessutom plagal kadens (subdominant → tonika)"
   },
   "Stufe 4: Mit Umkehrungen": {
     fr: "Niveau 4 : avec renversements",
@@ -1016,7 +1016,7 @@ registerColocatedPhrases({
     ur: "چار بارز سنیں اور بتائیں جملہ کیسے ختم ہوتا ہے: مکمل، نصف، فریبی یا پلیگل کیڈنس",
     ar: "استمع إلى أربعة مازورات وسمِّ كيف تنتهي الجملة: تامة أو نصف قفلة أو خادعة أو بلاغالية",
     nl: "Luister naar vier maten en benoem hoe de frase eindigt: authentiek, half, bedrieglijk of plagaal",
-    sv: "Lyssna på fyra takter och ange hur frasen slutar: helslut, halvslut, bedrägligt eller plagalt slut"
+    sv: "Lyssna på fyra takter och ange hur frasen slutar: helkadens, halvkadens, bedräglig eller plagal kadens"
   },
   "Schlussarten in Moll": {
     fr: "Cadences en mineur",
@@ -1292,7 +1292,7 @@ registerColocatedPhrases({
     ur: "مکمل کیڈنس: ڈومیننٹ ٹانک میں حل ہو جاتا ہے۔",
     ar: "القفلة التامة: يُحَلّ المسيطر إلى القرار.",
     nl: "Volmaakte cadens: de dominant lost op naar de tonica.",
-    sv: "Helslut: dominanten löses upp till tonikan."
+    sv: "Helkadens: dominanten löses upp till tonikan."
   },
   "Halbschluss: Die Phrase endet offen auf der Dominante.": {
     fr: "Demi-cadence : la phrase finit ouverte sur la dominante.",
@@ -1304,7 +1304,7 @@ registerColocatedPhrases({
     ur: "نصف کیڈنس: جملہ ڈومیننٹ پر کھلا ختم ہوتا ہے۔",
     ar: "نصف القفلة: تنتهي الجملة مفتوحة على المسيطر.",
     nl: "Halve cadens: de frase eindigt open op de dominant.",
-    sv: "Halvslut: frasen slutar öppet på dominanten."
+    sv: "Halvkadens: frasen slutar öppet på dominanten."
   },
   "Trugschluss: Statt der Tonika kommt die Parallele.": {
     fr: "Cadence rompue : le relatif remplace la tonique.",
@@ -1316,7 +1316,7 @@ registerColocatedPhrases({
     ur: "فریبی کیڈنس: ٹانک کی جگہ متوازی کارڈ آتا ہے۔",
     ar: "القفلة الخادعة: يأتي التآلف الموازي بدل القرار.",
     nl: "Bedrieglijke cadens: in plaats van de tonica klinkt de parallel.",
-    sv: "Bedrägligt slut: parallellackordet ersätter tonikan."
+    sv: "Bedräglig kadens: parallellackordet ersätter tonikan."
   },
   "Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.": {
     fr: "Cadence plagale : sous-dominante → tonique, sans sensible.",
@@ -1328,7 +1328,7 @@ registerColocatedPhrases({
     ur: "پلیگل کیڈنس: سب ڈومیننٹ ← ٹانک، لیڈنگ ٹون کے بغیر۔",
     ar: "القفلة البلاغالية: تحت المسيطر ← القرار، من دون حساسة.",
     nl: "Plagale cadens: subdominant → tonica, helemaal zonder leidtoon.",
-    sv: "Plagalt slut: subdominant → tonika, utan ledton."
+    sv: "Plagal kadens: subdominant → tonika, utan ledton."
   },
   "Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.": {
     fr: "Bravo ! La prochaine fois, écoute de nouveau la fin de la phrase.",
@@ -1376,7 +1376,7 @@ registerColocatedPhrases({
     ur: "جملے کی طرح موسیقی کا جملہ بھی ایک علامت پر ختم ہوتا ہے: فل اسٹاپ (مکمل)، کاما (نصف)، حیرت (فریبی) یا پُرسکون ”آمین“ (پلیگل)۔",
     ar: "مثل الجملة المكتوبة تنتهي الجملة الموسيقية بعلامة ترقيم: نقطة (تامة)، فاصلة (نصف قفلة)، مفاجأة (خادعة) أو «آمين» هادئة (بلاغالية).",
     nl: "Net als een zin eindigt een muzikale frase met een leesteken: punt (heel slot), komma (half slot), verrassing (bedrieglijk slot) of een rustig “Amen” (plagaal slot).",
-    sv: "Som en mening slutar en musikalisk fras med ett skiljetecken: punkt (helslut), komma (halvslut), överraskning (bedrägligt slut) eller ett lugnt ”Amen” (plagalt slut)."
+    sv: "Som en mening slutar en musikalisk fras med ett skiljetecken: punkt (helkadens), komma (halvkadens), överraskning (bedräglig kadens) eller ett lugnt ”Amen” (plagal kadens)."
   },
   "Entscheidend sind nur die letzten beiden Akkorde – Takt 1 und 2 stellen dir nur das Zuhause vor.": {
     fr: "Seuls les deux derniers accords comptent – les mesures 1 et 2 posent juste la maison.",
@@ -1496,7 +1496,7 @@ registerColocatedPhrases({
     ur: "کھنچاؤ کے ساتھ پہنچے (مکمل) یا لیڈنگ ٹون کے بغیر (پلیگل)؟ تناؤ پر کھلا (نصف) یا نرمی سے ہٹ کر (فریبی)؟",
     ar: "وصول مع جذب (تامة) أم من دون حساسة (بلاغالية)؟ انفتاح على التوتر (نصف قفلة) أم انحراف ناعم (خادعة)؟",
     nl: "Aangekomen met stuwkracht (heel slot) of helemaal zonder leidtoon (plagaal slot)? Open op de spanning (half slot) of zachtjes ernaast (bedrieglijk slot)?",
-    sv: "Framme med dragning (helslut) eller helt utan ledton (plagalt)? Öppet på spänningen (halvslut) eller mjukt vid sidan av (bedrägligt)?"
+    sv: "Framme med dragning (helkadens) eller helt utan ledton (plagal)? Öppet på spänningen (halvkadens) eller mjukt vid sidan av (bedräglig)?"
   },
   "Hör die 4 Takte an – achte besonders auf Takt 3 und 4: Wie endet die Phrase?": {
     fr: "Écoute les 4 mesures – surtout les mesures 3 et 4 : comment finit la phrase ?",
@@ -1641,7 +1641,7 @@ registerColocatedPhrases({
     ur: "چار آوازی، قریبی ترتیب",
     ar: "رباعي الأصوات، الوضع الضيق",
     nl: "Vierstemmig, nauwe ligging",
-    sv: "Fyrstämmigt, tätt läge"
+    sv: "Fyrstämmigt, sammanträngt läge"
   },
   "Vierstimmig, weite Lage": {
     fr: "À quatre voix, position large",
@@ -1749,7 +1749,7 @@ registerColocatedPhrases({
     ur: "قریبی ترتیب",
     ar: "الوضع الضيق",
     nl: "nauwe ligging",
-    sv: "tätt läge"
+    sv: "sammanträngt läge"
   },
   "Akkordtyp": {
     fr: "Type d’accord",
@@ -1953,7 +1953,7 @@ registerColocatedPhrases({
     ur: "لیول 5: چار آوازی، قریبی ترتیب",
     ar: "المستوى 5: رباعي الأصوات، الوضع الضيق",
     nl: "Niveau 5: Vierstemmig, nauwe ligging",
-    sv: "Nivå 5: Fyrstämmigt, tätt läge"
+    sv: "Nivå 5: Fyrstämmigt, sammanträngt läge"
   },
   "Oberstimmen innerhalb einer Oktave über dem Bass": {
     fr: "Voix supérieures dans une octave au-dessus de la basse",
@@ -2097,7 +2097,7 @@ registerColocatedPhrases({
     ur: "بنیادی حالت، قریبی ترتیب میں چار آوازی – بہت سے موسیقی کے امتحانات کے کارڈز",
     ar: "الوضع الأساسي، بأربعة أصوات في الوضع الضيق – مجموعة التآلفات في كثير من امتحانات الموسيقى",
     nl: "Grondligging, vierstemmig in nauwe ligging – het akkoordspectrum van veel muziekexamens",
-    sv: "Grundläge, fyrstämmigt i tätt läge – ackordurvalet i många musikprov"
+    sv: "Grundläge, fyrstämmigt i sammanträngt läge – ackordurvalet i många musikprov"
   },
   "Typ und Stellung zugleich": {
     fr: "Type et renversement à la fois",
@@ -2275,7 +2275,7 @@ registerColocatedPhrases({
     uk: "Мажор, мінор, збільшений, D7, maj7, m7, °7, а також мажор і мінор із великою секстою – основний вид, тісне розташування, усі тональності",
     ur: "میجر، مائنر، آگمینٹڈ، 7, maj7, m7, °7 اور بڑی سکستھ کے ساتھ میجر و مائنر – بنیادی حالت، قریبی ترتیب، تمام اسکیلز",
     ar: "كبير، صغير، زائد، 7, maj7, m7, °7 وكذلك الكبير والصغير مع السادسة الكبيرة – الوضع الأساسي، الوضع الضيق، كل المقامات",
-    sv: "Dur, moll, överstigande, D7, maj7, m7, °7 samt dur och moll med stor sext – grundläge, tätt läge, alla tonarter"
+    sv: "Dur, moll, överstigande, D7, maj7, m7, °7 samt dur och moll med stor sext – grundläge, sammanträngt läge, alla tonarter"
   },
   "Dreiklänge: Typ + Stellung": {
     fr: "Triades : type + renversement",
@@ -27803,7 +27803,7 @@ registerColocatedPhrases({
     tr: "Her perde bir yarım tondur. E ile F ve B ile C arasında yalnızca bir tane vardır.",
     ar: "كل حاجز نصف نغمة. بين E وF وبين B وC نصف نغمة واحد فقط.",
     nl: "Elke fret is een halve toon. Tussen E en F en tussen B en C zit er maar één.",
-    sv: "Varje band är en halvton. Mellan E och F och mellan H och C är det bara en."
+    sv: "Varje band är en halvton. Mellan E och F och mellan B och C är det bara en."
   },
   "Merke dir auf jeder Saite einen Ton und zähle von dort.": {
     fr: "Retiens une note sur chaque corde et compte à partir de là.",

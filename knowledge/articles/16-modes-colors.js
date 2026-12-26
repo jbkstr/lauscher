@@ -1082,7 +1082,7 @@ registerArticle({
           <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
           <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lydisk</button>
         </div>
-        <p><strong>Jonisk ↔ mixolydisk:</strong> bara septiman (H eller B)</p>
+        <p><strong>Jonisk ↔ mixolydisk:</strong> bara septiman (B eller Bess)</p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
           <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-mixolydisk</button>

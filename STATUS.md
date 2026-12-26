@@ -20,7 +20,7 @@
 
 **Schwedisch (`sv`) als 12. Sprache** · Account 1 · Zweig `claude/project-thread-cxc0fl`
 
-- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (H/B, Ciss, Ess), komplettes Wissen, Pakete, Browser-Prüfung
+- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (Standard B/B♭, im Wissen B/Bess, H/B wählbar), komplettes Wissen, Musikdidaktik-Prüfung, Pakete, Browser-Prüfung
 - Fehlt: Pull Request nach Freigabe
 
 ## Offen am Mac

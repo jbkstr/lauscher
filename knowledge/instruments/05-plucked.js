@@ -135,7 +135,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "uk": "E2 – B5 (реально • у нотах на октаву вище)",
         "ur": "E2 – B5",
         "ar": "E2 – B5 (فعلياً • يُكتب +1 أوكتاف)",
-        sv: "E – h² (klingande • noteras +1 oktav)"
+        sv: "E – b² (klingande • noteras +1 oktav)"
       }),
       rangeMidi: variants({de: [40, 83]}),
       tuning: text({
@@ -150,7 +150,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "uk": "Стандарт: E2 – A2 – D3 – G3 – B3 – E4",
         "ur": "معیاری: E2 – A2 – D3 – G3 – B3 – E4",
         "ar": "الضبط القياسي: E2 – A2 – D3 – G3 – B3 – E4",
-        sv: "Standard: E – A – d – g – h – e¹"
+        sv: "Standard: E – A – d – g – b – e¹"
       }),
       role: text({
         "de": "Begleitung, Fingerpicking, Flamenco & Songwriting",
@@ -297,7 +297,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "uk": "E – A – D – G – B – E (та понижені строї)",
         "ur": "E – A – D – G – B – E (اور ڈراپ ٹیوننگز)",
         "ar": "E – A – D – G – B – E (وضبطات منخفضة)",
-        sv: "E – A – d – g – h – e¹ (ofta även drop-stämningar)"
+        sv: "E – A – d – g – b – e¹ (ofta även drop-stämningar)"
       }),
       role: text({
         "de": "Funk-Riffs, Clean-Chords, Rock-Riffs & singende Leads",
@@ -429,7 +429,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "uk": "E1 (або B0 на 5-струнній) – G4 (реально • у нотах на октаву вище)",
         "ur": "E1 (یا B0) – G4",
         "ar": "E1 (أو B0 في ذي 5 أوتار) – G4 (فعلياً • يُكتب +1 أوكتاف)",
-        sv: "E₁ (eller H₂ på 5-strängad) – g¹ (klingande • noteras +1 oktav)"
+        sv: "E₁ (eller B₂ på 5-strängad) – g¹ (klingande • noteras +1 oktav)"
       }),
       rangeMidi: variants({de: [28, 67]}),
       tuning: text({

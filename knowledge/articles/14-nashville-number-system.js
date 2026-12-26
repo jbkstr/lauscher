@@ -1485,7 +1485,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>7° – det förminskade steget (eller 5/7)</strong>
-              <span>Det 7:e steget är av naturen förminskat (i C-dur: <strong>H° / B°</strong>). I pop och country dyker i stället omvändningen <strong>5/7</strong> (G över bastonen H) upp extremt ofta!</span>
+              <span>Det 7:e steget är av naturen förminskat (i C-dur: <strong>B°</strong>). I pop och country dyker i stället omvändningen <strong>5/7</strong> (G över bastonen B) upp extremt ofta!</span>
             </div>
           </div>
         </div>
@@ -1555,13 +1555,13 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>5/7 (G/H) – genomgångsbas (h)</strong>
+              <strong>5/7 (G/B) – genomgångsbas (b)</strong>
               <span>Ersätter mycket ofta den förminskade 7° i studion och leder mjukt nedåt med den fallande basen <strong>1 → 5/7 → 6-</strong>.</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>♭7 (B / B♭) – rock- &amp; southernfärg</strong>
+              <strong>♭7 (B♭) – rock- &amp; southernfärg</strong>
               <span>Lånad från mixolydisk (t.ex. <strong>1 – ♭7 – 4 – 1</strong> som i otaliga rockhymner).</span>
             </div>
           </div>

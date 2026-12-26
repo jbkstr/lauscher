@@ -410,11 +410,11 @@ registerArticle({
 
         <h3>1. Ledtonen (7 → 1)</h3>
         <p>
-          I en durskala är det bara en enda halvton mellan den sjunde tonen (i C-dur <strong>H</strong>) och den höga grundtonen (<strong>C</strong>). Spelar du en skala från C till H och plötsligt stannar gör örat rent av uppror:
+          I en durskala är det bara en enda halvton mellan den sjunde tonen (i C-dur <strong>B</strong>) och den höga grundtonen (<strong>C</strong>). Spelar du en skala från C till B och plötsligt stannar gör örat rent av uppror:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala till H (oupplöst!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ Lyssna på upplösningen H → C</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala till B (oupplöst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Lyssna på upplösningen B → C</button>
         </div>
 
         <h3>2. Tritonusens kollaps (V7 → I)</h3>
@@ -422,13 +422,13 @@ registerArticle({
           Draget blir ännu starkare när vi lägger till den lilla septiman (<strong>F</strong>) till dominanten (G-dur). Nu möts i ackordet <strong>G7</strong> två toner som skaver mot varandra på <strong>tritonusavstånd</strong>:
         </p>
         <ul class="article-steps-list">
-          <li><strong>H</strong> (7:e steget) vill en halvton uppåt till <strong>C</strong>.</li>
+          <li><strong>B</strong> (7:e steget) vill en halvton uppåt till <strong>C</strong>.</li>
           <li><strong>F</strong> (4:e steget) vill en halvton nedåt till <strong>E</strong>.</li>
         </ul>
         <div class="article-highlight-box">
           <h4>Hör de två tonerna för sig när de faller inåt:</h4>
-          <p>Först klingar F och H tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+H → E+C)</button>
+          <p>Först klingar F och B tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+B → E+C)</button>
         </div>
       </div>
     `

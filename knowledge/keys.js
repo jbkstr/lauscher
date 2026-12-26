@@ -152,7 +152,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I G · ii Am · iii Bm · IV C · V D · vi Em",
       "ur": "I G · ii Am · iii Bm · IV C · V D · vi Em",
       "ar": "I G · ii Am · iii Bm · IV C · V D · vi Em",
-      sv: "I G · ii Am · iii Hm · IV C · V D · vi Em"
+      sv: "I G · ii Am · iii Bm · IV C · V D · vi Em"
     }),
     instrumentTip: text({
       "de": "Sehr beliebt bei Streichern (leere G/D/A/E-Saiten) & Akustikgitarre",
@@ -199,7 +199,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "Сі мінор",
       "ur": "B مائنر",
       "ar": "B صغير",
-      sv: "h-moll"
+      sv: "b-moll"
     }),
     rootMidi: 62,
     minorMidi: 59,
@@ -229,7 +229,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I D · ii Em · iii F#m · IV G · V A · vi Bm",
       "ur": "I D · ii Em · iii F#m · IV G · V A · vi Bm",
       "ar": "I D · ii Em · iii F♯m · IV G · V A · vi Bm",
-      sv: "I D · ii Em · iii F#m · IV G · V A · vi Hm"
+      sv: "I D · ii Em · iii F#m · IV G · V A · vi Bm"
     }),
     instrumentTip: text({
       "de": "Brillante Orchester-Festtonart (Trompeten in D, Violine, Cello)",
@@ -306,7 +306,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I A · ii Bm · iii C#m · IV D · V E · vi F#m",
       "ur": "I A · ii Bm · iii C#m · IV D · V E · vi F#m",
       "ar": "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m",
-      sv: "I A · ii Hm · iii C#m · IV D · V E · vi F#m"
+      sv: "I A · ii Bm · iii C#m · IV D · V E · vi F#m"
     }),
     instrumentTip: text({
       "de": "Offen, warm & brillant auf Gitarre und Streichinstrumenten",
@@ -383,7 +383,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I E · ii F#m · iii G#m · IV A · V B · vi C#m",
       "ur": "I E · ii F#m · iii G#m · IV A · V B · vi C#m",
       "ar": "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m",
-      sv: "I E · ii F#m · iii G#m · IV A · V H · vi C#m"
+      sv: "I E · ii F#m · iii G#m · IV A · V B · vi C#m"
     }),
     instrumentTip: text({
       "de": "Klassische E-Gitarren-, Blues- & Rock-Tonart (leere tiefe E-Saite)",
@@ -416,7 +416,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "Сі мажор (= До♭ мажор)",
       "ur": "B میجر (= Cb میجر)",
       "ar": "B كبير (= Cb كبير)",
-      sv: "H-dur (= Cess-dur)"
+      sv: "B-dur (= Cess-dur)"
     }),
     minorName: text({
       "de": "gis-Moll (= as-Moll)",
@@ -460,7 +460,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I B · ii C#m · iii D#m · IV E · V F# · vi G#m",
       "ur": "I B · ii C#m · iii D#m · IV E · V F# · vi G#m",
       "ar": "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m",
-      sv: "I H · ii C#m · iii D#m · IV E · V F# · vi G#m"
+      sv: "I B · ii C#m · iii D#m · IV E · V F# · vi G#m"
     }),
     instrumentTip: text({
       "de": "Liegt durch alle 5 schwarzen Tasten erstaunlich bequem unter den Fingern am Klavier",
@@ -523,7 +523,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "6♯ (F#, C#, G#, D#, A#, E#) або 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
       "ur": "6♯ (F#, C#, G#, D#, A#, E#) یا 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
       "ar": "6♯ (F♯, C♯, G♯, D♯, A♯, E♯) أو 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
-      sv: "6♯ (fiss, ciss, giss, diss, aiss, eiss) eller 6♭ (b, ess, ass, dess, gess, cess)"
+      sv: "6♯ (fiss, ciss, giss, diss, aiss, eiss) eller 6♭ (bess, ess, ass, dess, gess, cess)"
     }),
     chords: text({
       "de": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm",
@@ -537,7 +537,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
       "ur": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
       "ar": "I F♯/Gb · ii G♯m/Abm · IV B/Cb · V C♯/Db · vi D♯m/Ebm",
-      sv: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm"
+      sv: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm"
     }),
     instrumentTip: text({
       "de": "Die Gegenüberstellung zu C-Dur im Zirkel (Tritonus-Pol!). Enharmonischer Brückenpunkt",
@@ -584,7 +584,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "Сі♭ мінор (= Ля♯ мінор)",
       "ur": "Bb مائنر (= A# مائنر)",
       "ar": "Bb صغير (= A♯ صغير)",
-      sv: "b-moll (= aiss-moll)"
+      sv: "bess-moll (= aiss-moll)"
     }),
     rootMidi: 61,
     minorMidi: 58,
@@ -600,7 +600,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "5♭: Сі♭, Мі♭, Ля♭, Ре♭, Соль♭ (енгармонічно До♯ мажор із 7♯)",
       "ur": "5♭: Bb, Eb, Ab, Db, Gb (این ہارمونک C# میجر 7♯)",
       "ar": "5♭: Bb, Eb, Ab, Db, Gb (المرادف الإنهارموني لـ C♯ كبير ذي 7♯)",
-      sv: "5♭: b, ess, ass, dess, gess (enharmoniskt: Ciss-dur med 7♯)"
+      sv: "5♭: bess, ess, ass, dess, gess (enharmoniskt: Ciss-dur med 7♯)"
     }),
     chords: text({
       "de": "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
@@ -677,7 +677,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "4♭: Сі♭, Мі♭, Ля♭, Ре♭ (Bb, Eb, Ab, Db)",
       "ur": "4♭: Bb, Eb, Ab, Db",
       "ar": "4♭: Bb, Eb, Ab, Db",
-      sv: "4♭: b, ess, ass, dess"
+      sv: "4♭: bess, ess, ass, dess"
     }),
     chords: text({
       "de": "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
@@ -754,7 +754,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "3♭: Сі♭, Мі♭, Ля♭ (Bb, Eb, Ab)",
       "ur": "3♭: Bb, Eb, Ab",
       "ar": "3♭: Bb, Eb, Ab",
-      sv: "3♭: b, ess, ass"
+      sv: "3♭: bess, ess, ass"
     }),
     chords: text({
       "de": "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
@@ -801,7 +801,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "Сі♭ мажор",
       "ur": "Bb میجر",
       "ar": "Bb كبير",
-      sv: "B-dur"
+      sv: "Bess-dur"
     }),
     minorName: text({
       "de": "g-Moll",
@@ -831,7 +831,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "2♭: Сі♭, Мі♭ (Bb, Eb)",
       "ur": "2♭: Bb, Eb",
       "ar": "2♭: Bb, Eb",
-      sv: "2♭: b, ess"
+      sv: "2♭: bess, ess"
     }),
     chords: text({
       "de": "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
@@ -859,7 +859,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "Робоча тональність для джазу, біг-бендів, труб і кларнетів у строї Bb",
       "ur": "جاز، بگ بینڈ، Bb ٹرمپٹ اور کلارنیٹ کی مرکزی کلید",
       "ar": "المقام الملكي للجاز والبيغ باند وفرق النفخ وآلات الترومبيت والكلارينيت في Bb",
-      sv: "Vardagstonart för jazz, storband, blåsorkester & B-trumpet/klarinett"
+      sv: "Vardagstonart för jazz, storband, blåsorkester & B♭-trumpet/klarinett"
     })
   },
   {
@@ -908,7 +908,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "uk": "1♭: Сі♭ (чисте Сі знижується до Bb)",
       "ur": "1♭: Bb (B♮ کو آدھا قدم نیچے کر کے Bb)",
       "ar": "1♭: Bb (خفض B الطبيعية إلى Bb)",
-      sv: "1♭: b (h blir b)"
+      sv: "1♭: bess (b blir bess)"
     }),
     chords: text({
       "de": "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",

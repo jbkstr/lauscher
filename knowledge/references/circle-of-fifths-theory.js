@@ -1177,7 +1177,7 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
       <h4>Vad är kvintcirkeln, och varför sluts den till en cirkel?</h4>
       <p>
-        Efter oktaven (<code>2:1</code>) är den <strong>rena kvinten (3:2)</strong> det närmaste akustiska släktskapet i musiken. Går man från <strong>C</strong> steg för steg en kvint uppåt (<code>C → G → D → A → E → H → Fiss…</code>) höjs varje gång exakt en ton med en halvton för att bilda den nya ledtonen. Medurs tillkommer alltså ett <strong>kors (♯)</strong> i taget. Går man åt andra hållet i kvinter nedåt (samma sak som kvarter uppåt: <code>C → F → B → Ess → Ass → Dess → Gess</code>) sänks en ton för varje steg, och det tillkommer ett <strong>b (♭)</strong> i taget.
+        Efter oktaven (<code>2:1</code>) är den <strong>rena kvinten (3:2)</strong> det närmaste akustiska släktskapet i musiken. Går man från <strong>C</strong> steg för steg en kvint uppåt (<code>C → G → D → A → E → B → Fiss…</code>) höjs varje gång exakt en ton med en halvton för att bilda den nya ledtonen. Medurs tillkommer alltså ett <strong>kors (♯)</strong> i taget. Går man åt andra hållet i kvinter nedåt (samma sak som kvarter uppåt: <code>C → F → Bess → Ess → Ass → Dess → Gess</code>) sänks en ton för varje steg, och det tillkommer ett <strong>b (♭)</strong> i taget.
       </p>
       <p>
         Efter 6 steg åt vardera hållet möts kors- och b-sidan vid <strong>klockan 6 (Fiss / Gess)</strong>, eftersom 6♯ och 6♭ i vår liksvävande stämning träffar exakt samma tangenter. Efter 12 kvinter är du tillbaka på C (<strong>enharmonisk förväxling</strong>). I stället för att lära dig 12 isolerade skalor utantill får du en enda musikalisk kompass!
@@ -1185,11 +1185,11 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger (+1 ♯) • kvintsteg uppåt</h5>
-          <p><code>C → G → D → A → E → H → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
+          <p><code>C → G → D → A → E → B → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Drog Alltid Efter Busiga Fiskar”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster (+1 ♭) • kvartsteg uppåt</h5>
-          <p><code>C → F → B → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em>. Ordningen för ♭: <code>b – ess – ass – dess – gess – cess</code>.</p>
+          <p><code>C → F → Bess → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fru Bess Essenser Assisterar Dessertens Gester”</em>. Ordningen för ♭: <code>bess – ess – ass – dess – gess – cess</code>.</p>
         </div>
       </div>
     </article>
@@ -1207,9 +1207,9 @@ registerRenderers("circleOfFifthsTheory", {
       </summary>
       <div class="k-accordion-body">
         <ul class="k-physics-list">
-          <li><strong>Yttre ringen = dur, inre ringen = parallelltonarten i moll:</strong> Varje tårtbit parar ihop en durtonart ytterst med dess <strong>parallelltonart i moll</strong> innerst (<code>C / a</code>, <code>G / e</code>, <code>D / h</code>…). Båda delar <em>exakt samma 7 toner och förtecken</em>. Moll vilar bara 3 halvtoner lägre (6:e steget / <em>La</em>).</li>
+          <li><strong>Yttre ringen = dur, inre ringen = parallelltonarten i moll:</strong> Varje tårtbit parar ihop en durtonart ytterst med dess <strong>parallelltonart i moll</strong> innerst (<code>C / a</code>, <code>G / e</code>, <code>D / b</code>…). Båda delar <em>exakt samma 7 toner och förtecken</em>. Moll vilar bara 3 halvtoner lägre (6:e steget / <em>La</em>).</li>
           <li><strong>Kors-tricket på 1 sekund (♯):</strong> Ta det <em>sista korset</em> i noterna och gå <strong>en halvton upp</strong> → där har du durtonartens grundton (t.ex. 2♯: <code>fiss, ciss</code> → en halvton över <code>ciss</code> ligger <strong>D-dur</strong>).</li>
-          <li><strong>B-tricket på 1 sekund (♭):</strong> Det <em>näst sista b:t</em> avslöjar durtonarten direkt! (t.ex. 3♭: <code>b, ess, ass</code> → näst sista ♭ = <strong>Ess-dur</strong>; bara <code>1♭ = F-dur</code> får man lära sig separat).</li>
+          <li><strong>♭-tricket på 1 sekund (♭):</strong> Det <em>näst sista b:t</em> avslöjar durtonarten direkt! (t.ex. 3♭: <code>bess, ess, ass</code> → näst sista ♭ = <strong>Ess-dur</strong>; bara <code>1♭ = F-dur</code> får man lära sig separat).</li>
           <li><strong>Läs vänster, mitten och höger som en vägkarta:</strong> Din valda utgångspunkt är <code>I</code> (tonika). Grannen till vänster är alltid <strong>subdominanten (IV)</strong>, och grannen till höger är alltid <strong>dominanten (V)</strong>!</li>
         </ul>
       </div>
@@ -1257,7 +1257,7 @@ registerRenderers("circleOfFifthsTheory", {
       </summary>
       <div class="k-accordion-body">
         <ul class="k-physics-list">
-          <li><strong>Spräng komfortzonen ”bara C &amp; G”:</strong> Öva ett nytt lick, en skala eller en kadens varje dag ett fält längre medurs (<code>C → G → D → A…</code>) eller genom de varma b-tonarterna (<code>F → B → Ess → Ass</code>). Efter 12 pass behärskar du hela greppbrädan eller alla tangenter.</li>
+          <li><strong>Spräng komfortzonen ”bara C &amp; G”:</strong> Öva ett nytt lick, en skala eller en kadens varje dag ett fält längre medurs (<code>C → G → D → A…</code>) eller genom de varma b-tonarterna (<code>F → Bess → Ess → Ass</code>). Efter 12 pass behärskar du hela greppbrädan eller alla tangenter.</li>
           <li><strong>Hör kvintfallets sug (<code>vi – ii – V7 – I</code>):</strong> Räkna moturs tillbaka till klockan 12. Varje ackord löser upp sig en kvint nedåt till nästa, ett av de starkaste mönstren i musikhistorien.</li>
           <li><strong>Förstå mellandominanten (V/V):</strong> Vill du dra lite ljusare åt höger före <code>G (V)</code> i C-dur? En avstickare till fältet till höger hämtar in <code>fiss</code> och gör det lugna <code>Dm (ii)</code> till ett drivande <code>D-dur / D7</code> på väg mot G!</li>
           <li><strong>Stämningskompass när du skriver låtar:</strong> Steg åt <strong>vänster (♭-hållet)</strong> känns mjukare, lugnare och mer jordade (subdominant / IV), steg åt <strong>höger (♯-hållet)</strong> ger drag, ljus och rörelse framåt.</li>

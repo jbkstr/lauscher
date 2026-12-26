@@ -1190,7 +1190,7 @@ registerColocatedTables({
       ur: "B♭ میجر",
       tr: "Si♭ Majör",
       ar: "B♭ كبير",
-      sv: "B-dur"
+      sv: "Bess-dur"
     },
     "Eb": {
       en: "Eb Major",
@@ -1255,7 +1255,7 @@ registerColocatedTables({
       ur: "B میجر",
       tr: "Si Majör",
       ar: "B كبير",
-      sv: "H-dur"
+      sv: "B-dur"
     },
     "F#": {
       en: "F# Major",
@@ -1361,7 +1361,7 @@ registerColocatedTables({
       ur: "B♭ مائنر",
       tr: "Si♭ Minör",
       ar: "B♭ صغير",
-      sv: "b-moll"
+      sv: "bess-moll"
     },
     "Eb": {
       en: "Eb minor",
@@ -1426,7 +1426,7 @@ registerColocatedTables({
       ur: "B مائنر",
       tr: "Si Minör",
       ar: "B صغير",
-      sv: "h-moll"
+      sv: "b-moll"
     },
     "F#": {
       en: "F# minor",
@@ -1926,7 +1926,7 @@ registerColocatedTables({
       ur: { label: "مکمل (اصلی) کیڈنس", short: "مکمل" },
       tr: { label: "Tam (otantik) kadans", short: "Tam kadans" },
       ar: { label: "القفلة التامة", short: "تامة" },
-      sv: { label: "Helslut", short: "Helslut" }
+      sv: { label: "Helkadens", short: "Helkadens" }
     },
     "half": {
       en: { label: "Imperfect (half) cadence", short: "Imperfect" },
@@ -1939,7 +1939,7 @@ registerColocatedTables({
       ur: { label: "نصف کیڈنس", short: "نصف" },
       tr: { label: "Yarım kadans", short: "Yarım kadans" },
       ar: { label: "نصف القفلة", short: "نصف قفلة" },
-      sv: { label: "Halvslut", short: "Halvslut" }
+      sv: { label: "Halvkadens", short: "Halvkadens" }
     },
     "deceptive": {
       en: { label: "Interrupted (deceptive) cadence", short: "Interrupted" },
@@ -1952,7 +1952,7 @@ registerColocatedTables({
       ur: { label: "فریبی کیڈنس", short: "فریبی" },
       tr: { label: "Aldatıcı kadans", short: "Aldatıcı" },
       ar: { label: "القفلة الخادعة", short: "خادعة" },
-      sv: { label: "Bedrägligt slut", short: "Bedrägligt" }
+      sv: { label: "Bedräglig kadens", short: "Bedräglig" }
     },
     "plagal": {
       en: { label: "Plagal cadence", short: "Plagal" },
@@ -1965,7 +1965,7 @@ registerColocatedTables({
       ur: { label: "پلیگل کیڈنس", short: "پلیگل" },
       tr: { label: "Plagal kadans", short: "Plagal" },
       ar: { label: "القفلة البلاغالية (الكنسية)", short: "بلاغالية" },
-      sv: { label: "Plagalt slut", short: "Plagalt" }
+      sv: { label: "Plagal kadens", short: "Plagal" }
     }
   },
   intervals: {

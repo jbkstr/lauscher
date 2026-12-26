@@ -904,7 +904,7 @@ registerCircle({
     "D": {
       "sig": "2 kors (♯)",
       "major": "D-dur",
-      "minor": "h-moll",
+      "minor": "b-moll",
       "enharmonic": "",
       "acc": "2♯: Fiss, Ciss",
       "trick": "Sista korset = Ciss → 1 halvton upp = D-dur.",
@@ -930,28 +930,28 @@ registerCircle({
     },
     "B": {
       "sig": "5 kors (♯) / 7♭",
-      "major": "H-dur",
+      "major": "B-dur",
       "minor": "giss-moll",
       "enharmonic": "Enharmoniskt: Cess-dur (7♭) / ass-moll",
       "acc": "5♯: Fiss, Ciss, Giss, Diss, Aiss",
-      "trick": "Sista korset = Aiss → 1 halvton upp = H-dur.",
+      "trick": "Sista korset = Aiss → 1 halvton upp = B-dur.",
       "vibe": "Ligger förvånansvärt skönt under fingrarna på piano (använder alla 5 svarta tangenterna)."
     },
     "F#": {
       "sig": "6 kors / 6 b",
       "major": "Fiss-dur",
       "minor": "diss- / ess-moll",
-      "enharmonic": "Enharmonisk bro klockan 6: Fiss-dur (6♯) låter exakt likadant som Gess-dur (6♭: Gess–Ass–B–Cess–Dess–Ess–F).",
-      "acc": "6♯: Fiss, Ciss, Giss, Diss, Aiss, Eiss  (eller 6♭: B, Ess, Ass, Dess, Gess, Cess)",
+      "enharmonic": "Enharmonisk bro klockan 6: Fiss-dur (6♯) låter exakt likadant som Gess-dur (6♭: Gess–Ass–Bess–Cess–Dess–Ess–F).",
+      "acc": "6♯: Fiss, Ciss, Giss, Diss, Aiss, Eiss  (eller 6♭: Bess, Ess, Ass, Dess, Gess, Cess)",
       "trick": "Rakt emot C-dur (tritonuspolen!): härifrån är b-förtecken ofta lättare att läsa.",
       "vibe": "Rik, glänsande klangfärg, omtyckt i gospel, R&B och impressionism."
     },
     "Db": {
       "sig": "5 b (♭) / 7♯",
       "major": "Dess-dur",
-      "minor": "b-moll",
+      "minor": "bess-moll",
       "enharmonic": "Enharmoniskt: Ciss-dur (7♯) / aiss-moll",
-      "acc": "5♭: B, Ess, Ass, Dess, Gess",
+      "acc": "5♭: Bess, Ess, Ass, Dess, Gess",
       "trick": "Näst sista b:t är Dess → Dess-dur!",
       "vibe": "Sammetsmjuk och romantisk, omtyckt av jazzpianister och i ballader."
     },
@@ -960,7 +960,7 @@ registerCircle({
       "major": "Ass-dur",
       "minor": "f-moll",
       "enharmonic": "",
-      "acc": "4♭: B, Ess, Ass, Dess",
+      "acc": "4♭: Bess, Ess, Ass, Dess",
       "trick": "Näst sista b:t = Ass → Ass-dur.",
       "vibe": "Mjuk och bred: en äkta klassiker för jazzstandards, soul och blåsare."
     },
@@ -969,17 +969,17 @@ registerCircle({
       "major": "Ess-dur",
       "minor": "c-moll",
       "enharmonic": "",
-      "acc": "3♭: B, Ess, Ass",
+      "acc": "3♭: Bess, Ess, Ass",
       "trick": "Näst sista b:t = Ess → Ess-dur.",
       "vibe": "Ädel och kraftfull för bleckblås, altsaxofon och symfoniorkester."
     },
     "Bb": {
       "sig": "2 b (♭)",
-      "major": "B-dur",
+      "major": "Bess-dur",
       "minor": "g-moll",
       "enharmonic": "",
-      "acc": "2♭: B, Ess",
-      "trick": "Näst sista b:t = B → B-dur.",
+      "acc": "2♭: Bess, Ess",
+      "trick": "Näst sista b:t = Bess → Bess-dur.",
       "vibe": "Paradtonarten för storband, trumpet, klarinett och modern jazz."
     },
     "F": {
@@ -987,7 +987,7 @@ registerCircle({
       "major": "F-dur",
       "minor": "d-moll",
       "enharmonic": "",
-      "acc": "1♭: B (H sänks till B)",
+      "acc": "1♭: Bess (B sänks till Bess)",
       "trick": "Den enda du lär dig utantill: ett enda b vid klaven är alltid F-dur.",
       "vibe": "Varm och lantlig, omtyckt av körer, valthorn och folkballader."
     }

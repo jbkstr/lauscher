@@ -150,7 +150,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "Найчастіше в Bb або C",
         "ur": "عموماً Bb یا C میں",
         "ar": "غالباً في Bb أو C",
-        sv: "Oftast i B eller C"
+        sv: "Oftast i B♭ eller C"
       }),
       role: text({
         "de": "Fanfaren, Bigband-Lead & glanzvolle Melodien",
@@ -282,7 +282,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "B1 – F5 (реальне звучання)",
         "ur": "B1 – F5",
         "ar": "B1 – F5 (الصوت الفعلي)",
-        sv: "H₁ – f² (klingande)"
+        sv: "B₁ – f² (klingande)"
       }),
       rangeMidi: variants({de: [35, 77]}),
       tuning: text({
@@ -297,7 +297,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "Подвійна валторна F / Bb",
         "ur": "F / Bb ڈبل ہارن",
         "ar": "هورن مزدوج F / Bb",
-        sv: "F/B-dubbelhorn"
+        sv: "F/B♭-dubbelhorn"
       }),
       role: text({
         "de": "Epische Filmmusik-Melodien & warme Klangbrücke",
@@ -408,7 +408,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "E2 – F5 (до B1 з квартвентилем)",
         "ur": "E2 – F5 (F-ٹریگر کے ساتھ B1 تک)",
         "ar": "E2 – F5 (حتى B1 بصمام F)",
-        sv: "E – f² (med kvartventil ner till H₁)"
+        sv: "E – f² (med kvartventil ner till B₁)"
       }),
       rangeMidi: variants({de: [40, 77]}),
       tuning: text({
@@ -423,7 +423,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "Нетранспонуючий стрій у C (основа Bb)",
         "ur": "کنسرٹ پِچ (Bb بنیادی سُر)",
         "ar": "غير ناقل بدرجة C (الأساس Bb)",
-        sv: "Grundstämning B, noteras klingande (inte transponerande)"
+        sv: "Grundstämning Bess, noteras klingande (inte transponerande)"
       }),
       role: text({
         "de": "Satter Akkordsatz, Glissando & Jazz-Soli",
@@ -554,7 +554,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "D1 – F4 (контрабас-туба до Bb0)",
         "ur": "D1 – F4 (کانٹرا باس تا Bb0)",
         "ar": "D1 – F4 (كونتراباص توبا حتى Bb0)",
-        sv: "D₁ – f¹ (kontrabastuba från B₂)"
+        sv: "D₁ – f¹ (kontrabastuba från Bess₂)"
       }),
       rangeMidi: variants({de: [26, 65]}),
       tuning: text({
@@ -569,7 +569,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "Строї в F, Eb, C або Bb",
         "ur": "F, Eb, C یا Bb میں",
         "ar": "في F أو Eb أو C أو Bb",
-        sv: "I F, Ess, C eller B"
+        sv: "I F, Ess, C eller Bess"
       }),
       role: text({
         "de": "Majestätisches Bassfundament & weicher Tiefenklang",
@@ -611,7 +611,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "uk": "Від 3,7 м (туба in F) до 5,5 м (туба in B♭) широкої конічної латуні дарують напрочуд круглий, теплий і плюшевий бас без різкого металевого брязкоту. У духових оркестрах туба й співучий <em>еуфоніум</em> будують глибоке дно.",
         "ur": "3.7 سے 5.5 میٹر لمبی چوڑی نلی بغیر کسی کھردری دھاتی جھنجھناہٹ کے حیران کن طور پر گرم، گول اور گہری بنیاد بناتی ہے۔",
         "ar": "من 3.7 إلى 5.5 متر من الأنبوب النحاسي المخروطي الواسع تنتج أساساً ناعماً ومستديراً وسخياً على نحو مدهش دون أي قسوة معدنية. وفي فرق النفخ، يشكل التوبا و<em>الإيوفونيوم</em> الغنائي قاعدة مخملية متينة.",
-        sv: "Mellan ungefär 3,7 m (F-tuba) och 5,5 m (B-tuba) vidgat koniskt rör ger en förbluffande varm, rund och mjuk grund utan metallisk skärpa. I blåsorkestern bildar tuban och det sjungande <em>eufoniet</em> det sammetslena fundamentet."
+        sv: "Mellan ungefär 3,7 m (F-tuba) och 5,5 m (B♭-tuba) vidgat koniskt rör ger en förbluffande varm, rund och mjuk grund utan metallisk skärpa. I blåsorkestern bildar tuban och det sjungande <em>eufoniet</em> det sammetslena fundamentet."
       }),
       demos: [
         {

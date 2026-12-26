@@ -83,7 +83,7 @@ const APP_LANGUAGES = {
   sv: {
     code: "sv",
     nativeName: "Svenska",
-    defaultNotation: "de",
+    defaultNotation: "intl",
     defaultIntervalNotation: "intl",
     tagline: "Lyssna lite noggrannare.",
     htmlLang: "sv",

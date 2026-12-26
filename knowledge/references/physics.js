@@ -2677,7 +2677,7 @@ registerRenderers("physics", {
         När du knäpper på en sträng som är fastspänd till vänster och höger står den still i ändarna. Därför svänger den samtidigt som helhet, i halvor (dubbelt så snabbt), i tredjedelar (tre gånger så snabbt), i fjärdedelar… Så finns det av naturen en hel stege av dolda övertoner i varje enskild ton!
       </p>
       <p>
-        Tryck på brickorna! Särskilt spännande är de lila tonerna <strong>7</strong> och <strong>11</strong> (”alphornets fa”): de ligger <em>mellan</em> två pianotangenter (7:an omkring 31 cent under b). Ren, oförfalskad natur.
+        Tryck på brickorna! Särskilt spännande är de lila tonerna <strong>7</strong> och <strong>11</strong> (”alphornets fa”): de ligger <em>mellan</em> två pianotangenter (7:an omkring 31 cent under bess). Ren, oförfalskad natur.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_SV.map(ot => `

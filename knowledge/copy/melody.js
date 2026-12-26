@@ -367,7 +367,7 @@ registerData("MELODY_REFERENCE_COPY", {
       "uk": "<strong>1. Музичне питання (половинний каданс):</strong> Завершується на напруженому звуці домінанти (<code>V</code> — часто <code>Re</code> або <code>Ti</code>). Вухо одразу відчуває: «Далі буде продовження!»",
       "ur": "<strong>1. موسیقی کا سوال (ہاف کیڈنس):</strong> ڈومیننٹ (<code>V</code> — اکثر <code>Re</code> یا <code>Ti</code>) کے تناؤ بھرے سر پر رکتا ہے۔ کان فوراً محسوس کرتا ہے: «ابھی آگے کچھ اور آنا ہے!»",
       "ar": "<strong>1. السؤال الموسيقي (قفلة نصفية):</strong> ينتهي على نغمة مشدودة من الدومينانت (<code>V</code> — غالباً <code>Re</code> أو <code>Ti</code>). تشعر الأذن فوراً: «لا يزال هناك تتمة!»",
-      sv: "<strong>1. Den musikaliska frågan (halvslut):</strong> Slutar på en oupplöst dominantton (<code>V</code>, ofta <code>Re</code> eller <code>Ti</code>). Örat känner direkt: ”Det kommer mer!”"
+      sv: "<strong>1. Den musikaliska frågan (halvkadens):</strong> Slutar på en oupplöst dominantton (<code>V</code>, ofta <code>Re</code> eller <code>Ti</code>). Örat känner direkt: ”Det kommer mer!”"
     }),
     text({
       "de": "<strong>2. Das Atemloch (Pause):</strong> Ein kurzer Moment Stille lässt die Frage wirken, gibt der Stimme Luft und öffnet Platz für ein kleines Begleit-Fill.",
@@ -395,7 +395,7 @@ registerData("MELODY_REFERENCE_COPY", {
       "uk": "<strong>3. Музична відповідь (повний каданс):</strong> Підхоплює початок питання, але наприкінці спокійно виходить на тоніку (<code>I</code> / <code>Do</code>) — відчуття «прибули додому».",
       "ur": "<strong>3. موسیقی کا جواب (فل کیڈنس):</strong> سوال کے آغاز کو دوبارہ اٹھاتا ہے مگر آخر میں اطمینان کے ساتھ بنیادی سر (<code>I</code> / <code>Do</code>) پر اترتا ہے — «منزل پر پہنچنے» کا احساس۔",
       "ar": "<strong>3. الجواب الموسيقي (قفلة تامة):</strong> يستعيد بداية السؤال، لكنه ينعطف في النهاية بهدوء نحو القرار (<code>I</code> / <code>Do</code>) — شعور «الوصول إلى البيت».",
-      sv: "<strong>3. Det musikaliska svaret (helslut):</strong> Tar upp början av frågan men svänger sedan lugnt hem till tonikan (<code>I</code> / <code>Do</code>). Nu är vi framme."
+      sv: "<strong>3. Det musikaliska svaret (helkadens):</strong> Tar upp början av frågan men svänger sedan lugnt hem till tonikan (<code>I</code> / <code>Do</code>). Nu är vi framme."
     })
   ],
   sec3BtnQuestion: text({

@@ -286,7 +286,7 @@ registerArticle({
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tätt</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 spritt</button>
-          <p>Tersen E hoppar upp en oktav. Nu ligger den lilla septiman under tersen. På svenska heter den B, internationellt B♭.</p>
+          <p>Tersen E hoppar upp en oktav. Nu ligger den lilla septiman under tersen. Den skrivs B♭ och kallas Bess på svenska.</p>
         </div>
         <h3>Vad du kan utelämna</h3>
         <p>Båda exemplen klarar sig utan kvinten G. Redan den stora tersen och den lilla septiman över C visar att det är C7. Höjer du septiman en halvton får du Cmaj7. Med den stora nonan D blir det Cmaj9.</p>

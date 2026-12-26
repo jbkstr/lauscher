@@ -967,7 +967,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E · G · B♭",
       "ur": "C · E · G · B♭",
       "ar": "C · E · G · B♭",
-      sv: "C · E · G · B"
+      sv: "C · E · G · Bess"
     }),
     structure: text({
       "de": "Dur-Dreiklang + kleine Septime (10 HT)",
@@ -995,7 +995,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "Енергійний, блюзовий і спрямований уперед. Між великою терцією (E) та малою септимою (B♭) звучить тритон, що магнітом тягне до тоніки (F).",
       "ur": "پُرجوش، بلوز رنگ والا اور آگے دھکیلنے والا۔ بڑے تھرڈ (E) اور چھوٹے سیونتھ (B♭) کا ٹرائی ٹون مقناطیس کی طرح ٹونک (F) کی طرف کھینچتا ہے۔",
       "ar": "نابض بالحيوية وبطابع البلوز ويدفع للأمام بقوة. بين الثالثة الكبيرة (E) والسابعة الصغيرة (B♭) يتوتر ترايتون يجذب نحو القرار (F).",
-      sv: "Kraftfull, bluesig och framåtdrivande. Mellan den stora tersen (E) och den lilla septiman (B) ligger en tritonus som dras som en magnet mot tonikan (F)."
+      sv: "Kraftfull, bluesig och framåtdrivande. Mellan den stora tersen (E) och den lilla septiman (Bess) ligger en tritonus som dras som en magnet mot tonikan (F)."
     }),
     usage: text({
       "de": "Der Motor der westlichen Harmonik auf der V. Stufe (V7 → I) – und im Blues sogar als erdige Grundfarbe auf allen drei Stufen (I7, IV7, V7).",
@@ -1059,7 +1059,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E · G · B",
       "ur": "C · E · G · B",
       "ar": "C · E · G · B",
-      sv: "C · E · G · H"
+      sv: "C · E · G · B"
     }),
     structure: text({
       "de": "Dur-Dreiklang + große Septime (11 HT)",
@@ -1151,7 +1151,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E♭ · G · B♭",
       "ur": "C · E♭ · G · B♭",
       "ar": "C · E♭ · G · B♭",
-      sv: "C · Ess · G · B"
+      sv: "C · Ess · G · Bess"
     }),
     structure: text({
       "de": "Moll-Dreiklang + kleine Septime (10 HT)",
@@ -1243,7 +1243,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E♭ · G♭ · B♭",
       "ur": "C · E♭ · G♭ · B♭",
       "ar": "C · E♭ · G♭ · B♭",
-      sv: "C · Ess · Gess · B"
+      sv: "C · Ess · Gess · Bess"
     }),
     structure: text({
       "de": "verminderter Dreiklang + kleine Septime (10 HT)",
@@ -1335,7 +1335,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E♭ · G♭ · B♭♭ (A)",
       "ur": "C · E♭ · G♭ · B♭♭ (A)",
       "ar": "C · E♭ · G♭ · B♭♭ (A)",
-      sv: "C · Ess · Gess · Hessess (A)"
+      sv: "C · Ess · Gess · Bessess (A)"
     }),
     structure: text({
       "de": "3 kleine Terzen übereinander (3 + 3 + 3 HT)",
@@ -1427,7 +1427,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E♭ · G · B",
       "ur": "C · E♭ · G · B",
       "ar": "C · E♭ · G · B",
-      sv: "C · Ess · G · H"
+      sv: "C · Ess · G · B"
     }),
     structure: text({
       "de": "Moll-Dreiklang + große Septime (11 HT)",
@@ -1455,7 +1455,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "Загадковий, кінематографічний і напружений. У трьох верхніх звуках (E♭–G–B) ховається збільшений тризвук!",
       "ur": "پراسرار، فلمی اور سنسنی خیز۔ اس کے اوپر کے تین سُروں (E♭–G–B) میں ایک آگمینٹڈ ٹرائی ایڈ چھپا ہوتا ہے!",
       "ar": "غامض وسينمائي ومشحون بالتوتر. تختبئ داخل نغماته الثلاث العليا (E♭–G–B) بنية تآلف زائد!",
-      sv: "Gåtfull, filmisk, spänd och noir-aktig. I de tre översta tonerna (Ess–G–H) gömmer sig en överstigande treklang!"
+      sv: "Gåtfull, filmisk, spänd och noir-aktig. I de tre översta tonerna (Ess–G–B) gömmer sig en överstigande treklang!"
     }),
     usage: text({
       "de": "Der berühmte „James-Bond“- und Film-Noir-Schlussakkord sowie charakteristischer Klang chromatischer Moll-Linien („Stairway to Heaven“, „My Funny Valentine“).",
@@ -1519,7 +1519,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E · G · B · D",
       "ur": "C · E · G · B · D",
       "ar": "C · E · G · B · D",
-      sv: "C · E · G · H · D"
+      sv: "C · E · G · B · D"
     }),
     structure: text({
       "de": "Großer Septakkord + große None (14 HT)",
@@ -1547,7 +1547,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "Пишний, мерехтливий, легкий і розкішний. Над теплою основою C угорі ширяє цілий тризвук G-мажор (G–B–D).",
       "ur": "پُررونق، چمکدار، ہلکا پھلکا اور شاہانہ۔ گرم C بنیاد کے اوپر ایک مکمل G میجر ٹرائی ایڈ (G–B–D) تیرتا محسوس ہوتا ہے۔",
       "ar": "غني ومتلألئ وخفيف وفاخر. فوق أساس C الدافئ يطفو تآلف G كبير كامل (G–B–D).",
-      sv: "Fyllig, skimrande, tyngdlös och lyxig. Ovanpå det varma C-fundamentet svävar en hel G-durtreklang (G–H–D)."
+      sv: "Fyllig, skimrande, tyngdlös och lyxig. Ovanpå det varma C-fundamentet svävar en hel G-durtreklang (G–B–D)."
     }),
     usage: text({
       "de": "Neo-Soul, Fusion, Smooth Jazz, R&B und als weit strahlender Schlussakkord moderner Arrangements.",
@@ -1611,7 +1611,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E · G · B♭ · D♭",
       "ur": "C · E · G · B♭ · D♭",
       "ar": "C · E · G · B♭ · D♭",
-      sv: "C · E · G · B · Dess"
+      sv: "C · E · G · Bess · Dess"
     }),
     structure: text({
       "de": "Dominantseptakkord + kleine None (13 HT)",
@@ -1639,7 +1639,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "Палкий, драматичний, пряний і вкрай спраглий розв’язання. Над басом C розташований повний зменшений септакорд (E–G–B♭–D♭)!",
       "ur": "پُرجوش، ڈرامائی، تیکھا اور حل ہونے کے لیے بے تاب۔ روٹ C کے اوپر ایک مکمل ڈمنشڈ 7 کارڈ (E–G–B♭–D♭) بیٹھا ہوتا ہے!",
       "ar": "متقد ودرامي ولاذع ومتعطش بشدة للحل. فوق النغمة الأساسية C يستقر تآلف سابعة ناقص كامل (E–G–B♭–D♭)!",
-      sv: "Eldig, dramatisk, kryddig och extremt sugen på upplösning. Ovanför grundtonen C ligger ett helt helförminskat septimackord (E–G–B–Dess)!"
+      sv: "Eldig, dramatisk, kryddig och extremt sugen på upplösning. Ovanför grundtonen C ligger ett helt helförminskat septimackord (E–G–Bess–Dess)!"
     }),
     usage: text({
       "de": "Die klassische Jazz- & Flamenco-Dominante vor einem Moll-Akkord (V7♭9 → i) – zieht unwiderstehlich ins Ziel.",
@@ -1703,7 +1703,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "uk": "C · E · G · B♭ · D♯",
       "ur": "C · E · G · B♭ · D♯",
       "ar": "C · E · G · B♭ · D♯",
-      sv: "C · E · G · B · Diss"
+      sv: "C · E · G · Bess · Diss"
     }),
     structure: text({
       "de": "Dominantseptakkord + übermäßige None (15 HT)",
