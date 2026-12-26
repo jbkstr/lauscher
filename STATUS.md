@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Codex · `main` bei PR 118 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Gemini · `main` bei PR 119 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Gemini | Roh-Screenshot-Bibliothek 3.0 (`scripts/capture-screenshots.py`): 34 kuratierte Shots (inkl. Rauchglas-Scroll, Ambient-Glasmenü, Zweistimmdiktat, Klavier-Groove-Artikel, Glaspillen-Suche, Einstellungen teilen & repariertes „Griffe setzen“ mit `×`), Galerie-Upgrade mit Hell/Dunkel, Filtern & Vergleichs-Lightbox; altes `scripts/build-store-graphics.py` für Neuaufbau entfernt | [119](https://github.com/jbkstr/lauscher/pull/119) |
 | 26.12.2026 | Codex | Startseite mit Lauschebär links und Sprechblase rechts, Wechselpfeil unten rechts. Tastaturreihenfolge und Notenrichtung angepasst, Anordnung für Arabisch und Urdu gespiegelt | [118](https://github.com/jbkstr/lauscher/pull/118) |
 | 26.12.2026 | Gemini | Bühnen-Sticker liegt durchgängig über `#exerciseModuleCard` (ohne eigenen `z-index` auf dem Aufgabenmodul), offene Popovers und Hinweis-Blasen bleiben darüber, samt CSS-Guard-Test | [117](https://github.com/jbkstr/lauscher/pull/117) |
 | 26.12.2026 | Codex | Lauschebär auf der Weiterüben-Karte mit Sprechblase und Notenlinie, 38 kurze Gedanken in 13 Sprachen, passende Tipps für alle 74 Übungsmodi | [116](https://github.com/jbkstr/lauscher/pull/116) |
 | 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt, Französisch duzt überall, Schlussarten auf Englisch einheitlich amerikanisch | [114](https://github.com/jbkstr/lauscher/pull/114) |
-| 26.12.2026 | Account 1 | Klares Kreispfeil-Icon für „Nochmal hören“ und die anderen Wiederholen-Knöpfe in den Einführungen (Register-Icon `ui-replay`) | [115](https://github.com/jbkstr/lauscher/pull/115) |
 
 ## Gerade in Arbeit
 
@@ -45,7 +45,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Zeigen:** Skripte für Screenshots und Store-Grafiken sind da (`scripts/capture-screenshots.py`, `scripts/build-store-graphics.py`). Offen sind kurze Showcase-Videos mit echtem App-Ton.
+- **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
 - **Größere Ideen:** Studio-Übungen auf den Band-Loops, „Warum klingt das so?“ für weitere Themen, Haltebögen über den Taktstrich als Aufgaben im Melodiediktat, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell
