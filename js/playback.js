@@ -294,10 +294,10 @@ function playMelodicIntervalPair(refNote, secondNote, options = {}) {
   const timing = playHarmonicAfter
     ? getMelodicThenHarmonicIntervalTiming(bpm)
     : getMelodicIntervalTiming(bpm);
-  audioEngine.playStep([refNote], timing.note1DurSec, null, stepMode);
+  audioEngine.playStep([refNote], timing.note1DurSec, null, stepMode, intervalNoteOptions(refNote, secondNote, 0));
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== expectedId) return;
-    audioEngine.playStep([secondNote], timing.note2DurSec, null, stepMode);
+    audioEngine.playStep([secondNote], timing.note2DurSec, null, stepMode, intervalNoteOptions(refNote, secondNote, 1));
   }, timing.stepMs);
   if (playHarmonicAfter) {
     audioEngine.registerTimer(() => {
@@ -3179,10 +3179,8 @@ function playIntervalMelodicSequence(ctx) {
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep(bar.notes, noteDur, null, "interval", {
-          atTime: targetAudioTime,
-          legato: "melody"
-        });
+        audioEngine.playStep(bar.notes, noteDur, null, "interval",
+          intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], index, targetAudioTime));
       }, Math.max(0, delay - lookaheadMs));
 
       audioEngine.registerTimer(() => {

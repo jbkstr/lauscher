@@ -179,10 +179,10 @@ function playNotationInterval(notes, melodic) {
   if (!Array.isArray(notes) || notes.length !== 2) return;
   if (melodic) {
     const atTime = getAudioClockSec() + audioEngine.getScheduleLookaheadSec();
-    audioEngine.playStep([notes[0]], 0.48, null, "interval", { atTime });
-    audioEngine.playStep([notes[1]], 0.55, null, "interval", { atTime: atTime + 0.5 });
+    audioEngine.playStep([notes[0]], 0.48, null, "interval", intervalNoteOptions(notes[0], notes[1], 0, atTime));
+    audioEngine.playStep([notes[1]], 0.55, null, "interval", intervalNoteOptions(notes[0], notes[1], 1, atTime + 0.5));
   } else {
-    audioEngine.playStep(notes, 1.05, null, "interval");
+    audioEngine.playStep(notes, 1.05, null, "interval-harmonic");
   }
 }
 

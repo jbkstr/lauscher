@@ -2650,17 +2650,21 @@ function bindKnowledgeCounterpointButtons(rootEl) {
 }
 
 function bindKnowledgeIntervalAndNoteButtons(rootEl) {
+  function playPair(first, second) {
+    const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+    audioEngine.playStep([first], 0.64, null, "interval", intervalNoteOptions(first, second, 0, baseAt));
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep([second], 1.0, null, "interval", intervalNoteOptions(first, second, 1, baseAt + .6));
+    }, 515);
+  }
+
   rootEl.querySelectorAll("[data-play-int-asc]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
       if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const semi = parseInt(btn.dataset.playIntAsc, 10);
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep(["C4"], 0.64, null, "interval", { atTime: baseAt, legato: "melody" });
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([midiToNote(60 + semi)], 1.0, null, "interval", { atTime: baseAt + 0.6, legato: "melody" });
-      }, 515);
+      playPair("C4", midiToNote(60 + semi));
     });
   });
 
@@ -2670,11 +2674,7 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
       if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const semi = parseInt(btn.dataset.playIntDesc, 10);
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep(["C5"], 0.64, null, "interval", { atTime: baseAt, legato: "melody" });
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([midiToNote(72 - semi)], 1.0, null, "interval", { atTime: baseAt + 0.6, legato: "melody" });
-      }, 515);
+      playPair("C5", midiToNote(72 - semi));
     });
   });
 
@@ -2695,11 +2695,7 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
       audioEngine.stopPlayback();
       const def = HARMONIC_DATA.intervals[btn.dataset.playIntervalMel];
       if (!def) return;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep(["C4"], 0.64, null, "interval", { atTime: baseAt, legato: "melody" });
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([midiToNote(60 + def.semitones)], 1.0, null, "interval", { atTime: baseAt + 0.6, legato: "melody" });
-      }, 515);
+      playPair("C4", midiToNote(60 + def.semitones));
     });
   });
 

@@ -244,7 +244,7 @@ const SUITES = {
   // ---------- Audio & Werkzeuge ----------
   "audio": {
     title: "Audio-Engine (Voice-Budget, Klavierklang, Raumklang)",
-    files: ["audio.js", "js/state.js"]
+    files: ["audio.js", "js/phrasing.js", "js/state.js"]
   },
   "tuner": {
     title: "Tuner-DSP & Pitch-Erkennung",

@@ -593,8 +593,8 @@ const TUTORIAL_RECIPES = {
               } else {
                 const n1 = isDown ? "G4" : "C4";
                 const n2 = isDown ? "F4" : "D4";
-                audioEngine.playStep([n1], 0.55, null, "interval");
-                scheduleTutorialTimer(() => audioEngine.playStep([n2], 0.85, null, "interval"), 480);
+                audioEngine.playStep([n1], 0.55, null, "interval", intervalNoteOptions(n1, n2, 0));
+                scheduleTutorialTimer(() => audioEngine.playStep([n2], 0.85, null, "interval", intervalNoteOptions(n1, n2, 1)), 480);
               }
             }
           },
@@ -614,8 +614,8 @@ const TUTORIAL_RECIPES = {
               } else {
                 const n1 = isDown ? "G4" : "C4";
                 const n2 = isDown ? "C4" : "G4";
-                audioEngine.playStep([n1], 0.55, null, "interval");
-                scheduleTutorialTimer(() => audioEngine.playStep([n2], 0.9, null, "interval"), 480);
+                audioEngine.playStep([n1], 0.55, null, "interval", intervalNoteOptions(n1, n2, 0));
+                scheduleTutorialTimer(() => audioEngine.playStep([n2], 0.9, null, "interval", intervalNoteOptions(n1, n2, 1)), 480);
               }
             }
           }
@@ -678,8 +678,8 @@ const TUTORIAL_RECIPES = {
         } else if (ex.type === "interval-drone" && ex.padNotes && ex.targetItem?.targetNote) {
           audioEngine.playDroneIntervalCue(ex.padNotes, [ex.targetItem.targetNote], { delayMs: 260, padDurSec: 1.25, pianoDurSec: 0.95 });
         } else if (Array.isArray(ex.bars) && ex.bars.length >= 2) {
-          audioEngine.playStep(ex.bars[0].notes, 0.5, null, "interval");
-          scheduleTutorialTimer(() => audioEngine.playStep(ex.bars[1].notes, 0.85, null, "interval"), 460);
+          audioEngine.playStep(ex.bars[0].notes, 0.5, null, "interval", intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], 0));
+          scheduleTutorialTimer(() => audioEngine.playStep(ex.bars[1].notes, 0.85, null, "interval", intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], 1)), 460);
           if (ex.playHarmonicAfter && ex.bars[0]?.notes?.[0] && ex.bars[1]?.notes?.[0]) {
             const comboNotes = [ex.bars[0].notes[0], ex.bars[1].notes[0]];
             scheduleTutorialTimer(() => audioEngine.playStep(comboNotes, 1.05, null, "interval-harmonic"), 1180);
