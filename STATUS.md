@@ -4,13 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 109 (+ Norwegisch) · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Gemini · `main` bei PR 110 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | — |
+| 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | [110](https://github.com/jbkstr/lauscher/pull/110) |
 | 26.12.2026 | Codex | Rauchglas und höhere Leiste in Menü, Übungen und Einsingen (auf allen Geräten getestet) | [109](https://github.com/jbkstr/lauscher/pull/109) |
 | 26.12.2026 | Account 1 | Anzeigefehler: Pfeile in Urdu und Arabisch in Leserichtung, Lernpfad und polnische Startseite auf sehr schmalen Handys, ukrainisches Datum | [108](https://github.com/jbkstr/lauscher/pull/108) |
 | 26.12.2026 | Account 1 | Prüfungen und Farbdesigner: Auswahlfelder im App-Design, damit gibt es keine Systemlisten mehr | [107](https://github.com/jbkstr/lauscher/pull/107) |
