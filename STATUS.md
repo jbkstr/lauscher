@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Screenshot-Bibliothek 3.0** (`refresh_screenshot_showcase`, Gemini): `scripts/capture-screenshots.py` auf 34 kuratierte Shots + Galerie 3.0 (Hell/Dunkel, Store-/Neu-Filter, Vergleichs-Lightbox, QA-Check) aktualisiert, alle 272 Roh-Screenshots (DE/EN, 4 Formate) erzeugt und stichprobenartig visuell geprüft. `scripts/build-store-graphics.py` und alte Store-Grafiken wie gewünscht entfernt; bereit für Review/PR.
 
 ## Offen am Mac
 
@@ -43,7 +43,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Zeigen:** Skripte für Screenshots und Store-Grafiken sind da (`scripts/capture-screenshots.py`, `scripts/build-store-graphics.py`). Offen sind kurze Showcase-Videos mit echtem App-Ton.
+- **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
 - **Größere Ideen:** Studio-Übungen auf den Band-Loops, „Warum klingt das so?“ für weitere Themen, Haltebögen über den Taktstrich als Aufgaben im Melodiediktat, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell
