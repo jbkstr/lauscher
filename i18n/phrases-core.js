@@ -4224,7 +4224,7 @@ registerColocatedPhrases({
     it: "Solfeggio",
     pl: "Solfeż",
     uk: "Сольфеджіо",
-    ur: "سولفیج",
+    ur: "سولفیج (سرگم)",
     tr: "Solfej",
     ar: "الصولفيج",
     nl: "Solfège",
