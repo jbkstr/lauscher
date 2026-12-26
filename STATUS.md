@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Norwegisch (`no`, Bokmål) als 12. Sprache** (`add_norwegian_translation`): Infrastruktur, Skripte, Tests, alle Inline-Übersetzungen (`app.js`, `knowledge.js`, `js/*.js`) sowie alle App- & Übungstexte (`i18n/*`, `i18n/dist/lang-no.js`) sind fertig. Noch offen: Wissenstexte (`knowledge/*`, `knowledge/dist/knowledge-no.js`), Musikdidaktik- & Guide-Abgleich, abschließender Build/Test/Browser-/A11y-Check.
 
 ## Offen am Mac
 

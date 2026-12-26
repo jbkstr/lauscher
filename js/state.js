@@ -743,13 +743,14 @@ class AppState {
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
-        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", pl: "Klawiatura",
+        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", no: "Klaviatur", pl: "Klawiatura",
         tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
         es: "Acordes de piano, inversiones, escalas y buscador inverso",
         it: "Accordi al piano, rivolti, scale e ricerca inversa", nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
+        no: "Pianoakkorder, omvendinger, skalaer & omvendt søk",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
         uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
@@ -764,7 +765,7 @@ class AppState {
       el.textContent = tr("Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen", "Convert sounding key, capo fret & chord shapes instantly");
     } else if (this.currentView === "drone") {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
-        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon",
+        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
         ur: "ڈروون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية"
       });
@@ -772,6 +773,7 @@ class AppState {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
         es: "Tónica continua, quinta justa y afinación La4 para practicar",
         it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti", nl: "Doorlopende grondtoon, reine kwint & kamertoon om te oefenen",
+        no: "Vedvarende grunntone, ren kvint & kammertone A4 til øving",
         pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
         tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
         uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
@@ -780,7 +782,7 @@ class AppState {
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
-        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten",
+        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
         ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام"
       });
@@ -788,6 +790,7 @@ class AppState {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
         it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
+        no: "Klingende & notert toneart for B♭-, E♭-, F-, A- & G-instrumenter",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",

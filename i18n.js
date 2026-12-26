@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 11 aktiven Sprachen (de, en, fr, es, it, nl, pl, tr, uk, ur, ar)
+ * Standardsprache ist Deutsch ("de"); alle 12 aktiven Sprachen (de, en, fr, es, it, nl, no, pl, tr, uk, ur, ar)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -69,7 +69,16 @@ const APP_LANGUAGES = {
     available: true,
     placeholder: false
   },
-  no: { code: "no", nativeName: "Norsk",      defaultNotation: "de",   defaultIntervalNotation: "de",   htmlLang: "nb", available: false, placeholder: true },
+  no: {
+    code: "no",
+    nativeName: "Norsk",
+    defaultNotation: "de",
+    defaultIntervalNotation: "de",
+    tagline: "Lytt litt nøyere.",
+    htmlLang: "nb",
+    available: true,
+    placeholder: false
+  },
   pl: {
     code: "pl",
     nativeName: "Polski",

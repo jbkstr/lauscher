@@ -862,6 +862,7 @@ function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
     fr: "Tonique réglable",
     es: "Tónica ajustable",
     it: "Tonica regolabile", nl: "Grondtoon instelbaar",
+    no: "Grunntone kan velges",
     pl: "Wybierz dźwięk",
     tr: "Kök ses seçilebilir",
     uk: "Тоніку можна змінити",
@@ -915,6 +916,7 @@ function maybeShowCadenceKeyHint(keyBtn) {
     fr: "Tonalité réglable",
     es: "Tonalidad ajustable",
     it: "Tonalità regolabile", nl: "Toonsoort aanpasbaar",
+    no: "Toneart kan endres",
     pl: "Tonacja do wyboru",
     tr: "Ton ayarlanabilir",
     uk: "Тональність можна змінити",
@@ -956,9 +958,9 @@ function renderModesPadPopover() {
   if (!pop) return;
   const padOn = Boolean(state.settings.modesRootPad);
   const padPct = Math.round(getActiveDroneMixSettings().pad * 100);
-  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", nl: "Volume:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:" });
-  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", nl: "Aan", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل" });
-  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", nl: "Uit", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف" });
+  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", nl: "Volume:", no: "Volum:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:" });
+  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", nl: "Aan", no: "På", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل" });
+  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", nl: "Uit", no: "Av", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف" });
   pop.innerHTML = `
     <div class="popover-pills-row">
       <button type="button" class="popover-pill-btn${padOn ? " active" : ""}" data-modes-pad="on" aria-pressed="${padOn}">${escapeHtml(onLabel)}</button>
@@ -967,7 +969,7 @@ function renderModesPadPopover() {
     ${padOn ? `
     <div class="modes-pad-vol-row">
       <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(volLabel))}</span>
-      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية" }))}">
+      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية" }))}">
       <span id="modesPadVolVal" class="popover-val">${padPct}%</span>
     </div>` : ""}`;
   pop.querySelectorAll("[data-modes-pad]").forEach(btn => {
@@ -1013,6 +1015,7 @@ function updateRhythmDictationPrompt(ex, complete = false) {
       es: "Patrón para el pulso {step}/4:",
       it: "Motivo per il battito {step}/4:",
       nl: "Patroon voor tel {step}/4:",
+      no: "Mønster for slag {step}/4:",
       pl: "Wzór na miarę {step}/4:",
       tr: "{step}/4 vuruş için desen:",
       uk: "Малюнок для долі {step}/4:",
@@ -1504,7 +1507,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
         ? tr("Tonart, Dur/Moll & Tonraum wählen", "Choose key, major/minor & range")
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
-            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية" }));
+            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية" }));
       if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
@@ -1829,6 +1832,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               fr: "Frapper à vue (sans clic) :",
               es: "Marcar a vista (sin clic):",
               it: "Batti a prima vista (senza clic):", nl: "Van blad tikken (zonder klik):",
+              no: "Tapp fra noter (uten klikk):",
               pl: "Wystukaj z nut (bez kliku):",
               tr: "Notadan vur (tıklamasız):",
               uk: "Простукай з нот (без кліку):",
@@ -1839,6 +1843,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               fr: "Frapper le rythme à vue :",
               es: "Marcar ritmo a vista:",
               it: "Batti il ritmo a prima vista:", nl: "Ritme van blad tikken:",
+              no: "Tapp rytmen fra noter:",
               pl: "Wystukaj rytm z nut:",
               tr: "Ritmi notadan vur:",
               uk: "Простукай ритм із нот:",
@@ -1850,6 +1855,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               fr: "À l’aveugle : garde la pulsation :",
               es: "A ciegas: sigue el pulso:",
               it: "Alla cieca: mantieni la pulsazione:", nl: "Blind: blijf in de maat tikken:",
+              no: "I blinde: hold takten videre:",
               pl: "Na ślepo: utrzymaj puls:",
               tr: "Kör mod: tempoyu koru:",
               uk: "Наосліп: тримай пульс:",
@@ -1860,6 +1866,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               fr: "Reproduis le rythme :",
               es: "Repite el ritmo:",
               it: "Ripeti il ritmo:", nl: "Tik het ritme na:",
+              no: "Tapp rytmen rett etter:",
               pl: "Wystukaj rytm:",
               tr: "Ritmi aynen vur:",
               uk: "Повтори ритм:",
@@ -1881,6 +1888,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         fr: "Où est l’accent de cloche ?",
         es: "¿Dónde cae el acento de cencerro?",
         it: "Dove cade l’accento di campanaccio?", nl: "Waar ligt het cowbell-accent?",
+        no: "Hvor ligger kubjelle-aksenten?",
         pl: "Gdzie pada akcent cowbella?",
         tr: "Cowbell vurgusu nerede?",
         uk: "Де акцент ковбела?",
@@ -1894,6 +1902,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         fr: "Caisse claire : tôt, juste ou tard ?",
         es: "Caja: ¿pronto, exacta o tarde?",
         it: "Rullante: anticipato, esatto o ritardato?", nl: "Snare: vroeg, precies of laat?",
+        no: "Skarptromme: tidlig, på slaget eller sen?",
         pl: "Werbel: za wcześnie, równo czy za późno?",
         tr: "Trampet: erken, tam vuruşta mı yoksa geç mi?",
         uk: "Малий барабан: рано, точно чи пізно?",

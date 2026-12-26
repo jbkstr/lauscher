@@ -260,7 +260,7 @@ module.exports = (t) => {
       type: "interval-melodic", effectiveRootMidi: root, targetMidi: target, targetItem: { key, label: "Name" },
       refLetter: LETTERS.indexOf(letters[0]), targetLetter: LETTERS.indexOf(letters[1])
     }, { pick: fixedPick("roll") }).caption;
-    for (const lang of ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar"]) {
+    for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar"]) {
       state.settings.language = lang;
       const texts = [["Db", caption("M3", 61, 65, "DF")], ["Db", caption("TT", 54, 60, "GC")], ["Gb", caption("P5", 54, 61, "GD")]];
       for (const [key, text] of texts) {

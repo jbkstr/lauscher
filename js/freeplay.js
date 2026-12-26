@@ -951,7 +951,7 @@ function renderFreeplayKeyboard() {
   kb.style.setProperty("--fp-white-count", String(whiteCount));
   kb.setAttribute("role", "group");
   kb.setAttribute("aria-label", tr("Klaviatur C2 bis C7", "Piano keyboard C2 to C7", {
-    fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7", nl: "Klavier C2 tot C7",
+    fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7", nl: "Klavier C2 tot C7", no: "Klaviatur C2 til C7",
     pl: "Klawiatura od C2 do C7", tr: "C2 – C7 Piyano Klavyesi", uk: "Клавіатура від C2 до C7",
     ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7"
   }));

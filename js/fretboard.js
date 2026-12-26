@@ -764,7 +764,7 @@ function getFretboardVoicingShortLabel(v) {
   // Eigene Übersetzungen: Der gemeinsame Eintrag „Offen“ meint eine noch nicht gelöste Aufgabe („En attente“)
   return v.posFret === 0
     ? tr("Offen", "Open", {
-      fr: "Ouvert", es: "Abierto", it: "Aperto", nl: "Open", pl: "Otwarty",
+      fr: "Ouvert", es: "Abierto", it: "Aperto", nl: "Open", no: "Åpen", pl: "Otwarty",
       tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح"
     })
     : tf("Bund {f}", "Fret {f}", { f: v.posFret });
