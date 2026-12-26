@@ -386,9 +386,10 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
     const target = getWhySoundInversionVoicing(ex, targetKey);
     const chosen = getWhySoundInversionVoicing(ex, chosenKey);
     if (!target || !chosen) return "";
+    const isolate = name => `\u2066${name}\u2069`; // sonst stünde auf Arabisch und Urdu „♭E“ da
     return tf("Derselbe Akkord, nur der tiefste Ton wechselt: {target} statt {chosen}. Summ ihn mit.",
       "The same chord, only the lowest note changes: {target} instead of {chosen}. Hum it.",
-      { target: target.names[0], chosen: chosen.names[0] });
+      { target: isolate(target.names[0]), chosen: isolate(chosen.names[0]) });
   }
   if (kind === "meter") {
     const target = getLocalizedRhythmMeter(targetKey);
