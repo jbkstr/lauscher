@@ -4,21 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 117 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Codex · `main` bei PR 118 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Codex | Startseite mit Lauschebär links und Sprechblase rechts, Wechselpfeil unten rechts. Tastaturreihenfolge und Notenrichtung angepasst, Anordnung für Arabisch und Urdu gespiegelt | [118](https://github.com/jbkstr/lauscher/pull/118) |
 | 26.12.2026 | Gemini | Bühnen-Sticker liegt durchgängig über `#exerciseModuleCard` (ohne eigenen `z-index` auf dem Aufgabenmodul), offene Popovers und Hinweis-Blasen bleiben darüber, samt CSS-Guard-Test | [117](https://github.com/jbkstr/lauscher/pull/117) |
 | 26.12.2026 | Codex | Lauschebär auf der Weiterüben-Karte mit Sprechblase und Notenlinie, 38 kurze Gedanken in 13 Sprachen, passende Tipps für alle 74 Übungsmodi | [116](https://github.com/jbkstr/lauscher/pull/116) |
 | 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt, Französisch duzt überall, Schlussarten auf Englisch einheitlich amerikanisch | [114](https://github.com/jbkstr/lauscher/pull/114) |
 | 26.12.2026 | Account 1 | Klares Kreispfeil-Icon für „Nochmal hören“ und die anderen Wiederholen-Knöpfe in den Einführungen (Register-Icon `ui-replay`) | [115](https://github.com/jbkstr/lauscher/pull/115) |
-| 26.12.2026 | Gemini | Verbindliches Musik- und UI-Glossar (`i18n/glossary.json`, 13 Sprachen, 67 Begriffe) samt `scripts/glossary.py`, Tests und Anbindung an `context.py`, Batch- und Prüfskripte | [113](https://github.com/jbkstr/lauscher/pull/113) |
 
 ## Gerade in Arbeit
 
-- Codex · `codex/hero-links` · Startseite gespiegelt. Der Bär sitzt links, die Sprechblase rechts mit Wechselpfeil unten rechts, bei RTL umgekehrt. Tastaturreihenfolge und Notenrichtung angepasst. Offen ist die PR-Freigabe.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
