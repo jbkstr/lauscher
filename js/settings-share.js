@@ -180,7 +180,7 @@ function getSharedSettingValueText(id, value) {
   }
   if (id === "focuses") return value.map(key => getLocalizedProfileFocus(key).label).join(", ");
   if (id === "path") return getLearningPathById(value)?.title() || "";
-  if (id === "breakMinutes") return value ? tf("nach {n} Min.", "after {n} min", { n: value }) : onOff(false);
+  if (id === "breakMinutes") return value ? tf("nach {n} Min.", "after {n} min", { n: value }) : onOff(false);
   const optionKey = getSharedSettingsField(id)?.options?.[value];
   return optionKey ? getStaticI18nText(optionKey) : onOff(value);
 }
