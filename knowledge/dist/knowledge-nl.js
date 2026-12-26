@@ -3223,6 +3223,40 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Het 4-akkoordenfenomeen →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Listening experiment</span>
+        <h2>A reunion or a goodbye?</h2>
+        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+
+        <div class="article-highlight-box">
+          <h3>What changes the second time?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+          </div>
+        </div>
+
+        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+
+        <h3>What does “major” tell you?</h3>
+        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Now follow the top note</h3>
+          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+          </div>
+        </div>
+
+        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
+        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
+        <h3>Back at the station</h3>
+        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
+        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

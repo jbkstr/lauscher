@@ -19,7 +19,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- `codex/dur-und-stimmung` · „Warum klingt Dur manchmal traurig?“ mit drei Hörbeispielen und Einstieg ins Kadenztraining auf DE und EN umgesetzt. Weitere Sprachen nach Rücksprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

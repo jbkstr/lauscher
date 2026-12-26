@@ -39,6 +39,7 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
 const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-musical-form": "melody",
   "art-4chords": "cadence",
+  "art-major-mood": "cadence",
   "art-piano-comping": { category: "chords", sectionId: "chord-inversions" },
   "art-jazz-voicings": { category: "chords", sectionId: "jazz-voicings" },
   "art-jazz-progressions": { category: "cadence", sectionId: "jazz-progressions" },

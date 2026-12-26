@@ -3120,6 +3120,40 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">مضمون: 4 کورڈز کا حیرت انگیز راز →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Listening experiment</span>
+        <h2>A reunion or a goodbye?</h2>
+        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+
+        <div class="article-highlight-box">
+          <h3>What changes the second time?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+          </div>
+        </div>
+
+        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+
+        <h3>What does “major” tell you?</h3>
+        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Now follow the top note</h3>
+          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+          </div>
+        </div>
+
+        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
+        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
+        <h3>Back at the station</h3>
+        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
+        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];

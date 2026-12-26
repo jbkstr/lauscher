@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 - You can now share app settings by QR code or link, for example as a teacher for parents and children. Under Settings, "App & data", "Share settings" lets you put together Explorer Mode, instruments, focus, learning path, daily round, learning aids, note names and the break reminder. Your own app stays as it is. The other person sees what will change, decides, and can undo it. If a parent PIN is active, Lauscher asks for it first. On the very first start, the shared settings replace the questions about profile and starting point.
 - "Paste link" in the settings opens shared settings, homework and learning paths directly in the installed app, because scanned links open in the browser.
 - Norwegian (`no`, Norsk / Bokmål) is now available as the 13th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
