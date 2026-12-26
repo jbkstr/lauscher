@@ -2360,7 +2360,6 @@ html.is-pinch-zoomed .view-container {
     align-self: start;
     padding: 0.36rem 0.48rem;
     margin-bottom: 0.26rem;
-    z-index: 6;
   }
 
   /* Kompaktes oberes Modul im flachen Querformat, damit die Bühne links Platz für Klaviatur/Griffbrett hat */

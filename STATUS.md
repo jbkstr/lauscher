@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Bühnen-Sticker über Aufgabenmodul** (`sticker_above_task_module`): `z-index` von `#exerciseModuleCard` in Hoch- und Querformat entfernt, CSS-Guard-Test und Doku ergänzt. Fertig: CSS, Tests und Browser-Prüfung. Offen: Review & Pull Request nach Freigabe.
 
 ## Offen am Mac
 

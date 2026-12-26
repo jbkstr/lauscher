@@ -21,6 +21,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "Listen again" and the other repeat buttons in the exercise introductions now show a clear circular arrow in the style of the other icons, with proper spacing to the text.
 
 **Fixed**
+- The Lauschebär sticker on the exercise stage now always sits above the task module card above it, so the card's bottom edge no longer clips or covers the sticker in portrait, tablet or landscape layouts, while open option menus and hint bubbles still appear above the sticker.
 - In Urdu, "chord" is now spelled کورڈ everywhere instead of the word for "card". Difficulty levels are always called لیول, the first note of an interval is no longer called the root, and spellings of cadence, drone, triad and tritone are consistent.
 - Milestones now have one name throughout the app in French, Spanish, Polish and Turkish. In the mix editor, "Exercise" is no longer called "exercise module" in eight languages.
 - The French texts now address you with the informal "tu" throughout. Before, about one in four of the texts that speak to you used "vous", including the first steps, many exercise hints and most of Knowledge.
