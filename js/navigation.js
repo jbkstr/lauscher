@@ -2615,17 +2615,23 @@ function pickHeroQuote(mode, firstStart, advance = false) {
   const previous = LAUSCHEBAER_QUOTES[state.currentQuoteIndex];
   const fresh = remaining.filter(i => i !== state.currentQuoteIndex);
   const choices = fresh.length ? fresh : remaining;
+  const draw = pool => pool[Math.floor(Math.random() * pool.length)];
   let preferred = [];
-  if (changed && firstStart) {
-    preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge === "hero.welcome");
-  } else if (changed || previous?.badge === "hero.welcome") {
+  if (changed) {
+    const greetings = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge === "hero.welcome");
+    const tips = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
+    // Beim erneuten Öffnen konkurriert eine Begrüßung mit den passenden Tipps.
+    // So führt auch eine Übung mit nur einem Tipp nicht immer zum selben Satz.
+    if (firstStart || !tips.length) preferred = greetings;
+    else if (!previous && greetings.length) preferred = [...tips, draw(greetings)];
+    else preferred = tips;
+  } else if (previous?.badge === "hero.welcome") {
     preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
   }
   if (!preferred.length) {
     preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge !== previous?.badge);
   }
-  const pool = preferred.length ? preferred : choices;
-  const next = pool[Math.floor(Math.random() * pool.length)];
+  const next = draw(preferred.length ? preferred : choices);
   remaining.splice(remaining.indexOf(next), 1);
   state.currentQuoteIndex = next;
 }

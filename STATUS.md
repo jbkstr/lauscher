@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/hero-impulse` · Sprechblase, sitzender Lauschebär und Notenlinie umgesetzt. 38 Gedanken in 13 Sprachen, Zuordnung für alle 74 Übungsmodi, Batch-Werkzeug und Tests fertig. Browser und A11y geprüft. Offen sind Abwechslung beim Neustart, Native-Abgleich und PR-Freigabe.
+- Codex · `codex/hero-impulse` · Sprechblase, sitzender Lauschebär und Notenlinie umgesetzt. 38 Gedanken in 13 Sprachen, Zuordnung für alle 74 Übungsmodi, Batch-Werkzeug und Tests fertig. Browser und A11y geprüft. Beim Neustart kann auch eine Begrüßung erscheinen. Offen ist die PR-Freigabe.
 
 ## Offen am Mac
 

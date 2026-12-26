@@ -2121,6 +2121,22 @@ runTest("Startseite: passende Gedanken ohne Druck, Wiederholung oder fremde Übu
     for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
       assert.ok(quotes.some(q => q.modes?.includes(mode)), "Kein passender Gedanke für " + mode);
     }
+    // Beim Neustart kann auch ein Modus mit nur einem Tipp anders beginnen.
+    const math = getLex("Math");
+    const random = math.random;
+    try {
+      for (const greeting of [false, true]) {
+        math.random = () => greeting ? 0.999 : 0;
+        st.heroQuoteContext = null;
+        st.currentQuoteIndex = -1;
+        sb.pickHeroQuote("notation-bass", false);
+        assert.equal(quotes[st.currentQuoteIndex].badge === "hero.welcome", greeting);
+        if (greeting) sb.pickHeroQuote("notation-bass", false, true);
+        assert.ok(quotes[st.currentQuoteIndex].modes.includes("notation-bass"));
+      }
+    } finally {
+      math.random = random;
+    }
     st.heroQuoteContext = null;
     sb.pickHeroQuote("interval-melodic", true);
     assert.equal(quotes[st.currentQuoteIndex].badge, "hero.welcome");
