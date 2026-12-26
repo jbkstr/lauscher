@@ -30,6 +30,27 @@ GREEK = range(0x0370, 0x0400)
 STYLES = (("LauscherSansGreek", "Regular", 0), ("LauscherSansGreek-Italic", "Italic", -10))
 # Verhältnis zur Geviertgröße wie in scripts/build-font.py (2376 / -922 bei 2048 UPEM)
 ASCENT, DESCENT = 2376 / 2048, -922 / 2048
+# Der Akzent steht links vor dem Großbuchstaben (Ά, Έ …) und ragt in der Vorlage aus dem Zeichen heraus. Am
+# Zeilenanfang von Feldern mit `overflow: hidden` würde er abgeschnitten, deshalb bekommt er etwas Platz.
+ACCENTED_CAPITALS = "ΆΈΉΊΌΎΏ"
+ACCENT_BEARING = 0.045
+
+
+def make_room_for_accents(font):
+    glyf, metrics, cmap = font["glyf"], font["hmtx"], font.getBestCmap()
+    bearing = round(ACCENT_BEARING * font["head"].unitsPerEm)
+    for name in {cmap[ord(char)] for char in ACCENTED_CAPITALS}:
+        glyph = glyf[name]
+        shift = bearing - glyph.xMin
+        if shift <= 0:
+            continue
+        if glyph.isComposite():
+            for component in glyph.components:
+                component.x += shift
+        else:
+            glyph.coordinates.translate((shift, 0))
+        glyph.recalcBounds(glyf)
+        metrics[name] = (metrics[name][0] + shift, glyph.xMin)
 
 
 def build(src, out_file, style, slant):
@@ -49,6 +70,7 @@ def build(src, out_file, style, slant):
     subsetter = subset.Subsetter(options=options)
     subsetter.populate(unicodes=[cp for cp in GREEK if cp in font.getBestCmap()])
     subsetter.subset(font)
+    make_room_for_accents(font)
 
     upem = font["head"].unitsPerEm
     ascent, descent = round(ASCENT * upem), round(DESCENT * upem)

@@ -341,8 +341,8 @@ const RUNTIME_CACHE_KEYS = {
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
   "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419",
-  "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2?h=dde98c6f624a",
-  "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2?h=0940129884b5"
+  "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2?h=23a5a0a84754",
+  "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2?h=cf1a16a566fd"
 };
 
 const PRECACHE_KEY_BY_HREF = new Map(
