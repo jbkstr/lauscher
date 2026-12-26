@@ -392,7 +392,7 @@ registerArticle({
         <h3>Hva gir hørelære deg helt konkret?</h3>
         <ul class="article-steps-list">
           <li><strong>Plukke melodier og låter raskere på gehør:</strong> I stedet for å gjette én og én tone gjenkjenner du straks sprang (<em>«Det er en ren kvint opp!»</em>) og typiske akkordrekker (<em>«Det er I–V–vi–IV!»</em>).</li>
-          <li><strong>Spille friere, improvisere og komponere:</strong> Når du vet hvordan en subdominante, en leietone eller en synkope føles, finner du treffsikkert neste riktige klang når du jammer, skriver låter eller jobber i DAW-en.</li>
+          <li><strong>Spille friere, improvisere og komponere:</strong> Når du vet hvordan en subdominant, en ledetone eller en synkope føles, finner du treffsikkert neste riktige klang når du jammer, skriver låter eller jobber i DAW-en.</li>
           <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Øret ditt merker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den felles pulsen ligger i et band.</li>
           <li><strong>Høre noter og akkordskjemaer inni deg:</strong> Et noteark eller et akkordskjema er ikke lenger taus tekst – du hører i hodet hva som kommer før du slår an en eneste tone.</li>
         </ul>
@@ -431,7 +431,7 @@ registerArticle({
         <h3>Slik blir du merkbart bedre (10-minuttersregelen)</h3>
         <ul class="article-steps-list">
           <li><strong>Hellere ofte og kort enn sjelden og lenge:</strong> 5 til 10 fokuserte minutter fire dager i uka slår alltid én to timers maratonøkt på søndag.</li>
-          <li><strong>Vær aktivt med:</strong> Nynn tonen du leter etter stille for deg selv, tramp pulsen med foten, og sammenlign <strong>Ditt valg</strong> med <strong>Mål</strong> etter en feil.</li>
+          <li><strong>Vær aktivt med:</strong> Nynn tonen du leter etter stille for deg selv, tramp pulsen med foten, og sammenlign <strong>Ditt valg</strong> med <strong>Fasit</strong> etter en feil.</li>
           <li><strong>Nysgjerrighet fremfor press:</strong> Hver feil lærer hjernen din like mye som et treff – det er nettopp gjennom direkte sammenligning øret lærer fine nyanser.</li>
         </ul>
       </div>

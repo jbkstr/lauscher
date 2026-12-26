@@ -285,7 +285,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "es": "Acorde de sensible en el 7.º grado mayor (vii°) y en el 2.º grado menor (ii°), además de acorde de paso dramático.",
       "it": "Accordo di sensibile sul VII grado maggiore (vii°) e sul II grado minore (ii°), nonché accordo di passaggio drammatico.",
       "nl": "Leidtoonakkoord op de 7e trap in majeur (vii°) en de 2e trap in mineur (ii°), en als dramatisch doorgangsakkoord.",
-      "no": "Leietone-akkord på 7. trinn i dur (vii°) og 2. trinn i moll (ii°), samt som dramatisk gjennomgangsakkord.",
+      "no": "Ledetone-akkord på 7. trinn i dur (vii°) og 2. trinn i moll (ii°), samt som dramatisk gjennomgangsakkord.",
       "pl": "Akord dźwięku prowadzącego na VII stopniu w dur (vii°) i II stopniu w moll (ii°) oraz dramatyczny akord przejściowy.",
       "tr": "Majör dizide 7. derece (vii°) ve minör dizide 2. derece (ii°) akoru ile dramatik geçiş akorları.",
       "uk": "Акорд ввідного тону на VII ступені мажору (vii°) та II ступені мінору (ii°), а також драматичний прохідний акорд.",

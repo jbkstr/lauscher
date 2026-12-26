@@ -1010,7 +1010,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Kulturer, stemming og mikrotonalitet</span>
         <h2>12-tonerutenettet er en oppfinnelse – ikke en naturlov</h2>
         <p class="article-lead">
-          Vokser man opp med piano, gitar eller vestlig popmusikk, føles 12 faste halvtoner per oktav lett som den naturlige grunnordningen for all musikk. Et blikk utover i verden viser derimot det motsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trinn, bøyer toner rett gjennom sprekkene mellom pianotangentene, stemmer hele orkestre med bevisst sveving – eller forteller timeslange dramaer helt uten vestlige akkordrekker.
+          Vokser man opp med piano, gitar eller vestlig popmusikk, føles 12 faste halvtoner per oktav lett som den naturlige grunnordningen for all musikk. Et blikk utover i verden viser derimot det motsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trinn, bøyer toner rett gjennom sprekkene mellom pianotangentene, stemmer hele orkestre med bevisst svevning – eller forteller timeslange dramaer helt uten vestlige akkordrekker.
         </p>
 
         <h3>1. Det vestlige kompromisset: Hvorfor vi «stemte pianoet litt skjevt»</h3>
@@ -1021,7 +1021,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Det vestlige valget (1800-tallet → i dag)</h5>
-            <p>Etter århundrer med ulike <em>veltempererte</em> stemminger (som hos Bach, der hver toneart beholdt sitt eget særpreg) vant <strong>12-toners liketemperert stemming (12-TET)</strong> frem: Alle 12 halvtoner er matematisk låst til nøyaktig <code>100 cent</code>. Øret betaler en subtil akustisk pris for dette – hver stor ters er rundt <strong>+14 cent</strong> for høy og hver kvint <strong>−2 cent</strong> for trang – men belønningen er fri modulasjon mellom alle 12 tonearter og mektig flerstemmig harmonikk (<em>vertikal</em> arkitektur).</p>
+            <p>Etter århundrer med ulike <em>veltempererte</em> stemminger (som hos Bach, der hver toneart beholdt sitt eget særpreg) vant <strong>12-toners likesvevende stemming (12-TET)</strong> frem: Alle 12 halvtoner er matematisk låst til nøyaktig <code>100 cent</code>. Øret betaler en subtil akustisk pris for dette – hver stor ters er rundt <strong>+14 cent</strong> for høy og hver kvint <strong>−2 cent</strong> for trang – men belønningen er fri modulasjon mellom alle 12 tonearter og mektig flerstemmig harmonikk (<em>vertikal</em> arkitektur).</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Veien mange andre musikktradisjoner valgte</h5>
@@ -1031,10 +1031,10 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Lyttelaboratorium: Ren naturtreklang mot vestlig 12-TET-piano</h4>
-          <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor ters <code>5:4</code>) – og rett etterpå den samme C-durakkorden i liketemperert stemming (12-TET). Legg merke til den svake flimringen i 12-TET-tersen!</p>
+          <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor ters <code>5:4</code>) – og rett etterpå den samme C-durakkorden i likesvevende stemming (12-TET). Legg merke til den svake flimringen i 12-TET-tersen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren naturtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Liketemperert 12-TET (piano)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Likesvevende 12-TET (piano)</button>
           </div>
         </div>
 
@@ -1046,7 +1046,7 @@ registerArticle({
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>Hva menneskeøret klarer å skille</strong>
-            I mellomleiet oppdager trente ører toneforskjeller helt ned mot <strong>3 til 6 cent</strong> – særlig mot en liggende tone gjennom svak sveving eller fargeskift.
+            I mellomleiet oppdager trente ører toneforskjeller helt ned mot <strong>3 til 6 cent</strong> – særlig mot en liggende tone gjennom svak svevning eller fargeskift.
           </div>
           <div class="physics-fact-item">
             <strong>Kvarttone og nøytrale trinn</strong>
@@ -1111,13 +1111,13 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog og Ombak (Den glitrende «bølgen»)</h5>
-            <p><strong>Pélog</strong> spenner over 7 asymmetriske toner (både trange halvtonetrinn og brede sprang), som man velger femtonersmodi fra. På Bali stemmes metallofonene i par: én <em>Pengumbang</em> (litt dypere) og tvillingen <em>Pengisep</em> (ca. <strong>5–8 Hz høyere</strong>). Når de slås an samtidig, oppstår <strong>Ombak</strong> («havbølge») – en villet akustisk pulsering der den lette svevingen er selve sjelen i ensembleklangen.</p>
+            <p><strong>Pélog</strong> spenner over 7 asymmetriske toner (både trange halvtonetrinn og brede sprang), som man velger femtonersmodi fra. På Bali stemmes metallofonene i par: én <em>Pengumbang</em> (litt dypere) og tvillingen <em>Pengisep</em> (ca. <strong>5–8 Hz høyere</strong>). Når de slås an samtidig, oppstår <strong>Ombak</strong> («havbølge») – en villet akustisk pulsering der den lette svevningen er selve sjelen i ensembleklangen.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
           <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-skala (~240 ct jevnt)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balinesisk Ombak-sveving (~7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balinesisk Ombak-svevning (~7 Hz)</button>
         </div>
 
         <h3>6. Afrika sør for Sahara og Øst-Asia: Polyrytmikk, Blue Notes og stillhetens kunst</h3>
@@ -1148,7 +1148,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>3. Klangideal</strong>
-              <span>Ren harmonisk sammensmelting mot balinesisk <em>Ombak</em>-sveving, sitarens surrende stol (<em>Jawari</em>) eller luftig bambusklang.</span>
+              <span>Ren harmonisk sammensmelting mot balinesisk <em>Ombak</em>-svevning, sitarens surrende stol (<em>Jawari</em>) eller luftig bambusklang.</span>
             </div>
           </div>
           <div class="song-cheat-row">

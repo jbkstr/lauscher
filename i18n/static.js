@@ -677,7 +677,7 @@ registerColocatedStatic({
     ar: "في «المستوى التمهيدي: كبير أم صغير» ضمن التآلفات، اعتمد على إحساسك فقط: هل يبدو الصوت مشرقًا (كبير) أم ناعمًا وتأمّليًا (صغير)؟ وفي «الإيقاع» يمكنك أيضًا تقليد موازير بسيطة على لوحة النقر.",
     nl: "Bij het instapniveau ‘Majeur of mineur’ van de akkoorden telt alleen je onderbuikgevoel: klinkt het eerder helder (majeur) of zacht en peinzend (mineur)? Onder ‘Ritme’ kun je bovendien eenvoudige maten nakloppen op de tap-pad.",
     sv: "På ackordens startnivå ”Dur eller moll” kan du lita på magkänslan: låter det ljust (dur) eller mjukt och eftertänksamt (moll)? Under ”Rytm” kan du också trycka enkla takter på tryckplattan.",
-    no: "I nybegynnernivået «Dur eller moll» under akkorder er det bare magefølelsen som teller: høres den lys (dur) eller myk og ettertenksom (moll) ut? Under «Rytme» kan du dessuten tappe enkle takter tilbake på trykkeflaten."
+    no: "I nybegynnernivået «Dur eller moll» under akkorder er det bare magefølelsen som teller: høres den lys (dur) eller myk og ettertenksom (moll) ut? Under «Rytme» kan du dessuten klappe enkle takter etter på tap-paden."
   },
   "welcome.begTip3Title": {
     de: "3. Kurze Melodien (Do – Fa) & „Wissen“",
@@ -1712,7 +1712,7 @@ registerColocatedStatic({
     ar: "السلالم والأنماط",
     nl: "Toonladders & modi",
     sv: "Skalor och modus",
-    no: "Skalaer og moduser"
+    no: "Skalaer og modi"
   },
   "home.catModesDesc": {
     de: "Kirchentonarten & Charaktertöne",
@@ -1862,7 +1862,7 @@ registerColocatedStatic({
     ar: "تمييز الترددات وتعزيزات EQ والمجال الستيريو (البانوراما)",
     nl: "Frequenties, EQ in ruis & stereobeeld (panning) eruit horen",
     sv: "Hör frekvenser, EQ-höjningar och panorering i stereobilden",
-    no: "Hør ut frekvenser, EQ i støy og stereobilde (panorering)"
+    no: "Hør ut frekvenser, EQ i rosa støy og stereobilde (panorama)"
   },
   "home.voiceHeading": {
     de: "Stimme & Chor",
@@ -2147,7 +2147,7 @@ registerColocatedStatic({
     ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
     nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
     sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
-    no: "Klingende og notert toneart for B♭-, E♭-, F-, A- og G-instrumenter"
+    no: "Klingende og notert toneart for B-, Ess-, F-, A- og G-instrumenter"
   },
   "tools.pianoGuideTitle": {
     de: "Klaviatur",
@@ -2537,7 +2537,7 @@ registerColocatedStatic({
     ar: "تنطبق طبقة الضبط على المُدوزِن أيضاً.",
     nl: "De kamertoon geldt ook voor het stemapparaat.",
     sv: "Kammartonen gäller även för stämapparaten.",
-    no: "Kammertonen gjelder også for tuneren."
+    no: "Kammertonen gjelder også for stemmeapparatet."
   },
   "drone.jumpIntonation": {
     de: "Intonation →",
@@ -3872,7 +3872,7 @@ registerColocatedStatic({
     ar: "السلالم والأنماط ←",
     nl: "Toonladders & modi →",
     sv: "Skalor och modus\u00a0→",
-    no: "Skalaer og moduser →"
+    no: "Skalaer og modi →"
   },
   "knowledge.tabsAria": {
     de: "Wissensbereiche",
@@ -4412,7 +4412,7 @@ registerColocatedStatic({
     ar: "الأنماط والسلالم",
     nl: "Modi & toonladders",
     sv: "Modus och skalor",
-    no: "Moduser og skalaer"
+    no: "Modi og skalaer"
   },
   "knowledge.refModesSub": {
     de: "Kirchentonarten, Klangfarbe & Funktion",
@@ -5402,7 +5402,7 @@ registerColocatedStatic({
     ar: "تسمية النغمات",
     nl: "Nootbenaming",
     sv: "Tonnamn",
-    no: "Notesystem"
+    no: "Tonenavn"
   },
   "space.notationDe": {
     de: "Deutsch (H / B / Cis)",
@@ -5417,7 +5417,7 @@ registerColocatedStatic({
     ar: "الألمانية (H / B / Cis)",
     nl: "Duits (H / B / Cis)",
     sv: "Traditionell (H / B / Ciss)",
-    no: "Tysk (H / B / Ciss)"
+    no: "Norsk (H / B / Ciss)"
   },
   "space.notationIntl": {
     de: "International (B / Bb / C#)",
@@ -6482,7 +6482,7 @@ registerColocatedStatic({
     ar: "المطلوب",
     nl: "Gezocht",
     sv: "Rätt svar",
-    no: "Søkt"
+    no: "Fasit"
   },
   "ex.diagBass": {
     de: "Grundton",
@@ -7952,7 +7952,7 @@ registerColocatedStatic({
     ar: "يستمر رنين المسافات والقفلات والأنماط لحظة قصيرة، وعند قراءة النوتة تُسمع النغمة.",
     nl: "Intervallen, cadensen en modi klinken kort na; bij noten lezen hoor je de noot.",
     sv: "Intervall, kadenser och modus klingar ut en stund. Vid notläsning hör du tonen.",
-    no: "Intervaller, kadenser og moduser klinger kort etter; ved notelesing hører du tonen."
+    no: "Intervaller, kadenser og modi klinger kort etter; ved notelesing hører du tonen."
   },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
@@ -12062,7 +12062,7 @@ registerColocatedStatic({
     ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:",
     nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:",
     sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:",
-    no: "Søkt og valgt side om side. Lytt til begge i ro og mak:"
+    no: "Fasit og ditt valg side om side. Lytt til begge i ro og mak:"
   },
   "whySound.backBtn": {
     de: "Weiter üben",

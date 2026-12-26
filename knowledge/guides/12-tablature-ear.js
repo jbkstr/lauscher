@@ -217,15 +217,15 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <li><strong>1. Lytte:</strong> Trykk på <strong>Spill av</strong>. Alle tre tabene starter på samme sted. <strong>Starttone</strong> spiller bare den første tonen, <strong>Frase</strong> spiller alt én gang til.</li>
         <li><strong>2. Sammenligne:</strong> Finn stedene der tabene skiller seg fra hverandre, og lytt ekstra nøye akkurat der.</li>
         <li><strong>3. Svare:</strong> Trykk på taben som passer. Etterpå klinger frasen én gang til, og markeringen følger med. Ett trykk går straks videre.</li>
-        <li><strong>4. Feil:</strong> Tallet som avviker blir rammet inn. Med <strong>Ditt valg</strong> og <strong>Søkt</strong> hører du begge i sammenligning. Den samme frasen kommer tilbake senere.</li>
+        <li><strong>4. Feil:</strong> Tallet som avviker blir rammet inn. Med <strong>Ditt valg</strong> og <strong>Fasit</strong> hører du begge i sammenligning. Den samme frasen kommer tilbake senere.</li>
       </ul>
 
-      <h3>De fire trinnene</h3>
+      <h3>De fire nivåene</h3>
       <ul class="article-steps-list">
-        <li><strong>Trinn 1, opp eller ned:</strong> Tre eller fire toner. Det avgjørende er hvor melodien stiger og hvor den faller.</li>
-        <li><strong>Trinn 2, på båndet nøyaktig:</strong> Fem toner. Ett tall ligger ett til to bånd feil, eller to toner er byttet om.</li>
-        <li><strong>Trinn 3, riff med rytme:</strong> Én takt etter fire stille forslag. Haler og bjelker viser hvilke toner som er korte.</li>
-        <li><strong>Trinn 4, finne feilen:</strong> Nå finnes det bare én tab, og ett tall i den er feil. Finn tonen som låter annerledes. Den første stemmer alltid. Etter en feil sammenligner du <strong>Som i taben</strong> med <strong>Spilt</strong>.</li>
+        <li><strong>Nivå 1, opp eller ned:</strong> Tre eller fire toner. Det avgjørende er hvor melodien stiger og hvor den faller.</li>
+        <li><strong>Nivå 2, på båndet nøyaktig:</strong> Fem toner. Ett tall ligger ett til to bånd feil, eller to toner er byttet om.</li>
+        <li><strong>Nivå 3, riff med rytme:</strong> Én takt etter fire stille opptellingsslag. Haler og bjelker viser hvilke toner som er korte.</li>
+        <li><strong>Nivå 4, finne feilen:</strong> Nå finnes det bare én tab, og ett tall i den er feil. Finn tonen som låter annerledes. Den første stemmer alltid. Etter en feil sammenligner du <strong>Som i taben</strong> med <strong>Spilt</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">

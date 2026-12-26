@@ -223,7 +223,7 @@ registerArticle({
 
         <h3>Én tone alene har ingen følelse</h3>
         <p>
-          Den samme tonen <strong>E</strong> klinger varmt, strålende og avslappet i <strong>C-dur</strong> (fordi den der er den store tersen, <em>Mi</em>). Spiller du derimot nøyaktig den samme tonen <strong>E</strong> i <strong>F-dur</strong>, blir den plutselig full av spenning og dragning oppover (fordi den der er leietonen, <em>Ti</em>!).
+          Den samme tonen <strong>E</strong> klinger varmt, strålende og avslappet i <strong>C-dur</strong> (fordi den der er den store tersen, <em>Mi</em>). Spiller du derimot nøyaktig den samme tonen <strong>E</strong> i <strong>F-dur</strong>, blir den plutselig full av spenning og dragning oppover (fordi den der er ledetonen, <em>Ti</em>!).
         </p>
 
         <div class="article-highlight-box">

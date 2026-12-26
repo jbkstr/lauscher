@@ -4092,7 +4092,7 @@ const NOTATION_REF_UI_I18N = {
     de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", nl: "Articulatie & spel", no: "Artikulasjon & spill", pl: "Artykulacja i gra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف", sv: "Artikulation och spelsätt"
   },
   filterNavigation: {
-    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", no: "Form & forløp", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form"
+    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", no: "Forløp & form", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form"
   },
   searchPlaceholder: {
     de: "Begriff oder Symbol suchen (z. B. Coda, sfz, rit., legato)…",

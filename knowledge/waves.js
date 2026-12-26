@@ -114,7 +114,7 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "es": "<strong>Segunda menor (16 : 15):</strong> Las dos ondas tienen casi la misma velocidad, pero se van desfasando poco a poco, creando esos «vientres» gruesos y luego finos en la pista 3 (batimiento).",
     "it": "<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento).",
     "nl": "<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving).",
-    "no": "<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (sveving).",
+    "no": "<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning).",
     "pl": "<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie).",
     "tr": "<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur.",
     "uk": "<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття).",

@@ -966,7 +966,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>To lynraske snarveier for å lese fortegn</h4>
           <ul class="article-steps-list">
-            <li><strong>Ved kryss (♯):</strong> Det <em>siste krysset til høyre</em> er alltid <strong>leietonen (Ti / 7. trinn)</strong>. Gå <strong>én halvtone</strong> opp for å finne durtonearten! (Eksempel: Siste kryss er <em>Ciss</em> → én halvtone opp = <strong>D-dur</strong>).</li>
+            <li><strong>Ved kryss (♯):</strong> Det <em>siste krysset til høyre</em> er alltid <strong>ledetonen (Ti / 7. trinn)</strong>. Gå <strong>én halvtone</strong> opp for å finne durtonearten! (Eksempel: Siste kryss er <em>Ciss</em> → én halvtone opp = <strong>D-dur</strong>).</li>
             <li><strong>Ved b-er (♭):</strong> Den <em>nest siste b-en</em> gir deg durtonearten direkte! (Eksempel: 3 b-er = B, <strong>Ess</strong>, Ass → <strong>Ess-dur</strong>. Bare 1♭ = <strong>F-dur</strong> står alene).</li>
             <li><strong>Parallellmoll:</strong> Gå <strong>3 halvtoner (en liten ters) ned</strong> fra durgrunntonen (C-dur → a-moll, G-dur → e-moll).</li>
           </ul>
@@ -1005,7 +1005,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>De 3 nøkkelmerkene (G-, F- &amp; C-nøkkel)</strong>
-              <span>• <strong>Diskant = G-nøkkel:</strong> Spiralen slynger seg rundt 2. linje (<strong>g' / G4</strong>).<br>• <strong>Bass = F-nøkkel:</strong> De to prikkene rammer inn 4. linje (<strong>f / F3</strong>).<br>• <strong>Alt = C-nøkkel:</strong> Midtspissen peker rett på 3. linje = <strong>nøkkel-C (c' / C4)</strong>!</span>
+              <span>• <strong>Diskant = G-nøkkel:</strong> Spiralen slynger seg rundt 2. linje (<strong>g' / G4</strong>).<br>• <strong>Bass = F-nøkkel:</strong> De to prikkene rammer inn 4. linje (<strong>f / F3</strong>).<br>• <strong>Alt = C-nøkkel:</strong> Midtspissen peker rett på 3. linje = <strong>enstrøken C (c' / C4)</strong>!</span>
             </div>
           </div>
         </div>
@@ -1063,7 +1063,7 @@ registerArticle({
             <h5>De 7 modi i rekkefølge (hvite tangenter C til H)</h5>
             <p>
               <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>iksolydisk – <u>E</u>olisk – <u>L</u>okrisk</strong><br>
-              Huskeregel: <em>«<strong>J</strong>eg <strong>D</strong>rikker <strong>F</strong>risk <strong>L</strong>imonade <strong>M</strong>ed <strong>E</strong>n <strong>L</strong>emon»</em>.<br>
+              Huskeregel: <em>«<strong>J</strong>eg <strong>D</strong>rikker <strong>F</strong>risk <strong>L</strong>imonade <strong>M</strong>ed <strong>E</strong>kstra <strong>L</strong>ime»</em>.<br>
               <strong>Snarveier for karaktertoner på gehør:</strong><br>
               • Dur + lys <strong>♯4</strong> = <strong>Lydisk</strong><br>
               • Dur + bluespreget <strong>♭7</strong> = <strong>Miksolydisk</strong><br>
@@ -1077,7 +1077,7 @@ registerArticle({
               <strong>Si underdelingene høyt:</strong><br>
               • Fjerdedel (♩): <em>«Brød»</em> / <em>«Gå»</em><br>
               • To åttendedeler (♪♪): <em>«Ep-le»</em> / <em>«Lø-pe»</em><br>
-              • Åttendedelstriol (3 på slaget): <em>«A-na-nas»</em> / <em>«Tri-o-len»</em><br>
+              • Åttendedelstriol (3 på slaget): <em>«A-na-nas»</em> / <em>«Syk-ke-len»</em><br>
               • Fire sekstendedeler (4 på slaget): <em>«Sjo-ko-la-de»</em> / <em>«A-vo-ka-do»</em><br>
               <strong>Treklangens halvtoneoppskrift:</strong><br>
               • <strong>Dur = 4 + 3</strong> • <strong>Moll = 3 + 4</strong><br>

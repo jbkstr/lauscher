@@ -231,7 +231,7 @@ registerColocatedPhrases({
     ar: "مازورة عدّ تمهيدي، مازورة نموذجية – ثم تنقر الإيقاع مباشرة على اللوحة",
     nl: "1 maat aftellen, 1 maat voorbeeld – daarna tik je het ritme direct na op de pad",
     sv: "1 takts inräkning, 1 takts förlaga – tryck sedan rytmen direkt på plattan",
-    no: "1 takt opptelling, 1 takt mønster – så tapper du rytmen rett på pad-en"
+    no: "1 takt opptelling, 1 takt mønster – så klapper du rytmen etter på paden"
   },
   "1. Grundton (2 lange Wellen)": {
     fr: "1. Note fondamentale (2 cycles longs)",
@@ -794,7 +794,8 @@ registerColocatedPhrases({
     ur: "آلٹو",
     tr: "Alto",
     ar: "ألتو",
-    sv: "Alt"
+    sv: "Alt",
+    no: "Alt"
   },
   "An": {
     fr: "Activé",
@@ -1592,7 +1593,8 @@ registerColocatedPhrases({
     ur: "لیلاک (سطح)",
     tr: "Lila (Zemin)",
     ar: "أرجواني فاتح (خلفية)",
-    sv: "Syren (yta)"
+    sv: "Syren (yta)",
+    no: "Syrin (flate)"
   },
   "Flieder (Schrift)": {
     fr: "Lilas (Texte)",
@@ -1603,7 +1605,8 @@ registerColocatedPhrases({
     ur: "لیلاک (تحریر)",
     tr: "Lila (Yazı)",
     ar: "أرجواني فاتح (نص)",
-    sv: "Syren (text)"
+    sv: "Syren (text)",
+    no: "Syrin (tekst)"
   },
   "Freier Speicherplatz": {
     fr: "Emplacement libre",
@@ -1909,7 +1912,8 @@ registerColocatedPhrases({
     ur: "بنیادی متن اور آئیکونز",
     tr: "Ana metin ve simgeler",
     ar: "النص الرئيسي والأيقونات",
-    sv: "Huvudtext och ikoner"
+    sv: "Huvudtext och ikoner",
+    no: "Hovedtekst & ikoner"
   },
   "Hintergrund": {
     fr: "Arrière-plan",
@@ -1920,7 +1924,8 @@ registerColocatedPhrases({
     ur: "پس منظر",
     tr: "Arka plan",
     ar: "الخلفية",
-    sv: "Bakgrund"
+    sv: "Bakgrund",
+    no: "Bakgrunn"
   },
   "Hintergründe, Musikpsychologie & Praxiswissen": {
     fr: "Histoire, psychologie musicale & pratique",
@@ -1957,7 +1962,8 @@ registerColocatedPhrases({
     ur: "ہوور سطح",
     tr: "Üzerine gelme alanı",
     ar: "سطح التمرير",
-    sv: "Hovringsyta"
+    sv: "Hovringsyta",
+    no: "Hover-flate"
   },
   "Höre die Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur": {
     fr: "Écoutez la cadence (I–vi–IV–V) et repérez le degré joué sur le clavier",
@@ -2323,7 +2329,8 @@ registerColocatedPhrases({
     ur: "کارڈز اور خانے",
     tr: "Kartlar ve alanlar",
     ar: "البطاقات والحقول",
-    sv: "Kort och fält"
+    sv: "Kort och fält",
+    no: "Kort & felt"
   },
   "Kein Instrument": {
     fr: "Aucun instrument",
@@ -2464,7 +2471,8 @@ registerColocatedPhrases({
     ur: "پیانو + آواز",
     tr: "Piyano + Ses",
     ar: "بيانو + صوت",
-    sv: "Piano + röst"
+    sv: "Piano + röst",
+    no: "Piano + stemme"
   },
   "Kleinpercussion &amp; Taktgeber": {
     fr: "Petites percussions &amp; repères",
@@ -2527,7 +2535,8 @@ registerColocatedPhrases({
     ur: "پروفائل ری سیٹ",
     tr: "Profili sıfırla",
     ar: "إعادة ضبط الملف الشخصي",
-    sv: "Återställ profil"
+    sv: "Återställ profil",
+    no: "Tilbakestill profil"
   },
   "Koordination, Unabhängigkeit & effektive Praxis-Übungen": {
     fr: "Coordination, indépendance voix-instrument & exercices pratiques",
@@ -2950,7 +2959,7 @@ registerColocatedPhrases({
     ar: "النقر المتتابع",
     nl: "Natikken",
     sv: "Tryck efter",
-    no: "Tapp etter gehør"
+    no: "Klapp etter gehør"
   },
   "Nachklopfen • {lvl}": {
     fr: "Reproduction • {lvl}",
@@ -2971,7 +2980,8 @@ registerColocatedPhrases({
     ur: "ذیلی سطح",
     tr: "İkincil zemin",
     ar: "سطح ثانوي",
-    sv: "Sekundär yta"
+    sv: "Sekundär yta",
+    no: "Sekundærflate"
   },
   "Nebentext": {
     fr: "Texte secondaire",
@@ -3176,7 +3186,8 @@ registerColocatedPhrases({
     ur: "آڑو (سطح)",
     tr: "Şeftali (Zemin)",
     ar: "خوخي (خلفية)",
-    sv: "Persika (yta)"
+    sv: "Persika (yta)",
+    no: "Fersken (flate)"
   },
   "Pfirsich (Schrift)": {
     fr: "Pêche (Texte)",
@@ -3187,7 +3198,8 @@ registerColocatedPhrases({
     ur: "آڑو (تحریر)",
     tr: "Şeftali (Yazı)",
     ar: "خوخي (نص)",
-    sv: "Persika (text)"
+    sv: "Persika (text)",
+    no: "Fersken (tekst)"
   },
   "Physik & Klang": {
     fr: "Physique & Son",
@@ -3585,7 +3597,8 @@ registerColocatedPhrases({
     ur: "فریم اور لکیریں",
     tr: "Kenarlıklar ve çizgiler",
     ar: "الإطارات والخطوط",
-    sv: "Ramar och linjer"
+    sv: "Ramar och linjer",
+    no: "Rammer & linjer"
   },
   "Referenzen, Quintenzirkel, Gesang & Klang-Physik": {
     fr: "Références, cycle des quintes, voix & acoustique",
@@ -3650,7 +3663,7 @@ registerColocatedPhrases({
     ar: "النقر الإيقاعي (لوحة النقر)",
     nl: "Ritme natikken (tap-pad)",
     sv: "Tryck efter rytmen (tryckplatta)",
-    no: "Klapp rytme etter (Tap-pad)"
+    no: "Klapp rytme etter gehør (tap-pad)"
   },
   "Rhythmus-Diktat (4 Zählzeiten)": {
     fr: "Dictée rythmique (4 temps)",
@@ -3722,7 +3735,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: النقر المتتابع",
     nl: "Ritme: Natikken",
     sv: "Rytm: Tryck efter",
-    no: "Rytme: Tapp etter gehør"
+    no: "Rytme: Klapp etter gehør"
   },
   "Rhythmus: Taktart": {
     fr: "Rythme : Mesure",
@@ -3746,7 +3759,8 @@ registerColocatedPhrases({
     ur: "سیج (سطح)",
     tr: "Adaçayı (Zemin)",
     ar: "ميرمية (خلفية)",
-    sv: "Salvia (yta)"
+    sv: "Salvia (yta)",
+    no: "Salvie (flate)"
   },
   "Salbei (Schrift)": {
     fr: "Sauge (Texte)",
@@ -3757,7 +3771,8 @@ registerColocatedPhrases({
     ur: "سیج (تحریر)",
     tr: "Adaçayı (Yazı)",
     ar: "ميرمية (نص)",
-    sv: "Salvia (text)"
+    sv: "Salvia (text)",
+    no: "Salvie (tekst)"
   },
   "Schall, Obertöne, Schwebung & Stimmung": {
     fr: "Ondes sonores, harmoniques, battements & accordage",
@@ -3770,7 +3785,7 @@ registerColocatedPhrases({
     ar: "الصوت، التوافقيات، الخفقان والضبط",
     nl: "Geluidsgolven, boventonen, zweving & stemming",
     sv: "Ljudvågor, övertoner, svävning och stämning",
-    no: "Lyd, overtoner, sveving & stemming"
+    no: "Lyd, overtoner, svevning & stemming"
   },
   "Schlagzeug, Percussion & ihr Zusammenspiel": {
     fr: "Batterie, percussions du monde & rôles rythmiques",
@@ -3937,7 +3952,8 @@ registerColocatedPhrases({
     ur: "سوپرانو",
     tr: "Soprano",
     ar: "سوبرانو",
-    sv: "Sopran"
+    sv: "Sopran",
+    no: "Sopran"
   },
   "Spannung & Reibung": {
     fr: "Tension & Frottement",
@@ -3974,7 +3990,8 @@ registerColocatedPhrases({
     ur: "کیفیت: غلطی",
     tr: "Hata durumu",
     ar: "حالة الخطأ",
-    sv: "Status fel"
+    sv: "Status fel",
+    no: "Status feil"
   },
   "Status Richtig": {
     fr: "Statut Correct",
@@ -3985,7 +4002,8 @@ registerColocatedPhrases({
     ur: "کیفیت: درست",
     tr: "Doğru durumu",
     ar: "حالة الصواب",
-    sv: "Status rätt"
+    sv: "Status rätt",
+    no: "Status riktig"
   },
   "Status Warnung": {
     fr: "Statut Alerte",
@@ -3996,7 +4014,8 @@ registerColocatedPhrases({
     ur: "کیفیت: انتباہ",
     tr: "Uyarı durumu",
     ar: "حالة التحذير",
-    sv: "Status varning"
+    sv: "Status varning",
+    no: "Status advarsel"
   },
   "Stimme": {
     fr: "Voix",
@@ -4058,7 +4077,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: أساسي",
     nl: "Niveau 1: Basis",
     sv: "Nivå 1: Grund",
-    no: "Trinn 1: Grunnleggende"
+    no: "Nivå 1: Grunnleggende"
   },
   "Stufe 1: Basis-Modi": {
     fr: "Niveau 1 : Modes essentiels",
@@ -4107,7 +4126,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: Do – Fa",
     nl: "Niveau 1: Do – Fa",
     sv: "Nivå 1: Do – Fa",
-    no: "Trinn 1: Do – Fa"
+    no: "Nivå 1: Do – Fa"
   },
   "Stufe 1: Dreiklänge": {
     fr: "Niveau 1 : Triades",
@@ -4120,7 +4139,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: التآلفات الثلاثية",
     nl: "Niveau 1: Drieklanken",
     sv: "Nivå 1: Treklanger",
-    no: "Trinn 1: Treklanger"
+    no: "Nivå 1: Treklanger"
   },
   "Stufe 1: Dur-Dreiklang": {
     fr: "Niveau 1 : Triade majeure",
@@ -4133,7 +4152,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: تآلف ثلاثي كبير",
     nl: "Niveau 1: Majeurdrieklank",
     sv: "Nivå 1: Durtreklang",
-    no: "Trinn 1: Durtreklang"
+    no: "Nivå 1: Durtreklang"
   },
   "Stufe 1: Dur-Modi": {
     fr: "Niveau 1 : Modes majeurs",
@@ -4159,7 +4178,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: مبتدئ",
     nl: "Niveau 1: Beginner",
     sv: "Nivå 1: Nybörjare",
-    no: "Trinn 1: Nybegynner"
+    no: "Nivå 1: Nybegynner"
   },
   "Stufe 1: Groove-Stile": {
     fr: "Niveau 1 : Styles de groove",
@@ -4185,7 +4204,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: النبض &amp; السكتات",
     nl: "Niveau 1: Puls &amp; rusten",
     sv: "Nivå 1: Puls &amp; pauser",
-    no: "Trinn 1: Puls &amp; pauser"
+    no: "Nivå 1: Puls &amp; pauser"
   },
   "Stufe 1: Puls-Anker": {
     fr: "Niveau 1 : Ancrage de pulsation",
@@ -4198,7 +4217,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: مرساة النبض",
     nl: "Niveau 1: Pulsanker",
     sv: "Nivå 1: Pulsankare",
-    no: "Trinn 1: Pulsanker"
+    no: "Nivå 1: Pulsanker"
   },
   "Stufe 1: Standard-Akkordpendel": {
     fr: "Niveau 1 : Boucles standard",
@@ -4224,7 +4243,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: ذوات السن &amp; 3/4",
     nl: "Niveau 2: Achtsten &amp; 3/4",
     sv: "Nivå 2: Åttondelar &amp; 3/4",
-    no: "Trinn 2: Åttendedeler &amp; 3/4"
+    no: "Nivå 2: Åttendedeler &amp; 3/4"
   },
   "Stufe 2: Alle 6 modalen Akkordpendel": {
     fr: "Niveau 2 : Les 6 boucles modales",
@@ -4250,7 +4269,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: دياتوني (سلمي)",
     nl: "Niveau 2: Diatonisch",
     sv: "Nivå 2: Diatoniskt",
-    no: "Trinn 2: Diatonisk"
+    no: "Nivå 2: Diatonisk"
   },
   "Stufe 2: Dur &amp; Moll": {
     fr: "Niveau 2 : Majeur &amp; Mineur",
@@ -4263,7 +4282,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: كبير &amp; صغير",
     nl: "Niveau 2: Majeur &amp; mineur",
     sv: "Nivå 2: Dur &amp; moll",
-    no: "Trinn 2: Dur &amp; moll"
+    no: "Nivå 2: Dur &amp; moll"
   },
   "Stufe 2: Dur-Tonleiter": {
     fr: "Niveau 2 : Gamme majeure",
@@ -4312,7 +4331,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: Offbeat &amp; ثلاثيات",
     nl: "Niveau 2: Offbeat &amp; triolen",
     sv: "Nivå 2: Offbeat &amp; trioler",
-    no: "Trinn 2: Offbeat &amp; trioler"
+    no: "Nivå 2: Offbeat &amp; trioler"
   },
   "Stufe 2: Offbeat-Spürsinn": {
     fr: "Niveau 2 : Radar à contretemps",
@@ -4364,7 +4383,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: سابعة &amp; Sus",
     nl: "Niveau 2: Septiem &amp; Sus",
     sv: "Nivå 2: Septima &amp; sus",
-    no: "Trinn 2: Septim &amp; sus"
+    no: "Nivå 2: Septim &amp; sus"
   },
   "Stufe 2: Sol – Do": {
     fr: "Niveau 2 : Sol – Do",
@@ -4377,7 +4396,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: Sol – Do",
     nl: "Niveau 2: Sol – Do",
     sv: "Nivå 2: Sol – Do",
-    no: "Trinn 2: Sol – Do"
+    no: "Nivå 2: Sol – Do"
   },
   "Stufe 2: Unterteilung": {
     fr: "Niveau 2 : Subdivisions",
@@ -4390,7 +4409,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: التقسيم الفرعي",
     nl: "Niveau 2: Onderverdelingen",
     sv: "Nivå 2: Underdelning",
-    no: "Trinn 2: Underdeling"
+    no: "Nivå 2: Underdeling"
   },
   "Stufe 2: Zufällige Tonart (1 Okt.)": {
     fr: "Niveau 2 : Tonalité aléatoire (1 oct.)",
@@ -4446,7 +4465,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: متقدّم",
     nl: "Niveau 3: Uitgebreid",
     sv: "Nivå 3: Utökat",
-    no: "Trinn 3: Utvidet"
+    no: "Nivå 3: Utvidet"
   },
   "Stufe 3: Ganze Tonart": {
     fr: "Niveau 3 : Tonalité complète",
@@ -4459,7 +4478,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: السلم كاملًا",
     nl: "Niveau 3: Hele toonsoort",
     sv: "Nivå 3: Hela tonarten",
-    no: "Trinn 3: Hele tonearten"
+    no: "Nivå 3: Hele tonearten"
   },
   "Stufe 3: Gesamt-Spektrum": {
     fr: "Niveau 3 : Spectre complet",
@@ -4511,7 +4530,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: ذوات السنّين",
     nl: "Niveau 3: Zestiende noten",
     sv: "Nivå 3: Sextondelar",
-    no: "Trinn 3: Sekstendedeler"
+    no: "Nivå 3: Sekstendedeler"
   },
   "Stufe 3: Septakkorde (4)": {
     fr: "Niveau 3 : Accords de 7e (4)",
@@ -4524,7 +4543,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: تآلفات سباعية (4)",
     nl: "Niveau 3: Septiemakkoorden (4)",
     sv: "Nivå 3: Septimackord (4)",
-    no: "Trinn 3: Septimakkorder (4)"
+    no: "Nivå 3: Septimakkorder (4)"
   },
   "Stufe 3: Synkopen &amp; Triolen": {
     fr: "Niveau 3 : Syncopes &amp; Triolets",
@@ -4537,7 +4556,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: سنكوب &amp; ثلاثيات",
     nl: "Niveau 3: Syncopen &amp; triolen",
     sv: "Nivå 3: Synkoper &amp; trioler",
-    no: "Trinn 3: Synkoper &amp; trioler"
+    no: "Nivå 3: Synkoper &amp; trioler"
   },
   "Stufe 3: Transponiert": {
     fr: "Niveau 3 : Transposés",
@@ -4563,7 +4582,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: أوزان فردية",
     nl: "Niveau 3: Onregelmatige maten",
     sv: "Nivå 3: Udda taktarter",
-    no: "Trinn 3: Skjeve takter"
+    no: "Nivå 3: Skjeve taktarter"
   },
   "Stufe 4: Blindflug": {
     fr: "Niveau 4 : Mode aveugle",
@@ -4576,7 +4595,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: إيقاع أعمى",
     nl: "Niveau 4: Blinde modus",
     sv: "Nivå 4: I blindo",
-    no: "Trinn 4: Blindflyvning"
+    no: "Nivå 4: Blindflyging"
   },
   "Stufe 4: Jazz & Tritonus": {
     fr: "Niveau 4 : Jazz & Triton",
@@ -4589,7 +4608,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: الجاز والترايتون",
     nl: "Niveau 4: Jazz & Tritonus",
     sv: "Nivå 4: Jazz och tritonus",
-    no: "Trinn 4: Jazz & tritonus"
+    no: "Nivå 4: Jazz & tritonus"
   },
   "Stufe 4: Jazz &amp; Optionstöne": {
     fr: "Niveau 4 : Jazz &amp; Tensions",
@@ -4602,7 +4621,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: الجاز &amp; النغمات الإضافية",
     nl: "Niveau 4: Jazz &amp; extensies",
     sv: "Nivå 4: Jazz &amp; färgtoner",
-    no: "Trinn 4: Jazz &amp; fargetoner"
+    no: "Nivå 4: Jazz &amp; fargetoner"
   },
   "Stufe 4: Profi-Timing": {
     fr: "Niveau 4 : Timing Pro",
@@ -4628,7 +4647,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: منقوطة &amp; سنكوب",
     nl: "Niveau 4: Gepunt. &amp; syncopen",
     sv: "Nivå 4: Punkt. &amp; synkoper",
-    no: "Trinn 4: Punktert &amp; synkoper"
+    no: "Nivå 4: Punktert &amp; synkoper"
   },
   "Stufe 4: Zufällige Tonart (Mehrere Okt.)": {
     fr: "Niveau 4 : Tonalité aléatoire (Plusieurs oct.)",
@@ -4801,7 +4820,8 @@ registerColocatedPhrases({
     ur: "ٹینر",
     tr: "Tenor",
     ar: "تينور",
-    sv: "Tenor"
+    sv: "Tenor",
+    no: "Tenor"
   },
   "Theme bearbeiten": {
     fr: "Modifier le thème",
@@ -5489,7 +5509,8 @@ registerColocatedPhrases({
     ur: "انٹرایکٹو سرکل آف ففتھس",
     tr: "Etkileşimli Beşliler Çemberi",
     ar: "دائرة الخامسات التفاعلية",
-    sv: "Interaktiv kvintcirkel"
+    sv: "Interaktiv kvintcirkel",
+    no: "Interaktiv kvintsirkel"
   },
   "Dur oder Moll Fokus": {
     es: "Enfoque mayor o menor",
@@ -5499,7 +5520,8 @@ registerColocatedPhrases({
     ur: "میجر یا مائنر توجہ",
     tr: "Majör veya Minör odağı",
     ar: "التركيز على الكبير أو الصغير",
-    sv: "Fokus på dur eller moll"
+    sv: "Fokus på dur eller moll",
+    no: "Fokus på dur eller moll"
   },
   "Dur (Außen)": {
     es: "Mayor (exterior)",
@@ -5509,7 +5531,8 @@ registerColocatedPhrases({
     ur: "میجر (باہر)",
     tr: "Majör (Dış)",
     ar: "كبير (الخارج)",
-    sv: "Dur (ytterst)"
+    sv: "Dur (ytterst)",
+    no: "Dur (ytterst)"
   },
   "Moll (Innen)": {
     es: "Menor (interior)",
@@ -5519,7 +5542,8 @@ registerColocatedPhrases({
     ur: "مائنر (اندر)",
     tr: "Minör (İç)",
     ar: "صغير (الداخل)",
-    sv: "Moll (innerst)"
+    sv: "Moll (innerst)",
+    no: "Moll (innerst)"
   },
   "Gegen Uhrzeigersinn (+1♭)": {
     es: "Sentido antihorario (+1♭)",
@@ -5529,7 +5553,8 @@ registerColocatedPhrases({
     ur: "گھڑی کے الٹ (+1♭)",
     tr: "Saat yönünün tersine (+1♭)",
     ar: "عكس عقارب الساعة (+1♭)",
-    sv: "Moturs (+1♭)"
+    sv: "Moturs (+1♭)",
+    no: "Mot klokken (+1♭)"
   },
   "Im Uhrzeigersinn (+1♯)": {
     es: "Sentido horario (+1♯)",
@@ -5539,7 +5564,8 @@ registerColocatedPhrases({
     ur: "گھڑی کی سمت (+1♯)",
     tr: "Saat yönünde (+1♯)",
     ar: "مع عقارب الساعة (+1♯)",
-    sv: "Medurs (+1♯)"
+    sv: "Medurs (+1♯)",
+    no: "Med klokken (+1♯)"
   },
   "Interaktives Quintenzirkel-Rad": {
     es: "Rueda interactiva del círculo de quintas",
@@ -5549,7 +5575,8 @@ registerColocatedPhrases({
     ur: "انٹرایکٹو سرکل آف ففتھس پہیہ",
     tr: "Etkileşimli beşliler çemberi çarkı",
     ar: "عجلة دائرة الخامسات التفاعلية",
-    sv: "Interaktivt kvintcirkelhjul"
+    sv: "Interaktivt kvintcirkelhjul",
+    no: "Interaktivt kvintsirkelhjul"
   },
   "MOLL": {
     es: "MENOR",
@@ -5559,7 +5586,8 @@ registerColocatedPhrases({
     ur: "مائنر",
     tr: "MİNÖR",
     ar: "صغير",
-    sv: "MOLL"
+    sv: "MOLL",
+    no: "MOLL"
   },
   "DUR": {
     es: "MAYOR",
@@ -5569,7 +5597,8 @@ registerColocatedPhrases({
     ur: "میجر",
     tr: "MAJÖR",
     ar: "كبير",
-    sv: "DUR"
+    sv: "DUR",
+    no: "DUR"
   },
   "Par:": {
     es: "Rel.:",
@@ -5579,7 +5608,8 @@ registerColocatedPhrases({
     ur: "پیرالل:",
     tr: "İlg:",
     ar: "الموازي:",
-    sv: "Par:"
+    sv: "Par:",
+    no: "Par.:"
   },
   "Feld antippen": {
     es: "Toca una casilla",
@@ -5589,7 +5619,8 @@ registerColocatedPhrases({
     ur: "حصے پر ٹیپ کریں",
     tr: "Alana dokun",
     ar: "اضغط على خانة",
-    sv: "Tryck på ett fält"
+    sv: "Tryck på ett fält",
+    no: "Trykk på et felt"
   },
   "Tonika": {
     es: "Tónica",
@@ -5611,7 +5642,8 @@ registerColocatedPhrases({
     ur: "متوازی (Relative)",
     tr: "İlgili",
     ar: "السلم الموازي",
-    sv: "Parallell"
+    sv: "Parallell",
+    no: "Parallell"
   },
   "Nachbarn (IV / V)": {
     es: "Vecinas (IV / V)",
@@ -5621,7 +5653,8 @@ registerColocatedPhrases({
     ur: "پڑوسی (IV / V)",
     tr: "Komşular (IV / V)",
     ar: "الجيران (IV / V)",
-    sv: "Grannar (IV / V)"
+    sv: "Grannar (IV / V)",
+    no: "Naboer (IV / V)"
   },
   "Gegenpol": {
     es: "Polo opuesto",
@@ -5631,7 +5664,8 @@ registerColocatedPhrases({
     ur: "مخالف قطب",
     tr: "Karşıt kutup",
     ar: "القطب المقابل",
-    sv: "Motpol"
+    sv: "Motpol",
+    no: "Motpol"
   },
   "Zirkel-Ansichten": {
     es: "Vistas del círculo",
@@ -5641,7 +5675,8 @@ registerColocatedPhrases({
     ur: "پہیے کے مناظر",
     tr: "Çember görünümleri",
     ar: "عروض الدائرة",
-    sv: "Kvintcirkelns vyer"
+    sv: "Kvintcirkelns vyer",
+    no: "Sirkelvisninger"
   },
   "Vorzeichen": {
     es: "Armaduras",
@@ -5664,7 +5699,8 @@ registerColocatedPhrases({
     ur: "ماڈیولیشن",
     tr: "Modülasyon",
     ar: "الانتقال النغمي",
-    sv: "Modulation"
+    sv: "Modulation",
+    no: "Modulasjon"
   },
   "Tippen zum Anhören": {
     es: "Toca para escuchar el acorde",
@@ -5674,7 +5710,8 @@ registerColocatedPhrases({
     ur: "سننے کے لیے ٹیپ کریں",
     tr: "Dinlemek için dokun",
     ar: "اضغط للاستماع",
-    sv: "Tryck för att lyssna"
+    sv: "Tryck för att lyssna",
+    no: "Trykk for å lytte"
   },
   "Tonleiter hören": {
     es: "Escuchar la escala",
@@ -5684,7 +5721,8 @@ registerColocatedPhrases({
     ur: "اسکیل سنیں",
     tr: "Gamı dinle",
     ar: "استماع إلى السلم",
-    sv: "Lyssna på skalan"
+    sv: "Lyssna på skalan",
+    no: "Hør skalaen"
   },
   "Kadenz I–IV–V–I": {
     es: "Cadencia I–IV–V–I",
@@ -5694,7 +5732,8 @@ registerColocatedPhrases({
     ur: "کیڈینس I–IV–V–I",
     tr: "I–IV–V–I Kadansı",
     ar: "قفلة I–IV–V–I",
-    sv: "Kadens I–IV–V–I"
+    sv: "Kadens I–IV–V–I",
+    no: "Kadens I–IV–V–I"
   },
   "Lese- & Merktrick:": {
     es: "Truco para recordar:",
@@ -5704,7 +5743,8 @@ registerColocatedPhrases({
     ur: "پڑھنے اور یاد رکھنے کی ترکیب:",
     tr: "Okuma ve ezberleme ipucu:",
     ar: "حيلة القراءة والحفظ:",
-    sv: "Läs- och minnesknep:"
+    sv: "Läs- och minnesknep:",
+    no: "Lese- & husketriks:"
   },
   "Enharmonik:": {
     es: "Enarmonía:",
@@ -5714,7 +5754,8 @@ registerColocatedPhrases({
     ur: "این ہارمونک:",
     tr: "Anarmonik:",
     ar: "الترادف النغمي (Enharmonic):",
-    sv: "Enharmonik:"
+    sv: "Enharmonik:",
+    no: "Enharmonikk:"
   },
   "Klang & Instrumente:": {
     es: "Sonido & instrumentos:",
@@ -5724,7 +5765,8 @@ registerColocatedPhrases({
     ur: "مزاج اور ساز:",
     tr: "Tını ve çalgılar:",
     ar: "اللون الصوتي والآلات:",
-    sv: "Klang och instrument:"
+    sv: "Klang och instrument:",
+    no: "Klang & instrumenter:"
   },
   "Nächste Nachbarn (±1 Schritt • 6/7 Töne gleich)": {
     es: "Vecinas más cercanas (±1 paso • 6/7 notas comunes)",
@@ -5734,7 +5776,8 @@ registerColocatedPhrases({
     ur: "قریب ترین پڑوسی (±1 قدم • 7 میں سے 6 سُر مشترک)",
     tr: "En yakın komşular (±1 adım • 6/7 ses ortak)",
     ar: "أقرب الجيران (±1 خطوة • 6/7 نغمات مشتركة)",
-    sv: "Närmaste grannar (±1 steg • 6/7 toner lika)"
+    sv: "Närmaste grannar (±1 steg • 6/7 toner lika)",
+    no: "Nærmeste naboer (±1 steg • 6/7 like toner)"
   },
   "Links (−1♭):": {
     es: "Izquierda (−1♭):",
@@ -5744,7 +5787,8 @@ registerColocatedPhrases({
     ur: "بائیں (−1♭):",
     tr: "Sol (−1♭):",
     ar: "يسارًا (−1♭):",
-    sv: "Vänster (−1♭):"
+    sv: "Vänster (−1♭):",
+    no: "Venstre (−1♭):"
   },
   "Rechts (+1♯):": {
     es: "Derecha (+1♯):",
@@ -5754,7 +5798,8 @@ registerColocatedPhrases({
     ur: "دائیں (+1♯):",
     tr: "Sağ (+1♯):",
     ar: "يمينًا (+1♯):",
-    sv: "Höger (+1♯):"
+    sv: "Höger (+1♯):",
+    no: "Høyre (+1♯):"
   },
   "Selbe Töne / Stärkster Kontrast": {
     es: "Mismas notas / máximo contraste",
@@ -5764,7 +5809,8 @@ registerColocatedPhrases({
     ur: "یکساں سُر / سب سے گہرا تضاد",
     tr: "Aynı sesler / En güçlü karşıtlık",
     ar: "النغمات نفسها / أقوى تباين",
-    sv: "Samma toner / starkaste kontrasten"
+    sv: "Samma toner / starkaste kontrasten",
+    no: "Samme toner / sterkest kontrast"
   },
   "Parallele:": {
     es: "Relativa:",
@@ -5774,7 +5820,8 @@ registerColocatedPhrases({
     ur: "متوازی:",
     tr: "İlgili:",
     ar: "السلم الموازي:",
-    sv: "Parallell:"
+    sv: "Parallell:",
+    no: "Parallell:"
   },
   "Tritonus-Pol (6 Schritte):": {
     es: "Polo del tritono (6 pasos):",
@@ -5784,7 +5831,8 @@ registerColocatedPhrases({
     ur: "ٹرائی ٹون قطب (6 قدم):",
     tr: "Triton kutbu (6 adım):",
     ar: "قطب الترايتون (6 خطوات):",
-    sv: "Tritonuspol (6 steg):"
+    sv: "Tritonuspol (6 steg):",
+    no: "Tritonuspol (6 steg):"
   },
   "Elegante Dreh-Modulation": {
     es: "Modulación elegante por acorde pivote",
@@ -5794,7 +5842,8 @@ registerColocatedPhrases({
     ur: "نفیس محوری ماڈیولیشن",
     tr: "Zarif eksen modülasyonu",
     ar: "انتقال نغمي محوري أنيق",
-    sv: "Elegant modulation via vridackord"
+    sv: "Elegant modulation via vridackord",
+    no: "Elegant modulasjon via fellesakkord"
   },
   "Ein gemeinsamer Mollakkord dient als Drehachse und leitet das Ohr unauffällig in die Nachbartonart.": {
     es: "Un acorde menor común sirve de eje y lleva el oído con discreción a la tonalidad vecina.",
@@ -5804,7 +5853,8 @@ registerColocatedPhrases({
     ur: "ایک مشترک مائنر کارڈ محور بن کر کان کو نہایت نرمی سے پڑوسی کلید میں لے جاتا ہے۔",
     tr: "Ortak bir minör akor eksen görevi görür ve kulağı fark ettirmeden komşu tonaliteye taşır.",
     ar: "يعمل تآلف صغير مشترك كمحور ارتكاز يقود الأذن بسلاسة إلى السلم المجاور.",
-    sv: "Ett gemensamt mollackord blir vridpunkt och leder örat obemärkt in i granntonarten."
+    sv: "Ett gemensamt mollackord blir vridpunkt och leder örat obemärkt in i granntonarten.",
+    no: "En felles mollakkord fungerer som omdreiningspunkt og leder øret umerkelig over i nabotonearten."
   },
   "Modulation anhören": {
     es: "Escuchar la modulación",
@@ -5814,7 +5864,8 @@ registerColocatedPhrases({
     ur: "ماڈیولیشن سنیں",
     tr: "Modülasyonu dinle",
     ar: "استماع إلى الانتقال النغمي",
-    sv: "Lyssna på modulationen"
+    sv: "Lyssna på modulationen",
+    no: "Hør modulasjonen"
   },
   "Alle 12 Tonarten im Detail:": {
     es: "Las 12 tonalidades en detalle:",
@@ -5824,7 +5875,8 @@ registerColocatedPhrases({
     ur: "تمام 12 کلیدیں تفصیل سے:",
     tr: "Ayrıntılı olarak tüm 12 tonalite:",
     ar: "جميع السلالم الـ 12 بالتفصيل:",
-    sv: "Alla 12 tonarter i detalj:"
+    sv: "Alla 12 tonarter i detalj:",
+    no: "Alle 12 tonearter i detalj:"
   },
   "Hintergrund & Praxis-Wissen:": {
     fr: "Principes & Guide pratique :",
@@ -5835,7 +5887,8 @@ registerColocatedPhrases({
     ur: "پس منظر اور عملی رہنمائی:",
     tr: "Arka plan ve pratik bilgiler:",
     ar: "الخلفيات والمعرفة العملية:",
-    sv: "Bakgrund och praktisk kunskap:"
+    sv: "Bakgrund och praktisk kunskap:",
+    no: "Bakgrunn & praksis:"
   },
   "Erfahre, warum sich der Zirkel schließt, wie du ihn in Sekunden liest und zum Üben nutzt.": {
     fr: "Découvrez pourquoi le cycle se referme, comment le lire en quelques secondes et l’utiliser au quotidien.",
@@ -5846,7 +5899,8 @@ registerColocatedPhrases({
     ur: "جانیں کہ یہ دائرہ کیوں مکمل ہوتا ہے، اسے چند سیکنڈ میں کیسے پڑھیں اور روزانہ مشق میں کیسے استعمال کریں۔",
     tr: "Çemberin neden kapandığını, onu saniyeler içinde nasıl okuyacağını ve çalışırken nasıl kullanacağını öğren.",
     ar: "تعرّف لماذا تُغلق الدائرة، وكيف تقرأها في ثوانٍ وتستخدمها في التدريب.",
-    sv: "Se varför cirkeln sluts, hur du läser den på några sekunder och hur du övar med den."
+    sv: "Se varför cirkeln sluts, hur du läser den på några sekunder och hur du övar med den.",
+    no: "Finn ut hvorfor sirkelen lukker seg, hvordan du leser den på sekunder og hvordan du bruker den når du øver."
   },
   "Quintenzirkel verstehen →": {
     fr: "Comprendre le Cycle des quintes →",
@@ -5857,7 +5911,8 @@ registerColocatedPhrases({
     ur: "حلقۂ خمسہ کو سمجھیں ←",
     tr: "Beşliler çemberini anla →",
     ar: "فهم دائرة الخامسات ←",
-    sv: "Förstå kvintcirkeln →"
+    sv: "Förstå kvintcirkeln →",
+    no: "Forstå kvintsirkelen →"
   },
   "Interaktives Klangrad, Akkorde, Vorzeichen & Modulation": {
     fr: "Roue interactive, accords, armures & modulation",
@@ -5893,7 +5948,8 @@ registerColocatedPhrases({
     ur: "تمام کی سگنیچرز، ٹرائڈز اور مائنر اقسام ایک نظر میں۔",
     tr: "Tüm donanım işaretleri, üçlü akorlar ve minör çeşitleri bir bakışta.",
     ar: "جميع علامات الدليل والتآلفات الثلاثية وتنويعات الصغير بنظرة واحدة.",
-    sv: "Alla fasta förtecken, treklanger och mollvarianter i en överblick."
+    sv: "Alla fasta förtecken, treklanger och mollvarianter i en överblick.",
+    no: "Alle faste fortegn, treklanger og mollvarianter samlet på ett sted."
   },
   "Tonarten &amp; Vorzeichen →": {
     es: "Tonalidades &amp; armaduras →",
@@ -5903,7 +5959,8 @@ registerColocatedPhrases({
     ur: "کلیدیں اور کی سگنیچرز ←",
     tr: "Tonaliteler &amp; İşaretler →",
     ar: "السلالم &amp; علامات التحويل ←",
-    sv: "Tonarter &amp; förtecken →"
+    sv: "Tonarter &amp; förtecken →",
+    no: "Tonearter &amp; fortegn →"
   },
   "4 gleichlange Halbe": {
     fr: "4 blanches régulières",
@@ -5973,7 +6030,8 @@ registerColocatedPhrases({
     ur: "تمام سُر، بدلتی کلیدیں، مختلف آکٹیو اور اصل فریز ردھم",
     tr: "Tüm sesler, değişen tonaliteler, oktavlar ve gerçek cümle ritmi",
     ar: "جميع النغمات، سلالم متغيّرة، أوكتافات وإيقاعات جُمل حقيقية",
-    sv: "Alla toner, växlande tonarter, oktavlägen och äkta frasrytmik"
+    sv: "Alla toner, växlande tonarter, oktavlägen och äkta frasrytmik",
+    no: "Alle toner, skiftende tonearter, oktavleier & ekte fraserytmikk"
   },
   "Ausdrucksstarke 4–6-Ton-Melodien über alle Stufen (Do bis Do)": {
     fr: "Mélodies expressives de 4–6 notes sur tous les degrés (de Do à Do)",
@@ -6098,7 +6156,8 @@ registerColocatedPhrases({
     ur: "زیریں حصے میں 4–5 نوٹس کی ردھمک دھنیں (1 آکٹیو، C میجر)",
     tr: "Alt tetrakordda ritmik 4–5 sesli melodiler (1 oktav, Do Majör)",
     ar: "ألحان إيقاعية من 4–5 نغمات في التتراكورد السفلي (أوكتاف واحد، C كبير)",
-    sv: "Rytmiska melodier med 4–5 toner i det nedre tetrakordet (1 oktav, C-dur)"
+    sv: "Rytmiska melodier med 4–5 toner i det nedre tetrakordet (1 oktav, C-dur)",
+    no: "Rytmiske melodier med 4–5 toner i det nedre tetrakordet (1 oktav, C-dur)"
   },
   "Rhythmische 4–6-Ton-Melodien im oberen Tetrachord inkl. Leitton Ti": {
     fr: "Mélodies rythmées de 4–6 notes dans le tétracorde supérieur (avec sensible Ti)",
@@ -6109,7 +6168,8 @@ registerColocatedPhrases({
     ur: "بالائی حصے میں 4–6 نوٹس کی ردھمک دھنیں بشمول لیڈنگ ٹون Ti",
     tr: "Yeden ses Si dahil üst tetrakordda ritmik 4–6 sesli melodiler",
     ar: "ألحان إيقاعية من 4–6 نغمات في التتراكورد العلوي مع النغمة الحساسة Ti",
-    sv: "Rytmiska melodier med 4–6 toner i det övre tetrakordet inkl. ledtonen Ti"
+    sv: "Rytmiska melodier med 4–6 toner i det övre tetrakordet inkl. ledtonen Ti",
+    no: "Rytmiske melodier med 4–6 toner i det øvre tetrakordet inkl. ledetonen Ti"
   },
   "Rhythmische 4–6-Ton-Phrasen Do–Do mit wechselnden Tonarten (1 Oktave)": {
     fr: "Phrases rythmées de 4–6 notes Do–Do dans des tonalités aléatoires (1 octave)",
@@ -6120,7 +6180,8 @@ registerColocatedPhrases({
     ur: "بدلتی کلیدوں کے ساتھ Do–Do کی 4–6 نوٹ ردھمک فریزز (1 آکٹیو)",
     tr: "Değişen tonalitelerle ritmik 4–6 sesli Do–Do cümleleri (1 oktav)",
     ar: "جُمل إيقاعية من 4–6 نغمات Do–Do بسلالم متغيّرة (أوكتاف واحد)",
-    sv: "Rytmiska fraser med 4–6 toner Do–Do med växlande tonarter (1 oktav)"
+    sv: "Rytmiska fraser med 4–6 toner Do–Do med växlande tonarter (1 oktav)",
+    no: "Rytmiske fraser med 4–6 toner fra Do til Do i skiftende tonearter (1 oktav)"
   },
   "Rhythmische 4–6-Ton-Phrasen im oberen Raum (Sol, La, Ti, Do)": {
     fr: "Phrases rythmées de 4–6 notes dans l’espace supérieur (Sol, La, Ti, Do)",
@@ -6167,7 +6228,8 @@ registerColocatedPhrases({
     ur: "لیول 5 • مکمل دھن ڈکٹیشن",
     tr: "Seviye 5 • Karma Melodi Diktesi",
     ar: "المستوى 5 • إملاء لحني مركّب",
-    sv: "Nivå 5 • Kombinerat melodidiktat"
+    sv: "Nivå 5 • Kombinerat melodidiktat",
+    no: "Nivå 5 • Kombinert melodidiktat"
   },
   "Ton ✓ • Wert?": {
     fr: "Note ✓ • Durée ?",
@@ -6188,7 +6250,8 @@ registerColocatedPhrases({
     ur: "سُر اور تال ایک ساتھ پہچانیں (4–6 نوٹس، Do–Do)",
     tr: "Perde ve ritmi birlikte kulaktan çıkar (4–6 ses, Do–Do)",
     ar: "تمييز الطبقة الصوتية والإيقاع معًا (4–6 نغمات، Do–Do)",
-    sv: "Hör ut tonhöjd och rytm tillsammans (4–6 toner, Do–Do)"
+    sv: "Hör ut tonhöjd och rytm tillsammans (4–6 toner, Do–Do)",
+    no: "Hør ut tonehøyde og rytme samtidig (4–6 toner, Do–Do)"
   },
   "Tonhöhe + Notenlänge hören": {
     fr: "Hauteur + durée ensemble",
@@ -6252,7 +6315,8 @@ registerColocatedPhrases({
     ur: "7 درجات بشمول V7 اور V/V بدلتی ہدف جگہ (1–4) کے ساتھ",
     tr: "Değişen hedef ölçüyle (1–4) V7 ve V/V dahil 7 derece",
     ar: "7 درجات تشمل V7 وV/V مع مازورة هدف متغيّرة (1–4)",
-    sv: "7 steg inkl. V7 och V/V med växlande måltakt (1–4)"
+    sv: "7 steg inkl. V7 och V/V med växlande måltakt (1–4)",
+    no: "7 trinn inkl. V7 & V/V med skiftende måltakt (1–4)"
   },
   "Alle 12 Halbtöne (Di, Ra, Fi, Si, Te …) in C-Dur": {
     fr: "Les 12 demi-tons (Di, Ra, Fi, Si, Te …) en Do majeur",
@@ -6283,7 +6347,8 @@ registerColocatedPhrases({
     ur: "تمام 12 کلیدوں میں تمام کارڈ اقسام اور انورژنز",
     tr: "12 tonalitenin tamamında tüm akor türleri ve çevrimler",
     ar: "جميع أنواع التآلفات والانقلابات في جميع السلالم الـ 12",
-    sv: "Alla ackordtyper och omvändningar i alla 12 tonarter"
+    sv: "Alla ackordtyper och omvändningar i alla 12 tonarter",
+    no: "Alle akkordtyper & omvendinger i alle 12 tonearter"
   },
   "Alle Stufen inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten": {
     fr: "Tous les degrés incl. ♭II7 (substitution tritonique), mesure aléatoire & 12 tonalités",
@@ -6294,7 +6359,8 @@ registerColocatedPhrases({
     ur: "تمام درجات مع ♭II7 (ٹرائٹون متبادل)، بے ترتیب بار اور تمام 12 کلیدیں",
     tr: "♭II7 (triton ikamesi) dahil tüm dereceler, rastgele ölçü ve tüm 12 tonalite",
     ar: "جميع الدرجات تشمل ♭II7 (بديل التريتون)، مازورة عشوائية وجميع السلالم الـ 12",
-    sv: "Alla steg inkl. ♭II7 (tritonussubstitut), slumpad takt och alla 12 tonarter"
+    sv: "Alla steg inkl. ♭II7 (tritonussubstitut), slumpad takt och alla 12 tonarter",
+    no: "Alle trinn inkl. ♭II7 (tritonussubstitusjon), tilfeldig takt & alle 12 tonearter"
   },
   "Alle Töne, alle Tonarten & Sprünge über mehrere Oktavlagen": {
     fr: "Toutes notes, toutes tonalités & sauts sur plusieurs octaves",
@@ -6325,7 +6391,8 @@ registerColocatedPhrases({
     ur: "باریک مکسنگ: تنگ Q 4.5 کے ساتھ 13 فریکوئنسیز (+3 dB)",
     tr: "Hassas miks: dar Q 4,5 (+3 dB) ile 13 frekans",
     ar: "مزج دقيق: 13 ترددًا بمعامل Q ضيّق 4.5 (+3 dB)",
-    sv: "Kirurgisk mixning: 13 frekvenser med smalt Q 4,5 (+3 dB)"
+    sv: "Kirurgisk mixning: 13 frekvenser med smalt Q 4,5 (+3 dB)",
+    no: "Kirurgisk miksing: 13 frekvenser med smal Q 4,5 (+3 dB)"
   },
   "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)": {
     fr: "8 bandes studio classiques avec boost EQ moyen (+4 dB • Q 2,8)",
@@ -6336,7 +6403,8 @@ registerColocatedPhrases({
     ur: "درمیانے EQ بوسٹ (+4 dB • Q 2.8) کے ساتھ 8 کلاسک اسٹوڈیو بینڈز",
     tr: "Orta EQ artışlı (+4 dB • Q 2,8) klasik 8 stüdyo bandı",
     ar: "8 نطاقات استوديو كلاسيكية بتعزيز EQ متوسط (+4 dB • Q 2.8)",
-    sv: "8 klassiska studioband med medelstor EQ-höjning (+4 dB • Q 2,8)"
+    sv: "8 klassiska studioband med medelstor EQ-höjning (+4 dB • Q 2,8)",
+    no: "8 klassiske studiobånd med middels EQ-heving (+4 dB • Q 2,8)"
   },
   "Basis-Taktarten, Viertel/Achtel-Diktat, Nachklopfen & Groove-Stile": {
     fr: "Mesures simples, dictée noire/croche, frappe & styles de groove",
@@ -6347,7 +6415,8 @@ registerColocatedPhrases({
     ur: "بنیادی تال، کوارٹر/آٹھویں ڈکٹیشن، ٹیپنگ اور گروو انداز",
     tr: "Temel ölçü birimleri, dörtlük/sekizlik dikte, ritim tekrarı ve groove stilleri",
     ar: "الأوزان الأساسية، إملاء السوداء/ذات السن، النقر المتتابع وأساليب الـ Groove",
-    sv: "Grundtaktarter, diktat med fjärdedelar/åttondelar, tryck efter och groovestilar"
+    sv: "Grundtaktarter, diktat med fjärdedelar/åttondelar, tryck efter och groovestilar",
+    no: "Grunnleggende taktarter, diktat med fjerdedeler og åttendedeler, klapping etter gehør & groovestiler"
   },
   "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)": {
     fr: "Graves à brillance (+6 dB EQ sur bruit rose & ondes pures)",
@@ -6358,7 +6427,8 @@ registerColocatedPhrases({
     ur: "باس سے چمک تک (پنک نوائز میں +6 dB EQ اور سائن ٹونز)",
     tr: "Bastan parlaklığa (Pembe Gürültüde +6 dB EQ ve sinüs tonları)",
     ar: "من الباص حتى اللمعان (+6 dB EQ في الضوضاء الوردية والموجات الجيبية)",
-    sv: "Från bas till briljans (+6 dB EQ i rosa brus och sinustoner)"
+    sv: "Från bas till briljans (+6 dB EQ i rosa brus och sinustoner)",
+    no: "Fra bass til briljans (+6 dB EQ i rosa støy & sinustoner)"
   },
   "Chromatisches Gesamt-Spektrum inkl. Tritonus & kl./gr. Intervalle in allen Tonarten": {
     fr: "Spectre chromatique complet (triton, min./maj.) dans toutes les tonalités",
@@ -6399,7 +6469,8 @@ registerColocatedPhrases({
     ur: "آسان کلیدوں میں ٹرائڈز + Maj7 اور Dom7 مع 1st/2nd اُلٹاؤ",
     tr: "Kolay tonalitelerde üçlü akorlar + Maj7 ve Dom7 ile 1./2. çevrimler",
     ar: "تآلفات ثلاثية + Maj7 وDom7 والانقلاب 1 و2 في سلالم سهلة",
-    sv: "Treklanger + maj7 och dom7 samt 1:a/2:a omvändningen i lätta tonarter"
+    sv: "Treklanger + maj7 och dom7 samt 1:a/2:a omvändningen i lätta tonarter",
+    no: "Treklanger + maj7 & dominantseptim samt 1./2. omvending i lette tonearter"
   },
   "Dur, Moll, Vermindert, Übermäßig & Dreiklang-Umkehrungen (Arp ↗/↘, Akkord & Bass)": {
     fr: "Majeur, mineur, diminué, augmenté & renversements (Arp ↗/↘, accord & basse)",
@@ -6410,7 +6481,8 @@ registerColocatedPhrases({
     ur: "میجر، مائنر، ڈِمنشڈ، آگمینٹڈ اور ٹرائڈ انورژنز (آرپ ↗/↘، کارڈ اور باس)",
     tr: "Majör, Minör, Eksik, Artık ve üçlü akor çevrimleri (Arp ↗/↘, Akor ve Bas)",
     ar: "كبير، صغير، ناقص، زائد وانقلابات التآلف الثلاثي (أربيجيو ↗/↘، تآلف وباص)",
-    sv: "Dur, moll, förminskat, överstigande och treklangsomvändningar (arp. ↗/↘, ackord och bas)"
+    sv: "Dur, moll, förminskat, överstigande och treklangsomvändningar (arp. ↗/↘, ackord och bas)",
+    no: "Dur, moll, forminsket, forstørret & treklangsomvendinger (arp. ↗/↘, akkord & bass)"
   },
   "Frage {n} / {tot}": {
     fr: "Question {n} / {tot}",
@@ -6434,7 +6506,8 @@ registerColocatedPhrases({
     ur: "C میجر میں مقررہ جگہ (بار 4) پر I, IV, V اور vi",
     tr: "Do Majörde sabit hedef konumda (4. ölçü) I, IV, V ve vi",
     ar: "I وIV وV وvi في موضع هدف ثابت (المازورة 4) في C كبير",
-    sv: "I, IV, V och vi på fast målposition (takt 4) i C-dur"
+    sv: "I, IV, V och vi på fast målposition (takt 4) i C-dur",
+    no: "I, IV, V & vi på fast plass (takt 4) i C-dur"
   },
   "I, ii, iii, IV, V & vi in leichten Tonarten": {
     fr: "I, ii, iii, IV, V & vi en tonalités simples",
@@ -6445,7 +6518,8 @@ registerColocatedPhrases({
     ur: "آسان کلیدوں میں I, ii, iii, IV, V اور vi",
     tr: "Kolay tonalitelerde I, ii, iii, IV, V ve vi",
     ar: "I وii وiii وIV وV وvi في سلالم سهلة",
-    sv: "I, ii, iii, IV, V och vi i lätta tonarter"
+    sv: "I, ii, iii, IV, V och vi i lätta tonarter",
+    no: "I, ii, iii, IV, V & vi i lette tonearter"
   },
   "Inkl. Lokrisch & Harmonisch Moll mit freien Grundtönen": {
     fr: "Incl. Locrien & Mineur harmonique avec fondamentales libres",
@@ -6456,7 +6530,8 @@ registerColocatedPhrases({
     ur: "بشمول لوکرین اور ہارمونک مائنر بدلتی جڑوں کے ساتھ",
     tr: "Serbest kök seslerle Lokriyen ve Armonik Minör dahil",
     ar: "يشمل اللوكري والصغير الهارموني بنغمات أساسية حرة",
-    sv: "Inkl. lokrisk och harmonisk moll med fria grundtoner"
+    sv: "Inkl. lokrisk och harmonisk moll med fria grundtoner",
+    no: "Inkl. lokrisk & harmonisk moll med frie grunntoner"
   },
   "Intervalle (Abwärts)": {
     fr: "Intervalles (Descendant)",
@@ -6493,7 +6568,8 @@ registerColocatedPhrases({
     ur: "آئیونین، ایولین، ڈورین اور مکسولیڈین (اسکیل، امتیازی سُر اور کارڈ لوپ)",
     tr: "İyonik, Eolyen, Doryen ve Miksolidyen (gam, karakter sesi ve akor salınımı)",
     ar: "الأيوني، الإيولي، الدوري والميكسوليدي (السلم، النغمة المميِّزة وحلقة التآلفات)",
-    sv: "Jonisk, eolisk, dorisk och mixolydisk (skala, karaktärston och ackordslinga)"
+    sv: "Jonisk, eolisk, dorisk och mixolydisk (skala, karaktärston och ackordslinga)",
+    no: "Jonisk, eolisk, dorisk & miksolydisk (skala, karaktertone & akkordpendel)"
   },
   "Kategorie-Prüfung ablegen": {
     fr: "Passer l’examen de la catégorie",
@@ -6517,7 +6593,8 @@ registerColocatedPhrases({
     ur: "پیچیدہ ڈکٹیشن، باریک ٹیپ (±28 ms) اور مائیکرو ٹائمنگ",
     tr: "Karmaşık dikteler, hassas dokunuş (±28 ms) ve mikro zamanlama",
     ar: "إملاءات معقّدة، نقر دقيق (±28 ms) وتوقيت دقيق",
-    sv: "Komplexa diktat, precisionstryck (±28 ms) och mikrotiming"
+    sv: "Komplexa diktat, precisionstryck (±28 ms) och mikrotiming",
+    no: "Krevende diktater, presisjonsklapping (±28 ms) & mikrotiming"
   },
   "Königsklasse: Alle 12 Halbtöne + neue Tonart bei jeder Frage": {
     fr: "Niveau maître : les 12 demi-tons + nouvelle tonalité par question",
@@ -6548,7 +6625,8 @@ registerColocatedPhrases({
     ur: "وقفے، ڈاٹڈ ویلیوز، 6/8 و 2/4 اور آف بیٹ اکسنٹس",
     tr: "Suslar, noktalı değerler, 6/8 ve 2/4 ile aksak vuruş vurguları",
     ar: "سكتات، قيم منقوطة، 6/8 و2/4 ونبرات خارج النبضة (Offbeat)",
-    sv: "Pauser, punkterade värden, 6/8 och 2/4 samt offbeataccenter"
+    sv: "Pauser, punkterade värden, 6/8 och 2/4 samt offbeataccenter",
+    no: "Pauser, punkterte noteverdier, 6/8 & 2/4 samt offbeat-aksenter"
   },
   "Prime, gr. Terz, Quinte & Oktave (Aufwärts, Abwärts & Harmonisch)": {
     fr: "Unisson, 3ce maj., quinte & octave (ascendant, descendant & harmonique)",
@@ -6648,7 +6726,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • 5 مرکزی بینڈز",
     tr: "Seviye 1 • 5 Ana Bant",
     ar: "المستوى 1 • 5 نطاقات رئيسية",
-    sv: "Nivå 1 • 5 huvudband"
+    sv: "Nivå 1 • 5 huvudband",
+    no: "Nivå 1 • 5 hovedbånd"
   },
   "Stufe 1 • Basis-Dreiklänge & Lagen": {
     fr: "Niveau 1 • Triades de base & positions",
@@ -6659,7 +6738,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • بنیادی ٹرائڈز اور اُلٹاؤ",
     tr: "Seviye 1 • Temel Üçlü Akorlar ve Çevrimler",
     ar: "المستوى 1 • التآلفات الثلاثية والأوضاع الأساسية",
-    sv: "Nivå 1 • Grundtreklanger och lägen"
+    sv: "Nivå 1 • Grundtreklanger och lägen",
+    no: "Nivå 1 • Grunnleggende treklanger & omvendinger"
   },
   "Stufe 1 • Basis-Modi": {
     fr: "Niveau 1 • Modes de base",
@@ -6670,7 +6750,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • بنیادی موڈز",
     tr: "Seviye 1 • Temel Modlar",
     ar: "المستوى 1 • الأنماط الأساسية",
-    sv: "Nivå 1 • Grundmodus"
+    sv: "Nivå 1 • Grundmodus",
+    no: "Nivå 1 • Grunnmodi"
   },
   "Stufe 1 • Diatonisch (C-Dur)": {
     fr: "Niveau 1 • Diatonique (Do maj.)",
@@ -6691,7 +6772,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • Do–Fa (C میجر)",
     tr: "Seviye 1 • Do–Fa (Do Majör)",
     ar: "المستوى 1 • Do–Fa (C كبير)",
-    sv: "Nivå 1 • Do–Fa (C-dur)"
+    sv: "Nivå 1 • Do–Fa (C-dur)",
+    no: "Nivå 1 • Do–Fa (C-dur)"
   },
   "Stufe 1 • Grundfunktionen": {
     fr: "Niveau 1 • Fonctions de base",
@@ -6702,7 +6784,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • بنیادی درجات",
     tr: "Seviye 1 • Temel İşlevler",
     ar: "المستوى 1 • الوظائف الأساسية",
-    sv: "Nivå 1 • Grundfunktioner"
+    sv: "Nivå 1 • Grundfunktioner",
+    no: "Nivå 1 • Hovedfunksjoner"
   },
   "Stufe 1 • Grundlagen": {
     fr: "Niveau 1 • Bases",
@@ -6723,7 +6806,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • نبض اور بنیادی خانے",
     tr: "Seviye 1 • Nabız ve Temel Yapılar",
     ar: "المستوى 1 • النبض والوحدات الأساسية",
-    sv: "Nivå 1 • Puls och grundbyggstenar"
+    sv: "Nivå 1 • Puls och grundbyggstenar",
+    no: "Nivå 1 • Puls & grunnleggende byggeklosser"
   },
   "Stufe 2 • 8 Oktavbänder": {
     fr: "Niveau 2 • 8 bandes d’octave",
@@ -6734,7 +6818,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • 8 آکٹیو بینڈز",
     tr: "Seviye 2 • 8 Oktav Bandı",
     ar: "المستوى 2 • 8 نطاقات أوكتاف",
-    sv: "Nivå 2 • 8 oktavband"
+    sv: "Nivå 2 • 8 oktavband",
+    no: "Nivå 2 • 8 oktavbånd"
   },
   "Stufe 3 • 13 ISO-Terzbänder": {
     fr: "Niveau 3 • 13 bandes 1/3 d’octave ISO",
@@ -6745,7 +6830,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • 13 ISO ⅓-آکٹیو بینڈز",
     tr: "Seviye 3 • 13 ISO Üçlü Oktav Bandı",
     ar: "المستوى 3 • 13 نطاق ثلث-أوكتاف ISO",
-    sv: "Nivå 3 • 13 ISO-tersband"
+    sv: "Nivå 3 • 13 ISO-tersband",
+    no: "Nivå 3 • 13 ISO-tersbånd"
   },
   "Stufe 2 • Diatonisch": {
     fr: "Niveau 2 • Diatonique",
@@ -6776,7 +6862,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • توسیعی ڈایاٹونک",
     tr: "Seviye 2 • Genişletilmiş Diyatonik",
     ar: "المستوى 2 • دياتوني موسّع",
-    sv: "Nivå 2 • Utökad diatonik"
+    sv: "Nivå 2 • Utökad diatonik",
+    no: "Nivå 2 • Utvidet diatonikk"
   },
   "Stufe 2 • Erweiterte Modi": {
     fr: "Niveau 2 • Modes avancés",
@@ -6787,7 +6874,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • توسیعی موڈز",
     tr: "Seviye 2 • Genişletilmiş Modlar",
     ar: "المستوى 2 • أنماط موسّعة",
-    sv: "Nivå 2 • Utökade modus"
+    sv: "Nivå 2 • Utökade modus",
+    no: "Nivå 2 • Flere modi"
   },
   "Stufe 2 • Septakkorde & Lagen": {
     fr: "Niveau 2 • Accords de 7e & positions",
@@ -6798,7 +6886,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • سیونتھ کارڈز اور اُلٹاؤ",
     tr: "Seviye 2 • Yedili Akorlar ve Çevrimler",
     ar: "المستوى 2 • تآلفات سباعية وأوضاع",
-    sv: "Nivå 2 • Septimackord och lägen"
+    sv: "Nivå 2 • Septimackord och lägen",
+    no: "Nivå 2 • Septimakkorder & omvendinger"
   },
   "Stufe 2 • Sol–Do (C-Dur)": {
     fr: "Niveau 2 • Sol–Do (Do maj.)",
@@ -6809,7 +6898,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • Sol–Do (C میجر)",
     tr: "Seviye 2 • Sol–Do (Do Majör)",
     ar: "المستوى 2 • Sol–Do (C كبير)",
-    sv: "Nivå 2 • Sol–Do (C-dur)"
+    sv: "Nivå 2 • Sol–Do (C-dur)",
+    no: "Nivå 2 • Sol–Do (C-dur)"
   },
   "Stufe 2 • Synkopen & Offbeats": {
     fr: "Niveau 2 • Syncopes & contretemps",
@@ -6820,7 +6910,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • سنکوپیشن اور آف بیٹس",
     tr: "Seviye 2 • Senkoplar ve Aksak Vuruşlar",
     ar: "المستوى 2 • سنكوب ونبضات صاعدة",
-    sv: "Nivå 2 • Synkoper och offbeat"
+    sv: "Nivå 2 • Synkoper och offbeat",
+    no: "Nivå 2 • Synkoper & offbeats"
   },
   "Stufe 3 • Alle 13 Intervalle": {
     fr: "Niveau 3 • Les 13 intervalles",
@@ -6841,7 +6932,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • تمام 8 موڈز",
     tr: "Seviye 3 • Tüm 8 Kilise Modu",
     ar: "المستوى 3 • جميع الأنماط الكنسية الـ 8",
-    sv: "Nivå 3 • Alla 8 kyrkotonarter"
+    sv: "Nivå 3 • Alla 8 kyrkotonarter",
+    no: "Nivå 3 • Alle 8 modi"
   },
   "Stufe 3 • Alle Vierklänge": {
     fr: "Niveau 3 • Tous accords de 7e",
@@ -6852,7 +6944,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • تمام 4-سُری کارڈز",
     tr: "Seviye 3 • Tüm Dört Sesli Akorlar",
     ar: "المستوى 3 • جميع التآلفات الرباعية",
-    sv: "Nivå 3 • Alla fyrklanger"
+    sv: "Nivå 3 • Alla fyrklanger",
+    no: "Nivå 3 • Alle firklanger"
   },
   "Stufe 3 • Chromatisch (C-Dur)": {
     fr: "Niveau 3 • Chromatique (Do maj.)",
@@ -6873,7 +6966,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • مکمل کلید (بے ترتیب کلیدیں)",
     tr: "Seviye 3 • Tüm Tonalite (Rastgele Tonaliteler)",
     ar: "المستوى 3 • السلم كاملًا (سلالم عشوائية)",
-    sv: "Nivå 3 • Hela tonarten (slumpade tonarter)"
+    sv: "Nivå 3 • Hela tonarten (slumpade tonarter)",
+    no: "Nivå 3 • Hele tonearten (tilfeldige tonearter)"
   },
   "Stufe 3 • Triolen, 16tel & Pocket": {
     fr: "Niveau 3 • Triolets, doubles & pocket",
@@ -6884,7 +6978,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • ٹرپلیٹس، 16ویں اور پاکٹ",
     tr: "Seviye 3 • Üçlemeler, Onaltılıklar ve Pocket",
     ar: "المستوى 3 • ثلاثيات، ذوات سنّين وPocket",
-    sv: "Nivå 3 • Trioler, sextondelar och pocket"
+    sv: "Nivå 3 • Trioler, sextondelar och pocket",
+    no: "Nivå 3 • Trioler, sekstendedeler & pocket"
   },
   "Stufe 3 • V7 & Zwischendominante": {
     fr: "Niveau 3 • V7 & dominante secondaire",
@@ -6895,7 +6990,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • V7 اور سیکنڈری ڈومیننٹ",
     tr: "Seviye 3 • V7 ve İkincil Dominant",
     ar: "المستوى 3 • V7 والمسيطرة الثانوية",
-    sv: "Nivå 3 • V7 och mellandominant"
+    sv: "Nivå 3 • V7 och mellandominant",
+    no: "Nivå 3 • V7 & bidominant"
   },
   "Stufe 4 • Chromatisch (Feste Tonart)": {
     fr: "Niveau 4 • Chromatique (tonalité fixe)",
@@ -6916,7 +7012,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • ماسٹر (متعدد آکٹیو)",
     tr: "Seviye 4 • Usta (Birden Fazla Oktav)",
     ar: "المستوى 4 • خبير (عدة أوكتافات)",
-    sv: "Nivå 4 • Mästare (flera oktaver)"
+    sv: "Nivå 4 • Mästare (flera oktaver)",
+    no: "Nivå 4 • Mester (flere oktaver)"
   },
   "Stufe 4 • Meister-Harmonik": {
     fr: "Niveau 4 • Harmonie maître",
@@ -6927,7 +7024,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • ماسٹر ہارمونی",
     tr: "Seviye 4 • Usta Armoni",
     ar: "المستوى 4 • هارمونيا متقدّمة",
-    sv: "Nivå 4 • Mästarharmonik"
+    sv: "Nivå 4 • Mästarharmonik",
+    no: "Nivå 4 • Mesterharmonikk"
   },
   "Stufe 4 • Profi & Blindflug": {
     fr: "Niveau 4 • Pro & Mode aveugle",
@@ -6938,7 +7036,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • پرو اور بلائنڈ موڈ",
     tr: "Seviye 4 • Pro ve Kör Uçuş",
     ar: "المستوى 4 • احترافي وإيقاع أعمى",
-    sv: "Nivå 4 • Proffs och i blindo"
+    sv: "Nivå 4 • Proffs och i blindo",
+    no: "Nivå 4 • Proff & blindflyging"
   },
   "Stufe 4 • Profi-Harmonik": {
     fr: "Niveau 4 • Harmonie pro",
@@ -6949,7 +7048,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • پرو ہارمونی",
     tr: "Seviye 4 • Pro Armoni",
     ar: "المستوى 4 • هارمونيا احترافية",
-    sv: "Nivå 4 • Proffsharmonik"
+    sv: "Nivå 4 • Proffsharmonik",
+    no: "Nivå 4 • Proffharmonikk"
   },
   "Stufe 5 • Wechselnde Tonarten": {
     fr: "Niveau 5 • Tonalités changeantes",
@@ -6980,7 +7080,8 @@ registerColocatedPhrases({
     ur: "طاق تال (5/4، 7/8)، باریک مائیکرو ٹائمنگ اور بلائنڈ ٹیپ",
     tr: "Aksak ölçüler (5/4, 7/8), en ince mikro zamanlama ve kör uçuş ritim tekrarı",
     ar: "أوزان فردية (5/4، 7/8)، أدقّ توقيت دقيق ونقر أعمى",
-    sv: "Udda taktarter (5/4, 7/8), finaste mikrotiming och tryck i blindo"
+    sv: "Udda taktarter (5/4, 7/8), finaste mikrotiming och tryck i blindo",
+    no: "Skjeve taktarter (5/4, 7/8), svært fin mikrotiming & klapping i blindflyging"
   },
   "Verlauf löschen": {
     fr: "Effacer l’historique",
@@ -7014,7 +7115,8 @@ registerColocatedPhrases({
     ur: "کارڈز اور انورژنز کا مکمل دائرہ (بشمول m7، m7♭5 اور 3rd اُلٹاؤ)",
     tr: "Tam akor ve çevrim yelpazesi (m7, m7♭5 ve 3. çevrim dahil)",
     ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7♭5 والانقلاب 3)",
-    sv: "Hela spektrumet av ackord och omvändningar (inkl. m7, m7♭5 och 3:e omvändningen)"
+    sv: "Hela spektrumet av ackord och omvändningar (inkl. m7, m7♭5 och 3:e omvändningen)",
+    no: "Hele spekteret av akkorder & omvendinger (inkl. m7, m7♭5 & 3. omvending)"
   },
   "Wirklich löschen?": {
     fr: "Confirmer la suppression ?",
@@ -7035,7 +7137,8 @@ registerColocatedPhrases({
     ur: "آسان کلیدوں میں مزید لِڈین اور فریجین",
     tr: "Ayrıca kolay tonalitelerde Lidyen ve Frigyen",
     ar: "إضافةً إلى الليدي والفريجي في سلالم سهلة",
-    sv: "Dessutom lydisk och frygisk i lätta tonarter"
+    sv: "Dessutom lydisk och frygisk i lätta tonarter",
+    no: "I tillegg lydisk & frygisk i lette tonearter"
   },
   "{cat} • Prüfung": {
     fr: "{cat} • Examen",
@@ -7331,7 +7434,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: داخل المدرج",
     nl: "Niveau 1: Op de notenbalk",
     sv: "Nivå 1: I systemet",
-    no: "Trinn 1: I systemet"
+    no: "Nivå 1: I systemet"
   },
   "5 Linien &amp; 4 Räume (Stammtöne)": {
     fr: "5 lignes &amp; 4 interlignes (notes naturelles)",
@@ -7357,7 +7460,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: ±1–2 خطان إضافيان",
     nl: "Niveau 2: ±1–2 hulplijntjes",
     sv: "Nivå 2: ±1–2 hjälplinjer",
-    no: "Trinn 2: ±1–2 hjelpelinjer"
+    no: "Nivå 2: ±1–2 hjelpelinjer"
   },
   "Erweiterter Umfang ohne Vorzeichen": {
     fr: "Tessiture étendue sans altérations",
@@ -7383,7 +7486,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: حتى 3 خطوط إضافية",
     nl: "Niveau 3: Tot 3 hulplijntjes",
     sv: "Nivå 3: Upp till 3 hjälplinjer",
-    no: "Trinn 3: Opptil 3 hjelpelinjer"
+    no: "Nivå 3: Opptil 3 hjelpelinjer"
   },
   "Voller Bereich nach oben &amp; unten": {
     fr: "Jusqu’à 3 lignes suppl. haut &amp; bas",
@@ -7409,7 +7512,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: 3 خطوط إض. + تحويلات",
     nl: "Niveau 4: 3 hulpl. + voortekens",
     sv: "Nivå 4: 3 hjälpl. + förtecken",
-    no: "Trinn 4: 3 hjelpel. + fortegn"
+    no: "Nivå 4: 3 hjelpel. + fortegn"
   },
   "Voller Umfang mit ♯ und ♭": {
     fr: "Tessiture complète avec dièses &amp; bémols",
@@ -7484,7 +7587,7 @@ registerColocatedPhrases({
     ar: "صوت النغمة: تشغيل",
     nl: "Nootgeluid: Aan",
     sv: "Notljud: på",
-    no: "Notetone: På"
+    no: "Notelyd: På"
   },
   "Notenton: Aus": {
     fr: "Son note : Non",
@@ -7497,7 +7600,7 @@ registerColocatedPhrases({
     ar: "صوت النغمة: إيقاف",
     nl: "Nootgeluid: Uit",
     sv: "Notljud: av",
-    no: "Notetone: Av"
+    no: "Notelyd: Av"
   },
   "Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)": {
     fr: "Activer/désactiver le son de la bonne note (Non = passer sans son)",
@@ -7521,7 +7624,8 @@ registerColocatedPhrases({
     ur: "لیول 1 • ٹریبل اور باس (اسٹاف پر)",
     tr: "Seviye 1 • Sol ve Fa (Porte İçinde)",
     ar: "المستوى 1 • صول وفا (داخل المدرج)",
-    sv: "Nivå 1 • G- och basklav (i systemet)"
+    sv: "Nivå 1 • G- och basklav (i systemet)",
+    no: "Nivå 1 • Diskant- & bassnøkkel (i systemet)"
   },
   "5 Linien & 4 Zwischenräume ohne Hilfslinien (Stammtöne)": {
     fr: "5 lignes & 4 interlignes sans lignes supplémentaires (notes naturelles)",
@@ -7532,7 +7636,8 @@ registerColocatedPhrases({
     ur: "لیجر لائنز کے بغیر 5 لائنیں اور 4 خانے (خالص سُر)",
     tr: "Ek çizgisiz 5 çizgi ve 4 aralık (temel sesler)",
     ar: "5 خطوط و4 مسافات دون خطوط إضافية (النغمات الأصلية)",
-    sv: "5 linjer och 4 mellanrum utan hjälplinjer (stamtoner)"
+    sv: "5 linjer och 4 mellanrum utan hjälplinjer (stamtoner)",
+    no: "5 linjer & 4 mellomrom uten hjelpelinjer (stamtoner)"
   },
   "Stufe 2 • Alle Schlüssel (±2 Hilfslinien)": {
     fr: "Niveau 2 • Toutes clés (±2 lignes suppl.)",
@@ -7543,7 +7648,8 @@ registerColocatedPhrases({
     ur: "لیول 2 • تمام کلیفس (±2 لیجر لائنز)",
     tr: "Seviye 2 • Tüm Anahtarlar (±2 Ek Çizgi)",
     ar: "المستوى 2 • جميع المفاتيح (±2 خطان إضافيان)",
-    sv: "Nivå 2 • Alla klaver (±2 hjälplinjer)"
+    sv: "Nivå 2 • Alla klaver (±2 hjälplinjer)",
+    no: "Nivå 2 • Alle nøkler (±2 hjelpelinjer)"
   },
   "Violinschlüssel, Bassschlüssel & Altschlüssel bis zu 2 Hilfslinien": {
     fr: "Clés de Sol, Fa & Ut 3 jusqu’à 2 lignes supplémentaires",
@@ -7554,7 +7660,8 @@ registerColocatedPhrases({
     ur: "2 لیجر لائنز تک ٹریبل، باس اور آلٹو کلیف",
     tr: "2 ek çizgiye kadar Sol, Fa ve Alto anahtarları",
     ar: "مفتاح صول ومفتاح فا ومفتاح دو حتى خطّين إضافيين",
-    sv: "G-klav, basklav och altklav med upp till 2 hjälplinjer"
+    sv: "G-klav, basklav och altklav med upp till 2 hjälplinjer",
+    no: "Diskantnøkkel, bassnøkkel & altnøkkel med opptil 2 hjelpelinjer"
   },
   "Stufe 3 • Bis 3 Hilfslinien (Alle Schlüssel)": {
     fr: "Niveau 3 • Jusqu’à 3 lignes suppl. (Toutes clés)",
@@ -7565,7 +7672,8 @@ registerColocatedPhrases({
     ur: "لیول 3 • 3 لیجر لائنز تک (تمام کلیفس)",
     tr: "Seviye 3 • 3 Ek Çizgiye Kadar (Tüm Anahtarlar)",
     ar: "المستوى 3 • حتى 3 خطوط إضافية (جميع المفاتيح)",
-    sv: "Nivå 3 • Upp till 3 hjälplinjer (alla klaver)"
+    sv: "Nivå 3 • Upp till 3 hjälplinjer (alla klaver)",
+    no: "Nivå 3 • Opptil 3 hjelpelinjer (alle nøkler)"
   },
   "Voller Umfang mit bis zu 3 Hilfslinien nach oben und unten": {
     fr: "Tessiture complète jusqu’à 3 lignes supplémentaires haut et bas",
@@ -7576,7 +7684,8 @@ registerColocatedPhrases({
     ur: "اوپر اور نیچے 3 لیجر لائنز تک مکمل رینج",
     tr: "Yukarı ve aşağı 3 ek çizgiye kadar tam aralık",
     ar: "المدى الكامل حتى 3 خطوط إضافية صعودًا وهبوطًا",
-    sv: "Fullt omfång med upp till 3 hjälplinjer uppåt och nedåt"
+    sv: "Fullt omfång med upp till 3 hjälplinjer uppåt och nedåt",
+    no: "Fullt omfang med opptil 3 hjelpelinjer over og under systemet"
   },
   "Stufe 4 • Meisterprüfung (3 Hilfslinien + ♯/♭)": {
     fr: "Niveau 4 • Maîtrise (3 lignes + ♯/♭)",
@@ -7587,7 +7696,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • ماسٹر امتحان (3 لیجرز + ♯/♭)",
     tr: "Seviye 4 • Usta Sınavı (3 Ek Çizgi + ♯/♭)",
     ar: "المستوى 4 • الاختبار المتقدّم (3 خطوط إضافية + ♯/♭)",
-    sv: "Nivå 4 • Mästarprov (3 hjälplinjer + ♯/♭)"
+    sv: "Nivå 4 • Mästarprov (3 hjälplinjer + ♯/♭)",
+    no: "Nivå 4 • Mesterprøve (3 hjelpelinjer + ♯/♭)"
   },
   "Alle 3 Schlüssel, bis 3 Hilfslinien beidseitig & Vorzeichen (♯/♭)": {
     fr: "3 clés, jusqu’à 3 lignes suppl. des deux côtés & altérations (♯/♭)",
@@ -7598,7 +7708,8 @@ registerColocatedPhrases({
     ur: "تینوں کلیفس، دونوں طرف 3 لیجر لائنز اور علامتیں (♯/♭)",
     tr: "3 anahtarın tamamı, her iki yönde 3 ek çizgi ve değiştirici işaretler (♯/♭)",
     ar: "جميع المفاتيح الـ 3، حتى 3 خطوط إضافية من الجهتين وعلامات التحويل (♯/♭)",
-    sv: "Alla 3 klaver, upp till 3 hjälplinjer åt båda håll och förtecken (♯/♭)"
+    sv: "Alla 3 klaver, upp till 3 hjälplinjer åt båda håll och förtecken (♯/♭)",
+    no: "Alle 3 nøkler, opptil 3 hjelpelinjer begge veier & fortegn (♯/♭)"
   },
   "App-Reset": {
     fr: "Réinitialiser l’app",
@@ -7640,7 +7751,8 @@ registerColocatedPhrases({
     ur: "4/4 معیاری",
     tr: "4/4 Standart",
     ar: "4/4 قياسي",
-    sv: "4/4 standard"
+    sv: "4/4 standard",
+    no: "4/4 standard"
   },
   "3/4 Walzer": {
     fr: "3/4 Valse",
@@ -7651,7 +7763,8 @@ registerColocatedPhrases({
     ur: "3/4 والٹز",
     tr: "3/4 Vals",
     ar: "3/4 فالس",
-    sv: "3/4 vals"
+    sv: "3/4 vals",
+    no: "3/4 vals"
   },
   "4/4 Gap (3 stumm)": {
     fr: "4/4 Gap (3 muet)",
@@ -7662,7 +7775,8 @@ registerColocatedPhrases({
     ur: "4/4 وقفہ (3 خاموش)",
     tr: "4/4 Boşluk (3 sessiz)",
     ar: "4/4 فجوة (3 صامتة)",
-    sv: "4/4 gap (3 tysta)"
+    sv: "4/4 gap (3 tysta)",
+    no: "4/4 gap (3 er stille)"
   },
   "Metronom": {
     fr: "Métronome",
@@ -7725,7 +7839,8 @@ registerColocatedPhrases({
     ur: "اکسنٹ",
     tr: "Vurgu",
     ar: "نبرة قوية",
-    sv: "Accent"
+    sv: "Accent",
+    no: "Aksent"
   },
   "Eigene Klick- & Percussion-Sounds folgen in einem kommenden Update (im Masterplan vorgemerkt). Aktuell aktiv: Standard-Klick.": {
     fr: "Des sons de clic et de percussion personnalisés arriveront dans une prochaine mise à jour (prévus au Masterplan). Actif : Clic standard.",
@@ -7852,7 +7967,7 @@ registerColocatedPhrases({
     ar: "تُعامل جميع النغمات مبدئيًا كنغمات أصلية (في المستوى 4 مع ♯/♭ مباشرة أمام النغمات الفردية).",
     nl: "Alle noten gelden eerst als stamtonen (bij niveau 4 met ♯/♭ direct vóór losse noten).",
     sv: "Alla noter läses utan förtecken, om inte nivå 4 sätter ett tillfälligt förtecken precis före noten.",
-    no: "Alle noter gjelder først som stamtoner (på trinn 4 med ♯/♭ rett foran enkeltoner)."
+    no: "Alle noter gjelder først som stamtoner (på nivå 4 med ♯/♭ rett foran enkeltoner)."
   },
   "Das Generalvorzeichen gilt für das ganze System: Achte bei betroffenen Stammlinien &amp; Räumen automatisch auf die schwarzen Tasten!": {
     fr: "L’armure s’applique à toute la portée : pensez aux touches noires pour les notes concernées !",
@@ -7865,7 +7980,7 @@ registerColocatedPhrases({
     ar: "يسري دليل السلم على المدرج كاملًا: انتبه تلقائيًا للمفاتيح السوداء في الخطوط &amp; المسافات المتأثّرة!",
     nl: "De vaste voortekens gelden voor de hele notenbalk: let bij de betreffende lijnen &amp; tussenruimtes automatisch op de zwarte toetsen!",
     sv: "Förtecknen gäller i hela notsystemet: spela korsen/b-förtecknen automatiskt på de berörda tonerna!",
-    no: "De faste fortegnene gjelder for hele systemet: Husk automatisk de svarte tangentene på berørte stamlinjer &amp; mellomrom!"
+    no: "De faste fortegnene gjelder for hele systemet: Husk automatisk de svarte tangentene på berørte linjer &amp; mellomrom!"
   },
   "5 Linien • {key}": {
     fr: "5 lignes • {key}",
@@ -7917,7 +8032,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: + علامة البيكار (♮)",
     nl: "Niveau 4: + Herstellingstekens (♮)",
     sv: "Nivå 4: + återställningstecken (♮)",
-    no: "Trinn 4: + oppløsningstegn (♮)"
+    no: "Nivå 4: + oppløsningstegn (♮)"
   },
   "Tonart inkl. ♮ &amp; extra Vorzeichen": {
     fr: "Armure avec ♮ &amp; altérations",
@@ -8088,7 +8203,8 @@ registerColocatedPhrases({
     ur: "لیول 5 • کی سگنیچر اسٹاف ریڈنگ (1–2 ♯/♭)",
     tr: "Seviye 5 • Tonaliteli Deşifre (1–2 ♯/♭)",
     ar: "المستوى 5 • قراءة وهلية للسلالم (1–2 ♯/♭)",
-    sv: "Nivå 5 • Notläsning i tonarter (1–2 ♯/♭)"
+    sv: "Nivå 5 • Notläsning i tonarter (1–2 ♯/♭)",
+    no: "Nivå 5 • Bladspill i tonearter (1–2 ♯/♭)"
   },
   "G-, D-, F- & B-Dur im Notensystem (±2 Hilfslinien) mit vorgegebenen Vorzeichen": {
     fr: "Sol, Ré, Fa & Si♭ majeur à la clé (±2 lignes suppl.)",
@@ -8099,7 +8215,8 @@ registerColocatedPhrases({
     ur: "اسٹاف پر G, D, F اور Bb میجر کی سگنیچر (±2 لیجر لائنز)",
     tr: "Portede donanım işaretli Sol, Re, Fa ve Si♭ Majör (±2 ek çizgi)",
     ar: "G وD وF وBb كبير على المدرج (±2 خطان إضافيان) بدليل سلم محدّد",
-    sv: "G-, D-, F- och Bess-dur i notsystemet (±2 hjälplinjer) med givna förtecken"
+    sv: "G-, D-, F- och Bess-dur i notsystemet (±2 hjälplinjer) med givna förtecken",
+    no: "G-, D-, F- & B-dur i notesystemet (±2 hjelpelinjer) med faste fortegn"
   },
   "Stufe 6 • Alle Tonarten + ♮ (1–6 ♯/♭)": {
     fr: "Niveau 6 • Toutes armures + ♮ (1–6 ♯/♭)",
@@ -8110,7 +8227,8 @@ registerColocatedPhrases({
     ur: "لیول 6 • تمام کلیدیں + ♮ (1–6 ♯/♭)",
     tr: "Seviye 6 • Tüm Tonaliteler + ♮ (1–6 ♯/♭)",
     ar: "المستوى 6 • جميع السلالم + ♮ (1–6 ♯/♭)",
-    sv: "Nivå 6 • Alla tonarter + ♮ (1–6 ♯/♭)"
+    sv: "Nivå 6 • Alla tonarter + ♮ (1–6 ♯/♭)",
+    no: "Nivå 6 • Alle tonearter + ♮ (1–6 ♯/♭)"
   },
   "Alle 12 Vorzeichen-Tonarten (±3 Hilfslinien) inklusive Auflösungszeichen (♮)": {
     fr: "Les 12 armures (±3 lignes suppl.) incluant les bécarres (♮)",
@@ -8121,7 +8239,8 @@ registerColocatedPhrases({
     ur: "تمام 12 کی سگنیچرز (±3 لیجر لائنز) بشمول نیچرل علامتیں (♮)",
     tr: "Natürel işareti (♮) dahil 12 donanımlı tonalitenin tamamı (±3 ek çizgi)",
     ar: "جميع السلالم الـ 12 ذات الأدلة (±3 خطوط إضافية) بما فيها علامة البيكار (♮)",
-    sv: "Alla 12 tonarter med förtecken (±3 hjälplinjer) inklusive återställningstecken (♮)"
+    sv: "Alla 12 tonarter med förtecken (±3 hjälplinjer) inklusive återställningstecken (♮)",
+    no: "Alle 12 tonearter med fortegn (±3 hjelpelinjer) inkludert oppløsningstegn (♮)"
   },
   "Stimmung": {
     fr: "Accordage",
@@ -8145,7 +8264,8 @@ registerColocatedPhrases({
     ur: "خودکار",
     tr: "Otomatik",
     ar: "تلقائي",
-    sv: "Automatiskt"
+    sv: "Automatiskt",
+    no: "Automatisk"
   },
   "Gitarre": {
     fr: "Guitare",
@@ -8169,7 +8289,8 @@ registerColocatedPhrases({
     ur: "ڈبل باس",
     tr: "Kontrbas",
     ar: "كونترباص",
-    sv: "Kontrabas"
+    sv: "Kontrabas",
+    no: "Kontrabass"
   },
   "Gesang": {
     it: "Canto",
@@ -8180,7 +8301,8 @@ registerColocatedPhrases({
     es: "Canto",
     pl: "Śpiew",
     uk: "Вокал",
-    sv: "Sång"
+    sv: "Sång",
+    no: "Sang"
   },
   "Halbton tiefer": {
     fr: "Un demi-ton plus bas",
@@ -8191,7 +8313,8 @@ registerColocatedPhrases({
     ur: "نیم سُر نیچے",
     tr: "Yarım ton pes",
     ar: "أخفض بنصف نغمة",
-    sv: "Halvton ner"
+    sv: "Halvton ner",
+    no: "Halvtone ned"
   },
   "Orchester": {
     fr: "Orchestre",
@@ -8202,7 +8325,8 @@ registerColocatedPhrases({
     ur: "آرکسٹرا",
     tr: "Orkestra",
     ar: "أوركسترا",
-    sv: "Orkester"
+    sv: "Orkester",
+    no: "Orkester"
   },
   "Shuffle": {
     fr: "Shuffle",
@@ -8226,7 +8350,8 @@ registerColocatedPhrases({
     ur: "درجہ {n}",
     tr: "{n}. Derece",
     ar: "المستوى {n}",
-    sv: "Steg {n}"
+    sv: "Steg {n}",
+    no: "{n}. trinn"
   },
   "Mitsingen": {
     fr: "Chanter",
@@ -8285,7 +8410,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: النقر من النوتة",
     nl: "Ritme: Van blad tikken",
     sv: "Rytm: Tryck från noter",
-    no: "Rytme: Tapp etter noter"
+    no: "Rytme: Klapp fra noter"
   },
   "Vom Blatt tappen": {
     fr: "Taper à vue",
@@ -8298,7 +8423,7 @@ registerColocatedPhrases({
     ar: "النقر من النوتة",
     nl: "Van blad tikken",
     sv: "Tryck från noter",
-    no: "Tapp etter noter"
+    no: "Klapp fra noter"
   },
   "Doppelsystem": {
     fr: "Grand portée",
@@ -8487,7 +8612,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: تآلفات ثلاثية (مفتاح صول)",
     nl: "Niveau 1: Drieklanken (viool)",
     sv: "Nivå 1: Treklanger (G-klav)",
-    no: "Trinn 1: Treklanger (G-nøkkel)"
+    no: "Nivå 1: Treklanger (G-nøkkel)"
   },
   "Dur, Moll, Vermindert, Übermäßig & Sus": {
     fr: "Majeur, mineur, dim., augm. & sus",
@@ -8523,7 +8648,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: تآلفات ثلاثية (مفتاح فا)",
     nl: "Niveau 2: Drieklanken (bas)",
     sv: "Nivå 2: Treklanger (basklav)",
-    no: "Trinn 2: Treklanger (bass)"
+    no: "Nivå 2: Treklanger (bass)"
   },
   "Alle Grundtypen im Bassschlüssel": {
     fr: "Tous les types de base en clé de fa",
@@ -8559,7 +8684,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: الانقلابات",
     nl: "Niveau 3: Omkeringen",
     sv: "Nivå 3: Omvändningar",
-    no: "Trinn 3: Omvendinger"
+    no: "Nivå 3: Omvendinger"
   },
   "Dreiklänge & Sus in allen Lagen, beide Schlüssel": {
     fr: "Triades & sus dans tous les renversements, deux clés",
@@ -8595,7 +8720,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: جميع الأنواع والتآلفات السباعية",
     nl: "Niveau 4: Alle typen & septiemakkoorden",
     sv: "Nivå 4: Alla typer och septimackord",
-    no: "Trinn 4: Alle typer & septimakkorder"
+    no: "Nivå 4: Alle typer & septimakkorder"
   },
   "E, Em, E7, Emaj7, Esus4 u. v. m. inkl. Umkehrungen": {
     fr: "E, Em, E7, Emaj7, Esus4, etc., renversements inclus",
@@ -8786,7 +8911,8 @@ registerColocatedPhrases({
     ur: "مائنر • بنیادی درجات",
     tr: "Minör • Temel İşlevler",
     ar: "الصغير • الوظائف الأساسية",
-    sv: "Moll • Grundfunktioner"
+    sv: "Moll • Grundfunktioner",
+    no: "Moll • Hovedfunksjoner"
   },
   "Moll • Erweiterte Diatonik": {
     fr: "Mineur • Diatonique étendue",
@@ -8797,7 +8923,8 @@ registerColocatedPhrases({
     ur: "مائنر • وسیع ڈایاٹونک",
     tr: "Minör • Genişletilmiş Diyatonik",
     ar: "الصغير • دياتوني موسّع",
-    sv: "Moll • Utökad diatonik"
+    sv: "Moll • Utökad diatonik",
+    no: "Moll • Utvidet diatonikk"
   },
   "Moll • V7, V/V & Neapolitaner": {
     fr: "Mineur • V7, V/V et napolitaine",
@@ -8808,7 +8935,8 @@ registerColocatedPhrases({
     ur: "مائنر • V7، V/V اور نیپولیٹن",
     tr: "Minör • V7, V/V ve Napoliten",
     ar: "الصغير • V7 وV/V والنابولي",
-    sv: "Moll • V7, V/V och neapolitanskt ackord"
+    sv: "Moll • V7, V/V och neapolitanskt ackord",
+    no: "Moll • V7, V/V & neapolitaner"
   },
   "Moll • Meister-Harmonik": {
     fr: "Mineur • Harmonie avancée",
@@ -8819,7 +8947,8 @@ registerColocatedPhrases({
     ur: "مائنر • ماہرانہ ہارمنی",
     tr: "Minör • Usta Armoni",
     ar: "الصغير • هارمونيا متقدّمة",
-    sv: "Moll • Mästarharmonik"
+    sv: "Moll • Mästarharmonik",
+    no: "Moll • Mesterharmonikk"
   },
   "i, iv, V & VI an fester Zielposition (Takt 4) in c-Moll": {
     fr: "i, iv, V & VI à position fixe (mesure 4) en Do mineur",
@@ -8830,7 +8959,8 @@ registerColocatedPhrases({
     ur: "C مائنر میں مقررہ جگہ (بار 4) پر i, iv, V اور VI",
     tr: "Do Minörde sabit hedef konumda (4. ölçü) i, iv, V ve VI",
     ar: "i وiv وV وVI في موضع هدف ثابت (المازورة 4) في c صغير",
-    sv: "i, iv, V och VI på fast målposition (takt 4) i c-moll"
+    sv: "i, iv, V och VI på fast målposition (takt 4) i c-moll",
+    no: "i, iv, V & VI på fast plass (takt 4) i c-moll"
   },
   "Alle leitereigenen Moll-Stufen inkl. v & V in leichten Tonarten": {
     fr: "Tous les degrés diatoniques mineurs, v et V inclus, dans des tonalités faciles",
@@ -8841,7 +8971,8 @@ registerColocatedPhrases({
     ur: "آسان اسکیلز میں تمام ڈایاٹونک مائنر درجات، بشمول v اور V",
     tr: "Kolay tonalitelerde v ve V dahil gamın tüm minör dereceleri",
     ar: "جميع درجات الصغير السلمية بما فيها v وV في سلالم سهلة",
-    sv: "Alla skalegna mollsteg inkl. v och V i lätta tonarter"
+    sv: "Alla skalegna mollsteg inkl. v och V i lätta tonarter",
+    no: "Alle skalaegne molltrinn inkl. v & V i lette tonearter"
   },
   "8 Stufen inkl. V7, V/V & N6 mit wechselndem Ziel-Takt (1–4)": {
     fr: "8 degrés dont V7, V/V et N6 avec mesure cible variable (1–4)",
@@ -8852,7 +8983,8 @@ registerColocatedPhrases({
     ur: "V7، V/V اور N6 سمیت 8 درجات، بدلتے ہدف بار (1–4) کے ساتھ",
     tr: "Değişen hedef ölçüyle (1–4) V7, V/V ve N6 dahil 8 derece",
     ar: "8 درجات تشمل V7 وV/V وN6 مع مازورة هدف متغيّرة (1–4)",
-    sv: "8 steg inkl. V7, V/V och N6 med växlande måltakt (1–4)"
+    sv: "8 steg inkl. V7, V/V och N6 med växlande måltakt (1–4)",
+    no: "8 trinn inkl. V7, V/V & N6 med skiftende måltakt (1–4)"
   },
   "Moll-ii–V (iiø7), ♭II7, zufälliger Takt & alle 12 Tonarten": {
     fr: "ii–V mineur (iiø7), ♭II7, mesure aléatoire et les 12 tonalités",
@@ -8863,7 +8995,8 @@ registerColocatedPhrases({
     ur: "مائنر ii–V (iiø7)، ⁦♭II7⁩، بے ترتیب بار اور تمام 12 اسکیلز",
     tr: "Minör ii–V (iiø7), ♭II7, rastgele ölçü ve tüm 12 tonalite",
     ar: "ii–V الصغير (iiø7)، ⁦♭II7⁩، مازورة عشوائية وجميع السلالم الـ 12",
-    sv: "ii–V i moll (iiø7), ♭II7, slumpad takt och alla 12 tonarter"
+    sv: "ii–V i moll (iiø7), ♭II7, slumpad takt och alla 12 tonarter",
+    no: "Moll-ii–V (iiø7), ♭II7, tilfeldig takt & alle 12 tonearter"
   },
   "Intervalle über Grundton-Fläche": {
     fr: "Intervalles sur nappe de fondamentale",
@@ -8964,7 +9097,7 @@ registerColocatedPhrases({
     ar: "الموالِف",
     nl: "Stemapparaat",
     sv: "Stämapparat",
-    no: "Tuner"
+    no: "Stemmeapparat"
   },
   "Stimmgerät & Tonhöhen-Anzeige": {
     fr: "Accordeur chromatique & diapason",
@@ -9569,13 +9702,13 @@ registerColocatedPhrases({
     fr: "Mode Découverte (PIN)", es: "Modo Explorador (PIN)", it: "Modalità Esploratore (PIN)", pl: "Tryb Odkrywcy (PIN)",
     uk: "Режим відкривача (PIN)", ur: "ایکسپلورر موڈ (PIN)", tr: "Kaşif Modu (PIN)", ar: "وضع الاستكشاف (PIN)",
     nl: "Ontdekkersmodus (pincode)", sv: "Upptäckarläge (PIN)",
-    no: "Oppdagermodus (PIN)"
+    no: "Utforskermodus (PIN)"
   },
   "Entdecker-Modus": {
     fr: "Mode Découverte", es: "Modo Explorador", it: "Modalità Esploratore", pl: "Tryb Odkrywcy",
     uk: "Режим відкривача", ur: "ایکسپلورر موڈ", tr: "Kaşif Modu", ar: "وضع الاستكشاف",
     nl: "Ontdekkersmodus", sv: "Upptäckarläge",
-    no: "Oppdagermodus"
+    no: "Utforskermodus"
   },
   "Eltern-PIN aktiv": {
     fr: "PIN parental actif", es: "PIN parental activo", it: "PIN genitori attivo", pl: "PIN rodzicielski aktywny",
@@ -9605,7 +9738,7 @@ registerColocatedPhrases({
     fr: "Mode Découverte activé", es: "Modo Explorador activado", it: "Modalità Esploratore attivata", pl: "Tryb Odkrywcy włączony",
     uk: "Режим відкривача увімкнено", ur: "ایکسپلورر موڈ فعال ہو گیا", tr: "Kaşif Modu açıldı", ar: "تم تفعيل وضع الاستكشاف",
     nl: "Ontdekkersmodus ingeschakeld", sv: "Upptäckarläget är aktiverat",
-    no: "Oppdagermodus aktivert"
+    no: "Utforskermodus aktivert"
   },
   "Alle Inhalte wieder sichtbar": {
     fr: "Tout le contenu est à nouveau visible", es: "Todo el contenido vuelve a ser visible", it: "Tutti i contenuti sono di nuovo visibili", pl: "Wszystkie treści są znowu widoczne",
@@ -9689,7 +9822,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للأهل للخروج من وضع الاستكشاف وإظهار كل المحتوى.",
     nl: "Voer de ouderpincode in om de Ontdekkersmodus te verlaten en alle inhoud vrij te geven.",
     sv: "Ange föräldra-PIN för att lämna upptäckarläget och låsa upp allt innehåll.",
-    no: "Skriv inn foreldre-PIN-en for å gå ut av oppdagermodus og låse opp alt innhold."
+    no: "Skriv inn foreldre-PIN-en for å gå ut av utforskermodus og låse opp alt innhold."
   },
   "Gib zuerst die aktuelle Eltern-PIN ein, um eine neue festzulegen.": {
     fr: "Entre d’abord le PIN parental actuel pour en définir un nouveau.",
@@ -9782,7 +9915,7 @@ registerColocatedPhrases({
     fr: "Délicat en ce moment", es: "Difícil ahora mismo", it: "Difficile in questo momento", pl: "Teraz trudne",
     uk: "Зараз складно", ur: "ابھی مشکل", tr: "Şu an zorlayanlar", ar: "صعب حاليًا",
     nl: "Nu even lastig", sv: "Klurigt just nu",
-    no: "Vrient akkurat nå"
+    no: "Vanskelig akkurat nå"
   },
   "Gelöste Aufgaben: {n}": {
     fr: "Exercices réussis : {n}", es: "Ejercicios resueltos: {n}", it: "Esercizi risolti: {n}", pl: "Rozwiązane zadania: {n}",
@@ -10733,7 +10866,7 @@ registerColocatedPhrases({
     ar: "هذا التمرين مخفي في وضع المستكشف.",
     nl: "Deze oefening is verborgen in de ontdekkersmodus.",
     sv: "Den här övningen är dold i upptäckarläget.",
-    no: "Denne øvelsen er skjult i oppdagermodus."
+    no: "Denne øvelsen er skjult i utforskermodus."
   },
   "Zeit um – noch diese letzte Aufgabe.": {
     fr: "Temps écoulé – termine simplement ce dernier exercice.",
@@ -10785,7 +10918,7 @@ registerColocatedPhrases({
     ar: "تمارين هذه الخلطة مخفية في وضع المستكشف.",
     nl: "De oefeningen in deze mix zijn verborgen in de ontdekkersmodus.",
     sv: "Övningarna i den här mixen är dolda i upptäckarläget.",
-    no: "Øvelsene i denne miksen er skjult i oppdagermodus."
+    no: "Øvelsene i denne miksen er skjult i utforskermodus."
   },
   "{tasks} Aufgaben · {time}": {
     fr: "{tasks} exercices · {time}",
@@ -12408,7 +12541,7 @@ registerColocatedPhrases({
     ar: "مسار التعلّم هذا مخفي في وضع الاستكشاف.",
     nl: "Dit leerpad is verborgen in de Ontdekkersmodus.",
     sv: "Den här lärstigen är dold i upptäckarläget.",
-    no: "Denne læringsstien er skjult i oppdagermodus."
+    no: "Denne læringsstien er skjult i utforskermodus."
   },
   "Lernpfad teilen": {
     fr: "Partager le parcours",
@@ -16945,7 +17078,7 @@ registerColocatedPhrases({
     ar: "انقر نبضًا هادئًا وعدّ حتى ثمانية. هل يبقى منتظمًا؟",
     nl: "Tik een rustige puls en tel tot acht. Blijft hij gelijkmatig?",
     sv: "Tryck en lugn puls och räkna till åtta. Håller den sig jämn?",
-    no: "Bank en rolig puls og tell til åtte. Holder den seg jevn?"
+    no: "Klapp en rolig puls og tell til åtte. Holder den seg jevn?"
   },
   "Achte auf das nächste Geräusch: Steigt es, fällt es oder bleibt es gleich hoch?": {
     fr: "Écoute le prochain son : monte-t-il, descend-il ou reste-t-il à la même hauteur ?",
@@ -17372,7 +17505,8 @@ registerColocatedPhrases({
     ur: "یونی سن، میجر 3rd، ففتھ اور آکٹیو (چڑھتے، اترتے، ہارمونک اور بنیادی سُر کے پیڈ پر)",
     tr: "Birli, büyük üçlü, beşli ve oktav (Çıkıcı, İnici, Armonik ve Kök Ses Zemini)",
     ar: "تطابق، ثالثة كبيرة، خامسة وأوكتاف (صاعد، هابط، هارموني وفوق بساط النغمة الأساسية)",
-    sv: "Prim, stor ters, kvint och oktav (uppåt, nedåt, harmoniskt och grundtonsmatta)"
+    sv: "Prim, stor ters, kvint och oktav (uppåt, nedåt, harmoniskt och grundtonsmatta)",
+    no: "Prim, stor ters, kvint & oktav (oppover, nedover, harmonisk & grunntoneflate)"
   },
   "Ganz- oder Halbschluss": {
     fr: "Cadence parfaite ou demi-cadence",
@@ -17383,7 +17517,8 @@ registerColocatedPhrases({
     ur: "مکمل یا نصف کیڈنس",
     tr: "Tam ya da yarım kadans",
     ar: "قفلة تامة أم نصف قفلة",
-    sv: "Helkadens eller halvkadens"
+    sv: "Helkadens eller halvkadens",
+    no: "Helkadens eller halvkadens"
   },
   "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll": {
     fr: "Fin sur la tonique ou en suspens sur la dominante – état fondamental, majeur et mineur",
@@ -17394,7 +17529,8 @@ registerColocatedPhrases({
     ur: "ٹانک پر اختتام یا ڈومیننٹ پر کھلا – بنیادی حالت، میجر اور مائنر",
     tr: "Tonikte bitiş ya da dominantta açık kalış – kök durum, majör ve minör",
     ar: "نهاية على القرار أو مفتوحة على المسيطر – الوضع الأساسي، كبير وصغير",
-    sv: "Slut på tonikan eller öppet på dominanten – grundläge, dur och moll"
+    sv: "Slut på tonikan eller öppet på dominanten – grundläge, dur och moll",
+    no: "Slutt på tonika eller åpent på dominanten – grunnstilling, dur og moll"
   },
   "Ganz-, Halb- oder Trugschluss": {
     fr: "Parfaite, demi-cadence ou rompue",
@@ -17405,7 +17541,8 @@ registerColocatedPhrases({
     ur: "مکمل، نصف یا فریبی کیڈنس",
     tr: "Tam, yarım ya da aldatıcı kadans",
     ar: "تامة أم نصف أم خادعة",
-    sv: "Helkadens, halvkadens eller bedräglig kadens"
+    sv: "Helkadens, halvkadens eller bedräglig kadens",
+    no: "Hel-, halv- eller skuffende kadens"
   },
   "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten": {
     fr: "Trois types de cadences à l’état fondamental, majeur et mineur en tonalités simples",
@@ -17416,7 +17553,8 @@ registerColocatedPhrases({
     ur: "بنیادی حالت میں کیڈنس کی تین اقسام، آسان کلیدوں میں میجر اور مائنر",
     tr: "Kök durumda üç kadans türü, kolay tonalitelerde majör ve minör",
     ar: "ثلاثة أنواع من القفلات في الوضع الأساسي، كبير وصغير في سلالم سهلة",
-    sv: "Tre sluttyper i grundläge, dur och moll i lätta tonarter"
+    sv: "Tre sluttyper i grundläge, dur och moll i lätta tonarter",
+    no: "Tre kadenstyper i grunnstilling, dur og moll i lette tonearter"
   },
   "Alle vier Schlussarten mit Umkehrungen": {
     fr: "Les quatre cadences avec renversements",
@@ -17427,7 +17565,8 @@ registerColocatedPhrases({
     ur: "اُلٹاؤ کے ساتھ چاروں کیڈنس",
     tr: "Çevrimlerle dört kadans türü",
     ar: "القفلات الأربع مع الانقلابات",
-    sv: "Alla fyra sluttyper med omvändningar"
+    sv: "Alla fyra sluttyper med omvändningar",
+    no: "Alle fire kadenstyper med omvendinger"
   },
   "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten": {
     fr: "Parfaite, demi-cadence, rompue et plagale avec I⁶, ii⁶, quarte et sixte de cadence et V⁷ – les 12 tonalités",
@@ -17438,7 +17577,8 @@ registerColocatedPhrases({
     ur: "مکمل، نصف، فریبی اور پلیگل، I⁶، ii⁶، کیڈنشل سکس-فور اور V⁷ کے ساتھ – تمام 12 کلیدیں",
     tr: "I⁶, ii⁶, kadans altı-dörtlüsü ve V⁷ ile tam, yarım, aldatıcı ve plagal kadans – tüm 12 tonalite",
     ar: "تامة ونصف وخادعة وبلاغالية مع I⁶ وii⁶ والسادسة والرابعة القفلية وV⁷ – جميع السلالم الـ 12",
-    sv: "Helkadens, halvkadens, bedräglig och plagal kadens med I⁶, ii⁶, kvartsextförhållning och V⁷ – alla 12 tonarter"
+    sv: "Helkadens, halvkadens, bedräglig och plagal kadens med I⁶, ii⁶, kvartsextförhållning och V⁷ – alla 12 tonarter",
+    no: "Hel-, halv-, skuffende og plagal kadens med I⁶, ii⁶, kvartsekstforholdning og V⁷ – alle 12 tonearter"
   },
   "Kadenzakkorde mit Stellung": {
     fr: "Accords de cadence et renversements",
@@ -17449,7 +17589,8 @@ registerColocatedPhrases({
     ur: "کیڈنس کارڈز اور اُلٹاؤ",
     tr: "Kadans akorları ve çevrimleri",
     ar: "تآلفات القفلة وانقلاباتها",
-    sv: "Kadensackord med läge"
+    sv: "Kadensackord med läge",
+    no: "Kadensakkorder med stilling"
   },
   "Akkord und Umkehrung bestimmen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ u. a. an zufälliger Stelle, Dur und Moll": {
     fr: "Identifier l’accord et le renversement : I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. dans une mesure aléatoire, majeur et mineur",
@@ -17460,7 +17601,8 @@ registerColocatedPhrases({
     ur: "کارڈ اور اُلٹاؤ پہچانیں: I⁶، I⁶₄، ii⁶، ii⁶₅، V⁶، V⁶₅ وغیرہ بے ترتیب بار میں، میجر اور مائنر",
     tr: "Akoru ve çevrimi belirle: rastgele ölçüde I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ ve diğerleri, majör ve minör",
     ar: "حدّد التآلف والانقلاب: I⁶ وI⁶₄ وii⁶ وii⁶₅ وV⁶ وV⁶₅ وغيرها في مازورة عشوائية، كبير وصغير",
-    sv: "Bestäm ackord och omvändning: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på slumpad plats, dur och moll"
+    sv: "Bestäm ackord och omvändning: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på slumpad plats, dur och moll",
+    no: "Bestem akkord og omvending: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på tilfeldig sted, dur og moll"
   },
   "Stufe 4 • Stereobild & Panorama": {
     fr: "Niveau 4 • Image stéréo & panorama",
@@ -17471,7 +17613,8 @@ registerColocatedPhrases({
     ur: "لیول 4 • ساؤنڈ اسٹیج اور پینوراما",
     tr: "Seviye 4 • Ses Sahnesi ve Panorama",
     ar: "المستوى 4 • المجال الستيريو والبانوراما",
-    sv: "Nivå 4 • Stereobild och panorama"
+    sv: "Nivå 4 • Stereobild och panorama",
+    no: "Nivå 4 • Stereobilde & panorama"
   },
   "Instrumente im 7-Zonen-Stereobild voller Studio-Mixes orten": {
     fr: "Situer les instruments dans les 7 zones stéréo de mixages studio complets",
@@ -17482,7 +17625,8 @@ registerColocatedPhrases({
     ur: "مکمل اسٹوڈیو مکسز میں سازوں کو 7 اسٹیریو زونز میں پہچانیں",
     tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
     ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة",
-    sv: "Placera instrument i 7 stereozoner i kompletta studiomixar"
+    sv: "Placera instrument i 7 stereozoner i kompletta studiomixar",
+    no: "Plasser instrumenter i 7 stereosoner i fulle studiomikser"
   },
   "Einstieg ({lbl})": {
     fr: "Initiation ({lbl})",
@@ -17612,7 +17756,7 @@ registerColocatedPhrases({
     ar: "في القفلة البلاغالية تنتقل تحت المسيطرة إلى درجة القرار دون نغمة حساسة. هل تبدو النهاية هكذا؟",
     nl: "Bij een plagale cadens gaat de subdominant naar de tonica, zonder leidtoon. Klinkt het einde zo?",
     sv: "I en plagal kadens går subdominanten till tonikan utan ledton. Låter slutet så?",
-    no: "Ved plagal kadens går subdominanten til tonika, uten leietone. Høres slutten slik ut?"
+    no: "Ved plagal kadens går subdominanten til tonika, uten ledetone. Høres slutten slik ut?"
   },
   "Vergleiche nur die Lautstärke am Anfang und am Ende.": {
     fr: "Compare seulement le volume au début et à la fin.",

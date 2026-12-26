@@ -237,6 +237,15 @@ runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrunge
   appState.settings.language = "de";
   assert.equal(sb.midiToGermanNote(71, false), "H4");
   assert.equal(sb.midiToGermanNote(70, true), "B4");
+  // Norwegisch und Schwedisch: H/B wie im Deutschen, Endungen mit Doppel-s
+  for (const lang of ["no", "sv"]) {
+    appState.settings.language = lang;
+    assert.equal(sb.midiToGermanNote(71, false), "H4");
+    assert.equal(sb.midiToGermanNote(70, true), "B4");
+    assert.equal(sb.midiToGermanNote(66, false), "Fiss4");
+    assert.equal(sb.midiToGermanNote(63, true), "Ess4");
+  }
+  appState.settings.language = "de";
 
   assert.deepEqual(Array.from(sb.getLedgerLinesForStep(0)), []);
   assert.deepEqual(Array.from(sb.getLedgerLinesForStep(-2)), [-2]);

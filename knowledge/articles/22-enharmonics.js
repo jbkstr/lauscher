@@ -12,7 +12,7 @@ registerArticle({
     "es": "Enarmonía: ¿es Fa♯ lo mismo que Sol♭?",
     "it": "Enarmonia: Fa♯ è uguale a Sol♭?",
     "nl": "Enharmoniek: Is Fis hetzelfde als Ges?",
-    "no": "Enharmonikk: Er F♯ det samme som G♭?",
+    "no": "Enharmonikk: Er Fiss det samme som Gess?",
     "pl": "Enharmonia: czy Fis to to samo co Ges?",
     "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
     "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
@@ -680,7 +680,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>Lyttesjekk: Giss eller Ass?</h4>
-          <p>Den midterste akkorden inneholder den samme tangenten begge gangene. I a-moll er den tersen i E7 og trekker som leietone oppover mot A. I C-dur er den tersen i f-moll og synker nedover mot G.</p>
+          <p>Den midterste akkorden inneholder den samme tangenten begge gangene. I a-moll er den tersen i E7 og trekker som ledetone oppover mot A. I C-dur er den tersen i f-moll og synker nedover mot G.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Bare tonen</button>
           </div>
@@ -734,7 +734,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Noen orgler og cembali fra renessansen og barokken hadde derfor delte svarte tangenter. Sangere og strykere tilpasser fortsatt tonehøyden etter sammenhengen den dag i dag. I melodier rykker en leietone som Giss ofte enda nærmere målet sitt og blir høyere enn Ass.
+          Noen orgler og cembali fra renessansen og barokken hadde derfor delte svarte tangenter. Sangere og strykere tilpasser fortsatt tonehøyden etter sammenhengen den dag i dag. I melodier rykker en ledetone som Giss ofte enda nærmere målet sitt og blir høyere enn Ass.
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artikkelen om stemming →</button>

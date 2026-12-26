@@ -65,7 +65,7 @@ I18N_GROUPS = {
     "achievements": ["account"],
     "notation-terms": ["knowledge-detail", "exercise"],
 }
-LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|sv)"?\s*:')
+LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|no|sv)"?\s*:')
 
 
 def git(*args):

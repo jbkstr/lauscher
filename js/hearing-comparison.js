@@ -98,7 +98,7 @@ function formatHearingComparisonQuality(quality, topic = "majorMinor") {
 
 function formatHearingComparisonRootName(id) {
   const idx = ((Number(id) || 0) % 12 + 12) % 12;
-  const useGerman = ["de", "sv"].includes(state.settings?.language) && state.profile?.notation !== "intl";
+  const useGerman = ["de", "sv", "no"].includes(state.settings?.language) && state.profile?.notation !== "intl";
   const names = useGerman ? HEARING_COMPARISON_ROOT_NAMES_DE : HEARING_COMPARISON_ROOT_NAMES_EN;
   return localizeGermanNoteName(names[idx]);
 }

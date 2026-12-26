@@ -817,7 +817,7 @@ registerArticle({
               <span>16:15 · 15:8 · 45:32</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
-            <div class="spectrum-sub">Liten sekund, stor septim og tritonus støter sammen med raske svevinger – som haien i Haisommer eller leietonen rett før forløsningen.</div>
+            <div class="spectrum-sub">Liten sekund, stor septim og tritonus støter sammen med raske svevninger – som haien i Haisommer eller ledetonen rett før forløsningen.</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="TT">▶ Tritonus (45:32)</button>
               <button class="btn-tool" data-play-interval-harm="M7">▶ Stor septim (15:8)</button>

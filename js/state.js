@@ -792,7 +792,7 @@ class AppState {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
         it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
-        no: "Klingende & notert toneart for B♭-, E♭-, F-, A- & G-instrumenter",
+        no: "Klingende & notert toneart for B-, Ess-, F-, A- & G-instrumenter",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",

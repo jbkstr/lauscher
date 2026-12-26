@@ -197,19 +197,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <h3>Slik går en runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Se på det første tallet:</strong> Spørsmålet gjelder alltid det første, kraftige tallet. De svake tallene bak kommer etterpå.</li>
-        <li><strong>2. Svare:</strong> På trinn 1 trykker du på strengen, fra trinn 2 på tonen i klaviaturet. Oktaven spiller ingen rolle.</li>
+        <li><strong>2. Svare:</strong> På nivå 1 trykker du på strengen, fra nivå 2 på tonen i klaviaturet. Oktaven spiller ingen rolle.</li>
         <li><strong>3. Lytte:</strong> Etter riktig svar klinger tonen, og rekken flytter videre. Med <strong>Hør tone</strong> hører du den allerede på forhånd.</li>
         <li><strong>4. Feil:</strong> Scenen viser deg hvordan du teller frem til løsningen. Det samme stedet kommer tilbake senere.</li>
       </ul>
 
-      <h3>De fire trinnene</h3>
+      <h3>De fire nivåene</h3>
       <ul class="article-steps-list">
-        <li data-tab-instrument="guitar"><strong>Trinn 1, linje og streng:</strong> Øverst ligger den lyse e-strengen, nederst den dype E-strengen. Streng 1 er den lyseste.</li>
-        <li data-tab-instrument="bass"><strong>Trinn 1, linje og streng:</strong> Øverst ligger den lyse G-strengen, nederst den dype E-strengen. Streng 1 er den lyseste.</li>
-        <li><strong>Trinn 2, toner opptil 3. bånd:</strong> Tell oppover fra den åpne strengen, hvert bånd er én halvtone.</li>
-        <li><strong>Trinn 3, første posisjon med ♯ og ♭:</strong> Nå kommer alle toner opptil 4. bånd med.</li>
-        <li data-tab-instrument="guitar"><strong>Trinn 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den neste lysere åpne strengen, på G-strengen allerede det 4. båndet. I 12. bånd starter navnet på strengen på nytt.</li>
-        <li data-tab-instrument="bass"><strong>Trinn 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den neste lysere åpne strengen. I 12. bånd starter navnet på strengen på nytt.</li>
+        <li data-tab-instrument="guitar"><strong>Nivå 1, linje og streng:</strong> Øverst ligger den lyse e-strengen, nederst den dype E-strengen. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 1, linje og streng:</strong> Øverst ligger den lyse G-strengen, nederst den dype E-strengen. Streng 1 er den lyseste.</li>
+        <li><strong>Nivå 2, toner opptil 3. bånd:</strong> Tell oppover fra den åpne strengen, hvert bånd er én halvtone.</li>
+        <li><strong>Nivå 3, første posisjon med ♯ og ♭:</strong> Nå kommer alle toner opptil 4. bånd med.</li>
+        <li data-tab-instrument="guitar"><strong>Nivå 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den neste lysere åpne strengen, på G-strengen allerede det 4. båndet. I 12. bånd starter navnet på strengen på nytt.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den neste lysere åpne strengen. I 12. bånd starter navnet på strengen på nytt.</li>
       </ul>
 
       <div class="article-highlight-box">

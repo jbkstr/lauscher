@@ -18,7 +18,9 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Account 1 · Norwegisch musikdidaktisch prüfen** · Zweig `claude/project-thread-wdln5v` · Fertig: Fachbegriffe, Tonnamen, Übungsnamen, 418 fehlende Texte, Test für Tonnamen. Fehlt: Pull Request nach Ja des Nutzers. Danach sinnvoll: dieselben 418 Texte fehlen auf Niederländisch und erscheinen dort auf Englisch.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
