@@ -1977,6 +1977,144 @@ html.is-pinch-zoomed .view-container {
   box-shadow: none;
 }
 
+/* Geteilte Einstellungen (js/settings-share.js): Karte beim Empfänger & Schritt im Willkommens-Assistenten */
+.shared-settings-list {
+  margin: 0;
+  width: 100%;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.shared-settings-list.hidden {
+  display: none;
+}
+
+.shared-settings-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.shared-settings-row + .shared-settings-row {
+  border-top: 1px solid var(--border-soft);
+}
+
+.shared-settings-row dt {
+  color: var(--raccoon-mid);
+}
+
+.shared-settings-row dd {
+  margin: 0;
+  margin-inline-start: auto;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  text-align: end;
+}
+
+.shared-settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: start;
+}
+
+.shared-settings-app-hint {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  text-align: start;
+}
+
+.shared-settings-app-hint.hidden {
+  display: none;
+}
+
+.shared-settings-app-hint p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.welcome-step > .shared-settings-app-hint {
+  margin-top: 0.75rem;
+}
+
+#settingsShareCreateBtn,
+#settingsPasteLinkForm .btn-primary-action,
+#settingsReceiveApplyBtn {
+  min-height: 46px;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+#settingsShareForm .k-filter-pill {
+  min-height: 40px;
+}
+
+.shared-link-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.shared-link-status {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--status-err-text);
+  text-align: start;
+}
+
+.shared-link-status.hidden {
+  display: none;
+}
+
+.welcome-paste-link {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.welcome-paste-link .welcome-path-more-btn {
+  margin-top: 0;
+}
+
+.welcome-paste-link-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.welcome-paste-link-form.hidden {
+  display: none;
+}
+
+.welcome-paste-link-form .account-input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.welcome-paste-link-form .shared-link-status {
+  flex-basis: 100%;
+}
+
 .homework-start-explorer-hint {
   margin: 0;
   padding: 0.58rem 0.8rem;

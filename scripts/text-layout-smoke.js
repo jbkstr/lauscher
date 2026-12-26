@@ -337,6 +337,10 @@
       d.getElementById("welcomePathMoreBtn").click();
     });
     for (const n of [1, 2, 3]) welcome(`tour-${n}`, `welcomeStepBeginner${n}`, () => w.setWelcomeBeginnerIntroOptIn(true));
+    const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
+      path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
+    welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
+    welcome("paste-link", "welcomeStepProfile", () => d.getElementById("welcomePasteLinkBtn").click());
     welcome("stats", "welcomeStepStats");
     welcome("greet", "welcomeStepGreet");
 
@@ -691,6 +695,9 @@
         return shellRoots(d);
       }
     });
+
+    modal("settings-share:link", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(sharedSettings));
+    modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).

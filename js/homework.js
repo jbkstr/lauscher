@@ -444,6 +444,8 @@ function sanitizeHomeworkTitle(raw) {
 
 function sanitizeHomeworkPayload(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  // Geteilte Einstellungen (#set=…, js/settings-share.js) nutzen Teilen-Fenster, QR-Code und Link-Erkennung mit
+  if (isSharedSettingsPayload(raw)) return sanitizeSharedSettingsPayload(raw);
   if (isHomeworkPathPayload(raw)) {
     const path = getLearningPathById(raw.path);
     if (!path) return null;
@@ -532,6 +534,7 @@ function buildHomeworkPayloadFromSavedExercise(entry) {
 function encodeHomeworkHash(payload) {
   const clean = sanitizeHomeworkPayload(payload);
   if (!clean) return "";
+  if (isSharedSettingsPayload(clean)) return encodeSharedSettingsHash(clean);
   const params = new URLSearchParams();
   if (isHomeworkPathPayload(clean)) {
     params.set("path", clean.path);
@@ -596,13 +599,15 @@ function parseHomeworkHash(hashStr) {
     return sanitizeHomeworkPayload({ mode, level, bpm });
   }
 
-  if (!stripped.startsWith("hw=")) return null;
-  let query = stripped.slice(3);
+  const isSettings = stripped.startsWith("set=");
+  if (!isSettings && !stripped.startsWith("hw=")) return null;
+  let query = stripped.slice(isSettings ? 4 : 3);
   if (!query || query.length > 512) return null;
-  // Manche Messenger encodieren das gesamte Fragment nach #hw= einmal zusätzlich
+  // Manche Messenger encodieren das gesamte Fragment nach #hw= bzw. #set= einmal zusätzlich
   if (!query.includes("=") && /%3d/i.test(query)) {
     try { query = decodeURIComponent(query); } catch (_) { return null; }
   }
+  if (isSettings) return parseSharedSettingsQuery(query);
 
   let params;
   try {
@@ -716,10 +721,12 @@ function getHomeworkLevelDisplay(hw) {
 }
 
 function getHomeworkSummaryTitle(hw) {
+  if (isSharedSettingsPayload(hw)) return tr("Einstellungen für Lauscher", "Settings for Lauscher");
   return isHomeworkPathPayload(hw) ? getLearningPathById(hw.path).title() : getHomeworkModeDisplayName(hw.mode);
 }
 
 function formatHomeworkSummaryChips(hw) {
+  if (isSharedSettingsPayload(hw)) return formatSharedSettingsChips(hw);
   if (!hw) return [];
   if (isHomeworkPathPayload(hw)) {
     const path = getLearningPathById(hw.path);
@@ -862,7 +869,7 @@ function saveHomeworkAsProfileMix(hw) {
 function clearHomeworkUrlHash() {
   if (typeof window === "undefined" || !window.location) return;
   const h = window.location.hash || "";
-  if (!h.startsWith("#hw=") && !h.startsWith("#mix=")) return;
+  if (!/^#(?:hw|mix|set)=/.test(h)) return;
   try {
     if (typeof window.history?.replaceState === "function") {
       const cleanUrl = `${window.location.pathname}${window.location.search}`;
@@ -983,9 +990,9 @@ function syncHomeworkShareSaveButton(hw) {
   const btn = document.getElementById("homeworkShareSaveBtn");
   const labelEl = document.getElementById("homeworkShareSaveBtnLabel");
   if (!btn) return;
-  const isPath = isHomeworkPathPayload(hw);
-  btn.classList.toggle("hidden", isPath);
-  const alreadySaved = Boolean(!isPath && hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
+  const canSave = !isHomeworkPathPayload(hw) && !isSharedSettingsPayload(hw);
+  btn.classList.toggle("hidden", !canSave);
+  const alreadySaved = Boolean(canSave && hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
   btn.disabled = alreadySaved;
   btn.classList.toggle("is-saved", alreadySaved);
   const text = alreadySaved
@@ -1003,8 +1010,15 @@ function openHomeworkShareModal(payload = null) {
   setHomeworkShareInfoExpanded(false);
   syncHomeworkShareSaveButton(hw);
   const isPath = isHomeworkPathPayload(hw);
+  const isSettings = isSharedSettingsPayload(hw);
   const saveIntro = document.getElementById("homeworkShareSaveIntro");
-  if (saveIntro) saveIntro.classList.toggle("hidden", isPath);
+  if (saveIntro) saveIntro.classList.toggle("hidden", isPath || isSettings);
+  if (isSettings) {
+    const heading = document.getElementById("homeworkShareTitle");
+    const intro = document.getElementById("homeworkShareIntro");
+    if (heading) heading.textContent = getStaticI18nText("settings.shareTitle");
+    if (intro) intro.textContent = tr("Wer den QR-Code scannt oder den Link öffnet, sieht zuerst, was sich ändert, und entscheidet dann selbst. Name, Übungsstand und Ergebnisse stecken nicht im Link. Ist Lauscher als App installiert, lässt sich der Link dort unter Einstellungen → „Link einfügen“ einsetzen.", "Anyone who scans the QR code or opens the link first sees what will change and then decides. The link does not contain names, progress or results. If Lauscher is installed as an app, the link can be used there under Settings → “Paste link”.");
+  }
   if (isPath) {
     const heading = document.getElementById("homeworkShareTitle");
     const intro = document.getElementById("homeworkShareIntro");
@@ -1029,7 +1043,7 @@ function openHomeworkShareModal(payload = null) {
   }
   if (qrWrap) {
     const qrSvg = renderQrCodeSvg(url, {
-      ariaLabel: isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
+      ariaLabel: isSettings ? tr("QR-Code für diese Einstellungen", "QR code for these settings") : isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
         ? tr("QR-Code für diese Hausaufgabe", "QR code for this homework")
         : tr("QR-Code für diese Übung", "QR code for this exercise")
     });
@@ -1046,8 +1060,10 @@ function openHomeworkShareModal(payload = null) {
     shareBtn.classList.toggle("hidden", !canNativeShare);
   }
 
+  const prevModal = getOpenModalName();
   setModalVisibility("homeworkShare");
-  pushAppHistory("homeworkShare");
+  if (prevModal) replaceAppHistory("homeworkShare");
+  else pushAppHistory("homeworkShare");
 }
 
 function openHomeworkShareForLearningPath(pathId, stageNumber) {
@@ -1074,7 +1090,7 @@ async function copyHomeworkShareLink() {
   if (!url) return;
   const copied = typeof copyTextToClipboard === "function" ? await copyTextToClipboard(url) : false;
   if (copied) {
-    const toastMsg = isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
+    const toastMsg = isSharedSettingsPayload(_activeHomeworkShareData) ? tr("Link kopiert", "Link copied") : isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
       ? tr("Hausaufgaben-Link kopiert", "Homework link copied")
       : tr("Übungs-Link kopiert", "Exercise link copied");
     showAppToast(`✓ ${toastMsg}`, "success");
@@ -1091,10 +1107,11 @@ async function triggerHomeworkNativeShare() {
   const hw = _activeHomeworkShareData;
   const isPath = isHomeworkPathPayload(hw);
   const modeLabel = getHomeworkSummaryTitle(hw);
-  const title = isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
+  const isSettings = isSharedSettingsPayload(hw);
+  const title = isSettings ? modeLabel : isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
     ? tr("Lauscher Hausaufgabe", "Lauscher Homework")
     : tr("Lauscher Übung", "Lauscher Exercise");
-  const text = isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
+  const text = isSettings ? [hw.title, modeLabel].filter(Boolean).join(" · ") : isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
 
   const sharePlugin = typeof getCapacitorNativePlugin === "function" ? getCapacitorNativePlugin("Share") : null;
   try {
@@ -1112,7 +1129,10 @@ async function triggerHomeworkNativeShare() {
   await copyHomeworkShareLink();
 }
 
-function openHomeworkStartModal(hw) {
+function openHomeworkStartModal(hw, { fromUrl = false } = {}) {
+  if (isSharedSettingsPayload(hw)) return openSettingsReceiveModal(hw, { fromUrl });
+  // Schon beim Öffnen leeren: Beim Schließen führt „Zurück“ sonst auf die Adresse mit dem Link, und die Karte ginge wieder auf
+  if (fromUrl) clearHomeworkUrlHash();
   const clean = sanitizeHomeworkPayload(hw);
   if (!clean) return false;
   _activeHomeworkStartData = clean;
@@ -1168,8 +1188,10 @@ function openHomeworkStartModal(hw) {
       : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
   }
 
+  const prevModal = getOpenModalName();
   setModalVisibility("homeworkStart");
-  pushAppHistory("homeworkStart");
+  if (prevModal) replaceAppHistory("homeworkStart");
+  else pushAppHistory("homeworkStart");
   return true;
 }
 
@@ -1188,7 +1210,20 @@ function consumePendingHomeworkIfAny() {
   if (!_pendingHomeworkFromUrl) return false;
   const hw = _pendingHomeworkFromUrl;
   _pendingHomeworkFromUrl = null;
-  return openHomeworkStartModal(hw);
+  return openHomeworkStartModal(hw, { fromUrl: true });
+}
+
+/** Eingefügter Übungs-Link im Willkommens-Assistenten: Die Karte erscheint nach dem Einrichten. */
+function keepHomeworkForLater(hw) {
+  _pendingHomeworkFromUrl = hw;
+}
+
+/** Geteilte Einstellungen aus dem Link für den Willkommens-Assistenten (Übungen bleiben bis zum Ende liegen). */
+function takePendingSharedSettings() {
+  if (!isSharedSettingsPayload(_pendingHomeworkFromUrl)) return null;
+  const payload = _pendingHomeworkFromUrl;
+  _pendingHomeworkFromUrl = null;
+  return payload;
 }
 
 function hasPendingHomeworkFromUrl() {
@@ -1197,6 +1232,7 @@ function hasPendingHomeworkFromUrl() {
 
 function initHomeworkControls() {
   syncHomeworkRoleCopy();
+  initSettingsShareControls();
   document.getElementById("shareHomeworkHeaderBtn")?.addEventListener("click", () => {
     openHomeworkShareModal();
   });
@@ -1285,7 +1321,7 @@ function initHomeworkControls() {
   if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
     window.addEventListener("hashchange", () => {
       const hw = parseHomeworkHash(window.location.hash);
-      if (hw) openHomeworkStartModal(hw);
+      if (hw) openHomeworkStartModal(hw, { fromUrl: true });
     });
   }
 }

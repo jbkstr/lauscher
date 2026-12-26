@@ -149,6 +149,10 @@ const SUITES = {
     title: "Hausaufgaben- & Mix-Links, QR-Code",
     files: ["js/homework.js"]
   },
+  "settings-share": {
+    title: "Einstellungen teilen, übernehmen & Link einfügen",
+    files: ["js/settings-share.js", "js/homework.js", "js/onboarding.js", "js/explorer.js"]
+  },
   "explorer": {
     title: "Entdecker-Modus & Eltern-PIN",
     files: ["js/explorer.js"]

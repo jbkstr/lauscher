@@ -1949,6 +1949,38 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
+/* „Einstellungen teilen“ & „Link einfügen“ (js/settings-share.js) */
+#settingsBackdrop .settings-share-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+/* Die Liste der Lernpfade klappt über den Kartenrand hinaus */
+#settingsBackdrop .settings-share-form .settings-card.has-dropdown {
+  overflow: visible;
+}
+
+#settingsBackdrop .settings-share-label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-share-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 #settingsBackdrop .settings-block {
   display: flex;
   flex-direction: column;

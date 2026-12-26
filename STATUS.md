@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 110 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 111 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Einstellungen teilen per QR-Code und Link (in allen 13 Sprachen), „Link einfügen“ für die installierte App, geteilte Einstellungen beim ersten Start, Datenschutztext ergänzt | [111](https://github.com/jbkstr/lauscher/pull/111) |
 | 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | [110](https://github.com/jbkstr/lauscher/pull/110) |
 | 26.12.2026 | Codex | Rauchglas und höhere Leiste in Menü, Übungen und Einsingen (auf allen Geräten getestet) | [109](https://github.com/jbkstr/lauscher/pull/109) |
 | 26.12.2026 | Account 1 | Anzeigefehler: Pfeile in Urdu und Arabisch in Leserichtung, Lernpfad und polnische Startseite auf sehr schmalen Handys, ukrainisches Datum | [108](https://github.com/jbkstr/lauscher/pull/108) |
 | 26.12.2026 | Account 1 | Prüfungen und Farbdesigner: Auswahlfelder im App-Design, damit gibt es keine Systemlisten mehr | [107](https://github.com/jbkstr/lauscher/pull/107) |
-| 26.12.2026 | Account 1 | Griffbrett: Auswahl für Stimmung und Basston im App-Design statt der Systemliste | [106](https://github.com/jbkstr/lauscher/pull/106) |
 
 ## Gerade in Arbeit
 
@@ -24,6 +24,7 @@ Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests]
 
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
+- [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 
 ## Offene Punkte
