@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "fr": "Mode d’emploi • Notation & Lecture de notes",
     "es": "Instrucciones • Notación & lectura de notas",
     "it": "Istruzioni • Notazione & lettura delle note",
+    "nl": "Uitleg • Notatie & noten lezen",
     "pl": "Instrukcja • Czytanie nut",
     "tr": "Rehber • Notasyon & Nota Okuma",
     "uk": "Як це працює • Нотна грамота",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "fr": "Comment fonctionne l’entraînement à la lecture de notes",
     "es": "Cómo funciona el entrenamiento de lectura de notas",
     "it": "Come funziona l’allenamento di lettura delle note",
+    "nl": "Zo werkt de notenleestraining",
     "pl": "Jak działa trening czytania nut",
     "tr": "Nota okuma çalışması nasıl işler?",
     "uk": "Як працює тренування читання з листа",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "fr": "Lis des notes, des intervalles et des accords dans différentes clés, écris-les toi-même et note ce que tu entends.",
     "es": "Lee notas, intervalos y acordes en distintas claves, escríbelos tú y anota lo que oyes.",
     "it": "Leggi note, intervalli e accordi in varie chiavi, scrivili tu e annota ciò che senti.",
+    "nl": "Lees noten, intervallen en akkoorden in verschillende sleutels, schrijf ze zelf en noteer op gehoor wat je hoort.",
     "pl": "Czytaj nuty, interwały i akordy w różnych kluczach, zapisuj je samodzielnie i notuj to, co słyszysz.",
     "tr": "Farklı anahtarlarda nota, aralık ve akor oku, bunları kendin yaz ve duyduklarını notaya dök.",
     "uk": "Читай ноти, інтервали й акорди в різних ключах, записуй їх самостійно й нотуй те, що чуєш.",
@@ -263,6 +266,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Comandi audio, solo ascolto &amp; esame</h4>
         <p>Sopra le risposte, <strong>Suono della nota: sì/no</strong> silenzia del tutto l’audio per leggere a prima vista in silenzio. Sotto, <strong>▶ Ascolta la nota</strong> / <strong>▶ Ascolta l’accordo</strong> offre un riferimento opzionale nella pratica libera, mentre nell’<strong>Esame di categoria</strong> il pulsante diventa <strong>▶ Riferimento</strong> (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) per non svelare la soluzione. A destra, <strong>Solo ascolto</strong> avanza con lettura automatica secondo il <strong>Tempo</strong> scelto (da <em>molto lento</em> a <em>molto veloce</em>).</p>
+      </div>
+    `,
+    nl: `
+      <h3>Noten lezen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Losse noten:</strong> In de <strong>Vioolsleutel</strong>, <strong>Bassleutel</strong>, <strong>Altsleutel</strong>, <strong>Tenorsleutel</strong>, <strong>Gemengde sleutels</strong> (wisselt elke 3 noten met een kleine sleutelaanduiding) en het tweeregelige <strong>Dubbele notensysteem</strong> (viool- + bassleutel verbonden door een piano-accolade) markeert de meest linkse strook de doelnoot. Speel deze op het klavier hieronder om het juiste octaaf te horen en door te gaan.</li>
+        <li><strong>Akkoorden lezen:</strong> Gestapelde drieklanken en septiemakkoorden verschijnen op de notenbalk. In plaats van losse toetsen kies je passende <strong>akkoordsymbool-tegels</strong> (bijv. <code>E, Em, E7, Esus4</code>): Niveau 1 (Drieklanken in vioolsleutel), Niveau 2 (Drieklanken in bassleutel), Niveau 3 (Omkeringen in beide sleutels) en Niveau 4 (Alle typen &amp; septiemakkoorden).</li>
+        <li><strong>Intervallen lezen:</strong> Melodische noten staan naast elkaar, harmonische noten boven elkaar. Tel beide noten mee. Vanaf niveau 3 benoem je ook de hoedanigheid. Willekeurige toonsoorten wisselen na acht paren.</li>
+        <li><strong>Van blad lezen met voortekens:</strong> Lees hele frasen met kruisen of mollen aan het begin van de notenbalk.</li>
+        <li><strong>Van blad zingen:</strong> Je hoort de eerste noot en zingt de noten in je eigen tempo. De microfoon controleert de toonhoogtes.</li>
+        <li><strong>Foute keuzes &amp; Overslaan:</strong> Foute toetsen of tegels worden als fout gemarkeerd en zetten de reeks stil, zodat je rustig de positie op de notenbalk, de sleutel of de omkering kunt controleren. Tik op <strong>Overslaan</strong> om het antwoord te zien en verder te gaan.</li>
+      </ul>
+
+      <h3>Noten schrijven</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intervallen schrijven:</strong> Tik de tweede noot op de notenbalk, kies het voorteken en controleer het.</li>
+        <li><strong>Akkoorden schrijven:</strong> Zet de ontbrekende noten in nauwe ligging boven de bas. Om een noot te wijzigen, selecteer je deze hieronder.</li>
+      </ul>
+
+      <h3>Dictees</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodiegaten:</strong> Luister naar de hele melodie, kies een lege plek en tik de toonhoogte op de notenbalk. Het ritme is gegeven.</li>
+        <li><strong>Ritme noteren:</strong> Schrijf elke maat vrij op de ritmeregel, met nootwaarden, rusten, punteringen, overbindingen en triolen.</li>
+        <li><strong>Vrij melodiedictee:</strong> Kies een nootwaarde en tik de toonhoogte op de notenbalk. Hier noteer je zowel het ritme als de noten zelf.</li>
+        <li><strong>Tweestemmig dictee:</strong> Twee stemmen klinken samen. Eerst noteer je er één, later allebei.</li>
+      </ul>
+
+      <h3>Muziektheorie en tabulatuur</h3>
+      <ul class="article-steps-list">
+        <li><strong>Toonsoort bepalen:</strong> Lees de toonsoort af aan de voortekens. Dezelfde voortekening kan voor majeur of mineur staan.</li>
+        <li><strong>Toonladder herkennen:</strong> De halve tonen verraden het type.</li>
+        <li><strong>Maatsoort lezen:</strong> Elke haak markeert één tel. Zo heeft 2/2 (alla breve) twee tellen van een halve noot en 4/4 vier tellen van een kwartnoot.</li>
+        <li><strong>Symbolen &amp; aanwijzingen:</strong> Dynamiek, tempo, articulatie, versieringen en navigatietekens zoals <strong>Segno</strong> en <strong>Coda</strong>. Om ze op te zoeken open je <strong>Voordrachtstekens &amp; symbolen</strong> in de kennishub, met audiovoorbeelden.</li>
+        <li><strong>Tabulatuur:</strong> Lees cijfers en akkoorden voor gitaar en bas, plaats vingerzettingen en noteer frasen op gehoor. Hiervoor zijn aparte handleidingen beschikbaar.</li>
+      </ul>
+
+      <h3>Moeilijkheidsgraden &amp; vaste voortekens</h3>
+      <ul class="article-steps-list">
+        <li><strong>Losse noten:</strong> Niveau 1 (5 notenbalklijnen &amp; 4 tussenruimten), Niveau 2 (<code>±2 Ledger Lines</code>), Niveau 3 (<code>±3 Ledger Lines</code>) en Niveau 4 met toevallige kruisen/mollen (<code>♯</code>/<code>♭</code>) of <strong>herstellingstekens (<code>♮</code>)</strong> wanneer een toonsoort actief is — in internationale (<code>B / B♭ / F♯</code>) of Duitse notatie (<code>H / B / Fis</code>).</li>
+        <li><strong>Vaste voortekens (1–6 ♯/♭):</strong> Kies een losse toonsoort of een wisselende selectie (Makkelijk, Gemiddeld, Alle 12) op de pagina Notatie of via de knop <strong>Toonsoort</strong> in de kopbalk. Kruisen en mollen staan net als in echte bladmuziek alleen bij de sleutel.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Audiobediening, Alleen luisteren &amp; Examen</h4>
+        <p>Boven het invoerveld kun je met <strong>Nootgeluid: Aan/Uit</strong> de weergave volledig dempen als je geluidloos van blad wilt lezen. Hieronder geeft <strong>▶ Noot beluisteren</strong> / <strong>▶ Akkoord beluisteren</strong> een optionele geluidshint bij vrij oefenen — in het <strong>Categorie-examen</strong> verandert dit in <strong>▶ Ankertoon</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) zodat het antwoord niet wordt verklapt. Rechts start <strong>Alleen luisteren</strong> automatisch van blad lezen op het door jou gekozen <strong>Tempo</strong> (<em>Zeer langzaam</em> tot <em>Zeer snel</em>).</p>
       </div>
     `,
     pl: `

@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "fr": "Mode d’emploi • Solfège",
     "es": "Instrucciones • Solfeo",
     "it": "Istruzioni • Solfeggio",
+    "nl": "Hoe het werkt • Solfège",
     "pl": "Instrukcja • Solfeż",
     "tr": "Rehber • Solfej",
     "uk": "Як це працює • Сольфеджіо",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "fr": "Comment fonctionne le solfège relatif (Do mobile)",
     "es": "Cómo funciona el solfeo relativo (Do móvil)",
     "it": "Come funziona il solfeggio relativo (Do mobile)",
+    "nl": "Zo werkt functionele solfège",
     "pl": "Jak działa solfeż funkcyjny",
     "tr": "Göreceli solfej (Hareketli Do) nasıl işler?",
     "uk": "Як працює функціональне сольфеджіо",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "fr": "Le solfège relatif (Movable-Do) forge l’oreille relative en majeur comme en mineur : vous apprenez à reconnaître chaque degré (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou chiffres) grâce à sa tension caractéristique au sein de la tonalité.",
     "es": "El solfeo relativo (Do móvil) forja el oído relativo en mayor y en menor: aprendes a reconocer cada grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o números) por su tensión característica dentro de la tonalidad.",
     "it": "Il solfeggio relativo (Do mobile) costruisce l’orecchio relativo in maggiore e in minore: impari a riconoscere ogni grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o numeri) dalla sua tensione caratteristica dentro la tonalità.",
+    "nl": "Solfège met verplaatsbare Do traint je relatieve gehoor in majeur en mineur: je leert elke toonladdertrap (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te of trapcijfers) te herkennen aan zijn kenmerkende spanning en oplossingsdrang binnen een toonsoort.",
     "pl": "Solfeż relatywny (ruchome Do) wyrabia prawdziwy słuch względny w dur i moll: uczysz się rozpoznawać każdy stopień gamy (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te lub cyfry) po jego charakterystycznym ciążeniu w tonacji.",
     "tr": "Göreceli solfej (Hareketli Do), majör ve minörde göreceli kulağı inşa eder: her dereceyi (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te veya rakamlar) ton içindeki karakteristik geriliminden tanımayı öğrenirsin.",
     "uk": "Релятивне сольфеджіо (рухоме Do) формує відносний слух у мажорі та мінорі: ти вчишся впізнавати кожен ступінь ладу (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te або цифри) за його унікальним тяжінням у тональності.",
@@ -173,6 +176,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Aiuti, cantare, etichette &amp; esame</h4>
         <p>In alto, <strong>Canta</strong> (con <em>pausa per canticchiare</em> opzionale) ti invita a cantare fino al Do / 1, accanto alla regolazione del <strong>Tempo (BPM)</strong>. Sopra la tastiera trovi il <strong>badge della tonalità</strong> (suona l’accordo di tonica maggiore o minore), <strong>Tonica (Do)</strong> e <strong>Ripeti</strong>. Sotto, il pulsante <strong>Loop</strong> ripete la nota ogni 3 secondi e <strong>Solo ascolto</strong> risolve automaticamente. Alterna tra <strong>Sillabe</strong> e <strong>Numeri</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) o <strong>Avanti automatico</strong> nelle <strong>Impostazioni</strong>, e affronta l’<strong>Esame di categoria</strong> (Maggiore, Minore, Metà, Maggiore e Minore alternati o Tonalità libera).</p>
+      </div>
+    `,
+    nl: `
+      <h3>Hoe elke ronde werkt</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Contextcadens:</strong> Een korte referentiecadens stemt je gehoor zuiver af op de toonsoort — <code>I – vi – IV – V</code> in majeur of <code>i – VI – iv – V</code> in mineur.</li>
+        <li><strong>2. Doeltrap:</strong> Na een korte pauze hoor je één losse toonladdertrap uit het actieve toonbereik.</li>
+        <li><strong>3. Speel het op het klavier:</strong> Alleen actieve tonen hebben een label (majeur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mineur: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>, of optioneel <em>trapnummers</em>), netjes omlijst door één randtoets aan elke kant; inactieve toetsen blijven gedimd.</li>
+        <li><strong>4. Stille fouten &amp; natuurlijke oplossing:</strong> Verkeerde toetsen worden stil gemarkeerd zodat je toongeheugen zuiver blijft. De juiste toets licht op en speelt automatisch de oplossing terug naar de tonica (<code>Do–Fa</code> omlaag, <code>Sol–Ti/Te</code> omhoog).</li>
+      </ul>
+
+      <h3>Trappen zingen</h3>
+      <p>Hier zing je zelf: na de cadens verschijnt er een toonladdertrap en die zing je met je stem. Lauscher luistert mee via de microfoon.</p>
+
+      <h3>Majeur, mineur &amp; eigen toonsoort (niveau-opbouw)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 &amp; 2 – Toonladderhelften (elk 4 tonen):</strong> Een rustige start met slechts 4 actieve toetsen — eerst de onderste helft <code>Do–Fa</code> en daarna de bovenste helft <code>Sol–Do</code> in een vaste toonsoort <code>C Major</code> of <code>C Minor</code>.</li>
+        <li><strong>Niveau 3 &amp; 4 – Volledige toonladder (1 octaaf):</strong> Alle 7 trappen in vast <code>C Major</code> / <code>C Minor</code> (niveau 3) of in een vaste willekeurige toonsoort voor de hele sessie (niveau 4).</li>
+        <li><strong>Niveau 5 &amp; 6 – Meerdere octaven:</strong> De doeltonen springen naar lagere of hogere octaven — in vast <code>C Major</code> / <code>C Minor</code> (niveau 5) of in een vaste willekeurige toonsoort (niveau 6).</li>
+        <li><strong>Niveau 7 &amp; 8 – Toonsoortwisselingen:</strong> Na elk goed antwoord moduleert de oefening naar een gloednieuwe toonsoort — eerst binnen 1 octaaf (niveau 7) en daarna over meerdere octaven (niveau 8).</li>
+        <li><strong>Volledig in majeur &amp; mineur:</strong> Alle niveaus zijn spiegelbeeldig beschikbaar voor zowel majeur als natuurlijk mineur.</li>
+        <li><strong>Eigen toonsoort (majeur &amp; mineur):</strong> Kies vrij voor majeur of mineur, een van de 12 toonsoorten (of willekeurig), het toonbereik (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Full Scale</code>) en het octaafregister — voor de start of op elk moment via de klikbare badge rechtsboven in de oefening.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hulpmiddelen, meezingen, notatie &amp; examen</h4>
+        <p>Bovenaan nodigt de knop <strong>Meezingen</strong> (optioneel met neuriepauze) je uit om terug te zingen naar Do / 1, met <strong>BPM</strong> er direct naast. Boven het klavier staan de <strong>toonsoort-badge</strong> (tik voor de majeur- of mineurdrieklank op de tonica), <strong>Tonica (Do)</strong> en <strong>Toon herhalen</strong>. Onderaan herhaalt de <strong>Loop-knop</strong> de doeltoon elke 3 seconden, en <strong>Alleen luisteren</strong> onthult en lost de toon automatisch op. Wissel op elk moment tussen <strong>Lettergrepen</strong> en <strong>Cijfers</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) of <strong>Automatisch volgende</strong> in de <strong>App-instellingen</strong> — en doe het <strong>Categorie-examen</strong> voor majeur, mineur, helften, majeur &amp; mineur gemengd, of je eigen toonsoort.</p>
       </div>
     `,
     pl: `

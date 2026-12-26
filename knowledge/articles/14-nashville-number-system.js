@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Le système numérique de Nashville",
     "es": "El sistema numérico de Nashville",
     "it": "Il sistema numerico di Nashville",
+    "nl": "Het Nashville-nummersysteem",
     "pl": "System liczbowy Nashville",
     "tr": "Nashville Sayı Sistemi",
     "uk": "Система цифр Нешвілла",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Comment de simples chiffres permettent à tout un groupe de transposer en un instant",
     "es": "Cómo los números en lugar de nombres de acordes permiten transponer en segundos",
     "it": "Come i numeri al posto dei nomi degli accordi permettono di trasporre in pochi secondi",
+    "nl": "Hoe trapcijfers een hele studioband binnen enkele seconden laten transponeren",
     "pl": "Jak cyfry zamiast nazw akordów pozwalają zespołowi transponować w kilka sekund",
     "tr": "Akor adları yerine rakamlar kullanarak saniyeler içinde transpoze etmek",
     "uk": "Як цифри замість назв акордів дозволяють гурту миттєво транспонувати пісню",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Studio & Pratique",
     "es": "Estudio y práctica",
     "it": "Studio e pratica",
+    "nl": "Studio & praktijk",
     "pl": "Studio i praktyka",
     "tr": "Stüdyo & pratik",
     "uk": "Студія та практика",
@@ -678,6 +681,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Apri strumento Nashville</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Apri traduttore di capotasto</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiopraktijk &amp; harmonieleer</span>
+        <h2>Het Nashville-cijfersysteem (Nashville Number System)</h2>
+        <p class="article-lead">
+          Stel je een opnamesessie voor: vijf muzikanten horen een nummer voor de allereerste keer, schrijven in drie minuten een blad vol cijfers als <strong>1 – 5 – 6- – 4</strong> op — en als de zanger roept: <em>“Laten we het een hele toon lager proberen!”</em>, verandert niemand ook maar één cijfer. Dat is de kracht van het <strong>Nashville Number System</strong>.
+        </p>
+
+        <h3>1. Hoe is het systeem ontstaan?</h3>
+        <p>
+          Het systeem ontstond aan het <strong>eind van de jaren 50 in Nashville</strong>, rond de beroemde <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. &amp; The Jordanaires (eind jaren 50):</strong> Als achtergrondzangers van Elvis Presley en talloze countrysterren kregen ze elke dag weer te maken met andere zangers en last-minute toonsoortwisselingen. Om vierstemmige zangpartijen razendsnel aan te passen, begon Neal Matthews akkoordtrappen te noteren als eenvoudige toonladdernummers in plaats van vaste letternamen.
+          </li>
+          <li>
+            <strong>Charlie McCoy &amp; de ritmesectie in de studio (jaren 60):</strong> Mondharmonicavirtuoos en multi-instrumentalist <strong>Charlie McCoy</strong> pakte het idee op en verfijnde het tot een complete schrijftaal voor ritmesecties (gitaar, bas, piano, pedal steel, drums). In strakke studiosessies van drie uur namen de legendarische sessiemuzikanten uit Nashville (het <em>Nashville A-Team</em>) vaak drie of vier nummers per sessie op zonder enige gedrukte bladmuziek.
+          </li>
+          <li>
+            <strong>Van studio-steno naar wereldstandaard:</strong> Omdat één enkel cijferblad direct in alle 12 toonsoorten werkt, verspreidde het systeem zich tot ver buiten de countrymuziek naar pop-, rock-, gospel-, worship- en livebands over de hele wereld.
+          </li>
+        </ul>
+
+        <h3>2. Hoe werkt het?</h3>
+        <p>
+          In plaats van vaste akkoordletters (zoals <em>G, C, D, Em</em>) nummer je de <strong>7 trappen van de majeurtoonladder</strong> van <strong>1 tot en met 7</strong>. De toonsoort staat maar één keer bovenaan de pagina (bijv. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — De drie majeurakkoorden (tonica, subdominant, dominant)</strong>
+              <span>Worden als gewone cijfers geschreven: in C-majeur zijn dat <strong>C (1)</strong>, <strong>F (4)</strong> en <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — De drie mineurakkoorden</strong>
+              <span>Een minteken (<strong>-</strong>) of <strong>m</strong> geeft mineur aan: in C-majeur dus <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> en <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — De verminderde trap (of 5/7)</strong>
+              <span>De 7e trap is van nature verminderd (in C-majeur: <strong>B°</strong>). In pop en country gebruiken studio’s in plaats daarvan heel vaak het slash-akkoord in eerste omkering <strong>5/7</strong> (G/B).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Cijfers vs. Romeinse cijfers (I – V – vi – IV)</h4>
+          <p>
+            Harmonisch betekenen <strong>I – V – vi – IV</strong> en <strong>1 – 5 – 6- – 4</strong> precies hetzelfde. Arabische cijfers winnen het in een drukke studio simpelweg op snelheid — ze zijn vlugger met de hand op te krabbelen en vanaf een schemerige lessenaar direct te onderscheiden (niemand haalt <code>4</code> en <code>6-</code> door elkaar, terwijl handgeschreven <code>iv</code> en <code>vi</code> gevaarlijk veel op elkaar lijken).
+          </p>
+        </div>
+
+        <h3>3. Belangrijkste notatiesymbolen (studio-steno)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Minteken (of m) = mineurakkoord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Slash = akkoord met een andere bastoon</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Onderstreept = 2 akkoorden in één maat (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Ruit = één keer aanslaan &amp; laten doorklinken</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Cirkel = verminderde drieklank</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = vooruitgeschoven inzet (syncope)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Eén cijfer = één hele maat:</strong> Als er <code>1  4  5  1</code> staat, krijgt elk akkoord een volledige maat (meestal 4 tellen).
+          </li>
+          <li>
+            <strong>Onderstreping = split bar (gedeelde maat):</strong> Twee cijfers samen onderstreept (<u>4 &nbsp; 5</u>) delen één maat (elk 2 tellen).
+          </li>
+          <li>
+            <strong>Mineurnummers in het NNS:</strong> Veel muzikanten in Nashville noteren ook nummers in mineur vanuit de <em>parallelle majeurtoonladder</em>. Een nummer in A-mineur staat dan vaak onder “Key: C” genoteerd als <strong>6- – 4 – 1 – 5</strong>, zodat bekende visuele patronen intact blijven.
+          </li>
+        </ul>
+
+        <h3>4. Veelvoorkomende studiokleuren &amp; slash-akkoorden</h3>
+        <p>
+          Naast de 7 diatonische akkoorden kom je deze zes studioklassiekers vrijwel dagelijks tegen in moderne country-, pop- en gospelschema’s (weergegeven in <strong>C-majeur</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — Eerste omkering met stijgende baslijn</strong>
+              <span>Verbindt <strong>1 → 1/3 → 4</strong> (C → C/E → F) vloeiend met een melodieuze baslijn omhoog (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — Gospel- &amp; popvoorhouding (9sus4)</strong>
+              <span>Warme, zwevende spanning vlak voor de oplossing naar huis — hét handelsmerk van klassieke pop- en soulballads.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B) — Leidtoon in de bas naar 1</strong>
+              <span>Vervangt in bands vaak de verminderde 7° en zorgt voor klassieke dalende baslijnen zoals <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭) — Geleend akkoord uit rock &amp; southern country</strong>
+              <span>Geleend uit mixolydisch (<strong>1 – ♭7 – 4 – 1</strong>), wat direct energie en swing geeft.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — De mineur-subdominant</strong>
+              <span>De overgang <strong>4 → 4- → 1</strong> (F → Fm → C) zorgt voor bitterzoete, filmische warmte.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-majeur in plaats van Dm) — Tussendominant → 5</strong>
+              <span>Zonder minteken genoteerd trekt de grote <strong>2</strong> met veel vaart richting het <strong>5</strong>-akkoord (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Bekijk het live in het interactieve diagram</h4>
+          <p>
+            In het <strong>Nashville Number System-hulpmiddel</strong> kun je elke van de 12 toonsoorten aantikken en alle trappen direct beluisteren — en gebruik de losse <strong>Capo-vertaler</strong> om klinkende toonsoort, capopositie en akkoordgrepen rechtstreeks om te rekenen:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Nashville-diagram openen</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Capo-vertaler openen</button>
         </div>
       </div>
     `,

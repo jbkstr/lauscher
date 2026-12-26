@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "fr": "Comment fonctionne « Tablature à l’oreille »",
     "es": "Cómo funciona «Tablatura de oído»",
     "it": "Come funziona «Tablatura a orecchio»",
+    "nl": "Zo werkt “Tab op gehoor”",
     "pl": "Jak działa „Tabulatura ze słuchu”",
     "tr": "“Kulaktan tab” nasıl işler?",
     "uk": "Як працює «Табулатура на слух»",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "fr": "Tu entends une courte phrase et tu cherches la tablature qui lui correspond. Tu repères ainsi un chiffre faux, même dans une tablature trouvée sur Internet.",
     "es": "Oyes una frase corta y compruebas qué tablatura coincide con ella. Así también notas si un número está mal en una tablatura de internet.",
     "it": "Senti una breve frase e controlli quale tablatura le corrisponde. Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
+    "nl": "Je hoort een korte frase en kijkt welke tab daarbij past. Zo merk je ook bij tabs van internet meteen of een cijfer niet klopt.",
     "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
     "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
@@ -173,6 +176,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Sentire bene le note gravi</h4>
         <p>Indossa preferibilmente le cuffie. L’altoparlante del telefono riproduce solo debolmente le note gravi del basso.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Luisteren:</strong> Tik op <strong>Afspelen</strong>. Alle drie de tabs beginnen op dezelfde plek. <strong>Eerste noot</strong> speelt alleen de eerste noot, <strong>Frase</strong> speelt alles nog eens.</li>
+        <li><strong>2. Vergelijken:</strong> Zoek de plekken waar de tabs van elkaar verschillen en luister daar heel goed.</li>
+        <li><strong>3. Antwoorden:</strong> Tik op de bijpassende tab. De frase klinkt daarna nog een keer en de markering loopt mee. Met een tik ga je meteen door.</li>
+        <li><strong>4. Fouten:</strong> Het afwijkende cijfer krijgt een kader. Met <strong>Jouw keuze</strong> en <strong>Gezocht</strong> hoor je ze allebei ter vergelijking. Dezelfde frase komt later nog eens terug.</li>
+      </ul>
+
+      <h3>De vier niveaus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, omhoog of omlaag:</strong> Drie of vier noten. Het gaat erom waar de melodie stijgt en waar hij daalt.</li>
+        <li><strong>Niveau 2, precies de juiste fret:</strong> Vijf noten. Eén cijfer zit er een of twee frets naast, of twee noten zijn omgewisseld.</li>
+        <li><strong>Niveau 3, riffs met ritme:</strong> Eén maat na vier zachte tikken vooraf. Stokken en balken laten zien welke noten kort zijn.</li>
+        <li><strong>Niveau 4, fouten vinden:</strong> Nu is er maar één tab, en één cijfer daarin klopt niet. Zoek de noot die anders klinkt. De eerste klopt altijd. Na een fout vergelijk je <strong>Zoals genoteerd</strong> met <strong>Zoals gespeeld</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Te snel?</h4>
+        <p>Zet het tempo wat lager. Meeneuriën helpt: als je een noot zingt, merk je makkelijker of de volgende hoger of lager ligt.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Lage tonen goed horen</h4>
+        <p>Zet bij voorkeur een koptelefoon op. Uit een telefoonspeaker klinken lage basnoten maar zachtjes.</p>
       </div>
     `,
     pl: `

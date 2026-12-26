@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Mode d’emploi • Gammes & Modes",
     "es": "Instrucciones • Escalas & modos",
     "it": "Istruzioni • Scale & modi",
+    "nl": "Hoe het werkt • Toonladders & modi",
     "pl": "Instrukcja • Skale i tryby",
     "tr": "Rehber • Diziler & Modlar",
     "uk": "Як це працює • Лади й гами",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Comment fonctionne l’entraînement aux gammes & modes",
     "es": "Cómo funciona el entrenamiento de escalas & modos",
     "it": "Come funziona l’allenamento su scale & modi",
+    "nl": "Zo werkt de training voor toonladders & modi",
     "pl": "Jak działa trening skal i trybów",
     "tr": "Dizi & mod çalışması nasıl işler?",
     "uk": "Як працює тренування ладів і гам",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Oubliez la mémorisation abstraite : écoutez chaque mode en pleine couleur musicale — sur une même fondamentale ou transposé dans d’autres tonalités, avec une nappe de cordes sur la fondamentale activable.",
     "es": "Olvida la memorización abstracta: escucha cada modo con todo su color musical, sobre una misma fundamental o transpuesto a otras tonalidades, con un colchón de cuerdas en la fundamental que puedes activar.",
     "it": "Dimentica la memorizzazione astratta: ascolta ogni modo in tutto il suo colore musicale — sulla stessa fondamentale o trasposto in altre tonalità — con un tappeto d’archi sulla fondamentale attivabile a piacere.",
+    "nl": "Sla het droge stampen van grepen op de toets over: hoor elke kerktoonladder in levendige muzikale kleur — verankerd op één grondtoon of getransponeerd naar andere toonsoorten, optioneel met een aangehouden strijkersklank op de grondtoon eronder.",
     "pl": "Zapomnij o mechanicznym wkuwaniu schematów: usłysz każdą skalę modalną po jej żywej barwie — od jednego wspólnego dźwięku bazowego lub w transpozycjach, z opcją stałej smyczkowej plamy podstawy.",
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
@@ -108,6 +111,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Tappeto di fondamentale, quinta di ancoraggio &amp; confronto</h4>
         <p>Ragiona in parallelo e non in relativo: confronta ogni modo sulla <strong>stessa fondamentale</strong>. Il pulsante <strong>«Tappeto di fondamentale: sì/no»</strong> aggiunge un tappeto d’archi continuo sotto il modo; tocca <strong>«Quinta di ancoraggio»</strong> (o la scheda a sinistra) in qualsiasi momento e confronta i due colori dopo un errore con <strong>La tua scelta</strong> e <strong>Cercato</strong>. <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong> sono inclusi.</p>
+      </div>
+    `,
+    nl: `
+      <h3>De oefeningen in vogelvlucht</h3>
+      <ul class="article-steps-list">
+        <li><strong>Modus / toonladder herkennen:</strong> Eerst klinkt een neutrale <strong>ankerkwint</strong> (grondtoon + kwint, bewust zonder terts), gevolgd door de stijgende 8-tonige toonladder: Niveau 1 behandelt 4 basismodi (<code>Ionian, Aeolian, Dorian, Mixolydian</code>), Niveau 2 behandelt alle 7 in <code>C</code>, en Niveau 3 wisselt van grondtoon.</li>
+        <li><strong>Karaktertoon &amp; klankkleur:</strong> Na de ankerkwint benadrukt een korte melodische wending de kenmerkende toon van elke modus (<code>♯4</code> lydisch, <code>♭7</code> mixolydisch, <code>♮6</code> dorisch, <code>♭2</code> frygisch, of de leidtoon <code>♯7</code> in <strong>harmonisch mineur</strong>) — verdeeld over majeurmodi (Niveau 1), mineurmodi (Niveau 2) en alle 7 + harmonisch mineur op willekeurige grondtonen (Niveau 3).</li>
+        <li><strong>Modale cadensen &amp; akkoordpendels:</strong> Hoor kenmerkende modale lussen van twee akkoorden (<code>i – IV</code> dorisch, <code>I – ♭VII</code> mixolydisch, <code>I – II</code> lydisch, <code>i – ♭II</code> frygisch) — beginnend met 4 standaard akkoordpendels in <code>C</code> (Niveau 1) tot alle 6 getransponeerde modale akkoordpendels (Niveau 2). Een akkoordpendel bestaat uit twee akkoorden die elkaar steeds afwisselen, waardoor de kleur van de modus hoorbaar wordt.</li>
+        <li><strong>Toonladders &amp; modi spelen:</strong> Speel de getoonde toonladder stap voor stap omhoog, op je eigen keyboard of op het klavier op het scherm. Majeur en mineur komen eerst, daarna de kerktoonladders, en vervolgens harmonisch en melodisch mineur en de pentatonische toonladders.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grondtoonklank, ankerkwint &amp; vergelijken</h4>
+        <p>Denk parallel, niet relatief: vergelijk modi vanaf <strong>dezelfde grondtoon</strong> (bijv. <strong>C-ionisch</strong> vs. <strong>C-mixolydisch</strong>). Schakel bovenaan <strong>“Grondtoonklank: Aan/Uit”</strong> in om onder elke opdracht een warme strijkersklank te laten doorklinken; tik op elk moment op <strong>“Ankerkwint”</strong> (of de linker kaart), en gebruik na een fout <strong>Jouw keuze</strong> en <strong>Gezocht</strong> om beide modi over precies die grondtoon te horen. <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> staan ook klaar.</p>
       </div>
     `,
     pl: `

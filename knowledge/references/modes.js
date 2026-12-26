@@ -180,6 +180,95 @@ registerRenderers("modes", {
     </article>
   `;
 },
+  nl: function renderModesReferenceHTML_NL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_NL
+    : MODES_ENCYCLOPEDIA_NL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Kernprincipe</span>
+        <span class="k-ratio-chip">Relatief vs. parallel</span>
+      </div>
+      <h4>Wat zijn modi precies?</h4>
+      <p>
+        Een <strong>modus</strong> ontstaat wanneer je precies dezelfde verzameling tonen gebruikt, maar een andere noot als rustpunt en <strong>thuisbasis (tonica)</strong> kiest. Blijf je strikt op de witte pianotoetsen (de tonen van C majeur), dan levert elke begintoon een eigen patroon van hele en halve toonsafstanden op: begin op <code>D</code> voor <em>dorisch</em>, <code>E</code> voor <em>frygisch</em>, <code>F</code> voor <em>lydisch</em>, <code>G</code> voor <em>mixolydisch</em>, <code>A</code> voor <em>eolisch</em> of <code>B</code> voor <em>lokrisch</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relatief (dezelfde toetsen)</h5>
+          <p>Handig voor het klavieroverzicht: “D dorisch gebruikt precies dezelfde toetsen als C majeur.” Voor je gehoor in het begin wel lastig, omdat C steeds als thuishaven probeert te klinken.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallel (dezelfde grondtoon!)</h5>
+          <p><strong>De sleutel voor gehoortraining:</strong> Speel alle 7 modi vanaf <code>C</code>! Nu verraadt één kenmerkende toon meteen de sfeer (bijv. <code>C → Fis</code> = lydisch, <code>C → Bes</code> = mixolydisch).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Het modale helderheidsspectrum</span>
+        <span class="k-ratio-chip">Helder → Donker</span>
+      </div>
+      <h4>Gesorteerd op helderheid (langs de kwintencirkel)</h4>
+      <p>
+        Orden de 7 kerktoonladders van helderst naar donkerst in plaats van trap 1–7, dan zakt er bij elke stap letterlijk <strong>één enkele toon een halve toon omlaag</strong> — precies volgens de kwintencirkel:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisch (♯4)</span>
+        <span class="mode-spec-chip">2. Ionisch</span>
+        <span class="mode-spec-chip">3. Mixolydisch (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisch (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisch (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisch (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Modi filteren">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_NL.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Majeurfamilie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mineurfamilie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mineurvarianten (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (voorbeeld op ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktertoon:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Stappenformule:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Toonladder (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkoordlus: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Songwriting &amp; modale harmonie</span>
+        <span class="k-ratio-chip">Het modale centrum vasthouden</span>
+      </div>
+      <h4>Modaal componeren zonder terug te glijden naar majeur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Ontwijk de tritonus van de hoofdtoonsoort:</strong> Binnen de tonen van C majeur vormen <code>F</code> en <code>B</code> de tritonus van G7, die het gehoor meteen terugtrekt naar C. Schrijf je in D dorisch of G mixolydisch? Vermijd dan om te blijven hangen op G7 → C, zodat je gekozen modus centraal blijft staan.</li>
+        <li><strong>Steun op modale lussen met twee akkoorden:</strong> In plaats van lange reeksen van vier akkoorden pendelen modale grooves rustig tussen het tonica-akkoord en het buurakkoord dat de <strong>karaktertoon</strong> benadrukt (bijv. <code>Cm – F</code> in C dorisch zet de heldere <code>A</code> in de schijnwerpers).</li>
+        <li><strong>Veranker met een pedaaltoon (drone):</strong> Een aangehouden open grondtoon + kwint in de bas legt je modale thuisbasis meteen vast — waardoor elke melodische kleur daarboven helder uitkomt.</li>
+      </ul>
+    </article>
+  `;
+},
   fr: function renderModesReferenceHTML_FR(familyFilter = "all") {
   const list = MODES_ENCYCLOPEDIA_FR.filter(m => familyFilter === "all" || m.family === familyFilter);
 

@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "pl", "uk", "ur", "tr", "ar")
+TARGET_LANGS = ("fr", "es", "it", "nl", "pl", "uk", "ur", "tr", "ar")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")
@@ -946,7 +946,7 @@ def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool =
     s_count = len(data["static"])
     achievements = data["achievements"]
     if p_count == 0 and s_count == 0 and not achievements:
-        print("✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen 10 Sprachen vollständig.")
+        print(f"✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen {len(ALL_LANGS)} Sprachen vollständig.")
         return 0
     print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys, {len(achievements)} Meilenstein-Texte.")
     by_target: dict[str, int] = {}
@@ -969,7 +969,7 @@ def cmd_extract(root: Path, filter_files: list[str], out_path: str | None, inclu
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – nichts zu exportieren.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – nichts zu exportieren.")
         return 0
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if out_path:
@@ -984,7 +984,7 @@ def cmd_prompt(root: Path, filter_files: list[str], out_path: str | None, includ
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – kein Prompt nötig.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – kein Prompt nötig.")
         return 0
     prompt_text = (
         "Du übersetzt UI-Texte für die Gehörbildungs- und Musiktheorie-App „Lauscher“.\n"

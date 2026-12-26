@@ -260,6 +260,135 @@ registerRenderers("vocals", {
     </article>
   `;
 },
+  nl: function renderVocalsReferenceHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">De menselijke stem</span>
+        <span class="k-ratio-chip">Het eerste instrument</span>
+      </div>
+      <h4>Hoe de menselijke stem geluid maakt</h4>
+      <p>Je stem brengt drie mechanisch-akoestische systemen samen in één levend instrument. Anders dan bij een gitaar of fluit verandert haar “klankkast” in milliseconden van vorm — en vormt ze tegelijkertijd toonhoogte, volume, boventoonrijkdom en klinkers en medeklinkers.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. De krachtbron (adem &amp; ademsteun)</strong>
+          Bij het inademen daalt het <em>middenrif</em> soepel om longruimte te creëren. Tijdens het zingen regelen buik- en tussenribspieren een constante <em>subglottische luchtdruk</em> (“ademsteun”), in plaats van de keel dicht te knijpen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. De trillingsbron (strottenhoofd &amp; stembanden)</strong>
+          In het strottenhoofd spannen zich twee elastische <em>stembanden</em>. Langsstromende lucht trekt ze zachtjes dicht en duwt ze pulsgewijs open (100–1.000 keer per seconde door het <em>Bernoulli-effect</em>), wat een ruwe, boventoonrijke grondklank oplevert.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. De resonator (aanzetstuk &amp; formanten)</strong>
+          Je keel-, mond- en neusholte filteren die grondklank. Door tong, kaak, lippen en zachte gehemelte te verplaatsen verschuiven akoestische resonantiepieken die <em>formanten</em> heten — zo verandert een warme “Oe” in een heldere “Ie”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. De zangersformant (~3.000 Hz)</strong>
+          Door het onderste deel van de keelholte te verwijden concentreren geschoolde klassieke zangers extra akoestische energie rond 2,8–3,2 kHz — precies waar het spectrum van een orkest inzakt — zodat één onversterkte operastem moeiteloos boven 80 instrumenten uitklinkt!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Koorakkoord op klinkers beluisteren</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registers &amp; technieken</span>
+        <span class="k-ratio-chip">Stemkleuren</span>
+      </div>
+      <h4>Stemregisters &amp; zangtechnieken</h4>
+      <p>Afhankelijk van welke spieren in het strottenhoofd actief zijn en of de volledige stembandmassa trilt of alleen de dunne buitenranden, verandert je stem compleet:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Borststem (modaal register, M1)</strong>
+          De volledige spiermassa van de stembanden trilt mee. Dit geeft een warme, stevige, boventoonrijke klank — ons natuurlijke spreekregister en de krachtige basis voor het lage en middengebied.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kopstem &amp; falset (M2)</strong>
+          De stembanden rekken zich uit en worden dunner, zodat vooral hun fijne buitenranden trillen. Dit levert een lichtere, fluitachtige, zwevende klank op (een vloeiende lyrische kopstem of een duidelijk luchtig <em>falset</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Gemengde stem (Mix / Voix mixte)</strong>
+          Slaat een soepele brug over de vocale <em>passaggio</em> (registerovergang). Een uitgebalanceerde spieractiviteit houdt het timbre verbonden van laag naar hoog zonder plotselinge overslag.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musical, gospel)</strong>
+          Neemt de krachtige volheid van de borststem mee omhoog de hoogte in met energieke ademsteun en heldere klinkervorming — een directe, krachtige klank, meestal tot ongeveer D5–F5 (vrouwen) of A4–C5 (mannen).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Een ontspannen, natuurlijke periodieke schommeling in toonhoogte en volume rond 5–7 Hz. Geeft warmte aan aangehouden noten en helpt een solostem helder los te komen in een ensemble.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; boventoonzang</strong>
+          Jazz-<em>scat</em> bootst blazerssolo’s na met ritmische lettergrepen (“shoo-be-doo”). Bij <em>boventoonzang (keelzang)</em> versterkt een nauwkeurige tongstand één enkele boventoon boven een grondtoon, zodat er twee tonen tegelijk klinken!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Koorzetting (SATB)</span>
+        <span class="k-ratio-chip">Stemgroepen &amp; stembereiken</span>
+      </div>
+      <h4>In het koor: SATB-stemgroepen &amp; stembereiken</h4>
+      <p>Gemengde koren wereldwijd volgen de <strong>SATB</strong>-indeling — van boven naar beneden genoemd naar de vier hoofdstemmen. Grote symfonische koren verdelen elke partij vaak verder in Divisi I (hoger) en II (lager), wat acht partijen oplevert: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopraan (S) • Gebruikelijk bereik C4–C6</strong>
+          De hoogste vrouwen- of kinderstem. Draagt meestal de hoofdmelodie, de hoogste harmonieën en geeft akkoorden een kristalheldere glans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Gebruikelijk bereik F3–E5</strong>
+          De lagere vrouwenstem (of contratenorpartij). Zorgt voor warme middenstemmen (tertsen, septiemen, rijke voorhoudingen) die dicht onder de melodie aansluiten.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Gebruikelijk bereik C3–A4</strong>
+          De hoge mannenstem (vaak genoteerd in de vioolsleutel, een octaaf lager klinkend!). Verbindt de boven- en onderstemmen met lyrische tegenmelodieën of stralende hoge tonen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • Gebruikelijk bereik E2–E4</strong>
+          De diepste mannenstem en het akoestische fundament van het koor. De bassen leggen de harmonische grondtoon vast — zodra de bassen zuiver staan, valt de rest van het akkoord vanzelf op zijn plek.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopraan, bariton &amp; contratenor</strong>
+          Drie belangrijke tussenstemmen: <em>mezzo</em> (A3–A5, rijke brug tussen sopraan en alt), <em>bariton</em> (G2–G4, de meest voorkomende mannentessituur) en <em>contratenor</em> (mannenaltbereik via geschoolde falset-/kopresonantie).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andere ensemblevormen</strong>
+          <em>Vrouwen- en kinderkoren (SSAA)</em> en <em>mannenkoren (TTBB / barbershop)</em> stapelen stemmen in nauwe harmonieën vol boventoonklank. Moderne <em>a-capellagroepen</em> voegen vocale percussie (beatboxing) toe in plaats van een drumstel.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Bereik sopraan</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Bereik alt</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Bereik tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament bas</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonatie &amp; luisteren</span>
+        <span class="k-ratio-chip">Reine stemming</span>
+      </div>
+      <h4>Waarom een a-capellakoor zuiverder kan klinken dan een piano</h4>
+      <p>Piano’s zijn gestemd in de <strong>12-toons gelijkzwevende stemming</strong>: hun grote tertsen staan ongeveer 14 cent te hoog (bijna een zevende van een halve toon) zodat alle twaalf toonsoorten bruikbaar blijven. Zangers zitten niet vast aan vaste frets of hamers.</p>
+      <p>Onbegeleid passen goede koorstemmen zich intuïtief aan naar zuivere <strong>reine frequentieverhoudingen</strong> (2:1 rein octaaf, 3:2 reine kwint, 5:4 grote terts). Zodra een grote terts zonder zwevingen in elkaar klikt, versterken gedeelde boventonen elkaar — en bloeit het hele akkoord plotseling voller en helderder open (“barbershop ring”).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stem voor stem opbouwen (bas → sop)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Volledig SATB-koorakkoord</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5-min. stemopwarming openen</button>
+      </div>
+    </article>
+  `;
+},
   fr: function renderVocalsReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

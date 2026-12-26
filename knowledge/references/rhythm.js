@@ -255,6 +255,130 @@ registerRenderers("rhythm", {
     </article>
   `;
 },
+  nl: function renderRhythmReferenceHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Puls &amp; maatsoorten</span>
+        <span class="k-ratio-chip">Metrum</span>
+      </div>
+      <h4>Wat elk muziekstuk in de maat samenhoudt</h4>
+      <p>
+        Bijna alle muziek ademt op een gelijkmatige hartslag: de <strong>puls (of tel)</strong>. Hoe snel die puls gaat, wordt gemeten in <strong>BPM</strong> (<em>Beats per Minute</em>, slagen per minuut). Een <strong>maatsoort</strong> groepeert die tellen in terugkerende maten — het duidelijkst voelbaar op de geaccentueerde <strong>eerste tel</strong>.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4-maat (Standaardmaat)</strong>
+          <span>Vier kwartnoten per maat (<strong>1</strong>–2–3–4). De ruggengraat van bijna alle pop, rock, hiphop en funk.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4-maat (Walsmaat)</strong>
+          <span>Drie kwartnoten per maat (<strong>1</strong>–2–3). Zwierig en ronddraaiend (<em>Blue Danube</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8-maat (Samengestelde tweedelige maat)</strong>
+          <span>Zes achtste noten gegroepeerd in twee rollende drietallen (<strong>1</strong>-2-3-<strong>4</strong>-5-6): het kenmerkende gevoel van meeslepende ballads (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4-maat (Onregelmatige maat)</strong>
+          <span>Asymmetrische groepering van 3 + 2 (of 2 + 3), beroemd van Dave Brubecks jazzklassieker <em>Take Five</em> en het thema van <em>Mission: Impossible</em>.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Standaard</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Wals</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Rollend</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Onregelmatig (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Nootwaarden &amp; onderverdelingen</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Hoe een enkele hartslag wordt opgedeeld</h4>
+      <p>
+        Terwijl de kickdrum de vaste hoofdpuls verankert, delen muzikanten elke tel op in kleinere stapjes (<strong>onderverdeling</strong>). Een <strong>punt</strong> direct achter een noot verlengt de duur ervan met de helft — zo ontstaan de typische ‘lang-kort’-sprongetjes.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Hele &amp; halve noten:</strong> Lange tonen die respectievelijk 4 tellen of 2 tellen aanhouden.</li>
+        <li><strong>Kwartnoten:</strong> Precies op elke hoofdpuls (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Achtste noten:</strong> Twee gelijke slagen per tel (<em>1-en – 2-en</em>).</li>
+        <li><strong>Triolen:</strong> Drie gelijke noten evenredig verdeeld over één tel (<em>1-tri-ool – 2-tri-ool</em>).</li>
+        <li><strong>Zestiende noten:</strong> Vier strakke slagen per tel (<em>1-e-en-a</em>) — de motor achter funkgrooves en trap-hihats.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Kwarten (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Achtsten (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Triolen (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Zestienden (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Het ritmewiel</span>
+        <span class="k-ratio-chip">9 patronen · 1 tel</span>
+      </div>
+      <h4>Hoor elke onderverdeling over dezelfde vaste puls</h4>
+      <p>
+        In het midden loopt de vaste kwartnootpuls. Tik op een willekeurig patroon aan de buitenkant om bij de volgende tel naadloos te wisselen – of zet de <strong>Auto-Tour</strong> met de klok mee aan.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove, backbeat &amp; swing</span>
+        <span class="k-ratio-chip">Onbeat vs. offbeat</span>
+      </div>
+      <h4>Waarom dezelfde 4/4-maat totaal anders kan grooven</h4>
+      <p>
+        Of een ritme stijf marcheert of je meteen laat meeknikken, hangt af van waar de accenten vallen:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Mars vs. backbeat (2 &amp; 4)</h5>
+          <p>Accentueer je tellen <strong>1 &amp; 3</strong>, dan klinkt het als een marskapel. Verplaats die snaredrumklap naar <strong>2 &amp; 4</strong> (de <em>backbeat</em>) en moderne pop, rock en soul zijn geboren!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Mars (1 &amp; 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Syncope &amp; swing / shuffle</h5>
+          <p>Een <strong>syncope</strong> verschuift de nadruk naar de onbetoonde ‘en’-tellen. Bij <strong>swing</strong> rollen achtste noten ongelijkmatig (ongeveer een verende 2:1-trioolverhouding in plaats van recht 1:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Gesyncopeerde groove</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swinggevoel</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Polyritmiek &amp; bekende nummers</span>
+        <span class="k-ratio-chip">3 tegen 2</span>
+      </div>
+      <h4>Twee klokken tegelijk + herkenbare voorbeelden</h4>
+      <p>
+        <strong>Polyritmiek</strong> legt twee contrasterende pulspatronen tegelijk over elkaar — het bekendst is <strong>3 tegen 2</strong> (het woodblock verdeelt de maat in 3 terwijl de bassdrum precies 2 gelijke slagen over dezelfde tijdspanne geeft). Weet je nog bij Fysica &amp; geluid? Diezelfde verhouding <code>3:2</code> klinkt bij toonhoogte als een reine kwint!
+      </p>
+      <div class="k-meta-box">
+        <strong>Onthoud maatsoorten met onvergetelijke nummers:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4-maat:</strong> “We Will Rock You” (Queen) • “Billie Jean” (Michael Jackson)</li>
+          <li><strong>3/4-maat:</strong> “Piano Man” (Billy Joel) • Klassieke Weense wals</li>
+          <li><strong>6/8-maat:</strong> “Nothing Else Matters” (Metallica) • “We Are the Champions” (Queen)</li>
+          <li><strong>5/4-maat:</strong> “Take Five” (Dave Brubeck) • “Mission: Impossible”</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Hoor “3 tegen 2”-polyritmiek</button>
+      </div>
+    </article>
+  `;
+},
   fr: function renderRhythmReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

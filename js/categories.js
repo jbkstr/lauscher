@@ -2048,11 +2048,11 @@ function buildIntervalCategoryCatalog() {
   ];
 
   const groupListen = tr("Hören", "Listening", {
-    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
+    fr: "Écoute", es: "Escucha", it: "Ascolto", nl: "Luisteren", pl: "Słuchanie",
     tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
   });
   const groupActiveFree = tr("Aktiv & Frei", "Active & Custom", {
-    fr: "Actif & libre", es: "Activo y libre", it: "Attivo e libero", pl: "Aktywne i własne",
+    fr: "Actif & libre", es: "Activo y libre", it: "Attivo e libero", nl: "Actief & Vrij", pl: "Aktywne i własne",
     tr: "Aktif ve serbest", uk: "Активно й вільно", ur: "فعال اور آزاد", ar: "نشط وحر"
   });
 
@@ -2335,11 +2335,11 @@ function renderIntervalIntonationSubpage(container, selectedIntItem) {
     `;
   }).join("");
   const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
-    fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria",
+    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", pl: "Teoria",
     tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
   }));
   const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
-    fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione",
+    fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione", nl: "Theorie: Intonatie",
     pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
     ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
   }));
@@ -2680,11 +2680,11 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
   ];
 
   const chordListenGroup = tr("Hören", "Listening", {
-    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
+    fr: "Écoute", es: "Escucha", it: "Ascolto", nl: "Luisteren", pl: "Słuchanie",
     tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
   });
   const chordActiveGroup = tr("Aktiv spielen", "Play Active", {
-    fr: "Jouer", es: "Tocar", it: "Suonare", pl: "Granie",
+    fr: "Jouer", es: "Tocar", it: "Suonare", nl: "Actief spelen", pl: "Granie",
     tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف"
   });
 
@@ -3656,11 +3656,11 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
 
   const rhythmListenGroup = tr("Hören & Takt", "Listening & Meter", {
-    fr: "Écoute & mesure", es: "Escucha y compás", it: "Ascolto e metro", pl: "Słuchanie i metrum",
+    fr: "Écoute & mesure", es: "Escucha y compás", it: "Ascolto e metro", nl: "Luisteren & Maat", pl: "Słuchanie i metrum",
     tr: "Dinleme ve ölçü", uk: "Слухання й такт", ur: "سننا اور تال", ar: "الاستماع والإيقاع"
   });
   const rhythmTapGroup = tr("Aktiv klopfen", "Tap Along", {
-    fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", pl: "Wystukiwanie",
+    fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", nl: "Actief meetikken", pl: "Wystukiwanie",
     tr: "Ritim vurma", uk: "Відстукування", ur: "تالی / ٹیپ", ar: "النقر الإيقاعي"
   });
   if (activeSection === "aural-pulse") return renderAuralLevels(container, activeSection);
@@ -4058,14 +4058,14 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
 // Beschriftungen der Fußkarte, auch auf Unterseiten mit eigener Fußkarte (Intonation, Tabulatur)
 function getHelpTheoryHeading() {
   return tr("Hilfe & Theorie", "Help & Theory", {
-    fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", pl: "Pomoc i teoria",
+    fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", nl: "Hulp & Theorie", pl: "Pomoc i teoria",
     tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية"
   });
 }
 
 function getTheoryExamplesLabel() {
   return tr("Theorie & Hörbeispiele", "Theory & audio examples", {
-    fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
+    fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio", nl: "Theorie & luistervoorbeelden",
     pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
     ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
   });
@@ -4083,7 +4083,7 @@ function appendCategoryPageFooter(container, categoryKey) {
     const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
     const footerHeading = hasExam
       ? tr("Prüfung & Wissen", "Exam & Theory", {
-        fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", pl: "Egzamin i teoria",
+        fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", nl: "Examen & Theorie", pl: "Egzamin i teoria",
         tr: "Sınav ve teori", uk: "Іспит і теорія", ur: "امتحان اور تھیوری", ar: "الاختبار والنظرية"
       })
       : getHelpTheoryHeading();
@@ -4241,12 +4241,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     interval: {
       refKey: "intervals",
       shortLabel: tr("Wissen: Intervalle", "Theory: Intervals", {
-        fr: "Théorie : Intervalles", es: "Teoría: Intervalos", it: "Teoria: Intervalli",
+        fr: "Théorie : Intervalles", es: "Teoría: Intervalos", it: "Teoria: Intervalli", nl: "Theorie: Intervallen",
         pl: "Teoria: Interwały", tr: "Teori: Aralıklar", uk: "Теорія: Інтервали",
         ur: "تھیوری: انٹرولز", ar: "النظرية: المسافات"
       }),
       openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
-        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →",
+        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →", nl: "Theoriemodule: Intervallen openen →",
         pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
         ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →"
       })
@@ -4254,12 +4254,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     chords: {
       refKey: "chords",
       shortLabel: tr("Wissen: Akkorde", "Theory: Chords", {
-        fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi",
+        fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi", nl: "Theorie: Akkoorden",
         pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
         ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات"
       }),
       openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
-        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →",
+        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →", nl: "Theoriemodule: Akkoorden openen →",
         pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
         ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →"
       })
@@ -4267,12 +4267,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     cadence: {
       refKey: "cadences",
       shortLabel: tr("Wissen: Kadenzen", "Theory: Cadences", {
-        fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze",
+        fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze", nl: "Theorie: Cadensen",
         pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
         ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات"
       }),
       openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
-        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →",
+        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →", nl: "Theoriemodule: Cadensen openen →",
         pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
         ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →"
       })
@@ -4280,12 +4280,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     solfege: {
       refKey: "solfege",
       shortLabel: tr("Wissen: Solfège", "Theory: Solfège", {
-        fr: "Théorie : Solfège", es: "Teoría: Solfeo", it: "Teoria: Solfeggio",
+        fr: "Théorie : Solfège", es: "Teoría: Solfeo", it: "Teoria: Solfeggio", nl: "Theorie: Solfège",
         pl: "Teoria: Solfeż", tr: "Teori: Solfej", uk: "Теорія: Сольфеджіо",
         ur: "تھیوری: سولفیج", ar: "النظرية: الصولفيج"
       }),
       openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
-        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →",
+        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →", nl: "Theoriemodule: Solfège openen →",
         pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
         ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →"
       })
@@ -4293,12 +4293,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     modes: {
       refKey: "modes",
       shortLabel: tr("Wissen: Modi", "Theory: Modes", {
-        fr: "Théorie : Modes", es: "Teoría: Modos", it: "Teoria: Modi",
+        fr: "Théorie : Modes", es: "Teoría: Modos", it: "Teoria: Modi", nl: "Theorie: Modi",
         pl: "Teoria: Skale i mody", tr: "Teori: Modlar", uk: "Теорія: Лади",
         ur: "تھیوری: موڈز", ar: "النظرية: الأنماط"
       }),
       openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
-        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →",
+        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →", nl: "Theoriemodule: Modi openen →",
         pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
         ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →"
       })
@@ -4306,12 +4306,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     melody: {
       refKey: "melody",
       shortLabel: tr("Wissen: Melodie", "Theory: Melody", {
-        fr: "Théorie : Mélodie", es: "Teoría: Melodía", it: "Teoria: Melodia",
+        fr: "Théorie : Mélodie", es: "Teoría: Melodía", it: "Teoria: Melodia", nl: "Theorie: Melodie",
         pl: "Teoria: Melodia", tr: "Teori: Melodi", uk: "Теорія: Мелодія",
         ur: "تھیوری: میلوڈی", ar: "النظرية: اللحن"
       }),
       openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
-        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →",
+        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →", nl: "Theoriemodule: Melodie & Songvorm openen →",
         pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
         ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →"
       })
@@ -4319,12 +4319,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     rhythm: {
       refKey: "rhythm",
       shortLabel: tr("Wissen: Rhythmus", "Theory: Rhythm", {
-        fr: "Théorie : Rythme", es: "Teoría: Ritmo", it: "Teoria: Ritmo",
+        fr: "Théorie : Rythme", es: "Teoría: Ritmo", it: "Teoria: Ritmo", nl: "Theorie: Ritme",
         pl: "Teoria: Rytm", tr: "Teori: Ritim", uk: "Теорія: Ритм",
         ur: "تھیوری: رِدھم", ar: "النظرية: الإيقاع"
       }),
       openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
-        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →",
+        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →", nl: "Theoriemodule: Ritme openen →",
         pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
         ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →"
       })
@@ -4332,12 +4332,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     notation: {
       refKey: "notation",
       shortLabel: tr("Wissen: Notation", "Theory: Notation", {
-        fr: "Théorie : Notation", es: "Teoría: Notación", it: "Teoria: Notazione",
+        fr: "Théorie : Notation", es: "Teoría: Notación", it: "Teoria: Notazione", nl: "Theorie: Notatie",
         pl: "Teoria: Notacja", tr: "Teori: Notasyon", uk: "Теорія: Нотація",
         ur: "تھیوری: نوٹیشن", ar: "النظرية: التدوين"
       }),
       openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
-        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →",
+        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →", nl: "Theoriemodule: Notatie openen →",
         pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
         ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
       })
@@ -4350,12 +4350,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     warmup: {
       refKey: "vocals",
       shortLabel: tr("Wissen: Stimme", "Theory: Voice", {
-        fr: "Théorie : Voix", es: "Teoría: Voz", it: "Teoria: Voce",
+        fr: "Théorie : Voix", es: "Teoría: Voz", it: "Teoria: Voce", nl: "Theorie: Stem",
         pl: "Teoria: Głos", tr: "Teori: Ses", uk: "Теорія: Голос",
         ur: "تھیوری: آواز", ar: "النظرية: الصوت البشري"
       }),
       openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
-        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →",
+        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →", nl: "Kennismodule: Zang & stem openen →",
         pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
         ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →"
       })
@@ -4363,12 +4363,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
     production: {
       refKey: "production",
       shortLabel: tr("Wissen: Produktion", "Theory: Production", {
-        fr: "Théorie : Production", es: "Teoría: Producción", it: "Teoria: Produzione",
+        fr: "Théorie : Production", es: "Teoría: Producción", it: "Teoria: Produzione", nl: "Theorie: Productie",
         pl: "Teoria: Produkcja", tr: "Teori: Prodüksiyon", uk: "Теорія: Продакшн",
         ur: "تھیوری: پروڈکشن", ar: "النظرية: الإنتاج"
       }),
       openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
-        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →",
+        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →", nl: "Kennismodule: Productie & mixen openen →",
         pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
         ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →"
       })

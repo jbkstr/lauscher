@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Pourquoi le dorien sonne-t-il comme Santana ?",
     "es": "¿Por qué el dórico suena a Santana?",
     "it": "Perché il dorico suona come Santana?",
+    "nl": "Waarom klinkt dorisch als Santana?",
     "pl": "Dlaczego skala dorycka brzmi jak Santana?",
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
     "uk": "Чому дорійський лад звучить як Сантана?",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Une seule note fait la différence : reconnaître les modes à leur note caractéristique",
     "es": "Una sola nota marca la diferencia: así reconoces los modos por su nota característica",
     "it": "Una sola nota fa la differenza: così riconosci i modi dalla loro nota caratteristica",
+    "nl": "Eén enkele noot maakt het verschil: zo herken je modi aan hun karakteristieke noot",
     "pl": "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Modes & Couleur",
     "es": "Modos y color",
     "it": "Modi e colore",
+    "nl": "Modi & klankkleur",
     "pl": "Skale modalne i barwa",
     "tr": "Modlar ve ses rengi",
     "uk": "Лади й звукове забарвлення",
@@ -483,6 +486,95 @@ registerArticle({
             <li><strong>Decidi prima maggiore o minore:</strong> La terza sopra la tonica dimezza subito le possibilità.</li>
             <li><strong>Attiva il tappeto di tonica:</strong> Su una tonica tenuta senti molto più chiaramente ogni attrito della nota caratteristica.</li>
             <li><strong>Canticchia la tonica:</strong> Nota quale suono ti sembra «estraneo, ma bello». È quasi sempre la nota caratteristica.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Modi horen</span>
+        <h2>Zeven kleuren uit dezelfde zeven tonen</h2>
+        <p class="article-lead">
+          Speel op een piano alleen de witte toetsen – één keer van C tot C, en één keer van D tot D. Het zijn precies dezelfde tonen, en toch klinkt de ene als een kinderliedje en de andere als Santana's <em>“Oye Como Va”</em>. De reden: als de grondtoon verschuift, verhuist het thuisgevoel mee en komen de halve toonsafstanden op andere plekken te liggen. Precies dat geeft elke modus zijn kleur.
+        </p>
+
+        <h3>De truc: vergelijk altijd met majeur of mineur</h3>
+        <p>
+          Niemand leert zeven toonladders op het gehoor uit het hoofd. Geoefende oren stellen in plaats daarvan twee vragen: <strong>Klinkt het grondakkoord als majeur of als mineur?</strong> En daarna: <strong>Welke ene toon wijkt af van normaal majeur of mineur?</strong> Die toon heet de <strong>karakteristieke toon</strong> – het is de hele persoonlijkheid van de modus.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydisch = majeur met ♯4</h5>
+            <p>De verhoogde kwart tilt majeur los van de grond: zwevend, vol verwondering, filmisch. Typerend voor de filmmuziek van John Williams, de begintune van <em>The Simpsons</em> en Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristieke wending</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Vamp I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydisch = majeur met ♭7</h5>
+            <p>De verlaagde septiem maakt majeur aards, ontspannen en rockachtig – zonder de dwingende leidtoon. Je hoort het in <em>“Sweet Home Alabama”</em>, <em>“Norwegian Wood”</em> en talloze rock- en folkriffs.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristieke wending</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorisch = mineur met ♮6</h5>
+            <p>De grote sext licht mineur op: cool, groovy, een tikje hoopvol. <em>“Oye Como Va”</em>, <em>“So What”</em> van Miles Davis en <em>“Scarborough Fair”</em> drijven erop.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karakteristieke wending</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Vamp i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygisch = mineur met ♭2</h5>
+            <p>De verlaagde secunde direct boven de grondtoon klinkt duister, Spaans en dreigend – flamenco en metalriffs zijn er dol op.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristieke wending</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Buren met maar één verschil</h3>
+        <p>De meeste verwarringen ontstaan tussen twee modi die maar in één enkele toon verschillen. Luister direct na elkaar naar de paren, telkens vanaf grondtoon C:</p>
+        <p><strong>Ionisch ↔ Lydisch:</strong> alleen de kwart (F of F♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lydisch</button>
+        </div>
+        <p><strong>Ionisch ↔ Mixolydisch:</strong> alleen de septiem (B of B♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-mixolydisch</button>
+        </div>
+        <p><strong>Eolisch ↔ Dorisch:</strong> alleen de sext (A♭ of A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisch</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-dorisch</button>
+        </div>
+        <p><strong>Eolisch ↔ Frygisch:</strong> alleen de secunde (D of D♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisch</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-frygisch</button>
+        </div>
+
+        <h3>Van helder naar donker</h3>
+        <p>
+          Zet je de zeven modi op volgorde van hoeveel tonen er verlaagd zijn ten opzichte van lydisch, dan ontstaat een ladder van de helderste naar de donkerste klank: <strong>Lydisch → Ionisch → Mixolydisch → Dorisch → Eolisch → Frygisch → Lokrisch</strong>. Elke stap naar rechts verlaagt precies één toon. Lokrisch staat helemaal onderaan: door de verminderde kwint heeft het geen stabiel grondakkoord en komt het bijna alleen voor in metal en jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Naar het naslagwerk Modi →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tips voor het oefenen met modi</h4>
+          <ul class="article-steps-list">
+            <li><strong>Kies eerst majeur of mineur:</strong> De terts boven de grondtoon halveert de keuzes meteen.</li>
+            <li><strong>Zet de grondtoon-drone aan:</strong> Boven een liggende grondtoon hoor je elke wrijving van de karakteristieke toon veel duidelijker.</li>
+            <li><strong>Neurie de grondtoon mee:</strong> Let op welke toon “vreemd, maar mooi” aanvoelt. Dat is bijna altijd de karakteristieke toon.</li>
           </ul>
         </div>
       </div>

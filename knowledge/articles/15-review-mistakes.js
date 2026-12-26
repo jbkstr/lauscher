@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Pourquoi mes erreurs reviennent-elles ?",
     "es": "¿Por qué vuelven mis errores?",
     "it": "Perché i miei errori ritornano?",
+    "nl": "Waarom komen mijn fouten steeds terug?",
     "pl": "Dlaczego moje błędy wracają?",
     "tr": "Hatalarım neden geri geliyor?",
     "uk": "Чому мої помилки повертаються?",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Comment Lauscher fait revenir ce que tu confonds – et pourquoi la répétition espacée est si efficace",
     "es": "Cómo Lauscher repite lo que confundes – y por qué la práctica espaciada funciona tan bien",
     "it": "Come Lauscher ripropone ciò che confondi – e perché la ripetizione distanziata funziona così bene",
+    "nl": "Hoe Lauscher terugbrengt wat je door elkaar haalt – en waarom gespreid oefenen zo goed werkt",
     "pl": "Jak Lauscher powtarza to, co mylisz – i dlaczego rozłożona w czasie nauka działa tak dobrze",
     "tr": "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
     "uk": "Як Lauscher повторює те, що ти плутаєш, – і чому розподілене в часі навчання так добре працює",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Apprentissage & Méthode",
     "es": "Aprendizaje y método",
     "it": "Apprendimento e metodo",
+    "nl": "Leren & methode",
     "pl": "Nauka i metoda",
     "tr": "Öğrenme ve yöntem",
     "uk": "Навчання й метод",
@@ -374,6 +377,73 @@ registerArticle({
           <li><strong>Non saltare gli errori:</strong> Dopo una risposta sbagliata usa i pulsanti di confronto A/B e ascolta consapevolmente entrambi i suoni.</li>
           <li><strong>Poco e spesso:</strong> Diverse sessioni brevi distribuite nella settimana si adattano perfettamente agli intervalli crescenti.</li>
           <li><strong>Ascoltare invece di tirare a indovinare:</strong> Un errore onesto aiuta più di un colpo di fortuna – mostra esattamente dove il tuo orecchio ha ancora bisogno di nutrimento.</li>
+        </ul>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Leren met systeem</span>
+        <h2>Je fouten zijn je persoonlijke oefenplan</h2>
+        <p class="article-lead">
+          Misschien is het je al opgevallen: je dacht net dat een kleine sext een grote sext was, en een paar opgaven later duikt precies die kleine sext weer op. Dat is geen toeval. Lauscher onthoudt wat je door elkaar haalt en blijft het terughalen tot het erin zit – zonder punten, zonder tellers, gewoon op de achtergrond.
+        </p>
+
+        <h3>Wat er achter de schermen gebeurt</h3>
+        <ul class="article-steps-list">
+          <li><strong>Eerst een korte pauze:</strong> Een verward onderdeel komt nooit meteen terug, maar op z’n vroegst 2–3 opgaven later. Zo moet je het echt herkennen in plaats van alleen je laatste antwoord te onthouden.</li>
+          <li><strong>Daarna met steeds grotere tussenpozen:</strong> Na het eerste goede antwoord wacht het 5–8 opgaven, daarna 8–11. Elke tussenpoos is iets langer – precies zo komt kennis in je langetermijngeheugen terecht.</li>
+          <li><strong>Tot het echt blijft hangen:</strong> Pas na 2 keer in één keer goed geldt het als geleerd. Heb je het vaker door elkaar gehaald, dan zijn er 3 keer nodig.</li>
+          <li><strong>Ook de andere kant:</strong> Het antwoord dat je per ongeluk koos, komt ook een keer voorbij. Een verwarring heeft altijd twee kanten – je oefent ze allebei.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Zo kan dat er in één oefenronde uitzien:</strong></div>
+          <div>Opgave 4: Je hoort de kleine sext als een grote sext. ✗</div>
+          <div>Opgave 7: De kleine sext komt terug – dit keer goed. ✓</div>
+          <div>Opgave 8: Ter vergelijking klinkt eenmaal de grote sext.</div>
+          <div>Opgave 14: Nog een keer de kleine sext – weer goed. ✓ Geleerd!</div>
+        </div>
+
+        <h3>Over meerdere dagen: je gewichten voor zwakke plekken</h3>
+        <p>
+          Het geheugen voor de lopende oefenronde werkt alleen zolang de app openstaat. Om te voorkomen dat lastige onderdelen na het opnieuw opstarten zomaar verdwijnen, houdt Lauscher ook kleine <strong>gewichten voor zwakke plekken</strong> bij: elke fout verhoogt het gewicht van een onderdeel, elk antwoord dat in één keer goed is verlaagt het. Bij de normale willekeurige selectie worden lastige kandidaten daardoor tot wel vier keer zo vaak gekozen.
+        </p>
+        <p>
+          En omdat vooruitgang echt is, vervagen de gewichten vanzelf: na vier dagen telt een oude fout nog maar half zo zwaar mee. Wat je intussen onder de knie hebt, schuift dus automatisch weer terug naar het normale gemiddelde.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Waar het werkt</h5>
+            <p>In elke oefening met vaste antwoorden: intervallen, akkoorden, cadenstrappen, modi, solfège, noten lezen, maatsoorten en frequentiebanden.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Waar bewust niet</h5>
+            <p>Toetsen blijven eerlijk willekeurig, en in de modus Alleen luisteren wordt niets beoordeeld. De gewichten staan alleen lokaal op je apparaat en reizen mee als je een back-up van je profiel maakt.</p>
+          </div>
+        </div>
+
+        <h3>Waarom dit zo goed werkt</h3>
+        <ul class="article-steps-list">
+          <li><strong>Gespreide herhaling:</strong> Hermann Ebbinghaus beschreef al in de 19e eeuw de vergeetcurve. Sindsdien bevestigt geheugenonderzoek het keer op keer: wat we met groeiende pauzes herhalen, onthouden we veel langer dan wat we in één keer erin stampen.</li>
+          <li><strong>Actief ophalen wint van alleen opnieuw luisteren:</strong> Elke herhaling is een kleine test. Actief herinneren versterkt het geheugenspoor meer dan iets alleen maar nog eens horen.</li>
+          <li><strong>Contrast scherpt het gehoor:</strong> Vergelijkbare klanken vlak naast elkaar horen leert je oor precies het verschil dat telt.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Luistercheck: een typische verwarring</h4>
+          <p>Kleine en grote sext liggen maar één halve toon uit elkaar. Luister naar allebei achter elkaar en let op de klankkleur: zacht en weemoedig – of open en stralend?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Kleine sext</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Grote sext</button>
+          </div>
+        </div>
+
+        <h3>Zo haal je er het meeste uit</h3>
+        <ul class="article-steps-list">
+          <li><strong>Klik fouten niet zomaar weg:</strong> Gebruik na een fout antwoord de A/B-vergelijkingsknoppen en luister bewust naar beide klanken.</li>
+          <li><strong>Liever kort en vaak:</strong> Meerdere korte sessies verspreid over de week sluiten perfect aan bij de groeiende tussenpozen.</li>
+          <li><strong>Luister, gok niet:</strong> Een eerlijke fout helpt meer dan een gelukstreffer – het laat precies zien waar je oor nog oefenstof nodig heeft.</li>
         </ul>
       </div>
     `,

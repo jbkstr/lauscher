@@ -155,4 +155,26 @@ registerCircle({
       "VI": "فوق المسيطرة",
       "VII": "تحت القرار"
     }
+  },
+  nl: {
+    "major": {
+      "I": "Tonica",
+      "ii": "Supertonica",
+      "iii": "Mediant",
+      "IV": "Subdom.",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Parallel min.",
+      "vii°": "Verm. leidtoon"
+    },
+    "minor": {
+      "i": "Mineur tonica",
+      "ii°": "Verminderd",
+      "III": "Parallel maj.",
+      "iv": "Mineur subdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonica"
+    }
   }}, "circleRoles");

@@ -1089,6 +1089,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             fr: "{name}, tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "{name}, presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
             it: "{name}, fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            nl: "{name}, let vooral op de tertsen tussen de tonen — welke akkoordkleur was het?",
             pl: "{name}, wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "{name}, özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "{name}, дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
@@ -1102,7 +1103,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
           {
             fr: "Tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "Presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
-            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?", nl: "Let vooral op de tertsen tussen de tonen – welke akkoordkleur was het?",
             pl: "Wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "Özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "Дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",

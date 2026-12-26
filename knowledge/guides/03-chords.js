@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "fr": "Mode d’emploi • Accords",
     "es": "Instrucciones • Acordes",
     "it": "Istruzioni • Accordi",
+    "nl": "Uitleg • Akkoorden",
     "pl": "Instrukcja • Akordy",
     "tr": "Rehber • Akorlar",
     "uk": "Як це працює • Акорди",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "fr": "Comment fonctionne l’entraînement aux accords",
     "es": "Cómo funciona el entrenamiento de acordes",
     "it": "Come funziona l’allenamento sugli accordi",
+    "nl": "Zo werkt de akkoordtraining",
     "pl": "Jak działają ćwiczenia z akordów",
     "tr": "Akor çalışması nasıl işler?",
     "uk": "Як працюють вправи на акорди",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "fr": "Développez une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repérez quelle note de l’accord tient la basse dans les renversements.",
     "es": "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     "it": "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
+    "nl": "Train je gehoor om akkoordkleuren direct te herkennen, zowel gebroken als arpeggio (omhoog en omlaag) als gelijktijdig als volle samenklank — en leer gericht horen welke akkoordtoon onderin de bas ligt.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
@@ -368,6 +371,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Consigli per l’allenamento</h4>
         <p><strong>Fondamentale</strong> ripete la fondamentale dell’accordo in qualsiasi momento; dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> ripetono i due accordi sulla stessa fondamentale, e nei rivolti <strong>Ascolta il basso</strong> isola la nota più grave. Attiva anche <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong>.</p>
+      </div>
+    `,
+    nl: `
+      <h3>De oefeningen</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akkoord-arpeggio (Omhoog ↗)</h5>
+          <p>De akkoordtonen klinken na elkaar van onder naar boven, zodat je elke terts, kwint en septiem glashelder kunt volgen — zodra je het goed hebt, voegt de app ze samen tot één vol akkoord.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akkoord-arpeggio (Omlaag ↘)</h5>
+          <p>Het akkoord rolt van boven naar beneden af. Ideaal om akkoordstructuren ook los van de gewone leesrichting te herkennen — na je antwoord klinkt het volledige akkoord gelijktijdig.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkoorden (Gelijktijdig)</h5>
+          <p>Drie tot vijf noten klinken tegelijk als één klankkleur. Luister naar de algehele helderheid of spanning — bij een goed antwoord klinkt een stijgend arpeggio dat elke noot laat horen (bijv. <code>C4 · E4 · G4 · B4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkoordomkeringen</h5>
+          <p>Herken welke akkoordtoon onderin als basstem ligt: <code>Bass: 1</code> (grondligging), <code>Bass: 3</code> (1e omkering), <code>Bass: 5</code> (2e omkering) of <code>Bass: 7</code> (3e omkering). De bastoon blijft steeds in het middenregister, zodat je op de klankkleur van de ligging let en niet op de absolute toonhoogte.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkoordtype + omkering</h5>
+          <p>Benoem beide tegelijk: tik het akkoordtype en de omkering in willekeurige volgorde aan – je antwoord wordt gecontroleerd zodra beide gekozen zijn. Onmogelijke combinaties zoals een drieklank in de 3e omkering zijn geblokkeerd; na een fout blijft het juiste deel geselecteerd.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-voicings</h5>
+          <p>Luister naar tertsen, septiemen en spanningstonen in wisselende liggingen en benoem het akkoordtype.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkoorden spelen</h5>
+          <p>Speel het getoonde akkoord op je keyboard of op het schermklavier, later ook met omkeringen en septiemakkoorden.</p>
+        </div>
+      </div>
+
+      <h3>Moeilijkheidsgraden: akkoordtypen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Instapniveau – Majeur of mineur:</strong> Alleen deze twee klankkleuren, helder of zacht. Ideaal voordat verminderd en overmatig erbij komen.</li>
+        <li><strong>Niveau 1 – Basisdrieklanken:</strong> De vier basisdrieklanken: majeur (<code>maj</code>), mineur (<code>m</code>), verminderd (<code>dim</code>) en overmatig (<code>aug</code>).</li>
+        <li><strong>Niveau 2 – Septiem &amp; sus:</strong> Voegt kwartvoorhouding (<code>sus4</code>), dominant septiemakkoord (<code>7</code>), groot septiemakkoord (<code>maj7</code>) en mineur-septiemakkoord (<code>m7</code>) toe.</li>
+        <li><strong>Niveau 3 – Uitgebreide vierklanken:</strong> Voegt <code>sus2</code>, halfverminderd (<code>m7♭5</code>), volledig verminderd (<code>°7</code>) en mineur-majeur-septiem (<code>m(maj7)</code>) toe.</li>
+        <li><strong>Niveau 4 – Jazz &amp; spanningstonen:</strong> Alle 15 akkoordkleuren, inclusief kleurrijke jazz-uitbreidingen zoals <code>maj9</code>, <code>7♭9</code> en <code>7♯9</code>.</li>
+        <li><strong>Niveau 5 – Vierstemmig op examenniveau:</strong> Majeur, mineur, overmatig, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> plus majeur en mineur met toegevoegde sext (<code>6</code>, <code>m6</code>) – in grondligging, vierstemmig in nauwe ligging tussen G3 en C6.</li>
+      </ul>
+
+      <h3>Moeilijkheidsgraden: omkeringen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 – Majeurdrieklank (3):</strong> Grondligging (<code>Bass: 1</code>), 1e omkering (<code>Bass: 3</code>) en 2e omkering (<code>Bass: 5</code>).</li>
+        <li><strong>Niveau 2 – Majeur &amp; mineur (3):</strong> Alle drie de liggingen door elkaar met zowel heldere majeur- als warme mineurdrieklanken.</li>
+        <li><strong>Niveau 3 – Septiemakkoorden (4):</strong> Vierstemmige septiemakkoorden (<code>7</code>, <code>maj7</code>, <code>m7</code>) inclusief de 3e omkering met de septiem in de bas (<code>Bass: 7</code>).</li>
+        <li><strong>Niveau 4 – Majeur, mineur &amp; verminderd (3):</strong> Nu ook met de verminderde drieklank. Overmatig ontbreekt bewust: de omkeringen daarvan klinken als andere overmatige drieklanken in grondligging.</li>
+        <li><strong>Niveau 5 – Vierstemmig, nauwe ligging:</strong> Bas plus drie bovenstemmen binnen één octaaf; de bastoon wordt verdubbeld.</li>
+        <li><strong>Niveau 6 – Vierstemmig, wijde ligging:</strong> De bovenstemmen zijn gespreid over meer dan een octaaf – zoals in een koorzetting.</li>
+      </ul>
+
+      <h3>Moeilijkheidsgraden: akkoordtype + omkering</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 – Drieklanken:</strong> Majeur, mineur en verminderd in grondligging, 1e of 2e omkering.</li>
+        <li><strong>Niveau 2 – Vierstemmige drieklanken:</strong> Dezelfde akkoorden in nauwe en wijde ligging.</li>
+        <li><strong>Niveau 3 – Septiemakkoorden:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> en <code>ø7</code> inclusief 3e omkering.</li>
+        <li><strong>Niveau 4 – Drieklanken &amp; septiemakkoorden:</strong> Alle zeven akkoordtypen gemengd, in nauwe en wijde ligging.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Oefentips</h4>
+        <p>Met <strong>Grondtoon</strong> hoor je op elk moment de grondtoon van het akkoord opnieuw; na een fout laten <strong>Jouw keuze</strong> en <strong>Doel</strong> beide akkoorden op exact dezelfde grondtoon horen, en bij omkeringen isoleert <strong>Bastoon horen</strong> de laagste stem heel zuiver. Je kunt ook <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> inschakelen.</p>
       </div>
     `,
     pl: `

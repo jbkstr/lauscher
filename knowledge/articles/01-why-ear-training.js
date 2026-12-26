@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Pourquoi éduquer son oreille ?",
     "es": "¿Por qué educar el oído?",
     "it": "Perché allenare l’orecchio?",
+    "nl": "Waarom je gehoor trainen?",
     "pl": "Po co ćwiczyć słuch muzyczny?",
     "tr": "Neden kulak eğitimi?",
     "uk": "Навіщо розвивати музичний слух?",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Ce qu’une oreille entraînée débloque, à qui cela sert et comment commencer",
     "es": "Lo que desbloquea un oído entrenado, a quién le sirve y cómo empezar",
     "it": "Cosa sblocca un orecchio allenato, a chi serve e come iniziare",
+    "nl": "Wat getrainde oren je opleveren, voor wie het bedoeld is en hoe je begint",
     "pl": "Co otwiera wyćwiczone ucho, komu służy i jak zacząć mądrze",
     "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
     "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Bases & Motivation",
     "es": "Bases & motivación",
     "it": "Basi & motivazione",
+    "nl": "Basis & motivatie",
     "pl": "Podstawy i motywacja",
     "tr": "Temeller & motivasyon",
     "uk": "Основи й мотивація",
@@ -314,6 +317,61 @@ registerArticle({
           <li><strong>Breve e frequente vince sempre:</strong> Dai 5 ai 10 minuti concentrati quattro volte a settimana valgono molto più di una maratona di due ore la domenica.</li>
           <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e confronta <strong>La tua scelta</strong> con <strong>Cercato</strong> dopo un errore.</li>
           <li><strong>Curiosità prima della pressione:</strong> Ogni errore insegna quanto una risposta esatta: è proprio il confronto diretto fianco a fianco a scolpire l’orecchio.</li>
+        </ul>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Waarom gehoortraining?</span>
+        <h2>De brug tussen je verbeelding en je muziek</h2>
+        <p class="article-lead">
+          Je herkent het vast wel: je hebt een aanstekelijke melodie in je hoofd of luistert naar een favoriet nummer, maar op je instrument blijf je zoeken naar de juiste noten. <strong>Gehoortraining</strong> verbindt die twee werelden met elkaar, zodat patronen, harmonische spanning en groove op het gehoor meteen logisch voelen.
+        </p>
+
+        <h3>Wat levert gehoortraining je concreet op?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Melodieën &amp; nummers sneller op het gehoor uitzoeken:</strong> In plaats van elke noot afzonderlijk te gokken, herken je meteen sprongen (<em>“Dat is een reine kwint omhoog!”</em>) en bekende akkoordenschema’s (<em>“Dat is I–V–vi–IV!”</em>).</li>
+          <li><strong>Vrijer spelen, improviseren &amp; nummers schrijven:</strong> Zodra je herkent hoe een subdominant, leidtoon of syncope aanvoelt, vloeien jammen, songwriting en arrangeren in je DAW rechtstreeks voort uit je eigen ideeën.</li>
+          <li><strong>Zuiverder zingen &amp; strakker samenspelen:</strong> Je hoort eerder of je echt zuiver zit, hoe twee stemmen samensmelten en waar de groove binnen een band precies ligt.</li>
+          <li><strong>Bladmuziek &amp; akkoordenschema’s in gedachten horen:</strong> Een leadsheet is niet langer slechts inkt op papier — je hoort al wat er komt voordat je ook maar één toets aanslaat.</li>
+        </ul>
+
+        <h3>Voor wie is deze training geschikt?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Beginners &amp; nieuwsgierige luisteraars (vanaf ca. 8 jaar)</h5>
+            <p>Je hebt geen jarenlange muziekles of vlotte notenkennis nodig. Je leert spelenderwijs door nieuwsgierig te luisteren en direct te vergelijken, en bouwt vanaf dag één echte muzikale intuïtie op.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalisten &amp; zangers</h5>
+            <p>Ideaal als je gitaar, piano of een blaasinstrument speelt of zingt, minder afhankelijk wilt zijn van bladmuziek en dieper wilt aanvoelen hoe harmonie in een band of koor werkt.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Songwriters, beatmakers &amp; producers</h5>
+            <p>Verscherpt je workflow in de DAW voor het herkennen van akkoordloops, baslijnen, drumgrooves en de frequentiebalans tussen kick, snare en percussie.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Gevorderden &amp; examenvoorbereiding</h5>
+            <p>Werk toe naar tritonussubstituties, alle chromatische intervallen, onregelmatige maatsoorten, nauwkeurige EQ-banden met roze ruis en toonsoortwisselingen in solfège.</p>
+          </div>
+        </div>
+
+        <h3>De grootste mythe: heb je een “absoluut gehoor” nodig?</h3>
+        <p>
+          <strong>Zeker niet!</strong> Een absoluut gehoor (een losse noot zonder enige context kunnen benoemen) is zeldzaam — en in de dagelijkse muziekpraktijk nauwelijks nodig. Vrijwel alle muziek draait om <strong>relatief (functioneel) gehoor</strong>: hoe tonen en akkoorden zich <em>ten opzichte van elkaar</em> gedragen.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Direct bewijs: je oor hoort vanzelf samenhang</h4>
+          <p>Of het nu in C-majeur of F-majeur is: zodra een toonsoort vaststaat, voelt je oor vanzelf de spanning van de dominant (<strong>V</strong>) en de ontspanning van het thuiskomen op de tonica (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Beluister authentieke cadens (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Zo word je merkbaar beter (de 10-minutenregel)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kort en vaak werkt het best:</strong> 5 tot 10 geconcentreerde minuten vier keer per week wint het altijd van een zondagsmarathon van twee uur.</li>
+          <li><strong>Doe actief mee:</strong> Neurie de gezochte toon zachtjes mee, tik de puls mee met je voet en vergelijk na een misser <strong>Jouw keuze</strong> met <strong>Gezocht</strong>.</li>
+          <li><strong>Nieuwsgierigheid boven druk:</strong> Elke fout leert je net zoveel als een voltreffer — juist door direct te vergelijken traint je oor zich opnieuw.</li>
         </ul>
       </div>
     `,

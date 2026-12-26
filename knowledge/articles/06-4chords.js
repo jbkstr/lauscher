@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Le phénomène des 4 accords",
     "es": "El fenómeno de los 4 acordes",
     "it": "Il fenomeno dei 4 accordi",
+    "nl": "Het 4-akkoordenfenomeen",
     "pl": "Fenomen 4 akordów",
     "tr": "4 akor fenomeni",
     "uk": "Феномен 4 акордів",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Pourquoi des centaines de tubes mondiaux reposent sur la même grille",
     "es": "Por qué cientos de éxitos mundiales se basan en la misma progresión",
     "it": "Perché centinaia di successi mondiali poggiano sulla stessa progressione",
+    "nl": "Waarom honderden wereldhits precies dezelfde vier akkoorden gebruiken",
     "pl": "Dlaczego setki światowych hitów opierają się na jednej sekwencji",
     "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
     "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Cadences & Pop",
     "es": "Cadencias & pop",
     "it": "Cadenze & pop",
+    "nl": "Cadensen & pop",
     "pl": "Kadencje i pop",
     "tr": "Kadanslar & pop",
     "uk": "Каданси й поп-музика",
@@ -234,6 +237,45 @@ registerArticle({
             Molti producer conservano esattamente questi quattro accordi ma fanno partire il loop dal 3° accordo (la relativa minore: <strong>vi – IV – I – V</strong>). All’istante il giro diventa più scuro, malinconico e intenso (come <em>Numb</em> dei Linkin Park o <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Confronta la partenza in minore (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmonie in de popmuziek</span>
+        <h2>Waarom zijn 4 akkoorden genoeg voor 1.000 wereldhits?</h2>
+        <p class="article-lead">
+          Van The Beatles (<em>Let It Be</em>) en Toto (<em>Africa</em>) tot Adele (<em>Someone Like You</em>), Green Day en Taylor Swift: steeds weer duikt precies dezelfde formule op: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Beluister de formule meteen (in C majeur: C – G – Am – F):</h4>
+          <p>Let op hoe de sfeer van maat tot maat verandert:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Popcadens (I – V – vi – IV) afspelen</button>
+        </div>
+
+        <h3>De psychologie achter deze 4 maten</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Maat 1 – Tonica (I):</strong> Alles begint stabiel, helder en vertrouwd. We weten meteen waar thuis is.
+          </li>
+          <li>
+            <strong>Maat 2 – Dominant (V):</strong> Er ontstaat ruimte en een eerste voorwaartse stuwing.
+          </li>
+          <li>
+            <strong>Maat 3 – Mineurparallel (vi):</strong> Hier gebeurt het! In plaats van terug te keren naar de tonica, buigt de harmonie af in een <em>bedrieglijke cadens</em>. Ineens mengt zich een warm, licht weemoedig gevoel door het nummer.
+          </li>
+          <li>
+            <strong>Maat 4 – Subdominant (IV):</strong> De vierde maat sluit de vraag nog niet definitief af, maar voelt als een open ademteug – ideaal om naadloos weer terug te springen naar maat 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>De truc met het startpunt</h4>
+          <p>
+            Veel producers gebruiken precies dezelfde vier akkoorden, maar starten de loop gewoon op het 3e akkoord (de mineurparallel: <strong>vi – IV – I – V</strong>). Meteen klinkt dezelfde loop dramatischer en serieuzer (zoals in <em>Numb</em> van Linkin Park of <em>Save Tonight</em> van Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Mineurvariant (vi – IV – I – V) vergelijken</button>
         </div>
       </div>
     `,

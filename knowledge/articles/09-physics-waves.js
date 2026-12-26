@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Consonance & Dissonance : la danse des ondes",
     "es": "Consonancia y disonancia: la danza de las ondas",
     "it": "Consonanza e dissonanza: la danza delle onde",
+    "nl": "Consonantie & dissonantie: dansende geluidsgolven",
     "pl": "Konsonans i dysonans: taniec fal dźwiękowych",
     "tr": "Konsonans ve disonans: dalgaların dansı",
     "uk": "Консонанс і дисонанс: танець звукових хвиль",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Des rapports numériques simples aux bandes critiques de l’oreille interne",
     "es": "De las proporciones numéricas sencillas a las bandas críticas del oído interno",
     "it": "Dai rapporti numerici semplici alle bande critiche dell’orecchio interno",
+    "nl": "Van eenvoudige verhoudingen tot kritische bandbreedte en muzikale context",
     "pl": "Od prostych proporcji liczbowych do pasma krytycznego ucha i kontekstu",
     "tr": "Basit sayı oranlarından iç kulaktaki kritik bantlara",
     "uk": "Від простих числових відношень до критичної смуги слуху та контексту",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Physique & Acoustique",
     "es": "Física & acústica",
     "it": "Fisica & acustica",
+    "nl": "Natuurkunde & akoestiek",
     "pl": "Fizyka i akustyka",
     "tr": "Fizik & akustik",
     "uk": "Фізика й акустика",
@@ -618,6 +621,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Isolato: Do4 + Si4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ Nel contesto: Cmaj7 (Do–Mi–Sol–Si)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Natuurkunde &amp; psychoakoestiek</span>
+        <h2>Dissonantie betekent niet “fout” — maar voorwaartse spanning!</h2>
+        <p class="article-lead">
+          Veel beginners zien <strong>consonantie</strong> als “mooi” en <strong>dissonantie</strong> als “vals”. In werkelijkheid zijn ze de yin en yang van muzikale zeggingskracht: consonantie staat voor <em>aankomen en uitrusten</em>, terwijl dissonantie de <em>aandrijving, prikkeling en het verlangen</em> naar het volgende geluid is.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Snelle luistertest: spanning vraagt om ontlading</h4>
+          <p>Luister eerst naar pure, statische consonantie — en hoor daarna hoe zwevende wrijving zich zuiver oplost naar rust:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Alleen consonantie (statisch)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Wrijving → oplossing</button>
+          </div>
+        </div>
+
+        <h3>1. Niet zwart-wit: het spectrum in 4 niveaus</h3>
+        <p>
+          Pythagoras ontdekte het al op een verdeelde snaar: hoe kleiner de gehele getallen in een frequentieverhouding, hoe naadlozer twee tonen samensmelten. De muziektheorie deelt intervallen in vier levendige gradaties in:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Perfecte consonantie (volledige versmelting)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Rein octaaf (2:1), reine kwint (3:2) &amp; reine kwart (4:3): zo zuiver en stabiel dat je bijna één samengestelde klank hoort — ideaal voor powerchords, bourdons en open slotakkoorden.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Octaaf (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kwint (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kwart (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Onvolkomen consonantie (warm &amp; kleurrijk)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Grote &amp; kleine terts en sexten: genoeg eigenheid om met een warme majeur- of mineurkleur te stralen. Leuk weetje: in de vroege middeleeuwen golden tertsen nog als dissonant — pas in de renaissance werden ze het hart van de harmonie!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Gr. terts (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Kl. terts (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Gr. sext (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Milde dissonantie (soepele beweging &amp; soul)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">Grote secunde en kleine septiem geven een aangename, beweeglijke wrijving — onmisbaar voor blues, soulvolle R&amp;B en rijke jazz-septiemakkoorden.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Gr. secunde (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Kl. septiem (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Scherpe dissonantie (hoge energie &amp; ruwheid)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">Kleine secunde, grote septiem en tritonus botsen met snelle akoestische zwevingen — zoals de haai uit Jaws die rondcirkelt, of een leidtoon die dringend naar de tonica wil.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tritonus (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Gr. septiem (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Kl. secunde (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Wat gebeurt er biologisch in je binnenoor?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kritische bandbreedte (cochlea):</strong> Op het basilair membraan van je binnenoor liggen de frequentiesensoren naast elkaar. Wanneer twee tonen binnen ongeveer 15–20 % van elkaars frequentie in Hz liggen, prikkelen ze tegelijkertijd dezelfde haarcellen — dat nemen we waar als “ruwheid”.</li>
+          <li><strong>De modderval in het laag (Lower Interval Limit):</strong> In de diepe bas liggen frequenties in absolute Hertz-waarden veel dichter bij elkaar! Tussen <code>C2</code> (65 Hz) en <code>E2</code> (82 Hz) zit maar 17 Hz — daardoor vervaagt een normaal zo “vriendelijke” grote terts in dezelfde kritische band en klinkt hij troebel. Schuif je op naar het middenregister (<code>C4 + E4</code>, 67 Hz uit elkaar), dan bloeit hij helder open.</li>
+          <li><strong>Schurende boventonen (Helmholtz-effect):</strong> Elke natuurlijke toon draagt zachtere boventonen met zich mee. Bij <code>C4 + B4</code> (grote septiem) is de 1e boventoon van C4 de <code>C5</code> — en die schuurt maar één halve toon boven de <code>B4</code>!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Krap &amp; korrelig (laag register)</h5>
+            <p>Twee tonen dringen zich in dezelfde kritische band in het binnenoor:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Gr. terts in de bas (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Kl. secunde in de bas (C2+Des2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Open &amp; helder (midden / ruime ligging)</h5>
+            <p>Exact hetzelfde interval scheidt zich kraakhelder wanneer je het omhoog verplaatst of wijd spreidt:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Gr. terts in het midden (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Wijd samengesteld (C3+Des5)</button>
+          </div>
+        </div>
+
+        <h3>3. Contextmagie: van wrijving naar glans</h3>
+        <p>
+          Of een toon bijtend of betoverend klinkt, hangt net zo sterk af van de harmonische context als van de pure natuurkunde. Speel twee tonen los van elkaar en hoor daarna exact datzelfde interval ingebed in een vol akkoord:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Experiment: de grote septiem C + B (15 : 8)</h4>
+          <p>Op zichzelf gespeeld bijt <strong>C4 + B4</strong> scherp. Voeg je E4 en G4 ertussen (zodat <strong>Cmaj7</strong> ontstaat), dan hoort je oor rijke ondersteuning van boventonen — en verandert de scherpte in gouden jazzwarmte!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Geïsoleerd: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ In context: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>

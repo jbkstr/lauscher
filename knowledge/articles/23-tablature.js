@@ -12,6 +12,7 @@ registerArticle({
     "fr": "Cette tablature est-elle juste ?",
     "es": "¿Es correcta esta tablatura?",
     "it": "Questa tablatura è giusta?",
+    "nl": "Klopt deze tab?",
     "pl": "Czy ta tabulatura się zgadza?",
     "tr": "Bu Tab Doğru mu?",
     "uk": "Чи правильна ця табулатура?",
@@ -24,6 +25,7 @@ registerArticle({
     "fr": "Cinq étapes pour vérifier à l’oreille si les chiffres sont justes",
     "es": "Cinco pasos para comprobar de oído si los números son correctos",
     "it": "Cinque passi per controllare a orecchio se i numeri sono giusti",
+    "nl": "In vijf stappen op het gehoor controleren of de cijfers kloppen",
     "pl": "Pięć kroków, by sprawdzić ze słuchu, czy liczby są poprawne",
     "tr": "Sayıların doğru olup olmadığını kulakla kontrol etmek için beş adım",
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
@@ -36,6 +38,7 @@ registerArticle({
     "fr": "Pratique",
     "es": "Práctica",
     "it": "Pratica",
+    "nl": "Praktijk",
     "pl": "Praktyka",
     "tr": "Pratik",
     "uk": "Практика",
@@ -395,6 +398,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tablatura →</button>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praktijk</span>
+        <h2>Klopt deze tab?</h2>
+        <p class="article-lead">Tabs op internet worden vaak door fans op het gehoor uitgeschreven. Sommige zijn heel nauwkeurig, in andere staan verkeerde cijfers. Met vijf stappen ontdek je of je op een tab kunt vertrouwen.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Ons voorbeeld</h4>
+          <p>Zo staat de riff in de tab. Gespeeld klinkt één plek anders. Vind je die voordat je verder leest?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Zoals in de tab</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Gespeeld</span></button>
+          </div>
+        </div>
+
+        <h3>1. Stemming en capo controleren</h3>
+        <p>Kijk eerst bovenaan de tab. Daar staan meestal de stemming en de fret van de capodaster. Klinkt bij jou <strong>alles evenveel</strong> te hoog of te laag, dan kloppen de cijfers waarschijnlijk wel en ontbreekt alleen de capo of stemming.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Zelfde grepen, met en zonder capo</h4>
+          <p>Met een capo op fret 2 klinkt de hele riff een hele toon hoger.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Zonder capo</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Capo op fret 2</span></button>
+          </div>
+        </div>
+
+        <h3>2. Eerste noot vergelijken</h3>
+        <p>Speel alleen de eerste noot en zing hem na. Luister daarna naar het begin van de opname. Is het dezelfde noot? Pas als het begin klopt, heeft de rest zin.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Eerste noot</span></button>
+        </div>
+
+        <h3>3. De melodie volgen</h3>
+        <p>Neurie de melodie en volg de tab met je vinger. Gaat je vinger naar een hogere snaar of een hogere fret, dan gaat de melodie meestal omhoog. Let op bij een snaarwissel: fret 5 op de A-snaar klinkt precies hetzelfde als de open D-snaar.</p>
+
+        <h3>4. Ritme meetikken</h3>
+        <p>In veel tabs op internet ontbreekt het ritme. Tik mee met de opname en zeg de cijfers erbij. Zo merk je welke noten kort zijn.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Zelfde cijfers, ander ritme</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Onze riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Ander ritme</span></button>
+          </div>
+        </div>
+
+        <h3>5. Verdachte plekken één voor één controleren</h3>
+        <p>Klinkt iets vals, speel dan alleen die noot en de noot ervoor. Probeer daarna een fret hoger en een fret lager. Vaak is het maar één fret of de snaar ernaast.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>De oplossing</h4>
+          <p>De derde noot klopte niet: in de tab stond fret 2 op de A-snaar, maar er wordt fret 3 gespeeld.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Zoals in de tab</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Gespeeld</span></button>
+          </div>
+        </div>
+
+        <h3>Ook jouw vingerzetting mag anders zijn</h3>
+        <p>Dezelfde noot kun je vaak op meerdere plekken spelen. Pakt iemand in een video een andere plek dan in de tab staat, dan kunnen beide alsnog kloppen. Wat je hoort geeft de doorslag.</p>
+
+        <div class="article-highlight-box">
+          <h4>Tabs zijn ouder dan je denkt</h4>
+          <p>Al meer dan 500 jaar geleden schreven luitspelers in tabulatuur. In 1507 verschenen in Venetië de eerste gedrukte luitboeken, van Francesco Spinacino. In Italië stond de hoogste snaar toen meestal <strong>onderaan</strong>. In Frankrijk gebruikte men <strong>letters</strong> in plaats van cijfers: a voor de open snaar, b voor fret 1. De Spanjaard Luis de Milán schreef in 1536 cijfers en zette de hoogste snaar bovenaan, net als nu.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Theorie: Tabulatuur →</button>
         </div>
       </div>
     `,

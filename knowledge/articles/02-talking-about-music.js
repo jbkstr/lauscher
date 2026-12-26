@@ -11,6 +11,7 @@ registerArticle({
     "fr": "Comment parler de musique ?",
     "es": "¿Cómo hablar de música?",
     "it": "Come parlare di musica?",
+    "nl": "Hoe praat je over muziek?",
     "pl": "Jak rozmawiać o muzyce?",
     "tr": "Müzik hakkında nasıl konuşulur?",
     "uk": "Як говорити про музику?",
@@ -23,6 +24,7 @@ registerArticle({
     "fr": "Partager émotions, images & impressions simplement — sans jargon théorique",
     "es": "Compartir emociones, imágenes e impresiones con sencillez, sin jerga teórica",
     "it": "Condividere emozioni, immagini e impressioni con semplicità, senza gergo teorico",
+    "nl": "Gevoelens, beelden & indrukken eenvoudig delen — helemaal zonder muziektheorie",
     "pl": "Jak prosto opisywać nastrój, obrazy i wrażenia ze słuchania — bez żargonu teoretycznego",
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
     "uk": "Як просто ділитися почуттями, образами та враженнями — без жодної нотної теорії",
@@ -35,6 +37,7 @@ registerArticle({
     "fr": "Écoute & Dialogue",
     "es": "Escucha & diálogo",
     "it": "Ascolto & dialogo",
+    "nl": "Luisteren & dialoog",
     "pl": "Słuchanie i rozmowa",
     "tr": "Dinleme & sohbet",
     "uk": "Слухання і діалог",
@@ -888,6 +891,176 @@ registerArticle({
             <li><strong>Spazio:</strong> Stretto e vicinissimo, oppure ampio, aperto e arioso?</li>
             <li><strong>Movimento:</strong> Avanza, dondola, inciampa oppure resta sospeso immobile?</li>
             <li><strong>Momento chiave:</strong> Quale istante preciso fa cambiare atmosfera?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Waarneming &amp; expressie</span>
+        <h2>Over muziek praten zonder noten, akkoorden of vaktaal</h2>
+        <p class="article-lead">
+          Een muziekstuk raakt je, maakt je onrustig of roept een levendig beeld bij je op — maar zodra iemand vraagt: <em>“En, wat vond je ervan?”</em>, komt er vaak niet meer uit dan een ongemakkelijk <em>“Best mooi”</em> of <em>“Niet echt mijn ding.”</em> Waarom is het zo lastig om onder woorden te brengen wat je hoort — en hoe maak je dat heel makkelijk?
+        </p>
+
+        <p>
+          Veel mensen houden zich stil omdat ze denken dat je eerst notennamen, theoretische termen of instrumenten moet kennen om mee te kunnen praten. Dat klopt niet. Of je nu met vrienden praat, op les zit of meezingt in een repetitie: een goed gesprek gaat zelden om het technische <strong>waarom</strong>. Waar het om draait, is het <strong>wat</strong>: wat komt er bij je binnen? Wat verandert er in je gevoel of lijf? Hoe ontwikkelt de klank zich van begin tot eind?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Goed om te onthouden:</strong> Zelfs ervaren dirigenten, filmcomponisten, studiotechnici en koorleiders gebruiken in hun dagelijks werk vooral <em>zintuiglijke beelden en lichamelijke vergelijkingen</em>. Een zin als <em>“Het begin voelt als dichte mist, en halverwege gaat er ineens een raam open”</em> zegt muzikaal vaak veel meer dan droge vaktermen.
+        </div>
+
+        <h3>1. De gouden verschuiving: van oordeel naar waarneming</h3>
+        <p>
+          Algemene oordelen als <em>“saai”</em>, <em>“raar”</em> of <em>“geweldig”</em> sluiten een gesprek af, omdat de ander niet weet wat er precies bij jou binnenkwam. Een <strong>waarneming</strong> delen zet de deur juist open. Dit eenvoudige bruggetje in 3 stappen werkt altijd:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Waar in het stuk?</strong> Zet het moment kort vast in de tijd: <em>“Helemaal aan het begin”</em>, <em>“Als het in het midden aanzwelt”</em>, <em>“Vlak voor het einde”</em> of <em>“Bij die plotselinge omslag.”</em></li>
+          <li><strong>Wat doet het daar met mij?</strong> Blijf rustig bij je eigen ervaring: <em>“Op mij komt het over als…”</em>, <em>“Mijn oren horen daar…”</em>, <em>“Op dat punt voel ik dat het trekt…”</em></li>
+          <li><strong>Welk alledaags beeld past daarbij?</strong> Gebruik gewone woorden voor ruimte, licht, textuur of beweging: <em>“benauwd”</em>, <em>“warm”</em>, <em>“gejaagd”</em>, <em>“alsof je eindelijk uitademt.”</em></li>
+        </ul>
+
+        <h3>2. Zes alledaagse manieren om te luisteren</h3>
+        <p>
+          Je hebt geen dik woordenboek nodig. Bijna alles wat je tijdens het luisteren ervaart, past heel natuurlijk in zes zintuiglijke gebieden die iedereen meteen begrijpt:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Stemming &amp; gevoelskleur</h5>
+            <p>Kijk net iets verder dan alleen “blij of verdrietig”: voelt het <em>troostend, weemoedig, verlangend, trots, speels, rusteloos, breekbaar, plechtig, ironisch, geaard, verzoenend</em> of <em>bitterzoet</em>? Juist gemengde gevoelens benoemen werkt geweldig: <em>“Luchtig aan de oppervlakte, maar moe van binnen.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Ruimte, nabijheid &amp; dichtheid</h5>
+            <p>Hoe vol of intiem voelt het moment? Handige tegenstellingen: <em>nauw, opeengepakt, zwaar, vol, dicht</em> tegenover <em>wijds, luchtig, doorzichtig, schaars, fijngevoelig</em> — of <em>zo dichtbij alsof iemand in je oor fluistert</em> tegenover <em>ver weg, galmend door een grote hal</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Kleur, temperatuur &amp; textuur</h5>
+            <p>Stel je voor dat je de klank kunt aanraken of zien: is die <em>warm, goudkleurig, fluweelachtig, mat, aards, rokerig, zacht</em> — of juist <em>koel, glazig, zilverachtig, helder, fel, scherp, korrelig, broos, metaalachtig</em>? Gewicht helpt ook: <em>zwaar als steen</em> tegenover <em>vederlicht</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Beweging, energie &amp; aantrekkingskracht</h5>
+            <p>Let op hoe je lichaam wil reageren: <em>vooruitsturend, verend, slepend, struikelend, wiegend, cirkelend, ademloos, ontspannen, aarzelend</em>. Vraag jezelf af: <em>duwt het me vooruit, wiegt het me zachtjes of zet het de tijd helemaal stil?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Spanningsboog, spanning &amp; adem</h5>
+            <p>Muziek vertelt een klein verhaal dat zich ontvouwt: <em>vaart maken, afwachten, kantelpunt, plotselinge ontlading, terugtrekken, nagalm, een onbeantwoorde vraag, thuiskomen</em>. Zinnen als <em>“Daar houd ik even mijn adem in”</em> of <em>“daar valt de druk weg”</em> komen altijd helder over.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Hoe stemmen samenspelen</h5>
+            <p>Zelfs zonder instrumenten bij naam te noemen kun je de rollen beschrijven: <em>“Eén lijn stapt naar voren om te spreken terwijl de rest een zacht kussen vormt”</em>, <em>“alsof ze een bal overgooien”</em>, <em>“als één stevig blok samen optrekken”</em> of <em>“langs elkaar heen praten.”</em></p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Luistercheck: hoor de tegenstellingen meteen</h4>
+          <p>Vergeet de theorie even tien seconden — let bij elk paar alleen op welk <strong>alledaags gevoel</strong> meteen bij je opkomt:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Nauw &amp; vol</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Wijds &amp; luchtig</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Warm &amp; zacht</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Helder &amp; spits</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Vooruitsturend</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Zwevend &amp; stil</button>
+          </div>
+        </div>
+
+        <h3>3. Wat helpt een gesprek vooruit — en wat blokkeert het</h3>
+        <p>
+          Sommige gewoontes leggen een gesprek over muziek ongemerkt stil of zorgen voor misverstanden — vooral tussen luisteraars met verschillende achtergronden.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Onbehulpzaam &amp; blokkerend</h5>
+            <p><strong>Lege keurmerken:</strong> “Goed / slecht / goedkoop / professioneel / onmuzikaal.” Ze vellen een oordeel, maar laten de ander in het duister tasten over wat je echt hoorde.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Helder &amp; uitnodigend</h5>
+            <p><strong>Beschrijf de verandering:</strong> “Het rustige begin trok me meteen mee, maar halverwege begon het voor mij wat gejaagd en schel te voelen.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Gegokte vaktermen</h5>
+            <p>Woorden gebruiken als “vals”, “atonaal”, “overstuurd” of “te dynamisch” terwijl je eigenlijk “het schuurt”, “het klinkt te hard” of “ik mis warmte” bedoelt — professionals koppelen daar vaak heel precieze technische betekenissen aan.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Eerlijke alledaagse beelden</h5>
+            <p>Blijf gewoon jezelf: “Ik ken het chique woord niet, maar op dat punt voelt het alsof twee randen even langs elkaar schuren voordat het weer zachter wordt.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Persoonlijke oordelen &amp; hokjes</h5>
+            <p>“Totaal geen gevoel” of “Klinkt als liftmuziek / pure commercie.” Mensen of genres in een hokje duwen slaat alle nieuwsgierigheid meteen dood.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Benoem de textuur &amp; het contrast</h5>
+            <p>“Voor mij vloeit die passage zo glad en gelijkmatig door dat ik verlang naar één kleine verrassing of een ruw randje om aan vast te grijpen.”</p>
+          </div>
+        </div>
+
+        <h3>4. Zinnenvertaler: van “een beetje…” naar heldere taal</h3>
+        <p>
+          Vaak ben je maar één concreet beeld verwijderd van het omzetten van een vaag onderbuikgevoel in iets wat iedereen meteen snapt:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Klinkt een beetje raar / scheef.”</strong>
+              <span>Probeer: “Er schuurt daar voor mij iets ongemakkelijk — onrustig, bijna alsof je heel even je evenwicht verliest.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Supersaai.”</strong>
+              <span>Probeer: “Het blijft heel lang in precies dezelfde stemming hangen; ik blijf wachten op een vonkje of omslag.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Gewoon geweldig!”</strong>
+              <span>Probeer: “Die overgang gaat zo wijd open dat het voelt alsof je eindelijk de frisse lucht in stapt.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Het gaat op een of andere manier te snel.”</strong>
+              <span>Probeer: “Voor mijn gevoel buitelen de gebeurtenissen daar over elkaar heen — het voelt gehaast, ook al blijft de puls gelijk.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Te hard / irritant!”</strong>
+              <span>Probeer: “In het luidere deel kruipt alles dicht op elkaar en klinkt het fel en snijdend aan mijn oren.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>In plaats van: “Gewoon verdrietige muziek.”</strong>
+              <span>Probeer: “Niet tragisch — eerder stil, beschouwend en zacht troostend, zoals de schemering die invalt.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Praktische tips per situatie</h3>
+        <ul class="article-steps-list">
+          <li><strong>Na een concert of tijdens het luisteren met vrienden:</strong> Vervang <em>“Vond je het mooi?”</em> door vragen die meer losmaken, zoals <em>“Welk moment is je bijgebleven?”</em>, <em>“Welk weertype of welke filmscène past bij dat stuk?”</em> of <em>“Waar greep het je — en waar dwaalde je af?”</em></li>
+          <li><strong>In een koor, band of op les:</strong> Benoem eerst wat er al werkt voordat je om verandering vraagt (<em>“Het begin klinkt heerlijk ingetogen en intiem — bij de terugkeer zou ik nog wat meer gloed en veerkracht willen”</em>). En als leerling: aarzel nooit om te zeggen <em>“Het voelt daar voor mij nauw / zwaar / gejaagd”</em> — goede docenten vertalen zo’n zintuiglijk signaal meteen naar een concrete oplossing.</li>
+          <li><strong>Als twee luisteraars totaal iets anders horen:</strong> Waar jij <em>rust</em> voelt, hoort iemand anders misschien <em>eenzaamheid</em>. Persoonlijke herinneringen, stemming en achtergrond luisteren altijd mee met onze oren — juist het vergelijken van die eerlijke indrukken maakt praten over muziek zo rijk.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Spiekbriefje voor onderweg (4 simpele vragen voor elk moment)</h4>
+          <p>Als je even geen woorden hebt, kies dan gewoon <strong>één</strong> van deze vier invalshoeken:</p>
+          <ul class="article-steps-list">
+            <li><strong>Kleur &amp; stemming:</strong> Warm, zacht en donker — of helder, koel en scherp?</li>
+            <li><strong>Ruimte:</strong> Nauw en heel dichtbij — of wijds, open en luchtig?</li>
+            <li><strong>Beweging:</strong> Vooruitduwend, wiegend, struikelend — of stil zwevend?</li>
+            <li><strong>Keerpunt:</strong> Welk ene moment doet het gevoel in het stuk kantelen?</li>
           </ul>
         </div>
       </div>

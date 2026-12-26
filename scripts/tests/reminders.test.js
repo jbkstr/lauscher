@@ -181,7 +181,7 @@ module.exports = (t) => {
     });
     state.profile.weeklyGoalDays = 3;
     const seen = new Set();
-    for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+    for (const lang of ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar"]) {
       state.settings.language = lang;
       for (let d = 0; d < 28; d++) allTexts(shift(MONDAY, d)).forEach(text => seen.add(text));
     }

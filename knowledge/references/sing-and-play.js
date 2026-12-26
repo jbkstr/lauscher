@@ -250,6 +250,130 @@ registerRenderers("singAndPlay", {
     </article>
   `;
 },
+  nl: function renderSingAndPlayReferenceHTML_NL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Waarom coördinatie je laat struikelen</span>
+        <span class="k-ratio-chip">Autopiloot &amp; focus</span>
+      </div>
+      <h4>Waarom zingen en spelen tegelijk in het begin zo lastig voelt</h4>
+      <p>
+        Op het moment dat je tegelijkertijd speelt en zingt, delen twee totaal verschillende systemen precies dezelfde puls: je <strong>handen</strong> (motorgeheugen, akkoordgrepen, aanslag) en je <strong>stem</strong> (adem, toonhoogte, tekst). Je werkgeheugen kan simpelweg geen twee <em>gloednieuwe</em> patronen tegelijk aansturen.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Zet minstens één hand op de autopiloot</strong>
+          Telkens wanneer stem en handen botsen, stuurt je brein beide nog actief aan. Oplossing: oefen de begeleiding (of de zanglijn) totdat deze vanzelf loopt, net als traplopen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Zet eerst het ritme vast, daarna de toonhoogte</strong>
+          De meeste haperingen zijn ritmisch, geen valse noten! Zodra een lettergreep tussen twee aanslagen of toetsaanslagen valt, stokken je handen — tenzij beide ritmes eerst zuiver op elkaar zijn afgestemd.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Neurie eerst op “La” of “Doe”</strong>
+          Liedteksten onthouden kost enorm veel hersencapaciteit. Door de melodie eerst op één neutrale lettergreep te neuriën, houd je aandacht over voor zuivere toonhoogte en groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Eén gedeelde interne puls</strong>
+          Laat een rustig tikkende voet of een metronoom de baas zijn — je stem rent niet achter je hand aan en je hand wacht niet op je stem; <em>allebei</em> haken aan op de tel.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Effectief oefenen in 5 stappen</span>
+        <span class="k-ratio-chip">Stappenplan</span>
+      </div>
+      <h4>De bewezen 5-stappenmethode voor elk nummer</h4>
+      <p>
+        In plaats van steeds bij maat 1 opnieuw te beginnen en elke keer over dezelfde overgang te struikelen, splits je de coördinatie kort op in vijf gerichte stappen:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. De praattest (handen automatiseren):</strong> Speel alleen je groove of akkoordpatroon 1–2 minuten in een loop, tot je er hardop tot 20 bij kunt tellen of ontspannen een kort praatje kunt houden. Hapert je hand tijdens het praten, geef je instrument dan eerst nog 5 minuten solo.
+        </li>
+        <li>
+          <strong>2. Spreek de tekst in het ritme:</strong> Sla je akkoorden aan terwijl je <strong>de tekst strak in de maat spreekt</strong> op één comfortabele spreektoon. Door de zangmelodie weg te laten, voel je meteen welke lettergrepen op de tel vallen en welke ertussen.
+        </li>
+        <li>
+          <strong>3. Markeer fysieke ankerpunten:</strong> Bepaal exacte ontmoetingspunten: <em>“De basduim raakt op het woord ‘nacht’”</em> of <em>“‘vrij’ valt precies op de opgaande aanslag tussen 2 en 3.”</em> Je brein coördineert moeiteloos rond concrete ankers!
+        </li>
+        <li>
+          <strong>4. Kleed akkoorden uit &amp; loop 1–2 maten:</strong> Begin letterlijk met <strong>één akkoordaanslag op tel 1</strong> en zing daar vrij overheen. Zodra dat stevig staat, voeg je tel 3 toe en breng je daarna het volledige aanslag- of tokkelpatroon terug — altijd in strakke loops van 1–2 maten!
+        </li>
+        <li>
+          <strong>5. Slow motion (60%) &amp; “ghost singing”:</strong> Halveer het tempo bijna. Bij lastige inzetten vorm je de melodie één ronde geluidloos met je mond of denk je haar mee tijdens het spelen, neurie je de volgende ronde zachtjes mee en zing je daarna voluit.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Dagelijkse onafhankelijkheidsoefeningen</span>
+        <span class="k-ratio-chip">Direct proberen</span>
+      </div>
+      <h4>6 gerichte coördinatie- &amp; onafhankelijkheidsoefeningen</h4>
+      <p>
+        Slechts 5–8 minuten met een of twee van deze oefeningen voordat je aan je repertoire begint, levert razendsnel onafhankelijkheid op — veel sneller dan eindeloos herhalen:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Oefening 1 – Praat- &amp; telcheck:</strong> Speel een soepele vierakkoordenprogressie (<code>I – V – vi – IV</code>) met een gelijkmatig slag- of pianopatroon terwijl je hardop een alinea voorleest of terugtelt van 20 naar 1. Regel: je groove mag geen millimeter wiebelen.
+        </li>
+        <li>
+          <strong>Oefening 2 – Tel-1-anker:</strong> Speel elk akkoord één keer op tel 1 (als aangehouden hele noot) en zing het hele couplet over de open klank heen. Zo train je frasering, ademcontrole en vloeiende akkoordwisselingen zonder haast.
+        </li>
+        <li>
+          <strong>Oefening 3 – Pedaaldrone-intonatie:</strong> Houd een open grondtoon + kwint als drone aan (<code>C3 + G3</code>) op je instrument terwijl je daarboven melodieën of intervallen zingt. Traint zuiverheid zonder afleiding van akkoordwisselingen.
+        </li>
+        <li>
+          <strong>Oefening 4 – Anticiperen &amp; de “4-en”-valkuil:</strong> Pop- en soulzang valt vaak een halve tel <em>vroeger</em> in (op <code>4-en</code>) terwijl gitaar of piano strak op tel 1 wisselt. Tik gelijkmatige kwarten mee en zing frasen die precies op “en” beginnen.
+        </li>
+        <li>
+          <strong>Oefening 5 – Bewegende bas vs. aangehouden zangtoon:</strong> Loop een eenvoudige baslijn (bijv. <code>C – F – G – C</code>) terwijl je stem één stabiele toon aanhoudt (<code>G</code>, kort een noon over F) — of draai het om: houd één vast akkoord aan en zing soepel toonladders op en neer.
+        </li>
+        <li>
+          <strong>Oefening 6 – De 20-seconden-telefooncheck:</strong> Neem één korte loop op met je telefoon en luister die meteen terug. Luisteren zonder zelf te spelen legt weggevallen tellen of gehaast spel direct bloot.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Oefening 1: Groove om over te praten</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Oefening 3: Drone + melodie</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Oefening 4: Puls vs. anticipatie</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Oefening 5: Bewegende bas, vaste toon</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Instrumenttips &amp; veelgemaakte fouten</span>
+        <span class="k-ratio-chip">Gitaar, piano &amp; stem</span>
+      </div>
+      <h4>Instrumentspecifieke tips die je weken frustratie besparen</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Gitaar: houd de slinger in beweging</strong>
+          Je slaghand werkt als een ononderbroken metronoomslinger (<em>Neer – Op – Neer – Op</em>). Stop je onderarm nooit, zelfs niet bij rusten of gesyncopeerde zangopmaten — sla de snaren gewoon in de lucht over.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: bouw één ritme tegelijk op</strong>
+          Begin puur met <em>grondtonen in de linkerhand op tel 1 + zingen</em>. Voeg daarna rustige drieklanken in de rechterhand toe op 1 en 3. Drukke achtsten-begeleidingen of tegenmelodieën komen pas helemaal aan het eind.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Transponeer voor een moeiteloos bereik</strong>
+          Forceren op ongemakkelijke hoge zangnoten verstoort de handcoördinatie onmiddellijk. Aarzel nooit om een <strong>capo</strong> te plaatsen of ±2 halve tonen te transponeren, zodat je stem ontspannen draagt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Plan je ademhaling als noten in</strong>
+          Struikelen gebeurt vaak precies tussen zinnen in plaats van midden in een maat! Reserveer bewust één kwarttel om adem te halen vóór het refrein inzet, terwijl je instrument rustig doorgaat.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscher-bonustip:</strong> Probeer in de modules <strong>Solfège</strong> en <strong>Melodieën</strong> van Lauscher de doeltoon hardop te zingen <em>voordat</em> je op de toets tikt — zo koppel je gehoor, stem en handen tot één directe reflex.</p>
+    </article>
+  `;
+},
   fr: function renderSingAndPlayReferenceHTML_FR() {
   return `
     <article class="knowledge-card">

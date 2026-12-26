@@ -9,6 +9,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -21,6 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "fr": "Comment fonctionnent les « Signes de jeu »",
     "es": "Cómo funcionan los «Signos de ejecución»",
     "it": "Come funzionano i «Segni di esecuzione»",
+    "nl": "Zo werkt “Speeltekens”",
     "pl": "Jak działają „Znaki wykonawcze”",
     "tr": "“Çalış İşaretleri” nasıl işler?",
     "uk": "Як працюють «Знаки виконання»",
@@ -33,6 +35,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "fr": "Les chiffres disent où poser les doigts. Les signes disent comment jouer la note. Ici, tu apprends les deux formes : imprimée et telle qu’on la trouve sur Internet.",
     "es": "Los números dicen dónde pisar. Los signos dicen cómo se toca la nota. Aquí aprendes las dos formas: impresa y tal como aparece en las tablaturas de internet.",
     "it": "I numeri dicono dove premere. I segni dicono come si suona la nota. Qui impari entrambe le forme: stampata e come appare nelle tablature in internet.",
+    "nl": "Cijfers vertellen waar je je vingers zet. Tekens vertellen hoe de noot wordt gespeeld. Hier leer je beide vormen: gedrukt en zoals ze in tabs van internet staan.",
     "pl": "Liczby mówią, gdzie przycisnąć strunę. Znaki mówią, jak zagrać dźwięk. Tutaj poznasz obie formy: drukowaną i taką, jaką widać w tabulaturach internetowych.",
     "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",
     "uk": "Цифри кажуть, де притискати струну. Знаки кажуть, як зіграти звук. Тут ти вивчиш обидві форми: друковану й таку, як в інтернет-табулатурах.",
@@ -278,6 +281,54 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Nessuna norma fissa</h4>
         <p>Le tablature non sono uniformi. Lo stesso segno può avere un altro aspetto o un altro significato. Spesso all’inizio o alla fine c’è una legenda, ed è quella che vale.</p>
+      </div>
+    `,
+    nl: `
+      <h3>Zo verloopt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lezen:</strong> Soms zie je een teken en zoek je de betekenis, soms is het andersom. <strong>Hint</strong> geeft je een tip.</li>
+        <li><strong>2. Antwoorden:</strong> Het podium toont dan de naam van het teken en je hoort hoe het klinkt. Vooraf zou dat allebei de oplossing verraden.</li>
+        <li><strong>3. Fouten:</strong> Je krijgt te zien bij welk teken jouw keuze hoort en kunt het opnieuw proberen. Beide komen later terug.</li>
+      </ul>
+
+      <h3>Niveau 1: Basistekens</h3>
+      <ul class="article-steps-list">
+        <li><strong>Losse snaar</strong> <code>0</code>: Je speelt de snaar zonder deze in te drukken.</li>
+        <li><strong>Gedempte toon</strong> <code>x</code>: De greephand raakt de snaar alleen maar aan. Je hoort een klik, geen duidelijke toon.</li>
+        <li><strong>Cijfers boven elkaar:</strong> Je slaat alle tonen tegelijkertijd aan.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Je slaat alleen de eerste toon aan. Voor de tweede hamert een vinger op de hals op de snaar.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Je trekt de vinger weg en de lagere toon klinkt.</li>
+        <li><strong>Slide</strong> <code>5/7</code> en <code>7&#92;5</code>: De vinger glijdt over de snaar naar de volgende fret, omhoog of omlaag.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: Je drukt de snaar opzij totdat de toonhoogte stijgt.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: De vinger op de toets beweegt de snaar lichtjes en de toon trilt.</li>
+      </ul>
+
+      <h3>Niveau 2: Meer tekens</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvetoons-bend</strong> <code>7b8</code>: Bij de pijl staat ½. Je drukt een halve toon omhoog, net zo ver als één fret.</li>
+        <li><strong>Heletoons-bend</strong> <code>7b9</code>: Bij de pijl staat “full”. Je drukt een hele toon omhoog, net zo ver als twee frets.</li>
+        <li><strong>Bend en release</strong> <code>7b9r7</code>: Je drukt omhoog en laat de snaar weer terugzakken.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: De zijkant van je aanslaghand rust lichtjes op de snaren bij de brug. De klank is kort en gedempt. De stippellijn geeft aan hoe lang.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: De tonen blijven doorklinken en overlappen elkaar.</li>
+        <li><strong>Flageolet</strong> <code>&lt;12&gt;</code>: Je raakt de snaar precies boven het fretdraadje aan zonder deze in te drukken. De toon klinkt helder als een belletje.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Een vinger van de aanslaghand tikt op de fret.</li>
+        <li><strong>Triller</strong> <code>5tr7</code>: Je wisselt snel tussen twee tonen.</li>
+        <li><strong>Neerslag</strong> <code>d</code>: Je slaat omlaag aan, richting de vloer. In drukwerk is het teken hoekig en aan de onderkant open.</li>
+        <li><strong>Opslag</strong> <code>u</code>: Je slaat omhoog aan. In drukwerk ziet het teken eruit als een V.</li>
+        <li><strong>Cijfer tussen haakjes</strong> <code>(5)</code>: De toon klinkt alleen maar door, of je speelt hem zacht. De legenda in de tab vertelt wat er bedoeld wordt.</li>
+      </ul>
+
+      <h3>Niveau 3: Op gehoor</h3>
+      <ul class="article-steps-list">
+        <li><strong>Luisteren:</strong> Deze keer hoor je de speelwijze en zoek je het bijpassende teken. Alle vier de antwoorden beginnen op dezelfde fret.</li>
+        <li><strong>Twee tonen:</strong> Bij een hammer-on springt de tweede toon zonder aanslag omhoog, bij een slide glijdt hij fret voor fret, en bij een bend stijgt hij traploos.</li>
+        <li><strong>Eén toon:</strong> Blijft hij stabiel, trilt hij, of stijgt hij één of twee frets?</li>
+        <li><strong>Vergelijken:</strong> Na een fout speel je met <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide klanken af.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Geen vaste norm</h4>
+        <p>Tabs zijn niet uniform. Hetzelfde teken kan er anders uitzien of iets anders betekenen. Vaak staat er aan het begin of einde een legenda, en die is bepalend.</p>
       </div>
     `,
     pl: `
