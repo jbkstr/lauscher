@@ -89,7 +89,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Akord C-dur: najpierw dźwięk po dźwięku, potem razem",
     "tr": "Do majör akoru: önce tek tek, sonra birlikte",
     "uk": "Акорд До мажор: спершу по одному звуку, потім разом",
-    "ur": "C میجر کارڈ: پہلے ایک ایک سُر، پھر ایک ساتھ",
+    "ur": "C میجر کورڈ: پہلے ایک ایک سُر، پھر ایک ساتھ",
     "ar": "تآلف C كبير: نغمة نغمة أولًا، ثم معًا",
     sv: "C-durackord: först ton för ton, sedan tillsammans"
   }),
@@ -363,7 +363,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "3. Tabulatura, diagram czy nuty?",
     "tr": "3. Tab mı, Akor Şeması mı, Nota mı?",
     "uk": "3. Табулатура, схема чи ноти?",
-    "ur": "3. ٹیب، کارڈ کا خاکہ یا نوٹ؟",
+    "ur": "3. ٹیب، کورڈ کا خاکہ یا نوٹ؟",
     "ar": "3. تابلاتشر أم مخطط أم نوتة؟",
     sv: "3. Tabb, greppbild eller noter?"
   }),
@@ -393,7 +393,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Trzy razy ten sam akord a-moll",
     "tr": "Üç Kez Aynı La Minör Akoru",
     "uk": "Тричі той самий акорд Ля мінор",
-    "ur": "وہی A مائنر کارڈ، تین بار",
+    "ur": "وہی A مائنر کورڈ، تین بار",
     "ar": "تآلف A صغير نفسه ثلاث مرات",
     sv: "Samma a-mollackord tre gånger"
   }),
@@ -408,7 +408,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Tabulatura i nuty pokazują tu akord dźwięk po dźwięku. Diagram pokazuje go od razu w całości.",
     "tr": "Burada tab ve notalar akoru ses ses gösterir. Akor şeması ise hepsini bir arada gösterir.",
     "uk": "Табулатура й ноти тут показують акорд звук за звуком. Схема показує його одразу цілим.",
-    "ur": "یہاں ٹیب اور نوٹ کارڈ کو ایک ایک سُر کر کے دکھاتے ہیں۔ خاکہ اسے ایک ساتھ دکھاتا ہے۔",
+    "ur": "یہاں ٹیب اور نوٹ کورڈ کو ایک ایک سُر کر کے دکھاتے ہیں۔ خاکہ اسے ایک ساتھ دکھاتا ہے۔",
     "ar": "هنا يعرض التابلاتشر والنوتة التآلف نغمة نغمة. أما المخطط فيعرضه دفعة واحدة.",
     sv: "Här visar tabben och noterna ackordet ton för ton. Greppbilden visar allt på en gång."
   }),
@@ -468,7 +468,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Diagram akordu",
     "tr": "Akor şeması",
     "uk": "Схема акорду",
-    "ur": "کارڈ کا خاکہ",
+    "ur": "کورڈ کا خاکہ",
     "ar": "مخطط التآلف",
     sv: "Greppbild"
   }),
@@ -483,7 +483,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Diagram a-moll, od niskiej struny E: nie grać, pusta, 2. próg, 2. próg, 1. próg, pusta",
     "tr": "La minör akor şeması, pes E telinden başlayarak: çalma, boş, 2. perde, 2. perde, 1. perde, boş",
     "uk": "Схема Ля мінору, від низької струни E: не грати, відкрита, 2-й лад, 2-й лад, 1-й лад, відкрита",
-    "ur": "A مائنر کارڈ کا خاکہ، نیچے E تار سے: نہ بجائیں، کھلا، فریٹ 2، فریٹ 2، فریٹ 1، کھلا",
+    "ur": "A مائنر کورڈ کا خاکہ، نیچے E تار سے: نہ بجائیں، کھلا، فریٹ 2، فریٹ 2، فریٹ 1، کھلا",
     "ar": "مخطط تآلف A صغير، بدءًا من وتر E الغليظ: لا يُعزف، مفتوح، الحاجز 2، الحاجز 2، الحاجز 1، مفتوح",
     sv: "Greppbild för a-moll, från den mörka E-strängen: spela inte, lös, band 2, band 2, band 1, lös"
   }),
@@ -543,7 +543,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Na gryfie zobaczysz każdy chwyt także jako tabulaturę. Dotknij tam „Tabulatura”.",
     "tr": "Gitar klavyesinde her akoru tab olarak da görebilirsin. Orada “Tab olarak” düğmesine dokun.",
     "uk": "На грифі кожен акорд можна побачити і як табулатуру. Торкнися там «Табулатура».",
-    "ur": "فریٹ بورڈ پر ہر کارڈ ٹیب کی صورت میں بھی نظر آتا ہے۔ وہاں «بطور ٹیب» پر ٹیپ کریں۔",
+    "ur": "فریٹ بورڈ پر ہر کورڈ ٹیب کی صورت میں بھی نظر آتا ہے۔ وہاں «بطور ٹیب» پر ٹیپ کریں۔",
     "ar": "يمكنك أن ترى كل مسكة على رقبة الجيتار كتابلاتشر أيضًا. اضغط هناك على «تابلاتشر».",
     sv: "Greppbrädan visar också varje ackord som tabb. Tryck bara på ”Som tabb” där."
   }),
@@ -1071,7 +1071,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Niską strunę E stroi się o cały ton niżej, do D. Dzięki temu mocne akordy na trzech niskich strunach zagrasz jednym palcem.",
     "tr": "Pes E teli bir tam ses aşağıya, D’ye (Re) akort edilir. Böylece en pes üç telde güçlü akorları tek parmakla çalarsın.",
     "uk": "Низьку струну E опускають на цілий тон, до D (Ре). Так потужні акорди на трьох низьких струнах можна грати одним пальцем.",
-    "ur": "نیچے E تار کو ایک پورا سُر نیچے D پر ٹیون کیا جاتا ہے۔ یوں تین نچلے تاروں پر زوردار کارڈ صرف ایک انگلی سے بجتے ہیں۔",
+    "ur": "نیچے E تار کو ایک پورا سُر نیچے D پر ٹیون کیا جاتا ہے۔ یوں تین نچلے تاروں پر زوردار کورڈ صرف ایک انگلی سے بجتے ہیں۔",
     "ar": "يُخفض وتر E الغليظ بُعدًا كاملًا إلى D. هكذا تعزف تآلفات قوية على الأوتار الثلاثة الغليظة بإصبع واحد.",
     sv: "Den mörka E-strängen är stämd en helton lägre, till D. Då kan du spela tunga ackord på de tre mörkaste strängarna med bara ett finger."
   }),

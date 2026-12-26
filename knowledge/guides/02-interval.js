@@ -34,9 +34,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     sv: "Så fungerar intervallträningen"
   }),
   lead: text({
-    "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es das eigene Modul <strong>Akkorde</strong>!)",
-    "en": "Train your ear on pure two-note distances — melodic ascending, melodic descending, simultaneous dyads, and tones above a sustained strings pad. For melodic and root-pad drills, the starting pitch shifts every round within a clear mid-piano register. (Looking for full chords &amp; inversions? They have their own dedicated <strong>Chords</strong> module!)",
-    "fr": "Affûtez votre oreille sur des écarts purs à deux notes — mélodiques ascendants, mélodiques descendants, harmoniques simultanés et sur nappe de cordes. Dans les modes mélodiques et sur nappe, la note de départ change à chaque question dans un registre médium clair. (Pour les accords &amp; renversements, rendez-vous dans le module <strong>Accords</strong> !)",
+    "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
+    "en": "Train your ear on pure two-note distances — melodic ascending, melodic descending, simultaneous dyads, and tones above a sustained strings pad. For melodic and root-pad drills, the starting pitch shifts every round within a clear mid-piano register. (Looking for full chords &amp; inversions? They have their own dedicated <strong>Chords</strong> section!)",
+    "fr": "Affûte ton oreille sur des écarts purs à deux notes — mélodiques ascendants, mélodiques descendants, harmoniques simultanés et sur nappe de cordes. Dans les modes mélodiques et sur nappe, la note de départ change à chaque question dans un registre médium clair. (Pour les accords &amp; renversements, rends-toi dans le module <strong>Accords</strong> !)",
     "es": "Afina tu oído con distancias puras de dos notas: melódicas ascendentes, melódicas descendentes, armónicas simultáneas y sobre un colchón de cuerdas. En los modos melódicos y sobre colchón, la nota de partida cambia en cada pregunta dentro de un registro medio claro. (Para acordes &amp; inversiones, ¡ve al módulo <strong>Acordes</strong>!)",
     "it": "Affina l’orecchio su distanze pure di due note: melodiche ascendenti, melodiche discendenti, armoniche simultanee e su un tappeto d’archi. Nelle modalità melodiche e su tappeto, la nota di partenza cambia a ogni domanda entro un registro medio chiaro. (Per accordi &amp; rivolti, vai al modulo <strong>Accordi</strong>!)",
     "nl": "Train je gehoor op zuivere afstanden tussen twee tonen — melodisch stijgend, melodisch dalend, gelijktijdige tweeklanken en tonen boven een aangehouden strijkers-pad. Bij melodische oefeningen en de grondtoon-pad wisselt de begintoon elke ronde binnen een helder middenregister van de piano. (Op zoek naar volledige akkoorden &amp; omkeringen? Die hebben hun eigen module <strong>Akkoorden</strong>!)",
@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "pl": "Trenuj rozpoznawanie czystych dwudźwięków — melodycznych w górę, w dół, harmonicznych oraz nad utrzymywaną plamą smyczków. W zadaniach melodycznych i z plamą dźwięk startowy losuje się w wygodnym rejestrze średnim. (Akordy i przewroty mają osobny dział <strong>Akordy</strong>!)",
     "tr": "Kulağını saf iki sesli uzaklıklar üzerinde keskinleştir: çıkıcı melodik, inici melodik, eşzamanlı armonik ve yaylı dem sesi üzerinde. Melodik ve dem modlarında başlangıç notası her soruda berrak bir orta bölgede değişir. (Akorlar ve çevrimler için <strong>Akorlar</strong> modülüne geç!)",
     "uk": "Тренуй розпізнавання чистих двозвуків — мелодичних висхідних, низхідних, гармонічних та інтервалів над підкладкою струнних. У мелодичних режимах і з підкладкою стартова нота щоразу змінюється у зручному середньому регістрі. (Акорди й обернення тепер в окремому модулі <strong>Акорди</strong>!)",
-    "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کارڈز اور اُلٹاؤ الگ <strong>کارڈز</strong> ماڈیول میں ہیں!)",
+    "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کورڈز اور اُلٹاؤ الگ <strong>کورڈز</strong> ماڈیول میں ہیں!)",
     "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)",
     sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)"
   }),
@@ -166,7 +166,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Intervalles mélodiques (Ascendants)</h5>
-          <p>Deux hauteurs se succèdent vers l’aigu : la mesure 1 donne la note de départ aléatoire (<code>Fa3–Mi4</code>), la mesure 2 vous invite à nommer le saut ascendant.</p>
+          <p>Deux hauteurs se succèdent vers l’aigu : la mesure 1 donne la note de départ aléatoire (<code>Fa3–Mi4</code>), la mesure 2 t’invite à nommer le saut ascendant.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Intervalles mélodiques (Descendants)</h5>
@@ -174,7 +174,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
         <div class="k-compare-box is-sage">
           <h5>Intervalles harmoniques</h5>
-          <p>Les deux notes résonnent ensemble. Écoutez la fusion ou les battements — une fois résolues, les cartes affichent les deux hauteurs (ex. <code>Do4 + Sol4</code> / <code>C4 + G4</code>).</p>
+          <p>Les deux notes résonnent ensemble. Écoute la fusion ou les battements — une fois résolues, les cartes affichent les deux hauteurs (ex. <code>Do4 + Sol4</code> / <code>C4 + G4</code>).</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Intervalles sur nappe de fondamentale (Cordes ➔ Piano)</h5>
@@ -185,9 +185,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <h3>Autres exercices</h3>
       <ul class="article-steps-list">
         <li><strong>Intonation :</strong> Une deuxième note résonne au-dessus d’une note tenue. Est-elle trop basse, juste ou trop haute ?</li>
-        <li><strong>Lire les intervalles :</strong> Deux notes apparaissent sur la portée. Choisissez l’intervalle correspondant.</li>
-        <li><strong>Chanter les intervalles :</strong> La note de départ résonne et vous chantez l’intervalle affiché. Lauscher écoute par le micro.</li>
-        <li><strong>Jouer les intervalles :</strong> Jouez l’intervalle affiché sur votre clavier ou sur le clavier à l’écran.</li>
+        <li><strong>Lire les intervalles :</strong> Deux notes apparaissent sur la portée. Choisis l’intervalle correspondant.</li>
+        <li><strong>Chanter les intervalles :</strong> La note de départ résonne et tu chantes l’intervalle affiché. Lauscher écoute par le micro.</li>
+        <li><strong>Jouer les intervalles :</strong> Joue l’intervalle affiché sur ton clavier ou sur le clavier à l’écran.</li>
       </ul>
 
       <h3>Niveaux : Majeur, Mineur, Étendue, Chromatique &amp; Mode libre</h3>
@@ -198,7 +198,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         <li><strong>Gamme complète (Niveau 4 Gamme majeure / Mineur 4 Gamme mineure) :</strong> Les 8 intervalles diatoniques de l’Unisson à l’Octave en majeur ou en mineur naturel.</li>
         <li><strong>Par étendue :</strong> Des sélections fixes sans unisson, comme dans beaucoup d’examens : d’abord jusqu’à la quinte, puis jusqu’à l’octave, enfin avec le triton.</li>
         <li><strong>Niveau 5 – Chromatique :</strong> Les 15 intervalles de l’Unisson à la Neuvième majeure (<code>M9</code>), dont tous les intervalles mineurs et le Triton (<code>TT</code>).</li>
-        <li><strong>Tonalité &amp; modes libres (Entraînement sur mesure) :</strong> Choisissez une <strong>Tonique fixe</strong> (<code>Do</code> à <code>Si</code>) ou <strong>Aléatoire</strong>, une <strong>Gamme ou un mode</strong> (<em>Majeur/Ionien</em>, <em>Mineur naturel/harmonique/mélodique</em>, <em>Dorien</em>, <em>Phrygien</em>, <em>Lydien</em>, <em>Mixolydien</em>, <em>Locrien</em>, <em>Chromatique</em>), l’<strong>Étendue</strong> (<em>Débutant</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) ou activez chaque intervalle individuellement — sur la page de catégorie comme en direct via le badge en haut à droite.</li>
+        <li><strong>Tonalité &amp; modes libres (Entraînement sur mesure) :</strong> Choisis une <strong>Tonique fixe</strong> (<code>Do</code> à <code>Si</code>) ou <strong>Aléatoire</strong>, une <strong>Gamme ou un mode</strong> (<em>Majeur/Ionien</em>, <em>Mineur naturel/harmonique/mélodique</em>, <em>Dorien</em>, <em>Phrygien</em>, <em>Lydien</em>, <em>Mixolydien</em>, <em>Locrien</em>, <em>Chromatique</em>), l’<strong>Étendue</strong> (<em>Débutant</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) ou active chaque intervalle individuellement — sur la page de catégorie comme en direct via le badge en haut à droite.</li>
       </ul>
 
       <h3>Comprendre la notation abrégée des intervalles</h3>
@@ -207,14 +207,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         <li><strong><code>P</code> = Juste (<em>Perfect</em>) :</strong> Concerne l’Unisson (<code>P1</code>), la Quarte (<code>P4</code>), la Quinte (<code>P5</code>) et l’Octave (<code>P8</code>). Ces intervalles n’ont pas de variante majeure/mineure — uniquement leur forme « juste ».</li>
         <li><strong><code>M</code> &amp; <code>m</code> (International) ou <code>G</code> &amp; <code>k</code> (Allemand) :</strong> Utilisés pour les 2des (<code>2</code>), 3ces (<code>3</code>), 6tes (<code>6</code>), 7es (<code>7</code>) et 9es (<code>9</code>) :<br>
           – <strong><code>M</code> majuscule</strong> (<em>Major</em>, en allemand <strong><code>G</code></strong> = <em>Groß</em>) désigne l’intervalle majeur, plus large et lumineux (ex. <code>M3</code> / <code>G3</code> = Tierce majeure, 4 demi-tons).<br>
-          – <strong><code>m</code> minuscule</strong> (<em>minor</em>, en allemand <strong><code>k</code></strong> = <em>klein</em>) est toujours <strong>plus serré d’un demi-ton</strong>, plus intime ou tendu (ex. <code>m3</code> / <code>k3</code> = Tierce mineure, 3 demi-tons). Faites bien attention à la casse entre <code>m</code> et <code>M</code> — leurs sonorités sont très distinctes !</li>
+          – <strong><code>m</code> minuscule</strong> (<em>minor</em>, en allemand <strong><code>k</code></strong> = <em>klein</em>) est toujours <strong>plus serré d’un demi-ton</strong>, plus intime ou tendu (ex. <code>m3</code> / <code>k3</code> = Tierce mineure, 3 demi-tons). Fais bien attention à la casse entre <code>m</code> et <code>M</code> — leurs sonorités sont très distinctes !</li>
         <li><strong><code>TT</code> = Triton :</strong> Le point médian électrique à 6 demi-tons, exactement entre <code>P4</code> et <code>P5</code>.</li>
       </ul>
-      <p><em>Changer d’abréviations :</em> Vous pouvez basculer à tout moment entre <strong>International (P / M / m)</strong> et <strong>Allemand (P / G / k)</strong> dans <strong>Paramètres → Notation musicale → Noms des intervalles</strong>.</p>
+      <p><em>Changer d’abréviations :</em> Tu peux basculer à tout moment entre <strong>International (P / M / m)</strong> et <strong>Allemand (P / G / k)</strong> dans <strong>Paramètres → Notation musicale → Noms des intervalles</strong>.</p>
 
       <div class="article-highlight-box">
         <h4>Chanter, comparer &amp; examen</h4>
-        <p>En haut, le bouton <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) aide votre voix à ressentir l’écart. En bas, <strong>Note de départ</strong> rejoue la note initiale ; après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> rejouent les deux intervalles depuis cette même note et dans la même direction. Utilisez <strong>Boucle</strong> pour répéter sans fin (ou activez <strong>Suivant auto</strong> dans les Paramètres), <strong>Écoute seule</strong> pour réviser passivement, et passez l’<strong>Examen de la catégorie</strong> en majeur, en mineur, dans les deux mélangés, en chromatique, par étendue ou dans votre tonalité libre.</p>
+        <p>En haut, le bouton <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) aide ta voix à ressentir l’écart. En bas, <strong>Note de départ</strong> rejoue la note initiale ; après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> rejouent les deux intervalles depuis cette même note et dans la même direction. Utilise <strong>Boucle</strong> pour répéter sans fin (ou active <strong>Suivant auto</strong> dans les Paramètres), <strong>Écoute seule</strong> pour réviser passivement, et passe l’<strong>Examen de la catégorie</strong> en majeur, en mineur, dans les deux mélangés, en chromatique, par étendue ou dans ta tonalité libre.</p>
       </div>
     `,
     es: `

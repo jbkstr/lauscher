@@ -124,7 +124,9 @@ TRANSLATION_INSTRUCTIONS = (
     "(2) Geschützte Leerzeichen (U+00A0) vor Einheiten (Hz, %, BPM, Min.) und neben Pfeilen (→, ←, ▶) bewahren. "
     "(3) Im Französischen normale Leerzeichen vor : ; ! ? schreiben (applyFrenchTypography setzt U+202F automatisch). "
     "(4) Natürliche, knappe Musik-/UI-Sprache wie im Rest der App; Tonfall und Anrede pro Sprache beachten. "
-    "(5) Verbindliches Glossar im Feld 'glossary' (i18n/glossary.json) einhalten – inklusive Fachbegriffen und 'avoid'-Hinweisen."
+    "(5) Verbindliches Glossar im Feld 'glossary' (i18n/glossary.json) einhalten – inklusive Fachbegriffen und 'avoid'-Hinweisen. "
+    "'variants' sind zusätzlich erlaubt, 'noteNames' legt die Tonnamen für Akkorde, Tonarten und Gesang fest. "
+    "Zitierte Namen aus 'labels' (Übungen, Knöpfe, Bereiche) genau so übernehmen, wie sie dort stehen."
 )
 
 
@@ -538,17 +540,12 @@ def scan_missing(root: Path, filter_files: list[str] | None = None, include_unre
         "phrases": phrases_out,
         "static": static_out,
     }
-    if not for_status and (phrases_out or static_out) and glossary.glossary_path(root).is_file():
-        missing_langs: list[str] = []
-        for item in (*phrases_out, *static_out):
-            for lang in item.get("missing") or []:
-                if lang not in missing_langs:
-                    missing_langs.append(lang)
-        if missing_langs:
-            try:
-                result["glossary"] = glossary.subset_for_languages(glossary.load_glossary(root), missing_langs)
-            except (OSError, ValueError):
-                pass
+    if not for_status:
+        items = (*phrases_out, *static_out)
+        excerpt = glossary.glossary_for_batch(
+            root, [lang for item in items for lang in item.get("missing") or []], [item["de"] for item in items])
+        if excerpt:
+            result["glossary"] = excerpt
     if for_status:
         result["achievements"] = raw["achievements"]
     return result

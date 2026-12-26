@@ -332,7 +332,7 @@ registerRenderers("keys", {
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Waarom bestaan voortekens?</strong>
-          Elke majeurtoonladder vereist exact dezelfde stappenformule: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (hele en halve stappen; halve toonafstanden tussen 3–4 en 7–8). Verschuif je van C omhoog naar <code>G</code>, dan ligt de 7e trap (<code>F</code>) te laag — door die te verhogen naar <code>Fis</code> herstel je de echte leidtoon.
+          Elke majeurtoonladder vereist exact dezelfde stappenformule: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (hele en halve tonen; halve toonafstanden tussen 3–4 en 7–8). Verschuif je van C omhoog naar <code>G</code>, dan ligt de 7e trap (<code>F</code>) te laag — door die te verhogen naar <code>Fis</code> herstel je de echte leidtoon.
         </div>
         <div class="physics-fact-item">
           <strong>Vaste voortekens vs. toevallige voortekens</strong>
@@ -648,7 +648,7 @@ registerRenderers("keys", {
     </article>
 
     <div class="k-sibling-bar">
-      <span><strong>Explorer à l’œil &amp; à l’oreille :</strong> Ouvrez la roue interactive du Cycle des quintes avec accords et modulations en direct.</span>
+      <span><strong>Explorer à l’œil &amp; à l’oreille :</strong> Ouvre la roue interactive du Cycle des quintes avec accords et modulations en direct.</span>
       <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Ouvrir le Cycle des quintes →</button>
     </div>
 
@@ -659,7 +659,7 @@ registerRenderers("keys", {
       </div>
       <h4>Pourquoi les 12 tonalités forment une horloge parfaite</h4>
       <p>
-        Juste après l’octave (2:1), la <strong>Quinte juste (3:2)</strong> est le lien harmonique le plus fort en musique. Avancez dans le sens horaire par quintes ascendantes (<code>Do → Sol → Ré → La → Mi → Si → Fa♯</code>) : chaque pas ajoute un nouveau <strong>dièse (♯)</strong>. Reculez dans le sens antihoraire par quartes ascendantes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>) : chaque pas ajoute un nouveau <strong>bémol (♭)</strong>.
+        Juste après l’octave (2:1), la <strong>Quinte juste (3:2)</strong> est le lien harmonique le plus fort en musique. Avance dans le sens horaire par quintes ascendantes (<code>Do → Sol → Ré → La → Mi → Si → Fa♯</code>) : chaque pas ajoute un nouveau <strong>dièse (♯)</strong>. Recule dans le sens antihoraire par quartes ascendantes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>) : chaque pas ajoute un nouveau <strong>bémol (♭)</strong>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
@@ -1570,7 +1570,7 @@ registerRenderers("keys", {
     </article>
 
     <div class="k-sibling-bar">
-      <span><strong>بصری اور سماعتی طور پر دیکھیں:</strong> لائیو کارڈز اور ماڈیولیشن کے ساتھ انٹرایکٹو سرکل آف ففتھس کھولیں۔</span>
+      <span><strong>بصری اور سماعتی طور پر دیکھیں:</strong> لائیو کورڈز اور ماڈیولیشن کے ساتھ انٹرایکٹو سرکل آف ففتھس کھولیں۔</span>
       <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">سرکل آف ففتھس کھولیں ←</button>
     </div>
 
@@ -1619,7 +1619,7 @@ registerRenderers("keys", {
           <p><strong>ڈایاٹونک ٹرائڈز:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} کیڈینس</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} کیڈنس</button>
             <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
@@ -1664,7 +1664,7 @@ registerRenderers("keys", {
         </div>
         <div class="physics-fact-item">
           <strong>قریبی پڑوسی (دائرے کے پڑوسی)</strong>
-          ایک قدم دائیں یا بائیں پڑوسی (<code>C ↔ G</code> یا <code>F</code>) صرف ایک سُر کا فرق رکھتے ہیں — محور کارڈز (جیسے <code>Am</code>) ان میں مکھن کی طرح پل بناتے ہیں۔
+          ایک قدم دائیں یا بائیں پڑوسی (<code>C ↔ G</code> یا <code>F</code>) صرف ایک سُر کا فرق رکھتے ہیں — محور کورڈز (جیسے <code>Am</code>) ان میں مکھن کی طرح پل بناتے ہیں۔
         </div>
         <div class="physics-fact-item">
           <strong>کرومیٹک میڈینٹس اور سیمی ٹون لفٹ</strong>

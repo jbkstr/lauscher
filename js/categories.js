@@ -1818,8 +1818,8 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     sub: tr("i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung", "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – chord and position")
   };
   const ENDING_LEVELS = [
-    { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Perfect or Imperfect"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
-    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Interrupted"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
+    { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Authentic or Half"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
+    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Deceptive"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
     { level: 3, title: tr("Stufe 3: Alle vier Schlussarten", "Level 3: All Four Cadences"), sub: tr("Dazu der Plagalschluss (Subdominante → Tonika)", "Plus the plagal cadence (subdominant → tonic)") },
     { level: 4, title: tr("Stufe 4: Mit Umkehrungen", "Level 4: With Inversions"), sub: tr("Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷", "All four with first inversions, cadential six-four and V⁷") }
   ];
@@ -1876,7 +1876,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       title: tr("Schlussarten", "Cadence Endings"),
       headerTitle: tr("Dur • Schlussarten", "Major • Cadence Endings"),
       sectionTitle: tr("Schlussarten erkennen", "Identify Cadence Endings"),
-      desc: tr("Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss", "Listen to four bars and name how the phrase ends: perfect, imperfect, interrupted or plagal"),
+      desc: tr("Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss", "Listen to four bars and name how the phrase ends: authentic, half, deceptive or plagal"),
       meta: endingsMeta
     },
     {
@@ -4256,12 +4256,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       shortLabel: tr("Wissen: Akkorde", "Theory: Chords", {
         fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi", nl: "Theorie: Akkoorden", no: "Teori: Akkorder",
         pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
-        ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات", sv: "Kunskap: Ackord"
+        ur: "تھیوری: کورڈز", ar: "النظرية: التآلفات", sv: "Kunskap: Ackord"
       }),
       openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
         fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →", nl: "Theoriemodule: Akkoorden openen →", no: "Åpne kunnskapsmodul: Akkorder →",
         pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
-        ur: "کارڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →"
+        ur: "کورڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →"
       })
     },
     cadence: {
@@ -4269,12 +4269,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       shortLabel: tr("Wissen: Kadenzen", "Theory: Cadences", {
         fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze", nl: "Theorie: Cadensen", no: "Teori: Kadenser",
         pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
-        ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات", sv: "Kunskap: Kadenser"
+        ur: "تھیوری: کیڈنسز", ar: "النظرية: القفلات", sv: "Kunskap: Kadenser"
       }),
       openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
         fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →", nl: "Theoriemodule: Cadensen openen →", no: "Åpne kunnskapsmodul: Kadenser →",
         pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
-        ur: "کیڈینسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →"
+        ur: "کیڈنسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →"
       })
     },
     solfege: {

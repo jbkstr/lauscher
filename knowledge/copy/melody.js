@@ -1031,7 +1031,7 @@ registerData("MELODY_REFERENCE_COPY", {
     text({
       "de": "<strong>1. Erst die Kontur, nicht Einzeltöne:</strong> Zeichne im Kopf mit, wo die Linie steigt, fällt oder einen Sprung macht – genau wie eine kleine Gebirgskette.",
       "en": "<strong>1. Feel the contour first, not isolated notes:</strong> Trace the skyline in your head — where does the line climb, fall or leap?",
-      "fr": "<strong>1. Saisir le contour avant les notes isolées :</strong> Dessinez dans votre tête la silhouette — où la ligne monte, descend ou saute-t-elle ?",
+      "fr": "<strong>1. Saisir le contour avant les notes isolées :</strong> Dessine dans ta tête la silhouette — où la ligne monte, descend ou saute-t-elle ?",
       "es": "<strong>1. Primero el contorno, no notas sueltas:</strong> Dibuja en tu mente la silueta: ¿dónde sube, baja o salta la línea?",
       "it": "<strong>1. Prima il profilo, non le singole note:</strong> Traccia a mente la sagoma — dove la linea sale, scende o salta?",
       "nl": "<strong>1. Voel eerst de contour, niet de losse noten:</strong> Teken in je hoofd de lijn mee – waar stijgt, daalt of springt de melodie?",
@@ -1046,7 +1046,7 @@ registerData("MELODY_REFERENCE_COPY", {
     text({
       "de": "<strong>2. Startton &amp; Zielton in der Tonart verankern:</strong> Höre nach der Referenzkadenz zuerst, auf welcher Solfège-Stufe (<code>Do, Mi, Sol …</code>) die Phrase beginnt und wo sie landet.",
       "en": "<strong>2. Anchor the first and last note in the key:</strong> Right after the reference cadence, hear which solfège degree (<code>Do, Mi, Sol …</code>) starts the phrase and where it lands.",
-      "fr": "<strong>2. Ancrer la première et la dernière note :</strong> Juste après la cadence, repérez sur quel degré de solfège (<code>Do, Mi, Sol …</code>) la phrase démarre et se pose.",
+      "fr": "<strong>2. Ancrer la première et la dernière note :</strong> Juste après la cadence, repère sur quel degré de solfège (<code>Do, Mi, Sol …</code>) la phrase démarre et se pose.",
       "es": "<strong>2. Ancla la nota inicial y final:</strong> Tras la cadencia de referencia, ubica en qué grado de solfeo (<code>Do, Mi, Sol …</code>) arranca y dónde aterriza.",
       "it": "<strong>2. Ancora prima e ultima nota nella tonalità:</strong> Subito dopo la cadenza, individua su quale grado di solfeggio (<code>Do, Mi, Sol …</code>) inizia e dove atterra.",
       "nl": "<strong>2. Veranker begin- &amp; eindtoon in de toonsoort:</strong> Luister direct na de referentiecadens op welke solfège-trap (<code>Do, Mi, Sol …</code>) de frase begint en waar ze landt.",
@@ -1061,7 +1061,7 @@ registerData("MELODY_REFERENCE_COPY", {
     text({
       "de": "<strong>3. Rhythmus vom Ton trennen:</strong> Klopfe oder sprich im Kopf erst das rhythmische Muster (Achtel, Viertel, Punktierung) und fülle dann die Tonhöhen ein.",
       "en": "<strong>3. Separate rhythm from pitch:</strong> Tap or speak the rhythmic pattern first (eighths, quarters, dotted notes), then slot the pitches in.",
-      "fr": "<strong>3. Séparer rythme et hauteurs :</strong> Frappez ou récitez d’abord le rythme (croches, noires, pointées), puis placez les notes dessus.",
+      "fr": "<strong>3. Séparer rythme et hauteurs :</strong> Frappe ou récite d’abord le rythme (croches, noires, pointées), puis place les notes dessus.",
       "es": "<strong>3. Separa el ritmo de la altura:</strong> Marca primero el patrón rítmico (corcheas, negras, puntillos) y luego encaja las notas.",
       "it": "<strong>3. Separa ritmo e altezze:</strong> Batti o ripeti prima il ritmo (ottavi, quarti, punti), poi inserisci le note.",
       "nl": "<strong>3. Scheid ritme en toonhoogte:</strong> Tik of spreek in je hoofd eerst het ritmische patroon (achtsten, kwarten, gepunteerde noten) en vul daarna de toonhoogtes in.",
@@ -1076,7 +1076,7 @@ registerData("MELODY_REFERENCE_COPY", {
     text({
       "de": "<strong>4. Sofort innerlich mitsingen:</strong> Wer eine Phrase nach einmaligem Hören lautlos nachsingen kann, hat sie im Kurzzeitgedächtnis gespeichert und kann jeden Ton in Ruhe prüfen.",
       "en": "<strong>4. Silently sing it back immediately:</strong> Once you can hum a phrase internally after one listen, it is stored in working memory and you can inspect every note calmly.",
-      "fr": "<strong>4. Rechanter intérieurement tout de suite :</strong> Si vous pouvez fredonner la phrase mentalement après une écoute, elle reste en mémoire le temps d’analyser chaque note.",
+      "fr": "<strong>4. Rechanter intérieurement tout de suite :</strong> Si tu peux fredonner la phrase mentalement après une écoute, elle reste en mémoire le temps d’analyser chaque note.",
       "es": "<strong>4. Tararea mentalmente al instante:</strong> Si puedes cantar la frase por dentro tras oírla una vez, queda guardada para revisar cada nota con calma.",
       "it": "<strong>4. Ricanta subito mentalmente:</strong> Se riesci a canticchiare la frase nella testa dopo un solo ascolto, resta in memoria per analizzare ogni nota con calma.",
       "nl": "<strong>4. Zing het meteen in stilte na:</strong> Zodra je een frase na één keer luisteren innerlijk kunt neuriën, zit ze in je werkgeheugen en kun je elke noot rustig nakijken.",

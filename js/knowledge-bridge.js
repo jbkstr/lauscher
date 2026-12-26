@@ -257,7 +257,7 @@ function getCadenceEndingWhyText(endingKey) {
   switch (endingKey) {
     case "authentic":
       return tr("Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.",
-        "The dominant (V, often with a seventh) resolves to the tonic: the leading tone rises to the root and the bass falls a fifth. The phrase has arrived – like a full stop.");
+        "The dominant (V, often with a seventh) resolves to the tonic: the leading tone rises to the root and the bass falls a fifth. The phrase has arrived – like a period.");
     case "half":
       return tr("Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.",
         "The phrase stops on the dominant (V). It sounds open and questioning – like a comma or colon: more is coming.");

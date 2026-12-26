@@ -310,14 +310,14 @@ function runKnowledgeSearch(rawQuery) {
           "Keine Treffer gefunden. Probiere ein anderes Stichwort (z. B. Akkord, Intervall, EQ, Rhythmus).",
           "No matches found. Try another keyword (e.g. chord, interval, EQ, rhythm).",
           {
-            fr: "Aucun résultat. Essayez un autre mot-clé (ex. accord, intervalle, EQ, rythme).",
+            fr: "Aucun résultat. Essaie un autre mot-clé (ex. accord, intervalle, EQ, rythme).",
             es: "Sin resultados. Prueba otra palabra clave (p. ej. acorde, intervalo, EQ, ritmo).",
             it: "Nessun risultato. Prova un’altra parola chiave (es. accordo, intervallo, EQ, ritmo).", nl: "Geen resultaten gevonden. Probeer een ander trefwoord (bijv. akkoord, interval, EQ, ritme).",
             no: "Ingen treff. Prøv et annet søkeord (f.eks. akkord, intervall, EQ, rytme).",
             pl: "Brak wyników. Spróbuj innego hasła (np. akord, interwał, EQ, rytm).",
             tr: "Sonuç bulunamadı. Başka bir anahtar kelime dene (örn. akor, aralık, EQ, ritim).",
             uk: "Нічого не знайдено. Спробуйте інше слово (напр. акорд, інтервал, EQ, ритм).",
-            ur: "کوئی نتیجہ نہیں ملا۔ کوئی دوسرا لفظ آزمائیں (مثلاً کارڈ، انٹرول، EQ، رِدھم)۔",
+            ur: "کوئی نتیجہ نہیں ملا۔ کوئی دوسرا لفظ آزمائیں (مثلاً کورڈ، انٹرول، EQ، رِدھم)۔",
             ar: "لم يتم العثور على نتائج. جرّب كلمة أخرى (مثل تآلف، مسافة، EQ، إيقاع).",
             sv: "Inga träffar. Prova ett annat sökord (t.ex. ackord, intervall, EQ, rytm)."
           }
@@ -708,7 +708,7 @@ function renderKnowledgeRefChords(container) {
     pl: "Akordy",
     tr: "Akorlar",
     uk: "Акорди",
-    ur: "کارڈز",
+    ur: "کورڈز",
     ar: "التآلفات",
     sv: "Ackord"
   });
@@ -723,7 +723,7 @@ function renderKnowledgeRefChords(container) {
       pl: "Budowa, typy, przewroty, stopnie i symbole",
       tr: "Yapı, türler, çevrimler, derece akorları ve semboller",
       uk: "Будова, типи, обернення, акорди ступенів і символи",
-      ur: "ساخت، اقسام، اُلٹ، اسکیل کارڈز اور علامات",
+      ur: "ساخت، اقسام، اُلٹ، اسکیل کورڈز اور علامات",
       ar: "البنية، الأنواع، الانقلابات، تآلفات الدرجات والرموز",
       sv: "Uppbyggnad, ackordtyper, omvändningar, diatoniska ackord och symboler"
     }
@@ -870,7 +870,7 @@ function renderKnowledgeRefSolfege(container) {
         pl: "Kadencja molowa (i–VI–iv–V) + stopień + rozwiązanie do toniki",
         tr: "Minör kadans (i–VI–iv–V) + derece + toniğe çözülme",
         uk: "Мінорна каденція (i–VI–iv–V) + ступінь + розв’язання до тоніки",
-        ur: "مائنر کیڈینس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
+        ur: "مائنر کیڈنس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
         ar: "قفلة صغيرة (i–VI–iv–V) + درجة + حلّ إلى القرار",
         sv: "Mollkadens (i–VI–iv–V) + skalsteg + upplösning till tonikan"
       })
@@ -893,7 +893,7 @@ function renderKnowledgeRefSolfege(container) {
               pl: "Każdy przykład zaczyna się kadencją molową (<strong>i – VI – iv – V</strong>), aby twoje ucho poznało molowy dom. Po pauzie słyszysz dany stopień, a potem jego <strong>rozwiązanie do toniki (Do)</strong>: w dół od <em>Do do Fa</em>, w górę od <em>Sol</em> przez Le i Te!",
               tr: "Her örnek önce bir minör kadansla (<strong>i – VI – iv – V</strong>) başlar; böylece kulağın minör yuvasını tanır. Kısa bir aradan sonra dereceyi ve ardından <strong>toniğe (Do) çözülmesini</strong> duyarsın: <em>Do–Fa</em> arası aşağı, <em>Sol</em>’den itibaren Le ve Te üzerinden yukarı!",
               uk: "Кожен приклад починається з мінорної каденції (<strong>i – VI – iv – V</strong>), щоб твій слух знав мінорний дім. Після паузи ти чуєш ступінь, а потім його <strong>розв’язання до тоніки (Do)</strong>: униз від <em>Do до Fa</em>, угору від <em>Sol</em> через Le і Te!",
-              ur: "ہر مثال پہلے ایک مائنر کیڈینس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
+              ur: "ہر مثال پہلے ایک مائنر کیڈنس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
               ar: "يبدأ كل مثال بقفلة صغيرة (<strong>i – VI – iv – V</strong>) لتتعرّف أذنك على البيت الصغير. بعد وقفة تسمع الدرجة ثم <strong>حلّها إلى القرار (Do)</strong>: هبوطًا من <em>Do إلى Fa</em>، وصعودًا من <em>Sol</em> عبر Le وTe!",
               sv: "Varje exempel börjar med en mollkadens (<strong>i – VI – iv – V</strong>) så att örat vet var det är hemma i moll. Efter en kort paus hör du skalsteget och sedan dess <strong>upplösning tillbaka till Do</strong> – nedåt från <em>Do–Fa</em> och uppåt från <em>Sol</em> via Le och Te!"
             }

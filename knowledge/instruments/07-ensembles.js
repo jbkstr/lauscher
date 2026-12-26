@@ -459,7 +459,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "pl": "Big-band dzieli się na dwie drużyny: <strong>sekcja rytmiczna</strong> (perkusja, kontrabas/bas, fortepian, gitara) stale utrzymuje swing i harmonię, a <strong>sekcje dęte</strong> (5 saksofonów, 4 puzony, 4 trąbki) przerzucają się gęstymi akordowymi blokami (np. <em>Drop-2 voicings</em>) w energetycznym dialogu.",
         "tr": "Big band iki kutup üzerinde yükselir: <strong>ritim bölümü</strong> (bateri, kontrbas/bas, piyano, gitar) kesintisiz swing ve armoni sağlar; <strong>üflemeliler</strong> (5 saksafon, 4 trombon, 4 trompet) ise canlı bir çağrı-yanıt içinde sıkı çevrimler (<em>drop-2</em> gibi) paslaşır.",
         "uk": "Біг-бенд ділиться навпіл: <strong>ритм-секція</strong> (ударні, контрабас/бас, рояль, гітара) безупинно тримає свінг і гармонію, а <strong>духові секції</strong> (5 саксофонів, 4 тромбони, 4 труби) перекидаються соковитими джазовими пачками (на кшталт <em>Drop-2 войсингів</em>) в енергійному діалозі.",
-        "ur": "<strong>ردھم سیکشن</strong> (ڈرمز، باس، پیانو، گٹار) مسلسل گروو اور کارڈز دیتا ہے، جبکہ <strong>ہارن سیکشن</strong> (سیکسز، ٹرامبون، ٹرمپٹ) شاندار سوال و جواب میں جاز کارڈز اچھالتا ہے۔",
+        "ur": "<strong>ردھم سیکشن</strong> (ڈرمز، باس، پیانو، گٹار) مسلسل گروو اور کورڈز دیتا ہے، جبکہ <strong>ہارن سیکشن</strong> (سیکسز، ٹرامبون، ٹرمپٹ) شاندار سوال و جواب میں جاز کورڈز اچھالتا ہے۔",
         "ar": "يقوم البيغ باند على قطبين: <strong>قسم الإيقاع</strong> (درامز، كونتراباص/باص، بيانو، جيتار) الذي يؤمّن السوينغ والهارموني المتواصلين؛ و<strong>قسم النفخ</strong> (5 ساكسفونات، 4 ترومبونات، 4 ترومبيتات) الذي يتبادل توزيعات محكمة (مثل <em>Drop-2</em>) في حوار حيوي من النداء والاستجابة.",
         sv: "Storbandet delas tydligt i två läger: <strong>kompsektionen</strong> (trummor, kontrabas/elbas, piano, gitarr) står för groove, swing och ackord utan uppehåll, medan <strong>blåssektionen</strong> (5 saxofoner, 4 tromboner, 4 trumpeter) kastar kraftiga jazzvoicings (som <em>drop 2-ackord</em>) mellan sig i medryckande call and response."
       }),
@@ -687,7 +687,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "pl": "Czyste stapianie akordów, tekst i ludzkie ciepło",
         "tr": "Saf akor kaynaşması, söz ve insani sıcaklık",
         "uk": "Чисте злиття акордів, слово та людське тепло",
-        "ur": "خالص کارڈ امتزاج، بول اور انسانی گرمائش",
+        "ur": "خالص کورڈ امتزاج، بول اور انسانی گرمائش",
         "ar": "اندماج تآلفات صافٍ، الكلمة، والدفء الإنساني",
         sv: "Tät ackordklang, text & mänsklig värme"
       }),
@@ -702,7 +702,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "pl": "Płynne stopienie sopranu, altu, tenoru i basu — w śpiewie a cappella akordy brzmią często czyściej i jaśniej niż na klawiaturze.",
         "tr": "Soprano, alto, tenor ve basın kusursuz kaynaşması — a cappella akorlar çoğu zaman tuşlu çalgılardan daha saf ve parlak tınlar.",
         "uk": "Безшовне злиття сопрано, альта, тенора й баса — в a cappella акорди часто звучать чистіше й осяйніше за клавішні.",
-        "ur": "سوپرانو، آلٹو، ٹینر اور باس کا بے جوڑ ملاپ — آ کاپیلا (بغیر ساز) کارڈز اکثر کی بورڈ سے زیادہ صاف اور روشن لگتے ہیں۔",
+        "ur": "سوپرانو، آلٹو، ٹینر اور باس کا بے جوڑ ملاپ — آ کاپیلا (بغیر ساز) کورڈز اکثر کی بورڈ سے زیادہ صاف اور روشن لگتے ہیں۔",
         "ar": "اندماج سلس بين السوبرانو والألتو والتينور والباص — وغالباً ما يبدو الغناء الجماعي بلا آلات أصفى وأكثر إشراقاً من الآلات ذات المفاتيح.",
         sv: "Tät blandning av sopran, alt, tenor och bas. A cappella ofta renare och mer lysande än något klaviaturinstrument."
       }),
@@ -787,7 +787,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "pl": "Gdy bas, lewa ręka pianisty i puzon grają jednocześnie gęste akordy poniżej 150 Hz, od razu robi się błoto. Dobra aranżacja czysto dzieli dół, środek i górę.",
           "tr": "Bas, piyanonun sol eli ve trombon 150 Hz altında aynı anda yoğun akorlar çalarsa ses hemen çamurlaşır. İyi bir düzenleme pes, orta ve tiz katmanları temizce ayırır.",
           "uk": "Якщо бас, ліва рука піаніно й тромбон одночасно грають щільні акорди нижче 150 Гц, одразу виникає гул. Хороше аранжування чітко розділяє низи, середину й верхи.",
-          "ur": "اگر باس، پیانو کا بایاں ہاتھ اور ٹرامبون سب 150 Hz سے نیچے بھاری کارڈز بجائیں تو فوراً گدلا پن بن جاتا ہے۔ عمدہ ارینجمنٹ نیچے، درمیان اور اوپر کو الگ رکھتا ہے۔",
+          "ur": "اگر باس، پیانو کا بایاں ہاتھ اور ٹرامبون سب 150 Hz سے نیچے بھاری کورڈز بجائیں تو فوراً گدلا پن بن جاتا ہے۔ عمدہ ارینجمنٹ نیچے، درمیان اور اوپر کو الگ رکھتا ہے۔",
           "ar": "إذا عزف الباص واليد اليسرى للبيانو والترومبون تآلفات كثيفة تحت 150 Hz في آن واحد، يتشوّش الصوت فوراً. التوزيع الجيد يوزّع الجهير والوسط والحاد بنقاء.",
           sv: "Om bas, pianots vänsterhand och trombon alla spelar tjocka ackord under 150 Hz blir det genast grötigt. Bra arrangemang delar upp botten, mellanregister och höjd tydligt."
         })

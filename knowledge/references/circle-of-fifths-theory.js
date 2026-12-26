@@ -438,7 +438,7 @@ registerRenderers("circleOfFifthsTheory", {
         Juste après l’octave (<code>2:1</code>), la <strong>quinte juste (3:2)</strong> est le lien acoustique le plus puissant en musique. En montant de quinte en quinte depuis <strong>Do</strong> (<code>Do → Sol → Ré → La → Mi → Si → Fa♯…</code>), chaque pas élève une seule note pour former la sensible suivante — ajoutant <strong>un dièse (♯)</strong> dans le sens horaire. En descendant par quintes (soit en montant par <strong>quartes</strong> : <code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>), la couleur s’adoucit à chaque pas et ajoute <strong>un bémol (♭)</strong> dans le sens antihoraire.
       </p>
       <p>
-        Après 6 pas dans chaque sens, le côté des dièses et celui des bémols se rejoignent à <strong>6 heures (Fa♯ / Sol♭)</strong>, où, en tempérament égal, 6 dièses et 6 bémols tombent exactement sur les mêmes touches du piano. Après 12 quintes, vous revenez à Do (<strong>enharmonie</strong>). Au lieu de mémoriser 12 gammes isolées, vous tenez une seule boussole musicale !
+        Après 6 pas dans chaque sens, le côté des dièses et celui des bémols se rejoignent à <strong>6 heures (Fa♯ / Sol♭)</strong>, où, en tempérament égal, 6 dièses et 6 bémols tombent exactement sur les mêmes touches du piano. Après 12 quintes, tu reviens à Do (<strong>enharmonie</strong>). Au lieu de mémoriser 12 gammes isolées, tu tiens une seule boussole musicale !
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
@@ -466,7 +466,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <ul class="k-physics-list">
           <li><strong>Cercle extérieur = Majeur, Cercle intérieur = Relatif mineur :</strong> Chaque part associe une tonalité majeure à son <strong>relatif mineur</strong> juste en dessous (<code>Do / Lam</code>, <code>Sol / Mim</code>, <code>Ré / Sim</code>…). Les deux partagent exactement les <em>7 mêmes notes et la même armure</em> — le mineur déplace simplement le centre 3 demi-tons plus bas (6e degré / <em>La</em>).</li>
-          <li><strong>L’astuce instantanée pour les dièses :</strong> Regardez le <em>dernier dièse</em> à la clé et montez d’<strong>un demi-ton</strong> — c’est votre tonique majeure ! (ex. 2 dièses <code>Fa♯, Do♯</code> → un demi-ton au-dessus de <code>Do♯</code> = <strong>Ré majeur</strong>).</li>
+          <li><strong>L’astuce instantanée pour les dièses :</strong> Regarde le <em>dernier dièse</em> à la clé et monte d’<strong>un demi-ton</strong> — c’est ta tonique majeure ! (ex. 2 dièses <code>Fa♯, Do♯</code> → un demi-ton au-dessus de <code>Do♯</code> = <strong>Ré majeur</strong>).</li>
           <li><strong>L’astuce instantanée pour les bémols :</strong> L’<em>avant-dernier bémol</em> à la clé nomme directement la tonalité majeure ! (ex. 3 bémols <code>Si♭, Mi♭, La♭</code> → l’avant-dernier est <strong>Mi♭ majeur</strong> ; seul <code>1♭ = Fa majeur</code> se retient tel quel).</li>
           <li><strong>Lire gauche, centre et droite comme une boussole :</strong> Toute case choisie vaut <code>I</code> (Tonique). Son voisin de gauche est toujours la <strong>Sous-dominante (IV)</strong> et son voisin de droite est toujours la <strong>Dominante (V)</strong> !</li>
         </ul>
@@ -480,7 +480,7 @@ registerRenderers("circleOfFifthsTheory", {
             <span class="k-card-tag tag-lilac">3. Un super-pouvoir musical</span>
             <span class="k-ratio-chip">Applications concrètes</span>
           </div>
-          <h4>Qu’est-ce qui change dès que vous maîtrisez le cycle ?</h4>
+          <h4>Qu’est-ce qui change dès que tu maîtrises le cycle ?</h4>
         </div>
         <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
       </summary>
@@ -488,11 +488,11 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Carte instantanée des accords d’une tonalité</strong>
-            Observez les 3 parts mises en lumière ci-dessus : la tonique et ses deux voisins immédiats regroupent les <strong>6 accords diatoniques principaux</strong> de la tonalité (<code>IV – I – V</code> à l’extérieur + <code>ii – vi – iii</code> à l’intérieur) ! Des milliers de tubes pop, rock et folk tiennent dans cette seule part de tarte.
+            Observe les 3 parts mises en lumière ci-dessus : la tonique et ses deux voisins immédiats regroupent les <strong>6 accords diatoniques principaux</strong> de la tonalité (<code>IV – I – V</code> à l’extérieur + <code>ii – vi – iii</code> à l’intérieur) ! Des milliers de tubes pop, rock et folk tiennent dans cette seule part de tarte.
           </div>
           <div class="physics-fact-item">
             <strong>2. Transposer sans calcul mental</strong>
-            Trop aigu pour chanter ? Faites pivoter ce bloc de 3 parts autour de l’horloge : tous les rapports restent intacts (<code>I–V–vi–IV</code> en Do glisse d’un cran en <code>Sol–Ré–Mim–Do</code> ou à gauche en <code>Fa–Do–Rém–Si♭</code>).
+            Trop aigu pour chanter ? Fais pivoter ce bloc de 3 parts autour de l’horloge : tous les rapports restent intacts (<code>I–V–vi–IV</code> en Do glisse d’un cran en <code>Sol–Ré–Mim–Do</code> ou à gauche en <code>Fa–Do–Rém–Si♭</code>).
           </div>
           <div class="physics-fact-item">
             <strong>3. Modulations douces &amp; Surprises</strong>
@@ -500,7 +500,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Oreille harmonique &amp; Lecture accélérées</strong>
-            Remarquez comment les célèbres marches jazz/pop (<code>iii – vi – ii – V – I</code>) avancent <em>dans le sens antihoraire</em> cran après cran sur la roue ! Votre oreille anticipe géométriquement la fondamentale suivante.
+            Remarque comment les célèbres marches jazz/pop (<code>iii – vi – ii – V – I</code>) avancent <em>dans le sens antihoraire</em> cran après cran sur la roue ! Ton oreille anticipe géométriquement la fondamentale suivante.
           </div>
         </div>
       </div>
@@ -519,9 +519,9 @@ registerRenderers("circleOfFifthsTheory", {
       </summary>
       <div class="k-accordion-body">
         <ul class="k-physics-list">
-          <li><strong>Sortir du duo « Do &amp; Sol » :</strong> Prenez n’importe quelle phrase, gamme ou grille et décalez-la d’un cran horaire par jour (<code>Do → Sol → Ré → La</code>) ou dans les tonalités de vents (<code>Fa → Si♭ → Mi♭ → La♭</code>). En 12 jours, vous couvrez tout le manche ou tout le clavier.</li>
-          <li><strong>Écouter les marches de quintes (<code>vi–ii–V–I</code>) :</strong> Comptez en reculant vers midi : chaque accord agit comme une mini-dominante attirée par la part suivante ! Lancez l’écoute ci-dessous pour ressentir cette gravité magnétique en Do majeur.</li>
-          <li><strong>Emprunter une couleur voisine (Dominantes secondaires) :</strong> En Do majeur, vous voulez plus d’élan avant <code>Sol (V)</code> ? Empruntez le <code>Fa♯</code> du voisin de droite pour transformer le mineur <code>ii (Rém)</code> en un lumineux <strong>Ré7 (V/V)</strong> pointé droit vers Sol !</li>
+          <li><strong>Sortir du duo « Do &amp; Sol » :</strong> Prends n’importe quelle phrase, gamme ou grille et décale-la d’un cran horaire par jour (<code>Do → Sol → Ré → La</code>) ou dans les tonalités de vents (<code>Fa → Si♭ → Mi♭ → La♭</code>). En 12 jours, tu couvres tout le manche ou tout le clavier.</li>
+          <li><strong>Écouter les marches de quintes (<code>vi–ii–V–I</code>) :</strong> Compte en reculant vers midi : chaque accord agit comme une mini-dominante attirée par la part suivante ! Lance l’écoute ci-dessous pour ressentir cette gravité magnétique en Do majeur.</li>
+          <li><strong>Emprunter une couleur voisine (Dominantes secondaires) :</strong> En Do majeur, tu veux plus d’élan avant <code>Sol (V)</code> ? Emprunte le <code>Fa♯</code> du voisin de droite pour transformer le mineur <code>ii (Rém)</code> en un lumineux <strong>Ré7 (V/V)</strong> pointé droit vers Sol !</li>
           <li><strong>Opposer appel chaleureux et envol lumineux :</strong> Tourner à gauche sur la roue (<code>I → IV → ♭VII</code>) donne une assise soul et posée ; grimper à droite (<code>I → V → V/V</code>) insuffle élan et luminosité.</li>
         </ul>
         <div class="k-btn-row">
@@ -1123,8 +1123,8 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>1. گیت نگاری اور جیم کا فوری کارڈ نقشہ</strong>
-            نمایاں 3 خانوں کے ٹکڑے میں آپ کے ٹانک اور اس کے دائیں بائیں پڑوسی مل کر کسی بھی کلید کے <strong>تمام 6 مرکزی کارڈز</strong> (باہر <code>IV – I – V</code> + اندر <code>ii – vi – iii</code>) دے دیتے ہیں!
+            <strong>1. گیت نگاری اور جیم کا فوری کورڈ نقشہ</strong>
+            نمایاں 3 خانوں کے ٹکڑے میں آپ کے ٹانک اور اس کے دائیں بائیں پڑوسی مل کر کسی بھی کلید کے <strong>تمام 6 مرکزی کورڈز</strong> (باہر <code>IV – I – V</code> + اندر <code>ii – vi – iii</code>) دے دیتے ہیں!
           </div>
           <div class="physics-fact-item">
             <strong>2. آسان ٹرانسپوزنگ</strong>
@@ -1156,7 +1156,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <ul class="k-physics-list">
           <li><strong>«صرف C اور G» کی عادت توڑیں:</strong> کوئی بھی نئی دھن روزانہ ایک قدم آگے (<code>C → G → D → A</code>) یا فلیٹ سمت (<code>F → B♭ → E♭</code>) منتقل کریں۔</li>
-          <li><strong>دائرے کی کشش (<code>vi–ii–V–I</code>) سنیں:</strong> ہر کارڈ اگلے خانے کے لیے ڈومیننٹ بن کر گھر کھینچتا ہے۔</li>
+          <li><strong>دائرے کی کشش (<code>vi–ii–V–I</code>) سنیں:</strong> ہر کورڈ اگلے خانے کے لیے ڈومیننٹ بن کر گھر کھینچتا ہے۔</li>
           <li><strong>پڑوسی رنگ ادھار لیں (سیکنڈری ڈومیننٹ):</strong> C میجر میں G سے پہلے ایک قدم دائیں سے F♯ لیں تو Dm روشن <strong>D7 (V/V)</strong> بن جاتا ہے!</li>
           <li><strong>گرم بمقابلہ روشن رخ:</strong> بائیں جانب سفر (<code>I → IV → ♭VII</code>) سول فل اور پُرسکون، جبکہ دائیں چڑھاؤ (<code>I → V → V/V</code>) روشن اور جوش بھرا لگتا ہے۔</li>
         </ul>

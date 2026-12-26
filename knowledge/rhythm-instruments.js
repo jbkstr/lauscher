@@ -719,7 +719,7 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "pl": "Rytm połączony z pełną melodią i akordami",
       "tr": "Eksiksiz melodi ve akorlarla ritim",
       "uk": "Ритм із повноцінною мелодією та акордами",
-      "ur": "مکمل دھن اور کارڈز کے ساتھ تال",
+      "ur": "مکمل دھن اور کورڈز کے ساتھ تال",
       "ar": "إيقاع بلحن وتآلفات كاملة",
       sv: "Rytm med hela melodier & ackord"
     }),
@@ -1148,7 +1148,7 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "pl": "Niskie dźwięki basu idealnie zazębiają się ze stopą, a krótkie akordy gitary na 2 i 4 działają jak drugi werbel.",
       "tr": "Pes bas notaları tam bas davulun üzerine kilitlenir; 2 ve 4'teki kısa gitar akorları ise ikinci bir trampet gibi çalışır.",
       "uk": "Низькі басові ноти точно змикаються з бочкою, а короткі акорди гітари на 2 й 4 працюють як другий малий барабан.",
-      "ur": "گہرے باس سُر ٹھیک کِک ڈرم کے ساتھ جڑ جاتے ہیں، جبکہ بیٹ 2 اور 4 پر مختصر گٹار کارڈز دوسرے اسنیئر کی طرح کام کرتے ہیں۔",
+      "ur": "گہرے باس سُر ٹھیک کِک ڈرم کے ساتھ جڑ جاتے ہیں، جبکہ بیٹ 2 اور 4 پر مختصر گٹار کورڈز دوسرے اسنیئر کی طرح کام کرتے ہیں۔",
       "ar": "تتطابق نغمات الباص العميقة بدقة مع الكيك، فيما تعمل تآلفات الجيتار القصيرة على 2 و4 كطبل سنير ثانٍ.",
       sv: "Låga bastoner låser direkt mot bastrumman, medan korta gitarrackord på slag 2 & 4 fungerar som en extra virvel."
     }),

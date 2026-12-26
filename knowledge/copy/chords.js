@@ -43,7 +43,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Czym jest akord i jak go zbudować?",
     "tr": "Akor nedir ve nasıl kurulur?",
     "uk": "Що таке акорд і як його побудувати?",
-    "ur": "کارڈ کیا ہے — اور یہ کیسے بنتا ہے؟",
+    "ur": "کورڈ کیا ہے — اور یہ کیسے بنتا ہے؟",
     "ar": "ما هو التآلف — وكيف يُبنى؟",
     sv: "Vad är ett ackord – och hur byggs det?"
   }),
@@ -58,7 +58,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "<strong>Akord</strong> powstaje, gdy co najmniej <strong>trzy różne dźwięki</strong> brzmią jednocześnie (lub kolejno jako rozłożone <em>arpeggio</em>), tworząc jedną całość harmoniczną. Klasyczna metoda to <strong>układanie tercji</strong>: startujesz od dźwięku gamy, następny pomijasz, bierzesz kolejny — układając prymę (<code>1</code>), tercję (<code>3</code>), kwintę (<code>5</code>), a w czterodźwiękach septymę (<code>7</code>).",
     "tr": "En az <strong>üç farklı nota</strong> aynı anda (veya <em>arpej</em> olarak art arda) tınlayıp tek bir armonik bütün oluşturduğunda <strong>akor</strong> doğar. Klasik yöntem <strong>üçlü dizilimdir</strong>: diziden bir nota al, sonrakini atla, ondan sonrakini al — böylece kök (<code>1</code>), üçlü (<code>3</code>), beşli (<code>5</code>) ve dörtlü akorlarda yedili (<code>7</code>) üst üste dizilir.",
     "uk": "<strong>Акорд</strong> виникає, коли щонайменше <strong>три різні звуки</strong> лунають одночасно (або по черзі як розкладене <em>арпеджіо</em>), утворюючи єдине гармонічне ціле. Класичний принцип — <strong>побудова за терціями</strong>: беремо ступінь гами, пропускаємо наступний, беремо ще один — і складаємо приму (<code>1</code>), терцію (<code>3</code>), квінту (<code>5</code>) та у чотиризвуках септиму (<code>7</code>).",
-    "ur": "جب کم از کم <strong>تین مختلف سُر</strong> ایک ساتھ (یا <em>آرپیجیو</em> کی شکل میں یکے بعد دیگرے) بج کر ایک مشترکہ ہارمونی رنگ بنائیں تو <strong>کارڈ</strong> بنتا ہے۔ کلاسیکی طریقہ <strong>تھرڈز کی تہہ بندی</strong> ہے: اسکیل کا ایک سُر لیں، اگلا چھوڑیں، اس سے اگلا لیں — یوں روٹ (<code>1</code>)، تھرڈ (<code>3</code>)، ففتھ (<code>5</code>) اور چار سُری کارڈ میں سیونتھ (<code>7</code>) جمع ہوتے ہیں۔",
+    "ur": "جب کم از کم <strong>تین مختلف سُر</strong> ایک ساتھ (یا <em>آرپیجیو</em> کی شکل میں یکے بعد دیگرے) بج کر ایک مشترکہ ہارمونی رنگ بنائیں تو <strong>کورڈ</strong> بنتا ہے۔ کلاسیکی طریقہ <strong>تھرڈز کی تہہ بندی</strong> ہے: اسکیل کا ایک سُر لیں، اگلا چھوڑیں، اس سے اگلا لیں — یوں روٹ (<code>1</code>)، تھرڈ (<code>3</code>)، ففتھ (<code>5</code>) اور چار سُری کورڈ میں سیونتھ (<code>7</code>) جمع ہوتے ہیں۔",
     "ar": "يتشكّل <strong>التآلف</strong> عندما تعزف <strong>ثلاث نغمات مختلفة على الأقل</strong> معاً في وقت واحد (أو متتابعة في شكل <em>أربيجيو</em>) لتصنع وحدة هارمونية واحدة. الطريقة الكلاسيكية هي <strong>تراكم الثالثات</strong>: تبدأ من نغمة في السلم، تتخطى التالية، وتأخذ التي بعدها — فتتراكم الأساسية (<code>1</code>) والثالثة (<code>3</code>) والخامسة (<code>5</code>) ثم السابعة (<code>7</code>) في الرباعيات.",
     sv: "Ett <strong>ackord</strong> uppstår när minst <strong>tre olika toner</strong> klingar tillsammans (eller efter varandra som ett brutet <em>arpeggio</em>) som en harmonisk enhet. Det klassiska receptet är att <strong>stapla terser</strong>: börja på en skalton, hoppa över en, ta nästa. Så staplas grundton (<code>1</code>), ters (<code>3</code>), kvint (<code>5</code>) och för fyrklanger septima (<code>7</code>)."
   }),
@@ -73,7 +73,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Trójdźwięk durowy (4 + 3 półtony)",
     "tr": "Majör Üçlü (4 + 3 yarım ton)",
     "uk": "Мажорний тризвук (4 + 3 півтони)",
-    "ur": "میجر ٹرائی ایڈ (4 + 3 سیمی ٹون)",
+    "ur": "میجر ٹرائڈ (4 + 3 سیمی ٹون)",
     "ar": "الثلاثي الكبير (4 + 3 أنصاف أبعاد)",
     sv: "Durtreklang (4 + 3 halvtoner)"
   }),
@@ -103,7 +103,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Trójdźwięk molowy (3 + 4 półtony)",
     "tr": "Minör Üçlü (3 + 4 yarım ton)",
     "uk": "Мінорний тризвук (3 + 4 півтони)",
-    "ur": "مائنر ٹرائی ایڈ (3 + 4 سیمی ٹون)",
+    "ur": "مائنر ٹرائڈ (3 + 4 سیمی ٹون)",
     "ar": "الثلاثي الصغير (3 + 4 أنصاف أبعاد)",
     sv: "Molltreklang (3 + 4 halvtoner)"
   }),
@@ -178,7 +178,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "2. Leksykon akordów",
     "tr": "2. Akor Sözlüğü",
     "uk": "2. Довідник акордів",
-    "ur": "2. کارڈز لغت",
+    "ur": "2. کورڈز لغت",
     "ar": "2. موسوعة التآلفات",
     sv: "2. Ackordlexikon"
   }),
@@ -208,14 +208,14 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Wszystkie ważne typy akordów w jednym miejscu",
     "tr": "Tüm temel akor türleri bir arada",
     "uk": "Усі головні типи акордів в одному місці",
-    "ur": "تمام اہم کارڈ اقسام ایک نظر میں",
+    "ur": "تمام اہم کورڈ اقسام ایک نظر میں",
     "ar": "جميع أنواع التآلفات الأساسية في لمحة",
     sv: "Alla viktiga ackordtyper i en överblick"
   }),
   lexIntro: text({
     "de": "Filtere nach Akkordfamilie und höre jeden Akkord über dem Grundton <code>C</code> als <strong>Vollklang</strong> oder zerlegt als <strong>Arpeggio</strong> – exakt passend zu den vier Stufen im Akkord-Training plus den wichtigsten Songbook-Farben.",
     "en": "Filter by family and hear every chord built on <code>C</code> as a <strong>block chord</strong> or rolled <strong>arpeggio</strong> — covering all four levels of the chord exercises plus essential songbook colors.",
-    "fr": "Filtrez par famille et écoutez chaque accord sur <code>Do (C)</code> en <strong>accord plaqué</strong> ou en <strong>arpège</strong> — couvrant les 4 niveaux d’exercices plus les couleurs incontournables des recueils.",
+    "fr": "Filtre par famille et écoute chaque accord sur <code>Do (C)</code> en <strong>accord plaqué</strong> ou en <strong>arpège</strong> — couvrant les 4 niveaux d’exercices plus les couleurs incontournables des recueils.",
     "es": "Filtra por familia y escucha cada acorde sobre <code>Do (C)</code> en <strong>bloque</strong> o en <strong>arpegio</strong>: incluye los 4 niveles del entrenamiento más los colores clave de cualquier cancionero.",
     "it": "Filtra per famiglia e ascolta ogni accordo su <code>Do (C)</code> come <strong>accordo pieno</strong> o <strong>arpeggio</strong>: copre tutti i 4 livelli degli esercizi più i colori essenziali dei songbook.",
     "nl": "Filter op akkoordfamilie en beluister elk akkoord op grondtoon <code>C</code> als <strong>vol akkoord</strong> of gebroken als <strong>arpeggio</strong> — precies passend bij de vier niveaus van de akkoordtraining plus de belangrijkste songbookkleuren.",
@@ -223,7 +223,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Filtruj według rodziny i posłuchaj każdego akordu od <code>C</code> jako <strong>pełnego współbrzmienia</strong> lub <strong>arpeggia</strong> — obejmuje wszystkie 4 poziomy ćwiczeń oraz kluczowe barwy ze śpiewników.",
     "tr": "Aileye göre filtrele ve <code>C</code> üzerindeki her akoru <strong>tam akor</strong> ya da <strong>arpej</strong> olarak dinle — egzersizlerdeki 4 seviyenin tamamını ve temel şarkı kitabı renklerini kapsar.",
     "uk": "Фільтруйте за родинами й слухайте кожен акорд від <code>C</code> як <strong>повне співзвуччя</strong> або <strong>арпеджіо</strong> — охоплює всі 4 рівні тренувань і найважливіші барви пісенників.",
-    "ur": "خاندان کے مطابق فلٹر کریں اور <code>C</code> پر ہر کارڈ کو <strong>مکمل کارڈ</strong> یا <strong>آرپیجیو</strong> کے طور پر سنیں — مشقوں کے چاروں درجات اور مشہور گیتوں کے اہم رنگ شامل ہیں۔",
+    "ur": "خاندان کے مطابق فلٹر کریں اور <code>C</code> پر ہر کورڈ کو <strong>مکمل کورڈ</strong> یا <strong>آرپیجیو</strong> کے طور پر سنیں — مشقوں کے چاروں درجات اور مشہور گیتوں کے اہم رنگ شامل ہیں۔",
     "ar": "صفِّ حسب العائلة واستمع لكل تآلف على <code>C</code> كـ<strong>تآلف كامل</strong> أو <strong>أربيجيو</strong> — يغطي مستويات التمرين الأربعة كافة إضافة إلى أبرز ألوان الأغاني.",
     sv: "Filtrera efter familj och lyssna på varje ackord på <code>C</code> som <strong>samklang</strong> eller <strong>arpeggio</strong>. Här finns alla fyra nivåerna i ackordövningarna plus viktiga färger från låtböckerna."
   }),
@@ -238,7 +238,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Filtruj typy akordów",
     "tr": "Akor türlerini filtrele",
     "uk": "Фільтрувати типи акордів",
-    "ur": "کارڈ اقسام فلٹر کریں",
+    "ur": "کورڈ اقسام فلٹر کریں",
     "ar": "تصفية أنواع التآلفات",
     sv: "Filtrera ackordtyper"
   }),
@@ -268,7 +268,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Trójdźwięki",
     "tr": "Üçlüler",
     "uk": "Тризвуки",
-    "ur": "ٹرائی ایڈز",
+    "ur": "ٹرائڈز",
     "ar": "الثلاثيات",
     sv: "Treklanger"
   }),
@@ -298,7 +298,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Septymowe",
     "tr": "7’li Akorlar",
     "uk": "Септакорди",
-    "ur": "سیونتھ کارڈز",
+    "ur": "سیونتھ کورڈز",
     "ar": "تآلفات السابعة",
     sv: "Septimackord"
   }),
@@ -388,7 +388,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "▶ Pełny akord",
     "tr": "▶ Tam Akor",
     "uk": "▶ Повний акорд",
-    "ur": "▶ مکمل کارڈ",
+    "ur": "▶ مکمل کورڈ",
     "ar": "▶ تآلف كامل",
     sv: "▶ Samklang"
   }),
@@ -433,7 +433,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "3. Przewroty i Slash Chords",
     "tr": "3. Çevrimler & Slash Akorlar",
     "uk": "3. Обернення та Slash-акорди",
-    "ur": "3. اُلٹ (انورژنز) اور سلیش کارڈز",
+    "ur": "3. اُلٹ (انورژنز) اور سلیش کورڈز",
     "ar": "3. الانقلابات وتآلفات السلاش",
     sv: "3. Omvändningar & slashackord"
   }),
@@ -463,7 +463,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Dlaczego najniższy dźwięk zmienia charakter akordu",
     "tr": "En pest nota akorun hissini neden değiştirir?",
     "uk": "Чому найнижчий звук змінює характер акорду",
-    "ur": "سب سے نچلا سُر پورے کارڈ کا احساس کیوں بدل دیتا ہے",
+    "ur": "سب سے نچلا سُر پورے کورڈ کا احساس کیوں بدل دیتا ہے",
     "ar": "لماذا تغيّر النغمة الأخفض شخصية التآلف بالكامل",
     sv: "Varför den lägsta tonen förändrar hur ackordet känns"
   }),
@@ -478,7 +478,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Dopóki akord zawiera te same dźwięki (np. <code>C, E, G</code>), pozostaje akordem C-dur — jednak to, <strong>który dźwięk leży najniżej w basie</strong>, diametralnie zmienia jego stabilność i kierunek:",
     "tr": "Bir akor aynı notaları koruduğu sürece (örn. <code>C, E, G</code>) hâlâ C majördür; ancak <strong>en altta (basta) hangi notanın</strong> yer aldığı kararlılığını ve hareket yönünü kökten değiştirir:",
     "uk": "Поки акорд складається з тих самих звуків (напр. <code>C, E, G</code>), він лишається до-мажором — але те, <strong>який саме звук лежить найнижче в басу</strong>, докорінно змінює його стійкість і рух:",
-    "ur": "جب تک کارڈ کے سُر وہی رہیں (مثلاً <code>C, E, G</code>)، وہ C میجر ہی رہتا ہے — لیکن <strong>سب سے نیچے باس میں کون سا سُر ہے</strong>، اس سے اس کا توازن اور بہاؤ یکسر بدل جاتا ہے:",
+    "ur": "جب تک کورڈ کے سُر وہی رہیں (مثلاً <code>C, E, G</code>)، وہ C میجر ہی رہتا ہے — لیکن <strong>سب سے نیچے باس میں کون سا سُر ہے</strong>، اس سے اس کا توازن اور بہاؤ یکسر بدل جاتا ہے:",
     "ar": "ما دام التآلف يحتوي النغمات نفسها (مثل <code>C, E, G</code>) فإنه يظل تآلف دو كبير، لكن <strong>النغمة التي تستقر في الأسفل (الباص)</strong> تغيّر ثباته وانسيابيته بشكل جذري:",
     sv: "Så länge ett ackord använder samma toner (t.ex. <code>C, E, G</code>) är det fortfarande ett C-durackord. Men vilken ton som ligger <strong>lägst i basen</strong> förändrar tydligt tyngden, mjukheten och draget:"
   }),
@@ -539,7 +539,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       "pl": "<strong>3. przewrót w czterodźwiękach (<code>Bass: 7</code>, np. <code>G7/F</code>, cyfra <code>2</code>):</strong> Septyma na samym dole! Niemal nieuchronnie ciągnie o krok w dół na tercję następnego akordu (<code>G7/F → C/E</code>).",
       "tr": "<strong>7’lilerde 3. Çevrim (<code>Bass: 7</code>, örn. <code>G7/F</code>, şifre <code>2</code>):</strong> Yedili en alttadır! Neredeyse zorunlu olarak bir adım aşağı, hedef akorun üçlüsüne çözülür (<code>G7/F → C/E</code>).",
       "uk": "<strong>3-тє обернення в септакордах (<code>Bass: 7</code>, напр. <code>G7/F</code>, цифровка <code>2</code>):</strong> Септима в самому низу! Вона майже неминуче тягне на крок униз у терцію наступного акорду (<code>G7/F → C/E</code>).",
-      "ur": "<strong>سیونتھ کارڈز میں تیسرا اُلٹ (<code>Bass: 7</code>، مثلاً <code>G7/F</code>، عدد <code>2</code>):</strong> سیونتھ سب سے نیچے ہوتا ہے اور تقریباً لازمی طور پر ایک قدم نیچے اگلے کارڈ کے تھرڈ پر اترتا ہے (<code>G7/F → C/E</code>)۔",
+      "ur": "<strong>سیونتھ کورڈز میں تیسرا اُلٹ (<code>Bass: 7</code>، مثلاً <code>G7/F</code>، عدد <code>2</code>):</strong> سیونتھ سب سے نیچے ہوتا ہے اور تقریباً لازمی طور پر ایک قدم نیچے اگلے کورڈ کے تھرڈ پر اترتا ہے (<code>G7/F → C/E</code>)۔",
       "ar": "<strong>الانقلاب الثالث في الرباعيات (<code>Bass: 7</code>، مثل <code>G7/F</code>، الرقم <code>2</code>):</strong> السابعة في القاع! وتندفع غالباً خطوة إلى الأسفل نحو ثالثة التآلف التالي (<code>G7/F → C/E</code>).",
       sv: "<strong>3:e omvändningen för fyrklanger (<code>Bas: 7</code>, t.ex. <code>G7/F</code>, generalbas <code>2</code>):</strong> Septiman ligger i basen! Den drar starkt ett steg nedåt till målackordets ters (<code>G7/F → C/E</code>)."
     }),
@@ -554,7 +554,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       "pl": "<strong>Jak czytać Slash Chords (<code>Akord/Bas</code>):</strong> Po lewej od ukośnika stoi akord, po prawej najniższy dźwięk basowy. <code>C/E</code> to przewrót; <code>F/G</code> stawia nawet obcy bas (dając słynne zawieszone brzmienie pop <code>G9sus4</code>).",
       "tr": "<strong>Slash Akorları okumak (<code>Akor/Bas</code>):</strong> Eğik çizginin solu akoru, sağı en pest bas notasını gösterir. <code>C/E</code> bir çevrimdir; <code>F/G</code> ise akor dışı bir bas koyarak meşhur askıda pop tınısını (<code>G9sus4</code>) yaratır.",
       "uk": "<strong>Читання Slash-акордів (<code>Акорд/Бас</code>):</strong> Ліворуч від скісної риски — акорд, праворуч — басова нота. <code>C/E</code> — це обернення; <code>F/G</code> ставить у бас навіть неакордовий звук (створюючи відомий поп-акорд <code>G9sus4</code>).",
-      "ur": "<strong>سلیش کارڈز پڑھنا (<code>کارڈ/باس</code>):</strong> ترچھی لکیر کے بائیں طرف کارڈ اور دائیں طرف سب سے نچلا باس سُر ہوتا ہے۔ <code>C/E</code> ایک اُلٹ ہے؛ <code>F/G</code> میں غیر کارڈ باس لگا کر مشہور پاپ رنگ <code>G9sus4</code> بنتا ہے۔",
+      "ur": "<strong>سلیش کورڈز پڑھنا (<code>کورڈ/باس</code>):</strong> ترچھی لکیر کے بائیں طرف کورڈ اور دائیں طرف سب سے نچلا باس سُر ہوتا ہے۔ <code>C/E</code> ایک اُلٹ ہے؛ <code>F/G</code> میں غیر کورڈ باس لگا کر مشہور پاپ رنگ <code>G9sus4</code> بنتا ہے۔",
       "ar": "<strong>قراءة تآلفات السلاش (<code>التآلف/الباص</code>):</strong> يسار الشرطة هو التآلف ويمينها أخفض نغمة باص. <code>C/E</code> انقلاب؛ أما <code>F/G</code> فيضع نغمة خارجية في الباص لينتج الصوت المعلّق الشهير <code>G9sus4</code>.",
       sv: "<strong>Läsa slashackord (<code>Ackord/Bas</code>):</strong> Till vänster om snedstrecket står ackordet, till höger den lägsta bastonen. <code>C/E</code> är en omvändning, medan <code>F/G</code> till och med lägger en ackordfrämmande ton i basen (den typiska svävande <code>G9sus4</code>-klangen i pop)."
     })
@@ -645,7 +645,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "4. Diatoniczne akordy stopni",
     "tr": "4. Diyatonik Derece Akorları",
     "uk": "4. Діатонічні акорди ступенів",
-    "ur": "4. اسکیل کے قدرتی کارڈز",
+    "ur": "4. اسکیل کے قدرتی کورڈز",
     "ar": "4. تآلفات الدرجات الدياتونية",
     sv: "4. Diatoniska ackord på skalstegen"
   }),
@@ -660,7 +660,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Gama → Akordy",
     "tr": "Dizi → Akorlar",
     "uk": "Гама → Акорди",
-    "ur": "اسکیل ← کارڈز",
+    "ur": "اسکیل ← کورڈز",
     "ar": "السلم ← التآلفات",
     sv: "Skala → ackord"
   }),
@@ -675,14 +675,14 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Jakie akordy kryją się naturalnie w tonacji",
     "tr": "Bir tonun içinde doğal olarak hangi akorlar bulunur?",
     "uk": "Які акорди природно живуть у тональності",
-    "ur": "کسی بھی ٹونالٹی میں قدرتی طور پر کون سے کارڈز ہوتے ہیں",
+    "ur": "کسی بھی ٹونالٹی میں قدرتی طور پر کون سے کورڈز ہوتے ہیں",
     "ar": "ما التآلفات التي تنتمي طبيعياً لأي مقام أو سلم",
     sv: "Vilka ackord som naturligt hör hemma i en tonart"
   }),
   sec4Lead: text({
     "de": "Schichtet man auf jeder der 7 Stufen einer Tonleiter zwei Terzen <em>nur aus den eigenen Tönen der Tonleiter</em>, entsteht ein festes Muster aus Dur-, Moll- und verminderten Akkorden – <strong>in jeder Dur- oder Moll-Tonart identisch!</strong> Tippe auf eine Stufe, um sie direkt zu hören:",
     "en": "Stack two thirds above each of the 7 scale degrees using <em>only the notes of that scale</em> and you get a fixed sequence of major, minor and diminished chords — <strong>identical in every major or minor key!</strong> Tap any degree to hear it right away:",
-    "fr": "En empilant deux tierces sur chacun des 7 degrés d’une gamme avec <em>uniquement les notes de cette gamme</em>, on obtient une suite fixe d’accords majeurs, mineurs et diminués — <strong>identique dans toutes les tonalités !</strong> Touchez un degré pour l’écouter :",
+    "fr": "En empilant deux tierces sur chacun des 7 degrés d’une gamme avec <em>uniquement les notes de cette gamme</em>, on obtient une suite fixe d’accords majeurs, mineurs et diminués — <strong>identique dans toutes les tonalités !</strong> Touche un degré pour l’écouter :",
     "es": "Si apilamos dos terceras sobre cada uno de los 7 grados usando <em>solo las notas de la propia escala</em>, obtenemos una secuencia fija de acordes mayores, menores y disminuidos — <strong>idéntica en cualquier tonalidad</strong>. Pulsa cada grado para oírlo:",
     "it": "Sovrapponendo due terze su ciascuno dei 7 gradi usando <em>solo le note della scala</em> si ottiene una sequenza fissa di accordi maggiori, minori e diminuiti — <strong>identica in ogni tonalità!</strong> Tocca un grado per ascoltarlo:",
     "nl": "Stapel twee tertsen boven elk van de 7 trappen van een toonladder met <em>alleen de noten van die toonladder</em> en je krijgt een vast patroon van majeur-, mineur- en verminderde akkoorden — <strong>identiek in elke majeur- of mineurtoonsoort!</strong> Tik op een trap om hem meteen te horen:",
@@ -690,7 +690,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Układając dwie tercje na każdym z 7 stopni gamy <em>wyłącznie z dźwięków tej gamy</em>, otrzymujesz stały układ akordów durowych, molowych i zmniejszonych — <strong>identyczny w każdej tonacji!</strong> Dotknij stopnia, aby go usłyszeć:",
     "tr": "Dizinin 7 derecesinin her biri üzerine <em>sadece o dizinin notalarıyla</em> iki üçlü eklersen, majör, minör ve eksik akorlardan oluşan sabit bir kalıp çıkar — <strong>her tonda aynıdır!</strong> Dinlemek için bir dereceye dokun:",
     "uk": "Якщо побудувати по дві терції на кожному із 7 ступенів гами <em>лише з її власних звуків</em>, отримаємо сталий набір мажорних, мінорних і зменшених акордів — <strong>однаковий у будь-якій тональності!</strong> Натисніть на ступінь, щоб почути його:",
-    "ur": "اگر اسکیل کے ساتوں درجوں پر <em>صرف اسی اسکیل کے سُروں</em> سے دو تھرڈز رکھے جائیں تو میجر، مائنر اور ڈمنشڈ کارڈز کی ایک مستقل ترتیب بنتی ہے — <strong>ہر اسکیل میں ایک جیسی!</strong> سننے کے لیے کسی درجے کو چھوئیں:",
+    "ur": "اگر اسکیل کے ساتوں درجوں پر <em>صرف اسی اسکیل کے سُروں</em> سے دو تھرڈز رکھے جائیں تو میجر، مائنر اور ڈمنشڈ کورڈز کی ایک مستقل ترتیب بنتی ہے — <strong>ہر اسکیل میں ایک جیسی!</strong> سننے کے لیے کسی درجے کو چھوئیں:",
     "ar": "إذا ركّبت ثالثتين فوق كل درجة من درجات السلم السبع <em>باستخدام نغمات السلم وحده</em>، ستحصل على نمط ثابت من التآلفات الكبيرة والصغيرة والناقصة — <strong>متطابق في كل سلم!</strong> المس أي درجة للاستماع:",
     sv: "Om du staplar två terser på vart och ett av de 7 skalstegen och <em>bara använder skalans egna toner</em> får du en fast följd av dur-, moll- och förminskade ackord. Den är <strong>likadan i alla durtonarter och i alla molltonarter!</strong> Tryck på ett steg för att höra det direkt:"
   }),
@@ -1335,7 +1335,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       "pl": "<strong>Dźwięki przewodnie (tercja i septyma):</strong> Tercja (<code>3</code>) i septyma (<code>7</code>) definiują prawie cały charakter czterodźwięku. Kwinta czysta (<code>5</code>) i tak silnie brzmi w alikwotach basu, więc w jazzie można ją bezpiecznie pominąć.",
       "tr": "<strong>Kılavuz Sesler (3’lü &amp; 7’li):</strong> 3’lü (<code>3</code>) ve 7’li (<code>7</code>) bir dörtlü akorun neredeyse tüm karakterini belirler. Tam 5’li (<code>5</code>) zaten kök sesin doğuşkanlarında güçlüdür; caz veya grup düzenlemelerinde rahatça atılabilir.",
       "uk": "<strong>Провідні тони (терція та септима):</strong> Терція (<code>3</code>) і септима (<code>7</code>) визначають майже весь характер септакорду. Чиста квінта (<code>5</code>) вже присутня в обертонах басу, тому в джазі її часто опускають.",
-      "ur": "<strong>رہنما سُر (تھرڈ اور سیونتھ):</strong> تھرڈ (<code>3</code>) اور سیونتھ (<code>7</code>) کسی چار سُری کارڈ کی تقریباً پوری پہچان طے کرتے ہیں۔ خالص ففتھ (<code>5</code>) پہلے ہی باس کے اوورٹونز میں موجود ہوتا ہے، اس لیے جاز میں اسے چھوڑا جا سکتا ہے۔",
+      "ur": "<strong>رہنما سُر (تھرڈ اور سیونتھ):</strong> تھرڈ (<code>3</code>) اور سیونتھ (<code>7</code>) کسی چار سُری کورڈ کی تقریباً پوری پہچان طے کرتے ہیں۔ خالص ففتھ (<code>5</code>) پہلے ہی باس کے اوورٹونز میں موجود ہوتا ہے، اس لیے جاز میں اسے چھوڑا جا سکتا ہے۔",
       "ar": "<strong>النغمات الدالة (الثالثة والسابعة):</strong> تحدّد الثالثة (<code>3</code>) والسابعة (<code>7</code>) هوية التآلف الرباعي بالكامل تقريباً. أما الخامسة التامة (<code>5</code>) فموجودة أصلاً في توافقيات الباص ويمكن حذفها بأمان في الجاز والفرق.",
       sv: "<strong>Karaktärstoner (ters &amp; septima):</strong> Tersen (<code>3</code>) och septiman (<code>7</code>) avgör nästan hela karaktären hos ett septimackord. Den rena kvinten (<code>5</code>) finns redan starkt i grundtonens övertoner och kan utan problem utelämnas i fylliga jazz- eller bandvoicings."
     }),
@@ -1350,7 +1350,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       "pl": "<strong>Prowadzenie głosów (Voice Leading):</strong> Zamiast skakać całą dłonią przy każdej zmianie akordu, <strong>zostaw wspólne dźwięki na miejscu</strong>, a pozostałe przesuń o 1–2 półtony. Nawet prosta progresja pop od razu zabrzmi gładko i profesjonalnie.",
       "tr": "<strong>Ses Yürüyüşü (Voice Leading):</strong> Her akor değişiminde eli uzaklara zıplatmak yerine <strong>ortak notaları sabit tut</strong> ve diğer sesleri sadece 1–2 yarım ton oynat. Basit bir pop döngüsü bile anında akıcı ve şarkı gibi duyulur.",
       "uk": "<strong>Голосоведення (Voice Leading):</strong> Замість стрибати всією рукою на кожному акорді, <strong>залишайте спільні ноти на місці</strong>, а інші рухайте на 1–2 півтони. Навіть проста поп-послідовність одразу зазвучить плавно й співуче.",
-      "ur": "<strong>وائس لیڈنگ (Voice Leading):</strong> ہر کارڈ پر پورا ہاتھ چھلانگ لگانے کے بجائے <strong>مشترکہ سُروں کو وہیں رہنے دیں</strong> اور باقی کو صرف 1–2 سیمی ٹون ہلائیں۔ سادہ سی پاپ دھن بھی فوراً ہموار اور سُریلی لگنے لگتی ہے۔",
+      "ur": "<strong>وائس لیڈنگ (Voice Leading):</strong> ہر کورڈ پر پورا ہاتھ چھلانگ لگانے کے بجائے <strong>مشترکہ سُروں کو وہیں رہنے دیں</strong> اور باقی کو صرف 1–2 سیمی ٹون ہلائیں۔ سادہ سی پاپ دھن بھی فوراً ہموار اور سُریلی لگنے لگتی ہے۔",
       "ar": "<strong>قيادة الأصوات (Voice Leading):</strong> بدلاً من القفز باليد كلها عند كل تآلف، <strong>أبقِ النغمات المشتركة ثابتة</strong> وحرّك البقية نصف بُعد أو بُعداً واحداً فقط. فتتحول حتى أبسط دورة بوب إلى نسيج سلس وغنائي.",
       sv: "<strong>Stämföring (voice leading):</strong> Hoppa inte med hela handen från grundläge till grundläge vid varje ackordbyte. <strong>Låt gemensamma toner ligga kvar</strong> och flytta de andra stämmorna bara 1–2 halvtoner. Då låter även en enkel popslinga med fyra ackord genast mjuk och sångbar."
     })
@@ -1396,7 +1396,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "▶ Płynne prowadzenie głosów (te same akordy, małe kroki)",
     "tr": "▶ Akıcı Ses Yürüyüşü (aynı akorlar, en kısa adımlar)",
     "uk": "▶ Плавне голосоведення (ті самі акорди, мінімальні кроки)",
-    "ur": "▶ ہموار وائس لیڈنگ (وہی کارڈز، کم ترین حرکت)",
+    "ur": "▶ ہموار وائس لیڈنگ (وہی کورڈز، کم ترین حرکت)",
     "ar": "▶ قيادة أصوات سلسة (التآلفات نفسها بخطوات صغيرة)",
     sv: "▶ Mjuk stämföring (samma ackord, små steg)"
   }),
@@ -1426,7 +1426,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Czytanie symboli",
     "tr": "Sembolleri Okumak",
     "uk": "Читання символів",
-    "ur": "کارڈ علامات پڑھنا",
+    "ur": "کورڈ علامات پڑھنا",
     "ar": "قراءة الرموز",
     sv: "Läsa symboler"
   }),
@@ -1441,7 +1441,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Jak bezbłędnie czytać symbole akordów",
     "tr": "Her yerde akor sembollerini güvenle oku",
     "uk": "Як упевнено читати акордові позначення",
-    "ur": "دنیا بھر کے کارڈ سمبلز آسانی سے سمجھیں",
+    "ur": "دنیا بھر کے کورڈ سمبلز آسانی سے سمجھیں",
     "ar": "كيف تقرأ رموز التآلفات بثقة في أي نوتة",
     sv: "Så läser du ackordbeteckningar överallt"
   }),
@@ -1456,7 +1456,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Śpiewniki, Real Booki i zapisy pop często używają różnych skrótów dla tego samego akordu. Oto szybki słowniczek:",
     "tr": "Şarkı kitapları ve caz Real Book’ları aynı akor için farklı kısaltmalar kullanabilir. İşte hızlı çeviri tablosu:",
     "uk": "У пісенниках і джазових збірниках один і той самий акорд часто записують по-різному. Ось коротка таблиця відповідностей:",
-    "ur": "گانوں کی کتابوں اور جاز چارٹس میں ایک ہی کارڈ کے لیے کئی مختصر علامات استعمال ہوتی ہیں۔ یہاں فوری ترجمہ موجود ہے:",
+    "ur": "گانوں کی کتابوں اور جاز چارٹس میں ایک ہی کورڈ کے لیے کئی مختصر علامات استعمال ہوتی ہیں۔ یہاں فوری ترجمہ موجود ہے:",
     "ar": "تستخدم كتب الأغاني ودفاتر الجاز أحياناً اختصارات متعددة للتآلف نفسه. إليك دليل الترجمة السريع:",
     sv: "I låtböcker, Real Books för jazz och popnoter står ofta olika förkortningar för exakt samma ackord. Här är den snabba översättningen:"
   }),
@@ -1474,7 +1474,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Trójdźwięk durowy (1–3–5)",
         "tr": "Majör üçlü (1–3–5)",
         "uk": "Мажорний тризвук (1–3–5)",
-        "ur": "میجر ٹرائی ایڈ <span dir=\"ltr\">(1–3–5)</span>",
+        "ur": "میجر ٹرائڈ <span dir=\"ltr\">(1–3–5)</span>",
         "ar": "ثلاثي كبير <span dir=\"ltr\">(1–3–5)</span>",
         sv: "Durtreklang (1–3–5)"
       })
@@ -1492,7 +1492,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Trójdźwięk molowy (1–♭3–5)",
         "tr": "Minör üçlü (1–♭3–5)",
         "uk": "Мінорний тризвук (1–♭3–5)",
-        "ur": "مائنر ٹرائی ایڈ <span dir=\"ltr\">(⁦1–♭3–5⁩)</span>",
+        "ur": "مائنر ٹرائڈ <span dir=\"ltr\">(⁦1–♭3–5⁩)</span>",
         "ar": "ثلاثي صغير <span dir=\"ltr\">(⁦1–♭3–5⁩)</span>",
         sv: "Molltreklang (1–♭3–5)"
       })
@@ -1600,7 +1600,7 @@ registerData("CHORDS_REFERENCE_COPY", {
         "pl": "Trójdźwięk zwiększony (1–3–♯5)",
         "tr": "Artık üçlü (1–3–♯5)",
         "uk": "Збільшений тризвук (1–3–♯5)",
-        "ur": "آگمینٹڈ ٹرائی ایڈ <span dir=\"ltr\">(⁦1–3–♯5⁩)</span>",
+        "ur": "آگمینٹڈ ٹرائڈ <span dir=\"ltr\">(⁦1–3–♯5⁩)</span>",
         "ar": "ثلاثي زائد <span dir=\"ltr\">(⁦1–3–♯5⁩)</span>",
         sv: "Överstigande treklang (1–3–♯5)"
       })
@@ -1645,7 +1645,7 @@ registerData("CHORDS_REFERENCE_COPY", {
   sec6Note: text({
     "de": "<strong>Achtung bei Groß-/Kleinschreibung &amp; deutschem H/B:</strong> International steht <code>CM7</code> (großes M) für <em>Major 7</em>, <code>Cm7</code> (kleines m) für <em>Minor 7</em>. Im deutschsprachigen Raum heißt das internationale <code>B</code> meist <code>H</code> und <code>B♭</code> heißt <code>B</code> – in den App-Einstellungen kannst du deine bevorzugte Schreibweise frei wählen.",
     "en": "<strong>Watch capitalization &amp; regional note names:</strong> <code>CM7</code> (capital M) means <em>Major 7</em>, whereas <code>Cm7</code> (lowercase m) means <em>Minor 7</em>. In German/Central European charts, international <code>B</code> is written <code>H</code> and <code>B♭</code> is written <code>B</code> — you can choose your preferred naming style in Settings.",
-    "fr": "<strong>Attention aux majuscules et notations :</strong> <code>CM7</code> (M majuscule) désigne <em>Majeur 7</em>, tandis que <code>Cm7</code> (m minuscule) désigne <em>Mineur 7</em>. Dans les partitions allemandes, <code>Si</code> s’écrit <code>H</code> et <code>Si♭</code> s’écrit <code>B</code> — vous pouvez choisir votre notation préférée dans les réglages.",
+    "fr": "<strong>Attention aux majuscules et notations :</strong> <code>CM7</code> (M majuscule) désigne <em>Majeur 7</em>, tandis que <code>Cm7</code> (m minuscule) désigne <em>Mineur 7</em>. Dans les partitions allemandes, <code>Si</code> s’écrit <code>H</code> et <code>Si♭</code> s’écrit <code>B</code> — tu peux choisir ta notation préférée dans les réglages.",
     "es": "<strong>Cuidado con mayúsculas y notaciones regionales:</strong> <code>CM7</code> (M mayúscula) indica <em>Major 7</em>, mientras que <code>Cm7</code> (m minúscula) indica <em>Minor 7</em>. En notación alemana, el <code>Si</code> internacional se escribe <code>H</code> y el <code>Si♭</code> como <code>B</code>; puedes elegir tu sistema en los ajustes.",
     "it": "<strong>Attenzione a maiuscole e notazioni regionali:</strong> <code>CM7</code> (M maiuscola) significa <em>Major 7</em>, mentre <code>Cm7</code> (m minuscola) significa <em>Minor 7</em>. Nella notazione tedesca il <code>Si</code> internazionale si scrive <code>H</code> e il <code>Si♭</code> si scrive <code>B</code>: puoi scegliere lo stile preferito nelle Impostazioni.",
     "nl": "<strong>Let op hoofdletters &amp; regionale nootnamen:</strong> <code>CM7</code> (hoofdletter M) betekent <em>Major 7</em>, terwijl <code>Cm7</code> (kleine letter m) staat voor <em>Minor 7</em>. In Duitse/Midden-Europese notatie wordt de internationale <code>B</code> geschreven als <code>H</code> en <code>B♭</code> als <code>B</code> — in de Instellingen kun je zelf je voorkeursnotatie kiezen.",
@@ -1698,7 +1698,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Jak pewnie rozpoznawać akordy ze słuchu",
     "tr": "Akorları kulaktan güvenle nasıl tanırsın?",
     "uk": "Як упевнено розпізнавати акорди на слух",
-    "ur": "سن کر کارڈز کی درست پہچان کیسے کریں",
+    "ur": "سن کر کورڈز کی درست پہچان کیسے کریں",
     "ar": "كيف تميّز التآلفات سمعياً بثقة",
     sv: "Så känner du säkert igen ackord på gehör"
   }),
@@ -1736,7 +1736,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     text({
       "de": "<strong>3. Die Septime heraushören:</strong> Schwebt ein edler Glanz oben mit (<code>maj7</code>), drängt es stark vorwärts (<code>7</code>), oder klingt es weich-rund (<code>m7</code>)?",
       "en": "<strong>3. Listen for the 7th:</strong> Do you hear a glassy upper shimmer (<code>maj7</code>), an urgent forward tug (<code>7</code>), or a smooth mellow cushion (<code>m7</code>)?",
-      "fr": "<strong>3. Repérer la septième :</strong> Entendez-vous un éclat soyeux dans l’aigu (<code>maj7</code>), une poussée vers l’avant (<code>7</code>) ou un coussin doux (<code>m7</code>) ?",
+      "fr": "<strong>3. Repérer la septième :</strong> Entends-tu un éclat soyeux dans l’aigu (<code>maj7</code>), une poussée vers l’avant (<code>7</code>) ou un coussin doux (<code>m7</code>) ?",
       "es": "<strong>3. Escucha la séptima:</strong> ¿Percibes un brillo sedoso arriba (<code>maj7</code>), un fuerte empuje hacia delante (<code>7</code>) o un colchón suave (<code>m7</code>)?",
       "it": "<strong>3. Cerca la settima:</strong> Senti un luccichio setoso in alto (<code>maj7</code>), una spinta decisa in avanti (<code>7</code>) o un cuscino morbido (<code>m7</code>)?",
       "nl": "<strong>3. Luister naar de septiem:</strong> Hoor je een glanzende glinstering bovenin (<code>maj7</code>), een sterke drang vooruit (<code>7</code>) of een zacht, rond klankbed (<code>m7</code>)?",
@@ -1751,7 +1751,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     text({
       "de": "<strong>4. Für Umkehrungen den tiefsten Ton mitsingen:</strong> Summe erst den tiefsten Ton im Bass und teste im Kopf, ob er sich wie das stabile Fundament (<code>1</code>), die leichte Terz (<code>3</code>) oder die schwebende Quinte (<code>5</code>) anfühlt.",
       "en": "<strong>4. For inversions, hum the lowest note:</strong> Sing the bass note first and feel whether it acts like the grounded home base (<code>1</code>), the lighter 3rd (<code>3</code>), or the floating 5th (<code>5</code>).",
-      "fr": "<strong>4. Pour les renversements, fredonner la basse :</strong> Chantez la note la plus grave et testez si elle sonne comme un socle stable (<code>1</code>), une tierce plus légère (<code>3</code>) ou une quinte flottante (<code>5</code>).",
+      "fr": "<strong>4. Pour les renversements, fredonner la basse :</strong> Chante la note la plus grave et teste si elle sonne comme un socle stable (<code>1</code>), une tierce plus légère (<code>3</code>) ou une quinte flottante (<code>5</code>).",
       "es": "<strong>4. Para inversiones, tararea el bajo:</strong> Canta primero la nota más grave y siente si funciona como base estable (<code>1</code>), tercera ligera (<code>3</code>) o quinta flotante (<code>5</code>).",
       "it": "<strong>4. Per i rivolti, canticchia il basso:</strong> Intona prima la nota più grave e verifica se suona come base stabile (<code>1</code>), terza più leggera (<code>3</code>) o quinta sospesa (<code>5</code>).",
       "nl": "<strong>4. Neurie voor omkeringen de laagste noot mee:</strong> Zing eerst de basnoot en voel of die klinkt als de stevige grondtoon (<code>1</code>), de lichtere terts (<code>3</code>) of de zwevende kwint (<code>5</code>).",

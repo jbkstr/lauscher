@@ -83,7 +83,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Fortgeschrittene &amp; Prüfungsvorbereitung</h5>
-            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Solfège-Modul trainierst du gezielt auch anspruchsvolles Material.</p>
+            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Bereich Solfège trainierst du gezielt auch anspruchsvolles Material.</p>
           </div>
         </div>
 
@@ -164,36 +164,36 @@ registerArticle({
     fr: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Pourquoi travailler l’oreille ?</span>
-        <h2>Le pont entre votre imagination et votre instrument</h2>
+        <h2>Le pont entre ton imagination et ton instrument</h2>
         <p class="article-lead">
-          Vous avez sûrement déjà vécu cela : vous entendez une mélodie entraînante dans votre tête ou écoutez un morceau préféré, mais devant votre instrument vous tâtonnez pour trouver les bonnes notes. La <strong>formation de l’oreille</strong> relie ces deux mondes pour que motifs, tensions harmoniques et groove deviennent immédiatement limpides à l’écoute.
+          Tu as sûrement déjà vécu cela : tu entends une mélodie entraînante dans ta tête ou écoutes un morceau préféré, mais devant ton instrument tu tâtonnes pour trouver les bonnes notes. La <strong>formation de l’oreille</strong> relie ces deux mondes pour que motifs, tensions harmoniques et groove deviennent immédiatement limpides à l’écoute.
         </p>
 
-        <h3>Quelles compétences concrètes cela vous apporte-t-il ?</h3>
+        <h3>Quelles compétences concrètes cela t’apporte-t-il ?</h3>
         <ul class="article-steps-list">
-          <li><strong>Relever mélodies et morceaux plus vite :</strong> Au lieu de chercher chaque note au hasard, vous reconnaissez d’emblée les sauts (<em>« C’est une quinte juste montante ! »</em>) et les grilles familières (<em>« C’est un I–V–vi–IV ! »</em>).</li>
-          <li><strong>Jouer plus librement, improviser et composer :</strong> Dès que vous sentez l’effet d’une sous-dominante, d’une sensible ou d’une syncope, le jeu en groupe, la composition et l’arrangement en STAN coulent de source.</li>
-          <li><strong>Meilleure justesse et mise en place collective :</strong> Vous sentez plus tôt si votre voix ou votre corde est juste, comment deux timbres fusionnent et où se niche le « pocket » du groupe.</li>
-          <li><strong>Entendre les partitions et grilles intérieurement :</strong> Une grille d’accords cesse d’être de l’encre sur papier — vous l’entendez avant même de poser les doigts.</li>
+          <li><strong>Relever mélodies et morceaux plus vite :</strong> Au lieu de chercher chaque note au hasard, tu reconnais d’emblée les sauts (<em>« C’est une quinte juste montante ! »</em>) et les grilles familières (<em>« C’est un I–V–vi–IV ! »</em>).</li>
+          <li><strong>Jouer plus librement, improviser et composer :</strong> Dès que tu sens l’effet d’une sous-dominante, d’une sensible ou d’une syncope, le jeu en groupe, la composition et l’arrangement en STAN coulent de source.</li>
+          <li><strong>Meilleure justesse et mise en place collective :</strong> Tu sens plus tôt si ta voix ou ta corde est juste, comment deux timbres fusionnent et où se niche le « pocket » du groupe.</li>
+          <li><strong>Entendre les partitions et grilles intérieurement :</strong> Une grille d’accords cesse d’être de l’encre sur papier — tu l’entends avant même de poser les doigts.</li>
         </ul>
 
         <h3>À qui profite cet entraînement ?</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Débutants &amp; Curieux (dès 8 ans)</h5>
-            <p>Pas besoin de solfège académique ni de longues études. Apprenez par l’écoute curieuse et la comparaison directe en développant une vraie intuition musicale dès le premier jour.</p>
+            <p>Pas besoin de solfège académique ni de longues études. Apprends par l’écoute curieuse et la comparaison directe en développant une vraie intuition musicale dès le premier jour.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Instrumentistes &amp; Chanteurs</h5>
-            <p>Idéal pour gagner en autonomie sans partition à la guitare, au piano ou dans les vents, et affiner votre écoute harmonique en chœur ou en groupe.</p>
+            <p>Idéal pour gagner en autonomie sans partition à la guitare, au piano ou dans les vents, et affiner ton écoute harmonique en chœur ou en groupe.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Auteurs-compositeurs, Beatmakers &amp; Producteurs</h5>
-            <p>Accélère votre travail en studio pour repérer boucles d’accords, lignes de basse, grooves de batterie et équilibres de fréquences dans le mix.</p>
+            <p>Accélère ton travail en studio pour repérer boucles d’accords, lignes de basse, grooves de batterie et équilibres de fréquences dans le mix.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Musiciens avancés &amp; Examens</h5>
-            <p>Progressez jusqu’aux substitutions tritoniques, aux 15 intervalles chromatiques, aux mesures asymétriques, à l’égalisation chirurgicale et aux modulations en solfège.</p>
+            <p>Progresse jusqu’aux substitutions tritoniques, aux 15 intervalles chromatiques, aux mesures asymétriques, à l’égalisation chirurgicale et aux modulations en solfège.</p>
           </div>
         </div>
 
@@ -203,15 +203,15 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Preuve immédiate : votre oreille entend déjà le contexte</h4>
-          <p>En Do majeur comme en Fa majeur, dès qu’une tonalité est posée, vous ressentez naturellement l’appel de la Dominante (<strong>V</strong>) et le soulagement du retour à la Tonique (<strong>I</strong>) :</p>
+          <h4>Preuve immédiate : ton oreille entend déjà le contexte</h4>
+          <p>En Do majeur comme en Fa majeur, dès qu’une tonalité est posée, tu ressens naturellement l’appel de la Dominante (<strong>V</strong>) et le soulagement du retour à la Tonique (<strong>I</strong>) :</p>
           <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Écouter la cadence parfaite (I – IV – V7 – I)</button>
         </div>
 
         <h3>Progresser régulièrement (la routine des 10 minutes)</h3>
         <ul class="article-steps-list">
           <li><strong>Court et fréquent gagne toujours :</strong> 5 à 10 minutes attentives quatre fois par semaine valent bien mieux qu’un marathon de deux heures le dimanche.</li>
-          <li><strong>Impliquez votre corps :</strong> Fredonnez doucement la note cible, marquez le temps au pied et comparez <strong>Ton choix</strong> et <strong>Recherché</strong> après une erreur.</li>
+          <li><strong>Implique ton corps :</strong> Fredonne doucement la note cible, marque le temps au pied et compare <strong>Ton choix</strong> et <strong>Recherché</strong> après une erreur.</li>
           <li><strong>La curiosité avant la pression :</strong> Chaque erreur enseigne autant qu’une réussite — c’est précisément la comparaison côte à côte qui sculpte l’oreille.</li>
         </ul>
       </div>
@@ -629,7 +629,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>نغمہ نگار، بیٹ میکرز اور پروڈیوسرز</h5>
-            <p>DAW میں کارڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
+            <p>DAW میں کورڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>ماہر موسیقار اور امتحان کی تیاری</h5>
@@ -639,13 +639,13 @@ registerArticle({
 
         <h3>سب سے بڑا بھرم: کیا «Perfect Pitch» ضروری ہے؟</h3>
         <p>
-          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کارڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
+          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کورڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
         </p>
 
         <div class="article-highlight-box">
           <h4>فوری ثبوت: آپ کا کان پہلے سے سیاق سمجھتا ہے</h4>
           <p>چاہے کلید C میجر ہو یا F میجر، جیسے ہی کلید قائم ہوتی ہے، آپ کا کان خود بخود ڈومیننٹ (<strong>V</strong>) کی تڑپ اور ٹانک (<strong>I</strong>) پر گھر لوٹنے کا سکون محسوس کر لیتا ہے:</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈنس سنیں (I – IV – V7 – I)</button>
         </div>
 
         <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>

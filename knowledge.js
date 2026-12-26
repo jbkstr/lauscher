@@ -1042,7 +1042,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
       </div>
       <div class="cof-chord-grid">
         ${harmonic.chords.map(ch => `
-          <button class="cof-chord-btn ${ch.primary ? "is-primary" : ""}" data-play-cof-chord="${ch.midis.join(",")}" data-cof-bass="${ch.bassMidi}" title="${lc("Tippen zum Anhören", "Tap to hear chord", "Touchez pour écouter l’accord")}">
+          <button class="cof-chord-btn ${ch.primary ? "is-primary" : ""}" data-play-cof-chord="${ch.midis.join(",")}" data-cof-bass="${ch.bassMidi}" title="${lc("Tippen zum Anhören", "Tap to hear chord", "Touche pour écouter l’accord")}">
             <span class="cof-chord-deg">${ch.deg}</span>
             <span class="cof-chord-name">${ch.symbol}</span>
             <span class="cof-chord-role">${ch.role}</span>
@@ -1090,7 +1090,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
         <span>${lc(
           "Ein gemeinsamer Mollakkord dient als Drehachse und leitet das Ohr unauffällig in die Nachbartonart.",
           "Notice how one shared minor chord smoothly pivots the ear into the neighboring key.",
-          "Remarquez comment un accord mineur commun sert de pivot pour glisser en douceur vers la tonalité voisine."
+          "Remarque comment un accord mineur commun sert de pivot pour glisser en douceur vers la tonalité voisine."
         )}</span>
       </div>
       <div class="k-btn-row">
@@ -1120,7 +1120,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
             <text class="cof-center-kicker" x="180" y="153">${safeRing === "minor" ? lc("MOLL", "MINOR", "MINEUR") : lc("DUR", "MAJOR", "MAJEUR")} • ${current.sigShort}</text>
             <text class="cof-center-title" x="180" y="177"${centerTitleSize}>${activeTitle}</text>
             <text class="cof-center-sub" x="180" y="196">${lc("Par:", "Rel:", "Rel. :")} ${parallelTitle}</text>
-            <text class="cof-center-badge" x="180" y="213">${lc("Feld antippen", "Tap any wedge", "Touchez un secteur")}</text>
+            <text class="cof-center-badge" x="180" y="213">${lc("Feld antippen", "Tap any wedge", "Touche un secteur")}</text>
           </svg>
 
           <div class="cof-legend">
@@ -1147,7 +1147,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
       </section>
 
       <div class="k-sibling-bar">
-        <span><strong>${lc("Hintergrund & Praxis-Wissen:", "Background & Practice Guide:", "Principes & Guide pratique :")}</strong> ${lc("Erfahre, warum sich der Zirkel schließt, wie du ihn in Sekunden liest und zum Üben nutzt.", "Learn why the circle closes, how to read it in seconds, and how to use it in daily practice.", "Découvrez pourquoi le cycle se referme, comment le lire en quelques secondes et l’utiliser au quotidien.")}</span>
+        <span><strong>${lc("Hintergrund & Praxis-Wissen:", "Background & Practice Guide:", "Principes & Guide pratique :")}</strong> ${lc("Erfahre, warum sich der Zirkel schließt, wie du ihn in Sekunden liest und zum Üben nutzt.", "Learn why the circle closes, how to read it in seconds, and how to use it in daily practice.", "Découvre pourquoi le cycle se referme, comment le lire en quelques secondes et l’utiliser au quotidien.")}</span>
         <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">${lc("Quintenzirkel verstehen →", "Understand the Circle of Fifths →", "Comprendre le Cycle des quintes →")}</button>
       </div>
     </div>

@@ -69,7 +69,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     heading: text({
       "de": "Anschlagsort verändert das Obertonspektrum",
       "en": "Where You Pluck Reshapes the Tone",
-      "fr": "L’endroit où vous pincez sculpte instantanément le timbre",
+      "fr": "L’endroit où tu pinces sculpte instantanément le timbre",
       "es": "El punto donde pulsas esculpe el timbre al instante",
       "it": "Il punto in cui pizzichi scolpisce subito il timbro",
       "nl": "De aanslagplek verandert het boventoonspectrum",
@@ -84,7 +84,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     body: text({
       "de": "Wird eine Saite mit Finger, Nagel oder Plektrum gezupft, entsteht ein starker Einschwing-Impuls (Attack), und hohe Obertöne klingen danach schneller aus als die Grundschwingung. Zupft man dicht am <strong>Steg</strong> (<em>sul ponticello</em>), klingt das Instrument hart, metallisch und brillant; zupft man mittig über dem <strong>Griffbrett</strong> (<em>sul tasto</em>), klingt derselbe Ton rund, glockig und warm.",
       "en": "Plucking a string with flesh, nail, or pick creates a punchy transient (attack), followed by high overtones fading faster than the root. Pluck tight by the <strong>bridge</strong> (<em>sul ponticello</em>) for bright metallic twang; pluck softly over the <strong>fingerboard</strong> (<em>sul tasto</em>) for round, harp-like warmth.",
-      "fr": "Pincer une corde à la pulpe, à l’ongle ou au médiator crée une attaque franche dont les harmoniques aiguës s’éteignent plus vite que la fondamentale. Pincez près du <strong>chevalet</strong> (<em>sul ponticello</em>) pour un claquant métallique tranchant ; jouez au-dessus de la <strong>touche</strong> (<em>sul tasto</em>) pour une chaleur ronde proche de la harpe.",
+      "fr": "Pincer une corde à la pulpe, à l’ongle ou au médiator crée une attaque franche dont les harmoniques aiguës s’éteignent plus vite que la fondamentale. Pince près du <strong>chevalet</strong> (<em>sul ponticello</em>) pour un claquant métallique tranchant ; joue au-dessus de la <strong>touche</strong> (<em>sul tasto</em>) pour une chaleur ronde proche de la harpe.",
       "es": "Pulsar una cuerda con la yema, la uña o la púa crea un ataque franco cuyos armónicos agudos se apagan antes que la fundamental. Pulsa cerca del <strong>puente</strong> (<em>sul ponticello</em>) para un chasquido metálico y cortante; toca sobre el <strong>diapasón</strong> (<em>sul tasto</em>) para una calidez redonda cercana al arpa.",
       "it": "Pizzicare una corda con il polpastrello, l’unghia o il plettro crea un attacco netto i cui armonici acuti si spengono prima della fondamentale. Pizzica vicino al <strong>ponticello</strong> (<em>sul ponticello</em>) per uno schiocco metallico e tagliente; suona sopra la <strong>tastiera</strong> (<em>sul tasto</em>) per un calore rotondo vicino all’arpa.",
       "nl": "Door een snaar met vinger, nagel of plectrum aan te tokkelen ontstaat een krachtige aanzet (attack), waarna hoge boventonen sneller uitsterven dan de grondtoon. Tokkel vlak bij de <strong>brug</strong> (<em>sul ponticello</em>) voor een helder, metaalachtig geluid; tokkel zacht boven de <strong>toets</strong> (<em>sul tasto</em>) voor een ronde, harpachtige warmte.",
@@ -203,7 +203,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "<em>Gitary klasyczne</em> ze strunami nylonowymi oczarowują miękkim ciepłem, przejrzystością głosów i wrażliwością na artykulację. <em>Akustyki stalowe</em> mają wyższy naciąg, błyszczącą górę i łatwo przebijają się w zespole.",
         "tr": "<em>Naylon telli klasik gitarlar</em> parmak dokunuşunun sıcak yumuşaklığı ve çoksesli berraklığıyla büyüler. <em>Çelik telli akustik gitarlar</em> daha yüksek gerilime sahiptir ve parlak, tizce zengin akorlarla miksin içinden kolayca sıyrılır.",
         "uk": "<em>Класичні гітари</em> з нейлоновими струнами зачаровують м’яким теплом, роздільною поліфонією й чутливою нюансировкою. <em>Стальні акустики</em> мають вищий натяг, прорізають щільний мікс іскристим дзвоном акордів.",
-        "ur": "نائلون تاروں والا <em>کلاسیکل گٹار</em> نرم گرمائش اور صاف کثیر آوازیت رکھتا ہے، جبکہ <em>اسٹیل اسٹرنگ ایکوسٹک</em> زیادہ تناؤ کے باعث بھرے مکس کو چیر کر چمکدار کارڈز سناتا ہے۔",
+        "ur": "نائلون تاروں والا <em>کلاسیکل گٹار</em> نرم گرمائش اور صاف کثیر آوازیت رکھتا ہے، جبکہ <em>اسٹیل اسٹرنگ ایکوسٹک</em> زیادہ تناؤ کے باعث بھرے مکس کو چیر کر چمکدار کورڈز سناتا ہے۔",
         "ar": "تأسر <em>الجيتارات الكلاسيكية ذات أوتار النايلون</em> بنعومة ملمس الأصابع ووضوح تعدد الأصوات. أما <em>الجيتارات الأكوستيك ذات الأوتار الفولاذية</em> فتتميز بشدٍّ أعلى وتآلفات لامعة غنية بالترددات العليا تخترق الميكس بسهولة.",
         sv: "<em>Klassiska gitarrer</em> med nylonsträngar lockar med mjuk värme, tydlig flerstämmighet och lätt anslag. <em>Westerngitarrer</em> med stålsträngar har högre spänning och skär tydligt genom mixen med briljanta, skimrande ackord."
       }),
@@ -329,7 +329,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "Funkowe riffy, krystaliczny clean, crunch i śpiewne solówki",
         "tr": "Funk riff'leri, kristal temiz arpejler, crunch ve şarkısal sololar",
         "uk": "Фанкові рифи, кришталевий клін, рок-рифи й співучі соло",
-        "ur": "فنک رفس، صاف کلین کارڈز، راک رفس اور گاتی لیڈز",
+        "ur": "فنک رفس، صاف کلین کورڈز، راک رفس اور گاتی لیڈز",
         "ar": "ريفات الفانك، التآلفات الصافية، ريفات الروك والصولوهات الغنائية",
         sv: "Funkriff, rena klanger, crunch & sjungande solon"
       }),
@@ -500,7 +500,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "Zwarty, klarowny atak oktawę pod gitarą — łączy rytm z prymami akordów.",
         "tr": "Gitarın bir oktav altında sağlam, net pes vuruş — ritimle akor kök seslerini birbirine bağlar.",
         "uk": "Щільна, чітка низька атака на октаву нижче за гітару — пов’язує ритм із басовими тонами акордів.",
-        "ur": "گٹار سے ایک آکٹیو نیچے مضبوط اور واضح گہری ضرب — تال اور کارڈ کے بنیادی سُروں کو آپس میں باندھتا ہے۔",
+        "ur": "گٹار سے ایک آکٹیو نیچے مضبوط اور واضح گہری ضرب — تال اور کورڈ کے بنیادی سُروں کو آپس میں باندھتا ہے۔",
         "ar": "نقرة جهيرة ثابتة ومحددة أخفض بأوكتاف من الجيتار — تربط الإيقاع بجذور التآلفات.",
         sv: "Fast, tydlig ansats en oktav under gitarren. Smälter ihop rytm och ackordens grundtoner till ett ankare."
       }),
@@ -649,7 +649,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "Każda z 47 strun harfy koncertowej odpowiada własnemu stopniowi diatonicznemu. Siedem pedałów nożnych o trzech położeniach (♭, ♮, ♯) błyskawicznie przestraja wszystkie oktawy danego dźwięku, dzięki czemu harfa może zagrać olśniewające glissando w obrębie jednego akordu.",
         "tr": "Konser arpının 47 telinden her biri kendi diyatonik notasını taşır. Her biri üç konumlu (♭, ♮, ♯) yedi ayak pedalı aynı nota adının tüm oktavlarını anında yeniden akortlar; böylece arp tüm teller boyunca tek bir akor içinde parıltılı glissando çalabilir.",
         "uk": "Кожна з 47 струн концертної арфи відповідає власному діатонічному ступеню. Сім педалей із трьома фіксаціями (♭, ♮, ♯) миттєво перестроюють усі октави однойменної ноти. Завдяки цьому арфа здатна провести осяйне глісандо через усі струни в межах одного акорду.",
-        "ur": "کنسرٹ ہارپ کے 47 تاروں میں سے ہر تار کا اپنا الگ ڈایاٹونک درجہ ہوتا ہے۔ سات پیڈلز (♭، ♮، ♯ کی تین پوزیشنز کے ساتھ) کسی بھی سُر کے تمام آکٹیو لمحہ بھر میں بدل دیتے ہیں، چنانچہ ہارپ ایک ہی کارڈ میں تمام تاروں پر چمکتا گلسانڈو بجا سکتا ہے۔",
+        "ur": "کنسرٹ ہارپ کے 47 تاروں میں سے ہر تار کا اپنا الگ ڈایاٹونک درجہ ہوتا ہے۔ سات پیڈلز (♭، ♮، ♯ کی تین پوزیشنز کے ساتھ) کسی بھی سُر کے تمام آکٹیو لمحہ بھر میں بدل دیتے ہیں، چنانچہ ہارپ ایک ہی کورڈ میں تمام تاروں پر چمکتا گلسانڈو بجا سکتا ہے۔",
         "ar": "يحمل كل وتر من أوتار الهارب الـ 47 درجة سلمية دياتونية خاصة. وتغيّر سبع دواسات قدم ذات ثلاث وضعيات (♭، ♮، ♯) ضبط جميع أوكتافات النغمة نفسها في لحظة، مما يسمح بعزف غليساندو متلألئ عبر كل الأوتار ضمن تآلف واحد محدد.",
         sv: "Var och en av konsertharpans 47 strängar har sitt eget diatoniska steg. Sju fotpedaler med tre lägen var (♭, ♮, ♯) stämmer blixtsnabbt om alla oktaver av en stamton på mekanisk väg. Därför kan harpan spela ett skimrande glissando över alla strängar i ett enda ackord."
       }),

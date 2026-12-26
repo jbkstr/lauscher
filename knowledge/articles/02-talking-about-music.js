@@ -396,11 +396,11 @@ registerArticle({
         <span class="k-card-tag tag-peach">Perception &amp; Expression</span>
         <h2>Parler de musique sans notes, sans accords ni jargon</h2>
         <p class="article-lead">
-          Un morceau vous touche, vous met en alerte ou dessine tout un paysage intérieur — mais dès qu’on vous demande <em>« Alors, qu’est-ce que tu en penses ? »</em>, il ne sort qu’un vague <em>« C’est pas mal »</em> ou <em>« Pas trop mon truc »</em>. Pourquoi est-ce si difficile de mettre des mots sur l’écoute, et comment y arriver naturellement ?
+          Un morceau te touche, te met en alerte ou dessine tout un paysage intérieur — mais dès qu’on te demande <em>« Alors, qu’est-ce que tu en penses ? »</em>, il ne sort qu’un vague <em>« C’est pas mal »</em> ou <em>« Pas trop mon truc »</em>. Pourquoi est-ce si difficile de mettre des mots sur l’écoute, et comment y arriver naturellement ?
         </p>
 
         <p>
-          Beaucoup se retiennent par peur de manquer de vocabulaire technique ou de solfège. Pourtant, que ce soit entre amis, en cours ou en répétition, un bon échange n’a presque jamais besoin du <strong>pourquoi</strong> technique. Ce qui compte, c’est le <strong>quoi</strong> : qu’est-ce qui arrive à vos oreilles ? Qu’est-ce qui bouge en vous ? Comment le son évolue-t-il du début à la fin ?
+          Beaucoup se retiennent par peur de manquer de vocabulaire technique ou de solfège. Pourtant, que ce soit entre amis, en cours ou en répétition, un bon échange n’a presque jamais besoin du <strong>pourquoi</strong> technique. Ce qui compte, c’est le <strong>quoi</strong> : qu’est-ce qui arrive à tes oreilles ? Qu’est-ce qui bouge en toi ? Comment le son évolue-t-il du début à la fin ?
         </p>
 
         <div class="k-song-ref">
@@ -409,12 +409,12 @@ registerArticle({
 
         <h3>1. Le déclic d’or : passer du jugement à la perception</h3>
         <p>
-          Des verdicts secs comme <em>« ennuyeux »</em>, <em>« bizarre »</em> ou <em>« génial »</em> coupent court à l’échange car ils n’expliquent rien de ce que vous avez perçu. Partager une <strong>perception</strong> ouvre au contraire la discussion en 3 repères simples :
+          Des verdicts secs comme <em>« ennuyeux »</em>, <em>« bizarre »</em> ou <em>« génial »</em> coupent court à l’échange car ils n’expliquent rien de ce que tu as perçu. Partager une <strong>perception</strong> ouvre au contraire la discussion en 3 repères simples :
         </p>
         <ul class="article-steps-list">
-          <li><strong>Où dans le morceau ?</strong> Situez le moment : <em>« Tout au début »</em>, <em>« Quand ça monte au milieu »</em>, <em>« Juste avant la fin »</em> ou <em>« Sur cette cassure soudaine. »</em></li>
-          <li><strong>Qu’est-ce que je ressens là ?</strong> Parlez depuis votre vécu : <em>« Pour moi c’est… »</em>, <em>« J’ai l’impression que… »</em>, <em>« Là je sens comme un appel… »</em></li>
-          <li><strong>Quelle image du quotidien correspond ?</strong> Empruntez aux mots de l’espace, de la lumière, du toucher ou du mouvement : <em>« serré »</em>, <em>« chaleureux »</em>, <em>« bousculé »</em>, <em>« comme expirer enfin. »</em></li>
+          <li><strong>Où dans le morceau ?</strong> Situe le moment : <em>« Tout au début »</em>, <em>« Quand ça monte au milieu »</em>, <em>« Juste avant la fin »</em> ou <em>« Sur cette cassure soudaine. »</em></li>
+          <li><strong>Qu’est-ce que je ressens là ?</strong> Parle depuis ton vécu : <em>« Pour moi c’est… »</em>, <em>« J’ai l’impression que… »</em>, <em>« Là je sens comme un appel… »</em></li>
+          <li><strong>Quelle image du quotidien correspond ?</strong> Emprunte aux mots de l’espace, de la lumière, du toucher ou du mouvement : <em>« serré »</em>, <em>« chaleureux »</em>, <em>« bousculé »</em>, <em>« comme expirer enfin. »</em></li>
         </ul>
 
         <h3>2. Six dimensions du quotidien pour décrire l’écoute</h3>
@@ -425,7 +425,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>A. Climat &amp; Nuances émotionnelles</h5>
-            <p>Allez un cran plus loin que « joyeux / triste » : est-ce <em>apaisant, nostalgique, fier, espiègle, agité, fragile, solennel, ironique, enraciné</em> ou <em>doux-amer</em> ? Les contrastes fonctionnent à merveille : <em>« Lumineux en surface, mais fatigué dessous. »</em></p>
+            <p>Va un cran plus loin que « joyeux / triste » : est-ce <em>apaisant, nostalgique, fier, espiègle, agité, fragile, solennel, ironique, enraciné</em> ou <em>doux-amer</em> ? Les contrastes fonctionnent à merveille : <em>« Lumineux en surface, mais fatigué dessous. »</em></p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>B. Espace, Proximité &amp; Densité</h5>
@@ -433,11 +433,11 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>C. Couleur, Température &amp; Texture</h5>
-            <p>Imaginez toucher ou voir le son : est-il <em>chaud, doré, velouté, mat, terreux, fumé, doux</em> — ou <em>frais, cristallin, argenté, éblouissant, tranchant, granuleux, cassant, métallique</em> ? Pensez aussi au poids : <em>lourd comme la pierre</em> vs <em>léger comme une plume</em>.</p>
+            <p>Imagine toucher ou voir le son : est-il <em>chaud, doré, velouté, mat, terreux, fumé, doux</em> — ou <em>frais, cristallin, argenté, éblouissant, tranchant, granuleux, cassant, métallique</em> ? Pense aussi au poids : <em>lourd comme la pierre</em> vs <em>léger comme une plume</em>.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>D. Mouvement, Élan &amp; Appui</h5>
-            <p>Observez comment votre corps réagit : <em>propulsé, rebondissant, traînant, hésitant, balancé, circulaire, à bout de souffle, posé</em>. Demandez-vous : <em>Est-ce que ça pousse en avant, berce doucement ou fige le temps ?</em></p>
+            <p>Observe comment ton corps réagit : <em>propulsé, rebondissant, traînant, hésitant, balancé, circulaire, à bout de souffle, posé</em>. Demande-toi : <em>Est-ce que ça pousse en avant, berce doucement ou fige le temps ?</em></p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>E. Courbe, Tension &amp; Souffle</h5>
@@ -445,13 +445,13 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>F. Jeu entre les voix</h5>
-            <p>Même sans nommer les instruments, décrivez leurs rôles : <em>« Une voix s’avance pour parler tandis que le reste tisse un tapis doux »</em>, <em>« comme une balle qu’on se lance »</em>, <em>« un bloc soudé »</em> ou <em>« chacun parle de son côté. »</em></p>
+            <p>Même sans nommer les instruments, décris leurs rôles : <em>« Une voix s’avance pour parler tandis que le reste tisse un tapis doux »</em>, <em>« comme une balle qu’on se lance »</em>, <em>« un bloc soudé »</em> ou <em>« chacun parle de son côté. »</em></p>
           </div>
         </div>
 
         <div class="article-highlight-box">
-          <h4>Test sonore : écoutez des contrastes sans théorie</h4>
-          <p>Oubliez la théorie dix secondes et notez quelle <strong>sensation concrète</strong> surgit sur chaque paire :</p>
+          <h4>Test sonore : écoute des contrastes sans théorie</h4>
+          <p>Oublie la théorie dix secondes et note quelle <strong>sensation concrète</strong> surgit sur chaque paire :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="talk-dense">▶ Serré &amp; compact</button>
             <button class="btn-tool" data-play-custom="talk-open">▶ Large &amp; aérien</button>
@@ -474,7 +474,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>Bloquant &amp; Vague</h5>
-            <p><strong>Étiquettes vides :</strong> « Bien / nul / bas de gamme / pro / antimusical. » Ce sont des sentences qui laissent l’autre deviner ce que vous avez vraiment entendu.</p>
+            <p><strong>Étiquettes vides :</strong> « Bien / nul / bas de gamme / pro / antimusical. » Ce sont des sentences qui laissent l’autre deviner ce que tu as vraiment entendu.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Clair &amp; Ouvert</h5>
@@ -486,7 +486,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Images sincères du quotidien</h5>
-            <p>Restez simple : « Je n’ai pas le mot savant, mais à cet endroit j’ai l’impression que deux bords se frottent avant de s’adoucir. »</p>
+            <p>Reste simple : « Je n’ai pas le mot savant, mais à cet endroit j’ai l’impression que deux bords se frottent avant de s’adoucir. »</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Jugements sur les personnes ou styles</h5>
@@ -507,51 +507,51 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Ça sonne un peu bizarre. »</strong>
-              <span>Dites : « Quelque chose frotte de façon instable pour moi ici — presque comme une perte d’équilibre passagère. »</span>
+              <span>Dis : « Quelque chose frotte de façon instable pour moi ici — presque comme une perte d’équilibre passagère. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « C’est super ennuyeux. »</strong>
-              <span>Dites : « Ça reste longtemps exactement dans la même pièce émotionnelle ; j’attends une étincelle ou un virage. »</span>
+              <span>Dis : « Ça reste longtemps exactement dans la même pièce émotionnelle ; j’attends une étincelle ou un virage. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Trop bien ! »</strong>
-              <span>Dites : « Cette transition s’ouvre tellement d’un coup qu’on a l’impression de sortir enfin au grand air. »</span>
+              <span>Dis : « Cette transition s’ouvre tellement d’un coup qu’on a l’impression de sortir enfin au grand air. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « C’est trop rapide. »</strong>
-              <span>Dites : « Pour moi les éléments s’empilent les uns sur les autres ici — ça semble pressé même si le tempo ne bouge pas. »</span>
+              <span>Dis : « Pour moi les éléments s’empilent les uns sur les autres ici — ça semble pressé même si le tempo ne bouge pas. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Trop fort / agaçant ! »</strong>
-              <span>Dites : « Dans le passage puissant tout se bouscule et devient très perçant pour mes oreilles. »</span>
+              <span>Dis : « Dans le passage puissant tout se bouscule et devient très perçant pour mes oreilles. »</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Au lieu de : « Juste triste. »</strong>
-              <span>Dites : « Pas tragique — plutôt calme, recueilli et doucement consolant, comme la tombée du soir. »</span>
+              <span>Dis : « Pas tragique — plutôt calme, recueilli et doucement consolant, comme la tombée du soir. »</span>
             </div>
           </div>
         </div>
 
         <h3>5. Conseils pratiques selon la situation</h3>
         <ul class="article-steps-list">
-          <li><strong>Après un concert ou en écoutant entre amis :</strong> Remplacez <em>« T’as aimé ? »</em> par des questions chaleureuses : <em>« Quel moment t’est resté en tête ? »</em>, <em>« Quelle météo ou scène de film irait avec ce morceau ? »</em> ou <em>« Où est-ce que ça t’a embarqué — et où as-tu décroché ? »</em></li>
-          <li><strong>En chœur, en groupe ou en cours :</strong> Soulignez d’abord ce qui fonctionne déjà (<em>« Le début a une intimité superbe — sur la reprise j’aimerais encore plus d’élan lumineux »</em>). Et comme élève, osez dire <em>« Ici ça me paraît lourd / tendu / précipité »</em> — un bon professeur traduira tout de suite cette piste sensorielle en outil concret.</li>
-          <li><strong>Quand deux personnes entendent tout l’opposé :</strong> Là où vous ressentez de la <em>paix</em>, un autre entend peut-être de la <em>solitude</em>. Nos souvenirs et notre humeur écoutent toujours avec nous — confronter ces ressentis sincères est ce qui rend les échanges musicaux passionnants.</li>
+          <li><strong>Après un concert ou en écoutant entre amis :</strong> Remplace <em>« T’as aimé ? »</em> par des questions chaleureuses : <em>« Quel moment t’est resté en tête ? »</em>, <em>« Quelle météo ou scène de film irait avec ce morceau ? »</em> ou <em>« Où est-ce que ça t’a embarqué — et où as-tu décroché ? »</em></li>
+          <li><strong>En chœur, en groupe ou en cours :</strong> Souligne d’abord ce qui fonctionne déjà (<em>« Le début a une intimité superbe — sur la reprise j’aimerais encore plus d’élan lumineux »</em>). Et comme élève, ose dire <em>« Ici ça me paraît lourd / tendu / précipité »</em> — un bon professeur traduira tout de suite cette piste sensorielle en outil concret.</li>
+          <li><strong>Quand deux personnes entendent tout l’opposé :</strong> Là où tu ressens de la <em>paix</em>, un autre entend peut-être de la <em>solitude</em>. Nos souvenirs et notre humeur écoutent toujours avec nous — confronter ces ressentis sincères est ce qui rend les échanges musicaux passionnants.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Mémo de poche (4 questions simples partout)</h4>
-          <p>Quand les mots manquent, piochez simplement <strong>une</strong> de ces quatre pistes :</p>
+          <p>Quand les mots manquent, pioche simplement <strong>une</strong> de ces quatre pistes :</p>
           <ul class="article-steps-list">
             <li><strong>Couleur &amp; Climat :</strong> Chaud, doux et sombre — ou clair, frais et tranchant ?</li>
             <li><strong>Espace :</strong> Étroit et tout près — ou vaste, ouvert et aérien ?</li>
@@ -1754,7 +1754,7 @@ registerArticle({
     ur: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">تاثر اور اظہار</span>
-        <h2>بغیر نوٹس، کارڈز یا اصطلاحات کے موسیقی پر گفتگو</h2>
+        <h2>بغیر نوٹس، کورڈز یا اصطلاحات کے موسیقی پر گفتگو</h2>
         <p class="article-lead">
           کوئی دھن آپ کو گہرائی تک چھو لیتی ہے، بے چین کرتی ہے یا آنکھوں کے سامنے ایک منظر بنا دیتی ہے — مگر جب کوئی پوچھتا ہے، <em>«تو کیسا لگا؟»</em> تو منہ سے صرف <em>«بس اچھا تھا»</em> یا <em>«میرا انداز نہیں»</em> نکلتا ہے۔ موسیقی کے تجربے کو لفظوں میں ڈھالنا کیوں مشکل لگتا ہے — اور اسے آسان کیسے بنائیں؟
         </p>

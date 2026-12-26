@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
     "en": "Movable-Do Solfège builds relative pitch in both Major and Minor: you learn to recognize each scale degree (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te, or scale numbers) by its signature tension and pull inside a key.",
-    "fr": "Le solfège relatif (Movable-Do) forge l’oreille relative en majeur comme en mineur : vous apprenez à reconnaître chaque degré (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou chiffres) grâce à sa tension caractéristique au sein de la tonalité.",
+    "fr": "Le solfège relatif (Movable-Do) forge l’oreille relative en majeur comme en mineur : tu apprends à reconnaître chaque degré (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou chiffres) grâce à sa tension caractéristique au sein de la tonalité.",
     "es": "El solfeo relativo (Do móvil) forja el oído relativo en mayor y en menor: aprendes a reconocer cada grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o números) por su tensión característica dentro de la tonalidad.",
     "it": "Il solfeggio relativo (Do mobile) costruisce l’orecchio relativo in maggiore e in minore: impari a riconoscere ogni grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o numeri) dalla sua tensione caratteristica dentro la tonalità.",
     "nl": "Solfège met verplaatsbare Do traint je relatieve gehoor in majeur en mineur: je leert elke toonladdertrap (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te of trapcijfers) te herkennen aan zijn kenmerkende spanning en oplossingsdrang binnen een toonsoort.",
@@ -106,14 +106,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     fr: `
       <h3>Déroulement de chaque question</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence de contexte :</strong> Une courte progression accorde proprement votre oreille sur le centre tonal — <code>I – vi – IV – V</code> en majeur ou <code>i – VI – iv – V</code> en mineur.</li>
-        <li><strong>2. Note cible :</strong> Après un instant, vous entendez un seul degré isolé issu de l’étendue active.</li>
+        <li><strong>1. Cadence de contexte :</strong> Une courte progression accorde proprement ton oreille sur le centre tonal — <code>I – vi – IV – V</code> en majeur ou <code>i – VI – iv – V</code> en mineur.</li>
+        <li><strong>2. Note cible :</strong> Après un instant, tu entends un seul degré isolé issu de l’étendue active.</li>
         <li><strong>3. Répondre au clavier :</strong> Seules les touches actives affichent leur repère (majeur : <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mineur : <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> ou les <em>chiffres</em> en option), encadrées d’une touche de marge ; les autres touches restent atténuées.</li>
-        <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement, sans son, afin de préserver votre mémoire tonale. La bonne touche s’illumine et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
+        <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement, sans son, afin de préserver ta mémoire tonale. La bonne touche s’illumine et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
       </ul>
 
       <h3>Chanter les degrés</h3>
-      <p>Ici, c’est vous qui chantez : après la cadence, un degré s’affiche et vous le chantez. Lauscher écoute par le micro.</p>
+      <p>Ici, c’est toi qui chantes : après la cadence, un degré s’affiche et tu le chantes. Lauscher écoute par le micro.</p>
 
       <h3>Majeur, Mineur &amp; Tonalité libre (progression)</h3>
       <ul class="article-steps-list">
@@ -122,12 +122,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>Niveaux 5 &amp; 6 – Multi-octaves :</strong> Les degrés sautent dans les octaves graves ou aiguës — en <code>Do majeur</code> / <code>Do mineur</code> fixe (Niveau 5) ou dans une tonalité aléatoire fixe (Niveau 6).</li>
         <li><strong>Niveaux 7 &amp; 8 – Modulations :</strong> Chaque bonne réponse change de tonalité — d’abord sur 1 octave (Niveau 7), puis sur plusieurs octaves (Niveau 8).</li>
         <li><strong>Majeur &amp; Mineur en miroir :</strong> Tous les niveaux existent à l’identique en majeur et en mineur naturel.</li>
-        <li><strong>Tonalité libre (Majeur &amp; Mineur) :</strong> Choisissez mode (majeur/mineur), tonalité (les 12 ou aléatoire), étendue (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Gamme complète</code>) et octave — avant de lancer ou à tout moment via le badge cliquable en haut à droite de l’exercice.</li>
+        <li><strong>Tonalité libre (Majeur &amp; Mineur) :</strong> Choisis mode (majeur/mineur), tonalité (les 12 ou aléatoire), étendue (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Gamme complète</code>) et octave — avant de lancer ou à tout moment via le badge cliquable en haut à droite de l’exercice.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Aides, Chanter, Étiquettes &amp; Examen</h4>
-        <p>En haut, <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) vous invite à chanter jusqu’au Do / 1, à côté du réglage <strong>Tempo (BPM)</strong>. Au-dessus du clavier se trouvent le <strong>badge de tonalité</strong> (joue l’accord tonique majeur ou mineur), <strong>Tonique (Do)</strong> et <strong>Réécouter</strong>. En bas, le bouton <strong>Boucle</strong> répète la note toutes les 3 secondes, et <strong>Écoute seule</strong> résout automatiquement. Basculez entre <strong>Syllabes</strong> et <strong>Chiffres</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) ou <strong>Suivant auto</strong> dans les <strong>Paramètres</strong> — et passez l’<strong>Examen de la catégorie</strong> (Majeur, Mineur, Moitiés, Majeur &amp; Mineur alternés ou Tonalité libre).</p>
+        <p>En haut, <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) t’invite à chanter jusqu’au Do / 1, à côté du réglage <strong>Tempo (BPM)</strong>. Au-dessus du clavier se trouvent le <strong>badge de tonalité</strong> (joue l’accord tonique majeur ou mineur), <strong>Tonique (Do)</strong> et <strong>Réécouter</strong>. En bas, le bouton <strong>Boucle</strong> répète la note toutes les 3 secondes, et <strong>Écoute seule</strong> résout automatiquement. Bascule entre <strong>Syllabes</strong> et <strong>Chiffres</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) ou <strong>Suivant auto</strong> dans les <strong>Paramètres</strong> — et passe l’<strong>Examen de la catégorie</strong> (Majeur, Mineur, Moitiés, Majeur &amp; Mineur alternés ou Tonalité libre).</p>
       </div>
     `,
     es: `
@@ -322,7 +322,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     ur: `
       <h3>ہر راؤنڈ کیسے چلتا ہے</h3>
       <ul class="article-steps-list">
-        <li><strong>1. سیاق کیڈینس:</strong> مختصر سلسلہ کان کو کلید میں سیٹ کرتا ہے — میجر میں <code>I – vi – IV – V</code> اور مائنر میں <code>i – VI – iv – V</code>۔</li>
+        <li><strong>1. سیاق کیڈنس:</strong> مختصر سلسلہ کان کو کلید میں سیٹ کرتا ہے — میجر میں <code>I – vi – IV – V</code> اور مائنر میں <code>i – VI – iv – V</code>۔</li>
         <li><strong>2. مطلوبہ درجہ:</strong> مختصر وقفے کے بعد فعال دائرے کا ایک سُر اکیلا بجتا ہے۔</li>
         <li><strong>3. کی بورڈ پر بجائیں:</strong> صرف فعال کنجیوں پر نام (میجر: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>، مائنر: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> یا <em>درجہ نمبرز</em>) لکھے ہوتے ہیں؛ غیر متعلقہ کنجیاں مدھم رہتی ہیں۔</li>
         <li><strong>4. خاموش غلطی اور فطری حل:</strong> غلط کنجی بغیر آواز کے غلط نشان زد ہوتی ہے تاکہ کان کی یادداشت خراب نہ ہو۔ صحیح کنجی روشن ہو کر ٹانک تک واپسی سناتی ہے (<code>Do–Fa</code> نیچے، <code>Sol–Ti/Te</code> اوپر)۔</li>
@@ -343,7 +343,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>مددگار بٹن، ساتھ گانا، لیبلز اور امتحان</h4>
-        <p>اوپر <strong>ساتھ گائیں</strong> (اختیاری <em>گنگنانے کا وقفہ</em>) سُر واپس Do / 1 تک گانے کی دعوت دیتا ہے اور برابر میں <strong>BPM</strong> بٹن ہے۔ کی بورڈ کے اوپر <strong>کلید بیج</strong> (میجر یا مائنر ٹانک کارڈ)، <strong>ٹانک (Do)</strong> اور <strong>سُر دوبارہ سنیں</strong> موجود ہیں۔ <strong>لوپ</strong> ہر 3 سیکنڈ بعد نوٹ دہراتا ہے اور <strong>صرف سنیں</strong> خود حل دکھاتا ہے۔ <strong>ترتیبات</strong> میں <strong>Do–Ti</strong> بمقابلہ <strong>⁦1–7 / ♭3, ♭6, ♭7⁩</strong> اور خودکار اگلا بدلیں — اور <strong>زمرہ امتحان</strong> میں میجر، مائنر، حصے، میجر و مائنر باری باری یا اپنی کلید آزمائیں۔</p>
+        <p>اوپر <strong>ساتھ گائیں</strong> (اختیاری <em>گنگنانے کا وقفہ</em>) سُر واپس Do / 1 تک گانے کی دعوت دیتا ہے اور برابر میں <strong>BPM</strong> بٹن ہے۔ کی بورڈ کے اوپر <strong>کلید بیج</strong> (میجر یا مائنر ٹانک کورڈ)، <strong>ٹانک (Do)</strong> اور <strong>سُر دوبارہ سنیں</strong> موجود ہیں۔ <strong>لوپ</strong> ہر 3 سیکنڈ بعد نوٹ دہراتا ہے اور <strong>صرف سنیں</strong> خود حل دکھاتا ہے۔ <strong>ترتیبات</strong> میں <strong>Do–Ti</strong> بمقابلہ <strong>⁦1–7 / ♭3, ♭6, ♭7⁩</strong> اور خودکار اگلا بدلیں — اور <strong>زمرہ امتحان</strong> میں میجر، مائنر، حصے، میجر و مائنر باری باری یا اپنی کلید آزمائیں۔</p>
       </div>
     `,
     ar: `

@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
     "en": "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: after a short cadence and a one-bar count-in, you hear a phrase and solve it note by note. Other exercises let you compare phrases, follow single voices and sing.",
-    "fr": "Associez votre oreille de solfège au sens du rythme directement sur la portée : après une courte cadence et une mesure de décompte, vous entendez une phrase et la résolvez note par note. D’autres exercices servent à comparer, à repérer une voix et à chanter.",
+    "fr": "Associe ton oreille de solfège au sens du rythme directement sur la portée : après une courte cadence et une mesure de décompte, tu entends une phrase et la résous note par note. D’autres exercices servent à comparer, à repérer une voix et à chanter.",
     "es": "Une tu oído de solfeo al sentido del ritmo directamente en el pentagrama: tras una cadencia breve y un compás de cuenta previa oyes una frase y la resuelves nota a nota. Otros ejercicios sirven para comparar, seguir una voz y cantar.",
     "it": "Unisci l’orecchio del solfeggio al senso del ritmo direttamente sul pentagramma: dopo una breve cadenza e una battuta di conteggio senti una frase e la risolvi nota per nota. Altri esercizi servono a confrontare, seguire una voce e cantare.",
     "nl": "Hier combineer je je solfège-gehoor met echt maatgevoel rechtstreeks op de notenbalk: na een korte cadens en één maat aftellen hoor je een frase en los je die noot voor noot op. Daarnaast zijn er oefeningen om frasen te vergelijken, afzonderlijke stemmen eruit te pikken en te zingen.",
@@ -119,9 +119,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
       <h3>Résoudre les mélodies à l’oreille</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code>) fixe la tonalité, suivie d’une mesure de décompte et d’une courte phrase affichée directement sur la portée.</li>
-        <li><strong>2. Styles au choix :</strong> Sur la page de sélection, choisissez <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouvez la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (des blanches régulières pour démarrer).</li>
+        <li><strong>2. Styles au choix :</strong> Sur la page de sélection, choisis <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouve la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (des blanches régulières pour démarrer).</li>
         <li><strong>3. Résolution pas à pas sur la portée :</strong> Dès qu’une note est validée, son nom (<code>Do–Ti</code> ou chiffre de degré <code>1–7</code>) apparaît sous la portée et le curseur passe au point d’interrogation suivant.</li>
-        <li><strong>4. Réécouter &amp; toucher les notes directement :</strong> Touchez <strong>▶ Écouter</strong> pour réentendre toute la phrase sans perdre votre progression. <strong>Réécouter</strong> (ou un appui direct sur une note déjà résolue ou active sur la portée) isole cette note avec un court repère rythmique.</li>
+        <li><strong>4. Réécouter &amp; toucher les notes directement :</strong> Touche <strong>▶ Écouter</strong> pour réentendre toute la phrase sans perdre ta progression. <strong>Réécouter</strong> (ou un appui direct sur une note déjà résolue ou active sur la portée) isole cette note avec un court repère rythmique.</li>
       </ul>
 
       <h3>Niveaux, tonalités &amp; commandes</h3>
@@ -131,8 +131,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 3 – Tonalité complète :</strong> Les sept degrés (<code>Do</code> à <code>Do</code>).</li>
         <li><strong>Niveau 4 – Mineur harmonique :</strong> La gamme mineure avec sensible haussée (<code>Ti</code>).</li>
         <li><strong>Niveaux 5 &amp; 6 – Phrases longues :</strong> Plus de notes et des sauts d’accord, d’abord en majeur, puis en mineur harmonique.</li>
-        <li><strong>Tonalité et étendue :</strong> Au-dessus de la liste des niveaux, choisissez <strong>Do majeur / Do mineur</strong> ou <strong>Tonalités aléatoires</strong>, puis <strong>1 octave</strong> ou <strong>Plusieurs octaves</strong>. La progression compte séparément pour chaque combinaison. « Déjà travaillé » indique à chaque niveau les autres combinaisons que vous connaissez déjà.</li>
-        <li><strong>Aides :</strong> En haut, réglez <strong>Tonalité</strong>, <strong>Pulsation : Oui/Non</strong> et <strong>Tempo (BPM)</strong> ; en bas se trouvent <strong>Tonique (Do)</strong>, <strong>Suivant auto</strong> (à gauche), <strong>Écoute seule</strong> et l’<strong>Examen de catégorie</strong>.</li>
+        <li><strong>Tonalité et étendue :</strong> Au-dessus de la liste des niveaux, choisis <strong>Do majeur / Do mineur</strong> ou <strong>Tonalités aléatoires</strong>, puis <strong>1 octave</strong> ou <strong>Plusieurs octaves</strong>. La progression compte séparément pour chaque combinaison. « Déjà travaillé » indique à chaque niveau les autres combinaisons que tu connais déjà.</li>
+        <li><strong>Aides :</strong> En haut, règle <strong>Tonalité</strong>, <strong>Pulsation : Oui/Non</strong> et <strong>Tempo (BPM)</strong> ; en bas se trouvent <strong>Tonique (Do)</strong>, <strong>Suivant auto</strong> (à gauche), <strong>Écoute seule</strong> et l’<strong>Examen de catégorie</strong>.</li>
       </ul>
 
       <h3>Comparaison et caractéristiques</h3>
@@ -141,11 +141,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
 
       <h3>Plusieurs voix, jazz et chant</h3>
       <ul class="article-steps-list">
-        <li><strong>Repérer une voix :</strong> Plusieurs voix résonnent ensemble. Choisissez la partition de la voix demandée.</li>
-        <li><strong>Deux questions d’écoute :</strong> Écoutez une phrase et répondez aux deux questions avant de vérifier.</li>
+        <li><strong>Repérer une voix :</strong> Plusieurs voix résonnent ensemble. Choisis la partition de la voix demandée.</li>
+        <li><strong>Deux questions d’écoute :</strong> Écoute une phrase et réponds aux deux questions avant de vérifier.</li>
         <li><strong>Phrases jazz :</strong> De courts motifs de jazz : les reconnaître, les compléter, puis les écrire en dictée swing.</li>
-        <li><strong>Rechanter une voix :</strong> Écoutez plusieurs voix, puis chantez sans accompagnement celle qui est demandée. Seule la suite des notes compte.</li>
-        <li><strong>Chanter les mélodies :</strong> Lauscher joue une courte mélodie et vous la chantez à votre tour. Le micro vous donne un retour sur chaque note.</li>
+        <li><strong>Rechanter une voix :</strong> Écoute plusieurs voix, puis chante sans accompagnement celle qui est demandée. Seule la suite des notes compte.</li>
+        <li><strong>Chanter les mélodies :</strong> Lauscher joue une courte mélodie et tu la chantes à ton tour. Le micro te donne un retour sur chaque note.</li>
       </ul>
     `,
     es: `
@@ -382,7 +382,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ur: `
       <h3>دھنیں سن کر حل کرنا</h3>
       <ul class="article-steps-list">
-        <li><strong>1. کیڈینس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
+        <li><strong>1. کیڈنس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
         <li><strong>2. قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (سادہ ہاف نوٹس)۔</li>
         <li><strong>3. اسٹاف پر قدم بہ قدم دریافت:</strong> ہر نوٹ حل ہونے پر اس کا نام (<code>Do–Ti</code> یا درجہ نمبر <code>1–7</code>) نیچے ظاہر ہوتا اور اگلا سوالیہ نشان فعال ہو جاتا ہے۔</li>
         <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
@@ -390,7 +390,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
 
       <h3>لیولز، کلیدیں اور کنٹرولز</h3>
       <ul class="article-steps-list">
-        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کارڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
+        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کورڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 2 – Sol–Do:</strong> بالائی حصے (<code>Sol, La, Ti, Do</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 3 – مکمل کلید:</strong> تمام سات درجات (<code>Do</code> تا <code>Do</code>)۔</li>
         <li><strong>لیول 4 – ہارمونک مائنر:</strong> مائنر اسکیل، بلند کیے گئے لیڈنگ ٹون (<code>Ti</code>) کے ساتھ۔</li>

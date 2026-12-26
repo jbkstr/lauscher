@@ -1094,7 +1094,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             pl: "{name}, wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "{name}, özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "{name}, дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
-            ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
+            ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
             ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }
@@ -1110,7 +1110,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             pl: "Wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "Özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "Дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
-            ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
+            ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
             ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }

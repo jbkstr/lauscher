@@ -876,7 +876,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Міксолідійський = мажор із ♭7</h5>
-            <p>Мала септима робить мажор земним, невимушеним і роковим – без нетерплячого вступного тону. Його чути в <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> і незліченних рок- і фолк-рифах.</p>
+            <p>Мала септима робить мажор земним, невимушеним і роковим – без нетерплячого ввідного тону. Його чути в <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> і незліченних рок- і фолк-рифах.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Характерний зворот</button>
               <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – ♭VII</button>

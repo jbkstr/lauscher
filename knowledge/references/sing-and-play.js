@@ -122,7 +122,7 @@ registerRenderers("singAndPlay", {
           Oft stolpert man nicht am Takt <em>in</em> einer Zeile, sondern vor dem Einsatz der nächsten. Plane eine bewusste Viertel-Atmungs-Pause vor dem Refrain ein, während das Instrument sicher weiterträgt.
         </div>
       </div>
-      <p class="k-tip"><strong>Lauscher-Tipp für zwischendurch:</strong> Kombiniere in Lauscher das Modul <strong>Solfège</strong> oder <strong>Melodien</strong> bewusst damit, den gesuchten Zielton zuerst laut zu singen, bevor du tippst – so verknüpfen Ohr, Stimme und Griff direkt im Alltag.</p>
+      <p class="k-tip"><strong>Lauscher-Tipp für zwischendurch:</strong> Kombiniere in Lauscher den Bereich <strong>Solfège</strong> oder <strong>Melodien</strong> bewusst damit, den gesuchten Zielton zuerst laut zu singen, bevor du tippst – so verknüpfen Ohr, Stimme und Griff direkt im Alltag.</p>
     </article>
   `;
 },
@@ -507,24 +507,24 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>Pourquoi chanter en s’accompagnant semble si difficile au départ</h4>
       <p>
-        À la seconde où vous jouez et chantez ensemble, deux systèmes totalement indépendants se partagent exactement le même tempo : vos <strong>mains</strong> (mémoire motrice, positions d’accords, battement) et votre <strong>voix</strong> (souffle, justesse, paroles). La mémoire de travail ne peut tout simplement pas piloter à la loupe deux nouveautés à la fois.
+        À la seconde où tu joues et chantes ensemble, deux systèmes totalement indépendants se partagent exactement le même tempo : tes <strong>mains</strong> (mémoire motrice, positions d’accords, battement) et ta <strong>voix</strong> (souffle, justesse, paroles). La mémoire de travail ne peut tout simplement pas piloter à la loupe deux nouveautés à la fois.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>Mettez au moins une partie en pilote automatique</strong>
-          Dès que voix et mains s’entrechoquent, votre cerveau dirige encore activement les deux. Solution : répétez l’accompagnement (ou la ligne vocale) jusqu’à ce qu’il coule tout seul comme monter un escalier.
+          <strong>Mets au moins une partie en pilote automatique</strong>
+          Dès que voix et mains s’entrechoquent, ton cerveau dirige encore activement les deux. Solution : répète l’accompagnement (ou la ligne vocale) jusqu’à ce qu’il coule tout seul comme monter un escalier.
         </div>
         <div class="physics-fact-item">
-          <strong>Verrouillez le rythme avant les notes</strong>
+          <strong>Verrouille le rythme avant les notes</strong>
           La plupart des blocages sont rythmiques, pas mélodiques ! Quand une syllabe tombe entre deux frappes, les mains figent — tant que les deux rythmes n’ont pas été alignés clairement.
         </div>
         <div class="physics-fact-item">
-          <strong>Fredonnez d’abord sur « La » ou « Dou »</strong>
+          <strong>Fredonne d’abord sur « La » ou « Dou »</strong>
           Mémoriser un texte consomme une énergie mentale énorme. Fredonner l’air sur une seule syllabe neutre libère aussitôt de l’attention pour la justesse et le groove.
         </div>
         <div class="physics-fact-item">
           <strong>Une seule pulsation interne partagée</strong>
-          Laissez un léger battement de pied ou un métronome commander — votre voix ne court pas après vos mains et vos mains n’attendent pas la voix ; <em>les deux</em> répondent au même temps.
+          Laisse un léger battement de pied ou un métronome commander — ta voix ne court pas après tes mains et tes mains n’attendent pas la voix ; <em>les deux</em> répondent au même temps.
         </div>
       </div>
     </article>
@@ -536,23 +536,23 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>La routine éprouvée en 5 étapes pour n’importe quel morceau</h4>
       <p>
-        Au lieu de tout reprendre de la mesure 1 et de trébucher toujours au même passage, décomposez brièvement la coordination en cinq étapes ciblées :
+        Au lieu de tout reprendre de la mesure 1 et de trébucher toujours au même passage, décompose brièvement la coordination en cinq étapes ciblées :
       </p>
       <ul class="article-steps-list">
         <li>
-          <strong>1. Le test de la conversation (Automatiser les mains) :</strong> Tournez en boucle votre accompagnement 1–2 minutes jusqu’à pouvoir compter à voix haute jusqu’à 20 ou discuter calmement par-dessus. Si vos mains accrochent quand vous parlez, offrez 5 minutes d’instrument seul en plus.
+          <strong>1. Le test de la conversation (Automatiser les mains) :</strong> Tourne en boucle ton accompagnement 1–2 minutes jusqu’à pouvoir compter à voix haute jusqu’à 20 ou discuter calmement par-dessus. Si tes mains accrochent quand tu parles, offre 5 minutes d’instrument seul en plus.
         </li>
         <li>
-          <strong>2. Parler le texte en rythme :</strong> Jouez vos accords tout en <strong>scandant les paroles strictement en mesure</strong> sur une hauteur parlée confortable. Enlever la mélodie révèle aussitôt quelles syllabes tombent sur les temps vs entre les coups.
+          <strong>2. Parler le texte en rythme :</strong> Joue tes accords tout en <strong>scandant les paroles strictement en mesure</strong> sur une hauteur parlée confortable. Enlever la mélodie révèle aussitôt quelles syllabes tombent sur les temps vs entre les coups.
         </li>
         <li>
-          <strong>3. Repérer les points de rencontre physiques :</strong> Notez les repères exacts : <em>« Le pouce joue la basse sur le mot “nuit” »</em> ou <em>« “libre” tombe sur le retour entre 2 et 3 »</em>. Le cerveau se synchronise sans effort sur des repères concrets !
+          <strong>3. Repérer les points de rencontre physiques :</strong> Note les repères exacts : <em>« Le pouce joue la basse sur le mot “nuit” »</em> ou <em>« “libre” tombe sur le retour entre 2 et 3 »</em>. Le cerveau se synchronise sans effort sur des repères concrets !
         </li>
         <li>
-          <strong>4. Alléger les accords &amp; Boucler 1–2 mesures :</strong> Commencez par littéralement <strong>un seul accord plaqué sur le Temps 1</strong> en chantant librement par-dessus. Une fois solide, ajoutez le Temps 3, puis réintroduisez la rythmique complète — toujours en petites boucles de 1–2 mesures !
+          <strong>4. Alléger les accords &amp; Boucler 1–2 mesures :</strong> Commence par littéralement <strong>un seul accord plaqué sur le Temps 1</strong> en chantant librement par-dessus. Une fois solide, ajoute le Temps 3, puis réintroduis la rythmique complète — toujours en petites boucles de 1–2 mesures !
         </li>
         <li>
-          <strong>5. Ralenti (60 %) &amp; « Chant fantôme » :</strong> Divisez presque le tempo par deux. Sur les départs pièges, articulez silencieusement ou pensez la mélodie durant un tour d’accompagnement, fredonnez au tour suivant, puis chantez franchement.
+          <strong>5. Ralenti (60 %) &amp; « Chant fantôme » :</strong> Divise presque le tempo par deux. Sur les départs pièges, articule silencieusement ou pense la mélodie durant un tour d’accompagnement, fredonne au tour suivant, puis chante franchement.
         </li>
       </ul>
     </article>
@@ -564,26 +564,26 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>6 exercices ciblés de coordination &amp; d’indépendance</h4>
       <p>
-        Cinq à huit minutes avec un ou deux de ces exercices avant votre répertoire débloquent l’indépendance bien plus vite que de répéter en force :
+        Cinq à huit minutes avec un ou deux de ces exercices avant ton répertoire débloquent l’indépendance bien plus vite que de répéter en force :
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Exercice 1 – Test Parler &amp; Compter :</strong> Jouez une suite fluide à quatre accords (<code>I – V – vi – IV</code>) sur un groove régulier tout en lisant un court texte à voix haute ou en comptant à rebours de 20 à 1. Règle : le groove ne doit pas bouger d’un millimètre.
+          <strong>Exercice 1 – Test Parler &amp; Compter :</strong> Joue une suite fluide à quatre accords (<code>I – V – vi – IV</code>) sur un groove régulier tout en lisant un court texte à voix haute ou en comptant à rebours de 20 à 1. Règle : le groove ne doit pas bouger d’un millimètre.
         </li>
         <li>
-          <strong>Exercice 2 – Accords ronds sur le Temps 1 :</strong> Jouez chaque accord une seule fois sur le Temps 1 (tenu en ronde) et chantez tout le couplet dans cette résonance ouverte. Développe phrasé, gestion du souffle et changements d’accords sans précipitation.
+          <strong>Exercice 2 – Accords ronds sur le Temps 1 :</strong> Joue chaque accord une seule fois sur le Temps 1 (tenu en ronde) et chante tout le couplet dans cette résonance ouverte. Développe phrasé, gestion du souffle et changements d’accords sans précipitation.
         </li>
         <li>
-          <strong>Exercice 3 – Bourdon fixe à la quinte :</strong> Tenez un bourdon simple fondamentale + quinte (<code>Do3 + Sol3</code>) à l’instrument tout en chantant mélodies ou intervalles au-dessus. Travaille l’oreille sans charger la main gauche.
+          <strong>Exercice 3 – Bourdon fixe à la quinte :</strong> Tiens un bourdon simple fondamentale + quinte (<code>Do3 + Sol3</code>) à l’instrument tout en chantant mélodies ou intervalles au-dessus. Travaille l’oreille sans charger la main gauche.
         </li>
         <li>
-          <strong>Exercice 4 – Anticipations &amp; Piège du « 4-et » :</strong> En pop et soul, le chant démarre souvent un demi-temps en <em>avance</em> (sur le <code>4-et</code>) tandis que guitare ou piano change proprement sur le Temps 1. Marquez des noires égales pendant que la voix démarre pile sur « et ».
+          <strong>Exercice 4 – Anticipations &amp; Piège du « 4-et » :</strong> En pop et soul, le chant démarre souvent un demi-temps en <em>avance</em> (sur le <code>4-et</code>) tandis que guitare ou piano change proprement sur le Temps 1. Marque des noires égales pendant que la voix démarre pile sur « et ».
         </li>
         <li>
-          <strong>Exercice 5 – Basse mobile vs Note chantée tenue :</strong> Faites marcher une ligne de basse simple (ex. <code>Do – Fa – Sol – Do</code>) pendant que la voix tient une note stable (<code>Sol</code>, brièvement une neuvième sur Fa) — ou inversement : tenez un accord fixe tout en chantant la gamme.
+          <strong>Exercice 5 – Basse mobile vs Note chantée tenue :</strong> Fais marcher une ligne de basse simple (ex. <code>Do – Fa – Sol – Do</code>) pendant que la voix tient une note stable (<code>Sol</code>, brièvement une neuvième sur Fa) — ou inversement : tiens un accord fixe tout en chantant la gamme.
         </li>
         <li>
-          <strong>Exercice 6 – Le contrôle téléphone de 20 secondes :</strong> Enregistrez une courte boucle au smartphone et réécoutez tout de suite. Écouter de l’extérieur révèle immédiatement les temps manqués ou les accélérations.
+          <strong>Exercice 6 – Le contrôle téléphone de 20 secondes :</strong> Enregistre une courte boucle au smartphone et réécoute tout de suite. Écouter de l’extérieur révèle immédiatement les temps manqués ou les accélérations.
         </li>
       </ul>
       <div class="k-btn-row">
@@ -602,23 +602,23 @@ registerRenderers("singAndPlay", {
       <h4>Conseils ciblés pour gagner des semaines d’effort</h4>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>Guitare : gardez le pendule en mouvement</strong>
-          Votre avant-bras droit est un métronome ininterrompu (<em>Bas – Haut – Bas – Haut</em>). Même pendant les silences ou syncopes vocales, n’arrêtez jamais le bras — effleurez simplement au-dessus des cordes à vide.
+          <strong>Guitare : garde le pendule en mouvement</strong>
+          Ton avant-bras droit est un métronome ininterrompu (<em>Bas – Haut – Bas – Haut</em>). Même pendant les silences ou syncopes vocales, n’arrête jamais le bras — effleure simplement au-dessus des cordes à vide.
         </div>
         <div class="physics-fact-item">
-          <strong>Piano : superposez un rythme à la fois</strong>
-          Commencez uniquement avec <em>fondamentales main gauche sur le Temps 1 + chant</em>. Ajoutez ensuite des accords calmes à droite sur 1 et 3. Les arpèges serrés ou contre-chants n’arrivent qu’à la toute fin.
+          <strong>Piano : superpose un rythme à la fois</strong>
+          Commence uniquement avec <em>fondamentales main gauche sur le Temps 1 + chant</em>. Ajoute ensuite des accords calmes à droite sur 1 et 3. Les arpèges serrés ou contre-chants n’arrivent qu’à la toute fin.
         </div>
         <div class="physics-fact-item">
-          <strong>Transposez dans votre tessiture de confort</strong>
-          Forcer sur des aigus inconfortables détruit aussitôt la coordination des mains. N’hésitez jamais à poser un <strong>capodastre</strong> ou transposer de ±2 demi-tons pour que la voix coule avec aisance.
+          <strong>Transpose dans ta tessiture de confort</strong>
+          Forcer sur des aigus inconfortables détruit aussitôt la coordination des mains. N’hésite jamais à poser un <strong>capodastre</strong> ou transposer de ±2 demi-tons pour que la voix coule avec aisance.
         </div>
         <div class="physics-fact-item">
-          <strong>Programmez vos respirations comme des notes</strong>
-          Les accrocs surviennent souvent entre deux phrases plutôt qu’en milieu de mesure ! Réservez consciemment une respiration sur un quart de temps avant le refrain pendant que l’instrument déroule tranquillement.
+          <strong>Programme tes respirations comme des notes</strong>
+          Les accrocs surviennent souvent entre deux phrases plutôt qu’en milieu de mesure ! Réserve consciemment une respiration sur un quart de temps avant le refrain pendant que l’instrument déroule tranquillement.
         </div>
       </div>
-      <p class="k-tip"><strong>Astuce bonus Lauscher :</strong> Dans les modules <strong>Solfège</strong> et <strong>Mélodies</strong> de Lauscher, essayez de chanter à voix haute la note cherchée <em>avant</em> d’appuyer sur la touche — vous reliez ainsi oreille, voix et doigts en un seul réflexe.</p>
+      <p class="k-tip"><strong>Astuce bonus Lauscher :</strong> Dans les modules <strong>Solfège</strong> et <strong>Mélodies</strong> de Lauscher, essaie de chanter à voix haute la note cherchée <em>avant</em> d’appuyer sur la touche — tu relies ainsi oreille, voix et doigts en un seul réflexe.</p>
     </article>
   `;
 },
@@ -1251,7 +1251,7 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>بیک وقت گانا اور بجانا شروع میں اتنا مشکل کیوں لگتا ہے</h4>
       <p>
-        جس لمحے آپ ساتھ گاتے اور بجاتے ہیں، دو بالکل الگ نظام ایک ہی وقت میں کام مانگتے ہیں: آپ کے <strong>ہاتھ</strong> (کارڈز، اسٹرمنگ، پٹّیاں) اور آپ کی <strong>آواز</strong> (سانس، سُر، بول)۔ انسانی دماغ ایک وقت میں دو <em>نئے</em> پیٹرنز کو باریکی سے نہیں سنبھال سکتا۔
+        جس لمحے آپ ساتھ گاتے اور بجاتے ہیں، دو بالکل الگ نظام ایک ہی وقت میں کام مانگتے ہیں: آپ کے <strong>ہاتھ</strong> (کورڈز، اسٹرمنگ، پٹّیاں) اور آپ کی <strong>آواز</strong> (سانس، سُر، بول)۔ انسانی دماغ ایک وقت میں دو <em>نئے</em> پیٹرنز کو باریکی سے نہیں سنبھال سکتا۔
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -1283,10 +1283,10 @@ registerRenderers("singAndPlay", {
         ہر بار شروع سے بجا کر اسی مشکل مقام پر اٹکنے کے بجائے مشق کو ان پانچ مختصر مرحلوں میں بانٹیں:
       </p>
       <ul class="article-steps-list">
-        <li><strong>1. گفتگو کا امتحان (ہاتھ خودکار بنائیں):</strong> 1–2 منٹ صرف کارڈ پیٹرن بجائیں جب تک آپ اوپر باآسانی 20 تک گن سکیں یا بات کر سکیں۔</li>
-        <li><strong>2. بول تال میں بولیں:</strong> کارڈز بجاتے ہوئے دھن کے بجائے صرف بول <strong>عین تال میں</strong> ایک سُر پر پڑھیں تاکہ پتا چلے کون سا لفظ کس بیٹ پر آتا ہے۔</li>
+        <li><strong>1. گفتگو کا امتحان (ہاتھ خودکار بنائیں):</strong> 1–2 منٹ صرف کورڈ پیٹرن بجائیں جب تک آپ اوپر باآسانی 20 تک گن سکیں یا بات کر سکیں۔</li>
+        <li><strong>2. بول تال میں بولیں:</strong> کورڈز بجاتے ہوئے دھن کے بجائے صرف بول <strong>عین تال میں</strong> ایک سُر پر پڑھیں تاکہ پتا چلے کون سا لفظ کس بیٹ پر آتا ہے۔</li>
         <li><strong>3. ملاپ کے نشانی نقاط لگائیں:</strong> خاص جگہیں طے کریں مثلاً <em>«اس لفظ پر انگوٹھے کی باس ضرب آتی ہے»</em> — دماغ ٹھوس نشانوں پر فوراً توازن پکڑ لیتا ہے!</li>
-        <li><strong>4. کارڈ سادہ کر کے 1–2 بار لوپ کریں:</strong> پہلے صرف <strong>بیٹ 1 پر ایک بار کارڈ</strong> بجائیں اور اوپر کھل کر گائیں، پھر آہستہ آہستہ پورا پیٹرن لوٹائیں۔</li>
+        <li><strong>4. کورڈ سادہ کر کے 1–2 بار لوپ کریں:</strong> پہلے صرف <strong>بیٹ 1 پر ایک بار کورڈ</strong> بجائیں اور اوپر کھل کر گائیں، پھر آہستہ آہستہ پورا پیٹرن لوٹائیں۔</li>
         <li><strong>5. سلو موشن (60%) اور «خاموش گائیکی»:</strong> رفتار تقریباً آدھی کر دیں اور مشکل آغاز پر پہلے دل میں دھن دہراتے ہوئے بجائیں۔</li>
       </ul>
     </article>
@@ -1299,7 +1299,7 @@ registerRenderers("singAndPlay", {
       <h4>ہم آہنگی اور خود مختاری کی 6 خاص مشقیں</h4>
       <ul class="k-physics-list">
         <li><strong>مشق 1 – گنگناتے ہوئے بات اور گنتی:</strong> ہموار <code>I – V – vi – IV</code> بجاتے ہوئے 20 سے 1 الٹی گنتی کریں اور گروو بالکل نہ ڈگمگائے۔</li>
-        <li><strong>مشق 2 – بیٹ 1 ڈائمنڈ لنگر:</strong> ہر بار کی صرف پہلی بیٹ پر کارڈ چھیڑ کر گونجنے دیں اور اوپر پورا شعر گائیں۔</li>
+        <li><strong>مشق 2 – بیٹ 1 ڈائمنڈ لنگر:</strong> ہر بار کی صرف پہلی بیٹ پر کورڈ چھیڑ کر گونجنے دیں اور اوپر پورا شعر گائیں۔</li>
         <li><strong>مشق 3 – پیڈل ڈرون ٹیوننگ:</strong> ساز پر کھلا جڑ + ففتھ (<code>C3 + G3</code>) چلائیں اور اوپر راگ/انٹرولز گائیں۔</li>
         <li><strong>مشق 4 – 4-اور (Offbeat) پیش قدمی:</strong> گائیکی اکثر آدھی بیٹ <em>پہلے</em> (<code>4-اور</code> پر) داخل ہوتی ہے جبکہ ہاتھ بیٹ 1 پر بدلتے ہیں۔</li>
         <li><strong>مشق 5 – چلتا باس بمقابلہ ٹھہرا سُر:</strong> باس <code>C – F – G – C</code> چلائیں جبکہ آواز ایک ہی سُر <code>G</code> تھامے رکھے۔</li>
@@ -1326,7 +1326,7 @@ registerRenderers("singAndPlay", {
         </div>
         <div class="physics-fact-item">
           <strong>پیانو: ایک وقت میں ایک تہہ</strong>
-          پہلے صرف <em>بائیں ہاتھ کی جڑ بیٹ 1 پر + گانا</em>، پھر دائیں ہاتھ کے سادہ کارڈز، اور سب سے آخر میں باریک سجاوٹ شامل کریں۔
+          پہلے صرف <em>بائیں ہاتھ کی جڑ بیٹ 1 پر + گانا</em>، پھر دائیں ہاتھ کے سادہ کورڈز، اور سب سے آخر میں باریک سجاوٹ شامل کریں۔
         </div>
         <div class="physics-fact-item">
           <strong>آرام دہ رینج کے لیے ٹرانسپوز کریں</strong>

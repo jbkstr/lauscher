@@ -16,7 +16,7 @@ registerArticle({
     "pl": "Fenomen 4 akordów",
     "tr": "4 akor fenomeni",
     "uk": "Феномен 4 акордів",
-    "ur": "4 کارڈز کا حیرت انگیز راز",
+    "ur": "4 کورڈز کا حیرت انگیز راز",
     "ar": "ظاهرة التآلفات الأربعة",
     sv: "Fenomenet med de fyra ackorden"
   }),
@@ -31,7 +31,7 @@ registerArticle({
     "pl": "Dlaczego setki światowych hitów opierają się na jednej sekwencji",
     "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
     "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
-    "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کارڈز پر کیوں چلتے ہیں",
+    "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کورڈز پر کیوں چلتے ہیں",
     "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط",
     sv: "Varför hundratals hits bygger på exakt samma fyra ackord"
   }),
@@ -46,7 +46,7 @@ registerArticle({
     "pl": "Kadencje i pop",
     "tr": "Kadanslar & pop",
     "uk": "Каданси й поп-музика",
-    "ur": "کیڈینسز اور پاپ",
+    "ur": "کیڈنسز اور پاپ",
     "ar": "القفلات والبوب",
     sv: "Kadenser & pop"
   }),
@@ -138,8 +138,8 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Écoutez la formule tout de suite (en Do majeur : Do – Sol – Lam – Fa) :</h4>
-          <p>Observez comment la couleur émotionnelle bascule de mesure en mesure :</p>
+          <h4>Écoute la formule tout de suite (en Do majeur : Do – Sol – Lam – Fa) :</h4>
+          <p>Observe comment la couleur émotionnelle bascule de mesure en mesure :</p>
           <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Écouter les 4 accords Pop (I – V – vi – IV)</button>
         </div>
 
@@ -444,7 +444,7 @@ registerArticle({
     ur: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">پاپ موسیقی کی ہارمونی</span>
-        <h2>4 کارڈز نے 1,000 عالمی ہٹ گانے کیسے بنائے؟</h2>
+        <h2>4 کورڈز نے 1,000 عالمی ہٹ گانے کیسے بنائے؟</h2>
         <p class="article-lead">
           دی بیٹلز (<em>Let It Be</em>) سے لے کر ٹوٹو (<em>Africa</em>)، ایڈیل (<em>Someone Like You</em>)، گرین ڈے اور ٹیلر سوئفٹ تک — ایک فارمولا ہر جگہ ملتا ہے: <strong>I – V – vi – IV</strong>۔
         </p>
@@ -459,13 +459,13 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>بار 1 – ٹانک (I):</strong> سب کچھ واضح، مضبوط اور پُراعتماد شروع ہوتا ہے۔ ہمیں فوراً پتا چل جاتا ہے گھر کہاں ہے۔</li>
           <li><strong>بار 2 – ڈومیننٹ (V):</strong> افق کو کھولتا اور آگے بڑھنے کی تڑپ جگاتا ہے۔</li>
-          <li><strong>بار 3 – متوازی مائنر (vi):</strong> یہاں جذباتی موڑ آتا ہے! سیدھا گھر لوٹنے کے بجائے ہارمونی <em>دھوکا دہی کیڈینس</em> سے گزر کر میٹھی حسرت بھر دیتی ہے۔</li>
+          <li><strong>بار 3 – متوازی مائنر (vi):</strong> یہاں جذباتی موڑ آتا ہے! سیدھا گھر لوٹنے کے بجائے ہارمونی <em>دھوکا دہی کیڈنس</em> سے گزر کر میٹھی حسرت بھر دیتی ہے۔</li>
           <li><strong>بار 4 – سب ڈومیننٹ (IV):</strong> دروازہ بند کرنے کے بجائے بار 4 گہری سانس کی طرح کھلا رہتا ہے — اور فوراً بار 1 میں لوٹنے کو تیار ہو جاتا ہے!</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>آغاز کا نقطہ گھمانا</h4>
-          <p>بہت سے پروڈیوسر یہی چار کارڈز رکھتے ہیں مگر لوپ تیسرے کارڈ (متوازی مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
+          <p>بہت سے پروڈیوسر یہی چار کورڈز رکھتے ہیں مگر لوپ تیسرے کورڈ (متوازی مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ مائنر آغاز لوپ سے موازنہ کریں (vi – IV – I – V)</button>
         </div>
       </div>

@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
     "en": "Train pulse and meter, rhythmic dictation, tap-back &amp; sight-tapping, and groove feel — cleanly drawn on a single-line percussion staff and adjustable in real time by tempo (BPM).",
-    "fr": "Travaillez la pulsation et la mesure, la dictée rythmique, la frappe d’oreille &amp; à vue et le timing du groove, sur une portée à une ligne et au tempo de votre choix (BPM).",
+    "fr": "Travaille la pulsation et la mesure, la dictée rythmique, la frappe d’oreille &amp; à vue et le timing du groove, sur une portée à une ligne et au tempo de ton choix (BPM).",
     "es": "Practica el pulso y el compás, el dictado rítmico, los ritmos de oído &amp; a primera vista y el timing del groove, en un pentagrama de una línea y con el tempo (BPM) que elijas.",
     "it": "Allena pulsazione e metro, dettato ritmico, ritmi a orecchio &amp; a prima vista e il timing del groove, su un rigo a una linea e con il tempo (BPM) che preferisci.",
     "nl": "Train puls en maatgevoel, ritmisch dictee, natikken &amp; van blad tappen en groovegevoel — overzichtelijk genoteerd op een eenlijnige percussienotenbalk en in realtime aan te passen via het tempo (BPM).",
@@ -86,18 +86,18 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     fr: `
       <h3>Les exercices en un coup d’œil</h3>
       <ul class="article-steps-list">
-        <li><strong>Chiffrage &amp; Mesure :</strong> Écoutez deux mesures de percussion (Temps <code>1</code> accentué) et distinguez <code>4/4</code> &amp; <code>3/4</code> (Niveau 1), <code>2/4</code> &amp; <code>6/8</code> (Niveau 2) et les mesures impaires <code>5/4</code> &amp; <code>7/8</code> (Niveau 3). <strong>Pulsation noire</strong> donne le repère neutre à tout moment.</li>
-        <li><strong>Dictée rythmique :</strong> Après une mesure de décompte, un rythme est joué aux claves. Jusqu’au niveau 4, vous résolvez un motif temps par temps : noires, croches et silences, puis contretemps et triolets, enfin doubles croches et syncopes. À partir du niveau 5, vous entendez plusieurs mesures et choisissez la bonne notation pour chacune. <strong>Métronome (1–4)</strong>, <strong>Rejouer le temps</strong> ou <strong>Rejouer la mesure</strong> et <strong>Suivant auto</strong> vous aident.</li>
-        <li><strong>Pulsation et écho :</strong> Tapez la pulsation jusqu’à ce que toutes les cases soient remplies. Plus tard, vous trouvez aussi la mesure ou reproduisez deux mesures.</li>
-        <li><strong>Reproduire un rythme :</strong> Lauscher joue le décompte et le modèle, puis vous reproduisez le rythme sur le <strong>pad</strong> (ou avec <code>Espace</code>). Le <strong>clic</strong> et <strong>Écouter le rythme</strong> vous aident ; au niveau 4 (<em>Mode aveugle</em>), le clic se tait pendant votre tour.</li>
-        <li><strong>Taper des rythmes à vue :</strong> Ici, rien n’est joué avant. Lisez le rythme directement sur la portée et tapez-le avec le métronome après une mesure de décompte (niveau 4 : <em>sans métronome</em>).</li>
-        <li><strong>Chronologie :</strong> Après avoir tapé, vous voyez pour chaque frappe si elle était <code>exact</code>, <code>juste</code>, <code>manqué</code> ou <code>en trop</code>.</li>
+        <li><strong>Chiffrage &amp; Mesure :</strong> Écoute deux mesures de percussion (Temps <code>1</code> accentué) et distingue <code>4/4</code> &amp; <code>3/4</code> (Niveau 1), <code>2/4</code> &amp; <code>6/8</code> (Niveau 2) et les mesures impaires <code>5/4</code> &amp; <code>7/8</code> (Niveau 3). <strong>Pulsation noire</strong> donne le repère neutre à tout moment.</li>
+        <li><strong>Dictée rythmique :</strong> Après une mesure de décompte, un rythme est joué aux claves. Jusqu’au niveau 4, tu résous un motif temps par temps : noires, croches et silences, puis contretemps et triolets, enfin doubles croches et syncopes. À partir du niveau 5, tu entends plusieurs mesures et choisis la bonne notation pour chacune. <strong>Métronome (1–4)</strong>, <strong>Rejouer le temps</strong> ou <strong>Rejouer la mesure</strong> et <strong>Suivant auto</strong> t’aident.</li>
+        <li><strong>Pulsation et écho :</strong> Tape la pulsation jusqu’à ce que toutes les cases soient remplies. Plus tard, tu trouves aussi la mesure ou reproduis deux mesures.</li>
+        <li><strong>Reproduire un rythme :</strong> Lauscher joue le décompte et le modèle, puis tu reproduis le rythme sur le <strong>pad</strong> (ou avec <code>Espace</code>). Le <strong>clic</strong> et <strong>Écouter le rythme</strong> t’aident ; au niveau 4 (<em>Mode aveugle</em>), le clic se tait pendant ton tour.</li>
+        <li><strong>Taper des rythmes à vue :</strong> Ici, rien n’est joué avant. Lis le rythme directement sur la portée et tape-le avec le métronome après une mesure de décompte (niveau 4 : <em>sans métronome</em>).</li>
+        <li><strong>Chronologie :</strong> Après avoir tapé, tu vois pour chaque frappe si elle était <code>exact</code>, <code>juste</code>, <code>manqué</code> ou <code>en trop</code>.</li>
         <li><strong>Groove, Accents &amp; Micro-Timing :</strong> Niveau 1 : <em>Styles de groove</em> (marche, backbeat, syncope, swing, 3 pour 2) ; Niveau 2 : <em>Accent de cloche</em> en contretemps (<code>1</code>–<code>4+</code>) ; Niveau 3 : <em>Micro-timing (±55 ms)</em> et Niveau 4 : <em>Micro-timing Pro (±28 ms)</em> (en avance, dans le pocket ou laid-back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Conseils &amp; Examen de catégorie</h4>
-        <p>Démarrez <strong>Reproduire un rythme</strong> avec le <strong>Clic activé</strong> vers 80–95 BPM et activez <strong>Suivant auto</strong> en bas à gauche si souhaité. Une fois votre pulsation solide, relevez le défi du <strong>Mode aveugle</strong>, de la <strong>lecture rythmique sans métronome</strong>, de l’<strong>Écoute seule</strong> ou de l’<strong>Examen</strong>.</p>
+        <p>Démarre <strong>Reproduire un rythme</strong> avec le <strong>Clic activé</strong> vers 80–95 BPM et active <strong>Suivant auto</strong> en bas à gauche si souhaité. Une fois ta pulsation solide, relève le défi du <strong>Mode aveugle</strong>, de la <strong>lecture rythmique sans métronome</strong>, de l’<strong>Écoute seule</strong> ou de l’<strong>Examen</strong>.</p>
       </div>
     `,
     es: `

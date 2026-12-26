@@ -901,7 +901,7 @@ registerColocatedPhrases({
     pl: "Oznaczenia akordów",
     tr: "Akor gösterimi",
     uk: "Позначення акордів",
-    ur: "کارڈ کی علامات",
+    ur: "کورڈ کی علامات",
     ar: "تسمية التآلفات",
     nl: "Akkoordnamen",
     sv: "Ackordbeteckning",
@@ -927,7 +927,7 @@ registerColocatedPhrases({
     pl: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ i V⁶₅ – akord wraz z przewrotem",
     tr: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ ve V⁶₅ – akor ve pozisyonu",
     uk: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ і V⁶₅ – акорд разом з оберненням",
-    ur: "I⁶، I⁶₄–V، ii⁶، ii⁶₅، V⁶ اور V⁶₅ – کارڈ اور اس کی پوزیشن",
+    ur: "I⁶، I⁶₄–V، ii⁶، ii⁶₅، V⁶ اور V⁶₅ – کورڈ اور اس کی پوزیشن",
     ar: "I⁶ وI⁶₄–V وii⁶ وii⁶₅ وV⁶ وV⁶₅ – التآلف مع وضعه",
     nl: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ & V⁶₅ – akkoord en ligging",
     sv: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ och V⁶₅ – ackord och läge",
@@ -940,7 +940,7 @@ registerColocatedPhrases({
     pl: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ i V⁶₅ – akord wraz z przewrotem",
     tr: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ ve V⁶₅ – akor ve pozisyonu",
     uk: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ і V⁶₅ – акорд разом з оберненням",
-    ur: "i⁶، i⁶₄–V، ii°⁶، iiø⁶₅، V⁶ اور V⁶₅ – کارڈ اور اس کی پوزیشن",
+    ur: "i⁶، i⁶₄–V، ii°⁶، iiø⁶₅، V⁶ اور V⁶₅ – کورڈ اور اس کی پوزیشن",
     ar: "i⁶ وi⁶₄–V وii°⁶ وiiø⁶₅ وV⁶ وV⁶₅ – التآلف مع وضعه",
     nl: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – akkoord en ligging",
     sv: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ och V⁶₅ – ackord och läge",
@@ -992,7 +992,7 @@ registerColocatedPhrases({
     pl: "Dominanta niespodziewanie skręca do akordu równoległego",
     tr: "Dominant beklenmedik biçimde paralel akora sapıyor",
     uk: "Домінанта несподівано звертає до паралелі",
-    ur: "ڈومیننٹ اچانک متوازی کارڈ کی طرف مڑ جاتا ہے",
+    ur: "ڈومیننٹ اچانک متوازی کورڈ کی طرف مڑ جاتا ہے",
     ar: "ينعطف المسيطر فجأة نحو التآلف الموازي",
     nl: "De dominant buigt verrassend af naar de parallel",
     sv: "Dominanten viker oväntat av till parallellackordet",
@@ -1044,7 +1044,7 @@ registerColocatedPhrases({
     pl: "Wszystkie cztery z akordami sekstowymi, kwartsekstakordem kadencyjnym i V⁷",
     tr: "Dördü de altılı akorlar, kadans altı-dörtlüsü ve V⁷ ile",
     uk: "Усі чотири із секстакордами, кадансовим квартсекстакордом і V⁷",
-    ur: "چاروں، سکستھ کارڈز، کیڈنشل سکس-فور اور V⁷ کے ساتھ",
+    ur: "چاروں، سکستھ کورڈز، کیڈنشل سکس-فور اور V⁷ کے ساتھ",
     ar: "الأربع مع تآلفات السادسة والسادسة والرابعة القفلية وV⁷",
     nl: "Alle vier met sextakkoorden, kwartsextvoorhouding en V⁷",
     sv: "Alla fyra med sextackord, kvartsextförhållning och V⁷",
@@ -1121,7 +1121,7 @@ registerColocatedPhrases({
     it: "Le stesse cadenze in tonalità minori – sempre con dominante maggiore e sensibile",
     pl: "Te same kadencje w tonacjach molowych – zawsze z dominantą durową i dźwiękiem prowadzącym",
     tr: "Aynı kadans türleri minör tonlarda – her zaman majör dominant ve yeden ile",
-    uk: "Ті самі каданси в мінорних тональностях – завжди з мажорною домінантою та вступним тоном",
+    uk: "Ті самі каданси в мінорних тональностях – завжди з мажорною домінантою та ввідним тоном",
     ur: "وہی کیڈنس مائنر اسکیلز میں – ہمیشہ میجر ڈومیننٹ اور لیڈنگ ٹون کے ساتھ",
     ar: "القفلات نفسها في السلالم الصغيرة – دائمًا مع مسيطر كبير وحساسة",
     nl: "Dezelfde slotcadensen in mineurtoonsoorten – altijd met majeurdominant en leidtoon",
@@ -1148,7 +1148,7 @@ registerColocatedPhrases({
     pl: "Który akord – i jaki dźwięk jest w basie? Czterogłos z prowadzoną linią basu",
     tr: "Hangi akor – ve basta hangi nota? Yönlendirilmiş bas hattıyla dört sesli yazı",
     uk: "Який акорд – і який тон у басу? Чотириголосся з ведучою басовою лінією",
-    ur: "کون سا کارڈ – اور باس میں کون سا سُر؟ رواں باس لائن کے ساتھ چار آوازی ترتیب",
+    ur: "کون سا کورڈ – اور باس میں کون سا سُر؟ رواں باس لائن کے ساتھ چار آوازی ترتیب",
     ar: "أي تآلف – وأي نغمة في الباص؟ كتابة رباعية الأصوات مع خط باص متحرك",
     nl: "Welk akkoord – en welke toon ligt in de bas? Vierstemmige zetting met bewegende baslijn",
     sv: "Vilket ackord – och vilken ton ligger i basen? Fyrstämmig sats med rörlig basgång",
@@ -1343,7 +1343,7 @@ registerColocatedPhrases({
     pl: "Wskazówka: ostatni akord zawisa w powietrzu – coś jeszcze nadejdzie.",
     tr: "İpucu: Son akor havada asılı kalıyor – devamı geliyor.",
     uk: "Порада: останній акорд зависає в повітрі – буде продовження.",
-    ur: "ٹپ: آخری کارڈ ہوا میں لٹکا رہتا ہے – ابھی کچھ اور آنا ہے۔",
+    ur: "ٹپ: آخری کورڈ ہوا میں لٹکا رہتا ہے – ابھی کچھ اور آنا ہے۔",
     ar: "نصيحة: يبقى التآلف الأخير معلقًا – هناك المزيد قادم.",
     nl: "Tip: Het laatste akkoord blijft in de lucht hangen – er komt nog iets.",
     sv: "Tips: Det sista ackordet hänger i luften – det kommer mer.",
@@ -1368,7 +1368,7 @@ registerColocatedPhrases({
     it: "Suggerimento: calmo e senza la spinta della sensibile – come un «Amen».",
     pl: "Wskazówka: spokojnie i bez ciążenia dźwięku prowadzącego – jak „Amen”.",
     tr: "İpucu: Sakin ve yeden çekimi olmadan – bir “Amin” gibi.",
-    uk: "Порада: спокійно й без тяжіння вступного тону – як «Амінь».",
+    uk: "Порада: спокійно й без тяжіння ввідного тону – як «Амінь».",
     ur: "ٹپ: پُرسکون اور لیڈنگ ٹون کے کھنچاؤ کے بغیر – جیسے ”آمین“۔",
     ar: "نصيحة: هادئ ومن دون جذب الحساسة – مثل «آمين».",
     nl: "Tip: Rustig en zonder leidtoondrang – als een “Amen”.",
@@ -1421,7 +1421,7 @@ registerColocatedPhrases({
     pl: "Kadencja zwodnicza: zamiast toniki pojawia się akord równoległy.",
     tr: "Aldatıcı kadans: Tonik yerine paralel akor gelir.",
     uk: "Перерваний каданс: замість тоніки звучить паралель.",
-    ur: "فریبی کیڈنس: ٹانک کی جگہ متوازی کارڈ آتا ہے۔",
+    ur: "فریبی کیڈنس: ٹانک کی جگہ متوازی کورڈ آتا ہے۔",
     ar: "القفلة الخادعة: يأتي التآلف الموازي بدل القرار.",
     nl: "Bedrieglijke cadens: in plaats van de tonica klinkt de parallel.",
     sv: "Bedräglig kadens: parallellackordet ersätter tonikan.",
@@ -1433,7 +1433,7 @@ registerColocatedPhrases({
     it: "Cadenza plagale: sottodominante → tonica, senza sensibile.",
     pl: "Kadencja plagalna: subdominanta → tonika, bez dźwięku prowadzącego.",
     tr: "Plagal kadans: Subdominant → tonik, yeden olmadan.",
-    uk: "Плагальний каданс: субдомінанта → тоніка, без вступного тону.",
+    uk: "Плагальний каданс: субдомінанта → тоніка, без ввідного тону.",
     ur: "پلیگل کیڈنس: سب ڈومیننٹ ← ٹانک، لیڈنگ ٹون کے بغیر۔",
     ar: "القفلة البلاغالية: تحت المسيطر ← القرار، من دون حساسة.",
     nl: "Plagale cadens: subdominant → tonica, helemaal zonder leidtoon.",
@@ -1499,7 +1499,7 @@ registerColocatedPhrases({
     pl: "Decydują tylko dwa ostatnie akordy – takty 1 i 2 jedynie przedstawiają dom.",
     tr: "Yalnızca son iki akor belirleyici – 1. ve 2. ölçü sadece evi tanıtır.",
     uk: "Вирішують лише два останні акорди – такти 1 і 2 лише показують дім.",
-    ur: "فیصلہ صرف آخری دو کارڈز کرتے ہیں – بار 1 اور 2 صرف گھر متعارف کرواتے ہیں۔",
+    ur: "فیصلہ صرف آخری دو کورڈز کرتے ہیں – بار 1 اور 2 صرف گھر متعارف کرواتے ہیں۔",
     ar: "الحاسم هو التآلفان الأخيران فقط – المازورتان 1 و2 تعرّفانك على البيت فحسب.",
     nl: "Alleen de laatste twee akkoorden zijn bepalend – maat 1 en 2 laten je alleen het thuis horen.",
     sv: "Bara de två sista ackorden avgör – takt 1 och 2 etablerar hemma.",
@@ -1615,7 +1615,7 @@ registerColocatedPhrases({
     it: "Arrivo con spinta (perfetta) o senza sensibile (plagale)? Aperta sulla tensione (sospesa) o morbidamente a lato (d’inganno)?",
     pl: "Dotarcie z ciążeniem (doskonała) czy bez dźwięku prowadzącego (plagalna)? Otwarta na napięciu (półkadencja) czy miękko obok (zwodnicza)?",
     tr: "Çekimle mi vardı (tam) yoksa yedensiz mi (plagal)? Gerilimde açık mı (yarım) yoksa yumuşakça yanında mı (aldatıcı)?",
-    uk: "Прибули з тяжінням (повний) чи зовсім без вступного тону (плагальний)? Відкрито на напрузі (половинний) чи м’яко повз (перерваний)?",
+    uk: "Прибули з тяжінням (повний) чи зовсім без ввідного тону (плагальний)? Відкрито на напрузі (половинний) чи м’яко повз (перерваний)?",
     ur: "کھنچاؤ کے ساتھ پہنچے (مکمل) یا لیڈنگ ٹون کے بغیر (پلیگل)؟ تناؤ پر کھلا (نصف) یا نرمی سے ہٹ کر (فریبی)؟",
     ar: "وصول مع جذب (تامة) أم من دون حساسة (بلاغالية)؟ انفتاح على التوتر (نصف قفلة) أم انحراف ناعم (خادعة)؟",
     nl: "Aangekomen met stuwkracht (heel slot) of helemaal zonder leidtoon (plagaal slot)? Open op de spanning (half slot) of zachtjes ernaast (bedrieglijk slot)?",
@@ -1681,7 +1681,7 @@ registerColocatedPhrases({
     pl: "Rodzaje kadencji i akordy kadencyjne z przewrotami, jakich wymaga wiele egzaminów muzycznych.",
     tr: "Birçok müzik sınavının istediği gibi kadans türleri ve çevrimli kadans akorları.",
     uk: "Види кадансів і кадансові акорди з оберненнями, як вимагають багато музичних іспитів.",
-    ur: "کیڈنس کی اقسام اور اُلٹاؤ والے کیڈنس کارڈز، جیسے بہت سے موسیقی امتحانات میں پوچھے جاتے ہیں۔",
+    ur: "کیڈنس کی اقسام اور اُلٹاؤ والے کیڈنس کورڈز، جیسے بہت سے موسیقی امتحانات میں پوچھے جاتے ہیں۔",
     ar: "أنواع القفلات وتآلفات القفلة مع الانقلابات كما تطلبها امتحانات موسيقية كثيرة.",
     nl: "Cadensen en cadensakkoorden met omkeringen, zoals veel muziekexamens vragen.",
     sv: "Slutfall och slutackord med omvändningar, som i många musikprov.",
@@ -1693,7 +1693,7 @@ registerColocatedPhrases({
     it: "La dominante (V, spesso con settima) risolve sulla tonica: la sensibile sale alla fondamentale, il basso scende di una quinta. La frase è arrivata – come un punto finale.",
     pl: "Dominanta (V, często z septymą) rozwiązuje się na tonikę: dźwięk prowadzący idzie w górę do prymy, bas opada o kwintę. Fraza dotarła do celu – jak kropka na końcu zdania.",
     tr: "Dominant (V, çoğu zaman yedili) toniğe çözülür: Yeden ana sese çıkar, bas bir beşli iner. Cümle varmıştır – cümle sonundaki nokta gibi.",
-    uk: "Домінанта (V, часто із септимою) розв’язується в тоніку: вступний тон іде вгору до основного, бас спускається на квінту. Фраза прийшла – як крапка в кінці речення.",
+    uk: "Домінанта (V, часто із септимою) розв’язується в тоніку: ввідний тон іде вгору до основного, бас спускається на квінту. Фраза прийшла – як крапка в кінці речення.",
     ur: "ڈومیننٹ (V، اکثر سیونتھ کے ساتھ) ٹانک میں حل ہوتا ہے: لیڈنگ ٹون بنیادی سُر کی طرف چڑھتا ہے، باس پانچواں نیچے گرتا ہے۔ جملہ پہنچ گیا – جیسے جملے کے آخر میں فل اسٹاپ۔",
     ar: "يُحَلّ المسيطر (V، غالبًا مع السابعة) إلى القرار: تصعد الحساسة إلى الأساس ويهبط الباص خامسة. وصلت الجملة – مثل نقطة في آخر السطر.",
     nl: "De dominant (V, vaak met septiem) lost op naar de tonica: de leidtoon stijgt naar de grondtoon en de bas daalt een kwint. De frase is aangekomen — als een punt aan het eind van een zin.",
@@ -1720,7 +1720,7 @@ registerColocatedPhrases({
     pl: "Dominanta budzi oczekiwanie toniki, ale skręca do akordu równoległego (vi w dur, VI w moll). Bas wznosi się tylko o krok – muzyka niespodziewanie płynie dalej.",
     tr: "Dominant tonik beklentisi yaratır ama paralel akora sapar (majörde vi, minörde VI). Bas yalnızca bir adım çıkar – müzik beklenmedik biçimde sürer.",
     uk: "Домінанта викликає очікування тоніки, але звертає до паралелі (vi у мажорі, VI у мінорі). Бас піднімається лише на крок – музика несподівано триває.",
-    ur: "ڈومیننٹ ٹانک کی توقع جگاتا ہے مگر متوازی کارڈ کی طرف مڑ جاتا ہے (میجر میں vi، مائنر میں VI)۔ باس صرف ایک قدم چڑھتا ہے – موسیقی حیران کن طور پر آگے بڑھتی ہے۔",
+    ur: "ڈومیننٹ ٹانک کی توقع جگاتا ہے مگر متوازی کورڈ کی طرف مڑ جاتا ہے (میجر میں vi، مائنر میں VI)۔ باس صرف ایک قدم چڑھتا ہے – موسیقی حیران کن طور پر آگے بڑھتی ہے۔",
     ar: "يوقظ المسيطر توقّع القرار لكنه ينعطف إلى التآلف الموازي (vi في الكبير وVI في الصغير). يصعد الباص خطوة واحدة فقط – وتستمر الموسيقى على نحو مفاجئ.",
     nl: "De dominant wekt de verwachting van de tonica, maar buigt af naar de parallel (vi in majeur, VI in mineur). De bas stijgt slechts één stap — de muziek gaat verrassend verder.",
     sv: "Dominanten förbereder tonikan men svänger av till parallellackordet (vi i dur, VI i moll). Basen stiger bara ett steg – musiken fortsätter oväntat.",
@@ -1732,7 +1732,7 @@ registerColocatedPhrases({
     it: "La sottodominante (IV o iv) va direttamente alla tonica – senza sensibile. Suona morbida e calma, come l’«Amen» alla fine di un corale.",
     pl: "Subdominanta (IV lub iv) prowadzi prosto do toniki – bez dźwięku prowadzącego. Brzmi miękko i spokojnie, jak „Amen” na końcu chorału.",
     tr: "Subdominant (IV ya da iv) doğrudan toniğe gider – yeden olmadan. Bir koralin sonundaki “Amin” gibi yumuşak ve sakin duyulur.",
-    uk: "Субдомінанта (IV чи iv) іде прямо до тоніки – без вступного тону. Це звучить м’яко й спокійно, як «Амінь» наприкінці хоралу.",
+    uk: "Субдомінанта (IV чи iv) іде прямо до тоніки – без ввідного тону. Це звучить м’яко й спокійно, як «Амінь» наприкінці хоралу.",
     ur: "سب ڈومیننٹ (IV یا iv) سیدھا ٹانک تک جاتا ہے – لیڈنگ ٹون کے بغیر۔ یہ کورال کے آخر میں ”آمین“ کی طرح نرم اور پُرسکون لگتا ہے۔",
     ar: "ينتقل تحت المسيطر (IV أو iv) مباشرة إلى القرار – من دون حساسة. يبدو ناعمًا وهادئًا مثل «آمين» في نهاية الترنيمة.",
     nl: "De subdominant (IV of iv) gaat rechtstreeks naar de tonica — zonder leidtoon. Dat klinkt zacht en rustig, zoals het “Amen” aan het einde van een koraal.",
@@ -1812,7 +1812,7 @@ registerColocatedPhrases({
     pl: "Akordy septymowe",
     tr: "Yedili akorlar",
     uk: "Септакорди",
-    ur: "سیونتھ کارڈز",
+    ur: "سیونتھ کورڈز",
     ar: "تآلفات سباعية",
     nl: "Septiemakkoorden",
     sv: "Septimackord",
@@ -1825,7 +1825,7 @@ registerColocatedPhrases({
     pl: "Trójdźwięki i czterodźwięki",
     tr: "Üçlü ve dörtlü akorlar",
     uk: "Тризвуки й септакорди",
-    ur: "ٹرائیڈز اور سیونتھ کارڈز",
+    ur: "ٹرائیڈز اور سیونتھ کورڈز",
     ar: "ثلاثيات وتآلفات سباعية",
     nl: "Drie- & vierklanken",
     sv: "Tre- och fyrklanger",
@@ -1838,7 +1838,7 @@ registerColocatedPhrases({
     pl: "Który dźwięk akordu jest w basie? ({lage})",
     tr: "Basta akorun hangi sesi var? ({lage})",
     uk: "Який тон акорду в басу? ({lage})",
-    ur: "باس میں کارڈ کا کون سا سُر ہے؟ ({lage})",
+    ur: "باس میں کورڈ کا کون سا سُر ہے؟ ({lage})",
     ar: "أي نغمة من التآلف في الباص؟ ({lage})",
     nl: "Welke akkoordtoon ligt in de bas? ({lage})",
     sv: "Vilken ackordton ligger i basen? ({lage})",
@@ -1864,7 +1864,7 @@ registerColocatedPhrases({
     pl: "Jaki akord – i w jakim przewrocie?",
     tr: "Hangi akor – ve hangi çevrimde?",
     uk: "Який акорд – і в якому оберненні?",
-    ur: "کون سا کارڈ – اور کس اُلٹاؤ میں؟",
+    ur: "کون سا کورڈ – اور کس اُلٹاؤ میں؟",
     ar: "أي تآلف – وفي أي انقلاب؟",
     nl: "Welk akkoord – en in welke omkering?",
     sv: "Vilket ackord – och i vilket läge?",
@@ -1903,7 +1903,7 @@ registerColocatedPhrases({
     pl: "Rodzaj akordu",
     tr: "Akor türü",
     uk: "Тип акорду",
-    ur: "کارڈ کی قسم",
+    ur: "کورڈ کی قسم",
     ar: "نوع التآلف",
     nl: "Akkoordtype",
     sv: "Ackordtyp",
@@ -1929,7 +1929,7 @@ registerColocatedPhrases({
     pl: "Rodzaj akordu się zgadza – przewrót jeszcze nie. Porównaj oba brzmienia:",
     tr: "Akor türü doğru – çevrim henüz değil. İki sesi karşılaştır:",
     uk: "Тип акорду правильний – обернення ще ні. Порівняй обидва звучання:",
-    ur: "کارڈ کی قسم درست ہے – اُلٹاؤ ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ur: "کورڈ کی قسم درست ہے – اُلٹاؤ ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
     ar: "نوع التآلف صحيح – أما الانقلاب فليس بعد. قارن بين الصوتين:",
     nl: "Het akkoordtype klopt – de omkering nog niet. Vergelijk beide klanken:",
     sv: "Ackordtypen är rätt – men inte omvändningen än. Jämför de båda klangerna:",
@@ -1942,7 +1942,7 @@ registerColocatedPhrases({
     pl: "Przewrót się zgadza – rodzaj akordu jeszcze nie. Porównaj oba brzmienia:",
     tr: "Çevrim doğru – akor türü henüz değil. İki sesi karşılaştır:",
     uk: "Обернення правильне – тип акорду ще ні. Порівняй обидва звучання:",
-    ur: "اُلٹاؤ درست ہے – کارڈ کی قسم ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ur: "اُلٹاؤ درست ہے – کورڈ کی قسم ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
     ar: "الانقلاب صحيح – أما نوع التآلف فليس بعد. قارن بين الصوتين:",
     nl: "De omkering klopt – het akkoordtype nog niet. Vergelijk beide klanken:",
     sv: "Omvändningen är rätt – men inte ackordtypen än. Jämför de båda klangerna:",
@@ -1955,7 +1955,7 @@ registerColocatedPhrases({
     pl: "Ani rodzaj akordu, ani przewrót jeszcze się nie zgadzają. Porównaj oba brzmienia:",
     tr: "Akor türü de çevrim de henüz doğru değil. İki sesi karşılaştır:",
     uk: "Ні тип акорду, ні обернення ще не правильні. Порівняй обидва звучання:",
-    ur: "کارڈ کی قسم اور اُلٹاؤ دونوں ابھی درست نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ur: "کورڈ کی قسم اور اُلٹاؤ دونوں ابھی درست نہیں۔ دونوں آوازوں کا موازنہ کریں:",
     ar: "لا نوع التآلف ولا الانقلاب صحيحان بعد. قارن بين الصوتين:",
     nl: "Akkoordtype en omkering kloppen nog niet. Vergelijk beide klanken:",
     sv: "Varken typ eller omvändning är rätt än. Jämför de båda klangerna:",
@@ -1968,7 +1968,7 @@ registerColocatedPhrases({
     pl: "Jaki akord – i jaki dźwięk w basie?",
     tr: "Hangi akor – ve basta hangi ses?",
     uk: "Який акорд – і який тон у басу?",
-    ur: "کون سا کارڈ – اور باس میں کون سا سُر؟",
+    ur: "کون سا کورڈ – اور باس میں کون سا سُر؟",
     ar: "أي تآلف – وأي نغمة في الباص؟",
     nl: "Welk akkoord – en welke toon in de bas?",
     sv: "Vilket ackord – och vilken ton i basen?",
@@ -1981,7 +1981,7 @@ registerColocatedPhrases({
     pl: "Rodzaj akordu + przewrót",
     tr: "Akor türü + çevrim",
     uk: "Тип акорду + обернення",
-    ur: "کارڈ کی قسم + اُلٹاؤ",
+    ur: "کورڈ کی قسم + اُلٹاؤ",
     ar: "نوع التآلف + الانقلاب",
     nl: "Akkoordtype + omkering",
     sv: "Ackordtyp + läge",
@@ -2007,7 +2007,7 @@ registerColocatedPhrases({
     pl: "Rodzaje akordów i przewroty w układzie czterogłosowym, jak na wielu egzaminach muzycznych.",
     tr: "Birçok müzik sınavında istendiği gibi dört sesli akor türleri ve çevrimler.",
     uk: "Типи акордів і обернення в чотириголоссі, як на багатьох музичних іспитах.",
-    ur: "چار آوازی ترتیب میں کارڈ کی اقسام اور اُلٹاؤ، جیسا کہ بہت سے موسیقی کے امتحانات میں پوچھا جاتا ہے۔",
+    ur: "چار آوازی ترتیب میں کورڈ کی اقسام اور اُلٹاؤ، جیسا کہ بہت سے موسیقی کے امتحانات میں پوچھا جاتا ہے۔",
     ar: "أنواع التآلفات وانقلاباتها بأربعة أصوات، كما تطلبها كثير من امتحانات الموسيقى.",
     nl: "Akkoordtypes en liggingen in vierstemmige zetting, zoals veel muziekexamens vragen.",
     sv: "Ackordtyper och omvändningar i fyrstämmig sats, som i många musikprov.",
@@ -2046,7 +2046,7 @@ registerColocatedPhrases({
     pl: "Określ obie rzeczy naraz: jaki akord brzmi – i w jakim przewrocie?",
     tr: "İkisini birden belirle: Hangi akor çalıyor – ve hangi çevrimde?",
     uk: "Визнач обидва одночасно: який акорд звучить – і в якому оберненні?",
-    ur: "دونوں ایک ساتھ پہچانیں: کون سا کارڈ بج رہا ہے – اور کس اُلٹاؤ میں؟",
+    ur: "دونوں ایک ساتھ پہچانیں: کون سا کورڈ بج رہا ہے – اور کس اُلٹاؤ میں؟",
     ar: "حدّد الأمرين معًا: أي تآلف يُعزف – وفي أي انقلاب؟",
     nl: "Bepaal beide tegelijk: welk akkoord klinkt er – en in welke omkering?",
     sv: "Ange båda på en gång: vilken ackordtyp – och vilken omvändning?",
@@ -2202,7 +2202,7 @@ registerColocatedPhrases({
     pl: "Poziom 3: Akordy septymowe",
     tr: "Seviye 3: Yedili akorlar",
     uk: "Рівень 3: Септакорди",
-    ur: "لیول 3: سیونتھ کارڈز",
+    ur: "لیول 3: سیونتھ کورڈز",
     ar: "المستوى 3: تآلفات سباعية",
     nl: "Niveau 3: Septiemakkoorden",
     sv: "Nivå 3: Septimackord",
@@ -2228,7 +2228,7 @@ registerColocatedPhrases({
     pl: "Poziom 4: Trójdźwięki i czterodźwięki",
     tr: "Seviye 4: Üçlü &amp; dörtlü akorlar",
     uk: "Рівень 4: Тризвуки й септакорди",
-    ur: "لیول 4: ٹرائیڈز اور سیونتھ کارڈز",
+    ur: "لیول 4: ٹرائیڈز اور سیونتھ کورڈز",
     ar: "المستوى 4: ثلاثيات وتآلفات سباعية",
     nl: "Niveau 4: Drie- &amp; vierklanken",
     sv: "Nivå 4: Tre- &amp; fyrklanger",
@@ -2241,7 +2241,7 @@ registerColocatedPhrases({
     pl: "Wszystkie siedem rodzajów akordów, układ skupiony i rozległy",
     tr: "Yedi akor türünün hepsi, dar &amp; geniş pozisyon",
     uk: "Усі сім типів акордів, тісне й широке розташування",
-    ur: "ساتوں کارڈ اقسام، قریبی اور کھلی ترتیب",
+    ur: "ساتوں کورڈ اقسام، قریبی اور کھلی ترتیب",
     ar: "أنواع التآلفات السبعة كلها، الوضع الضيق &amp; الواسع",
     nl: "Alle zeven akkoordtypes, nauwe &amp; wijde ligging",
     sv: "Alla sju ackordtyper, tätt &amp; spritt läge",
@@ -2254,7 +2254,7 @@ registerColocatedPhrases({
     pl: "Najpierw stuknij rodzaj akordu, potem przewrót (lub odwrotnie) – liczy się tylko, gdy oba są poprawne.",
     tr: "Önce akor türüne, sonra çevrime dokun (ya da tersi) – ikisi de doğru olduğunda sayılır.",
     uk: "Спершу торкнись типу акорду, потім обернення (або навпаки) – зараховується, лише коли обидва правильні.",
-    ur: "پہلے کارڈ کی قسم چنیں، پھر اُلٹاؤ (یا اس کے برعکس) – جواب تبھی درست ہے جب دونوں صحیح ہوں۔",
+    ur: "پہلے کورڈ کی قسم چنیں، پھر اُلٹاؤ (یا اس کے برعکس) – جواب تبھی درست ہے جب دونوں صحیح ہوں۔",
     ar: "اضغط أولًا نوع التآلف ثم الانقلاب (أو العكس) – لا تُحتسب الإجابة إلا إذا كان الاثنان صحيحين.",
     nl: "Tik eerst het akkoordtype aan, dan de omkering (of andersom) – het is pas goed als beide kloppen.",
     sv: "Tryck på ackordtypen och sedan på omvändningen (eller tvärtom) – det räknas först när båda är rätt.",
@@ -2267,7 +2267,7 @@ registerColocatedPhrases({
     pl: "Postać zasadnicza, czterogłosowo w układzie skupionym – zakres akordów wielu egzaminów muzycznych",
     tr: "Kök durum, dar pozisyonda dört sesli – birçok müzik sınavının akor yelpazesi",
     uk: "Основний вид, чотириголосно в тісному розташуванні – набір акордів багатьох музичних іспитів",
-    ur: "بنیادی حالت، قریبی ترتیب میں چار آوازی – بہت سے موسیقی کے امتحانات کے کارڈز",
+    ur: "بنیادی حالت، قریبی ترتیب میں چار آوازی – بہت سے موسیقی کے امتحانات کے کورڈز",
     ar: "الوضع الأساسي، بأربعة أصوات في الوضع الضيق – مجموعة التآلفات في كثير من امتحانات الموسيقى",
     nl: "Grondligging, vierstemmig in nauwe ligging – het akkoordspectrum van veel muziekexamens",
     sv: "Grundläge, fyrstämmigt i sammanträngt läge – ackordurvalet i många musikprov",
@@ -2293,7 +2293,7 @@ registerColocatedPhrases({
     pl: "Dwa pytania w jednym brzmieniu: jaka barwa akordu brzmi (dur, moll, zmniejszony …) – i który dźwięk akordu leży najniżej, w basie?",
     tr: "Tek seste iki soru: Hangi akor rengi çalıyor (majör, minör, eksik …) – ve akorun hangi sesi en altta, basta?",
     uk: "Два питання в одному звучанні: яке забарвлення акорду (мажор, мінор, зменшений …) – і який тон акорду найнижче, у басу?",
-    ur: "ایک آواز میں دو سوال: کون سا کارڈ رنگ بج رہا ہے (میجر، مائنر، ڈِمنشڈ …) – اور کارڈ کا کون سا سُر سب سے نیچے باس میں ہے؟",
+    ur: "ایک آواز میں دو سوال: کون سا کورڈ رنگ بج رہا ہے (میجر، مائنر، ڈِمنشڈ …) – اور کورڈ کا کون سا سُر سب سے نیچے باس میں ہے؟",
     ar: "سؤالان في صوت واحد: أي لون تآلف يُعزف (كبير، صغير، ناقص …) – وأي نغمة من التآلف في الأسفل تمامًا في الباص؟",
     nl: "Twee vragen in één klank: welke akkoordkleur klinkt (majeur, mineur, verminderd …) – en welke akkoordtoon ligt helemaal onderin de bas?",
     sv: "Två frågor i en klang: vilken ackordfärg hörs (dur, moll, förminskat …) – och vilken ackordton ligger längst ner i basen?",
@@ -2384,7 +2384,7 @@ registerColocatedPhrases({
     pl: "Wskazówka: najpierw usłysz barwę akordu, potem najniższy dźwięk.",
     tr: "İpucu: Önce akor rengini, sonra en pes sesi dinle.",
     uk: "Порада: спершу почуй забарвлення акорду, потім найнижчий тон.",
-    ur: "مشورہ: پہلے کارڈ کا رنگ سنیں، پھر سب سے نیچے والا سُر۔",
+    ur: "مشورہ: پہلے کورڈ کا رنگ سنیں، پھر سب سے نیچے والا سُر۔",
     ar: "نصيحة: استمع أولًا إلى لون التآلف، ثم إلى أخفض نغمة.",
     nl: "Tip: Hoor eerst de akkoordkleur, dan de laagste toon.",
     sv: "Tips: Hör först ackordets färg, sedan den lägsta tonen.",
@@ -2423,7 +2423,7 @@ registerColocatedPhrases({
     pl: "{name}, jaki to był akord – i jaki dźwięk był w basie?",
     tr: "{name}, hangi akordu duydun – ve basta hangi ses vardı?",
     uk: "{name}, який це був акорд – і який тон був у басу?",
-    ur: "{name}، یہ کون سا کارڈ تھا – اور باس میں کون سا سُر تھا؟",
+    ur: "{name}، یہ کون سا کورڈ تھا – اور باس میں کون سا سُر تھا؟",
     ar: "{name}، أي تآلف كان – وأي نغمة كانت في الباص؟",
     nl: "{name}, welk akkoord was het — en welke toon lag in de bas?",
     sv: "{name}, vilket ackord var det – och vilken ton låg i basen?",
@@ -2436,7 +2436,7 @@ registerColocatedPhrases({
     pl: "Jaki to był akord – i jaki dźwięk był w basie? Wybierz rodzaj i przewrót.",
     tr: "Hangi akordu duydun – ve basta hangi ses vardı? Tür ve çevrimi seç.",
     uk: "Який це був акорд – і який тон був у басу? Обери тип і обернення.",
-    ur: "یہ کون سا کارڈ تھا – اور باس میں کون سا سُر تھا؟ قسم اور اُلٹاؤ چنیں۔",
+    ur: "یہ کون سا کورڈ تھا – اور باس میں کون سا سُر تھا؟ قسم اور اُلٹاؤ چنیں۔",
     ar: "أي تآلف كان – وأي نغمة كانت في الباص؟ اختر النوع والانقلاب.",
     nl: "Welk akkoord was het — en welke toon lag in de bas? Kies type en omkering.",
     sv: "Vilket ackord var det – och vilken ton låg i basen? Välj typ och omvändning.",
@@ -2449,7 +2449,7 @@ registerColocatedPhrases({
     pl: "Rodzaje akordów czterogłosowo",
     tr: "Dört sesli akor türleri",
     uk: "Типи акордів чотириголосно",
-    ur: "چار آوازی کارڈ اقسام",
+    ur: "چار آوازی کورڈ اقسام",
     ar: "أنواع التآلفات بأربعة أصوات",
     sv: "Fyrstämmiga ackordtyper",
     no: "Firstemmige akkordtyper",
@@ -2501,7 +2501,7 @@ registerColocatedPhrases({
     pl: "Trójdźwięki i czterodźwięki: rodzaj + przewrót",
     tr: "Üçlü ve dörtlü akorlar: tür + çevrim",
     uk: "Тризвуки й септакорди: тип + обернення",
-    ur: "ٹرائیڈز اور سیونتھ کارڈز: قسم + اُلٹاؤ",
+    ur: "ٹرائیڈز اور سیونتھ کورڈز: قسم + اُلٹاؤ",
     ar: "الثلاثيات والتآلفات السباعية: النوع + الانقلاب",
     sv: "Tre- och fyrklanger: typ + läge",
     no: "Tre- og firklanger: type + stilling",
@@ -3073,7 +3073,7 @@ registerColocatedPhrases({
     pl: "Poziom 8 • Czytanie interwałów",
     tr: "Seviye 8 • Aralık okuma",
     uk: "Рівень 8 • Читання інтервалів",
-    ur: "درجہ 8 • وقفے پڑھیں",
+    ur: "لیول 8 • وقفے پڑھیں",
     ar: "المستوى 8 • قراءة المسافات",
     sv: "Nivå 8 • Läsa intervall",
     no: "Nivå 8 • Lese intervaller",
@@ -3137,7 +3137,7 @@ registerColocatedPhrases({
     it: "Canticchia il basso dell’accordo cercato e canta da lì fino alla tonica della tonalità – il numero di passi ti rivela il grado.",
     pl: "Zanuć bas szukanego akordu i zaśpiewaj od niego z powrotem do toniki – liczba kroków zdradzi ci stopień.",
     uk: "Наспівай басовий тон шуканого акорду й заспівай від нього назад до тоніки – кількість кроків підкаже ступінь.",
-    ur: "مطلوبہ کارڈ کا باس سُر گنگنائیں، پھر وہاں سے واپس اسکیل کے بنیادی سُر تک گائیں – قدموں کی تعداد آپ کو درجہ بتا دے گی۔",
+    ur: "مطلوبہ کورڈ کا باس سُر گنگنائیں، پھر وہاں سے واپس اسکیل کے بنیادی سُر تک گائیں – قدموں کی تعداد آپ کو درجہ بتا دے گی۔",
     tr: "Aranan akorun bas sesini mırıldan ve oradan tonun kök sesine geri söyle – adım sayısı sana dereceyi verir.",
     ar: "دندِن نغمة الباص في التآلف المطلوب، ثم غنِّ منها عائدًا إلى النغمة الأساسية للمقام – عدد الخطوات سيكشف لك الدرجة.",
     nl: "Neurie de bastoon van het gezochte akkoord en zing vanaf daar terug naar de grondtoon van de toonsoort – het aantal stappen verraadt je de trap.",
@@ -3150,7 +3150,7 @@ registerColocatedPhrases({
     it: "Canticchia il basso dell’accordo cercato – poi tocca.",
     pl: "Zanuć bas szukanego akordu – potem stuknij.",
     uk: "Наспівай басовий тон шуканого акорду – потім торкнись.",
-    ur: "مطلوبہ کارڈ کا باس سُر گنگنائیں – پھر ٹیپ کریں۔",
+    ur: "مطلوبہ کورڈ کا باس سُر گنگنائیں – پھر ٹیپ کریں۔",
     tr: "Aranan akorun bas sesini mırıldan – sonra dokun.",
     ar: "دندِن نغمة الباص في التآلف المطلوب – ثم انقر.",
     nl: "Neurie de bastoon van het gezochte akkoord – tik daarna.",
@@ -3418,7 +3418,7 @@ registerColocatedPhrases({
     no: "ARPEGGIO {dir}"
   },
   "Halbe Note • Höre genau hin": {
-    fr: "Blanche • Écoutez bien",
+    fr: "Blanche • Écoute bien",
     es: "Blanca • Escucha bien",
     it: "Minima • Ascolta bene",
     pl: "Półnuta • Słuchaj uważnie",
@@ -3444,7 +3444,7 @@ registerColocatedPhrases({
     no: "Melodidiktat • Hør tonehøyde og lengde"
   },
   "{rhythm} • Höre genau hin": {
-    fr: "{rhythm} • Écoutez attentivement",
+    fr: "{rhythm} • Écoute attentivement",
     es: "{rhythm} • Escucha con atención",
     it: "{rhythm} • Ascolta con attenzione",
     pl: "{rhythm} • Słuchaj uważnie",
@@ -3475,7 +3475,7 @@ registerColocatedPhrases({
     it: "Riascolta il grado richiesto",
     pl: "Powtórz pytany stopień akordu",
     uk: "Повторити загаданий ступінь акорду",
-    ur: "مطلوبہ کارڈ درجہ دوبارہ سنیں",
+    ur: "مطلوبہ کورڈ درجہ دوبارہ سنیں",
     tr: "Sorulan dereceyi tekrar çal",
     ar: "إعادة تشغيل الدرجة المطلوبة",
     nl: "Gevraagde akkoord opnieuw afspelen",
@@ -3483,7 +3483,7 @@ registerColocatedPhrases({
     no: "Spill den etterspurte akkorden på nytt"
   },
   "Achte auf die betonte Eins – welche Taktart erklingt?": {
-    fr: "Repérez le premier temps accentué — quelle mesure entendez-vous ?",
+    fr: "Repère le premier temps accentué — quelle mesure entends-tu ?",
     es: "Localiza el primer tiempo acentuado: ¿qué compás oyes?",
     it: "Fai attenzione al primo battito accentato – che metro senti?",
     pl: "Zwróć uwagę na mocną pierwszą miarę — jakie to metrum?",
@@ -3501,7 +3501,7 @@ registerColocatedPhrases({
     it: "Accordo?",
     pl: "Akord ?",
     uk: "Акорд ?",
-    ur: "کارڈ ؟",
+    ur: "کورڈ ؟",
     tr: "Akor ?",
     ar: "تآلف ؟",
     nl: "Akkoord ?",
@@ -3514,7 +3514,7 @@ registerColocatedPhrases({
     it: "Accordo {n}",
     pl: "Akord {n}",
     uk: "Акорд {n}",
-    ur: "کارڈ {n}",
+    ur: "کورڈ {n}",
     tr: "Akor {n}",
     ar: "التآلف {n}",
     nl: "Akkoord {n}",
@@ -3527,7 +3527,7 @@ registerColocatedPhrases({
     it: "Suono dell’accordo",
     pl: "Barwa akordu",
     uk: "Склад акорду",
-    ur: "کارڈ وائسنگ",
+    ur: "کورڈ وائسنگ",
     tr: "Akor tınısı",
     ar: "صوت التآلف",
     nl: "Akkoordklank",
@@ -3540,7 +3540,7 @@ registerColocatedPhrases({
     it: "Note dell’accordo",
     pl: "Dźwięki akordu",
     uk: "Звуки акорду",
-    ur: "کارڈ کے نوٹس",
+    ur: "کورڈ کے نوٹس",
     tr: "Akor sesleri",
     ar: "نغمات التآلف",
     nl: "Akkoordtonen",
@@ -3644,7 +3644,7 @@ registerColocatedPhrases({
     it: "Nota iniziale",
     pl: "Dźwięk wyjściowy",
     uk: "Початковий тон",
-    ur: "بنیادی سُر",
+    ur: "ابتدائی سُر",
     tr: "Başlangıç sesi",
     ar: "نغمة البداية",
     nl: "Begintoon",
@@ -3657,7 +3657,7 @@ registerColocatedPhrases({
     it: "Nota iniziale (acuta)",
     pl: "Wyższy dźwięk startowy",
     uk: "Верхній вихідний тон",
-    ur: "بنیادی سُر (اونچا)",
+    ur: "ابتدائی سُر (اونچا)",
     tr: "Başlangıç sesi (Tiz)",
     ar: "نغمة البداية (عالية)",
     nl: "Begintoon (Hoog)",
@@ -3670,7 +3670,7 @@ registerColocatedPhrases({
     it: "Nota iniziale (nota 1)",
     pl: "Dźwięk wyjściowy (Nuta 1)",
     uk: "Початковий тон (Нота 1)",
-    ur: "بنیادی سُر (نوٹ 1)",
+    ur: "ابتدائی سُر (نوٹ 1)",
     tr: "Başlangıç sesi (1. ses)",
     ar: "نغمة البداية (النغمة 1)",
     nl: "Begintoon (Toon 1)",
@@ -3678,7 +3678,7 @@ registerColocatedPhrases({
     no: "Utgangstone (tone 1)"
   },
   "BLINDFLUG • DEIN EINSATZ!": {
-    fr: "MODE AVEUGLE • À VOUS !",
+    fr: "MODE AVEUGLE • À TOI !",
     es: "MODO A CIEGAS • ¡TE TOCA!",
     it: "ALLA CIECA • TOCCA A TE!",
     pl: "TRYB ŚLEPY • TWOJA KOLEJ!",
@@ -3756,7 +3756,7 @@ registerColocatedPhrases({
     no: "Allerede løst ({note})"
   },
   "Blindflug-Stufe: Während deiner Eingabe ist der Hilfs-Klick deaktiviert": {
-    fr: "Mode aveugle : le clic d’aide est coupé pendant votre frappe",
+    fr: "Mode aveugle : le clic d’aide est coupé pendant ta frappe",
     es: "Modo a ciegas: el clic de ayuda se silencia mientras tocas",
     it: "Livello alla cieca: il clic di aiuto è disattivato mentre batti",
     pl: "Tryb ślepy: w trakcie Twojej odpowiedzi pomocniczy klik milknie",
@@ -3769,7 +3769,7 @@ registerColocatedPhrases({
     no: "Blindflyging: Hjelpeklikket er slått av mens du klapper"
   },
   "Blindflug: Jetzt klopfen!": {
-    fr: "Mode aveugle : Frappez maintenant !",
+    fr: "Mode aveugle : Frappe maintenant !",
     es: "Modo a ciegas: ¡toca ahora!",
     it: "Alla cieca: batti ora!",
     pl: "Tryb ślepy: teraz stukaj!",
@@ -3795,7 +3795,7 @@ registerColocatedPhrases({
     no: "KARAKTERTONE"
   },
   "DEIN EINSATZ!": {
-    fr: "À VOUS !",
+    fr: "À TOI !",
     es: "¡TE TOCA!",
     it: "TOCCA A TE!",
     pl: "TWOJA KOLEJ!",
@@ -3808,7 +3808,7 @@ registerColocatedPhrases({
     no: "DIN TUR!"
   },
   "DEIN TIPP": {
-    fr: "VOTRE CHOIX",
+    fr: "TON CHOIX",
     es: "TU ELECCIÓN",
     it: "LA TUA SCELTA",
     pl: "TWÓJ WYBÓR",
@@ -3821,7 +3821,7 @@ registerColocatedPhrases({
     no: "DITT SVAR"
   },
   "Danach sofort nachklopfen!": {
-    fr: "Reproduisez aussitôt après !",
+    fr: "Reproduis aussitôt après !",
     es: "¡Reprodúcelo justo después!",
     it: "Subito dopo, batti il ritmo!",
     pl: "Zaraz potem powtórz rytm!",
@@ -3873,7 +3873,7 @@ registerColocatedPhrases({
     no: "Demo: Slag {n}"
   },
   "Drücke unten auf Abspielen": {
-    fr: "Appuyez sur Écouter ci-dessous",
+    fr: "Appuie sur Écouter ci-dessous",
     es: "Pulsa Escuchar abajo",
     it: "Premi Ascolta qui sotto",
     pl: "Naciśnij Odtwórz poniżej",
@@ -4108,7 +4108,7 @@ registerColocatedPhrases({
     no: "Grunntone {root}"
   },
   "Halbe Note ({bpm} BPM) • Höre genau hin": {
-    fr: "Blanche ({bpm} BPM) • Écoutez bien",
+    fr: "Blanche ({bpm} BPM) • Écoute bien",
     es: "Blanca ({bpm} BPM) • Escucha bien",
     it: "Minima ({bpm} BPM) • Ascolta bene",
     pl: "Półnuta ({bpm} BPM) • Słuchaj uważnie",
@@ -4134,7 +4134,7 @@ registerColocatedPhrases({
     no: "Slå hjelpeklikket av eller på mens du klapper etter"
   },
   "Hör dir beide Klänge direkt nacheinander an:": {
-    fr: "Écoutez les deux sons l’un après l’autre :",
+    fr: "Écoute les deux sons l’un après l’autre :",
     es: "Escucha los dos sonidos uno tras otro:",
     it: "Ascolta i due suoni uno dopo l’altro:",
     pl: "Posłuchaj obu brzmień bezpośrednio po sobie:",
@@ -4147,7 +4147,7 @@ registerColocatedPhrases({
     no: "Hør begge klangene rett etter hverandre:"
   },
   "Hör dir beide Rhythmen direkt nacheinander an:": {
-    fr: "Écoutez les deux rythmes l’un après l’autre :",
+    fr: "Écoute les deux rythmes l’un après l’autre :",
     es: "Escucha los dos ritmos uno tras otro:",
     it: "Ascolta i due ritmi uno dopo l’altro:",
     pl: "Posłuchaj obu rytmów bezpośrednio po sobie:",
@@ -4160,7 +4160,7 @@ registerColocatedPhrases({
     no: "Hør begge rytmene rett etter hverandre:"
   },
   "Hör dir den Rhythmus in Ruhe ein.": {
-    fr: "Imprégnez-vous tranquillement du rythme.",
+    fr: "Imprégne-toi tranquillement du rythme.",
     es: "Empápate tranquilamente del ritmo.",
     it: "Assorbi il ritmo con calma.",
     pl: "Spokojnie zapamiętaj ten rytm.",
@@ -4173,7 +4173,7 @@ registerColocatedPhrases({
     no: "Lytt deg rolig inn i rytmen."
   },
   "Höre genau auf die Snare (2 & 4): zu früh, exakt oder zu spät?": {
-    fr: "Écoutez bien la caisse claire (2 & 4) : en avant, dans le pocket ou en arrière ?",
+    fr: "Écoute bien la caisse claire (2 & 4) : en avant, dans le pocket ou en arrière ?",
     es: "Escucha bien la caja (2 y 4): ¿por delante, en el pocket o por detrás?",
     it: "Ascolta bene il rullante (2 e 4): in anticipo, preciso o in ritardo?",
     pl: "Wsłuchaj się w werbel (2 i 4): przed czasem, równo w punkt czy za późno?",
@@ -4186,7 +4186,7 @@ registerColocatedPhrases({
     no: "Lytt nøye til skarptrommen (2 & 4): for tidlig, akkurat på eller tilbakelent?"
   },
   "Höre genau hin – zu welchem Frequenzband gehört dieser Ton?": {
-    fr: "Écoutez bien — à quelle bande de fréquences correspond ce son ?",
+    fr: "Écoute bien — à quelle bande de fréquences correspond ce son ?",
     es: "Escucha bien: ¿a qué banda de frecuencias corresponde este sonido?",
     it: "Ascolta bene – a quale banda di frequenza appartiene questo suono?",
     pl: "Posłuchaj uważnie — do którego pasma należy ten dźwięk?",
@@ -4199,7 +4199,7 @@ registerColocatedPhrases({
     no: "Lytt nøye – hvilket frekvensbånd tilhører denne tonen?"
   },
   "Höre zu und bereite deinen Einsatz vor…": {
-    fr: "Écoutez attentivement et préparez votre entrée…",
+    fr: "Écoute attentivement et prépare ton entrée…",
     es: "Escucha con atención y prepara tu entrada…",
     it: "Ascolta con attenzione e preparati a entrare…",
     pl: "Słuchaj i przygotuj się do wejścia…",
@@ -4212,7 +4212,7 @@ registerColocatedPhrases({
     no: "Lytt nøye og gjør deg klar til å trykke…"
   },
   "In welchem Band lag der Schwerpunkt? Tippe es unten an.": {
-    fr: "Dans quelle bande se trouvait l’accent ? Touchez-la ci-dessous.",
+    fr: "Dans quelle bande se trouvait l’accent ? Touche-la ci-dessous.",
     es: "¿En qué banda estaba el realce? Tócala abajo.",
     it: "In quale banda era l’enfasi? Toccala qui sotto.",
     pl: "W którym paśmie słyszałeś akcent? Wybierz odpowiedź poniżej.",
@@ -4251,7 +4251,7 @@ registerColocatedPhrases({
     no: "Neste mål: Slag {n} av 4"
   },
   "Jetzt nachklopfen!": {
-    fr: "À vous de frapper !",
+    fr: "À toi de frapper !",
     es: "¡Te toca!",
     it: "Batti ora!",
     pl: "Teraz stukaj!",
@@ -4282,7 +4282,7 @@ registerColocatedPhrases({
     it: "CADENZA DI CONTESTO ({n}/4)",
     pl: "KADENCJA ({n}/4)",
     uk: "НАЛАШТУВАННЯ ({n}/4)",
-    ur: "سیاق کیڈینس ({n}/4)",
+    ur: "سیاق کیڈنس ({n}/4)",
     tr: "BAĞLAM KADANSI ({n}/4)",
     ar: "قفلة السياق ({n}/4)",
     nl: "CONTEXTCADENS ({n}/4)",
@@ -4295,7 +4295,7 @@ registerColocatedPhrases({
     it: "Cadenza",
     pl: "Kadencja",
     uk: "Зворот",
-    ur: "کارڈ لوپ / کیڈینس",
+    ur: "کورڈ لوپ / کیڈنس",
     tr: "Kadans",
     ar: "قفلة موسيقية",
     nl: "Cadens",
@@ -4308,7 +4308,7 @@ registerColocatedPhrases({
     it: "Cadenza (battute 1–4)",
     pl: "Kadencja (takty 1–4)",
     uk: "Каданс (такти 1–4)",
-    ur: "کیڈینس (بار 1–4)",
+    ur: "کیڈنس (بار 1–4)",
     tr: "Kadans (Ölçü 1–4)",
     ar: "قفلة موسيقية (المازورة 1–4)",
     nl: "Cadens (maat 1–4)",
@@ -4316,7 +4316,7 @@ registerColocatedPhrases({
     no: "Kadens (takt 1–4)"
   },
   "Kein Klick, keine Anzeige – zähle im Kopf weiter!": {
-    fr: "Aucun clic, aucun repère — comptez dans votre tête !",
+    fr: "Aucun clic, aucun repère — compte dans ta tête !",
     es: "Sin clic ni referencias: ¡cuenta mentalmente!",
     it: "Nessun clic, nessun indizio – continua a contare a mente!",
     pl: "Bez kliku i podpowiedzi — licz w myślach!",
@@ -4355,7 +4355,7 @@ registerColocatedPhrases({
     no: "Klapperutenett"
   },
   "Klopfe das Muster im {m}-Takt nach.": {
-    fr: "Reproduisez le motif en mesure {m}.",
+    fr: "Reproduis le motif en mesure {m}.",
     es: "Reproduce el patrón en compás de {m}.",
     it: "Batti il pattern in {m}.",
     pl: "Powtórz ten wzór rytmiczny w metrum {m}.",
@@ -4368,7 +4368,7 @@ registerColocatedPhrases({
     no: "Klapp mønsteret etter i {m}-takt."
   },
   "Klopfen!": {
-    fr: "Frappez !",
+    fr: "Frappe !",
     es: "¡Toca!",
     it: "Batti!",
     pl: "Stukaj!",
@@ -4386,7 +4386,7 @@ registerColocatedPhrases({
     it: "Cadenza di contesto",
     pl: "Kadencja wprowadzająca",
     uk: "Налаштовувальний каданс",
-    ur: "سیاقی کیڈینس",
+    ur: "سیاقی کیڈنس",
     tr: "Bağlam kadansı",
     ar: "قفلة السياق",
     nl: "Contextcadens",
@@ -4438,7 +4438,7 @@ registerColocatedPhrases({
     it: "LOOP MODALE",
     pl: "KADENCJA MODALNA",
     uk: "МОДАЛЬНИЙ ЗВОРОТ",
-    ur: "موڈل کارڈ لوپ",
+    ur: "موڈل کورڈ لوپ",
     tr: "MODAL AKOR SARKACI",
     ar: "تأرجح تآلفي نمطي",
     nl: "MODALE AKKOORDENLUS",
@@ -4477,7 +4477,7 @@ registerColocatedPhrases({
     it: "Accordo simultaneo",
     pl: "Akord",
     uk: "Акорд",
-    ur: "کارڈ",
+    ur: "کورڈ",
     tr: "Çok sesli",
     ar: "صوت متآلف",
     nl: "Akkoord",
@@ -4485,7 +4485,7 @@ registerColocatedPhrases({
     no: "Samklang"
   },
   "Merke dir den Puls – gleich folgt die Demo": {
-    fr: "Mémorisez la pulsation — la démo suit",
+    fr: "Mémorise la pulsation — la démo suit",
     es: "Memoriza el pulso: sigue la demo",
     it: "Memorizza la pulsazione – subito dopo parte la demo",
     pl: "Zapamiętaj puls — zaraz zabrzmi wzór",
@@ -4615,7 +4615,7 @@ registerColocatedPhrases({
     no: "BARE LYTT • TENKEPAUSE"
   },
   "Na, was war’s?": {
-    fr: "Alors, qu’avez-vous entendu ?",
+    fr: "Alors, qu’as-tu entendu ?",
     es: "Y bien, ¿qué has oído?",
     it: "Allora, cos’era?",
     pl: "I co to było?",
@@ -4680,7 +4680,7 @@ registerColocatedPhrases({
     no: "Nøytral utgangsklang ({root}5)"
   },
   "Noch einen Moment – erst zu Ende hören!": {
-    fr: "Un instant — écoutez d’abord la démo jusqu’au bout !",
+    fr: "Un instant — écoute d’abord la démo jusqu’au bout !",
     es: "Un momento: ¡escucha primero la demo hasta el final!",
     it: "Un attimo – ascolta prima fino alla fine!",
     pl: "Chwileczkę — dosłuchaj najpierw do końca!",
@@ -4693,7 +4693,7 @@ registerColocatedPhrases({
     no: "Vent litt – hør hele eksempelet først!"
   },
   "Noch warten – erst zuhören": {
-    fr: "Patientez — écoutez d’abord",
+    fr: "Patiente — écoute d’abord",
     es: "Espera: escucha primero",
     it: "Aspetta – ascolta prima",
     pl: "Poczekaj — najpierw posłuchaj",
@@ -4719,7 +4719,7 @@ registerColocatedPhrases({
     no: "Prøv igjen!"
   },
   "Nur-Hören-Modus läuft (Tippen zum Beenden)": {
-    fr: "Mode Écoute seule actif (touchez pour arrêter)",
+    fr: "Mode Écoute seule actif (touche pour arrêter)",
     es: "Modo Solo escuchar activo (toca para detener)",
     it: "Modalità Solo ascolto attiva (tocca per uscire)",
     pl: "Tryb „Tylko słuchaj” aktywny (dotknij, aby wyłączyć)",
@@ -4919,7 +4919,7 @@ registerColocatedPhrases({
     it: "Quinta → progressione",
     pl: "Kwinta → Progresja",
     uk: "Квінта → Послідовність",
-    ur: "ففتھ ← کارڈ سلسلہ",
+    ur: "ففتھ ← کورڈ سلسلہ",
     tr: "Beşli → Akor dizisi",
     ar: "خامسة ← تتابع تآلفات",
     nl: "Kwint → Akkoordreeks",
@@ -5093,7 +5093,7 @@ registerColocatedPhrases({
     no: "SLAG {n} AV 4 (ENKELTVIS)"
   },
   "SCHLAG {n} VON 4 • DEIN TIPP": {
-    fr: "TEMPS {n} SUR 4 • VOTRE CHOIX",
+    fr: "TEMPS {n} SUR 4 • TON CHOIX",
     es: "TIEMPO {n} DE 4 • TU ELECCIÓN",
     it: "BATTITO {n} DI 4 • LA TUA SCELTA",
     pl: "MIARA {n} Z 4 • TWÓJ WYBÓR",
@@ -5259,7 +5259,7 @@ registerColocatedPhrases({
     no: "Skarptromme-timing (2 & 4)"
   },
   "Spüre die Zählzeiten – gleich kommt der Cowbell-Akzent": {
-    fr: "Ressentez les temps — l’accent de cloche arrive mesure 2",
+    fr: "Ressens les temps — l’accent de cloche arrive mesure 2",
     es: "Siente los tiempos: el acento del cencerro llega en el compás 2",
     it: "Senti i battiti – tra poco arriva l’accento del campanaccio",
     pl: "Poczuj miary — w 2. takcie pojawi się akcent cowbella",
@@ -5290,7 +5290,7 @@ registerColocatedPhrases({
     it: "Ripeti grado",
     pl: "Powtórz akord",
     uk: "Ще раз акорд",
-    ur: "کارڈ دوبارہ سنیں",
+    ur: "کورڈ دوبارہ سنیں",
     tr: "Dereceyi tekrar çal",
     ar: "إعادة الدرجة",
     nl: "Akkoord opnieuw",
@@ -5441,7 +5441,7 @@ registerColocatedPhrases({
     no: "Tempo {bpm} BPM – nå kommer claven"
   },
   "Tippe auf das Pad oder die Leertaste": {
-    fr: "Touchez le pad ou la barre d’espace",
+    fr: "Touche le pad ou la barre d’espace",
     es: "Toca el pad o la barra espaciadora",
     it: "Tocca il pad o la barra spaziatrice",
     pl: "Stukaj w pad lub naciskaj Spację",
@@ -5454,7 +5454,7 @@ registerColocatedPhrases({
     no: "Trykk på pad-en eller mellomromstasten"
   },
   "Tippe die Tonstufe auf der Klaviatur an!": {
-    fr: "Touchez le degré sur le clavier !",
+    fr: "Touche le degré sur le clavier !",
     es: "¡Toca el grado en el teclado!",
     it: "Tocca il grado sulla tastiera!",
     pl: "Dotknij szukany stopień na klawiaturze!",
@@ -5467,7 +5467,7 @@ registerColocatedPhrases({
     no: "Trykk på skalatrinnet på klaviaturet!"
   },
   "Tippe die gehörte Stufe auf der Klaviatur:": {
-    fr: "Touchez le degré entendu sur le clavier :",
+    fr: "Touche le degré entendu sur le clavier :",
     es: "Toca en el teclado el grado que has oído:",
     it: "Tocca sulla tastiera il grado che hai sentito:",
     pl: "Wybierz usłyszany stopień na klawiaturze:",
@@ -5480,7 +5480,7 @@ registerColocatedPhrases({
     no: "Trykk det hørte trinnet på klaviaturet:"
   },
   "Tippe weiter oder hör dir den Ton nochmal an!": {
-    fr: "Continuez ou réécoutez la note !",
+    fr: "Continue ou réécoute la note !",
     es: "¡Sigue o vuelve a escuchar la nota!",
     it: "Continua a provare o riascolta la nota!",
     pl: "Spróbuj jeszcze raz lub powtórz dźwięk!",
@@ -5493,12 +5493,12 @@ registerColocatedPhrases({
     no: "Prøv videre eller hør tonen på nytt!"
   },
   "Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).": {
-    fr: "Continuez ou touchez « Rejouer le temps » (ou la carte ?).",
+    fr: "Continue ou touche « Rejouer le temps » (ou la carte ?).",
     es: "Sigue o toca «Repetir el tiempo» (o la tarjeta ?).",
     it: "Continua o usa «Ripeti battito» (oppure la casella ?).",
     pl: "Spróbuj jeszcze raz lub użyj „Powtórz miarę” (albo pola ?).",
     uk: "Спробуй ще або натисни «Повторити долю» (чи картку ?).",
-    ur: "کوشش جاری رکھیں یا «بیٹ دوبارہ سنیں» (یا ؟ کارڈ) دبائیں۔",
+    ur: "کوشش جاری رکھیں یا «بیٹ دوبارہ سنیں» (یا ؟ کورڈ) دبائیں۔",
     tr: "Dokunmaya devam et veya \"Vuruşu tekrar çal\"ı (ya da ? alanını) kullan.",
     ar: "واصل النقر أو استخدم «إعادة النبضة» (أو خانة ?).",
     nl: "Blijf proberen of tik op “Tel opnieuw” (of het ?-vak).",
@@ -5506,7 +5506,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller trykk «Slag på nytt» (eller ?-feltet)."
   },
   "Tippe weiter oder nutze „Ton nochmal“!": {
-    fr: "Continuez d’essayer ou touchez « Réécouter » !",
+    fr: "Continue d’essayer ou touche « Réécouter » !",
     es: "¡Sigue intentándolo o toca «Repetir»!",
     it: "Continua o usa «Ripeti nota»!",
     pl: "Spróbuj ponownie lub kliknij „Powtórz dźwięk”!",
@@ -5519,7 +5519,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller bruk «Tone på nytt»!"
   },
   "Tippe „▶ Abspielen“ oder drücke die Leertaste": {
-    fr: "Touchez « ▶ Écouter » ou appuyez sur Espace",
+    fr: "Touche « ▶ Écouter » ou appuie sur Espace",
     es: "Toca «▶ Escuchar» o pulsa Espacio",
     it: "Tocca «▶ Ascolta» o premi la barra spaziatrice",
     pl: "Naciśnij „▶ Odtwórz” lub Spację",
@@ -5636,7 +5636,7 @@ registerColocatedPhrases({
     no: "Omvending ?"
   },
   "Unbearbeitetes Rosa Rauschen – schalte zurück auf Ziel-EQ für den Kontrast": {
-    fr: "Bruit rose neutre — repassez sur EQ cible pour comparer",
+    fr: "Bruit rose neutre — repasse sur EQ cible pour comparer",
     es: "Ruido rosa neutro: vuelve a EQ objetivo para comparar",
     it: "Rumore rosa neutro – torna a EQ obiettivo per sentire il contrasto",
     pl: "Czysty szum różowy — przełącz z powrotem na „Docelowe EQ” dla porównania",
@@ -5714,7 +5714,7 @@ registerColocatedPhrases({
     no: "Pendel ?"
   },
   "Vergleiche beide Modi über demselben Grundton:": {
-    fr: "Comparez les deux modes sur la même fondamentale :",
+    fr: "Compare les deux modes sur la même fondamentale :",
     es: "Compara los dos modos sobre la misma fundamental:",
     it: "Confronta i due modi sulla stessa fondamentale:",
     pl: "Porównaj obie skale od tego samego dźwięku podstawowego:",
@@ -5727,7 +5727,7 @@ registerColocatedPhrases({
     no: "Sammenlign begge modi over samme grunntone:"
   },
   "Vergleiche deine Wahl direkt mit der Ziel-Frequenz:": {
-    fr: "Comparez directement votre choix avec la fréquence cible :",
+    fr: "Compare directement ton choix avec la fréquence cible :",
     es: "Compara directamente tu elección con la frecuencia objetivo:",
     it: "Confronta direttamente la tua scelta con la frequenza obiettivo:",
     pl: "Porównaj swój wybór bezpośrednio z szukaną częstotliwością:",
@@ -5792,7 +5792,7 @@ registerColocatedPhrases({
     no: "Opptelling: {n}"
   },
   "Was meinst du?": {
-    fr: "Votre avis ?",
+    fr: "Ton avis ?",
     es: "¿Tu opinión?",
     it: "Che ne pensi?",
     pl: "Co to było?",
@@ -5805,12 +5805,12 @@ registerColocatedPhrases({
     nl: "Wat denk je?"
   },
   "Welche Akkordfarbe ist hängengeblieben? Wähle unten aus.": {
-    fr: "Quelle couleur d’accord vous est restée ? Choisissez ci-dessous.",
+    fr: "Quelle couleur d’accord t’est restée ? Choisis ci-dessous.",
     es: "¿Qué color de acorde se te ha quedado? Elige abajo.",
     it: "Quale colore di accordo ti è rimasto in mente? Scegli qui sotto.",
     pl: "Jaka barwa akordu została Ci w uchu? Wybierz poniżej.",
     uk: "Яка барва акорду прозвучала? Обери нижче.",
-    ur: "کس کارڈ کا رنگ ذہن میں رہا؟ نیچے چنیں۔",
+    ur: "کس کورڈ کا رنگ ذہن میں رہا؟ نیچے چنیں۔",
     tr: "Hangi akor rengi aklında kaldı? Aşağıdan seç.",
     ar: "أي لون تآلفي بقي في ذهنك؟ اختر بالأسفل.",
     nl: "Welke akkoordkleur is blijven hangen? Kies hieronder.",
@@ -5831,7 +5831,7 @@ registerColocatedPhrases({
     no: "Hvilken frekvens heves med EQ?"
   },
   "Welche Kirchentonart erklingt aufwärts?": {
-    fr: "Quel mode écoutez-vous en montant ?",
+    fr: "Quel mode écoutes-tu en montant ?",
     es: "¿Qué modo escuchas subiendo?",
     it: "Quale modo senti salire?",
     pl: "Jaka skala modalna zabrzmiała w górę?",
@@ -5844,7 +5844,7 @@ registerColocatedPhrases({
     no: "Hvilken kirketoneart klinger oppover?"
   },
   "Welche Klangfarbe schwang da mit? Wähle den Modus.": {
-    fr: "Quelle couleur modale ressortait ? Choisissez le mode.",
+    fr: "Quelle couleur modale ressortait ? Choisis le mode.",
     es: "¿Qué color modal destacaba? Elige el modo.",
     it: "Quale colore modale risaltava? Scegli il modo.",
     pl: "Jaka barwa trybu zabrzmiała? Wybierz skalę.",
@@ -5857,7 +5857,7 @@ registerColocatedPhrases({
     no: "Hvilken klangfarge klang med? Velg modus."
   },
   "Welche Silbe war Ton {n}? Tippe auf die Tasten (oder „Ton nochmal“).": {
-    fr: "Quelle syllabe était la note {n} ? Touchez le clavier (ou « Réécouter »).",
+    fr: "Quelle syllabe était la note {n} ? Touche le clavier (ou « Réécouter »).",
     es: "¿Qué sílaba era la nota {n}? Toca el teclado (o «Repetir»).",
     it: "Che sillaba era la nota {n}? Tocca i tasti (o «Ripeti nota»).",
     pl: "Który stopień był nutą {n}? Wskaż na klawiaturze (lub „Powtórz dźwięk”).",
@@ -5870,7 +5870,7 @@ registerColocatedPhrases({
     no: "Hvilken stavelse var tone {n}? Trykk på tangentene (eller «Tone på nytt»)."
   },
   "Welche Solfège-Stufe hörst du hier?": {
-    fr: "Quel degré de solfège entendez-vous ici ?",
+    fr: "Quel degré de solfège entends-tu ici ?",
     es: "¿Qué grado del solfeo oyes aquí?",
     it: "Quale grado di solfeggio senti qui?",
     pl: "Jaki stopień solfeżu słyszysz?",
@@ -5883,7 +5883,7 @@ registerColocatedPhrases({
     no: "Hvilket solfège-trinn hører du her?"
   },
   "Welche Stufe (Do bis Do) hörst du?": {
-    fr: "Quel degré (de Do à Do) entendez-vous ?",
+    fr: "Quel degré (de Do à Do) entends-tu ?",
     es: "¿Qué grado (de Do a Do) oyes?",
     it: "Quale grado (da Do a Do) senti?",
     pl: "Który stopień (od Do do Do) słyszysz?",
@@ -5901,7 +5901,7 @@ registerColocatedPhrases({
     it: "Quale grado suona adesso?",
     pl: "Który stopień teraz brzmi?",
     uk: "Який ступінь звучить зараз?",
-    ur: "اب کون سا کارڈ درجہ بج رہا ہے؟",
+    ur: "اب کون سا کورڈ درجہ بج رہا ہے؟",
     tr: "Şimdi hangi derece çalıyor?",
     ar: "أي درجة تُعزف الآن؟",
     nl: "Welke akkoordtrap klinkt er nu?",
@@ -5909,12 +5909,12 @@ registerColocatedPhrases({
     no: "Hvilket trinn klinger nå?"
   },
   "Welche Stufe schwingt noch nach? Tippe sie unten an.": {
-    fr: "Quel degré résonne encore ? Touchez-le ci-dessous.",
+    fr: "Quel degré résonne encore ? Touche-le ci-dessous.",
     es: "¿Qué grado sigue sonando? Tócalo abajo.",
     it: "Quale grado risuona ancora? Toccalo qui sotto.",
     pl: "Który stopień właśnie zabrzmiał? Wybierz poniżej.",
     uk: "Який ступінь щойно прозвучав? Натисни його нижче.",
-    ur: "کون سا کارڈ درجہ گونج رہا ہے؟ نیچے ٹیپ کریں۔",
+    ur: "کون سا کورڈ درجہ گونج رہا ہے؟ نیچے ٹیپ کریں۔",
     tr: "Hangi derece hâlâ çınlıyor? Aşağıdan dokun.",
     ar: "أي درجة لا تزال تتردّد في ذهنك؟ انقر عليها بالأسفل.",
     nl: "Welke trap klinkt nog na? Tik hem hieronder aan.",
@@ -5922,7 +5922,7 @@ registerColocatedPhrases({
     no: "Hvilket trinn klinger fortsatt igjen? Trykk på det nedenfor."
   },
   "Welche Taktart hörst du?": {
-    fr: "Quelle mesure entendez-vous ?",
+    fr: "Quelle mesure entends-tu ?",
     es: "¿Qué compás oyes?",
     it: "Quale metro senti?",
     pl: "Jakie metrum słyszysz?",
@@ -5935,7 +5935,7 @@ registerColocatedPhrases({
     no: "Hvilken taktart hører du?"
   },
   "Welche Tonleiter bzw. Klangfarbe hörst du?": {
-    fr: "Quelle gamme ou couleur modale entendez-vous ?",
+    fr: "Quelle gamme ou couleur modale entends-tu ?",
     es: "¿Qué escala o color modal oyes?",
     it: "Quale scala o colore modale senti?",
     pl: "Jaką skalę lub barwę modalną słyszysz?",
@@ -5948,7 +5948,7 @@ registerColocatedPhrases({
     no: "Hvilken skala eller klangfarge hører du?"
   },
   "Welchen Groove hörst du?": {
-    fr: "Quel groove entendez-vous ?",
+    fr: "Quel groove entends-tu ?",
     es: "¿Qué groove oyes?",
     it: "Quale groove senti?",
     pl: "Jaki groove słyszysz?",
@@ -5966,7 +5966,7 @@ registerColocatedPhrases({
     it: "Quale accordo suona adesso?",
     pl: "Jaki akord teraz słyszysz?",
     uk: "Який акорд звучить зараз?",
-    ur: "اب کون سا کارڈ بج رہا ہے؟",
+    ur: "اب کون سا کورڈ بج رہا ہے؟",
     tr: "Şimdi hangi akor çalıyor?",
     ar: "أي تآلف يُعزف الآن؟",
     nl: "Welk akkoord klinkt nu?",
@@ -5974,12 +5974,12 @@ registerColocatedPhrases({
     no: "Hvilken akkord klinger nå?"
   },
   "Welcher Akkord erklingt?": {
-    fr: "Quel type d’accord entendez-vous ?",
+    fr: "Quel type d’accord entends-tu ?",
     es: "¿Qué tipo de acorde oyes?",
     it: "Quale tipo di accordo senti?",
     pl: "Jaki rodzaj akordu słyszysz?",
     uk: "Який тип акорду звучить?",
-    ur: "کون سا کارڈ سنائی دے رہا ہے؟",
+    ur: "کون سا کورڈ سنائی دے رہا ہے؟",
     tr: "Hangi akor çalıyor?",
     ar: "أي تآلف يُعزف؟",
     nl: "Welk akkoord klinkt er?",
@@ -5992,7 +5992,7 @@ registerColocatedPhrases({
     it: "Quale nota dell’accordo si trova in fondo, al basso?",
     pl: "Który składnik akordu leży najniżej w basie?",
     uk: "Який акордний тон звучить найнижче в басу?",
-    ur: "باس میں سب سے نیچے کارڈ کا کون سا سُر ہے؟",
+    ur: "باس میں سب سے نیچے کورڈ کا کون سا سُر ہے؟",
     tr: "Hangi akor sesi en altta, basta yer alıyor?",
     ar: "أي نغمة من التآلف تقع في أسفل الباص؟",
     nl: "Welke akkoordtoon ligt het laagst in de bas?",
@@ -6005,7 +6005,7 @@ registerColocatedPhrases({
     it: "Quale nota dell’accordo è al basso?",
     pl: "Która nuta jest w basie?",
     uk: "Який звук акорду в басу?",
-    ur: "باس میں کون سا کارڈ سُر ہے؟",
+    ur: "باس میں کون سا کورڈ سُر ہے؟",
     tr: "Hangi akor sesi basta yer alıyor?",
     ar: "أي نغمة من التآلف تقع في الباص؟",
     nl: "Welke akkoordtoon ligt in de bas?",
@@ -6013,7 +6013,7 @@ registerColocatedPhrases({
     no: "Hvilken akkordtone ligger i bassen?"
   },
   "Welcher Akkordton saß ganz unten im Bass? Wähle die Umkehrung.": {
-    fr: "Quelle note était la plus grave à la basse ? Choisissez le renversement.",
+    fr: "Quelle note était la plus grave à la basse ? Choisis le renversement.",
     es: "¿Qué nota era la más grave en el bajo? Elige la inversión.",
     it: "Quale nota era la più grave al basso? Scegli il rivolto.",
     pl: "Który dźwięk był w basie? Wskaż przewrót akordu.",
@@ -6026,7 +6026,7 @@ registerColocatedPhrases({
     no: "Hvilken akkordtone lå nederst i bassen? Velg omvendingen."
   },
   "Welcher Frequenzbereich erklingt?": {
-    fr: "Quelle bande de fréquences entendez-vous ?",
+    fr: "Quelle bande de fréquences entends-tu ?",
     es: "¿Qué banda de frecuencias oyes?",
     it: "Quale banda di frequenza senti?",
     pl: "Które pasmo częstotliwości słyszysz?",
@@ -6039,7 +6039,7 @@ registerColocatedPhrases({
     no: "Hvilket frekvensområde klinger?"
   },
   "Welcher Groove-Charakter erklingt?": {
-    fr: "Quel type de groove entendez-vous ?",
+    fr: "Quel type de groove entends-tu ?",
     es: "¿Qué tipo de groove oyes?",
     it: "Quale tipo di groove senti?",
     pl: "Jaki charakter groovu słyszysz?",
@@ -6057,7 +6057,7 @@ registerColocatedPhrases({
     it: "Quale modo caratterizza questa sequenza di accordi?",
     pl: "Jaki tryb nadaje charakter tej progresji akordów?",
     uk: "Який лад формує цю акордову послідовність?",
-    ur: "اس کارڈ لوپ پر کون سا موڈ غالب ہے؟",
+    ur: "اس کورڈ لوپ پر کون سا موڈ غالب ہے؟",
     tr: "Bu akor dizisine hangi mod karakterini veriyor?",
     ar: "أي نمط يميّز هذا التتابع التآلفي؟",
     nl: "Welke modus bepaalt deze akkoordreeks?",
@@ -6104,7 +6104,7 @@ registerColocatedPhrases({
     no: "Hvilken modal klang preger denne akkordrekken?"
   },
   "Welches Intervall erklingt abwärts?": {
-    fr: "Quel intervalle descendant entendez-vous ?",
+    fr: "Quel intervalle descendant entends-tu ?",
     es: "¿Qué intervalo descendente oyes?",
     it: "Quale intervallo discendente senti?",
     pl: "Jaki interwał w dół słyszysz?",
@@ -6117,7 +6117,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger nedover?"
   },
   "Welches Intervall erklingt aufwärts?": {
-    fr: "Quel intervalle ascendant entendez-vous ?",
+    fr: "Quel intervalle ascendant entends-tu ?",
     es: "¿Qué intervalo ascendente oyes?",
     it: "Quale intervallo ascendente senti?",
     pl: "Jaki interwał w górę słyszysz?",
@@ -6143,7 +6143,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger nå?"
   },
   "Welches Intervall erklingt?": {
-    fr: "Quel intervalle harmonique entendez-vous ?",
+    fr: "Quel intervalle harmonique entends-tu ?",
     es: "¿Qué intervalo armónico oyes?",
     it: "Quale intervallo armonico senti?",
     pl: "Jaki interwał harmoniczny słyszysz?",
@@ -6156,7 +6156,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger?"
   },
   "Welches Muster lag auf Schlag {n}? Wähle unten (oder „Schlag nochmal“).": {
-    fr: "Quelle figure tombait sur le temps {n} ? Choisissez ci-dessous (ou « Rejouer le temps »).",
+    fr: "Quelle figure tombait sur le temps {n} ? Choisis ci-dessous (ou « Rejouer le temps »).",
     es: "¿Qué figura caía en el tiempo {n}? Elige abajo (o «Repetir el tiempo»).",
     it: "Quale figura cadeva sul battito {n}? Scegli qui sotto (o «Ripeti battito»).",
     pl: "Jaka figura brzmiała na mierze {n}? Wybierz poniżej (lub „Powtórz miarę”).",
@@ -6169,7 +6169,7 @@ registerColocatedPhrases({
     no: "Hvilket mønster lå på slag {n}? Velg nedenfor (eller «Slag på nytt»)."
   },
   "Wie hat der Groove für dich geatmet? Wähle unten aus.": {
-    fr: "Comment ce groove respirait-il ? Choisissez votre réponse ci-dessous.",
+    fr: "Comment ce groove respirait-il ? Choisis ta réponse ci-dessous.",
     es: "¿Cómo respiraba este groove? Elige tu respuesta abajo.",
     it: "Come respirava questo groove? Scegli qui sotto.",
     pl: "Jak oddychał ten groove? Wybierz poniżej.",
@@ -6182,7 +6182,7 @@ registerColocatedPhrases({
     no: "Hvordan pustet grooven for deg? Velg nedenfor."
   },
   "Wie weit fühlte sich der Abstand an? Wähle das Intervall.": {
-    fr: "Quelle distance avez-vous ressentie ? Choisissez l’intervalle.",
+    fr: "Quelle distance as-tu ressentie ? Choisis l’intervalle.",
     es: "¿Qué distancia has sentido? Elige el intervalo.",
     it: "Quanto ampio ti è sembrato il salto? Scegli l’intervallo.",
     pl: "Jak szeroka była odległość między dźwiękami? Wybierz interwał.",
@@ -6195,7 +6195,7 @@ registerColocatedPhrases({
     no: "Hvor stor kjentes avstanden? Velg intervallet."
   },
   "Wo lag die betonte Eins? Wähle die passende Taktart.": {
-    fr: "Où tombait l’appui du premier temps ? Choisissez la mesure.",
+    fr: "Où tombait l’appui du premier temps ? Choisis la mesure.",
     es: "¿Dónde caía el apoyo del primer tiempo? Elige el compás.",
     it: "Dove cadeva l’accento sull’uno? Scegli il metro.",
     pl: "Gdzie znajdowała się akcentowana „raz”? Wybierz metrum.",
@@ -6221,7 +6221,7 @@ registerColocatedPhrases({
     no: "Hvor sitter kubjelleslaget (1, 1-og … 4-og)?"
   },
   "Wo sitzt dieser Ton in der Tonleiter? Tippe auf die Taste.": {
-    fr: "Où se situe cette note dans la gamme ? Touchez la bonne touche.",
+    fr: "Où se situe cette note dans la gamme ? Appuie sur la bonne touche.",
     es: "¿Dónde está esta nota en la escala? Toca la tecla correcta.",
     it: "Dove si trova questa nota nella scala? Tocca il tasto giusto.",
     pl: "Gdzie leży ten dźwięk w skali? Naciśnij klawisz.",
@@ -6234,7 +6234,7 @@ registerColocatedPhrases({
     no: "Hvor ligger denne tonen i skalaen? Trykk på tangenten."
   },
   "Wähle unten deine Antwort – oder hör’s dir noch einmal an.": {
-    fr: "Choisissez votre réponse ci-dessous — ou réécoutez à volonté.",
+    fr: "Choisis ta réponse ci-dessous — ou réécoute à volonté.",
     es: "Elige tu respuesta abajo, o vuelve a escuchar cuanto quieras.",
     it: "Scegli la risposta qui sotto — oppure riascolta quanto vuoi.",
     pl: "Wybierz odpowiedź poniżej albo posłuchaj jeszcze raz.",
@@ -6494,7 +6494,7 @@ registerColocatedPhrases({
     no: "OPPTELLING • {meter}"
   },
   "Fühle den Puls… gleich startet die Melodie": {
-    fr: "Sentez la pulsation… la mélodie démarre sur le 1",
+    fr: "Sens la pulsation… la mélodie démarre sur le 1",
     es: "Siente el pulso… la melodía empieza en el 1",
     it: "Senti la pulsazione… la melodia parte sull’1",
     pl: "Poczuj puls… za chwilę rusza melodia",
@@ -6520,7 +6520,7 @@ registerColocatedPhrases({
     no: "Halv"
   },
   "Hör mit dem Puls genau hin oder probiere „Ton nochmal“!": {
-    fr: "Écoutez attentivement avec la pulsation ou essayez « Répéter la note » !",
+    fr: "Écoute attentivement avec la pulsation ou essaie « Répéter la note » !",
     es: "¡Escucha con atención junto al pulso o prueba «Repetir la nota»!",
     it: "Ascolta bene seguendo la pulsazione o prova «Ripeti nota»!",
     pl: "Wsłuchaj się w puls lub kliknij „Powtórz dźwięk”!",
@@ -6533,7 +6533,7 @@ registerColocatedPhrases({
     no: "Lytt nøye til pulsen eller prøv «Tone på nytt»!"
   },
   "Höre Tonhöhe & Länge relativ zum Puls!": {
-    fr: "Écoutez la hauteur et la durée par rapport à la pulsation !",
+    fr: "Écoute la hauteur et la durée par rapport à la pulsation !",
     es: "¡Escucha la altura y la duración respecto al pulso!",
     it: "Ascolta altezza e durata rispetto alla pulsazione!",
     pl: "Słuchaj wysokości i długości względem pulsu!",
@@ -6559,7 +6559,7 @@ registerColocatedPhrases({
     no: "Neste mål: Tone {n} av {tot}"
   },
   "Jetzt noch den passenden Notenwert darüber wählen!": {
-    fr: "Choisissez maintenant la valeur rythmique correspondante au-dessus !",
+    fr: "Choisis maintenant la valeur rythmique correspondante au-dessus !",
     es: "¡Ahora elige arriba la figura rítmica correspondiente!",
     it: "Ora scegli qui sopra il valore ritmico giusto!",
     pl: "Teraz wybierz właściwą wartość rytmiczną powyżej!",
@@ -6572,7 +6572,7 @@ registerColocatedPhrases({
     no: "Velg nå passende noteverdi ovenfor!"
   },
   "Jetzt noch die Tonhöhe unten auf der Klaviatur tippen!": {
-    fr: "Touchez maintenant la hauteur sur le clavier ci-dessous !",
+    fr: "Touche maintenant la hauteur sur le clavier ci-dessous !",
     es: "¡Ahora toca la altura en el teclado de abajo!",
     it: "Ora tocca l’altezza sulla tastiera qui sotto!",
     pl: "Teraz wskaż wysokość dźwięku na klawiaturze poniżej!",
@@ -6650,7 +6650,7 @@ registerColocatedPhrases({
     no: "Melodidiktat ({bpm} BPM) • Hør tonehøyde og lengde"
   },
   "Notenwert stimmt schon — wähle noch die Tonhöhe auf der Klaviatur!": {
-    fr: "La durée est déjà bonne — choisissez encore la hauteur au clavier !",
+    fr: "La durée est déjà bonne — choisis encore la hauteur au clavier !",
     es: "La duración ya es correcta: ¡elige ahora la altura en el teclado!",
     it: "La durata è già giusta — scegli ora l’altezza sulla tastiera!",
     pl: "Wartość nuty jest dobra — wskaż jeszcze wysokość na klawiaturze!",
@@ -6754,7 +6754,7 @@ registerColocatedPhrases({
     no: "TONE {n} AV {tot} (ENKELTVIS)"
   },
   "TON {n} VON {tot} • DEIN TIPP": {
-    fr: "NOTE {n} SUR {tot} • VOTRE CHOIX",
+    fr: "NOTE {n} SUR {tot} • TON CHOIX",
     es: "NOTA {n} DE {tot} • TU ELECCIÓN",
     it: "NOTA {n} DI {tot} • LA TUA SCELTA",
     pl: "NUTA {n} Z {tot} • TWÓJ WYBÓR",
@@ -6819,7 +6819,7 @@ registerColocatedPhrases({
     no: "TONE {n} AV {tot} • TONEHØYDE RIKTIG"
   },
   "Tippe Ton {step} von {tot} auf der Klaviatur:": {
-    fr: "Touchez la note {step} sur {tot} sur le clavier :",
+    fr: "Touche la note {step} sur {tot} sur le clavier :",
     es: "Toca la nota {step} de {tot} en el teclado:",
     it: "Tocca la nota {step} di {tot} sulla tastiera:",
     pl: "Wskaż nutę {step} z {tot} na klawiaturze:",
@@ -6884,7 +6884,7 @@ registerColocatedPhrases({
     no: "Tone: {syl} — velg noteverdi nå"
   },
   "Tonhöhe stimmt schon — wähle noch den Notenwert darüber!": {
-    fr: "La hauteur est déjà bonne — choisissez encore la durée au-dessus !",
+    fr: "La hauteur est déjà bonne — choisis encore la durée au-dessus !",
     es: "La altura ya es correcta: ¡elige ahora la duración arriba!",
     it: "L’altezza è già giusta — scegli ora il valore qui sopra!",
     pl: "Wysokość się zgadza — wybierz wartość nuty powyżej!",
@@ -6923,7 +6923,7 @@ registerColocatedPhrases({
     no: "Fjerdedel"
   },
   "Wie klingt Ton {n} und wie lang ist er? Wähle Tonhöhe & Notenwert.": {
-    fr: "Quelle est la hauteur et la durée de la note {n} ? Choisissez les deux.",
+    fr: "Quelle est la hauteur et la durée de la note {n} ? Choisis les deux.",
     es: "¿Cuál es la altura y la duración de la nota {n}? Elige ambas.",
     it: "Qual è l’altezza e la durata della nota {n}? Scegli entrambe.",
     pl: "Jak brzmi nuta {n} i jak jest długa? Wybierz wysokość i wartość.",
@@ -6936,7 +6936,7 @@ registerColocatedPhrases({
     no: "Hvordan låter tone {n} og hvor lang er den? Velg tonehøyde og noteverdi."
   },
   "Wähle Tonhöhe & Notenwert für Ton {step} von {tot}:": {
-    fr: "Choisissez hauteur & valeur pour la note {step} sur {tot} :",
+    fr: "Choisis hauteur & valeur pour la note {step} sur {tot} :",
     es: "Elige altura y figura para la nota {step} de {tot}:",
     it: "Scegli altezza e valore per la nota {step} di {tot}:",
     pl: "Wybierz wysokość i wartość dla nuty {step} z {tot}:",
@@ -6962,7 +6962,7 @@ registerColocatedPhrases({
     no: "{meter} • Tone {step} / {tot}"
   },
   "{rhythm} ({bpm} BPM) • Höre genau hin": {
-    fr: "{rhythm} ({bpm} BPM) • Écoutez attentivement",
+    fr: "{rhythm} ({bpm} BPM) • Écoute attentivement",
     es: "{rhythm} ({bpm} BPM) • Escucha con atención",
     it: "{rhythm} ({bpm} BPM) • Ascolta con attenzione",
     pl: "{rhythm} ({bpm} BPM) • Słuchaj uważnie",
@@ -7183,7 +7183,7 @@ registerColocatedPhrases({
     no: "NOTELESING"
   },
   "Lies die Note im System und wähle die Taste unten.": {
-    fr: "Lisez la note sur la portée et touchez la touche correspondante.",
+    fr: "Lis la note sur la portée et appuie sur la touche correspondante.",
     es: "Lee la nota en el pentagrama y toca la tecla correspondiente.",
     it: "Leggi la nota sul pentagramma e tocca il tasto qui sotto.",
     pl: "Odczytaj nutę z pięciolinii i wskaż klawisz poniżej.",
@@ -7196,7 +7196,7 @@ registerColocatedPhrases({
     no: "Les noten på notesystemet og trykk på tangenten nedenfor."
   },
   "Lies die erste Note links — oder tippe „Überspringen“.": {
-    fr: "Lisez la première note à gauche — ou touchez « Passer ».",
+    fr: "Lis la première note à gauche — ou touche « Passer ».",
     es: "Lee la primera nota de la izquierda, o toca «Saltar».",
     it: "Leggi la prima nota a sinistra — oppure tocca «Salta».",
     pl: "Odczytaj pierwszą nutę po lewej — lub dotknij „Pomiń”.",
@@ -7248,7 +7248,7 @@ registerColocatedPhrases({
     no: "Velg noten til venstre:"
   },
   "Schau genau in den {clef} — oder tippe „Überspringen“.": {
-    fr: "Observez bien la {clef} — ou touchez « Passer ».",
+    fr: "Observe bien la {clef} — ou touche « Passer ».",
     es: "Observa bien la {clef}, o toca «Saltar».",
     it: "Osserva bene la {clef} — oppure tocca «Salta».",
     pl: "Sprawdź dokładnie {clef} — albo dotknij „Pomiń”.",
@@ -7521,7 +7521,7 @@ registerColocatedPhrases({
     no: "Ny toneart: {key} ({acc})!"
   },
   "Tonart {key} ({acc}) beachten – oder „Überspringen“.": {
-    fr: "Attention à l’armure {key} ({acc}) — ou touchez « Passer ».",
+    fr: "Attention à l’armure {key} ({acc}) — ou touche « Passer ».",
     es: "Atención a la armadura {key} ({acc}), o toca «Saltar».",
     it: "Fai attenzione alla tonalità {key} ({acc}) — oppure tocca «Salta».",
     pl: "Uważaj na tonację {key} ({acc}) — lub dotknij „Pomiń”.",
@@ -7612,7 +7612,7 @@ registerColocatedPhrases({
     no: "NYNNEPAUSE"
   },
   "Jetzt summen…": {
-    fr: "Fredonnez maintenant…",
+    fr: "Fredonne maintenant…",
     es: "Tararea ahora…",
     it: "Canticchia ora…",
     pl: "Teraz zanuć…",
@@ -7625,7 +7625,7 @@ registerColocatedPhrases({
     no: "Nynn nå…"
   },
   "Summ beide Töne nach – dann tippen.": {
-    fr: "Fredonnez les deux notes – puis touchez.",
+    fr: "Fredonne les deux notes – puis touche.",
     es: "Tararea las dos notas y luego toca.",
     it: "Canticchia entrambe le note — poi tocca.",
     pl: "Zanuć oba dźwięki – potem dotknij.",
@@ -7638,7 +7638,7 @@ registerColocatedPhrases({
     no: "Nynn begge tonene etter – trykk deretter."
   },
   "Sing die Töne nach: Wie weit springt deine Stimme?": {
-    fr: "Chantez les notes : jusqu’où saute votre voix ?",
+    fr: "Chante les notes : jusqu’où saute ta voix ?",
     es: "Canta las notas: ¿cuánto salta tu voz?",
     it: "Canta le note: quanto salta la tua voce?",
     pl: "Zaśpiewaj dźwięki: jak daleko skacze twój głos?",
@@ -7651,7 +7651,7 @@ registerColocatedPhrases({
     no: "Syng tonene etter: Hvor langt hopper stemmen din?"
   },
   "Sing beide Töne abwärts nach – dann tippen.": {
-    fr: "Chantez les deux notes en descendant – puis touchez.",
+    fr: "Chante les deux notes en descendant – puis touche.",
     es: "Canta las dos notas bajando y luego toca.",
     it: "Canta entrambe le note scendendo — poi tocca.",
     pl: "Zaśpiewaj oba dźwięki w dół – potem dotknij.",
@@ -7664,7 +7664,7 @@ registerColocatedPhrases({
     no: "Syng begge tonene nedover etter – trykk deretter."
   },
   "Summ den Abstieg nach: kleiner Schritt oder großer Sprung?": {
-    fr: "Fredonnez la descente : petit pas ou grand saut ?",
+    fr: "Fredonne la descente : petit pas ou grand saut ?",
     es: "Tararea el descenso: ¿paso pequeño o gran salto?",
     it: "Canticchia la discesa: piccolo passo o grande salto?",
     pl: "Zanuć zejście: mały krok czy duży skok?",
@@ -7677,7 +7677,7 @@ registerColocatedPhrases({
     no: "Nynn nedgangen etter: lite steg eller stort sprang?"
   },
   "Summ erst den tiefen, dann den hohen Ton.": {
-    fr: "Fredonnez d’abord la note grave, puis l’aiguë.",
+    fr: "Fredonne d’abord la note grave, puis l’aiguë.",
     es: "Tararea primero la nota grave y luego la aguda.",
     it: "Canticchia prima la nota grave, poi quella acuta.",
     pl: "Zanuć najpierw niższy, potem wyższy dźwięk.",
@@ -7690,7 +7690,7 @@ registerColocatedPhrases({
     no: "Nynn først den dype, så den høye tonen."
   },
   "Zerleg den Klang: unten summen, dann oben.": {
-    fr: "Décomposez le son : fredonnez le bas, puis le haut.",
+    fr: "Décompose le son : fredonne le bas, puis le haut.",
     es: "Descompón el sonido: tararea la de abajo y luego la de arriba.",
     it: "Scomponi il suono: canticchia in basso, poi in alto.",
     pl: "Rozłóż brzmienie: zanuć dół, potem górę.",
@@ -7703,7 +7703,7 @@ registerColocatedPhrases({
     no: "Del opp klangen: nynn nederst, så øverst."
   },
   "Summ den Grundton mit, dann den Klavierton.": {
-    fr: "Fredonnez la fondamentale, puis la note du piano.",
+    fr: "Fredonne la fondamentale, puis la note du piano.",
     es: "Tararea la fundamental y luego la nota del piano.",
     it: "Canticchia la fondamentale, poi la nota del pianoforte.",
     pl: "Zanuć dźwięk podstawowy, potem dźwięk fortepianu.",
@@ -7716,7 +7716,7 @@ registerColocatedPhrases({
     no: "Nynn med på grunntonen, deretter pianotonen."
   },
   "Halte den Grundton mit der Stimme – wie weit liegt der Klavierton darüber?": {
-    fr: "Tenez la fondamentale avec la voix – à quelle distance est la note du piano ?",
+    fr: "Tiens la fondamentale avec la voix – à quelle distance est la note du piano ?",
     es: "Sostén la fundamental con la voz: ¿a qué distancia está la nota del piano?",
     it: "Tieni la fondamentale con la voce — quanto sta sopra la nota del pianoforte?",
     pl: "Trzymaj dźwięk podstawowy głosem – jak wysoko nad nim jest fortepian?",
@@ -7729,7 +7729,7 @@ registerColocatedPhrases({
     no: "Hold grunntonen med stemmen – hvor langt over ligger pianotonen?"
   },
   "Sing den Ton mit seiner Stufenzahl (1, 2, 3 …).": {
-    fr: "Chantez la note avec son numéro de degré (1, 2, 3 …).",
+    fr: "Chante la note avec son numéro de degré (1, 2, 3 …).",
     es: "Canta la nota con su número de grado (1, 2, 3…).",
     it: "Canta la nota con il suo numero di grado (1, 2, 3 …).",
     pl: "Zaśpiewaj dźwięk z numerem stopnia (1, 2, 3 …).",
@@ -7742,7 +7742,7 @@ registerColocatedPhrases({
     no: "Syng tonen med trinntallet (1, 2, 3 …)."
   },
   "Sing vom Ton zurück zur 1 – welche Stufe war’s?": {
-    fr: "Chantez de la note jusqu’au 1 – quel degré était-ce ?",
+    fr: "Chante de la note jusqu’au 1 – quel degré était-ce ?",
     es: "Canta desde la nota hasta el 1: ¿qué grado era?",
     it: "Canta dalla nota tornando all’1 — che grado era?",
     pl: "Zaśpiewaj od dźwięku do 1 – który to był stopień?",
@@ -7755,7 +7755,7 @@ registerColocatedPhrases({
     no: "Syng fra tonen tilbake til 1 – hvilket trinn var det?"
   },
   "Sing den Ton mit seinem Namen (Do, Re, Mi …).": {
-    fr: "Chantez la note avec son nom (Do, Ré, Mi …).",
+    fr: "Chante la note avec son nom (Do, Ré, Mi …).",
     es: "Canta la nota con su nombre (Do, Re, Mi…).",
     it: "Canta la nota con il suo nome (Do, Re, Mi …).",
     pl: "Zaśpiewaj dźwięk z jego nazwą (Do, Re, Mi …).",
@@ -7768,7 +7768,7 @@ registerColocatedPhrases({
     no: "Syng tonen med navnet sitt (Do, Re, Mi …)."
   },
   "Sing vom Ton zurück zum Do – welche Stufe war’s?": {
-    fr: "Chantez de la note jusqu’au Do – quel degré était-ce ?",
+    fr: "Chante de la note jusqu’au Do – quel degré était-ce ?",
     es: "Canta desde la nota hasta el Do: ¿qué grado era?",
     it: "Canta dalla nota tornando al Do — che grado era?",
     pl: "Zaśpiewaj od dźwięku do Do – który to był stopień?",
@@ -7937,7 +7937,7 @@ registerColocatedPhrases({
     no: "for mye"
   },
   "Zeitstrahl deiner Taps": {
-    fr: "Chronologie de vos frappes",
+    fr: "Chronologie de tes frappes",
     es: "Cronología de tus golpes",
     it: "Linea temporale dei tuoi tocchi",
     pl: "Oś czasu twoich uderzeń",
@@ -7950,12 +7950,12 @@ registerColocatedPhrases({
     no: "Tidslinje for trykkene dine"
   },
   "Lies den ersten Akkord links und wähle das Symbol unten — oder „Überspringen“.": {
-    fr: "Lisez le premier accord à gauche et choisissez son symbole ci-dessous — ou « Passer ».",
+    fr: "Lis le premier accord à gauche et choisis son symbole ci-dessous — ou « Passer ».",
     es: "Lee el primer acorde de la izquierda y elige su símbolo abajo, o pulsa «Saltar».",
     it: "Leggi il primo accordo a sinistra e scegli il simbolo qui sotto — oppure «Salta».",
     pl: "Odczytaj pierwszy akord z lewej i wybierz jego symbol poniżej — albo „Pomiń”.",
     uk: "Прочитай перший акорд ліворуч і вибери символ унизу — або «Пропустити».",
-    ur: "بائیں جانب پہلا کارڈ پڑھیں اور نیچے اس کی علامت منتخب کریں — یا «چھوڑیں»۔",
+    ur: "بائیں جانب پہلا کورڈ پڑھیں اور نیچے اس کی علامت منتخب کریں — یا «چھوڑیں»۔",
     tr: "Soldaki ilk akoru oku ve alttaki sembolü seç — ya da \"Atla\".",
     ar: "اقرأ التآلف الأول على اليسار واختر الرمز بالأسفل — أو انقر «تخطّي».",
     nl: "Lees het linker akkoord en kies hieronder het symbool — of tik op “Overslaan”.",
@@ -7963,12 +7963,12 @@ registerColocatedPhrases({
     no: "Les den første akkorden til venstre og velg symbolet nedenfor — eller «Hopp over»."
   },
   "Lies den Akkord im System und wähle unten das passende Symbol.": {
-    fr: "Lisez l’accord sur la portée et choisissez le bon symbole ci-dessous.",
+    fr: "Lis l’accord sur la portée et choisis le bon symbole ci-dessous.",
     es: "Lee el acorde en el pentagrama y elige el símbolo correcto abajo.",
     it: "Leggi l’accordo sul pentagramma e scegli il simbolo giusto qui sotto.",
     pl: "Odczytaj akord na pięciolinii i wybierz właściwy symbol poniżej.",
     uk: "Прочитай акорд на нотному стані й вибери відповідний символ унизу.",
-    ur: "اسٹاف پر کارڈ پڑھیں اور نیچے درست علامت منتخب کریں۔",
+    ur: "اسٹاف پر کورڈ پڑھیں اور نیچے درست علامت منتخب کریں۔",
     tr: "Dizekteki akoru oku ve alttan uygun sembolü seç.",
     ar: "اقرأ التآلف على المدرج واختر الرمز المناسب بالأسفل.",
     nl: "Lees het akkoord op de notenbalk en kies hieronder het juiste symbool.",
@@ -8007,7 +8007,7 @@ registerColocatedPhrases({
     it: "Tutti i tipi e settime",
     pl: "Wszystkie typy i septymakordy",
     uk: "Усі типи й септакорди",
-    ur: "تمام اقسام اور سیونتھ کارڈز",
+    ur: "تمام اقسام اور سیونتھ کورڈز",
     tr: "Tüm türler ve yedili akorlar",
     ar: "جميع الأنواع والتآلفات السباعية",
     nl: "Alle types & septiemakkoorden",
@@ -8020,7 +8020,7 @@ registerColocatedPhrases({
     it: "Salta l’accordo attuale",
     pl: "Pomiń bieżący akord",
     uk: "Пропустити поточний акорд",
-    ur: "موجودہ کارڈ چھوڑیں",
+    ur: "موجودہ کورڈ چھوڑیں",
     tr: "Mevcut akoru atla",
     ar: "تخطّي التآلف الحالي",
     nl: "Huidig akkoord overslaan",
@@ -8033,7 +8033,7 @@ registerColocatedPhrases({
     it: "▶ Ascolta l’accordo",
     pl: "▶ Posłuchaj akordu",
     uk: "▶ Послухати акорд",
-    ur: "▶ کارڈ سنیں",
+    ur: "▶ کورڈ سنیں",
     tr: "▶ Akoru dinle",
     ar: "▶ سماع التآلف",
     nl: "▶ Akkoord beluisteren",
@@ -8041,12 +8041,12 @@ registerColocatedPhrases({
     no: "▶ Hør akkord"
   },
   "Akkord links (mit Vorzeichen) wählen:": {
-    fr: "Choisissez l’accord à gauche (avec armure) :",
+    fr: "Choisis l’accord à gauche (avec armure) :",
     es: "Elige el acorde de la izquierda (con armadura):",
     it: "Scegli l’accordo a sinistra (con armatura):",
     pl: "Wybierz akord z lewej (ze znakami przykluczowymi):",
     uk: "Вибери акорд ліворуч (зі знаками):",
-    ur: "بائیں جانب کا کارڈ چُنیں (علامتوں کا خیال رکھیں):",
+    ur: "بائیں جانب کا کورڈ چُنیں (علامتوں کا خیال رکھیں):",
     tr: "Soldaki akoru (değiştirici işaretle) seç:",
     ar: "اختر التآلف على اليسار (مع علامات التحويل):",
     nl: "Kies het linker akkoord (let op voortekens):",
@@ -8054,12 +8054,12 @@ registerColocatedPhrases({
     no: "Velg akkorden til venstre (husk fortegn):"
   },
   "Akkord links wählen:": {
-    fr: "Choisissez l’accord à gauche :",
+    fr: "Choisis l’accord à gauche :",
     es: "Elige el acorde de la izquierda:",
     it: "Scegli l’accordo a sinistra:",
     pl: "Wybierz akord z lewej:",
     uk: "Вибери акорд ліворуч:",
-    ur: "بائیں جانب کا کارڈ چُنیں:",
+    ur: "بائیں جانب کا کورڈ چُنیں:",
     tr: "Soldaki akoru seç:",
     ar: "اختر التآلف على اليسار:",
     nl: "Kies het linker akkoord:",
@@ -8067,7 +8067,7 @@ registerColocatedPhrases({
     no: "Velg akkorden til venstre:"
   },
   "Grundton stimmt! Prüfe Vorzeichen, Terz & Zusatztöne genau.": {
-    fr: "Bonne fondamentale ! Vérifiez altérations, tierce et extensions.",
+    fr: "Bonne fondamentale ! Vérifie altérations, tierce et extensions.",
     es: "¡Fundamental correcta! Revisa alteraciones, tercera y extensiones.",
     it: "Fondamentale giusta! Controlla alterazioni, terza ed estensioni.",
     pl: "Pryma się zgadza! Sprawdź dokładnie znaki chromatyczne, tercję i składniki.",
@@ -8080,7 +8080,7 @@ registerColocatedPhrases({
     no: "Grunntonen stemmer! Sjekk fortegn, ters og tilleggstoner nøye."
   },
   "Achte auf den echten Grundton (Umkehrung!) und den Schlüssel.": {
-    fr: "Repérez la vraie fondamentale (renversement !) et la clé.",
+    fr: "Repère la vraie fondamentale (renversement !) et la clé.",
     es: "Localiza la fundamental real (¡inversión!) y la clave.",
     it: "Fai attenzione alla vera fondamentale (rivolto!) e alla chiave.",
     pl: "Zwróć uwagę na prawdziwą prymę (przewrót!) i klucz.",
@@ -8093,7 +8093,7 @@ registerColocatedPhrases({
     no: "Pass på den virkelige grunntonen (omvending!) og nøkkelen."
   },
   "Lies zuerst den Grundton im {clef} – oder tippe „Überspringen“.": {
-    fr: "Lisez d’abord la fondamentale en {clef} — ou touchez « Passer ».",
+    fr: "Lis d’abord la fondamentale en {clef} — ou touche « Passer ».",
     es: "Lee primero la fundamental en {clef}, o toca «Saltar».",
     it: "Leggi prima la fondamentale in {clef} — oppure tocca «Salta».",
     pl: "Odczytaj najpierw prymę w {clef} — albo dotknij „Pomiń”.",
@@ -8106,12 +8106,12 @@ registerColocatedPhrases({
     no: "Les grunntonen i {clef} først – eller trykk «Hopp over»."
   },
   "Höre den Akkord & schau auf den ersten Akkord links…": {
-    fr: "Écoutez l’accord et observez le premier accord à gauche…",
+    fr: "Écoute l’accord et observe le premier accord à gauche…",
     es: "Escucha el acorde y observa el primer acorde de la izquierda…",
     it: "Ascolta l’accordo e guarda il primo accordo a sinistra…",
     pl: "Posłuchaj akordu i spójrz na pierwszy akord z lewej…",
     uk: "Слухай акорд і дивись на перший акорд ліворуч…",
-    ur: "کارڈ سنیں اور بائیں جانب پہلے کارڈ پر نظر رکھیں…",
+    ur: "کورڈ سنیں اور بائیں جانب پہلے کورڈ پر نظر رکھیں…",
     tr: "Akoru dinle ve soldaki ilk akora bak…",
     ar: "استمع إلى التآلف وانظر إلى التآلف الأول على اليسار…",
     nl: "Luister naar het akkoord & kijk naar het eerste akkoord links…",
@@ -8119,7 +8119,7 @@ registerColocatedPhrases({
     no: "Hør akkorden og se på den første akkorden til venstre…"
   },
   "Weiter so – welche Töne fehlen noch?": {
-    fr: "Continuez – quelles notes manquent encore ?",
+    fr: "Continue – quelles notes manquent encore ?",
     es: "Sigue: ¿qué notas faltan todavía?",
     it: "Avanti così — quali note mancano ancora?",
     pl: "Tak trzymaj – których dźwięków jeszcze brakuje?",
@@ -8132,7 +8132,7 @@ registerColocatedPhrases({
     no: "Fortsett slik – hvilke toner mangler fortsatt?"
   },
   "Lies den Rhythmus mit – nach dem Vorzähler tippst du ihn zum Metronom": {
-    fr: "Lisez le rythme – après le décompte, tapez-le avec le métronome",
+    fr: "Lis le rythme – après le décompte, tape-le avec le métronome",
     es: "Lee el ritmo: tras la cuenta previa, tócalo con el metrónomo",
     it: "Segui il ritmo — dopo il conteggio, battilo a tempo col metronomo",
     pl: "Czytaj rytm – po odliczaniu wystukaj go z metronomem",
@@ -8158,7 +8158,7 @@ registerColocatedPhrases({
     no: "Gjør deg klar – start på eneren!"
   },
   "Blindflug: Jetzt vom Blatt tappen!": {
-    fr: "Mode aveugle : tapez à vue maintenant !",
+    fr: "Mode aveugle : tape à vue maintenant !",
     es: "Modo a ciegas: ¡toca a primera vista ahora!",
     it: "Alla cieca: ora batti a prima vista!",
     pl: "Na ślepo: wystukaj teraz z nut!",
@@ -8171,7 +8171,7 @@ registerColocatedPhrases({
     no: "Blindflyging: Klapp fra notene nå!"
   },
   "Jetzt vom Blatt tappen!": {
-    fr: "Tapez à vue maintenant !",
+    fr: "Tape à vue maintenant !",
     es: "¡Toca a primera vista ahora!",
     it: "Ora batti a prima vista!",
     pl: "Teraz wystukaj z nut!",
@@ -8202,7 +8202,7 @@ registerColocatedPhrases({
     it: "Accordi • {clef}",
     pl: "Akordy • {clef}",
     uk: "Акорди • {clef}",
-    ur: "کارڈز • {clef}",
+    ur: "کورڈز • {clef}",
     tr: "Akorlar • {clef}",
     ar: "التآلفات • {clef}",
     nl: "Akkoorden • {clef}",
@@ -8215,7 +8215,7 @@ registerColocatedPhrases({
     it: "NOTA DELL’ACCORDO {found}/{total}",
     pl: "DŹWIĘK AKORDU {found}/{total}",
     uk: "ЗВУК АКОРДУ {found}/{total}",
-    ur: "کارڈ نوٹ {found}/{total}",
+    ur: "کورڈ نوٹ {found}/{total}",
     tr: "AKOR SESİ {found}/{total}",
     ar: "نغمة التآلف {found}/{total}",
     nl: "AKKOORDTOON {found}/{total}",
@@ -8223,7 +8223,7 @@ registerColocatedPhrases({
     no: "AKKORDTONE {found}/{total}"
   },
   "Tippe den notierten Rhythmus im {m}-Takt zum Metronom.": {
-    fr: "Tapez le rythme écrit en {m} avec le métronome.",
+    fr: "Tape le rythme écrit en {m} avec le métronome.",
     es: "Toca el ritmo escrito en {m} con el metrónomo.",
     it: "Batti il ritmo scritto in {m} a tempo col metronomo.",
     pl: "Wystukaj zapisany rytm w metrum {m} z metronomem.",
@@ -8262,7 +8262,7 @@ registerColocatedPhrases({
     no: "Tonika (i)"
   },
   "Sing mit!": {
-    fr: "Chantez avec nous !",
+    fr: "Chante avec nous !",
     es: "¡Canta con nosotros!",
     it: "Canta anche tu!",
     pl: "Śpiewaj z nami!",
@@ -8275,7 +8275,7 @@ registerColocatedPhrases({
     no: "Syng med!"
   },
   "Summ beide Töne nach, bevor du antwortest – deine Stimme spürt den Abstand oft schneller als der Kopf.": {
-    fr: "Fredonnez les deux notes avant de répondre – votre voix sent souvent l’écart plus vite que votre tête.",
+    fr: "Fredonne les deux notes avant de répondre – ta voix sent souvent l’écart plus vite que ta tête.",
     es: "Tararea las dos notas antes de responder: tu voz suele sentir la distancia antes que tu cabeza.",
     it: "Canticchia entrambe le note prima di rispondere — spesso la tua voce sente la distanza prima della testa.",
     pl: "Zanuć oba dźwięki, zanim odpowiesz – twój głos często wyczuwa odległość szybciej niż głowa.",
@@ -8288,7 +8288,7 @@ registerColocatedPhrases({
     no: "Nynn begge tonene etter før du svarer – stemmen kjenner ofte avstanden raskere enn hodet."
   },
   "Sing beide Töne abwärts nach – stell dir dabei eine Treppe nach unten vor.": {
-    fr: "Chantez les deux notes en descendant – imaginez un escalier qui descend.",
+    fr: "Chante les deux notes en descendant – imagine un escalier qui descend.",
     es: "Canta las dos notas bajando: imagina una escalera que desciende.",
     it: "Canta entrambe le note scendendo — immagina una scala che scende.",
     pl: "Zaśpiewaj oba dźwięki w dół – wyobraź sobie schody prowadzące w dół.",
@@ -8301,7 +8301,7 @@ registerColocatedPhrases({
     no: "Syng begge tonene nedover etter – se for deg en trapp nedover."
   },
   "Summ erst den tiefen, dann den hohen Ton heraus – so wird aus dem Zusammenklang ein Schritt, den du singen kannst.": {
-    fr: "Fredonnez d’abord la note grave, puis la note aiguë – l’accord devient ainsi un pas que vous pouvez chanter.",
+    fr: "Fredonne d’abord la note grave, puis la note aiguë – l’accord devient ainsi un pas que tu peux chanter.",
     es: "Tararea primero la nota grave y luego la aguda: así el acorde se convierte en un paso que puedes cantar.",
     it: "Canticchia prima la nota grave e poi quella acuta — così il bicordo diventa un passo che puoi cantare.",
     pl: "Zanuć najpierw niższy, potem wyższy dźwięk – tak współbrzmienie zmienia się w krok, który możesz zaśpiewać.",
@@ -8314,7 +8314,7 @@ registerColocatedPhrases({
     no: "Nynn først den dype, så den høye tonen – da blir samklangen til et steg du kan synge."
   },
   "Summ den Grundton der Fläche mit und sing dann den Klavierton darüber – spür, wie weit deine Stimme springen muss.": {
-    fr: "Fredonnez la fondamentale de la nappe, puis chantez la note du piano par-dessus – sentez jusqu’où votre voix doit sauter.",
+    fr: "Fredonne la fondamentale de la nappe, puis chante la note du piano par-dessus – sens jusqu’où ta voix doit sauter.",
     es: "Tararea la fundamental del colchón y luego canta encima la nota del piano: siente cuánto tiene que saltar tu voz.",
     it: "Canticchia la fondamentale del tappeto e poi canta sopra la nota del pianoforte — senti quanto deve saltare la tua voce.",
     pl: "Nuć dźwięk podstawowy plamy, a potem zaśpiewaj nad nim dźwięk fortepianu – poczuj, jak daleko musi skoczyć twój głos.",
@@ -8327,7 +8327,7 @@ registerColocatedPhrases({
     no: "Nynn med på grunntonen i flaten og syng så pianotonen over – kjenn hvor langt stemmen må hoppe."
   },
   "Sing jeden Ton mit seiner Stufenzahl mit (1, 2, 3 …) – so verankert sich jede Stufe fest in deinem Ohr.": {
-    fr: "Chantez chaque note avec son numéro de degré (1, 2, 3 …) – chaque degré s’ancre ainsi solidement dans votre oreille.",
+    fr: "Chante chaque note avec son numéro de degré (1, 2, 3 …) – chaque degré s’ancre ainsi solidement dans ton oreille.",
     es: "Canta cada nota con su número de grado (1, 2, 3…): así cada grado se graba con firmeza en tu oído.",
     it: "Canta ogni nota con il suo numero di grado (1, 2, 3 …) — così ogni grado si fissa bene nel tuo orecchio.",
     pl: "Śpiewaj każdy dźwięk z numerem stopnia (1, 2, 3 …) – tak każdy stopień mocno zakotwiczy się w twoim uchu.",
@@ -8340,7 +8340,7 @@ registerColocatedPhrases({
     no: "Syng med på hver tone med trinntallet (1, 2, 3 …) – slik fester hvert trinn seg i øret ditt."
   },
   "Sing jeden Ton mit seinem Namen mit (Do, Re, Mi …) – so verankert sich jede Stufe fest in deinem Ohr.": {
-    fr: "Chantez chaque note avec son nom (Do, Ré, Mi …) – chaque degré s’ancre ainsi solidement dans votre oreille.",
+    fr: "Chante chaque note avec son nom (Do, Ré, Mi …) – chaque degré s’ancre ainsi solidement dans ton oreille.",
     es: "Canta cada nota con su nombre (Do, Re, Mi…): así cada grado se graba con firmeza en tu oído.",
     it: "Canta ogni nota con il suo nome (Do, Re, Mi …) — così ogni grado si fissa bene nel tuo orecchio.",
     pl: "Śpiewaj każdy dźwięk z jego nazwą (Do, Re, Mi …) – tak każdy stopień mocno zakotwiczy się w twoim uchu.",
@@ -8405,7 +8405,7 @@ registerColocatedPhrases({
     no: "Strykere ➔ Piano"
   },
   "Welches Intervall hörst du über der Fläche?": {
-    fr: "Quel intervalle entendez-vous sur la nappe ?",
+    fr: "Quel intervalle entends-tu sur la nappe ?",
     es: "¿Qué intervalo oyes sobre el colchón?",
     it: "Quale intervallo senti sopra il tappeto?",
     pl: "Jaki interwał słyszysz nad plamą?",
@@ -8431,7 +8431,7 @@ registerColocatedPhrases({
     no: "Pianointervall"
   },
   "Höre den Ton & schau auf die erste Note links…": {
-    fr: "Écoutez le son et lisez la première note à gauche…",
+    fr: "Écoute le son et lis la première note à gauche…",
     es: "Escucha el sonido y lee la primera nota de la izquierda…",
     it: "Ascolta la nota e guarda la prima nota a sinistra…",
     pl: "Posłuchaj dźwięku i spójrz na pierwszą nutę z lewej…",
@@ -9128,7 +9128,7 @@ registerColocatedPhrases({
     it: "Due note suonano in sequenza verso l’alto dalla nota di partenza",
     pl: "Dwa dźwięki grane kolejno w górę od dźwięku wyjściowego",
     uk: "Дві ноти звучать послідовно вгору від початкового тону",
-    ur: "بنیادی سُر سے اوپر کی طرف یکے بعد دیگرے دو سُر بجتے ہیں",
+    ur: "ابتدائی سُر سے اوپر کی طرف یکے بعد دیگرے دو سُر بجتے ہیں",
     tr: "Başlangıç sesinden yukarı doğru art arda iki ses çalar",
     ar: "تُعزف نغمتان متتاليتان صعودًا من نغمة البداية",
     nl: "Twee tonen klinken na elkaar, vanaf de begintoon omhoog",
@@ -9141,7 +9141,7 @@ registerColocatedPhrases({
     it: "Due note suonano in sequenza verso il basso dalla nota di partenza",
     pl: "Dwa dźwięki grane kolejno w dół od dźwięku wyjściowego",
     uk: "Дві ноти звучать послідовно вниз від початкового тону",
-    ur: "بنیادی سُر سے نیچے کی طرف یکے بعد دیگرے دو سُر بجتے ہیں",
+    ur: "ابتدائی سُر سے نیچے کی طرف یکے بعد دیگرے دو سُر بجتے ہیں",
     tr: "Başlangıç sesinden aşağı doğru art arda iki ses çalar",
     ar: "تُعزف نغمتان متتاليتان هبوطًا من نغمة البداية",
     nl: "Twee tonen klinken na elkaar, vanaf de begintoon omlaag",
@@ -9409,7 +9409,7 @@ registerColocatedPhrases({
     no: "3. Omfang / utsnitt:"
   },
   "4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):": {
-    fr: "4. Intervalles actifs (touchez pour activer/désactiver, de 2 à 8) :",
+    fr: "4. Intervalles actifs (touche pour activer/désactiver, de 2 à 8) :",
     es: "4. Intervalos activos (toca para activar/desactivar, de 2 a 8):",
     it: "4. Intervalli attivi (tocca per attivare/disattivare, da 2 a 8):",
     pl: "4. Aktywne interwały (dotknij, aby włączyć/wyłączyć, od 2 do 8):",
@@ -9708,12 +9708,12 @@ registerColocatedPhrases({
     no: "Hel skala, mellomleie, fast toneart C-dur"
   },
   "Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur": {
-    fr: "Écoutez la cadence majeure (I–vi–IV–V) et identifiez le degré joué sur le clavier",
+    fr: "Écoute la cadence majeure (I–vi–IV–V) et identifie le degré joué sur le clavier",
     es: "Escucha la cadencia mayor (I–vi–IV–V) e identifica el grado tocado en el teclado",
     it: "Ascolta la cadenza maggiore (I–vi–IV–V) e riconosci il grado suonato sulla tastiera",
     pl: "Posłuchaj kadencji dur (I–vi–IV–V) i wskaż usłyszany stopień na klawiaturze",
     uk: "Прослухай мажорну каденцію (I–vi–IV–V) і знайди зіграний ступінь на клавіатурі",
-    ur: "میجر کیڈینس (I–vi–IV–V) سنیں اور کی بورڈ پر بجائے گئے درجے کی شناخت کریں",
+    ur: "میجر کیڈنس (I–vi–IV–V) سنیں اور کی بورڈ پر بجائے گئے درجے کی شناخت کریں",
     tr: "Majör kadansı (I–vi–IV–V) dinle ve çalınan dereceyi klavyede tanı",
     ar: "استمع إلى القفلة الكبيرة (I–vi–IV–V) وميّز الدرجة المعزوفة على لوحة المفاتيح",
     nl: "Luister naar de majeurcadens (I–vi–IV–V) en herken de gespeelde toontrap op het klavier",
@@ -9721,12 +9721,12 @@ registerColocatedPhrases({
     no: "Hør durkadensen (I–vi–IV–V) og gjenkjenn det spilte tonetrinnet på klaviaturet"
   },
   "Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll": {
-    fr: "Écoutez la cadence mineure (i–VI–iv–V) et identifiez le degré joué en mineur naturel",
+    fr: "Écoute la cadence mineure (i–VI–iv–V) et identifie le degré joué en mineur naturel",
     es: "Escucha la cadencia menor (i–VI–iv–V) e identifica el grado en menor natural",
     it: "Ascolta la cadenza minore (i–VI–iv–V) e riconosci il grado in minore naturale",
     pl: "Posłuchaj kadencji moll (i–VI–iv–V) i wskaż stopień w skali moll naturalnej",
     uk: "Прослухай мінорну каденцію (i–VI–iv–V) і знайди ступінь у натуральному мінорі",
-    ur: "مائنر کیڈینس (i–VI–iv–V) سنیں اور نیچرل مائنر میں سُر پہچانیں",
+    ur: "مائنر کیڈنس (i–VI–iv–V) سنیں اور نیچرل مائنر میں سُر پہچانیں",
     tr: "Minör kadansı (i–VI–iv–V) dinle ve çalınan dereceyi Doğal Minör'de tanı",
     ar: "استمع إلى القفلة الصغيرة (i–VI–iv–V) وميّز الدرجة المعزوفة في السلم الصغير الطبيعي",
     nl: "Luister naar de mineurcadens (i–VI–iv–V) en herken de gespeelde toontrap in natuurlijk mineur",
@@ -10215,7 +10215,7 @@ registerColocatedPhrases({
     no: "Nedre halvdel (Do–Fa)"
   },
   "Wähle beliebige Dur- oder Moll-Tonart, Tonraum & Oktavlage frei – auch direkt in der Übung jederzeit anpassbar": {
-    fr: "Choisissez librement tonalité majeure ou mineure, étendue et octave — modifiable à tout moment dans l’exercice",
+    fr: "Choisis librement tonalité majeure ou mineure, étendue et octave — modifiable à tout moment dans l’exercice",
     es: "Elige libremente cualquier tonalidad mayor o menor, rango y octava — también ajustable dentro del ejercicio",
     it: "Scegli liberamente qualsiasi tonalità maggiore o minore, estensione e ottava – modificabile in ogni momento nell’esercizio",
     pl: "Wybierz dowolną tonację dur lub moll, zakres i oktawę — do zmiany także w trakcie ćwiczenia",
@@ -10267,7 +10267,7 @@ registerColocatedPhrases({
     no: "flere okt."
   },
   "Wähle einen Aufgabentyp": {
-    fr: "Choisissez un type d’exercice",
+    fr: "Choisis un type d’exercice",
     es: "Elige un tipo de ejercicio",
     it: "Scegli un tipo di esercizio",
     pl: "Wybierz typ ćwiczenia",
@@ -10627,7 +10627,7 @@ registerColocatedPhrases({
     it: "Cadenze modali e giri d’accordi",
     pl: "Kadencje modalne i pętle akordów",
     uk: "Модальні каданси й акордові петлі",
-    ur: "موڈل کیڈینسز اور کارڈ لوپس",
+    ur: "موڈل کیڈنسز اور کورڈ لوپس",
     tr: "Modal kadanslar ve akor sarkacı",
     ar: "القفلات النمطية والتأرجح التآلفي",
     nl: "Modale cadensen & akkoordpendels",
@@ -10661,7 +10661,7 @@ registerColocatedPhrases({
     no: "Velg toneart / faste fortegn"
   },
   "Lege fest, ob Tonarten mit Vorzeichen am Notenanfang stehen sollen – gilt auch für alle Schlüssel-Übungen.": {
-    fr: "Définissez si une armure apparaît au début de la portée — s’applique aussi à tous les exercices de clés.",
+    fr: "Définis si une armure apparaît au début de la portée — s’applique aussi à tous les exercices de clés.",
     es: "Define si debe aparecer una armadura al inicio del pentagrama — también se aplica a todas las claves.",
     it: "Scegli se mostrare l’armatura di chiave all’inizio del pentagramma – vale anche per tutti gli esercizi sulle chiavi.",
     pl: "Ustal znaki przykluczowe na początku pięciolinii — obowiązuje też we wszystkich ćwiczeniach kluczy.",
@@ -10713,7 +10713,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Kadens"
   },
   "Höre die 4 Takte der Kadenz, erkenne die fehlende Akkordstufe und tippe sie unten an.": {
-    fr: "Écoutez les 4 mesures de la cadence, reconnaissez le degré manquant et touchez-le en bas.",
+    fr: "Écoute les 4 mesures de la cadence, reconnais le degré manquant et touche-le en bas.",
     es: "Escucha los 4 compases de la cadencia, reconoce el grado que falta y tócalo abajo.",
     it: "Ascolta le 4 battute della cadenza, riconosci il grado mancante e toccalo qui sotto.",
     pl: "Posłuchaj 4 taktów kadencji, rozpoznaj brakujący stopień akordu i dotknij go poniżej.",
@@ -10726,7 +10726,7 @@ registerColocatedPhrases({
     no: "Hør på de 4 taktene i kadensen, kjenn igjen det manglende akkordtrinnet og trykk på det nederst."
   },
   "Hör zu: Die 4 Takte laufen oben mit – achte besonders auf den markierten Zieltakt.": {
-    fr: "Écoutez : les 4 mesures défilent en haut — concentrez-vous sur la mesure cible.",
+    fr: "Écoute : les 4 mesures défilent en haut — concentre-toi sur la mesure cible.",
     es: "Escucha: los 4 compases avanzan arriba — concéntrate en el compás marcado.",
     it: "Ascolta: le 4 battute scorrono in alto – fai attenzione alla battuta evidenziata.",
     pl: "Posłuchaj: 4 takty przesuwają się u góry — zwróć uwagę na wyróżniony takt docelowy.",
@@ -10739,7 +10739,7 @@ registerColocatedPhrases({
     no: "Lytt: De 4 taktene går øverst – følg ekstra godt med på den markerte måltakten."
   },
   "Das war {lbl}! Tippe genau auf diese Kachel, um zu lösen.": {
-    fr: "C’était {lbl} ! Touchez cette case pour répondre.",
+    fr: "C’était {lbl} ! Touche cette case pour répondre.",
     es: "¡Era {lbl}! Toca esta casilla para responder.",
     it: "Era {lbl}! Tocca proprio questa casella per rispondere.",
     pl: "To było {lbl}! Dotknij tego kafelka, aby odpowiedzieć.",
@@ -10765,7 +10765,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Intervaller"
   },
   "Vergleiche den Abstand zwischen den beiden Tönen und wähle unten das passende Intervall.": {
-    fr: "Comparez l’écart entre les deux notes et choisissez l’intervalle correspondant en bas.",
+    fr: "Compare l’écart entre les deux notes et choisis l’intervalle correspondant en bas.",
     es: "Compara la distancia entre ambas notas y elige el intervalo correspondiente abajo.",
     it: "Confronta la distanza tra le due note e scegli qui sotto l’intervallo corrispondente.",
     pl: "Porównaj odległość między dwoma dźwiękami i wybierz pasujący interwał poniżej.",
@@ -10778,7 +10778,7 @@ registerColocatedPhrases({
     no: "Sammenlign avstanden mellom de to tonene og velg intervallet som passer nederst."
   },
   "Hör zu: Erst der Ausgangston, dann der Zielton – achte auf den Abstand dazwischen.": {
-    fr: "Écoutez : notez l’écart entre la note de départ et la note cible.",
+    fr: "Écoute : note l’écart entre la note de départ et la note cible.",
     es: "Escucha: fíjate en la distancia entre la nota de partida y la nota objetivo.",
     it: "Ascolta: prima la nota di partenza, poi la nota obiettivo – fai attenzione alla distanza tra le due.",
     pl: "Posłuchaj: zwróć uwagę na odległość między dźwiękiem wyjściowym a docelowym.",
@@ -10809,7 +10809,7 @@ registerColocatedPhrases({
     it: "Come funziona: Accordi",
     pl: "Jak to działa: Akordy",
     uk: "Як це працює: Акорди",
-    ur: "یہ کیسے کام کرتا ہے: کارڈز",
+    ur: "یہ کیسے کام کرتا ہے: کورڈز",
     tr: "Nasıl çalışır: Akorlar",
     ar: "كيف يعمل تمرين: التآلفات",
     nl: "Zo werkt het: Akkoorden",
@@ -10817,12 +10817,12 @@ registerColocatedPhrases({
     no: "Slik fungerer: Akkorder"
   },
   "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.": {
-    fr: "Écoutez la couleur ou le renversement de l’accord et choisissez le bon type en bas.",
+    fr: "Écoute la couleur ou le renversement de l’accord et choisis le bon type en bas.",
     es: "Escucha la sonoridad o la inversión del acorde y elige el tipo correspondiente abajo.",
     it: "Ascolta il colore o il rivolto dell’accordo e scegli qui sotto il tipo corretto.",
     pl: "Posłuchaj brzmienia lub przewrotu akordu i wybierz odpowiedni typ poniżej.",
     uk: "Послухай звучання або обернення акорду та обери відповідний тип нижче.",
-    ur: "کارڈ کا رنگ یا انورژن سنیں اور نیچے درست قسم چنیں۔",
+    ur: "کورڈ کا رنگ یا انورژن سنیں اور نیچے درست قسم چنیں۔",
     tr: "Akorun tınısını veya konumunu dinle ve alttan uygun türü seç.",
     ar: "استمع إلى صوت التآلف أو وضعه واختر النوع المناسب بالأسفل.",
     nl: "Luister naar de klank of ligging van het akkoord en kies onderaan de juiste soort.",
@@ -10830,7 +10830,7 @@ registerColocatedPhrases({
     no: "Hør på klangen eller leiet til akkorden og velg typen som passer nederst."
   },
   "Hör zu: Achte auf den Gesamtklang (hell, dunkel, gespannt) und den tiefsten Ton.": {
-    fr: "Écoutez : prêtez attention à la couleur globale (clair, sombre, tendu) et à la basse.",
+    fr: "Écoute : prête attention à la couleur globale (clair, sombre, tendu) et à la basse.",
     es: "Escucha: presta atención al color general (brillante, oscuro, tenso) y al bajo.",
     it: "Ascolta: fai attenzione al suono d’insieme (chiaro, scuro, teso) e alla nota più grave.",
     pl: "Posłuchaj: zwróć uwagę na ogólne brzmienie (jasne, ciemne, napięte) i dźwięk basowy.",
@@ -10843,12 +10843,12 @@ registerColocatedPhrases({
     no: "Lytt: Legg merke til helhetsklangen (lys, mørk, spent) og den dypeste tonen."
   },
   "Dieser Akkord ist {lbl} – wähle unten die markierte Kachel.": {
-    fr: "Cet accord est {lbl} — sélectionnez la case mise en évidence en bas.",
+    fr: "Cet accord est {lbl} — sélectionne la case mise en évidence en bas.",
     es: "Este acorde es {lbl} — selecciona la casilla resaltada abajo.",
     it: "Questo accordo è {lbl} – seleziona qui sotto la casella evidenziata.",
     pl: "Ten akord to {lbl} — wybierz podświetlony kafelek poniżej.",
     uk: "Цей акорд — {lbl}, обери підсвічену плитку нижче.",
-    ur: "یہ کارڈ {lbl} ہے — نیچے نمایاں ٹائل چنیں۔",
+    ur: "یہ کورڈ {lbl} ہے — نیچے نمایاں ٹائل چنیں۔",
     tr: "Bu akor {lbl} – alttan işaretli kartı seç.",
     ar: "هذا التآلف هو {lbl} – اختر البطاقة المحددة بالأسفل.",
     nl: "Dit akkoord is {lbl} – kies onderaan de gemarkeerde tegel.",
@@ -10869,7 +10869,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Skalaer og modi"
   },
   "Der Grundton gibt dir Halt – erkenne am typischen Charakterton den Modus und tippe ihn an.": {
-    fr: "La fondamentale vous ancre — reconnaissez le mode à sa note typique et touchez-le.",
+    fr: "La fondamentale t’ancre — reconnais le mode à sa note typique et touche-le.",
     es: "La tónica te da referencia — reconoce el modo por su nota característica y tócalo.",
     it: "La tonica ti fa da riferimento – riconosci il modo dalla sua nota caratteristica e toccalo.",
     pl: "Dźwięk podstawowy daje oparcie — rozpoznaj tryb po nucie charakterystycznej i dotknij go.",
@@ -10882,7 +10882,7 @@ registerColocatedPhrases({
     no: "Grunntonen gir deg feste – kjenn igjen modusen på den karakteristiske tonen og trykk på den."
   },
   "Hör zu: Achte auf die besondere Klangfarbe über dem Grundton.": {
-    fr: "Écoutez : concentrez-vous sur la couleur caractéristique au-dessus de la fondamentale.",
+    fr: "Écoute : concentre-toi sur la couleur caractéristique au-dessus de la fondamentale.",
     es: "Escucha: fíjate en el color característico sobre la tónica.",
     it: "Ascolta: fai attenzione al colore caratteristico sopra la tonica.",
     pl: "Posłuchaj: skup się na charakterystycznym zabarwieniu nad dźwiękiem podstawowym.",
@@ -10895,7 +10895,7 @@ registerColocatedPhrases({
     no: "Lytt: Legg merke til den spesielle klangfargen over grunntonen."
   },
   "Diese Klangfarbe gehört zu {lbl} – tippe unten auf die hervorgehobene Kachel.": {
-    fr: "Cette couleur correspond à {lbl} — touchez la case mise en évidence en bas.",
+    fr: "Cette couleur correspond à {lbl} — touche la case mise en évidence en bas.",
     es: "Ese color pertenece a {lbl} — toca la casilla resaltada abajo.",
     it: "Questo colore appartiene a {lbl} – tocca qui sotto la casella evidenziata.",
     pl: "To brzmienie należy do {lbl} — dotknij podświetlonego kafelka poniżej.",
@@ -10921,7 +10921,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Solfège"
   },
   "Erst hörst du die Tonart-Kadenz, dann einen einzelnen Zielton – tippe seine Taste auf der Klaviatur.": {
-    fr: "Vous entendez d’abord la cadence de la tonalité, puis une note cible — touchez sa touche au clavier.",
+    fr: "Tu entends d’abord la cadence de la tonalité, puis une note cible — appuie sur sa touche au clavier.",
     es: "Primero escuchas la cadencia de la tonalidad y luego una nota objetivo — toca su tecla en el teclado.",
     it: "Prima ascolti la cadenza della tonalità, poi una singola nota obiettivo – tocca il suo tasto sulla tastiera.",
     pl: "Najpierw słyszysz kadencję tonacji, potem pojedynczy dźwięk — dotknij jego klawisza na klawiaturze.",
@@ -10934,7 +10934,7 @@ registerColocatedPhrases({
     no: "Først hører du toneart-kadensen, så én enkelt måltone – trykk på tangenten dens på klaviaturet."
   },
   "Hör zu: Die Kadenz verankert Do – merk dir danach genau den einzelnen Zielton.": {
-    fr: "Écoutez : la cadence ancre Do — mémorisez ensuite la note cible unique.",
+    fr: "Écoute : la cadence ancre Do — mémorise ensuite la note cible unique.",
     es: "Escucha: la cadencia fija Do — después memoriza con precisión la nota objetivo.",
     it: "Ascolta: la cadenza fissa il Do – poi memorizza bene la singola nota obiettivo.",
     pl: "Posłuchaj: kadencja utrwala Do — potem zapamiętaj dokładnie pojedynczy dźwięk.",
@@ -10973,7 +10973,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Melodi"
   },
   "Höre die kurze Melodie und spiele sie anschließend Ton für Ton auf der Klaviatur nach.": {
-    fr: "Écoutez la courte mélodie, puis rejouez-la note par note sur le clavier.",
+    fr: "Écoute la courte mélodie, puis rejoue-la note par note sur le clavier.",
     es: "Escucha la breve melodía y luego tócala nota a nota en el teclado.",
     it: "Ascolta la breve melodia e poi risuonala nota per nota sulla tastiera.",
     pl: "Posłuchaj krótkiej melodii, a następnie zagraj ją dźwięk po dźwięku na klawiaturze.",
@@ -10986,7 +10986,7 @@ registerColocatedPhrases({
     no: "Hør på den korte melodien og spill den deretter tone for tone etter på klaviaturet."
   },
   "Hör zu: Die Töne laufen oben der Reihe nach durch.": {
-    fr: "Écoutez : les notes défilent dans l’ordre en haut.",
+    fr: "Écoute : les notes défilent dans l’ordre en haut.",
     es: "Escucha: las notas avanzan en orden arriba.",
     it: "Ascolta: le note scorrono in ordine qui sopra.",
     pl: "Posłuchaj: dźwięki przesuwają się kolejno u góry.",
@@ -11025,7 +11025,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Melodidiktat"
   },
   "Wähle für jeden Ton der Melodie sowohl die richtige Klaviatur-Taste als auch den Notenwert.": {
-    fr: "Pour chaque note de la mélodie, choisissez la bonne touche du clavier et la bonne valeur rythmique.",
+    fr: "Pour chaque note de la mélodie, choisis la bonne touche du clavier et la bonne valeur rythmique.",
     es: "Para cada nota de la melodía, elige tanto la tecla correcta como la figura rítmica.",
     it: "Per ogni nota della melodia scegli sia il tasto corretto sulla tastiera sia il valore ritmico.",
     pl: "Dla każdego dźwięku melodii wybierz zarówno właściwy klawisz, jak i wartość rytmiczną.",
@@ -11038,7 +11038,7 @@ registerColocatedPhrases({
     no: "Velg både riktig tangent på klaviaturet og riktig noteverdi for hver tone i melodien."
   },
   "Hör zu: Merke dir Melodieverlauf und Rhythmus der Phrase.": {
-    fr: "Écoutez : mémorisez la courbe mélodique et le rythme de la phrase.",
+    fr: "Écoute : mémorise la courbe mélodique et le rythme de la phrase.",
     es: "Escucha: memoriza tanto el contorno melódico como el ritmo de la frase.",
     it: "Ascolta: memorizza sia l’andamento melodico sia il ritmo della frase.",
     pl: "Posłuchaj: zapamiętaj linię melodyczną i rytm frazy.",
@@ -11051,7 +11051,7 @@ registerColocatedPhrases({
     no: "Lytt: Husk både melodilinjen og rytmen i frasen."
   },
   "Pro Platz erst Taste antippen, dann den passenden Notenwert wählen – schon rückt der nächste Ton nach.": {
-    fr: "Pour chaque position, touchez la touche puis la valeur rythmique pour passer à la note suivante.",
+    fr: "Pour chaque position, appuie sur la touche puis la valeur rythmique pour passer à la note suivante.",
     es: "En cada posición, toca la tecla y elige la figura rítmica para pasar a la siguiente nota.",
     it: "Per ogni posizione tocca prima il tasto, poi scegli il valore ritmico giusto – e si passa alla nota successiva.",
     pl: "Dla każdego miejsca wybierz klawisz i wartość nuty, aby przejść do kolejnego dźwięku.",
@@ -11077,7 +11077,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Rytmediktat"
   },
   "Höre den 4-Schlag-Rhythmus und setze unten für jede Zählzeit das passende Notenbild ein.": {
-    fr: "Écoutez le rythme sur 4 temps et choisissez en bas la figure correspondant à chaque temps.",
+    fr: "Écoute le rythme sur 4 temps et choisis en bas la figure correspondant à chaque temps.",
     es: "Escucha el ritmo de 4 tiempos y coloca abajo la figura rítmica de cada pulso.",
     it: "Ascolta il ritmo di 4 battiti e inserisci qui sotto la figura ritmica giusta per ogni tempo.",
     pl: "Posłuchaj 4-miarowego rytmu i wybierz poniżej pasującą figurę dla każdego uderzenia.",
@@ -11090,7 +11090,7 @@ registerColocatedPhrases({
     no: "Hør på 4-slagsrytmen og sett inn notebildet som passer for hvert slag nederst."
   },
   "Hör zu: Nach dem Einzähler erklingt das Muster über 4 Zählzeiten.": {
-    fr: "Écoutez : après le décompte, le motif joue sur 4 temps.",
+    fr: "Écoute : après le décompte, le motif joue sur 4 temps.",
     es: "Escucha: tras la cuenta previa suena el patrón de 4 tiempos.",
     it: "Ascolta: dopo il conteggio iniziale suona il pattern su 4 tempi.",
     pl: "Posłuchaj: po odliczeniu rozbrzmiewa wzór na 4 uderzenia.",
@@ -11129,7 +11129,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Klappe rytme"
   },
   "Nach dem Einzähler hörst du das Muster – danach klopfst du es exakt im Takt auf das Pad.": {
-    fr: "Après le décompte, vous entendez le motif — puis vous le frappez en rythme sur le pad.",
+    fr: "Après le décompte, tu entends le motif — puis tu le frappes en rythme sur le pad.",
     es: "Tras la cuenta previa escuchas el patrón — luego lo marcas a tiempo sobre el pad.",
     it: "Dopo il conteggio iniziale ascolti il pattern – poi lo batti esattamente a tempo sul pad.",
     pl: "Po odliczeniu słyszysz wzór — potem wyklaskujesz go dokładnie w rytmie na padzie.",
@@ -11142,7 +11142,7 @@ registerColocatedPhrases({
     no: "Etter inntellingen hører du mønsteret – deretter klapper du det nøyaktig i takt på paden."
   },
   "Hör zu & schau aufs Pad: Erst der Einzähler, dann blitzt das Pad genau auf jedem Ziel-Schlag auf.": {
-    fr: "Écoutez et regardez le pad : après le décompte, le pad s’allume exactement sur chaque coup.",
+    fr: "Écoute et regarde le pad : après le décompte, le pad s’allume exactement sur chaque coup.",
     es: "Escucha y mira el pad: tras la cuenta, el pad destella exactamente en cada golpe.",
     it: "Ascolta e guarda il pad: prima il conteggio iniziale, poi il pad lampeggia esattamente su ogni colpo.",
     pl: "Słuchaj i patrz na pad: po odliczeniu pad błyska dokładnie na każde uderzenie.",
@@ -11155,7 +11155,7 @@ registerColocatedPhrases({
     no: "Lytt og se på paden: Først inntelling, så blinker paden nøyaktig på hvert målslag."
   },
   "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!": {
-    fr: "Regardez bien : on frappe le pad à chaque éclair !",
+    fr: "Regarde bien : on frappe le pad à chaque éclair !",
     es: "¡Fíjate bien: se toca el pad cada vez que destella!",
     it: "Guarda bene: ogni volta che il pad lampeggia, si batte!",
     pl: "Patrz uważnie: uderzamy w pad za każdym razem, gdy błyśnie!",
@@ -11181,7 +11181,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Taktart og groove"
   },
   "Achte auf den betonten ersten Schlag und das Grundmuster – wähle dann unten die passende Kachel.": {
-    fr: "Repérez le premier temps accentué et le groove — choisissez ensuite la bonne case en bas.",
+    fr: "Repère le premier temps accentué et le groove — choisis ensuite la bonne case en bas.",
     es: "Fíjate en el primer tiempo acentuado y el patrón — luego elige la casilla adecuada abajo.",
     it: "Fai attenzione al primo battito accentato e al pattern di base – poi scegli qui sotto la casella giusta.",
     pl: "Zwróć uwagę na akcentowaną jedynkę i puls — potem wybierz odpowiedni kafelek poniżej.",
@@ -11194,7 +11194,7 @@ registerColocatedPhrases({
     no: "Legg merke til det betonte første slaget og grunnmønsteret – velg deretter ruten som passer nederst."
   },
   "Hör zu: Zähle leise bis zur nächsten betonten Eins mit.": {
-    fr: "Écoutez : comptez doucement jusqu’au prochain temps fort.",
+    fr: "Écoute : compte doucement jusqu’au prochain temps fort.",
     es: "Escucha: cuenta en voz baja hasta el siguiente tiempo fuerte.",
     it: "Ascolta: conta sottovoce fino al prossimo tempo forte.",
     pl: "Posłuchaj: licz cicho do kolejnej akcentowanej jedynki.",
@@ -11207,7 +11207,7 @@ registerColocatedPhrases({
     no: "Lytt: Tell stille med frem til neste betonte ener."
   },
   "Das gehörte Muster ist {lbl} – tippe unten auf diese Kachel.": {
-    fr: "Le motif entendu est {lbl} — touchez cette case en bas.",
+    fr: "Le motif entendu est {lbl} — touche cette case en bas.",
     es: "El patrón escuchado es {lbl} — toca esta casilla abajo.",
     it: "Il pattern ascoltato è {lbl} – tocca questa casella qui sotto.",
     pl: "Usłyszany wzór to {lbl} — dotknij tego kafelka poniżej.",
@@ -11233,7 +11233,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Notelesing"
   },
   "Lies immer die vorderste markierte Note links im Notensystem ab und tippe die passende Taste.": {
-    fr: "Lisez toujours la note mise en évidence tout à gauche et touchez la touche correspondante.",
+    fr: "Lis toujours la note mise en évidence tout à gauche et appuie sur la touche correspondante.",
     es: "Lee siempre la nota resaltada más a la izquierda del pentagrama y toca su tecla.",
     it: "Leggi sempre la prima nota evidenziata a sinistra sul pentagramma e tocca il tasto corrispondente.",
     pl: "Czytaj zawsze pierwszą wyróżnioną nutę po lewej na pięciolinii i dotknij właściwego klawisza.",
@@ -11246,7 +11246,7 @@ registerColocatedPhrases({
     no: "Les alltid den fremste markerte noten til venstre i notesystemet og trykk på tangenten som passer."
   },
   "Schau auf die erste Note links im System (inklusive Vorzeichen).": {
-    fr: "Regardez la première note à gauche sur la portée (armure et altérations comprises).",
+    fr: "Regarde la première note à gauche sur la portée (armure et altérations comprises).",
     es: "Observa la primera nota a la izquierda del pentagrama (incluyendo alteraciones).",
     it: "Guarda la prima nota a sinistra sul pentagramma (incluse le alterazioni).",
     pl: "Spójrz na pierwszą nutę po lewej na pięciolinii (wraz ze znakami chromatycznymi).",
@@ -11259,7 +11259,7 @@ registerColocatedPhrases({
     no: "Se på den første noten til venstre i systemet (inkludert fortegn)."
   },
   "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.": {
-    fr: "Cette note est {lbl} — touchez la touche marquée et la note suivante avance.",
+    fr: "Cette note est {lbl} — appuie sur la touche marquée et la note suivante avance.",
     es: "Esta nota es {lbl} — toca la tecla marcada y avanzará la siguiente nota.",
     it: "Questa nota è {lbl} – tocca il tasto evidenziato e avanza la nota successiva.",
     pl: "Ta nuta to {lbl} — dotknij zaznaczonego klawisza, a pojawi się kolejna nuta.",
@@ -11277,7 +11277,7 @@ registerColocatedPhrases({
     it: "Come funziona: Lettura degli accordi",
     pl: "Jak to działa: Czytanie akordów",
     uk: "Як це працює: Читання акордів",
-    ur: "یہ کیسے کام کرتا ہے: کارڈز پڑھنا",
+    ur: "یہ کیسے کام کرتا ہے: کورڈز پڑھنا",
     tr: "Nasıl çalışır: Akor okuma",
     ar: "كيف يعمل تمرين: قراءة التآلفات",
     nl: "Zo werkt het: Akkoorden lezen",
@@ -11285,12 +11285,12 @@ registerColocatedPhrases({
     no: "Slik fungerer: Lese akkorder"
   },
   "Lies den vordersten Akkord im Notensystem von unten nach oben und wähle die passende Kachel.": {
-    fr: "Lisez l’accord le plus à gauche de bas en haut et choisissez la case correspondante.",
+    fr: "Lis l’accord le plus à gauche de bas en haut et choisis la case correspondante.",
     es: "Lee el acorde más a la izquierda de abajo arriba y elige la casilla correspondiente.",
     it: "Leggi il primo accordo sul pentagramma dal basso verso l’alto e scegli la casella corrispondente.",
     pl: "Przeczytaj pierwszy akord od dołu do góry i wybierz odpowiedni kafelek.",
     uk: "Прочитай перший акорд знизу вгору та обери відповідну плитку.",
-    ur: "بائیں جانب سب سے پہلا کارڈ نیچے سے اوپر پڑھیں اور درست ٹائل چنیں۔",
+    ur: "بائیں جانب سب سے پہلا کورڈ نیچے سے اوپر پڑھیں اور درست ٹائل چنیں۔",
     tr: "Dizekteki en önde yer alan akoru aşağıdan yukarıya oku ve uygun kartı seç.",
     ar: "اقرأ التآلف الأول على المدرج الموسيقي من الأسفل إلى الأعلى واختر البطاقة المناسبة.",
     nl: "Lees het meest linkse akkoord op de notenbalk van onder naar boven en kies de juiste tegel.",
@@ -11298,12 +11298,12 @@ registerColocatedPhrases({
     no: "Les den fremste akkorden i notesystemet nedenfra og opp og velg ruten som passer."
   },
   "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.": {
-    fr: "Observez l’accord à gauche — fondamentale, tierce et intervalles déterminent la réponse.",
+    fr: "Observe l’accord à gauche — fondamentale, tierce et intervalles déterminent la réponse.",
     es: "Observa el acorde a la izquierda — fundamental, tercera e intervalos definen la respuesta.",
     it: "Guarda l’accordo evidenziato a sinistra – fondamentale, terza e colore determinano la risposta.",
     pl: "Spójrz na wyróżniony akord po lewej — prymy, tercja i interwały wyznaczają odpowiedź.",
     uk: "Подивись на виділений акорд ліворуч — тоніка, терція та інтервали визначають відповідь.",
-    ur: "بائیں جانب نمایاں کارڈ دیکھیں — بنیادی سُر، تیسرا سُر اور وقفے جواب بتاتے ہیں۔",
+    ur: "بائیں جانب نمایاں کورڈ دیکھیں — بنیادی سُر، تیسرا سُر اور وقفے جواب بتاتے ہیں۔",
     tr: "Soldaki işaretli akora bak – kök ses, üçlü ve tını rengi cevabı belirler.",
     ar: "انظر إلى التآلف المحدد على اليسار – النغمة الأساسية والثالثة واللون الصوتي تحدّد الإجابة.",
     nl: "Bekijk het gemarkeerde akkoord links – grondtoon, terts en klankkleur bepalen het antwoord.",
@@ -11311,12 +11311,12 @@ registerColocatedPhrases({
     no: "Se på den markerte akkorden til venstre – grunntone, ters og klangfarge avgjør svaret."
   },
   "Der notierte Akkord ist {lbl} – tippe unten auf die passende Kachel.": {
-    fr: "L’accord noté est {lbl} — touchez la case correspondante en bas.",
+    fr: "L’accord noté est {lbl} — touche la case correspondante en bas.",
     es: "El acorde escrito es {lbl} — toca la casilla correspondiente abajo.",
     it: "L’accordo scritto è {lbl} – tocca qui sotto la casella corrispondente.",
     pl: "Zapisany akord to {lbl} — dotknij właściwego kafelka poniżej.",
     uk: "Записаний акорд — {lbl}, натисни відповідну плитку нижче.",
-    ur: "لکھا ہوا کارڈ {lbl} ہے — نیچے درست ٹائل پر ٹیپ کریں۔",
+    ur: "لکھا ہوا کورڈ {lbl} ہے — نیچے درست ٹائل پر ٹیپ کریں۔",
     tr: "Yazılı akor {lbl} – alttan uygun karta dokun.",
     ar: "التآلف المكتوب هو {lbl} – انقر على البطاقة المناسبة بالأسفل.",
     nl: "Het genoteerde akkoord is {lbl} – tik onderaan op de juiste tegel.",
@@ -11337,7 +11337,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Frekvens- og EQ-trening"
   },
   "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.": {
-    fr: "Écoutez la hauteur pure de la sinusoïde et associez-la à sa fréquence en bas.",
+    fr: "Écoute la hauteur pure de la sinusoïde et associe-la à sa fréquence en bas.",
     es: "Escucha la altura pura del tono senoidal y relaciónala con su frecuencia abajo.",
     it: "Ascolta l’altezza pura del tono sinusoidale e abbinala qui sotto alla frequenza giusta.",
     pl: "Posłuchaj czystej wysokości sinusoidy i dopasuj ją do częstotliwości poniżej.",
@@ -11350,7 +11350,7 @@ registerColocatedPhrases({
     no: "Hør på den rene tonehøyden til sinustonen og koble den til frekvensen som passer nederst."
   },
   "Hör zu: Präge dir die Höhe des Sinustons ein.": {
-    fr: "Écoutez : concentrez-vous sur la hauteur exacte du son pur.",
+    fr: "Écoute : concentre-toi sur la hauteur exacte du son pur.",
     es: "Escucha: concéntrate en la altura exacta de la onda senoidal.",
     it: "Ascolta: imprimi bene l’altezza del tono sinusoidale.",
     pl: "Posłuchaj: skup się na dokładnej wysokości czystego tonu.",
@@ -11363,7 +11363,7 @@ registerColocatedPhrases({
     no: "Lytt: Prent inn tonehøyden til sinustonen."
   },
   "Die gesuchte Frequenz ist {lbl} – tippe unten auf die hervorgehobene Kachel.": {
-    fr: "La fréquence recherchée est {lbl} — touchez la case mise en évidence en bas.",
+    fr: "La fréquence recherchée est {lbl} — touche la case mise en évidence en bas.",
     es: "La frecuencia buscada es {lbl} — toca la casilla resaltada abajo.",
     it: "La frequenza cercata è {lbl} – tocca qui sotto la casella evidenziata.",
     pl: "Szukana częstotliwość to {lbl} — dotknij podświetlonego kafelka poniżej.",
@@ -11389,7 +11389,7 @@ registerColocatedPhrases({
     no: "Slik fungerer denne øvelsen"
   },
   "Höre die Aufgabe an und wähle anschließend unten die passende Antwort.": {
-    fr: "Écoutez l’exemple puis choisissez la bonne réponse en bas.",
+    fr: "Écoute l’exemple puis choisis la bonne réponse en bas.",
     es: "Escucha el ejemplo y luego elige la respuesta correcta abajo.",
     it: "Ascolta l’esercizio e poi scegli qui sotto la risposta corretta.",
     pl: "Posłuchaj przykładu, a następnie wybierz właściwą odpowiedź poniżej.",
@@ -11402,7 +11402,7 @@ registerColocatedPhrases({
     no: "Hør på oppgaven og velg deretter svaret som passer nederst."
   },
   "Hör genau hin – das Beispiel läuft gerade.": {
-    fr: "Écoutez attentivement — l’exemple est en cours.",
+    fr: "Écoute attentivement — l’exemple est en cours.",
     es: "Escucha con atención — el ejemplo está sonando.",
     it: "Ascolta con attenzione – l’esempio è in riproduzione.",
     pl: "Posłuchaj uważnie — przykład właśnie gra.",
@@ -11532,7 +11532,7 @@ registerColocatedPhrases({
     no: "TRINN 2 / 2 · KLAPP I TAKT"
   },
   "Erst den Puls aufnehmen…": {
-    fr: "Ressentez d’abord la pulsation…",
+    fr: "Ressens d’abord la pulsation…",
     es: "Siente primero el pulso…",
     it: "Senti prima la pulsazione…",
     pl: "Najpierw wyczuj puls…",
@@ -11545,7 +11545,7 @@ registerColocatedPhrases({
     no: "Kjenn pulsen først…"
   },
   "Jetzt im Takt klopfen!": {
-    fr: "Frappez en rythme maintenant !",
+    fr: "Frappe en rythme maintenant !",
     es: "¡Marca a tiempo ahora!",
     it: "Ora batti a tempo!",
     pl: "Teraz klaskaj w rytmie!",
@@ -11571,7 +11571,7 @@ registerColocatedPhrases({
     no: "Hvert blink = 1 trykk"
   },
   "Jetzt ist der EQ-Boost aktiv – hörst du, welches Frequenzband hervortritt?": {
-    fr: "Le boost EQ est actif — entendez-vous quelle bande ressort ?",
+    fr: "Le boost EQ est actif — entends-tu quelle bande ressort ?",
     es: "El realce EQ está activo — ¿notas qué banda sobresale?",
     it: "Ora il boost EQ è attivo – senti quale banda di frequenza emerge?",
     pl: "Podbicie EQ jest aktywne — słyszysz, które pasmo się wybija?",
@@ -11594,7 +11594,7 @@ registerColocatedPhrases({
     ar: "جاهز!"
   },
   "Jetzt bist du dran!": {
-    fr: "À vous de jouer !",
+    fr: "À toi de jouer !",
     es: "¡Ahora te toca!",
     it: "Ora tocca a te!",
     pl: "Teraz twoja kolej!",
@@ -11604,7 +11604,7 @@ registerColocatedPhrases({
     ar: "الآن دورك!"
   },
   "Wir laden dir gleich eine frische Aufgabe – tippe einfach direkt los!": {
-    fr: "Un nouvel exercice arrive — commencez directement !",
+    fr: "Un nouvel exercice arrive — commence directement !",
     es: "Cargaremos un nuevo ejercicio — ¡empieza directamente!",
     it: "Stiamo caricando un nuovo esercizio – inizia pure subito!",
     pl: "Załadujemy nowe zadanie — po prostu zacznij!",
@@ -11614,7 +11614,7 @@ registerColocatedPhrases({
     ar: "سنحمّل لك تمرينًا جديدًا حالًا – ابدأ بالنقر مباشرة!"
   },
   "Wir laden dir jetzt eine frische Aufgabe – drücke unten auf Abspielen, sobald du bereit bist.": {
-    fr: "Nous chargeons un nouvel exercice — appuyez sur Lire dès que vous êtes prêt.",
+    fr: "Nous chargeons un nouvel exercice — appuie sur Lire dès que tu es prêt.",
     es: "Cargaremos un nuevo ejercicio — pulsa Reproducir cuando estés listo.",
     it: "Ora carichiamo un nuovo esercizio – premi Riproduci qui sotto appena sei pronto.",
     pl: "Załadujemy nowe zadanie — naciśnij Odtwórz poniżej, gdy będziesz gotowy.",
@@ -11799,7 +11799,7 @@ registerColocatedPhrases({
     it: "Livello 1: Dinamica e volume",
     pl: "Poziom 1: Dynamika i głośność",
     uk: "Рівень 1: Динаміка та гучність",
-    ur: "درجہ 1: آواز کی سطح (ڈائنامکس)",
+    ur: "لیول 1: آواز کی سطح (ڈائنامکس)",
     tr: "Seviye 1: Gürlük ve ses seviyesi",
     ar: "المستوى 1: الديناميك وشدة الصوت",
     nl: "Niveau 1: Dynamiek & volume",
@@ -11825,7 +11825,7 @@ registerColocatedPhrases({
     it: "Livello 2: Tempo, agogica e carattere",
     pl: "Poziom 2: Tempo, agogika i charakter",
     uk: "Рівень 2: Темп, агогіка й характер",
-    ur: "درجہ 2: رفتار اور تاثرات",
+    ur: "لیول 2: رفتار اور تاثرات",
     tr: "Seviye 2: Tempo, agogik ve ifade",
     ar: "المستوى 2: سرعة الإيقاع والتعبير",
     nl: "Niveau 2: Tempo, agogiek & expressie",
@@ -11851,7 +11851,7 @@ registerColocatedPhrases({
     it: "Livello 3: Articolazione e tecniche",
     pl: "Poziom 3: Artykulacja i techniki gry",
     uk: "Рівень 3: Артикуляція й прийоми гри",
-    ur: "درجہ 3: ادائیگی اور بجانے کے انداز",
+    ur: "لیول 3: ادائیگی اور بجانے کے انداز",
     tr: "Seviye 3: Artikülasyon ve çalım teknikleri",
     ar: "المستوى 3: الأداء التعبيري وأساليب العزف",
     nl: "Niveau 3: Articulatie & speelwijzen",
@@ -11877,7 +11877,7 @@ registerColocatedPhrases({
     it: "Livello 4: Forma, ritornelli e Coda",
     pl: "Poziom 4: Forma, repetycje i Coda",
     uk: "Рівень 4: Форма, репризи й Кода",
-    ur: "درجہ 4: ترتیب، دہرائی اور کوڈا",
+    ur: "لیول 4: ترتیب، دہرائی اور کوڈا",
     tr: "Seviye 4: Akış, form ve Coda",
     ar: "المستوى 4: التسلسل والشكل و Coda",
     nl: "Niveau 4: Vorm, herhalingen & Coda",
@@ -11903,7 +11903,7 @@ registerColocatedPhrases({
     it: "Livello 5: Tutti gli ambiti insieme",
     pl: "Poziom 5: Wszystkie działy razem",
     uk: "Рівень 5: Усі розділи разом",
-    ur: "درجہ 5: تمام موضوعات کا مجموعہ",
+    ur: "لیول 5: تمام موضوعات کا مجموعہ",
     tr: "Seviye 5: Tüm alanlar karışık",
     ar: "المستوى 5: جميع المجالات معًا",
     nl: "Niveau 5: Alle onderdelen gemengd",
@@ -11929,7 +11929,7 @@ registerColocatedPhrases({
     it: "Livello 7 • Simboli, termini e forma",
     pl: "Poziom 7 • Symbole, pojęcia i przebieg",
     uk: "Рівень 7 • Символи, терміни та форма",
-    ur: "درجہ 7 • علامات، اصطلاحات اور ترتیب",
+    ur: "لیول 7 • علامات، اصطلاحات اور ترتیب",
     tr: "Seviye 7 • Semboller, terimler ve akış",
     ar: "المستوى 7 • الرموز والمصطلحات والتسلسل",
     sv: "Nivå 7 • Symboler, begrepp och förlopp",
@@ -12825,19 +12825,19 @@ registerColocatedPhrases({
   },
   "Stufe 1: 5 Zonen": {
     fr: "Niveau 1 : 5 zones", es: "Nivel 1: 5 zonas", it: "Livello 1: 5 zone", pl: "Poziom 1: 5 stref",
-    uk: "Рівень 1: 5 зон", ur: "درجہ 1: 5 حصے", tr: "Seviye 1: 5 Bölge", ar: "المستوى 1: 5 مناطق",
+    uk: "Рівень 1: 5 зон", ur: "لیول 1: 5 حصے", tr: "Seviye 1: 5 Bölge", ar: "المستوى 1: 5 مناطق",
     nl: "Niveau 1: 5 zones", sv: "Nivå 1: 5 zoner",
     no: "Nivå 1: 5 soner"
   },
   "Stufe 2: 7 Nuancen": {
     fr: "Niveau 2 : 7 nuances", es: "Nivel 2: 7 matices", it: "Livello 2: 7 sfumature", pl: "Poziom 2: 7 stref",
-    uk: "Рівень 2: 7 нюансів", ur: "درجہ 2: 7 باریک حصے", tr: "Seviye 2: 7 Nüans", ar: "المستوى 2: 7 درجات دقيقة",
+    uk: "Рівень 2: 7 нюансів", ur: "لیول 2: 7 باریک حصے", tr: "Seviye 2: 7 Nüans", ar: "المستوى 2: 7 درجات دقيقة",
     nl: "Niveau 2: 7 nuances", sv: "Nivå 2: 7 nyanser",
     no: "Nivå 2: 7 nyanser"
   },
   "Stufe 3: Stufenlos": {
     fr: "Niveau 3 : Continu", es: "Nivel 3: Continuo", it: "Livello 3: Continuo", pl: "Poziom 3: Płynnie",
-    uk: "Рівень 3: Плавно", ur: "درجہ 3: مسلسل سلائیڈر", tr: "Seviye 3: Kademesiz", ar: "المستوى 3: متدرّج حر",
+    uk: "Рівень 3: Плавно", ur: "لیول 3: مسلسل سلائیڈر", tr: "Seviye 3: Kademesiz", ar: "المستوى 3: متدرّج حر",
     nl: "Niveau 3: Traploos", sv: "Nivå 3: Steglöst",
     no: "Nivå 3: Trinnløs"
   },
@@ -12849,7 +12849,7 @@ registerColocatedPhrases({
   },
   "Stufe 4: Ganze Bühne": {
     fr: "Niveau 4 : Toute la scène", es: "Nivel 4: Escena completa", it: "Livello 4: Palco intero", pl: "Poziom 4: Cała scena",
-    uk: "Рівень 4: Уся сцена", ur: "درجہ 4: مکمل اسٹیج", tr: "Seviye 4: Tüm Sahne", ar: "المستوى 4: المسرح الكامل",
+    uk: "Рівень 4: Уся сцена", ur: "لیول 4: مکمل اسٹیج", tr: "Seviye 4: Tüm Sahne", ar: "المستوى 4: المسرح الكامل",
     nl: "Niveau 4: Hele podium", sv: "Nivå 4: Hela scenen",
     no: "Nivå 4: Hele scenen"
   },
@@ -13466,7 +13466,7 @@ registerColocatedPhrases({
     it: "Sopra un bordone suona una seconda nota: è calante, intonata o crescente? Allena l’orecchio ai battimenti, come serve ad archi, fiati e cori.",
     pl: "Nad burdonem brzmi drugi dźwięk – jest za nisko, czysto czy za wysoko? Wyostrza słuch na dudnienia, czego potrzebują smyczki, dęte i chóry.",
     uk: "Над бурдоном звучить другий тон – він занизький, чистий чи зависокий? Загострює слух до биття, як це потрібно струнним, духовим і хорам.",
-    ur: "ڈروون کے اوپر ایک دوسرا سُر بجتا ہے – کیا وہ نیچا، درست یا اونچا ہے؟ یہ دھڑکن (بیٹنگ) کے لیے کان کو تیز کرتا ہے، جیسا تار، پھونک والے سازوں اور کوائر کو چاہیے۔",
+    ur: "ڈرون کے اوپر ایک دوسرا سُر بجتا ہے – کیا وہ نیچا، درست یا اونچا ہے؟ یہ دھڑکن (بیٹنگ) کے لیے کان کو تیز کرتا ہے، جیسا تار، پھونک والے سازوں اور کوائر کو چاہیے۔",
     tr: "Dem sesinin üzerinde ikinci bir ton çalar – pes mi, temiz mi, tiz mi? Yaylıların, üflemelilerin ve koroların ihtiyaç duyduğu gibi kulağı vurumlara karşı keskinleştirir.",
     ar: "فوق البوردون تُعزف نغمة ثانية – هل هي منخفضة أم مضبوطة أم مرتفعة؟ يشحذ الأذن لسماع الخفقان، كما يحتاجه عازفو الوتريات والنفخ والجوقات.",
     nl: "Boven een bourdon klinkt een tweede toon – is die te laag, zuiver of te hoog? Scherpt je gehoor voor zwevingen, precies zoals strijkers, blazers en koorzangers dat nodig hebben.",
@@ -13505,7 +13505,7 @@ registerColocatedPhrases({
     it: "sopra il bordone",
     pl: "nad burdonem",
     uk: "над бурдоном",
-    ur: "ڈروون کے اوپر",
+    ur: "ڈرون کے اوپر",
     tr: "dem sesinin üzerinde",
     ar: "فوق البوردون",
     nl: "boven een bourdon",
@@ -13518,7 +13518,7 @@ registerColocatedPhrases({
     it: "Livello {lvl}: {lbl}",
     pl: "Poziom {lvl}: {lbl}",
     uk: "Рівень {lvl}: {lbl}",
-    ur: "درجہ {lvl}: {lbl}",
+    ur: "لیول {lvl}: {lbl}",
     tr: "Seviye {lvl}: {lbl}",
     ar: "المستوى {lvl}: {lbl}",
     nl: "Niveau {lvl}: {lbl}",
@@ -13544,7 +13544,7 @@ registerColocatedPhrases({
     it: "Bordone",
     pl: "Burdon",
     uk: "Бурдон",
-    ur: "ڈروون",
+    ur: "ڈرون",
     tr: "Dem sesi",
     ar: "بوردون",
     nl: "Bourdon",
@@ -13804,7 +13804,7 @@ registerColocatedPhrases({
     it: "INTONAZIONE • LIVELLO {lvl}",
     pl: "INTONACJA • POZIOM {lvl}",
     uk: "ІНТОНАЦІЯ • РІВЕНЬ {lvl}",
-    ur: "انٹونیشن • درجہ {lvl}",
+    ur: "انٹونیشن • لیول {lvl}",
     tr: "ENTONASYON • SEVİYE {lvl}",
     ar: "دقة التنغيم • المستوى {lvl}",
     nl: "INTONATIE • NIVEAU {lvl}",
@@ -14423,7 +14423,7 @@ registerColocatedPhrases({
     it: "Una cadenza è un breve viaggio di 4 accordi: via da «casa» (battuta 1) e poi ritorno.",
     pl: "Kadencja to krótka podróż przez 4 akordy – z „domu” (takt 1) w drogę i z powrotem.",
     uk: "Каденція — це коротка подорож через 4 акорди: від «дому» (такт 1) і назад.",
-    ur: "کیڈنس 4 کارڈز کا ایک چھوٹا سفر ہے – «گھر» (بار 1) سے نکل کر واپس آنے تک۔",
+    ur: "کیڈنس 4 کورڈز کا ایک چھوٹا سفر ہے – «گھر» (بار 1) سے نکل کر واپس آنے تک۔",
     tr: "Kadans, 4 akorluk kısa bir yolculuktur – “evden” (1. ölçü) uzaklaşıp geri dönmek gibi.",
     ar: "القفل الموسيقي رحلة قصيرة عبر 4 تآلفات – ابتعادًا عن «البيت» (المازورة 1) ثم عودةً إليه."
   },
@@ -14447,7 +14447,7 @@ registerColocatedPhrases({
     it: "Tocca i due accordi a turno: senti come V vuole tornare a I?",
     pl: "Stukaj oba akordy na zmianę – słyszysz, jak V chce wrócić do I?",
     uk: "Натискай обидва акорди по черзі — чуєш, як V прагне повернутися до I?",
-    ur: "دونوں کارڈز باری باری دبائیں – کیا آپ سنتے ہیں کہ V کیسے I پر واپس جانا چاہتا ہے؟",
+    ur: "دونوں کورڈز باری باری دبائیں – کیا آپ سنتے ہیں کہ V کیسے I پر واپس جانا چاہتا ہے؟",
     tr: "İki akora sırayla dokun – V’nin I’e dönmek istediğini duyuyor musun?",
     ar: "انقر على التآلفين بالتناوب – هل تسمع كيف يريد V العودة إلى I؟"
   },
@@ -15575,7 +15575,7 @@ registerColocatedPhrases({
     it: "Una cadenza è un viaggio di 4 accordi: parte da «casa» (battuta 1), esce, crea tensione e torna a casa.",
     pl: "Kadencja to muzyczna podróż przez 4 akordy: startuje „w domu” (takt 1), wyrusza, buduje napięcie i wraca.",
     uk: "Каденція — це музична подорож через 4 акорди: старт «вдома» (такт 1), вихід, напруга й повернення.",
-    ur: "کیڈنس 4 کارڈز کا ایک موسیقی سفر ہے: یہ «گھر» (بار 1) سے شروع ہو کر، سیر اور تناؤ کے بعد واپس گھر لوٹتا ہے۔",
+    ur: "کیڈنس 4 کورڈز کا ایک موسیقی سفر ہے: یہ «گھر» (بار 1) سے شروع ہو کر، سیر اور تناؤ کے بعد واپس گھر لوٹتا ہے۔",
     tr: "Kadans 4 akorluk bir müzik yolculuğudur: “evde” (1. ölçü) başlar, açılır, gerilim kurar ve eve döner.",
     ar: "القفل الموسيقي رحلة من 4 تآلفات: يبدأ في «البيت» (المازورة 1)، ينطلق، يبني توترًا ثم يعود للبيت.",
     nl: "Een cadens is een muzikale reis langs 4 akkoorden: hij begint “thuis” (maat 1), trekt eropuit, bouwt spanning op en keert weer naar huis.",
@@ -15588,7 +15588,7 @@ registerColocatedPhrases({
     it: "Un accordo da solo non dice nulla: solo il confronto con la battuta 1 rivela ogni grado!",
     pl: "Pojedynczy akord sam nic nie zdradza – dopiero porównanie z taktem 1 ujawnia jego rolę!",
     uk: "Окремий акорд сам нічого не каже — лише порівняння з тактом 1 розкриває кожен ступінь!",
-    ur: "ایک اکیلا کارڈ کچھ نہیں بتاتا – بار 1 سے موازنہ کرنے پر ہی ہر درجے کا کردار واضح ہوتا ہے!",
+    ur: "ایک اکیلا کورڈ کچھ نہیں بتاتا – بار 1 سے موازنہ کرنے پر ہی ہر درجے کا کردار واضح ہوتا ہے!",
     tr: "Tek başına bir akor hiçbir şey anlatmaz – her derecenin karakteri 1. ölçüyle kıyaslayınca duyulur!",
     ar: "تآلف واحد منفرد لا يكشف شيئًا – المقارنة مع المازورة 1 وحدها تُظهر دور كل درجة!",
     nl: "Eén los akkoord verraadt nog niets – pas de vergelijking met maat 1 maakt elke trap hoorbaar!",
@@ -15884,7 +15884,7 @@ registerColocatedPhrases({
   },
   "Akkorde verstehen": {
     fr: "Comprendre les accords", es: "Entender los acordes", it: "Capire gli accordi", pl: "Zrozumieć akordy",
-    uk: "Як зрозуміти акорди", ur: "کارڈز کو سمجھنا", tr: "Akorları anlamak", ar: "فهم التآلفات",
+    uk: "Як зрозуміти акорди", ur: "کورڈز کو سمجھنا", tr: "Akorları anlamak", ar: "فهم التآلفات",
     nl: "Akkoorden begrijpen", sv: "Förstå ackord",
     no: "Forstå akkorder"
   },
@@ -15896,19 +15896,19 @@ registerColocatedPhrases({
   },
   "Akkorde aufwärts (Arpeggio)": {
     fr: "Accords montants (arpège)", es: "Acordes ascendentes (arpegio)", it: "Accordi ascendenti (arpeggio)", pl: "Akordy w górę (arpeggio)",
-    uk: "Акорди вгору (арпеджіо)", ur: "اوپر جاتے کارڈز (آرپیجیو)", tr: "Çıkan akorlar (arpej)", ar: "تآلفات صاعدة (أربيجيو)",
+    uk: "Акорди вгору (арпеджіо)", ur: "اوپر جاتے کورڈز (آرپیجیو)", tr: "Çıkan akorlar (arpej)", ar: "تآلفات صاعدة (أربيجيو)",
     nl: "Akkoorden omhoog (arpeggio)", sv: "Ackord uppåt (arpeggio)",
     no: "Akkorder oppover (arpeggio)"
   },
   "Akkorde abwärts (Arpeggio)": {
     fr: "Accords descendants (arpège)", es: "Acordes descendentes (arpegio)", it: "Accordi discendenti (arpeggio)", pl: "Akordy w dół (arpeggio)",
-    uk: "Акорди вниз (арпеджіо)", ur: "نیچے جاتے کارڈز (آرپیجیو)", tr: "İnen akorlar (arpej)", ar: "تآلفات هابطة (أربيجيو)",
+    uk: "Акорди вниз (арпеджіо)", ur: "نیچے جاتے کورڈز (آرپیجیو)", tr: "İnen akorlar (arpej)", ar: "تآلفات هابطة (أربيجيو)",
     nl: "Akkoorden omlaag (arpeggio)", sv: "Ackord nedåt (arpeggio)",
     no: "Akkorder nedover (arpeggio)"
   },
   "Was macht einen Akkord aus?": {
     fr: "Qu’est-ce qui donne sa couleur à un accord ?", es: "¿Qué le da color a un acorde?", it: "Cosa dà colore a un accordo?", pl: "Co decyduje o brzmieniu akordu?",
-    uk: "Що визначає забарвлення акорду?", ur: "کارڈ کا رنگ کس سے بنتا ہے؟", tr: "Bir akorun rengini ne belirler?", ar: "ما الذي يمنح التآلف لونه؟",
+    uk: "Що визначає забарвлення акорду?", ur: "کورڈ کا رنگ کس سے بنتا ہے؟", tr: "Bir akorun rengini ne belirler?", ar: "ما الذي يمنح التآلف لونه؟",
     nl: "Wat geeft een akkoord zijn kleur?", sv: "Vad utmärker ett ackord?",
     no: "Hva gir en akkord sin farge?"
   },
@@ -15918,7 +15918,7 @@ registerColocatedPhrases({
     it: "Lo stesso accordo cambia a seconda del basso: stabile allo stato fondamentale, più leggero e aperto nei rivolti.",
     pl: "Ten sam akord brzmi inaczej zależnie od najniższego dźwięku: stabilnie w postaci zasadniczej, lżej w przewrocie.",
     uk: "Той самий акорд звучить інакше залежно від найнижчого тону: стійко в основному положенні чи легше в оберненні.",
-    ur: "سب سے نیچے سُر (باس) کے بدلنے سے وہی کارڈ مختلف لگتا ہے: بنیادی حالت میں مضبوط اور الٹ میں ہلکا اور کھلا۔",
+    ur: "سب سے نیچے سُر (باس) کے بدلنے سے وہی کورڈ مختلف لگتا ہے: بنیادی حالت میں مضبوط اور الٹ میں ہلکا اور کھلا۔",
     tr: "Aynı akor en pes sesine (bas) göre farklı hissedilir: kök konumda sağlam, çevrimde daha hafif ve açık.",
     ar: "يتغير إحساس التآلف نفسه حسب أخفض نغمة فيه: مستقر في الوضع الأساسي وأخف وأكثر انفتاحًا في الانقلاب.",
     nl: "Hetzelfde akkoord klinkt anders afhankelijk van de laagste toon (bas): stabiel in de grondligging, of lichter en opener in een omkering.",
@@ -15931,7 +15931,7 @@ registerColocatedPhrases({
     it: "Qui le note suonano una dopo l’altra: ascolta quella centrale, che decide tra luminoso (maggiore) e morbido (minore).",
     pl: "Tu słyszysz dźwięki po kolei – zwróć uwagę na środkowy: decyduje o jasnym (dur) albo miękkim (moll) brzmieniu.",
     uk: "Тут звуки лунають по черзі — слухай середній тон: він вирішує, чи акорд світлий (мажор), чи м’який (мінор).",
-    ur: "یہاں کارڈ کے سُر ایک ایک کر کے بجتے ہیں – درمیانی سُر پر دھیان دیں: وہی روشن (میجر) یا نرم (مائنر) طے کرتا ہے۔",
+    ur: "یہاں کورڈ کے سُر ایک ایک کر کے بجتے ہیں – درمیانی سُر پر دھیان دیں: وہی روشن (میجر) یا نرم (مائنر) طے کرتا ہے۔",
     tr: "Burada akor seslerini sırayla duyarsın – özellikle ortadaki sese dikkat et: parlak (majör) ya da yumuşak (minör) rengi o belirler.",
     ar: "هنا تسمع نغمات التآلف تباعًا – ركّز على النغمة الوسطى، فهي التي تحدد الإشراق (كبير) أو النعومة (صغير).",
     nl: "Hier hoor je de tonen van het akkoord na elkaar – let vooral op de middelste toon: die bepaalt of het helder (majeur) of zacht (mineur) klinkt.",
@@ -15944,7 +15944,7 @@ registerColocatedPhrases({
     it: "Un accordo unisce almeno tre note. Spostare una sola nota al centro cambia il carattere da solare a riflessivo.",
     pl: "Akord łączy co najmniej trzy dźwięki. Zmiana jednego środkowego dźwięku zmienia nastrój ze słonecznego na refleksyjny.",
     uk: "Акорд поєднує щонайменше три звуки. Зміна лише одного середнього тону перетворює настрій із сонячного на задумливий.",
-    ur: "کارڈ کم از کم تین سُروں کے ملاپ سے بنتا ہے۔ درمیان کا صرف ایک سُر بدلنے سے کیفیت خوشگوار سے گہری ہو جاتی ہے۔",
+    ur: "کورڈ کم از کم تین سُروں کے ملاپ سے بنتا ہے۔ درمیان کا صرف ایک سُر بدلنے سے کیفیت خوشگوار سے گہری ہو جاتی ہے۔",
     tr: "Bir akor en az üç sesten oluşur. Ortadaki tek bir sesin değişmesi havayı güneşliden düşünceliye çevirir.",
     ar: "يتكوّن التآلف من ثلاث نغمات معًا على الأقل، وتغيير نغمة واحدة في الوسط يحوّل الإحساس من مشرق إلى تأملي.",
     nl: "Een akkoord bestaat uit minstens drie tonen samen. Eén enkele toon in het midden verandert de sfeer al van zonnig naar bedachtzaam.",
@@ -15965,7 +15965,7 @@ registerColocatedPhrases({
   },
   "Derselbe Akkord – 3 Lagen!": {
     fr: "Même accord – 3 positions !", es: "¡Mismo acorde, 3 posiciones!", it: "Stesso accordo – 3 posizioni!", pl: "Ten sam akord – 3 układy!",
-    uk: "Той самий акорд — 3 положення!", ur: "وہی کارڈ – 3 حالتیں!", tr: "Aynı akor – 3 konum!", ar: "نفس التآلف – 3 أوضاع!",
+    uk: "Той самий акорд — 3 положення!", ur: "وہی کورڈ – 3 حالتیں!", tr: "Aynı akor – 3 konum!", ar: "نفس التآلف – 3 أوضاع!",
     nl: "Hetzelfde akkoord – 3 liggingen!", sv: "Samma ackord – 3 lägen!",
     no: "Samme akkord – 3 stillinger!"
   },
@@ -16002,7 +16002,7 @@ registerColocatedPhrases({
   },
   "Genau! Dieser Klangfarben-Unterschied ist dein Startpunkt für alle Akkorde.": {
     fr: "Exact ! Cette différence de couleur est ton point de départ pour tous les accords.", es: "¡Exacto! Esa diferencia de color es tu base para todos los acordes.", it: "Esatto! Questa differenza di colore è la base per tutti gli accordi.", pl: "Dokładnie! Ta różnica barwy to podstawa dla wszystkich akordów.",
-    uk: "Саме так! Ця різниця забарвлення — основа для всіх акордів.", ur: "بالکل! آواز کے رنگ کا یہی فرق تمام کارڈز کی بنیاد ہے۔", tr: "Aynen! Bu tını farkı tüm akorlar için başlangıç noktan.", ar: "بالضبط! هذا الفرق في اللون الصوتي هو أساس كل التآلفات.",
+    uk: "Саме так! Ця різниця забарвлення — основа для всіх акордів.", ur: "بالکل! آواز کے رنگ کا یہی فرق تمام کورڈز کی بنیاد ہے۔", tr: "Aynen! Bu tını farkı tüm akorlar için başlangıç noktan.", ar: "بالضبط! هذا الفرق في اللون الصوتي هو أساس كل التآلفات.",
     nl: "Precies! Dit verschil in klankkleur is je uitgangspunt voor alle akkoorden.", sv: "Precis! Den färgskillnaden är ditt ankare för alla ackord.",
     no: "Nettopp! Denne forskjellen i klangfarge er utgangspunktet ditt for alle akkorder."
   },
@@ -16050,7 +16050,7 @@ registerColocatedPhrases({
   },
   "Basston summen: Summe zuerst den allertiefsten Ton des Akkords.": {
     fr: "Fredonne la basse : chante d’abord la note la plus grave de l’accord.", es: "Tararea el bajo: canta primero la nota más grave del acorde.", it: "Canticchia il basso: intona prima la nota più grave dell’accordo.", pl: "Zanuć bas: zacznij od najniższego dźwięku w akordzie.",
-    uk: "Наспівай бас: спершу знайди найнижчий звук акорду.", ur: "باس گنگنائیں: پہلے کارڈ کا سب سے نیچا سُر گنگنائیں۔", tr: "Bası mırıldan: önce akorun en pes sesini yakala.", ar: "دندِن الباص: غنِّ أخفض نغمة في التآلف أولًا.",
+    uk: "Наспівай бас: спершу знайди найнижчий звук акорду.", ur: "باس گنگنائیں: پہلے کورڈ کا سب سے نیچا سُر گنگنائیں۔", tr: "Bası mırıldan: önce akorun en pes sesini yakala.", ar: "دندِن الباص: غنِّ أخفض نغمة في التآلف أولًا.",
     nl: "Bastoon neuriën: neurie eerst de allerlaagste toon van het akkoord.", sv: "Nynna basen: nynna först ackordets allra lägsta ton.",
     no: "Nynn basstonen: nynn først den aller dypeste tonen i akkorden."
   },
@@ -16068,19 +16068,19 @@ registerColocatedPhrases({
   },
   "Auf Spannung achten: Reibende oder scharfe Akkorde sind meist vermindert oder übermäßig.": {
     fr: "Repère la tension : les accords tendus ou piquants sont souvent diminués ou augmentés.", es: "Detecta la tensión: los acordes tensos o agudos suelen ser disminuidos o aumentados.", it: "Cogli la tensione: accordi tesi o pungenti sono spesso diminuiti o eccedenti.", pl: "Wychwyć napięcie: ostre lub napięte akordy to zwykle zmniejszone lub zwiększone.",
-    uk: "Помічай напругу: гострі чи напружені акорди зазвичай зменшені або збільшені.", ur: "تناؤ پر دھیان دیں: تیز یا کھنچاؤ والے کارڈ اکثر ڈمنشڈ یا آگمینٹڈ ہوتے ہیں۔", tr: "Gerilime dikkat et: keskin veya gergin akorlar genelde eksik ya da artık olur.", ar: "انتبه للتوتر: التآلفات الحادة أو المشدودة غالبًا ما تكون ناقصة أو زائدة.",
+    uk: "Помічай напругу: гострі чи напружені акорди зазвичай зменшені або збільшені.", ur: "تناؤ پر دھیان دیں: تیز یا کھنچاؤ والے کورڈ اکثر ڈمنشڈ یا آگمینٹڈ ہوتے ہیں۔", tr: "Gerilime dikkat et: keskin veya gergin akorlar genelde eksik ya da artık olur.", ar: "انتبه للتوتر: التآلفات الحادة أو المشدودة غالبًا ما تكون ناقصة أو زائدة.",
     nl: "Let op spanning: schurende of scherpe akkoorden zijn meestal verminderd of overmatig.", sv: "Hör spänningen: vassa eller spända ackord är oftast förminskade eller överstigande.",
     no: "Se etter spenning: gnissende eller skarpe akkorder er som regel forminskede eller forstørrede."
   },
   "Hör genau auf den tiefsten Ton – ruht der Akkord unten oder schwebt er?": {
     fr: "Écoute bien la note la plus grave – l’accord est-il posé ou flottant ?", es: "Escucha la nota más grave: ¿el acorde reposa firme o flota?", it: "Ascolta bene il basso: l’accordo appoggia saldo o resta sospeso?", pl: "Wsłuchaj się w najniższy dźwięk – akord stoi pewnie czy unosi się?",
-    uk: "Прислухайся до найнижчого тону — акорд міцно стоїть чи пливе?", ur: "سب سے نیچے سُر کو غور سے سنیں – کارڈ مضبوط ہے یا ہلکا؟", tr: "En pes sese dikkatle kulak ver – akor sağlam mı duruyor, süzülüyor mu?", ar: "أنصت جيدًا لأخفض نغمة – هل التآلف راسخ أم طافٍ؟",
+    uk: "Прислухайся до найнижчого тону — акорд міцно стоїть чи пливе?", ur: "سب سے نیچے سُر کو غور سے سنیں – کورڈ مضبوط ہے یا ہلکا؟", tr: "En pes sese dikkatle kulak ver – akor sağlam mı duruyor, süzülüyor mu?", ar: "أنصت جيدًا لأخفض نغمة – هل التآلف راسخ أم طافٍ؟",
     nl: "Luister goed naar de laagste toon – rust het akkoord onderaan of zweeft het?", sv: "Lyssna noga på den lägsta tonen – stadig eller svävande?",
     no: "Lytt nøye til den dypeste tonen – hviler akkorden nederst eller svever den?"
   },
   "Hör die Klangfarbe des Akkords – hell und sonnig oder weich und nachdenklich?": {
     fr: "Écoute la couleur de l’accord – claire et solaire ou douce et pensive ?", es: "Escucha el color del acorde: ¿brillante y alegre o suave y reflexivo?", it: "Ascolta il colore dell’accordo: luminoso e solare o morbido e riflessivo?", pl: "Posłuchaj barwy akordu – jasna i słoneczna czy miękka i refleksyjna?",
-    uk: "Послухай забарвлення акорду — світле й сонячне чи м’яке й задумливе?", ur: "کارڈ کا رنگ سنیں – روشن اور خوشگوار یا نرم اور گہرا؟", tr: "Akorun rengini dinle – parlak ve güneşli mi, yumuşak ve düşünceli mi?", ar: "استمع للون التآلف – مشرق ومشمس أم ناعم وتأملي؟",
+    uk: "Послухай забарвлення акорду — світле й сонячне чи м’яке й задумливе?", ur: "کورڈ کا رنگ سنیں – روشن اور خوشگوار یا نرم اور گہرا؟", tr: "Akorun rengini dinle – parlak ve güneşli mi, yumuşak ve düşünceli mi?", ar: "استمع للون التآلف – مشرق ومشمس أم ناعم وتأملي؟",
     nl: "Luister naar de klankkleur van het akkoord – helder en zonnig of zacht en bedachtzaam?", sv: "Lyssna på ackordets färg – ljus och solig eller mjuk och eftertänksam?",
     no: "Hør akkordens klangfarge – lys og solfylt eller myk og ettertenksom?"
   },
@@ -16092,7 +16092,7 @@ registerColocatedPhrases({
   },
   "Klingt der Akkord hell/offen, weich/dunkel oder gespannt?": {
     fr: "L’accord sonne-t-il clair, doux ou tendu ?", es: "¿El acorde suena brillante, suave o tenso?", it: "L’accordo suona luminoso, morbido o teso?", pl: "Akord brzmi jasno, miękko czy napięcie?",
-    uk: "Акорд звучить світло, м’яко чи напружено?", ur: "کارڈ روشن، نرم یا تناؤ بھرا لگتا ہے؟", tr: "Akor parlak mı, yumuşak mı yoksa gergin mi tınlıyor?", ar: "هل يبدو التآلف مشرقًا أم ناعمًا أم مشدودًا؟",
+    uk: "Акорд звучить світло, м’яко чи напружено?", ur: "کورڈ روشن، نرم یا تناؤ بھرا لگتا ہے؟", tr: "Akor parlak mı, yumuşak mı yoksa gergin mi tınlıyor?", ar: "هل يبدو التآلف مشرقًا أم ناعمًا أم مشدودًا؟",
     nl: "Klinkt het akkoord helder/open, zacht/donker of gespannen?", sv: "Låter ackordet ljust, mjukt eller spänt?",
     no: "Låter akkorden lys/åpen, myk/mørk eller spent?"
   },
@@ -16104,7 +16104,7 @@ registerColocatedPhrases({
   },
   "Tipp: Der Akkord wirkt leichter und weniger geerdet – eine Umkehrung.": {
     fr: "Astuce : l’accord paraît plus léger et moins posé – c’est un renversement.", es: "Pista: el acorde suena más ligero y menos asentado: es una inversión.", it: "Suggerimento: l’accordo suona più leggero e meno radicato – è un rivolto.", pl: "Wskazówka: akord brzmi lżej i mniej stabilnie – to przewrót.",
-    uk: "Підказка: акорд звучить легше й менш приземлено — це обернення.", ur: "اشارہ: کارڈ ہلکا اور کم جما ہوا لگتا ہے – یہ ایک الٹ ہے۔", tr: "İpucu: Akor daha hafif ve daha az yere basıyor – bu bir çevrim.", ar: "تلميح: التآلف أخف وأقل رسوخًا – إنه انقلاب.",
+    uk: "Підказка: акорд звучить легше й менш приземлено — це обернення.", ur: "اشارہ: کورڈ ہلکا اور کم جما ہوا لگتا ہے – یہ ایک الٹ ہے۔", tr: "İpucu: Akor daha hafif ve daha az yere basıyor – bu bir çevrim.", ar: "تلميح: التآلف أخف وأقل رسوخًا – إنه انقلاب.",
     nl: "Tip: Het akkoord klinkt lichter en minder geaard – een omkering.", sv: "Tips: Ackordet känns lättare och mindre stadigt – en omvändning.",
     no: "Tips: Akkorden føles lettere og mindre jordnær – en omvending."
   },
@@ -16122,7 +16122,7 @@ registerColocatedPhrases({
   },
   "Tipp: Achte auf Spannung oder Reibung im Akkord.": {
     fr: "Astuce : écoute la tension ou les notes de couleur dans l’accord.", es: "Pista: presta atención a la tensión o notas de color en el acorde.", it: "Suggerimento: ascolta la tensione o i colori particolari dell’accordo.", pl: "Wskazówka: zwróć uwagę na napięcie lub tarcie w akordzie.",
-    uk: "Підказка: зверни увагу на напругу або гостре звучання в акорді.", ur: "اشارہ: کارڈ میں تناؤ یا خاص رنگ پر دھیان دیں۔", tr: "İpucu: Akordaki gerilime veya renk seslerine dikkat et.", ar: "تلميح: انتبه للتوتر أو النغمات الملوّنة داخل التآلف.",
+    uk: "Підказка: зверни увагу на напругу або гостре звучання в акорді.", ur: "اشارہ: کورڈ میں تناؤ یا خاص رنگ پر دھیان دیں۔", tr: "İpucu: Akordaki gerilime veya renk seslerine dikkat et.", ar: "تلميح: انتبه للتوتر أو النغمات الملوّنة داخل التآلف.",
     nl: "Tip: Let op spanning of wrijving in het akkoord.", sv: "Tips: Lyssna efter spänning eller färgtoner i ackordet.",
     no: "Tips: Lytt etter spenning eller friksjon i akkorden."
   },
@@ -16549,7 +16549,7 @@ registerColocatedPhrases({
   },
   "Akkorde lesen verstehen": {
     fr: "Comprendre la lecture d’accords", es: "Entender la lectura de acordes", it: "Capire la lettura degli accordi", pl: "Zrozumieć czytanie akordów",
-    uk: "Як зрозуміти читання акордів", ur: "کارڈز پڑھنا سمجھنا", tr: "Akor okumayı anlamak", ar: "فهم قراءة التآلفات",
+    uk: "Як зрозуміти читання акордів", ur: "کورڈز پڑھنا سمجھنا", tr: "Akor okumayı anlamak", ar: "فهم قراءة التآلفات",
     nl: "Akkoorden lezen begrijpen", sv: "Förstå ackordläsning",
     no: "Forstå akkordlesing"
   },
@@ -16565,7 +16565,7 @@ registerColocatedPhrases({
     it: "Gli accordi scritti si impilano come un pupazzo di neve: la nota in basso dà spesso il nome e quella centrale decide maggiore o minore.",
     pl: "Zapisane akordy stoją nad sobą jak mały bałwanek: najniższa nuta zwykle daje nazwę, a środkowa decyduje o dur lub moll.",
     uk: "Записані акорди стоять один над одним, як маленький сніговик: нижня нота зазвичай дає назву, а середня визначає мажор чи мінор.",
-    ur: "لکھے ہوئے کارڈز اوپر نیچے جڑے ہوتے ہیں: سب سے نیچا نوٹ عام طور پر نام بتاتا ہے اور درمیان والا میجر یا مائنر طے کرتا ہے۔",
+    ur: "لکھے ہوئے کورڈز اوپر نیچے جڑے ہوتے ہیں: سب سے نیچا نوٹ عام طور پر نام بتاتا ہے اور درمیان والا میجر یا مائنر طے کرتا ہے۔",
     tr: "Yazılı akorlar küçük bir kardan adam gibi üst üste durur: en alttaki nota genelde adı verir, ortadaki majör veya minörü belirler.",
     ar: "تتراص التآلفات المكتوبة فوق بعضها كرجل ثلج صغير: النغمة السفلى تعطي الاسم غالبًا، والوسطى تحدد كبيرًا أو صغيرًا.",
     nl: "Genoteerde akkoorden staan op elkaar als een kleine sneeuwpop: de onderste toon geeft meestal de naam, de middelste bepaalt majeur of mineur.",
@@ -16634,25 +16634,25 @@ registerColocatedPhrases({
   },
   "Schau auf den ersten Akkord links": {
     fr: "Regarde le premier accord à gauche", es: "Mira el primer acorde a la izquierda", it: "Guarda il primo accordo a sinistra", pl: "Spójrz na pierwszy akord po lewej",
-    uk: "Поглянь на перший акорд ліворуч", ur: "بائیں جانب پہلے کارڈ کو دیکھیں", tr: "Soldaki ilk akora bak", ar: "انظر إلى أول تآلف على اليسار",
+    uk: "Поглянь на перший акорд ліворуч", ur: "بائیں جانب پہلے کورڈ کو دیکھیں", tr: "Soldaki ilk akora bak", ar: "انظر إلى أول تآلف على اليسار",
     nl: "Kijk naar het eerste akkoord links", sv: "Titta på det första ackordet till vänster",
     no: "Se på den første akkorden til venstre"
   },
   "Lies den markierten Akkord von unten nach oben ab – Grundton + Vorzeichen verraten das Symbol.": {
     fr: "Lis l’accord mis en avant de bas en haut – fondamentale + altérations donnent le symbole.", es: "Lee el acorde resaltado de abajo arriba: fundamental y alteraciones revelan el símbolo.", it: "Leggi l’accordo evidenziato dal basso in alto: fondamentale e alterazioni svelano il simbolo.", pl: "Odczytaj podświetlony akord od dołu do góry – pryma i znaki zdradzają symbol.",
-    uk: "Прочитай підсвічений акорд знизу вгору — основа й знаки підкажуть символ.", ur: "نمایاں کارڈ کو نیچے سے اوپر پڑھیں – بنیادی سُر اور علامتیں نام بتا دیں گی۔", tr: "Vurgulanan akoru alttan üste oku – kök ses ve işaretler sembolü verir.", ar: "اقرأ التآلف المظلل من الأسفل للأعلى – الأساس وعلامات التحويل تكشف الرمز.",
+    uk: "Прочитай підсвічений акорд знизу вгору — основа й знаки підкажуть символ.", ur: "نمایاں کورڈ کو نیچے سے اوپر پڑھیں – بنیادی سُر اور علامتیں نام بتا دیں گی۔", tr: "Vurgulanan akoru alttan üste oku – kök ses ve işaretler sembolü verir.", ar: "اقرأ التآلف المظلل من الأسفل للأعلى – الأساس وعلامات التحويل تكشف الرمز.",
     nl: "Lees het gemarkeerde akkoord van onder naar boven af – grondtoon + voortekens verraden het symbool.", sv: "Läs det markerade ackordet nerifrån och upp – grundton och förtecken avslöjar symbolen.",
     no: "Les den merkede akkorden nedenfra og opp – grunntone + fortegn avslører symbolet."
   },
   "Jetzt du – tippe den Akkord!": {
     fr: "À toi – touche l’accord !", es: "¡Tu turno: toca el acorde!", it: "Tocca a te: premi l’accordo!", pl: "Teraz ty – stuknij akord!",
-    uk: "Тепер ти — торкнись акорду!", ur: "اب آپ کی باری – کارڈ پر ٹیپ کریں!", tr: "Sıra sende – akora dokun!", ar: "دورك الآن – انقر على التآلف!",
+    uk: "Тепер ти — торкнись акорду!", ur: "اب آپ کی باری – کورڈ پر ٹیپ کریں!", tr: "Sıra sende – akora dokun!", ar: "دورك الآن – انقر على التآلف!",
     nl: "Nu jij – tik het akkoord aan!", sv: "Din tur – tryck på ackordet!",
     no: "Din tur – trykk på akkorden!"
   },
   "Dieser Akkord ist {lbl}! Tippe unten selbst auf die leuchtende Kachel.": {
     fr: "Cet accord est {lbl} ! Touche toi-même la tuile lumineuse ci-dessous.", es: "¡Este acorde es {lbl}! Toca tú mismo la ficha resaltada abajo.", it: "Questo accordo è {lbl}! Tocca tu stesso la casella evidenziata qui sotto.", pl: "Ten akord to {lbl}! Stuknij samodzielnie podświetlony kafelek poniżej.",
-    uk: "Цей акорд — {lbl}! Торкнись підсвіченої плитки нижче.", ur: "یہ کارڈ {lbl} ہے! نیچے روشن ٹائل پر خود ٹیپ کریں۔", tr: "Bu akor {lbl}! Aşağıdaki parlayan kutucuğa kendin dokun.", ar: "هذا التآلف هو {lbl}! انقر بنفسك على البطاقة المضيئة بالأسفل.",
+    uk: "Цей акорд — {lbl}! Торкнись підсвіченої плитки нижче.", ur: "یہ کورڈ {lbl} ہے! نیچے روشن ٹائل پر خود ٹیپ کریں۔", tr: "Bu akor {lbl}! Aşağıdaki parlayan kutucuğa kendin dokun.", ar: "هذا التآلف هو {lbl}! انقر بنفسك على البطاقة المضيئة بالأسفل.",
     nl: "Dit akkoord is {lbl}! Tik hieronder zelf op de oplichtende tegel.", sv: "Det här ackordet är {lbl}! Tryck själv på den lysande plattan nedan.",
     no: "Denne akkorden er {lbl}! Trykk selv på det lysende feltet nedenfor."
   },
@@ -16664,7 +16664,7 @@ registerColocatedPhrases({
   },
   "Lies zuerst den untersten Ton des Akkords ab.": {
     fr: "Lis d’abord la note la plus basse de l’accord.", es: "Lee primero la nota más grave del acorde.", it: "Leggi prima la nota più bassa dell’accordo.", pl: "Odczytaj najpierw najniższą nutę akordu.",
-    uk: "Спершу прочитай найнижчу ноту акорду.", ur: "پہلے کارڈ کا سب سے نیچا نوٹ پڑھیں۔", tr: "Önce akorun en alttaki notasını oku.", ar: "اقرأ أخفض نغمة في التآلف أولًا.",
+    uk: "Спершу прочитай найнижчу ноту акорду.", ur: "پہلے کورڈ کا سب سے نیچا نوٹ پڑھیں۔", tr: "Önce akorun en alttaki notasını oku.", ar: "اقرأ أخفض نغمة في التآلف أولًا.",
     nl: "Lees eerst de onderste toon van het akkoord af.", sv: "Läs ackordets understa ton först.",
     no: "Les først den nederste tonen i akkorden."
   },
@@ -17294,7 +17294,7 @@ registerColocatedPhrases({
   },
   "2 Akkorde im Pendel über dem Grundton": {
     fr: "2 accords en va-et-vient sur la fondamentale", es: "2 acordes alternando sobre la tónica", it: "2 accordi alternati sulla fondamentale", pl: "2 akordy naprzemiennie nad prymą",
-    uk: "2 акорди по черзі над тонікою", ur: "بنیادی سُر پر 2 کارڈز کی باری باری حرکت", tr: "Kök ses üzerinde gidip gelen 2 akor", ar: "تآلفان يتناوبان فوق النغمة الأساسية",
+    uk: "2 акорди по черзі над тонікою", ur: "بنیادی سُر پر 2 کورڈز کی باری باری حرکت", tr: "Kök ses üzerinde gidip gelen 2 akor", ar: "تآلفان يتناوبان فوق النغمة الأساسية",
     nl: "2 akkoorden wisselend boven de grondtoon", sv: "2 ackord som pendlar över grundtonen",
     no: "2 akkorder i pendel over grunntonen"
   },
@@ -18206,7 +18206,7 @@ registerColocatedPhrases({
   },
   "Modale Akkord-Pendel": {
     fr: "Vamps d’accords modaux", es: "Péndulos de acordes modales", it: "Vamp di accordi modali", pl: "Modalne wahadła akordów",
-    uk: "Модальні акордові маятники", ur: "موڈل کارڈ پینڈولم", tr: "Modal akor salınımları", ar: "تأرجح التآلفات المودية",
+    uk: "Модальні акордові маятники", ur: "موڈل کورڈ پینڈولم", tr: "Modal akor salınımları", ar: "تأرجح التآلفات المودية",
     nl: "Modale akkoordwisselingen", sv: "Modala ackordslingor",
     no: "Modale akkordpendler"
   },
@@ -18224,7 +18224,7 @@ registerColocatedPhrases({
   },
   "Zwei Akkorde im Wechsel zeigen die Farbe eines Modus sofort: z. B. dunkles Moll mit einem überraschend hellen Dur-Akkord (= Dorisch).": {
     fr: "Deux accords en alternance révèlent aussitôt la couleur d’un mode : par ex. un mineur sombre associé à un majeur lumineux (= Dorien).", es: "Dos acordes alternando revelan al instante el color de un modo: p. ej., un menor oscuro con un mayor luminoso (= Dórico).", it: "Due accordi alternati rivelano subito il colore di un modo: es. un minore scuro con un maggiore luminoso (= Dorico).", pl: "Dwa akordy grane na zmianę od razu zdradzają barwę modusu: np. ciemny moll z jasnym akordem durowym (= Dorycka).",
-    uk: "Два акорди по черзі миттєво розкривають колір ладу: напр. темний мінор із несподівано світлим мажором (= Дорійський).", ur: "باری باری بجنے والے دو کارڈز فوراً موڈ کا رنگ دکھا دیتے ہیں: جیسے گہرا مائنر اور ایک روشن میجر کارڈ (= ڈورین)۔", tr: "Dönüşümlü çalan iki akor modun rengini hemen ortaya çıkarır: örn. koyu minör ile parlak bir majör akor (= Doryen).", ar: "تآلفان يتناوبان يكشفان لون المود فورًا: مثل صغير داكن مع تآلف كبير مشرق فجأة (= الدوري).",
+    uk: "Два акорди по черзі миттєво розкривають колір ладу: напр. темний мінор із несподівано світлим мажором (= Дорійський).", ur: "باری باری بجنے والے دو کورڈز فوراً موڈ کا رنگ دکھا دیتے ہیں: جیسے گہرا مائنر اور ایک روشن میجر کورڈ (= ڈورین)۔", tr: "Dönüşümlü çalan iki akor modun rengini hemen ortaya çıkarır: örn. koyu minör ile parlak bir majör akor (= Doryen).", ar: "تآلفان يتناوبان يكشفان لون المود فورًا: مثل صغير داكن مع تآلف كبير مشرق فجأة (= الدوري).",
     nl: "Twee afwisselende akkoorden laten de kleur van een modus meteen horen: bijv. donker mineur met een verrassend licht majeurakkoord (= dorisch).", sv: "Två växlande ackord avslöjar genast ett modus färg: till exempel moll ihop med ett oväntat ljust durackord (= dorisk).",
     no: "To akkorder i veksling viser fargen til en modus med én gang: f.eks. mørk moll sammen med en overraskende lys durakkord (= dorisk)."
   },
@@ -18398,7 +18398,7 @@ registerColocatedPhrases({
   },
   "Spiele das gesuchte Intervall, den Akkord oder die Tonleiter direkt auf deinem MIDI-Keyboard oder der Bildschirm-Klaviatur.": {
     fr: "Joue l’intervalle, l’accord ou la gamme directement sur ton clavier MIDI ou le clavier à l’écran.", es: "Toca el intervalo, acorde o escala directamente en tu teclado MIDI o en el teclado de pantalla.", it: "Suona l’intervallo, l’accordo o la scala sulla tua tastiera MIDI o su quella sullo schermo.", pl: "Zagraj szukany interwał, akord lub gamę na klawiaturze MIDI albo na klawiaturze ekranowej.",
-    uk: "Зіграй потрібний інтервал, акорд чи гаму на MIDI-клавіатурі або екранній клавіатурі.", ur: "مطلوبہ انٹرول، کارڈ یا اسکیل براہِ راست اپنے MIDI کی بورڈ یا اسکرین کی بورڈ پر بجائیں۔", tr: "Hedef aralığı, akoru veya gamı doğrudan MIDI klavyende ya da ekran klavyesinde çal.", ar: "اعزف المسافة أو التآلف أو السلم المطلوب مباشرة على لوحة MIDI أو لوحة المفاتيح على الشاشة.",
+    uk: "Зіграй потрібний інтервал, акорд чи гаму на MIDI-клавіатурі або екранній клавіатурі.", ur: "مطلوبہ انٹرول، کورڈ یا اسکیل براہِ راست اپنے MIDI کی بورڈ یا اسکرین کی بورڈ پر بجائیں۔", tr: "Hedef aralığı, akoru veya gamı doğrudan MIDI klavyende ya da ekran klavyesinde çal.", ar: "اعزف المسافة أو التآلف أو السلم المطلوب مباشرة على لوحة MIDI أو لوحة المفاتيح على الشاشة.",
     nl: "Speel het gezochte interval, het akkoord of de toonladder rechtstreeks op je MIDI-keyboard of het schermklavier.", sv: "Spela det sökta intervallet, ackordet eller skalan direkt på ditt MIDI-keyboard eller på klaviaturen på skärmen.",
     no: "Spill intervallet, akkorden eller skalaen direkte på MIDI-keyboardet ditt eller på skjermklaviaturet."
   },
@@ -18476,7 +18476,7 @@ registerColocatedPhrases({
   },
   "Alle Akkordtöne greifen / antippen": {
     fr: "Tenir ou toucher toutes les notes", es: "Mantener o tocar todas las notas", it: "Premi o tocca tutte le note", pl: "Chwyć lub stuknij wszystkie dźwięki",
-    uk: "Затисни або натисни всі ноти акорду", ur: "کارڈ کے تمام سُر دبائیں یا ٹیپ کریں", tr: "Tüm akor seslerine bas / dokun", ar: "اعزف أو انقر جميع نغمات التآلف",
+    uk: "Затисни або натисни всі ноти акорду", ur: "کورڈ کے تمام سُر دبائیں یا ٹیپ کریں", tr: "Tüm akor seslerine bas / dokun", ar: "اعزف أو انقر جميع نغمات التآلف",
     nl: "Alle akkoordtonen indrukken / aantikken", sv: "Håll ner eller tryck på alla ackordtoner",
     no: "Hold / trykk på alle akkordtonene"
   },
@@ -18716,7 +18716,7 @@ registerColocatedPhrases({
   },
   "Akkorde greifen verstehen": {
     fr: "Comprendre : Jouer les accords", es: "Entender: Tocar acordes", it: "Capire: Suonare gli accordi", pl: "Jak działa: Granie akordów",
-    uk: "Розуміння: Гра акордів", ur: "کارڈز بجانا سمجھنا", tr: "Akor çalmayı anlamak", ar: "فهم عزف التآلفات",
+    uk: "Розуміння: Гра акордів", ur: "کورڈز بجانا سمجھنا", tr: "Akor çalmayı anlamak", ar: "فهم عزف التآلفات",
     nl: "Akkoorden spelen begrijpen", sv: "Förstå Spela ackord",
     no: "Forstå å spille akkorder"
   },
@@ -18734,13 +18734,13 @@ registerColocatedPhrases({
   },
   "Akkord in richtiger Lage greifen": {
     fr: "Jouer l’accord dans le bon renversement", es: "Tocar el acorde en la inversión correcta", it: "Suona l’accordo nel rivolto giusto", pl: "Zagraj akord we właściwym przewrocie",
-    uk: "Зіграй акорд у потрібному оберненні", ur: "کارڈ کو درست الٹ میں بجائیں", tr: "Akoru doğru çevrimde bas", ar: "اعزف التآلف بالانقلاب الصحيح",
+    uk: "Зіграй акорд у потрібному оберненні", ur: "کورڈ کو درست الٹ میں بجائیں", tr: "Akoru doğru çevrimde bas", ar: "اعزف التآلف بالانقلاب الصحيح",
     nl: "Akkoord in de juiste omkering spelen", sv: "Greppa ackordet i rätt läge",
     no: "Spill akkorden i riktig omvending"
   },
   "Akkord aktiv auf Tasten greifen": {
     fr: "Jouer l’accord sur les touches", es: "Tocar el acorde en las teclas", it: "Suona l’accordo sui tasti", pl: "Zagraj akord na klawiszach",
-    uk: "Зіграй акорд на клавішах", ur: "کلیدوں پر کارڈ خود بجائیں", tr: "Akoru tuşlarda kendin bas", ar: "اعزف التآلف على المفاتيح",
+    uk: "Зіграй акорд на клавішах", ur: "کلیدوں پر کورڈ خود بجائیں", tr: "Akoru tuşlarda kendin bas", ar: "اعزف التآلف على المفاتيح",
     nl: "Akkoord zelf op de toetsen spelen", sv: "Greppa ackordet på tangenterna",
     no: "Spill akkorden aktivt på tangentene"
   },
@@ -18758,13 +18758,13 @@ registerColocatedPhrases({
   },
   "Hier greifst du nicht nur die richtigen Akkordtöne, sondern achtest besonders auf den tiefsten Ton (Basston) ganz links.": {
     fr: "Ici, tu ne joues pas seulement les bonnes notes de l’accord, tu places aussi la bonne basse tout à gauche.", es: "Aquí no solo tocas las notas correctas del acorde, también cuidas qué nota grave queda más a la izquierda.", it: "Qui non suoni solo le note giuste dell’accordo, ma controlli soprattutto la nota più bassa (basso) tutta a sinistra.", pl: "Tutaj nie tylko grasz właściwe dźwięki akordu, ale pilnujesz szczególnie najniższego dźwięku (basu) z lewej.",
-    uk: "Тут ти не лише береш правильні ноти акорду, а й стежиш за найнижчим звуком (басом) зліва.", ur: "یہاں آپ صرف کارڈ کے درست سُر ہی نہیں بجاتے، بلکہ بالکل بائیں طرف سب سے گہرے بیس سُر کا بھی خاص خیال رکھتے ہیں۔", tr: "Burada sadece doğru akor seslerini değil, en soldaki en pes sesi (bas notası) de doğru yerleştirmeye dikkat edersin.", ar: "هنا لا تعزف نغمات التآلف الصحيحة فحسب، بل تهتم خاصةً بوضع النغمة الأعمق (الباص) في أقصى اليسار.",
+    uk: "Тут ти не лише береш правильні ноти акорду, а й стежиш за найнижчим звуком (басом) зліва.", ur: "یہاں آپ صرف کورڈ کے درست سُر ہی نہیں بجاتے، بلکہ بالکل بائیں طرف سب سے گہرے بیس سُر کا بھی خاص خیال رکھتے ہیں۔", tr: "Burada sadece doğru akor seslerini değil, en soldaki en pes sesi (bas notası) de doğru yerleştirmeye dikkat edersin.", ar: "هنا لا تعزف نغمات التآلف الصحيحة فحسب، بل تهتم خاصةً بوضع النغمة الأعمق (الباص) في أقصى اليسار.",
     nl: "Hier speel je niet alleen de juiste akkoordtonen, maar let je ook extra op de laagste noot (basnoot) helemaal links.", sv: "Här spelar du inte bara rätt ackordtoner – du lägger också den sökta bastonen längst ner.",
     no: "Her spiller du ikke bare de riktige akkordtonene, men passer også ekstra godt på den dypeste tonen (basstonen) helt til venstre."
   },
   "Du siehst oben den gesuchten Akkordnamen und spielst alle dazugehörigen Töne – am MIDI-Keyboard gleichzeitig oder am Bildschirm einfach nacheinander angetippt!": {
     fr: "Tu vois le nom de l’accord en haut et joues toutes ses notes – ensemble sur clavier MIDI, ou touchées l’une après l’autre à l’écran !", es: "Arriba ves el nombre del acorde y tocas todas sus notas: a la vez en teclado MIDI o tocándolas una tras otra en pantalla.", it: "In alto vedi il nome dell’accordo e suoni tutte le sue note: insieme sulla tastiera MIDI, oppure toccandole una dopo l’altra sullo schermo!", pl: "U góry widzisz nazwę akordu i grasz wszystkie jego dźwięki – razem na klawiaturze MIDI lub po kolei na ekranie!",
-    uk: "Зверху видно назву акорду, а ти граєш усі його ноти — разом на MIDI-клавіатурі або по черзі на екрані!", ur: "اوپر آپ کو کارڈ کا نام نظر آتا ہے اور آپ اس کے تمام سُر بجاتے ہیں – MIDI کی بورڈ پر ایک ساتھ یا اسکرین پر باری باری ٹیپ کر کے!", tr: "Yukarıda istenen akor adını görür ve tüm seslerini çalarsın – MIDI klavyede aynı anda veya ekranda sırayla dokunarak!", ar: "ترى اسم التآلف بالأعلى وتعزف جميع نغماته – معًا على لوحة MIDI أو بالنقر عليها واحدة تلو الأخرى على الشاشة!",
+    uk: "Зверху видно назву акорду, а ти граєш усі його ноти — разом на MIDI-клавіатурі або по черзі на екрані!", ur: "اوپر آپ کو کورڈ کا نام نظر آتا ہے اور آپ اس کے تمام سُر بجاتے ہیں – MIDI کی بورڈ پر ایک ساتھ یا اسکرین پر باری باری ٹیپ کر کے!", tr: "Yukarıda istenen akor adını görür ve tüm seslerini çalarsın – MIDI klavyede aynı anda veya ekranda sırayla dokunarak!", ar: "ترى اسم التآلف بالأعلى وتعزف جميع نغماته – معًا على لوحة MIDI أو بالنقر عليها واحدة تلو الأخرى على الشاشة!",
     nl: "Je ziet bovenaan de gevraagde akkoordnaam en speelt alle bijbehorende tonen – tegelijk op het MIDI-keyboard of gewoon één voor één aangetikt op het scherm!", sv: "Ovan ser du namnet på det sökta ackordet och spelar alla dess toner – samtidigt på ett MIDI-keyboard eller helt enkelt en i taget på skärmen!",
     no: "Øverst ser du navnet på den søkte akkorden og spiller alle tonene som hører til – samtidig på MIDI-keyboard, eller rett og slett én etter én på skjermen!"
   },
@@ -18800,7 +18800,7 @@ registerColocatedPhrases({
   },
   "Dur-Griff vs. Moll-Griff!": {
     fr: "Accord majeur vs accord mineur !", es: "¡Acorde mayor vs. acorde menor!", it: "Accordo maggiore vs accordo minore!", pl: "Chwyt durowy vs chwyt molowy!",
-    uk: "Мажорний проти мінорного!", ur: "میجر کارڈ بنام مائنر کارڈ!", tr: "Majör basış vs. Minör basış!", ar: "تآلف كبير مقابل تآلف صغير!",
+    uk: "Мажорний проти мінорного!", ur: "میجر کورڈ بنام مائنر کورڈ!", tr: "Majör basış vs. Minör basış!", ar: "تآلف كبير مقابل تآلف صغير!",
     nl: "Majeurgreep vs. mineurgreep!", sv: "Durgrepp mot mollgrepp!",
     no: "Durgrep vs. mollgrep!"
   },
@@ -18951,7 +18951,7 @@ registerColocatedPhrases({
   "Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.": {
     fr: "Retiens les demi-tons : en majeur, les petits pas sont entre les degrés 3–4 et 7–8.", es: "Recuerda los semitonos: en mayor están entre los grados 3–4 y 7–8.", it: "Ricorda i semitoni: nel maggiore i passi piccoli sono tra i gradi 3–4 e 7–8.", pl: "Zapamiętaj półtony: w dur małe kroki leżą między stopniami 3–4 i 7–8.",
     uk: "Запам’ятай півтони: у мажорі малі кроки лежать між ступенями 3–4 та 7–8.", ur: "آدھے قدم یاد رکھیں: میجر اسکیل میں چھوٹے فاصلے درجے 3–4 اور 7–8 کے درمیان ہوتے ہیں۔", tr: "Yarım adımları hatırla: majörde yarım adımlar 3–4 ve 7–8. dereceler arasındadır.", ar: "تذكّر أنصاف الدرجات: في السلم الكبير تقع بين الدرجتين 3–4 و7–8.",
-    nl: "Halve stappen onthouden: in majeur liggen ze tussen trap 3–4 en 7–8.", sv: "Kom ihåg halvtonerna: i dur ligger de mellan skalsteg 3–4 och 7–8.",
+    nl: "Halve tonen onthouden: in majeur liggen ze tussen trap 3–4 en 7–8.", sv: "Kom ihåg halvtonerna: i dur ligger de mellan skalsteg 3–4 och 7–8.",
     no: "Husk halvtonetrinnene: I dur ligger de små trinnene mellom trinn 3–4 og 7–8."
   },
   "Ausgangston als Anker nutzen: Zähle oder höre von der markierten Taste aus los.": {
@@ -18986,7 +18986,7 @@ registerColocatedPhrases({
   },
   "Akkord greifen ({n}/{tot})!": {
     fr: "Joue l’accord ({n}/{tot}) !", es: "¡Toca el acorde ({n}/{tot})!", it: "Suona l’accordo ({n}/{tot})!", pl: "Zagraj akord ({n}/{tot})!",
-    uk: "Зіграй акорд ({n}/{tot})!", ur: "کارڈ بجائیں ({n}/{tot})!", tr: "Akoru bas ({n}/{tot})!", ar: "اعزف التآلف ({n}/{tot})!",
+    uk: "Зіграй акорд ({n}/{tot})!", ur: "کورڈ بجائیں ({n}/{tot})!", tr: "Akoru bas ({n}/{tot})!", ar: "اعزف التآلف ({n}/{tot})!",
     nl: "Speel het akkoord ({n}/{tot})!", sv: "Greppa ackordet ({n}/{tot})!",
     no: "Spill akkorden ({n}/{tot})!"
   },
@@ -19004,13 +19004,13 @@ registerColocatedPhrases({
   },
   "Drücke die gesuchten Akkordtöne auf deinem MIDI-Keyboard!": {
     fr: "Joue les notes de l’accord sur ton clavier MIDI !", es: "¡Toca las notas del acorde en tu teclado MIDI!", it: "Suona le note dell’accordo sulla tua tastiera MIDI!", pl: "Naciśnij szukane dźwięki akordu na klawiaturze MIDI!",
-    uk: "Натисни потрібні ноти акорду на MIDI-клавіатурі!", ur: "اپنے MIDI کی بورڈ پر مطلوبہ کارڈ کے سُر دبائیں!", tr: "MIDI klavyende hedef akor seslerine bas!", ar: "اضغط نغمات التآلف المطلوبة على لوحة MIDI!",
+    uk: "Натисни потрібні ноти акорду на MIDI-клавіатурі!", ur: "اپنے MIDI کی بورڈ پر مطلوبہ کورڈ کے سُر دبائیں!", tr: "MIDI klavyende hedef akor seslerine bas!", ar: "اضغط نغمات التآلف المطلوبة على لوحة MIDI!",
     nl: "Speel de gezochte akkoordtonen op je MIDI-keyboard!", sv: "Spela de sökta ackordtonerna på ditt MIDI-keyboard!",
     no: "Trykk på de søkte akkordtonene på MIDI-keyboardet ditt!"
   },
   "Tippe alle leuchtenden Akkordtöne auf der Klaviatur an!": {
     fr: "Touche toutes les touches illuminées de l’accord sur le clavier !", es: "¡Toca todas las teclas iluminadas del acorde en el teclado!", it: "Tocca tutti i tasti illuminati dell’accordo sulla tastiera!", pl: "Stuknij wszystkie podświetlone klawisze akordu!",
-    uk: "Натисни всі підсвічені клавіші акорду на клавіатурі!", ur: "کی بورڈ پر چمکتے ہوئے تمام کارڈ سُروں پر ٹیپ کریں!", tr: "Klavyede parlayan tüm akor tuşlarına dokun!", ar: "انقر على جميع مفاتيح التآلف المضيئة!",
+    uk: "Натисни всі підсвічені клавіші акорду на клавіатурі!", ur: "کی بورڈ پر چمکتے ہوئے تمام کورڈ سُروں پر ٹیپ کریں!", tr: "Klavyede parlayan tüm akor tuşlarına dokun!", ar: "انقر على جميع مفاتيح التآلف المضيئة!",
     nl: "Tik alle oplichtende akkoordtonen op het klavier aan!", sv: "Tryck på alla lysande ackordtangenter på klaviaturen!",
     no: "Trykk på alle de lysende akkordtonene på klaviaturet!"
   },
@@ -19046,7 +19046,7 @@ registerColocatedPhrases({
   },
   "Alle Akkordtöne greifen (am Bildschirm einfach nacheinander antippen).": {
     fr: "Joue toutes les notes de l’accord (à l’écran, touche-les simplement une par une).", es: "Toca todas las notas del acorde (en pantalla, tócalas una tras otra).", it: "Suona tutte le note dell’accordo (sullo schermo toccale una dopo l’altra).", pl: "Zagraj wszystkie dźwięki akordu (na ekranie po prostu stukaj je po kolei).",
-    uk: "Зіграй усі ноти акорду (на екрані просто натискай їх по черзі).", ur: "کارڈ کے تمام سُر بجائیں (اسکرین پر باری باری ٹیپ کریں)۔", tr: "Tüm akor seslerini çal (ekranda sırayla dokunman yeter).", ar: "اعزف جميع نغمات التآلف (وعلى الشاشة انقرها واحدة تلو الأخرى).",
+    uk: "Зіграй усі ноти акорду (на екрані просто натискай їх по черзі).", ur: "کورڈ کے تمام سُر بجائیں (اسکرین پر باری باری ٹیپ کریں)۔", tr: "Tüm akor seslerini çal (ekranda sırayla dokunman yeter).", ar: "اعزف جميع نغمات التآلف (وعلى الشاشة انقرها واحدة تلو الأخرى).",
     nl: "Speel alle akkoordtonen (tik ze op het scherm gewoon één voor één aan).", sv: "Spela alla ackordtoner (på skärmen trycker du bara på dem en i taget).",
     no: "Spill alle akkordtonene (på skjermen trykker du bare på dem én etter én)."
   },
@@ -19076,7 +19076,7 @@ registerColocatedPhrases({
   },
   "Tipp: Der tiefste Ton des Akkords ist {bass}.": {
     fr: "Astuce : la note la plus grave de cet accord est {bass}.", es: "Consejo: la nota más grave de este acorde es {bass}.", it: "Consiglio: la nota più bassa di questo accordo è {bass}.", pl: "Wskazówka: najniższym dźwiękiem tego akordu jest {bass}.",
-    uk: "Підказка: найнижча нота цього акорду — {bass}.", ur: "مشورہ: اس کارڈ کا سب سے گہرا سُر {bass} ہے۔", tr: "İpucu: Bu akorun en pes sesi {bass}.", ar: "تلميح: أعمق نغمة في هذا التآلف هي {bass}.",
+    uk: "Підказка: найнижча нота цього акорду — {bass}.", ur: "مشورہ: اس کورڈ کا سب سے گہرا سُر {bass} ہے۔", tr: "İpucu: Bu akorun en pes sesi {bass}.", ar: "تلميح: أعمق نغمة في هذا التآلف هي {bass}.",
     nl: "Tip: de laagste noot van het akkoord is {bass}.", sv: "Tips: Ackordets lägsta ton är {bass}.",
     no: "Tips: Den dypeste tonen i akkorden er {bass}."
   },
@@ -19158,7 +19158,7 @@ registerColocatedPhrases({
     pl: "Zakres 3: Do oktawy + tryton",
     tr: "Kapsam 3: Sekizliye kadar + triton",
     uk: "Обсяг 3: До октави + тритон",
-    ur: "دائرہ 3: آکٹیو تک + ٹرائٹون",
+    ur: "دائرہ 3: آکٹیو تک + ٹرائی ٹون",
     ar: "المدى 3: حتى الأوكتاف + التريتون",
     nl: "Bereik 3: Tot het octaaf + tritonus",
     sv: "Omfång 3: Upp till oktaven + tritonus",
@@ -19184,7 +19184,7 @@ registerColocatedPhrases({
     pl: "Sekunda mała do oktawy bez trytonu (11 interwałów)",
     tr: "Küçük ikiliden sekizliye, tritonsuz (11 aralık)",
     uk: "Мала секунда — октава без тритона (11 інтервалів)",
-    ur: "چھوٹی سیکنڈ سے آکٹیو تک بغیر ٹرائٹون (11 وقفے)",
+    ur: "چھوٹی سیکنڈ سے آکٹیو تک بغیر ٹرائی ٹون (11 وقفے)",
     ar: "من الثانية الصغيرة إلى الأوكتاف دون التريتون (11 فاصلة)",
     nl: "kl. secunde tot octaaf zonder tritonus (11 intervallen)",
     sv: "Liten sekund till oktav utan tritonus (11 intervall)",
@@ -19197,7 +19197,7 @@ registerColocatedPhrases({
     pl: "Sekunda mała do oktawy z trytonem (12 interwałów)",
     tr: "Küçük ikiliden sekizliye, triton dahil (12 aralık)",
     uk: "Мала секунда — октава з тритоном (12 інтервалів)",
-    ur: "چھوٹی سیکنڈ سے آکٹیو تک بشمول ٹرائٹون (12 وقفے)",
+    ur: "چھوٹی سیکنڈ سے آکٹیو تک بشمول ٹرائی ٹون (12 وقفے)",
     ar: "من الثانية الصغيرة إلى الأوكتاف مع التريتون (12 فاصلة)",
     nl: "kl. secunde tot octaaf incl. tritonus (12 intervallen)",
     sv: "Liten sekund till oktav inkl. tritonus (12 intervall)",
@@ -19405,7 +19405,7 @@ registerColocatedPhrases({
     pl: "Tryton, przewroty, akordy septymowe i dyktando melodyczne.",
     tr: "Triton, çevrimler, yedili akorlar ve melodi diktesi.",
     uk: "Тритон, обернення, септакорди й мелодичний диктант.",
-    ur: "ٹرائی ٹون، انورژنز، سیونتھ کارڈز اور دھن کا املا۔",
+    ur: "ٹرائی ٹون، انورژنز، سیونتھ کورڈز اور دھن کا املا۔",
     ar: "التريتون، الانقلابات، تآلفات السابعة والإملاء اللحني.",
     nl: "Tritonus, omkeringen, septiemakkoorden en melodisch dictee.",
     sv: "Tritonus, omvändningar, septimackord och melodidiktat.",
@@ -19431,7 +19431,7 @@ registerColocatedPhrases({
     pl: "Dyktanda słuchowe, rodzaje akordów, kadencje i rodzaje zakończeń.",
     tr: "İşitme dikteleri, akor türleri, kadanslar ve bitiş türleri.",
     uk: "Слухові диктанти, типи акордів, каденції й види закінчень.",
-    ur: "سمعی املا، کارڈز کی اقسام، کیڈینسز اور اختتام کی اقسام۔",
+    ur: "سمعی املا، کورڈز کی اقسام، کیڈنسز اور اختتام کی اقسام۔",
     ar: "الإملاء السمعي، أنواع التآلفات، القفلات وأنواع النهايات.",
     nl: "Luisterdictees, akkoordtypen, cadensen en slotwendingen.",
     sv: "Diktat, ackordtyper, kadenser och slutfall.",
@@ -19457,7 +19457,7 @@ registerColocatedPhrases({
     pl: "Interwały, układy akordów, modulacje i dyktanda.",
     tr: "Aralıklar, akor dizilimleri, modülasyonlar ve dikteler.",
     uk: "Інтервали, розташування акордів, модуляції й диктанти.",
-    ur: "انٹرولز، کارڈز کی ترتیب، ماڈیولیشنز اور املا۔",
+    ur: "انٹرولز، کورڈز کی ترتیب، ماڈیولیشنز اور املا۔",
     ar: "الفواصل، توزيعات التآلفات، التحويلات المقامية والإملاء.",
     nl: "Intervallen, akkoordliggingen, modulaties en dictees.",
     sv: "Intervall, ackordlägen, modulationer och diktat.",
@@ -21211,7 +21211,7 @@ registerColocatedPhrases({
     it: "Ascolta la cadenza introduttiva",
     pl: "Posłuchaj kadencji wstępnej",
     uk: "Прослухати вступний каданс",
-    ur: "ابتدائی کیڈینس سنیں",
+    ur: "ابتدائی کیڈنس سنیں",
     tr: "Giriş kadansını dinle",
     ar: "الاستماع إلى القفلة التمهيدية",
     nl: "Inleidende cadens beluisteren",
@@ -21250,7 +21250,7 @@ registerColocatedPhrases({
     it: "Maggiore e minore armonica · cadenza e armatura propria",
     pl: "Dur i moll harmoniczny · kadencja i własne znaki",
     uk: "Мажор і гармонічний мінор · каданс і власні знаки",
-    ur: "میجر اور ہارمونک مائنر · کیڈینس اور اپنا کی سگنیچر",
+    ur: "میجر اور ہارمونک مائنر · کیڈنس اور اپنا کی سگنیچر",
     tr: "Majör ve armonik minör · kadans ve kendi donanımın",
     ar: "كبير وصغير هارموني · قفلة ودليل مقام بنفسك",
     nl: "Majeur & harmonisch mineur · cadens & eigen vaste voortekens",
@@ -21406,7 +21406,7 @@ registerColocatedPhrases({
     it: "Cadenza ({n}/4)",
     pl: "Kadencja ({n}/4)",
     uk: "Каданс ({n}/4)",
-    ur: "کیڈینس ({n}/4)",
+    ur: "کیڈنس ({n}/4)",
     tr: "Kadans ({n}/4)",
     ar: "قفلة ({n}/4)",
     nl: "Cadens ({n}/4)",
@@ -21432,7 +21432,7 @@ registerColocatedPhrases({
     it: "Imposta l’armatura, ascolta la cadenza e trascrivi le 4 battute.",
     pl: "Ustaw znaki przykluczowe, posłuchaj kadencji i zapisz 4 takty.",
     uk: "Вистав ключові знаки, послухай каданс і запиши 4 такти.",
-    ur: "ٹون کا کی سگنیچر لگائیں، کیڈینس سنیں اور 4 بار لکھیں۔",
+    ur: "ٹون کا کی سگنیچر لگائیں، کیڈنس سنیں اور 4 بار لکھیں۔",
     tr: "Donanımı ayarla, kadansı dinle ve 4 ölçüyü notaya dök.",
     ar: "اضبط دليل المقام واستمع إلى القفلة ثم دوّن 4 مازورات.",
     nl: "Stel de vaste voortekens voor de toonsoort in, luister naar de cadens en noteer 4 maten.",
@@ -28579,7 +28579,7 @@ registerColocatedPhrases({
     it: "Accordi in tablatura",
     pl: "Akordy w tabulaturze",
     uk: "Акорди в табулатурі",
-    ur: "ٹیب میں کارڈز",
+    ur: "ٹیب میں کورڈز",
     tr: "Tabda akorlar",
     ar: "التآلفات في التابلاتشر",
     nl: "Akkoorden in tab",
@@ -28592,7 +28592,7 @@ registerColocatedPhrases({
     it: "Riconosci l’accordo dal disegno dei numeri.",
     pl: "Rozpoznaj akord po układzie liczb.",
     uk: "Розпізнай акорд за малюнком із цифр.",
-    ur: "اعداد کی شکل سے پہچانیں کہ ٹیب میں کون سا کارڈ ہے۔",
+    ur: "اعداد کی شکل سے پہچانیں کہ ٹیب میں کون سا کورڈ ہے۔",
     tr: "Sayıların oluşturduğu şekilden akoru tanı.",
     ar: "تعرّف على التآلف من شكل الأرقام.",
     nl: "Herken aan het cijferpatroon welk akkoord in de tab staat.",
@@ -28618,7 +28618,7 @@ registerColocatedPhrases({
     it: "Leggi numeri e accordi, trova le tablature a orecchio e impara i segni di esecuzione.",
     pl: "Czytaj liczby i akordy, znajduj tabulatury ze słuchu i poznaj znaki wykonawcze.",
     uk: "Читай цифри й акорди, знаходь табулатури на слух і вивчай знаки виконання.",
-    ur: "اعداد اور کارڈز پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
+    ur: "اعداد اور کورڈز پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
     tr: "Sayıları ve akorları oku, tabları kulaktan bul ve çalış işaretlerini öğren.",
     ar: "اقرأ الأرقام والتآلفات، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف."
   },
@@ -28628,7 +28628,7 @@ registerColocatedPhrases({
     it: "Accordi aperti",
     pl: "Otwarte chwyty",
     uk: "Відкриті акорди",
-    ur: "کھلے کارڈز",
+    ur: "کھلے کورڈز",
     tr: "Açık akorlar",
     ar: "تآلفات مفتوحة",
     nl: "Open akkoorden",
@@ -28667,7 +28667,7 @@ registerColocatedPhrases({
     it: "Otto accordi, insieme e nota per nota",
     pl: "Osiem chwytów, razem i po kolei",
     uk: "Вісім акордів, разом і по одному звуку",
-    ur: "آٹھ کارڈز، اکٹھے اور ایک ایک سُر کر کے",
+    ur: "آٹھ کورڈز، اکٹھے اور ایک ایک سُر کر کے",
     tr: "Sekiz akor, birlikte ve tek tek",
     ar: "ثمانية تآلفات، معًا ثم نغمة تلو الأخرى",
     nl: "Acht akkoorden, tegelijk en na elkaar",
@@ -28680,7 +28680,7 @@ registerColocatedPhrases({
     it: "Otto accordi aperti con settima",
     pl: "Osiem otwartych chwytów z septymą",
     uk: "Вісім відкритих акордів із септимою",
-    ur: "سیونتھ والے آٹھ کھلے کارڈز",
+    ur: "سیونتھ والے آٹھ کھلے کورڈز",
     tr: "Yedilisi olan sekiz açık akor",
     ar: "ثمانية تآلفات مفتوحة مع السابعة",
     nl: "Acht open akkoorden met septiem",
@@ -28693,7 +28693,7 @@ registerColocatedPhrases({
     it: "Accordi dei livelli 1 e 2 come arpeggi",
     pl: "Chwyty z poziomów 1 i 2 grane arpeggio",
     uk: "Акорди з рівнів 1 і 2 перебором",
-    ur: "درجہ 1 اور 2 کے کارڈز، ایک ایک تار چھیڑ کر",
+    ur: "لیول 1 اور 2 کے کورڈز، ایک ایک تار چھیڑ کر",
     tr: "Seviye 1 ve 2’deki akorlar arpej olarak",
     ar: "تآلفات المستويين 1 و2 بنقر الأوتار تباعًا",
     nl: "Akkoorden uit niveau 1 en 2 als tokkelpatroon",
@@ -28758,7 +28758,7 @@ registerColocatedPhrases({
     it: "La prima nota è la fondamentale.",
     pl: "Pierwszy dźwięk to dźwięk podstawowy.",
     uk: "Перший звук є основним тоном.",
-    ur: "پہلا سُر کارڈ کی جڑ ہے۔",
+    ur: "پہلا سُر کورڈ کی جڑ ہے۔",
     tr: "İlk ses kök sestir.",
     ar: "النغمة الأولى هي النغمة الأساسية.",
     nl: "De eerste toon is de grondtoon.",
@@ -28771,7 +28771,7 @@ registerColocatedPhrases({
     it: "Il numero più in basso indica la fondamentale.",
     pl: "Najniższa liczba wskazuje dźwięk podstawowy.",
     uk: "Найнижча цифра показує основний тон.",
-    ur: "سب سے نیچے کا عدد کارڈ کی جڑ دکھاتا ہے۔",
+    ur: "سب سے نیچے کا عدد کورڈ کی جڑ دکھاتا ہے۔",
     tr: "En alttaki sayı kök sesi gösterir.",
     ar: "الرقم الأسفل يدلّ على النغمة الأساسية.",
     nl: "Het onderste cijfer geeft de grondtoon aan.",
@@ -28875,7 +28875,7 @@ registerColocatedPhrases({
     it: "Ascolta l’accordo scelto",
     pl: "Posłuchaj wybranego akordu",
     uk: "Послухати обраний акорд",
-    ur: "منتخب کیا ہوا کارڈ سنیں",
+    ur: "منتخب کیا ہوا کورڈ سنیں",
     tr: "Seçtiğin akoru dinle",
     ar: "سماع التآلف الذي اخترته",
     nl: "Het gekozen akkoord beluisteren",
@@ -28888,7 +28888,7 @@ registerColocatedPhrases({
     it: "Ascolta l’accordo cercato",
     pl: "Posłuchaj szukanego akordu",
     uk: "Послухати шуканий акорд",
-    ur: "مطلوبہ کارڈ سنیں",
+    ur: "مطلوبہ کورڈ سنیں",
     tr: "Aranan akoru dinle",
     ar: "سماع التآلف المطلوب",
     nl: "Het gezochte akkoord beluisteren",
@@ -28901,7 +28901,7 @@ registerColocatedPhrases({
     it: "Quale accordo?",
     pl: "Jaki to akord?",
     uk: "Який акорд?",
-    ur: "کون سا کارڈ؟",
+    ur: "کون سا کورڈ؟",
     tr: "Hangi akor?",
     ar: "أيّ تآلف؟",
     nl: "Welk akkoord?",
@@ -28914,7 +28914,7 @@ registerColocatedPhrases({
     it: "Scegli l’accordo giusto:",
     pl: "Wybierz pasujący akord:",
     uk: "Обери правильний акорд:",
-    ur: "درست کارڈ چنیں:",
+    ur: "درست کورڈ چنیں:",
     tr: "Uyan akoru seç:",
     ar: "اختر التآلف المطابق:",
     nl: "Kies het passende akkoord:",
@@ -28940,7 +28940,7 @@ registerColocatedPhrases({
     it: "Se i numeri sono uno sopra l’altro, suoni tutte le corde insieme. Se sono uno accanto all’altro, le pizzichi una dopo l’altra. L’accordo resta lo stesso.",
     pl: "Gdy liczby stoją jedna nad drugą, uderzasz wszystkie struny naraz. Gdy stoją obok siebie, szarpiesz je po kolei. Akord pozostaje ten sam.",
     uk: "Якщо цифри стоять одна над одною, грай усі струни одразу. Якщо вони стоять поруч, грай їх по черзі. Акорд той самий.",
-    ur: "اعداد اوپر نیچے ہوں تو سب تار ایک ساتھ بجائیں۔ ساتھ ساتھ ہوں تو تار ایک کے بعد ایک چھیڑیں۔ کارڈ وہی رہتا ہے۔",
+    ur: "اعداد اوپر نیچے ہوں تو سب تار ایک ساتھ بجائیں۔ ساتھ ساتھ ہوں تو تار ایک کے بعد ایک چھیڑیں۔ کورڈ وہی رہتا ہے۔",
     tr: "Sayılar üst üsteyse bütün tellere aynı anda vurursun. Yan yanaysa telleri sırayla çekersin. Akor aynı kalır.",
     ar: "إذا كانت الأرقام فوق بعضها، تعزف كل الأوتار معًا. وإذا كانت متجاورة، تنقرها واحدًا تلو الآخر. ويبقى التآلف نفسه.",
     nl: "Staan cijfers boven elkaar, dan sla je alle snaren tegelijk aan. Staan ze naast elkaar, dan tokkel je ze één voor één. Het akkoord blijft hetzelfde.",
@@ -28992,7 +28992,7 @@ registerColocatedPhrases({
     it: "Gli stessi numeri stanno una linea più in alto, ed è già un altro accordo.",
     pl: "Te same liczby leżą o linię wyżej i to już inny akord.",
     uk: "Ті самі цифри стоять на лінію вище, і це вже інший акорд.",
-    ur: "وہی اعداد ایک لکیر اوپر ہیں، اور کارڈ بدل گیا۔",
+    ur: "وہی اعداد ایک لکیر اوپر ہیں، اور کورڈ بدل گیا۔",
     tr: "Aynı sayılar bir çizgi yukarıda ve artık başka bir akor.",
     ar: "الأرقام نفسها أعلى بخط واحد، فأصبح تآلفًا آخر.",
     nl: "Dezelfde cijfers liggen één lijn hoger. Meteen is het een ander akkoord.",
@@ -29005,7 +29005,7 @@ registerColocatedPhrases({
     it: "Come riconoscere prima gli accordi",
     pl: "Jak szybciej rozpoznawać chwyty",
     uk: "Як швидше розпізнавати акорди",
-    ur: "کارڈز جلدی کیسے پہچانیں",
+    ur: "کورڈز جلدی کیسے پہچانیں",
     tr: "Akorları daha hızlı tanımak için",
     ar: "كيف تتعرّف على التآلفات أسرع",
     nl: "Zo herken je akkoorden sneller",
@@ -29018,7 +29018,7 @@ registerColocatedPhrases({
     it: "Guarda prima il numero più in basso. In questi accordi è la fondamentale.",
     pl: "Najpierw spójrz na najniższą liczbę. W tych chwytach to dźwięk podstawowy.",
     uk: "Спершу подивись на найнижчу цифру. У цих акордах це основний тон.",
-    ur: "پہلے سب سے نیچے کا عدد دیکھیں۔ ان کارڈز میں وہی جڑ ہے۔",
+    ur: "پہلے سب سے نیچے کا عدد دیکھیں۔ ان کورڈز میں وہی جڑ ہے۔",
     tr: "Önce en alttaki sayıya bak. Bu akorlarda kök ses odur.",
     ar: "انظر أولًا إلى الرقم الأسفل. في هذه التآلفات هو النغمة الأساسية.",
     nl: "Kijk eerst naar het onderste cijfer. Bij deze akkoorden is dat de grondtoon.",
@@ -29057,7 +29057,7 @@ registerColocatedPhrases({
     it: "Ascolta e guarda l’accordo",
     pl: "Posłuchaj i obejrzyj chwyt",
     uk: "Послухай і роздивись акорд",
-    ur: "کارڈ سنیں اور دیکھیں",
+    ur: "کورڈ سنیں اور دیکھیں",
     tr: "Akoru dinle ve incele",
     ar: "استمع إلى التآلف وانظر إليه",
     nl: "Luister naar het akkoord en bekijk het",
@@ -29837,7 +29837,7 @@ registerColocatedPhrases({
     it: "Otto accordi, vale ogni posizione suonabile",
     pl: "Osiem akordów, liczy się każdy chwyt, który da się zagrać",
     uk: "Вісім акордів, підходить кожна позиція, яку можна зіграти",
-    ur: "آٹھ کارڈز، ہر وہ گرفت درست ہے جو بجائی جا سکے",
+    ur: "آٹھ کورڈز، ہر وہ گرفت درست ہے جو بجائی جا سکے",
     tr: "Sekiz akor, çalınabilen her basış geçerli",
     ar: "ثمانية تآلفات، وتُحتسب كل مسكة يمكن عزفها",
     nl: "Acht akkoorden, elke speelbare greep telt",
@@ -29889,7 +29889,7 @@ registerColocatedPhrases({
     it: "Posiziona l’accordo {chord}",
     pl: "Ustaw akord {chord}",
     uk: "Постав акорд {chord}",
-    ur: "کارڈ {chord} بنائیں",
+    ur: "کورڈ {chord} بنائیں",
     tr: "{chord} akorunu yerleştir",
     ar: "ضع التآلف {chord}",
     nl: "Plaats het akkoord {chord}",
@@ -29941,7 +29941,7 @@ registerColocatedPhrases({
     it: "La nota più grave è la fondamentale.",
     pl: "Najniższy dźwięk to dźwięk podstawowy.",
     uk: "Найнижчий звук є основним тоном.",
-    ur: "سب سے نیچا سُر کارڈ کی جڑ ہے۔",
+    ur: "سب سے نیچا سُر کورڈ کی جڑ ہے۔",
     tr: "En pes ses kök sestir.",
     ar: "أخفض نغمة هي النغمة الأساسية.",
     nl: "De laagste toon is de grondtoon.",
@@ -29980,7 +29980,7 @@ registerColocatedPhrases({
     it: "{note} non fa parte di {chord}",
     pl: "{note} nie należy do {chord}",
     uk: "{note} не входить до {chord}",
-    ur: "سُر {note} کارڈ {chord} میں نہیں",
+    ur: "سُر {note} کورڈ {chord} میں نہیں",
     tr: "{chord} akorunda {note} yok",
     ar: "النغمة {note} ليست من {chord}",
     nl: "{note} hoort niet bij {chord}",
@@ -30019,7 +30019,7 @@ registerColocatedPhrases({
     it: "Le note segnate non ne fanno parte, le altre sì.",
     pl: "Zaznaczone dźwięki nie należą do akordu, pozostałe tak.",
     uk: "Позначені ноти сюди не входять, інші — так.",
-    ur: "نشان زد سُر اس کارڈ کے نہیں، باقی ہیں۔",
+    ur: "نشان زد سُر اس کورڈ کے نہیں، باقی ہیں۔",
     tr: "İşaretli sesler akora ait değil, diğerleri ait.",
     ar: "النغمات المعلَّمة ليست منه، أما الأخرى فمنه.",
     nl: "De gemarkeerde tonen horen er niet bij, de andere wel.",
@@ -30071,7 +30071,7 @@ registerColocatedPhrases({
     it: "Le note sono giuste. La più grave deve essere la fondamentale.",
     pl: "Dźwięki się zgadzają. Najniższy ma być dźwięk podstawowy.",
     uk: "Ноти правильні. Найнижчим має бути основний тон.",
-    ur: "سُر درست ہیں۔ سب سے نیچا سُر کارڈ کی جڑ ہونا چاہیے۔",
+    ur: "سُر درست ہیں۔ سب سے نیچا سُر کورڈ کی جڑ ہونا چاہیے۔",
     tr: "Sesler doğru. En pes ses kök ses olmalı.",
     ar: "النغمات صحيحة. يجب أن تكون النغمة الأساسية هي الأخفض.",
     nl: "De tonen kloppen. De grondtoon moet de laagste toon zijn.",
@@ -30123,7 +30123,7 @@ registerColocatedPhrases({
     it: "L’accordo ha tre note diverse.",
     pl: "Akord ma trzy różne dźwięki.",
     uk: "Акорд має три різні ноти.",
-    ur: "کارڈ میں تین مختلف سُر ہیں۔",
+    ur: "کورڈ میں تین مختلف سُر ہیں۔",
     tr: "Akorda üç farklı ses vardır.",
     ar: "في التآلف ثلاث نغمات مختلفة.",
     nl: "Het akkoord heeft drie verschillende tonen.",
@@ -30136,7 +30136,7 @@ registerColocatedPhrases({
     it: "L’accordo ha quattro note diverse.",
     pl: "Akord ma cztery różne dźwięki.",
     uk: "Акорд має чотири різні ноти.",
-    ur: "کارڈ میں چار مختلف سُر ہیں۔",
+    ur: "کورڈ میں چار مختلف سُر ہیں۔",
     tr: "Akorda dört farklı ses vardır.",
     ar: "في التآلف أربع نغمات مختلفة.",
     nl: "Het akkoord heeft vier verschillende tonen.",
@@ -30565,7 +30565,7 @@ registerColocatedPhrases({
     it: "Metti le note dell’accordo dove vuoi. Non deve essere la posizione più nota, basta che si suoni con quattro dita.",
     pl: "Ustaw dźwięki akordu tam, gdzie chcesz. Nie musi to być najbardziej znany chwyt, wystarczy, że da się go zagrać czterema palcami.",
     uk: "Став звуки акорду де завгодно. Це не мусить бути найвідоміша позиція, аби її можна було зіграти чотирма пальцями.",
-    ur: "کارڈ کے سُر جہاں چاہیں رکھیں۔ سب سے مشہور گرفت ہونا ضروری نہیں، بس چار انگلیوں سے بجائی جا سکے۔",
+    ur: "کورڈ کے سُر جہاں چاہیں رکھیں۔ سب سے مشہور گرفت ہونا ضروری نہیں، بس چار انگلیوں سے بجائی جا سکے۔",
     tr: "Akorun seslerini istediğin yere yerleştir. En bilinen basış olması gerekmez, dört parmakla çalınabilmesi yeter.",
     ar: "ضع نغمات التآلف حيث تشاء. ليس من الضروري أن تكون المسكة الأشهر، يكفي أن تُعزف بأربع أصابع.",
     nl: "Plaats de tonen van het akkoord waar je wilt. Het hoeft niet de bekendste greep te zijn, als je hem maar met vier vingers kunt spelen.",
@@ -30695,7 +30695,7 @@ registerColocatedPhrases({
     it: "Leggi numeri e accordi, impara i segni di esecuzione, posiziona le dita e scrivi frasi a orecchio.",
     pl: "Czytaj liczby i akordy, poznaj znaki wykonawcze, ustawiaj palce i zapisuj frazy ze słuchu.",
     uk: "Читай цифри й акорди, вивчай знаки виконання, став пальці на лади й записуй фрази на слух.",
-    ur: "اعداد اور کارڈز پڑھیں، بجانے کی علامتیں سیکھیں، انگلیاں رکھیں اور جملے سُن کر لکھیں۔",
+    ur: "اعداد اور کورڈز پڑھیں، بجانے کی علامتیں سیکھیں، انگلیاں رکھیں اور جملے سُن کر لکھیں۔",
     tr: "Sayıları ve akorları oku, çalış işaretlerini öğren, parmakları yerleştir ve cümleleri kulaktan yaz.",
     ar: "اقرأ الأرقام والتآلفات، وتعلّم علامات العزف، وضع أصابعك، واكتب الجمل بالسمع.",
     nl: "Lees cijfers en akkoorden, leer de speeltekens, zet grepen en noteer frasen op het gehoor.",
@@ -31657,7 +31657,7 @@ registerColocatedPhrases({
     it: "Ascolta la nota iniziale, poi canta l’intervallo",
     pl: "Posłuchaj dźwięku wyjściowego, potem zaśpiewaj interwał",
     uk: "Послухай початковий тон, потім заспівай інтервал",
-    ur: "بنیادی سُر سنیں، پھر وقفہ گائیں",
+    ur: "ابتدائی سُر سنیں، پھر وقفہ گائیں",
     tr: "Başlangıç sesini dinle, sonra aralığı söyle",
     ar: "استمع إلى نغمة البداية، ثم غنِّ الفاصل",
     nl: "Begintoon horen, dan het interval zingen",
@@ -31956,7 +31956,7 @@ registerColocatedPhrases({
     it: "Trova l’ultimo accordo",
     pl: "Znajdź ostatni akord",
     uk: "Знайди останній акорд",
-    ur: "آخری کارڈ پہچانیں",
+    ur: "آخری کورڈ پہچانیں",
     tr: "Son akoru bul",
     ar: "اكتشف التآلف الأخير",
     nl: "Zoek het laatste akkoord",
@@ -31969,7 +31969,7 @@ registerColocatedPhrases({
     it: "Maggiore • Trova l’ultimo accordo",
     pl: "Dur • Znajdź ostatni akord",
     uk: "Мажор • Знайди останній акорд",
-    ur: "میجر • آخری کارڈ پہچانیں",
+    ur: "میجر • آخری کورڈ پہچانیں",
     tr: "Majör • Son akoru bul",
     ar: "كبير • اكتشف التآلف الأخير",
     nl: "Majeur • Zoek het laatste akkoord",
@@ -31982,7 +31982,7 @@ registerColocatedPhrases({
     it: "Cadenze • Trova l’ultimo accordo",
     pl: "Ćwiczenia kadencji • Znajdź ostatni akord",
     uk: "Вправи на каданси • Знайди останній акорд",
-    ur: "کیڈینس مشقیں • آخری کارڈ پہچانیں",
+    ur: "کیڈنس مشقیں • آخری کورڈ پہچانیں",
     tr: "Kadans alıştırmaları • Son akoru bul",
     ar: "تمارين القفلات • اكتشف التآلف الأخير",
     nl: "Cadensoefeningen • Zoek het laatste akkoord",
@@ -31995,7 +31995,7 @@ registerColocatedPhrases({
     it: "Minore • Trova l’ultimo accordo",
     pl: "Moll • Znajdź ostatni akord",
     uk: "Мінор • Знайди останній акорд",
-    ur: "مائنر • آخری کارڈ پہچانیں",
+    ur: "مائنر • آخری کورڈ پہچانیں",
     tr: "Minör • Son akoru bul",
     ar: "الصغير • اكتشف التآلف الأخير",
     nl: "Mineur • Zoek het laatste akkoord",
@@ -32008,7 +32008,7 @@ registerColocatedPhrases({
     it: "Cadenze minori • Trova l’ultimo accordo",
     pl: "Kadencje molowe • Znajdź ostatni akord",
     uk: "Мінорні каданси • Знайди останній акорд",
-    ur: "مائنر کیڈینسز • آخری کارڈ پہچانیں",
+    ur: "مائنر کیڈنسز • آخری کورڈ پہچانیں",
     tr: "Minör Kadanslar • Son akoru bul",
     ar: "قفلات الصغير • اكتشف التآلف الأخير",
     nl: "Mineurcadensen • Zoek het laatste akkoord",
@@ -32164,7 +32164,7 @@ registerColocatedPhrases({
     it: "Quale accordo c’è nella battuta {bar}?",
     pl: "Jaki akord jest w takcie {bar}?",
     uk: "Який акорд у такті {bar}?",
-    ur: "بار {bar} میں کون سا کارڈ ہے؟",
+    ur: "بار {bar} میں کون سا کورڈ ہے؟",
     tr: "{bar}. ölçüde hangi akor var?",
     ar: "أيّ تآلف في المازورة {bar}؟",
     nl: "Welk akkoord staat in maat {bar}?",
@@ -32515,7 +32515,7 @@ registerColocatedPhrases({
     it: "Metti tu note e accordi. Per consultarli, qui sotto trovi la tastiera.",
     pl: "Samodzielnie ustawiaj dźwięki i akordy. Jeśli chcesz coś sprawdzić, poniżej jest gryf.",
     uk: "Став ноти й акорди самостійно. Щоб щось перевірити, відкрий гриф унизу.",
-    ur: "سُر اور کارڈز خود رکھیں۔ دیکھنے کے لیے نیچے فریٹ بورڈ موجود ہے۔",
+    ur: "سُر اور کورڈز خود رکھیں۔ دیکھنے کے لیے نیچے فریٹ بورڈ موجود ہے۔",
     tr: "Notaları ve akorları kendin yerleştir. Bakmak istersen gitar klavyesi aşağıda.",
     ar: "ضع النغمات والتآلفات بنفسك. وللرجوع إليها تجد رقبة الجيتار في الأسفل.",
     nl: "Plaats zelf tonen en akkoorden. Om het op te zoeken staat hieronder de toets.",

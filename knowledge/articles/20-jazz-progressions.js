@@ -31,7 +31,7 @@ registerArticle({
     "pl": "Od ii–V–I do turnaroundów i substytucji trytonowej",
     "tr": "ii–V–I'dan turnaround'lara ve triton ikamesine",
     "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
-    "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائٹون متبادل تک",
+    "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائی ٹون متبادل تک",
     "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون",
     sv: "Från ii–V–I till turnarounds och tritonussubstitution"
   }),
@@ -288,8 +288,8 @@ registerArticle({
         <p>پروگریشن کو لگاتار دو بار سنیں۔ G7 پر کھلا اختتام دوبارہ Cmaj7 کی طرف کھینچتا ہے۔ دوسری مثال میں Am7 کا تھرڈ C سے بڑھ کر C♯ ہو جاتا ہے۔ اس طرح vi7 سیکنڈری ڈومیننٹ A7 (VI7) بن جاتا ہے، جو Dm7 کی طرف لے جاتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
-        <h3>ٹرائٹون متبادل</h3>
-        <p>G7 کی جگہ D♭7 (⁦♭II7⁩) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
+        <h3>ٹرائی ٹون متبادل</h3>
+        <p>G7 کی جگہ D♭7 (⁦♭II7⁩) رکھیں۔ ان کے بنیادی سُر G اور D♭ ایک ٹرائی ٹون کے فاصلے پر ہیں۔ G7 کے دونوں گائیڈ ٹونز، B اور F، اب بھی سنائی دیتے ہیں۔ D♭7 میں ہم B کو C♭ لکھتے ہیں۔ تھرڈ اور سیونتھ اپنے کردار بدل لیتے ہیں۔ باس دو سیمی ٹون نیچے اتر کر D سے D♭ کے راستے C پر آتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,

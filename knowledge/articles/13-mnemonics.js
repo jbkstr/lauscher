@@ -1635,7 +1635,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>5. موڈز، ٹرائی ایڈز اور تال کے بول</h3>
+        <h3>5. موڈز، ٹرائڈز اور تال کے بول</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-lilac">
             <h5>ساتوں موڈز کی ترتیب (سفید چابیاں C سے B تک)</h5>
@@ -1650,14 +1650,14 @@ registerArticle({
             </p>
           </div>
           <div class="k-compare-box is-sage">
-            <h5>تال کے بول اور ٹرائی ایڈ فارمولے</h5>
+            <h5>تال کے بول اور ٹرائڈ فارمولے</h5>
             <p>
               <strong>تقسیم کو بلند آواز میں بول کر محسوس کریں:</strong><br>
               • کواٹر نوٹ (♩): <em>“Pie”</em> / <em>“Walk”</em> (1 ضرب)<br>
               • دو ایٹتھ نوٹس (♪♪): <em>“Ap-ple”</em> / <em>“Run-ning”</em> (2 برابر حصے)<br>
               • ٹرپلٹ (3 فی بیٹ): <em>“Pi-ne-ap-ple”</em> / <em>“Tri-po-let”</em><br>
               • چار سکسٹینتھ (4 فی بیٹ): <em>“Wa-ter-me-lon”</em> / <em>“A-vo-ca-do”</em><br>
-              <strong>ٹرائی ایڈ کا نیم سُر نسخہ:</strong><br>
+              <strong>ٹرائڈ کا نیم سُر نسخہ:</strong><br>
               • <strong>میجر = 4 + 3</strong> • <strong>مائنر = 3 + 4</strong><br>
               • <strong>ڈمنشڈ = 3 + 3</strong> • <strong>آگمینٹڈ = 4 + 4</strong>
             </p>

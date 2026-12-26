@@ -1432,7 +1432,7 @@ function renderVocalsReferenceHTML_SV() {
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg stämmorna (bas → sopran)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB-körklang</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Öppna modulen ”Sång”</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Öppna avsnittet ”Sång”</button>
       </div>
     </article>
   `;

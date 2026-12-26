@@ -14,7 +14,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "pl": "Instrukcja • Kadencje",
     "tr": "Rehber • Kadanslar",
     "uk": "Як це працює • Каданси",
-    "ur": "طریقہ کار • کیڈینسز",
+    "ur": "طریقہ کار • کیڈنسز",
     "ar": "كيف يعمل • القفلات الموسيقية",
     sv: "Guide • Kadenser"
   }),
@@ -29,14 +29,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "pl": "Jak działają ćwiczenia z kadencji",
     "tr": "Kadans çalışması nasıl işler?",
     "uk": "Як влаштовані вправи на каданси",
-    "ur": "کیڈینسز کی تربیت کیسے کام کرتی ہے",
+    "ur": "کیڈنسز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب القفلات الموسيقية",
     sv: "Så fungerar kadensträningen"
   }),
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
     "en": "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark. You also practice cadence endings, modulations, jazz progressions and dictation.",
-    "fr": "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation. Vous travaillez aussi les types de cadences, les modulations, les progressions jazz et les dictées.",
+    "fr": "Au lieu de deviner des accords hors contexte, tu écoutes une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifies la fonction manquante au point d’interrogation. Tu travailles aussi les types de cadences, les modulations, les progressions jazz et les dictées.",
     "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación. También practicas tipos de cadencia, modulaciones, progresiones de jazz y dictados.",
     "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo. Ti eserciti anche con tipi di cadenza, modulazioni, progressioni jazz e dettati.",
     "nl": "In plaats van losse akkoorden te raden, hoor je hier een complete akkoordprogressie van vier maten in context — zowel in <strong>majeur</strong> als in <strong>mineur</strong> — en bepaal je de ontbrekende harmonische functie bij het vraagteken. Daarnaast oefen je cadenssluitingen, modulaties, jazzprogressies en dictees.",
@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "pl": "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania. Ćwiczysz też rodzaje kadencji, modulacje, progresje jazzowe i dyktanda.",
     "tr": "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın. Kadans türlerini, modülasyonları, caz yürüyüşlerini ve dikteleri de çalışırsın.",
     "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання. Також вправляєш види кадансів, модуляції, джазові послідовності й диктанти.",
-    "ur": "بغیر سیاق کے کارڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
+    "ur": "بغیر سیاق کے کورڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
     "ar": "بدلاً من تخمين تآلفات معزولة، تسمع تتابعاً كاملاً من أربع موازير في سياقه — في كلٍّ من <strong>الكبير</strong> و<strong>الصغير</strong> — وتحدد الوظيفة الهارمونية الناقصة عند علامة الاستفهام. وتتدرّب أيضاً على أنواع القفلات والانتقال المقامي وتتابعات الجاز والإملاءات.",
     sv: "I stället för att gissa enskilda ackord hör du en hel ackordföljd på fyra takter i sitt sammanhang, i både <strong>dur</strong> och <strong>moll</strong>, och ringar in den funktion som saknas vid frågetecknet. Du övar också slutfall, modulationer, jazzföljder och diktat."
   }),
@@ -131,7 +131,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Identifying cadence endings</h3>
-      <p>Here, bars 3 and 4 are hidden. You decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
+      <p>Here, bars 3 and 4 are hidden. You decide <strong>how the phrase ends</strong>. <strong>Authentic cadence</strong> (<code>V → I</code>, arrived), <strong>half cadence</strong> (<code>… → V</code>, open), <strong>deceptive cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with authentic and half, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
 
       <h3>Identify the modulation</h3>
       <p>Four chords establish the starting key. Four more lead to a new key. From C major, the dominant key is G major, the subdominant F major and the relative A minor. From A minor the destinations are E minor, D minor and C major. The last two chords confirm the new tonic.</p>
@@ -156,7 +156,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Majeur • Cible : Mesure 4</h5>
-          <p>Les mesures 1 à 3 installent la tonalité majeure. Écoutez les quatre accords et choisissez l’harmonie manquante pour la <strong>mesure 4</strong>.</p>
+          <p>Les mesures 1 à 3 installent la tonalité majeure. Écoute les quatre accords et choisis l’harmonie manquante pour la <strong>mesure 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Majeur • Mesure aléatoire (1–4)</h5>
@@ -164,7 +164,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>Mineur • Cible : Mesure 4</h5>
-          <p>Les mêmes exercices en vraies tonalités mineures (ex. <code>i–iv–V</code>) : écoutez trois mesures de contexte et identifiez la 4e fonction.</p>
+          <p>Les mêmes exercices en vraies tonalités mineures (ex. <code>i–iv–V</code>) : écoute trois mesures de contexte et identifie la 4e fonction.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mineur • Mesure aléatoire (1–4)</h5>
@@ -182,16 +182,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Reconnaître les cadences</h3>
-      <p>Ici, les mesures 3 et 4 sont masquées. Vous déterminez <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
+      <p>Ici, les mesures 3 et 4 sont masquées. Tu détermines <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
 
       <h3>Reconnaître la modulation</h3>
       <p>Quatre accords établissent la tonalité de départ. Quatre autres mènent à la nouvelle tonalité. En do majeur, la dominante mène à sol majeur, la sous-dominante à fa majeur et la relative à la mineur. En la mineur, les destinations sont mi mineur, ré mineur et do majeur. Les deux derniers accords confirment la nouvelle tonique.</p>
 
       <h3>Autres exercices</h3>
       <ul class="article-steps-list">
-        <li><strong>Cadences et accords :</strong> Vous entendez la tonique, puis la cadence. Trouvez d’abord le type de cadence, puis les accords.</li>
-        <li><strong>Progressions jazz :</strong> Écoutez la tonique, puis la progression. Complétez les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
-        <li><strong>Dictée d’enchaînements d’accords :</strong> Notez des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
+        <li><strong>Cadences et accords :</strong> Tu entends la tonique, puis la cadence. Trouve d’abord le type de cadence, puis les accords.</li>
+        <li><strong>Progressions jazz :</strong> Écoute la tonique, puis la progression. Complète les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
+        <li><strong>Dictée d’enchaînements d’accords :</strong> Note des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
       </ul>
 
       <h3>Degrés ou fonctions ?</h3>
@@ -199,7 +199,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
 
       <div class="article-highlight-box">
         <h4>Commandes, Écoute seule &amp; Examen</h4>
-        <p>En haut de la scène, réglez <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent votre oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> font entendre les deux accords, et <strong>Écouter la basse</strong> ne joue que la basse. À l’<strong>Examen de catégorie</strong>, vous avez un seul essai par question.</p>
+        <p>En haut de la scène, règle <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent ton oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> font entendre les deux accords, et <strong>Écouter la basse</strong> ne joue que la basse. À l’<strong>Examen de catégorie</strong>, tu as un seul essai par question.</p>
       </div>
     `,
     es: `
@@ -539,7 +539,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Розпізнавання кадансів</h3>
-      <p>Тут такти 3 і 4 приховані. Ти визначаєш, <strong>як закінчується фраза</strong>. <strong>Повний каданс</strong> (<code>V → I</code>, прибули), <strong>половинний каданс</strong> (<code>… → V</code>, відкрито), <strong>перерваний каданс</strong> (<code>V → vi</code> або <code>V → VI</code>, несподіванка) і <strong>плагальний каданс</strong> (<code>IV → I</code> або <code>iv → i</code>, як «Амінь»). Рівень 1 починається з повного й половинного, рівень 4 поєднує всі чотири з оберненнями та кадансовим квартсекстакордом. У мінорі завжди звучить мажорна домінанта зі вступним тоном.</p>
+      <p>Тут такти 3 і 4 приховані. Ти визначаєш, <strong>як закінчується фраза</strong>. <strong>Повний каданс</strong> (<code>V → I</code>, прибули), <strong>половинний каданс</strong> (<code>… → V</code>, відкрито), <strong>перерваний каданс</strong> (<code>V → vi</code> або <code>V → VI</code>, несподіванка) і <strong>плагальний каданс</strong> (<code>IV → I</code> або <code>iv → i</code>, як «Амінь»). Рівень 1 починається з повного й половинного, рівень 4 поєднує всі чотири з оберненнями та кадансовим квартсекстакордом. У мінорі завжди звучить мажорна домінанта зі ввідним тоном.</p>
 
       <h3>Розпізнай модуляцію</h3>
       <p>Перші чотири акорди утверджують початкову тональність, наступні чотири ведуть до нової. З до мажору домінанта веде в соль мажор, субдомінанта — у фа мажор, а паралельна тональність — ля мінор. З ля мінору цілі — мі мінор, ре мінор і до мажор. Останні два акорди підтверджують нову тоніку.</p>
@@ -560,11 +560,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </div>
     `,
     ur: `
-      <h3>غائب کارڈ تلاش کرنا (میجر اور مائنر)</h3>
+      <h3>غائب کورڈ تلاش کرنا (میجر اور مائنر)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>میجر • ہدف: بار 4</h5>
-          <p>میجر کلید قائم کرنے کے لیے بار 1 تا 3 دکھائے جاتے ہیں۔ چاروں کارڈز سنیں اور <strong>بار 4</strong> کی غائب ہارمونی چنیں۔</p>
+          <p>میجر کلید قائم کرنے کے لیے بار 1 تا 3 دکھائے جاتے ہیں۔ چاروں کورڈز سنیں اور <strong>بار 4</strong> کی غائب ہارمونی چنیں۔</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>میجر • بے ترتیب بار (1–4)</h5>
@@ -572,7 +572,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>مائنر • ہدف: بار 4</h5>
-          <p>حقیقی مائنر کلیدوں میں یہی مشق (مثلاً <code>i–iv–V</code>): تین بار سیاق سن کر <strong>بار 4</strong> کا مائنر کارڈ منتخب کریں۔</p>
+          <p>حقیقی مائنر کلیدوں میں یہی مشق (مثلاً <code>i–iv–V</code>): تین بار سیاق سن کر <strong>بار 4</strong> کا مائنر کورڈ منتخب کریں۔</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>مائنر • بے ترتیب بار (1–4)</h5>
@@ -586,7 +586,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         <li><strong>لیول 2 – ڈایاٹونک (ii–vi / ii°–VII):</strong> تمام ڈایاٹونک درجات (میجر میں <code>ii</code> اور <code>iii</code>؛ مائنر میں <code>ii°, III, v, V, VII</code>)۔</li>
         <li><strong>لیول 3 – توسیعی (V/V / N6):</strong> <code>V7</code>، سیکنڈری ڈومیننٹ <code>V/V</code> اور مائنر میں نیپولٹن <code>N6</code> شامل۔</li>
         <li><strong>لیول 4 – جاز اور ٹرائی ٹون (⁦♭II7 / iiø7⁩):</strong> ٹرائی ٹون متبادل <code>♭II7</code> اور مائنر <code>ii–V</code> (<code>iiø7</code>) تک مکمل ذخیرہ۔</li>
-        <li><strong>لیول 5 – اُلٹاؤ (I⁶، I⁶₄–V، V⁶₅ …):</strong> کارڈ <em>اور</em> اس کی پوزیشن پہچانیں: سکستھ کارڈز (<code>I⁶</code>، <code>ii⁶</code>، <code>V⁶</code>)، فِفتھ-سکستھ کارڈز (<code>ii⁶₅</code>، <code>V⁶₅</code>) اور ڈومیننٹ سے پہلے کیڈنشل سکس-فور <code>I⁶₄</code> – رواں باس لائن کے ساتھ چار آوازی ترتیب میں (مائنر: <code>i⁶</code>، <code>ii°⁶</code>، <code>iiø⁶₅</code> …)۔</li>
+        <li><strong>لیول 5 – اُلٹاؤ (I⁶، I⁶₄–V، V⁶₅ …):</strong> کورڈ <em>اور</em> اس کی پوزیشن پہچانیں: سکستھ کورڈز (<code>I⁶</code>، <code>ii⁶</code>، <code>V⁶</code>)، فِفتھ-سکستھ کورڈز (<code>ii⁶₅</code>، <code>V⁶₅</code>) اور ڈومیننٹ سے پہلے کیڈنشل سکس-فور <code>I⁶₄</code> – رواں باس لائن کے ساتھ چار آوازی ترتیب میں (مائنر: <code>i⁶</code>، <code>ii°⁶</code>، <code>iiø⁶₅</code> …)۔</li>
       </ul>
 
       <h3>کیڈنس کی اقسام پہچانیں</h3>
@@ -597,17 +597,17 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
 
       <h3>مزید مشقیں</h3>
       <ul class="article-steps-list">
-        <li><strong>اختتام اور کورڈ:</strong> آپ پہلے ٹانک اور پھر اختتام سنتے ہیں۔ پہلے کیڈنس کی قسم چنیں، پھر کارڈز۔</li>
-        <li><strong>جاز پروگریشنز:</strong> پہلے ٹانک اور پھر پروگریشن سنیں۔ غائب کارڈز مکمل کریں، <code>ii–V–I</code> سے لے کر ٹرائی ٹون سبسٹی ٹیوشن تک۔</li>
+        <li><strong>اختتام اور کورڈ:</strong> آپ پہلے ٹانک اور پھر اختتام سنتے ہیں۔ پہلے کیڈنس کی قسم چنیں، پھر کورڈز۔</li>
+        <li><strong>جاز پروگریشنز:</strong> پہلے ٹانک اور پھر پروگریشن سنیں۔ غائب کورڈز مکمل کریں، <code>ii–V–I</code> سے لے کر ٹرائی ٹون سبسٹی ٹیوشن تک۔</li>
         <li><strong>کورڈ پروگریشن املا:</strong> چار آوازوں کی پروگریشنز لکھیں۔ شروع میں علامتیں کافی ہیں، بعد میں اُلٹاؤ، باس اور اوپری آواز بھی شامل ہوتی ہیں۔</li>
       </ul>
 
       <h3>درجات یا فنکشنز؟</h3>
-      <p>لیولز کی فہرست کے اوپر (یا سیٹنگز میں ”کارڈ کی علامات“ کے تحت) آپ رومن اعداد (<code>I – IV – V</code>) اور جرمن فنکشن علامات (<code>T – S – D</code>، <code>Tp</code>، <code>DD</code>، <code>D⁷</code>، <code>S⁶₅</code>، مائنر میں <code>t – s – D</code>) کے درمیان بدل سکتے ہیں۔ نیچے لکھا عدد باس کا سُر بتاتا ہے (<code>T₃</code> = باس میں تیسرا)۔ آپ کی پیش رفت وہی رہتی ہے۔</p>
+      <p>لیولز کی فہرست کے اوپر (یا سیٹنگز میں ”کورڈ کی علامات“ کے تحت) آپ رومن اعداد (<code>I – IV – V</code>) اور جرمن فنکشن علامات (<code>T – S – D</code>، <code>Tp</code>، <code>DD</code>، <code>D⁷</code>، <code>S⁶₅</code>، مائنر میں <code>t – s – D</code>) کے درمیان بدل سکتے ہیں۔ نیچے لکھا عدد باس کا سُر بتاتا ہے (<code>T₃</code> = باس میں تیسرا)۔ آپ کی پیش رفت وہی رہتی ہے۔</p>
 
       <div class="article-highlight-box">
         <h4>کنٹرولز، صرف سنیں اور امتحان</h4>
-        <p>اوپر چِپس سے <strong>کلید</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں۔ نیچے <strong>ٹانک (I)</strong> / <strong>ٹانک (i)</strong> اور <strong>کارڈ دوبارہ سنیں</strong> سہارا دیتے ہیں؛ <strong>لوپ</strong> مسلسل بجاتا ہے اور <strong>صرف سنیں</strong> خودکار جواب دکھاتا ہے۔ غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> دونوں کارڈز سناتے ہیں اور <strong>باس نوٹ سنیں</strong> صرف باس بجاتا ہے۔ <strong>زمرہ امتحان</strong> میں ہر سوال کے لیے ایک کوشش ملتی ہے۔</p>
+        <p>اوپر چِپس سے <strong>کلید</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں۔ نیچے <strong>ٹانک (I)</strong> / <strong>ٹانک (i)</strong> اور <strong>کورڈ دوبارہ سنیں</strong> سہارا دیتے ہیں؛ <strong>لوپ</strong> مسلسل بجاتا ہے اور <strong>صرف سنیں</strong> خودکار جواب دکھاتا ہے۔ غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوب</strong> دونوں کورڈز سناتے ہیں اور <strong>باس نوٹ سنیں</strong> صرف باس بجاتا ہے۔ <strong>زمرہ امتحان</strong> میں ہر سوال کے لیے ایک کوشش ملتی ہے۔</p>
       </div>
     `,
     ar: `

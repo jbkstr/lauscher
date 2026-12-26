@@ -1,22 +1,33 @@
 {
-  "version": 1,
-  "description": "Verbindliches Musik- und UI-Glossar für Lauscher (Entwicklungs- und Übersetzungswerkzeug; wird nicht im Browser geladen). Vor dem Anlegen einer neuen Sprache zuerst languages.<lang> und die Kernbegriffe hier festlegen.",
+  "version": 2,
+  "description": "Verbindliches Musik- und UI-Glossar für Lauscher (Entwicklungs- und Übersetzungswerkzeug; wird nicht im Browser geladen). Vor dem Anlegen einer neuen Sprache zuerst languages.<lang> (status „draft“) und die Kernbegriffe hier festlegen. Feldbeschreibung: scripts/glossary.py.",
   "languages": {
     "de": {
       "name": "Deutsch",
       "htmlLang": "de",
       "dir": "ltr",
       "defaultNotation": "de",
+      "noteNames": {
+        "chords": "Buchstaben nach Einstellung, Standard deutsch: H und B (H, B, Fis, Es)",
+        "keys": "Dur groß, Moll klein, mit Bindestrich",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["B-Dur", "H-Dur", "fis-Moll", "a-Moll"]
+      },
       "tone": "du, ruhig, ermutigend, klar, ohne Ausrufezeichen-Inflation",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Quellsprache. Echte Vorzeichen ♯/♭/♮; geschütztes Leerzeichen (U+00A0) vor Einheiten (Hz, %, BPM, Min.) und neben Pfeilen (→, ←, ▶). „Übung“ statt „Modul“; „Ausgangston“ bei Intervallen, „Startton“ bei Melodien.",
-      "avoid": []
+      "notes": "Quellsprache. Echte Vorzeichen ♯/♭/♮; geschütztes Leerzeichen (U+00A0) vor Einheiten (Hz, %, BPM, Min.) und neben Pfeilen (→, ←, ▶). „Übung“ statt „Modul“; „Ausgangston“ bei Intervallen, „Startton“ bei Melodien."
     },
     "en": {
       "name": "English",
       "htmlLang": "en",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben: B und B♭ (B, B♭, F♯, E♭)",
+        "keys": "Buchstabe + Major/Minor",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Bb Major", "B Major", "F# Minor", "A Minor"]
+      },
       "tone": "informal you, calm, encouraging, clear, American English",
       "brand": "Lauscher / Lauschebär",
       "notes": "American English spelling (color, recognize, practice, center). Use 'semitone' for pitch distance ('half step' only in set idioms like bending, 'Half step down', 'whole and half steps'). Tab markings are 'symbols'.",
@@ -27,33 +38,59 @@
       "htmlLang": "fr",
       "dir": "ltr",
       "defaultNotation": "intl",
-      "tone": "tutoiement (tu), calme, encourageant, naturel",
+      "noteNames": {
+        "chords": "Akkordsymbole mit Buchstaben (C, Am, B♭7)",
+        "keys": "Do, Ré, Mi, Fa, Sol, La, Si mit ♯/♭, dann majeur/mineur klein",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Si♭ majeur", "Si majeur", "Fa♯ mineur", "La mineur"]
+      },
+      "tone": "tutoiement (tu) partout, y compris réglages, aide et textes de savoir ; calme, encourageant, naturel",
+      "avoid": ["vous", "votre", "vos", "*ez"],
+      "allow": ["\\b(chez|assez|nez|rez|des prez|rendez-vous)\\b", "vous dirai-je"],
       "brand": "Lauscher / Lauschebär",
-      "notes": "In den Quellen normale Leerzeichen vor : ; ! ? » und nach « schreiben – applyFrenchTypography (i18n.js) setzt zentral U+202F. Notennamen in Prosa oft mit Solfège (Do, Ré, Mi, Fa, Sol, La, Si♭)."
+      "notes": "In den Quellen normale Leerzeichen vor : ; ! ? » und nach « schreiben – applyFrenchTypography (i18n.js) setzt zentral U+202F."
     },
     "es": {
       "name": "Español",
       "htmlLang": "es",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Akkordsymbole mit Buchstaben (C, Am, B♭7)",
+        "keys": "Do, Re, Mi, Fa, Sol, La, Si mit ♯/♭, dann mayor/menor klein",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Si♭ mayor", "Si mayor", "Fa♯ menor", "La menor"]
+      },
       "tone": "tuteo (tú), cercano, tranquilo y claro",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Umgekehrte Frage- und Ausrufezeichen (¿…? / ¡…!) konsequent verwenden. Notennamen in Prosa häufig Do, Re, Mi, Fa, Sol, La, Si♭."
+      "notes": "Umgekehrte Frage- und Ausrufezeichen (¿…? / ¡…!) konsequent verwenden."
     },
     "it": {
       "name": "Italiano",
       "htmlLang": "it",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Akkordsymbole mit Buchstaben (C, Am, B♭7)",
+        "keys": "Do, Re, Mi, Fa, Sol, La, Si mit ♯/♭, dann maggiore/minore klein",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Si♭ maggiore", "Si maggiore", "Fa♯ minore", "La minore"]
+      },
       "tone": "tu, caldo, chiaro e incoraggiante",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Typografischer Apostroph (’) statt geradem Apostroph in Fließtexten bevorzugt. Notennamen in Prosa häufig Do, Re, Mi, Fa, Sol, La, Si♭."
+      "notes": "Typografischer Apostroph (’) statt geradem Apostroph in Fließtexten bevorzugt."
     },
     "nl": {
       "name": "Nederlands",
       "htmlLang": "nl",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben: B und B♭",
+        "keys": "niederländische Namen B, Bes, Fis, Es, dann majeur/mineur",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Bes majeur", "B majeur", "Fis mineur", "A mineur"]
+      },
       "tone": "je/jij, rustig, helder en aanmoedigend",
       "brand": "Lauscher / Lauschebär",
       "notes": "Standardnotation international (B, B♭); in Prosa/Tonarten gebräuchliche niederländische Formen (Bes, Fis, Es) konsistent einsetzen."
@@ -63,15 +100,27 @@
       "htmlLang": "nb",
       "dir": "ltr",
       "defaultNotation": "de",
+      "noteNames": {
+        "chords": "Buchstaben nach Einstellung, Standard H und B (H, B, Fiss, Ess)",
+        "keys": "Endungen mit Doppel-s, Dur groß, Moll klein, mit Bindestrich",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["B-dur", "H-dur", "fiss-moll", "a-moll"]
+      },
       "tone": "du, rolig, presis og oppmuntrende (Bokmål)",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Bokmål (htmlLang='nb'). Skandinavische/deutsche Standardnotation (H og B, Ciss/Fiss/Ess). Musikdidaktisch korrekte norwegische Fachbegriffe (kvint, treklang, leietone, grunntone, omvending, modi, stemmeapparat)."
+      "notes": "Bokmål (htmlLang='nb'). Skandinavische/deutsche Standardnotation (H og B, Ciss/Fiss/Ess). Musikdidaktisch korrekte norwegische Fachbegriffe (kvint, treklang, ledetone, grunntone, omvending, modi, stemmeapparat)."
     },
     "pl": {
       "name": "Polski",
       "htmlLang": "pl",
       "dir": "ltr",
       "defaultNotation": "de",
+      "noteNames": {
+        "chords": "Buchstaben nach Einstellung, Standard H und B (H, B, Fis, Es)",
+        "keys": "Dur groß, Moll klein, mit Bindestrich",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["B-dur", "H-dur", "fis-moll", "a-moll"]
+      },
       "tone": "ty, spokojny, jasny i zachęcający",
       "brand": "Lauscher / Lauschebär",
       "notes": "Standardnotation deutsch/polnisch (H und B, Fis/Es). Zahlformen über tf() mit 3 Formen (1 | 2–4 | 5+): {n} {n|półton|półtony|półtonów}."
@@ -81,6 +130,12 @@
       "htmlLang": "sv",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben: B und B♭",
+        "keys": "B und Bess, Endungen mit Doppel-s, Dur groß, Moll klein, mit Bindestrich",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Bess-dur", "B-dur", "fiss-moll", "a-moll"]
+      },
       "tone": "du, lugn, tydlig och uppmuntrande",
       "brand": "Lauscher / Lauschebär",
       "notes": "Aktuelle schwedische Schulpraxis als Standard: B und B♭ (im Wissensteil B und Bess); traditionelles H/B mit Fiss/Ess ist in den Einstellungen wählbar."
@@ -90,6 +145,12 @@
       "htmlLang": "tr",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Akkordsymbole mit Buchstaben (C, Am, B♭7)",
+        "keys": "Do, Re, Mi, Fa, Sol, La, Si mit ♯/♭, dann majör/minör klein",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Si♭ majör", "Si majör", "Fa♯ minör", "La minör"]
+      },
       "tone": "sen, sakin, anlaşılır ve teşvik edici",
       "brand": "Lauscher / Lauschebär",
       "notes": "Tonartnamen im Platzhalter {key} werden ungebeugt eingesetzt; Endungen ggf. direkt anhängen ({key}de) oder neutral formulieren."
@@ -99,6 +160,12 @@
       "htmlLang": "uk",
       "dir": "ltr",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Akkordsymbole mit Buchstaben (C, Am, B♭7)",
+        "keys": "До, Ре, Мі, Фа, Соль, Ля, Сі mit ♯/♭, dann мажор/мінор",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Сі♭ мажор", "Сі мажор", "Фа♯ мінор", "Ля мінор"]
+      },
       "tone": "ти, спокійно, ясно і доброзичливо",
       "brand": "Lauscher / Lauschebär",
       "notes": "Zahlformen über tf() mit 3 Formen (1 | 2–4 | 5+). Da {key} ungebeugt eingesetzt wird, mit Doppelpunkt oder Akkusativ formulieren (тут: {key}, веде в {key})."
@@ -108,6 +175,12 @@
       "htmlLang": "ur",
       "dir": "rtl",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben: B und B♭, links-nach-rechts isoliert",
+        "keys": "lateinischer Buchstabe + میجر/مائنر, links-nach-rechts isoliert",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Bb میجر", "B میجر", "F# مائنر", "A مائنر"]
+      },
       "tone": "آپ (höflich-freundlich), klar und ermutigend",
       "brand": "Lauscher / Lauschebär",
       "notes": "RTL (dir='rtl'). Noten- und Stufenformeln außerhalb von <code> mit U+2066…U+2069 isolieren, damit Vorzeichen (♯/♭) nicht hinter die Ziffer oder vor den Buchstaben rutschen. Pfeile folgen der Leserichtung."
@@ -117,6 +190,12 @@
       "htmlLang": "ar",
       "dir": "rtl",
       "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben: B und B♭, links-nach-rechts isoliert",
+        "keys": "lateinischer Buchstabe + كبير/صغير, links-nach-rechts isoliert",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["Bb كبير", "B كبير", "F♯ صغير", "A صغير"]
+      },
       "tone": "أنتَ/أنتِ (direkt, freundlich, modernes Hocharabisch), klar und ruhig",
       "brand": "Lauscher / Lauschebär",
       "notes": "RTL (dir='rtl'). Zahlformen über tf() mit 4 Formen (1 | 2 | 3–10 | 0 & 11+) und # für die Zahl. Formeln außerhalb von <code> mit U+2066…U+2069 isolieren. Pfeile folgen der Leserichtung."
@@ -197,6 +276,9 @@
         "uk": "Знання",
         "ur": "علم و معلومات",
         "ar": "المعرفة"
+      },
+      "variants": {
+        "ur": ["علم"]
       }
     },
     "ui.settings": {
@@ -216,6 +298,9 @@
         "uk": "Налаштування",
         "ur": "ترتیبات",
         "ar": "الإعدادات"
+      },
+      "variants": {
+        "fr": ["réglages"]
       }
     },
     "ui.exercise": {
@@ -238,12 +323,26 @@
       },
       "avoid": {
         "de": ["Modul"],
-        "en": ["module"]
+        "en": ["module"],
+        "fr": ["module d’exercice*"],
+        "es": ["módulo* de ejercicio*"],
+        "it": ["modul* di esercizio"],
+        "pl": ["moduł* ćwiczeń"],
+        "tr": ["alıştırma modül*"],
+        "uk": ["модуль вправ", "модулі вправ"],
+        "ur": ["مشق ماڈیول*"],
+        "ar": ["وحدة التمرين"]
+      },
+      "allow": {
+        "de": ["Modul ‚Physik & Klang‘"]
+      },
+      "exceptions": {
+        "de": "Der Wissensbereich „Physik & Klang“ darf Modul heißen."
       }
     },
     "ui.level": {
       "category": "ui",
-      "note": "Schwierigkeitsstufe innerhalb einer Übung",
+      "note": "Schwierigkeitsstufe innerhalb einer Übung. Nicht verwechseln mit der Tonleiterstufe (music.scale_degree), im Deutschen beides „Stufe“",
       "translations": {
         "de": "Stufe",
         "en": "Level",
@@ -258,6 +357,12 @@
         "uk": "Рівень",
         "ur": "لیول",
         "ar": "المستوى"
+      },
+      "avoid": {
+        "ur": ["درجہ 1", "درجہ 2", "درجہ 3", "درجہ 4", "درجہ 5"]
+      },
+      "allow": {
+        "ur": ["درجہ 6-"]
       }
     },
     "ui.daily_round": {
@@ -342,17 +447,22 @@
       "translations": {
         "de": "Meilensteine",
         "en": "Milestones",
-        "fr": "Étapes",
-        "es": "Hitos",
+        "fr": "Jalons",
+        "es": "Logros",
         "it": "Traguardi",
         "nl": "Mijlpalen",
         "no": "Milepæler",
         "pl": "Osiągnięcia",
         "sv": "Milstolpar",
-        "tr": "Kilometre taşları",
+        "tr": "Dönüm noktaları",
         "uk": "Досягнення",
         "ur": "سنگِ میل",
         "ar": "الإنجازات"
+      },
+      "avoid": {
+        "es": ["hito*"],
+        "pl": ["kamie* milow*"],
+        "tr": ["kilometre taş*"]
       }
     },
     "ui.explorer_mode": {
@@ -372,6 +482,9 @@
         "uk": "Режим відкривача",
         "ur": "ایکسپلورر موڈ",
         "ar": "وضع الاستكشاف"
+      },
+      "variants": {
+        "no": ["utforskermodus"]
       }
     },
     "ui.listen_only": {
@@ -448,6 +561,12 @@
         "uk": "Прослухати",
         "ur": "سنیں",
         "ar": "تشغيل"
+      },
+      "variants": {
+        "es": ["oír"],
+        "pl": ["posłuchaj"],
+        "uk": ["послухати"],
+        "ar": ["سماع"]
       }
     },
     "ui.listen": {
@@ -467,6 +586,13 @@
         "uk": "Слухати",
         "ur": "سنیں",
         "ar": "استمع"
+      },
+      "sharedWith": {
+        "fr": ["ui.play_example"],
+        "es": ["ui.play_example"],
+        "it": ["ui.play_example"],
+        "tr": ["ui.play_example"],
+        "ur": ["ui.play_example"]
       }
     },
     "ui.replay": {
@@ -486,6 +612,17 @@
         "uk": "Повторити",
         "ur": "دوبارہ",
         "ar": "إعادة"
+      },
+      "variants": {
+        "en": ["try again"],
+        "es": ["otra vez"],
+        "fr": ["à refaire"],
+        "it": ["di nuovo"],
+        "no": ["prøv igjen"],
+        "pl": ["jeszcze raz"],
+        "tr": ["bir daha"],
+        "uk": ["ще раз"],
+        "ar": ["مرة أخرى"]
       }
     },
     "ui.next": {
@@ -524,6 +661,9 @@
         "uk": "Пропустити",
         "ur": "چھوڑیں",
         "ar": "تخطّي"
+      },
+      "variants": {
+        "tr": ["atla"]
       }
     },
     "ui.feedback_correct": {
@@ -543,6 +683,17 @@
         "uk": "Правильно!",
         "ur": "درست!",
         "ar": "صحيح!"
+      },
+      "variants": {
+        "en": ["right", "target"],
+        "fr": ["juste", "bravo", "solution"],
+        "es": ["bravo", "solución"],
+        "it": ["esatto", "corretto", "soluzione"],
+        "nl": ["goed"],
+        "pl": ["poprawnie"]
+      },
+      "exceptions": {
+        "de": "„Richtig:“ vor der gesuchten Lösung heißt „Lösung:“ (Target, Solution, Solución, Soluzione)."
       }
     },
     "ui.feedback_not_quite": {
@@ -562,6 +713,11 @@
         "uk": "Не зовсім",
         "ur": "بالکل درست نہیں",
         "ar": "ليس تماماً"
+      },
+      "variants": {
+        "es": ["casi"],
+        "pl": ["nie do końca"],
+        "ur": ["پورا درست نہیں"]
       }
     },
     "ui.eq_neutral": {
@@ -619,6 +775,9 @@
         "uk": "Тюнер",
         "ur": "ٹیونر",
         "ar": "الموالِف"
+      },
+      "variants": {
+        "nl": ["stemapparaat"]
       }
     },
     "ui.free_play": {
@@ -661,7 +820,7 @@
     },
     "music.starting_note_interval": {
       "category": "music",
-      "note": "Erster Bezugston bei Intervallen (DE verbindlich „Ausgangston“, nicht „Startton“)",
+      "note": "Erster Ton eines Intervalls (DE verbindlich „Ausgangston“, nicht „Startton“). Er ist nicht unbedingt der Grundton",
       "translations": {
         "de": "Ausgangston",
         "en": "Starting Note",
@@ -674,8 +833,11 @@
         "sv": "Startton",
         "tr": "Başlangıç sesi",
         "uk": "Початковий тон",
-        "ur": "بنیادی سُر",
+        "ur": "ابتدائی سُر",
         "ar": "نغمة البداية"
+      },
+      "variants": {
+        "sv": ["utgångston"]
       }
     },
     "music.starting_note_melody": {
@@ -695,11 +857,21 @@
         "uk": "Початковий звук",
         "ur": "ابتدائی سُر",
         "ar": "نغمة البداية"
+      },
+      "sharedWith": {
+        "en": ["music.starting_note_interval"],
+        "fr": ["music.starting_note_interval"],
+        "es": ["music.starting_note_interval"],
+        "it": ["music.starting_note_interval"],
+        "sv": ["music.starting_note_interval"],
+        "tr": ["music.starting_note_interval"],
+        "ur": ["music.starting_note_interval"],
+        "ar": ["music.starting_note_interval"]
       }
     },
     "music.root_note": {
       "category": "music",
-      "note": "Grundton eines Akkords, einer Tonleiter oder eines Borduns",
+      "note": "Grundton eines Akkords, einer Tonleiter oder eines Borduns. Nicht der erste Ton eines beliebigen Intervalls (music.starting_note_interval)",
       "translations": {
         "de": "Grundton",
         "en": "Root",
@@ -708,12 +880,29 @@
         "it": "Fondamentale",
         "nl": "Grondtoon",
         "no": "Grunntone",
-        "pl": "Pryma",
+        "pl": "Dźwięk podstawowy",
         "sv": "Grundton",
         "tr": "Kök ses",
         "uk": "Основний тон",
         "ur": "بنیادی سُر",
         "ar": "القرار"
+      },
+      "variants": {
+        "es": ["tónica"],
+        "fr": ["tonique"],
+        "it": ["tonica"],
+        "pl": ["pryma", "tonika"],
+        "uk": ["тоніка"],
+        "ur": ["جڑ"],
+        "ar": ["النغمة الأساسية", "الأساس"]
+      },
+      "avoid": {
+        "es": ["nota raíz"],
+        "it": ["nota radice"]
+      },
+      "exceptions": {
+        "pl": "„Pryma“ nur für den Grundton eines Akkords, „tonika“ für den einer Tonart.",
+        "ar": "النغمة الأساسية in Erklärungen, القرار auf Knöpfen."
       }
     },
     "music.semitone": {
@@ -731,11 +920,25 @@
         "sv": "halvton",
         "tr": "yarım ton",
         "uk": "півтон",
-        "ur": "نیم سُر",
-        "ar": "نصف نغمة"
+        "ur": "سیمی ٹون",
+        "ar": "نصف بُعد"
+      },
+      "variants": {
+        "ur": ["نیم سُر"],
+        "ar": ["نصف نغمة", "نصف درجة"],
+        "tr": ["yarım ses"]
       },
       "avoid": {
-        "en": ["half step"]
+        "en": ["half step"],
+        "fr": ["demi-pas"],
+        "es": ["medio paso", "medios pasos"],
+        "it": ["mezzo passo", "mezzi passi"],
+        "nl": ["halve stap*"],
+        "pl": ["półkrok*"],
+        "uk": ["півкрок*"]
+      },
+      "allow": {
+        "en": ["\\bhalf[- ]step\\s+down\\b", "\\bwhole\\s+and\\s+half\\s+steps?\\b", "\\bhalf[- ]step\\s+bends?\\b", "\\bbend up by a half step\\b"]
       },
       "exceptions": {
         "en": "Stehende Wendungen erlaubt: Bending (half-step bend), Stimmung 'Half step down', 'whole and half steps'."
@@ -759,6 +962,10 @@
         "ur": "پورا سُر",
         "ar": "بُعد كامل"
       },
+      "variants": {
+        "en": ["whole step"],
+        "tr": ["tam ton"]
+      },
       "exceptions": {
         "en": "Bei Bending und Tonleiter-Formeln sind 'whole-step bend' und 'whole and half steps' üblich."
       }
@@ -780,6 +987,10 @@
         "uk": "Інтервал",
         "ur": "انٹرول",
         "ar": "المسافة"
+      },
+      "variants": {
+        "ur": ["وقفہ"],
+        "ar": ["فاصلة"]
       }
     },
     "music.octave": {
@@ -816,8 +1027,17 @@
         "sv": "Ackord",
         "tr": "Akor",
         "uk": "Акорд",
-        "ur": "کارڈ",
+        "ur": "کورڈ",
         "ar": "تآلف"
+      },
+      "avoid": {
+        "ur": ["کارڈ*"]
+      },
+      "allow": {
+        "ur": ["کارڈز اور خانے", "دکھانے والے کارڈ", "کارڈ A، B یا C", "\\{web\\} والے کارڈ", "کوئیک اسٹارٹ کارڈز", "مشقوں کے کارڈز", "(?:Flat|Neutral)(?:<[^>]+>)?\\s*کارڈ", "بائیں کارڈ\\)"]
+      },
+      "exceptions": {
+        "ur": "کارڈ heißt „Karte“ und steht nur für Karten in der Oberfläche."
       }
     },
     "music.triad": {
@@ -837,6 +1057,9 @@
         "uk": "Тризвук",
         "ur": "ٹرائڈ",
         "ar": "تآلف ثلاثي"
+      },
+      "avoid": {
+        "ur": ["ٹرائی ایڈ"]
       }
     },
     "music.seventh_chord": {
@@ -854,7 +1077,7 @@
         "sv": "Septimackord",
         "tr": "Yedili akor",
         "uk": "Септакорд",
-        "ur": "سیونتھ کارڈ",
+        "ur": "سیونتھ کورڈ",
         "ar": "تآلف سباعي"
       }
     },
@@ -875,11 +1098,14 @@
         "uk": "Обернення",
         "ur": "انورژن",
         "ar": "الانقلاب"
+      },
+      "variants": {
+        "ur": ["اُلٹاؤ", "الٹ"]
       }
     },
     "music.major": {
       "category": "music",
-      "note": "Tongeschlecht Dur",
+      "note": "Tongeschlecht Dur bei Tonarten und Akkorden. „Groß“ bei Intervallen ist music.quality_major",
       "translations": {
         "de": "Dur",
         "en": "Major",
@@ -894,11 +1120,14 @@
         "uk": "Мажор",
         "ur": "میجر",
         "ar": "كبير"
+      },
+      "avoid": {
+        "nl": ["majoor*"]
       }
     },
     "music.minor": {
       "category": "music",
-      "note": "Tongeschlecht Moll",
+      "note": "Tongeschlecht Moll bei Tonarten und Akkorden. „Klein“ bei Intervallen ist music.quality_minor",
       "translations": {
         "de": "Moll",
         "en": "Minor",
@@ -913,11 +1142,14 @@
         "uk": "Мінор",
         "ur": "مائنر",
         "ar": "صغير"
+      },
+      "avoid": {
+        "nl": ["minor toonsoort"]
       }
     },
     "music.key": {
       "category": "music",
-      "note": "Tonart (z. B. C-Dur, a-Moll)",
+      "note": "Tonart (z. B. C-Dur, a-Moll). Nicht Taste und nicht Notenschlüssel, im Englischen alles „key“",
       "translations": {
         "de": "Tonart",
         "en": "Key",
@@ -932,6 +1164,18 @@
         "uk": "Тональність",
         "ur": "کلید",
         "ar": "المقام"
+      },
+      "variants": {
+        "tr": ["tonalite"],
+        "ar": ["السلم"],
+        "ur": ["کی"]
+      },
+      "avoid": {
+        "fr": ["clé majeure", "clé mineure"],
+        "es": ["clave mayor", "clave menor"],
+        "it": ["chiave maggiore", "chiave minore"],
+        "pl": ["klucz durow*", "klucz molow*"],
+        "uk": ["мажорний ключ", "мінорний ключ"]
       }
     },
     "music.scale": {
@@ -951,6 +1195,10 @@
         "uk": "Гама",
         "ur": "اسکیل",
         "ar": "السلم الموسيقي"
+      },
+      "variants": {
+        "pl": ["gama"],
+        "tr": ["dizi"]
       }
     },
     "music.modes": {
@@ -972,7 +1220,7 @@
         "ar": "الأنماط"
       },
       "avoid": {
-        "no": ["moduser"]
+        "no": ["moduser*"]
       }
     },
     "music.circle_of_fifths": {
@@ -1010,7 +1258,10 @@
         "tr": "Tonik",
         "uk": "Тоніка",
         "ur": "ٹانک",
-        "ar": "درجة القرار (التونيك)"
+        "ar": "درجة القرار"
+      },
+      "variants": {
+        "ar": ["التونيك", "القرار"]
       }
     },
     "music.dominant": {
@@ -1030,6 +1281,9 @@
         "uk": "Домінанта",
         "ur": "ڈومیننٹ",
         "ar": "المسيطرة"
+      },
+      "variants": {
+        "ar": ["المسيطر"]
       }
     },
     "music.subdominant": {
@@ -1049,6 +1303,9 @@
         "uk": "Субдомінанта",
         "ur": "سب ڈومیننٹ",
         "ar": "تحت المسيطرة"
+      },
+      "variants": {
+        "ar": ["تحت المسيطر"]
       }
     },
     "music.leading_tone": {
@@ -1061,18 +1318,25 @@
         "es": "Sensible",
         "it": "Sensibile",
         "nl": "Leidtoon",
-        "no": "Leietone",
+        "no": "Ledetone",
         "pl": "Dźwięk prowadzący",
         "sv": "Ledton",
         "tr": "Yeden ses",
         "uk": "Ввідний тон",
         "ur": "لیڈنگ ٹون",
         "ar": "النغمة الحساسة"
+      },
+      "avoid": {
+        "no": ["leietone*", "ledende tone*"],
+        "sv": ["ledande ton*"],
+        "nl": ["leidende to*"],
+        "pl": ["nut* prowadząc*"],
+        "uk": ["вступн* тон*"]
       }
     },
     "music.cadence": {
       "category": "music",
-      "note": "Harmonische Schluss- oder Akkordfolge",
+      "note": "Harmonische Schluss- oder Akkordfolge. Nicht die Solokadenz im Konzert",
       "translations": {
         "de": "Kadenz",
         "en": "Cadence",
@@ -1085,8 +1349,16 @@
         "sv": "Kadens",
         "tr": "Kadans",
         "uk": "Каданс",
-        "ur": "کیڈینس",
+        "ur": "کیڈنس",
         "ar": "قفلة موسيقية"
+      },
+      "variants": {
+        "uk": ["зворот"],
+        "en": ["chord loop"]
+      },
+      "avoid": {
+        "ur": ["کیڈینس*"],
+        "nl": ["cadans*"]
       }
     },
     "music.cadence_endings": {
@@ -1099,7 +1371,7 @@
         "es": "Tipos de cadencia",
         "it": "Tipi di cadenza",
         "nl": "Slotwendingen",
-        "no": "Kadensavslutninger",
+        "no": "Kadenstyper",
         "pl": "Rodzaje kadencji",
         "sv": "Slutfall",
         "tr": "Kadans türleri",
@@ -1125,11 +1397,14 @@
         "uk": "Модуляція",
         "ur": "ماڈیولیشن",
         "ar": "الانتقال المقامي"
+      },
+      "variants": {
+        "ar": ["الانتقال النغمي"]
       }
     },
     "music.solfege": {
       "category": "music",
-      "note": "Relative Tonsilben (Do, Re, Mi …)",
+      "note": "Relative Tonsilben (Do, Re, Mi …). Die einzelnen Silben werden nie übersetzt",
       "translations": {
         "de": "Solfège",
         "en": "Solfège",
@@ -1163,32 +1438,49 @@
         "uk": "Розмір",
         "ur": "ٹائم سگنیچر",
         "ar": "الوزن الإيقاعي"
+      },
+      "variants": {
+        "en": ["time sig", "meter"],
+        "it": ["tempo"],
+        "tr": ["ölçü"],
+        "ar": ["الوزن"]
       }
     },
     "music.tie": {
       "category": "music",
-      "note": "Haltebogen, der zwei gleiche Töne zu einem durchgehenden Klang verbindet",
+      "note": "Haltebogen, der zwei gleiche Töne zu einem durchgehenden Klang verbindet. Nicht der Bindebogen (music.slur)",
       "translations": {
         "de": "Haltebogen",
         "en": "Tie",
-        "fr": "Liaison",
-        "es": "Ligadura",
-        "it": "Legatura",
-        "nl": "Overbinding",
+        "fr": "Liaison de prolongation",
+        "es": "Ligadura de prolongación",
+        "it": "Legatura di valore",
+        "nl": "Overbindingsboog",
         "no": "Bindebue",
-        "pl": "Łuk",
+        "pl": "Łuk wiążący",
         "sv": "Bindebåge",
-        "tr": "Bağ",
-        "uk": "Ліга",
-        "ur": "بندش",
-        "ar": "الرباط"
+        "tr": "Uzatma bağı",
+        "uk": "Ліга подовження",
+        "ur": "ٹائی",
+        "ar": "قوس الإطالة"
+      },
+      "variants": {
+        "fr": ["liaison"],
+        "es": ["ligadura"],
+        "it": ["legatura"],
+        "nl": ["overbinding"],
+        "pl": ["łuk"],
+        "tr": ["bağ"],
+        "uk": ["ліга"],
+        "ur": ["بندش"],
+        "ar": ["الرباط"]
       }
     },
     "music.accidental": {
       "category": "music",
-      "note": "Versetzungs- bzw. Vorzeichen (♯, ♭, ♮)",
+      "note": "Versetzungszeichen vor einer einzelnen Note (♯, ♭, ♮). Vorzeichen am Zeilenanfang sind music.key_signature, im Deutschen heißt oft beides „Vorzeichen“",
       "translations": {
-        "de": "Vorzeichen",
+        "de": "Versetzungszeichen",
         "en": "Accidental",
         "fr": "Altération",
         "es": "Alteración",
@@ -1201,6 +1493,9 @@
         "uk": "Знак альтерації",
         "ur": "عارضی علامت",
         "ar": "علامة التحويل"
+      },
+      "variants": {
+        "de": ["Vorzeichen"]
       }
     },
     "music.treble_clef": {
@@ -1256,13 +1551,16 @@
         "sv": "Bordun",
         "tr": "Dem sesi",
         "uk": "Бурдон",
-        "ur": "ڈروون",
+        "ur": "ڈرون",
         "ar": "بوردون"
+      },
+      "avoid": {
+        "ur": ["ڈروون*"]
       }
     },
     "music.concert_pitch": {
       "category": "music",
-      "note": "Bezugsstimmung (Standard A4 = 440 Hz)",
+      "note": "Bezugsstimmung (Standard A4 = 440 Hz). Nicht die klingende Tonart bei transponierenden Instrumenten, im Englischen beides „concert pitch“",
       "translations": {
         "de": "Kammerton",
         "en": "Concert Pitch",
@@ -1277,6 +1575,12 @@
         "uk": "Камертон",
         "ur": "حوالہ پِچ",
         "ar": "طبقة الضبط"
+      },
+      "variants": {
+        "nl": ["stemtoon"],
+        "tr": ["referans frekans"],
+        "ur": ["معیاری سُر"],
+        "ar": ["تردد الدوزنة"]
       }
     },
     "music.timbre": {
@@ -1315,6 +1619,9 @@
         "uk": "Інтонація",
         "ur": "انٹونیشن",
         "ar": "التنغيم"
+      },
+      "variants": {
+        "ar": ["الضبط الصوتي"]
       }
     },
     "music.tablature": {
@@ -1372,6 +1679,11 @@
         "uk": "Гриф гітари",
         "ur": "گٹار فریٹ بورڈ",
         "ar": "رقبة الجيتار"
+      },
+      "variants": {
+        "fr": ["touche"],
+        "nl": ["gitaartoets"],
+        "es": ["diapasón"]
       }
     },
     "music.fret": {
@@ -1410,6 +1722,1393 @@
         "uk": "Струна",
         "ur": "تار",
         "ar": "وتر"
+      }
+    },
+    "music.tone": {
+      "category": "music",
+      "note": "Klingender Ton. Viele Sprachen trennen Klang und geschriebene Note (music.written_note)",
+      "translations": {
+        "de": "Ton",
+        "en": "Note",
+        "fr": "Note",
+        "es": "Nota",
+        "it": "Nota",
+        "nl": "Toon",
+        "no": "Tone",
+        "pl": "Dźwięk",
+        "sv": "Ton",
+        "tr": "Ses",
+        "uk": "Звук",
+        "ur": "سُر",
+        "ar": "نغمة"
+      },
+      "variants": {
+        "en": ["tone"],
+        "uk": ["тон", "нота"],
+        "fr": ["son"],
+        "es": ["sonido"],
+        "it": ["suono"]
+      }
+    },
+    "music.written_note": {
+      "category": "music",
+      "note": "Geschriebene Note im Notenbild",
+      "translations": {
+        "de": "Note",
+        "en": "Note",
+        "fr": "Note",
+        "es": "Nota",
+        "it": "Nota",
+        "nl": "Noot",
+        "no": "Note",
+        "pl": "Nuta",
+        "sv": "Not",
+        "tr": "Nota",
+        "uk": "Нота",
+        "ur": "نوٹ",
+        "ar": "نوتة"
+      },
+      "variants": {
+        "ur": ["سُر"],
+        "ar": ["نغمة"],
+        "no": ["noter"]
+      },
+      "sharedWith": {
+        "en": ["music.tone"],
+        "fr": ["music.tone"],
+        "es": ["music.tone"],
+        "it": ["music.tone"]
+      }
+    },
+    "music.pitch": {
+      "category": "music",
+      "note": "Höhe eines Tons als Eigenschaft (hoch/tief)",
+      "translations": {
+        "de": "Tonhöhe",
+        "en": "Pitch",
+        "fr": "Hauteur",
+        "es": "Altura",
+        "it": "Altezza",
+        "nl": "Toonhoogte",
+        "no": "Tonehøyde",
+        "pl": "Wysokość",
+        "sv": "Tonhöjd",
+        "tr": "Ses yüksekliği",
+        "uk": "Висота",
+        "ur": "سُر کی اونچائی",
+        "ar": "طبقة الصوت"
+      },
+      "variants": {
+        "ur": ["سُر"]
+      }
+    },
+    "music.scale_degree": {
+      "category": "music",
+      "note": "Stufe einer Tonleiter oder Tonart (I bis VII). Nicht die Schwierigkeitsstufe (ui.level)",
+      "translations": {
+        "de": "Tonleiterstufe",
+        "en": "Scale degree",
+        "fr": "Degré",
+        "es": "Grado",
+        "it": "Grado",
+        "nl": "Trap",
+        "no": "Trinn",
+        "pl": "Stopień",
+        "sv": "Skalsteg",
+        "tr": "Derece",
+        "uk": "Ступінь",
+        "ur": "درجہ",
+        "ar": "درجة"
+      },
+      "variants": {
+        "de": ["Stufe"],
+        "nl": ["toontrap"]
+      }
+    },
+    "music.staff": {
+      "category": "music",
+      "note": "System aus fünf Notenlinien",
+      "translations": {
+        "de": "Notensystem",
+        "en": "Staff",
+        "fr": "Portée",
+        "es": "Pentagrama",
+        "it": "Pentagramma",
+        "nl": "Notenbalk",
+        "no": "Notesystem",
+        "pl": "Pięciolinia",
+        "sv": "Notsystem",
+        "tr": "Dizek",
+        "uk": "Нотний стан",
+        "ur": "اسٹاف",
+        "ar": "المدرج"
+      },
+      "variants": {
+        "en": ["pitch naming"],
+        "fr": ["notation des hauteurs"],
+        "es": ["notación de alturas"],
+        "it": ["sistema di notazione"],
+        "nl": ["nootbenaming"],
+        "no": ["tonenavn"],
+        "pl": ["nazewnictwo dźwięków"],
+        "sv": ["tonnamn"],
+        "tr": ["nota adlandırma", "porte"],
+        "uk": ["позначення висот"],
+        "ur": ["سُروں کے ناموں"],
+        "ar": ["تسمية النغمات"]
+      },
+      "exceptions": {
+        "de": "In den Einstellungen steht „Notensystem“ für die Schreibweise der Tonnamen, daher die abweichenden Übersetzungen dort."
+      }
+    },
+    "music.key_signature": {
+      "category": "music",
+      "note": "Vorzeichen am Zeilenanfang, die für die ganze Tonart gelten",
+      "translations": {
+        "de": "Vorzeichen der Tonart",
+        "en": "Key signature",
+        "fr": "Armure",
+        "es": "Armadura",
+        "it": "Armatura",
+        "nl": "Vaste voortekens",
+        "no": "Faste fortegn",
+        "pl": "Znaki przykluczowe",
+        "sv": "Fasta förtecken",
+        "tr": "Donanım",
+        "uk": "Ключові знаки",
+        "ur": "کی سگنیچر",
+        "ar": "دليل السلم"
+      }
+    },
+    "music.sharp": {
+      "category": "music",
+      "note": "Versetzungszeichen ♯",
+      "translations": {
+        "de": "Kreuz",
+        "en": "Sharp",
+        "fr": "Dièse",
+        "es": "Sostenido",
+        "it": "Diesis",
+        "nl": "Kruis",
+        "no": "Kryss",
+        "pl": "Krzyżyk",
+        "sv": "Kors",
+        "tr": "Diyez",
+        "uk": "Дієз",
+        "ur": "شارپ",
+        "ar": "دييز"
+      }
+    },
+    "music.flat": {
+      "category": "music",
+      "note": "Versetzungszeichen ♭",
+      "translations": {
+        "de": "Be",
+        "en": "Flat",
+        "fr": "Bémol",
+        "es": "Bemol",
+        "it": "Bemolle",
+        "nl": "Mol",
+        "no": "b",
+        "pl": "Bemol",
+        "sv": "B-förtecken",
+        "tr": "Bemol",
+        "uk": "Бемоль",
+        "ur": "فلیٹ",
+        "ar": "بيمول"
+      },
+      "variants": {
+        "sv": ["♭-förtecken"],
+        "no": ["b-fortegn"]
+      }
+    },
+    "music.natural": {
+      "category": "music",
+      "note": "Auflösungszeichen ♮",
+      "translations": {
+        "de": "Auflösungszeichen",
+        "en": "Natural",
+        "fr": "Bécarre",
+        "es": "Becuadro",
+        "it": "Bequadro",
+        "nl": "Herstellingsteken",
+        "no": "Oppløsningstegn",
+        "pl": "Kasownik",
+        "sv": "Återställningstecken",
+        "tr": "Bekar",
+        "uk": "Бекар",
+        "ur": "نیچرل",
+        "ar": "بيكار"
+      }
+    },
+    "music.measure": {
+      "category": "music",
+      "note": "Takt als Abschnitt zwischen zwei Taktstrichen. Nicht die Taktart (music.meter) und nicht der Schlag (music.beat)",
+      "translations": {
+        "de": "Takt",
+        "en": "Bar",
+        "fr": "Mesure",
+        "es": "Compás",
+        "it": "Battuta",
+        "nl": "Maat",
+        "no": "Takt",
+        "pl": "Takt",
+        "sv": "Takt",
+        "tr": "Ölçü",
+        "uk": "Такт",
+        "ur": "بار",
+        "ar": "المازورة"
+      },
+      "variants": {
+        "en": ["measure"]
+      },
+      "sharedWith": {
+        "fr": ["music.meter"],
+        "es": ["music.meter"]
+      }
+    },
+    "music.beat": {
+      "category": "music",
+      "note": "Zählzeit im Takt",
+      "translations": {
+        "de": "Zählzeit",
+        "en": "Beat",
+        "fr": "Temps",
+        "es": "Tiempo",
+        "it": "Battito",
+        "nl": "Tel",
+        "no": "Taktslag",
+        "pl": "Miara",
+        "sv": "Taktslag",
+        "tr": "Vuruş",
+        "uk": "Доля",
+        "ur": "بیٹ",
+        "ar": "نبضة"
+      },
+      "variants": {
+        "de": ["Schlag"],
+        "no": ["slag"],
+        "sv": ["slag"]
+      }
+    },
+    "music.pulse": {
+      "category": "music",
+      "note": "Gleichmäßiger Grundpuls",
+      "translations": {
+        "de": "Puls",
+        "en": "Pulse",
+        "fr": "Pulsation",
+        "es": "Pulso",
+        "it": "Pulsazione",
+        "nl": "Puls",
+        "no": "Puls",
+        "pl": "Puls",
+        "sv": "Puls",
+        "tr": "Nabız",
+        "uk": "Пульс",
+        "ur": "نبض",
+        "ar": "النبض"
+      }
+    },
+    "music.rhythm": {
+      "category": "music",
+      "note": "Abfolge langer und kurzer Töne",
+      "translations": {
+        "de": "Rhythmus",
+        "en": "Rhythm",
+        "fr": "Rythme",
+        "es": "Ritmo",
+        "it": "Ritmo",
+        "nl": "Ritme",
+        "no": "Rytme",
+        "pl": "Rytm",
+        "sv": "Rytm",
+        "tr": "Ritim",
+        "uk": "Ритм",
+        "ur": "ردھم",
+        "ar": "الإيقاع"
+      }
+    },
+    "music.melody": {
+      "category": "music",
+      "note": "Folge einzelner Töne",
+      "translations": {
+        "de": "Melodie",
+        "en": "Melody",
+        "fr": "Mélodie",
+        "es": "Melodía",
+        "it": "Melodia",
+        "nl": "Melodie",
+        "no": "Melodi",
+        "pl": "Melodia",
+        "sv": "Melodi",
+        "tr": "Melodi",
+        "uk": "Мелодія",
+        "ur": "دھن",
+        "ar": "اللحن"
+      },
+      "variants": {
+        "ur": ["دُھن"]
+      }
+    },
+    "music.half_note": {
+      "category": "music",
+      "note": "Notenwert",
+      "translations": {
+        "de": "Halbe Note",
+        "en": "Half note",
+        "fr": "Blanche",
+        "es": "Blanca",
+        "it": "Minima",
+        "nl": "Halve noot",
+        "no": "Halvnote",
+        "pl": "Półnuta",
+        "sv": "Halvnot",
+        "tr": "İkilik nota",
+        "uk": "Половинна нота",
+        "ur": "ہاف نوٹ",
+        "ar": "نغمة بيضاء"
+      }
+    },
+    "music.quarter_note": {
+      "category": "music",
+      "note": "Notenwert. Englisch amerikanisch, nicht „crotchet“",
+      "translations": {
+        "de": "Viertelnote",
+        "en": "Quarter note",
+        "fr": "Noire",
+        "es": "Negra",
+        "it": "Semiminima",
+        "nl": "Kwartnoot",
+        "no": "Fjerdedelsnote",
+        "pl": "Ćwierćnuta",
+        "sv": "Fjärdedelsnot",
+        "tr": "Dörtlük nota",
+        "uk": "Чвертна нота",
+        "ur": "کوارٹر نوٹ",
+        "ar": "نغمة ربع"
+      },
+      "avoid": {
+        "en": ["crotchet*"]
+      }
+    },
+    "music.eighth_note": {
+      "category": "music",
+      "note": "Notenwert. Englisch amerikanisch, nicht „quaver“",
+      "translations": {
+        "de": "Achtelnote",
+        "en": "Eighth note",
+        "fr": "Croche",
+        "es": "Corchea",
+        "it": "Croma",
+        "nl": "Achtste noot",
+        "no": "Åttendedelsnote",
+        "pl": "Ósemka",
+        "sv": "Åttondelsnot",
+        "tr": "Sekizlik nota",
+        "uk": "Восьма нота",
+        "ur": "آٹھواں نوٹ",
+        "ar": "نغمة ذات سن"
+      },
+      "avoid": {
+        "en": ["quaver*", "semiquaver*"]
+      }
+    },
+    "music.dotted": {
+      "category": "music",
+      "note": "Punktierter Notenwert",
+      "translations": {
+        "de": "Punktiert",
+        "en": "Dotted",
+        "fr": "Pointé",
+        "es": "Con puntillo",
+        "it": "Col punto",
+        "nl": "Gepunteerd",
+        "no": "Punktert",
+        "pl": "Z kropką",
+        "sv": "Punkterad",
+        "tr": "Noktalı",
+        "uk": "З крапкою",
+        "ur": "ڈاٹڈ",
+        "ar": "منقوطة"
+      },
+      "variants": {
+        "ur": ["نقطہ دار"],
+        "it": ["puntat"]
+      }
+    },
+    "music.rest": {
+      "category": "music",
+      "note": "Notierte Pause",
+      "translations": {
+        "de": "Pause",
+        "en": "Rest",
+        "fr": "Silence",
+        "es": "Silencio",
+        "it": "Pausa",
+        "nl": "Rust",
+        "no": "Pause",
+        "pl": "Pauza",
+        "sv": "Paus",
+        "tr": "Es",
+        "uk": "Пауза",
+        "ur": "وقفہ",
+        "ar": "سكتة"
+      },
+      "exceptions": {
+        "ur": "وقفہ steht in älteren Texten auch für Intervall. Für Intervalle انٹرول nehmen."
+      }
+    },
+    "music.triplet": {
+      "category": "music",
+      "note": "Drei Töne in der Zeit von zweien",
+      "translations": {
+        "de": "Triole",
+        "en": "Triplet",
+        "fr": "Triolet",
+        "es": "Tresillo",
+        "it": "Terzina",
+        "nl": "Triool",
+        "no": "Triol",
+        "pl": "Triola",
+        "sv": "Triol",
+        "tr": "Üçleme",
+        "uk": "Тріоль",
+        "ur": "ٹرپلیٹ",
+        "ar": "ثلاثية"
+      }
+    },
+    "music.syncopation": {
+      "category": "music",
+      "note": "Betonung gegen den Grundschlag",
+      "translations": {
+        "de": "Synkope",
+        "en": "Syncopation",
+        "fr": "Syncope",
+        "es": "Síncopa",
+        "it": "Sincope",
+        "nl": "Syncope",
+        "no": "Synkope",
+        "pl": "Synkopa",
+        "sv": "Synkop",
+        "tr": "Senkop",
+        "uk": "Синкопа",
+        "ur": "سنکوپیشن",
+        "ar": "سنكوب"
+      }
+    },
+    "music.slur": {
+      "category": "music",
+      "note": "Bindebogen über verschiedene Töne (legato). Nicht der Haltebogen (music.tie)",
+      "translations": {
+        "de": "Bindebogen",
+        "en": "Slur",
+        "fr": "Liaison d’expression",
+        "es": "Ligadura de expresión",
+        "it": "Legatura di portamento",
+        "nl": "Legatoboog",
+        "no": "Legatobue",
+        "pl": "Łuk legato",
+        "sv": "Legatobåge",
+        "tr": "Bağ",
+        "uk": "Ліга",
+        "ur": "سلر",
+        "ar": "قوس الربط"
+      }
+    },
+    "music.unison": {
+      "category": "music",
+      "note": "Intervall ohne Tonabstand",
+      "translations": {
+        "de": "Prime",
+        "en": "Unison",
+        "fr": "Unisson",
+        "es": "Unísono",
+        "it": "Unisono",
+        "nl": "Prime",
+        "no": "Prim",
+        "pl": "Pryma",
+        "sv": "Prim",
+        "tr": "Ünison",
+        "uk": "Прима",
+        "ur": "یونی سن",
+        "ar": "أونيسون"
+      }
+    },
+    "music.second": {
+      "category": "music",
+      "note": "Intervall, zweite Stufe",
+      "translations": {
+        "de": "Sekunde",
+        "en": "Second",
+        "fr": "Seconde",
+        "es": "Segunda",
+        "it": "Seconda",
+        "nl": "Secunde",
+        "no": "Sekund",
+        "pl": "Sekunda",
+        "sv": "Sekund",
+        "tr": "İkili",
+        "uk": "Секунда",
+        "ur": "سیکنڈ",
+        "ar": "ثانية"
+      },
+      "exceptions": {
+        "de": "Als Zeiteinheit nach dem üblichen Wort der Sprache übersetzen."
+      }
+    },
+    "music.third": {
+      "category": "music",
+      "note": "Intervall, dritte Stufe",
+      "translations": {
+        "de": "Terz",
+        "en": "Third",
+        "fr": "Tierce",
+        "es": "Tercera",
+        "it": "Terza",
+        "nl": "Terts",
+        "no": "Ters",
+        "pl": "Tercja",
+        "sv": "Ters",
+        "tr": "Üçlü",
+        "uk": "Терція",
+        "ur": "تھرڈ",
+        "ar": "ثالثة"
+      },
+      "variants": {
+        "ur": ["تیسرا سُر"]
+      }
+    },
+    "music.fourth": {
+      "category": "music",
+      "note": "Intervall, vierte Stufe",
+      "translations": {
+        "de": "Quarte",
+        "en": "Fourth",
+        "fr": "Quarte",
+        "es": "Cuarta",
+        "it": "Quarta",
+        "nl": "Kwart",
+        "no": "Kvart",
+        "pl": "Kwarta",
+        "sv": "Kvart",
+        "tr": "Dörtlü",
+        "uk": "Кварта",
+        "ur": "فورتھ",
+        "ar": "رابعة"
+      }
+    },
+    "music.fifth": {
+      "category": "music",
+      "note": "Intervall, fünfte Stufe",
+      "translations": {
+        "de": "Quinte",
+        "en": "Fifth",
+        "fr": "Quinte",
+        "es": "Quinta",
+        "it": "Quinta",
+        "nl": "Kwint",
+        "no": "Kvint",
+        "pl": "Kwinta",
+        "sv": "Kvint",
+        "tr": "Beşli",
+        "uk": "Квінта",
+        "ur": "ففتھ",
+        "ar": "خامسة"
+      },
+      "variants": {
+        "ur": ["پانچواں"]
+      }
+    },
+    "music.sixth": {
+      "category": "music",
+      "note": "Intervall, sechste Stufe",
+      "translations": {
+        "de": "Sexte",
+        "en": "Sixth",
+        "fr": "Sixte",
+        "es": "Sexta",
+        "it": "Sesta",
+        "nl": "Sext",
+        "no": "Sekst",
+        "pl": "Seksta",
+        "sv": "Sext",
+        "tr": "Altılı",
+        "uk": "Секста",
+        "ur": "سکستھ",
+        "ar": "سادسة"
+      }
+    },
+    "music.seventh": {
+      "category": "music",
+      "note": "Intervall, siebte Stufe",
+      "translations": {
+        "de": "Septime",
+        "en": "Seventh",
+        "fr": "Septième",
+        "es": "Séptima",
+        "it": "Settima",
+        "nl": "Septiem",
+        "no": "Septim",
+        "pl": "Septyma",
+        "sv": "Septima",
+        "tr": "Yedili",
+        "uk": "Септима",
+        "ur": "سیونتھ",
+        "ar": "سابعة"
+      }
+    },
+    "music.tritone": {
+      "category": "music",
+      "note": "Intervall aus drei Ganztönen",
+      "translations": {
+        "de": "Tritonus",
+        "en": "Tritone",
+        "fr": "Triton",
+        "es": "Tritono",
+        "it": "Tritono",
+        "nl": "Tritonus",
+        "no": "Tritonus",
+        "pl": "Tryton",
+        "sv": "Tritonus",
+        "tr": "Triton",
+        "uk": "Тритон",
+        "ur": "ٹرائی ٹون",
+        "ar": "ترايتون"
+      },
+      "variants": {
+        "ar": ["تريتون"]
+      },
+      "avoid": {
+        "ur": ["ٹرائٹون*"]
+      }
+    },
+    "music.quality_major": {
+      "category": "music",
+      "note": "„Groß“ als Eigenschaft von Intervallen (große Terz). Nicht Dur (music.major), Japanisch und Chinesisch trennen das ebenfalls",
+      "translations": {
+        "de": "groß",
+        "en": "major",
+        "fr": "majeure",
+        "es": "mayor",
+        "it": "maggiore",
+        "nl": "grote",
+        "no": "stor",
+        "pl": "wielka",
+        "sv": "stor",
+        "tr": "büyük",
+        "uk": "велика",
+        "ur": "میجر",
+        "ar": "كبيرة"
+      },
+      "variants": {
+        "nl": ["groot"]
+      },
+      "sharedWith": {
+        "en": ["music.major"],
+        "es": ["music.major"],
+        "it": ["music.major"],
+        "ur": ["music.major"]
+      }
+    },
+    "music.quality_minor": {
+      "category": "music",
+      "note": "„Klein“ als Eigenschaft von Intervallen (kleine Terz). Nicht Moll (music.minor)",
+      "translations": {
+        "de": "klein",
+        "en": "minor",
+        "fr": "mineure",
+        "es": "menor",
+        "it": "minore",
+        "nl": "kleine",
+        "no": "liten",
+        "pl": "mała",
+        "sv": "liten",
+        "tr": "küçük",
+        "uk": "мала",
+        "ur": "مائنر",
+        "ar": "صغيرة"
+      },
+      "variants": {
+        "nl": ["klein"]
+      },
+      "sharedWith": {
+        "en": ["music.minor"],
+        "es": ["music.minor"],
+        "it": ["music.minor"],
+        "ur": ["music.minor"]
+      }
+    },
+    "music.quality_perfect": {
+      "category": "music",
+      "note": "„Rein“ als Eigenschaft von Prime, Quarte, Quinte und Oktave. Nicht „sauber gestimmt“",
+      "translations": {
+        "de": "rein",
+        "en": "perfect",
+        "fr": "juste",
+        "es": "justa",
+        "it": "giusta",
+        "nl": "reine",
+        "no": "ren",
+        "pl": "czysta",
+        "sv": "ren",
+        "tr": "tam",
+        "uk": "чиста",
+        "ur": "پرفیکٹ",
+        "ar": "تامة"
+      },
+      "variants": {
+        "ur": ["خالص"],
+        "ar": ["نقية"]
+      }
+    },
+    "music.augmented": {
+      "category": "music",
+      "note": "Übermäßig bei Intervallen und Akkorden",
+      "translations": {
+        "de": "übermäßig",
+        "en": "augmented",
+        "fr": "augmenté",
+        "es": "aumentado",
+        "it": "aumentato",
+        "nl": "overmatig",
+        "no": "forstørret",
+        "pl": "zwiększony",
+        "sv": "överstigande",
+        "tr": "artık",
+        "uk": "збільшений",
+        "ur": "آگمینٹڈ",
+        "ar": "زائد"
+      }
+    },
+    "music.diminished": {
+      "category": "music",
+      "note": "Vermindert bei Intervallen und Akkorden",
+      "translations": {
+        "de": "vermindert",
+        "en": "diminished",
+        "fr": "diminué",
+        "es": "disminuido",
+        "it": "diminuito",
+        "nl": "verminderd",
+        "no": "forminsket",
+        "pl": "zmniejszony",
+        "sv": "förminskat",
+        "tr": "eksik",
+        "uk": "зменшений",
+        "ur": "ڈمنشڈ",
+        "ar": "ناقص"
+      },
+      "variants": {
+        "ur": ["ڈِمنشڈ"]
+      }
+    },
+    "music.dominant_seventh": {
+      "category": "music",
+      "note": "Dur-Dreiklang mit kleiner Septime (V7)",
+      "translations": {
+        "de": "Dominantseptakkord",
+        "en": "Dominant seventh chord",
+        "fr": "Accord de septième de dominante",
+        "es": "Acorde de séptima de dominante",
+        "it": "Accordo di settima di dominante",
+        "nl": "Dominantseptiemakkoord",
+        "no": "Dominantseptimakkord",
+        "pl": "Akord dominantowy septymowy",
+        "sv": "Dominantseptimackord",
+        "tr": "Dominant yedili akor",
+        "uk": "Домінантсептакорд",
+        "ur": "ڈومیننٹ سیونتھ کورڈ",
+        "ar": "تآلف سباعي مسيطر"
+      },
+      "variants": {
+        "en": ["dominant seventh"],
+        "fr": ["septième de dominante"],
+        "es": ["séptima de dominante"],
+        "it": ["settima di dominante"],
+        "sv": ["dominantseptima"],
+        "tr": ["dominant yedili"],
+        "ur": ["ڈومیننٹ سیونتھ"]
+      }
+    },
+    "music.power_chord": {
+      "category": "music",
+      "note": "Akkord nur aus Grundton und Quinte",
+      "translations": {
+        "de": "Powerchord",
+        "en": "Power chord",
+        "fr": "Power chord",
+        "es": "Power chord",
+        "it": "Power chord",
+        "nl": "Powerchord",
+        "no": "Powerakkord",
+        "pl": "Powerchord",
+        "sv": "Powerackord",
+        "tr": "Power akor",
+        "uk": "Пауер-акорд",
+        "ur": "پاور کورڈ",
+        "ar": "باور كورد"
+      }
+    },
+    "music.suspension": {
+      "category": "music",
+      "note": "Vorhalt (sus2, sus4)",
+      "translations": {
+        "de": "Vorhalt",
+        "en": "Suspension",
+        "fr": "Retard",
+        "es": "Retardo",
+        "it": "Ritardo",
+        "nl": "Voorhouding",
+        "no": "Forholdning",
+        "pl": "Opóźnienie",
+        "sv": "Förhållning",
+        "tr": "Geciktirme",
+        "uk": "Затримання",
+        "ur": "سسپنشن",
+        "ar": "تعليق"
+      },
+      "exceptions": {
+        "de": "Akkordsymbole sus2/sus4 heißen in den meisten Sprachen „suspended“ (suspendu, suspendido, sospeso, zawieszony, askıda, معلّق)."
+      }
+    },
+    "music.chord_progression": {
+      "category": "music",
+      "note": "Folge mehrerer Akkorde",
+      "translations": {
+        "de": "Akkordfolge",
+        "en": "Chord progression",
+        "fr": "Enchaînement d’accords",
+        "es": "Progresión de acordes",
+        "it": "Progressione di accordi",
+        "nl": "Akkoordprogressie",
+        "no": "Akkordrekke",
+        "pl": "Progresja akordów",
+        "sv": "Ackordföljd",
+        "tr": "Akor dizisi",
+        "uk": "Послідовність акордів",
+        "ur": "کورڈ پروگریشن",
+        "ar": "تتابع التآلفات"
+      },
+      "variants": {
+        "no": ["akkordfølge"],
+        "nl": ["akkoordreeks"],
+        "pl": ["pochód akordów"]
+      }
+    },
+    "music.root_position": {
+      "category": "music",
+      "note": "Akkord mit dem Grundton im Bass",
+      "translations": {
+        "de": "Grundstellung",
+        "en": "Root position",
+        "fr": "État fondamental",
+        "es": "Estado fundamental",
+        "it": "Stato fondamentale",
+        "nl": "Grondligging",
+        "no": "Grunnstilling",
+        "pl": "Postać zasadnicza",
+        "sv": "Grundläge",
+        "tr": "Kök durum",
+        "uk": "Основний вигляд",
+        "ur": "روٹ پوزیشن",
+        "ar": "الوضع الأساسي"
+      }
+    },
+    "music.close_position": {
+      "category": "music",
+      "note": "Akkordtöne liegen eng beieinander",
+      "translations": {
+        "de": "Enge Lage",
+        "en": "Close position",
+        "fr": "Position serrée",
+        "es": "Posición cerrada",
+        "it": "Posizione stretta",
+        "nl": "Nauwe ligging",
+        "no": "Tett leie",
+        "pl": "Układ skupiony",
+        "sv": "Sammanträngt läge",
+        "tr": "Dar pozisyon",
+        "uk": "Тісне розташування",
+        "ur": "قریبی ترتیب",
+        "ar": "الوضع الضيق"
+      },
+      "variants": {
+        "en": ["close voicing"]
+      },
+      "avoid": {
+        "no": ["trangt leie", "lukket leie", "nært leie"],
+        "sv": ["trångt läge", "tätt läge", "slutet läge"],
+        "pl": ["pozycja zamknięta", "pozycja skupiona"],
+        "uk": ["закрита позиція"]
+      }
+    },
+    "music.open_position": {
+      "category": "music",
+      "note": "Akkordtöne liegen weit auseinander",
+      "translations": {
+        "de": "Weite Lage",
+        "en": "Open position",
+        "fr": "Position large",
+        "es": "Posición abierta",
+        "it": "Posizione lata",
+        "nl": "Wijde ligging",
+        "no": "Spredt leie",
+        "pl": "Układ rozległy",
+        "sv": "Spritt läge",
+        "tr": "Geniş pozisyon",
+        "uk": "Широке розташування",
+        "ur": "کھلی ترتیب",
+        "ar": "الوضع الواسع"
+      },
+      "variants": {
+        "en": ["open voicing"]
+      },
+      "avoid": {
+        "no": ["bredt leie", "åpent leie"],
+        "sv": ["brett läge", "brett ackordläge", "öppet läge"],
+        "pl": ["pozycja otwarta"],
+        "uk": ["відкрита позиція"]
+      }
+    },
+    "music.voicing": {
+      "category": "music",
+      "note": "Verteilung der Akkordtöne auf die Stimmen",
+      "translations": {
+        "de": "Voicing",
+        "en": "Voicing",
+        "fr": "Voicing",
+        "es": "Voicing",
+        "it": "Voicing",
+        "nl": "Voicing",
+        "no": "Voicing",
+        "pl": "Voicing",
+        "sv": "Voicing",
+        "tr": "Voicing",
+        "uk": "Войсінг",
+        "ur": "وائسنگ",
+        "ar": "توزيع الأصوات"
+      }
+    },
+    "music.voice_leading": {
+      "category": "music",
+      "note": "Weg der einzelnen Stimmen von Akkord zu Akkord",
+      "translations": {
+        "de": "Stimmführung",
+        "en": "Voice leading",
+        "fr": "Conduite des voix",
+        "es": "Conducción de voces",
+        "it": "Condotta delle voci",
+        "nl": "Stemvoering",
+        "no": "Stemmeføring",
+        "pl": "Prowadzenie głosów",
+        "sv": "Stämföring",
+        "tr": "Ses yürüyüşü",
+        "uk": "Голосоведення",
+        "ur": "وائس لیڈنگ",
+        "ar": "قيادة الأصوات"
+      },
+      "variants": {
+        "it": ["condotta delle parti"]
+      }
+    },
+    "music.arpeggio": {
+      "category": "music",
+      "note": "Akkordtöne nacheinander",
+      "translations": {
+        "de": "Arpeggio",
+        "en": "Arpeggio",
+        "fr": "Arpège",
+        "es": "Arpegio",
+        "it": "Arpeggio",
+        "nl": "Arpeggio",
+        "no": "Arpeggio",
+        "pl": "Arpeggio",
+        "sv": "Arpeggio",
+        "tr": "Arpej",
+        "uk": "Арпеджіо",
+        "ur": "آرپیجیو",
+        "ar": "أربيجيو"
+      },
+      "variants": {
+        "ar": ["آربيجيو", "arpeggio"],
+        "fr": ["arpeggio"],
+        "es": ["arpeggio"],
+        "tr": ["arpeggio"],
+        "uk": ["arpeggio"],
+        "ur": ["arpeggio"]
+      },
+      "exceptions": {
+        "de": "„arpeggio“ klein geschrieben ist auch ein interner Wert und bleibt dann unübersetzt."
+      }
+    },
+    "music.perfect_cadence": {
+      "category": "music",
+      "note": "Ganzschluss: Dominante → Tonika",
+      "translations": {
+        "de": "Ganzschluss",
+        "en": "Authentic cadence",
+        "fr": "Cadence parfaite",
+        "es": "Cadencia auténtica",
+        "it": "Cadenza perfetta",
+        "nl": "Volmaakte cadens",
+        "no": "Helkadens",
+        "pl": "Kadencja doskonała",
+        "sv": "Helkadens",
+        "tr": "Tam kadans",
+        "uk": "Повний каданс",
+        "ur": "مکمل کیڈنس",
+        "ar": "القفلة التامة"
+      },
+      "variants": {
+        "nl": ["volkomen cadens"]
+      },
+      "avoid": {
+        "en": ["perfect cadence*"]
+      },
+      "exceptions": {
+        "en": "Amerikanische Namen in der ganzen App: authentic, half, deceptive, plagal."
+      }
+    },
+    "music.half_cadence": {
+      "category": "music",
+      "note": "Halbschluss: offenes Ende auf der Dominante",
+      "translations": {
+        "de": "Halbschluss",
+        "en": "Half cadence",
+        "fr": "Demi-cadence",
+        "es": "Semicadencia",
+        "it": "Cadenza sospesa",
+        "nl": "Halve cadens",
+        "no": "Halvkadens",
+        "pl": "Półkadencja",
+        "sv": "Halvkadens",
+        "tr": "Yarım kadans",
+        "uk": "Половинний каданс",
+        "ur": "نصف کیڈنس",
+        "ar": "نصف قفلة"
+      },
+      "avoid": {
+        "en": ["imperfect cadence*"],
+        "fr": ["cadence imparfaite"]
+      }
+    },
+    "music.deceptive_cadence": {
+      "category": "music",
+      "note": "Trugschluss: Die Dominante weicht der Tonika aus",
+      "translations": {
+        "de": "Trugschluss",
+        "en": "Deceptive cadence",
+        "fr": "Cadence rompue",
+        "es": "Cadencia rota",
+        "it": "Cadenza d’inganno",
+        "nl": "Bedrieglijke cadens",
+        "no": "Skuffende kadens",
+        "pl": "Kadencja zwodnicza",
+        "sv": "Bedräglig kadens",
+        "tr": "Aldatıcı kadans",
+        "uk": "Перерваний каданс",
+        "ur": "فریبی کیڈنس",
+        "ar": "القفلة الخادعة"
+      },
+      "variants": {
+        "ur": ["دھوکا دہی کیڈنس"],
+        "ar": ["القفلة المخادعة"],
+        "tr": ["kırık kadans"]
+      },
+      "avoid": {
+        "en": ["interrupted cadence*"],
+        "sv": ["vilseledande kadens*"],
+        "no": ["villedende kadens*"],
+        "nl": ["valse cadens*"]
+      }
+    },
+    "music.plagal_cadence": {
+      "category": "music",
+      "note": "Plagalschluss: Subdominante → Tonika",
+      "translations": {
+        "de": "Plagalschluss",
+        "en": "Plagal cadence",
+        "fr": "Cadence plagale",
+        "es": "Cadencia plagal",
+        "it": "Cadenza plagale",
+        "nl": "Plagale cadens",
+        "no": "Plagal kadens",
+        "pl": "Kadencja plagalna",
+        "sv": "Plagal kadens",
+        "tr": "Plagal kadans",
+        "uk": "Плагальний каданс",
+        "ur": "پلیگل کیڈنس",
+        "ar": "القفلة البلاغالية"
+      },
+      "variants": {
+        "no": ["plagalkadens"],
+        "nl": ["plagale slot"]
+      }
+    },
+    "music.relative_key": {
+      "category": "music",
+      "note": "Paralleltonart mit gleichen Vorzeichen (C-Dur und a-Moll). Achtung: Englisch „parallel key“ meint die Varianttonart (C-Dur und c-Moll)",
+      "translations": {
+        "de": "Paralleltonart",
+        "en": "Relative key",
+        "fr": "Tonalité relative",
+        "es": "Tonalidad relativa",
+        "it": "Tonalità relativa",
+        "nl": "Paralleltoonsoort",
+        "no": "Parallelltoneart",
+        "pl": "Tonacja równoległa",
+        "sv": "Parallelltonart",
+        "tr": "İlgili ton",
+        "uk": "Паралельна тональність",
+        "ur": "متعلقہ کی",
+        "ar": "السلم القريب"
+      },
+      "avoid": {
+        "fr": ["tonalité parallèle*"],
+        "es": ["tonalidad* paralela*"],
+        "it": ["tonalità parallel*"]
+      }
+    },
+    "music.beating": {
+      "category": "music",
+      "note": "Hörbares Pulsieren zweier fast gleicher Töne",
+      "translations": {
+        "de": "Schwebung",
+        "en": "Beating",
+        "fr": "Battements",
+        "es": "Batimientos",
+        "it": "Battimenti",
+        "nl": "Zweving",
+        "no": "Svevning",
+        "pl": "Dudnienie",
+        "sv": "Svävning",
+        "tr": "Vurum",
+        "uk": "Биття",
+        "ur": "دھڑکن",
+        "ar": "الخفقان"
+      },
+      "avoid": {
+        "no": ["slagvirkning*", "sveving*"]
+      }
+    },
+    "music.overtone": {
+      "category": "music",
+      "note": "Teilton über dem Grundton",
+      "translations": {
+        "de": "Oberton",
+        "en": "Overtone",
+        "fr": "Harmonique",
+        "es": "Armónico",
+        "it": "Armonico",
+        "nl": "Boventoon",
+        "no": "Overtone",
+        "pl": "Alikwot",
+        "sv": "Överton",
+        "tr": "Doğuşkan",
+        "uk": "Обертон",
+        "ur": "اوورٹون",
+        "ar": "نغمة توافقية"
+      },
+      "variants": {
+        "ar": ["التوافقيات"],
+        "en": ["harmonic"]
+      }
+    },
+    "music.characteristic_note": {
+      "category": "music",
+      "note": "Ton, an dem man einen Modus erkennt",
+      "translations": {
+        "de": "Charakterton",
+        "en": "Characteristic note",
+        "fr": "Note caractéristique",
+        "es": "Nota característica",
+        "it": "Nota caratteristica",
+        "nl": "Karaktertoon",
+        "no": "Karaktertone",
+        "pl": "Dźwięk charakterystyczny",
+        "sv": "Karaktärston",
+        "tr": "Karakter sesi",
+        "uk": "Характерний тон",
+        "ur": "امتیازی سُر",
+        "ar": "النغمة المميِّزة"
+      },
+      "variants": {
+        "en": ["color note", "color tone", "character note"],
+        "uk": ["характерний ступінь"],
+        "fr": ["note caract."],
+        "es": ["nota caract."],
+        "it": ["nota caratt."],
+        "pl": ["dźwięk charakt."]
+      }
+    },
+    "music.ear_training": {
+      "category": "music",
+      "note": "Gehörbildung als Fach",
+      "translations": {
+        "de": "Gehörtraining",
+        "en": "Ear training",
+        "fr": "Formation de l’oreille",
+        "es": "Entrenamiento auditivo",
+        "it": "Allenamento dell’orecchio",
+        "nl": "Gehoortraining",
+        "no": "Hørelære",
+        "pl": "Kształcenie słuchu",
+        "sv": "Gehörsträning",
+        "tr": "Kulak eğitimi",
+        "uk": "Тренування слуху",
+        "ur": "کان کی تربیت",
+        "ar": "تدريب الأذن"
+      },
+      "variants": {
+        "de": ["Gehörbildung"],
+        "no": ["gehørtrening"]
+      }
+    },
+    "music.dictation": {
+      "category": "music",
+      "note": "Gehörtes notieren oder eingeben",
+      "translations": {
+        "de": "Diktat",
+        "en": "Dictation",
+        "fr": "Dictée",
+        "es": "Dictado",
+        "it": "Dettato",
+        "nl": "Dictee",
+        "no": "Diktat",
+        "pl": "Dyktando",
+        "sv": "Diktat",
+        "tr": "Dikte",
+        "uk": "Диктант",
+        "ur": "ڈکٹیشن",
+        "ar": "إملاء"
+      },
+      "variants": {
+        "ur": ["املا"]
+      }
+    },
+    "music.sight_singing": {
+      "category": "music",
+      "note": "Noten ohne Vorbereitung singen",
+      "translations": {
+        "de": "Vom Blatt singen",
+        "en": "Sight-singing",
+        "fr": "Chant à vue",
+        "es": "Canto a primera vista",
+        "it": "Canto a prima vista",
+        "nl": "Van blad zingen",
+        "no": "Syng fra bladet",
+        "pl": "Śpiewanie z nut",
+        "sv": "Sjunga från bladet",
+        "tr": "Deşifre söyleme",
+        "uk": "Спів з аркуша",
+        "ur": "نوٹ دیکھ کر گائیں",
+        "ar": "الغناء من النوتة"
+      },
+      "variants": {
+        "en": ["sight singing"]
+      }
+    },
+    "music.capo": {
+      "category": "music",
+      "note": "Kapodaster",
+      "translations": {
+        "de": "Kapodaster",
+        "en": "Capo",
+        "fr": "Capodastre",
+        "es": "Cejilla",
+        "it": "Capotasto",
+        "nl": "Capo",
+        "no": "Kapo",
+        "pl": "Kapodaster",
+        "sv": "Capo",
+        "tr": "Kapo",
+        "uk": "Каподастр",
+        "ur": "کیپو",
+        "ar": "الكابو"
+      }
+    },
+    "music.open_string": {
+      "category": "music",
+      "note": "Ungegriffene Saite",
+      "translations": {
+        "de": "Leersaite",
+        "en": "Open string",
+        "fr": "Corde à vide",
+        "es": "Cuerda al aire",
+        "it": "Corda a vuoto",
+        "nl": "Losse snaar",
+        "no": "Løs streng",
+        "pl": "Pusta struna",
+        "sv": "Lös sträng",
+        "tr": "Boş tel",
+        "uk": "Відкрита струна",
+        "ur": "کھلا تار",
+        "ar": "وتر مطلق"
+      }
+    },
+    "music.barre": {
+      "category": "music",
+      "note": "Barré-Griff. Im Spanischen heißt auch der Kapodaster cejilla",
+      "translations": {
+        "de": "Barré",
+        "en": "Barre",
+        "fr": "Barré",
+        "es": "Cejilla",
+        "it": "Barré",
+        "nl": "Barré",
+        "no": "Barré",
+        "pl": "Barré",
+        "sv": "Barré",
+        "tr": "Bare",
+        "uk": "Баре",
+        "ur": "بیری",
+        "ar": "الباريه"
+      },
+      "sharedWith": {
+        "es": ["music.capo"]
+      }
+    },
+    "music.tuning": {
+      "category": "music",
+      "note": "Stimmung eines Instruments. Nicht die Gefühlslage",
+      "translations": {
+        "de": "Stimmung",
+        "en": "Tuning",
+        "fr": "Accordage",
+        "es": "Afinación",
+        "it": "Accordatura",
+        "nl": "Stemming",
+        "no": "Stemming",
+        "pl": "Strój",
+        "sv": "Stämning",
+        "tr": "Akort düzeni",
+        "uk": "Стрій",
+        "ur": "ٹیوننگ",
+        "ar": "الدوزنة"
+      },
+      "variants": {
+        "ar": ["الضبط"],
+        "tr": ["akort"]
+      }
+    },
+    "music.metronome": {
+      "category": "music",
+      "note": "Metronom",
+      "translations": {
+        "de": "Metronom",
+        "en": "Metronome",
+        "fr": "Métronome",
+        "es": "Metrónomo",
+        "it": "Metronomo",
+        "nl": "Metronoom",
+        "no": "Metronom",
+        "pl": "Metronom",
+        "sv": "Metronom",
+        "tr": "Metronom",
+        "uk": "Метроном",
+        "ur": "میٹرونوم",
+        "ar": "المترونوم"
       }
     }
   }

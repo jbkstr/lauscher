@@ -395,7 +395,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Comparaison audio : Accord parfait pur vs. piano tempéré (12-TET)</h4>
-          <p>Écoutez d’abord l’accord majeur acoustiquement pur (<code>4:5:6</code> — quinte <code>3:2</code>, tierce <code>5:4</code>), puis immédiatement le même accord de Do majeur au tempérament égal (12-TET). Percevez le léger frémissement dans la tierce tempérée !</p>
+          <p>Écoute d’abord l’accord majeur acoustiquement pur (<code>4:5:6</code> — quinte <code>3:2</code>, tierce <code>5:4</code>), puis immédiatement le même accord de Do majeur au tempérament égal (12-TET). Perçois le léger frémissement dans la tierce tempérée !</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Accord pur (4:5:6)</button>
             <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Tempérament égal 12-TET</button>
@@ -436,7 +436,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Atelier microtonal : Trois tierces comparées (Maqâm Rast &amp; Bayâtî)</h4>
-          <p>Comparez sur la même fondamentale une tierce majeure occidentale (<code>400 ct</code>), une tierce neutre arabe (<code>350 ct</code>) et une tierce mineure (<code>300 ct</code>) — puis écoutez une tournure en <strong>Maqâm Rast</strong> et l’inflexion typique du <strong>Maqâm Bayâtî</strong> :</p>
+          <p>Compare sur la même fondamentale une tierce majeure occidentale (<code>400 ct</code>), une tierce neutre arabe (<code>350 ct</code>) et une tierce mineure (<code>300 ct</code>) — puis écoute une tournure en <strong>Maqâm Rast</strong> et l’inflexion typique du <strong>Maqâm Bayâtî</strong> :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Majeure vs Neutre vs Mineure</button>
             <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqâm Rast (350 &amp; 1050 ct)</button>
@@ -457,7 +457,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Exemple d’écoute : Râga Bhairav sur bourdon de Tanpura (Sa–Pa)</h4>
-          <p>Portez attention à la seconde très basse (<code>Ati-Komal Re</code>) et à la détente progressive vers le repos final sur <code>Sa</code> :</p>
+          <p>Porte attention à la seconde très basse (<code>Ati-Komal Re</code>) et à la détente progressive vers le repos final sur <code>Sa</code> :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Râga Bhairav (Tanpura + intonation 22-Shruti)</button>
           </div>
@@ -495,7 +495,7 @@ registerArticle({
           <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Timeline cloche 12/8 + polyrythmie 4-vs-3</button>
         </div>
 
-        <h3>7. Quatre axes de comparaison mondiale — et ce que gagne votre oreille</h3>
+        <h3>7. Quatre axes de comparaison mondiale — et ce que gagne ton oreille</h3>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
@@ -524,7 +524,7 @@ registerArticle({
         </div>
 
         <div class="k-song-ref">
-          <strong>Ce que votre écoute y gagne :</strong> Chaque culture cultive un super-pouvoir auditif distinct. L’harmonie occidentale aiguise l’écoute des fonctions d’accords ; Maqâm et Râga affinent votre <strong>radar microtonal</strong> et votre justesse au chant ou sur instrument non fretté ; Gamelan et polyrythmie africaine libèrent du comptage rigide et ancrent le rythme dans tout le corps. Dans Lauscher, entraîner les intervalles signifie écouter des <em>relations vivantes plutôt que de simples étiquettes</em> — la clé universelle de toutes les musiques du monde.
+          <strong>Ce que ton écoute y gagne :</strong> Chaque culture cultive un super-pouvoir auditif distinct. L’harmonie occidentale aiguise l’écoute des fonctions d’accords ; Maqâm et Râga affinent ton <strong>radar microtonal</strong> et ta justesse au chant ou sur instrument non fretté ; Gamelan et polyrythmie africaine libèrent du comptage rigide et ancrent le rythme dans tout le corps. Dans Lauscher, entraîner les intervalles signifie écouter des <em>relations vivantes plutôt que de simples étiquettes</em> — la clé universelle de toutes les musiques du monde.
         </div>
       </div>
     `,
@@ -1646,7 +1646,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">ثقافتیں، سر بندھی &amp; مائیکروٹونلٹی</span>
         <h2>12 سُروں کا پیمانہ ایک ایجاد ہے — فطرت کا کوئی لازمی قانون نہیں</h2>
         <p class="article-lead">
-          جو شخص پیانو، گٹار یا مغربی پاپ سن کر بڑا ہو، اُس کے لیے آکٹیو کے 12 مقررہ نیم سُر ہی شاید ہر موسیقی کی فطری بنیاد محسوس ہوں۔ لیکن دنیا بھر کی موسیقی پر نظر ڈالیں تو بالکل مختلف حقیقت سامنے آتی ہے: کہیں آکٹیو کو 22 شروتیوں یا 53 کوموں میں بانٹا جاتا ہے، کہیں پیانو کی چابیوں کے درمیان سُر کو ملائمت سے موڑا جاتا ہے، کہیں پورے آرکسٹرا جان بوجھ کر ہلکی لہروں والی گونج پر سر کیے جاتے ہیں — اور کہیں مغربی کارڈ تبدیلیوں کے بغیر گھنٹوں محیط جذباتی داستانیں سنائی جاتی ہیں۔
+          جو شخص پیانو، گٹار یا مغربی پاپ سن کر بڑا ہو، اُس کے لیے آکٹیو کے 12 مقررہ نیم سُر ہی شاید ہر موسیقی کی فطری بنیاد محسوس ہوں۔ لیکن دنیا بھر کی موسیقی پر نظر ڈالیں تو بالکل مختلف حقیقت سامنے آتی ہے: کہیں آکٹیو کو 22 شروتیوں یا 53 کوموں میں بانٹا جاتا ہے، کہیں پیانو کی چابیوں کے درمیان سُر کو ملائمت سے موڑا جاتا ہے، کہیں پورے آرکسٹرا جان بوجھ کر ہلکی لہروں والی گونج پر سر کیے جاتے ہیں — اور کہیں مغربی کورڈ تبدیلیوں کے بغیر گھنٹوں محیط جذباتی داستانیں سنائی جاتی ہیں۔
         </p>
 
         <h3>1. مغربی سمجھوتہ: ہم نے پیانو کو ہلکا سا ’’بے سُرا‘‘ کیوں کیا؟</h3>
@@ -1657,19 +1657,19 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>مغربی انتخاب (19ویں صدی → آج)</h5>
-            <p>صدیوں کے <em>Well-Tempered</em> تجربات (جیسے باخ کے دور میں، جب ہر کلید کا الگ مزاج تھا) کے بعد مغرب نے <strong>12-Tone Equal Temperament (<code>12-TET</code>)</strong> کو اپنا لیا: ہر نیم سُر حسابی طور پر عین <code>100 cents</code> کا ہوتا ہے۔ کان اس کی ہلکی قیمت ادا کرتا ہے — ہر بڑی تیسری تقریباً <strong>+14 سینٹس</strong> اونچی اور ہر پنچم <strong>−2 سینٹس</strong> تنگ ہوتی ہے — مگر بدلے میں تمام 12 کلیدوں میں آزادانہ انتقال اور کثیر السان کارڈز (<em>عمودی</em> ترتیب) ممکن ہو جاتے ہیں۔</p>
+            <p>صدیوں کے <em>Well-Tempered</em> تجربات (جیسے باخ کے دور میں، جب ہر کلید کا الگ مزاج تھا) کے بعد مغرب نے <strong>12-Tone Equal Temperament (<code>12-TET</code>)</strong> کو اپنا لیا: ہر نیم سُر حسابی طور پر عین <code>100 cents</code> کا ہوتا ہے۔ کان اس کی ہلکی قیمت ادا کرتا ہے — ہر بڑی تیسری تقریباً <strong>+14 سینٹس</strong> اونچی اور ہر پنچم <strong>−2 سینٹس</strong> تنگ ہوتی ہے — مگر بدلے میں تمام 12 کلیدوں میں آزادانہ انتقال اور کثیر السان کورڈز (<em>عمودی</em> ترتیب) ممکن ہو جاتے ہیں۔</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>بہت سی عالمی روایات کا راستہ</h5>
-            <p>جو روایات ایک مسلسل بنیادی سُر (<em>ڈرون / تانپورہ</em>) کے اوپر باریک بین دھن کی کہانی (<em>افقی</em> ترتیب) بُنتی ہیں، انہیں بارہ کلیدوں میں کارڈ گھمانے کی ضرورت ہی نہیں پڑتی۔ وہ برابر نیم سُروں کی بجائے خالص اوورٹونز، سُروں کے درمیانی نازک رنگ اور <em>مقام</em>، <em>راگ</em> یا <em>دستگاہ</em> جیسی وسیع دنیائیں محفوظ رکھتی ہیں۔</p>
+            <p>جو روایات ایک مسلسل بنیادی سُر (<em>ڈرون / تانپورہ</em>) کے اوپر باریک بین دھن کی کہانی (<em>افقی</em> ترتیب) بُنتی ہیں، انہیں بارہ کلیدوں میں کورڈ گھمانے کی ضرورت ہی نہیں پڑتی۔ وہ برابر نیم سُروں کی بجائے خالص اوورٹونز، سُروں کے درمیانی نازک رنگ اور <em>مقام</em>، <em>راگ</em> یا <em>دستگاہ</em> جیسی وسیع دنیائیں محفوظ رکھتی ہیں۔</p>
           </div>
         </div>
 
         <div class="article-highlight-box">
           <h4>سمعی تجربہ: خالص فطری ٹرائیاڈ بمقابلہ مغربی 12-TET پیانو</h4>
-          <p>پہلے صوتیاتی طور پر خالص میجر ٹرائیاڈ (<code>4:5:6</code> — پنچم <code>3:2</code>، بڑی تیسری <code>5:4</code>) سنیں، اور پھر فوراً بعد برابر تقسیم شدہ <code>12-TET</code> میں وہی کارڈ سنیں۔ دوسری آواز میں ہلکی سی لرزش محسوس کیجیے!</p>
+          <p>پہلے صوتیاتی طور پر خالص میجر ٹرائیاڈ (<code>4:5:6</code> — پنچم <code>3:2</code>، بڑی تیسری <code>5:4</code>) سنیں، اور پھر فوراً بعد برابر تقسیم شدہ <code>12-TET</code> میں وہی کورڈ سنیں۔ دوسری آواز میں ہلکی سی لرزش محسوس کیجیے!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ خالص فطری کارڈ (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ خالص فطری کورڈ (4:5:6)</button>
             <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ پیانو 12-TET سر بندھی</button>
           </div>
         </div>
@@ -1700,7 +1700,7 @@ registerArticle({
 
         <h3>3. عربی، فارسی اور ترک روایات: مقام (Maqam) اور دستگاہ (Dastgāh)</h3>
         <p>
-          مراکش سے قاہرہ، بغداد اور تہران سے استنبول تک کلاسیکی موسیقی کارڈز کی قطاروں میں نہیں بلکہ سُروں کے لطیف سفر میں بستی ہے: عربی <strong>مقامات (Maqamat)</strong>، ترک <strong>مقام لار (Makamlar)</strong> اور ایرانی <strong>دستگاہ (Dastgāh)</strong> (جن میں <em>کورون</em> اور <em>سوری</em> جیسے باریک نشانات استعمال ہوتے ہیں)۔ یہاں سات سُروں کو محض ایک خام اسکیل ماننے کے بجائے 3 سے 5 سُروں کے چھوٹے خلیوں <strong>جِنس (Jins)</strong> کو جوڑا جاتا ہے۔ ہر مقام اپنی سر بندھی، آگے بڑھنے کی چال (<em>سَیر</em>) اور جذباتی اثر خود طے کرتا ہے۔
+          مراکش سے قاہرہ، بغداد اور تہران سے استنبول تک کلاسیکی موسیقی کورڈز کی قطاروں میں نہیں بلکہ سُروں کے لطیف سفر میں بستی ہے: عربی <strong>مقامات (Maqamat)</strong>، ترک <strong>مقام لار (Makamlar)</strong> اور ایرانی <strong>دستگاہ (Dastgāh)</strong> (جن میں <em>کورون</em> اور <em>سوری</em> جیسے باریک نشانات استعمال ہوتے ہیں)۔ یہاں سات سُروں کو محض ایک خام اسکیل ماننے کے بجائے 3 سے 5 سُروں کے چھوٹے خلیوں <strong>جِنس (Jins)</strong> کو جوڑا جاتا ہے۔ ہر مقام اپنی سر بندھی، آگے بڑھنے کی چال (<em>سَیر</em>) اور جذباتی اثر خود طے کرتا ہے۔
         </p>
         <p>
           اس دنیا کی سب سے مشہور علامت <strong>غیر جانبدار وقفے (Neutral Intervals)</strong> ہیں — خصوصاً تقریباً <strong>350 سینٹس</strong> والی <em>نیوٹرل تیسری</em> (جو مغربی مائنر تیسری <code>300 ct</code> اور میجر تیسری <code>400 ct</code> کے عین بیچ میں ہے!)۔ مغربی پیانو پر یہ سُر سرے سے موجود ہی نہیں، مگر بغیر پردوں والے <em>عود</em> اور بانسری نما <em>نے</em> پر صدیوں کی موسیقی کا دل اسی پر دھڑکتا ہے۔
@@ -1743,7 +1743,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>سلیندرو (Sléndro): 5 تقریباً برابر قدم</h5>
-            <p>آکٹیو کو 12 حصوں کے بجائے تقریباً <strong>5 بڑے برابر وقفوں</strong> (ہر ایک ~<code>240 cents</code>) میں تقسیم کیا جاتا ہے۔ خالص سلیندرو میں نہ مغربی میجر تیسری ملتی ہے اور نہ خالص چوتھی یا پنچم — کان مغربی کارڈز کی توقع خود بخود چھوڑ دیتا ہے۔</p>
+            <p>آکٹیو کو 12 حصوں کے بجائے تقریباً <strong>5 بڑے برابر وقفوں</strong> (ہر ایک ~<code>240 cents</code>) میں تقسیم کیا جاتا ہے۔ خالص سلیندرو میں نہ مغربی میجر تیسری ملتی ہے اور نہ خالص چوتھی یا پنچم — کان مغربی کورڈز کی توقع خود بخود چھوڑ دیتا ہے۔</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>پیلوگ (Pélog) اور اومباک (سمندری لہر)</h5>
@@ -1758,7 +1758,7 @@ registerArticle({
 
         <h3>6. ذیلی صحارا افریقہ اور مشرقی ایشیا: پولی ردم، بلیو نوٹس اور خاموشی کا فن</h3>
         <ul class="article-steps-list">
-          <li><strong>ذیلی صحارا افریقہ — باہم جڑے تال چکر:</strong> جہاں یورپ میں عمودی کارڈز پر زور رہا، مغربی و وسطی افریقہ نے حیرت انگیز تال کی تعمیرات کھڑی کیں۔ مختلف ساز ایک ہی وقت میں متضاد نبضیں بجاتے ہیں (مثلاً <strong>4 کے مقابلے 3</strong> — اصلی <em>پولی ردم</em>)، جنہیں ایک غیر متناسب گھنٹی کا پیٹرن <strong>Bell Timeline</strong> سنبھالتا ہے (مثلاً مشہور 12/8 ڈھانچہ: <code>x . x . x x . x . x . x</code>)۔ کوئی ایک آواز حاوی نہیں ہوتی؛ گروہی تال میل (<em>Interlocking</em>) اور <em>صدا و جواب</em> سے گروو جنم لیتا ہے۔</li>
+          <li><strong>ذیلی صحارا افریقہ — باہم جڑے تال چکر:</strong> جہاں یورپ میں عمودی کورڈز پر زور رہا، مغربی و وسطی افریقہ نے حیرت انگیز تال کی تعمیرات کھڑی کیں۔ مختلف ساز ایک ہی وقت میں متضاد نبضیں بجاتے ہیں (مثلاً <strong>4 کے مقابلے 3</strong> — اصلی <em>پولی ردم</em>)، جنہیں ایک غیر متناسب گھنٹی کا پیٹرن <strong>Bell Timeline</strong> سنبھالتا ہے (مثلاً مشہور 12/8 ڈھانچہ: <code>x . x . x x . x . x . x</code>)۔ کوئی ایک آواز حاوی نہیں ہوتی؛ گروہی تال میل (<em>Interlocking</em>) اور <em>صدا و جواب</em> سے گروو جنم لیتا ہے۔</li>
           <li><strong>مغربی افریقہ سے بلیوز، جاز اور پاپ تک (Blue Notes!):</strong> جب شمالی امریکہ میں افریقی موسیقاروں کے گلے سے نکلنے والی لچکدار تیسری، پنچم اور ساتویں آوازیں مغربی پیانو اور گٹار سے ٹکرائیں تو وہ <code>12-TET</code> کے سخت خانوں میں سما نہ سکیں۔ اسی ملاپ نے مائیکروٹونل <strong>Blue Notes</strong> کو جنم دیا — جو آج بھی بلیوز، جاز، گاسپل اور سول کی روح ہیں۔</li>
           <li><strong>مشرقی ایشیا — تمبر، انگلی کا دباؤ اور ’’ما (Ma)‘‘:</strong> کلاسیکی چینی ساز <em>Guqin</em> (100 سے زائد چھیڑ اور پھسلن کی تکنیکوں کے ساتھ) یا جاپانی بانسری <em>Shakuhachi</em> اکثر پینٹاٹونک بنیاد رکھتی ہیں، مگر اصل کمال باریک سُری موڑ، سانس کی سرسراہٹ اور <strong>Ma (間)</strong> نامی تصورِ وقت میں ہوتا ہے — یعنی دو سُروں کے درمیان کی پُراثر خاموشی جو خود سُر جتنی وزن دار ہوتی ہے۔</li>
         </ul>
@@ -1778,13 +1778,13 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>2. عمودی بمقابلہ افقی ساخت</strong>
-              <span>مغربی موسیقی کارڈز کی تبدیلی سے کہانی کہتی ہے۔ مقام اور راگ ایک مستحکم سہارے پر مائیکروٹونل لکیروں اور آرائش سے رنگ بھرتے ہیں۔</span>
+              <span>مغربی موسیقی کورڈز کی تبدیلی سے کہانی کہتی ہے۔ مقام اور راگ ایک مستحکم سہارے پر مائیکروٹونل لکیروں اور آرائش سے رنگ بھرتے ہیں۔</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>3. صوتی معیار</strong>
-              <span>ہموار کارڈ امتزاج بمقابلہ بالی کی لہر دار گونج (<em>Ombak</em>)، ستار کے جَواری برج کی جھنکار یا بانسری کی سانس بھری نرمی۔</span>
+              <span>ہموار کورڈ امتزاج بمقابلہ بالی کی لہر دار گونج (<em>Ombak</em>)، ستار کے جَواری برج کی جھنکار یا بانسری کی سانس بھری نرمی۔</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1796,7 +1796,7 @@ registerArticle({
         </div>
 
         <div class="k-song-ref">
-          <strong>اس سے آپ کی سماعت کو کیا حاصل ہوتا ہے؟</strong> ہر روایت ایک خاص سمعی طاقت نکھارتی ہے: مغربی نظام کارڈز کے کردار اور کلید تبدیلی سکھاتا ہے؛ مقام اور راگ آپ کے <strong>مائیکروٹونل ریڈار</strong> اور گانے یا ساز کی باریک درستگی کو تیز کرتے ہیں؛ گیملان اور افریقی پولی ردم مشینی گنتی سے آزاد کر کے تال کو پورے وجود میں اتار دیتے ہیں۔ Lauscher میں وقفے سننے کی مشق دراصل <em>لیبل رٹنے کے بجائے سُروں کے زندہ رشتے پہچاننے</em> کا فن ہے — اور یہی تجسس دنیا کی ہر موسیقی کے دروازے کھول دیتا ہے۔
+          <strong>اس سے آپ کی سماعت کو کیا حاصل ہوتا ہے؟</strong> ہر روایت ایک خاص سمعی طاقت نکھارتی ہے: مغربی نظام کورڈز کے کردار اور کلید تبدیلی سکھاتا ہے؛ مقام اور راگ آپ کے <strong>مائیکروٹونل ریڈار</strong> اور گانے یا ساز کی باریک درستگی کو تیز کرتے ہیں؛ گیملان اور افریقی پولی ردم مشینی گنتی سے آزاد کر کے تال کو پورے وجود میں اتار دیتے ہیں۔ Lauscher میں وقفے سننے کی مشق دراصل <em>لیبل رٹنے کے بجائے سُروں کے زندہ رشتے پہچاننے</em> کا فن ہے — اور یہی تجسس دنیا کی ہر موسیقی کے دروازے کھول دیتا ہے۔
         </div>
       </div>
     `,

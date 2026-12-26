@@ -355,7 +355,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Proporcja 6:5 jest w pełni konsonansowa, lecz brzmi ciemniej niż tercja wielka — to emocjonalne serce każdego akordu molowego.",
       "tr": "6:5 oranı oldukça yumuşak (uyumlu) kalır ama büyük üçlüye göre daha dardır: her minör akorun duygusal kalbidir.",
       "uk": "Пропорція 6:5 ще дуже злагоджена (консонантна), проте звучить темніше й нижче за велику терцію — саме вона утворює емоційне серце кожного мінорного акорду.",
-      "ur": "6:5 کی نسبت اب بھی نہایت ہموار (Consonant) ہے، مگر میجر تھرڈ سے نیچے رہتی ہے — یہی ہر مائنر کارڈ کی جذباتی جان ہے۔",
+      "ur": "6:5 کی نسبت اب بھی نہایت ہموار (Consonant) ہے، مگر میجر تھرڈ سے نیچے رہتی ہے — یہی ہر مائنر کورڈ کی جذباتی جان ہے۔",
       "ar": "عند النسبة 6:5 يظل التوافق سلساً جداً (مؤتلفاً)، لكنه أخفض من الثالثة الكبيرة — وهو القلب العاطفي لكل تآلف صغير.",
       sv: "Med 6:5 är förhållandet fortfarande mycket enkelt (konsonant), men tonen ligger lägre än i den stora tersen. Det är den känslomässiga kärnan i varje mollackord."
     }),
@@ -660,7 +660,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Dzieli oktawę dokładnie na pół (6 półtonów). Brak prostego wspólnego dzielnika daje silne napięcie — silnik dominanty septymowej (V7).",
       "tr": "Oktavı tam ortadan ikiye böler (6 yarım ton). Basit bir ortak katı olmadığı için kendine özgü bir armonik sürtünme yaratır: dominant (V7) akorunun iç motorudur.",
       "uk": "Ділить октаву рівно навпіл (6 півтонів). Через відсутність простого спільного кратного створює виразне тертя — головний двигун домінантсептакордів (V7).",
-      "ur": "آکٹیو کو عین آدھا (6 سیمی ٹونز) تقسیم کرتا ہے۔ سادہ نسبت نہ ہونے کی وجہ سے ڈومیننٹ سیونتھ (V7) کارڈز کا اصل انجن یہی ہے۔",
+      "ur": "آکٹیو کو عین آدھا (6 سیمی ٹونز) تقسیم کرتا ہے۔ سادہ نسبت نہ ہونے کی وجہ سے ڈومیننٹ سیونتھ (V7) کورڈز کا اصل انجن یہی ہے۔",
       "ar": "يقسم الأوكتاف إلى نصفين تماماً (6 أنصاف نغمات). ولأن الموجتين تفتقران إلى مضاعف مشترك بسيط، ينشأ احتكاك هارموني لا تخطئه الأذن — وهو المحرك داخل تآلفات الدومينانت السباعية (V7).",
       sv: "Delar oktaven exakt på mitten (6 halvtoner). Eftersom vågorna saknar en enkel gemensam nämnare uppstår en omisskännlig harmonisk friktion. Den är motorn i dominantseptimackordet (V7)."
     }),
@@ -742,7 +742,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Heroiczna, potężna, stabilna, krystalicznie czysta (podstawa power chordów)",
       "tr": "Kahramanca, güçlü, sağlam, berrak (power chord'ların iskeleti)",
       "uk": "Героїчна, могутня, опорна, кришталево чиста (основа квінтакордів / power chords)",
-      "ur": "بہادرانہ، طاقتور، مضبوط، شیشے کی طرح صاف (پاور کارڈز کی ریڑھ)",
+      "ur": "بہادرانہ، طاقتور، مضبوط، شیشے کی طرح صاف (پاور کورڈز کی ریڑھ)",
       "ar": "بطولي، قوي، راسخ، شديد الصفاء (العمود الفقري لتآلفات الباور)",
       sv: "Heroisk, kraftfull, jordad, kristallklar (powerchordens ryggrad)"
     }),
@@ -757,7 +757,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Tuż po oktawie 3:2 to najprostsza relacja harmoniczna w muzyce. Dlatego nawet mocno przesterowane gitary rockowe brzmią w kwintach czysto i potężnie.",
       "tr": "Oktavdan hemen sonra 3:2, müzikteki en basit frekans oranıdır. Bu yüzden yoğun distorsiyonlu bir elektro gitarda bile beşliler tertemiz ve net duyulur.",
       "uk": "Одразу після октави 3:2 є найпростішим частотним відношенням у музиці. Саме тому навіть сильно перевантажені рок-гітари на квінтах звучать зібрано й чисто.",
-      "ur": "آکٹیو کے بعد موسیقی کی سادہ ترین نسبت 3:2 ہے۔ یہی وجہ ہے کہ ڈسٹارشن والے راک گٹار پر بھی ففتھ کارڈز بالکل صاف گونجتے ہیں۔",
+      "ur": "آکٹیو کے بعد موسیقی کی سادہ ترین نسبت 3:2 ہے۔ یہی وجہ ہے کہ ڈسٹارشن والے راک گٹار پر بھی ففتھ کورڈز بالکل صاف گونجتے ہیں۔",
       "ar": "بعد الأوكتاف، تُعد 3:2 أبسط نسبة تردد في الموسيقى. وهذا الصفاء الفائق هو السبب في أن الجيتار الكهربائي المشوَّه بشدة يظل متماسكاً عند عزف الخامسات (Power Chords).",
       sv: "Efter oktaven är 3:2 musikens enklaste frekvensförhållande. Tack vare den klarheten låter kvinter (powerchords) tajta även på kraftigt distade elgitarrer."
     }),
@@ -1130,7 +1130,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Marzycielska i bogata (w akordzie Maj7) albo ostra i kłująca (solo)",
       "tr": "Düşsel ve kadifemsi (Maj7 akorunda) ya da keskin ve gergin (tek başına)",
       "uk": "Мрійлива й розкішна (у складі Maj7) або колюча й загострена (ізольовано)",
-      "ur": "خواب ناک اور مخملی (Maj7 کارڈ میں) یا تیز و برقی (اکیلے)",
+      "ur": "خواب ناک اور مخملی (Maj7 کورڈ میں) یا تیز و برقی (اکیلے)",
       "ar": "حالم وثرِي (داخل تآلف Maj7) أو لاذع ومتوتر (بمفرده)",
       sv: "Drömsk och fyllig (i maj7-ackord) eller bitsk och spänd (ensam)"
     }),
@@ -1354,7 +1354,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Alterowane voicingi dominantowe w jazzie (V7♭9) oraz frazy hiszpańskiego flamenco",
       "tr": "Cazda altere dominant akorları (V7♭9) ve flamenko gitar pasajları",
       "uk": "Альтеровані домінант-войсинги в джазі (V7♭9) та іспанські пасажі фламенко",
-      "ur": "الٹرڈ جاز ڈومیننٹ کارڈز (V7♭9) اور ہسپانوی فلیمنکو گٹار رنز",
+      "ur": "الٹرڈ جاز ڈومیننٹ کورڈز (V7♭9) اور ہسپانوی فلیمنکو گٹار رنز",
       "ar": "تآلفات دومينانت الجاز المعدّلة (V7♭9) ومقاطع جيتار الفلامنكو الإسباني",
       sv: "Altererade dominantvoicings i jazz (V7♭9) och spanska flamencolöpningar på gitarr"
     }),
@@ -1436,7 +1436,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "pl": "Oktawa plus sekunda wielka (lub dwie ułożone kwinty: C → G → D). Nadaje krystalicznej głębi akordom add9 i maj9.",
       "tr": "Bir oktav artı bir büyük ikili (veya üst üste iki beşli: Do → Sol → Re). add9 ve maj9 akorlarına ışıltılı bir genişlik verir.",
       "uk": "Октава плюс велика секунда (або дві складені квінти: C → G → D). Надає кришталевої широти акордам add9 та maj9.",
-      "ur": "ایک آکٹیو جمع میجر سیکنڈ (یا دو جڑے ففتھس: C → G → D)۔ add9 اور maj9 کارڈز میں روشنی بکھیرتا ہے۔",
+      "ur": "ایک آکٹیو جمع میجر سیکنڈ (یا دو جڑے ففتھس: C → G → D)۔ add9 اور maj9 کورڈز میں روشنی بکھیرتا ہے۔",
       "ar": "أوكتاف مضاف إليه ثانية كبيرة (أو خامستان متراكمتان: C → G → D). تضيف اتساعاً متلألئاً لتآلفات add9 و maj9.",
       sv: "En oktav plus en stor sekund (eller två staplade kvinter: C → G → D). Ger add9- och maj9-ackord skimrande bredd."
     }),

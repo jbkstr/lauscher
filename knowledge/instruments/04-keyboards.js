@@ -92,7 +92,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       "pl": "Fortepian, klawesyn, organy, Fender Rhodes i akordeon dzielą tę samą intuicyjną klawiaturę 12 klawiszy na oktawę (7 białych, 5 czarnych), aby dwie ręce naraz mogły grać bas, harmonię i melodię. Jednak to, co kryje się za klawiszem, wytwarza dźwięk zupełnie inaczej.",
       "tr": "Piyano, klavsen, borulu org, Fender Rhodes ve akordeon aynı sezgisel 12 tuşlu (7 beyaz, 5 siyah) geometriyi paylaşır; bu sayede iki el aynı anda bas, akor ve melodi çalabilir. Ancak tuşun arkasında olup bitenler birbirinden tamamen farklı fiziksel mekanizmalara dayanır.",
       "uk": "Фортепіано, клавесин, орган, Fender Rhodes і акордеон об’єднує лише інтерфейс: 12 клавіш в октаві (7 білих, 5 чорних) дозволяють одній людині одночасно вести бас, акорди й мелодію. Але фізично за клавішею відбуваються геть різні процеси.",
-      "ur": "پیانو، ہارپسی کارڈ، پائپ آرگن، فینڈر روڈز اور اکارڈین سب ایک ہی 12 کنجیوں والے آکٹیو (7 سفید، 5 کالی) پر چلتے ہیں تاکہ ایک ہی نوازندہ بیک وقت باس، کارڈز اور دھن سنبھال سکے — مگر کنجی کے پیچھے ہر ساز کی فزکس دن رات کی طرح مختلف ہے۔",
+      "ur": "پیانو، ہارپسی کورڈ، پائپ آرگن، فینڈر روڈز اور اکارڈین سب ایک ہی 12 کنجیوں والے آکٹیو (7 سفید، 5 کالی) پر چلتے ہیں تاکہ ایک ہی نوازندہ بیک وقت باس، کورڈز اور دھن سنبھال سکے — مگر کنجی کے پیچھے ہر ساز کی فزکس دن رات کی طرح مختلف ہے۔",
       "ar": "ما يجمع البيانو والهاربسيكورد وأورغن الأنابيب وفندر رودز والأكورديون هو الواجهة وحدها: 12 مفتاحاً لكل أوكتاف (7 بيضاء و5 سوداء) تتيح لعازف واحد أداء الباص والتآلفات واللحن معاً. أما ما يحدث فيزيائياً خلف المفتاح فيختلف كاختلاف الليل والنهار.",
       sv: "Det enda som piano, cembalo, piporgel, Fender Rhodes och dragspel har gemensamt är klaviaturen: 12 tangenter per oktav (7 vita, 5 svarta) låter en enda människa spela bas, hela ackord och melodi samtidigt. Vad som händer under huven när du trycker ner en tangent är fysikaliskt som natt och dag."
     })
@@ -244,7 +244,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "pl": "Klawesyn",
         "tr": "Klavsen",
         "uk": "Клавесин",
-        "ur": "ہارپسی کارڈ (Harpsichord)",
+        "ur": "ہارپسی کورڈ (Harpsichord)",
         "ar": "الهاربسيكورد (Harpsichord / Cembalo)",
         sv: "Cembalo"
       }),
@@ -354,7 +354,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             "pl": "Srebrzyste brzmienie klawesynu",
             "tr": "Klavsenin gümüşi tınısı",
             "uk": "Сріблястий щипок клавесина",
-            "ur": "ہارپسی کارڈ کی چاندی جیسی ضرب",
+            "ur": "ہارپسی کورڈ کی چاندی جیسی ضرب",
             "ar": "رنين الهاربسيكورد الفضي",
             sv: "Cembalons silverklang"
           }),
@@ -937,7 +937,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         text: text({
           "de": "Spiele denselben C-Dur-Akkord auf allen vier Instrumenten unten: <em>Klavier</em> schlägt an und klingt langsam ab, <em>Cembalo</em> zupft hell und kurz, <em>Orgel</em> hält endlos voll durch, <em>Rhodes</em> singt glockig-weich.",
           "en": "Hear the exact same C major chord on all four instruments below: <em>piano</em> strikes and decays slowly, <em>harpsichord</em> plucks bright and short, <em>organ</em> sustains endlessly, and <em>Rhodes</em> rings bell-soft.",
-          "fr": "Écoutez le même accord de Do majeur sur les quatre instruments ci-dessous : le <em>piano</em> frappe puis décline doucement, le <em>clavecin</em> pince clair et bref, l’<em>orgue</em> tient sans fin et le <em>Rhodes</em> chante en clochette douce.",
+          "fr": "Écoute le même accord de Do majeur sur les quatre instruments ci-dessous : le <em>piano</em> frappe puis décline doucement, le <em>clavecin</em> pince clair et bref, l’<em>orgue</em> tient sans fin et le <em>Rhodes</em> chante en clochette douce.",
           "es": "Escucha el mismo acorde de Do mayor en los cuatro instrumentos de abajo: el <em>piano</em> golpea y decae despacio, el <em>clave</em> pulsa brillante y corto, el <em>órgano</em> sostiene sin fin y el <em>Rhodes</em> canta suave como una campana.",
           "it": "Ascolta lo stesso accordo di Do maggiore sui quattro strumenti qui sotto: il <em>pianoforte</em> percuote e sfuma dolcemente, il <em>clavicembalo</em> pizzica brillante e breve, l’<em>organo</em> tiene senza fine, il <em>Rhodes</em> canta morbido e campanellato.",
           "nl": "Beluister precies hetzelfde C-majeurakkoord op alle vier de instrumenten hieronder: <em>piano</em> slaat aan en klinkt langzaam uit, <em>klavecimbel</em> tokkelt helder en kort, <em>orgel</em> houdt eindeloos aan en <em>Rhodes</em> klinkt klokachtig zacht.",
@@ -945,7 +945,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "pl": "Posłuchaj tego samego akordu C-dur na czterech instrumentach poniżej: <em>fortepian</em> uderza i powoli gaśnie, <em>klawesyn</em> szarpie jasno i krótko, <em>organy</em> trzymają bez końca, a <em>Rhodes</em> śpiewa miękko i dzwoneczkowo.",
           "tr": "Aşağıdaki dört çalgıda aynı Do majör akorunu dinle: <em>piyano</em> vurup yavaşça söner, <em>klavsen</em> parlak ve kısa çeker, <em>org</em> sonsuza dek gür tutar, <em>Rhodes</em> ise çansı ve yumuşak şarkı söyler.",
           "uk": "Послухай той самий акорд До мажор на чотирьох інструментах нижче: <em>рояль</em> б’є й повільно згасає, <em>клавесин</em> дзвінко й коротко щипає, <em>орган</em> тягне нескінченно, а <em>Rhodes</em> м’яко дзвенить, мов дзвіночок.",
-          "ur": "نیچے چاروں سازوں پر ایک ہی C میجر کارڈ سنیں: <em>پیانو</em> ضرب لگا کر آہستہ بجھتا ہے، <em>ہارپسی کارڈ</em> تیز اور مختصر چھیڑتا ہے، <em>آرگن</em> برابر تھما رہتا ہے، اور <em>روڈز</em> گھنٹی کی طرح نرم گاتا ہے۔",
+          "ur": "نیچے چاروں سازوں پر ایک ہی C میجر کورڈ سنیں: <em>پیانو</em> ضرب لگا کر آہستہ بجھتا ہے، <em>ہارپسی کورڈ</em> تیز اور مختصر چھیڑتا ہے، <em>آرگن</em> برابر تھما رہتا ہے، اور <em>روڈز</em> گھنٹی کی طرح نرم گاتا ہے۔",
           "ar": "استمع إلى تآلف دو الكبير (C Major) نفسه على الآلات الأربع أدناه: <em>البيانو</em> يطرق ويتلاشى ببطء، <em>الهاربسيكورد</em> ينتف ببريق قصير، <em>الأورغن</em> يمتد بلا نهاية، و<em>رودز</em> يغني بنعومة جرسية.",
           sv: "Hör här exakt samma C-durackord på alla fyra instrumenten: <em>pianot</em> slås an och klingar sakta av, <em>cembalon</em> knäpps ljust och kort, <em>orgeln</em> håller tonen i all oändlighet och <em>Rhodes</em> klingar klockmjukt."
         })
@@ -977,7 +977,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "pl": "W fortepianie i Rhodesie głośność zależy od szybkości uderzenia w klawisz. W klawesynie i organach pełnię zmieniają rejestry, a w akordeonie — nacisk miecha.",
           "tr": "Piyano ve Rhodes'ta ses şiddetini tuşa basma hızı belirler. Klavsen ve borulu orgda dolgunluğu register'lar, akordeonda ise körük basıncı değiştirir.",
           "uk": "На фортепіано й Rhodes гучність залежить від швидкості натискання. На клавесині й духовому органі насиченість змінюють регістри, а на акордеоні — тиск міха.",
-          "ur": "پیانو اور روڈز پر والیوم انگلی کی رفتار سے بدلتا ہے۔ ہارپسی کارڈ اور پائپ آرگن پر اسٹاپس/رجسٹرز رنگ بدلتے ہیں، جبکہ اکارڈین پر دھونکنی کا دباؤ۔",
+          "ur": "پیانو اور روڈز پر والیوم انگلی کی رفتار سے بدلتا ہے۔ ہارپسی کورڈ اور پائپ آرگن پر اسٹاپس/رجسٹرز رنگ بدلتے ہیں، جبکہ اکارڈین پر دھونکنی کا دباؤ۔",
           "ar": "في البيانو ورودز تحدد سرعة الضغط شدة الصوت؛ وفي الهاربسيكورد وأورغن الأنابيب تغيّر السجلات امتلاء الصوت، بينما يتحكم ضغط المنفاخ في الأكورديون.",
           sv: "På piano och Rhodes styr anslagshastigheten volymen direkt. På cembalo och piporgel ändrar registren fylligheten, medan bälgtrycket formar varje fras på dragspel."
         })
@@ -1017,7 +1017,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "pl": "Klawesyn (C-dur)",
           "tr": "Klavsen (Do majör)",
           "uk": "Клавесин (До мажор)",
-          "ur": "ہارپسی کارڈ (C میجر)",
+          "ur": "ہارپسی کورڈ (C میجر)",
           "ar": "هاربسيكورد (دو كبير)",
           sv: "Cembalo (C-dur)"
         }),

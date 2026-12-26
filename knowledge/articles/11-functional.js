@@ -115,12 +115,12 @@ registerArticle({
 
         <h3>Une note seule n’a aucune émotion</h3>
         <p>
-          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Jouez exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
+          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Joue exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
         </p>
 
         <div class="article-highlight-box">
           <h4>Expérience déclic : le même Mi4 dans deux rôles</h4>
-          <p>Écoutez exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
+          <p>Écoute exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="context-c">▶ Mi4 en Do majeur (Mi détendu)</button>
             <button class="btn-tool" data-play-custom="context-f">▶ Mi4 en Fa majeur (Sensible Ti)</button>
@@ -128,7 +128,7 @@ registerArticle({
         </div>
 
         <p>
-          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que votre oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, vous pouvez transposer cette aisance dans les 12 tonalités instantanément !
+          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que ton oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, tu peux transposer cette aisance dans les 12 tonalités instantanément !
         </p>
       </div>
     `,
@@ -336,7 +336,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>حیرت انگیز تجربہ: ایک ہی E4 دو بالکل الگ کرداروں میں</h4>
-          <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کارڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کارڈ کے بعد (بے چین کھنچاؤ):</p>
+          <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کورڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کورڈ کے بعد (بے چین کھنچاؤ):</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="context-c">▶ C میجر میں E4 (پرسکون Mi)</button>
             <button class="btn-tool" data-play-custom="context-f">▶ F میجر میں E4 (بے تاب Ti)</button>
@@ -344,7 +344,7 @@ registerArticle({
         </div>
 
         <p>
-          اسی لیے Lauscher <strong>نسبتی/عملی سماعت</strong> تعمیر کرتا ہے: جب کان یہ پہچان لے کہ کوئی سُر یا کارڈ کلید میں کیا <em>کردار</em> ادا کر رہا ہے، تو آپ تمام 12 کلیدوں میں فوراً مہارت حاصل کر لیتے ہیں!
+          اسی لیے Lauscher <strong>نسبتی/عملی سماعت</strong> تعمیر کرتا ہے: جب کان یہ پہچان لے کہ کوئی سُر یا کورڈ کلید میں کیا <em>کردار</em> ادا کر رہا ہے، تو آپ تمام 12 کلیدوں میں فوراً مہارت حاصل کر لیتے ہیں!
         </p>
       </div>
     `,

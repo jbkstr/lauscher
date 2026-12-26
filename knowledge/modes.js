@@ -153,7 +153,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "pl": "<strong>W muzyce:</strong> Ulubieniec kompozytorów filmowych dla scen zachwytu i fantastyki (John Williams <em>E.T.</em>, temat <em>Simpsonów</em>, Danny Elfman), wirtuozów gitary (Joe Satriani, Steve Vai) oraz jazzmanów nad akordami Maj7(♯11).",
       "tr": "<strong>Müzikal kullanım:</strong> Sinemada hayranlık ve bilimkurgu için çok sevilir (John Williams <em>E.T.</em>, <em>The Simpsons</em> jeneriği, Danny Elfman), enstrümantal rock'ta (Joe Satriani, Steve Vai) ve cazdaki askılı Maj7(♯11) akorlarında.",
       "uk": "<strong>У музиці:</strong> Обожнюють кінокомпозитори для атмосфери дива й фантастики (Джон Вільямс <em>E.T.</em>, тема <em>Сімпсонів</em>, Денні Ельфман), гітаристи-віртуози (Джо Сатріані, Стів Вай) та джазмени над акордами Maj7(♯11).",
-      "ur": "<strong>استعمال:</strong> حیرت، خلا اور فلم اسکورز (<em>E.T.</em>، <em>The Simpsons</em>)، راگ یمن/کلیان اور جاز Maj7(♯11) کارڈز میں بے حد مقبول۔",
+      "ur": "<strong>استعمال:</strong> حیرت، خلا اور فلم اسکورز (<em>E.T.</em>، <em>The Simpsons</em>)، راگ یمن/کلیان اور جاز Maj7(♯11) کورڈز میں بے حد مقبول۔",
       "ar": "<strong>الاستخدام الموسيقي:</strong> مفضل بشدة في موسيقى الأفلام للدهشة والخيال العلمي (جون ويليامز <em>E.T.</em>، شارة <em>The Simpsons</em>، داني إلفمان)، وفي روك الجيتار التعبيري (جو ساترياني، ستيف فاي)، وفي تآلفات الجاز المعلقة Maj7(♯11).",
       sv: "<strong>Så används den:</strong> Stor favorit för förundran, science fiction &amp; filmmusik (John Williams <em>E.T.</em>, temat till <em>Simpsons</em>, Danny Elfman), uttrycksfull sologitarr (Joe Satriani, Steve Vai) och svävande maj7(♯11)-ackord i jazz."
     }),
@@ -455,7 +455,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "pl": "<strong>W muzyce:</strong> Król klasycznego rocka, funku, muzyki celtyckiej i reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) oraz podstawowy tryb jazzowy dla akordów dominantowych (V7).",
       "tr": "<strong>Müzikal kullanım:</strong> Klasik rock, funk, Kelt folk'u ve reggae'nin kralı (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) ve cazda dominant yedili (V7) akorlarının gözde dizisi.",
       "uk": "<strong>У музиці:</strong> Король класичного року, фанку, кельтського фолку й реґі (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) та головний джазовий лад для домінантсептакордів (V7).",
-      "ur": "<strong>استعمال:</strong> کلاسک راک، فنک، قوالی و پنجابی لوک دھنیں، اور جاز میں ڈومیننٹ 7th (V7) کارڈز کا پسندیدہ اسکیل۔",
+      "ur": "<strong>استعمال:</strong> کلاسک راک، فنک، قوالی و پنجابی لوک دھنیں، اور جاز میں ڈومیننٹ 7th (V7) کورڈز کا پسندیدہ اسکیل۔",
       "ar": "<strong>الاستخدام الموسيقي:</strong> ملك الروك الكلاسيكي والفانك والفولك الكلتي والريغي (البيتلز <em>Norwegian Wood</em>، AC/DC، ديب بيربل)، والسلم المفضل في الجاز فوق تآلفات المسيطرة السباعية (V7).",
       sv: "<strong>Så används den:</strong> Den härskande skalan i klassisk rock, funk, keltisk folkmusik och reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), och förstahandsvalet i jazz över dominantseptimackord (V7)."
     }),
@@ -1072,7 +1072,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "pl": "Jedyna skala diatoniczna pozbawiona stabilnej kwinty czystej nad toniką. Sam akord toniki jest zmniejszony lub półzmniejszony (m7♭5), dając wrażenie braku gruntu pod stopami.",
       "tr": "Kendi kök sesi üzerinde kararlı bir tam beşlisi bulunmayan tek diyatonik mod. Bunun yerine tonik akorunun kendisi eksik / yarı eksiktir (m7♭5) ve tedirginlikle yüklüdür.",
       "uk": "Єдиний діатонічний лад без стійкої чистої квінти над тонікою. Сам тонічний акорд виходить зменшеним або напівзменшеним (m7♭5), сповненим тривожної невагомості.",
-      "ur": "واحد ڈایاٹونک موڈ جس میں جڑ سے خالص پرفیکٹ ففتھ نہیں ہوتا۔ خود ٹانک کارڈ بھی ہاف ڈِمنشڈ (m7♭5) ہوتا ہے، جو مسلسل بے چینی رکھتا ہے۔",
+      "ur": "واحد ڈایاٹونک موڈ جس میں جڑ سے خالص پرفیکٹ ففتھ نہیں ہوتا۔ خود ٹانک کورڈ بھی ہاف ڈِمنشڈ (m7♭5) ہوتا ہے، جو مسلسل بے چینی رکھتا ہے۔",
       "ar": "النمط الدياتوني الوحيد الذي يفتقر إلى خامسة تامة مستقرة فوق نغمته الأساسية. بدلاً من ذلك يكون تآلف القرار نفسه ناقصاً أو نصف ناقص (m7♭5) ومشحوناً بالقلق.",
       sv: "Den enda diatoniska skalan utan en stabil ren kvint över grundtonen. I stället är själva tonikatreklangen förminskad / halvförminskad (m7♭5) och full av rastlöshet."
     }),

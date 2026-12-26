@@ -721,9 +721,9 @@ registerRenderers("arranging", {
       </div>
       <h4>Pourquoi certains arrangements sonnent limpides — et d’autres confus</h4>
       <ul class="k-physics-list">
-        <li><strong>La loi des harmoniques (Large en bas, serré en haut) :</strong> Sous <code>Do3 (C3)</code>, les tierces serrées brouillent le grave (<em>Low-Interval Limit</em>). Réservez le grave aux fondamentales, quintes et octaves, et placez tierces, septièmes et extensions dans le médium et l’aigu.</li>
+        <li><strong>La loi des harmoniques (Large en bas, serré en haut) :</strong> Sous <code>Do3 (C3)</code>, les tierces serrées brouillent le grave (<em>Low-Interval Limit</em>). Réserve le grave aux fondamentales, quintes et octaves, et place tierces, septièmes et extensions dans le médium et l’aigu.</li>
         <li><strong>Position serrée vs Position ouverte (Drop-2) :</strong> Baisser d’une octave la deuxième note depuis le haut d’un accord serré ouvre immédiatement l’espace sonore.</li>
-        <li><strong>Complémentarité rythmique :</strong> Associez des valeurs longues (nappes) à des motifs courts et précis pour éviter le masquage.</li>
+        <li><strong>Complémentarité rythmique :</strong> Associe des valeurs longues (nappes) à des motifs courts et précis pour éviter le masquage.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Confus : Tierces serrées dans le grave</button>
@@ -762,12 +762,12 @@ registerRenderers("arranging", {
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Même mélodie réharmonisée façon cinéma</button>
       </div>
       <div class="k-meta-box">
-        <div><strong>5 questions clés pour vos arrangements :</strong></div>
+        <div><strong>5 questions clés pour tes arrangements :</strong></div>
         <div>1. <strong>Qui a la parole ?</strong> Un seul élément principal à la fois au premier plan.</div>
-        <div>2. <strong>Où sont les respirations ?</strong> Placez les réponses dans les pauses du chant.</div>
+        <div>2. <strong>Où sont les respirations ?</strong> Place les réponses dans les pauses du chant.</div>
         <div>3. <strong>Le grave est-il aéré ?</strong> Pas de tierces serrées sous <code>Do3 (C3)</code>.</div>
-        <div>4. <strong>Couplet et refrain contrastent-ils vraiment ?</strong> Jouez sur l’étendue des octaves et la densité.</div>
-        <div>5. <strong>Le test du bouton Mute :</strong> Si couper une piste ne retire rien au morceau, donnez-lui un vrai rôle ou supprimez-la !</div>
+        <div>4. <strong>Couplet et refrain contrastent-ils vraiment ?</strong> Joue sur l’étendue des octaves et la densité.</div>
+        <div>5. <strong>Le test du bouton Mute :</strong> Si couper une piste ne retire rien au morceau, donne-lui un vrai rôle ou supprime-la !</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
         <button type="button" class="btn-tool" data-jump-ref="ensembles">Vers Orchestres &amp; Groupes →</button>
@@ -1436,7 +1436,7 @@ registerRenderers("arranging", {
       </div>
       <h4>ایک سادہ دھن کو جاندار موسیقی کے منظرنامے میں بدلنے کا فن</h4>
       <p>
-        اگر <strong>کمپوزیشن</strong> کسی گیت کا بنیادی نقشہ ہے (یعنی دھن، بنیادی کارڈز اور بول)، تو <strong>ارینجنگ (Arrangement)</strong> اس کی مکمل عمارت، روشنی اور رنگوں کی ترتیب ہے: <em>کون سا ساز کب، کس آکٹیو میں، کس ردھم، نرمی یا طاقت اور کس رنگ کے ساتھ بجے گا؟</em>
+        اگر <strong>کمپوزیشن</strong> کسی گیت کا بنیادی نقشہ ہے (یعنی دھن، بنیادی کورڈز اور بول)، تو <strong>ارینجنگ (Arrangement)</strong> اس کی مکمل عمارت، روشنی اور رنگوں کی ترتیب ہے: <em>کون سا ساز کب، کس آکٹیو میں، کس ردھم، نرمی یا طاقت اور کس رنگ کے ساتھ بجے گا؟</em>
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -1465,7 +1465,7 @@ registerRenderers("arranging", {
       </div>
       <h4>ارینجنگ کس کام آتی ہے اور اسے موسیقی میں کہاں استعمال کیا جاتا ہے؟</h4>
       <p>
-        ایک ہی گیت اپنے انہی چار کارڈز کے ساتھ <strong>پیانو بیلڈ</strong>، <strong>فنک گروو</strong>، <strong>چار آوازوں کا کوائر</strong> یا <strong>فلمی آرکسٹرا</strong> بن سکتا ہے:
+        ایک ہی گیت اپنے انہی چار کورڈز کے ساتھ <strong>پیانو بیلڈ</strong>، <strong>فنک گروو</strong>، <strong>چار آوازوں کا کوائر</strong> یا <strong>فلمی آرکسٹرا</strong> بن سکتا ہے:
       </p>
       <ul class="article-steps-list">
         <li><strong>1. سننے والے کی توجہ مرکوز رکھنا:</strong> انسانی کان بیک وقت صرف <strong>2 سے 3 موسیقی کی تہوں</strong> پر شعوری توجہ دے سکتا ہے۔ اچھی ارینجنگ مرکزی دھن کے لیے جگہ صاف رکھتی ہے۔</li>
@@ -1485,7 +1485,7 @@ registerRenderers("arranging", {
       <ul class="k-physics-list">
         <li><strong>1. مرکزی آواز (Lead / Focus):</strong> گلوکار یا سولو ساز جو اصل کہانی سناتا ہے۔</li>
         <li><strong>2. بنیاد (Bass &amp; Groove):</strong> باس ہارمونی کی جڑ فراہم کرتا ہے اور ڈرمز/پرکشن نبض سنبھالتے ہیں۔</li>
-        <li><strong>3. ہارمونی کی تہہ (Pad &amp; Comping):</strong> اسٹرنگز، کوائر یا گٹار/پیانو کے کارڈز جو درمیانی حصے میں گرمائش بھرتے ہیں۔</li>
+        <li><strong>3. ہارمونی کی تہہ (Pad &amp; Comping):</strong> اسٹرنگز، کوائر یا گٹار/پیانو کے کورڈز جو درمیانی حصے میں گرمائش بھرتے ہیں۔</li>
         <li><strong>4. جوابی نغمے اور سجاوٹ (Countermelody &amp; Fills):</strong> چھوٹے خوبصورت جملے جو اس وقت آتے ہیں جب مرکزی دھن سانس لیتی ہے۔</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
@@ -1502,7 +1502,7 @@ registerRenderers("arranging", {
       <h4>کچھ ارینجمنٹس شیشے کی طرح صاف اور کچھ گدلی کیوں لگتی ہیں؟</h4>
       <ul class="k-physics-list">
         <li><strong>اوورٹونز کا اصول (نیچے کشادہ، اوپر قریب):</strong> <code>C3</code> سے نیچے تنگ تھرڈز (Thirds) آواز کو بھاری اور گدلا کر دیتے ہیں (<em>Low-Interval Limit</em>)۔ نچلے حصے میں صرف روٹ، ففتھ اور آکٹیو رکھیں اور رنگین سُروں کو اوپر رکھیں۔</li>
-        <li><strong>تنگ بمقابلہ کھلی وائسنگ (Drop-2):</strong> اوپر سے دوسرے سُر کو ایک آکٹیو نیچے لانے سے کارڈ فوراً کشادہ اور خوبصورت ہو جاتا ہے۔</li>
+        <li><strong>تنگ بمقابلہ کھلی وائسنگ (Drop-2):</strong> اوپر سے دوسرے سُر کو ایک آکٹیو نیچے لانے سے کورڈ فوراً کشادہ اور خوبصورت ہو جاتا ہے۔</li>
         <li><strong>ردھم کا توازن:</strong> ایک ہی رجسٹر کے دو سازوں کو مختلف ردھم دیں (مثلاً لمبے اسٹرنگ نوٹس + گٹار کی مختصر ضربیں)۔</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
@@ -1535,10 +1535,10 @@ registerRenderers("arranging", {
       </div>
       <h4>دھن بدلے بغیر پورا جذباتی ماحول بدلنا</h4>
       <p>
-        <strong>ری ہارمونائزیشن (Reharmonization)</strong> میں دھن وہی رہتی ہے مگر نیچے کے کارڈز بدل دیے جاتے ہیں (مثلاً سادہ <code>C – G – C</code> کی جگہ <code>Fmaj7 – Fm6 – Am9</code>)۔
+        <strong>ری ہارمونائزیشن (Reharmonization)</strong> میں دھن وہی رہتی ہے مگر نیچے کے کورڈز بدل دیے جاتے ہیں (مثلاً سادہ <code>C – G – C</code> کی جگہ <code>Fmaj7 – Fm6 – Am9</code>)۔
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ سادہ کارڈز پر دھن (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ سادہ کورڈز پر دھن (I–V–I)</button>
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ وہی دھن سنیمائی ہارمونی کے ساتھ</button>
       </div>
       <div class="k-meta-box">
