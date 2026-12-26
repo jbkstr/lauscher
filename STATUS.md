@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Griechische Schrift in den Apps** (`claude/project-thread-roti4q`, Account 1): Die Sync-Skripte kopieren jetzt jeden Ordner unter `css/fonts/`, vorher fehlte `LauscherSansGreek` in der iPhone- und Android-App. Fertig samt Test, offen ist nur der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

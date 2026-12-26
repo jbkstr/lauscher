@@ -1075,5 +1075,14 @@ module.exports = (t) => {
       "sync-ios.sh darf LauscherBridgeViewController nicht doppelt in SceneDelegate.swift definieren");
   });
 
+  t.test("Native Syncs übernehmen jeden Schriftordner aus css/fonts", { tier: "fast", isolate: false }, () => {
+    for (const rel of ["scripts/sync-android.sh", "scripts/sync-ios.sh"]) {
+      const script = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      assert.ok(script.includes('for font_dir in "$REPO_ROOT"/css/fonts/*/; do') &&
+        script.includes('cp "$font_dir"*.woff2 "$WWW_DIR/css/fonts/$font_name/"'),
+        `${rel} muss alle Ordner unter css/fonts kopieren, sonst fehlen neue Schriften in der App`);
+    }
+  });
+
   // =====================================================
 };
