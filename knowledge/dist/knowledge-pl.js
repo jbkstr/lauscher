@@ -3138,6 +3138,90 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artykuł: Fenomen 4 akordów →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Dlaczego melodia chodzi nam po głowie?","subtitle":"Jak powtórzenie, oczekiwanie i pamięć muzyczna wprawiają melodię w niekończącą się pętlę","tag":"Słuch i pamięć","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Słuch i pamięć</span>
+        <h2>Pętla bez końca, którą twój mózg układa sam</h2>
+        <p class="article-lead">
+          Słyszysz przelotem kilka taktów piosenki – a wiele godzin później ta sama linijka nadal krąży w twojej głowie. Psychologia muzyki nazywa to <strong>mimowolnym wyobrażeniem muzycznym</strong>, a na co dzień mówimy po prostu o <strong>melodii, która wpadła w ucho</strong>. To żaden błąd systemu, lecz wspólne działanie <strong>powtórzenia</strong>, <strong>oczekiwania</strong> i <strong>pamięci muzycznej</strong>.
+        </p>
+
+        <h3>1. Powtórzenie: dlaczego mózg lubi wzory</h3>
+        <p>
+          W głowie prawie nigdy nie gra cały utwór, lecz krótki wycinek – najczęściej refren albo motyw trwający dwa do czterech taktów. Takie porcje bez trudu mieszczą się w pamięci roboczej i dają się odtwarzać raz za razem:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Krótki, śpiewny kontur:</strong> chwytliwe melodie poruszają się głównie małymi, łatwymi do zaśpiewania krokami (sekundami i tercjami). Ucho podąża za taką linią równie swobodnie jak za wypowiedzianym zdaniem.</li>
+          <li><strong>Jeden wyrazisty haczyk:</strong> zbyt gładka linia szybko się nudzi, a zbyt skoczna trudno zostaje w pamięci. Najbardziej zapada w pamięć spokojna melodia przełamana <em>jednym</em> wyraźnym skokiem albo drobnym przesunięciem rytmicznym.</li>
+          <li><strong>Powtórzenie z lekką zmianą:</strong> gdy ten sam motyw wraca od razu po chwili – nieznacznie przesunięty lub z innym dźwiękiem docelowym –, brzmi znajomo, a zarazem wciąż ciekawie.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Posłuchaj i porównaj: co łatwiej zapada w pamięć?</h4>
+          <p>Oba przykłady mają tę samą tonację i to samo tempo. Pierwszy opiera się na powtarzanym motywie z wyraźnym skokiem w górę; drugi błądzi szerokimi skokami bez powtórzeń:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Chwytliwa pętla (motyw + haczyk)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontrast: bez powtórzeń</button>
+          </div>
+        </div>
+
+        <h3>2. Oczekiwanie: siła otwartej pętli</h3>
+        <p>
+          Twój mózg nigdy nie słucha muzyki biernie – cały czas zgaduje kolejny krok. Oczekuje następnego pulsu, kolejnego stopnia skali, a przede wszystkim rozwiązania harmonicznego z powrotem na dźwięk spoczynku (<strong>tonikę</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Niedokończone myśli zostają dłużej:</strong> jeśli znana fraza urywa się na napiętym stopniu – na przykład na dominancie lub dźwięku prowadzącym –, uchu brakuje punktu oparcia. Podobnie jak w <strong>efekcie Zeigarnik</strong> przy niedokończonych zadaniach, mózg dłużej podtrzymuje otwarte myśli muzyczne niż te wyraźnie zamknięte.</li>
+          <li><strong>Zaprojektowana do powrotu:</strong> wiele popowych refrenów i czteroakordowych pętli wcale nie zatrzymuje się na spokojnej tonice końcowej, lecz harmonicznie i rytmicznie wraca prosto do pierwszego taktu. Koniec od razu przygotowuje początek.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Poczuj przyciąganie: otwarte czy rozwiązane?</h4>
+          <p>Posłuchaj najpierw wersji otwartej: zatrzymuje się na dźwięku prowadzącym <strong>H</strong> nad dominantą, więc głowa niemal sama dopowiada brakujące <strong>C</strong>. Potem posłuchaj tej samej frazy ze spokojnym zakończeniem:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Otwarte zakończenie (ciągnie dalej)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Zamknięte zakończenie (uspokaja)</button>
+          </div>
+        </div>
+
+        <h3>3. Pamięć muzyczna: wewnętrzna pętla słuchowa</h3>
+        <p>
+          To, że słyszysz melodię w głowie bez głośników, zawdzięczasz <strong>pętli fonologicznej</strong> w pamięci roboczej. To ten sam podręczny notatnik, w którym powtarzasz w myślach numer telefonu – tyle że tutaj przechowuje wysokości dźwięków, barwę i rytm.
+        </p>
+        <p>
+          Słuch i ruch działają w niej razem: samo ciche podśpiewywanie w myślach uruchamia obszary ruchowe odpowiedzialne za głos, oddech i puls. Gdy melodia utrwali się w pamięci długotrwałej, chętnie wraca zawsze wtedy, gdy twoja uwaga nie jest mocno zajęta – przy myciu zębów, na spacerze, pod prysznicem czy tuż przed snem.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Częste wyzwalacze na co dzień</h5>
+            <p>Pojedyncze słowo z tekstu piosenki, podobny rytm kroków lub kierunkowskazu, znajome miejsce albo po prostu spokojna rutyna na luzie.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Twój atut w kształceniu słuchu</h5>
+            <p>Ta sama wewnętrzna pętla umożliwia <strong>audiację</strong> – słyszenie interwałów, stopni i melodii w myślach. Jeśli melodie łatwo ci się wkręcają, masz już bardzo czujną pamięć muzyczną.</p>
+          </div>
+        </div>
+
+        <h3>4. Jak wykorzystać taką melodię – i jak ją odpuścić</h3>
+        <p>
+          Zamiast złościć się na upartą melodię, potraktuj ją jak krótkie ćwiczenie słuchowe: jaki skok tworzy haczyk? Czy fraza zostaje zawieszona, czy opada spokojnie na tonikę? Często już samo uważne posłuchanie rozplątuje pętlę.
+        </p>
+        <p>
+          Gdy melodia nadal nie chce ustąpić, zazwyczaj pomagają cztery proste sposoby:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Wysłuchaj utworu do prawdziwego końca:</strong> daj mózgowi rozwiązanie, którego wypatruje. Wyraźne zakończenie piosenki często zamyka otwarte oczekiwanie.</li>
+          <li><strong>Zajmij pamięć roboczą czymś innym:</strong> krótka łamigłówka słowna, czytanie na głos albo proste liczenie w pamięci korzystają z tej samej pętli i delikatnie spychają melodię na bok.</li>
+          <li><strong>Włącz inną krótką, zamkniętą melodię:</strong> prosty motyw z wyraźną kadencją końcową potrafi nadpisać zablokowany fragment.</li>
+          <li><strong>Nie wypychaj jej na siłę:</strong> gdy zmuszasz się, by <em>nie</em> myśleć o piosence, co chwilę sprawdzasz, czy nadal tam jest – i za każdym razem włączasz ją od nowa.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Do przewodnika po melodii →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artykuł: Muzyczny magnetyzm →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artykuł: Dlaczego moje błędy wracają? →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

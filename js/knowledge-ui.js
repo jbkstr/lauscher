@@ -389,6 +389,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-musical-genres",
       "art-functional",
       "art-review-mistakes",
+      "art-earworms",
       "art-song-tricks",
       "art-mnemonics",
       "art-check-tabs"
@@ -2441,6 +2442,72 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
           { ms: 2900, notes: ["D5"], dur: 0.42 },
           { ms: 3340, notes: ["C4", "E4", "G4"], dur: 1.2, bass: "C3", mode: "cadence" },
           { ms: 3340, notes: ["C5"], dur: 1.15 }
+        ]);
+      } else if (kind === "earworm-hook") {
+        // Eingängige Schleife: klares Motiv (E-G-A-G), wiederholt mit markantem Quartsprung (G -> C5) und ruhiger Rückkehr
+        playSteps([
+          { ms: 0,    notes: ["E4"], dur: 0.25, bass: "C3" },
+          { ms: 260,  notes: ["G4"], dur: 0.25 },
+          { ms: 520,  notes: ["A4"], dur: 0.48 },
+          { ms: 1040, notes: ["G4"], dur: 0.45 },
+          { ms: 1560, notes: ["E4"], dur: 0.25, bass: "A2" },
+          { ms: 1820, notes: ["G4"], dur: 0.25 },
+          { ms: 2080, notes: ["C5"], dur: 0.50 },
+          { ms: 2600, notes: ["A4"], dur: 0.45 },
+          { ms: 3120, notes: ["F4"], dur: 0.25, bass: "F2" },
+          { ms: 3380, notes: ["G4"], dur: 0.25 },
+          { ms: 3640, notes: ["A4"], dur: 0.48 },
+          { ms: 4160, notes: ["G4"], dur: 0.44, bass: "G2" },
+          { ms: 4680, notes: ["E4"], dur: 0.25 },
+          { ms: 4940, notes: ["D4"], dur: 0.25 },
+          { ms: 5200, notes: ["C4"], dur: 1.0,  bass: "C3" }
+        ]);
+      } else if (kind === "earworm-wandering") {
+        // Kontrast ohne Motiv-Wiederholung: sprunghafte, schwer merkbare Linie im selben Rahmen
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.42, bass: "C3" },
+          { ms: 440,  notes: ["B4"], dur: 0.26 },
+          { ms: 720,  notes: ["F4"], dur: 0.56 },
+          { ms: 1300, notes: ["C5"], dur: 0.26, bass: "A2" },
+          { ms: 1580, notes: ["D4"], dur: 0.36 },
+          { ms: 1960, notes: ["A4"], dur: 0.62 },
+          { ms: 2620, notes: ["E4"], dur: 0.24, bass: "F2" },
+          { ms: 2880, notes: ["B4"], dur: 0.46 },
+          { ms: 3380, notes: ["G4"], dur: 0.26 },
+          { ms: 3660, notes: ["C4"], dur: 0.52, bass: "G2" },
+          { ms: 4220, notes: ["A4"], dur: 0.34 },
+          { ms: 4600, notes: ["F4"], dur: 0.78 }
+        ]);
+      } else if (kind === "earworm-open-loop") {
+        // Offenes Ende: bricht auf dem Leitton H4 über der Dominante G ab (starker Zug zum C5)
+        playSteps([
+          { ms: 0,    notes: ["G4"], dur: 0.25, bass: "C3" },
+          { ms: 260,  notes: ["A4"], dur: 0.25 },
+          { ms: 520,  notes: ["G4"], dur: 0.46 },
+          { ms: 1040, notes: ["E4"], dur: 0.46 },
+          { ms: 1560, notes: ["G4"], dur: 0.25, bass: "F2" },
+          { ms: 1820, notes: ["A4"], dur: 0.25 },
+          { ms: 2080, notes: ["C5"], dur: 0.48 },
+          { ms: 2600, notes: ["A4"], dur: 0.46 },
+          { ms: 3120, notes: ["G4"], dur: 0.25, bass: "G2" },
+          { ms: 3380, notes: ["A4"], dur: 0.25 },
+          { ms: 3640, notes: ["B4"], dur: 1.15 }
+        ]);
+      } else if (kind === "earworm-closed") {
+        // Geschlossener Schluss: dieselbe Phrase löst ruhig auf die Tonika C5 auf
+        playSteps([
+          { ms: 0,    notes: ["G4"], dur: 0.25, bass: "C3" },
+          { ms: 260,  notes: ["A4"], dur: 0.25 },
+          { ms: 520,  notes: ["G4"], dur: 0.46 },
+          { ms: 1040, notes: ["E4"], dur: 0.46 },
+          { ms: 1560, notes: ["G4"], dur: 0.25, bass: "F2" },
+          { ms: 1820, notes: ["A4"], dur: 0.25 },
+          { ms: 2080, notes: ["C5"], dur: 0.48 },
+          { ms: 2600, notes: ["A4"], dur: 0.46 },
+          { ms: 3120, notes: ["G4"], dur: 0.25, bass: "G2" },
+          { ms: 3380, notes: ["A4"], dur: 0.25 },
+          { ms: 3640, notes: ["B4"], dur: 0.44 },
+          { ms: 4160, notes: ["C5"], dur: 1.2,  bass: "C3" }
         ]);
       }
     });

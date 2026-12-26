@@ -37,6 +37,7 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
 
 // Artikel → Übungskategorie
 const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
+  "art-earworms": "melody",
   "art-musical-form": "melody",
   "art-4chords": "cadence",
   "art-piano-comping": { category: "chords", sectionId: "chord-inversions" },

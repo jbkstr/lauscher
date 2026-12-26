@@ -4,18 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 125 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Gemini · `main` nach PR 125 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Gemini | Neuer Wissensartikel „Warum bekommen wir einen Ohrwurm?“ (`art-earworms`) zu Wiederholung, Erwartung und musikalischem Gedächtnis in allen 14 Sprachen mit vier eigenen Hörbeispielen; Web/Native synchronisiert | direkt |
 | 26.12.2026 | Codex | Übungen und kurze Hörbeispiele klingen durch instrumentenspezifische Phrasierung natürlicher. Bei melodischen Intervallen berücksichtigt der Pegelabgleich die Samples und den Raum. Keine neue Einstellung. | [125](https://github.com/jbkstr/lauscher/pull/125) |
 | 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 | 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
 | 26.12.2026 | Account 1 | Schrift auf allen Hauptknöpfen (`.btn-primary-action`) steht mittig, zum Beispiel bei „Etappe öffnen“, „Gezielt üben“ und „Prüfung starten“ | [122](https://github.com/jbkstr/lauscher/pull/122) |
-| 26.12.2026 | Account 1 | Sync nach iOS und Android kopiert jetzt jeden Schriftordner unter `css/fonts/`, vorher fehlte die griechische Schrift in beiden Apps | [121](https://github.com/jbkstr/lauscher/pull/121) |
-| 26.12.2026 | Account 1 | Griechisch als 14. Sprache mit allen App- und Wissenstexten, griechischen Zeichen in der App-Schrift und eigenen Merksprüchen. „Solfège“ als Überschrift ist jetzt in allen Sprachen übersetzt, `glossary.py --audit` kennt griechische Großschreibung | [120](https://github.com/jbkstr/lauscher/pull/120) |
 
 ## Gerade in Arbeit
 

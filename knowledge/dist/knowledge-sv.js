@@ -3182,6 +3182,90 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Fenomenet med de fyra ackorden →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Varför får vi en öronmask?","subtitle":"Hur upprepning, förväntan och musikaliskt minne får en melodi att snurra i huvudet","tag":"Lyssning & minne","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Lyssning &amp; minne</span>
+        <h2>En oändlig loop som din hjärna bygger själv</h2>
+        <p class="article-lead">
+          Du hör några takter av en låt i förbifarten – och timmar senare snurrar just den raden fortfarande i huvudet. Inom musikpsykologin kallas det <strong>ofrivilliga musikaliska minnesbilder</strong>, och i vardagen helt enkelt en <strong>öronmask</strong>. Att en melodi biter sig fast så är inget fel i systemet, utan ett samspel mellan <strong>upprepning</strong>, <strong>förväntan</strong> och <strong>musikaliskt minne</strong>.
+        </p>
+
+        <h3>1. Upprepning: varför hjärnan gillar mönster</h3>
+        <p>
+          En öronmask är nästan aldrig en hel låt, utan ett kompakt utdrag – oftast en refräng eller ett kort motiv på två till fyra takter. Sådana små byggstenar ryms lätt i arbetsminnet och kan spelas upp om och om igen:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kort, sångbar kontur:</strong> typiska öronmaskar rör sig mest i små, lättsjungna steg (sekunder och terser). Örat följer linjen lika ledigt som en talad mening.</li>
+          <li><strong>En enda tydlig krok:</strong> för slätt blir snabbt tråkigt, för hoppigt är svårt att minnas. En melodi fastnar bäst när en lugn stegvis linje får <em>ett</em> tydligt språng eller en liten rytmisk förskjutning.</li>
+          <li><strong>Upprepning med en lätt vändning:</strong> när samma motiv kommer tillbaka direkt – lite förskjutet eller med en ny slutton – känns det genast välbekant utan att tappa spänning.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Lyssna och jämför: vad fastnar lättast?</h4>
+          <p>Båda exemplen har samma tonart och samma tempo. Det första bygger på ett återkommande motiv med ett tydligt språng uppåt; det andra vandrar med vida språng utan upprepning:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Medryckande loop (motiv + krok)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontrast: utan upprepning</button>
+          </div>
+        </div>
+
+        <h3>2. Förväntan: suget i en öppen loop</h3>
+        <p>
+          Din hjärna lyssnar aldrig bara passivt på musik – den gissar hela tiden ett steg framåt. Den väntar på nästa pulsslag, nästa skalsteg och framför allt den harmoniska upplösningen tillbaka till grundtonen (<strong>tonikan</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Det ofullbordade ligger kvar:</strong> stannar en välbekant fras på ett spänt skalsteg – som dominanten eller ledtonen – märker örat att vilan saknas. Ungefär som vid <strong>Zeigarnik-effekten</strong> för oavslutade uppgifter håller hjärnan öppna musikaliska tankar mer vakna än tydligt avslutade.</li>
+          <li><strong>Byggd för att rulla vidare:</strong> många poprefränger och 4-ackordsloopar landar aldrig riktigt på en lugn sluttonika, utan leder harmoniskt och rytmiskt rakt tillbaka till första takten. Slutet förbereder början – en färdig evighetsloop.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Känn suget: öppet eller i mål?</h4>
+          <p>Lyssna först på den öppna versionen: den stannar på ledtonen <strong>B</strong> över dominanten, så att huvudet nästan fyller i det saknade <strong>C</strong>-et självt. Lyssna sedan på samma fras med ett lugnt slut:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Öppet slut (drar vidare)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Slutet slut (kommer till ro)</button>
+          </div>
+        </div>
+
+        <h3>3. Musikaliskt minne: den inre lyssningsloopen</h3>
+        <p>
+          Att du kan höra en melodi i huvudet utan högtalare beror på den <strong>fonologiska loopen</strong> i arbetsminnet. Det är samma korta minnesyta som hjälper dig att hålla kvar ett telefonnummer genom att upprepa det tyst – bara att den här lagrar tonhöjder, klangfärger och rytm.
+        </p>
+        <p>
+          Lyssning och rörelse samarbetar tätt: även när du bara sjunger tyst i tanken aktiveras motoriska områden för röst, andning och puls. När en melodi väl har satt sig i långtidsminnet dyker den lätt upp när uppmärksamheten går på tomgång – när du borstar tänderna, promenerar, duschar eller ska sova.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Vanliga utlösare i vardagen</h5>
+            <p>Ett enstaka ord ur låttexten, en liknande rytm som fotsteg eller blinkers, en bekant plats eller helt enkelt en lugn rutin utan mycket tankearbete.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Din fördel i gehörsträningen</h5>
+            <p>Just den här inre loopen gör <strong>audiation</strong> möjlig – att höra intervall, skalsteg och melodier tyst i huvudet. Får du öronmaskar har du redan ett mycket vaket musikaliskt minne.</p>
+          </div>
+        </div>
+
+        <h3>4. Använd öronmasken – och släpp den igen</h3>
+        <p>
+          I stället för att reta dig på en envis melodi kan du göra den till en liten lyssningsövning: vilket språng skapar kroken? Slutar frasen öppet eller faller den lugnt ned på tonikan? Ofta räcker det med det nyfikna lyssnandet för att lösa upp loopen.
+        </p>
+        <p>
+          Om melodin ändå inte vill släppa hjälper ofta fyra enkla knep:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Lyssna till ett riktigt slut:</strong> ge hjärnan upplösningen den väntar på. När låten får sluta rent stänger sig ofta den öppna förväntningen av sig själv.</li>
+          <li><strong>Ge arbetsminnet en annan uppgift:</strong> en kort ordgåta, högläsning eller lite huvudräkning använder samma inre loop och knuffar mjukt bort melodin.</li>
+          <li><strong>Spela en kort, tydligt avslutad melodi:</strong> ett enkelt motiv med en klar slutkadens kan skriva över det fastnade klippet.</li>
+          <li><strong>Tvinga inte bort den:</strong> försöker du hårt att <em>inte</em> tänka på låten kollar du hela tiden om den är kvar – och startar loopen på nytt varje gång.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Till melodiguiden →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikel: Magnetism i örat →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Varför kommer mina fel tillbaka? →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];
