@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Феномен 4 акордів",
     "ur": "4 کورڈز کا حیرت انگیز راز",
     "ar": "ظاهرة التآلفات الأربعة",
-    sv: "Fenomenet med de fyra ackorden"
+    sv: "Fenomenet med de fyra ackorden",
+    el: "Το φαινόμενο των 4 συγχορδιών"
   }),
   subtitle: text({
     "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
     "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کورڈز پر کیوں چلتے ہیں",
     "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط",
-    sv: "Varför hundratals hits bygger på exakt samma fyra ackord"
+    sv: "Varför hundratals hits bygger på exakt samma fyra ackord",
+    el: "Γιατί εκατοντάδες επιτυχίες πατούν στις ίδιες ακριβώς τέσσερις συγχορδίες"
   }),
   tag: text({
     "de": "Kadenzen & Pop",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Каданси й поп-музика",
     "ur": "کیڈنسز اور پاپ",
     "ar": "القفلات والبوب",
-    sv: "Kadenser & pop"
+    sv: "Kadenser & pop",
+    el: "Πτώσεις και ποπ"
   }),
   render: articleBody(html({
     de: `
@@ -545,6 +548,45 @@ registerArticle({
             Många producenter använder exakt samma fyra ackord men startar slingan på det tredje ackordet (alltså parallelltonarten i moll: <strong>vi – IV – I – V</strong>). Genast låter samma slinga mer dramatisk och allvarlig (som i <em>Numb</em> med Linkin Park eller <em>Save Tonight</em> med Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Jämför mollvarianten (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Αρμονία στην ποπ</span>
+        <h2>Γιατί 4 συγχορδίες κινούν 1.000 παγκόσμιες επιτυχίες;</h2>
+        <p class="article-lead">
+          Από τους Beatles (<em>Let It Be</em>) ως τους Toto (<em>Africa</em>), την Adele (<em>Someone Like You</em>), τους Green Day και την Taylor Swift, μία συνταγή εμφανίζεται παντού: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Άκου αμέσως τη συνταγή (σε Ντο μείζονα: C – G – Am – F):</h4>
+          <p>Πρόσεξε πώς αλλάζει το συναισθηματικό χρώμα από μέτρο σε μέτρο:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Παίξε την ποπ διαδοχή (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Η ψυχολογία μέσα σε αυτά τα τέσσερα μέτρα</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Μέτρο 1 – τονική (I):</strong> Όλα ξεκινούν καθαρά, γειωμένα και αλάνθαστα. Ξέρουμε αμέσως πού είναι το σπίτι.
+          </li>
+          <li>
+            <strong>Μέτρο 2 – δεσπόζουσα (V):</strong> Ανοίγει τον ορίζοντα και δίνει φρέσκια ώθηση προς τα εμπρός.
+          </li>
+          <li>
+            <strong>Μέτρο 3 – σχετική ελάσσονα (vi):</strong> Εδώ είναι η συναισθηματική στροφή! Αντί να γυρίσει κατευθείαν στο σπίτι, η αρμονία κάνει μια παράκαμψη με <em>απατηλή πτώση</em> και βάζει ζεστή νοσταλγία στο ρεφρέν.
+          </li>
+          <li>
+            <strong>Μέτρο 4 – υποδεσπόζουσα (IV):</strong> Το μέτρο 4 δεν κλείνει την πόρτα, μένει ανοιχτό σαν βαθιά ανάσα και οδηγεί ομαλά πίσω στο μέτρο 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Αν αλλάξεις το σημείο εκκίνησης</h4>
+          <p>
+            Πολλοί παραγωγοί κρατούν τις ίδιες τέσσερις συγχορδίες, αλλά ξεκινούν τη λούπα από την τρίτη (τη σχετική ελάσσονα: <strong>vi – IV – I – V</strong>). Αμέσως η λούπα γίνεται πιο σκοτεινή, πιο βαριά και πιο δραματική (όπως το <em>Numb</em> των Linkin Park ή το <em>Save Tonight</em> του Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Σύγκρινε τη λούπα με αρχή σε ελάσσονα (vi – IV – I – V)</button>
         </div>
       </div>
     `

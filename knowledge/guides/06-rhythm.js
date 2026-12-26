@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "uk": "Як це працює • Ритм",
     "ur": "طریقہ کار • ردھم",
     "ar": "كيف يعمل • الإيقاع",
-    sv: "Guide • Rytm"
+    sv: "Guide • Rytm",
+    el: "Οδηγός • Ρυθμός"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "uk": "Як працюють ритмічні тренування",
     "ur": "ردھم کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الإيقاع",
-    sv: "Så fungerar rytmträningen"
+    sv: "Så fungerar rytmträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "uk": "Тренуй пульс і метр, ритмічний диктант, повторення ритмів на слух і з нот та відчуття ґруву — на однолінійному стані й у зручному темпі (BPM).",
     "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
     "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
-    sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid."
+    sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
+    el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις."
   }),
   sections: html({
     de: `
@@ -268,6 +271,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Tips för övningen &amp; kategoriprovet</h4>
         <p>Börja på <strong>tryckplattan</strong> med <strong>klicket</strong> på i 80–95 BPM, och slå vid behov på automatisk fortsättning nere till vänster. När din inre puls sitter testar du dig <strong>i blindo</strong>, med <strong>noter utan metronom</strong>, i läget <strong>Bara lyssna</strong> eller i <strong>kategoriprovet</strong>.</p>
+      </div>
+    `,
+    el: `
+      <h3>Οι ασκήσεις με μια ματιά</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αναγνώριση μέτρου και παλμού:</strong> Άκου δύο μέτρα με κρουστά (με τονισμένο χτύπο <code>1</code>) και ξεχώρισε <code>4/4</code> και <code>3/4</code> (επίπεδο 1), <code>2/4</code> και <code>6/8</code> (επίπεδο 2) και ασύμμετρα μέτρα <code>5/4</code> και <code>7/8</code> (επίπεδο 3). Ο <strong>Παλμός τετάρτων</strong> είναι πάντα διαθέσιμος ως ουδέτερη αναφορά.</li>
+        <li><strong>Υπαγόρευση ρυθμού:</strong> Μετά από ένα μέτρο προμέτρημα παίζει ένας ρυθμός με κλάβες. Ως το επίπεδο 4 λύνεις ένα μοτίβο χτύπο χτύπο, από τέταρτα, όγδοα και παύσεις, μέσα από off-beat και τρίηχα, ως δέκατα έκτα και συγκοπές. Από το επίπεδο 5 ακούς πολλά μέτρα και διαλέγεις για καθένα τη γραφή που ταιριάζει. Βοηθούν ο <strong>Μετρονόμος (1–4)</strong>, <strong>Ο χτύπος ξανά</strong> ή <strong>Το μέτρο ξανά</strong> και το <strong>Αυτόματα επόμενο</strong>.</li>
+        <li><strong>Παλμός και ηχώ:</strong> Χτύπα μαζί με τον παλμό μέχρι να γεμίσουν όλα τα κουτάκια. Αργότερα λες και το μέτρο ή επαναλαμβάνεις δύο μέτρα.</li>
+        <li><strong>Χτύπημα ρυθμού:</strong> Ο Lauscher μετρά και παίζει το μοτίβο και μετά το χτυπάς στην <strong>επιφάνεια αφής</strong> (ή με το <code>πλήκτρο διαστήματος</code>). Βοηθούν το <strong>Κλικ: Ναι/Όχι</strong> και το <strong>Άκου το μοτίβο</strong>. Στο επίπεδο 4 (<em>Στα τυφλά</em>) το κλικ σωπαίνει όταν είναι η σειρά σου.</li>
+        <li><strong>Χτύπημα ρυθμού από τις νότες:</strong> Εδώ δεν ακούς παράδειγμα. Διάβασε τον ρυθμό από τις νότες και χτύπα τον με τον μετρονόμο μετά από 1 μέτρο προμέτρημα (επίπεδο 4: <em>χωρίς μετρονόμο</em>).</li>
+        <li><strong>Γραμμή του χρόνου:</strong> Μετά το χτύπημα βλέπεις για κάθε χτύπο αν ήταν <code>ακριβώς</code>, <code>κοντά</code>, <code>χαμένος</code> ή <code>παραπάνω</code>.</li>
+        <li><strong>Γκρουβ, τονισμοί και micro-timing:</strong> Το επίπεδο 1 αναγνωρίζει <em>στιλ γκρουβ</em> (εμβατήριο, backbeat, συγκοπή, swing, 3 εναντίον 2), το επίπεδο 2 βρίσκει τον <em>τονισμό του cowbell στα off-beat</em> (<code>1</code>–<code>4+</code>), το επίπεδο 3 γυμνάζει το <em>micro-timing (±55 ms)</em> και το επίπεδο 4 το <em>micro-timing για προχωρημένους (±28 ms)</em> (πιο μπροστά, ακριβώς στον χτύπο ή laid-back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Συμβουλές εξάσκησης και εξέταση κατηγορίας</h4>
+        <p>Ξεκίνα το <strong>Χτύπημα ρυθμού</strong> με το <strong>Κλικ: Ναι</strong> γύρω στα 80–95 BPM και βάλε αν θέλεις κάτω αριστερά το <strong>Αυτόματα επόμενο</strong>. Όταν ο εσωτερικός σου παλμός σταθεροποιηθεί, δοκίμασε το <strong>Στα τυφλά</strong>, το <strong>Χτύπημα ρυθμού από τις νότες χωρίς μετρονόμο</strong>, το <strong>Μόνο ακρόαση</strong> ή την <strong>εξέταση κατηγορίας</strong>.</p>
       </div>
     `
   })

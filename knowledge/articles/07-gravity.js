@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Музичний магнетизм: ввідний тон і тритон",
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
     "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون",
-    sv: "Magnetism i örat: ledton & tritonus"
+    sv: "Magnetism i örat: ledton & tritonus",
+    el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
     "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ",
-    sv: "Så får två halvtoner hjärnan att längta efter upplösning"
+    sv: "Så får två halvtoner hjärnan att längta efter upplösning",
+    el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Напруга й розв’язання",
     "ur": "تناؤ اور حل",
     "ar": "التوتر والانفراج",
-    sv: "Spänning & upplösning"
+    sv: "Spänning & upplösning",
+    el: "Ένταση και λύση"
   }),
   render: articleBody(html({
     de: `
@@ -464,6 +467,38 @@ registerArticle({
           <h4>Hör de två tonerna för sig när de faller inåt:</h4>
           <p>Först klingar F och B tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+B → E+C)</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Αρμονική βαρύτητα</span>
+        <h2>Γιατί η μουσική μάς τραβά στο σπίτι σαν βαρύτητα;</h2>
+        <p class="article-lead">
+          Όταν ακούμε τονική μουσική, δεν ακούμε τις νότες σαν απομονωμένες κουκκίδες. Νιώθουμε μαγνητικές δυνάμεις ανάμεσά τους. Τη μεγαλύτερη δουλειά την κάνουν δύο μικροί μηχανισμοί με ημιτόνια.
+        </p>
+
+        <h3>1. Ο προσαγωγέας (7 → 1)</h3>
+        <p>
+          Στη μείζονα κλίμακα μόλις ένα ημιτόνιο χωρίζει την 7η βαθμίδα (τη <strong>σι</strong> στη Ντο μείζονα) από την πάνω τονική (<strong>ντο</strong>). Αν παίξεις μια κλίμακα από ντο ως σι και σταματήσεις εκεί, το αυτί σου σχεδόν απαιτεί την τελευταία νότα:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Κλίμακα που σταματά στη σι (άλυτη!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Άκου τη λύση σι → ντο</button>
+        </div>
+
+        <h3>2. Το τρίτονο που κλείνει (V7 → I)</h3>
+        <p>
+          Πρόσθεσε στη συγχορδία της δεσπόζουσας (G) τη μικρή εβδόμη (<strong>φα</strong>) και γίνεται <strong>G7</strong>. Ξαφνικά δύο νότες συγκρούονται σε απόσταση <strong>τριτόνου</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li>Η <strong>σι</strong> (7η βαθμίδα) θέλει να ανέβει ένα ημιτόνιο, στη <strong>ντο</strong>.</li>
+          <li>Η <strong>φα</strong> (4η βαθμίδα) θέλει να λιώσει ένα ημιτόνιο πιο κάτω, στη <strong>μι</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Άκου και τις δύο νότες-οδηγούς να κλείνουν προς τα μέσα:</h4>
+          <p>Πρώτα ηχούν μαζί φα και σι με έντονη τριβή και μετά κλείνουν στο μι και στο ντο (καθαρή λύση):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Άκου το τρίτονο που κλείνει (φα+σι → μι+ντο)</button>
         </div>
       </div>
     `

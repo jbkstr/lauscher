@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "uk": "Як це працює • Лади й гами",
     "ur": "طریقہ کار • اسکیلز اور موڈز",
     "ar": "كيف يعمل • السلالم والأنماط",
-    sv: "Guide • Skalor & modus"
+    sv: "Guide • Skalor & modus",
+    el: "Οδηγός • Κλίμακες και τρόποι"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "uk": "Як працює тренування ладів і гам",
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب السلالم والأنماط",
-    sv: "Så fungerar skal- & modusträningen"
+    sv: "Så fungerar skal- & modusträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
     "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
-    sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under."
+    sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under.",
+    el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω."
   }),
   sections: html({
     de: `
@@ -229,6 +232,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Grundtonsmatta, ankarkvint &amp; jämförelser</h4>
         <p>Jämför i början modus från <strong>samma grundton</strong> (t.ex. <strong>C-jonisk</strong> och <strong>C-mixolydisk</strong>). Med knappen <strong>”Grundtonsmatta: på/av”</strong> lägger du en genomgående stråkmatta under varje uppgift. Ett tryck på <strong>”Ankarkvint”</strong> (eller det vänstra kortet) spelar den neutrala kvintramen, och efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda modusen över samma grundton. Även <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong> finns.</p>
+      </div>
+    `,
+    el: `
+      <h3>Οι ασκήσεις με μια ματιά</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αναγνώριση τρόπου / κλίμακας:</strong> Πρώτα ηχεί μια ουδέτερη <strong>πέμπτη-άγκυρα</strong> (θεμέλιος + πέμπτη, σκόπιμα χωρίς τρίτη) και μετά η κλίμακα των 8 νοτών προς τα πάνω: το επίπεδο 1 έχει 4 βασικούς τρόπους (<code>ιωνικός, αιολικός, δώριος, μιξολύδιος</code>), το επίπεδο 2 και τους 7 από <code>Ντο</code> και στο επίπεδο 3 αλλάζει η θεμέλιος.</li>
+        <li><strong>Χαρακτηριστική νότα και ηχόχρωμα:</strong> Μετά την πέμπτη-άγκυρα μια μελωδική στροφή δείχνει τη χαρακτηριστική νότα κάθε τρόπου (<code>♯4</code> λύδιος, <code>♭7</code> μιξολύδιος, <code>♮6</code> δώριος, <code>♭2</code> φρύγιος ή ο προσαγωγέας <code>♯7</code> στην <strong>αρμονική ελάσσονα</strong>): μείζονες τρόποι (επίπεδο 1), ελάσσονες τρόποι (επίπεδο 2) και οι 7 μαζί με αρμονική ελάσσονα σε τυχαίες θεμελίους (επίπεδο 3).</li>
+        <li><strong>Τροπικές πτώσεις και λούπες συγχορδιών:</strong> Άκου χαρακτηριστικές λούπες με δύο συγχορδίες (<code>i – IV</code> δώριος, <code>I – ♭VII</code> μιξολύδιος, <code>I – II</code> λύδιος, <code>i – ♭II</code> φρύγιος), από 4 βασικές λούπες σε <code>Ντο</code> (επίπεδο 1) ως και τις 6 σε διάφορες τονικότητες (επίπεδο 2). Λούπα συγχορδιών είναι δύο συγχορδίες που εναλλάσσονται ξανά και ξανά και δείχνουν το χρώμα του τρόπου.</li>
+        <li><strong>Παίξε κλίμακες και τρόπους:</strong> Παίξε την κλίμακα που βλέπεις βήμα βήμα προς τα πάνω, στο keyboard σου ή στα πλήκτρα της οθόνης. Πρώτα έρχονται μείζονα και ελάσσονα, μετά οι εκκλησιαστικοί τρόποι και ύστερα η αρμονική και η μελωδική ελάσσονα και οι πεντατονικές.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Χαλί θεμέλιου, πέμπτη-άγκυρα και σύγκριση</h4>
+        <p>Σύγκρινε τρόπους που ξεκινούν από την <strong>ίδια θεμέλιο</strong> (π.χ. <strong>Ντο ιωνικός</strong> με <strong>Ντο μιξολύδιος</strong>) και όχι τρόπους με τις ίδιες νότες. Με το <strong>«Χαλί θεμέλιου: Ναι/Όχι»</strong> στην κορυφή της σκηνής κρατάς έναν ζεστό ισοκράτη εγχόρδων κάτω από κάθε άσκηση. Η <strong>«Πέμπτη-άγκυρα»</strong> (ή η αριστερή κάρτα) παίζει όποτε θέλεις και μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τους δύο τρόπους από την ίδια θεμέλιο. Υπάρχουν επίσης <strong>Συνεχής επανάληψη</strong>, <strong>Μόνο ακρόαση</strong> και <strong>εξέταση κατηγορίας</strong>.</p>
       </div>
     `
   })

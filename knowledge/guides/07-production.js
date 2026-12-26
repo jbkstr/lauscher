@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "uk": "Як це працює • Продакшн і зведення",
     "ur": "طریقہ کار • پروڈکشن اور مکسنگ",
     "ar": "كيف يعمل • الإنتاج والمكساج",
-    sv: "Guide • Produktion & mixning"
+    sv: "Guide • Produktion & mixning",
+    el: "Οδηγός • Παραγωγή και μίξη"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "uk": "Як працюють вправи з продакшну й зведення",
     "ur": "پروڈکشن اور مکسنگ کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الإنتاج والمكساج",
-    sv: "Så fungerar produktions- & mixträningen"
+    sv: "Så fungerar produktions- & mixträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör mit praxisnahen Übungen: von reinen Sinustönen über parametrische EQ-Boosts im Rosa Rauschen bis zur präzisen Panorama-Ortung mehrspuriger Mixe.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "uk": "Відкалібруй слух звукорежисера у практичних вправах: від чистих синусоїд і параметричного EQ у рожевому шумі до точної панорамної локалізації в багатодоріжкових міксах.",
     "ur": "عملی مشقوں سے اپنے اسٹوڈیو کان تیار کریں: خالص سائن ٹونز اور پنک نوائز میں پیرامیٹرک EQ بوسٹس سے لے کر ملٹی ٹریک مکس میں درست پینوراما شناخت تک۔",
     "ar": "عاير أذنيك للعمل في الاستوديو عبر تمارين عملية: من الموجات الجيبية المنفردة وتعزيزات EQ البارامترية في الضوضاء الوردية إلى التموضع الستيريو الدقيق داخل ميكسات متعددة المسارات.",
-    sv: "Kalibrera dina studioöron med praktiska övningar: från enskilda sinustoner och EQ-höjningar i rosa brus till exakt placering i stereobilden mitt i en mix med flera spår."
+    sv: "Kalibrera dina studioöron med praktiska övningar: från enskilda sinustoner och EQ-höjningar i rosa brus till exakt placering i stereobilden mitt i en mix med flera spår.",
+    el: "Ρύθμισε τα αυτιά σου για το στούντιο με πρακτικές ασκήσεις: από μεμονωμένα ημίτονα και ενισχύσεις EQ σε ροζ θόρυβο ως τον ακριβή εντοπισμό στο πανόραμα μιας μίξης με πολλά όργανα."
   }),
   sections: html({
     de: `
@@ -216,6 +219,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Hörlurar, hörselskydd &amp; prov</h4>
         <p>För <strong>Stereobild och panorama</strong> rekommenderas slutna eller öppna <strong>hörlurar</strong> (eller väl placerade studiomonitorer). En skyddslimiter på -14 dBFS, utjämnad ljudstyrka runt 2–4 kHz och mjuka övergångar förhindrar tröttande toppar. Efter ett fel hjälper <strong>Ditt val</strong> och <strong>Rätt svar</strong>, <strong>neutralt → höjt</strong> och i stereobilden (när hjälpen är på) en mjuk <strong>framhävning</strong> av det sökta instrumentet. När du är säker testar du dig i <strong>kategoriprovet</strong>.</p>
+      </div>
+    `,
+    el: `
+      <h3>Οι ασκήσεις</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αναγνώριση συχνότητας (ημίτονο):</strong> Άκου έναν ημιτονοειδή ήχο με εξισωμένη ένταση, από υπομπάσα (<code>63 Hz</code>) ως τον αέρα στα ψηλά (<code>12 kHz</code>), με <strong>5 κύριες ζώνες</strong>, <strong>8 ζώνες οκτάβας</strong> ή <strong>12 ζώνες</strong>. Το <strong>«Αναφ.: 1 kHz»</strong> ρυθμίζει ξανά το αυτί σου όποτε θέλεις.</li>
+        <li><strong>EQ σε ροζ θόρυβο:</strong> Στην <strong>ελεύθερη εξάσκηση</strong> ο ροζ θόρυβος ξεκινά αμέσως <strong>με ενεργή ενίσχυση EQ</strong> (επίπεδο 1: φαρδύ EQ <code>+10 dB / Q 1,6</code>, επίπεδο 2: EQ οκτάβας <code>+8,5 dB / Q 2,6</code>, επίπεδο 3: χειρουργικό <code>+7 dB / Q 4,2</code>). Με την κάρτα <strong>Ουδέτερο</strong> επάνω ή το κουμπί <strong>«Άκου ουδέτερο»</strong> αλλάζεις ομαλά ανάμεσα σε ενισχυμένο και ουδέτερο ήχο. Στο <strong>Μόνο ακρόαση</strong> η εφαρμογή παίζει πρώτα ουδέτερο θόρυβο, μετά για περισσότερο την <em>ενίσχυση EQ</em> και ύστερα αποκαλύπτει αυτόματα τη ζώνη.</li>
+        <li><strong>Ηχητικός χώρος και πανόραμα:</strong> Άκου σύντομα γκρουβ μπάντας με πολλά κανάλια (<em>soul-funk, ακουστική ποπ, jazz bossa, chamber pop</em>) και βρες πού βρίσκεται το όργανο-στόχος από αριστερά ως δεξιά: Το <strong>επίπεδο 1</strong> έχει <strong>5 ζώνες</strong> (από <code>L 100 %</code> ως <code>R 100 %</code>), το <strong>επίπεδο 2</strong> <strong>7 λεπτές θέσεις</strong>, το <strong>επίπεδο 3</strong> ένα <strong>συνεχές ρυθμιστικό πανοράματος</strong> (ανοχή <code>±15 %</code>) και στο <strong>επίπεδο 4</strong> τοποθετείς <strong>3 όργανα μαζί</strong> στη σκηνή. Η <strong>Συνεχής επανάληψη</strong> ανοίγει αυτόματα, η <strong>«Δοκιμή L / R»</strong> ελέγχει τα ακουστικά και μετά τη λύση βλέπεις τη <strong>σκηνή σε ημικύκλιο</strong> και ακούς <strong>όλη τη μίξη</strong> ή <strong>«Σόλο»</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ακουστικά, προστασία ακοής και εξέταση</h4>
+        <p>Για το <strong>Ηχητικός χώρος και πανόραμα</strong> φόρεσε <strong>ακουστικά</strong> (ή χρησιμοποίησε καλά τοποθετημένα στερεοφωνικά ηχεία). Ένας περιοριστής ασφαλείας στα -14 dBFS, εξισορρόπηση έντασης γύρω στα 2–4 kHz και ομαλές αυξομειώσεις προστατεύουν τα αυτιά σου. Μετά από λάθος βοηθούν η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong>, το <strong>Ουδέτερο → ενισχυμένο</strong> και μια προαιρετική, απαλή <strong>ανάδειξη</strong> του οργάνου-στόχου. Όταν νιώθεις σιγουριά, δοκίμασε την <strong>εξέταση κατηγορίας</strong>.</p>
       </div>
     `
   })

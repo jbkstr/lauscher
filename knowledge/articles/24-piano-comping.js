@@ -19,7 +19,8 @@ registerArticle({
     "uk": "Фортепіано: від аркуша з акордами до пісні",
     "ur": "پیانو: کورڈ شیٹ سے گانے تک",
     "ar": "البيانو: من ورقة التآلفات إلى الأغنية",
-    "sv": "Piano: från ackordblad till låt"
+    "sv": "Piano: från ackordblad till låt",
+    el: "Πιάνο: από τις συγχορδίες στο τραγούδι"
   }),
   subtitle: text({
     "de": "Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen",
@@ -34,7 +35,8 @@ registerArticle({
     "uk": "Чому бас у лівій і тризвук у правій ще не звучать як пісня",
     "ur": "بائیں ہاتھ میں باس اور دائیں ہاتھ میں کورڈ ابھی گانے جیسے کیوں نہیں لگتے",
     "ar": "لماذا لا يبدو الباص باليسرى والتآلف باليمنى كالأغنية بعد",
-    "sv": "Varför bas till vänster och treklang till höger ännu inte låter som låten"
+    "sv": "Varför bas till vänster och treklang till höger ännu inte låter som låten",
+    el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι"
   }),
   tag: text({
     "de": "Klavierpraxis",
@@ -49,7 +51,8 @@ registerArticle({
     "uk": "Фортепіанна практика",
     "ur": "پیانو کی مشق",
     "ar": "تطبيق على البيانو",
-    "sv": "Pianopraktik"
+    "sv": "Pianopraktik",
+    el: "Πιάνο στην πράξη"
   }),
   render: articleBody(html({
     de: `
@@ -2233,6 +2236,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Verktyg: Klaviatur →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Kunskap: Sjunga och spela →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Fenomenet med de fyra ackorden →</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Πράξη</span>
+        <h2>Από το φύλλο συγχορδιών στο τραγούδι</h2>
+        <p class="article-lead">Ξέρεις τις συγχορδίες. Παίζεις αριστερά το μπάσο και δεξιά την τρίφωνη, κι όμως δεν ακούγεται σαν το τραγούδι. Δεν φταίνε τα χέρια σου. Το φύλλο συγχορδιών αφήνει έξω τα περισσότερα από όσα ακούς στην ηχογράφηση.</p>
+        <p>Λείπουν το πού πηγαίνει το μπάσο, πώς απλώνονται οι νότες, ο ρυθμός, τα γεμίσματα και η κλιμάκωση. Εδώ τα προσθέτεις ένα ένα, στρώμα στρώμα, πάντα πάνω στις ίδιες τέσσερις συγχορδίες.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Και τις δύο φορές το φύλλο γράφει C, G, Am, F</h4>
+          <p>Άκου πρώτα και τις δύο εκδοχές. Στην εικόνα κάθε σειρά είναι ένα πλήκτρο, από το ψηλό στο χαμηλό, και τα κουτάκια δείχνουν πότε ηχεί. Πάτησε μια συγχορδία για να ακούσεις μόνο αυτό το μέτρο.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Όπως στο φύλλο</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Όπως στο τραγούδι</span></button>
+          </div>
+        </div>
+        <h3>1. Πρώτα άκου: τι παίζει ποιος;</h3>
+        <p>Στην ηχογράφηση παίζει συνήθως ολόκληρη μπάντα. Εσύ έχεις δύο χέρια. Μην προσπαθήσεις λοιπόν να τα αντιγράψεις όλα. Μετάφρασε τα πιο σημαντικά.</p>
+        <ul class="article-steps-list">
+          <li><strong>Μπάσο και kick</strong> γίνονται το αριστερό σου χέρι.</li>
+          <li><strong>Snare ή παλαμάκια</strong> γίνονται τονισμοί στο δεξί, συνήθως στο 2 και στο 4.</li>
+          <li><strong>Hi-hat ή κιθάρα</strong> γίνονται σιγανές ενδιάμεσες νότες, συχνά με τον αντίχειρα.</li>
+          <li><strong>Έγχορδα και pads</strong> γίνονται κρατημένες νότες και πεντάλ.</li>
+          <li><strong>Το ριφ που αναγνωρίζουν όλοι</strong> μπαίνει επάνω, στο δεξί.</li>
+          <li><strong>Τη φωνή</strong> δεν την παίζεις. Της αφήνεις χώρο.</li>
+        </ul>
+        <p>Άκου το ρεφρέν τρεις φορές: μία μόνο το μπάσο, μία μόνο τα ντραμς και μία αυτό που θα μουρμούριζες. Από αυτά διάλεξε <strong>μία γραμμή μπάσου, έναν ρυθμό και ένα στοιχείο που ξεχωρίζει</strong>. Περισσότερα χρειάζεσαι σπάνια.</p>
+        <h3>2. Αριστερό χέρι: το μπάσο πηγαίνει κάπου</h3>
+        <p>Αν βάζεις μόνο τη θεμέλιο στο 1, ακούς τέσσερις ξεχωριστές συγχορδίες. Στο τραγούδι το μπάσο παίζει μια γραμμή που τις ενώνει. Υπάρχουν τρεις τρόποι:</p>
+        <ul class="article-steps-list">
+          <li><strong>Δανείσου τον ρυθμό του kick.</strong> Πολύ συνηθισμένο είναι: 1, το «και» του 2 και 3.</li>
+          <li><strong>Περπάτα αντί να πηδάς.</strong> Βάλε τη νότα σι στο μπάσο κάτω από τη συγχορδία G και η γραμμή γίνεται ντο, σι, λα. Στο φύλλο συγχορδιών γράφεται G/B.</li>
+          <li><strong>Παίξε μια νότα σύνδεσης λίγο πριν από την αλλαγή.</strong> Εδώ η σολ οδηγεί από τη λα στη φα και αργότερα από τη φα πίσω στη ντο.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Από τις θεμελίους σε μια γραμμή</h4>
+          <p>Το δεξί χέρι μένει ίδιο. Αλλάζει μόνο το αριστερό.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Μόνο θεμέλιοι</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Γραμμή μπάσου</span></button>
+          </div>
+        </div>
+        <h3>3. Δεξί χέρι: ήχος, όχι σκέτες τρίφωνες</h3>
+        <p>Στα ποπ τραγούδια οι σκέτες τρίφωνες ακούγονται πιο σπάνια από όσο δείχνει το φύλλο. Τρία πράγματα κάνουν τη διαφορά:</p>
+        <ul class="article-steps-list">
+          <li><strong>Μία νότα μένει στη θέση της.</strong> Εδώ η σολ ταιριάζει και στις τέσσερις συγχορδίες. Η Am γίνεται Am7 και η F, χωρίς την τρίτη της, τη λα, ακούγεται ανοιχτή και πλατιά (Fsus2).</li>
+          <li><strong>Οι διπλές νότες φεύγουν.</strong> Αν η σι υπάρχει ήδη στο μπάσο, δεν τη χρειάζεσαι ξανά δεξιά.</li>
+          <li><strong>Η πάνω νότα μετρά περισσότερο.</strong> Ακούγεται σαν μικρή μελωδία, εδώ ντο, ρε, ντο, ντο. Αν τρίβεται με τη φωνή, βρες άλλη θέση.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Τρίφωνες ή ανοιχτός ήχος;</h4>
+          <p>Η γραμμή του μπάσου είναι ίδια. Δεξιά κινούνται μόνο οι νότες που πρέπει.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Τρίφωνες</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Ανοιχτός ήχος</span></button>
+          </div>
+        </div>
+        <h3>4. Και τα δύο χέρια παίζουν ένα γκρουβ</h3>
+        <p>Αυτό είναι συχνά το πιο δύσκολο. Πολλοί εξασκούν χωριστά δεξί και αριστερό και μετά τα ενώνουν. Το γκρουβ όμως γεννιέται <strong>ανάμεσα</strong> στα χέρια. Μοίρασε λοιπόν το δεξί: οι πάνω νότες στους χτύπους και ο αντίχειρας σιγά ανάμεσα. Μαζί με το μπάσο βγαίνουν συνεχή όγδοα, σαν hi-hat.</p>
+        <p>Χτύπα το πρώτα στο τραπέζι και πες: «μαζί, αντίχειρας, πάνω, μαζί, μαζί, αντίχειρας, πάνω, αντίχειρας». Μόνο όταν κυλά, πήγαινε στα πλήκτρα.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Κρατημένα ή με γκρουβ;</h4>
+          <p>Οι ίδιες νότες, απλώς μοιρασμένες αλλιώς μέσα στο μέτρο.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Κρατημένες συγχορδίες</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Με γκρουβ</span></button>
+          </div>
+        </div>
+        <h3>5. Η συγχορδία έρχεται νωρίτερα από όσο νομίζεις</h3>
+        <p>Σε πολλά ποπ τραγούδια η συγχορδία δεν αλλάζει στο 1, αλλά ήδη στο «και» του 4. Το μπάσο έρχεται κανονικά στο 1. Αυτή η μικρή μετατόπιση σπρώχνει τη μουσική μπροστά. Χωρίς αυτήν ένα τραγούδι ακούγεται εύκολα άκαμπτο. Στην εικόνα ένα διακεκομμένο περίγραμμα δείχνει μια νότα που κρατά ακόμη από το προηγούμενο μέτρο.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Στο 1 ή νωρίτερα;</h4>
+          <p>Πρόσεξε τη στιγμή ανάμεσα σε δύο μέτρα. Εξάσκησε την πρόωρη αλλαγή στην αρχή σε ένα μόνο σημείο, για παράδειγμα πριν από τη συγχορδία F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Αλλαγή στο 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Πρόωρη αλλαγή</span></button>
+          </div>
+        </div>
+        <h3>6. Παίξε στα κενά</h3>
+        <p>Όταν δεν τραγουδά κανείς, μπορεί να απαντήσει το πιάνο. Φτάνουν τρεις ως πέντε νότες και η τελευταία οδηγεί στην επόμενη συγχορδία. Στη Ντο μείζονα οι <strong>ντο, ρε, μι, σολ και λα</strong> ταιριάζουν πάνω και στις τέσσερις συγχορδίες. Αν το τραγούδι έχει γνωστό ριφ, παίξε αυτό και όχι δικό σου γέμισμα. Δείχνει πιο γρήγορα από κάθε όμορφη συγχορδία ποιο τραγούδι είναι.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Το τέταρτο μέτρο απαντά</h4>
+          <p>Η εικόνα δείχνει το μέτρο με το γέμισμα.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Χωρίς γέμισμα</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Με γέμισμα</span></button>
+          </div>
+        </div>
+        <h3>7. Το κουπλέ και το ρεφρέν δεν είναι ίδια</h3>
+        <p>Συχνά γυρίζουν σε όλο το τραγούδι οι ίδιες λίγες συγχορδίες. Κι όμως κάτι εξελίσσεται, χάρη σε τέσσερα ρυθμιστικά: πόσες νότες, πόσο ψηλά, πόσο δυνατά και πόση κίνηση έχει το μπάσο.</p>
+        <ul class="article-steps-list">
+          <li><strong>Εισαγωγή:</strong> το ριφ ή μόνο οι πάνω νότες.</li>
+          <li><strong>Κουπλέ:</strong> μακριές νότες στο μπάσο, λίγες νότες επάνω, πολύς χώρος για τα λόγια.</li>
+          <li><strong>Πριν από το ρεφρέν:</strong> μπαίνει το γκρουβ και δυναμώνει. Ή αφήνεις έναν χτύπο σιωπή.</li>
+          <li><strong>Ρεφρέν:</strong> οκτάβες αριστερά (με μικρό χέρι σκέτες νότες μπάσου), γεμάτες συγχορδίες δεξιά, τονισμοί στο 2 και στο 4.</li>
+          <li><strong>Τελευταίο κουπλέ ή γέφυρα:</strong> άλλη μία φορά σχεδόν τίποτα. Έτσι μετρά το τελευταίο ρεφρέν.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Τέσσερα μέτρα κουπλέ, τέσσερα μέτρα ρεφρέν</h4>
+          <p>Και τα δύο μέρη έχουν τις ίδιες συγχορδίες και το ίδιο τέμπο.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Κουπλέ και μετά ρεφρέν</span></button>
+          </div>
+        </div>
+        <h3>8. Τι τύπος είναι το τραγούδι σου;</h3>
+        <p>Δεν λικνίζονται όλα τα τραγούδια σε όγδοα. Κράτα τη γραμμή του μπάσου και τη θέση της συγχορδίας και άλλαξε μόνο τον ρυθμό. Τα τραγούδια που αναφέρονται δείχνουν έναν τρόπο παιξίματος. Τα παραδείγματα είναι δικά μας μικρά μοτίβα.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Σπασμένα δέκατα έκτα</h4>
+          <p>Ακούς ένα ομοιόμορφο κελάρυσμα, όπως στο «Someone Like You» της Adele. Το δεξί εναλλάσσει κάτω, πάνω, μέση, πάνω, ενώ στο μπάσο κρατά μια μακριά νότα. Τονίζεις μόνο την πρώτη νότα κάθε τετράδας.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Σπασμένα δέκατα έκτα</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Τρία, τρία, δύο</h4>
+          <p>Ακούς ένα μοτίβο που κάνει κύκλους και κοντράρει τον χτύπο, όπως στο «Clocks» των Coldplay. Χώρισε οκτώ όγδοα σε 3 + 3 + 2 και τόνισε κάθε φορά την πάνω νότα. Το πόδι σου συνεχίζει να χτυπά ήρεμα τέταρτα.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Τρία, τρία, δύο</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Μπαλάντα σε έξι όγδοα</h4>
+          <p>Μπορείς να μετράς «1 2 3 4 5 6» και να λικνίζεσαι στο 1 και στο 4, όπως στο «Hallelujah» του Leonard Cohen. Το μπάσο έρχεται στο 1 και στο 4 και το δεξί ανεβαίνει και κατεβαίνει τη συγχορδία.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Μπαλάντα σε έξι όγδοα</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Τραγούδι κιθάρας</h4>
+          <p>Στην ηχογράφηση ακούγεται κυρίως μια κιθάρα. Μετέφερε το μοτίβο της αντί να κρατάς τρίφωνες. Πολύ συνηθισμένο είναι το «κάτω, κάτω πάνω, πάνω κάτω πάνω»: δεξί στο 1, στο 2, στο «και» του 2, στο «και» του 3, στο 4 και στο «και» του 4. Στο 3 δεν υπάρχει πενιά, γι’ αυτό γεμίζει το αριστερό.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Τραγούδι κιθάρας</span></button>
+          </div>
+        </div>
+        <h3>Πώς πιάνεις ένα καινούριο τραγούδι</h3>
+        <ol class="article-steps-list">
+          <li><strong>Άκου:</strong> τρεις φορές το ρεφρέν, όπως παραπάνω. Σημείωσε στο φύλλο πού παίζει το μπάσο και αν η συγχορδία αλλάζει στο 1 ή νωρίτερα.</li>
+          <li><strong>Μπάσο:</strong> παίξε μόνο τη γραμμή του μπάσου και μουρμούρισε τη μελωδία.</li>
+          <li><strong>Θέση:</strong> βρες τη νότα που μπορεί να μείνει ακίνητη και γράψε τις πάνω νότες.</li>
+          <li><strong>Γκρουβ:</strong> παίξε το σε λούπα πάνω σε δύο μόνο συγχορδίες, αργά, μέχρι να μπορείς να μιλάς ταυτόχρονα.</li>
+          <li><strong>Τραγούδι:</strong> παίξε το ολόκληρο. Μετά αραίωσε το κουπλέ και πρόσθεσε στο τέλος το ριφ και τα γεμίσματα.</li>
+        </ol>
+        <h3>Όταν κολλάς</h3>
+        <ul class="article-steps-list">
+          <li><strong>Είναι πάρα πολλά μαζί:</strong> βγάλε στρώματα με αυτή τη σειρά: γεμίσματα, πρόωρες αλλαγές, αντίχειρας. Το μπάσο μένει.</li>
+          <li><strong>Το γκρουβ σκοντάφτει στην αλλαγή:</strong> εξάσκησε μόνο την ένωση, τον τελευταίο χτύπο του ενός μέτρου και τον πρώτο του επόμενου.</li>
+          <li><strong>Ακούγεται άκαμπτο:</strong> έλεγξε τις εντάσεις. Το μπάσο και οι πάνω νότες κρατούν τον ήχο, ο αντίχειρας μόλις που ακούγεται.</li>
+          <li><strong>Ακούγεται θολό:</strong> σήκωσε το πεντάλ σε κάθε νέα νότα του μπάσου και πάτησέ το αμέσως ξανά. Και χαμηλά στο αριστερό παίξε σκέτες νότες, πέμπτες ή οκτάβες αντί για κλειστές τρίφωνες.</li>
+          <li><strong>Όταν τραγουδάς διαλύονται όλα:</strong> γύρνα ένα στρώμα πίσω, μέχρι να πηγαίνουν μαζί.</li>
+          <li><strong>Δεν τραγουδά κανείς:</strong> παίξε τη μελωδία επάνω στο δεξί, με μία ή δύο νότες της συγχορδίας από κάτω, στους χτύπους. Τις ενδιάμεσες νότες τις αναλαμβάνει το αριστερό.</li>
+          <li><strong>Ακόμη δεν ακούγεται σωστά:</strong> εμπιστέψου το αυτί σου περισσότερο από το φύλλο. Στα φύλλα συγχορδιών του διαδικτύου λείπουν συχνά οι νότες του μπάσου και οι γρήγορες αλλαγές.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Εργαλείο: Πλήκτρα πιάνου →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Γνώσεις: Τραγούδι και παίξιμο →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Άρθρο: Το φαινόμενο των 4 συγχορδιών →</button>
         </div>
       </div>
     `

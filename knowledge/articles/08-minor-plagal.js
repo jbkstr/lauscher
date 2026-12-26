@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
     "ar": "حركة القشعريرة: الصغير iv → I",
-    sv: "Gåshudstricket: moll-iv → I"
+    sv: "Gåshudstricket: moll-iv → I",
+    el: "Η κίνηση που φέρνει ανατριχίλα: iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
     "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
-    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt"
+    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
+    el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
     "ar": "سرّ التأليف",
-    sv: "Låtskrivarhemlighet"
+    sv: "Låtskrivarhemlighet",
+    el: "Μυστικό τραγουδοποιίας"
   }),
   render: articleBody(html({
     de: `
@@ -449,6 +452,37 @@ registerArticle({
           <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
           <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
+        </ul>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Χρώμα της αρμονίας</span>
+        <h2>Η πιο συγκινητική αλλαγή συγχορδίας της ποπ;</h2>
+        <p class="article-lead">
+          Φαντάσου ένα ηλιόλουστο καλοκαιρινό απόγευμα (μείζονα τονική <strong>I</strong>) και ένα φωτεινό σύννεφο που περνά (υποδεσπόζουσα <strong>IV</strong>). Για μια στιγμή το φως γίνεται χρυσαφί και νοσταλγικό, πριν γυρίσει ο ήλιος.
+        </p>
+
+        <h3>Τι συμβαίνει στο IV → iv → I;</h3>
+        <p>
+          Στη Ντο μείζονα η υποδεσπόζουσα είναι η <strong>συγχορδία F (φα – λα – ντο)</strong>. Αν κατεβάσεις τη μεσαία νότα <strong>λα</strong> ένα ημιτόνιο, στη <strong>λα♭</strong>, γίνεται <strong>Fm (iv)</strong>. Η <strong>λα♭</strong> είναι δανεική από την ομώνυμη Ντο ελάσσονα και γλιστρά απρόσκοπτα προς τα κάτω, στη <strong>σολ</strong> της Ντο μείζονας (μια βελούδινη χρωματική γραμμή: <strong>λα → λα♭ → σολ</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Άκου την άμεση σύγκριση:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Συνηθισμένα: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Με την ελάσσονα: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Διάσημα τραγούδια χτισμένα σε αυτή την κίνηση</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (όλη η λούπα κουπλέ και ρεφρέν: G – B – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (ακριβώς στο τέλος του προ-ρεφρέν)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Αμέτρητα <strong>φινάλε της Disney και της Pixar</strong></li>
         </ul>
       </div>
     `

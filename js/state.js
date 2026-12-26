@@ -744,7 +744,7 @@ class AppState {
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
         fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", no: "Klaviatur", pl: "Klawiatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur"
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
@@ -756,7 +756,8 @@ class AppState {
         uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
         ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
         ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
-        sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning"
+        sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
+        el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση"
       });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
@@ -768,7 +769,7 @@ class AppState {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
         fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton"
+        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
@@ -780,13 +781,14 @@ class AppState {
         uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
         ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
         ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف",
-        sv: "Ihållande grundton, ren kvint och kammarton A4 för övning"
+        sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
+        el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
         fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
@@ -798,7 +800,8 @@ class AppState {
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
         ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
         ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
-        sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G"
+        sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
+        el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ"
       });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");

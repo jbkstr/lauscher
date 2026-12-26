@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "uk": "Як це працює • Інтервали",
     "ur": "طریقہ کار • انٹرولز",
     "ar": "كيف يعمل • المسافات الموسيقية",
-    sv: "Guide • Intervall"
+    sv: "Guide • Intervall",
+    el: "Οδηγός • Διαστήματα"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "uk": "Як працюють вправи на інтервали",
     "ur": "انٹرولز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب المسافات الموسيقية",
-    sv: "Så fungerar intervallträningen"
+    sv: "Så fungerar intervallträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "uk": "Тренуй розпізнавання чистих двозвуків — мелодичних висхідних, низхідних, гармонічних та інтервалів над підкладкою струнних. У мелодичних режимах і з підкладкою стартова нота щоразу змінюється у зручному середньому регістрі. (Акорди й обернення тепер в окремому модулі <strong>Акорди</strong>!)",
     "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کورڈز اور اُلٹاؤ الگ <strong>کورڈز</strong> ماڈیول میں ہیں!)",
     "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)",
-    sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)"
+    sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)",
+    el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)"
   }),
   sections: html({
     de: `
@@ -771,6 +774,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Sjung med, jämför &amp; gör prov</h4>
         <p>Knappen <strong>Sjung med</strong> högst upp (med nynnpaus om du vill) hjälper rösten att känna avståndet. Längst ner spelar <strong>Startton</strong> starttonen när som helst. Efter ett fel spelar <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda intervallen från exakt samma startton och åt samma håll. Med <strong>Slinga</strong> upprepar du uppgiften hur länge du vill (automatisk fortsättning i inställningarna går direkt vidare efter en träff), och med <strong>Bara lyssna</strong> spelas omgången upp av sig själv med lösning. <strong>Kategoriprovet</strong> finns för dur, moll, båda blandade, kromatiskt, efter omfång och för din egen tonart.</p>
+      </div>
+    `,
+    el: `
+      <h3>Διαστήματα με το αυτί</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Μελωδικά διαστήματα (ανιόντα)</h5>
+          <p>Δύο νότες ηχούν η μία μετά την άλλη προς τα πάνω: στο μέτρο 1 η τυχαία αρχική νότα (<code>Φα3–Μι4</code>), στο μέτρο 2 λες το πήδημα προς τα πάνω.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Μελωδικά διαστήματα (κατιόντα)</h5>
+          <p>Δύο νότες πέφτουν η μία μετά την άλλη προς τα κάτω: το μέτρο 1 ξεκινά από μια τυχαία ψηλή νότα (<code>Φα♯4–Φα5</code>), στο μέτρο 2 λες την κάθοδο. Κλασική πρόκληση για το αυτί!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Αρμονικά διαστήματα</h5>
+          <p>Και οι δύο νότες ηχούν μαζί. Πρόσεξε αν δένουν ή τρίβονται. Μετά τη λύση βλέπεις και τις δύο νότες (π.χ. <code>Ντο4 + Σολ4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Διαστήματα πάνω από χαλί θεμέλιου (έγχορδα ➔ πιάνο)</h5>
+          <p>Ένα ζεστό <strong>χαλί εγχόρδων</strong> κρατά τη θεμέλιο ως βάση. Μετά από λίγο το <strong>πιάνο</strong> παίζει τη νότα-στόχο από πάνω. Με ξεχωριστά ρυθμιστικά για <strong>χαλί θεμέλιου</strong> (αρχικά 50 %) και <strong>διάστημα</strong> ισορροπείς τη μίξη όποτε θέλεις.</p>
+        </div>
+      </div>
+
+      <h3>Περισσότερες ασκήσεις</h3>
+      <ul class="article-steps-list">
+        <li><strong>Τονική ακρίβεια:</strong> Πάνω από μια κρατημένη νότα ηχεί μια δεύτερη. Είναι χαμηλά, σωστά ή ψηλά;</li>
+        <li><strong>Ανάγνωση διαστημάτων:</strong> Στο πεντάγραμμο εμφανίζονται δύο νότες. Διάλεξε το διάστημα που ταιριάζει.</li>
+        <li><strong>Τραγούδησε διαστήματα:</strong> Ακούγεται η αρχική νότα και τραγουδάς το διάστημα που βλέπεις. Ο Lauscher ακούει από το μικρόφωνο.</li>
+        <li><strong>Παίξε διαστήματα:</strong> Παίξε το διάστημα που βλέπεις στο keyboard σου ή στα πλήκτρα της οθόνης.</li>
+      </ul>
+
+      <h3>Επίπεδα: μείζονα, ελάσσονα, έκταση, χρωματικά και δικά σου</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αρχάριοι (επίπεδο 1 μείζονα / ελάσσονα 1):</strong> Τα τέσσερα βασικά διαστήματα της τρίφωνης: ταυτοφωνία (<code>P1</code>), μεγάλη τρίτη (<code>M3</code>, στη μείζονα) ή μικρή τρίτη (<code>m3</code>, στην ελάσσονα), καθαρή πέμπτη (<code>P5</code>) και οκτάβα (<code>P8</code>).</li>
+        <li><strong>Κάτω μισό 1–4 (επίπεδο 2 μείζονα / ελάσσονα 2):</strong> Το κάτω τετράχορδο (4 διαστήματα): ταυτοφωνία (<code>P1</code>), μεγάλη δευτέρα (<code>M2</code>), μεγάλη ή μικρή τρίτη (<code>M3</code> / <code>m3</code>) και καθαρή τετάρτη (<code>P4</code>).</li>
+        <li><strong>Πάνω μισό 5–8 (επίπεδο 3 μείζονα / ελάσσονα 3):</strong> Το πάνω τετράχορδο (4 διαστήματα): καθαρή πέμπτη (<code>P5</code>), μεγάλη ή μικρή έκτη (<code>M6</code> / <code>m6</code>), μεγάλη ή μικρή εβδόμη (<code>M7</code> / <code>m7</code>) και οκτάβα (<code>P8</code>).</li>
+        <li><strong>Ολόκληρη κλίμακα (επίπεδο 4 μείζονα / ελάσσονα 4):</strong> Και τα 8 διατονικά διαστήματα, από ταυτοφωνία ως οκτάβα, σε μείζονα ή φυσική ελάσσονα.</li>
+        <li><strong>Ανά έκταση:</strong> Σταθερές ομάδες χωρίς ταυτοφωνία, όπως σε πολλές εξετάσεις: πρώτα ως την πέμπτη, μετά ως την οκτάβα και στο τέλος με το τρίτονο.</li>
+        <li><strong>Επίπεδο 5: Χρωματικά:</strong> Και τα 15 διαστήματα, από ταυτοφωνία ως μεγάλη ενάτη (<code>M9</code>), με όλα τα μικρά και μεγάλα διαστήματα και το τρίτονο (<code>TT</code>).</li>
+        <li><strong>Δική σου τονικότητα και τρόποι (δική σου προπόνηση διαστημάτων):</strong> Διάλεξε σταθερή <strong>θεμέλιο</strong> (από <code>Ντο</code> ως <code>Σι</code>) ή <strong>τυχαία</strong>, μια <strong>κλίμακα ή έναν τρόπο</strong> (<em>μείζονα/ιωνικός</em>, <em>φυσική/αρμονική/μελωδική ελάσσονα</em>, <em>δώριος</em>, <em>φρύγιος</em>, <em>λύδιος</em>, <em>μιξολύδιος</em>, <em>λόκριος</em>, <em>χρωματική</em>) και μια <strong>έκταση</strong> (<em>αρχάριοι</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>). Ή φτιάξε δική σου ομάδα με 2 έως 8 διαστήματα, από ταυτοφωνία ως μεγάλη δεκάτη (<code>M10</code>). Θεμέλιο, κλίμακα και έκταση αλλάζεις και μέσα στην άσκηση, από το σήμα πάνω δεξιά.</li>
+      </ul>
+
+      <h3>Πώς διαβάζονται τα σύμβολα των διαστημάτων</h3>
+      <ul class="article-steps-list">
+        <li><strong>Γράμμα = είδος (χρώμα), αριθμός = απόσταση στην κλίμακα (<code>1</code>–<code>9</code>):</strong> Ο αριθμός μετρά τα ονόματα νοτών από την αρχική νότα (<code>1</code> = ταυτοφωνία, <code>2</code> = δευτέρα, <code>3</code> = τρίτη … ως <code>9</code> = ενάτη). Το γράμμα μπροστά δείχνει το ακριβές μέγεθος σε ημιτόνια.</li>
+        <li><strong><code>P</code> = καθαρό (perfect):</strong> Ισχύει για ταυτοφωνία (<code>P1</code>), τετάρτη (<code>P4</code>), πέμπτη (<code>P5</code>) και οκτάβα (<code>P8</code>). Τα καθαρά διαστήματα δεν χωρίζονται σε μεγάλα και μικρά. Δένουν με ανοιχτή ακουστική καθαρότητα.</li>
+        <li><strong><code>M</code> και <code>m</code> (διεθνή) ή <code>G</code> και <code>k</code> (γερμανικά):</strong> Χρησιμοποιούνται για δευτέρες (<code>2</code>), τρίτες (<code>3</code>), έκτες (<code>6</code>), εβδόμες (<code>7</code>) και ενάτες (<code>9</code>):<br> – <strong>Το κεφαλαίο <code>M</code></strong> (<em>major</em>, γερμανικά <strong><code>G</code></strong> = <em>groß</em>) δείχνει τη μεγάλη, πιο φωτεινή εκδοχή (π.χ. <code>M3</code> / <code>G3</code> = μεγάλη τρίτη, 4 ημιτόνια).<br> – <strong>Το πεζό <code>m</code></strong> (<em>minor</em>, γερμανικά <strong><code>k</code></strong> = <em>klein</em>) δείχνει τη μικρή, πάντα <strong>1 ημιτόνιο πιο στενή</strong>, πιο ζεστή ή πιο τεταμένη (π.χ. <code>m3</code> / <code>k3</code> = μικρή τρίτη, 3 ημιτόνια). Πρόσεξε τη διαφορά ανάμεσα σε <code>m</code> και <code>M</code>, είναι δύο εντελώς διαφορετικοί ήχοι!</li>
+        <li><strong><code>TT</code> = τρίτονο:</strong> Η ηλεκτρισμένη μέση με 6 ημιτόνια, που χωρίζει την οκτάβα ακριβώς ανάμεσα σε <code>P4</code> και <code>P5</code>.</li>
+      </ul>
+      <p><em>Αλλαγή γραφής:</em> Ανάμεσα σε <strong>διεθνή (P / M / m)</strong> και <strong>γερμανική (P / G / k)</strong> αλλάζεις όποτε θέλεις στις <strong>Ρυθμίσεις εφαρμογής → Μουσική γραφή → Ονομασία διαστημάτων</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Τραγούδι, σύγκριση και εξέταση</h4>
+        <p>Το <strong>Τραγούδα μαζί</strong> επάνω (με προαιρετική παύση για μουρμούρισμα) καλεί τη φωνή σου να νιώσει την απόσταση. Κάτω, η <strong>Αρχική νότα</strong> παίζει ξανά το σημείο εκκίνησης. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τα δύο διαστήματα από την ίδια νότα και προς την ίδια κατεύθυνση. Με τη <strong>Συνεχή επανάληψη</strong> ακούς ξανά και ξανά (με το <strong>Αυτόματα επόμενο</strong> στις Ρυθμίσεις πηγαίνεις μετά από σωστή απάντηση κατευθείαν στην επόμενη ερώτηση), με το <strong>Μόνο ακρόαση</strong> επαναλαμβάνεις χαλαρά και με την <strong>εξέταση κατηγορίας</strong> δοκιμάζεις μείζονα, ελάσσονα, και τα δύο ανάμεικτα, χρωματικά, ανά έκταση ή δική σου τονικότητα.</p>
       </div>
     `
   })

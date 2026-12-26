@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "uk": "Як це працює • Вокальна розспівка",
     "ur": "طریقہ کار • ووکل وارم اپ",
     "ar": "كيف يعمل • الإحماء الصوتي",
-    sv: "Guide • Sång"
+    sv: "Guide • Sång",
+    el: "Οδηγός • Τραγούδι"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "uk": "Як проходить керована розспівка",
     "ur": "رہنمائی والا ووکل وارم اپ کیسے کام کرتا ہے",
     "ar": "كيف يعمل الإحماء الصوتي الموجَّه",
-    sv: "Så fungerar sång- & rösträningen"
+    sv: "Så fungerar sång- & rösträningen",
+    el: "Πώς λειτουργεί το καθοδηγούμενο ζέσταμα φωνής"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "uk": "Створено для хорових репетицій, уроків вокалу та занять удома: обери один із 5 діапазонів (SATB) і запусти будь-яку з 5 програм — із дихальною сферою, живою клавіатурою та півтоновою модуляцією.",
     "ur": "کورس ریہرسل، گلوکاری سبق اور گھر کی مشق کے لیے: 5 میں سے کوئی بھی آواز کی رینج (SATB) چنیں اور 5 میں سے ایک پروگرام شروع کریں — سانس کے گولے، لائیو کی بورڈ اور سیمی ٹون کنٹرول کے ساتھ۔",
     "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم.",
-    sv: "Perfekt inför körrepetitionen, sånglektionen eller egen övning: välj ett av 5 röstomfång (SATB) och starta ett av 7 strukturerade program, från intensiva andningsövningar och steglösa sirener till skalor, arpeggion och körklang."
+    sv: "Perfekt inför körrepetitionen, sånglektionen eller egen övning: välj ett av 5 röstomfång (SATB) och starta ett av 7 strukturerade program, från intensiva andningsövningar och steglösa sirener till skalor, arpeggion och körklang.",
+    el: "Φτιαγμένο για πρόβες χορωδίας, μαθήματα φωνητικής και εξάσκηση στο σπίτι: διάλεξε μία από τις 5 εκτάσεις φωνής (SATB) και ξεκίνα ένα από τα 7 δομημένα προγράμματα, με κύκλο αναπνοής, ζωντανά πλήκτρα και άμεση αλλαγή τονικότητας."
   }),
   sections: html({
     de: `
@@ -229,6 +232,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>Livereglage &amp; klaviatur</h4>
         <p>Med knapparna högst upp byter du när som helst <strong>röstomfång (SATB)</strong>, <strong>klang</strong> (piano, piano + röst eller röst) och <strong>tempo</strong>. Med <strong>fasknapparna</strong> hoppar du direkt till enskilda avsnitt. Längst ner anpassar du varje övning med <strong>”−1 / +1 halvton”</strong> och <strong>”Igen”</strong>, eller så spelar du enskilda referenstoner själv på <strong>liveklaviaturen</strong>.</p>
+      </div>
+    `,
+    el: `
+      <h3>7 προγράμματα και 4 φάσεις ζεστάματος</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 προγράμματα για να διαλέξεις:</strong> <strong>Αρπισμοί και φωνητικές περιοχές</strong> για ευκινησία, <strong>Κλίμακες (μείζονα και ελάσσονα)</strong>, <strong>Αναπνοή και στήριξη</strong> (χαλάρωση 4–7–8, σκάλα Farinelli 4–10 δευτ., μακρύ σφύριγμα ως 20 δευτ. και παλμοί που γίνονται κράτημα), <strong>Σειρήνες και ένωση των περιοχών</strong> (ομαλό γλίστρημα με ζωντανή καμπύλη του ύψους), <strong>Σύντομο ζέσταμα (~3 λεπτά)</strong> για γρήγορη αρχή στο μάθημα, το <strong>πλήρες ζέσταμα 5 λεπτών</strong> (και οι 4 φάσεις με κλίμακες μείζονα και ελάσσονα) ή <strong>Αναπνοή και τονική ακρίβεια για χορωδία</strong>.</li>
+        <li><strong>Φάση 1: Αναπνοή και σώμα:</strong> Μια σφαίρα που δίνει ρυθμό στην ανάσα με <code>ffff / ssss</code> και απαλοί παλμοί άρθρωσης (<code>P – T – K</code>) ξυπνούν τη στήριξη της αναπνοής χωρίς πίεση στον λαιμό.</li>
+        <li><strong>Φάση 2: Αντήχηση και τοποθέτηση:</strong> Άνετο μουρμούρισμα / τρίλιες με τα χείλη (<code>Μμμ / Μπρρρ</code>) και κατιόντες αναστεναγμοί πέμπτης (<code>5–4–3–2–1</code>) ενώνουν απαλά την αντήχηση στήθους και κεφαλιού.</li>
+        <li><strong>Φάσεις 3 και 4: Κλίμακες, αρπισμοί και ήχος χορωδίας:</strong> Κλίμακες μιας οκτάβας σε <strong>μείζονα και σε φυσική, αρμονική και μελωδική ελάσσονα</strong>, μαζί με αρπισμούς τρίφωνης και οκτάβας, ανεβαίνουν αυτόματα ανά ημιτόνιο στην έκταση που διάλεξες (<strong>μέση χορωδίας, σοπράνο, άλτο, τενόρος ή μπάσος</strong>). Ακολουθούν αλλαγές φωνηέντων (<code>Ου → Ο → Α → Ε → Ι</code>) και μια τελική συγχορδία SATB που χτίζεται φωνή φωνή.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Χειρισμός στο μάθημα και πλήκτρα</h4>
+        <p>Με τα κουμπιά επάνω αλλάζεις όποτε θέλεις <strong>φωνητική έκταση (SATB)</strong>, <strong>ήχο</strong> (πιάνο, πιάνο + φωνή ή φωνή) και <strong>τέμπο</strong>. Με τα <strong>κουμπιά των φάσεων</strong> πηδάς κατευθείαν σε άλλο μέρος. Στη διάρκεια της άσκησης υπάρχουν τα <strong>«−1 / +1 ημιτόνιο»</strong> και <strong>«Ξανά»</strong>. Στα <strong>πλήκτρα</strong> από κάτω παίζεις μεμονωμένες νότες αναφοράς.</p>
       </div>
     `
   })

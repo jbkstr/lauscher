@@ -456,5 +456,37 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  el: function getIntervalNamingGuideHTML_EL() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Ενεργό: P / G / k" : "Ενεργό: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Ονόματα και σύμβολα</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Πώς διαβάζονται τα σύμβολα διαστημάτων (γράμμα + αριθμός)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Κάθε σύμβολο διαστήματος χωρά δύο πληροφορίες σε δύο χαρακτήρες: ο <strong>αριθμός</strong> μετρά τα βήματα στην κλίμακα και το <strong>γράμμα</strong> μπροστά ορίζει το ακριβές μέγεθος σε ημιτόνια.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Ο αριθμός (<code>1</code>–<code>9</code>) μετρά βήματα της κλίμακας:</strong> Από <code>1</code> = ταυτοφωνία (ίδια νότα), <code>2</code> = δευτέρα, <code>3</code> = τρίτη, <code>4</code> = τετάρτη, <code>5</code> = πέμπτη, <code>6</code> = έκτη, <code>7</code> = εβδόμη, <code>8</code> = οκτάβα ως <code>9</code> = ενάτη.</li>
+          <li><strong>2. Καθαρά διαστήματα (<code>P</code>):</strong> Τα <code>P1</code>, <code>P4</code>, <code>P5</code> και <code>P8</code> υπάρχουν μόνο σε μία καθαρή μορφή, με ανοιχτές, σταθερές αναλογίες και χωρίς χωρισμό σε μεγάλα και μικρά.</li>
+          <li><strong>3. Ζευγάρια μεγάλων και μικρών (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Αυτά τα πέντε μεγέθη έχουν δύο αποχρώσεις που απέχουν <strong>1 ημιτόνιο</strong>:<br> – <strong>Διεθνή (<code>P / M / m</code>):</strong> το κεφαλαίο <strong><code>M</code></strong> (<em>major</em>) δείχνει το μεγάλο, πιο φωτεινό διάστημα, το πεζό <strong><code>m</code></strong> (<em>minor</em>) το μικρό, 1 ημιτόνιο πιο στενό (π.χ. <code>M3</code> και <code>m3</code>). Εδώ τα κεφαλαία και τα πεζά κάνουν όλη τη διαφορά!<br> – <strong>Γερμανικά (<code>P / G / k</code>):</strong> κεφαλαίο <strong><code>G</code></strong> (<em>groß</em> = μεγάλο) και πεζό <strong><code>k</code></strong> (<em>klein</em> = μικρό, π.χ. <code>G3</code> και <code>k3</code>).</li>
+          <li><strong>4. Τρίτονο (<code>TT</code>):</strong> Χωρίζει την οκτάβα ακριβώς στη μέση, με <strong>6 ημιτόνια</strong>, ανάμεσα σε <code>P4</code> και <code>P5</code> (αυξημένη τετάρτη / ελαττωμένη πέμπτη).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Ενεργά σύμβολα:</strong> δευτέρες: <code>${sym("m2")}</code> (1 ημ.) και <code>${sym("M2")}</code> (2 ημ.) · τρίτες: <code>${sym("m3")}</code> (3 ημ.) και <code>${sym("M3")}</code> (4 ημ.)</div>
+          <div><strong>Προσαρμογή:</strong> Ανάμεσα σε <strong>διεθνή (P / M / m)</strong> και <strong>γερμανική (P / G / k)</strong> γραφή αλλάζεις όποτε θέλεις στις <strong>Ρυθμίσεις εφαρμογής → Μουσική γραφή → Ονομασία διαστημάτων</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

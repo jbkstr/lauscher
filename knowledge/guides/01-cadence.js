@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "uk": "Як це працює • Каданси",
     "ur": "طریقہ کار • کیڈنسز",
     "ar": "كيف يعمل • القفلات الموسيقية",
-    sv: "Guide • Kadenser"
+    sv: "Guide • Kadenser",
+    el: "Οδηγός • Πτώσεις"
   }),
   title: text({
     "de": "So funktioniert das Kadenz-Training",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "uk": "Як влаштовані вправи на каданси",
     "ur": "کیڈنسز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب القفلات الموسيقية",
-    sv: "Så fungerar kadensträningen"
+    sv: "Så fungerar kadensträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στις πτώσεις"
   }),
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання. Також вправляєш види кадансів, модуляції, джазові послідовності й диктанти.",
     "ur": "بغیر سیاق کے کورڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
     "ar": "بدلاً من تخمين تآلفات معزولة، تسمع تتابعاً كاملاً من أربع موازير في سياقه — في كلٍّ من <strong>الكبير</strong> و<strong>الصغير</strong> — وتحدد الوظيفة الهارمونية الناقصة عند علامة الاستفهام. وتتدرّب أيضاً على أنواع القفلات والانتقال المقامي وتتابعات الجاز والإملاءات.",
-    sv: "I stället för att gissa enskilda ackord hör du en hel ackordföljd på fyra takter i sitt sammanhang, i både <strong>dur</strong> och <strong>moll</strong>, och ringar in den funktion som saknas vid frågetecknet. Du övar också slutfall, modulationer, jazzföljder och diktat."
+    sv: "I stället för att gissa enskilda ackord hör du en hel ackordföljd på fyra takter i sitt sammanhang, i både <strong>dur</strong> och <strong>moll</strong>, och ringar in den funktion som saknas vid frågetecknet. Du övar också slutfall, modulationer, jazzföljder och diktat.",
+    el: "Αντί να μαντεύεις μεμονωμένες συγχορδίες, ακούς μια ολόκληρη διαδοχή τεσσάρων μέτρων, σε <strong>μείζονα</strong> και σε <strong>ελάσσονα</strong>, και βρίσκεις την αρμονική λειτουργία που λείπει στο ερωτηματικό. Εξασκείς επίσης είδη πτώσεων, μετατροπίες, διαδοχές της τζαζ και υπαγορεύσεις."
   }),
   sections: html({
     de: `
@@ -710,6 +713,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>Reglage, Bara lyssna &amp; prov</h4>
         <p>Högst upp i uppgiften väljer du <strong>tonart</strong> och <strong>tempo (BPM)</strong>. Längst ner ger <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> och <strong>Ackordet igen</strong> dig fotfäste. Till vänster startar <strong>slingknappen</strong> den oändliga slingan, och till höger startar <strong>Bara lyssna</strong> den automatiska genomgången. Efter ett fel jämför du båda ackorden med <strong>Ditt val</strong> och <strong>Rätt svar</strong>, och <strong>Lyssna på bastonen</strong> spelar bara basen. I <strong>kategoriprovet</strong> har du ett försök per fråga.</p>
+      </div>
+    `,
+    el: `
+      <h3>Βρες τη συγχορδία που λείπει (μείζονα και ελάσσονα)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Μείζονα • Βρες την τελευταία συγχορδία</h5>
+          <p>Τα μέτρα 1–3 φαίνονται και στερεώνουν τη μείζονα τονικότητα. Άκου και τα τέσσερα μέτρα και διάλεξε τη συγχορδία που λείπει στο <strong>μέτρο 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Μείζονα • Τυχαίο μέτρο (1–4)</h5>
+          <p>Το ερωτηματικό αλλάζει θέση απρόβλεπτα ανάμεσα στα μέτρα 1–4. Ακόμη κι όταν είναι κρυμμένο το μέτρο 1, μένει ορατή μια τονική (<strong>I</strong>) για να πατά το αυτί σου.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Ελάσσονα • Βρες την τελευταία συγχορδία</h5>
+          <p>Οι ίδιες ασκήσεις σε αληθινές ελάσσονες τονικότητες (π.χ. <code>i–iv–V</code>): άκου τρία μέτρα και διάλεξε την ελάσσονα συγχορδία που λείπει στο <strong>μέτρο 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Ελάσσονα • Τυχαίο μέτρο (1–4)</h5>
+          <p>Το κρυμμένο μέτρο αλλάζει θέση ανάμεσα στα μέτρα 1–4. Τουλάχιστον μία ελάσσονα τονική (<strong>i</strong>) μένει στην οθόνη για καθαρό προσανατολισμό.</p>
+        </div>
+      </div>
+
+      <h3>Επίπεδα δυσκολίας (μείζονα και ελάσσονα)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Βασικά (I–V / i–V):</strong> Οι τέσσερις βασικοί πυλώνες: <code>I, IV, V, vi</code> σε μείζονα ή <code>i, iv, V, VI</code> σε ελάσσονα.</li>
+        <li><strong>Επίπεδο 2: Διατονικά (ii–vi / ii°–VII):</strong> Όλες οι διατονικές βαθμίδες (στη μείζονα προστίθενται <code>ii</code> και <code>iii</code>, στην ελάσσονα έχεις <code>ii°, III, v, V, VII</code>).</li>
+        <li><strong>Επίπεδο 3: Διευρυμένο (V/V / N6):</strong> Προσθέτει δεσπόζουσα με εβδόμη (<code>V7</code>) και δεσπόζουσα της δεσπόζουσας <code>V/V</code>, στην ελάσσονα και τη ναπολιτάνικη <code>N6</code>.</li>
+        <li><strong>Επίπεδο 4: Τζαζ και τρίτονο (♭II7 / iiø7):</strong> Όλη η αρμονική παλέτα ως την αντικατάσταση τριτόνου <code>♭II7</code> και το <code>ii–V</code> της ελάσσονας (<code>iiø7</code>).</li>
+        <li><strong>Επίπεδο 5: Αναστροφές (I⁶, I⁶₄–V, V⁶₅ …):</strong> Πες τη συγχορδία <em>και</em> τη θέση της: πρώτες αναστροφές (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), συγχορδίες 6/5 (<code>ii⁶₅</code>, <code>V⁶₅</code>) και η πτωτική 6/4 <code>I⁶₄</code> πριν από τη δεσπόζουσα, σε τετράφωνη γραφή με μπάσο που κινείται (ελάσσονα: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>Αναγνώρισε τα είδη πτώσεων</h3>
+      <p>Εδώ είναι κρυμμένα τα μέτρα 3 και 4. Αποφασίζεις <strong>πώς τελειώνει η φράση</strong>. <strong>Τέλεια πτώση</strong> (<code>V → I</code>, έφτασε), <strong>μισή πτώση</strong> (<code>… → V</code>, ανοιχτή), <strong>απατηλή πτώση</strong> (<code>V → vi</code> ή <code>V → VI</code>, έκπληξη) και <strong>πλάγια πτώση</strong> (<code>IV → I</code> ή <code>iv → i</code>, όπως ένα «Αμήν»). Το επίπεδο 1 ξεκινά με τέλεια και μισή, το επίπεδο 4 ανακατεύει και τις τέσσερις με αναστροφές και πτωτική 6/4. Στην ελάσσονα ακούς πάντα τη μείζονα δεσπόζουσα με τον προσαγωγέα της.</p>
+
+      <h3>Αναγνώριση μετατροπίας</h3>
+      <p>Τέσσερις συγχορδίες στερεώνουν την αρχική τονικότητα. Άλλες τέσσερις οδηγούν σε μια νέα. Από τη Ντο μείζονα η τονικότητα της δεσπόζουσας είναι η Σολ μείζονα, της υποδεσπόζουσας η Φα μείζονα και η σχετική η Λα ελάσσονα. Από τη Λα ελάσσονα οι στόχοι είναι η Μι ελάσσονα, η Ρε ελάσσονα και η Ντο μείζονα. Οι δύο τελευταίες συγχορδίες επιβεβαιώνουν τη νέα τονική.</p>
+
+      <h3>Περισσότερες ασκήσεις</h3>
+      <ul class="article-steps-list">
+        <li><strong>Καταλήξεις και συγχορδίες:</strong> Ακούς την τονική και μετά την κατάληξη. Πες πρώτα το είδος της πτώσης και μετά τις συγχορδίες.</li>
+        <li><strong>Διαδοχές της τζαζ:</strong> Άκου την τονική και μετά τη διαδοχή. Συμπλήρωσε τις συγχορδίες που λείπουν, από το <code>ii–V–I</code> ως την αντικατάσταση τριτόνου.</li>
+        <li><strong>Υπαγόρευση διαδοχής συγχορδιών:</strong> Γράψε τετράφωνες διαδοχές συγχορδιών. Στην αρχή αρκούν τα σύμβολα, αργότερα προσθέτεις αναστροφή, μπάσο και σοπράνο.</li>
+      </ul>
+
+      <h3>Βαθμίδες ή λειτουργίες;</h3>
+      <p>Πάνω από τη λίστα των επιπέδων (ή στις Ρυθμίσεις, στις «Ετικέτες συγχορδιών») αλλάζεις ανάμεσα σε λατινικούς αριθμούς (<code>I – IV – V</code>) και γερμανικά σύμβολα λειτουργιών (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, στην ελάσσονα <code>t – s – D</code>). Ένας αριθμός από κάτω δείχνει τη νότα του μπάσου (<code>T₃</code> = τρίτη στο μπάσο). Η πρόοδός σου μένει ίδια.</p>
+
+      <div class="article-highlight-box">
+        <h4>Χειρισμός, μόνο ακρόαση και εξέταση</h4>
+        <p>Πάνω από τη σκηνή ρυθμίζεις όποτε θέλεις <strong>τονικότητα</strong> και <strong>τέμπο (BPM)</strong>. Κάτω, η <strong>Τονική (I)</strong> / <strong>Τονική (i)</strong> και <strong>Η συγχορδία ξανά</strong> δίνουν στήριγμα στο αυτί. Η <strong>Συνεχής επανάληψη</strong> παίζει ξανά και ξανά και το <strong>Μόνο ακρόαση</strong> παίζει και αποκαλύπτει αυτόματα τις λύσεις. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τις δύο συγχορδίες για σύγκριση και το <strong>Άκου τη νότα του μπάσου</strong> παίζει μόνο το μπάσο. Στην <strong>εξέταση κατηγορίας</strong> έχεις μία προσπάθεια σε κάθε ερώτηση.</p>
       </div>
     `
   })

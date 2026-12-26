@@ -19,7 +19,8 @@ registerArticle({
     "uk": "Чи правильна ця табулатура?",
     "ur": "کیا یہ ٹیب درست ہے؟",
     "ar": "هل هذا التابلاتشر صحيح؟",
-    sv: "Stämmer den här tabben?"
+    sv: "Stämmer den här tabben?",
+    el: "Είναι σωστή αυτή η ταμπλατούρα;"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -34,7 +35,8 @@ registerArticle({
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
     "ur": "سن کر جانچنے کے پانچ قدم کہ اعداد درست ہیں یا نہیں",
     "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
-    sv: "Fem steg för att kontrollera med örat om siffrorna är rätt"
+    sv: "Fem steg för att kontrollera med örat om siffrorna är rätt",
+    el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί"
   }),
   tag: text({
     "de": "Praxis",
@@ -49,7 +51,8 @@ registerArticle({
     "uk": "Практика",
     "ur": "مشق",
     "ar": "تطبيق",
-    sv: "Praktik"
+    sv: "Praktik",
+    el: "Πράξη"
   }),
   render: articleBody(html({
     de: `
@@ -972,6 +975,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Kunskap: Tabulatur →</button>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Πράξη</span>
+        <h2>Είναι σωστή αυτή η ταμπλατούρα;</h2>
+        <p class="article-lead">Τις ταμπλατούρες του διαδικτύου τις γράφουν συχνά οι θαυμαστές, με το αυτί. Μερικές είναι πολύ ακριβείς, άλλες έχουν λάθος αριθμούς. Με αυτά τα πέντε βήματα βλέπεις αν μπορείς να εμπιστευτείς μια ταμπλατούρα.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Το παράδειγμά μας</h4>
+          <p>Έτσι γράφει το ριφ η ταμπλατούρα. Στο παίξιμο ένα σημείο ακούγεται διαφορετικό. Το βρίσκεις πριν συνεχίσεις;</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως είναι γραμμένο</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίζεται</span></button>
+          </div>
+        </div>
+
+        <h3>1. Έλεγξε κούρδισμα και καποτάστο</h3>
+        <p>Κοίτα πρώτα στην κορυφή της ταμπλατούρας. Εκεί γράφεται συνήθως το κούρδισμα και το τάστο του καποτάστο. Αν <strong>όλα ακούγονται το ίδιο πολύ ψηλά ή χαμηλά</strong>, οι αριθμοί μάλλον είναι σωστοί και λείπει μόνο το καποτάστο ή το κούρδισμα.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Ίδια σχήματα, με και χωρίς καποτάστο</h4>
+          <p>Με καποτάστο στο τάστο 2 όλο το ριφ ακούγεται έναν τόνο πιο ψηλά.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Χωρίς καποτάστο</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Καποτάστο στο τάστο 2</span></button>
+          </div>
+        </div>
+
+        <h3>2. Σύγκρινε την πρώτη νότα</h3>
+        <p>Παίξε μόνο την πρώτη νότα και τραγούδησέ τη. Μετά άκου την αρχή της ηχογράφησης. Είναι η ίδια νότα; Μόνο αν ταιριάζει η αρχή, αξίζει να ελέγξεις τα υπόλοιπα.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Πρώτη νότα</span></button>
+        </div>
+
+        <h3>3. Ακολούθησε τη μελωδία</h3>
+        <p>Μουρμούρισε τη μελωδία και ακολούθησε την ταμπλατούρα με το δάχτυλο. Όταν το δάχτυλο πηγαίνει σε πιο ψηλή χορδή ή σε πιο ψηλό τάστο, η μελωδία συνήθως ανεβαίνει. Προσοχή όταν αλλάζει η χορδή: το τάστο 5 στη χορδή λα ακούγεται ακριβώς όπως η ανοιχτή χορδή ρε.</p>
+
+        <h3>4. Χτύπα τον ρυθμό</h3>
+        <p>Σε πολλές ταμπλατούρες του διαδικτύου λείπει ο ρυθμός. Χτύπα μαζί με την ηχογράφηση και λέγε τους αριθμούς. Έτσι καταλαβαίνεις ποιες νότες είναι κοντές.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Ίδιοι αριθμοί, άλλος ρυθμός</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Το ριφ μας</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Άλλος ρυθμός</span></button>
+          </div>
+        </div>
+
+        <h3>5. Έλεγξε ένα ένα τα ύποπτα σημεία</h3>
+        <p>Αν κάτι ακούγεται στραβά, παίξε μόνο αυτή τη νότα και την προηγούμενη. Μετά δοκίμασε ένα τάστο πιο ψηλά και ένα πιο χαμηλά. Συχνά φταίει ένα μόνο τάστο ή η διπλανή χορδή.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Η λύση</h4>
+          <p>Λάθος ήταν η τρίτη νότα: στην ταμπλατούρα γράφει τάστο 2 στη χορδή λα, αλλά παίζεται το τάστο 3.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Όπως είναι γραμμένο</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Όπως παίζεται</span></button>
+          </div>
+        </div>
+
+        <h3>Και η δακτυλοθεσία σου μπορεί να διαφέρει</h3>
+        <p>Η ίδια νότα παίζεται συχνά σε πολλά σημεία. Αν κάποιος σε ένα βίντεο πατά αλλού από ό,τι γράφει η ταμπλατούρα, μπορεί να είναι σωστά και τα δύο. Μετρά αυτό που ακούς.</p>
+
+        <div class="article-highlight-box">
+          <h4>Οι ταμπλατούρες είναι πιο παλιές από όσο νομίζεις</h4>
+          <p>Όσοι έπαιζαν λαούτο έγραφαν ταμπλατούρα ήδη πριν από περισσότερα από 500 χρόνια. Το 1507 εκδόθηκαν στη Βενετία τα πρώτα τυπωμένα βιβλία για λαούτο, του Francesco Spinacino. Στην Ιταλία η πιο ψηλή χορδή ήταν τότε συνήθως <strong>κάτω</strong>. Στη Γαλλία έγραφαν <strong>γράμματα</strong> αντί για αριθμούς: a για την ανοιχτή χορδή, b για το τάστο 1. Το 1536 ο Ισπανός Luis de Milán έγραψε αριθμούς και έβαλε την πιο ψηλή χορδή επάνω, όπως σήμερα.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Γνώσεις: Ταμπλατούρα →</button>
         </div>
       </div>
     `

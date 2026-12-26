@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
-    sv: "Guide • Tabulatur"
+    sv: "Guide • Tabulatur",
+    el: "Οδηγός • Ταμπλατούρα"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "uk": "Як працює «Табулатурний диктант»",
     "ur": "«ٹیب ڈکٹیشن» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «إملاء التابلاتشر»",
-    sv: "Så fungerar ”Tabbdiktat”"
+    sv: "Så fungerar ”Tabbdiktat”",
+    el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر ٹیب میں لکھتے ہیں۔ گانے سُن کر نکالنے کے لیے یہی مہارت چاہیے۔",
     "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع.",
-    sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör."
+    sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör.",
+    el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί."
   }),
   sections: html({
     de: `
@@ -502,6 +505,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Med tangentbordet</h4>
         <p>Med piltangenterna rör du dig över greppbrädan, Enter eller mellanslag skriver tonen och Delete raderar den. Är kortkommandon påslagna skriver en siffra bandet direkt på den aktuella strängen.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί ένας γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Άκου:</strong> Η φράση παίζει αμέσως. Με το <strong>Άκου τη φράση</strong> την επαναλαμβάνεις όσες φορές θέλεις. Μια ένδειξη κινείται πάνω στην ταμπλατούρα και δείχνει ποια νότα ηχεί.</li>
+        <li><strong>2. Γράψε:</strong> Πάτησε χορδή και τάστο στην ταστιέρα. Η νότα ηχεί, ο αριθμός της μπαίνει στη σημειωμένη θέση της ταμπλατούρας και έρχεται η σειρά της επόμενης.</li>
+        <li><strong>3. Σύγκρινε:</strong> Το <strong>Η ταμπλατούρα μου</strong> παίζει όσα έχεις γράψει ως τώρα. Πάτησε μια θέση στην ταμπλατούρα για να την ακούσεις και να την αλλάξεις. Το πλήκτρο διαγραφής σβήνει μια νότα.</li>
+        <li><strong>4. Έλεγξε:</strong> Τίποτα δεν μετρά πριν πατήσεις <strong>Έλεγχος</strong>. Οι σωστές νότες παίρνουν ένα ✓ και μένουν. Για την πρώτη λάθος νότα μαθαίνεις αν είναι πολύ ψηλά ή πολύ χαμηλά.</li>
+      </ul>
+      <p>Το <strong>Επόμενο</strong> λύνει την άσκηση και σου δείχνει όλη την ταμπλατούρα.</p>
+
+      <h3>Τα τέσσερα επίπεδα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1, σύντομη φράση:</strong> Τρεις ή τέσσερις νότες. Η πρώτη είναι δοσμένη.</li>
+        <li><strong>Επίπεδο 2, πέντε νότες:</strong> Σύντομες μελωδίες. Η πρώτη νότα είναι δοσμένη.</li>
+        <li><strong>Επίπεδο 3, ριφ:</strong> Ένα μέτρο. Ο ρυθμός γράφεται κάτω από τις γραμμές και εσύ βρίσκεις τις νότες. Τέσσερις σιγανοί χτύποι δίνουν το ξεκίνημα.</li>
+        <li><strong>Επίπεδο 4, χωρίς πρώτη νότα:</strong> Μελωδίες και ριφ όπου βρίσκεις και την πρώτη νότα.</li>
+      </ul>
+
+      <h3>Πότε μετρά μια νότα</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αποφασίζει ο ήχος:</strong> Πολλές νότες παίζονται σε περισσότερες από μία χορδές. Σωστό είναι κάθε σημείο με ακριβώς το ίδιο ύψος.</li>
+        <li><strong>Βοηθά το τμήμα:</strong> Όλες οι νότες της φράσης βρίσκονται μέσα στα πέντε τάστα που βλέπεις.</li>
+        <li><strong>Μετρά η πρώτη προσπάθεια:</strong> Μετά μπορείς να διορθώσεις με την ησυχία σου.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Για μπάσο</h4>
+        <p>Εδώ βοηθούν πολύ τα ακουστικά. Τα ηχεία του κινητού παίζουν τις βαθιές νότες του μπάσου μόνο σιγά.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Με πληκτρολόγιο</h4>
+        <p>Με τα βέλη κινείσαι στην ταστιέρα, με Enter ή πλήκτρο διαστήματος γράφεις τη νότα και με Delete τη σβήνεις. Αν είναι ενεργές οι συντομεύσεις πληκτρολογίου, ένας αριθμός γράφει αυτό το τάστο στην τωρινή χορδή.</p>
       </div>
     `
   })

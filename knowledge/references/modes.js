@@ -1132,5 +1132,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  el: function renderModesReferenceHTML_EL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_EL
+    : MODES_ENCYCLOPEDIA_EL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Βασική αρχή</span>
+        <span class="k-ratio-chip">Σχετικοί και ομώνυμοι</span>
+      </div>
+      <h4>Τι ακριβώς είναι οι τρόποι;</h4>
+      <p>
+        Ένας <strong>τρόπος</strong> γεννιέται όταν χρησιμοποιείς ακριβώς τις ίδιες νότες, αλλά κάνεις άλλη νότα <strong>κέντρο και σπίτι (τονική)</strong>. Μείνε μόνο στα άσπρα πλήκτρα του πιάνου (οι νότες της Ντο μείζονας) και κάθε αρχική νότα δίνει άλλη σειρά από τόνους και ημιτόνια: από <code>ρε</code> έχεις <em>δώριο</em>, από <code>μι</code> <em>φρύγιο</em>, από <code>φα</code> <em>λύδιο</em>, από <code>σολ</code> <em>μιξολύδιο</em>, από <code>λα</code> <em>αιολικό</em> και από <code>σι</code> <em>λόκριο</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Σχετικοί (ίδια πλήκτρα)</h5>
+          <p>Πρακτικό για τη γεωγραφία των πλήκτρων: «ο Ρε δώριος έχει ακριβώς τα ίδια πλήκτρα με τη Ντο μείζονα». Στην αρχή όμως μπερδεύει το αυτί, γιατί η ντο θέλει ακόμη να ακούγεται σαν σπίτι.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Ομώνυμοι (ίδια θεμέλιος!)</h5>
+          <p><strong>Το κλειδί για το αυτί:</strong> Παίξε και τους 7 τρόπους από <code>ντο</code>! Τώρα μία χαρακτηριστική νότα δείχνει αμέσως τη διάθεση (π.χ. <code>ντο → φα♯</code> = λύδιος, <code>ντο → σι♭</code> = μιξολύδιος).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Το φάσμα φωτεινότητας των τρόπων</span>
+        <span class="k-ratio-chip">Φωτεινό → σκοτεινό</span>
+      </div>
+      <h4>Στη σειρά με βάση τη φωτεινότητα (όπως στον κύκλο των πεμπτών)</h4>
+      <p>
+        Βάλε τους 7 τρόπους από τον πιο φωτεινό στον πιο σκοτεινό και όχι με τις βαθμίδες 1–7. Τότε κάθε βήμα κατεβάζει <strong>μία μόνο νότα κατά ένα ημιτόνιο</strong>, ακριβώς όπως στον κύκλο των πεμπτών:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Λύδιος (♯4)</span>
+        <span class="mode-spec-chip">2. Ιωνικός</span>
+        <span class="mode-spec-chip">3. Μιξολύδιος (♭7)</span>
+        <span class="mode-spec-chip">4. Δώριος (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Αιολικός (+♭6)</span>
+        <span class="mode-spec-chip">6. Φρύγιος (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Λόκριος (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Φίλτρο τρόπων">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Όλοι (${MODES_ENCYCLOPEDIA_EL.length})</button>
+      <button class="k-filter-pill ${familyFilter === "μείζονα" ? "active" : ""}" aria-pressed="${familyFilter === "μείζονα"}" data-mfilter="major">Οικογένεια μείζονας (3)</button>
+      <button class="k-filter-pill ${familyFilter === "ελάσσονα" ? "active" : ""}" aria-pressed="${familyFilter === "ελάσσονα"}" data-mfilter="minor">Οικογένεια ελάσσονας (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Παραλλαγές ελάσσονας (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "μείζονα" ? "tag-peach" : m.family === "ελάσσονα" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (παράδειγμα από ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Νότα-χρώμα:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Σειρά βημάτων:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Κλίμακα (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Λούπα συγχορδιών: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Τραγουδοποιία και τροπική αρμονία</span>
+        <span class="k-ratio-chip">Κράτα το κέντρο του τρόπου</span>
+      </div>
+      <h4>Πώς γράφεις σε τρόπο χωρίς να γλιστράς πίσω στη μείζονα</h4>
+      <ul class="k-physics-list">
+        <li><strong>Απόφυγε το τρίτονο της αρχικής τονικότητας:</strong> Στις νότες της Ντο μείζονας, η <code>φα</code> και η <code>σι</code> σχηματίζουν το τρίτονο της G7, που τραβά το αυτί κατευθείαν στη ντο. Γράφεις σε Ρε δώριο ή Σολ μιξολύδιο; Μη μένεις πολύ στο G7 → C, για να κρατήσει το κέντρο ο τρόπος που διάλεξες.</li>
+        <li><strong>Χτίσε πάνω σε λούπες δύο συγχορδιών:</strong> Αντί για μεγάλες αλυσίδες συγχορδιών, τα τροπικά γκρουβ πηγαινοέρχονται ήρεμα ανάμεσα στην τονική και σε εκείνη τη γειτονική συγχορδία που δείχνει τη <strong>νότα-χρώμα</strong> (π.χ. το <code>Cm – F</code> στον Ντο δώριο φωτίζει τη <code>λα</code>).</li>
+        <li><strong>Στερέωσε με ισοκράτη:</strong> Ένας ανοιχτός ισοκράτης θεμέλιου και πέμπτης στο μπάσο ορίζει αμέσως το σπίτι του τρόπου. Κάθε χρώμα της μελωδίας ξεχωρίζει καθαρά από πάνω.</li>
+      </ul>
+    </article>
+  `;
 }
 });

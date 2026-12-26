@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Консонанс і дисонанс: танець звукових хвиль",
     "ur": "ہم آہنگی اور تنافر: ناچتی آواز کی موجیں",
     "ar": "الائتلاف والتنافر: رقص الموجات الصوتية",
-    sv: "Konsonans & dissonans: ljudvågor som dansar"
+    sv: "Konsonans & dissonans: ljudvågor som dansar",
+    el: "Συμφωνία και διαφωνία: ηχητικά κύματα που χορεύουν"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Від простих числових відношень до критичної смуги слуху та контексту",
     "ur": "نسبتوں کی سادگی سے اندرونی کان اور موسیقی کے سیاق تک",
     "ar": "من بساطة النسب إلى عرض النطاق الحرج والسياق الموسيقي",
-    sv: "Från enkla talförhållanden till kritisk bandbredd och musikaliskt sammanhang"
+    sv: "Från enkla talförhållanden till kritisk bandbredd och musikaliskt sammanhang",
+    el: "Από τις απλές αναλογίες ως το κρίσιμο εύρος ζώνης και τα μουσικά συμφραζόμενα"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Фізика й акустика",
     "ur": "فزکس اور صوتیات",
     "ar": "الفيزياء والصوتيات",
-    sv: "Fysik & akustik"
+    sv: "Fysik & akustik",
+    el: "Φυσική και ακουστική"
   }),
   render: articleBody(html({
     de: `
@@ -1555,6 +1558,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ För sig: C4 + B4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ I sammanhang: Cmaj7 (C–E–G–B)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Φυσική και ψυχοακουστική</span>
+        <h2>Η διαφωνία δεν είναι «λάθος», είναι κίνηση προς τα εμπρός!</h2>
+        <p class="article-lead">
+          Στην αρχή πολλοί βλέπουν τη <strong>συμφωνία</strong> ως «ωραία» και τη <strong>διαφωνία</strong> ως «χαλασμένη». Στην πραγματικότητα είναι το γιν και το γιανγκ της μουσικής αφήγησης: συμφωνία σημαίνει <em>ηρεμία και άφιξη</em>, διαφωνία σημαίνει <em>ώθηση, αλάτι και πόθος</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Γρήγορη δοκιμή: η ένταση χρειάζεται λύση</h4>
+          <p>Άκου πρώτα μια στατική, καθαρή συμφωνία και μετά μια τριβή που λύνεται ομαλά στο σπίτι:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Μόνο καθαρή συμφωνία (στατική)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Τριβή → λύση</button>
+          </div>
+        </div>
+
+        <h3>1. Όχι άσπρο ή μαύρο: το φάσμα με 4 βαθμίδες</h3>
+        <p>
+          Ο Πυθαγόρας το ανακάλυψε σε μια χορδή που τη χώριζε σε μέρη: όσο πιο μικροί οι ακέραιοι αριθμοί σε μια αναλογία συχνοτήτων, τόσο πιο ομαλά δένουν δύο νότες. Η θεωρία χωρίζει τα διαστήματα σε τέσσερις ζωντανές αποχρώσεις:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Τέλεια συμφωνία (πλήρες δέσιμο)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Οκτάβα (2:1), καθαρή πέμπτη (3:2) και καθαρή τετάρτη (4:3): τόσο καθαρές και κλειδωμένες, που σχεδόν ακούς έναν ενιαίο ήχο. Ιδανικές για power chords, ισοκράτες και πλούσιες καταλήξεις.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Οκτάβα (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Πέμπτη (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Τετάρτη (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Ατελής συμφωνία (ζεστή και πολύχρωμη)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Μεγάλες και μικρές τρίτες και έκτες: αρκετά ανεξάρτητες για να λάμπουν με ζεστό συναίσθημα μείζονας ή ελάσσονας. Στον πρώιμο Μεσαίωνα οι θεωρητικοί θεωρούσαν τις τρίτες διαφωνίες! Μόνο στην Αναγέννηση έγιναν η καρδιά της αρμονίας.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Μεγ. τρίτη (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Μικρή τρίτη (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Μεγ. έκτη (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Απαλή διαφωνία (ομαλή κίνηση και ψυχή)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">Η μεγάλη δευτέρα και η μικρή εβδόμη προσθέτουν μια ήπια, ευκίνητη τριβή, απαραίτητη στο μπλουζ, στο R&amp;B με ψυχή και στις πλούσιες συγχορδίες με εβδόμη της τζαζ.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Μεγ. δευτέρα (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Μικρή εβδόμη (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Έντονη διαφωνία (πολλή ενέργεια και τραχύτητα)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">Η μικρή δευτέρα, η μεγάλη εβδόμη και το τρίτονο συγκρούονται με γρήγορα διακροτήματα, όπως ο καρχαρίας στο «Jaws» που κάνει κύκλους ή ένας προσαγωγέας που γέρνει επίμονα προς το σπίτι.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Τρίτονο (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Μεγ. εβδόμη (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Μικρή δευτέρα (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Τι συμβαίνει βιολογικά μέσα στο αυτί σου;</h3>
+        <ul class="article-steps-list">
+          <li><strong>Κρίσιμο εύρος ζώνης (κοχλίας):</strong> Στη βασική μεμβράνη του εσωτερικού αυτιού οι αισθητήρες των συχνοτήτων βρίσκονται ο ένας δίπλα στον άλλο. Όταν δύο νότες απέχουν λιγότερο από περίπου 15–20% σε Hz, ερεθίζουν ταυτόχρονα τα ίδια τριχωτά κύτταρα και τις νιώθουμε «τραχιές».</li>
+          <li><strong>Η παγίδα της λάσπης στα χαμηλά (κάτω όριο διαστημάτων):</strong> Στα βαθιά μπάσα οι συχνότητες βρίσκονται πολύ πιο κοντά σε Hertz! Ανάμεσα στο <code>Ντο2</code> (65 Hz) και το <code>Μι2</code> (82 Hz) είναι μόλις 17 Hz. Έτσι μια συνήθως «γλυκιά» μεγάλη τρίτη πέφτει μέσα στην ίδια κρίσιμη ζώνη και ακούγεται θολή. Αν την ανεβάσεις στη μεσαία περιοχή (<code>Ντο4 + Μι4</code>, απόσταση 67 Hz), ανθίζει καθαρά.</li>
+          <li><strong>Αρμονικοί που συγκρούονται (φαινόμενο Helmholtz):</strong> Κάθε φυσικός ήχος έχει και πιο σιγανούς αρμονικούς. Στο <code>Ντο4 + Σι4</code> (μεγάλη εβδόμη) ο πρώτος αρμονικός πάνω από το Ντο4 είναι το <code>Ντο5</code>, που τρίβεται μόλις ένα ημιτόνιο πάνω από το <code>Σι4</code>!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Στενό και τραχύ (χαμηλή περιοχή)</h5>
+            <p>Δύο νότες στριμώχνονται στην ίδια κρίσιμη ζώνη του εσωτερικού αυτιού:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Μεγ. τρίτη στα μπάσα (Ντο2+Μι2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Μικρή δευτέρα στα μπάσα (Ντο2+Ρε♭2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ανοιχτό και καθαρό (μεσαία / πλατιά θέση)</h5>
+            <p>Το ίδιο διάστημα ξεχωρίζει καθαρά όταν το ανεβάσεις ή το απλώσεις:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Μεγ. τρίτη στη μέση (Ντο4+Μι4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Πλατύ σύνθετο (Ντο3+Ρε♭5)</button>
+          </div>
+        </div>
+
+        <h3>3. Η μαγεία των συμφραζομένων: η τριβή γίνεται λάμψη</h3>
+        <p>
+          Το αν μια νότα ακούγεται δαγκωτή ή υπέροχη εξαρτάται από το αρμονικό περιβάλλον όσο και από τη φυσική. Άκου δύο νότες γυμνές και μετά το ίδιο διάστημα μέσα σε ολόκληρη συγχορδία:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Πείραμα: η μεγάλη εβδόμη ντο + σι (15 : 8)</h4>
+          <p>Μόνο του το <strong>Ντο4 + Σι4</strong> δαγκώνει έντονα. Βάλε μέσα Μι4 και Σολ4 (γίνεται <strong>Cmaj7</strong>) και το αυτί ακούει πλούσια στήριξη από αρμονικούς. Η κόψη γίνεται χρυσή ζεστασιά της τζαζ!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Μόνο του: Ντο4 + Σι4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ Σε πλαίσιο: Cmaj7 (Ντο–Μι–Σολ–Σι)</button>
           </div>
         </div>
       </div>

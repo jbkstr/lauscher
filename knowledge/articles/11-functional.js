@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
     "ar": "الأذن النسبية مقابل الأذن المطلقة",
-    sv: "Relativt eller absolut gehör"
+    sv: "Relativt eller absolut gehör",
+    el: "Σχετική και απόλυτη ακοή"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
     "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
-    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller"
+    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller",
+    el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών"
   }),
   tag: text({
     "de": "Methode",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Методика",
     "ur": "طریقہ کار",
     "ar": "المنهجية",
-    sv: "Metod"
+    sv: "Metod",
+    el: "Μέθοδος"
   }),
   render: articleBody(html({
     de: `
@@ -399,6 +402,33 @@ registerArticle({
 
         <p>
           Just därför tränar vi här det <strong>funktionella (relativa) gehöret</strong>: örat lär sig vilken <em>roll</em> en ton eller ett ackord spelar i helheten, och den förmågan fungerar direkt i alla 12 tonarter!
+        </p>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Φιλοσοφία της ακρόασης</span>
+        <h2>Γιατί οι σχέσεις μετρούν περισσότερο από τις σκέτες συχνότητες</h2>
+        <p class="article-lead">
+          Πολλοί πιστεύουν ότι «καλό αυτί» σημαίνει να ακούς ένα φλιτζάνι που χτυπά και να φωνάζεις «φα♯!» (η λεγόμενη <em>απόλυτη ακοή</em>). Στην αληθινή μουσική ζωή όμως το συναίσθημα έρχεται από την αρμονική λειτουργία.
+        </p>
+
+        <h3>Μια νότα μόνη της δεν έχει συναίσθημα</h3>
+        <p>
+          Η ίδια ακριβώς νότα <strong>μι</strong> ακούγεται ζεστή, φωτεινή και γαλήνια μέσα στη <strong>Ντο μείζονα</strong> (γιατί εκεί είναι η ήρεμη μεγάλη τρίτη, <em>Mi</em>). Αν όμως την παίξεις μέσα στη <strong>Φα μείζονα</strong>, ξαφνικά λαχταρά να ανέβει (γιατί τώρα είναι ο προσαγωγέας, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Πείραμα: το ίδιο ακριβώς Μι4 σε δύο ρόλους</h4>
+          <p>Άκου δύο φορές την ίδια νότα-στόχο <strong>Μι4</strong>: μία μετά από συγχορδία C (ήρεμη άφιξη) και μία μετά από συγχορδία F (ανήσυχη κλίση):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Μι4 σε Ντο μείζονα (ήρεμο Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Μι4 σε Φα μείζονα (επίμονο Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Γι’ αυτό ο Lauscher χτίζει τη <strong>λειτουργική (σχετική) ακοή</strong>: μόλις το αυτί σου αναγνωρίζει ποιον <em>ρόλο</em> παίζει μια νότα ή μια συγχορδία μέσα στην τονικότητα, το μεταφέρεις αμέσως και στις 12 τονικότητες!
         </p>
       </div>
     `

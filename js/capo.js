@@ -128,7 +128,7 @@ function renderCapoView() {
                   aria-haspopup="listbox"
                   aria-expanded="${isFretMenuOpen}">
             <span class="nns-capo-stat-lbl">${tr("Kapo", "Capo", {
-              fr: "Capo", es: "Cejilla", it: "Capo", nl: "Capo", no: "Kapo", pl: "Kapo", uk: "Капо", ur: "کیپو", tr: "Kapo", ar: "الكابو", sv: "Capo"
+              fr: "Capo", es: "Cejilla", it: "Capo", nl: "Capo", no: "Kapo", pl: "Kapo", uk: "Капо", ur: "کیپو", tr: "Kapo", ar: "الكابو", sv: "Capo", el: "Καποτάστο"
             })} ${buildNnsChevronSvg()}</span>
             <strong class="nns-capo-stat-val">${capoFret === 0 ? tr("Ohne Kapo", "No Capo") : tf("Bund {n}", "Fret {n}", { n: capoFret })}</strong>
           </button>

@@ -202,7 +202,6 @@
     },
     "el": {
       "name": "Ελληνικά",
-      "status": "draft",
       "htmlLang": "el",
       "dir": "ltr",
       "defaultNotation": "intl",
@@ -214,7 +213,7 @@
       },
       "tone": "εσύ (Du-Form), ήρεμο, καθαρό και ενθαρρυντικό",
       "avoid": ["σας", "εσάς", "εσείς", "*στε", "*είτε", "*ετε", "*άτε", "*ύτε"],
-      "allow": ["\\b(ώστε|είτε|ούτε|μήτε)\\b"],
+      "allow": ["\\b(ώστε|είτε|ούτε|μήτε|\\w+[οό]μαστε)\\b"],
       "brand": "Lauscher / Lauschebär",
       "notes": "Fragezeichen ist „;“ (U+003B), Hochpunkt „·“ statt Semikolon, Anführungszeichen «…». Keine Akzente in Großschreibung (ΡΥΘΜΙΣΕΙΣ), Akzente sonst immer setzen. Tonartnamen im Platzhalter {key} werden ungebeugt eingesetzt: neutral oder mit Doppelpunkt formulieren (σε {key}, τώρα: {key}), kein Artikel davor. Intervalle weiblich (μεγάλη τρίτη), Akkorde weiblich (μείζονα συγχορδία). Englische Lehnwörter aus maschinellen Übersetzungen (κλειδί für Tonart, διαμόρφωση für Modulation) vermeiden."
     }
@@ -1298,6 +1297,9 @@
       },
       "avoid": {
         "el": ["σκάλα"]
+      },
+      "allow": {
+        "el": ["μια σκάλα", "σαν σκάλα", "αναπνευστική σκάλα", "σκάλα( του)? (farinelli|φαρινέλι)"]
       }
     },
     "music.modes": {

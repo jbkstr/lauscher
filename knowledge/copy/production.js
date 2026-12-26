@@ -15,7 +15,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "1. Карта частот",
     "ur": "1. فریکوئنسی نقشہ",
     "ar": "1. خريطة الترددات",
-    sv: "1. Frekvenskarta"
+    sv: "1. Frekvenskarta",
+    el: "1. Χάρτης συχνοτήτων"
   }),
   sec1Chip: "63 Hz → 12 kHz",
   sec1Title: text({
@@ -31,7 +32,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Частотний спектр: де живе кожен інструмент",
     "ur": "فریکوئنسی اسپیکٹرم: ہر ساز کہاں رہتا ہے",
     "ar": "الطيف الترددي: أين يسكن كل آلة في المكس",
-    sv: "Frekvensspektrumet: här bor varje instrument"
+    sv: "Frekvensspektrumet: här bor varje instrument",
+    el: "Το φάσμα συχνοτήτων: πού κατοικεί κάθε όργανο"
   }),
   sec1Lead: text({
     "de": "Unser Gehör erfasst ungefähr <strong>20 Hz bis 20 kHz</strong> – aber wir nehmen Tonhöhen und Frequenzen <strong>logarithmisch in Oktaven</strong> wahr: Eine Verdopplung der Frequenz (z. B. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) klingt jeweils nach einem gleich großen Schritt nach oben. Genau deshalb nutzen EQ-Trainings <strong>Rosa Rauschen (Pink Noise)</strong>: Es verteilt exakt gleich viel Energie auf jede Oktave. Tippe auf jedes Band, um die Anhebung im Rauschen oder den reinen Referenzton zu hören:",
@@ -46,7 +48,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Людський слух охоплює приблизно <strong>20 Гц – 20 кГц</strong>, але ми сприймаємо частоти <strong>логарифмічно по октавах</strong>: кожне подвоєння (напр. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) звучить як рівний крок угору. Саме тому тренажери EQ використовують <strong>рожевий шум</strong> — він дає однакову енергію на кожну октаву. Натисніть на смугу, щоб почути EQ A/B або чистий тон:",
     "ur": "انسانی کان تقریباً <strong dir=\"ltr\">20 Hz – 20 kHz</strong> تک سنتا ہے، اور ہم فریکوئنسیز کو <strong>آکٹیوز میں لاگرتھمک</strong> محسوس کرتے ہیں: ہر دگنا ہونا (مثلاً <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) برابر قدم لگتا ہے۔ اسی لیے ای کیو مشقیں <strong>پنک نوائز</strong> استعمال کرتی ہیں جو ہر آکٹیو میں برابر توانائی دیتا ہے۔ ہر بینڈ پر ٹیپ کر کے EQ A/B یا خالص ٹون سنیں:",
     "ar": "يلتقط سمع الإنسان نحو <strong dir=\"ltr\">20 Hz – 20 kHz</strong>، ويدرك الترددات <strong>لوغاريتمياً بالأوكتافات</strong>: كل مضاعفة (مثل <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) تُسمع كخطوة متساوية نحو الأعلى. لذلك تستخدم تدريبات المعادل <strong>الضوضاء الوردية (Pink Noise)</strong> لأنها توزّع طاقة متساوية لكل أوكتاف. المس أي نطاق لسماع مقارنة EQ A/B أو النغمة النقية:",
-    sv: "Människans hörsel sträcker sig från ungefär <strong>20 Hz till 20 kHz</strong>, och vi uppfattar tonhöjd och frekvenser <strong>logaritmiskt i oktaver</strong>: varje fördubbling (t.ex. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) låter som ett lika stort steg uppåt. Därför använder EQ-övningar <strong>rosa brus</strong>, som har lika mycket energi i varje oktav. Tryck på ett band för att höra höjningen i rosa brus eller den rena referenstonen:"
+    sv: "Människans hörsel sträcker sig från ungefär <strong>20 Hz till 20 kHz</strong>, och vi uppfattar tonhöjd och frekvenser <strong>logaritmiskt i oktaver</strong>: varje fördubbling (t.ex. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) låter som ett lika stort steg uppåt. Därför använder EQ-övningar <strong>rosa brus</strong>, som har lika mycket energi i varje oktav. Tryck på ett band för att höra höjningen i rosa brus eller den rena referenstonen:",
+    el: "Η ανθρώπινη ακοή καλύπτει περίπου <strong>20 Hz έως 20 kHz</strong> και αντιλαμβανόμαστε ύψος και συχνότητες <strong>λογαριθμικά, σε οκτάβες</strong>: κάθε διπλασιασμός (π.χ. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) ακούγεται σαν ίσο βήμα προς τα πάνω. Γι’ αυτό οι ασκήσεις EQ χρησιμοποιούν <strong>ροζ θόρυβο</strong>: έχει ίση ενέργεια σε κάθε οκτάβα. Πάτησε μια ζώνη για να ακούσεις την ενίσχυση EQ στον ροζ θόρυβο ή τον καθαρό τόνο αναφοράς:"
   }),
   btnEqAb: "▶ EQ A/B",
   btnTone: text({
@@ -62,7 +65,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ Тон",
     "ur": "▶ ٹون",
     "ar": "▶ نغمة",
-    sv: "▶ Ton"
+    sv: "▶ Ton",
+    el: "▶ Τόνος"
   }),
   bands: [
     {
@@ -80,7 +84,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "63 Гц • Саб-бас",
         "ur": "63 Hz • سب باس",
         "ar": "63 Hz • سب-باص",
-        sv: "63 Hz • Subbas"
+        sv: "63 Hz • Subbas",
+        el: "63 Hz • Υπομπάσα"
       }),
       range: "20 – 80 Hz",
       desc: text({
@@ -96,7 +101,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Більше відчувається тілом, ніж чується: глибока основа бочки, 808-саб і кіношний тиск. Надлишок швидко з’їдає хедрум і гуде на малих колонках.",
         "ur": "سنائی دینے سے زیادہ محسوس ہوتا ہے: گہرا کِک وزن، 808 سب اور فلمی دھمک۔ زیادہ ہو تو ہیڈروم ختم کر دیتا ہے اور چھوٹے اسپیکر پر گونجتا ہے۔",
         "ar": "يُحسّ أكثر مما يُسمع: عمق الكيك والـ808 والزخم السينمائي. الإفراط فيه يلتهم الهامش (Headroom) ويُحدث دويّاً في السماعات الصغيرة.",
-        sv: "Känns mer än den hörs: djup tyngd i bastrumman, 808-sub och biomuller. För mycket äter snabbt upp headroom och dånar i små högtalare."
+        sv: "Känns mer än den hörs: djup tyngd i bastrumman, 808-sub och biomuller. För mycket äter snabbt upp headroom och dånar i små högtalare.",
+        el: "Τα νιώθεις περισσότερο παρά τα ακούς: βαθύ kick, 808 και βουητό του σινεμά. Αν είναι πολλά, τρώνε γρήγορα το headroom και μπουκώνουν τα μικρά ηχεία."
       })
     },
     {
@@ -114,7 +120,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "125 Гц • Бас і Щільність",
         "ur": "125 Hz • باس اور پنچ",
         "ar": "125 Hz • الباص والقوة",
-        sv: "125 Hz • Bas & tryck"
+        sv: "125 Hz • Bas & tryck",
+        el: "125 Hz • Μπάσα και δύναμη"
       }),
       range: "80 – 180 Hz",
       desc: text({
@@ -130,7 +137,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Тепло й фізичний удар бас-гітари, корпусу бочки та низького голосу. Вирішує, чи звучить фундамент зібрано чи розмито.",
         "ur": "باس گٹار، کِک باڈی اور بھاری آواز کی گرمائش اور دھکا۔ یہی طے کرتا ہے کہ بنیاد مضبوط ہے یا بوجھل۔",
         "ar": "دفء وضربة الباص وجسم الكيك والأصوات الرجالية العميقة. يحدّد هل الأساس متماسك أم منتفخ.",
-        sv: "Värme och kroppslig tyngd i elbas, bastrumma och låga mansröster. Avgör om botten känns stram eller svullen."
+        sv: "Värme och kroppslig tyngd i elbas, bastrumma och låga mansröster. Avgör om botten känns stram eller svullen.",
+        el: "Ζεστασιά και σωματική δύναμη στο ηλεκτρικό μπάσο, στο σώμα του kick και στις χαμηλές αντρικές φωνές. Εδώ κρίνεται αν τα χαμηλά ακούγονται σφιχτά ή φουσκωμένα."
       })
     },
     {
@@ -148,7 +156,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "250 Гц • Тіло / Каламуть",
         "ur": "250 Hz • گہرائی / گدلاپن",
         "ar": "250 Hz • الامتلاء / العكارة",
-        sv: "250 Hz • Fyllighet / grötighet"
+        sv: "250 Hz • Fyllighet / grötighet",
+        el: "250 Hz • Γεμάτο / Λάσπη"
       }),
       range: "180 – 350 Hz",
       desc: text({
@@ -164,7 +173,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Повнота гітар, фортепіано та вокалу — але й класична <strong>зона бруду</strong>, коли тут скупчується забагато доріжок. Легке прибирання миттєво очищує мікс.",
         "ur": "گٹار، پیانو اور آواز کا وزن — مگر زیادہ ٹریکس جمع ہوں تو مشہور <strong>مَڈ (گدلاپن) زون</strong> بن جاتا ہے۔ ہلکی کٹائی مکس کو فوراً صاف کر دیتی ہے۔",
         "ar": "جسم الجيتار والبيانو والغناء — لكنها أشهر <strong>منطقة عكارة (Mud)</strong> عند تكدّس عدة مسارات. خفض لطيف ينظّف المكس فوراً.",
-        sv: "Ger fyllighet åt gitarrer, piano och sång, men är också den klassiska <strong>grötzonen</strong> när för många spår ligger på varandra. Mjuka sänkningar gör mixen klarare direkt."
+        sv: "Ger fyllighet åt gitarrer, piano och sång, men är också den klassiska <strong>grötzonen</strong> när för många spår ligger på varandra. Mjuka sänkningar gör mixen klarare direkt.",
+        el: "Γεμάτος ήχος για κιθάρα, πιάνο και φωνή, αλλά και η κλασική <strong>ζώνη της λάσπης</strong> όταν στοιβάζονται πολλά όργανα. Λίγο κόψιμο εδώ καθαρίζει αμέσως μια μίξη."
       })
     },
     {
@@ -182,7 +192,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "500 Гц • Дерево й Картон",
         "ur": "500 Hz • لکڑی اور ڈبہ پن",
         "ar": "500 Hz • الخشب والصندوقية",
-        sv: "500 Hz • Trä & kartong"
+        sv: "500 Hz • Trä & kartong",
+        el: "500 Hz • Ξύλο και χαρτόκουτο"
       }),
       range: "350 – 750 Hz",
       desc: text({
@@ -198,7 +209,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Дерев’яна теплота акустичних інструментів; у надлишку мікс звучить порожньо або «як із картонної коробки».",
         "ur": "اکوسٹک سازوں کی گرمائش؛ زیادہ ہو جائے تو آواز کھوکھلی یا «گتے کے ڈبے جیسی» لگتی ہے۔",
         "ar": "دفء خشبي للآلات الأكوستيكية؛ زيادتها تجعل المكس مجوّفاً أو «كأنه داخل صندوق كرتون».",
-        sv: "Träig värme i akustiska instrument. För mycket får mixen att snabbt låta ihålig, instängd eller som ur en kartong."
+        sv: "Träig värme i akustiska instrument. För mycket får mixen att snabbt låta ihålig, instängd eller som ur en kartong.",
+        el: "Ξύλινη ζεστασιά στα ακουστικά όργανα. Με υπερβολή η μίξη ακούγεται γρήγορα κούφια, σαν μέσα σε κουτί."
       })
     },
     {
@@ -216,7 +228,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "1 кГц • Ядро й Гнусавість",
         "ur": "1 kHz • مرکز اور نکیلاپن",
         "ar": "1 kHz • القلب والغُنّة",
-        sv: "1 kHz • Kärna & näsa"
+        sv: "1 kHz • Kärna & näsa",
+        el: "1 kHz • Πυρήνας και μύτη"
       }),
       range: text({
         "de": "750 Hz – 1,5 kHz",
@@ -231,7 +244,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "750 Hz – 1.5 kHz",
         "ur": "750 Hz – 1.5 kHz",
         "ar": "750 Hz – 1.5 kHz",
-        sv: "750 Hz – 1,5 kHz"
+        sv: "750 Hz – 1,5 kHz",
+        el: "750 Hz – 1,5 kHz"
       }),
       desc: text({
         "de": "Zentraler Ankerpunkt fast jeder Melodie – trägt auch auf winzigen Handy-Lautsprechern. Zuviel davon wirkt schnell nasal oder quäkend.",
@@ -246,7 +260,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Центральна опора майже кожної мелодії — читається навіть на динаміку смартфона. Надлишок звучить гнусаво.",
         "ur": "تقریباً ہر دھن کا مرکزی سہارا — فون کے چھوٹے اسپیکر پر بھی سنائی دیتا ہے۔ زیادہ ہو تو ناک سے بولی آواز لگتی ہے۔",
         "ar": "المرساة الوسطى لمعظم الألحان — تبقى مسموعة حتى على سماعة الهاتف الصغيرة. الإفراط يبدو أنفياً.",
-        sv: "Det centrala ankaret i nästan alla melodier, hörs även i små mobilhögtalare. För mycket låter nasalt eller tutigt."
+        sv: "Det centrala ankaret i nästan alla melodier, hörs även i små mobilhögtalare. För mycket låter nasalt eller tutigt.",
+        el: "Κεντρική άγκυρα σχεδόν κάθε μελωδίας, ακούγεται ακόμη και στα μικρά ηχεία του κινητού. Αν είναι πολύ, γίνεται ένρινο."
       })
     },
     {
@@ -264,7 +279,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "2 кГц • Присутність і Атака",
         "ur": "2 kHz • وضاحت اور اٹیک",
         "ar": "2 kHz • الحضور والهجوم",
-        sv: "2 kHz • Närvaro & attack"
+        sv: "2 kHz • Närvaro & attack",
+        el: "2 kHz • Παρουσία και attack"
       }),
       range: text({
         "de": "1,5 – 3 kHz",
@@ -279,7 +295,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "1.5 – 3 kHz",
         "ur": "1.5 – 3 kHz",
         "ar": "1.5 – 3 kHz",
-        sv: "1,5 – 3 kHz"
+        sv: "1,5 – 3 kHz",
+        el: "1,5 – 3 kHz"
       }),
       desc: text({
         "de": "Sprachverständlichkeit, Plektrum-Anschlag, Snare-Knack und Durchsetzungskraft. In diesem Bereich ist das menschliche Ohr besonders empfindlich.",
@@ -294,7 +311,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Розбірливість тексту, удар медіатора й клацання малого барабана. Людське вухо особливо чутливе саме тут.",
         "ur": "الفاظ کی صفائی، پِک کی چوٹ اور سنیئر کا چٹخاؤ۔ انسانی کان اس حصے میں خاص طور پر حساس ہے۔",
         "ar": "وضوح الكلام ونقرة الريشة وفرقعات السنير. الأذن البشرية حساسة للغاية في هذه المنطقة.",
-        sv: "Tydlig sång, plektrumanslag, smäll i virveln och fokus. Örat är extra känsligt i det här området."
+        sv: "Tydlig sång, plektrumanslag, smäll i virveln och fokus. Örat är extra känsligt i det här området.",
+        el: "Καθαρότητα της φωνής, attack της πένας, σκάσιμο του snare και εστίαση. Σε αυτή τη ζώνη το αυτί είναι ιδιαίτερα ευαίσθητο."
       })
     },
     {
@@ -312,7 +330,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "4 кГц • Різкість і Близькість",
         "ur": "4 kHz • تیزی اور قربت",
         "ar": "4 kHz • الحدّة والمباشرة",
-        sv: "4 kHz • Direkthet & bett"
+        sv: "4 kHz • Direkthet & bett",
+        el: "4 kHz • Αμεσότητα και δάγκωμα"
       }),
       range: text({
         "de": "3 – 5,5 kHz",
@@ -327,7 +346,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "3 – 5.5 kHz",
         "ur": "3 – 5.5 kHz",
         "ar": "3 – 5.5 kHz",
-        sv: "3 – 5,5 kHz"
+        sv: "3 – 5,5 kHz",
+        el: "3 – 5,5 kHz"
       }),
       desc: text({
         "de": "Konsonanten, Gitarren-Biss und Nähe „vor der Nase“. Vorsichtig dosieren: Zu viel lässt die Ohren schnell ermüden.",
@@ -342,7 +362,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Приголосні, гострота гітар і відчуття близькості на передньому плані. Дозуйте обережно, щоб не втомлювати слух.",
         "ur": "حروفِ صحیح، گٹار کی دھار اور بالکل سامنے ہونے کا احساس۔ احتیاط سے استعمال کریں ورنہ کان جلد تھک جاتے ہیں۔",
         "ar": "الحروف الساكنة وحدّة الجيتار وإحساس القرب الأمامي. تُستخدم بحذر لأن الإفراط يُتعب الأذن سريعاً.",
-        sv: "Konsonanter, skärpa i gitarren och direkt närhet. Använd med måtta, för mycket tröttar snabbt ut örat."
+        sv: "Konsonanter, skärpa i gitarren och direkt närhet. Använd med måtta, för mycket tröttar snabbt ut örat.",
+        el: "Σύμφωνα, κόψη της κιθάρας και αίσθηση ότι ο ήχος είναι μπροστά σου. Με προσοχή, γιατί η υπερβολή κουράζει γρήγορα το αυτί."
       })
     },
     {
@@ -360,7 +381,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "8 кГц • Блиск і Свіжість",
         "ur": "8 kHz • چمک اور تازگی",
         "ar": "8 kHz • البريق واللمعان",
-        sv: "8 kHz • Briljans & glans"
+        sv: "8 kHz • Briljans & glans",
+        el: "8 kHz • Λάμψη και γυαλάδα"
       }),
       range: "6 – 10 kHz",
       desc: text({
@@ -376,7 +398,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Сибілянти («С» біля 6–7 кГц), мерехтіння тарілок і студійний блиск акустичної гітари та вокалу.",
         "ur": "تیز «س» کی آوازیں (6–7 kHz)، سمبلز کی جھنکار اور اکوسٹک گٹار و آواز میں اسٹوڈیو چمک۔",
         "ar": "أصوات السين الحادة (الصفير حول 6–7 kHz) وبريق الصنوج ونضارة الاستوديو للجيتار والغناء.",
-        sv: "Tydliga s-ljud (sibilanter runt 6–7 kHz), skimmer i cymbalerna och fräsch studioglans på akustisk gitarr och sång."
+        sv: "Tydliga s-ljud (sibilanter runt 6–7 kHz), skimmer i cymbalerna och fräsch studioglans på akustisk gitarr och sång.",
+        el: "Καθαρά σίγμα (σφυρίγματα γύρω στα 6–7 kHz), λάμψη των πιατινιών και φρέσκια γυαλάδα σε ακουστική κιθάρα και φωνή."
       })
     },
     {
@@ -394,7 +417,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "12 кГц • Повітря (Air)",
         "ur": "12 kHz • ہوا (Air)",
         "ar": "12 kHz • الهواء (Air)",
-        sv: "12 kHz • Luft (air)"
+        sv: "12 kHz • Luft (air)",
+        el: "12 kHz • Αέρας"
       }),
       range: "10 – 16 kHz",
       desc: text({
@@ -410,7 +434,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Шовковистий відкритий «повітряний» простір над усім міксом — ніби прочинити вікно без зайвої різкості.",
         "ur": "پورے مکس کے اوپر ریشمی اور کھلی «ہوا» کی جھلک — جیسے چبھن کے بغیر تازہ ہوا کی کھڑکی کھول دی ہو۔",
         "ar": "لمعان حريري مفتوح يطفو فوق المكس كله — كفتح نافذة من دون قسوة أو حدّة.",
-        sv: "Öppen, silkeslen ”luft” över hela mixen, som när du öppnar ett fönster, men utan skärpa."
+        sv: "Öppen, silkeslen ”luft” över hela mixen, som när du öppnar ett fönster, men utan skärpa.",
+        el: "Ανοιχτός, μεταξένιος «αέρας» πάνω από όλη τη μίξη, σαν να ανοίγεις ένα παράθυρο χωρίς να γίνεται αιχμηρός ο ήχος."
       })
     }
   ],
@@ -427,7 +452,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "2. Як працює еквалайзер (EQ)",
     "ur": "2. ایکولائزر (EQ) کو سمجھنا",
     "ar": "2. فهم المعادل الصوتي (EQ)",
-    sv: "2. Förstå equalizern (EQ)"
+    sv: "2. Förstå equalizern (EQ)",
+    el: "2. Κατανόηση του equalizer (EQ)"
   }),
   sec2Chip: text({
     "de": "Filter • Q-Faktor • Cut vs. Boost",
@@ -442,7 +468,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Фільтри • Добротність Q • Виріз vs Підйом",
     "ur": "فلٹرز • Q فیکٹر • کٹ بمقابلہ بوسٹ",
     "ar": "الفلاتر • معامل Q • الخفض مقابل الرفع",
-    sv: "Filter • Q-värde • sänka eller höja"
+    sv: "Filter • Q-värde • sänka eller höja",
+    el: "Φίλτρα • Συντελεστής Q • Κόψιμο ή ενίσχυση"
   }),
   sec2Title: text({
     "de": "Die 4 Filterformen und die Regel „Erst aufräumen, dann färben“",
@@ -457,7 +484,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "4 форми фільтрів і правило «Спершу прибери, потім підфарбуй»",
     "ur": "4 بنیادی فلٹر شکلیں اور «پہلے صفائی، پھر رنگ» کا اصول",
     "ar": "أشكال الفلاتر الأربعة وقاعدة «نظّف أولاً ثم لوّن»",
-    sv: "De 4 filtertyperna och principen ”städa innan du färgar”"
+    sv: "De 4 filtertyperna och principen ”städa innan du färgar”",
+    el: "Τα 4 σχήματα φίλτρων και το «πρώτα καθάρισε, μετά χρωμάτισε»"
   }),
   sec2Lead: text({
     "de": "Ein <strong>Equalizer</strong> ist im Grunde ein feinfühliger Lautstärkeregler für einzelne Frequenzbereiche. Wer die vier Grundformen kennt, hört Eingriffe sofort gezielt heraus:",
@@ -472,7 +500,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Еквалайзер</strong> — це точний регулятор гучності для окремих частотних ділянок. Знаючи чотири базові форми, ви одразу розпізнаєте будь-яку корекцію:",
     "ur": "<strong>ایکولائزر</strong> دراصل مختلف فریکوئنسی حصوں کے لیے باریک والیوم کنٹرول ہے۔ چار بنیادی شکلیں جان لیں تو ہر تبدیلی فوراً سنائی دیتی ہے:",
     "ar": "<strong>المعادل (EQ)</strong> هو أداة تحكم دقيقة في مستوى الصوت لمناطق ترددية محددة. معرفة الأشكال الأربعة الأساسية تجعلك تسمع كل تعديل فوراً:",
-    sv: "En <strong>equalizer</strong> är egentligen en exakt volymkontroll för bestämda frekvensområden. Kan du de fyra grundformerna hör du varje ingrepp direkt:"
+    sv: "En <strong>equalizer</strong> är egentligen en exakt volymkontroll för bestämda frekvensområden. Kan du de fyra grundformerna hör du varje ingrepp direkt:",
+    el: "Το <strong>equalizer</strong> είναι ουσιαστικά ένα ρυθμιστικό έντασης για συγκεκριμένες περιοχές συχνοτήτων. Όταν ξέρεις τα τέσσερα βασικά σχήματα, ακούς αμέσως κάθε κίνηση:"
   }),
   sec2Items: [
     text({
@@ -488,7 +517,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Low-Cut (Фільтр високих частот):</strong> Відрізає все нижче заданої частоти. Головний інструмент очищення — прибирає гул і зайвий низ із вокалу, гітар, струнних і тарілок.",
       "ur": "<strong>لو-کٹ (ہائی پاس فلٹر):</strong> مقررہ فریکوئنسی سے نیچے سب کچھ کاٹ دیتا ہے۔ مکس صاف کرنے کا نمبر 1 اوزار — آواز، گٹار، اسٹرنگز اور سمبلز سے غیر ضروری گڑگڑاہٹ ہٹاتا ہے۔",
       "ar": "<strong>قطع المنخفضات (High-Pass / Low-Cut):</strong> يزيل كل ما تحت تردد القطع. أداة التنظيف رقم 1 — يزيل الدويّ والضجيج السفلي من الغناء والجيتار والوتريات والصنوج.",
-      sv: "<strong>Low cut (högpassfilter):</strong> Tar bort allt under en gränsfrekvens. Mixens viktigaste städverktyg: rensar bort hanteringsljud och muller från sång, gitarrer, stråkar och cymbaler."
+      sv: "<strong>Low cut (högpassfilter):</strong> Tar bort allt under en gränsfrekvens. Mixens viktigaste städverktyg: rensar bort hanteringsljud och muller från sång, gitarrer, stråkar och cymbaler.",
+      el: "<strong>Low-cut (υψιπερατό φίλτρο):</strong> Αφαιρεί ό,τι βρίσκεται κάτω από μια συχνότητα αποκοπής. Το νούμερο 1 εργαλείο καθαρισμού στη μίξη: διώχνει τα βουητά από φωνή, κιθάρα, έγχορδα και πιατίνια."
     }),
     text({
       "de": "<strong>High-Cut (Low-Pass-Filter):</strong> Dämpft alles oberhalb einer Grenzfrequenz. Macht grelle Spuren weicher oder schiebt Hintergrund-Flächen dezent nach hinten.",
@@ -503,7 +533,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>High-Cut (Фільтр низьких частот):</strong> Приглушує все вище межі. Пом’якшує різкі партії або відсуває фонові педи на задній план.",
       "ur": "<strong>ہائی-کٹ (لو پاس فلٹر):</strong> مقررہ حد سے اوپر کی تیزی کو نرم کرتا ہے۔ چبھتے ٹریکس کو ملائم کرتا یا پس منظر کے پیڈز کو پیچھے دھکیلتا ہے۔",
       "ar": "<strong>قطع المرتفعات (Low-Pass / High-Cut):</strong> يلطّف كل ما فوق التردد المحدد. يهدّئ المسارات الحادة أو يدفع الوسائد الخلفية بهدوء للوراء.",
-      sv: "<strong>High cut (lågpassfilter):</strong> Dämpar allt över en gränsfrekvens. Tämjer vassa spår eller flyttar bakgrundsmattor mjukt längre bak."
+      sv: "<strong>High cut (lågpassfilter):</strong> Dämpar allt över en gränsfrekvens. Tämjer vassa spår eller flyttar bakgrundsmattor mjukt längre bak.",
+      el: "<strong>High-cut (βαθυπερατό φίλτρο):</strong> Μαλακώνει ό,τι βρίσκεται πάνω από μια συχνότητα αποκοπής. Ημερεύει αιχμηρά κανάλια ή σπρώχνει απαλά τα χαλιά πιο πίσω."
     }),
     text({
       "de": "<strong>Bell / Glockenfilter &amp; Q-Faktor:</strong> Hebt oder senkt rund um eine gewählte Frequenz. Der <strong>Q-Faktor</strong> bestimmt die Breite: Ein <em>kleines Q</em> (z. B. <code>0,7</code>) formt breit und musikalisch; ein <em>hohes Q</em> (z. B. <code>4–6</code>) arbeitet schmal und chirurgisch gegen einzelne Störfrequenzen.",
@@ -518,7 +549,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Дзвоноподібний фільтр (Bell) і Q-фактор:</strong> Піднімає або опускає область навколо обраної частоти. <em>Низьке Q</em> (напр. <code>0.7</code>) формує широко й музично; <em>високе Q</em> (напр. <code>4–6</code>) працює вузько й хірургічно проти окремих резонансів.",
       "ur": "<strong>بیل فلٹر اور Q فیکٹر:</strong> کسی منتخب فریکوئنسی کے آس پاس بڑھاتا یا گھٹاتا ہے۔ <em>کم Q</em> (مثلاً <code>0.7</code>) چوڑا اور سُریلا اثر دیتا ہے؛ <em>زیادہ Q</em> (مثلاً <code>4–6</code>) باریک اور سرجیکل انداز میں کھٹکنے والی گونج ہٹاتا ہے۔",
       "ar": "<strong>فلتر الجرس (Bell) ومعامل Q:</strong> يرفع أو يخفض حول تردد مختار. <em>معامل Q صغير</em> (مثل <code>0.7</code>) يشكّل باتساع وموسيقية؛ <em>معامل Q كبير</em> (مثل <code>4–6</code>) يعمل بضيق ودقة جراحية لإزالة رنين مزعج.",
-      sv: "<strong>Klockfilter (bell) &amp; Q-värde:</strong> Höjer eller sänker runt en vald frekvens. <strong>Q-värdet</strong> bestämmer bredden: ett <em>lågt Q</em> (t.ex. <code>0,7</code>) formar brett och musikaliskt, ett <em>högt Q</em> (t.ex. <code>4–6</code>) arbetar smalt och kirurgiskt på enskilda resonanser."
+      sv: "<strong>Klockfilter (bell) &amp; Q-värde:</strong> Höjer eller sänker runt en vald frekvens. <strong>Q-värdet</strong> bestämmer bredden: ett <em>lågt Q</em> (t.ex. <code>0,7</code>) formar brett och musikaliskt, ett <em>högt Q</em> (t.ex. <code>4–6</code>) arbetar smalt och kirurgiskt på enskilda resonanser.",
+      el: "<strong>Φίλτρο bell και συντελεστής Q:</strong> Ενισχύει ή κόβει γύρω από μια συχνότητα που διαλέγεις. Ο <strong>συντελεστής Q</strong> ορίζει το πλάτος: <em>μικρό Q</em> (π.χ. <code>0,7</code>) δουλεύει πλατιά και μουσικά, <em>μεγάλο Q</em> (π.χ. <code>4–6</code>) στενά και χειρουργικά πάνω σε συγκεκριμένους συντονισμούς."
     }),
     text({
       "de": "<strong>Low- &amp; High-Shelf (Kuhschwanz):</strong> Hebt oder senkt den kompletten Bass- oder Höhenbereich gleichmäßig wie ein sanftes Plateau (z. B. +2 dB „Air“-Shelf ab 10 kHz).",
@@ -533,7 +565,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Шельф (Low / High Shelf):</strong> Плавно піднімає або опускає весь низ чи верх спектра (напр. +2 dB «повітря» від 10 кГц).",
       "ur": "<strong>لو اور ہائی شیلف:</strong> پورے باس یا پورے ٹریبل سرے کو ہموار انداز میں اوپر یا نیچے کرتا ہے (مثلاً 10 kHz سے اوپر +2 dB «ایئر» شیلف)۔",
       "ar": "<strong>الرف (Low / High Shelf):</strong> يرفع أو يخفض كامل الطرف المنخفض أو المرتفع بسلاسة كهضبة (مثل +2 dB «هواء» فوق 10 kHz).",
-      sv: "<strong>Low &amp; high shelf (hyllfilter):</strong> Höjer eller sänker hela bas- eller diskantområdet jämnt som en platå (t.ex. en ”luft”-höjning på +2 dB från 10 kHz)."
+      sv: "<strong>Low &amp; high shelf (hyllfilter):</strong> Höjer eller sänker hela bas- eller diskantområdet jämnt som en platå (t.ex. en ”luft”-höjning på +2 dB från 10 kHz).",
+      el: "<strong>Low shelf και high shelf:</strong> Ανεβάζει ή κατεβάζει ομαλά όλα τα μπάσα ή όλα τα πρίμα, σαν οροπέδιο (π.χ. ένα shelf «αέρα» +2 dB πάνω από τα 10 kHz)."
     }),
     text({
       "de": "<strong>Cut before Boost &amp; Maskierung:</strong> Wenn zwei Instrumente um denselben Bereich kämpfen (z. B. Kick und Bass bei 80–120 Hz), klingt sanftes <em>Absenken</em> auf der Nebenrolle fast immer sauberer als endloses Hochdrehen der Hauptrolle.",
@@ -548,7 +581,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Спершу вирізай і Маскування:</strong> Якщо два інструменти борються за одну зону (напр. бочка й бас на 80–120 Гц), м’яке <em>послаблення</em> другорядної партії майже завжди звучить чистіше за нескінченне підкручування головної.",
       "ur": "<strong>بڑھانے سے پہلے کاٹیں اور ماسکنگ:</strong> جب دو ساز ایک ہی علاقے میں ٹکرائیں (مثلاً 80–120 Hz پر کِک اور باس)، تو ثانوی ساز کو ہلکا <em>کاٹنا</em> مرکزی ساز کو بڑھاتے جانے سے زیادہ صاف سنائی دیتا ہے۔",
       "ar": "<strong>الخفض قبل الرفع والتغطية (Masking):</strong> حين تتنافس آلتان على النطاق نفسه (مثل الكيك والباص عند 80–120 Hz)، يكون <em>خفض</em> المسار الثانوي أنظف دائماً من رفع الرئيسي بلا توقف.",
-      sv: "<strong>Sänk innan du höjer &amp; maskering:</strong> När två instrument slåss om samma område (t.ex. bastrumma och bas runt 80–120 Hz) låter det nästan alltid renare att <em>sänka</em> biinstrumentet lite än att höja huvudinstrumentet hela tiden."
+      sv: "<strong>Sänk innan du höjer &amp; maskering:</strong> När två instrument slåss om samma område (t.ex. bastrumma och bas runt 80–120 Hz) låter det nästan alltid renare att <em>sänka</em> biinstrumentet lite än att höja huvudinstrumentet hela tiden.",
+      el: "<strong>Πρώτα κόψιμο, μετά ενίσχυση, και η επικάλυψη:</strong> Όταν δύο όργανα παλεύουν για την ίδια ζώνη (π.χ. kick και μπάσο γύρω στα 80–120 Hz), σχεδόν πάντα ακούγεται πιο καθαρά αν <em>κόψεις</em> λίγο το συνοδευτικό αντί να ενισχύεις συνεχώς το κύριο."
     })
   ],
   sec2BtnLowcut: text({
@@ -564,7 +598,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ A/B: Low-Cut (380 Hz)",
     "ur": "▶ A/B: Low-Cut (380 Hz)",
     "ar": "▶ A/B: Low-Cut (380 Hz)",
-    sv: "▶ A/B: Low cut (380 Hz)"
+    sv: "▶ A/B: Low cut (380 Hz)",
+    el: "▶ A/B: Low-cut (380 Hz)"
   }),
   sec2BtnHighcut: text({
     "de": "▶ A/B: High-Cut (1,15 kHz)",
@@ -579,7 +614,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ A/B: High-Cut (1.15 kHz)",
     "ur": "▶ A/B: High-Cut (1.15 kHz)",
     "ar": "▶ A/B: High-Cut (1.15 kHz)",
-    sv: "▶ A/B: High cut (1,15 kHz)"
+    sv: "▶ A/B: High cut (1,15 kHz)",
+    el: "▶ A/B: High-cut (1,15 kHz)"
   }),
   sec2BtnWideQ: text({
     "de": "▶ A/B: Breiter Q (0,75)",
@@ -594,7 +630,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ A/B: Широке Q (0.75)",
     "ur": "▶ A/B: چوڑا Q (0.75)",
     "ar": "▶ A/B: معامل Q واسع (0.75)",
-    sv: "▶ A/B: Brett Q (0,75)"
+    sv: "▶ A/B: Brett Q (0,75)",
+    el: "▶ A/B: Πλατύ Q (0,75)"
   }),
   sec2BtnNarrowQ: text({
     "de": "▶ A/B: Schmaler Q (4,6)",
@@ -609,7 +646,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ A/B: Вузьке Q (4.6)",
     "ur": "▶ A/B: تنگ Q (4.6)",
     "ar": "▶ A/B: معامل Q ضيق (4.6)",
-    sv: "▶ A/B: Smalt Q (4,6)"
+    sv: "▶ A/B: Smalt Q (4,6)",
+    el: "▶ A/B: Στενό Q (4,6)"
   }),
   sec2BtnCutMid: text({
     "de": "▶ A/B: Mitten-Cut (−11 dB bei 500 Hz)",
@@ -624,7 +662,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ A/B: Виріз середини (−11 dB на 500 Hz)",
     "ur": "▶ A/B: درمیانی کٹ (−11 dB @ 500 Hz)",
     "ar": "▶ A/B: خفض الوسط (−11 dB عند 500 Hz)",
-    sv: "▶ A/B: Sänkt mellanregister (−11 dB vid 500 Hz)"
+    sv: "▶ A/B: Sänkt mellanregister (−11 dB vid 500 Hz)",
+    el: "▶ A/B: Κόψιμο στις μεσαίες (−11 dB στα 500 Hz)"
   }),
   sec3Tag: text({
     "de": "3. Stereobild & Panorama",
@@ -639,7 +678,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "3. Стереообраз і Панорама",
     "ur": "3. اسٹیریو امیج اور پیننگ",
     "ar": "3. الصورة الستيريو والبانوراما",
-    sv: "3. Stereobild & panorering"
+    sv: "3. Stereobild & panorering",
+    el: "3. Στερεοφωνική εικόνα και πανόραμα"
   }),
   sec3Chip: text({
     "de": "Links • Mitte • Rechts",
@@ -654,7 +694,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Ліво • Центр • Право",
     "ur": "بائیں • درمیان • دائیں",
     "ar": "يسار • وسط • يمين",
-    sv: "Vänster • mitten • höger"
+    sv: "Vänster • mitten • höger",
+    el: "Αριστερά • Κέντρο • Δεξιά"
   }),
   sec3Title: text({
     "de": "Breite schaffen, ohne dass der Mix auseinanderfällt",
@@ -669,7 +710,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Як створити ширину, не втративши опори",
     "ur": "توازن کھوئے بغیر وسعت پیدا کرنا",
     "ar": "صناعة الاتساع من دون أن يفقد المكس توازنه",
-    sv: "Så blir mixen bred utan att tappa stabilitet"
+    sv: "Så blir mixen bred utan att tappa stabilitet",
+    el: "Πλάτος χωρίς να χαθεί η σταθερότητα"
   }),
   sec3Lead: text({
     "de": "Im <strong>Panorama</strong> verteilen wir Instrumente zwischen ganz links (<code>L 100 %</code>), der Mitte (<code>C 0 %</code>) und ganz rechts (<code>R 100 %</code>). Höre den Unterschied am besten mit Kopfhörern oder zwei Lautsprechern:",
@@ -684,7 +726,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "За допомогою <strong>панорами</strong> ми розставляємо інструменти між лівим краєм (<code>L 100%</code>), центром (<code>C 0%</code>) та правим краєм (<code>R 100%</code>). Найкраще слухати в навушниках або на двох колонках:",
     "ur": "<strong>پیننگ</strong> کے ذریعے سازوں کو بائیں (<code>L 100%</code>)، درمیان (<code>C 0%</code>) اور دائیں (<code>R 100%</code>) پھیلایا جاتا ہے۔ فرق سننے کے لیے ہیڈ فون یا دو اسپیکر بہترین ہیں:",
     "ar": "عبر <strong>البانوراما (Panning)</strong> نوزّع الآلات بين أقصى اليسار (<code>L 100%</code>) والوسط (<code>C 0%</code>) وأقصى اليمين (<code>R 100%</code>). استمع بسماعات الرأس أو مكبرين لسماع الفرق:",
-    sv: "Med <strong>panorering</strong> placerar vi instrument steglöst från längst till vänster (<code>V 100%</code>) via mitten (<code>C 0%</code>) till längst till höger (<code>H 100%</code>). Lyssna i hörlurar eller stereohögtalare:"
+    sv: "Med <strong>panorering</strong> placerar vi instrument steglöst från längst till vänster (<code>V 100%</code>) via mitten (<code>C 0%</code>) till längst till höger (<code>H 100%</code>). Lyssna i hörlurar eller stereohögtalare:",
+    el: "Με το <strong>πανόραμα</strong> τοποθετούμε τα όργανα από τέρμα αριστερά (<code>L 100%</code>) μέσω του κέντρου (<code>C 0%</code>) ως τέρμα δεξιά (<code>R 100%</code>). Άκου με ακουστικά ή στερεοφωνικά ηχεία για να νιώσεις το άπλωμα:"
   }),
   sec3LeftTitle: text({
     "de": "Was in die Mitte (Center) gehört",
@@ -699,7 +742,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Що належить у центр",
     "ur": "درمیان (سینٹر) میں کیا رہے",
     "ar": "ما ينتمي إلى الوسط (Center)",
-    sv: "Det som hör hemma i mitten"
+    sv: "Det som hör hemma i mitten",
+    el: "Τι μπαίνει στο κέντρο"
   }),
   sec3LeftText: text({
     "de": "<strong>Kick, Bass, Snare und Hauptgesang</strong> bilden die stabile Achse im Zentrum. Tiefe Frequenzen haben viel Energie – hart links/rechts gepannt wirken sie instabil und verlieren auf Mono-Anlagen Druck.",
@@ -714,7 +758,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Бочка, бас, малий барабан і головний вокал</strong> утворюють міцну вісь по центру. Низькі частоти несуть багато енергії — зміщені вбік, вони порушують баланс і слабшають у моно.",
     "ur": "<strong>کِک، باس، سنیئر اور مرکزی آواز</strong> درمیان کی مضبوط ریڑھ بناتے ہیں۔ نیچی فریکوئنسیز میں بہت توانائی ہوتی ہے؛ ایک طرف جھک جائیں تو توازن بگڑتا ہے اور مونو میں دم ٹوٹ جاتا ہے۔",
     "ar": "<strong>الكيك والباص والسنير والغناء الرئيسي</strong> تشكّل العمود الفقري المستقر في المنتصف. الترددات المنخفضة تحمل طاقة ضخمة؛ تحريكها بالكامل لجهة واحدة يخلّ بالتوازن ويضعفها في المونو.",
-    sv: "<strong>Bastrumma, bas, virvel och huvudsång</strong> är den stabila ryggraden i mitten. Låga frekvenser bär mycket energi. Panorerade långt åt sidan känns de obalanserade och tappar kraft i monosystem."
+    sv: "<strong>Bastrumma, bas, virvel och huvudsång</strong> är den stabila ryggraden i mitten. Låga frekvenser bär mycket energi. Panorerade långt åt sidan känns de obalanserade och tappar kraft i monosystem.",
+    el: "<strong>Kick, μπάσο, snare και κύρια φωνή</strong> είναι η γερή ραχοκοκαλιά στη μέση. Οι χαμηλές συχνότητες έχουν τεράστια ενέργεια. Αν μπουν στην άκρη, η μίξη γέρνει και χάνει δύναμη σε μονοφωνικά συστήματα."
   }),
   sec3RightTitle: text({
     "de": "Was nach Links &amp; Rechts darf",
@@ -729,7 +774,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Що можна розвести вліво й управо",
     "ur": "بائیں اور دائیں کیا جا سکتا ہے",
     "ar": "ما ينفتح يساراً ويميناً",
-    sv: "Det som får gå åt vänster &amp; höger"
+    sv: "Det som får gå åt vänster &amp; höger",
+    el: "Τι μπορεί να πάει αριστερά και δεξιά"
   }),
   sec3RightText: text({
     "de": "<strong>Begleitgitarren, Klavier/Keys, Chöre, Percussion und Gegenmelodien</strong> schaffen auf den Seiten Luft für den Gesang. Spiegelbildliche Partner (z. B. Gitarre links, Klavier rechts) halten die Waage.",
@@ -744,7 +790,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Ритм-гітари, фортепіано/клавішні, бек-вокал, перкусія й підголоски</strong> відкривають простір для вокалу. Дзеркальні пари (напр. гітара ліворуч, піаніно праворуч) тримають рівновагу.",
     "ur": "<strong>ردھم گٹار، پیانو/کی بورڈ، کورس، پرکشن اور جوابی دھنیں</strong> آواز کے لیے بیچ میں جگہ کھولتی ہیں۔ متوازن جوڑے (مثلاً گٹار بائیں، پیانو دائیں) مکس کو ہموار رکھتے ہیں۔",
     "ar": "<strong>جيتارات الإيقاع والبيانو والكورال والإيقاعات والألحان المرافقة</strong> تفتح مساحة للغناء في المنتصف. الموازنة المتقابلة (مثل الجيتار يساراً والبيانو يميناً) تحفظ الاتزان.",
-    sv: "<strong>Kompgitarrer, piano/klaviatur, körsång, slagverk och motmelodier</strong> öppnar rummet runt huvudstämman. Spegelvända par (t.ex. gitarr till vänster, piano till höger) håller stereobilden i balans."
+    sv: "<strong>Kompgitarrer, piano/klaviatur, körsång, slagverk och motmelodier</strong> öppnar rummet runt huvudstämman. Spegelvända par (t.ex. gitarr till vänster, piano till höger) håller stereobilden i balans.",
+    el: "<strong>Ρυθμικές κιθάρες, πιάνο/πλήκτρα, δεύτερες φωνές, κρουστά και δεύτερες μελωδίες</strong> ανοίγουν χώρο γύρω από την κύρια φωνή. Με ζευγάρια που καθρεφτίζονται (π.χ. κιθάρα αριστερά, πιάνο δεξιά) η εικόνα μένει ισορροπημένη."
   }),
   sec3Note: text({
     "de": "<strong>Mono-Kompatibilität prüfen:</strong> Club-Anlagen, Bluetooth-Boxen und Handys mischen Links und Rechts oft zu <em>Mono</em> zusammen. Klingt ein extrem breiter Effekt in Mono plötzlich hohl oder dünn, löschen sich Phasenanteile gegenseitig aus.",
@@ -759,7 +806,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Перевіряйте моносумісність:</strong> Клубні системи, Bluetooth-колонки й телефони часто зводять L+R у <em>моно</em>. Якщо надширокий ефект у моно раптом стає порожнім або тонким, виникає фазове гасіння.",
     "ur": "<strong>مونو مطابقت چیک کریں:</strong> کلب سسٹم، بلوٹوتھ اسپیکر اور فون اکثر بائیں اور دائیں کو <em>مونو</em> میں ملا دیتے ہیں۔ اگر کوئی بہت چوڑا ایفیکٹ مونو میں کھوکھلا یا پتلا لگے تو فیز کینسلیشن ہو رہی ہے۔",
     "ar": "<strong>تحقق من التوافق مع المونو:</strong> أنظمة النوادي وسماعات البلوتوث والهواتف تجمع اليسار واليمين إلى <em>مونو</em>. إذا بدا مؤثر واسع فجأة مجوّفاً أو نحيفاً في المونو فثمة إلغاء طوري (Phase Cancellation).",
-    sv: "<strong>Kontrollera att det håller i mono:</strong> Klubbanläggningar, Bluetooth-högtalare och mobiler lägger ofta ihop vänster och höger till <em>mono</em>. Låter en jättebred effekt plötsligt ihålig eller tunn i mono släcker dess faslägen ut varandra."
+    sv: "<strong>Kontrollera att det håller i mono:</strong> Klubbanläggningar, Bluetooth-högtalare och mobiler lägger ofta ihop vänster och höger till <em>mono</em>. Låter en jättebred effekt plötsligt ihålig eller tunn i mono släcker dess faslägen ut varandra.",
+    el: "<strong>Έλεγξε τη συμβατότητα με μονοφωνία:</strong> Τα ηχοσυστήματα στα κλαμπ, τα ηχεία Bluetooth και τα κινητά συχνά αθροίζουν αριστερά και δεξιά σε <em>mono</em>. Αν ένα υπερβολικά πλατύ εφέ ακούγεται ξαφνικά κούφιο ή λεπτό σε mono, οι φάσεις του αλληλοαναιρούνται."
   }),
   sec3BtnMono: text({
     "de": "▶ 1. Enger Mono-Mix (alles Mitte)",
@@ -774,7 +822,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ 1. Вузький моно-мікс (усе в центрі)",
     "ur": "▶ 1. تنگ مونو مکس (سب درمیان میں)",
     "ar": "▶ 1. مكس مونو ضيق (الكل في الوسط)",
-    sv: "▶ 1. Smal monomix (allt i mitten)"
+    sv: "▶ 1. Smal monomix (allt i mitten)",
+    el: "▶ 1. Στενή μονοφωνική μίξη (όλα στο κέντρο)"
   }),
   sec3BtnStereo: text({
     "de": "▶ 2. Breiter Stereo-Mix (Gitarre L · Klavier R)",
@@ -789,7 +838,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ 2. Широкий стерео-мікс (Гітара Л · Піаніно П)",
     "ur": "▶ 2. کھلا اسٹیریو مکس (گٹار بائیں · پیانو دائیں)",
     "ar": "▶ 2. مكس ستيريو واسع (جيتار يسار · بيانو يمين)",
-    sv: "▶ 2. Bred stereomix (gitarr V · piano H)"
+    sv: "▶ 2. Bred stereomix (gitarr V · piano H)",
+    el: "▶ 2. Πλατιά στερεοφωνική μίξη (κιθάρα L · πιάνο R)"
   }),
   sec3BtnPanSweep: text({
     "de": "▶ 3. Panorama-Fahrt (Links → Mitte → Rechts)",
@@ -804,7 +854,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ 3. Рух панорами (Ліво → Центр → Право)",
     "ur": "▶ 3. پیننگ سفر (بائیں ← درمیان ← دائیں)",
     "ar": "▶ 3. حركة بانوراما (يسار ← وسط ← يمين)",
-    sv: "▶ 3. Panorering (vänster → mitten → höger)"
+    sv: "▶ 3. Panorering (vänster → mitten → höger)",
+    el: "▶ 3. Διαδρομή στο πανόραμα (Αριστερά → Κέντρο → Δεξιά)"
   }),
   sec4Tag: text({
     "de": "4. Tiefenstaffelung (Nah & Fern)",
@@ -819,7 +870,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "4. Глибина сцени (Близько й Далеко)",
     "ur": "4. گہرائی (قریب اور دور)",
     "ar": "4. العمق (القرب والبعد)",
-    sv: "4. Djup i mixen (nära & långt bort)"
+    sv: "4. Djup i mixen (nära & långt bort)",
+    el: "4. Βάθος: κοντά και μακριά"
   }),
   sec4Chip: text({
     "de": "Hall • Delay • Direktschall",
@@ -834,7 +886,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Реверб • Ділей • Прямий звук",
     "ur": "ریورب • ڈیلے • براہِ راست آواز",
     "ar": "صدى • تأخير • صوت مباشر",
-    sv: "Reverb • delay • direktljud"
+    sv: "Reverb • delay • direktljud",
+    el: "Αντήχηση • Delay • Άμεσος ήχος"
   }),
   sec4Title: text({
     "de": "Die dritte Dimension: Was vorne steht und was im Hintergrund schwebt",
@@ -849,7 +902,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Третій вимір: на передньому плані чи в глибині залу",
     "ur": "تیسرا رُخ: بالکل سامنے یا کمرے کے پیچھے",
     "ar": "البُعد الثالث: في المقدمة أم في عمق القاعة",
-    sv: "Den tredje dimensionen: vad som står längst fram och vad som svävar i bakgrunden"
+    sv: "Den tredje dimensionen: vad som står längst fram och vad som svävar i bakgrunden",
+    el: "Η τρίτη διάσταση: κοντά μπροστά ή αιωρούμενα πίσω"
   }),
   sec4Lead: text({
     "de": "Ein lebendiger Mix hat drei Achsen: <strong>Höhe</strong> (Frequenzen), <strong>Breite</strong> (Panorama) und <strong>Tiefe</strong> (vorne ↔ hinten). Unser Gehirn misst Entfernung im Raum anhand von drei einfachen Hinweisen:",
@@ -864,7 +918,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Живий мікс має три осі: <strong>висоту</strong> (частоти), <strong>ширину</strong> (панораму) і <strong>глибину</strong> (спереду ↔ позаду). Мозок оцінює відстань за трьома ознаками:",
     "ur": "جاندار مکس کے تین رُخ ہوتے ہیں: <strong>اونچائی</strong> (فریکوئنسیز)، <strong>چوڑائی</strong> (پیننگ) اور <strong>گہرائی</strong> (آگے ↔ پیچھے)۔ دماغ تین سادہ اشاروں سے فاصلہ ناپتا ہے:",
     "ar": "يمتلك المكس الحيّ ثلاثة محاور: <strong>الارتفاع</strong> (الترددات)، <strong>العرض</strong> (البانوراما) و<strong>العمق</strong> (أمام ↔ خلف). يقدّر الدماغ المسافة بثلاث إشارات بسيطة:",
-    sv: "En levande mix har tre axlar: <strong>höjd</strong> (frekvenser), <strong>bredd</strong> (panorering) och <strong>djup</strong> (framme ↔ bak). Hjärnan bedömer avstånd med hjälp av tre enkla ledtrådar:"
+    sv: "En levande mix har tre axlar: <strong>höjd</strong> (frekvenser), <strong>bredd</strong> (panorering) och <strong>djup</strong> (framme ↔ bak). Hjärnan bedömer avstånd med hjälp av tre enkla ledtrådar:",
+    el: "Μια ζωντανή μίξη έχει τρεις άξονες: <strong>ύψος</strong> (συχνότητες), <strong>πλάτος</strong> (πανόραμα) και <strong>βάθος</strong> (μπροστά ↔ πίσω). Το μυαλό μας κρίνει την απόσταση από τρία απλά σημάδια:"
   }),
   sec4Steps: [
     text({
@@ -880,7 +935,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>1. Сухий vs Реверберація (Dry/Wet):</strong> Що більше прямого сухого сигналу, то ближчим здається музикант. Велика кількість <em>реверберації</em> миттєво відсуває звук углиб простору.",
       "ur": "<strong>1. خشک بمقابلہ ریورب (Dry/Wet):</strong> جتنی براہِ راست خشک آواز پہنچے، ساز اتنا قریب لگتا ہے۔ زیادہ <em>ریورب</em> آواز کو فوراً پیچھے کمرے میں دھکیل دیتا ہے۔",
       "ar": "<strong>1. جاف مقابل الصدى (Dry/Wet):</strong> كلما زاد الصوت المباشر الجاف، بدا العازف أقرب إليك. وكثرة <em>الصدى (Reverb)</em> تدفع الصوت فوراً إلى عمق الغرفة.",
-      sv: "<strong>1. Torrt eller vått (reverb):</strong> Ju mer direkt, torrt ljud, desto närmare känns musikern. Mycket <em>reverb</em> flyttar genast ljudet längre bak i rummet."
+      sv: "<strong>1. Torrt eller vått (reverb):</strong> Ju mer direkt, torrt ljud, desto närmare känns musikern. Mycket <em>reverb</em> flyttar genast ljudet längre bak i rummet.",
+      el: "<strong>1. Στεγνός ή με αντήχηση:</strong> Όσο περισσότερος άμεσος, στεγνός ήχος φτάνει, τόσο πιο κοντά μοιάζει το όργανο. Η πολλή <em>αντήχηση</em> σπρώχνει αμέσως έναν ήχο πίσω στον χώρο."
     }),
     text({
       "de": "<strong>2. Helligkeit (Höhen-Dämpfung):</strong> Luft schluckt auf Distanz hohe Frequenzen. Ein höhenreiches Signal wirkt nah; ein leicht abgedunkeltes Signal (High-Cut) wirkt entfernter.",
@@ -895,7 +951,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>2. Яскравість (затухання верхів):</strong> Повітря поглинає високі частоти на відстані. Яскравий звук здається близьким, а трохи притемнений (high-cut) — дальшим.",
       "ur": "<strong>2. چمک (اونچی آواز کی کمی):</strong> ہوا فاصلے کے ساتھ باریک تیز آوازیں جذب کر لیتی ہے۔ روشن آواز قریب اور ہلکی مدھم (high-cut) آواز دور لگتی ہے۔",
       "ar": "<strong>2. السطوع (تخميد المرتفعات):</strong> يمتصّ الهواء الترددات العالية مع المسافة. الصوت اللامع يبدو قريباً، بينما يبدو الصوت الداكن قليلاً (High-Cut) أبعد.",
-      sv: "<strong>2. Ljushet (diskanten avtar):</strong> Luft slukar höga frekvenser på avstånd. Ett ljust ljud känns nära, ett försiktigt mörkare ljud (high cut) längre bort."
+      sv: "<strong>2. Ljushet (diskanten avtar):</strong> Luft slukar höga frekvenser på avstånd. Ett ljust ljud känns nära, ett försiktigt mörkare ljud (high cut) längre bort.",
+      el: "<strong>2. Φωτεινότητα (απώλεια πρίμων):</strong> Ο αέρας απορροφά με την απόσταση τις ψηλές συχνότητες. Ένας λαμπερός ήχος μοιάζει κοντινός, ένας ελαφρά σκούρος (high-cut) πιο μακρινός."
     }),
     text({
       "de": "<strong>3. Pre-Delay &amp; Delay statt Dauer-Hall:</strong> Ein kurzes <em>Pre-Delay</em> (20–50 ms vor der Hallfahne) lässt Gesang trotz Raumgefühl klar vorne stehen. Rhythmische <em>Delays</em> (Echos) erzeugen oft mehr Tiefe bei deutlich weniger Matsch als große Hallfahnen.",
@@ -910,7 +967,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>3. Pre-Delay і Ділей замість зайвого ревербу:</strong> Короткий <em>pre-delay</em> (20–50 мс перед хвостом) лишає вокал попереду. Ритмічний <em>ділей</em> часто дає чистішу глибину з меншим замулюванням.",
       "ur": "<strong>3. پری-ڈیلے اور ڈیلے:</strong> ریورب سے پہلے مختصر <em>پری-ڈیلے</em> (20–50 ms) آواز کو آگے واضح رکھتا ہے۔ تال کے ساتھ <em>ڈیلے</em> (گونج) اکثر بڑے ریورب کے مقابلے میں صاف گہرائی دیتا ہے۔",
       "ar": "<strong>3. Pre-Delay وDelay بدل الصدى المفرط:</strong> تأخير مبدئي قصير <em>Pre-Delay</em> (20–50 ms قبل ذيل الصدى) يُبقي الغناء واضحاً في المقدمة. وغالباً ما يمنح <em>التأخير الإيقاعي (Delay)</em> عمقاً أنظف من الصدى الكثيف.",
-      sv: "<strong>3. Pre-delay &amp; delay i stället för oändligt reverb:</strong> En kort <em>pre-delay</em> (20–50 ms före efterklangen) håller sången längst fram men ger ändå rymd. Rytmiska <em>delays</em> ger ofta renare djup än stora reverbmoln."
+      sv: "<strong>3. Pre-delay &amp; delay i stället för oändligt reverb:</strong> En kort <em>pre-delay</em> (20–50 ms före efterklangen) håller sången längst fram men ger ändå rymd. Rytmiska <em>delays</em> ger ofta renare djup än stora reverbmoln.",
+      el: "<strong>3. Pre-delay και delay αντί για ατέλειωτη αντήχηση:</strong> Ένα σύντομο <em>pre-delay</em> (20–50 ms πριν από την ουρά της αντήχησης) κρατά τη φωνή μπροστά και δίνει χώρο. Τα ρυθμικά <em>delay</em> φτιάχνουν συχνά πιο καθαρό βάθος από μια τεράστια αντήχηση."
     })
   ],
   sec4BtnDry: text({
@@ -926,7 +984,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ Близько й прямо (сухо, попереду)",
     "ur": "▶ قریب اور براہِ راست (خشک، آگے)",
     "ar": "▶ قريب ومباشر (جاف في المقدمة)",
-    sv: "▶ Nära & direkt (torrt, långt fram i mixen)"
+    sv: "▶ Nära & direkt (torrt, långt fram i mixen)",
+    el: "▶ Κοντά και άμεσα (στεγνά, μπροστά)"
   }),
   sec4BtnWet: text({
     "de": "▶ Fern & weich (leiser, viel Raumhall)",
@@ -941,7 +1000,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ Далеко й м’яко (тихіше, багато ревербу)",
     "ur": "▶ دور اور نرم (ہلکا، زیادہ ریورب)",
     "ar": "▶ بعيد وناعم (أخفض مع صدى غني)",
-    sv: "▶ Långt bort & mjukt (svagare, mycket efterklang)"
+    sv: "▶ Långt bort & mjukt (svagare, mycket efterklang)",
+    el: "▶ Μακριά και απαλά (πιο σιγά, πλούσια αντήχηση)"
   }),
   sec5Tag: text({
     "de": "5. Dynamik, Kompressor & Headroom",
@@ -956,7 +1016,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "5. Динаміка, Компресор і Хедрум",
     "ur": "5. ڈائنامکس، کمپریسر اور ہیڈروم",
     "ar": "5. الديناميكية والضاغط والهامش",
-    sv: "5. Dynamik, kompressor & headroom"
+    sv: "5. Dynamik, kompressor & headroom",
+    el: "5. Δυναμική, συμπιεστής και headroom"
   }),
   sec5Chip: "Threshold • Ratio • Attack • Release",
   sec5Title: text({
@@ -972,7 +1033,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Приборкати гучність, не розплющуючи музику",
     "ur": "موسیقی کو دبائے بغیر سطح سنبھالنا",
     "ar": "ضبط المستويات من دون سحق حيوية الموسيقى",
-    sv: "Ha koll på nivåerna utan att platta till musiken"
+    sv: "Ha koll på nivåerna utan att platta till musiken",
+    el: "Έλεγχος της στάθμης χωρίς να συνθλίβεται η μουσική"
   }),
   sec5Lead: text({
     "de": "<strong>Dynamik</strong> ist der Unterschied zwischen leisen und lauten Stellen. Ein <strong>Kompressor</strong> ist wie ein blitzschneller, automatischer Lautstärkeregler, der laute Spitzen sanft einfängt, damit leise Details besser hörbar bleiben:",
@@ -987,7 +1049,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Динаміка</strong> — різниця між найтихішими й найгучнішими моментами. <strong>Компресор</strong> діє як блискавичний автоматичний фейдер, що м’яко стримує піки, аби тихі деталі лишалися чутними:",
     "ur": "<strong>ڈائنامکس</strong> دھیمی اور تیز آوازوں کا فرق ہے۔ <strong>کمپریسر</strong> ایک تیز خودکار والیوم کنٹرول کی طرح اونچی چوٹیوں کو نرمی سے تھامتا ہے تاکہ ہلکی باریکیاں بھی سنائی دیں:",
     "ar": "<strong>الديناميكية</strong> هي الفرق بين أخفض اللحظات وأعلاها. يعمل <strong>الضاغط (Compressor)</strong> كمنزلق صوت آلي فائق السرعة يروض القمم العالية برفق فتبقى التفاصيل الهادئة مسموعة:",
-    sv: "<strong>Dynamik</strong> är avståndet mellan svaga och starka ställen. En <strong>kompressor</strong> fungerar som en blixtsnabb automatisk regel som mjukt fångar upp starka toppar, så att svaga detaljer förblir hörbara:"
+    sv: "<strong>Dynamik</strong> är avståndet mellan svaga och starka ställen. En <strong>kompressor</strong> fungerar som en blixtsnabb automatisk regel som mjukt fångar upp starka toppar, så att svaga detaljer förblir hörbara:",
+    el: "<strong>Δυναμική</strong> είναι η απόσταση ανάμεσα στις σιγανές και τις δυνατές στιγμές. Ο <strong>συμπιεστής</strong> λειτουργεί σαν πανίσχυρα γρήγορο αυτόματο ρυθμιστικό: ημερεύει απαλά τις κορυφές, ώστε να ακούγονται και οι σιγανές λεπτομέρειες:"
   }),
   sec5Facts: [
     {
@@ -1004,7 +1067,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Threshold (Поріг)",
         "ur": "Threshold (حد)",
         "ar": "Threshold (العتبة)",
-        sv: "Threshold (tröskel)"
+        sv: "Threshold (tröskel)",
+        el: "Threshold (κατώφλι)"
       }),
       text: text({
         "de": "Ab welchem Pegel (z. B. −18 dBFS) der Kompressor überhaupt eingreift. Alles darunter bleibt unberührt.",
@@ -1019,7 +1083,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Рівень (напр. −18 dBFS), з якого компресор починає працювати. Усе тихіше проходить без змін.",
         "ur": "وہ سطح (مثلاً <span dir=\"ltr\">−18 dBFS</span>) جس کے اوپر کمپریسر کام شروع کرتا ہے۔ نیچے کی آواز بے اثر گزرتی ہے۔",
         "ar": "المستوى (مثل <span dir=\"ltr\">−18 dBFS</span>) الذي يبدأ عنده الضاغط بالعمل؛ كل ما دونه يمرّ بلا تغيير.",
-        sv: "Nivån (t.ex. −18 dBFS) där kompressorn börjar arbeta. Allt som är svagare lämnas orört."
+        sv: "Nivån (t.ex. −18 dBFS) där kompressorn börjar arbeta. Allt som är svagare lämnas orört.",
+        el: "Η στάθμη (π.χ. −18 dBFS) από την οποία αρχίζει να δουλεύει ο συμπιεστής. Ό,τι είναι πιο σιγά περνά ανέπαφο."
       })
     },
     {
@@ -1036,7 +1101,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Ratio (Співвідношення)",
         "ur": "Ratio (تناسب)",
         "ar": "Ratio (النسبة)",
-        sv: "Ratio (förhållande)"
+        sv: "Ratio (förhållande)",
+        el: "Ratio (αναλογία)"
       }),
       text: text({
         "de": "Wie stark Pegel über der Schwelle gedrückt werden: <code>2:1</code> ist sanft, <code>4:1</code> straff, ab <code>10:1</code> spricht man von einem Limiter.",
@@ -1051,7 +1117,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Наскільки сильно стискаються піки над порогом: <code>2:1</code> м’яко, <code>4:1</code> щільно, від <code>10:1</code> діє як лімітер.",
         "ur": "حد سے اوپر کتنا دباؤ ڈالنا ہے: <code>2:1</code> نرم، <code>4:1</code> مضبوط، اور <code>10:1</code> سے اوپر لمیٹر بن جاتا ہے۔",
         "ar": "شدة الضغط فوق العتبة: <code>2:1</code> لطيف، <code>4:1</code> متماسك، ومن <code>10:1</code> فأكثر يعمل كمحدّد (Limiter).",
-        sv: "Hur mycket toppar över tröskeln dämpas: <code>2:1</code> är mjukt, <code>4:1</code> tydligt och <code>10:1+</code> fungerar som en limiter."
+        sv: "Hur mycket toppar över tröskeln dämpas: <code>2:1</code> är mjukt, <code>4:1</code> tydligt och <code>10:1+</code> fungerar som en limiter.",
+        el: "Πόσο μειώνονται οι κορυφές πάνω από το κατώφλι: <code>2:1</code> είναι απαλό, <code>4:1</code> αισθητό και <code>10:1+</code> λειτουργεί σαν limiter."
       })
     },
     {
@@ -1068,7 +1135,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Attack (Атака)",
         "ur": "Attack (رفتارِ گرفت)",
         "ar": "Attack (زمن الاستجابة)",
-        sv: "Attack (ansatstid)"
+        sv: "Attack (ansatstid)",
+        el: "Attack (χρόνος απόκρισης)"
       }),
       text: text({
         "de": "Wie schnell er zupackt: <em>Schnell</em> (1–5 ms) glättet harte Spitzen; <em>langsam</em> (20–40 ms) lässt den ersten Anschlag (Punch) durch.",
@@ -1083,7 +1151,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Швидкість спрацювання: <em>швидка</em> (1–5 мс) згладжує різкі піки; <em>повільна</em> (20–40 мс) пропускає перший удар (панч).",
         "ur": "کتنی جلدی پکڑے: <em>تیز</em> (1–5 ms) نوکدار چوٹیاں ہموار کرتا ہے؛ <em>آہستہ</em> (20–40 ms) پہلا پنچ گزرنے دیتا ہے۔",
         "ar": "سرعة الإمساك: <em>سريع</em> (1–5 ms) ينعّم القمم الحادة؛ <em>بطيء</em> (20–40 ms) يسمح بمرور الضربة الأولى (Punch).",
-        sv: "Hur snabbt den griper in: <em>snabbt</em> (1–5 ms) jämnar ut vassa transienter, <em>långsamt</em> (20–40 ms) släpper igenom den första smällen."
+        sv: "Hur snabbt den griper in: <em>snabbt</em> (1–5 ms) jämnar ut vassa transienter, <em>långsamt</em> (20–40 ms) släpper igenom den första smällen.",
+        el: "Πόσο γρήγορα πιάνει: <em>γρήγορο</em> (1–5 ms) λειαίνει τις απότομες κορυφές, <em>αργό</em> (20–40 ms) αφήνει να περάσει το πρώτο χτύπημα."
       })
     },
     {
@@ -1100,7 +1169,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Release (Відновлення)",
         "ur": "Release (رہائی)",
         "ar": "Release (زمن التحرير)",
-        sv: "Release (återgångstid)"
+        sv: "Release (återgångstid)",
+        el: "Release (χρόνος επαναφοράς)"
       }),
       text: text({
         "de": "Wie schnell der Pegel wieder normal wird – am musikalischsten im Groove des Songtempos.",
@@ -1115,7 +1185,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         "uk": "Як швидко рівень повертається до норми — наймузикальніше в ритмі пісні.",
         "ur": "کتنی جلدی واپس نارمل ہو — گانے کے گروو کے ساتھ سانس لے تو سب سے زیادہ فطری لگتا ہے۔",
         "ar": "سرعة عودة الصوت لوضعه الطبيعي — يكون أكثر موسيقية حين يتنفس مع إيقاع الأغنية.",
-        sv: "Hur snabbt nivån återgår till det normala. Mest musikaliskt när den andas i takt med låtens groove."
+        sv: "Hur snabbt nivån återgår till det normala. Mest musikaliskt när den andas i takt med låtens groove.",
+        el: "Πόσο γρήγορα η στάθμη γυρίζει στο κανονικό. Πιο μουσικό ακούγεται όταν ανασαίνει με το γκρουβ του τραγουδιού."
       })
     }
   ],
@@ -1132,7 +1203,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "<strong>Хедрум і цифровий кліпінг (<code>0 dBFS</code>):</strong> У цифрі <code>0 dBFS</code> — жорстка стеля, вище якої виникають різкі спотворення. Залишайте близько <code>−6 dBFS</code> запасу під час зведення й підіймайте фінальну гучність чистим <strong>лімітером</strong>.",
     "ur": "<strong>ہیڈروم اور ڈیجیٹل کلپنگ (<code>0 dBFS</code>):</strong> ڈیجیٹل آڈیو میں <code>0 dBFS</code> سخت چھت ہے — اس سے اوپر آواز پھٹ جاتی ہے (کلپنگ)۔ مکسنگ کے دوران تقریباً <code>−6 dBFS</code> گنجائش رکھیں اور آخر میں صاف <strong>لمیٹر</strong> استعمال کریں۔",
     "ar": "<strong>الهامش والقصّ الرقمي (<code>0 dBFS</code>):</strong> في الصوت الرقمي يمثّل <code>0 dBFS</code> سقفاً صلباً يتشوّه الصوت فوقه بقسوة (Clipping). اترك نحو <code>−6 dBFS</code> هامشاً أثناء المكس، ثم ارفع العلوّ النهائي بمحدّد <strong>Limiter</strong> نظيف.",
-    sv: "<strong>Headroom &amp; digital clipping (<code>0 dBFS</code>):</strong> I digitalt ljud är <code>0 dBFS</code> ett absolut tak. Allt däröver distorderar fult (clipping). Lämna runt <code>−6 dBFS</code> marginal när du mixar. Först på slutet höjer en ren <strong>limiter</strong> slutvolymen på ett säkert sätt."
+    sv: "<strong>Headroom &amp; digital clipping (<code>0 dBFS</code>):</strong> I digitalt ljud är <code>0 dBFS</code> ett absolut tak. Allt däröver distorderar fult (clipping). Lämna runt <code>−6 dBFS</code> marginal när du mixar. Först på slutet höjer en ren <strong>limiter</strong> slutvolymen på ett säkert sätt.",
+    el: "<strong>Headroom και ψηφιακό ψαλίδισμα (<code>0 dBFS</code>):</strong> Στον ψηφιακό ήχο το <code>0 dBFS</code> είναι απόλυτο ταβάνι. Ό,τι το ξεπερνά παραμορφώνεται άσχημα (clipping). Άφησε στη μίξη περίπου <code>−6 dBFS</code> headroom και ανέβασε την τελική ένταση με ασφάλεια μόνο στο τέλος, με έναν καθαρό <strong>limiter</strong>."
   }),
   sec6Tag: text({
     "de": "6. Abhör-Praxis & Gehörschutz",
@@ -1147,7 +1219,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "6. Практика прослуховування й Захист слуху",
     "ur": "6. سننے کی عادت اور کان کی حفاظت",
     "ar": "6. ممارسة الاستماع وحماية السمع",
-    sv: "6. Lyssna rätt & skydda hörseln"
+    sv: "6. Lyssna rätt & skydda hörseln",
+    el: "6. Σωστή ακρόαση και φροντίδα της ακοής"
   }),
   sec6Chip: text({
     "de": "Fletcher-Munson & Pausen",
@@ -1162,7 +1235,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Флетчер–Менсон і Перерви",
     "ur": "فلیچر-منسن اور وقفے",
     "ar": "فليتشر-مانسون والاستراحات",
-    sv: "Fletcher–Munson & pauser"
+    sv: "Fletcher–Munson & pauser",
+    el: "Fletcher-Munson και διαλείμματα"
   }),
   sec6Title: text({
     "de": "Warum leises Hören deine Ohren und deine Mixe schützt",
@@ -1177,7 +1251,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Чому помірна гучність береже вуха й покращує мікси",
     "ur": "دھیمے والیوم پر سننا کان اور مکس دونوں کو کیسے بچاتا ہے",
     "ar": "لماذا يحمي الاستماع الهادئ أذنيك ويحسّن المكس معاً",
-    sv: "Därför skyddar svag lyssning både öronen och mixen"
+    sv: "Därför skyddar svag lyssning både öronen och mixen",
+    el: "Γιατί η σιγανή ακρόαση προστατεύει και τα αυτιά σου και τις μίξεις σου"
   }),
   sec6Steps: [
     text({
@@ -1193,7 +1268,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Пастка гучності (криві Флетчера–Менсона):</strong> На більшій гучності вухо автоматично чує більше басу й верхів. Тому «+1 dB голосніше» майже завжди здається кращим — завжди вирівнюйте рівень у A/B-тестах!",
       "ur": "<strong>اونچی آواز کا دھوکا (فلیچر-منسن اثر):</strong> زیادہ والیوم پر کان خود بخود باس اور ٹریبل زیادہ محسوس کرتا ہے۔ اس لیے «+1 dB تیز» ہمیشہ بہتر لگتا ہے — A/B موازنے میں والیوم ہمیشہ برابر رکھیں!",
       "ar": "<strong>فخّ العلوّ (منحنى فليتشر-مانسون):</strong> عند ارتفاع الصوت تلتقط الأذن الباص والمرتفعات بقوة أكبر تلقائياً. لذلك يخدعنا «+1 dB أعلى» ويبدو أفضل — ساوى مستوى الصوت دائماً عند مقارنة A/B!",
-      sv: "<strong>Volymfällan (Fletcher–Munson-kurvan):</strong> Vid högre volym uppfattar örat automatiskt mer bas och diskant. Därför lurar ”1 dB starkare” oss nästan alltid att tro att det låter bättre. Jämför alltid A/B med samma volym!"
+      sv: "<strong>Volymfällan (Fletcher–Munson-kurvan):</strong> Vid högre volym uppfattar örat automatiskt mer bas och diskant. Därför lurar ”1 dB starkare” oss nästan alltid att tro att det låter bättre. Jämför alltid A/B med samma volym!",
+      el: "<strong>Η παγίδα της έντασης (καμπύλη Fletcher-Munson):</strong> Σε μεγαλύτερη ένταση το αυτί ακούει αυτόματα περισσότερα μπάσα και πρίμα. Γι’ αυτό το «1 dB πιο δυνατά» σχεδόν πάντα μας ξεγελά ότι ακούγεται καλύτερα. Κάνε συγκρίσεις A/B πάντα στην ίδια ένταση!"
     }),
     text({
       "de": "<strong>Leise gegenhören:</strong> Drehe den Mix kurz auf Zimmerlautstärke herunter. Bleiben Gesang, Snare und Hauptmelodie klar verständlich, stimmt die Balance.",
@@ -1208,7 +1284,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Перевірка на малій гучності:</strong> Зробіть мікс тихим, як спокійна розмова. Якщо вокал, малий барабан і мелодія лишаються чіткими, баланс правильний.",
       "ur": "<strong>دھیمے والیوم پر چیک کریں:</strong> مکس کو عام گفتگو کی سطح تک کم کریں۔ اگر آواز، سنیئر اور دھن پھر بھی صاف ہوں تو توازن درست ہے۔",
       "ar": "<strong>المراجعة بصوت منخفض:</strong> اخفض المكس إلى مستوى محادثة هادئة. إذا ظل الغناء والسنير واللحن الرئيسي واضحين، فالتوازن سليم.",
-      sv: "<strong>Kontrollera på låg volym:</strong> Sänk mixen till nivån för ett lugnt samtal. Hör du fortfarande sång, virvel och huvudmelodi tydligt stämmer balansen."
+      sv: "<strong>Kontrollera på låg volym:</strong> Sänk mixen till nivån för ett lugnt samtal. Hör du fortfarande sång, virvel och huvudmelodi tydligt stämmer balansen.",
+      el: "<strong>Έλεγξε σε χαμηλή ένταση:</strong> Κατέβασε τη μίξη σε ένταση ήρεμης κουβέντας. Αν φωνή, snare και κύρια μελωδία ακούγονται ακόμη καθαρά, η ισορροπία σου είναι καλή."
     }),
     text({
       "de": "<strong>Gehörschutz &amp; Pausen:</strong> Nach 30–45 Minuten konzentriertem Hören gewöhnen sich die Ohren an zu grelle Höhen oder zu viel Bass. Schon 5 Minuten echte Stille kalibrieren dein Gehör neu – und bewahren deine Hörgesundheit langfristig.",
@@ -1223,7 +1300,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       "uk": "<strong>Перерви й здоров’я слуху:</strong> Через 30–45 хвилин зосередженої роботи вуха звикають до різких верхів чи надміру басу. 5 хвилин справжньої тиші оновлюють сприйняття й зберігають слух на роки.",
       "ur": "<strong>وقفے اور سماعت کی صحت:</strong> 30–45 منٹ مسلسل سننے سے کان تیز آوازوں کے عادی ہو جاتے ہیں۔ صرف 5 منٹ کی خاموشی کان کو تازہ کر دیتی ہے اور سماعت کو عمر بھر محفوظ رکھتی ہے۔",
       "ar": "<strong>الاستراحات وصحة السمع:</strong> بعد 30–45 دقيقة من التركيز تتكيّف الأذن مع الحدّة أو الباص الزائد. خمس دقائق من الصمت الحقيقي تعيد معايرة أذنيك وتحفظ سمعك مدى الحياة.",
-      sv: "<strong>Hörselskydd &amp; fräscha öron:</strong> Efter 30–45 minuters koncentrerat lyssnande vänjer sig öronen vid vass diskant eller tung bas. Bara 5 minuters riktig tystnad nollställer hörseln, och skyddar den livet ut."
+      sv: "<strong>Hörselskydd &amp; fräscha öron:</strong> Efter 30–45 minuters koncentrerat lyssnande vänjer sig öronen vid vass diskant eller tung bas. Bara 5 minuters riktig tystnad nollställer hörseln, och skyddar den livet ut.",
+      el: "<strong>Φροντίδα της ακοής και ξεκούραστα αυτιά:</strong> Μετά από 30–45 λεπτά συγκεντρωμένης ακρόασης το αυτί συνηθίζει τα αιχμηρά πρίμα ή τα βαριά μπάσα. Μόλις 5 λεπτά πραγματικής σιωπής μηδενίζουν την αντίληψή σου και προστατεύουν την ακοή σου για μια ζωή."
     })
   ],
   sec6JumpArticle: text({
@@ -1239,7 +1317,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "Стаття: Основа, Гострота й Повітря →",
     "ur": "مضمون: گہرائی، دھار اور ہوا ←",
     "ar": "مقال: العمق والحدّة والهواء ←",
-    sv: "Artikel: Kropp, kant & luft →"
+    sv: "Artikel: Kropp, kant & luft →",
+    el: "Άρθρο: Σώμα, κόψη και αέρας →"
   }),
   sec6JumpPhysics: text({
     "de": "Zu Physik & Klang →",
@@ -1254,7 +1333,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "До Фізики й Звуку →",
     "ur": "فزکس اور آواز کی طرف ←",
     "ar": "إلى الفيزياء والصوت ←",
-    sv: "Till fysik & klang →"
+    sv: "Till fysik & klang →",
+    el: "Στη φυσική και τον ήχο →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -1269,6 +1349,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "До Аранжування →",
     "ur": "ارینجنگ کی طرف ←",
     "ar": "إلى التوزيع الموسيقي ←",
-    sv: "Till arrangering →"
+    sv: "Till arrangering →",
+    el: "Στην ενορχήστρωση →"
   })
 });

@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "uk": "Як це працює • Акорди",
     "ur": "طریقہ کار • کورڈز",
     "ar": "كيف يعمل • التآلفات",
-    sv: "Guide • Ackord"
+    sv: "Guide • Ackord",
+    el: "Οδηγός • Συγχορδίες"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "uk": "Як працюють вправи на акорди",
     "ur": "کورڈز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب التآلفات",
-    sv: "Så fungerar ackordträningen"
+    sv: "Så fungerar ackordträningen",
+    el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
     "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کورڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
     "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس.",
-    sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen."
+    sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen.",
+    el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο."
   }),
   sections: html({
     de: `
@@ -905,6 +908,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Tips för din övningsomgång</h4>
         <p>Knappen <strong>Grundton</strong> spelar när som helst den aktuella uppgiftens grundton. Efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda ackorden på samma bas, och vid omvändningar plockar <strong>Lyssna på bastonen</strong> dessutom fram den lägsta stämman. Använd också <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong>.</p>
+      </div>
+    `,
+    el: `
+      <h3>Οι ασκήσεις</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Αρπισμός συγχορδίας (ανιών ↗)</h5>
+          <p>Οι νότες της συγχορδίας ηχούν η μία μετά την άλλη από κάτω προς τα πάνω, ώστε να ακολουθείς καθαρά κάθε τρίτη, πέμπτη και εβδόμη. Μετά τη λύση ηχούν όλες μαζί ως γεμάτη συγχορδία.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Αρπισμός συγχορδίας (κατιών ↘)</h5>
+          <p>Η συγχορδία ξετυλίγεται από πάνω προς τα κάτω. Ιδανικό για να σπάσεις τη συνήθεια της μίας κατεύθυνσης. Μετά την απάντηση η πλήρης συγχορδία δείχνει την ενιαία αρμονία.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Συγχορδίες (ταυτόχρονες)</h5>
+          <p>Τρεις έως πέντε νότες ηχούν μαζί σαν ένα χρώμα. Πρόσεξε πόσο φωτεινό ή τεταμένο είναι. Μετά τη λύση ένας αρπισμός προς τα πάνω δείχνει κάθε νότα (π.χ. <code>Ντο4 · Μι4 · Σολ4 · Σι4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Αναστροφές συγχορδιών</h5>
+          <p>Βρες ποια νότα της συγχορδίας βρίσκεται στο μπάσο: <code>Μπάσο: 1</code> (ευθεία κατάσταση), <code>Μπάσο: 3</code> (1η αναστροφή), <code>Μπάσο: 5</code> (2η αναστροφή) ή <code>Μπάσο: 7</code> (3η αναστροφή). Η νότα του μπάσου μένει στη μεσαία περιοχή, ώστε να κρίνεις την ένταση της θέσης και όχι το ύψος.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Είδος συγχορδίας + αναστροφή</h5>
+          <p>Πες και τα δύο μαζί: πάτησε το είδος της συγχορδίας και την αναστροφή με όποια σειρά θέλεις. Ο έλεγχος γίνεται μόλις τα διαλέξεις και τα δύο. Αδύνατα ζευγάρια, όπως μια τρίφωνη σε 3η αναστροφή, είναι κλειδωμένα. Μετά από λάθος το σωστό μέρος μένει επιλεγμένο.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicings της τζαζ</h5>
+          <p>Πρόσεξε τρίτες, εβδόμες και tensions σε voicings που αλλάζουν και πες το είδος της συγχορδίας.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Παίξε συγχορδίες</h5>
+          <p>Παίξε τη συγχορδία που βλέπεις στο keyboard σου ή στα πλήκτρα της οθόνης, αργότερα και με αναστροφές και συγχορδίες με εβδόμη.</p>
+        </div>
+      </div>
+
+      <h3>Δυσκολία στο είδος συγχορδίας</h3>
+      <ul class="article-steps-list">
+        <li><strong>Αρχικό επίπεδο: μείζονα ή ελάσσονα:</strong> Μόνο αυτά τα δύο χρώματα, φωτεινό ή απαλό. Ιδανικό πριν μπουν η ελαττωμένη και η αυξημένη.</li>
+        <li><strong>Επίπεδο 1: Βασικές τρίφωνες:</strong> Οι τέσσερις βασικές τρίφωνες: μείζονα (<code>maj</code>), ελάσσονα (<code>m</code>), ελαττωμένη (<code>dim</code>) και αυξημένη (<code>aug</code>).</li>
+        <li><strong>Επίπεδο 2: Εβδόμες και sus:</strong> Προσθέτει συγχορδία με καθυστέρηση τετάρτης (<code>sus4</code>), δεσπόζουσα με εβδόμη (<code>7</code>), μείζονα με μεγάλη εβδόμη (<code>maj7</code>) και ελάσσονα με εβδόμη (<code>m7</code>).</li>
+        <li><strong>Επίπεδο 3: Περισσότερες συγχορδίες με εβδόμη:</strong> Προσθέτει <code>sus2</code>, ημιελαττωμένη (<code>m7♭5</code>), ελαττωμένη με εβδόμη (<code>°7</code>) και ελάσσονα με μεγάλη εβδόμη (<code>m(maj7)</code>).</li>
+        <li><strong>Επίπεδο 4: Τζαζ και tensions:</strong> Και τα 15 χρώματα συγχορδιών, με πλούσιες επεκτάσεις της τζαζ όπως <code>maj9</code>, <code>7♭9</code> και <code>7♯9</code>.</li>
+        <li><strong>Επίπεδο 5: Τετράφωνα όπως στις εξετάσεις:</strong> Μείζονα, ελάσσονα, αυξημένη, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> και μείζονα και ελάσσονα με πρόσθετη έκτη (<code>6</code>, <code>m6</code>). Ευθεία κατάσταση, τετράφωνη κλειστή θέση ανάμεσα σε Σολ3 και Ντο6.</li>
+      </ul>
+
+      <h3>Δυσκολία στις αναστροφές</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Μείζονα τρίφωνη (3):</strong> Ευθεία κατάσταση (<code>Μπάσο: 1</code>), 1η αναστροφή (<code>Μπάσο: 3</code>) και 2η αναστροφή (<code>Μπάσο: 5</code>).</li>
+        <li><strong>Επίπεδο 2: Μείζονα και ελάσσονα (3):</strong> Και οι τρεις θέσεις της τρίφωνης, ανάμεικτα σε φωτεινές μείζονες και ζεστές ελάσσονες συγχορδίες.</li>
+        <li><strong>Επίπεδο 3: Συγχορδίες με εβδόμη (4):</strong> Τετράφωνες συγχορδίες (<code>7</code>, <code>maj7</code>, <code>m7</code>) με την 3η αναστροφή, όπου η εβδόμη είναι στο μπάσο (<code>Μπάσο: 7</code>).</li>
+        <li><strong>Επίπεδο 4: Μείζονα, ελάσσονα και ελαττωμένη (3):</strong> Τώρα μαζί με την ελαττωμένη τρίφωνη. Η αυξημένη λείπει σκόπιμα: οι αναστροφές της ακούγονται σαν άλλες αυξημένες τρίφωνες σε ευθεία κατάσταση.</li>
+        <li><strong>Επίπεδο 5: Τετράφωνα, κλειστή θέση:</strong> Μπάσο και τρεις πάνω φωνές μέσα σε μία οκτάβα. Η νότα του μπάσου διπλασιάζεται.</li>
+        <li><strong>Επίπεδο 6: Τετράφωνα, ανοιχτή θέση:</strong> Οι πάνω φωνές απλώνονται σε περισσότερο από μία οκτάβα, όπως στη χορωδιακή γραφή.</li>
+      </ul>
+
+      <h3>Δυσκολία στο «Είδος συγχορδίας + αναστροφή»</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδο 1: Τρίφωνες:</strong> Μείζονα, ελάσσονα και ελαττωμένη σε ευθεία κατάσταση, 1η ή 2η αναστροφή.</li>
+        <li><strong>Επίπεδο 2: Τρίφωνες για τέσσερις φωνές:</strong> Οι ίδιες συγχορδίες σε κλειστή και ανοιχτή θέση.</li>
+        <li><strong>Επίπεδο 3: Συγχορδίες με εβδόμη:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> και <code>ø7</code>, μαζί με την 3η αναστροφή.</li>
+        <li><strong>Επίπεδο 4: Τρίφωνες και συγχορδίες με εβδόμη:</strong> Και τα επτά είδη συγχορδιών ανάμεικτα, σε κλειστή και ανοιχτή θέση.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Συμβουλές εξάσκησης</h4>
+        <p>Η <strong>Θεμέλιος</strong> παίζει ξανά τη θεμέλιο όποτε θέλεις. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τις δύο συγχορδίες πάνω στην ίδια θεμέλιο. Στις αναστροφές το <strong>Άκου τη νότα του μπάσου</strong> ξεχωρίζει καθαρά την πιο χαμηλή φωνή. Υπάρχουν επίσης η <strong>Συνεχής επανάληψη</strong>, το <strong>Μόνο ακρόαση</strong> και η <strong>εξέταση κατηγορίας</strong>.</p>
       </div>
     `
   })

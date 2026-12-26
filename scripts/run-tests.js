@@ -1335,7 +1335,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
     "./samples/mascot-metal-hd-bundle.js",
-    ...["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"].map(l => `./knowledge/dist/knowledge-${l}.js`),
+    ...["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
@@ -1394,15 +1394,15 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
   assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
-  for (const lazyLang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
+  for (const lazyLang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.ok(
       indexHtml.includes(`data-lazy-i18n="${lazyLang}" data-lazy-src="i18n/dist/lang-${lazyLang}.js"`),
       `i18n/dist/lang-${lazyLang}.js muss als lazy Platzhalter in index.html stehen`
     );
   }
 
-  // Alle 13 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
-  for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
+  // Alle 14 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
+  for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
   }
 
@@ -1779,7 +1779,7 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
 
   assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
   assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
-  for (const lang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
+  for (const lang of ["fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), "takadimi", `Standard für ${lang} sollte takadimi sein`);
     const modes = [...sb.getRhythmWheelAvailableModes(lang)].map(m => m.id);
     assert.deepEqual(modes, ["takadimi", "count", "kodaly"]);
@@ -2046,7 +2046,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
 
   // Parität aller im Test geladenen Sprachpakete (ohne Laufzeit-Fallback).
-  for (const lang of ["en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
+  for (const lang of ["en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]) {
     const data = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data;
     const rList = data.rhythmInstruments;
     assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
@@ -2091,7 +2091,7 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () 
   assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
 
   const quotesDE = getLex("LAUSCHEBAER_QUOTES");
-  const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
+  const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"];
   for (const lang of langs) {
     const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
     let captured = null;

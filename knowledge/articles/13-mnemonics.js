@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Музичні мнемоніки та підказки",
     "ur": "موسیقی کے یادداشتی جملے اور آسان گر",
     "ar": "وسائل الحفظ الموسيقية وحيل الذاكرة",
-    sv: "Minnesregler för musiken"
+    sv: "Minnesregler för musiken",
+    el: "Μνημονικοί κανόνες"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
     "ur": "دائرہ خمس (Circle of Fifths)، نوٹیشن، کھلے تاروں، انٹرولز اور تال کے لیے مشہور یادداشتی طریقے",
     "ar": "عبارات حفظ كلاسيكية لدائرة الخامسات وقراءة المدرج والأوتار المفتوحة والمسافات والإيقاع",
-    sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm"
+    sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm",
+    el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Мнемоніки & Практика",
     "ur": "یادداشت اور مشق",
     "ar": "وسائل الحفظ والتمرين",
-    sv: "Minnesknep & praktik"
+    sv: "Minnesknep & praktik",
+    el: "Μνήμη και πράξη"
   }),
   render: articleBody(html({
     de: `
@@ -1953,6 +1956,144 @@ registerArticle({
             <h5>Ord som rytmankare &amp; treklangsformeln</h5>
             <p>
               <strong>Säg rytmen i stället för att räkna:</strong><br> • Fjärdedel (♩): <em>”steg”</em> / <em>”te”</em><br> • Två åttondelar (♪♪): <em>”kaf-fe”</em> / <em>”sprin-ga”</em><br> • Åttondelstriol (3 på 1 slag): <em>”a-na-nas”</em> / <em>”jord-gub-be”</em><br> • Fyra sextondelar (4 på 1 slag): <em>”cho-klad-ka-ka”</em> / <em>”äp-pel-ka-ka”</em><br> <strong>Avstånd i treklanger (halvtoner):</strong><br> • <strong>Dur = 4 + 3</strong> (först stor ters, sedan liten ters)<br> • <strong>Moll = 3 + 4</strong> (först liten ters, sedan stor ters)<br> • <strong>Förminskad = 3 + 3</strong> • <strong>Överstigande = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Κόλπα μνήμης και πράξη</span>
+        <h2>Μουσικά κόλπα μνήμης που μένουν για πάντα</h2>
+        <p class="article-lead">
+          Γιατί θυμόμαστε μια αστεία φράση με λιοντάρια και σαύρες σε δέκα δευτερόλεπτα, ενώ μια ξερή λίστα από νότες σβήνει σε πέντε λεπτά; Ο εγκέφαλός μας αγαπά <strong>ζωντανές εικόνες, ιστορίες, ρίμα και ρυθμό</strong>. Εδώ είναι τα πιο χρήσιμα κόλπα μνήμης, προσαρμοσμένα στα ελληνικά ονόματα των νοτών.
+        </p>
+
+        <h3>1. Κύκλος των πεμπτών και σειρά διέσεων και υφέσεων</h3>
+        <p>
+          Οι διέσεις (<strong>♯</strong>) και οι υφέσεις (<strong>♭</strong>) εμφανίζονται στο πεντάγραμμο πάντα με την ίδια σειρά. Και η μία σειρά είναι ο καθρέφτης της άλλης:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Σειρά των διέσεων (♯): Φα – Ντο – Σολ – Ρε – Λα – Μι – Σι</h5>
+            <p>
+              Πες τη ρυθμικά σαν στιχάκι, σε δύο ομάδες:<br> <strong>«Φα – Ντο – Σολ / Ρε – Λα – Μι – Σι»</strong><br> Μείζονες τονικότητες δεξιόστροφα από τη Ντο (0): <strong>Σολ</strong> (1♯), <strong>Ρε</strong> (2♯), <strong>Λα</strong> (3♯), <strong>Μι</strong> (4♯), <strong>Σι</strong> (5♯), <strong>Φα♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Σειρά των υφέσεων (♭): Σι – Μι – Λα – Ρε – Σολ – Ντο – Φα</h5>
+            <p>
+              Είναι η σειρά των διέσεων <strong>ανάποδα</strong>:<br> <strong>«Σι – Μι – Λα – Ρε / Σολ – Ντο – Φα»</strong><br> Μείζονες τονικότητες αριστερόστροφα: <strong>Φα</strong> (1♭), <strong>Σι♭</strong> (2♭), <strong>Μι♭</strong> (3♭), <strong>Λα♭</strong> (4♭), <strong>Ρε♭</strong> (5♭), <strong>Σολ♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Δύο κόλπα για να διαβάζεις αμέσως τον οπλισμό</h4>
+          <ul class="article-steps-list">
+            <li><strong>Με διέσεις (♯):</strong> Η <em>τελευταία δίεση δεξιά</em> είναι πάντα ο <strong>προσαγωγέας (Ti / 7η βαθμίδα)</strong>. Ανέβα <strong>ένα ημιτόνιο</strong> και βρίσκεις τη μείζονα τονικότητα! (Παράδειγμα: τελευταία δίεση = <em>ντο♯</em> → ένα ημιτόνιο πάνω = <strong>Ρε μείζονα</strong>).</li>
+            <li><strong>Με υφέσεις (♭):</strong> Η <em>προτελευταία ύφεση</em> δίνει κατευθείαν το όνομα της μείζονας τονικότητας! (Παράδειγμα: 3 υφέσεις = σι♭, <strong>μι♭</strong>, λα♭ → <strong>Μι♭ μείζονα</strong>. Μόνο η 1♭ = <strong>Φα μείζονα</strong> θέλει να τη θυμάσαι ξεχωριστά).</li>
+            <li><strong>Σχετική ελάσσονα:</strong> Κατέβα <strong>3 ημιτόνια (μια μικρή τρίτη)</strong> από τη θεμέλιο της μείζονας (Ντο μείζονα → Λα ελάσσονα, Σολ μείζονα → Μι ελάσσονα).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Άνοιξε τον διαδραστικό κύκλο των πεμπτών</button>
+        </div>
+
+        <h3>2. Γραμμές και διαστήματα του πενταγράμμου (κλειδί του σολ, του φα και του άλτο)</h3>
+        <p>
+          Διάβαζε τις φράσεις πάντα <strong>από κάτω προς τα πάνω</strong>. Κάθε λέξη αρχίζει όπως η νότα. Όπου συναντάς δύο φορές σ, πρώτη έρχεται η σολ και μετά η σι:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Κλειδί του σολ • 4 διαστήματα: Φα – Λα – Ντο – Μι</strong>
+              <span><em>«<strong>Φ</strong>ίλος <strong>λ</strong>αγός <strong>ντ</strong>ύνεται <strong>μ</strong>όνος»</em> (με διεθνή γράμματα F – A – C – E, η αγγλική λέξη <strong>«FACE»</strong>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Κλειδί του σολ • 5 γραμμές: Μι – Σολ – Σι – Ρε – Φα</strong>
+              <span><em>«<strong>Μ</strong>ια <strong>σ</strong>οφή <strong>σ</strong>αύρα <strong>ρ</strong>ωτά <strong>φ</strong>ίλους»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Κλειδί του φα • 5 γραμμές: Σολ – Σι – Ρε – Φα – Λα</strong>
+              <span><em>«<strong>Σ</strong>οφή <strong>σ</strong>αύρα <strong>ρ</strong>ωτά <strong>φ</strong>ίλο <strong>λ</strong>αγό»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Κλειδί του φα • 4 διαστήματα: Λα – Ντο – Μι – Σολ</strong>
+              <span><em>«<strong>Λ</strong>αγός <strong>ντ</strong>ύνεται <strong>μ</strong>ε <strong>σ</strong>ακάκι»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Τα 3 σημεία προσανατολισμού των κλειδιών (σολ, φα και ντο)</strong>
+              <span>• <strong>Κλειδί του σολ:</strong> Η εσωτερική σπείρα τυλίγεται γύρω από τη 2η γραμμή (<strong>Σολ4</strong>).<br>• <strong>Κλειδί του φα:</strong> Οι δύο τελείες αγκαλιάζουν την 4η γραμμή (<strong>Φα3</strong>).<br>• <strong>Κλειδί του άλτο (του ντο):</strong> Η μεσαία μύτη δείχνει ακριβώς την 3η γραμμή = <strong>μεσαίο ντο (Ντο4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Ανοιχτές χορδές σε κιθάρα, μπάσο, έγχορδα και γιουκαλίλι</h3>
+        <p>
+          Οι χορδές διαβάζονται <strong>από την πιο χαμηλή (πιο χοντρή) στην πιο ψηλή (πιο λεπτή)</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Κιθάρα (6 χορδές: Μι – Λα – Ρε – Σολ – Σι – Μι / E – A – D – G – B – E):</strong> <em>«<strong>Μ</strong>ικρά <strong>λ</strong>ιοντάρια <strong>ρ</strong>ωτούν <strong>σ</strong>υνέχεια <strong>σ</strong>οφές <strong>μ</strong>αϊμούδες»</em>.</li>
+          <li><strong>Ηλεκτρικό μπάσο και κοντραμπάσο (4 χορδές: Μι – Λα – Ρε – Σολ):</strong> <em>«<strong>Μ</strong>ικρά <strong>λ</strong>ιοντάρια <strong>ρ</strong>ωτούν <strong>σ</strong>υνέχεια»</em>, ίδιες με τις τέσσερις χαμηλές χορδές της κιθάρας, κουρδισμένες σε καθαρές τετάρτες.</li>
+          <li><strong>Βιολί (4 χορδές: Σολ – Ρε – Λα – Μι):</strong> Τέσσερις καθαρές πέμπτες προς τα πάνω, ακριβώς όπως στη σειρά των διέσεων μετά το φα και το ντο!</li>
+          <li><strong>Βιόλα και τσέλο (4 χορδές: Ντο – Σολ – Ρε – Λα):</strong> Καθαρές πέμπτες προς τα πάνω με αρχή από το ντο, πάλι ένα κομμάτι από τη σειρά των διέσεων.</li>
+          <li><strong>Γιουκαλίλι (Σολ – Ντο – Μι – Λα / G – C – E – A):</strong> Η χορδή σολ είναι ψηλή. Παραδοσιακά ελέγχεις το κούρδισμα με το αγγλικό τραγουδάκι <em>«My Dog Has Fleas»</em>!</li>
+        </ul>
+
+        <h3>4. Τραγούδια-άγκυρες για διαστήματα (με ήχο)</h3>
+        <p>
+          Δέσε κάθε πήδημα με τις δύο πρώτες νότες ενός τραγουδιού που ξέρεις ήδη απέξω:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή δευτέρα (1 ημ.) και μεγάλη δευτέρα (2 ημ.)</strong>
+              <span>• <strong>Μικρή δευτέρα:</strong> <em>Jaws (θέμα)</em> προς τα πάνω / <em>Για την Ελίζα</em> προς τα κάτω.<br>• <strong>Μεγάλη δευτέρα:</strong> <em>Happy Birthday</em> (νότες 2→3) ή <em>Frère Jacques</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ Μικρή 2α</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Μικρή τρίτη (3 ημ.) και μεγάλη τρίτη (4 ημ.)</strong>
+              <span>• <strong>Μικρή τρίτη:</strong> <em>Greensleeves</em> προς τα πάνω / <em>Hey Jude</em> προς τα κάτω.<br>• <strong>Μεγάλη τρίτη:</strong> <em>Oh When the Saints</em> προς τα πάνω / <em>Summertime</em> προς τα κάτω.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ Μεγ. 3η</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή τετάρτη (5 ημ.) και τρίτονο (6 ημ.)</strong>
+              <span>• <strong>Καθαρή τετάρτη:</strong> <em>Here Comes the Bride</em> (γαμήλιο εμβατήριο) ή <em>Amazing Grace</em>.<br>• <strong>Τρίτονο (αυξ. 4η / ελατ. 5η):</strong> <em>The Simpsons («The Simp-sons»)</em> ή <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Τρίτονο</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Καθαρή πέμπτη (7 ημ.), μεγάλη έκτη (9 ημ.) και οκτάβα (12 ημ.)</strong>
+              <span>• <strong>Καθαρή πέμπτη:</strong> <em>Star Wars (κύριο θέμα)</em> ή <em>Φεγγαράκι μου λαμπρό</em>.<br>• <strong>Μεγάλη έκτη:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Οκτάβα:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Καθ. 5η</button>
+          </div>
+        </div>
+
+        <h3>5. Τρόποι, τρίφωνες και συλλαβές ρυθμού</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>Οι 7 τρόποι με τη σειρά (άσπρα πλήκτρα από ντο ως σι)</h5>
+            <p>
+              <strong><u>Ι</u>ωνικός – <u>Δ</u>ώριος – <u>Φ</u>ρύγιος – <u>Λ</u>ύδιος – <u>Μ</u>ιξολύδιος – <u>Α</u>ιολικός – <u>Λ</u>όκριος</strong><br> Φράση: <em>«<strong>Ι</strong>πποπόταμοι <strong>δ</strong>ίνουν <strong>φ</strong>ιλιά, <strong>λ</strong>αγοί <strong>μ</strong>αζεύουν <strong>ά</strong>σπρα <strong>λ</strong>ουλούδια»</em>.<br> <strong>Χαρακτηριστικές νότες για το αυτί:</strong><br> • Μείζονα + φωτεινή <strong>♯4</strong> = <strong>λύδιος</strong><br> • Μείζονα + μπλουζ <strong>♭7</strong> = <strong>μιξολύδιος</strong><br> • Ελάσσονα + φωτεινή <strong>♮6</strong> = <strong>δώριος</strong><br> • Ελάσσονα + εξωτική <strong>♭2</strong> = <strong>φρύγιος</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Λέξεις για τον ρυθμό και συνταγές για τρίφωνες</h5>
+            <p>
+              <strong>Πες δυνατά τις υποδιαιρέσεις:</strong><br> • Τέταρτο (♩): <em>«Φως»</em> / <em>«Γη»</em><br> • Δύο όγδοα (♪♪): <em>«Μή-λο»</em> / <em>«Τρέ-χω»</em><br> • Τρίηχο ογδόων (3 στον χτύπο): <em>«Θά-λασ-σα»</em> / <em>«Τρί-η-χο»</em><br> • Τέσσερα δέκατα έκτα (4 στον χτύπο): <em>«Σο-κο-λά-τα»</em> / <em>«Πορ-το-κά-λι»</em><br> <strong>Συνταγή για τρίφωνες σε ημιτόνια:</strong><br> • <strong>Μείζονα = 4 + 3</strong> • <strong>Ελάσσονα = 3 + 4</strong><br> • <strong>Ελαττωμένη = 3 + 3</strong> • <strong>Αυξημένη = 4 + 4</strong>
             </p>
           </div>
         </div>

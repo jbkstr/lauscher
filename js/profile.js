@@ -2241,22 +2241,22 @@ function renderCustomThemeContrastReport(report) {
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
       fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", no: "godt lesbar", pl: "dobrze czytelny",
-      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa"
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο"
     }),
     adjusted: tr("angepasst", "adjusted", {
       fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", no: "tilpasset", pl: "dopasowany",
-      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad"
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο"
     }),
     low: tr("schwer lesbar", "hard to read", {
       fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", no: "vanskelig å lese", pl: "słabo czytelny",
-      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa"
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
         fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", no: "Hovedtekst", pl: "Tekst główny",
-        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext"
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο"
       }),
       part: report.mainText
     },
@@ -2264,7 +2264,7 @@ function renderCustomThemeContrastReport(report) {
     {
       label: tr("Statustexte", "Status text", {
         fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", no: "Statustekster", pl: "Teksty statusu",
-        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter"
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης"
       }),
       part: report.statusText
     }
@@ -2290,7 +2290,8 @@ function renderCustomThemeContrastReport(report) {
         uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
         ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
         ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح.",
-        sv: "Huvudtexten syns knappt mot bakgrunden – välj en mörkare eller ljusare färg."
+        sv: "Huvudtexten syns knappt mot bakgrunden – välj en mörkare eller ljusare färg.",
+        el: "Το κύριο κείμενο μόλις ξεχωρίζει από το φόντο. Διάλεξε πιο σκούρο ή πιο ανοιχτό χρώμα."
       }
     ));
   }
@@ -2308,13 +2309,14 @@ function renderCustomThemeContrastReport(report) {
         uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
         ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
         ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك.",
-        sv: "Lauscher justerar automatiskt textfärger med för låg kontrast så att texten går att läsa. Ytorna behåller din färg."
+        sv: "Lauscher justerar automatiskt textfärger med för låg kontrast så att texten går att läsa. Ytorna behåller din färg.",
+        el: "Ο Lauscher προσαρμόζει αυτόματα τα χρώματα κειμένου με μικρή αντίθεση, ώστε να διαβάζονται. Οι επιφάνειες κρατούν το χρώμα σου."
       }
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
     fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", no: "Lesbarhet", pl: "Czytelność",
-    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet"
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα"
   });
   wrap.innerHTML = `
     <div class="theme-contrast-head">${escapeHtml(heading)}</div>
@@ -3800,7 +3802,8 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
     uk: "Остаточно скинути",
     ur: "مستقل طور پر ری سیٹ کریں",
     ar: "إعادة التعيين نهائياً",
-    sv: "Återställ permanent"
+    sv: "Återställ permanent",
+    el: "Οριστική επαναφορά"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3813,7 +3816,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3834,7 +3837,8 @@ function armProfileResetConfirm() {
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
         ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
         ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى.",
-        sv: "Vill du verkligen återställa profilen? Namn, framsteg, provhistorik, milstolpar och egna teman försvinner – det går inte att ångra. Tips: spara först profilen med ”Säkerhetskopiera profil” ovan."
+        sv: "Vill du verkligen återställa profilen? Namn, framsteg, provhistorik, milstolpar och egna teman försvinner – det går inte att ångra. Tips: spara först profilen med ”Säkerhetskopiera profil” ovan.",
+        el: "Θέλεις σίγουρα να επαναφέρεις το προφίλ; Όνομα, πρόοδος, ιστορικό εξετάσεων, ορόσημα και δικά σου θέματα θα χαθούν, και αυτό δεν αναιρείται. Συμβουλή: κράτα πρώτα αντίγραφο με το «Αντίγραφο προφίλ» πιο πάνω."
       }
     );
   }
@@ -3941,7 +3945,8 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
     uk: "Остаточно видалити все",
     ur: "سب کچھ مستقل طور پر حذف کریں",
     ar: "حذف كل شيء نهائياً",
-    sv: "Radera allt permanent"
+    sv: "Radera allt permanent",
+    el: "Οριστική διαγραφή όλων"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3955,7 +3960,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3980,7 +3985,8 @@ function armAppResetConfirm() {
         uk: "Справді видалити все? Налаштування, теми й профіль буде втрачено – це не можна скасувати. Порада: спершу збережи профіль у Профіль → Резервна копія.",
         ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ ← بیک اپ میں اپنا پروفائل محفوظ کریں۔",
         ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي.",
-        sv: "Vill du verkligen radera allt? Inställningar, teman och din profil försvinner – det går inte att ångra. Tips: säkerhetskopiera först profilen under Konto → Säkerhetskopiering."
+        sv: "Vill du verkligen radera allt? Inställningar, teman och din profil försvinner – det går inte att ångra. Tips: säkerhetskopiera först profilen under Konto → Säkerhetskopiering.",
+        el: "Θέλεις σίγουρα να τα διαγράψεις όλα; Ρυθμίσεις, θέματα και το προφίλ σου θα χαθούν, και αυτό δεν αναιρείται. Συμβουλή: κράτα πρώτα αντίγραφο του προφίλ σου στον λογαριασμό → «Αντίγραφο και επαναφορά προφίλ»."
       }
     );
   }

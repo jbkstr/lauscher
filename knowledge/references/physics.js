@@ -2972,5 +2972,232 @@ registerRenderers("physics", {
       </div>
     </article>
   `;
+},
+  el: function renderPhysicsReferenceHTML_EL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Πώς γεννιέται ο ήχος</span>
+        <span class="k-ratio-chip">περίπου 343 m/s</span>
+      </div>
+      <h4>Από τον αέρα που πάλλεται στην ημιτονοειδή καμπύλη</h4>
+      <p>
+        Χτύπα μια χορδή κιθάρας ή μουρμούρισε κάτι: κάτι πηγαινοέρχεται γρήγορα. Αυτές οι μικρές δονήσεις σπρώχνουν τα μόρια του αέρα και στέλνουν ένα κύμα πίεσης στον χώρο, με ταχύτητα περίπου <strong>343 μέτρα το δευτερόλεπτο</strong>. Όταν το κύμα φτάσει στο αυτί σου, το τύμπανο πάλλεται ακριβώς στον ίδιο ρυθμό και ο εγκέφαλός σου το κάνει μουσική.
+      </p>
+      <p>
+        Φαντάσου μια κούνια που πηγαινοέρχεται ομαλά, χωρίς τραντάγματα: αν σχεδιάσεις αυτή την απαλή κίνηση στον χρόνο, παίρνεις ένα <strong>ημιτονοειδές κύμα</strong>. Είναι το πιο καθαρό δομικό υλικό της φύσης, <strong>μία μόνο συχνότητα</strong> χωρίς τίποτα άλλο. Τα πραγματικά όργανα πάλλονται με πιο σύνθετα σχήματα, γιατί ανακατεύουν πολλά κύματα μαζί.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Καθαρό ημίτονο (1 συχνότητα)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Ομαλή καμπύλη σε σχήμα S χωρίς γωνίες. Ακούγεται καθαρό και ουδέτερο, σαν διαπασών ή απαλό σφύριγμα.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Πραγματικός ήχος (θεμέλιος + αρμονικοί)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Πολλά ημιτονοειδή κύματα ενώνονται. Αυτές οι κορυφές και οι κοιλάδες δίνουν σε κάθε όργανο τη φωνή του.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = ταχύτητα</strong>
+          <span>Τα <code>65 Hz</code> (το χαμηλό <code>Ντο2</code>) πάλλονται 65 φορές το δευτερόλεπτο, ένα κύμα αέρα με μήκος <strong>5,24 μέτρα</strong>! Στα <code>440 Hz</code> (<code>Λα4</code>) το κύμα έχει μήκος μόλις <strong>78 εκατοστά</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Οκτάβα = διπλάσια ταχύτητα</strong>
+          <span>Το αυτί σου ακούει αναλογίες, όχι σκέτα Hz: τα πηδήματα <code>220 → 440 Hz</code> (+220 Hz) και <code>440 → 880 Hz</code> (+440 Hz) μοιάζουν με ακριβώς το ίδιο βήμα, 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Πλάτος = ένταση</strong>
+          <span>Το πόσο δυνατά σπρώχνει το κύμα (ντεσιμπέλ, dB) ορίζει την ένταση, χωρίς να αλλάζει καθόλου το ύψος.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Σχήμα κύματος = ηχόχρωμα</strong>
+          <span>Ομαλό κύμα = απαλό, σαν φλάουτο. Κοφτερό κύμα = αιχμηρό και φωτεινό, σαν τρομπέτα ή κιθάρα με παραμόρφωση.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Άκου: πηδήματα οκτάβας και σχήματα κύματος στο Ντο4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Καθαρό ημίτονο</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Τρίγωνο (πιο απαλό)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Πριονωτό (κοφτερό)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Το φάσμα συχνοτήτων</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Ηχητικό αποτύπωμα: τι υπάρχει πραγματικά μέσα σε μια νότα;</h4>
+      <p>
+        Αν ένα πιάνο και μια κιθάρα παίξουν το ίδιο <code>Ντο4</code>, τα ξεχωρίζεις αμέσως, αν και το βασικό ύψος είναι ίδιο! Το μυστικό είναι το <strong>φάσμα συχνοτήτων</strong>: κάθε πραγματικός ήχος είναι ολόκληρη παρέα από ημιτονοειδή κύματα που ηχούν μαζί.
+      </p>
+      <p>
+        Φαντάσου το φάσμα (σαν τις μπάρες EQ σε μια εφαρμογή μουσικής) ως ακτινογραφία του ήχου: τελείως αριστερά βρίσκεται η θεμέλιος (<code>1×</code>) και προς τα δεξιά οι πιο γρήγοροι αρμονικοί της (<code>2×</code> ως <code>10×</code>). Διάλεξε από κάτω έναν ήχο, για να δεις και να ακούσεις τη συνταγή του:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Καθαρό ημίτονο:</strong> Μία μόνο μοναχική μπάρα στο 1×, κανένας αρμονικός. Ακούγεται πολύ καθαρό, σχεδόν αποστειρωμένο, χωρίς ψηλότερες συχνότητες να το χρωματίζουν.">▶ Ημίτονο (Ντο4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Πιάνο (δείγμα):</strong> Δυνατή θεμέλιος με στρογγυλούς χαμηλούς αρμονικούς, που σβήνουν απαλά προς τα πάνω. Έτσι αποκτά το πιάνο το γεμάτο, ζεστό του σώμα.">▶ Δείγμα πιάνου (Ντο4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Κιθάρα (δείγμα):</strong> Οι χορδές που τσιμπάς έχουν αισθητά περισσότερη ενέργεια στις μεσαίες και ψηλές μπάρες. Εκεί ζει το φωτεινό σκάσιμο της πενιάς.">▶ Δείγμα κιθάρας (Ντο4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Έγχορδα (δείγμα):</strong> Το δοξάρι τροφοδοτεί συνεχώς ακόμη και τους ψηλούς αρμονικούς (6×–10×). Έτσι γεννιέται η μεταξένια λάμψη που περνά αβίαστα μέσα από κάθε μίξη.">▶ Δείγμα εγχόρδων (Ντο4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Καθαρό ημίτονο:</strong> Μία μόνο μοναχική μπάρα στο 1×, κανένας αρμονικός. Ακούγεται πολύ καθαρό, σχεδόν αποστειρωμένο, χωρίς ψηλότερες συχνότητες να το χρωματίζουν.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Υπομπάσα και μπάσα (20 – 250 Hz)</strong>
+          <span>Kick, γραμμές μπάσου, χαμηλό θεμέλιο. Μακριά κύματα που συχνά τα νιώθεις στο στήθος πριν τα ακούσεις συνειδητά.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Μεσαία και ζεστασιά (250 Hz – 2 kHz)</strong>
+          <span>Φωνή, σώμα του πιάνου, συγχορδίες κιθάρας. Εδώ χτίζεται η πληρότητα. Με υπερβολή ακούγεται σαν μέσα από κουτί.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Παρουσία και δάγκωμα (2 – 6 kHz)</strong>
+          <span>Σύμφωνα («τ», «κ»), κλικ της πένας, σκάσιμο του snare. Εδώ το ανθρώπινο αυτί είναι ιδιαίτερα ευαίσθητο.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Αέρας και λάμψη (6 – 20 kHz)</strong>
+          <span>Θρόισμα των πιατινιών, ανάσα της φωνής, λεπτή λάμψη ως το πάνω όριο της ανθρώπινης ακοής.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Διαδραστικό εργαστήριο κυμάτων</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Παύση κύματος</button>
+      </div>
+      <h4>Δες ζωντανά πώς ενώνονται δύο κύματα</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Οι διακεκομμένες γραμμές δείχνουν <strong>1 πλήρη κύκλο της θεμελίου (πράσινο)</strong>. Από κάτω είναι η <strong>2η νότα (πορτοκαλί)</strong> και το ίχνος 3 στο κάτω μέρος σχεδιάζει ζωντανά το <strong>κοινό τους κύμα</strong>, όπως φτάνει στο τύμπανο του αυτιού σου.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_EL["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Οκτάβα (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Πέμπτη (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Τετάρτη (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">Μεγ. τρίτη (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">Μικρή τρίτη (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">Μεγ. έκτη (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Τρίτονο (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">Μικρή δευτέρα (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Η κλίμακα της φύσης</span>
+        <span class="k-ratio-chip">1× ως 12× η θεμέλιος</span>
+      </div>
+      <h4>Στάσιμα κύματα και η σειρά των αρμονικών (1ος–12ος)</h4>
+      <p>
+        Κράτα μια χορδή κιθάρας και από τις δύο άκρες και χτύπα τη: οι άκρες μένουν ακίνητες, γι’ αυτό η χορδή πάλλεται ολόκληρη, αλλά ΚΑΙ σε δύο μισά (2× πιο γρήγορα), σε τρίτα (3× πιο γρήγορα), σε τέταρτα (4×)… Μία μόνο νότα κρύβει λοιπόν μέσα της ολόκληρη σειρά από αρμονικούς!
+      </p>
+      <p>
+        Πάτησε τα πλακίδια από κάτω! Πρόσεξε τις μοβ νότες <strong>7</strong> και <strong>11</strong> (το γνωστό «Alphorn-Fa»): βρίσκονται ακριβώς <em>ανάμεσα</em> στα πλήκτρα του πιάνου, ακατέργαστοι φυσικοί αρμονικοί.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_EL.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Αρμονικός #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Γιατί η μείζονα ακούγεται τόσο γειωμένη:</strong> Οι αρμονικοί <strong>4 : 5 : 6</strong> σχηματίζουν από μόνοι τους μια φωτεινή μείζονα συγχορδία ήδη χαμηλά στη σειρά. Μια καθαρή ελάσσονα κρύβεται πολύ πιο ψηλά, στο <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_EL.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Όλη η σειρά (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Πυρήνας μείζονας (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Πυρήνας ελάσσονας (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Διακροτήματα</span>
+        <span class="k-ratio-chip">Διαφορά σε Hz = παλμοί/δευτ.</span>
+      </div>
+      <h4>Κύματα που τρεμοπαίζουν: κούρδισμα χορδών με το αυτί</h4>
+      <p>
+        Παίξε δύο χορδές κουρδισμένες σχεδόν ίδια: οι κορυφές των κυμάτων για λίγο συμπίπτουν (διπλάσια δύναμη) και μετά συγκρούονται ανάποδα (πιο σιγά). Αυτός ο αργός παλμός «ουά-ουά-ουά» λέγεται <strong>διακρότημα</strong>. Οι παλμοί που ακούς σε κάθε δευτερόλεπτο είναι ακριβώς η <strong>διαφορά σε Hz</strong> ανάμεσα στις νότες. Μόλις κουρδίσουν, το τρεμόπαιγμα εξαφανίζεται!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ακίνητο)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 παλμοί/δευτ.)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · γρήγορο τρέμουλο)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · τραχιά τριβή)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Κούρδισμα και ο συμβιβασμός του πιάνου</span>
+        <span class="k-ratio-chip">Διαφορά +23,5 σεντς</span>
+      </div>
+      <h4>Γιατί κανένα πιάνο στον κόσμο δεν είναι «απόλυτα καθαρό»</h4>
+      <p>
+        Ένα παράξενο παιχνίδι των μαθηματικών: αν στοιβάξεις 12 φυσικές πέμπτες (3:2), ξεπερνάς τις 7 οκτάβες κατά περίπου <strong>23,5 σεντς</strong>! Αν κουρδίσεις ένα πιάνο απόλυτα καθαρά για τη Ντο μείζονα, μακρινές τονικότητες όπως η Φα♯ μείζονα ακούγονται οδυνηρά ξεκούρδιστες.
+      </p>
+      <p>
+        Η έξυπνη λύση πίσω από τη σημερινή μουσική είναι το <strong>συγκερασμένο κούρδισμα</strong>: η οκτάβα χωρίζεται σε 12 απολύτως ίσα μικρά βήματα. Έτσι κάθε τραγούδι λειτουργεί σε κάθε τονικότητα, αν και η μεγάλη τρίτη του πιάνου (ντο–μι) είναι <strong>14 σεντς πιο ψηλή</strong> από τη φυσική. Σύγκρινε το θεωρητικό φυσικό κούρδισμα με αληθινά δείγματα πιάνου από το στούντιο:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Φυσικό κούρδισμα (5:4)</h5>
+          <p>Κανένα διακρότημα. Οι νότες λιώνουν η μία μέσα στην άλλη, αλλά δεν λειτουργεί καθαρά σε όλες τις τονικότητες:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Φυσική τρίτη (5:4 · ακίνητη)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Φυσική τρίφωνη Ντο μείζονα</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Πιάνο / συγκερασμένο (+14 ct)</h5>
+          <p>Αληθινά δείγματα πιάνου: απαλό τρεμόπαιγμα, παίζεται καθαρά και στις 12 τονικότητες:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Τρίτη στο πιάνο (δείγμα Ντο4 + Μι4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Ντο μείζονα στο πιάνο (δείγμα)</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

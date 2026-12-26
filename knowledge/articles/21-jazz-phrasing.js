@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Джазове фразування та свінг",
     "ur": "جاز فریزنگ اور سوئنگ",
     "ar": "صياغة الجاز والسوينغ",
-    sv: "Jazzfrasering och swing"
+    sv: "Jazzfrasering och swing",
+    el: "Φρασεολογία της τζαζ και σουίνγκ"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Акордові звуки, хроматичні підходи, синкопи та рівні й свінгові восьмі",
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
     "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ",
-    sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar"
+    sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar",
+    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή σουίνγκ όγδοα"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Джаз і мелодія",
     "ur": "جاز اور دھن",
     "ar": "الجاز واللحن",
-    sv: "Jazz & melodi"
+    sv: "Jazz & melodi",
+    el: "Τζαζ και μελωδία"
   }),
   render: articleBody(html({
     de: `
@@ -348,6 +351,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Samma fras: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Bara swingmelodin</button>
           <p><strong>Viktigt i praktiken:</strong> Förhållandet 2:1 som används här (som en triol av fjärdedel och åttondel) är en förenklad övningsvariant för gehörsträningen. I riktig jazz är swing inget stelt rutnät. Beroende på tempo, stil och uttryck blir den lättare, mer avslappnad eller skarpare. I diktatet noterar du samma skrivna åttondelar i båda fallen.</p>
+        </div>
+      </div>`,
+    el: `
+      <div class="article-body">
+        <h2>Νότες της συγχορδίας και νότες-στόχοι</h2>
+        <p class="article-lead">Μια γραμμή της τζαζ σπάνια περιπλανιέται τυχαία στην κλίμακα. Στοχεύει σε νότες-άγκυρες της αρμονίας που ακούγονται καθαρά, κυρίως στην τρίτη και την εβδόμη. Όταν ένα μοτίβο πάνω από Cmaj7 καταλήγει στη μεγάλη εβδόμη σι, ακούς αμέσως αυτό το αλάνθαστο χρώμα της τζαζ.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Μοτίβο πάνω από Cmaj7 (νότα-στόχος σι)</button>
+          <p>Πιάσε πρώτα την αρχική νότα και μετά πρόσεξε σε ποια νότα της συγχορδίας ηρεμεί η φράση.</p>
+        </div>
+        <h3>Χρωματικές νότες προσέγγισης και συγκοπές</h3>
+        <p>Για να οδηγήσουν πιο έντονα σε μια νότα-στόχο, οι μουσικοί βάζουν συχνά ακριβώς πριν μια νότα έξω από την κλίμακα, ένα ημιτόνιο δίπλα, όπως φα♯ προς σολ ή μι♭ προς μι. Οι γραμμές της τζαζ αγαπούν επίσης τονισμούς στα off-beat (στα «και») που δένονται με τον επόμενο χτύπο. Αυτές οι συγκοπές δίνουν στη μελωδία ώθηση.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Συγκοπή και χρωματική προσέγγιση</button>
+        <h3>Φράσεις πάνω από ii–V–I</h3>
+        <p>Στη διαδοχή Dm7 – G7 – Cmaj7 οι νότες-οδηγοί ενώνονται με ημιτόνιο: η φα (η εβδόμη της G7) λύνεται ομαλά προς τα κάτω στη μι (την τρίτη της Cmaj7). Αν στην υπαγόρευση ακολουθείς και τις αλλαγές συγχορδιών, ακούς πολύ πιο εύκολα αυτές τις νότες-στόχους.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Ίσια φράση πάνω από ii–V–I</button>
+        <h3>Ίσια όγδοα και όγδοα swing: ίδια γραφή, άλλη αίσθηση</h3>
+        <p>Στην τζαζ τα όγδοα swing γράφονται σχεδόν πάντα ως κανονικά ίσια όγδοα. Η χαρακτηριστική αίσθηση μακρύ–κοντό γεννιέται στο παίξιμο, μέσα σε κάθε χτύπο. Παύσεις, συζεύξεις διαρκείας, διαστολές και συνοδεία μένουν ρυθμικά σταθερές.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Ίδια φράση: ίσια</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Ίδια φράση: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Μόνο η μελωδία σε swing</button>
+          <p><strong>Για την πράξη:</strong> Η αναλογία 2:1 που χρησιμοποιούμε εδώ (όπως ένα τέταρτο και ένα όγδοο τρίηχου) είναι ένα απλό μοντέλο για την εξάσκηση της ακοής. Στη ζωντανή τζαζ το swing δεν είναι ποτέ άκαμπτο πλέγμα. Ανάλογα με το τέμπο, το ύφος και τη φράση ακούγεται πιο ελαφρύ, πιο βαθύ ή πιο ίσιο. Στην υπαγόρευση γράφεις και στις δύο περιπτώσεις τα ίδια ακριβώς όγδοα.</p>
         </div>
       </div>`
   }))

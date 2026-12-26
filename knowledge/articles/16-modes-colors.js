@@ -18,7 +18,8 @@ registerArticle({
     "uk": "Чому дорійський лад звучить як Сантана?",
     "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
     "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
-    sv: "Varför låter dorisk som Santana?"
+    sv: "Varför låter dorisk som Santana?",
+    el: "Γιατί ο δώριος θυμίζει Santana;"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -33,7 +34,8 @@ registerArticle({
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
     "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
     "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
-    sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston"
+    sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston",
+    el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -48,7 +50,8 @@ registerArticle({
     "uk": "Лади й звукове забарвлення",
     "ur": "موڈز اور آواز کا رنگ",
     "ar": "الأنماط ولون الصوت",
-    sv: "Modus & klangfärg"
+    sv: "Modus & klangfärg",
+    el: "Τρόποι και ηχόχρωμα"
   }),
   render: articleBody(html({
     de: `
@@ -1204,6 +1207,95 @@ registerArticle({
             <li><strong>Bestäm först dur eller moll:</strong> Tersen över grundtonen halverar genast urvalet.</li>
             <li><strong>Slå på grundtonsmattan:</strong> Över en liggande grundton hör du karaktärstonens friktion mycket tydligare.</li>
             <li><strong>Nynna med på grundtonen:</strong> Lägg märke till vilken ton som känns ”främmande men vacker”. Det är nästan alltid karaktärstonen.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Ακούγοντας τρόπους</span>
+        <h2>Επτά χρώματα από τις ίδιες επτά νότες</h2>
+        <p class="article-lead">
+          Παίξε στο πιάνο μόνο τα άσπρα πλήκτρα, μία φορά από ντο ως ντο και μία από ρε ως ρε. Είναι ακριβώς οι ίδιες νότες, κι όμως το ένα ακούγεται σαν παιδικό τραγούδι και το άλλο σαν το <em>«Oye Como Va»</em> του Santana. Ο λόγος: όταν μετακινείται η θεμέλιος, μετακινείται μαζί και το σπίτι, και τα ημιτόνια πέφτουν σε άλλα σημεία. Αυτό δίνει σε κάθε τρόπο το χρώμα του.
+        </p>
+
+        <h3>Το κόλπο: σύγκρινε πάντα με μείζονα ή ελάσσονα</h3>
+        <p>
+          Κανείς δεν αποστηθίζει επτά κλίμακες με το αυτί. Ένα εξασκημένο αυτί κάνει δύο ερωτήσεις: <strong>Η συγχορδία του σπιτιού ακούγεται μείζονα ή ελάσσονα;</strong> Και μετά: <strong>Ποια μία νότα διαφέρει από τη συνηθισμένη μείζονα ή ελάσσονα;</strong> Αυτή η νότα λέγεται <strong>χαρακτηριστική νότα</strong> και είναι όλη η προσωπικότητα του τρόπου.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Λύδιος = μείζονα με ♯4</h5>
+            <p>Η υψωμένη τετάρτη σηκώνει τη μείζονα από το έδαφος: αιωρείται, γεμάτη θαυμασμό, κινηματογραφική. Τυπική στη μουσική ταινιών του John Williams, στο θέμα των <em>The Simpsons</em> και στον Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Χαρακτηριστική στροφή</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Vamp I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Μιξολύδιος = μείζονα με ♭7</h5>
+            <p>Η χαμηλωμένη εβδόμη κάνει τη μείζονα γήινη, χαλαρή και ροκ, χωρίς τον πιεστικό προσαγωγέα. Την ακούς στο <em>«Sweet Home Alabama»</em>, στο <em>«Norwegian Wood»</em> και σε αμέτρητα ριφ της ροκ και της φολκ.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Χαρακτηριστική στροφή</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Δώριος = ελάσσονα με ♮6</h5>
+            <p>Η μεγάλη έκτη φωτίζει την ελάσσονα: κουλ, γκρουβάτη, με λίγη ελπίδα. Από αυτήν ζουν το <em>«Oye Como Va»</em>, το <em>«So What»</em> του Miles Davis και το <em>«Scarborough Fair»</em>.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Χαρακτηριστική στροφή</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Vamp i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Φρύγιος = ελάσσονα με ♭2</h5>
+            <p>Η χαμηλωμένη δευτέρα ακριβώς πάνω από τη θεμέλιο ακούγεται σκοτεινή, ισπανική και απειλητική. Το φλαμένκο και τα ριφ του metal τη λατρεύουν.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Χαρακτηριστική στροφή</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Γείτονες με μία μόνο διαφορά</h3>
+        <p>Τα περισσότερα μπερδέματα γίνονται ανάμεσα σε δύο τρόπους που διαφέρουν σε μία νότα. Άκου τα ζευγάρια το ένα μετά το άλλο, πάντα με αρχή από ντο:</p>
+        <p><strong>Ιωνικός ↔ λύδιος:</strong> μόνο η τετάρτη (φα ή φα♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Ντο ιωνικός</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Ντο λύδιος</button>
+        </div>
+        <p><strong>Ιωνικός ↔ μιξολύδιος:</strong> μόνο η εβδόμη (σι ή σι♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Ντο ιωνικός</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Ντο μιξολύδιος</button>
+        </div>
+        <p><strong>Αιολικός ↔ δώριος:</strong> μόνο η έκτη (λα♭ ή λα)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Ντο αιολικός</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Ντο δώριος</button>
+        </div>
+        <p><strong>Αιολικός ↔ φρύγιος:</strong> μόνο η δευτέρα (ρε ή ρε♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Ντο αιολικός</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Ντο φρύγιος</button>
+        </div>
+
+        <h3>Από το φωτεινό στο σκοτεινό</h3>
+        <p>
+          Αν βάλεις τους επτά τρόπους στη σειρά με βάση το πόσες νότες είναι χαμηλωμένες σε σχέση με τον λύδιο, παίρνεις μια σκάλα από τον πιο φωτεινό στον πιο σκοτεινό ήχο: <strong>λύδιος → ιωνικός → μιξολύδιος → δώριος → αιολικός → φρύγιος → λόκριος</strong>. Κάθε βήμα προς τα δεξιά χαμηλώνει ακριβώς μία νότα. Ο λόκριος βρίσκεται στο τέλος: με την ελαττωμένη πέμπτη του δεν έχει σταθερή συγχορδία-σπίτι και εμφανίζεται σχεδόν μόνο στο metal και στην τζαζ.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Στην αναφορά για τους τρόπους →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Συμβουλές για τις ασκήσεις με τους τρόπους</h4>
+          <ul class="article-steps-list">
+            <li><strong>Πρώτα αποφάσισε μείζονα ή ελάσσονα:</strong> Η τρίτη πάνω από τη θεμέλιο κόβει αμέσως τις επιλογές στη μέση.</li>
+            <li><strong>Βάλε το χαλί θεμέλιου:</strong> Πάνω από μια κρατημένη θεμέλιο ακούς πολύ πιο καθαρά κάθε τριβή της χαρακτηριστικής νότας.</li>
+            <li><strong>Μουρμούρισε τη θεμέλιο:</strong> Πρόσεξε ποια νότα σου φαίνεται «ξένη, αλλά όμορφη». Σχεδόν πάντα είναι η χαρακτηριστική νότα.</li>
           </ul>
         </div>
       </div>

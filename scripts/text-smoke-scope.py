@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALL_LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]
+ALL_LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el"]
 STRESS_LANGS = ["de", "fr", "pl", "uk", "ar", "ur"]
 ALL_GROUPS = ["main", "welcome", "tools", "knowledge", "knowledge-detail", "legal", "categories", "exams",
               "paths", "account", "settings", "modals", "exercise"]
@@ -66,7 +66,7 @@ I18N_GROUPS = {
     "achievements": ["account"],
     "notation-terms": ["knowledge-detail", "exercise"],
 }
-LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|no|sv)"?\s*:')
+LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|no|sv|el)"?\s*:')
 
 
 def git(*args):

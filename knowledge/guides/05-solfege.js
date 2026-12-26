@@ -16,7 +16,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "uk": "Як це працює • Сольфеджіо",
     "ur": "طریقہ کار • سولفیج (سرگم)",
     "ar": "كيف يعمل • الصولفيج",
-    sv: "Guide • Solfège"
+    sv: "Guide • Solfège",
+    el: "Οδηγός • Σολφέζ"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -31,7 +32,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "uk": "Як працює функціональне сольфеджіо",
     "ur": "عملی سولفیج کیسے کام کرتا ہے",
     "ar": "كيف يعمل الصولفيج الوظيفي",
-    sv: "Så fungerar solfègeträningen"
+    sv: "Så fungerar solfègeträningen",
+    el: "Πώς λειτουργεί το λειτουργικό σολφέζ"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -46,7 +48,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "uk": "Релятивне сольфеджіо (рухоме Do) формує відносний слух у мажорі та мінорі: ти вчишся впізнавати кожен ступінь ладу (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te або цифри) за його унікальним тяжінням у тональності.",
     "ur": "Movable-Do سولفیج میجر اور مائنر دونوں میں نسبتی سماعت تعمیر کرتا ہے: آپ کلید کے اندر ہر درجے (Do–Ti، Do–Re–Me–Fa–Sol–Le–Te یا نمبرز) کو اس کے مخصوص کھنچاؤ سے پہچاننا سیکھتے ہیں۔",
     "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم.",
-    sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten."
+    sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten.",
+    el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα."
   }),
   sections: html({
     de: `
@@ -398,6 +401,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Hjälpmedel, sjung med, skrivsätt &amp; prov</h4>
         <p>Högst upp bjuder <strong>Sjung med</strong> (med nynnpaus om du vill) in dig att sjunga tillbaka till Do, och till höger ändrar du <strong>tempo (BPM)</strong>. Ovanför klaviaturen finns <strong>tonartsknappen</strong> (spelar tonikaackordet i dur eller moll), <strong>Tonika (Do)</strong> och <strong>Tonen igen</strong>. Längst ner upprepar <strong>slingknappen</strong> måltonen var tredje sekund, och <strong>Bara lyssna</strong> ger lösningen automatiskt med upplösning. Mellan <strong>stavelser</strong> och <strong>skalsteg</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) växlar du i <strong>appinställningarna</strong>, där även automatisk fortsättning finns. <strong>Kategoriprovet</strong> testar dur, moll, halvor, dur &amp; moll omväxlande och din egen tonart.</p>
+      </div>
+    `,
+    el: `
+      <h3>Πώς λειτουργεί κάθε γύρος</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Πτώση για προσανατολισμό:</strong> Μια σύντομη διαδοχή βάζει το αυτί σου στην τονικότητα, <code>I – vi – IV – V</code> σε μείζονα ή <code>i – VI – iv – V</code> σε ελάσσονα.</li>
+        <li><strong>2. Βαθμίδα-στόχος:</strong> Μετά από μικρή παύση ακούς μία μεμονωμένη βαθμίδα από την ενεργή περιοχή της κλίμακας.</li>
+        <li><strong>3. Παίξε τη στα πλήκτρα:</strong> Μόνο οι ενεργές νότες έχουν ετικέτα (μείζονα: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, ελάσσονα: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> ή προαιρετικά <em>αριθμοί βαθμίδων</em>), με ένα πλήκτρο περιθώριο σε κάθε πλευρά. Τα ανενεργά πλήκτρα μένουν θαμπά.</li>
+        <li><strong>4. Σιωπηλά λάθη και φυσική λύση:</strong> Τα λάθος πλήκτρα σημειώνονται χωρίς ήχο, ώστε να μένει καθαρή η τονική σου μνήμη. Το σωστό πλήκτρο ανάβει και παίζει τον δρόμο πίσω στο σπίτι (<code>Do–Fa</code> προς τα κάτω, <code>Sol–Ti/Te</code> προς τα πάνω).</li>
+      </ul>
+
+      <h3>Τραγούδησε βαθμίδες</h3>
+      <p>Εδώ τραγουδάς εσύ: μετά την πτώση εμφανίζεται μια βαθμίδα και την πετυχαίνεις με τη φωνή σου. Ο Lauscher ακούει από το μικρόφωνο.</p>
+
+      <h3>Μείζονα, ελάσσονα και δική σου τονικότητα (σειρά επιπέδων)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Επίπεδα 1 και 2: Μισή κλίμακα (4 νότες):</strong> Ήρεμη αρχή με μόνο 4 ενεργά πλήκτρα, πρώτα το κάτω μισό <code>Do–Fa</code>, μετά το πάνω μισό <code>Sol–Do</code>, σταθερά σε <code>Ντο μείζονα</code> ή <code>Ντο ελάσσονα</code>.</li>
+        <li><strong>Επίπεδα 3 και 4: Ολόκληρη κλίμακα (1 οκτάβα):</strong> Και οι 7 βαθμίδες, σταθερά σε <code>Ντο μείζονα</code> / <code>Ντο ελάσσονα</code> (επίπεδο 3) ή σε μία τυχαία τονικότητα για όλο τον γύρο (επίπεδο 4).</li>
+        <li><strong>Επίπεδα 5 και 6: Πολλές οκτάβες:</strong> Οι βαθμίδες-στόχοι πηδούν σε πιο χαμηλές ή πιο ψηλές οκτάβες, σταθερά σε <code>Ντο μείζονα</code> / <code>Ντο ελάσσονα</code> (επίπεδο 5) ή σε μία τυχαία τονικότητα (επίπεδο 6).</li>
+        <li><strong>Επίπεδα 7 και 8: Αλλαγές τονικότητας:</strong> Κάθε λυμένη ερώτηση οδηγεί σε νέα τονικότητα, πρώτα μέσα σε 1 οκτάβα (επίπεδο 7) και μετά σε πολλές (επίπεδο 8).</li>
+        <li><strong>Μείζονα και ελάσσονα ισότιμα:</strong> Όλα τα επίπεδα υπάρχουν και σε μείζονα και σε φυσική ελάσσονα.</li>
+        <li><strong>Δική σου τονικότητα (μείζονα και ελάσσονα):</strong> Διάλεξε ελεύθερα μείζονα ή ελάσσονα, μία από τις 12 τονικότητες (ή τυχαία), περιοχή κλίμακας (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>ολόκληρη κλίμακα</code>) και οκτάβες, πριν ξεκινήσεις ή όποτε θέλεις από το σήμα πάνω δεξιά στην άσκηση.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Βοήθειες, τραγούδι, ετικέτες και εξέταση</h4>
+        <p>Επάνω το <strong>Τραγούδα μαζί</strong> (με προαιρετική παύση για μουρμούρισμα) σε καλεί να γυρίσεις με τη φωνή στο Do / 1. Δίπλα βρίσκονται τα <strong>BPM</strong>. Πάνω από τα πλήκτρα έχεις το <strong>σήμα τονικότητας</strong> (πάτησέ το για να ακούσεις την τρίφωνη της τονικής), <strong>Τονική (Do)</strong> και <strong>Η νότα ξανά</strong>. Κάτω, η <strong>Συνεχής επανάληψη</strong> παίζει τη νότα-στόχο κάθε 3 δευτερόλεπτα και το <strong>Μόνο ακρόαση</strong> αποκαλύπτει και λύνει αυτόματα. Στις <strong>Ρυθμίσεις εφαρμογής</strong> αλλάζεις όποτε θέλεις ανάμεσα σε <strong>συλλαβές</strong> και <strong>αριθμούς</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) και βάζεις το <strong>Αυτόματα επόμενο</strong>. Η <strong>εξέταση κατηγορίας</strong> υπάρχει για μείζονα, ελάσσονα, μισές κλίμακες, μείζονα και ελάσσονα ανάμεικτα ή τη δική σου τονικότητα.</p>
       </div>
     `
   })
