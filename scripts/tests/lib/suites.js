@@ -24,7 +24,7 @@ const SUITES = {
     files: ["css/*.css", "index.html"]
   },
   "guards-i18n": {
-    title: "i18n-Platzhalter, Template-Reste & Typografie (10 Sprachen)",
+    title: "i18n-Platzhalter, Template-Reste & Typografie (12 Sprachen)",
     files: ["i18n.js", "i18n/*.js", "legal.js"]
   },
   "guards-knowledge": {
@@ -264,6 +264,10 @@ const SUITES = {
   "tab-bass": {
     title: "Bass im Tab – Auswahl, vier Saiten, Bassphrasen, Klang, Fehlergedächtnis, Links und Mixe",
     files: ["js/tab-read.js", "js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/homework.js", "js/practice-mix.js", "js/categories-notation.js", "js/state.js"]
+  },
+  "piano-comping": {
+    title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
+    files: ["js/piano-comping.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
   },
   "tab-path": {
     title: "Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und Wege zu Griffbrett und Wissen – Beispiele, Schritte, Instrument, Grenzen",

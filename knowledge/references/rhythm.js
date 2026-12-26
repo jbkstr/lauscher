@@ -1494,5 +1494,134 @@ registerRenderers("rhythm", {
       </div>
     </article>
   `;
+},
+  sv: function renderRhythmReferenceHTML_SV() {
+  return `
+    <!-- 1. Puls & Taktarten -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Puls &amp; taktarter</span>
+        <span class="k-ratio-chip">Metrum</span>
+      </div>
+      <h4>Det som håller ihop ett musikstycke inifrån</h4>
+      <p>
+        Nästan all musik har ett jämnt hjärtslag, <strong>pulsen (beat)</strong>. Hur snabbt pulsen slår anges av <strong>tempot i BPM</strong> (<em>beats per minute</em>, slag per minut). En <strong>taktart</strong> samlar slagen i återkommande grupper, oftast hörbart på den betonade <strong>ettan</strong>.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4-takt (standarden)</strong>
+          <span>Fyra fjärdedelar per takt (<strong>1</strong>–2–3–4). Hemmet för nästan all pop, rock, hiphop och funk.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4-takt (valstakt)</strong>
+          <span>Tre fjärdedelar per takt (<strong>1</strong>–2–3). Svängande och cirklande (<em>An der schönen blauen Donau</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8-takt (gungande takt)</strong>
+          <span>Sex åttondelar i två snabba tregrupper (<strong>1</strong>-2-3-<strong>4</strong>-5-6). Idealisk för episka ballader (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4-takt (udda metrum)</strong>
+          <span>En kombination av 3 + 2 (eller 2 + 3), känd från jazzklassikern <em>Take Five</em> och temat ur <em>Mission: Impossible</em>.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4-takt</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4-vals</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ Gungande 6/8-takt</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4-takt (3+2)</button>
+      </div>
+    </article>
+
+    <!-- 2. Notenwerte & Unterteilungen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Notvärden &amp; underdelningar</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Hur ett enda hjärtslag delas upp</h4>
+      <p>
+        Medan den djupa bastrumman håller exakt samma grundpuls kan slagen däremellan delas upp allt finare (<strong>underdelning</strong>). En <strong>punktering</strong> (en punkt efter noten) förlänger dessutom dess värde med exakt hälften. Så uppstår typiska ”lång-kort”-motiv.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Helnoter &amp; halvnoter:</strong> Klingande ytor som hålls i 4 respektive 2 slag.</li>
+        <li><strong>Fjärdedelar:</strong> Exakt 1 ton per grundslag (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Åttondelar:</strong> 2 jämna slag per puls (<em>1-och – 2-och</em>).</li>
+        <li><strong>Trioler:</strong> 3 jämna slag på samma tid (<em>1-tri-ol – 2-tri-ol</em>).</li>
+        <li><strong>Sextondelar:</strong> 4 snabba slag per puls (<em>1-e-och-a</em>), motorn i funk och i hiphopens hi-hat.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Fjärdedelar (1x)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Åttondelar (2x)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Trioler (3x)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Sextondelar (4x)</button>
+      </div>
+    </article>
+
+    <!-- 3. Das Rhythmus-Rad (interaktiv) -->
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Rytmhjulet</span>
+        <span class="k-ratio-chip">9 figurer · 1 slag</span>
+      </div>
+      <h4>Upplev alla underdelningar över samma puls</h4>
+      <p>
+        I mitten går den konstanta fjärdedelspulsen. Tryck på en figur i ytterringen för att höra den över samma puls utan avbrott, eller starta <strong>autoturen</strong> medurs.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <!-- 4. Backbeat, Synkope & Swing -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove &amp; timing</span>
+        <span class="k-ratio-chip">På slaget eller offbeat</span>
+      </div>
+      <h4>Varför samma 4/4-takt kan svänga helt olika</h4>
+      <p>
+        Om ett stycke marscherar stelt eller genast får dig att nicka med huvudet beror på var accenterna sitter:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Marsch eller backbeat (2 &amp; 4)</h5>
+          <p>Betonar virveltrumman <strong>1 &amp; 3</strong> blir det en tung marsch. Så fort virveln flyttar till <strong>2 &amp; 4</strong> (<em>backbeat</em>) blir det modern pop, rock &amp; soul!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marsch (1 &amp; 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Synkop &amp; swing / shuffle</h5>
+          <p>En <strong>synkop</strong> flyttar accenter till det obetonade ”och” (offbeat). I <strong>swing</strong> spelas åttondelarna ojämnt och fjädrande (cirka 2:1 i stället för 1:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Synkoperat groove</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingkänsla</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Polyrhythmik & Song-Anker -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Polyrytmik &amp; låtar att minnas</span>
+        <span class="k-ratio-chip">3 mot 2</span>
+      </div>
+      <h4>Två tidslager samtidigt + kända låtexempel</h4>
+      <p>
+        I <strong>polyrytmik</strong> ligger två motsatta pulsraster ovanpå varandra samtidigt, oftast <strong>3 mot 2</strong> (träblocket räknar till 3 medan bastrumman lägger 2 jämna slag på samma tid). Minns du klangens fysik? Exakt samma förhållande <code>3:2</code> låter som tonavstånd som en ren kvint!
+      </p>
+      <div class="k-meta-box">
+        <strong>Kom ihåg taktarter med kända låtar:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4-takt:</strong> ”We Will Rock You” (Queen) • ”Billie Jean” (Michael Jackson)</li>
+          <li><strong>3/4-takt:</strong> ”Piano Man” (Billy Joel) • klassisk wienervals</li>
+          <li><strong>6/8-takt:</strong> ”Nothing Else Matters” (Metallica) • ”We Are the Champions” (Queen)</li>
+          <li><strong>5/4-takt:</strong> ”Take Five” (Dave Brubeck) • ”Mission: Impossible”</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Lyssna på polyrytmen ”3 mot 2”</button>
+      </div>
+    </article>
+  `;
 }
 });

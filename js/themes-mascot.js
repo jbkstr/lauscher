@@ -518,7 +518,7 @@ const CUSTOM_THEME_TEMPLATES = {
     borderStrong: "rgba(61, 64, 91, 0.22)"
   },
   "waldlichtung-dark": {
-    bgBase: "#212329", surfaceWhite: "#2B2E36", surfaceWarm: "#343842", surfaceHover: "#3F4451",
+    bgBase: "#191C21", surfaceWhite: "#272B32", surfaceWarm: "#343842", surfaceHover: "#3F4451",
     raccoonDark: "#ECEDF3", raccoonMid: "#B8BDCB",
     sage: "#385E4C", sageStrong: "#8FD7B0",
     peach: "#6B4737", peachStrong: "#FFC099",
@@ -1057,7 +1057,8 @@ function notifyStorageSaveFailed() {
       tr: "Ayarlar kaydedilemedi – depolama alanı dolu veya engelli. Profilini “Profili yedekle” ile yedekle.",
       uk: "Не вдалося зберегти налаштування – сховище заповнене або заблоковане. Збережи профіль через «Зберегти профіль».",
       ur: "سیٹنگز محفوظ نہیں ہو سکیں – اسٹوریج بھرا ہوا یا بند ہے۔ „پروفائل محفوظ کریں“ سے اپنا پروفائل محفوظ کریں۔",
-      ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي»."
+      ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي».",
+      sv: "Inställningarna kunde inte sparas – lagringen är full eller blockerad. Spara din profil via ”Säkerhetskopiera profil”."
     }
   ), "error", 6500);
 }
@@ -1136,8 +1137,8 @@ const THEME_PALETTE_META = {
       wave3: "#3D405B"
     },
     dark: {
-      bg: "#212329",
-      swatches: ["#212329", "#385E4C", "#6B4737", "#4B4173"],
+      bg: "#191C21",
+      swatches: ["#191C21", "#385E4C", "#6B4737", "#4B4173"],
       grid: "rgba(236, 237, 243, 0.22)",
       zeroLine: "rgba(236, 237, 243, 0.12)",
       track1Label: "#8FD7B0",

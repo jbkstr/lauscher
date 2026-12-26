@@ -14,7 +14,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "1. Entonasyon Nedir?",
     "uk": "1. Що таке інтонація?",
     "ur": "1. انٹونیشن کیا ہے؟",
-    "ar": "1. ما هو التنغيم (ضبط الطبقة)؟"
+    "ar": "1. ما هو التنغيم (ضبط الطبقة)؟",
+    sv: "1. Vad är intonation?"
   }),
   sec1Chip: text({
     "de": "Cent & Feinabstimmung",
@@ -28,7 +29,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Cent ve ince ayar",
     "uk": "Центи й точність висоти",
     "ur": "سینٹس اور باریک سُر",
-    "ar": "السنت والضبط الدقيق"
+    "ar": "السنت والضبط الدقيق",
+    sv: "Cent & finstämning"
   }),
   sec1Title: text({
     "de": "Mehr als „richtig oder falsch“ – die Kunst des exakten Treffens",
@@ -42,7 +44,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "“Doğru ya da yanlış”tan fazlası — notayı tam yerinden yakalama sanatı",
     "uk": "Більше ніж «правильно чи неправильно» — мистецтво чистого звучання",
     "ur": "صرف ”درست یا غلط“ نہیں — سُر کو عین مرکز پر لگانے کا فن",
-    "ar": "أكثر من «صح أو خطأ» — فنّ إصابة النغمة بدقّة تامّة"
+    "ar": "أكثر من «صح أو خطأ» — فنّ إصابة النغمة بدقّة تامّة",
+    sv: "Mer än ”rätt eller fel” – konsten att träffa tonen rent"
   }),
   sec1Lead: text({
     "de": "<strong>Intonation</strong> bedeutet, einen Ton nicht nur ungefähr, sondern im Klangzusammenhang exakt sauber zu treffen – bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen messen Musiker:innen in <strong>Cent</strong>: 100 Cent sind genau ein Halbton, 1.200 Cent eine Oktave.",
@@ -56,7 +59,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "<strong>Entonasyon</strong>, bir notayı tek başına değil müzikal bağlam içinde — temel sese, akora veya topluluğa göre — tertemiz tutturmak demektir. İnce perde sapmaları <strong>cent</strong> ile ölçülür: 100 cent bir yarım sese, 1.200 cent bir oktava eşittir.",
     "uk": "<strong>Інтонація</strong> — це точне потрапляння у висоту звука в музичному контексті: відносно тоніки, акорду чи ансамблю, а не ізольовано. Мікровідхилення музиканти вимірюють у <strong>центах</strong>: 100 центів дорівнюють одному півтону, а 1 200 центів — октаві.",
     "ur": "<strong>انٹونیشن</strong> کا مطلب ہے کسی سُر کو تنہا نہیں بلکہ موسیقی کے سیاق میں — بنیادی سُر، کورڈ یا گروپ کے ساتھ — بالکل صاف لگانا۔ سُر کے باریک فرق کو <strong>سینٹس</strong> میں ناپا جاتا ہے: <span dir=\"ltr\">100 cents</span> ایک نیم سُر اور <span dir=\"ltr\">1,200 cents</span> ایک آکٹیو کے برابر ہوتے ہیں۔",
-    "ar": "يعني <strong>التنغيم</strong> إصابة النغمة بنقاء داخل السياق الموسيقي — نسبةً إلى نغمة أساس أو تآلف أو فرقة، لا بمعزل عنها. يقيس الموسيقيون الانحرافات الدقيقة بوحدة <strong>السنت</strong>: <span dir=\"ltr\">100 cents</span> تساوي نصف بُعد، و<span dir=\"ltr\">1,200 cents</span> تساوي أوكتافاً كاملاً."
+    "ar": "يعني <strong>التنغيم</strong> إصابة النغمة بنقاء داخل السياق الموسيقي — نسبةً إلى نغمة أساس أو تآلف أو فرقة، لا بمعزل عنها. يقيس الموسيقيون الانحرافات الدقيقة بوحدة <strong>السنت</strong>: <span dir=\"ltr\">100 cents</span> تساوي نصف بُعد، و<span dir=\"ltr\">1,200 cents</span> تساوي أوكتافاً كاملاً.",
+    sv: "<strong>Intonation</strong> betyder att träffa en tonhöjd exakt i sitt musikaliska sammanhang: i förhållande till en grundton, ett ackord eller en ensemble och inte bara för sig. Musiker mäter små avvikelser i <strong>cent</strong>: 100 cent är en halvton och 1 200 cent är en oktav."
   }),
   sec1LeftTitle: text({
     "de": "Zu tief (flat, − Cent)",
@@ -70,7 +74,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Pes (alçak, − cent)",
     "uk": "Нижче (занижено, − центи)",
     "ur": "نیچا (فلیٹ، <span dir=\"ltr\">− cents</span>)",
-    "ar": "منخفض (فلات، <span dir=\"ltr\">− cents</span>)"
+    "ar": "منخفض (فلات، <span dir=\"ltr\">− cents</span>)",
+    sv: "För lågt (flat, − cent)"
   }),
   sec1LeftText: text({
     "de": "Klingt matt, schwer oder „hängend“. Im Chor, bei Streichern und Bläsern passiert das oft bei sinkender Körperspannung oder in absteigenden Linien.",
@@ -84,7 +89,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Mat, ağır ya da “sarkık” duyulur. Koro, yaylılar ve nefeslilerde genellikle nefes desteği düştüğünde veya inen cümlelerde ortaya çıkar.",
     "uk": "Звучить тьмяно, важко або «просідає». У хорі, струнних і духових це часто трапляється при ослабленні опори чи у низхідних лініях.",
     "ur": "دھندلا، بوجھل یا ”ڈھلتا ہوا“ لگتا ہے۔ کورس، تار والے اور پھونک والے سازوں میں یہ اکثر سانس کا سہارا کم ہونے یا اترتی دھنوں میں ہوتا ہے۔",
-    "ar": "يبدو باهتاً أو ثقيلاً أو «هابطاً». يحدث كثيراً في الكورال والوتريات وآلات النفخ عند ضعف دعم النفس أو في الجمل الهابطة."
+    "ar": "يبدو باهتاً أو ثقيلاً أو «هابطاً». يحدث كثيراً في الكورال والوتريات وآلات النفخ عند ضعف دعم النفس أو في الجمل الهابطة.",
+    sv: "Låter matt, tungt eller ”hängande”. I kör, stråk och blås händer det oftast när andningsstödet tappar kraft eller i fallande linjer."
   }),
   sec1RightTitle: text({
     "de": "Zu hoch (sharp, + Cent)",
@@ -98,7 +104,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Tiz (yüksek, + cent)",
     "uk": "Вище (завищено, + центи)",
     "ur": "اونچا (شارپ، <span dir=\"ltr\">+ cents</span>)",
-    "ar": "مرتفع (شارب، <span dir=\"ltr\">+ cents</span>)"
+    "ar": "مرتفع (شارب، <span dir=\"ltr\">+ cents</span>)",
+    sv: "För högt (sharp, + cent)"
   }),
   sec1RightText: text({
     "de": "Klingt eng, gedrückt oder schrill. Entsteht häufig bei zu viel Druck, Luft oder Anspannung – besonders in hohen Lagen und bei lauten Stellen.",
@@ -112,7 +119,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Sıkışık, gergin ya da keskin duyulur. Çoğunlukla fazla baskı, hava veya kas gerginliğinden kaynaklanır — özellikle tiz bölgede ve yüksek seslerde.",
     "uk": "Звучить затиснуто, напружено або різко. Часто виникає через надмірний тиск, напругу чи подачу повітря — особливо у високому регістрі та на форте.",
     "ur": "تنگ، دبا ہوا یا تیز لگتا ہے۔ عموماً زیادہ دباؤ، ہوا یا کھنچاؤ سے پیدا ہوتا ہے — خاص طور پر اونچے رجسٹر اور بلند آواز میں۔",
-    "ar": "يبدو مشدوداً أو ضيّقاً أو حادّاً. ينتج غالباً عن فرط الضغط أو التوتر أو دفع الهواء — خصوصاً في الطبقات العالية والمقاطع القوية."
+    "ar": "يبدو مشدوداً أو ضيّقاً أو حادّاً. ينتج غالباً عن فرط الضغط أو التوتر أو دفع الهواء — خصوصاً في الطبقات العالية والمقاطع القوية.",
+    sv: "Låter pressat, ansträngt eller vasst. Beror ofta på för mycket spänning, lufttryck eller greppkraft, särskilt i högt läge och starka partier."
   }),
   sec1BtnFlat: text({
     "de": "▶ Zu tief (−25 ct)",
@@ -126,7 +134,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Pes (−25 ct)",
     "uk": "▶ Нижче (−25 ct)",
     "ur": "▶ نیچا (<span dir=\"ltr\">−25 ct</span>)",
-    "ar": "▶ منخفض (<span dir=\"ltr\">−25 ct</span>)"
+    "ar": "▶ منخفض (<span dir=\"ltr\">−25 ct</span>)",
+    sv: "▶ För lågt (−25 ct)"
   }),
   sec1BtnClean: text({
     "de": "▶ Sauber (0 ct)",
@@ -140,7 +149,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Temiz (0 ct)",
     "uk": "▶ Чисто (0 ct)",
     "ur": "▶ صاف (<span dir=\"ltr\">0 ct</span>)",
-    "ar": "▶ مضبوط (<span dir=\"ltr\">0 ct</span>)"
+    "ar": "▶ مضبوط (<span dir=\"ltr\">0 ct</span>)",
+    sv: "▶ Rent (0 ct)"
   }),
   sec1BtnSharp: text({
     "de": "▶ Zu hoch (+25 ct)",
@@ -154,7 +164,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Tiz (+25 ct)",
     "uk": "▶ Вище (+25 ct)",
     "ur": "▶ اونچا (<span dir=\"ltr\">+25 ct</span>)",
-    "ar": "▶ مرتفع (<span dir=\"ltr\">+25 ct</span>)"
+    "ar": "▶ مرتفع (<span dir=\"ltr\">+25 ct</span>)",
+    sv: "▶ För högt (+25 ct)"
   }),
   sec2Tag: text({
     "de": "2. Schwebungen hören",
@@ -168,7 +179,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "2. Vurumları (Dalgalanmayı) Duymak",
     "uk": "2. Слухаємо биття",
     "ur": "2. آواز کی دھڑکنیں (بیٹنگ) سننا",
-    "ar": "2. سماع النبضات الصوتية"
+    "ar": "2. سماع النبضات الصوتية",
+    sv: "2. Hör svävningar"
   }),
   sec2Chip: text({
     "de": "Akustischer Kompass",
@@ -182,7 +194,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Akustik pusula",
     "uk": "Акустичний компас",
     "ur": "سمعی قطب نما",
-    "ar": "البوصلة السمعية"
+    "ar": "البوصلة السمعية",
+    sv: "Akustisk kompass"
   }),
   sec2Title: text({
     "de": "Warum das Ohr Verstimmungen als „Wabern“ spürt",
@@ -196,7 +209,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Kulak akortsuzluğu neden “dalgalanma” olarak hisseder?",
     "uk": "Чому вухо відчуває неточність як «коливання»",
     "ur": "کان بے سُرے پن کو ”لہرانے“ کی طرح کیوں محسوس کرتا ہے؟",
-    "ar": "لماذا تشعر الأذن بعدم الضبط كـ «تموّج»؟"
+    "ar": "لماذا تشعر الأذن بعدم الضبط كـ «تموّج»؟",
+    sv: "Varför örat upplever orena toner som ett ”vibrerande”"
   }),
   sec2Lead: text({
     "de": "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz. Wie schnell, hängt auch von der Tonhöhe ab: Bei a¹ (440 Hz) ergeben 30 Cent etwa 8 Schwebungen pro Sekunde, 10 Cent etwa 2,5 – eine Oktave tiefer nur halb so viele.",
@@ -210,7 +224,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "İki ses birbirine göre azıcık akortsuz olduğunda ses dalgaları sırayla birbirini güçlendirir ve zayıflatır; buna <strong>vurum (beating)</strong> denir. Sapma büyüdükçe titreşim hızlanır. Nota temiz noktaya yaklaştıkça dalgalanma yavaşlar ve dingin bir parıltıda kaybolur. Hız perdeye de bağlıdır: La4'te (440 Hz) 30 sent saniyede yaklaşık 8, 10 sent yaklaşık 2,5 vurum verir; bir oktav peste bunun yarısı.",
     "uk": "Коли два звуки трохи розстроєні один відносно одного, їхні хвилі почергово підсилюються і гасять одна одну — виникає ритмічна пульсація, яку називають <strong>биттям</strong>. Чим більше відхилення, тим швидше мерехтіння. Коли звук стає на чисте місце, хвилі сповільнюються і зникають у спокійному резонансі. Швидкість залежить і від висоти: на A4 (440 Гц) 30 центів дають близько 8 биттів за секунду, 10 центів – близько 2,5, а октавою нижче – удвічі менше.",
     "ur": "جب دو سُر آپس میں ذرا سے بے سُرے ہوں تو ان کی موجیں باری باری ایک دوسرے کو تیز اور مدہم کرتی ہیں — اس تال دار تھرتھراہٹ کو <strong>بیٹنگ (دھڑکن)</strong> کہتے ہیں۔ فرق جتنا زیادہ ہو، کپکپاہٹ اتنی ہی تیز ہوتی ہے۔ سُر کے عین درست جگہ پہنچتے ہی لہرانا سست ہو کر پُرسکون چمک میں غائب ہو جاتا ہے۔ رفتار سُر کی بلندی پر بھی منحصر ہے: A4 (440 Hz) پر 30 سینٹ تقریباً 8 دھڑکنیں فی سیکنڈ اور 10 سینٹ تقریباً 2.5 دیتے ہیں — ایک آکٹیو نیچے اس کا آدھا۔",
-    "ar": "عندما تنحرف نغمتان قليلاً إحداهما عن الأخرى، تتعزّز موجتاهما وتضعفان بالتناوب، فيظهر نبض إيقاعي يُعرف بـ <strong>النبضات (Beating)</strong>. كلّما زاد الانحراف تسارع الارتجاف؛ وحين تستقرّ النغمة في مكانها الصحيح يبطؤ التموّج حتى يختفي في صفاء هادئ. وتتوقف السرعة أيضاً على الطبقة: عند A4 (440 Hz) يعطي انحراف 30 سنتاً نحو 8 نبضات في الثانية، و10 سنتات نحو 2.5 — وفي الأوكتاف الأدنى نصف ذلك."
+    "ar": "عندما تنحرف نغمتان قليلاً إحداهما عن الأخرى، تتعزّز موجتاهما وتضعفان بالتناوب، فيظهر نبض إيقاعي يُعرف بـ <strong>النبضات (Beating)</strong>. كلّما زاد الانحراف تسارع الارتجاف؛ وحين تستقرّ النغمة في مكانها الصحيح يبطؤ التموّج حتى يختفي في صفاء هادئ. وتتوقف السرعة أيضاً على الطبقة: عند A4 (440 Hz) يعطي انحراف 30 سنتاً نحو 8 نبضات في الثانية، و10 سنتات نحو 2.5 — وفي الأوكتاف الأدنى نصف ذلك.",
+    sv: "När två toner är lite ostämda mot varandra förstärker och släcker ljudvågorna varandra omväxlande. Då uppstår en rytmisk pulsering som kallas <strong>svävning</strong>. Ju längre ifrån varandra tonerna ligger, desto snabbare vibrerar det. Närmar sig tonen rätt läge blir vågorna långsammare och försvinner i en lugn klang. Hastigheten beror också på tonhöjden: vid A4 (440 Hz) ger 30 cent ungefär 8 svävningar i sekunden och 10 cent ungefär 2,5. En oktav lägre är det bara hälften så många."
   }),
   sec2Facts: [
     {
@@ -226,7 +241,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "±30–35 ct (belirgin)",
         "uk": "±30–35 ct (помітно)",
         "ur": "<span dir=\"ltr\">±30–35 ct</span> (واضح)",
-        "ar": "<span dir=\"ltr\">±30–35 ct</span> (واضح)"
+        "ar": "<span dir=\"ltr\">±30–35 ct</span> (واضح)",
+        sv: "±30–35 ct (tydligt)"
       }),
       desc: text({
         "de": "Schnelles, unruhiges Flirren – leicht zu hören und ideal für den Einstieg.",
@@ -240,7 +256,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Hızlı ve huzursuz titreme — duyması kolaydır, başlangıç için idealdir.",
         "uk": "Швидке, неспокійне мерехтіння — легко розпізнати й ідеально для початку.",
         "ur": "تیز، بے چین تھرتھراہٹ — سننے میں آسان اور آغاز کے لیے بہترین۔",
-        "ar": "ارتجاف سريع وقلق — سهل التمييز ومثالي للبداية."
+        "ar": "ارتجاف سريع وقلق — سهل التمييز ومثالي للبداية.",
+        sv: "Snabbt, oroligt vibrerande. Lätt att upptäcka och perfekt att börja med."
       })
     },
     {
@@ -256,7 +273,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "±15–20 ct (orta)",
         "uk": "±15–20 ct (середньо)",
         "ur": "<span dir=\"ltr\">±15–20 ct</span> (درمیانہ)",
-        "ar": "<span dir=\"ltr\">±15–20 ct</span> (متوسط)"
+        "ar": "<span dir=\"ltr\">±15–20 ct</span> (متوسط)",
+        sv: "±15–20 ct (medel)"
       }),
       desc: text({
         "de": "Klar hörbares Pulsieren wie ein sanftes Tremolo über dem Klang.",
@@ -270,7 +288,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Sesin üzerinde yumuşak bir tremolo gibi net biçimde duyulan nabız.",
         "uk": "Чітка пульсація, схожа на м’яке тремоло поверх звучання.",
         "ur": "آواز کے اوپر ہلکے ٹریمولو جیسی واضح دھڑکن۔",
-        "ar": "نبض مسموع بوضوح يشبه تريمولو ناعماً فوق الصوت."
+        "ar": "نبض مسموع بوضوح يشبه تريمولو ناعماً فوق الصوت.",
+        sv: "Tydlig pulsering, som ett mjukt tremolo ovanpå klangen."
       })
     },
     {
@@ -286,7 +305,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "±5–10 ct (ince)",
         "uk": "±5–10 ct (тонко)",
         "ur": "<span dir=\"ltr\">±5–10 ct</span> (باریک)",
-        "ar": "<span dir=\"ltr\">±5–10 ct</span> (دقيق)"
+        "ar": "<span dir=\"ltr\">±5–10 ct</span> (دقيق)",
+        sv: "±5–10 ct (fint)"
       }),
       desc: text({
         "de": "Langsames, träges Wogen – der Feinbereich für Chor, Orchester und Studio.",
@@ -300,7 +320,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Yavaş, sakin dalgalanma — koro, orkestra ve stüdyo için hassas bölge.",
         "uk": "Повільне, плавне коливання — зона точності для хору, оркестру й студії.",
         "ur": "سست، نرم لہر — کورس، آرکسٹرا اور اسٹوڈیو کی باریک حد۔",
-        "ar": "تموّج بطيء وهادئ — نطاق الدقّة للجوقة والأوركسترا والاستوديو."
+        "ar": "تموّج بطيء وهادئ — نطاق الدقّة للجوقة والأوركسترا والاستوديو.",
+        sv: "Långsamt, trögt böljande. Precisionsområdet för kör, orkester och studio."
       })
     },
     {
@@ -316,7 +337,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "0 ct (oturmuş)",
         "uk": "0 ct (влучно)",
         "ur": "<span dir=\"ltr\">0 ct</span> (پوری طرح بیٹھا ہوا)",
-        "ar": "<span dir=\"ltr\">0 ct</span> (مستقر تماماً)"
+        "ar": "<span dir=\"ltr\">0 ct</span> (مستقر تماماً)",
+        sv: "0 ct (på plats)"
       }),
       desc: text({
         "de": "Ruhiges Leuchten und spürbare Resonanz – der Ton „rastet ein“.",
@@ -330,7 +352,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Sakin parlaklık ve açık rezonans — ses adeta “yerine oturur”.",
         "uk": "Спокійне сяйво й відкритий резонанс — звук «стає на місце».",
         "ur": "پُرسکون چمک اور کھلی گونج — سُر گویا ”اپنی جگہ بیٹھ جاتا ہے“۔",
-        "ar": "إشراق هادئ ورنين مفتوح — «تستقر» النغمة في موضعها."
+        "ar": "إشراق هادئ ورنين مفتوح — «تستقر» النغمة في موضعها.",
+        sv: "Lugn strålglans och öppen resonans. Tonen ”klickar på plats”."
       })
     }
   ],
@@ -346,7 +369,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Hızlı vurum (+30 ct)",
     "uk": "▶ Швидке биття (+30 ct)",
     "ur": "▶ تیز دھڑکن (<span dir=\"ltr\">+30 ct</span>)",
-    "ar": "▶ نبض سريع (<span dir=\"ltr\">+30 ct</span>)"
+    "ar": "▶ نبض سريع (<span dir=\"ltr\">+30 ct</span>)",
+    sv: "▶ Snabbt vibrerande (+30 ct)"
   }),
   sec2BtnSlow: text({
     "de": "▶ Langsames Wogen (+10 ct)",
@@ -360,7 +384,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Yavaş dalgalanma (+10 ct)",
     "uk": "▶ Повільне коливання (+10 ct)",
     "ur": "▶ سست لہر (<span dir=\"ltr\">+10 ct</span>)",
-    "ar": "▶ تموّج بطيء (<span dir=\"ltr\">+10 ct</span>)"
+    "ar": "▶ تموّج بطيء (<span dir=\"ltr\">+10 ct</span>)",
+    sv: "▶ Långsamt böljande (+10 ct)"
   }),
   sec2BtnLocked: text({
     "de": "▶ Eingerastet (0 ct)",
@@ -374,7 +399,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Yerine oturmuş (0 ct)",
     "uk": "▶ Чисто на місці (0 ct)",
     "ur": "▶ بالکل صاف (<span dir=\"ltr\">0 ct</span>)",
-    "ar": "▶ مستقر تماماً (<span dir=\"ltr\">0 ct</span>)"
+    "ar": "▶ مستقر تماماً (<span dir=\"ltr\">0 ct</span>)",
+    sv: "▶ På plats (0 ct)"
   }),
   sec3Tag: text({
     "de": "3. Reine vs. gleichstufige Stimmung",
@@ -388,7 +414,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "3. Doğal Akort vs. Eşit Tampereman",
     "uk": "3. Чистий стрій vs. рівномірна темперація",
     "ur": "3. خالص سُر بمقابلہ مساوی ٹیمپرامینٹ",
-    "ar": "3. الضبط الخالص مقابل التعديل المتساوي"
+    "ar": "3. الضبط الخالص مقابل التعديل المتساوي",
+    sv: "3. Ren eller liksvävande stämning"
   }),
   sec3Chip: text({
     "de": "Warum 5 : 4 einrastet",
@@ -402,7 +429,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "5 : 4 neden oturur?",
     "uk": "Чому 5 : 4 «клацає»",
     "ur": "<span dir=\"ltr\">5 : 4</span> کیوں بیٹھتا ہے",
-    "ar": "لماذا تستقر نسبة <span dir=\"ltr\">5 : 4</span>"
+    "ar": "لماذا تستقر نسبة <span dir=\"ltr\">5 : 4</span>",
+    sv: "Varför 5 : 4 klickar på plats"
   }),
   sec3Title: text({
     "de": "Im Akkord klingt „rein“ anders als am Klavier",
@@ -416,7 +444,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Akorda “temiz” tınlamak piyanodan farklıdır",
     "uk": "В акорді «чисто» звучить інакше, ніж на фортепіано",
     "ur": "کورڈ میں ”صاف“ سُر پیانو سے مختلف سنائی دیتا ہے",
-    "ar": "في التآلف، «المضبوط» يختلف صوته عن البيانو"
+    "ar": "في التآلف، «المضبوط» يختلف صوته عن البيانو",
+    sv: "I ett ackord låter ”rent” annorlunda än på pianot"
   }),
   sec3Lead: text({
     "de": "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong> (jeder Halbton genau 100 Cent), damit alle 24 Tonarten gleichermaßen funktionieren. Stimmen, Streicher und Bläser können jeden Ton flexibel anpassen und stimmen Akkorde <strong>rein</strong>, sodass sich die Obertöne ohne Schwebung treffen:",
@@ -430,7 +459,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Piyano, 24 tonun tamamının eşit çalışması için <strong>eşit tampereman</strong> kullanır (her yarım ses tam 100 cent). İnsan sesi, yaylılar ve nefesliler her notayı anlık ayarlayabilir; akorları doğuşkanların vurumsuz örtüştüğü <strong>doğal (saf) entonasyonla</strong> tınlatır:",
     "uk": "Фортепіано використовує <strong>рівномірно темперований стрій</strong> (кожний півтон рівно 100 центів), щоб усі 24 тональності звучали однаково. Голоси, струнні й духові можуть гнучко підлаштовувати кожен звук і будують акорди в <strong>чистому строї</strong>, де обертони збігаються без биття:",
     "ur": "پیانو <strong>مساوی ٹیمپرامینٹ</strong> استعمال کرتا ہے (ہر نیم سُر پورا <span dir=\"ltr\">100 cents</span>) تاکہ تمام 24 سکیلز یکساں چلیں۔ آواز، تار والے اور پھونک والے ساز ہر سُر کو براہِ راست سنوار سکتے ہیں اور کورڈز کو <strong>خالص انٹونیشن</strong> میں بجاتے ہیں تاکہ اوورٹونز بغیر دھڑکن کے مل جائیں:",
-    "ar": "يعتمد البيانو <strong>التعديل المتساوي</strong> (كل نصف بُعد يساوي <span dir=\"ltr\">100 cents</span> تماماً) لتعمل السلالم الـ 24 بالتساوي. أمّا الصوت البشري والوتريات وآلات النفخ فتستطيع تعديل كل نغمة حيّاً وضبط التآلفات بـ <strong>الضبط الخالص</strong> حتى تتطابق التوافقيات بلا نبضات:"
+    "ar": "يعتمد البيانو <strong>التعديل المتساوي</strong> (كل نصف بُعد يساوي <span dir=\"ltr\">100 cents</span> تماماً) لتعمل السلالم الـ 24 بالتساوي. أمّا الصوت البشري والوتريات وآلات النفخ فتستطيع تعديل كل نغمة حيّاً وضبط التآلفات بـ <strong>الضبط الخالص</strong> حتى تتطابق التوافقيات بلا نبضات:",
+    sv: "Ett piano är <strong>liksvävande</strong> stämt (varje halvton är exakt 100 cent), så att alla 24 tonarter fungerar lika bra. Röster, stråkar och blåsare kan justera varje ton i stunden och stämma ackord i <strong>ren stämning</strong>, så att övertonerna möts utan svävningar:"
   }),
   sec3Ratios: [
     {
@@ -446,7 +476,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Oktav (2 : 1)",
         "uk": "Октава (2 : 1)",
         "ur": "آکٹیو (<span dir=\"ltr\">2 : 1</span>)",
-        "ar": "الأوكتاف (<span dir=\"ltr\">2 : 1</span>)"
+        "ar": "الأوكتاف (<span dir=\"ltr\">2 : 1</span>)",
+        sv: "Oktav (2 : 1)"
       }),
       offset: "0 ct",
       desc: text({
@@ -461,7 +492,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "İki sistemde de birebir aynı — tamamen sakin, açık ve sürtünmesiz.",
         "uk": "Однакова в обох системах — абсолютно спокійна, відкрита й без тертя.",
         "ur": "دونوں نظاموں میں بالکل ایک جیسا — مکمل پُرسکون، کھلا اور بے رگڑ۔",
-        "ar": "متطابق في النظامين — ساكن تماماً ومفتوح بلا احتكاك."
+        "ar": "متطابق في النظامين — ساكن تماماً ومفتوح بلا احتكاك.",
+        sv: "Likadan i båda systemen: helt stilla, öppen och utan friktion."
       })
     },
     {
@@ -477,7 +509,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Tam Beşli (3 : 2)",
         "uk": "Чиста квінта (3 : 2)",
         "ur": "خالص پانچواں (<span dir=\"ltr\">3 : 2</span>)",
-        "ar": "الخامسة التامّة (<span dir=\"ltr\">3 : 2</span>)"
+        "ar": "الخامسة التامّة (<span dir=\"ltr\">3 : 2</span>)",
+        sv: "Ren kvint (3 : 2)"
       }),
       offset: "+2 ct",
       desc: text({
@@ -492,7 +525,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Piyanodan yalnızca 2 cent daha geniş — her topluluğun sağlam omurgası.",
         "uk": "Лише на 2 центи ширша, ніж на фортепіано — міцний хребет ансамблю.",
         "ur": "پیانو سے محض 2 سینٹس کشادہ — ہر گروپ کی مضبوط ریڑھ کی ہڈی۔",
-        "ar": "أوسع من البيانو بسنتَين فقط — العمود الفقري الثابت لأي فرقة."
+        "ar": "أوسع من البيانو بسنتَين فقط — العمود الفقري الثابت لأي فرقة.",
+        sv: "Bara 2 cent vidare än på pianot. Den stabila ryggraden i alla ensembler."
       })
     },
     {
@@ -508,7 +542,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Büyük Üçlü (5 : 4)",
         "uk": "Велика терція (5 : 4)",
         "ur": "بڑا تیسرا (<span dir=\"ltr\">5 : 4</span>)",
-        "ar": "الثالثة الكبيرة (<span dir=\"ltr\">5 : 4</span>)"
+        "ar": "الثالثة الكبيرة (<span dir=\"ltr\">5 : 4</span>)",
+        sv: "Stor ters (5 : 4)"
       }),
       offset: "−14 ct",
       desc: text({
@@ -523,7 +558,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Piyanodan hissedilir derecede daha pes! Majör akorda o sıcak, ışıklı oturma hissini bu yaratır.",
         "uk": "Відчутно нижча, ніж на фортепіано! У мажорному акорді саме це дає тепле, прозоре злиття.",
         "ur": "پیانو سے واضح طور پر نیچا! میجر کورڈ میں یہی ہلکا سکون گرم، روشن ہم آہنگی پیدا کرتا ہے۔",
-        "ar": "أخفض بوضوح من البيانو! هذا الاسترخاء الطفيف يمنح التآلف الكبير دفئاً واستقراراً مشرقاً."
+        "ar": "أخفض بوضوح من البيانو! هذا الاسترخاء الطفيف يمنح التآلف الكبير دفئاً واستقراراً مشرقاً.",
+        sv: "Märkbart lägre än på pianot! I ett durackord ger just den avspänningen en varm och lysande klang."
       })
     },
     {
@@ -539,7 +575,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Küçük Üçlü (6 : 5)",
         "uk": "Мала терція (6 : 5)",
         "ur": "چھوٹا تیسرا (<span dir=\"ltr\">6 : 5</span>)",
-        "ar": "الثالثة الصغيرة (<span dir=\"ltr\">6 : 5</span>)"
+        "ar": "الثالثة الصغيرة (<span dir=\"ltr\">6 : 5</span>)",
+        sv: "Liten ters (6 : 5)"
       }),
       offset: "+16 ct",
       desc: text({
@@ -554,7 +591,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Piyanodan hissedilir derecede daha tiz — minör akorlara boğukluk yerine berrak dinginlik verir.",
         "uk": "Відчутно вища, ніж на фортепіано — дарує мінорним акордам ясний спокій замість глухої напруги.",
         "ur": "پیانو سے واضح طور پر اونچا — مائنر کورڈز کو بھاری پن کے بجائے صاف سکون دیتا ہے۔",
-        "ar": "أعلى بوضوح من البيانو — تمنح التآلف الصغير صفاءً هادئاً بدل الثقل."
+        "ar": "أعلى بوضوح من البيانو — تمنح التآلف الصغير صفاءً هادئاً بدل الثقل.",
+        sv: "Märkbart högre än på pianot. Ger mollackord klart lugn i stället för grumlig spänning."
       })
     }
   ],
@@ -570,7 +608,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "<strong>Alıştırma için önemli:</strong> Entonasyon Çalıştırıcısı’nda dem sesine veya akora göre <em>doğal akort</em> “temiz” sayılır — tıpkı koroların, yaylıların ve nefeslilerin gerçekte yaptığı gibi.",
     "uk": "<strong>Важливо для тренування:</strong> У Тренажері інтонації «чистим» вважається саме <em>чистий стрій</em> відносно бурдону або акорду — так, як інтонують хори, струнні й духові на практиці.",
     "ur": "<strong>مشق کے لیے اہم:</strong> اسی لیے انٹونیشن ٹرینر میں ڈرون یا کورڈ کے ساتھ <em>خالص انٹونیشن</em> کو ”صاف“ مانا جاتا ہے — بالکل ویسے ہی جیسے کورس، اسٹرنگ کوارٹیٹ اور آرکسٹرا کرتے ہیں۔",
-    "ar": "<strong>مهم للتمرين:</strong> لذلك يُعَدّ <em>الضبط الخالص</em> نسبةً إلى نغمة البردون أو التآلف هو «المضبوط» في مدرّب التنغيم — تماماً كما يضبط الكورال والوتريات وآلات النفخ في العزف الحي."
+    "ar": "<strong>مهم للتمرين:</strong> لذلك يُعَدّ <em>الضبط الخالص</em> نسبةً إلى نغمة البردون أو التآلف هو «المضبوط» في مدرّب التنغيم — تماماً كما يضبط الكورال والوتريات وآلات النفخ في العزف الحي.",
+    sv: "<strong>Bra att veta för träningen:</strong> I intonationsträningen räknas <em>ren stämning</em> mot bordunen eller ackordet som ”rent”, precis som körer, stråkkvartetter och blåsgrupper stämmer på riktigt."
   }),
   sec3BtnThirdEt: text({
     "de": "▶ Dur-Terz gleichstufig (+14 ct)",
@@ -584,7 +623,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Eşit tampereman büyük 3’lü (+14 ct)",
     "uk": "▶ Велика терція темперована (+14 ct)",
     "ur": "▶ مساوی بڑا تیسرا (<span dir=\"ltr\">+14 ct</span>)",
-    "ar": "▶ ثالثة كبيرة بالتعديل المتساوي (<span dir=\"ltr\">+14 ct</span>)"
+    "ar": "▶ ثالثة كبيرة بالتعديل المتساوي (<span dir=\"ltr\">+14 ct</span>)",
+    sv: "▶ Durters liksvävande (+14 ct)"
   }),
   sec3BtnThirdJust: text({
     "de": "▶ Dur-Terz rein (5 : 4)",
@@ -598,7 +638,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Doğal büyük 3’lü (5 : 4)",
     "uk": "▶ Велика терція чиста (5 : 4)",
     "ur": "▶ خالص بڑا تیسرا (<span dir=\"ltr\">5 : 4</span>)",
-    "ar": "▶ ثالثة كبيرة خالصة (<span dir=\"ltr\">5 : 4</span>)"
+    "ar": "▶ ثالثة كبيرة خالصة (<span dir=\"ltr\">5 : 4</span>)",
+    sv: "▶ Durters ren (5 : 4)"
   }),
   sec3BtnChordCompare: text({
     "de": "▶ Dur-Akkord: gleichstufig → rein",
@@ -611,8 +652,9 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "▶ Akord durowy: temperowany → czysty",
     "tr": "▶ Majör akor: eşit → doğal",
     "uk": "▶ Мажорний акорд: темперований → чистий",
-    "ur": "▶ میجر کورڈ: مساوی → خالص",
-    "ar": "▶ تآلف كبير: متساوٍ → خالص"
+    "ur": "▶ میجر کورڈ: مساوی ← خالص",
+    "ar": "▶ تآلف كبير: متساوٍ ← خالص",
+    sv: "▶ Durackord: liksvävande → rent"
   }),
   sec4Tag: text({
     "de": "4. Intonation im Zusammenklang",
@@ -626,7 +668,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "4. Bağlama Göre Entonasyon",
     "uk": "4. Інтонація у співзвуччі",
     "ur": "4. سیاق کے مطابق انٹونیشن",
-    "ar": "4. التنغيم داخل السياق الموسيقي"
+    "ar": "4. التنغيم داخل السياق الموسيقي",
+    sv: "4. Intonation i samklang"
   }),
   sec4Chip: text({
     "de": "Harmonie & Melodie",
@@ -640,7 +683,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Armoni ve melodi",
     "uk": "Гармонія і мелодія",
     "ur": "ہارمنی اور دھن",
-    "ar": "الهارموني واللحن"
+    "ar": "الهارموني واللحن",
+    sv: "Harmoni och melodi"
   }),
   sec4Title: text({
     "de": "Dieselbe Note braucht je nach Rolle eine andere Feinabstimmung",
@@ -654,7 +698,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Aynı nota görevine göre farklı ince ayar ister",
     "uk": "Одна й та сама нота потребує різного підлаштування залежно від ролі",
     "ur": "ایک ہی نوٹ اپنے کردار کے مطابق مختلف باریک توازن مانگتا ہے",
-    "ar": "النغمة نفسها تحتاج ضبطاً دقيقاً مختلفاً حسب دورها"
+    "ar": "النغمة نفسها تحتاج ضبطاً دقيقاً مختلفاً حسب دورها",
+    sv: "Samma ton behöver olika finstämning beroende på sin roll"
   }),
   sec4Lead: text({
     "de": "Gute Intonation ist nicht starr – Musizierende balancieren ständig zwischen <strong>vertikalem</strong> (Akkord-) und <strong>horizontalem</strong> (Melodie-)Hören:",
@@ -668,7 +713,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "İyi entonasyon katı değildir; müzisyenler sürekli <strong>dikey</strong> (akor) ve <strong>yatay</strong> (melodi) dinleme arasında denge kurar:",
     "uk": "Добра інтонація ніколи не є жорсткою — музиканти постійно балансують між <strong>вертикальним</strong> (акордовим) і <strong>горизонтальним</strong> (мелодичним) слухом:",
     "ur": "عمدہ انٹونیشن جامد نہیں ہوتی — موسیقار مسلسل <strong>عمودی</strong> (کورڈ) اور <strong>افقی</strong> (دھن) سماعت کے درمیان توازن رکھتے ہیں:",
-    "ar": "التنغيم الجيّد ليس جامداً أبداً؛ فالموسيقي يوازن باستمرار بين الاستماع <strong>العمودي</strong> (التآلفي) و<strong>الأفقي</strong> (اللحني):"
+    "ar": "التنغيم الجيّد ليس جامداً أبداً؛ فالموسيقي يوازن باستمرار بين الاستماع <strong>العمودي</strong> (التآلفي) و<strong>الأفقي</strong> (اللحني):",
+    sv: "Bra intonation är aldrig stel. Musiker växlar hela tiden mellan att lyssna <strong>vertikalt</strong> (i ackordet) och <strong>horisontellt</strong> (i melodin):"
   }),
   sec4Items: [
     text({
@@ -683,7 +729,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>Akor üçlüleri (dikey):</strong> Uzun majör akorlarda büyük üçlüyü hafifçe gevşet (−14 ct), minör akorlarda küçük üçlüyü nazikçe yükselt (+16 ct); dalgalanma kaybolana kadar dinle.",
       "uk": "<strong>Акордові терції (вертикально):</strong> У витриманих мажорних акордах злегка розслабляй велику терцію (−14 ct), а в мінорних м’яко піднімай малу (+16 ct), доки не зникне биття.",
       "ur": "<strong>کورڈ کے تیسرے سُر (عمودی):</strong> ٹھہرے ہوئے میجر کورڈ میں بڑے تیسرے کو ہلکا سا نیچا (<span dir=\"ltr\">−14 ct</span>) اور مائنر کورڈ میں چھوٹے تیسرے کو نرمی سے اونچا (<span dir=\"ltr\">+16 ct</span>) رکھیں یہاں تک کہ تھرتھراہٹ ختم ہو جائے۔",
-      "ar": "<strong>ثالثات التآلف (عمودياً):</strong> أرخِ الثالثة الكبيرة قليلاً (<span dir=\"ltr\">−14 ct</span>) في التآلف الكبير الممتد، وارفع الثالثة الصغيرة بلطف (<span dir=\"ltr\">+16 ct</span>) في الصغير حتى تختفي النبضات."
+      "ar": "<strong>ثالثات التآلف (عمودياً):</strong> أرخِ الثالثة الكبيرة قليلاً (<span dir=\"ltr\">−14 ct</span>) في التآلف الكبير الممتد، وارفع الثالثة الصغيرة بلطف (<span dir=\"ltr\">+16 ct</span>) في الصغير حتى تختفي النبضات.",
+      sv: "<strong>Tersen i ackordet (vertikalt):</strong> Sänk stora terser lite (−14 ct) i liggande durackord och höj små terser försiktigt (+16 ct) i mollackord, tills vibrerandet försvinner."
     }),
     text({
       "de": "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
@@ -697,7 +744,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>Yeden sesler (yatay):</strong> Melodi içinde yeden ses (ör. Do’ya giden Si) çoğu zaman hedef sese doğru hafifçe yukarı çekilir — bu melodik çekimi güçlendirir.",
       "uk": "<strong>Ввідні тони (горизонтально):</strong> У мелодії ввідний тон (наприклад, Сі перед До) часто тяжіє трохи вгору до цільового звука — це підсилює мелодичну напругу.",
       "ur": "<strong>لیڈنگ ٹونز (افقی):</strong> دھن میں ساتواں سُر (مثلاً <span dir=\"ltr\">C</span> سے پہلے <span dir=\"ltr\">B</span>) اکثر ہلکا سا اوپر کی طرف کھنچتا ہے تاکہ منزل کے سُر کی کشش بڑھے۔",
-      "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار."
+      "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار.",
+      sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. B på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget."
     }),
     text({
       "de": "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
@@ -711,7 +759,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>Temel ses ve beşli çapa gibidir:</strong> Bas ve beşli zemini taşır. Onlar sabit durduğunda üçlüler ve altılılar neredeyse kendiliğinden yerleşir.",
       "uk": "<strong>Тоніка й квінта як якорі:</strong> Бас і квінта тримають фундамент. Коли вони стабільні, терції й сексти знаходять своє місце майже самі.",
       "ur": "<strong>بنیادی سُر اور پانچواں بطور لنگر:</strong> بیس اور پانچواں بنیاد سنبھالتے ہیں۔ اگر وہ مضبوط ہوں تو تیسرے اور چھٹے سُر خود بخود جگہ پا لیتے ہیں۔",
-      "ar": "<strong>الأساس والخامسة كمرساة:</strong> يحمل الباص والخامسة القاعدة. وحين يثبتان، تجد الثالثات والسادسات مكانها بسهولة."
+      "ar": "<strong>الأساس والخامسة كمرساة:</strong> يحمل الباص والخامسة القاعدة. وحين يثبتان، تجد الثالثات والسادسات مكانها بسهولة.",
+      sv: "<strong>Grundton &amp; kvint som ankare:</strong> Basen och kvinten är golvet i harmoniken. När de sitter stabilt faller terser och sexter nästan av sig själva på plats."
     }),
     text({
       "de": "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
@@ -725,7 +774,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>Gürlük ve bölge:</strong> Ses yükseldikçe veya tizlere çıkıldıkça tizleşme eğilimi artar — rahat kal ve aşağıya, basa doğru dinle.",
       "uk": "<strong>Гучність і регістр:</strong> На крещендо або у високих нотах голоси й інструменти легко завищують — залишайся вільним і слухай униз, до басу.",
       "ur": "<strong>آواز کی بلندی اور رجسٹر:</strong> تیز آواز یا اونچے سُروں میں اکثر پِچ اوپر چڑھ جاتی ہے — جسم کو پُرسکون رکھیں اور نیچے بیس کی طرف سنیں۔",
-      "ar": "<strong>الشدّة والطبقة:</strong> عند تصاعد الصوت أو في الطبقات العالية تميل الأصوات والآلات للارتفاع — حافظ على الاسترخاء واستمع نحو الباص."
+      "ar": "<strong>الشدّة والطبقة:</strong> عند تصاعد الصوت أو في الطبقات العالية تميل الأصوات والآلات للارتفاع — حافظ على الاسترخاء واستمع نحو الباص.",
+      sv: "<strong>Styrka &amp; läge:</strong> Vid crescendon och höga toner glider röster och instrument lätt för högt. Håll kroppen avslappnad och lyssna nedåt mot basen."
     })
   ],
   sec4BtnChordSharp: text({
@@ -740,7 +790,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Majör akor: 3’lü tiz (saf üçlüye göre +18 ct)",
     "uk": "▶ Мажорний акорд: терція завищена (+18 ct від чистої)",
     "ur": "▶ میجر کورڈ: تیسرا اونچا (خالص سے <span dir=\"ltr\">+18 ct</span>)",
-    "ar": "▶ تآلف كبير: ثالثة مرتفعة (<span dir=\"ltr\">+18 ct</span> فوق النقية)"
+    "ar": "▶ تآلف كبير: ثالثة مرتفعة (<span dir=\"ltr\">+18 ct</span> فوق النقية)",
+    sv: "▶ Durackord: tersen för hög (+18 ct över ren)"
   }),
   sec4BtnChordJust: text({
     "de": "▶ Dur-Akkord: rein gestimmt",
@@ -754,7 +805,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Majör akor: doğal akort",
     "uk": "▶ Мажорний акорд: чистий стрій",
     "ur": "▶ میجر کورڈ: خالص سُر",
-    "ar": "▶ تآلف كبير: ضبط خالص"
+    "ar": "▶ تآلف كبير: ضبط خالص",
+    sv: "▶ Durackord: rent stämt"
   }),
   sec4BtnMinorJust: text({
     "de": "▶ Moll-Akkord: rein gestimmt",
@@ -768,7 +820,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "▶ Minör akor: doğal akort",
     "uk": "▶ Мінорний акорд: чистий стрій",
     "ur": "▶ مائنر کورڈ: خالص سُر",
-    "ar": "▶ تآلف صغير: ضبط خالص"
+    "ar": "▶ تآلف صغير: ضبط خالص",
+    sv: "▶ Mollackord: rent stämt"
   }),
   sec5Tag: text({
     "de": "5. Typische Fallen in der Praxis",
@@ -782,7 +835,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "5. Pratikteki Tipik Tuzaklar",
     "uk": "5. Типові пастки на практиці",
     "ur": "5. عملی مشق کی عام غلطیاں",
-    "ar": "5. أخطاء شائعة في العزف والغناء"
+    "ar": "5. أخطاء شائعة في العزف والغناء",
+    sv: "5. Vanliga fällor i praktiken"
   }),
   sec5Chip: text({
     "de": "Stimme, Streicher, Bläser",
@@ -796,7 +850,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Ses, yaylılar, nefesliler",
     "uk": "Голос, струнні, духові",
     "ur": "آواز، تار، پھونک",
-    "ar": "الصوت، الوتريات، النفخ"
+    "ar": "الصوت، الوتريات، النفخ",
+    sv: "Röst, stråk, blås"
   }),
   sec5Title: text({
     "de": "Worauf unterschiedliche Instrumente besonders achten",
@@ -810,7 +865,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Farklı çalgıların özellikle dikkat ettiği noktalar",
     "uk": "На що особливо звертають увагу різні інструменти",
     "ur": "مختلف ساز کن باتوں کا خاص خیال رکھتے ہیں",
-    "ar": "ما الذي تنتبه إليه الآلات المختلفة خصوصاً؟"
+    "ar": "ما الذي تنتبه إليه الآلات المختلفة خصوصاً؟",
+    sv: "Vad olika instrument behöver se upp med"
   }),
   sec5Lead: text({
     "de": "Jedes Instrument hat eigene Intonations-Tücken – wer sie kennt, korrigiert blitzschnell nach Gehör:",
@@ -824,7 +880,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Her çalgının kendine özgü entonasyon eğilimleri vardır; bunları bilmek kulakla anında düzeltme yapmayı kolaylaştırır:",
     "uk": "Кожен інструмент має власні інтонаційні звички — знаючи їх, можна миттєво виправляти висоту на слух:",
     "ur": "ہر ساز کے اپنے انٹونیشن رجحانات ہوتے ہیں — انہیں جاننے سے کان فوراً درستگی کر لیتا ہے:",
-    "ar": "لكل آلة ميولها الخاصة في التنغيم؛ ومعرفتها تتيح تصحيح الطبقة فوراً بالأذن:"
+    "ar": "لكل آلة ميولها الخاصة في التنغيم؛ ومعرفتها تتيح تصحيح الطبقة فوراً بالأذن:",
+    sv: "Varje instrument har sina egna fällor när det gäller intonation. Känner du till dem kan du justera på gehör på en bråkdel av en sekund:"
   }),
   sec5Tips: [
     {
@@ -840,7 +897,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Şan ve Koro",
         "uk": "Голос і хор",
         "ur": "گلوکاری اور کورس",
-        "ar": "الغناء والكورال"
+        "ar": "الغناء والكورال",
+        sv: "Sång &amp; kör"
       }),
       desc: text({
         "de": "Absteigende Linien und lange Haltetöne sinken oft ab; große Terzen im Schlussakkord dafür lieber entspannt und nicht hochdrücken.",
@@ -854,7 +912,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "İnen ezgiler ve uzun tutulan notalar pesleşmeye yatkındır; bitiş akorundaki büyük üçlüyü ise yukarı itmek yerine rahat bırakmak gerekir.",
         "uk": "Низхідні лінії та довгі ноти часто сповзають донизу; натомість велику терцію у фінальному акорді краще тримати вільною й не тиснути вгору.",
         "ur": "اترتی ہوئی لکیریں اور لمبے سُر اکثر نیچے گر جاتے ہیں؛ اس کے برعکس اختتامی میجر کورڈ کے تیسرے سُر کو اوپر دھکیلنے کے بجائے پُرسکون رکھیں۔",
-        "ar": "تميل الجمل الهابطة والنغمات الطويلة للهبوط؛ وفي المقابل يُفضّل إبقاء الثالثة الكبيرة في التآلف الختامي مسترخية دون دفعها للأعلى."
+        "ar": "تميل الجمل الهابطة والنغمات الطويلة للهبوط؛ وفي المقابل يُفضّل إبقاء الثالثة الكبيرة في التآلف الختامي مسترخية دون دفعها للأعلى.",
+        sv: "Fallande fraser och långa toner sjunker lätt för lågt. Håll omvänt durtersen avslappnad i slutackord i stället för att pressa upp den."
       })
     },
     {
@@ -870,7 +929,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Yaylılar (Keman, Çello …)",
         "uk": "Струнні (скрипка, віолончель …)",
         "ur": "تار والے ساز (وائلن، چیلو …)",
-        "ar": "الوتريات (الكمان، التشيلو …)"
+        "ar": "الوتريات (الكمان، التشيلو …)",
+        sv: "Stråkar (violin, cello …)"
       }),
       desc: text({
         "de": "Leere Saiten als reine Quinten-Referenz nutzen und beim Lagenwechsel den Zielton erst innerlich hören, dann greifen.",
@@ -884,7 +944,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Boş telleri saf beşli referansı olarak kullan ve pozisyon değiştirirken hedef sesi basmadan önce içinden duy.",
         "uk": "Використовуй відкриті струни як чисті квінти-орієнтири й при зміні позиції спершу почуй цільовий звук внутрішньо, а тоді став палець.",
         "ur": "کھلی تاروں کو خالص پانچویں کے حوالے کے طور پر استعمال کریں اور پوزیشن بدلتے وقت پہلے ہدف سُر ذہن میں سنیں، پھر انگلی رکھیں۔",
-        "ar": "استعن بالأوتار المطلقة كمرجع لخامسات خالصة، واسمع النغمة المستهدفة داخلياً قبل الانتقال بين المواضع."
+        "ar": "استعن بالأوتار المطلقة كمرجع لخامسات خالصة، واسمع النغمة المستهدفة داخلياً قبل الانتقال بين المواضع.",
+        sv: "Använd lösa strängar som rena kvintreferenser och hör måltonen inom dig före varje lägesbyte."
       })
     },
     {
@@ -900,7 +961,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Nefesliler (Tahta ve Bakır)",
         "uk": "Духові (дерев’яні й мідні)",
         "ur": "پھونک والے ساز (لکڑی اور پیتل)",
-        "ar": "آلات النفخ (الخشبية والنحاسية)"
+        "ar": "آلات النفخ (الخشبية والنحاسية)",
+        sv: "Blåsare (trä &amp; bleck)"
       }),
       desc: text({
         "de": "Ansatz, Luftführung und Raumtemperatur verschieben einzelne Töne – regelmäßiges Üben mit Bordun schult den automatischen Ausgleich.",
@@ -914,7 +976,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Ağızlık, hava akışı ve oda sıcaklığı belirli notaları kaydırır — dem sesiyle çalışmak otomatik dengeleme refleksi kazandırır.",
         "uk": "Амбушюр, повітряний стовп і температура зміщують окремі ноти — заняття з бурдоном формують автоматичну корекцію.",
         "ur": "ہونٹوں کی پوزیشن، ہوا کا بہاؤ اور درجہ حرارت بعض سُروں کو ہلا دیتے ہیں — ڈرون کے ساتھ مشق خودکار توازن سکھاتی ہے۔",
-        "ar": "وضعية الفم وتدفق الهواء ودرجة الحرارة تغيّر بعض النغمات — التمرين مع البردون يبني تصحيحاً تلقائياً."
+        "ar": "وضعية الفم وتدفق الهواء ودرجة الحرارة تغيّر بعض النغمات — التمرين مع البردون يبني تصحيحاً تلقائياً.",
+        sv: "Embouchure, luftflöde och rumstemperatur förskjuter vissa toner. Skalor över en bordun bygger upp en automatisk korrigering."
       })
     },
     {
@@ -930,7 +993,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Gitar ve Perdeler",
         "uk": "Гітара й лади",
         "ur": "گٹار اور فریٹس",
-        "ar": "الغيتار والدستانات"
+        "ar": "الغيتار والدستانات",
+        sv: "Gitarr &amp; band"
       }),
       desc: text({
         "de": "Zu fester Griffdruck oder seitliches Ziehen macht Töne zu hoch; Saiten direkt hinter dem Bundstäbchen mit leichtem Druck greifen.",
@@ -944,7 +1008,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "tr": "Fazla bastırmak veya teli yana çekmek sesi tizleştirir; parmağı perde demirinin hemen arkasına hafif baskıyla koy.",
         "uk": "Надмірний натиск або зміщення струни вбік завищують ноту; притискай струну прямо біля поріжка легким рухом.",
         "ur": "زیادہ زور سے دبانے یا تار کو ایک طرف کھینچنے سے سُر اونچا ہو جاتا ہے؛ فریٹ کے بالکل پیچھے ہلکے دباؤ سے پکڑیں۔",
-        "ar": "الضغط الزائد أو شدّ الوتر جانبياً يرفع النغمة؛ اضغط خلف الدستان مباشرةً بضغط خفيف."
+        "ar": "الضغط الزائد أو شدّ الوتر جانبياً يرفع النغمة؛ اضغط خلف الدستان مباشرةً بضغط خفيف.",
+        sv: "Trycker du för hårt eller drar strängen åt sidan blir tonen för hög. Tryck lätt precis bakom bandet."
       })
     }
   ],
@@ -960,7 +1025,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "6. İnce Kulaklar İçin Çalışma Pusulası",
     "uk": "6. Компас для тренування тонкого слуху",
     "ur": "6. باریک کان کے لیے مشق کا راستہ",
-    "ar": "6. بوصلة التمرين لأذن دقيقة"
+    "ar": "6. بوصلة التمرين لأذن دقيقة",
+    sv: "6. Övningskompass för fina öron"
   }),
   sec6Chip: text({
     "de": "Praxis-Strategie",
@@ -974,7 +1040,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Pratik strateji",
     "uk": "Стратегія занять",
     "ur": "عملی حکمتِ عملی",
-    "ar": "استراتيجية عملية"
+    "ar": "استراتيجية عملية",
+    sv: "Övningsstrategi"
   }),
   sec6Title: text({
     "de": "In 4 Schritten zu sicherer Intonation",
@@ -988,7 +1055,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "4 Adımda Güvenli Entonasyon",
     "uk": "4 кроки до впевненої інтонації",
     "ur": "مضبوط انٹونیشن کے 4 قدم",
-    "ar": "4 خطوات نحو تنغيم واثق"
+    "ar": "4 خطوات نحو تنغيم واثق",
+    sv: "Säker intonation i 4 steg"
   }),
   sec6Lead: text({
     "de": "Intonation ist kein angeborenes Talent, sondern gezielte Gewöhnung – schon wenige Minuten täglich über einem ruhigen Bezugston verändern das Hören spürbar:",
@@ -1002,7 +1070,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "İnce entonasyon doğuştan gelen bir mucize değil, düzenli alışkanlıktır — sabit bir referans ses üzerinde günde birkaç dakika kulağı belirgin biçimde keskinleştirir:",
     "uk": "Точна інтонація — не вроджений дар, а натренована звичка: кілька хвилин щодня над спокійним опорним тоном помітно загострюють слух:",
     "ur": "باریک انٹونیشن پیدائشی کرشمہ نہیں بلکہ باقاعدہ عادت ہے — روزانہ چند منٹ ایک مستقل حوالے کے ساتھ سننا کان کو نمایاں طور پر تیز کر دیتا ہے:",
-    "ar": "دقّة التنغيم ليست موهبة فطرية، بل عادة سمعية — بضع دقائق يومياً فوق نغمة مرجعية ثابتة تصقل الأذن بوضوح:"
+    "ar": "دقّة التنغيم ليست موهبة فطرية، بل عادة سمعية — بضع دقائق يومياً فوق نغمة مرجعية ثابتة تصقل الأذن بوضوح:",
+    sv: "Fin intonation är ingen medfödd gåva utan tränad vana. Några minuter om dagen mot en stabil referens skärper hörseln märkbart:"
   }),
   sec6Steps: [
     text({
@@ -1017,7 +1086,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>1. Önce zeminin oturmasını bekle:</strong> Karar vermeden önce dem sesini veya akoru bir an içine al — tekil bir perde değil, sakin “yerine oturma”yı ara.",
       "uk": "<strong>1. Спочатку відчуй фундамент:</strong> Дай бурдону чи акорду мить розкритися, перш ніж оцінювати — шукай спокійне «злиття», а не окрему висоту.",
       "ur": "<strong>1. پہلے بنیاد کو جمنے دیں:</strong> فیصلہ کرنے سے پہلے ڈرون یا کورڈ کو لمحہ بھر محسوس کریں — الگ تھلگ پِچ کے بجائے پُرسکون ”بیٹھ جانا“ تلاش کریں۔",
-      "ar": "<strong>1. دع الأساس يستقرّ أولاً:</strong> استمع للبردون أو التآلف لحظة قبل الحكم — ابحث عن «الاستقرار» الهادئ لا عن نغمة معزولة."
+      "ar": "<strong>1. دع الأساس يستقرّ أولاً:</strong> استمع للبردون أو التآلف لحظة قبل الحكم — ابحث عن «الاستقرار» الهادئ لا عن نغمة معزولة.",
+      sv: "<strong>1. Låt grunden landa först:</strong> Lyssna in dig på bordunen eller ackordet en stund innan du bedömer. Leta efter lugnet när tonen är på plats, inte efter en enskild tonhöjd."
     }),
     text({
       "de": "<strong>2. Leise mitsummen:</strong> Bei Unsicherheit zuerst den Bezugston und dann den Zielton kurz mitsummen – oft spürt der Körper sofort, ob der Ton nach oben oder unten will.",
@@ -1031,7 +1101,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>2. Hafifçe mırıldan:</strong> Emin olamadığında önce referansı, sonra hedef sesi mırıldan — beden çoğu zaman sesin yukarı mı aşağı mı gitmek istediğini hemen hisseder.",
       "uk": "<strong>2. Тихо підспівай:</strong> Якщо сумніваєшся, промугикай спочатку опорний звук, а потім цільовий — тіло часто одразу підкаже, куди звук проситься.",
       "ur": "<strong>2. آہستہ گنگنائیں:</strong> شک ہو تو پہلے حوالہ سُر اور پھر ہدف سُر ہلکا سا گنگنائیں — جسم اکثر فوراً محسوس کر لیتا ہے کہ سُر اوپر جانا چاہتا ہے یا نیچے۔",
-      "ar": "<strong>2. دندِن بخفوت:</strong> عند الشك، دندِن المرجع أولاً ثم النغمة المستهدفة — غالباً ما يشعر الجسد فوراً هل تميل للصعود أم للهبوط."
+      "ar": "<strong>2. دندِن بخفوت:</strong> عند الشك، دندِن المرجع أولاً ثم النغمة المستهدفة — غالباً ما يشعر الجسد فوراً هل تميل للصعود أم للهبوط.",
+      sv: "<strong>2. Nynna tyst med:</strong> När du är osäker, nynna referensen och sedan måltonen. Rösten känner ofta direkt om den vill uppåt eller nedåt."
     }),
     text({
       "de": "<strong>3. Kopfhörer &amp; mittlere Lautstärke:</strong> Gerade bei ±5–15 Cent sind feine Schwebungen über Kopfhörer deutlich klarer als über kleine Handylautsprecher.",
@@ -1045,7 +1116,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>3. Kulaklık ve orta ses seviyesi:</strong> Özellikle ±5–15 cent aralığında ince vurumlar kulaklıkla telefon hoparlöründen çok daha net duyulur.",
       "uk": "<strong>3. Навушники й помірна гучність:</strong> Особливо в межах ±5–15 центів тонке биття в навушниках чути значно виразніше, ніж із динаміка телефону.",
       "ur": "<strong>3. ہیڈفون اور درمیانی آواز:</strong> خاص طور پر <span dir=\"ltr\">±5–15 cents</span> میں باریک دھڑکنیں فون اسپیکر کے مقابلے میں ہیڈفون پر کہیں زیادہ واضح سنائی دیتی ہیں۔",
-      "ar": "<strong>3. سمّاعات الرأس ومستوى صوت معتدل:</strong> خصوصاً بين <span dir=\"ltr\">±5–15 cents</span> تكون النبضات الدقيقة أوضح بكثير عبر السمّاعات مقارنةً بمكبّر الهاتف."
+      "ar": "<strong>3. سمّاعات الرأس ومستوى صوت معتدل:</strong> خصوصاً بين <span dir=\"ltr\">±5–15 cents</span> تكون النبضات الدقيقة أوضح بكثير عبر السمّاعات مقارنةً بمكبّر الهاتف.",
+      sv: "<strong>3. Hörlurar på måttlig volym:</strong> Särskilt vid ±5–15 cent hörs fina svävningar mycket tydligare i hörlurar än i mobilens små högtalare."
     }),
     text({
       "de": "<strong>4. Bordun + Trainer kombinieren:</strong> Spiele oder singe langsame Tonleitern zum Werkzeug <em>Bordun &amp; Stimmton</em> und verfeinere dein Urteil im <em>Intonations-Trainer</em> von Stufe 1 bis 5.",
@@ -1059,7 +1131,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "tr": "<strong>4. Dem Sesi + Çalıştırıcıyı birleştir:</strong> <em>Dem Sesi ve Referans Ton</em> aracıyla yavaş gamlar çal veya söyle, ardından <em>Entonasyon Çalıştırıcısı</em>’nda Seviye 1’den 5’e kulağını incelt.",
       "uk": "<strong>4. Поєднуй Бурдон і Тренажер:</strong> Грай або співай повільні гами з інструментом <em>Бурдон і еталонний тон</em>, а потім відточуй слух від рівня 1 до 5 у <em>Тренажері інтонації</em>.",
       "ur": "<strong>4. ڈرون اور ٹرینر کو ساتھ چلائیں:</strong> <em>ڈرون اور حوالہ سُر</em> ٹول کے ساتھ دھیمی سکیلز بجائیں یا گائیں، پھر <em>انٹونیشن ٹرینر</em> میں لیول 1 سے 5 تک اپنی پرکھ نکھاریں۔",
-      "ar": "<strong>4. اجمع بين البردون والمدرّب:</strong> اعزف أو غنّ سلالم بطيئة مع أداة <em>البردون ونغمة الضبط</em>، ثم صقل حكمك من المستوى 1 إلى 5 في <em>مدرّب التنغيم</em>."
+      "ar": "<strong>4. اجمع بين البردون والمدرّب:</strong> اعزف أو غنّ سلالم بطيئة مع أداة <em>البردون ونغمة الضبط</em>، ثم صقل حكمك من المستوى 1 إلى 5 في <em>مدرّب التنغيم</em>.",
+      sv: "<strong>4. Kombinera bordun och träning:</strong> Spela eller sjung långsamma skalor med verktyget <em>Bordun & referenston</em> och skärp sedan omdömet från nivå 1 till 5 i <em>Intonationsträning</em>."
     })
   ],
   sec6JumpIntervals: text({
@@ -1073,8 +1146,9 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →"
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
+    sv: "Till intervallen →"
   }),
   sec6JumpVocals: text({
     "de": "Zu Gesang &amp; Stimme →",
@@ -1087,8 +1161,9 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Śpiewu i głosu →",
     "tr": "Ses ve Şan’a Git →",
     "uk": "До Голосу і співу →",
-    "ur": "گلوکاری اور آواز کی طرف →",
-    "ar": "إلى الصوت والغناء →"
+    "ur": "گلوکاری اور آواز کی طرف ←",
+    "ar": "إلى الصوت والغناء ←",
+    sv: "Till sång &amp; röst →"
   }),
   sec6JumpPhysics: text({
     "de": "Zu Physik &amp; Klang →",
@@ -1101,8 +1176,9 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Fizyki i dźwięku →",
     "tr": "Fizik ve Ses’e Git →",
     "uk": "До Фізики й звуку →",
-    "ur": "طبیعیات اور آواز کی طرف →",
-    "ar": "إلى الفيزياء والصوت →"
+    "ur": "طبیعیات اور آواز کی طرف ←",
+    "ar": "إلى الفيزياء والصوت ←",
+    sv: "Till fysik &amp; klang →"
   }),
   sec6JumpTemperament: text({
     "de": "Artikel: Stimmung &amp; Komma →",
@@ -1115,7 +1191,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Artykuł: Strój i komat →",
     "tr": "Makale: Tampereman ve Koma →",
     "uk": "Стаття: Стрій і кома →",
-    "ur": "مضمون: ٹیمپرامینٹ اور کومہ →",
-    "ar": "مقال: التعديل والكوما →"
+    "ur": "مضمون: ٹیمپرامینٹ اور کومہ ←",
+    "ar": "مقال: التعديل والكوما ←",
+    sv: "Artikel: Stämning &amp; komma →"
   })
 });

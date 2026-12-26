@@ -60,6 +60,11 @@ function noteToMidi(noteStr) {
   return (oct + 1) * 12 + basePc + acc;
 }
 
+/** Schwedisch nutzt H und B wie im Deutschen, schreibt die Endungen aber mit Doppel-s: Ciss, Ess, Ass, Hessess. */
+function localizeGermanNoteName(name) {
+  return typeof getAppLanguage === "function" && getAppLanguage() === "sv" ? name.replace(/s/g, "ss") : name;
+}
+
 function midiToGermanNote(midi, preferFlat = false) {
   const octave = Math.floor(midi / 12) - 1;
   const pc = ((midi % 12) + 12) % 12;
@@ -67,7 +72,7 @@ function midiToGermanNote(midi, preferFlat = false) {
   const names = useIntl
     ? (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES)
     : (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES);
-  return `${names[pc]}${octave}`;
+  return `${localizeGermanNoteName(names[pc])}${octave}`;
 }
 
 function formatPitchClassDisplay(pc, options = null) {
@@ -81,7 +86,7 @@ function formatPitchClassDisplay(pc, options = null) {
   const table = german
     ? (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES)
     : (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES);
-  return table[idx];
+  return localizeGermanNoteName(table[idx]);
 }
 
 // ---------- Buchstabengenaue Schreibung (Akkordtöne, auch Doppel-♯/♭) ----------
@@ -105,7 +110,7 @@ function formatSpelledPitchName(letterIdx, accidental = 0) {
   const acc = Math.max(-2, Math.min(2, Math.round(Number(accidental)) || 0));
   const letter = SPELLED_NOTE_LETTERS[normalizeLetter(letterIdx)];
   const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  return useIntl ? `${letter}${INTL_SPELLED_ACCIDENTALS[acc + 2]}` : GERMAN_SPELLED_NOTE_NAMES[letter][acc + 2];
+  return useIntl ? `${letter}${INTL_SPELLED_ACCIDENTALS[acc + 2]}` : localizeGermanNoteName(GERMAN_SPELLED_NOTE_NAMES[letter][acc + 2]);
 }
 
 /** Stammbuchstabe als Index 0 … 6, auch wenn beim Weiterzählen die Oktave überschritten ist. */

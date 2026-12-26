@@ -1095,7 +1095,8 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             tr: "{name}, özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "{name}, дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
             ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }
         )
       : tr(
@@ -1110,7 +1111,8 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             tr: "Özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "Дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
             ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }
         );
   }

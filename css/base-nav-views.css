@@ -849,6 +849,13 @@ main:focus,
   overflow: hidden;
 }
 
+/* Sehr schmale Handys: Polnisch braucht neben der Pille drei Zeilen */
+@media (max-width: 340px) {
+  .home-continue-sub {
+    -webkit-line-clamp: 3;
+  }
+}
+
 .home-continue-pill {
   flex-shrink: 0;
   max-width: 52%;
@@ -2300,6 +2307,51 @@ button.practice-cal-day {
 
 .mix-single-dropdown-host .multi-dropdown-menu {
   max-height: 232px;
+}
+
+/* Auswahlfelder außerhalb des Kontos (renderFieldDropdown): Die Liste schwebt über dem Inhalt.
+   Richtung und Höhe setzt placeFieldDropdownMenu() (js/profile.js) nach dem freien Platz. */
+.field-dropdown-host {
+  position: relative;
+  min-width: 0;
+}
+
+.field-dropdown-host .multi-dropdown-trigger {
+  min-height: 44px;
+}
+
+.field-dropdown-host .multi-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 40;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: 320px;
+  margin-top: 0;
+  border-color: var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+.field-dropdown-host .multi-dropdown-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.field-dropdown-host .multi-dropdown-menu.is-end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.field-dropdown-host .multi-dropdown-option {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.field-dropdown-host .multi-dropdown-check {
+  border-radius: 50%;
 }
 
 @media (max-width: 440px) {

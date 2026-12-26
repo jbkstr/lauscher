@@ -15,7 +15,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Rehber • Diziler & Modlar",
     "uk": "Як це працює • Лади й гами",
     "ur": "طریقہ کار • اسکیلز اور موڈز",
-    "ar": "كيف يعمل • السلالم والأنماط"
+    "ar": "كيف يعمل • السلالم والأنماط",
+    sv: "Guide • Skalor & modus"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -29,7 +30,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Dizi & mod çalışması nasıl işler?",
     "uk": "Як працює тренування ладів і гам",
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب السلالم والأنماط"
+    "ar": "كيف يعمل تدريب السلالم والأنماط",
+    sv: "Så fungerar skal- & modusträningen"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -43,7 +45,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
-    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل."
+    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
+    sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under."
   }),
   sections: html({
     de: `
@@ -212,6 +215,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>وسادة الأساس، خامسة الارتكاز والمقارنة</h4>
         <p>فكّر بشكل متوازٍ لا نسبي: قارن الأنماط البادئة من <strong>الأساس نفسه</strong> (مثلاً <strong>دو الأيوني</strong> مقابل <strong>دو الميكسوليدي</strong>). فعّل <strong>«وسادة الأساس: تشغيل/إيقاف»</strong> أعلى المنصة لاستمرار نغمة وتريات دافئة تحت أي تمرين؛ وانقر <strong>«خامسة الارتكاز»</strong> (أو البطاقة الجانبية) في أي وقت، وبعد الخطأ استخدم <strong>اختيارك</strong> و<strong>المطلوب</strong> لسماع النمطين فوق الأساس نفسه تماماً. كما تتوفر <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Övningarna i en överblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen modus / skala:</strong> Efter den neutrala <strong>ankarkvinten</strong> (grundton + kvint utan ters) spelas skalan med 8 toner uppåt: nivå 1 frågar efter de 4 grundläggande modusen (<code>jonisk, eolisk, dorisk, mixolydisk</code>), nivå 2 alla 7 kyrkotonarter i <code>C</code> och nivå 3 alla 7 med växlande grundton.</li>
+        <li><strong>Karaktärston och klangfärg:</strong> Efter ankarkvinten lyfter en kort vändning fram karaktärstonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledtonen <code>♯7</code> i <strong>harmonisk moll</strong>), uppdelat i nivå 1 (durmodus), nivå 2 (mollmodus) och nivå 3 (alla 7 + harmonisk moll på fria grundtoner).</li>
+        <li><strong>Modala kadenser och ackordslingor:</strong> Slingor på två takter (t.ex. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk), först 4 standardslingor i <code>C</code> (nivå 1) och sedan alla 6 modala ackordslingor transponerade (nivå 2). En ackordslinga är två ackord som växlar om och om igen, så att färgen i moduset hörs.</li>
+        <li><strong>Spela skalor och modus:</strong> Spela skalan som visas steg för steg uppåt, på ditt keyboard eller på klaviaturen på skärmen. Efter dur och moll kommer kyrkotonarterna, sedan harmonisk och melodisk moll och pentatonik.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grundtonsmatta, ankarkvint &amp; jämförelser</h4>
+        <p>Jämför i början modus från <strong>samma grundton</strong> (t.ex. <strong>C-jonisk</strong> och <strong>C-mixolydisk</strong>). Med knappen <strong>”Grundtonsmatta: på/av”</strong> lägger du en genomgående stråkmatta under varje uppgift. Ett tryck på <strong>”Ankarkvint”</strong> (eller det vänstra kortet) spelar den neutrala kvintramen, och efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda modusen över samma grundton. Även <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong> finns.</p>
       </div>
     `
   })

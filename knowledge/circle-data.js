@@ -991,4 +991,114 @@ registerCircle({
       "trick": "المقام الوحيد الذي يُحفظ مباشرة: بيمول واحد في الدليل يعني دائماً F كبير.",
       "vibe": "مقام دافئ وريفي تحبه الكورالات والهورن وبالادات الفولك."
     }
+  },
+  sv: {
+    "C": {
+      "sig": "0 förtecken",
+      "major": "C-dur",
+      "minor": "a-moll",
+      "enharmonic": "",
+      "acc": "Inga kors eller b (bara pianots vita tangenter)",
+      "trick": "Nollpunkten klockan 12 i kvintcirkeln: alla stamtoner som referens.",
+      "vibe": "Öppen och neutral: idealisk för nybörjare, kör och notläsning."
+    },
+    "G": {
+      "sig": "1 kors (♯)",
+      "major": "G-dur",
+      "minor": "e-moll",
+      "enharmonic": "",
+      "acc": "1♯: Fiss (ledton till G)",
+      "trick": "Sista korset (Fiss) + 1 halvton upp = G-dur.",
+      "vibe": "Öppen och klangfull på akustisk gitarr, stråkar och i folk/pop."
+    },
+    "D": {
+      "sig": "2 kors (♯)",
+      "major": "D-dur",
+      "minor": "b-moll",
+      "enharmonic": "",
+      "acc": "2♯: Fiss, Ciss",
+      "trick": "Sista korset = Ciss → 1 halvton upp = D-dur.",
+      "vibe": "Strålande tonart för stråkar, rock och orkester."
+    },
+    "A": {
+      "sig": "3 kors (♯)",
+      "major": "A-dur",
+      "minor": "fiss-moll",
+      "enharmonic": "",
+      "acc": "3♯: Fiss, Ciss, Giss",
+      "trick": "Sista korset = Giss → 1 halvton upp = A-dur.",
+      "vibe": "Varm och ljus på gitarr, fiol och för sång."
+    },
+    "E": {
+      "sig": "4 kors (♯)",
+      "major": "E-dur",
+      "minor": "ciss-moll",
+      "enharmonic": "",
+      "acc": "4♯: Fiss, Ciss, Giss, Diss",
+      "trick": "Sista korset = Diss → 1 halvton upp = E-dur.",
+      "vibe": "Elgitarrens, bluesens och den klassiska rockens hemmaplan."
+    },
+    "B": {
+      "sig": "5 kors (♯) / 7♭",
+      "major": "B-dur",
+      "minor": "giss-moll",
+      "enharmonic": "Enharmoniskt: Cess-dur (7♭) / ass-moll",
+      "acc": "5♯: Fiss, Ciss, Giss, Diss, Aiss",
+      "trick": "Sista korset = Aiss → 1 halvton upp = B-dur.",
+      "vibe": "Ligger förvånansvärt skönt under fingrarna på piano (använder alla 5 svarta tangenterna)."
+    },
+    "F#": {
+      "sig": "6 kors / 6 b",
+      "major": "Fiss-dur",
+      "minor": "diss- / ess-moll",
+      "enharmonic": "Enharmonisk bro klockan 6: Fiss-dur (6♯) låter exakt likadant som Gess-dur (6♭: Gess–Ass–Bess–Cess–Dess–Ess–F).",
+      "acc": "6♯: Fiss, Ciss, Giss, Diss, Aiss, Eiss  (eller 6♭: Bess, Ess, Ass, Dess, Gess, Cess)",
+      "trick": "Rakt emot C-dur (tritonuspolen!): härifrån är b-förtecken ofta lättare att läsa.",
+      "vibe": "Rik, glänsande klangfärg, omtyckt i gospel, R&B och impressionism."
+    },
+    "Db": {
+      "sig": "5 b (♭) / 7♯",
+      "major": "Dess-dur",
+      "minor": "bess-moll",
+      "enharmonic": "Enharmoniskt: Ciss-dur (7♯) / aiss-moll",
+      "acc": "5♭: Bess, Ess, Ass, Dess, Gess",
+      "trick": "Näst sista b:t är Dess → Dess-dur!",
+      "vibe": "Sammetsmjuk och romantisk, omtyckt av jazzpianister och i ballader."
+    },
+    "Ab": {
+      "sig": "4 b (♭)",
+      "major": "Ass-dur",
+      "minor": "f-moll",
+      "enharmonic": "",
+      "acc": "4♭: Bess, Ess, Ass, Dess",
+      "trick": "Näst sista b:t = Ass → Ass-dur.",
+      "vibe": "Mjuk och bred: en äkta klassiker för jazzstandards, soul och blåsare."
+    },
+    "Eb": {
+      "sig": "3 b (♭)",
+      "major": "Ess-dur",
+      "minor": "c-moll",
+      "enharmonic": "",
+      "acc": "3♭: Bess, Ess, Ass",
+      "trick": "Näst sista b:t = Ess → Ess-dur.",
+      "vibe": "Ädel och kraftfull för bleckblås, altsaxofon och symfoniorkester."
+    },
+    "Bb": {
+      "sig": "2 b (♭)",
+      "major": "Bess-dur",
+      "minor": "g-moll",
+      "enharmonic": "",
+      "acc": "2♭: Bess, Ess",
+      "trick": "Näst sista b:t = Bess → Bess-dur.",
+      "vibe": "Paradtonarten för storband, trumpet, klarinett och modern jazz."
+    },
+    "F": {
+      "sig": "1 b (♭)",
+      "major": "F-dur",
+      "minor": "d-moll",
+      "enharmonic": "",
+      "acc": "1♭: Bess (B sänks till Bess)",
+      "trick": "Den enda du lär dig utantill: ett enda b vid klaven är alltid F-dur.",
+      "vibe": "Varm och lantlig, omtyckt av körer, valthorn och folkballader."
+    }
   }}, "circleData");

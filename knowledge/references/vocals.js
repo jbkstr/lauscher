@@ -1549,5 +1549,118 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  sv: function renderVocalsReferenceHTML_SV() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Människans röst</span>
+        <span class="k-ratio-chip">Det första instrumentet</span>
+      </div>
+      <h4>Hur fungerar människans röst?</h4>
+      <p>Rösten förenar tre mekaniskt-akustiska system i en enda kropp. Till skillnad från en gitarr eller flöjt är ”lådan” böjlig: på några millisekunder kan vi ändra tonhöjd, ljudstyrka, övertonshalt och språkljud (vokaler och konsonanter) samtidigt.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Motorn (andning &amp; stöd)</strong> När du andas in sänks <em>mellangärdet</em> och skapar plats i lungorna. När du sjunger doserar magmusklerna och musklerna mellan revbenen det <em>subglottiska lufttrycket</em> (”stödet”) i stället för att snöra ihop halsen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Tongeneratorn (struphuvudet &amp; glottis)</strong> I struphuvudet spänns de två <em>stämläpparna</em>. Lufttrycket underifrån pressar isär dem, och deras spänning och <em>Bernoullieffekten</em> sluter dem igen (100–1000 gånger per sekund). Då uppstår en övertonsrik råsignal.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Resonatorn (ansatsröret &amp; formanter)</strong> Svalg, mun- och näshåla filtrerar råsignalen. Med tunga, käke, läppar och mjuka gommen flyttar vi <em>formanter</em> (resonanstoppar). Så skiljer vi ett mörkt ”O” från ett ljust ”I”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Sångarformanten (~3 000 Hz)</strong> Genom att vidga nedre svalget samlar skolade klassiska röster energi kring 2,8–3,2 kHz. Eftersom en orkester är svagare i det området tränger en operasolist igenom 80 instrument helt utan förstärkning!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Hör vokalklang som ackord</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Register &amp; tekniker</span>
+        <span class="k-ratio-chip">Klangfärger</span>
+      </div>
+      <h4>Röstregister &amp; sångtekniker</h4>
+      <p>Röstens karaktär förändras i grunden beroende på vilka muskler som spänner stämläpparna och hur mycket, och på om hela muskelmassan svänger eller bara de fina slemhinnekanterna:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Bröströst (modalregister, M1)</strong> Hela stämläpparnas massa svänger med. Resultatet är en varm, jordad och övertonsrik klang. Det är vår vanliga talröst och kraftbasen i låga och mellersta lägen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Huvudröst &amp; falsett (M2)</strong> Stämläpparna sträcks ut och blir tunnare, och det är främst de fina kanterna som svänger. Låter lättare, svävande och flöjtlikt (hos män avgränsat som <em>falsett</em>, hos kvinnor sömlöst som lyrisk huvudröst).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mixröst (mix / voix mixte)</strong> Överbryggar <em>passaggiot</em> (skarven mellan bröst- och huvudregister). Med balanserad muskelspänning låter övergången stabil rakt igenom, utan att rösten plötsligt slår över.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musikal, gospel)</strong> Bröströstens dominans förlängd upp i högre lägen, med kraftigt bålstöd och anpassade vokaler. Starkt, direkt och fullt av närvaro, oftast upp till ungefär d²–f² (kvinnor) respektive a¹–c² (män).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> En naturlig, regelbunden variation i frekvens och ljudstyrka på ungefär 5–7 Hz när strupen är avspänd. Ger långa toner värme och gör det lättare att höra en röst i ensemblen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; övertonssång</strong> <em>Scat</em> (jazz) härmar blåssolon med rytmiska stavelser (”shoo-be-doo”). I <em>övertonssång</em> formar munhålan så skarpa resonanser över en låg grundton att övertoner hörs som en andra, visslande melodi!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Körsats (SATB)</span>
+        <span class="k-ratio-chip">Stämmor &amp; uppbyggnad</span>
+      </div>
+      <h4>Så delas en kör upp: SATB &amp; röstlägen</h4>
+      <p>Standarden för blandade körer världen över heter <strong>SATB</strong>, efter de fyra huvudstämmorna uppifrån och ner. I större körer delas var och en av grupperna ofta upp i I (högre/ljusare) och II (lägre/mörkare) (åttastämmigt: <em>SSAATTBB</em>).</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • omfång cirka c¹–c³</strong> Den högsta kvinno- eller gossrösten. Bär oftast huvudmelodin, leder överstämmorna och ger ackordet strålglans.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • omfång cirka f–e²</strong> Den låga kvinnorösten (eller låg gossröst/kontratenor). Ger det harmoniska hjärtat (terser, septimor, skavande förhållningar) och tätar klangen under sopranen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • omfång cirka c–a¹</strong> Den höga mansrösten (klingar en oktav lägre än den ofta noteras i G-klav!). Binder ihop mans- och kvinnoregistren och sjunger lyriska motmelodier eller strålande topptoner.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • omfång cirka E–e¹</strong> Den lägsta mansrösten och körens akustiska fundament. Basen anger den harmoniska grundtonen. Intonerar basen rent faller alla andra stämmor på plats ovanför.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, baryton &amp; kontratenor</strong> Tre viktiga mellanlägen: <em>mezzosopran</em> (a–a², varm, mellan sopran och alt), <em>baryton</em> (G–g¹, den vanligaste mansrösten, mellan tenor och bas) och <em>kontratenor</em> (manlig altröst med tränad falsett).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Andra körtyper</strong> <em>Damkör (SSAA)</em> och <em>manskör (TTBB / barbershop)</em> använder tätare lägen där övertonerna smälter ihop extra mycket. I modern <em>a cappella-pop</em> ersätter en röst med vocal percussion (beatbox) trummorna.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Sopranläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Altläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenorläge</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Basfundament</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonation &amp; lyssnande</span>
+        <span class="k-ratio-chip">Ren stämning</span>
+      </div>
+      <h4>Varför en a cappella-kör låter renare än ett piano</h4>
+      <p>Ett piano är stämt i <strong>liksvävande temperatur</strong>: de stora terserna klingar ungefär 14 cent (omkring en sjundedels halvton) för högt, så att man kan spela i alla tolv tonarter. Men sångare är inte bundna till fasta tangenter.</p>
+      <p>När en kör sjunger utan instrument anpassar sig rösterna av sig själva till de fysikaliskt <strong>rena frekvensförhållandena</strong> (oktav 2:1, kvint 3:2, stor ters 5:4). Så fort en ters sjungs verkligt ren och utan svävningar förstärker de gemensamma övertonerna varandra, och kören låter plötsligt lugnare, fylligare och mer strålande.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg stämmorna (bas → sopran)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB-körklang</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Öppna modulen ”Sång”</button>
+      </div>
+    </article>
+  `;
 }
 });

@@ -655,7 +655,7 @@ module.exports = (t) => {
       const keys = new Set([1, 2, 3, 4, 5].flatMap(lvl => [...sb.getCadencePoolForLevel(lvl, isMinor)]));
       assert.equal(new Set([...keys].filter(k => !getLex("HARMONIC_DATA").degrees[k].upper).map(nameOf)).size,
         [...keys].filter(k => !getLex("HARMONIC_DATA").degrees[k].upper).length, "kein Name doppelt");
-      for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar"]) {
+      for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
         state.settings.language = lang;
         for (const key of keys) {
           const { short, romanNumeral } = sb.getLocalizedDegreeDef(key);
@@ -674,7 +674,7 @@ module.exports = (t) => {
     const state = ctx.resetAppState();
     const ascii = /(?:^|[^A-Za-z0-9])[b#](?:[2-7](?!\d)|(?:II7|III|II|VII|VI)(?![A-Za-z0-9]))/;
     const problems = [];
-    for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar"]) {
+    for (const lang of ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]) {
       state.settings.language = lang;
       for (const key of Object.keys(getLex("HARMONIC_DATA").degrees)) {
         const def = sb.getLocalizedDegreeDef(key);

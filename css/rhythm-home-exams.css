@@ -2653,7 +2653,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   align-items: stretch;
 }
 
-.cp-template-row .account-select {
+.cp-template-row .field-dropdown-host {
   flex: 1;
   min-width: 0;
 }
@@ -4592,13 +4592,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--raccoon-mid);
-}
-
-.exam-custom-select {
-  width: 100%;
-  min-width: 0;
-  padding: 6px 8px;
-  font-size: 0.78rem;
 }
 
 .exam-custom-preview {

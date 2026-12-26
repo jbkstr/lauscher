@@ -6,7 +6,7 @@ Stand: 2026-12-13 · gilt für Maskottchen-Bilder (Standard & Metal-Theme) und w
 
 ## 1. Die App in drei Sätzen
 
-**Lauscher** ist eine kostenlose Web- und Android-App für Gehörbildung und Musiktheorie (Intervalle, Akkorde, Rhythmus, Notenlesen, Singen, Produktion/EQ). Sie läuft komplett im Gerät, ohne Login, Werbung oder Tracking. Datenschutz und Ruhe sind Teil der Marke. Zielgruppe sind Musizierende aller Niveaus, vom Einsteiger bis zum Studio-Profi, in 10 Sprachen (inkl. Arabisch und Urdu, rechts-nach-links).
+**Lauscher** ist eine kostenlose Web- und Android-App für Gehörbildung und Musiktheorie (Intervalle, Akkorde, Rhythmus, Notenlesen, Singen, Produktion/EQ). Sie läuft komplett im Gerät, ohne Login, Werbung oder Tracking. Datenschutz und Ruhe sind Teil der Marke. Zielgruppe sind Musizierende aller Niveaus, vom Einsteiger bis zum Studio-Profi, in 12 Sprachen (inkl. Arabisch und Urdu, rechts-nach-links).
 
 **Slogan:** „Genauer hinhören.“
 **Tonfall:** freundlich, ermutigend, ruhig, ein bisschen verschmitzt. Nie kindisch, nie laut, nie belehrend.
@@ -76,7 +76,7 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 4. **Lesbar bei 48 px:** klare Silhouette, deutlicher Gesichtsausdruck, höchstens 1–2 Props, Props groß und einfach.
 5. **Oben rechts Platz lassen:** Bei `listening`, `question` und `awaiting` blendet die App im oberen rechten Viertel eigene Symbole ein (Schallwellen, „?“, Sprechblase). Dort keine wichtigen Bildteile.
 6. **Unten rechts frei:** Gemini setzt je nach Abo ein kleines sichtbares Wasserzeichen unten rechts. Die Figur sollte dort nicht hinreichen, damit es beim Freistellen wegfällt.
-7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos** (die App ist in 10 Sprachen; Instrumente immer markenlos).
+7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos** (die App ist in 12 Sprachen; Instrumente immer markenlos).
 8. **Gleiche Figur, gleiche Proportionen, gleiche Farben** wie in den Referenzen. Bei Zweifel lieber näher am Original bleiben.
 
 ## 3. Sonderfall: Bonus-Theme „Metal“

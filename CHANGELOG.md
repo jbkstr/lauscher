@@ -5,11 +5,23 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
-- Norwegian (`no`, Norsk / Bokmål) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
+- Norwegian (`no`, Norsk / Bokmål) is now available as the 13th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Dutch (`nl`, Nederlands) is now available as the 11th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
+- Swedish (`sv`, Svenska) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Note names follow current Swedish teaching (B and B♭, in Knowledge texts B and Bess); the traditional H and B with Swedish forms such as Fiss and Ess can be selected in the settings.
+- New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open-sounding chords, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
 
 **Improved**
+- The floating navigation bar and the playback controls in exercises and warm-ups now share a taller capsule with more room to tap.
+- The navigation bar softly refracts scrolling content at its edges while the icons stay sharp. Dark Folk has a deeper graphite background. Selected segments pick up the theme color, and volume sliders have a satin grip.
+- Compact exercise layouts leave room for answer keys and feedback on short screens. Rhythm dictation keeps beat labels available to screen readers in landscape. Notation examples in settings have stronger contrast and the Nashville matrix has larger tap targets.
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
+- The menus for tuning and bass note on the fretboard, for your own setup in the exams and for the template in the theme designer now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
+
+**Fixed**
+- In the welcome assistant, the step counter ("Step 2 of 5") now appears in the language you chose instead of staying in English.
+- In Urdu and Arabic, the arrows on buttons and links, for example "Next question" or the links to Knowledge, now point in the reading direction. The same goes for arrows between steps in instructions.
+- On very narrow phones, "Up next" on the learning path page now sits below the title, so long names no longer break in the middle of a word. On the Polish home page, the text below the suggested exercise is no longer cut off.
+- In Ukrainian, the listening comparison no longer shows two periods after the date.
 
 ## 0.63.0-beta (Build 82) – 2026-12-25
 

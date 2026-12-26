@@ -16,7 +16,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "1. derece (tonik)",
       "uk": "I ступінь (основний тон тоніки)",
       "ur": "پہلا درجہ (ٹانک کی جڑ • سرگم: سا)",
-      "ar": "الدرجة الأولى (أساس القرار / التونيك)"
+      "ar": "الدرجة الأولى (أساس القرار / التونيك)",
+      sv: "1:a steget (grundton)"
     }),
     semitones: 0,
     resolvePath: [0],
@@ -32,7 +33,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Zaten evde, tonik üzerinde dinleniyor (Do'yu tekrarlamak kararlılığı pekiştirir)",
       "uk": "Вже вдома у тоніці (Do повторюється для підтвердження спокою)",
       "ur": "پہلے ہی گھر یعنی ٹانک پر مطمئن (Do استحکام کی تصدیق کے لیے دہرایا جاتا ہے)",
-      "ar": "مستقرّ بالفعل في البيت على درجة القرار (يتكرر Do لتأكيد الثبات)"
+      "ar": "مستقرّ بالفعل في البيت على درجة القرار (يتكرر Do لتأكيد الثبات)",
+      sv: "Är redan hemma på tonikan (Do upprepas för att bekräfta lugnet)"
     }),
     color: "sage",
     character: text({
@@ -47,7 +49,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Sağlam, huzurlu, eve varış",
       "uk": "Монолітна опора, спокій, прибуття додому",
       "ur": "چٹان جیسا مضبوط، پُرسکون، گھر واپسی",
-      "ar": "راسخ كالصخر، هادئ، وصول إلى البيت"
+      "ar": "راسخ كالصخر، هادئ، وصول إلى البيت",
+      sv: "Klippfast, fridfull, hemma"
     }),
     desc: text({
       "de": "Alle anderen Töne beziehen ihre Spannung nur aus ihrem Verhältnis zu Do. Wenn eine Melodie auf Do endet, atmet das Ohr aus.",
@@ -61,7 +64,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Diğer her derece gerilimini yalnızca Do ile olan ilişkisinden alır. Bir melodi Do'ya konduğunda kulağın sonunda derin bir nefes alır.",
       "uk": "Усі інші ступені ладу черпають свою напругу виключно зі зв’язку з Do. Коли мелодія приходить у Do, вухо видихає з полегшенням.",
       "ur": "باقی تمام سُر اپنا تناؤ صرف Do (یعنی سرگم کے ‹سا›) کے ساتھ رشتے سے حاصل کرتے ہیں۔ جب دھن Do پر رکتی ہے تو کان سکون کی سانس لیتا ہے۔",
-      "ar": "كل درجة أخرى في السلم تستمد توترها فقط من علاقتها بـ Do. عندما يستقر اللحن على Do، تتنفس أذنك الصعداء."
+      "ar": "كل درجة أخرى في السلم تستمد توترها فقط من علاقتها بـ Do. عندما يستقر اللحن على Do، تتنفس أذنك الصعداء.",
+      sv: "Alla andra skalsteg får sin spänning enbart genom sin relation till Do. När en melodi landar på Do andas örat ut."
     })
   },
   {
@@ -78,7 +82,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "2. derece (üst-tonik)",
       "uk": "II ступінь (супертоніка)",
       "ur": "دوسرا درجہ (سپرٹانک • سرگم: شدھ رے)",
-      "ar": "الدرجة الثانية (فوق القرار)"
+      "ar": "الدرجة الثانية (فوق القرار)",
+      sv: "2:a steget"
     }),
     semitones: 2,
     resolvePath: [2, 0],
@@ -94,7 +99,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Aşağıya, toniğe çözülür: Re → Do",
       "uk": "Розв’язується вниз до тоніки: Re → Do",
       "ur": "نیچے ٹانک پر حل ہوتا ہے: Re → Do",
-      "ar": "يحلّ هابطاً نحو القرار: Re → Do"
+      "ar": "يحلّ هابطاً نحو القرار: Re → Do",
+      sv: "Löses nedåt till tonikan: Re → Do"
     }),
     color: "peach",
     character: text({
@@ -109,7 +115,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Havada, meraklı, yola çıkmış",
       "uk": "Легка невагомість, запитання, крок уперед",
       "ur": "معلق، متجسس، حرکت میں",
-      "ar": "عائم، متسائل، في حالة حركة"
+      "ar": "عائم، متسائل، في حالة حركة",
+      sv: "Svävande, frågande, på väg"
     }),
     desc: text({
       "de": "Re steht zwischen Do und Mi. Bleibt eine Melodie auf Re stehen, klingt sie offen – sie zieht sanft einen Schritt zurück nach unten in die Tonika (Re → Do).",
@@ -123,7 +130,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Re, Do ile Mi arasına yerleşir. Bir cümleyi Re'de bitirmek açık ve soru sorar gibi duyulur: doğal olarak Do'ya doğru eğilir.",
       "uk": "Re м’яко зависає між Do та Mi. Зупинка фрази на Re звучить відкрито й питально — звук природно прагне зійти на сходинку вниз у Do.",
       "ur": "Re، Do اور Mi کے درمیان آرام سے بیٹھتا ہے۔ Re پر جملہ ختم کرنا سوالیہ اور کھلا لگتا ہے — یہ فطری طور پر ایک قدم نیچے Do میں ڈھلنا چاہتا ہے۔",
-      "ar": "يجلس Re بارتياح بين Do و Mi. التوقف على Re في نهاية جملة يبدو مفتوحاً وتساؤلياً — فهو يميل بطبيعته خطوةً واحدة إلى الأسفل نحو Do."
+      "ar": "يجلس Re بارتياح بين Do و Mi. التوقف على Re في نهاية جملة يبدو مفتوحاً وتساؤلياً — فهو يميل بطبيعته خطوةً واحدة إلى الأسفل نحو Do.",
+      sv: "Re ligger bekvämt mellan Do och Mi. Stannar en fras på Re låter det öppet och frågande, och tonen lutar sig naturligt ett steg ner mot Do."
     })
   },
   {
@@ -140,7 +148,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "3. derece (büyük üçlü)",
       "uk": "III ступінь (медіанта / велика терція)",
       "ur": "تیسرا درجہ (میجر تھرڈ • سرگم: شدھ گا)",
-      "ar": "الدرجة الثالثة (الثالثة الكبيرة)"
+      "ar": "الدرجة الثالثة (الثالثة الكبيرة)",
+      sv: "3:e steget (durters)"
     }),
     semitones: 4,
     resolvePath: [4, 2, 0],
@@ -156,7 +165,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Dizi boyunca sakince aşağı iner: Mi → Re → Do",
       "uk": "Спокійно спускається гамою вниз: Mi → Re → Do",
       "ur": "نرمی سے اسکیل کے نیچے اترتا ہے: Mi → Re → Do",
-      "ar": "يهبط بلطف على السلم: Mi → Re → Do"
+      "ar": "يهبط بلطف على السلم: Mi → Re → Do",
+      sv: "Går mjukt nedåt i skalan: Mi → Re → Do"
     }),
     color: "sage",
     character: text({
@@ -171,7 +181,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Sıcak, parlak, güven verici, dengeli",
       "uk": "Тепла, промениста, лагідна, світло-стійка",
       "ur": "گرم، روشن، تسلی بخش، مستحکم",
-      "ar": "دافئ، مضيء، مريح، مستقر"
+      "ar": "دافئ، مضيء، مريح، مستقر",
+      sv: "Varm, lysande, tröstande, stabil"
     }),
     desc: text({
       "de": "Mi entscheidet über das Geschlecht der Tonart (Dur). Auf dem Weg nach Hause wandert er über Re sanft hinab zum Grundton Do.",
@@ -185,7 +196,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Mi, tonun majör karakterini belirler. Eve dönmek için Re üzerinden sakince süzülerek tonik Do'ya ulaşır.",
       "uk": "Mi дарує всьому ладу мажорну ясність. Повертаючись додому, вона спокійно йде через Re до тоніки Do.",
       "ur": "Mi کلید کے میجر کردار کا تعین کرتا ہے۔ گھر واپسی پر یہ Re سے گزرتا ہوا پُرسکون طریقے سے ٹانک Do پر اتر آتا ہے۔",
-      "ar": "يحدد Mi الطابع الكبير للمفتاح الموسيقي. وعند العودة إلى البيت، ينساب بسلام عبر Re هبوطاً إلى درجة القرار Do."
+      "ar": "يحدد Mi الطابع الكبير للمفتاح الموسيقي. وعند العودة إلى البيت، ينساب بسلام عبر Re هبوطاً إلى درجة القرار Do.",
+      sv: "Mi avgör att tonarten är dur. På väg hem glider den lugnt via Re ner till tonikan Do."
     })
   },
   {
@@ -202,7 +214,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "4. derece (subdominant)",
       "uk": "IV ступінь (субдомінанта)",
       "ur": "چوتھا درجہ (سب ڈومیننٹ • سرگم: شدھ ما)",
-      "ar": "الدرجة الرابعة (تحت المسيطرة)"
+      "ar": "الدرجة الرابعة (تحت المسيطرة)",
+      sv: "4:e steget (kvart)"
     }),
     semitones: 5,
     resolvePath: [5, 4, 2, 0],
@@ -218,7 +231,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Aşağıya, toniğe çözülür: Fa → Mi → Re → Do",
       "uk": "Тяжіє сходинкою вниз до тоніки: Fa → Mi → Re → Do",
       "ur": "نیچے ٹانک پر حل ہوتا ہے: Fa → Mi → Re → Do",
-      "ar": "يحلّ هابطاً نحو القرار: Fa → Mi → Re → Do"
+      "ar": "يحلّ هابطاً نحو القرار: Fa → Mi → Re → Do",
+      sv: "Löses nedåt till tonikan: Fa → Mi → Re → Do"
     }),
     color: "peach",
     character: text({
@@ -233,7 +247,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Ağırbaşlı, yaslanan, aşağı çekilen",
       "uk": "Вагома, серйозна, спрямована донизу",
       "ur": "بوجھل، سنجیدہ، نیچے کھنچتا ہوا",
-      "ar": "ثقيل، جاد، مشدود إلى الأسفل"
+      "ar": "ثقيل، جاد، مشدود إلى الأسفل",
+      sv: "Tung, allvarlig, med drag nedåt"
     }),
     desc: text({
       "de": "Fa liegt nur einen Halbton über Mi! Dadurch wirkt auf Fa eine spürbare Schwerkraft nach unten: Er fällt zunächst nach Mi und wandert weiter über Re nach Do.",
@@ -247,7 +262,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Fa, Mi'nin yalnızca bir yarım ton üzerindedir! Bu dar adım güçlü bir aşağı çekim yaratır: Fa önce Mi'ye düşer, sonra Re üzerinden Do'ya iner.",
       "uk": "Fa стоїть усього на один півтон вище від Mi! Ця тісна півтонова відстань створює виразне тяжіння вниз: спочатку Fa впадає в Mi, а далі через Re сходить до Do.",
       "ur": "Fa، Mi سے صرف ایک سیمی ٹون اوپر ہوتا ہے! یہی قریبی کشش اسے فوراً نیچے Mi اور پھر Re سے Do تک کھینچ لاتی ہے۔",
-      "ar": "يقع Fa فوق Mi بنصف خطوة واحدة فقط! هذا القرب الشديد يولّد جاذبية قوية للأسفل: يهبط Fa أولاً إلى Mi ثم يسير إلى البيت عبر Re نحو Do."
+      "ar": "يقع Fa فوق Mi بنصف خطوة واحدة فقط! هذا القرب الشديد يولّد جاذبية قوية للأسفل: يهبط Fa أولاً إلى Mi ثم يسير إلى البيت عبر Re نحو Do.",
+      sv: "Fa ligger bara en halvton över Mi! Det lilla steget ger ett starkt drag nedåt: Fa faller först till Mi och går sedan hem via Re till Do."
     })
   },
   {
@@ -264,7 +280,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "5. derece (dominant)",
       "uk": "V ступінь (домінанта)",
       "ur": "پانچواں درجہ (ڈومیننٹ • سرگم: پا)",
-      "ar": "الدرجة الخامسة (المسيطرة)"
+      "ar": "الدرجة الخامسة (المسيطرة)",
+      sv: "5:e steget (kvint)"
     }),
     semitones: 7,
     resolvePath: [7, 9, 11, 12],
@@ -280,7 +297,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Üst toniğe doğru tırmanır: Sol → La → Ti → Do",
       "uk": "Піднімається вгору до верхньої тоніки: Sol → La → Ti → Do",
       "ur": "اوپر والے ٹانک کی طرف چڑھتا ہے: Sol → La → Ti → Do",
-      "ar": "يصعد نحو القرار العلوي: Sol → La → Ti → Do"
+      "ar": "يصعد نحو القرار العلوي: Sol → La → Ti → Do",
+      sv: "Klättrar uppåt till den höga tonikan: Sol → La → Ti → Do"
     }),
     color: "sage",
     character: text({
@@ -295,7 +313,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Işıltılı, açık, sağlam, ikinci dayanak",
       "uk": "Сяюча, відкрита, сильна, друга опора ладу",
       "ur": "چمکدار، کھلا، طاقتور، دوسرا ستون",
-      "ar": "متألق، منفتح، قوي، المرتكز الثاني"
+      "ar": "متألق، منفتح، قوي، المرتكز الثاني",
+      sv: "Strålande, öppen, stark, ett andra ankare"
     }),
     desc: text({
       "de": "Ab Sol zieht die melodische Linie in der oberen Hälfte der Oktave nach oben zum hohen Do (Sol → La → Ti → Do).",
@@ -309,7 +328,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Sol'den itibaren oktavın üst yarısı tiz Do'ya doğru ivmelenir (Sol → La → Ti → Do).",
       "uk": "Починаючи з Sol, верхня половина октави прагне піднятися до високого Do (Sol → La → Ti → Do).",
       "ur": "Sol (سرگم کا ‹پا›) سے اوپر کا حصہ آکٹیو کے بالائی Do کی جانب چڑھتا ہے (Sol → La → Ti → Do)۔",
-      "ar": "بدءاً من Sol صعوداً، يتجه النصف العلوي من الأوكتاف نحو Do العالي (Sol → La → Ti → Do)."
+      "ar": "بدءاً من Sol صعوداً، يتجه النصف العلوي من الأوكتاف نحو Do العالي (Sol → La → Ti → Do).",
+      sv: "Från Sol klättrar oktavens övre halva mot höga Do (Sol → La → Ti → Do)."
     })
   },
   {
@@ -326,7 +346,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "6. derece (ilgili minör)",
       "uk": "VI ступінь (субмедіанта / паралельний мінор)",
       "ur": "چھٹا درجہ (متوازی مائنر جڑ • سرگم: شدھ دھا)",
-      "ar": "الدرجة السادسة (أساس الصغير النسبي)"
+      "ar": "الدرجة السادسة (أساس الصغير النسبي)",
+      sv: "6:e steget (sext / parallelltonart i moll)"
     }),
     semitones: 9,
     resolvePath: [9, 11, 12],
@@ -342,7 +363,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Üst toniğe doğru tırmanır: La → Ti → Do",
       "uk": "Веде вгору до верхньої тоніки: La → Ti → Do",
       "ur": "اوپر والے ٹانک تک چڑھتا ہے: La → Ti → Do",
-      "ar": "يصعد نحو القرار العلوي: La → Ti → Do"
+      "ar": "يصعد نحو القرار العلوي: La → Ti → Do",
+      sv: "Klättrar uppåt till den höga tonikan: La → Ti → Do"
     }),
     color: "lilac",
     character: text({
@@ -357,7 +379,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Lirik, yumuşak, hafifçe tatlı-acı",
       "uk": "Лірична, ніжна, з легким смутком",
       "ur": "غنائی، نرم، ذرا سا میٹھا اور اداس",
-      "ar": "غنائي، رقيق، مشوب بحنين خفيف"
+      "ar": "غنائي، رقيق، مشوب بحنين خفيف",
+      sv: "Lyrisk, mjuk, en aning melankolisk"
     }),
     desc: text({
       "de": "La ist gleichzeitig der Grundton der parallelen Moll-Tonart. Im funktionalen Hören strebt La über den Leitton Ti nach oben in das helle Do.",
@@ -371,7 +394,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "La aynı zamanda ilgili minör dizinin kök sesidir. Majör tonal işitmede La, tiz Do'ya ulaşmak için yeden ses Ti (Si) üzerinden geçer.",
       "uk": "La також є тонікою паралельного мінору. У мажорному функціональному ладі La піднімається крізь ввідний тон Ti у світлу верхню Do.",
       "ur": "La متوازی مائنر کلید کی جڑ بھی ہے۔ میجر سیاق میں سنتے وقت La لیڈنگ ٹون Ti کے راستے روشن اوپری Do تک جاتا ہے۔",
-      "ar": "La هو أيضاً النغمة الأساسية للسلم الصغير النسبي. وفي الاستماع الوظيفي للسلم الكبير، يصعد La عبر النغمة الحساسة Ti إلى Do العلوي المشرق."
+      "ar": "La هو أيضاً النغمة الأساسية للسلم الصغير النسبي. وفي الاستماع الوظيفي للسلم الكبير، يصعد La عبر النغمة الحساسة Ti إلى Do العلوي المشرق.",
+      sv: "La är också grundton i den parallella molltonarten. När du hör i dur stiger La genom ledtonen Ti till det ljusa höga Do."
     })
   },
   {
@@ -388,7 +412,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "7. derece (yeden ses)",
       "uk": "VII ступінь (ввідний тон)",
       "ur": "ساتواں درجہ (لیڈنگ ٹون • سرگم: شدھ نی)",
-      "ar": "الدرجة السابعة (النغمة الحساسة)"
+      "ar": "الدرجة السابعة (النغمة الحساسة)",
+      sv: "7:e steget (ledton)"
     }),
     semitones: 11,
     resolvePath: [11, 12],
@@ -404,7 +429,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Yeden sesin doğrudan mıknatıslı çözümü: Ti → Do",
       "uk": "Пряме тяжіння ввідного тону вгору: Ti → Do",
       "ur": "اوپر سیدھا لیڈنگ ٹون حل: Ti → Do",
-      "ar": "حلّ مباشر للنغمة الحساسة صعوداً: Ti → Do"
+      "ar": "حلّ مباشر للنغمة الحساسة صعوداً: Ti → Do",
+      sv: "Direkt ledtonsupplösning uppåt: Ti → Do"
     }),
     color: "peach",
     character: text({
@@ -419,7 +445,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Mıknatıslı, acil, yukarıya gerilmiş",
       "uk": "Магнітна, нестримна, гостро рветься вгору",
       "ur": "مقناطیسی، بے تاب، اوپر جانے کو تڑپتا",
-      "ar": "مغناطيسي، مُلحّ، يتوق إلى الصعود"
+      "ar": "مغناطيسي، مُلحّ، يتوق إلى الصعود",
+      sv: "Magnetisk, spetsig, trycker uppåt"
     }),
     desc: text({
       "de": "Ti liegt nur einen einzigen Halbton unter dem oberen Do. Kein anderer Ton hat einen so starken Drang nach Auflösung wie Ti → Do!",
@@ -433,7 +460,8 @@ registerData("SOLFEGE_STEPS", [
       "tr": "Ti (Si), tiz Do'nun yalnızca bir yarım ton altında durur. Dizideki hiçbir nota, Ti → Do kadar şiddetle çözülmeyi istemez!",
       "uk": "Ti стоїть усього на півтон нижче за верхню Do. Жоден інший звук ладу не прагне розв’язання так пристрасно, як Ti → Do!",
       "ur": "Ti اوپری Do سے صرف ایک سیمی ٹون نیچے جھکا ہوتا ہے۔ اسکیل میں کسی دوسرے سُر کو Do تک پہنچنے کی اتنی شدید تڑپ نہیں ہوتی!",
-      "ar": "يميل Ti بنصف نغمة واحدة فقط تحت Do العلوي. لا توجد نغمة أخرى في السلم تتوق إلى الحلّ بهذه الشدة مثل Ti → Do!"
+      "ar": "يميل Ti بنصف نغمة واحدة فقط تحت Do العلوي. لا توجد نغمة أخرى في السلم تتوق إلى الحلّ بهذه الشدة مثل Ti → Do!",
+      sv: "Ti ligger bara en halvton under höga Do. Ingen annan ton i skalan längtar så starkt efter upplösning som Ti → Do!"
     })
   }
 ]);

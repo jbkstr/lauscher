@@ -14,7 +14,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
     "tr": "Orkestralar, gruplar & topluluklar",
     "uk": "Оркестри та гурти",
     "ur": "آرکسٹرا، بینڈز اور اینسمبلز",
-    "ar": "الأوركسترا والفرق والمجموعات الموسيقية"
+    "ar": "الأوركسترا والفرق والمجموعات الموسيقية",
+    sv: "Orkester, band & ensembler"
   }),
   subtitle: text({
     "de": "Warum verschiedene Instrumente zusammen nicht im Klangbrei versinken",
@@ -28,7 +29,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
     "tr": "Onlarca çalgı neden birbirine karışmak yerine berrak tınlar?",
     "uk": "Чому десятки інструментів разом звучать чисто, а не перетворюються на кашу",
     "ur": "درجنوں ساز ایک ساتھ گدلا ہوئے بغیر صاف کیسے سنائی دیتے ہیں",
-    "ar": "لماذا تبدو عشرات الآلات واضحة معاً بدلاً من أن تتداخل وتتشوش؟"
+    "ar": "لماذا تبدو عشرات الآلات واضحة معاً بدلاً من أن تتداخل وتتشوش؟",
+    sv: "Varför dussintals instrument tillsammans låter klart i stället för grötigt"
   }),
   icon: variants({de: "inst-ensembles"}),
   intro: {
@@ -44,7 +46,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       "tr": "Düzenleme & frekans alanı",
       "uk": "Аранжування і частотний простір",
       "ur": "ارینجمنٹ اور فریکوئنسی اسپیس",
-      "ar": "التوزيع ومساحة الترددات"
+      "ar": "التوزيع ومساحة الترددات",
+      sv: "Arrangemang & frekvensutrymme"
     }),
     tagClass: "tag-peach",
     chip: text({
@@ -59,7 +62,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       "tr": "Akustik görev paylaşımı",
       "uk": "Звуковий поділ праці",
       "ur": "آواز کی تقسیمِ کار",
-      "ar": "توزيع المهام الصوتية"
+      "ar": "توزيع المهام الصوتية",
+      sv: "Arbetsfördelning i klangen"
     }),
     heading: text({
       "de": "Das Geheimnis guter Besetzungen: Frequenz + Rolle",
@@ -73,7 +77,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       "tr": "İyi bir orkestrasyonun sırrı: frekans + işlev",
       "uk": "Секрет вдалої оркестровки: частота + роль",
       "ur": "عظیم ساز ترتیب کا راز: فریکوئنسی + کردار",
-      "ar": "سر التوزيع الأوركسترالي الناجح: التردد + الدور"
+      "ar": "سر التوزيع الأوركسترالي الناجح: التردد + الدور",
+      sv: "Hemligheten bakom bra instrumentation: frekvens + roll"
     }),
     body: text({
       "de": "Wenn 80 Personen im Sinfonieorchester oder 5 Musiker einer Rockband gleichzeitig spielen, muss jedes Instrument seinen eigenen <strong>Frequenzbereich</strong> (Tiefen, Mitten, Höhen) und seine eigene <strong>rhythmische oder harmonische Aufgabe</strong> übernehmen. Genau danach sind historisch alle großen Besetzungen gewachsen.",
@@ -87,7 +92,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       "tr": "80 senfoni müzisyeni ya da 5 kişilik bir rock grubu birlikte çaldığında her çalgının kendi <strong>frekans bandını</strong> (bas, orta, tiz) doldurması ve net bir <strong>ritmik veya armonik işlev</strong> üstlenmesi gerekir. Her klasik topluluk düzeni tam da bu denklemi çözmek için doğmuştur.",
       "uk": "Коли 80 оркестрантів або 5 учасників рок-гурту грають одночасно, кожен інструмент має зайняти свою <strong>частотну смугу</strong> (низи, середина, верхи) та чітку <strong>ритмічну чи гармонійну роль</strong>. Кожен класичний склад викристалізувався саме як вирішення цієї задачі.",
       "ur": "جب 80 آرکسٹرا نوازندے یا 5 راک بینڈ ساتھی ایک ساتھ بجائیں تو ہر ساز کو اپنا الگ <strong>فریکوئنسی راستہ</strong> (نیچا، درمیانہ، اونچا) اور واضح <strong>ردھمک یا ہارمونک کام</strong> سنبھالنا ہوتا ہے۔",
-      "ar": "عندما يعزف 80 موسيقياً في سيمفونية أو 5 أعضاء في فرقة روك معاً، يجب أن تشغل كل آلة <strong>نطاقها الترددي</strong> الخاص (جهير، وسط، حاد) وأن تؤدي <strong>وظيفة إيقاعية أو هارمونية</strong> واضحة. وقد نشأت كل تشكيلة موسيقية كلاسيكية لحل هذه المعادلة بالذات."
+      "ar": "عندما يعزف 80 موسيقياً في سيمفونية أو 5 أعضاء في فرقة روك معاً، يجب أن تشغل كل آلة <strong>نطاقها الترددي</strong> الخاص (جهير، وسط، حاد) وأن تؤدي <strong>وظيفة إيقاعية أو هارمونية</strong> واضحة. وقد نشأت كل تشكيلة موسيقية كلاسيكية لحل هذه المعادلة بالذات.",
+      sv: "När 80 symfonimusiker eller 5 rockmusiker spelar samtidigt måste varje instrument ha sin egen <strong>frekvensfil</strong> (botten, mellanregister, höjd) och en tydlig <strong>rytmisk eller harmonisk uppgift</strong>. Alla klassiska ensembler har utvecklats för att lösa precis det pusslet."
     })
   },
   items: [
@@ -104,7 +110,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Senfoni orkestrası (~70–100 müzisyen)",
         "uk": "Симфонічний оркестр (~70–100 музикантів)",
         "ur": "سمفنی آرکسٹرا (~70–100 موسیقار)",
-        "ar": "الأوركسترا السيمفونية (~70–100 موسيقي)"
+        "ar": "الأوركسترا السيمفونية (~70–100 موسيقي)",
+        sv: "Symfoniorkestern (~70–100 musiker)"
       }),
       icon: variants({de: "inst-orchestra"}),
       tag: text({
@@ -119,7 +126,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "4 büyük aile",
         "uk": "4 класичні групи",
         "ur": "4 کلاسک خاندان",
-        "ar": "4 عائلات كبرى"
+        "ar": "4 عائلات كبرى",
+        sv: "4 klassiska grupper"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -134,7 +142,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Kontrbasın sub-pesinden pikolonun parıltısına (~28 Hz – > 4 kHz)",
         "uk": "Від субнизу контрабасів до блиску піколо (~28 Гц – > 4 кГц)",
         "ur": "کانٹرا باس تا پِکولو (~28 Hz – > 4 kHz)",
-        "ar": "من ساب-باص الكونتراباص إلى بريق البيكولو (~28 Hz – > 4 kHz)"
+        "ar": "من ساب-باص الكونتراباص إلى بريق البيكولو (~28 Hz – > 4 kHz)",
+        sv: "Kontrabas till piccolahöjd (ca 28 Hz – > 4 kHz)"
       }),
       tuning: text({
         "de": "Einheits-Kammerton a¹ = 440 bis 443 Hz",
@@ -148,7 +157,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Konser La4 = 440–443 Hz",
         "uk": "Концертне Ля A4 = 440–443 Гц",
         "ur": "کنسرٹ A4 = 440–443 Hz",
-        "ar": "نغمة الحفل A4 = 440–443 Hz"
+        "ar": "نغمة الحفل A4 = 440–443 Hz",
+        sv: "Gemensam kammarton a¹ = 440 till 443 Hz"
       }),
       role: text({
         "de": "Maximale Dynamik- & Klangfarbenpalette",
@@ -162,7 +172,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Devasa dinamik aralık ve eksiksiz orkestral palet",
         "uk": "Максимальний динамічний розмах і палітра тембрів",
         "ur": "وسعت اور آرکسٹرا رنگوں کا سمندر",
-        "ar": "مدى ديناميكي هائل ولوحة ألوان أوركسترالية كاملة"
+        "ar": "مدى ديناميكي هائل ولوحة ألوان أوركسترالية كاملة",
+        sv: "Störst dynamik & klangpalett"
       }),
       earTip: text({
         "de": "Breiter, tragender Streicher-Teppich als Basis, darüber gezielte Holzbläser-Farben und glanzvolle Blech-Höhepunkte.",
@@ -176,7 +187,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Tabanda geniş ve taşıyıcı yaylı halısı, üzerinde seçkin tahta üflemeli renkleri ve görkemli bakır zirveleri.",
         "uk": "Широкий, суцільний килим струнних як основа, поверх якого звучать точкові барви дерев’яних і сяючі кульмінації міді.",
         "ur": "بنیاد پر اسٹرنگز کا وسیع ریشمی فرش، اس کے اوپر وڈونڈز کے رنگ اور براس کے شاندار عروج۔",
-        "ar": "بساط عريض ومتواصل من الوتريات كأساس، تعلوه ألوان الخشبيات المنتقاة وذروات النحاسيات الساطعة."
+        "ar": "بساط عريض ومتواصل من الوتريات كأساس، تعلوه ألوان الخشبيات المنتقاة وذروات النحاسيات الساطعة.",
+        sv: "En bred, bärande stråkbädd som grund, med tydliga träblåsfärger och strålande bleckhöjdpunkter ovanpå."
       }),
       desc: text({
         "de": "Warum sitzen im Orchester über 50 Streicher neben nur je 2–4 Holz- und Blechbläsern? Weil eine einzige Trompete oder Posaune lauter schmettert als viele Violinen zusammen! Die großen Streichergruppen bilden das weiche, flächendeckende <em>Fundament</em>, während die individuell gefärbten Holzbläser Akzente setzen, das Blech glanzvolle Höhepunkte türmt und Pauke/Schlagwerk rhythmische Dramatik liefern.",
@@ -190,7 +202,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Neden 2–4 tahta veya bakır üflemeliye karşılık 50'den fazla yaylı vardır? Çünkü tek bir trompet on kemanı bastırır! Büyük yaylı grubu kesintisiz <em>halıyı</em> dokur, solo tahta üflemeliler çevik çizgiler çizer, bakırlar kahramanca zirveler kurar, timpani ve vurmalılar ise dramatik nefesi üfler.",
         "uk": "Чому навпроти 50+ струнників сидять усього 2–4 духовики? Бо одна труба перекриє десять скрипок! Великі групи струнних тчуть теплу тягучу <em>тканину</em>, солістичні дерев’яні вимальовують гнучкі мелодії, мідь будує величні кульмінації, а литаври й перкусія тримають драматургію.",
         "ur": "صرف 2–4 ٹرمپٹ کے سامنے 50 اسٹرنگز کیوں؟ کیونکہ ایک ٹرمپٹ دس وائلنوں کی آواز چیر دیتا ہے! اسٹرنگز نرم بنیاد بُنتے ہیں، وڈونڈز دھنیں سجاتے ہیں، براس عروج اٹھاتا ہے اور پرکشن ڈرامہ بھرتا ہے۔",
-        "ar": "لماذا يوجد أكثر من 50 عازف وتريات مقابل 2–4 آلات نفخ خشبية أو نحاسية؟ لأن ترومبيت واحداً يطغى على عشر آلات كمان! ينسج قسم الوتريات الكبير <em>البساط</em> الصوتي المتصل، وترسم الخشبيات المنفردة خطوطاً رشيقة، وتبني النحاسيات الذروات البطولية، بينما تضخ التيمباني والإيقاعات النفس الدرامي."
+        "ar": "لماذا يوجد أكثر من 50 عازف وتريات مقابل 2–4 آلات نفخ خشبية أو نحاسية؟ لأن ترومبيت واحداً يطغى على عشر آلات كمان! ينسج قسم الوتريات الكبير <em>البساط</em> الصوتي المتصل، وترسم الخشبيات المنفردة خطوطاً رشيقة، وتبني النحاسيات الذروات البطولية، بينما تضخ التيمباني والإيقاعات النفس الدرامي.",
+        sv: "Varför sitter det över 50 stråkmusiker i orkestern men bara 2–4 av varje träblås- och bleckblåsinstrument? För att en enda trumpet eller trombon låter starkare än många fioler tillsammans! De stora stråkgrupperna bildar den mjuka, heltäckande <em>grunden</em>, medan träblåset med sina egna färger sätter accenter, blecket bygger glansfulla höjdpunkter och pukor och slagverk står för den rytmiska dramatiken."
       }),
       demos: [
         {
@@ -206,7 +219,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             "tr": "Yaylı halısı + bakır fanfarı",
             "uk": "Килим струнних + фанфара міді",
             "ur": "اسٹرنگز فرش + براس فین فیئر",
-            "ar": "بساط وتريات + فانفار نحاسية"
+            "ar": "بساط وتريات + فانفار نحاسية",
+            sv: "Stråkmatta + bleckfanfar"
           }),
           ensembleKey: "ens-orchestra"
         }
@@ -225,7 +239,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Oda müziği (yaylı dörtlüsü & üflemeli beşlisi)",
         "uk": "Камерна музика (струнний квартет і духовий квінтет)",
         "ur": "چیمبر میوزک (اسٹرنگ کوارٹیٹ اور وڈونڈ کوئنٹیٹ)",
-        "ar": "موسيقى الحجرة (الرباعي الوتري والخماسي النفخي)"
+        "ar": "موسيقى الحجرة (الرباعي الوتري والخماسي النفخي)",
+        sv: "Kammarmusik (stråkkvartett & blåskvintett)"
       }),
       icon: variants({de: "inst-quartet"}),
       tag: text({
@@ -240,7 +255,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Solo şeffaflığı",
         "uk": "Сольна прозорість",
         "ur": "سولو جیسی شفافیت",
-        "ar": "شفافية فردية"
+        "ar": "شفافية فردية",
+        sv: "Solistisk genomskinlighet"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -255,7 +271,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Diyalog halindeki 4 veya 5 eşit ses",
         "uk": "4–5 рівноправних співрозмовників",
         "ur": "4–5 برابر گفتگو کرتی آوازیں",
-        "ar": "4 أو 5 أصوات متكافئة في حوار متصل"
+        "ar": "4 أو 5 أصوات متكافئة في حوار متصل",
+        sv: "4 till 5 likvärdiga stämmor"
       }),
       tuning: text({
         "de": "Reine Intonation im Zusammenspiel",
@@ -269,7 +286,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Topluluk içi uyumlu saf entonasyon",
         "uk": "Жива адаптивна інтонація в ансамблі",
         "ur": "خالص باہمی ہم آہنگی",
-        "ar": "ضبط طبيعي متناغم داخل المجموعة"
+        "ar": "ضبط طبيعي متناغم داخل المجموعة",
+        sv: "Ren intonation i samspelet"
       }),
       role: text({
         "de": "Feines Wechselgespräch wie im Chorsatz",
@@ -283,7 +301,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "SATB vokal dörtlüsüne benzer samimi birlikte çalma",
         "uk": "Тонка перекличка голосів на кшталт хору SATB",
         "ur": "SATB کورس کی طرح قریبی مکالمہ",
-        "ar": "تفاعل حميمي شبيه بكورال SATB الرباعي"
+        "ar": "تفاعل حميمي شبيه بكورال SATB الرباعي",
+        sv: "Fint samtal som i körsats"
       }),
       earTip: text({
         "de": "Jede einzelne Stimme bleibt glasklar verfolgbar – wie ein Gespräch unter vier gleichberechtigten Personen.",
@@ -297,7 +316,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Her tekil ses cam gibi net takip edilir — dört eşit kişinin sohbeti gibi.",
         "uk": "Кожен окремий голос залишається кришталево чітким — наче жива розмова чотирьох рівноправних співрозмовників.",
         "ur": "ہر ایک آواز شیشے کی طرح الگ پیچھا کی جا سکتی ہے — گویا چار برابر ساتھی آپس میں گفتگو کر رہے ہوں۔",
-        "ar": "يبقى كل صوت منفرداً واضحاً كالبلور — كحوار حي بين أربعة متحدثين متكافئين."
+        "ar": "يبقى كل صوت منفرداً واضحاً كالبلور — كحوار حي بين أربعة متحدثين متكافئين.",
+        sv: "Varje enskild stämma går hela tiden att följa kristallklart, som ett förtroligt samtal mellan fyra jämlikar."
       }),
       desc: text({
         "de": "Im klassischen <strong>Streichquartett</strong> (2 Violinen, Viola, Cello) bilden die vier Instrumente exakt das Gegenstück zum vierstimmigen SATB-Chor: homogen im Klang, maximal durchsichtig und beweglich. Im <strong>Bläserquintett</strong> (Flöte, Oboe, Klarinette, Fagott + Waldhorn!) reizt genau das Gegenteil: fünf völlig unterschiedliche Klangfarben verschmelzen durch das vermittelnde Horn.",
@@ -311,7 +331,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Klasik <strong>yaylı dörtlüsü</strong> (2 keman, viyola, çello) dört sesli bir koroyu mükemmel biçimde yansıtır: bütünlüklü tını, cerrahi netlik ve esnek kontrpuan. <strong>Üflemeli beşlisi</strong> (flüt, obua, klarnet, fagot + korno!) ise tam tersi meydan okumayı üstlenir: kornonun sıcaklığı sayesinde kaynaşan beş zıt renk.",
         "uk": "Класичний <strong>струнний квартет</strong> (2 скрипки, альт, віолончель) точно дзеркалить чотириголосний хор: єдиний тембр, бритвена чистота й жвавий контрапункт. <strong>Духовий квінтет</strong> (флейта, гобой, кларнет, фагот + валторна!) бере зворотний шлях — п’ять контрастних тембрів, які м’яко зшиває тепла валторна.",
         "ur": "<strong>اسٹرنگ کوارٹیٹ</strong> (2 وائلن، وائولا، چیلّو) چار حصوں کے کورس کا آئینہ دار ہے، جبکہ <strong>وڈونڈ کوئنٹیٹ</strong> (فلوٹ، اوبو، کلارنیٹ، بسون + فرنچ ہارن) پانچ الگ رنگوں کو خوبصورتی سے ملاتا ہے۔",
-        "ar": "يعكس <strong>الرباعي الوتري</strong> الكلاسيكي (كمانان، فيولا، تشيلو) الكورال رباعي الأصوات بدقة: لون متجانس، وضوح جراحي، وكونترابنط مرن. أما <strong>الخماسي النفخي</strong> (فلوت، أوبوا، كلارينيت، باصون + هورن!) فيخوض التحدي المعاكس: خمسة ألوان متباينة يصهرها دفء الهورن."
+        "ar": "يعكس <strong>الرباعي الوتري</strong> الكلاسيكي (كمانان، فيولا، تشيلو) الكورال رباعي الأصوات بدقة: لون متجانس، وضوح جراحي، وكونترابنط مرن. أما <strong>الخماسي النفخي</strong> (فلوت، أوبوا، كلارينيت، باصون + هورن!) فيخوض التحدي المعاكس: خمسة ألوان متباينة يصهرها دفء الهورن.",
+        sv: "En klassisk <strong>stråkkvartett</strong> (2 violiner, viola, cello) fungerar som en fyrstämmig kör: enhetlig klang, full klarhet och livlig kontrapunkt. <strong>Blåskvintetten</strong> (flöjt, oboe, klarinett, fagott + valthorn!) gör precis tvärtom: fem starkt kontrasterande röster som det varma hornet binder ihop."
       }),
       demos: [
         {
@@ -327,7 +348,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             "tr": "Yaylı dörtlüsü (4 ses katmanlanır)",
             "uk": "Струнний квартет (4 голоси вибудовуються)",
             "ur": "اسٹرنگ کوارٹیٹ (4 آوازیں جڑتی ہوئی)",
-            "ar": "رباعي وتري (تراكم الأصوات الأربعة)"
+            "ar": "رباعي وتري (تراكم الأصوات الأربعة)",
+            sv: "Stråkkvartett (4 stämmor byggs upp)"
           }),
           ensembleKey: "ens-quartet"
         }
@@ -346,7 +368,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Big band & caz topluluğu",
         "uk": "Біг-бенд і джаз-комбо",
         "ur": "بگ بینڈ اور جاز کومبو",
-        "ar": "البيغ باند وفرقة الجاز (Big Band & Jazz Combo)"
+        "ar": "البيغ باند وفرقة الجاز (Big Band & Jazz Combo)",
+        sv: "Storband & jazzcombo"
       }),
       icon: variants({de: "inst-bigband"}),
       tag: text({
@@ -361,7 +384,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Ritim bölümü vs. üflemeli grupları",
         "uk": "Ритм-секція vs. Духова секція",
         "ur": "ردھم سیکشن بمقابلہ ہارن سیکشن",
-        "ar": "قسم الإيقاع مقابل قسم النفخ"
+        "ar": "قسم الإيقاع مقابل قسم النفخ",
+        sv: "Kompsektion och blåssektion"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -376,7 +400,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Sıkı blok akor yazımı (block voicings)",
         "uk": "Щільне джазове аранжування (block voicings)",
         "ur": "کسے ہوئے جاز بلاک وائسنگز",
-        "ar": "كتابة تآلفات متقاربة (Block Voicings)"
+        "ar": "كتابة تآلفات متقاربة (Block Voicings)",
+        sv: "Tät jazzsats (blockvoicings)"
       }),
       tuning: text({
         "de": "Swing-Phrasierung & Call-and-Response",
@@ -390,7 +415,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Swing cümleleme ve soru-cevap",
         "uk": "Свінгове фразування й питання-відповідь",
         "ur": "سوئنگ اور سوال و جواب",
-        "ar": "تعبير السوينغ والسؤال والجواب"
+        "ar": "تعبير السوينغ والسؤال والجواب",
+        sv: "Swingfrasering & call and response"
       }),
       role: text({
         "de": "Antrieb durch Walking Bass/Drums + Bläser-Riffs",
@@ -404,7 +430,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Üst üste bakırların altında itici walking bass ve bateri",
         "uk": "Пружний walking bass і барабани під духовими пачками",
         "ur": "چلتے باس اور ڈرمز کے اوپر کڑکتے ہارنز",
-        "ar": "باص ماشٍ ودرامز دافعان تحت طبقات النحاسيات"
+        "ar": "باص ماشٍ ودرامز دافعان تحت طبقات النحاسيات",
+        sv: "Drivande walking bass & trummor under täta blåsackord"
       }),
       earTip: text({
         "de": "Durchlaufender Swing-Puls von Becken & Walking Bass unter präzisen, synkopierten Bläser-Einwürfen.",
@@ -418,7 +445,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Keskin ve senkoplu üflemeli girişlerinin altında ziller ve walking bass'ın kesintisiz swing nabzı.",
         "uk": "Неперервний свінговий пульс тарілок і walking bass під точними синкопованими вкиданнями духових.",
         "ur": "سمبلز اور واکنگ باس کی مسلسل سوئنگ نبض کے اوپر ہارنز کے چست، سنکوپیٹڈ جملے۔",
-        "ar": "نبض سوينغ متواصل من الصنوج والباص الماشي تحت مداخلات متقطعة دقيقة من قسم النفخ."
+        "ar": "نبض سوينغ متواصل من الصنوج والباص الماشي تحت مداخلات متقطعة دقيقة من قسم النفخ.",
+        sv: "En oavbruten swingpuls från ridecymbal och walking bass under täta, synkoperade blåsinsatser."
       }),
       desc: text({
         "de": "Eine klassische Bigband teilt sich klar auf: Die <strong>Rhythmusgruppe</strong> (Schlagzeug, Kontra-/E-Bass, Piano, Gitarre) liefert durchgehend Puls, Harmoniegerüst und Swing. Gegenüber steht die <strong>Horn-Section</strong> aus bis zu 5 Saxophonen, 4 Posaunen und 4 Trompeten, die sich in kompakten, reibungsreichen Jazz-Akkorden (<em>Drop-2-Voicings</em>) musikalische Bälle zuwerfen.",
@@ -432,7 +460,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Big band iki kutup üzerinde yükselir: <strong>ritim bölümü</strong> (bateri, kontrbas/bas, piyano, gitar) kesintisiz swing ve armoni sağlar; <strong>üflemeliler</strong> (5 saksafon, 4 trombon, 4 trompet) ise canlı bir çağrı-yanıt içinde sıkı çevrimler (<em>drop-2</em> gibi) paslaşır.",
         "uk": "Біг-бенд ділиться навпіл: <strong>ритм-секція</strong> (ударні, контрабас/бас, рояль, гітара) безупинно тримає свінг і гармонію, а <strong>духові секції</strong> (5 саксофонів, 4 тромбони, 4 труби) перекидаються соковитими джазовими пачками (на кшталт <em>Drop-2 войсингів</em>) в енергійному діалозі.",
         "ur": "<strong>ردھم سیکشن</strong> (ڈرمز، باس، پیانو، گٹار) مسلسل گروو اور کارڈز دیتا ہے، جبکہ <strong>ہارن سیکشن</strong> (سیکسز، ٹرامبون، ٹرمپٹ) شاندار سوال و جواب میں جاز کارڈز اچھالتا ہے۔",
-        "ar": "يقوم البيغ باند على قطبين: <strong>قسم الإيقاع</strong> (درامز، كونتراباص/باص، بيانو، جيتار) الذي يؤمّن السوينغ والهارموني المتواصلين؛ و<strong>قسم النفخ</strong> (5 ساكسفونات، 4 ترومبونات، 4 ترومبيتات) الذي يتبادل توزيعات محكمة (مثل <em>Drop-2</em>) في حوار حيوي من النداء والاستجابة."
+        "ar": "يقوم البيغ باند على قطبين: <strong>قسم الإيقاع</strong> (درامز، كونتراباص/باص، بيانو، جيتار) الذي يؤمّن السوينغ والهارموني المتواصلين؛ و<strong>قسم النفخ</strong> (5 ساكسفونات، 4 ترومبونات، 4 ترومبيتات) الذي يتبادل توزيعات محكمة (مثل <em>Drop-2</em>) في حوار حيوي من النداء والاستجابة.",
+        sv: "Storbandet delas tydligt i två läger: <strong>kompsektionen</strong> (trummor, kontrabas/elbas, piano, gitarr) står för groove, swing och ackord utan uppehåll, medan <strong>blåssektionen</strong> (5 saxofoner, 4 tromboner, 4 trumpeter) kastar kraftiga jazzvoicings (som <em>drop 2-ackord</em>) mellan sig i medryckande call and response."
       }),
       demos: [
         {
@@ -448,7 +477,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             "tr": "Big band (walking bass + üflemeli grubu)",
             "uk": "Біг-бенд (Walking Bass + духова секція)",
             "ur": "بگ بینڈ (واکنگ باس + ہارن سیکشن)",
-            "ar": "بيغ باند (باص ماشٍ + قسم النفخ)"
+            "ar": "بيغ باند (باص ماشٍ + قسم النفخ)",
+            sv: "Storband (walking bass + blåssektion)"
           }),
           ensembleKey: "ens-bigband"
         }
@@ -467,7 +497,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Modern pop, rock & funk grubu",
         "uk": "Сучасний поп-, рок- та фанк-гурт",
         "ur": "جدید پاپ، راک اور فنک بینڈ",
-        "ar": "فرقة البوب والروك والفانك الحديثة"
+        "ar": "فرقة البوب والروك والفانك الحديثة",
+        sv: "Modernt pop-, rock- & funkband"
       }),
       icon: variants({de: "inst-rockband"}),
       tag: text({
@@ -482,7 +513,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Net ayrılmış frekans şeritleri",
         "uk": "Сфокусовані звукові доріжки",
         "ur": "مخصوص صوتی گلیاں",
-        "ar": "مسارات ترددية مفصولة بوضوح"
+        "ar": "مسارات ترددية مفصولة بوضوح",
+        sv: "Tydlig rollfördelning"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -497,7 +529,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Sub-bas temelinden vokal varlığının havasına",
         "uk": "Від саб-низового фундаменту до вокального повітря",
         "ur": "سب باس سے آواز کی چمک تک",
-        "ar": "من أرضية الساب-باص إلى هواء حضور الصوت الغنائي"
+        "ar": "من أرضية الساب-باص إلى هواء حضور الصوت الغنائي",
+        sv: "Subbotten till sångens närvaroområde"
       }),
       tuning: text({
         "de": "Tightes Timing zwischen Kick & Bass",
@@ -511,7 +544,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Bas davul ile bas gitar arasında sıkı pocket",
         "uk": "Замкнена кишеня між бочкою й басом",
         "ur": "کِک اور باس کا بندھا پاکٹ",
-        "ar": "تلاحم محكم بين الكيك وجيتار الباص"
+        "ar": "تلاحم محكم بين الكيك وجيتار الباص",
+        sv: "Tajt timing mellan bastrumma & bas"
       }),
       role: text({
         "de": "Groove, eingängige Hooks & Gesangsfokus",
@@ -525,7 +559,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Sağlam groove, akılda kalıcı nakaratlar ve öne çıkan vokal",
         "uk": "Щільний ґрув, чіпкі хуки та простір для вокалу",
         "ur": "کسا ہوا گروو، یادگار ہُکس اور واضح لیڈ آواز",
-        "ar": "إيقاع متماسك، لوازِم لا تُنسى وصوت غنائي بارز"
+        "ar": "إيقاع متماسك، لوازِم لا تُنسى وصوت غنائي بارز",
+        sv: "Groove, hookar som fastnar & fokus på sången"
       }),
       earTip: text({
         "de": "Kick & E-Bass schweißen den Boden zusammen, Snare markiert 2 & 4, Tasten/Gitarren füllen die Mitten mit Raum für Gesang.",
@@ -539,7 +574,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Bas davul ve bas tabanı kilitler, trampet 2 ve 4'ü işaretler, tuşlular ve gitarlar vokale yer bırakarak orta bölgeyi doldurur.",
         "uk": "Бочка й бас-гітара зварюють низ, малий тримає 2 і 4, а клавішні з гітарами заповнюють середину, залишаючи простір для вокалу.",
         "ur": "کِک اور باس نچلا فرش جوڑتے ہیں، اسنیئر 2 اور 4 پر نشان لگاتا ہے، اور گٹار و کی بورڈز گلوکاری کے لیے جگہ چھوڑ کر درمیان بھرتے ہیں۔",
-        "ar": "يلتحم الكيك وجيتار الباص في القاع، ويؤكد السنير النبضتين 2 و4، وتملأ المفاتيح والجيتارات الوسط مع ترك مساحة للغناء."
+        "ar": "يلتحم الكيك وجيتار الباص في القاع، ويؤكد السنير النبضتين 2 و4، وتملأ المفاتيح والجيتارات الوسط مع ترك مساحة للغناء.",
+        sv: "Bastrumma och elbas smälter ihop till ett fundament, virveln markerar 2 & 4, och klaviatur/gitarr fyller mellanregistret med plats för sången."
       }),
       desc: text({
         "de": "<strong>Bassdrum + E-Bass (oder 808)</strong> teilen sich den Bassbereich (40–250 Hz) als gemeinsamer Motor. <strong>Snare & Hi-Hat</strong> spannen das rhythmische Netz. <strong>Gitarren, Klavier oder Synths</strong> besetzen den warmen Mittelbereich (300 Hz – 3 kHz) – und halten sich bei der Strophe oft zurück, um dem <strong>Gesang</strong> in der Präsenz-Mitte (1–4 kHz) Luft zu lassen.",
@@ -553,7 +589,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "<strong>Bas davul + bas gitar (veya 808)</strong> pes temeli (40–250 Hz) mühürler. <strong>Trampet &amp; hi-hat</strong> ritmik çerçeveyi yontar. <strong>Gitarlar, tuşlular veya synth'ler</strong> orta bölgeyi (300 Hz – 3 kHz) doldurur ve <strong>ana vokalin</strong> (1–4 kHz) nefes alması için kıtalarda hafifçe geri çekilir.",
         "uk": "<strong>Бочка + бас-гітара (або 808)</strong> зчіплюються в низькій «кишені» (40–250 Гц). <strong>Малий і хай-хет</strong> тримають ритмічну рамку. <strong>Гітари, клавішні й синти</strong> заповнюють середину (300 Гц – 3 кГц), тактовно поступаючись місцем у куплетах <strong>головному вокалу</strong> (1–4 кГц).",
         "ur": "<strong>کِک + باس</strong> (40–250 Hz) نچلا پاکٹ تھامتے ہیں۔ <strong>اسنیئر و ہائی ہیٹ</strong> تال کا فریم بناتے ہیں۔ <strong>گٹار و کی بورڈز</strong> درمیانی رینج بھرتے اور <strong>مرکزی گلوکار</strong> (1–4 kHz) کے لیے کھلی جگہ چھوڑتے ہیں۔",
-        "ar": "يحكم <strong>الكيك + جيتار الباص (أو 808)</strong> القاعدة الجهيرة (40–250 Hz). وينحت <strong>السنير والهاي-هات</strong> الإطار الإيقاعي. وتملأ <strong>الجيتارات والمفاتيح أو السنث</strong> المنطقة الوسطى (300 Hz – 3 kHz) مع تراجع لطيف في المقاطع ليتنفس <strong>الصوت الغنائي الرئيسي</strong> (1–4 kHz) بوضوح."
+        "ar": "يحكم <strong>الكيك + جيتار الباص (أو 808)</strong> القاعدة الجهيرة (40–250 Hz). وينحت <strong>السنير والهاي-هات</strong> الإطار الإيقاعي. وتملأ <strong>الجيتارات والمفاتيح أو السنث</strong> المنطقة الوسطى (300 Hz – 3 kHz) مع تراجع لطيف في المقاطع ليتنفس <strong>الصوت الغنائي الرئيسي</strong> (1–4 kHz) بوضوح.",
+        sv: "<strong>Bastrumma + bas (eller 808)</strong> låser ihop botten (40–250 Hz). <strong>Virvel &amp; hi-hat</strong> ger den rytmiska ramen. <strong>Gitarrer, klaviatur eller syntar</strong> fyller det varma mellanregistret (300 Hz – 3 kHz) men drar sig tillbaka i versen, så att <strong>huvudsången</strong> (1–4 kHz) får luft."
       }),
       demos: [
         {
@@ -569,7 +606,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             "tr": "Grup groove'u (bateri + bas + piyano)",
             "uk": "Ґрув гурту (ударні + бас + піаніно)",
             "ur": "بینڈ گروو (ڈرمز + باس + پیانو)",
-            "ar": "إيقاع الفرقة (درامز + باص + بيانو)"
+            "ar": "إيقاع الفرقة (درامز + باص + بيانو)",
+            sv: "Bandgroove (trummor + bas + piano)"
           }),
           ensembleKey: "ens-rockband"
         }
@@ -588,7 +626,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Koro & vokal topluluğu (SATB)",
         "uk": "Хор і вокальний ансамбль (SATB)",
         "ur": "کوائر اور ووکل اینسمبل (SATB)",
-        "ar": "الكورال والمجموعة الغنائية (SATB)"
+        "ar": "الكورال والمجموعة الغنائية (SATB)",
+        sv: "Kör & vokalensemble (SATB)"
       }),
       icon: variants({de: "inst-choir-ensemble"}),
       tag: text({
@@ -603,7 +642,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Enstrüman olarak insan sesi",
         "uk": "Голоси як інструмент",
         "ur": "آوازیں بطور ساز",
-        "ar": "الأصوات كآلة موسيقية"
+        "ar": "الأصوات كآلة موسيقية",
+        sv: "Rösten som instrument"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -618,7 +658,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Bas Mi2'den soprano Do6'ya (SATB)",
         "uk": "Від баса E2 до сопрано C6 (SATB)",
         "ur": "باس E2 سے سوپرانو C6 تک (SATB)",
-        "ar": "من الباص E2 إلى السوبرانو C6 (SATB)"
+        "ar": "من الباص E2 إلى السوبرانو C6 (SATB)",
+        sv: "Bas E till sopran c³ (SATB)"
       }),
       tuning: text({
         "de": "Flexible reine Intonation ohne feste Tasten",
@@ -632,7 +673,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Sabit tuşlar olmadan esnek saf entonasyon",
         "uk": "Гнучка чиста інтонація без фіксованих клавіш",
         "ur": "بغیر مقررہ کنجیوں کے خالص لچکدار سُر",
-        "ar": "ضبط طبيعي مرن بلا مفاتيح ثابتة"
+        "ar": "ضبط طبيعي مرن بلا مفاتيح ثابتة",
+        sv: "Flexibel ren intonation utan fasta tangenter"
       }),
       role: text({
         "de": "Reine Akkordverschmelzung, Text & menschliche Wärme",
@@ -646,7 +688,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Saf akor kaynaşması, söz ve insani sıcaklık",
         "uk": "Чисте злиття акордів, слово та людське тепло",
         "ur": "خالص کارڈ امتزاج، بول اور انسانی گرمائش",
-        "ar": "اندماج تآلفات صافٍ، الكلمة، والدفء الإنساني"
+        "ar": "اندماج تآلفات صافٍ، الكلمة، والدفء الإنساني",
+        sv: "Tät ackordklang, text & mänsklig värme"
       }),
       earTip: text({
         "de": "Nahtlose Verschmelzung von Sopran, Alt, Tenor und Bass – im A-cappella-Klang oft reiner und strahlender als Tasteninstrumente.",
@@ -660,7 +703,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Soprano, alto, tenor ve basın kusursuz kaynaşması — a cappella akorlar çoğu zaman tuşlu çalgılardan daha saf ve parlak tınlar.",
         "uk": "Безшовне злиття сопрано, альта, тенора й баса — в a cappella акорди часто звучать чистіше й осяйніше за клавішні.",
         "ur": "سوپرانو، آلٹو، ٹینر اور باس کا بے جوڑ ملاپ — آ کاپیلا (بغیر ساز) کارڈز اکثر کی بورڈ سے زیادہ صاف اور روشن لگتے ہیں۔",
-        "ar": "اندماج سلس بين السوبرانو والألتو والتينور والباص — وغالباً ما يبدو الغناء الجماعي بلا آلات أصفى وأكثر إشراقاً من الآلات ذات المفاتيح."
+        "ar": "اندماج سلس بين السوبرانو والألتو والتينور والباص — وغالباً ما يبدو الغناء الجماعي بلا آلات أصفى وأكثر إشراقاً من الآلات ذات المفاتيح.",
+        sv: "Tät blandning av sopran, alt, tenor och bas. A cappella ofta renare och mer lysande än något klaviaturinstrument."
       }),
       desc: text({
         "de": "Ein gemischter Chor teilt sich wie ein Streichquartett in vier Lagen (<strong>Sopran, Alt, Tenor, Bass</strong>). Weil menschliche Stimmen Tonhöhen stufenlos angleichen können, rasten reine Terzen und Quinten schwebungsfrei ein – ein Effekt, den man besonders im Barbershop- und A-cappella-Gesang hört.",
@@ -674,7 +718,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "tr": "Karma bir koro tıpkı yaylı dörtlüsü gibi dört ses grubuna ayrılır (<strong>soprano, alto, tenor, bas</strong>). İnsan sesi perdeyi kademesiz ayarlayabildiği için saf üçlüler ve beşliler vurmasız biçimde kilitlenir — özellikle a cappella ve barbershop müziğinde hemen duyulan bir etki.",
         "uk": "Мішаний хор, як і струнний квартет, поділяється на чотири голоси (<strong>сопрано, альт, тенор, бас</strong>). Оскільки людський голос може плавно підлаштовувати висоту, чисті терції та квінти сходяться без биття — цей ефект особливо відчутний у барбершоп- і a cappella співі.",
         "ur": "مخلوط کوائر اسٹرنگ کوارٹیٹ کی طرح چار حصوں (<strong>سوپرانو، آلٹو، ٹینر، باس</strong>) میں بٹتا ہے۔ چونکہ انسانی آواز پِچ کو باریکی سے ایڈجسٹ کر سکتی ہے، اس لیے خالص تھرڈز اور ففتھس بغیر کسی لرزش کے جڑ جاتے ہیں۔",
-        "ar": "ينقسم الكورال المختلط مثل الرباعي الوتري إلى أربع طبقات (<strong>سوبرانو، ألتو، تينور، باص</strong>). ولأن الأصوات البشرية تضبط الطبقة بسلاسة فائقة، تستقر الثالثات والخامسات النقية دون اهتزاز ترددي — وهو أثر يبرز بوضوح في غناء الأ كابيلا والباربرشوب."
+        "ar": "ينقسم الكورال المختلط مثل الرباعي الوتري إلى أربع طبقات (<strong>سوبرانو، ألتو، تينور، باص</strong>). ولأن الأصوات البشرية تضبط الطبقة بسلاسة فائقة، تستقر الثالثات والخامسات النقية دون اهتزاز ترددي — وهو أثر يبرز بوضوح في غناء الأ كابيلا والباربرشوب.",
+        sv: "En blandad kör delas som en stråkkvartett i fyra röstlägen (<strong>sopran, alt, tenor, bas</strong>). Eftersom rösten kan ändra tonhöjd steglöst faller rena terser och kvinter på plats utan svävningar. Det hör du allra tydligast i barbershop och a cappella."
       }),
       demos: [
         {
@@ -690,7 +735,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             "tr": "SATB koro (bastan sopranoya)",
             "uk": "Хор SATB (бас → сопрано)",
             "ur": "SATB کوائر (باس ← سوپرانو)",
-            "ar": "كورال SATB (الباص ← السوبرانو)"
+            "ar": "كورال SATB (الباص ← السوبرانو)",
+            sv: "SATB-kör (bas → sopran)"
           }),
           ensembleKey: "ens-choir"
         }
@@ -710,7 +756,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       "tr": "Şeffaf toplu çalma için altın kurallar",
       "uk": "Золоті правила прозорого ансамблевого звучання",
       "ur": "صاف اور متوازن اجتماعی ساز بندی کے سنہری اصول",
-      "ar": "القواعد الذهبية لتوزيع جماعي شفاف ومتوازن"
+      "ar": "القواعد الذهبية لتوزيع جماعي شفاف ومتوازن",
+      sv: "Gyllene regler för ett genomskinligt samspel"
     }),
     facts: [
       {
@@ -726,7 +773,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Herkesin kendi frekans katı vardır",
           "uk": "Кожному — свій частотний поверх",
           "ur": "ہر ساز کی اپنی فریکوئنسی منزل",
-          "ar": "لكل آلة طابقها الترددي"
+          "ar": "لكل آلة طابقها الترددي",
+          sv: "Alla får sin egen våning i frekvenshuset"
         }),
         text: text({
           "de": "Spielen Bass, linke Klavierhand und Posaune gleichzeitig tiefe Akkorde unter 150 Hz, entsteht sofort Klangbrei. Gute Arrangements verteilen tief, mittel und hoch sauber.",
@@ -740,7 +788,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Bas, piyanonun sol eli ve trombon 150 Hz altında aynı anda yoğun akorlar çalarsa ses hemen çamurlaşır. İyi bir düzenleme pes, orta ve tiz katmanları temizce ayırır.",
           "uk": "Якщо бас, ліва рука піаніно й тромбон одночасно грають щільні акорди нижче 150 Гц, одразу виникає гул. Хороше аранжування чітко розділяє низи, середину й верхи.",
           "ur": "اگر باس، پیانو کا بایاں ہاتھ اور ٹرامبون سب 150 Hz سے نیچے بھاری کارڈز بجائیں تو فوراً گدلا پن بن جاتا ہے۔ عمدہ ارینجمنٹ نیچے، درمیان اور اوپر کو الگ رکھتا ہے۔",
-          "ar": "إذا عزف الباص واليد اليسرى للبيانو والترومبون تآلفات كثيفة تحت 150 Hz في آن واحد، يتشوّش الصوت فوراً. التوزيع الجيد يوزّع الجهير والوسط والحاد بنقاء."
+          "ar": "إذا عزف الباص واليد اليسرى للبيانو والترومبون تآلفات كثيفة تحت 150 Hz في آن واحد، يتشوّش الصوت فوراً. التوزيع الجيد يوزّع الجهير والوسط والحاد بنقاء.",
+          sv: "Om bas, pianots vänsterhand och trombon alla spelar tjocka ackord under 150 Hz blir det genast grötigt. Bra arrangemang delar upp botten, mellanregister och höjd tydligt."
         })
       },
       {
@@ -756,7 +805,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Soru ve cevap (call & response)",
           "uk": "Питання й відповідь (Call & Response)",
           "ur": "سوال اور جواب (Call & Response)",
-          "ar": "السؤال والجواب (Call & Response)"
+          "ar": "السؤال والجواب (Call & Response)",
+          sv: "Fråga och svar (call & response)"
         }),
         text: text({
           "de": "Statt dass alle gleichzeitig spielen, wechseln sich Gruppen ab: Singt die Melodie, ruhen die Bläser – in der Gesangspause antwortet das Riff.",
@@ -770,7 +820,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Herkes aynı anda çalmak yerine gruplar sırayla öne çıkar: vokal melodiyi söylerken üflemeliler susar, nefes boşluğunda riff yanıt verir.",
           "uk": "Замість того щоб усі грали безперервно, групи чергуються: коли звучить вокал, духові відпочивають — а в паузі вокалу відповідає риф.",
           "ur": "سب ایک ساتھ بجانے کے بجائے گروہ باری لیتے ہیں: جب گلوکار گائے تو ہارنز خاموش، اور وقفے میں رف جواب دیتا ہے۔",
-          "ar": "بدلاً من عزف الجميع معاً طوال الوقت، تتناوب المجموعات: حين يغني اللحن تهدأ آلات النفخ، وفي وقفة الغناء يجيب الريف."
+          "ar": "بدلاً من عزف الجميع معاً طوال الوقت، تتناوب المجموعات: حين يغني اللحن تهدأ آلات النفخ، وفي وقفة الغناء يجيب الريف.",
+          sv: "I stället för att alla spelar hela tiden turas grupperna om: när sången bär melodin pausar blåset, och i luckorna hoppar det in."
         })
       },
       {
@@ -786,7 +837,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Sahne dizilimi & stereo panorama",
           "uk": "Сценічне й стерео-розташування",
           "ur": "اسٹیج اور اسٹیریو ترتیب",
-          "ar": "توزيع المسرح والستيريو"
+          "ar": "توزيع المسرح والستيريو",
+          sv: "Placering på scenen & i stereobilden"
         }),
         text: text({
           "de": "Im Konzertsaal sitzen leise Streicher vorn und lautes Blech/Schlagwerk hinten; im Studio verteilt das Stereo-Panorama Instrumente nach links, Mitte und rechts.",
@@ -800,7 +852,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           "tr": "Konser salonunda daha yumuşak yaylılar önde, gür bakır ve vurmalılar arkada oturur; stüdyoda ise stereo panorama çalgıları sol, orta ve sağa dağıtır.",
           "uk": "У концертному залі тихіші струнні сидять попереду, а гучна мідь і ударні — позаду; у студії стереопанорама розводить інструменти ліворуч, по центру й праворуч.",
           "ur": "کنسرٹ ہال میں نرم اسٹرنگز آگے اور بلند براس و پرکشن پیچھے بیٹھتے ہیں؛ اسٹوڈیو میں اسٹیریو پینوراما سازوں کو بائیں، درمیان اور دائیں بانٹتا ہے۔",
-          "ar": "في قاعة الحفلات تجلس الوتريات الهادئة في المقدمة والنحاسيات والإيقاعات القوية في الخلف؛ وفي الاستوديو يوزّع الستيريو الآلات يساراً ووسطاً ويميناً."
+          "ar": "في قاعة الحفلات تجلس الوتريات الهادئة في المقدمة والنحاسيات والإيقاعات القوية في الخلف؛ وفي الاستوديو يوزّع الستيريو الآلات يساراً ووسطاً ويميناً.",
+          sv: "I konserthuset sitter svaga stråkar längst fram och starkt bleck och slagverk längst bak. I studion sprids instrumenten till vänster, i mitten och till höger med panorering."
         })
       }
     ]

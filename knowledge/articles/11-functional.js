@@ -17,7 +17,8 @@ registerArticle({
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
-    "ar": "الأذن النسبية مقابل الأذن المطلقة"
+    "ar": "الأذن النسبية مقابل الأذن المطلقة",
+    sv: "Relativt eller absolut gehör"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -31,7 +32,8 @@ registerArticle({
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
-    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم"
+    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
+    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller"
   }),
   tag: text({
     "de": "Methode",
@@ -45,7 +47,8 @@ registerArticle({
     "tr": "Yöntem",
     "uk": "Методика",
     "ur": "طریقہ کار",
-    "ar": "المنهجية"
+    "ar": "المنهجية",
+    sv: "Metod"
   }),
   render: articleBody(html({
     de: `
@@ -369,6 +372,33 @@ registerArticle({
 
         <p>
           لهذا السبب يبني Lauscher <strong>الاستماع الوظيفي (النسبي)</strong>: ما إن تميّز أذنك <em>الدور</em> الذي تؤديه نغمة أو تآلف داخل سلم واحد، يمكنك نقل هذه الطلاقة فوراً إلى جميع السلالم الـ 12!
+        </p>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Bakgrund & pedagogik</span>
+        <h2>Varför samband är viktigare än frekvenser</h2>
+        <p class="article-lead">
+          Många tror att ett ”bra gehör” betyder att man direkt kan säga ”Det där var ett Fiss!” när en kaffekopp klirrar (så kallat <em>absolut gehör</em>). I själva verket fungerar musik helt annorlunda.
+        </p>
+
+        <h3>En ensam ton har ännu ingen känsla</h3>
+        <p>
+          Samma ton <strong>E</strong> låter varm, strålande och avslappnad i <strong>C-dur</strong> (för där är den den stora tersen <em>Mi</em>). Men spelar du exakt samma <strong>E</strong> i <strong>F-dur</strong> låter den plötsligt högspänd och pådrivande (för där är den ledtonen <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experimentet: samma ton E4 i två roller</h4>
+          <p>Hör exakt samma målton <strong>E4</strong> två gånger, en gång efter ett C-durackord (vila) och en gång efter ett F-durackord (spänning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 i C-dur (avslappnat Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 i F-dur (spänt Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Just därför tränar vi här det <strong>funktionella (relativa) gehöret</strong>: örat lär sig vilken <em>roll</em> en ton eller ett ackord spelar i helheten, och den förmågan fungerar direkt i alla 12 tonarter!
         </p>
       </div>
     `

@@ -1,4 +1,4 @@
-// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 10 Sprachen und kaputte Template-Strings.
+// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 12 Sprachen und kaputte Template-Strings.
 //  • Quellen i18n/*.js: Jede Übersetzung hat genau die Platzhalter ({n}, {name} …) ihrer Referenz
 //    (deutscher Schlüssel bei registerColocatedPhrases, sonst de bzw. en desselben Eintrags).
 //  • Keine Reste wie „undefined“, „NaN“, „${…}“ oder „{{…}}“ in Übersetzungen.
@@ -8,7 +8,7 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
@@ -301,7 +301,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(calls.issues.map(x => x.replace(/^probe\.js:(\d+).*$/, "$1")).sort(), ["2", "3", "5"], calls.issues.join("\n"));
   });
 
-  t.test("Übersetzungen: Platzhalter-Parität über alle 10 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
+  t.test("Übersetzungen: Platzhalter-Parität über alle 12 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
     const entries = loadI18nSources();
     assert.ok(entries.some(e => e.kind === "phrases") && entries.some(e => e.kind === "static"), "i18n-Quellen nicht geladen");
     const res = scanTranslations(entries);
@@ -375,6 +375,23 @@ module.exports = (t) => {
     }
     assert.ok(compared > 20000, `zu wenige Einträge verglichen (${compared})`);
     assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
+  });
+
+  // Urdu und Arabisch laufen von rechts nach links: „weiter“ zeigt nach links (… ←), „zurück“ nach rechts (→ …).
+  t.test("i18n-Wächter: Pfeile an Knöpfen zeigen in Urdu und Arabisch in Leserichtung", { tier: "fast" }, () => {
+    const listJs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? (e.name === "dist" ? [] : listJs(`${dir}/${e.name}`)) : (e.name.endsWith(".js") ? [`${dir}/${e.name}`] : []));
+    const issues = [];
+    let checked = 0;
+    for (const file of ["i18n", "js", "knowledge"].flatMap(listJs)) {
+      const src = fs.readFileSync(path.join(ROOT, file), "utf8");
+      for (const m of src.matchAll(/\b"?(ur|ar)"?:\s*(["`'])((?:(?!\2).)*)\2/g)) {
+        checked++;
+        if (/→\s*$/.test(m[3])) issues.push(`${file} [${m[1]}] ${m[3].slice(0, 60)}`);
+      }
+    }
+    assert.ok(checked > 5000, `zu wenige Texte geprüft (${checked})`);
+    assert.deepStrictEqual(issues, [], "„Weiter“-Pfeil zeigt gegen die Leserichtung (← verwenden):\n  " + issues.slice(0, 20).join("\n  "));
   });
 };
 

@@ -1930,9 +1930,9 @@
 /* Flaches Querformat (z. B. 568×320): Beschriftung & Regler je Spalte in einer Zeile, Prozentwert aus */
 @media (orientation: landscape) and (max-height: 400px) {
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-strip {
-    margin-top: 0.18rem;
-    padding-top: 0.18rem;
-    padding-bottom: 0.12rem;
+    /* Auch nach dem Einblenden der Fehlerrückmeldung Platz für die Bühne lassen. */
+    margin-top: 1px;
+    padding-block: 1px 0;
     gap: 0.55rem;
   }
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-control {
@@ -5070,17 +5070,8 @@
   color: var(--raccoon-muted);
 }
 
-.fb-mini-select {
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-pill);
-  padding: 0.22rem 0.62rem;
-  cursor: pointer;
-  max-width: 158px;
+.fb-mini-dropdown {
+  width: 172px;
 }
 
 /* 12 Grundtöne (6 × 2 Raster) */
@@ -5224,10 +5215,6 @@
   background-color: var(--lilac);
   border-color: var(--lilac-strong);
   color: var(--raccoon-dark);
-}
-
-.fb-bass-select {
-  width: 100%;
 }
 
 /* Farblegende */
@@ -5933,6 +5920,15 @@
 
 .nns-matrix-table tbody tr.is-current-key .nns-sticky-col {
   background: var(--peach-soft);
+}
+
+/* Die ganze Zeilenhöhe ist antippbar, auch die unterste Zeile der Matrix. */
+.nns-matrix-table tbody :is(th, td) {
+  padding-block: 0;
+}
+
+.nns-matrix-table :is(.nns-row-key-btn, .nns-cell-btn) {
+  min-height: 44px;
 }
 
 .nns-row-key-btn {

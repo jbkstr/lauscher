@@ -1209,7 +1209,7 @@ function getMidiKeyboardBlackLabel(pc) {
   if (useIntl) {
     return { 1: "C♯", 3: "E♭", 6: "F♯", 8: "A♭", 10: "B♭" }[norm] || "";
   }
-  return { 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "";
+  return localizeGermanNoteName({ 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "");
 }
 
 /**

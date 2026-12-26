@@ -49,7 +49,7 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        var lang = (prefs.language === "ar" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
         document.documentElement.lang = (lang === "no") ? "nb" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
@@ -64,6 +64,7 @@
         else if (lang === "uk") document.title = "Lauscher • Прислухайся трохи уважніше.";
         else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
+        else if (lang === "sv") document.title = "Lauscher • Lyssna lite noggrannare.";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
         var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
@@ -117,7 +118,7 @@
         var meta = document.getElementById("metaThemeColor");
         if (meta) {
           var metaColors = {
-            waldlichtung: { light: "#FAF7F2", dark: "#212329" },
+            waldlichtung: { light: "#FAF7F2", dark: "#191C21" },
             morgentau: { light: "#F3F8FA", dark: "#1E232A" },
             abenddaemmerung: { light: "#F7F4F8", dark: "#22202A" },
             ambient: { light: "#F4F5F7", dark: "#16181C" },
@@ -2505,8 +2506,8 @@
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
             <div class="fb-inline-tuning-wrap">
-              <label class="fb-inline-select-label" for="fbTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-              <select id="fbTuningSelect" class="fb-mini-select" aria-label="Stimmung" data-i18n-aria="fb.tuningLabel"></select>
+              <span id="fbTuningLabel" class="fb-inline-select-label" data-i18n="fb.tuningLabel">Stimmung</span>
+              <div id="fbTuningDropdown" class="field-dropdown-host fb-mini-dropdown"></div>
             </div>
           </div>
           <div id="fbChordRootGrid" class="fb-root-grid"></div>
@@ -2518,8 +2519,8 @@
         </div>
 
         <div class="fb-param-block fb-bass-row">
-          <label class="fb-param-label" for="fbBassSelect" data-i18n="fb.bassLabel">Basston (Umkehrung / Slash-Akkord)</label>
-          <select id="fbBassSelect" class="account-select fb-bass-select"></select>
+          <span id="fbBassLabel" class="fb-param-label" data-i18n="fb.bassLabel">Basston (Umkehrung / Slash-Akkord)</span>
+          <div id="fbBassDropdown" class="field-dropdown-host"></div>
         </div>
       </section>
 
@@ -2532,8 +2533,8 @@
           </div>
         </div>
         <div class="fb-param-block fb-bass-row">
-          <label class="fb-param-label" for="fbReverseTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-          <select id="fbReverseTuningSelect" class="account-select fb-bass-select"></select>
+          <span id="fbReverseTuningLabel" class="fb-param-label" data-i18n="fb.tuningLabel">Stimmung</span>
+          <div id="fbReverseTuningDropdown" class="field-dropdown-host"></div>
         </div>
         <div class="fb-legend-row">
           <span class="fb-legend-item"><span class="fb-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
@@ -2548,8 +2549,8 @@
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
             <div class="fb-inline-tuning-wrap">
-              <label class="fb-inline-select-label" for="fbScaleTuningSelect" data-i18n="fb.tuningLabel">Stimmung</label>
-              <select id="fbScaleTuningSelect" class="fb-mini-select" aria-label="Stimmung" data-i18n-aria="fb.tuningLabel"></select>
+              <span id="fbScaleTuningLabel" class="fb-inline-select-label" data-i18n="fb.tuningLabel">Stimmung</span>
+              <div id="fbScaleTuningDropdown" class="field-dropdown-host fb-mini-dropdown"></div>
             </div>
           </div>
           <div id="fbScaleRootGrid" class="fb-root-grid"></div>
@@ -2868,9 +2869,23 @@
        Bleibt beim Ansichtswechsel ruhig stehen – nur der Inhalt blendet sanft um.
        Liegt direkt unterhalb von .app-shell auf body-Ebene (width: 100%, eigene Safe-Area-Paddings).
        ===================================================== -->
+  <!-- Nur der Hintergrund wird gebrochen. Rot/Grün verschieben ihn am Rand,
+       Blau mischt diesen schmalen Bereich in die weichgezeichnete Mitte. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="capsuleLens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="capsuleLensMap" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+        <feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="edge"/>
+        <feComposite in="bent" in2="edge" operator="in" result="rim"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="11" edgeMode="duplicate" result="center"/>
+        <feComposite in="rim" in2="center" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="appBottomBar" class="app-bottom-bar">
     <nav id="bottomNav" class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.mainAria">
-      <button class="nav-tab active" data-nav="home" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
+      <button class="nav-tab active" data-nav="home" aria-current="page" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
         <span class="nav-icon-pill">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"/>
@@ -3854,7 +3869,7 @@
               <option value="nl">Nederlands</option>
               <option value="no">Norsk</option>
               <option value="pl">Polski</option>
-              <option value="sv" disabled>Svenska (demnächst)</option>
+              <option value="sv">Svenska</option>
               <option value="tr">Türkçe</option>
               <option value="el" disabled>Ελληνικά (demnächst)</option>
               <option value="uk">Українська</option>
@@ -4372,19 +4387,9 @@
               <input id="customThemeNameInput" class="account-input" type="text" maxlength="28" placeholder="z. B. Studio Warm" data-i18n-placeholder="space.customThemeNamePlaceholder">
             </div>
             <div class="account-field">
-              <label class="account-label" for="customThemeTemplateSelect" data-i18n="space.templateLabel">Basis-Vorlage</label>
+              <span id="customThemeTemplateLabel" class="account-label" data-i18n="space.templateLabel">Basis-Vorlage</span>
               <div class="cp-template-row">
-                <select id="customThemeTemplateSelect" class="account-select">
-                  <option value="waldlichtung-light" data-i18n="space.tplForestLight">Folk • Hell</option>
-                  <option value="waldlichtung-dark" data-i18n="space.tplForestDark">Folk • Dunkel</option>
-                  <option value="morgentau-light" data-i18n="space.tplCoastLight">Klassik • Hell</option>
-                  <option value="morgentau-dark" data-i18n="space.tplCoastDark">Klassik • Dunkel</option>
-                  <option value="abenddaemmerung-light" data-i18n="space.tplDuskLight">Jazz • Hell</option>
-                  <option value="abenddaemmerung-dark" data-i18n="space.tplDuskDark">Jazz • Dunkel</option>
-                  <option value="ambient-light" data-i18n="space.tplAmbientLight">Ambient • Hell</option>
-                  <option value="ambient-dark" data-i18n="space.tplAmbientDark">Ambient • Dunkel</option>
-                  <option value="metal-dark" data-i18n="space.tplMetal">Metal • Dunkel</option>
-                </select>
+                <div id="customThemeTemplateDropdown" class="field-dropdown-host"></div>
                 <button id="customThemeLoadTemplateBtn" type="button" class="btn-tool" data-i18n="space.loadTemplateBtn">Laden</button>
               </div>
             </div>
@@ -4912,8 +4917,9 @@
   <script type="text/plain" data-lazy-i18n="uk" data-lazy-src="i18n/dist/lang-uk.js"></script>
   <script type="text/plain" data-lazy-i18n="ur" data-lazy-src="i18n/dist/lang-ur.js"></script>
   <script type="text/plain" data-lazy-i18n="ar" data-lazy-src="i18n/dist/lang-ar.js"></script>
+  <script type="text/plain" data-lazy-i18n="sv" data-lazy-src="i18n/dist/lang-sv.js"></script>
   <script src="knowledge.js"></script>
-  <!-- Alle zehn Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
+  <!-- Alle zwölf Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
        Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
        Kaltstart bleibt schlank. Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie ein. -->
   <script type="text/plain" data-lazy-lang="de" data-lazy-src="knowledge/dist/knowledge-de.js"></script>
@@ -4928,6 +4934,7 @@
   <script type="text/plain" data-lazy-lang="uk" data-lazy-src="knowledge/dist/knowledge-uk.js"></script>
   <script type="text/plain" data-lazy-lang="ur" data-lazy-src="knowledge/dist/knowledge-ur.js"></script>
   <script type="text/plain" data-lazy-lang="ar" data-lazy-src="knowledge/dist/knowledge-ar.js"></script>
+  <script type="text/plain" data-lazy-lang="sv" data-lazy-src="knowledge/dist/knowledge-sv.js"></script>
   <script src="version.js"></script>
   <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
@@ -5012,6 +5019,7 @@
   <script src="js/intonation.js"></script>
   <script src="js/transpose.js"></script>
   <script src="js/piano-guide.js"></script>
+  <script src="js/piano-comping.js"></script>
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/hearing-comparison.js"></script>

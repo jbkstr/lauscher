@@ -1,6 +1,6 @@
 /**
- * Lauscher • Startseiten-Zitate (alle 10 Sprachen ko-lokalisiert)
- * Neuen Spruch einfach als einen Eintrag mit de/en/fr/es/it/pl/uk/ur/tr/ar ergänzen.
+ * Lauscher • Startseiten-Zitate (alle 12 Sprachen ko-lokalisiert)
+ * Neuen Spruch einfach als einen Eintrag mit de/en/fr/es/it/pl/uk/ur/tr/ar/nl/sv ergänzen.
  */
 
 registerColocatedQuotes([
@@ -16,7 +16,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Радий тебе бачити! Забудь про стрес нот і балів — сьогодні ми просто уважно слухаємо.»" },
     ur: { cat: "خوش آمدید", text: "«آپ کی آمد پر خوشی ہوئی! نوٹیشن کا دباؤ اور نمبر بھول جائیں — آج صرف غور سے سننے کا دن ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Geldiğine sevindim! Nota stresini ve puanları unut — bugün sadece dinlemekle ilgili.”" },
-    ar: { cat: "أهلاً بك", text: "«يسعدني وجودك هنا! انسَ توتر قراءة النوتة والدرجات — اليوم كل شيء يدور حول الاستماع.»" }
+    ar: { cat: "أهلاً بك", text: "«يسعدني وجودك هنا! انسَ توتر قراءة النوتة والدرجات — اليوم كل شيء يدور حول الاستماع.»" },
+    sv: { cat: "Välkommen", text: "”Vad roligt att du är här! Glöm prestation och notstress – i dag räcker det att lyssna.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Kein Mathetest, kein Zeitdruck: Drück einfach auf Play und schau, was die Töne mit dir machen!“" },
@@ -30,7 +31,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Жодних іспитів і секундомірів: тисни «Слухати» й відчуй характер кожного звучання.»" },
     ur: { cat: "خوش آمدید", text: "«نہ کوئی ریاضی کا امتحان، نہ گھڑی کی ٹک ٹک: بس پلے دبائیں اور محسوس کریں کہ آوازیں کیسا احساس دیتی ہیں۔»" },
     tr: { cat: "Hoş Geldin", text: "“Matematik sınavı yok, süre baskısı yok: sadece Çal'a bas ve seslerin sende nasıl bir his uyandırdığına bak!”" },
-    ar: { cat: "أهلاً بك", text: "«لا اختبار رياضيات ولا ضغط وقت: اضغط تشغيل ولاحظ كيف تشعر مع كل صوت!»" }
+    ar: { cat: "أهلاً بك", text: "«لا اختبار رياضيات ولا ضغط وقت: اضغط تشغيل ولاحظ كيف تشعر مع كل صوت!»" },
+    sv: { cat: "Välkommen", text: "”Inget matteprov, ingen klocka: tryck bara på Spela och känn hur klangerna känns.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Egal ob zwei Minuten zwischendurch oder eine halbe Stunde am Klavier – jede Runde bringt dich weiter.“" },
@@ -44,7 +46,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Дві хвилини в перерві чи пів години біля клавіш — кожне заняття робить твій слух гострішим.»" },
     ur: { cat: "خوش آمدید", text: "«وقفے میں دو مختصر منٹ ہوں یا پیانو پر آدھا گھنٹہ — ہر مشق آپ کی سماعت کو آگے بڑھاتی ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“İster arada iki dakikalık bir mola, ister piyano başında yarım saat — her tur kulağını bir adım ileri taşır.”" },
-    ar: { cat: "أهلاً بك", text: "«سواء دقيقتان سريعتان في الاستراحة أو نصف ساعة عند البيانو — كل جلسة تطوّر أذنك للأمام.»" }
+    ar: { cat: "أهلاً بك", text: "«سواء دقيقتان سريعتان في الاستراحة أو نصف ساعة عند البيانو — كل جلسة تطوّر أذنك للأمام.»" },
+    sv: { cat: "Välkommen", text: "”Två minuter i pausen eller en halvtimme vid pianot – varje pass tar dina öron framåt.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Mach’s dir gemütlich und such dir unten einfach das Thema aus, worauf du heute Lust hast!“" },
@@ -58,7 +61,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Влаштовуйся зручніше й обирай нижче ту тему, яка найбільше цікавить просто зараз!»" },
     ur: { cat: "خوش آمدید", text: "«آرام سے بیٹھیں اور نیچے سے وہ موضوع چنیں جو آج آپ کا تجسس جگائے!»" },
     tr: { cat: "Hoş Geldin", text: "“Rahatına bak ve aşağıdan bugün en çok merak ettiğin konuyu seç!”" },
-    ar: { cat: "أهلاً بك", text: "«اجلس بارتياح واختر من الأسفل الموضوع الذي يثير فضولك اليوم!»" }
+    ar: { cat: "أهلاً بك", text: "«اجلس بارتياح واختر من الأسفل الموضوع الذي يثير فضولك اليوم!»" },
+    sv: { cat: "Välkommen", text: "”Sätt dig bekvämt och välj det ämne nedan som gör dig nyfiken!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Musik ist wie eine Sprache. Wollen wir heute wieder ein paar neue Klänge entdecken?“" },
@@ -72,7 +76,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Музика — це жива мова. Готовий дослідити кілька нових звукових барв сьогодні?»" },
     ur: { cat: "خوش آمدید", text: "«موسیقی ایک زبان ہے۔ کیا آج مل کر چند نئی آوازیں دریافت کرنے کے لیے تیار ہیں؟»" },
     tr: { cat: "Hoş Geldin", text: "“Müzik bir dildir. Bugün birlikte birkaç yeni tını keşfetmeye hazır mısın?”" },
-    ar: { cat: "أهلاً بك", text: "«الموسيقى لغة. هل أنت مستعد لاكتشاف بضعة أصوات جديدة معاً اليوم؟»" }
+    ar: { cat: "أهلاً بك", text: "«الموسيقى لغة. هل أنت مستعد لاكتشاف بضعة أصوات جديدة معاً اليوم؟»" },
+    sv: { cat: "Välkommen", text: "”Musik är ett språk. Ska vi upptäcka några nya klanger tillsammans i dag?”" }
   },
   {
     de: { cat: "Willkommen", text: "„Heute schon geschmunzelt? Spiel mal einen Tritonus an – der kitzelt herrlich im Ohr!“" },
@@ -86,7 +91,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Хочеш усміхнутися просто зараз? Заграй тритон — жоден інший інтервал так не лоскоче вухо!»" },
     ur: { cat: "خوش آمدید", text: "«آج مسکراہٹ چاہیے؟ ایک ٹرائی ٹون بجائیں — کان کو اس سے زیادہ دلچسپ چیز کم ہی گدگداتی ہے!»" },
     tr: { cat: "Hoş Geldin", text: "“Bugün biraz gülümsemeye ne dersin? Bir triton çal — kulağı onun kadar tatlı gıdıklayan başka bir aralık yoktur!”" },
-    ar: { cat: "أهلاً بك", text: "«تريد ابتسامة اليوم؟ اعزف مسافة الترايتون — لا شيء يداعب الأذن بمثل هذا التوتر الممتع!»" }
+    ar: { cat: "أهلاً بك", text: "«تريد ابتسامة اليوم؟ اعزف مسافة الترايتون — لا شيء يداعب الأذن بمثل هذا التوتر الممتع!»" },
+    sv: { cat: "Välkommen", text: "”Behöver du le i dag? Spela en tritonus – inget kittlar örat lika mycket!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Auch Profis greifen mal daneben! Gerade beim Vergleichen von zwei Tönen lernt man am meisten.“" },
@@ -100,7 +106,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Навіть профі помиляються! Порівняння двох звуків поруч — найшвидший шлях для твого слуху.»" },
     ur: { cat: "خوش آمدید", text: "«منجھے ہوئے استاد بھی کبھی کبھی چوک جاتے ہیں! دو آوازوں کا آمنے سامنے موازنہ کان کو سب سے تیز سکھاتا ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Deneyimli müzisyenler bile bazen yanılır! İki sesi yan yana karşılaştırmak kulağının en hızlı öğrenme yoludur.”" },
-    ar: { cat: "أهلاً بك", text: "«حتى المحترفون يخطئون أحياناً! مقارنة صوتين جنباً إلى جنب هي أسرع طريقة لتعلّم أذنك.»" }
+    ar: { cat: "أهلاً بك", text: "«حتى المحترفون يخطئون أحياناً! مقارنة صوتين جنباً إلى جنب هي أسرع طريقة لتعلّم أذنك.»" },
+    sv: { cat: "Välkommen", text: "”Även proffs gissar fel ibland! Att jämföra två klanger sida vid sida är det snabbaste sättet för örat att lära sig.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Meine Waschbär-Ohren sind schon hellwach – schnapp dir einfach ein paar Töne zum Mitlauschen!“" },
@@ -114,7 +121,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Мої вуха єнота вже нашорошені — бери жменьку нот і послухаймо разом!»" },
     ur: { cat: "خوش آمدید", text: "«میرے ریکون کان پوری طرح چوکنا ہیں — چند نوٹس تھامیں اور مل کر سنتے ہیں!»" },
     tr: { cat: "Hoş Geldin", text: "“Rakun kulaklarım şimdiden dört açıldı — birkaç nota kap ve birlikte kulak kabartalım!”" },
-    ar: { cat: "أهلاً بك", text: "«أذنا الراكون لديّ صاغيتان تماماً — التقط بضع نغمات ولنستمع معاً!»" }
+    ar: { cat: "أهلاً بك", text: "«أذنا الراكون لديّ صاغيتان تماماً — التقط بضع نغمات ولنستمع معاً!»" },
+    sv: { cat: "Välkommen", text: "”Mina tvättbjörnsöron är klarvakna – ta en handfull toner så lyssnar vi!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Keine Eile heute: Manchmal braucht ein neuer Klang zwei, drei Durchgänge, bis es plötzlich ‚Klick‘ macht.“" },
@@ -128,7 +136,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Сьогодні без поспіху: інколи новому звуку потрібно два-три прослуховування, щоб усе стало на місця.»" },
     ur: { cat: "خوش آمدید", text: "«آج کوئی جلدی نہیں: کبھی کبھی کسی نئی آواز کو اچانک سمجھ آنے میں دو تین بار سننا پڑتا ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Bugün acele yok: bazen yeni bir tınının kulağında oturması için iki üç kez dinlemek gerekir.”" },
-    ar: { cat: "أهلاً بك", text: "«لا عجلة اليوم: أحياناً يحتاج الصوت الجديد إلى مرتين أو ثلاث قبل أن يستقر في الذهن فجأة.»" }
+    ar: { cat: "أهلاً بك", text: "«لا عجلة اليوم: أحياناً يحتاج الصوت الجديد إلى مرتين أو ثلاث قبل أن يستقر في الذهن فجأة.»" },
+    sv: { cat: "Välkommen", text: "”Ingen brådska i dag: ibland behöver en ny klang två eller tre lyssningar innan det plötsligt klickar.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Unentschlossen? Tipp einfach auf ‚Weiterüben‘ – dann geht es genau dort weiter, wo du zuletzt aufgehört hast.“" },
@@ -142,7 +151,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Не можеш вирішити? Торкнися „Продовжити“ — і повертайся саме туди, де зупинилося останнє заняття.»" },
     ur: { cat: "خوش آمدید", text: "«فیصلہ نہیں ہو پا رہا؟ بس ‹مشق جاری رکھیں› دبائیں اور وہیں سے آگے بڑھیں جہاں پچھلی بار رکے تھے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Karar veremedin mi? ‘Devam et’ düğmesine dokun, en son kaldığın yerden sürdür.”" },
-    ar: { cat: "أهلاً بك", text: "«محتار؟ اضغط ‹متابعة التدرّب› لتكمل من حيث توقفت آخر مرة.»" }
+    ar: { cat: "أهلاً بك", text: "«محتار؟ اضغط ‹متابعة التدرّب› لتكمل من حيث توقفت آخر مرة.»" },
+    sv: { cat: "Välkommen", text: "”Svårt att välja? Tryck bara på ’Fortsätt öva’ och ta vid precis där du slutade.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Jeder große Musiker hat einmal damit angefangen, erst mal nur zwei Töne sicher auseinanderzuhalten.“" },
@@ -156,7 +166,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Кожен великий музикант починав саме з цього: впевнено розрізняти всього дві ноти між собою.»" },
     ur: { cat: "خوش آمدید", text: "«ہر عظیم موسیقار نے یہیں سے آغاز کیا تھا: اعتماد کے ساتھ بس دو سُروں کا فرق پہچاننا سیکھ کر۔»" },
     tr: { cat: "Hoş Geldin", text: "“Her büyük müzisyen buradan başladı: önce sadece iki sesi güvenle birbirinden ayırmayı öğrenerek.”" },
-    ar: { cat: "أهلاً بك", text: "«كل موسيقي عظيم بدأ من هنا: تعلّم التمييز بثقة بين نغمتين فقط.»" }
+    ar: { cat: "أهلاً بك", text: "«كل موسيقي عظيم بدأ من هنا: تعلّم التمييز بثقة بين نغمتين فقط.»" },
+    sv: { cat: "Välkommen", text: "”Alla stora musiker började här: med att säkert skilja bara två toner från varandra.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Ob leise mit Kopfhörern oder laut im Wohnzimmer – fünf Minuten Lauschen tun deinen Ohren richtig gut.“" },
@@ -170,7 +181,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Тихо в навушниках чи вголос у кімнаті — п’ять хвилин уважного слухання творять дива.»" },
     ur: { cat: "خوش آمدید", text: "«ہیڈفونز پر دھیمی آواز میں یا کمرے میں کھل کر — پانچ منٹ توجہ سے سننا کمال کر دیتا ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“İster kulaklıkla kısık seste, ister salonda hoparlörle — beş dakikalık odaklanmış dinleme kulaklarına harika gelir.”" },
-    ar: { cat: "أهلاً بك", text: "«بهدوء عبر السماعات أو بصوت عالٍ في الغرفة — خمس دقائق من الاستماع المركّز تصنع فرقاً رائعاً.»" }
+    ar: { cat: "أهلاً بك", text: "«بهدوء عبر السماعات أو بصوت عالٍ في الغرفة — خمس دقائق من الاستماع المركّز تصنع فرقاً رائعاً.»" },
+    sv: { cat: "Välkommen", text: "”Tyst i hörlurar eller högt i vardagsrummet – fem minuters koncentrerat lyssnande gör underverk.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Stimme schon aufgewärmt? Im Bereich ‚Singen‘ begleitet dich ein Fünf-Minuten-Einsingen vom lockeren Brummen bis zum Chorklang!“" },
@@ -184,7 +196,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Голос уже розігрітий? У розділі „Спів“ п’ятихвилинна розспівка проведе тебе від м’якого гудіння до хорового звучання!»" },
     ur: { cat: "خوش آمدید", text: "«آواز کو گرم کرنے کے لیے تیار ہیں؟ ‹گانا› حصے میں پانچ منٹ کی وارم اپ آپ کو ہلکی گنگناہٹ سے کورس کی آواز تک لے جاتی ہے!»" },
     tr: { cat: "Hoş Geldin", text: "“Sesini ısıttın mı? ‘Şan’ bölümündeki beş dakikalık ısınma seni hafif mırıldanmadan koro tınısına kadar götürür!”" },
-    ar: { cat: "أهلاً بك", text: "«هل أحميت صوتك؟ في قسم ‹الغناء› يأخذك إحماء من خمس دقائق من الهمهمة اللطيفة حتى صوت الجوقة!»" }
+    ar: { cat: "أهلاً بك", text: "«هل أحميت صوتك؟ في قسم ‹الغناء› يأخذك إحماء من خمس دقائق من الهمهمة اللطيفة حتى صوت الجوقة!»" },
+    sv: { cat: "Välkommen", text: "”Redo att värma upp rösten? I ’Sång’ tar en fem minuters uppvärmning dig från mjukt nynnande till full körklang!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Keine Hand frei zum Tippen? Schalte einfach ‚Nur hören‘ ein und lass dir die Übungen entspannt zum Mitdenken vorspielen!“" },
@@ -198,21 +211,23 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Зайняті руки? Просто ввімкни «Лише слухати» й спокійно тренуй слух подумки без жодного натискання!»" },
     ur: { cat: "خوش آمدید", text: "«ہاتھ مصروف ہیں؟ ‹صرف سنیں› آن کریں اور ذہن ہی ذہن میں کان کی مشق جاری رکھیں!»" },
     tr: { cat: "Hoş Geldin", text: "“Dokunmak için elin boş değil mi? Sadece Dinle modunu aç; alıştırmalar aksın, sen de zihninden takip ederek kulağını eğit!”" },
-    ar: { cat: "أهلاً بك", text: "«يداك مشغولتان؟ شغّل وضع «الاستماع فقط» ودع التمارين تُعزف بسلاسة بينما تدرّب أذنك ذهنياً!»" }
+    ar: { cat: "أهلاً بك", text: "«يداك مشغولتان؟ شغّل وضع «الاستماع فقط» ودع التمارين تُعزف بسلاسة بينما تدرّب أذنك ذهنياً!»" },
+    sv: { cat: "Välkommen", text: "”Händerna upptagna? Slå på ’Bara lyssna’ så rullar övningarna vidare medan du tränar örat i tankarna!”" }
   },
   {
-    de: { cat: "Willkommen", text: "„Neugierig auf Fachbegriffe in einer anderen Sprache? In den Einstellungen wechselst du jederzeit zwischen zehn Sprachen – von Italiano über Türkçe bis العربية!“" },
-    en: { cat: "Welcome", text: "“Curious how music terms sound in other languages? In Settings you can switch between ten languages anytime — from Italiano to Türkçe to العربية!”" },
-    fr: { cat: "Bienvenue", text: "« Curieux de découvrir les termes musicaux dans d’autres langues ? Dans les Paramètres, tu passes à tout moment d’une langue à l’autre parmi dix — de l’Italiano au Türkçe jusqu’à l’العربية ! »" },
-    es: { cat: "Bienvenida", text: "«¿Curiosidad por los términos musicales en otros idiomas? En Ajustes puedes cambiar en cualquier momento entre diez idiomas: ¡del Italiano al Türkçe o al العربية!»" },
-    it: { cat: "Benvenuto", text: "«Curioso di scoprire i termini musicali in altre lingue? Nelle Impostazioni puoi passare in qualsiasi momento tra dieci lingue, dal Deutsch al Türkçe fino a العربية!»" },
-    nl: { cat: "Welkom", text: "“Benieuwd naar muziektermen in een andere taal? Bij Instellingen wissel je op elk moment tussen tien talen — van Italiano en Türkçe tot العربية!”" },
+    de: { cat: "Willkommen", text: "„Neugierig auf Fachbegriffe in einer anderen Sprache? In den Einstellungen wechselst du jederzeit zwischen zwölf Sprachen – von Italiano über Türkçe bis العربية!“" },
+    en: { cat: "Welcome", text: "“Curious how music terms sound in other languages? In Settings you can switch between twelve languages anytime — from Italiano to Türkçe to العربية!”" },
+    fr: { cat: "Bienvenue", text: "« Curieux de découvrir les termes musicaux dans d’autres langues ? Dans les Paramètres, tu passes à tout moment d’une langue à l’autre parmi douze — de l’Italiano au Türkçe jusqu’à l’العربية ! »" },
+    es: { cat: "Bienvenida", text: "«¿Curiosidad por los términos musicales en otros idiomas? En Ajustes puedes cambiar en cualquier momento entre doce idiomas: ¡del Italiano al Türkçe o al العربية!»" },
+    it: { cat: "Benvenuto", text: "«Curioso di scoprire i termini musicali in altre lingue? Nelle Impostazioni puoi passare in qualsiasi momento tra dodici lingue, dal Deutsch al Türkçe fino a العربية!»" },
+    nl: { cat: "Welkom", text: "“Benieuwd naar muziektermen in een andere taal? Bij Instellingen wissel je op elk moment tussen twaalf talen — van Italiano en Türkçe tot العربية!”" },
     no: { cat: "Velkommen", text: "«Nysgjerrig på faguttrykk på et annet språk? I innstillingene kan du når som helst bytte mellom flere språk – fra Italiano og Türkçe til العربية!»" },
-    pl: { cat: "Powitanie", text: "„Ciekawi Cię, jak terminy muzyczne brzmią w innych językach? W Ustawieniach w każdej chwili przełączysz się między dziesięcioma językami — od Italiano przez Türkçe po العربية!”" },
-    uk: { cat: "Ласкаво просимо", text: "«Цікаво, як музичні терміни звучать іншими мовами? У Налаштуваннях можна будь-коли перемикатися між десятьма мовами — від Italiano й Türkçe до العربية!»" },
-    ur: { cat: "خوش آمدید", text: "«جاننا چاہتے ہیں کہ موسیقی کی اصطلاحات دوسری زبانوں میں کیسی لگتی ہیں؟ ترتیبات میں آپ کسی بھی وقت دس زبانوں کے درمیان بدل سکتے ہیں — Deutsch سے Türkçe اور العربية تک!»" },
-    tr: { cat: "Hoş Geldin", text: "“Müzik terimlerinin başka dillerde nasıl söylendiğini merak ediyor musun? Ayarlar’dan istediğin an on dil arasında geçiş yapabilirsin — Deutsch’tan Italiano’ya, oradan العربية’ya!”" },
-    ar: { cat: "أهلاً بك", text: "«فضولي لمعرفة المصطلحات الموسيقية بلغات أخرى؟ من الإعدادات يمكنك التبديل في أي وقت بين عشر لغات — من Deutsch إلى Türkçe وحتى اردو!»" }
+    pl: { cat: "Powitanie", text: "„Ciekawi Cię, jak terminy muzyczne brzmią w innych językach? W Ustawieniach w każdej chwili przełączysz się między dwunastoma językami — od Italiano przez Türkçe po العربية!”" },
+    uk: { cat: "Ласкаво просимо", text: "«Цікаво, як музичні терміни звучать іншими мовами? У Налаштуваннях можна будь-коли перемикатися між дванадцятьма мовами — від Italiano й Türkçe до العربية!»" },
+    ur: { cat: "خوش آمدید", text: "«جاننا چاہتے ہیں کہ موسیقی کی اصطلاحات دوسری زبانوں میں کیسی لگتی ہیں؟ ترتیبات میں آپ کسی بھی وقت بارہ زبانوں کے درمیان بدل سکتے ہیں — Deutsch سے Türkçe اور العربية تک!»" },
+    tr: { cat: "Hoş Geldin", text: "“Müzik terimlerinin başka dillerde nasıl söylendiğini merak ediyor musun? Ayarlar’dan istediğin an on iki dil arasında geçiş yapabilirsin — Deutsch’tan Italiano’ya, oradan العربية’ya!”" },
+    ar: { cat: "أهلاً بك", text: "«فضولي لمعرفة المصطلحات الموسيقية بلغات أخرى؟ من الإعدادات يمكنك التبديل في أي وقت بين اثنتي عشرة لغة — من Deutsch إلى Türkçe وحتى اردو!»" },
+    sv: { cat: "Välkommen", text: "”Nyfiken på vad musiktermer heter på andra språk? I inställningarna byter du språk när du vill – från Italiano via Türkçe till العربية!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Bereit für eine kleine Herausforderung? Jede Übungskategorie bietet ihre eigene Prüfung – ganz ohne Zeitdruck und mit Bestwert im Konto!“" },
@@ -226,7 +241,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Готовий перевірити себе? У кожній категорії вправ є власний іспит — без тиску часу, а твої найкращі бали зберігаються в профілі!»" },
     ur: { cat: "خوش آمدید", text: "«دوستانہ امتحان کے لیے تیار ہیں؟ اب ہر مشقی زمرے کا اپنا امتحان موجود ہے — بغیر الٹی گنتی کے، اور بہترین نتیجہ اکاؤنٹ میں محفوظ رہتا ہے!»" },
     tr: { cat: "Hoş Geldin", text: "“Küçük bir meydan okumaya hazır mısın? Her alıştırma kategorisinin kendi sınavı var — süre baskısı olmadan ve en iyi sonucun Hesap bölümünde kayıtlı!”" },
-    ar: { cat: "أهلاً بك", text: "«مستعد لتحدٍ لطيف؟ كل فئة تمارين لها اختبارها الخاص — بلا مؤقّت، مع حفظ أفضل نتيجة في حسابك!»" }
+    ar: { cat: "أهلاً بك", text: "«مستعد لتحدٍ لطيف؟ كل فئة تمارين لها اختبارها الخاص — بلا مؤقّت، مع حفظ أفضل نتيجة في حسابك!»" },
+    sv: { cat: "Välkommen", text: "”Lust på ett vänligt test? Varje övningskategori har ett eget prov – utan tidspress, och ditt bästa resultat sparas i kontot!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Vertrau deinem Bauchgefühl! Oft spürt man schon vor dem Nachdenken, ob ein Akkord ‚zu Hause‘ ist.“" },
@@ -240,7 +256,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Довіряй інтуїції! Ще до аналізу зазвичай одразу відчуваєш, чи повернувся акорд додому.»" },
     ur: { cat: "حوصلہ افزائی", text: "«اپنی اندرونی حس پر بھروسہ کریں! تجزیہ کرنے سے پہلے ہی دل محسوس کر لیتا ہے کہ آیا کارڈ گھر لوٹ آیا ہے یا نہیں۔»" },
     tr: { cat: "Motivasyon", text: "“İçgüdüne güven! Daha analiz etmeden bile bir akorun ‘eve’ dönüp dönmediğini çoğunlukla hissedersin.”" },
-    ar: { cat: "تشجيع", text: "«ثق بحدسك! غالباً ما تشعر قبل التحليل ما إذا كان التآلف قد وصل إلى «البيت» أم لا.»" }
+    ar: { cat: "تشجيع", text: "«ثق بحدسك! غالباً ما تشعر قبل التحليل ما إذا كان التآلف قد وصل إلى «البيت» أم لا.»" },
+    sv: { cat: "Uppmuntran", text: "”Lita på magkänslan! Innan du ens hinner analysera känner du oftast om ett ackord har kommit hem.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Kleiner Trick: Summ den Grundton leise mit – deine eigene Stimme ist der beste Kompass.“" },
@@ -254,7 +271,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Швидкий прийом: тихенько наспівай основний тон — власний голос є найкращим музичним компасом.»" },
     ur: { cat: "حوصلہ افزائی", text: "«فوری ترکیب: بنیادی سُر کو دھیمے سے گنگنائیں — آپ کی اپنی آواز آپ کا بہترین موسیقی کمپاس ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Küçük bir ipucu: kök sesi hafifçe mırıldan — kendi sesin en iyi müzikal pusulandır.”" },
-    ar: { cat: "تشجيع", text: "«حيلة سريعة: همهم بالنغمة الأساسية بهدوء — صوتك هو أفضل بوصلة موسيقية لديك.»" }
+    ar: { cat: "تشجيع", text: "«حيلة سريعة: همهم بالنغمة الأساسية بهدوء — صوتك هو أفضل بوصلة موسيقية لديك.»" },
+    sv: { cat: "Uppmuntran", text: "”Ett snabbt knep: nynna grundtonen tyst – din egen röst är den finaste musikaliska kompassen.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Wenn zwei Akkorde fast gleich klingen, achte mal nur auf den tiefen Bass-Ton ganz unten!“" },
@@ -268,7 +286,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Коли два акорди звучать майже однаково, вслухайся в самий низ — у басову ноту!»" },
     ur: { cat: "حوصلہ افزائی", text: "«جب دو کارڈز تقریباً ایک جیسے لگیں تو سب سے نیچے والے باس نوٹ تک کان لگائیں!»" },
     tr: { cat: "Motivasyon", text: "“İki akor neredeyse aynı geliyorsa, sadece en alttaki pes bas sesine odaklan!”" },
-    ar: { cat: "تشجيع", text: "«عندما يبدو تآلفان متشابهين جداً، أنصت فقط إلى أعمق نغمة باص في الأسفل!»" }
+    ar: { cat: "تشجيع", text: "«عندما يبدو تآلفان متشابهين جداً، أنصت فقط إلى أعمق نغمة باص في الأسفل!»" },
+    sv: { cat: "Uppmuntran", text: "”När två ackord låter nästan likadant, lyssna ända ner till den lägsta bastonen!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Noch unsicher? Der Tonika-Knopf in der Übung spielt dir jederzeit den Grundton als festen Anker vor.“" },
@@ -282,7 +301,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Ще вагаєшся? Кнопка Тоніки у вправі будь-коли зіграє основний тон як надійну опору.»" },
     ur: { cat: "حوصلہ افزائی", text: "«ابھی بھی یقین نہیں؟ مشق میں ٹانک بٹن کسی بھی وقت بنیادی سُر بجا کر آپ کو مضبوط سہارا دیتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Hâlâ emin değil misin? Alıştırmadaki Tonik düğmesi ana sesi istediğin an sağlam bir dayanak olarak çalar.”" },
-    ar: { cat: "تشجيع", text: "«لا تزال غير متأكد؟ زر التونيك في التمرين يعزف لك النغمة الأساسية في أي وقت كمرساة ثابتة.»" }
+    ar: { cat: "تشجيع", text: "«لا تزال غير متأكد؟ زر التونيك في التمرين يعزف لك النغمة الأساسية في أي وقت كمرساة ثابتة.»" },
+    sv: { cat: "Uppmuntran", text: "”Fortfarande osäker? Tonikaknappen i övningen spelar hemmatonen när du vill, som ett stadigt ankare.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Schließ beim nächsten Abspielen ruhig kurz die Augen – ohne Ablenkung nimmt man viel feinere Details wahr.“" },
@@ -296,7 +316,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Спробуй заплющити очі під час наступного повтору — без візуального шуму дрібні деталі звучать виразніше.»" },
     ur: { cat: "حوصلہ افزائی", text: "«اگلی بار آنکھیں بند کر کے سنیں — بصری بھرم ہٹتے ہی باریک تفصیلات فوراً ابھر آتی ہیں۔»" },
     tr: { cat: "Motivasyon", text: "“Bir sonraki çalışta gözlerini kısaca kapatmayı dene — görsel dikkat dağıtıcılar olmadan çok daha ince ayrıntılar duyarsın.”" },
-    ar: { cat: "تشجيع", text: "«جرّب إغماض عينيك في التشغيل التالي — دون تشتيت بصري، تبرز التفاصيل الدقيقة بوضوح أكبر.»" }
+    ar: { cat: "تشجيع", text: "«جرّب إغماض عينيك في التشغيل التالي — دون تشتيت بصري، تبرز التفاصيل الدقيقة بوضوح أكبر.»" },
+    sv: { cat: "Uppmuntran", text: "”Blunda vid nästa uppspelning – utan synintryck hoppar de små detaljerna fram.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Abwärts-Intervalle wirken anfangs ungewohnt – stell dir beim Hören einfach eine Treppe nach unten vor!“" },
@@ -310,7 +331,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Низхідні інтервали спершу здаються підступними — уявляй, ніби спускаєшся сходами нота за нотою.»" },
     ur: { cat: "حوصلہ افزائی", text: "«اترنے والے انٹرولز شروع میں مشکل لگتے ہیں — تصور کریں آپ ایک ایک سیڑھی نیچے اتر رہے ہیں۔»" },
     tr: { cat: "Motivasyon", text: "“İnici aralıklar başta alışılmadık gelebilir — dinlerken merdivenden aşağı birer birer indiğini hayal et!”" },
-    ar: { cat: "تشجيع", text: "«المسافات الهابطة تبدو صعبة في البداية — تخيّل أنك تنزل سلماً خطوة بعد خطوة!»" }
+    ar: { cat: "تشجيع", text: "«المسافات الهابطة تبدو صعبة في البداية — تخيّل أنك تنزل سلماً خطوة بعد خطوة!»" },
+    sv: { cat: "Uppmuntran", text: "”Fallande intervall känns kluriga i början – tänk dig att du går nerför en trappa, en ton i taget.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Bei den Melodien hilft inneres Mitsingen: Merk dir zuerst nur den ersten und den letzten Ton – die Mitte füllt sich dann fast von allein.“" },
@@ -324,7 +346,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«У Мелодіях співай подумки: спершу впіймай лише першу й останню ноту — середина часто складеться сама.»" },
     ur: { cat: "حوصلہ افزائی", text: "«دھنوں میں دل ہی دل میں گائیں: پہلے صرف پہلا اور آخری سُر پکڑیں — درمیان والے اکثر خود ہی سمجھ آ جاتے ہیں۔»" },
     tr: { cat: "Motivasyon", text: "“Melodilerde içinden eşlik et: önce sadece ilk ve son sesi yakala — ortası çoğu zaman kendiliğinden yerine oturur.”" },
-    ar: { cat: "تشجيع", text: "«في الألحان يساعد الغناء الداخلي: احفظ أولاً النغمة الأولى والأخيرة فقط — وغالباً ما يكتمل الوسط من تلقاء نفسه.»" }
+    ar: { cat: "تشجيع", text: "«في الألحان يساعد الغناء الداخلي: احفظ أولاً النغمة الأولى والأخيرة فقط — وغالباً ما يكتمل الوسط من تلقاء نفسه.»" },
+    sv: { cat: "Uppmuntran", text: "”Sjung med i huvudet när du övar melodier: fånga först bara den första och sista tonen – mitten faller ofta på plats av sig själv.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Der Leitton Ti will fast immer nach oben zum Do – hör mal hin, wie stark diese Spannung zieht!“" },
@@ -338,7 +361,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Зверни увагу, як ввідний тон Ti магнітно тягнеться вгору до Do — відчуй цю напругу!»" },
     ur: { cat: "حوصلہ افزائی", text: "«دیکھیں کیسے Ti مقناطیس کی طرح اوپر Do کی طرف کھنچنا چاہتا ہے — اس کشش کو محسوس کریں!»" },
     tr: { cat: "Motivasyon", text: "“Yeden ses Si'nin (Ti) yukarı Do'ya nasıl mıknatıs gibi çekildiğine dikkat et — o gerilimi hisset!”" },
-    ar: { cat: "تشجيع", text: "«لاحظ كيف ينجذب الصوت الحسّاس (Ti) بقوة صعوداً نحو (Do) — اشعر بمدى هذا الشد!»" }
+    ar: { cat: "تشجيع", text: "«لاحظ كيف ينجذب الصوت الحسّاس (Ti) بقوة صعوداً نحو (Do) — اشعر بمدى هذا الشد!»" },
+    sv: { cat: "Uppmuntran", text: "”Lägg märke till hur Ti magnetiskt vill dras upp till Do – känn spänningen!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Zehn ruhige Minuten jeden Tag schlagen langes Pauken am Stück – dein Ohr sortiert die Klänge sogar im Schlaf.“" },
@@ -352,7 +376,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Десять спокійних хвилин на день дають більше, ніж багатогодинне зубріння — мозок упорядковує звуки навіть уві сні.»" },
     ur: { cat: "حوصلہ افزائی", text: "«روزانہ پُرسکون دس منٹ گھنٹوں کے رٹّے سے بہتر ہیں — نیند کے دوران بھی دماغ سُروں کے نمونے ترتیب دیتا رہتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Her gün sakin on dakika, tek seferde saatlerce ezber yapmaktan iyidir — beynin uykuda bile sesleri düzenlemeye devam eder.”" },
-    ar: { cat: "تشجيع", text: "«عشر دقائق هادئة يومياً تتفوّق على ساعات متواصلة من الإجهاد — دماغك يرتّب الأصوات حتى أثناء نومك.»" }
+    ar: { cat: "تشجيع", text: "«عشر دقائق هادئة يومياً تتفوّق على ساعات متواصلة من الإجهاد — دماغك يرتّب الأصوات حتى أثناء نومك.»" },
+    sv: { cat: "Uppmuntran", text: "”Tio lugna minuter om dagen slår timmar av råplugg – hjärnan sorterar tonmönster till och med när du sover.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Bis zu drei Hilfslinien sehen wild aus – merk dir pro Schlüssel einfach zwei feste Anker-Noten, dann findest du jede Linie sofort!“" },
@@ -366,7 +391,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«До трьох додаткових лінійок спершу лякають, але запам’ятай лише дві опорні ноти в ключі — і будь-яка висота знайдеться миттєво!»" },
     ur: { cat: "حوصلہ افزائی", text: "«تین لیجر لائنز شروع میں ڈراؤنی لگتی ہیں — ہر کلیف میں بس دو نشانی نوٹس یاد کر لیں تو ہر قدم آسان ہو جاتا ہے!»" },
     tr: { cat: "Motivasyon", text: "“Üç ek çizgiye kadar olan notalar başta göz korkutabilir — her anahtarda iki sabit referans nota belirle, gerisi çorap söküğü gibi gelir!”" },
-    ar: { cat: "تشجيع", text: "«ثلاثة خطوط إضافية قد تبدو مخيفة في البداية — احفظ نغمتين مرجعيتين لكل مفتاح وستقرأ كل خط بسهولة!»" }
+    ar: { cat: "تشجيع", text: "«ثلاثة خطوط إضافية قد تبدو مخيفة في البداية — احفظ نغمتين مرجعيتين لكل مفتاح وستقرأ كل خط بسهولة!»" },
+    sv: { cat: "Uppmuntran", text: "”Upp till tre hjälplinjer ser skrämmande ut först – lär dig två ankartoner per klav, så faller varje steg på plats!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Flitzt eine 6-Ton-Melodie zu schnell vorbei? Zähle zuerst nur den Puls leise mit – die Tonhöhen setzen sich dann fast von selbst!“" },
@@ -380,7 +406,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Мелодія з 6 нот пролітає надто швидко? Спершу вловлюй лише пульс — і висота нот підтягнеться майже сама собою!»" },
     ur: { cat: "حوصلہ افزائی", text: "«کیا 6 سُروں کی دھن بہت تیزی سے گزر جاتی ہے؟ پہلے تال کی نبض پکڑیں — سُر خود بخود پیچھے آ جائیں گے!»" },
     tr: { cat: "Motivasyon", text: "“6 seslik bir melodi çok hızlı mı geçiyor? Önce sadece ritmik nabza odaklan — perdeler hemen ardından yerine oturur!”" },
-    ar: { cat: "تشجيع", text: "«هل يمرّ لحن من 6 نغمات بسرعة كبيرة؟ التقط النبض الإيقاعي أولاً — وستستقر النغمات في مكانها تلقائياً!»" }
+    ar: { cat: "تشجيع", text: "«هل يمرّ لحن من 6 نغمات بسرعة كبيرة؟ التقط النبض الإيقاعي أولاً — وستستقر النغمات في مكانها تلقائياً!»" },
+    sv: { cat: "Uppmuntran", text: "”Rusar en melodi med 6 toner förbi för fort? Håll dig till rytmens puls först – tonhöjderna kommer strax efter!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Im Blindflug verstummt der Click – atme einmal ruhig ein und lass deinen Körper als Metronom sanft im Takt weiterwippen!“" },
@@ -394,7 +421,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«У Сліпому режимі клік зникає — спокійно дихай і тримай рівний внутрішній пульс легким кивком чи кроком!»" },
     ur: { cat: "حوصلہ افزائی", text: "«بلائنڈ موڈ میں کلک رک جاتا ہے — آرام سے سانس لیں اور پاؤں یا کندھوں میں نبض کو زندہ رکھیں!»" },
     tr: { cat: "Motivasyon", text: "“Kör modda klik susar — sakin bir nefes al ve bedeninin bir metronom gibi tempoyu sürdürmesine izin ver!”" },
-    ar: { cat: "تشجيع", text: "«في الوضع الأعمى يختفي صوت النقر — خذ نفساً هادئاً ودع جسدك يواصل النبض كمترونوم داخلي!»" }
+    ar: { cat: "تشجيع", text: "«في الوضع الأعمى يختفي صوت النقر — خذ نفساً هادئاً ودع جسدك يواصل النبض كمترونوم داخلي!»" },
+    sv: { cat: "Uppmuntran", text: "”I blindo försvinner klicket – andas lugnt och låt foten eller axlarna hålla pulsen vid liv inom dig!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Ein Fehler in der Prüfung war Gold wert: Tipp in der Auswertung einfach auf Hör-Rückschau und vergleiche beide Klänge direkt nacheinander!“" },
@@ -408,7 +436,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Кожна помилка на іспиті безцінна: після завершення відкрий аудіорозбір і порівняй свою відповідь із правильною в прямому звучанні!»" },
     ur: { cat: "حوصلہ افزائی", text: "«امتحان کا ہر چوک جانے والا سوال خالص سیکھنے کا موقع ہے: بعد میں آڈیو ریویو پر جا کر اپنا اور صحیح جواب ساتھ سنیں!»" },
     tr: { cat: "Motivasyon", text: "“Sınavdaki her hata altın değerindedir: değerlendirmede Sesli İnceleme'ye dokun ve iki tınıyı art arda karşılaştır!”" },
-    ar: { cat: "تشجيع", text: "«كل خطأ في الاختبار فرصة ذهبية: اضغط على المراجعة الصوتية بعده وقارن بين الصوتين مباشرة!»" }
+    ar: { cat: "تشجيع", text: "«كل خطأ في الاختبار فرصة ذهبية: اضغط على المراجعة الصوتية بعده وقارن بين الصوتين مباشرة!»" },
+    sv: { cat: "Uppmuntran", text: "”Varje missad provfråga är ren lärdom: tryck på genomgången efteråt och jämför ditt svar med facit!”" }
   },
   {
     de: { cat: "Tipp", text: "„Probier oben rechts mal den Mixer aus: Wie klingt dieselbe Kadenz nur mit Streichern und Bass?“" },
@@ -422,7 +451,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Відкрий Мікшер угорі праворуч: як зазвучить той самий каданс лише зі струнними та басом?»" },
     ur: { cat: "مشورہ", text: "«اوپر موجود مِکسر کھولیں: یہی کیڈینس صرف اسٹرنگز اور باس کے ساتھ کیسی سنائی دیتی ہے؟»" },
     tr: { cat: "İpucu", text: "“Sağ üstteki Mikseri dene: aynı kadans sadece yaylılar ve bas ile nasıl tınlıyor?”" },
-    ar: { cat: "نصيحة", text: "«جرّب المازج (Mixer) في الأعلى: كيف تبدو القفلة نفسها بالوتريات والباص فقط؟»" }
+    ar: { cat: "نصيحة", text: "«جرّب المازج (Mixer) في الأعلى: كيف تبدو القفلة نفسها بالوتريات والباص فقط؟»" },
+    sv: { cat: "Tips", text: "”Öppna mixern uppe till höger: hur låter samma kadens med bara stråkar och bas?”" }
   },
   {
     de: { cat: "Tipp", text: "„Kleine Abwechslung: Erkennst du die Tonika auch im 3/4-Walzertakt?“" },
@@ -436,7 +466,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Зміни відчуття: чи так само легко впізнати Тоніку в вальсі на 3/4?»" },
     ur: { cat: "مشورہ", text: "«تبدیلی لائیں: کیا آپ 3/4 والٹز میں بھی اتنی ہی آسانی سے ٹانک کو پہچان سکتے ہیں؟»" },
     tr: { cat: "İpucu", text: "“Küçük bir değişiklik: toniği 3/4'lük vals ölçüsünde de aynı kolaylıkla tanıyabiliyor musun?”" },
-    ar: { cat: "نصيحة", text: "«تغيير بسيط: هل ما زلت تميّز التونيك بالسهولة نفسها في إيقاع الفالس 3/4؟»" }
+    ar: { cat: "نصيحة", text: "«تغيير بسيط: هل ما زلت تميّز التونيك بالسهولة نفسها في إيقاع الفالس 3/4؟»" },
+    sv: { cat: "Tips", text: "”Variera lite: hör du tonikan lika lätt i en 3/4-vals?”" }
   },
   {
     de: { cat: "Tipp", text: "„Achte heute mal auf die Moll-Parallele (vi): Sie klingt oft wie ein sanfter, nachdenklicher Rückblick.“" },
@@ -450,7 +481,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Сьогодні прислухайся до акорду vi: цей ніжний, світло-сумний поворот трапляється чи не в кожному поп-хіті.»" },
     ur: { cat: "مشورہ", text: "«آج vi کارڈ پر خاص توجہ دیں: یہ نرم، میٹھا اور اداس موڑ پاپ موسیقی میں ہر جگہ ملتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Bugün ilgili minör akora (vi) özellikle kulak ver: o yumuşak, hüzünlü dönüş pop müziğin her yerindedir.”" },
-    ar: { cat: "نصيحة", text: "«انتبه اليوم إلى التآلف الصغير الموازي (vi): غالباً ما يمنح إحساساً دافئاً ومليئاً بالحنين.»" }
+    ar: { cat: "نصيحة", text: "«انتبه اليوم إلى التآلف الصغير الموازي (vi): غالباً ما يمنح إحساساً دافئاً ومليئاً بالحنين.»" },
+    sv: { cat: "Tips", text: "”Lyssna särskilt efter vi-ackordet i dag: den mjuka, bitterljuva vändningen finns överallt i popmusik.”" }
   },
   {
     de: { cat: "Tipp", text: "„Stell im Mixer mal auf ‚Ensemble‘ – dann begleiten dich Gitarre, Streicher und Bass als kleine Band!“" },
@@ -464,7 +496,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Спробуй увімкнути пресет мікшера «Ансамбль» — гітара, струнні й бас заграють разом, мов живий гурт!»" },
     ur: { cat: "مشورہ", text: "«مِکسر کو ‹اینسمبل› پر کر کے دیکھیں — گٹار، اسٹرنگز اور باس ایک پُرلطف ایکوسٹک بینڈ کی طرح شامل ہو جاتے ہیں!»" },
     tr: { cat: "İpucu", text: "“Mikserde ‘Ensemble’ ön ayarını dene — gitar, yaylılar ve bas küçük bir akustik grup gibi sana eşlik etsin!”" },
-    ar: { cat: "نصيحة", text: "«جرّب وضع «فرقة» في المازج — عندها يرافقك الجيتار والوتريات والباص كفرقة صغيرة دافئة!»" }
+    ar: { cat: "نصيحة", text: "«جرّب وضع «فرقة» في المازج — عندها يرافقك الجيتار والوتريات والباص كفرقة صغيرة دافئة!»" },
+    sv: { cat: "Tips", text: "”Prova att ställa mixern på ’Ensemble’ – gitarr, stråkar och bas hakar på som ett mysigt akustiskt band!”" }
   },
   {
     de: { cat: "Tipp", text: "„Wie fühlt sich für dich die Subdominante (IV) an? Viele beschreiben sie wie ein weites Öffnen.“" },
@@ -478,7 +511,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Як тобі звучить Субдомінанта (IV)? Для багатьох вона ніби відчиняє широке вікно у світле небо.»" },
     ur: { cat: "مشورہ", text: "«سب ڈومیننٹ (IV) آپ کو کیسا لگتا ہے؟ بہت سے موسیقار اسے کشادہ کھڑکی کھلنے جیسا محسوس کرتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Subdominant (IV) sende nasıl bir his uyandırıyor? Pek çok müzisyen onu geniş bir pencere açmak gibi tarif eder.”" },
-    ar: { cat: "نصيحة", text: "«كيف تشعر تجاه تحت السائدة (IV)؟ كثير من الموسيقيين يصفونها كفتح نافذة واسعة.»" }
+    ar: { cat: "نصيحة", text: "«كيف تشعر تجاه تحت السائدة (IV)؟ كثير من الموسيقيين يصفونها كفتح نافذة واسعة.»" },
+    sv: { cat: "Tips", text: "”Hur känns subdominanten (IV) för dig? Många hör den som att öppna ett stort fönster.”" }
   },
   {
     de: { cat: "Tipp", text: "„In Solfège und Melodien spielt ‚Ton nochmal‘ nur den einen gesuchten Ton – perfekt zum ruhigen Einprägen!“" },
@@ -492,7 +526,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У Сольфеджіо та Мелодіях кнопка «Ще раз ноту» повторює лише шуканий звук — ідеально для фокусування.»" },
     ur: { cat: "مشورہ", text: "«سولفیج اور دھنوں میں ‹سُر دوبارہ سنیں› صرف وہی ایک نوٹ بجاتا ہے جسے آپ ڈھونڈ رہے ہیں — پکا کرنے کے لیے بہترین۔»" },
     tr: { cat: "İpucu", text: "“Solfej ve Melodiler'de ‘Sesi Tekrarla’ yalnızca aradığın tek sesi çalar — zihninde sabitlemek için birebir!”" },
-    ar: { cat: "نصيحة", text: "«في الصولفيج والألحان، يعيد زر «إعادة النغمة» تشغيل النغمة المطلوبة وحدها — مثالي لترسيخها بهدوء!»" }
+    ar: { cat: "نصيحة", text: "«في الصولفيج والألحان، يعيد زر «إعادة النغمة» تشغيل النغمة المطلوبة وحدها — مثالي لترسيخها بهدوء!»" },
+    sv: { cat: "Tips", text: "”I solfège och melodier spelar ’Tonen igen’ bara den enda ton du letar efter – perfekt för att lägga den på minnet.”" }
   },
   {
     de: { cat: "Tipp", text: "„Bei den Melodien kannst du die gesamte Folge jederzeit wiederholen – deine erkannten Töne bleiben dabei stehen.“" },
@@ -506,7 +541,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Під час вправ на Мелодії можна будь-коли переслухати всю фразу — уже відгадані ноти залишаться відкритими.»" },
     ur: { cat: "مشورہ", text: "«دھنوں کے دوران آپ پوری فریز کبھی بھی دوبارہ سن سکتے ہیں — حل کیے گئے نوٹس اپنی جگہ محفوظ رہتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Melodiler'de tüm cümleyi istediğin zaman yeniden dinleyebilirsin — bulduğun sesler yerinde kalır.”" },
-    ar: { cat: "نصيحة", text: "«في تمارين الألحان يمكنك إعادة تشغيل الجملة كاملة في أي وقت — بينما تبقى النغمات التي حللتها ثابتة.»" }
+    ar: { cat: "نصيحة", text: "«في تمارين الألحان يمكنك إعادة تشغيل الجملة كاملة في أي وقت — بينما تبقى النغمات التي حللتها ثابتة.»" },
+    sv: { cat: "Tips", text: "”I melodiövningarna kan du höra hela frasen när du vill – tonerna du redan har löst ligger kvar.”" }
   },
   {
     de: { cat: "Tipp", text: "„Entdecke unter ‚Wissen‘ die Instrumentenkunde – dort kannst du Streicher, Bläser oder Synthies einzeln anhören!“" },
@@ -520,7 +556,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Зазирни в розділ «Інструменти» у Знаннях — там можна почути поблизу струнні, духові та синтезатори!»" },
     ur: { cat: "مشورہ", text: "«علم کے حصے میں سازوں کی گائیڈ دیکھیں — اسٹرنگز، براس، وڈونڈز اور سنتھس کو قریب سے سنیں!»" },
     tr: { cat: "İpucu", text: "“Bilgi bölümündeki Enstrüman Rehberi'ne göz at — yaylıları, üflemelileri ve sentezleyicileri tek tek dinleyebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«استكشف دليل الآلات في قسم «المعرفة» — يمكنك الاستماع للوتريات وآلات النفخ والسنثسايزر عن قرب!»" }
+    ar: { cat: "نصيحة", text: "«استكشف دليل الآلات في قسم «المعرفة» — يمكنك الاستماع للوتريات وآلات النفخ والسنثسايزر عن قرب!»" },
+    sv: { cat: "Tips", text: "”Titta in i instrumentguiden under Kunskap – provlyssna på stråkar, bleckblås, träblås och syntar på nära håll!”" }
   },
   {
     de: { cat: "Tipp", text: "„Im Mixer wartet auch das Preset ‚Orchester‘ auf dich – ideal, wenn Kadenzen mal nach großem Konzertsaal klingen sollen.“" },
@@ -534,7 +571,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Увімкни в мікшері пресет «Оркестр», коли захочеться, щоб каданси розгорталися з масштабом концертної зали.»" },
     ur: { cat: "مشورہ", text: "«جب چاہیں کہ کیڈینسز کسی کنسرٹ ہال کی طرح گونجیں تو مِکسر میں ‹آرکسٹرا› پری سیٹ آزمائیں۔»" },
     tr: { cat: "İpucu", text: "“Mikserde ‘Orkestra’ ön ayarı da seni bekliyor — kadansların büyük bir konser salonu gibi tınlamasını istediğinde ideal.”" },
-    ar: { cat: "نصيحة", text: "«في المازج ينتظرك أيضاً إعداد «أوركسترا» — مثالي عندما تريد أن تتألق القفلات كقاعة حفلات كبيرة.»" }
+    ar: { cat: "نصيحة", text: "«في المازج ينتظرك أيضاً إعداد «أوركسترا» — مثالي عندما تريد أن تتألق القفلات كقاعة حفلات كبيرة.»" },
+    sv: { cat: "Tips", text: "”Prova mixerinställningen ’Orkester’ när du vill att kadenserna ska växa som i en konsertsal.”" }
   },
   {
     de: { cat: "Tipp", text: "„Zu hell am Abend? Über das Zahnrad oben rechts schaltest du jederzeit auf ‚Dunkel‘ oder wechselst dein Farbschema – Metal inklusive.“" },
@@ -548,7 +586,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Занадто яскраво ввечері? Через шестерню вгорі увімкни темний режим або зміни кольорову тему — разом із Metal.»" },
     ur: { cat: "مشورہ", text: "«شام کو اسکرین بہت روشن ہے؟ اوپر گیئر آئیکون سے ڈارک موڈ آن کریں یا Metal سمیت اپنا رنگین تھیم بدلیں۔»" },
     tr: { cat: "İpucu", text: "“Akşamları ekran çok mu parlak? Üstteki dişli simgesinden Karanlık moda geç ya da Metal dahil renk temanı değiştir.”" },
-    ar: { cat: "نصيحة", text: "«الإضاءة ساطعة مساءً؟ من أيقونة الترس في الأعلى انتقل إلى الوضع الداكن أو غيّر سمة الألوان — منها Metal.»" }
+    ar: { cat: "نصيحة", text: "«الإضاءة ساطعة مساءً؟ من أيقونة الترس في الأعلى انتقل إلى الوضع الداكن أو غيّر سمة الألوان — منها Metal.»" },
+    sv: { cat: "Tips", text: "”För ljust på kvällen? Tryck på kugghjulet uppe till höger och byt till mörkt läge eller ett annat färgtema – även Metal.”" }
   },
   {
     de: { cat: "Tipp", text: "„Unter ‚Mein Konto → Schnellstart‘ schaltest du automatische ‚Als Nächstes‘-Vorschläge oder deine eigenen Übe-Mixe direkt auf die Startseite!“" },
@@ -562,7 +601,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У розділі «Мій профіль → Швидкий старт» можна вивести на головний екран автоматичні підказки «Далі» або власні мікси!»" },
     ur: { cat: "مشورہ", text: "«‹میرا اکاؤنٹ ← فوری آغاز› میں آپ خودکار ‹اگلا قدم› تجاویز یا اپنے ذاتی مکس براہِ راست ہوم اسکرین پر دکھا سکتے ہیں!»" },
     tr: { cat: "İpucu", text: "“‘Hesabım → Hızlı Başlangıç’ altından otomatik ‘Sıradaki’ önerilerini veya kendi alıştırma karışımlarını doğrudan ana sayfaya ekleyebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«من «حسابي ← البدء السريع» يمكنك عرض اقتراحات «التالي» التلقائية أو توليفاتك الخاصة مباشرة على الشاشة الرئيسية!»" }
+    ar: { cat: "نصيحة", text: "«من «حسابي ← البدء السريع» يمكنك عرض اقتراحات «التالي» التلقائية أو توليفاتك الخاصة مباشرة على الشاشة الرئيسية!»" },
+    sv: { cat: "Tips", text: "”Under ’Mitt konto → Snabbstart’ lägger du förslag på vad som kommer härnäst eller dina egna mixar direkt på startsidan!”" }
   },
   {
     de: { cat: "Tipp", text: "„Profi-Geheimnis beim Notenlesen: Während dein Finger links die aktuelle Taste sucht, wandert dein Blick schon zur nächsten Note rechts!“" },
@@ -576,7 +616,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Секрет читання з аркуша: поки палець натискає ліву ноту, погляд уже забігає на наступну праворуч!»" },
     ur: { cat: "مشورہ", text: "«اسٹاف ریڈنگ کا راز: جب انگلی بائیں جانب والا نوٹ بجا رہی ہو تو آنکھوں کو اگلے آنے والے نوٹ پر آگے دوڑائیں!»" },
     tr: { cat: "İpucu", text: "“Deşifre sırrı: parmağın soldaki mevcut tuşu ararken, gözün şimdiden sağdan gelen bir sonraki notaya kaymış olsun!”" },
-    ar: { cat: "نصيحة", text: "«سرّ المحترفين في قراءة النوتة: بينما تعزف إصبعك النغمة الحالية، دع عينيك تستبقان النظر إلى النغمة التالية!»" }
+    ar: { cat: "نصيحة", text: "«سرّ المحترفين في قراءة النوتة: بينما تعزف إصبعك النغمة الحالية، دع عينيك تستبقان النظر إلى النغمة التالية!»" },
+    sv: { cat: "Tips", text: "”Notläsningens hemlighet: medan fingret spelar den vänstra noten kikar ögonen redan på nästa som glider in från höger!”" }
   },
   {
     de: { cat: "Tipp", text: "„Möchtest du Noten ganz stumm wie vom Blatt lesen? Stell in der Notation ‚Notenton: Aus‘ ein – dann geht’s blitzschnell weiter!“" },
@@ -590,7 +631,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Хочеш читати ноти зовсім без звуку, мов із паперу? Перемкни «Звук ноти: Ні» у Нотній грамоті й рухайся ще швидше!»" },
     ur: { cat: "مشورہ", text: "«خاموشی سے تیز نوٹ پڑھنے کی روانی چاہتے ہیں؟ نوٹیشن میں ‹نوٹ آواز: آف› کر دیں اور فوراً اگلے نوٹ پر بڑھیں!»" },
     tr: { cat: "İpucu", text: "“Notaları tamamen sessizce, kâğıttan okur gibi çalışmak ister misin? Nota Okuma'da ‘Nota Sesi: Kapalı’ seçeneğini aç ve hızla ilerle!”" },
-    ar: { cat: "نصيحة", text: "«تريد قراءة النوتة بصمت تام كالعزف من الورقة؟ أوقف «صوت النغمة» في التدوين لتنتقل فوراً للنغمة التالية!»" }
+    ar: { cat: "نصيحة", text: "«تريد قراءة النوتة بصمت تام كالعزف من الورقة؟ أوقف «صوت النغمة» في التدوين لتنتقل فوراً للنغمة التالية!»" },
+    sv: { cat: "Tips", text: "”Vill du ha helt tyst läsflyt? Välj ’Notljud: av’ i notläsningen och hoppa direkt till nästa not!”" }
   },
   {
     de: { cat: "Tipp", text: "„Bei den Melodien kannst du zwischen ‚Rhythmische Melodie‘, ‚Kombi-Diktat‘ (Ton + Notenlänge) und gleichmäßigen Halben frei umschalten!“" },
@@ -604,7 +646,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У Мелодіях вільно перемикайся між «Ритмічною мелодією», «Комбо-диктантом» (висота + тривалість) і рівними половинними!»" },
     ur: { cat: "مشورہ", text: "«دھنوں میں کسی بھی وقت ‹ردھمک دھن›، ‹مکمل ڈکٹیشن› (سُر + دورانیہ) اور یکساں ہاف نوٹس کے درمیان بدلیں!»" },
     tr: { cat: "İpucu", text: "“Melodiler'de ‘Ritmik Melodi’, ‘Tam Dikte’ (perde + nota süresi) ve eşit ikilik notalar arasında istediğin an geçiş yapabilirsin!”" },
-    ar: { cat: "نصيحة", text: "«في الألحان يمكنك التبديل بحرية بين «لحن إيقاعي» و«إملاء شامل» (النغمة + الزمن) وأنصاف النغمات المتساوية!»" }
+    ar: { cat: "نصيحة", text: "«في الألحان يمكنك التبديل بحرية بين «لحن إيقاعي» و«إملاء شامل» (النغمة + الزمن) وأنصاف النغمات المتساوية!»" },
+    sv: { cat: "Tips", text: "”I Melodi växlar du fritt mellan ’Rytmisk melodi’, ’Kombinerat diktat’ (tonhöjd + notlängd) och jämna halvnoter!”" }
   },
   {
     de: { cat: "Tipp", text: "„In ‚Produktion • EQ im Noise‘ hilft ein Trick aus dem Tonstudio: Schalte immer wieder auf ‚Flat-Bypass‘, bis das geboostete Band im Vergleich sofort hervorsticht!“" },
@@ -618,7 +661,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У «Підсиленні EQ у рожевому шумі» скористайся звичкою звукорежисера: клацай «Байпас Flat» туди-сюди, доки потрібна смуга не стане очевидною!»" },
     ur: { cat: "مشورہ", text: "«‹پروڈکشن • پنک نوائز EQ› میں آڈیو انجینئرز والی عادت اپنائیں: ‹فلیٹ بائی پاس› بار بار پلٹیں جب تک ابھرا ہوا بینڈ چمک نہ اٹھے!»" },
     tr: { cat: "İpucu", text: "“‘Prodüksiyon • Pembe Gürültü EQ’ alıştırmasında stüdyo tekniğini kullan: yükseltilen bant kontrastla kendini ele verene kadar ‘Düz Bypass’ arasında gidip gel!”" },
-    ar: { cat: "نصيحة", text: "«في «الإنتاج • معادل الضوضاء الوردية»، استخدم عادة مهندسي الصوت: بدّل باستمرار إلى «بدون معادل» حتى يبرز النطاق المعزَّز فوراً!»" }
+    ar: { cat: "نصيحة", text: "«في «الإنتاج • معادل الضوضاء الوردية»، استخدم عادة مهندسي الصوت: بدّل باستمرار إلى «بدون معادل» حتى يبرز النطاق المعزَّز فوراً!»" },
+    sv: { cat: "Tips", text: "”Gör som en ljudtekniker i ’Produktion • EQ i brus’: växla till ’Flat Bypass’ och tillbaka tills det höjda bandet hoppar fram!”" }
   },
   {
     de: { cat: "Tipp", text: "„Dreh unter ‚Werkzeuge‘ am interaktiven Quintenzirkel: Nachbar-Tonarten teilen sechs von sieben Tönen und klingen beim Modulieren samtweich!“" },
@@ -632,7 +676,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Покрути інтерактивне квінтове коло в Інструментах: сусідні тональності мають шість спільних нот із семи, тому модуляції звучать так м’яко!»" },
     ur: { cat: "مشورہ", text: "«اوزار میں انٹرایکٹو سرکل آف ففتھس گھمائیں: پڑوسی کلیدوں میں سات میں سے چھ سُر مشترک ہوتے ہیں، اسی لیے تبدیلی ہموار لگتی ہے!»" },
     tr: { cat: "İpucu", text: "“Araçlar’daki etkileşimli Beşliler Çemberi’ni çevir: komşu tonlar yedi sesten altısını paylaşır, bu yüzden modülasyonlar ipek gibi yumuşaktır!”" },
-    ar: { cat: "نصيحة", text: "«أدِر دائرة الخامسات التفاعلية في ‹الأدوات›: المقامات المتجاورة تتشارك 6 من أصل 7 نغمات، فتبدو الانتقالات بينها سلسة للغاية!»" }
+    ar: { cat: "نصيحة", text: "«أدِر دائرة الخامسات التفاعلية في ‹الأدوات›: المقامات المتجاورة تتشارك 6 من أصل 7 نغمات، فتبدو الانتقالات بينها سلسة للغاية!»" },
+    sv: { cat: "Tips", text: "”Snurra på den interaktiva kvintcirkeln under Verktyg: granntonarter delar sex av sju toner, så tonartsbyten blir mjuka!”" }
   },
   {
     de: { cat: "Tipp", text: "„Bei ‚Tonleitern & Modi‘ musst du nicht alle sieben Töne prüfen – such zuerst nur nach dem einen Charakterton wie der ♯4 bei Lydisch!“" },
@@ -646,7 +691,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У «Гамах та ладах» не обов’язково звіряти всі сім звуків — упіймай один характерний тон, наприклад сяючий ♯4 у лідійському!»" },
     ur: { cat: "مشورہ", text: "«‹اسکیلز اور موڈز› میں ساتوں نوٹس کا جائزہ لینا ضروری نہیں — بس وہ ایک خاص رنگدار سُر پکڑیں، جیسے لڈین کا روشن ⁦♯4⁩!»" },
     tr: { cat: "İpucu", text: "“‘Gamlar ve Modlar’da yedi sesin hepsini tek tek aramana gerek yok — önce Lidyen'deki parlak ♯4 gibi tek karakteristik sese odaklan!”" },
-    ar: { cat: "نصيحة", text: "«في «السلالم والأنماط» لا تحتاج لفحص النغمات السبع كلها — ابحث أولاً عن النغمة المميزة الوحيدة مثل ⁦♯4⁩ المشرقة في النمط الليدي!»" }
+    ar: { cat: "نصيحة", text: "«في «السلالم والأنماط» لا تحتاج لفحص النغمات السبع كلها — ابحث أولاً عن النغمة المميزة الوحيدة مثل ⁦♯4⁩ المشرقة في النمط الليدي!»" },
+    sv: { cat: "Tips", text: "”I ’Skalor och modus’ behöver du inte granska alla sju tonerna – leta efter den enda färgtonen, som den ljusa ♯4 i lydisk!”" }
   },
   {
     de: { cat: "Tipp", text: "„Lust auf deinen ganz persönlichen Look? Im Farbdesigner unter deinem Konto mischst du bis zu drei eigene Farbthemes inklusive Wunsch-Akzenten!“" },
@@ -660,7 +706,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Хочеш власну палітру для Lauscher? У «Студії кольорів» у профілі можна змішати до трьох авторських тем із точним підбором RGBA!»" },
     ur: { cat: "مشورہ", text: "«اپنے پسندیدہ رنگوں میں Lauscher چاہتے ہیں؟ اکاؤنٹ کے کلر اسٹوڈیو میں جا کر RGBA تک 3 ذاتی تھیمز بنائیں!»" },
     tr: { cat: "İpucu", text: "“Lauscher'ı tamamen kendi tarzına büründürmek ister misin? Hesap altındaki Renk Stüdyosu'nda istediğin vurgularla üçe kadar özel tema oluşturabilirsin!”" },
-    ar: { cat: "نصيحة", text: "«تريد مظهراً خاصاً بك؟ في محرر الألوان داخل حسابك يمكنك تصميم حتى ثلاث سمات ألوان مخصصة بألوانك المفضلة!»" }
+    ar: { cat: "نصيحة", text: "«تريد مظهراً خاصاً بك؟ في محرر الألوان داخل حسابك يمكنك تصميم حتى ثلاث سمات ألوان مخصصة بألوانك المفضلة!»" },
+    sv: { cat: "Tips", text: "”Vill du ha Lauscher i dina egna färger? Öppna Färgstudio under Konto och blanda upp till tre egna färgteman!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Unzählige Pop-Hits kommen mit denselben vier Akkorden aus: I – V – vi – IV. Hör beim nächsten Radiosong mal genau hin!“" },
@@ -674,7 +721,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Безліч поп-хітів обходяться тими самими чотирма акордами: I – V – vi – IV. Прислухайся до наступної пісні по радіо!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«بے شمار پاپ ہٹ گانے انہی چار کارڈز پر چلتے ہیں: I – V – vi – IV۔ اگلی بار ریڈیو پر کوئی گانا غور سے سنیں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Sayısız pop hiti aynı dört akorla yetinir: I – V – vi – IV. Radyodaki bir sonraki şarkıyı dikkatle dinle!”" },
-    ar: { cat: "هل تعلم؟", text: "«عدد لا يحصى من أغاني البوب يكتفي بالتآلفات الأربعة نفسها: I – V – vi – IV. استمع جيداً للأغنية التالية في الراديو!»" }
+    ar: { cat: "هل تعلم؟", text: "«عدد لا يحصى من أغاني البوب يكتفي بالتآلفات الأربعة نفسها: I – V – vi – IV. استمع جيداً للأغنية التالية في الراديو!»" },
+    sv: { cat: "Visste du?", text: "”Otaliga pophits klarar sig med samma fyra ackord: I – V – vi – IV. Lyssna noga på nästa låt på radion!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Bei einer Oktave schwingt der obere Ton exakt doppelt so schnell wie der untere (Verhältnis 2:1).“" },
@@ -688,7 +736,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«У чистій октаві верхня нота коливається рівно вдвічі швидше за нижню (співвідношення 2:1).»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«خالص آکٹیو میں اوپر والا سُر نیچے والے سے ٹھیک دگنی تیزی سے تھرتھراتا ہے (2:1 کی نسبت)۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Tam bir oktavda üstteki ses, alttakinin tam iki katı hızda titreşir (2:1 oranı).”" },
-    ar: { cat: "هل تعلم؟", text: "«في الأوكتاف التام، تهتز النغمة العليا بسرعة مضاعفة تماماً مقارنة بالنغمة السفلى (نسبة 2:1).»" }
+    ar: { cat: "هل تعلم؟", text: "«في الأوكتاف التام، تهتز النغمة العليا بسرعة مضاعفة تماماً مقارنة بالنغمة السفلى (نسبة 2:1).»" },
+    sv: { cat: "Visste du?", text: "”I en ren oktav svänger den övre tonen exakt dubbelt så snabbt som den undre (förhållandet 2:1).”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Der Ruf des Kuckucks im Wald ist fast immer eine kleine oder große Terz!“" },
@@ -702,7 +751,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Кування зозулі в лісі — це майже завжди низхідна мала або велика терція!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«جنگل میں کوئل کی کوکو عموماً اترتا ہوا مائنر یا میجر تھرڈ ہوتی ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Ormandaki guguk kuşunun ötüşü neredeyse her zaman inici bir küçük veya büyük üçlüdür!”" },
-    ar: { cat: "هل تعلم؟", text: "«نداء طائر الوقواق في الغابة يكون غالباً مسافة ثالثة صغيرة أو ثالثة كبيرة هابطة!»" }
+    ar: { cat: "هل تعلم؟", text: "«نداء طائر الوقواق في الغابة يكون غالباً مسافة ثالثة صغيرة أو ثالثة كبيرة هابطة!»" },
+    sv: { cat: "Visste du?", text: "”Gökens rop i skogen är nästan alltid en fallande liten eller stor ters!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Der Anfang der Star-Wars-Melodie ist eine reine Quinte – darum klingt dieses Intervall so heldenhaft!“" },
@@ -716,7 +766,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Початковий стрибок головної теми «Зоряних воєн» — чиста квінта, саме тому цей інтервал звучить так героїчно.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«اسٹار وارز تھیم کی پہلی چھلانگ ایک پرفیکٹ ففتھ ہے — اسی لیے یہ انٹرول اتنا بہادرانہ اور شاندار لگتا ہے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Star Wars temasının açılış sıçraması tam beşlidir — bu aralığın bu kadar kahramanca tınlamasının sebebi budur!”" },
-    ar: { cat: "هل تعلم؟", text: "«بداية لحن Star Wars هي خامسة تامة — ولهذا تبدو هذه المسافة بطولية ومفتوحة!»" }
+    ar: { cat: "هل تعلم؟", text: "«بداية لحن Star Wars هي خامسة تامة — ولهذا تبدو هذه المسافة بطولية ومفتوحة!»" },
+    sv: { cat: "Visste du?", text: "”Det första språnget i Star Wars-temat är en ren kvint – därför låter intervallet så heroiskt.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Wenn eine Dominante (V) statt zur Tonika plötzlich nach Moll (vi) abbiegt, nennt man das ‚Trugschluss‘.“" },
@@ -730,7 +781,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Коли домінанта (V) несподівано звертає в мінор (vi) замість тоніки, у теорії це зветься перерваним кадансом.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«جب ڈومیننٹ کارڈ (V) گھر (I) لوٹنے کے بجائے اچانک مائنر (vi) کی طرف مڑ جائے تو اسے دھوکا دہی کیڈینس (Deceptive Cadence) کہتے ہیں۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Bir dominant akor (V) toniğe çözülmek yerine aniden minöre (vi) saparsa, buna ‘Kırık Kadans’ denir.”" },
-    ar: { cat: "هل تعلم؟", text: "«عندما تنعطف السائدة (V) فجأة نحو الصغير (vi) بدلاً من العودة للتونيك، تُسمّى هذه «قفلة خادعة».»" }
+    ar: { cat: "هل تعلم؟", text: "«عندما تنعطف السائدة (V) فجأة نحو الصغير (vi) بدلاً من العودة للتونيك، تُسمّى هذه «قفلة خادعة».»" },
+    sv: { cat: "Visste du?", text: "”När ett dominantackord (V) svänger av till moll (vi) i stället för att gå hem kallas det bedräglig kadens.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Bei einer reinen Quinte schwingen die zwei Töne genau im Verhältnis 3:2 – darum klingt sie so offen und klar.“" },
@@ -744,7 +796,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Дві ноти на відстані чистої квінти вібрують у чистому співвідношенні 3:2 — тому навіть перевантажені гітарні квінти звучать виразно.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«پرفیکٹ ففتھ پر دو نوٹس 3:2 کی صاف نسبت میں گونجتے ہیں — اسی لیے ڈسٹارٹڈ گٹار کے پاور کارڈز بھی صاف سنائی دیتے ہیں۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Tam beşlide iki ses tam 3:2 oranında titreşir — bu yüzden distortion'lı gitar power akorları bile berrak tınlar.”" },
-    ar: { cat: "هل تعلم؟", text: "«في الخامسة التامة تهتز النغمتان بنسبة دقيقة هي 3:2 — ولهذا تبدو صافية وقوية حتى مع الجيتار الكهربائي.»" }
+    ar: { cat: "هل تعلم؟", text: "«في الخامسة التامة تهتز النغمتان بنسبة دقيقة هي 3:2 — ولهذا تبدو صافية وقوية حتى مع الجيتار الكهربائي.»" },
+    sv: { cat: "Visste du?", text: "”Två toner på en ren kvints avstånd svänger i förhållandet 3:2 – därför låter även distade powerackord tydliga.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Das berühmte ‚Der weiße Hai‘-Motiv lebt vom kleinsten Schritt unserer Musik: einer spannungsvollen kleinen Sekunde!“" },
@@ -758,7 +811,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Знаменитий тривожний мотив із фільму «Щелепи» тримається на найменшому кроці музики — гострій малій секунді.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«مشہور فلم ‹Jaws› کی سنسنی موسیقی کے سب سے چھوٹے قدم سے آتی ہے: یعنی تناؤ بھرا مائنر سیکنڈ۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Ünlü Jaws (Denizin Dişleri) motifi tüm gerilimini müziğin en küçük adımından alır: gergin bir küçük ikili!”" },
-    ar: { cat: "هل تعلم؟", text: "«اللحن الشهير لفيلم Jaws يستمد كل توتره من أصغر خطوة في الموسيقى: الثانية الصغيرة!»" }
+    ar: { cat: "هل تعلم؟", text: "«اللحن الشهير لفيلم Jaws يستمد كل توتره من أصغر خطوة في الموسيقى: الثانية الصغيرة!»" },
+    sv: { cat: "Visste du?", text: "”Det berömda motivet i Hajen får all sin spänning från musikens minsta steg: en laddad liten sekund.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Die Silben Re, Mi, Fa, Sol, La stammen von Guido von Arezzo, der vor fast 1000 Jahren einen Hymnus als Merkhilfe nutzte – aus seinem ‚Ut‘ wurde erst später das ‚Do‘.“" },
@@ -772,7 +826,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Склади Ре, Мі, Фа, Соль, Ля походять від Гвідо д’Ареццо, який майже 1000 років тому взяв їх із гімну, — його „Ut“ лише згодом стало „До“.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«Re، Mi، Fa، Sol، La کے ہجّے تقریباً 1000 سال پہلے گویڈو آف اریزو نے ایک حمد سے لیے تھے — ان کا ‹Ut› بعد میں جا کر ‹Do› بنا۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Re, Mi, Fa, Sol, La heceleri yaklaşık 1000 yıl önce onları bir ilahiden alan Guido d’Arezzo’ya dayanır — onun ‘Ut’ hecesi ancak sonradan ‘Do’ oldu.”" },
-    ar: { cat: "هل تعلم؟", text: "«مقاطع ري، مي، فا، صول، لا تعود إلى غويدو دا أريتسو قبل نحو ألف عام، إذ أخذها من ترنيمة — أما مقطعه ‹Ut› فلم يصبح ‹دو› إلا لاحقاً.»" }
+    ar: { cat: "هل تعلم؟", text: "«مقاطع ري، مي، فا، صول، لا تعود إلى غويدو دا أريتسو قبل نحو ألف عام، إذ أخذها من ترنيمة — أما مقطعه ‹Ut› فلم يصبح ‹دو› إلا لاحقاً.»" },
+    sv: { cat: "Visste du?", text: "”Stavelserna Re, Mi, Fa, Sol och La går nästan 1\u00a0000 år tillbaka till Guido av Arezzo, som tog dem från en hymn – hans ’Ut’ blev först senare ’Do’.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Warum klingen Klavier und Gitarre beim selben Ton verschieden? Jedes Instrument mischt eigene leise Obertöne dazu!“" },
@@ -786,7 +841,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Чому фортепіано й гітара звучать по-різному на тій самій висоті? Усе через унікальний коктейль обертонів кожного інструмента!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ایک ہی سُر پر پیانو اور گٹار کی آواز مختلف کیوں لگتی ہے؟ ہر ساز اپنی الگ اوورٹونز کی تہیں بناتا ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Piyano ve gitar aynı notada neden farklı tınlar? Her enstrüman o sese kendine özgü doğuşkanlar (armonikler) katar!”" },
-    ar: { cat: "هل تعلم؟", text: "«لماذا يختلف صوت البيانو عن الجيتار عند عزف النغمة نفسها؟ لأن كل آلة تمزج طيفها الخاص من التوافقيات العلوية!»" }
+    ar: { cat: "هل تعلم؟", text: "«لماذا يختلف صوت البيانو عن الجيتار عند عزف النغمة نفسها؟ لأن كل آلة تمزج طيفها الخاص من التوافقيات العلوية!»" },
+    sv: { cat: "Visste du?", text: "”Varför låter piano och gitarr olika på exakt samma tonhöjd? Varje instrument har sin egen blandning av övertoner!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„In ‚Physik & Klang‘ siehst du live als Welle, warum reine Intervalle so ruhig und Reibungen so lebhaft flimmern.“" },
@@ -800,7 +856,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«У розділі «Фізика і звук» можна побачити живу інтерференцію хвиль і зрозуміти, чому одні співзвуччя спокійні, а інші мерехтять.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«فزکس اور آواز کی لیب میں آپ لائیو موجوں کا ملاپ دیکھ سکتے ہیں کہ ہم آہنگ سُر پرسکون کیوں رہتے ہیں اور متنافر لرزتے کیوں ہیں۔»" },
     tr: { cat: "Biliyor muydun?", text: "“‘Fizik ve Ses’ bölümünde uyumlu aralıkların neden sakin, uyumsuz aralıkların ise neden hareketli titreştiğini dalga olarak canlı görebilirsin.”" },
-    ar: { cat: "هل تعلم؟", text: "«في «الفيزياء والصوت» يمكنك مشاهدة الموجات مباشرة لترى لماذا تبدو المسافات المتناغمة هادئة بينما تتلألأ المتنافرة.»" }
+    ar: { cat: "هل تعلم؟", text: "«في «الفيزياء والصوت» يمكنك مشاهدة الموجات مباشرة لترى لماذا تبدو المسافات المتناغمة هادئة بينما تتلألأ المتنافرة.»" },
+    sv: { cat: "Visste du?", text: "”I ’Fysik och klang’ ser du vågor mötas live och förstår varför konsonanser är lugna medan dissonanser skimrar.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Der Violinschlüssel ist eigentlich ein verschnörkeltes G: Seine runde Schnecke umschlingt genau die 2. Linie von unten – dort sitzt das eingestrichene g'!“" },
@@ -814,7 +871,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Скрипковий ключ насправді — стилізована літера G: його внутрішній завиток обіймає саме другу знизу лінію — ноту соль першої октави (G4)!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ٹریبل کلیف دراصل سجایا ہوا حرف G ہے: اس کا اندرونی گھیرا نیچے سے دوسری لائن — یعنی مڈل C سے اوپر G4 — کے گرد گھومتا ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Sol anahtarı aslında süslenmiş bir G harfidir: iç kıvrımı alttan 2. çizgiyi, yani orta Do’nun üstündeki Sol (G4) sesini sarar!”" },
-    ar: { cat: "هل تعلم؟", text: "«مفتاح صول هو في الأصل حرف G مزخرف: حلزونه الداخلي يلتف تماماً حول الخط الثاني من الأسفل — نغمة G4!»" }
+    ar: { cat: "هل تعلم؟", text: "«مفتاح صول هو في الأصل حرف G مزخرف: حلزونه الداخلي يلتف تماماً حول الخط الثاني من الأسفل — نغمة G4!»" },
+    sv: { cat: "Visste du?", text: "”G-klaven är egentligen en utsirad bokstav G: slingan ringar in andra linjen nerifrån – G4 ovanför ettstrukna C!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Warum sitzt der Altschlüssel genau auf der Mittellinie? Damit Bratschen-Melodien weder oben noch unten in unzählige Hilfslinien abwandern!“" },
@@ -828,7 +886,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Чому альтовий ключ фіксує центральне До (C4) саме на середній лінійці? Щоб партії альта зручно вміщалися на п’яти лініях без десятків додаткових!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«آلٹو کلیف مڈل C کو عین درمیان والی لائن پر کیوں رکھتا ہے؟ تاکہ وائولا کی دھنیں بے شمار لیجر لائنز کے بغیر 5 لائنوں میں سما جائیں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Alto anahtarı orta Do'yu neden tam orta çizgiye koyar? Viyola melodilerinin aşağıda veya yukarıda sayısız ek çizgiye taşmaması için!”" },
-    ar: { cat: "هل تعلم؟", text: "«لماذا يضع مفتاح ألتو نغمة C الوسطى على الخط الأوسط تماماً؟ ليبقي ألحان الفيولا داخل المدرج دون خطوط إضافية لا تنتهي!»" }
+    ar: { cat: "هل تعلم؟", text: "«لماذا يضع مفتاح ألتو نغمة C الوسطى على الخط الأوسط تماماً؟ ليبقي ألحان الفيولا داخل المدرج دون خطوط إضافية لا تنتهي!»" },
+    sv: { cat: "Visste du?", text: "”Varför sätter altklaven ettstrukna C mitt på mittlinjen? Då ryms altfiolens melodier i notsystemet utan massor av hjälplinjer!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Schon zehn Millisekunden formen einen Groove: Minimal vor dem Click klingt drängend und wach, knapp dahinter herrlich ‚laid-back‘!“" },
@@ -842,7 +901,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Лише десять мілісекунд змінюють характер ґруву: удар трохи попереду кліка звучить драйвово й напружено, а трішки позаду — розслаблено й «laid-back»!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«صرف دس ملی سیکنڈز پورا گروو بدل دیتے ہیں: بیٹ سے ذرا پہلے بجانا بے تاب اور آگے بڑھتا لگتا ہے، جبکہ پیچھے بیٹھنا آرام دہ!»" },
     tr: { cat: "Biliyor muydun?", text: "“Sadece on milisaniye bile bir groove'un hissini değiştirir: klikten azıcık önde çalmak enerjik ve itici, azıcık geride çalmak ise rahat (laid-back) duyulur!”" },
-    ar: { cat: "هل تعلم؟", text: "«عشرة مللي ثانية فقط تغيّر إحساس الإيقاع كلياً: التقدّم الطفيف عن النبضة يبدو مندفعاً، والتأخّر البسيط يبدو مسترخياً!»" }
+    ar: { cat: "هل تعلم؟", text: "«عشرة مللي ثانية فقط تغيّر إحساس الإيقاع كلياً: التقدّم الطفيف عن النبضة يبدو مندفعاً، والتأخّر البسيط يبدو مسترخياً!»" },
+    sv: { cat: "Visste du?", text: "”Bara tio millisekunder förvandlar en groove: strax före slaget låter det drivande, strax efter avslappnat och bakåtlutat!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Warum klingt Dorisch oft gleichzeitig verträumt und hoffnungsvoll? Weil über einer Moll-Leiter plötzlich eine strahlende große Sexte aufleuchtet!“" },
@@ -856,7 +916,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Чому дорійський лад звучить водночас загадково й світло? Усередині мінорної основи там несподівано сяє велика секста!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ڈورین موڈ بیک وقت پُراسرار اور پُرامید کیوں لگتا ہے؟ مائنر اسکیل کے عین اندر وہ ایک روشن میجر سکستھ چھپا لیتا ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Doryen modu neden hem gizemli hem umutlu tınlar? Çünkü minör bir gamın içine aniden parlak bir büyük altılı yerleştirir!”" },
-    ar: { cat: "هل تعلم؟", text: "«لماذا يبدو النمط الدوري حالماً ومفعماً بالأمل في آنٍ واحد؟ لأنه يُدخل سادسة كبيرة مشرقة وسط سلم صغير!»" }
+    ar: { cat: "هل تعلم؟", text: "«لماذا يبدو النمط الدوري حالماً ومفعماً بالأمل في آنٍ واحد؟ لأنه يُدخل سادسة كبيرة مشرقة وسط سلم صغير!»" },
+    sv: { cat: "Visste du?", text: "”Varför låter dorisk mystisk och hoppfull på samma gång? Mitt i en mollskala smyger den in en ljus stor sext!”" }
   },
   {
     de: { cat: "Tipp", text: "„Gerätewechsel oder Backup? Unter ‚Mein Konto → Lokal & Privat‘ sicherst du dein gesamtes Profil inklusive Mixe, Themes und Prüfungen in einer Datei – und lädst es jederzeit wieder!“" },
@@ -870,7 +931,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Зміна пристрою чи резервна копія? У «Мій профіль → Локально й приватно» збережи весь профіль із міксами, темами та іспитами в один файл — і віднови його будь-коли!»" },
     ur: { cat: "مشورہ", text: "«فون بدلنا ہو یا بیک اپ لینا ہو؟ ‹میرا اکاؤنٹ ← مقامی اور نجی› میں اپنا پورا پروفائل — مکسز، تھیمز اور امتحانات سمیت — ایک فائل میں محفوظ کریں اور جب چاہیں بحال کریں!»" },
     tr: { cat: "İpucu", text: "“Cihaz mı değiştiriyorsun ya da yedek mi alacaksın? ‘Hesabım → Yerel ve Gizli’ altında karışımların, temaların ve sınavların dahil tüm profilini tek bir dosyada yedekleyip istediğin zaman geri yükleyebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«تنتقل إلى جهاز جديد أو تريد نسخة احتياطية؟ من «حسابي ← محلي وخاص» احفظ ملفك الكامل بما فيه التوليفات والسمات والاختبارات في ملف واحد واستعده متى شئت!»" }
+    ar: { cat: "نصيحة", text: "«تنتقل إلى جهاز جديد أو تريد نسخة احتياطية؟ من «حسابي ← محلي وخاص» احفظ ملفك الكامل بما فيه التوليفات والسمات والاختبارات في ملف واحد واستعده متى شئت!»" },
+    sv: { cat: "Tips", text: "”Byter du enhet eller vill ha en säkerhetskopia? Under ’Mitt konto → Lokalt och privat’ sparar du hela profilen i en fil och återställer den när du vill!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Alles bleibt direkt auf deinem Gerät: keine Werbung, kein Login-Zwang und alle Klänge funktionieren komplett offline – ideal auch unterwegs!“" },
@@ -884,7 +946,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Усе залишається прямо на твоєму пристрої: жодної реклами, без обов’язкового входу, а всі звуки працюють повністю офлайн — навіть у дорозі!»" },
     ur: { cat: "خوش آمدید", text: "«سب کچھ آپ کے اپنے ڈیوائس پر رہتا ہے: نہ کوئی اشتہار، نہ لاگ ان کی قید، اور تمام سازوں کی آوازیں مکمل طور پر آف لائن چلتی ہیں — سفر میں بھی!»" },
     tr: { cat: "Hoş Geldin", text: "“Her şey doğrudan cihazında kalır: reklam yok, giriş zorunluluğu yok ve tüm enstrüman sesleri tamamen çevrimdışı çalışır — yolda bile ideal!”" },
-    ar: { cat: "أهلاً بك", text: "«كل شيء يبقى على جهازك: بلا إعلانات، بلا تسجيل دخول، وجميع أصوات الآلات تعمل دون إنترنت — مثالي حتى أثناء التنقل!»" }
+    ar: { cat: "أهلاً بك", text: "«كل شيء يبقى على جهازك: بلا إعلانات، بلا تسجيل دخول، وجميع أصوات الآلات تعمل دون إنترنت — مثالي حتى أثناء التنقل!»" },
+    sv: { cat: "Välkommen", text: "”Allt stannar på din enhet: ingen reklam, ingen inloggning, och alla instrumentljud fungerar helt offline – även på resande fot!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Verwechselte Töne oder Akkorde tauchen still und gezielt noch einmal auf – und nach 15 Minuten am Stück erinnert dich Lauscher sanft an eine kurze Ohren-Pause.“" },
@@ -898,7 +961,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Переплутані ноти чи акорди непомітно повертаються знову в межах сесії — а через 15 хвилин активної практики Lauscher м’яко нагадає дати вухам короткий перепочинок.»" },
     ur: { cat: "حوصلہ افزائی", text: "«مشق کے دوران جو سُر یا کارڈز آپس میں گڈمڈ ہوں وہ خاموشی سے دوبارہ آتے ہیں — اور 15 منٹ کی فعال مشق کے بعد Lauscher نرمی سے کانوں کو آرام دینے کی یاد دلاتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Karıştırdığın sesler veya akorlar çalışırken sessizce tekrar karşına çıkar — ve aralıksız 15 dakikanın ardından Lauscher sana kısa bir kulak molasını nazikçe hatırlatır.”" },
-    ar: { cat: "تشجيع", text: "«النغمات أو التآلفات التي تلتبس عليك تعود بهدوء للتدريب مجدداً — وبعد 15 دقيقة متواصلة يذكّرك Lauscher بلطف باستراحة قصيرة لأذنيك.»" }
+    ar: { cat: "تشجيع", text: "«النغمات أو التآلفات التي تلتبس عليك تعود بهدوء للتدريب مجدداً — وبعد 15 دقيقة متواصلة يذكّرك Lauscher بلطف باستراحة قصيرة لأذنيك.»" },
+    sv: { cat: "Uppmuntran", text: "”Kluriga toner och ackord kommer varsamt tillbaka medan du övar – och efter 15 aktiva minuter påminner Lauscher tyst om att låta öronen vila.”" }
   },
   {
     de: { cat: "Tipp", text: "„Festes Tempo gesucht? Im Reiter ‚Werkzeuge‘ wartet das Metronom mit Unterteilungen, Shuffle, Gap-Klick, speicherbaren Profilen und vier Klick-Sounds (Standard, Woodblock, Cowbell & Rimshot)!“" },
@@ -912,7 +976,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Потрібен точний пульс? У вкладці «Інструменти» є метроном із поділами, шафлом, пропуском долей, збереженими профілями й чотирма звуками кліку (Стандартний, Вудблок, Ковбел і Рімшот)!»" },
     ur: { cat: "مشورہ", text: "«مضبوط تال کی ضرورت ہے؟ ‹اوزار› ٹیب میں سب ڈویژنز، شفل، گیپ کلک، محفوظ ہونے والے پروفائلز اور چار کلک آوازوں (معیاری، ووڈ بلاک، کاؤ بیل اور رِم شاٹ) والا میٹرونوم موجود ہے!»" },
     tr: { cat: "İpucu", text: "“Sağlam bir tempo arkadaşı mı arıyorsun? ‘Araçlar’ sekmesindeki Metronom seni alt bölümler, shuffle, boşluklu klik, kayıtlı profiller ve dört klik sesiyle (Standart, Woodblock, Cowbell ve Rimshot) bekliyor!”" },
-    ar: { cat: "نصيحة", text: "«تبحث عن إيقاع ثابت؟ في تبويب «الأدوات» ينتظرك المترونوم مع التقسيمات والـ Shuffle وفجوات النقر والملفات المحفوظة وأربعة أصوات نقر!»" }
+    ar: { cat: "نصيحة", text: "«تبحث عن إيقاع ثابت؟ في تبويب «الأدوات» ينتظرك المترونوم مع التقسيمات والـ Shuffle وفجوات النقر والملفات المحفوظة وأربعة أصوات نقر!»" },
+    sv: { cat: "Tips", text: "”Behöver du en stadig groovekompis? Under ’Verktyg’ finns metronomen med underdelningar, shuffle, tysta takter, sparade profiler och fyra klickljud!”" }
   },
   {
     de: { cat: "Tipp", text: "„Beim ‚Akkorde lesen‘ im Notenbereich erkennst du gestapelte Akkorde direkt als Kacheln – von Dur und Moll bis zu E7, Esus4 und ihren Umkehrungen!“" },
@@ -926,7 +991,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У вправі «Читання акордів» у розділі Нотної грамоти розпізнавай накладені акорди на картках вибору — від мажору й мінору до E7, Esus4 та обернень!»" },
     ur: { cat: "مشورہ", text: "«نوٹیشن کے ‹کارڈز پڑھنا› حصے میں اسٹاف پر تہہ دار کارڈز کو سیدھا آپشن ٹائلز پر پہچانیں — میجر اور مائنر سے لے کر E7، Esus4 اور انورژنز تک!»" },
     tr: { cat: "İpucu", text: "“Nota bölümündeki ‘Akor Okuma’da üst üste dizilmiş akorları doğrudan seçenek kartlarıyla tanırsın — majör ve minör üçlü akorlardan E7, Esus4 ve çevrimlerine kadar!”" },
-    ar: { cat: "نصيحة", text: "«في «قراءة التآلفات» بقسم التدوين، تميّز التآلفات المتراكبة مباشرة كبطاقات — من الكبير والصغير حتى E7 وEsus4 وانقلاباتها!»" }
+    ar: { cat: "نصيحة", text: "«في «قراءة التآلفات» بقسم التدوين، تميّز التآلفات المتراكبة مباشرة كبطاقات — من الكبير والصغير حتى E7 وEsus4 وانقلاباتها!»" },
+    sv: { cat: "Tips", text: "”I ’Läsa ackord’ under Notation jämför du staplade ackord på svarsplattor – från dur- och molltreklanger till E7, Esus4 och omvändningar!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Was unterscheidet eine reine Sinuskurve vom warmen Klavier? Im Modul ‚Physik & Klang‘ hörst und siehst du im Frequenzspektrum, wie Obertöne jede Klangfarbe prägen!“" },
@@ -940,7 +1006,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Чим чиста синусоїда відрізняється від теплого звучання фортепіано? У модулі «Фізика і звук» почуєш і побачиш у частотному спектрі, як обертони формують кожен тембр!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ہموار سائن ویو اور گرم پیانو کے سُر میں کیا فرق ہے؟ ‹فزکس اور آواز› میں سنیں اور فریکوئنسی اسپیکٹرم میں دیکھیں کہ اوورٹونز ہر ساز کا رنگ کیسے بناتے ہیں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Saf bir sinüs dalgasını sıcak bir piyano sesinden ayıran nedir? ‘Fizik ve Ses’ modülünde doğuşkanların her tınıyı nasıl şekillendirdiğini frekans spektrumunda hem duy hem gör!”" },
-    ar: { cat: "هل تعلم؟", text: "«ما الذي يميّز موجة جيبية نقية عن نغمة بيانو دافئة؟ في وحدة «الفيزياء والصوت» تسمع وترى في الطيف الترددي كيف تصوغ التوافقيات كل لون صوتي!»" }
+    ar: { cat: "هل تعلم؟", text: "«ما الذي يميّز موجة جيبية نقية عن نغمة بيانو دافئة؟ في وحدة «الفيزياء والصوت» تسمع وترى في الطيف الترددي كيف تصوغ التوافقيات كل لون صوتي!»" },
+    sv: { cat: "Visste du?", text: "”Vad skiljer en slät sinusvåg från en varm pianoton? I ’Fysik och klang’ hör och ser du hur övertonerna formar varje klangfärg!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Spürst du beim Hören deiner Lieblingsmusik schon einen Unterschied – wie du Bassläufe, Akkordfarben oder kleine Intervalle plötzlich viel bewusster wahrnimmst?“" },
@@ -954,7 +1021,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Чи відчуваєш ти вже різницю у сприйнятті своєї улюбленої музики — як басові лінії, барви акордів чи інтервали раптом звучать значно усвідомленіше?»" },
     ur: { cat: "حوصلہ افزائی", text: "«کیا آپ کو اپنی پسندیدہ موسیقی سنتے وقت اب اپنی سمجھ میں فرق محسوس ہوتا ہے — جیسے باس لائنز، کارڈز کے رنگ اور وقفے پہلے سے کہیں زیادہ واضح سنائی دینے لگے ہوں؟»" },
     tr: { cat: "Motivasyon", text: "“Sevdiğin müzikleri dinlerken şimdiden bir fark hissediyor musun — bas yürüyüşlerini, akor renklerini veya küçük aralıkları birdenbire çok daha bilinçli fark etmek gibi?”" },
-    ar: { cat: "تشجيع", text: "«هل بدأت تشعر بفرق عند الاستماع لموسيقاك المفضلة — فتلتقط خطوط الباص وألوان التآلفات والمسافات الصغيرة بوضوح جديد تماماً؟»" }
+    ar: { cat: "تشجيع", text: "«هل بدأت تشعر بفرق عند الاستماع لموسيقاك المفضلة — فتلتقط خطوط الباص وألوان التآلفات والمسافات الصغيرة بوضوح جديد تماماً؟»" },
+    sv: { cat: "Uppmuntran", text: "”Märker du redan skillnad när du lyssnar på din favoritmusik – att basgångar, ackordfärger och små intervall hörs med helt ny klarhet?”" }
   },
   {
     de: { cat: "Tipp", text: "„Wenn bei den Akkord-Arpeggien die Töne nacheinander erklingen, lausche vor allem auf die Terzen dazwischen – ob klein oder groß verrät dir sofort das Herz des Akkords!“" },
@@ -968,7 +1036,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Коли в акордових арпеджіо звуки лунають один за одним, дослухайся насамперед до терцій між ними — мала чи велика одразу підкаже серце акорду!»" },
     ur: { cat: "مشورہ", text: "«جب کارڈ آرپیجیو میں سُر ایک کے بعد ایک بجتے ہیں تو خاص طور پر ان کے درمیان تِیسرے سُروں (تھرڈز) کو غور سے سنیں — چھوٹا یا بڑا تِیسرا فوراً کارڈ کا اصل رنگ بتا دیتا ہے!»" },
     tr: { cat: "İpucu", text: "“Akor arpejlerinde sesler art arda çalarken özellikle aradaki üçlülere kulak ver — küçük mü büyük mü olduğu sana akorun kalbini hemen ele verir!”" },
-    ar: { cat: "نصيحة", text: "«عندما تُعزف نغمات الأربيجيو بالتتابع، أنصت خصوصاً للمسافات الثالثة بينها — صغيرة كانت أم كبيرة، فهي تكشف قلب التآلف فوراً!»" }
+    ar: { cat: "نصيحة", text: "«عندما تُعزف نغمات الأربيجيو بالتتابع، أنصت خصوصاً للمسافات الثالثة بينها — صغيرة كانت أم كبيرة، فهي تكشف قلب التآلف فوراً!»" },
+    sv: { cat: "Tips", text: "”När ackordtoner rullar fram en i taget, lyssna särskilt efter terserna emellan – liten eller stor avslöjar genast ackordets hjärta!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Psst… hast du in den Einstellungen schon das Metal-Theme ausprobiert? Gerüchten zufolge wirft sich Lauscher dafür heimlich in Nieten-Kutte, schnappt sich eine E-Gitarre und wird richtig rockig!“" },
@@ -982,7 +1051,8 @@ registerColocatedQuotes([
     uk: { cat: "Чи знаєш ти?", text: "«Тсс… ти вже пробував тему Metal у налаштуваннях? Подейкують, що Lauscher потай одягає жилетку із заклепками, хапає електрогітару й перетворюється на справжню рок-зірку!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«چپکے سے بتاؤں… کیا آپ نے سیٹنگز میں Metal تھیم آزمائی ہے؟ سنا ہے اس میں Lauscher خفیہ طور پر اسٹڈڈ جیکٹ پہن کر الیکٹرک گٹار اٹھا لیتا ہے اور مکمل راک اسٹار بن جاتا ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Şşşt… Ayarlar'daki Metal temasını denedin mi? Söylentilere göre Lauscher bunun için gizlice zımbalı yeleğini giyip elektro gitarını kapıyor ve tam bir rock yıldızına dönüşüyor!”" },
-    ar: { cat: "هل تعلم؟", text: "«هل جرّبت سمة Metal في الإعدادات بعد؟ يُشاع أن Lauscher يرتدي سراً سترة الروك ويلتقط جيتاراً كهربائياً ليعيش أجواء الحفلة!»" }
+    ar: { cat: "هل تعلم؟", text: "«هل جرّبت سمة Metal في الإعدادات بعد؟ يُشاع أن Lauscher يرتدي سراً سترة الروك ويلتقط جيتاراً كهربائياً ليعيش أجواء الحفلة!»" },
+    sv: { cat: "Visste du?", text: "”Psst … har du provat temat Metal i inställningarna? Det ryktas att Lauschebär i smyg drar på sig nitväst, tar en elgitarr och blir rockstjärna!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Tipp mich hier oben ruhig mal an – ich habe ein ganzes Repertoire neuer Posen einstudiert und wechsle zwischendurch auch ganz von allein meine Stimmung!“" },
@@ -996,7 +1066,8 @@ registerColocatedQuotes([
     uk: { cat: "Чи знаєш ти?", text: "«Сміливо торкнися мене тут угорі — я відрепетирував цілий репертуар нових поз і навіть сам час від часу змінюю настрій!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«اوپر مجھ پر بے جھجک ٹیپ کریں — میں نے نئے پوز کا پورا خزانہ تیار کیا ہے اور کبھی کبھار خود بھی اپنا موڈ بدل لیتا ہوں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Yukarıda bana dokunmaktan çekinme — yepyeni pozlardan oluşan bir repertuvar çalıştım, hatta arada kendiliğimden ruh halimi bile değiştiriyorum!”" },
-    ar: { cat: "هل تعلم؟", text: "«اضغط عليّ هنا في الأعلى — لقد تدربت على مجموعة كاملة من الوضعيات الجديدة، وأغيّر مزاجي تلقائياً من حين لآخر!»" }
+    ar: { cat: "هل تعلم؟", text: "«اضغط عليّ هنا في الأعلى — لقد تدربت على مجموعة كاملة من الوضعيات الجديدة، وأغيّر مزاجي تلقائياً من حين لآخر!»" },
+    sv: { cat: "Visste du?", text: "”Tryck gärna på mig här uppe – jag har repeterat en hel rad nya poser och byter till och med humör på egen hand ibland!”" }
   },
   {
     de: { cat: "Tipp", text: "„Schon das Nashville-Zahlensystem bei den Werkzeugen entdeckt? Mit Ziffern statt festen Akkordnamen denkst du in jeder Tonart flexibel – inklusive Kapodaster-Übersetzer für Gitarre!“" },
@@ -1010,7 +1081,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Вже бачив систему цифр Нешвілла в Інструментах? Мислення цифрами замість жорстких назв акордів дає свободу в будь-якій тональності — ще й із перекладачем каподастра для гітари!»" },
     ur: { cat: "مشورہ", text: "«کیا آپ نے ٹولز میں نیش وِل نمبر سسٹم دیکھ لیا؟ فکسڈ کورڈ ناموں کے بجائے ہندسوں میں سوچنا ہر کی میں آسانی دیتا ہے — اور ساتھ گٹار کیپو ٹرانسلیٹر بھی موجود ہے!»" },
     tr: { cat: "İpucu", text: "“Araçlar'daki Nashville Sayı Sistemi'ni keşfettin mi? Sabit akor adları yerine rakamlarla düşünerek her tonda esnek hareket edebilirsin — gitar için kapo çeviricisi de dahil!”" },
-    ar: { cat: "نصيحة", text: "«هل اكتشفت نظام أرقام ناشفيل في الأدوات؟ بالتفكير بالأرقام بدلاً من أسماء التآلفات الثابتة تتنقل بمرونة بين أي طبقة — مع مترجم كابو للجيتار!»" }
+    ar: { cat: "نصيحة", text: "«هل اكتشفت نظام أرقام ناشفيل في الأدوات؟ بالتفكير بالأرقام بدلاً من أسماء التآلفات الثابتة تتنقل بمرونة بين أي طبقة — مع مترجم كابو للجيتار!»" },
+    sv: { cat: "Tips", text: "”Har du hittat Nashville-systemet under Verktyg? Med siffror i stället för fasta ackordnamn rör du dig fritt mellan tonarter – med capohjälp för gitarr!”" }
   },
   {
     de: { cat: "Tipp", text: "„Wusstest du, dass dein Trainings-Schwerpunkt im Konto direkt die passenden Übungskacheln hier auf der Startseite für dich hervorhebt?“" },
@@ -1024,7 +1096,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Знаєш, що обраний фокус тренувань у твоєму профілі автоматично підсвічує відповідні картки вправ просто тут, на головному екрані?»" },
     ur: { cat: "مشورہ", text: "«کیا آپ جانتے ہیں کہ اکاؤنٹ میں منتخب کردہ ٹریننگ فوکس ہوم اسکرین پر متعلقہ مشقوں کے کارڈز کو خودبخود نمایاں کر دیتا ہے؟»" },
     tr: { cat: "İpucu", text: "“Hesap bölümündeki çalışma odağının, ana sayfadaki ilgili alıştırma kartlarını senin için otomatik olarak öne çıkardığını biliyor muydun?”" },
-    ar: { cat: "نصيحة", text: "«هل تعلم أن محور التدريب الذي تختاره في حسابك يُبرز تلقائياً بطاقات التمارين المناسبة هنا على الشاشة الرئيسية؟»" }
+    ar: { cat: "نصيحة", text: "«هل تعلم أن محور التدريب الذي تختاره في حسابك يُبرز تلقائياً بطاقات التمارين المناسبة هنا على الشاشة الرئيسية؟»" },
+    sv: { cat: "Tips", text: "”Visste du att ditt övningsfokus i kontot automatiskt lyfter fram rätt övningskort här på startsidan?”" }
   },
   {
     de: { cat: "Tipp", text: "„Im Metronom leuchtet jede Zählzeit live auf – perfekt, um auch krumme Takte wie 5/4 oder 7/8 nicht nur zu hören, sondern richtig zu sehen!“" },
@@ -1038,7 +1111,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У метрономі кожна доля підсвічується наживо — ідеально, щоб непарні розміри на кшталт 5/4 чи 7/8 не лише чути, а й чітко бачити!»" },
     ur: { cat: "مشورہ", text: "«میٹرونوم میں ہر بیٹ لائیو روشن ہوتی ہے — تاکہ 5/4 یا 7/8 جیسے غیر معمولی تال نہ صرف سنے بلکہ صاف دیکھے بھی جا سکیں!»" },
     tr: { cat: "İpucu", text: "“Metronomda her vuruş canlı olarak yanar — 5/4 veya 7/8 gibi aksak ölçüleri sadece duymakla kalmayıp net biçimde görmek için de harika!”" },
-    ar: { cat: "نصيحة", text: "«في المترونوم يضيء كل عدّ مباشرة — مثالي ليس فقط لسماع الأوزان المركّبة مثل 5/4 أو 7/8 بل لرؤيتها بوضوح أيضاً!»" }
+    ar: { cat: "نصيحة", text: "«في المترونوم يضيء كل عدّ مباشرة — مثالي ليس فقط لسماع الأوزان المركّبة مثل 5/4 أو 7/8 بل لرؤيتها بوضوح أيضاً!»" },
+    sv: { cat: "Tips", text: "”I metronomen lyser varje slag upp live – perfekt för att se udda taktarter som 5/4 och 7/8 lika tydligt som du hör dem!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Echte Musiker spielen nie wie ein kalter Computer: Winzige Millisekunden Unterschied zwischen den Tönen machen einen Akkord erst warm und lebendig.“" },
@@ -1052,7 +1126,8 @@ registerColocatedQuotes([
     uk: { cat: "Чи знаєш ти?", text: "«Справжні музиканти ніколи не грають як холодний комп’ютер: крихітні мілісекунди різниці між звуками роблять акорд теплим і живим.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«اصلی موسیقار کبھی ٹھنڈی مشین کی طرح نہیں بجاتے: سُروں کے درمیان چند ملی سیکنڈ کا باریک فرق ہی کارڈ میں جان اور گرماہٹ پیدا کرتا ہے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Gerçek müzisyenler asla soğuk bir bilgisayar gibi çalmaz: sesler arasındaki küçücük milisaniye farkları bir akoru sıcak ve canlı kılar.”" },
-    ar: { cat: "هل تعلم؟", text: "«الموسيقيون الحقيقيون لا يعزفون كآلة باردة: فروق ضئيلة ببضعة مللي ثانية بين نغمات التآلف هي ما يمنح الموسيقى دفئها وحياتها.»" }
+    ar: { cat: "هل تعلم؟", text: "«الموسيقيون الحقيقيون لا يعزفون كآلة باردة: فروق ضئيلة ببضعة مللي ثانية بين نغمات التآلف هي ما يمنح الموسيقى دفئها وحياتها.»" },
+    sv: { cat: "Visste du?", text: "”Riktiga musiker spelar aldrig som en kall maskin – pyttesmå tidsskillnader mellan ackordtonerna får musiken att andas och leva.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Fünf entspannte Minuten am Morgen wirken oft Wunder fürs Gehör – dein Gehirn sortiert die neuen Klänge danach ganz nebenbei im Hintergrund weiter.“" },
@@ -1066,7 +1141,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«П’ять спокійних хвилин зранку творять дива для слуху — мозок потім непомітно розкладає нові звучання по поличках у фоновому режимі.»" },
     ur: { cat: "حوصلہ افزائی", text: "«صبح کے پانچ پُرسکون منٹ سماعت کے لیے کمال کر دیتے ہیں — پھر آپ کا دماغ سارا دن پسِ پردہ ان نئی آوازوں کو ترتیب دیتا رہتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Sabahları beş dakikalık rahat bir çalışma kulakların için harikalar yaratır — beynin gün boyu arka planda o yeni tınıları sessizce düzenlemeye devam eder.”" },
-    ar: { cat: "تشجيع", text: "«خمس دقائق هادئة في الصباح تصنع العجائب لأذنك — يواصل دماغك بعدها فرز الأصوات الجديدة بهدوء في الخلفية طوال اليوم.»" }
+    ar: { cat: "تشجيع", text: "«خمس دقائق هادئة في الصباح تصنع العجائب لأذنك — يواصل دماغك بعدها فرز الأصوات الجديدة بهدوء في الخلفية طوال اليوم.»" },
+    sv: { cat: "Uppmuntran", text: "”Fem lugna minuter på morgonen gör underverk för öronen – hjärnan sorterar de nya klangerna i bakgrunden hela dagen.”" }
   },
   {
     de: { cat: "Tipp", text: "„Summ einen Ton ruhig einmal kurz nach – so prägt er sich viel tiefer ein, ganz egal, wie perfekt oder schräg deine Stimme dabei klingt!“" },
@@ -1080,7 +1156,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Наспівай ноту бодай раз — вона закарбується значно глибше, і зовсім не важливо, наскільки ідеально чи хитко звучить голос!»" },
     ur: { cat: "مشورہ", text: "«کسی سُر کو بس ایک بار ہلکے سے گنگنا لیں — وہ کہیں زیادہ گہرائی سے یاد رہتا ہے، چاہے آپ کی آواز کتنی ہی سادہ یا لرزتی ہوئی کیوں نہ ہو!»" },
     tr: { cat: "İpucu", text: "“Bir sesi bir kez kısaca mırıldan — sesin ne kadar kusursuz ya da detone çıkarsa çıksın, aklında çok daha derin yer eder!”" },
-    ar: { cat: "نصيحة", text: "«همهم بالنغمة ولو مرة واحدة — ستترسخ في ذاكرتك بعمق أكبر بكثير، مهما بدا صوتك مثالياً أو متردداً!»" }
+    ar: { cat: "نصيحة", text: "«همهم بالنغمة ولو مرة واحدة — ستترسخ في ذاكرتك بعمق أكبر بكثير، مهما بدا صوتك مثالياً أو متردداً!»" },
+    sv: { cat: "Tips", text: "”Nynna efter en ton bara en gång – den fastnar mycket djupare i minnet, oavsett om rösten är säker eller darrig!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Viele Profis nutzen noch nach Jahrzehnten kleine Liedanfänge im Kopf als Intervall-Eselsbrücke – im Wissensbereich findest du unsere liebsten Merkhilfen dazu!“" },
@@ -1094,7 +1171,8 @@ registerColocatedQuotes([
     uk: { cat: "Чи знаєш ти?", text: "«Навіть через десятиліття практики багато профі тримають у голові відомі початки мелодій як підказки для інтервалів — найкращі мнемоніки чекають у розділі Знання!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«دہائیوں کے تجربے کے بعد بھی بہت سے ماہر موسیقار وقفوں کے لیے مشہور گانوں کے ابتدائی سُر یاد رکھتے ہیں — بہترین یادداشتی گر علم کے حصے میں موجود ہیں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Pek çok profesyonel müzisyen onlarca yıl sonra bile aralıkları hatırlamak için ünlü şarkı başlangıçlarını kullanır — Bilgi bölümünde en sevdiğimiz hafıza yardımcılarını bulabilirsin!”" },
-    ar: { cat: "هل تعلم؟", text: "«حتى بعد عقود من الخبرة، لا يزال كثير من المحترفين يستخدمون مطالع أغانٍ شهيرة كمرجع للمسافات — ستجد أفضلها في قسم المعرفة!»" }
+    ar: { cat: "هل تعلم؟", text: "«حتى بعد عقود من الخبرة، لا يزال كثير من المحترفين يستخدمون مطالع أغانٍ شهيرة كمرجع للمسافات — ستجد أفضلها في قسم المعرفة!»" },
+    sv: { cat: "Visste du?", text: "”Även efter årtionden i yrket har många proffs kända låtbörjningar i huvudet som intervallankare – kolla in våra minnesknep i kunskapsdelen!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Ohren gespitzt, Schultern locker, einmal tief durchatmen – los geht’s auf eine kleine Klangreise!“" },
@@ -1108,7 +1186,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Вушка нашорошені, плечі розслаблені, один глибокий вдих — вирушаємо у невелику звукову подорож!»" },
     ur: { cat: "خوش آمدید", text: "«کان چوکنے، کندھے ڈھیلے، ایک گہرا سانس — چلیں ایک چھوٹے سے سُریلے سفر پر نکلتے ہیں!»" },
     tr: { cat: "Hoş Geldin", text: "“Kulaklar açık, omuzlar rahat, derin bir nefes — küçük bir ses yolculuğuna çıkıyoruz!”" },
-    ar: { cat: "أهلاً بك", text: "«أذنان صاغيتان، كتفان مسترخيان، ونفس عميق واحد — هيا ننطلق في رحلة صوتية ممتعة!»" }
+    ar: { cat: "أهلاً بك", text: "«أذنان صاغيتان، كتفان مسترخيان، ونفس عميق واحد — هيا ننطلق في رحلة صوتية ممتعة!»" },
+    sv: { cat: "Välkommen", text: "”Öronen på helspänn, axlarna ner, ett djupt andetag – nu ger vi oss ut på ett litet klangäventyr!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Gehörbildung ist wie Muskeln im Zeitlupentempo: Man merkt es nicht nach einer Minute, aber eines Tages hörst du plötzlich jeden Akkordwechsel im Radio heraus!“" },
@@ -1122,7 +1201,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Розвиток слуху схожий на тренування м’язів у сповільненій зйомці: за хвилину непомітно, а одного дня ти раптом чуєш кожну зміну акорду по радіо!»" },
     ur: { cat: "حوصلہ افزائی", text: "«سماعت کی تربیت آہستہ آہستہ مضبوط ہونے والے پٹھوں جیسی ہے: ایک منٹ میں فرق نہیں لگتا، لیکن ایک دن اچانک ریڈیو پر ہر کارڈ تبدیلی صاف سنائی دینے لگتی ہے!»" },
     tr: { cat: "Motivasyon", text: "“Kulak eğitimi ağır çekimde kas geliştirmek gibidir: bir dakika sonra fark etmezsin ama bir gün radyodaki her akor değişimini birdenbire duymaya başlarsın!”" },
-    ar: { cat: "تشجيع", text: "«تدريب الأذن يشبه بناء العضلات بالحركة البطيئة: لا تلاحظه بعد دقيقة، لكن يوماً ما ستسمع فجأة كل تغيير تآلف في الراديو!»" }
+    ar: { cat: "تشجيع", text: "«تدريب الأذن يشبه بناء العضلات بالحركة البطيئة: لا تلاحظه بعد دقيقة، لكن يوماً ما ستسمع فجأة كل تغيير تآلف في الراديو!»" },
+    sv: { cat: "Uppmuntran", text: "”Gehörsträning är som styrketräning i slow motion: efter en minut märks knappt något, men en dag hör du plötsligt varje ackordbyte på radion!”" }
   },
   {
     de: { cat: "Willkommen", text: "„Schön, dass du wieder reinschaust! Ein paar Töne zum Aufwärmen, und deine Ohren sind sofort wieder im Spiel.“" },
@@ -1136,7 +1216,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Радий, що ти знову тут! Кілька нот для розминки — і твої вуха одразу знову в грі.»" },
     ur: { cat: "خوش آمدید", text: "«دوبارہ آپ کو دیکھ کر خوشی ہوئی! چند سُر وارم اپ کے لیے، اور آپ کے کان فوراً پھر سے تیار۔»" },
     tr: { cat: "Hoş Geldin", text: "“Yeniden uğramana sevindim! Isınmak için birkaç ses, ve kulakların hemen yeniden oyunda.”" },
-    ar: { cat: "أهلاً بك", text: "«سعيد برؤيتك مجدداً! بضع نغمات للإحماء، وتعود أذناك فوراً إلى اللعب.»" }
+    ar: { cat: "أهلاً بك", text: "«سعيد برؤيتك مجدداً! بضع نغمات للإحماء، وتعود أذناك فوراً إلى اللعب.»" },
+    sv: { cat: "Välkommen", text: "”Vad roligt att se dig igen! Några uppvärmningstoner och dina öron är genast med i matchen.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Heute ist ein guter Tag für Musik. Wonach ist dir: Rhythmus, Akkorde oder ein bisschen Theorie?“" },
@@ -1150,7 +1231,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Сьогодні гарний день для музики. Чого хочеться: ритму, акордів чи трохи теорії?»" },
     ur: { cat: "خوش آمدید", text: "«آج موسیقی کے لیے اچھا دن ہے۔ کس چیز کا موڈ ہے: ردم، کارڈز یا تھوڑی سی تھیوری؟»" },
     tr: { cat: "Hoş Geldin", text: "“Bugün müzik için güzel bir gün. Canın ne istiyor: ritim, akorlar ya da biraz teori?”" },
-    ar: { cat: "أهلاً بك", text: "«اليوم يوم جميل للموسيقى. ما الذي تميل إليه: الإيقاع، التآلفات أم قليل من النظرية؟»" }
+    ar: { cat: "أهلاً بك", text: "«اليوم يوم جميل للموسيقى. ما الذي تميل إليه: الإيقاع، التآلفات أم قليل من النظرية؟»" },
+    sv: { cat: "Välkommen", text: "”I dag är en bra dag för musik. Vad är du sugen på: rytm, ackord eller lite teori?”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Musikalisches Hören ist kein Talent, das man hat oder nicht – es ist eine Fähigkeit, die mit jeder Runde ein Stück wächst.“" },
@@ -1164,7 +1246,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Музичний слух — не талант, який або є, або немає, а навичка, що трохи зростає з кожним заняттям.»" },
     ur: { cat: "حوصلہ افزائی", text: "«موسیقی کو سننے کی صلاحیت کوئی ایسا تحفہ نہیں جو ہو یا نہ ہو — یہ ایک مہارت ہے جو ہر مشق کے ساتھ تھوڑی بڑھتی ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Müzikal kulak ya olan ya olmayan bir yetenek değildir — her turda biraz daha gelişen bir beceridir.”" },
-    ar: { cat: "تشجيع", text: "«الأذن الموسيقية ليست موهبة إما أن تملكها أو لا — بل مهارة تنمو قليلاً مع كل جولة.»" }
+    ar: { cat: "تشجيع", text: "«الأذن الموسيقية ليست موهبة إما أن تملكها أو لا — بل مهارة تنمو قليلاً مع كل جولة.»" },
+    sv: { cat: "Uppmuntran", text: "”Musikaliskt lyssnande är ingen talang man har eller saknar – det är en färdighet som växer lite för varje runda.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Heute will nichts klappen? Ganz normal! Ohren haben Tagesform – morgen klingt dieselbe Aufgabe oft schon viel klarer.“" },
@@ -1178,7 +1261,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Сьогодні нічого не виходить? Це цілком нормально! У вух теж бувають різні дні — завтра те саме завдання часто звучатиме значно ясніше.»" },
     ur: { cat: "حوصلہ افزائی", text: "«آج کچھ ٹھیک نہیں ہو رہا؟ بالکل عام بات ہے! کانوں کا بھی اپنا دن ہوتا ہے — کل یہی مشق اکثر کہیں زیادہ صاف سنائی دیتی ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Bugün hiçbir şey olmuyor mu? Çok normal! Kulakların da iyi ve kötü günleri olur — yarın aynı alıştırma çoğu zaman çok daha net gelir.”" },
-    ar: { cat: "تشجيع", text: "«لا شيء ينجح اليوم؟ هذا طبيعي تماماً! للأذن أيام جيدة وأخرى أقل — غداً سيبدو التمرين نفسه أوضح بكثير غالباً.»" }
+    ar: { cat: "تشجيع", text: "«لا شيء ينجح اليوم؟ هذا طبيعي تماماً! للأذن أيام جيدة وأخرى أقل — غداً سيبدو التمرين نفسه أوضح بكثير غالباً.»" },
+    sv: { cat: "Uppmuntran", text: "”Funkar ingenting i dag? Helt normalt! Öron har bra och dåliga dagar – i morgon låter samma uppgift ofta mycket klarare.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Vergleich dich nicht mit anderen, sondern mit dir von letzter Woche – genau da hört man den Fortschritt.“" },
@@ -1192,7 +1276,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Не порівнюй себе з іншими — порівнюй із собою минулого тижня. Саме там чути прогрес.»" },
     ur: { cat: "حوصلہ افزائی", text: "«خود کا دوسروں سے موازنہ نہ کریں، بلکہ پچھلے ہفتے والے خود سے کریں — ترقی وہیں سنائی دیتی ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Kendini başkalarıyla değil, geçen haftaki hâlinle karşılaştır — ilerlemeyi tam orada duyarsın.”" },
-    ar: { cat: "تشجيع", text: "«لا تقارن نفسك بالآخرين، بل بنفسك في الأسبوع الماضي — هناك بالضبط تسمع التقدم.»" }
+    ar: { cat: "تشجيع", text: "«لا تقارن نفسك بالآخرين، بل بنفسك في الأسبوع الماضي — هناك بالضبط تسمع التقدم.»" },
+    sv: { cat: "Uppmuntran", text: "”Jämför dig inte med andra – jämför dig med dig själv förra veckan. Där hörs framstegen.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Ein Akkord klingt für dich noch wie der andere? Spiel beide abwechselnd und beschreib sie mit einem Wort – ‚hell‘, ‚traurig‘, ‚schwebend‘. Gefühle merkt sich das Ohr besser als Namen.“" },
@@ -1206,7 +1291,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Два акорди досі звучать однаково? Зіграй їх по черзі й опиши кожен одним словом — „світлий“, „сумний“, „завислий“. Вухо краще пам’ятає відчуття, ніж назви.»" },
     ur: { cat: "حوصلہ افزائی", text: "«دو کارڈز ابھی ایک جیسے لگتے ہیں؟ انہیں باری باری بجائیں اور ہر ایک کو ایک لفظ میں بیان کریں — ‹روشن›، ‹اداس›، ‹تیرتا ہوا›۔ کان ناموں سے زیادہ احساسات یاد رکھتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“İki akor sana hâlâ aynı mı geliyor? Onları art arda çal ve her birini tek kelimeyle anlat — ‘parlak’, ‘hüzünlü’, ‘havada asılı’. Kulak isimlerden çok hisleri hatırlar.”" },
-    ar: { cat: "تشجيع", text: "«لا يزال تآلفان يبدوان متشابهين؟ اعزفهما بالتناوب وصِف كلاً منهما بكلمة واحدة — ‹مشرق›، ‹حزين›، ‹معلّق›. الأذن تتذكر المشاعر أفضل من الأسماء.»" }
+    ar: { cat: "تشجيع", text: "«لا يزال تآلفان يبدوان متشابهين؟ اعزفهما بالتناوب وصِف كلاً منهما بكلمة واحدة — ‹مشرق›، ‹حزين›، ‹معلّق›. الأذن تتذكر المشاعر أفضل من الأسماء.»" },
+    sv: { cat: "Uppmuntran", text: "”Låter två ackord fortfarande lika? Spela dem efter varandra och beskriv vart och ett med ett ord – ’ljust’, ’sorgset’, ’svävande’. Örat minns känslor bättre än namn.”" }
   },
   {
     de: { cat: "Tipp", text: "„Klingt deine Gitarre schief? Der Tuner unter ‚Werkzeuge‘ zeigt dir per Mikrofon live, ob eine Saite zu hoch oder zu tief ist – bis auf den Cent genau.“" },
@@ -1220,7 +1306,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Гітара звучить фальшиво? Тюнер в Інструментах слухає через мікрофон і в реальному часі показує, чи струна зависока чи занизька — з точністю до цента.»" },
     ur: { cat: "مشورہ", text: "«گٹار بے سُرا لگ رہا ہے؟ اوزار میں ٹیونر مائیکروفون سے سن کر فوراً بتاتا ہے کہ تار اونچا ہے یا نیچا — ایک سینٹ تک درست۔»" },
     tr: { cat: "İpucu", text: "“Gitarın akortsuz mu geliyor? Araçlar’daki Akort Aleti mikrofonla dinler ve bir telin tiz mi pes mi olduğunu canlı gösterir — sent hassasiyetinde.”" },
-    ar: { cat: "نصيحة", text: "«جيتارك نشاز؟ الموالِف في ‹الأدوات› يستمع عبر الميكروفون ويُظهر مباشرةً إن كان الوتر مرتفعاً أو منخفضاً — بدقة السِّنت.»" }
+    ar: { cat: "نصيحة", text: "«جيتارك نشاز؟ الموالِف في ‹الأدوات› يستمع عبر الميكروفون ويُظهر مباشرةً إن كان الوتر مرتفعاً أو منخفضاً — بدقة السِّنت.»" },
+    sv: { cat: "Tips", text: "”Låter gitarren konstigt? Stämapparaten under Verktyg lyssnar genom mikrofonen och visar live om en sträng är för hög eller för låg – på centen när.”" }
   },
   {
     de: { cat: "Tipp", text: "„Kapo im 3. Bund, aber das Lied steht in Es-Dur? Der Kapodaster-Übersetzer verrät dir sofort, dass du einfach C-Dur-Griffe spielen kannst.“" },
@@ -1234,7 +1321,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Каподастр на 3-му ладу, а пісня в мі-бемоль мажорі? Перекладач каподастра одразу підкаже, що можна просто грати аплікатури до мажору.»" },
     ur: { cat: "مشورہ", text: "«کیپو تیسرے فریٹ پر ہے مگر گانا E♭ میجر میں ہے؟ کیپو ٹرانسلیٹر فوراً بتا دیتا ہے کہ آپ بس C میجر کی شکلیں بجا سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Kapo 3. perdede ama şarkı Mi♭ majörde mi? Kapo Çevirici, sadece Do majör tutuşlarıyla çalabileceğini hemen söyler.”" },
-    ar: { cat: "نصيحة", text: "«الكابو على الدستان الثالث لكن الأغنية في مي♭ الكبير؟ مترجم الكابو يخبرك فوراً أنه يكفيك عزف أشكال دو الكبير.»" }
+    ar: { cat: "نصيحة", text: "«الكابو على الدستان الثالث لكن الأغنية في مي♭ الكبير؟ مترجم الكابو يخبرك فوراً أنه يكفيك عزف أشكال دو الكبير.»" },
+    sv: { cat: "Tips", text: "”Capo på band 3 men låten går i Ess-dur? Capoöversättaren visar direkt att du kan spela helt vanliga C-durgrepp.”" }
   },
   {
     de: { cat: "Tipp", text: "„Im Griffbrett unter ‚Werkzeuge‘ findest du jeden Gitarrenakkord in allen Lagen – und siehst, wie eine Tonleiter quer über den Hals wandert.“" },
@@ -1248,7 +1336,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Гриф гітари в Інструментах показує кожен акорд у всіх позиціях — і те, як гама мандрує всім грифом.»" },
     ur: { cat: "مشورہ", text: "«اوزار میں گٹار فریٹ بورڈ ہر کارڈ کو تمام پوزیشنز میں دکھاتا ہے — اور یہ بھی کہ اسکیل پوری گردن پر کیسے پھیلتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Araçlar’daki Gitar Klavyesi her akoru tüm pozisyonlarda gösterir — ve bir dizinin sapın üzerinde nasıl ilerlediğini.”" },
-    ar: { cat: "نصيحة", text: "«‹رقبة الجيتار› في الأدوات تعرض كل تآلف في جميع الأوضاع — وكيف ينتقل السلّم الموسيقي على طول الرقبة.»" }
+    ar: { cat: "نصيحة", text: "«‹رقبة الجيتار› في الأدوات تعرض كل تآلف في جميع الأوضاع — وكيف ينتقل السلّم الموسيقي على طول الرقبة.»" },
+    sv: { cat: "Tips", text: "”Greppbrädan under Verktyg visar alla gitarrackord i alla lägen – och hur en skala vandrar över hela halsen.”" }
   },
   {
     de: { cat: "Tipp", text: "„Lust, einfach mal draufloszuspielen? Im ‚Freien Spiel‘ klimperst du mit deinen Mixer-Instrumenten auf der Klaviatur oder auf Akkord-Flächen – ganz ohne Abfrage.“" },
@@ -1262,7 +1351,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Хочеш просто пограти? У Вільній грі можна імпровізувати на клавіатурі чи акордових панелях інструментами з мікшера — без жодних запитань.»" },
     ur: { cat: "مشورہ", text: "«بس یوں ہی بجانے کا دل ہے؟ ‹آزاد مشق› میں اپنے مکسر کے سازوں کے ساتھ کی بورڈ یا کارڈ پیڈز پر بجائیں — بغیر کسی سوال کے۔»" },
     tr: { cat: "İpucu", text: "“Öylesine çalmak mı istiyorsun? Ses Laboratuvarı’nda mikserindeki enstrümanlarla klavyede ya da akor pedlerinde serbestçe çal — hiç soru yok.”" },
-    ar: { cat: "نصيحة", text: "«ترغب في العزف بحرية؟ في ‹العزف الحر› اعزف على لوحة المفاتيح أو على لوحات التآلفات بآلات المازج — بلا أي أسئلة.»" }
+    ar: { cat: "نصيحة", text: "«ترغب في العزف بحرية؟ في ‹العزف الحر› اعزف على لوحة المفاتيح أو على لوحات التآلفات بآلات المازج — بلا أي أسئلة.»" },
+    sv: { cat: "Tips", text: "”Lust att bara leka? I Fritt spel klinkar du på klaviaturen eller ackordplattorna med dina mixerinstrument – helt utan frågor.”" }
   },
   {
     de: { cat: "Tipp", text: "„Unter ‚Mein Konto‘ sammelst du ganz nebenbei Meilensteine und Musiker-Titel – manche schalten sogar Bonus-Farbthemes frei. Alles bleibt lokal und lässt sich jederzeit abschalten.“" },
@@ -1276,7 +1366,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У Моєму профілі ти мимохідь збираєш досягнення й музичні титули — деякі навіть відкривають бонусні теми. Усе залишається на твоєму пристрої й вимикається будь-коли.»" },
     ur: { cat: "مشورہ", text: "«‹میرا اکاؤنٹ› میں آپ چلتے چلتے سنگِ میل اور موسیقار کے خطاب جمع کرتے ہیں — کچھ تو بونس تھیمز بھی کھول دیتے ہیں۔ سب کچھ آپ کے آلے پر رہتا ہے اور کبھی بھی بند کیا جا سکتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Hesabım bölümünde yol boyunca dönüm noktaları ve müzisyen unvanları toplarsın — bazıları bonus temaların kilidini bile açar. Her şey cihazında kalır ve istediğin an kapatılabilir.”" },
-    ar: { cat: "نصيحة", text: "«في ‹حسابي› تجمع على الطريق إنجازات وألقاباً موسيقية — وبعضها يفتح سمات إضافية. كل شيء يبقى على جهازك ويمكن إيقافه في أي وقت.»" }
+    ar: { cat: "نصيحة", text: "«في ‹حسابي› تجمع على الطريق إنجازات وألقاباً موسيقية — وبعضها يفتح سمات إضافية. كل شيء يبقى على جهازك ويمكن إيقافه في أي وقت.»" },
+    sv: { cat: "Tips", text: "”Under Mitt konto samlar du milstolpar och musikertitlar längs vägen – några låser till och med upp bonusteman. Allt stannar på enheten och går att stänga av.”" }
   },
   {
     de: { cat: "Tipp", text: "„Für die Produktions-Übungen lohnen sich Kopfhörer: Feine EQ-Unterschiede und tiefe Bässe gehen über Handy-Lautsprecher schnell verloren.“" },
@@ -1290,7 +1381,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Для вправ із Продакшну варто взяти навушники: тонкі відмінності еквалайзера та глибокий бас легко губляться в динаміку телефона.»" },
     ur: { cat: "مشورہ", text: "«پروڈکشن کی مشقوں کے لیے ہیڈفونز بہتر ہیں: باریک EQ فرق اور گہرا باس فون کے اسپیکر پر آسانی سے کھو جاتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Prodüksiyon alıştırmaları için kulaklık kullanmaya değer: ince EQ farkları ve derin baslar telefon hoparlöründe kolayca kaybolur.”" },
-    ar: { cat: "نصيحة", text: "«لتمارين الإنتاج الصوتي تستحق السماعات العناء: فروق المعادل الدقيقة والجهير العميق تضيع بسهولة في سماعة الهاتف.»" }
+    ar: { cat: "نصيحة", text: "«لتمارين الإنتاج الصوتي تستحق السماعات العناء: فروق المعادل الدقيقة والجهير العميق تضيع بسهولة في سماعة الهاتف.»" },
+    sv: { cat: "Tips", text: "”Hörlurar lönar sig i produktionsövningarna: små EQ-skillnader och djup bas försvinner lätt i telefonhögtalare.”" }
   },
   {
     de: { cat: "Tipp", text: "„Beim Rhythmus-Klopfen hilft lautes Mitzählen: ‚eins-und-zwei-und‘ hält den Puls stabil, auch wenn die Noten tanzen.“" },
@@ -1304,7 +1396,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Коли відстукуєш ритм, рахуй уголос: „раз-і-два-і“ тримає пульс рівним, навіть коли ноти починають танцювати.»" },
     ur: { cat: "مشورہ", text: "«ردم تھپتھپاتے وقت بلند آواز میں گنیں: ‹ایک-اور-دو-اور› نبض کو مستحکم رکھتا ہے، چاہے سُر کتنے ہی ناچیں۔»" },
     tr: { cat: "İpucu", text: "“Ritim vururken yüksek sesle say: ‘bir-ve-iki-ve’ notalar dans etse bile nabzı sabit tutar.”" },
-    ar: { cat: "نصيحة", text: "«عند النقر على الإيقاع عُدّ بصوت عالٍ: ‹واحد-و-اثنان-و› يحافظ على ثبات النبض حتى عندما ترقص النغمات.»" }
+    ar: { cat: "نصيحة", text: "«عند النقر على الإيقاع عُدّ بصوت عالٍ: ‹واحد-و-اثنان-و› يحافظ على ثبات النبض حتى عندما ترقص النغمات.»" },
+    sv: { cat: "Tips", text: "”Räkna högt när du trycker rytmer: ’ett-och-två-och’ håller pulsen stadig även när tonerna börjar dansa.”" }
   },
   {
     de: { cat: "Tipp", text: "„Beim Notenlesen zuerst die Richtung, dann den Abstand: Geht es nach oben oder unten – und ist es ein Schritt oder ein Sprung?“" },
@@ -1318,7 +1411,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Читаючи ноти, спершу дивись на напрямок, потім на відстань: угору чи вниз — і це крок чи стрибок?»" },
     ur: { cat: "مشورہ", text: "«نوٹس پڑھتے وقت پہلے سمت دیکھیں، پھر فاصلہ: اوپر جا رہا ہے یا نیچے — اور یہ ایک قدم ہے یا چھلانگ؟»" },
     tr: { cat: "İpucu", text: "“Nota okurken önce yöne, sonra mesafeye bak: yukarı mı aşağı mı — ve bu bir adım mı, yoksa sıçrama mı?”" },
-    ar: { cat: "نصيحة", text: "«عند قراءة النوتة انظر أولاً إلى الاتجاه ثم إلى المسافة: صعوداً أم هبوطاً — وهل هي خطوة أم قفزة؟»" }
+    ar: { cat: "نصيحة", text: "«عند قراءة النوتة انظر أولاً إلى الاتجاه ثم إلى المسافة: صعوداً أم هبوطاً — وهل هي خطوة أم قفزة؟»" },
+    sv: { cat: "Tips", text: "”När du läser noter: titta först på riktningen, sedan på avståndet – upp eller ner, steg eller språng?”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Der Kammerton a' schwingt meist mit 440 Hz – viele Orchester stimmen aber etwas höher, oft auf 442 oder 443 Hz, weil es brillanter klingt.“" },
@@ -1332,7 +1426,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Камертонне ля першої октави зазвичай коливається з частотою 440 Гц — але багато оркестрів строять трохи вище, часто 442 чи 443 Гц, бо так звучить яскравіше.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«معیاری A4 سُر عموماً 440 Hz پر تھرتھراتا ہے — لیکن کئی آرکسٹرا ذرا اونچا، اکثر 442 یا 443 Hz پر، سُر ملاتے ہیں تاکہ آواز زیادہ چمکدار لگے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Diyapazon La sesi genellikle 440 Hz’de titreşir — ama birçok orkestra daha parlak bir tını için biraz daha tiz, çoğu zaman 442 ya da 443 Hz’e akort eder.”" },
-    ar: { cat: "هل تعلم؟", text: "«نغمة لا المرجعية (A4) تهتز عادةً بتردد 440 هرتز — لكن كثيراً من الأوركسترات تضبط أعلى قليلاً، غالباً على 442 أو 443 هرتز، لصوت أكثر لمعاناً.»" }
+    ar: { cat: "هل تعلم؟", text: "«نغمة لا المرجعية (A4) تهتز عادةً بتردد 440 هرتز — لكن كثيراً من الأوركسترات تضبط أعلى قليلاً، غالباً على 442 أو 443 هرتز، لصوت أكثر لمعاناً.»" },
+    sv: { cat: "Visste du?", text: "”Kammartonen A4 är oftast 440\u00a0Hz – men många orkestrar stämmer lite högre, ofta till 442 eller 443\u00a0Hz, för en mer briljant klang.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Die große Terz auf dem Klavier ist rund 14 Cent höher als die ‚reine‘ Terz aus der Natur – Chöre und Streicher gleichen das oft ganz unbewusst aus.“" },
@@ -1346,7 +1441,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Велика терція на фортепіано приблизно на 14 центів ширша за „чисту“ натуральну терцію — хори та струнні часто вирівнюють це зовсім неусвідомлено.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«پیانو پر میجر تھرڈ قدرتی ‹خالص› تھرڈ سے تقریباً 14 سینٹ زیادہ چوڑا ہوتا ہے — کورس اور تار والے ساز بجانے والے اکثر انجانے میں اسے درست کر لیتے ہیں۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Piyanodaki büyük üçlü, doğal ‘saf’ üçlüden yaklaşık 14 sent daha geniştir — korolar ve yaylı çalgıcılar bunu çoğu zaman farkında olmadan düzeltir.”" },
-    ar: { cat: "هل تعلم؟", text: "«الثالثة الكبيرة على البيانو أوسع بنحو 14 سِنتاً من الثالثة ‹النقية› الطبيعية — والجوقات وعازفو الوتريات يعدّلونها غالباً دون أن يشعروا.»" }
+    ar: { cat: "هل تعلم؟", text: "«الثالثة الكبيرة على البيانو أوسع بنحو 14 سِنتاً من الثالثة ‹النقية› الطبيعية — والجوقات وعازفو الوتريات يعدّلونها غالباً دون أن يشعروا.»" },
+    sv: { cat: "Visste du?", text: "”Den stora tersen på ett piano är ungefär 14 cent vidare än den ’rena’ naturtersen – körer och stråkar justerar ofta för det utan att märka det.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Junge Ohren hören etwa von 20 Hz bis 20.000 Hz – mit den Jahren sinkt die obere Grenze ganz natürlich. Gönn deinen Ohren also Pausen und nicht zu viel Lautstärke!“" },
@@ -1360,7 +1456,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Молоді вуха чують приблизно від 20 Гц до 20 000 Гц — з роками верхня межа природно знижується. Тож давай вухам перерви й не зловживай гучністю!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«جوان کان تقریباً 20 Hz سے 20,000 Hz تک سنتے ہیں — اور عمر کے ساتھ اوپری حد قدرتی طور پر کم ہو جاتی ہے۔ اس لیے کانوں کو وقفہ دیں اور آواز بہت تیز نہ رکھیں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Genç kulaklar kabaca 20 Hz ile 20.000 Hz arasını duyar — üst sınır yaşla birlikte doğal olarak düşer. Kulaklarına mola ver ve sesi fazla açma!”" },
-    ar: { cat: "هل تعلم؟", text: "«الأذن الشابة تسمع تقريباً من 20 هرتز إلى 20000 هرتز — والحد الأعلى ينخفض طبيعياً مع العمر. فامنح أذنيك فترات راحة ولا تُفرط في رفع الصوت!»" }
+    ar: { cat: "هل تعلم؟", text: "«الأذن الشابة تسمع تقريباً من 20 هرتز إلى 20000 هرتز — والحد الأعلى ينخفض طبيعياً مع العمر. فامنح أذنيك فترات راحة ولا تُفرط في رفع الصوت!»" },
+    sv: { cat: "Visste du?", text: "”Unga öron hör ungefär från 20\u00a0Hz till 20\u00a0000\u00a0Hz – den övre gränsen sjunker naturligt med åren. Så ge öronen pauser och lagom volym!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Das Nashville-Zahlensystem entstand Ende der 1950er in Nashvilles Studios: Akkorde wurden als Ziffern notiert, damit die Band jedes Lied sofort in jeder Tonart spielen konnte.“" },
@@ -1374,7 +1471,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Нешвільська система чисел з’явилася наприкінці 1950-х у студіях Нешвілла: акорди записували цифрами, щоб гурт міг одразу зіграти будь-яку пісню в будь-якій тональності.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«نیش وِل نمبر سسٹم 1950 کی دہائی کے آخر میں نیش وِل کے اسٹوڈیوز میں پیدا ہوا: کارڈز کو اعداد میں لکھا جاتا تاکہ بینڈ کوئی بھی گانا فوراً کسی بھی کلید میں بجا سکے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Nashville Sayı Sistemi 1950’lerin sonunda Nashville stüdyolarında doğdu: akorlar rakamlarla yazılırdı ki grup her şarkıyı anında her tonda çalabilsin.”" },
-    ar: { cat: "هل تعلم؟", text: "«وُلد نظام ناشفيل الرقمي في أواخر الخمسينيات في استوديوهات ناشفيل: كانت التآلفات تُكتب أرقاماً ليتمكن الفريق من عزف أي أغنية فوراً بأي مقام.»" }
+    ar: { cat: "هل تعلم؟", text: "«وُلد نظام ناشفيل الرقمي في أواخر الخمسينيات في استوديوهات ناشفيل: كانت التآلفات تُكتب أرقاماً ليتمكن الفريق من عزف أي أغنية فوراً بأي مقام.»" },
+    sv: { cat: "Visste du?", text: "”Nashville-systemet föddes i Nashvilles studior i slutet av 1950-talet: ackorden skrevs som siffror så att bandet kunde spela varje låt i vilken tonart som helst.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Wir Waschbären haben besonders feinfühlige Vorderpfoten – und ich obendrein ziemlich gut gespitzte Ohren. Perfekte Voraussetzungen fürs Lauschen!“" },
@@ -1388,7 +1486,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Ми, єноти, маємо надзвичайно чутливі передні лапки — а я ще й добре нашорошені вуха. Ідеально для слухання!»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ہم ریکونز کے اگلے پنجے بہت حساس ہوتے ہیں — اور میرے کان تو اوپر سے خوب چوکنّے ہیں۔ سننے کے لیے بالکل موزوں!»" },
     tr: { cat: "Biliyor muydun?", text: "“Biz rakunların ön patileri çok hassastır — benim de üstüne üstlük kulaklarım hep diktir. Dinlemek için mükemmel!”" },
-    ar: { cat: "هل تعلم؟", text: "«نحن حيوانات الراكون نملك أقداماً أمامية شديدة الحساسية — وأنا فوق ذلك أذنان مرهفتان جداً. مثالي للاستماع!»" }
+    ar: { cat: "هل تعلم؟", text: "«نحن حيوانات الراكون نملك أقداماً أمامية شديدة الحساسية — وأنا فوق ذلك أذنان مرهفتان جداً. مثالي للاستماع!»" },
+    sv: { cat: "Visste du?", text: "”Vi tvättbjörnar har extra känsliga framtassar – och jag råkar dessutom ha riktigt välstämda öron. Perfekt för att lyssna!”" }
   },
   {
     de: { cat: "Tipp", text: "„Neu bei Intervallen? Über ‚Hilfe‘ oben in der Übung kannst du dir Schritte direkt in Halbtönen, Klaviertasten oder Gitarrenbünden anzeigen lassen!“" },
@@ -1402,7 +1501,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Новачок в інтервалах? Натисни «Підказка» вгорі вправи, щоб бачити відстань у півтонах, клавішах піаніно чи ладах гітари!»" },
     ur: { cat: "مشورہ", text: "«انٹرولز میں نئے ہیں؟ مشق کے اوپر «مدد» پر ٹیپ کریں اور فاصلے سیمی ٹونز، پیانو کیز یا گٹار فریٹس میں دیکھیں!»" },
     tr: { cat: "İpucu", text: "“Aralıklarda yeni misin? Alıştırmanın üstündeki ‘Yardım’ düğmesiyle adımları yarım ton, piyano tuşu veya gitar perdesi olarak görebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«جديد في الأبعاد الموسيقية؟ اضغط على «المساعدة» أعلى التمرين لعرض الخطوات بأنصاف النغمات أو مفاتيح البيانو أو عتبات الجيتار!»" }
+    ar: { cat: "نصيحة", text: "«جديد في الأبعاد الموسيقية؟ اضغط على «المساعدة» أعلى التمرين لعرض الخطوات بأنصاف النغمات أو مفاتيح البيانو أو عتبات الجيتار!»" },
+    sv: { cat: "Tips", text: "”Ny på intervall? Tryck på ’Hjälp’ överst i övningen så visas avstånden i halvtoner, pianotangenter eller gitarrband!”" }
   },
   {
     de: { cat: "Tipp", text: "„Dur klingt ‚hell & offen‘, Moll ‚weich & warm‘: Schalte bei Akkorden ‚Hilfe: An‘ ein – dann unterstützen dich Klangfarben und eine Mini-Klaviatur beim Auflösen!“" },
@@ -1416,7 +1516,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Мажор звучить «світло й відкрито», а мінор «м’яко й тепло»: увімкни «Підказка: Увімк.» в акордах, щоб бачити підказки характеру й мініклавіатуру!»" },
     ur: { cat: "مشورہ", text: "«میجر ‹روشن اور کھلا› جبکہ مائنر ‹نرم اور گرمجوش› لگتا ہے: کورڈز میں «مدد: آن» کریں تاکہ احساس کے اشارے اور منی کی بورڈ نظر آئیں!»" },
     tr: { cat: "İpucu", text: "“Majör ‘parlak ve açık’, minör ‘yumuşak ve sıcak’ tınlar: akor alıştırmalarında ‘Yardım: Açık’ seçeneğiyle renk ipuçlarını ve mini klavyeyi aç!”" },
-    ar: { cat: "نصيحة", text: "«الكبير يبدو «مشرقاً ومفتوحاً» والصغير «ناعماً ودافئاً»: فعّل «المساعدة: تشغيل» في التآلفات لرؤية تلميحات الطابع ولوحة المفاتيح المصغّرة!»" }
+    ar: { cat: "نصيحة", text: "«الكبير يبدو «مشرقاً ومفتوحاً» والصغير «ناعماً ودافئاً»: فعّل «المساعدة: تشغيل» في التآلفات لرؤية تلميحات الطابع ولوحة المفاتيح المصغّرة!»" },
+    sv: { cat: "Tips", text: "”Dur låter ’ljust och öppet’, moll ’mjukt och varmt’: slå på ’Hjälp: på’ i ackordövningarna så får du stämningstips och en miniklaviatur!”" }
   },
   {
     de: { cat: "Tipp", text: "„Römische Ziffern verwirren noch? Mit ‚Hilfe: An‘ zeigen dir die Kadenz-Kacheln direkt das Gefühl dahinter – von ‚Zuhause‘ bis ‚Spannung‘.“" },
@@ -1430,7 +1531,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Римські цифри ще плутають? З «Підказка: Увімк.» плитки каденцій одразу показують їхній характер — від «Дому» до «Напруги».»" },
     ur: { cat: "مشورہ", text: "«رومن اعداد ابھی الجھاتے ہیں؟ کیڈنس میں «مدد: آن» کریں تو ہر بٹن پر اس کا احساس لکھا نظر آئے گا — ‹گھر› سے ‹تناؤ› تک۔»" },
     tr: { cat: "İpucu", text: "“Romen rakamları hâlâ kafa mı karıştırıyor? Kadanslarda ‘Yardım: Açık’ olduğunda her kutucuk hissi de gösterir — ‘Ev’den ‘Gerilim’e kadar.”" },
-    ar: { cat: "نصيحة", text: "«هل لا تزال الأرقام الرومانية مربكة؟ مع «المساعدة: تشغيل» تعرض لك كل بطاقة في القفلات إحساسها مباشرةً — من «البيت» إلى «التوتر».»" }
+    ar: { cat: "نصيحة", text: "«هل لا تزال الأرقام الرومانية مربكة؟ مع «المساعدة: تشغيل» تعرض لك كل بطاقة في القفلات إحساسها مباشرةً — من «البيت» إلى «التوتر».»" },
+    sv: { cat: "Tips", text: "”Är romerska siffror fortfarande kluriga? Slå på ’Hjälp: på’ i kadenserna så visar varje platta sin känsla – från ’Hemma’ till ’Spänning’.”" }
   },
   {
     de: { cat: "Tipp", text: "„Bei den Taktarten zeigt dir ‚Hilfe: An‘ kleine Puls-Punkte und das Zählschema auf jeder Kachel – so spürst du die starke Eins sofort.“" },
@@ -1444,7 +1546,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У вправах на розмір «Підказка: Увімк.» додає точки пульсу та схему рахунку на кожній плитці — сильну першу долю відчуєш миттєво.»" },
     ur: { cat: "مشورہ", text: "«تال کی مشقوں میں «مدد: آن» ہر بٹن پر دھڑکن کے نقطے اور گنتی کا نمونہ دکھاتا ہے — تاکہ مضبوط پہلا بیٹ فوراً محسوس ہو۔»" },
     tr: { cat: "İpucu", text: "“Ölçü alıştırmalarında ‘Yardım: Açık’ her kutucuğa vuruş noktaları ve sayım düzeni ekler — böylece güçlü biri hemen hissedersin.”" },
-    ar: { cat: "نصيحة", text: "«في تمارين الأوزان الإيقاعية، يضيف خيار «المساعدة: تشغيل» نقاط الإيقاع ونمط العدّ على كل بطاقة — لتشعر بالنبضة الأولى القوية فوراً.»" }
+    ar: { cat: "نصيحة", text: "«في تمارين الأوزان الإيقاعية، يضيف خيار «المساعدة: تشغيل» نقاط الإيقاع ونمط العدّ على كل بطاقة — لتشعر بالنبضة الأولى القوية فوراً.»" },
+    sv: { cat: "Tips", text: "”I taktartsövningarna ger ’Hjälp: på’ pulspunkter och räknemönster på varje platta – så känner du det tunga slaget direkt.”" }
   },
   {
     de: { cat: "Tipp", text: "„Zu hoch oder zu tief getippt? Mit ‚Hilfe: An‘ verrät dir Lauscher beim Solfège direkt die Richtung, in der der gesuchte Ton liegt.“" },
@@ -1458,7 +1561,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Натиснув зависоко чи занизько? З «Підказка: Увімк.» у сольфеджіо Lauscher одразу підкаже напрямок до шуканої ноти.»" },
     ur: { cat: "مشورہ", text: "«بہت اونچا یا بہت نیچا سر دبا دیا؟ سولفیج میں «مدد: آن» کے ساتھ Lauscher فوراً بتاتا ہے کہ مطلوبہ سر کس سمت میں ہے۔»" },
     tr: { cat: "İpucu", text: "“Çok tiz ya da çok pes mi bastın? Solfejde ‘Yardım: Açık’ olduğunda Lauscher aranan notanın hangi yönde olduğunu hemen söyler.”" },
-    ar: { cat: "نصيحة", text: "«ضغطتَ نغمة مرتفعة أو منخفضة أكثر من اللازم؟ مع «المساعدة: تشغيل» في الصولفيج يخبرك Lauscher فوراً بأي اتجاه تقع النغمة المطلوبة.»" }
+    ar: { cat: "نصيحة", text: "«ضغطتَ نغمة مرتفعة أو منخفضة أكثر من اللازم؟ مع «المساعدة: تشغيل» في الصولفيج يخبرك Lauscher فوراً بأي اتجاه تقع النغمة المطلوبة.»" },
+    sv: { cat: "Tips", text: "”Tryckte du för högt eller för lågt? Med ’Hjälp: på’ i solfège berättar Lauscher direkt åt vilket håll måltonen ligger.”" }
   },
   {
     de: { cat: "Tipp", text: "„Im Entdecker-Modus sind Abstandshilfe und Lernhilfen automatisch an – in den Einstellungen oder direkt in der Übung kannst du sie jederzeit anpassen.“" },
@@ -1472,7 +1576,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У режимі Дослідника підказка відстані та підказки у вправах вмикаються автоматично — їх завжди можна змінити в Налаштуваннях або просто у вправі.»" },
     ur: { cat: "مشورہ", text: "«ایکسپلورر موڈ میں فاصلے کی مدد اور مشق کی مدد خودکار آن ہو جاتی ہیں — آپ انہیں کسی بھی وقت سیٹنگز یا مشق کے اندر سے بدل سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Kaşif Modunda mesafe yardımı ve öğrenme yardımları otomatik açılır — istediğin zaman Ayarlar’dan ya da alıştırmanın içinden değiştirebilirsin.”" },
-    ar: { cat: "نصيحة", text: "«في وضع المستكشف تُفعَّل مساعدة المسافة ومساعدات التمارين تلقائياً — ويمكنك تعديلها في أي وقت من الإعدادات أو من داخل التمرين نفسه.»" }
+    ar: { cat: "نصيحة", text: "«في وضع المستكشف تُفعَّل مساعدة المسافة ومساعدات التمارين تلقائياً — ويمكنك تعديلها في أي وقت من الإعدادات أو من داخل التمرين نفسه.»" },
+    sv: { cat: "Tips", text: "”I upptäckarläget slås avståndshjälpen och hjälpmedlen på automatiskt – och du kan alltid ändra dem i inställningarna eller i övningen.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Fehler sind keine Sackgasse, sondern ein Kompass: Erst im direkten Vergleich merkt dein Ohr den feinen Unterschied.“" },
@@ -1486,7 +1591,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Помилка — це не глухий кут, а компас: саме в прямому порівнянні вухо вловлює тонку різницю.»" },
     ur: { cat: "حوصلہ افزائی", text: "«غلط اندازہ بند گلی نہیں بلکہ ایک قطب نما ہے: دو آوازوں کے براہِ راست موازنے سے ہی کان باریک فرق پکڑتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Yanlış tahminler çıkmaz sokak değil, bir pusuladır: kulağın ince farkı tam da iki sesi yan yana kıyaslarken yakalar.”" },
-    ar: { cat: "تشجيع", text: "«الأخطاء ليست طريقاً مسدوداً بل بوصلة: في المقارنة المباشرة فقط تلتقط أذنك الفرق الدقيق.»" }
+    ar: { cat: "تشجيع", text: "«الأخطاء ليست طريقاً مسدوداً بل بوصلة: في المقارنة المباشرة فقط تلتقط أذنك الفرق الدقيق.»" },
+    sv: { cat: "Uppmuntran", text: "”Fel svar är inga återvändsgränder utan en kompass. När du jämför två klanger sida vid sida fastnar skillnaden i örat.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Dreh dein Smartphone ruhig mal quer: Im Querformat hast du Bühne und Tasten nebeneinander – wie an einem kleinen Übepult!“" },
@@ -1500,7 +1606,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Спробуй повернути смартфон горизонтально: сцена й клавіші стануть поруч, мов зручний маленький пульт для занять!»" },
     ur: { cat: "حوصلہ افزائی", text: "«اپنا فون ذرا آڑا گھما کر دیکھیں: لینڈ اسکیپ موڈ میں اسٹیج اور بٹن ساتھ ساتھ آ جاتے ہیں — بالکل ایک چھوٹے پریکٹس ڈیسک کی طرح!»" },
     tr: { cat: "Motivasyon", text: "“Telefonunu yatay çevirmeyi dene: yatay modda sahne ve tuşlar yan yana gelir — sanki küçük bir çalışma masası gibi!”" },
-    ar: { cat: "تشجيع", text: "«جرّب تدوير هاتفك أفقياً: في الوضع الأفقي تجتمع المنصة والمفاتيح جنباً إلى جنب مثل مكتب تدريب صغير ومريح!»" }
+    ar: { cat: "تشجيع", text: "«جرّب تدوير هاتفك أفقياً: في الوضع الأفقي تجتمع المنصة والمفاتيح جنباً إلى جنب مثل مكتب تدريب صغير ومريح!»" },
+    sv: { cat: "Uppmuntran", text: "”Prova att vända telefonen på sidan: i liggande läge står scen och tangenter bredvid varandra som ett mysigt litet övningsbord!”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Du musst nicht jeden Fachbegriff auswendig kennen, um Musik zu hören – Namen lassen sich jederzeit später nachlernen.“" },
@@ -1514,7 +1621,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Не обов’язково знати всі складні терміни напам’ять, щоб чути музику — назви завжди можна вивчити пізніше.»" },
     ur: { cat: "حوصلہ افزائی", text: "«موسیقی سننے اور سمجھنے کے لیے مشکل اصطلاحات رٹنا ضروری نہیں — نام تو بعد میں بھی آسانی سے سیکھے جا سکتے ہیں۔»" },
     tr: { cat: "Motivasyon", text: "“Müziği duymak için bütün teknik terimleri ezberlemek zorunda değilsin — isimleri her zaman sonradan öğrenebilirsin.”" },
-    ar: { cat: "تشجيع", text: "«لست بحاجة لحفظ كل المصطلحات الموسيقية الصعبة كي تسمع الموسيقى — فالأسماء يمكن تعلمها لاحقاً في أي وقت.»" }
+    ar: { cat: "تشجيع", text: "«لست بحاجة لحفظ كل المصطلحات الموسيقية الصعبة كي تسمع الموسيقى — فالأسماء يمكن تعلمها لاحقاً في أي وقت.»" },
+    sv: { cat: "Uppmuntran", text: "”Du behöver inte plugga in krångliga facktermer för att höra musik – namnen kan alltid komma senare.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Ob ein einziger Akkord oder ein ganzer Ohrwurm: Deine Ohren lernen bei jedem bewussten Hinhören ein Stückchen mehr.“" },
@@ -1528,7 +1636,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Один акорд чи ціла мелодія — з кожним уважним прослуховуванням твій слух стає трішки точнішим.»" },
     ur: { cat: "خوش آمدید", text: "«چاہے ایک ہی کارڈ ہو یا پوری دھن: ہر بار غور سے سننے پر آپ کے کان کچھ نہ کچھ نیا سیکھ لیتے ہیں۔»" },
     tr: { cat: "Hoş Geldin", text: "“İster tek bir akor ister koca bir melodi olsun: her dikkatli dinleyişte kulağın biraz daha gelişir.”" },
-    ar: { cat: "أهلاً بك", text: "«سواء كان تآلفاً واحداً أو لحناً كاملاً، فإن أذنيك تتعلمان شيئاً جديداً مع كل استماع واعٍ.»" }
+    ar: { cat: "أهلاً بك", text: "«سواء كان تآلفاً واحداً أو لحناً كاملاً، فإن أذنيك تتعلمان شيئاً جديداً مع كل استماع واعٍ.»" },
+    sv: { cat: "Välkommen", text: "”Ett enda ackord eller en hel melodi: dina öron blir lite vassare varje gång du lyssnar noga.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Kleine Schritte schlagen lange Marathons: Lieber fünf Minuten mit wachem Ohr als eine Stunde im Halbschlaf!“" },
@@ -1542,7 +1651,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Маленькі кроки перемагають довгі марафони: краще п’ять хвилин зі свіжим слухом, ніж година напівсонним!»" },
     ur: { cat: "خوش آمدید", text: "«چھوٹے قدم لمبی دوڑ سے بہتر ہوتے ہیں: تازہ دماغ اور جاگتے کانوں کے پانچ منٹ نیم غنودگی کے ایک گھنٹے سے کہیں بہتر ہیں!»" },
     tr: { cat: "Hoş Geldin", text: "“Küçük adımlar uzun maratonları yener: dinç bir kulakla beş dakika, yarı uykulu bir saatten çok daha değerlidir!”" },
-    ar: { cat: "أهلاً بك", text: "«الخطوات الصغيرة تتفوق على الماراثونات الطويلة: خمس دقائق بأذن يقِظة خير من ساعة في نصف نعاس!»" }
+    ar: { cat: "أهلاً بك", text: "«الخطوات الصغيرة تتفوق على الماراثونات الطويلة: خمس دقائق بأذن يقِظة خير من ساعة في نصف نعاس!»" },
+    sv: { cat: "Välkommen", text: "”Små steg slår långa maraton: fem minuter med pigga öron är värda mer än en timme halvsovande!”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Ein einziger Halbton zwischen Dur- und Moll-Terz ändert die ganze Stimmung eines Akkords – von strahlend hell bis warm und weich.“" },
@@ -1556,7 +1666,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Лише один півтон між великою та малою терцією змінює весь настрій акорду — від яскравого й відкритого до теплого та м’якого.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«میجر اور مائنر تھرڈ کے درمیان صرف ایک سیمی ٹون کا فرق پورے کارڈ کا مزاج بدل دیتا ہے — روشن اور کھلے سے نرم اور گرمجوش تک۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Büyük üçlü ile küçük üçlü arasındaki tek bir yarım ton, bir akorun tüm havasını parlak ve açıktan sıcak ve yumuşağa çevirir.”" },
-    ar: { cat: "هل تعلم؟", text: "«نصف نغمة واحد فقط بين الثالثة الكبيرة والصغيرة يغيّر مزاج التآلف بالكامل — من مشرق ومفتوح إلى دافئ وناعم.»" }
+    ar: { cat: "هل تعلم؟", text: "«نصف نغمة واحد فقط بين الثالثة الكبيرة والصغيرة يغيّر مزاج التآلف بالكامل — من مشرق ومفتوح إلى دافئ وناعم.»" },
+    sv: { cat: "Visste du?", text: "”Bara en halvton mellan stor och liten ters vänder hela stämningen i ett ackord – från ljust och öppet till varmt och mjukt.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Im 6/8-Takt zählst du oft in zwei Dreiergruppen (1-2-3 · 4-5-6) – genau dieses Wiegen macht viele irische Melodien und Balladen aus.“" },
@@ -1570,7 +1681,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«У розмірі 6/8 зазвичай відчуваються дві трійки (1-2-3 · 4-5-6) — саме це м’яке погойдування створює настрій багатьох балад та ірландських мелодій.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«6/8 تال میں عموماً تین تین کے دو جھولتے گروپ (1-2-3 · 4-5-6) محسوس ہوتے ہیں — یہی لہر بہت سی بیلڈز اور آئرش دھنوں کی جان ہے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“6/8’lik ölçüde genellikle iki üçlü salınım (1-2-3 · 4-5-6) hissedersin — pek çok balada ve İrlanda ezgisine o tatlı sallanmayı bu verir.”" },
-    ar: { cat: "هل تعلم؟", text: "«في وزن 6/8 غالباً ما تشعر بمجموعتين متمايلتين من ثلاث نبضات (1-2-3 · 4-5-6) — وهذا التمايل هو روح كثير من الأغاني الهادئة والألحان الإيرلندية.»" }
+    ar: { cat: "هل تعلم؟", text: "«في وزن 6/8 غالباً ما تشعر بمجموعتين متمايلتين من ثلاث نبضات (1-2-3 · 4-5-6) — وهذا التمايل هو روح كثير من الأغاني الهادئة والألحان الإيرلندية.»" },
+    sv: { cat: "Visste du?", text: "”I 6/8-takt känner du oftast två gungande tregrupper (1-2-3 · 4-5-6) – den mjuka gungningen bär otaliga ballader och irländska jiggar.”" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Gitarrenbünde liegen genau im Halbtonabstand nebeneinander: Jeder Bund weiter nach oben entspricht genau einer Taste weiter rechts am Klavier.“" },
@@ -1584,7 +1696,8 @@ registerColocatedQuotes([
     uk: { cat: "Цікавий факт", text: "«Лади на гітарі розташовані рівно через півтон: крок на один лад вище — це точно такий самий крок, як на одну клавішу праворуч на піаніно.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«گٹار کے فریٹس بالکل ایک سیمی ٹون کے فاصلے پر ہوتے ہیں: ایک فریٹ اوپر جانا پیانو پر ایک کلید دائیں جانے کے عین برابر ہے۔»" },
     tr: { cat: "Biliyor muydun?", text: "“Gitar perdeleri tam birer yarım ton arayla dizilir: bir perde yukarı çıkmak, piyanoda bir tuş sağa gitmekle birebir aynı adımdır.”" },
-    ar: { cat: "هل تعلم؟", text: "«عتبات الجيتار متباعدة بمقدار نصف نغمة تماماً: الانتقال عتبة واحدة للأعلى يطابق تماماً الانتقال مفتاحاً واحداً لليمين على البيانو.»" }
+    ar: { cat: "هل تعلم؟", text: "«عتبات الجيتار متباعدة بمقدار نصف نغمة تماماً: الانتقال عتبة واحدة للأعلى يطابق تماماً الانتقال مفتاحاً واحداً لليمين على البيانو.»" },
+    sv: { cat: "Visste du?", text: "”Gitarrband ligger exakt en halvton ifrån varandra: ett band högre är samma steg som nästa tangent åt höger på pianot.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Keine Lust zu überlegen, was du heute übst? Starte oben einfach deine Tagesrunde – in 3, 5 oder 10 Minuten führt sie dich durch Aufwärmen, Feinschliff und etwas Neues.“" },
@@ -1598,7 +1711,8 @@ registerColocatedQuotes([
     uk: { cat: "Вітаємо", text: "«Не хочеться думати, що сьогодні попрактикувати? Просто запусти Щоденне коло зверху — за 3, 5 або 10 хвилин воно проведе через розминку, шліфування й нове.»" },
     ur: { cat: "خوش آمدید", text: "«آج کیا مشق کریں، یہ سوچنے کا دل نہیں؟ اوپر اپنا روزانہ راؤنڈ شروع کریں — 3، 5 یا 10 منٹ میں یہ وارم اپ، نکھار اور کچھ نیا سکھاتا ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Bugün ne çalışacağını düşünmek istemiyor musun? Yukarıdan Günlük turunu başlat — 3, 5 veya 10 dakikada ısınma, ince ayar ve yeni bir konuyla seni yönlendirir.”" },
-    ar: { cat: "مرحباً", text: "«لا ترغب في التفكير بما ستتمرّن عليه اليوم؟ ابدأ جولة اليوم في الأعلى — في 3 أو 5 أو 10 دقائق تقودك عبر الإحماء والصقل وشيء جديد.»" }
+    ar: { cat: "مرحباً", text: "«لا ترغب في التفكير بما ستتمرّن عليه اليوم؟ ابدأ جولة اليوم في الأعلى — في 3 أو 5 أو 10 دقائق تقودك عبر الإحماء والصقل وشيء جديد.»" },
+    sv: { cat: "Välkommen", text: "”Ingen lust att välja vad du ska öva? Starta Dagens runda ovan – på 3, 5 eller 10 minuter tar den dig genom uppvärmning, finslip och något nytt.”" }
   },
   {
     de: { cat: "Tipp", text: "„Verwechselst du gerade zwei Intervalle oder Akkorde öfter? Im Vergleichs-Drill unter ‚Gerade knifflig‘ hörst du genau dieses Paar acht Aufgaben lang im direkten Wechsel.“" },
@@ -1612,7 +1726,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Часто плутаєш два інтервали чи акорди останнім часом? Порівняльний тренажер у розділі «Зараз непросто» зіставить саме цю пару на вісім завдань.»" },
     ur: { cat: "مشورہ", text: "«کیا آج کل دو انٹرولز یا کارڈز آپس میں گڈمڈ ہو رہے ہیں؟ «اس وقت مشکل» کے موازنہ ڈرل میں آپ آٹھ سوالات تک اسی جوڑی کو آمنے سامنے سن سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Bu aralar iki aralığı ya da akoru sık mı karıştırıyorsun? ‘Şu an zorlayıcı’ altındaki karşılaştırma çalışması tam bu çifti sekiz soruda art arda dinletir.”" },
-    ar: { cat: "نصيحة", text: "«هل تخلط مؤخرًا بين مسافتين أو تآلفين؟ تمرين المقارنة تحت «صعب حاليًا» يضع هذا الزوج تحديدًا وجهًا لوجه لثماني مهام.»" }
+    ar: { cat: "نصيحة", text: "«هل تخلط مؤخرًا بين مسافتين أو تآلفين؟ تمرين المقارنة تحت «صعب حاليًا» يضع هذا الزوج تحديدًا وجهًا لوجه لثماني مهام.»" },
+    sv: { cat: "Tips", text: "”Blandar du ihop två intervall eller ackord? Jämförelsen under ’Klurigt just nu’ låter dig höra just det paret sida vid sida i åtta uppgifter.”" }
   },
   {
     de: { cat: "Tipp", text: "„Unter ‚Mein Konto‘ siehst du deinen ruhigen Monatskalender ganz ohne Serien-Druck – tipp einfach auf einen Übungstag, um deinen Tages-Überblick zu öffnen.“" },
@@ -1626,7 +1741,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У розділі «Мій профіль» на тебе чекає спокійний календар місяця без тиску серій — натисни будь-який день занять, щоб відкрити огляд дня.»" },
     ur: { cat: "مشورہ", text: "«‹میرا اکاؤنٹ› میں آپ کا پرسکون ماہانہ کیلنڈر کسی سلسلے کے دباؤ کے بغیر ہے — کسی بھی مشق کے دن پر ٹیپ کر کے اس دن کا خلاصہ دیکھیں۔»" },
     tr: { cat: "İpucu", text: "“‘Hesabım’ altındaki sakin aylık takvimde seri baskısı yok — gün özetini görmek için çalıştığın herhangi bir güne dokunman yeterli.”" },
-    ar: { cat: "نصيحة", text: "«في «حسابي» يعرض التقويم الشهري الهادئ أيامك بلا ضغط للسلاسل — اضغط على أي يوم تمرّن لفتح ملخص ذلك اليوم.»" }
+    ar: { cat: "نصيحة", text: "«في «حسابي» يعرض التقويم الشهري الهادئ أيامك بلا ضغط للسلاسل — اضغط على أي يوم تمرّن لفتح ملخص ذلك اليوم.»" },
+    sv: { cat: "Tips", text: "”Under ’Mitt konto’ finns en lugn månadskalender helt utan svitpress – tryck på en övningsdag för att se dagens översikt.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Ein flexibles Wochenziel wie ‚3 Tage pro Woche‘ im Konto verzeiht Pausentage ganz bewusst – dranbleiben zählt mehr als lückenlose Serien.“" },
@@ -1640,7 +1756,8 @@ registerColocatedQuotes([
     uk: { cat: "Підтримка", text: "«Гнучка тижнева ціль, як-от «3 дні на тиждень» у профілі, свідомо пробачає дні відпочинку — регулярність важливіша за безперервні серії.»" },
     ur: { cat: "حوصلہ افزائی", text: "«اکاؤنٹ میں «ہفتے میں 3 دن» جیسا لچکدار ہدف آرام کے دنوں کی پوری گنجائش رکھتا ہے — مسلسل ریکارڈ سے زیادہ باقاعدگی اہم ہے۔»" },
     tr: { cat: "Destek", text: "“Hesabındaki ‘haftada 3 gün’ gibi esnek bir haftalık hedef dinlenme günlerini bilinçli olarak affeder — kesintisiz serilerden çok devamlılık önemlidir.”" },
-    ar: { cat: "تشجيع", text: "«الهدف الأسبوعي المرن مثل «3 أيام في الأسبوع» في حسابك يترك مساحة لأيام الراحة عن قصد — الاستمرار أهم من السلاسل المتواصلة.»" }
+    ar: { cat: "تشجيع", text: "«الهدف الأسبوعي المرن مثل «3 أيام في الأسبوع» في حسابك يترك مساحة لأيام الراحة عن قصد — الاستمرار أهم من السلاسل المتواصلة.»" },
+    sv: { cat: "Uppmuntran", text: "”Ett flexibelt veckomål som ’3 dagar i veckan’ lämnar medvetet plats för vilodagar – att dyka upp betyder mer än obrutna sviter.”" }
   },
   {
     de: { cat: "Tipp", text: "„Ein Häkchen auf einer Übungsstufe zeigt dir, dass sie wirklich sitzt – und wer lieber ganz ohne Fortschrittshinweise übt, schaltet sie in den Einstellungen einfach ab.“" },
@@ -1654,7 +1771,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Позначка на рівні вправи означає, що ти впевнено ним володієш — а якщо хочеш займатися без підказок прогресу, просто вимкни їх у налаштуваннях.»" },
     ur: { cat: "مشورہ", text: "«مشق کی سطح پر درست نشان بتاتا ہے کہ وہ واقعی پختہ ہو گئی ہے — اور اگر آپ پیشرفت کے اشاروں کے بغیر مشق کرنا چاہیں تو ترتیبات میں بند کر سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Bir alıştırma seviyesindeki onay işareti onun gerçekten oturduğunu gösterir — ilerleme ipuçları olmadan çalışmayı tercih edersen ayarlardan kolayca kapatabilirsin.”" },
-    ar: { cat: "نصيحة", text: "«علامة الصح على مستوى التمرين تعني أنه ترسّخ جيدًا — وإن كنت تفضّل التمرّن دون تلميحات التقدّم، يمكنك إيقافها بسهولة من الإعدادات.»" }
+    ar: { cat: "نصيحة", text: "«علامة الصح على مستوى التمرين تعني أنه ترسّخ جيدًا — وإن كنت تفضّل التمرّن دون تلميحات التقدّم، يمكنك إيقافها بسهولة من الإعدادات.»" },
+    sv: { cat: "Tips", text: "”En bock vid en övningsnivå betyder att den verkligen sitter – och vill du öva utan framstegsvisning stänger du av den i inställningarna.”" }
   },
   {
     de: { cat: "Tipp", text: "„Sing oder spiel mal über einem stehenden Klang: Im Werkzeug ‚Bordun & Referenzton‘ begleitest du dich mit Streichern, Tanpura oder Orgel und testest gezielt einzelne Stufen.“" },
@@ -1668,7 +1786,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Спробуй поспівати або пограти поверх протяжного тону: інструмент «Бурдон і еталонний тон» супроводжує струнними, танпурою чи органом і дозволяє перевіряти ступені.»" },
     ur: { cat: "مشورہ", text: "«کسی ٹھہرے ہوئے سُر پر گانے یا بجانے کی مشق کریں: «ڈرون اور حوالہ سُر» ٹول میں اسٹرنگز، تانپورہ یا آرگن کے ساتھ ہر درجہ آزمایا جا سکتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Sürekli bir sesin üzerine şarkı söylemeyi ya da çalmayı dene: ‘Dem ve Referans Ses’ aracı yaylılar, tanpura veya orgla eşlik eder ve dereceleri tek tek test etmeni sağlar.”" },
-    ar: { cat: "نصيحة", text: "«جرّب الغناء أو العزف فوق نغمة مستمرة: أداة «النغمة الممتدة ونغمة المرجع» ترافقك بالوتريات أو التانبورا أو الأرغن وتتيح لك اختبار الدرجات.»" }
+    ar: { cat: "نصيحة", text: "«جرّب الغناء أو العزف فوق نغمة مستمرة: أداة «النغمة الممتدة ونغمة المرجع» ترافقك بالوتريات أو التانبورا أو الأرغن وتتيح لك اختبار الدرجات.»" },
+    sv: { cat: "Tips", text: "”Prova att sjunga eller spela över en liggande ton: ’Bordun och stämton’ följer dig med stråkar, tanpura eller orgel och låter dig testa skalsteg.”" }
   },
   {
     de: { cat: "Tipp", text: "„Im Klaviatur-Nachschlagewerk unter ‚Werkzeuge‘ siehst du Akkorde, Umkehrungen und Fingersätze – und die Rückwärtssuche erkennt sogar Akkorde, die du selbst auf den Tasten antippst.“" },
@@ -1682,7 +1801,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У Довіднику клавіатури в «Інструментах» видно акорди, обернення й аплікатуру — а зворотний пошук навіть розпізнає акорди, які ти сам натискаєш на клавішах.»" },
     ur: { cat: "مشورہ", text: "««ٹولز» میں کی بورڈ گائیڈ آپ کو کارڈز، انورژنز اور فنگرنگ دکھاتا ہے — اور ریورس فائنڈر خود ان کارڈز کو پہچان لیتا ہے جو آپ کلیدوں پر دبائیں۔»" },
     tr: { cat: "İpucu", text: "“‘Araçlar’ altındaki Klavye Rehberi’nde akorları, çevrimleri ve parmak numaralarını görürsün — ters arama tuşlarda kendi bastığın akorları bile tanır.”" },
-    ar: { cat: "نصيحة", text: "«في دليل لوحة المفاتيح ضمن «الأدوات» ترى التآلفات والانقلابات وترقيم الأصابع — والبحث العكسي يتعرّف حتى على التآلفات التي تضغطها بنفسك.»" }
+    ar: { cat: "نصيحة", text: "«في دليل لوحة المفاتيح ضمن «الأدوات» ترى التآلفات والانقلابات وترقيم الأصابع — والبحث العكسي يتعرّف حتى على التآلفات التي تضغطها بنفسك.»" },
+    sv: { cat: "Tips", text: "”I klaviaturen under ’Verktyg’ utforskar du ackord, omvändningar och fingersättning – och den omvända sökningen känner igen ackord du själv trycker.”" }
   },
   {
     de: { cat: "Tipp", text: "„Trompete in B, Altsaxophon in Es oder Horn in F? Das Werkzeug ‚Transponierende Instrumente‘ übersetzt dir Konzerttonart und notierte Tonart in beide Richtungen.“" },
@@ -1696,7 +1816,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Труба in B, альт-саксофон in Es чи валторна in F? Інструмент «Транспонуючі інструменти» перекладає концертну й записану тональність в обидва боки.»" },
     ur: { cat: "مشورہ", text: "«بی فلیٹ ٹرمپٹ، ای فلیٹ آلٹو سیکس یا ایف ہارن؟ «ٹرانسپوزنگ انسٹرومنٹس» ٹول کنسرٹ کی اور لکھی ہوئی کی کو دونوں سمتوں میں بدلتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Si♭ trompet, Mi♭ alto saksafon ya da Fa korno? ‘Transpoze Enstrümanlar’ aracı konser tonu ile yazılı tonu her iki yönde anında çevirir.”" },
-    ar: { cat: "نصيحة", text: "«بوق في سي بيمول، ساكسفون ألتو في مي بيمول أم هورن في فا؟ أداة «الآلات الناقلة» تترجم السلم الفعلي والمكتوب في الاتجاهين.»" }
+    ar: { cat: "نصيحة", text: "«بوق في سي بيمول، ساكسفون ألتو في مي بيمول أم هورن في فا؟ أداة «الآلات الناقلة» تترجم السلم الفعلي والمكتوب في الاتجاهين.»" },
+    sv: { cat: "Tips", text: "”B♭-trumpet, altsax i E♭ eller horn i F? ’Transponerande instrument’ översätter mellan klingande och noterad tonart åt båda håll.”" }
   },
   {
     de: { cat: "Tipp", text: "„Suchst du schnell einen bestimmten Begriff wie ‚Dorisch‘, ‚EQ‘ oder ‚Kadenz‘? Oben im Wissensbereich durchsuchst du alle Theorie-Module, Artikel und Instrumente gleichzeitig.“" },
@@ -1710,7 +1831,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Шукаєш термін на кшталт «Дорійський», «EQ» чи «Каденція»? Пошук угорі розділу Знання миттєво шукає по всіх модулях теорії, статтях та інструментах.»" },
     ur: { cat: "مشورہ", text: "«کیا آپ «ڈورین»، «EQ» یا «کیڈنس» جیسی کوئی اصطلاح ڈھونڈ رہے ہیں؟ علم کے حصے میں اوپر تلاش کی پٹی تمام تھیوری، مضامین اور سازوں میں ایک ساتھ ڈھونڈتی ہے۔»" },
     tr: { cat: "İpucu", text: "“‘Doryen’, ‘EQ’ ya da ‘Kadans’ gibi bir kavramı mı arıyorsun? Bilgi bölümünün üstündeki arama çubuğu tüm teori rehberlerini, yazıları ve enstrümanları tek seferde tarar.”" },
-    ar: { cat: "نصيحة", text: "«تبحث بسرعة عن مصطلح مثل «دوريان» أو «EQ» أو «قفلة»؟ شريط البحث أعلى قسم المعرفة يبحث في كل دروس النظرية والمقالات والآلات معًا.»" }
+    ar: { cat: "نصيحة", text: "«تبحث بسرعة عن مصطلح مثل «دوريان» أو «EQ» أو «قفلة»؟ شريط البحث أعلى قسم المعرفة يبحث في كل دروس النظرية والمقالات والآلات معًا.»" },
+    sv: { cat: "Tips", text: "”Letar du efter ett begrepp som ’dorisk’, ’EQ’ eller ’kadens’? Sökfältet överst i kunskapsdelen söker i alla guider, artiklar och instrument på en gång.”" }
   },
   {
     de: { cat: "Tipp", text: "„In ‚Produktion • Stereobild & Panorama‘ ortest du Instrumente auf einer kleinen Halbkreis-Bühne – am besten mit Kopfhörern und kurzem Solo-Vergleich!“" },
@@ -1724,7 +1846,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«У вправі «Продакшн • Стереообраз і панорама» ти визначаєш розташування інструментів на півкруглій сцені — найкраще в навушниках і з коротким Соло-порівнянням!»" },
     ur: { cat: "مشورہ", text: "««پروڈکشن • اسٹیریو امیج اور پیننگ» میں آپ ایک نیم دائرہ اسٹیج پر سازوں کی جگہ پہچانتے ہیں — ہیڈ فون اور مختصر سولو موازنے کے ساتھ بہترین!»" },
     tr: { cat: "İpucu", text: "“‘Prodüksiyon • Stereo Alan ve Pan’ çalışmasında enstrümanları yarım daire bir sahnede konumlandırırsın — kulaklık ve kısa Solo karşılaştırmasıyla harika!”" },
-    ar: { cat: "نصيحة", text: "«في «الإنتاج • الصورة الستيريو والتوزيع» تحدّد مواقع الآلات على مسرح نصف دائري — الأفضل بسماعات الرأس ومقارنة سريعة بوضع المنفرد!»" }
+    ar: { cat: "نصيحة", text: "«في «الإنتاج • الصورة الستيريو والتوزيع» تحدّد مواقع الآلات على مسرح نصف دائري — الأفضل بسماعات الرأس ومقارنة سريعة بوضع المنفرد!»" },
+    sv: { cat: "Tips", text: "”I ’Stereobild och panorama’ hittar du instrumenten på en liten halvrund scen – bäst med hörlurar och en snabb solojämförelse!”" }
   },
   {
     de: { cat: "Tipp", text: "„Neu in einer Übung? Tipp oben auf ‚Demo‘ – in drei kurzen Schritten hörst du erst den Unterschied, probierst 1× gemeinsam und startest mit sanften Stützrädern.“" },
@@ -1738,7 +1861,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Нова вправа? Натисни «Демо» вгорі — за три короткі кроки спершу почуєш контраст, спробуєш 1× разом і почнеш із м’якими підказками.»" },
     ur: { cat: "مشورہ", text: "«کسی مشق میں نئے ہیں؟ اوپر «ڈیمو» پر ٹیپ کریں — تین مختصر مراحل میں پہلے فرق سنیں، 1 بار مل کر آزمائیں اور نرم رہنمائی کے ساتھ شروع کریں۔»" },
     tr: { cat: "İpucu", text: "“Bir alıştırmada yeni misin? Yukarıdan ‘Demo’ya dokun — üç kısa adımda önce farkı dinle, birlikte 1 kez dene ve yumuşak destekle başla.”" },
-    ar: { cat: "نصيحة", text: "«جديد على هذا التمرين؟ اضغط على «عرض» في الأعلى — في ثلاث خطوات قصيرة تسمع الفرق أولاً، وتجرّب مرة معاً، ثم تبدأ بدعم لطيف.»" }
+    ar: { cat: "نصيحة", text: "«جديد على هذا التمرين؟ اضغط على «عرض» في الأعلى — في ثلاث خطوات قصيرة تسمع الفرق أولاً، وتجرّب مرة معاً، ثم تبدأ بدعم لطيف.»" },
+    sv: { cat: "Tips", text: "”Ny på en övning? Tryck på ’Demo’ överst – i tre korta steg hör du först kontrasten, provar en gång tillsammans och börjar med lite extra stöd.”" }
   },
   {
     de: { cat: "Tipp", text: "„Feintuning fürs Ohr: Im Intonations-Trainer hörst du über einem Grundton oder Akkord heraus, ob ein Ton sauber sitzt – oder winzige Cent zu tief oder zu hoch liegt.“" },
@@ -1752,7 +1876,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Тонке налаштування слуху: у тренажері інтонації ти слухаєш на тлі бурдона чи акорду, чи звучить нота чисто — чи на кілька центів нижче або вище.»" },
     ur: { cat: "مشورہ", text: "«کان کی باریک سُر شناسی: انٹونیشن ٹرینر میں ڈرون یا کارڈ کے اوپر سن کر پہچانیں کہ سُر بالکل ٹھیک ہے یا چند سینٹ نیچا یا اونچا۔»" },
     tr: { cat: "İpucu", text: "“Kulak için ince ayar: Entonasyon Çalışması’nda bir dem sesi veya akor üzerinde notanın temiz mi, yoksa birkaç sent pes ya da tiz mi olduğunu ayırt edersin.”" },
-    ar: { cat: "نصيحة", text: "«ضبط دقيق للأذن: في مدرّب الانضباط النغمي تستمع فوق نغمة ممتدة أو تآلف لتميّز إن كانت النغمة مضبوطة أم منخفضة أو مرتفعة بضع سنتات.»" }
+    ar: { cat: "نصيحة", text: "«ضبط دقيق للأذن: في مدرّب الانضباط النغمي تستمع فوق نغمة ممتدة أو تآلف لتميّز إن كانت النغمة مضبوطة أم منخفضة أو مرتفعة بضع سنتات.»" },
+    sv: { cat: "Tips", text: "”Finjustering för örat: i intonationsträningen hör du över en bordun eller ett ackord om en ton är ren – eller bara några cent för hög eller låg.”" }
   },
   {
     de: { cat: "Tipp", text: "„Mal daneben getippt und neugierig auf das Warum? Über den ‚Warum?‘-Knopf vergleichst du deinen Tipp und die Lösung direkt im Klang – mit kurzer Erklärung!“" },
@@ -1766,7 +1891,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Помилився й цікаво чому? Натисни «Чому?», щоб одразу порівняти на слух свій варіант і правильну відповідь — із коротким поясненням!»" },
     ur: { cat: "مشورہ", text: "«غلط جواب پر وجہ جاننے کا تجسس ہے؟ «کیوں؟» بٹن پر ٹیپ کر کے اپنے اندازے اور درست جواب کی آواز کا براہِ راست موازنہ اور مختصر وضاحت دیکھیں!»" },
     tr: { cat: "İpucu", text: "“Yanlış tahmin ettin ve nedenini mi merak ediyorsun? ‘Neden?’ düğmesiyle seçimin ile doğru cevabı kısa bir açıklamayla hemen sesli karşılaştır!”" },
-    ar: { cat: "نصيحة", text: "«أخطأت التخمين وتتساءل عن السبب؟ اضغط على «لماذا؟» لمقارنة اختيارك مع الإجابة الصحيحة صوتياً مباشرة مع شرح موجز!»" }
+    ar: { cat: "نصيحة", text: "«أخطأت التخمين وتتساءل عن السبب؟ اضغط على «لماذا؟» لمقارنة اختيارك مع الإجابة الصحيحة صوتياً مباشرة مع شرح موجز!»" },
+    sv: { cat: "Tips", text: "”Blev svaret fel och du undrar varför? Tryck på ’Varför?’ så hör du ditt svar och lösningen sida vid sida – med en kort förklaring!”" }
   },
   {
     de: { cat: "Tipp", text: "„Stimme als Trainingspartner: Unter ‚Singen‘ triffst du Intervalle und Stufen direkt übers Mikrofon – die Live-Tonspur zeigt dir sofort, wie genau du liegst.“" },
@@ -1780,7 +1906,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Голос як партнер у тренуванні: у розділі «Спів» ти співаєш інтервали й ступені в мікрофон — жива лінія висоти одразу показує твою точність.»" },
     ur: { cat: "مشورہ", text: "«اپنی آواز کو ساتھی بنائیں: «گانا» میں مائیکروفون کے ذریعے وقفے اور درجات گائیں — لائیو پِچ لائن فوراً دکھاتی ہے کہ آپ کتنے درست ہیں۔»" },
     tr: { cat: "İpucu", text: "“Sesin en iyi çalışma arkadaşın: ‘Şan’ bölümünde mikrofonla aralıkları ve dereceleri söyle — canlı perde çizgisi ne kadar isabetli olduğunu anında gösterir.”" },
-    ar: { cat: "نصيحة", text: "«صوتك شريكك في التدريب: في قسم «الغناء» تغنّي المسافات والدرجات عبر الميكروفون — ويُظهر لك خط النغمة المباشر فوراً مدى دقتك.»" }
+    ar: { cat: "نصيحة", text: "«صوتك شريكك في التدريب: في قسم «الغناء» تغنّي المسافات والدرجات عبر الميكروفون — ويُظهر لك خط النغمة المباشر فوراً مدى دقتك.»" },
+    sv: { cat: "Tips", text: "”Använd rösten som träningspartner: under ’Sång’ sjunger du intervall och skalsteg i mikrofonen – och ser direkt hur nära du är.”" }
   },
   {
     de: { cat: "Tipp", text: "„Keyboard oder E-Piano griffbereit? Unter ‚Am Keyboard‘ spielst du Intervalle, Akkorde und Tonleitern direkt per MIDI – oder zum Ausprobieren einfach auf der Bildschirm-Klaviatur.“" },
@@ -1794,7 +1921,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Поруч є клавіатура чи цифрове піаніно? У розділі «На клавіатурі» грай інтервали, акорди й гами через MIDI — або просто на екранних клавішах.»" },
     ur: { cat: "مشورہ", text: "«کی بورڈ یا ڈیجیٹل پیانو پاس ہے؟ «کی بورڈ پر» میں وقفے، کارڈز اور اسکیلز براہِ راست MIDI سے بجائیں — یا اسکرین کی بورڈ پر آزمائیں۔»" },
     tr: { cat: "İpucu", text: "“Yakınında klavye veya dijital piyano var mı? ‘Klavyede’ bölümünde aralıkları, akorları ve gamları doğrudan MIDI ile — ya da ekran klavyesinde — çalabilirsin.”" },
-    ar: { cat: "نصيحة", text: "«لديك لوحة مفاتيح أو بيانو رقمي؟ في قسم «على لوحة المفاتيح» اعزف المسافات والتآلفات والسلالم مباشرة عبر MIDI — أو على مفاتيح الشاشة.»" }
+    ar: { cat: "نصيحة", text: "«لديك لوحة مفاتيح أو بيانو رقمي؟ في قسم «على لوحة المفاتيح» اعزف المسافات والتآلفات والسلالم مباشرة عبر MIDI — أو على مفاتيح الشاشة.»" },
+    sv: { cat: "Tips", text: "”Har du ett keyboard eller digitalpiano nära till hands? Spela intervall, ackord och skalor direkt via MIDI – eller på klaviaturen på skärmen.”" }
   },
   {
     de: { cat: "Tipp", text: "„Segno, Coda, sforzato oder ritardando? Im Notenbereich trainierst du jetzt auch Symbole, Spielanweisungen und Sprungzeichen – inklusive Klangbeispielen im Wissen!“" },
@@ -1808,7 +1936,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Segno, Coda, sforzato чи ritardando? У розділі Ноти тепер можна тренувати символи, штрихи й знаки переходу — зі звуковими прикладами у Знаннях!»" },
     ur: { cat: "مشورہ", text: "«Segno، Coda، sforzato یا ritardando؟ نوٹس پڑھنے میں اب آپ علامات، اظہار کے اشارے اور جمپ نشانات کی مشق بھی کر سکتے ہیں — علم میں آڈیو مثالوں کے ساتھ!»" },
     tr: { cat: "İpucu", text: "“Segno, Coda, sforzato ya da ritardando? Nota Okuma’da artık sembolleri, çalım işaretlerini ve atlama işaretlerini de çalışabilirsin — Bilgi’deki ses örnekleriyle!”" },
-    ar: { cat: "نصيحة", text: "«Segno أم Coda أم sforzato أم ritardando؟ في قراءة النوتة يمكنك الآن تدريب الرموز وتعليمات الأداء وعلامات القفز — مع أمثلة صوتية في المعرفة!»" }
+    ar: { cat: "نصيحة", text: "«Segno أم Coda أم sforzato أم ritardando؟ في قراءة النوتة يمكنك الآن تدريب الرموز وتعليمات الأداء وعلامات القفز — مع أمثلة صوتية في المعرفة!»" },
+    sv: { cat: "Tips", text: "”Segno, coda, sforzato eller ritardando? I notläsningen övar du nu också symboler, spelanvisningar och hopptecken – med ljudexempel i kunskapsdelen!”" }
   },
   {
     de: { cat: "Tipp", text: "„Schon das Rhythmus-Rad im Wissensbereich gedreht? Dort hörst du neun Unterteilungen von Vierteln bis Triolen und Sechzehnteln direkt im laufenden Puls.“" },
@@ -1822,7 +1951,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Вже крутив Колесо ритму в розділі Знання? Там звучать дев’ять поділів — від чвертей до тріолей і шістнадцятих — у живому рівному пульсі.»" },
     ur: { cat: "مشورہ", text: "«کیا آپ نے علم کے حصے میں ردم وہیل گھمایا ہے؟ وہاں چوتھائی سے لے کر ٹرپلیٹس اور سولہویں تک نو تقسیمیں مسلسل نبض کے ساتھ سن سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Bilgi bölümündeki Ritim Çarkı’nı çevirdin mi? Dörtlüklerden üçlemelere ve onaltılıklara kadar dokuz bölünmeyi canlı bir nabız üstünde dinleyebilirsin.”" },
-    ar: { cat: "نصيحة", text: "«هل جرّبت عجلة الإيقاع في قسم المعرفة؟ تستمع فيها إلى تسع تقسيمات من النوار حتى الثلاثيات والدوبل كروش ضمن نبض حي ومستمر.»" }
+    ar: { cat: "نصيحة", text: "«هل جرّبت عجلة الإيقاع في قسم المعرفة؟ تستمع فيها إلى تسع تقسيمات من النوار حتى الثلاثيات والدوبل كروش ضمن نبض حي ومستمر.»" },
+    sv: { cat: "Tips", text: "”Har du snurrat på rytmhjulet i kunskapsdelen? Hör nio underdelningar, från fjärdedelar till trioler och sextondelar, mitt i en levande puls.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Was lange ruht, rostet ein bisschen: Wenn eine gemeisterte Stufe wieder reif zum Auffrischen ist, meldet sich Lauscher sanft – ein kurzer Check hält sie frisch.“" },
@@ -1836,7 +1966,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Те, що довго лежить без діла, трохи іржавіє: коли опанований рівень час освіжити, Lauscher лагідно нагадає — коротка перевірка збереже його свіжим.»" },
     ur: { cat: "حوصلہ افزائی", text: "«جو مہارت دیر تک نہ دہرائی جائے وہ ذرا مدھم پڑ جاتی ہے: جب کوئی مکمل سطح تازہ کرنے کے قابل ہو تو Lauscher نرمی سے یاد دلاتا ہے۔»" },
     tr: { cat: "Motivasyon", text: "“Uzun süre bekleyen beceri biraz paslanır: tamamladığın bir seviye tazeleme zamanına geldiğinde Lauscher nazikçe haber verir — kısa bir tekrar onu diri tutar.”" },
-    ar: { cat: "تشجيع", text: "«ما يُترك طويلاً يصدأ قليلاً: عندما يحين وقت إنعاش مستوى أتقنته سابقاً يذكّرك Lauscher بلطف — ومراجعة قصيرة تبقيه حاضراً في أذنك.»" }
+    ar: { cat: "تشجيع", text: "«ما يُترك طويلاً يصدأ قليلاً: عندما يحين وقت إنعاش مستوى أتقنته سابقاً يذكّرك Lauscher بلطف — ومراجعة قصيرة تبقيه حاضراً في أذنك.»" },
+    sv: { cat: "Uppmuntran", text: "”Det som ligger länge blir lite dammigt: när en säker nivå behöver friskas upp säger Lauscher till – en snabbkoll håller den i form.”" }
   },
   {
     de: { cat: "Tipp", text: "„Lieber ganz schlicht beim Üben? In den Einstellungen warten ruhige Themes wie ‚Ambient‘ – und selbst meinen Bühnen-Sticker kannst du dort jederzeit ausblenden.“" },
@@ -1850,7 +1981,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Полюбляєш стриманий мінімалізм під час занять? У налаштуваннях є спокійні теми на кшталт «Ambient» — і там же можна приховати мій стікер на сцені.»" },
     ur: { cat: "مشورہ", text: "«مشق کے دوران بالکل سادہ انداز پسند ہے؟ سیٹنگز میں «Ambient» جیسی پرسکون تھیمز موجود ہیں — اور آپ وہاں میرا اسٹیج اسٹیکر بھی چھپا سکتے ہیں۔»" },
     tr: { cat: "İpucu", text: "“Çalışırken daha sade bir görünüm mü istersin? Ayarlar’da ‘Ambient’ gibi sakin temalar var — istersen sahnedeki çıkartmamı bile oradan gizleyebilirsin.”" },
-    ar: { cat: "نصيحة", text: "«تفضّل مظهراً هادئاً وبسيطاً أثناء التمرين؟ في الإعدادات تنتظرك سمات هادئة مثل «Ambient» — ويمكنك حتى إخفاء ملصقي على المنصة متى شئت.»" }
+    ar: { cat: "نصيحة", text: "«تفضّل مظهراً هادئاً وبسيطاً أثناء التمرين؟ في الإعدادات تنتظرك سمات هادئة مثل «Ambient» — ويمكنك حتى إخفاء ملصقي على المنصة متى شئت.»" },
+    sv: { cat: "Tips", text: "”Vill du ha det riktigt avskalat när du övar? Inställningarna har lugna teman som ’Ambient’ – och mitt klistermärke kan du gömma när du vill.”" }
   },
   {
     de: { cat: "Willkommen", text: "„Neu bei Lauscher oder kurz den Überblick verloren? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ findest du eine einfache Einführung in alle Bereiche.“" },
@@ -1864,7 +1996,8 @@ registerColocatedQuotes([
     uk: { cat: "Ласкаво просимо", text: "«Вперше в Lauscher або хочеш швидко зорієнтуватися? У Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка» є простий путівник по всіх розділах.»" },
     ur: { cat: "خوش آمدید", text: "«Lauscher میں نئے ہیں یا فوری تعارف چاہتے ہیں؟ ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› میں ایپ کے تمام حصوں کی سادہ رہنمائی موجود ہے۔»" },
     tr: { cat: "Hoş Geldin", text: "“Lauscher’da yeni misin ya da kısa bir özet mi arıyorsun? Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ altında uygulamanın her bölümüne dair basit bir rehber var.”" },
-    ar: { cat: "أهلاً بك", text: "«جديد في Lauscher أو تريد لمحة سريعة؟ من الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» تجد دليلاً بسيطاً يشرح كل أقسام التطبيق.»" }
+    ar: { cat: "أهلاً بك", text: "«جديد في Lauscher أو تريد لمحة سريعة؟ من الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» تجد دليلاً بسيطاً يشرح كل أقسام التطبيق.»" },
+    sv: { cat: "Välkommen", text: "”Ny i Lauscher eller sugen på en snabb rundtur? Under Inställningar\u00a0→ ’Om Lauscher’\u00a0→ ’Hjälp’ finns en enkel guide till alla delar av appen.”" }
   },
   {
     de: { cat: "Tipp", text: "„Fragst du dich, wofür Demo, Schleife, ‚Nur hören‘ oder die vier Symbole unten da sind? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ ist alles kurz erklärt.“" },
@@ -1878,7 +2011,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Цікаво, для чого потрібні Демо, Повтор, «Лише слухати» чи чотири значки внизу? У Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка» усе коротко пояснено.»" },
     ur: { cat: "مشورہ", text: "«سوچ رہے ہیں کہ ڈیمو، لوپ، ‹صرف سنیں› یا نیچے والے چار آئیکنز کس کام کے ہیں؟ ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› میں سب کچھ مختصر اور سادہ انداز میں بتایا گیا ہے۔»" },
     tr: { cat: "İpucu", text: "“Demo, Döngü, ‘Sadece Dinle’ ya da alttaki dört simge ne işe yarıyor diye merak mı ediyorsun? Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ bölümünde hepsi kısaca anlatılıyor.”" },
-    ar: { cat: "نصيحة", text: "«تتساءل عن دور العرض التوضيحي أو التكرار أو «استماع فقط» أو الرموز الأربعة في الأسفل؟ افتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لشرح موجز وواضح.»" }
+    ar: { cat: "نصيحة", text: "«تتساءل عن دور العرض التوضيحي أو التكرار أو «استماع فقط» أو الرموز الأربعة في الأسفل؟ افتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لشرح موجز وواضح.»" },
+    sv: { cat: "Tips", text: "”Undrar du vad Demo, Slinga, ’Bara lyssna’ eller de fyra ikonerna längst ner gör? Öppna Inställningar\u00a0→ ’Om Lauscher’\u00a0→ ’Hjälp’.”" }
   },
   {
     de: { cat: "Tipp", text: "„Wohin zuerst – Tagesrunde, Lernpfade oder einfach Stufe\u00a01? Im ‚Über Lauscher‘-Fenster wartet der ‚Hilfe‘-Knopf mit einem kleinen Wegweiser durch die App.“" },
@@ -1892,7 +2026,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«З чого почати — Щоденне коло, Навчальні шляхи чи просто Рівень\u00a01? У вікні «Про Lauscher» кнопка «Довідка» дає короткий дороговказ по застосунку.»" },
     ur: { cat: "مشورہ", text: "«کہاں سے شروع کریں — روزانہ راؤنڈ، سیکھنے کے راستے یا سیدھا درجہ\u00a01؟ ‹Lauscher کے بارے میں› میں ‹مدد› کا بٹن پوری ایپ کے لیے آسان رہنمائی دیتا ہے۔»" },
     tr: { cat: "İpucu", text: "“Nereden başlasam — Günlük tur, Öğrenme yolları yoksa doğrudan Seviye\u00a01 mi? ‘Lauscher Hakkında’ penceresindeki ‘Yardım’ düğmesi uygulama için kısa bir yol haritası sunar.”" },
-    ar: { cat: "نصيحة", text: "«لا تعرف من أين تبدأ — جولة اليوم أم مسارات التعلّم أم المستوى\u00a01 مباشرة؟ في نافذة «حول Lauscher» ينتظرك زر «مساعدة» بخريطة بسيطة للتطبيق.»" }
+    ar: { cat: "نصيحة", text: "«لا تعرف من أين تبدأ — جولة اليوم أم مسارات التعلّم أم المستوى\u00a01 مباشرة؟ في نافذة «حول Lauscher» ينتظرك زر «مساعدة» بخريطة بسيطة للتطبيق.»" },
+    sv: { cat: "Tips", text: "”Osäker på var du ska börja – Dagens runda, lärstigar eller direkt på nivå\u00a01? Tryck på ’Hjälp’ i ’Om Lauscher’ så får du en vänlig vägvisare.”" }
   },
   {
     de: { cat: "Tipp", text: "„Notenpult, Buch, Lautsprecher und Zahnrad – was steckt hinter den Symbolen? In ‚Über Lauscher‘ zeigt dir ‚Hilfe‘ alle wichtigen Funktionen auf einen Blick.“" },
@@ -1906,7 +2041,8 @@ registerColocatedQuotes([
     uk: { cat: "Порада", text: "«Пюпітр, книжка, динамік і шестерня — що ховається за значками? У «Про Lauscher» розділ «Довідка» показує головні можливості з першого погляду.»" },
     ur: { cat: "مشورہ", text: "«میوزک اسٹینڈ، کتاب، اسپیکر اور گیئر — ہر آئیکن کے پیچھے کیا ہے؟ ‹Lauscher کے بارے میں› میں ‹مدد› آپ کو تمام اہم سہولتیں ایک نظر میں دکھاتی ہے۔»" },
     tr: { cat: "İpucu", text: "“Nota sehpası, kitap, hoparlör ve dişli — bu simgelerin ardında neler var? ‘Lauscher Hakkında’ içindeki ‘Yardım’ bölümü temel özellikleri tek bakışta gösterir.”" },
-    ar: { cat: "نصيحة", text: "«حامل النوتة والكتاب ومكبر الصوت والترس — ماذا يوجد خلف كل رمز؟ في «حول Lauscher» تعرض لك «مساعدة» أهم المزايا بنظرة واحدة.»" }
+    ar: { cat: "نصيحة", text: "«حامل النوتة والكتاب ومكبر الصوت والترس — ماذا يوجد خلف كل رمز؟ في «حول Lauscher» تعرض لك «مساعدة» أهم المزايا بنظرة واحدة.»" },
+    sv: { cat: "Tips", text: "”Notställ, bok, högtalare och kugghjul – vad döljer sig bakom ikonerna? Öppna ’Hjälp’ i ’Om Lauscher’ och se det viktigaste på en gång.”" }
   },
   {
     de: { cat: "Mutmacher", text: "„Du musst nicht alles sofort kennen: Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ kannst du jederzeit entspannt nachschauen, wie die App funktioniert.“" },
@@ -1920,7 +2056,8 @@ registerColocatedQuotes([
     uk: { cat: "Підбадьорення", text: "«Не обов’язково знати все з першого дня: зазирни будь-коли в Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка», щоб спокійно освіжити, як працює застосунок.»" },
     ur: { cat: "حوصلہ افزائی", text: "«پہلے ہی دن سب کچھ جاننا ضروری نہیں: جب چاہیں ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› کھول کر سکون سے دیکھ لیں کہ ایپ کیسے کام کرتی ہے۔»" },
     tr: { cat: "Motivasyon", text: "“İlk günden her şeyi bilmek zorunda değilsin: uygulamanın nasıl çalıştığına sakin bir göz atmak için istediğin zaman Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ bölümüne uğrayabilirsin.”" },
-    ar: { cat: "تشجيع", text: "«ليس عليك معرفة كل شيء من اليوم الأول: يمكنك في أي وقت فتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لتتذكر بهدوء كيف يعمل التطبيق.»" }
+    ar: { cat: "تشجيع", text: "«ليس عليك معرفة كل شيء من اليوم الأول: يمكنك في أي وقت فتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لتتذكر بهدوء كيف يعمل التطبيق.»" },
+    sv: { cat: "Uppmuntran", text: "”Du behöver inte kunna allt första dagen: under Inställningar\u00a0→ ’Om Lauscher’\u00a0→ ’Hjälp’ kan du alltid läsa på i lugn och ro.”" }
   },
   {
     weight: 4,
@@ -1935,7 +2072,8 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Lauscher супроводжує твоє навчання, але не замінює — і не може замінити — практику на власному інструменті та живі уроки.»" },
     ur: { cat: "اہم بات", text: "«Lauscher سیکھنے میں آپ کا ساتھی ہے، لیکن یہ نہ تو اصل ساز پر مشق اور حقیقی اسباق کا نعم البدل ہے اور نہ ہو سکتا ہے۔»" },
     tr: { cat: "Not", text: "“Lauscher öğrenme yolculuğunda sana eşlik eder; ancak kendi enstrümanında çalışmanın ve gerçek derslerin yerini tutmaz — zaten tutamaz da.”" },
-    ar: { cat: "ملاحظة", text: "«Lauscher يرافقك في التعلّم، لكنه لا يغني عن التدرّب على آلتك الحقيقية أو عن الدروس الفعلية — ولا يمكنه أن يحلّ محلّهما.»" }
+    ar: { cat: "ملاحظة", text: "«Lauscher يرافقك في التعلّم، لكنه لا يغني عن التدرّب على آلتك الحقيقية أو عن الدروس الفعلية — ولا يمكنه أن يحلّ محلّهما.»" },
+    sv: { cat: "Obs", text: "”Lauscher är ett sällskap när du lär dig, ingen ersättning för att öva på ditt instrument eller ta riktiga lektioner – och kan inte heller ersätta dem.”" }
   },
   {
     weight: 4,
@@ -1950,7 +2088,8 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Тут ти тренуєш слух і музичні знання — практичну техніку гри, поставу та відчуття інструмента можна здобути лише на справжньому інструменті.»" },
     ur: { cat: "اہم بات", text: "«یہاں آپ سماعت کی سمجھ اور موسیقی کا علم سیکھتے ہیں — عملی بجانے کی مہارت، درست انداز اور ساز کا احساس صرف اصل ساز پر ہی سیکھا جاتا ہے۔»" },
     tr: { cat: "Not", text: "“Burada işitme becerini ve müzik bilgini geliştirirsin — pratik çalım tekniği, duruş ve enstrüman hissini ancak gerçek enstrüman başında öğrenebilirsin.”" },
-    ar: { cat: "ملاحظة", text: "«هنا تدرّب فهمك السمعي ومعرفتك الموسيقية — أما تقنية العزف العملية والوضعية والإحساس بالآلة فتُكتسب فقط على آلة حقيقية.»" }
+    ar: { cat: "ملاحظة", text: "«هنا تدرّب فهمك السمعي ومعرفتك الموسيقية — أما تقنية العزف العملية والوضعية والإحساس بالآلة فتُكتسب فقط على آلة حقيقية.»" },
+    sv: { cat: "Obs", text: "”Här bygger du upp ditt lyssnande och din musikkunskap – spelteknik, hållning och anslag lär man sig bara vid ett riktigt instrument.”" }
   },
   {
     weight: 4,
@@ -1965,7 +2104,8 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Lauscher загострює слух і пояснює зв’язки в музиці, але техніка, вправність рук і живий звук народжуються лише під час регулярної гри на інструменті.»" },
     ur: { cat: "اہم بات", text: "«Lauscher آپ کے کان کو تیز کرتا اور اصول سمجھاتا ہے، لیکن انگلیوں کی مہارت اور اصل سُر کی پختگی صرف ساز پر باقاعدہ مشق سے آتی ہے۔»" },
     tr: { cat: "Not", text: "“Lauscher kulağını keskinleştirir ve bağlantıları açıklar; ama parmak hakimiyeti, üfleme tekniği ve ton üretimi yalnızca enstrümanla düzenli çalışarak gelişir.”" },
-    ar: { cat: "ملاحظة", text: "«Lauscher يشحذ أذنك ويشرح الترابطات الموسيقية، لكن مرونة الأصابع وجودة الصوت لا تنمو إلا بالتمرين المنتظم على الآلة.»" }
+    ar: { cat: "ملاحظة", text: "«Lauscher يشحذ أذنك ويشرح الترابطات الموسيقية، لكن مرونة الأصابع وجودة الصوت لا تنمو إلا بالتمرين المنتظم على الآلة.»" },
+    sv: { cat: "Obs", text: "”Lauscher skärper örat och förklarar hur musik hänger ihop – fingerfärdighet, tonbildning och riktig spelvana växer bara vid ditt instrument.”" }
   },
   {
     weight: 4,
@@ -1980,7 +2120,8 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Жоден застосунок не замінить хорошого викладача: Lauscher дає теорію й тренування слуху між заняттями, а справжня гра народжується на уроках і з інструментом.»" },
     ur: { cat: "اہم بات", text: "«کوئی ایپ ایک اچھے استاد کی جگہ نہیں لے سکتی: Lauscher وقفوں میں تھیوری اور سماعت کی مشق دیتا ہے، جبکہ اصل فن سیکھنا استاد اور ساز کے ساتھ ہی ممکن ہے۔»" },
     tr: { cat: "Not", text: "“Hiçbir uygulama iyi bir öğretmenin yerini tutamaz: Lauscher aralarda teori ve kulak eğitimi sunar — gerçek çalım derslerde ve enstrüman başında oluşur.”" },
-    ar: { cat: "ملاحظة", text: "«لا تطبيق يغني عن معلم جيد: Lauscher يقدّم النظرية وتدريب الأذن بين الحصص — أما العزف الحقيقي فينمو في الدرس ومع الآلة.»" }
+    ar: { cat: "ملاحظة", text: "«لا تطبيق يغني عن معلم جيد: Lauscher يقدّم النظرية وتدريب الأذن بين الحصص — أما العزف الحقيقي فينمو في الدرس ومع الآلة.»" },
+    sv: { cat: "Obs", text: "”Ingen app ersätter en bra lärare: Lauscher ger teori och gehörsträning däremellan, medan spelandet växer på lektioner och i praktiken.”" }
   },
   {
     weight: 4,
@@ -1995,7 +2136,8 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Те, що ти чуєш і розумієш тут, по-справжньому оживає лише на інструменті: використовуй Lauscher як доповнення до занять, а не замість них!»" },
     ur: { cat: "اہم بات", text: "«جو کچھ آپ یہاں سنتے اور سمجھتے ہیں وہ اصل میں آپ کے ساز پر ہی زندہ ہوتا ہے: Lauscher کو اپنی مشق کے ساتھ معاون بنائیں — اس کے بدلے کبھی نہیں!»" },
     tr: { cat: "Not", text: "“Burada duyduğun ve anladığın her şey asıl enstrümanında can bulur: Lauscher'ı çalışmanın yanında bir eşlikçi olarak kullan — asla onun yerine değil!”" },
-    ar: { cat: "ملاحظة", text: "«كل ما تسمعه وتفهمه هنا لا ينبض بالحياة إلا على آلتك: استخدم Lauscher رفيقاً بجانب تمرينك — وليس بديلاً عنه!»" }
+    ar: { cat: "ملاحظة", text: "«كل ما تسمعه وتفهمه هنا لا ينبض بالحياة إلا على آلتك: استخدم Lauscher رفيقاً بجانب تمرينك — وليس بديلاً عنه!»" },
+    sv: { cat: "Obs", text: "”Allt du hör och förstår här får liv först på ditt instrument: använd Lauscher vid sidan av övandet – aldrig i stället för det!”" }
   },
   {
     weight: 4,
@@ -2010,6 +2152,7 @@ registerColocatedQuotes([
     uk: { cat: "Важливо", text: "«Скажемо чесно: Lauscher не навчає практичних навичок гри, а лише дає знання й розуміння на слух. Твій інструмент і хороші уроки залишаються незамінними!»" },
     ur: { cat: "اہم بات", text: "«صاف بات یہ ہے: Lauscher عملی بجانے کی مہارت نہیں سکھاتا، بلکہ صرف علم اور سماعت کی سمجھ دیتا ہے۔ آپ کا ساز اور اچھے اسباق ہمیشہ ناگزیر رہیں گے!»" },
     tr: { cat: "Not", text: "“Açık konuşalım: Lauscher sana pratik çalım becerileri değil, bilgi ve işitme kavrayışı kazandırır. Enstrümanın ve iyi bir eğitim her zaman vazgeçilmezdir!”" },
-    ar: { cat: "ملاحظة", text: "«بصراحة تامة: مع Lauscher لا تتعلم مهارات العزف العملية، بل المعرفة والفهم السمعي. تبقى آلتك والمعلم الجيد لا غنى عنهما!»" }
+    ar: { cat: "ملاحظة", text: "«بصراحة تامة: مع Lauscher لا تتعلم مهارات العزف العملية، بل المعرفة والفهم السمعي. تبقى آلتك والمعلم الجيد لا غنى عنهما!»" },
+    sv: { cat: "Obs", text: "”Helt ärligt: Lauscher lär inte ut praktiskt spel, bara kunskap och lyssnande. Ditt instrument och bra lektioner går inte att ersätta!”" }
   }
 ]);

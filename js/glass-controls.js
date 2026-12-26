@@ -1,7 +1,67 @@
 /** Lauscher • Bewegung der Glas-Elemente: Füllstand der Regler (--range-fill, 0…1) und Zustand beim Ziehen (.is-dragging),
- *  Höhe der Kopfzeile für den weichen Auslauf (--head-h), gleitende Pille der Umschalter.
+ *  Wölbung der Navigation, weicher Auslauf der Kopfzeile (--head-h), gleitende Pille der Umschalter.
  *  Aussehen: css/exercise-fit-touch.css, letzte Abschnitte. */
 "use strict";
+
+const CAPSULE_REFRACTION_ENABLED = true;
+
+/** Kleine statische Verschiebungskarte in CSS-Pixeln, ohne Inhalte der Seite.
+ * Die Normale zeigt auf das nächste Stück der Mittelachse der Kapsel.
+ * 128 = keine Verschiebung, der volle Bereich entspricht 36 px in #capsuleLens. */
+function makeCapsuleLensMap(width, height) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  const image = ctx.createImageData(width, height);
+  const pixels = image.data;
+  const radius = height / 2;
+  for (let y = 0; y < height; y++) {
+    const dy = y + 0.5 - radius;
+    for (let x = 0; x < width; x++) {
+      const px = x + 0.5;
+      const dx = px - Math.max(radius, Math.min(width - radius, px));
+      const length = Math.hypot(dx, dy);
+      const depth = Math.max(0, radius - length);
+      const edge = Math.exp(-depth / 3.4);
+      const shift = (16.5 * edge + 1.15 * Math.exp(-depth / 10)) * 255 / 36 / (length || 1);
+      const i = 4 * (y * width + x);
+      pixels[i] = 127.5 - dx * shift;
+      pixels[i + 1] = 127.5 - dy * shift;
+      pixels[i + 2] = 212 * edge;
+      pixels[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return canvas.toDataURL();
+}
+
+function initCapsuleLens() {
+  const nav = document.getElementById("bottomNav");
+  const map = document.getElementById("capsuleLensMap");
+  if (!CAPSULE_REFRACTION_ENABLED || !nav || !map || typeof ResizeObserver !== "function" ||
+      typeof SVGFEDisplacementMapElement === "undefined") return;
+  let lastSize = "";
+  const observer = new ResizeObserver(() => {
+    const width = nav.offsetWidth;
+    const height = nav.offsetHeight;
+    const size = width + "x" + height;
+    if (!height || width < height || size === lastSize) return;
+    try {
+      const src = makeCapsuleLensMap(width, height);
+      if (!src) return;
+      map.setAttribute("href", src);
+      nav.classList.add("has-capsule-lens");
+      lastSize = size;
+    } catch {
+      // Ohne Canvas-Export bleibt die normale Weichzeichnung erhalten.
+      nav.classList.remove("has-capsule-lens");
+      observer.disconnect();
+    }
+  });
+  observer.observe(nav);
+}
 
 function getRangeFillRatio(min, max, value) {
   const lo = Number.isFinite(Number(min)) && min !== "" ? Number(min) : 0;
@@ -117,13 +177,12 @@ function slideGlassSeg(from, btn) {
   const ratio = from.width / to.width;
   const done = () => {
     ghost.remove();
-    btn.classList.remove("is-seg-sliding");
+    if (!btn.querySelector(":scope > .glass-seg-ghost")) btn.classList.remove("is-seg-sliding");
   };
   const anim = ghost.animate([
     { transform: `translateX(${dx}px) scale(${ratio}, 1)` },
-    { transform: `translateX(${dx * 0.3}px) scale(${1 + (ratio - 1) * 0.3 + 0.05}, 1.12)`, offset: 0.45 },
     { transform: "none" }
-  ], { duration: 360, easing: "cubic-bezier(0.3, 0.1, 0.2, 1)" });
+  ], { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.24, 1)" });
   anim.onfinish = done;
   anim.oncancel = done;
 }

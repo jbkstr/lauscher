@@ -4,27 +4,26 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 103 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Gemini · `main` bei PR 109 (+ Norwegisch) · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 26.12.2026 | Gemini | Niederländisch (`nl`): Musikdidaktik-Check, Rechtschreib- & Guide-Abgleich mit UI-Kacheln | [103](https://github.com/jbkstr/lauscher/pull/103) |
-| 26.12.2026 | Gemini | Niederländisch (`nl`, Nederlands) als 11. Sprache für App, Übungen und Wissen ergänzt | [102](https://github.com/jbkstr/lauscher/pull/102) |
-| 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
-| 25.12.2026 | Account 1 | Release `0.63.0-beta` (Build 82) | [100](https://github.com/jbkstr/lauscher/pull/100) |
-| 25.12.2026 | Account 1 | Glas-Design für Kopfzeile, Umschalter, Suchfelder und Auswahlmenüs in Übungen | [99](https://github.com/jbkstr/lauscher/pull/99) |
+| 26.12.2026 | Gemini | Norwegisch (`no`, Norsk / Bokmål) als 13. Sprache für App, Übungen und Wissen, inkl. Musikdidaktik-Check | — |
+| 26.12.2026 | Codex | Rauchglas und höhere Leiste in Menü, Übungen und Einsingen (auf allen Geräten getestet) | [109](https://github.com/jbkstr/lauscher/pull/109) |
+| 26.12.2026 | Account 1 | Anzeigefehler: Pfeile in Urdu und Arabisch in Leserichtung, Lernpfad und polnische Startseite auf sehr schmalen Handys, ukrainisches Datum | [108](https://github.com/jbkstr/lauscher/pull/108) |
+| 26.12.2026 | Account 1 | Prüfungen und Farbdesigner: Auswahlfelder im App-Design, damit gibt es keine Systemlisten mehr | [107](https://github.com/jbkstr/lauscher/pull/107) |
+| 26.12.2026 | Account 1 | Griffbrett: Auswahl für Stimmung und Basston im App-Design statt der Systemliste | [106](https://github.com/jbkstr/lauscher/pull/106) |
 
 ## Gerade in Arbeit
 
-- **Norwegisch (`no`, Bokmål) als 12. Sprache** (`add_norwegian_translation`): Infrastruktur, Skripte, Tests, alle Inline-Texte, das komplette i18n-Paket (`lang-no.js`) sowie alle 83 Wissensquellen (`knowledge-no.js`) sind fertig und musikdidaktisch geprüft. Abschließender `finish.py`- und Browser-/A11y-Check läuft; bereit für PR nach Freigabe.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
-- [ ] Glas-Design auf echten Geräten ansehen: Scrollen mit der weich auslaufenden Kopfzeile, Ziehen der Regler, Umschalter, Aussehen in Safari und auf dem iPhone
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 
 ## Offene Punkte
@@ -34,11 +33,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Größere Änderungen**
 
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
-
-**Beim Umsetzen aufgefallen**
-
-- [ ] Sehr schmale Bildschirme (320 px): Auf der Lernpfad-Seite lässt das Schild „Als Nächstes“ langen Namen wie „Violinschlüssel“ zu wenig Platz, auch auf Französisch, Spanisch und Italienisch. Auf der polnischen Startseite ist der Text im Startkasten unten 3 px abgeschnitten
-- [ ] Übersetzungen: In Urdu und Arabisch zeigt der Pfeil für „weiter“ auf 25 Knöpfen noch nach rechts. Im Ukrainischen steht im Hörvergleich nach dem Datum ein doppelter Punkt
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

@@ -199,4 +199,26 @@ registerCircle({
       "VI": "Submediant",
       "VII": "Subtonika"
     }
+  },
+  sv: {
+    "major": {
+      "I": "Tonika",
+      "ii": "Subd.-par.",
+      "iii": "Mediant",
+      "IV": "Subdominant",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Mollparallell",
+      "vii°": "Förm. ledton"
+    },
+    "minor": {
+      "i": "Molltonika",
+      "ii°": "Förminskad",
+      "III": "Durparallell",
+      "iv": "Mollsubdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonika"
+    }
   }}, "circleRoles");

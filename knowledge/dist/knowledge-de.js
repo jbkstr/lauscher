@@ -1,7 +1,7 @@
 // Lauscher • Wissen (de) – erzeugt von scripts/build-knowledge.py
 // Quelle: knowledge/ – nie von Hand bearbeiten!
 "use strict";
-const KNOWLEDGE_ARTICLE_ORDER = ["art-why-ear-training","art-functional","art-review-mistakes","art-talking-about-music","art-song-tricks","art-mnemonics","art-check-tabs","art-musical-form","art-music-history","art-musical-genres","art-4chords","art-jazz-voicings","art-jazz-progressions","art-jazz-phrasing","art-nashville-number-system","art-gravity","art-minor-plagal","art-enharmonics","art-modes-colors","art-physics-waves","art-temperament","art-frequency-words","art-world-music-cultures"];
+const KNOWLEDGE_ARTICLE_ORDER = ["art-why-ear-training","art-functional","art-review-mistakes","art-talking-about-music","art-song-tricks","art-mnemonics","art-check-tabs","art-musical-form","art-music-history","art-musical-genres","art-4chords","art-piano-comping","art-jazz-voicings","art-jazz-progressions","art-jazz-phrasing","art-nashville-number-system","art-gravity","art-minor-plagal","art-enharmonics","art-modes-colors","art-physics-waves","art-temperament","art-frequency-words","art-world-music-cultures"];
 const CIRCLE_OF_FIFTHS_FR_DATA = {"C":{"sigFr":"0 altération","majorFr":"Do majeur","minorFr":"La mineur","enharmonicFr":"","accFr":"Aucun dièse ni bémol (uniquement les touches blanches au piano)","trickFr":"Point zéro à midi du cycle : toutes les notes naturelles servent de référence.","vibeFr":"Ouvert, neutre, idéal pour débuter, en chœur et en lecture."},"G":{"sigFr":"1 dièse (♯)","majorFr":"Sol majeur","minorFr":"Mi mineur","enharmonicFr":"","accFr":"1♯ : Fa♯ (note sensible vers Sol)","trickFr":"Dernier dièse (Fa♯) + 1 demi-ton au-dessus = Sol majeur.","vibeFr":"Ouvert et résonant à la guitare acoustique, aux cordes et en folk/pop."},"D":{"sigFr":"2 dièses (♯)","majorFr":"Ré majeur","minorFr":"Si mineur","enharmonicFr":"","accFr":"2♯ : Fa♯, Do♯","trickFr":"Dernier dièse = Do♯ → un demi-ton au-dessus = Ré majeur.","vibeFr":"Tonalité éclatante pour les cordes, le rock et l’orchestre."},"A":{"sigFr":"3 dièses (♯)","majorFr":"La majeur","minorFr":"Fa♯ mineur","enharmonicFr":"","accFr":"3♯ : Fa♯, Do♯, Sol♯","trickFr":"Dernier dièse = Sol♯ → un demi-ton au-dessus = La majeur.","vibeFr":"Chaleureuse et brillante à la guitare, au violon et au chant."},"E":{"sigFr":"4 dièses (♯)","majorFr":"Mi majeur","minorFr":"Do♯ mineur","enharmonicFr":"","accFr":"4♯ : Fa♯, Do♯, Sol♯, Ré♯","trickFr":"Dernier dièse = Ré♯ → un demi-ton au-dessus = Mi majeur.","vibeFr":"Royaume de la guitare électrique, du blues et du rock classique."},"B":{"sigFr":"5 dièses (♯) / 7♭","majorFr":"Si majeur","minorFr":"Sol♯ mineur","enharmonicFr":"Enharmonique : Do♭ majeur (7♭) / La♭ mineur","accFr":"5♯ : Fa♯, Do♯, Sol♯, Ré♯, La♯","trickFr":"Dernier dièse = La♯ → un demi-ton au-dessus = Si majeur.","vibeFr":"Tombe très naturellement sous les doigts au piano (utilise les 5 touches noires)."},"F#":{"sigFr":"6 dièses / 6 bémols","majorFr":"Fa♯ majeur","minorFr":"Ré♯ / Mi♭ mineur","enharmonicFr":"Pont enharmonique de 6 heures : Fa♯ majeur (6♯) sonne exactement comme Sol♭ majeur (6♭ : Sol♭–La♭–Si♭–Do♭–Ré♭–Mi♭–Fa).","accFr":"6♯ : Fa♯, Do♯, Sol♯, Ré♯, La♯, Mi♯  (ou 6♭ : Si♭, Mi♭, La♭, Ré♭, Sol♭, Do♭)","trickFr":"Juste en face de Do majeur (pôle triton !) : au-delà, les bémols sont souvent plus simples à lire.","vibeFr":"Couleur riche et miroitante très appréciée en gospel, R&B et impressionnisme."},"Db":{"sigFr":"5 bémols (♭) / 7♯","majorFr":"Ré♭ majeur","minorFr":"Si♭ mineur","enharmonicFr":"Enharmonique : Do♯ majeur (7♯) / La♯ mineur","accFr":"5♭ : Si♭, Mi♭, La♭, Ré♭, Sol♭","trickFr":"L’avant-dernier bémol est Ré♭ → Ré♭ majeur !","vibeFr":"Timbre velouté et romantique adoré des pianistes de jazz et des ballades."},"Ab":{"sigFr":"4 bémols (♭)","majorFr":"La♭ majeur","minorFr":"Fa mineur","enharmonicFr":"","accFr":"4♭ : Si♭, Mi♭, La♭, Ré♭","trickFr":"Avant-dernier bémol = La♭ → La♭ majeur.","vibeFr":"Doux et ample — un grand classique des standards de jazz, soul et harmonies à vent."},"Eb":{"sigFr":"3 bémols (♭)","majorFr":"Mi♭ majeur","minorFr":"Do mineur","enharmonicFr":"","accFr":"3♭ : Si♭, Mi♭, La♭","trickFr":"Avant-dernier bémol = Mi♭ → Mi♭ majeur.","vibeFr":"Tonalité noble et héroïque pour les cuivres, le saxophone alto et la symphonie."},"Bb":{"sigFr":"2 bémols (♭)","majorFr":"Si♭ majeur","minorFr":"Sol mineur","enharmonicFr":"","accFr":"2♭ : Si♭, Mi♭","trickFr":"Avant-dernier bémol = Si♭ → Si♭ majeur.","vibeFr":"Tonalité reine du big band, de la trompette, de la clarinette et du jazz moderne."},"F":{"sigFr":"1 bémol (♭)","majorFr":"Fa majeur","minorFr":"Ré mineur","enharmonicFr":"","accFr":"1♭ : Si♭ (le Si naturel est abaissé en Si♭)","trickFr":"La seule à retenir directement : un seul bémol à la clé donne toujours Fa majeur.","vibeFr":"Tonalité chaleureuse et pastorale chérie des chœurs, cors et ballades folk."}};
 const CIRCLE_OF_FIFTHS_WHEEL = [{"idx":0,"rootKey":"C","sigShort":"0","sigDe":"0 Vorzeichen","sigEn":"0 Sharps / Flats","wheelMajorDe":"C","wheelMajorIntl":"C","wheelMinorDe":"a","wheelMinorIntl":"Am","minorDe":"a-Moll","minorIntl":"A-Moll","minorEn":"A Minor","rootMidi":60,"minorMidi":57,"notesDe":["C","D","E","F","G","A","H"],"notesIntl":["C","D","E","F","G","A","B"],"enharmonicDe":"","enharmonicEn":"","accDe":"Keine Kreuz- oder Be-Vorzeichen (nur weiße Tasten am Klavier)","accEn":"No sharps or flats (white keys only)","trickDe":"12-Uhr-Nullpunkt des Zirkels: Alle Stammton-Intervalle bilden den Ausgangspunkt für jede andere Tonart.","trickEn":"12 o'clock anchor of the wheel: pure natural pitches with zero accidentals.","vibeDe":"Offen, neutral, ideal für Einstieg, Chor & klassische Etüden.","vibeEn":"Clear, neutral reference key for piano, vocals & sight-reading."},{"idx":1,"rootKey":"G","sigShort":"1♯","sigDe":"1 Kreuz (♯)","sigEn":"1 Sharp (♯)","wheelMajorDe":"G","wheelMajorIntl":"G","wheelMinorDe":"e","wheelMinorIntl":"Em","minorDe":"e-Moll","minorIntl":"E-Moll","minorEn":"E Minor","rootMidi":55,"minorMidi":64,"notesDe":["G","A","H","C","D","E","Fis"],"notesIntl":["G","A","B","C","D","E","F#"],"enharmonicDe":"","enharmonicEn":"","accDe":"1♯: fis (Leitton zu G)","accEn":"1♯: F♯ (leading tone to G)","trickDe":"Letztes Kreuz (fis) + 1 Halbton nach oben = G-Dur.","trickEn":"Last sharp (F♯) + one semitone up = G Major.","vibeDe":"Beliebt auf Akustikgitarre, Streichern & im Folk/Pop.","vibeEn":"Open & resonant for acoustic guitar, strings & folk/pop."},{"idx":2,"rootKey":"D","sigShort":"2♯","sigDe":"2 Kreuze (♯)","sigEn":"2 Sharps (♯)","wheelMajorDe":"D","wheelMajorIntl":"D","wheelMinorDe":"h","wheelMinorIntl":"Bm","minorDe":"h-Moll","minorIntl":"B-Moll","minorEn":"B Minor","rootMidi":62,"minorMidi":59,"notesDe":["D","E","Fis","G","A","H","Cis"],"notesIntl":["D","E","F#","G","A","B","C#"],"enharmonicDe":"","enharmonicEn":"","accDe":"2♯: fis, cis","accEn":"2♯: F♯, C♯","trickDe":"Das letzte Kreuz ist cis → einen Halbton höher liegt D-Dur.","trickEn":"Last sharp is C♯ → one semitone higher sits D Major.","vibeDe":"Strahlende Streicher-, Rock- & Festmusik-Tonart.","vibeEn":"Bright string, rock & celebratory orchestral key."},{"idx":3,"rootKey":"A","sigShort":"3♯","sigDe":"3 Kreuze (♯)","sigEn":"3 Sharps (♯)","wheelMajorDe":"A","wheelMajorIntl":"A","wheelMinorDe":"fis","wheelMinorIntl":"F#m","minorDe":"fis-Moll","minorIntl":"F#-Moll","minorEn":"F♯ Minor","rootMidi":57,"minorMidi":54,"notesDe":["A","H","Cis","D","E","Fis","Gis"],"notesIntl":["A","B","C#","D","E","F#","G#"],"enharmonicDe":"","enharmonicEn":"","accDe":"3♯: fis, cis, gis","accEn":"3♯: F♯, C♯, G♯","trickDe":"Letztes Kreuz = gis → Halbton höher = A-Dur.","trickEn":"Last sharp = G♯ → semitone up = A Major.","vibeDe":"Warm & brillant auf Gitarre, Violine und Gesangsstimmen.","vibeEn":"Warm, radiant key for guitar riffs & soaring vocals."},{"idx":4,"rootKey":"E","sigShort":"4♯","sigDe":"4 Kreuze (♯)","sigEn":"4 Sharps (♯)","wheelMajorDe":"E","wheelMajorIntl":"E","wheelMinorDe":"cis","wheelMinorIntl":"C#m","minorDe":"cis-Moll","minorIntl":"C#-Moll","minorEn":"C♯ Minor","rootMidi":64,"minorMidi":61,"notesDe":["E","Fis","Gis","A","H","Cis","Dis"],"notesIntl":["E","F#","G#","A","B","C#","D#"],"enharmonicDe":"","enharmonicEn":"","accDe":"4♯: fis, cis, gis, dis","accEn":"4♯: F♯, C♯, G♯, D♯","trickDe":"Letztes Kreuz = dis → Halbton höher = E-Dur.","trickEn":"Last sharp = D♯ → semitone up = E Major.","vibeDe":"Kräftige Gitarren- & Blues/Rock-Heimat (tiefe leere E-Saite).","vibeEn":"Classic electric guitar, blues & rock territory."},{"idx":5,"rootKey":"B","sigShort":"5♯","sigDe":"5 Kreuze (♯) / 7♭","sigEn":"5 Sharps (♯) / 7♭","wheelMajorDe":"H","wheelMajorIntl":"B","wheelMinorDe":"gis","wheelMinorIntl":"G#m","minorDe":"gis-Moll","minorIntl":"G#-Moll","minorEn":"G♯ Minor","rootMidi":59,"minorMidi":56,"notesDe":["H","Cis","Dis","E","Fis","Gis","Ais"],"notesIntl":["B","C#","D#","E","F#","G#","A#"],"enharmonicDe":"Enharmonisch: Ces-Dur (7♭) / as-Moll","enharmonicEn":"Enharmonic: C♭ Major (7♭) / A♭ Minor","accDe":"5♯: fis, cis, gis, dis, ais","accEn":"5♯: F♯, C♯, G♯, D♯, A♯","trickDe":"Letztes Kreuz = ais → Halbton höher = H-Dur (Intl: B Major).","trickEn":"Last sharp = A♯ → semitone up = B Major.","vibeDe":"Nutzt am Klavier alle 5 schwarzen Tasten – überraschend griffig!","vibeEn":"Fits the hand naturally at the piano (uses all 5 black keys)."},{"idx":6,"rootKey":"F#","sigShort":"6♯/♭","sigDe":"6 Kreuze / 6 Be","sigEn":"6 Sharps / 6 Flats","wheelMajorDe":"Fis/Ges","wheelMajorIntl":"F#/Gb","wheelMinorDe":"dis/es","wheelMinorIntl":"D#m/Ebm","minorDe":"dis- / es-Moll","minorIntl":"D#- / Eb-Moll","minorEn":"D♯ / E♭ Minor","rootMidi":54,"minorMidi":63,"notesDe":["Fis","Gis","Ais","H","Cis","Dis","Eis"],"notesIntl":["F#","G#","A#","B","C#","D#","E#"],"enharmonicDe":"6-Uhr-Brücke: Fis-Dur (6♯) klingt exakt wie Ges-Dur (6♭: Ges–As–B–Ces–Des–Es–F).","enharmonicEn":"6 o'clock enharmonic bridge: F♯ Major (6♯) sounds identical to G♭ Major (6♭: G♭–A♭–B♭–C♭–D♭–E♭–F).","accDe":"6♯: fis, cis, gis, dis, ais, eis  (bzw. 6♭: b, es, as, des, ges, ces)","accEn":"6♯: F♯, C♯, G♯, D♯, A♯, E♯  (or 6♭: B♭, E♭, A♭, D♭, G♭, C♭)","trickDe":"Direkt gegenüber von C-Dur (Tritonus-Gegenpol!): Ab hier sind Be-Vorzeichen im Alltag meist bequemer zu lesen.","trickEn":"Directly opposite C Major (Tritone Pole!): beyond this point flat spellings are usually easier to read.","vibeDe":"Schillernder, schwebender Klang (viele Soul-, Gospel- & Impressionismus-Stücke).","vibeEn":"Lush, shimmering color heard in gospel, R&B & impressionism."},{"idx":7,"rootKey":"Db","sigShort":"5♭","sigDe":"5 Be (♭) / 7♯","sigEn":"5 Flats (♭) / 7♯","wheelMajorDe":"Des","wheelMajorIntl":"Db","wheelMinorDe":"b","wheelMinorIntl":"Bbm","minorDe":"b-Moll","minorIntl":"Bb-Moll","minorEn":"B♭ Minor","rootMidi":61,"minorMidi":58,"notesDe":["Des","Es","F","Ges","As","B","C"],"notesIntl":["Db","Eb","F","Gb","Ab","Bb","C"],"enharmonicDe":"Enharmonisch: Cis-Dur (7♯) / ais-Moll","enharmonicEn":"Enharmonic: C♯ Major (7♯) / A♯ Minor","accDe":"5♭: b, es, as, des, ges","accEn":"5♭: B♭, E♭, A♭, D♭, G♭","trickDe":"Das vorletzte Be heißt des → Des-Dur!","trickEn":"Second-to-last flat is D♭ → D♭ Major!","vibeDe":"Samtig-warme Klangfarbe; Favorit für Jazzballaden & romantisches Klavier.","vibeEn":"Velvety, romantic tone loved by jazz pianists & ballad singers."},{"idx":8,"rootKey":"Ab","sigShort":"4♭","sigDe":"4 Be (♭)","sigEn":"4 Flats (♭)","wheelMajorDe":"As","wheelMajorIntl":"Ab","wheelMinorDe":"f","wheelMinorIntl":"Fm","minorDe":"f-Moll","minorIntl":"F-Moll","minorEn":"F Minor","rootMidi":56,"minorMidi":53,"notesDe":["As","B","C","Des","Es","F","G"],"notesIntl":["Ab","Bb","C","Db","Eb","F","G"],"enharmonicDe":"","enharmonicEn":"","accDe":"4♭: b, es, as, des","accEn":"4♭: B♭, E♭, A♭, D♭","trickDe":"Vorletztes Be = as → As-Dur.","trickEn":"Second-to-last flat = A♭ → A♭ Major.","vibeDe":"Weich & kraftvoll zugleich – Standard für Jazz-Standards & Bläser.","vibeEn":"Smooth & rich — a staple of jazz standards, soul & wind bands."},{"idx":9,"rootKey":"Eb","sigShort":"3♭","sigDe":"3 Be (♭)","sigEn":"3 Flats (♭)","wheelMajorDe":"Es","wheelMajorIntl":"Eb","wheelMinorDe":"c","wheelMinorIntl":"Cm","minorDe":"c-Moll","minorIntl":"C-Moll","minorEn":"C Minor","rootMidi":63,"minorMidi":60,"notesDe":["Es","F","G","As","B","C","D"],"notesIntl":["Eb","F","G","Ab","Bb","C","D"],"enharmonicDe":"","enharmonicEn":"","accDe":"3♭: b, es, as","accEn":"3♭: B♭, E♭, A♭","trickDe":"Vorletztes Be = es → Es-Dur.","trickEn":"Second-to-last flat = E♭ → E♭ Major.","vibeDe":"Heroisch-edel (Beethoven Eroica), Heimat für Altsaxophon & Horn.","vibeEn":"Noble, resonant key for brass, alto sax & orchestral drama."},{"idx":10,"rootKey":"Bb","sigShort":"2♭","sigDe":"2 Be (♭)","sigEn":"2 Flats (♭)","wheelMajorDe":"B","wheelMajorIntl":"Bb","wheelMinorDe":"g","wheelMinorIntl":"Gm","minorDe":"g-Moll","minorIntl":"G-Moll","minorEn":"G Minor","rootMidi":58,"minorMidi":55,"notesDe":["B","C","D","Es","F","G","A"],"notesIntl":["Bb","C","D","Eb","F","G","A"],"enharmonicDe":"","enharmonicEn":"","accDe":"2♭: b, es","accEn":"2♭: B♭, E♭","trickDe":"Vorletztes Be = b (Intl: Bb) → B-Dur (Bb Major).","trickEn":"Second-to-last flat = B♭ → B♭ Major.","vibeDe":"Die Top-Tonart für Bigband, Trompete, Klarinette & Modern Jazz.","vibeEn":"First-call key for big band, trumpet, clarinet & modern jazz."},{"idx":11,"rootKey":"F","sigShort":"1♭","sigDe":"1 Be (♭)","sigEn":"1 Flat (♭)","wheelMajorDe":"F","wheelMajorIntl":"F","wheelMinorDe":"d","wheelMinorIntl":"Dm","minorDe":"d-Moll","minorIntl":"D-Moll","minorEn":"D Minor","rootMidi":53,"minorMidi":62,"notesDe":["F","G","A","B","C","D","E"],"notesIntl":["F","G","A","Bb","C","D","E"],"enharmonicDe":"","enharmonicEn":"","accDe":"1♭: b (das H wird um einen Halbton zu B erniedrigt)","accEn":"1♭: B♭ (B natural lowered to B♭)","trickDe":"Merksatz für die einzige Tonart mit 1♭: Ein einzelnes Be ergibt stets F-Dur.","trickEn":"Only one flat to memorize solo: a single B♭ always means F Major.","vibeDe":"Warm-pastoral; sehr beliebt für Chöre, Hörner & Akustik-Balladen.","vibeEn":"Warm, pastoral key favored by choirs, horns & folk ballads."}];
 const MUSICAL_FORM_EXAMPLES = {"binary":["A","B:end"],"ternary":["A","B","A"],"strophic":["A","A","A"],"through":["A","B","C","D"],"aaba":["A","A","B","A"],"bar":["A","A","B:end"],"rondo":["A","B","A","C","A"],"variations":["A","A′","A″"]};
@@ -1609,6 +1609,173 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Wissen: Tabulatur →</button>
+        </div>
+      </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Klavier: vom Akkordblatt zum Song","subtitle":"Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen","tag":"Klavierpraxis","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praxis</span>
+        <h2>Vom Akkordblatt zum Song</h2>
+        <p class="article-lead">Du kannst die Akkorde. Links spielst du den Bass, rechts den Dreiklang, und trotzdem klingt es nicht nach dem Song. Das liegt nicht an deinen Griffen. Auf dem Akkordblatt fehlt das meiste von dem, was du auf der Aufnahme hörst.</p>
+        <p>Es fehlen der Weg des Basses, die Lage der Töne, der Rhythmus, die Einwürfe und der Aufbau. Hier kommen sie nacheinander dazu, Schicht für Schicht, immer mit denselben vier Akkorden.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Beide Male steht C, G, Am, F auf dem Blatt</h4>
+          <p>Hör zuerst beide Fassungen. Im Bild ist jede Zeile eine Taste, von hoch nach tief, und die Kästchen zeigen, wann sie klingt. Tippst du auf einen Akkord, hörst du nur diesen Takt.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Wie auf dem Blatt</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Wie im Song</span></button>
+          </div>
+        </div>
+        <h3>1. Erst hören: Wer spielt was?</h3>
+        <p>Auf der Aufnahme spielt meist eine ganze Band, du hast zwei Hände. Spiel deshalb nicht alles nach, sondern übersetze das Wichtigste.</p>
+        <ul class="article-steps-list">
+          <li><strong>Bass und Bassdrum</strong> werden zur linken Hand.</li>
+          <li><strong>Snare oder Klatschen</strong> werden zu Akzenten rechts, meist auf 2 und 4.</li>
+          <li><strong>Hi-Hat oder Gitarre</strong> werden zu leisen Tönen dazwischen, oft mit dem Daumen.</li>
+          <li><strong>Streicher und Flächen</strong> werden zu liegenden Tönen und Pedal.</li>
+          <li><strong>Das Riff, das jeder erkennt,</strong> kommt nach oben in die rechte Hand.</li>
+          <li><strong>Den Gesang</strong> spielst du nicht mit. Du lässt ihm Platz.</li>
+        </ul>
+        <p>Hör den Refrain dreimal: einmal nur auf den Bass, einmal nur auf das Schlagzeug und einmal auf das, was du mitsummen würdest. Daraus wählst du <strong>eine Basslinie, einen Rhythmus und ein Erkennungszeichen</strong>. Mehr braucht es selten.</p>
+        <h3>2. Links: Der Bass will irgendwohin</h3>
+        <p>Setzt du nur den Grundton auf die 1, stehen vier Akkorde nebeneinander. Im Song spielt der Bass eine Linie, die sie verbindet. Dafür gibt es drei Mittel:</p>
+        <ul class="article-steps-list">
+          <li><strong>Den Rhythmus der Bassdrum übernehmen.</strong> Sehr häufig ist 1, „2 und“, 3.</li>
+          <li><strong>In Schritten gehen statt zu springen.</strong> Nimm beim G-Akkord das H in den Bass, dann läuft er C, H, A. Auf dem Blatt heißt das G/H, international G/B.</li>
+          <li><strong>Kurz vor dem Wechsel einen verbindenden Ton spielen.</strong> Hier führt ein G von A nach F und später von F zurück nach C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Vom Grundton zur Linie</h4>
+          <p>Rechts bleibt alles gleich, nur die linke Hand ändert sich.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Nur Grundtöne</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Basslinie</span></button>
+          </div>
+        </div>
+        <h3>3. Rechts: Klang statt Dreiklang</h3>
+        <p>In Popsongs hörst du den blanken Dreiklang seltener, als das Blatt vermuten lässt. Drei Dinge machen den Unterschied:</p>
+        <ul class="article-steps-list">
+          <li><strong>Ein Ton bleibt liegen.</strong> Das G passt hier zu allen vier Akkorden. Aus Am wird dadurch Am7, und das F klingt ohne seine Terz A offen und weit (Fsus2).</li>
+          <li><strong>Doppelte Töne fallen weg.</strong> Liegt das H schon im Bass, brauchst du es rechts nicht noch einmal.</li>
+          <li><strong>Der oberste Ton zählt am meisten.</strong> Man hört ihn als kleine Melodie, hier C, D, C, C. Reibt er sich mit dem Gesang, such eine andere Lage.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Dreiklang oder offener Klang?</h4>
+          <p>Die Basslinie ist dieselbe. Rechts bewegt sich nur noch, was sich bewegen muss.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Dreiklänge</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Offener Klang</span></button>
+          </div>
+        </div>
+        <h3>4. Beide Hände spielen einen Groove</h3>
+        <p>Hier hakt es oft am meisten. Viele üben rechts und links getrennt und setzen beides dann zusammen. Der Groove entsteht aber erst <strong>zwischen</strong> den Händen. Teil dafür die rechte Hand auf: Die oberen Töne kommen auf die Schläge, der Daumen spielt leise dazwischen. Zusammen mit dem Bass ergibt das durchgehende Achtel, wie bei einer Hi-Hat.</p>
+        <p>Klopf es zuerst auf den Tisch und sprich dazu: „beide, Daumen, oben, beide, beide, Daumen, oben, Daumen“. Erst wenn das rund läuft, kommen die Tasten dazu.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Gehalten oder im Groove?</h4>
+          <p>Dieselben Töne, nur anders über den Takt verteilt.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Akkorde gehalten</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Mit Groove</span></button>
+          </div>
+        </div>
+        <h3>5. Der Akkord kommt früher als gedacht</h3>
+        <p>In vielen Popsongs wechselt der Akkord nicht auf der 1, sondern schon auf „4 und“. Der Bass kommt trotzdem auf der 1. Diese kleine Verschiebung gibt Schub, und ohne sie klingt ein Song schnell brav. Im Bild zeigt der gestrichelte Rahmen einen Ton, der aus dem Takt davor noch liegt.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Auf der 1 oder vorgezogen?</h4>
+          <p>Achte auf den Übergang zwischen den Takten. Üb das Vorziehen zuerst nur an einer einzigen Stelle, zum Beispiel vor dem F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Wechsel auf der 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Vorgezogen</span></button>
+          </div>
+        </div>
+        <h3>6. In die Lücken spielen</h3>
+        <p>Singt gerade niemand, darf das Klavier antworten. Drei bis fünf Töne reichen, und der letzte führt in den nächsten Akkord. In C-Dur passen <strong>C, D, E, G und A</strong> über alle vier Akkorde. Hat der Song ein bekanntes Riff, nimm das statt eines eigenen Einwurfs. Es sagt den Leuten schneller als jeder schöne Akkord, welcher Song gerade läuft.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Der vierte Takt antwortet</h4>
+          <p>Im Bild siehst du den Takt mit dem Einwurf.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Ohne Einwurf</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Mit Einwurf</span></button>
+          </div>
+        </div>
+        <h3>7. Strophe und Refrain sind nicht gleich</h3>
+        <p>Meist kommen im ganzen Song dieselben paar Akkorde wieder. Dass sich trotzdem etwas entwickelt, liegt an vier Reglern: wie viele Töne, wie hoch, wie laut und wie bewegt der Bass ist.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> das Riff oder die oberen Töne allein.</li>
+          <li><strong>Strophe:</strong> langer Bass, wenige Töne, viel Platz für den Text.</li>
+          <li><strong>Vor dem Refrain:</strong> der Groove setzt ein und wird lauter. Oder du lässt einen Schlag Stille.</li>
+          <li><strong>Refrain:</strong> Oktaven links (bei kleinen Händen einzelne Basstöne), volle Akkorde rechts, Akzente auf 2 und 4.</li>
+          <li><strong>Letzte Strophe oder Bridge:</strong> noch einmal fast nichts. Dann wirkt der letzte Refrain.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Vier Takte Strophe, vier Takte Refrain</h4>
+          <p>Beide Teile haben dieselben Akkorde und dasselbe Tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Strophe, dann Refrain</span></button>
+          </div>
+        </div>
+        <h3>8. Welcher Typ ist dein Song?</h3>
+        <p>Nicht jeder Song schaukelt in Achteln. Basslinie und Lage nimmst du mit, nur der Rhythmus wechselt. Die genannten Songs stehen für die Spielart, die Beispiele sind eigene kleine Muster.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Zerlegte Sechzehntel</h4>
+          <p>Du hörst ein gleichmäßiges Perlen, wie in „Someone Like You“ von Adele. Rechts wechselst du zwischen unten, oben, Mitte, oben, links liegt ein langer Bass. Betont wird nur der erste Ton jeder Vierergruppe.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Zerlegte Sechzehntel</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Drei, drei, zwei</h4>
+          <p>Du hörst ein kreisendes Muster, das sich gegen den Takt stellt, wie in „Clocks“ von Coldplay. Teil acht Achtel in 3 + 3 + 2 und betone jeweils den obersten Ton. Der Fuß klopft dabei gleichmäßig Viertel.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Drei, drei, zwei</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Sechsachtel-Ballade</h4>
+          <p>Du kannst „1 2 3 4 5 6“ mitzählen und wiegst dich auf 1 und 4, wie in „Hallelujah“ von Leonard Cohen. Links kommt der Bass auf 1 und 4, rechts läuft der Akkord hoch und wieder herunter.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Sechsachtel-Ballade</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Gitarrensong</h4>
+          <p>Im Original spielt vor allem eine Gitarre. Übertrag ihr Schlagmuster, statt Dreiklänge zu halten. Sehr verbreitet ist „ab, ab auf, auf ab auf“: rechts auf 1, 2, „2 und“, „3 und“, 4, „4 und“. Auf der 3 fehlt der Schlag, dort springt die linke Hand ein.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitarrensong</span></button>
+          </div>
+        </div>
+        <h3>So gehst du an einen neuen Song</h3>
+        <ol class="article-steps-list">
+          <li><strong>Hören:</strong> Refrain dreimal, wie oben. Notiere auf dem Blatt, wo der Bass spielt und ob der Akkord auf der 1 oder früher wechselt.</li>
+          <li><strong>Bass:</strong> Spiel nur die Basslinie und summ die Melodie dazu.</li>
+          <li><strong>Lage:</strong> Such den Ton, der liegen bleiben kann, und schreib dir die obersten Töne auf.</li>
+          <li><strong>Groove:</strong> Üb ihn mit nur zwei Akkorden im Kreis, langsam, bis du dabei reden kannst.</li>
+          <li><strong>Song:</strong> Spiel alles in einem Zug durch. Danach dünnst du die Strophe aus und setzt zuletzt Riff und Einwürfe dazu.</li>
+        </ol>
+        <h3>Wenn es hakt</h3>
+        <ul class="article-steps-list">
+          <li><strong>Es ist zu viel auf einmal:</strong> Lass Schichten weg, und zwar in dieser Reihenfolge: Einwürfe, Vorziehen, Daumen. Der Bass bleibt.</li>
+          <li><strong>Der Groove stockt beim Wechsel:</strong> Üb nur die Nahtstelle, also den letzten Schlag eines Takts und den ersten des nächsten.</li>
+          <li><strong>Es klingt steif:</strong> Prüf die Lautstärken. Bass und obere Töne tragen, der Daumen ist fast nur zu ahnen.</li>
+          <li><strong>Es klingt matschig:</strong> Nimm das Pedal bei jedem neuen Basston kurz hoch und tritt es direkt danach wieder. Und spiel links in der Tiefe einzelne Töne, Quinten oder Oktaven statt enger Dreiklänge.</li>
+          <li><strong>Beim Singen bricht alles zusammen:</strong> Geh eine Schicht zurück, bis beides zusammen läuft.</li>
+          <li><strong>Niemand singt:</strong> Dann spielt rechts oben die Melodie, darunter ein oder zwei Akkordtöne auf den Schlägen. Die Töne dazwischen übernimmt die linke Hand.</li>
+          <li><strong>Es klingt trotz allem falsch:</strong> Trau deinem Ohr mehr als dem Blatt. Akkordblätter aus dem Internet lassen Basstöne und schnelle Wechsel oft weg.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Werkzeug: Klaviatur →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Wissen: Singen &amp; Spielen →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Das 4-Akkorde-Phänomen →</button>
         </div>
       </div>
     `}];

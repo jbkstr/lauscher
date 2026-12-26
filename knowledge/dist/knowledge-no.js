@@ -3056,6 +3056,173 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Kunnskap: Tabulatur →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: fra akkordark til låt","subtitle":"Hvorfor bass i venstre hånd og treklanger i høyre ennå ikke låter som sangen","tag":"Pianopraksis","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praksis</span>
+        <h2>Fra akkordark til låt</h2>
+        <p class="article-lead">Du kan akkordene. Du spiller bass i venstre hånd og treklang i høyre, og likevel låter det ikke helt som sangen. Grepene dine er ikke problemet. Akkordarket utelater det meste av det du hører på innspillingen.</p>
+        <p>Det som mangler, er hvor bassen er på vei, hvordan tonene fordeles, rytmen, fyllene og oppbygningen. Her kommer de én etter én, lag for lag, hele tiden over de samme fire akkordene.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Begge ganger står det C, G, Am, F på arket</h4>
+          <p>Lytt til begge versjonene først. I figuren er hver rad én tangent, fra lyst til dypt, og boksene viser når den klinger. Trykk på en akkord for å høre bare den takten.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Som på arket</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Som i en låt</span></button>
+          </div>
+        </div>
+        <h3>1. Lytt først: hvem spiller hva?</h3>
+        <p>På innspillingen er det som regel et helt band. Du har to hender. Ikke prøv å kopiere alt. Oversett det viktigste.</p>
+        <ul class="article-steps-list">
+          <li><strong>Bass og basstromme</strong> blir venstre hånd.</li>
+          <li><strong>Skarptromme eller klapp</strong> blir aksenter i høyre hånd, vanligvis på 2 og 4.</li>
+          <li><strong>Hi-hat eller gitar</strong> blir myke toner imellom, ofte spilt med tommelen.</li>
+          <li><strong>Strykere og pads</strong> blir liggende toner og pedal.</li>
+          <li><strong>Riffet alle kjenner igjen</strong> ligger øverst i høyre hånd.</li>
+          <li><strong>Vokalen</strong> er ikke din å spille. Du gir den plass.</li>
+        </ul>
+        <p>Lytt til refrenget tre ganger: én gang bare for bassen, én gang bare for trommene, og én gang for det du ville nynnet med på. Velg derfra <strong>én basslinje, én rytme og ett gjenkjennelig kjennetegn</strong>. Du trenger sjelden mer.</p>
+        <h3>2. Venstre hånd: bassen er på vei et sted</h3>
+        <p>Setter du bare grunntonen på slag 1, får du fire adskilte akkorder. I en låt spiller bassen en linje som binder dem sammen. Det finnes tre måter å gjøre det på:</p>
+        <ul class="article-steps-list">
+          <li><strong>Lån rytmen til basstrommen.</strong> En svært vanlig rytme er 1, «og» etter 2, og 3.</li>
+          <li><strong>Gå i stedet for å hoppe.</strong> Legg en H i bassen under G-akkorden, så går linjen C, H, A. På et akkordark skrives det G/H (eller G/B).</li>
+          <li><strong>Spill en overgangstone rett før skiftet.</strong> Her leder en G fra A til F, og senere fra F tilbake til C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Fra grunntoner til en linje</h4>
+          <p>Høyre hånd gjør det samme. Bare venstre hånd endrer seg.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Bare grunntoner</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Basslinje</span></button>
+          </div>
+        </div>
+        <h3>3. Høyre hånd: klang, ikke bare treklanger</h3>
+        <p>I poplåter hører du rene treklanger sjeldnere enn arket gir inntrykk av. Tre ting gjør forskjellen:</p>
+        <ul class="article-steps-list">
+          <li><strong>Én tone blir liggende.</strong> Her passer G til alle fire akkordene. Den gjør Am til Am7, og uten tersen A låter F åpent og vidt (Fsus2).</li>
+          <li><strong>Doblede toner utelates.</strong> Hvis H allerede ligger i bassen, trenger du den ikke én gang til i høyre hånd.</li>
+          <li><strong>Topptonen betyr mest.</strong> Folk hører den som en liten melodi, her C, D, C, C. Hvis den krasjer med vokalen, finn et annet leie.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Treklanger eller åpen klang?</h4>
+          <p>Basslinjen er den samme. I høyre hånd flytter bare tonene som må flytte seg.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Treklanger</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Åpen klang</span></button>
+          </div>
+        </div>
+        <h3>4. Begge hendene spiller én groove</h3>
+        <p>Dette er ofte den vanskeligste delen. Mange øver høyre og venstre hver for seg og setter dem sammen etterpå. Men grooven oppstår først <strong>mellom</strong> hendene. Del derfor høyre hånd: topptonene faller på slagene, og tommelen spiller mykt imellom. Sammen med bassen gir det jevne åttendedeler, som en hi-hat.</p>
+        <p>Klapp det på et bord først og si: «begge, tommel, topp, begge, begge, tommel, topp, tommel.» Gå først til tangentene når det glir av seg selv.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Holdt eller i grooven?</h4>
+          <p>De samme tonene, bare fordelt annerledes utover takten.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Holdte akkorder</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Med groove</span></button>
+          </div>
+        </div>
+        <h3>5. Akkorden kommer tidligere enn du tror</h3>
+        <p>I mange poplåter skifter ikke akkorden på slag 1, men allerede på «og» etter 4. Bassen lander fortsatt på 1. Denne lille forskyvningen driver musikken fremover, og uten den kan en låt virke stiv. I figuren viser en stiplet ramme en tone som fortsatt klinger fra takten før.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>På slag 1 eller tidlig?</h4>
+          <p>Lytt til øyeblikket mellom to takter. Øv det tidlige skiftet bare ett sted i starten, for eksempel før F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Skifte på slag 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Tidlig skifte</span></button>
+          </div>
+        </div>
+        <h3>6. Spill inn i pausene</h3>
+        <p>Når ingen synger, kan pianoet svare. Tre til fem toner er nok, og den siste leder inn i neste akkord. I C-dur passer <strong>C, D, E, G og A</strong> over alle fire akkordene. Hvis låten har et kjent riff, bruk det i stedet for et eget fill. Det forteller folk hvilken låt det er raskere enn noen pen akkord.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Den fjerde takten svarer</h4>
+          <p>Figuren viser takten med filen.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Uten fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Med fill</span></button>
+          </div>
+        </div>
+        <h3>7. Vers og refreng er ikke like</h3>
+        <p>Ofte går de samme få akkordene gjennom hele låten. Likevel bygger den seg opp ved hjelp av fire knapper: hvor mange toner, hvor høyt, hvor sterkt og hvor aktiv bassen er.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> riffet, eller bare topptonene.</li>
+          <li><strong>Vers:</strong> lange basstoner, få toner på toppen, god plass til teksten.</li>
+          <li><strong>Før refrenget:</strong> grooven kommer inn og blir sterkere. Eller du legger inn ett slag stillhet.</li>
+          <li><strong>Refreng:</strong> oktaver i venstre hånd (enkelte basstoner hvis hånden er liten), fulle akkorder i høyre, aksenter på 2 og 4.</li>
+          <li><strong>Siste vers eller bro:</strong> nesten ingenting én gang til. Det får det siste refrenget til å løfte skikkelig.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Fire takter vers, fire takter refreng</h4>
+          <p>Begge delene bruker de samme akkordene og det samme tempoet.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Vers, så refreng</span></button>
+          </div>
+        </div>
+        <h3>8. Hvilken type låt spiller du?</h3>
+        <p>Ikke alle låter vugger i åttendedeler. Behold basslinjen og akkordleggingen, og bytt bare rytme. Låtene som nevnes her står for en spillemåte. Eksemplene er små mønstre vi har laget selv.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Brutte sekstendedeler</h4>
+          <p>Du hører en jevn risling, som i «Someone Like You» av Adele. Høyre hånd veksler bunn, topp, midt, topp over en lang basstone. Bare den første tonen i hver gruppe på fire betones.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Brutte sekstendedeler</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Tre, tre, to</h4>
+          <p>Du hører et kretsende mønster som drar mot pulsen, som i «Clocks» av Coldplay. Del åtte åttendedeler i 3 + 3 + 2 og beton topptonen hver gang. Foten fortsetter å trampe jevne fjerdedeler.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Tre, tre, to</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballade i seks-åttendedels takt</h4>
+          <p>Du kan telle «1 2 3 4 5 6» og vugge på 1 og 4, som i «Hallelujah» av Leonard Cohen. Bassen kommer på 1 og 4, og høyre hånd løper opp gjennom akkorden og ned igjen.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballade i 6/8</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Gitarlåt</h4>
+          <p>Originalen bæres mest av gitar. Overfør slagmønsteret i stedet for å holde treklanger. Et svært vanlig mønster er «ned, ned opp, opp ned opp»: høyre hånd på 1, 2, «og» etter 2, «og» etter 3, 4 og «og» etter 4. På 3 er det intet slag, så venstre hånd fyller ut.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitarlåt</span></button>
+          </div>
+        </div>
+        <h3>Slik griper du an en ny låt</h3>
+        <ol class="article-steps-list">
+          <li><strong>Lytt:</strong> refrenget tre ganger, som over. Marker på arket hvor bassen spiller, og om akkorden skifter på slag 1 eller tidligere.</li>
+          <li><strong>Bass:</strong> spill bare basslinjen og nynn melodien.</li>
+          <li><strong>Akkordlegging:</strong> finn tonen som kan bli liggende, og skriv ned topptonene.</li>
+          <li><strong>Groove:</strong> øv den i loop over bare to akkorder, sakte, til du kan snakke mens du spiller.</li>
+          <li><strong>Låt:</strong> spill hele låten igjennom. Tynn så ut verset, og legg på riff og fills til slutt.</li>
+        </ol>
+        <h3>Når du står fast</h3>
+        <ul class="article-steps-list">
+          <li><strong>Det blir for mye på én gang:</strong> ta bort lag i denne rekkefølgen: fills, tidlige skifter, tommel. Bassen blir stående.</li>
+          <li><strong>Grooven snubler i skiftet:</strong> øv bare overgangen – siste slag i én takt og første slag i den neste.</li>
+          <li><strong>Det låter stivt:</strong> sjekk balansen i volum. Bassen og topptonene bærer klangen, mens tommelen knapt skal høres.</li>
+          <li><strong>Det låter grumsete:</strong> løft pedalen på hver nye basstone og trykk den ned rett etterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tette treklanger.</li>
+          <li><strong>Alt faller fra hverandre når du synger:</strong> gå ett lag tilbake til begge fungerer sammen.</li>
+          <li><strong>Ingen synger:</strong> spill melodien øverst i høyre hånd, med én eller to akkordtoner under på slagene. Venstre hånd tar tonene imellom.</li>
+          <li><strong>Det låter fortsatt feil:</strong> stol mer på øret enn på arket. Akkordark fra nettet utelater ofte basstoner og raske skifter.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Verktøy: Klaviaturoppslag →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Kunnskap: Synge &amp; spille →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikkel: 4-akkordsfenomenet →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (sveving)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/F♯*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

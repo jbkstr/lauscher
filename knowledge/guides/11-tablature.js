@@ -15,7 +15,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -29,7 +30,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "“Tab okuma” nasıl işler?",
     "uk": "Як працює «Читання табулатури»",
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»"
+    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
+    sv: "Så fungerar ”Läsa tabbar”"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -43,7 +45,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
-    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة."
+    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
+    sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen."
   }),
   sections: html({
     de: `
@@ -332,6 +335,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>التمرّن بلا صوت</h4>
         <p>بزر <strong>صوت النغمة: تشغيل/إيقاف</strong> فوق الإجابات توقف النغمة التي تلي الإجابة. أما <strong>الاستماع فقط</strong> فيعزف الأرقام واحدًا تلو الآخر ويخبرك بالحل.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Titta på första siffran:</strong> Det är alltid den första, tydliga siffran som gäller. De bleka siffrorna bakom kommer sedan.</li>
+        <li><strong>2. Svara:</strong> På nivå 1 trycker du på strängen, från nivå 2 på tonen på klaviaturen. Oktaven spelar ingen roll.</li>
+        <li><strong>3. Lyssna:</strong> Efter rätt svar klingar tonen och raden flyttas fram. Med <strong>Lyssna på tonen</strong> hör du den redan innan.</li>
+        <li><strong>4. Fel:</strong> Du får se hur du räknar dig fram till lösningen. Samma ställe kommer tillbaka senare.</li>
+      </ul>
+
+      <h3>De fyra nivåerna</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Nivå 1, linje och sträng:</strong> Överst ligger den höga e-strängen, underst den låga E-strängen. Sträng 1 är den högsta.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 1, linje och sträng:</strong> Överst ligger den höga G-strängen, underst den låga E-strängen. Sträng 1 är den högsta.</li>
+        <li><strong>Nivå 2, toner till och med 3:e bandet:</strong> Räkna uppåt från den lösa strängen, varje band är ett halvtonssteg.</li>
+        <li><strong>Nivå 3, första läget med ♯ och ♭:</strong> Nu tillkommer alla toner till och med 4:e bandet.</li>
+        <li data-tab-instrument="guitar"><strong>Nivå 4, band 5 till 12:</strong> 5:e bandet låter som nästa högre lösa sträng, på G-strängen redan 4:e bandet. På 12:e bandet börjar strängens tonnamn om från början.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 4, band 5 till 12:</strong> 5:e bandet låter som nästa högre lösa sträng. På 12:e bandet börjar strängens tonnamn om från början.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Öva utan ljud</h4>
+        <p>Med <strong>Notljud: på/av</strong> ovanför svaren stänger du av tonen efter svaret. <strong>Bara lyssna</strong> spelar upp siffrorna en efter en och säger lösningen.</p>
       </div>
     `
   })

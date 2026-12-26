@@ -14,7 +14,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     "tr": "Tahta üflemeliler",
     "uk": "Дерев’яні духові",
     "ur": "لکڑی کے پھونک ساز (Woodwinds)",
-    "ar": "آلات النفخ الخشبية"
+    "ar": "آلات النفخ الخشبية",
+    sv: "Träblåsinstrument"
   }),
   subtitle: text({
     "de": "Luftblatt, Einfach- & Doppelrohrblatt, Klangfarben & Saxophon",
@@ -28,7 +29,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     "tr": "Serbest ağızlık, tek kamış, çift kamış, tını renkleri ve saksafon",
     "uk": "Повітряний струмінь, одинарна й подвійна тростини, тембри та саксофон",
     "ur": "ہوا کا دھارا، سنگل و ڈبل ریڈ، آواز کی رنگتیں اور سیکسوفون",
-    "ar": "حافة النفخ، الريشة المفردة والمزدوجة، الألوان الصوتية وعائلة الساكسفون"
+    "ar": "حافة النفخ، الريشة المفردة والمزدوجة، الألوان الصوتية وعائلة الساكسفون",
+    sv: "Luftström, enkelt & dubbelt rörblad, klangfärger & saxofon"
   }),
   icon: variants({de: "inst-woodwinds"}),
   familyChart: variants({de: true}),
@@ -45,7 +47,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "tr": "Hava sütunu akustiği",
       "uk": "Акустика повітряного стовпа",
       "ur": "ہوائی ستون کی صوتیات",
-      "ar": "الأنابيب والريش"
+      "ar": "الأنابيب والريش",
+      sv: "Luftpelarens akustik"
     }),
     tagClass: "tag-sage",
     chip: text({
@@ -60,7 +63,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "tr": "3 ses üretim yöntemi",
       "uk": "3 способи збудження",
       "ur": "3 آواز پیدا کرنے کے اصول",
-      "ar": "3 طرق لإنتاج الصوت"
+      "ar": "3 طرق لإنتاج الصوت",
+      sv: "3 sätt att skapa ton"
     }),
     heading: text({
       "de": "Warum das metallene Saxophon zu den Holzbläsern gehört",
@@ -74,7 +78,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "tr": "Metal saksafon neden tahta üflemelilere girer?",
       "uk": "Чому металевий саксофон належить до дерев’яних духових",
       "ur": "دھاتی سیکسوفون «وڈونڈ» کیوں کہلاتا ہے؟",
-      "ar": "لماذا ينتمي الساكسفون المعدني إلى آلات النفخ الخشبية؟"
+      "ar": "لماذا ينتمي الساكسفون المعدني إلى آلات النفخ الخشبية؟",
+      sv: "Varför en saxofon av metall räknas som träblås"
     }),
     body: text({
       "de": "Entscheidend für die Einordnung als Holzblasinstrument ist heute nicht das Material (Querflöten bestehen meist aus Silber/Gold, Saxophone aus Messing), sondern die <strong>Tonerzeugung und Überblastechnik über Tonlöcher</strong>: Entweder bricht sich ein Luftstrahl an einer scharfen Kante (Flöten), oder ein bzw. zwei elastische Rohrblätter aus Schilfrohr versetzen die Luftsäule im Inneren in Schwingung.",
@@ -88,7 +93,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "tr": "Bir çalgının tahta üflemeli sayılmasını belirleyen şey gövde malzemesi (yan flütler gümüş/altın, saksafonlar pirinçtir) değil, <strong>ses üretme biçimi ve perde delikleridir</strong>: hava akımı keskin bir kenarda kırılır (flütler) ya da bir veya iki esnek kamış içerideki hava sütununu titreştirir.",
       "uk": "Належність до родини визначає не матеріал корпусу (сучасні флейти срібні чи золоті, а саксофони з латуні), а <strong>спосіб видобування звуку й клапанні отвори</strong>: повітря або розсікається об гострий край (флейти), або одна чи дві пружні очеретяні тростини вібрують у мундштуці.",
       "ur": "گروہ بندی مادے سے نہیں (جدید بانسری چاندی یا سونے کی ہوتی ہے) بلکہ <strong>آواز بننے کے طریقے اور سوراخوں</strong> سے طے ہوتی ہے: یا تو ہوا کا دھارا تیز کنارے سے ٹکراتا ہے (بانسری)، یا ایک یا دو لچکدار ریڈز تھرتھرا کر ہوا کو حرکت دیتی ہیں۔",
-      "ar": "لا يحدد التصنيف اليوم نوع المعدن أو الخشب (فآلات الفلوت غالباً من الفضة أو الذهب، والساكسفون من النحاس)، بل <strong>آلية إنتاج الصوت وتغيير الطبقة عبر الثقوب</strong>: إما انشطار تيار الهواء على حافة حادة (الفلوت)، أو اهتزاز ريشة أو ريشتين من القصب داخل المبسم لتحريك عمود الهواء."
+      "ar": "لا يحدد التصنيف اليوم نوع المعدن أو الخشب (فآلات الفلوت غالباً من الفضة أو الذهب، والساكسفون من النحاس)، بل <strong>آلية إنتاج الصوت وتغيير الطبقة عبر الثقوب</strong>: إما انشطار تيار الهواء على حافة حادة (الفلوت)، أو اهتزاز ريشة أو ريشتين من القصب داخل المبسم لتحريك عمود الهواء.",
+      sv: "Det är inte materialet som avgör (moderna flöjter är av silver eller guld, saxofoner av mässing) utan <strong>hur tonen bildas och tonhålen</strong>: antingen delas en luftström mot en vass kant (flöjter), eller så vibrerar ett eller två fjädrande rörblad i munstycket och sätter luftpelaren i svängning."
     })
   },
   items: [
@@ -105,7 +111,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Yan flüt & pikolo",
         "uk": "Флейта й піколо",
         "ur": "فلوٹ / بانسری اور پِکولو",
-        "ar": "الفلوت المستعرض والبيكولو (Flute & Piccolo)"
+        "ar": "الفلوت المستعرض والبيكولو (Flute & Piccolo)",
+        sv: "Tvärflöjt & piccolaflöjt"
       }),
       icon: variants({de: "inst-flute"}),
       tag: text({
@@ -120,7 +127,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Kenar üflemeli (kamışsız)",
         "uk": "Повітряний край (без тростини)",
         "ur": "بغیر ریڈ کے ہوا کا دھارا",
-        "ar": "نفخ على الحافة (بلا ريشة)"
+        "ar": "نفخ على الحافة (بلا ريشة)",
+        sv: "Luftström (utan rörblad)"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -135,7 +143,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Do4 – Re7 (pikolo Re5 – Do8)",
         "uk": "C4 – D7 (Піколо D5 – C8)",
         "ur": "C4 – D7 (پِکولو D5 – C8)",
-        "ar": "C4 – D7 (البيكولو D5 – C8)"
+        "ar": "C4 – D7 (البيكولو D5 – C8)",
+        sv: "c¹ – d⁴ (piccola d² – c⁵)"
       }),
       rangeMidi: variants({de: [60, 108]}),
       tuning: text({
@@ -150,7 +159,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Do tonunda (pikolo +1 oktav)",
         "uk": "Стрій у До C (Піколо +1 октава)",
         "ur": "کنسرٹ پِچ C میں (پِکولو +1 آکٹیو)",
-        "ar": "بدرجة C (البيكولو +1 أوكتاف)"
+        "ar": "بدرجة C (البيكولو +1 أوكتاف)",
+        sv: "Klingar i C (piccola +1 oktav)"
       }),
       role: text({
         "de": "Silbrige Oberstimmen, Triller & Vogelstimmen",
@@ -164,7 +174,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Gümüşi, ferah çizgiler, triller ve kuş sesleri",
         "uk": "Сріблястий верх, трелі й пташина легкість",
         "ur": "چاندی جیسی اوپری دھنیں اور پرندوں جیسی لچک",
-        "ar": "خطوط فضية خفيفة، زخارف وتغريدات"
+        "ar": "خطوط فضية خفيفة، زخارف وتغريدات",
+        sv: "Silvriga överstämmor, drillar & fågelsång"
       }),
       earTip: text({
         "de": "Luftig-reiner, silbriger Ton mit sanftem Atemhauch und fast ohne scharfe Nebengeräusche – klarer als jedes Rohrblatt.",
@@ -178,7 +189,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Hafif nefes buğusu taşıyan, sert yan seslerden arınmış, saf ve gümüşi tını — tüm kamışlılardan daha berrak.",
         "uk": "Повітряно-чистий, сріблястий тон із м’яким подихом і майже без гострих призвуків — прозоріший за будь-яку тростину.",
         "ur": "ہوا دار، خالص اور چاندی جیسا سُر جس میں سانس کی نرم مہک ہو اور کوئی تیکھا ریڈ شور نہ ہو۔",
-        "ar": "نغمة فضية نقية وهوائية بلمسة نفس ناعمة دون أي شوائب حادة — أصفى من أي آلة بريشة."
+        "ar": "نغمة فضية نقية وهوائية بلمسة نفس ناعمة دون أي شوائب حادة — أصفى من أي آلة بريشة.",
+        sv: "Luftig, klar, silvrig ton med ett lätt andningsbrus och nästan ingen skärpa. Renare än alla instrument med rörblad."
       }),
       desc: text({
         "de": "Der Luftstrom trifft auf die Kante des Mundlochs und schwingt hin und her. In der tiefen Lage klingt die Querflöte hauchig-weich und dunkel, in der dritten Oktave strahlend und scharf. Die winzige Piccoloflöte ist oft das höchste Instrument im ganzen Orchester.",
@@ -192,7 +204,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Nefes, ağızlık kenarında kırılarak hızla içe ve dışa salınır. Pes bölgesi yumuşak ve koyudur; üçüncü oktav ise gümüşi bir parlaklıkla tüm orkestrayı yarar. Küçük pikolo çoğu zaman tüm orkestranın zirvesini taçlandırır.",
         "uk": "Видих б’є об край отвору голівки флейти й швидко коливається всередину та назовні. Нижні ноти звучать оксамитово й темно, а третя октава дзвенить сріблястим променем. Мініатюрна піколо перекрикує навіть повне оркестрове фортісимо.",
         "ur": "سانس کنارے سے کٹ کر تیزی سے اندر باہر لرزتی ہے۔ نچلے سُر سانس بھرے اور گہرے، جبکہ اونچا آکٹیو چاندی کی طرح پورے آرکسٹرا کے اوپر چمکتا ہے۔",
-        "ar": "ينشطر النفس على حافة فتحة النفخ متذبذباً بسرعة إلى الداخل والخارج. المنطقة الجهيرة ناعمة وداكنة، بينما يخترق الأوكتاف الثالث الأوركسترا بأكملها ببريق فضي. وكثيراً ما يتوّج البيكولو الصغير قمة الصوت الأوركسترالي."
+        "ar": "ينشطر النفس على حافة فتحة النفخ متذبذباً بسرعة إلى الداخل والخارج. المنطقة الجهيرة ناعمة وداكنة، بينما يخترق الأوكتاف الثالث الأوركسترا بأكملها ببريق فضي. وكثيراً ما يتوّج البيكولو الصغير قمة الصوت الأوركسترالي.",
+        sv: "Luften delas mot munhålets kant och svänger snabbt in och ut. Låga toner låter andningsnära och mörka, medan den tredje oktaven skär igenom med silvrig briljans. Den lilla piccolaflöjten når ofta högst av hela orkestern."
       }),
       demos: [
         {
@@ -208,7 +221,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Yan flüt (lirik legato)",
             "uk": "Флейта (ліричне Legato)",
             "ur": "فلوٹ (غنائی Legato)",
-            "ar": "فلوت مستعرض (Legato غنائي)"
+            "ar": "فلوت مستعرض (Legato غنائي)",
+            sv: "Tvärflöjt (lyriskt legato)"
           }),
           style: "flute",
           notes: "G4,A4,B4,D5,E5,G5",
@@ -231,7 +245,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Blokflüt & pan flüt",
         "uk": "Блокфлейта й флейта Пана",
         "ur": "ریکارڈر اور پین فلوٹ",
-        "ar": "الريكوردر والبان فلوت (Recorder & Pan Flute)"
+        "ar": "الريكوردر والبان فلوت (Recorder & Pan Flute)",
+        sv: "Blockflöjt & panflöjt"
       }),
       icon: variants({de: "inst-recorder"}),
       tag: text({
@@ -246,7 +261,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Düdük ağızlıklı & borulu flütler",
         "uk": "Свисткові й багатоствольні флейти",
         "ur": "فپل اور بند نلی کی بانسریاں",
-        "ar": "فلوت الشق الهوائي والأنابيب المتعددة"
+        "ar": "فلوت الشق الهوائي والأنابيب المتعددة",
+        sv: "Blockflöjter & rörflöjter"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -261,7 +277,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Gerçek seste Fa3 – Re7 (bas blokflütten sopranoya)",
         "uk": "F3 – D7 (реальне звучання, від басової до сопранової блокфлейти)",
         "ur": "F3 – D7 (اصل آواز، باس تا سوپرانو ریکارڈر)",
-        "ar": "F3 – D7 فعلياً (من الباص حتى السوبرانو)"
+        "ar": "F3 – D7 فعلياً (من الباص حتى السوبرانو)",
+        sv: "f – d⁴ (bas- till sopranblockflöjt, klingande)"
       }),
       rangeMidi: variants({de: [53, 98]}),
       tuning: text({
@@ -276,7 +293,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Genellikle Do (soprano/tenor) veya Fa (alto/bas)",
         "uk": "Зазвичай у C (сопрано/тенор) або F (альт/бас)",
         "ur": "عموماً C (سوپرانو/ٹینر) یا F (آلٹو/باس)",
-        "ar": "غالباً في C (سوبرانو/تينور) أو F (ألتو/باص)"
+        "ar": "غالباً في C (سوبرانو/تينور) أو F (ألتو/باص)",
+        sv: "Oftast C (sopran/tenor) eller F (alt/bas)"
       }),
       role: text({
         "de": "Barocke Kammermusik, Folk & früher Einstieg",
@@ -290,7 +308,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Barok oda müziği, folk ve müziğe erken başlangıç",
         "uk": "Барокова камерна музика, фолк і легкий старт",
         "ur": "باروک چیمبر میوزک، لوک موسیقی اور ابتدائی تربیت",
-        "ar": "موسيقى حجرة الباروك، الفولكلور والبدايات التعليمية"
+        "ar": "موسيقى حجرة الباروك، الفولكلور والبدايات التعليمية",
+        sv: "Barock kammarmusik, folkmusik & nybörjare"
       }),
       earTip: text({
         "de": "Direkt, rein-holzig und geradlinig ohne Vibrato – klarer als die Querflöte mit leichtem Anblas-Puff.",
@@ -304,7 +323,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Vibratosuz, doğrudan, saf ahşap tını — yan flütten daha net ve başında hafif bir üfleme dokunuşuyla.",
         "uk": "Прямий, чисто-дерев’яний і рівний тон без вібрато — прозоріший за поперечну флейту, з легким призвуком вдування.",
         "ur": "سیدھی، خالص لکڑی جیسی اور بغیر وائبراٹو آواز — کنسرٹ فلوٹ سے زیادہ شفاف، آغاز میں ہلکی سی پھونک کے ساتھ۔",
-        "ar": "صوت مباشر وخشبي نقي ومستقيم بلا فيبراتو — أوضح من الفلوت المستعرض مع نفحة بداية خفيفة."
+        "ar": "صوت مباشر وخشبي نقي ومستقيم بلا فيبراتو — أوضح من الفلوت المستعرض مع نفحة بداية خفيفة.",
+        sv: "Direkt, rent träig och rak utan vibrato. Tydligare än en tvärflöjt, med en mjuk luftpuff i ansatsen."
       }),
       desc: text({
         "de": "Bei der <em>Blockflöte</em> lenkt ein fester Holzblock im Mundstück die Luft direkt auf die Schneidekante (Labium). Eine komplette Blockflötenfamilie reicht vom winzigen Sopranino bis zur mannshohen Subbass-Flöte. Bei der <em>Panflöte</em> hat jede Tonhöhe ihr eigenes unterschiedlich langes Rohr.",
@@ -318,7 +338,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "<em>Blokflüt</em>te ağızlıktaki sabit ahşap blok havayı doğrudan keskin kenara (labium) yönlendirir. Aile minik sopraninodan insan boyundaki subbas blokflüte kadar uzanır. <em>Pan flüt</em>te ise her notanın kendi uzunluğunda ayrı bir borusu vardır.",
         "uk": "У <em>блокфлейті</em> фіксована дерев’яна вставка в мундштуці спрямовує струмінь повітря точно на гострий край (лабіум). Повна родина блокфлейт сягає від крихітної сопраніно до двометрової суббасової. У <em>флейти Пана</em> кожна висота має власну трубку відповідної довжини.",
         "ur": "<em>ریکارڈر</em> میں ماؤتھ پیس کے اندر لکڑی کا ٹکڑا ہوا کو سیدھا تیز کنارے (لیبیم) پر بھیجتا ہے۔ اس کا مکمل خاندان ننھے سوپرانینو سے قدِ آدم سب باس تک پھیلا ہے۔ <em>پین فلوٹ</em> میں ہر سُر کے لیے الگ لمبائی کی نلی ہوتی ہے۔",
-        "ar": "في آلة <em>الريكوردر</em> يوجّه كتلة خشبية داخل المبسم تيار الهواء مباشرة نحو الحافة القاطعة (اللابيوم)، وتمتد عائلتها من السوبرانينو الصغير حتى الساب-باص العملاق. أما في <em>البان فلوت</em> فلكل نغمة أنبوب خاص بطول مختلف."
+        "ar": "في آلة <em>الريكوردر</em> يوجّه كتلة خشبية داخل المبسم تيار الهواء مباشرة نحو الحافة القاطعة (اللابيوم)، وتمتد عائلتها من السوبرانينو الصغير حتى الساب-باص العملاق. أما في <em>البان فلوت</em> فلكل نغمة أنبوب خاص بطول مختلف.",
+        sv: "I en <em>blockflöjt</em> leder ett fast träblock luften rakt mot en vass kant. En hel blockflöjtsfamilj räcker från pytteliten sopranino till manshög subbas. På en <em>panflöjt</em> har varje ton ett eget rör med sin egen längd."
       }),
       demos: [
         {
@@ -334,7 +355,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Blokflüt (berrak ahşap tını)",
             "uk": "Блокфлейта (чистий дерев’яний тон)",
             "ur": "ریکارڈر (صاف لکڑی جیسا سُر)",
-            "ar": "ريكوردر (صوت خشبي نقي)"
+            "ar": "ريكوردر (صوت خشبي نقي)",
+            sv: "Blockflöjt (klar träklang)"
           }),
           style: "recorder",
           notes: "C5,D5,E5,G5,E5,C5",
@@ -357,7 +379,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Obua & korangle (İngiliz kornosu)",
         "uk": "Гобой та англійський ріжок",
         "ur": "اوبو اور انگلش ہارن (Oboe)",
-        "ar": "الأوبوا والكورنو الإنجليزي (Oboe & English Horn)"
+        "ar": "الأوبوا والكورنو الإنجليزي (Oboe & English Horn)",
+        sv: "Oboe & engelskt horn"
       }),
       icon: variants({de: "inst-oboe"}),
       tag: text({
@@ -372,7 +395,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Çift kamış (dar konik boru)",
         "uk": "Подвійна тростина (вузький конус)",
         "ur": "ڈبل ریڈ (تنگ مخروطی نلی)",
-        "ar": "ريشة مزدوجة (أنبوب مخروطي ضيق)"
+        "ar": "ريشة مزدوجة (أنبوب مخروطي ضيق)",
+        sv: "Dubbelt rörblad (koniskt)"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -387,7 +411,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Si♭3 – La6 (Fa tonunda korangle: gerçek seste Mi3 – Do6)",
         "uk": "Bb3 – A6 (англійський ріжок у F: реально E3 – C6)",
         "ur": "Bb3 – A6 (انگلش ہارن F میں: اصل آواز E3 – C6)",
-        "ar": "Bb3 – A6 (الكورنو الإنجليزي في F: فعلياً E3 – C6)"
+        "ar": "Bb3 – A6 (الكورنو الإنجليزي في F: فعلياً E3 – C6)",
+        sv: "bess – a³ (engelskt horn i F: klingande e – c³)"
       }),
       rangeMidi: variants({de: [58, 93]}),
       tuning: text({
@@ -402,7 +427,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Do tonunda obua • akort La4'ünü verir",
         "uk": "Гобой у До • Задає концертне Ля (A4)",
         "ur": "C میں • پورے آرکسٹرا کو A4 دیتا ہے",
-        "ar": "الأوبوا بدرجة C • تعطي نغمة الضبط A4"
+        "ar": "الأوبوا بدرجة C • تعطي نغمة الضبط A4",
+        sv: "Oboe i C • ger kammartonen a¹"
       }),
       role: text({
         "de": "Stimmton-Geberin & ausdrucksvolle Solokantilenen",
@@ -416,7 +442,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Orkestranın akort referansı ve dokunaklı sololar",
         "uk": "Оркестровий камертон і щемливі соло",
         "ur": "آرکسٹرا کا پِچ لنگر اور پُردرد سولو",
-        "ar": "مرجع ضبط الأوركسترا والمقاطع المنفردة الشجية"
+        "ar": "مرجع ضبط الأوركسترا والمقاطع المنفردة الشجية",
+        sv: "Orkesterns stämton & gripande solon"
       }),
       earTip: text({
         "de": "Sofort erkennbar am fokussierten, leicht näselnden, seelenvoll-eindringlichen Kern, der dünn durchs ganze Orchester schneidet.",
@@ -430,7 +457,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Tüm orkestrayı incecik kesip geçen odaklı, hafif genizden ve dokunaklı çekirdeğiyle anında tanınır.",
         "uk": "Миттєво впізнається за сфокусованим, злегка гугнявим і проникливо-душевним ядром, що тонко прорізає весь оркестр.",
         "ur": "فوراً پہچانی جانے والی مرتکز، ہلکی سی گنگنی اور سوز بھری آواز جو پورے آرکسٹرا کو چیر کر گزر جاتی ہے۔",
-        "ar": "تُعرف فوراً من نواتها المركّزة والأنفيّة قليلاً والمفعمة بالشجن، التي تخترق الأوركسترا كلها بوضوح."
+        "ar": "تُعرف فوراً من نواتها المركّزة والأنفيّة قليلاً والمفعمة بالشجن، التي تخترق الأوركسترا كلها بوضوح.",
+        sv: "Känns igen direkt på sin samlade, lätt nasala och själfulla kärna, som skär tydligt genom hela orkestern."
       }),
       desc: text({
         "de": "Zwei winzige, aufeinander gebundene Schilfblättchen vibrieren gegeneinander in einem eng-konischen Holzrohr. Das liefert ein extrem obertonreiches, leicht näselnd-eindringliches Timbre. Weil ihr Ton so durchdringend ist und sich ihre Stimmung spontan kaum anpassen lässt, stimmt sich das gesamte Sinfonieorchester auf das <strong>a¹ der Oboe</strong> ein. Das Englischhorn ist ihre große Alt-Schwester mit birnenförmigem Becher für wehmütige Soli.",
@@ -444,7 +472,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Birbirine bağlı iki çok ince kamış dar konik bir boruda titreşerek delici, doğuşkanlarca zengin ve nostaljik bir tını üretir. Entonasyonu çok kararlı olduğundan tüm orkestra <strong>obuanın La4 sesine</strong> göre akortlanır. Büyük kardeşi korangle, armut biçimli kalak yapısıyla melankolik sololar için biçilmiş kaftandır.",
         "uk": "Дві тонкі з’єднані пластинки очерету б’ються одна об одну у вузькому конічному каналі, даючи насичений обертонами, проникливо-пісенний тон. Оскільки висота гобоя дуже стабільна, увесь симфонічний оркестр настроюється саме за <strong>його нотою A4</strong>. Альт-брат — англійський ріжок із грушоподібним розтрубом — звучить особливо елегійно.",
         "ur": "بندھی ہوئی دو باریک سرکنڈے کی پتیوں کے ٹکراؤ سے گہری، اوورٹونز سے بھری سوزناک آواز نکلتی ہے۔ اس کا سُر سانس سے شاذ ہی ہلتا ہے، اس لیے پورا آرکسٹرا <strong>اوبو کے A4</strong> سے ٹیون ہوتا ہے۔",
-        "ar": "تهتز ريشتان رقيقتان من القصب ضد بعضهما داخل أنبوب مخروطي ضيق، لتنتجا صوتاً نافذاً وغنياً بالتوافقيات ومفعماً بالحنين. وبسبب ثبات طبقتها العالي، تضبط الأوركسترا كلها على <strong>نغمة A4 من الأوبوا</strong>. أما شقيقها الأكبر الكورنو الإنجليزي ذو الجرس الكمثري، فمثالي للمقاطع المنفردة الحزينة."
+        "ar": "تهتز ريشتان رقيقتان من القصب ضد بعضهما داخل أنبوب مخروطي ضيق، لتنتجا صوتاً نافذاً وغنياً بالتوافقيات ومفعماً بالحنين. وبسبب ثبات طبقتها العالي، تضبط الأوركسترا كلها على <strong>نغمة A4 من الأوبوا</strong>. أما شقيقها الأكبر الكورنو الإنجليزي ذو الجرس الكمثري، فمثالي للمقاطع المنفردة الحزينة.",
+        sv: "Två tunna rörblad som är bundna mot varandra vibrerar i ett smalt koniskt trärör. Det ger en övertonsrik, intensiv och lite nasalt klagande ton. Eftersom tonen är så genomträngande och knappt går att stämma om i stunden stämmer hela symfoniorkestern efter <strong>oboens a¹</strong>. Engelskt horn är den större altsystern med päronformat klockstycke, gjord för vemodiga solon."
       }),
       demos: [
         {
@@ -460,7 +489,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Obua (çift kamış legato)",
             "uk": "Гобой (Legato подвійної тростини)",
             "ur": "اوبو (ڈبل ریڈ Legato)",
-            "ar": "أوبوا (Legato بالريشة المزدوجة)"
+            "ar": "أوبوا (Legato بالريشة المزدوجة)",
+            sv: "Oboe (legato med dubbelt rörblad)"
           }),
           style: "oboe",
           notes: "A4,C5,E5,D5,C5,A4",
@@ -483,7 +513,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Klarnet & bas klarnet",
         "uk": "Кларнет і бас-кларнет",
         "ur": "کلارنیٹ اور باس کلارنیٹ",
-        "ar": "الكلارينيت وباص كلارينيت (Clarinet & Bass Clarinet)"
+        "ar": "الكلارينيت وباص كلارينيت (Clarinet & Bass Clarinet)",
+        sv: "Klarinett & basklarinett"
       }),
       icon: variants({de: "inst-clarinet"}),
       tag: text({
@@ -498,7 +529,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Tek kamış (silindirik boru)",
         "uk": "Одинарна тростина (циліндр)",
         "ur": "سنگل ریڈ (سلنڈر نما)",
-        "ar": "ريشة مفردة (أنبوب أسطواني)"
+        "ar": "ريشة مفردة (أنبوب أسطواني)",
+        sv: "Enkelt rörblad (cylindriskt)"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -513,7 +545,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Gerçek seste Re3 – Si♭6 (bas klarnet Si♭1'e kadar)",
         "uk": "D3 – Bb6, реально (бас-кларнет до Bb1)",
         "ur": "D3 – Bb6 اصل آواز (باس کلارنیٹ تا Bb1)",
-        "ar": "D3 – Bb6 فعلياً (الباص كلارينيت حتى Bb1)"
+        "ar": "D3 – Bb6 فعلياً (الباص كلارينيت حتى Bb1)",
+        sv: "d – bess³ (klingande; basklarinett ner till Bess₁)"
       }),
       rangeMidi: variants({de: [50, 94]}),
       tuning: text({
@@ -528,7 +561,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Genellikle Si♭ veya La (transpoze çalgı)",
         "uk": "Зазвичай у Bb або A (транспонуючий)",
         "ur": "عموماً Bb یا A میں (ٹرانسپوزنگ)",
-        "ar": "غالباً في Bb أو A (آلة ناقلة للطبقة)"
+        "ar": "غالباً في Bb أو A (آلة ناقلة للطبقة)",
+        sv: "Oftast i B♭ eller A (transponerande)"
       }),
       role: text({
         "de": "Von samtiger Tiefe bis zu brillantem Jazz & Klezmer",
@@ -542,7 +576,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Kadifemsi sıcaklık, pesten caz ve klezmer uçuşlarına",
         "uk": "Від теплого низу до джазу й клезмера",
         "ur": "مخملی گہری گرمائش تا شعلہ دار جاز",
-        "ar": "دفء مخملي جهير حتى تحليقات الجاز والكليزمر"
+        "ar": "دفء مخملي جهير حتى تحليقات الجاز والكليزمر",
+        sv: "Sammetslent djup till het jazz & klezmer"
       }),
       earTip: text({
         "de": "In der Tiefe samtig-hohl und holzig (fast nur ungerade Obertöne), in der Höhe klar, rund und beweglich.",
@@ -556,7 +591,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Peste kadifemsi, oyuk ve ahşap (neredeyse yalnız tek sayılı doğuşkanlar); tizde berrak, yuvarlak ve çok çevik.",
         "uk": "Унизу оксамитово-порожнистий і дерев’янистий (майже самі непарні обертони), угорі чистий, округлий і рухливий.",
         "ur": "نیچے مخملی، کھوکھلا اور لکڑی جیسا (زیادہ تر طاق اوورٹونز)، جبکہ اوپر روشن، گول اور لچکدار۔",
-        "ar": "في الجهير مخملي ومجوف وخشبي (توافقيات فردية غالباً)، وفي العالي صافٍ ومستدير ورشيق."
+        "ar": "في الجهير مخملي ومجوف وخشبي (توافقيات فردية غالباً)، وفي العالي صافٍ ومستدير ورشيق.",
+        sv: "Sammetslen, ihålig och träig i det låga registret (mest udda övertoner), klar, rund och rörlig i höjden."
       }),
       desc: text({
         "de": "Ein einzelnes Rohrblatt schwingt gegen ein festes Mundstück auf einem zylindrischen Rohr. Akustische Besonderheit: Sie verhält sich wie ein einseitig geschlossenes Rohr! Daher klingen in ihrem dunklen, warmen <em>Chalumeau-Register</em> fast nur ungeradzahlige Obertöne, und beim Überblasen springt sie nicht in die Oktave, sondern gleich um eine <strong>Duodezime</strong> (Oktave + Quinte) nach oben.",
@@ -570,7 +606,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Tek bir kamış silindirik bir boru üzerindeki sert ağızlığa çarpar. Akustik özelliği: bir ucu kapalı boru gibi davranır! Pes bölgesi olan <em>chalumeau</em> tek sayılı doğuşkanları öne çıkarır ve register değiştirirken oktava değil <strong>onikiliye (oktav + beşli)</strong> atlar.",
         "uk": "Одна тростина вібрує об жорсткий мундштук на циліндричній трубці. Акустичний фокус: труба поводиться як закрита з одного боку! Тому глибокий регістр <em>шалюмо</em> звучить переважно непарними обертонами, а при передуванні інструмент стрибає не на октаву, а на <strong>дуодециму (октава + квінта)</strong>.",
         "ur": "ایک ریڈ سخت ماؤتھ پیس پر لرزتی ہے۔ صوتی خصوصیت: یہ بند نلی کی طرح برتاؤ کرتی ہے! چنانچہ گہرا نچلا رجسٹر طاق اوورٹونز رکھتا ہے اور اوپر جاتے وقت آکٹیو کے بجائے <strong>12ویں (آکٹیو + ففتھ)</strong> پر چھلانگ مارتا ہے۔",
-        "ar": "تضرب ريشة واحدة على مبسم صلب متصل بأنبوب أسطواني. ميزته الصوتية الفريدة: يتصرف كأنبوب مغلق من أحد طرفيه! لذلك تبرز منطقته الجهيرة <em>الخالومو (Chalumeau)</em> التوافقيات الفردية فقط، وعند الانتقال للمنطقة العليا يقفز مسافة <strong>ثانية عشرة (أوكتاف + خامسة)</strong> بدلاً من أوكتاف."
+        "ar": "تضرب ريشة واحدة على مبسم صلب متصل بأنبوب أسطواني. ميزته الصوتية الفريدة: يتصرف كأنبوب مغلق من أحد طرفيه! لذلك تبرز منطقته الجهيرة <em>الخالومو (Chalumeau)</em> التوافقيات الفردية فقط، وعند الانتقال للمنطقة العليا يقفز مسافة <strong>ثانية عشرة (أوكتاف + خامسة)</strong> بدلاً من أوكتاف.",
+        sv: "Ett enda rörblad svänger mot ett fast munstycke på ett cylindriskt rör. Den akustiska egenheten: klarinetten beter sig som ett rör som är stängt i ena änden! Därför klingar nästan bara udda övertoner i det mörka <em>chalumeauregistret</em>, och vid överblåsning hoppar den inte en oktav utan en hel <strong>duodecima</strong> (oktav + kvint) uppåt."
       }),
       demos: [
         {
@@ -586,7 +623,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Klarnet (chalumeau → tiz)",
             "uk": "Кларнет (шалюмо → світлий верх)",
             "ur": "کلارنیٹ (نچلا رجسٹر ← روشن)",
-            "ar": "كلارينيت (خالومو ← ساطع)"
+            "ar": "كلارينيت (خالومو ← ساطع)",
+            sv: "Klarinett (chalumeau → ljust)"
           }),
           style: "clarinet",
           notes: "D3,F3,A3,C4,E4,A4",
@@ -609,7 +647,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Fagot & kontrfagot",
         "uk": "Фагот і контрафагот",
         "ur": "بسون اور کانٹرا بسون (Bassoon)",
-        "ar": "الباصون والكونتراباصون (Bassoon & Contrabassoon)"
+        "ar": "الباصون والكونتراباصون (Bassoon & Contrabassoon)",
+        sv: "Fagott & kontrafagott"
       }),
       icon: variants({de: "inst-bassoon"}),
       tag: text({
@@ -624,7 +663,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Çift kamış (bas)",
         "uk": "Подвійна тростина (бас)",
         "ur": "ڈبل ریڈ (باس)",
-        "ar": "ريشة مزدوجة (باص)"
+        "ar": "ريشة مزدوجة (باص)",
+        sv: "Dubbelt rörblad (bas)"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -639,7 +679,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Si♭1 – Mi5 (kontrfagot Si♭0'a kadar)",
         "uk": "Bb1 – E5 (Контра до Bb0)",
         "ur": "Bb1 – E5 (کانٹرا تا Bb0)",
-        "ar": "Bb1 – E5 (الكونتراباصون حتى Bb0)"
+        "ar": "Bb1 – E5 (الكونتراباصون حتى Bb0)",
+        sv: "Bess₁ – e² (kontrafagott från Bess₂)"
       }),
       rangeMidi: variants({de: [34, 76]}),
       tuning: text({
@@ -654,7 +695,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Do tonunda (U biçiminde katlı ahşap boru)",
         "uk": "Стрій у До C (складена U-труба)",
         "ur": "کنسرٹ پِچ C (U-مڑی نلی)",
-        "ar": "بدرجة C (أنبوب خشبي مطوي بشكل U)"
+        "ar": "بدرجة C (أنبوب خشبي مطوي بشكل U)",
+        sv: "Klingar i C (vikt rör)"
       }),
       role: text({
         "de": "Trockener Staccato-Bass & singender Tenor",
@@ -668,7 +710,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Keskin staccato baslar ve şarkısal tenor bölgesi",
         "uk": "Сухе стакато в басу й співучий тенор",
         "ur": "خشک اسٹاکاٹو باس اور بیریٹون غنائیت",
-        "ar": "خطوط باص متقطعة حادة ومنطقة تينور غنائية"
+        "ar": "خطوط باص متقطعة حادة ومنطقة تينور غنائية",
+        sv: "Torr staccatobas & sjungande baryton"
       }),
       earTip: text({
         "de": "Kurz angestoßen trocken-knackig und verschmitzt; gebunden warm-holzig wie ein melancholischer Bariton.",
@@ -682,7 +725,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Kısa çalındığında kuru, kıvrak ve muzip; bağlı çalındığında melankolik bir bariton gibi sıcak ve ahşap.",
         "uk": "На короткому штриху сухий, хрусткий і пустотливий; на зв’язному легато — тепло-дерев’яний, мов меланхолійний баритон.",
         "ur": "مختصر ضرب پر خشک، کٹیلا اور شوخ؛ جُڑے ہوئے انداز میں اُداس بیریٹون جیسا گرم اور لکڑی دار۔",
-        "ar": "في النقر القصير جاف وحاد ومرح؛ وفي العزف المتصل دافئ وخشبي كصوت باريتون حالم."
+        "ar": "في النقر القصير جاف وحاد ومرح؛ وفي العزف المتصل دافئ وخشبي كصوت باريتون حالم.",
+        sv: "Torr, spänstig och skälmsk i korta toner, varm och träig som en melankolisk baryton i legato."
       }),
       desc: text({
         "de": "Fast 2,60 m konische Röhre werden durch eine U-Krümmung handlich gefaltet. Tief angestoßen liefert das Fagott trockene, humorvoll-knackige Staccati; gebunden in der Mittellage singt es warm wie ein menschlicher Bariton. Das Kontrafagott klingt eine Oktave tiefer als notiert und reicht bis zum Subkontra-B (B₂) hinab.",
@@ -696,7 +740,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "U biçiminde katlanmış 2,60 m'yi aşan konik ahşap boru. Peste kuru staccato'da nüktedan ve çevik; orta bölgede legato çalındığında insan baritonuna yakın bir sıcaklıkla şarkı söyler. Kontrfagot yazıldığından bir oktav pes tınlar ve Si♭0'a kadar iner.",
         "uk": "Майже 2,60 м конічної дерев’яної трубки, складеної петлею навпіл. На короткому стакато внизу фагот звучить лукаво й виразно, а на кантиленному легато в середині співає тепло, немов баритон. Контрафагот звучить на октаву нижче написаного й спускається аж до субконтр-Сі♭ (Bb0).",
         "ur": "تقریباً 2.60 میٹر لمبی لکڑی کی نلی U شکل میں مڑی ہوتی ہے۔ نیچے کٹیلے انداز میں بجے تو مزاحیہ، اور درمیان میں گائے تو انسانی بیریٹون جیسی گرم لگتی ہے۔ کانٹرا بسون لکھے سے ایک آکٹیو نیچے بجتا ہے اور سب کانٹرا Bb0 تک اترتا ہے۔",
-        "ar": "أنبوب خشبي مخروطي يبلغ طوله نحو 2.60 متر ومطوي على شكل حرف U. في الجهير يبدو مرحاً ورشيقاً بالعزف المتقطع (Staccato)، وفي المنطقة الوسطى بالعزف المتصل (Legato) يغني بدفء قريب من صوت الباريتون البشري. ويُسمع الكونتراباصون أخفض بأوكتاف مما هو مكتوب ويصل نزولاً حتى Bb0."
+        "ar": "أنبوب خشبي مخروطي يبلغ طوله نحو 2.60 متر ومطوي على شكل حرف U. في الجهير يبدو مرحاً ورشيقاً بالعزف المتقطع (Staccato)، وفي المنطقة الوسطى بالعزف المتصل (Legato) يغني بدفء قريب من صوت الباريتون البشري. ويُسمع الكونتراباصون أخفض بأوكتاف مما هو مكتوب ويصل نزولاً حتى Bb0.",
+        sv: "Nästan 2,60 m koniskt rör viks till ett handigt format med en U-böj. I djupet ger fagotten torra, humoristiskt spänstiga staccaton. Bundet i mellanläget sjunger den varmt som en mänsklig baryton. Kontrafagotten klingar en oktav lägre än noterat och når ner till subkontra-B (Bess₂)."
       }),
       demos: [
         {
@@ -712,7 +757,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Fagot staccato (kuru)",
             "uk": "Фагот стакато (сухий бас)",
             "ur": "بسون اسٹاکاٹو (خشک باس)",
-            "ar": "باصون Staccato (جاف)"
+            "ar": "باصون Staccato (جاف)",
+            sv: "Fagott staccato (torrt)"
           }),
           style: "bassoon",
           notes: "Bb1,F2,Bb2,D3,F3,D3",
@@ -733,7 +779,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Fagot legato (tenor)",
             "uk": "Фагот легато (тенор)",
             "ur": "بسون لیگاٹو (ٹینر)",
-            "ar": "باصون Legato (تينور)"
+            "ar": "باصون Legato (تينور)",
+            sv: "Fagott legato (tenor)"
           }),
           style: "bassoon",
           notes: "F2,A2,C3,D3,C3",
@@ -756,7 +803,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Saksafon ailesi (soprano, alto, tenor, bariton)",
         "uk": "Родина саксофонів (сопрано, альт, тенор, баритон)",
         "ur": "سیکسوفون خاندان (سوپرانو، آلٹو، ٹینر، بیریٹون)",
-        "ar": "عائلة الساكسفون (سوبرانو، ألتو، تينور، باريتون)"
+        "ar": "عائلة الساكسفون (سوبرانو، ألتو، تينور، باريتون)",
+        sv: "Saxofonfamiljen (sopran, alt, tenor, baryton)"
       }),
       icon: variants({de: "inst-saxophone"}),
       tag: text({
@@ -771,7 +819,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Modern tahta üflemeli köprüsü",
         "uk": "Сучасний гібрид",
         "ur": "جدید وڈونڈ پل",
-        "ar": "جسر النفخ الخشبي الحديث"
+        "ar": "جسر النفخ الخشبي الحديث",
+        sv: "Modern brygga mellan trä och bleck"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -786,7 +835,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Gerçek seste Re♭2 – Mi♭6 (boyuta göre)",
         "uk": "Db2 – Eb6 (реальне звучання)",
         "ur": "Db2 تا Eb6",
-        "ar": "من Db2 إلى Eb6 فعلياً (حسب الحجم)"
+        "ar": "من Db2 إلى Eb6 فعلياً (حسب الحجم)",
+        sv: "Beroende på typ ca Dess till ess³ (klingande)"
       }),
       rangeMidi: variants({de: [37, 87]}),
       tuning: text({
@@ -801,7 +851,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Dönüşümlü Mi♭ (alto/bariton) & Si♭ (soprano/tenor)",
         "uk": "Чергування Eb (Альт/Баритон) і Bb (Сопрано/Тенор)",
         "ur": "باری باری Eb (آلٹو/بیری) اور Bb (سوپ/ٹینر)",
-        "ar": "بالتناوب Eb (ألتو/باريتون) وBb (سوبرانو/تينور)"
+        "ar": "بالتناوب Eb (ألتو/باريتون) وBb (سوبرانو/تينور)",
+        sv: "Oftast Ess (alt/baryton) eller Bess (sopran/tenor)"
       }),
       role: text({
         "de": "Jazz, Bigband, Funk, Soul & Pop-Solo",
@@ -815,7 +866,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Caz, big band, funk, soul ve pop soloları",
         "uk": "Джаз, біг-бенд, фанк, соул і поп-соло",
         "ur": "جاز، بگ بینڈ، فنک، سول اور پاپ لیڈز",
-        "ar": "الجاز، البيغ باند، الفانك، السول ومقاطع البوب المنفردة"
+        "ar": "الجاز، البيغ باند، الفانك، السول ومقاطع البوب المنفردة",
+        sv: "Jazz, storband, funk, soul & popsolon"
       }),
       earTip: text({
         "de": "Wärmer und kerniger als die Klarinette, runder als die Oboe – mit unverwechselbarem, gesanglichem Biss.",
@@ -829,7 +881,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "Klarnetten daha sıcak ve dolgulu, obuadan daha yuvarlak — kendine özgü şarkısal bir ısırıkla.",
         "uk": "Тепліший і щільніший за кларнет, округліший за гобой — із неповторною співочою гостротою.",
         "ur": "کلارنیٹ سے زیادہ گرم اور جاندار، اوبو سے زیادہ گول — ایک بے مثال گنگناتی کاٹ کے ساتھ۔",
-        "ar": "أدفأ وأكثر امتلاءً من الكلارينيت، وأكثر استدارة من الأوبوا — بحضور غنائي لا يُخطئه السمع."
+        "ar": "أدفأ وأكثر امتلاءً من الكلارينيت، وأكثر استدارة من الأوبوا — بحضور غنائي لا يُخطئه السمع.",
+        sv: "Varmare och kraftigare än klarinetten, rundare än oboen, med ett omisskännligt röstlikt bett."
       }),
       desc: text({
         "de": "Um 1840 von Adolphe Sax erfunden als akustischer Hybrid: Es verbindet das Einfachrohrblatt der Klarinette mit einem weiten konischen Messingkorpus. Dadurch überbläst es normal in die Oktave, vereint bläserische Durchschlagskraft mit Holzbläser-Beweglichkeit und lässt sich vom hauchenden Subtone bis zum schreienden Growl extrem verbiegen.",
@@ -843,7 +896,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "tr": "1840 civarında Adolphe Sax tarafından dahiyane bir melez olarak icat edildi: klarnetin esnek tek kamışı, geniş konik pirinç bir boruyla birleşir. Düzenli olarak oktava atlar, neredeyse bir bakır üflemeli kadar güçlü ses verir ama fısıltılı subtone'dan pürüzlü growl'a kadar tahta üflemeli çevikliğini korur.",
         "uk": "Винайдений близько 1840 року Адольфом Саксом як акустичний міст: легка одинарна тростина кларнета + широкий конічний корпус із латуні. Передувається звично на октаву, поєднує рухливість дерев’яних із міццю міді та легко змінює тембр від інтимного сабтону до хрипкого драйву.",
         "ur": "ایڈولف سیکس کا ایجاد کردہ صوتی ملاپ: کلارنیٹ کی آسان سنگل ریڈ کو پیتل کے چوڑے مخروطی جسم کے ساتھ جوڑا گیا۔ آکٹیو پر معمول کے مطابق چڑھتا اور سرگوشی سے گرج تک ہر رنگ دیتا ہے۔",
-        "ar": "ابتكره أدولف ساكس قرابة عام 1840 كهجين عبقري يجمع ريشة الكلارينيت المفردة المرنة مع أنبوب نحاسي مخروطي واسع. يقفز بانتظام إلى الأوكتاف، ويقارب النحاسيات في قوته مع احتفاظه برشاقة الخشبيات من الهمس الناعم (Subtone) إلى الزمجرة الخشنة (Growl)."
+        "ar": "ابتكره أدولف ساكس قرابة عام 1840 كهجين عبقري يجمع ريشة الكلارينيت المفردة المرنة مع أنبوب نحاسي مخروطي واسع. يقفز بانتظام إلى الأوكتاف، ويقارب النحاسيات في قوته مع احتفاظه برشاقة الخشبيات من الهمس الناعم (Subtone) إلى الزمجرة الخشنة (Growl).",
+        sv: "Uppfanns runt 1840 av Adolphe Sax som en akustisk korsning: klarinettens lättspelade rörblad möter ett vidgat koniskt rör som hos oboen, men i mässing. Den överblåser vanligt till oktaven, har bleckets kraft och träblåsets rörlighet och glider fritt från viskande subtone till rått growl."
       }),
       demos: [
         {
@@ -859,7 +913,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             "tr": "Alto / tenor saksafon (blues cümlesi)",
             "uk": "Альт-/тенор-саксофон (блюзова фраза)",
             "ur": "آلٹو/ٹینر سیکسوفون (بلوز جملہ)",
-            "ar": "ساكسفون ألتو / تينور (جملة بلوز)"
+            "ar": "ساكسفون ألتو / تينور (جملة بلوز)",
+            sv: "Alt-/tenorsaxofon (bluesfras)"
           }),
           style: "sax",
           notes: "C4,Eb4,F4,F#4,G4,Bb4",
@@ -883,7 +938,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "tr": "Tını karşılaştırması & transpoze üflemeliler",
       "uk": "Порівняння тембрів і транспонуючі духові",
       "ur": "آواز کی رنگت کا موازنہ اور ٹرانسپوزنگ ساز",
-      "ar": "مقارنة الألوان الصوتية وآلات النفخ الناقلة للطبقة"
+      "ar": "مقارنة الألوان الصوتية وآلات النفخ الناقلة للطبقة",
+      sv: "Klangjämförelse & transponerande blåsinstrument"
     }),
     facts: [
       {
@@ -899,7 +955,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Aynı La4 notası, dört farklı dünya",
           "uk": "Та сама нота A4 — чотири різні світи",
           "ur": "ایک ہی سُر A4، چار الگ دنیائیں",
-          "ar": "النغمة نفسها A4، أربعة عوالم مختلفة"
+          "ar": "النغمة نفسها A4، أربعة عوالم مختلفة",
+          sv: "Samma ton a¹, fyra olika världar"
         }),
         text: text({
           "de": "Hör unten direkt nacheinander denselben Ton <strong>a¹ (440 Hz)</strong>: Die <em>Flöte</em> bleibt luftig-rein, die <em>Oboe</em> fokussiert näselnd, die <em>Klarinette</em> rund-hohl und das <em>Saxophon</em> warm-kernig.",
@@ -913,7 +970,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Aşağıda aynı <strong>La4 (440 Hz)</strong> notasını art arda dinle: <em>flüt</em> ferah ve saf kalır, <em>obua</em> odaklı ve genizden, <em>klarnet</em> yuvarlak ve oyuk, <em>saksafon</em> ise sıcak ve dolgun tınlar.",
           "uk": "Послухай нижче поспіль одну й ту саму ноту <strong>A4 (440 Гц)</strong>: <em>флейта</em> лишається повітряно-чистою, <em>гобой</em> — сфокусовано-гугнявим, <em>кларнет</em> — округло-порожнистим, а <em>саксофон</em> — тепло-щільним.",
           "ur": "نیچے یکے بعد دیگرے ایک ہی سُر <strong>A4 (440 Hz)</strong> سنیں: <em>فلوٹ</em> ہوا دار و صاف، <em>اوبو</em> مرتکز و گنگنا، <em>کلارنیٹ</em> گول و کھوکھلا، اور <em>سیکسوفون</em> گرم و جاندار لگتا ہے۔",
-          "ar": "استمع أدناه بالتتابع إلى النغمة نفسها <strong>A4 (440 Hz)</strong>: يبقى <em>الفلوت</em> هوائياً نقياً، و<em>الأوبوا</em> مركّزاً وأنفيّاً، و<em>الكلارينيت</em> مستديراً ومجوفاً، بينما يبرز <em>الساكسفون</em> دافئاً وحيوياً."
+          "ar": "استمع أدناه بالتتابع إلى النغمة نفسها <strong>A4 (440 Hz)</strong>: يبقى <em>الفلوت</em> هوائياً نقياً، و<em>الأوبوا</em> مركّزاً وأنفيّاً، و<em>الكلارينيت</em> مستديراً ومجوفاً، بينما يبرز <em>الساكسفون</em> دافئاً وحيوياً.",
+          sv: "Hör här samma tonhöjd <strong>a¹ (440 Hz)</strong> direkt efter varandra: <em>flöjten</em> är luftig och ren, <em>oboen</em> samlad och nasal, <em>klarinetten</em> rund och ihålig och <em>saxofonen</em> varm och kraftig."
         })
       },
       {
@@ -929,7 +987,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Bazı üflemeliler neden Si♭, Mi♭ veya Fa okur?",
           "uk": "Навіщо духові пишуть у Bb, Eb чи F?",
           "ur": "Bb، Eb یا F میں تحریر کیوں؟",
-          "ar": "لماذا تُكتب بعض آلات النفخ في Bb أو Eb أو F؟"
+          "ar": "لماذا تُكتب بعض آلات النفخ في Bb أو Eb أو F؟",
+          sv: "Varför finns det Bess-, Ess- och F-instrument i noterna?"
         }),
         text: text({
           "de": "Damit Musiker zwischen verschiedenen Baugrößen (z. B. Alt- und Baritonsaxophon) exakt dieselben Fingersätze behalten! Steht ein geschriebenes <em>C</em> auf einem B-Instrument, klingt ein reales <em>B</em> (einen Ganzton tiefer).",
@@ -943,7 +1002,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Böylece altodan baritona geçen bir saksafoncu ya da boyut değiştiren bir klarnetçi birebir aynı parmak düzenini kullanır! Si♭ bir çalgıda yazılı <em>Do</em> çalmak gerçekte <em>Si♭</em> (bir tam ton pes) üretir.",
           "uk": "Щоб саксофоніст при переході з альта на баритон — чи кларнетист на іншому кларнеті — зберігав ту саму аплікатуру пальців! Натискаєш написане <em>До</em> на трубі Bb чи тенор-саксі, а реально звучить <em>Сі♭</em> (на велику секунду нижче).",
           "ur": "تاکہ آلٹو اور ٹینر سیکس بدلنے پر انگلیوں کا انداز یکساں رہے! Bb ٹرمپٹ یا ٹینر سیکس پر لکھا ہوا <em>C</em> بجانے پر اصل آواز <em>Bb</em> نکلتی ہے۔",
-          "ar": "لكي يحتفظ عازف الساكسفون المنتقل بين الألتو والباريتون — أو عازف الكلارينيت بين أحجامه — بنفس مواضع الأصابع تماماً! فعزف نغمة <em>C</em> مكتوبة على ترومبيت Bb أو تينور ساكسفون يُصدر فعلياً نغمة <em>Bb</em> (أخفض ببُعد كامل)."
+          "ar": "لكي يحتفظ عازف الساكسفون المنتقل بين الألتو والباريتون — أو عازف الكلارينيت بين أحجامه — بنفس مواضع الأصابع تماماً! فعزف نغمة <em>C</em> مكتوبة على ترومبيت Bb أو تينور ساكسفون يُصدر فعلياً نغمة <em>Bb</em> (أخفض ببُعد كامل).",
+          sv: "För att musiker ska kunna byta mellan olika storlekar (t.ex. alt- och barytonsaxofon) med exakt samma fingersättning! Står det ett skrivet <em>C</em> för ett B♭-instrument klingar ett riktigt <em>Bess</em> (en helton lägre)."
         })
       },
       {
@@ -959,7 +1019,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Orkestrada tını karıştırma sanatı",
           "uk": "Оркестрове змішування барв",
           "ur": "آرکسٹرا رنگوں کا امتزاج",
-          "ar": "فن مزج الألوان في الأوركسترا"
+          "ar": "فن مزج الألوان في الأوركسترا",
+          sv: "Klangblandning i orkestern"
         }),
         text: text({
           "de": "Da jedes Holzblasinstrument eine eigenwillige Obertonfarbe besitzt (anders als die einheitliche Streicherfamilie), mischt man sie gern: Flöte + Oboe ergibt Silberschimmer mit Kern; Klarinette + Horn verschmilzt zu warmem Samt.",
@@ -973,7 +1034,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "Homojen yaylıların aksine her tahta üflemelinin keskin bir spektral profili vardır ve orkestratörler bunları harmanlamayı sever: flüt + obua parlaklık ile çekirdeği; klarnet + korno ise ipeksi bir kadifeyi birleştirir.",
           "uk": "На відміну від однорідних струнних, кожен дерев’яний дух має яскраве обличчя — оркестровники обожнюють мікси: Флейта + Гобой поєднують срібло зі стрижнем; Кларнет + Валторна створюють плинний оксамит.",
           "ur": "اسٹرنگز کے برعکس ہر وڈونڈ کا اپنا تیکھا کردار ہے — بانسری + اوبو چمک اور مرکز کو جوڑتے ہیں؛ کلارنیٹ + ہارن پگھلی ہوئی مخمل بناتے ہیں۔",
-          "ar": "خلافاً للوتريات المتجانسة، لكل آلة نفخ خشبية بصمة طيفية واضحة يعشق الموزعون مزجها: الفلوت + الأوبوا يجمعان البريق مع النواة الصوتية، بينما يخلق الكلارينيت + الهورن مخملاً حريرياً دافئاً."
+          "ar": "خلافاً للوتريات المتجانسة، لكل آلة نفخ خشبية بصمة طيفية واضحة يعشق الموزعون مزجها: الفلوت + الأوبوا يجمعان البريق مع النواة الصوتية، بينما يخلق الكلارينيت + الهورن مخملاً حريرياً دافئاً.",
+          sv: "Till skillnad från den enhetliga stråkfamiljen har varje träblåsinstrument ett tydligt eget övertonsmönster. Orkestratorer älskar att blanda dem: flöjt + oboe förenar glans och kärna, klarinett + horn ger smält sammet."
         })
       }
     ],
@@ -991,7 +1053,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "La4'te flüt",
           "uk": "Флейта на A4",
           "ur": "فلوٹ پر A4",
-          "ar": "الفلوت على A4"
+          "ar": "الفلوت على A4",
+          sv: "Flöjt på a¹"
         }),
         style: "flute",
         notes: "A4",
@@ -1011,7 +1074,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "La4'te obua (akort sesi)",
           "uk": "Гобой на A4 (камертон)",
           "ur": "اوبو پر A4 (ٹیوننگ سُر)",
-          "ar": "الأوبوا على A4 (نغمة الضبط)"
+          "ar": "الأوبوا على A4 (نغمة الضبط)",
+          sv: "Oboe på a¹ (stämton)"
         }),
         style: "oboe",
         notes: "A4",
@@ -1031,7 +1095,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "La4'te klarnet",
           "uk": "Кларнет на A4",
           "ur": "کلارنیٹ پر A4",
-          "ar": "الكلارينيت على A4"
+          "ar": "الكلارينيت على A4",
+          sv: "Klarinett på a¹"
         }),
         style: "clarinet",
         notes: "A4",
@@ -1051,7 +1116,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "tr": "La4'te saksafon",
           "uk": "Саксофон на A4",
           "ur": "سیکسوفون پر A4",
-          "ar": "الساكسفون على A4"
+          "ar": "الساكسفون على A4",
+          sv: "Saxofon på a¹"
         }),
         style: "sax",
         notes: "A4",

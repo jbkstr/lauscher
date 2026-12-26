@@ -16,7 +16,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "1. derece (Tonik)",
       "uk": "1-й ступінь (тоніка)",
       "ur": "پہلا درجہ (ٹانک)",
-      "ar": "الدرجة الأولى (القرار)"
+      "ar": "الدرجة الأولى (القرار)",
+      sv: "1:a steget (grundton)"
     }),
     semitones: 0,
     resolvePath: [0],
@@ -32,7 +33,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Zaten minör toniğin üzerinde duruyor (Do, sağlamlığı doğrulamak için tekrar çalınır)",
       "uk": "Уже спочиває на мінорній тоніці (Do повторюється для підтвердження)",
       "ur": "پہلے ہی مائنر ٹانک پر ٹھہرا ہوا ہے (استحکام کی تصدیق کے لیے Do دوبارہ بجتا ہے)",
-      "ar": "مستقرة أصلًا على القرار الصغير (يُعاد Do لتأكيد الثبات)"
+      "ar": "مستقرة أصلًا على القرار الصغير (يُعاد Do لتأكيد الثبات)",
+      sv: "Vilar redan på molltonikan (Do upprepas för att bekräfta lugnet)"
     }),
     color: "sage",
     character: text({
@@ -47,7 +49,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Ciddi bir yuva, karanlık dinlenme noktası",
       "uk": "Серйозний дім, темна точка спокою",
       "ur": "سنجیدہ گھر، گہرا ٹھہراؤ",
-      "ar": "بيت جاد، نقطة راحة داكنة"
+      "ar": "بيت جاد، نقطة راحة داكنة",
+      sv: "Allvarligt hem, mörk vilopunkt"
     }),
     desc: text({
       "de": "Auch in Moll bleibt Do der Grundton, auf den alles zurückfällt. Der Moll-Dreiklang Do – Me – Sol färbt dieses Zuhause dunkler und ernster als in Dur.",
@@ -61,7 +64,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Minörde de Do her şeyin geri döndüğü tonik olarak kalır. Do – Me – Sol minör akoru bu yuvayı majöre göre daha koyu ve ciddi renklendirir.",
       "uk": "І в мінорі Do лишається тонікою, до якої все повертається. Мінорний акорд Do – Me – Sol забарвлює цей дім темніше й серйозніше, ніж у мажорі.",
       "ur": "مائنر میں بھی Do وہ بنیادی سُر رہتا ہے جس پر سب کچھ لوٹتا ہے۔ مائنر کارڈ Do – Me – Sol اس گھر کو میجر کے مقابلے میں زیادہ گہرا اور سنجیدہ رنگ دیتا ہے۔",
-      "ar": "في السلم الصغير أيضًا يبقى Do هو القرار الذي يعود إليه كل شيء. يلوّن الكورد الصغير Do – Me – Sol هذا البيت بلون أغمق وأكثر جدية من السلم الكبير."
+      "ar": "في السلم الصغير أيضًا يبقى Do هو القرار الذي يعود إليه كل شيء. يلوّن الكورد الصغير Do – Me – Sol هذا البيت بلون أغمق وأكثر جدية من السلم الكبير.",
+      sv: "Även i moll är Do grundtonen som allt faller tillbaka till. Molltreklangen Do – Me – Sol färgar hemmet mörkare och allvarligare än i dur."
     })
   },
   {
@@ -78,7 +82,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "2. derece (Süpertonik)",
       "uk": "2-й ступінь (супертоніка)",
       "ur": "دوسرا درجہ",
-      "ar": "الدرجة الثانية"
+      "ar": "الدرجة الثانية",
+      sv: "2:a steget"
     }),
     semitones: 2,
     resolvePath: [2, 0],
@@ -94,7 +99,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Toniğe aşağı doğru çözülür: Re → Do",
       "uk": "Розв’язання вниз до тоніки: Re → Do",
       "ur": "ٹانک کی طرف نیچے حل: Re → Do",
-      "ar": "حلّ هابط إلى القرار: Re → Do"
+      "ar": "حلّ هابط إلى القرار: Re → Do",
+      sv: "Löses nedåt till tonikan: Re → Do"
     }),
     color: "peach",
     character: text({
@@ -109,7 +115,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Huzursuz, arayan, bir iç çekiş gibi",
       "uk": "Неспокійний, шукаючий, мов зітхання",
       "ur": "بے چین، تلاش کرتا، آہ کی طرح",
-      "ar": "قلق، باحث، كالتنهيدة"
+      "ar": "قلق، باحث، كالتنهيدة",
+      sv: "Orolig, sökande, som en suck"
     }),
     desc: text({
       "de": "Re liegt einen Ganzton über Do. Weil direkt darüber das tiefere Me folgt, wirkt Re in Moll enger und unruhiger – es sinkt zurück ins Do.",
@@ -123,7 +130,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Re, Do’nun bir tam ses üstündedir. Hemen üstünde daha pes Me geldiği için minörde Re daha dar ve huzursuz duyulur – yeniden Do’ya iner.",
       "uk": "Re лежить на цілий тон вище за Do. Оскільки одразу над ним іде нижчий Me, у мінорі Re звучить тісніше й неспокійніше – він опускається назад до Do.",
       "ur": "Re، Do سے ایک پورا سُر اوپر ہے۔ چونکہ اس کے فوراً اوپر نیچا Me آتا ہے، مائنر میں Re زیادہ تنگ اور بے چین لگتا ہے – یہ واپس Do میں اتر جاتا ہے۔",
-      "ar": "تقع Re على بُعد درجة كاملة فوق Do. ولأن Me الأخفض تأتي فوقها مباشرة، تبدو Re في السلم الصغير أضيق وأكثر قلقًا – فتهبط عائدة إلى Do."
+      "ar": "تقع Re على بُعد درجة كاملة فوق Do. ولأن Me الأخفض تأتي فوقها مباشرة، تبدو Re في السلم الصغير أضيق وأكثر قلقًا – فتهبط عائدة إلى Do.",
+      sv: "Re ligger en helton över Do. Med det låga Me strax ovanför känns Re trängre och oroligare i moll, och det sjunker tillbaka till Do."
     })
   },
   {
@@ -140,7 +148,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "♭3. derece (minör üçlü)",
       "uk": "♭3-й ступінь (мала терція)",
       "ur": "♭تیسرا درجہ (چھوٹی تیسری)",
-      "ar": "الدرجة الثالثة ♭ (ثالثة صغيرة)"
+      "ar": "الدرجة الثالثة ♭ (ثالثة صغيرة)",
+      sv: "♭3:e steget (mollters)"
     }),
     semitones: 3,
     resolvePath: [3, 2, 0],
@@ -156,7 +165,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Gam boyunca iner: Me → Re → Do",
       "uk": "Спускається гамою: Me → Re → Do",
       "ur": "اسکیل کے ساتھ نیچے: Me → Re → Do",
-      "ar": "هبوط على السلم: Me → Re → Do"
+      "ar": "هبوط على السلم: Me → Re → Do",
+      sv: "Går stegvis nedåt i skalan: Me → Re → Do"
     }),
     color: "lilac",
     character: text({
@@ -171,7 +181,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Melankolik, sıcak ve koyu, düşünceli",
       "uk": "Меланхолійний, тепло-темний, задумливий",
       "ur": "اداس، گرم مگر گہرا، سوچ میں ڈوبا",
-      "ar": "حزين، دافئ وداكن، متأمل"
+      "ar": "حزين، دافئ وداكن، متأمل",
+      sv: "Melankolisk, mörk och varm, eftertänksam"
     }),
     desc: text({
       "de": "Me ist die kleine Terz und macht die Tonart zu Moll – genau einen Halbton tiefer als Mi in Dur. Dieser eine Ton färbt den ganzen Klang traurig oder nachdenklich.",
@@ -185,7 +196,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Me, tonu minör yapan küçük üçlüdür – majördeki Mi’den tam yarım ses pes. Bu tek nota bütün sesi hüzünlü ya da düşünceli renklendirir.",
       "uk": "Me — це мала терція, що робить тональність мінорною, рівно на півтон нижче за Mi у мажорі. Цей один звук забарвлює все звучання сумом чи задумою.",
       "ur": "Me وہ چھوٹی تیسری ہے جو ٹون کو مائنر بناتی ہے – میجر کے Mi سے ٹھیک آدھا سُر نیچے۔ یہ ایک سُر پوری آواز کو اداس یا فکرمند رنگ دیتا ہے۔",
-      "ar": "Me هي الثالثة الصغيرة التي تجعل المقام صغيرًا – أخفض بنصف درجة تمامًا من Mi في السلم الكبير. هذه النغمة وحدها تلوّن الصوت كله بالحزن أو التأمل."
+      "ar": "Me هي الثالثة الصغيرة التي تجعل المقام صغيرًا – أخفض بنصف درجة تمامًا من Mi في السلم الكبير. هذه النغمة وحدها تلوّن الصوت كله بالحزن أو التأمل.",
+      sv: "Me är den lilla tersen som gör tonarten till moll, exakt en halvton under Mi i dur. Den enda tonen färgar hela klangen sorgsen eller eftertänksam."
     })
   },
   {
@@ -202,7 +214,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "4. derece (Alt dominant)",
       "uk": "4-й ступінь (субдомінанта)",
       "ur": "چوتھا درجہ (سب ڈومیننٹ)",
-      "ar": "الدرجة الرابعة (تحت المسيطرة)"
+      "ar": "الدرجة الرابعة (تحت المسيطرة)",
+      sv: "4:e steget (kvart)"
     }),
     semitones: 5,
     resolvePath: [5, 3, 2, 0],
@@ -218,7 +231,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Toniğe aşağı doğru çözülür: Fa → Me → Re → Do",
       "uk": "Розв’язання вниз до тоніки: Fa → Me → Re → Do",
       "ur": "ٹانک کی طرف نیچے حل: Fa → Me → Re → Do",
-      "ar": "حلّ هابط إلى القرار: Fa → Me → Re → Do"
+      "ar": "حلّ هابط إلى القرار: Fa → Me → Re → Do",
+      sv: "Löses nedåt till tonikan: Fa → Me → Re → Do"
     }),
     color: "peach",
     character: text({
@@ -233,7 +247,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Ağır, yakınan, aşağı çekilen",
       "uk": "Важкий, жалібний, тягне вниз",
       "ur": "بھاری، فریادی، نیچے کی طرف کھنچاؤ",
-      "ar": "ثقيل، شاكٍ، منجذب إلى الأسفل"
+      "ar": "ثقيل، شاكٍ، منجذب إلى الأسفل",
+      sv: "Tung, klagande, med drag nedåt"
     }),
     desc: text({
       "de": "Fa liegt in Moll einen Ganzton über Me. Er trägt die Moll-Subdominante (iv) und sinkt über Me und Re zurück nach Do.",
@@ -247,7 +262,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Minörde Fa, Me’nin bir tam ses üstündedir. Minör alt dominantı (iv) taşır ve Me ile Re üzerinden Do’ya iner.",
       "uk": "У мінорі Fa лежить на цілий тон вище за Me. Він несе мінорну субдомінанту (iv) і спускається через Me та Re назад до Do.",
       "ur": "مائنر میں Fa، Me سے ایک پورا سُر اوپر ہے۔ یہ مائنر سب ڈومیننٹ (iv) اٹھاتا ہے اور Me اور Re سے ہوتا ہوا واپس Do پر اترتا ہے۔",
-      "ar": "في السلم الصغير تقع Fa على بُعد درجة كاملة فوق Me. تحمل تحت المسيطرة الصغيرة (iv) وتهبط عبر Me وRe عائدة إلى Do."
+      "ar": "في السلم الصغير تقع Fa على بُعد درجة كاملة فوق Me. تحمل تحت المسيطرة الصغيرة (iv) وتهبط عبر Me وRe عائدة إلى Do.",
+      sv: "I moll ligger Fa en helton över Me. Det bär mollsubdominanten (iv) och sjunker via Me och Re tillbaka till Do."
     })
   },
   {
@@ -264,7 +280,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "5. derece (Dominant)",
       "uk": "5-й ступінь (домінанта)",
       "ur": "پانچواں درجہ (ڈومیننٹ)",
-      "ar": "الدرجة الخامسة (المسيطرة)"
+      "ar": "الدرجة الخامسة (المسيطرة)",
+      sv: "5:e steget (kvint)"
     }),
     semitones: 7,
     resolvePath: [7, 8, 10, 12],
@@ -280,7 +297,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Üst toniğe doğru çıkar: Sol → Le → Te → Do",
       "uk": "Підіймається до верхньої тоніки: Sol → Le → Te → Do",
       "ur": "اوپری ٹانک کی طرف چڑھاؤ: Sol → Le → Te → Do",
-      "ar": "صعود إلى القرار الأعلى: Sol → Le → Te → Do"
+      "ar": "صعود إلى القرار الأعلى: Sol → Le → Te → Do",
+      sv: "Klättrar uppåt till den höga tonikan: Sol → Le → Te → Do"
     }),
     color: "sage",
     character: text({
@@ -295,7 +313,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Sağlam, açık, ikinci çapa",
       "uk": "Стабільний, відкритий, друга опора",
       "ur": "مستحکم، کھلا، دوسرا سہارا",
-      "ar": "ثابت، منفتح، مرساة ثانية"
+      "ar": "ثابت، منفتح، مرساة ثانية",
+      sv: "Stabil, öppen, ett andra ankare"
     }),
     desc: text({
       "de": "Die Quinte ist in Dur und Moll gleich. Ab Sol zieht die Linie durch die obere Hälfte der Moll-Tonleiter hinauf zum hohen Do.",
@@ -309,7 +328,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Beşli majörde ve minörde aynıdır. Sol’den itibaren çizgi minör gamın üst yarısından tiz Do’ya çıkar.",
       "uk": "Квінта однакова в мажорі й мінорі. Від Sol лінія підіймається верхньою половиною мінорної гами до високого Do.",
       "ur": "پانچواں سُر میجر اور مائنر میں ایک جیسا ہے۔ Sol سے لکیر مائنر اسکیل کے اوپری حصے سے ہوتی ہوئی اونچے Do تک چڑھتی ہے۔",
-      "ar": "الخامسة متماثلة في السلمين الكبير والصغير. من Sol يصعد الخط عبر النصف العلوي من السلم الصغير إلى Do العالية."
+      "ar": "الخامسة متماثلة في السلمين الكبير والصغير. من Sol يصعد الخط عبر النصف العلوي من السلم الصغير إلى Do العالية.",
+      sv: "Kvinten är densamma i dur och moll. Från Sol klättrar linjen genom mollskalans övre halva till höga Do."
     })
   },
   {
@@ -326,7 +346,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "♭6. derece (minör altılı)",
       "uk": "♭6-й ступінь (мала секста)",
       "ur": "♭چھٹا درجہ (چھوٹی چھٹی)",
-      "ar": "الدرجة السادسة ♭ (سادسة صغيرة)"
+      "ar": "الدرجة السادسة ♭ (سادسة صغيرة)",
+      sv: "♭6:e steget (liten sext)"
     }),
     semitones: 8,
     resolvePath: [8, 10, 12],
@@ -342,7 +363,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Üst toniğe doğru çıkar: Le → Te → Do",
       "uk": "Підіймається до верхньої тоніки: Le → Te → Do",
       "ur": "اوپری ٹانک کی طرف چڑھاؤ: Le → Te → Do",
-      "ar": "صعود إلى القرار الأعلى: Le → Te → Do"
+      "ar": "صعود إلى القرار الأعلى: Le → Te → Do",
+      sv: "Klättrar uppåt till den höga tonikan: Le → Te → Do"
     }),
     color: "lilac",
     character: text({
@@ -357,7 +379,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Özlem dolu, acılı, dramatik",
       "uk": "Тужливий, болісний, драматичний",
       "ur": "حسرت بھرا، دردناک، ڈرامائی",
-      "ar": "مشتاق، مؤلم، درامي"
+      "ar": "مشتاق، مؤلم، درامي",
+      sv: "Längtansfull, smärtsam, dramatisk"
     }),
     desc: text({
       "de": "Le liegt nur einen Halbton über Sol und zieht deshalb stark zurück nach unten (Le → Sol) – typisch für klagende Moll-Melodien. Hier hörst du den Weg nach oben über Te zum hohen Do.",
@@ -371,7 +394,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Le, Sol’ün yalnızca yarım ses üstündedir, bu yüzden güçlü biçimde aşağı çeker (Le → Sol) – yakınan minör melodilerin tipik özelliği. Burada Te üzerinden tiz Do’ya giden yolu duyarsın.",
       "uk": "Le лежить лише на півтон вище за Sol, тож сильно тягне назад униз (Le → Sol) — типово для жалібних мінорних мелодій. Тут ти чуєш шлях угору через Te до високого Do.",
       "ur": "Le، Sol سے صرف آدھا سُر اوپر ہے، اس لیے یہ زور سے واپس نیچے کھینچتا ہے (Le → Sol) – فریادی مائنر دھنوں کی پہچان۔ یہاں آپ Te سے ہوتا ہوا اونچے Do تک کا راستہ سنتے ہیں۔",
-      "ar": "تقع Le على بُعد نصف درجة فقط فوق Sol، لذلك تشدّ بقوة إلى الأسفل (Le → Sol) – سمة الألحان الصغيرة الشاكية. هنا تسمع الطريق صعودًا عبر Te إلى Do العالية."
+      "ar": "تقع Le على بُعد نصف درجة فقط فوق Sol، لذلك تشدّ بقوة إلى الأسفل (Le → Sol) – سمة الألحان الصغيرة الشاكية. هنا تسمع الطريق صعودًا عبر Te إلى Do العالية.",
+      sv: "Le ligger bara en halvton över Sol och dras därför starkt nedåt (Le → Sol), typiskt för klagande mollmelodier. Här hör du vägen uppåt via Te till höga Do."
     })
   },
   {
@@ -388,7 +412,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "♭7. derece (minör yedili)",
       "uk": "♭7-й ступінь (мала септима)",
       "ur": "♭ساتواں درجہ (چھوٹی ساتویں)",
-      "ar": "الدرجة السابعة ♭ (سابعة صغيرة)"
+      "ar": "الدرجة السابعة ♭ (سابعة صغيرة)",
+      sv: "♭7:e steget (liten septima)"
     }),
     semitones: 10,
     resolvePath: [10, 12],
@@ -404,7 +429,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Üst toniğe yukarı doğru çözülür: Te → Do",
       "uk": "Розв’язання вгору до верхньої тоніки: Te → Do",
       "ur": "اوپری ٹانک کی طرف اوپر حل: Te → Do",
-      "ar": "حلّ صاعد إلى القرار الأعلى: Te → Do"
+      "ar": "حلّ صاعد إلى القرار الأعلى: Te → Do",
+      sv: "Löses uppåt till den höga tonikan: Te → Do"
     }),
     color: "peach",
     character: text({
@@ -419,7 +445,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Yumuşak, modal, yeden baskısı yok",
       "uk": "М’який, модальний, без тиску вступного тону",
       "ur": "نرم، موڈل، لیڈنگ ٹون کے دباؤ کے بغیر",
-      "ar": "ناعم، مقامي، بلا ضغط الحساسة"
+      "ar": "ناعم، مقامي، بلا ضغط الحساسة",
+      sv: "Mjuk, modal, utan ledtonens tryck"
     }),
     desc: text({
       "de": "Te liegt einen Ganzton unter dem oberen Do und drängt deshalb viel weniger als Ti in Dur. Für einen starken Schluss erhöht harmonisches Moll diese Stufe wieder zu Ti – den hörst du im Dur-Akkord V der Kadenz.",
@@ -433,7 +460,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "tr": "Te, tiz Do’nun bir tam ses altındadır ve bu yüzden majördeki Ti’den çok daha az iter. Güçlü bir bitiş için armonik minör bu dereceyi yeniden Ti’ye yükseltir – onu kadanstaki majör V akorunda duyarsın.",
       "uk": "Te лежить на цілий тон нижче за верхнє Do, тому тягне значно слабше, ніж Ti у мажорі. Для сильного завершення гармонічний мінор знову підвищує цей ступінь до Ti — його чути в мажорному акорді V каденції.",
       "ur": "Te اونچے Do سے ایک پورا سُر نیچے ہے، اس لیے یہ میجر کے Ti سے کہیں کم دھکیلتا ہے۔ مضبوط اختتام کے لیے ہارمونک مائنر اسے دوبارہ Ti بنا دیتا ہے – یہ آپ کیڈینس کے میجر V کارڈ میں سنتے ہیں۔",
-      "ar": "تقع Te على بُعد درجة كاملة تحت Do العالية، لذا تدفع أقل بكثير من Ti في السلم الكبير. ولختام قوي يرفع السلم الصغير الهارموني هذه الدرجة مجددًا إلى Ti – تسمعها في كورد V الكبير ضمن التتابع."
+      "ar": "تقع Te على بُعد درجة كاملة تحت Do العالية، لذا تدفع أقل بكثير من Ti في السلم الكبير. ولختام قوي يرفع السلم الصغير الهارموني هذه الدرجة مجددًا إلى Ti – تسمعها في كورد V الكبير ضمن التتابع.",
+      sv: "Te ligger en helton under höga Do och trycker därför på mycket mindre än Ti i dur. För ett starkt slut höjer harmonisk moll steget till Ti. Det hör du i kadensens V-ackord i dur."
     })
   }
 ]);

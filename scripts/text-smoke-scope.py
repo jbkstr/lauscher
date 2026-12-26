@@ -5,13 +5,13 @@ passenden Aufruf für die Browser-Konsole aus.
 
   python3 scripts/text-smoke-scope.py               # gegen main
   python3 scripts/text-smoke-scope.py --base v0.12.0-beta
-  python3 scripts/text-smoke-scope.py --all-langs   # bei Layout-Änderungen alle 10 statt der Stress-Auswahl
+  python3 scripts/text-smoke-scope.py --all-langs   # bei Layout-Änderungen alle 12 statt der Stress-Auswahl
 
 Regeln:
   - Übersetzungsdateien (i18n/*.js): genau die Sprachen der geänderten Zeilen
     (geänderte deutsche Schlüssel zählen als "de").
   - Layout & Code (css/*.css, index.html, js/*.js …): Stress-Auswahl de, fr, pl, uk, ar, ur
-    (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 10.
+    (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 12.
   - Gruppen nach Datei; unbekannte Dateien oder globale Dateien → alle Gruppen.
 """
 import argparse
@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALL_LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar"]
+ALL_LANGS = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "tr", "uk", "ur", "ar", "sv"]
 STRESS_LANGS = ["de", "fr", "pl", "uk", "ar", "ur"]
 ALL_GROUPS = ["main", "welcome", "tools", "knowledge", "knowledge-detail", "legal", "categories", "exams",
               "paths", "account", "settings", "modals", "exercise"]
@@ -65,7 +65,7 @@ I18N_GROUPS = {
     "achievements": ["account"],
     "notation-terms": ["knowledge-detail", "exercise"],
 }
-LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar)"?\s*:')
+LANG_LINE_RE = re.compile(r'^[+-]\s*"?(de|en|fr|es|it|pl|tr|uk|ur|ar|nl|sv)"?\s*:')
 
 
 def git(*args):

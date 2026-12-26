@@ -119,7 +119,7 @@ module.exports = (t) => {
     assert.equal(sb.getLevelDisplayForMix("notation-treble", 3), "Stufe 3 (±3 Hilfslinien)");
   });
 
-  t.test("Übungsnamen in Mixen sind in allen zehn Sprachen übersetzt", () => {
+  t.test("Übungsnamen in Mixen sind in allen zwölf Sprachen übersetzt", () => {
     const tables = getLex("LOCALIZED_TABLES_BY_LANG");
     const missing = [];
     for (const lang of getLex("VALID_LANGUAGES").filter(code => code !== "de")) {
