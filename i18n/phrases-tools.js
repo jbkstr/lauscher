@@ -5630,7 +5630,7 @@ registerColocatedPhrases({
     nl: "Parallelmineur",
     sv: "Tonikaparallell",
     no: "Tonikaparallell",
-    el: "Σχετική ελάσσονα"
+    el: "Σχετ. ελάσ."
   },
   "Subdom.-Parallele": {
     fr: "Relative sous-dom.",

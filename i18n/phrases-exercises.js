@@ -735,7 +735,7 @@ registerColocatedPhrases({
     nl: "Welke mineurtoonsoort?",
     sv: "Vilken molltonart?",
     no: "Hvilken molltoneart?",
-    el: "Ποια ελάσσονα τονικότητα;"
+    el: "Ποια ελάσσονα;"
   },
   "Welche Durtonart?": {
     fr: "Quelle tonalité majeure ?",
@@ -749,7 +749,7 @@ registerColocatedPhrases({
     nl: "Welke majeurtoonsoort?",
     sv: "Vilken durtonart?",
     no: "Hvilken durtoneart?",
-    el: "Ποια μείζονα τονικότητα;"
+    el: "Ποια μείζονα;"
   },
   "Welche Tonleiter?": {
     fr: "Quelle gamme ?",
@@ -4560,7 +4560,7 @@ registerColocatedPhrases({
     nl: "Interval ?",
     sv: "Intervall ?",
     no: "Intervall ?",
-    el: "Διάστημα ;"
+    el: "Διάστημα;"
   },
   "Jetzt gesucht: Schlag {n} von 4": {
     fr: "Prochaine cible : Temps {n} sur 4",
@@ -14880,7 +14880,7 @@ registerColocatedPhrases({
     fr: "Temps 1 (fort)", es: "Uno (fuerte)", it: "Uno (accento)", pl: "Raz (akcent)",
     uk: "Раз (акцент)", ur: "ایک (زور)", tr: "Bir (vurgulu)", ar: "واحد (مشدد)",
     nl: "Tel 1 (accent)", sv: "Etta (betonad)",
-    no: "Ener (betont)", el: "Χτύπος 1 (τονισμένος)"
+    no: "Ener (betont)", el: "1 (τονισμένος)"
   },
   "1 Schlag pro Puls": {
     fr: "1 coup par temps", es: "1 golpe por pulso", it: "1 colpo per battito", pl: "1 uderzenie na impuls",
@@ -16293,7 +16293,7 @@ registerColocatedPhrases({
     fr: "Retour", es: "De vuelta", it: "A casa", pl: "Powrót",
     uk: "Додому", ur: "واپس گھر", tr: "Eve dönüş", ar: "عودة للبيت",
     nl: "Weer thuis", sv: "Hem igen",
-    no: "Hjem igjen", el: "Πίσω στο σπίτι"
+    no: "Hjem igjen", el: "Σπίτι"
   },
   "Intervalle abwärts": {
     fr: "Intervalles descendants", es: "Intervalos descendentes", it: "Intervalli discendenti", pl: "Interwały w dół",
@@ -16932,7 +16932,7 @@ registerColocatedPhrases({
     fr: "4/4 · Pulsation (1–2–3–4)", es: "4/4 · Pulso (1–2–3–4)", it: "4/4 · Pulsazione (1–2–3–4)", pl: "4/4 · Puls (1–2–3–4)",
     uk: "4/4 · Пульс (1–2–3–4)", ur: "4/4 · نبض (1–2–3–4)", tr: "4/4 · Nabız (1–2–3–4)", ar: "4/4 · نبض (1–2–3–4)",
     nl: "4/4 · Puls (1–2–3–4)", sv: "4/4 · puls (1–2–3–4)",
-    no: "4/4 · Puls (1–2–3–4)", el: "4/4 · Παλμός (1–2–3–4)"
+    no: "4/4 · Puls (1–2–3–4)", el: "4/4 · Παλμός"
   },
   "Klick (Raster)": {
     fr: "Clic (grille)", es: "Clic (rejilla)", it: "Click (griglia)", pl: "Klik (siatka)",
@@ -23093,7 +23093,7 @@ registerColocatedPhrases({
     nl: "Buitenstemmen (2 maten)",
     sv: "Ytterstämmor (2 takter)",
     no: "Ytterstemmer (2 takter)",
-    el: "Εξωτερικές φωνές (2 μέτρα)"
+    el: "Ακραίες φωνές (2 μέτρα)"
   },
   "Unabhängige Rhythmen": {
     fr: "Rythmes indépendants",
@@ -23205,7 +23205,7 @@ registerColocatedPhrases({
     nl: "Bovenstem",
     sv: "Överstämma",
     no: "Overstemme",
-    el: "Επάνω φωνή"
+    el: "Πάνω φωνή"
   },
   "Mittelstimme": {
     fr: "Voix médiane",
@@ -23989,7 +23989,7 @@ registerColocatedPhrases({
     nl: "Luister naar twee stemmen samen en noteer eerst één buitenstem in een vast raster, daarna beide stemmen vrij met ritme, rusten en overbindingen.",
     sv: "Hör två stämmor samtidigt och notera först en ytterstämma i ett fast raster, sedan båda stämmorna fritt med rytm, pauser och bindebågar.",
     no: "Hør to stemmer samtidig og noter først én ytterstemme i fast rutenett, deretter begge stemmene fritt med rytme, pauser og bindebuer.",
-    el: "Άκου δύο φωνές μαζί και γράψε πρώτα μία εξωτερική φωνή σε σταθερό πλέγμα και μετά και τις δύο ελεύθερα, με ρυθμό, παύσεις και συζεύξεις διαρκείας."
+    el: "Άκου δύο φωνές μαζί και γράψε πρώτα μία ακραία φωνή σε σταθερό πλέγμα και μετά και τις δύο ελεύθερα, με ρυθμό, παύσεις και συζεύξεις διαρκείας."
   },
   "Oberstimme (Viertel)": {
     fr: "Voix supérieure (noires)",
@@ -25021,7 +25021,7 @@ registerColocatedPhrases({
     nl: "4 akkoorden · buitenstemmen",
     sv: "4 ackord · ytterstämmor",
     no: "4 akkorder · ytterstemmer",
-    el: "4 συγχορδίες · Εξωτερικές φωνές"
+    el: "4 συγχορδίες · Ακραίες φωνές"
   },
   "12 Akkorde · 3 Abschnitte": {
     fr: "12 accords · 3 sections",
@@ -25105,7 +25105,7 @@ registerColocatedPhrases({
     nl: "Doorlopende zin (3×4) · symbolen & buitenstemmen",
     sv: "Sammanhängande 3×4-fras · symboler och ytterstämmor",
     no: "Sammenhengende sats (3×4) · symboler og ytterstemmer",
-    el: "Συνεχής φράση 3×4 · σύμβολα και εξωτερικές φωνές"
+    el: "Συνεχής φράση 3×4 · σύμβολα και ακραίες φωνές"
   },
   "1. Umk. (⁶)": {
     fr: "1er renv. (⁶)",
@@ -25525,7 +25525,7 @@ registerColocatedPhrases({
     nl: "Vergelijk hieronder zetting, buitenstemmen, bas of bovenstem.",
     sv: "Jämför hela satsen, ytterstämmorna, basen eller överstämman nedan.",
     no: "Sammenlign sats, ytterstemmer, bass eller overstemme nedenfor.",
-    el: "Σύγκρινε από κάτω όλες τις φωνές, τις εξωτερικές, το μπάσο ή τη σοπράνο."
+    el: "Σύγκρινε από κάτω όλες τις φωνές, τις ακραίες, το μπάσο ή τη σοπράνο."
   },
   "Erst vollständige Abgaben werden gewertet.": {
     fr: "Seules les réponses complètes sont évaluées.",
@@ -25815,7 +25815,7 @@ registerColocatedPhrases({
     nl: "Hulp: Buiten",
     sv: "Hjälp: ytter",
     no: "Hjelp: Ytter",
-    el: "Βοήθεια: Εξωτερικές"
+    el: "Βοήθεια: Άκρες"
   },
   "Hilfe: Bass": {
     fr: "Aide : basse",
@@ -25843,7 +25843,7 @@ registerColocatedPhrases({
     nl: "Hulp: alleen buitenstemmen beluisteren (telt niet als eerste poging)",
     sv: "Hjälp: hör bara ytterstämmorna (räknas inte som rätt på första försöket)",
     no: "Hjelp: hør ytterstemmene alene (uten førsteforsøk)",
-    el: "Βοήθεια: άκου μόνο τις εξωτερικές φωνές (δεν μετράει ως «με την πρώτη»)"
+    el: "Βοήθεια: άκου μόνο τις ακραίες φωνές (δεν μετράει ως «με την πρώτη»)"
   },
   "Hilfe: Bassstimme allein anhören (ohne Ersttreffer)": {
     fr: "Aide : écouter la basse seule (sans réussite au 1er essai)",
@@ -25969,7 +25969,7 @@ registerColocatedPhrases({
     nl: "Akkoordprogressies met ligging & buitenstemmen noteren",
     sv: "Notera ackordföljder med omvändningar och ytterstämmor",
     no: "Notere akkordrekker med leie og ytterstemmer",
-    el: "Γράψε διαδοχές με αναστροφές και εξωτερικές φωνές"
+    el: "Γράψε διαδοχές με αναστροφές και ακραίες φωνές"
   },
   "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.": {
     fr: "Écoute d'abord la tonique et tout l'enchaînement, puis avance position par position.",
@@ -26123,7 +26123,7 @@ registerColocatedPhrases({
     nl: "Gebruik zo nodig de hulp voor bas of buitenstemmen.",
     sv: "Använd hjälpen för basen eller ytterstämmorna vid behov.",
     no: "Bruk hjelpen for bass eller ytterstemmer ved behov.",
-    el: "Αν χρειαστεί, χρησιμοποίησε τη βοήθεια για μπάσο ή εξωτερικές φωνές."
+    el: "Αν χρειαστεί, χρησιμοποίησε τη βοήθεια για μπάσο ή ακραίες φωνές."
   },
   "Stark! Vergleiche jetzt Satz, Bass und Oberstimme direkt miteinander.": {
     fr: "Bravo ! Compare maintenant directement l'ensemble, la basse et le soprano.",
@@ -33481,7 +33481,7 @@ registerColocatedPhrases({
     nl: "Mineur-subdom.",
     sv: "Mollsubdom.",
     no: "Mollsubdom.",
-    el: "Ελάσ. υποδεσπόζ."
+    el: "Υποδ. (ελ.)"
   },
   "Doppeldominante": {
     fr: "Dominante secondaire",
@@ -33537,7 +33537,7 @@ registerColocatedPhrases({
     nl: "Submediant",
     sv: "Tonikans kontraparallell",
     no: "Tonikamotklang",
-    el: "Επιδεσπόζουσα"
+    el: "Επιδεσπόζ."
   },
   "Neapolitaner": {
     fr: "Napolitaine",

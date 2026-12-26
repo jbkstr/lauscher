@@ -226,7 +226,7 @@ registerColocatedPhrases({
     nl: "Zing {target} vanaf de begintoon:",
     sv: "Sjung {target} från starttonen:",
     no: "Syng {target} fra utgangstonen:",
-    el: "Τραγούδησε {target} από την αρχική νότα:"
+    el: "Τραγούδησε από την αρχική νότα: {target}"
   },
   "Dein Ton": {
     fr: "Ta note",
@@ -408,7 +408,7 @@ registerColocatedPhrases({
     nl: "Zing {target} vanaf de begintoon.",
     sv: "Sjung {target} från starttonen.",
     no: "Syng {target} fra utgangstonen.",
-    el: "Τραγούδησε {target} από την αρχική νότα."
+    el: "Τραγούδησε από την αρχική νότα: {target}."
   },
   "Getroffen – ein Hauch zu hoch.": {
     fr: "Réussi – un soupçon trop haut.",

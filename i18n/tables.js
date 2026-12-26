@@ -2065,7 +2065,7 @@ registerColocatedTables({
       tr: { label: "Tonik birinci çevrim", short: "Basta üçlü" },
       ar: { label: "القرار في الانقلاب الأول", short: "الثالثة في الباص" },
       sv: { label: "Tonika, 1:a omvändningen", short: "Ters i basen" },
-      el: { label: "Τονική σε πρώτη αναστροφή", short: "Τρίτη στο μπάσο" }
+      el: { label: "Τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" }
     },
     "I64": {
       en: { label: "Cadential six-four", short: "Fifth in bass" },
@@ -2080,7 +2080,7 @@ registerColocatedTables({
       tr: { label: "Kadans altı-dörtlüsü", short: "Basta beşli" },
       ar: { label: "السادسة والرابعة القفلية", short: "الخامسة في الباص" },
       sv: { label: "Kvartsextförhållning", short: "Kvint i basen" },
-      el: { label: "Πτωτική 6/4", short: "Πέμπτη στο μπάσο" }
+      el: { label: "Πτωτική 6/4", short: "Μπάσο: 5η" }
     },
     "ii6": {
       en: { label: "Supertonic first inversion" },
@@ -2125,7 +2125,7 @@ registerColocatedTables({
       tr: { label: "Dominant birinci çevrim", short: "Basta yeden" },
       ar: { label: "المسيطر في الانقلاب الأول", short: "الحساسة في الباص" },
       sv: { label: "Dominant, 1:a omvändningen", short: "Ledton i basen" },
-      el: { label: "Δεσπόζουσα σε πρώτη αναστροφή", short: "Προσαγωγέας στο μπάσο" }
+      el: { label: "Δεσπόζουσα σε πρώτη αναστροφή", short: "Προσαγ. κάτω" }
     },
     "V65": {
       en: { label: "Dominant seventh, first inversion" },
@@ -2155,7 +2155,7 @@ registerColocatedTables({
       tr: { label: "Minör tonik 1. çevrim", short: "Basta üçlü" },
       ar: { label: "القرار الصغير في الانقلاب الأول", short: "الثالثة في الباص" },
       sv: { label: "Molltonika, 1:a omvändningen", short: "Ters i basen" },
-      el: { label: "Ελάσσονα τονική σε πρώτη αναστροφή", short: "Τρίτη στο μπάσο" }
+      el: { label: "Ελάσσονα τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" }
     },
     "i64": {
       en: { label: "Cadential six-four (minor)", short: "Fifth in bass" },
@@ -2170,7 +2170,7 @@ registerColocatedTables({
       tr: { label: "Kadans altı-dörtlüsü (minör)", short: "Basta beşli" },
       ar: { label: "السادسة والرابعة القفلية (صغير)", short: "الخامسة في الباص" },
       sv: { label: "Kvartsextförhållning (moll)", short: "Kvint i basen" },
-      el: { label: "Πτωτική 6/4 (ελάσσονα)", short: "Πέμπτη στο μπάσο" }
+      el: { label: "Πτωτική 6/4 (ελάσσονα)", short: "Μπάσο: 5η" }
     },
     "iio6": {
       en: { label: "Diminished supertonic, first inversion" },

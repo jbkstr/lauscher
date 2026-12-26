@@ -44,7 +44,7 @@ function getLocalizedExamModeName(mode) {
     "interval-chords": tr("Akkordtypen (Gleichzeitig)", "Chord Qualities (Block)"),
     "chord-inversions": tr("Akkord-Umkehrungen", "Chord Inversions"),
     "chord-type-inversion": tr("Akkordtyp + Stellung", "Chord quality + inversion"),
-    solfege: "Solfège",
+    solfege: tr("Solfège", "Solfège"),
     melody: getCategoryTitle("melody"),
     "modes-scale": tr("Kirchentonarten (Tonleiter)", "Modes (Scale)"),
     "modes-char": tr("Charakterton (Modi)", "Modal Color Tone"),

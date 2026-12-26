@@ -4218,6 +4218,20 @@ registerColocatedPhrases({
     no: "Slik fungerer det • Veiledning & oppgaver",
     el: "Πώς λειτουργεί • Οδηγός και επίπεδα"
   },
+  "Solfège": {
+    fr: "Solfège",
+    es: "Solfeo",
+    it: "Solfeggio",
+    pl: "Solfeż",
+    uk: "Сольфеджіо",
+    ur: "سولفیج",
+    tr: "Solfej",
+    ar: "الصولفيج",
+    nl: "Solfège",
+    sv: "Solfège",
+    no: "Solfège",
+    el: "Σολφέζ"
+  },
   "Solfège & Tonstufen": {
     fr: "Solfège & Degrés",
     es: "Solfeo y grados",
@@ -16278,7 +16292,7 @@ registerColocatedPhrases({
     nl: "Jazzfrases aanvullen",
     sv: "Komplettera jazzfraser",
     no: "Fullføre jazzfraser",
-    el: "Συμπλήρωση φράσεων της τζαζ"
+    el: "Συμπλήρωσε τη φράση"
   },
   "Jazzdiktat über ii–V–I": {
     fr: "Dictée jazz sur ii–V–I",
@@ -16292,7 +16306,7 @@ registerColocatedPhrases({
     nl: "Jazzdictee over ii–V–I",
     sv: "Jazzdiktat över ii–V–I",
     no: "Jazzdiktat over ii–V–I",
-    el: "Υπαγόρευση τζαζ πάνω σε ii–V–I"
+    el: "Υπαγόρευση σε ii–V–I"
   },
   "Swing-Diktat": {
     fr: "Dictée swing",
