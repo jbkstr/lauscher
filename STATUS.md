@@ -4,26 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 105 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 106 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Griffbrett: Auswahl für Stimmung und Basston im App-Design statt der Systemliste | [106](https://github.com/jbkstr/lauscher/pull/106) |
 | 26.12.2026 | Account 1 | Neuer Wissens-Artikel „Klavier: vom Akkordblatt zum Song“ mit Hörbeispielen, in allen zwölf Sprachen, mit Musikdidaktik-Prüfung | [105](https://github.com/jbkstr/lauscher/pull/105) |
 | 26.12.2026 | Account 1 | Schwedisch (`sv`, Svenska) als 12. Sprache für App, Übungen und Wissen, mit Musikdidaktik-Prüfung | [104](https://github.com/jbkstr/lauscher/pull/104) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`): Musikdidaktik-Check, Rechtschreib- & Guide-Abgleich mit UI-Kacheln | [103](https://github.com/jbkstr/lauscher/pull/103) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`, Nederlands) als 11. Sprache für App, Übungen und Wissen ergänzt | [102](https://github.com/jbkstr/lauscher/pull/102) |
-| 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
 
 ## Gerade in Arbeit
 
-**Account 1 · Griffbrett-Dropdowns im App-Design** · Zweig `claude/project-thread-m5055j`
-
-- Fertig: Stimmung (alle drei Reiter) und Basston nutzen `renderFieldDropdown` (`js/profile.js`) statt der Systemliste, im Browser geprüft
-- Fehlt: Durchsicht durch den Nutzer, Pull Request
-
-Ob inzwischen noch etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
