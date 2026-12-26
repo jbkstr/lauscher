@@ -286,8 +286,8 @@ SHOTS = [
         "appearance": "dark",
         "title_de": "Wissensartikel mit Hörbeispielen",
         "title_en": "Knowledge Article with Audio Demos",
-        "caption_de": "Tiefgehende Musiktheorie-Artikel in 10 Sprachen mit direkt abspielbaren Klangbeispielen und Querverweisen zu Übungen.",
-        "caption_en": "In-depth music theory articles in 10 languages with directly playable audio demos and links to practice exercises.",
+        "caption_de": "Tiefgehende Musiktheorie-Artikel in 12 Sprachen mit direkt abspielbaren Klangbeispielen und Querverweisen zu Übungen.",
+        "caption_en": "In-depth music theory articles in 12 languages with directly playable audio demos and links to practice exercises.",
         "marketing_tag": "Editorial Depth",
     },
     {

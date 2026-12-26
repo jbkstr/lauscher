@@ -32,7 +32,7 @@ const references = [
   "Physics", "Rhythm", "Vocals", "Modes", "Keys", "SingAndPlay", "CircleOfFifths",
   "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation", "Tablature"
 ];
-for (const lang of ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar"]) {
+for (const lang of ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv"]) {
   app.getAppLanguage = () => lang;
   const pages = rendered[lang] = {};
   for (const article of app.getLocalizedKnowledgeArticles()) pages[article.id] = article.render();

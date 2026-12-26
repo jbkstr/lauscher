@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ("de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar")
+LANGS = ("de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv")
 # Absichtlich nur literale Sprachkarten. Renderer oder JS-Ausdrücke nie als Übersetzungen bearbeiten.
 START = re.compile(r'\b(text|html)\s*\(\s*\{')
 FIELD = re.compile(r'\s*(?:"([a-z]{2})"|([a-z]{2}))\s*:\s*("(?:[^"\\]|\\.)*"|`[^`]*`)\s*(,|(?=\}))')

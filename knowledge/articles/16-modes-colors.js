@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
     "uk": "Чому дорійський лад звучить як Сантана?",
     "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
-    "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟"
+    "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
+    sv: "Varför låter dorisk som Santana?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
     "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
-    "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة"
+    "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
+    sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Modlar ve ses rengi",
     "uk": "Лади й звукове забарвлення",
     "ur": "موڈز اور آواز کا رنگ",
-    "ar": "الأنماط ولون الصوت"
+    "ar": "الأنماط ولون الصوت",
+    sv: "Modus & klangfärg"
   }),
   render: articleBody(html({
     de: `
@@ -1020,6 +1023,95 @@ registerArticle({
             <li><strong>قرّر أولاً: كبير أم صغير:</strong> الثالثة فوق القرار تقسم الاختيار إلى نصفين فوراً.</li>
             <li><strong>شغّل نغمة القرار الممتدة:</strong> فوق قرار ممتد تسمع كل احتكاك للنغمة المميّزة بوضوح أكبر بكثير.</li>
             <li><strong>دندن القرار:</strong> انتبه إلى النغمة التي تبدو «غريبة لكن جميلة». إنها في الغالب النغمة المميّزة.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hör modus</span>
+        <h2>Sju färger av samma sju toner</h2>
+        <p class="article-lead">
+          Spela bara de vita tangenterna på pianot, en gång från C till C och en gång från D till D. Det är exakt samma toner, och ändå låter det ena som en barnvisa och det andra som Santanas <em>”Oye Como Va”</em>. Orsaken: med grundtonen flyttar hemmet, och därmed hamnar halvtonsstegen på andra ställen. Just det ger varje modus dess färg.
+        </p>
+
+        <h3>Knepet: jämför alltid med dur eller moll</h3>
+        <p>
+          Ingen kan höra sju skalor utantill. Tränade öron ställer i stället två frågor: <strong>Låter grundackordet som dur eller moll?</strong> Och sedan: <strong>Vilken enda ton avviker från vanlig dur eller moll?</strong> Den tonen kallas <strong>karaktärston</strong>, och den är hela personligheten i ett modus.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydisk = dur med ♯4</h5>
+            <p>Den höjda kvarten får dur att tappa markkontakten: svävande, förundrad, filmisk. Typisk för John Williams filmmusik, temat till <em>Simpsons</em> och Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karaktärsvändning</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydisk = dur med ♭7</h5>
+            <p>Den låga septiman gör dur jordig, avslappnad och rockig, utan den pådrivande ledtonen. Du hör den i <em>”Norwegian Wood”</em> och i otaliga rock- och folkriff.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karaktärsvändning</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorisk = moll med ♮6</h5>
+            <p>Den stora sexten gör moll ljusare: cool, groovig, lite hoppfull. <em>”Oye Como Va”</em>, Miles Davis <em>”So What”</em> och <em>”Scarborough Fair”</em> lever av den.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karaktärsvändning</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Pendel i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygisk = moll med ♭2</h5>
+            <p>Den låga sekunden precis ovanför grundtonen låter mörk, spansk och hotfull. Flamenco och metalriff älskar den.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karaktärsvändning</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Grannarna med en enda skillnad</h3>
+        <p>De flesta förväxlingar sker mellan två modus som bara skiljer sig i en enda ton. Hör paren direkt efter varandra, alltid från grundtonen C:</p>
+        <p><strong>Jonisk ↔ lydisk:</strong> bara kvarten (F eller Fiss)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lydisk</button>
+        </div>
+        <p><strong>Jonisk ↔ mixolydisk:</strong> bara septiman (B eller Bess)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-mixolydisk</button>
+        </div>
+        <p><strong>Eolisk ↔ dorisk:</strong> bara sexten (Ass eller A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-dorisk</button>
+        </div>
+        <p><strong>Eolisk ↔ frygisk:</strong> bara sekunden (D eller Dess)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-frygisk</button>
+        </div>
+
+        <h3>Från ljust till mörkt</h3>
+        <p>
+          Sorterar du de sju modus efter hur många toner som är sänkta jämfört med lydisk får du en stege från den ljusaste till den mörkaste klangen: <strong>lydisk → jonisk → mixolydisk → dorisk → eolisk → frygisk → lokrisk</strong>. Varje steg åt höger sänker exakt en ton. Lokrisk ligger längst ner: med sin förminskade kvint saknar den ett stabilt grundackord och dyker nästan bara upp i metal och jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Till uppslagsdelen Modus →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tips för modusträningen</h4>
+          <ul class="article-steps-list">
+            <li><strong>Bestäm först dur eller moll:</strong> Tersen över grundtonen halverar genast urvalet.</li>
+            <li><strong>Slå på grundtonsmattan:</strong> Över en liggande grundton hör du karaktärstonens friktion mycket tydligare.</li>
+            <li><strong>Nynna med på grundtonen:</strong> Lägg märke till vilken ton som känns ”främmande men vacker”. Det är nästan alltid karaktärstonen.</li>
           </ul>
         </div>
       </div>

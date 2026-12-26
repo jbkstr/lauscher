@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
-    "ar": "حركة القشعريرة: الصغير iv → I"
+    "ar": "حركة القشعريرة: الصغير iv → I",
+    sv: "Gåshudstricket: moll-iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
-    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر"
+    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
+    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
-    "ar": "سرّ التأليف"
+    "ar": "سرّ التأليف",
+    sv: "Låtskrivarhemlighet"
   }),
   render: articleBody(html({
     de: `
@@ -382,6 +385,36 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في نهاية ما قبل اللازمة مباشرةً)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
+        </ul>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniska färger</span>
+        <h2>Pophistoriens vackraste ackordbyte?</h2>
+        <p class="article-lead">
+          Tänk dig en varm sommardag (durtonika <strong>I</strong>), ett ljust moln drar in (subdominant <strong>IV</strong>), och plötsligt färgas himlen en stund gyllene och melankolisk innan solen bryter fram igen.
+        </p>
+
+        <h3>Vad händer vid IV → iv → I?</h3>
+        <p>
+          I C-dur är subdominanten ett <strong>F-durackord (F – A – C)</strong>. Sänker vi mittentonen <strong>A</strong> en halvton till <strong>Ass</strong> blir det <strong>f-moll (iv)</strong>. Tonen <strong>Ass</strong> är ”lånad” från c-moll och glider sedan mjukt vidare ner till <strong>G</strong> i C-durackordet (<strong>A → Ass → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Jämför direkt:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanligt: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltricket: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kända låtar med just den effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – ”In My Life”</strong></li>
+          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
+          <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
     `

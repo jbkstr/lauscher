@@ -107,7 +107,7 @@ function getNnsKeyByPc(pc) {
 function nnsUseGermanH() {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const prefIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  return lang === "de" && !prefIntl;
+  return (lang === "de" || lang === "sv") && !prefIntl;
 }
 
 function formatNnsPitch(noteStr) {

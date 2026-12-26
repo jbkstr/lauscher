@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
     "ur": "جاز وائسنگز سننا",
-    "ar": "سماع توزيعات الجاز"
+    "ar": "سماع توزيعات الجاز",
+    sv: "Hör jazzvoicings"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
     "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
-    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق"
+    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق",
+    sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمونی",
-    "ar": "هارمونية الجاز"
+    "ar": "هارمونية الجاز",
+    sv: "Jazzharmonik"
   }),
   render: articleBody(html({
     de: `
@@ -275,6 +278,27 @@ registerArticle({
           <p>تلك الخامسة الناقصة هي ما يجعل التآلف نصف الناقص مسموعًا بوضوح.</p>
         </div>
         <p>وللمزيد من التمرّن على maj9 و⁦7♭9⁩ و⁦7♯9⁩، جرّب المستوى 4 في «التآلفات (متزامنة)».</p>
+      </div>`,
+    sv: `
+      <div class="article-body">
+        <h2>Ett ackord, två lägen</h2>
+        <p class="article-lead">En voicing är hur ackordets toner fördelas på stämmorna. Hör C7 två gånger. Grundtonen C ligger kvar i basen. Vilken ton flyttar uppåt?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tätt</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 spritt</button>
+          <p>Tersen E hoppar upp en oktav. Nu ligger den lilla septiman under tersen. Den skrivs B♭ och kallas Bess på svenska.</p>
+        </div>
+        <h3>Vad du kan utelämna</h3>
+        <p>Båda exemplen klarar sig utan kvinten G. Redan den stora tersen och den lilla septiman över C visar att det är C7. Höjer du septiman en halvton får du Cmaj7. Med den stora nonan D blir det Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 utan kvint</button>
+        <h3>När en halvton avgör</h3>
+        <p>I de två nästa klangerna är grundton, liten ters och liten septima desamma. Följ kvinten G mellan de andra tonerna. I det andra exemplet sjunker den en halvton.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Först den förminskade kvinten gör det halvförminskade ackordet hörbart.</p>
+        </div>
+        <p>Öva även maj9, 7♭9 och 7♯9 under ”Ackord (samtidigt)” på nivå 4.</p>
       </div>`
   }))
 });

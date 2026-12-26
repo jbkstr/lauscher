@@ -177,7 +177,7 @@
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
-  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/ };
+  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/ };
   const GERMAN_CHAR_RE_DEFAULT = /[äöüÄÖÜß]/;
   const BRAND_RE = /Lauscheb(ä|ae)r\w*|Lauscher\w*/g;
 
