@@ -1148,6 +1148,7 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
   ex.isSolved = true;
   state.exerciseSolved = true;
   ex.soloRevealActive = false;
+  clearWhySoundPick(ex);
 
   // Laufenden Mix sauber stoppen, BEVOR der Weiter-Timer registriert wird –
   // sonst bricht onEnded -> completePromptPlayback -> stopPlayback den Timer ab.
@@ -1233,6 +1234,7 @@ function handleSoundstageZoneAnswer(zoneKey, btnEl, inputEvent = null) {
     if (typeof announceForScreenReader === "function") {
       announceForScreenReader(tr("Noch nicht ganz – probiere es nochmal.", "Not quite — try again."));
     }
+    noteWhySoundPick(ex, { targetKey: ex.targetItem.key, chosenKey: zoneKey });
   }
 }
 
@@ -1272,6 +1274,7 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
     if (typeof announceForScreenReader === "function") {
       announceForScreenReader(tr("Noch etwas daneben – korrigiere den Regler.", "Slightly off — adjust the slider."));
     }
+    noteWhySoundPick(ex, { targetKey: String(targetPct), chosenKey: String(guessPct) });
   }
 }
 
@@ -1312,6 +1315,9 @@ function handleSoundstageMultiSubmit(inputEvent = null) {
     document.getElementById("feedbackContainer")?.classList.add("hidden");
     setCentralStageMode("stage-wrong");
     updateSoundstageStageHeader(ex, "wrong", wrongMsg);
+    noteWhySoundPick(ex, firstWrong && assigned[firstWrong.id]
+      ? { targetKey: firstWrong.zoneKey, chosenKey: assigned[firstWrong.id], trackId: firstWrong.id }
+      : null);
   }
 }
 

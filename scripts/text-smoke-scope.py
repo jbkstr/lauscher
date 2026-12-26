@@ -53,6 +53,7 @@ JS_GROUPS = {
     "settings-share": ["settings", "modals", "welcome"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],
+    "why-sound": ["exercise"],
     "notation-terms": ["knowledge-detail", "exercise"],
     "midi": ["settings", "tools", "exercise"],
     "reminders": ["settings"],

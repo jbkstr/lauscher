@@ -1300,6 +1300,22 @@ html.is-pinch-zoomed .view-container {
   font-size: 0.8rem;
 }
 
+.why-sound-count {
+  display: inline-block;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-sound-count strong {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+.why-sound-glyph {
+  display: flex;
+  color: var(--raccoon-dark);
+}
+
 .why-sound-play {
   margin-top: auto;
   padding-top: 0.2rem;

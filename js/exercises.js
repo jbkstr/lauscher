@@ -1556,6 +1556,7 @@ function syncExerciseTransportButtons(ex, flags) {
     tonicRefRow.classList.toggle("hidden", isNotation && !showNotationRef);
     tonicRefRow.classList.remove("is-hear-pair");
   }
+  if (typeof syncWhySoundButton === "function") syncWhySoundButton(ex);
   if (tonicRefBtn) {
     tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
     tonicRefBtn.classList.remove("click-muted");
