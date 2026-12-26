@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- Codex · `codex/hero-links` · Startseite gespiegelt. Der Bär sitzt links, die Sprechblase rechts, bei RTL umgekehrt. Tastaturreihenfolge und Notenrichtung angepasst, mit dem Mockup verglichen. Offen sind der Wechselpfeil unten rechts, der Native-Abgleich und die PR-Freigabe.
 
 ## Offen am Mac
 

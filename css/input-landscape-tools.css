@@ -3264,7 +3264,7 @@ html.is-pinch-zoomed .view-container {
     bottom: 12px;
     width: 10px;
     height: 10px;
-    inset-inline-end: -4px;
+    inset-inline-start: -4px;
   }
 
   #viewHome .quote-badge {
