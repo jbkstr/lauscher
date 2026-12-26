@@ -1667,7 +1667,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Minnesregler &amp; praktik</span>
         <h2>Minnesregler: musikkunskap som fastnar direkt</h2>
         <p class="article-lead">
-          Varför minns vi en rolig mening om hungriga fiskar på tio sekunder, medan torra rader av bokstäver är borta efter fem minuter? Hjärnan älskar <strong>bilder, berättelser, rim och rytm</strong>. Här hittar du användbara minnesregler för musiken i en överblick. Hitta gärna på egna, de fastnar bäst.
+          Varför minns vi en rolig mening om busiga fiskar på tio sekunder, medan torra rader av bokstäver är borta efter fem minuter? Hjärnan älskar <strong>bilder, berättelser, rim och rytm</strong>. Här hittar du användbara minnesregler för musiken i en överblick. Hitta gärna på egna, de fastnar bäst.
         </p>
 
         <h3>1. Kvintcirkeln &amp; tonarternas förtecken</h3>

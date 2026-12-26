@@ -781,7 +781,7 @@ function renderNotationReferenceHTML_SV() {
             <li><strong>Kors (<code>♯</code>):</strong> Höjer stamtonen med exakt <strong>1 halvton</strong> (en tangent åt höger). <code>F</code> blir <code>Fiss</code> / <code>F♯</code>.</li>
             <li><strong>b (<code>♭</code>):</strong> Sänker stamtonen med exakt <strong>1 halvton</strong> (en tangent åt vänster). <code>G</code> blir <code>Gess</code> / <code>G♭</code>.</li>
             <li><strong>Enharmonisk förväxling:</strong> På klaviaturen delar till exempel <code>Fiss (F♯)</code> och <code>Gess (G♭)</code> exakt samma svarta tangent, men i noterna ser man olika steg beroende på tonarten!</li>
-            <li><strong>Se upp med B och H:</strong> I dagens musikundervisning heter den vita tangenten under C <strong>B</strong> och den sänkta svarta tangenten <strong>Bess</strong> (<strong>B♭</strong>), precis som på engelska. I äldre svenska noter och ofta i klassisk musik heter de i stället <strong>H</strong> och <strong>B</strong>, som på tyska. På franska, italienska och spanska heter de <strong>si</strong> och <strong>si♭</strong>. Kontrollera därför alltid vad ett B betyder i dina noter. Du kan byta när som helst i <em>appinställningarna</em>.</li>
+            <li><strong>Se upp med B och H:</strong> I dagens musikundervisning heter den vita tangenten under C <strong>B</strong> och den sänkta svarta tangenten <strong>Bess</strong>. I skrift motsvarar det <strong>B</strong> och <strong>B♭</strong>, precis som på engelska. I äldre svenska noter och ofta i klassisk musik heter de i stället <strong>H</strong> och <strong>B</strong>, som på tyska. På franska, italienska och spanska heter de <strong>si</strong> och <strong>si♭</strong>. Kontrollera därför alltid vad ett B betyder i dina noter. Du kan byta när som helst i <em>appinställningarna</em>.</li>
           </ul>
         </div>
       </div>
@@ -2207,7 +2207,7 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <span class="k-card-tag tag-peach">Minnesregler &amp; praktik</span>
         <h2>Minnesregler: musikkunskap som fastnar direkt</h2>
         <p class="article-lead">
-          Varför minns vi en rolig mening om hungriga fiskar på tio sekunder, medan torra rader av bokstäver är borta efter fem minuter? Hjärnan älskar <strong>bilder, berättelser, rim och rytm</strong>. Här hittar du användbara minnesregler för musiken i en överblick. Hitta gärna på egna, de fastnar bäst.
+          Varför minns vi en rolig mening om busiga fiskar på tio sekunder, medan torra rader av bokstäver är borta efter fem minuter? Hjärnan älskar <strong>bilder, berättelser, rim och rytm</strong>. Här hittar du användbara minnesregler för musiken i en överblick. Hitta gärna på egna, de fastnar bäst.
         </p>
 
         <h3>1. Kvintcirkeln &amp; tonarternas förtecken</h3>
