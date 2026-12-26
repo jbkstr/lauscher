@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Hatalarım neden geri geliyor?",
     "uk": "Чому мої помилки повертаються?",
     "ur": "میری غلطیاں بار بار کیوں آتی ہیں؟",
-    "ar": "لماذا تعود أخطائي؟"
+    "ar": "لماذا تعود أخطائي؟",
+    sv: "Varför kommer mina fel tillbaka?"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
     "uk": "Як Lauscher повторює те, що ти плутаєш, – і чому розподілене в часі навчання так добре працює",
     "ur": "Lauscher آپ کی الجھنوں کو کیسے دہراتا ہے – اور وقفے وقفے سے سیکھنا اتنا مؤثر کیوں ہے",
-    "ar": "كيف يكرّر Lauscher ما تخلط بينه – ولماذا ينجح التعلّم الموزّع على فترات بهذا الشكل"
+    "ar": "كيف يكرّر Lauscher ما تخلط بينه – ولماذا ينجح التعلّم الموزّع على فترات بهذا الشكل",
+    sv: "Så tar Lauscher upp det du blandar ihop – och därför fungerar övning med pauser så bra"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Öğrenme ve yöntem",
     "uk": "Навчання й метод",
     "ur": "سیکھنا اور طریقہ",
-    "ar": "التعلّم والمنهج"
+    "ar": "التعلّم والمنهج",
+    sv: "Lärande & metod"
   }),
   render: articleBody(html({
     de: `

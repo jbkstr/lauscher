@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "“Tab okuma” nasıl işler?",
     "uk": "Як працює «Читання табулатури»",
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»"
+    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
+    sv: "Så fungerar ”Läsa tabbar”"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
-    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة."
+    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
+    sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen."
   }),
   sections: html({
     de: `

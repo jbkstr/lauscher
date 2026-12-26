@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
     "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
     "ur": "این ہارمونک سُر: کیا F♯‎ اور G♭‎ ایک ہی ہیں؟",
-    "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟"
+    "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟",
+    sv: "Enharmonik: Är Fiss samma sak som Gess?"
   }),
   subtitle: text({
     "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Tek tuş, iki ad: yazılış bir sesin nereye gitmek istediğini neden gösterir",
     "uk": "Одна клавіша, дві назви: чому запис показує, куди прагне звук",
     "ur": "ایک کنجی، دو نام: لکھنے کا طریقہ کیوں بتاتا ہے کہ سُر کہاں جانا چاہتا ہے",
-    "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة"
+    "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة",
+    sv: "En tangent, två namn: därför visar stavningen vart en ton vill"
   }),
   tag: text({
     "de": "Harmonie & Notation",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Armoni ve notasyon",
     "uk": "Гармонія та нотація",
     "ur": "ہارمونی اور نوٹیشن",
-    "ar": "الهارموني والتدوين"
+    "ar": "الهارموني والتدوين",
+    sv: "Harmonik & notation"
   }),
   render: articleBody(html({
     de: `

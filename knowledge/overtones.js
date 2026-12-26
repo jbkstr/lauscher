@@ -15,7 +15,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Do2",
       "uk": "C2",
       "ur": "C2",
-      "ar": "C2"
+      "ar": "C2",
+      sv: "C2"
     }),
     ratio: text({
       "de": "1x · Grundton",
@@ -28,7 +29,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "1× · Kök ses",
       "uk": "1× · Основа",
       "ur": "1× · جڑ",
-      "ar": "1× · الأساسية"
+      "ar": "1× · الأساسية",
+      sv: "1x · grundton"
     }),
     freq: 65.41,
     special: false
@@ -46,7 +48,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Do3",
       "uk": "C3",
       "ur": "C3",
-      "ar": "C3"
+      "ar": "C3",
+      sv: "C3"
     }),
     ratio: text({
       "de": "2x · Oktave",
@@ -59,7 +62,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "2× · Oktav",
       "uk": "2× · Октава",
       "ur": "2× · آکٹیو",
-      "ar": "2× · أوكتاف"
+      "ar": "2× · أوكتاف",
+      sv: "2x · oktav"
     }),
     freq: 130.82,
     special: false
@@ -77,7 +81,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Sol3",
       "uk": "G3",
       "ur": "G3",
-      "ar": "G3"
+      "ar": "G3",
+      sv: "G3"
     }),
     ratio: text({
       "de": "3x · Quinte",
@@ -90,7 +95,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "3× · Tam beşli",
       "uk": "3× · Квінта",
       "ur": "3× · پرف۔ ففتھ",
-      "ar": "3× · خامسة تامة"
+      "ar": "3× · خامسة تامة",
+      sv: "3x · kvint"
     }),
     freq: 196.23,
     special: false
@@ -108,7 +114,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Do4",
       "uk": "C4",
       "ur": "C4",
-      "ar": "C4"
+      "ar": "C4",
+      sv: "C4"
     }),
     ratio: text({
       "de": "4x · 2. Okt.",
@@ -121,7 +128,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "4× · 2. oktav",
       "uk": "4× · 2-га окт.",
       "ur": "4× · 2nd آکٹیو",
-      "ar": "4× · أوكتاف 2"
+      "ar": "4× · أوكتاف 2",
+      sv: "4x · 2:a okt."
     }),
     freq: 261.64,
     special: false
@@ -139,7 +147,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Mi4",
       "uk": "E4",
       "ur": "E4",
-      "ar": "E4"
+      "ar": "E4",
+      sv: "E4"
     }),
     ratio: text({
       "de": "5x · Gr. Terz",
@@ -152,7 +161,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "5× · Büyük 3'lü",
       "uk": "5× · Вел. терц.",
       "ur": "5× · میجر 3rd",
-      "ar": "5× · ثالثة كبيرة"
+      "ar": "5× · ثالثة كبيرة",
+      sv: "5x · st. ters"
     }),
     freq: 327.05,
     special: false
@@ -170,7 +180,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Sol4",
       "uk": "G4",
       "ur": "G4",
-      "ar": "G4"
+      "ar": "G4",
+      sv: "G4"
     }),
     ratio: text({
       "de": "6x · Quinte",
@@ -183,7 +194,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "6× · Tam beşli",
       "uk": "6× · Квінта",
       "ur": "6× · پرف۔ ففتھ",
-      "ar": "6× · خامسة تامة"
+      "ar": "6× · خامسة تامة",
+      sv: "6x · kvint"
     }),
     freq: 392.46,
     special: false
@@ -201,7 +213,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "~Si♭4*",
       "uk": "~Bb4*",
       "ur": "~Bb4*",
-      "ar": "~Bb4*"
+      "ar": "~Bb4*",
+      sv: "~B♭4*"
     }),
     ratio: text({
       "de": "7x · Natur-7",
@@ -214,7 +227,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "7× · Doğal 7'li",
       "uk": "7× · Нат. 7",
       "ur": "7× · قدرتی 7th",
-      "ar": "7× · سابعة طبيعية"
+      "ar": "7× · سابعة طبيعية",
+      sv: "7x · naturseptima"
     }),
     freq: 457.87,
     special: true
@@ -232,7 +246,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Do5",
       "uk": "C5",
       "ur": "C5",
-      "ar": "C5"
+      "ar": "C5",
+      sv: "C5"
     }),
     ratio: text({
       "de": "8x · 3. Okt.",
@@ -245,7 +260,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "8× · 3. oktav",
       "uk": "8× · 3-тя окт.",
       "ur": "8× · 3rd آکٹیو",
-      "ar": "8× · أوكتاف 3"
+      "ar": "8× · أوكتاف 3",
+      sv: "8x · 3:e okt."
     }),
     freq: 523.28,
     special: false
@@ -263,7 +279,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Re5",
       "uk": "D5",
       "ur": "D5",
-      "ar": "D5"
+      "ar": "D5",
+      sv: "D5"
     }),
     ratio: text({
       "de": "9x · Sekunde",
@@ -276,7 +293,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "9× · Büyük 2'li",
       "uk": "9× · Вел. сек.",
       "ur": "9× · میجر 2nd",
-      "ar": "9× · ثانية كبيرة"
+      "ar": "9× · ثانية كبيرة",
+      sv: "9x · sekund"
     }),
     freq: 588.69,
     special: false
@@ -294,7 +312,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Mi5",
       "uk": "E5",
       "ur": "E5",
-      "ar": "E5"
+      "ar": "E5",
+      sv: "E5"
     }),
     ratio: text({
       "de": "10x · Gr. Terz",
@@ -307,7 +326,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "10× · Büyük 3'lü",
       "uk": "10× · Вел. терц.",
       "ur": "10× · میجر 3rd",
-      "ar": "10× · ثالثة كبيرة"
+      "ar": "10× · ثالثة كبيرة",
+      sv: "10x · st. ters"
     }),
     freq: 654.1,
     special: false
@@ -325,7 +345,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "~Fa5/Fa♯*",
       "uk": "~F5/F#*",
       "ur": "~F5/F#*",
-      "ar": "~F5/F#*"
+      "ar": "~F5/F#*",
+      sv: "~F5/Fiss*"
     }),
     ratio: text({
       "de": "11x · Alphorn-Fa",
@@ -338,7 +359,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "11× · Alp Fa'sı",
       "uk": "11× · Альп. фа",
       "ur": "11× · الپہورن ما",
-      "ar": "11× · فا الألبورن"
+      "ar": "11× · فا الألبورن",
+      sv: "11x · alphornsfa"
     }),
     freq: 719.51,
     special: true
@@ -356,7 +378,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "Sol5",
       "uk": "G5",
       "ur": "G5",
-      "ar": "G5"
+      "ar": "G5",
+      sv: "G5"
     }),
     ratio: text({
       "de": "12x · Quinte",
@@ -369,7 +392,8 @@ registerData("PHYSICS_OVERTONES", [
       "tr": "12× · Tam beşli",
       "uk": "12× · Квінта",
       "ur": "12× · پرف۔ ففتھ",
-      "ar": "12× · خامسة تامة"
+      "ar": "12× · خامسة تامة",
+      sv: "12x · kvint"
     }),
     freq: 784.92,
     special: false

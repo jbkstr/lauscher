@@ -13,7 +13,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.",
     "uk": "<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.",
     "ur": "<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔",
-    "ar": "<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة."
+    "ar": "<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.",
+    sv: "<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton."
   }),
   "3,2": text({
     "de": "<strong>Reine Quinte (3 : 2):</strong> Während der Grundton 2 lange grüne Wellen macht, schafft der höhere Ton exakt <strong>3 orange Wellen</strong>. Am Start und nach jedem 2er-Block treffen sie sauber zusammen – stabil, offen und voller Power.",
@@ -26,7 +27,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.",
     "uk": "<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.",
     "ur": "<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔",
-    "ar": "<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة."
+    "ar": "<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.",
+    sv: "<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt."
   }),
   "4,3": text({
     "de": "<strong>Reine Quarte (4 : 3):</strong> 3 grüne Wellen treffen genau auf 4 orange Wellen. Danach läuft das ganze Muster komplett synchron wieder von vorn.",
@@ -39,7 +41,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.",
     "uk": "<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.",
     "ur": "<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔",
-    "ar": "<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام."
+    "ar": "<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.",
+    sv: "<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt."
   }),
   "5,4": text({
     "de": "<strong>Große Terz (5 : 4):</strong> 4 grüne auf 5 orange Wellen. In Spur 3 entsteht eine weiche, runde Mischwelle – genau das ist der warme Sound unserer Dur-Akkorde.",
@@ -52,7 +55,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.",
     "uk": "<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.",
     "ur": "<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کارڈز کی گرم آواز ہے۔",
-    "ar": "<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة."
+    "ar": "<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.",
+    sv: "<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden."
   }),
   "6,5": text({
     "de": "<strong>Kleine Terz (6 : 5):</strong> 5 grüne auf 6 orange Wellen: etwas dichter gepackt als die große Terz – genau diese feine Wellenbewegung gibt Moll seine gefühlvolle Farbe.",
@@ -65,7 +69,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.",
     "uk": "<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.",
     "ur": "<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔",
-    "ar": "<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق."
+    "ar": "<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.",
+    sv: "<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg."
   }),
   "5,3": text({
     "de": "<strong>Große Sexte (5 : 3):</strong> Verhältnis 1,67 : 1 – die Umkehrung der kleinen Terz. Klingt weit, gesanglich und angenehm aufgeräumt.",
@@ -78,7 +83,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.",
     "uk": "<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.",
     "ur": "<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔",
-    "ar": "<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف."
+    "ar": "<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.",
+    sv: "<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn."
   }),
   "45,32": text({
     "de": "<strong>Tritonus (45 : 32):</strong> Die orangen Wellenberge passen fast nirgends ins Raster der grünen Welle – schau auf Spur 3: eine zackige, unruhig kippende Welle voller Spannung.",
@@ -91,7 +97,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!",
     "uk": "<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!",
     "ur": "<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!",
-    "ar": "<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!"
+    "ar": "<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!",
+    sv: "<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!"
   }),
   "16,15": text({
     "de": "<strong>Kleine Sekunde (16 : 15):</strong> Beide Wellen sind fast gleich schnell, driften aber Stück für Stück auseinander – das erzeugt die dicken und dünnen „Bäuche“ in Spur 3 (Schwebung).",
@@ -104,6 +111,7 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "tr": "<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur.",
     "uk": "<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття).",
     "ur": "<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔",
-    "ar": "<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."
+    "ar": "<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي).",
+    sv: "<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."
   })
 });

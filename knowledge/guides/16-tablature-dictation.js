@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "tr": "“Tab diktesi” nasıl işler?",
     "uk": "Як працює «Табулатурний диктант»",
     "ur": "«ٹیب ڈکٹیشن» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «إملاء التابلاتشر»"
+    "ar": "كيف يعمل تمرين «إملاء التابلاتشر»",
+    sv: "Så fungerar ”Tabbdiktat”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "tr": "Kısa bir cümle duyar ve onu ses ses tab olarak yazarsın. Böylece şarkıları kulaktan çıkarmak için gereken beceriyi çalışırsın.",
     "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر ٹیب میں لکھتے ہیں۔ گانے سُن کر نکالنے کے لیے یہی مہارت چاہیے۔",
-    "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع."
+    "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع.",
+    sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör."
   }),
   sections: html({
     de: `

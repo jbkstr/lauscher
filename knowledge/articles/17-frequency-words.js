@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Gövde, keskinlik ve hava",
     "uk": "Середина, гострота й повітря",
     "ur": "مِڈز، تیزی اور ہوا",
-    "ar": "القلب والحدّة والهواء"
+    "ar": "القلب والحدّة والهواء",
+    sv: "Kropp, kant & luft"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Ses mühendisleri frekanslar hakkında nasıl konuşur – ve prodüksiyon alıştırmalarındaki bantlar ne anlama gelir",
     "uk": "Як звукорежисери говорять про частоти – і що означають смуги у вправах із продюсування",
     "ur": "ساؤنڈ انجینئر فریکوئنسیوں کے بارے میں کیسے بات کرتے ہیں – اور پروڈکشن مشقوں کے بینڈز کا کیا مطلب ہے",
-    "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج"
+    "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
+    sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna"
   }),
   tag: text({
     "de": "Produktion & Mixing",

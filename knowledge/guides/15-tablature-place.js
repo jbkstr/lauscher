@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «وضع الأصابع»"
+    "ar": "كيف يعمل تمرين «وضع الأصابع»",
+    sv: "Så fungerar ”Sätt greppen”"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کارڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
-    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار."
+    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
+    sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan."
   }),
   sections: html({
     de: `

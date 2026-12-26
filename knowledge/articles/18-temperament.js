@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Piyano neden bilerek akortsuz?",
     "uk": "Чому фортепіано навмисно розстроєне?",
     "ur": "پیانو جان بوجھ کر بے سُرا کیوں ہے؟",
-    "ar": "لماذا البيانو غير مضبوط عن قصد؟"
+    "ar": "لماذا البيانو غير مضبوط عن قصد؟",
+    sv: "Varför är pianot ostämt med flit?"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
     "ur": "خالص اور مساوی ٹیمپرامنٹ، فیثاغورثی کوما اور ٹیونر میں «Sweetened» کا مطلب",
-    "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف"
+    "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف",
+    sv: "Ren och liksvävande stämning, det pythagoreiska kommat och vad ”renstämt” betyder i stämapparaten"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Akort ve akustik",
     "uk": "Стрій та акустика",
     "ur": "ٹیوننگ اور صوتیات",
-    "ar": "الضبط والصوتيات"
+    "ar": "الضبط والصوتيات",
+    sv: "Stämning & akustik"
   }),
   render: articleBody(html({
     de: `

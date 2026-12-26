@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "tr": "Rehber • Notasyon & Nota Okuma",
     "uk": "Як це працює • Нотна грамота",
     "ur": "طریقہ کار • نوٹیشن اور اسٹاف ریڈنگ",
-    "ar": "كيف يعمل • التدوين وقراءة النوتة"
+    "ar": "كيف يعمل • التدوين وقراءة النوتة",
+    sv: "Guide • Notation & notläsning"
   }),
   title: text({
     "de": "So funktioniert das Notenlesen-Training",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "tr": "Nota okuma çalışması nasıl işler?",
     "uk": "Як працює тренування читання з листа",
     "ur": "اسٹاف ریڈنگ کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب قراءة النوتة الفورية"
+    "ar": "كيف يعمل تدريب قراءة النوتة الفورية",
+    sv: "Så fungerar notläsningsträningen"
   }),
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "tr": "Farklı anahtarlarda nota, aralık ve akor oku, bunları kendin yaz ve duyduklarını notaya dök.",
     "uk": "Читай ноти, інтервали й акорди в різних ключах, записуй їх самостійно й нотуй те, що чуєш.",
     "ur": "مختلف کلیف میں سُر، وقفے اور کارڈز پڑھیں، انہیں خود لکھیں اور جو سنیں اسے نوٹ کریں۔",
-    "ar": "اقرأ النغمات والمسافات والتآلفات في مفاتيح مختلفة، واكتبها بنفسك، ودوّن ما تسمعه."
+    "ar": "اقرأ النغمات والمسافات والتآلفات في مفاتيح مختلفة، واكتبها بنفسك، ودوّن ما تسمعه.",
+    sv: "Läs toner, intervall och ackord i olika klaver, skriv dem själv och notera det du hör."
   }),
   sections: html({
     de: `

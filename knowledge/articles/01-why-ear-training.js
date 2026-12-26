@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Neden kulak eğitimi?",
     "uk": "Навіщо розвивати музичний слух?",
     "ur": "کان کی تربیت کیوں ضروری ہے؟",
-    "ar": "لماذا تدرّب أذنك الموسيقية؟"
+    "ar": "لماذا تدرّب أذنك الموسيقية؟",
+    sv: "Varför träna gehöret?"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
     "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
     "ur": "تربیت یافتہ سماعت کیا دروازے کھولتی ہے، یہ کس کے لیے ہے اور آغاز کیسے کریں",
-    "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ"
+    "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ",
+    sv: "Vad ett tränat gehör öppnar för dig, vem som har mest nytta av det och hur du kommer igång"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Temeller & motivasyon",
     "uk": "Основи й мотивація",
     "ur": "بنیاد اور ترغیب",
-    "ar": "الأساسيات والتحفيز"
+    "ar": "الأساسيات والتحفيز",
+    sv: "Grunder & motivation"
   }),
   render: articleBody(html({
     de: `

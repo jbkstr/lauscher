@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "“Tabda akorlar” nasıl işler?",
     "uk": "Як працюють «Акорди в табулатурі»",
     "ur": "«ٹیب میں کارڈز» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»"
+    "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»",
+    sv: "Så fungerar ”Ackord i tabb”"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
     "uk": "У табулатурі акорд утворює малюнок із цифр. Тут ти вчишся впізнавати його з першого погляду, а не читати кожну цифру окремо.",
     "ur": "ٹیب میں کارڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
-    "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده."
+    "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده.",
+    sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra."
   }),
   sections: html({
     de: `

@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Konsonans ve disonans: dalgaların dansı",
     "uk": "Консонанс і дисонанс: танець звукових хвиль",
     "ur": "ہم آہنگی اور تنافر: ناچتی آواز کی موجیں",
-    "ar": "الائتلاف والتنافر: رقص الموجات الصوتية"
+    "ar": "الائتلاف والتنافر: رقص الموجات الصوتية",
+    sv: "Konsonans & dissonans: ljudvågor som dansar"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Basit sayı oranlarından iç kulaktaki kritik bantlara",
     "uk": "Від простих числових відношень до критичної смуги слуху та контексту",
     "ur": "نسبتوں کی سادگی سے اندرونی کان اور موسیقی کے سیاق تک",
-    "ar": "من بساطة النسب إلى عرض النطاق الحرج والسياق الموسيقي"
+    "ar": "من بساطة النسب إلى عرض النطاق الحرج والسياق الموسيقي",
+    sv: "Från enkla talförhållanden till kritisk bandbredd och musikaliskt sammanhang"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Fizik & akustik",
     "uk": "Фізика й акустика",
     "ur": "فزکس اور صوتیات",
-    "ar": "الفيزياء والصوتيات"
+    "ar": "الفيزياء والصوتيات",
+    sv: "Fysik & akustik"
   }),
   render: articleBody(html({
     de: `

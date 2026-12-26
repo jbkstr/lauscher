@@ -17,7 +17,8 @@ registerArticle({
     "tr": "Bu Tab Doğru mu?",
     "uk": "Чи правильна ця табулатура?",
     "ur": "کیا یہ ٹیب درست ہے؟",
-    "ar": "هل هذا التابلاتشر صحيح؟"
+    "ar": "هل هذا التابلاتشر صحيح؟",
+    sv: "Stämmer den här tabben?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -30,7 +31,8 @@ registerArticle({
     "tr": "Sayıların doğru olup olmadığını kulakla kontrol etmek için beş adım",
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
     "ur": "سن کر جانچنے کے پانچ قدم کہ اعداد درست ہیں یا نہیں",
-    "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام"
+    "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
+    sv: "Fem steg för att kontrollera med örat om siffrorna är rätt"
   }),
   tag: text({
     "de": "Praxis",
@@ -43,7 +45,8 @@ registerArticle({
     "tr": "Pratik",
     "uk": "Практика",
     "ur": "مشق",
-    "ar": "تطبيق"
+    "ar": "تطبيق",
+    sv: "Praktik"
   }),
   render: articleBody(html({
     de: `

@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
-    "ar": "الأذن النسبية مقابل الأذن المطلقة"
+    "ar": "الأذن النسبية مقابل الأذن المطلقة",
+    sv: "Relativt eller absolut gehör"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
-    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم"
+    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
+    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller"
   }),
   tag: text({
     "de": "Methode",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Yöntem",
     "uk": "Методика",
     "ur": "طریقہ کار",
-    "ar": "المنهجية"
+    "ar": "المنهجية",
+    sv: "Metod"
   }),
   render: articleBody(html({
     de: `

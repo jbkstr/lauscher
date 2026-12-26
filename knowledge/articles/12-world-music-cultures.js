@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Dünyanın müzik sistemleri: 12 nota, mikrotonalite ve kültür",
     "uk": "Музичні системи світу: 12 тонів, мікротональність і культура",
     "ur": "دنیا کے موسیقی نظام: 12 سُر، مائیکروٹونلٹی اور ثقافت",
-    "ar": "الأنظمة الموسيقية في العالم: 12 نغمة، الميكروتونالية والثقافة"
+    "ar": "الأنظمة الموسيقية في العالم: 12 نغمة، الميكروتونالية والثقافة",
+    sv: "Världens musiksystem: 12 toner, mikrotonalitet & kultur"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Batı piyanosu neden sayısız ses evreninden yalnızca biridir?",
     "uk": "Чому західне фортепіано — лише один із багатьох звукових всесвітів",
     "ur": "مغربی پیانو انسانیت کی بے شمار صوتی کائناتوں میں سے صرف ایک ہے",
-    "ar": "لماذا يُعدّ البيانو الغربي مجرد واحد من عوالم الإنسان الصوتية"
+    "ar": "لماذا يُعدّ البيانو الغربي مجرد واحد من عوالم الإنسان الصوتية",
+    sv: "Varför det västerländska pianot bara är ett av mänsklighetens klanguniversum"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Dünya müzikleri & akustik",
     "uk": "Музика світу й акустика",
     "ur": "عالمی موسیقی اور صوتیات",
-    "ar": "موسيقى العالم والصوتيات"
+    "ar": "موسيقى العالم والصوتيات",
+    sv: "Världsmusik & akustik"
   }),
   render: articleBody(html({
     de: `

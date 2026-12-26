@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "tr": "Rehber • Ses Isıtma",
     "uk": "Як це працює • Вокальна розспівка",
     "ur": "طریقہ کار • ووکل وارم اپ",
-    "ar": "كيف يعمل • الإحماء الصوتي"
+    "ar": "كيف يعمل • الإحماء الصوتي",
+    sv: "Guide • Sång"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "tr": "Rehberli ses ısıtma nasıl işler?",
     "uk": "Як проходить керована розспівка",
     "ur": "رہنمائی والا ووکل وارم اپ کیسے کام کرتا ہے",
-    "ar": "كيف يعمل الإحماء الصوتي الموجَّه"
+    "ar": "كيف يعمل الإحماء الصوتي الموجَّه",
+    sv: "Så fungerar sång- & rösträningen"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "tr": "Koro provaları, şan dersleri ve günlük rutinler için tasarlandı: 5 ses grubundan (SATB) birini seç ve nefes küresi, etkileşimli klavye ve anında transpozisyon ile 5 rehberli programdan birini başlat.",
     "uk": "Створено для хорових репетицій, уроків вокалу та занять удома: обери один із 5 діапазонів (SATB) і запусти будь-яку з 5 програм — із дихальною сферою, живою клавіатурою та півтоновою модуляцією.",
     "ur": "کورس ریہرسل، گلوکاری سبق اور گھر کی مشق کے لیے: 5 میں سے کوئی بھی آواز کی رینج (SATB) چنیں اور 5 میں سے ایک پروگرام شروع کریں — سانس کے گولے، لائیو کی بورڈ اور سیمی ٹون کنٹرول کے ساتھ۔",
-    "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم."
+    "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم.",
+    sv: "Perfekt inför körrepetitionen, sånglektionen eller egen övning: välj ett av 5 röstomfång (SATB) och starta ett av 7 strukturerade program, från intensiva andningsövningar och steglösa sirener till skalor, arpeggion och körklang."
   }),
   sections: html({
     de: `

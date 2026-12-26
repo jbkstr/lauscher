@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
-    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون"
+    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون",
+    sv: "Magnetism i örat: ledton & tritonus"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
-    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ"
+    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ",
+    sv: "Så får två halvtoner hjärnan att längta efter upplösning"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
     "ur": "تناؤ اور حل",
-    "ar": "التوتر والانفراج"
+    "ar": "التوتر والانفراج",
+    sv: "Spänning & upplösning"
   }),
   render: articleBody(html({
     de: `

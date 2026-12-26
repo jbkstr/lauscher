@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "tr": "Rehber • Prodüksiyon & Miks",
     "uk": "Як це працює • Продакшн і зведення",
     "ur": "طریقہ کار • پروڈکشن اور مکسنگ",
-    "ar": "كيف يعمل • الإنتاج والمكساج"
+    "ar": "كيف يعمل • الإنتاج والمكساج",
+    sv: "Guide • Produktion & mixning"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "tr": "Prodüksiyon & Miks çalışması nasıl işler?",
     "uk": "Як працюють вправи з продакшну й зведення",
     "ur": "پروڈکشن اور مکسنگ کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب الإنتاج والمكساج"
+    "ar": "كيف يعمل تدريب الإنتاج والمكساج",
+    sv: "Så fungerar produktions- & mixträningen"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör mit praxisnahen Übungen: von reinen Sinustönen über parametrische EQ-Boosts im Rosa Rauschen bis zur präzisen Panorama-Ortung mehrspuriger Mixe.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "tr": "Stüdyo kulaklarını uygulamalı alıştırmalarla kalibre et: saf sinüs tonlarından pembe gürültüdeki parametrik EQ yükseltmelerine ve çok kanallı mikslerde stereo konum tespitine kadar.",
     "uk": "Відкалібруй слух звукорежисера у практичних вправах: від чистих синусоїд і параметричного EQ у рожевому шумі до точної панорамної локалізації в багатодоріжкових міксах.",
     "ur": "عملی مشقوں سے اپنے اسٹوڈیو کان تیار کریں: خالص سائن ٹونز اور پنک نوائز میں پیرامیٹرک EQ بوسٹس سے لے کر ملٹی ٹریک مکس میں درست پینوراما شناخت تک۔",
-    "ar": "عاير أذنيك للعمل في الاستوديو عبر تمارين عملية: من الموجات الجيبية المنفردة وتعزيزات EQ البارامترية في الضوضاء الوردية إلى التموضع الستيريو الدقيق داخل ميكسات متعددة المسارات."
+    "ar": "عاير أذنيك للعمل في الاستوديو عبر تمارين عملية: من الموجات الجيبية المنفردة وتعزيزات EQ البارامترية في الضوضاء الوردية إلى التموضع الستيريو الدقيق داخل ميكسات متعددة المسارات.",
+    sv: "Kalibrera dina studioöron med praktiska övningar: från enskilda sinustoner och EQ-höjningar i rosa brus till exakt placering i stereobilden mitt i en mix med flera spår."
   }),
   sections: html({
     de: `

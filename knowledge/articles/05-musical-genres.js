@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzik türleri",
     "uk": "Музичні жанри",
     "ur": "موسیقی کی اصناف",
-    "ar": "الأنواع الموسيقية"
+    "ar": "الأنواع الموسيقية",
+    sv: "Musikaliska genrer"
   }),
   subtitle: text({
     "de": "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Sonattan rekiyeme. Kim çalıyor, hangi amaçla?",
     "uk": "Від сонати до реквієму. Хто виконує музику і з якої нагоди?",
     "ur": "سوناٹا سے ریکوئم تک۔ کون بجاتا ہے اور کس موقع پر؟",
-    "ar": "من السوناتا إلى القدّاس الجنائزي. من يعزف ولأيّ مناسبة؟"
+    "ar": "من السوناتا إلى القدّاس الجنائزي. من يعزف ولأيّ مناسبة؟",
+    sv: "Från sonat till rekviem. Vem spelar musiken, och vid vilket tillfälle?"
   }),
   tag: text({
     "de": "Hören & Lernen",

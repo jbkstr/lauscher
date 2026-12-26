@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Aralıklar için en iyi referans şarkılar",
     "uk": "Шпаргалка мелодій для інтервалів",
     "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
-    "ar": "أفضل الأغاني الدليلية لتمييز المسافات"
+    "ar": "أفضل الأغاني الدليلية لتمييز المسافات",
+    sv: "De bästa låtarna att känna igen intervall med"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
     "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
-    "ar": "من لحن Jaws إلى Star Wars و The Simpsons"
+    "ar": "من لحن Jaws إلى Star Wars و The Simpsons",
+    sv: "Från hajmotivet till Star Wars och Simpsons"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Pratik yöntem",
     "uk": "Пам’ятки",
     "ur": "عملی رہنمائی",
-    "ar": "دليل التمرين"
+    "ar": "دليل التمرين",
+    sv: "Praktisk guide"
   }),
   render: variants({
     de: () => `

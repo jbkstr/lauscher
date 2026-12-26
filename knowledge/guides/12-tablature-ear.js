@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "“Kulaktan tab” nasıl işler?",
     "uk": "Як працює «Табулатура на слух»",
     "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»"
+    "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
+    sv: "Så fungerar ”Tabb på gehör”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
     "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
-    "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت."
+    "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
+    sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer."
   }),
   sections: html({
     de: `

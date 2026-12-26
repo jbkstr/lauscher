@@ -27,7 +27,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     "tr": "Yay fiziği, orkestra yaylıları ailesi, ses aralıkları ve çalma teknikleri",
     "uk": "Фізика смичка, оркестрова родина, діапазони та штрихи",
     "ur": "کمان کی فزکس، آرکسٹرا خاندان، سُری حدود اور بجانے کی تکنیکیں",
-    "ar": "فيزياء القوس، عائلة الأوركسترا، المدى الصوتي وتقنيات العزف"
+    "ar": "فيزياء القوس، عائلة الأوركسترا، المدى الصوتي وتقنيات العزف",
+    sv: "Stråkens fysik, orkesterns stråkfamilj, omfång & spelsätt"
   }),
   icon: variants({de: "inst-strings"}),
   familyChart: variants({de: true}),
@@ -43,7 +44,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       "tr": "Fizik & lutiyelik",
       "uk": "Фізика й майстерність",
       "ur": "فزکس اور ہنر",
-      "ar": "الفيزياء وصناعة الآلات"
+      "ar": "الفيزياء وصناعة الآلات",
+      sv: "Fysik & konstruktion"
     }),
     tagClass: "tag-peach",
     chip: text({
@@ -57,7 +59,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       "tr": "Helmholtz «tut-bırak» hareketi",
       "uk": "Ковзання й зчеплення Гельмгольца",
       "ur": "ہیلم ہولٹز چپک-پھسل حرکت",
-      "ar": "حركة هلمهولتز «الالتصاق والانزلاق»"
+      "ar": "حركة هلمهولتز «الالتصاق والانزلاق»",
+      sv: "Helmholtzrörelsen"
     }),
     heading: text({
       "de": "Wie entsteht der Streicherklang?",
@@ -70,7 +73,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       "tr": "Yay telleri nasıl şarkı söyler hale getirir?",
       "uk": "Як смичок змушує струни співати",
       "ur": "کمان تاروں کو کیسے گوا دیتی ہے",
-      "ar": "كيف يجعل القوس الأوتار تغنّي؟"
+      "ar": "كيف يجعل القوس الأوتار تغنّي؟",
+      sv: "Hur uppstår stråkklangen?"
     }),
     body: text({
       "de": "Ein Bogen aus Pferdehaaren wird mit <em>Kolophonium</em> (Baumharz) eingerieben. Dadurch entsteht beim Streichen ein winziger Haft-Gleit-Zyklus: Der Bogen zieht die Saite kurz mit, sie rutscht zurück, wird wieder gegriffen – Hunderte Male pro Sekunde. Der hölzerne <em>Steg</em> überträgt diese Schwingung auf die Fichtendecke des hohlen Resonanzkörpers, während im Inneren Stimmstock und Bassbalken für den charakteristischen Klang sorgen. Da Geige, Bratsche, Cello und Kontrabass keine Bünde haben, können sie absolut stufenlos und rein intonieren.",
@@ -83,7 +87,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       "tr": "<em>Reçine</em> sürülmüş at kılları, saniyede yüzlerce kez keskin bir tutunma ve kayma döngüsüyle teli yakalayıp bırakır. Akçaağaçtan yontulmuş bir <em>köprü</em> bu titreşimleri içi boş ladin ses tahtasına iletir; içeride can direği ve bas balkonu bu yapıyı destekler. Perdesiz oldukları için yaylılar her notayı özgürce ve saf entonasyonla çalabilir.",
       "uk": "Кінський волос, натертий липкою <em>каніфоллю</em>, сотні разів на секунду підхоплює й відпускає струну в чіткому циклі зчеплення-зісковзування. Різьблена кленова <em>підставка (кобилка)</em> передає ці коливання на порожнисту ялинову деку, яку всередині підсилюють душка й пружина. Без ладів струнники вільно підлаштовують кожен тон у чистий стрій.",
       "ur": "گھوڑے کے بالوں پر لگی چپچپی <em>روزِن (Rosin)</em> فی سیکنڈ سینکڑوں بار تار کو کھینچتی اور چھوڑتی ہے۔ میپل لکڑی کا <em>برِج</em> ان لہروں کو کھوکھلے صنوبر (Spruce) کے باکس میں پہنچاتا ہے۔ بغیر فریٹس کے باعث نوازندے ہر سُر کو مکمل خالص ٹیون کر سکتے ہیں۔",
-      "ar": "يلتقط شعر الخيل الممسوح بـ<em>القلفونية (Rosin)</em> الوترَ ويطلقه مئات المرات في الثانية ضمن دورة دقيقة من الالتصاق والانزلاق. وينقل <em>الفرس (Bridge)</em> المنحوت من خشب القيقب هذه الاهتزازات إلى الصندوق الصوتي الأجوف من خشب التنوب، المدعوم من الداخل بعمود الصوت والعارضة الجهيرة. وبما أن الوتريات القوسية بلا دساتين، يمكن للعازفين ضبط كل نغمة بحرية وفق الضبط الطبيعي الصافي."
+      "ar": "يلتقط شعر الخيل الممسوح بـ<em>القلفونية (Rosin)</em> الوترَ ويطلقه مئات المرات في الثانية ضمن دورة دقيقة من الالتصاق والانزلاق. وينقل <em>الفرس (Bridge)</em> المنحوت من خشب القيقب هذه الاهتزازات إلى الصندوق الصوتي الأجوف من خشب التنوب، المدعوم من الداخل بعمود الصوت والعارضة الجهيرة. وبما أن الوتريات القوسية بلا دساتين، يمكن للعازفين ضبط كل نغمة بحرية وفق الضبط الطبيعي الصافي.",
+      sv: "En stråke med tagel gnids in med <em>harts</em>. När den dras över strängen uppstår en pytteliten cykel av fäste och glidning: stråken drar med sig strängen en kort stund, den glider tillbaka och fångas igen, hundratals gånger i sekunden. <em>Stallet</em> av trä för över svängningen till granlocket på den ihåliga resonanslådan, medan ljudpinnen och basbjälken inuti ger den typiska klangen. Eftersom stråkinstrumenten saknar band kan musikerna intonera helt steglöst och rent."
     })
   },
   items: [
@@ -99,7 +104,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Keman",
         "uk": "Скрипка",
         "ur": "وائلن (Violin)",
-        "ar": "الكمان (Violin)"
+        "ar": "الكمان (Violin)",
+        sv: "Violin (fiol)"
       }),
       icon: variants({de: "inst-violin"}),
       tag: text({
@@ -113,7 +119,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Yaylıların sopranosu",
         "uk": "Сопрано серед струнних",
         "ur": "تاروں کا سوپرانو",
-        "ar": "سوبرانو الوتريات"
+        "ar": "سوبرانو الوتريات",
+        sv: "Stråkarnas sopran"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -127,7 +134,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Sol3 – La7 (G3 – A7)",
         "uk": "G3 – A7",
         "ur": "G3 – A7",
-        "ar": "G3 – A7"
+        "ar": "G3 – A7",
+        sv: "g – a⁴"
       }),
       rangeMidi: variants({de: [55, 105]}),
       tuning: text({
@@ -141,7 +149,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Beşlilerle akortlu: Sol3 – Re4 – La4 – Mi5",
         "uk": "Стрій по квінтах: G3 – D4 – A4 – E5",
         "ur": "ففتھس میں ٹیون: G3 – D4 – A4 – E5",
-        "ar": "مضبوط على خامسات: G3 – D4 – A4 – E5"
+        "ar": "مضبوط على خامسات: G3 – D4 – A4 – E5",
+        sv: "Kvinter: g – d¹ – a¹ – e²"
       }),
       role: text({
         "de": "Hauptmelodie, Brillanz & Virtuosität",
@@ -154,7 +163,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Ana melodi, parlaklık ve kıvrak virtüözite",
         "uk": "Головна мелодія, блиск і рухлива віртуозність",
         "ur": "مرکزی دھن، چمک اور تیز مہارت",
-        "ar": "اللحن الرئيسي، البريق والبراعة السريعة"
+        "ar": "اللحن الرئيسي، البريق والبراعة السريعة",
+        sv: "Huvudmelodi, briljans & virtuositet"
       }),
       earTip: text({
         "de": "Strahlend, singend und wendig in der höchsten Streicherlage; schnelle Läufe sprechen federleicht an.",
@@ -167,7 +177,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "En tiz yaylı bölgesinde parlak, şarkısal ve kıvrak; hızlı pasajlar tüy gibi hafif tepki verir.",
         "uk": "Сяючий, співучий і рухливий звук у найвищому регістрі струнних; швидкі пасажі відгукуються легко й миттєво.",
         "ur": "سب سے اونچی اسٹرنگ رینج میں روشن، گنگناتی اور پھرتیلی آواز؛ تیز تانیں پر کی طرح ہلکے پن سے ابھرتی ہیں۔",
-        "ar": "مشرق، غنائي ورشيق في أعلى منطقة للوتريات؛ وتستجيب الجمل السريعة بخفة فائقة."
+        "ar": "مشرق، غنائي ورشيق في أعلى منطقة للوتريات؛ وتستجيب الجمل السريعة بخفة فائقة.",
+        sv: "Strålande, sjungande och rörlig i stråkarnas högsta register. Snabba löpningar går lekande lätt."
       }),
       desc: text({
         "de": "Das höchste und beweglichste Mitglied der Familie. Im Sinfonieorchester wird sie in Violine I (oft melodietragend in hoher Lage) und Violine II (zweite Stimme, harmonische Mitte) geteilt. Durch geringes Eigengewicht sprechen schnelle Läufe blitzschnell an.",
@@ -180,7 +191,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Ailenin en tiz ve en çevik üyesi. Orkestrada kemanlar I. kemanlar (çoğunlukla tiz bölgede uçan) ve II. kemanlar (iç sesler ve armoni) olarak ikiye ayrılır. Kısa ve hafif telleri en hızlı pasajlara anında yanıt verir.",
         "uk": "Найвищий і найрухливіший голос родини. В оркестрі поділяється на перші (часто літають у високій мелодії) та другі (внутрішні голоси й гармонія). Короткі легкі струни миттєво відгукуються на стрімкі пасажі.",
         "ur": "اس خاندان کا سب سے اونچا اور تیز ترین ساز۔ آرکسٹرا میں وائلن I (اونچی دھنیں) اور وائلن II (اندرونی ہارمونی) الگ الگ رکھے جاتے ہیں۔ چھوٹے ہلکے تار بجلی جیسی تیزی کو سنبھال لیتے ہیں۔",
-        "ar": "أعلى وأرشق عضو في العائلة. تنقسم آلات الكمان في الأوركسترا إلى كمان أول (غالباً ما يحلّق بالألحان العالية) وكمان ثانٍ (الأصوات الداخلية والهارموني). وتستجيب أوتاره القصيرة والخفيفة فوراً لأسرع المقاطع."
+        "ar": "أعلى وأرشق عضو في العائلة. تنقسم آلات الكمان في الأوركسترا إلى كمان أول (غالباً ما يحلّق بالألحان العالية) وكمان ثانٍ (الأصوات الداخلية والهارموني). وتستجيب أوتاره القصيرة والخفيفة فوراً لأسرع المقاطع.",
+        sv: "Familjens högsta och rörligaste medlem. I orkestern delas fiolerna upp i förstafioler (ofta med höga melodier) och andrafioler (mellanstämmor och harmonik). De korta, lätta strängarna svarar direkt även i blixtsnabba passager."
       }),
       demos: [
         {
@@ -195,7 +207,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Yaylı keman (legato)",
             "uk": "Скрипка смичком (Legato)",
             "ur": "وائلن کمان سے (Legato)",
-            "ar": "كمان بالقوس (Legato)"
+            "ar": "كمان بالقوس (Legato)",
+            sv: "Violin med stråke (legato)"
           }),
           style: "violin",
           notes: "G4,A4,B4,D5,E5,G5",
@@ -215,7 +228,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Parmakla çekilen keman (pizzicato)",
             "uk": "Скрипка щипком (Pizzicato)",
             "ur": "وائلن انگلی سے چھیڑنا (Pizzicato)",
-            "ar": "كمان بالنقر بالإصبع (Pizzicato)"
+            "ar": "كمان بالنقر بالإصبع (Pizzicato)",
+            sv: "Violin knäppt (pizzicato)"
           }),
           style: "pizzicato",
           notes: "G4,B4,D5,G5,D5,B4",
@@ -236,7 +250,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Viyola",
         "uk": "Альт",
         "ur": "وائولا (Viola)",
-        "ar": "الفيولا (Viola)"
+        "ar": "الفيولا (Viola)",
+        sv: "Viola (altfiol)"
       }),
       icon: variants({de: "inst-viola"}),
       tag: text({
@@ -250,7 +265,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Yaylıların altosu",
         "uk": "Альт серед струнних",
         "ur": "تاروں کا آلٹو",
-        "ar": "ألتو الوتريات"
+        "ar": "ألتو الوتريات",
+        sv: "Stråkarnas alt"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -264,7 +280,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Do3 – Mi6 (C3 – E6)",
         "uk": "C3 – E6",
         "ur": "C3 – E6",
-        "ar": "C3 – E6"
+        "ar": "C3 – E6",
+        sv: "c – e³"
       }),
       rangeMidi: variants({de: [48, 88]}),
       tuning: text({
@@ -278,7 +295,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Beşlilerle akortlu: Do3 – Sol3 – Re4 – La4",
         "uk": "Стрій по квінтах: C3 – G3 – D4 – A4",
         "ur": "ففتھس میں ٹیون: C3 – G3 – D4 – A4",
-        "ar": "مضبوطة على خامسات: C3 – G3 – D4 – A4"
+        "ar": "مضبوطة على خامسات: C3 – G3 – D4 – A4",
+        sv: "Kvinter: c – g – d¹ – a¹"
       }),
       role: text({
         "de": "Harmonisches Herz & dunkle Gegenmelodie",
@@ -291,7 +309,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "İç armonik sıcaklık ve buğulu karşı ezgiler",
         "uk": "Внутрішнє тепло гармонії та оксамитові підголоски",
         "ur": "اندرونی ہارمونک گرمائش اور دھوئیں دار جوابی دھنیں",
-        "ar": "الدفء الهارموني الداخلي والألحان المضادة الدافئة"
+        "ar": "الدفء الهارموني الداخلي والألحان المضادة الدافئة",
+        sv: "Harmoniskt hjärta & mörka motmelodier"
       }),
       earTip: text({
         "de": "Weicher, samtiger und leicht gedeckt-melancholischer als die Geige – das warme Bindeglied in der Mitte.",
@@ -304,7 +323,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Kemana göre daha yumuşak, kadifemsi ve hafif buğulu-melankolik — ortadaki sıcak bağlayıcı ses.",
         "uk": "М’якший, оксамитовіший і трохи приглушено-меланхолійний порівняно зі скрипкою — тепла зв’язка в середині.",
         "ur": "وائلن سے زیادہ نرم، مخملی اور ہلکی سی اُداس و دبی ہوئی رنگت — درمیانی حصے کی گرم کڑی۔",
-        "ar": "أنعم وأكثر مخملية وداكنة الشجن قليلاً مقارنة بالكمان — حلقة الوصل الدافئة في الوسط."
+        "ar": "أنعم وأكثر مخملية وداكنة الشجن قليلاً مقارنة بالكمان — حلقة الوصل الدافئة في الوسط.",
+        sv: "Mjukare, mer sammetslen och lite mer beslöjad och melankolisk än violinen. Den varma länken i mitten."
       }),
       desc: text({
         "de": "Eine Quinte tiefer gestimmt als die Violine und im traditionellen <em>Altschlüssel</em> notiert. Ihr Korpus ist eigentlich etwas kleiner als für ihre tiefen Töne akustisch ideal wäre – genau das erzeugt den leicht gedeckten, samtigen, melancholisch-warmen Bratschenklang.",
@@ -317,7 +337,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Kemandan bir beşli pesten akortlanır ve geleneksel olarak <em>alto anahtarında (3. çizgi Do)</em> yazılır. Gövdesi pes ses aralığı için fiziğin gerektirdiğinden biraz daha küçüktür: viyolaya koyu, kadifemsi ve derinden duygusal tınısını veren de tam budur.",
         "uk": "На квінту нижчий за скрипку й традиційно пишеться в <em>альтовому ключі</em>. Корпус трохи менший, ніж того вимагала б ідеальна акустика для його низького діапазону — саме це дарує альту фірмовий матовий, густий і співучий тембр.",
         "ur": "وائلن سے ایک ففتھ نیچے اور روایتی طور پر <em>آلٹو کلیف</em> میں لکھا جاتا ہے۔ اس کا حجم اپنی نچلی رینج کے مقابلے میں ذرا چھوٹا ہوتا ہے — یہی اسے مخصوص گہری، مخملی اور پُردرد آواز دیتا ہے۔",
-        "ar": "أخفض من الكمان بخامسة تامة وتُكتب تقليدياً في <em>مفتاح الألتو (دو على الخط الثالث)</em>. حجم صندوقها أصغر قليلاً مما تقتضيه الفيزياء المثالية لمداها الجهير، وهو تحديداً ما يمنح الفيولا طابعها الداكن والمخملي العميق التعبير."
+        "ar": "أخفض من الكمان بخامسة تامة وتُكتب تقليدياً في <em>مفتاح الألتو (دو على الخط الثالث)</em>. حجم صندوقها أصغر قليلاً مما تقتضيه الفيزياء المثالية لمداها الجهير، وهو تحديداً ما يمنح الفيولا طابعها الداكن والمخملي العميق التعبير.",
+        sv: "Stämd en kvint lägre än violinen och skrivs traditionellt i <em>altklav</em>. Kroppen är lite mindre än vad fysiken egentligen kräver för det låga registret, och just det ger violan dess typiskt mörka, sammetslena och uttrycksfulla ton."
       }),
       demos: [
         {
@@ -332,7 +353,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Viyola (kadifemsi legato)",
             "uk": "Альт (оксамитове Legato)",
             "ur": "وائولا (مخملی Legato)",
-            "ar": "فيولا (Legato مخملي)"
+            "ar": "فيولا (Legato مخملي)",
+            sv: "Viola (sammetslent legato)"
           }),
           style: "viola",
           notes: "C3,E3,G3,A3,G3,D4",
@@ -354,7 +376,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Viyolonsel (Çello)",
         "uk": "Віолончель",
         "ur": "چیلّو (Violoncello / Cello)",
-        "ar": "التشيلو (Violoncello)"
+        "ar": "التشيلو (Violoncello)",
+        sv: "Violoncell (cello)"
       }),
       icon: variants({de: "inst-cello"}),
       tag: text({
@@ -368,7 +391,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Tenor & bariton",
         "uk": "Тенор і баритон",
         "ur": "ٹینر اور بیریٹون",
-        "ar": "تينور وباريتون"
+        "ar": "تينور وباريتون",
+        sv: "Tenor & baryton"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -382,7 +406,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Do2 – La5 (C2 – A5)",
         "uk": "C2 – A5",
         "ur": "C2 – A5",
-        "ar": "C2 – A5"
+        "ar": "C2 – A5",
+        sv: "C – a²"
       }),
       rangeMidi: variants({de: [36, 81]}),
       tuning: text({
@@ -396,7 +421,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Beşlilerle akortlu: Do2 – Sol2 – Re3 – La3",
         "uk": "Стрій по квінтах: C2 – G2 – D3 – A3",
         "ur": "ففتھس میں ٹیون: C2 – G2 – D3 – A3",
-        "ar": "مضبوط على خامسات: C2 – G2 – D3 – A3"
+        "ar": "مضبوط على خامسات: C2 – G2 – D3 – A3",
+        sv: "Kvinter: C – G – d – a"
       }),
       role: text({
         "de": "Warmes Fundament & gesangliche Solokantilenen",
@@ -409,7 +435,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Derin temel ve büyük lirik melodiler",
         "uk": "Оксамитовий фундамент і ліричні соло",
         "ur": "بھرپور بنیاد اور گنگناتی سولو دھنیں",
-        "ar": "الأساس العميق والألحان الغنائية الكبرى"
+        "ar": "الأساس العميق والألحان الغنائية الكبرى",
+        sv: "Fyllig grund & lyriska solomelodier"
       }),
       earTip: text({
         "de": "Kommt der menschlichen Gesangsstimme verblüffend nahe – tief sonor und knorrig, hoch warm und leidenschaftlich.",
@@ -422,7 +449,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "İnsan sesine şaşırtıcı derecede yakın — peste tok ve gür, tizde sıcak ve tutkulu.",
         "uk": "Напрочуд близька до людського голосу — внизу сонорна й густа, угорі тепла та пристрасна.",
         "ur": "انسانی گلوکاری کی آواز کے حیران کن حد تک قریب — نیچے گہرا اور گھمبیر، اوپر گرم اور پُرجوش۔",
-        "ar": "يقترب بشكل مذهل من الصوت البشري الغنائي — رخيم وجزِل في الجهير، دافئ ومفعم بالعاطفة في العالي."
+        "ar": "يقترب بشكل مذهل من الصوت البشري الغنائي — رخيم وجزِل في الجهير، دافئ ومفعم بالعاطفة في العالي.",
+        sv: "Förbluffande nära den mänskliga sångrösten: djup, fyllig och jordig i botten, varm och passionerad i höjden."
       }),
       desc: text({
         "de": "Klingt exakt eine Oktave tiefer als die Bratsche und kommt dem menschlichen Stimmumfang enorm nahe. Im Bass liefert es sonore Fülle, auf der obersten A-Saite singt es leidenschaftliche, fast tenoral-baritonale Solomelodien.",
@@ -435,7 +463,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Viyoladan tam bir oktav pes ve insan sesine olağanüstü yakındır. Pes telleri sıcak bir temel sunarken, La teli baritondan tenora uzanan yoğun sololar söyler.",
         "uk": "На цілу октаву нижча за альт і дивовижно близька до діапазону людського голосу. Нижні струни дають глибоке тепло, а верхня струна Ля співає проникливі тенорові й баритональні соло.",
         "ur": "وائولا سے پورا ایک آکٹیو نیچے اور انسانی آواز کے بے حد قریب۔ نچلے تار گہرا سہارا دیتے ہیں جبکہ اوپر والا A تار دل چھونے والی سولو دھنیں گاتا ہے۔",
-        "ar": "أخفض بأوكتاف كامل من الفيولا، وقريب على نحو مدهش من مدى الصوت البشري. تمنح أوتاره الجهيرة دفئاً راسخاً، بينما يغني وتر A العلوي مقاطع منفردة مؤثرة تمتد من الباريتون إلى التينور."
+        "ar": "أخفض بأوكتاف كامل من الفيولا، وقريب على نحو مدهش من مدى الصوت البشري. تمنح أوتاره الجهيرة دفئاً راسخاً، بينما يغني وتر A العلوي مقاطع منفردة مؤثرة تمتد من الباريتون إلى التينور.",
+        sv: "En hel oktav under violan och mycket nära människans röstomfång. De låga strängarna ger djup värme, medan den ljusa a-strängen sjunger gripande solon från baryton till tenor."
       }),
       demos: [
         {
@@ -450,7 +479,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Çello kantileni (legato)",
             "uk": "Кантилена віолончелі (Legato)",
             "ur": "چیلّو غنائی دھن (Legato)",
-            "ar": "جملة غنائية للتشيلو (Legato)"
+            "ar": "جملة غنائية للتشيلو (Legato)",
+            sv: "Cellokantilena (legato)"
           }),
           style: "cello",
           notes: "C2,G2,E3,D3,C3,G3",
@@ -472,7 +502,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Kontrbas",
         "uk": "Контрабас",
         "ur": "ڈبل باس (Upright Bass)",
-        "ar": "الكونتراباص (Double Bass)"
+        "ar": "الكونتراباص (Double Bass)",
+        sv: "Kontrabas"
       }),
       icon: variants({de: "inst-double-bass"}),
       tag: text({
@@ -486,7 +517,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Sub-pes temel",
         "uk": "Суб-фундамент",
         "ur": "گہری بنیاد (Sub)",
-        "ar": "أساس الترددات العميقة"
+        "ar": "أساس الترددات العميقة",
+        sv: "Djupt fundament"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -500,7 +532,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Mi1 (uzatmayla Do1) – Sol4",
         "uk": "E1 (або C1 з екстендером) – G4",
         "ur": "E1 (یا C1) – G4",
-        "ar": "E1 (أو C1 بالتمديد) – G4"
+        "ar": "E1 (أو C1 بالتمديد) – G4",
+        sv: "E₁ (eller C₁) – g¹ (klingande)"
       }),
       rangeMidi: variants({de: [28, 67]}),
       tuning: text({
@@ -514,7 +547,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Dörtlülerle akortlu: Mi1 – La1 – Re2 – Sol2",
         "uk": "Стрій по квартах: E1 – A1 – D2 – G2",
         "ur": "فورتھس میں ٹیون: E1 – A1 – D2 – G2",
-        "ar": "مضبوط على رابعات: E1 – A1 – D2 – G2"
+        "ar": "مضبوط على رابعات: E1 – A1 – D2 – G2",
+        sv: "Kvarter: E₁ – A₁ – D – G"
       }),
       role: text({
         "de": "Orchester-Basis & Jazz Walking-Bass",
@@ -527,7 +561,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Orkestra bası ve caz yürüyen bas (walking bass)",
         "uk": "Оркестровий бас і джазовий «крокуючий бас»",
         "ur": "آرکسٹرا باس اور جاز واکنگ باس",
-        "ar": "باص الأوركسترا والباص الماشي في الجاز (Walking Bass)"
+        "ar": "باص الأوركسترا والباص الماشي في الجاز (Walking Bass)",
+        sv: "Orkesterns bas & walking bass i jazz"
       }),
       earTip: text({
         "de": "Tiefes, erdiges Grollen mit dem Bogen oder runder, holziger Puls im gezupften Jazz-Walking-Bass.",
@@ -540,7 +575,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Yayla derin ve topraksı bir uğultu; cazdaki pizzicato walking bass'ta ise yuvarlak, ahşap bir nabız.",
         "uk": "Глибокий, землистий гул зі смичком або округлий дерев’яний пульс у щипковому джазовому Walking Bass.",
         "ur": "کمان کے ساتھ گہری، زمینی گرج یا انگلی سے چھیڑے گئے جاز واکنگ باس میں گول، لکڑی جیسی نبض۔",
-        "ar": "هدير أرضي عميق بالقوس، أو نبض خشبي مستدير عند النقر في الباص الماشي للجاز."
+        "ar": "هدير أرضي عميق بالقوس، أو نبض خشبي مستدير عند النقر في الباص الماشي للجاز.",
+        sv: "Djupt, jordigt morrande med stråke, eller en rund och träig puls när den knäpps i en walking bass."
       }),
       desc: text({
         "de": "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingt <strong>eine Oktave tiefer</strong> als notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
@@ -553,7 +589,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Sol el mesafelerini rahat tutmak için beşli yerine <em>dörtlü</em> aralıklarla akortlanır ve yazıldığından <strong>bir oktav pes</strong> tınlar. Yayla görkemli bir derinlik sunar; pizzicato ile caz ve swing'i ileri iter.",
         "uk": "Настроєний <em>по квартах</em> замість квінт, щоб зручніше було дотягуватися пальцями; звучить на <strong>октаву нижче</strong> написаного в нотах. Повільним смичком надає оркестру монументальної глибини, а щипком піцикато качає джаз і свінг.",
         "ur": "انگلیوں کی رسائی کے لیے ففتھس کے بجائے <em>فورتھس میں ٹیون</em> ہوتا ہے اور لکھے سے <strong>ایک آکٹیو نیچے</strong> بجتا ہے۔ کمان سے گہری گونج اور انگلی سے جاز کا جھول دیتا ہے۔",
-        "ar": "يُضبط على مسافات <em>الرابعة</em> بدلاً من الخامسة لتبقى مسافات أصابع اليد اليسرى مريحة، ويُسمع <strong>أخفض بأوكتاف</strong> مما هو مكتوب. بالقوس يمنح الأوركسترا عمقاً مهيباً، وبالنقر (Pizzicato) يدفع موسيقى الجاز والسوِينغ للأمام."
+        "ar": "يُضبط على مسافات <em>الرابعة</em> بدلاً من الخامسة لتبقى مسافات أصابع اليد اليسرى مريحة، ويُسمع <strong>أخفض بأوكتاف</strong> مما هو مكتوب. بالقوس يمنح الأوركسترا عمقاً مهيباً، وبالنقر (Pizzicato) يدفع موسيقى الجاز والسوِينغ للأمام.",
+        sv: "Stäms i <em>kvarter</em> i stället för kvinter, så att avstånden går att greppa, och klingar <strong>en oktav lägre</strong> än noterat. Med långsam stråke ger den orkestern stort djup, och knäppt i pizzicato driver den jazz och akustisk swing."
       }),
       demos: [
         {
@@ -568,7 +605,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Yaylı kontrbas (orkestral)",
             "uk": "Контрабас смичком (Оркестр)",
             "ur": "ڈبل باس آرکو (آرکسٹرا)",
-            "ar": "كونتراباص بالقوس (أوركسترالي)"
+            "ar": "كونتراباص بالقوس (أوركسترالي)",
+            sv: "Kontrabas arco (orkester)"
           }),
           style: "contrabass",
           notes: "E1,A1,D2,G2",
@@ -588,7 +626,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Caz walking bass (pizzicato)",
             "uk": "Джазовий Walking Bass (Pizzicato)",
             "ur": "جاز واکنگ باس (پِزیکاٹو)",
-            "ar": "باص جاز ماشٍ (Pizzicato)"
+            "ar": "باص جاز ماشٍ (Pizzicato)",
+            sv: "Walking bass i jazz (pizzicato)"
           }),
           style: "pizzicato",
           notes: "C2,E2,G2,A2,Bb2,A2,G2,E2",
@@ -609,7 +648,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Viola da gamba, Hardanger kemanı & elektro keman",
         "uk": "Віола да ґамба, хардангерфеле й електроскрипка",
         "ur": "وائولا دا گامبا، ہارڈینگر فِڈل اور الیکٹرک وائلن",
-        "ar": "فيولا دا غامبا وكمان هاردانغر والكمان الكهربائي"
+        "ar": "فيولا دا غامبا وكمان هاردانغر والكمان الكهربائي",
+        sv: "Viola da gamba, hardingfela & elfiol"
       }),
       icon: variants({de: "inst-string-modern"}),
       tag: text({
@@ -623,7 +663,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Tarihsel, folk & elektrikli",
         "uk": "Історичні, фолк та електричні",
         "ur": "تاریخی، لوک اور الیکٹرک",
-        "ar": "تاريخي، فولكلوري وكهربائي"
+        "ar": "تاريخي، فولكلوري وكهربائي",
+        sv: "Historiskt, folkligt & elektriskt"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -637,7 +678,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Re2 – Mi7 (modele göre)",
         "uk": "D2 – E7 (залежно від моделі)",
         "ur": "D2 – E7 (ساخت کے مطابق)",
-        "ar": "D2 – E7 (حسب الطراز)"
+        "ar": "D2 – E7 (حسب الطراز)",
+        sv: "D – e⁴ (beroende på typ)"
       }),
       rangeMidi: variants({de: [38, 100]}),
       tuning: text({
@@ -651,7 +693,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Gamba: perdeli 6–7 tel • Elektro: kemanla aynı",
         "uk": "Ґамба: 6–7 струн із ладами • Електроскрипка: як скрипка",
         "ur": "گامبا: 6–7 فریٹ والے تار • الیکٹرک وائلن: وائلن کی طرح",
-        "ar": "غامبا: 6–7 أوتار بدساتين • الكمان الكهربائي: كالكمان"
+        "ar": "غامبا: 6–7 أوتار بدساتين • الكمان الكهربائي: كالكمان",
+        sv: "Gamba: 6–7 strängar med band • elfiol: som violin"
       }),
       role: text({
         "de": "Alte Musik, nordische Folktradition & Bühnen-Rock/Pop",
@@ -664,7 +707,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Erken dönem müziği, İskandinav halk geleneği ve sahne rock/pop",
         "uk": "Старовинна музика, північний фолк та сценічний рок/поп",
         "ur": "قدیم موسیقی، نارڈک لوک روایت اور اسٹیج راک/پاپ",
-        "ar": "الموسيقى القديمة، التراث الإسكندنافي، والروك/البوب المسرحي"
+        "ar": "الموسيقى القديمة، التراث الإسكندنافي، والروك/البوب المسرحي",
+        sv: "Tidig musik, nordisk folkmusik & rock/pop live"
       }),
       earTip: text({
         "de": "Gamben klingen silbrig-intim und zart; Resonanzsaiten der Hardangerfiedel erzeugen schimmernde Nachklang-Wolken; E-Geigen tragen Effekte wie eine E-Gitarre.",
@@ -677,7 +721,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Gamba gümüşi, samimi ve narindir; Hardanger'in rezonans telleri parıltılı bir yankı bulutu yaratır; elektro keman elektro gitar gibi efekt taşır.",
         "uk": "Ґамби звучать сріблясто-камерно й делікатно; резонансні струни хардангерфеле творять мерехтливий шлейф; електроскрипки працюють з ефектами, як електрогітара.",
         "ur": "گامبا کی آواز چاندی جیسی نرم اور نجی لگتی ہے؛ ہارڈینگر فِڈل کے ہمنوا تار جھلملاتی گونج بُنتے ہیں؛ الیکٹرک وائلن الیکٹرک گٹار کی طرح ایفیکٹس قبول کرتی ہے۔",
-        "ar": "صوت الغامبا فضي وحميمي رقيق؛ أوتار الرنين في هاردانغر تنسج هالة متلألئة؛ والكمان الكهربائي يتفاعل مع المؤثرات كالجيتار الكهربائي."
+        "ar": "صوت الغامبا فضي وحميمي رقيق؛ أوتار الرنين في هاردانغر تنسج هالة متلألئة؛ والكمان الكهربائي يتفاعل مع المؤثرات كالجيتار الكهربائي.",
+        sv: "Gambor låter silvriga, intima och spröda. Hardingfelans resonanssträngar lägger till ett skimrande sken. Elfioler tar emot effekter precis som en elgitarr."
       }),
       desc: text({
         "de": "Vor der modernen Geigenfamilie dominierten <em>Gamben</em> mit 6–7 Darmsaiten und Bünden die Renaissance- und Barockmusik. In Norwegen bereichert die <em>Hardangerfiedel</em> den Klang über mitschwingende Resonanzsaiten. Moderne <em>E-Geigen</em> und <em>E-Celli</em> verzichten auf den Resonanzkasten und nutzen Tonabnehmer plus Hall, Delay oder Verzerrung.",
@@ -690,7 +735,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "tr": "Modern keman ailesinden önce Rönesans ve Barok müziğe perdeli, 6–7 bağırsak telli <em>viola da gamba</em>'lar hâkimdi. Norveç'te <em>Hardanger kemanı</em> birlikte titreşen rezonans telleriyle tınıyı zenginleştirir. Modern <em>elektro keman</em> ve <em>elektro çellolar</em> ise gövde yerine manyetik alıcılarla reverb, delay veya overdrive kullanır.",
         "uk": "До появи сучасної скрипкової родини в музиці Ренесансу й бароко панували <em>віоли да ґамба</em> із 6–7 жильними струнами й ладами. У Норвегії <em>хардангерфеле</em> збагачує звук завдяки додатковим резонансним струнам. Сучасні <em>електроскрипки</em> й <em>електровіолончелі</em> не мають резонансного корпусу й поєднують звукознімачі з ревером, ділеєм або овердрайвом.",
         "ur": "جدید وائلن خاندان سے پہلے رینائسانس اور باروک موسیقی میں 6–7 تاروں اور فریٹس والے <em>گامبا</em> ساز چھائے ہوئے تھے۔ ناروے کی <em>ہارڈینگر فِڈل</em> میں نیچے لگے اضافی ہمنوا تار آواز کو رنگین گونج دیتے ہیں۔ جدید <em>الیکٹرک وائلن</em> اور <em>الیکٹرک چیلّو</em> کھوکھلے باکس کے بغیر پک اپس اور ریورب، ڈیلے یا ڈسٹورشن استعمال کرتے ہیں۔",
-        "ar": "قبل عائلة الكمان الحديثة سادت آلات <em>فيولا دا غامبا</em> ذات الأوتار الـ 6–7 والدساتين موسيقى النهضة والباروك. وفي النرويج تُثري <em>كمان هاردانغر</em> صوتها بأوتار رنين تعاطفية إضافية. أما <em>الكمان والتشيلو الكهربائيان</em> فيستغنيان عن الصندوق الصوتي لصالح اللاقطات والريفيرب والديلاي والتشويه."
+        "ar": "قبل عائلة الكمان الحديثة سادت آلات <em>فيولا دا غامبا</em> ذات الأوتار الـ 6–7 والدساتين موسيقى النهضة والباروك. وفي النرويج تُثري <em>كمان هاردانغر</em> صوتها بأوتار رنين تعاطفية إضافية. أما <em>الكمان والتشيلو الكهربائيان</em> فيستغنيان عن الصندوق الصوتي لصالح اللاقطات والريفيرب والديلاي والتشويه.",
+        sv: "Före den moderna violinfamiljen dominerade <em>gambor</em> med 6–7 sensträngar och band under renässansen och barocken. I Norge berikar <em>hardingfelan</em> klangen med resonanssträngar som svänger med. Moderna <em>elfioler</em> och <em>elcellor</em> klarar sig utan resonanslåda och använder pickuper plus reverb, delay eller distorsion."
       }),
       demos: [
         {
@@ -705,7 +751,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             "tr": "Büyülü flajole (doğuşkan) dinle",
             "uk": "Почути ефірний флажолет",
             "ur": "آسمانی ہارمونکس (Flageolet) سنیں",
-            "ar": "استمع للتوافقيات الأثيرية (Flageolet)"
+            "ar": "استمع للتوافقيات الأثيرية (Flageolet)",
+            sv: "Lyssna på eteriska flageoletter"
           }),
           style: "strings-harmonics",
           notes: "E5,B5,E6",
@@ -728,7 +775,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       "tr": "Kulaktan karşılaştırmalı başlıca yaylı teknikleri",
       "uk": "Головні штрихи струнних у слуховому порівнянні",
       "ur": "اسٹرنگز کی اہم تکنیکوں کا سماعتی موازنہ",
-      "ar": "أبرز تقنيات الوتريات في مقارنة سمعية مباشرة"
+      "ar": "أبرز تقنيات الوتريات في مقارنة سمعية مباشرة",
+      sv: "De viktigaste spelsätten för stråkar i direkt jämförelse"
     }),
     facts: [
       {
@@ -743,7 +791,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Arco vs. pizzicato",
           "uk": "Arco проти Pizzicato",
           "ur": "Arco بمقابلہ Pizzicato",
-          "ar": "Arco مقابل Pizzicato"
+          "ar": "Arco مقابل Pizzicato",
+          sv: "Arco & pizzicato"
         }),
         text: text({
           "de": "<em>Arco</em> bedeutet normal mit dem Bogen gestrichen (langer, tragender Ton). <em>Pizzicato</em> heißt mit dem Finger gezupft (kurz, perkussiv, rund).",
@@ -756,7 +805,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "<em>Arco</em> uzun ve şarkısal çizgiler için yayla çalmayı; <em>pizzicato</em> kısa, sıcak ve vurmalı sesler için teli parmakla çekmeyi ifade eder.",
           "uk": "<em>Arco</em> — гра смичком для плавних тягнучих ліній; <em>pizzicato</em> — щипок пальцем для короткого, теплого перкусійного звуку.",
           "ur": "<em>Arco</em> کا مطلب کمان سے طویل کھینچا سُر؛ <em>Pizzicato</em> کا مطلب انگلی سے چھیڑ کر مختصر گرم ضرب لگانا۔",
-          "ar": "يعني <em>Arco</em> العزف بالسحب المتصل للقوس لإنتاج خطوط غنائية ممتدة؛ بينما يعني <em>Pizzicato</em> نقر الوتر بالإصبع لإصدار نغمات قصيرة ودافئة وإيقاعية."
+          "ar": "يعني <em>Arco</em> العزف بالسحب المتصل للقوس لإنتاج خطوط غنائية ممتدة؛ بينما يعني <em>Pizzicato</em> نقر الوتر بالإصبع لإصدار نغمات قصيرة ودافئة وإيقاعية.",
+          sv: "<em>Arco</em> betyder med stråke, för sammanhängande linjer. <em>Pizzicato</em> betyder knäppt med fingret, för korta, varma och perkussiva toner."
         })
       },
       {
@@ -771,7 +821,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Spiccato & martelé",
           "uk": "Spiccato і Martelé",
           "ur": "Spiccato اور Martelé",
-          "ar": "Spiccato وMartelé"
+          "ar": "Spiccato وMartelé",
+          sv: "Spiccato & martelé"
         }),
         text: text({
           "de": "Springender Bogen, der von der Saite abhebt, für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“.",
@@ -784,7 +835,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "<em>Spiccato</em> parıltılı bir çeviklik için yayı tel üzerinde hafifçe sektirir; <em>martelé</em> ise keskin ve net bir atakla vurur.",
           "uk": "<em>Spiccato</em> — легке підстрибування смичка від струни для іскристої жвавості; <em>martelé</em> — різкий акцентований удар із чіткою атакою.",
           "ur": "<em>Spiccato</em> ہلکی اچھلتی کمان سے چمک پیدا کرتا ہے؛ <em>Martelé</em> تیز اور کٹیلا حملہ کرتا ہے۔",
-          "ar": "في <em>Spiccato</em> يرتد القوس بخفة فوق الوتر ليمنح رشاقة متلألئة؛ أما <em>Martelé</em> فيضرب الوتر ببداية حادة وحاسمة."
+          "ar": "في <em>Spiccato</em> يرتد القوس بخفة فوق الوتر ليمنح رشاقة متلألئة؛ أما <em>Martelé</em> فيضرب الوتر ببداية حادة وحاسمة.",
+          sv: "<em>Spiccato</em> låter stråken studsa lätt på strängen och låter pärlande. <em>Martelé</em> har en skarp ansats med tydligt bett."
         })
       },
       {
@@ -799,7 +851,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Tremolo & sul ponticello",
           "uk": "Tremolo і Sul Ponticello",
           "ur": "Tremolo اور Sul Ponticello",
-          "ar": "Tremolo وSul Ponticello"
+          "ar": "Tremolo وSul Ponticello",
+          sv: "Tremolo & sul ponticello"
         }),
         text: text({
           "de": "Rasendes Hin- und Herstreichen erzeugt flirrende Spannung (Filmmusik). Streichen direkt am Steg (<em>sul ponticello</em>) klingt glasig und gespenstisch obertonreich.",
@@ -812,7 +865,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Yayın hızla ileri geri hareketi gerilim ürpertisi yaratır (sinema klasiği). Köprüye çok yakın çalmak (<em>sul ponticello</em>) tınıyı camsı ve hayaletimsi yapar.",
           "uk": "Швидкий рух смичком туди-сюди створює тремтливу тривогу (улюблений кіноефект). Гра біля самої підставки (<em>sul ponticello</em>) дає скляний, примарний тембр.",
           "ur": "کمان کو تیزی سے آگے پیچھے چلانا فلمی سسپنس بناتا ہے۔ برِج کے قریب بجانا (<em>sul ponticello</em>) شیشے جیسی سحر انگیز آواز نکالتا ہے۔",
-          "ar": "تخلق حركة القوس السريعة ذهاباً وإياباً ارتعاشاً مشحوناً بالتوتر (كلاسيكية موسيقى الأفلام). والعزف ملاصقاً للفرس (<em>Sul Ponticello</em>) يحوّل الصوت إلى طابع زجاجي وشبحي."
+          "ar": "تخلق حركة القوس السريعة ذهاباً وإياباً ارتعاشاً مشحوناً بالتوتر (كلاسيكية موسيقى الأفلام). والعزف ملاصقاً للفرس (<em>Sul Ponticello</em>) يحوّل الصوت إلى طابع زجاجي وشبحي.",
+          sv: "Snabba stråkdrag fram och tillbaka skapar darrande spänning (klassiskt i film). Med stråken alldeles intill stallet (<em>sul ponticello</em>) blir klangen glasartad och spöklik."
         })
       },
       {
@@ -827,7 +881,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Doğuşkanlar (flajole) & sordino",
           "uk": "Флажолети й Con Sordino",
           "ur": "Harmonics اور Con Sordino",
-          "ar": "التوافقيات (Flageolet) وكاتم الصوت (Sordino)"
+          "ar": "التوافقيات (Flageolet) وكاتم الصوت (Sordino)",
+          sv: "Flageolett & con sordino"
         }),
         text: text({
           "de": "Leichtes Aufsetzen des Fingers an Schwingungsknoten (Halbierung/Drittelung) isoliert reine, ätherische Obertöne. Ein Dämpfer (<em>Sordino</em>) auf dem Steg macht den Klang seidig-verhalten.",
@@ -840,7 +895,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Tele titreşim düğüm noktalarında hafifçe dokunmak flütümsü, kristal sesler çıkarır. Köprüye susturucu (<em>con sordino</em>) takmak tınıyı ipeksi bir tülle örter.",
           "uk": "Легкий дотик у вузлах струни видобуває кришталеві обертони. Судінка на підставці (<em>con sordino</em>) вкриває звук ніжною шовковою вуаллю.",
           "ur": "تار کے گرہ نقاط کو ہلکا چھونے سے گھنٹی جیسے سُر نکلتے ہیں۔ برِج پر مِیوٹ لگانا آواز کو ریشمی بنا دیتا ہے۔",
-          "ar": "لمس الوتر بخفة عند نقاط العقد الاهتزازية يُخرج نغمات بلورية شبيهة بالفلوت. وتركيب كاتم الصوت (<em>Con Sordino</em>) على الفرس يغلف الطابع الصوتي بوشاح حريري."
+          "ar": "لمس الوتر بخفة عند نقاط العقد الاهتزازية يُخرج نغمات بلورية شبيهة بالفلوت. وتركيب كاتم الصوت (<em>Con Sordino</em>) على الفرس يغلف الطابع الصوتي بوشاح حريري.",
+          sv: "En lätt beröring vid strängens svängningsnoder lockar fram kusliga, klockliknande övertoner. En sordin på stallet (<em>con sordino</em>) beslöjar tonen till silke."
         })
       }
     ],
@@ -857,7 +913,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Arco (yaylı)",
           "uk": "Arco (смичком)",
           "ur": "Arco (کمان سے)",
-          "ar": "Arco (بالقوس)"
+          "ar": "Arco (بالقوس)",
+          sv: "Arco (med stråke)"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5",
@@ -877,7 +934,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Spiccato (seken yay)",
           "uk": "Spiccato (підстрибуючи)",
           "ur": "Spiccato (اچھلتی کمان)",
-          "ar": "Spiccato (قوس مرتد)"
+          "ar": "Spiccato (قوس مرتد)",
+          sv: "Spiccato (studsande)"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5,A4,F#4",
@@ -897,7 +955,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Tremolo (gerilim)",
           "uk": "Tremolo (напруга)",
           "ur": "Tremolo (سسپنس)",
-          "ar": "Tremolo (توتر درامي)"
+          "ar": "Tremolo (توتر درامي)",
+          sv: "Tremolo (spänning)"
         }),
         style: "strings",
         notes: "D4,F4,A4",
@@ -917,7 +976,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           "tr": "Con sordino (susturuculu)",
           "uk": "Con sordino (із судінкою)",
           "ur": "Con sordino (میوٹ کے ساتھ)",
-          "ar": "Con sordino (بكاتم الصوت)"
+          "ar": "Con sordino (بكاتم الصوت)",
+          sv: "Con sordino (dämpat)"
         }),
         style: "strings-sordino",
         notes: "D4,F#4,A4,D5",

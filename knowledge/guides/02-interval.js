@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "tr": "Rehber • Aralıklar",
     "uk": "Як це працює • Інтервали",
     "ur": "طریقہ کار • انٹرولز",
-    "ar": "كيف يعمل • المسافات الموسيقية"
+    "ar": "كيف يعمل • المسافات الموسيقية",
+    sv: "Guide • Intervall"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "tr": "Aralık çalışması nasıl işler?",
     "uk": "Як працюють вправи на інтервали",
     "ur": "انٹرولز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب المسافات الموسيقية"
+    "ar": "كيف يعمل تدريب المسافات الموسيقية",
+    sv: "Så fungerar intervallträningen"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es das eigene Modul <strong>Akkorde</strong>!)",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "tr": "Kulağını saf iki sesli uzaklıklar üzerinde keskinleştir: çıkıcı melodik, inici melodik, eşzamanlı armonik ve yaylı dem sesi üzerinde. Melodik ve dem modlarında başlangıç notası her soruda berrak bir orta bölgede değişir. (Akorlar ve çevrimler için <strong>Akorlar</strong> modülüne geç!)",
     "uk": "Тренуй розпізнавання чистих двозвуків — мелодичних висхідних, низхідних, гармонічних та інтервалів над підкладкою струнних. У мелодичних режимах і з підкладкою стартова нота щоразу змінюється у зручному середньому регістрі. (Акорди й обернення тепер в окремому модулі <strong>Акорди</strong>!)",
     "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کارڈز اور اُلٹاؤ الگ <strong>کارڈز</strong> ماڈیول میں ہیں!)",
-    "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)"
+    "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)",
+    sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)"
   }),
   sections: html({
     de: `

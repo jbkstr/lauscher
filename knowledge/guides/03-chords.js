@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "tr": "Rehber • Akorlar",
     "uk": "Як це працює • Акорди",
     "ur": "طریقہ کار • کارڈز",
-    "ar": "كيف يعمل • التآلفات"
+    "ar": "كيف يعمل • التآلفات",
+    sv: "Guide • Ackord"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "tr": "Akor çalışması nasıl işler?",
     "uk": "Як працюють вправи на акорди",
     "ur": "کارڈز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب التآلفات"
+    "ar": "كيف يعمل تدريب التآلفات",
+    sv: "Så fungerar ackordträningen"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
     "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کارڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
-    "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس."
+    "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس.",
+    sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen."
   }),
   sections: html({
     de: `

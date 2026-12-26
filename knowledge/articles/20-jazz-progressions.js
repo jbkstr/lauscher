@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Caz akor yürüyüşlerini duymak",
     "uk": "Слухання джазових послідовностей",
     "ur": "جاز پروگریشنز سننا",
-    "ar": "سماع تتابعات الجاز"
+    "ar": "سماع تتابعات الجاز",
+    sv: "Hör ackordföljder i jazz"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "ii–V–I'dan turnaround'lara ve triton ikamesine",
     "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
     "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائٹون متبادل تک",
-    "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون"
+    "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون",
+    sv: "Från ii–V–I till turnarounds och tritonussubstitution"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمنی",
-    "ar": "هارمونية الجاز"
+    "ar": "هارمونية الجاز",
+    sv: "Jazzharmonik"
   }),
   render: articleBody(html({
     de: `

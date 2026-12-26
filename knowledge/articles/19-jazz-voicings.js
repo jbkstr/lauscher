@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
     "ur": "جاز وائسنگز سننا",
-    "ar": "سماع توزيعات الجاز"
+    "ar": "سماع توزيعات الجاز",
+    sv: "Hör jazzvoicings"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
     "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
-    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق"
+    "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق",
+    sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمونی",
-    "ar": "هارمونية الجاز"
+    "ar": "هارمونية الجاز",
+    sv: "Jazzharmonik"
   }),
   render: articleBody(html({
     de: `

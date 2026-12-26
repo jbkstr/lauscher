@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "tr": "Rehber • Ritim",
     "uk": "Як це працює • Ритм",
     "ur": "طریقہ کار • ردھم",
-    "ar": "كيف يعمل • الإيقاع"
+    "ar": "كيف يعمل • الإيقاع",
+    sv: "Guide • Rytm"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "tr": "Ritim çalışması nasıl işler?",
     "uk": "Як працюють ритмічні тренування",
     "ur": "ردھم کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب الإيقاع"
+    "ar": "كيف يعمل تدريب الإيقاع",
+    sv: "Så fungerar rytmträningen"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "tr": "Nabzı ve ölçüyü, ritim diktesini, kulaktan ve notadan ritim çalmayı ve groove zamanlamasını çalış — tek çizgili dizekte ve seçtiğin tempoda (BPM).",
     "uk": "Тренуй пульс і метр, ритмічний диктант, повторення ритмів на слух і з нот та відчуття ґруву — на однолінійному стані й у зручному темпі (BPM).",
     "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
-    "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها."
+    "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
+    sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid."
   }),
   sections: html({
     de: `

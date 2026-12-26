@@ -16,7 +16,8 @@ registerArticle({
     "tr": "4 akor fenomeni",
     "uk": "Феномен 4 акордів",
     "ur": "4 کارڈز کا حیرت انگیز راز",
-    "ar": "ظاهرة التآلفات الأربعة"
+    "ar": "ظاهرة التآلفات الأربعة",
+    sv: "Fenomenet med de fyra ackorden"
   }),
   subtitle: text({
     "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
     "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
     "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کارڈز پر کیوں چلتے ہیں",
-    "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط"
+    "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط",
+    sv: "Varför hundratals hits bygger på exakt samma fyra ackord"
   }),
   tag: text({
     "de": "Kadenzen & Pop",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Kadanslar & pop",
     "uk": "Каданси й поп-музика",
     "ur": "کیڈینسز اور پاپ",
-    "ar": "القفلات والبوب"
+    "ar": "القفلات والبوب",
+    sv: "Kadenser & pop"
   }),
   render: articleBody(html({
     de: `

@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
     "uk": "Чому дорійський лад звучить як Сантана?",
     "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
-    "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟"
+    "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
+    sv: "Varför låter dorisk som Santana?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
     "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
-    "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة"
+    "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
+    sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Modlar ve ses rengi",
     "uk": "Лади й звукове забарвлення",
     "ur": "موڈز اور آواز کا رنگ",
-    "ar": "الأنماط ولون الصوت"
+    "ar": "الأنماط ولون الصوت",
+    sv: "Modus & klangfärg"
   }),
   render: articleBody(html({
     de: `

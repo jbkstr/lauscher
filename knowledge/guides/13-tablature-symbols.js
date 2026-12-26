@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "tr": "“Çalış İşaretleri” nasıl işler?",
     "uk": "Як працюють «Знаки виконання»",
     "ur": "«بجانے کی علامتیں» کیسے کام کرتی ہیں",
-    "ar": "كيف يعمل تمرين «علامات العزف»"
+    "ar": "كيف يعمل تمرين «علامات العزف»",
+    sv: "Så fungerar ”Speltecken”"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",
     "uk": "Цифри кажуть, де притискати струну. Знаки кажуть, як зіграти звук. Тут ти вивчиш обидві форми: друковану й таку, як в інтернет-табулатурах.",
     "ur": "اعداد بتاتے ہیں کہ تار کہاں دبانا ہے۔ علامتیں بتاتی ہیں کہ سُر کیسے بجایا جائے۔ یہاں آپ دونوں شکلیں سیکھتے ہیں: چھپی ہوئی، اور وہ جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
-    "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت."
+    "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
+    sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet."
   }),
   sections: html({
     de: `

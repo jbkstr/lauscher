@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "tr": "Rehber • Solfej",
     "uk": "Як це працює • Сольфеджіо",
     "ur": "طریقہ کار • سولفیج (سرگم)",
-    "ar": "كيف يعمل • الصولفيج"
+    "ar": "كيف يعمل • الصولفيج",
+    sv: "Guide • Solfège"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "tr": "Göreceli solfej (Hareketli Do) nasıl işler?",
     "uk": "Як працює функціональне сольфеджіо",
     "ur": "عملی سولفیج کیسے کام کرتا ہے",
-    "ar": "كيف يعمل الصولفيج الوظيفي"
+    "ar": "كيف يعمل الصولفيج الوظيفي",
+    sv: "Så fungerar solfègeträningen"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "tr": "Göreceli solfej (Hareketli Do), majör ve minörde göreceli kulağı inşa eder: her dereceyi (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te veya rakamlar) ton içindeki karakteristik geriliminden tanımayı öğrenirsin.",
     "uk": "Релятивне сольфеджіо (рухоме Do) формує відносний слух у мажорі та мінорі: ти вчишся впізнавати кожен ступінь ладу (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te або цифри) за його унікальним тяжінням у тональності.",
     "ur": "Movable-Do سولفیج میجر اور مائنر دونوں میں نسبتی سماعت تعمیر کرتا ہے: آپ کلید کے اندر ہر درجے (Do–Ti، Do–Re–Me–Fa–Sol–Le–Te یا نمبرز) کو اس کے مخصوص کھنچاؤ سے پہچاننا سیکھتے ہیں۔",
-    "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم."
+    "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم.",
+    sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten."
   }),
   sections: html({
     de: `

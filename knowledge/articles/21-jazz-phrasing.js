@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Caz cümleleme ve swing",
     "uk": "Джазове фразування та свінг",
     "ur": "جاز فریزنگ اور سوئنگ",
-    "ar": "صياغة الجاز والسوينغ"
+    "ar": "صياغة الجاز والسوينغ",
+    sv: "Jazzfrasering och swing"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Akor sesleri, kromatik yaklaşımlar, senkop ve düz ile swing sekizlikler",
     "uk": "Акордові звуки, хроматичні підходи, синкопи та рівні й свінгові восьмі",
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
-    "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ"
+    "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ",
+    sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Caz ve melodi",
     "uk": "Джаз і мелодія",
     "ur": "جاز اور دھن",
-    "ar": "الجاز واللحن"
+    "ar": "الجاز واللحن",
+    sv: "Jazz & melodi"
   }),
   render: articleBody(html({
     de: `

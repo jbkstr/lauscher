@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzikte hafıza ipuçları",
     "uk": "Музичні мнемоніки та підказки",
     "ur": "موسیقی کے یادداشتی جملے اور آسان گر",
-    "ar": "وسائل الحفظ الموسيقية وحيل الذاكرة"
+    "ar": "وسائل الحفظ الموسيقية وحيل الذاكرة",
+    sv: "Minnesregler för musiken"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
     "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
     "ur": "دائرہ خمس (Circle of Fifths)، نوٹیشن، کھلے تاروں، انٹرولز اور تال کے لیے مشہور یادداشتی طریقے",
-    "ar": "عبارات حفظ كلاسيكية لدائرة الخامسات وقراءة المدرج والأوتار المفتوحة والمسافات والإيقاع"
+    "ar": "عبارات حفظ كلاسيكية لدائرة الخامسات وقراءة المدرج والأوتار المفتوحة والمسافات والإيقاع",
+    sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "İpuçları & hafıza",
     "uk": "Мнемоніки & Практика",
     "ur": "یادداشت اور مشق",
-    "ar": "وسائل الحفظ والتمرين"
+    "ar": "وسائل الحفظ والتمرين",
+    sv: "Minnesknep & praktik"
   }),
   render: articleBody(html({
     de: `

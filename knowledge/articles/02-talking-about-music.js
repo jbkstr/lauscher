@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzik hakkında nasıl konuşulur?",
     "uk": "Як говорити про музику?",
     "ur": "ہم موسیقی کے بارے میں بات کیسے کریں؟",
-    "ar": "كيف نتحدث عن الموسيقى؟"
+    "ar": "كيف نتحدث عن الموسيقى؟",
+    sv: "Hur pratar man om musik?"
   }),
   subtitle: text({
     "de": "Empfindungen, Bilder & Wahrnehmung einfach teilen – ganz ohne Fachsprache",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
     "uk": "Як просто ділитися почуттями, образами та враженнями — без жодної нотної теорії",
     "ur": "بغیر تھیوری کے بھی احساسات، منظر اور تاثرات صاف لفظوں میں بانٹنا",
-    "ar": "مشاركة المشاعر والصور والانطباعات ببساطة — دون الحاجة لأي نظرية موسيقية"
+    "ar": "مشاركة المشاعر والصور والانطباعات ببساطة — دون الحاجة لأي نظرية موسيقية",
+    sv: "Beskriv känslor, bilder och intryck med enkla ord, helt utan musikteori"
   }),
   tag: text({
     "de": "Kommunikation & Hören",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Dinleme & sohbet",
     "uk": "Слухання і діалог",
     "ur": "سماعت اور گفتگو",
-    "ar": "الاستماع والحوار"
+    "ar": "الاستماع والحوار",
+    sv: "Prata & lyssna"
   }),
   render: articleBody(html({
     de: `

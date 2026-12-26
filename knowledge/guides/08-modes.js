@@ -14,7 +14,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Rehber • Diziler & Modlar",
     "uk": "Як це працює • Лади й гами",
     "ur": "طریقہ کار • اسکیلز اور موڈز",
-    "ar": "كيف يعمل • السلالم والأنماط"
+    "ar": "كيف يعمل • السلالم والأنماط",
+    sv: "Guide • Skalor & modus"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -27,7 +28,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Dizi & mod çalışması nasıl işler?",
     "uk": "Як працює тренування ладів і гам",
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب السلالم والأنماط"
+    "ar": "كيف يعمل تدريب السلالم والأنماط",
+    sv: "Så fungerar skal- & modusträningen"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -40,7 +42,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
-    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل."
+    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
+    sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under."
   }),
   sections: html({
     de: `

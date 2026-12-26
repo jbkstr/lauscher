@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
-    "ar": "حركة القشعريرة: الصغير iv → I"
+    "ar": "حركة القشعريرة: الصغير iv → I",
+    sv: "Gåshudstricket: moll-iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
-    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر"
+    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
+    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
-    "ar": "سرّ التأليف"
+    "ar": "سرّ التأليف",
+    sv: "Låtskrivarhemlighet"
   }),
   render: articleBody(html({
     de: `

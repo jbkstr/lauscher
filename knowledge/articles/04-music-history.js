@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Müzik tarihi ve dönemler",
     "uk": "Історія музики та епохи",
     "ur": "موسیقی کی تاریخ اور ادوار",
-    "ar": "تاريخ الموسيقى وعصورها"
+    "ar": "تاريخ الموسيقى وعصورها",
+    sv: "Musikhistoria & epoker"
   }),
   subtitle: text({
     "de": "Sieben Stationen vom Mittelalter bis heute mit Hörbeispielen und Werktipps",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Orta Çağ’dan bugüne yedi dönemi örneklerle dinle, yeni eserler keşfet",
     "uk": "Сім етапів від Середньовіччя до сьогодення з прикладами й творами для слухання",
     "ur": "قرونِ وسطیٰ سے آج تک سات ادوار، سننے کی مثالیں اور منتخب فن پارے",
-    "ar": "سبع محطات من العصور الوسطى إلى اليوم مع أمثلة وأعمال للاستماع"
+    "ar": "سبع محطات من العصور الوسطى إلى اليوم مع أمثلة وأعمال للاستماع",
+    sv: "Sju stationer från medeltiden till i dag, med lyssningsexempel och verk att upptäcka"
   }),
   tag: text({
     "de": "Hören & Lernen",

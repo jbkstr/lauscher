@@ -16,7 +16,8 @@ registerArticle({
     "tr": "Nashville Sayı Sistemi",
     "uk": "Система цифр Нешвілла",
     "ur": "نیش وِل نمبر سسٹم",
-    "ar": "نظام أرقام ناشفيل (Nashville Number System)"
+    "ar": "نظام أرقام ناشفيل (Nashville Number System)",
+    sv: "Nashvillesystemet"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -29,7 +30,8 @@ registerArticle({
     "tr": "Akor adları yerine rakamlar kullanarak saniyeler içinde transpoze etmek",
     "uk": "Як цифри замість назв акордів дозволяють гурту миттєво транспонувати пісню",
     "ur": "کس طرح کورڈ کے ناموں کے بجائے ہندسے پورے بینڈ کو لمحوں میں اسکیل بدلنے دیتے ہیں",
-    "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ"
+    "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ",
+    sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -42,7 +44,8 @@ registerArticle({
     "tr": "Stüdyo & pratik",
     "uk": "Студія та практика",
     "ur": "اسٹوڈیو اور مشق",
-    "ar": "الاستوديو والتطبيق"
+    "ar": "الاستوديو والتطبيق",
+    sv: "Praktik & studio"
   }),
   render: articleBody(html({
     de: `
