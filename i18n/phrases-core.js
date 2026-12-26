@@ -6128,7 +6128,7 @@ registerColocatedPhrases({
     nl: "Voortekens",
     sv: "Förtecken",
     no: "Fortegn",
-    el: "Οπλισμός"
+    el: "Αλλοιώσεις"
   },
   "Modulation": {
     es: "Modulación",

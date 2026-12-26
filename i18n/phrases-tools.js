@@ -5630,7 +5630,7 @@ registerColocatedPhrases({
     nl: "Parallelmineur",
     sv: "Tonikaparallell",
     no: "Tonikaparallell",
-    el: "Σχετ. ελάσ."
+    el: "Σχετ. τονικής"
   },
   "Subdom.-Parallele": {
     fr: "Relative sous-dom.",
@@ -5644,7 +5644,7 @@ registerColocatedPhrases({
     nl: "Supertonica",
     sv: "Subdominantparallell",
     no: "Subdominantparallell",
-    el: "Επιτονική"
+    el: "Σχετ. υποδ."
   },
   "Dominant-Parallele": {
     fr: "Relative de dominante",
@@ -5658,7 +5658,7 @@ registerColocatedPhrases({
     nl: "Mediant",
     sv: "Dominantparallell",
     no: "Dominantparallell",
-    el: "Μέση"
+    el: "Σχετ. δεσπόζ."
   },
   "Leitton-Dominante": {
     fr: "Accord sensible",

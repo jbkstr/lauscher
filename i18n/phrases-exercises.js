@@ -5190,7 +5190,7 @@ registerColocatedPhrases({
     nl: "Open",
     sv: "Öppet",
     no: "Åpen",
-    el: "Ανοιχτά"
+    el: "Εκκρεμεί"
   },
   "PERFEKT GETROFFEN!": {
     fr: "PILE DANS LE TEMPS !",
@@ -14192,13 +14192,13 @@ registerColocatedPhrases({
     fr: "Large", es: "Extremo", it: "Esterno", pl: "Skrajnie",
     uk: "Крайньо", ur: "باہر", tr: "Geniş", ar: "طرفي",
     nl: "Buiten", sv: "Ytter",
-    no: "Ytter", el: "Έξω"
+    no: "Ytter", el: "Άκρα"
   },
   "Mittel": {
     fr: "Moyen", es: "Medio", it: "Medio", pl: "Średnio",
     uk: "Середньо", ur: "درمیانی", tr: "Orta", ar: "متوسط",
     nl: "Gemiddeld", sv: "Medel",
-    no: "Middels", el: "Μέση"
+    no: "Middels", el: "Αρκετά"
   },
   "Leicht": {
     fr: "Léger", es: "Suave", it: "Leggero", pl: "Lekko",

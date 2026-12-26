@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Griechisch (el) als 14. Sprache** · Account 1 · Zweig `claude/project-thread-wqxlyx`. Fertig: Glossar freigegeben, alle App- und Wissenstexte übersetzt und eingebaut, Sprache aktiv, Schrift mit griechischen Zeichen. Fehlt: Didaktik-Prüfung, Prüfung im Browser, Pull Request.
+- **Griechisch (el) als 14. Sprache** · Account 1 · Zweig `claude/project-thread-wqxlyx`. Fertig: Glossar freigegeben, alle App- und Wissenstexte übersetzt und eingebaut, Sprache aktiv, Schrift mit griechischen Zeichen. Musikbegriffe, Tonnamen und Übungsnamen geprüft, Ansichten und Übungen im Browser geprüft. Fehlt: Pull Request nach Ja von Jens, danach Durchsicht durch jemanden mit Griechisch als Muttersprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
