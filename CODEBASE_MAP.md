@@ -40,18 +40,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5295–5461` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5462–6031` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6052 Zeilen)
+## `css/tools-exercise-layout.css` (6068 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–927` METRONOM-ANSICHT (#viewMetronome)
 - `L928–1045` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
 - `L1046–1612` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1613–2378` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2379–2469` MELODIE IM NOTENSYSTEM
-- `L2470–3558` CHROMATISCHER TUNER (#viewTuner)
-- `L3559–4134` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4135–5279` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5280–6052` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L1613–2394` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2395–2485` MELODIE IM NOTENSYSTEM
+- `L2486–3574` CHROMATISCHER TUNER (#viewTuner)
+- `L3575–4150` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4151–5295` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5296–6068` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4261 Zeilen)
 
@@ -158,9 +158,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/entry-editor.js`** (83 Z.): `stepEntrySelection` (L11), `createEntryKeyHandler` (L24), `isEntryUndoKey` (L48), `formatEntryStatusLabel` (L53), `getEntryStatusClass` (L60), `formatEntrySelectionLabel` (L65), `buildEntryStatusMarkSVG` (L76)
 - **`js/notation-entry.js`** (432 Z.): `notationBuildTitle` (L4), `evaluateNotationEntry` (L61), `renderNotationBuildStage` (L148), `syncNotationEntryControls` (L207), `syncNotationEntrySlots` (L253), `renderNotationEntryControls` (L268), `playNotationEntrySolution` (L412)
 - **`js/notation-chord-entry.js`** (106 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
-- **`js/exercises.js`** (3335 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
+- **`js/exercises.js`** (3338 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
 - **`js/glass-controls.js`** (203 Z.): `makeCapsuleLensMap` (L11), `initCapsuleLens` (L40), `initGlassRanges` (L78), `initGlassRangeDragging` (L98), `syncHeadFade` (L124), `initHeadFade` (L129), `initGlassSegments` (L190)
-- **`js/exercise-stage.js`** (1296 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L178), `initExerciseFitObserver` (L335), `announceForScreenReader` (L400), `announceFeedbackLines` (L477), `announceStageFeedback` (L491), `initAnswerFeedbackAnnouncer` (L511)
+- **`js/exercise-stage.js`** (1298 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L337), `announceForScreenReader` (L402), `announceFeedbackLines` (L479), `announceStageFeedback` (L493), `initAnswerFeedbackAnnouncer` (L513)
 - **`js/exercise-notation.js`** (1334 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L363), `handleNotationTileChoice` (L517)
 - **`js/playback.js`** (3958 Z.): `handleAnswer` (L7), `handleDefaultAnswer` (L20), `playMelodicIntervalPair` (L289), `playWrongAnswerCompareSide` (L317), `handleRhythmDictationChoice` (L480), `loadTapLatencyExtraMs` (L728), `saveTapLatencyExtraMs` (L742)
 - **`js/musical-moments.js`** (353 Z.): `getHighestMidiOfPc` (L85), `buildIntervalEchoVoicing` (L90), `buildEchoRun` (L116), `buildIntervalSuccessEcho` (L188), `pickSuccessEchoScene` (L245), `playSuccessEcho` (L291), `initSuccessEcho` (L349)

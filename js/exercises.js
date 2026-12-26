@@ -3285,7 +3285,8 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
   const { sym, name } = getWrongChoicePairLabelParts(def, fallbackKey);
   const symEl = document.createElement("span");
   symEl.className = "feedback-pair-sym";
-  symEl.textContent = sym;
+  // „↖ Früh“: Der Pfeil bleibt beim Wort
+  symEl.textContent = String(sym).replace(/^(\S) /, "$1\u00a0");
   if (def?.key && (HARMONIC_DATA.degrees[def.key] || isCadenceEndingKey(def.key))) symEl.dir = "ltr";
   el.replaceChildren(symEl);
   if (name) {
@@ -3306,6 +3307,8 @@ function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCar
     const label = getDiagBassButtonLabel(ex);
     diagBassBtn.classList.toggle("hidden", !label || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
     diagBassBtn.textContent = label;
+    // Puls, Referenzton und neutrales Rauschen stehen auch in der Referenz-Zeile: auf sehr schmalen Handys im Querformat entfällt der Knopf hier
+    diagBassBtn.classList.toggle("has-ref-twin", /^(rhythm-|prod-(tone|eq-noise)$)/.test(ex.type));
   }
   const chosenLabel = document.getElementById("diagChosenLabel");
   if (chosenLabel) {

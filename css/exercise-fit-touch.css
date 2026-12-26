@@ -4788,7 +4788,7 @@
   }
   #viewExercise:is(.fit-2, .fit-3) .tonic-ref-row #repeatToneBtn:not(.hidden) ~ .why-sound-ref-btn {
     min-width: 3.6rem;
-    max-width: 5.2rem;
+    max-width: 6.2rem;
     padding-block: 0.1rem;
     font-size: 0.6rem;
     line-height: 1.05;
