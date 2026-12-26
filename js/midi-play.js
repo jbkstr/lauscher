@@ -923,7 +923,7 @@ function syncMidiPlayStage(ex = state?.currentExercise) {
   setCentralStageMode("stage-target");
   updateStageMascot("awaiting");
   const onScreen = !(typeof isMidiConnected === "function" && isMidiConnected());
-  document.getElementById("stageSubtext").textContent = getMidiPlayModeTitle(ex.type).toUpperCase();
+  document.getElementById("stageSubtext").textContent = toAppUpperCase(getMidiPlayModeTitle(ex.type));
   document.getElementById("stageMainText").textContent = tr("Dein Einsatz", "Your turn");
 
   let instruction = "";

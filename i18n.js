@@ -186,6 +186,11 @@ function getLanguageConfig(lang = getAppLanguage()) {
   return APP_LANGUAGES[code] || APP_LANGUAGES.de;
 }
 
+/** Großschreibung nach den Regeln der App-Sprache: Griechisch ohne Akzente (ΕΛΑΣΣΟΝΑ), Türkisch mit İ. */
+function toAppUpperCase(text) {
+  return String(text).toLocaleUpperCase(getLanguageConfig().htmlLang);
+}
+
 /**
  * Registriert ein komplettes Sprachpaket (weiterhin unterstützt für optionale externe Bundles).
  */

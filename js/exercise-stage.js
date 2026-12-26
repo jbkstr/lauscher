@@ -1052,7 +1052,7 @@ function getPersonalizedCorrectStageSubtext(fallbackText) {
   const idx = correctStagePersonalizeCounter++;
   if (!name || state.exam?.active || (idx % 2 !== 0)) return fallbackText;
   const item = NAMED_CORRECT_STAGE_SUBTEXTS[Math.floor(idx / 2) % NAMED_CORRECT_STAGE_SUBTEXTS.length];
-  return tf(item.de, item.en, { name: name.toUpperCase() });
+  return tf(item.de, item.en, { name: toAppUpperCase(name) });
 }
 
 function getPersonalizedWrongStageMainText(fallbackText) {
