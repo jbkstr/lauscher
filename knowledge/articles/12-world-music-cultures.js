@@ -395,7 +395,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Comparaison audio : Accord parfait pur vs. piano tempéré (12-TET)</h4>
-          <p>Écoutez d’abord l’accord majeur acoustiquement pur (<code>4:5:6</code> — quinte <code>3:2</code>, tierce <code>5:4</code>), puis immédiatement le même accord de Do majeur au tempérament égal (12-TET). Percevez le léger frémissement dans la tierce tempérée !</p>
+          <p>Écoute d’abord l’accord majeur acoustiquement pur (<code>4:5:6</code> — quinte <code>3:2</code>, tierce <code>5:4</code>), puis immédiatement le même accord de Do majeur au tempérament égal (12-TET). Perçois le léger frémissement dans la tierce tempérée !</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Accord pur (4:5:6)</button>
             <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Tempérament égal 12-TET</button>
@@ -436,7 +436,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Atelier microtonal : Trois tierces comparées (Maqâm Rast &amp; Bayâtî)</h4>
-          <p>Comparez sur la même fondamentale une tierce majeure occidentale (<code>400 ct</code>), une tierce neutre arabe (<code>350 ct</code>) et une tierce mineure (<code>300 ct</code>) — puis écoutez une tournure en <strong>Maqâm Rast</strong> et l’inflexion typique du <strong>Maqâm Bayâtî</strong> :</p>
+          <p>Compare sur la même fondamentale une tierce majeure occidentale (<code>400 ct</code>), une tierce neutre arabe (<code>350 ct</code>) et une tierce mineure (<code>300 ct</code>) — puis écoute une tournure en <strong>Maqâm Rast</strong> et l’inflexion typique du <strong>Maqâm Bayâtî</strong> :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Majeure vs Neutre vs Mineure</button>
             <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqâm Rast (350 &amp; 1050 ct)</button>
@@ -457,7 +457,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Exemple d’écoute : Râga Bhairav sur bourdon de Tanpura (Sa–Pa)</h4>
-          <p>Portez attention à la seconde très basse (<code>Ati-Komal Re</code>) et à la détente progressive vers le repos final sur <code>Sa</code> :</p>
+          <p>Porte attention à la seconde très basse (<code>Ati-Komal Re</code>) et à la détente progressive vers le repos final sur <code>Sa</code> :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Râga Bhairav (Tanpura + intonation 22-Shruti)</button>
           </div>
@@ -495,7 +495,7 @@ registerArticle({
           <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Timeline cloche 12/8 + polyrythmie 4-vs-3</button>
         </div>
 
-        <h3>7. Quatre axes de comparaison mondiale — et ce que gagne votre oreille</h3>
+        <h3>7. Quatre axes de comparaison mondiale — et ce que gagne ton oreille</h3>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
@@ -524,7 +524,7 @@ registerArticle({
         </div>
 
         <div class="k-song-ref">
-          <strong>Ce que votre écoute y gagne :</strong> Chaque culture cultive un super-pouvoir auditif distinct. L’harmonie occidentale aiguise l’écoute des fonctions d’accords ; Maqâm et Râga affinent votre <strong>radar microtonal</strong> et votre justesse au chant ou sur instrument non fretté ; Gamelan et polyrythmie africaine libèrent du comptage rigide et ancrent le rythme dans tout le corps. Dans Lauscher, entraîner les intervalles signifie écouter des <em>relations vivantes plutôt que de simples étiquettes</em> — la clé universelle de toutes les musiques du monde.
+          <strong>Ce que ton écoute y gagne :</strong> Chaque culture cultive un super-pouvoir auditif distinct. L’harmonie occidentale aiguise l’écoute des fonctions d’accords ; Maqâm et Râga affinent ton <strong>radar microtonal</strong> et ta justesse au chant ou sur instrument non fretté ; Gamelan et polyrythmie africaine libèrent du comptage rigide et ancrent le rythme dans tout le corps. Dans Lauscher, entraîner les intervalles signifie écouter des <em>relations vivantes plutôt que de simples étiquettes</em> — la clé universelle de toutes les musiques du monde.
         </div>
       </div>
     `,

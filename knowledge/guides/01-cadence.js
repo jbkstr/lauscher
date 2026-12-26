@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
     "en": "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark. You also practice cadence endings, modulations, jazz progressions and dictation.",
-    "fr": "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation. Vous travaillez aussi les types de cadences, les modulations, les progressions jazz et les dictées.",
+    "fr": "Au lieu de deviner des accords hors contexte, tu écoutes une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifies la fonction manquante au point d’interrogation. Tu travailles aussi les types de cadences, les modulations, les progressions jazz et les dictées.",
     "es": "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación. También practicas tipos de cadencia, modulaciones, progresiones de jazz y dictados.",
     "it": "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo. Ti eserciti anche con tipi di cadenza, modulazioni, progressioni jazz e dettati.",
     "nl": "In plaats van losse akkoorden te raden, hoor je hier een complete akkoordprogressie van vier maten in context — zowel in <strong>majeur</strong> als in <strong>mineur</strong> — en bepaal je de ontbrekende harmonische functie bij het vraagteken. Daarnaast oefen je cadenssluitingen, modulaties, jazzprogressies en dictees.",
@@ -131,7 +131,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Identifying cadence endings</h3>
-      <p>Here, bars 3 and 4 are hidden. You decide <strong>how the phrase ends</strong>. <strong>Perfect cadence</strong> (<code>V → I</code>, arrived), <strong>imperfect cadence</strong> (<code>… → V</code>, open), <strong>interrupted cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with perfect and imperfect, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
+      <p>Here, bars 3 and 4 are hidden. You decide <strong>how the phrase ends</strong>. <strong>Authentic cadence</strong> (<code>V → I</code>, arrived), <strong>half cadence</strong> (<code>… → V</code>, open), <strong>deceptive cadence</strong> (<code>V → vi</code> or <code>V → VI</code>, a surprise) and <strong>plagal cadence</strong> (<code>IV → I</code> or <code>iv → i</code>, like an “Amen”). Level 1 starts with authentic and half, level 4 mixes all four with inversions and the cadential six-four. In minor you always hear the major dominant with its leading tone.</p>
 
       <h3>Identify the modulation</h3>
       <p>Four chords establish the starting key. Four more lead to a new key. From C major, the dominant key is G major, the subdominant F major and the relative A minor. From A minor the destinations are E minor, D minor and C major. The last two chords confirm the new tonic.</p>
@@ -156,7 +156,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Majeur • Cible : Mesure 4</h5>
-          <p>Les mesures 1 à 3 installent la tonalité majeure. Écoutez les quatre accords et choisissez l’harmonie manquante pour la <strong>mesure 4</strong>.</p>
+          <p>Les mesures 1 à 3 installent la tonalité majeure. Écoute les quatre accords et choisis l’harmonie manquante pour la <strong>mesure 4</strong>.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Majeur • Mesure aléatoire (1–4)</h5>
@@ -164,7 +164,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>Mineur • Cible : Mesure 4</h5>
-          <p>Les mêmes exercices en vraies tonalités mineures (ex. <code>i–iv–V</code>) : écoutez trois mesures de contexte et identifiez la 4e fonction.</p>
+          <p>Les mêmes exercices en vraies tonalités mineures (ex. <code>i–iv–V</code>) : écoute trois mesures de contexte et identifie la 4e fonction.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mineur • Mesure aléatoire (1–4)</h5>
@@ -182,16 +182,16 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Reconnaître les cadences</h3>
-      <p>Ici, les mesures 3 et 4 sont masquées. Vous déterminez <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
+      <p>Ici, les mesures 3 et 4 sont masquées. Tu détermines <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
 
       <h3>Reconnaître la modulation</h3>
       <p>Quatre accords établissent la tonalité de départ. Quatre autres mènent à la nouvelle tonalité. En do majeur, la dominante mène à sol majeur, la sous-dominante à fa majeur et la relative à la mineur. En la mineur, les destinations sont mi mineur, ré mineur et do majeur. Les deux derniers accords confirment la nouvelle tonique.</p>
 
       <h3>Autres exercices</h3>
       <ul class="article-steps-list">
-        <li><strong>Cadences et accords :</strong> Vous entendez la tonique, puis la cadence. Trouvez d’abord le type de cadence, puis les accords.</li>
-        <li><strong>Progressions jazz :</strong> Écoutez la tonique, puis la progression. Complétez les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
-        <li><strong>Dictée d’enchaînements d’accords :</strong> Notez des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
+        <li><strong>Cadences et accords :</strong> Tu entends la tonique, puis la cadence. Trouve d’abord le type de cadence, puis les accords.</li>
+        <li><strong>Progressions jazz :</strong> Écoute la tonique, puis la progression. Complète les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
+        <li><strong>Dictée d’enchaînements d’accords :</strong> Note des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
       </ul>
 
       <h3>Degrés ou fonctions ?</h3>
@@ -199,7 +199,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
 
       <div class="article-highlight-box">
         <h4>Commandes, Écoute seule &amp; Examen</h4>
-        <p>En haut de la scène, réglez <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent votre oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> font entendre les deux accords, et <strong>Écouter la basse</strong> ne joue que la basse. À l’<strong>Examen de catégorie</strong>, vous avez un seul essai par question.</p>
+        <p>En haut de la scène, règle <strong>Tonalité</strong> et <strong>Tempo (BPM)</strong>. En dessous, <strong>Tonique (I)</strong> / <strong>Tonique (i)</strong> et <strong>Réécouter l’accord</strong> ancrent ton oreille ; le bouton <strong>Boucle</strong> répète en continu et <strong>Écoute seule</strong> déroule les exercices avec révélation automatique. Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> font entendre les deux accords, et <strong>Écouter la basse</strong> ne joue que la basse. À l’<strong>Examen de catégorie</strong>, tu as un seul essai par question.</p>
       </div>
     `,
     es: `

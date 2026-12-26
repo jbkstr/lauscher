@@ -310,7 +310,7 @@ function runKnowledgeSearch(rawQuery) {
           "Keine Treffer gefunden. Probiere ein anderes Stichwort (z. B. Akkord, Intervall, EQ, Rhythmus).",
           "No matches found. Try another keyword (e.g. chord, interval, EQ, rhythm).",
           {
-            fr: "Aucun résultat. Essayez un autre mot-clé (ex. accord, intervalle, EQ, rythme).",
+            fr: "Aucun résultat. Essaie un autre mot-clé (ex. accord, intervalle, EQ, rythme).",
             es: "Sin resultados. Prueba otra palabra clave (p. ej. acorde, intervalo, EQ, ritmo).",
             it: "Nessun risultato. Prova un’altra parola chiave (es. accordo, intervallo, EQ, ritmo).", nl: "Geen resultaten gevonden. Probeer een ander trefwoord (bijv. akkoord, interval, EQ, ritme).",
             no: "Ingen treff. Prøv et annet søkeord (f.eks. akkord, intervall, EQ, rytme).",

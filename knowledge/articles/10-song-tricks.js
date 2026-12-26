@@ -356,7 +356,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Ancrages mélodiques</span>
         <h2>Reconnaître les intervalles grâce aux débuts célèbres</h2>
         <p class="article-lead">
-          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici votre antisèche ascendante :
+          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici ton antisèche ascendante :
         </p>
 
         <div class="song-cheat-grid">

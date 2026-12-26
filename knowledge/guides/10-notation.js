@@ -143,40 +143,40 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <h3>Lire les notes</h3>
       <ul class="article-steps-list">
         <li><strong>Notes seules :</strong> En clés de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Ut 3</strong>, <strong>Ut 4</strong>, en <strong>Mix de clés</strong> (alterne toutes les 3 notes avec annonce) ou sur la <strong>Grand portée</strong> (Sol + Fa réunies par une accolade), la bande colorée à gauche indique la note à jouer sur le clavier pour faire avancer la file.</li>
-        <li><strong>Lire des accords :</strong> Des triades et accords de septième empilés s’affichent sur la portée. Choisissez la bonne <strong>tuile de symbole</strong> (ex. <code>E, Em, E7, Esus4</code>) : Niveau 1 (triades en Sol), Niveau 2 (triades en Fa), Niveau 3 (renversements sur les deux clés) et Niveau 4 (tous types &amp; septièmes).</li>
+        <li><strong>Lire des accords :</strong> Des triades et accords de septième empilés s’affichent sur la portée. Choisis la bonne <strong>tuile de symbole</strong> (ex. <code>E, Em, E7, Esus4</code>) : Niveau 1 (triades en Sol), Niveau 2 (triades en Fa), Niveau 3 (renversements sur les deux clés) et Niveau 4 (tous types &amp; septièmes).</li>
         <li><strong>Lire les intervalles :</strong> Les notes se suivent pour un intervalle mélodique et se superposent pour un intervalle harmonique. Compte les deux notes. Dès le niveau 3, précise aussi la qualité. En mode aléatoire, la tonalité change après huit paires.</li>
-        <li><strong>Lecture avec armures :</strong> Lisez des phrases entières avec l’armure en début de portée.</li>
-        <li><strong>Chant à vue :</strong> Vous entendez la première note, puis vous chantez à votre propre tempo. Le micro vérifie les hauteurs.</li>
-        <li><strong>Erreurs &amp; Passer :</strong> Une mauvaise touche ou tuile est signalée comme fausse et met la file en pause, pour vérifier tranquillement la position, la clé ou le renversement. Touchez <strong>Passer</strong> pour voir la réponse et continuer.</li>
+        <li><strong>Lecture avec armures :</strong> Lis des phrases entières avec l’armure en début de portée.</li>
+        <li><strong>Chant à vue :</strong> Tu entends la première note, puis tu chantes à ton propre tempo. Le micro vérifie les hauteurs.</li>
+        <li><strong>Erreurs &amp; Passer :</strong> Une mauvaise touche ou tuile est signalée comme fausse et met la file en pause, pour vérifier tranquillement la position, la clé ou le renversement. Touche <strong>Passer</strong> pour voir la réponse et continuer.</li>
       </ul>
 
       <h3>Écrire soi-même</h3>
       <ul class="article-steps-list">
-        <li><strong>Former un intervalle :</strong> Touchez la portée pour placer la deuxième note, choisissez son altération et vérifiez.</li>
-        <li><strong>Former un accord :</strong> Placez les notes manquantes au-dessus de la basse, en position serrée. Pour modifier une note, sélectionnez-la en bas.</li>
+        <li><strong>Former un intervalle :</strong> Touche la portée pour placer la deuxième note, choisis son altération et vérifie.</li>
+        <li><strong>Former un accord :</strong> Place les notes manquantes au-dessus de la basse, en position serrée. Pour modifier une note, sélectionne-la en bas.</li>
       </ul>
 
       <h3>Dictées</h3>
       <ul class="article-steps-list">
-        <li><strong>Mélodie à trous :</strong> Écoutez toute la mélodie, choisissez un trou et placez la hauteur sur la portée. Le rythme est donné.</li>
-        <li><strong>Noter le rythme :</strong> Écrivez librement chaque mesure sur la ligne rythmique, avec valeurs, silences, points, liaisons et triolets.</li>
-        <li><strong>Dictée mélodique (libre) :</strong> Choisissez la valeur et placez la hauteur sur la portée. Ici, vous écrivez vous-même le rythme et les notes.</li>
-        <li><strong>Dictée à deux voix :</strong> Deux voix résonnent ensemble. Au début, vous en notez une, plus tard les deux.</li>
+        <li><strong>Mélodie à trous :</strong> Écoute toute la mélodie, choisis un trou et place la hauteur sur la portée. Le rythme est donné.</li>
+        <li><strong>Noter le rythme :</strong> Écris librement chaque mesure sur la ligne rythmique, avec valeurs, silences, points, liaisons et triolets.</li>
+        <li><strong>Dictée mélodique (libre) :</strong> Choisis la valeur et place la hauteur sur la portée. Ici, tu écris toi-même le rythme et les notes.</li>
+        <li><strong>Dictée à deux voix :</strong> Deux voix résonnent ensemble. Au début, tu en notes une, plus tard les deux.</li>
       </ul>
 
       <h3>Théorie musicale et tablature</h3>
       <ul class="article-steps-list">
-        <li><strong>Identifier la tonalité :</strong> Lisez la tonalité d’après l’armure. Une même armure peut correspondre au majeur ou au mineur.</li>
+        <li><strong>Identifier la tonalité :</strong> Lis la tonalité d’après l’armure. Une même armure peut correspondre au majeur ou au mineur.</li>
         <li><strong>Identifier la gamme :</strong> Les demi-tons révèlent le type.</li>
         <li><strong>Lire la mesure :</strong> Chaque crochet indique un temps. Le 2/2 (alla breve) se bat à deux temps à la blanche, le 4/4 à quatre temps à la noire.</li>
-        <li><strong>Symboles &amp; indications :</strong> Nuances, tempo, articulation, ornements et signes de parcours comme <strong>Segno</strong> et <strong>Coda</strong>. Pour les retrouver, ouvrez <strong>Signes &amp; indications</strong> dans l’espace Savoir, avec exemples sonores.</li>
-        <li><strong>Tablature :</strong> Lisez chiffres et accords pour guitare et basse, placez des doigtés et notez des phrases à l’oreille. La tablature a ses propres modes d’emploi.</li>
+        <li><strong>Symboles &amp; indications :</strong> Nuances, tempo, articulation, ornements et signes de parcours comme <strong>Segno</strong> et <strong>Coda</strong>. Pour les retrouver, ouvre <strong>Signes &amp; indications</strong> dans l’espace Savoir, avec exemples sonores.</li>
+        <li><strong>Tablature :</strong> Lis chiffres et accords pour guitare et basse, place des doigtés et note des phrases à l’oreille. La tablature a ses propres modes d’emploi.</li>
       </ul>
 
       <h3>Niveaux &amp; Armures</h3>
       <ul class="article-steps-list">
         <li><strong>Notes seules :</strong> Niveau 1 (5 lignes &amp; 4 interlignes), Niveau 2 (<code>±2 lignes suppl.</code>), Niveau 3 (<code>±3 lignes suppl.</code>) et Niveau 4 avec dièses/bémols (<code>♯</code>/<code>♭</code>) ou <strong>bécarres (<code>♮</code>)</strong> lorsqu’une armure est active — en notation internationale ou allemande.</li>
-        <li><strong>Armures (1–6 ♯/♭) :</strong> Sélectionnez une tonalité précise ou un groupe tournant (Facile, Intermédiaire, Toutes) sur la page Notation ou via <strong>Tonalité</strong> en cours d’exercice.</li>
+        <li><strong>Armures (1–6 ♯/♭) :</strong> Sélectionne une tonalité précise ou un groupe tournant (Facile, Intermédiaire, Toutes) sur la page Notation ou via <strong>Tonalité</strong> en cours d’exercice.</li>
       </ul>
 
       <div class="article-highlight-box">

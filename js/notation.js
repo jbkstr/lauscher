@@ -1862,8 +1862,8 @@ function getChordInversionLevelShortLabels() {
 /** Kurzbezeichnungen der Schlussarten-Stufen (Kopfzeile, Mixe, Hausaufgaben) */
 function getCadenceEndingLevelShortLabels() {
   return {
-    1: tr("Ganz- & Halbschluss", "Perfect & imperfect"),
-    2: tr("+ Trugschluss", "+ Interrupted"),
+    1: tr("Ganz- & Halbschluss", "Authentic & half"),
+    2: tr("+ Trugschluss", "+ Deceptive"),
     3: tr("Alle vier", "All four"),
     4: tr("Mit Umkehrungen", "With inversions")
   };

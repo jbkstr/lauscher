@@ -44,7 +44,9 @@
         "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
         "examples": ["Si♭ majeur", "Si majeur", "Fa♯ mineur", "La mineur"]
       },
-      "tone": "tutoiement (tu), calme, encourageant, naturel",
+      "tone": "tutoiement (tu) partout, y compris réglages, aide et textes de savoir ; calme, encourageant, naturel",
+      "avoid": ["vous", "votre", "vos", "*ez"],
+      "allow": ["\\b(chez|assez|nez|rez|des prez|rendez-vous)\\b", "vous dirai-je"],
       "brand": "Lauscher / Lauschebär",
       "notes": "In den Quellen normale Leerzeichen vor : ; ! ? » und nach « schreiben – applyFrenchTypography (i18n.js) setzt zentral U+202F."
     },
@@ -2759,11 +2761,13 @@
         "ar": "القفلة التامة"
       },
       "variants": {
-        "en": ["perfect cadence"],
         "nl": ["volkomen cadens"]
       },
+      "avoid": {
+        "en": ["perfect cadence*"]
+      },
       "exceptions": {
-        "en": "Die Schlussarten-Übung nutzt derzeit die britischen Namen (perfect, imperfect, interrupted), das Wissen die amerikanischen."
+        "en": "Amerikanische Namen in der ganzen App: authentic, half, deceptive, plagal."
       }
     },
     "music.half_cadence": {
@@ -2784,10 +2788,8 @@
         "ur": "نصف کیڈنس",
         "ar": "نصف قفلة"
       },
-      "variants": {
-        "en": ["imperfect cadence"]
-      },
       "avoid": {
+        "en": ["imperfect cadence*"],
         "fr": ["cadence imparfaite"]
       }
     },
@@ -2810,12 +2812,12 @@
         "ar": "القفلة الخادعة"
       },
       "variants": {
-        "en": ["interrupted cadence"],
         "ur": ["دھوکا دہی کیڈنس"],
         "ar": ["القفلة المخادعة"],
         "tr": ["kırık kadans"]
       },
       "avoid": {
+        "en": ["interrupted cadence*"],
         "sv": ["vilseledande kadens*"],
         "no": ["villedende kadens*"],
         "nl": ["valse cadens*"]

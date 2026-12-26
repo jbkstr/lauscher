@@ -3387,7 +3387,7 @@ const NOTATION_TERMS_I18N = {
     desc: {
       de: "Generalpause (G.P.): Das gesamte Ensemble schweigt gleichzeitig. „tacet“ heißt, dass dein Instrument für einen ganzen Satz oder Abschnitt komplett pausiert.",
       en: "General pause (G.P.): the entire ensemble falls completely silent. “tacet” means your instrument does not play for an entire movement or section.",
-      fr: "Pause générale (G.P.) : tout l’ensemble se tait. « tacet » signifie que votre instrument ne joue pas pendant toute une section.",
+      fr: "Pause générale (G.P.) : tout l’ensemble se tait. « tacet » signifie que ton instrument ne joue pas pendant toute une section.",
       es: "Pausa general (G.P.): todo el conjunto guarda silencio. «tacet» indica que tu instrumento no toca en todo un movimiento.",
       it: "Pausa generale (G.P.): tace tutto l’organico. «tacet» indica che il tuo strumento non suona per un’intera sezione.",
       nl: "Generale pauze (G.P.): het hele ensemble zwijgt tegelijkertijd. “tacet” betekent dat jouw instrument een heel deel of een hele sectie helemaal stil is.",

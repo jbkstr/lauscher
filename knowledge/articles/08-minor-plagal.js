@@ -117,16 +117,16 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Couleur harmonique</span>
         <h2>Le changement d’accord le plus touchant de la pop ?</h2>
         <p class="article-lead">
-          Imaginez un après-midi d’été ensoleillé (Tonique majeure <strong>I</strong>), un nuage clair qui passe (Sous-dominante <strong>IV</strong>) — puis l’instant d’après une lumière dorée et nostalgique juste avant que le soleil ne revienne.
+          Imagine un après-midi d’été ensoleillé (Tonique majeure <strong>I</strong>), un nuage clair qui passe (Sous-dominante <strong>IV</strong>) — puis l’instant d’après une lumière dorée et nostalgique juste avant que le soleil ne revienne.
         </p>
 
         <h3>Que se passe-t-il dans IV → iv → I ?</h3>
         <p>
-          En Do majeur, la sous-dominante est un <strong>Fa majeur (Fa – La – Do)</strong>. Abaissez sa tierce <strong>La</strong> d’un demi-ton vers <strong>Lab</strong> et l’accord devient <strong>Fa mineur (iv)</strong>. Ce <strong>Lab</strong> emprunté au mode de Do mineur glisse ensuite tout naturellement vers <strong>Sol</strong> sur la tonique (dessinant une ligne chromatique soyeuse : <strong>La → Lab → Sol</strong>).
+          En Do majeur, la sous-dominante est un <strong>Fa majeur (Fa – La – Do)</strong>. Abaisse sa tierce <strong>La</strong> d’un demi-ton vers <strong>Lab</strong> et l’accord devient <strong>Fa mineur (iv)</strong>. Ce <strong>Lab</strong> emprunté au mode de Do mineur glisse ensuite tout naturellement vers <strong>Sol</strong> sur la tonique (dessinant une ligne chromatique soyeuse : <strong>La → Lab → Sol</strong>).
         </p>
 
         <div class="article-highlight-box">
-          <h4>Écoutez la comparaison directe :</h4>
+          <h4>Écoute la comparaison directe :</h4>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="plagal-major">▶ Classique : Do – Fa – Do</button>
             <button class="btn-tool" data-play-custom="plagal-minor">▶ Touche mineure : Do – Fa – Fam – Do</button>

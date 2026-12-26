@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt | [114](https://github.com/jbkstr/lauscher/pull/114) |
+| 26.12.2026 | Account 1 | Glossar bereit für Sprachen ohne Leerzeichen, 128 statt 67 Begriffe, Tonnamen je Verwendung, automatischer Abgleich mit den App-Texten (`glossary.py --audit`), Texte auf Urdu, Französisch, Spanisch, Polnisch, Türkisch, Ukrainisch und Niederländisch berichtigt, Französisch duzt überall, Schlussarten auf Englisch einheitlich amerikanisch | [114](https://github.com/jbkstr/lauscher/pull/114) |
 | 26.12.2026 | Account 1 | Klares Kreispfeil-Icon für „Nochmal hören“ und die anderen Wiederholen-Knöpfe in den Einführungen (Register-Icon `ui-replay`) | [115](https://github.com/jbkstr/lauscher/pull/115) |
 | 26.12.2026 | Gemini | Verbindliches Musik- und UI-Glossar (`i18n/glossary.json`, 13 Sprachen, 67 Begriffe) samt `scripts/glossary.py`, Tests und Anbindung an `context.py`, Batch- und Prüfskripte | [113](https://github.com/jbkstr/lauscher/pull/113) |
 | 26.12.2026 | Account 1 | Norwegisch musikdidaktisch geprüft (Fachbegriffe, Tonnamen, Übungsnamen), je 418 fehlende Texte auf Norwegisch und Niederländisch ergänzt, `check-project.py` meldet solche Lücken jetzt | [112](https://github.com/jbkstr/lauscher/pull/112) |
@@ -37,8 +37,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
-- [ ] Französisch: rund 146 Texte siezen, vorgesehen ist Du
-- [ ] Englisch: Schlussarten heißen in den Übungen britisch (perfect, imperfect, interrupted), im Wissen amerikanisch
 - [ ] Japanisch: Sprachprofil und Begriffe als Entwurf im Glossar anlegen und abstimmen
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.

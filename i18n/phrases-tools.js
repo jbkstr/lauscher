@@ -187,7 +187,7 @@ registerColocatedPhrases({
     nl: "Ademsteun, middenrifimpulsen, klinkers op één lijn en zuivere koorklank"
   },
   "Auf einem liegenden Ton weich von dunklem U bis hellem I übergehen, ohne dass der Klang abreißt.": {
-    fr: "Passez en douceur du Ou sombre au I lumineux sur une tenue régulière sans couper le son.",
+    fr: "Passe en douceur du Ou sombre au I lumineux sur une tenue régulière sans couper le son.",
     es: "Pasa con suavidad de la U oscura a la I luminosa en una nota tenida regular, sin cortar el sonido.",
     it: "Su una nota tenuta, passa con morbidezza da una U scura a una I luminosa senza spezzare il suono.",
     pl: "Na jednej stałej nucie przechodź płynnie od ciemnego U do jasnego I bez przerywania strumienia dźwięku.",
@@ -301,7 +301,7 @@ registerColocatedPhrases({
     no: "EQ-heving i rosa støy"
   },
   "Einatmen": {
-    fr: "Inspirez",
+    fr: "Inspire",
     es: "Inspira",
     it: "Inspira",
     pl: "Wdech",
@@ -403,7 +403,7 @@ registerColocatedPhrases({
     no: "Puls"
   },
   "Jede Stimme rastet nacheinander in den reinen Schlussakkord ein – ruhig lauschen und einschwingen.": {
-    fr: "Chaque pupitre entre tour à tour dans l’accord final — écoutez et fondez votre timbre dans l’accord.",
+    fr: "Chaque pupitre entre tour à tour dans l’accord final — écoute et fonds ton timbre dans l’accord.",
     es: "Cada cuerda entra por turnos en el acorde final: escucha y funde tu timbre en el acorde.",
     it: "Ogni sezione entra una dopo l’altra nell’accordo finale: ascolta con calma e fondi la tua voce.",
     pl: "Kolejne głosy płynnie dołączają do czystego akordu końcowego — słuchaj i wtop się w harmonię.",
@@ -442,7 +442,7 @@ registerColocatedPhrases({
     nl: "Compacte warming-up (ca. 3 min.)"
   },
   "Kopfklang behutsam in die entspannte Mittellage mitnehmen und weich abrunden.": {
-    fr: "Ramenez doucement la résonance de tête vers le médium détendu.",
+    fr: "Ramène doucement la résonance de tête vers le médium détendu.",
     es: "Lleva suavemente la resonancia de cabeza al registro medio relajado.",
     it: "Porta dolcemente la risonanza di testa nel registro medio rilassato, arrotondando il suono.",
     pl: "Przenieś lekki rezonans głowowy w dół do swobodnego rejestru średniego.",
@@ -468,7 +468,7 @@ registerColocatedPhrases({
     nl: "Kort zacht en open vasthouden"
   },
   "Kurze, federnde Bauchimpulse im Puls setzen – zwischen den Takten locker einatmen.": {
-    fr: "Impulsions courtes et toniques du diaphragme en rythme — reprenez l’air librement entre les mesures.",
+    fr: "Impulsions courtes et toniques du diaphragme en rythme — reprends l’air librement entre les mesures.",
     es: "Impulsos cortos y enérgicos del diafragma a ritmo: toma aire libremente entre compases.",
     it: "Dai brevi impulsi elastici dal diaframma a tempo e inspira liberamente tra una battuta e l’altra.",
     pl: "Krótkie, sprężyste impulsy przepony w pulsie — między taktami swobodnie dobieraj oddech.",
@@ -507,7 +507,7 @@ registerColocatedPhrases({
     nl: "Registerovergang (dalend)"
   },
   "Leicht und präzise aus dem Zwerchfell abfedern – oben offen und ohne Druck klingen.": {
-    fr: "Rebondissez avec légèreté depuis le diaphragme — laissez l’octave aiguë s’ouvrir sans forcer.",
+    fr: "Rebondis avec légèreté depuis le diaphragme — laisse l’octave aiguë s’ouvrir sans forcer.",
     es: "Rebota con ligereza desde el diafragma: deja que la octava aguda se abra sin forzar.",
     it: "Rimbalza con leggerezza e precisione dal diaframma: lascia aprire l’acuto senza spingere.",
     pl: "Odbijaj lekko i precyzyjnie z przepony — góra ma brzmieć swobodnie, bez ucisku.",
@@ -546,7 +546,7 @@ registerColocatedPhrases({
     nl: "Ma – Mee – Mie – Mo – Moe"
   },
   "Mit einem sanften Seufzer von oben weich durch das Register gleiten – Kiefer bleibt locker.": {
-    fr: "Glissez doucement de haut en bas comme un soupir détendu — mâchoire souple.",
+    fr: "Glisse doucement de haut en bas comme un soupir détendu — mâchoire souple.",
     es: "Deslízate suavemente de arriba abajo como un suspiro relajado, con la mandíbula suelta.",
     it: "Scivola dolcemente dall’alto verso il basso come un sospiro, mantenendo la mandibola rilassata.",
     pl: "Ześlizgnij się miękko od góry jak ciche westchnienie — żuchwa pozostaje rozluźniona.",
@@ -702,7 +702,7 @@ registerColocatedPhrases({
     nl: "SATB-koorklank & slotcadens"
   },
   "Schultern entspannt lassen – sanft in den Bauch einatmen und gleichmäßig auf ffff/ssss ausströmen.": {
-    fr: "Relâchez les épaules — inspirez doucement dans le ventre et expirez régulièrement sur ffff/ssss.",
+    fr: "Relâche les épaules — inspire doucement dans le ventre et expire régulièrement sur ffff/ssss.",
     es: "Relaja los hombros: inspira suavemente hacia el vientre y espira de forma regular con ffff/ssss.",
     it: "Tieni le spalle rilassate: inspira dolcemente nella pancia ed espira in modo uniforme su ffff/ssss.",
     pl: "Rozluźnij ramiona — weź spokojny wdech przeponą i wypuszczaj równo na ffff/ssss.",
@@ -780,7 +780,7 @@ registerColocatedPhrases({
     nl: "Oe → O → A → E → Ie"
   },
   "Viel Freude beim Singen und Musizieren! Tippe unten auf Starten für eine neue Runde.": {
-    fr: "Bonne répétition et belle musique ! Touchez ci-dessous pour recommencer quand vous voulez.",
+    fr: "Bonne répétition et belle musique ! Touche ci-dessous pour recommencer quand tu veux.",
     es: "¡Buen ensayo y que disfrutes la música! Toca abajo para empezar de nuevo cuando quieras.",
     it: "Buon canto e buona musica! Tocca Avvia qui sotto per un nuovo giro.",
     pl: "Miłego śpiewania i grania! Naciśnij „Rozpocznij” poniżej, aby powtórzyć serię.",
@@ -806,7 +806,7 @@ registerColocatedPhrases({
     nl: "Klinkerwandeling (koorklank)"
   },
   "Vokale auf demselben Stimmstrom verbinden, bei jedem Halbton frisch nach oben denken.": {
-    fr: "Liez les voyelles sur un souffle continu ; pensez vers le haut à chaque demi-ton.",
+    fr: "Lie les voyelles sur un souffle continu ; pense vers le haut à chaque demi-ton.",
     es: "Liga las vocales con un aire continuo; piensa hacia arriba en cada semitono.",
     it: "Collega le vocali sullo stesso flusso di fiato, pensando sempre verso l’alto a ogni semitono.",
     pl: "Łącz samogłoski na jednym strumieniu powietrza; z każdym półtonem myśl lekko do góry.",
@@ -819,7 +819,7 @@ registerColocatedPhrases({
     nl: "Verbind de klinkers op dezelfde ademstroom en denk bij elke halve toon opnieuw licht omhoog."
   },
   "Weich nach vorne an die Lippen summen oder locker blubbern lassen (SOVT).": {
-    fr: "Fredonnez doucement vers les lèvres ou faites vibrer les lèvres sans effort (SOVT).",
+    fr: "Fredonne doucement vers les lèvres ou fais vibrer les lèvres sans effort (SOVT).",
     es: "Tararea suavemente hacia los labios o haz vibrar los labios sin esfuerzo (SOVT).",
     it: "Canta a bocca chiusa portando il suono in avanti sulle labbra oppure fai un trillo labiale leggero (SOVT).",
     pl: "Nuć miękko do przodu w usta albo rozluźnij wargi lekkim „brrrr” (SOVT).",
@@ -990,7 +990,7 @@ registerColocatedPhrases({
     nl: "La – la / Do – Re – Mi"
   },
   "Gleichmäßig legato über die ganze Oktave singen – die Halbtonschritte 3–4 und 7–8 bewusst hoch denken.": {
-    fr: "Chantez en legato régulier sur toute l’octave — pensez les demi-tons 3–4 et 7–8 bien hauts.",
+    fr: "Chante en legato régulier sur toute l’octave — pense les demi-tons 3–4 et 7–8 bien hauts.",
     es: "Canta en legato regular toda la octava; piensa bien altos los semitonos 3–4 y 7–8.",
     it: "Canta in legato uniforme per tutta l’ottava, pensando bene in alto i semitoni 3–4 e 7–8.",
     pl: "Śpiewaj płynnie legato przez całą oktawę — półtony 3–4 i 7–8 intonuj lekko w górę.",
@@ -1029,7 +1029,7 @@ registerColocatedPhrases({
     nl: "Na – na – na"
   },
   "Weiche Moll-Farbe halten – auf die kleine Terz (♭3) und die entspannten Stufen ♭6 und ♭7 achten.": {
-    fr: "Gardez une couleur mineure douce — soignez la tierce mineure (♭3) et les degrés ♭6 et ♭7 détendus.",
+    fr: "Garde une couleur mineure douce — soigne la tierce mineure (♭3) et les degrés ♭6 et ♭7 détendus.",
     es: "Mantén un color menor suave; cuida la tercera menor (♭3) y los grados ♭6 y ♭7 relajados.",
     it: "Mantieni un colore minore morbido: cura la terza minore (♭3) e i gradi ♭6 e ♭7 distesi.",
     pl: "Utrzymuj miękką barwę molową — pilnuj tercji małej (♭3) oraz swobodnych stopni ♭6 i ♭7.",
@@ -1068,7 +1068,7 @@ registerColocatedPhrases({
     nl: "Ma – ma – ma"
   },
   "Zwischen ♭6 und erhöhter 7. Stufe sauber spannen – der Leitton (7) zieht eng zur Oktave.": {
-    fr: "Tendez proprement l’intervalle entre ♭6 et la 7e haussée — la sensible (7) attire vers l’octave.",
+    fr: "Tends proprement l’intervalle entre ♭6 et la 7e haussée — la sensible (7) attire vers l’octave.",
     es: "Afina con precisión el salto entre ♭6 y el 7.º grado alterado; la sensible (7) tira hacia la octava.",
     it: "Intona con precisione il salto tra ♭6 e il 7° grado alterato: la sensibile (7) tende verso l’ottava.",
     pl: "Czysto rozepnij krok między ♭6 a podwyższonym 7. stopniem — dźwięk prowadzący (7) ciąży do oktawy.",
@@ -1107,7 +1107,7 @@ registerColocatedPhrases({
     nl: "La – lee – lie – lo"
   },
   "Aufwärts mit hoher 6. und 7. Stufe fließend öffnen, abwärts weich über ♭7 und ♭6 natürlich zurückkehren.": {
-    fr: "Ouvrez fluidement en montant avec les 6e et 7e haussées, puis redescendez en mineur naturel par ♭7 et ♭6.",
+    fr: "Ouvre fluidement en montant avec les 6e et 7e haussées, puis redescends en mineur naturel par ♭7 et ♭6.",
     es: "Sube con fluidez con 6.º y 7.º grados altos y desciende con suavidad en menor natural por ♭7 y ♭6.",
     it: "Salendo apri con fluidità il 6° e 7° grado alzati; scendendo rientra dolcemente in minore naturale su ♭7 e ♭6.",
     pl: "W górę otwieraj płynnie z podwyższonym 6. i 7. stopniem, w dół wracaj naturalnie przez ♭7 i ♭6.",
@@ -1338,7 +1338,7 @@ registerColocatedPhrases({
     no: "Varighet"
   },
   "Deine Eingabe: {ch}": {
-    fr: "Votre saisie : {ch}",
+    fr: "Ta saisie : {ch}",
     es: "Tu respuesta: {ch}",
     it: "La tua risposta: {ch}",
     pl: "Twój wybór: {ch}",
@@ -1351,7 +1351,7 @@ registerColocatedPhrases({
     no: "Ditt svar: {ch}"
   },
   "Deine Wahl:": {
-    fr: "Votre choix :",
+    fr: "Ton choix :",
     es: "Tu elección:",
     it: "La tua scelta:",
     pl: "Twój wybór:",
@@ -1374,7 +1374,7 @@ registerColocatedPhrases({
     ar: "التفاصيل والصوت ‹"
   },
   "Dranbleiben lohnt sich": {
-    fr: "Persévérez !",
+    fr: "Persévère !",
     es: "¡Persevera!",
     it: "Insisti, ne vale la pena!",
     pl: "Warto ćwiczyć dalej",
@@ -1543,7 +1543,7 @@ registerColocatedPhrases({
     no: "Isolerte frekvenser"
   },
   "Jede Prüfung schärft dein Ohr – vergleiche deine Antworten jetzt direkt in der Hör-Rückschau!": {
-    fr: "Chaque examen affine votre oreille — comparez vos réponses directement dans la revue audio !",
+    fr: "Chaque examen affine ton oreille — compare tes réponses directement dans la revue audio !",
     es: "Cada examen afina tu oído: ¡compara tus respuestas directamente en el repaso sonoro!",
     it: "Ogni esame affina il tuo orecchio: confronta subito le tue risposte nel riepilogo audio!",
     pl: "Każdy egzamin wyostrza słuch — porównaj swoje odpowiedzi w odsłuchu poniżej!",
@@ -1673,7 +1673,7 @@ registerColocatedPhrases({
     no: "Ny bestenotering!"
   },
   "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.": {
-    fr: "Aucun examen passé pour l’instant. Ouvrez une catégorie sur l’accueil et choisissez « Passer l’examen de la catégorie ».",
+    fr: "Aucun examen passé pour l’instant. Ouvre une catégorie sur l’accueil et choisis « Passer l’examen de la catégorie ».",
     es: "Aún no has hecho ningún examen. Abre una categoría en el inicio y elige «Hacer el examen de la categoría».",
     it: "Non hai ancora sostenuto alcun esame. Apri una categoria nella schermata Home e scegli «Sostieni esame della categoria».",
     pl: "Brak ukończonych egzaminów. Otwórz kategorię na ekranie głównym i wybierz „Zdaj egzamin z kategorii”.",
@@ -2221,7 +2221,7 @@ registerColocatedPhrases({
     no: "Tilbakemelding"
   },
   "Sehr starke Trefferquote! Hör dir in der Rückschau kurz die wenigen Wackler im Vergleich an.": {
-    fr: "Très beau score ! Réécoutez brièvement les quelques écarts dans la revue.",
+    fr: "Très beau score ! Réécoute brièvement les quelques écarts dans la revue.",
     es: "¡Muy buena puntuación! Vuelve a escuchar brevemente las pocas diferencias en el repaso.",
     it: "Ottimo punteggio! Riascolta brevemente nel riepilogo le poche incertezze a confronto.",
     pl: "Świetny wynik! Odsłuchaj w przeglądzie te nieliczne potknięcia, aby je porównać.",
@@ -2260,7 +2260,7 @@ registerColocatedPhrases({
     no: "Umiddelbar tilbakemelding"
   },
   "Souveränes Gehör! Du erkennst selbst feine Details ruhig und treffsicher.": {
-    fr: "Oreille souveraine ! Vous percevez même les nuances fines avec assurance.",
+    fr: "Oreille souveraine ! Tu perçois même les nuances fines avec assurance.",
     es: "¡Oído soberano! Percibes con seguridad incluso los matices finos.",
     it: "Orecchio sicuro! Riconosci anche le sfumature più sottili con calma e precisione.",
     pl: "Pewny i wyrobiony słuch! Bez trudu wyłapujesz nawet subtelne detale.",
@@ -2377,7 +2377,7 @@ registerColocatedPhrases({
     no: "Avspillingsgrense"
   },
   "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.": {
-    fr: "Limite de réécoute atteinte — sélectionnez votre réponse.",
+    fr: "Limite de réécoute atteinte — sélectionne ta réponse.",
     es: "Límite de repeticiones alcanzado: elige tu respuesta.",
     it: "Limite di riascolti raggiunto: scegli ora la tua risposta.",
     pl: "Wykorzystano limit powtórzeń — wybierz teraz odpowiedź.",
@@ -2985,7 +2985,7 @@ registerColocatedPhrases({
     no: "Fri toneart & modi"
   },
   "Prüfe deine selbst gewählte Tonart, Skala/Kirchentonart & Tonleiter-Ausschnitt unter Prüfungsbedingungen": {
-    fr: "Testez la tonalité, la gamme/le mode et l’étendue de votre choix en conditions d’examen",
+    fr: "Teste la tonalité, la gamme/le mode et l’étendue de ton choix en conditions d’examen",
     es: "Pon a prueba la tonalidad, la escala/modo y el rango elegidos en condiciones de examen",
     it: "Metti alla prova tonalità, scala/modo ed estensione scelti da te in condizioni d’esame",
     pl: "Sprawdź wybraną przez siebie tonację, skalę/modus i zakres w warunkach egzaminu",
@@ -3323,7 +3323,7 @@ registerColocatedPhrases({
     nl: "De vragen wisselen tussen majeur- (I–vi–IV–V) & mineurtoonsoorten (i–VI–iv–V)"
   },
   "Prüfe deine selbst gewählte Dur- oder Moll-Tonart, Tonraum & Oktave unter Prüfungsbedingungen": {
-    fr: "Testez la tonalité majeure ou mineure, l’étendue et l’octave choisies en conditions d’examen",
+    fr: "Teste la tonalité majeure ou mineure, l’étendue et l’octave choisies en conditions d’examen",
     es: "Pon a prueba la tonalidad mayor o menor, el rango y la octava elegidos en condiciones de examen",
     it: "Metti alla prova la tonalità maggiore o minore, l’estensione e l’ottava scelte in condizioni d’esame",
     pl: "Sprawdź wybraną tonację dur lub moll, zakres i oktawę w warunkach egzaminu",
@@ -3466,7 +3466,7 @@ registerColocatedPhrases({
     no: "■ Stopp metronom"
   },
   "Weiter tippen …": {
-    fr: "Continuez à taper…",
+    fr: "Continue à taper…",
     es: "Sigue marcando…",
     it: "Continua a battere …",
     pl: "Stukaj dalej…",
@@ -3531,7 +3531,7 @@ registerColocatedPhrases({
     no: "Taktslag {n}: {state} (trykk for å endre)"
   },
   "Noch keine Profile gespeichert. Lege oben ein eigenes Metronom-Preset ab!": {
-    fr: "Aucun profil enregistré. Créez votre préréglage de métronome ci-dessus !",
+    fr: "Aucun profil enregistré. Crée ton préréglage de métronome ci-dessus !",
     es: "No hay perfiles guardados. ¡Crea arriba tu preajuste de metrónomo!",
     it: "Nessun profilo salvato. Crea in alto il tuo preset per il metronomo!",
     pl: "Brak zapisanych profili. Zapisz własny preset metronomu powyżej!",
@@ -3687,7 +3687,7 @@ registerColocatedPhrases({
     no: "Starter mikrofon …"
   },
   "Spiel oder sing einen Ton …": {
-    fr: "Jouez ou chantez une note …",
+    fr: "Joue ou chante une note …",
     es: "Toca o canta una nota…",
     it: "Suona o canta una nota …",
     pl: "Zagraj lub zaśpiewaj dźwięk …",
@@ -3700,7 +3700,7 @@ registerColocatedPhrases({
     no: "Spill eller syng en tone …"
   },
   "Mikrofon-Zugriff verweigert – bitte in den Browser- bzw. App-Einstellungen erlauben.": {
-    fr: "Accès au micro refusé – autorisez-le dans les réglages du navigateur ou de l’app.",
+    fr: "Accès au micro refusé – autorise-le dans les réglages du navigateur ou de l’app.",
     es: "Acceso al micrófono denegado: permítelo en los ajustes del navegador o de la app.",
     it: "Accesso al microfono negato – consentilo nelle impostazioni del browser o dell’app.",
     pl: "Odmówiono dostępu do mikrofonu – zezwól w ustawieniach przeglądarki lub aplikacji.",
@@ -3778,7 +3778,7 @@ registerColocatedPhrases({
     no: "Rent stemt!"
   },
   "Zu tief – etwas höher stimmen": {
-    fr: "Trop bas – accordez un peu plus haut",
+    fr: "Trop bas – accorde un peu plus haut",
     es: "Demasiado grave: sube un poco la afinación",
     it: "Troppo calante – accorda un po’ più alto",
     pl: "Za nisko – podciągnij odrobinę",
@@ -3791,7 +3791,7 @@ registerColocatedPhrases({
     no: "For lavt – stem litt høyere"
   },
   "Zu hoch – etwas tiefer stimmen": {
-    fr: "Trop haut – accordez un peu plus bas",
+    fr: "Trop haut – accorde un peu plus bas",
     es: "Demasiado agudo: baja un poco la afinación",
     it: "Troppo crescente – accorda un po’ più basso",
     pl: "Za wysoko – opuść odrobinę",
@@ -3804,7 +3804,7 @@ registerColocatedPhrases({
     no: "For høyt – stem litt lavere"
   },
   "Fast da – Ton ruhig halten …": {
-    fr: "Presque – tenez la note …",
+    fr: "Presque – tiens la note …",
     es: "Casi: mantén la nota…",
     it: "Quasi perfetto – tieni la nota stabile …",
     pl: "Prawie – trzymaj dźwięk równo …",
@@ -3830,7 +3830,7 @@ registerColocatedPhrases({
     no: "Merk: Mikrofonen fungerer bare via HTTPS eller http://localhost – på file:// eller ukryptert lokalnett-HTTP blokkerer nettlesere tilgangen."
   },
   "Bluetooth-Mikrofon aktiv – für genaueres Stimmen besser das interne Mikrofon nutzen.": {
-    fr: "Micro Bluetooth actif – utilisez plutôt le micro interne pour un accordage plus précis.",
+    fr: "Micro Bluetooth actif – utilise plutôt le micro interne pour un accordage plus précis.",
     es: "Micrófono Bluetooth activo: usa el micrófono interno para una afinación más precisa.",
     it: "Microfono Bluetooth attivo – per un’accordatura più precisa usa il microfono interno.",
     pl: "Aktywny mikrofon Bluetooth – dla dokładniejszego strojenia lepiej użyć wbudowanego mikrofonu.",
@@ -3843,7 +3843,7 @@ registerColocatedPhrases({
     no: "Bluetooth-mikrofon er aktiv – bruk helst den innebygde mikrofonen for mer nøyaktig stemming."
   },
   "Tippe auf „Tuner starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.": {
-    fr: "Touchez « Démarrer l’accordeur » – la première fois, votre appareil demande l’accès au micro.",
+    fr: "Touche « Démarrer l’accordeur » – la première fois, ton appareil demande l’accès au micro.",
     es: "Toca «Iniciar el afinador»: la primera vez, tu dispositivo pedirá acceso al micrófono.",
     it: "Tocca «Avvia accordatore» – la prima volta il dispositivo chiederà l’accesso al microfono.",
     pl: "Dotknij „Uruchom stroik” – za pierwszym razem urządzenie zapyta o mikrofon.",
@@ -6729,7 +6729,7 @@ registerColocatedPhrases({
     no: "Lytt til lyden"
   },
   "Antippen zum Anhören": {
-    fr: "Touchez pour écouter",
+    fr: "Touche pour écouter",
     es: "Toca para escuchar",
     it: "Tocca per ascoltare",
     pl: "Dotknij, aby posłuchać",

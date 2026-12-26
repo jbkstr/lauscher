@@ -169,7 +169,7 @@ registerRenderers("intervalNamingGuide", {
         </ul>
         <div class="k-meta-box">
           <div><strong>Symboles actifs :</strong> 2des : <code>${m2}</code> (1 DT) vs <code>${M2}</code> (2 DT) · 3ces : <code>${m3}</code> (3 DT) vs <code>${M3}</code> (4 DT)</div>
-          <div><strong>Personnaliser :</strong> Basculez librement entre <strong>International (P / M / m)</strong> et <strong>Allemand (P / G / k)</strong> dans <strong>Paramètres → Notation musicale → Noms des intervalles</strong>.</div>
+          <div><strong>Personnaliser :</strong> Bascule librement entre <strong>International (P / M / m)</strong> et <strong>Allemand (P / G / k)</strong> dans <strong>Paramètres → Notation musicale → Noms des intervalles</strong>.</div>
         </div>
       </div>
     </details>

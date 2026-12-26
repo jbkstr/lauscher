@@ -721,9 +721,9 @@ registerRenderers("arranging", {
       </div>
       <h4>Pourquoi certains arrangements sonnent limpides — et d’autres confus</h4>
       <ul class="k-physics-list">
-        <li><strong>La loi des harmoniques (Large en bas, serré en haut) :</strong> Sous <code>Do3 (C3)</code>, les tierces serrées brouillent le grave (<em>Low-Interval Limit</em>). Réservez le grave aux fondamentales, quintes et octaves, et placez tierces, septièmes et extensions dans le médium et l’aigu.</li>
+        <li><strong>La loi des harmoniques (Large en bas, serré en haut) :</strong> Sous <code>Do3 (C3)</code>, les tierces serrées brouillent le grave (<em>Low-Interval Limit</em>). Réserve le grave aux fondamentales, quintes et octaves, et place tierces, septièmes et extensions dans le médium et l’aigu.</li>
         <li><strong>Position serrée vs Position ouverte (Drop-2) :</strong> Baisser d’une octave la deuxième note depuis le haut d’un accord serré ouvre immédiatement l’espace sonore.</li>
-        <li><strong>Complémentarité rythmique :</strong> Associez des valeurs longues (nappes) à des motifs courts et précis pour éviter le masquage.</li>
+        <li><strong>Complémentarité rythmique :</strong> Associe des valeurs longues (nappes) à des motifs courts et précis pour éviter le masquage.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Confus : Tierces serrées dans le grave</button>
@@ -762,12 +762,12 @@ registerRenderers("arranging", {
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Même mélodie réharmonisée façon cinéma</button>
       </div>
       <div class="k-meta-box">
-        <div><strong>5 questions clés pour vos arrangements :</strong></div>
+        <div><strong>5 questions clés pour tes arrangements :</strong></div>
         <div>1. <strong>Qui a la parole ?</strong> Un seul élément principal à la fois au premier plan.</div>
-        <div>2. <strong>Où sont les respirations ?</strong> Placez les réponses dans les pauses du chant.</div>
+        <div>2. <strong>Où sont les respirations ?</strong> Place les réponses dans les pauses du chant.</div>
         <div>3. <strong>Le grave est-il aéré ?</strong> Pas de tierces serrées sous <code>Do3 (C3)</code>.</div>
-        <div>4. <strong>Couplet et refrain contrastent-ils vraiment ?</strong> Jouez sur l’étendue des octaves et la densité.</div>
-        <div>5. <strong>Le test du bouton Mute :</strong> Si couper une piste ne retire rien au morceau, donnez-lui un vrai rôle ou supprimez-la !</div>
+        <div>4. <strong>Couplet et refrain contrastent-ils vraiment ?</strong> Joue sur l’étendue des octaves et la densité.</div>
+        <div>5. <strong>Le test du bouton Mute :</strong> Si couper une piste ne retire rien au morceau, donne-lui un vrai rôle ou supprime-la !</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
         <button type="button" class="btn-tool" data-jump-ref="ensembles">Vers Orchestres &amp; Groupes →</button>

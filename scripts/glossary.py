@@ -18,7 +18,8 @@ Sprachprofil (languages.<code>):
     defaultNotation  "de" oder "intl", muss zu APP_LANGUAGES in i18n.js passen.
     noteNames        Tonnamen je Verwendung: chords, keys, singing (Text) und examples (Liste). Nötig, weil
                      Akkorde, Tonarten und Tonsilben in vielen Sprachen verschiedene Systeme nutzen (Japanisch: C, ハ長調, ド).
-    avoid            Ausdrücke, die in der ganzen Sprache falsch sind.
+    avoid            Ausdrücke, die in der ganzen Sprache falsch sind, z. B. die falsche Anrede („vous“, „*ez“).
+    allow            Reguläre Ausdrücke für Stellen, an denen ein solcher Ausdruck richtig ist (Liedtitel, „chez“).
 
 Begriff (terms.<key>):
     translations     Verbindliche Übersetzung je Sprache.
@@ -142,6 +143,14 @@ def _check_lang_lists(errors: list[str], where: str, value: object) -> dict[str,
     return valid
 
 
+def _check_patterns(errors: list[str], where: str, patterns: Iterable[str]) -> None:
+    for pattern in patterns:
+        try:
+            re.compile(pattern)
+        except re.error as exc:
+            errors.append(f"{GLOSSARY_REL}: {where} enthält einen ungültigen Ausdruck '{pattern}': {exc}")
+
+
 def validate_glossary(
     root: Path = ROOT,
     active_langs: Optional[Iterable[str]] = None,
@@ -225,7 +234,8 @@ def validate_glossary(
                 if not _is_nonempty_str(names.get(field)):
                     errors.append(f"{GLOSSARY_REL}: languages.{lang}.noteNames.{field} fehlt oder ist leer.")
             _check_lang_lists(errors, f"languages.{lang}.noteNames", {"examples": names.get("examples")})
-        _check_lang_lists(errors, f"languages.{lang}", {"avoid": meta["avoid"]} if "avoid" in meta else None)
+        lang_lists = _check_lang_lists(errors, f"languages.{lang}", {f: meta[f] for f in ("avoid", "allow") if f in meta})
+        _check_patterns(errors, f"languages.{lang}.allow", lang_lists.get("allow", []))
         for field in ("htmlLang", "dir", "defaultNotation"):
             in_app = app_settings.get(lang, {}).get(field)
             if in_app and meta.get(field) != in_app:
@@ -266,11 +276,7 @@ def validate_glossary(
                         f"('{bad}' steht in avoid, trifft aber die erlaubte Form '{clash}')."
                     )
         for lang, patterns in lists["allow"].items():
-            for pattern in patterns:
-                try:
-                    re.compile(pattern)
-                except re.error as exc:
-                    errors.append(f"{GLOSSARY_REL}: terms.{key}.allow.{lang} enthält einen ungültigen Ausdruck '{pattern}': {exc}")
+            _check_patterns(errors, f"terms.{key}.allow.{lang}", patterns)
         for lang, others in lists["sharedWith"].items():
             for other in others:
                 if other not in terms:
@@ -557,8 +563,9 @@ def find_avoid_warnings(glossary: dict, lang: str, text: str) -> list[str]:
     lang = canonical_lang(lang, languages)
     clean = _normalize(text)
     hits: list[str] = []
-    for bad in (languages.get(lang) or {}).get("avoid") or []:
-        if _forbidden_hits(bad, clean, ()):
+    profile = languages.get(lang) or {}
+    for bad in profile.get("avoid") or []:
+        if _forbidden_hits(bad, clean, profile.get("allow") or ()):
             hits.append(f"vermeidbarer Ausdruck '{bad}' (siehe Sprachprofil {lang} in {GLOSSARY_REL})")
     for key, entry in (glossary.get("terms") or {}).items():
         for bad in _lang_items(entry, "avoid", lang):
@@ -609,6 +616,20 @@ def _inline_pairs(root: Path) -> dict[str, str]:
     return pairs
 
 
+def _inline_translations(root: Path, lang: str) -> list[str]:
+    """Übersetzungen, die als { fr: "…" } direkt im Code stehen und in keinem Sprachpaket landen."""
+    pattern = re.compile(r'(?<![\w-])"?' + re.escape(lang) + r'"?:\s*("(?:[^"\\\n]|\\.)*")')
+    found: list[str] = []
+    for path in (*sorted((root / "js").glob("*.js")), root / "app.js", root / "i18n.js", root / "knowledge.js"):
+        if path.is_file():
+            for raw in pattern.findall(path.read_text(encoding="utf-8")):
+                try:
+                    found.append(json.loads(raw))
+                except ValueError:
+                    continue
+    return found
+
+
 def _label(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _normalize(text))).strip(" .:!¡")
 
@@ -649,7 +670,9 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
         knowledge = root / "knowledge" / "dist" / f"knowledge-{lang}.js"
         if knowledge.is_file():
             texts += [line for line in knowledge.read_text(encoding="utf-8").splitlines() if line.strip()]
-        rules = [(bad, "Sprachprofil", ()) for bad in (known.get(lang) or {}).get("avoid") or []]
+        texts += _inline_translations(root, lang)
+        profile = known.get(lang) or {}
+        rules = [(bad, "Sprachprofil", profile.get("allow") or ()) for bad in profile.get("avoid") or []]
         rules += [(bad, key, _lang_items(entry, "allow", lang)) for key, entry in terms.items() for bad in _lang_items(entry, "avoid", lang)]
         blob = "\n".join(_normalize(text) for text in dict.fromkeys(texts))
         for bad, source, allow in rules:

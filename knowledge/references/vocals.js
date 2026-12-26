@@ -526,7 +526,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Le premier instrument</span>
       </div>
       <h4>Comment la voix humaine produit le son</h4>
-      <p>Votre voix réunit trois systèmes acoustiques complets au sein d’un seul instrument vivant. Contrairement à une guitare ou à une flûte, sa « caisse de résonance » se métamorphose en quelques millisecondes — sculptant hauteur, puissance, harmoniques, voyelles et consonnes à la fois.</p>
+      <p>Ta voix réunit trois systèmes acoustiques complets au sein d’un seul instrument vivant. Contrairement à une guitare ou à une flûte, sa « caisse de résonance » se métamorphose en quelques millisecondes — sculptant hauteur, puissance, harmoniques, voyelles et consonnes à la fois.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">

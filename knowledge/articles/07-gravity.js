@@ -23,7 +23,7 @@ registerArticle({
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
     "en": "How two semitones make your brain crave resolution",
-    "fr": "Comment deux demi-tons donnent à votre cerveau envie de se résoudre",
+    "fr": "Comment deux demi-tons donnent à ton cerveau envie de se résoudre",
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
     "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
@@ -125,7 +125,7 @@ registerArticle({
 
         <h3>1. La note sensible (7 → 1)</h3>
         <p>
-          Dans une gamme majeure, un seul demi-ton sépare le 7e degré (<strong>Si</strong> en Do majeur) de la Tonique aiguë (<strong>Do</strong>). Jouez la gamme de Do jusqu’au Si et arrêtez-vous là : votre oreille réclame littéralement la note finale :
+          Dans une gamme majeure, un seul demi-ton sépare le 7e degré (<strong>Si</strong> en Do majeur) de la Tonique aiguë (<strong>Do</strong>). Joue la gamme de Do jusqu’au Si et arrête-toi là : ton oreille réclame littéralement la note finale :
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-custom="scale-unresolved">▶ Gamme arrêtée sur Si (Irrésolu !)</button>
@@ -134,7 +134,7 @@ registerArticle({
 
         <h3>2. Le pincement du triton (V7 → I)</h3>
         <p>
-          Ajoutez la septième mineure (<strong>Fa</strong>) à l’accord de Dominante (Sol majeur) pour obtenir <strong>Sol7</strong> : soudain deux notes s’affrontent à distance de <strong>triton</strong> :
+          Ajoute la septième mineure (<strong>Fa</strong>) à l’accord de Dominante (Sol majeur) pour obtenir <strong>Sol7</strong> : soudain deux notes s’affrontent à distance de <strong>triton</strong> :
         </p>
         <ul class="article-steps-list">
           <li><strong>Si</strong> (7e degré) veut monter d’un demi-ton vers <strong>Do</strong>.</li>

@@ -95,7 +95,7 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
   "45,32": text({
     "de": "<strong>Tritonus (45 : 32):</strong> Die orangen Wellenberge passen fast nirgends ins Raster der grünen Welle – schau auf Spur 3: eine zackige, unruhig kippende Welle voller Spannung.",
     "en": "<strong>Tritone (45 : 32):</strong> The orange wave crests refuse to line up cleanly with the green grid — watch Track 3 turn spiky and restless with tension!",
-    "fr": "<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observez la piste 3 : une courbe en dents de scie pleine de tension !",
+    "fr": "<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !",
     "es": "<strong>Tritono (45 : 32):</strong> Las crestas naranjas se niegan a alinearse con la cuadrícula verde. Observa la pista 3: ¡una curva en dientes de sierra llena de tensión!",
     "it": "<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!",
     "nl": "<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!",

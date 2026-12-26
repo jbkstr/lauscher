@@ -293,7 +293,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Test express : la tension a besoin d’une résolution</h4>
-          <p>Écoutez d’abord une consonance statique, puis une friction suspendue qui se libère vers le foyer :</p>
+          <p>Écoute d’abord une consonance statique, puis une friction suspendue qui se libère vers le foyer :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-progression="I,I,I">▶ Consonance pure uniquement (Statique)</button>
             <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Friction → Résolution</button>
@@ -362,10 +362,10 @@ registerArticle({
           </div>
         </div>
 
-        <h3>2. Ce qui se passe biologiquement dans votre oreille</h3>
+        <h3>2. Ce qui se passe biologiquement dans ton oreille</h3>
         <ul class="article-steps-list">
           <li><strong>Bande critique (Cochlée) :</strong> Sur la membrane basilaire de l’oreille interne, les capteurs de fréquences sont alignés. Quand deux sons se rapprochent à moins de 15–20 % d’écart en Hz, ils excitent les mêmes cellules ciliées en même temps, produisant une sensation de « rugosité ».</li>
-          <li><strong>Le piège du grave (Lower Interval Limit) :</strong> Dans les basses fréquences, les valeurs en Hertz sont très rapprochées ! Entre <code>Do2</code> (65 Hz) et <code>Mi2</code> (82 Hz), il n’y a que 17 Hz : une tierce majeure habituellement « douce » brouille la même bande critique et sonne boueuse. Montez au médium (<code>Do4 + Mi4</code>, 67 Hz d’écart) et elle s’épanouit aussitôt !</li>
+          <li><strong>Le piège du grave (Lower Interval Limit) :</strong> Dans les basses fréquences, les valeurs en Hertz sont très rapprochées ! Entre <code>Do2</code> (65 Hz) et <code>Mi2</code> (82 Hz), il n’y a que 17 Hz : une tierce majeure habituellement « douce » brouille la même bande critique et sonne boueuse. Monte au médium (<code>Do4 + Mi4</code>, 67 Hz d’écart) et elle s’épanouit aussitôt !</li>
           <li><strong>Harmoniques qui se frottent (effet Helmholtz) :</strong> Chaque note naturelle porte des harmoniques plus aigus. Dans <code>Do4 + Si4</code> (7e majeure), le 2e harmonique de Do4 est <code>Do5</code> — à un demi-ton seulement au-dessus de <code>Si4</code> !</li>
         </ul>
 
@@ -386,12 +386,12 @@ registerArticle({
 
         <h3>3. Magie du contexte : transformer la friction en éclat</h3>
         <p>
-          Qu’une hauteur paraisse acide ou somptueuse dépend autant de son entourage harmonique que de la physique brute. Écoutez deux notes nues, puis ce exactement même intervalle habillé d’un accord :
+          Qu’une hauteur paraisse acide ou somptueuse dépend autant de son entourage harmonique que de la physique brute. Écoute deux notes nues, puis ce exactement même intervalle habillé d’un accord :
         </p>
 
         <div class="article-highlight-box">
           <h4>Expérience : la Septième majeure Do + Si (15 : 8)</h4>
-          <p>À nu, <strong>Do4 + Si4</strong> frotte vivement. Glissez Mi4 et Sol4 au milieu (formant <strong>DoMaj7</strong>), et votre oreille entend un soutien d’harmoniques qui change le frottement en douceur jazz dorée !</p>
+          <p>À nu, <strong>Do4 + Si4</strong> frotte vivement. Glisse Mi4 et Sol4 au milieu (formant <strong>DoMaj7</strong>), et ton oreille entend un soutien d’harmoniques qui change le frottement en douceur jazz dorée !</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Isolé : Do4 + Si4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ En contexte : DoMaj7 (Do–Mi–Sol–Si)</button>

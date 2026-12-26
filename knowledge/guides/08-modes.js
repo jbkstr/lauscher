@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
     "en": "Skip dry fingerboard memorization: hear every church mode in live musical color — anchored over one root or transposed across keys, with an optional sustained strings root pad underneath.",
-    "fr": "Oubliez la mémorisation abstraite : écoutez chaque mode en pleine couleur musicale — sur une même fondamentale ou transposé dans d’autres tonalités, avec une nappe de cordes sur la fondamentale activable.",
+    "fr": "Oublie la mémorisation abstraite : écoute chaque mode en pleine couleur musicale — sur une même fondamentale ou transposé dans d’autres tonalités, avec une nappe de cordes sur la fondamentale activable.",
     "es": "Olvida la memorización abstracta: escucha cada modo con todo su color musical, sobre una misma fundamental o transpuesto a otras tonalidades, con un colchón de cuerdas en la fundamental que puedes activar.",
     "it": "Dimentica la memorizzazione astratta: ascolta ogni modo in tutto il suo colore musicale — sulla stessa fondamentale o trasposto in altre tonalità — con un tappeto d’archi sulla fondamentale attivabile a piacere.",
     "nl": "Sla het droge stampen van grepen op de toets over: hoor elke kerktoonladder in levendige muzikale kleur — verankerd op één grondtoon of getransponeerd naar andere toonsoorten, optioneel met een aangehouden strijkersklank op de grondtoon eronder.",
@@ -83,12 +83,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
         <li><strong>Reconnaître un mode / une gamme :</strong> Une <strong>Quinte d’ancrage</strong> neutre résonne d’abord (sans tierce), suivie de la gamme ascendante de 8 notes : 4 modes de base au Niveau 1 (<code>Ionien, Éolien, Dorien, Mixolydien</code>), les 7 en <code>Do</code> au Niveau 2, et les 7 transposés au Niveau 3.</li>
         <li><strong>Note caractéristique &amp; Couleur :</strong> Après la quinte d’ancrage, une brève tournure isole le degré signature (<code>♯4</code> Lydien, <code>♭7</code> Mixolydien, <code>♮6</code> Dorien, <code>♭2</code> Phrygien ou sensible <code>♯7</code> du <strong>Mineur harmonique</strong>) — séparé en modes majeurs (Niveau 1), mineurs (Niveau 2) et Tous + Mineur harmonique sur fondamentales variées (Niveau 3).</li>
         <li><strong>Cadences &amp; boucles d’accords modales :</strong> Enchaînements caractéristiques à deux accords (<code>i – IV</code> Dorien, <code>I – ♭VII</code> Mixolydien, <code>I – II</code> Lydien, <code>i – ♭II</code> Phrygien) : 4 boucles standard en <code>Do</code> (Niveau 1), puis les 6 boucles modales transposées (Niveau 2). Une boucle d’accords, ce sont deux accords qui alternent encore et encore et font entendre la couleur du mode.</li>
-        <li><strong>Jouer gammes &amp; modes :</strong> Jouez la gamme affichée pas à pas vers l’aigu, sur votre clavier ou sur le clavier à l’écran. Après le majeur et le mineur viennent les modes anciens, puis les mineurs harmonique et mélodique et les gammes pentatoniques.</li>
+        <li><strong>Jouer gammes &amp; modes :</strong> Joue la gamme affichée pas à pas vers l’aigu, sur ton clavier ou sur le clavier à l’écran. Après le majeur et le mineur viennent les modes anciens, puis les mineurs harmonique et mélodique et les gammes pentatoniques.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Nappe de fondamentale, Quinte d’ancrage &amp; comparaison</h4>
-        <p>Pensez parallèle plutôt que relatif : comparez chaque mode sur la <strong>même fondamentale</strong>. Le bouton <strong>« Nappe de fondamentale : oui/non »</strong> ajoute une nappe de cordes continue sous le mode ; touchez <strong>« Quinte d’ancrage »</strong> (ou la carte de gauche) à tout moment, et comparez les deux couleurs après une erreur avec <strong>Ton choix</strong> et <strong>Recherché</strong>. <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong> sont inclus.</p>
+        <p>Pense parallèle plutôt que relatif : compare chaque mode sur la <strong>même fondamentale</strong>. Le bouton <strong>« Nappe de fondamentale : oui/non »</strong> ajoute une nappe de cordes continue sous le mode ; touche <strong>« Quinte d’ancrage »</strong> (ou la carte de gauche) à tout moment, et compare les deux couleurs après une erreur avec <strong>Ton choix</strong> et <strong>Recherché</strong>. <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong> sont inclus.</p>
       </div>
     `,
     es: `

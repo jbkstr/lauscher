@@ -138,8 +138,8 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Écoutez la formule tout de suite (en Do majeur : Do – Sol – Lam – Fa) :</h4>
-          <p>Observez comment la couleur émotionnelle bascule de mesure en mesure :</p>
+          <h4>Écoute la formule tout de suite (en Do majeur : Do – Sol – Lam – Fa) :</h4>
+          <p>Observe comment la couleur émotionnelle bascule de mesure en mesure :</p>
           <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Écouter les 4 accords Pop (I – V – vi – IV)</button>
         </div>
 

@@ -3418,7 +3418,7 @@ registerColocatedPhrases({
     no: "ARPEGGIO {dir}"
   },
   "Halbe Note • Höre genau hin": {
-    fr: "Blanche • Écoutez bien",
+    fr: "Blanche • Écoute bien",
     es: "Blanca • Escucha bien",
     it: "Minima • Ascolta bene",
     pl: "Półnuta • Słuchaj uważnie",
@@ -3444,7 +3444,7 @@ registerColocatedPhrases({
     no: "Melodidiktat • Hør tonehøyde og lengde"
   },
   "{rhythm} • Höre genau hin": {
-    fr: "{rhythm} • Écoutez attentivement",
+    fr: "{rhythm} • Écoute attentivement",
     es: "{rhythm} • Escucha con atención",
     it: "{rhythm} • Ascolta con attenzione",
     pl: "{rhythm} • Słuchaj uważnie",
@@ -3483,7 +3483,7 @@ registerColocatedPhrases({
     no: "Spill den etterspurte akkorden på nytt"
   },
   "Achte auf die betonte Eins – welche Taktart erklingt?": {
-    fr: "Repérez le premier temps accentué — quelle mesure entendez-vous ?",
+    fr: "Repère le premier temps accentué — quelle mesure entends-tu ?",
     es: "Localiza el primer tiempo acentuado: ¿qué compás oyes?",
     it: "Fai attenzione al primo battito accentato – che metro senti?",
     pl: "Zwróć uwagę na mocną pierwszą miarę — jakie to metrum?",
@@ -3678,7 +3678,7 @@ registerColocatedPhrases({
     no: "Utgangstone (tone 1)"
   },
   "BLINDFLUG • DEIN EINSATZ!": {
-    fr: "MODE AVEUGLE • À VOUS !",
+    fr: "MODE AVEUGLE • À TOI !",
     es: "MODO A CIEGAS • ¡TE TOCA!",
     it: "ALLA CIECA • TOCCA A TE!",
     pl: "TRYB ŚLEPY • TWOJA KOLEJ!",
@@ -3756,7 +3756,7 @@ registerColocatedPhrases({
     no: "Allerede løst ({note})"
   },
   "Blindflug-Stufe: Während deiner Eingabe ist der Hilfs-Klick deaktiviert": {
-    fr: "Mode aveugle : le clic d’aide est coupé pendant votre frappe",
+    fr: "Mode aveugle : le clic d’aide est coupé pendant ta frappe",
     es: "Modo a ciegas: el clic de ayuda se silencia mientras tocas",
     it: "Livello alla cieca: il clic di aiuto è disattivato mentre batti",
     pl: "Tryb ślepy: w trakcie Twojej odpowiedzi pomocniczy klik milknie",
@@ -3769,7 +3769,7 @@ registerColocatedPhrases({
     no: "Blindflyging: Hjelpeklikket er slått av mens du klapper"
   },
   "Blindflug: Jetzt klopfen!": {
-    fr: "Mode aveugle : Frappez maintenant !",
+    fr: "Mode aveugle : Frappe maintenant !",
     es: "Modo a ciegas: ¡toca ahora!",
     it: "Alla cieca: batti ora!",
     pl: "Tryb ślepy: teraz stukaj!",
@@ -3795,7 +3795,7 @@ registerColocatedPhrases({
     no: "KARAKTERTONE"
   },
   "DEIN EINSATZ!": {
-    fr: "À VOUS !",
+    fr: "À TOI !",
     es: "¡TE TOCA!",
     it: "TOCCA A TE!",
     pl: "TWOJA KOLEJ!",
@@ -3808,7 +3808,7 @@ registerColocatedPhrases({
     no: "DIN TUR!"
   },
   "DEIN TIPP": {
-    fr: "VOTRE CHOIX",
+    fr: "TON CHOIX",
     es: "TU ELECCIÓN",
     it: "LA TUA SCELTA",
     pl: "TWÓJ WYBÓR",
@@ -3821,7 +3821,7 @@ registerColocatedPhrases({
     no: "DITT SVAR"
   },
   "Danach sofort nachklopfen!": {
-    fr: "Reproduisez aussitôt après !",
+    fr: "Reproduis aussitôt après !",
     es: "¡Reprodúcelo justo después!",
     it: "Subito dopo, batti il ritmo!",
     pl: "Zaraz potem powtórz rytm!",
@@ -3873,7 +3873,7 @@ registerColocatedPhrases({
     no: "Demo: Slag {n}"
   },
   "Drücke unten auf Abspielen": {
-    fr: "Appuyez sur Écouter ci-dessous",
+    fr: "Appuie sur Écouter ci-dessous",
     es: "Pulsa Escuchar abajo",
     it: "Premi Ascolta qui sotto",
     pl: "Naciśnij Odtwórz poniżej",
@@ -4108,7 +4108,7 @@ registerColocatedPhrases({
     no: "Grunntone {root}"
   },
   "Halbe Note ({bpm} BPM) • Höre genau hin": {
-    fr: "Blanche ({bpm} BPM) • Écoutez bien",
+    fr: "Blanche ({bpm} BPM) • Écoute bien",
     es: "Blanca ({bpm} BPM) • Escucha bien",
     it: "Minima ({bpm} BPM) • Ascolta bene",
     pl: "Półnuta ({bpm} BPM) • Słuchaj uważnie",
@@ -4134,7 +4134,7 @@ registerColocatedPhrases({
     no: "Slå hjelpeklikket av eller på mens du klapper etter"
   },
   "Hör dir beide Klänge direkt nacheinander an:": {
-    fr: "Écoutez les deux sons l’un après l’autre :",
+    fr: "Écoute les deux sons l’un après l’autre :",
     es: "Escucha los dos sonidos uno tras otro:",
     it: "Ascolta i due suoni uno dopo l’altro:",
     pl: "Posłuchaj obu brzmień bezpośrednio po sobie:",
@@ -4147,7 +4147,7 @@ registerColocatedPhrases({
     no: "Hør begge klangene rett etter hverandre:"
   },
   "Hör dir beide Rhythmen direkt nacheinander an:": {
-    fr: "Écoutez les deux rythmes l’un après l’autre :",
+    fr: "Écoute les deux rythmes l’un après l’autre :",
     es: "Escucha los dos ritmos uno tras otro:",
     it: "Ascolta i due ritmi uno dopo l’altro:",
     pl: "Posłuchaj obu rytmów bezpośrednio po sobie:",
@@ -4160,7 +4160,7 @@ registerColocatedPhrases({
     no: "Hør begge rytmene rett etter hverandre:"
   },
   "Hör dir den Rhythmus in Ruhe ein.": {
-    fr: "Imprégnez-vous tranquillement du rythme.",
+    fr: "Imprégne-toi tranquillement du rythme.",
     es: "Empápate tranquilamente del ritmo.",
     it: "Assorbi il ritmo con calma.",
     pl: "Spokojnie zapamiętaj ten rytm.",
@@ -4173,7 +4173,7 @@ registerColocatedPhrases({
     no: "Lytt deg rolig inn i rytmen."
   },
   "Höre genau auf die Snare (2 & 4): zu früh, exakt oder zu spät?": {
-    fr: "Écoutez bien la caisse claire (2 & 4) : en avant, dans le pocket ou en arrière ?",
+    fr: "Écoute bien la caisse claire (2 & 4) : en avant, dans le pocket ou en arrière ?",
     es: "Escucha bien la caja (2 y 4): ¿por delante, en el pocket o por detrás?",
     it: "Ascolta bene il rullante (2 e 4): in anticipo, preciso o in ritardo?",
     pl: "Wsłuchaj się w werbel (2 i 4): przed czasem, równo w punkt czy za późno?",
@@ -4186,7 +4186,7 @@ registerColocatedPhrases({
     no: "Lytt nøye til skarptrommen (2 & 4): for tidlig, akkurat på eller tilbakelent?"
   },
   "Höre genau hin – zu welchem Frequenzband gehört dieser Ton?": {
-    fr: "Écoutez bien — à quelle bande de fréquences correspond ce son ?",
+    fr: "Écoute bien — à quelle bande de fréquences correspond ce son ?",
     es: "Escucha bien: ¿a qué banda de frecuencias corresponde este sonido?",
     it: "Ascolta bene – a quale banda di frequenza appartiene questo suono?",
     pl: "Posłuchaj uważnie — do którego pasma należy ten dźwięk?",
@@ -4199,7 +4199,7 @@ registerColocatedPhrases({
     no: "Lytt nøye – hvilket frekvensbånd tilhører denne tonen?"
   },
   "Höre zu und bereite deinen Einsatz vor…": {
-    fr: "Écoutez attentivement et préparez votre entrée…",
+    fr: "Écoute attentivement et prépare ton entrée…",
     es: "Escucha con atención y prepara tu entrada…",
     it: "Ascolta con attenzione e preparati a entrare…",
     pl: "Słuchaj i przygotuj się do wejścia…",
@@ -4212,7 +4212,7 @@ registerColocatedPhrases({
     no: "Lytt nøye og gjør deg klar til å trykke…"
   },
   "In welchem Band lag der Schwerpunkt? Tippe es unten an.": {
-    fr: "Dans quelle bande se trouvait l’accent ? Touchez-la ci-dessous.",
+    fr: "Dans quelle bande se trouvait l’accent ? Touche-la ci-dessous.",
     es: "¿En qué banda estaba el realce? Tócala abajo.",
     it: "In quale banda era l’enfasi? Toccala qui sotto.",
     pl: "W którym paśmie słyszałeś akcent? Wybierz odpowiedź poniżej.",
@@ -4251,7 +4251,7 @@ registerColocatedPhrases({
     no: "Neste mål: Slag {n} av 4"
   },
   "Jetzt nachklopfen!": {
-    fr: "À vous de frapper !",
+    fr: "À toi de frapper !",
     es: "¡Te toca!",
     it: "Batti ora!",
     pl: "Teraz stukaj!",
@@ -4316,7 +4316,7 @@ registerColocatedPhrases({
     no: "Kadens (takt 1–4)"
   },
   "Kein Klick, keine Anzeige – zähle im Kopf weiter!": {
-    fr: "Aucun clic, aucun repère — comptez dans votre tête !",
+    fr: "Aucun clic, aucun repère — compte dans ta tête !",
     es: "Sin clic ni referencias: ¡cuenta mentalmente!",
     it: "Nessun clic, nessun indizio – continua a contare a mente!",
     pl: "Bez kliku i podpowiedzi — licz w myślach!",
@@ -4355,7 +4355,7 @@ registerColocatedPhrases({
     no: "Klapperutenett"
   },
   "Klopfe das Muster im {m}-Takt nach.": {
-    fr: "Reproduisez le motif en mesure {m}.",
+    fr: "Reproduis le motif en mesure {m}.",
     es: "Reproduce el patrón en compás de {m}.",
     it: "Batti il pattern in {m}.",
     pl: "Powtórz ten wzór rytmiczny w metrum {m}.",
@@ -4368,7 +4368,7 @@ registerColocatedPhrases({
     no: "Klapp mønsteret etter i {m}-takt."
   },
   "Klopfen!": {
-    fr: "Frappez !",
+    fr: "Frappe !",
     es: "¡Toca!",
     it: "Batti!",
     pl: "Stukaj!",
@@ -4485,7 +4485,7 @@ registerColocatedPhrases({
     no: "Samklang"
   },
   "Merke dir den Puls – gleich folgt die Demo": {
-    fr: "Mémorisez la pulsation — la démo suit",
+    fr: "Mémorise la pulsation — la démo suit",
     es: "Memoriza el pulso: sigue la demo",
     it: "Memorizza la pulsazione – subito dopo parte la demo",
     pl: "Zapamiętaj puls — zaraz zabrzmi wzór",
@@ -4615,7 +4615,7 @@ registerColocatedPhrases({
     no: "BARE LYTT • TENKEPAUSE"
   },
   "Na, was war’s?": {
-    fr: "Alors, qu’avez-vous entendu ?",
+    fr: "Alors, qu’as-tu entendu ?",
     es: "Y bien, ¿qué has oído?",
     it: "Allora, cos’era?",
     pl: "I co to było?",
@@ -4680,7 +4680,7 @@ registerColocatedPhrases({
     no: "Nøytral utgangsklang ({root}5)"
   },
   "Noch einen Moment – erst zu Ende hören!": {
-    fr: "Un instant — écoutez d’abord la démo jusqu’au bout !",
+    fr: "Un instant — écoute d’abord la démo jusqu’au bout !",
     es: "Un momento: ¡escucha primero la demo hasta el final!",
     it: "Un attimo – ascolta prima fino alla fine!",
     pl: "Chwileczkę — dosłuchaj najpierw do końca!",
@@ -4693,7 +4693,7 @@ registerColocatedPhrases({
     no: "Vent litt – hør hele eksempelet først!"
   },
   "Noch warten – erst zuhören": {
-    fr: "Patientez — écoutez d’abord",
+    fr: "Patiente — écoute d’abord",
     es: "Espera: escucha primero",
     it: "Aspetta – ascolta prima",
     pl: "Poczekaj — najpierw posłuchaj",
@@ -4719,7 +4719,7 @@ registerColocatedPhrases({
     no: "Prøv igjen!"
   },
   "Nur-Hören-Modus läuft (Tippen zum Beenden)": {
-    fr: "Mode Écoute seule actif (touchez pour arrêter)",
+    fr: "Mode Écoute seule actif (touche pour arrêter)",
     es: "Modo Solo escuchar activo (toca para detener)",
     it: "Modalità Solo ascolto attiva (tocca per uscire)",
     pl: "Tryb „Tylko słuchaj” aktywny (dotknij, aby wyłączyć)",
@@ -5093,7 +5093,7 @@ registerColocatedPhrases({
     no: "SLAG {n} AV 4 (ENKELTVIS)"
   },
   "SCHLAG {n} VON 4 • DEIN TIPP": {
-    fr: "TEMPS {n} SUR 4 • VOTRE CHOIX",
+    fr: "TEMPS {n} SUR 4 • TON CHOIX",
     es: "TIEMPO {n} DE 4 • TU ELECCIÓN",
     it: "BATTITO {n} DI 4 • LA TUA SCELTA",
     pl: "MIARA {n} Z 4 • TWÓJ WYBÓR",
@@ -5259,7 +5259,7 @@ registerColocatedPhrases({
     no: "Skarptromme-timing (2 & 4)"
   },
   "Spüre die Zählzeiten – gleich kommt der Cowbell-Akzent": {
-    fr: "Ressentez les temps — l’accent de cloche arrive mesure 2",
+    fr: "Ressens les temps — l’accent de cloche arrive mesure 2",
     es: "Siente los tiempos: el acento del cencerro llega en el compás 2",
     it: "Senti i battiti – tra poco arriva l’accento del campanaccio",
     pl: "Poczuj miary — w 2. takcie pojawi się akcent cowbella",
@@ -5441,7 +5441,7 @@ registerColocatedPhrases({
     no: "Tempo {bpm} BPM – nå kommer claven"
   },
   "Tippe auf das Pad oder die Leertaste": {
-    fr: "Touchez le pad ou la barre d’espace",
+    fr: "Touche le pad ou la barre d’espace",
     es: "Toca el pad o la barra espaciadora",
     it: "Tocca il pad o la barra spaziatrice",
     pl: "Stukaj w pad lub naciskaj Spację",
@@ -5454,7 +5454,7 @@ registerColocatedPhrases({
     no: "Trykk på pad-en eller mellomromstasten"
   },
   "Tippe die Tonstufe auf der Klaviatur an!": {
-    fr: "Touchez le degré sur le clavier !",
+    fr: "Touche le degré sur le clavier !",
     es: "¡Toca el grado en el teclado!",
     it: "Tocca il grado sulla tastiera!",
     pl: "Dotknij szukany stopień na klawiaturze!",
@@ -5467,7 +5467,7 @@ registerColocatedPhrases({
     no: "Trykk på skalatrinnet på klaviaturet!"
   },
   "Tippe die gehörte Stufe auf der Klaviatur:": {
-    fr: "Touchez le degré entendu sur le clavier :",
+    fr: "Touche le degré entendu sur le clavier :",
     es: "Toca en el teclado el grado que has oído:",
     it: "Tocca sulla tastiera il grado che hai sentito:",
     pl: "Wybierz usłyszany stopień na klawiaturze:",
@@ -5480,7 +5480,7 @@ registerColocatedPhrases({
     no: "Trykk det hørte trinnet på klaviaturet:"
   },
   "Tippe weiter oder hör dir den Ton nochmal an!": {
-    fr: "Continuez ou réécoutez la note !",
+    fr: "Continue ou réécoute la note !",
     es: "¡Sigue o vuelve a escuchar la nota!",
     it: "Continua a provare o riascolta la nota!",
     pl: "Spróbuj jeszcze raz lub powtórz dźwięk!",
@@ -5493,7 +5493,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller hør tonen på nytt!"
   },
   "Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).": {
-    fr: "Continuez ou touchez « Rejouer le temps » (ou la carte ?).",
+    fr: "Continue ou touche « Rejouer le temps » (ou la carte ?).",
     es: "Sigue o toca «Repetir el tiempo» (o la tarjeta ?).",
     it: "Continua o usa «Ripeti battito» (oppure la casella ?).",
     pl: "Spróbuj jeszcze raz lub użyj „Powtórz miarę” (albo pola ?).",
@@ -5506,7 +5506,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller trykk «Slag på nytt» (eller ?-feltet)."
   },
   "Tippe weiter oder nutze „Ton nochmal“!": {
-    fr: "Continuez d’essayer ou touchez « Réécouter » !",
+    fr: "Continue d’essayer ou touche « Réécouter » !",
     es: "¡Sigue intentándolo o toca «Repetir»!",
     it: "Continua o usa «Ripeti nota»!",
     pl: "Spróbuj ponownie lub kliknij „Powtórz dźwięk”!",
@@ -5519,7 +5519,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller bruk «Tone på nytt»!"
   },
   "Tippe „▶ Abspielen“ oder drücke die Leertaste": {
-    fr: "Touchez « ▶ Écouter » ou appuyez sur Espace",
+    fr: "Touche « ▶ Écouter » ou appuie sur Espace",
     es: "Toca «▶ Escuchar» o pulsa Espacio",
     it: "Tocca «▶ Ascolta» o premi la barra spaziatrice",
     pl: "Naciśnij „▶ Odtwórz” lub Spację",
@@ -5636,7 +5636,7 @@ registerColocatedPhrases({
     no: "Omvending ?"
   },
   "Unbearbeitetes Rosa Rauschen – schalte zurück auf Ziel-EQ für den Kontrast": {
-    fr: "Bruit rose neutre — repassez sur EQ cible pour comparer",
+    fr: "Bruit rose neutre — repasse sur EQ cible pour comparer",
     es: "Ruido rosa neutro: vuelve a EQ objetivo para comparar",
     it: "Rumore rosa neutro – torna a EQ obiettivo per sentire il contrasto",
     pl: "Czysty szum różowy — przełącz z powrotem na „Docelowe EQ” dla porównania",
@@ -5714,7 +5714,7 @@ registerColocatedPhrases({
     no: "Pendel ?"
   },
   "Vergleiche beide Modi über demselben Grundton:": {
-    fr: "Comparez les deux modes sur la même fondamentale :",
+    fr: "Compare les deux modes sur la même fondamentale :",
     es: "Compara los dos modos sobre la misma fundamental:",
     it: "Confronta i due modi sulla stessa fondamentale:",
     pl: "Porównaj obie skale od tego samego dźwięku podstawowego:",
@@ -5727,7 +5727,7 @@ registerColocatedPhrases({
     no: "Sammenlign begge modi over samme grunntone:"
   },
   "Vergleiche deine Wahl direkt mit der Ziel-Frequenz:": {
-    fr: "Comparez directement votre choix avec la fréquence cible :",
+    fr: "Compare directement ton choix avec la fréquence cible :",
     es: "Compara directamente tu elección con la frecuencia objetivo:",
     it: "Confronta direttamente la tua scelta con la frequenza obiettivo:",
     pl: "Porównaj swój wybór bezpośrednio z szukaną częstotliwością:",
@@ -5792,7 +5792,7 @@ registerColocatedPhrases({
     no: "Opptelling: {n}"
   },
   "Was meinst du?": {
-    fr: "Votre avis ?",
+    fr: "Ton avis ?",
     es: "¿Tu opinión?",
     it: "Che ne pensi?",
     pl: "Co to było?",
@@ -5805,7 +5805,7 @@ registerColocatedPhrases({
     nl: "Wat denk je?"
   },
   "Welche Akkordfarbe ist hängengeblieben? Wähle unten aus.": {
-    fr: "Quelle couleur d’accord vous est restée ? Choisissez ci-dessous.",
+    fr: "Quelle couleur d’accord t’est restée ? Choisis ci-dessous.",
     es: "¿Qué color de acorde se te ha quedado? Elige abajo.",
     it: "Quale colore di accordo ti è rimasto in mente? Scegli qui sotto.",
     pl: "Jaka barwa akordu została Ci w uchu? Wybierz poniżej.",
@@ -5831,7 +5831,7 @@ registerColocatedPhrases({
     no: "Hvilken frekvens heves med EQ?"
   },
   "Welche Kirchentonart erklingt aufwärts?": {
-    fr: "Quel mode écoutez-vous en montant ?",
+    fr: "Quel mode écoutes-tu en montant ?",
     es: "¿Qué modo escuchas subiendo?",
     it: "Quale modo senti salire?",
     pl: "Jaka skala modalna zabrzmiała w górę?",
@@ -5844,7 +5844,7 @@ registerColocatedPhrases({
     no: "Hvilken kirketoneart klinger oppover?"
   },
   "Welche Klangfarbe schwang da mit? Wähle den Modus.": {
-    fr: "Quelle couleur modale ressortait ? Choisissez le mode.",
+    fr: "Quelle couleur modale ressortait ? Choisis le mode.",
     es: "¿Qué color modal destacaba? Elige el modo.",
     it: "Quale colore modale risaltava? Scegli il modo.",
     pl: "Jaka barwa trybu zabrzmiała? Wybierz skalę.",
@@ -5857,7 +5857,7 @@ registerColocatedPhrases({
     no: "Hvilken klangfarge klang med? Velg modus."
   },
   "Welche Silbe war Ton {n}? Tippe auf die Tasten (oder „Ton nochmal“).": {
-    fr: "Quelle syllabe était la note {n} ? Touchez le clavier (ou « Réécouter »).",
+    fr: "Quelle syllabe était la note {n} ? Touche le clavier (ou « Réécouter »).",
     es: "¿Qué sílaba era la nota {n}? Toca el teclado (o «Repetir»).",
     it: "Che sillaba era la nota {n}? Tocca i tasti (o «Ripeti nota»).",
     pl: "Który stopień był nutą {n}? Wskaż na klawiaturze (lub „Powtórz dźwięk”).",
@@ -5870,7 +5870,7 @@ registerColocatedPhrases({
     no: "Hvilken stavelse var tone {n}? Trykk på tangentene (eller «Tone på nytt»)."
   },
   "Welche Solfège-Stufe hörst du hier?": {
-    fr: "Quel degré de solfège entendez-vous ici ?",
+    fr: "Quel degré de solfège entends-tu ici ?",
     es: "¿Qué grado del solfeo oyes aquí?",
     it: "Quale grado di solfeggio senti qui?",
     pl: "Jaki stopień solfeżu słyszysz?",
@@ -5883,7 +5883,7 @@ registerColocatedPhrases({
     no: "Hvilket solfège-trinn hører du her?"
   },
   "Welche Stufe (Do bis Do) hörst du?": {
-    fr: "Quel degré (de Do à Do) entendez-vous ?",
+    fr: "Quel degré (de Do à Do) entends-tu ?",
     es: "¿Qué grado (de Do a Do) oyes?",
     it: "Quale grado (da Do a Do) senti?",
     pl: "Który stopień (od Do do Do) słyszysz?",
@@ -5909,7 +5909,7 @@ registerColocatedPhrases({
     no: "Hvilket trinn klinger nå?"
   },
   "Welche Stufe schwingt noch nach? Tippe sie unten an.": {
-    fr: "Quel degré résonne encore ? Touchez-le ci-dessous.",
+    fr: "Quel degré résonne encore ? Touche-le ci-dessous.",
     es: "¿Qué grado sigue sonando? Tócalo abajo.",
     it: "Quale grado risuona ancora? Toccalo qui sotto.",
     pl: "Który stopień właśnie zabrzmiał? Wybierz poniżej.",
@@ -5922,7 +5922,7 @@ registerColocatedPhrases({
     no: "Hvilket trinn klinger fortsatt igjen? Trykk på det nedenfor."
   },
   "Welche Taktart hörst du?": {
-    fr: "Quelle mesure entendez-vous ?",
+    fr: "Quelle mesure entends-tu ?",
     es: "¿Qué compás oyes?",
     it: "Quale metro senti?",
     pl: "Jakie metrum słyszysz?",
@@ -5935,7 +5935,7 @@ registerColocatedPhrases({
     no: "Hvilken taktart hører du?"
   },
   "Welche Tonleiter bzw. Klangfarbe hörst du?": {
-    fr: "Quelle gamme ou couleur modale entendez-vous ?",
+    fr: "Quelle gamme ou couleur modale entends-tu ?",
     es: "¿Qué escala o color modal oyes?",
     it: "Quale scala o colore modale senti?",
     pl: "Jaką skalę lub barwę modalną słyszysz?",
@@ -5948,7 +5948,7 @@ registerColocatedPhrases({
     no: "Hvilken skala eller klangfarge hører du?"
   },
   "Welchen Groove hörst du?": {
-    fr: "Quel groove entendez-vous ?",
+    fr: "Quel groove entends-tu ?",
     es: "¿Qué groove oyes?",
     it: "Quale groove senti?",
     pl: "Jaki groove słyszysz?",
@@ -5974,7 +5974,7 @@ registerColocatedPhrases({
     no: "Hvilken akkord klinger nå?"
   },
   "Welcher Akkord erklingt?": {
-    fr: "Quel type d’accord entendez-vous ?",
+    fr: "Quel type d’accord entends-tu ?",
     es: "¿Qué tipo de acorde oyes?",
     it: "Quale tipo di accordo senti?",
     pl: "Jaki rodzaj akordu słyszysz?",
@@ -6013,7 +6013,7 @@ registerColocatedPhrases({
     no: "Hvilken akkordtone ligger i bassen?"
   },
   "Welcher Akkordton saß ganz unten im Bass? Wähle die Umkehrung.": {
-    fr: "Quelle note était la plus grave à la basse ? Choisissez le renversement.",
+    fr: "Quelle note était la plus grave à la basse ? Choisis le renversement.",
     es: "¿Qué nota era la más grave en el bajo? Elige la inversión.",
     it: "Quale nota era la più grave al basso? Scegli il rivolto.",
     pl: "Który dźwięk był w basie? Wskaż przewrót akordu.",
@@ -6026,7 +6026,7 @@ registerColocatedPhrases({
     no: "Hvilken akkordtone lå nederst i bassen? Velg omvendingen."
   },
   "Welcher Frequenzbereich erklingt?": {
-    fr: "Quelle bande de fréquences entendez-vous ?",
+    fr: "Quelle bande de fréquences entends-tu ?",
     es: "¿Qué banda de frecuencias oyes?",
     it: "Quale banda di frequenza senti?",
     pl: "Które pasmo częstotliwości słyszysz?",
@@ -6039,7 +6039,7 @@ registerColocatedPhrases({
     no: "Hvilket frekvensområde klinger?"
   },
   "Welcher Groove-Charakter erklingt?": {
-    fr: "Quel type de groove entendez-vous ?",
+    fr: "Quel type de groove entends-tu ?",
     es: "¿Qué tipo de groove oyes?",
     it: "Quale tipo di groove senti?",
     pl: "Jaki charakter groovu słyszysz?",
@@ -6104,7 +6104,7 @@ registerColocatedPhrases({
     no: "Hvilken modal klang preger denne akkordrekken?"
   },
   "Welches Intervall erklingt abwärts?": {
-    fr: "Quel intervalle descendant entendez-vous ?",
+    fr: "Quel intervalle descendant entends-tu ?",
     es: "¿Qué intervalo descendente oyes?",
     it: "Quale intervallo discendente senti?",
     pl: "Jaki interwał w dół słyszysz?",
@@ -6117,7 +6117,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger nedover?"
   },
   "Welches Intervall erklingt aufwärts?": {
-    fr: "Quel intervalle ascendant entendez-vous ?",
+    fr: "Quel intervalle ascendant entends-tu ?",
     es: "¿Qué intervalo ascendente oyes?",
     it: "Quale intervallo ascendente senti?",
     pl: "Jaki interwał w górę słyszysz?",
@@ -6143,7 +6143,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger nå?"
   },
   "Welches Intervall erklingt?": {
-    fr: "Quel intervalle harmonique entendez-vous ?",
+    fr: "Quel intervalle harmonique entends-tu ?",
     es: "¿Qué intervalo armónico oyes?",
     it: "Quale intervallo armonico senti?",
     pl: "Jaki interwał harmoniczny słyszysz?",
@@ -6156,7 +6156,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall klinger?"
   },
   "Welches Muster lag auf Schlag {n}? Wähle unten (oder „Schlag nochmal“).": {
-    fr: "Quelle figure tombait sur le temps {n} ? Choisissez ci-dessous (ou « Rejouer le temps »).",
+    fr: "Quelle figure tombait sur le temps {n} ? Choisis ci-dessous (ou « Rejouer le temps »).",
     es: "¿Qué figura caía en el tiempo {n}? Elige abajo (o «Repetir el tiempo»).",
     it: "Quale figura cadeva sul battito {n}? Scegli qui sotto (o «Ripeti battito»).",
     pl: "Jaka figura brzmiała na mierze {n}? Wybierz poniżej (lub „Powtórz miarę”).",
@@ -6169,7 +6169,7 @@ registerColocatedPhrases({
     no: "Hvilket mønster lå på slag {n}? Velg nedenfor (eller «Slag på nytt»)."
   },
   "Wie hat der Groove für dich geatmet? Wähle unten aus.": {
-    fr: "Comment ce groove respirait-il ? Choisissez votre réponse ci-dessous.",
+    fr: "Comment ce groove respirait-il ? Choisis ta réponse ci-dessous.",
     es: "¿Cómo respiraba este groove? Elige tu respuesta abajo.",
     it: "Come respirava questo groove? Scegli qui sotto.",
     pl: "Jak oddychał ten groove? Wybierz poniżej.",
@@ -6182,7 +6182,7 @@ registerColocatedPhrases({
     no: "Hvordan pustet grooven for deg? Velg nedenfor."
   },
   "Wie weit fühlte sich der Abstand an? Wähle das Intervall.": {
-    fr: "Quelle distance avez-vous ressentie ? Choisissez l’intervalle.",
+    fr: "Quelle distance as-tu ressentie ? Choisis l’intervalle.",
     es: "¿Qué distancia has sentido? Elige el intervalo.",
     it: "Quanto ampio ti è sembrato il salto? Scegli l’intervallo.",
     pl: "Jak szeroka była odległość między dźwiękami? Wybierz interwał.",
@@ -6195,7 +6195,7 @@ registerColocatedPhrases({
     no: "Hvor stor kjentes avstanden? Velg intervallet."
   },
   "Wo lag die betonte Eins? Wähle die passende Taktart.": {
-    fr: "Où tombait l’appui du premier temps ? Choisissez la mesure.",
+    fr: "Où tombait l’appui du premier temps ? Choisis la mesure.",
     es: "¿Dónde caía el apoyo del primer tiempo? Elige el compás.",
     it: "Dove cadeva l’accento sull’uno? Scegli il metro.",
     pl: "Gdzie znajdowała się akcentowana „raz”? Wybierz metrum.",
@@ -6221,7 +6221,7 @@ registerColocatedPhrases({
     no: "Hvor sitter kubjelleslaget (1, 1-og … 4-og)?"
   },
   "Wo sitzt dieser Ton in der Tonleiter? Tippe auf die Taste.": {
-    fr: "Où se situe cette note dans la gamme ? Touchez la bonne touche.",
+    fr: "Où se situe cette note dans la gamme ? Appuie sur la bonne touche.",
     es: "¿Dónde está esta nota en la escala? Toca la tecla correcta.",
     it: "Dove si trova questa nota nella scala? Tocca il tasto giusto.",
     pl: "Gdzie leży ten dźwięk w skali? Naciśnij klawisz.",
@@ -6234,7 +6234,7 @@ registerColocatedPhrases({
     no: "Hvor ligger denne tonen i skalaen? Trykk på tangenten."
   },
   "Wähle unten deine Antwort – oder hör’s dir noch einmal an.": {
-    fr: "Choisissez votre réponse ci-dessous — ou réécoutez à volonté.",
+    fr: "Choisis ta réponse ci-dessous — ou réécoute à volonté.",
     es: "Elige tu respuesta abajo, o vuelve a escuchar cuanto quieras.",
     it: "Scegli la risposta qui sotto — oppure riascolta quanto vuoi.",
     pl: "Wybierz odpowiedź poniżej albo posłuchaj jeszcze raz.",
@@ -6494,7 +6494,7 @@ registerColocatedPhrases({
     no: "OPPTELLING • {meter}"
   },
   "Fühle den Puls… gleich startet die Melodie": {
-    fr: "Sentez la pulsation… la mélodie démarre sur le 1",
+    fr: "Sens la pulsation… la mélodie démarre sur le 1",
     es: "Siente el pulso… la melodía empieza en el 1",
     it: "Senti la pulsazione… la melodia parte sull’1",
     pl: "Poczuj puls… za chwilę rusza melodia",
@@ -6520,7 +6520,7 @@ registerColocatedPhrases({
     no: "Halv"
   },
   "Hör mit dem Puls genau hin oder probiere „Ton nochmal“!": {
-    fr: "Écoutez attentivement avec la pulsation ou essayez « Répéter la note » !",
+    fr: "Écoute attentivement avec la pulsation ou essaie « Répéter la note » !",
     es: "¡Escucha con atención junto al pulso o prueba «Repetir la nota»!",
     it: "Ascolta bene seguendo la pulsazione o prova «Ripeti nota»!",
     pl: "Wsłuchaj się w puls lub kliknij „Powtórz dźwięk”!",
@@ -6533,7 +6533,7 @@ registerColocatedPhrases({
     no: "Lytt nøye til pulsen eller prøv «Tone på nytt»!"
   },
   "Höre Tonhöhe & Länge relativ zum Puls!": {
-    fr: "Écoutez la hauteur et la durée par rapport à la pulsation !",
+    fr: "Écoute la hauteur et la durée par rapport à la pulsation !",
     es: "¡Escucha la altura y la duración respecto al pulso!",
     it: "Ascolta altezza e durata rispetto alla pulsazione!",
     pl: "Słuchaj wysokości i długości względem pulsu!",
@@ -6559,7 +6559,7 @@ registerColocatedPhrases({
     no: "Neste mål: Tone {n} av {tot}"
   },
   "Jetzt noch den passenden Notenwert darüber wählen!": {
-    fr: "Choisissez maintenant la valeur rythmique correspondante au-dessus !",
+    fr: "Choisis maintenant la valeur rythmique correspondante au-dessus !",
     es: "¡Ahora elige arriba la figura rítmica correspondiente!",
     it: "Ora scegli qui sopra il valore ritmico giusto!",
     pl: "Teraz wybierz właściwą wartość rytmiczną powyżej!",
@@ -6572,7 +6572,7 @@ registerColocatedPhrases({
     no: "Velg nå passende noteverdi ovenfor!"
   },
   "Jetzt noch die Tonhöhe unten auf der Klaviatur tippen!": {
-    fr: "Touchez maintenant la hauteur sur le clavier ci-dessous !",
+    fr: "Touche maintenant la hauteur sur le clavier ci-dessous !",
     es: "¡Ahora toca la altura en el teclado de abajo!",
     it: "Ora tocca l’altezza sulla tastiera qui sotto!",
     pl: "Teraz wskaż wysokość dźwięku na klawiaturze poniżej!",
@@ -6650,7 +6650,7 @@ registerColocatedPhrases({
     no: "Melodidiktat ({bpm} BPM) • Hør tonehøyde og lengde"
   },
   "Notenwert stimmt schon — wähle noch die Tonhöhe auf der Klaviatur!": {
-    fr: "La durée est déjà bonne — choisissez encore la hauteur au clavier !",
+    fr: "La durée est déjà bonne — choisis encore la hauteur au clavier !",
     es: "La duración ya es correcta: ¡elige ahora la altura en el teclado!",
     it: "La durata è già giusta — scegli ora l’altezza sulla tastiera!",
     pl: "Wartość nuty jest dobra — wskaż jeszcze wysokość na klawiaturze!",
@@ -6754,7 +6754,7 @@ registerColocatedPhrases({
     no: "TONE {n} AV {tot} (ENKELTVIS)"
   },
   "TON {n} VON {tot} • DEIN TIPP": {
-    fr: "NOTE {n} SUR {tot} • VOTRE CHOIX",
+    fr: "NOTE {n} SUR {tot} • TON CHOIX",
     es: "NOTA {n} DE {tot} • TU ELECCIÓN",
     it: "NOTA {n} DI {tot} • LA TUA SCELTA",
     pl: "NUTA {n} Z {tot} • TWÓJ WYBÓR",
@@ -6819,7 +6819,7 @@ registerColocatedPhrases({
     no: "TONE {n} AV {tot} • TONEHØYDE RIKTIG"
   },
   "Tippe Ton {step} von {tot} auf der Klaviatur:": {
-    fr: "Touchez la note {step} sur {tot} sur le clavier :",
+    fr: "Touche la note {step} sur {tot} sur le clavier :",
     es: "Toca la nota {step} de {tot} en el teclado:",
     it: "Tocca la nota {step} di {tot} sulla tastiera:",
     pl: "Wskaż nutę {step} z {tot} na klawiaturze:",
@@ -6884,7 +6884,7 @@ registerColocatedPhrases({
     no: "Tone: {syl} — velg noteverdi nå"
   },
   "Tonhöhe stimmt schon — wähle noch den Notenwert darüber!": {
-    fr: "La hauteur est déjà bonne — choisissez encore la durée au-dessus !",
+    fr: "La hauteur est déjà bonne — choisis encore la durée au-dessus !",
     es: "La altura ya es correcta: ¡elige ahora la duración arriba!",
     it: "L’altezza è già giusta — scegli ora il valore qui sopra!",
     pl: "Wysokość się zgadza — wybierz wartość nuty powyżej!",
@@ -6923,7 +6923,7 @@ registerColocatedPhrases({
     no: "Fjerdedel"
   },
   "Wie klingt Ton {n} und wie lang ist er? Wähle Tonhöhe & Notenwert.": {
-    fr: "Quelle est la hauteur et la durée de la note {n} ? Choisissez les deux.",
+    fr: "Quelle est la hauteur et la durée de la note {n} ? Choisis les deux.",
     es: "¿Cuál es la altura y la duración de la nota {n}? Elige ambas.",
     it: "Qual è l’altezza e la durata della nota {n}? Scegli entrambe.",
     pl: "Jak brzmi nuta {n} i jak jest długa? Wybierz wysokość i wartość.",
@@ -6936,7 +6936,7 @@ registerColocatedPhrases({
     no: "Hvordan låter tone {n} og hvor lang er den? Velg tonehøyde og noteverdi."
   },
   "Wähle Tonhöhe & Notenwert für Ton {step} von {tot}:": {
-    fr: "Choisissez hauteur & valeur pour la note {step} sur {tot} :",
+    fr: "Choisis hauteur & valeur pour la note {step} sur {tot} :",
     es: "Elige altura y figura para la nota {step} de {tot}:",
     it: "Scegli altezza e valore per la nota {step} di {tot}:",
     pl: "Wybierz wysokość i wartość dla nuty {step} z {tot}:",
@@ -6962,7 +6962,7 @@ registerColocatedPhrases({
     no: "{meter} • Tone {step} / {tot}"
   },
   "{rhythm} ({bpm} BPM) • Höre genau hin": {
-    fr: "{rhythm} ({bpm} BPM) • Écoutez attentivement",
+    fr: "{rhythm} ({bpm} BPM) • Écoute attentivement",
     es: "{rhythm} ({bpm} BPM) • Escucha con atención",
     it: "{rhythm} ({bpm} BPM) • Ascolta con attenzione",
     pl: "{rhythm} ({bpm} BPM) • Słuchaj uważnie",
@@ -7183,7 +7183,7 @@ registerColocatedPhrases({
     no: "NOTELESING"
   },
   "Lies die Note im System und wähle die Taste unten.": {
-    fr: "Lisez la note sur la portée et touchez la touche correspondante.",
+    fr: "Lis la note sur la portée et appuie sur la touche correspondante.",
     es: "Lee la nota en el pentagrama y toca la tecla correspondiente.",
     it: "Leggi la nota sul pentagramma e tocca il tasto qui sotto.",
     pl: "Odczytaj nutę z pięciolinii i wskaż klawisz poniżej.",
@@ -7196,7 +7196,7 @@ registerColocatedPhrases({
     no: "Les noten på notesystemet og trykk på tangenten nedenfor."
   },
   "Lies die erste Note links — oder tippe „Überspringen“.": {
-    fr: "Lisez la première note à gauche — ou touchez « Passer ».",
+    fr: "Lis la première note à gauche — ou touche « Passer ».",
     es: "Lee la primera nota de la izquierda, o toca «Saltar».",
     it: "Leggi la prima nota a sinistra — oppure tocca «Salta».",
     pl: "Odczytaj pierwszą nutę po lewej — lub dotknij „Pomiń”.",
@@ -7248,7 +7248,7 @@ registerColocatedPhrases({
     no: "Velg noten til venstre:"
   },
   "Schau genau in den {clef} — oder tippe „Überspringen“.": {
-    fr: "Observez bien la {clef} — ou touchez « Passer ».",
+    fr: "Observe bien la {clef} — ou touche « Passer ».",
     es: "Observa bien la {clef}, o toca «Saltar».",
     it: "Osserva bene la {clef} — oppure tocca «Salta».",
     pl: "Sprawdź dokładnie {clef} — albo dotknij „Pomiń”.",
@@ -7521,7 +7521,7 @@ registerColocatedPhrases({
     no: "Ny toneart: {key} ({acc})!"
   },
   "Tonart {key} ({acc}) beachten – oder „Überspringen“.": {
-    fr: "Attention à l’armure {key} ({acc}) — ou touchez « Passer ».",
+    fr: "Attention à l’armure {key} ({acc}) — ou touche « Passer ».",
     es: "Atención a la armadura {key} ({acc}), o toca «Saltar».",
     it: "Fai attenzione alla tonalità {key} ({acc}) — oppure tocca «Salta».",
     pl: "Uważaj na tonację {key} ({acc}) — lub dotknij „Pomiń”.",
@@ -7612,7 +7612,7 @@ registerColocatedPhrases({
     no: "NYNNEPAUSE"
   },
   "Jetzt summen…": {
-    fr: "Fredonnez maintenant…",
+    fr: "Fredonne maintenant…",
     es: "Tararea ahora…",
     it: "Canticchia ora…",
     pl: "Teraz zanuć…",
@@ -7625,7 +7625,7 @@ registerColocatedPhrases({
     no: "Nynn nå…"
   },
   "Summ beide Töne nach – dann tippen.": {
-    fr: "Fredonnez les deux notes – puis touchez.",
+    fr: "Fredonne les deux notes – puis touche.",
     es: "Tararea las dos notas y luego toca.",
     it: "Canticchia entrambe le note — poi tocca.",
     pl: "Zanuć oba dźwięki – potem dotknij.",
@@ -7638,7 +7638,7 @@ registerColocatedPhrases({
     no: "Nynn begge tonene etter – trykk deretter."
   },
   "Sing die Töne nach: Wie weit springt deine Stimme?": {
-    fr: "Chantez les notes : jusqu’où saute votre voix ?",
+    fr: "Chante les notes : jusqu’où saute ta voix ?",
     es: "Canta las notas: ¿cuánto salta tu voz?",
     it: "Canta le note: quanto salta la tua voce?",
     pl: "Zaśpiewaj dźwięki: jak daleko skacze twój głos?",
@@ -7651,7 +7651,7 @@ registerColocatedPhrases({
     no: "Syng tonene etter: Hvor langt hopper stemmen din?"
   },
   "Sing beide Töne abwärts nach – dann tippen.": {
-    fr: "Chantez les deux notes en descendant – puis touchez.",
+    fr: "Chante les deux notes en descendant – puis touche.",
     es: "Canta las dos notas bajando y luego toca.",
     it: "Canta entrambe le note scendendo — poi tocca.",
     pl: "Zaśpiewaj oba dźwięki w dół – potem dotknij.",
@@ -7664,7 +7664,7 @@ registerColocatedPhrases({
     no: "Syng begge tonene nedover etter – trykk deretter."
   },
   "Summ den Abstieg nach: kleiner Schritt oder großer Sprung?": {
-    fr: "Fredonnez la descente : petit pas ou grand saut ?",
+    fr: "Fredonne la descente : petit pas ou grand saut ?",
     es: "Tararea el descenso: ¿paso pequeño o gran salto?",
     it: "Canticchia la discesa: piccolo passo o grande salto?",
     pl: "Zanuć zejście: mały krok czy duży skok?",
@@ -7677,7 +7677,7 @@ registerColocatedPhrases({
     no: "Nynn nedgangen etter: lite steg eller stort sprang?"
   },
   "Summ erst den tiefen, dann den hohen Ton.": {
-    fr: "Fredonnez d’abord la note grave, puis l’aiguë.",
+    fr: "Fredonne d’abord la note grave, puis l’aiguë.",
     es: "Tararea primero la nota grave y luego la aguda.",
     it: "Canticchia prima la nota grave, poi quella acuta.",
     pl: "Zanuć najpierw niższy, potem wyższy dźwięk.",
@@ -7690,7 +7690,7 @@ registerColocatedPhrases({
     no: "Nynn først den dype, så den høye tonen."
   },
   "Zerleg den Klang: unten summen, dann oben.": {
-    fr: "Décomposez le son : fredonnez le bas, puis le haut.",
+    fr: "Décompose le son : fredonne le bas, puis le haut.",
     es: "Descompón el sonido: tararea la de abajo y luego la de arriba.",
     it: "Scomponi il suono: canticchia in basso, poi in alto.",
     pl: "Rozłóż brzmienie: zanuć dół, potem górę.",
@@ -7703,7 +7703,7 @@ registerColocatedPhrases({
     no: "Del opp klangen: nynn nederst, så øverst."
   },
   "Summ den Grundton mit, dann den Klavierton.": {
-    fr: "Fredonnez la fondamentale, puis la note du piano.",
+    fr: "Fredonne la fondamentale, puis la note du piano.",
     es: "Tararea la fundamental y luego la nota del piano.",
     it: "Canticchia la fondamentale, poi la nota del pianoforte.",
     pl: "Zanuć dźwięk podstawowy, potem dźwięk fortepianu.",
@@ -7716,7 +7716,7 @@ registerColocatedPhrases({
     no: "Nynn med på grunntonen, deretter pianotonen."
   },
   "Halte den Grundton mit der Stimme – wie weit liegt der Klavierton darüber?": {
-    fr: "Tenez la fondamentale avec la voix – à quelle distance est la note du piano ?",
+    fr: "Tiens la fondamentale avec la voix – à quelle distance est la note du piano ?",
     es: "Sostén la fundamental con la voz: ¿a qué distancia está la nota del piano?",
     it: "Tieni la fondamentale con la voce — quanto sta sopra la nota del pianoforte?",
     pl: "Trzymaj dźwięk podstawowy głosem – jak wysoko nad nim jest fortepian?",
@@ -7729,7 +7729,7 @@ registerColocatedPhrases({
     no: "Hold grunntonen med stemmen – hvor langt over ligger pianotonen?"
   },
   "Sing den Ton mit seiner Stufenzahl (1, 2, 3 …).": {
-    fr: "Chantez la note avec son numéro de degré (1, 2, 3 …).",
+    fr: "Chante la note avec son numéro de degré (1, 2, 3 …).",
     es: "Canta la nota con su número de grado (1, 2, 3…).",
     it: "Canta la nota con il suo numero di grado (1, 2, 3 …).",
     pl: "Zaśpiewaj dźwięk z numerem stopnia (1, 2, 3 …).",
@@ -7742,7 +7742,7 @@ registerColocatedPhrases({
     no: "Syng tonen med trinntallet (1, 2, 3 …)."
   },
   "Sing vom Ton zurück zur 1 – welche Stufe war’s?": {
-    fr: "Chantez de la note jusqu’au 1 – quel degré était-ce ?",
+    fr: "Chante de la note jusqu’au 1 – quel degré était-ce ?",
     es: "Canta desde la nota hasta el 1: ¿qué grado era?",
     it: "Canta dalla nota tornando all’1 — che grado era?",
     pl: "Zaśpiewaj od dźwięku do 1 – który to był stopień?",
@@ -7755,7 +7755,7 @@ registerColocatedPhrases({
     no: "Syng fra tonen tilbake til 1 – hvilket trinn var det?"
   },
   "Sing den Ton mit seinem Namen (Do, Re, Mi …).": {
-    fr: "Chantez la note avec son nom (Do, Ré, Mi …).",
+    fr: "Chante la note avec son nom (Do, Ré, Mi …).",
     es: "Canta la nota con su nombre (Do, Re, Mi…).",
     it: "Canta la nota con il suo nome (Do, Re, Mi …).",
     pl: "Zaśpiewaj dźwięk z jego nazwą (Do, Re, Mi …).",
@@ -7768,7 +7768,7 @@ registerColocatedPhrases({
     no: "Syng tonen med navnet sitt (Do, Re, Mi …)."
   },
   "Sing vom Ton zurück zum Do – welche Stufe war’s?": {
-    fr: "Chantez de la note jusqu’au Do – quel degré était-ce ?",
+    fr: "Chante de la note jusqu’au Do – quel degré était-ce ?",
     es: "Canta desde la nota hasta el Do: ¿qué grado era?",
     it: "Canta dalla nota tornando al Do — che grado era?",
     pl: "Zaśpiewaj od dźwięku do Do – który to był stopień?",
@@ -7937,7 +7937,7 @@ registerColocatedPhrases({
     no: "for mye"
   },
   "Zeitstrahl deiner Taps": {
-    fr: "Chronologie de vos frappes",
+    fr: "Chronologie de tes frappes",
     es: "Cronología de tus golpes",
     it: "Linea temporale dei tuoi tocchi",
     pl: "Oś czasu twoich uderzeń",
@@ -7950,7 +7950,7 @@ registerColocatedPhrases({
     no: "Tidslinje for trykkene dine"
   },
   "Lies den ersten Akkord links und wähle das Symbol unten — oder „Überspringen“.": {
-    fr: "Lisez le premier accord à gauche et choisissez son symbole ci-dessous — ou « Passer ».",
+    fr: "Lis le premier accord à gauche et choisis son symbole ci-dessous — ou « Passer ».",
     es: "Lee el primer acorde de la izquierda y elige su símbolo abajo, o pulsa «Saltar».",
     it: "Leggi il primo accordo a sinistra e scegli il simbolo qui sotto — oppure «Salta».",
     pl: "Odczytaj pierwszy akord z lewej i wybierz jego symbol poniżej — albo „Pomiń”.",
@@ -7963,7 +7963,7 @@ registerColocatedPhrases({
     no: "Les den første akkorden til venstre og velg symbolet nedenfor — eller «Hopp over»."
   },
   "Lies den Akkord im System und wähle unten das passende Symbol.": {
-    fr: "Lisez l’accord sur la portée et choisissez le bon symbole ci-dessous.",
+    fr: "Lis l’accord sur la portée et choisis le bon symbole ci-dessous.",
     es: "Lee el acorde en el pentagrama y elige el símbolo correcto abajo.",
     it: "Leggi l’accordo sul pentagramma e scegli il simbolo giusto qui sotto.",
     pl: "Odczytaj akord na pięciolinii i wybierz właściwy symbol poniżej.",
@@ -8041,7 +8041,7 @@ registerColocatedPhrases({
     no: "▶ Hør akkord"
   },
   "Akkord links (mit Vorzeichen) wählen:": {
-    fr: "Choisissez l’accord à gauche (avec armure) :",
+    fr: "Choisis l’accord à gauche (avec armure) :",
     es: "Elige el acorde de la izquierda (con armadura):",
     it: "Scegli l’accordo a sinistra (con armatura):",
     pl: "Wybierz akord z lewej (ze znakami przykluczowymi):",
@@ -8054,7 +8054,7 @@ registerColocatedPhrases({
     no: "Velg akkorden til venstre (husk fortegn):"
   },
   "Akkord links wählen:": {
-    fr: "Choisissez l’accord à gauche :",
+    fr: "Choisis l’accord à gauche :",
     es: "Elige el acorde de la izquierda:",
     it: "Scegli l’accordo a sinistra:",
     pl: "Wybierz akord z lewej:",
@@ -8067,7 +8067,7 @@ registerColocatedPhrases({
     no: "Velg akkorden til venstre:"
   },
   "Grundton stimmt! Prüfe Vorzeichen, Terz & Zusatztöne genau.": {
-    fr: "Bonne fondamentale ! Vérifiez altérations, tierce et extensions.",
+    fr: "Bonne fondamentale ! Vérifie altérations, tierce et extensions.",
     es: "¡Fundamental correcta! Revisa alteraciones, tercera y extensiones.",
     it: "Fondamentale giusta! Controlla alterazioni, terza ed estensioni.",
     pl: "Pryma się zgadza! Sprawdź dokładnie znaki chromatyczne, tercję i składniki.",
@@ -8080,7 +8080,7 @@ registerColocatedPhrases({
     no: "Grunntonen stemmer! Sjekk fortegn, ters og tilleggstoner nøye."
   },
   "Achte auf den echten Grundton (Umkehrung!) und den Schlüssel.": {
-    fr: "Repérez la vraie fondamentale (renversement !) et la clé.",
+    fr: "Repère la vraie fondamentale (renversement !) et la clé.",
     es: "Localiza la fundamental real (¡inversión!) y la clave.",
     it: "Fai attenzione alla vera fondamentale (rivolto!) e alla chiave.",
     pl: "Zwróć uwagę na prawdziwą prymę (przewrót!) i klucz.",
@@ -8093,7 +8093,7 @@ registerColocatedPhrases({
     no: "Pass på den virkelige grunntonen (omvending!) og nøkkelen."
   },
   "Lies zuerst den Grundton im {clef} – oder tippe „Überspringen“.": {
-    fr: "Lisez d’abord la fondamentale en {clef} — ou touchez « Passer ».",
+    fr: "Lis d’abord la fondamentale en {clef} — ou touche « Passer ».",
     es: "Lee primero la fundamental en {clef}, o toca «Saltar».",
     it: "Leggi prima la fondamentale in {clef} — oppure tocca «Salta».",
     pl: "Odczytaj najpierw prymę w {clef} — albo dotknij „Pomiń”.",
@@ -8106,7 +8106,7 @@ registerColocatedPhrases({
     no: "Les grunntonen i {clef} først – eller trykk «Hopp over»."
   },
   "Höre den Akkord & schau auf den ersten Akkord links…": {
-    fr: "Écoutez l’accord et observez le premier accord à gauche…",
+    fr: "Écoute l’accord et observe le premier accord à gauche…",
     es: "Escucha el acorde y observa el primer acorde de la izquierda…",
     it: "Ascolta l’accordo e guarda il primo accordo a sinistra…",
     pl: "Posłuchaj akordu i spójrz na pierwszy akord z lewej…",
@@ -8119,7 +8119,7 @@ registerColocatedPhrases({
     no: "Hør akkorden og se på den første akkorden til venstre…"
   },
   "Weiter so – welche Töne fehlen noch?": {
-    fr: "Continuez – quelles notes manquent encore ?",
+    fr: "Continue – quelles notes manquent encore ?",
     es: "Sigue: ¿qué notas faltan todavía?",
     it: "Avanti così — quali note mancano ancora?",
     pl: "Tak trzymaj – których dźwięków jeszcze brakuje?",
@@ -8132,7 +8132,7 @@ registerColocatedPhrases({
     no: "Fortsett slik – hvilke toner mangler fortsatt?"
   },
   "Lies den Rhythmus mit – nach dem Vorzähler tippst du ihn zum Metronom": {
-    fr: "Lisez le rythme – après le décompte, tapez-le avec le métronome",
+    fr: "Lis le rythme – après le décompte, tape-le avec le métronome",
     es: "Lee el ritmo: tras la cuenta previa, tócalo con el metrónomo",
     it: "Segui il ritmo — dopo il conteggio, battilo a tempo col metronomo",
     pl: "Czytaj rytm – po odliczaniu wystukaj go z metronomem",
@@ -8158,7 +8158,7 @@ registerColocatedPhrases({
     no: "Gjør deg klar – start på eneren!"
   },
   "Blindflug: Jetzt vom Blatt tappen!": {
-    fr: "Mode aveugle : tapez à vue maintenant !",
+    fr: "Mode aveugle : tape à vue maintenant !",
     es: "Modo a ciegas: ¡toca a primera vista ahora!",
     it: "Alla cieca: ora batti a prima vista!",
     pl: "Na ślepo: wystukaj teraz z nut!",
@@ -8171,7 +8171,7 @@ registerColocatedPhrases({
     no: "Blindflyging: Klapp fra notene nå!"
   },
   "Jetzt vom Blatt tappen!": {
-    fr: "Tapez à vue maintenant !",
+    fr: "Tape à vue maintenant !",
     es: "¡Toca a primera vista ahora!",
     it: "Ora batti a prima vista!",
     pl: "Teraz wystukaj z nut!",
@@ -8223,7 +8223,7 @@ registerColocatedPhrases({
     no: "AKKORDTONE {found}/{total}"
   },
   "Tippe den notierten Rhythmus im {m}-Takt zum Metronom.": {
-    fr: "Tapez le rythme écrit en {m} avec le métronome.",
+    fr: "Tape le rythme écrit en {m} avec le métronome.",
     es: "Toca el ritmo escrito en {m} con el metrónomo.",
     it: "Batti il ritmo scritto in {m} a tempo col metronomo.",
     pl: "Wystukaj zapisany rytm w metrum {m} z metronomem.",
@@ -8262,7 +8262,7 @@ registerColocatedPhrases({
     no: "Tonika (i)"
   },
   "Sing mit!": {
-    fr: "Chantez avec nous !",
+    fr: "Chante avec nous !",
     es: "¡Canta con nosotros!",
     it: "Canta anche tu!",
     pl: "Śpiewaj z nami!",
@@ -8275,7 +8275,7 @@ registerColocatedPhrases({
     no: "Syng med!"
   },
   "Summ beide Töne nach, bevor du antwortest – deine Stimme spürt den Abstand oft schneller als der Kopf.": {
-    fr: "Fredonnez les deux notes avant de répondre – votre voix sent souvent l’écart plus vite que votre tête.",
+    fr: "Fredonne les deux notes avant de répondre – ta voix sent souvent l’écart plus vite que ta tête.",
     es: "Tararea las dos notas antes de responder: tu voz suele sentir la distancia antes que tu cabeza.",
     it: "Canticchia entrambe le note prima di rispondere — spesso la tua voce sente la distanza prima della testa.",
     pl: "Zanuć oba dźwięki, zanim odpowiesz – twój głos często wyczuwa odległość szybciej niż głowa.",
@@ -8288,7 +8288,7 @@ registerColocatedPhrases({
     no: "Nynn begge tonene etter før du svarer – stemmen kjenner ofte avstanden raskere enn hodet."
   },
   "Sing beide Töne abwärts nach – stell dir dabei eine Treppe nach unten vor.": {
-    fr: "Chantez les deux notes en descendant – imaginez un escalier qui descend.",
+    fr: "Chante les deux notes en descendant – imagine un escalier qui descend.",
     es: "Canta las dos notas bajando: imagina una escalera que desciende.",
     it: "Canta entrambe le note scendendo — immagina una scala che scende.",
     pl: "Zaśpiewaj oba dźwięki w dół – wyobraź sobie schody prowadzące w dół.",
@@ -8301,7 +8301,7 @@ registerColocatedPhrases({
     no: "Syng begge tonene nedover etter – se for deg en trapp nedover."
   },
   "Summ erst den tiefen, dann den hohen Ton heraus – so wird aus dem Zusammenklang ein Schritt, den du singen kannst.": {
-    fr: "Fredonnez d’abord la note grave, puis la note aiguë – l’accord devient ainsi un pas que vous pouvez chanter.",
+    fr: "Fredonne d’abord la note grave, puis la note aiguë – l’accord devient ainsi un pas que tu peux chanter.",
     es: "Tararea primero la nota grave y luego la aguda: así el acorde se convierte en un paso que puedes cantar.",
     it: "Canticchia prima la nota grave e poi quella acuta — così il bicordo diventa un passo che puoi cantare.",
     pl: "Zanuć najpierw niższy, potem wyższy dźwięk – tak współbrzmienie zmienia się w krok, który możesz zaśpiewać.",
@@ -8314,7 +8314,7 @@ registerColocatedPhrases({
     no: "Nynn først den dype, så den høye tonen – da blir samklangen til et steg du kan synge."
   },
   "Summ den Grundton der Fläche mit und sing dann den Klavierton darüber – spür, wie weit deine Stimme springen muss.": {
-    fr: "Fredonnez la fondamentale de la nappe, puis chantez la note du piano par-dessus – sentez jusqu’où votre voix doit sauter.",
+    fr: "Fredonne la fondamentale de la nappe, puis chante la note du piano par-dessus – sens jusqu’où ta voix doit sauter.",
     es: "Tararea la fundamental del colchón y luego canta encima la nota del piano: siente cuánto tiene que saltar tu voz.",
     it: "Canticchia la fondamentale del tappeto e poi canta sopra la nota del pianoforte — senti quanto deve saltare la tua voce.",
     pl: "Nuć dźwięk podstawowy plamy, a potem zaśpiewaj nad nim dźwięk fortepianu – poczuj, jak daleko musi skoczyć twój głos.",
@@ -8327,7 +8327,7 @@ registerColocatedPhrases({
     no: "Nynn med på grunntonen i flaten og syng så pianotonen over – kjenn hvor langt stemmen må hoppe."
   },
   "Sing jeden Ton mit seiner Stufenzahl mit (1, 2, 3 …) – so verankert sich jede Stufe fest in deinem Ohr.": {
-    fr: "Chantez chaque note avec son numéro de degré (1, 2, 3 …) – chaque degré s’ancre ainsi solidement dans votre oreille.",
+    fr: "Chante chaque note avec son numéro de degré (1, 2, 3 …) – chaque degré s’ancre ainsi solidement dans ton oreille.",
     es: "Canta cada nota con su número de grado (1, 2, 3…): así cada grado se graba con firmeza en tu oído.",
     it: "Canta ogni nota con il suo numero di grado (1, 2, 3 …) — così ogni grado si fissa bene nel tuo orecchio.",
     pl: "Śpiewaj każdy dźwięk z numerem stopnia (1, 2, 3 …) – tak każdy stopień mocno zakotwiczy się w twoim uchu.",
@@ -8340,7 +8340,7 @@ registerColocatedPhrases({
     no: "Syng med på hver tone med trinntallet (1, 2, 3 …) – slik fester hvert trinn seg i øret ditt."
   },
   "Sing jeden Ton mit seinem Namen mit (Do, Re, Mi …) – so verankert sich jede Stufe fest in deinem Ohr.": {
-    fr: "Chantez chaque note avec son nom (Do, Ré, Mi …) – chaque degré s’ancre ainsi solidement dans votre oreille.",
+    fr: "Chante chaque note avec son nom (Do, Ré, Mi …) – chaque degré s’ancre ainsi solidement dans ton oreille.",
     es: "Canta cada nota con su nombre (Do, Re, Mi…): así cada grado se graba con firmeza en tu oído.",
     it: "Canta ogni nota con il suo nome (Do, Re, Mi …) — così ogni grado si fissa bene nel tuo orecchio.",
     pl: "Śpiewaj każdy dźwięk z jego nazwą (Do, Re, Mi …) – tak każdy stopień mocno zakotwiczy się w twoim uchu.",
@@ -8405,7 +8405,7 @@ registerColocatedPhrases({
     no: "Strykere ➔ Piano"
   },
   "Welches Intervall hörst du über der Fläche?": {
-    fr: "Quel intervalle entendez-vous sur la nappe ?",
+    fr: "Quel intervalle entends-tu sur la nappe ?",
     es: "¿Qué intervalo oyes sobre el colchón?",
     it: "Quale intervallo senti sopra il tappeto?",
     pl: "Jaki interwał słyszysz nad plamą?",
@@ -8431,7 +8431,7 @@ registerColocatedPhrases({
     no: "Pianointervall"
   },
   "Höre den Ton & schau auf die erste Note links…": {
-    fr: "Écoutez le son et lisez la première note à gauche…",
+    fr: "Écoute le son et lis la première note à gauche…",
     es: "Escucha el sonido y lee la primera nota de la izquierda…",
     it: "Ascolta la nota e guarda la prima nota a sinistra…",
     pl: "Posłuchaj dźwięku i spójrz na pierwszą nutę z lewej…",
@@ -9409,7 +9409,7 @@ registerColocatedPhrases({
     no: "3. Omfang / utsnitt:"
   },
   "4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):": {
-    fr: "4. Intervalles actifs (touchez pour activer/désactiver, de 2 à 8) :",
+    fr: "4. Intervalles actifs (touche pour activer/désactiver, de 2 à 8) :",
     es: "4. Intervalos activos (toca para activar/desactivar, de 2 a 8):",
     it: "4. Intervalli attivi (tocca per attivare/disattivare, da 2 a 8):",
     pl: "4. Aktywne interwały (dotknij, aby włączyć/wyłączyć, od 2 do 8):",
@@ -9708,7 +9708,7 @@ registerColocatedPhrases({
     no: "Hel skala, mellomleie, fast toneart C-dur"
   },
   "Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur": {
-    fr: "Écoutez la cadence majeure (I–vi–IV–V) et identifiez le degré joué sur le clavier",
+    fr: "Écoute la cadence majeure (I–vi–IV–V) et identifie le degré joué sur le clavier",
     es: "Escucha la cadencia mayor (I–vi–IV–V) e identifica el grado tocado en el teclado",
     it: "Ascolta la cadenza maggiore (I–vi–IV–V) e riconosci il grado suonato sulla tastiera",
     pl: "Posłuchaj kadencji dur (I–vi–IV–V) i wskaż usłyszany stopień na klawiaturze",
@@ -9721,7 +9721,7 @@ registerColocatedPhrases({
     no: "Hør durkadensen (I–vi–IV–V) og gjenkjenn det spilte tonetrinnet på klaviaturet"
   },
   "Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll": {
-    fr: "Écoutez la cadence mineure (i–VI–iv–V) et identifiez le degré joué en mineur naturel",
+    fr: "Écoute la cadence mineure (i–VI–iv–V) et identifie le degré joué en mineur naturel",
     es: "Escucha la cadencia menor (i–VI–iv–V) e identifica el grado en menor natural",
     it: "Ascolta la cadenza minore (i–VI–iv–V) e riconosci il grado in minore naturale",
     pl: "Posłuchaj kadencji moll (i–VI–iv–V) i wskaż stopień w skali moll naturalnej",
@@ -10215,7 +10215,7 @@ registerColocatedPhrases({
     no: "Nedre halvdel (Do–Fa)"
   },
   "Wähle beliebige Dur- oder Moll-Tonart, Tonraum & Oktavlage frei – auch direkt in der Übung jederzeit anpassbar": {
-    fr: "Choisissez librement tonalité majeure ou mineure, étendue et octave — modifiable à tout moment dans l’exercice",
+    fr: "Choisis librement tonalité majeure ou mineure, étendue et octave — modifiable à tout moment dans l’exercice",
     es: "Elige libremente cualquier tonalidad mayor o menor, rango y octava — también ajustable dentro del ejercicio",
     it: "Scegli liberamente qualsiasi tonalità maggiore o minore, estensione e ottava – modificabile in ogni momento nell’esercizio",
     pl: "Wybierz dowolną tonację dur lub moll, zakres i oktawę — do zmiany także w trakcie ćwiczenia",
@@ -10267,7 +10267,7 @@ registerColocatedPhrases({
     no: "flere okt."
   },
   "Wähle einen Aufgabentyp": {
-    fr: "Choisissez un type d’exercice",
+    fr: "Choisis un type d’exercice",
     es: "Elige un tipo de ejercicio",
     it: "Scegli un tipo di esercizio",
     pl: "Wybierz typ ćwiczenia",
@@ -10661,7 +10661,7 @@ registerColocatedPhrases({
     no: "Velg toneart / faste fortegn"
   },
   "Lege fest, ob Tonarten mit Vorzeichen am Notenanfang stehen sollen – gilt auch für alle Schlüssel-Übungen.": {
-    fr: "Définissez si une armure apparaît au début de la portée — s’applique aussi à tous les exercices de clés.",
+    fr: "Définis si une armure apparaît au début de la portée — s’applique aussi à tous les exercices de clés.",
     es: "Define si debe aparecer una armadura al inicio del pentagrama — también se aplica a todas las claves.",
     it: "Scegli se mostrare l’armatura di chiave all’inizio del pentagramma – vale anche per tutti gli esercizi sulle chiavi.",
     pl: "Ustal znaki przykluczowe na początku pięciolinii — obowiązuje też we wszystkich ćwiczeniach kluczy.",
@@ -10713,7 +10713,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Kadens"
   },
   "Höre die 4 Takte der Kadenz, erkenne die fehlende Akkordstufe und tippe sie unten an.": {
-    fr: "Écoutez les 4 mesures de la cadence, reconnaissez le degré manquant et touchez-le en bas.",
+    fr: "Écoute les 4 mesures de la cadence, reconnais le degré manquant et touche-le en bas.",
     es: "Escucha los 4 compases de la cadencia, reconoce el grado que falta y tócalo abajo.",
     it: "Ascolta le 4 battute della cadenza, riconosci il grado mancante e toccalo qui sotto.",
     pl: "Posłuchaj 4 taktów kadencji, rozpoznaj brakujący stopień akordu i dotknij go poniżej.",
@@ -10726,7 +10726,7 @@ registerColocatedPhrases({
     no: "Hør på de 4 taktene i kadensen, kjenn igjen det manglende akkordtrinnet og trykk på det nederst."
   },
   "Hör zu: Die 4 Takte laufen oben mit – achte besonders auf den markierten Zieltakt.": {
-    fr: "Écoutez : les 4 mesures défilent en haut — concentrez-vous sur la mesure cible.",
+    fr: "Écoute : les 4 mesures défilent en haut — concentre-toi sur la mesure cible.",
     es: "Escucha: los 4 compases avanzan arriba — concéntrate en el compás marcado.",
     it: "Ascolta: le 4 battute scorrono in alto – fai attenzione alla battuta evidenziata.",
     pl: "Posłuchaj: 4 takty przesuwają się u góry — zwróć uwagę na wyróżniony takt docelowy.",
@@ -10739,7 +10739,7 @@ registerColocatedPhrases({
     no: "Lytt: De 4 taktene går øverst – følg ekstra godt med på den markerte måltakten."
   },
   "Das war {lbl}! Tippe genau auf diese Kachel, um zu lösen.": {
-    fr: "C’était {lbl} ! Touchez cette case pour répondre.",
+    fr: "C’était {lbl} ! Touche cette case pour répondre.",
     es: "¡Era {lbl}! Toca esta casilla para responder.",
     it: "Era {lbl}! Tocca proprio questa casella per rispondere.",
     pl: "To było {lbl}! Dotknij tego kafelka, aby odpowiedzieć.",
@@ -10765,7 +10765,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Intervaller"
   },
   "Vergleiche den Abstand zwischen den beiden Tönen und wähle unten das passende Intervall.": {
-    fr: "Comparez l’écart entre les deux notes et choisissez l’intervalle correspondant en bas.",
+    fr: "Compare l’écart entre les deux notes et choisis l’intervalle correspondant en bas.",
     es: "Compara la distancia entre ambas notas y elige el intervalo correspondiente abajo.",
     it: "Confronta la distanza tra le due note e scegli qui sotto l’intervallo corrispondente.",
     pl: "Porównaj odległość między dwoma dźwiękami i wybierz pasujący interwał poniżej.",
@@ -10778,7 +10778,7 @@ registerColocatedPhrases({
     no: "Sammenlign avstanden mellom de to tonene og velg intervallet som passer nederst."
   },
   "Hör zu: Erst der Ausgangston, dann der Zielton – achte auf den Abstand dazwischen.": {
-    fr: "Écoutez : notez l’écart entre la note de départ et la note cible.",
+    fr: "Écoute : note l’écart entre la note de départ et la note cible.",
     es: "Escucha: fíjate en la distancia entre la nota de partida y la nota objetivo.",
     it: "Ascolta: prima la nota di partenza, poi la nota obiettivo – fai attenzione alla distanza tra le due.",
     pl: "Posłuchaj: zwróć uwagę na odległość między dźwiękiem wyjściowym a docelowym.",
@@ -10817,7 +10817,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Akkorder"
   },
   "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.": {
-    fr: "Écoutez la couleur ou le renversement de l’accord et choisissez le bon type en bas.",
+    fr: "Écoute la couleur ou le renversement de l’accord et choisis le bon type en bas.",
     es: "Escucha la sonoridad o la inversión del acorde y elige el tipo correspondiente abajo.",
     it: "Ascolta il colore o il rivolto dell’accordo e scegli qui sotto il tipo corretto.",
     pl: "Posłuchaj brzmienia lub przewrotu akordu i wybierz odpowiedni typ poniżej.",
@@ -10830,7 +10830,7 @@ registerColocatedPhrases({
     no: "Hør på klangen eller leiet til akkorden og velg typen som passer nederst."
   },
   "Hör zu: Achte auf den Gesamtklang (hell, dunkel, gespannt) und den tiefsten Ton.": {
-    fr: "Écoutez : prêtez attention à la couleur globale (clair, sombre, tendu) et à la basse.",
+    fr: "Écoute : prête attention à la couleur globale (clair, sombre, tendu) et à la basse.",
     es: "Escucha: presta atención al color general (brillante, oscuro, tenso) y al bajo.",
     it: "Ascolta: fai attenzione al suono d’insieme (chiaro, scuro, teso) e alla nota più grave.",
     pl: "Posłuchaj: zwróć uwagę na ogólne brzmienie (jasne, ciemne, napięte) i dźwięk basowy.",
@@ -10843,7 +10843,7 @@ registerColocatedPhrases({
     no: "Lytt: Legg merke til helhetsklangen (lys, mørk, spent) og den dypeste tonen."
   },
   "Dieser Akkord ist {lbl} – wähle unten die markierte Kachel.": {
-    fr: "Cet accord est {lbl} — sélectionnez la case mise en évidence en bas.",
+    fr: "Cet accord est {lbl} — sélectionne la case mise en évidence en bas.",
     es: "Este acorde es {lbl} — selecciona la casilla resaltada abajo.",
     it: "Questo accordo è {lbl} – seleziona qui sotto la casella evidenziata.",
     pl: "Ten akord to {lbl} — wybierz podświetlony kafelek poniżej.",
@@ -10869,7 +10869,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Skalaer og modi"
   },
   "Der Grundton gibt dir Halt – erkenne am typischen Charakterton den Modus und tippe ihn an.": {
-    fr: "La fondamentale vous ancre — reconnaissez le mode à sa note typique et touchez-le.",
+    fr: "La fondamentale t’ancre — reconnais le mode à sa note typique et touche-le.",
     es: "La tónica te da referencia — reconoce el modo por su nota característica y tócalo.",
     it: "La tonica ti fa da riferimento – riconosci il modo dalla sua nota caratteristica e toccalo.",
     pl: "Dźwięk podstawowy daje oparcie — rozpoznaj tryb po nucie charakterystycznej i dotknij go.",
@@ -10882,7 +10882,7 @@ registerColocatedPhrases({
     no: "Grunntonen gir deg feste – kjenn igjen modusen på den karakteristiske tonen og trykk på den."
   },
   "Hör zu: Achte auf die besondere Klangfarbe über dem Grundton.": {
-    fr: "Écoutez : concentrez-vous sur la couleur caractéristique au-dessus de la fondamentale.",
+    fr: "Écoute : concentre-toi sur la couleur caractéristique au-dessus de la fondamentale.",
     es: "Escucha: fíjate en el color característico sobre la tónica.",
     it: "Ascolta: fai attenzione al colore caratteristico sopra la tonica.",
     pl: "Posłuchaj: skup się na charakterystycznym zabarwieniu nad dźwiękiem podstawowym.",
@@ -10895,7 +10895,7 @@ registerColocatedPhrases({
     no: "Lytt: Legg merke til den spesielle klangfargen over grunntonen."
   },
   "Diese Klangfarbe gehört zu {lbl} – tippe unten auf die hervorgehobene Kachel.": {
-    fr: "Cette couleur correspond à {lbl} — touchez la case mise en évidence en bas.",
+    fr: "Cette couleur correspond à {lbl} — touche la case mise en évidence en bas.",
     es: "Ese color pertenece a {lbl} — toca la casilla resaltada abajo.",
     it: "Questo colore appartiene a {lbl} – tocca qui sotto la casella evidenziata.",
     pl: "To brzmienie należy do {lbl} — dotknij podświetlonego kafelka poniżej.",
@@ -10921,7 +10921,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Solfège"
   },
   "Erst hörst du die Tonart-Kadenz, dann einen einzelnen Zielton – tippe seine Taste auf der Klaviatur.": {
-    fr: "Vous entendez d’abord la cadence de la tonalité, puis une note cible — touchez sa touche au clavier.",
+    fr: "Tu entends d’abord la cadence de la tonalité, puis une note cible — appuie sur sa touche au clavier.",
     es: "Primero escuchas la cadencia de la tonalidad y luego una nota objetivo — toca su tecla en el teclado.",
     it: "Prima ascolti la cadenza della tonalità, poi una singola nota obiettivo – tocca il suo tasto sulla tastiera.",
     pl: "Najpierw słyszysz kadencję tonacji, potem pojedynczy dźwięk — dotknij jego klawisza na klawiaturze.",
@@ -10934,7 +10934,7 @@ registerColocatedPhrases({
     no: "Først hører du toneart-kadensen, så én enkelt måltone – trykk på tangenten dens på klaviaturet."
   },
   "Hör zu: Die Kadenz verankert Do – merk dir danach genau den einzelnen Zielton.": {
-    fr: "Écoutez : la cadence ancre Do — mémorisez ensuite la note cible unique.",
+    fr: "Écoute : la cadence ancre Do — mémorise ensuite la note cible unique.",
     es: "Escucha: la cadencia fija Do — después memoriza con precisión la nota objetivo.",
     it: "Ascolta: la cadenza fissa il Do – poi memorizza bene la singola nota obiettivo.",
     pl: "Posłuchaj: kadencja utrwala Do — potem zapamiętaj dokładnie pojedynczy dźwięk.",
@@ -10973,7 +10973,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Melodi"
   },
   "Höre die kurze Melodie und spiele sie anschließend Ton für Ton auf der Klaviatur nach.": {
-    fr: "Écoutez la courte mélodie, puis rejouez-la note par note sur le clavier.",
+    fr: "Écoute la courte mélodie, puis rejoue-la note par note sur le clavier.",
     es: "Escucha la breve melodía y luego tócala nota a nota en el teclado.",
     it: "Ascolta la breve melodia e poi risuonala nota per nota sulla tastiera.",
     pl: "Posłuchaj krótkiej melodii, a następnie zagraj ją dźwięk po dźwięku na klawiaturze.",
@@ -10986,7 +10986,7 @@ registerColocatedPhrases({
     no: "Hør på den korte melodien og spill den deretter tone for tone etter på klaviaturet."
   },
   "Hör zu: Die Töne laufen oben der Reihe nach durch.": {
-    fr: "Écoutez : les notes défilent dans l’ordre en haut.",
+    fr: "Écoute : les notes défilent dans l’ordre en haut.",
     es: "Escucha: las notas avanzan en orden arriba.",
     it: "Ascolta: le note scorrono in ordine qui sopra.",
     pl: "Posłuchaj: dźwięki przesuwają się kolejno u góry.",
@@ -11025,7 +11025,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Melodidiktat"
   },
   "Wähle für jeden Ton der Melodie sowohl die richtige Klaviatur-Taste als auch den Notenwert.": {
-    fr: "Pour chaque note de la mélodie, choisissez la bonne touche du clavier et la bonne valeur rythmique.",
+    fr: "Pour chaque note de la mélodie, choisis la bonne touche du clavier et la bonne valeur rythmique.",
     es: "Para cada nota de la melodía, elige tanto la tecla correcta como la figura rítmica.",
     it: "Per ogni nota della melodia scegli sia il tasto corretto sulla tastiera sia il valore ritmico.",
     pl: "Dla każdego dźwięku melodii wybierz zarówno właściwy klawisz, jak i wartość rytmiczną.",
@@ -11038,7 +11038,7 @@ registerColocatedPhrases({
     no: "Velg både riktig tangent på klaviaturet og riktig noteverdi for hver tone i melodien."
   },
   "Hör zu: Merke dir Melodieverlauf und Rhythmus der Phrase.": {
-    fr: "Écoutez : mémorisez la courbe mélodique et le rythme de la phrase.",
+    fr: "Écoute : mémorise la courbe mélodique et le rythme de la phrase.",
     es: "Escucha: memoriza tanto el contorno melódico como el ritmo de la frase.",
     it: "Ascolta: memorizza sia l’andamento melodico sia il ritmo della frase.",
     pl: "Posłuchaj: zapamiętaj linię melodyczną i rytm frazy.",
@@ -11051,7 +11051,7 @@ registerColocatedPhrases({
     no: "Lytt: Husk både melodilinjen og rytmen i frasen."
   },
   "Pro Platz erst Taste antippen, dann den passenden Notenwert wählen – schon rückt der nächste Ton nach.": {
-    fr: "Pour chaque position, touchez la touche puis la valeur rythmique pour passer à la note suivante.",
+    fr: "Pour chaque position, appuie sur la touche puis la valeur rythmique pour passer à la note suivante.",
     es: "En cada posición, toca la tecla y elige la figura rítmica para pasar a la siguiente nota.",
     it: "Per ogni posizione tocca prima il tasto, poi scegli il valore ritmico giusto – e si passa alla nota successiva.",
     pl: "Dla każdego miejsca wybierz klawisz i wartość nuty, aby przejść do kolejnego dźwięku.",
@@ -11077,7 +11077,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Rytmediktat"
   },
   "Höre den 4-Schlag-Rhythmus und setze unten für jede Zählzeit das passende Notenbild ein.": {
-    fr: "Écoutez le rythme sur 4 temps et choisissez en bas la figure correspondant à chaque temps.",
+    fr: "Écoute le rythme sur 4 temps et choisis en bas la figure correspondant à chaque temps.",
     es: "Escucha el ritmo de 4 tiempos y coloca abajo la figura rítmica de cada pulso.",
     it: "Ascolta il ritmo di 4 battiti e inserisci qui sotto la figura ritmica giusta per ogni tempo.",
     pl: "Posłuchaj 4-miarowego rytmu i wybierz poniżej pasującą figurę dla każdego uderzenia.",
@@ -11090,7 +11090,7 @@ registerColocatedPhrases({
     no: "Hør på 4-slagsrytmen og sett inn notebildet som passer for hvert slag nederst."
   },
   "Hör zu: Nach dem Einzähler erklingt das Muster über 4 Zählzeiten.": {
-    fr: "Écoutez : après le décompte, le motif joue sur 4 temps.",
+    fr: "Écoute : après le décompte, le motif joue sur 4 temps.",
     es: "Escucha: tras la cuenta previa suena el patrón de 4 tiempos.",
     it: "Ascolta: dopo il conteggio iniziale suona il pattern su 4 tempi.",
     pl: "Posłuchaj: po odliczeniu rozbrzmiewa wzór na 4 uderzenia.",
@@ -11129,7 +11129,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Klappe rytme"
   },
   "Nach dem Einzähler hörst du das Muster – danach klopfst du es exakt im Takt auf das Pad.": {
-    fr: "Après le décompte, vous entendez le motif — puis vous le frappez en rythme sur le pad.",
+    fr: "Après le décompte, tu entends le motif — puis tu le frappes en rythme sur le pad.",
     es: "Tras la cuenta previa escuchas el patrón — luego lo marcas a tiempo sobre el pad.",
     it: "Dopo il conteggio iniziale ascolti il pattern – poi lo batti esattamente a tempo sul pad.",
     pl: "Po odliczeniu słyszysz wzór — potem wyklaskujesz go dokładnie w rytmie na padzie.",
@@ -11142,7 +11142,7 @@ registerColocatedPhrases({
     no: "Etter inntellingen hører du mønsteret – deretter klapper du det nøyaktig i takt på paden."
   },
   "Hör zu & schau aufs Pad: Erst der Einzähler, dann blitzt das Pad genau auf jedem Ziel-Schlag auf.": {
-    fr: "Écoutez et regardez le pad : après le décompte, le pad s’allume exactement sur chaque coup.",
+    fr: "Écoute et regarde le pad : après le décompte, le pad s’allume exactement sur chaque coup.",
     es: "Escucha y mira el pad: tras la cuenta, el pad destella exactamente en cada golpe.",
     it: "Ascolta e guarda il pad: prima il conteggio iniziale, poi il pad lampeggia esattamente su ogni colpo.",
     pl: "Słuchaj i patrz na pad: po odliczeniu pad błyska dokładnie na każde uderzenie.",
@@ -11155,7 +11155,7 @@ registerColocatedPhrases({
     no: "Lytt og se på paden: Først inntelling, så blinker paden nøyaktig på hvert målslag."
   },
   "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!": {
-    fr: "Regardez bien : on frappe le pad à chaque éclair !",
+    fr: "Regarde bien : on frappe le pad à chaque éclair !",
     es: "¡Fíjate bien: se toca el pad cada vez que destella!",
     it: "Guarda bene: ogni volta che il pad lampeggia, si batte!",
     pl: "Patrz uważnie: uderzamy w pad za każdym razem, gdy błyśnie!",
@@ -11181,7 +11181,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Taktart og groove"
   },
   "Achte auf den betonten ersten Schlag und das Grundmuster – wähle dann unten die passende Kachel.": {
-    fr: "Repérez le premier temps accentué et le groove — choisissez ensuite la bonne case en bas.",
+    fr: "Repère le premier temps accentué et le groove — choisis ensuite la bonne case en bas.",
     es: "Fíjate en el primer tiempo acentuado y el patrón — luego elige la casilla adecuada abajo.",
     it: "Fai attenzione al primo battito accentato e al pattern di base – poi scegli qui sotto la casella giusta.",
     pl: "Zwróć uwagę na akcentowaną jedynkę i puls — potem wybierz odpowiedni kafelek poniżej.",
@@ -11194,7 +11194,7 @@ registerColocatedPhrases({
     no: "Legg merke til det betonte første slaget og grunnmønsteret – velg deretter ruten som passer nederst."
   },
   "Hör zu: Zähle leise bis zur nächsten betonten Eins mit.": {
-    fr: "Écoutez : comptez doucement jusqu’au prochain temps fort.",
+    fr: "Écoute : compte doucement jusqu’au prochain temps fort.",
     es: "Escucha: cuenta en voz baja hasta el siguiente tiempo fuerte.",
     it: "Ascolta: conta sottovoce fino al prossimo tempo forte.",
     pl: "Posłuchaj: licz cicho do kolejnej akcentowanej jedynki.",
@@ -11207,7 +11207,7 @@ registerColocatedPhrases({
     no: "Lytt: Tell stille med frem til neste betonte ener."
   },
   "Das gehörte Muster ist {lbl} – tippe unten auf diese Kachel.": {
-    fr: "Le motif entendu est {lbl} — touchez cette case en bas.",
+    fr: "Le motif entendu est {lbl} — touche cette case en bas.",
     es: "El patrón escuchado es {lbl} — toca esta casilla abajo.",
     it: "Il pattern ascoltato è {lbl} – tocca questa casella qui sotto.",
     pl: "Usłyszany wzór to {lbl} — dotknij tego kafelka poniżej.",
@@ -11233,7 +11233,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Notelesing"
   },
   "Lies immer die vorderste markierte Note links im Notensystem ab und tippe die passende Taste.": {
-    fr: "Lisez toujours la note mise en évidence tout à gauche et touchez la touche correspondante.",
+    fr: "Lis toujours la note mise en évidence tout à gauche et appuie sur la touche correspondante.",
     es: "Lee siempre la nota resaltada más a la izquierda del pentagrama y toca su tecla.",
     it: "Leggi sempre la prima nota evidenziata a sinistra sul pentagramma e tocca il tasto corrispondente.",
     pl: "Czytaj zawsze pierwszą wyróżnioną nutę po lewej na pięciolinii i dotknij właściwego klawisza.",
@@ -11246,7 +11246,7 @@ registerColocatedPhrases({
     no: "Les alltid den fremste markerte noten til venstre i notesystemet og trykk på tangenten som passer."
   },
   "Schau auf die erste Note links im System (inklusive Vorzeichen).": {
-    fr: "Regardez la première note à gauche sur la portée (armure et altérations comprises).",
+    fr: "Regarde la première note à gauche sur la portée (armure et altérations comprises).",
     es: "Observa la primera nota a la izquierda del pentagrama (incluyendo alteraciones).",
     it: "Guarda la prima nota a sinistra sul pentagramma (incluse le alterazioni).",
     pl: "Spójrz na pierwszą nutę po lewej na pięciolinii (wraz ze znakami chromatycznymi).",
@@ -11259,7 +11259,7 @@ registerColocatedPhrases({
     no: "Se på den første noten til venstre i systemet (inkludert fortegn)."
   },
   "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.": {
-    fr: "Cette note est {lbl} — touchez la touche marquée et la note suivante avance.",
+    fr: "Cette note est {lbl} — appuie sur la touche marquée et la note suivante avance.",
     es: "Esta nota es {lbl} — toca la tecla marcada y avanzará la siguiente nota.",
     it: "Questa nota è {lbl} – tocca il tasto evidenziato e avanza la nota successiva.",
     pl: "Ta nuta to {lbl} — dotknij zaznaczonego klawisza, a pojawi się kolejna nuta.",
@@ -11285,7 +11285,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Lese akkorder"
   },
   "Lies den vordersten Akkord im Notensystem von unten nach oben und wähle die passende Kachel.": {
-    fr: "Lisez l’accord le plus à gauche de bas en haut et choisissez la case correspondante.",
+    fr: "Lis l’accord le plus à gauche de bas en haut et choisis la case correspondante.",
     es: "Lee el acorde más a la izquierda de abajo arriba y elige la casilla correspondiente.",
     it: "Leggi il primo accordo sul pentagramma dal basso verso l’alto e scegli la casella corrispondente.",
     pl: "Przeczytaj pierwszy akord od dołu do góry i wybierz odpowiedni kafelek.",
@@ -11298,7 +11298,7 @@ registerColocatedPhrases({
     no: "Les den fremste akkorden i notesystemet nedenfra og opp og velg ruten som passer."
   },
   "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.": {
-    fr: "Observez l’accord à gauche — fondamentale, tierce et intervalles déterminent la réponse.",
+    fr: "Observe l’accord à gauche — fondamentale, tierce et intervalles déterminent la réponse.",
     es: "Observa el acorde a la izquierda — fundamental, tercera e intervalos definen la respuesta.",
     it: "Guarda l’accordo evidenziato a sinistra – fondamentale, terza e colore determinano la risposta.",
     pl: "Spójrz na wyróżniony akord po lewej — prymy, tercja i interwały wyznaczają odpowiedź.",
@@ -11311,7 +11311,7 @@ registerColocatedPhrases({
     no: "Se på den markerte akkorden til venstre – grunntone, ters og klangfarge avgjør svaret."
   },
   "Der notierte Akkord ist {lbl} – tippe unten auf die passende Kachel.": {
-    fr: "L’accord noté est {lbl} — touchez la case correspondante en bas.",
+    fr: "L’accord noté est {lbl} — touche la case correspondante en bas.",
     es: "El acorde escrito es {lbl} — toca la casilla correspondiente abajo.",
     it: "L’accordo scritto è {lbl} – tocca qui sotto la casella corrispondente.",
     pl: "Zapisany akord to {lbl} — dotknij właściwego kafelka poniżej.",
@@ -11337,7 +11337,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Frekvens- og EQ-trening"
   },
   "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.": {
-    fr: "Écoutez la hauteur pure de la sinusoïde et associez-la à sa fréquence en bas.",
+    fr: "Écoute la hauteur pure de la sinusoïde et associe-la à sa fréquence en bas.",
     es: "Escucha la altura pura del tono senoidal y relaciónala con su frecuencia abajo.",
     it: "Ascolta l’altezza pura del tono sinusoidale e abbinala qui sotto alla frequenza giusta.",
     pl: "Posłuchaj czystej wysokości sinusoidy i dopasuj ją do częstotliwości poniżej.",
@@ -11350,7 +11350,7 @@ registerColocatedPhrases({
     no: "Hør på den rene tonehøyden til sinustonen og koble den til frekvensen som passer nederst."
   },
   "Hör zu: Präge dir die Höhe des Sinustons ein.": {
-    fr: "Écoutez : concentrez-vous sur la hauteur exacte du son pur.",
+    fr: "Écoute : concentre-toi sur la hauteur exacte du son pur.",
     es: "Escucha: concéntrate en la altura exacta de la onda senoidal.",
     it: "Ascolta: imprimi bene l’altezza del tono sinusoidale.",
     pl: "Posłuchaj: skup się na dokładnej wysokości czystego tonu.",
@@ -11363,7 +11363,7 @@ registerColocatedPhrases({
     no: "Lytt: Prent inn tonehøyden til sinustonen."
   },
   "Die gesuchte Frequenz ist {lbl} – tippe unten auf die hervorgehobene Kachel.": {
-    fr: "La fréquence recherchée est {lbl} — touchez la case mise en évidence en bas.",
+    fr: "La fréquence recherchée est {lbl} — touche la case mise en évidence en bas.",
     es: "La frecuencia buscada es {lbl} — toca la casilla resaltada abajo.",
     it: "La frequenza cercata è {lbl} – tocca qui sotto la casella evidenziata.",
     pl: "Szukana częstotliwość to {lbl} — dotknij podświetlonego kafelka poniżej.",
@@ -11389,7 +11389,7 @@ registerColocatedPhrases({
     no: "Slik fungerer denne øvelsen"
   },
   "Höre die Aufgabe an und wähle anschließend unten die passende Antwort.": {
-    fr: "Écoutez l’exemple puis choisissez la bonne réponse en bas.",
+    fr: "Écoute l’exemple puis choisis la bonne réponse en bas.",
     es: "Escucha el ejemplo y luego elige la respuesta correcta abajo.",
     it: "Ascolta l’esercizio e poi scegli qui sotto la risposta corretta.",
     pl: "Posłuchaj przykładu, a następnie wybierz właściwą odpowiedź poniżej.",
@@ -11402,7 +11402,7 @@ registerColocatedPhrases({
     no: "Hør på oppgaven og velg deretter svaret som passer nederst."
   },
   "Hör genau hin – das Beispiel läuft gerade.": {
-    fr: "Écoutez attentivement — l’exemple est en cours.",
+    fr: "Écoute attentivement — l’exemple est en cours.",
     es: "Escucha con atención — el ejemplo está sonando.",
     it: "Ascolta con attenzione – l’esempio è in riproduzione.",
     pl: "Posłuchaj uważnie — przykład właśnie gra.",
@@ -11532,7 +11532,7 @@ registerColocatedPhrases({
     no: "TRINN 2 / 2 · KLAPP I TAKT"
   },
   "Erst den Puls aufnehmen…": {
-    fr: "Ressentez d’abord la pulsation…",
+    fr: "Ressens d’abord la pulsation…",
     es: "Siente primero el pulso…",
     it: "Senti prima la pulsazione…",
     pl: "Najpierw wyczuj puls…",
@@ -11545,7 +11545,7 @@ registerColocatedPhrases({
     no: "Kjenn pulsen først…"
   },
   "Jetzt im Takt klopfen!": {
-    fr: "Frappez en rythme maintenant !",
+    fr: "Frappe en rythme maintenant !",
     es: "¡Marca a tiempo ahora!",
     it: "Ora batti a tempo!",
     pl: "Teraz klaskaj w rytmie!",
@@ -11571,7 +11571,7 @@ registerColocatedPhrases({
     no: "Hvert blink = 1 trykk"
   },
   "Jetzt ist der EQ-Boost aktiv – hörst du, welches Frequenzband hervortritt?": {
-    fr: "Le boost EQ est actif — entendez-vous quelle bande ressort ?",
+    fr: "Le boost EQ est actif — entends-tu quelle bande ressort ?",
     es: "El realce EQ está activo — ¿notas qué banda sobresale?",
     it: "Ora il boost EQ è attivo – senti quale banda di frequenza emerge?",
     pl: "Podbicie EQ jest aktywne — słyszysz, które pasmo się wybija?",
@@ -11594,7 +11594,7 @@ registerColocatedPhrases({
     ar: "جاهز!"
   },
   "Jetzt bist du dran!": {
-    fr: "À vous de jouer !",
+    fr: "À toi de jouer !",
     es: "¡Ahora te toca!",
     it: "Ora tocca a te!",
     pl: "Teraz twoja kolej!",
@@ -11604,7 +11604,7 @@ registerColocatedPhrases({
     ar: "الآن دورك!"
   },
   "Wir laden dir gleich eine frische Aufgabe – tippe einfach direkt los!": {
-    fr: "Un nouvel exercice arrive — commencez directement !",
+    fr: "Un nouvel exercice arrive — commence directement !",
     es: "Cargaremos un nuevo ejercicio — ¡empieza directamente!",
     it: "Stiamo caricando un nuovo esercizio – inizia pure subito!",
     pl: "Załadujemy nowe zadanie — po prostu zacznij!",
@@ -11614,7 +11614,7 @@ registerColocatedPhrases({
     ar: "سنحمّل لك تمرينًا جديدًا حالًا – ابدأ بالنقر مباشرة!"
   },
   "Wir laden dir jetzt eine frische Aufgabe – drücke unten auf Abspielen, sobald du bereit bist.": {
-    fr: "Nous chargeons un nouvel exercice — appuyez sur Lire dès que vous êtes prêt.",
+    fr: "Nous chargeons un nouvel exercice — appuie sur Lire dès que tu es prêt.",
     es: "Cargaremos un nuevo ejercicio — pulsa Reproducir cuando estés listo.",
     it: "Ora carichiamo un nuovo esercizio – premi Riproduci qui sotto appena sei pronto.",
     pl: "Załadujemy nowe zadanie — naciśnij Odtwórz poniżej, gdy będziesz gotowy.",

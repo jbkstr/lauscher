@@ -712,7 +712,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Unzählige Pop-Hits kommen mit denselben vier Akkorden aus: I – V – vi – IV. Hör beim nächsten Radiosong mal genau hin!“" },
     en: { cat: "Did You Know?", text: "“Countless pop hits get by with the same four chords: I – V – vi – IV. Listen closely to the next song on the radio!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« D’innombrables tubes pop se contentent des quatre mêmes accords : I – V – vi – IV. Écoute bien la prochaine chanson à la radio ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« D’innombrables tubes pop se contentent des quatre mêmes accords : I – V – vi – IV. Écoute bien la prochaine chanson à la radio ! »" },
     es: { cat: "¿Lo sabías?", text: "«Innumerables éxitos pop se las arreglan con los mismos cuatro acordes: I – V – vi – IV. ¡Escucha con atención la próxima canción en la radio!»" },
     it: { cat: "Lo sapevi?", text: "«Innumerevoli successi pop si reggono sugli stessi quattro accordi: I – V – vi – IV. Ascolta bene la prossima canzone alla radio!»" },
     nl: { cat: "Wist je dat?", text: "“Ontelbare pophits doen het met dezelfde vier akkoorden: I – V – vi – IV. Luister bij het volgende nummer op de radio maar eens goed!”" },
@@ -727,7 +727,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Bei einer Oktave schwingt der obere Ton exakt doppelt so schnell wie der untere (Verhältnis 2:1).“" },
     en: { cat: "Did You Know?", text: "“In a pure octave, the upper note vibrates exactly twice as fast as the lower one (a 2:1 ratio).”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Dans une octave pure, l’aigu vibre exactement deux fois plus vite que le grave (rapport 2:1). »" },
+    fr: { cat: "Le savais-tu ?", text: "« Dans une octave pure, l’aigu vibre exactement deux fois plus vite que le grave (rapport 2:1). »" },
     es: { cat: "¿Lo sabías?", text: "«En una octava justa, la nota aguda vibra exactamente el doble de rápido que la grave (proporción 2:1).»" },
     it: { cat: "Lo sapevi?", text: "«In un’ottava giusta la nota acuta vibra esattamente il doppio più velocemente di quella grave (rapporto 2:1).»" },
     nl: { cat: "Wist je dat?", text: "“Bij een rein octaaf trilt de bovenste toon precies twee keer zo snel als de onderste (een verhouding van 2:1).”" },
@@ -742,7 +742,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Der Ruf des Kuckucks im Wald ist fast immer eine kleine oder große Terz!“" },
     en: { cat: "Did You Know?", text: "“A cuckoo’s call in the woods is almost always a descending Minor or Major 3rd!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le chant du coucou dans les bois dessine presque toujours une Tierce mineure ou majeure descendante ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Le chant du coucou dans les bois dessine presque toujours une Tierce mineure ou majeure descendante ! »" },
     es: { cat: "¿Lo sabías?", text: "«¡El canto del cuco en el bosque dibuja casi siempre una tercera menor o mayor descendente!»" },
     it: { cat: "Lo sapevi?", text: "«Il richiamo del cuculo nel bosco è quasi sempre una terza minore o maggiore discendente!»" },
     nl: { cat: "Wist je dat?", text: "“De roep van een koekoek in het bos is bijna altijd een dalende kleine of grote terts!”" },
@@ -757,7 +757,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Der Anfang der Star-Wars-Melodie ist eine reine Quinte – darum klingt dieses Intervall so heldenhaft!“" },
     en: { cat: "Did You Know?", text: "“The opening leap of the Star Wars theme is a Perfect 5th — that’s why the interval sounds so heroic.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le premier saut héroïque du thème de Star Wars est tout simplement une Quinte juste ascendante ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Le premier saut héroïque du thème de Star Wars est tout simplement une Quinte juste ascendante ! »" },
     es: { cat: "¿Lo sabías?", text: "«¡El primer salto heroico del tema de Star Wars es simplemente una quinta justa ascendente!»" },
     it: { cat: "Lo sapevi?", text: "«Il salto iniziale del tema di Star Wars è una quinta giusta: ecco perché questo intervallo suona così eroico!»" },
     nl: { cat: "Wist je dat?", text: "“Het begin van de Star Wars-melodie is een reine kwint — daarom klinkt dat interval zo heldhaftig!”" },
@@ -772,7 +772,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Wenn eine Dominante (V) statt zur Tonika plötzlich nach Moll (vi) abbiegt, nennt man das ‚Trugschluss‘.“" },
     en: { cat: "Did You Know?", text: "“When a Dominant chord (V) swerves to minor (vi) instead of resolving home, it’s called a Deceptive Cadence.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Quand la Dominante (V) bifurque vers mineur (vi) au lieu de I, on appelle cela une cadence rompue. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Quand la Dominante (V) bifurque vers mineur (vi) au lieu de I, on appelle cela une cadence rompue. »" },
     es: { cat: "¿Lo sabías?", text: "«Cuando la dominante (V) se desvía hacia el menor (vi) en lugar de ir a I, se llama cadencia rota.»" },
     it: { cat: "Lo sapevi?", text: "«Quando la Dominante (V) devia verso il minore (vi) invece di risolvere sulla Tonica, si chiama “cadenza d’inganno”.»" },
     nl: { cat: "Wist je dat?", text: "“Als een dominant (V) in plaats van naar de tonica plotseling naar mineur (vi) afbuigt, heet dat een ‘bedrieglijke cadens’.”" },
@@ -787,7 +787,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Bei einer reinen Quinte schwingen die zwei Töne genau im Verhältnis 3:2 – darum klingt sie so offen und klar.“" },
     en: { cat: "Did You Know?", text: "“Two notes a Perfect 5th apart vibrate in a clean 3:2 ratio — that’s why even distorted guitar power chords ring clearly.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Deux notes à la quinte juste vibrent dans un rapport propre de 3:2 — d’où la force des power chords ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Deux notes à la quinte juste vibrent dans un rapport propre de 3:2 — d’où la force des power chords ! »" },
     es: { cat: "¿Lo sabías?", text: "«Dos notas a distancia de quinta justa vibran en una proporción limpia de 3:2: ¡de ahí la fuerza de los power chords!»" },
     it: { cat: "Lo sapevi?", text: "«Due note a distanza di quinta giusta vibrano in un rapporto pulito di 3:2: ecco perché suonano così aperte e potenti anche con la chitarra distorta!»" },
     nl: { cat: "Wist je dat?", text: "“Bij een reine kwint trillen de twee tonen precies in een verhouding van 3:2 — daarom klinkt hij zo open en helder.”" },
@@ -802,7 +802,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Das berühmte ‚Der weiße Hai‘-Motiv lebt vom kleinsten Schritt unserer Musik: einer spannungsvollen kleinen Sekunde!“" },
     en: { cat: "Did You Know?", text: "“The iconic Jaws motif gets all its suspense from music’s smallest step: a tense Minor 2nd.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le célèbre motif des Dents de la mer tire toute sa tension du plus petit pas : une Seconde mineure. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Le célèbre motif des Dents de la mer tire toute sa tension du plus petit pas : une Seconde mineure. »" },
     es: { cat: "¿Lo sabías?", text: "«El famoso motivo de Tiburón saca toda su tensión del paso más pequeño: una segunda menor.»" },
     it: { cat: "Lo sapevi?", text: "«Il celebre motivo de “Lo squalo” trae tutta la sua tensione dal passo più piccolo della nostra musica: una seconda minore!»" },
     nl: { cat: "Wist je dat?", text: "“Het beroemde motief uit ‘Jaws’ haalt al zijn spanning uit de kleinste stap in onze muziek: een spannende kleine secunde!”" },
@@ -817,7 +817,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Die Silben Re, Mi, Fa, Sol, La stammen von Guido von Arezzo, der vor fast 1000 Jahren einen Hymnus als Merkhilfe nutzte – aus seinem ‚Ut‘ wurde erst später das ‚Do‘.“" },
     en: { cat: "Did You Know?", text: "“The syllables Re, Mi, Fa, Sol, La go back nearly 1,000 years to Guido of Arezzo, who took them from a hymn — his ‘Ut’ only later became ‘Do’.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Les syllabes Ré, Mi, Fa, Sol, La remontent à Guy d’Arezzo, il y a près de mille ans, qui les tira d’un hymne — son “Ut” ne devint “Do” que plus tard. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Les syllabes Ré, Mi, Fa, Sol, La remontent à Guy d’Arezzo, il y a près de mille ans, qui les tira d’un hymne — son “Ut” ne devint “Do” que plus tard. »" },
     es: { cat: "¿Lo sabías?", text: "«Las sílabas Re, Mi, Fa, Sol, La vienen de Guido d’Arezzo, hace casi mil años, que las tomó de un himno; su “Ut” no se convirtió en “Do” hasta más tarde.»" },
     it: { cat: "Lo sapevi?", text: "«Le sillabe Re, Mi, Fa, Sol, La risalgono a Guido d’Arezzo, quasi mille anni fa, che le ricavò da un inno: il suo “Ut” divenne “Do” solo più tardi.»" },
     nl: { cat: "Wist je dat?", text: "“De lettergrepen Re, Mi, Fa, Sol, La komen van Guido van Arezzo, die bijna 1000 jaar geleden een hymne als ezelsbruggetje gebruikte — zijn ‘Ut’ werd pas later ‘Do’.”" },
@@ -832,7 +832,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Warum klingen Klavier und Gitarre beim selben Ton verschieden? Jedes Instrument mischt eigene leise Obertöne dazu!“" },
     en: { cat: "Did You Know?", text: "“Why do a piano and guitar sound distinct on the exact same pitch? Every instrument layers its own overtone blend!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Pourquoi piano et guitare sonnent-ils différemment sur la même note ? Chacun sculpte ses harmoniques ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Pourquoi piano et guitare sonnent-ils différemment sur la même note ? Chacun sculpte ses harmoniques ! »" },
     es: { cat: "¿Lo sabías?", text: "«¿Por qué el piano y la guitarra suenan distinto en la misma nota? ¡Cada uno esculpe sus armónicos!»" },
     it: { cat: "Lo sapevi?", text: "«Perché pianoforte e chitarra suonano diversi sulla stessa nota? Ogni strumento mescola la propria firma di armonici!»" },
     nl: { cat: "Wist je dat?", text: "“Waarom klinken een piano en een gitaar bij precies dezelfde toon anders? Elk instrument mengt er zijn eigen zachte boventonen doorheen!”" },
@@ -847,7 +847,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„In ‚Physik & Klang‘ siehst du live als Welle, warum reine Intervalle so ruhig und Reibungen so lebhaft flimmern.“" },
     en: { cat: "Did You Know?", text: "“In the Physics & Sound lab, you can watch live wave interference showing why consonances stay calm while dissonances shimmer.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Dans Physique & Son, observe les ondes en direct : les consonances coulent calmement, les dissonances frémissent. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Dans Physique & Son, observe les ondes en direct : les consonances coulent calmement, les dissonances frémissent. »" },
     es: { cat: "¿Lo sabías?", text: "«En Física y sonido, observa las ondas en directo: las consonancias fluyen tranquilas, las disonancias tiemblan.»" },
     it: { cat: "Lo sapevi?", text: "«In “Fisica e suono” vedi le onde dal vivo: le consonanze scorrono calme, mentre le dissonanze vibrano e tremolano.»" },
     nl: { cat: "Wist je dat?", text: "“In ‘Fysica & Klank’ zie je live als golf waarom reine intervallen zo rustig blijven en wrijvingen zo levendig trillen.”" },
@@ -862,7 +862,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Der Violinschlüssel ist eigentlich ein verschnörkeltes G: Seine runde Schnecke umschlingt genau die 2. Linie von unten – dort sitzt das eingestrichene g'!“" },
     en: { cat: "Did You Know?", text: "“The treble clef is actually a stylized letter G: its inner curl loops right around the second line from the bottom — G4 above middle C!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« La clé de sol n’est autre qu’un G calligraphié : sa spirale centrale encercle pile la 2e ligne en partant du bas, la note sol4 ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« La clé de sol n’est autre qu’un G calligraphié : sa spirale centrale encercle pile la 2e ligne en partant du bas, la note sol4 ! »" },
     es: { cat: "¿Lo sabías?", text: "«La clave de sol no es otra cosa que una G caligráfica: ¡su espiral central rodea justo la 2.ª línea desde abajo, la nota sol4!»" },
     it: { cat: "Lo sapevi?", text: "«La chiave di violino è in realtà una lettera G stilizzata: la sua spirale interna avvolge esattamente la seconda linea dal basso, il Sol4!»" },
     nl: { cat: "Wist je dat?", text: "“De vioolsleutel is eigenlijk een sierlijke letter G: de binnenste krul draait precies om de tweede lijn van onderen — daar zit de G4 boven de centrale C!”" },
@@ -877,7 +877,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Warum sitzt der Altschlüssel genau auf der Mittellinie? Damit Bratschen-Melodien weder oben noch unten in unzählige Hilfslinien abwandern!“" },
     en: { cat: "Did You Know?", text: "“Why does the Alto clef lock Middle C onto the exact center line? It keeps viola melodies neatly inside the five-line staff without endless ledgers!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Pourquoi la clé d’Ut 3 place-t-elle le Do central sur la ligne du milieu ? Pour garder les mélodies d’alto bien à l’aise dans les cinq lignes ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Pourquoi la clé d’Ut 3 place-t-elle le Do central sur la ligne du milieu ? Pour garder les mélodies d’alto bien à l’aise dans les cinq lignes ! »" },
     es: { cat: "¿Lo sabías?", text: "«¿Por qué la clave de do en 3.ª pone el Do central en la línea del medio? ¡Para que las melodías de viola queden cómodas dentro de las cinco líneas!»" },
     it: { cat: "Lo sapevi?", text: "«Perché la chiave di contralto fissa il Do centrale proprio sulla linea di mezzo? Per tenere le melodie della viola dentro le cinque linee, senza infiniti tagli addizionali!»" },
     nl: { cat: "Wist je dat?", text: "“Waarom zit de altsleutel precies op de middelste lijn? Zo blijven altvioolmelodieën netjes op de notenbalk zonder eindeloze hulplijntjes boven of onder!”" },
@@ -892,7 +892,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Schon zehn Millisekunden formen einen Groove: Minimal vor dem Click klingt drängend und wach, knapp dahinter herrlich ‚laid-back‘!“" },
     en: { cat: "Did You Know?", text: "“Just ten milliseconds transforms a groove’s feel: nudging ahead of the beat sounds urgent and driving, while sitting behind feels laid-back!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Dix millisecondes suffisent à changer l’âme d’un groove : un poil avant le clic paraît pressant et vif, un poil après devient délicieusement « laid-back » ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Dix millisecondes suffisent à changer l’âme d’un groove : un poil avant le clic paraît pressant et vif, un poil après devient délicieusement « laid-back » ! »" },
     es: { cat: "¿Lo sabías?", text: "«Diez milisegundos bastan para cambiar el alma de un groove: un pelín antes del clic suena urgente y vivo, un pelín después se vuelve deliciosamente «laid-back».»" },
     it: { cat: "Lo sapevi?", text: "«Bastano dieci millisecondi per cambiare l’anima di un groove: un filo prima del clic suona incalzante e vivo, un filo dopo diventa rilassato e “laid-back”!»" },
     nl: { cat: "Wist je dat?", text: "“Tien milliseconden bepalen al het gevoel van een groove: iets vóór de tel klinkt gedreven en wakker, iets erachter heerlijk ‘laid-back’!”" },
@@ -907,7 +907,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Warum klingt Dorisch oft gleichzeitig verträumt und hoffnungsvoll? Weil über einer Moll-Leiter plötzlich eine strahlende große Sexte aufleuchtet!“" },
     en: { cat: "Did You Know?", text: "“Why does Dorian sound mysterious yet hopeful at the same time? Right inside a minor scale, it sneaks in a luminous Major 6th!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Pourquoi le mode dorien paraît-il à la fois rêveur et lumineux ? Au cœur d’une gamme mineure, il cache une radieuse Sixte majeure ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Pourquoi le mode dorien paraît-il à la fois rêveur et lumineux ? Au cœur d’une gamme mineure, il cache une radieuse Sixte majeure ! »" },
     es: { cat: "¿Lo sabías?", text: "«¿Por qué el modo dórico parece a la vez soñador y luminoso? ¡En el corazón de una escala menor esconde una radiante sexta mayor!»" },
     it: { cat: "Lo sapevi?", text: "«Perché il modo Dorico suona insieme misterioso e pieno di speranza? Perché dentro una scala minore accende una luminosa sesta maggiore!»" },
     nl: { cat: "Wist je dat?", text: "“Waarom klinkt dorisch vaak tegelijk dromerig en hoopvol? Omdat er in een mineurtoonladder ineens een stralende grote sext oplicht!”" },
@@ -997,7 +997,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Was unterscheidet eine reine Sinuskurve vom warmen Klavier? Im Modul ‚Physik & Klang‘ hörst und siehst du im Frequenzspektrum, wie Obertöne jede Klangfarbe prägen!“" },
     en: { cat: "Did You Know?", text: "“What sets a smooth sine wave apart from a warm piano note? Inside ‘Physics & Sound’, hear and watch the frequency spectrum show how overtones sculpt every timbre!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Qu’est-ce qui distingue une onde sinusoïdale pure d’un vrai piano chaleureux ? Dans « Physique & Son », écoute et observe le spectre fréquentiel révéler comment les harmoniques sculptent chaque timbre ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Qu’est-ce qui distingue une onde sinusoïdale pure d’un vrai piano chaleureux ? Dans « Physique & Son », écoute et observe le spectre fréquentiel révéler comment les harmoniques sculptent chaque timbre ! »" },
     es: { cat: "¿Lo sabías?", text: "«¿Qué distingue una onda sinusoidal pura de un piano real y cálido? En «Física y sonido», escucha y observa cómo el espectro de frecuencias revela la forma en que los armónicos esculpen cada timbre.»" },
     it: { cat: "Lo sapevi?", text: "«Cosa distingue una pura sinusoide dal suono caldo del pianoforte? Nel modulo “Fisica e suono” ascolti e osservi nello spettro di frequenza come gli armonici scolpiscono ogni timbro!»" },
     nl: { cat: "Wist je dat?", text: "“Wat maakt een zuivere sinusgolf anders dan een warme pianotoon? In de module ‘Fysica & Klank’ hoor en zie je in het frequentiespectrum hoe boventonen elke klankkleur vormen!”" },
@@ -1417,7 +1417,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Der Kammerton a' schwingt meist mit 440 Hz – viele Orchester stimmen aber etwas höher, oft auf 442 oder 443 Hz, weil es brillanter klingt.“" },
     en: { cat: "Did You Know?", text: "“Concert pitch A4 usually vibrates at 440 Hz — but many orchestras tune a little higher, often to 442 or 443 Hz, for a more brilliant sound.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le la du diapason vibre généralement à 440 Hz — mais beaucoup d’orchestres s’accordent un peu plus haut, souvent à 442 ou 443 Hz, pour un son plus brillant. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Le la du diapason vibre généralement à 440 Hz — mais beaucoup d’orchestres s’accordent un peu plus haut, souvent à 442 ou 443 Hz, pour un son plus brillant. »" },
     es: { cat: "¿Lo sabías?", text: "«El la de referencia suele vibrar a 440 Hz, pero muchas orquestas afinan algo más alto, a menudo a 442 o 443 Hz, para un sonido más brillante.»" },
     it: { cat: "Lo sapevi?", text: "«Il La del diapason vibra di solito a 440 Hz, ma molte orchestre accordano un po’ più in alto, spesso a 442 o 443 Hz, per un suono più brillante.»" },
     nl: { cat: "Wist je dat?", text: "“De kamertoon A4 trilt meestal op 440 Hz — maar veel orkesten stemmen iets hoger, vaak op 442 of 443 Hz, omdat dat helderder klinkt.”" },
@@ -1432,7 +1432,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Die große Terz auf dem Klavier ist rund 14 Cent höher als die ‚reine‘ Terz aus der Natur – Chöre und Streicher gleichen das oft ganz unbewusst aus.“" },
     en: { cat: "Did You Know?", text: "“The major third on a piano is about 14 cents wider than the ‘pure’ natural third — choirs and string players often adjust for it without even noticing.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« La tierce majeure du piano est environ 14 cents plus large que la tierce “pure” naturelle — chœurs et cordes la corrigent souvent sans même s’en rendre compte. »" },
+    fr: { cat: "Le savais-tu ?", text: "« La tierce majeure du piano est environ 14 cents plus large que la tierce “pure” naturelle — chœurs et cordes la corrigent souvent sans même s’en rendre compte. »" },
     es: { cat: "¿Lo sabías?", text: "«La tercera mayor del piano es unos 14 cents más amplia que la tercera “pura” natural; coros y cuerdas suelen corregirla sin darse cuenta.»" },
     it: { cat: "Lo sapevi?", text: "«La terza maggiore del pianoforte è circa 14 cent più larga della terza “pura” naturale: cori e archi spesso la correggono senza nemmeno accorgersene.»" },
     nl: { cat: "Wist je dat?", text: "“De grote terts op een piano is ongeveer 14 cent hoger dan de ‘reine’ terts uit de natuur — koren en strijkers corrigeren dat vaak helemaal onbewust.”" },
@@ -1447,7 +1447,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Junge Ohren hören etwa von 20 Hz bis 20.000 Hz – mit den Jahren sinkt die obere Grenze ganz natürlich. Gönn deinen Ohren also Pausen und nicht zu viel Lautstärke!“" },
     en: { cat: "Did You Know?", text: "“Young ears hear roughly from 20 Hz to 20,000 Hz — and the upper limit naturally drops with age. So give your ears breaks and not too much volume!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Une oreille jeune entend environ de 20 Hz à 20 000 Hz — et la limite haute baisse naturellement avec l’âge. Offre donc des pauses à tes oreilles, et pas trop de volume ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Une oreille jeune entend environ de 20 Hz à 20 000 Hz — et la limite haute baisse naturellement avec l’âge. Offre donc des pauses à tes oreilles, et pas trop de volume ! »" },
     es: { cat: "¿Lo sabías?", text: "«Un oído joven percibe aproximadamente de 20 Hz a 20 000 Hz, y el límite superior baja con los años de forma natural. ¡Dale pausas a tus oídos y no abuses del volumen!»" },
     it: { cat: "Lo sapevi?", text: "«Un orecchio giovane sente all’incirca da 20 Hz a 20.000 Hz, e con gli anni il limite superiore scende in modo naturale. Concedi pause alle tue orecchie e non esagerare col volume!»" },
     nl: { cat: "Wist je dat?", text: "“Jonge oren horen ongeveer van 20 Hz tot 20.000 Hz — met de jaren daalt die bovengrens heel natuurlijk. Gun je oren dus pauzes en zet het volume niet te hard!”" },
@@ -1462,7 +1462,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Das Nashville-Zahlensystem entstand Ende der 1950er in Nashvilles Studios: Akkorde wurden als Ziffern notiert, damit die Band jedes Lied sofort in jeder Tonart spielen konnte.“" },
     en: { cat: "Did You Know?", text: "“The Nashville Number System was born in Nashville’s studios in the late 1950s: chords were written as numbers so the band could play any song in any key on the spot.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le Nashville Number System est né à la fin des années 1950 dans les studios de Nashville : les accords notés en chiffres permettaient au groupe de jouer chaque chanson dans n’importe quelle tonalité. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Le Nashville Number System est né à la fin des années 1950 dans les studios de Nashville : les accords notés en chiffres permettaient au groupe de jouer chaque chanson dans n’importe quelle tonalité. »" },
     es: { cat: "¿Lo sabías?", text: "«El sistema numérico de Nashville nació a finales de los años 50 en los estudios de Nashville: los acordes se escribían como números para que la banda tocara cualquier canción en cualquier tono al momento.»" },
     it: { cat: "Lo sapevi?", text: "«Il Nashville Number System nacque alla fine degli anni ’50 negli studi di Nashville: gli accordi scritti come numeri permettevano alla band di suonare ogni brano in qualsiasi tonalità all’istante.»" },
     nl: { cat: "Wist je dat?", text: "“Het Nashville-cijfersysteem ontstond eind jaren 50 in de studio’s van Nashville: akkoorden werden als cijfers genoteerd zodat de band elk nummer meteen in elke toonsoort kon spelen.”" },
@@ -1477,7 +1477,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Wir Waschbären haben besonders feinfühlige Vorderpfoten – und ich obendrein ziemlich gut gespitzte Ohren. Perfekte Voraussetzungen fürs Lauschen!“" },
     en: { cat: "Did You Know?", text: "“We raccoons have extra-sensitive front paws — and I happen to have very well-tuned ears on top. Perfect for listening!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Nous, les ratons laveurs, avons des pattes avant très sensibles — et moi, en plus, des oreilles bien affûtées. Parfait pour écouter ! »" },
+    fr: { cat: "Le savais-tu ?", text: "« Nous, les ratons laveurs, avons des pattes avant très sensibles — et moi, en plus, des oreilles bien affûtées. Parfait pour écouter ! »" },
     es: { cat: "¿Lo sabías?", text: "«Los mapaches tenemos unas patas delanteras muy sensibles, y yo además unas orejas muy atentas. ¡Perfecto para escuchar!»" },
     it: { cat: "Lo sapevi?", text: "«Noi procioni abbiamo zampe anteriori sensibilissime, e io in più orecchie ben tese. Perfetto per ascoltare!»" },
     nl: { cat: "Wist je dat?", text: "“Wij wasberen hebben extra gevoelige voorpootjes — en ik heb bovendien behoorlijk goed gespitste oren. Ideaal om te luisteren!”" },
@@ -1657,7 +1657,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Ein einziger Halbton zwischen Dur- und Moll-Terz ändert die ganze Stimmung eines Akkords – von strahlend hell bis warm und weich.“" },
     en: { cat: "Did You Know?", text: "“Just one semitone between a major and minor third flips the entire mood of a chord — from bright and open to warm and soft.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Un seul demi-ton entre la tierce majeure et la tierce mineure transforme toute l’atmosphère d’un accord — de clair et ouvert à doux et chaleureux. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Un seul demi-ton entre la tierce majeure et la tierce mineure transforme toute l’atmosphère d’un accord — de clair et ouvert à doux et chaleureux. »" },
     es: { cat: "¿Lo sabías?", text: "«Un solo semitono entre la tercera mayor y la menor cambia todo el ambiente de un acorde: de brillante y abierto a cálido y suave.»" },
     it: { cat: "Lo sapevi?", text: "«Un solo semitono tra la terza maggiore e quella minore cambia l’intera atmosfera di un accordo: da luminoso e aperto a caldo e morbido.»" },
     nl: { cat: "Wist je dat?", text: "“Slechts één halve toon verschil tussen een grote en een kleine terts verandert de hele sfeer van een akkoord — van stralend helder naar warm en zacht.”" },
@@ -1672,7 +1672,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Im 6/8-Takt zählst du oft in zwei Dreiergruppen (1-2-3 · 4-5-6) – genau dieses Wiegen macht viele irische Melodien und Balladen aus.“" },
     en: { cat: "Did You Know?", text: "“In 6/8 time you usually feel two swaying groups of three (1-2-3 · 4-5-6) — that gentle rocking pulse drives countless ballads and Irish jigs.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« En 6/8, on ressent souvent deux groupes de trois (1-2-3 · 4-5-6) — c’est ce balancement qui donne leur charme à tant de ballades et de gigues irlandaises. »" },
+    fr: { cat: "Le savais-tu ?", text: "« En 6/8, on ressent souvent deux groupes de trois (1-2-3 · 4-5-6) — c’est ce balancement qui donne leur charme à tant de ballades et de gigues irlandaises. »" },
     es: { cat: "¿Lo sabías?", text: "«En compás de 6/8 suele sentirse un vaivén en dos grupos de tres (1-2-3 · 4-5-6): ese balanceo da vida a muchísimas baladas y melodías irlandesas.»" },
     it: { cat: "Lo sapevi?", text: "«Nel 6/8 si sentono spesso due gruppi di tre (1-2-3 · 4-5-6): è proprio quel dondolio a caratterizzare tante ballate e danze irlandesi.»" },
     nl: { cat: "Wist je dat?", text: "“In een 6/8-maat tel je meestal in twee wiegende groepjes van drie (1-2-3 · 4-5-6) — precies die schommelende puls maakt zoveel Ierse melodieën en ballads eigen.”" },
@@ -1687,7 +1687,7 @@ registerColocatedQuotes([
   {
     de: { cat: "Wusstest du?", text: "„Gitarrenbünde liegen genau im Halbtonabstand nebeneinander: Jeder Bund weiter nach oben entspricht genau einer Taste weiter rechts am Klavier.“" },
     en: { cat: "Did You Know?", text: "“Guitar frets are spaced exactly one semitone apart: moving one fret higher is the exact same step as moving one key to the right on a piano.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Sur une guitare, chaque frette correspond exactement à un demi-ton : monter d’une case équivaut au même pas qu’une touche vers la droite au piano. »" },
+    fr: { cat: "Le savais-tu ?", text: "« Sur une guitare, chaque frette correspond exactement à un demi-ton : monter d’une case équivaut au même pas qu’une touche vers la droite au piano. »" },
     es: { cat: "¿Lo sabías?", text: "«Los trastes de la guitarra están exactamente a un semitono de distancia: subir un traste equivale al mismo paso que avanzar una tecla a la derecha en el piano.»" },
     it: { cat: "Lo sapevi?", text: "«I tasti della chitarra distano esattamente un semitono l’uno dall’altro: salire di un tasto equivale a spostarsi di un tasto a destra sul pianoforte.»" },
     nl: { cat: "Wist je dat?", text: "“Gitaarfrets liggen precies een halve toon uit elkaar: één fret hoger opschuiven is exact dezelfde stap als één toets naar rechts op de piano.”" },

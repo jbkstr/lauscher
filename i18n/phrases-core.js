@@ -221,7 +221,7 @@ registerColocatedPhrases({
     no: "1 oktav"
   },
   "1 Takt Vorzähler, 1 Takt Vorgabe – dann klopfst du den Rhythmus direkt auf dem Pad nach": {
-    fr: "1 mesure de décompte, 1 mesure modèle — puis reproduisez le rythme directement sur le pad",
+    fr: "1 mesure de décompte, 1 mesure modèle — puis reproduis le rythme directement sur le pad",
     es: "1 compás de cuenta previa, 1 compás modelo, y luego reproduce el ritmo directamente en el pad",
     it: "1 battuta di conteggio, 1 battuta modello — poi batti il ritmo direttamente sul pad",
     pl: "1 takt odliczania, 1 takt wzorca — potem wystukaj ten rytm bezpośrednio na padzie",
@@ -760,7 +760,7 @@ registerColocatedPhrases({
     no: "Alle intervaller"
   },
   "Die App begrenzt die Lautstärke automatisch und blendet Töne sanft ein und aus. Stell dein Gerät trotzdem auf eine angenehme, nicht zu laute Stufe – am besten mit Kopfhörern.": {
-    fr: "L’app limite automatiquement le volume et fait apparaître et disparaître les sons en douceur. Réglez tout de même votre appareil à un niveau agréable, pas trop fort – idéalement avec un casque.",
+    fr: "L’app limite automatiquement le volume et fait apparaître et disparaître les sons en douceur. Règle tout de même ton appareil à un niveau agréable, pas trop fort – idéalement avec un casque.",
     es: "La app limita el volumen automáticamente y hace que los sonidos entren y salgan con suavidad. Aun así, pon tu dispositivo a un nivel cómodo, no demasiado alto; mejor con auriculares.",
     it: "L’app limita automaticamente il volume e fa entrare e uscire i suoni con dolcezza. Tieni comunque il dispositivo a un livello piacevole, non troppo alto – meglio con le cuffie.",
     pl: "Aplikacja automatycznie ogranicza głośność i łagodnie wycisza dźwięki na początku i końcu. Mimo to ustaw urządzenie na przyjemny, niezbyt głośny poziom – najlepiej ze słuchawkami.",
@@ -1012,7 +1012,7 @@ registerColocatedPhrases({
     no: "Klar"
   },
   "Blindflug: Vorzähler → Demo → Klopfe im Kopf weiter!": {
-    fr: "Mode aveugle : Décompte → Démo → Gardez la pulsation en tête !",
+    fr: "Mode aveugle : Décompte → Démo → Garde la pulsation en tête !",
     es: "Modo a ciegas: cuenta previa → demo → ¡mantén el pulso en la cabeza!",
     it: "Alla cieca: conteggio → demo → tieni la pulsazione a mente!",
     pl: "Tryb ślepy: odliczanie → wzór → licz w głowie!",
@@ -1146,7 +1146,7 @@ registerColocatedPhrases({
     ar: "سيتم استبدال ملفك الحالي، بما في ذلك تقدّمك في التمرين والاختبارات والإنجازات، بالنسخة الاحتياطية. هل تريد المتابعة؟"
   },
   "Dein Musiker-Profil": {
-    fr: "Votre profil de musicien",
+    fr: "Ton profil de musicien",
     es: "Tu perfil musical",
     it: "Il tuo profilo musicale",
     pl: "Twój profil muzyka",
@@ -1443,7 +1443,7 @@ registerColocatedPhrases({
     no: "Slå av/på kontinuerlig sløyfe"
   },
   "Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)": {
-    fr: "Reconnaissez chaque mode immédiatement à sa note typique (♯4, ♭7, ♮6, ♭2, ♭5 ou ♯7)",
+    fr: "Reconnais chaque mode immédiatement à sa note typique (♯4, ♭7, ♮6, ♭2, ♭5 ou ♯7)",
     es: "Reconoce cada modo al instante por su nota típica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
     it: "Riconosci subito il modo dalla sua nota caratteristica (♯4, ♭7, ♮6, ♭2, ♭5 o ♯7)",
     pl: "Rozpoznaj tryb bezpośrednio po jego charakterystycznej nucie (♯4, ♭7, ♮6, ♭2, ♭5 lub ♯7)",
@@ -1456,7 +1456,7 @@ registerColocatedPhrases({
     no: "Kjenn igjen modus direkte på den karakteristiske spenningen (♯4, ♭7, ♮6, ♭2, ♭5 eller ♯7)"
   },
   "Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)": {
-    fr: "Identifiez quelle note de l’accord est à la basse (État fondamental, 1er, 2e ou 3e renversement)",
+    fr: "Identifie quelle note de l’accord est à la basse (État fondamental, 1er, 2e ou 3e renversement)",
     es: "Identifica qué nota del acorde está en el bajo (estado fundamental, 1.ª, 2.ª o 3.ª inversión)",
     it: "Riconosci quale nota dell’accordo si trova al basso (stato fondamentale, 1°, 2° o 3° rivolto)",
     pl: "Rozpoznaj, który składnik akordu leży najniżej w basie (postać zasadnicza, 1., 2. czy 3. przewrót)",
@@ -1469,7 +1469,7 @@ registerColocatedPhrases({
     no: "Gjenkjenn hvilken akkordtone som ligger nederst i bassen (grunnstilling, 1., 2. eller 3. omvending)"
   },
   "Erst hörst du die neutrale Anker-Quinte (ohne Terz), dann die 8-tönige Tonleiter aufwärts": {
-    fr: "Vous entendez d’abord une quinte d’ancrage neutre (sans tierce), puis la gamme montante à 8 notes",
+    fr: "Tu entends d’abord une quinte d’ancrage neutre (sans tierce), puis la gamme montante à 8 notes",
     es: "Primero oyes una quinta de anclaje neutra (sin tercera) y después la escala ascendente de 8 notas",
     it: "Prima ascolti la quinta d’ancoraggio neutra (senza terza), poi la scala ascendente di 8 note",
     pl: "Najpierw słyszysz neutralną kwintę oparcia (bez tercji), a następnie 8-dźwiękową skalę w górę",
@@ -1684,7 +1684,7 @@ registerColocatedPhrases({
     ar: "إحماء صوتي موجّه بإشارات تنفّس ومرافقة بيانو/كورال ولوحة مفاتيح حية وتحكم بنصف النغمة"
   },
   "Schone deine Ohren:": {
-    fr: "Protégez vos oreilles :",
+    fr: "Protège tes oreilles :",
     es: "Cuida tus oídos:",
     it: "Proteggi le tue orecchie:",
     pl: "Chroń swój słuch:",
@@ -1946,7 +1946,7 @@ registerColocatedPhrases({
     no: "Bakgrunn, musikkpsykologi & praksiskunnskap"
   },
   "Hinweis: Dauerhafter Browser-Speicher ist hier eingeschränkt – deine 3 Themes gelten für diese Sitzung (über .json unten sicherbar).": {
-    fr: "Note : le stockage persistant du navigateur est restreint ici — vos 3 thèmes restent actifs pour cette session (sauvegarde .json ci-dessous).",
+    fr: "Note : le stockage persistant du navigateur est restreint ici — tes 3 thèmes restent actifs pour cette session (sauvegarde .json ci-dessous).",
     es: "Nota: el almacenamiento persistente del navegador está restringido aquí; tus 3 temas siguen activos durante esta sesión (copia .json abajo).",
     it: "Nota: la memoria persistente del browser qui è limitata — i tuoi 3 temi restano attivi per questa sessione (salvabili in .json qui sotto).",
     pl: "Uwaga: trwała pamięć przeglądarki jest tu ograniczona — Twoje 3 motywy działają w tej sesji (możesz je zapisać jako .json poniżej).",
@@ -1972,7 +1972,7 @@ registerColocatedPhrases({
     nl: "Hover-vlak"
   },
   "Höre die Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur": {
-    fr: "Écoutez la cadence (I–vi–IV–V) et repérez le degré joué sur le clavier",
+    fr: "Écoute la cadence (I–vi–IV–V) et repère le degré joué sur le clavier",
     es: "Escucha la cadencia (I–vi–IV–V) y localiza el grado tocado en el teclado",
     it: "Ascolta la cadenza (I–vi–IV–V) e individua sulla tastiera il grado suonato",
     pl: "Posłuchaj kadencji (I–vi–IV–V) i wskaż zagrany stopień na klawiaturze",
@@ -1982,7 +1982,7 @@ registerColocatedPhrases({
     ar: "استمع إلى القفلة (I–vi–IV–V) وتعرّف على الدرجة المعزوفة على لوحة المفاتيح"
   },
   "Höre drei Takte Kontext und bestimme den Akkord in Takt 4": {
-    fr: "Écoutez trois mesures de contexte et identifiez le 4e accord",
+    fr: "Écoute trois mesures de contexte et identifie le 4e accord",
     es: "Escucha tres compases de contexto e identifica el 4.º acorde",
     it: "Ascolta tre battute di contesto e identifica il 4° grado richiesto",
     pl: "Posłuchaj trzech taktów kontekstu i rozpoznaj brakujący 4. akord",
@@ -1995,7 +1995,7 @@ registerColocatedPhrases({
     no: "Hør tre takter kontekst og bestem akkorden i takt 4"
   },
   "Höre zwei Takte Percussion und erkenne den Grundschlag sowie die Takt-Betonung": {
-    fr: "Écoutez deux mesures de percussion et identifiez la pulsation et l’accent du temps fort",
+    fr: "Écoute deux mesures de percussion et identifie la pulsation et l’accent du temps fort",
     es: "Escucha dos compases de percusión e identifica el pulso y el acento del tiempo fuerte",
     it: "Ascolta due battute di percussioni e riconosci la pulsazione e l’accento della battuta",
     pl: "Posłuchaj dwóch taktów perkusji i rozpoznaj puls oraz akcenty metryczne",
@@ -2226,7 +2226,7 @@ registerColocatedPhrases({
     no: "Jazz &amp; blues"
   },
   "Jedes Beispiel spielt zuerst eine Kadenz (<strong>I – vi – IV – V</strong>), damit dein Ohr weiß, wo „zu Hause“ ist. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre natürliche <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts!": {
-    fr: "Chaque exemple commence par une cadence (<strong>I – vi – IV – V</strong>) pour ancrer votre oreille dans la tonalité. Après une courte pause, vous entendez le degré suivi de sa <strong>résolution naturelle vers Do</strong> — en descendant de <em>Do–Fa</em> et en montant de <em>Sol–Ti</em> !",
+    fr: "Chaque exemple commence par une cadence (<strong>I – vi – IV – V</strong>) pour ancrer ton oreille dans la tonalité. Après une courte pause, tu entends le degré suivi de sa <strong>résolution naturelle vers Do</strong> — en descendant de <em>Do–Fa</em> et en montant de <em>Sol–Ti</em> !",
     es: "Cada ejemplo empieza con una cadencia (<strong>I – vi – IV – V</strong>) para anclar tu oído en la tonalidad. Tras una breve pausa, oyes el grado seguido de su <strong>resolución natural a Do</strong>: ¡bajando desde <em>Do–Fa</em> y subiendo desde <em>Sol–Ti</em>!",
     it: "Ogni esempio suona prima una cadenza (<strong>I – vi – IV – V</strong>), così il tuo orecchio capisce dov’è «casa». Dopo una breve pausa ascolti il grado — e subito dopo la sua naturale <strong>risoluzione alla tonica (Do)</strong>: scendendo da <em>Do a Fa</em>, salendo da <em>Sol</em> in su!",
     pl: "Każdy przykład zaczyna się od kadencji (<strong>I – vi – IV – V</strong>), aby ucho poczuło centrum tonalne. Po pauzie słyszysz stopień, a potem jego naturalne <strong>rozwiązanie do toniki (Do)</strong>: od <em>Do do Fa</em> w dół, od <em>Sol do Ti</em> w górę!",
@@ -2418,7 +2418,7 @@ registerColocatedPhrases({
     no: "{mins} min"
   },
   "Du übst schon seit {mins} Minuten am Stück. Eine kurze Verschnaufpause von 2–3 Minuten hält deine Ohren frisch!": {
-    fr: "Vous vous entraînez déjà depuis {mins} minutes d’affilée. Une petite pause de 2 à 3 minutes garde vos oreilles fraîches !",
+    fr: "Tu t’entraînes déjà depuis {mins} minutes d’affilée. Une petite pause de 2 à 3 minutes garde tes oreilles fraîches !",
     es: "Ya llevas {mins} minutos practicando seguidos. ¡Una pequeña pausa de 2 a 3 minutos mantiene frescos tus oídos!",
     it: "Ti stai già esercitando da {mins} minuti di fila. Una breve pausa di 2–3 minuti mantiene le orecchie fresche!",
     pl: "Ćwiczysz już bez przerwy od {mins} minut. Krótki odpoczynek przez 2–3 minuty przywróci świeżość słuchu!",
@@ -2496,7 +2496,7 @@ registerColocatedPhrases({
     no: "Småperkusjon &amp; taktgivere"
   },
   "Klick verstummt während deiner Runde": {
-    fr: "Le métronome s’éteint pendant votre tour",
+    fr: "Le métronome s’éteint pendant ton tour",
     es: "El metrónomo se apaga durante tu turno",
     it: "Il clic si silenzia durante il tuo turno",
     pl: "Klik cichnie podczas Twojej kolejki",
@@ -2584,7 +2584,7 @@ registerColocatedPhrases({
     no: "Sanntidsvisning"
   },
   "Lokal im Browser gespeichert (3 Plätze + .json-Backup im Profil unten). Cloud-Synchronisation folgt in einer späteren Version.": {
-    fr: "Enregistré localement dans votre navigateur (3 emplacements + sauvegarde .json ci-dessous). Synchronisation cloud prévue ultérieurement.",
+    fr: "Enregistré localement dans ton navigateur (3 emplacements + sauvegarde .json ci-dessous). Synchronisation cloud prévue ultérieurement.",
     es: "Guardado localmente en tu navegador (3 ranuras + copia .json abajo). La sincronización en la nube llegará más adelante.",
     it: "Salvato localmente nel browser (3 spazi + backup .json nel profilo qui sotto). La sincronizzazione cloud arriverà in una versione futura.",
     pl: "Zapisane lokalnie w przeglądarce (3 miejsca + kopia .json w profilu poniżej). Synchronizacja w chmurze pojawi się później.",
@@ -3069,7 +3069,7 @@ registerColocatedPhrases({
     ar: "لم يتم حفظ سمة مخصّصة بعد"
   },
   "Noch keine eigenen Mixe gespeichert – erstelle oben einen Favoriten.": {
-    fr: "Aucun mix enregistré pour l’instant — créez un favori ci-dessus.",
+    fr: "Aucun mix enregistré pour l’instant — crée un favori ci-dessus.",
     es: "Todavía no hay mezclas guardadas: crea una favorita arriba.",
     it: "Nessun mix personale salvato — crea un preferito qui sopra.",
     pl: "Brak zapisanych miksów — utwórz swój ulubiony zestaw powyżej.",
@@ -3165,7 +3165,7 @@ registerColocatedPhrases({
     no: "Oktav-EQ (+8,5 dB)"
   },
   "Passt Grundton und Modulationsbereich der Übungen an dich oder deinen Chor an": {
-    fr: "Adapte la tonalité de départ et l’ambitus des exercices à votre voix ou pupitre",
+    fr: "Adapte la tonalité de départ et l’ambitus des exercices à ta voix ou pupitre",
     es: "Adapta la tonalidad de partida y el ámbito de los ejercicios a tu voz o cuerda del coro",
     it: "Adatta la fondamentale e l’estensione degli esercizi alla tua voce o al tuo coro",
     pl: "Dostosowuje dźwięk bazowy i zakres modulacji do Twojego głosu lub partii chóralnej",
@@ -3829,7 +3829,7 @@ registerColocatedPhrases({
     no: "Trommesett"
   },
   "Schnellstart • Deine Mixe": {
-    fr: "Démarrage rapide • Vos mix",
+    fr: "Démarrage rapide • Tes mix",
     es: "Inicio rápido • Tus mezclas",
     it: "Avvio rapido • I tuoi mix",
     pl: "Szybki start • Twoje miksy",
@@ -3985,7 +3985,7 @@ registerColocatedPhrases({
     no: "Spenning & friksjon"
   },
   "Spüre Groove-Stile, Offbeat-Akzente und feinste Verschiebungen im Band-Kontext": {
-    fr: "Ressentez styles de groove, accents en contretemps et subtils décalages en contexte de groupe",
+    fr: "Ressens styles de groove, accents en contretemps et subtils décalages en contexte de groupe",
     es: "Siente estilos de groove, acentos a contratiempo y sutiles desplazamientos en contexto de banda",
     it: "Percepisci stili di groove, accenti in levare e minime sfumature nel contesto di band",
     pl: "Wyczuj style groovu, akcenty na „i” i mikroprzesunięcia w brzmieniu zespołu",
@@ -4761,7 +4761,7 @@ registerColocatedPhrases({
     ar: "النغمة {n} من 4 (مفردة)"
   },
   "TON {n} VON 4 • DEIN TIPP": {
-    fr: "NOTE {n} SUR 4 • VOTRE CHOIX",
+    fr: "NOTE {n} SUR 4 • TON CHOIX",
     es: "NOTA {n} DE 4 • TU ELECCIÓN",
     it: "NOTA {n} DI 4 • LA TUA SCELTA",
     pl: "DŹWIĘK {n} Z 4 • TWÓJ WYBÓR",
@@ -4868,7 +4868,7 @@ registerColocatedPhrases({
     sv: "Radera tema"
   },
   "Tippe Ton {n} von 4 auf der Klaviatur:": {
-    fr: "Touchez la note {n} sur 4 sur le clavier :",
+    fr: "Touche la note {n} sur 4 sur le clavier :",
     es: "Toca la nota {n} de 4 en el teclado:",
     it: "Tocca la nota {n} di 4 sulla tastiera:",
     pl: "Dotknij dźwięk {n} z 4 na klawiaturze:",
@@ -4878,7 +4878,7 @@ registerColocatedPhrases({
     ar: "اضغط على النغمة {n} من 4 على لوحة المفاتيح:"
   },
   "Tippe Ton {step} von 4 auf der Klaviatur:": {
-    fr: "Touchez la note {step} sur 4 sur le clavier :",
+    fr: "Touche la note {step} sur 4 sur le clavier :",
     es: "Toca la nota {step} de 4 en el teclado:",
     it: "Tocca la nota {step} di 4 sulla tastiera:",
     pl: "Dotknij dźwięk {step} z 4 na klawiaturze:",
@@ -4888,7 +4888,7 @@ registerColocatedPhrases({
     ar: "اضغط على النغمة {step} من 4 على لوحة المفاتيح:"
   },
   "Tippe auf „Frequenz“, um das Verhältnis einfach zu erklären": {
-    fr: "Touchez un badge de rapport pour comprendre simplement le ratio de fréquences",
+    fr: "Touche un badge de rapport pour comprendre simplement le ratio de fréquences",
     es: "Toca una etiqueta de proporción para entender de forma sencilla la relación de frecuencias",
     it: "Tocca un’etichetta di rapporto per capire in modo semplice la relazione tra frequenze",
     pl: "Dotknij proporcji, aby zobaczyć proste wyjaśnienie akustyczne",
@@ -4901,7 +4901,7 @@ registerColocatedPhrases({
     no: "Trykk på «Frekvens» for å få forholdet enkelt forklart"
   },
   "Tippe das Muster für Schlag {n} von 4:": {
-    fr: "Choisissez la figure du temps {n} sur 4 :",
+    fr: "Choisis la figure du temps {n} sur 4 :",
     es: "Elige la figura del tiempo {n} de 4:",
     it: "Scegli la figura per il battito {n} di 4:",
     pl: "Wybierz figurę dla miary {n} z 4:",
@@ -4911,7 +4911,7 @@ registerColocatedPhrases({
     ar: "اضغط على النمط للنبضة {n} من 4:"
   },
   "Tippe das Muster für Schlag {step} von 4:": {
-    fr: "Choisissez la figure du temps {step} sur 4 :",
+    fr: "Choisis la figure du temps {step} sur 4 :",
     es: "Elige la figura del tiempo {step} de 4:",
     it: "Scegli la figura per il battito {step} di 4:",
     pl: "Wybierz figurę dla miary {step} z 4:",
@@ -4921,7 +4921,7 @@ registerColocatedPhrases({
     ar: "اضغط على النمط للنبضة {step} من 4:"
   },
   "Tippe erneut auf „Wirklich leeren?“, um das Konto zurückzusetzen.": {
-    fr: "Touchez à nouveau « Confirmer l’effacement ? » pour réinitialiser le compte.",
+    fr: "Touche à nouveau « Confirmer l’effacement ? » pour réinitialiser le compte.",
     es: "Toca de nuevo «¿Confirmar el borrado?» para restablecer la cuenta.",
     it: "Tocca di nuovo «Vuoi davvero azzerare?» per ripristinare l’account.",
     pl: "Dotknij ponownie „Potwierdzić reset?”, aby wyczyścić lokalny profil.",
@@ -5078,7 +5078,7 @@ registerColocatedPhrases({
     no: "Skalaer & modi"
   },
   "Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)": {
-    fr: "Entraînez votre mémoire des fréquences de l’infra-basse (63 Hz) jusqu’à l’air des aigus (12 kHz)",
+    fr: "Entraîne ta mémoire des fréquences de l’infra-basse (63 Hz) jusqu’à l’air des aigus (12 kHz)",
     es: "Entrena tu memoria de frecuencias desde los subgraves (63 Hz) hasta el aire de los agudos (12 kHz)",
     it: "Allena la tua memoria delle frequenze dai sub-bassi (63 Hz) fino all’aria degli alti (12 kHz)",
     pl: "Wyćwicz precyzyjne rozpoznawanie pasm od subbasu (63 Hz) aż po najwyższą górę (12 kHz)",
@@ -5195,7 +5195,7 @@ registerColocatedPhrases({
     no: "Forhåndsvisning"
   },
   "Vorzähler → Demo → Klopfe den Rhythmus direkt nach:": {
-    fr: "Décompte → Démo → Reproduisez le rythme juste après :",
+    fr: "Décompte → Démo → Reproduis le rythme juste après :",
     es: "Cuenta previa → demo → reproduce el ritmo justo después:",
     it: "Conteggio → Demo → Riproduci subito il ritmo:",
     pl: "Odliczanie → Wzór → Teraz powtórz rytm:",
@@ -5244,7 +5244,7 @@ registerColocatedPhrases({
     no: "Hvordan akkordprogresjoner forteller historier"
   },
   "Wie bei den Melodien: Alle 4 Fragezeichen nach Gehör Baustein für Baustein lösen": {
-    fr: "Comme pour les mélodies : résolvez les 4 cases ? temps après temps à l’oreille",
+    fr: "Comme pour les mélodies : résous les 4 cases ? temps après temps à l’oreille",
     es: "Como en las melodías: resuelve las 4 casillas ? tiempo a tiempo de oído",
     it: "Come nelle melodie: risolvi tutte e 4 le caselle ? a orecchio passo dopo passo",
     pl: "Tak jak w Melodiach: odgadnij wszystkie 4 znaki zapytania kolejno ze słuchu",
@@ -5277,7 +5277,7 @@ registerColocatedPhrases({
     no: "Kunnskap"
   },
   "Wähle Modus & Schwierigkeitsgrad": {
-    fr: "Choisissez mode & niveau",
+    fr: "Choisis mode & niveau",
     es: "Elige modo y nivel",
     it: "Scegli modalità e livello",
     pl: "Wybierz tryb i poziom trudności",
@@ -5287,7 +5287,7 @@ registerColocatedPhrases({
     ar: "اختر الوضع ومستوى الصعوبة"
   },
   "Wähle Programm & Tonumfang": {
-    fr: "Choisissez programme & tessiture",
+    fr: "Choisis programme & tessiture",
     es: "Elige programa y tesitura",
     it: "Scegli programma ed estensione",
     pl: "Wybierz program i rejestr głosu",
@@ -5944,7 +5944,7 @@ registerColocatedPhrases({
     nl: "Achtergrond & praktijkkennis:"
   },
   "Erfahre, warum sich der Zirkel schließt, wie du ihn in Sekunden liest und zum Üben nutzt.": {
-    fr: "Découvrez pourquoi le cycle se referme, comment le lire en quelques secondes et l’utiliser au quotidien.",
+    fr: "Découvre pourquoi le cycle se referme, comment le lire en quelques secondes et l’utiliser au quotidien.",
     es: "Descubre por qué se cierra el círculo, cómo leerlo en segundos y cómo usarlo en tu práctica diaria.",
     it: "Scopri perché il circolo si chiude, come leggerlo in pochi secondi e come usarlo per esercitarti.",
     pl: "Dowiedz się, dlaczego koło się zamyka, jak odczytać je w kilka sekund i wykorzystać w codziennym ćwiczeniu.",
@@ -6030,7 +6030,7 @@ registerColocatedPhrases({
     ar: "4 علامات بيضاء متساوية"
   },
   "4–5 Töne (Do–Fa): Erkenne Tonstufe UND Notenlänge (♪, ♩, ♩., 𝅗𝅥)": {
-    fr: "4–5 notes (Do–Fa) : trouvez le degré ET la durée (♪, ♩, ♩., 𝅗𝅥)",
+    fr: "4–5 notes (Do–Fa) : trouve le degré ET la durée (♪, ♩, ♩., 𝅗𝅥)",
     es: "4–5 notas (Do–Fa): encuentra el grado Y la duración (♪, ♩, ♩., 𝅗𝅥)",
     it: "4–5 note (Do–Fa): riconosci il grado E la durata (♪, ♩, ♩., 𝅗𝅥)",
     pl: "4–5 nut (Do–Fa): wskaż wysokość ORAZ wartość rytmiczną (♪, ♩, ♩., 𝅗𝅥)",
@@ -6043,7 +6043,7 @@ registerColocatedPhrases({
     no: "4–5 toner (Do–Fa): gjenkjenn tonetrinn OG notelengde (♪, ♩, ♩., 𝅗𝅥)"
   },
   "4–6 Töne (Sol–Do): Rhythmus und Tonhöhe gemeinsam im Puls erfassen": {
-    fr: "4–6 notes (Sol–Do) : saisissez rythme et hauteur ensemble dans la pulsation",
+    fr: "4–6 notes (Sol–Do) : saisis rythme et hauteur ensemble dans la pulsation",
     es: "4–6 notas (Sol–Do): capta ritmo y altura a la vez dentro del pulso",
     it: "4–6 note (Sol–Do): cogli insieme ritmo e altezza nella pulsazione",
     pl: "4–6 nut (Sol–Do): wychwyć rytm i wysokość wspólnie w pulsie",
@@ -6511,7 +6511,7 @@ registerColocatedPhrases({
     ar: "الطيف الكروماتي الكامل يشمل الترايتون والمسافات الصغيرة/الكبيرة في جميع السلالم"
   },
   "Dein Bestwert: {pct}%": {
-    fr: "Votre record : {pct}%",
+    fr: "Ton record : {pct}%",
     es: "Tu récord: {pct} %",
     it: "Il tuo record: {pct}%",
     pl: "Twój rekord: {pct}%",
@@ -7670,7 +7670,7 @@ registerColocatedPhrases({
     no: "5 notelinjer"
   },
   "Lies zuerst die erste Note links…": {
-    fr: "Lisez d’abord la première note à gauche…",
+    fr: "Lis d’abord la première note à gauche…",
     es: "Lee primero la primera nota de la izquierda…",
     it: "Leggi prima la prima nota a sinistra…",
     pl: "Najpierw przeczytaj pierwszą nutę z lewej…",
@@ -7844,7 +7844,7 @@ registerColocatedPhrases({
     ar: "تأكيد إعادة ضبط التطبيق؟"
   },
   "Tippe erneut auf „App-Reset bestätigen?“, um alle lokalen Daten zu löschen und das Willkommens-Intro neu zu starten.": {
-    fr: "Touchez encore « Confirmer la réinit. ? » pour effacer les données locales et relancer l’écran de bienvenue.",
+    fr: "Touche encore « Confirmer la réinit. ? » pour effacer les données locales et relancer l’écran de bienvenue.",
     es: "Toca de nuevo «¿Confirmar el restablecimiento?» para borrar los datos locales y volver a la pantalla de bienvenida.",
     it: "Tocca di nuovo «Confermare il ripristino?» per cancellare tutti i dati locali e riavviare la schermata di benvenuto.",
     pl: "Dotknij ponownie „Potwierdzić reset?”, aby wyczyścić dane lokalne i uruchomić ponownie ekran powitalny.",
@@ -8085,7 +8085,7 @@ registerColocatedPhrases({
     no: "Alle noter gjelder først som stamtoner (på nivå 4 med ♯/♭ rett foran enkeltoner)."
   },
   "Das Generalvorzeichen gilt für das ganze System: Achte bei betroffenen Stammlinien &amp; Räumen automatisch auf die schwarzen Tasten!": {
-    fr: "L’armure s’applique à toute la portée : pensez aux touches noires pour les notes concernées !",
+    fr: "L’armure s’applique à toute la portée : pense aux touches noires pour les notes concernées !",
     es: "La armadura vale para todo el pentagrama: ¡piensa en las teclas negras para las notas afectadas!",
     it: "L’armatura di chiave vale per tutto il pentagramma: fai attenzione ai tasti neri per le note coinvolte!",
     pl: "Znaki przykluczowe działają na całą pięciolinię: pamiętaj o czarnych klawiszach dla zmienionych dźwięków!",
@@ -8264,7 +8264,7 @@ registerColocatedPhrases({
     ar: "1. اختيار السلم / دليل السلم"
   },
   "Lege fest, ob Tonarten mit Vorzeichen am Notenanfang stehen sollen – gilt für alle Schlüssel-Übungen darunter.": {
-    fr: "Définissez si une armure doit figurer à la clé — s’applique aussi aux exercices de clés ci-dessous.",
+    fr: "Définis si une armure doit figurer à la clé — s’applique aussi aux exercices de clés ci-dessous.",
     es: "Define si debe aparecer una armadura: también se aplica a los ejercicios de claves de abajo.",
     it: "Stabilisci se mostrare un’armatura di chiave all’inizio del rigo: vale anche per tutti gli esercizi sulle chiavi qui sotto.",
     pl: "Zdecyduj, czy przy kluczu mają stać znaki tonacji — obowiązuje również w ćwiczeniach poniżej.",
@@ -8284,7 +8284,7 @@ registerColocatedPhrases({
     ar: "2. القراءة الوهلية للسلالم (دليل السلم)"
   },
   "Lies ganze 8-Noten-Phrasen mit vorgegebener Tonart im Notensystem und beachte die Vorzeichen vom Blatt!": {
-    fr: "Lisez des phrases de 8 notes avec une tonalité imposée et respectez l’armure en direct !",
+    fr: "Lis des phrases de 8 notes avec une tonalité imposée et respecte l’armure en direct !",
     es: "¡Lee frases de 8 notas con una tonalidad dada y respeta la armadura en directo!",
     it: "Leggi intere frasi di 8 note con una tonalità data nel pentagramma e rispetta le alterazioni a prima vista!",
     pl: "Czytaj 8-nutowe frazy w wybranej tonacji i uwzględniaj znaki przykluczowe na bieżąco!",
@@ -8505,7 +8505,7 @@ registerColocatedPhrases({
     no: "Lukk"
   },
   "Vorzähler → Rhythmus vom Blatt tappen (ohne Metronom):": {
-    fr: "Décompte → tapez le rythme écrit (sans métronome) :",
+    fr: "Décompte → tape le rythme écrit (sans métronome) :",
     es: "Cuenta previa → toca el ritmo escrito (sin metrónomo):",
     it: "Conteggio iniziale → batti il ritmo a prima vista (senza metronomo):",
     pl: "Odliczanie → wystukaj zapisany rytm (bez metronomu):",
@@ -8515,7 +8515,7 @@ registerColocatedPhrases({
     ar: "عدّ تمهيدي ← انقر الإيقاع قراءةً وهلية (دون مترونوم):"
   },
   "Vorzähler → Rhythmus vom Blatt zum Metronom tappen:": {
-    fr: "Décompte → tapez le rythme écrit avec le métronome :",
+    fr: "Décompte → tape le rythme écrit avec le métronome :",
     es: "Cuenta previa → toca el ritmo escrito con el metrónomo:",
     it: "Conteggio iniziale → batti il ritmo a prima vista a metronomo:",
     pl: "Odliczanie → wystukaj zapisany rytm z metronomem:",
@@ -8590,7 +8590,7 @@ registerColocatedPhrases({
     no: "Trykk rytmer fra bladet"
   },
   "Der Rhythmus steht im Notensystem – ohne Vorspielen. Nach 1 Takt Vorzähler tippst du ihn zum Metronom auf das Pad.": {
-    fr: "Le rythme est écrit sur la portée – sans démonstration. Après 1 mesure de décompte, tapez-le sur le pad avec le métronome.",
+    fr: "Le rythme est écrit sur la portée – sans démonstration. Après 1 mesure de décompte, tape-le sur le pad avec le métronome.",
     es: "El ritmo está escrito en el pentagrama, sin demostración. Tras 1 compás de cuenta previa, tócalo en el pad con el metrónomo.",
     it: "Il ritmo è scritto sul pentagramma, senza ascolto preliminare. Dopo 1 battuta di conteggio, battilo sul pad a metronomo.",
     pl: "Rytm jest zapisany w nutach – bez przykładu. Po 1 takcie odliczania wystukaj go na padzie razem z metronomem.",
@@ -8668,7 +8668,7 @@ registerColocatedPhrases({
     no: "Nivå 4: Uten metronom"
   },
   "Nach dem Vorzähler hältst du das Tempo allein": {
-    fr: "Après le décompte, vous tenez le tempo seul",
+    fr: "Après le décompte, tu tiens le tempo seul",
     es: "Tras la cuenta previa, mantienes el tempo tú solo",
     it: "Dopo il conteggio iniziale tieni il tempo da solo",
     pl: "Po odliczaniu sam trzymasz tempo",
@@ -8704,7 +8704,7 @@ registerColocatedPhrases({
     ar: "مدرج البيانو بكلا المفتاحين معًا: تقفز النغمات بين المدرج العلوي والسفلي – تمامًا كالعزف على البيانو بكلتا اليدين."
   },
   "Mehrere Noten übereinander: Tippe alle Akkordtöne auf der Klaviatur an – die Reihenfolge ist egal. Gefundene Töne werden markiert.": {
-    fr: "Plusieurs notes superposées : touchez toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées sont marquées.",
+    fr: "Plusieurs notes superposées : touche toutes les notes de l’accord sur le clavier – dans n’importe quel ordre. Les notes trouvées sont marquées.",
     es: "Varias notas superpuestas: toca todas las notas del acorde en el teclado, en cualquier orden. Las notas encontradas quedan marcadas.",
     it: "Più note sovrapposte: tocca sulla tastiera tutte le note dell’accordo, in qualsiasi ordine. Le note trovate vengono evidenziate.",
     pl: "Kilka nut jedna nad drugą: dotknij wszystkich dźwięków akordu na klawiaturze – w dowolnej kolejności. Znalezione dźwięki zostają zaznaczone.",
@@ -8714,7 +8714,7 @@ registerColocatedPhrases({
     ar: "عدة نغمات متراكبة: اضغط على جميع نغمات التآلف على لوحة المفاتيح – الترتيب لا يهم. تُميَّز النغمات المكتشفة."
   },
   "Mehrere Noten übereinander: Lies Grundton und Akkordaufbau im Notensystem und wähle das passende Akkordsymbol (z. B. E, Em, E7, Esus4).": {
-    fr: "Plusieurs notes superposées : lisez la fondamentale et la structure de l’accord sur la portée et choisissez le symbole correspondant (p. ex. E, Em, E7, Esus4).",
+    fr: "Plusieurs notes superposées : lis la fondamentale et la structure de l’accord sur la portée et choisis le symbole correspondant (p. ex. E, Em, E7, Esus4).",
     es: "Varias notas superpuestas: lee la fundamental y la estructura del acorde en el pentagrama y elige el símbolo correspondiente (p. ej. E, Em, E7, Esus4).",
     it: "Più note sovrapposte: leggi fondamentale e struttura dell’accordo sul pentagramma e scegli la sigla corretta (es. E, Em, E7, Esus4).",
     pl: "Kilka nut jedna nad drugą: odczytaj prymę i budowę akordu na pięciolinii i wybierz właściwy symbol (np. E, Em, E7, Esus4).",
@@ -8881,7 +8881,7 @@ registerColocatedPhrases({
     ar: "تآلفات رباعية وانقلابات، ±1 خط إضافي"
   },
   "Lies den ersten Akkord links und tippe alle seine Töne — oder „Überspringen“.": {
-    fr: "Lisez le premier accord à gauche et touchez toutes ses notes — ou « Passer ».",
+    fr: "Lis le premier accord à gauche et touche toutes ses notes — ou « Passer ».",
     es: "Lee el primer acorde de la izquierda y toca todas sus notas, o pulsa «Saltar».",
     it: "Leggi il primo accordo a sinistra e tocca tutte le sue note — oppure «Salta».",
     pl: "Przeczytaj pierwszy akord z lewej i dotknij wszystkich jego dźwięków — albo „Pomiń”.",
@@ -8901,7 +8901,7 @@ registerColocatedPhrases({
     ar: "التآلفات السباعية والانقلابات"
   },
   "Alle Akkordtöne antippen ({found}/{total}):": {
-    fr: "Touchez toutes les notes de l’accord ({found}/{total}) :",
+    fr: "Touche toutes les notes de l’accord ({found}/{total}) :",
     es: "Toca todas las notas del acorde ({found}/{total}):",
     it: "Tocca tutte le note dell’accordo ({found}/{total}):",
     pl: "Dotknij wszystkich dźwięków akordu ({found}/{total}):",
@@ -8976,7 +8976,7 @@ registerColocatedPhrases({
     no: "Moll-ii–V & tritonussubstitusjon"
   },
   "Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme den Akkord in Takt 4": {
-    fr: "Les mêmes exercices en tonalités mineures : écoutez trois mesures de contexte et identifiez le 4e accord",
+    fr: "Les mêmes exercices en tonalités mineures : écoute trois mesures de contexte et identifie le 4e accord",
     es: "Los mismos ejercicios en tonalidades menores: escucha tres compases de contexto e identifica el 4.º acorde",
     it: "Gli stessi esercizi in tonalità minori: ascolta tre battute di contesto e riconosci il 4° grado",
     pl: "Te same ćwiczenia w tonacjach molowych: posłuchaj trzech taktów kontekstu i rozpoznaj brakujący 4. akord",
@@ -10520,7 +10520,7 @@ registerColocatedPhrases({
     no: "Hallo {name}! {msg}"
   },
   "Benachrichtigungen sind deaktiviert. Du kannst sie jederzeit in den Geräte-Einstellungen erlauben.": {
-    fr: "Les notifications sont désactivées. Vous pouvez les autoriser à tout moment dans les réglages de l’appareil.",
+    fr: "Les notifications sont désactivées. Tu peux les autoriser à tout moment dans les réglages de l’appareil.",
     es: "Las notificaciones están desactivadas. Puedes activarlas en cualquier momento en los ajustes del dispositivo.",
     it: "Le notifiche sono disattivate. Puoi consentirle in qualsiasi momento nelle impostazioni del dispositivo.",
     pl: "Powiadomienia są wyłączone. Możesz je w każdej chwili włączyć w ustawieniach urządzenia.",
@@ -10533,7 +10533,7 @@ registerColocatedPhrases({
     no: "Varsler er deaktivert. Du kan når som helst tillate dem i enhetsinnstillingene."
   },
   "Wähle mindestens einen Wochentag aus.": {
-    fr: "Choisissez au moins un jour de la semaine.",
+    fr: "Choisis au moins un jour de la semaine.",
     es: "Elige al menos un día de la semana.",
     it: "Scegli almeno un giorno della settimana.",
     pl: "Wybierz co najmniej jeden dzień tygodnia.",
@@ -10826,7 +10826,7 @@ registerColocatedPhrases({
     no: "Egne mikser · Tilpass"
   },
   "Schnellstart ist auf der Startseite ausgeblendet. Einschalten, um automatische Vorschläge oder eigene Mixe anzuzeigen.": {
-    fr: "Le démarrage rapide est masqué sur l’accueil. Activez-le pour afficher les suggestions automatiques ou vos propres mix.",
+    fr: "Le démarrage rapide est masqué sur l’accueil. Active-le pour afficher les suggestions automatiques ou tes propres mix.",
     es: "El inicio rápido está oculto en la portada. Actívalo para mostrar sugerencias automáticas o tus propias mezclas.",
     it: "L’avvio rapido è nascosto nella Home. Attivalo per mostrare i suggerimenti automatici o i tuoi mix.",
     pl: "Szybki start jest ukryty na ekranie głównym. Włącz go, aby widzieć automatyczne propozycje lub własne miksy.",
@@ -10836,7 +10836,7 @@ registerColocatedPhrases({
     ar: "البدء السريع مخفي في الشاشة الرئيسية. فعّله لعرض الاقتراحات التلقائية أو خلطاتك الخاصة."
   },
   "Bis zu 3 Übungen mit der Markierung „Als Nächstes“ – bevorzugt aus deinem Fokus und zuletzt geübten Bereichen.": {
-    fr: "Jusqu’à 3 exercices marqués « Ensuite » – en priorité selon votre objectif et vos domaines récents.",
+    fr: "Jusqu’à 3 exercices marqués « Ensuite » – en priorité selon ton objectif et tes domaines récents.",
     es: "Hasta 3 ejercicios marcados como «Lo siguiente», priorizando tu enfoque y las áreas practicadas recientemente.",
     it: "Fino a 3 esercizi contrassegnati con «Prossimo passo», dando priorità al tuo focus e alle aree recenti.",
     pl: "Do 3 ćwiczeń oznaczonych jako „Następnie” — z priorytetem dla Twojego celu i ostatnio ćwiczonych działów.",
@@ -10875,7 +10875,7 @@ registerColocatedPhrases({
     no: "Ingen automatiske forslag er tilgjengelige akkurat nå."
   },
   "Zeigt bis zu 3 deiner eigenen Mixe direkt auf der Startseite.": {
-    fr: "Affiche jusqu’à 3 de vos propres mix directement sur l’accueil.",
+    fr: "Affiche jusqu’à 3 de tes propres mix directement sur l’accueil.",
     es: "Muestra hasta 3 de tus propias mezclas directamente en la portada.",
     it: "Mostra fino a 3 dei tuoi mix direttamente nella Home.",
     pl: "Pokazuje do 3 Twoich własnych miksów bezpośrednio na ekranie głównym.",
@@ -16850,7 +16850,7 @@ registerColocatedPhrases({
     no: "Lauscher husker øvingsdager, øvingstid og løste oppgaver på denne enheten. Sikkerhetskopier av profil og enhet kan også inneholde dem."
   },
   "Ausgeschaltet. Neue Übungstage kommen nicht dazu, das Wochenziel pausiert. Deine bisherige Statistik ist noch da. Du kannst sie behalten oder löschen.": {
-    fr: "Désactivé. Aucun nouveau jour d’entraînement n’est ajouté et l’objectif hebdomadaire est en pause. Vos statistiques précédentes sont toujours là. Vous pouvez les garder ou les supprimer.",
+    fr: "Désactivé. Aucun nouveau jour d’entraînement n’est ajouté et l’objectif hebdomadaire est en pause. Tes statistiques précédentes sont toujours là. Tu peux les garder ou les supprimer.",
     es: "Desactivado. No se añaden nuevos días de práctica y la meta semanal está en pausa. Tus estadísticas anteriores siguen ahí. Puedes conservarlas o eliminarlas.",
     it: "Disattivato. Non si aggiungono nuovi giorni di pratica e l’obiettivo settimanale è in pausa. Le tue statistiche precedenti ci sono ancora. Puoi conservarle o eliminarle.",
     pl: "Wyłączone. Nowe dni ćwiczeń nie są dodawane, a cel tygodniowy jest wstrzymany. Twoje dotychczasowe statystyki nadal tu są. Możesz je zachować lub usunąć.",
@@ -16863,7 +16863,7 @@ registerColocatedPhrases({
     no: "Slått av. Ingen nye øvingsdager legges til, ukesmålet er satt på pause. Den tidligere statistikken din er her fortsatt. Du kan beholde eller slette den."
   },
   "Ausgeschaltet. Es fehlen nur Übe-Kalender, Wochenziel und die Meilensteine für Übungstage, Übezeit und Aufgabenzahl. Dein Lernfortschritt wird trotzdem gespeichert.": {
-    fr: "Désactivé. Il ne manque que le calendrier de pratique, l’objectif hebdomadaire et les jalons liés aux jours d’entraînement, au temps de pratique et au nombre d’exercices. Votre progression est quand même enregistrée.",
+    fr: "Désactivé. Il ne manque que le calendrier de pratique, l’objectif hebdomadaire et les jalons liés aux jours d’entraînement, au temps de pratique et au nombre d’exercices. Ta progression est quand même enregistrée.",
     es: "Desactivado. Solo faltan el calendario de práctica, la meta semanal y los logros por días de práctica, tiempo de práctica y número de ejercicios. Tu progreso se guarda igualmente.",
     it: "Disattivato. Mancano solo il calendario di pratica, l’obiettivo settimanale e i traguardi per giorni di pratica, tempo di pratica e numero di esercizi. I tuoi progressi vengono salvati comunque.",
     pl: "Wyłączone. Brakuje tylko kalendarza ćwiczeń, celu tygodniowego oraz osiągnięć za dni ćwiczeń, czas ćwiczeń i liczbę zadań. Twoje postępy w nauce i tak są zapisywane.",

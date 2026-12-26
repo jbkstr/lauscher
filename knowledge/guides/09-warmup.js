@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
     "en": "Built for choir rehearsals, voice lessons, and home practice: choose one of 5 vocal ranges (SATB) and launch any of 7 structured routines — complete with pacing breath orb, live keyboard, and instant key control.",
-    "fr": "Conçu pour les répétitions chorales, cours de chant et routines quotidiennes : choisissez parmi 5 tessitures (SATB) puis lancez l’un des 5 programmes guidés — avec sphère respiratoire, clavier interactif et transposition instantanée.",
+    "fr": "Conçu pour les répétitions chorales, cours de chant et routines quotidiennes : choisis parmi 5 tessitures (SATB) puis lance l’un des 5 programmes guidés — avec sphère respiratoire, clavier interactif et transposition instantanée.",
     "es": "Pensado para ensayos de coro, clases de canto y rutinas diarias: elige entre 5 tesituras (SATB) y lanza uno de los 5 programas guiados, con esfera de respiración, teclado interactivo y transposición instantánea.",
     "it": "Pensato per prove di coro, lezioni di canto e routine quotidiane: scegli tra 5 registri vocali (SATB) e avvia uno dei 5 programmi guidati, con sfera di respirazione, tastiera interattiva e trasposizione istantanea.",
     "nl": "Gemaakt voor koorrepetities, zanglessen en thuis oefenen: kies een van de 5 stembereiken (SATB) en start een van de 7 gestructureerde programma’s — compleet met een ademhalingsbol voor het tempo, een live klavier en directe toonsoortregeling.",
@@ -80,7 +80,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     fr: `
       <h3>5 programmes au choix &amp; 4 phases</h3>
       <ul class="article-steps-list">
-        <li><strong>5 programmes adaptés :</strong> Lancez selon votre temps l’<strong>Échauffement complet (5 min)</strong> (4 phases, 11 exercices incluant gammes majeure et mineure), l’<strong>Échauffement express (~3 min)</strong>, <strong>Gammes (Majeur &amp; Mineur)</strong>, <strong>Arpèges &amp; Passage des registres</strong> ou <strong>Souffle choral &amp; Justesse</strong>.</li>
+        <li><strong>5 programmes adaptés :</strong> Lance selon ton temps l’<strong>Échauffement complet (5 min)</strong> (4 phases, 11 exercices incluant gammes majeure et mineure), l’<strong>Échauffement express (~3 min)</strong>, <strong>Gammes (Majeur &amp; Mineur)</strong>, <strong>Arpèges &amp; Passage des registres</strong> ou <strong>Souffle choral &amp; Justesse</strong>.</li>
         <li><strong>Phase 1 – Souffle &amp; Corps :</strong> Une sphère respiratoire sur <code>ffff / ssss</code> et de douces impulsions (<code>P – T – K</code>) éveillent le soutien abdominal sans tension laryngée.</li>
         <li><strong>Phase 2 – Résonance &amp; Placement :</strong> Bouche fermée / trilles de lèvres (<code>Mmm / Brrr</code>) et soupirs descendants de quinte (<code>5–4–3–2–1</code>) unissent en douceur les registres.</li>
         <li><strong>Phases 3 &amp; 4 – Gammes, Arpèges &amp; Chœur :</strong> Gammes d’octave complètes en <strong>majeur et mineur naturel, harmonique &amp; mélodique</strong> ainsi qu’arpèges modulants par demi-tons adaptés à <strong>Chœur Médium, Soprano, Alto, Ténor ou Basse</strong>, suivis du glissement vocalique (<code>Ou → Ô → A → É → I</code>) et d’un accord SATB empilé.</li>
@@ -88,7 +88,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
 
       <div class="article-highlight-box">
         <h4>Contrôles en direct &amp; Clavier</h4>
-        <p>En haut, changez à tout moment <strong>Tessiture (SATB)</strong>, <strong>Son d’accompagnement</strong> (Piano, Piano + Voix ou Voix) et <strong>Tempo</strong>, ou naviguez entre étapes grâce aux <strong>pastilles de phase</strong>. En bas, ajustez avec <strong>« −1 / +1 demi-ton »</strong> et <strong>« Répéter »</strong>, ou jouez directement des notes repères sur le <strong>clavier interactif</strong>.</p>
+        <p>En haut, change à tout moment <strong>Tessiture (SATB)</strong>, <strong>Son d’accompagnement</strong> (Piano, Piano + Voix ou Voix) et <strong>Tempo</strong>, ou navigue entre étapes grâce aux <strong>pastilles de phase</strong>. En bas, ajuste avec <strong>« −1 / +1 demi-ton »</strong> et <strong>« Répéter »</strong>, ou joue directement des notes repères sur le <strong>clavier interactif</strong>.</p>
       </div>
     `,
     es: `

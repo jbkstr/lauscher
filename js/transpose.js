@@ -466,7 +466,7 @@ function renderTransposeView() {
         <div>
           <h3 class="freeplay-section-title">${escapeHtml(lblSingleNote)}</h3>
           <p class="freeplay-section-sub">${escapeHtml(tr("Tippe einen Ton – du hörst ihn so, wie er klingt.", "Tap a note – you'll hear how it actually sounds.", {
-            fr: "Touchez une note – vous l’entendez telle qu’elle sonne.", es: "Toca una nota: la oirás tal como suena.",
+            fr: "Touche une note – tu l’entends telle qu’elle sonne.", es: "Toca una nota: la oirás tal como suena.",
             it: "Tocca una nota: la senti come suona davvero.", nl: "Tik op een noot – je hoort hem zoals hij klinkt.", no: "Trykk på en tone – du hører den slik den faktisk klinger.", pl: "Dotknij dźwięku – usłyszysz, jak naprawdę brzmi.",
             tr: "Bir notaya dokun – gerçekte nasıl tınladığını duyarsın.", uk: "Торкніться ноти – почуєте, як вона звучить насправді.",
             ur: "کوئی سُر دبائیں – آپ سنیں گے کہ وہ اصل میں کیسا لگتا ہے۔", ar: "اضغط على نغمة – ستسمعها كما تبدو فعلاً.", sv: "Tryck på en ton – du hör hur den faktiskt klingar."
@@ -545,7 +545,7 @@ function renderTransposeView() {
           "<strong>Schnelle Vorzeichen-Faustregel:</strong> Für <code>B♭</code>-Instrumente <strong>+2 Kreuze</strong> (bzw. 2 ♭ weniger), für <code>E♭</code>-Instrumente <strong>+3 Kreuze</strong>, für <code>F</code>-Instrumente <strong>+1 Kreuz</strong> zur Konzerttonart addieren.",
           "<strong>Quick key-signature shortcut:</strong> Add <strong>+2 sharps</strong> (or remove 2 flats) for <code>B♭</code> instruments, <strong>+3 sharps</strong> for <code>E♭</code> instruments, and <strong>+1 sharp</strong> for <code>F</code> instruments.",
           {
-            fr: "<strong>Raccourci d’armure :</strong> Ajoutez <strong>+2 dièses</strong> (ou retirez 2 bémols) pour les instruments en <code>Si♭</code>, <strong>+3 dièses</strong> pour <code>Mi♭</code> et <strong>+1 dièse</strong> pour <code>Fa</code>.",
+            fr: "<strong>Raccourci d’armure :</strong> Ajoute <strong>+2 dièses</strong> (ou retire 2 bémols) pour les instruments en <code>Si♭</code>, <strong>+3 dièses</strong> pour <code>Mi♭</code> et <strong>+1 dièse</strong> pour <code>Fa</code>.",
             es: "<strong>Atajo de armadura:</strong> Suma <strong>+2 sostenidos</strong> (o quita 2 bemoles) para instrumentos en <code>Si♭</code>, <strong>+3 sostenidos</strong> para <code>Mi♭</code> y <strong>+1 sostenido</strong> para <code>Fa</code>.",
             it: "<strong>Scorciatoia di armatura:</strong> Aggiungi <strong>+2 diesis</strong> (o togli 2 bemolli) per strumenti in <code>Si♭</code>, <strong>+3 diesis</strong> per <code>Mi♭</code> e <strong>+1 diesis</strong> per <code>Fa</code>.", nl: "<strong>Snelregel voor voortekens:</strong> Voeg <strong>+2 kruisen</strong> toe (of haal 2 mollen weg) voor instrumenten in <code>B♭</code>, <strong>+3 kruisen</strong> voor <code>E♭</code> en <strong>+1 kruis</strong> voor <code>F</code>.",
             no: "<strong>Snarvei for fortegn:</strong> Legg til <strong>+2 kryss</strong> (eller fjern 2 b-er) for instrumenter i <code>B</code>, <strong>+3 kryss</strong> for <code>Ess</code> og <strong>+1 kryss</strong> for <code>F</code>.",

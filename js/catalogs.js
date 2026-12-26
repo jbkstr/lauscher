@@ -1292,7 +1292,7 @@ const EXAM_CATEGORY_LEVELS = {
         id: "cadence_endings_open",
         levelNumber: 1,
         examGroup: "range",
-        title: { de: "Ganz- oder Halbschluss", en: "Perfect or imperfect cadence" },
+        title: { de: "Ganz- oder Halbschluss", en: "Authentic or half cadence" },
         desc: {
           de: "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll",
           en: "Ending on the tonic or left open on the dominant – root position, major and minor"
@@ -1304,7 +1304,7 @@ const EXAM_CATEGORY_LEVELS = {
         id: "cadence_endings_three",
         levelNumber: 2,
         examGroup: "range",
-        title: { de: "Ganz-, Halb- oder Trugschluss", en: "Perfect, imperfect or interrupted" },
+        title: { de: "Ganz-, Halb- oder Trugschluss", en: "Authentic, half or deceptive" },
         desc: {
           de: "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten",
           en: "Three cadence types in root position, major and minor in easy keys"
@@ -1319,7 +1319,7 @@ const EXAM_CATEGORY_LEVELS = {
         title: { de: "Alle vier Schlussarten mit Umkehrungen", en: "All four cadences with inversions" },
         desc: {
           de: "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten",
-          en: "Perfect, imperfect, interrupted and plagal with I⁶, ii⁶, cadential six-four and V⁷ – all 12 keys"
+          en: "Authentic, half, deceptive and plagal with I⁶, ii⁶, cadential six-four and V⁷ – all 12 keys"
         },
         modes: ["cadence-endings", "cadence-endings-minor"],
         apply: { cadenceEndingDifficulty: 4, keyMode: "all" }

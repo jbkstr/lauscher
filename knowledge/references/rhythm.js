@@ -590,7 +590,7 @@ registerRenderers("rhythm", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Marche vs Backbeat (2 &amp; 4)</h5>
-          <p>Accentuer les temps <strong>1 &amp; 3</strong> sonne comme une fanfare. Basculez le claquement de caisse claire sur <strong>2 &amp; 4</strong> (le <em>backbeat</em>) et la pop, le rock et la soul naissent aussitôt !</p>
+          <p>Accentuer les temps <strong>1 &amp; 3</strong> sonne comme une fanfare. Bascule le claquement de caisse claire sur <strong>2 &amp; 4</strong> (le <em>backbeat</em>) et la pop, le rock et la soul naissent aussitôt !</p>
           <button class="btn-tool" data-play-rhythm="beat-march">▶ Marche (1 &amp; 3)</button>
           <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
         </div>
@@ -610,7 +610,7 @@ registerRenderers("rhythm", {
       </div>
       <h4>Deux horloges simultanées + Morceaux repères inoubliables</h4>
       <p>
-        La <strong>polyrythmie</strong> superpose deux grilles de pulsation contrastées en même temps — la plus célèbre étant le <strong>3 pour 2</strong> (le woodblock divise la mesure en 3 pendant que la grosse caisse frappe 2 temps réguliers dans le même intervalle). Souvenez-vous de Physique &amp; Son : en hauteur, ce même rapport <code>3:2</code> donne la Quinte juste !
+        La <strong>polyrythmie</strong> superpose deux grilles de pulsation contrastées en même temps — la plus célèbre étant le <strong>3 pour 2</strong> (le woodblock divise la mesure en 3 pendant que la grosse caisse frappe 2 temps réguliers dans le même intervalle). Souviens-toi de Physique &amp; Son : en hauteur, ce même rapport <code>3:2</code> donne la Quinte juste !
       </p>
       <div class="k-meta-box">
         <strong>Associer les mesures à des tubes inoubliables :</strong>

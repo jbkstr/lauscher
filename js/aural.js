@@ -117,9 +117,9 @@ function auralMistakeHint(ex, i) {
         : tf("Der Bass liegt tiefer als bei {chord}.", "The bass is lower than in {chord}.", { chord });
     }
     switch (chosen) {
-      case "authentic": return tr("Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.", "In a perfect cadence the dominant leads to the tonic. Listen to the last two chords.");
-      case "half": return tr("Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?", "An imperfect cadence stops openly on the dominant. Does the ending sound like that?");
-      case "deceptive": return tr("Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?", "In an interrupted cadence the last chord avoids the tonic. Does the ending sound like that?");
+      case "authentic": return tr("Beim Ganzschluss führt die Dominante zur Tonika. Hör auf die letzten beiden Akkorde.", "In an authentic cadence the dominant leads to the tonic. Listen to the last two chords.");
+      case "half": return tr("Der Halbschluss bleibt offen auf der Dominante stehen. Klingt das Ende so?", "A half cadence stops openly on the dominant. Does the ending sound like that?");
+      case "deceptive": return tr("Beim Trugschluss weicht der letzte Akkord der Tonika aus. Klingt das Ende so?", "In a deceptive cadence the last chord avoids the tonic. Does the ending sound like that?");
       default: return tr("Beim Plagalschluss geht die Subdominante zur Tonika, ohne Leitton. Klingt das Ende so?", "In a plagal cadence the subdominant moves to the tonic with no leading tone. Does the ending sound like that?");
     }
   }

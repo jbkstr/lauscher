@@ -369,7 +369,7 @@ registerRenderers("modes", {
       </div>
       <h4>Qu’est-ce qu’un mode, exactement ?</h4>
       <p>
-        Un <strong>mode</strong> naît lorsqu’on utilise exactement les mêmes notes mais que l’on élit une autre note comme <strong>centre de repos (tonique)</strong>. Restez sur les seules touches blanches du piano (notes de Do majeur) et chaque point de départ dessine un nouvel enchaînement de tons et demi-tons : partez de <code>Ré</code> pour le <em>Dorien</em>, <code>Mi</code> pour le <em>Phrygien</em>, <code>Fa</code> pour le <em>Lydien</em>, <code>Sol</code> pour le <em>Mixolydien</em>, <code>La</code> pour l’<em>Éolien</em> ou <code>Si</code> pour le <em>Locrien</em>.
+        Un <strong>mode</strong> naît lorsqu’on utilise exactement les mêmes notes mais que l’on élit une autre note comme <strong>centre de repos (tonique)</strong>. Reste sur les seules touches blanches du piano (notes de Do majeur) et chaque point de départ dessine un nouvel enchaînement de tons et demi-tons : pars de <code>Ré</code> pour le <em>Dorien</em>, <code>Mi</code> pour le <em>Phrygien</em>, <code>Fa</code> pour le <em>Lydien</em>, <code>Sol</code> pour le <em>Mixolydien</em>, <code>La</code> pour l’<em>Éolien</em> ou <code>Si</code> pour le <em>Locrien</em>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -378,7 +378,7 @@ registerRenderers("modes", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>2. Approche parallèle (Même fondamentale !)</h5>
-          <p><strong>La clé de l’écoute :</strong> jouez les 7 modes en partant de <code>Do</code> ! Une seule note signature révèle alors aussitôt la couleur (ex. <code>Do → Fa♯</code> = Lydien, <code>Do → Si♭</code> = Mixolydien).</p>
+          <p><strong>La clé de l’écoute :</strong> joue les 7 modes en partant de <code>Do</code> ! Une seule note signature révèle alors aussitôt la couleur (ex. <code>Do → Fa♯</code> = Lydien, <code>Do → Si♭</code> = Mixolydien).</p>
         </div>
       </div>
     </article>
@@ -390,7 +390,7 @@ registerRenderers("modes", {
       </div>
       <h4>Classés du plus lumineux au plus sombre (selon le cycle des quintes)</h4>
       <p>
-        Alignez les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
+        Aligne les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
       </p>
       <div class="mode-spectrum-strip">
         <span class="mode-spec-chip is-bright">1. Lydien (♯4)</span>
@@ -438,9 +438,9 @@ registerRenderers("modes", {
       </div>
       <h4>Écrire modal sans retomber malgré soi en Majeur</h4>
       <ul class="k-physics-list">
-        <li><strong>Évitez le triton de la gamme mère :</strong> Dans les notes de Do majeur, <code>Fa</code> et <code>Si</code> forment le triton de Sol7 qui tire l’oreille tout droit vers Do. Vous composez en Ré Dorien ou Sol Mixolydien ? Évitez d’appuyer sur Sol7 → Do pour protéger le foyer du mode.</li>
-        <li><strong>Appuyez-vous sur des boucles à deux accords :</strong> Au lieu de longues cadences fonctionnelles, faites respirer votre morceau entre la tonique et l’accord voisin contenant la <strong>note caractéristique</strong> (ex. <code>Dom – Fa</code> en Do Dorien met en relief le <code>La</code> lumineux).</li>
-        <li><strong>Ancrez avec un bourdon (pédale) :</strong> Tenir une quinte vide à vide à la basse fixe immédiatement le centre modal — chaque intervalle caractéristique rayonne aussitôt au-dessus.</li>
+        <li><strong>Évite le triton de la gamme mère :</strong> Dans les notes de Do majeur, <code>Fa</code> et <code>Si</code> forment le triton de Sol7 qui tire l’oreille tout droit vers Do. Tu composes en Ré Dorien ou Sol Mixolydien ? Évite d’appuyer sur Sol7 → Do pour protéger le foyer du mode.</li>
+        <li><strong>Appuie-toi sur des boucles à deux accords :</strong> Au lieu de longues cadences fonctionnelles, fais respirer ton morceau entre la tonique et l’accord voisin contenant la <strong>note caractéristique</strong> (ex. <code>Dom – Fa</code> en Do Dorien met en relief le <code>La</code> lumineux).</li>
+        <li><strong>Ancre avec un bourdon (pédale) :</strong> Tenir une quinte vide à vide à la basse fixe immédiatement le centre modal — chaque intervalle caractéristique rayonne aussitôt au-dessus.</li>
       </ul>
     </article>
   `;

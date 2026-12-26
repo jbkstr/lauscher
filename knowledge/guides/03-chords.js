@@ -36,7 +36,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
     "en": "Build instant recognition for chord qualities whether rolled note by note (upward or downward arpeggios) or struck simultaneously — plus learn to spot which chord tone is anchoring the bass.",
-    "fr": "Développez une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repérez quelle note de l’accord tient la basse dans les renversements.",
+    "fr": "Développe une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repère quelle note de l’accord tient la basse dans les renversements.",
     "es": "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     "it": "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
     "nl": "Train je gehoor om akkoordkleuren direct te herkennen, zowel gebroken als arpeggio (omhoog en omlaag) als gelijktijdig als volle samenklank — en leer gericht horen welke akkoordtoon onderin de bas ligt.",
@@ -190,15 +190,15 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Arpège d’accord (Descendant ↘)</h5>
-          <p>L’accord se déroule de la note la plus aiguë vers la basse. Idéal pour ne pas dépendre du sens d’écoute habituel — après votre réponse, l’accord simultané révèle l’harmonie d’ensemble.</p>
+          <p>L’accord se déroule de la note la plus aiguë vers la basse. Idéal pour ne pas dépendre du sens d’écoute habituel — après ta réponse, l’accord simultané révèle l’harmonie d’ensemble.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Accords (Simultanés)</h5>
-          <p>Trois à cinq notes sonnent d’un seul coup. Écoutez la clarté ou la tension globale — une carte résolue se déploie en arpège ascendant en affichant toutes ses notes (ex. <code>Do4 · Mi4 · Sol4 · Si4</code>).</p>
+          <p>Trois à cinq notes sonnent d’un seul coup. Écoute la clarté ou la tension globale — une carte résolue se déploie en arpège ascendant en affichant toutes ses notes (ex. <code>Do4 · Mi4 · Sol4 · Si4</code>).</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Renversements d’accords</h5>
-          <p>Identifiez quelle note tient la voix de basse tout en bas : <code>Basse : 1</code> (État fondamental), <code>Basse : 3</code> (1er renversement), <code>Basse : 5</code> (2e renversement) ou <code>Basse : 7</code> (3e renversement). La basse reste centrée dans un médium stable pour que vous jugiez la couleur de l’empilement plutôt que la hauteur absolue.</p>
+          <p>Identifie quelle note tient la voix de basse tout en bas : <code>Basse : 1</code> (État fondamental), <code>Basse : 3</code> (1er renversement), <code>Basse : 5</code> (2e renversement) ou <code>Basse : 7</code> (3e renversement). La basse reste centrée dans un médium stable pour que tu juges la couleur de l’empilement plutôt que la hauteur absolue.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Type d’accord + renversement</h5>
@@ -206,11 +206,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Voicings de jazz</h5>
-          <p>Repérez la tierce, la septième et les tensions dans des positions variées et trouvez le type d’accord.</p>
+          <p>Repère la tierce, la septième et les tensions dans des positions variées et trouve le type d’accord.</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Jouer des accords</h5>
-          <p>Jouez l’accord affiché sur votre clavier ou sur le clavier à l’écran, plus tard aussi avec des renversements et des accords de septième.</p>
+          <p>Joue l’accord affiché sur ton clavier ou sur le clavier à l’écran, plus tard aussi avec des renversements et des accords de septième.</p>
         </div>
       </div>
 
@@ -244,7 +244,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Conseils d’entraînement</h4>
-        <p><strong>Fondamentale</strong> rejoue la fondamentale de l’accord à tout moment ; après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> rejouent les deux accords sur la même fondamentale, et dans les renversements <strong>Écouter la basse</strong> isole la note la plus grave. Activez aussi <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong>.</p>
+        <p><strong>Fondamentale</strong> rejoue la fondamentale de l’accord à tout moment ; après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> rejouent les deux accords sur la même fondamentale, et dans les renversements <strong>Écouter la basse</strong> isole la note la plus grave. Active aussi <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong>.</p>
       </div>
     `,
     es: `

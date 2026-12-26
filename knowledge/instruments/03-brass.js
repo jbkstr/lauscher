@@ -69,7 +69,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     heading: text({
       "de": "Nicht das Metall erzeugt den Ton – sondern die Lippen!",
       "en": "Not the Metal Vibrates — Your Lips Do!",
-      "fr": "Ce n’est pas le métal qui vibre — ce sont vos lèvres !",
+      "fr": "Ce n’est pas le métal qui vibre — ce sont tes lèvres !",
       "es": "No vibra el metal: ¡vibran tus labios!",
       "it": "Non vibra il metallo: vibrano le tue labbra!",
       "nl": "Niet het metaal trilt — maar je lippen!",

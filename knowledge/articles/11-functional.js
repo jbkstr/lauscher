@@ -115,12 +115,12 @@ registerArticle({
 
         <h3>Une note seule n’a aucune émotion</h3>
         <p>
-          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Jouez exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
+          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Joue exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
         </p>
 
         <div class="article-highlight-box">
           <h4>Expérience déclic : le même Mi4 dans deux rôles</h4>
-          <p>Écoutez exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
+          <p>Écoute exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="context-c">▶ Mi4 en Do majeur (Mi détendu)</button>
             <button class="btn-tool" data-play-custom="context-f">▶ Mi4 en Fa majeur (Sensible Ti)</button>
@@ -128,7 +128,7 @@ registerArticle({
         </div>
 
         <p>
-          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que votre oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, vous pouvez transposer cette aisance dans les 12 tonalités instantanément !
+          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que ton oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, tu peux transposer cette aisance dans les 12 tonalités instantanément !
         </p>
       </div>
     `,

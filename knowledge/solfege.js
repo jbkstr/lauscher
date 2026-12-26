@@ -55,7 +55,7 @@ registerData("SOLFEGE_STEPS", [
     desc: text({
       "de": "Alle anderen Töne beziehen ihre Spannung nur aus ihrem Verhältnis zu Do. Wenn eine Melodie auf Do endet, atmet das Ohr aus.",
       "en": "Every other scale degree borrows its tension solely from its relationship to Do. When a melody settles onto Do, your ear exhales.",
-      "fr": "Chaque autre degré tire sa tension uniquement de son lien avec Do. Lorsqu’une mélodie se pose sur Do, votre oreille souffle enfin.",
+      "fr": "Chaque autre degré tire sa tension uniquement de son lien avec Do. Lorsqu’une mélodie se pose sur Do, ton oreille souffle enfin.",
       "es": "Cada uno de los demás grados obtiene su tensión únicamente de su relación con Do. Cuando una melodía se posa en Do, tu oído por fin respira.",
       "it": "Ogni altro grado trae la propria tensione unicamente dal suo rapporto con Do. Quando una melodia si posa sul Do, il tuo orecchio finalmente respira.",
       "nl": "Alle andere tonen ontlenen hun spanning alleen aan hun verhouding tot Do. Wanneer een melodie op Do eindigt, ademt je oor uit.",

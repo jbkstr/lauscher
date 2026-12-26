@@ -100,6 +100,10 @@ class GlossaryUnitTest(unittest.TestCase):
             ("ur", "تین سُری کارڈ"),
             ("ur", "کارڈز سنیں"),
             ("uk", "без вступного тону"),
+            ("fr", "Écoutez bien"),
+            ("fr", "Alors, qu’avez-vous entendu ?"),
+            ("fr", "Ton oreille et votre voix"),
+            ("en", "Imperfect cadence: the phrase ends open."),
         ):
             self.assertTrue(glossary.find_avoid_warnings(data, lang, text), f"{lang}: {text}")
         for lang, text in (
@@ -107,6 +111,9 @@ class GlossaryUnitTest(unittest.TestCase):
             ("ur", "کورڈز سنیں"),
             ("ur", "کارڈز اور خانے"),
             ("ur", "ریکارڈ میں محفوظ"),
+            ("fr", "Rentre chez toi, c’est assez."),
+            ("fr", "Ah ! vous dirai-je, maman"),
+            ("en", "Perfect 5th, half cadence"),
         ):
             self.assertEqual(glossary.find_avoid_warnings(data, lang, text), [], f"{lang}: {text}")
 

@@ -648,7 +648,7 @@ registerRenderers("keys", {
     </article>
 
     <div class="k-sibling-bar">
-      <span><strong>Explorer à l’œil &amp; à l’oreille :</strong> Ouvrez la roue interactive du Cycle des quintes avec accords et modulations en direct.</span>
+      <span><strong>Explorer à l’œil &amp; à l’oreille :</strong> Ouvre la roue interactive du Cycle des quintes avec accords et modulations en direct.</span>
       <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Ouvrir le Cycle des quintes →</button>
     </div>
 
@@ -659,7 +659,7 @@ registerRenderers("keys", {
       </div>
       <h4>Pourquoi les 12 tonalités forment une horloge parfaite</h4>
       <p>
-        Juste après l’octave (2:1), la <strong>Quinte juste (3:2)</strong> est le lien harmonique le plus fort en musique. Avancez dans le sens horaire par quintes ascendantes (<code>Do → Sol → Ré → La → Mi → Si → Fa♯</code>) : chaque pas ajoute un nouveau <strong>dièse (♯)</strong>. Reculez dans le sens antihoraire par quartes ascendantes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>) : chaque pas ajoute un nouveau <strong>bémol (♭)</strong>.
+        Juste après l’octave (2:1), la <strong>Quinte juste (3:2)</strong> est le lien harmonique le plus fort en musique. Avance dans le sens horaire par quintes ascendantes (<code>Do → Sol → Ré → La → Mi → Si → Fa♯</code>) : chaque pas ajoute un nouveau <strong>dièse (♯)</strong>. Recule dans le sens antihoraire par quartes ascendantes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>) : chaque pas ajoute un nouveau <strong>bémol (♭)</strong>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">

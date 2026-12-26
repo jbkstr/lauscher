@@ -2061,7 +2061,7 @@ registerColocatedTables({
   // B6: Schlussarten (label = ausführlicher Name, short = Kachel-Name)
   cadenceEndings: {
     "authentic": {
-      en: { label: "Perfect (authentic) cadence", short: "Perfect" },
+      en: { label: "Authentic cadence", short: "Authentic" },
       fr: { label: "Cadence parfaite", short: "Parfaite" },
       es: { label: "Cadencia auténtica (perfecta)", short: "Auténtica" },
       it: { label: "Cadenza perfetta", short: "Perfetta" },
@@ -2075,7 +2075,7 @@ registerColocatedTables({
       sv: { label: "Helkadens", short: "Helkadens" }
     },
     "half": {
-      en: { label: "Imperfect (half) cadence", short: "Imperfect" },
+      en: { label: "Half cadence", short: "Half" },
       fr: { label: "Demi-cadence", short: "Demi-cadence" },
       es: { label: "Semicadencia", short: "Semicadencia" },
       it: { label: "Cadenza sospesa (semicadenza)", short: "Sospesa" },
@@ -2089,7 +2089,7 @@ registerColocatedTables({
       sv: { label: "Halvkadens", short: "Halvkadens" }
     },
     "deceptive": {
-      en: { label: "Interrupted (deceptive) cadence", short: "Interrupted" },
+      en: { label: "Deceptive cadence", short: "Deceptive" },
       fr: { label: "Cadence rompue", short: "Rompue" },
       es: { label: "Cadencia rota (deceptiva)", short: "Rota" },
       it: { label: "Cadenza d’inganno", short: "D’inganno" },

@@ -69,7 +69,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     heading: text({
       "de": "Anschlagsort verändert das Obertonspektrum",
       "en": "Where You Pluck Reshapes the Tone",
-      "fr": "L’endroit où vous pincez sculpte instantanément le timbre",
+      "fr": "L’endroit où tu pinces sculpte instantanément le timbre",
       "es": "El punto donde pulsas esculpe el timbre al instante",
       "it": "Il punto in cui pizzichi scolpisce subito il timbro",
       "nl": "De aanslagplek verandert het boventoonspectrum",
@@ -84,7 +84,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     body: text({
       "de": "Wird eine Saite mit Finger, Nagel oder Plektrum gezupft, entsteht ein starker Einschwing-Impuls (Attack), und hohe Obertöne klingen danach schneller aus als die Grundschwingung. Zupft man dicht am <strong>Steg</strong> (<em>sul ponticello</em>), klingt das Instrument hart, metallisch und brillant; zupft man mittig über dem <strong>Griffbrett</strong> (<em>sul tasto</em>), klingt derselbe Ton rund, glockig und warm.",
       "en": "Plucking a string with flesh, nail, or pick creates a punchy transient (attack), followed by high overtones fading faster than the root. Pluck tight by the <strong>bridge</strong> (<em>sul ponticello</em>) for bright metallic twang; pluck softly over the <strong>fingerboard</strong> (<em>sul tasto</em>) for round, harp-like warmth.",
-      "fr": "Pincer une corde à la pulpe, à l’ongle ou au médiator crée une attaque franche dont les harmoniques aiguës s’éteignent plus vite que la fondamentale. Pincez près du <strong>chevalet</strong> (<em>sul ponticello</em>) pour un claquant métallique tranchant ; jouez au-dessus de la <strong>touche</strong> (<em>sul tasto</em>) pour une chaleur ronde proche de la harpe.",
+      "fr": "Pincer une corde à la pulpe, à l’ongle ou au médiator crée une attaque franche dont les harmoniques aiguës s’éteignent plus vite que la fondamentale. Pince près du <strong>chevalet</strong> (<em>sul ponticello</em>) pour un claquant métallique tranchant ; joue au-dessus de la <strong>touche</strong> (<em>sul tasto</em>) pour une chaleur ronde proche de la harpe.",
       "es": "Pulsar una cuerda con la yema, la uña o la púa crea un ataque franco cuyos armónicos agudos se apagan antes que la fundamental. Pulsa cerca del <strong>puente</strong> (<em>sul ponticello</em>) para un chasquido metálico y cortante; toca sobre el <strong>diapasón</strong> (<em>sul tasto</em>) para una calidez redonda cercana al arpa.",
       "it": "Pizzicare una corda con il polpastrello, l’unghia o il plettro crea un attacco netto i cui armonici acuti si spengono prima della fondamentale. Pizzica vicino al <strong>ponticello</strong> (<em>sul ponticello</em>) per uno schiocco metallico e tagliente; suona sopra la <strong>tastiera</strong> (<em>sul tasto</em>) per un calore rotondo vicino all’arpa.",
       "nl": "Door een snaar met vinger, nagel of plectrum aan te tokkelen ontstaat een krachtige aanzet (attack), waarna hoge boventonen sneller uitsterven dan de grondtoon. Tokkel vlak bij de <strong>brug</strong> (<em>sul ponticello</em>) voor een helder, metaalachtig geluid; tokkel zacht boven de <strong>toets</strong> (<em>sul tasto</em>) voor een ronde, harpachtige warmte.",

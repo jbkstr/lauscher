@@ -97,7 +97,7 @@ registerColocatedStatic({
   "welcome.autoNextSub": {
     de: "Bestimme, ob automatisch die nächste Aufgabe abgespielt wird.",
     en: "Choose whether the next exercise plays automatically right after a correct answer.",
-    fr: "Décidez si la question suivante démarre automatiquement ou sur votre clic.",
+    fr: "Décide si la question suivante démarre automatiquement ou sur ton clic.",
     es: "Decide si la siguiente pregunta empieza sola o cuando tú hagas clic.",
     it: "Scegli se riprodurre subito l’esercizio successivo in automatico.",
     pl: "Zdecyduj, czy po trafnej odpowiedzi od razu ruszy następne pytanie.",
@@ -157,7 +157,7 @@ registerColocatedStatic({
   "welcome.autoNextOffDesc": {
     de: "Wartet nach jeder Lösung, bis du bewusst selbst den nächsten Ton abspielst.",
     en: "Waits after each solution until you explicitly press Play for the next exercise.",
-    fr: "Met en pause après chaque solution jusqu’à ce que vous relanciez l’écoute.",
+    fr: "Met en pause après chaque solution jusqu’à ce que tu relances l’écoute.",
     es: "Hace una pausa tras cada solución hasta que vuelvas a reproducir.",
     it: "Attende dopo ogni soluzione finché non scegli tu di ascoltare la nota successiva.",
     pl: "Po rozwiązaniu czeka spokojnie, aż samodzielnie klikniesz „Odtwórz”.",
@@ -172,7 +172,7 @@ registerColocatedStatic({
   "welcome.profileTitle": {
     de: "Dein Musiker-Profil",
     en: "Your Musician Profile",
-    fr: "Votre profil musicien",
+    fr: "Ton profil musicien",
     es: "Tu perfil musical",
     it: "Il tuo profilo musicale",
     pl: "Twój profil muzyka",
@@ -187,7 +187,7 @@ registerColocatedStatic({
   "welcome.profileSub": {
     de: "Wie darf dich Lauscher begrüßen und welche Instrumente spielst du?",
     en: "How may Lauscher greet you, and which instruments do you play?",
-    fr: "Comment Lauscher doit-il vous saluer et quels instruments pratiquez-vous ?",
+    fr: "Comment Lauscher doit-il te saluer et quels instruments pratiques-tu ?",
     es: "¿Cómo debe saludarte Lauscher y qué instrumentos tocas?",
     it: "Come può salutarti Lauscher e quali strumenti suoni?",
     pl: "Jak Lauscher ma się z Tobą witać i na jakich instrumentach grasz?",
@@ -202,7 +202,7 @@ registerColocatedStatic({
   "welcome.restoreTitle": {
     de: "Schon mal mit Lauscher geübt?",
     en: "Used Lauscher before?",
-    fr: "Vous avez déjà utilisé Lauscher ?",
+    fr: "Tu as déjà utilisé Lauscher ?",
     es: "¿Ya has practicado con Lauscher?",
     it: "Hai già usato Lauscher?",
     pl: "Znasz już Lauschera?",
@@ -217,7 +217,7 @@ registerColocatedStatic({
   "welcome.restoreSub": {
     de: "Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.",
     en: "Load your backup – your name, practice progress, exams and milestones are back right away.",
-    fr: "Chargez votre sauvegarde : nom, progression, examens et jalons reviennent aussitôt.",
+    fr: "Charge ta sauvegarde : nom, progression, examens et jalons reviennent aussitôt.",
     es: "Carga tu copia de seguridad: tu nombre, tu progreso, tus exámenes y tus logros vuelven al instante.",
     it: "Carica il tuo backup: nome, progressi, esami e traguardi tornano subito.",
     pl: "Wczytaj kopię zapasową – imię, postępy, egzaminy i osiągnięcia od razu wrócą.",
@@ -337,7 +337,7 @@ registerColocatedStatic({
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
     en: "Your Learning Focus",
-    fr: "Votre objectif prioritaire",
+    fr: "Ton objectif prioritaire",
     es: "Tu objetivo principal",
     it: "Il tuo obiettivo principale",
     pl: "Twój główny cel nauki",
@@ -352,7 +352,7 @@ registerColocatedStatic({
   "welcome.focusSub": {
     de: "Worauf möchtest du dich zuerst konzentrieren?",
     en: "What would you like to prioritize first?",
-    fr: "Sur quel domaine souhaitez-vous concentrer vos premiers entraînements ?",
+    fr: "Sur quel domaine souhaites-tu concentrer tes premiers entraînements ?",
     es: "¿En qué área quieres centrar tus primeros entrenamientos?",
     it: "Su cosa vuoi concentrarti per prima cosa?",
     pl: "Od czego chcesz zacząć swoją przygodę?",
@@ -637,7 +637,7 @@ registerColocatedStatic({
   "welcome.begTip1Desc": {
     de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
     en: "Start with ‘Intervals • Level 1 (Beginner)’, which uses only a few distinct note distances. Tip: Turn on ‘Listen Only’ above the answers first so you can simply absorb the sounds without quiz pressure.",
-    fr: "Commencez par « Intervalles • Niveau 1 (Débutant) », avec seulement quelques écarts bien distincts. Astuce : activez d’abord « Écoute seule » au-dessus des réponses pour vous imprégner des sons sans la pression des questions.",
+    fr: "Commence par « Intervalles • Niveau 1 (Débutant) », avec seulement quelques écarts bien distincts. Astuce : active d’abord « Écoute seule » au-dessus des réponses pour t’imprégner des sons sans la pression des questions.",
     es: "Empieza con «Intervalos • Nivel 1 (Principiante)», con muy pocas distancias bien diferenciadas. Consejo: activa primero «Solo escuchar» encima de las respuestas para familiarizarte con los sonidos sin la presión de las preguntas.",
     it: "Inizia con «Intervalli • Livello 1 (Principiante)»: ci sono solo poche distanze ben distinguibili. Consiglio: attiva prima «Solo ascolto» sopra le risposte per assorbire i suoni senza la pressione delle domande.",
     pl: "Zacznij od „Interwały • Poziom 1 (Początkujący)” z kilkoma wyraźnie różnymi odległościami. Wskazówka: najpierw włącz „Tylko słuchaj” nad odpowiedziami, by spokojnie osłuchać się z brzmieniem bez presji zgadywania.",
@@ -667,7 +667,7 @@ registerColocatedStatic({
   "welcome.begTip2Desc": {
     de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
     en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Under ‘Rhythm’, you can also tap simple bars back on the tap pad.",
-    fr: "Dans les accords, « Initiation : Majeur ou mineur » ne demande que votre ressenti : le son est-il plutôt clair (majeur) ou doux et pensif (mineur) ? Dans « Rythme », vous pouvez aussi reproduire des mesures simples sur le pad.",
+    fr: "Dans les accords, « Initiation : Majeur ou mineur » ne demande que ton ressenti : le son est-il plutôt clair (majeur) ou doux et pensif (mineur) ? Dans « Rythme », tu peux aussi reproduire des mesures simples sur le pad.",
     es: "En los acordes, «Nivel inicial: Mayor o menor» solo te pide intuición: ¿suena más bien brillante (mayor) o suave y pensativo (menor)? En «Ritmo» también puedes reproducir compases sencillos en el pad.",
     it: "Negli accordi, in «Livello iniziale: Maggiore o minore» conta solo l’istinto: suona piuttosto luminoso (maggiore) o morbido e riflessivo (minore)? In «Ritmo» puoi anche battere semplici misure sul tap-pad.",
     pl: "W akordach „Poziom wstępny: Dur czy moll” wymaga tylko intuicji: brzmi raczej jasno (dur) czy miękko i refleksyjnie (moll)? W dziale „Rytm” możesz też wystukiwać proste takty na tap-padzie.",
@@ -697,7 +697,7 @@ registerColocatedStatic({
   "welcome.begTip3Desc": {
     de: "Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
     en: "Under ‘Melodies’, ‘Level 1: Do – Fa’ has you rebuild short phrases using just 4 notes. Whenever a term feels unfamiliar, tap the book icon (‘Knowledge’) in the bottom bar to explore interactive audio explanations.",
-    fr: "Dans « Mélodies », « Niveau 1 : Do – Fa » vous fait reconstruire de petites phrases avec 4 notes seulement. Et si un terme vous est inconnu, touchez l’icône du livre (« Savoir ») dans la barre du bas : tout y est expliqué avec des exemples sonores à toucher.",
+    fr: "Dans « Mélodies », « Niveau 1 : Do – Fa » te fait reconstruire de petites phrases avec 4 notes seulement. Et si un terme t’est inconnu, touche l’icône du livre (« Savoir ») dans la barre du bas : tout y est expliqué avec des exemples sonores à toucher.",
     es: "En «Melodías», con «Nivel 1: Do – Fa» reconstruyes frases cortas usando solo 4 notas. Y si un término te resulta nuevo, toca el icono del libro («Saber») en la barra inferior: allí se explica todo con ejemplos sonoros interactivos.",
     it: "In «Melodie», con «Livello 1: Do – Fa» ricostruisci brevi frasi usando solo 4 note. E quando incontri un termine nuovo, tocca l’icona del libro («Sapere») nella barra in basso: lì è tutto spiegato con esempi audio interattivi.",
     pl: "Wybierz „Melodie” i „Poziom 1: Do – Fa”, by układać krótkie motywy z zaledwie 4 dźwięków. A gdy jakieś pojęcie jest nowe, dotknij ikony książki („Wiedza”) na dolnym pasku — wszystko jest tam wyjaśnione z przykładami dźwiękowymi.",
@@ -757,7 +757,7 @@ registerColocatedStatic({
   "welcome.begStep3Title": {
     de: "Lass dich am Anfang nicht erschlagen!",
     en: "Don’t Feel Overwhelmed at the Start!",
-    fr: "Ne vous laissez pas submerger au début !",
+    fr: "Ne te laisse pas submerger au début !",
     es: "¡No te agobies al principio!",
     it: "Non lasciarti sopraffare all’inizio!",
     pl: "Nie daj się przytłoczyć na starcie!",
@@ -772,7 +772,7 @@ registerColocatedStatic({
   "welcome.begStep3Sub": {
     de: "Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:",
     en: "An honest note of encouragement before you play your first note:",
-    fr: "Un mot d’encouragement sincère avant de jouer votre première note :",
+    fr: "Un mot d’encouragement sincère avant de jouer ta première note :",
     es: "Unas palabras de ánimo sinceras antes de tocar tu primera nota:",
     it: "Un incoraggiamento sincero prima di ascoltare la tua prima nota:",
     pl: "Szczera myśl na zachętę, zanim zagrasz pierwszy dźwięk:",
@@ -802,7 +802,7 @@ registerColocatedStatic({
   "welcome.begEncourage1Desc": {
     de: "Begriffe wie „Quinte“, „Kadenz“, „Solfège“ oder „Notenschlüssel“ wirken am Anfang oft wie eine riesige Flut an Informationen. Wenn du dich davon erst einmal erschlagen fühlst oder oft danebenliegst, ist das vollkommen normal – und bedeutet niemals, dass du „unmusikalisch“ bist!",
     en: "Terms like ‘fifth’, ‘cadence’, ‘solfège’, or ‘clef’ can feel like a huge wave of information on day one. If it feels like a lot at first or you miss many answers early on, that is completely normal — and never means you’re ‘unmusical’!",
-    fr: "Des mots comme « quinte », « cadence », « solfège » ou « clé » peuvent donner le vertige le premier jour. Si cela semble beaucoup ou si vous vous trompez souvent au début, c’est 100 % normal — cela ne veut jamais dire que vous n’avez pas l’oreille musicale !",
+    fr: "Des mots comme « quinte », « cadence », « solfège » ou « clé » peuvent donner le vertige le premier jour. Si cela semble beaucoup ou si tu te trompes souvent au début, c’est 100 % normal — cela ne veut jamais dire que tu n’as pas l’oreille musicale !",
     es: "Palabras como «quinta», «cadencia», «solfeo» o «clave» pueden marear el primer día. Si te parece mucho o te equivocas a menudo al principio, es 100 % normal: ¡nunca significa que no tengas oído musical!",
     it: "Parole come «quinta», «cadenza», «solfeggio» o «chiave» il primo giorno possono sembrare una valanga di informazioni. Se all’inizio ti sembra troppo o sbagli spesso, è normalissimo — e non significa mai che tu sia «poco musicale»!",
     pl: "Słowa takie jak „kwinta”, „kadencja”, „solfeż” czy „klucz” mogą pierwszego dnia przytłaczać. Jeśli czujesz nadmiar informacji albo często się mylisz, to w 100% normalne — i nigdy nie oznacza braku słuchu muzycznego!",
@@ -832,7 +832,7 @@ registerColocatedStatic({
   "welcome.begEncourage2Desc": {
     de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
     en: "Your musical ear grows just like learning a language — through small, steady habits. Even 5 calm minutes every few days is enough. There is zero score pressure in Lauscher: every wrong guess is simply a free listening comparison for your ear.",
-    fr: "L’oreille musicale se développe comme une langue, par petites touches régulières. 5 minutes calmes tous les quelques jours suffisent. Dans Lauscher, il n’y a aucune pression de score : chaque erreur est une comparaison audio gratuite pour votre oreille.",
+    fr: "L’oreille musicale se développe comme une langue, par petites touches régulières. 5 minutes calmes tous les quelques jours suffisent. Dans Lauscher, il n’y a aucune pression de score : chaque erreur est une comparaison audio gratuite pour ton oreille.",
     es: "El oído musical se desarrolla como un idioma, con pequeños pasos regulares. Bastan 5 minutos tranquilos cada pocos días. En Lauscher no hay presión de puntuación: cada error es una comparación sonora gratuita para tu oído.",
     it: "L’orecchio musicale cresce come una lingua, attraverso piccole abitudini regolari. Bastano 5 minuti tranquilli ogni due o tre giorni. In Lauscher non c’è nessuna pressione da punteggio: ogni errore è solo un confronto gratuito per il tuo orecchio.",
     pl: "Słuch muzyczny rozwija się jak nowy język — małymi krokami. Wystarczy 5 spokojnych minut co kilka dni. W Lauscher nie ma presji punktów: każda pomyłka to po prostu darmowe porównanie dźwięków dla Twojego ucha.",
@@ -847,7 +847,7 @@ registerColocatedStatic({
   "welcome.begEncourage3Title": {
     de: "Nimm dir Zeit & nutze alle Hörhilfen",
     en: "Take your time & use the listening aids",
-    fr: "Prenez votre temps & utilisez les aides d’écoute",
+    fr: "Prends ton temps & utilise les aides d’écoute",
     es: "Tómate tu tiempo y usa las ayudas de escucha",
     it: "Prenditi il tuo tempo e usa gli aiuti d’ascolto",
     pl: "Daj sobie czas i korzystaj z podpowiedzi audio",
@@ -862,7 +862,7 @@ registerColocatedStatic({
   "welcome.begEncourage3Desc": {
     de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
     en: "Replay the ‘Starting Note’ whenever you like, and after a wrong guess compare your pick with the solution. Take a break whenever your head feels full, and just keep going with curiosity — before long, you’ll be amazed by what your ear suddenly recognizes naturally!",
-    fr: "Réécoutez la « Note de départ » quand vous voulez et, après une erreur, comparez votre choix avec la solution. Faites une pause dès que votre tête est pleine et gardez votre curiosité — vous vous étonnerez bientôt de tout ce que votre oreille reconnaît d’elle-même !",
+    fr: "Réécoute la « Note de départ » quand tu veux et, après une erreur, compare ton choix avec la solution. Fais une pause dès que ta tête est pleine et garde ta curiosité — tu t’étonneras bientôt de tout ce que ton oreille reconnaît d’elle-même !",
     es: "Vuelve a escuchar la «Nota inicial» cuando quieras y, tras un fallo, compara tu elección con la solución. Haz una pausa cuando tengas la cabeza llena y mantén la curiosidad: ¡pronto te sorprenderá todo lo que tu oído reconoce por sí solo!",
     it: "Riascolta la «Nota iniziale» quando vuoi e, dopo un errore, confronta la tua scelta con la soluzione. Fai una pausa appena la testa è piena e continua con curiosità: in poco tempo ti stupirai di ciò che il tuo orecchio riconosce da solo!",
     pl: "Odtwarzaj „Dźwięk wyjściowy” tak często, jak chcesz, a po błędnej odpowiedzi porównaj swój wybór z rozwiązaniem. Zrób przerwę, gdy głowa jest pełna, i ćwicz dalej z ciekawością — szybko zaskoczy Cię, jak wiele Twoje ucho zacznie samo rozpoznawać!",
@@ -877,7 +877,7 @@ registerColocatedStatic({
   "welcome.greetBeginnerBtn": {
     de: "Komplett neu in der Musik? Einsteiger-Tour starten",
     en: "Brand new to music? Start the Beginner Tour",
-    fr: "Vous débutez en musique ? Lancer la visite pour débutants",
+    fr: "Tu débutes en musique ? Lancer la visite pour débutants",
     es: "¿Empiezas de cero con la música? Iniciar el tour para principiantes",
     it: "Parti da zero con la musica? Avvia il tour principianti",
     pl: "Zaczynasz od zera? Uruchom wprowadzenie dla początkujących",
@@ -922,7 +922,7 @@ registerColocatedStatic({
   "welcome.greetBody": {
     de: "Ich bin Lauscher und freue mich darauf, mit dir zu hören, Noten zu entdecken und Musik zu verstehen. Viel Freude und Erfolg beim Lernen!",
     en: "I’m Lauscher, excited to explore ear training, sight-reading, and music theory together with you. Take your time and have lots of fun learning!",
-    fr: "Je suis Lauscher, ravi de vous accompagner pour entraîner votre oreille, lire les notes et explorer la musique. Prenez plaisir à apprendre !",
+    fr: "Je suis Lauscher, ravi de t’accompagner pour entraîner ton oreille, lire les notes et explorer la musique. Prends plaisir à apprendre !",
     es: "Soy Lauscher y me alegra acompañarte para entrenar tu oído, leer notas y explorar la música. ¡Disfruta aprendiendo!",
     it: "Sono Lauscher e non vedo l’ora di ascoltare insieme a te, scoprire le note e capire la musica. Buon divertimento e buon allenamento!",
     pl: "Jestem Lauscher i z radością pomogę Ci ćwiczyć słuch muzyczny, czytać nuty oraz odkrywać harmonię. Ucz się we własnym tempie — dużo radości i sukcesów!",
@@ -1147,7 +1147,7 @@ registerColocatedStatic({
   "home.refreshQuoteTitle": {
     de: "Tippe für einen neuen Gedanken",
     en: "Tap for a new tip",
-    fr: "Touchez pour une nouvelle pensée",
+    fr: "Touche pour une nouvelle pensée",
     es: "Toca para un nuevo pensamiento",
     it: "Tocca per un nuovo pensiero",
     pl: "Dotknij, aby zobaczyć nową myśl",
@@ -1207,7 +1207,7 @@ registerColocatedStatic({
   "home.firstStartKicker": {
     de: "Dein Einstieg",
     en: "Your first step",
-    fr: "Votre point de départ",
+    fr: "Ton point de départ",
     es: "Tu punto de partida",
     it: "Il tuo punto di partenza",
     pl: "Twój start",
@@ -1237,7 +1237,7 @@ registerColocatedStatic({
   "home.startHere": {
     de: "▶ Beginne hier",
     en: "▶ Start Here",
-    fr: "▶ Commencez ici",
+    fr: "▶ Commence ici",
     es: "▶ Empieza aquí",
     it: "▶ Inizia qui",
     pl: "▶ Zacznij tutaj",
@@ -2452,7 +2452,7 @@ registerColocatedStatic({
   "drone.targetsSub": {
     de: "Tippe ein Intervall an, hör es über dem Bordun und sing oder spiel es nach.",
     en: "Tap an interval, hear it over the drone, then sing or play it back.",
-    fr: "Touchez un intervalle, écoutez-le sur le bourdon, puis chantez-le ou jouez-le.",
+    fr: "Touche un intervalle, écoute-le sur le bourdon, puis chante-le ou joue-le.",
     es: "Toca un intervalo, escúchalo sobre el bordón y luego cántalo o tócalo.",
     it: "Tocca un intervallo, ascoltalo sul bordone e poi cantalo o suonalo.",
     pl: "Dotknij interwału, posłuchaj go nad burdonem, a potem zaśpiewaj lub zagraj.",
@@ -2572,7 +2572,7 @@ registerColocatedStatic({
   "pg.hintPlay": {
     de: "Tippe Tasten zum Anhören.",
     en: "Tap keys to listen.",
-    fr: "Touchez les touches pour écouter.",
+    fr: "Appuie sur les touches pour écouter.",
     es: "Toca las teclas para escuchar.",
     it: "Tocca i tasti per ascoltare.",
     pl: "Dotknij klawiszy, aby posłuchać.",
@@ -2587,7 +2587,7 @@ registerColocatedStatic({
   "pg.hintReverse": {
     de: "Tippe Tasten an – nochmal tippen nimmt sie weg.",
     en: "Tap keys to add them – tap again to remove.",
-    fr: "Touchez des touches pour les ajouter – touchez à nouveau pour les retirer.",
+    fr: "Appuie sur des touches pour les ajouter – appuie à nouveau pour les retirer.",
     es: "Toca teclas para añadirlas; vuelve a tocar para quitarlas.",
     it: "Tocca i tasti per aggiungerli – toccali di nuovo per toglierli.",
     pl: "Dotknij klawiszy, aby je dodać – dotknij ponownie, aby usunąć.",
@@ -2602,7 +2602,7 @@ registerColocatedStatic({
   "pg.emptyTitle": {
     de: "Tippe Tasten an",
     en: "Tap keys to identify",
-    fr: "Touchez des touches",
+    fr: "Appuie sur des touches",
     es: "Toca algunas teclas",
     it: "Tocca alcuni tasti",
     pl: "Dotknij klawiszy",
@@ -2617,7 +2617,7 @@ registerColocatedStatic({
   "pg.emptySub": {
     de: "Wähle Töne auf der Klaviatur – hier erscheint live der erkannte Akkord.",
     en: "Choose notes on the keyboard – the recognized chord appears here live.",
-    fr: "Choisissez des notes sur le clavier – l’accord reconnu s’affiche ici en direct.",
+    fr: "Choisis des notes sur le clavier – l’accord reconnu s’affiche ici en direct.",
     es: "Elige notas en el teclado: aquí aparece en directo el acorde reconocido.",
     it: "Scegli le note sulla tastiera: qui compare dal vivo l’accordo riconosciuto.",
     pl: "Wybierz dźwięki na klawiaturze – tutaj na żywo pojawi się rozpoznany akord.",
@@ -2632,7 +2632,7 @@ registerColocatedStatic({
   "pg.reverseCardTitle": {
     de: "Eigene Akkorde entschlüsseln",
     en: "Decode Your Own Chords",
-    fr: "Décoder vos propres accords",
+    fr: "Décoder tes propres accords",
     es: "Descifra tus propios acordes",
     it: "Decifra i tuoi accordi",
     pl: "Rozszyfruj własne akordy",
@@ -2647,7 +2647,7 @@ registerColocatedStatic({
   "pg.reverseCardSub": {
     de: "Greife bis zu 7 Töne auf der Klaviatur – Akkord, Umkehrung und Basston erscheinen oben live. Nochmal tippen nimmt einen Ton weg.",
     en: "Play up to 7 notes on the keyboard – chord, inversion and bass note appear above live. Tap again to remove a note.",
-    fr: "Jouez jusqu’à 7 notes sur le clavier – accord, renversement et basse s’affichent en direct. Touchez à nouveau pour retirer une note.",
+    fr: "Joue jusqu’à 7 notes sur le clavier – accord, renversement et basse s’affichent en direct. Touche à nouveau pour retirer une note.",
     es: "Toca hasta 7 notas en el teclado: acorde, inversión y bajo aparecen arriba en directo. Vuelve a tocar para quitar una nota.",
     it: "Suona fino a 7 note sulla tastiera: accordo, rivolto e basso compaiono sopra dal vivo. Tocca di nuovo per togliere una nota.",
     pl: "Zagraj do 7 dźwięków na klawiaturze – akord, przewrót i bas pojawią się na żywo powyżej. Dotknij ponownie, aby usunąć dźwięk.",
@@ -2767,7 +2767,7 @@ registerColocatedStatic({
   "tools.tunerPageDesc": {
     de: "Live-Tonhöhenerkennung und Kammerton-Referenz direkt über das Mikrofon deines Geräts.",
     en: "Live pitch detection and tuning reference directly via your device microphone.",
-    fr: "Détection de hauteur en direct et diapason de référence via le microphone de votre appareil.",
+    fr: "Détection de hauteur en direct et diapason de référence via le microphone de ton appareil.",
     es: "Detección de altura en directo y diapasón de referencia mediante el micrófono de tu dispositivo.",
     it: "Rilevamento dell’intonazione in tempo reale e diapason di riferimento tramite il microfono del tuo dispositivo.",
     pl: "Wykrywanie wysokości dźwięku na żywo i ton wzorcowy przez mikrofon urządzenia.",
@@ -3007,7 +3007,7 @@ registerColocatedStatic({
   "tools.freeplayPageDesc": {
     de: "Freie Klaviatur und Akkord-Flächen zum Ausprobieren, Improvisieren und Nachspielen mit deinen Mixer-Instrumenten.",
     en: "Free keyboard and chord pads for improvising, exploring sounds, and playing along with your mixer instruments.",
-    fr: "Clavier libre et nappes d’accords pour improviser, explorer les timbres et jouer avec vos instruments du mixeur.",
+    fr: "Clavier libre et nappes d’accords pour improviser, explorer les timbres et jouer avec tes instruments du mixeur.",
     es: "Teclado libre y colchones de acordes para improvisar, explorar timbres y tocar con los instrumentos del mezclador.",
     it: "Tastiera libera e pad di accordi per sperimentare, improvvisare e suonare con gli strumenti del tuo mixer.",
     pl: "Swobodna klawiatura i pady akordów do improwizacji oraz grania z instrumentami z miksera.",
@@ -4717,7 +4717,7 @@ registerColocatedStatic({
   "knowledge.instIntro": {
     de: "Entdecke, wie Instrumente physikalisch klingen, welche Tonumfänge und Spielweisen sie prägen – von der Violine bis zum Synthesizer.",
     en: "Explore how instruments create sound, their ranges, playing styles and timbres — from violin to synthesizer.",
-    fr: "Explorez comment les instruments produisent leur son, leurs tessitures, modes de jeu et timbres – du violon au synthétiseur.",
+    fr: "Explore comment les instruments produisent leur son, leurs tessitures, modes de jeu et timbres – du violon au synthétiseur.",
     es: "Descubre cómo producen su sonido los instrumentos, sus registros, técnicas y timbres: del violín al sintetizador.",
     it: "Scopri come gli strumenti producono il suono, la loro estensione e le tecniche esecutive — dal violino al sintetizzatore.",
     pl: "Poznaj, jak powstaje dźwięk instrumentów, ich skale, artykulacje i barwy — od skrzypiec po syntezator.",
@@ -5002,7 +5002,7 @@ registerColocatedStatic({
   "space.profileTitleDefault": {
     de: "Dein Musiker-Profil",
     en: "Your Musician Profile",
-    fr: "Votre profil de musicien",
+    fr: "Ton profil de musicien",
     es: "Tu perfil musical",
     it: "Il tuo profilo musicale",
     pl: "Twój profil muzyka",
@@ -5047,7 +5047,7 @@ registerColocatedStatic({
   "space.namePlaceholder": {
     de: "z. B. Dein Name (optional)",
     en: "e.g. Your name (optional)",
-    fr: "ex. Votre prénom (facultatif)",
+    fr: "ex. Ton prénom (facultatif)",
     es: "p. ej. tu nombre (opcional)",
     it: "es. il tuo nome (facoltativo)",
     pl: "np. Twoje imię (opcjonalnie)",
@@ -5062,7 +5062,7 @@ registerColocatedStatic({
   "space.roleLabel": {
     de: "Deine Rolle",
     en: "Your role",
-    fr: "Votre rôle",
+    fr: "Ton rôle",
     es: "Tu rol",
     it: "Il tuo ruolo",
     pl: "Twoja rola",
@@ -5077,7 +5077,7 @@ registerColocatedStatic({
   "space.instrumentsLabel": {
     de: "Deine Instrumente",
     en: "Your instruments",
-    fr: "Vos instruments",
+    fr: "Tes instruments",
     es: "Tus instrumentos",
     it: "I tuoi strumenti",
     pl: "Twoje instrumenty",
@@ -5122,7 +5122,7 @@ registerColocatedStatic({
   "space.mixesSub": {
     de: "Persönliche Favoriten-Konfigurationen – direkt startbar, ganz ohne Bewertung.",
     en: "Personal favorite setups — launch anytime with one tap.",
-    fr: "Vos configurations favorites – prêtes en un geste, sans notation.",
+    fr: "Tes configurations favorites – prêtes en un geste, sans notation.",
     es: "Tus configuraciones favoritas, listas con un toque y sin puntuación.",
     it: "Le tue configurazioni preferite — pronte con un tocco e senza voti.",
     pl: "Ulubione zestawy treningowe — szybki start jednym dotknięciem bez punktów.",
@@ -5767,7 +5767,7 @@ registerColocatedStatic({
   "space.backupSub": {
     de: "Kein Server, kein Tracking – deine Vorlieben & Prüfungen bleiben lokal und lassen sich als Datei sichern.",
     en: "No server, no tracking — your preferences & exam history stay local and can be backed up as a file.",
-    fr: "Aucun serveur, aucun pistage – vos préférences et examens restent en local et peuvent être sauvegardés.",
+    fr: "Aucun serveur, aucun pistage – tes préférences et examens restent en local et peuvent être sauvegardés.",
     es: "Sin servidor ni rastreo: tus preferencias y exámenes se quedan en local y puedes guardarlos.",
     it: "Nessun server, nessun tracciamento: le tue preferenze e gli esami restano in locale e possono essere salvati come file.",
     pl: "Bez serwerów i śledzenia — Twoje ustawienia i wyniki egzaminów zostają w przeglądarce z możliwością eksportu.",
@@ -6067,7 +6067,7 @@ registerColocatedStatic({
   "space.examHistorySub": {
     de: "Deine abgeschlossenen Kategorie-Prüfungen & Bestwerte (lokal auf deinem Gerät).",
     en: "Your completed category exams & personal bests (stored locally on your device).",
-    fr: "Vos examens par catégorie terminés et vos records (stockés localement sur cet appareil).",
+    fr: "Tes examens par catégorie terminés et tes records (stockés localement sur cet appareil).",
     es: "Tus exámenes por categoría completados y tus récords (guardados localmente en este dispositivo).",
     it: "I tuoi esami di categoria completati e i tuoi record personali (salvati localmente sul tuo dispositivo).",
     pl: "Zapisane egzaminy kategorii i najlepsze wyniki (przechowywane lokalnie na urządzeniu).",
@@ -6502,7 +6502,7 @@ registerColocatedStatic({
   "ex.solfegeKeyTitle": {
     de: "Aktuelle Tonart (Tippen für Tonika-Akkord)",
     en: "Current key (tap for tonic chord)",
-    fr: "Tonalité en cours (touchez pour l’accord de tonique)",
+    fr: "Tonalité en cours (touche pour l’accord de tonique)",
     es: "Tonalidad actual (toca para el acorde de tónica)",
     it: "Tonalità attuale (tocca per l’accordo di tonica)",
     pl: "Bieżąca tonacja (dotknij, aby usłyszeć akord toniki)",
@@ -8872,7 +8872,7 @@ registerColocatedStatic({
   "space.themesSub": {
     de: "Gestalte bis zu 3 eigene Farbschemas mit R/G/B/A-Farbwähler. Auswählen kannst du sie – wie alle Themes – in den App-Einstellungen unter „Optik & Farbschema“.",
     en: "Craft up to 3 custom themes with the R/G/B/A color picker. You choose them – like every theme – in the app settings under “Appearance & Themes”.",
-    fr: "Créez jusqu’à 3 thèmes personnels avec le sélecteur R/V/B/A. Vous les choisissez – comme tous les thèmes – dans les réglages de l’app, sous « Apparence & Thèmes ».",
+    fr: "Crée jusqu’à 3 thèmes personnels avec le sélecteur R/V/B/A. Tu les choisis – comme tous les thèmes – dans les réglages de l’app, sous « Apparence & Thèmes ».",
     es: "Crea hasta 3 temas propios con el selector R/G/B/A. Los eliges, como todos los temas, en los ajustes de la app, en «Apariencia y temas».",
     it: "Crea fino a 3 palette personali con il selettore R/G/B/A. Le scegli – come tutti i temi – nelle impostazioni dell’app, in «Aspetto e temi».",
     pl: "Stwórz do 3 własnych motywów w edytorze R/G/B/A. Wybierasz je – jak wszystkie motywy – w ustawieniach aplikacji w sekcji „Wygląd i motywy”.",
@@ -8887,7 +8887,7 @@ registerColocatedStatic({
   "space.customSlotsLabel": {
     de: "Deine 3 eigenen Theme-Plätze",
     en: "Your 3 Custom Theme Slots",
-    fr: "Vos 3 emplacements de thème perso",
+    fr: "Tes 3 emplacements de thème perso",
     es: "Tus 3 ranuras de tema propio",
     it: "I tuoi 3 slot per temi personali",
     pl: "Twoje 3 własne miejsca na motywy",
@@ -8992,7 +8992,7 @@ registerColocatedStatic({
   "space.pickRoleLabel": {
     de: "Farben anpassen (Antippen öffnet / schließt Color-Picker)",
     en: "Customize colors (tap to open / close picker)",
-    fr: "Personnaliser les couleurs (touchez pour ouvrir/fermer)",
+    fr: "Personnaliser les couleurs (touche pour ouvrir/fermer)",
     es: "Personalizar colores (toca para abrir/cerrar)",
     it: "Personalizza colori (tocca per aprire/chiudere il selettore)",
     pl: "Edytuj kolory (dotknij, aby rozwinąć lub zwinąć selektor)",
@@ -9787,7 +9787,7 @@ registerColocatedStatic({
   "metro.soundDesc": {
     de: "Wähle aus verschiedenen Klick- und Percussion-Stimmen für dein Metronom.",
     en: "Choose from different click and percussion voices for your metronome.",
-    fr: "Choisissez parmi plusieurs sons de clic et de percussion pour votre métronome.",
+    fr: "Choisis parmi plusieurs sons de clic et de percussion pour ton métronome.",
     es: "Elige entre varios sonidos de clic y percusión para tu metrónomo.",
     it: "Scegli tra diversi suoni di clic e percussioni per il tuo metronomo.",
     pl: "Wybierz spośród różnych brzmień kliku i perkusji dla swojego metronomu.",
@@ -10057,7 +10057,7 @@ registerColocatedStatic({
   "about.description": {
     de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
     en: "Lauscher is your calm companion for ear training and music theory: intervals, chords, scales, rhythm, sight-reading, singing, and studio listening – with exams, a knowledge hub, and tools like a tuner, metronome, and circle of fifths. No ads, no account, no tracking – everything runs locally on your device.",
-    fr: "Lauscher est votre compagnon serein pour l’éducation de l’oreille et la théorie musicale : intervalles, accords, gammes, rythme, lecture de notes, chant et écoute studio – avec des examens, un espace savoir et des outils comme un accordeur, un métronome et le cercle des quintes. Sans publicité, sans compte ni pistage, entièrement en local sur votre appareil.",
+    fr: "Lauscher est ton compagnon serein pour l’éducation de l’oreille et la théorie musicale : intervalles, accords, gammes, rythme, lecture de notes, chant et écoute studio – avec des examens, un espace savoir et des outils comme un accordeur, un métronome et le cercle des quintes. Sans publicité, sans compte ni pistage, entièrement en local sur ton appareil.",
     es: "Lauscher es tu compañero tranquilo para el entrenamiento auditivo y la teoría musical: intervalos, acordes, escalas, ritmo, lectura de notas, canto y escucha de estudio, con exámenes, un apartado de saber y herramientas como afinador, metrónomo y círculo de quintas. Sin anuncios, sin cuenta y sin rastreo, totalmente local en tu dispositivo.",
     it: "Lauscher è il tuo compagno tranquillo per l’educazione dell’orecchio e la teoria musicale: intervalli, accordi, scale, ritmo, lettura delle note, canto e ascolto da studio – con esami, una sezione di sapere e strumenti come accordatore, metronomo e circolo delle quinte. Senza pubblicità, account o tracciamento, tutto in locale sul tuo dispositivo.",
     pl: "Lauscher to Twój spokojny towarzysz do kształcenia słuchu i teorii muzyki: interwały, akordy, skale, rytm, czytanie nut, śpiew i słuchanie studyjne – z egzaminami, działem wiedzy i narzędziami takimi jak tuner, metronom i koło kwintowe. Bez reklam, konta i śledzenia, w całości lokalnie na Twoim urządzeniu.",
@@ -13508,7 +13508,7 @@ registerColocatedStatic({
   "space.weeklyGoalSub": {
     de: "Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.",
     en: "Optional: how many days per week do you want to practice? Rest days are always fine.",
-    fr: "Facultatif : combien de jours par semaine souhaitez-vous pratiquer ? Les jours de pause sont bienvenus.",
+    fr: "Facultatif : combien de jours par semaine souhaites-tu pratiquer ? Les jours de pause sont bienvenus.",
     es: "Opcional: ¿cuántos días por semana quieres practicar? Los días de descanso siempre están bien.",
     it: "Facoltativo: quanti giorni a settimana vuoi esercitarti? I giorni di pausa vanno benissimo.",
     pl: "Opcjonalnie: ile dni w tygodniu chcesz ćwiczyć? Dni przerwy są jak najbardziej w porządku.",
@@ -13553,7 +13553,7 @@ registerColocatedStatic({
   "settings.localReminderHint": {
     de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
     en: "A gentle reminder directly on your device — 100% local, no cloud, and easy to turn off anytime.",
-    fr: "Un rappel discret directement sur votre appareil – 100 % local, sans cloud et désactivable à tout moment.",
+    fr: "Un rappel discret directement sur ton appareil – 100 % local, sans cloud et désactivable à tout moment.",
     es: "Un recordatorio amable directamente en tu dispositivo: 100 % local, sin nube y fácil de desactivar.",
     it: "Un promemoria discreto direttamente sul tuo dispositivo: 100 % locale, senza cloud e disattivabile in qualsiasi momento.",
     pl: "Delikatne przypomnienie prosto na Twoim urządzeniu — 100 % lokalnie, bez chmury i łatwe do wyłączenia.",
@@ -13763,7 +13763,7 @@ registerColocatedStatic({
   "welcome.statsTitle": {
     de: "Deine Übungsstatistik",
     en: "Your practice statistics",
-    fr: "Vos statistiques de pratique",
+    fr: "Tes statistiques de pratique",
     es: "Tus estadísticas de práctica",
     it: "Le tue statistiche di pratica",
     pl: "Twoje statystyki ćwiczeń",
@@ -13778,7 +13778,7 @@ registerColocatedStatic({
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
     en: "Would you like to see on which days and for how long you practiced? Lauscher can save your practice statistics on this device for that.",
-    fr: "Souhaitez-vous voir quels jours et combien de temps vous avez pratiqué ? Pour cela, Lauscher peut enregistrer vos statistiques de pratique sur cet appareil.",
+    fr: "Souhaites-tu voir quels jours et combien de temps tu as pratiqué ? Pour cela, Lauscher peut enregistrer tes statistiques de pratique sur cet appareil.",
     es: "¿Quieres ver qué días y cuánto tiempo has practicado? Para ello, Lauscher puede guardar tus estadísticas de práctica en este dispositivo.",
     it: "Vuoi vedere in quali giorni e per quanto tempo hai fatto pratica? Per questo Lauscher può salvare le tue statistiche di pratica su questo dispositivo.",
     pl: "Chcesz widzieć, w które dni i jak długo trwały Twoje ćwiczenia? Lauscher może w tym celu zapisywać Twoje statystyki ćwiczeń na tym urządzeniu.",
@@ -13823,7 +13823,7 @@ registerColocatedStatic({
   "welcome.statsNote": {
     de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
     en: "Your learning progress is kept without these statistics too. You can change your decision in the settings at any time.",
-    fr: "Votre progression est conservée même sans ces statistiques. Vous pouvez changer votre décision à tout moment dans les réglages.",
+    fr: "Ta progression est conservée même sans ces statistiques. Tu peux changer ta décision à tout moment dans les réglages.",
     es: "Tu progreso se conserva también sin estas estadísticas. Puedes cambiar tu decisión cuando quieras en los ajustes.",
     it: "I tuoi progressi restano salvati anche senza queste statistiche. Puoi cambiare la tua decisione in qualsiasi momento nelle impostazioni.",
     pl: "Twoje postępy w nauce zostają zachowane także bez tych statystyk. Swoją decyzję możesz w każdej chwili zmienić w ustawieniach.",
@@ -13838,7 +13838,7 @@ registerColocatedStatic({
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
     en: "Practice statistics: you decide",
-    fr: "Statistiques de pratique : à vous de décider",
+    fr: "Statistiques de pratique : à toi de décider",
     es: "Estadísticas de práctica: tú decides",
     it: "Statistiche di pratica: decidi tu",
     pl: "Statystyki ćwiczeń: Ty decydujesz",
@@ -13853,7 +13853,7 @@ registerColocatedStatic({
   "home.statsNoticeText": {
     de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
     en: "Lauscher now saves practice days and practice time only if you want it to. Practice statistics are currently turned off. Your learning progress is kept either way, and you can change your choice in the settings at any time.",
-    fr: "Lauscher n’enregistre désormais les jours d’entraînement et le temps de pratique que si vous le souhaitez. Les statistiques de pratique sont actuellement désactivées. Votre progression est conservée dans tous les cas, et vous pouvez changer votre choix à tout moment dans les réglages.",
+    fr: "Lauscher n’enregistre désormais les jours d’entraînement et le temps de pratique que si tu le souhaites. Les statistiques de pratique sont actuellement désactivées. Ta progression est conservée dans tous les cas, et tu peux changer ton choix à tout moment dans les réglages.",
     es: "Ahora Lauscher solo guarda los días y el tiempo de práctica si tú quieres. Las estadísticas de práctica están desactivadas en este momento. Tu progreso se conserva en cualquier caso y puedes cambiar tu elección cuando quieras en los ajustes.",
     it: "Ora Lauscher salva i giorni e il tempo di pratica solo se lo desideri. Al momento le statistiche di pratica sono disattivate. I tuoi progressi restano salvati in ogni caso e puoi cambiare la tua scelta in qualsiasi momento nelle impostazioni.",
     pl: "Lauscher zapisuje teraz dni i czas ćwiczeń tylko wtedy, gdy tego chcesz. Obecnie statystyki ćwiczeń są wyłączone. Twoje postępy w nauce zostają zachowane w każdym przypadku, a swój wybór możesz w każdej chwili zmienić w ustawieniach.",
@@ -13868,7 +13868,7 @@ registerColocatedStatic({
   "home.statsNoticeKept": {
     de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
     en: "Your earlier statistics stay saved until you delete them in the settings.",
-    fr: "Vos statistiques précédentes restent enregistrées jusqu’à ce que vous les supprimiez dans les réglages.",
+    fr: "Tes statistiques précédentes restent enregistrées jusqu’à ce que tu les supprimes dans les réglages.",
     es: "Tus estadísticas anteriores siguen guardadas hasta que las elimines en los ajustes.",
     it: "Le tue statistiche precedenti restano salvate finché non le elimini nelle impostazioni.",
     pl: "Twoje dotychczasowe statystyki pozostaną zapisane, dopóki nie usuniesz ich w ustawieniach.",
@@ -13928,7 +13928,7 @@ registerColocatedStatic({
   "space.statsOffSub": {
     de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
     en: "Your learning progress is still saved. You can change this in the settings.",
-    fr: "Votre progression est quand même enregistrée. Vous pouvez changer cela dans les réglages.",
+    fr: "Ta progression est quand même enregistrée. Tu peux changer cela dans les réglages.",
     es: "Tu progreso se guarda igualmente. Puedes cambiarlo en los ajustes.",
     it: "I tuoi progressi vengono salvati comunque. Puoi cambiarlo nelle impostazioni.",
     pl: "Twoje postępy w nauce i tak są zapisywane. Możesz to zmienić w ustawieniach.",
@@ -14003,7 +14003,7 @@ registerColocatedStatic({
   "profileImport.statsHint": {
     de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
     en: "The backup contains practice days and practice times. The switch loads them too. Lauscher still saves new practice days only once you turn on the statistics in the settings.",
-    fr: "La sauvegarde contient des jours d’entraînement et des temps de pratique. L’interrupteur permet de les charger aussi. Lauscher n’enregistre toutefois de nouveaux jours que lorsque vous activez les statistiques dans les réglages.",
+    fr: "La sauvegarde contient des jours d’entraînement et des temps de pratique. L’interrupteur permet de les charger aussi. Lauscher n’enregistre toutefois de nouveaux jours que lorsque tu actives les statistiques dans les réglages.",
     es: "La copia contiene días y tiempos de práctica. Con el interruptor también los cargas. Aun así, Lauscher solo guarda nuevos días de práctica cuando activas las estadísticas en los ajustes.",
     it: "Il backup contiene giorni e tempi di pratica. Con l’interruttore carichi anche questi. Lauscher salva comunque nuovi giorni di pratica solo quando attivi le statistiche nelle impostazioni.",
     pl: "Kopia zawiera dni i czasy ćwiczeń. Ten przełącznik wczytuje je razem z nią. Nowe dni ćwiczeń Lauscher i tak zapisuje dopiero po włączeniu statystyk w ustawieniach.",

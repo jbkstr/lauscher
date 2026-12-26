@@ -972,7 +972,7 @@ registerRenderers("notation", {
       </div>
       <h4>Trois regards sur le même clavier</h4>
       <p>
-        La ligne surlignée en orange indique le <strong>point d’ancrage</strong> exact de chaque clé. Retenez ce repère unique pour déduire toutes les notes voisines en un instant.
+        La ligne surlignée en orange indique le <strong>point d’ancrage</strong> exact de chaque clé. Retiens ce repère unique pour déduire toutes les notes voisines en un instant.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -1011,7 +1011,7 @@ registerRenderers("notation", {
       </div>
       <h4>Lire haut et bas sans jamais compter une par une</h4>
       <p>
-        Lorsque la mélodie sort des 5 lignes, de courts traits appelés <strong>lignes supplémentaires</strong> prolongent localement la portée. Vous travaillez ici jusqu’à <strong>3 lignes supplémentaires en haut et en bas</strong> — la tessiture réelle des partitions d’orchestre et de piano.
+        Lorsque la mélodie sort des 5 lignes, de courts traits appelés <strong>lignes supplémentaires</strong> prolongent localement la portée. Tu travailles ici jusqu’à <strong>3 lignes supplémentaires en haut et en bas</strong> — la tessiture réelle des partitions d’orchestre et de piano.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -1026,8 +1026,8 @@ registerRenderers("notation", {
         </div>
       </div>
       <ul class="k-physics-list">
-        <li><strong>Mémorisez 2 balises hors portée :</strong> Fixez la 1re et la 2e ligne supplémentaire (ex. <code>C4</code> et <code>A3</code> sous la clé de Sol, <code>A5</code> et <code>C6</code> au-dessus) pour identifier instantanément chaque degré voisin.</li>
-        <li><strong>Repérez les sauts de tierce :</strong> Passer directement d’une ligne supplémentaire à la suivante saute toujours une <strong>tierce</strong> (principe des accords empilés).</li>
+        <li><strong>Mémorise 2 balises hors portée :</strong> Fixe la 1re et la 2e ligne supplémentaire (ex. <code>C4</code> et <code>A3</code> sous la clé de Sol, <code>A5</code> et <code>C6</code> au-dessus) pour identifier instantanément chaque degré voisin.</li>
+        <li><strong>Repère les sauts de tierce :</strong> Passer directement d’une ligne supplémentaire à la suivante saute toujours une <strong>tierce</strong> (principe des accords empilés).</li>
       </ul>
     </article>
 
@@ -1051,7 +1051,7 @@ registerRenderers("notation", {
             <li><strong>Dièse (<code>♯</code>) :</strong> Monte la note d’<strong>1 demi-ton</strong> (une touche à droite). <code>F</code> devient <code>F♯</code>.</li>
             <li><strong>Bémol (<code>♭</code>) :</strong> Abaisse la note d’<strong>1 demi-ton</strong> (une touche à gauche). <code>G</code> devient <code>G♭</code>.</li>
             <li><strong>Enharmonie :</strong> Sur un clavier, <code>F♯</code> et <code>G♭</code> frappent exactement la même touche noire — seule leur fonction harmonique change l’écriture.</li>
-            <li><strong>Attention notation allemande :</strong> En notation allemande, la note blanche <em>Si (B)</em> s’écrit <strong>H</strong>, et le <em>Si♭ (B♭)</em> s’écrit <strong>B</strong> ! Basculez facilement entre les deux systèmes dans les <em>Réglages de l’application</em>.</li>
+            <li><strong>Attention notation allemande :</strong> En notation allemande, la note blanche <em>Si (B)</em> s’écrit <strong>H</strong>, et le <em>Si♭ (B♭)</em> s’écrit <strong>B</strong> ! Bascule facilement entre les deux systèmes dans les <em>Réglages de l’application</em>.</li>
           </ul>
         </div>
       </div>

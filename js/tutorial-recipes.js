@@ -3100,9 +3100,9 @@ function getCadenceEndingScaffoldTip(ex) {
 
 function getCadenceEndingScaffoldAha(ex) {
   const key = ex?.targetItem?.key || "";
-  if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Perfect cadence: the dominant resolves to the tonic.");
-  if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Imperfect cadence: the phrase ends open on the dominant.");
-  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Interrupted cadence: the relative chord replaces the tonic.");
+  if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Authentic cadence: the dominant resolves to the tonic.");
+  if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Half cadence: the phrase ends open on the dominant.");
+  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Deceptive cadence: the relative chord replaces the tonic.");
   if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading tone.");
   return tr("Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.", "Great! Next time, listen again to how the phrase ends.");
 }
@@ -3115,7 +3115,7 @@ Object.assign(TUTORIAL_RECIPES, {
       ideaTitle: () => tr("Wie endet eine Phrase?", "How does a phrase end?"),
       ideaText: () => tr(
         "Wie ein Satz endet auch eine musikalische Phrase mit einem Satzzeichen: Punkt (Ganzschluss), Komma (Halbschluss), Überraschung (Trugschluss) oder ein ruhiges „Amen“ (Plagalschluss).",
-        "Like a sentence, a musical phrase ends with punctuation: a full stop (perfect), a comma (imperfect), a surprise (interrupted) or a calm “Amen” (plagal)."
+        "Like a sentence, a musical phrase ends with punctuation: a period (authentic), a comma (half), a surprise (deceptive) or a calm “Amen” (plagal)."
       ),
       ideaMascotNote: () => tr(
         "Entscheidend sind nur die letzten beiden Akkorde – Takt 1 und 2 stellen dir nur das Zuhause vor.",
@@ -3156,7 +3156,7 @@ Object.assign(TUTORIAL_RECIPES, {
       trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
       tricks: () => [
         tr("Frag dich am Ende: Bin ich zuhause angekommen – oder geht es noch weiter?", "Ask at the end: have I arrived home – or does it carry on?"),
-        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (perfect) or with no leading tone at all (plagal)? Open on the tension (imperfect) or softly off-target (interrupted)?")
+        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (authentic) or with no leading tone at all (plagal)? Open on the tension (half) or softly off-target (deceptive)?")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
