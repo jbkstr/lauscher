@@ -1661,6 +1661,144 @@ registerArticle({
           </div>
         </div>
       </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Minnesregler &amp; praktik</span>
+        <h2>Minnesregler: musikkunskap som fastnar direkt</h2>
+        <p class="article-lead">
+          Varför minns vi en rolig mening om hungriga fiskar på tio sekunder, medan torra rader av bokstäver är borta efter fem minuter? Hjärnan älskar <strong>bilder, berättelser, rim och rytm</strong>. Här hittar du användbara minnesregler för musiken i en överblick. Hitta gärna på egna, de fastnar bäst.
+        </p>
+
+        <h3>1. Kvintcirkeln &amp; tonarternas förtecken</h3>
+        <p>
+          I kvintcirkeln vandrar tonarterna medsols uppåt i rena kvinter (varje steg får ett <strong>♯</strong> till) och motsols nedåt i kvinter (varje steg får ett <strong>♭</strong> till):
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Korstonarter (1♯ till 6♯): G – D – A – E – H – Fiss</h5>
+            <p>
+              <strong>”<u>G</u>ustav <u>D</u>rog <u>A</u>lltid <u>E</u>fter <u>H</u>ungriga <u>Fis</u>kar”</strong><br> <em>Alternativ:</em> ”<strong>G</strong>lada <strong>D</strong>ansare <strong>A</strong>nvänder <strong>E</strong>gna <strong>H</strong>alkiga <strong>Fis</strong>kskor”.<br> Börja på C-dur (0 förtecken) → 1♯ = G-dur, 2♯ = D-dur, 3♯ = A-dur, 4♯ = E-dur, 5♯ = H-dur, 6♯ = Fiss-dur.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>B-tonarter (1♭ till 6♭): F – B – Ess – Ass – Dess – Gess</h5>
+            <p>
+              <strong>”<u>F</u>ru <u>B</u>ergs <u>Ess</u>enser <u>Ass</u>isterar <u>Dess</u>ertens <u>Ges</u>ter”</strong><br> <em>Knep:</em> efter <strong>F</strong> och <strong>B</strong> kommer <strong>E</strong>, <strong>A</strong>, <strong>D</strong>, <strong>G</strong>, precis som gitarrens fyra mörkaste strängar, fast med -ss på slutet.<br> 1♭ = F-dur, 2♭ = B-dur, 3♭ = Ess-dur, 4♭ = Ass-dur, 5♭ = Dess-dur, 6♭ = Gess-dur.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Två proffsknep för att läsa av tonarten i början av noterna</h4>
+          <ul class="article-steps-list">
+            <li><strong>Med kors (♯):</strong> Det <em>allra sista korset</em> till höger bland de fasta förtecknen är alltid <strong>ledtonen (7:e steget)</strong>. Gå <strong>en halvton uppåt</strong> därifrån, så har du durtonarten! (Exempel: sista korset på <em>Ciss</em> → en halvton upp = <strong>D-dur</strong>).</li>
+            <li><strong>Med b (♭):</strong> Det <em>näst sista ♭</em> avslöjar direkt durtonartens namn! (Exempel: 3 b = B, <strong>Ess</strong>, Ass → <strong>Ess-dur</strong>. Att bara 1♭ = <strong>F-dur</strong> får du komma ihåg för sig).</li>
+            <li><strong>Hitta parallelltonarten i moll:</strong> Räkna <strong>3 halvtoner (en liten ters) nedåt</strong> från durtonartens grundton (eller läs av på 6:e steget: C-dur → a-moll, G-dur → e-moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Direkt till den interaktiva kvintcirkeln</button>
+        </div>
+
+        <h3>2. Notlinjer &amp; mellanrum i G-, bas- och altklav</h3>
+        <p>
+          När du läser noter behöver du inte räkna varje linje för sig. Med de här ramsorna (läs alltid <strong>nerifrån och upp</strong>) har du direkt ett fast rutnät:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-klav • 4 mellanrum: F – A – C – E</strong>
+              <span>Blir nerifrån och upp det engelska ordet <strong>”FACE”</strong> (ansikte), eller ramsan <em>”<strong>F</strong>yra <strong>A</strong>por <strong>C</strong>yklar <strong>E</strong>nsamma”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-klav • 5 linjer: E – G – H – D – F</strong>
+              <span><em>”<strong>E</strong>n <strong>G</strong>ammal <strong>H</strong>äst <strong>D</strong>ansar <strong>F</strong>int”</em> eller <em>”<strong>E</strong>lva <strong>G</strong>lada <strong>H</strong>undar <strong>D</strong>rog <strong>F</strong>örbi”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basklav • 5 linjer: G – H – D – F – A</strong>
+              <span><em>”<strong>G</strong>ustavs <strong>H</strong>und <strong>D</strong>rack <strong>F</strong>em <strong>A</strong>pelsinläskar”</em> eller <em>”<strong>G</strong>lada <strong>H</strong>undar <strong>D</strong>ansar <strong>F</strong>int <strong>A</strong>lltid”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basklav • 4 mellanrum: A – C – E – G</strong>
+              <span><em>”<strong>A</strong>lla <strong>C</strong>yklar <strong>E</strong>fter <strong>G</strong>lass”</em> (eller <em>”<strong>A</strong>lla <strong>C</strong>ellor <strong>E</strong>kar <strong>G</strong>ott”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>De 3 klavernas ankarpunkter (G-, F- och C-klav)</strong>
+              <span>• <strong>Diskantklav = G-klav:</strong> Snurran kretsar kring andra linjen (<strong>g'</strong>).<br>• <strong>Basklav = F-klav:</strong> De två prickarna ramar in fjärde linjen (<strong>f</strong>). <em>Omräkningsknep:</em> Varje not i basklav heter <strong>två steg (en ters) högre</strong> än på samma plats i G-klav (understa linjen: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altklav = C-klav:</strong> Inskärningen i mitten pekar exakt på tredje linjen = <strong>ettstrukna C (c')</strong>, pianots nyckelhåls-C!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Lösa strängar på gitarr, bas, stråkar &amp; ukulele</h3>
+        <p>
+          Alla strängramsor läses från <strong>den mörkaste (tjockaste) till den ljusaste (tunnaste) strängen</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitarr (6 strängar: E – A – D – G – H – E):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna <strong>H</strong>ela <strong>E</strong>ftermiddagen”</em> (eller <em>”<strong>E</strong>n <strong>A</strong>nnan <strong>D</strong>ag <strong>G</strong>år <strong>H</strong>on <strong>E</strong>nsam”</em>).</li>
+          <li><strong>Elbas &amp; kontrabas (4 strängar: E – A – D – G):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna”</em>, precis som gitarrens fyra mörkaste strängar (alla i rena kvarter uppåt).</li>
+          <li><strong>Violin / fiol (4 strängar: G – D – A – E):</strong> <em>”<strong>G</strong>ustav <strong>D</strong>rog <strong>A</strong>lltid <strong>E</strong>fter”</em>, exakt de fyra första stegen i kvintcirkeln, i rena kvinter uppåt!</li>
+          <li><strong>Viola &amp; cello (4 strängar: C – G – D – A):</strong> <em>”<strong>C</strong>yklande <strong>G</strong>rodor <strong>D</strong>ansar <strong>A</strong>lltid”</em> (eller <em>”<strong>C</strong>lowner <strong>G</strong>ör <strong>D</strong>et <strong>A</strong>lltid”</em>, också rena kvinter uppåt från C).</li>
+          <li><strong>Ukulele (4 strängar i C-stämning: G – C – E – A):</strong> <em>”<strong>G</strong>lada <strong>C</strong>lowner <strong>E</strong>fterlyser <strong>A</strong>por”</em>. De fyra lösa strängarna passar dessutom exakt på melodin <em>”My Dog Has Fleas”</em>!</li>
+        </ul>
+
+        <h3>4. Känn direkt igen intervall på hur låtar börjar</h3>
+        <p>
+          Den starkaste minnesregeln för örat är välkända melodier vars två första toner bildar just det intervall du söker. Tryck på ett intervall för att höra bron direkt:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten sekund (1 HT) &amp; stor sekund (2 HT)</strong>
+              <span>• <strong>L. sekund:</strong> <em>Hajen (Jaws)</em> uppåt / <em>Für Elise</em> nedåt.<br>• <strong>St. sekund:</strong> <em>Broder Jakob</em> (ton 1→2) eller <em>Happy Birthday</em> (efter den upprepade tonen).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ l. 2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Liten ters (3 HT) &amp; stor ters (4 HT)</strong>
+              <span>• <strong>L. ters:</strong> <em>Greensleeves</em> uppåt / <em>gökens rop</em> eller <em>Hey Jude</em> nedåt.<br>• <strong>St. ters:</strong> <em>Oh When the Saints</em> eller <em>Morning Has Broken</em> (uppåt), <em>Summertime</em> (nedåt).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ st. 3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (5 HT) &amp; tritonus (6 HT)</strong>
+              <span>• <strong>Kvart:</strong> <em>Bröllopsmarschen (”Here Comes the Bride”)</em> eller <em>Amazing Grace</em>.<br>• <strong>Tritonus (överst. 4 / förm. 5):</strong> <em>The Simpsons (”The Simp-sons”)</em> eller <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kvint (7 HT), sext (9 HT) &amp; oktav (12 HT)</strong>
+              <span>• <strong>Kvint:</strong> <em>Star Wars (huvudtemat)</em> eller <em>Blinka lilla stjärna</em>.<br>• <strong>Stor sext (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Kvint</button>
+          </div>
+        </div>
+
+        <h3>5. Kyrkotonarter, treklanger &amp; rytmstavelser</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>De 7 kyrkotonarterna (modus) i rätt ordning</h5>
+            <p>
+              Härledda från de vita tangenterna <strong>C – D – E – F – G – A – H</strong>:<br> <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>ixolydisk – <u>E</u>olisk – <u>L</u>okrisk</strong><br> Ramsa: <em>”<strong>J</strong>ag <strong>D</strong>ansar <strong>F</strong>aktiskt <strong>L</strong>ite <strong>M</strong>ed <strong>E</strong>n <strong>L</strong>ejoninna”</em>.<br> <strong>Lyssna efter karaktärstonen:</strong><br> • Dur + hög <strong>♯4</strong> (svävande) = <strong>lydisk</strong><br> • Dur + låg <strong>♭7</strong> (bluesig rock) = <strong>mixolydisk</strong><br> • Moll + ljus <strong>♮6</strong> = <strong>dorisk</strong><br> • Moll + mörk <strong>♭2</strong> (flamenco) = <strong>frygisk</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ord som rytmankare &amp; treklangsformeln</h5>
+            <p>
+              <strong>Säg rytmen i stället för att räkna:</strong><br> • Fjärdedel (♩): <em>”steg”</em> / <em>”te”</em><br> • Två åttondelar (♪♪): <em>”kaf-fe”</em> / <em>”sprin-ga”</em><br> • Åttondelstriol (3 på 1 slag): <em>”a-na-nas”</em> / <em>”jord-gub-be”</em><br> • Fyra sextondelar (4 på 1 slag): <em>”cho-klad-ka-ka”</em> / <em>”äp-pel-ka-ka”</em><br> <strong>Avstånd i treklanger (halvtoner):</strong><br> • <strong>Dur = 4 + 3</strong> (först stor ters, sedan liten ters)<br> • <strong>Moll = 3 + 4</strong> (först liten ters, sedan stor ters)<br> • <strong>Förminskad = 3 + 3</strong> • <strong>Överstigande = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
     `
   }))
 });

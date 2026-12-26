@@ -652,6 +652,61 @@ registerArticle({
           <li><strong>الفضول أهم من الضغط:</strong> كل إجابة خاطئة تعلّمك بقدر الإجابة الصحيحة تماماً — فالمقارنة جنباً إلى جنب هي ما يعيد تشكيل أذنك.</li>
         </ul>
       </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Varför träna gehöret?</span>
+        <h2>Bron mellan ditt huvud och musiken</h2>
+        <p class="article-lead">
+          Du kanske känner igen det: du har en melodi i huvudet eller hör en favoritlåt, men på instrumentet måste du leta länge innan du hittar rätt toner. <strong>Gehörsträning</strong> tränar just den kopplingen: det örat uppfattar förstår du direkt som mönster, spänning och rytm.
+        </p>
+
+        <h3>Vad får du konkret ut av gehörsträning?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Plocka ut melodier &amp; låtar snabbare:</strong> I stället för att gissa varje ton känner du direkt igen språng (<em>”Det där är en kvint uppåt!”</em>) och typiska ackordföljder (<em>”Det där är I–V–vi–IV!”</em>).</li>
+          <li><strong>Spela, improvisera &amp; komponera friare:</strong> När du vet hur en subdominant, en ledton eller en synkop känns hittar du säkert nästa klang som passar, när du jammar, skriver låtar eller sitter i din DAW.</li>
+          <li><strong>Sjung renare &amp; spela säkrare ihop:</strong> Örat märker tidigare om en ton verkligen stämmer, hur två stämmor smälter ihop och var bandets gemensamma puls ligger.</li>
+          <li><strong>Hör noter och ackordsymboler inom dig:</strong> Ett ackordblad eller en melodi är inte längre stum text. När du läser hör du inom dig vad som kommer.</li>
+        </ul>
+
+        <h3>Vem passar träningen för?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nybörjare &amp; nyfikna (från ungefär 8 år)</h5>
+            <p>Du behöver varken många års lektioner eller perfekta notkunskaper. Du lär dig lekfullt genom att lyssna, jämföra och förundras, och bygger upp en riktig förståelse för klang från början.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalister &amp; sångare</h5>
+            <p>Perfekt om du spelar gitarr, piano eller blåsinstrument eller sjunger, vill bli mindre beroende av noter och vill känna harmoniska samband direkt i bandet eller kören.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Låtskrivare, beatmakare &amp; producenter</h5>
+            <p>I din DAW hjälper ett tränat gehör dig att känna igen kadenser, basgångar, grooves och vilka frekvenser som bastrumma, virvel och slagverk tar.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Avancerade &amp; provförberedelse</h5>
+            <p>Med nivåer ända till tritonussubstitution, alla kromatiska intervall och fria tonartsbyten i solfègemodulen tränar du även krävande material målmedvetet.</p>
+          </div>
+        </div>
+
+        <h3>Den största myten: måste man ha ”absolut gehör”?</h3>
+        <p>
+          <strong>Nej!</strong> Absolut gehör (att namnge en enskild ton helt utan jämförelse) har bara väldigt få människor, och i musikens vardag behövs det knappt. Nästan all musik lever av <strong>relativt (funktionellt) hörande</strong>: hur förhåller sig toner och ackord <em>till varandra</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Direkt bevis: örat hör samband automatiskt</h4>
+          <p>Oavsett om det är C-dur eller F-dur: så fort du hör ett sammanhang känner örat spänningen i dominanten (<strong>V</strong>) och hemkomsten på tonikan (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Lyssna på helkadensen (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Så blir du märkbart bättre (tiominutersregeln)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hellre kort och ofta än länge och sällan:</strong> 5 till 10 minuter fyra dagar i veckan slår ett två timmar långt maratonpass på söndagen med råge.</li>
+          <li><strong>Var aktiv:</strong> Nynna tyst den ton du söker, stampa pulsen med foten eller jämför <strong>Ditt val</strong> med <strong>Rätt svar</strong> när det blev fel.</li>
+          <li><strong>Nyfikenhet i stället för press:</strong> Varje fel tränar hjärnan lika mycket som en träff. Det är först genom direkt jämförelse som örat lär sig fina skillnader.</li>
+        </ul>
+      </div>
     `
   }))
 });

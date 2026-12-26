@@ -466,6 +466,45 @@ registerArticle({
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ قارن الدورة البادئة بالصغير (vi – IV – I – V)</button>
         </div>
       </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kadenser i popmusiken</span>
+        <h2>Varför räcker 4 ackord till 1 000 världshits?</h2>
+        <p class="article-lead">
+          Från The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) och Adele (<em>Someone Like You</em>) till Green Day och Taylor Swift: gång på gång möter vi exakt samma formel, <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Lyssna direkt på formeln (i C-dur: C – G – Am – F):</h4>
+          <p>Lyssna efter hur stämningen förändras från takt till takt:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Spela popkadensen (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Psykologin bakom de 4 takterna</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Takt 1 – tonika (I):</strong> Allt börjar stabilt, klart och välbekant. Vi vet direkt var vi är hemma.
+          </li>
+          <li>
+            <strong>Takt 2 – dominant (V):</strong> Det öppnar sig, och ett första driv framåt uppstår.
+          </li>
+          <li>
+            <strong>Takt 3 – parallelltonarten i moll (vi):</strong> Här händer det magiska! I stället för att gå tillbaka till tonikan viker musiken av till ett <em>bedrägligt slut</em>. Plötsligt blandas en varm, lätt vemodig känsla in i låten.
+          </li>
+          <li>
+            <strong>Takt 4 – subdominant (IV):</strong> Den fjärde takten besvarar inte frågan helt utan känns som en öppen inandning, perfekt för att hoppa tillbaka till takt 1 utan skarv!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Tricket med startpunkten</h4>
+          <p>
+            Många producenter använder exakt samma fyra ackord men startar slingan på det tredje ackordet (alltså parallelltonarten i moll: <strong>vi – IV – I – V</strong>). Genast låter samma slinga mer dramatisk och allvarlig (som i <em>Numb</em> med Linkin Park eller <em>Save Tonight</em> med Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Jämför mollvarianten (vi – IV – I – V)</button>
+        </div>
+      </div>
     `
   }))
 });

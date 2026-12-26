@@ -771,6 +771,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <h4>نصائح للتمرين</h4>
         <p>يعيد <strong>أساس التآلف</strong> نغمة الجذر في أي وقت؛ وبعد الخطأ يعزف <strong>اختيارك</strong> و<strong>المطلوب</strong> التآلفين على الأساس نفسه، وفي الانقلابات يعزل <strong>سماع نغمة الباس</strong> الصوت الأدنى بصفاء. يمكنك أيضاً تفعيل <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</p>
       </div>
+    `,
+    sv: `
+      <h3>Övningarna</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Ackordarpeggio (uppåt ↗)</h5>
+          <p>Ackordets toner klingar en i taget nerifrån och upp. Då hör du terser, kvinter och septimor kristallklart. Efter en träff spelar appen hela ackordet kort som samklang.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Ackordarpeggio (nedåt ↘)</h5>
+          <p>Ackordet rullar uppifrån och ner. Perfekt för att säkert känna igen ackord även åt det ovana hållet. Efter lösningen klingar hela ackordet samtidigt.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Ackord (samtidigt)</h5>
+          <p>Tre till fem toner klingar samtidigt. Lyssna på helhetens karaktär. Efter rätt svar spelar ett arpeggio alla enskilda toner (t.ex. <code>C4 · E4 · G4 · H4</code>) tydligt.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Ackordomvändningar</h5>
+          <p>Känn igen vilken ackordton som ligger längst ner i basen: <code>Bas: 1</code> (grundläge), <code>Bas: 3</code> (1:a omvändningen), <code>Bas: 5</code> (2:a omvändningen) eller <code>Bas: 7</code> (3:e omvändningen). Bastonen håller sig alltid i ett mellanläge, så att du bedömer efter färg och inte efter absolut tonhöjd.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Ackordtyp + läge</h5>
+          <p>Bestäm båda på en gång: tryck på ackordtyp och läge i valfri ordning. Svaret räknas när du har valt båda. Omöjliga par som treklang + 3:e omvändningen är spärrade, och efter ett fel ligger den rätta delen kvar.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazzvoicings</h5>
+          <p>Hör ters, septima och färgtoner i olika lägen och bestäm ackordtypen.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Spela ackord</h5>
+          <p>Spela ackordet som visas på ditt keyboard eller på klaviaturen på skärmen, senare även med omvändningar och septimackord.</p>
+        </div>
+      </div>
+
+      <h3>Svårighetsnivåer: ackordtyper</h3>
+      <ul class="article-steps-list">
+        <li><strong>Start – dur eller moll:</strong> Bara de här två klangfärgerna, ljus eller mjuk. Perfekt innan förminskat och överstigande tillkommer.</li>
+        <li><strong>Nivå 1 – enkla treklanger:</strong> De fyra grundfärgerna dur (<code>maj</code>), moll (<code>m</code>), förminskad (<code>dim</code>) och överstigande (<code>aug</code>).</li>
+        <li><strong>Nivå 2 – septima &amp; sus:</strong> Dessutom kvartförhållning (<code>sus4</code>), dominantseptimackord (<code>7</code>), stort septimackord (<code>maj7</code>) och mollseptimackord (<code>m7</code>).</li>
+        <li><strong>Nivå 3 – utökade fyrklanger:</strong> Med <code>sus2</code>, halvförminskat (<code>m7♭5</code>), helförminskat (<code>°7</code>) och moll med stor septima (<code>m(maj7)</code>).</li>
+        <li><strong>Nivå 4 – jazz &amp; färgtoner:</strong> Alla 15 ackordtyper, ända till färgrika jazzspänningar som <code>maj9</code>, <code>7♭9</code> och <code>7♯9</code>.</li>
+        <li><strong>Nivå 5 – fyrstämmigt som i prov:</strong> Dur, moll, överstigande, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur och moll med stor sext (<code>6</code>, <code>m6</code>, sixte ajoutée), i grundläge, fyrstämmigt i tätt läge mellan g och c³.</li>
+      </ul>
+
+      <h3>Svårighetsnivåer: ackordomvändningar</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – durtreklang (3):</strong> Grundläge (<code>Bas: 1</code>), sextackord / 1:a omvändningen (<code>Bas: 3</code>) och kvartsextackord / 2:a omvändningen (<code>Bas: 5</code>).</li>
+        <li><strong>Nivå 2 – dur &amp; moll (3):</strong> Alla tre lägena med både ljusa durtreklanger och mjuka molltreklanger.</li>
+        <li><strong>Nivå 3 – septimackord (4):</strong> Fyrstämmiga septimackord (<code>7</code>, <code>maj7</code>, <code>m7</code>), även 3:e omvändningen med septiman i basen (<code>Bas: 7</code>).</li>
+        <li><strong>Nivå 4 – dur, moll &amp; förminskad (3):</strong> Nu också den förminskade treklangen. Den överstigande saknas med flit: dess omvändningar låter som andra överstigande treklanger i grundläge.</li>
+        <li><strong>Nivå 5 – fyrstämmigt, tätt läge:</strong> Bas plus tre överstämmor inom en oktav, med bastonen dubblerad.</li>
+        <li><strong>Nivå 6 – fyrstämmigt, spritt läge:</strong> Överstämmorna sträcker sig över mer än en oktav, som i en körsats.</li>
+      </ul>
+
+      <h3>Svårighetsnivåer: ackordtyp + läge</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – treklanger:</strong> Dur, moll och förminskad i grundläge, 1:a eller 2:a omvändningen.</li>
+        <li><strong>Nivå 2 – fyrstämmiga treklanger:</strong> Samma ackord i tätt och spritt läge.</li>
+        <li><strong>Nivå 3 – septimackord:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> och <code>ø7</code>, även 3:e omvändningen.</li>
+        <li><strong>Nivå 4 – tre- &amp; fyrklanger:</strong> Alla sju ackordtyperna blandade, i tätt och spritt läge.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips för din övningsomgång</h4>
+        <p>Knappen <strong>Grundton</strong> spelar när som helst den aktuella uppgiftens grundton. Efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda ackorden på samma bas, och vid omvändningar plockar <strong>Lyssna på bastonen</strong> dessutom fram den lägsta stämman. Använd också <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong>.</p>
+      </div>
     `
   })
 });

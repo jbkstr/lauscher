@@ -408,6 +408,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>أعد غناء صوت واحد:</strong> استمع إلى عدة أصوات، ثم غنِّ الصوت المطلوب دون مرافقة. يُحسب تتابع النغمات فقط.</li>
         <li><strong>كرّر الألحان بصوتك:</strong> يعزف Lauscher لحناً قصيراً وتعيده غناءً. ويعطيك الميكروفون ملاحظة على كل نغمة.</li>
       </ul>
+    `,
+    sv: `
+      <h3>Lös melodier på gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadens, inräkning &amp; riktigt notsystem:</strong> En referenskadens (<code>I – vi – IV – V</code>) ställer in örat på tonarten. Efter 1 takts inräkning hörs en kort fras, som syns i notsystemet med 5 linjer.</li>
+        <li><strong>2. Välj melodistil:</strong> På urvalssidan väljer du mellan <strong>Rytmisk melodi</strong> (notvärdena står redan i systemet, fokus på tonhöjd), <strong>Kombinerat diktat</strong> (tonhöjd på klaviaturen <em>och</em> notvärde <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> under, i valfri ordning) och <strong>Jämnt (grund)</strong> (lugna halvnoter som start).</li>
+        <li><strong>3. Lös steg för steg i notbilden:</strong> När en ton är löst visas dess solfègestavelse (eller skalsteg <code>1–7</code>) direkt under noten, och fokus flyttar till nästa frågetecken.</li>
+        <li><strong>4. Upprepa &amp; tryck på enskilda toner:</strong> Med <strong>▶ Spela</strong> hör du hela frasen igen utan att tappa framsteg. <strong>Tonen igen</strong> (eller ett tryck på en löst eller aktiv not i systemet) spelar bara den tonen med en kort förpuls.</li>
+      </ul>
+
+      <h3>Nivåer, tonarter &amp; reglage</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Do–Fa:</strong> Korta fraser ur det nedre tetrakordet (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Nivå 2 – Sol–Do:</strong> Korta fraser ur det övre området upp till oktaven (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Nivå 3 – hela tonarten:</strong> Alla sju solfègestegen (<code>Do</code> till <code>Do</code>).</li>
+        <li><strong>Nivå 4 – harmonisk moll:</strong> Mollskalan med höjd ledton (<code>Ti</code>).</li>
+        <li><strong>Nivå 5 &amp; 6 – långa fraser:</strong> Fler toner och treklangssprång, först i dur, sedan i harmonisk moll.</li>
+        <li><strong>Tonart och omfång:</strong> Ovanför nivålistan väljer du <strong>C-dur / c-moll</strong> eller <strong>Slumpade tonarter</strong> och <strong>1 oktav</strong> eller <strong>Flera oktaver</strong>. Framstegen räknas för varje kombination för sig. ”Även övat” visar på varje nivå vilka andra kombinationer du redan kan.</li>
+        <li><strong>Hjälpmedel:</strong> Högst upp styr du <strong>tonart</strong>, <strong>Puls: på/av</strong> och <strong>tempo (BPM)</strong>. Längst ner finns <strong>Tonika (Do)</strong>, automatisk fortsättning (till vänster), <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong>.</li>
+      </ul>
+
+      <h3>Jämför och beskriv melodier</h3>
+      <p><strong>Hitta felet:</strong> Jämför A med B. På nivå 3 bildar två slag en takt. På nivå 5 hör du bara en version. Räkna noterna från vänster och hitta den felaktiga tonen.</p>
+      <p><strong>Musikaliska kännetecken:</strong> Blir frasen starkare eller svagare? Lyssna efter luckor när det gäller artikulation, och efter avståndet mellan tonernas början när det gäller tempo. Tersen över sluttonen hjälper dig att skilja mellan dur och moll.</p>
+
+      <h3>Flerstämmigt, jazz och sång</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hör ut stämmor:</strong> Flera stämmor klingar tillsammans. Välj notbilden för stämman som efterfrågas.</li>
+        <li><strong>Två lyssningsfrågor:</strong> Hör en fras och svara på båda frågorna innan du kontrollerar.</li>
+        <li><strong>Jazzfraser:</strong> Korta jazzmotiv, från att känna igen och komplettera till swingdiktat.</li>
+        <li><strong>Sjung efter en stämma:</strong> Hör flera stämmor och sjung sedan den efterfrågade ensam. Bara tonföljden räknas.</li>
+        <li><strong>Träffa melodier:</strong> Lauscher spelar en kort melodi, och du sjunger efter. Via mikrofonen får du återkoppling på varje ton.</li>
+      </ul>
     `
   })
 });

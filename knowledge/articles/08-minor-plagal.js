@@ -387,6 +387,36 @@ registerArticle({
           <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
         </ul>
       </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniska färger</span>
+        <h2>Pophistoriens vackraste ackordbyte?</h2>
+        <p class="article-lead">
+          Tänk dig en varm sommardag (durtonika <strong>I</strong>), ett ljust moln drar in (subdominant <strong>IV</strong>), och plötsligt färgas himlen en stund gyllene och melankolisk innan solen bryter fram igen.
+        </p>
+
+        <h3>Vad händer vid IV → iv → I?</h3>
+        <p>
+          I C-dur är subdominanten ett <strong>F-durackord (F – A – C)</strong>. Sänker vi mittentonen <strong>A</strong> en halvton till <strong>Ass</strong> blir det <strong>f-moll (iv)</strong>. Tonen <strong>Ass</strong> är ”lånad” från c-moll och glider sedan mjukt vidare ner till <strong>G</strong> i C-durackordet (<strong>A → Ass → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Jämför direkt:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanligt: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltricket: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kända låtar med just den effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – ”In My Life”</strong></li>
+          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – H – C – Cm)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
+          <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
+        </ul>
+      </div>
     `
   }))
 });

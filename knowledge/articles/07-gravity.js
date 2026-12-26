@@ -399,6 +399,38 @@ registerArticle({
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ استمع لانطباق الترايتون (F+B → E+C)</button>
         </div>
       </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonisk tyngdkraft</span>
+        <h2>Varför drar musiken i oss som en magnet?</h2>
+        <p class="article-lead">
+          När vi hör musik uppfattar vi inte tonerna var för sig, utan vi känner krafter mellan dem, nästan som tyngdkraft eller magnetism. Två fenomen är de viktigaste orsakerna.
+        </p>
+
+        <h3>1. Ledtonen (7 → 1)</h3>
+        <p>
+          I en durskala är det bara en enda halvton mellan den sjunde tonen (i C-dur <strong>H</strong>) och den höga grundtonen (<strong>C</strong>). Spelar du en skala från C till H och plötsligt stannar gör örat rent av uppror:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala till H (oupplöst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Lyssna på upplösningen H → C</button>
+        </div>
+
+        <h3>2. Tritonusens kollaps (V7 → I)</h3>
+        <p>
+          Draget blir ännu starkare när vi lägger till den lilla septiman (<strong>F</strong>) till dominanten (G-dur). Nu möts i ackordet <strong>G7</strong> två toner som skaver mot varandra på <strong>tritonusavstånd</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>H</strong> (7:e steget) vill en halvton uppåt till <strong>C</strong>.</li>
+          <li><strong>F</strong> (4:e steget) vill en halvton nedåt till <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hör de två tonerna för sig när de faller inåt:</h4>
+          <p>Först klingar F och H tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+H → E+C)</button>
+        </div>
+      </div>
     `
   }))
 });

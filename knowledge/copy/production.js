@@ -641,7 +641,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "За допомогою <strong>панорами</strong> ми розставляємо інструменти між лівим краєм (<code>L 100%</code>), центром (<code>C 0%</code>) та правим краєм (<code>R 100%</code>). Найкраще слухати в навушниках або на двох колонках:",
     "ur": "<strong>پیننگ</strong> کے ذریعے سازوں کو بائیں (<code>L 100%</code>)، درمیان (<code>C 0%</code>) اور دائیں (<code>R 100%</code>) پھیلایا جاتا ہے۔ فرق سننے کے لیے ہیڈ فون یا دو اسپیکر بہترین ہیں:",
     "ar": "عبر <strong>البانوراما (Panning)</strong> نوزّع الآلات بين أقصى اليسار (<code>L 100%</code>) والوسط (<code>C 0%</code>) وأقصى اليمين (<code>R 100%</code>). استمع بسماعات الرأس أو مكبرين لسماع الفرق:",
-    sv: "Med <strong>panorering</strong> placerar vi instrument steglöst från längst till vänster (<code>L 100%</code>) via mitten (<code>C 0%</code>) till längst till höger (<code>R 100%</code>). Lyssna i hörlurar eller stereohögtalare:"
+    sv: "Med <strong>panorering</strong> placerar vi instrument steglöst från längst till vänster (<code>V 100%</code>) via mitten (<code>C 0%</code>) till längst till höger (<code>H 100%</code>). Lyssna i hörlurar eller stereohögtalare:"
   }),
   sec3LeftTitle: text({
     "de": "Was in die Mitte (Center) gehört",
@@ -739,7 +739,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "uk": "▶ 2. Широкий стерео-мікс (Гітара Л · Піаніно П)",
     "ur": "▶ 2. کھلا اسٹیریو مکس (گٹار بائیں · پیانو دائیں)",
     "ar": "▶ 2. مكس ستيريو واسع (جيتار يسار · بيانو يمين)",
-    sv: "▶ 2. Bred stereomix (gitarr L · piano R)"
+    sv: "▶ 2. Bred stereomix (gitarr V · piano H)"
   }),
   sec3BtnPanSweep: text({
     "de": "▶ 3. Panorama-Fahrt (Links → Mitte → Rechts)",

@@ -430,6 +430,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
         <h4>باستخدام لوحة المفاتيح</h4>
         <p>تنقلك الأسهم على رقبة الجيتار، ويكتب Enter أو مفتاح المسافة النغمة، ويحذفها Delete. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يكتب الرقم الحاجز مباشرة على الوتر الحالي.</p>
       </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lyssna:</strong> Frasen spelas direkt. Med <strong>Lyssna på frasen</strong> hör du den så ofta du vill. En markering följer med i tabben och visar vilken ton som klingar just då.</li>
+        <li><strong>2. Skriv:</strong> Tryck på sträng och band på greppbrädan. Tonen klingar, siffran hamnar på den markerade platsen i tabben och nästa plats står på tur.</li>
+        <li><strong>3. Jämför:</strong> <strong>Min tabb</strong> spelar det du har skrivit hittills. Tryck på en plats i tabben för att höra och ändra den. Raderingsknappen tar bort en ton igen.</li>
+        <li><strong>4. Kontrollera:</strong> Rättningen sker först med <strong>Kontrollera</strong>. Det som stämmer får en bock och står kvar. För den första felaktiga tonen får du veta om den är för hög eller för låg.</li>
+      </ul>
+      <p>Med <strong>Nästa</strong> visar du lösningen och ser hela tabben.</p>
+
+      <h3>De fyra nivåerna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1, kort fras:</strong> Tre eller fyra toner. Den första står redan där.</li>
+        <li><strong>Nivå 2, fem toner:</strong> Små melodier. Den första tonen står redan där.</li>
+        <li><strong>Nivå 3, riff:</strong> En takt. Rytmen står under linjerna, du letar upp tonerna. Fyra svaga fjärdedelar räknar in.</li>
+        <li><strong>Nivå 4, utan startton:</strong> Melodier och riff där du hittar även den första tonen själv.</li>
+      </ul>
+
+      <h3>När en ton räknas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Klangen avgör:</strong> Många toner finns på flera strängar. Varje ställe som låter lika högt är rätt.</li>
+        <li><strong>Utsnittet hjälper:</strong> Alla toner i frasen ligger inom de fem band du ser.</li>
+        <li><strong>Första försöket räknas:</strong> Därefter får du rätta i lugn och ro.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>För bas</h4>
+        <p>Använd helst hörlurar. Ur mobilens högtalare hörs låga bastoner bara svagt.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Med tangentbordet</h4>
+        <p>Med piltangenterna rör du dig över greppbrädan, Enter eller mellanslag skriver tonen och Delete raderar den. Är kortkommandon påslagna skriver en siffra bandet direkt på den aktuella strängen.</p>
+      </div>
     `
   })
 });

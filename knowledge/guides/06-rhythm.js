@@ -232,6 +232,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
         <h4>نصائح التمرين واختبار الفئة</h4>
         <p>ابدأ <strong>النقر الإيقاعي</strong> مع تشغيل <strong>مساعد النقرة</strong> حول 80–95 BPM وفعّل <strong>التالي تلقائياً</strong> إذا رغبت. وما إن يرسخ إحساسك بالزمن، انتقل إلى <strong>الوضع الأعمى</strong> أو <strong>النقر من النوتة بلا مترونوم</strong> أو <strong>الاستماع فقط</strong> أو <strong>اختبار الفئة</strong>.</p>
       </div>
+    `,
+    sv: `
+      <h3>Övningarna i en överblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen taktart &amp; metrum:</strong> Hör två takter slagverk (med betonad <code>1</code>) och skilj på <code>4/4</code> &amp; <code>3/4</code> (nivå 1), <code>2/4</code> &amp; <code>6/8</code> (nivå 2) och de udda takterna <code>5/4</code> &amp; <code>7/8</code> (nivå 3). Längst ner ger <strong>Fjärdedelspuls</strong> grundpulsen när som helst.</li>
+        <li><strong>Rytmdiktat:</strong> Efter 1 takts inräkning spelas en rytm på clave. Till och med nivå 4 löser du ett mönster slag för slag, från fjärdedelar, åttondelar &amp; pauser via offbeats &amp; trioler till sextondelar och synkoper. Från nivå 5 hör du flera takter och väljer notbilden som passar för var och en. Till hjälp har du <strong>Metronom (1–4)</strong>, <strong>Slaget igen</strong> eller <strong>Takten igen</strong> och automatisk fortsättning.</li>
+        <li><strong>Puls och eko:</strong> Tryck med i pulsen tills alla fält är fulla. Senare bestämmer du dessutom takten eller trycker efter två takter.</li>
+        <li><strong>Tryck efter rytmen:</strong> Du hör inräkningen och förebilden och trycker rytmen på <strong>tryckplattan</strong> (eller med <code>mellanslag</code>). <strong>Klick: på/av</strong> och <strong>Spela upp</strong> hjälper dig. På nivå 4 (<em>I blindo</em>) tystnar klicket under din omgång.</li>
+        <li><strong>Tryck rytmer direkt från noter:</strong> Här spelas inget upp i förväg. Du läser rytmen direkt i notsystemet och trycker den till metronomen efter 1 takts inräkning (nivå 4: <em>utan metronom</em>).</li>
+        <li><strong>Tidslinje:</strong> Efteråt ser du för varje slag om det var <code>exakt</code>, <code>nära</code>, <code>missat</code> eller <code>för mycket</code>.</li>
+        <li><strong>Groove, accenter &amp; mikrotiming:</strong> Nivå 1 skiljer på <em>groovestilar</em> (marsch, backbeat, synkop, swing, 3 mot 2), nivå 2 söker koskällans <em>offbeataccent</em> (<code>1</code>–<code>4+</code>), nivå 3 tränar <em>mikrotiming (±55 ms)</em> och nivå 4 <em>proffstiming (±28 ms)</em> (för tidigt, exakt ”i pocket” eller bakåtlutat).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips för övningen &amp; kategoriprovet</h4>
+        <p>Börja på <strong>tryckplattan</strong> med <strong>klicket</strong> på i 80–95 BPM, och slå vid behov på automatisk fortsättning nere till vänster. När din inre puls sitter testar du dig <strong>i blindo</strong>, med <strong>noter utan metronom</strong>, i läget <strong>Bara lyssna</strong> eller i <strong>kategoriprovet</strong>.</p>
+      </div>
     `
   })
 });

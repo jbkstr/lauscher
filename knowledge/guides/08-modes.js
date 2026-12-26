@@ -199,6 +199,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
         <h4>وسادة الأساس، خامسة الارتكاز والمقارنة</h4>
         <p>فكّر بشكل متوازٍ لا نسبي: قارن الأنماط البادئة من <strong>الأساس نفسه</strong> (مثلاً <strong>دو الأيوني</strong> مقابل <strong>دو الميكسوليدي</strong>). فعّل <strong>«وسادة الأساس: تشغيل/إيقاف»</strong> أعلى المنصة لاستمرار نغمة وتريات دافئة تحت أي تمرين؛ وانقر <strong>«خامسة الارتكاز»</strong> (أو البطاقة الجانبية) في أي وقت، وبعد الخطأ استخدم <strong>اختيارك</strong> و<strong>المطلوب</strong> لسماع النمطين فوق الأساس نفسه تماماً. كما تتوفر <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</p>
       </div>
+    `,
+    sv: `
+      <h3>Övningarna i en överblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen modus / skala:</strong> Efter den neutrala <strong>ankarkvinten</strong> (grundton + kvint utan ters) spelas skalan med 8 toner uppåt: nivå 1 frågar efter de 4 grundläggande modusen (<code>jonisk, eolisk, dorisk, mixolydisk</code>), nivå 2 alla 7 kyrkotonarter i <code>C</code> och nivå 3 alla 7 med växlande grundton.</li>
+        <li><strong>Karaktärston &amp; klangfärg:</strong> Efter ankarkvinten lyfter en kort vändning fram karaktärstonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledtonen <code>♯7</code> i <strong>harmonisk moll</strong>), uppdelat i nivå 1 (durmodus), nivå 2 (mollmodus) och nivå 3 (alla 7 + harmonisk moll på fria grundtoner).</li>
+        <li><strong>Modala kadenser &amp; ackordslingor:</strong> Slingor på två takter (t.ex. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk), först 4 standardslingor i <code>C</code> (nivå 1) och sedan alla 6 modala ackordslingor transponerade (nivå 2). En ackordslinga är två ackord som växlar om och om igen, så att färgen i moduset hörs.</li>
+        <li><strong>Spela skalor och modus:</strong> Spela skalan som visas steg för steg uppåt, på ditt keyboard eller på klaviaturen på skärmen. Efter dur och moll kommer kyrkotonarterna, sedan harmonisk och melodisk moll och pentatonik.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grundtonsmatta, ankarkvint &amp; jämförelser</h4>
+        <p>Jämför i början modus från <strong>samma grundton</strong> (t.ex. <strong>C-jonisk</strong> och <strong>C-mixolydisk</strong>). Med knappen <strong>”Grundtonsmatta: på/av”</strong> lägger du en genomgående stråkmatta under varje uppgift. Ett tryck på <strong>”Ankarkvint”</strong> (eller det vänstra kortet) spelar den neutrala kvintramen, och efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda modusen över samma grundton. Även <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong> finns.</p>
+      </div>
     `
   })
 });

@@ -355,6 +355,34 @@ registerArticle({
       tipTitle: "استمع مرّة أخرى",
       tip: "قارن السيمفونية بالكونشرتو. من يردّ على البداية نفسها؟ عند سماع عمل كامل لاحظ هل تتصدّر الآلة نفسها المشهد مرارًا. مقطع منفرد قصير لا يكفي وحده لتحديد الكونشرتو.",
       more: "الأوركسترا والفرق"
+    }),
+    sv: () => renderMusicalGenresArticle({
+      heading: "Vad avslöjar besättningen?",
+      lead: "En violin och ett piano spelar tillsammans. Är det redan en sonat? Besättningen ger dig en första ledtråd. För genren, alltså vilken sorts verk det är, räknas också tillfället, texten och uppbyggnaden.",
+      exampleTitle: "Ett verk, tre frågor",
+      example: "Vad är Beethovens femma? En symfoni, det är genren. Hur är första satsen uppbyggd? Den följer sonatformen. Vilken epok hör verket till? Wienklassicismen.",
+      demos: "Lyssningsknapparna spelar korta exempel som vi har skrivit för den här artikeln. Under ”Lyssningstips” hittar du varje gång ett verk att lyssna vidare på.",
+      listen: "Lyssningstips",
+      instruments: "Vem tar melodin?",
+      sonata: ["Sonat", "En sonat har ofta flera satser. Den kan vara skriven för ett ensamt instrument eller för två. Här svarar pianot violinen. På slutet spelar båda tillsammans.", "Violin och piano"],
+      quartet: ["Stråkkvartett", "Namnet betyder både gruppen och verket för den. Två violiner, viola och cello spelar var sin stämma. Räkna insatserna från det lägsta till det högsta instrumentet.", "Fyra insatser"],
+      symphony: ["Symfoni", "En symfoni är ett orkesterverk, oftast med flera satser. Enskilda instrument kan träda fram en stund. Hör hur bleckblåsarna tar över melodin från stråkarna.", "Orkester"],
+      concerto: ["Solokonsert", "Ett soloinstrument möter orkestern som partner. Början låter som i symfoniexemplet. Den här gången svarar ett piano med en snabb löpning, och sedan kommer hela orkestern tillbaka. När alla spelar tillsammans kallas det tutti.", "Solo och tutti"],
+      movement: "Hur rör sig musiken?",
+      march: ["Marsch", "Jämna steg präglar marschen, ofta i 2/4- eller 4/4-takt. Räkna hela tiden ett, två i exemplet. På ettan kommer den låga bastonen.", "Tvåtakt"],
+      waltz: ["Vals", "Valsen är en dans i tretakt. Melodin har här samma toner som i marschen. Hur många lätta ackord hör du nu efter varje baston?", "Tretakt"],
+      suite: ["Svit", "En svit samlar flera självständiga stycken. I en barocksvit följer ofta danser som allemande, courante, sarabande och gigue på varandra. Även musik ur en balett kan bilda en svit."],
+      voices: "Vad berättar rösten?",
+      lied: ["Konstvisa (lied)", "Ofta tonsätter en sångstämma med piano en dikt. Pianot kan göra händelserna hörbara eller kommentera rösten. Här tar det upp melodin från den ordlösa sångstämman.", "Röst och piano"],
+      opera: ["Opera", "På scenen gestaltar sångare personer i en handling. Ett recitativ följer ofta talets rytm. I en aria kan en person stanna kvar i en känsla."],
+      oratorio: ["Oratorium", "Solister, kör och orkester berättar ofta en biblisk historia, oftast utan sceniskt spel. Även här finns arior och recitativ. En enstaka aria avslöjar därför sällan om du hör en opera eller ett oratorium."],
+      texts: "Vilken text tonsätts?",
+      cantata: ["Kantat", "En kantat förenar ofta flera delar för sång och instrument. Den kan vara andlig eller världslig. Bach skrev många kyrkokantater för bestämda söndagar och högtider."],
+      mass: ["Mässa", "En mässa tonsätter liturgiska texter som Kyrie, Gloria, Credo, Sanctus och Agnus Dei. Hör i exemplet hur fyra körstämmor växlar från ackord till ackord i samma rytm.", "Fyra körstämmor"],
+      requiem: ["Rekviem", "Ett rekviem är från början en dödsmässa. Namnet kommer från de första orden, ”Requiem aeternam”, evig vila. Senare skrevs även fria verk till minne av avlidna."],
+      tipTitle: "Lyssna en gång till",
+      tip: "Jämför symfoni och solokonsert. Vem svarar på samma början? När du lyssnar på ett helt verk, lägg märke till om det instrumentet tar ledningen gång på gång. Ett enda kort solo räcker inte för att det ska vara en solokonsert.",
+      more: "Orkester och ensembler"
     })
   })
 });

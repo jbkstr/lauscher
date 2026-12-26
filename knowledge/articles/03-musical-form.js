@@ -527,6 +527,28 @@ registerArticle({
       tipTitle: "ارسم مخططًا لما تسمع",
       tip: "اختر أغنية تحبها. حدّد عند الاستماع الأول مواضع السكتات والقفلات الواضحة. استمع مجددًا وتحقّق هل يبدأ لحن جديد بعد كل علامة، ثم اكتب الحروف بالترتيب. إذا تغيّرت الكلمات وحدها في المقطع التالي فاحتفظ بالحرف نفسه.",
       more: "اللحن وبنية الأغنية"
+    }),
+    sv: () => renderMusicalFormArticle({
+      heading: "När kommer början tillbaka?",
+      lead: "Ett styckes form beskriver hur delarna hänger ihop. Nynna med i början och lyssna sedan efter tre saker. Var känner du igen en upprepning? Vad har förändrats? Var hör du en tydlig kontrast?",
+      periodTitle: "Från motiv till period",
+      period: "Ett motiv är en kort, tydlig idé. Flera motiv kan bilda en fras som du sjunger i ett andetag. Lyssna här på de tre första tonerna. De inleder båda halvorna av en period. Försatsen förblir öppen som en fråga, och eftersatsen svarar med ett tydligare slut.",
+      periodPlay: "▶ Lyssna på fråga och svar",
+      letters: "Större avsnitt får bokstäver. Det första heter A. Kommer det tillbaka oförändrat skriver vi A igen. En variant heter A′, en ny del B. I miniatyrerna här är varje del två takter lång.",
+      binary: ["Tvådelad visform", "A stiger i två språng och återvänder till utgångstonen. B börjar högt och faller i tre längre toner. Här slutar stycket redan med B."],
+      ternary: ["Tredelad visform", "Du hör samma början. Nynna de första tonerna i A när B tar slut. Den här gången kommer hela den första delen tillbaka och ramar in mitten."],
+      rondo: ["Rondo", "A återkommer gång på gång som refräng. Däremellan ligger olika mellanspel, kupletterna. Känner du igen C på att samma låga ton hörs kort tre gånger?"],
+      variations: ["Tema med variationer", "Temat A går att känna igen i varje variation. I A′ ändras bara rytmen. I A″ binder extra toner ihop melodins språng. Lyssna på den första och den sista tonen."],
+      sonataTitle: "Sonatform",
+      sonata: "En sonat kan ha flera satser. Sonatformen beskriver hur en enskild sats är uppbyggd. Lyssna efter vilken tonart ett välbekant tema kommer tillbaka i.",
+      stages: [
+        ["Exposition", "Huvudtemat börjar till exempel i C-dur. En överledning leder till sidotemat, här i G-dur."],
+        ["Genomföring", "Ett kort motiv vandrar genom olika tonarter. Kanske känner du bara igen det på rytmen."],
+        ["Återtagning", "Huvudtemat kommer tillbaka. Även sidotemat klingar nu i grundtonarten C-dur. En coda kan avrunda satsen."]
+      ],
+      tipTitle: "Din lyssningsplan",
+      tip: "Skriv ner formen på din favoritlåt som en rad bokstäver. Markera gränserna vid pauser eller tydliga slut när du lyssnar första gången. Kontrollera andra gången om något nytt börjar efter varje gräns. Är musiken densamma när versen får ny text är bokstaven också densamma.",
+      more: "Melodi & låtform"
     })
   })
 });

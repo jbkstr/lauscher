@@ -289,6 +289,28 @@ registerArticle({
         <p>استبدل G7 بـ D♭7 (⁦♭II7⁩). يفصل بين أساسيْهما G وD♭ بُعد ترايتون. ولا تزال نغمتا التوجيه في G7، وهما B وF، مسموعتين في الصوت. في D♭7 نكتب B بصيغة C♭، وتتبادل الثالثة والسابعة أدوارهما. يهبط الباس نصفي درجة من D مروراً بـ D♭ إلى C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    sv: `
+      <div class="article-body">
+        <h2>Två vägar till C-dur</h2>
+        <p class="article-lead">Lyssna på basen. Börjar den på D eller F? Båda följderna leder via G7 tillbaka till tonikan Cmaj7. Här hör du följderna direkt. I övningen hörs först tonikan som orientering.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 står på andra steget. Förbindelsen ii7–V7–Imaj7 kallas kort ii–V–I. F från Dm7 ligger kvar i G7 och sjunker sedan en halvton till E. I det andra exemplet börjar basen på fjärde steget.</p>
+        </div>
+        <h3>I moll</h3>
+        <p>Över D hör du nu F, Ass och C. Den förminskade kvinten Ass gör Dm7 till ett halvförminskat ackord (iiø7). Jämför det med Fm7 (iv7). G7 löses här upp till en enkel c-molltreklang.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>En turnaround leder tillbaka till början</h3>
+        <p>Hör följden två gånger i rad. Det öppna slutet på G7 drar tillbaka till Cmaj7. I det andra exemplet stiger tersen i Am7 från C till Ciss. Då blir vi7 till mellandominanten A7 (VI7), som driver mot Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritonussubstitution</h3>
+        <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. De båda ledtonerna H och F från G7 finns kvar i klangen. I Dess7 heter H nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Dess7 – Cmaj7</button>
       </div>`
   }))
 });

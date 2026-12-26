@@ -659,6 +659,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         <h4>الغناء مع التمرين، المقارنة والاختبار</h4>
         <p>شريحة <strong>غنِّ مع التمرين</strong> في الأعلى (مع وقفة دندنة اختيارية) تدعو صوتك للشعور بالمسافة. وفي الأسفل يعيد <strong>النغمة الأساسية</strong> نغمة البداية في أي وقت؛ وبعد الخطأ يعزف <strong>اختيارك</strong> و<strong>المطلوب</strong> المسافتين من نغمة البداية نفسها وفي الاتجاه نفسه. استخدم <strong>التكرار (Loop)</strong> للإعادة المستمرة (فعّل <strong>التالي تلقائياً</strong> في الإعدادات للانتقال المباشر عند الإصابة)، أو جرّب <strong>الاستماع فقط</strong> للمراجعة، أو خُض <strong>اختبار الفئة</strong> في الكبير أو الصغير أو كليهما معاً، أو الكروماتي، أو حسب النطاق، أو في مقامك المخصص.</p>
       </div>
+    `,
+    sv: `
+      <h3>Hör intervall</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Melodiska intervall (uppåt)</h5>
+          <p>Två toner klingar efter varandra uppåt: takt 1 visar den slumpade starttonen (läge <code>F3–E4</code>), takt 2 frågar efter språnget upp till den högre måltonen.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Melodiska intervall (nedåt)</h5>
+          <p>Två toner klingar efter varandra nedåt: takt 1 börjar på en slumpad högre startton (läge <code>Fiss4–F5</code>), takt 2 frågar efter avståndet nedåt. En klassisk utmaning för örat!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Harmoniska intervall</h5>
+          <p>Båda tonerna klingar samtidigt som tvåklang. Lyssna efter sammansmältning eller friktion. Efter rätt svar visas båda tonerna högst upp (t.ex. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervall över grundtonsmatta (stråkar ➔ piano)</h5>
+          <p>En varm <strong>stråkmatta</strong> lägger ut grundtonen under allt. Efter en kort stund spelar <strong>pianot</strong> den sökta tonen ovanpå. Med de två reglagen <strong>Grundtonsmatta</strong> (standard 50 %) och <strong>Intervall</strong> ändrar du balansen när du vill.</p>
+        </div>
+      </div>
+
+      <h3>Fler övningar</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonation:</strong> Över en liggande ton klingar en till. Är den för låg, ren eller för hög?</li>
+        <li><strong>Läsa intervall:</strong> Två noter står i notsystemet. Välj intervallet som passar.</li>
+        <li><strong>Träffa intervall:</strong> Starttonen klingar, och du sjunger intervallet som visas. Lauscher lyssnar via mikrofonen.</li>
+        <li><strong>Spela intervall:</strong> Spela intervallet som visas på ditt keyboard eller på klaviaturen på skärmen.</li>
+      </ul>
+
+      <h3>Nivåer: dur, moll, omfång, kromatiskt &amp; fritt val</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nybörjare (nivå 1 i dur / moll 1):</strong> Fyra tydliga ankare från treklangen (uppåt, nedåt, samtidigt eller över mattan): prim (<code>P1</code>), stor ters (<code>M3</code> i dur) eller liten ters (<code>m3</code> i moll), ren kvint (<code>P5</code>) och oktav (<code>P8</code>).</li>
+        <li><strong>Nedre halvan 1–4 (nivå 2 i dur / moll 2):</strong> Det nedre tetrakordet med 4 intervall: prim (<code>P1</code>), stor sekund (<code>M2</code>), stor eller liten ters (<code>M3</code> / <code>m3</code>) och ren kvart (<code>P4</code>).</li>
+        <li><strong>Övre halvan 5–8 (nivå 3 i dur / moll 3):</strong> Det övre tetrakordet med 4 intervall: ren kvint (<code>P5</code>), stor eller liten sext (<code>M6</code> / <code>m6</code>), stor eller liten septima (<code>M7</code> / <code>m7</code>) och oktav (<code>P8</code>).</li>
+        <li><strong>Hela skalan (nivå 4 durskala / moll 4 mollskala):</strong> Alla 8 diatoniska intervall från starttonen till oktaven, i dur eller naturlig moll.</li>
+        <li><strong>Efter omfång:</strong> Fast urval utan prim, som i många prov: först upp till kvinten, sedan upp till oktaven och till sist med tritonus.</li>
+        <li><strong>Nivå 5 – kromatiskt:</strong> Alla 15 intervall från prim till stor nona (<code>M9</code>), med alla små och stora intervall och tritonus (<code>TT</code>).</li>
+        <li><strong>Egen tonart och modus (fri intervallträning):</strong> Välj en fast <strong>grundton</strong> (<code>C</code> till <code>H</code>) eller <strong>Slump</strong>, en <strong>skala eller kyrkotonart</strong> (<em>dur/jonisk</em>, <em>naturlig/harmonisk/melodisk moll</em>, <em>dorisk</em>, <em>frygisk</em>, <em>lydisk</em>, <em>mixolydisk</em>, <em>lokrisk</em>, <em>kromatisk</em>) och <strong>omfång</strong> (<em>nybörjare</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>), eller sätt själv ihop 2 till 8 intervall, från prim till stor decima (<code>M10</code>). Grundton, skala och omfång går också att byta under övningen via märket uppe till höger.</li>
+      </ul>
+
+      <h3>Så fungerar intervallens förkortningar</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bokstav = klangfärg (kvalitet), siffra = tonsteg (<code>1</code>–<code>9</code>):</strong> Siffran räknar stamtonerna från starttonen till måltonen (t.ex. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = ters, … upp till <code>9</code> = nona). Bokstaven visar den exakta storleken i halvtoner.</li>
+        <li><strong><code>P</code> = ren (eng. <em>perfect</em>):</strong> Gäller prim (<code>P1</code>), kvart (<code>P4</code>), kvint (<code>P5</code>) och oktav (<code>P8</code>). De avstånden finns inte som ”stora” eller ”små”. De smälter ihop särskilt stabilt och klart.</li>
+        <li><strong><code>M</code> &amp; <code>m</code> (internationellt) eller <code>G</code> &amp; <code>k</code> (tyskt):</strong> Används för sekund (<code>2</code>), ters (<code>3</code>), sext (<code>6</code>), septima (<code>7</code>) och nona (<code>9</code>):<br> – <strong>Stort <code>M</code></strong> (<em>major</em>) eller <strong><code>G</code></strong> (<em>groß</em>) är den större, ljusare varianten (t.ex. <code>M3</code> / <code>G3</code> = stor ters, 4 halvtoner).<br> – <strong>Litet <code>m</code></strong> (<em>minor</em>) eller <strong><code>k</code></strong> (<em>klein</em>) är exakt <strong>1 halvton mindre</strong> och låter mjukare eller mer spänt (t.ex. <code>m3</code> / <code>k3</code> = liten ters, 3 halvtoner). Se särskilt upp med litet <code>m</code> och stort <code>M</code>!</li>
+        <li><strong><code>TT</code> = tritonus:</strong> Det karaktäristiska språnget på 6 halvtoner, precis mellan kvart (<code>P4</code>) och kvint (<code>P5</code>).</li>
+      </ul>
+      <p><em>Byta skrivsätt:</em> Under <strong>Appinställningar → Musikaliskt skrivsätt → Intervallnamn</strong> kan du när som helst välja <strong>Internationell (P / M / m)</strong> eller <strong>Tysk (P / G / k)</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Sjung med, jämför &amp; gör prov</h4>
+        <p>Knappen <strong>Sjung med</strong> högst upp (med nynnpaus om du vill) hjälper rösten att känna avståndet. Längst ner spelar <strong>Startton</strong> starttonen när som helst. Efter ett fel spelar <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda intervallen från exakt samma startton och åt samma håll. Med <strong>Slinga</strong> upprepar du uppgiften hur länge du vill (automatisk fortsättning i inställningarna går direkt vidare efter en träff), och med <strong>Bara lyssna</strong> spelas omgången upp av sig själv med lösning. <strong>Kategoriprovet</strong> finns för dur, moll, båda blandade, kromatiskt, efter omfång och för din egen tonart.</p>
+      </div>
     `
   })
 });

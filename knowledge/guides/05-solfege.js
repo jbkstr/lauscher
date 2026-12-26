@@ -342,6 +342,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <h4>المساعدات، الغناء مع التمرين، التسميات والاختبار</h4>
         <p>في الأعلى تدعوك شريحة <strong>غنِّ مع التمرين</strong> (مع وقفة دندنة اختيارية) للغناء عودةً إلى Do / 1، وبجانبها مباشرةً <strong>BPM</strong>. وفوق لوحة المفاتيح تجد <strong>شارة السلم</strong> (انقرها لسماع التآلف الثلاثي الكبير أو الصغير للقرار) و<strong>القرار (Do)</strong> و<strong>إعادة النغمة</strong>. وفي الأسفل يكرر زر <strong>التكرار (Loop)</strong> النغمة المستهدفة كل 3 ثوانٍ، ويكشف <strong>الاستماع فقط</strong> الحلّ ويحلّه تلقائياً. بدّل بين <strong>المقاطع</strong> و<strong>الأرقام</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) أو <strong>التالي تلقائياً</strong> في أي وقت من <strong>إعدادات التطبيق</strong> — وخُض <strong>اختبار الفئة</strong> في الكبير والصغير والأنصاف والمختلط أو سلمك المخصص.</p>
       </div>
+    `,
+    sv: `
+      <h3>Så går varje uppgift till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadens som sammanhang:</strong> Först hörs en referenskadens i det valda tempot, i dur <code>I – vi – IV – V</code>, i moll <code>i – VI – iv – V</code>, så att örat landar säkert i tonarten.</li>
+        <li><strong>2. Tonen du ska hitta:</strong> Efter en tydlig paus hör du exakt ett skalsteg ur det aktiva tonområdet.</li>
+        <li><strong>3. Svara på klaviaturen:</strong> Bara övningens aktiva toner har etiketter (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> eller <em>siffror</em> om du vill), inramade av en tangent på varje sida. Inaktiva tangenter är mörkare.</li>
+        <li><strong>4. Återkoppling &amp; upplösning:</strong> En felaktig tangent markeras utan ljud, så att din inre tonbild håller sig stabil. Den rätta tangenten lyser upp och spelar automatiskt upplösningen tillbaka till tonikan (<code>Do–Fa</code> nedåt, <code>Sol–Ti/Te</code> uppåt).</li>
+      </ul>
+
+      <h3>Träffa skalsteg</h3>
+      <p>Här sjunger du själv: efter kadensen visas ett skalsteg, och du träffar det med rösten. Lauscher lyssnar via mikrofonen.</p>
+
+      <h3>Dur, moll &amp; egen tonart (nivåerna)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 &amp; 2 – halva skalan (4 toner var):</strong> Mjuk start med bara 4 aktiva tangenter: först nedre halvan <code>Do–Fa</code>, sedan övre halvan <code>Sol–Do</code> i en fast tonart (<code>C-dur</code> eller <code>c-moll</code>).</li>
+        <li><strong>Nivå 3 &amp; 4 – hela skalan (1 oktav):</strong> Alla 7 stegen i <code>C-dur</code> / <code>c-moll</code> (nivå 3) eller i en slumpad annan tonart för hela omgången (nivå 4).</li>
+        <li><strong>Nivå 5 &amp; 6 – flera oktaver:</strong> Måltonen hoppar även till lägre eller högre oktaver, fast i <code>C-dur</code> / <code>c-moll</code> (nivå 5) eller i en fast slumpad tonart (nivå 6).</li>
+        <li><strong>Nivå 7 &amp; 8 – tonartsbyten:</strong> Efter varje rätt svar byts tonarten, först inom en oktav (nivå 7), sedan över flera oktaver (nivå 8).</li>
+        <li><strong>Komplett i dur &amp; moll:</strong> Alla nivåer finns på samma sätt för dur och naturlig moll.</li>
+        <li><strong>Egen tonart (dur &amp; moll):</strong> Välj tonkön (dur/moll), valfri tonart (alla 12 eller slump), tonområde (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>hela tonarten</code>) och oktavläge fritt, före start eller när som helst via märket uppe till höger i övningen.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hjälpmedel, sjung med, skrivsätt &amp; prov</h4>
+        <p>Högst upp bjuder <strong>Sjung med</strong> (med nynnpaus om du vill) in dig att sjunga tillbaka till Do, och till höger ändrar du <strong>tempo (BPM)</strong>. Ovanför klaviaturen finns <strong>tonartsknappen</strong> (spelar tonikaackordet i dur eller moll), <strong>Tonika (Do)</strong> och <strong>Tonen igen</strong>. Längst ner upprepar <strong>slingknappen</strong> måltonen var tredje sekund, och <strong>Bara lyssna</strong> ger lösningen automatiskt med upplösning. Mellan <strong>stavelser</strong> och <strong>skalsteg</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) växlar du i <strong>appinställningarna</strong>, där även automatisk fortsättning finns. <strong>Kategoriprovet</strong> testar dur, moll, halvor, dur &amp; moll omväxlande och din egen tonart.</p>
+      </div>
     `
   })
 });

@@ -390,5 +390,37 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  sv: function getIntervalNamingGuideHTML_SV() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Aktivt: P / G / k" : "Aktivt: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Systematik &amp; förkortningar</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Så namnges intervall (bokstav + siffra)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Varje intervallförkortning säger två saker på en gång: <strong>siffran</strong> anger steget i skalan, och <strong>bokstaven</strong> framför anger den exakta storleken i halvtoner.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Siffran (<code>1</code>–<code>9</code>) räknar stamtonssteg:</strong> Från <code>1</code> = prim (samma ton), <code>2</code> = sekund, <code>3</code> = ters, <code>4</code> = kvart, <code>5</code> = kvint, <code>6</code> = sext, <code>7</code> = septima, <code>8</code> = oktav till <code>9</code> = nona.</li>
+          <li><strong>2. Rena intervall (<code>P</code> = <em>perfect</em>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> och <code>P8</code> finns bara i en form. De svänger i enkla talförhållanden utan ”stor” eller ”liten”.</li>
+          <li><strong>3. Stora &amp; små intervall (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> De här fem intervallen finns i två varianter med exakt <strong>1 halvtons skillnad</strong>:<br> – <strong>Tyskt (<code>P / G / k</code>):</strong> stort <strong><code>G</code></strong> (<em>groß</em>, stor) för den vidare, ljusare formen, litet <strong><code>k</code></strong> (<em>klein</em>, liten) för formen som är en halvton trängre (t.ex. <code>G2</code> mot <code>k2</code>, <code>G3</code> mot <code>k3</code>).<br> – <strong>Internationellt (<code>P / M / m</code>):</strong> stort <strong><code>M</code></strong> (<em>major</em>) mot litet <strong><code>m</code></strong> (<em>minor</em>). Här är det bara stor eller liten bokstav som avgör 1 halvton och en helt annan karaktär!</li>
+          <li><strong>4. Tritonus (<code>TT</code>):</strong> Delar oktaven exakt vid <strong>6 halvtoner</strong> mellan <code>P4</code> och <code>P5</code> (överstigande kvart / förminskad kvint).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktivt skrivsätt:</strong> sekund: <code>${sym("m2")}</code> (1 HT) mot <code>${sym("M2")}</code> (2 HT) · ters: <code>${sym("m3")}</code> (3 HT) mot <code>${sym("M3")}</code> (4 HT)</div>
+          <div><strong>Byta:</strong> Under <strong>Appinställningar → Musikaliskt skrivsätt → Intervallnamn</strong> kan du när som helst växla mellan <strong>Tysk (P / G / k)</strong> och <strong>Internationell (P / M / m)</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

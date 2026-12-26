@@ -573,6 +573,54 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <h4>لا معيار ثابت</h4>
         <p>التابلاتشر غير موحّد. قد تبدو العلامة نفسها مختلفة أو تعني شيئًا آخر. كثيرًا ما تجد شرحًا للعلامات في البداية أو النهاية، وهو المرجع.</p>
       </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Läs:</strong> Ibland ser du ett tecken och söker betydelsen, ibland är det tvärtom. <strong>Ledtråd</strong> ger dig ett tips.</li>
+        <li><strong>2. Svara:</strong> Sedan visas tecknets namn och du får höra hur det låter. Innan dess skulle båda avslöja lösningen.</li>
+        <li><strong>3. Fel:</strong> Du får veta vilket tecken ditt val hör till och kan försöka igen. Båda kommer tillbaka senare.</li>
+      </ul>
+
+      <h3>Nivå 1: grundtecken</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lös sträng</strong> <code>0</code>: Du spelar strängen utan att trycka ner den.</li>
+        <li><strong>Dämpad ton</strong> <code>x</code>: Greppfingrarna rör bara vid strängen. Det klickar till, utan klar ton.</li>
+        <li><strong>Siffror ovanför varandra:</strong> Alla toner slås an samtidigt.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bara an den första tonen. För den andra slår ett greppfinger ner på strängen.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Du drar av fingret, och den lägre tonen klingar.</li>
+        <li><strong>Slide</strong> <code>5/7</code> och <code>7&#92;5</code>: Fingret glider på strängen till nästa band, uppåt eller nedåt.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Du drar strängen åt sidan tills tonen stiger.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Greppfingret rör strängen lite fram och tillbaka, så att tonen darrar.</li>
+      </ul>
+
+      <h3>Nivå 2: fler tecken</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvtonsbending</strong> <code>7b8</code>: Pilen är märkt ½. Du drar upp en halvton, lika mycket som ett band.</li>
+        <li><strong>Heltonsbending</strong> <code>7b9</code>: Pilen är märkt ”full”. Du drar upp en helton, lika mycket som två band.</li>
+        <li><strong>Bending med release</strong> <code>7b9r7</code>: Du drar upp och släpper tillbaka strängen igen.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Handflatans kant vilar lätt på strängarna vid stallet. Det låter kort och dovt. Den streckade linjen visar hur länge.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Tonerna får klinga ut och överlappar varandra.</li>
+        <li><strong>Flageolett</strong> <code>&lt;12&gt;</code>: Du rör vid strängen precis ovanför bandstaven utan att trycka ner den. Tonen klingar ljust som en klocka.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Ett finger på anslagshanden slår ner på bandet.</li>
+        <li><strong>Drill</strong> <code>5tr7</code>: Du växlar snabbt mellan två toner.</li>
+        <li><strong>Nedslag</strong> <code>d</code>: Du slår an nedåt, mot golvet. I tryck är tecknet kantigt och öppet nedtill.</li>
+        <li><strong>Uppslag</strong> <code>u</code>: Du slår an uppåt. I tryck ser tecknet ut som ett V.</li>
+        <li><strong>Siffra inom parentes</strong> <code>(5)</code>: Tonen klingar bara vidare, eller så spelar du den svagt. Vad som menas står i teckenförklaringen.</li>
+      </ul>
+
+      <h3>Nivå 3: på gehör</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lyssna:</strong> Den här gången hör du spelsättet och söker tecknet som passar. Alla fyra svaren börjar på samma band.</li>
+        <li><strong>Två toner:</strong> Vid hammer-on hoppar den andra tonen upp utan anslag, vid slide glider den band för band, vid bending stiger den steglöst.</li>
+        <li><strong>En ton:</strong> Ligger den still, darrar den eller stiger den ett eller två band?</li>
+        <li><strong>Jämför:</strong> Efter ett fel spelar du upp båda klangerna med <strong>Ditt val</strong> och <strong>Rätt svar</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ingen fast standard</h4>
+        <p>Tabbar är inte enhetliga. Samma tecken kan se olika ut eller betyda något annat. Ofta finns en teckenförklaring i början eller slutet, och då är det den som gäller.</p>
+      </div>
     `
   })
 });

@@ -1525,5 +1525,163 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  sv: function renderArrangingReferenceHTML_SV() {
+
+  return `
+    <!-- 1. Was ist Arrangieren? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Vad är arrangering?</span>
+        <span class="k-ratio-chip">Skiss → helhet</span>
+      </div>
+      <h4>Konsten att bygga en klangrik upplevelse av en idé</h4>
+      <p>
+        Om <strong>kompositionen</strong> är ritningen till en låt (alltså melodi, grundackord och text på ett enkelt blad), så är <strong>arrangemanget</strong> hela arkitekturen, inredningen, ljussättningen och färgvalet: <em>Vem spelar vad och när, i vilken oktav, med vilken rytm, dynamik och klangfärg?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Besättning &amp; instrumentation</strong> Vilka instrument eller stämmor tar hand om melodi, bas, harmonimatta och rytm, och hur blandas deras klangfärger?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Form &amp; spänningsbåge</strong> Hur växer ett stycke från ett intimt intro via vers och pre-chorus till den stora refrängen, sticket och slutet?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Register &amp; voicing</strong> Hur fördelar man toner från den djupa basen till den glittrande höjden över frekvensområdet, så att varje instrument får luft?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Dialog, textur &amp; pauser</strong> När spelar alla tillsammans (<em>tutti</em>), när svarar ett enskilt instrument i sångens pauser, och när ger tystnaden gåshud?
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Wozu dient ein Arrangement – und wofür benutzt man es? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Syfte &amp; användning</span>
+        <span class="k-ratio-chip">Varför man arrangerar</span>
+      </div>
+      <h4>Vad är ett arrangemang bra för, och hur används det i musiken?</h4>
+      <p>
+        En och samma låt med exakt samma fyra ackord kan bli en <strong>skör pianoballad</strong>, ett <strong>drivande funkspår</strong>, en <strong>fyrstämmig a cappella-sats</strong> eller <strong>episk filmmusik för orkester</strong>. Det är arrangemanget som avgör stil, känsla och verkan:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Styra fokus &amp; ge plats åt det viktigaste:</strong> Örat kan medvetet följa högst <strong>2 till 3 musikaliska skikt samtidigt</strong>. Ett bra arrangemang lämnar mitten fri för huvudmelodin (eller sången) i stället för att begrava den under tio konkurrerande spår.
+        </li>
+        <li>
+          <strong>2. Översätta känslor &amp; genrekaraktär:</strong> Varma stråkmattor skapar rymd och längtan, korta blåsinpass (<em>brass stabs</em>) ger tryck, plockad akustisk gitarr ger intim närhet.
+        </li>
+        <li>
+          <strong>3. Motverka lyssningströtthet (”lökprincipen”):</strong> Om alla instrument spelade oavbrutet från första sekunden till slutet skulle örat vara mätt efter 30 sekunder. Att arrangera är att bygga upp och plocka bort lager med omtanke, så att vers 2 eller sista refrängen fortfarande kan överraska.
+        </li>
+        <li>
+          <strong>4. Skräddarsy musik för en viss besättning:</strong> Oavsett om det gäller skolband, stråkkvartett, kör (SATB), storband, orkester eller sologitarr anpassar man låten exakt till instrumenten som finns, deras tonomfång och musikernas styrkor.
+        </li>
+        <li>
+          <strong>5. Forma övergångar &amp; musikaliskt ”lim”:</strong> Upptakter, trumfill, basgångar uppåt, stegringar (<em>crescendo / swells</em>) eller plötsliga stopp (<em>breaks</em>) binder ihop vers och refräng så organiskt att varje byte känns självklart.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. Die 4 musikalischen Rollen (Schichten-Modell) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Modellen med 4 skikt</span>
+        <span class="k-ratio-chip">Rollfördelning</span>
+      </div>
+      <h4>De 4 byggstenarna i varje genomskinligt arrangemang</h4>
+      <p>
+        Oavsett om det är popproduktion, jazzcombo eller symfoniorkester fördelar nästan alla lyckade arrangemang sina instrument på <strong>fyra tydligt skilda uppgifter</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Lead / fokus (förgrund):</strong> Sång eller soloinstrument. Bär melodin och leder känslomässigt. Allt annat tjänar den linjen.</li>
+        <li><strong>2. Fundament (bas &amp; groove):</strong> Bas (elbas, kontrabas, tuba, pianots vänsterhand) och trummor/slagverk smälter ihop till den rytmiska och harmoniska grunden. Med den lägsta tonen bestämmer basen hur vi uppfattar hela ackordet ovanför!</li>
+        <li><strong>3. Harmonimatta (pad &amp; komp):</strong> Liggande stråkar, körer, orgel/synthmattor eller rytmiskt gitarr- och pianokomp fyller mellanregistret med harmonisk värme.</li>
+        <li><strong>4. Motmelodi, utsmyckning &amp; ”ear candy” (fill &amp; kontrapunkt):</strong> Små melodiska svar, höga glansiga detaljer eller inpass, nästan alltid placerade precis där huvudmelodin hämtar andan.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Naken skiss (bara melodi &amp; grundton)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Färdigt arrangemang (groove + bas + matta + fill)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicing & Frequenz-Architektur -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Register &amp; voicings</span>
+        <span class="k-ratio-chip">Klarhet i stället för gröt</span>
+      </div>
+      <h4>Varför vissa arrangemang låter kristallklara och andra ”grötiga”</h4>
+      <p>
+        Det vanligaste nybörjarfelet när man arrangerar: piano, gitarr och stråkar spelar alla fulla ackord samtidigt i exakt samma mellanoktav (<code>C3–C4</code>). Övertonerna lägger sig över varandra och täcker sången.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Övertonsregeln (glest nere, tätt uppe):</strong> I det djupa registret under <code>C3</code> hamnar toner som ligger nära varandra i samma frekvensgrupp för örat (kritisk bandbredd). Täta terser eller sekunder i basen låter genast grumliga och mullrande (<em>low interval limit</em>). Därför hör bara <strong>grundtoner, oktaver och kvinter</strong> hemma i källaren, medan terser, septimor och färgtoner (<code>9, 11, 13</code>) lyser i mellanläget och höjden!</li>
+        <li><strong>Tätt läge (close voicing) och spritt läge (open / drop 2):</strong> Om man flyttar den näst högsta tonen i en tät fyrklang en oktav ner (<em>drop 2</em>) öppnar sig ackordet direkt, brett, varmt och genomskinligt för blås-, stråk- eller körsatser.</li>
+        <li><strong>Rytmisk arbetsfördelning:</strong> Om två instrument spelar i liknande register bör de komplettera varandra rytmiskt. Stråkmattan kan till exempel hålla lugna helnoter medan den akustiska gitarren lägger korta sextondelsaccenter.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Grötigt: täta terser djupt i basen</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Kristallklart: öppen studiovoicing (glest nere, färgrikt uppe)</button>
+      </div>
+    </article>
+
+    <!-- 5. Dramaturgie, Dialog & Kontrapunkt -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Spänning &amp; dialog</span>
+        <span class="k-ratio-chip">Call &amp; response • drop</span>
+      </div>
+      <h4>Så håller man en låt levande i 3–4 minuter</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Call &amp; response (fråga &amp; svar):</strong> När sången har paus i två slag i slutet av en rad svarar ett litet blås-, gitarr- eller pianomotiv precis i den luckan. I stället för att spela mot varandra för instrumenten ett samtal.
+        </li>
+        <li>
+          <strong>Motrörelse i stämföringen (kontrapunkt / countermelody):</strong> En bra bistämma går inte envist parallellt med huvudmelodin, utan rör sig <em>åt motsatt håll</em> (när melodin stiger sjunker motstämman) eller håller lugna toner medan melodin hoppar.
+        </li>
+        <li>
+          <strong>Kraft genom att ta bort (”drop-principen”):</strong> Det mest verkningsfulla ögonblicket i ett arrangemang uppstår ofta inte genom <em>fler</em> instrument, utan genom att det plötsligt <strong>glesnar</strong>, till exempel när bara bas och sång blir kvar i början av vers 2 eller före sista refrängen, innan bandet kommer in med full kraft igen.
+        </li>
+        <li>
+          <strong>Öppna registret i refrängen:</strong> När basen går ner en oktav i refrängen och en hög oktavstämma eller ljusa cymbaler tillkommer samtidigt, vidgas klangbilden som ett panorama.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; response (melodin ropar, kompet svarar)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Kontrapunkt i motrörelse (stämmorna öppnar sig)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonisation & 5-Punkte-Praxischeck -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; praktisk kontroll</span>
+        <span class="k-ratio-chip">Nytt ljus på samma toner</span>
+      </div>
+      <h4>Samma melodi i en helt ny harmonisk dräkt</h4>
+      <p>
+        Ett av de mäktigaste verktygen när man arrangerar är <strong>reharmonisering</strong>: melodin är identisk ton för ton, men man byter ackorden under den. Ett enkelt <code>C-dur (I)</code> kan till exempel ersättas av ett varmt <code>Fmaj7 (IVmaj7)</code>, ett vemodigt <code>Fm6 (iv6)</code> eller <code>Am9 (vi9)</code>. Genast berättar samma melodi en annan historia.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodi (E–D–C) över enkel dur (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Exakt samma melodi i filmisk reharmonisering</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>Checklista med 5 frågor för varje eget arrangemang:</strong></div>
+        <div>1. <strong>Vem har ordet just nu?</strong> I varje ögonblick bör högst <em>ett</em> element stå i strålkastarljuset.</div>
+        <div>2. <strong>Var finns andningshålen?</strong> Placera fill och motmelodier medvetet i huvudmelodins pauser.</div>
+        <div>3. <strong>Är basregistret rent?</strong> Stapla inga täta terser under <code>C3</code>. Där regerar grundton, kvint och oktav.</div>
+        <div>4. <strong>Hör man genast skillnaden mellan vers och refräng?</strong> Använd kontraster i register, rytm och antal instrument.</div>
+        <div>5. <strong>Mutetestet:</strong> Stäng av ett spår på prov. Om låten inte saknar något var det bara utfyllnad. Ge det en tydlig uppgift, eller våga ta bort det!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Till orkester &amp; band →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Till kadenser &amp; harmonik →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Till fysik &amp; övertoner →</button>
+      </div>
+    </article>
+  `;
 }
 });

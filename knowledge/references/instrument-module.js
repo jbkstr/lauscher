@@ -571,5 +571,63 @@ registerRenderers("instrumentModule", {
   ` : "";
 
   return introCard + itemCards + extraCard;
+},
+  sv: function renderInstrumentModuleHTML_SV(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_SV[refKey];
+  if (!mod) return "";
+
+  const introCard = mod.intro ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  ` : "";
+
+  const itemCards = (mod.items || []).map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" &")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Omfång: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Roll:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos?.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Teknik &amp; lyssningstips</span>
+        <span class="k-ratio-chip">Fördjupning</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
 }
 });
