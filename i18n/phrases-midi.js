@@ -706,7 +706,7 @@ registerColocatedPhrases({
     ur: "نصف یا مکمل سُر کا فاصلہ چیک کریں اور یہ سُر دوبارہ آزمائیں۔",
     tr: "Yarım/tam ses adımını kontrol et ve bu notayı tekrar dene.",
     ar: "تحقّق من خطوة نصف الدرجة أو الدرجة الكاملة وجرّب هذه النغمة مجددًا.",
-    nl: "Controleer de halve of hele toonsafstand en probeer deze noot opnieuw."
+    nl: "Controleer de halve of hele toonafstand en probeer deze noot opnieuw."
   },
   "Starte auf {root} und spiele alle {n} Töne aufwärts.": {
     fr: "Commence sur {root} et joue les {n} notes en montant.",
@@ -1906,7 +1906,7 @@ registerColocatedPhrases({
     ur: "بائیں جانب دونوں اسٹافز کو اپنے کی بورڈ پر بجائیں:",
     tr: "Soldaki her iki porteyi orgunda çal:",
     ar: "اعزف المدرّجين على اليسار على الكيبورد:",
-    nl: "Speel beide balken links op je toetsenbord:"
+    nl: "Speel beide balken links op je keyboard:"
   },
   "Alle Töne links auf der Klaviatur antippen:": {
     fr: "Appuie sur toutes les notes à gauche sur le clavier :",

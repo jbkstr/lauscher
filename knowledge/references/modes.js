@@ -193,7 +193,7 @@ registerRenderers("modes", {
       </div>
       <h4>Wat zijn modi precies?</h4>
       <p>
-        Een <strong>modus</strong> ontstaat wanneer je precies dezelfde verzameling tonen gebruikt, maar een andere noot als rustpunt en <strong>thuisbasis (tonica)</strong> kiest. Blijf je strikt op de witte pianotoetsen (de tonen van C majeur), dan levert elke begintoon een eigen patroon van hele en halve toonsafstanden op: begin op <code>D</code> voor <em>dorisch</em>, <code>E</code> voor <em>frygisch</em>, <code>F</code> voor <em>lydisch</em>, <code>G</code> voor <em>mixolydisch</em>, <code>A</code> voor <em>eolisch</em> of <code>B</code> voor <em>lokrisch</em>.
+        Een <strong>modus</strong> ontstaat wanneer je precies dezelfde verzameling tonen gebruikt, maar een andere noot als rustpunt en <strong>thuisbasis (tonica)</strong> kiest. Blijf je strikt op de witte pianotoetsen (de tonen van C majeur), dan levert elke begintoon een eigen patroon van hele en halve toonafstanden op: begin op <code>D</code> voor <em>dorisch</em>, <code>E</code> voor <em>frygisch</em>, <code>F</code> voor <em>lydisch</em>, <code>G</code> voor <em>mixolydisch</em>, <code>A</code> voor <em>eolisch</em> of <code>B</code> voor <em>lokrisch</em>.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

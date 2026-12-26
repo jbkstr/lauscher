@@ -11,7 +11,7 @@ registerArticle({
     "fr": "Le système numérique de Nashville",
     "es": "El sistema numérico de Nashville",
     "it": "Il sistema numerico di Nashville",
-    "nl": "Het Nashville-nummersysteem",
+    "nl": "Het Nashville-cijfersysteem",
     "pl": "System liczbowy Nashville",
     "tr": "Nashville Sayı Sistemi",
     "uk": "Система цифр Нешвілла",

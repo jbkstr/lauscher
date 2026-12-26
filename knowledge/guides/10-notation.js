@@ -271,7 +271,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     nl: `
       <h3>Noten lezen</h3>
       <ul class="article-steps-list">
-        <li><strong>Losse noten:</strong> In de <strong>Vioolsleutel</strong>, <strong>Bassleutel</strong>, <strong>Altsleutel</strong>, <strong>Tenorsleutel</strong>, <strong>Gemengde sleutels</strong> (wisselt elke 3 noten met een kleine sleutelaanduiding) en het tweeregelige <strong>Dubbele notensysteem</strong> (viool- + bassleutel verbonden door een piano-accolade) markeert de meest linkse strook de doelnoot. Speel deze op het klavier hieronder om het juiste octaaf te horen en door te gaan.</li>
+        <li><strong>Losse noten:</strong> In de <strong>Vioolsleutel</strong>, <strong>Bassleutel</strong>, <strong>Altsleutel</strong>, <strong>Tenorsleutel</strong>, <strong>Gemengde sleutels</strong> (wisselt elke 3 noten met een kleine sleutelaanduiding) en de tweeregelige <strong>Dubbele notenbalk</strong> (viool- + bassleutel verbonden door een piano-accolade) markeert de meest linkse strook de doelnoot. Speel deze op het klavier hieronder om het juiste octaaf te horen en door te gaan.</li>
         <li><strong>Akkoorden lezen:</strong> Gestapelde drieklanken en septiemakkoorden verschijnen op de notenbalk. In plaats van losse toetsen kies je passende <strong>akkoordsymbool-tegels</strong> (bijv. <code>E, Em, E7, Esus4</code>): Niveau 1 (Drieklanken in vioolsleutel), Niveau 2 (Drieklanken in bassleutel), Niveau 3 (Omkeringen in beide sleutels) en Niveau 4 (Alle typen &amp; septiemakkoorden).</li>
         <li><strong>Intervallen lezen:</strong> Melodische noten staan naast elkaar, harmonische noten boven elkaar. Tel beide noten mee. Vanaf niveau 3 benoem je ook de hoedanigheid. Willekeurige toonsoorten wisselen na acht paren.</li>
         <li><strong>Van blad lezen met voortekens:</strong> Lees hele frasen met kruisen of mollen aan het begin van de notenbalk.</li>
@@ -287,7 +287,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <h3>Dictees</h3>
       <ul class="article-steps-list">
-        <li><strong>Melodiegaten:</strong> Luister naar de hele melodie, kies een lege plek en tik de toonhoogte op de notenbalk. Het ritme is gegeven.</li>
+        <li><strong>Open plekken in melodie:</strong> Luister naar de hele melodie, kies een lege plek en tik de toonhoogte op de notenbalk. Het ritme is gegeven.</li>
         <li><strong>Ritme noteren:</strong> Schrijf elke maat vrij op de ritmeregel, met nootwaarden, rusten, punteringen, overbindingen en triolen.</li>
         <li><strong>Vrij melodiedictee:</strong> Kies een nootwaarde en tik de toonhoogte op de notenbalk. Hier noteer je zowel het ritme als de noten zelf.</li>
         <li><strong>Tweestemmig dictee:</strong> Twee stemmen klinken samen. Eerst noteer je er één, later allebei.</li>
@@ -298,7 +298,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>Toonsoort bepalen:</strong> Lees de toonsoort af aan de voortekens. Dezelfde voortekening kan voor majeur of mineur staan.</li>
         <li><strong>Toonladder herkennen:</strong> De halve tonen verraden het type.</li>
         <li><strong>Maatsoort lezen:</strong> Elke haak markeert één tel. Zo heeft 2/2 (alla breve) twee tellen van een halve noot en 4/4 vier tellen van een kwartnoot.</li>
-        <li><strong>Symbolen &amp; aanwijzingen:</strong> Dynamiek, tempo, articulatie, versieringen en navigatietekens zoals <strong>Segno</strong> en <strong>Coda</strong>. Om ze op te zoeken open je <strong>Voordrachtstekens &amp; symbolen</strong> in de kennishub, met audiovoorbeelden.</li>
+        <li><strong>Symbolen &amp; speelaanwijzingen:</strong> Dynamiek, tempo, articulatie, versieringen en navigatietekens zoals <strong>Segno</strong> en <strong>Coda</strong>. Om ze op te zoeken open je <strong>Voordrachtstekens &amp; symbolen</strong> in de kennishub, met audiovoorbeelden.</li>
         <li><strong>Tabulatuur:</strong> Lees cijfers en akkoorden voor gitaar en bas, plaats vingerzettingen en noteer frasen op gehoor. Hiervoor zijn aparte handleidingen beschikbaar.</li>
       </ul>
 

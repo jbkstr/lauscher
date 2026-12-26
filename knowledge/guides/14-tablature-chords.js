@@ -22,7 +22,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "fr": "Comment fonctionne « Accords en tablature »",
     "es": "Cómo funciona «Acordes en tablatura»",
     "it": "Come funziona «Accordi in tablatura»",
-    "nl": "Zo werkt “Akkoorden in tabs”",
+    "nl": "Zo werkt “Akkoorden in tab”",
     "pl": "Jak działają „Akordy w tabulaturze”",
     "tr": "“Tabda akorlar” nasıl işler?",
     "uk": "Як працюють «Акорди в табулатурі»",

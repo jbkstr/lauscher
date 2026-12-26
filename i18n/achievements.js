@@ -96,7 +96,7 @@ const ACHIEVEMENTS_I18N = {
       fr: "Tu as ouvert 3 outils musicaux différents (ex. Métronome, Accordeur, Manche).",
       es: "Has abierto 3 herramientas musicales distintas (ej. Metrónomo, Afinador, Mástil).",
       it: "Hai aperto 3 strumenti diversi (es. Metronomo, Accordatore, Tastiera).",
-      nl: "3 verschillende muziektools geopend (bijv. metronoom, stemapparaat, gitaarhals).",
+      nl: "3 verschillende muziektools geopend (bijv. metronoom, stemapparaat, toets).",
       pl: "Otwarto 3 różne narzędzia muzyczne (np. Metronom, Stroik, Gryf).",
       uk: "Відкрито 3 різні музичні інструменти (напр. Метроном, Тюнер, Гриф).",
       ur: "3 مختلف میوزک ٹولز استعمال کیے (مثلاً میٹرونوم، ٹیونر، گٹار بورڈ)۔",

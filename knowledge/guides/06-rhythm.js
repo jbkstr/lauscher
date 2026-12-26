@@ -132,17 +132,17 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <h3>De oefeningen in vogelvlucht</h3>
       <ul class="article-steps-list">
         <li><strong>Maatsoort &amp; metrum:</strong> Luister naar twee maten percussie (met een geaccentueerde tel <code>1</code>) en onderscheid <code>4/4</code> &amp; <code>3/4</code> (niveau 1), <code>2/4</code> &amp; <code>6/8</code> (niveau 2) en onregelmatige maatsoorten <code>5/4</code> &amp; <code>7/8</code> (niveau 3). Gebruik <strong>Kwartpuls</strong> op elk moment als neutraal referentiepunt.</li>
-        <li><strong>Ritmedictée:</strong> Na één maat voortellen klinkt een ritme op de clave. Tot en met niveau 4 los je één patroon tel voor tel op, van kwartnoten, achtsten &amp; rusten via offbeats &amp; triolen tot zestiende noten en syncopen. Vanaf niveau 5 hoor je meerdere maten en kies je bij elke maat de juiste notatie. <strong>Metronoom (1–4)</strong>, <strong>Tel herhalen</strong> of <strong>Maat herhalen</strong> en <strong>Automatisch volgende</strong> helpen je verder.</li>
+        <li><strong>Ritmedictee:</strong> Na één maat voortellen klinkt een ritme op de clave. Tot en met niveau 4 los je één patroon tel voor tel op, van kwartnoten, achtsten &amp; rusten via offbeats &amp; triolen tot zestiende noten en syncopen. Vanaf niveau 5 hoor je meerdere maten en kies je bij elke maat de juiste notatie. <strong>Metronoom (1–4)</strong>, <strong>Tel herhalen</strong> of <strong>Maat herhalen</strong> en <strong>Automatisch volgende</strong> helpen je verder.</li>
         <li><strong>Puls en echo:</strong> Tik mee met de puls totdat alle vakjes vol zijn. Later benoem je ook de maatsoort of herhaal je twee maten als echo.</li>
         <li><strong>Ritme natikken:</strong> Lauscher telt voor en speelt het patroon voor, daarna tik je het na op de <strong>Tap-pad</strong> (of <code>Spacebar</code>). <strong>Klik: Aan/Uit</strong> en <strong>Patroon afspelen</strong> helpen je op weg; op niveau 4 (<em>Blinde modus</em>) valt de klik weg tijdens jouw beurt.</li>
-        <li><strong>Ritmes van blad tappen:</strong> Hier is geen audiovoorbeeld. Lees het ritme rechtstreeks van de notenbalk af en tik het na 1 maat voortellen mee met de metronoom (niveau 4: <em>Zonder metronoom</em>).</li>
+        <li><strong>Ritmes van blad tikken:</strong> Hier is geen audiovoorbeeld. Lees het ritme rechtstreeks van de notenbalk af en tik het na 1 maat voortellen mee met de metronoom (niveau 4: <em>Zonder metronoom</em>).</li>
         <li><strong>Tijdlijn:</strong> Na het tappen zie je bij elke tel of deze <code>exact</code>, <code>close</code>, <code>missed</code> of <code>extra</code> was.</li>
-        <li><strong>Groove, accenten &amp; micro-timing:</strong> Niveau 1 herkent <em>groovestijlen</em> (mars, backbeat, syncope, swing, 3 tegen 2), niveau 2 zoekt het <em>offbeat cowbell-accent</em> (<code>1</code>–<code>4+</code>), niveau 3 traint <em>micro-timing (±55 ms)</em> en niveau 4 <em>pro-timing (±28 ms)</em> (te vroeg / gehaast, strak in the pocket of laid-back).</li>
+        <li><strong>Groove, accenten &amp; microtiming:</strong> Niveau 1 herkent <em>groovestijlen</em> (mars, backbeat, syncope, swing, 3 tegen 2), niveau 2 zoekt het <em>offbeat cowbell-accent</em> (<code>1</code>–<code>4+</code>), niveau 3 traint <em>microtiming (±55 ms)</em> en niveau 4 <em>pro-timing (±28 ms)</em> (te vroeg / gehaast, strak in the pocket of laid-back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Oefentips &amp; categorie-examen</h4>
-        <p>Begin bij <strong>Ritme natikken</strong> met de <strong>klik AAN</strong> rond 80–95 BPM en zet linksonder zo nodig <strong>Automatisch volgende</strong> aan. Zodra je interne klok stevig zit, waag je je aan de <strong>Blinde modus</strong>, <strong>Ritmes van blad tappen zonder metronoom</strong>, <strong>Alleen luisteren</strong> of het <strong>Categorie-examen</strong>.</p>
+        <p>Begin bij <strong>Ritme natikken</strong> met de <strong>klik AAN</strong> rond 80–95 BPM en zet linksonder zo nodig <strong>Automatisch volgende</strong> aan. Zodra je interne klok stevig zit, waag je je aan de <strong>Blinde modus</strong>, <strong>Ritmes van blad tikken zonder metronoom</strong>, <strong>Alleen luisteren</strong> of het <strong>Categorie-examen</strong>.</p>
       </div>
     `,
     pl: `
