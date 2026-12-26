@@ -4,21 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 122 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 123 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
 | 26.12.2026 | Account 1 | Schrift auf allen Hauptknöpfen (`.btn-primary-action`) steht mittig, zum Beispiel bei „Etappe öffnen“, „Gezielt üben“ und „Prüfung starten“ | [122](https://github.com/jbkstr/lauscher/pull/122) |
 | 26.12.2026 | Account 1 | Sync nach iOS und Android kopiert jetzt jeden Schriftordner unter `css/fonts/`, vorher fehlte die griechische Schrift in beiden Apps | [121](https://github.com/jbkstr/lauscher/pull/121) |
 | 26.12.2026 | Account 1 | Griechisch als 14. Sprache mit allen App- und Wissenstexten, griechischen Zeichen in der App-Schrift und eigenen Merksprüchen. „Solfège“ als Überschrift ist jetzt in allen Sprachen übersetzt, `glossary.py --audit` kennt griechische Großschreibung | [120](https://github.com/jbkstr/lauscher/pull/120) |
 | 26.12.2026 | Gemini | Roh-Screenshot-Bibliothek 3.0 (`scripts/capture-screenshots.py`): 34 kuratierte Shots (inkl. Rauchglas-Scroll, Ambient-Glasmenü, Zweistimmdiktat, Klavier-Groove-Artikel, Glaspillen-Suche, Einstellungen teilen & repariertes „Griffe setzen“ mit `×`), Galerie-Upgrade mit Hell/Dunkel, Filtern & Vergleichs-Lightbox; altes `scripts/build-store-graphics.py` für Neuaufbau entfernt | [119](https://github.com/jbkstr/lauscher/pull/119) |
-| 26.12.2026 | Codex | Startseite mit Lauschebär links und Sprechblase rechts, Wechselpfeil unten rechts. Tastaturreihenfolge und Notenrichtung angepasst, Anordnung für Arabisch und Urdu gespiegelt | [118](https://github.com/jbkstr/lauscher/pull/118) |
 
 ## Gerade in Arbeit
 
-- **Pull Requests automatisch prüfen, README, Lizenzdatei** (Account 1, Zweig `claude/project-thread-lh2ee1`). Fertig: `.github/workflows/check.yml`, `LICENSE.md` (DE+EN, alle Rechte vorbehalten), README aufgefrischt. Fehlt: Pull Request nach Freigabe, danach „Projekt-Check“ in den GitHub-Einstellungen zur Pflicht für `main` machen.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
