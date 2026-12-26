@@ -4,24 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 103 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 104 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Schwedisch (`sv`, Svenska) als 12. Sprache für App, Übungen und Wissen, mit Musikdidaktik-Prüfung | [104](https://github.com/jbkstr/lauscher/pull/104) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`): Musikdidaktik-Check, Rechtschreib- & Guide-Abgleich mit UI-Kacheln | [103](https://github.com/jbkstr/lauscher/pull/103) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`, Nederlands) als 11. Sprache für App, Übungen und Wissen ergänzt | [102](https://github.com/jbkstr/lauscher/pull/102) |
 | 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
 | 25.12.2026 | Account 1 | Release `0.63.0-beta` (Build 82) | [100](https://github.com/jbkstr/lauscher/pull/100) |
-| 25.12.2026 | Account 1 | Glas-Design für Kopfzeile, Umschalter, Suchfelder und Auswahlmenüs in Übungen | [99](https://github.com/jbkstr/lauscher/pull/99) |
 
 ## Gerade in Arbeit
 
-**Schwedisch (`sv`) als 12. Sprache** · Account 1 · Zweig `claude/project-thread-cxc0fl`
-
-- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (Standard B/B♭, im Wissen B/Bess, H/B wählbar), komplettes Wissen, Musikdidaktik-Prüfung, Pakete, Browser-Prüfung
-- Fehlt: Pull Request nach Freigabe
+Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
