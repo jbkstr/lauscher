@@ -377,9 +377,7 @@ function getWhySoundFrequencyDiff(targetHz, chosenHz) {
 function getWhySoundBeatDiff(beats) {
   if (beats === 0.5) return tr("Abstand: ein halber Schlag.", "Distance: half a beat.");
   if (beats === 1) return tr("Abstand: ein Schlag.", "Distance: one beat.");
-  return Number.isInteger(beats)
-    ? tf("Abstand: {n} Schläge.", "Distance: {n} beats.", { n: beats })
-    : tf("Abstand: {n} und ein halber Schlag.", "Distance: {n} and a half beats.", { n: Math.floor(beats) });
+  return tf("Abstand: {n} Schläge.", "Distance: {n} beats.", { n: Number.isInteger(beats) ? beats : `${Math.floor(beats)}½` });
 }
 
 /** Ein Satz unter den beiden Karten. Leer, wo die Karten für sich sprechen. */

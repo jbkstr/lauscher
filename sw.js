@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.63.0-beta-b82-87eceded3666";
+const CACHE_NAME = "lauscher-0.63.0-beta-b82-405cdbe8d48d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -293,7 +293,7 @@ const PRECACHE_KEYS = {
   "./js/explorer.js": "./js/explorer.js?h=c045e002a6ce",
   "./js/settings-share.js": "./js/settings-share.js?h=332e0653aee1",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=145af43acd98",
-  "./js/why-sound.js": "./js/why-sound.js?h=4be7e3cb3812",
+  "./js/why-sound.js": "./js/why-sound.js?h=0429c81dd61c",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
   "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
