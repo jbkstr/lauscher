@@ -345,7 +345,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>3. Feil:</strong> Du får vite hvilket tegn valget ditt hører til, og kan prøve én gang til. Begge kommer tilbake senere.</li>
       </ul>
 
-      <h3>Trinn 1: Grunntegn</h3>
+      <h3>Nivå 1: Grunntegn</h3>
       <ul class="article-steps-list">
         <li><strong>Åpen streng</strong> <code>0</code>: Du spiller strengen uten å trykke den ned.</li>
         <li><strong>Dempet tone</strong> <code>x</code>: Grepshånden bare berører strengen. Det klikker, uten klar tone.</li>
@@ -357,7 +357,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Vibrato</strong> <code>7~</code>: Grepsfingeren beveger strengen lett, så tonen dirrer.</li>
       </ul>
 
-      <h3>Trinn 2: Flere tegn</h3>
+      <h3>Nivå 2: Flere tegn</h3>
       <ul class="article-steps-list">
         <li><strong>Halvtone-bend</strong> <code>7b8</code>: Pilen bærer ½. Du bender én halvtone opp, så langt som ett bånd.</li>
         <li><strong>Heltone-bend</strong> <code>7b9</code>: Pilen bærer «full». Du bender én heltone opp, så langt som to bånd.</li>
@@ -372,12 +372,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Tall i parentes</strong> <code>(5)</code>: Tonen klinger bare videre, eller du spiller den svakt. Hva som menes, står i tegnforklaringen.</li>
       </ul>
 
-      <h3>Trinn 3: Etter gehør</h3>
+      <h3>Nivå 3: Etter gehør</h3>
       <ul class="article-steps-list">
         <li><strong>Lytte:</strong> Denne gangen hører du spillemåten og leter etter riktig tegn. Alle fire svar begynner på samme bånd.</li>
         <li><strong>To toner:</strong> Ved hammer-on hopper den andre tonen opp uten anslag, ved slide glir den bånd for bånd, ved bend stiger den uten trinn.</li>
         <li><strong>Én tone:</strong> Blir den stående, dirrer den, eller stiger den med ett eller to bånd?</li>
-        <li><strong>Sammenligne:</strong> Etter en feil spiller du av begge lydene med <strong>Ditt valg</strong> og <strong>Søkt</strong>.</li>
+        <li><strong>Sammenligne:</strong> Etter en feil spiller du av begge lydene med <strong>Ditt valg</strong> og <strong>Fasit</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">

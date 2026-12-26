@@ -12,7 +12,7 @@ registerArticle({
     "es": "El efecto escalofrío: subdominante menor iv → I",
     "it": "L’effetto brivido: sottodominante minore iv → I",
     "nl": "De kippenveltruc: mineur-subdominant (iv → I)",
-    "no": "Gåsehudtrikset: Mollsubdominante (iv → I)",
+    "no": "Gåsehudtrikset: Mollsubdominant (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
@@ -241,12 +241,12 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoniske farger</span>
         <h2>Pophistoriens vakreste akkordskifte?</h2>
         <p class="article-lead">
-          Se for deg en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominante <strong>IV</strong>) – og plutselig farges himmelen gyllen og vemodig et lite øyeblikk før solen bryter gjennom igjen.
+          Se for deg en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og plutselig farges himmelen gyllen og vemodig et lite øyeblikk før solen bryter gjennom igjen.
         </p>
 
         <h3>Hva skjer i IV → iv → I?</h3>
         <p>
-          I C-dur er subdominanten en <strong>F-dur-treklang (F – A – C)</strong>. Hvis vi nå senker den midterste tonen <strong>A</strong> med én halvtone ned til <strong>A♭</strong>, blir den til <strong>F-moll (iv)</strong>. Denne tonen <strong>A♭</strong> er «lånt» fra C-moll og glir deretter silkemykt videre ned til <strong>G</strong> i C-dur-akkorden (<strong>A → A♭ → G</strong>).
+          I C-dur er subdominanten en <strong>F-dur-treklang (F – A – C)</strong>. Hvis vi nå senker den midterste tonen <strong>A</strong> med én halvtone ned til <strong>Ass</strong>, blir den til <strong>F-moll (iv)</strong>. Denne tonen <strong>Ass</strong> er «lånt» fra C-moll og glir deretter silkemykt videre ned til <strong>G</strong> i C-dur-akkorden (<strong>A → Ass → G</strong>).
         </p>
 
         <div class="article-highlight-box">

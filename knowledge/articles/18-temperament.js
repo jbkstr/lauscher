@@ -27,7 +27,7 @@ registerArticle({
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
     "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
     "nl": "Reine en gelijkzwevende stemming, het komma van Pythagoras en wat “Sweetened” in het stemapparaat betekent",
-    "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i tuneren",
+    "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i stemmeapparatet",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
@@ -535,7 +535,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>Lyttesjekk: kommaet</h4>
-          <p>Først den vanlige C-en, deretter begge samtidig: C-en på slutten av tolv rene kvinter (hentet tilbake til utgangsoktaven) sammen med originalen. Svingningen er glippen som må forsvinne et sted i systemet.</p>
+          <p>Først den vanlige C-en, deretter begge samtidig: C-en på slutten av tolv rene kvinter (hentet tilbake til utgangsoktaven) sammen med originalen. Svevningen er glippen som må forsvinne et sted i systemet.</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
             <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvint-C + original-C</button>
@@ -545,7 +545,7 @@ registerArticle({
         <h3>Løsningen: alle halvtoner like store</h3>
         <p><strong>Likesvevende stemming</strong> fordeler kommaet rettferdig på alle tolv kvinter. Hver halvtone er nøyaktig like stor (100 cent). Konsekvensene:</p>
         <ul class="article-steps-list">
-          <li><strong>Kvinter:</strong> bare snaut 2 cent for små – praktisk talt rene. Du hører høyst en langsom sveving.</li>
+          <li><strong>Kvinter:</strong> bare snaut 2 cent for små – praktisk talt rene. Du hører høyst en langsom svevning.</li>
           <li><strong>Store terser:</strong> rundt 14 cent for store. Den som lytter nøye, merker en rask dirring i klangen.</li>
           <li><strong>Til gjengjeld:</strong> Hver toneart klinger like bra, og modulering eller transponering er grenseløst mulig.</li>
         </ul>
@@ -578,7 +578,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Hva tuneren har med dette å gjøre</h3>
+        <h3>Hva stemmeapparatet har med dette å gjøre</h3>
         <ul class="article-steps-list">
           <li><strong>Likesvevende:</strong> standardinnstillingen. Hver streng stemmes til sin likesvevende tonehøyde.</li>
           <li><strong>Sweetened (gitar, under «Intonasjon»):</strong> Båndene er satt etter likesvevende stemming, men når du griper, trekker strengespenning og fingertrykk mange toner litt opp. Sweetened-stemmingen stemmer derfor de fleste strengene 0,5 til drøyt 2 cent dypere, mens H-strengen forblir referansen. Åpne akkorder i første posisjon klinger dermed rundere.</li>
@@ -586,7 +586,7 @@ registerArticle({
           <li><strong>Kammertone:</strong> 440 Hz for A er internasjonal standard. Mange orkestre stemmer litt høyere til 442 eller 443 Hz, barokkensembler ofte dypere til 415 Hz. I tuneren stiller du inn verdien med A-kontrollen.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Åpne tuner →</button>
+          <button class="btn-tool" data-open-tuner>Åpne stemmeapparat →</button>
         </div>
       </div>
     `,

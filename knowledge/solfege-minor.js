@@ -440,7 +440,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "es": "Suave, modal, sin presión de sensible",
       "it": "Morbido, modale, senza spinta di sensibile",
       "nl": "Zacht, modaal, zonder leidtoondruk",
-      "no": "Myk, modal, uten leietonepress",
+      "no": "Myk, modal, uten ledetonepress",
       "pl": "Miękki, modalny, bez napięcia dźwięku prowadzącego",
       "tr": "Yumuşak, modal, yeden baskısı yok",
       "uk": "М’який, модальний, без тиску вступного тону",

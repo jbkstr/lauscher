@@ -343,7 +343,7 @@ function syncWhySoundButton(ex) {
 function renderWhySoundCardHtml(card, role) {
   const isTarget = role === "target";
   const tag = isTarget
-    ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", nl: "Gezocht", no: "Søkt", pl: "Szukane", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب", sv: "Rätt svar" })
+    ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", nl: "Gezocht", no: "Fasit", pl: "Szukane", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب", sv: "Rätt svar" })
     : tr("Deine Wahl", "Your pick", { fr: "Ton choix", es: "Tu elección", it: "La tua scelta", nl: "Jouw keuze", no: "Ditt valg", pl: "Twój wybór", tr: "Senin seçimin", uk: "Твій вибір", ur: "آپ کا انتخاب", ar: "اختيارك", sv: "Ditt val" });
   return `
     <article class="why-sound-card ${isTarget ? "is-target" : "is-chosen"}">

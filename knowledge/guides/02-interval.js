@@ -394,7 +394,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Melodiske intervaller (nedover)</h5>
-          <p>To toner klinger etter hverandre nedover: Takt 1 starter på en tilfeldig høyere utgangstone (leie <code>F♯4–F5</code>), takt 2 spør etter avstanden nedover – en klassisk lytteutfordring!</p>
+          <p>To toner klinger etter hverandre nedover: Takt 1 starter på en tilfeldig høyere utgangstone (leie <code>Fiss4–F5</code>), takt 2 spør etter avstanden nedover – en klassisk lytteutfordring!</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Harmoniske intervaller</h5>
@@ -410,7 +410,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <ul class="article-steps-list">
         <li><strong>Intonasjon:</strong> Over en holdt tone klinger en annen. Er den for lav, ren eller for høy?</li>
         <li><strong>Lese intervaller:</strong> To noter står i notesystemet. Velg det riktige intervallet.</li>
-        <li><strong>Treffe intervaller:</strong> Utgangstonen klinger, og du synger det viste intervallet. Lauscher lytter via mikrofonen.</li>
+        <li><strong>Syng intervaller:</strong> Utgangstonen klinger, og du synger det viste intervallet. Lauscher lytter via mikrofonen.</li>
         <li><strong>Spille intervaller:</strong> Spill det viste intervallet på keyboardet ditt eller på skjermklaviaturet.</li>
       </ul>
 
@@ -438,7 +438,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <div class="article-highlight-box">
         <h4>Synge med, sammenligne og prøve</h4>
-        <p>Knappen <strong>Syng med</strong> øverst (med valgfri nynnepause) hjelper stemmen din å kjenne avstanden. Nedenfor spiller <strong>Utgangstone</strong> alltid starttonen på nytt; etter en feil spiller <strong>Ditt valg</strong> og <strong>Fasit</strong> begge intervallene fra nøyaktig den samme utgangstonen og i samme retning. Med <strong>Loop</strong> gjentar du oppgaven i det uendelige (<strong>Auto-neste</strong> i innstillingene går rett til neste ved treff), med <strong>Bare lytt</strong> går gjennomgangen passivt med fasit – og <strong>kategoriprøven</strong> finnes for dur, moll, begge blandet, kromatisk, etter omfang og for din egen toneart.</p>
+        <p>Knappen <strong>Syng med</strong> øverst (med valgfri nynnepause) hjelper stemmen din å kjenne avstanden. Nedenfor spiller <strong>Utgangstone</strong> alltid starttonen på nytt; etter en feil spiller <strong>Ditt valg</strong> og <strong>Fasit</strong> begge intervallene fra nøyaktig den samme utgangstonen og i samme retning. Med <strong>Sløyfe</strong> gjentar du oppgaven i det uendelige (<strong>Auto-neste</strong> i innstillingene går rett til neste ved treff), med <strong>Bare lytt</strong> går gjennomgangen passivt med fasit – og <strong>kategoriprøven</strong> finnes for dur, moll, begge blandet, kromatisk, etter omfang og for din egen toneart.</p>
       </div>
     `,
     pl: `

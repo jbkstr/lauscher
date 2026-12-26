@@ -305,13 +305,13 @@ registerArticle({
             <strong>Takt 1 – Tonika (I):</strong> Alt begynner stabilt, klart og velkjent. Vi vet umiddelbart hvor vi hører hjemme.
           </li>
           <li>
-            <strong>Takt 2 – Dominante (V):</strong> Det oppstår vidde og et første fremoverdriv.
+            <strong>Takt 2 – Dominant (V):</strong> Det oppstår vidde og et første fremoverdriv.
           </li>
           <li>
             <strong>Takt 3 – Mollparallell (vi):</strong> Her skjer magien! I stedet for å gå tilbake til tonika svinger musikken av i en <em>skuffende kadens</em>. Plutselig blander en varm, litt vemodig følelse seg inn i låten.
           </li>
           <li>
-            <strong>Takt 4 – Subdominante (IV):</strong> Den fjerde takten løser ikke spørsmålet helt, men virker som et åpent innpust – perfekt for å hoppe sømløst rett tilbake til takt 1!
+            <strong>Takt 4 – Subdominant (IV):</strong> Den fjerde takten løser ikke spørsmålet helt, men virker som et åpent innpust – perfekt for å hoppe sømløst rett tilbake til takt 1!
           </li>
         </ul>
 

@@ -1208,7 +1208,7 @@ function renderKnowledgeRefIntonation(container) {
       fr: "Cents, battements, intonation juste & jeu d’ensemble",
       es: "Cents, batimientos, afinación justa y precisión en conjunto",
       it: "Cent, battimenti, intonazione giusta e precisione d’insieme", nl: "Cents, zwevingen, reine stemming & zuiver samenspel",
-      no: "Cent, svevinger, ren stemming & rent samspill",
+      no: "Cent, svevninger, ren stemming & rent samspill",
       pl: "Centy, dudnienia, strój czysty i precyzja w zespole",
       tr: "Cent, vurumlar, doğal akort ve toplulukta temiz entonasyon",
       uk: "Центи, биття, чистий стрій і точність в ансамблі",

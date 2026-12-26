@@ -509,7 +509,7 @@ registerRenderers("vocals", {
       </div>
       <h4>Hvorfor et a cappella-kor kan låte renere enn et piano</h4>
       <p>Pianoer er stemt i <strong>12-toners likesvevende stemming</strong>: de store tersene ligger omtrent 14 cent for høyt (nesten en sjuendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
-      <p>Uten akkompagnement tilpasser gode korstemmer seg intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor ters). Så snart en stor ters klikker på plass uten sveving, forsterker felles overtoner hverandre – og hele akkorden blomstrer plutselig fyldigere og klarere opp («barbershop ring»).</p>
+      <p>Uten akkompagnement tilpasser gode korstemmer seg intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor ters). Så snart en stor ters klikker på plass uten svevning, forsterker felles overtoner hverandre – og hele akkorden blomstrer plutselig fyldigere og klarere opp («barbershop ring»).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg opp stemme for stemme (bass → sop)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Fullt SATB-korakkord</button>

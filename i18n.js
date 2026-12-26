@@ -73,7 +73,7 @@ const APP_LANGUAGES = {
     code: "no",
     nativeName: "Norsk",
     defaultNotation: "de",
-    defaultIntervalNotation: "de",
+    defaultIntervalNotation: "intl",
     tagline: "Lytt litt nøyere.",
     htmlLang: "nb",
     available: true,

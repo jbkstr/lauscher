@@ -485,7 +485,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivå 2 – Septim og sus:</strong> I tillegg kvartforholdning (<code>sus4</code>), dominantseptimakkord (<code>7</code>), stor septimakkord (<code>maj7</code>) og mollseptimakkord (<code>m7</code>).</li>
         <li><strong>Nivå 3 – Utvidede firklanger:</strong> Med <code>sus2</code>, halvforminsket (<code>m7♭5</code>), helforminsket (<code>°7</code>) og moll-major-7 (<code>m(maj7)</code>).</li>
         <li><strong>Nivå 4 – Jazz og tilleggstoner:</strong> Alle 15 akkordtypene helt opp til fargerike jazzspenninger som <code>maj9</code>, <code>7♭9</code> og <code>7♯9</code>.</li>
-        <li><strong>Nivå 5 – Eksamensnær firstemmig:</strong> Dur, moll, forstørret, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur og moll med stor sekst (<code>6</code>, <code>m6</code>, sixte ajoutée) – i grunnstilling, firstemmig i trang leie mellom g og c³.</li>
+        <li><strong>Nivå 5 – Eksamensnær firstemmig:</strong> Dur, moll, forstørret, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur og moll med stor sekst (<code>6</code>, <code>m6</code>, sixte ajoutée) – i grunnstilling, firstemmig i tett leie mellom g og c³.</li>
       </ul>
 
       <h3>Vanskelighetsgrader: Akkordomvendinger</h3>
@@ -494,21 +494,21 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Nivå 2 – Dur og moll (3):</strong> Alle tre stillingene med både lyse dur- og myke molltreklanger.</li>
         <li><strong>Nivå 3 – Septimakkorder (4):</strong> Firstemmige septimakkorder (<code>7</code>, <code>maj7</code>, <code>m7</code>) inkludert 3. omvending med septimen i bassen (<code>Bass: 7</code>).</li>
         <li><strong>Nivå 4 – Dur, moll og forminsket (3):</strong> Nå også den forminskede treklangen. Forstørret er utelatt med hensikt: omvendingene dens klinger som andre forstørrede treklanger i grunnstilling.</li>
-        <li><strong>Nivå 5 – Firstemmig, trang leie:</strong> Bass pluss tre overstemmer innenfor én oktav; basstonen dobles.</li>
-        <li><strong>Nivå 6 – Firstemmig, vid leie:</strong> Overstemmene er spredt over mer enn én oktav – som i korsats.</li>
+        <li><strong>Nivå 5 – Firstemmig, tett leie:</strong> Bass pluss tre overstemmer innenfor én oktav; basstonen dobles.</li>
+        <li><strong>Nivå 6 – Firstemmig, spredt leie:</strong> Overstemmene er spredt over mer enn én oktav – som i korsats.</li>
       </ul>
 
       <h3>Vanskelighetsgrader: Akkordtype + stilling</h3>
       <ul class="article-steps-list">
         <li><strong>Nivå 1 – Treklanger:</strong> Dur, moll og forminsket i grunnstilling, 1. eller 2. omvending.</li>
-        <li><strong>Nivå 2 – Treklanger firstemmig:</strong> De samme akkordene i trang og vid leie.</li>
+        <li><strong>Nivå 2 – Treklanger firstemmig:</strong> De samme akkordene i tett og spredt leie.</li>
         <li><strong>Nivå 3 – Septimakkorder:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> og <code>ø7</code> inkludert 3. omvending.</li>
-        <li><strong>Nivå 4 – Tre- og firklanger:</strong> Alle sju akkordtypene blandet, i trang og vid leie.</li>
+        <li><strong>Nivå 4 – Tre- og firklanger:</strong> Alle sju akkordtypene blandet, i tett og spredt leie.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Tips til øvingsrunden din</h4>
-        <p>Knappen <strong>Grunntone</strong> spiller når som helst grunntonen til den aktuelle oppgaven; etter et feilforsøk hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge akkordene på samme grunntone, og ved omvendinger isolerer <strong>Hør basstone</strong> i tillegg den dypeste stemmen. Bruk også <strong>Loop</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</p>
+        <p>Knappen <strong>Grunntone</strong> spiller når som helst grunntonen til den aktuelle oppgaven; etter et feilforsøk hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge akkordene på samme grunntone, og ved omvendinger isolerer <strong>Hør basstone</strong> i tillegg den dypeste stemmen. Bruk også <strong>Sløyfe</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</p>
       </div>
     `,
     pl: `

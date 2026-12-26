@@ -198,10 +198,10 @@ registerArticle({
           <p>Start med å lytte til den første tonen og sjekk hvilken akkordtone frasen hviler på.</p>
         </div>
         <h3>Kromatiske tilnærmingstoner og synkoper</h3>
-        <p>For å nå en måltone på en mer spennende måte skyver man ofte inn en skalafremmed tone én halvtone under eller over rett før den – for eksempel F♯ før G eller E♭ før E. Samtidig liker jazzfraser å legge aksenter på lette taktdeler («og»-tellinger) og binde dem over til neste slag. Slike synkoper gir linjen fremdrift.</p>
+        <p>For å nå en måltone på en mer spennende måte skyver man ofte inn en skalafremmed tone én halvtone under eller over rett før den – for eksempel Fiss før G eller Ess før E. Samtidig liker jazzfraser å legge aksenter på lette taktdeler («og»-tellinger) og binde dem over til neste slag. Slike synkoper gir linjen fremdrift.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkope og kromatisk tilnærming</button>
         <h3>Frasering over ii–V–I</h3>
-        <p>I forbindelsen Dm7 – G7 – Cmaj7 skifter leietonene i halvtonetrinn: F-en (septimen i G7) faller direkte ned på E-en (tersen i Cmaj7). Hvis du følger akkordene først under diktat, gir mange måltoner seg nesten av seg selv.</p>
+        <p>I forbindelsen Dm7 – G7 – Cmaj7 skifter guide tones i halvtonetrinn: F-en (septimen i G7) faller direkte ned på E-en (tersen i Cmaj7). Hvis du følger akkordene først under diktat, gir mange måltoner seg nesten av seg selv.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rett frase over ii–V–I</button>
         <h3>Rette åttendedeler vs. swing – samme notasjon, annet spill</h3>
         <p>I jazz blir swing-åttendedeler nesten alltid notert som vanlige, rette åttendedeler. Først når man spiller, oppstår den typiske lang–kort-følelsen innenfor samme slag. Pauser, bindebuer, taktstreker og akkompagnementet beholder samtidig sin faste metriske plass.</p>

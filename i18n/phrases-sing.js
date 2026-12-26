@@ -54,7 +54,7 @@ registerColocatedPhrases({
     ar: "9 مستويات • مع الميكروفون",
     nl: "9 niveaus • met microfoon",
     sv: "9 nivåer • med mikrofon",
-    no: "9 trinn • med mikrofon"
+    no: "9 nivåer • med mikrofon"
   },
   "6 Stufen • mit Mikrofon": {
     fr: "6 niveaux • avec micro",
@@ -67,7 +67,7 @@ registerColocatedPhrases({
     ar: "6 مستويات • مع الميكروفون",
     nl: "6 niveaus • met microfoon",
     sv: "6 nivåer • med mikrofon",
-    no: "6 trinn • med mikrofon"
+    no: "6 nivåer • med mikrofon"
   },
   "Richtung:": {
     fr: "Direction :",
@@ -106,7 +106,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: الثلاثي",
     nl: "Niveau 1: Drieklank",
     sv: "Nivå 1: Treklang",
-    no: "Trinn 1: Treklang"
+    no: "Nivå 1: Treklang"
   },
   "Stufe 2: Untere Hälfte": {
     fr: "Niveau 2 : moitié inférieure",
@@ -119,7 +119,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: النصف السفلي",
     nl: "Niveau 2: Onderste helft",
     sv: "Nivå 2: Nedre halvan",
-    no: "Trinn 2: Nedre halvdel"
+    no: "Nivå 2: Nedre halvdel"
   },
   "Stufe 3: Obere Hälfte": {
     fr: "Niveau 3 : moitié supérieure",
@@ -132,7 +132,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: النصف العلوي",
     nl: "Niveau 3: Bovenste helft",
     sv: "Nivå 3: Övre halvan",
-    no: "Trinn 3: Øvre halvdel"
+    no: "Nivå 3: Øvre halvdel"
   },
   "Stufe 5: Moll-Tonleiter": {
     fr: "Niveau 5 : gamme mineure",
@@ -145,7 +145,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: السلم الصغير",
     nl: "Niveau 5: Mineurtoonladder",
     sv: "Nivå 5: Mollskala",
-    no: "Trinn 5: Mollskala"
+    no: "Nivå 5: Mollskala"
   },
   "Ziel anhören": {
     fr: "Écouter la cible",

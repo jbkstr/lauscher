@@ -137,14 +137,14 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <h3>Øvelsene i oversikt</h3>
       <ul class="article-steps-list">
         <li><strong>Gjenkjenne modus / skala:</strong> Etter den nøytrale <strong>ankerkvinten</strong> (grunntone + kvint uten ters) klinger den 8-toners skalaen oppover: Nivå 1 prøver de 4 grunnmodiene (<code>Jonisk, Eolisk, Dorisk, Miksolydisk</code>), nivå 2 alle de 7 kirketoneartene i <code>C</code> og nivå 3 alle 7 med vekslende grunntone.</li>
-        <li><strong>Karaktertone og klangfarge:</strong> Etter ankerkvinten fokuserer en kort vending på karaktertonen (<code>♯4</code> lydisk, <code>♭7</code> miksolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller leietonen <code>♯7</code> i <strong>harmonisk moll</strong>) – delt inn i nivå 1 (dur-modi), nivå 2 (moll-modi) og nivå 3 (alle 7 + harmonisk moll på frie grunntoner).</li>
+        <li><strong>Karaktertone og klangfarge:</strong> Etter ankerkvinten fokuserer en kort vending på karaktertonen (<code>♯4</code> lydisk, <code>♭7</code> miksolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledetonen <code>♯7</code> i <strong>harmonisk moll</strong>) – delt inn i nivå 1 (dur-modi), nivå 2 (moll-modi) og nivå 3 (alle 7 + harmonisk moll på frie grunntoner).</li>
         <li><strong>Modale kadenser og akkordpendler:</strong> Totakters pendelakkorder (f.eks. <code>i – IV</code> dorisk, <code>I – ♭VII</code> miksolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk) først over 4 standard akkordpendler i <code>C</code> (nivå 1) og deretter som alle 6 modale akkordpendler transponert (nivå 2). En akkordpendel er to akkorder som veksler om og om igjen, slik at fargen til moduset blir hørbar.</li>
         <li><strong>Spille skalaer og modi:</strong> Spill den viste skalaen trinn for trinn oppover, på keyboardet ditt eller på skjermklaviaturet. Etter dur og moll kommer kirketoneartene, deretter harmonisk og melodisk moll og pentatonikk.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Grunntoneflate, ankerkvint og sammenligning</h4>
-        <p>Sammenlign modi i starten parallelt fra <strong>samme grunntone</strong> (f.eks. <strong>C-jonisk</strong> mot <strong>C-miksolydisk</strong>). Med knappen <strong>«Grunntoneflate: På/Av»</strong> legger du en gjennomgående strykerflate under hver oppgave; et trykk på <strong>«Ankerkvint»</strong> (eller det venstre kortet) henter frem den nøytrale kvintrammen, og etter en feil hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge modiene over den samme grunntonen. Også <strong>Loop</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong> står klare.</p>
+        <p>Sammenlign modi i starten parallelt fra <strong>samme grunntone</strong> (f.eks. <strong>C-jonisk</strong> mot <strong>C-miksolydisk</strong>). Med knappen <strong>«Grunntoneflate: På/Av»</strong> legger du en gjennomgående strykerflate under hver oppgave; et trykk på <strong>«Ankerkvint»</strong> (eller det venstre kortet) henter frem den nøytrale kvintrammen, og etter en feil hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge modiene over den samme grunntonen. Også <strong>Sløyfe</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong> står klare.</p>
       </div>
     `,
     pl: `

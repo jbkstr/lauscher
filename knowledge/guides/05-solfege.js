@@ -220,7 +220,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>4. Tilbakemelding og oppløsning:</strong> En feil tangent markeres stille som feil, slik at toneforestillingen din holder seg stabil. Ved riktig tangent lyser den opp og spiller automatisk oppløsningen tilbake til tonika (<code>Do–Fa</code> nedover, <code>Sol–Ti/Te</code> oppover).</li>
       </ul>
 
-      <h3>Treffe trinn</h3>
+      <h3>Syng trinn</h3>
       <p>Her synger du selv: Etter kadensen vises et skalatrinn, og du treffer det med stemmen. Lauscher lytter via mikrofonen.</p>
 
       <h3>Dur, moll og egen toneart (nivåoppbygging)</h3>
@@ -235,7 +235,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Hjelpemidler, synge med, skrivemåte og prøve</h4>
-        <p>Øverst inviterer <strong>Syng med</strong> (valgfritt med nynnepause) til å synge etter tilbake til Do; rett ved siden av justerer du <strong>Tempo (BPM)</strong>. Over klaviaturet ligger <strong>toneartsknappen</strong> (spiller dur- eller moll-tonikaakkorden), <strong>Tonika (Do)</strong> og <strong>Tone på nytt</strong> klare. Nedenfor gjentar <strong>Loop-knappen</strong> måltonen hvert 3. sekund, og <strong>Bare lytt</strong> løser automatisk med oppløsning. Mellom <strong>stavelser</strong> og <strong>trinntall</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) samt <strong>Auto-neste</strong> veksler du i <strong>App-innstillinger</strong> – og <strong>kategoriprøven</strong> tester dur, moll, halvdeler, dur og moll vekselvis samt din egen toneart.</p>
+        <p>Øverst inviterer <strong>Syng med</strong> (valgfritt med nynnepause) til å synge etter tilbake til Do; rett ved siden av justerer du <strong>Tempo (BPM)</strong>. Over klaviaturet ligger <strong>toneartsknappen</strong> (spiller dur- eller moll-tonikaakkorden), <strong>Tonika (Do)</strong> og <strong>Tone på nytt</strong> klare. Nedenfor gjentar <strong>Sløyfe-knappen</strong> måltonen hvert 3. sekund, og <strong>Bare lytt</strong> løser automatisk med oppløsning. Mellom <strong>stavelser</strong> og <strong>trinntall</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) samt <strong>Auto-neste</strong> veksler du i <strong>App-innstillinger</strong> – og <strong>kategoriprøven</strong> tester dur, moll, halvdeler, dur og moll vekselvis samt din egen toneart.</p>
       </div>
     `,
     pl: `

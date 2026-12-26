@@ -247,18 +247,18 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <li><strong>1. Lese:</strong> Scenen oppgir en tone eller akkord. Gripebrettet ligger som i taben, med den lyse strengen øverst.</li>
         <li><strong>2. Sette inn:</strong> Trykk på streng og bånd. Hver tone klinger. Ved akkorder gjør et andre trykk tonen om til en <strong>X</strong>: denne strengen spiller du ikke. Det tredje trykket tømmer feltet igjen. Et annet bånd på samme streng flytter fingeren.</li>
         <li><strong>3. Vurdere:</strong> Toner teller med én gang. Ved akkorder trykker du på <strong>Sjekk</strong> så snart grepet ditt er klart.</li>
-        <li><strong>4. Feil:</strong> Bare det som ikke passer blir markert. Med <strong>Søkt</strong> hører du hvordan akkorden skal låte. Med <strong>Neste</strong> får du se løsningen.</li>
+        <li><strong>4. Feil:</strong> Bare det som ikke passer blir markert. Med <strong>Fasit</strong> hører du hvordan akkorden skal låte. Med <strong>Neste</strong> får du se løsningen.</li>
       </ul>
 
-      <h3>De fem trinnene</h3>
+      <h3>De fem nivåene</h3>
       <ul class="article-steps-list">
-        <li><strong>Trinn 1, én tone:</strong> Stamtoner opptil 4. bånd. Ett riktig sted er nok, ringene viser deretter de øvrige.</li>
-        <li><strong>Trinn 2, alle steder:</strong> Alle tolv toner i utsnitt opptil 12. bånd. Her leter du opp hvert sted der tonen ligger.</li>
-        <li><strong>Trinn 3, åpne grep:</strong> Åtte akkorder med åpne strenger.</li>
-        <li><strong>Trinn 4, septimakkorder:</strong> Åtte åpne grep med septim.</li>
-        <li><strong>Trinn 5, barré og powerchords:</strong> Flyttbare former opptil 9. bånd, uten åpne strenger.</li>
+        <li><strong>Nivå 1, én tone:</strong> Stamtoner opptil 4. bånd. Ett riktig sted er nok, ringene viser deretter de øvrige.</li>
+        <li><strong>Nivå 2, alle steder:</strong> Alle tolv toner i utsnitt opptil 12. bånd. Her leter du opp hvert sted der tonen ligger.</li>
+        <li><strong>Nivå 3, åpne grep:</strong> Åtte akkorder med åpne strenger.</li>
+        <li><strong>Nivå 4, septimakkorder:</strong> Åtte åpne grep med septim.</li>
+        <li><strong>Nivå 5, barré og powerchords:</strong> Flyttbare former opptil 9. bånd, uten åpne strenger.</li>
       </ul>
-      <p>Trinn 1 og 2 finnes også for bass, akkordtrinnene bare for gitar.</p>
+      <p>Nivå 1 og 2 finnes også for bass, akkordnivåene bare for gitar.</p>
 
       <h3>Når et grep godkjennes</h3>
       <ul class="article-steps-list">

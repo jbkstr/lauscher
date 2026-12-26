@@ -269,12 +269,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       </ul>
       <p>Med <strong>Neste</strong> løser du oppgaven og ser hele taben.</p>
 
-      <h3>De fire trinnene</h3>
+      <h3>De fire nivåene</h3>
       <ul class="article-steps-list">
-        <li><strong>Trinn 1, kort frase:</strong> Tre eller fire toner. Den første står der allerede.</li>
-        <li><strong>Trinn 2, fem toner:</strong> Små melodier. Den første tonen står der allerede.</li>
-        <li><strong>Trinn 3, riff:</strong> Én takt. Rytmen står under linjene, du finner tonene. Fire stille fjerdedeler teller opp.</li>
-        <li><strong>Trinn 4, uten starttone:</strong> Melodier og riff der du også finner den første tonen selv.</li>
+        <li><strong>Nivå 1, kort frase:</strong> Tre eller fire toner. Den første står der allerede.</li>
+        <li><strong>Nivå 2, fem toner:</strong> Små melodier. Den første tonen står der allerede.</li>
+        <li><strong>Nivå 3, riff:</strong> Én takt. Rytmen står under linjene, du finner tonene. Fire stille fjerdedeler teller opp.</li>
+        <li><strong>Nivå 4, uten starttone:</strong> Melodier og riff der du også finner den første tonen selv.</li>
       </ul>
 
       <h3>Når en tone godkjennes</h3>

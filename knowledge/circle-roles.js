@@ -187,7 +187,7 @@ registerCircle({
       "V": "Dominant",
       "V7": "Dom. 7",
       "vi": "Parallellmoll",
-      "vii°": "Form. leietone"
+      "vii°": "Form. ledetone"
     },
     "minor": {
       "i": "Molltonika",

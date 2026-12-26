@@ -494,13 +494,13 @@ registerArticle({
           </div>
         </div>
 
-        <h3>1. Avklar stemming og Kapo</h3>
-        <p>Se først på starten av taben. Der står vanligvis stemmingen og hvilket bånd Kapoen sitter på. Klinger <strong>alt like langt</strong> for lyst eller for mørkt hos deg, er tallene trolig riktige og bare Kapo eller stemming mangler.</p>
+        <h3>1. Avklar stemming og kapo</h3>
+        <p>Se først på starten av taben. Der står vanligvis stemmingen og hvilket bånd kapoen sitter på. Klinger <strong>alt like langt</strong> for lyst eller for mørkt hos deg, er tallene trolig riktige og bare kapo eller stemming mangler.</p>
         <div class="article-highlight-box tab-example">
-          <h4>Samme grep, med og uten Kapo</h4>
-          <p>Med Kapo i 2. bånd klinger hele riffet én heltone lysere.</p>
+          <h4>Samme grep, med og uten kapo</h4>
+          <p>Med kapo i 2. bånd klinger hele riffet én heltone lysere.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Uten Kapo</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Uten kapo</span></button>
             <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Kapo i 2. bånd</span></button>
           </div>
         </div>

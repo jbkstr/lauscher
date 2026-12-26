@@ -17,7 +17,7 @@ registerCircle({
       "major": "G-dur",
       "minor": "e-moll",
       "enharmonic": "",
-      "acc": "1♯: Fiss (leietone til G)",
+      "acc": "1♯: Fiss (ledetone til G)",
       "trick": "Siste kryss (Fiss) + 1 halvtone opp = G-dur.",
       "vibe": "Åpen og klangrik på akustisk gitar, strykere og i folk/pop."
     },

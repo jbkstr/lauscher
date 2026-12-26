@@ -3019,7 +3019,7 @@ const NOTATION_TERMS_I18N = {
       es: "Barras de repetición (|: … :|): al llegar a :|, volver a |: (o al inicio de la obra si no hay apertura).",
       it: "Ritornello (|: … :|): arrivato a :|, si torna al segno |: (oppure all’inizio del brano).",
       nl: "Herhalingstekens (dubbele maatstreep met twee punten |: … :|): zodra je bij :| komt, spring je terug naar het openende |: (of helemaal naar het begin als dat er niet staat).",
-      no: "Repetisjonstegn (taktstrek med to prikker |: … :|): når du kommer til :|, hopp tilbake til |: (eller helt til starten hvis det ikke finnes noe åpningstegn).",
+      no: "Repetisjonstegn (taktstrek med to prikker |: … :|): når du kommer til :|, hopp tilbake til |: (eller helt til starten hvis det ikke finnes noe åpningstegn).",
       pl: "Znaki repetycji (|: … :|): po dojściu do :| wracasz do |: (lub na sam początek utworu).",
       uk: "Знаки репризи (|: … :|): дійшовши до :|, повертайся до |: (або на початок твору).",
       ur: "دہرانے کی علامت (|: … :|): :| پر پہنچ کر |: (یا دھن کے آغاز) پر واپس جانا۔",
@@ -4092,7 +4092,7 @@ const NOTATION_REF_UI_I18N = {
     de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", nl: "Articulatie & spel", no: "Artikulasjon & spill", pl: "Artykulacja i gra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف", sv: "Artikulation och spelsätt"
   },
   filterNavigation: {
-    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", no: "Form & forløp", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form"
+    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", no: "Forløp & form", pl: "Przebieg i forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form"
   },
   searchPlaceholder: {
     de: "Begriff oder Symbol suchen (z. B. Coda, sfz, rit., legato)…",
