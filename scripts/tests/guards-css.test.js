@@ -570,6 +570,43 @@ module.exports = (t) => {
       }
     }
   });
+
+  t.test("Bühnen-Sticker liegt über #exerciseModuleCard, Popovers und Hinweis-Blasen darüber", { tier: "fast", isolate: false }, () => {
+    const moduleCardZ = [];
+    let stageWrapperZ = null;
+    let popoverZ = null;
+    let hintBubbleZ = null;
+    cssLib.walk(tree(), (node) => {
+      if (node.type !== "rule") return;
+      const zDecl = (node.decls || []).find(d => d.prop === "z-index");
+      if (!zDecl) return;
+      const val = parseInt(zDecl.value, 10);
+      for (const rawSel of node.selectors) {
+        const sel = rawSel.trim();
+        // #exerciseModuleCard als Ziel-Element (nicht Nachfahre danach, kein .tutorial-spotlight)
+        if (/#exerciseModuleCard(?:[:.[#][^\s>+~]*)?$/.test(sel) && !/\.tutorial-spotlight\b/.test(sel)) {
+          if (zDecl.value.trim() !== "auto") moduleCardZ.push(`${node.file}:${zDecl.line} ${sel} { z-index: ${zDecl.value} }`);
+        }
+        if (/#viewExercise\s*>\s*\.stage-wrapper:has\([^)]*#centralStageCard/.test(sel) && Number.isFinite(val)) {
+          stageWrapperZ = val;
+        }
+        if (/^#exerciseModuleCard\s*>\s*\.module-inline-popover$/.test(sel) && Number.isFinite(val)) {
+          popoverZ = val;
+        }
+        if (/^\.modes-root-hint-bubble$/.test(sel) && Number.isFinite(val)) {
+          hintBubbleZ = val;
+        }
+      }
+    });
+    assert.deepStrictEqual(
+      moduleCardZ,
+      [],
+      "#exerciseModuleCard darf keinen eigenen z-index (Stacking Context) bekommen, sonst schneidet es den Bühnen-Sticker ab:\n  " + moduleCardZ.join("\n  ")
+    );
+    assert.ok(Number.isFinite(stageWrapperZ) && stageWrapperZ > 0, "Sticker-Ebene (.stage-wrapper) braucht positiven z-index");
+    assert.ok(Number.isFinite(popoverZ) && popoverZ > stageWrapperZ, `Popovers (${popoverZ}) müssen über dem Sticker (${stageWrapperZ}) liegen`);
+    assert.ok(Number.isFinite(hintBubbleZ) && hintBubbleZ > stageWrapperZ, `Hinweis-Blasen (${hintBubbleZ}) müssen über dem Sticker (${stageWrapperZ}) liegen`);
+  });
 };
 
 // Liest alle Top-Level-Regeln der Form :root, :root[data-theme="x"], :root[data-appearance="dark"] (und Kombinationen) und

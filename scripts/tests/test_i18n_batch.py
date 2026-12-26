@@ -34,12 +34,37 @@ const nested = `tr("raw", "raw") ${({
 tr(`static`, `static`);
 tr(`dynamic ${tr("F", "F")}`, "dynamic");
 tr("inline", "inline", {fr: `${`${1}`} )`, es: "", it: "", pl: "",
-    tr: "", uk: "", ur: "", ar: ""});
+    tr: "", uk: "", ur: "", ar: "", nl: "", no: "", sv: ""});
 tr("G", "G");
 ''', encoding="utf-8")
         payload = json.loads(self.command("extract"))
         self.assertEqual([item["key"] for item in payload["phrases"]],
                          ["A", "B", "C {n}", "D", "E", "static", "F", "G"])
+
+    def test_quote_translation_preserves_context(self):
+        path = self.root / "i18n/quotes.js"
+        path.write_text('''registerColocatedQuotes({
+  "hero.test": {
+    badge: "hero.listen",
+    modes: ["interval-melodic"],
+    de: "Hör mal",
+    en: "Listen",
+    fr: "Écoute"
+  }
+});''', encoding="utf-8")
+        args = ("extract", "--file", "i18n/quotes.js")
+        payload = json.loads(self.command(*args))
+        item, = payload["static"]
+        self.assertEqual(item["targetFile"], "i18n/quotes.js")
+        self.assertNotIn("fr", item["missing"])
+        item["translations"] = {lang: "Test" for lang in item["missing"]}
+        batch = self.root / "batch.json"
+        batch.write_text(json.dumps(payload), encoding="utf-8")
+        self.command("apply", str(batch), "--no-build")
+        self.assertIn("vollständig", self.command("status", *args[1:]))
+        source = path.read_text(encoding="utf-8")
+        for field in ('badge: "hero.listen"', 'modes: ["interval-melodic"]', 'fr: "Écoute"'):
+            self.assertIn(field, source)
 
     def test_achievement_status(self):
         (self.root / "i18n/achievements.js").write_text('''
@@ -50,8 +75,8 @@ const ACHIEVEMENTS_I18N = { badge: {
 ''', encoding="utf-8")
         status = self.command("status", "--file", "i18n/achievements.js")
         self.assertIn("i18n/achievements.js: 2", status)
-        self.assertIn("badge.title: es, it, pl, uk, ur, tr, ar", status)
-        self.assertIn("badge.desc: en, fr, es, it, pl, uk, ur, tr, ar", status)
+        self.assertIn("badge.title: es, it, nl, no, pl, uk, ur, tr, ar, sv", status)
+        self.assertIn("badge.desc: en, fr, es, it, nl, no, pl, uk, ur, tr, ar, sv", status)
         self.assertNotIn("vollständig", status)
         self.assertNotIn("badge.title", self.command("status", "--file", "app.js"))
 

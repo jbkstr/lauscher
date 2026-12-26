@@ -546,13 +546,6 @@ function applyHomeFreshStartSuggestion() {
 function renderHomeProfileGreeting() {
   applyHomeFreshStartSuggestion();
   state.updateQuickStartLabel();
-  rotateMascotSlot("heroMascotSvg", "idle", {
-    slot: "hero",
-    keepIfSameMood: state.currentView !== "home",
-    forceRotate: state.currentView === "home"
-  });
-
-  refreshCurrentQuoteLocalization();
   renderHomeQuickMixBar();
   syncHomeFocusHighlights();
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
@@ -3880,6 +3873,7 @@ function disarmProfileResetConfirm() {
 
 function resetUserProfile() {
   if (isHearingComparisonActive()) setModalVisibility(null);
+  state.heroQuoteContext = null;
   state.profile = createDefaultProfile();
   if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Schwächen-Gewichte sind mit dem neuen Profil leer; das Sitzungs-Gedächtnis ebenfalls leeren
@@ -4047,6 +4041,7 @@ function performFullAppReset() {
   state.streakState = { count: 0, activeNoticeMilestone: 0, scopeKey: null };
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
 
+  state.heroQuoteContext = null;
   state.profile = createDefaultProfile();
   if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
   // Wie beim Erststart: Hell/Dunkel des Systems übernehmen
@@ -4122,7 +4117,6 @@ function performFullAppReset() {
   if (typeof resetMetronomeStateToDefault === "function") resetMetronomeStateToDefault();
   state.updateQuickStartLabel();
   renderKnowledgeHub();
-  pickRandomQuote();
   generateExercise();
   // Damit ein Neustart mitten im Onboarding es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
   saveVisualPrefs(state.settings.appearance, state.settings.theme, "de", true, true, false);

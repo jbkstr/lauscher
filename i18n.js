@@ -246,25 +246,17 @@ function registerColocatedStatic(entries) {
   }
 }
 
-/**
- * Registriert ko-lokalisierte Startseiten-Zitate:
- * [ { weight?: number, de: { cat, text }, en: { cat, text }, fr: ..., es: ..., pl: ..., uk: ..., ur: ... }, ... ]
- */
-function registerColocatedQuotes(list) {
-  if (!Array.isArray(list)) return;
-  for (const item of list) {
-    if (!item || typeof item !== "object") continue;
-    const weight = Number(item.weight) > 0 ? Number(item.weight) : 1;
-    if (item.de) {
-      LAUSCHEBAER_QUOTES.push(weight !== 1 ? { ...item.de, weight } : item.de);
-    }
-    for (const [lang, q] of Object.entries(item)) {
-      if (lang === "de" || lang === "weight" || !q || typeof q !== "object") continue;
-      if (!LOCALIZED_TABLES_BY_LANG[lang]) LOCALIZED_TABLES_BY_LANG[lang] = {};
-      if (!Array.isArray(LOCALIZED_TABLES_BY_LANG[lang].quotes)) {
-        LOCALIZED_TABLES_BY_LANG[lang].quotes = [];
-      }
-      LOCALIZED_TABLES_BY_LANG[lang].quotes.push(q);
+/** Direkte Quellenregistrierung wie im Paketbau. Nur DE trägt die Auswahlregeln. */
+function registerColocatedQuotes(entries) {
+  for (const [id, item] of Object.entries(entries)) {
+    if (!item.badge) continue;
+    const label = entries[item.badge];
+    LAUSCHEBAER_QUOTES.push({ id, badge: item.badge, modes: item.modes, cat: label.de, text: item.de });
+    for (const lang of getAvailableLanguages()) {
+      if (lang === "de") continue;
+      const tables = LOCALIZED_TABLES_BY_LANG[lang] ||= {};
+      const quotes = tables.quotes ||= [];
+      quotes.push(item[lang] && label[lang] ? { cat: label[lang], text: item[lang] } : null);
     }
   }
 }
@@ -746,9 +738,9 @@ function localizeEntryByTable(base, tableName, key) {
   return patch ? { ...base, ...patch } : base;
 }
 
-function getLocalizedQuotes() {
-  if (getAppLanguage() === "de") return LAUSCHEBAER_QUOTES;
-  return getLocalizedTable("quotes") || LOCALIZED_TABLES_BY_LANG.en?.quotes || LAUSCHEBAER_QUOTES;
+function getLocalizedQuote(index) {
+  if (getAppLanguage() === "de") return LAUSCHEBAER_QUOTES[index];
+  return getLocalizedTable("quotes")?.[index] || LOCALIZED_TABLES_BY_LANG.en?.quotes?.[index] || LAUSCHEBAER_QUOTES[index];
 }
 
 function getLocalizedProfileRole(key) {

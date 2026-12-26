@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open-sounding chords, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
 
 **Improved**
+- On the Home screen the raccoon sits on the left edge of the practice card, facing a speech bubble above a curved line of notes. The layout mirrors for right-to-left languages. Short listening and practice tips follow the exercise shown. Tap the raccoon or the circular arrow at the bottom of the bubble for another thought. The app no longer inserts names or schedules recurring reminders about lessons.
 - The floating navigation bar and the playback controls in exercises and warm-ups now share a taller capsule with more room to tap.
 - The navigation bar softly refracts scrolling content at its edges while the icons stay sharp. Dark Folk has a deeper graphite background. Selected segments pick up the theme color, and volume sliders have a satin grip.
 - Compact exercise layouts leave room for answer keys and feedback on short screens. Rhythm dictation keeps beat labels available to screen readers in landscape. Notation examples in settings have stronger contrast and the Nashville matrix has larger tap targets.
@@ -21,6 +22,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "Listen again" and the other repeat buttons in the exercise introductions now show a clear circular arrow in the style of the other icons, with proper spacing to the text.
 
 **Fixed**
+- The Lauschebär sticker on the exercise stage now always sits above the task module card above it, so the card's bottom edge no longer clips or covers the sticker in portrait, tablet or landscape layouts, while open option menus and hint bubbles still appear above the sticker.
 - In Urdu, "chord" is now spelled کورڈ everywhere instead of the word for "card". Difficulty levels are always called لیول, the first note of an interval is no longer called the root, and spellings of cadence, drone, triad and tritone are consistent.
 - Milestones now have one name throughout the app in French, Spanish, Polish and Turkish. In the mix editor, "Exercise" is no longer called "exercise module" in eight languages.
 - The French texts now address you with the informal "tu" throughout. Before, about one in four of the texts that speak to you used "vous", including the first steps, many exercise hints and most of Knowledge.

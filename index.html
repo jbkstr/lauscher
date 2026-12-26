@@ -605,19 +605,33 @@
       
       <section class="hero-card">
         <div class="hero-top">
+          <svg class="hero-staff" viewBox="0 0 360 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroStaffInk">
+                <stop stop-color="var(--sage-strong)" stop-opacity="0"/>
+                <stop offset=".35" stop-color="var(--sage-strong)" stop-opacity=".45"/>
+                <stop offset="1" stop-color="var(--peach-strong)" stop-opacity=".24"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#heroStaffInk)" stroke-linecap="round" stroke-width="1.15">
+              <path d="M12 96 Q124 119 189 94 T294 82 Q333 93 367 55"/>
+              <path d="M12 100 Q124 125 192 99 T294 88 Q333 99 367 60"/>
+              <path d="M12 104 Q124 131 194 104 T294 94 Q333 105 367 65"/>
+            </g>
+            <g transform="translate(184 101) rotate(7)" fill="var(--peach-strong)">
+              <ellipse rx="4.3" ry="3" transform="rotate(-27)"/>
+              <path d="M3 -1v-15q5 3 6 6t-1 5q0-4-3-6V0Z"/>
+            </g>
+          </svg>
           <button id="heroMascotBtn" type="button" class="hero-mascot-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle" aria-label="Tippe für einen neuen Gedanken" data-i18n-aria="home.refreshQuoteTitle">
-            <div class="hero-mascot-avatar" id="heroMascotSvg"></div>
+            <span class="hero-mascot-avatar" id="heroMascotSvg" aria-hidden="true"></span>
           </button>
           <div class="hero-bubble">
-            <span id="quoteCategoryBadge" class="quote-badge">Willkommen</span>
-            <p id="heroQuoteText" class="hero-quote-text">
-              „Schön, dass du da bist! Heute entdecken wir, wie Musik Geschichten erzählt.“
-            </p>
-            <div class="hero-bubble-footer">
-              <button id="refreshQuoteBtn" type="button" class="hero-quote-new-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle">
-                <span data-i18n="home.newQuote">Neuer Gedanke</span><svg class="inline-glyph inline-glyph-after" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>
-              </button>
-            </div>
+            <span id="quoteCategoryBadge" class="quote-badge"></span>
+            <p id="heroQuoteText" class="hero-quote-text"></p>
+            <button id="refreshQuoteBtn" type="button" class="hero-quote-new-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle" aria-label="Neuer Gedanke" data-i18n-aria="home.newQuote">
+              <svg data-icon="ui-replay" width="16" height="16" aria-hidden="true"></svg>
+            </button>
           </div>
         </div>
 
