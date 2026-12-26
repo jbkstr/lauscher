@@ -655,7 +655,9 @@ main:focus,
   z-index: -1;
 }
 
-[dir="rtl"] .hero-staff {
+/* Nur die Linien spiegeln. Die Achtelnote behält den Hals rechts. */
+[dir="rtl"] .hero-staff > g[stroke] {
+  transform-origin: center;
   transform: scaleX(-1);
 }
 
@@ -692,6 +694,11 @@ main:focus,
 .hero-quote-new-btn:focus-visible {
   outline: 3px solid var(--sage-strong);
   outline-offset: 2px;
+}
+
+/* Den Ring um das Symbol legen, damit er die erste Textzeile frei lässt. */
+.hero-quote-new-btn:focus-visible {
+  outline-offset: -9px;
 }
 
 .hero-mascot-btn:active {

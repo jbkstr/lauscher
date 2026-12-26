@@ -2118,6 +2118,9 @@ runTest("Startseite: passende Gedanken ohne Druck, Wiederholung oder fremde Übu
       assert.ok(q.cat && q.text && !q.weight);
       for (const mode of q.modes || []) assert.ok(sb.getExerciseModeSpec(mode), mode);
     }
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      assert.ok(quotes.some(q => q.modes?.includes(mode)), "Kein passender Gedanke für " + mode);
+    }
     st.heroQuoteContext = null;
     sb.pickHeroQuote("interval-melodic", true);
     assert.equal(quotes[st.currentQuoteIndex].badge, "hero.welcome");
