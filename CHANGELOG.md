@@ -39,6 +39,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - In Urdu and Arabic, the arrows on buttons and links, for example "Next question" or the links to Knowledge, now point in the reading direction. The same goes for arrows between steps in instructions.
 - On very narrow phones, "Up next" on the learning path page now sits below the title, so long names no longer break in the middle of a word. On the Polish home page, the text below the suggested exercise is no longer cut off.
 - In Ukrainian, the listening comparison no longer shows two periods after the date.
+- The text on wide main buttons is now centered everywhere, for example "Open stage" for a shared learning path stage, "Practice Next" after an exam, "Start Exam" and "Keep practicing". It used to sit on the left.
 
 ## 0.63.0-beta (Build 82) – 2026-12-25
 

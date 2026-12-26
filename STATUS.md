@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Knopfschrift mittig** (Account 1, Zweig `claude/project-thread-4oqu9c`): `.btn-primary-action` setzt die Schrift jetzt überall in die Mitte, zum Beispiel bei „Etappe öffnen“ und „Gezielt üben“. Fertig und geprüft, es fehlt nur der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
