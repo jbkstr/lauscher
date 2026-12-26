@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Norwegian (`no`, Norsk / Bokmål) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 - Dutch (`nl`, Nederlands) is now available as the 11th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
 
 **Improved**

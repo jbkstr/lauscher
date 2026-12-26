@@ -12,6 +12,7 @@ registerArticle({
     "es": "Escuchar voicings de jazz",
     "it": "Ascoltare i voicing jazz",
     "nl": "Jazzvoicings horen",
+    "no": "Å høre jazzvoicinger",
     "pl": "Słyszenie voicingów jazzowych",
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
@@ -25,6 +26,7 @@ registerArticle({
     "es": "Cómo la tercera y la séptima moldean el sonido y cuándo importa la quinta",
     "it": "Come la terza e la settima plasmano il suono e quando conta la quinta",
     "nl": "Hoe terts en septiem de klank bepalen en wanneer de kwint telt",
+    "no": "Hvordan ters og septim preger klangen og når kvinten avgjør",
     "pl": "Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta",
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
@@ -38,6 +40,7 @@ registerArticle({
     "es": "Armonía de jazz",
     "it": "Armonia jazz",
     "nl": "Jazzharmonie",
+    "no": "Jazzharmonikk",
     "pl": "Harmonia jazzowa",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
@@ -170,6 +173,27 @@ registerArticle({
           <p>Pas die verminderde kwint maakt het halfverminderde akkoord hoorbaar.</p>
         </div>
         <p>Oefen maj9, 7♭9 en 7♯9 ook bij “Akkoorden (Gelijktijdig)” op niveau 4.</p>
+      </div>`,
+    no: `
+      <div class="article-body">
+        <h2>Én akkord, to leier</h2>
+        <p class="article-lead">En voicing er fordelingen av akkordtonene på stemmene. Hør på C7 to ganger. Grunntonen C blir værende i bassen. Hvilken tone vandrer oppover?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tett</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 åpen</button>
+          <p>Tersen E hopper én oktav opp. Nå ligger den lille septimen under tersen. Den heter B i norsk og tysk skrivemåte, internasjonalt B♭.</p>
+        </div>
+        <h3>Hva du kan utelate</h3>
+        <p>Begge eksemplene klarer seg uten kvinten G. Over C hører du allerede på den store tersen og den lille septimen at det er C7. Hever du septimen med én halvtone, oppstår Cmaj7. Med den store nonen D blir det Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 uten kvint</button>
+        <h3>Når én halvtone avgjør</h3>
+        <p>I de to neste klangene forblir grunntone, liten ters og liten septim like. Følg kvinten G mellom de andre tonene. I det andre eksempelet synker den med én halvtone.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Først den forminskede kvinten gjør den halvforminskede akkorden hørbar.</p>
+        </div>
+        <p>Øv også på maj9, 7♭9 og 7♯9 under «Akkorder (samtidig)» på nivå 4.</p>
       </div>`,
     pl: `
       <div class="article-body">

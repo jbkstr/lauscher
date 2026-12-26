@@ -12,6 +12,7 @@ registerArticle({
     "es": "Consonancia y disonancia: la danza de las ondas",
     "it": "Consonanza e dissonanza: la danza delle onde",
     "nl": "Consonantie & dissonantie: dansende geluidsgolven",
+    "no": "Konsonans og dissonans: Når lydbølger danser",
     "pl": "Konsonans i dysonans: taniec fal dźwiękowych",
     "tr": "Konsonans ve disonans: dalgaların dansı",
     "uk": "Консонанс і дисонанс: танець звукових хвиль",
@@ -25,6 +26,7 @@ registerArticle({
     "es": "De las proporciones numéricas sencillas a las bandas críticas del oído interno",
     "it": "Dai rapporti numerici semplici alle bande critiche dell’orecchio interno",
     "nl": "Van eenvoudige verhoudingen tot kritische bandbreedte en muzikale context",
+    "no": "Fra frekvensforhold og kritisk båndbredde til kontekstens magi",
     "pl": "Od prostych proporcji liczbowych do pasma krytycznego ucha i kontekstu",
     "tr": "Basit sayı oranlarından iç kulaktaki kritik bantlara",
     "uk": "Від простих числових відношень до критичної смуги слуху та контексту",
@@ -38,6 +40,7 @@ registerArticle({
     "es": "Física & acústica",
     "it": "Fisica & acustica",
     "nl": "Natuurkunde & akoestiek",
+    "no": "Fysikk og akustikk",
     "pl": "Fizyka i akustyka",
     "tr": "Fizik & akustik",
     "uk": "Фізика й акустика",
@@ -737,6 +740,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Geïsoleerd: C4 + B4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ In context: Cmaj7 (C–E–G–B)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Fysikk og psykoakustikk</span>
+        <h2>Dissonans betyr ikke «feil» – men spenning!</h2>
+        <p class="article-lead">
+          Ofte tenker man at <strong>konsonans</strong> betyr «pent» og <strong>dissonans</strong> betyr «feil». I virkeligheten er de to poler som i det hele tatt gjør musikk fortellende: Konsonans er <em>å lande og hvile</em>, mens dissonans er <em>oppbrudd, nerve og drivkraft</em> videre mot neste klang.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Kort lyttetest: Spenning trenger forløsning</h4>
+          <p>Hør først en akkordrekke som bare blir værende i ren ro – og rett ved siden av en forholdningsfriksjon som løses opp hjem:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Bare konsonans (statisk)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Med friksjon → oppløsning</button>
+          </div>
+        </div>
+
+        <h3>1. Ikke svart-hvitt: Spekteret i 4 trinn</h3>
+        <p>
+          Allerede Pytagoras oppdaget på den delte strengen: Jo mindre heltallene i et frekvensforhold er, desto sterkere smelter to toner sammen til én enhet. Musikkteorien skiller her mellom fire fine nyanser:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Perfekt konsonans (maksimal sammensmelting)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Oktav (2:1), ren kvint (3:2) og ren kvart (4:3): Så glatt og stabilt at man knapt hører to atskilte stemmer – ideelt for powerakkorder, åpne bordunklanger eller sluttakkorder.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktav (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kvint (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kvart (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Ufullkommen konsonans (varm og fargerik)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Stor og liten ters samt sekster: Akkurat nok selvstendighet til å gjøre dur- og mollfarger levende. Morsomt faktum: Tidlig i middelalderen ble terser regnet som dissonans – først i renessansen ble de selve kjernen i harmonikken!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Stor ters (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Liten ters (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Stor sekst (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Mild dissonans (mykt driv og flyt)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">Stor sekund og liten septim skaper en behagelig, bevegelig friksjon – uunnværlig i jazzseptimakkorder, blues og moderne ballader.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Stor sekund (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Liten septim (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Skarp dissonans (høy energi og ruhet)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">Liten sekund, stor septim og tritonus støter sammen med raske svevinger – som haien i Haisommer eller leietonen rett før forløsningen.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tritonus (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Stor septim (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Liten sekund (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Hva skjer biologisk i det indre øret?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellene for ulike frekvenser side om side. Ligger to toner for tett sammen (under ca. 15–20 % frekvensavstand), blir akkurat de samme hårcellene overbelastet samtidig – vi opplever en ru dirring («ruhet»).</li>
+          <li><strong>Basseffekten (Lower Interval Limit):</strong> I den dype bassen kommer hertz-avstandene ekstremt tett! Mellom <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er det bare 17 Hz – den ellers «vennlige» store tersen havner der i det samme kritiske båndet og begynner å grøte seg til. I mellomleiet (<code>C4 + E4</code>, over 67 Hz avstand) klinger det samme intervallet strålende klart.</li>
+          <li><strong>Gnissende overtoner (Helmholtz-effekten):</strong> Hver naturlig tone har svake overtoner med seg. Ved <code>C4 + H4</code> (stor septim) er 1. overtone av C4 nemlig <code>C5</code> – og den gnisser bare én eneste halvtone over <code>H4</code>!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Trangt og ru (dypt register)</h5>
+            <p>To toner presser seg inn i det samme kritiske båndet i det indre øret:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Stor ters i bassen (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Liten sekund i bassen (C2+D♭2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Klart og oppløst (mellomleie / vidt)</h5>
+            <p>Det samme intervallet skiller seg rent ut i høyere eller videre leie:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Stor ters i mellomleiet (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Vidt spent (C3+D♭5)</button>
+          </div>
+        </div>
+
+        <h3>3. Kontekstens magi: Hvordan en akkord forvandler friksjon til glans</h3>
+        <p>
+          Om en tone virker skarp eller fortryllende avgjøres ikke bare av fysikk, men også av det musikalske minnet ditt og støttetone­ne rundt. Spill to toner isolert – og hør deretter nøyaktig det samme intervallet lagt inn i en full akkord:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Eksperiment: Den store septimen C + H (15 : 8)</h4>
+          <p>Spilt alene skjærer <strong>C4 + H4</strong> spisst i øret. Legger man derimot E4 og G4 imellom (<strong>Cmaj7</strong>), hører hjernen en varm, helhetlig akkord – skarpheten forvandles til gyllen jazzglans!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Isolert: C4 + H4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ I kontekst: Cmaj7 (C–E–G–H)</button>
           </div>
         </div>
       </div>

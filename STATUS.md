@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Norwegisch (`no`, Bokmål) als 12. Sprache** (`add_norwegian_translation`): Infrastruktur, Skripte, Tests, alle Inline-Übersetzungen (`app.js`, `knowledge.js`, `js/*.js`) sowie alle App- & Übungstexte (`i18n/*`, `i18n/dist/lang-no.js`) sind fertig. Noch offen: Wissenstexte (`knowledge/*`, `knowledge/dist/knowledge-no.js`), Musikdidaktik- & Guide-Abgleich, abschließender Build/Test/Browser-/A11y-Check.
+- **Norwegisch (`no`, Bokmål) als 12. Sprache** (`add_norwegian_translation`): Infrastruktur, Skripte, Tests, alle Inline-Texte, das komplette i18n-Paket (`lang-no.js`) sowie alle 83 Wissensquellen (`knowledge-no.js`) sind fertig und musikdidaktisch geprüft. Abschließender `finish.py`- und Browser-/A11y-Check läuft; bereit für PR nach Freigabe.
 
 ## Offen am Mac
 

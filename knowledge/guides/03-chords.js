@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "es": "Instrucciones • Acordes",
     "it": "Istruzioni • Accordi",
     "nl": "Uitleg • Akkoorden",
+    "no": "Veiledning • Akkorder",
     "pl": "Instrukcja • Akordy",
     "tr": "Rehber • Akorlar",
     "uk": "Як це працює • Акорди",
@@ -23,6 +24,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "es": "Cómo funciona el entrenamiento de acordes",
     "it": "Come funziona l’allenamento sugli accordi",
     "nl": "Zo werkt de akkoordtraining",
+    "no": "Slik fungerer akkordtreningen",
     "pl": "Jak działają ćwiczenia z akordów",
     "tr": "Akor çalışması nasıl işler?",
     "uk": "Як працюють вправи на акорди",
@@ -36,6 +38,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "es": "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     "it": "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
     "nl": "Train je gehoor om akkoordkleuren direct te herkennen, zowel gebroken als arpeggio (omhoog en omlaag) als gelijktijdig als volle samenklank — en leer gericht horen welke akkoordtoon onderin de bas ligt.",
+    "no": "Tren akkordfarger både brutt som arpeggio (oppover og nedover) og som full samklang – og lær målrettet å høre hvilken akkordtone som ligger nederst i bassen.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
@@ -437,6 +440,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Oefentips</h4>
         <p>Met <strong>Grondtoon</strong> hoor je op elk moment de grondtoon van het akkoord opnieuw; na een fout laten <strong>Jouw keuze</strong> en <strong>Doel</strong> beide akkoorden op exact dezelfde grondtoon horen, en bij omkeringen isoleert <strong>Bastoon horen</strong> de laagste stem heel zuiver. Je kunt ook <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> inschakelen.</p>
+      </div>
+    `,
+    no: `
+      <h3>Øvelsene</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akkord-arpeggio (oppover ↗)</h5>
+          <p>Akkordtonene klinger etter hverandre nedenfra og opp. Slik hører du terser, kvinter og septimer krystallklart – etter riktig svar samler appen akkorden til en kort full samklang.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akkord-arpeggio (nedover ↘)</h5>
+          <p>Akkorden ruller nedover fra topp til bunn. Ideelt for å kjenne igjen akkordstrukturer også mot vanlig leseretning – etter løsningen klinger hele akkorden samtidig.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkorder (samtidig)</h5>
+          <p>Tre til fem toner klinger samtidig som én farge. Du lytter etter helhetskarakteren – etter riktig svar folder et arpeggio ut alle enkelttonene tydelig (f.eks. <code>C4 · E4 · G4 · H4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkordomvendinger</h5>
+          <p>Kjenn igjen hvilken akkordtone som ligger nederst i bassen: <code>Bass: 1</code> (grunnstilling), <code>Bass: 3</code> (1. omvending), <code>Bass: 5</code> (2. omvending) eller <code>Bass: 7</code> (3. omvending). Basstonen holder seg alltid i et mellomregister slik at du avgjør ut fra klangfarge i stedet for absolutt tonehøyde.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkordtype + stilling</h5>
+          <p>Bestem begge deler samtidig: Trykk på akkordtypen og stillingen i valgfri rekkefølge – svaret vurderes så snart begge er valgt. Umulige kombinasjoner som treklang + 3. omvending er sperret; etter en feil forblir den riktige delen valgt.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazz-voicinger</h5>
+          <p>Hør ters, septim og tilleggstoner i vekslende leier og bestem akkordtypen.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Spille akkorder</h5>
+          <p>Spill den viste akkorden på keyboardet ditt eller på skjermklaviaturet, senere også med omvendinger og septimakkorder.</p>
+        </div>
+      </div>
+
+      <h3>Vanskelighetsgrader: Akkordtyper</h3>
+      <ul class="article-steps-list">
+        <li><strong>Inngang – dur eller moll:</strong> Bare disse to klangfargene, lys eller myk. Ideelt før forminsket og forstørret kommer til.</li>
+        <li><strong>Nivå 1 – Enkle treklanger:</strong> De fire grunnfargene dur (<code>maj</code>), moll (<code>m</code>), forminsket (<code>dim</code>) og forstørret (<code>aug</code>).</li>
+        <li><strong>Nivå 2 – Septim og sus:</strong> I tillegg kvartforholdning (<code>sus4</code>), dominantseptimakkord (<code>7</code>), stor septimakkord (<code>maj7</code>) og mollseptimakkord (<code>m7</code>).</li>
+        <li><strong>Nivå 3 – Utvidede firklanger:</strong> Med <code>sus2</code>, halvforminsket (<code>m7♭5</code>), helforminsket (<code>°7</code>) og moll-major-7 (<code>m(maj7)</code>).</li>
+        <li><strong>Nivå 4 – Jazz og tilleggstoner:</strong> Alle 15 akkordtypene helt opp til fargerike jazzspenninger som <code>maj9</code>, <code>7♭9</code> og <code>7♯9</code>.</li>
+        <li><strong>Nivå 5 – Eksamensnær firstemmig:</strong> Dur, moll, forstørret, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> samt dur og moll med stor sekst (<code>6</code>, <code>m6</code>, sixte ajoutée) – i grunnstilling, firstemmig i trang leie mellom g og c³.</li>
+      </ul>
+
+      <h3>Vanskelighetsgrader: Akkordomvendinger</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Durtreklang (3):</strong> Grunnstilling (<code>Bass: 1</code>), sekstakkord / 1. omvending (<code>Bass: 3</code>) og kvartsekstakkord / 2. omvending (<code>Bass: 5</code>).</li>
+        <li><strong>Nivå 2 – Dur og moll (3):</strong> Alle tre stillingene med både lyse dur- og myke molltreklanger.</li>
+        <li><strong>Nivå 3 – Septimakkorder (4):</strong> Firstemmige septimakkorder (<code>7</code>, <code>maj7</code>, <code>m7</code>) inkludert 3. omvending med septimen i bassen (<code>Bass: 7</code>).</li>
+        <li><strong>Nivå 4 – Dur, moll og forminsket (3):</strong> Nå også den forminskede treklangen. Forstørret er utelatt med hensikt: omvendingene dens klinger som andre forstørrede treklanger i grunnstilling.</li>
+        <li><strong>Nivå 5 – Firstemmig, trang leie:</strong> Bass pluss tre overstemmer innenfor én oktav; basstonen dobles.</li>
+        <li><strong>Nivå 6 – Firstemmig, vid leie:</strong> Overstemmene er spredt over mer enn én oktav – som i korsats.</li>
+      </ul>
+
+      <h3>Vanskelighetsgrader: Akkordtype + stilling</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1 – Treklanger:</strong> Dur, moll og forminsket i grunnstilling, 1. eller 2. omvending.</li>
+        <li><strong>Nivå 2 – Treklanger firstemmig:</strong> De samme akkordene i trang og vid leie.</li>
+        <li><strong>Nivå 3 – Septimakkorder:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> og <code>ø7</code> inkludert 3. omvending.</li>
+        <li><strong>Nivå 4 – Tre- og firklanger:</strong> Alle sju akkordtypene blandet, i trang og vid leie.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips til øvingsrunden din</h4>
+        <p>Knappen <strong>Grunntone</strong> spiller når som helst grunntonen til den aktuelle oppgaven; etter et feilforsøk hører du med <strong>Ditt valg</strong> og <strong>Fasit</strong> begge akkordene på samme grunntone, og ved omvendinger isolerer <strong>Hør basstone</strong> i tillegg den dypeste stemmen. Bruk også <strong>Loop</strong>, <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</p>
       </div>
     `,
     pl: `

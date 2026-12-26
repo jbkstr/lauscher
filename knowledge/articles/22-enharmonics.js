@@ -12,6 +12,7 @@ registerArticle({
     "es": "Enarmonía: ¿es Fa♯ lo mismo que Sol♭?",
     "it": "Enarmonia: Fa♯ è uguale a Sol♭?",
     "nl": "Enharmoniek: Is Fis hetzelfde als Ges?",
+    "no": "Enharmonikk: Er F♯ det samme som G♭?",
     "pl": "Enharmonia: czy Fis to to samo co Ges?",
     "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
     "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
@@ -25,6 +26,7 @@ registerArticle({
     "es": "Una tecla, dos nombres: por qué la escritura revela adónde quiere ir una nota",
     "it": "Un tasto, due nomi: perché la scrittura rivela dove vuole andare una nota",
     "nl": "Eén toets, twee namen: waarom de schrijfwijze verraadt waar een noot naartoe wil",
+    "no": "Én tangent, to navn: hvorfor skrivemåten avslører hvor en tone vil",
     "pl": "Jeden klawisz, dwie nazwy: dlaczego zapis zdradza, dokąd zmierza dźwięk",
     "tr": "Tek tuş, iki ad: yazılış bir sesin nereye gitmek istediğini neden gösterir",
     "uk": "Одна клавіша, дві назви: чому запис показує, куди прагне звук",
@@ -38,6 +40,7 @@ registerArticle({
     "es": "Armonía y notación",
     "it": "Armonia e notazione",
     "nl": "Harmonie & Notatie",
+    "no": "Harmoni & notasjon",
     "pl": "Harmonia i notacja",
     "tr": "Armoni ve notasyon",
     "uk": "Гармонія та нотація",
@@ -642,6 +645,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">Voortekens op de notenbalk bekijken →</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoni &amp; notasjon</span>
+        <h2>Én tangent, to navn</h2>
+        <p class="article-lead">
+          Mellom F og G på pianoet ligger det én enkelt svart tangent. Noen ganger heter den Fiss, andre ganger Gess. Toner som klinger likt, men skrives forskjellig, kalles <strong>enharmonisk like</strong>. Å bytte ut det ene navnet med det andre kalles <strong>enharmonisk forveksling</strong>.
+        </p>
+
+        <h3>Disse tonene deler samme tangent</h3>
+        <ul class="article-steps-list">
+          <li><strong>Svarte tangenter:</strong> Ciss = Dess, Diss = Ess, Fiss = Gess, Giss = Ass, Aiss = B. Det norsk-tyske B heter internasjonalt B♭.</li>
+          <li><strong>Hvite tangenter:</strong> Eiss = F, Fess = E, Hiss = C, Cess = H. Også hvite tangenter kan altså ha fortegn.</li>
+          <li><strong>Dobbelte fortegn:</strong> Fississ (F med dobbeltkryss) = G, Hessess (H med dobbelt-b) = A.</li>
+        </ul>
+
+        <h3>Hvorfor ett navn ikke er nok</h3>
+        <p>
+          Dur- og mollskalaer bruker hvert stamtonenavn nøyaktig én gang. D-dur heter derfor D – E – <strong>Fiss</strong> – G – A – H – Ciss. Med Gess ville det stått to ulike G-er i skalaen og ingen F i det hele tatt. I Dess-dur er det omvendt: Dess – Ess – F – <strong>Gess</strong> – Ass – B – C. Her ville Fiss ødelagt mønsteret.
+        </p>
+        <p>
+          Det samme gjelder for akkorder. Treklanger bygges av terser, altså av annenhver stamtone. c-moll skrives C – Ess – G. C – Diss – G klinger likt på pianoet, men ser ikke lenger ut som en treklang.
+        </p>
+
+        <h3>Skrivemåten viser retningen</h3>
+        <p>
+          Et kryss peker ofte oppover, en b ofte nedover: Giss streber mot A, Ass mot G. Lytt først til tangenten alene, og deretter i to ulike sammenhenger.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: Giss eller Ass?</h4>
+          <p>Den midterste akkorden inneholder den samme tangenten begge gangene. I a-moll er den tersen i E7 og trekker som leietone oppover mot A. I C-dur er den tersen i f-moll og synker nedover mot G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Bare tonen</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Som Giss: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Som Ass: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Også intervaller skifter navn på denne måten. F – Ass er en <strong>liten ters</strong>, F – Giss en <strong>forstørret sekund</strong>. Begge spenner over tre halvtoner. Øret avgjør ut fra sammenhengen, og notasjonen holder fast på denne avgjørelsen.
+        </p>
+
+        <h3>Én tritonus, to mål</h3>
+        <p>
+          Særlig spennende blir det med tritonus. Tangentene H og F inngår i G7, og – skrevet som Cess og F – også i D♭7. Begge akkordene deler altså sin mest spenningsfylte kjerne, og likevel løser de seg opp til helt ulike tonearter.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: samme spenning, to oppløsninger</h4>
+          <p>H – F er en forminsket kvint og trekker seg sammen til C – E. Cess – F er en forstørret kvart og åpner seg ut til B – Gess.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Bare tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Komponister utnytter slik dobbelttydighet til å skli overraskende inn i fjerne tonearter. Dette kalles <strong>enharmonisk modulasjon</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitusjon</strong>.
+        </p>
+
+        <h3>Også tonearter har dobbeltgjengere</h3>
+        <p>
+          Fiss-dur (6 ♯) og Gess-dur (6 ♭) ligger på de samme tangentene og møtes nederst i kvintsirkelen. For andre par vinner som regel skrivemåten med færrest fortegn: Dess-dur (5 ♭) i stedet for Ciss-dur (7 ♯), H-dur (5 ♯) i stedet for Cess-dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Til kvintsirkelen →</button>
+        </div>
+
+        <h3>Klinger det virkelig alltid likt?</h3>
+        <p>
+          På piano og keyboard gjør det det, for likesvevende temperatur gjør alle halvtoner like store. I ren stemming derimot: Går man opp to rene store terser fra C, havner man på en Giss. Ass ligger én ren stor ters under den øvre C-en og er rundt 41 cent høyere, altså nesten en halv halvtone.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: ren Giss mot ren Ass</h4>
+          <p>Sammenlign først enkelttonene. Sammen gnisser de tydelig mot hverandre.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Ren Giss</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Ren Ass</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Begge sammen</button>
+          </div>
+        </div>
+        <p>
+          Noen orgler og cembali fra renessansen og barokken hadde derfor delte svarte tangenter. Sangere og strykere tilpasser fortsatt tonehøyden etter sammenhengen den dag i dag. I melodier rykker en leietone som Giss ofte enda nærmere målet sitt og blir høyere enn Ass.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artikkelen om stemming →</button>
+        </div>
+
+        <h3>Slik finner du riktig skrivemåte</h3>
+        <ul class="article-steps-list">
+          <li><strong>Sjekk tonearten:</strong> Hører tonen hjemme i skalaen, gjelder skalaens fortegn.</li>
+          <li><strong>Sjekk akkorden:</strong> Skriv treklanger og firklanger slik at de bygges opp av terser.</li>
+          <li><strong>Sjekk retningen:</strong> Kromatiske gjennomgangstoner skrives vanligvis med ♯ oppover (F – Fiss – G) og med ♭ nedover (G – Gess – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Se fortegn i notesystemet →</button>
         </div>
       </div>
     `,

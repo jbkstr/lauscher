@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Handleiding • Tabulatuur",
+    "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
@@ -23,6 +24,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "es": "Cómo funciona «Dictado de tablatura»",
     "it": "Come funziona «Dettato in tablatura»",
     "nl": "Zo werkt “Tabdictee”",
+    "no": "Slik fungerer «Tab-diktat»",
     "pl": "Jak działa „Dyktando w tabulaturze”",
     "tr": "“Tab diktesi” nasıl işler?",
     "uk": "Як працює «Табулатурний диктант»",
@@ -36,6 +38,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "es": "Oyes una frase corta y la escribes en tablatura nota a nota. Así practicas justo lo que necesitas para sacar canciones de oído.",
     "it": "Senti una breve frase e la scrivi in tablatura nota per nota. È proprio quello che ti serve per ricavare i brani a orecchio.",
     "nl": "Je hoort een korte frase en schrijft die noot voor noot op als tab. Zo oefen je precies wat je nodig hebt om nummers op gehoor uit te zoeken.",
+    "no": "Du hører en kort frase og skriver den ned tone for tone som tab. Slik øver du på det du trenger når du skal plukke dine egne sanger etter gehør.",
     "pl": "Słyszysz krótką frazę i zapisujesz ją w tabulaturze dźwięk po dźwięku. Ćwiczysz dokładnie to, czego potrzeba przy rozpracowywaniu utworów ze słuchu.",
     "tr": "Kısa bir cümle duyar ve onu ses ses tab olarak yazarsın. Böylece şarkıları kulaktan çıkarmak için gereken beceriyi çalışırsın.",
     "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
@@ -251,6 +254,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Met het toetsenbord</h4>
         <p>De pijltjestoetsen bewegen je over de toets, Enter of spatie schrijft de noot en Delete verwijdert hem. Als sneltoetsen zijn ingeschakeld, schrijft een cijfertoets direct die fret op de huidige snaar.</p>
+      </div>
+    `,
+    no: `
+      <h3>Slik går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lytte:</strong> Frasen klinger med én gang. Med <strong>Hør på frasen</strong> hører du den så ofte du vil. En markering følger med i taben og viser hvilken tone som klinger nå.</li>
+        <li><strong>2. Skrive:</strong> Trykk på streng og bånd på gripebrettet. Tonen klinger, tallet står på det markerte stedet i taben, og neste plass står for tur.</li>
+        <li><strong>3. Sammenligne:</strong> <strong>Min tab</strong> spiller det du har skrevet så langt. Trykk på en plass i taben for å høre den og endre den. Slettetasten tar bort en tone igjen.</li>
+        <li><strong>4. Sjekke:</strong> Poeng gis først med <strong>Sjekk</strong>. Det som stemmer, får en hake og blir stående. For den første gale tonen får du vite om den er for høy eller for dyp.</li>
+      </ul>
+      <p>Med <strong>Neste</strong> løser du oppgaven og ser hele taben.</p>
+
+      <h3>De fire trinnene</h3>
+      <ul class="article-steps-list">
+        <li><strong>Trinn 1, kort frase:</strong> Tre eller fire toner. Den første står der allerede.</li>
+        <li><strong>Trinn 2, fem toner:</strong> Små melodier. Den første tonen står der allerede.</li>
+        <li><strong>Trinn 3, riff:</strong> Én takt. Rytmen står under linjene, du finner tonene. Fire stille fjerdedeler teller opp.</li>
+        <li><strong>Trinn 4, uten starttone:</strong> Melodier og riff der du også finner den første tonen selv.</li>
+      </ul>
+
+      <h3>Når en tone godkjennes</h3>
+      <ul class="article-steps-list">
+        <li><strong>Klangen avgjør:</strong> Mange toner ligger på flere strenger. Hvert sted som klinger akkurat like høyt, er riktig.</li>
+        <li><strong>Utsnittet hjelper:</strong> Alle tonene i frasen ligger i de fem båndene du ser.</li>
+        <li><strong>Første forsøk teller:</strong> Etterpå kan du ta deg tid til å forbedre det.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>For bass</h4>
+        <p>Bruk helst hodetelefoner. Fra mobilhøyttaleren kommer dype basstoner bare svakt frem.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Med tastaturet</h4>
+        <p>Piltastene flytter deg over gripebrettet, Enter eller mellomromstasten skriver tonen, Delete sletter den. Når hurtigtaster er slått på, skriver et siffer direkte inn båndet på den aktuelle strengen.</p>
       </div>
     `,
     pl: `

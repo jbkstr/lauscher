@@ -12,6 +12,7 @@ registerArticle({
     "es": "Escuchar progresiones de jazz",
     "it": "Ascoltare le progressioni jazz",
     "nl": "Jazzprogressies horen",
+    "no": "Å høre jazzprogresjoner",
     "pl": "Słyszenie progresji jazzowych",
     "tr": "Caz akor yürüyüşlerini duymak",
     "uk": "Слухання джазових послідовностей",
@@ -25,6 +26,7 @@ registerArticle({
     "es": "Del ii–V–I a los turnarounds y la sustitución de tritono",
     "it": "Dal ii–V–I ai turnaround e alla sostituzione di tritono",
     "nl": "Van ii–V–I naar turnarounds en tritonussubstitutie",
+    "no": "Fra ii–V–I til turnaround og tritonussubstitusjon",
     "pl": "Od ii–V–I do turnaroundów i substytucji trytonowej",
     "tr": "ii–V–I'dan turnaround'lara ve triton ikamesine",
     "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
@@ -38,6 +40,7 @@ registerArticle({
     "es": "Armonía de jazz",
     "it": "Armonia jazz",
     "nl": "Jazzharmonie",
+    "no": "Jazzharmonikk",
     "pl": "Harmonia jazzowa",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
@@ -174,6 +177,28 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitutie</h3>
         <p>Vervang G7 door D♭7 (♭II7). De grondtonen G en Des liggen een tritonus uit elkaar. Beide leidtonen van G7, B en F, blijven in de klank behouden. In D♭7 wordt de B als Ces geschreven. Terts en septiem wisselen van rol. De bas daalt in twee halve tonen van D via Des naar C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    no: `
+      <div class="article-body">
+        <h2>To veier til C-dur</h2>
+        <p class="article-lead">Lytt til bassen. Begynner den på D eller F? Begge progresjonene fører via G7 tilbake til tonika Cmaj7. Her hører du progresjonene direkte. I øvelsen klinger tonika først som orientering.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 står på det andre trinnet. Forbindelsen ii7–V7–Imaj7 kalles kort ii–V–I. F-en fra Dm7 blir liggende i G7 og synker så én halvtone til E. I det andre eksempelet starter bassen på det fjerde trinnet.</p>
+        </div>
+        <h3>I moll</h3>
+        <p>Over D hører du nå F, A♭ og C. Den forminskede kvinten A♭ gjør Dm7 om til en halvforminsket akkord (iiø7). Sammenlign den med Fm7 (iv7). G7 løser seg her opp i en enkel c-moll-treklang.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>En turnaround leder tilbake til starten</h3>
+        <p>Hør progresjonen to ganger etter hverandre. Den åpne slutten på G7 trekker tilbake til Cmaj7. I det andre eksempelet stiger tersen i Am7 fra C til C♯. Slik blir vi7 til bidominanten A7 (VI7), som presser mot Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritonussubstitusjon</h3>
+        <p>Erstatt G7 med D♭7 (♭II7). Grunntonene G og D♭ ligger én tritonus fra hverandre. Begge leietonene H og F fra G7 blir værende i klangen. I D♭7 kalles H nå C♭. Ters og septim bytter roller. Bassen går i to halvtonetrinn fra D via D♭ til C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,

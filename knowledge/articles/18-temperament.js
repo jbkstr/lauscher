@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué el piano está desafinado a propósito?",
     "it": "Perché il pianoforte è stonato di proposito?",
     "nl": "Waarom is de piano opzettelijk ontstemd?",
+    "no": "Hvorfor er pianoet stemt litt falskt med vilje?",
     "pl": "Dlaczego fortepian jest celowo rozstrojony?",
     "tr": "Piyano neden bilerek akortsuz?",
     "uk": "Чому фортепіано навмисно розстроєне?",
@@ -25,6 +26,7 @@ registerArticle({
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
     "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
     "nl": "Reine en gelijkzwevende stemming, het komma van Pythagoras en wat “Sweetened” in het stemapparaat betekent",
+    "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i tuneren",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
@@ -38,6 +40,7 @@ registerArticle({
     "es": "Afinación y acústica",
     "it": "Accordatura e acustica",
     "nl": "Stemming & Akoestiek",
+    "no": "Stemming & akustikk",
     "pl": "Strój i akustyka",
     "tr": "Akort ve akustik",
     "uk": "Стрій та акустика",
@@ -504,6 +507,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Stemapparaat openen →</button>
+        </div>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stemming &amp; akustikk</span>
+        <h2>Et kompromiss du hører hver eneste dag</h2>
+        <p class="article-lead">
+          Strengt tatt er et nystemt piano ørlite ustemt i nesten alle intervaller – og det helt med vilje. Bare slik går det an å spille i alle 24 dur- og molltonearter på det samme klaviaturet. Bak dette ligger et regneproblem som har opptatt musikere i over 2 000 år.
+        </p>
+
+        <h3>Rene intervaller: enkle tallforhold</h3>
+        <p>
+          Når to toner klinger ekstra rolig sammen, står frekvensene deres i et enkelt forhold: oktav <strong>2 : 1</strong>, kvint <strong>3 : 2</strong>, stor ters <strong>5 : 4</strong>. Overtonene deres passer da nøyaktig oppå hverandre, og ingenting svever.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Til artikkelen «Konsonans &amp; dissonans» →</button>
+        </div>
+
+        <h3>Problemet: Tolv kvinter går ikke opp</h3>
+        <p>
+          Stabler man tolv rene kvinter oppå hverandre (C – G – D – A – E – …), havner man tilbake på C, sju oktaver høyere. Egentlig. I virkeligheten er kvinttårnet et lite stykke for høyt: (3/2)¹² blir omtrent 129,75, mens sju oktaver er nøyaktig 2⁷ = 128. Denne glippen på rundt 23,5 cent – nesten en kvart halvtone – kalles <strong>pytagoreisk komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: kommaet</h4>
+          <p>Først den vanlige C-en, deretter begge samtidig: C-en på slutten av tolv rene kvinter (hentet tilbake til utgangsoktaven) sammen med originalen. Svingningen er glippen som må forsvinne et sted i systemet.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvint-C + original-C</button>
+          </div>
+        </div>
+
+        <h3>Løsningen: alle halvtoner like store</h3>
+        <p><strong>Likesvevende stemming</strong> fordeler kommaet rettferdig på alle tolv kvinter. Hver halvtone er nøyaktig like stor (100 cent). Konsekvensene:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvinter:</strong> bare snaut 2 cent for små – praktisk talt rene. Du hører høyst en langsom sveving.</li>
+          <li><strong>Store terser:</strong> rundt 14 cent for store. Den som lytter nøye, merker en rask dirring i klangen.</li>
+          <li><strong>Til gjengjeld:</strong> Hver toneart klinger like bra, og modulering eller transponering er grenseløst mulig.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Lyttesjekk: ren mot likesvevende</h4>
+          <p>Legg merke til den raske flagringen i den likesvevende tersen – i den rene tersen står klangen stille. På kvintene er forskjellen mye mindre.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Ren stor ters (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Likesvevende stor ters</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Ren kvint (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Likesvevende kvint</button>
+          </div>
+        </div>
+
+        <h3>Et blikk inn i historien</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pytagoreisk (middelalder)</h5>
+            <p>Rene kvinter, men svært skarpe terser – passende til musikk som først og fremst bygde på kvinter og oktaver.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Middeltone (renessanse &amp; tidlig barokk)</h5>
+            <p>Rene store terser, men en ubrukelig «ulvekvint». Fjerne tonearter lød surt og ble unngått.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Veltemperert &amp; likesvevende</h5>
+            <p>Bachs <em>Veltempererte klaver</em> (1722) viste at man kan spille i alle 24 tonearter – fortsatt med små fargeforskjeller. Helt likesvevende stemming slo igjennom på 1800-tallet og er standard i dag.</p>
+          </div>
+        </div>
+
+        <h3>Hva tuneren har med dette å gjøre</h3>
+        <ul class="article-steps-list">
+          <li><strong>Likesvevende:</strong> standardinnstillingen. Hver streng stemmes til sin likesvevende tonehøyde.</li>
+          <li><strong>Sweetened (gitar, under «Intonasjon»):</strong> Båndene er satt etter likesvevende stemming, men når du griper, trekker strengespenning og fingertrykk mange toner litt opp. Sweetened-stemmingen stemmer derfor de fleste strengene 0,5 til drøyt 2 cent dypere, mens H-strengen forblir referansen. Åpne akkorder i første posisjon klinger dermed rundere.</li>
+          <li><strong>Railsback (piano, under «Spredning»):</strong> Pianostrenger er stive, og overtonene deres ligger litt for høyt. Pianostemmere sprer derfor oktavene: bassen dypere, diskanten høyere – helt opp mot 30 cent i ytterkantene. Kurven er oppkalt etter fysikeren O. L. Railsback.</li>
+          <li><strong>Kammertone:</strong> 440 Hz for A er internasjonal standard. Mange orkestre stemmer litt høyere til 442 eller 443 Hz, barokkensembler ofte dypere til 415 Hz. I tuneren stiller du inn verdien med A-kontrollen.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Åpne tuner →</button>
         </div>
       </div>
     `,
