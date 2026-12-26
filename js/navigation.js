@@ -1074,6 +1074,7 @@ function closeTransientPopovers() {
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
   if (typeof closeProfileMixMenu === "function") closeProfileMixMenu();
+  if (typeof closeFieldDropdown === "function") closeFieldDropdown();
   if (_openProfileDropdownKey) {
     const prevKey = _openProfileDropdownKey;
     _openProfileDropdownKey = null;

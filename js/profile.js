@@ -1199,6 +1199,78 @@ function renderProfileSingleDropdown({
   restoreProfileDropdownFocus(containerEl, key, focusSnapshot);
 }
 
+// ---------- Auswahlfelder außerhalb des Kontos (Griffbrett) ----------
+// Gleiche Liste wie im Konto, aber schwebend über dem Inhalt (.field-dropdown-host). Schlüssel beginnen mit "field-".
+const _fieldDropdowns = new Map(); // Schlüssel → letzte Angaben, damit sich jedes Feld selbst neu zeichnen kann
+
+/** options: [{ key, label, hint? }]; onSelect läuft nur, wenn sich die Auswahl ändert. */
+function renderFieldDropdown(config) {
+  const { containerEl, key, onSelect } = config;
+  if (!containerEl) return;
+  _fieldDropdowns.set(key, config);
+  renderProfileSingleDropdown({
+    ...config,
+    onToggle: renderFieldDropdowns,
+    onSelect: (nextKey) => {
+      const changed = String(nextKey) !== String(config.selectedKey);
+      renderFieldDropdown({ ...config, selectedKey: nextKey });
+      if (changed) onSelect?.(nextKey);
+    }
+  });
+  if (_openProfileDropdownKey === key) placeFieldDropdownMenu(containerEl);
+}
+
+function renderFieldDropdowns() {
+  _fieldDropdowns.forEach((config, key) => {
+    if (config.containerEl.isConnected === false) _fieldDropdowns.delete(key);
+    else renderFieldDropdown(config);
+  });
+}
+
+function isFieldDropdownKey(key) {
+  return String(key || "").startsWith("field-");
+}
+
+/** true = es war eine Liste offen */
+function closeFieldDropdown() {
+  if (!isFieldDropdownKey(_openProfileDropdownKey)) return false;
+  _openProfileDropdownKey = null;
+  renderFieldDropdowns();
+  return true;
+}
+
+// Sichtbarer Bereich für die Liste: Bildschirm, begrenzt durch Eltern, die abschneiden oder scrollen
+function getFieldDropdownBounds(host) {
+  const bounds = { top: 0, left: 0, right: window.innerWidth, bottom: window.innerHeight };
+  for (let el = host.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (!/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowY)) continue;
+    const rect = el.getBoundingClientRect();
+    bounds.top = Math.max(bounds.top, rect.top);
+    bounds.left = Math.max(bounds.left, rect.left);
+    bounds.right = Math.min(bounds.right, rect.right);
+    bounds.bottom = Math.min(bounds.bottom, rect.bottom);
+  }
+  return bounds;
+}
+
+// Die Liste klappt nach unten auf, bei zu wenig Platz nach oben, und scrollt innen statt über den Rand zu ragen
+function placeFieldDropdownMenu(host) {
+  const menu = host.querySelector(".multi-dropdown-menu");
+  const trigger = host.querySelector(".multi-dropdown-trigger");
+  if (!menu?.getBoundingClientRect || !trigger?.getBoundingClientRect || typeof getComputedStyle !== "function") return;
+  const gap = 14; // Abstand zum Feld und Luft zum Rand
+  const bounds = getFieldDropdownBounds(host);
+  const field = trigger.getBoundingClientRect();
+  const below = bounds.bottom - field.bottom - gap;
+  const above = field.top - bounds.top - gap;
+  const wanted = Math.min(menu.scrollHeight + 2, 320);
+  const opensUp = below < wanted && above > below;
+  menu.classList.toggle("is-up", opensUp);
+  menu.style.maxHeight = `${Math.round(Math.max(132, Math.min(320, opensUp ? above : below)))}px`;
+  const rect = menu.getBoundingClientRect();
+  menu.classList.toggle("is-end", rect.left < bounds.left || rect.right > bounds.right);
+}
+
 function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de") {
   const host = document.getElementById("settingsLanguageDropdown");
   const active = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : "de";
@@ -1508,6 +1580,8 @@ function bindProfileDropdownOutsideCloser() {
         if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
       } else if (prevKey === "category-progress-reset") {
         if (typeof renderCategoryProgressResetDropdown === "function") renderCategoryProgressResetDropdown();
+      } else if (isFieldDropdownKey(prevKey)) {
+        renderFieldDropdowns();
       } else {
         renderProfileAccountView();
       }

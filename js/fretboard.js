@@ -963,15 +963,22 @@ function getFretboardQualityLabel(q) {
   return tr(q.de || q.btn, q.en || q.btnEn);
 }
 
-function renderFretboardTuningSelects() {
-  const html = FB_TUNINGS.map(t => `<option value="${t.id}"${t.id === _fb.tuningId ? " selected" : ""}>${escapeHtml(tr(t.de, t.en))}</option>`).join("");
-  ["fbTuningSelect", "fbReverseTuningSelect", "fbScaleTuningSelect"].forEach(id => {
-    const sel = document.getElementById(id);
-    if (sel) {
-      sel.innerHTML = html;
-      sel.value = _fb.tuningId;
+// Stimmungs-Auswahl (synchron in allen 3 Tabs)
+function renderFretboardTuningDropdowns() {
+  const options = FB_TUNINGS.map(t => ({ key: t.id, label: tr(t.de, t.en) }));
+  ["fbTuning", "fbReverseTuning", "fbScaleTuning"].forEach(id => renderFieldDropdown({
+    containerEl: document.getElementById(`${id}Dropdown`),
+    key: `field-${id}`,
+    ariaLabelledBy: `${id}Label`,
+    options,
+    selectedKey: _fb.tuningId,
+    onSelect: (tuningId) => {
+      _fb.tuningId = tuningId;
+      _fb.voicingCache.clear();
+      loadFretboardChordVoicings({ resetIndex: true });
+      renderFretboardView({ autoScroll: _fb.tab !== "reverse" });
     }
-  });
+  }));
 }
 
 function renderFretboardRootGrids() {
@@ -1029,15 +1036,14 @@ function renderFretboardQualityGrid() {
   });
 }
 
-function renderFretboardBassSelect() {
-  const sel = document.getElementById("fbBassSelect");
-  if (!sel) return;
+function renderFretboardBassDropdown() {
+  const containerEl = document.getElementById("fbBassDropdown");
+  if (!containerEl) return;
   const q = getFretboardQualityDef(_fb.chordQuality);
   const letters = getFretboardChordLetters(q);
   const rootName = formatFreeplayNote(_fb.chordRoot, letters);
 
-  const opts = [];
-  opts.push(`<option value="root"${_fb.chordBass === "root" ? " selected" : ""}>${escapeHtml(tf("{note} (Grundstellung)", "{note} (Root Position)", { note: rootName }))}</option>`);
+  const options = [{ key: "root", label: tf("{note} (Grundstellung)", "{note} (Root Position)", { note: rootName }) }];
 
   const chordTones = new Set([_fb.chordRoot]);
   q.intervals.forEach(off => {
@@ -1050,17 +1056,28 @@ function renderFretboardBassSelect() {
     const invDef = invKey && typeof getLocalizedChordInversionDef === "function" ? getLocalizedChordInversionDef(invKey) : null;
     const role = getFreeplayDegreeRole(off, q.id);
     const desc = invDef?.short ? `${noteName} (${invDef.short})` : `${noteName} (${role})`;
-    opts.push(`<option value="${pc}"${String(_fb.chordBass) === String(pc) ? " selected" : ""}>/${escapeHtml(desc)}</option>`);
+    options.push({ key: String(pc), label: `/${desc}` });
   });
 
   for (let pc = 0; pc < 12; pc++) {
     if (chordTones.has(pc)) continue;
     const noteName = formatFreeplayNote(pc, { [pc]: getFreeplayBassLetter(pc, _fb.chordRoot, letters[_fb.chordRoot]) });
-    opts.push(`<option value="${pc}"${String(_fb.chordBass) === String(pc) ? " selected" : ""}>/${escapeHtml(noteName)} (${escapeHtml(tr("Slash-Bass", "Slash Bass"))})</option>`);
+    options.push({ key: String(pc), label: `/${noteName} (${tr("Slash-Bass", "Slash Bass")})` });
   }
 
-  sel.innerHTML = opts.join("");
-  sel.value = String(_fb.chordBass);
+  renderFieldDropdown({
+    containerEl,
+    key: "field-fbBass",
+    ariaLabelledBy: "fbBassLabel",
+    options,
+    selectedKey: String(_fb.chordBass),
+    onSelect: (bass) => {
+      _fb.chordBass = bass === "root" ? "root" : Number(bass);
+      loadFretboardChordVoicings({ resetIndex: true });
+      renderFretboardView({ autoScroll: true });
+      if (_fb.voicings.length > 0) playFretboardFrets(_fb.workingFrets, 28);
+    }
+  });
 }
 
 function renderFretboardScaleControls() {
@@ -1758,10 +1775,10 @@ function renderFretboardView(options = {}) {
   const scale = getFretboardScaleDef(_fb.scaleId);
   _fb.scaleBoxes = computeScalePositions(_fb.scaleRoot, scale, tuning);
 
-  renderFretboardTuningSelects();
+  renderFretboardTuningDropdowns();
   renderFretboardRootGrids();
   renderFretboardQualityGrid();
-  renderFretboardBassSelect();
+  renderFretboardBassDropdown();
   renderFretboardScaleControls();
   renderFretboardStage();
   renderFretboardNeck();
@@ -1884,24 +1901,6 @@ function initFretboardEventListeners() {
   document.getElementById("fbInspectPositionsBtn")?.addEventListener("click", () => {
     if (!_fb.lastReverseChord) return;
     jumpFromRecognizedChordToPositions(_fb.lastReverseChord);
-  });
-
-  // Stimmungs-Auswahl (synchron in allen 3 Tabs)
-  ["fbTuningSelect", "fbReverseTuningSelect", "fbScaleTuningSelect"].forEach(id => {
-    document.getElementById(id)?.addEventListener("change", (e) => {
-      _fb.tuningId = e.target.value;
-      _fb.voicingCache.clear();
-      loadFretboardChordVoicings({ resetIndex: true });
-      renderFretboardView({ autoScroll: _fb.tab !== "reverse" });
-    });
-  });
-
-  // Basston-Auswahl (Umkehrung / Slash-Akkord)
-  document.getElementById("fbBassSelect")?.addEventListener("change", (e) => {
-    _fb.chordBass = e.target.value === "root" ? "root" : Number(e.target.value);
-    loadFretboardChordVoicings({ resetIndex: true });
-    renderFretboardView({ autoScroll: true });
-    if (_fb.voicings.length > 0) playFretboardFrets(_fb.workingFrets, 28);
   });
 
   // Direkt weiterüben. data-fb-jump-tab öffnet die Tabulatur-Seite gleich bei dieser Übung.
