@@ -634,7 +634,7 @@ main:focus,
 }
 
 /* Der Bär sitzt auf der Kartenkante. Die Notenlinie bleibt unter der Blase,
-   auch wenn deren Text wächst. Auf breiten Bildschirmen endet sie beim Bären. */
+   auch wenn deren Text wächst. Sie beginnt beim Bären und läuft unter der Blase aus. */
 .hero-top {
   --hero-bear-size: clamp(104px, 33vw, 132px);
   display: flex;
@@ -647,7 +647,7 @@ main:focus,
 
 .hero-staff {
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline-start: 0;
   bottom: 0;
   width: min(100%, 380px);
   height: auto;
@@ -655,8 +655,13 @@ main:focus,
   z-index: -1;
 }
 
-/* Nur die Linien spiegeln. Die Achtelnote behält den Hals rechts. */
-[dir="rtl"] .hero-staff > g[stroke] {
+/* Der Bär schaut zur Blase. Die Noten fliegen zum Ohr, ihre Hälse bleiben rechts. */
+:root:not([dir="rtl"]) .hero-mascot-avatar,
+:root:not([dir="rtl"]) .hero-mascot-avatar .mascot-note {
+  transform: scaleX(-1);
+}
+
+:root:not([dir="rtl"]) .hero-staff > g[stroke] {
   transform-origin: center;
   transform: scaleX(-1);
 }
@@ -696,7 +701,7 @@ main:focus,
   outline-offset: 2px;
 }
 
-/* Den Ring um das Symbol legen, damit er die erste Textzeile frei lässt. */
+/* Den Ring innerhalb der Tippfläche halten. */
 .hero-quote-new-btn:focus-visible {
   outline-offset: -9px;
 }
@@ -727,7 +732,8 @@ main:focus,
   background: var(--surface-white);
   border-radius: 22px;
   margin-bottom: 39px;
-  padding: 12px 16px 15px;
+  padding-block: 12px 15px;
+  padding-inline: 16px 46px; /* 44 px Tippfläche und 2 px Abstand zum Rand */
   box-shadow: var(--shadow-card);
   overflow-wrap: anywhere;
 }
@@ -735,17 +741,17 @@ main:focus,
 .hero-bubble::before {
   content: "";
   position: absolute;
-  inset-inline-end: -6px;
+  inset-inline-start: -6px;
   bottom: min(32%, 38px);
   width: 14px;
   height: 14px;
   background: inherit;
-  border-start-end-radius: 3px;
-  transform: rotate(45deg);
+  border-start-start-radius: 3px;
+  transform: rotate(-45deg);
 }
 
 [dir="rtl"] .hero-bubble::before {
-  transform: rotate(-45deg);
+  transform: rotate(45deg);
 }
 
 :root[data-appearance="dark"] .hero-bubble {
@@ -755,7 +761,7 @@ main:focus,
 
 .hero-quote-new-btn {
   position: absolute;
-  top: 0;
+  bottom: 0;
   inset-inline-end: 2px;
   width: 44px;
   height: 44px;
@@ -775,7 +781,6 @@ main:focus,
 }
 
 .quote-badge {
-  padding-inline-end: 34px;
   font-size: 0.67rem;
   font-weight: 800;
   line-height: 20px;
@@ -794,7 +799,7 @@ main:focus,
 
 @media (max-width: 365px) {
   .hero-top { gap: 6px; }
-  .hero-bubble { padding: 10px 12px 12px; gap: 4px; margin-bottom: 34px; }
+  .hero-bubble { padding-block: 10px 12px; padding-inline-start: 12px; gap: 4px; margin-bottom: 34px; }
   .hero-quote-text { font-size: 0.875rem; }
   .hero-bubble::before { bottom: min(25%, 28px); }
 }
@@ -1843,7 +1848,7 @@ button.practice-cal-day {
   gap: 0.65rem;
 }
 
-/* Wie die Startseite (.hero-top): Sprechblase links, Lauschebär frei rechts.
+/* Konto: Sprechblase links, Lauschebär frei rechts.
    Große Anzeige → HD-Pose (Slot "space"). */
 .account-hero-head {
   display: flex;

@@ -221,14 +221,13 @@ const MascotFx = (() => {
   }
 
   /* Handgezeichnete Note: schräger Kopf, verjüngter Hals, geschwungene Fahne (kind "q" = Viertel ohne Fahne) */
-  function note(svg, size, color, kind, seed) {
-    const g = el("g", {}, svg), s = size;
+  function note(parent, size, color, kind, seed) {
+    const g = el("g", { class: "mascot-note" }, parent), s = size;
     el("ellipse", { cx: 0, cy: 0, rx: r2(s * 0.29), ry: r2(s * 0.2), transform: "rotate(-22)", fill: color }, g);
     el("path", { d: brush([[s * 0.25, -s * 0.05], [s * 0.265, -s * 0.5], [s * 0.28, -s * 0.98]], Math.max(1.1, s * 0.1), { head: 0.05, tail: 0.12, seed }), fill: color }, g);
     if (kind !== "q") {
       el("path", { d: brush(cubic([s * 0.28, -s * 0.98], [s * 0.6, -s * 0.8], [s * 0.66, -s * 0.6], [s * 0.5, -s * 0.38], 10), Math.max(1, s * 0.1), { head: 0.1, tail: 0.5, seed: seed + 3 }), fill: color }, g);
     }
-    return g;
   }
 
   /* ---------- die drei Zeichen ---------- */
@@ -257,7 +256,9 @@ const MascotFx = (() => {
     const ns = Math.max(9, s * 0.085);
     const path = cubic([ex + sd * s * 0.27, ey - s * 0.15], [ex + sd * s * 0.31, ey + s * 0.07], [ex + sd * s * 0.13, ey + s * 0.09], [ex + sd * s * 0.01, ey + s * 0.02], 10);
     for (let k = 0; k < n; k++) {
-      const g = note(m.svg, ns, NOTE_PIGMENTS[k % 3], k === 1 ? "q" : "e", 5 + k);
+      // Flugbahn und Notenform getrennt halten, damit nur die Bahn dem Bären folgt.
+      const g = el("g", {}, m.svg);
+      note(g, ns, NOTE_PIGMENTS[k % 3], k === 1 ? "q" : "e", 5 + k);
       origin(g, 0, 0);
       const frames = path.map((p, i) => ({
         opacity: i === 0 ? 0 : (i >= path.length - 2 ? (i === path.length - 1 ? 0 : 0.8) : 1),
