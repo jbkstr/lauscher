@@ -10,6 +10,7 @@ paths:
   - "js/practice-mix.js"
   - "js/explorer.js"
   - "js/homework.js"
+  - "js/settings-share.js"
   - "js/knowledge-bridge.js"
   - "js/tutorial.js"
   - "js/tutorial-recipes.js"
@@ -102,6 +103,15 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 
 - Serverlose Links `#hw=…` / `#mix=…`, reiner Offline-QR-Code-SVG-Generator (ISO/IEC 18004, ECC M, V1–V10), Teilen-Dialog `#homeworkShareBackdrop`, Schüler-Startkarte `#homeworkStartBackdrop`.
 - Der Start (`applyHomeworkConfigAndLaunch`) übernimmt die Übung über `applyFullExerciseConfigToState` wie gemerkte Übungen, Mixe und Lernpfade. Neue Optionen nur dort und in `sanitizeExerciseConfig` ergänzen, nie im Startweg der Hausaufgaben.
+
+## Einstellungen teilen (js/settings-share.js)
+
+- Link `#set=…` als dritte Nutzlast `{ kind: "settings", values, title? }` neben Hausaufgabe und Mix. QR-Code, Teilen-Dialog und Lesen kommen aus js/homework.js. Bewusst keine eigenen Vorlagen in der App.
+- `SHARED_SETTINGS_FIELDS` legt Kürzel und Werte fest. Kürzel nie umbenennen oder neu vergeben, sie stehen in verschickten Links. Neue Einstellung: dort, in `readCurrentSharedSettings`, `applySharedSettings` und `SHARED_PROFILE_KEYS`/`SHARED_APP_SETTING_KEYS` (Rückgängig) ergänzen. Der längste Link bleibt bei höchstens 213 Byte (Test).
+- Nie in den Link: Name, PIN, Übungsstand, Ergebnisse, Statistik, Sprache, Farbschema, Geräte-Einstellungen. Was fehlt, bleibt beim Empfänger unverändert.
+- Übernehmen immer erst nach der Karte `#settingsReceiveBackdrop` (nennt nur Änderungen, Eltern-PIN davor, `showUndoToast` danach). Beim ersten Start zeigt der Willkommens-Assistent stattdessen `welcomeStepShared` und lässt Profil und Einstieg aus.
+- „Link einfügen“ (`parseSharedLinkText`) nimmt auch Hausaufgaben und ganze Nachrichten, weil gescannte Links im Browser statt in der installierten App landen.
+- Öffnet sich eine Karte aus der Adresse, wird der Hash sofort geleert. Sonst öffnet `history.back()` sie beim Schließen erneut.
 
 ## Einzelne Übungen
 

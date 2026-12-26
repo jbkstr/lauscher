@@ -18,7 +18,9 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Einstellungen teilen** (Account 1, Zweig `claude/project-thread-0jthff`): fertig sind Zusammenstellung, QR-Code und Link, Karte zum Übernehmen, „Link einfügen“, erster Start, Datenschutztext und Texte in DE+EN. Es fehlen Prüfungen, die übrigen elf Sprachen und das Ja zum Pull Request.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 

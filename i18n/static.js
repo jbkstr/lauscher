@@ -12379,6 +12379,90 @@ registerColocatedStatic({
     sv: "Senare",
     no: "Senere"
   },
+  "settings.shareTitle": {
+    de: "Einstellungen teilen",
+    en: "Share settings"
+  },
+  "settings.shareSub": {
+    de: "Per QR-Code oder Link, z. B. für Schüler oder Eltern",
+    en: "By QR code or link, e.g. for students or parents"
+  },
+  "settings.shareIntro": {
+    de: "Wähle, wie Lauscher bei der anderen Person eingestellt sein soll. Deine eigene App bleibt, wie sie ist.",
+    en: "Choose how Lauscher should be set up for the other person. Your own app stays as it is."
+  },
+  "settings.shareNameLabel": {
+    de: "Titel (optional)",
+    en: "Title (optional)"
+  },
+  "settings.shareNamePlaceholder": {
+    de: "z. B. Für den Anfang",
+    en: "e.g. Getting started"
+  },
+  "settings.shareNameHint": {
+    de: "Der Titel steht im Link. Schreib keine persönlichen Angaben hinein.",
+    en: "The title is part of the link. Keep personal details out of it."
+  },
+  "settings.shareCreateBtn": {
+    de: "QR-Code & Link anzeigen",
+    en: "Show QR code & link"
+  },
+  "settings.shareResetBtn": {
+    de: "Zurück auf meine Einstellungen",
+    en: "Back to my settings"
+  },
+  "settings.pasteLinkTitle": {
+    de: "Link einfügen",
+    en: "Paste link"
+  },
+  "settings.pasteLinkSub": {
+    de: "Geteilte Einstellungen oder Hausaufgabe öffnen",
+    en: "Open shared settings or homework"
+  },
+  "settings.pasteLinkIntro": {
+    de: "Hast du einen Lauscher-Link bekommen? Kopiere ihn und füge ihn hier ein. Das klappt mit geteilten Einstellungen, Hausaufgaben und Lernpfaden.",
+    en: "Did you get a Lauscher link? Copy it and paste it here. This works for shared settings, homework and learning paths."
+  },
+  "settings.pasteLinkLabel": {
+    de: "Link",
+    en: "Link"
+  },
+  "settings.pasteLinkBtn": {
+    de: "Link öffnen",
+    en: "Open link"
+  },
+  "settingsReceive.heading": {
+    de: "Geteilte Einstellungen",
+    en: "Shared settings"
+  },
+  "settingsReceive.note": {
+    de: "Dein Name, dein Übungsstand und deine Ergebnisse bleiben, wie sie sind.",
+    en: "Your name, progress and results stay as they are."
+  },
+  "settingsReceive.applyBtn": {
+    de: "Übernehmen",
+    en: "Apply"
+  },
+  "settingsReceive.appHint": {
+    de: "Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.",
+    en: "Do you have Lauscher installed as an app? Then copy the link and paste it there: Settings → “Paste link”."
+  },
+  "welcome.sharedTitle": {
+    de: "Für dich eingestellt",
+    en: "Set up for you"
+  },
+  "welcome.sharedSub": {
+    de: "Jemand hat dir passende Einstellungen für Lauscher geschickt. Du kannst später alles ändern.",
+    en: "Someone sent you settings for Lauscher. You can change everything later."
+  },
+  "welcome.sharedDeclineBtn": {
+    de: "Selbst einrichten",
+    en: "Set up myself"
+  },
+  "welcome.pasteLinkBtn": {
+    de: "Link mit Einstellungen bekommen?",
+    en: "Got a link with settings?"
+  },
   "explorer.badge": {
     de: "Entdecker-Modus",
     en: "Explorer Mode",

@@ -41,6 +41,8 @@ function getOpenModalName() {
   if (hwShare && !hwShare.classList.contains("modal-hidden")) return "homeworkShare";
   const hwStart = document.getElementById("homeworkStartBackdrop");
   if (hwStart && !hwStart.classList.contains("modal-hidden")) return "homeworkStart";
+  const settingsReceive = document.getElementById("settingsReceiveBackdrop");
+  if (settingsReceive && !settingsReceive.classList.contains("modal-hidden")) return "settingsReceive";
   const explorerPin = document.getElementById("explorerPinBackdrop");
   if (explorerPin && !explorerPin.classList.contains("modal-hidden")) return "explorerPin";
   const dailyRound = document.getElementById("dailyRoundBackdrop");
@@ -690,6 +692,7 @@ const MODAL_BACKDROP_IDS = {
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
+  settingsReceive: "settingsReceiveBackdrop",
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
   hearingComparison: "hearingComparisonBackdrop",
@@ -760,6 +763,8 @@ function getSettingsSubViewTitle(subKey) {
     "explorer-pin": "settings.explorerPinLabel",
     "distance-help": "space.intervalDistanceHelp",
     "local-reminder": "settings.localReminderHeading",
+    "share-settings": "settings.shareTitle",
+    "paste-link": "settings.pasteLinkTitle",
     "tap-latency": "settings.tapLatencyShort",
     midi: "settings.midiShort",
     language: "settings.languageShort",
@@ -817,6 +822,8 @@ function openSettingsSubView(subKey) {
     syncIntervalHelpSettingsUI();
   } else if (subKey === "explorer-pin" && typeof syncExplorerModeUI === "function") {
     syncExplorerModeUI();
+  } else if (subKey === "share-settings") {
+    renderSettingsShareForm();
   }
 
   if (body) body.scrollTop = 0;
@@ -833,6 +840,8 @@ function closeSettingsSubView() {
   if (prevSub === "midi" && typeof stopNativeBleScan === "function") {
     stopNativeBleScan();
   }
+  if (prevSub === "share-settings") closeFieldDropdown();
+  if (prevSub === "paste-link") resetPasteLinkForm();
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey === "settings-midi-device") {
     _openProfileDropdownKey = null;
     if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
@@ -885,6 +894,7 @@ function setModalVisibility(modalName) {
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
+  document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
   document.getElementById("hearingComparisonBackdrop")?.classList.toggle("modal-hidden", modalName !== "hearingComparison");
