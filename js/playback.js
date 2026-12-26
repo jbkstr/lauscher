@@ -294,10 +294,10 @@ function playMelodicIntervalPair(refNote, secondNote, options = {}) {
   const timing = playHarmonicAfter
     ? getMelodicThenHarmonicIntervalTiming(bpm)
     : getMelodicIntervalTiming(bpm);
-  audioEngine.playStep([refNote], timing.note1DurSec, null, stepMode);
+  audioEngine.playStep([refNote], timing.note1DurSec, null, stepMode, intervalNoteOptions(refNote, secondNote, 0));
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== expectedId) return;
-    audioEngine.playStep([secondNote], timing.note2DurSec, null, stepMode);
+    audioEngine.playStep([secondNote], timing.note2DurSec, null, stepMode, intervalNoteOptions(refNote, secondNote, 1));
   }, timing.stepMs);
   if (playHarmonicAfter) {
     audioEngine.registerTimer(() => {
@@ -430,12 +430,12 @@ function playWrongAnswerCompareSide(side) {
       seq.forEach((note, idx) => {
         const dur = idx === seq.length - 1 ? timing.lastNoteDurSec : timing.noteDurSec;
         if (idx === 0) {
-          audioEngine.playStep([note], dur, null, "cadence");
+          audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, seq.length) });
           return;
         }
         audioEngine.registerTimer(() => {
           if (audioEngine.playbackId !== cmpId) return;
-          audioEngine.playStep([note], dur, null, "cadence");
+          audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, seq.length) });
         }, idx * timing.stepMs);
       });
     } else {
@@ -1539,6 +1539,7 @@ function playModeExercisePattern(ex, modeDef, startDelayMs = 0) {
         const bassNote = midiToNote(ex.rootMidi + offsets[0] - 12, preferFlat);
         audioEngine.playStep(notes, isLast ? 1.05 : stepSec * 1.06, bassNote, "cadence", {
           atTime: targetAudioTime,
+          phrase: sequencePhrasing("cadence", idx, chords.length),
           legato: "chord"
         });
       }, audioTimerDelayMs);
@@ -1570,6 +1571,7 @@ function playModeExercisePattern(ex, modeDef, startDelayMs = 0) {
       if (audioEngine.playbackId !== currentId) return;
       audioEngine.playStep([toNote(semi)], isLast ? 0.98 : stepSec * 1.08, null, "interval", {
         atTime: targetAudioTime,
+        phrase: sequencePhrasing("scale", idx, seqOffsets.length),
         legato: "melody"
       });
     }, audioTimerDelayMs);
@@ -1673,7 +1675,9 @@ function playCadenceBarsOnce(bars, options = {}) {
     const atTime = baseAudioTime + delay / 1000;
     const fire = () => {
       if (audioEngine.playbackId !== expectedId) return;
-      audioEngine.playStep(bar.notes, dur, bar.bass, "cadence", { atTime, legato: "chord" });
+      audioEngine.playStep(bar.notes, dur, bar.bass, "cadence", {
+        atTime, legato: "chord", phrase: sequencePhrasing("cadence", idx, bars.length)
+      });
       if (typeof options.onBar === "function") options.onBar(idx);
     };
     const timerDelay = Math.max(0, delay - lookaheadMs);
@@ -2876,6 +2880,7 @@ function playMelodySequence(ctx) {
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
+        phrase: sequencePhrasing("cadence", index, totalChords),
         atTime: chordAudioTime,
         legato: "chord"
       });
@@ -2922,6 +2927,7 @@ function playMelodySequence(ctx) {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
         audioEngine.playStep([slot.noteName], halfPlaySec, null, "melody-note", {
           atTime: targetAudioTime,
+          phrase: sequencePhrasing("melody", idx, slots.length),
           legato: "melody"
         });
       }, Math.max(0, noteDelayMs - lookaheadMs));
@@ -3020,6 +3026,7 @@ function playMelodySequence(ctx) {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       audioEngine.playStep([slot.noteName], durSec, null, "melody-note", {
         atTime: targetAudioTime,
+        phrase: sequencePhrasing("melody", idx, slots.length, slotOffsetBeats),
         velocity: slot.velocity || 0.88,
         legato: "melody"
       });
@@ -3090,6 +3097,7 @@ function playSolfegeSequence(ctx) {
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
+        phrase: sequencePhrasing("cadence", index, totalChords),
         atTime: targetAudioTime,
         legato: "chord"
       });
@@ -3179,10 +3187,8 @@ function playIntervalMelodicSequence(ctx) {
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep(bar.notes, noteDur, null, "interval", {
-          atTime: targetAudioTime,
-          legato: "melody"
-        });
+        audioEngine.playStep(bar.notes, noteDur, null, "interval",
+          intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], index, targetAudioTime));
       }, Math.max(0, delay - lookaheadMs));
 
       audioEngine.registerTimer(() => {
@@ -3330,6 +3336,7 @@ function playChordArpeggioSequence(ctx) {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
         audioEngine.playStep([note], noteDur, null, "interval", {
           atTime: targetAudioTime,
+          phrase: sequencePhrasing("arpeggio", idx, seqNotes.length),
           legato: false
         });
       }, Math.max(0, delay - lookaheadMs));
@@ -3412,7 +3419,10 @@ function playHarmonicBarsSequence(ctx) {
           stepDur,
           bar.bass,
           ex.type === "interval-harmonic" ? "interval-harmonic" : "cadence",
-          { atTime: targetAudioTime, legato: isCadenceType ? "chord" : false }
+          {
+            atTime: targetAudioTime, legato: isCadenceType ? "chord" : false,
+            phrase: isCadenceType ? sequencePhrasing("cadence", index, totalBars) : null
+          }
         );
       }, audioTimerDelay);
 

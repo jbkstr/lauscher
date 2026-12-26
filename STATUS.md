@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 124 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 125 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Codex | Übungen und kurze Hörbeispiele klingen durch instrumentenspezifische Phrasierung natürlicher. Bei melodischen Intervallen berücksichtigt der Pegelabgleich die Samples und den Raum. Keine neue Einstellung. | [125](https://github.com/jbkstr/lauscher/pull/125) |
 | 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 | 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
 | 26.12.2026 | Account 1 | Schrift auf allen Hauptknöpfen (`.btn-primary-action`) steht mittig, zum Beispiel bei „Etappe öffnen“, „Gezielt üben“ und „Prüfung starten“ | [122](https://github.com/jbkstr/lauscher/pull/122) |
@@ -24,6 +25,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern

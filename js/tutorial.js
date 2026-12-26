@@ -1451,9 +1451,9 @@ function playTutorialConfirmationAudio(ex, groupId) {
         pianoDurSec: 1.05
       });
     } else if (Array.isArray(ex.bars) && ex.bars.length >= 2) {
-      if (ex.bars[0]?.notes) audioEngine.playStep(ex.bars[0].notes, 0.55, null, "interval");
+      if (ex.bars[0]?.notes) audioEngine.playStep(ex.bars[0].notes, 0.55, null, "interval", intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], 0));
       scheduleTutorialTimer(() => {
-        if (ex.bars[1]?.notes) audioEngine.playStep(ex.bars[1].notes, 1.05, null, "interval");
+        if (ex.bars[1]?.notes) audioEngine.playStep(ex.bars[1].notes, 1.05, null, "interval", intervalNoteOptions(ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0], 1));
       }, 520, _exTutorial.token);
     }
     return;

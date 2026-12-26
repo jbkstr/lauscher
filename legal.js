@@ -774,7 +774,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Eigene Inhalte &amp; Klang-Samples</h3>
-<p>Quellcode, Übungslogik, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
+<p>Quellcode, Übungslogik, musikalische Phrasierung, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
 <p>Vielen Dank an alle Entwicklerinnen, Entwickler und Gemeinschaften hinter den oben genannten freien Projekten.</p>
 `
     },
@@ -878,7 +878,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Original content &amp; audio samples</h3>
-<p>Source code, exercise logic, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
+<p>Source code, exercise logic, musical phrasing, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
 <p>Many thanks to all developers and communities behind the free and open-source projects listed above.</p>
 `
     }

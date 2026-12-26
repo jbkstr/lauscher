@@ -16,8 +16,8 @@
  */
 "use strict";
 
-function triRand01() {
-  return (Math.random() + Math.random()) * 0.5;
+function triRand01(random = Math.random) {
+  return (random() + random()) * 0.5;
 }
 
 /**
@@ -53,6 +53,8 @@ const SAMPLED_STEM_CONFIG = {
 
 // Klangfarbe und Artikulation sind unabhängig vom Raum. dry und concert
 // bleiben als Klavierfarben für bestehende Profile abrufbar.
+const ROOM_EARLY_DELAYS = [.017, .026];
+const ROOM_EARLY_GAIN = .16;
 const ROOM_DAMP_HZ = Object.freeze({ dry: 5200, natural: 4800, concert: 5600 });
 const PIANO_TONE_PROFILES = {
   focus:   { filterHz: 7200, releaseSec: 0.42, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 2, jitterMs: 1, humanize: true },
@@ -706,14 +708,15 @@ class EarLabSampledInstrument {
       : baseReleaseSec;
 
     const allowHumanize = envOverride?.humanize !== false && (!prof || prof.humanize !== false);
-    const effSpreadMs = prof && Number.isFinite(prof.spreadMs) ? prof.spreadMs : this.chordSpreadMs;
+    const random = envOverride?.random || Math.random;
+    const effSpreadMs = envOverride?.spreadMs ?? prof?.spreadMs ?? this.chordSpreadMs;
     const effJitterMs = prof && Number.isFinite(prof.jitterMs) ? prof.jitterMs : this.noteJitterMs;
     const sortedMidis = allowHumanize && resolvedEntries.length >= 2
       ? resolvedEntries.map(e => e.targetMidi).sort((a, b) => a - b)
       : null;
-    // Pro Akkord einmalig gewürfelte, dezente Roll-Varianz (nie zweimal identisch, nie übertrieben)
-    const chordRollFactor = 0.65 + triRand01() * 0.70;
-    const invertRoll = this.chordRollMode === "roll" && resolvedEntries.length >= 3 && Math.random() < 0.16;
+    // Pro Akkord ein gemeinsamer, dezent variierter Anschlag.
+    const chordRollFactor = 0.65 + triRand01(random) * 0.70;
+    const invertRoll = this.chordRollMode === "roll" && resolvedEntries.length >= 3 && random() < 0.16;
     // Klangfarbe nach ausdrücklich angegebener Dynamik (nicht nach der akkordbedingt abgesenkten Velocity);
     // noch nicht decodierte Layer werden angestoßen, bis dahin klingt der Hauptlayer
     const layerSamples = this.velocityLayerStore && Number.isFinite(envOverride?.dynamic)
@@ -741,7 +744,7 @@ class EarLabSampledInstrument {
       let voiceStartAt = startAt;
       let voiceVel = safeVel;
       if (allowHumanize) {
-        const velJitter = 0.96 + triRand01() * 0.08;
+        const velJitter = 0.96 + triRand01(random) * 0.08;
         if (sortedMidis && sortedMidis.length >= 2) {
           const rank = sortedMidis.indexOf(targetMidi);
           const rawPos = sortedMidis.length > 1 ? rank / (sortedMidis.length - 1) : 0;
@@ -756,11 +759,11 @@ class EarLabSampledInstrument {
           if (this.chordRollMode === "ensemble") {
             // Streicher/Chor/Bläser: jede Stimme im Ensemble setzt organisch minimal versetzt ein
             const spreadRange = (effSpreadMs * dyadScale + effJitterMs) / 1000;
-            voiceStartAt += triRand01() * spreadRange;
+            voiceStartAt += triRand01(random) * spreadRange;
           } else {
             // Klavier/Gitarre: feines organisches Akkord-Roll + zufälliger Finger-Mikroversatz
             const rollSec = normPos * ((effSpreadMs * dyadScale * chordRollFactor) / 1000);
-            const jitterSec = triRand01() * (effJitterMs / 1000);
+            const jitterSec = triRand01(random) * (effJitterMs / 1000);
             voiceStartAt += rollSec + jitterSec;
           }
         } else {
@@ -1474,13 +1477,13 @@ class AudioEngine {
     // Dezente Stereo-Erstreflexionen (sehr leichtgewichtig)
     try {
       const earlyTapL = rawCtx.createDelay(0.06);
-      earlyTapL.delayTime.value = 0.017;
+      earlyTapL.delayTime.value = ROOM_EARLY_DELAYS[0];
       const earlyGainL = rawCtx.createGain();
-      earlyGainL.gain.value = 0.16;
+      earlyGainL.gain.value = ROOM_EARLY_GAIN;
       const earlyTapR = rawCtx.createDelay(0.06);
-      earlyTapR.delayTime.value = 0.026;
+      earlyTapR.delayTime.value = ROOM_EARLY_DELAYS[1];
       const earlyGainR = rawCtx.createGain();
-      earlyGainR.gain.value = 0.16;
+      earlyGainR.gain.value = ROOM_EARLY_GAIN;
 
       if (typeof rawCtx.createStereoPanner === "function") {
         const panL = rawCtx.createStereoPanner();
@@ -3528,8 +3531,8 @@ class AudioEngine {
     let shapedProfile = SAMPLED_STYLE_PROFILES[style] || null;
     const baseStyle = shapedProfile ? shapedProfile.base : style;
     const demoSampler = this.demoSamplers[baseStyle] || (baseStyle === "piano" ? this.demoPiano : null);
+    const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
     if (!demoSampler) {
-      const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
       if (stemKey) this.prioritizeStemDecode(stemKey);
       // Der Ersatzklang gäbe dem abgedämpften Schlag eine klare Tonhöhe – daher kurzer, ungestimmter perkussiver Impuls
       if (shapedProfile?.samplesOnly) {
@@ -3620,6 +3623,20 @@ class AudioEngine {
       const entry = { demoSampler, stopChain: chain?.stopChain || null };
       this.activeDemoNodes.push(entry);
 
+      // Nur musikalische Beispiele. Zeit, Hüllkurve und Effekte der
+      // Spieltechnik-, Vergleichs- und Referenzklänge bleiben unverändert.
+      const phraseDemo = EXPRESSIVE_PLAYBACK && !isStaccato && (articulation === "auto" || isMonoLegato)
+        && !style.startsWith("fx-") && !style.startsWith("guitar-")
+        && !shapedProfile?.wah && (!isSeq || arpeggioStepMs >= 90)
+        && (!envOverride || envOverride.phrase || (!Number.isFinite(envOverride.atTime)
+          && !envOverride.pitch && !envOverride.attackSec && !envOverride.releaseSec && envOverride.phrase !== false));
+      const demoEnv = (env, index, at, duration) => {
+        if (!phraseDemo) return env;
+        const phrase = envOverride?.phrase || (isSeq ? sequencePhrasing("example", index, samplerNotes.length) : null);
+        const plan = planStepPhrasing("interval", duration, { phrase });
+        return phraseEnvelope(demoSampler, stemKey, plan, env, at, duration, vel);
+      };
+
       if (isSeq) {
         samplerNotes.forEach((n, idx) => {
           const isLast = idx === samplerNotes.length - 1;
@@ -3638,10 +3655,10 @@ class AudioEngine {
               noteEnv.releaseSec = Math.min(0.16, stepSec * 0.42);
             }
           }
-          demoSampler.triggerAttackRelease(n, noteDur, tNote, vel, noteEnv);
+          demoSampler.triggerAttackRelease(n, noteDur, tNote, vel, demoEnv(noteEnv, idx, tNote, noteDur));
         });
       } else {
-        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, baseEnv);
+        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, demoEnv(baseEnv, 0, baseAt, stepDur));
       }
 
       setTimeout(() => {
@@ -4437,10 +4454,11 @@ class AudioEngine {
     const rawRequested = Number.isFinite(timingOpts?.atTime) ? timingOpts.atTime : (now + lead);
     // Schutz gegen Uhr-Mismatch (z. B. Fallback-Date.now() vor Context-Start)
     const safeRequested = rawRequested > now + 30 ? (now + lead) : rawRequested;
-    const at = Math.max(now + 0.018, safeRequested);
+    const phrasing = planStepPhrasing(_mode, durationSec, timingOpts);
+    const at = Math.max(now + 0.018, safeRequested + (phrasing?.delay || 0));
     const velScale = Number.isFinite(timingOpts?.velocity) ? Math.max(0.08, Math.min(1, timingOpts.velocity)) : 1;
     const minDur = timingOpts ? 0.14 : 0.2;
-    const dur = Math.max(minDur, durationSec);
+    const dur = Math.max(minDur, durationSec * (phrasing?.gate ?? 1));
     const hasNotes = Array.isArray(notes) && notes.length > 0;
     const exactVoices = timingOpts?.exactVoices === true;
     const hasBass = Boolean(bassNote && this.bass && (this.stemLevels.bass || 0) > 0.005);
@@ -4456,10 +4474,10 @@ class AudioEngine {
       const sorted = uniqNotes.slice().sort(
         (a, b) => EarLabSampledInstrument.noteToMidi(a) - EarLabSampledInstrument.noteToMidi(b)
       );
-      const onsetGapSec = 0.022;
+      const onsetGapSec = phrasing ? 0.006 : 0.022;
       harmonicVoices = [
-        { note: sorted[0], dur, at, vel: 0.50 * velScale },
-        { note: sorted[1], dur: Math.max(0.2, dur - onsetGapSec), at: at + onsetGapSec, vel: 1.0 * velScale }
+        { note: sorted[0], dur, at, vel: (phrasing ? .82 : .50) * velScale },
+        { note: sorted[1], dur: Math.max(0.2, dur - onsetGapSec), at: at + onsetGapSec, vel: (phrasing ? .91 : 1) * velScale }
       ];
     }
 
@@ -4493,7 +4511,8 @@ class AudioEngine {
     const sampleEnsembleOffsetSec = (stemKey) => {
       if (ensembleScale <= 0) return 0;
       const range = SAMPLED_STEM_CONFIG[stemKey]?.ensembleRangeMs || [0, 6];
-      const ms = (range[0] + triRand01() * (range[1] - range[0])) * ensembleScale;
+      const random = phrasing ? phraseRandom(phrasing.index, stemKey) : Math.random;
+      const ms = (range[0] + triRand01(random) * (range[1] - range[0])) * ensembleScale;
       return ms / 1000;
     };
 
@@ -4517,21 +4536,25 @@ class AudioEngine {
         const inst = this[stemKey];
         if (!inst) return;
         const stemOffset = sampleEnsembleOffsetSec(stemKey);
+        const env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
         if (harmonicVoices) {
-          harmonicVoices.forEach(v => inst.triggerAttackRelease([v.note], v.dur, v.at + stemOffset, v.vel, envOverride));
+          const extra = phrasing && stemKey === "guitar" ? .006 : 0;
+          harmonicVoices.forEach((v, i) => inst.triggerAttackRelease([v.note], v.dur - i * extra,
+            v.at + stemOffset + i * extra, v.vel, env));
         } else if (stemKey === "guitar" && guitarVoicing) {
           const guitarVel = Math.min(1, 1.02 / Math.sqrt(guitarVoicing.length)) * velScale;
-          inst.triggerAttackRelease(guitarVoicing, dur, at + stemOffset, guitarVel, envOverride);
+          inst.triggerAttackRelease(guitarVoicing, dur, at + stemOffset, guitarVel, env);
         } else {
           const stemNotes = stemKey === "piano" && pianoLeftHand ? [pianoLeftHand, ...uniqNotes] : uniqNotes;
-          inst.triggerAttackRelease(stemNotes, dur, at + stemOffset, chordVel, envOverride);
+          inst.triggerAttackRelease(stemNotes, dur, at + stemOffset, chordVel, env);
         }
       });
     }
 
     if (hasBass) {
-      const bassEnv = legatoMode ? { legatoGroup: legatoMode } : null;
       const bassOffset = sampleEnsembleOffsetSec("bass");
+      const bassEnv = phraseEnvelope(this.bass, "bass", phrasing, legatoMode ? { legatoGroup: legatoMode } : null,
+        at + bassOffset, dur, timingOpts?.velocity);
       this.bass.triggerAttackRelease(bassNote, dur, at + bassOffset, 0.95 * velScale, bassEnv);
     }
   }

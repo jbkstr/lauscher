@@ -464,6 +464,7 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
       : (step.articulation === "staccato" ? 0.52 : step.articulation === "legato" || step.articulation === "tenuto" ? 0.96 : 0.94);
     const playOpts = {
       atTime: base + offset,
+      phrase: { kind: "score" },
       exactVoices: true,
       guitarVoicing: false,
       legato: step.legato !== undefined ? step.legato : (step.articulation === "legato" ? "melody" : false)

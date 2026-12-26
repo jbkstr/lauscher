@@ -3558,15 +3558,7 @@ function playSingleExamReviewSnapshot(snap, side) {
         bars[snap.targetIndex] = { notes: ch.chordNotes, bass: ch.bassNote };
       }
     }
-    bars.forEach((b, idx) => {
-      const delay = idx * timing.stepMs;
-      const dur = idx === bars.length - 1 ? timing.finalDurSec : timing.stepDurSec;
-      audioEngine.registerTimer(() => {
-        if (audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep(b.notes, dur, b.bass, "cadence");
-      }, delay);
-    });
-    return Math.max(0, bars.length - 1) * timing.stepMs + timing.finalHoldMs;
+    return playCadenceBarsOnce(bars, { timing, playbackId: currentId });
   }
 
   if (isChordQualityMode(type)) {
@@ -3580,7 +3572,9 @@ function playSingleExamReviewSnapshot(snap, side) {
       seqNotes.forEach((n, idx) => {
         audioEngine.registerTimer(() => {
           if (audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([n], idx === seqNotes.length - 1 ? lastNoteDurSec : noteDurSec, null, "cadence");
+          audioEngine.playStep([n], idx === seqNotes.length - 1 ? lastNoteDurSec : noteDurSec, null, "cadence", {
+            phrase: sequencePhrasing("arpeggio", idx, seqNotes.length)
+          });
         }, idx * stepMs);
       });
       return cycleMs;
@@ -3633,10 +3627,10 @@ function playSingleExamReviewSnapshot(snap, side) {
     const noteName = side === "chosen" ? snap.chosenNoteName : snap.targetNoteName;
     if (!noteName) return 0;
     const { stepMs, note1DurSec, note2DurSec } = getMelodicIntervalTiming(snap.activeBpm || 90);
-    audioEngine.playStep([refNote], note1DurSec, null, "interval");
+    audioEngine.playStep([refNote], note1DurSec, null, "interval", intervalNoteOptions(refNote, noteName, 0));
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== currentId) return;
-      audioEngine.playStep([noteName], note2DurSec, null, "interval");
+      audioEngine.playStep([noteName], note2DurSec, null, "interval", intervalNoteOptions(refNote, noteName, 1));
     }, stepMs);
     return stepMs + Math.round(note2DurSec * 1000) + 120;
   }
@@ -3805,10 +3799,10 @@ function playSingleExamReviewSnapshot(snap, side) {
     const refNote = snap.refNote;
     const secondNote = side === "chosen" ? snap.chosenNoteName : snap.targetNoteName;
     if (!refNote || !secondNote) return 0;
-    audioEngine.playStep([refNote], 0.55, null, "interval", { velocity: 0.76 });
+    audioEngine.playStep([refNote], 0.55, null, "interval", intervalNoteOptions(refNote, secondNote, 0));
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== currentId) return;
-      audioEngine.playStep([secondNote], 0.9, null, "interval", { velocity: 0.84 });
+      audioEngine.playStep([secondNote], 0.9, null, "interval", intervalNoteOptions(refNote, secondNote, 1));
     }, 480);
     return 1420;
   }
@@ -3827,7 +3821,7 @@ function playSingleExamReviewSnapshot(snap, side) {
     notes.forEach((n, idx) => {
       audioEngine.registerTimer(() => {
         if (audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep([n], idx === notes.length - 1 ? 0.7 : 0.34, null, "interval", { velocity: 0.78 });
+        audioEngine.playStep([n], idx === notes.length - 1 ? 0.7 : 0.34, null, "interval", { velocity: 0.78, phrase: sequencePhrasing("scale", idx, notes.length) });
       }, idx * stepMs);
     });
     return Math.max(0, notes.length - 1) * stepMs + 750;
