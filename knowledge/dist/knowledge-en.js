@@ -3223,6 +3223,90 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Why Do We Get Earworms?","subtitle":"How repetition, expectation, and musical memory keep a melody looping in your head","tag":"Listening & Memory","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Listening &amp; Memory</span>
+        <h2>A loop your brain builds all by itself</h2>
+        <p class="article-lead">
+          You catch a few bars of a song in passing – and hours later that exact line is still spinning in your head. Music psychologists call this <strong>involuntary musical imagery</strong>; in everyday life, it is an <strong>earworm</strong>. A melody sticking like that is not a glitch in the system, but the result of <strong>repetition</strong>, <strong>expectation</strong>, and <strong>musical memory</strong> working closely together.
+        </p>
+
+        <h3>1. Repetition: Why your brain loves patterns</h3>
+        <p>
+          An earworm is almost never a full song. It is usually a compact snippet – a chorus hook or a short motif of two to four bars. Pieces of that size fit easily into working memory and replay effortlessly:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Short, singable contour:</strong> Catchy tunes move mostly in small, easy-to-sing steps (seconds and thirds). Your ear follows the line as naturally as a spoken phrase.</li>
+          <li><strong>One memorable hook:</strong> Too smooth feels predictable; too jumpy is hard to hold onto. A melody sticks best when a calm stepwise line is paired with <em>one</em> distinctive leap or rhythmic twist.</li>
+          <li><strong>Repetition with a gentle turn:</strong> When the same motif returns right away – slightly shifted or landing on a fresh note – it feels instantly familiar while staying engaging.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Listen &amp; compare: What sticks more easily?</h4>
+          <p>Both examples share the same key and tempo. The first builds on a repeating motif with one clear upward hook; the second wanders through wide leaps with no repetition:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Catchy loop (motif + hook)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contrast: no repetition</button>
+          </div>
+        </div>
+
+        <h3>2. Expectation: The pull of an open loop</h3>
+        <p>
+          Your brain never listens to music passively – it is always predicting one step ahead. It anticipates the next beat, the next scale degree, and above all the harmonic release back to the home note (the <strong>tonic</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Unfinished thoughts stay active:</strong> When a familiar phrase pauses on a tense degree – such as the dominant or the leading tone – your ear notices the missing landing. Much like the <strong>Zeigarnik effect</strong> for unfinished tasks, the brain keeps open musical ideas closer to the surface than neatly resolved ones.</li>
+          <li><strong>Built to circle back:</strong> Many pop choruses and 4-chord loops never settle onto a final resting tonic. Instead, the last chord and pickup notes lean straight back into bar one – an intentional endless loop.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Feel the pull: open or settled?</h4>
+          <p>Hear the open version first: it stops on the leading tone <strong>B</strong> over the dominant, so your mind almost supplies the missing <strong>C</strong> on its own. Then hear the same phrase come peacefully to rest:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Open ending (pulls forward)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Closed ending (comes to rest)</button>
+          </div>
+        </div>
+
+        <h3>3. Musical memory: The inner listening loop</h3>
+        <p>
+          The reason you can hear a tune inside your head without speakers is the <strong>phonological loop</strong> in working memory. It is the same short mental scratchpad you use to hold a phone number by silently repeating it – only here it stores pitch, timbre, and rhythm.
+        </p>
+        <p>
+          Listening and movement are tightly linked in that loop: even silent mental singing activates motor areas for voice, breath, and pulse. Once a melody is well worn into long-term memory, it tends to surface whenever your attention is lightly occupied – brushing your teeth, going for a walk, showering, or drifting toward sleep.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Common everyday triggers</h5>
+            <p>A stray word from the lyrics, a matching rhythm like footsteps or a turn signal, a familiar place, or simple quiet routine when your mind is idling.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Why this helps your ear training</h5>
+            <p>That exact inner listening loop powers <strong>audiation</strong> – hearing intervals, scale degrees, and melodies silently in your mind. Getting earworms means your musical memory is already wide awake.</p>
+          </div>
+        </div>
+
+        <h3>4. Turning earworms into practice – and letting them go</h3>
+        <p>
+          Instead of fighting a stubborn melody, try treating it as a quick listening exercise: which leap creates the hook? Does the phrase end suspended, or does it settle calmly on the tonic? Often that shift to curious listening is enough to untangle the loop.
+        </p>
+        <p>
+          When a tune still refuses to move on, four simple steps usually help:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Listen all the way to a real ending:</strong> Give your brain the resolution it keeps reaching for. Hearing the song finish cleanly often closes the open expectation.</li>
+          <li><strong>Give working memory a different job:</strong> A quick word puzzle, reading aloud, or a bit of mental math uses the same inner loop and gently nudges the tune aside.</li>
+          <li><strong>Play a short, resolved tune instead:</strong> A simple melody with a clear final cadence can overwrite the stuck snippet in working memory.</li>
+          <li><strong>Avoid forcing it away:</strong> Trying hard <em>not</em> to think of a melody makes you keep checking whether it is still there – restarting the loop each time.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">To the Melody reference →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Article: Musical Magnetism →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Article: Why Do My Mistakes Keep Coming Back? →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_EN = {"2,1":"<strong>Octave (2 : 1):</strong> Two long green root waves fit exactly <strong>4 half-length orange waves</strong>. In Track 3, the combined shape repeats identically at every dashed vertical mark — that’s why octaves almost fuse into one note.","3,2":"<strong>Perfect 5th (3 : 2):</strong> While the root completes 2 long green waves, the upper tone draws exactly <strong>3 orange waves</strong>. They lock cleanly together again every 2 cycles — steady, open, and full of power.","4,3":"<strong>Perfect 4th (4 : 3):</strong> 3 green cycles line up neatly with 4 orange cycles, then the whole pattern restarts in sync.","5,4":"<strong>Major 3rd (5 : 4):</strong> 4 green cycles meet 5 orange cycles. Track 3 draws a smooth, rolling wave — the warm sound behind major chords.","6,5":"<strong>Minor 3rd (6 : 5):</strong> 5 green cycles against 6 orange cycles — slightly tighter overlap than the Major 3rd, giving minor harmony its soulful color.","5,3":"<strong>Major 6th (5 : 3):</strong> Ratio 1.67 : 1 — the inversion of the Minor 3rd. Wide, singing, and nicely settled.","45,32":"<strong>Tritone (45 : 32):</strong> The orange wave crests refuse to line up cleanly with the green grid — watch Track 3 turn spiky and restless with tension!","16,15":"<strong>Minor 2nd (16 : 15):</strong> Both waves move at nearly the same speed, drifting slowly in and out of sync — creating those pulsing thick-and-thin swells in Track 3 (beating)."};
 const PHYSICS_OVERTONES_EN = [{"num":1,"note":"C2","ratio":"1× · Root","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Perf. 5th","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd Oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Maj 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Perf. 5th","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Nat. 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd Oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Maj 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Maj 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Alphorn Fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Perf. 5th","freq":784.92,"special":false}];

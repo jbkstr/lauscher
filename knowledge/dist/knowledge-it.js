@@ -3134,6 +3134,90 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Articolo: Il fenomeno dei 4 accordi →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Perché una melodia ci resta in testa?","subtitle":"Come ripetizione, attesa e memoria musicale fanno girare una melodia in testa","tag":"Ascolto e memoria","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Ascolto e memoria</span>
+        <h2>Un loop infinito che il tuo cervello costruisce da solo</h2>
+        <p class="article-lead">
+          Senti di sfuggita poche battute di una canzone – e ore dopo quella stessa riga continua a girarti in testa. In psicologia della musica si chiama <strong>immaginazione musicale involontaria</strong>, nella vita di tutti i giorni un <strong>tormentone in testa</strong>. Il fatto che una melodia resti così ostinata non è un errore del sistema, ma l’incontro tra <strong>ripetizione</strong>, <strong>attesa</strong> e <strong>memoria musicale</strong>.
+        </p>
+
+        <h3>1. Ripetizione: perché il cervello ama gli schemi</h3>
+        <p>
+          Quasi mai ci resta in testa un brano intero, ma un frammento compatto – di solito un ritornello o un breve motivo di due o quattro battute. Il cervello afferra questi piccoli blocchi in un colpo solo e li ripete senza fatica:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Profilo breve e cantabile:</strong> le melodie che restano impresse procedono soprattutto per piccoli passi facili da cantare (seconde e terze). L’orecchio segue la linea con la naturalezza di una frase parlata.</li>
+          <li><strong>Un solo gancio memorabile:</strong> troppo lineare annoia presto, troppo spigoloso si dimentica facilmente. Una melodia si fissa quando a una linea scorrevole affianca <em>un</em> salto spiccato o un piccolo spostamento ritmico.</li>
+          <li><strong>Ripetizione con una leggera svolta:</strong> quando lo stesso motivo ritorna subito dopo – un po’ spostato o con una nota d’arrivo diversa –, suona familiare ma resta vivo.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Ascolta e confronta: che cosa resta più impresso?</h4>
+          <p>Entrambi gli esempi hanno la stessa tonalità e lo stesso tempo. Il primo si basa su un motivo ripetuto con un netto salto verso l’alto; il secondo vaga tra salti ampi senza ripetizioni:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Loop orecchiabile (motivo + gancio)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contrasto: senza ripetizione</button>
+          </div>
+        </div>
+
+        <h3>2. Attesa: il richiamo del loop aperto</h3>
+        <p>
+          Il cervello non ascolta mai la musica in modo passivo: prova continuamente a prevedere il passo successivo. Si aspetta la prossima pulsazione, il prossimo grado della scala e soprattutto la risoluzione armonica verso la nota di riposo (la <strong>tonica</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Ciò che resta incompiuto rimane attivo:</strong> se una frase familiare si ferma su un grado teso – come la dominante o la sensibile –, l’orecchio avverte che manca il punto di arrivo. In modo simile all’<strong>effetto Zeigarnik</strong> per le attività interrotte, il cervello tiene più vive le idee musicali aperte rispetto a quelle concluse.</li>
+          <li><strong>Costruita per ricominciare:</strong> molti ritornelli pop e giri di 4 accordi non si fermano mai su una tonica conclusiva. L’ultima battuta rilancia armonia e ritmo direttamente verso la prima, creando un cerchio continuo.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Senti la spinta: aperta o risolta?</h4>
+          <p>Ascolta prima la versione aperta: si ferma sulla sensibile <strong>Si</strong> sopra la dominante, così che la tua mente aggiunge quasi da sola il <strong>Do</strong> mancante. Poi ascolta la stessa frase arrivare a riposo:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Finale aperto (spinge avanti)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Finale chiuso (arriva a riposo)</button>
+          </div>
+        </div>
+
+        <h3>3. Memoria musicale: il circuito dell’ascolto interiore</h3>
+        <p>
+          Se riesci a sentire una melodia in testa senza altoparlanti è merito del <strong>circuito fonologico</strong> della memoria di lavoro. È lo stesso breve taccuino mentale che usi per ricordare un numero di telefono ripetendolo in silenzio – qui dedicato ad altezze, timbri e ritmi.
+        </p>
+        <p>
+          Ascolto e movimento sono strettamente intrecciati: anche cantare in silenzio attiva le aree motorie di voce, respiro e pulsazione. Quando una melodia è ben consolidata nella memoria a lungo termine, riemerge appena la tua attenzione è poco impegnata – mentre ti lavi i denti, cammini, fai la doccia o prima di addormentarti.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Inneschi comuni di ogni giorno</h5>
+            <p>Una singola parola del testo, un ritmo simile come dei passi o una freccia dell’auto, un luogo familiare o una semplice routine tranquilla a mente libera.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Il tuo vantaggio nell’allenamento dell’orecchio</h5>
+            <p>Quello stesso circuito interiore rende possibile l’<strong>audiazione</strong> – ascoltare dentro di sé intervalli, gradi e melodie. Se una melodia ti resta in testa, la tua memoria musicale è già molto sveglia.</p>
+          </div>
+        </div>
+
+        <h3>4. Usare una melodia in testa – e lasciarla andare</h3>
+        <p>
+          Invece di combattere una melodia ostinata, trasformala in un breve esercizio d’ascolto: quale salto crea il gancio? La frase resta sospesa o scende con calma sulla tonica? Spesso basta questo ascolto curioso per sciogliere il loop.
+        </p>
+        <p>
+          Se la melodia continua comunque a girare, aiutano quattro strategie semplici:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Ascoltarla fino a un vero finale:</strong> offri al cervello la risoluzione che cerca. Sentire il brano chiudersi in modo chiaro spegne spesso l’attesa aperta.</li>
+          <li><strong>Impegnare la memoria di lavoro con altro:</strong> un piccolo gioco di parole, leggere ad alta voce o fare due calcoli a mente usano lo stesso spazio di lavoro e spostano la melodia.</li>
+          <li><strong>Ascoltare un breve motivo ben concluso:</strong> una melodia semplice con una cadenza finale chiara può sostituire il frammento bloccato.</li>
+          <li><strong>Non scacciarla a forza:</strong> sforzarti di <em>non</em> pensare a una canzone ti porta a controllare di continuo se c’è ancora – riavviando il loop ogni volta.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Alla guida sulla melodia →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Articolo: Magnetismo musicale →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Articolo: Perché i miei errori ritornano? →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

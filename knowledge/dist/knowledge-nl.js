@@ -3223,6 +3223,90 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Het 4-akkoordenfenomeen →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Waarom krijg je een oorwurm?","subtitle":"Hoe herhaling, verwachting en muzikaal geheugen een melodie in je hoofd laten rondzingen","tag":"Luisteren & geheugen","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Luisteren &amp; geheugen</span>
+        <h2>Een eindeloze lus die je brein zelf bouwt</h2>
+        <p class="article-lead">
+          Je vangt in het voorbijgaan een paar maten van een lied op – en uren later draait precies die regel nog steeds in je hoofd. In de muziekpsychologie heet dit <strong>onwillekeurige muzikale voorstelling</strong>, in het dagelijks leven gewoon een <strong>oorwurm</strong>. Dat een melodie zo hardnekkig blijft hangen is geen foutje, maar het samenspel van <strong>herhaling</strong>, <strong>verwachting</strong> en <strong>muzikaal geheugen</strong>.
+        </p>
+
+        <h3>1. Herhaling: waarom je brein dol is op patronen</h3>
+        <p>
+          Een oorwurm is bijna nooit een heel lied, maar een compact fragment – meestal een refrein of een kort motief van twee tot vier maten. Zulke bouwstenen pakt je brein in één keer op en speelt ze moeiteloos opnieuw af:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Korte, zingbare contour:</strong> typische oorwurmen bewegen vooral in kleine, goed zingbare stappen (secunden en tertsen). Je oor volgt de lijn net zo vanzelfsprekend als een gesproken zin.</li>
+          <li><strong>Eén opvallende haak:</strong> te glad wordt snel saai, te springerig blijft nauwelijks hangen. Een melodie nestelt zich het best wanneer een rustige lijn wordt gecombineerd met <em>één</em> duidelijke sprong of een kleine ritmische verschuiving.</li>
+          <li><strong>Herhaling met een kleine draai:</strong> komt hetzelfde motief meteen daarna terug – licht verschoven of met een andere doeltoon –, dan voelt het direct vertrouwd en blijft het toch boeiend.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Luister en vergelijk: wat blijft eerder hangen?</h4>
+          <p>Beide voorbeelden hebben dezelfde toonsoort en hetzelfde tempo. Het eerste bouwt op een terugkerend motief met een duidelijke sprong omhoog; het tweede zwerft zonder herhaling door grote sprongen:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Pakkende lus (motief + haak)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contrast: zonder herhaling</button>
+          </div>
+        </div>
+
+        <h3>2. Verwachting: de trekkracht van een open lus</h3>
+        <p>
+          Je brein luistert nooit alleen passief naar muziek – het schat voortdurend één stap vooruit. Het verwacht de volgende puls, de volgende trap van de toonladder en vooral de harmonische oplossing terug naar de grondtoon (de <strong>tonica</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Onvoltooide gedachten blijven actief:</strong> stopt een vertrouwde frase op een gespannen trap – zoals de dominant of de leidtoon –, dan mist je oor het rustpunt. Vergelijkbaar met het <strong>Zeigarnik-effect</strong> bij onafgemaakte taken houdt je brein open muzikale zinnen langer wakker dan netjes afgeronde.</li>
+          <li><strong>Gemaakt om rond te lopen:</strong> veel poprefreinen en 4-akkoordenlussen landen aan het eind niet echt op een rustige slottonica, maar sturen harmonie en ritme direct terug naar de eerste maat – een gebouwde herhaallus.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Voel de spanning: open of geland?</h4>
+          <p>Luister eerst naar de open versie: die stopt op de leidtoon <strong>B</strong> boven de dominant, waardoor je hoofd de ontbrekende <strong>C</strong> haast vanzelf aanvult. Luister daarna naar dezelfde frase met een rustig slot:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Open einde (trekt verder)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Gesloten slot (komt tot rust)</button>
+          </div>
+        </div>
+
+        <h3>3. Muzikaal geheugen: de innerlijke luisterlus</h3>
+        <p>
+          Dat je een melodie zonder luidsprekers in je hoofd kunt horen, komt door de <strong>fonologische lus</strong> in je werkgeheugen. Dat is hetzelfde korte kladblok waarmee je een telefoonnummer onthoudt door het in stilte te herhalen – alleen dan voor toonhoogtes, klankkleuren en ritmes.
+        </p>
+        <p>
+          Luisteren en bewegen werken daarbij nauw samen: zelfs bij stil meezingen in je hoofd worden motorische gebieden voor stem, adem en puls mee geactiveerd. Zodra een melodie stevig in je langetermijngeheugen zit, springt ze makkelijk aan wanneer je aandacht weinig te doen heeft – bij het tandenpoetsen, wandelen, douchen of vlak voor het slapen.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Veelvoorkomende triggers</h5>
+            <p>Een los woord uit de tekst, een vergelijkbaar ritme zoals voetstappen of een knipperlicht, een vertrouwde plek of gewoon een rustige routine zonder veel denkwerk.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Jouw voordeel bij gehoortraining</h5>
+            <p>Precies die innerlijke luisterlus maakt <strong>audiatie</strong> mogelijk – het innerlijk voorhoren van intervallen, trappen en melodieën. Wie oorwurmen krijgt, heeft al een heel wakker muzikaal geheugen.</p>
+          </div>
+        </div>
+
+        <h3>4. Een oorwurm benutten – en weer loslaten</h3>
+        <p>
+          In plaats van je te ergeren aan een hardnekkige melodie kun je haar als kleine luisteroefening gebruiken: welke sprong vormt de haak? Blijft de zin open hangen of zakt ze rustig terug naar de tonica? Vaak doorbreekt dat nieuwsgierige luisteren de lus al.
+        </p>
+        <p>
+          Blijft het deuntje toch maar rondzingen, dan helpen vier eenvoudige manieren:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Eén keer tot een echt slot luisteren:</strong> geef je brein de oplossing waar het op wacht. Zodra het nummer netjes eindigt, sluit de open verwachting zich vaak vanzelf.</li>
+          <li><strong>Je werkgeheugen iets anders geven:</strong> een korte woordpuzzel, hardop lezen of een paar rekensommen gebruiken dezelfde lus en schuiven de melodie opzij.</li>
+          <li><strong>Een korte, afgeronde melodie opzetten:</strong> een eenvoudig motief met een duidelijke slotcadens kan het vastgelopen fragment overschrijven.</li>
+          <li><strong>Niet krampachtig wegdrukken:</strong> wie zich dwingt om <em>niet</em> aan een lied te denken, controleert steeds of het er nog is – en start de lus telkens opnieuw.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Naar de melodie-referentie →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikel: Magnetisme in het oor →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Waarom komen mijn fouten steeds terug? →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];
