@@ -53,6 +53,8 @@ const SAMPLED_STEM_CONFIG = {
 
 // Klangfarbe und Artikulation sind unabhängig vom Raum. dry und concert
 // bleiben als Klavierfarben für bestehende Profile abrufbar.
+const ROOM_EARLY_DELAYS = [.017, .026];
+const ROOM_EARLY_GAIN = .16;
 const ROOM_DAMP_HZ = Object.freeze({ dry: 5200, natural: 4800, concert: 5600 });
 const PIANO_TONE_PROFILES = {
   focus:   { filterHz: 7200, releaseSec: 0.42, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 2, jitterMs: 1, humanize: true },
@@ -1475,13 +1477,13 @@ class AudioEngine {
     // Dezente Stereo-Erstreflexionen (sehr leichtgewichtig)
     try {
       const earlyTapL = rawCtx.createDelay(0.06);
-      earlyTapL.delayTime.value = 0.017;
+      earlyTapL.delayTime.value = ROOM_EARLY_DELAYS[0];
       const earlyGainL = rawCtx.createGain();
-      earlyGainL.gain.value = 0.16;
+      earlyGainL.gain.value = ROOM_EARLY_GAIN;
       const earlyTapR = rawCtx.createDelay(0.06);
-      earlyTapR.delayTime.value = 0.026;
+      earlyTapR.delayTime.value = ROOM_EARLY_DELAYS[1];
       const earlyGainR = rawCtx.createGain();
-      earlyGainR.gain.value = 0.16;
+      earlyGainR.gain.value = ROOM_EARLY_GAIN;
 
       if (typeof rawCtx.createStereoPanner === "function") {
         const panL = rawCtx.createStereoPanner();
@@ -4534,7 +4536,7 @@ class AudioEngine {
         const inst = this[stemKey];
         if (!inst) return;
         const stemOffset = sampleEnsembleOffsetSec(stemKey);
-        const env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity);
+        const env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
         if (harmonicVoices) {
           const extra = phrasing && stemKey === "guitar" ? .006 : 0;
           harmonicVoices.forEach((v, i) => inst.triggerAttackRelease([v.note], v.dur - i * extra,

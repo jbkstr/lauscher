@@ -67,6 +67,23 @@ module.exports = t => {
     assert.ok(Number.isFinite(sb.intervalLevelDb({}, [60, 60], 1, true)));
   });
 
+  t.test("Raumkorrektur: begrenzt, umkehrbar und je Impulsantwort nur einmal berechnet", () => {
+    let reads = 0;
+    const data = Float32Array.from({ length: 2400 }, (_, i) => .05 * Math.cos(i * 2 * Math.PI * 440 / 48000));
+    const ir = { sampleRate: 48000, length: data.length, getChannelData() { reads++; return data; } };
+    const engine = { pianoReverb: { buffer: ir }, instrumentReverbMix: { voice: 0, brass: 1 } };
+    assert.equal(sb.intervalRoomDb(engine, "voice", [60, 69]), 0);
+    assert.equal(sb.intervalRoomDb(engine, "brass", [60, 69]), 0);
+    assert.equal(reads, 0);
+    engine.instrumentReverbMix.voice = .4;
+    assert.equal(sb.intervalRoomDb(engine, "voice", [60, 69]), 1.6);
+    assert.equal(sb.intervalRoomDb(engine, "voice", [69, 60]), -1.6);
+    assert.equal(reads, 4);
+    engine.pianoReverb.buffer = { ...ir };
+    assert.equal(sb.intervalRoomDb(engine, "voice", [60, 69]), 1.6);
+    assert.equal(reads, 8);
+  });
+
   t.test("Harmonisches Intervall: nahezu gemeinsam, ausgewogen, gemeinsames Ende", () => {
     for (const stem of ["guitar", "strings"]) {
       const { engine, calls } = capture(stem);

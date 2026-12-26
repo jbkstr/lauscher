@@ -65,7 +65,46 @@ function intervalNoteOptions(first, second, index, atTime) {
   return { atTime, legato: "melody", phrase: intervalPhrasing(first, second, index) };
 }
 
-function intervalLevelDb(inst, pair, index, sustained) {
+// Frühe Reflexionen können den Grundton je nach Tonhöhe verstärken oder
+// auslöschen. Die in Phase zurückkehrende Energie des tatsächlichen Raums
+// abschätzen. Ein Wert je Ton und Impulsantwort, kein zusätzlicher Audiopfad.
+const phraseRoomCache = new WeakMap();
+function phraseRoomResponse(ir, midi) {
+  let levels = phraseRoomCache.get(ir);
+  if (!levels) {
+    levels = new Map();
+    phraseRoomCache.set(ir, levels);
+  }
+  if (levels.has(midi)) return levels.get(midi);
+  const omega = 2 * Math.PI * EarLabSampledInstrument.midiToFreq(midi);
+  const decay = Math.exp(-1 / (ir.sampleRate * .09));
+  const cos = decay * Math.cos(omega / ir.sampleRate);
+  const sin = decay * Math.sin(omega / ir.sampleRate);
+  const l = ir.getChannelData(0), r = ir.getChannelData(1);
+  const end = Math.min(ir.length, Math.round(.36 * ir.sampleRate));
+  let response = 0, real = 1, imag = 0;
+  for (let i = 0; i < end; i++) {
+    response += real * (l[i] + r[i]) * .5;
+    const previous = real;
+    real = real * cos - imag * sin;
+    imag = previous * sin + imag * cos;
+  }
+  for (const delay of ROOM_EARLY_DELAYS) response += ROOM_EARLY_GAIN * Math.cos(omega * delay);
+  levels.set(midi, response);
+  return response;
+}
+
+function intervalRoomDb(engine, stem, pair) {
+  const ir = engine?.pianoReverb?.buffer;
+  const wet = engine?.instrumentReverbMix?.[stem];
+  // Beim obertonreichen Blech beschreibt der Grundton allein den Klang zu wenig.
+  if (!ir || !wet || stem === "brass" || pair[0] === pair[1]) return 0;
+  const diff = phraseRoomResponse(ir, pair[1]) - phraseRoomResponse(ir, pair[0]);
+  // Nur anteilig korrigieren (Hallrückweg, Obertöne), nie mehr als 1,6 dB.
+  return Math.max(-1.6, Math.min(1.6, 3 * wet * diff));
+}
+
+function intervalLevelDb(inst, pair, index, sustained, roomDb = 0, accent = .65) {
   // Der erste Ton muss für alle möglichen Antworten exakt gleich bleiben.
   const reference = -.85;
   if (index === 0) return reference;
@@ -73,8 +112,8 @@ function intervalLevelDb(inst, pair, index, sustained) {
   const diff = levels.includes(null) ? 0 : levels[1] - levels[0];
   // Extreme Registerunterschiede nur begrenzt ausgleichen. Die Größe des Intervalls hat keinen
   // eigenen Akzent. Der zweite Bogen erreicht sein Maximum früher als der erste.
-  const goal = Math.sign(pair[1] - pair[0]) * .65 - (sustained ? .9 : 0);
-  return reference + Math.max(-5, Math.min(4, goal - diff));
+  const goal = Math.sign(pair[1] - pair[0]) * accent - (sustained ? .9 : 0);
+  return reference + Math.max(-5, Math.min(4, goal - diff - roomDb));
 }
 
 // Alle Zeiten bleiben relativ zum ursprünglichen Raster. Ein vorgezogener
@@ -153,7 +192,7 @@ function phraseRandom(index, stem) {
   };
 }
 
-function phraseEnvelope(inst, stem, plan, env, at, dur, velocity) {
+function phraseEnvelope(inst, stem, plan, env, at, dur, velocity, engine) {
   const profile = PHRASE_PROFILES[stem];
   if (!plan || !profile || !inst.rawCtx?.createGain) return env;
   const { shape, pair, index } = plan;
@@ -183,7 +222,9 @@ function phraseEnvelope(inst, stem, plan, env, at, dur, velocity) {
     result.releaseSec = release * (shape === "land" ? 1.24 : shape === "quick" ? .58 : .75);
   }
 
-  const level = pair ? intervalLevelDb(inst, pair, index, swell) : plan.db * (swell ? .66 : 1);
+  const level = pair
+    ? intervalLevelDb(inst, pair, index, swell, index ? intervalRoomDb(engine, stem, pair) : 0, stem === "voice" ? .4 : .65)
+    : plan.db * (swell ? .66 : 1);
   const curve = swell ? PHRASE_CURVES[shape] : [[0, 0], [.5, 0], [1, shape === "land" ? -1.6 : -.44]];
   // Kräftige, ausdrücklich gesetzte Anschläge nicht zusätzlich aufschaukeln.
   const headroom = Number.isFinite(velocity) ? Math.max(.25, Math.min(1, (1.1 - velocity) * 3)) : 1;
