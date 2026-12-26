@@ -11,6 +11,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
 
+**Fixed**
+- In the welcome assistant, the step counter ("Step 2 of 5") now appears in the language you chose instead of staying in English.
+
 ## 0.63.0-beta (Build 82) – 2026-12-25
 
 **Added**

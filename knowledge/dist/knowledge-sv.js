@@ -176,11 +176,11 @@ function renderCircleOfFifthsTheoryHTML_SV() {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger (+1 ♯) • kvintsteg uppåt</h5>
-          <p><code>C → G → D → A → E → H → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Dansar Alltid Efter Hans Fiol”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
+          <p><code>C → G → D → A → E → H → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster (+1 ♭) • kvartsteg uppåt</h5>
-          <p><code>C → F → B → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fyra Busiga Elever Anar Dolda Gåtor”</em>. Ordningen för ♭: <code>b – ess – ass – dess – gess – cess</code>.</p>
+          <p><code>C → F → B → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em>. Ordningen för ♭: <code>b – ess – ass – dess – gess – cess</code>.</p>
         </div>
       </div>
     </article>
@@ -395,11 +395,11 @@ function renderKeysReferenceHTML_SV(circleFilter = "all") {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger: korstonarter (♯)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Dansar Alltid Efter Hans Fiol”</em> (G, D, A, E, H, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em> (G, D, A, E, H, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster: b-tonarter (♭)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Fyra Busiga Elever Anar Dolda Gåtor”</em> (F, B, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>b – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em> (F, B, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>b – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
         </div>
       </div>
       <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 halvtoner, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>
@@ -707,14 +707,14 @@ function renderNotationReferenceHTML_SV() {
           ${trebleAnchorSvg}
           <h5>G-klav (diskantklav)</h5>
           <p>Spiralen omsluter <strong>2:a linjen nerifrån = g' (G4)</strong>. Standard för melodiinstrument (fiol, flöjt, trumpet), sång (sopran/alt) och pianots högerhand.</p>
-          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>e' – g' – h' – d'' – f''</em> (”En Glad Häst Dansar Fint”); mellanrummen: <em>f' – a' – c'' – e''</em> (FACE).</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>e' – g' – h' – d'' – f''</em> (”En Gammal Häst Dansar Fint”); mellanrummen: <em>f' – a' – c'' – e''</em> (FACE).</p>
           <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hör ankartonen g' (G4)</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>Basklav (F-klav)</h5>
           <p>De två prickarna ramar in <strong>4:e linjen nerifrån = lilla f (F3)</strong>. Standard för pianots vänsterhand, cello, kontrabas, elbas, trombon, fagott och låga mansröster.</p>
-          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>G – H – d – f – a</em> (”Glada Hundar Dansar För Alla”); mellanrummen: <em>A – c – e – g</em> (”Anna Cyklar Efter Gustav”).</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>G – H – d – f – a</em> (”Glada Hundar Dansar Fint Alltid”); mellanrummen: <em>A – c – e – g</em> (”Alla Cyklar Efter Glass”).</p>
           <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hör ankartonen f (F3)</button>
         </div>
         <div class="notation-knowledge-card">
@@ -2212,7 +2212,7 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
 
         <h3>1. Kvintcirkeln &amp; tonarternas förtecken</h3>
         <p>
-          I kvintcirkeln vandrar tonarterna medsols uppåt i rena kvinter (varje steg får ett <strong>♯</strong> till) och motsols nedåt i kvinter (varje steg får ett <strong>♭</strong> till):
+          I kvintcirkeln vandrar tonarterna medurs uppåt i rena kvinter (varje steg får ett <strong>♯</strong> till) och moturs nedåt i kvinter (varje steg får ett <strong>♭</strong> till):
         </p>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">

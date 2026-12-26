@@ -1185,11 +1185,11 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger (+1 ♯) • kvintsteg uppåt</h5>
-          <p><code>C → G → D → A → E → H → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Dansar Alltid Efter Hans Fiol”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
+          <p><code>C → G → D → A → E → H → Fiss</code><br>Klangen öppnar sig och ljusnar. Minnesramsa för dur: <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em>. Ordningen för ♯: <code>fiss – ciss – giss – diss – aiss – eiss</code>.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster (+1 ♭) • kvartsteg uppåt</h5>
-          <p><code>C → F → B → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fyra Busiga Elever Anar Dolda Gåtor”</em>. Ordningen för ♭: <code>b – ess – ass – dess – gess – cess</code>.</p>
+          <p><code>C → F → B → Ess → Ass → Dess → Gess</code><br>Färgen blir mjukare och mer avspänd. Minnesramsa för dur: <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em>. Ordningen för ♭: <code>b – ess – ass – dess – gess – cess</code>.</p>
         </div>
       </div>
     </article>

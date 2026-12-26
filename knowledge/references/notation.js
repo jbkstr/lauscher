@@ -2484,14 +2484,14 @@ registerRenderers("notation", {
           ${trebleAnchorSvg}
           <h5>G-klav (diskantklav)</h5>
           <p>Spiralen omsluter <strong>2:a linjen nerifrån = g' (G4)</strong>. Standard för melodiinstrument (fiol, flöjt, trumpet), sång (sopran/alt) och pianots högerhand.</p>
-          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>e' – g' – h' – d'' – f''</em> (”En Glad Häst Dansar Fint”); mellanrummen: <em>f' – a' – c'' – e''</em> (FACE).</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>e' – g' – h' – d'' – f''</em> (”En Gammal Häst Dansar Fint”); mellanrummen: <em>f' – a' – c'' – e''</em> (FACE).</p>
           <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hör ankartonen g' (G4)</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>Basklav (F-klav)</h5>
           <p>De två prickarna ramar in <strong>4:e linjen nerifrån = lilla f (F3)</strong>. Standard för pianots vänsterhand, cello, kontrabas, elbas, trombon, fagott och låga mansröster.</p>
-          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>G – H – d – f – a</em> (”Glada Hundar Dansar För Alla”); mellanrummen: <em>A – c – e – g</em> (”Anna Cyklar Efter Gustav”).</p>
+          <p><strong>Minnesramsa för linjerna (nerifrån och upp):</strong> <em>G – H – d – f – a</em> (”Glada Hundar Dansar Fint Alltid”); mellanrummen: <em>A – c – e – g</em> (”Alla Cyklar Efter Glass”).</p>
           <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hör ankartonen f (F3)</button>
         </div>
         <div class="notation-knowledge-card">

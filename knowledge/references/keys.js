@@ -1737,11 +1737,11 @@ registerRenderers("keys", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Åt höger: korstonarter (♯)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Dansar Alltid Efter Hans Fiol”</em> (G, D, A, E, H, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Drog Alltid Efter Hungriga Fiskar”</em> (G, D, A, E, H, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Åt vänster: b-tonarter (♭)</h5>
-          <p><strong>Minnesramsa för dur:</strong> <em>”Fyra Busiga Elever Anar Dolda Gåtor”</em> (F, B, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>b – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bergs Essenser Assisterar Dessertens Gester”</em> (F, B, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>b – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
         </div>
       </div>
       <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 halvtoner, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>

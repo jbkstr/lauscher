@@ -1128,9 +1128,10 @@ function refreshLanguageDependentUI(lang) {
 
   refreshCurrentQuoteLocalization();
   renderHomeProfileGreeting();
-  // Willkommens-Assistent: per JS erzeugte Karten (Instrumente, Schwerpunkte, Lernpfade) nach dem
+  // Willkommens-Assistent: per JS erzeugte Texte (Fortschritt, Instrumente, Schwerpunkte, Lernpfade) nach dem
   // Nachladen des Sprachpakets neu beschriften
   if (typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen()) {
+    if (typeof renderWelcomeProgress === "function") renderWelcomeProgress();
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
   }

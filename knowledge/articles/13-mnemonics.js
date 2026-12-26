@@ -1672,7 +1672,7 @@ registerArticle({
 
         <h3>1. Kvintcirkeln &amp; tonarternas förtecken</h3>
         <p>
-          I kvintcirkeln vandrar tonarterna medsols uppåt i rena kvinter (varje steg får ett <strong>♯</strong> till) och motsols nedåt i kvinter (varje steg får ett <strong>♭</strong> till):
+          I kvintcirkeln vandrar tonarterna medurs uppåt i rena kvinter (varje steg får ett <strong>♯</strong> till) och moturs nedåt i kvinter (varje steg får ett <strong>♭</strong> till):
         </p>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
