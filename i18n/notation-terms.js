@@ -3019,7 +3019,7 @@ const NOTATION_TERMS_I18N = {
       es: "Barras de repetición (|: … :|): al llegar a :|, volver a |: (o al inicio de la obra si no hay apertura).",
       it: "Ritornello (|: … :|): arrivato a :|, si torna al segno |: (oppure all’inizio del brano).",
       nl: "Herhalingstekens (dubbele maatstreep met twee punten |: … :|): zodra je bij :| komt, spring je terug naar het openende |: (of helemaal naar het begin als dat er niet staat).",
-      no: "Repetisjonstegn (taktstrek med to prikker |: … :|): når du kommer til :|, hopp tilbake til |: (eller helt til starten hvis det ikke finnes noe åpningstegn).",
+      no: "Repetisjonstegn (taktstrek med to prikker |: … :|): når du kommer til :|, hopp tilbake til |: (eller helt til starten hvis det ikke finnes noe åpningstegn).",
       pl: "Znaki repetycji (|: … :|): po dojściu do :| wracasz do |: (lub na sam początek utworu).",
       uk: "Знаки репризи (|: … :|): дійшовши до :|, повертайся до |: (або на початок твору).",
       ur: "دہرانے کی علامت (|: … :|): :| پر پہنچ کر |: (یا دھن کے آغاز) پر واپس جانا۔",

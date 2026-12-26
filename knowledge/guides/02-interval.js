@@ -394,7 +394,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Melodiske intervaller (nedover)</h5>
-          <p>To toner klinger etter hverandre nedover: Takt 1 starter på en tilfeldig høyere utgangstone (leie <code>F♯4–F5</code>), takt 2 spør etter avstanden nedover – en klassisk lytteutfordring!</p>
+          <p>To toner klinger etter hverandre nedover: Takt 1 starter på en tilfeldig høyere utgangstone (leie <code>Fiss4–F5</code>), takt 2 spør etter avstanden nedover – en klassisk lytteutfordring!</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Harmoniske intervaller</h5>

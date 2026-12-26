@@ -4630,7 +4630,7 @@ registerColocatedPhrases({
     ar: "▶ تآلف المرافقة",
     nl: "▶ Begeleidingsakkoord",
     sv: "▶ Kompackord",
-    no: "▶ Akkompagnementsakkord"
+    no: "▶ Kompakkord"
   },
   "Kein bequemer Griff in dieser Stimmung gefunden – tippe Töne frei an.": {
     fr: "Aucun doigté confortable trouvé dans cet accordage — touche librement les cases.",
