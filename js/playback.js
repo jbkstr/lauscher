@@ -591,17 +591,16 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
   triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
   document.getElementById("stageSubtext").textContent = ex.byBar ? `${getRhythmBarLevelLabel(ex.level)} ✓` : tr("RHYTHMUS GELÖST! (4/4)", "RHYTHM SOLVED! (4/4)");
   document.getElementById("stageMainText").textContent = ex.rhythmSlots.map(s => s.cell.short).join(" • ");
-  document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
+  const successEcho = prepareSuccessEcho(ex, streakRes.count);
+  document.getElementById("stageFunctionText").textContent = successEcho?.caption || tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
 
-  const completionPlaybackId = audioEngine.playbackId;
-  audioEngine.registerTimer(() => {
-    if (audioEngine.playbackId !== completionPlaybackId) return;
-    if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-dictation") return;
+  continueWithSuccessEcho(ex, successEcho, 1150, () => {
+    if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-dictation" || state.currentExercise !== ex) return;
     generateExercise();
     if (state.settings.rhythmDictationAutoNext) {
       playSequence();
     }
-  }, holdForStageMoment(1150));
+  });
 }
 
 /**
@@ -938,7 +937,8 @@ function renderRhythmTapPad() {
   });
 
   padBtn.addEventListener("click", (e) => {
-    if (Date.now() - lastPointerDownWallMs < 350) return;
+    // Klingt der Takt gerade nach, startet ein überzähliger Schlag keine neue Runde
+    if (Date.now() - lastPointerDownWallMs < 350 || isSuccessEchoActive()) return;
     const session = state.rhythmTapSession;
     if (session && !session.ended) {
       if (session.phase === "listen") {
@@ -1250,14 +1250,14 @@ function finishRhythmTapRound() {
 
   updatePlayButtonUI(false);
 
-  if (res.passed && state.settings.rhythmTapAutoNext) {
-    const finishPlaybackId = audioEngine.playbackId;
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== finishPlaybackId) return;
-      if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap") return;
+  if (res.passed) {
+    const beatSec = session.beatMs / 1000;
+    const startAtSec = getNextPulseSec(session.playerBarAudioStartSec + ex.beatsPerBar * beatSec, beatSec);
+    continueWithSuccessEcho(ex, prepareSuccessEcho(ex, streakRes.count), 1350, () => {
+      if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap" || state.currentExercise !== ex) return;
       generateExercise();
       playSequence();
-    }, holdForStageMoment(1350));
+    }, { autoNext: Boolean(state.settings.rhythmTapAutoNext), startAtSec });
   }
 
   return res;

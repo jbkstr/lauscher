@@ -6221,8 +6221,8 @@ registerColocatedStatic({
     ar: "صوت عند الإجابة الصحيحة"
   },
   "settings.answerSoundHint": {
-    de: "Intervalle, Kadenzen und Modi klingen kurz nach, beim Notenlesen ertönt die Note.",
-    en: "Intervals, cadences and modes ring on briefly; in note reading you hear the note.",
+    de: "Intervalle, Kadenzen, Modi, Melodien und Rhythmen klingen kurz nach, beim Notenlesen ertönt die Note.",
+    en: "Intervals, cadences, modes, melodies and rhythms ring on briefly; in note reading you hear the note.",
     fr: "Intervalles, cadences et modes résonnent encore un instant ; en lecture de notes, on entend la note.",
     es: "Intervalos, cadencias y modos siguen sonando un momento; al leer notas, suena la nota.",
     it: "Intervalli, cadenze e modi risuonano ancora un attimo; nella lettura delle note si sente la nota.",

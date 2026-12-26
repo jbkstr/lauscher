@@ -355,8 +355,9 @@ module.exports = (t) => {
       const solved = count("recordExerciseStreakSuccess(");
       if (!solved) continue;
       files++;
-      const holds = count("holdForStageMoment(");
-      if (holds < solved - (withoutHold[file] || 0)) problems.push(`${file}: ${solved} richtige Antworten, aber nur ${holds}-mal holdForStageMoment()`);
+      // continueWithSuccessEcho hält selbst an (geprüft in musical-moments-melody.test.js)
+      const holds = count("holdForStageMoment(") + count("continueWithSuccessEcho(");
+      if (holds < solved - (withoutHold[file] || 0)) problems.push(`${file}: ${solved} richtige Antworten, aber nur ${holds}-mal holdForStageMoment() oder continueWithSuccessEcho()`);
     }
     assert.ok(files >= 15, `nur ${files} Dateien gefunden`);
     assert.deepEqual(problems, []);

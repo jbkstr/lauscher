@@ -4223,7 +4223,9 @@ class AudioEngine {
     const uniqNotes = hasNotes ? [...new Set(notes)] : [];
     // Bei Diktaten muss der notierte Bass auch ohne Bassspur und Klavier erklingen.
     if (exactVoices && !hasBass && bassNote && !uniqNotes.includes(bassNote)) uniqNotes.unshift(bassNote);
-    const chordVel = uniqNotes.length > 0 ? Math.min(1, 1.02 / Math.sqrt(uniqNotes.length)) * velScale : velScale;
+    // level macht nur leiser: Die Anschlagsfarbe (velocity) bleibt, etwa für eine Begleitung unter der Melodie
+    const level = Number.isFinite(timingOpts?.level) ? Math.max(0.05, Math.min(1.5, timingOpts.level)) : 1;
+    const chordVel = (uniqNotes.length > 0 ? Math.min(1, 1.02 / Math.sqrt(uniqNotes.length)) * velScale : velScale) * level;
 
     let harmonicVoices = null;
     if (_mode === "interval-harmonic" && uniqNotes.length === 2) {

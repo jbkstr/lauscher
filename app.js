@@ -1885,7 +1885,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (session.phase === "listen") {
         handleRhythmTapInput();
       }
-    } else if (!state.isPlaying) {
+    } else if (!state.isPlaying && !isSuccessEchoActive()) {
       if (state.exam?.active) {
         if (!state.exam.currentAnswered) triggerExamPlayAction();
       } else {

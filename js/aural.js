@@ -127,6 +127,7 @@ function buildAuralExercise(mode, level, key, root = 60, minor = false, motif = 
     const [a, b] = ex.answer;
     const degrees = LISTENING_CONTOURS[motif];
     const second = b === "AA" ? degrees : [4, 5, 6, 7, 5, 4, 1, 0];
+    Object.assign(ex, { root, degrees: level === 3 ? second : degrees });
     const scale = b === "minor" ? NOTATION_SCALE_STEPS.natural : NOTATION_SCALE_STEPS.major;
     let time = 0;
     (level === 3 ? [...degrees, ...second] : degrees).forEach((degree, i) => {
@@ -154,7 +155,9 @@ function buildAuralExercise(mode, level, key, root = 60, minor = false, motif = 
       ex.options = [auralPool(mode, level)];
     }
     const contour = LISTENING_CONTOURS[motif];
+    Object.assign(ex, { root, meter });
     if (echo) {
+      ex.degrees = taps.map((_, i) => contour[i % 8]);
       taps.forEach((t, i) => ex.events.push({ time: t * beat, duration: beat * 0.37,
         midis: [root + NOTATION_SCALE_STEPS.major[contour[i % 8]]] }));
     }
@@ -324,6 +327,7 @@ function playAural({ ex, currentId }) {
     if (tapping) {
       const taps = ex.pulseSession.taps;
       ex.pulseSession = null;
+      ex.pulseEndSec = start + ex.endMs / 1000;
       ex.tapLockUntil = Date.now() + ex.beat;
       ex.tapResult = auralMixReady() ? judgeAuralPulse(ex.expected, taps, ex.beat) : "empty";
       if (ex.tapResult !== "empty" && (ex.tapResult !== "hit" || !ex.answer.length)) return finishAural(ex);
@@ -384,17 +388,23 @@ function finishAural(ex, skip = false) {
   if (skip) {
     noteFocusDrillSkipped(ex);
     resetExerciseStreakOnAttempt(ex);
-  } else {
+  }
+  let successEcho = null;
+  if (!skip) {
     noteSessionReviewAnswer(ex, true);
     const streak = recordExerciseStreakSuccess(ex);
     triggerCelebrationFeedback(null, { isMilestone: streak.isMilestone });
     advanceExerciseScaffoldStep(ex);
+    successEcho = prepareSuccessEcho(ex, streak.count);
   }
   syncAural(ex, !ex.expected ? "[data-entry-check]" : skip || ex.answer.length ? "#skipBtn" : "[data-aural-pad]");
-  if (!skip && state.settings.autoNextAfterCorrect && !isAuralDescription(ex)) {
-    audioEngine.registerTimer(() => {
+  if (!skip) {
+    continueWithSuccessEcho(ex, successEcho, 1700, () => {
       if (state.currentView === "exercise" && state.settings.autoNextAfterCorrect) advanceAural(ex);
-    }, holdForStageMoment(1700));
+    }, {
+      autoNext: state.settings.autoNextAfterCorrect && !isAuralDescription(ex),
+      startAtSec: ex.expected ? getNextPulseSec(ex.pulseEndSec, ex.beat / 1000) : 0
+    });
   }
 }
 
