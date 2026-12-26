@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- In the "Why? (with answer)" window, long labels on the button that leads to Knowledge now wrap onto two lines instead of running past its edge, for example in Norwegian, Swedish and Ukrainian. In Ukrainian, the arrow in "Neutral → Boosted" no longer sits on a line of its own, and a sentence about half cadences in Dutch now breaks in the right place.
+
 ## 0.64.0-beta (Build 83) – 2026-12-26
 
 **Added**

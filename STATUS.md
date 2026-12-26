@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Lange Knopfbeschriftungen im „Warum?“-Fenster brechen um, dazu zwei Zeilenumbrüche auf Ukrainisch und Niederländisch korrigiert | [129](https://github.com/jbkstr/lauscher/pull/129) |
 | 26.12.2026 | Account 1 | Release `0.64.0-beta` (Build 83). `RELEASING.md` beschreibt jetzt den Weg über einen Pull Request, weil `main` keine direkten Pushes mehr annimmt | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.64.0-beta) |
 | 26.12.2026 | Gemini | Neuer Wissensartikel „Warum bekommen wir einen Ohrwurm?“ (`art-earworms`) zu Wiederholung, Erwartung und musikalischem Gedächtnis in allen 14 Sprachen mit vier eigenen Hörbeispielen; Web/Native synchronisiert | [127](https://github.com/jbkstr/lauscher/pull/127) |
 | 26.12.2026 | Account 1 | „Warum klingt das so?“ auch für Umkehrungen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild und Solfège, mit Hörbeispielen wie in der Übung (`js/why-sound.js`). Texte in allen 14 Sprachen | [126](https://github.com/jbkstr/lauscher/pull/126) |
 | 26.12.2026 | Codex | Übungen und kurze Hörbeispiele klingen durch instrumentenspezifische Phrasierung natürlicher. Bei melodischen Intervallen berücksichtigt der Pegelabgleich die Samples und den Raum. Keine neue Einstellung. | [125](https://github.com/jbkstr/lauscher/pull/125) |
-| 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 
 ## Gerade in Arbeit
 

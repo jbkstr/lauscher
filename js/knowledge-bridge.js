@@ -459,7 +459,8 @@ function openWhySoundModal() {
   if (chapterBtn) {
     const showChapter = Boolean(refInfo) && !state.dailyRound?.active && !state.practiceMix?.active;
     chapterBtn.classList.toggle("hidden", !showChapter);
-    if (refInfo) chapterBtn.textContent = _whySoundContext.article ? tr("Jazz-Voicings verstehen", "Explore jazz voicings") : refInfo.openLabel;
+    // Lange Beschriftungen brechen um, der Pfeil am Ende bleibt dabei beim letzten Wort
+    if (refInfo) chapterBtn.textContent = (_whySoundContext.article ? tr("Jazz-Voicings verstehen", "Explore jazz voicings") : refInfo.openLabel).replace(/ ([→←])$/, "\u00a0$1");
   }
 
   if (typeof setModalVisibility === "function") setModalVisibility("whySound");
