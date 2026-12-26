@@ -4248,7 +4248,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
         fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →", nl: "Theoriemodule: Intervallen openen →",
         pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
-        ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →", sv: "Öppna kunskapsdelen Intervall →"
+        ur: "انٹرولز گائیڈ کھولیں ←", ar: "فتح مرجع المسافات ←", sv: "Öppna kunskapsdelen Intervall →"
       })
     },
     chords: {
@@ -4261,7 +4261,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
         fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →", nl: "Theoriemodule: Akkoorden openen →",
         pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
-        ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →", sv: "Öppna kunskapsdelen Ackord →"
+        ur: "کارڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →"
       })
     },
     cadence: {
@@ -4274,7 +4274,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
         fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →", nl: "Theoriemodule: Cadensen openen →",
         pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
-        ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →", sv: "Öppna kunskapsdelen Kadenser →"
+        ur: "کیڈینسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →"
       })
     },
     solfege: {
@@ -4287,7 +4287,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
         fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →", nl: "Theoriemodule: Solfège openen →",
         pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
-        ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →", sv: "Öppna kunskapsdelen Solfège →"
+        ur: "سولفیج گائیڈ کھولیں ←", ar: "فتح مرجع الصولفيج ←", sv: "Öppna kunskapsdelen Solfège →"
       })
     },
     modes: {
@@ -4300,7 +4300,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
         fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →", nl: "Theoriemodule: Modi openen →",
         pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
-        ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →", sv: "Öppna kunskapsdelen Modus →"
+        ur: "موڈز گائیڈ کھولیں ←", ar: "فتح مرجع الأنماط ←", sv: "Öppna kunskapsdelen Modus →"
       })
     },
     melody: {
@@ -4313,7 +4313,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
         fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →", nl: "Theoriemodule: Melodie & Songvorm openen →",
         pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
-        ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →", sv: "Öppna kunskapsdelen Melodi och låtform →"
+        ur: "میلوڈی اور ساخت گائیڈ کھولیں ←", ar: "فتح مرجع اللحن والصيغة ←", sv: "Öppna kunskapsdelen Melodi och låtform →"
       })
     },
     rhythm: {
@@ -4326,7 +4326,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
         fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →", nl: "Theoriemodule: Ritme openen →",
         pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
-        ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →", sv: "Öppna kunskapsdelen Rytm →"
+        ur: "رِدھم گائیڈ کھولیں ←", ar: "فتح مرجع الإيقاع ←", sv: "Öppna kunskapsdelen Rytm →"
       })
     },
     notation: {
@@ -4339,7 +4339,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
         fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →", nl: "Theoriemodule: Notatie openen →",
         pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
-        ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →", sv: "Öppna kunskapsdelen Notation →"
+        ur: "نوٹیشن گائیڈ کھولیں ←", ar: "فتح مرجع التدوين ←", sv: "Öppna kunskapsdelen Notation →"
       })
     },
     tablature: {
@@ -4357,7 +4357,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
         fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →", nl: "Kennismodule: Zang & stem openen →",
         pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
-        ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →", sv: "Öppna kunskapsdelen Sång och röst →"
+        ur: "آواز اور گلوکاری گائیڈ کھولیں ←", ar: "فتح مرجع الغناء والصوت ←", sv: "Öppna kunskapsdelen Sång och röst →"
       })
     },
     production: {
@@ -4370,7 +4370,7 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
         fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →", nl: "Kennismodule: Productie & mixen openen →",
         pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
-        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →", sv: "Öppna kunskapsdelen Produktion och mixning →"
+        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں ←", ar: "فتح مرجع الإنتاج والمكساج ←", sv: "Öppna kunskapsdelen Produktion och mixning →"
       })
     }
   };

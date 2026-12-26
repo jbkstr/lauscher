@@ -6447,7 +6447,7 @@ registerColocatedPhrases({
     uk: "Підсумок →",
     ur: "نتائج ←",
     tr: "Değerlendirme →",
-    ar: "التقييم →",
+    ar: "التقييم ←",
     nl: "Resultaten →",
     sv: "Resultat →"
   },
@@ -6459,7 +6459,7 @@ registerColocatedPhrases({
     uk: "Наступне питання →",
     ur: "اگلا سوال ←",
     tr: "Sonraki soru →",
-    ar: "السؤال التالي →",
+    ar: "السؤال التالي ←",
     nl: "Volgende vraag →",
     sv: "Nästa fråga →"
   },
@@ -10836,7 +10836,7 @@ registerColocatedPhrases({
     uk: "Відкрити «Символи й позначення» →",
     ur: "علامات اور ہدایات کھولیں ←",
     tr: "İfade işaretleri ve sembolleri aç →",
-    ar: "فتح علامات الأداء والرموز →",
+    ar: "فتح علامات الأداء والرموز ←",
     nl: "Voordrachtstekens & symbolen openen →",
     sv: "Öppna Föredragsbeteckningar och symboler →"
   },
@@ -10848,7 +10848,7 @@ registerColocatedPhrases({
     uk: "Переглянути в довіднику: Символи й позначення →",
     ur: "معلومات کے مرکز میں دیکھیں: علامات اور ہدایات ←",
     tr: "Bilgi Merkezi'nde incele: İfade işaretleri ve semboller →",
-    ar: "الاطلاع في مركز المعرفة: علامات الأداء والرموز →",
+    ar: "الاطلاع في مركز المعرفة: علامات الأداء والرموز ←",
     nl: "Opzoeken in de Kennis-hub: Voordrachtstekens & symbolen →",
     sv: "Slå upp i Kunskap: Föredragsbeteckningar och symboler →"
   },
@@ -13538,9 +13538,9 @@ registerColocatedPhrases({
     it: "Battuta 1: conteggio → Battuta 2: batti direttamente a prima vista.",
     pl: "Takt 1: odliczanie → Takt 2: wyklaskaj prosto z nut.",
     uk: "Такт 1: відлік → Такт 2: простукуй прямо з нот.",
-    ur: "بار 1: گنتی → بار 2: سیدھا نوٹس دیکھ کر ٹیپ کریں۔",
+    ur: "بار 1: گنتی ← بار 2: سیدھا نوٹس دیکھ کر ٹیپ کریں۔",
     tr: "1. ölçü: sayma → 2. ölçü: doğrudan notadan vur.",
-    ar: "المازورة 1: عدّ → المازورة 2: انقر مباشرة من النوتة.",
+    ar: "المازورة 1: عدّ ← المازورة 2: انقر مباشرة من النوتة.",
     nl: "Maat 1: Aftellen → Maat 2: meteen van blad tikken.",
     sv: "Takt 1: inräkning → takt 2: tryck direkt från noterna."
   },
@@ -13550,9 +13550,9 @@ registerColocatedPhrases({
     it: "Conteggio → ascolta il ritmo → poi tocca a te!",
     pl: "Odliczanie → posłuchaj wzoru → potem ty stukasz!",
     uk: "Відлік → послухай ритм → потім стукаєш ти!",
-    ur: "پہلے گنتی → پھر پیٹرن سنیں → پھر آپ ٹیپ کریں!",
+    ur: "پہلے گنتی ← پھر پیٹرن سنیں ← پھر آپ ٹیپ کریں!",
     tr: "Önce sayma → sonra kalıbı dinle → sonra sıra sende!",
-    ar: "عدّ أولًا → ثم استمع للنمط → ثم دورك للنقر!",
+    ar: "عدّ أولًا ← ثم استمع للنمط ← ثم دورك للنقر!",
     nl: "Eerst aftellen → dan patroon horen → dan tik jij!",
     sv: "Först inräkning → hör mönstret → sedan din tur!"
   },
@@ -13732,7 +13732,7 @@ registerColocatedPhrases({
     it: "Ascolta il confronto diretto (calante → intonato)! Ora partono 2 esercizi guidati.",
     pl: "Posłuchaj bezpośredniego porównania (za nisko → czysto)! Teraz 2 zadania ze wsparciem.",
     uk: "Послухай пряме порівняння (занизько → чисто)! Тепер 2 завдання з підказками.",
-    ur: "براہِ راست موازنہ سنیں (نیچا → درست)! اب 2 مشقیں ہلکی مدد کے ساتھ شروع ہوں گی۔",
+    ur: "براہِ راست موازنہ سنیں (نیچا ← درست)! اب 2 مشقیں ہلکی مدد کے ساتھ شروع ہوں گی۔",
     tr: "Doğrudan karşılaştırmayı dinle (pes → temiz)! Şimdi destekli 2 alıştırma başlıyor.",
     ar: "استمع للمقارنة المباشرة (منخفض ← مضبوط)! الآن تبدأ مهمتان بمساعدة لطيفة.",
     nl: "Luister naar de directe vergelijking (te laag → zuiver)! Nu starten 2 opdrachten met zijwieltjes.",
@@ -13779,7 +13779,7 @@ registerColocatedPhrases({
   },
   "Unterschied hören →": {
     fr: "Entendre la différence →", es: "Oír la diferencia →", it: "Senti la differenza →", pl: "Posłuchaj różnicy →",
-    uk: "Почути різницю →", ur: "فرق سنیں →", tr: "Farkı dinle →", ar: "اسمع الفرق →",
+    uk: "Почути різницю →", ur: "فرق سنیں ←", tr: "Farkı dinle →", ar: "اسمع الفرق ←",
     nl: "Verschil horen →", sv: "Hör skillnaden →"
   },
   "HÖR-IDEE · 1 / 3": {
@@ -13804,7 +13804,7 @@ registerColocatedPhrases({
   },
   "Zum Hör-Trick →": {
     fr: "Astuce d’écoute →", es: "Truco de oído →", it: "Trucco d’ascolto →", pl: "Trik słuchowy →",
-    uk: "До підказки →", ur: "سننے کا گر →", tr: "Dinleme ipucu →", ar: "حيلة الاستماع →",
+    uk: "До підказки →", ur: "سننے کا گر ←", tr: "Dinleme ipucu →", ar: "حيلة الاستماع ←",
     nl: "Luistertruc →", sv: "Till lyssningsknepet →"
   },
   "ZUM MERKEN · 3 / 3": {
@@ -13829,7 +13829,7 @@ registerColocatedPhrases({
   },
   "Weiter →": {
     fr: "Suivant →", es: "Siguiente →", it: "Avanti →", pl: "Dalej →",
-    uk: "Далі →", ur: "آگے →", tr: "İleri →", ar: "التالي →",
+    uk: "Далі →", ur: "آگے ←", tr: "İleri →", ar: "التالي ←",
     nl: "Volgende →", sv: "Nästa →"
   },
   "PROBERUNDE · 2 / 2": {
@@ -14367,7 +14367,7 @@ registerColocatedPhrases({
   },
   "Ausflug → Spannung → wieder Zuhause!": {
     fr: "Escapade → tension → retour à la maison !", es: "Paseo → tensión → ¡de vuelta a casa!", it: "Gita → tensione → di nuovo a casa!", pl: "Wycieczka → napięcie → znów w domu!",
-    uk: "Прогулянка → напруга → знову вдома!", ur: "سیر → تناؤ → واپس گھر!", tr: "Gezinti → gerilim → tekrar evde!", ar: "نزهة ← توتر ← عودة للبيت!",
+    uk: "Прогулянка → напруга → знову вдома!", ur: "سیر ← تناؤ ← واپس گھر!", tr: "Gezinti → gerilim → tekrar evde!", ar: "نزهة ← توتر ← عودة للبيت!",
     nl: "Uitstapje → spanning → weer thuis!", sv: "Utflykt → spänning → hem igen!"
   },
   "Beim ?-Takt fragen: Klingt er entspannt (I), offen (IV) oder drängt er heim (V)?": {
@@ -15009,7 +15009,7 @@ registerColocatedPhrases({
   },
   "Noten wechseln immer ab: Linie → Zwischenraum → Linie. Tippe beide an!": {
     fr: "Les notes alternent toujours : ligne → interligne → ligne. Touche les deux !", es: "Las notas siempre alternan: línea → espacio → línea. ¡Toca ambas!", it: "Le note si alternano sempre: riga → spazio → riga. Tocca entrambe!", pl: "Nuty zawsze występują na przemian: linia → pole → linia. Stuknij obie!",
-    uk: "Ноти завжди чергуються: лінія → проміжок → лінія. Торкнись обох!", ur: "نوٹس ہمیشہ باری باری آتے ہیں: لکیر → خالی جگہ → لکیر۔ دونوں پر ٹیپ کریں!", tr: "Notalar hep sırayla gider: çizgi → aralık → çizgi. İkisine de dokun!", ar: "تتناوب النغمات دائمًا: خط ← فراغ ← خط. انقر على كليهما!",
+    uk: "Ноти завжди чергуються: лінія → проміжок → лінія. Торкнись обох!", ur: "نوٹس ہمیشہ باری باری آتے ہیں: لکیر ← خالی جگہ ← لکیر۔ دونوں پر ٹیپ کریں!", tr: "Notalar hep sırayla gider: çizgi → aralık → çizgi. İkisine de dokun!", ar: "تتناوب النغمات دائمًا: خط ← فراغ ← خط. انقر على كليهما!",
     nl: "Noten wisselen elkaar altijd af: lijn → tussenruimte → lijn. Tik beide aan!", sv: "Noter växlar alltid: linje → mellanrum → linje. Tryck på båda!"
   },
   "Genau so liest man Noten: Ein Schritt nach oben ist immer eine Taste nach rechts!": {
@@ -16708,7 +16708,7 @@ registerColocatedPhrases({
   },
   "Ausgangston → Zielton drücken": {
     fr: "Départ → appuie sur la cible", es: "Inicio → pulsa el objetivo", it: "Partenza → premi la meta", pl: "Start → naciśnij cel",
-    uk: "Старт → натисни ціль", ur: "آغاز → ہدف دبائیں", tr: "Başlangıç → hedefe bas", ar: "البداية ← اضغط الهدف",
+    uk: "Старт → натисни ціль", ur: "آغاز ← ہدف دبائیں", tr: "Başlangıç → hedefe bas", ar: "البداية ← اضغط الهدف",
     nl: "Begintoon → doelnoot indrukken", sv: "Utgångston → tryck på måltonen"
   },
   "Abwärts: vom Ausgangston nach links": {
@@ -16738,7 +16738,7 @@ registerColocatedPhrases({
   },
   "Ton für Ton aufwärts spielen →": {
     fr: "Jouer note par note en montant →", es: "Tocar nota a nota hacia arriba →", it: "Suona nota per nota salendo →", pl: "Graj dźwięk po dźwięku w górę →",
-    uk: "Грай нота за нотою вгору →", ur: "ایک ایک سُر اوپر کی طرف بجائیں →", tr: "Nota nota yukarı doğru çal →", ar: "اعزف نغمة بنغمة صعودًا →",
+    uk: "Грай нота за нотою вгору →", ur: "ایک ایک سُر اوپر کی طرف بجائیں ←", tr: "Nota nota yukarı doğru çal →", ar: "اعزف نغمة بنغمة صعودًا ←",
     nl: "Noot voor noot stijgend spelen →", sv: "Spela uppåt ton för ton →"
   },
   "Stufen treffen verstehen": {
@@ -16833,7 +16833,7 @@ registerColocatedPhrases({
   },
   "Ausgangston → dein Zielton": {
     fr: "note de départ → ta cible", es: "nota inicial → tu objetivo", it: "nota iniziale → la tua meta", pl: "start → twój dźwięk docelowy",
-    uk: "початковий звук → твоя ціль", ur: "ابتدائی سُر → آپ کا ہدف", tr: "başlangıç → hedef notan", ar: "نغمة البداية ← نغمتك المستهدفة",
+    uk: "початковий звук → твоя ціль", ur: "ابتدائی سُر ← آپ کا ہدف", tr: "başlangıç → hedef notan", ar: "نغمة البداية ← نغمتك المستهدفة",
     nl: "begintoon → jouw doeltoon", sv: "utgångston → din målton"
   },
   "Dein Sing-Trick": {
@@ -16863,7 +16863,7 @@ registerColocatedPhrases({
   },
   "Ohne Mikro weiter →": {
     fr: "Continuer sans micro →", es: "Seguir sin micro →", it: "Avanti senza microfono →", pl: "Dalej bez mikrofonu →",
-    uk: "Далі без мікрофона →", ur: "مائیک کے بغیر آگے →", tr: "Mikrofonsuz devam →", ar: "المتابعة بدون ميكروفون ←",
+    uk: "Далі без мікрофона →", ur: "مائیک کے بغیر آگے ←", tr: "Mikrofonsuz devam →", ar: "المتابعة بدون ميكروفون ←",
     nl: "Verder zonder mic →", sv: "Fortsätt utan mikrofon →"
   },
   "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!": {
@@ -22248,7 +22248,7 @@ registerColocatedPhrases({
     it: "Ascolta prima la tonica e poi i due accordi di cadenza in do maggiore (dominante → tonica).",
     pl: "Posłuchaj najpierw toniki, a potem dwóch akordów kadencji w C-dur (dominanta → tonika).",
     uk: "Спочатку прослухай тоніку, а потім два акорди кадансу в до мажорі (домінанта → тоніка).",
-    ur: "پہلے ٹانک سنیں اور پھر سی میجر میں دو کیڈنس کورڈز سنیں (ڈومیننٹ → ٹانک)۔",
+    ur: "پہلے ٹانک سنیں اور پھر سی میجر میں دو کیڈنس کورڈز سنیں (ڈومیننٹ ← ٹانک)۔",
     tr: "Önce toniği, ardından Do majördeki iki kadans akorunu dinle (dominant → tonik).",
     ar: "استمع أولاً إلى النغمة الأساسية ثم إلى كوردي القفلة في سلم دو الكبير (الدومينانت ← التونيك).",
     nl: "Luister eerst naar de tonica en daarna naar de twee slotakkoorden in C-majeur (dominant → tonica).",
@@ -23446,9 +23446,9 @@ registerColocatedPhrases({
     it: "Apri guida Tablatura →",
     pl: "Otwórz poradnik Tabulatura →",
     uk: "Відкрити довідник «Табулатура» →",
-    ur: "ٹیبلیچر گائیڈ کھولیں →",
+    ur: "ٹیبلیچر گائیڈ کھولیں ←",
     tr: "Tablatür rehberini aç →",
-    ar: "فتح مرجع التابلاتشر →",
+    ar: "فتح مرجع التابلاتشر ←",
     nl: "Theoriemodule: Tabulatuur openen →",
     sv: "Öppna kunskapsdelen Tabulatur →"
   },
@@ -25965,9 +25965,9 @@ registerColocatedPhrases({
     it: "Vedi la differenza →",
     pl: "Zobacz różnicę →",
     uk: "Побачити різницю →",
-    ur: "فرق دیکھیں →",
+    ur: "فرق دیکھیں ←",
     tr: "Farkı gör →",
-    ar: "شاهد الفرق →",
+    ar: "شاهد الفرق ←",
     nl: "Verschil bekijken →",
     sv: "Se skillnaden →"
   },
@@ -25989,9 +25989,9 @@ registerColocatedPhrases({
     it: "Trucco per ricordare →",
     pl: "Jak zapamiętać →",
     uk: "Як запам’ятати →",
-    ur: "یاد رکھنے کا گر →",
+    ur: "یاد رکھنے کا گر ←",
     tr: "Hatırlama ipucu →",
-    ar: "حيلة للتذكّر →",
+    ar: "حيلة للتذكّر ←",
     nl: "Geheugentruc →",
     sv: "Till minnesknepet →"
   },
@@ -29347,9 +29347,9 @@ registerColocatedPhrases({
     it: "Neutro → esaltato",
     pl: "Neutralny → podbity",
     uk: "Нейтральний → підсилений",
-    ur: "غیر جانبدار → بڑھایا ہوا",
+    ur: "غیر جانبدار ← بڑھایا ہوا",
     tr: "Nötr → yükseltilmiş",
-    ar: "محايد → معزَّز",
+    ar: "محايد ← معزَّز",
     nl: "Neutraal → versterkt",
     sv: "Neutralt → höjt"
   },

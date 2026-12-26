@@ -7,14 +7,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3166 Zeilen)
+## `css/base-nav-views.css` (3173 Zeilen)
 
 - `L2–40` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
 - `L41–415` TOP APP BAR
-- `L416–1512` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1513–1810` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1811–2545` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2546–3166` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L416–1519` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1520–1817` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1818–2552` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2553–3173` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1739 Zeilen)
 
@@ -78,14 +78,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5795–6089` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6090–6263` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (6071 Zeilen)
+## `css/account-categories-hubs.css` (6095 Zeilen)
 
 - `L2–1817` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1818–2736` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
-- `L2737–3706` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L3707–3898` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L3899–4820` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4821–6071` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L2737–3730` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
+- `L3731–3922` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L3923–4844` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4845–6095` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (927 Zeilen)
 

@@ -3653,9 +3653,9 @@ function setDockActionButtonContent(btn, rawLabel, options = null) {
     text = text.replace(/^\s*⏸\s*/, "");
   }
 
-  if (!trailingIcon && /\s*(?:→|⏭)\s*$/.test(text)) {
+  if (!trailingIcon && /\s*(?:→|←|⏭)\s*$/.test(text)) {
     trailingIcon = DOCK_NEXT_ICON_SVG;
-    text = text.replace(/\s*(?:→|⏭)\s*$/, "");
+    text = text.replace(/\s*(?:→|←|⏭)\s*$/, "");
   }
 
   btn.innerHTML = `${leadingIcon}<span class="dock-btn-label">${escapeHtml(text.trim())}</span>${trailingIcon}`;

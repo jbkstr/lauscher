@@ -751,8 +751,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "pl": "▶ 3. Przejazd panoramy (Lewo → Środek → Prawo)",
     "tr": "▶ 3. Panorama Gezintisi (Sol → Merkez → Sağ)",
     "uk": "▶ 3. Рух панорами (Ліво → Центр → Право)",
-    "ur": "▶ 3. پیننگ سفر (بائیں → درمیان → دائیں)",
-    "ar": "▶ 3. حركة بانوراما (يسار → وسط → يمين)",
+    "ur": "▶ 3. پیننگ سفر (بائیں ← درمیان ← دائیں)",
+    "ar": "▶ 3. حركة بانوراما (يسار ← وسط ← يمين)",
     sv: "▶ 3. Panorering (vänster → mitten → höger)"
   }),
   sec4Tag: text({
@@ -1158,8 +1158,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "pl": "Artykuł: Rdzeń, Krawędź i Powietrze →",
     "tr": "Makale: Gövde, Keskinlik & Hava →",
     "uk": "Стаття: Основа, Гострота й Повітря →",
-    "ur": "مضمون: گہرائی، دھار اور ہوا →",
-    "ar": "مقال: العمق والحدّة والهواء →",
+    "ur": "مضمون: گہرائی، دھار اور ہوا ←",
+    "ar": "مقال: العمق والحدّة والهواء ←",
     sv: "Artikel: Kropp, kant & luft →"
   }),
   sec6JumpPhysics: text({
@@ -1172,8 +1172,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "pl": "Do Fizyki i Dźwięku →",
     "tr": "Fizik & Ses’e Git →",
     "uk": "До Фізики й Звуку →",
-    "ur": "فزکس اور آواز کی طرف →",
-    "ar": "إلى الفيزياء والصوت →",
+    "ur": "فزکس اور آواز کی طرف ←",
+    "ar": "إلى الفيزياء والصوت ←",
     sv: "Till fysik & klang →"
   }),
   sec6JumpArranging: text({
@@ -1186,8 +1186,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "pl": "Do Aranżacji →",
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
-    "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →",
+    "ur": "ارینجنگ کی طرف ←",
+    "ar": "إلى التوزيع الموسيقي ←",
     sv: "Till arrangering →"
   })
 });

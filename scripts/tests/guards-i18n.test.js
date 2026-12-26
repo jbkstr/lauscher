@@ -376,6 +376,23 @@ module.exports = (t) => {
     assert.ok(compared > 20000, `zu wenige Einträge verglichen (${compared})`);
     assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
   });
+
+  // Urdu und Arabisch laufen von rechts nach links: „weiter“ zeigt nach links (… ←), „zurück“ nach rechts (→ …).
+  t.test("i18n-Wächter: Pfeile an Knöpfen zeigen in Urdu und Arabisch in Leserichtung", { tier: "fast" }, () => {
+    const listJs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e =>
+      e.isDirectory() ? (e.name === "dist" ? [] : listJs(`${dir}/${e.name}`)) : (e.name.endsWith(".js") ? [`${dir}/${e.name}`] : []));
+    const issues = [];
+    let checked = 0;
+    for (const file of ["i18n", "js", "knowledge"].flatMap(listJs)) {
+      const src = fs.readFileSync(path.join(ROOT, file), "utf8");
+      for (const m of src.matchAll(/\b"?(ur|ar)"?:\s*(["`'])((?:(?!\2).)*)\2/g)) {
+        checked++;
+        if (/→\s*$/.test(m[3])) issues.push(`${file} [${m[1]}] ${m[3].slice(0, 60)}`);
+      }
+    }
+    assert.ok(checked > 5000, `zu wenige Texte geprüft (${checked})`);
+    assert.deepStrictEqual(issues, [], "„Weiter“-Pfeil zeigt gegen die Leserichtung (← verwenden):\n  " + issues.slice(0, 20).join("\n  "));
+  });
 };
 
 module.exports.scanTranslations = scanTranslations;
