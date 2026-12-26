@@ -701,7 +701,7 @@ main:focus,
   outline-offset: 2px;
 }
 
-/* Den Ring um das Symbol legen, damit er die erste Textzeile frei lässt. */
+/* Den Ring innerhalb der Tippfläche halten. */
 .hero-quote-new-btn:focus-visible {
   outline-offset: -9px;
 }
@@ -732,7 +732,8 @@ main:focus,
   background: var(--surface-white);
   border-radius: 22px;
   margin-bottom: 39px;
-  padding: 12px 16px 15px;
+  padding-block: 12px 15px;
+  padding-inline: 16px 46px; /* 44 px Tippfläche und 2 px Abstand zum Rand */
   box-shadow: var(--shadow-card);
   overflow-wrap: anywhere;
 }
@@ -760,7 +761,7 @@ main:focus,
 
 .hero-quote-new-btn {
   position: absolute;
-  top: 0;
+  bottom: 0;
   inset-inline-end: 2px;
   width: 44px;
   height: 44px;
@@ -780,7 +781,6 @@ main:focus,
 }
 
 .quote-badge {
-  padding-inline-end: 34px;
   font-size: 0.67rem;
   font-weight: 800;
   line-height: 20px;
@@ -799,7 +799,7 @@ main:focus,
 
 @media (max-width: 365px) {
   .hero-top { gap: 6px; }
-  .hero-bubble { padding: 10px 12px 12px; gap: 4px; margin-bottom: 34px; }
+  .hero-bubble { padding-block: 10px 12px; padding-inline-start: 12px; gap: 4px; margin-bottom: 34px; }
   .hero-quote-text { font-size: 0.875rem; }
   .hero-bubble::before { bottom: min(25%, 28px); }
 }

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/hero-links` · Startseite gespiegelt. Der Bär sitzt links, die Sprechblase rechts, bei RTL umgekehrt. Tastaturreihenfolge und Notenrichtung angepasst, mit dem Mockup verglichen. Offen sind der Wechselpfeil unten rechts, der Native-Abgleich und die PR-Freigabe.
+- Codex · `codex/hero-links` · Startseite gespiegelt. Der Bär sitzt links, die Sprechblase rechts mit Wechselpfeil unten rechts, bei RTL umgekehrt. Tastaturreihenfolge und Notenrichtung angepasst. Offen ist die PR-Freigabe.
 
 ## Offen am Mac
 

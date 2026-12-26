@@ -3253,8 +3253,8 @@ html.is-pinch-zoomed .view-container {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.16rem 0.5rem;
-    padding: 6px 10px;
-    padding-inline-end: 46px;
+    padding-block: 6px;
+    padding-inline-start: 10px;
     border-radius: var(--radius-lg);
     margin-bottom: 23px;
     min-height: 44px;
@@ -3265,10 +3265,6 @@ html.is-pinch-zoomed .view-container {
     width: 10px;
     height: 10px;
     inset-inline-start: -4px;
-  }
-
-  #viewHome .quote-badge {
-    padding-inline-end: 0;
   }
 
   #viewHome .hero-quote-text {
