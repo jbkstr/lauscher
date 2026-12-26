@@ -18,7 +18,9 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Icon „Nochmal hören“ in den Einführungen** (Account 1, Zweig `claude/project-thread-x376n9`): neues Register-Icon `ui-replay` statt „↻“/„↺“, in Hoch- und Querformat und auf Arabisch geprüft. Fehlt: Freigabe, Pull Request.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 

@@ -1972,12 +1972,16 @@ function playGuidedDemoAudio(ex, recipe) {
   playSequence();
 }
 
-// Coach-Knopf mit führendem Symbol (▶ / ↻ / ↺): Symbol & Text getrennt, damit der Text in schmalen,
-// flachen Bühnen (Querformat-Phone) weichen kann – Screenreader lesen immer den Text (visually-hidden)
+// Coach-Knopf mit führendem Symbol: Symbol & Text getrennt, damit der Text in schmalen, flachen Bühnen
+// (Querformat-Phone) weichen kann – Screenreader lesen immer den Text (visually-hidden).
+// „↻“/„↺“ stehen nur im Textschlüssel und erscheinen als Icon aus dem Register.
 function coachIconBtnInnerHtml(text) {
   const m = /^([▶↻↺])\s*(.+)$/u.exec(String(text || ""));
   if (!m) return escapeHtml(text);
-  return `<span aria-hidden="true">${m[1]}</span><span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
+  const symbol = m[1] === "▶"
+    ? `<span aria-hidden="true">${m[1]}</span>`
+    : getLauscherIconSVG("ui-replay", { className: "coach-btn-ico", strokeWidth: 2.4 });
+  return `${symbol}<span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
 }
 
 function renderGuidedStageCoach(ex, recipe) {
