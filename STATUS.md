@@ -4,13 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 125 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 126 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 26.12.2026 | Account 1 | „Warum klingt das so?“ auch für Umkehrungen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild und Solfège, mit Hörbeispielen wie in der Übung (`js/why-sound.js`). Texte in allen 14 Sprachen | Zweig `claude/project-thread-5fjyjn` |
+| 26.12.2026 | Account 1 | „Warum klingt das so?“ auch für Umkehrungen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild und Solfège, mit Hörbeispielen wie in der Übung (`js/why-sound.js`). Texte in allen 14 Sprachen | [126](https://github.com/jbkstr/lauscher/pull/126) |
 | 26.12.2026 | Codex | Übungen und kurze Hörbeispiele klingen durch instrumentenspezifische Phrasierung natürlicher. Bei melodischen Intervallen berücksichtigt der Pegelabgleich die Samples und den Raum. Keine neue Einstellung. | [125](https://github.com/jbkstr/lauscher/pull/125) |
 | 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 | 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
