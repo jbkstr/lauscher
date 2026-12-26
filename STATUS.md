@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Pull Requests automatisch prüfen, README, Lizenzdatei** (Account 1, Zweig `claude/project-thread-lh2ee1`). Fertig: `.github/workflows/check.yml`, `LICENSE.md` (DE+EN, alle Rechte vorbehalten), README aufgefrischt. Fehlt: Pull Request nach Freigabe, danach „Projekt-Check“ in den GitHub-Einstellungen zur Pflicht für `main` machen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
