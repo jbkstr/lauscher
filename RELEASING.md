@@ -9,7 +9,7 @@ Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen
 |---|---|
 | KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android- und iOS-Sync, Release-Commit) |
 | Nutzer | Teil B: signierte APK in Android Studio bauen |
-| KI | Teil C: Push nach `main`, Tag, GitHub-Release mit APK |
+| KI | Teil C: Pull Request nach `main`, Tag, GitHub-Release mit APK |
 
 Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
 Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers warten („APK ist fertig“).
@@ -18,7 +18,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
 
 1. **Ausgangslage prüfen**
    - `git status` muss sauber sein, sonst nachfragen.
-   - Auf `main` arbeiten (oder einem Branch, der danach per Fast-Forward nach `main` geht): `git fetch origin && git merge --ff-only origin/main`.
+   - Auf einem eigenen Zweig vom neuesten `main` arbeiten, er kommt in Teil C per Pull Request nach `main`: `git fetch origin && git switch -c release-0.20.0-beta origin/main`.
    - `python3 scripts/bump-version.py --show` zeigt den aktuellen Stand.
 2. **Versionsnummer festlegen**
    - Neue Funktionen (`**Added**` im Changelog) → Minor erhöhen: `0.19.0-beta` → `0.20.0-beta`.
@@ -68,14 +68,18 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
    ```bash
    ls -l ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
    ```
-2. **Push nach `main`** (löst das GitHub-Pages-Deployment aus):
+2. **Release-Stand per Pull Request nach `main`** (der Merge löst das GitHub-Pages-Deployment aus). `main` nimmt keine direkten Pushes an, der „Projekt-Check“ muss bestanden sein. Pull Request erst nach Ja des Nutzers öffnen und mergen:
    ```bash
-   git push origin HEAD:main
+   git push -u origin HEAD
+   gh pr create --base main --title "Release 0.20.0-beta (Build N)"
+   gh pr checks --watch
+   gh pr merge --merge
+   git fetch origin
    ```
-   Wird der Push abgelehnt (main ist weiter): `git pull --rebase origin main`, Checks erneut laufen lassen, dann pushen. Nie `--force`.
+   Ist `main` inzwischen weiter: nicht einfach mergen. Die APK enthält den Stand von Teil A, neue Änderungen also entweder nach dem Release mergen oder Teil A und B wiederholen. Nie `--force`.
 3. **Annotierten Tag setzen und pushen:**
    ```bash
-   git tag -a v0.20.0-beta -m "Lauscher 0.20.0-beta (Build N)"
+   git tag -a v0.20.0-beta origin/main -m "Lauscher 0.20.0-beta (Build N)"
    git push origin v0.20.0-beta
    ```
 4. **Release-Notizen** = der Changelog-Abschnitt dieser Version **ohne** die `## …`-Überschrift:
