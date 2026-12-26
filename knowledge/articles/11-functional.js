@@ -11,11 +11,13 @@ registerArticle({
     "fr": "Oreille relative vs Oreille absolue",
     "es": "Oído relativo vs. oído absoluto",
     "it": "Orecchio relativo vs. orecchio assoluto",
+    "nl": "Relatief vs. absoluut gehoor",
     "pl": "Słuch relatywny kontra absolutny",
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
-    "ar": "الأذن النسبية مقابل الأذن المطلقة"
+    "ar": "الأذن النسبية مقابل الأذن المطلقة",
+    sv: "Relativt eller absolut gehör"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -23,11 +25,13 @@ registerArticle({
     "fr": "Pourquoi entendre les fonctions harmoniques bat le simple nom des notes",
     "es": "Por qué oír las funciones armónicas supera a nombrar simplemente las notas",
     "it": "Perché sentire le funzioni armoniche vale più che dare un nome alle singole note",
+    "nl": "Waarom het horen van harmonische functies het altijd wint van losse noten benoemen",
     "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
-    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم"
+    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
+    sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller"
   }),
   tag: text({
     "de": "Methode",
@@ -35,11 +39,13 @@ registerArticle({
     "fr": "Méthode",
     "es": "Método",
     "it": "Metodo",
+    "nl": "Methode",
     "pl": "Metoda",
     "tr": "Yöntem",
     "uk": "Методика",
     "ur": "طریقہ کار",
-    "ar": "المنهجية"
+    "ar": "المنهجية",
+    sv: "Metod"
   }),
   render: articleBody(html({
     de: `
@@ -177,6 +183,33 @@ registerArticle({
         </p>
       </div>
     `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Luisterfilosofie</span>
+        <h2>Waarom onderlinge relaties belangrijker zijn dan losse frequenties</h2>
+        <p class="article-lead">
+          Mensen denken vaak dat een “goed gehoor” betekent dat je bij het rinkelen van een koffiekopje meteen “Fis!” kunt roepen (het zogenoemde <em>absoluut gehoor</em>). In de muzikale praktijk komt emotie echter juist voort uit harmonische functie.
+        </p>
+
+        <h3>Een losse toon heeft nog geen emotie</h3>
+        <p>
+          Dezelfde noot <strong>E</strong> klinkt warm, helder en ontspannen in <strong>C-majeur</strong> (omdat hij daar de ontspannen grote terts <em>Mi</em> is). Speel je precies diezelfde <strong>E</strong> echter in <strong>F-majeur</strong>, dan klinkt hij plotseling vol drang naar boven (omdat hij nu de leidtoon <em>Ti</em> is!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experiment: precies dezelfde E4 in twee rollen</h4>
+          <p>Luister twee keer naar precies dezelfde doeltoon <strong>E4</strong> — eenmaal na een C-majeurakkoord (rustige aankomst) en eenmaal na een F-majeurakkoord (rusteloze spanning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 in C-majeur (ontspannen Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 in F-majeur (dringende Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Daarom bouwt Lauscher aan <strong>functioneel (relatief) luisteren</strong>: zodra je oor herkent welke <em>rol</em> een toon of akkoord in een toonsoort speelt, kun je dat gevoel meteen overbrengen naar alle 12 toonsoorten!
+        </p>
+      </div>
+    `,
     pl: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Filozofia słuchu</span>
@@ -309,6 +342,33 @@ registerArticle({
 
         <p>
           لهذا السبب يبني Lauscher <strong>الاستماع الوظيفي (النسبي)</strong>: ما إن تميّز أذنك <em>الدور</em> الذي تؤديه نغمة أو تآلف داخل سلم واحد، يمكنك نقل هذه الطلاقة فوراً إلى جميع السلالم الـ 12!
+        </p>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Bakgrund & pedagogik</span>
+        <h2>Varför samband är viktigare än frekvenser</h2>
+        <p class="article-lead">
+          Många tror att ett ”bra gehör” betyder att man direkt kan säga ”Det där var ett Fiss!” när en kaffekopp klirrar (så kallat <em>absolut gehör</em>). I själva verket fungerar musik helt annorlunda.
+        </p>
+
+        <h3>En ensam ton har ännu ingen känsla</h3>
+        <p>
+          Samma ton <strong>E</strong> låter varm, strålande och avslappnad i <strong>C-dur</strong> (för där är den den stora tersen <em>Mi</em>). Men spelar du exakt samma <strong>E</strong> i <strong>F-dur</strong> låter den plötsligt högspänd och pådrivande (för där är den ledtonen <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experimentet: samma ton E4 i två roller</h4>
+          <p>Hör exakt samma målton <strong>E4</strong> två gånger, en gång efter ett C-durackord (vila) och en gång efter ett F-durackord (spänning):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 i C-dur (avslappnat Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 i F-dur (spänt Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Just därför tränar vi här det <strong>funktionella (relativa) gehöret</strong>: örat lär sig vilken <em>roll</em> en ton eller ett ackord spelar i helheten, och den förmågan fungerar direkt i alla 12 tonarter!
         </p>
       </div>
     `

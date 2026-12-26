@@ -19,7 +19,7 @@ module.exports = (t) => {
     const achI18n = getLex("ACHIEVEMENTS_I18N");
     const titleI18n = getLex("ACHIEVEMENT_TITLES_I18N");
     const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
-    const langs = ["de", "en", "fr", "es", "it", "pl", "uk", "ur", "tr", "ar"];
+    const langs = ["de", "en", "fr", "es", "it", "nl", "pl", "uk", "ur", "tr", "ar", "sv"];
 
     assert.equal(catalog.length, 61, "Erwartet 61 Meilensteine im Katalog");
     assert.deepEqual(Array.from(catalog.filter(item => item.retired), item => item.id), ["day-time-60", "day-time-120", "solved-50"]);

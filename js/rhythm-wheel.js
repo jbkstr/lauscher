@@ -28,8 +28,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Brot", en: "Drum" },
     count: {
-      de: "1", en: "1", fr: "1", es: "1", it: "1",
-      pl: "1", tr: "1", uk: "1", ur: "1", ar: "1"
+      de: "1", en: "1", fr: "1", es: "1", it: "1", nl: "1",
+      pl: "1", tr: "1", uk: "1", ur: "1", ar: "1", sv: "1"
     },
     takadimi: "Ta",
     kodaly: "Ta"
@@ -46,8 +46,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Ap-fel", en: "Cof-fee" },
     count: {
-      de: "1 +", en: "1 &", fr: "1 et", es: "1 y", it: "1 e",
-      pl: "1 i", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و"
+      de: "1 +", en: "1 &", fr: "1 et", es: "1 y", it: "1 e", nl: "1 en",
+      pl: "1 i", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و", sv: "1 och"
     },
     takadimi: "Ta-di",
     kodaly: "Ti-ti"
@@ -64,8 +64,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "A-na-nas", en: "El-e-phant" },
     count: {
-      de: "1-er-lei", en: "1-trip-let", fr: "1-2-3", es: "1-2-3", it: "1-2-3",
-      pl: "1-2-3", tr: "1-2-3", uk: "1-2-3", ur: "1-2-3", ar: "1-2-3"
+      de: "1-er-lei", en: "1-trip-let", fr: "1-2-3", es: "1-2-3", it: "1-2-3", nl: "1-tri-ool",
+      pl: "1-2-3", tr: "1-2-3", uk: "1-2-3", ur: "1-2-3", ar: "1-2-3", sv: "1-tri-ol"
     },
     takadimi: "Ta-ki-da",
     kodaly: "Tri-o-la"
@@ -82,8 +82,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Eis-be-cher", en: "Grass-hop-per" },
     count: {
-      de: "1 + a", en: "1 & a", fr: "1 et a", es: "1 y a", it: "1 e a",
-      pl: "1 i a", tr: "1 ve a", uk: "1 і а", ur: "1 + a", ar: "1 و أ"
+      de: "1 + a", en: "1 & a", fr: "1 et a", es: "1 y a", it: "1 e a", nl: "1 en a",
+      pl: "1 i a", tr: "1 ve a", uk: "1 і а", ur: "1 + a", ar: "1 و أ", sv: "1 och a"
     },
     takadimi: "Ta-di-mi",
     kodaly: "Ti-tiri"
@@ -100,8 +100,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Ka-ra-mell", en: "Kan-ga-roo" },
     count: {
-      de: "1 e +", en: "1 e &", fr: "1 e et", es: "1 e y", it: "1 i e",
-      pl: "1 e i", tr: "1 e ve", uk: "1 є і", ur: "1 e +", ar: "1 إ و"
+      de: "1 e +", en: "1 e &", fr: "1 e et", es: "1 e y", it: "1 i e", nl: "1 e en",
+      pl: "1 e i", tr: "1 e ve", uk: "1 є і", ur: "1 e +", ar: "1 إ و", sv: "1 e och"
     },
     takadimi: "Ta-ka-di",
     kodaly: "Tiri-ti"
@@ -118,8 +118,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "To-ma-te", en: "To-ma-to" },
     count: {
-      de: "1 e · a", en: "1 e · a", fr: "1 e · a", es: "1 e · a", it: "1 i · a",
-      pl: "1 e · a", tr: "1 e · a", uk: "1 є · а", ur: "1 e · a", ar: "1 إ · أ"
+      de: "1 e · a", en: "1 e · a", fr: "1 e · a", es: "1 e · a", it: "1 i · a", nl: "1 e · a",
+      pl: "1 e · a", tr: "1 e · a", uk: "1 є · а", ur: "1 e · a", ar: "1 إ · أ", sv: "1 e · a"
     },
     takadimi: "Ta-ka-mi",
     kodaly: "Ti-ta-ti"
@@ -136,8 +136,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Pflau-me", en: "Moun-tain" },
     count: {
-      de: "1 · · a", en: "1 · · a", fr: "1 · · a", es: "1 · · a", it: "1 · · a",
-      pl: "1 · · a", tr: "1 · · a", uk: "1 · · а", ur: "1 · · a", ar: "1 · · أ"
+      de: "1 · · a", en: "1 · · a", fr: "1 · · a", es: "1 · · a", it: "1 · · a", nl: "1 · · a",
+      pl: "1 · · a", tr: "1 · · a", uk: "1 · · а", ur: "1 · · a", ar: "1 · · أ", sv: "1 · · a"
     },
     takadimi: "Ta · mi",
     kodaly: "Tim-ri"
@@ -154,8 +154,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Ka-kao", en: "Gui-tar" },
     count: {
-      de: "1 e · ·", en: "1 e · ·", fr: "1 e · ·", es: "1 e · ·", it: "1 i · ·",
-      pl: "1 e · ·", tr: "1 e · ·", uk: "1 є · ·", ur: "1 e · ·", ar: "1 إ · ·"
+      de: "1 e · ·", en: "1 e · ·", fr: "1 e · ·", es: "1 e · ·", it: "1 i · ·", nl: "1 e · ·",
+      pl: "1 e · ·", tr: "1 e · ·", uk: "1 є · ·", ur: "1 e · ·", ar: "1 إ · ·", sv: "1 e · ·"
     },
     takadimi: "Ta-ka ·",
     kodaly: "Ri-tim"
@@ -172,8 +172,8 @@ const RHYTHM_WHEEL_FIGURES = [
     ),
     words: { de: "Scho-ko-la-de", en: "Al-li-ga-tor" },
     count: {
-      de: "1 e + a", en: "1 e & a", fr: "1 e et a", es: "1 e y a", it: "1 i e a",
-      pl: "1 e i a", tr: "1 e ve a", uk: "1 є і а", ur: "1 e + a", ar: "1 إ و أ"
+      de: "1 e + a", en: "1 e & a", fr: "1 e et a", es: "1 e y a", it: "1 i e a", nl: "1 e en a",
+      pl: "1 e i a", tr: "1 e ve a", uk: "1 є і а", ur: "1 e + a", ar: "1 إ و أ", sv: "1 e och a"
     },
     takadimi: "Ta-ka-di-mi",
     kodaly: "Tiri-tiri"

@@ -1199,6 +1199,78 @@ function renderProfileSingleDropdown({
   restoreProfileDropdownFocus(containerEl, key, focusSnapshot);
 }
 
+// ---------- Auswahlfelder außerhalb des Kontos (Griffbrett, Prüfungen, Farbdesigner) ----------
+// Gleiche Liste wie im Konto, aber schwebend über dem Inhalt (.field-dropdown-host). Schlüssel beginnen mit "field-".
+const _fieldDropdowns = new Map(); // Schlüssel → letzte Angaben, damit sich jedes Feld selbst neu zeichnen kann
+
+/** options: [{ key, label, hint? }]; onSelect läuft nur, wenn sich die Auswahl ändert. */
+function renderFieldDropdown(config) {
+  const { containerEl, key, onSelect } = config;
+  if (!containerEl) return;
+  _fieldDropdowns.set(key, config);
+  renderProfileSingleDropdown({
+    ...config,
+    onToggle: renderFieldDropdowns,
+    onSelect: (nextKey) => {
+      const changed = String(nextKey) !== String(config.selectedKey);
+      renderFieldDropdown({ ...config, selectedKey: nextKey });
+      if (changed) onSelect?.(nextKey);
+    }
+  });
+  if (_openProfileDropdownKey === key) placeFieldDropdownMenu(containerEl);
+}
+
+function renderFieldDropdowns() {
+  _fieldDropdowns.forEach((config, key) => {
+    if (config.containerEl.isConnected === false) _fieldDropdowns.delete(key);
+    else renderFieldDropdown(config);
+  });
+}
+
+function isFieldDropdownKey(key) {
+  return String(key || "").startsWith("field-");
+}
+
+/** true = es war eine Liste offen */
+function closeFieldDropdown() {
+  if (!isFieldDropdownKey(_openProfileDropdownKey)) return false;
+  _openProfileDropdownKey = null;
+  renderFieldDropdowns();
+  return true;
+}
+
+// Sichtbarer Bereich für die Liste: Bildschirm, begrenzt durch Eltern, die abschneiden oder scrollen
+function getFieldDropdownBounds(host) {
+  const bounds = { top: 0, left: 0, right: window.innerWidth, bottom: window.innerHeight };
+  for (let el = host.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (!/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowY)) continue;
+    const rect = el.getBoundingClientRect();
+    bounds.top = Math.max(bounds.top, rect.top);
+    bounds.left = Math.max(bounds.left, rect.left);
+    bounds.right = Math.min(bounds.right, rect.right);
+    bounds.bottom = Math.min(bounds.bottom, rect.bottom);
+  }
+  return bounds;
+}
+
+// Die Liste klappt nach unten auf, bei zu wenig Platz nach oben, und scrollt innen statt über den Rand zu ragen
+function placeFieldDropdownMenu(host) {
+  const menu = host.querySelector(".multi-dropdown-menu");
+  const trigger = host.querySelector(".multi-dropdown-trigger");
+  if (!menu?.getBoundingClientRect || !trigger?.getBoundingClientRect || typeof getComputedStyle !== "function") return;
+  const gap = 14; // Abstand zum Feld und Luft zum Rand
+  const bounds = getFieldDropdownBounds(host);
+  const field = trigger.getBoundingClientRect();
+  const below = bounds.bottom - field.bottom - gap;
+  const above = field.top - bounds.top - gap;
+  const wanted = Math.min(menu.scrollHeight + 2, 320);
+  const opensUp = below < wanted && above > below;
+  menu.classList.toggle("is-up", opensUp);
+  menu.style.maxHeight = `${Math.round(Math.max(132, Math.min(320, opensUp ? above : below)))}px`;
+  const rect = menu.getBoundingClientRect();
+  menu.classList.toggle("is-end", rect.left < bounds.left || rect.right > bounds.right);
+}
+
 function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de") {
   const host = document.getElementById("settingsLanguageDropdown");
   const active = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : "de";
@@ -1508,6 +1580,8 @@ function bindProfileDropdownOutsideCloser() {
         if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
       } else if (prevKey === "category-progress-reset") {
         if (typeof renderCategoryProgressResetDropdown === "function") renderCategoryProgressResetDropdown();
+      } else if (isFieldDropdownKey(prevKey)) {
+        renderFieldDropdowns();
       } else {
         renderProfileAccountView();
       }
@@ -1746,6 +1820,7 @@ function handleAccountSheetHidden() {
   if (state.customThemeEditor?.open) {
     closeCustomThemeEditor(true);
   }
+  closeFieldDropdown();
   const openKey = String(_openProfileDropdownKey || "");
   if (openKey && (PROFILE_EDIT_DROPDOWN_KEYS.has(openKey) || openKey.startsWith("mix-"))) {
     _openProfileDropdownKey = null;
@@ -2172,31 +2247,31 @@ function renderCustomThemeContrastReport(report) {
   const minRatio = typeof CUSTOM_THEME_MIN_TEXT_CONTRAST === "number" ? CUSTOM_THEME_MIN_TEXT_CONTRAST : 4.5;
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
-      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", pl: "dobrze czytelny",
-      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة"
+      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", pl: "dobrze czytelny",
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa"
     }),
     adjusted: tr("angepasst", "adjusted", {
-      fr: "ajusté", es: "ajustado", it: "regolato", pl: "dopasowany",
-      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل"
+      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", pl: "dopasowany",
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad"
     }),
     low: tr("schwer lesbar", "hard to read", {
-      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", pl: "słabo czytelny",
-      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة"
+      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", pl: "słabo czytelny",
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
-        fr: "Texte principal", es: "Texto principal", it: "Testo principale", pl: "Tekst główny",
-        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي"
+        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", pl: "Tekst główny",
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext"
       }),
       part: report.mainText
     },
     { label: tr("Nebentext", "Secondary text"), part: report.secondaryText },
     {
       label: tr("Statustexte", "Status text", {
-        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", pl: "Teksty statusu",
-        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة"
+        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", pl: "Teksty statusu",
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter"
       }),
       part: report.statusText
     }
@@ -2215,12 +2290,13 @@ function renderCustomThemeContrastReport(report) {
       {
         fr: "Le texte principal se distingue à peine du fond – choisis une couleur plus foncée ou plus claire.",
         es: "El texto principal apenas se distingue del fondo: elige un color más oscuro o más claro.",
-        it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.",
+        it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.", nl: "De hoofdtekst steekt nauwelijks af tegen de achtergrond – kies een donkerdere of lichtere kleur.",
         pl: "Tekst główny ledwo odróżnia się od tła – wybierz ciemniejszy lub jaśniejszy kolor.",
         tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
         uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
         ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
-        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح."
+        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح.",
+        sv: "Huvudtexten syns knappt mot bakgrunden – välj en mörkare eller ljusare färg."
       }
     ));
   }
@@ -2231,18 +2307,19 @@ function renderCustomThemeContrastReport(report) {
       {
         fr: "Lauscher ajuste automatiquement les couleurs de texte trop peu contrastées pour qu’elles restent lisibles. Les surfaces gardent ta couleur.",
         es: "Lauscher ajusta automáticamente los colores de texto con poco contraste para que sigan siendo legibles. Las superficies conservan tu color.",
-        it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.",
+        it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.", nl: "Tekstkleuren met te weinig contrast past Lauscher automatisch aan, zodat teksten leesbaar blijven. Vlakken behouden jouw kleur.",
         pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
         uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
         ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
-        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك."
+        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك.",
+        sv: "Lauscher justerar automatiskt textfärger med för låg kontrast så att texten går att läsa. Ytorna behåller din färg."
       }
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
-    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", pl: "Czytelność",
-    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة"
+    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", pl: "Czytelność",
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet"
   });
   wrap.innerHTML = `
     <div class="theme-contrast-head">${escapeHtml(heading)}</div>
@@ -2450,6 +2527,43 @@ function selectCustomThemeEditorSlot(slotIndex) {
   ed.pickerHsv = rgbToHsv(activeRgba);
 }
 
+const CUSTOM_THEME_TEMPLATE_SPECS = [
+  { key: "waldlichtung-light",    i18nKey: "space.tplForestLight",  fallback: "Folk • Hell" },
+  { key: "waldlichtung-dark",     i18nKey: "space.tplForestDark",   fallback: "Folk • Dunkel" },
+  { key: "morgentau-light",       i18nKey: "space.tplCoastLight",   fallback: "Klassik • Hell" },
+  { key: "morgentau-dark",        i18nKey: "space.tplCoastDark",    fallback: "Klassik • Dunkel" },
+  { key: "abenddaemmerung-light", i18nKey: "space.tplDuskLight",    fallback: "Jazz • Hell" },
+  { key: "abenddaemmerung-dark",  i18nKey: "space.tplDuskDark",     fallback: "Jazz • Dunkel" },
+  { key: "ambient-light",         i18nKey: "space.tplAmbientLight", fallback: "Ambient • Hell" },
+  { key: "ambient-dark",          i18nKey: "space.tplAmbientDark",  fallback: "Ambient • Dunkel" },
+  { key: "metal-dark",            i18nKey: "space.tplMetal",        fallback: "Metal • Dunkel" }
+];
+let _customThemeTemplateKey = CUSTOM_THEME_TEMPLATE_SPECS[0].key;
+
+// Die Metal-Vorlage gibt es im Entdecker-Modus nicht
+function getCustomThemeTemplateOptions() {
+  const explorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  return CUSTOM_THEME_TEMPLATE_SPECS
+    .filter(spec => !explorer || spec.key !== "metal-dark")
+    .map(spec => ({ key: spec.key, label: getStaticI18nText(spec.i18nKey) || spec.fallback }));
+}
+
+function getSelectedCustomThemeTemplateKey() {
+  const options = getCustomThemeTemplateOptions();
+  return options.some(opt => opt.key === _customThemeTemplateKey) ? _customThemeTemplateKey : options[0].key;
+}
+
+function renderCustomThemeTemplateDropdown() {
+  renderFieldDropdown({
+    containerEl: document.getElementById("customThemeTemplateDropdown"),
+    key: "field-theme-template",
+    ariaLabelledBy: "customThemeTemplateLabel",
+    options: getCustomThemeTemplateOptions(),
+    selectedKey: getSelectedCustomThemeTemplateKey(),
+    onSelect: (nextKey) => { _customThemeTemplateKey = nextKey; }
+  });
+}
+
 function renderCustomThemeEditor() {
   const edEl = document.getElementById("customThemeEditor");
   if (!edEl) return;
@@ -2522,6 +2636,7 @@ function renderCustomThemeEditor() {
     });
   }
 
+  renderCustomThemeTemplateDropdown();
   syncActiveRoleDrawer();
   syncColorPickerUI();
   if (ed.livePreview) {
@@ -3683,12 +3798,13 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
   const base = tr("Endgültig zurücksetzen", "Permanently reset", {
     fr: "Réinitialiser définitivement",
     es: "Restablecer definitivamente",
-    it: "Reimposta definitivamente",
+    it: "Reimposta definitivamente", nl: "Definitief resetten",
     pl: "Zresetuj na stałe",
     tr: "Kalıcı olarak sıfırla",
     uk: "Остаточно скинути",
     ur: "مستقل طور پر ری سیٹ کریں",
-    ar: "إعادة التعيين نهائياً"
+    ar: "إعادة التعيين نهائياً",
+    sv: "Återställ permanent"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3701,7 +3817,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3715,12 +3831,13 @@ function armProfileResetConfirm() {
       {
         fr: "Vraiment réinitialiser le profil ? Nom, progression, examens, étapes et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
         es: "¿De verdad quieres restablecer tu perfil? Se perderán el nombre, el progreso, los exámenes, los hitos y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
-        it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.",
+        it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.", nl: "Profiel echt resetten? Naam, voortgang, examens, mijlpalen en eigen thema’s gaan verloren – dit kan niet ongedaan worden gemaakt. Tip: sla hierboven eerst je profiel op.",
         pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, kamienie milowe i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
         tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
         ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
+        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى.",
+        sv: "Vill du verkligen återställa profilen? Namn, framsteg, provhistorik, milstolpar och egna teman försvinner – det går inte att ångra. Tips: spara först profilen med ”Säkerhetskopiera profil” ovan."
       }
     );
   }
@@ -3819,12 +3936,13 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
   const base = tr("Endgültig alles löschen", "Permanently delete everything", {
     fr: "Tout effacer définitivement",
     es: "Borrar todo definitivamente",
-    it: "Elimina tutto definitivamente",
+    it: "Elimina tutto definitivamente", nl: "Alles definitief wissen",
     pl: "Usuń wszystko na stałe",
     tr: "Her şeyi kalıcı olarak sil",
     uk: "Остаточно видалити все",
     ur: "سب کچھ مستقل طور پر حذف کریں",
-    ar: "حذف كل شيء نهائياً"
+    ar: "حذف كل شيء نهائياً",
+    sv: "Radera allt permanent"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3838,7 +3956,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3856,12 +3974,13 @@ function armAppResetConfirm() {
       {
         fr: "Vraiment tout effacer ? Réglages, thèmes et profil seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil dans Compte → Sauvegarde.",
         es: "¿De verdad quieres borrarlo todo? Se perderán los ajustes, los temas y el perfil, y no se puede deshacer. Consejo: guarda antes tu perfil en Cuenta → Copia de seguridad.",
-        it: "Vuoi davvero eliminare tutto? Impostazioni, temi e profilo andranno persi: l’operazione non si può annullare. Consiglio: salva prima il tuo profilo in Account → Backup.",
+        it: "Vuoi davvero eliminare tutto? Impostazioni, temi e profilo andranno persi: l’operazione non si può annullare. Consiglio: salva prima il tuo profilo in Account → Backup.", nl: "Echt alles wissen? Instellingen, thema's en profiel gaan verloren – dit kun je niet ongedaan maken. Tip: maak eerst een back-up van je profiel via Account → Back-up.",
         pl: "Na pewno usunąć wszystko? Ustawienia, motywy i profil zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil w Konto → Kopia zapasowa.",
         tr: "Her şeyi gerçekten silmek istiyor musun? Ayarlar, temalar ve profilin kaybolacak – bu işlem geri alınamaz. İpucu: Önce Hesap → Yedekleme altından profilini yedekle.",
         uk: "Справді видалити все? Налаштування, теми й профіль буде втрачено – це не можна скасувати. Порада: спершу збережи профіль у Профіль → Резервна копія.",
-        ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ → بیک اپ میں اپنا پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي."
+        ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ ← بیک اپ میں اپنا پروفائل محفوظ کریں۔",
+        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي.",
+        sv: "Vill du verkligen radera allt? Inställningar, teman och din profil försvinner – det går inte att ångra. Tips: säkerhetskopiera först profilen under Konto → Säkerhetskopiering."
       }
     );
   }

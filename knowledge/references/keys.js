@@ -312,6 +312,161 @@ registerRenderers("keys", {
     </article>
   `;
 },
+  nl: function renderKeysReferenceHTML_NL(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_NL
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_NL.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_NL.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Kernconcept</span>
+        <span class="k-ratio-chip">Tonaliteit &amp; voortekens</span>
+      </div>
+      <h4>Toonladder vs. toonsoort: wat maakt een toonsoort precies?</h4>
+      <p>
+        Een <strong>toonladder</strong> is simpelweg een reeks tonen op volgorde van toonhoogte (bijv. C–D–E–F–G–A–B–C). Een <strong>toonsoort</strong> beschrijft het hele <em>magnetische zwaartekrachtsysteem</em> rondom een thuistoon: het bepaalt je rustpunt (<strong>tonica / grondtoon</strong>), het karakter (helder <strong>majeur</strong> vs. diep <strong>mineur</strong>) en welke toonhoogten via de <strong>voortekening</strong> vast verhoogd (♯) of verlaagd (♭) blijven.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Waarom bestaan voortekens?</strong>
+          Elke majeurtoonladder vereist exact dezelfde stappenformule: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (hele en halve stappen; halve toonafstanden tussen 3–4 en 7–8). Verschuif je van C omhoog naar <code>G</code>, dan ligt de 7e trap (<code>F</code>) te laag — door die te verhogen naar <code>Fis</code> herstel je de echte leidtoon.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vaste voortekens vs. toevallige voortekens</strong>
+          <strong>Vaste voortekens</strong> staan direct naast de sleutel en gelden voor het hele stuk. Een <strong>toevallig voorteken</strong> in een maat geldt alleen tot aan de maatstreep, voor tijdelijke harmonische kleur.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Visueel &amp; op het gehoor verkennen:</strong> Open de interactieve kwintencirkel met live akkoorden &amp; modulaties.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Kwintencirkel openen →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logica van de kwintencirkel</span>
+        <span class="k-ratio-chip">3:2 → 12 toonsoorten</span>
+      </div>
+      <h4>Waarom alle 12 toonsoorten netjes op een wijzerplaat passen</h4>
+      <p>
+        Direct na het octaaf (2:1) is de <strong>reine kwint (3:2)</strong> de sterkste harmonische verwantschap in de muziek. Ga met de klok mee in kwinten omhoog (<code>C → G → D → A → E → B → Fis</code>) en elke toonsoort krijgt er één nieuw <strong>kruis (♯)</strong> bij. Ga tegen de klok in via kwarten (<code>C → F → Bes → Es → As → Des → Ges</code>) en elke stap voegt één nieuwe <strong>mol (♭)</strong> toe.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Met de klok mee: toonsoorten met kruisen (♯)</h5>
+          <p><strong>Volgorde van toonsoorten met kruisen:</strong> <em>G, D, A, E, B, Fis</em>.<br><strong>Volgorde van de kruisen:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (ezelsbruggetje: „<em>Frisse Citroenen Geven Dorstige Apen Energie</em>“ — het nieuwste kruis is altijd de 7e trap / leidtoon!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Tegen de klok in: toonsoorten met mollen (♭)</h5>
+          <p><strong>Volgorde van toonsoorten met mollen:</strong> <em>F, Bes, Es, As, Des, Ges</em>.<br><strong>Volgorde van de mollen:</strong> <code>Bes – Es – As – Des – Ges – Ces</code> (ezelsbruggetje: „<em>Beren Eten Appels Door Grote Citroenen</em>“). Vuistregel: de <strong>op één na laatste mol</strong> noemt de majeurtonica!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Komma van Pythagoras &amp; enharmoniek:</strong> Als je 12 reine 3:2-kwinten stapelt, kom je ~23,5 cent hoger uit dan 7 octaven (het <em>komma van Pythagoras</em>). De moderne <strong>12-toons gelijkzwevende stemming</strong> verdeelt dat kleine verschil gelijkmatig over alle 12 stappen, zodat <code>Fis-majeur</code> (6♯) en <code>Ges-majeur</code> (6♭) naadloos op exact dezelfde pianotoetsen samenkomen.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Volledige atlas van de 12 toonsoorten</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filter toonsoorten op voortekens">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alle 12 toonsoorten</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (0 voort.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kruisen (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Mollen (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; parallelle ${k.minorName}</h4>
+          <p><strong>Voortekens:</strong> ${k.accidentalList}</p>
+          <p><strong>Diatonische drieklanken:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} cadens</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. De 3 vormen van mineur</span>
+        <span class="k-ratio-chip">Waarom mineur 3 toonladders heeft</span>
+      </div>
+      <h4>Natuurlijk, harmonisch &amp; melodisch mineur (in A-mineur)</h4>
+      <p>
+        Waar majeur één vaste vorm heeft, gebruikt mineurmuziek drie aanvullende vormen omdat natuurlijk mineur geen strakke halve-toons leidtoon naar de tonica heeft (<code>G → A</code> is een hele toonafstand, die zacht trekt in plaats van krachtig op te lossen zoals <code>Gis → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Natuurlijk mineur (eolisch):</strong> Gebruikt exact de voortekens van de parallelle majeurtoonsoort (<code>A–B–C–D–E–F–G–A</code>). Folk-achtig, natuurlijk, aards.</li>
+        <li><strong>Harmonisch mineur:</strong> Verhoogt de 7e trap (<code>G → Gis</code>) zodat het V-akkoord een stuwende <strong>majeurdominant (E7)</strong> wordt. Dit laat een exotische sprong van 3 halve tonen achter tussen <code>F</code> en <code>Gis</code>.</li>
+        <li><strong>Melodisch mineur:</strong> Strijkt die sprong glad voor vloeiende zang- en baslijnen door stijgend ook de 6e trap te verhogen (<code>F → Fis, G → Gis</code>); in klassieke muziek keert de toonladder dalend vaak terug naar natuurlijk mineur, terwijl jazz de verhoogde vorm heen en terug speelt.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Natuurlijk A-mineur</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmonisch A-mineur</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodisch A-mineur</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Toonsoortverwantschap &amp; modulatie</span>
+        <span class="k-ratio-chip">Van toonsoort wisselen</span>
+      </div>
+      <h4>Hoe toonsoorten samenhangen &amp; soepel in elkaar overgaan</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Parallelle mineur / majeur (3 halve tonen verschil)</strong>
+          Delen exact dezelfde noten en voortekens: <code>C-majeur ↔ A-mineur</code>, <code>G-majeur ↔ E-mineur</code>. Het verleggen van het zwaartepunt voelt moeiteloos en natuurlijk.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Gelijknamige majeur / mineur (zelfde grondtoon)</strong>
+          Behouden exact dezelfde grondtoon terwijl ze tussen majeur- en mineurkleur wisselen: <code>C-majeur ↔ C-mineur</code> (3 mollen verschil!). Zorgt voor dramatische stemmingswisselingen, zoals de heldere „Picardische terts“.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Nauwe verwantschap (buren op de kwintencirkel)</strong>
+          Buren die één stap met de klok mee of tegen de klok in liggen (<code>C-majeur ↔ G</code> of <code>F</code>) verschillen slechts één toon. Spilakkoorden (zoals <code>Am</code>) verbinden ze ongemerkt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Chromatische medianten &amp; schuifmodulatie</strong>
+          Een sprong van een terts (<code>C → As</code> of <code>E</code>) wisselt veel voortekens tegelijk voor directe filmmagie — terwijl een directe verhoging met een halve of hele toon laat in een refrein voor een flinke energiestoot zorgt.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Gelijknamig C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediantsprong C → As → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transponerende instrumenten &amp; toonsoortkleur</span>
+        <span class="k-ratio-chip">Ensemblepraktijk</span>
+      </div>
+      <h4>Waarom blaasinstrumenten andere voortekens lezen dan de piano</h4>
+      <p>
+        Terwijl piano, strijkers en dwarsfluit in <strong>klinkende toonhoogte (in C)</strong> lezen, transponeren veel blaasinstrumenten zodat dezelfde genoteerde grepen consistent blijven bij grote en kleine maten:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Bes-instrumenten (trompet, klarinet, tenorsax):</strong> Een genoteerde <code>C</code> klinkt als een klinkende <code>Bes</code> (een grote secunde lager bij trompet en klarinet; tenorsax klinkt nog een octaaf lager, een grote none). Als de band in <code>Bes-majeur (2♭)</code> speelt, leest de trompet gewoon <code>C-majeur (0 voort.)</code>!</li>
+        <li><strong>Es-instrumenten (altsax, baritonsax):</strong> Een genoteerde <code>C</code> klinkt als een klinkende <code>Es</code> (een grote sext lager bij altsax; baritonsax klinkt nog een octaaf lager). Als het ensemble groovet in <code>Es-majeur (3♭)</code>, speelt de altsax moeiteloos mee in <code>C-majeur</code>.</li>
+        <li><strong>F-instrumenten (hoorn, althobo):</strong> Een genoteerde <code>C</code> klinkt een reine kwint lager als een klinkende <code>F</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>Toonsoort-„karakter“:</strong> Vóór de moderne gelijkzwevende stemming gaf ongelijkzwevende stemming elke toonsoort een eigen klankkleur (warm <em>Des</em>, stralend <em>D</em>). Tegenwoordig delen alle 12 toonsoorten exact dezelfde wiskunde — maar echte instrumenten geven elke toonsoort nog steeds een unieke kleur door open snaren, blaasakoestiek en comfortabele zangregisters.</p>
+    </article>
+  `;
+},
   fr: function renderKeysReferenceHTML_FR(circleFilter = "all") {
   const list = KEYS_CIRCLE_DATA_FR.filter(k => circleFilter === "all" || k.group === circleFilter);
 
@@ -1537,5 +1692,154 @@ registerRenderers("keys", {
   `;
 
   return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+},
+  sv: function renderKeysReferenceHTML_SV(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_SV
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_SV.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_SV.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Grunden</span>
+        <span class="k-ratio-chip">Tonalitet &amp; förtecken</span>
+      </div>
+      <h4>Skala eller tonart: vad är det som gör en tonart?</h4>
+      <p>
+        En <strong>skala</strong> är bara toner sorterade efter tonhöjd (t.ex. C–D–E–F–G–A–B–C). En <strong>tonart</strong> beskriver däremot hela det <em>musikaliska nätverket</em> runt ett centrum: vilken ton som är vår vilopunkt (<strong>grundton / tonika</strong>), om tonkönet är <strong>dur</strong> (stor ters, ljust och öppet) eller <strong>moll</strong> (liten ters, allvarligt och djupt) och vilka toner som med <strong>förtecken</strong> alltid höjs (♯) eller sänks (♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Varför behövs förtecken över huvud taget?</strong> Varje durskala kräver exakt samma avstånd: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (halvtoner mellan 3–4 och 7–8). Börjar vi på <code>G</code> i stället för C sitter den 7:e tonen <code>F</code> en halvton för lågt. Först förtecknet <code>Fiss (♯)</code> skapar den riktiga ledtonen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Fasta och tillfälliga förtecken</strong> <strong>Fasta förtecken</strong> står direkt efter klaven och gäller hela stycket (de bestämmer alltså tonarten). Ett <strong>tillfälligt förtecken</strong> inne i takten gäller bara den tonen i samma oktav och bara till nästa taktstreck.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Se &amp; hör:</strong> Upptäck det interaktiva kvintcirkelhjulet med ackord &amp; modulationer.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Till kvintcirkeln →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logiken i kvintcirkeln</span>
+        <span class="k-ratio-chip">3:2 → 12 centrum</span>
+      </div>
+      <h4>Varför alla 12 tonarter ordnar sig i en cirkel</h4>
+      <p>
+        Efter oktaven (2:1) är den <strong>rena kvinten (3:2)</strong> det starkaste akustiska släktskapet. Staplar man nya kvinter ovanpå varandra (<code>C → G → D → A → E → B → Fiss</code>) vandrar man <strong>medurs</strong> i kvintcirkeln, och för varje steg tillkommer ett enda <strong>kors (♯)</strong>. Går man åt andra hållet i kvarter (<code>C → F → Bess → Ess → Ass → Dess → Gess</code>) tillkommer ett nytt <strong>b (♭)</strong> för varje steg.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Åt höger: korstonarter (♯)</h5>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Gustav Drog Alltid Efter Busiga Fiskar”</em> (G, D, A, E, B, Fiss).<br><strong>Ordningen för ♯:</strong> <code>fiss – ciss – giss – diss – aiss – eiss</code> (alltid en kvint högre; det senaste ♯ är alltid den 7:e tonen / ledtonen!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Åt vänster: b-tonarter (♭)</h5>
+          <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bess Essenser Assisterar Dessertens Gester”</em> (F, Bess, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>bess – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 halvtoner, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Den kompletta tonartsatlasen</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrera tonarter efter förtecken">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alla 12 centrum</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / a (0 förtecken)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kors (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">b (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; parallelltonarten ${k.minorName}</h4>
+          <p><strong>Förtecken:</strong> ${k.accidentalList}</p>
+          <p><strong>Tonartens egna ackord:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadens ${k.majorName.split(" ")[0]}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName.split(" ")[0]} (moll)</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. De 3 mollvarianterna</span>
+        <span class="k-ratio-chip">Varför moll har 3 skalor</span>
+      </div>
+      <h4>Naturlig, harmonisk &amp; melodisk moll (med a-moll som exempel)</h4>
+      <p>
+        Dur har alltid exakt en form, men i moll arbetar den europeiska musiken med tre varianter. Orsaken är att ledtonen, halvtonen från 7:e till 8:e steget, saknas i naturlig moll (<code>G → A</code> är en helton och drar svagare än <code>Giss → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Naturlig (ren) moll:</strong> Använder strikt parallelltonartens förtecken i dur (<code>a-b-c-d-e-f-g-a</code>). Mjuk, ålderdomlig, folkviselik.</li>
+        <li><strong>Harmonisk moll:</strong> Höjer 7:e steget (<code>g → giss</code>) så att det blir en riktig <strong>durdominant (E7)</strong> på V:e steget. Mellan <code>f</code> och <code>giss</code> uppstår ett typiskt dramatiskt steg på en och en halv ton.</li>
+        <li><strong>Melodisk moll:</strong> Slätar ut det språnget för smidiga sång- och baslinjer genom att uppåt höja även 6:e steget (<code>f → fiss, g → giss</code>). Klassiskt går den oftast naturligt ner igen. I jazz behålls den höjda formen åt båda håll.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Naturlig a-moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmonisk a-moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodisk a-moll</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Släktskap &amp; modulation</span>
+        <span class="k-ratio-chip">Byta tonart</span>
+      </div>
+      <h4>Hur tonarter hänger ihop och går över i varandra</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Parallelltonart (3 halvtoner lägre)</strong> Delar exakt samma förråd av toner och förtecken: <code>C-dur ↔ a-moll</code>, <code>G-dur ↔ e-moll</code>. Övergången går ofta helt obemärkt, bara genom att tyngdpunkten flyttas.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Varianttonart (samma grundton)</strong> Stannar på samma centrum men växlar mellan dur och moll: <code>C-dur ↔ c-moll</code> (skillnad: 3 förtecken!). En stark förändring av känslan (det ljusnar som med ”pikardisk ters”, eller mörknar).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kvintsläktskap (grannar i cirkeln)</strong> Tonarter direkt till vänster eller höger i cirkeln (<code>C-dur ↔ G-dur</code> eller <code>F-dur</code>) skiljer sig åt i en enda ton. Via gemensamma ackord (t.ex. <code>Am</code>) lyckas flytande modulationer där ackordet får ny funktion.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Medianter &amp; direkt tonartshöjning</strong> Språng på en ters (t.ex. <code>C-dur → Ass-dur</code> eller <code>E-dur</code>) byter ut många förtecken på en gång och skapar filmmagi. En <em>direkt höjning</em> (+1 eller +2 halvtoner i slutet av låten) ger en plötslig energikick.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Variant C ↔ c</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Medianter C → Ass → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transponerande instrument &amp; klang</span>
+        <span class="k-ratio-chip">Praktik i ensemblen</span>
+      </div>
+      <h4>Varför blåsare läser andra tonarter än pianot</h4>
+      <p>
+        Piano, fiol och tvärflöjt noteras <strong>i C (klingande)</strong>, men många blåsinstrument läser transponerat, så att samma grepp på olika stora instrument alltid motsvarar samma skrivna ton:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B♭-instrument (trumpet, klarinett, tenorsaxofon):</strong> Ett skrivet <code>C</code> låter som ett klingande <code>Bess (Bb)</code>, på trumpet och klarinett en stor sekund lägre, på tenorsaxofon dessutom en oktav lägre (stor nona). När orkestern klingar i <code>Bess-dur (2♭)</code> läser trumpetaren bekvämt i <code>C-dur (0 förtecken)</code>!</li>
+        <li><strong>E♭-instrument (altsaxofon, barytonsaxofon):</strong> Ett skrivet <code>C</code> låter som <code>Ess (Eb)</code> (på altsaxofon en stor sext lägre, på barytonsaxofon dessutom en oktav). För klingande <code>Ess-dur (3♭)</code> läser altsaxofonen avslappnat <code>C-dur</code>.</li>
+        <li><strong>F-instrument (valthorn, engelskt horn):</strong> Ett skrivet <code>C</code> låter som <code>F</code>, alltså en ren kvint lägre än noterat.</li>
+      </ul>
+      <p class="k-tip"><strong>Tonarternas klangkaraktär:</strong> Före den moderna liksvävande stämningen lät varje tonart märkbart olika genom lätt ojämna terser och kvinter (<em>Dess-dur sammetsmjuk</em>, <em>D-dur strålande</em>). I dag är alla 12 tonarter matematiskt exakt lika, men deras särskilda karaktär präglas fortfarande av <strong>röstens och instrumentens lägen</strong> (lösa strängar, resonanser och invanda voicings).</p>
+    </article>
+  `;
 }
 });

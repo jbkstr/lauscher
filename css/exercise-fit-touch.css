@@ -2313,6 +2313,11 @@
 }
 
 /* Eigene Zusammenstellung (Custom Interval / Solfège Exam) */
+/* Die Auswahllisten ragen über die Karte hinaus */
+#viewExamSetup .exam-custom-card {
+  overflow: visible;
+}
+
 #viewExamSetup .exam-custom-card-body {
   padding: 0.95rem 1rem 1rem;
   display: flex;
@@ -2342,14 +2347,8 @@
   color: var(--raccoon-mid);
 }
 
-#viewExamSetup .exam-custom-select {
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
+#viewExamSetup .exam-custom-field .multi-dropdown-trigger {
   background: var(--surface-white);
-  color: var(--raccoon-dark);
-  padding: 0.44rem 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
 }
 
 #viewExamSetup .exam-custom-preview {
@@ -5039,6 +5038,14 @@
   line-height: 1.1;
 }
 @media (orientation: landscape) and (max-height: 540px) {
+  /* Nach der Lösung kommen zwei Vergleichstasten hinzu. Den Übungsnamen
+     nennt schon die Kopfzeile, die Tempoauswahl bleibt erreichbar. */
+  #viewExercise.fit-4 > #exerciseModuleCard:has(.voice-listening-bars .vl-action-row) .module-title {
+    display: none;
+  }
+  #viewExercise.fit-4 > #exerciseModuleCard:has(.voice-listening-bars .vl-action-row) .module-inline-controls {
+    flex: 0 1 auto;
+  }
   #viewExercise .vl-lanes {
     gap: 2px;
   }
@@ -6917,27 +6924,27 @@
     height: 58px;
   }
 }
-/* Kurze Displays: Auch bei 640 px bleiben mit Status- und Systemleiste teils nur
-   72 px Bühne. Text und Tab stehen dann nebeneinander, ebenso im Tutorial. */
+/* Erst bei Platzmangel in der letzten Verdichtung Text und Tab nebeneinander
+   stellen. Auf gleich hohen Geräten ohne Systemleisten bleibt die Erklärung sichtbar. */
 @media (orientation: portrait) and (max-height: 660px) {
-  #viewExercise:has(.tab-dict-grid) {
+  #viewExercise.fit-4:has(.tab-dict-grid) {
     padding-bottom: 0;
   }
-  #viewExercise:has(.tab-dict-grid) > .stage-wrapper {
+  #viewExercise.fit-4:has(.tab-dict-grid) > .stage-wrapper {
     padding: 2px 0 0;
   }
-  #viewExercise:has(.tab-dict-grid) > .bottom-dock {
+  #viewExercise.fit-4:has(.tab-dict-grid) > .bottom-dock {
     margin: 0;
     padding: 6px 0;
   }
-  .tab-dict-grid .tab-input-numbers {
+  #viewExercise.fit-4 .tab-dict-grid .tab-input-numbers {
     height: 14px;
     line-height: 13px;
   }
-  #viewExercise .degrees-grid.tab-dict-grid {
+  #viewExercise.fit-4 .degrees-grid.tab-dict-grid {
     gap: 6px;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-columns: 82px minmax(0, 1fr);
@@ -6945,24 +6952,24 @@
     column-gap: 4px;
     padding: 3px 6px;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:not(.is-coach-scaffold) .stage-desc:not(:empty) {
     display: none;
   }
-  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-main {
+  :root:not([data-stage-sticker="off"]) #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-main {
     padding-inline: 0;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-main {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-main {
     grid-area: 2 / 1;
     align-self: center;
     width: 100%;
     font-size: 0.9rem;
     line-height: 1.12;
   }
-  #viewExercise:has(.tab-dict-grid) .stage-tab-sheet {
+  #viewExercise.fit-4:has(.tab-dict-grid) .stage-tab-sheet {
     grid-area: 1 / 2 / 3 / 3;
     align-self: stretch;
   }
-  :root:not([data-stage-sticker="off"]) #viewExercise:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+  :root:not([data-stage-sticker="off"]) #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
     position: relative;
     inset: auto;
     grid-area: 1 / 1;
@@ -7096,31 +7103,31 @@
   }
 }
 @media (orientation: portrait) and (max-height: 660px) {
-  #viewExercise:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) {
     grid-template-rows: minmax(0, 1fr) auto;
     row-gap: 2px;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold .stage-main {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-scaffold .stage-main {
     grid-area: 1 / 1;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard .stage-tutorial-coach {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard .stage-tutorial-coach {
     position: static;
     grid-area: 2 / 1;
   }
-  #viewExercise:has(.tab-dict-grid) .scaffold-bar {
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-bar {
     background: transparent;
   }
-  #viewExercise:has(.tab-dict-grid) .scaffold-bar:is(.is-aha, .is-graduated),
-  #viewExercise:has(.tab-dict-grid) .scaffold-row > .scaffold-text {
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-bar:is(.is-aha, .is-graduated),
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-row > .scaffold-text {
     display: none;
   }
-  #viewExercise:has(.tab-dict-grid) .scaffold-row {
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-row {
     grid-template-columns: auto;
     grid-template-areas: "btns";
     justify-content: center;
   }
   /* Der Tipp liegt über dem Tab, bis er wieder zugeklappt wird */
-  #viewExercise:has(.tab-dict-grid) .scaffold-tip-line {
+  #viewExercise.fit-4:has(.tab-dict-grid) .scaffold-tip-line {
     position: absolute;
     z-index: 5;
     inset-block: 4px;
@@ -7128,23 +7135,23 @@
     display: grid;
     align-content: center;
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-guided {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-guided {
     grid-template-columns: 128px minmax(0, 1fr);
   }
-  #viewExercise:has(.tab-dict-grid) #centralStageCard.is-coach-guided .stage-tutorial-coach {
+  #viewExercise.fit-4:has(.tab-dict-grid) #centralStageCard.is-coach-guided .stage-tutorial-coach {
     grid-area: 1 / 1 / 3 / 2;
     align-self: center;
   }
-  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-actions {
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-actions {
     flex-wrap: wrap;
     gap: 3px;
   }
-  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-btn {
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-btn {
     padding-inline: 0.42rem;
     white-space: normal;
   }
-  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-btn-lbl,
-  #viewExercise:has(.tab-dict-grid) .coach-box.is-guided .coach-tap-hint {
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-btn-lbl,
+  #viewExercise.fit-4:has(.tab-dict-grid) .coach-box.is-guided .coach-tap-hint {
     display: none;
   }
 }

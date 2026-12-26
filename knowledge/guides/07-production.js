@@ -9,11 +9,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "fr": "Mode d’emploi • Production & Mixage",
     "es": "Instrucciones • Producción & mezcla",
     "it": "Istruzioni • Produzione & mix",
+    "nl": "Handleiding • Productie & Mixing",
     "pl": "Instrukcja • Produkcja i miks",
     "tr": "Rehber • Prodüksiyon & Miks",
     "uk": "Як це працює • Продакшн і зведення",
     "ur": "طریقہ کار • پروڈکشن اور مکسنگ",
-    "ar": "كيف يعمل • الإنتاج والمكساج"
+    "ar": "كيف يعمل • الإنتاج والمكساج",
+    sv: "Guide • Produktion & mixning"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -21,11 +23,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "fr": "Comment fonctionne l’entraînement Production & Mixage",
     "es": "Cómo funciona el entrenamiento de producción & mezcla",
     "it": "Come funziona l’allenamento di produzione & mix",
+    "nl": "Zo werkt de productie- & mixingtraining",
     "pl": "Jak działa trening produkcji i miksu",
     "tr": "Prodüksiyon & Miks çalışması nasıl işler?",
     "uk": "Як працюють вправи з продакшну й зведення",
     "ur": "پروڈکشن اور مکسنگ کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب الإنتاج والمكساج"
+    "ar": "كيف يعمل تدريب الإنتاج والمكساج",
+    sv: "Så fungerar produktions- & mixträningen"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör mit praxisnahen Übungen: von reinen Sinustönen über parametrische EQ-Boosts im Rosa Rauschen bis zur präzisen Panorama-Ortung mehrspuriger Mixe.",
@@ -33,11 +37,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "fr": "Étalonnez vos oreilles de studio avec des exercices concrets : des sinusoïdes pures au boost paramétrique sur bruit rose jusqu’à la localisation stéréo de mixages multipistes.",
     "es": "Calibra tus oídos de estudio con ejercicios prácticos: desde sinusoides puras y realces paramétricos de EQ sobre ruido rosa hasta la ubicación estéreo en mezclas multipista.",
     "it": "Calibra le tue orecchie da studio con esercizi pratici: dalle sinusoidi pure ai boost parametrici di EQ su rumore rosa fino alla localizzazione stereo nei mix multitraccia.",
+    "nl": "Kalibreer je studiogehoor met praktijkgerichte oefeningen: van zuivere sinustonen en parametrische EQ-boosts in roze ruis tot nauwkeurige panoramaplaatsing binnen meersporenmixen.",
     "pl": "Wykalibruj słuch studyjny w praktycznych ćwiczeniach: od czystych sinusoid i parametrycznego EQ w szumie różowym po precyzyjną lokalizację w panoramie wielościeżkowych miksów.",
     "tr": "Stüdyo kulaklarını uygulamalı alıştırmalarla kalibre et: saf sinüs tonlarından pembe gürültüdeki parametrik EQ yükseltmelerine ve çok kanallı mikslerde stereo konum tespitine kadar.",
     "uk": "Відкалібруй слух звукорежисера у практичних вправах: від чистих синусоїд і параметричного EQ у рожевому шумі до точної панорамної локалізації в багатодоріжкових міксах.",
     "ur": "عملی مشقوں سے اپنے اسٹوڈیو کان تیار کریں: خالص سائن ٹونز اور پنک نوائز میں پیرامیٹرک EQ بوسٹس سے لے کر ملٹی ٹریک مکس میں درست پینوراما شناخت تک۔",
-    "ar": "عاير أذنيك للعمل في الاستوديو عبر تمارين عملية: من الموجات الجيبية المنفردة وتعزيزات EQ البارامترية في الضوضاء الوردية إلى التموضع الستيريو الدقيق داخل ميكسات متعددة المسارات."
+    "ar": "عاير أذنيك للعمل في الاستوديو عبر تمارين عملية: من الموجات الجيبية المنفردة وتعزيزات EQ البارامترية في الضوضاء الوردية إلى التموضع الستيريو الدقيق داخل ميكسات متعددة المسارات.",
+    sv: "Kalibrera dina studioöron med praktiska övningar: från enskilda sinustoner och EQ-höjningar i rosa brus till exakt placering i stereobilden mitt i en mix med flera spår."
   }),
   sections: html({
     de: `
@@ -105,6 +111,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
         <p>Per <strong>Immagine stereo &amp; Panorama</strong> sono consigliate le <strong>cuffie</strong> (o monitor stereo ben posizionati). Un limiter a -14 dBFS, una ponderazione attorno a 2–4 kHz e dissolvenze morbide proteggono il tuo udito. Dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong>, <strong>Neutro → esaltato</strong> e il leggero focus sulla traccia cercata ti aiutano. Quando ti senti a tuo agio, mettiti alla prova nell’<strong>Esame di categoria</strong>.</p>
       </div>
     `,
+    nl: `
+      <h3>De oefeningen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Frequenties herkennen (sinustoon):</strong> Luister naar een qua volume gebalanceerde sinustoon van subbas (<code>63 Hz</code>) tot luchtig hoog (<code>12 kHz</code>) over <strong>5 hoofdbanden</strong>, <strong>8 octaafbanden</strong> of <strong>12 banden</strong>. Tik op elk moment op <strong>“Ref: 1 kHz”</strong> om je gehoor opnieuw te kalibreren.</li>
+        <li><strong>EQ-boost in roze ruis:</strong> Bij <strong>vrij oefenen</strong> start de continue roze ruis direct <strong>met de actieve EQ-boost</strong> (Niveau 1: Brede EQ <code>+10 dB / Q 1.6</code>, Niveau 2: Octaaf-EQ <code>+8.5 dB / Q 2.6</code>, Niveau 3: Chirurgisch <code>+7 dB / Q 4.2</code>). Schakel op elk moment vloeiend tussen het versterkte en neutrale geluid via de bovenste kaart <strong>Neutraal</strong> of de knop <strong>“Neutraal horen”</strong>. In de modus <strong>Alleen luisteren</strong> speelt de app eerst neutrale ruis af, schakelt dan over naar de langere <em>EQ-boost</em> en toont daarna automatisch de frequentieband.</li>
+        <li><strong>Stereobeeld &amp; panorama:</strong> Luister naar korte meersporige bandgrooves (<em>soul-funk, akoestische pop, jazz-bossa, chamber pop</em>) en bepaal de positie van het gezochte instrument van links naar rechts: <strong>Niveau 1</strong> gebruikt <strong>5 zones</strong> (<code>L 100%</code> tot <code>R 100%</code>), <strong>Niveau 2</strong> verfijnt dit naar <strong>7 genuanceerde posities</strong>, <strong>Niveau 3</strong> geeft je een <strong>traploze panschuifregelaar</strong> (<code>±15%</code> tolerantie) en <strong>Niveau 4</strong> vraagt je om <strong>3 instrumenten tegelijk</strong> op het podium te plaatsen. <strong>Loop</strong> wordt automatisch ingeschakeld, <strong>“L / R Test”</strong> controleert of je koptelefoon goed om zit, en na het oplossen kun je met het <strong>halfronde podium</strong> plus <strong>“Volledige mix” / “Solo”</strong> de hele mix beluisteren.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Koptelefoon, gehoorbescherming &amp; examen</h4>
+        <p>Gebruik een <strong>koptelefoon</strong> (of goed uitgelijnde stereomonitoren) voor <strong>Stereobeeld &amp; panorama</strong>. Een ingebouwde -14 dBFS-veiligheidslimiter, luidheidscompensatie rond 2–4 kHz en zachte fades beschermen je oren. Na een fout helpen <strong>Jouw keuze</strong> en <strong>Gezocht</strong>, <strong>Neutraal → Versterkt</strong> en een optionele zachte <strong>focusversterking</strong> op het gezochte spoor je om het scherp te krijgen. Zodra je je zeker voelt, kun je jezelf testen in het <strong>Categorie-examen</strong>.</p>
+      </div>
+    `,
     pl: `
       <h3>Ćwiczenia</h3>
       <ul class="article-steps-list">
@@ -168,6 +187,19 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>السماعات، حماية السمع والاختبار</h4>
         <p>يُنصح باستخدام <strong>سماعات الرأس</strong> (أو سماعات استوديو ستيريو متوازنة) لوحدة <strong>المشهد الستيريو والبانوراما</strong>. ويحمي أذنيك محدد أمان مدمج عند -14 dBFS وتعويض تساوي العلوّ حول 2–4 kHz وتلاشي ناعم. وبعد الخطأ، يساعدك <strong>اختيارك</strong> و<strong>المطلوب</strong> و<strong>محايد → معزَّز</strong> وإبراز التركيز اللطيف للآلة المطلوبة. وعندما تشعر بالثقة، اختبر نفسك في <strong>اختبار الفئة</strong>.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Övningarna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen frekvenser (sinuston):</strong> Hör en jämn sinuston mellan subbas (<code>63 Hz</code>) och den luftiga höjden (<code>12 kHz</code>) över <strong>5 band</strong>, <strong>8 oktavband</strong> eller <strong>12 band</strong> och placera den rätt. Med <strong>”Ref: 1 kHz”</strong> kalibrerar du örat på nytt när du vill.</li>
+        <li><strong>EQ-höjning i rosa brus:</strong> I den <strong>fria träningen</strong> startar det rosa bruset direkt med den sökta EQ-höjningen på (nivå 1: bred EQ <code>+10 dB / Q 1,6</code>, nivå 2: oktav-EQ <code>+8,5 dB / Q 2,6</code>, nivå 3: kirurgisk <code>+7 dB / Q 4,2</code>). Med det övre kortet <strong>Neutralt</strong> eller knappen <strong>”Lyssna neutralt”</strong> växlar du när som helst till neutralt brus. I läget <strong>Bara lyssna</strong> spelar appen först kort <em>neutralt brus</em>, sedan längre <em>EQ-höjningen</em>, och visar bandet automatiskt efter en kort tankepaus.</li>
+        <li><strong>Stereobild och panorama:</strong> Hör korta bandarrangemang med flera spår (t.ex. <em>soulfunk, akustisk pop, jazzbossa, kammarpop</em>) och ringa in det sökta instrumentet mellan vänster och höger: <strong>nivå 1</strong> frågar efter <strong>5 zoner</strong> (<code>V 100 %</code> till <code>H 100 %</code>), <strong>nivå 2</strong> förfinar till <strong>7 nyanser</strong>, <strong>nivå 3</strong> har ett <strong>steglöst reglage</strong> (<code>±15 %</code> tolerans) och på <strong>nivå 4</strong> placerar du <strong>3 instrument samtidigt</strong> på scenen. <strong>Slingan</strong> är på automatiskt. Med <strong>”V/H-test”</strong> kontrollerar du hörlurarnas sidor, och efter lösningen visar <strong>halvcirkelscenen</strong> och lägena för <strong>hela mixen och solo</strong> alltihop.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hörlurar, hörselskydd &amp; prov</h4>
+        <p>För <strong>Stereobild och panorama</strong> rekommenderas slutna eller öppna <strong>hörlurar</strong> (eller väl placerade studiomonitorer). En skyddslimiter på -14 dBFS, utjämnad ljudstyrka runt 2–4 kHz och mjuka övergångar förhindrar tröttande toppar. Efter ett fel hjälper <strong>Ditt val</strong> och <strong>Rätt svar</strong>, <strong>neutralt → höjt</strong> och i stereobilden (när hjälpen är på) en mjuk <strong>framhävning</strong> av det sökta instrumentet. När du är säker testar du dig i <strong>kategoriprovet</strong>.</p>
       </div>
     `
   })

@@ -2,6 +2,116 @@
 "use strict";
 
 registerCircle({
+  nl: {
+    "C": {
+      "sig": "0 voortekens",
+      "major": "C-majeur",
+      "minor": "a-mineur",
+      "enharmonic": "",
+      "acc": "Geen kruisen of mollen (alleen de witte toetsen op de piano)",
+      "trick": "Nulpunt op 12 uur van de kwintencirkel: alle stamtonen als referentie.",
+      "vibe": "Open en neutraal: ideaal om te starten, voor koor en van blad lezen."
+    },
+    "G": {
+      "sig": "1 kruis (♯)",
+      "major": "G-majeur",
+      "minor": "e-mineur",
+      "enharmonic": "",
+      "acc": "1♯: Fis (leidtoon naar G)",
+      "trick": "Laatste kruis (Fis) + 1 halve toon omhoog = G-majeur.",
+      "vibe": "Open en klankrijk op akoestische gitaar, strijkers en in folk/pop."
+    },
+    "D": {
+      "sig": "2 kruisen (♯)",
+      "major": "D-majeur",
+      "minor": "b-mineur",
+      "enharmonic": "",
+      "acc": "2♯: Fis, Cis",
+      "trick": "Laatste kruis = Cis → 1 halve toon omhoog = D-majeur.",
+      "vibe": "Stralende toonsoort voor strijkers, rock en orkest."
+    },
+    "A": {
+      "sig": "3 kruisen (♯)",
+      "major": "A-majeur",
+      "minor": "fis-mineur",
+      "enharmonic": "",
+      "acc": "3♯: Fis, Cis, Gis",
+      "trick": "Laatste kruis = Gis → 1 halve toon omhoog = A-majeur.",
+      "vibe": "Warm en helder op gitaar, viool en voor zang."
+    },
+    "E": {
+      "sig": "4 kruisen (♯)",
+      "major": "E-majeur",
+      "minor": "cis-mineur",
+      "enharmonic": "",
+      "acc": "4♯: Fis, Cis, Gis, Dis",
+      "trick": "Laatste kruis = Dis → 1 halve toon omhoog = E-majeur.",
+      "vibe": "Het domein van de elektrische gitaar, blues en klassieke rock."
+    },
+    "B": {
+      "sig": "5 kruisen (♯) / 7♭",
+      "major": "B-majeur",
+      "minor": "gis-mineur",
+      "enharmonic": "Enharmonisch: Ces-majeur (7♭) / as-mineur",
+      "acc": "5♯: Fis, Cis, Gis, Dis, Ais",
+      "trick": "Laatste kruis = Ais → 1 halve toon omhoog = B-majeur.",
+      "vibe": "Ligt verrassend prettig onder de vingers op de piano (gebruikt alle 5 zwarte toetsen)."
+    },
+    "F#": {
+      "sig": "6 kruisen / 6 mollen",
+      "major": "Fis-majeur",
+      "minor": "dis- / es-mineur",
+      "enharmonic": "Enharmonische brug op 6 uur: Fis-majeur (6♯) klinkt exact hetzelfde als Ges-majeur (6♭: Ges–As–Bes–Ces–Des–Es–F).",
+      "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (of 6♭: Bes, Es, As, Des, Ges, Ces)",
+      "trick": "Recht tegenover C-majeur (tritonuspool!): vanaf hier lezen mollen vaak makkelijker.",
+      "vibe": "Rijke, glanzende klankkleur, geliefd in gospel, R&B en impressionisme."
+    },
+    "Db": {
+      "sig": "5 mollen (♭) / 7♯",
+      "major": "Des-majeur",
+      "minor": "bes-mineur",
+      "enharmonic": "Enharmonisch: Cis-majeur (7♯) / ais-mineur",
+      "acc": "5♭: Bes, Es, As, Des, Ges",
+      "trick": "De op één na laatste mol is Des → Des-majeur!",
+      "vibe": "Fluweelzacht en romantisch, geliefd bij jazzpianisten en in ballads."
+    },
+    "Ab": {
+      "sig": "4 mollen (♭)",
+      "major": "As-majeur",
+      "minor": "f-mineur",
+      "enharmonic": "",
+      "acc": "4♭: Bes, Es, As, Des",
+      "trick": "Op één na laatste mol = As → As-majeur.",
+      "vibe": "Zacht en breed: een echte klassieker voor jazzstandards, soul en blazers."
+    },
+    "Eb": {
+      "sig": "3 mollen (♭)",
+      "major": "Es-majeur",
+      "minor": "c-mineur",
+      "enharmonic": "",
+      "acc": "3♭: Bes, Es, As",
+      "trick": "Op één na laatste mol = Es → Es-majeur.",
+      "vibe": "Nobel en krachtig voor koperblazers, altsaxofoon en symfonieorkest."
+    },
+    "Bb": {
+      "sig": "2 mollen (♭)",
+      "major": "Bes-majeur",
+      "minor": "g-mineur",
+      "enharmonic": "",
+      "acc": "2♭: Bes, Es",
+      "trick": "Op één na laatste mol = Bes → Bes-majeur.",
+      "vibe": "De koningstoonsoort van bigband, trompet, klarinet en moderne jazz."
+    },
+    "F": {
+      "sig": "1 mol (♭)",
+      "major": "F-majeur",
+      "minor": "d-mineur",
+      "enharmonic": "",
+      "acc": "1♭: Bes (de B wordt verlaagd naar Bes)",
+      "trick": "De enige die je uit je hoofd leert: één mol aan de sleutel is altijd F-majeur.",
+      "vibe": "Warm en pastoraal, geliefd bij koren, hoorns en folkballads."
+    }
+  },
   es: {
     "C": {
       "sig": "0 alteraciones",
@@ -770,5 +880,115 @@ registerCircle({
       "acc": "1♭: Bb (خفض B الطبيعية إلى Bb)",
       "trick": "المقام الوحيد الذي يُحفظ مباشرة: بيمول واحد في الدليل يعني دائماً F كبير.",
       "vibe": "مقام دافئ وريفي تحبه الكورالات والهورن وبالادات الفولك."
+    }
+  },
+  sv: {
+    "C": {
+      "sig": "0 förtecken",
+      "major": "C-dur",
+      "minor": "a-moll",
+      "enharmonic": "",
+      "acc": "Inga kors eller b (bara pianots vita tangenter)",
+      "trick": "Nollpunkten klockan 12 i kvintcirkeln: alla stamtoner som referens.",
+      "vibe": "Öppen och neutral: idealisk för nybörjare, kör och notläsning."
+    },
+    "G": {
+      "sig": "1 kors (♯)",
+      "major": "G-dur",
+      "minor": "e-moll",
+      "enharmonic": "",
+      "acc": "1♯: Fiss (ledton till G)",
+      "trick": "Sista korset (Fiss) + 1 halvton upp = G-dur.",
+      "vibe": "Öppen och klangfull på akustisk gitarr, stråkar och i folk/pop."
+    },
+    "D": {
+      "sig": "2 kors (♯)",
+      "major": "D-dur",
+      "minor": "b-moll",
+      "enharmonic": "",
+      "acc": "2♯: Fiss, Ciss",
+      "trick": "Sista korset = Ciss → 1 halvton upp = D-dur.",
+      "vibe": "Strålande tonart för stråkar, rock och orkester."
+    },
+    "A": {
+      "sig": "3 kors (♯)",
+      "major": "A-dur",
+      "minor": "fiss-moll",
+      "enharmonic": "",
+      "acc": "3♯: Fiss, Ciss, Giss",
+      "trick": "Sista korset = Giss → 1 halvton upp = A-dur.",
+      "vibe": "Varm och ljus på gitarr, fiol och för sång."
+    },
+    "E": {
+      "sig": "4 kors (♯)",
+      "major": "E-dur",
+      "minor": "ciss-moll",
+      "enharmonic": "",
+      "acc": "4♯: Fiss, Ciss, Giss, Diss",
+      "trick": "Sista korset = Diss → 1 halvton upp = E-dur.",
+      "vibe": "Elgitarrens, bluesens och den klassiska rockens hemmaplan."
+    },
+    "B": {
+      "sig": "5 kors (♯) / 7♭",
+      "major": "B-dur",
+      "minor": "giss-moll",
+      "enharmonic": "Enharmoniskt: Cess-dur (7♭) / ass-moll",
+      "acc": "5♯: Fiss, Ciss, Giss, Diss, Aiss",
+      "trick": "Sista korset = Aiss → 1 halvton upp = B-dur.",
+      "vibe": "Ligger förvånansvärt skönt under fingrarna på piano (använder alla 5 svarta tangenterna)."
+    },
+    "F#": {
+      "sig": "6 kors / 6 b",
+      "major": "Fiss-dur",
+      "minor": "diss- / ess-moll",
+      "enharmonic": "Enharmonisk bro klockan 6: Fiss-dur (6♯) låter exakt likadant som Gess-dur (6♭: Gess–Ass–Bess–Cess–Dess–Ess–F).",
+      "acc": "6♯: Fiss, Ciss, Giss, Diss, Aiss, Eiss  (eller 6♭: Bess, Ess, Ass, Dess, Gess, Cess)",
+      "trick": "Rakt emot C-dur (tritonuspolen!): härifrån är b-förtecken ofta lättare att läsa.",
+      "vibe": "Rik, glänsande klangfärg, omtyckt i gospel, R&B och impressionism."
+    },
+    "Db": {
+      "sig": "5 b (♭) / 7♯",
+      "major": "Dess-dur",
+      "minor": "bess-moll",
+      "enharmonic": "Enharmoniskt: Ciss-dur (7♯) / aiss-moll",
+      "acc": "5♭: Bess, Ess, Ass, Dess, Gess",
+      "trick": "Näst sista b:t är Dess → Dess-dur!",
+      "vibe": "Sammetsmjuk och romantisk, omtyckt av jazzpianister och i ballader."
+    },
+    "Ab": {
+      "sig": "4 b (♭)",
+      "major": "Ass-dur",
+      "minor": "f-moll",
+      "enharmonic": "",
+      "acc": "4♭: Bess, Ess, Ass, Dess",
+      "trick": "Näst sista b:t = Ass → Ass-dur.",
+      "vibe": "Mjuk och bred: en äkta klassiker för jazzstandards, soul och blåsare."
+    },
+    "Eb": {
+      "sig": "3 b (♭)",
+      "major": "Ess-dur",
+      "minor": "c-moll",
+      "enharmonic": "",
+      "acc": "3♭: Bess, Ess, Ass",
+      "trick": "Näst sista b:t = Ess → Ess-dur.",
+      "vibe": "Ädel och kraftfull för bleckblås, altsaxofon och symfoniorkester."
+    },
+    "Bb": {
+      "sig": "2 b (♭)",
+      "major": "Bess-dur",
+      "minor": "g-moll",
+      "enharmonic": "",
+      "acc": "2♭: Bess, Ess",
+      "trick": "Näst sista b:t = Bess → Bess-dur.",
+      "vibe": "Paradtonarten för storband, trumpet, klarinett och modern jazz."
+    },
+    "F": {
+      "sig": "1 b (♭)",
+      "major": "F-dur",
+      "minor": "d-moll",
+      "enharmonic": "",
+      "acc": "1♭: Bess (B sänks till Bess)",
+      "trick": "Den enda du lär dig utantill: ett enda b vid klaven är alltid F-dur.",
+      "vibe": "Varm och lantlig, omtyckt av körer, valthorn och folkballader."
     }
   }}, "circleData");

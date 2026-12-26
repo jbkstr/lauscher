@@ -9,11 +9,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Handleiding • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -21,11 +23,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Comment fonctionne « Lire des tablatures »",
     "es": "Cómo funciona «Leer tablaturas»",
     "it": "Come funziona «Leggere le tablature»",
+    "nl": "Zo werkt “Tabs lezen”",
     "pl": "Jak działa „Czytanie tabulatury”",
     "tr": "“Tab okuma” nasıl işler?",
     "uk": "Як працює «Читання табулатури»",
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»"
+    "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
+    sv: "Så fungerar ”Läsa tabbar”"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -33,11 +37,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "fr": "Une tablature te montre où poser les doigts. Ici, tu apprends à nommer la corde et la note.",
     "es": "Una tablatura te muestra dónde poner los dedos. Aquí aprendes a nombrar la cuerda y la nota.",
     "it": "Una tablatura ti mostra dove mettere le dita. Qui impari a dire il nome della corda e della nota.",
+    "nl": "Een tab laat je zien waar je moet spelen. Hier leer je de snaar en de noot te benoemen.",
     "pl": "Tabulatura pokazuje, gdzie położyć palce. Tutaj uczysz się nazywać strunę i dźwięk.",
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
-    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة."
+    "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
+    sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen."
   }),
   sections: html({
     de: `
@@ -160,6 +166,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
         <p>Con <strong>Suono nota: Sì/No</strong>, sopra le risposte, disattivi la nota dopo la risposta. <strong>Solo ascolto</strong> suona i numeri uno dopo l’altro e ti dice la soluzione.</p>
       </div>
     `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Bekijk het eerste cijfer:</strong> De vraag gaat altijd over het eerste, dikgedrukte cijfer. De lichte cijfers erna komen daarna.</li>
+        <li><strong>2. Antwoorden:</strong> Op niveau 1 tik je op de snaar, vanaf niveau 2 op de noot op het klavier. Het octaaf speelt geen rol.</li>
+        <li><strong>3. Luisteren:</strong> Na een goed antwoord klinkt de noot en schuift de reeks op. Tik op <strong>Noot horen</strong> om hem alvast te horen.</li>
+        <li><strong>4. Fouten:</strong> Het speelveld laat zien hoe je naar het antwoord telt. Dezelfde plek komt later nog eens terug.</li>
+      </ul>
+
+      <h3>De vier niveaus</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Niveau 1, lijnen en snaren:</strong> Bovenaan ligt de hoge e-snaar, onderaan de lage E-snaar. Snaar 1 is de hoogste.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, lijnen en snaren:</strong> Bovenaan ligt de hoge G-snaar, onderaan de lage E-snaar. Snaar 1 is de hoogste.</li>
+        <li><strong>Niveau 2, noten tot en met de 3e fret:</strong> Tel vanaf de losse snaar omhoog, elke fret is een halve toon.</li>
+        <li><strong>Niveau 3, eerste positie met ♯ en ♭:</strong> Nu doen alle noten tot en met de 4e fret mee.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 4, fret 5 tot en met 12:</strong> De 5e fret klinkt als de eerstvolgende hogere losse snaar; op de G-snaar is dat al de 4e fret. Bij de 12e fret begint de naam van de snaar opnieuw.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 4, fret 5 tot en met 12:</strong> De 5e fret klinkt als de eerstvolgende hogere losse snaar. Bij de 12e fret begint de naam van de snaar opnieuw.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Oefenen zonder geluid</h4>
+        <p>Met <strong>Nootgeluid: Aan/Uit</strong> boven de antwoorden zet je het geluid na elk antwoord uit. <strong>Alleen luisteren</strong> speelt de cijfers achter elkaar voor en geeft je het antwoord.</p>
+      </div>
+    `,
     pl: `
       <h3>Jak przebiega runda</h3>
       <ul class="article-steps-list">
@@ -278,6 +308,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>التمرّن بلا صوت</h4>
         <p>بزر <strong>صوت النغمة: تشغيل/إيقاف</strong> فوق الإجابات توقف النغمة التي تلي الإجابة. أما <strong>الاستماع فقط</strong> فيعزف الأرقام واحدًا تلو الآخر ويخبرك بالحل.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Titta på första siffran:</strong> Det är alltid den första, tydliga siffran som gäller. De bleka siffrorna bakom kommer sedan.</li>
+        <li><strong>2. Svara:</strong> På nivå 1 trycker du på strängen, från nivå 2 på tonen på klaviaturen. Oktaven spelar ingen roll.</li>
+        <li><strong>3. Lyssna:</strong> Efter rätt svar klingar tonen och raden flyttas fram. Med <strong>Lyssna på tonen</strong> hör du den redan innan.</li>
+        <li><strong>4. Fel:</strong> Du får se hur du räknar dig fram till lösningen. Samma ställe kommer tillbaka senare.</li>
+      </ul>
+
+      <h3>De fyra nivåerna</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Nivå 1, linje och sträng:</strong> Överst ligger den höga e-strängen, underst den låga E-strängen. Sträng 1 är den högsta.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 1, linje och sträng:</strong> Överst ligger den höga G-strängen, underst den låga E-strängen. Sträng 1 är den högsta.</li>
+        <li><strong>Nivå 2, toner till och med 3:e bandet:</strong> Räkna uppåt från den lösa strängen, varje band är ett halvtonssteg.</li>
+        <li><strong>Nivå 3, första läget med ♯ och ♭:</strong> Nu tillkommer alla toner till och med 4:e bandet.</li>
+        <li data-tab-instrument="guitar"><strong>Nivå 4, band 5 till 12:</strong> 5:e bandet låter som nästa högre lösa sträng, på G-strängen redan 4:e bandet. På 12:e bandet börjar strängens tonnamn om från början.</li>
+        <li data-tab-instrument="bass"><strong>Nivå 4, band 5 till 12:</strong> 5:e bandet låter som nästa högre lösa sträng. På 12:e bandet börjar strängens tonnamn om från början.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Öva utan ljud</h4>
+        <p>Med <strong>Notljud: på/av</strong> ovanför svaren stänger du av tonen efter svaret. <strong>Bara lyssna</strong> spelar upp siffrorna en efter en och säger lösningen.</p>
       </div>
     `
   })

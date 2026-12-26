@@ -36,6 +36,40 @@ registerRenderers("rhythmInstruments", {
     </article>
   `).join("");
 },
+  nl: function renderRhythmInstrumentsHTML_NL(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_NL
+    : RHYTHM_INSTRUMENTS_DATA_NL.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Hoe percussie één groove deelt (frequentieverdeling):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Elk instrument neemt zijn eigen klankgebied in zodat de groove strak blijft: <strong>Kick</strong> in het laag, <strong>Snare</strong> krachtig in het middengebied, <strong>Hi-Hat &amp; Shaker</strong> sprankelend in het hoog.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Bandgroove (Kick + Snare + Hat + Shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Rol:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
   fr: function renderRhythmInstrumentsHTML_FR(filterCat = "all") {
   const ensembleCard = `
     <div class="article-highlight-box" style="margin-bottom:0.2rem;">
@@ -284,6 +318,40 @@ registerRenderers("rhythmInstruments", {
       </div>
       <h4>${item.name}</h4>
       <p><strong>الدور:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  sv: function renderRhythmInstrumentsHTML_SV(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_SV
+    : RHYTHM_INSTRUMENTS_DATA_SV.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Så delar slagverket på ett groove (frekvensfördelning):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Varje instrument har sitt eget klangområde, så att groovet förblir tydligt: <strong>bastrumman</strong> längst ner, <strong>virveln</strong> med tryck i mellanregistret, <strong>hi-hat &amp; shaker</strong> som glittrar högst upp.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Bandgroove (bastrumma + virvel + hi-hat + shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Roll:</strong> ${item.role}</p>
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">

@@ -107,21 +107,25 @@ function showPendingPwaUpdatedNotice() {
           fr: "Mis à jour vers la version {ver}.",
           es: "Actualizado a la versión {ver}.",
           it: "Aggiornato alla versione {ver}.",
+          nl: "Bijgewerkt naar versie {ver}.",
           pl: "Zaktualizowano do wersji {ver}.",
           tr: "{ver} sürümüne güncellendi.",
           uk: "Оновлено до версії {ver}.",
           ur: "ورژن {ver} پر اپ ڈیٹ ہو گیا۔",
-          ar: "تم التحديث إلى الإصدار {ver}."
+          ar: "تم التحديث إلى الإصدار {ver}.",
+          sv: "Uppdaterad till version {ver}."
         })
       : tr("Neue Version geladen.", "Updated to the latest version.", {
           fr: "Nouvelle version chargée.",
           es: "Nueva versión cargada.",
           it: "Nuova versione caricata.",
+          nl: "Nieuwe versie geladen.",
           pl: "Załadowano nową wersję.",
           tr: "Yeni sürüm yüklendi.",
           uk: "Завантажено нову версію.",
           ur: "نیا ورژن لوڈ ہو گیا۔",
-          ar: "تم تحميل الإصدار الجديد."
+          ar: "تم تحميل الإصدار الجديد.",
+          sv: "Ny version laddad."
         });
     showAppToast(msg, "success", 3600);
   }, 700);
@@ -425,9 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("customThemeLoadTemplateBtn")?.addEventListener("click", () => {
-    const sel = document.getElementById("customThemeTemplateSelect");
-    const tplKey = sel?.value || "waldlichtung-light";
-    state.customThemeEditor.colors = getThemeEditorTemplateColors(tplKey);
+    state.customThemeEditor.colors = getThemeEditorTemplateColors(getSelectedCustomThemeTemplateKey());
     if (state.customThemeEditor.activeRole) {
       const activeRgba = parseCssColorToRgba(state.customThemeEditor.colors[state.customThemeEditor.activeRole]);
       state.customThemeEditor.pickerHsv = rgbToHsv(activeRgba);

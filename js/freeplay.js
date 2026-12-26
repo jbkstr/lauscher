@@ -118,7 +118,7 @@ function formatFreeplayPitchClass(pc, preferFlat = false) {
   }
   const sharpDe = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "B", "H"];
   const flatDe  = ["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"];
-  return (preferFlat ? flatDe : sharpDe)[norm];
+  return localizeGermanNoteName((preferFlat ? flatDe : sharpDe)[norm]);
 }
 
 function formatFreeplayBlackKeyLabel(pc) {
@@ -127,7 +127,7 @@ function formatFreeplayBlackKeyLabel(pc) {
   if (useIntl) {
     return { 1: "C♯", 3: "E♭", 6: "F♯", 8: "A♭", 10: "B♭" }[norm] || "";
   }
-  return { 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "";
+  return localizeGermanNoteName({ 1: "Cis", 3: "Es", 6: "Fis", 8: "As", 10: "B" }[norm] || "");
 }
 
 // ---------- Schreibweise: jeder Ton auf seinem Stammbuchstaben ----------
@@ -951,9 +951,9 @@ function renderFreeplayKeyboard() {
   kb.style.setProperty("--fp-white-count", String(whiteCount));
   kb.setAttribute("role", "group");
   kb.setAttribute("aria-label", tr("Klaviatur C2 bis C7", "Piano keyboard C2 to C7", {
-    fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7",
+    fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7", nl: "Klavier C2 tot C7",
     pl: "Klawiatura od C2 do C7", tr: "C2 – C7 Piyano Klavyesi", uk: "Клавіатура від C2 до C7",
-    ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7"
+    ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7", sv: "Klaviatur C2 till C7"
   }));
 
   const blacks = [];

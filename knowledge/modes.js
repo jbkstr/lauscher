@@ -10,11 +10,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Lydien",
       "es": "Lidio",
       "it": "Lidio",
+      "nl": "Lydisch",
       "pl": "Lidyjski",
       "tr": "Lidyen",
       "uk": "Лідійський",
       "ur": "لِڈین (Lydian • ٹھاٹ کلیان)",
-      "ar": "ليدي (Lydian)"
+      "ar": "ليدي (Lydian)",
+      sv: "Lydisk"
     }),
     family: "major",
     familyLabel: text({
@@ -23,11 +25,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille majeure",
       "es": "Familia mayor",
       "it": "Famiglia maggiore",
+      "nl": "Majeurfamilie",
       "pl": "Rodzina dur",
       "tr": "Majör ailesi",
       "uk": "Родина мажору",
       "ur": "میجر خاندان",
-      "ar": "عائلة الكبير"
+      "ar": "عائلة الكبير",
+      sv: "Durfamiljen"
     }),
     brightness: text({
       "de": "1 / 7 • Strahlend-schwebend",
@@ -35,11 +39,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "1 / 7 • Rayonnant & Aérien",
       "es": "1 / 7 • Radiante & aéreo",
       "it": "1 / 7 • Radioso & aereo",
+      "nl": "1 / 7 • Stralend en zwevend",
       "pl": "1 / 7 • Świetlisty i zawieszony",
       "tr": "1 / 7 • Işıltılı & ferah",
       "uk": "1 / 7 • Сяючий і невагомий",
       "ur": "1 / 7 • تابناک اور تیرتا ہوا",
-      "ar": "1 / 7 • مشرق ومحلّق"
+      "ar": "1 / 7 • مشرق ومحلّق",
+      sv: "1 / 7 • Strålande & svävande"
     }),
     badgeClass: "badge-peach",
     rootLabel: text({
@@ -48,11 +54,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "4. Stufe der Stammtonreihe (wie C-Dur ab F)",
@@ -60,11 +68,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "4e mode de la gamme majeure (comme Do majeur en partant de Fa)",
       "es": "4.º modo de la escala mayor (como Do mayor empezando en Fa)",
       "it": "4° modo della scala maggiore (come Do maggiore partendo da Fa)",
+      "nl": "4e trap van de majeurtoonladder (zoals C majeur vanaf F)",
       "pl": "4. modus gamy durowej (jak C-dur grane od dźwięku F)",
       "tr": "Majör dizinin 4. modu (Fa'dan başlayan Do majör gibi)",
       "uk": "4-й лад мажорної гами (як До мажор, якщо почати від Фа)",
       "ur": "میجر اسکیل کا چوتھا موڈ (گویا C میجر کو F سے شروع کرنا)",
-      "ar": "النمط الرابع للسلم الكبير (مثل C كبير بدءاً من F)"
+      "ar": "النمط الرابع للسلم الكبير (مثل C كبير بدءاً من F)",
+      sv: "4:e steget i stamtonsraden (som C-dur från F)"
     }),
     formula: "1 · 2 · 3 · ♯4 · 5 · 6 · 7",
     steps: text({
@@ -73,11 +83,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – T – T – ½T – T – T – ½T",
       "es": "T – T – T – ½T – T – T – ½T",
       "it": "T – T – T – ½T – T – T – ½T",
+      "nl": "1 – 1 – 1 – ½ – 1 – 1 – ½",
       "pl": "C – C – C – P – C – C – P",
       "tr": "T – T – T – ½T – T – T – ½T",
       "uk": "Т – Т – Т – П – Т – Т – П",
       "ur": "W – W – W – H – W – W – H",
-      "ar": "W – W – W – H – W – W – H"
+      "ar": "W – W – W – H – W – W – H",
+      sv: "1 – 1 – 1 – ½ – 1 – 1 – ½"
     }),
     charNote: text({
       "de": "Übermäßige Quarte (♯4, z. B. fis über C)",
@@ -85,11 +97,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Quarte augmentée (♯4, ex. Fa♯ sur Do)",
       "es": "Cuarta aumentada (♯4, p. ej., Fa♯ sobre Do)",
       "it": "Quarta aumentata (♯4, es. Fa♯ su Do)",
+      "nl": "Overmatige kwart (♯4, bijv. Fis boven C)",
       "pl": "Podwyższona (zwiększona) kwarta (♯4, np. Fis w C)",
       "tr": "Artık dörtlü (♯4, ör. Do üzerinde Fa♯)",
       "uk": "Підвищена (збільшена) кварта (♯4, напр. F# від C)",
       "ur": "تیور ما / آگمینٹڈ 4th (⁦♯4⁩، مثلاً C پر F#)",
-      "ar": "رابعة زائدة (⁦♯4⁩، مثل F♯ فوق C)"
+      "ar": "رابعة زائدة (⁦♯4⁩، مثل F♯ فوق C)",
+      sv: "Överstigande kvart (♯4, t.ex. fiss över C)"
     }),
     vamp: text({
       "de": "I – II (C – D)",
@@ -97,11 +111,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "I – II (Do – Ré)",
       "es": "I – II (Do – Re)",
       "it": "I – II (Do – Re)",
+      "nl": "I – II (C – D)",
       "pl": "I – II (C – D)",
       "tr": "I – II (Do – Re)",
       "uk": "I – II (C – D)",
       "ur": "I – II (C – D)",
-      "ar": "I – II (C – D)"
+      "ar": "I – II (C – D)",
+      sv: "I – II (C – D)"
     }),
     desc: text({
       "de": "Der hellste aller sieben diatonischen Modi. Weil die ♯4 den kritischen „Avoid-Note“-Halbton über der Dur-Terz vermeidet, klingt Lydisch schwebend, traumhaft und grenzenlos – ganz ohne Erdungsschwere.",
@@ -109,11 +125,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Le plus lumineux des sept modes diatoniques. Hausser la 4e note en ♯4 supprime le frottement de demi-ton contre la tierce majeure — donnant au Lydien son flottement onirique, suspendu et cinématographique.",
       "es": "El más luminoso de los siete modos diatónicos. Subir la 4.ª nota a ♯4 elimina el roce de semitono contra la tercera mayor, lo que da al lidio su flotación onírica, suspendida y cinematográfica.",
       "it": "Il più luminoso dei sette modi diatonici. Alzare il 4° grado a ♯4 elimina lo sfregamento di semitono con la terza maggiore, donando al lidio la sua leggerezza onirica, sospesa e cinematografica.",
+      "nl": "De helderste van alle zeven diatonische modi. Door de 4e trap te verhogen naar ♯4 verdwijnt de klassieke wrijving van een halve toon met de grote terts — dat geeft Lydisch zijn gewichtloze, dromerige en filmische karakter.",
       "pl": "Najjaśniejszy ze wszystkich siedmiu trybów diatonicznych. Podwyższenie 4. stopnia na ♯4 znosi klasyczne półtonowe tarcie z tercją wielką — dając lidyjskiemu brzmieniu unoszący się, marzycielski i filmowy charakter.",
       "tr": "Yedi diyatonik modun en parlağı. 4. dereceyi ♯4'e yükseltmek büyük üçlüyle yarım tonluk sürtünmeyi ortadan kaldırır; lidyene o düşsel, süzülen ve sinematik hafifliğini verir.",
       "uk": "Найсвітліший із усіх семи діатонічних ладів. Підвищення 4-го ступеня до ♯4 знімає класичне півтонове зіткнення з великою терцією — даруючи лідійському ладу крилате, мрійливе, космічне ширяння.",
       "ur": "ساتوں ڈایاٹونک موڈز میں سب سے روشن۔ فورتھ کو ⁦♯4⁩ پر اٹھانے سے تیسرے سُر کی قریبی ٹکر ختم ہو جاتی ہے — جو اسے خواب ناک اور فلمی بلندی دیتی ہے (جنوبی ایشیائی <em>کلیان</em> ٹھاٹ سے عین ہم آہنگ)۔",
-      "ar": "أكثر الأنماط الدياتونية السبعة إشراقاً. رفع الدرجة الرابعة إلى ⁦♯4⁩ يزيل الاحتكاك بنصف البُعد مع الثالثة الكبيرة، فيمنح النمط الليدي خفته الحالمة والطافية والسينمائية."
+      "ar": "أكثر الأنماط الدياتونية السبعة إشراقاً. رفع الدرجة الرابعة إلى ⁦♯4⁩ يزيل الاحتكاك بنصف البُعد مع الثالثة الكبيرة، فيمنح النمط الليدي خفته الحالمة والطافية والسينمائية.",
+      sv: "Den ljusaste av alla sju kyrkotonarter. När kvarten höjs till ♯4 försvinner den klassiska halvtonskrocken med den stora tersen. Därför svävar lydisk så tyngdlöst, drömskt och filmiskt."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Ideal für Filmmusik, Staunen und Sci-Fi (John Williams <em>E.T.</em>, <em>Die Simpsons</em>-Titelthema, Danny Elfman), virtuosen Rock (Joe Satriani, Steve Vai) sowie im Jazz über stehende Maj7(♯11)-Akkorde.",
@@ -121,11 +139,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Très prisé pour l’émerveillement et la science-fiction au cinéma (John Williams <em>E.T.</em>, thème des <em>Simpson</em>, Danny Elfman), le rock instrumental (Joe Satriani, Steve Vai) et les accords flottants Maj7(♯11) en jazz.",
       "es": "<strong>Uso musical:</strong> Muy apreciado en el cine para el asombro y la ciencia ficción (John Williams <em>E.T.</em>, tema de <em>Los Simpson</em>, Danny Elfman), en el rock instrumental (Joe Satriani, Steve Vai) y en los acordes flotantes Maj7(♯11) del jazz.",
       "it": "<strong>Uso musicale:</strong> Amatissimo al cinema per stupore e fantascienza (John Williams <em>E.T.</em>, sigla de <em>I Simpson</em>, Danny Elfman), nel rock strumentale (Joe Satriani, Steve Vai) e sugli accordi sospesi Maj7(♯11) del jazz.",
+      "nl": "<strong>Muzikale functie:</strong> Favoriet voor verwondering, sci-fi &amp; filmmuziek (John Williams <em>E.T.</em>, de titelsong van <em>The Simpsons</em>, Danny Elfman), virtuoze rockgitaar (Joe Satriani, Steve Vai) en zwevende Maj7(♯11)-akkoorden in de jazz.",
       "pl": "<strong>W muzyce:</strong> Ulubieniec kompozytorów filmowych dla scen zachwytu i fantastyki (John Williams <em>E.T.</em>, temat <em>Simpsonów</em>, Danny Elfman), wirtuozów gitary (Joe Satriani, Steve Vai) oraz jazzmanów nad akordami Maj7(♯11).",
       "tr": "<strong>Müzikal kullanım:</strong> Sinemada hayranlık ve bilimkurgu için çok sevilir (John Williams <em>E.T.</em>, <em>The Simpsons</em> jeneriği, Danny Elfman), enstrümantal rock'ta (Joe Satriani, Steve Vai) ve cazdaki askılı Maj7(♯11) akorlarında.",
       "uk": "<strong>У музиці:</strong> Обожнюють кінокомпозитори для атмосфери дива й фантастики (Джон Вільямс <em>E.T.</em>, тема <em>Сімпсонів</em>, Денні Ельфман), гітаристи-віртуози (Джо Сатріані, Стів Вай) та джазмени над акордами Maj7(♯11).",
       "ur": "<strong>استعمال:</strong> حیرت، خلا اور فلم اسکورز (<em>E.T.</em>، <em>The Simpsons</em>)، راگ یمن/کلیان اور جاز Maj7(♯11) کارڈز میں بے حد مقبول۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> مفضل بشدة في موسيقى الأفلام للدهشة والخيال العلمي (جون ويليامز <em>E.T.</em>، شارة <em>The Simpsons</em>، داني إلفمان)، وفي روك الجيتار التعبيري (جو ساترياني، ستيف فاي)، وفي تآلفات الجاز المعلقة Maj7(♯11)."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> مفضل بشدة في موسيقى الأفلام للدهشة والخيال العلمي (جون ويليامز <em>E.T.</em>، شارة <em>The Simpsons</em>، داني إلفمان)، وفي روك الجيتار التعبيري (جو ساترياني، ستيف فاي)، وفي تآلفات الجاز المعلقة Maj7(♯11).",
+      sv: "<strong>Så används den:</strong> Stor favorit för förundran, science fiction &amp; filmmusik (John Williams <em>E.T.</em>, temat till <em>Simpsons</em>, Danny Elfman), uttrycksfull sologitarr (Joe Satriani, Steve Vai) och svävande maj7(♯11)-ackord i jazz."
     }),
     notes: "C4,D4,E4,F#4,G4,A4,B4,C5",
     vampChords: [["C3", "E4", "G4", "B4"], ["D3", "F#4", "A4", "C5"]]
@@ -138,11 +158,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Ionien (Majeur)",
       "es": "Jónico (mayor)",
       "it": "Ionico (maggiore)",
+      "nl": "Ionisch (majeur)",
       "pl": "Joński (Dur naturalny)",
       "tr": "İyonik (majör)",
       "uk": "Іонійський (Натуральний мажор)",
       "ur": "آئیونین (Ionian / میجر • ٹھاٹ بلاول)",
-      "ar": "أيوني (السلم الكبير)"
+      "ar": "أيوني (السلم الكبير)",
+      sv: "Jonisk (dur)"
     }),
     family: "major",
     familyLabel: text({
@@ -151,11 +173,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille majeure",
       "es": "Familia mayor",
       "it": "Famiglia maggiore",
+      "nl": "Majeurfamilie",
       "pl": "Rodzina dur",
       "tr": "Majör ailesi",
       "uk": "Родина мажору",
       "ur": "میجر خاندان",
-      "ar": "عائلة الكبير"
+      "ar": "عائلة الكبير",
+      sv: "Durfamiljen"
     }),
     brightness: text({
       "de": "2 / 7 • Ausgewogen-offen",
@@ -163,11 +187,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "2 / 7 • Équilibré & Limpide",
       "es": "2 / 7 • Equilibrado & nítido",
       "it": "2 / 7 • Equilibrato & nitido",
+      "nl": "2 / 7 • Evenwichtig & helder",
       "pl": "2 / 7 • Równowaga i przejrzystość",
       "tr": "2 / 7 • Dengeli & berrak",
       "uk": "2 / 7 • Рівновага і ясність",
       "ur": "2 / 7 • متوازن اور صاف",
-      "ar": "2 / 7 • متوازن وصافٍ"
+      "ar": "2 / 7 • متوازن وصافٍ",
+      sv: "2 / 7 • Balanserad & öppen"
     }),
     badgeClass: "badge-sage",
     rootLabel: text({
@@ -176,11 +202,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "1. Stufe der Stammtonreihe (C-Dur)",
@@ -188,11 +216,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "1er mode — notre gamme majeure naturelle (Do majeur)",
       "es": "1.er modo: nuestra escala mayor natural (Do mayor)",
       "it": "1° modo: la nostra scala maggiore naturale (Do maggiore)",
+      "nl": "1e modus — onze vertrouwde majeurtoonladder (C-majeur)",
       "pl": "1. stopień — nasza codzienna gama durowa (C-dur)",
       "tr": "1. mod: doğal majör dizimiz (Do majör)",
       "uk": "1-й лад — звична нам мажорна гама (До мажор)",
       "ur": "پہلا موڈ — ہمارا عام میجر اسکیل (تمام شدھ سُر / بلاول ٹھاٹ)",
-      "ar": "النمط الأول: السلم الكبير الطبيعي (C كبير)"
+      "ar": "النمط الأول: السلم الكبير الطبيعي (C كبير)",
+      sv: "1:a steget i stamtonsraden (C-dur)"
     }),
     formula: "1 · 2 · 3 · 4 · 5 · 6 · 7",
     steps: text({
@@ -201,11 +231,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – T – ½T – T – T – T – ½T",
       "es": "T – T – ½T – T – T – T – ½T",
       "it": "T – T – ½T – T – T – T – ½T",
+      "nl": "1 – 1 – ½ – 1 – 1 – 1 – ½",
       "pl": "C – C – P – C – C – C – P",
       "tr": "T – T – ½T – T – T – T – ½T",
       "uk": "Т – Т – П – Т – Т – Т – П",
       "ur": "W – W – H – W – W – W – H",
-      "ar": "W – W – H – W – W – W – H"
+      "ar": "W – W – H – W – W – W – H",
+      sv: "1 – 1 – ½ – 1 – 1 – 1 – ½"
     }),
     charNote: text({
       "de": "Reine Quarte (4) + großer Leitton (7 → 1)",
@@ -213,11 +245,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Quarte juste (4) + Note sensible franche (7 → 1)",
       "es": "Cuarta justa (4) + sensible franca (7 → 1)",
       "it": "Quarta giusta (4) + sensibile netta (7 → 1)",
+      "nl": "Reine kwart (4) + sterke leidtoon (7 → 1)",
       "pl": "Czysta kwarta (4) + ostry dźwięk prowadzący (7 → 1)",
       "tr": "Tam dörtlü (4) + keskin yeden ses (7 → 1)",
       "uk": "Чиста кварта (4) + гострий ввідний тон (7 → 1)",
       "ur": "خالص 4th (4) + تیز لیڈنگ ٹون (7 → 1)",
-      "ar": "رابعة تامة (4) + نغمة حساسة حادة (7 → 1)"
+      "ar": "رابعة تامة (4) + نغمة حساسة حادة (7 → 1)",
+      sv: "Ren kvart (4) + skarp ledton (7 → 1)"
     }),
     vamp: "I – IV – V – I",
     desc: text({
@@ -226,11 +260,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Le mode majeur classique. Le triton entre les degrés 4 et 7 se résout nettement vers la tonique et la tierce — créant une stabilité, une clarté et une résolution universelles.",
       "es": "El modo mayor clásico. El tritono entre los grados 4 y 7 se resuelve con claridad hacia la tónica y la tercera, creando una estabilidad, una claridad y una resolución universales.",
       "it": "Il modo maggiore classico. Il tritono tra il 4° e il 7° grado risolve con chiarezza verso tonica e terza, creando stabilità, nitidezza e un senso di risoluzione universale.",
+      "nl": "Klassiek majeur. De tritonus tussen de 4e en 7e trap lost zuiver op in grondtoon en terts — dat geeft onmiskenbare stabiliteit, helderheid en een duidelijk thuisgevoel.",
       "pl": "Klasyczny dur. Tryton między IV a VII stopniem czysto ściąga się do prymy i tercji — dając niezawodną stabilność, jasność i poczucie zakończenia.",
       "tr": "Klasik majör mod. 4. ve 7. dereceler arasındaki triton, tonik ve üçlüye netçe çözülerek kararlılık, berraklık ve evrensel bir dinginlik hissi yaratır.",
       "uk": "Класичний мажор. Тритон між IV та VII ступенями чисто стягується в приму й терцію — створюючи безпомилкову стійкість, ясність і завершеність.",
       "ur": "کلاسیکی میجر اسکیل۔ ڈگری 4 اور 7 کے بیچ کا ٹرائی ٹون صفائی سے جڑ اور تیسرے سُر میں سمٹ جاتا ہے — مکمل استحکام اور خوشی۔",
-      "ar": "النمط الكبير الكلاسيكي. ينحلّ الترايتون بين الدرجتين 4 و7 بوضوح نحو درجة القرار والثالثة، مولّداً شعوراً راسخاً بالاستقرار والصفاء والانحلال."
+      "ar": "النمط الكبير الكلاسيكي. ينحلّ الترايتون بين الدرجتين 4 و7 بوضوح نحو درجة القرار والثالثة، مولّداً شعوراً راسخاً بالاستقرار والصفاء والانحلال.",
+      sv: "Klassisk dur. Tritonusen mellan steg 4 och 7 löses upp till grundton och ters. Det ger omisskännlig stabilitet, klarhet och upplösning."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Das Rückgrat der abendländischen Funktionsharmonik, klassischer Sinfonik, Pop-Hymnen und Kinderlieder. Immer wenn Musik ein eindeutiges tonales Zentrum und freudige Auflösung sucht.",
@@ -238,11 +274,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Le pilier de l’harmonie tonale occidentale, des symphonies classiques, des refrains pop lumineux et des airs folk où règnent joie et évidence.",
       "es": "<strong>Uso musical:</strong> El pilar de la armonía tonal occidental, de las sinfonías clásicas, de los estribillos pop luminosos y de las canciones folk donde reinan la alegría y la evidencia.",
       "it": "<strong>Uso musicale:</strong> Il pilastro dell’armonia tonale occidentale, delle sinfonie classiche, dei ritornelli pop luminosi e delle canzoni folk in cui regnano gioia e immediatezza.",
+      "nl": "<strong>Muzikale functie:</strong> De ruggengraat van de westerse functieharmonie, klassieke symfonieën, aanstekelijke poprefreinen en volksmelodieën — overal waar helderheid en vreugde vooropstaan.",
       "pl": "<strong>W muzyce:</strong> Fundament zachodniej harmonii funkcyjnej, symfonii klasycznych, pogodnych refrenów popowych i piosenek ludowych wszędzie tam, gdzie króluje radość i klarowność.",
       "tr": "<strong>Müzikal kullanım:</strong> Batı tonal armonisinin, klasik senfonilerin, parlak pop nakaratlarının ve neşe ile açıklığın egemen olduğu halk şarkılarının temel direği.",
       "uk": "<strong>У музиці:</strong> Опора західної функціональної гармонії, класичних симфоній, життєствердних поп-приспівів і народних пісень усюди, де панують ясність і радість.",
       "ur": "<strong>استعمال:</strong> مغربی ہارمونی کا ستون، سمفونیز، خوشگوار پاپ کورسز اور سادہ لوک گیت۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> العمود الفقري للهارموني الوظيفي الغربي، والسيمفونيات الكلاسيكية، ولوازم البوب المبهجة، والأغاني الشعبية حين يسود الفرح والوضوح."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> العمود الفقري للهارموني الوظيفي الغربي، والسيمفونيات الكلاسيكية، ولوازم البوب المبهجة، والأغاني الشعبية حين يسود الفرح والوضوح.",
+      sv: "<strong>Så används den:</strong> Grundpelaren i västerländsk funktionsharmonik, klassiska symfonier, lyftande poprefränger och folkmelodier där klarhet och glädje kommer först."
     }),
     notes: "C4,D4,E4,F4,G4,A4,B4,C5",
     vampChords: [["C3", "E4", "G4"], ["F3", "A4", "C5"], ["G3", "B4", "D5"], ["C3", "E4", "G4"]]
@@ -255,11 +293,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Mixolydien",
       "es": "Mixolidio",
       "it": "Misolidio",
+      "nl": "Mixolydisch",
       "pl": "Miksolidyjski",
       "tr": "Miksolidyen",
       "uk": "Міксолідійський",
       "ur": "مکسولیڈین (Mixolydian • ٹھاٹ کھماج)",
-      "ar": "ميكسوليدي (Mixolydian)"
+      "ar": "ميكسوليدي (Mixolydian)",
+      sv: "Mixolydisk"
     }),
     family: "major",
     familyLabel: text({
@@ -268,11 +308,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille majeure",
       "es": "Familia mayor",
       "it": "Famiglia maggiore",
+      "nl": "Majeurfamilie",
       "pl": "Rodzina dur",
       "tr": "Majör ailesi",
       "uk": "Родина мажору",
       "ur": "میجر خاندان",
-      "ar": "عائلة الكبير"
+      "ar": "عائلة الكبير",
+      sv: "Durfamiljen"
     }),
     brightness: text({
       "de": "3 / 7 • Erdig-treibend",
@@ -280,11 +322,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "3 / 7 • Terrien & Entraînant",
       "es": "3 / 7 • Terrenal & animado",
       "it": "3 / 7 • Terreno & spigliato",
+      "nl": "3 / 7 • Aards & stuwend",
       "pl": "3 / 7 • Ziemisty i zadziorny",
       "tr": "3 / 7 • Topraksı & rahat",
       "uk": "3 / 7 • Земний і драйвовий",
       "ur": "3 / 7 • زمینی اور رواں",
-      "ar": "3 / 7 • دافئ ومندفع"
+      "ar": "3 / 7 • دافئ ومندفع",
+      sv: "3 / 7 • Jordig & drivande"
     }),
     badgeClass: "badge-peach",
     rootLabel: text({
@@ -293,11 +337,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "5. Stufe der Stammtonreihe (wie C-Dur ab G)",
@@ -305,11 +351,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "5e mode de la gamme majeure (comme Do majeur en partant de Sol)",
       "es": "5.º modo de la escala mayor (como Do mayor empezando en Sol)",
       "it": "5° modo della scala maggiore (come Do maggiore partendo da Sol)",
+      "nl": "5e modus van de majeurtoonladder (zoals C-majeur vanaf G)",
       "pl": "5. modus gamy durowej (jak C-dur grane od dźwięku G)",
       "tr": "Majör dizinin 5. modu (Sol'den başlayan Do majör gibi)",
       "uk": "5-й лад мажорної гами (як До мажор, якщо почати від Соль)",
       "ur": "میجر اسکیل کا پانچواں موڈ (گویا C میجر کو G سے شروع کرنا)",
-      "ar": "النمط الخامس للسلم الكبير (مثل C كبير بدءاً من G)"
+      "ar": "النمط الخامس للسلم الكبير (مثل C كبير بدءاً من G)",
+      sv: "5:e steget i stamtonsraden (som C-dur från G)"
     }),
     formula: "1 · 2 · 3 · 4 · 5 · 6 · ♭7",
     steps: text({
@@ -318,11 +366,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – T – ½T – T – T – ½T – T",
       "es": "T – T – ½T – T – T – ½T – T",
       "it": "T – T – ½T – T – T – ½T – T",
+      "nl": "1 – 1 – ½ – 1 – 1 – ½ – 1",
       "pl": "C – C – P – C – C – P – C",
       "tr": "T – T – ½T – T – T – ½T – T",
       "uk": "Т – Т – П – Т – Т – П – Т",
       "ur": "W – W – H – W – W – H – W",
-      "ar": "W – W – H – W – W – H – W"
+      "ar": "W – W – H – W – W – H – W",
+      sv: "1 – 1 – ½ – 1 – 1 – ½ – 1"
     }),
     charNote: text({
       "de": "Kleine Septime (♭7, z. B. b über C)",
@@ -330,11 +380,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Septième mineure (♭7, ex. Si♭ sur Do)",
       "es": "Séptima menor (♭7, p. ej., Si♭ sobre Do)",
       "it": "Settima minore (♭7, es. Si♭ su Do)",
+      "nl": "Kleine septiem (♭7, bijv. Bes op C)",
       "pl": "Obniżona (mała) septyma (♭7, np. B w skali od C)",
       "tr": "Küçük yedili (♭7, ör. Do üzerinde Si♭)",
       "uk": "Низька (мала) септима (♭7, напр. Bb від C)",
       "ur": "کومل نی / فلیٹ سیونتھ (⁦♭7⁩، مثلاً C پر Bb)",
-      "ar": "سابعة صغيرة (⁦♭7⁩، مثل Bb فوق C)"
+      "ar": "سابعة صغيرة (⁦♭7⁩، مثل Bb فوق C)",
+      sv: "Liten septima (♭7, t.ex. bess över C)"
     }),
     vamp: text({
       "de": "I – ♭VII (C – Bb)",
@@ -342,11 +394,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "I – ♭VII (Do – Si♭)",
       "es": "I – ♭VII (Do – Si♭)",
       "it": "I – ♭VII (Do – Si♭)",
+      "nl": "I – ♭VII (C – Bb)",
       "pl": "I – ♭VII (C – B)",
       "tr": "I – ♭VII (Do – Si♭)",
       "uk": "I – ♭VII (C – Bb)",
       "ur": "I – ♭VII (C – Bb)",
-      "ar": "I – ♭VII (C – Bb)"
+      "ar": "I – ♭VII (C – Bb)",
+      sv: "I – ♭VII (C – Bb)"
     }),
     desc: text({
       "de": "Ein Dur-Modus, dem der klassische aufwärts ziehende Leitton fehlt. Stattdessen bringt die kleine Septime ♭7 entspannten Blues-, Rock- und Groove-Charakter mit Vorwärtsdrang.",
@@ -354,11 +408,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Un mode majeur qui troque la sensible classique contre une ♭7 décontractée — insufflant aussitôt une couleur bluesy, rock et assurée.",
       "es": "Un modo mayor que cambia la sensible clásica por una ♭7 relajada, lo que le da al instante un color bluesero, rockero y seguro de sí.",
       "it": "Un modo maggiore che scambia la sensibile classica con una ♭7 rilassata, regalandogli all’istante una tinta blues, rock e sicura di sé.",
+      "nl": "Een majeurmodus die de klassieke leidtoon inruilt voor een ontspannen ♭7 — wat meteen zorgt voor een bluesy, stuwende rockgroove.",
       "pl": "Skala durowa, która zamieniła akademicki dźwięk prowadzący na swobodną ♭7 — od razu dodając bluesowego, zbuntowanego rockowego groovu.",
       "tr": "Klasik yeden sesi rahat bir ♭7 ile değiştiren majör mod; bu dokunuş ona anında blues, rock ve özgüvenli bir hava kazandırır.",
       "uk": "Мажорний лад, який проміняв строгий класичний ввідний тон на розслаблену ♭7 — миттєво додавши блюзового, зухвалого рокового качу.",
       "ur": "ایسا میجر موڈ جو سخت کلاسیکی لیڈنگ ٹون چھوڑ کر آرام دہ ⁦♭7⁩ اپناتا ہے — جو فوری بلوز، صوفی لوک، کھماج ٹھاٹ اور راک گروو بناتا ہے۔",
-      "ar": "نمط كبير يستبدل النغمة الحساسة الكلاسيكية بسابعة صغيرة مريحة (⁦♭7⁩)، فتضفي عليه فوراً روح البلوز والروك الواثق."
+      "ar": "نمط كبير يستبدل النغمة الحساسة الكلاسيكية بسابعة صغيرة مريحة (⁦♭7⁩)، فتضفي عليه فوراً روح البلوز والروك الواثق.",
+      sv: "En durskala som byter ut den stela klassiska ledtonen mot en avslappnad ♭7. Det ger genast ett bluesigt, coolt rockgroove."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Dominierender Modus in Classic Rock, Funk, Folk und Reggae (Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) und Pflicht-Skala im Jazz über Dominantseptakkorde (V7).",
@@ -366,11 +422,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Roi du rock classique, du funk, du folk celtique et du reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), et gamme réflexe en jazz sur les accords de 7e de dominante (V7).",
       "es": "<strong>Uso musical:</strong> Rey del rock clásico, el funk, el folk celta y el reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), y escala refleja en el jazz sobre los acordes de séptima de dominante (V7).",
       "it": "<strong>Uso musicale:</strong> Re del classic rock, del funk, del folk celtico e del reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), e scala d’elezione nel jazz sugli accordi di settima di dominante (V7).",
+      "nl": "<strong>Muzikale functie:</strong> Dé modus voor classic rock, funk, Keltische folk en reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) en in de jazz de vaste toonladder over dominantseptiemakkoorden (V7).",
       "pl": "<strong>W muzyce:</strong> Król klasycznego rocka, funku, muzyki celtyckiej i reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) oraz podstawowy tryb jazzowy dla akordów dominantowych (V7).",
       "tr": "<strong>Müzikal kullanım:</strong> Klasik rock, funk, Kelt folk'u ve reggae'nin kralı (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) ve cazda dominant yedili (V7) akorlarının gözde dizisi.",
       "uk": "<strong>У музиці:</strong> Король класичного року, фанку, кельтського фолку й реґі (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) та головний джазовий лад для домінантсептакордів (V7).",
       "ur": "<strong>استعمال:</strong> کلاسک راک، فنک، قوالی و پنجابی لوک دھنیں، اور جاز میں ڈومیننٹ 7th (V7) کارڈز کا پسندیدہ اسکیل۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> ملك الروك الكلاسيكي والفانك والفولك الكلتي والريغي (البيتلز <em>Norwegian Wood</em>، AC/DC، ديب بيربل)، والسلم المفضل في الجاز فوق تآلفات المسيطرة السباعية (V7)."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> ملك الروك الكلاسيكي والفانك والفولك الكلتي والريغي (البيتلز <em>Norwegian Wood</em>، AC/DC، ديب بيربل)، والسلم المفضل في الجاز فوق تآلفات المسيطرة السباعية (V7).",
+      sv: "<strong>Så används den:</strong> Den härskande skalan i klassisk rock, funk, keltisk folkmusik och reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), och förstahandsvalet i jazz över dominantseptimackord (V7)."
     }),
     notes: "C4,D4,E4,F4,G4,A4,Bb4,C5",
     vampChords: [["C3", "E4", "G4", "Bb4"], ["Bb3", "D4", "F4"]]
@@ -383,11 +441,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Dorien",
       "es": "Dórico",
       "it": "Dorico",
+      "nl": "Dorisch",
       "pl": "Dorycki",
       "tr": "Doryen",
       "uk": "Дорійський",
       "ur": "ڈورین (Dorian • ٹھاٹ کافی)",
-      "ar": "دوري (Dorian)"
+      "ar": "دوري (Dorian)",
+      sv: "Dorisk"
     }),
     family: "minor",
     familyLabel: text({
@@ -396,11 +456,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille mineure",
       "es": "Familia menor",
       "it": "Famiglia minore",
+      "nl": "Mineurfamilie",
       "pl": "Rodzina moll",
       "tr": "Minör ailesi",
       "uk": "Родина мінору",
       "ur": "مائنر خاندان",
-      "ar": "عائلة الصغير"
+      "ar": "عائلة الصغير",
+      sv: "Mollfamiljen"
     }),
     brightness: text({
       "de": "4 / 7 • Samtig-groovy",
@@ -408,11 +470,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "4 / 7 • Velouté & Groovy",
       "es": "4 / 7 • Aterciopelado & groovy",
       "it": "4 / 7 • Vellutato & groovy",
+      "nl": "4 / 7 • Fluweelzacht & groovy",
       "pl": "4 / 7 • Aksamitny i groovujący",
       "tr": "4 / 7 • Kadifemsi & groovy",
       "uk": "4 / 7 • Оксамитовий і ґрувовий",
       "ur": "4 / 7 • مخملی اور گرووی",
-      "ar": "4 / 7 • مخملي وإيقاعي"
+      "ar": "4 / 7 • مخملي وإيقاعي",
+      sv: "4 / 7 • Sammetslen & groovig"
     }),
     badgeClass: "badge-lilac",
     rootLabel: text({
@@ -421,11 +485,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "2. Stufe der Stammtonreihe (wie C-Dur ab D)",
@@ -433,11 +499,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "2e mode de la gamme majeure (comme Do majeur en partant de Ré)",
       "es": "2.º modo de la escala mayor (como Do mayor empezando en Re)",
       "it": "2° modo della scala maggiore (come Do maggiore partendo da Re)",
+      "nl": "2e modus van de majeurtoonladder (zoals C-majeur vanaf D)",
       "pl": "2. modus gamy durowej (jak C-dur grane od dźwięku D)",
       "tr": "Majör dizinin 2. modu (Re'den başlayan Do majör gibi)",
       "uk": "2-й лад мажорної гами (як До мажор, якщо почати від Ре)",
       "ur": "میجر اسکیل کا دوسرا موڈ (گویا C میجر کو D سے شروع کرنا)",
-      "ar": "النمط الثاني للسلم الكبير (مثل C كبير بدءاً من D)"
+      "ar": "النمط الثاني للسلم الكبير (مثل C كبير بدءاً من D)",
+      sv: "2:a steget i stamtonsraden (som C-dur från D)"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · 6 · ♭7",
     steps: text({
@@ -446,11 +514,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – ½T – T – T – T – ½T – T",
       "es": "T – ½T – T – T – T – ½T – T",
       "it": "T – ½T – T – T – T – ½T – T",
+      "nl": "1 – ½ – 1 – 1 – 1 – ½ – 1",
       "pl": "C – P – C – C – C – P – C",
       "tr": "T – ½T – T – T – T – ½T – T",
       "uk": "Т – П – Т – Т – Т – П – Т",
       "ur": "W – H – W – W – W – H – W",
-      "ar": "W – H – W – W – W – H – W"
+      "ar": "W – H – W – W – W – H – W",
+      sv: "1 – ½ – 1 – 1 – 1 – ½ – 1"
     }),
     charNote: text({
       "de": "Große Sexte im Moll-Gewand (♮6, z. B. a über C)",
@@ -458,11 +528,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Sixte majeure naturelle en mineur (♮6, ex. La sur Do)",
       "es": "Sexta mayor natural en menor (♮6, p. ej., La sobre Do)",
       "it": "Sesta maggiore naturale in minore (♮6, es. La su Do)",
+      "nl": "Grote sext in mineur (♮6, bijv. A op C)",
       "pl": "Podwyższony wielki VI stopień w molu (♮6, np. A w C-doryckiej)",
       "tr": "Minörde doğal büyük altılı (♮6, ör. Do üzerinde La)",
       "uk": "Підвищений великий VI ступінь у мінорі (♮6, напр. A від C)",
       "ur": "مائنر کے اندر شدھ دھا / میجر 6th (⁦♮6⁩، مثلاً C پر A)",
-      "ar": "سادسة كبيرة طبيعية داخل الصغير (⁦♮6⁩، مثل A فوق C)"
+      "ar": "سادسة كبيرة طبيعية داخل الصغير (⁦♮6⁩، مثل A فوق C)",
+      sv: "Stor sext i mollskrud (♮6, t.ex. a över C)"
     }),
     vamp: text({
       "de": "i – IV (Cm – F)",
@@ -470,11 +542,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "i – IV (Dom – Fa)",
       "es": "i – IV (Dom – Fa)",
       "it": "i – IV (Do m – Fa)",
+      "nl": "i – IV (Cm – F)",
       "pl": "i – IV (Cm – F)",
       "tr": "i – IV (Dom – Fa)",
       "uk": "i – IV (Cm – F)",
       "ur": "i – IV (Cm – F)",
-      "ar": "i – IV (Cm – F)"
+      "ar": "i – IV (Cm – F)",
+      sv: "i – IV (Cm – F)"
     }),
     desc: text({
       "de": "Die Balance-Mitte aller Kirchentonarten: Moll-Terz und kleine Septime treffen auf die aufgehellte große Sexte (♮6). Weder traurig-schwer noch kitschig – kühl, stilvoll und tanzbar.",
@@ -482,11 +556,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Pile au centre du spectre de luminosité : une tierce mineure et une 7e mineure éclairées par une 6te majeure pleine d’âme (♮6). Racé, fluide, jamais larmoyant — pur mouvement.",
       "es": "Justo en el centro del espectro de luminosidad: una tercera menor y una 7.ª menor iluminadas por una 6.ª mayor llena de alma (♮6). Con clase, fluido, nunca lacrimógeno: puro movimiento.",
       "it": "Proprio al centro dello spettro di luminosità: una terza minore e una 7ª minore illuminate da una 6ª maggiore piena d’anima (♮6). Elegante, fluido, mai lacrimoso: puro movimento.",
+      "nl": "Precies het midden van de kerktoonladders: een kleine terts en kleine septiem opgelicht door een soulvolle grote sext (♮6). Koel, stijlvol, nooit te zwaar — pure voorwaartse energie.",
       "pl": "Dokładnie pośrodku skali jasności: tercja mała i mała septyma rozjaśnione ciepłą wielką sekstą (♮6). Stylowy, elegancki, bez ciężkiego patosu — czysty ruch naprzód.",
       "tr": "Parlaklık spektrumunun tam ortasında: ruh dolu bir büyük altılıyla (♮6) aydınlanan küçük üçlü ve küçük yedili. Zarif, akıcı, asla ağlak değil: saf hareket.",
       "uk": "Рівно посередині шкали яскравості: мала терція й низька септима, осяяні теплою великою секстою (♮6). Стильний, прохолодний, без зайвого трагізму — чистий рух уперед.",
       "ur": "چمک کے بالکل وسط میں: کومل گا (⁦♭3⁩) اور کومل نی (⁦♭7⁩) کو روح پرور شدھ دھا (⁦♮6⁩) روشن کر دیتا ہے۔ پُرخلوص، اسٹائلش اور آگے بڑھنے والا (پاکستانی کافی و صوفی رنگ کے نہایت قریب)۔",
-      "ar": "في منتصف طيف الإشراق تماماً: ثالثة صغيرة وسابعة صغيرة تضيئهما سادسة كبيرة مفعمة بالروح (⁦♮6⁩). أنيق ومتدفق دون مأساوية مفرطة: حركة خالصة للأمام."
+      "ar": "في منتصف طيف الإشراق تماماً: ثالثة صغيرة وسابعة صغيرة تضيئهما سادسة كبيرة مفعمة بالروح (⁦♮6⁩). أنيق ومتدفق دون مأساوية مفرطة: حركة خالصة للأمام.",
+      sv: "Precis mitt i ljusskalan: liten ters och liten septima som lyses upp av en själfull stor sext (♮6). Cool, stilren, aldrig för tragisk. Ren rörelse framåt."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Der unangefochtene Favorit für Funk, Soul, Modal-Jazz und Progressive Rock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) sowie keltische Folk-Balladen.",
@@ -494,11 +570,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Champion incontesté du funk, de la soul, du jazz modal et du rock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) et des airs celtiques.",
       "es": "<strong>Uso musical:</strong> Campeón indiscutible del funk, el soul, el jazz modal y el rock (Miles Davis <em>So What</em>, Santana <em>Oye cómo va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) y de las melodías celtas.",
       "it": "<strong>Uso musicale:</strong> Campione indiscusso del funk, del soul, del jazz modale e del rock (Miles Davis <em>So What</em>, Santana <em>Oye Cómo Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) e delle melodie celtiche.",
+      "nl": "<strong>Muzikale functie:</strong> Onbetwiste favoriet voor funk, soul, modale jazz en progrock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) en Keltische folkmelodieën.",
       "pl": "<strong>W muzyce:</strong> Niekwestionowany mistrz funku, soulu, jazzu modalnego, rocka progresywnego oraz melodii ludowych (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd).",
       "tr": "<strong>Müzikal kullanım:</strong> Funk, soul, modal caz ve rock'ın tartışmasız şampiyonu (Miles Davis <em>So What</em>, Santana <em>Oye Cómo Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) ve Kelt ezgileri.",
       "uk": "<strong>У музиці:</strong> Безперечний чемпіон фанку, соулу, модального джазу, прогресив-року й українських та кельтських фолк-мелодій (Майлз Девіс <em>So What</em>, Сантана <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd).",
       "ur": "<strong>استعمال:</strong> فنک، سول، موڈل جاز (مائلس ڈیوس <em>So What</em>)، سینٹانا، ڈافٹ پنک اور جنوبی ایشیائی کافی گائیکی۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> البطل بلا منازع للفانك والسول والجاز المقامي والروك (مايلز ديفيس <em>So What</em>، سانتانا <em>Oye Cómo Va</em>، دافت بانك <em>Get Lucky</em>، بينك فلويد) إضافة إلى الألحان الكلتية."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> البطل بلا منازع للفانك والسول والجاز المقامي والروك (مايلز ديفيس <em>So What</em>، سانتانا <em>Oye Cómo Va</em>، دافت بانك <em>Get Lucky</em>، بينك فلويد) إضافة إلى الألحان الكلتية.",
+      sv: "<strong>Så används den:</strong> Ohotad mästare i funk, soul, modal jazz och progrock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) och i keltiska låtar."
     }),
     notes: "C4,D4,Eb4,F4,G4,A4,Bb4,C5",
     vampChords: [["C3", "Eb4", "G4", "Bb4"], ["F3", "A4", "C5"]]
@@ -511,11 +589,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Éolien (Mineur naturel)",
       "es": "Eólico (menor natural)",
       "it": "Eolio (minore naturale)",
+      "nl": "Eolisch (natuurlijk mineur)",
       "pl": "Eolski (Moll naturalny)",
       "tr": "Eolyen (doğal minör)",
       "uk": "Еолійський (Натуральний мінор)",
       "ur": "ایولین (نیچرل مائنر • ٹھاٹ آساوری)",
-      "ar": "إيولي (الصغير الطبيعي)"
+      "ar": "إيولي (الصغير الطبيعي)",
+      sv: "Eolisk (naturlig moll)"
     }),
     family: "minor",
     familyLabel: text({
@@ -524,11 +604,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille mineure",
       "es": "Familia menor",
       "it": "Famiglia minore",
+      "nl": "Mineurfamilie",
       "pl": "Rodzina moll",
       "tr": "Minör ailesi",
       "uk": "Родина мінору",
       "ur": "مائنر خاندان",
-      "ar": "عائلة الصغير"
+      "ar": "عائلة الصغير",
+      sv: "Mollfamiljen"
     }),
     brightness: text({
       "de": "5 / 7 • Ernst-melancholisch",
@@ -536,11 +618,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "5 / 7 • Profond & Mélancolique",
       "es": "5 / 7 • Profundo & melancólico",
       "it": "5 / 7 • Profondo & malinconico",
+      "nl": "5 / 7 • Ernstig & melancholisch",
       "pl": "5 / 7 • Głęboki i liryczny",
       "tr": "5 / 7 • Derin & melankolik",
       "uk": "5 / 7 • Глибокий і ліричний",
       "ur": "5 / 7 • سنجیدہ اور درد بھرا",
-      "ar": "5 / 7 • عميق وشجي"
+      "ar": "5 / 7 • عميق وشجي",
+      sv: "5 / 7 • Allvarlig & melankolisk"
     }),
     badgeClass: "badge-sage",
     rootLabel: text({
@@ -549,11 +633,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "6. Stufe der Stammtonreihe (wie C-Dur ab A)",
@@ -561,11 +647,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "6e mode de la gamme majeure (comme Do majeur en partant de La)",
       "es": "6.º modo de la escala mayor (como Do mayor empezando en La)",
       "it": "6° modo della scala maggiore (come Do maggiore partendo da La)",
+      "nl": "6e modus van de majeurtoonladder (zoals C-majeur vanaf A)",
       "pl": "6. modus gamy durowej (jak C-dur grane od dźwięku A)",
       "tr": "Majör dizinin 6. modu (La'dan başlayan Do majör gibi)",
       "uk": "6-й лад мажорної гами (як До мажор, якщо почати від Ля)",
       "ur": "میجر اسکیل کا چھٹا موڈ (گویا C میجر کو A سے شروع کرنا)",
-      "ar": "النمط السادس للسلم الكبير (مثل C كبير بدءاً من A)"
+      "ar": "النمط السادس للسلم الكبير (مثل C كبير بدءاً من A)",
+      sv: "6:e steget i stamtonsraden (som C-dur från A)"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♭7",
     steps: text({
@@ -574,11 +662,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – ½T – T – T – ½T – T – T",
       "es": "T – ½T – T – T – ½T – T – T",
       "it": "T – ½T – T – T – ½T – T – T",
+      "nl": "1 – ½ – 1 – 1 – ½ – 1 – 1",
       "pl": "C – P – C – C – P – C – C",
       "tr": "T – ½T – T – T – ½T – T – T",
       "uk": "Т – П – Т – Т – П – Т – Т",
       "ur": "W – H – W – W – H – W – W",
-      "ar": "W – H – W – W – H – W – W"
+      "ar": "W – H – W – W – H – W – W",
+      sv: "1 – ½ – 1 – 1 – ½ – 1 – 1"
     }),
     charNote: text({
       "de": "Kleine Sexte (♭6, z. B. as) + kleine Septime (♭7)",
@@ -586,11 +676,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Sixte mineure (♭6, ex. La♭) + Septième mineure (♭7)",
       "es": "Sexta menor (♭6, p. ej., La♭) + séptima menor (♭7)",
       "it": "Sesta minore (♭6, es. La♭) + settima minore (♭7)",
+      "nl": "Kleine sext (♭6, bijv. As) + kleine septiem (♭7)",
       "pl": "Seksta mała (♭6, np. As) + septyma mała (♭7)",
       "tr": "Küçük altılı (♭6, ör. La♭) + küçük yedili (♭7)",
       "uk": "Мала секста (♭6, напр. Ab) + мала септима (♭7)",
       "ur": "کومل دھا / مائنر 6th (⁦♭6⁩، مثلاً Ab) + ⁦♭7⁩",
-      "ar": "سادسة صغيرة (⁦♭6⁩، مثل Ab) + سابعة صغيرة (⁦♭7⁩)"
+      "ar": "سادسة صغيرة (⁦♭6⁩، مثل Ab) + سابعة صغيرة (⁦♭7⁩)",
+      sv: "Liten sext (♭6, t.ex. ass) + liten septima (♭7)"
     }),
     vamp: text({
       "de": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
@@ -598,11 +690,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
       "es": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
       "it": "i – ♭VI – ♭VII (Do m – La♭ – Si♭)",
+      "nl": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
       "pl": "i – ♭VI – ♭VII (Cm – As – B)",
       "tr": "i – ♭VI – ♭VII (Dom – La♭ – Si♭)",
       "uk": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
       "ur": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
-      "ar": "i – ♭VI – ♭VII (Cm – Ab – Bb)"
+      "ar": "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      sv: "i – ♭VI – ♭VII (Cm – Ab – Bb)"
     }),
     desc: text({
       "de": "Unser natürliches Moll. Durch die abgedunkelte kleine Sexte (♭6) über der Quinte entsteht sofort Weite, Pathos, Sehnsucht oder epische Nachdenklichkeit.",
@@ -610,11 +704,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Le mineur naturel. Abaisser la 6te à un demi-ton au-dessus de la quinte (♭6) libère pathos, ampleur dramatique et nostalgie tendre.",
       "es": "El menor natural. Bajar la 6.ª a un semitono por encima de la quinta (♭6) libera patetismo, amplitud dramática y nostalgia tierna.",
       "it": "Il minore naturale. Abbassare la 6ª a un semitono sopra la quinta (♭6) sprigiona pathos, respiro drammatico e tenera nostalgia.",
+      "nl": "Ons natuurlijke mineur. Door de verdonkerde kleine sext (♭6) vlak boven de kwint ontstaat meteen weidsheid, pathos, drama en een diep, teder verlangen.",
       "pl": "Naturalna skala molowa. Obniżenie VI stopnia do ♭6 zaledwie o półton nad kwintą daje szlachetną głębię, dramatyzm i szczerą liryczną zadumę.",
       "tr": "Doğal minör. 6. dereceyi beşlinin bir yarım ton üstüne indirmek (♭6) duygu yoğunluğu, dramatik nefes ve yumuşak bir nostalji uyandırır.",
       "uk": "Природний мінор. Пониження VI ступеня до ♭6 усього на півтон над квінтою народжує благородний пафос, драматизм і щиру ліричну тугу.",
       "ur": "فطری مائنر اسکیل۔ 5ویں سے صرف آدھا قدم اوپر کومل دھا (⁦♭6⁩) گہرا سوز، المیہ اور تڑپ پیدا کرتا ہے۔",
-      "ar": "السلم الصغير الطبيعي. خفض الدرجة السادسة إلى ⁦♭6⁩ فوق الخامسة بنصف بُعد يولّد كثافة عاطفية ونفساً درامياً وحنيناً رقيقاً."
+      "ar": "السلم الصغير الطبيعي. خفض الدرجة السادسة إلى ⁦♭6⁩ فوق الخامسة بنصف بُعد يولّد كثافة عاطفية ونفساً درامياً وحنيناً رقيقاً.",
+      sv: "Naturlig moll. När sexten blir mörkare, till ♭6 bara en halvton över kvinten, uppstår stort patos, drama och öm längtan."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Allgegenwärtig in Rockballaden, Pop-Mollstücken (Adele, <em>All Along the Watchtower</em>), R&B und dramatischer Filmmusik. Im Gegensatz zu Dorisch zieht ♭6 gefühlvoll abwärts zur Quinte.",
@@ -622,11 +718,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Omniprésent dans les ballades rock, la pop en mineur (Adele, <em>All Along the Watchtower</em>), le R&amp;B et les bandes-annonces épiques. Contrairement à la ♮6 dorienne, la ♭6 soupire doucement vers la quinte.",
       "es": "<strong>Uso musical:</strong> Omnipresente en las baladas de rock, el pop en menor (Adele, <em>All Along the Watchtower</em>), el R&amp;B y los tráileres épicos. A diferencia de la ♮6 dórica, la ♭6 suspira suavemente hacia la quinta.",
       "it": "<strong>Uso musicale:</strong> Onnipresente nelle ballate rock, nel pop in minore (Adele, <em>All Along the Watchtower</em>), nell’R&amp;B e nei trailer epici. A differenza della ♮6 dorica, la ♭6 sospira dolcemente verso la quinta.",
+      "nl": "<strong>Muzikale functie:</strong> Alomtegenwoordig in rockballades, popnummers in mineur (Adele, <em>All Along the Watchtower</em>), R&amp;B en epische filmtrailers. In tegenstelling tot de heldere ♮6 van dorisch neigt ♭6 gevoelvol omlaag naar de kwint.",
       "pl": "<strong>W muzyce:</strong> Wszechobecna w balladach rockowych, hitach pop (Adele, <em>All Along the Watchtower</em>), R&B i zwiastunach filmowych. W przeciwieństwie do jasnej doryckiej ♮6, eolska ♭6 miękko opada wzdychając do kwinty.",
       "tr": "<strong>Müzikal kullanım:</strong> Rock baladlarında, minör popta (Adele, <em>All Along the Watchtower</em>), R&amp;B'de ve epik fragmanlarda her yerde. Doryen ♮6'nın aksine ♭6 yumuşakça beşliye doğru iç çeker.",
       "uk": "<strong>У музиці:</strong> Скрізь у рок-баладах, поп-хітах (Адель, <em>All Along the Watchtower</em>), R&B та епічних трейлерах. На відміну від ясної дорійської ♮6, мінорна ♭6 ніжно зітхає вниз у квінту.",
       "ur": "<strong>استعمال:</strong> راک بیلڈز، پاپ مائنر گیت (ایڈیل)، R&B اور غزلیہ/فلمی جذباتی دھنیں۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> حاضر في كل مكان في بالادات الروك وأغاني البوب الصغيرة (أديل، <em>All Along the Watchtower</em>) والـ R&amp;B ومقاطع الأفلام الملحمية. بخلاف ⁦♮6⁩ المشرقة في الدوري، تتنهد ⁦♭6⁩ برقة نحو الخامسة."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> حاضر في كل مكان في بالادات الروك وأغاني البوب الصغيرة (أديل، <em>All Along the Watchtower</em>) والـ R&amp;B ومقاطع الأفلام الملحمية. بخلاف ⁦♮6⁩ المشرقة في الدوري، تتنهد ⁦♭6⁩ برقة نحو الخامسة.",
+      sv: "<strong>Så används den:</strong> Överallt i rockballader, popens mollhymner (Adele, <em>All Along the Watchtower</em>), R&amp;B och episka filmtrailrar. Till skillnad från doriskans ljusa ♮6 suckar ♭6 mjukt ner till kvinten."
     }),
     notes: "C4,D4,Eb4,F4,G4,Ab4,Bb4,C5",
     vampChords: [["C3", "Eb4", "G4"], ["Ab3", "C4", "Eb4"], ["Bb3", "D4", "F4"]]
@@ -639,11 +737,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Phrygien",
       "es": "Frigio",
       "it": "Frigio",
+      "nl": "Frygisch",
       "pl": "Frygijski",
       "tr": "Frigyen",
       "uk": "Фригійський",
       "ur": "فریجین (Phrygian • ٹھاٹ بھیرویں)",
-      "ar": "فريجي (Phrygian)"
+      "ar": "فريجي (Phrygian)",
+      sv: "Frygisk"
     }),
     family: "minor",
     familyLabel: text({
@@ -652,11 +752,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille mineure",
       "es": "Familia menor",
       "it": "Famiglia minore",
+      "nl": "Mineurfamilie",
       "pl": "Rodzina moll",
       "tr": "Minör ailesi",
       "uk": "Родина мінору",
       "ur": "مائنر خاندان",
-      "ar": "عائلة الصغير"
+      "ar": "عائلة الصغير",
+      sv: "Mollfamiljen"
     }),
     brightness: text({
       "de": "6 / 7 • Düster-exotisch",
@@ -664,11 +766,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "6 / 7 • Sombre & Envoûtant",
       "es": "6 / 7 • Oscuro & hechizante",
       "it": "6 / 7 • Scuro & ipnotico",
+      "nl": "6 / 7 • Duister & exotisch",
       "pl": "6 / 7 • Mroczny i egzotyczny",
       "tr": "6 / 7 • Koyu & hipnotik",
       "uk": "6 / 7 • Темний і екзотичний",
       "ur": "6 / 7 • گہرا اور پُراسرار",
-      "ar": "6 / 7 • داكن وساحر"
+      "ar": "6 / 7 • داكن وساحر",
+      sv: "6 / 7 • Dyster & exotisk"
     }),
     badgeClass: "badge-lilac",
     rootLabel: text({
@@ -677,11 +781,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "3. Stufe der Stammtonreihe (wie C-Dur ab E)",
@@ -689,11 +795,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "3e mode de la gamme majeure (comme Do majeur en partant de Mi)",
       "es": "3.er modo de la escala mayor (como Do mayor empezando en Mi)",
       "it": "3° modo della scala maggiore (come Do maggiore partendo da Mi)",
+      "nl": "3e modus van de majeurtoonladder (zoals C-majeur vanaf E)",
       "pl": "3. modus gamy durowej (jak C-dur grane od dźwięku E)",
       "tr": "Majör dizinin 3. modu (Mi'den başlayan Do majör gibi)",
       "uk": "3-й лад мажорної гами (як До мажор, якщо почати від Мі)",
       "ur": "میجر اسکیل کا تیسرا موڈ (گویا C میجر کو E سے شروع کرنا)",
-      "ar": "النمط الثالث للسلم الكبير (مثل C كبير بدءاً من E)"
+      "ar": "النمط الثالث للسلم الكبير (مثل C كبير بدءاً من E)",
+      sv: "3:e steget i stamtonsraden (som C-dur från E)"
     }),
     formula: "1 · ♭2 · ♭3 · 4 · 5 · ♭6 · ♭7",
     steps: text({
@@ -702,11 +810,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "½T – T – T – T – ½T – T – T",
       "es": "½T – T – T – T – ½T – T – T",
       "it": "½T – T – T – T – ½T – T – T",
+      "nl": "½ – 1 – 1 – 1 – ½ – 1 – 1",
       "pl": "P – C – C – C – P – C – C",
       "tr": "½T – T – T – T – ½T – T – T",
       "uk": "П – Т – Т – Т – П – Т – Т",
       "ur": "H – W – W – W – H – W – W",
-      "ar": "H – W – W – W – H – W – W"
+      "ar": "H – W – W – W – H – W – W",
+      sv: "½ – 1 – 1 – 1 – ½ – 1 – 1"
     }),
     charNote: text({
       "de": "Kleine Sekunde direkt am Anfang (♭2, z. B. des → c)",
@@ -714,11 +824,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Seconde mineure juste au-dessus du tonique (♭2, ex. Ré♭ → Do)",
       "es": "Segunda menor justo por encima de la tónica (♭2, p. ej., Re♭ → Do)",
       "it": "Seconda minore subito sopra la tonica (♭2, es. Re♭ → Do)",
+      "nl": "Kleine secunde direct boven de grondtoon (♭2, bijv. Des → C)",
       "pl": "Sekunda mała zaraz nad toniką (♭2, np. Des → C)",
       "tr": "Toniğin hemen üstündeki küçük ikili (♭2, ör. Re♭ → Do)",
       "uk": "Мала секунда одразу над тонікою (♭2, напр. Db → C)",
       "ur": "جڑ کے عین اوپر کومل رے / مائنر 2nd (⁦♭2⁩، مثلاً Db → C)",
-      "ar": "ثانية صغيرة فوق القرار مباشرة (⁦♭2⁩، مثل Db → C)"
+      "ar": "ثانية صغيرة فوق القرار مباشرة (⁦♭2⁩، مثل Db → C)",
+      sv: "Liten sekund direkt i början (♭2, t.ex. dess → c)"
     }),
     vamp: text({
       "de": "i – ♭II (Cm – Db)",
@@ -726,11 +838,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "i – ♭II (Dom – Ré♭)",
       "es": "i – ♭II (Dom – Re♭)",
       "it": "i – ♭II (Do m – Re♭)",
+      "nl": "i – ♭II (Cm – Db)",
       "pl": "i – ♭II (Cm – Des)",
       "tr": "i – ♭II (Dom – Re♭)",
       "uk": "i – ♭II (Cm – Db)",
       "ur": "i – ♭II (Cm – Db)",
-      "ar": "i – ♭II (Cm – Db)"
+      "ar": "i – ♭II (Cm – Db)",
+      sv: "i – ♭II (Cm – Db)"
     }),
     desc: text({
       "de": "Ein Halbtonschritt direkt über dem Grundton sorgt für sofortige Spannung, Geheimnis und spanisch-orientalisches Temperament. Die ♭2 fällt magnetisch in den Grundton zurück.",
@@ -738,11 +852,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Placer un frottement d’un seul demi-ton au-dessus de la tonique engendre aussitôt mystère et couleur hispano-orientale. Cette ♭2 penche irrésistiblement vers la fondamentale.",
       "es": "Colocar un roce de un solo semitono por encima de la tónica genera al instante misterio y un color hispano-oriental. Esa ♭2 se inclina de forma irresistible hacia la fundamental.",
       "it": "Collocare una frizione di un solo semitono sopra la tonica crea all’istante mistero e una sfumatura ispano-orientale. Quella ♭2 si inclina in modo irresistibile verso la fondamentale.",
+      "nl": "Een halve toonafstand direct boven de grondtoon zorgt meteen voor spanning, mysterie en een Spaans-oosters karakter. Die ♭2 valt als vanzelf terug naar de grondtoon.",
       "pl": "Ostry półton położony tuż nad dźwiękiem podstawowym błyskawicznie wprowadza klimat tajemnicy i hiszpańsko-bliskowschodniego żaru. Ta ♭2 przyciąga jak magnes z powrotem do toniki.",
       "tr": "Toniğin hemen bir yarım ton üstüne sürtünme koymak anında gizem ve İspanyol-Doğu esintisi yaratır. O ♭2 karşı konulmaz biçimde kök sese doğru eğilir.",
       "uk": "Гострий півтон одразу над основним тоном миттєво дає атмосферу таємниці та іспансько-близькосхідного колориту. Ця ♭2 наче магнітом тягне назад у тоніку.",
       "ur": "ٹانک کے عین اوپر آدھے قدم کا کھنچاؤ فوری مشرقی، اندلسی اور بھیرویں جیسا پُراسرار جادو پیدا کرتا ہے جو سیدھا گھر (C) پر اترتا ہے۔",
-      "ar": "وضع احتكاك نصف بُعد مباشرة فوق درجة القرار يخلق فوراً غموضاً ونكهة إسبانية-شرقية. وتميل تلك الـ ⁦♭2⁩ بقوة لا تقاوم للهبوط نحو النغمة الأساسية."
+      "ar": "وضع احتكاك نصف بُعد مباشرة فوق درجة القرار يخلق فوراً غموضاً ونكهة إسبانية-شرقية. وتميل تلك الـ ⁦♭2⁩ بقوة لا تقاوم للهبوط نحو النغمة الأساسية.",
+      sv: "En skarp halvtonsfriktion precis ovanför tonikan ger genast mystik och spansk-orientalisk färg. ♭2 lutar sig rakt tillbaka ner mot grundtonen."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Herzstück von Flamenco (dort oft mit Dur-Terz als <em>Phrygisch-Dominant</em>), Heavy Metal / Djent (Metallica), Dark-Trap-Beats und spannungsreichen Film-Thrillern.",
@@ -750,11 +866,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> L’âme du flamenco espagnol (souvent doté d’une tierce majeure en <em>Phrygien dominant</em>), du metal et djent (Metallica), de la trap sombre et des thrillers tendus.",
       "es": "<strong>Uso musical:</strong> El alma del flamenco (a menudo con tercera mayor en el <em>frigio dominante</em>), del metal y el djent (Metallica), del trap oscuro y de los thrillers tensos.",
       "it": "<strong>Uso musicale:</strong> L’anima del flamenco (spesso con terza maggiore nel <em>frigio dominante</em>), del metal e del djent (Metallica), della trap cupa e dei thriller ad alta tensione.",
+      "nl": "<strong>Muzikale functie:</strong> Het hart van de Spaanse flamenco (vaak met een grote terts als <em>frygisch dominant</em>), heavy metal &amp; djent (Metallica), dark-trapbeats en zenuwslopende thrillermuziek.",
       "pl": "<strong>W muzyce:</strong> Dusza hiszpańskiego flamenco (z tercją wielką tworzy <em>skalę frygijską dominantową</em>), ciężki metal i djent (Metallica), mroczne bity trap oraz trzymające w napięciu thrillery.",
       "tr": "<strong>Müzikal kullanım:</strong> Flamenkonun ruhu (çoğunlukla büyük üçlüyle <em>frigyen dominant</em> halinde), metal ve djent'in (Metallica), karanlık trap'in ve yüksek gerilimli filmlerin vazgeçilmezi.",
       "uk": "<strong>У музиці:</strong> Душа іспанського фламенко (із мажорною терцією дає <em>фригійську домінанту</em>), важкий метал і джент (Metallica), темні треп-біти й напружені трилери.",
       "ur": "<strong>استعمال:</strong> ہسپانوی فلیمنکو، مشرق وسطیٰ و کلاسیکی بھیرویں، ہیوی میٹل اور سسپنس فلمی موسیقی۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> روح الفلامنكو الإسباني (غالباً مع ثالثة كبيرة كـ<em>فريجي مسيطر / حجاز</em>)، والميتال (ميتاليكا)، والتراب الداكن، وموسيقى التشويق والتوتر."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> روح الفلامنكو الإسباني (غالباً مع ثالثة كبيرة كـ<em>فريجي مسيطر / حجاز</em>)، والميتال (ميتاليكا)، والتراب الداكن، وموسيقى التشويق والتوتر.",
+      sv: "<strong>Så används den:</strong> Själen i spansk flamenco (ofta med stor ters som <em>frygisk dominant</em>), heavy metal &amp; djent (Metallica), mörka trapbeats och spännande thrillermusik."
     }),
     notes: "C4,Db4,Eb4,F4,G4,Ab4,Bb4,C5",
     vampChords: [["C3", "Eb4", "G4"], ["Db3", "F4", "Ab4"]]
@@ -767,11 +885,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Locrien",
       "es": "Locrio",
       "it": "Locrio",
+      "nl": "Lokrisch",
       "pl": "Lokrycki",
       "tr": "Lokriyen",
       "uk": "Локрійський",
       "ur": "لوکرین (Locrian)",
-      "ar": "لوكري (Locrian)"
+      "ar": "لوكري (Locrian)",
+      sv: "Lokrisk"
     }),
     family: "minor",
     familyLabel: text({
@@ -780,11 +900,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Famille mineure",
       "es": "Familia menor",
       "it": "Famiglia minore",
+      "nl": "Mineurfamilie",
       "pl": "Rodzina moll",
       "tr": "Minör ailesi",
       "uk": "Родина мінору",
       "ur": "مائنر خاندان",
-      "ar": "عائلة الصغير"
+      "ar": "عائلة الصغير",
+      sv: "Mollfamiljen"
     }),
     brightness: text({
       "de": "7 / 7 • Vermindert-instabil",
@@ -792,11 +914,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "7 / 7 • Diminué & Instable",
       "es": "7 / 7 • Disminuido & inestable",
       "it": "7 / 7 • Diminuito & instabile",
+      "nl": "7 / 7 • Verminderd en instabiel",
       "pl": "7 / 7 • Zmniejszony i niestabilny",
       "tr": "7 / 7 • Eksik & dengesiz",
       "uk": "7 / 7 • Зменшений і нестійкий",
       "ur": "7 / 7 • ڈِمنشڈ اور غیر مستحکم",
-      "ar": "7 / 7 • ناقص وغير مستقر"
+      "ar": "7 / 7 • ناقص وغير مستقر",
+      sv: "7 / 7 • Förminskad & instabil"
     }),
     badgeClass: "badge-lilac",
     rootLabel: text({
@@ -805,11 +929,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "7. Stufe der Stammtonreihe (wie C-Dur ab H)",
@@ -817,11 +943,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "7e mode de la gamme majeure (comme Do majeur en partant de Si)",
       "es": "7.º modo de la escala mayor (como Do mayor empezando en Si)",
       "it": "7° modo della scala maggiore (come Do maggiore partendo da Si)",
+      "nl": "7e trap van de majeurtoonladder (zoals C-majeur vanaf B)",
       "pl": "7. modus gamy durowej (jak C-dur grane od dźwięku H)",
       "tr": "Majör dizinin 7. modu (Si'den başlayan Do majör gibi)",
       "uk": "7-й лад мажорної гами (як До мажор, якщо почати від Сі)",
       "ur": "میجر اسکیل کا ساتواں موڈ (گویا C میجر کو B سے شروع کرنا)",
-      "ar": "النمط السابع للسلم الكبير (مثل C كبير بدءاً من B)"
+      "ar": "النمط السابع للسلم الكبير (مثل C كبير بدءاً من B)",
+      sv: "7:e steget i stamtonsraden (som C-dur från B)"
     }),
     formula: "1 · ♭2 · ♭3 · 4 · ♭5 · ♭6 · ♭7",
     steps: text({
@@ -830,11 +958,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "½T – T – T – ½T – T – T – T",
       "es": "½T – T – T – ½T – T – T – T",
       "it": "½T – T – T – ½T – T – T – T",
+      "nl": "½ – 1 – 1 – ½ – 1 – 1 – 1",
       "pl": "P – C – C – P – C – C – C",
       "tr": "½T – T – T – ½T – T – T – T",
       "uk": "П – Т – Т – П – Т – Т – Т",
       "ur": "H – W – W – H – W – W – W",
-      "ar": "H – W – W – H – W – W – W"
+      "ar": "H – W – W – H – W – W – W",
+      sv: "½ – 1 – 1 – ½ – 1 – 1 – 1"
     }),
     charNote: text({
       "de": "Verminderte Quinte (♭5, z. B. ges) + ♭2",
@@ -842,11 +972,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Quinte diminuée (♭5, ex. Sol♭) + ♭2",
       "es": "Quinta disminuida (♭5, p. ej., Sol♭) + ♭2",
       "it": "Quinta diminuita (♭5, es. Sol♭) + ♭2",
+      "nl": "Verminderde kwint (♭5, bijv. Ges) + ♭2",
       "pl": "Kwinta zmniejszona (♭5, np. Ges) + ♭2",
       "tr": "Eksik beşli (♭5, ör. Sol♭) + ♭2",
       "uk": "Зменшена квінта (♭5, напр. Gb) + ♭2",
       "ur": "ڈِمنشڈ ففتھ (⁦♭5⁩، مثلاً Gb) + کومل رے (⁦♭2⁩)",
-      "ar": "خامسة ناقصة (⁦♭5⁩، مثل Gb) + ⁦♭2⁩"
+      "ar": "خامسة ناقصة (⁦♭5⁩، مثل Gb) + ⁦♭2⁩",
+      sv: "Förminskad kvint (♭5, t.ex. gess) + ♭2"
     }),
     vamp: text({
       "de": "iø7 – ♭II (Cm7♭5 – Db)",
@@ -854,11 +986,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "iø7 – ♭II (Dom7♭5 – Ré♭)",
       "es": "iø7 – ♭II (Dom7♭5 – Re♭)",
       "it": "iø7 – ♭II (Do m7♭5 – Re♭)",
+      "nl": "iø7 – ♭II (Cm7♭5 – Db)",
       "pl": "iø7 – ♭II (Cm7♭5 – Des)",
       "tr": "iø7 – ♭II (Dom7♭5 – Re♭)",
       "uk": "iø7 – ♭II (Cm7♭5 – Db)",
       "ur": "iø7 – ♭II (Cm7♭5 – Db)",
-      "ar": "iø7 – ♭II (Cm7♭5 – Db)"
+      "ar": "iø7 – ♭II (Cm7♭5 – Db)",
+      sv: "iø7 – ♭II (Cm7♭5 – Db)"
     }),
     desc: text({
       "de": "Der einzige diatonische Modus ohne reine Quinte über dem Grundton. Statt Ruhe bildet der Grundakkord einen verminderten Dreiklang / halbverminderten m7♭5-Klang voller Reibung.",
@@ -866,11 +1000,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Le seul mode diatonique privé d’une quinte juste stable sur sa fondamentale. À la place, la triade tonique elle-même est diminuée / demi-diminuée (m7♭5), chargée de fébrilité.",
       "es": "El único modo diatónico sin una quinta justa estable sobre su fundamental. En su lugar, la propia tríada de tónica es disminuida / semidisminuida (m7♭5), cargada de inquietud.",
       "it": "L’unico modo diatonico privo di una quinta giusta stabile sulla propria fondamentale. Al suo posto, la stessa triade di tonica è diminuita / semidiminuita (m7♭5), carica di inquietudine.",
+      "nl": "De enige diatonische modus zonder stabiele reine kwint boven de grondtoon. In plaats daarvan is de tonica-drieklank zelf verminderd / halfverminderd (m7♭5), barstensvol onrust.",
       "pl": "Jedyna skala diatoniczna pozbawiona stabilnej kwinty czystej nad toniką. Sam akord toniki jest zmniejszony lub półzmniejszony (m7♭5), dając wrażenie braku gruntu pod stopami.",
       "tr": "Kendi kök sesi üzerinde kararlı bir tam beşlisi bulunmayan tek diyatonik mod. Bunun yerine tonik akorunun kendisi eksik / yarı eksiktir (m7♭5) ve tedirginlikle yüklüdür.",
       "uk": "Єдиний діатонічний лад без стійкої чистої квінти над тонікою. Сам тонічний акорд виходить зменшеним або напівзменшеним (m7♭5), сповненим тривожної невагомості.",
       "ur": "واحد ڈایاٹونک موڈ جس میں جڑ سے خالص پرفیکٹ ففتھ نہیں ہوتا۔ خود ٹانک کارڈ بھی ہاف ڈِمنشڈ (m7♭5) ہوتا ہے، جو مسلسل بے چینی رکھتا ہے۔",
-      "ar": "النمط الدياتوني الوحيد الذي يفتقر إلى خامسة تامة مستقرة فوق نغمته الأساسية. بدلاً من ذلك يكون تآلف القرار نفسه ناقصاً أو نصف ناقص (m7♭5) ومشحوناً بالقلق."
+      "ar": "النمط الدياتوني الوحيد الذي يفتقر إلى خامسة تامة مستقرة فوق نغمته الأساسية. بدلاً من ذلك يكون تآلف القرار نفسه ناقصاً أو نصف ناقص (m7♭5) ومشحوناً بالقلق.",
+      sv: "Den enda diatoniska skalan utan en stabil ren kvint över grundtonen. I stället är själva tonikatreklangen förminskad / halvförminskad (m7♭5) och full av rastlöshet."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Selten als komplettes Song-Fundament (z. B. Björk <em>Army of Me</em>-Anklänge, Prog-Metal), dafür im Jazz das unverzichtbare Werkzeug über Halbvermindert (iiø7 in Moll-II-V-I-Kadenzen) und in Horror-/Suspense-Scores.",
@@ -878,11 +1014,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Rare comme tonalité complète (ex. Björk <em>Army of Me</em>, metal progressif), mais indispensable en jazz sur les accords demi-diminués (iiø7 des ii–V–i mineurs) et les scènes de tension.",
       "es": "<strong>Uso musical:</strong> Raro como tonalidad completa (p. ej., Björk <em>Army of Me</em>, metal progresivo), pero indispensable en el jazz sobre los acordes semidisminuidos (iiø7 de los ii–V–i menores) y en las escenas de tensión.",
       "it": "<strong>Uso musicale:</strong> Raro come tonalità di un intero brano (es. Björk <em>Army of Me</em>, progressive metal), ma indispensabile nel jazz sugli accordi semidiminuiti (iiø7 nei ii–V–i minori) e nelle scene di tensione.",
+      "nl": "<strong>Muzikale functie:</strong> Zeldzaam als volledige hoofdtoonsoort (bijv. de sfeer van Björks <em>Army of Me</em>, progmetal), maar in de jazz onmisbaar boven halfverminderde akkoorden (iiø7 in mineur-ii–V–i-cadensen) en in spannende filmmuziek.",
       "pl": "<strong>W muzyce:</strong> Rzadko spotykana jako samodzielna tonacja całego utworu (jak klimat <em>Army of Me</em> Björk lub prog-metal), lecz niezastąpiona w jazzie nad akordami półzmniejszonymi (iiø7 w molowym ii–V–i) i w kinie grozy.",
       "tr": "<strong>Müzikal kullanım:</strong> Tüm bir parçanın tonu olarak nadirdir (ör. Björk <em>Army of Me</em>, progresif metal), ama cazda yarı eksik akorlar (minör ii–V–i'deki iiø7) ve gerilim sahnelerinde vazgeçilmezdir.",
       "uk": "<strong>У музиці:</strong> Рідкісний як тональність цілої пісні (як настрій <em>Army of Me</em> Бйорк або прог-метал), зате незамінний у джазі над напівзменшеними акордами (iiø7 у мінорному ii–V–i) і в саспенс-кіно.",
       "ur": "<strong>استعمال:</strong> اکیلی کلید کے طور پر نایاب، مگر مائنر جاز (iiø7) اور سنسنی خیز پس منظر کے لیے ناگزیر۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> نادر كمقام رئيسي لمقطوعة كاملة (مثل بيورك <em>Army of Me</em> والبروغريسيف ميتال)، لكنه لا غنى عنه في الجاز فوق التآلفات نصف الناقصة (iiø7 في تتابع ii–V–i الصغير) ومشاهد التوتر."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> نادر كمقام رئيسي لمقطوعة كاملة (مثل بيورك <em>Army of Me</em> والبروغريسيف ميتال)، لكنه لا غنى عنه في الجاز فوق التآلفات نصف الناقصة (iiø7 في تتابع ii–V–i الصغير) ومشاهد التوتر.",
+      sv: "<strong>Så används den:</strong> Sällsynt som tonart för en hel låt (t.ex. känslan i Björks <em>Army of Me</em>, progmetal) men oumbärlig i jazz över halvförminskade ackord (iiø7 i ii–V–i i moll) och i spänningsmusik."
     }),
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
     vampChords: [["C3", "Eb4", "Gb4", "Bb4"], ["Db3", "F4", "Ab4"]]
@@ -895,11 +1033,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Mineur harmonique (Variante bonus)",
       "es": "Menor armónica (variante extra)",
       "it": "Minore armonica (variante extra)",
+      "nl": "Harmonisch mineur (extra variant)",
       "pl": "Moll harmoniczny (Wariant bonusowy)",
       "tr": "Armonik minör (ek varyant)",
       "uk": "Гармонічний мінор (Бонус-варіант)",
       "ur": "ہارمونک مائنر (بونس قسم • مشابہ کیرواانی)",
-      "ar": "الصغير الهارموني (تنويع إضافي)"
+      "ar": "الصغير الهارموني (تنويع إضافي)",
+      sv: "Harmonisk moll (praktiskt tillägg)"
     }),
     family: "variant",
     familyLabel: text({
@@ -908,11 +1048,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Variante mineure",
       "es": "Variante menor",
       "it": "Variante minore",
+      "nl": "Mineurvariant",
       "pl": "Odmiana mola",
       "tr": "Minör varyantı",
       "uk": "Варіант мінору",
       "ur": "مائنر قسم",
-      "ar": "تنويع الصغير"
+      "ar": "تنويع الصغير",
+      sv: "Mollvariant"
     }),
     brightness: text({
       "de": "Spannung • Klassik, Neo-Klassik & Orient",
@@ -920,11 +1062,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Dramatique • Classique, Néoclassique & Orient",
       "es": "Dramática • clásica, neoclásica & oriental",
       "it": "Drammatica • classica, neoclassica & orientale",
+      "nl": "Dramatisch • Klassiek, neoklassiek & Midden-Oosters",
       "pl": "Dramatyczny • Klasyka, neoklasyka i Orient",
       "tr": "Dramatik • klasik, neoklasik & doğu ezgisi",
       "uk": "Драматичний • Класика, неокласика й Схід",
       "ur": "ڈرامائی • کلاسیکی اور مشرقی",
-      "ar": "درامي • كلاسيكي، نيوكلاسيكي وشرقي"
+      "ar": "درامي • كلاسيكي، نيوكلاسيكي وشرقي",
+      sv: "Dramatisk • klassisk, neoklassisk & orientalisk"
     }),
     badgeClass: "badge-peach",
     rootLabel: text({
@@ -933,11 +1077,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "Abgeleitet von Äolisch mit erhöhter 7. Stufe",
@@ -945,11 +1091,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Mineur naturel avec 7e degré rehaussé en sensible (♯7)",
       "es": "Menor natural con el 7.º grado elevado a sensible (♯7)",
       "it": "Minore naturale con il 7° grado alterato a sensibile (♯7)",
+      "nl": "Natuurlijk mineur met een verhoogde 7e trap als leidtoon (♯7)",
       "pl": "Moll naturalny z podwyższonym VII stopniem prowadzącym (♯7)",
       "tr": "7. derecesi yeden sese yükseltilmiş (♯7) doğal minör",
       "uk": "Натуральний мінор із підвищеним VII ввідним ступенем (♯7)",
       "ur": "نیچرل مائنر میں اٹھایا ہوا 7واں لیڈنگ ٹون (⁦♯7⁩)",
-      "ar": "صغير طبيعي مع رفع الدرجة السابعة إلى نغمة حساسة (⁦♯7⁩)"
+      "ar": "صغير طبيعي مع رفع الدرجة السابعة إلى نغمة حساسة (⁦♯7⁩)",
+      sv: "Naturlig moll med höjt 7:e steg som ledton (♯7)"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♯7",
     steps: text({
@@ -958,11 +1106,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – ½T – T – T – ½T – 1½ – ½T",
       "es": "T – ½T – T – T – ½T – 1½ – ½T",
       "it": "T – ½T – T – T – ½T – 1½ – ½T",
+      "nl": "1 – ½ – 1 – 1 – ½ – 1½ – ½",
       "pl": "C – P – C – C – P – 1½ – P",
       "tr": "T – ½T – T – T – ½T – 1½ – ½T",
       "uk": "Т – П – Т – Т – П – 1½ – П",
       "ur": "W – H – W – W – H – 1½ – H",
-      "ar": "W – H – W – W – H – 1½ – H"
+      "ar": "W – H – W – W – H – 1½ – H",
+      sv: "1 – ½ – 1 – 1 – ½ – 1½ – ½"
     }),
     charNote: text({
       "de": "Großer Leitton (7) + Übermäßige Sekunde (♭6 → 7, 3 HS!)",
@@ -970,11 +1120,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Sensible majeure (7) + Saut de seconde augmentée (♭6 → 7, 3 demi-tons !)",
       "es": "Sensible mayor (7) + salto de segunda aumentada (♭6 → 7, ¡3 semitonos!)",
       "it": "Sensibile maggiore (7) + salto di seconda aumentata (♭6 → 7, 3 semitoni!)",
+      "nl": "Grote leidtoon (7) + overmatige secunde (♭6 → 7, 3 halve tonen!)",
       "pl": "Durowy dźwięk prowadzący (7) + sekunda zwiększona (♭6 → 7, aż 3 półtony!)",
       "tr": "Büyük yeden ses (7) + artık ikili atlayışı (♭6 → 7, 3 yarım ton!)",
       "uk": "Мажорний ввідний тон (7) + збільшена секунда (♭6 → 7, 3 півтони!)",
       "ur": "تیز لیڈنگ ٹون (7) + 3 سیمی ٹون کی آگمینٹڈ 2nd چھلانگ (⁦♭6 → 7⁩)",
-      "ar": "نغمة حساسة كبيرة (7) + قفزة ثانية زائدة (⁦♭6 → 7⁩، 3 أنصاف أبعاد!)"
+      "ar": "نغمة حساسة كبيرة (7) + قفزة ثانية زائدة (⁦♭6 → 7⁩، 3 أنصاف أبعاد!)",
+      sv: "Stor septima som ledton (7) + överstigande sekund (♭6 → 7, 3 halvtoner!)"
     }),
     vamp: text({
       "de": "i – V7 (Cm – G7)",
@@ -982,11 +1134,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "i – V7 (Dom – Sol7)",
       "es": "i – V7 (Dom – Sol7)",
       "it": "i – V7 (Do m – Sol7)",
+      "nl": "i – V7 (Cm – G7)",
       "pl": "i – V7 (Cm – G7)",
       "tr": "i – V7 (Dom – Sol7)",
       "uk": "i – V7 (Cm – G7)",
       "ur": "i – V7 (Cm – G7)",
-      "ar": "i – V7 (Cm – G7)"
+      "ar": "i – V7 (Cm – G7)",
+      sv: "i – V7 (Cm – G7)"
     }),
     desc: text({
       "de": "Verbindet die ernste ♭6 von Äolisch mit dem echten Dur-Leitton (7). Dazwischen klafft der berühmte anderthalb-Ton-Schritt (Hiatus ♭6–7), der sofort dramatisch oder barock-orientalisch klingt.",
@@ -994,11 +1148,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Associe la ♭6 sombre de l’Éolien à une sensible majeure brillante (7). Entre les deux s’ouvre un saut expressif de 3 demi-tons qui évoque aussitôt le drame baroque, le tango ou l’ornement oriental.",
       "es": "Une la oscura ♭6 del eólico a una brillante sensible mayor (7). Entre ambas se abre un salto expresivo de 3 semitonos que evoca al instante el drama barroco, el tango o el adorno oriental.",
       "it": "Unisce la cupa ♭6 dell’eolio a una brillante sensibile maggiore (7). Tra le due si apre un salto espressivo di 3 semitoni che evoca subito il dramma barocco, il tango o la fioritura orientale.",
+      "nl": "Combineert de stemmige ♭6 van eolisch met een heldere majeurleidtoon (7). Daartussen gaapt een expressieve sprong van 3 halve tonen (♭6 naar 7) die meteen doet denken aan barokdrama, tango of Midden-Oosterse versieringen.",
       "pl": "Łączy tęskną ♭6 mola naturalnego z ostrym dźwiękiem prowadzącym (7). Między nimi otwiera się dramatyczny skok półtoratonowy (♭6 → 7), od razu budząc skojarzenia z barokiem, tangiem czy muzyką Bliskiego Wschodu.",
       "tr": "Eolyenin karanlık ♭6'sını parlak bir büyük yeden sesle (7) birleştirir. İkisi arasında açılan 3 yarım tonluk ifadeli atlayış anında barok dramı, tangoyu veya Doğu süslemelerini çağrıştırır.",
       "uk": "Поєднує тужливий ♭6 еолійського ладу з гострим ввідним тоном (7). Між ними відкривається виразний стрибок на півтора тона (♭6 → 7), що миттєво навіює драму бароко, танго або східні орнаменти.",
       "ur": "ایولین کے گہرے ⁦♭6⁩ کو روشن لیڈنگ ٹون (7) سے جوڑتا ہے۔ بیچ کی ڈیڑھ قدم کی چھلانگ مشرقی، غزل، ٹینگو اور باروک ڈرامہ پیدا کرتی ہے۔",
-      "ar": "يجمع بين ⁦♭6⁩ الداكنة في الإيولي والنغمة الحساسة الكبيرة اللامعة (7). وتفتح بينهما قفزة تعبيرية من 3 أنصاف أبعاد تستحضر فوراً دراما الباروك والتانغو والزخارف الشرقية."
+      "ar": "يجمع بين ⁦♭6⁩ الداكنة في الإيولي والنغمة الحساسة الكبيرة اللامعة (7). وتفتح بينهما قفزة تعبيرية من 3 أنصاف أبعاد تستحضر فوراً دراما الباروك والتانغو والزخارف الشرقية.",
+      sv: "Förenar eoliskans mörka ♭6 med durens ljusa ledton (7). Mellan dem öppnas ett uttrycksfullt språng på 3 halvtoner (♭6 till 7), som direkt för tankarna till barockdramatik, tango eller orientaliska utsmyckningar."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Schafft erst die echte Dur-Dominante V7 in Moll-Tonarten (Bach, Mozart, Tango, Neo-Classical Shredding wie Yngwie Malmsteen). Ihre 5. Stufe ergibt <em>Phrygisch-Dominant</em>.",
@@ -1006,11 +1162,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Donne aux tonalités mineures une vraie dominante majeure V7 (Bach, Mozart, flamenco, métal néoclassique type Yngwie Malmsteen). Son 5e mode donne le <em>Phrygien dominant</em>.",
       "es": "<strong>Uso musical:</strong> Da a las tonalidades menores una verdadera dominante mayor V7 (Bach, Mozart, flamenco, metal neoclásico al estilo de Yngwie Malmsteen). Su 5.º modo da el <em>frigio dominante</em>.",
       "it": "<strong>Uso musicale:</strong> Offre alle tonalità minori una vera dominante maggiore V7 (Bach, Mozart, flamenco, metal neoclassico alla Yngwie Malmsteen). Il suo 5° modo genera il <em>frigio dominante</em>.",
+      "nl": "<strong>Muzikale functie:</strong> Voorziet mineurtoonsoorten van een echte majeurdominant V7 (Bach, Mozart, flamenco, neoklassiek gitaarwerk zoals Yngwie Malmsteen). De 5e modus ervan levert <em>frygisch-dominant</em> op.",
       "pl": "<strong>W muzyce:</strong> Dał molowi prawdziwą durową dominantę V7 (Bach, Mozart, flamenco, metal neoklasyczny jak Yngwie Malmsteen). Jego 5. stopień tworzy słynną <em>skalę frygijską dominantową</em>.",
       "tr": "<strong>Müzikal kullanım:</strong> Minör tonlara gerçek bir majör dominant V7 verir (Bach, Mozart, flamenko, Yngwie Malmsteen tarzı neoklasik metal). 5. modu <em>frigyen dominant</em>'ı (Hicaz rengi) üretir.",
       "uk": "<strong>У музиці:</strong> Подарував мінору справжню мажорну домінанту V7 (Бах, Моцарт, фламенко, неокласичний метал на кшталт Інгві Мальмстіна). Його 5-й лад утворює знану <em>фригійську домінанту</em>.",
       "ur": "<strong>استعمال:</strong> مائنر کلیدوں کو مضبوط میجر V7 ڈومیننٹ دیتا ہے (باخ، موزارٹ، مشرقی دھنیں اور فلیمنکو)۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> يمنح السلالم الصغيرة مسيطرة كبيرة حقيقية V7 (باخ، موزارت، الفلامنكو، والميتال النيوكلاسيكي مثل يانغوي مالمستين). وينتج نمطه الخامس <em>الفريجي المسيطر</em> (روح مقام الحجاز)."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> يمنح السلالم الصغيرة مسيطرة كبيرة حقيقية V7 (باخ، موزارت، الفلامنكو، والميتال النيوكلاسيكي مثل يانغوي مالمستين). وينتج نمطه الخامس <em>الفريجي المسيطر</em> (روح مقام الحجاز).",
+      sv: "<strong>Så används den:</strong> Ger molltonarter en riktig durdominant V7 (Bach, Mozart, flamenco, neoklassisk gitarr som hos Yngwie Malmsteen). Från 5:e steget får du <em>frygisk dominant</em>."
     }),
     notes: "C4,D4,Eb4,F4,G4,Ab4,B4,C5",
     vampChords: [["C3", "Eb4", "G4"], ["G3", "B4", "D5", "F5"]]
@@ -1023,11 +1181,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Mineur mélodique (Mineur Jazz)",
       "es": "Menor melódica (menor de jazz)",
       "it": "Minore melodica (minore jazz)",
+      "nl": "Melodisch mineur (jazzmineur)",
       "pl": "Moll melodyczny (Moll jazzowy)",
       "tr": "Melodik minör (caz minörü)",
       "uk": "Мелодичний мінор (Джазовий мінор)",
       "ur": "میلوڈک مائنر (جاز مائنر)",
-      "ar": "الصغير اللحني (صغير الجاز)"
+      "ar": "الصغير اللحني (صغير الجاز)",
+      sv: "Melodisk moll (jazzmoll)"
     }),
     family: "variant",
     familyLabel: text({
@@ -1036,11 +1196,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Variante mineure",
       "es": "Variante menor",
       "it": "Variante minore",
+      "nl": "Mineurvariant",
       "pl": "Odmiana mola",
       "tr": "Minör varyantı",
       "uk": "Варіант мінору",
       "ur": "مائنر قسم",
-      "ar": "تنويع الصغير"
+      "ar": "تنويع الصغير",
+      sv: "Mollvariant"
     }),
     brightness: text({
       "de": "Modern • Film-Noir, Jazz & Fusion",
@@ -1048,11 +1210,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Épuré • Film Noir, Jazz moderne & Fusion",
       "es": "Depurada • cine negro, jazz moderno & fusión",
       "it": "Raffinata • cinema noir, jazz moderno & fusion",
+      "nl": "Stijlvol • Film noir, moderne jazz & fusion",
       "pl": "Gładki • Film noir, modern jazz i fusion",
       "tr": "Zarif • kara film, modern caz & fusion",
       "uk": "Гладкий • Фільм-нуар, модерн-джаз і ф’южн",
       "ur": "نفیس • فلم نوائر اور جدید جاز",
-      "ar": "أنيق • أفلام النوار، الجاز الحديث والفيوجن"
+      "ar": "أنيق • أفلام النوار، الجاز الحديث والفيوجن",
+      sv: "Modern • film noir, jazz & fusion"
     }),
     badgeClass: "badge-sage",
     rootLabel: text({
@@ -1061,11 +1225,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Do",
       "es": "Do",
       "it": "Do",
+      "nl": "C",
       "pl": "C",
       "tr": "Do",
       "uk": "C",
       "ur": "C",
-      "ar": "C"
+      "ar": "C",
+      sv: "C"
     }),
     stammton: text({
       "de": "Wie Dur, nur mit kleiner Terz (♭3) statt großer",
@@ -1073,11 +1239,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "Identique au Majeur, avec seulement la tierce bémolisée (♭3)",
       "es": "Idéntica a la mayor, con solo la tercera bemolizada (♭3)",
       "it": "Identica alla maggiore, con la sola terza abbassata (♭3)",
+      "nl": "Net als majeur, maar dan met een kleine terts (♭3)",
       "pl": "Prawie jak dur, tylko z obniżoną tercją (♭3)",
       "tr": "Yalnızca üçlüsü indirilmiş (♭3) majör diziyle aynı",
       "uk": "Майже як мажор, лише з низькою терцією (♭3)",
       "ur": "بالکل میجر جیسا، بس تیسرے سُر پر کومل (⁦♭3⁩)",
-      "ar": "مطابق للسلم الكبير مع خفض الثالثة فقط (⁦♭3⁩)"
+      "ar": "مطابق للسلم الكبير مع خفض الثالثة فقط (⁦♭3⁩)",
+      sv: "Precis som dur, bara med liten ters (♭3)"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · 6 · 7",
     steps: text({
@@ -1086,11 +1254,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "T – ½T – T – T – T – T – ½T",
       "es": "T – ½T – T – T – T – T – ½T",
       "it": "T – ½T – T – T – T – T – ½T",
+      "nl": "1 – ½ – 1 – 1 – 1 – 1 – ½",
       "pl": "C – P – C – C – C – C – P",
       "tr": "T – ½T – T – T – T – T – ½T",
       "uk": "Т – П – Т – Т – Т – Т – П",
       "ur": "W – H – W – W – W – W – H",
-      "ar": "W – H – W – W – W – W – H"
+      "ar": "W – H – W – W – W – W – H",
+      sv: "1 – ½ – 1 – 1 – 1 – 1 – ½"
     }),
     charNote: text({
       "de": "♭3 kombiniert mit aufgehellter ♮6 und Leitton 7",
@@ -1098,11 +1268,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "♭3 mariée à la 6te majeure (♮6) et à la sensible (7)",
       "es": "♭3 unida a la 6.ª mayor (♮6) y a la sensible (7)",
       "it": "♭3 unita alla 6ª maggiore (♮6) e alla sensibile (7)",
+      "nl": "♭3 gecombineerd met verhelderde ♮6 en leidtoon 7",
       "pl": "Mała tercja ♭3 zestawiona z wysokimi ♮6 i 7",
       "tr": "Büyük altılı (♮6) ve yeden sesle (7) birleşen ♭3",
       "uk": "Низька терція ♭3 у поєднанні з високими ♮6 і ввідним 7",
       "ur": "⁦♭3⁩ کے ساتھ بلند شدھ دھا (⁦♮6⁩) اور شدھ نی (7)",
-      "ar": "⁦♭3⁩ مقترنة بسادسة كبيرة طبيعية (⁦♮6⁩) ونغمة حساسة (7)"
+      "ar": "⁦♭3⁩ مقترنة بسادسة كبيرة طبيعية (⁦♮6⁩) ونغمة حساسة (7)",
+      sv: "♭3 tillsammans med höjd ♮6 och ledton 7"
     }),
     vamp: text({
       "de": "imMaj7 – IV7 (CmMaj7 – F7)",
@@ -1110,11 +1282,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "imMaj7 – IV7 (DomMaj7 – Fa7)",
       "es": "imMaj7 – IV7 (DomMaj7 – Fa7)",
       "it": "imMaj7 – IV7 (Do mMaj7 – Fa7)",
+      "nl": "imMaj7 – IV7 (CmMaj7 – F7)",
       "pl": "imMaj7 – IV7 (CmMaj7 – F7)",
       "tr": "imMaj7 – IV7 (DomMaj7 – Fa7)",
       "uk": "imMaj7 – IV7 (CmMaj7 – F7)",
       "ur": "imMaj7 – IV7 (CmMaj7 – F7)",
-      "ar": "imMaj7 – IV7 (CmMaj7 – F7)"
+      "ar": "imMaj7 – IV7 (CmMaj7 – F7)",
+      sv: "imMaj7 – IV7 (CmMaj7 – F7)"
     }),
     desc: text({
       "de": "Klassisch wurde beim Aufwärtssingen sowohl die 6. als auch die 7. Stufe erhöht, um den Hiatus zu glätten (abwärts dann wieder natürlich). Im Jazz nutzt man diese Skala in beide Richtungen als eigenständige Klangwelt.",
@@ -1122,11 +1296,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "À l’origine employé en montant pour adoucir le grand saut du mineur harmonique (avant de redescendre en mineur naturel). Le jazz moderne conserve cette forme relevée dans les deux sens comme un univers harmonique à part entière.",
       "es": "En su origen se usaba al subir para suavizar el gran salto de la menor armónica (antes de bajar de nuevo en menor natural). El jazz moderno conserva esta forma elevada en ambos sentidos como un universo armónico propio.",
       "it": "In origine veniva usata in senso ascendente per addolcire l’ampio salto della minore armonica (per poi scendere in minore naturale). Il jazz moderno mantiene questa forma innalzata in entrambe le direzioni come universo armonico autonomo.",
+      "nl": "Oorspronkelijk stijgend gebruikt om de grote sprong van harmonisch mineur glad te strijken (en dalend weer terug naar natuurlijk mineur). Moderne jazz behoudt deze heldere, verhoogde vorm in beide richtingen als een zelfstandige harmonische klankwereld.",
       "pl": "Powstał historycznie w ruchu w górę, aby wygładzić duży skok mola harmonicznego (w klasyce przy zejściu w dół często wracał do odmiany naturalnej). Współczesny jazz używa podwyższonej formy w obie strony jako niezależnej skali.",
       "tr": "Kökeninde armonik minörün geniş atlayışını yumuşatmak için çıkışta kullanılır (inişte doğal minöre dönülürdü). Modern caz ise bu yükseltilmiş biçimi bağımsız bir armoni evreni olarak her iki yönde de korur.",
       "uk": "Спершу з’явився у висхідному русі, щоб згладити широкий стрибок гармонічного мінору (у класиці при спуску часто повертається до натурального). Сучасний джаз бере цей підвищений звукоряд в обидва боки як самостійний лад.",
       "ur": "اصل میں چڑھتے وقت ہارمونک مائنر کی بڑی چھلانگ ہموار کرنے کے لیے بنا، مگر جدید جاز اسے دونوں سمتوں میں ایک پُراسرار اور باشعور آواز (mMaj7) کے لیے استعمال کرتا ہے۔",
-      "ar": "استُخدم في الأصل صعوداً لتليين القفزة الواسعة في الصغير الهارموني (مع العودة للصغير الطبيعي هبوطاً). أما الجاز الحديث فيحتفظ بهذه الصيغة المرفوعة في الاتجاهين كعالم هارموني مستقل."
+      "ar": "استُخدم في الأصل صعوداً لتليين القفزة الواسعة في الصغير الهارموني (مع العودة للصغير الطبيعي هبوطاً). أما الجاز الحديث فيحتفظ بهذه الصيغة المرفوعة في الاتجاهين كعالم هارموني مستقل.",
+      sv: "Användes från början uppåt för att jämna ut det stora språnget i harmonisk moll (och nedåt som naturlig moll). Modern jazz behåller den höjda formen åt båda hållen som ett eget harmoniskt universum."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Der edel-geheimnisvolle „Detektiv-/Film-Noir“-Klang (imMaj7) und Mutter vieler Modern-Jazz-Modi wie Lydisch-Dominant (4. Stufe) oder Alterierter Skala (7. Stufe).",
@@ -1134,11 +1310,13 @@ registerData("MODES_ENCYCLOPEDIA", [
       "fr": "<strong>Usage musical :</strong> Cette teinte mystérieuse de film noir (mMaj7) et gamme mère de couleurs jazz phares comme Lydien dominant (4e mode) ou la gamme altérée (7e mode).",
       "es": "<strong>Uso musical:</strong> Ese tinte misterioso de cine negro (mMaj7) y escala madre de colores clave del jazz como el lidio dominante (4.º modo) o la escala alterada (7.º modo).",
       "it": "<strong>Uso musicale:</strong> Quella tinta misteriosa da cinema noir (mMaj7) e scala madre di colori chiave del jazz come il lidio dominante (4° modo) o la scala alterata (7° modo).",
+      "nl": "<strong>Muzikale functie:</strong> Dat broeierige detective-/film-noir-geluid (mMaj7) en de moederschaal van sterke jazzmodi zoals lydisch-dominant (4e modus) en de gealtereerde toonladder (7e modus).",
       "pl": "<strong>W muzyce:</strong> Tajemnicze brzmienie kina noir (mMaj7) oraz skala-matka dla takich gwiazd jazzu jak tryb lidyjsko-dominantowy (4. stopień) i skala alterowana (7. stopień).",
       "tr": "<strong>Müzikal kullanım:</strong> O gizemli kara film rengi (mMaj7) ile lidyen dominant (4. mod) ve altere dizi (7. mod) gibi temel caz renklerinin ana dizisi.",
       "uk": "<strong>У музиці:</strong> Загадковий звук детективного фільму-нуар (mMaj7) і материнська гама таких зіркових джазових ладів, як лідійсько-домінантний (4-й лад) та альтерована гама (7-й лад).",
       "ur": "<strong>استعمال:</strong> جاسوسی فلم نوائر انداز (mMaj7) اور جاز کے لِڈین ڈومیننٹ و آلٹرڈ اسکیلز کی ماں۔",
-      "ar": "<strong>الاستخدام الموسيقي:</strong> يمنح ذلك اللون الغامض لأفلام النوار (mMaj7)، وهو السلم الأم لألوان الجاز الأساسية مثل الليدي المسيطر (النمط الرابع) والسلم المعدّل Altered (النمط السابع)."
+      "ar": "<strong>الاستخدام الموسيقي:</strong> يمنح ذلك اللون الغامض لأفلام النوار (mMaj7)، وهو السلم الأم لألوان الجاز الأساسية مثل الليدي المسيطر (النمط الرابع) والسلم المعدّل Altered (النمط السابع).",
+      sv: "<strong>Så används den:</strong> Den grubblande deckarklangen från film noir (mMaj7) och grunden till jazzens stora skalor som lydisk dominant (4:e steget) och den altererade skalan (7:e steget)."
     }),
     notes: "C4,D4,Eb4,F4,G4,A4,B4,C5",
     vampChords: [["C3", "Eb4", "G4", "B4"], ["F3", "A4", "C5", "Eb5"]]

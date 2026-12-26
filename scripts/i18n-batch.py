@@ -2,7 +2,7 @@
 """Lauscher • Batch-Werkzeug für DE+EN-first-Übersetzungen (i18n/*.js).
 
 Ermöglicht es, neue Features zuerst sauber in DE + EN zu bauen (mit `finish.py --dev`)
-und danach alle noch offenen Einträge für die 8 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar)
+und danach alle noch offenen Einträge für die 10 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar, nl, sv)
 als kompaktes JSON zu extrahieren, in einem Rutsch (z. B. über ein schnelles Modell)
 zu übersetzen und sicher, formatierungstreu und platzhalter-geprüft wieder einzupflegen.
 
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "pl", "uk", "ur", "tr", "ar")
+TARGET_LANGS = ("fr", "es", "it", "nl", "pl", "uk", "ur", "tr", "ar", "sv")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")
@@ -55,6 +55,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/tab-place.js": "i18n/phrases-exercises.js",
     "js/tab-dictation.js": "i18n/phrases-exercises.js",
     "js/piano-guide.js": "i18n/phrases-tools.js",
+    "js/piano-comping.js": "i18n/phrases-tools.js",
     "js/drone.js": "i18n/phrases-tools.js",
     "js/nashville.js": "i18n/phrases-tools.js",
     "js/capo.js": "i18n/phrases-tools.js",
@@ -113,7 +114,7 @@ ALLOWED_PHRASE_FILES = {
 }
 
 TRANSLATION_INSTRUCTIONS = (
-    "Übersetze jeden Eintrag in die unter 'missing' genannten Sprachen (fr, es, it, pl, uk, ur, tr, ar) "
+    "Übersetze jeden Eintrag in die unter 'missing' genannten Sprachen (fr, es, it, pl, uk, ur, tr, ar, sv) "
     "und fülle das jeweilige Feld unter 'translations' aus. "
     "Regeln: (1) Alle {platzhalter} exakt übernehmen, weder umbenennen noch weglassen. "
     "(2) Geschützte Leerzeichen (U+00A0) vor Einheiten (Hz, %, BPM, Min.) und neben Pfeilen (→, ←, ▶) bewahren. "
@@ -946,7 +947,7 @@ def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool =
     s_count = len(data["static"])
     achievements = data["achievements"]
     if p_count == 0 and s_count == 0 and not achievements:
-        print("✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen 10 Sprachen vollständig.")
+        print(f"✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen {len(ALL_LANGS)} Sprachen vollständig.")
         return 0
     print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys, {len(achievements)} Meilenstein-Texte.")
     by_target: dict[str, int] = {}
@@ -969,7 +970,7 @@ def cmd_extract(root: Path, filter_files: list[str], out_path: str | None, inclu
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – nichts zu exportieren.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – nichts zu exportieren.")
         return 0
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if out_path:
@@ -984,7 +985,7 @@ def cmd_prompt(root: Path, filter_files: list[str], out_path: str | None, includ
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – kein Prompt nötig.")
+        print(f"✓ Alle exportierbaren i18n-Einträge sind in allen {len(ALL_LANGS)} Sprachen vollständig – kein Prompt nötig.")
         return 0
     prompt_text = (
         "Du übersetzt UI-Texte für die Gehörbildungs- und Musiktheorie-App „Lauscher“.\n"

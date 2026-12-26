@@ -743,18 +743,19 @@ class AppState {
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
-        fr: "Clavier", es: "Teclado", it: "Tastiera", pl: "Klawiatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو"
+        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", pl: "Klawiatura",
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
         es: "Acordes de piano, inversiones, escalas y buscador inverso",
-        it: "Accordi al piano, rivolti, scale e ricerca inversa",
+        it: "Accordi al piano, rivolti, scale e ricerca inversa", nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
         uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
         ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
-        ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي"
+        ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
+        sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning"
       });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
@@ -764,35 +765,37 @@ class AppState {
       el.textContent = tr("Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen", "Convert sounding key, capo fret & chord shapes instantly");
     } else if (this.currentView === "drone") {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
-        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento",
+        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈروون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية"
+        ur: "ڈروون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
         es: "Tónica continua, quinta justa y afinación La4 para practicar",
-        it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti",
+        it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti", nl: "Doorlopende grondtoon, reine kwint & kamertoon om te oefenen",
         pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
         tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
         uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
         ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
-        ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف"
+        ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف",
+        sv: "Ihållande grundton, ren kvint och kammarton A4 för övning"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
-        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori",
+        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
-        it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol",
+        it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
         ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
-        ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol"
+        ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
+        sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G"
       });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");
@@ -1125,9 +1128,10 @@ function refreshLanguageDependentUI(lang) {
 
   refreshCurrentQuoteLocalization();
   renderHomeProfileGreeting();
-  // Willkommens-Assistent: per JS erzeugte Karten (Instrumente, Schwerpunkte, Lernpfade) nach dem
+  // Willkommens-Assistent: per JS erzeugte Texte (Fortschritt, Instrumente, Schwerpunkte, Lernpfade) nach dem
   // Nachladen des Sprachpakets neu beschriften
   if (typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen()) {
+    if (typeof renderWelcomeProgress === "function") renderWelcomeProgress();
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
   }

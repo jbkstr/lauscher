@@ -1323,7 +1323,7 @@ button.account-row:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding-inline-start: calc(40px + 0.75rem);
+  padding-inline-start: calc(40px + 0.6rem);
 }
 
 .account-mix-menu button {
@@ -3072,6 +3072,30 @@ button.account-row:focus-visible {
   line-height: 1.1;
   text-align: center;
   white-space: normal;
+}
+
+/* Sehr schmale Handys: „Als Nächstes“ in eigener Zeile unter dem Titel, sonst bricht „Violinschlüssel“ mitten im Wort */
+@media (max-width: 359px) {
+  #viewPathDetail .lp-step-row {
+    gap: 0.6rem;
+    padding-inline: 0.8rem;
+  }
+
+  #viewPathDetail .lp-step-row.is-next {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  #viewPathDetail .lp-step-row.is-next .node-row-trail {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    padding-inline-start: calc(40px + 0.6rem);
+  }
+
+  #viewPathDetail .lp-step-row .node-next-badge {
+    max-width: none;
+  }
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-desc,
@@ -5674,18 +5698,9 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-#viewFretboard .fb-mini-select,
-#viewFretboard .fb-bass-select {
+#viewFretboard .field-dropdown-host .multi-dropdown-trigger:not(.is-open) {
   background: var(--bg-base);
-  border: 0;
-  border-radius: var(--radius-md);
-  box-shadow: none;
-}
-
-#viewFretboard .fb-mini-select:focus,
-#viewFretboard .fb-bass-select:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--sage-strong);
+  border-color: transparent;
 }
 
 /* ---------- 10. THEORIE-TOOLS: QUINTENZIRKEL, KAPODASTER, TRANSPONIEREN, NASHVILLE ---------- */
@@ -5917,3 +5932,160 @@ button.account-row:focus-visible {
 .tool-train-bridge-wrap .freeplay-bridge-btn:active {
   transform: scale(0.97);
 }
+
+/* ---------- Klavierbegleitung im Artikel (js/piano-comping.js): Klaviatur und Taktraster ---------- */
+/* Tasten und Zählzeiten laufen in jeder Sprache von links nach rechts */
+[data-comping-figure] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 440px;
+  direction: ltr;
+}
+
+.comping-chords {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.comping-chord-btn {
+  min-height: 44px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.comping-chord-btn[aria-pressed="true"] {
+  border-color: var(--sage-strong);
+  color: var(--sage-strong);
+}
+
+.comping-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+}
+
+/* Feste Höhe: Beim Wechsel zu einem Muster mit mehr Tasten springt die Seite nicht */
+.comping-keyboard {
+  display: block;
+  width: 100%;
+  height: 76px;
+}
+
+.comping-key rect {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.comping-key.is-right:not(.is-extra) rect { fill: var(--sage); }
+.comping-key.is-left rect { fill: var(--peach); }
+.comping-key.is-right.is-playing rect { fill: var(--sage-strong); }
+.comping-key.is-left.is-playing rect { fill: var(--peach-strong); }
+
+.comping-key text {
+  fill: var(--sage-strong);
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.comping-key.is-left text { fill: var(--peach-strong); }
+.comping-key.is-extra:not(.is-playing) text { fill: none; }
+.comping-key.is-playing text { fill: var(--on-strong-accent); }
+
+.comping-key-black {
+  fill: var(--piano-black-bg-top);
+  stroke: var(--piano-black-border);
+  stroke-width: 1;
+}
+
+.comping-middle-mark { fill: var(--text-muted); }
+
+.comping-middle-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.comping-grid {
+  display: grid;
+  gap: 8px;
+}
+
+/* Spalten: Hand, Tonname, Zeitleiste. Feste Breiten, damit alle Zeilen untereinander stehen */
+.comping-hand-rows {
+  display: grid;
+  grid-template-columns: 3.1rem 0.9rem minmax(0, 1fr);
+  gap: 2px 4px;
+  align-items: center;
+}
+
+.comping-hand {
+  align-self: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.comping-note {
+  color: var(--raccoon-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.comping-hand-rows.is-right .comping-hand { color: var(--sage-strong); }
+.comping-hand-rows.is-left .comping-hand { color: var(--peach-strong); }
+
+.comping-lane {
+  display: grid;
+  grid-template-columns: repeat(var(--comping-steps, 16), minmax(0, 1fr));
+  height: 14px;
+  border-radius: 3px;
+  background-color: var(--bg-base);
+  /* Feine Linie an jedem Schlag */
+  background-image: linear-gradient(90deg, var(--border-strong) 1px, transparent 1px);
+  background-size: calc(100% / var(--comping-beats, 4)) 100%;
+}
+
+.comping-lane.is-empty { visibility: hidden; }
+
+.comping-counts {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--comping-steps, 16) / 2), minmax(0, 1fr));
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.comping-counts .is-beat {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+.comping-hit {
+  grid-row: 1;
+  margin: 1px 1px 1px 0;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+}
+
+.is-right .comping-hit { background: var(--sage); border-color: var(--sage-strong); }
+.is-left .comping-hit { background: var(--peach); border-color: var(--peach-strong); }
+.is-right .comping-hit.is-tie { background: none; border-style: dashed; }
+.is-right .comping-hit.is-playing { background: var(--sage-strong); }
+.is-left .comping-hit.is-playing { background: var(--peach-strong); }

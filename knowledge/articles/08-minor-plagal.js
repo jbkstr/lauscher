@@ -11,11 +11,13 @@ registerArticle({
     "fr": "L’effet frisson : Sous-dominante mineure iv → I",
     "es": "El efecto escalofrío: subdominante menor iv → I",
     "it": "L’effetto brivido: sottodominante minore iv → I",
+    "nl": "De kippenveltruc: mineur-subdominant (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
-    "ar": "حركة القشعريرة: الصغير iv → I"
+    "ar": "حركة القشعريرة: الصغير iv → I",
+    sv: "Gåshudstricket: moll-iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -23,11 +25,13 @@ registerArticle({
     "fr": "Des Beatles à Radiohead & Disney : quand le majeur devient doux-amer",
     "es": "De los Beatles a Radiohead y Disney: cuando el mayor se vuelve agridulce",
     "it": "Dai Beatles ai Radiohead e a Disney: quando il maggiore si fa agrodolce",
+    "nl": "Van The Beatles tot Radiohead & Disney: als majeur even bitterzoet wordt",
     "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
-    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر"
+    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
+    sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -35,11 +39,13 @@ registerArticle({
     "fr": "Secret de composition",
     "es": "Secreto de composición",
     "it": "Segreto di composizione",
+    "nl": "Songwriting-geheim",
     "pl": "Sekret songwritingu",
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
-    "ar": "سرّ التأليف"
+    "ar": "سرّ التأليف",
+    sv: "Låtskrivarhemlighet"
   }),
   render: articleBody(html({
     de: `
@@ -196,6 +202,37 @@ registerArticle({
         </ul>
       </div>
     `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonische kleur</span>
+        <h2>De meest ontroerende akkoordwisseling uit de popmuziek?</h2>
+        <p class="article-lead">
+          Stel je een zonnige zomermiddag voor (majeur-tonica <strong>I</strong>), er drijft een lichte wolk voorbij (subdominant <strong>IV</strong>) — en voor één weemoedig moment kleurt het licht goudkleurig en nostalgisch voordat de zon weer doorbreekt.
+        </p>
+
+        <h3>Wat gebeurt er bij IV → iv → I?</h3>
+        <p>
+          In C-majeur is de subdominant een <strong>F-majeurdrieklank (F – A – C)</strong>. Verlaag de middelste noot <strong>A</strong> met een halve toon naar <strong>As</strong> en hij verandert in <strong>F-mineur (iv)</strong>. Die geleende <strong>As</strong> komt uit het gelijknamige C-mineur en glijdt daarna naadloos omlaag naar de <strong>G</strong> van C-majeur (wat een fluweelzachte chromatische lijn oplevert: <strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Luister naar de directe vergelijking:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Standaard: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Mineurtruc: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Iconische nummers met deze wending</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – “In My Life”</strong></li>
+          <li><strong>Radiohead – “Creep”</strong> (de hele couplet- en refreinreeks: G – B – C – Cm)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (precies aan het eind van de pre-chorus)</li>
+          <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
+          <li>Talloze <strong>Disney- &amp; Pixar-finales</strong> uit de gouden tijd</li>
+        </ul>
+      </div>
+    `,
     pl: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Barwa harmonii</span>
@@ -348,6 +385,36 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في نهاية ما قبل اللازمة مباشرةً)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
+        </ul>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmoniska färger</span>
+        <h2>Pophistoriens vackraste ackordbyte?</h2>
+        <p class="article-lead">
+          Tänk dig en varm sommardag (durtonika <strong>I</strong>), ett ljust moln drar in (subdominant <strong>IV</strong>), och plötsligt färgas himlen en stund gyllene och melankolisk innan solen bryter fram igen.
+        </p>
+
+        <h3>Vad händer vid IV → iv → I?</h3>
+        <p>
+          I C-dur är subdominanten ett <strong>F-durackord (F – A – C)</strong>. Sänker vi mittentonen <strong>A</strong> en halvton till <strong>Ass</strong> blir det <strong>f-moll (iv)</strong>. Tonen <strong>Ass</strong> är ”lånad” från c-moll och glider sedan mjukt vidare ner till <strong>G</strong> i C-durackordet (<strong>A → Ass → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Jämför direkt:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Vanligt: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Med molltricket: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kända låtar med just den effekten</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – ”In My Life”</strong></li>
+          <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
+          <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
     `

@@ -11,11 +11,13 @@ registerArticle({
     "fr": "Magnétisme musical : Note sensible & Triton",
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
+    "nl": "Magnetisme in het oor: leidtoon & tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
-    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون"
+    "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون",
+    sv: "Magnetism i örat: ledton & tritonus"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -23,11 +25,13 @@ registerArticle({
     "fr": "Comment deux demi-tons donnent à votre cerveau envie de se résoudre",
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
+    "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
-    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ"
+    "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ",
+    sv: "Så får två halvtoner hjärnan att längta efter upplösning"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -35,11 +39,13 @@ registerArticle({
     "fr": "Tension & Détente",
     "es": "Tensión & distensión",
     "it": "Tensione & distensione",
+    "nl": "Spanning & oplossing",
     "pl": "Napięcie i rozwiązanie",
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
     "ur": "تناؤ اور حل",
-    "ar": "التوتر والانفراج"
+    "ar": "التوتر والانفراج",
+    sv: "Spänning & upplösning"
   }),
   render: articleBody(html({
     de: `
@@ -202,6 +208,38 @@ registerArticle({
         </div>
       </div>
     `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonische zwaartekracht</span>
+        <h2>Waarom trekt muziek ons aan als een magneet?</h2>
+        <p class="article-lead">
+          Wanneer we naar muziek luisteren, horen we tonen niet los van elkaar, maar voelen we krachten tussen hen – bijna als zwaartekracht of magnetisme. Twee kleine halve-toonmechanismen zijn daar vooral verantwoordelijk voor.
+        </p>
+
+        <h3>1. De leidtoon (7 → 1)</h3>
+        <p>
+          In een majeurtoonladder zit er tussen de 7e trap (in C majeur de <strong>B</strong>) en de bovenste grondtoon (<strong>C</strong>) maar één halve toonafstand. Speel je een toonladder van C tot B en stop je plotseling, dan vraagt je oor bijna dwingend om die laatste noot:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Toonladder tot B (onopgelost!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Oplossing B → C beluisteren</button>
+        </div>
+
+        <h3>2. Het inklappen van de tritonus (V7 → I)</h3>
+        <p>
+          Voeg de kleine septiem (de <strong>F</strong>) toe aan het dominantakkoord (G majeur) om <strong>G7</strong> te maken, en ineens schuren twee tonen tegen elkaar op een afstand van een <strong>tritonus</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li>De <strong>B</strong> (7e trap) wil een halve toon omhoog naar de <strong>C</strong>.</li>
+          <li>De <strong>F</strong> (4e trap) wil een halve toon omlaag naar de <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Luister hoe beide tonen naar binnen toe inklappen:</h4>
+          <p>Eerst klinken F en B samen (spanning), daarna vallen ze naar binnen op E en C (pure ontspanning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Tritonus-inklapping (F+B → E+C) beluisteren</button>
+        </div>
+      </div>
+    `,
     pl: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Grawitacja harmoniczna</span>
@@ -359,6 +397,38 @@ registerArticle({
           <h4>استمع للنغمتين الدليليتين وهما تنطبقان للداخل:</h4>
           <p>أولاً ترنّ F و B معاً في توتر حاد، ثم تنضغطان للداخل نحو E و C (انفراج نقي):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ استمع لانطباق الترايتون (F+B → E+C)</button>
+        </div>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonisk tyngdkraft</span>
+        <h2>Varför drar musiken i oss som en magnet?</h2>
+        <p class="article-lead">
+          När vi hör musik uppfattar vi inte tonerna var för sig, utan vi känner krafter mellan dem, nästan som tyngdkraft eller magnetism. Två fenomen är de viktigaste orsakerna.
+        </p>
+
+        <h3>1. Ledtonen (7 → 1)</h3>
+        <p>
+          I en durskala är det bara en enda halvton mellan den sjunde tonen (i C-dur <strong>B</strong>) och den höga grundtonen (<strong>C</strong>). Spelar du en skala från C till B och plötsligt stannar gör örat rent av uppror:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala till B (oupplöst!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Lyssna på upplösningen B → C</button>
+        </div>
+
+        <h3>2. Tritonusens kollaps (V7 → I)</h3>
+        <p>
+          Draget blir ännu starkare när vi lägger till den lilla septiman (<strong>F</strong>) till dominanten (G-dur). Nu möts i ackordet <strong>G7</strong> två toner som skaver mot varandra på <strong>tritonusavstånd</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>B</strong> (7:e steget) vill en halvton uppåt till <strong>C</strong>.</li>
+          <li><strong>F</strong> (4:e steget) vill en halvton nedåt till <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hör de två tonerna för sig när de faller inåt:</h4>
+          <p>Först klingar F och B tillsammans (spänning), sedan faller de inåt till E och C (förlösning):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Lyssna på tritonusens kollaps (F+B → E+C)</button>
         </div>
       </div>
     `

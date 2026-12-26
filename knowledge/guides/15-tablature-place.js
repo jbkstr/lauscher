@@ -9,11 +9,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Mode d’emploi • Tablature",
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
+    "nl": "Uitleg • Tabulatuur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
-    "ar": "كيف يعمل • التابلاتشر"
+    "ar": "كيف يعمل • التابلاتشر",
+    sv: "Guide • Tabulatur"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -21,11 +23,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Comment fonctionne « Placer les doigts »",
     "es": "Cómo funciona «Colocar los dedos»",
     "it": "Come funziona «Posizionare le dita»",
+    "nl": "Zo werkt “Grepen plaatsen”",
     "pl": "Jak działa „Ustawianie palców”",
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
-    "ar": "كيف يعمل تمرين «وضع الأصابع»"
+    "ar": "كيف يعمل تمرين «وضع الأصابع»",
+    sv: "Så fungerar ”Sätt greppen”"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -33,11 +37,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Ici, c’est toi qui places : tu lis une note ou un accord et tu touches la corde et la case sur le manche.",
     "es": "Aquí colocas tú: lees una nota o un acorde y tocas la cuerda y el traste en el mástil.",
     "it": "Qui posizioni tu: leggi una nota o un accordo e tocchi corda e tasto sulla tastiera.",
+    "nl": "Hier plaats je zelf: je leest een toon of akkoord en tikt op de toets op snaar en fret.",
     "pl": "Tutaj ustawiasz samodzielnie: czytasz dźwięk lub akord i dotykasz struny i progu na gryfie.",
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کارڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
-    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار."
+    "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
+    sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan."
   }),
   sections: html({
     de: `
@@ -200,6 +206,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
         <p>Le frecce ti spostano sul manico, Invio o la barra spaziatrice tocca il punto scelto, Canc svuota la corda. Se le scorciatoie da tastiera sono attive, una cifra imposta direttamente quel tasto sulla corda attuale.</p>
       </div>
     `,
+    nl: `
+      <h3>Zo werkt een ronde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lezen:</strong> Het podium noemt een noot of akkoord. De toets ligt zoals in een tab, met de hoogste snaar bovenaan.</li>
+        <li><strong>2. Plaatsen:</strong> Tik op een snaar en fret. Elke noot klinkt. Bij akkoorden maakt een tweede tik van de noot een <strong>X</strong>: deze snaar speel je niet. De derde tik maakt het vakje weer leeg. Tik op een andere fret op dezelfde snaar om je vinger te verplaatsen.</li>
+        <li><strong>3. Controleren:</strong> Noten tellen meteen mee. Bij akkoorden tik je op <strong>Controleren</strong> zodra je greep klaarstaat.</li>
+        <li><strong>4. Fouten:</strong> Alleen wat niet klopt wordt gemarkeerd. Met <strong>Doel</strong> hoor je vervolgens hoe het akkoord hoort te klinken. Met <strong>Volgende</strong> krijg je het antwoord te zien.</li>
+      </ul>
+
+      <h3>De vijf niveaus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, één noot:</strong> Stamtonen tot de 4e fret. Eén juiste plek is genoeg; de ringen laten daarna de overige plekken zien.</li>
+        <li><strong>Niveau 2, alle plekken:</strong> Alle twaalf noten in vakken tot de 12e fret. Hier zoek je elke plek waar de noot ligt.</li>
+        <li><strong>Niveau 3, open akkoorden:</strong> Acht akkoorden met losse snaren.</li>
+        <li><strong>Niveau 4, septiemakkoorden:</strong> Acht open akkoorden met een septiem.</li>
+        <li><strong>Niveau 5, barré- en powerchords:</strong> Verschuifbare grepen tot de 9e fret, zonder losse snaren.</li>
+      </ul>
+      <p>Niveau 1 en 2 zijn er ook voor basgitaar; de akkoordniveaus zijn alleen voor gitaar.</p>
+
+      <h3>Wanneer een greep telt</h3>
+      <ul class="article-steps-list">
+        <li><strong>Alleen akkoordnoten:</strong> Geen enkele noot hoort ergens anders thuis en er ontbreekt er geen. Bij septiemakkoorden mag de kwint worden weggelaten, zoals bij een gebruikelijke C7.</li>
+        <li><strong>Grondtoon onderaan:</strong> De laagste noot is de grondtoon.</li>
+        <li><strong>Speelbaar:</strong> Vier vingers zijn genoeg. Het hoeft niet de bekendste greep te zijn en drie snaren zijn vaak al voldoende.</li>
+        <li><strong>Gedempte snaren:</strong> Een snaar met een X en een onaangeraakte snaar tellen hetzelfde, geen van beide klinkt. De X helpt je bij het nadenken, maar is niet verplicht. Een losse snaar die meeklinkt krijgt de 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Met het toetsenbord</h4>
+        <p>De pijltjestoetsen bewegen je over de toets, Enter of spatie tikt op het vakje en Delete maakt de snaar leeg. Als sneltoetsen zijn ingeschakeld, zet een cijfertoets direct die fret op de huidige snaar.</p>
+      </div>
+    `,
     pl: `
       <h3>Jak przebiega runda</h3>
       <ul class="article-steps-list">
@@ -358,6 +396,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>باستخدام لوحة المفاتيح</h4>
         <p>تنقلك الأسهم على رقبة الجيتار، وينقر Enter أو مفتاح المسافة على الموضع المحدد، ويُفرغ Delete الوتر. وإذا كانت اختصارات لوحة المفاتيح مفعّلة، يضع الرقم الحاجز مباشرة على الوتر الحالي.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Så går en omgång till</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Läs:</strong> Du får en ton eller ett ackord. Greppbrädan ligger som i tabben, med den höga strängen överst.</li>
+        <li><strong>2. Sätt:</strong> Tryck på sträng och band. Varje ton klingar. Vid ackord gör ett andra tryck tonen till ett <strong>X</strong>: den strängen spelar du inte. Ett tredje tryck tömmer fältet igen. Ett annat band på samma sträng flyttar fingret.</li>
+        <li><strong>3. Rättning:</strong> Toner räknas direkt. Vid ackord trycker du på <strong>Kontrollera</strong> när greppet är klart.</li>
+        <li><strong>4. Fel:</strong> Bara det som inte stämmer markeras. Med <strong>Rätt svar</strong> hör du sedan hur ackordet ska låta. Med <strong>Nästa</strong> visar du lösningen.</li>
+      </ul>
+
+      <h3>De fem nivåerna</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivå 1, en ton:</strong> Stamtoner till och med 4:e bandet. Ett rätt ställe räcker, ringarna visar sedan de andra.</li>
+        <li><strong>Nivå 2, alla ställen:</strong> Alla tolv toner i utsnitt upp till 12:e bandet. Här letar du upp varje ställe där tonen finns.</li>
+        <li><strong>Nivå 3, öppna grepp:</strong> Åtta ackord med lösa strängar.</li>
+        <li><strong>Nivå 4, septimackord:</strong> Åtta öppna grepp med septima.</li>
+        <li><strong>Nivå 5, barré och powerackord:</strong> Flyttbara former upp till 9:e bandet, utan lösa strängar.</li>
+      </ul>
+      <p>Nivå 1 och 2 finns även för bas, ackordnivåerna bara för gitarr.</p>
+
+      <h3>När ett grepp räknas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bara ackordtoner:</strong> Ingen ton hör hemma någon annanstans, och ingen saknas. I septimackord får kvinten saknas, som i det vanliga C7.</li>
+        <li><strong>Grundtonen underst:</strong> Den lägsta tonen är grundtonen.</li>
+        <li><strong>Spelbart:</strong> Fyra fingrar räcker. Det behöver inte vara det vanligaste greppet, och ofta räcker tre strängar.</li>
+        <li><strong>Tysta strängar:</strong> En sträng med X och en orörd sträng räknas lika, ingen av dem klingar. X:et hjälper dig att tänka men är inget krav. En lös sträng som klingar med har en 0:a.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Med tangentbordet</h4>
+        <p>Med piltangenterna rör du dig över greppbrädan, Enter eller mellanslag trycker på fältet och Delete tömmer strängen. Är kortkommandon påslagna sätter en siffra bandet direkt på den aktuella strängen.</p>
       </div>
     `
   })

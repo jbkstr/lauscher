@@ -9,11 +9,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Mode d’emploi • Gammes & Modes",
     "es": "Instrucciones • Escalas & modos",
     "it": "Istruzioni • Scale & modi",
+    "nl": "Hoe het werkt • Toonladders & modi",
     "pl": "Instrukcja • Skale i tryby",
     "tr": "Rehber • Diziler & Modlar",
     "uk": "Як це працює • Лади й гами",
     "ur": "طریقہ کار • اسکیلز اور موڈز",
-    "ar": "كيف يعمل • السلالم والأنماط"
+    "ar": "كيف يعمل • السلالم والأنماط",
+    sv: "Guide • Skalor & modus"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -21,11 +23,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Comment fonctionne l’entraînement aux gammes & modes",
     "es": "Cómo funciona el entrenamiento de escalas & modos",
     "it": "Come funziona l’allenamento su scale & modi",
+    "nl": "Zo werkt de training voor toonladders & modi",
     "pl": "Jak działa trening skal i trybów",
     "tr": "Dizi & mod çalışması nasıl işler?",
     "uk": "Як працює тренування ладів і гам",
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب السلالم والأنماط"
+    "ar": "كيف يعمل تدريب السلالم والأنماط",
+    sv: "Så fungerar skal- & modusträningen"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -33,11 +37,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "fr": "Oubliez la mémorisation abstraite : écoutez chaque mode en pleine couleur musicale — sur une même fondamentale ou transposé dans d’autres tonalités, avec une nappe de cordes sur la fondamentale activable.",
     "es": "Olvida la memorización abstracta: escucha cada modo con todo su color musical, sobre una misma fundamental o transpuesto a otras tonalidades, con un colchón de cuerdas en la fundamental que puedes activar.",
     "it": "Dimentica la memorizzazione astratta: ascolta ogni modo in tutto il suo colore musicale — sulla stessa fondamentale o trasposto in altre tonalità — con un tappeto d’archi sulla fondamentale attivabile a piacere.",
+    "nl": "Sla het droge stampen van grepen op de toets over: hoor elke kerktoonladder in levendige muzikale kleur — verankerd op één grondtoon of getransponeerd naar andere toonsoorten, optioneel met een aangehouden strijkersklank op de grondtoon eronder.",
     "pl": "Zapomnij o mechanicznym wkuwaniu schematów: usłysz każdą skalę modalną po jej żywej barwie — od jednego wspólnego dźwięku bazowego lub w transpozycjach, z opcją stałej smyczkowej plamy podstawy.",
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
-    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل."
+    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
+    sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under."
   }),
   sections: html({
     de: `
@@ -110,6 +116,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
         <p>Ragiona in parallelo e non in relativo: confronta ogni modo sulla <strong>stessa fondamentale</strong>. Il pulsante <strong>«Tappeto di fondamentale: sì/no»</strong> aggiunge un tappeto d’archi continuo sotto il modo; tocca <strong>«Quinta di ancoraggio»</strong> (o la scheda a sinistra) in qualsiasi momento e confronta i due colori dopo un errore con <strong>La tua scelta</strong> e <strong>Cercato</strong>. <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong> sono inclusi.</p>
       </div>
     `,
+    nl: `
+      <h3>De oefeningen in vogelvlucht</h3>
+      <ul class="article-steps-list">
+        <li><strong>Modus / toonladder herkennen:</strong> Eerst klinkt een neutrale <strong>ankerkwint</strong> (grondtoon + kwint, bewust zonder terts), gevolgd door de stijgende 8-tonige toonladder: Niveau 1 behandelt 4 basismodi (<code>Ionian, Aeolian, Dorian, Mixolydian</code>), Niveau 2 behandelt alle 7 in <code>C</code>, en Niveau 3 wisselt van grondtoon.</li>
+        <li><strong>Karaktertoon &amp; klankkleur:</strong> Na de ankerkwint benadrukt een korte melodische wending de kenmerkende toon van elke modus (<code>♯4</code> lydisch, <code>♭7</code> mixolydisch, <code>♮6</code> dorisch, <code>♭2</code> frygisch, of de leidtoon <code>♯7</code> in <strong>harmonisch mineur</strong>) — verdeeld over majeurmodi (Niveau 1), mineurmodi (Niveau 2) en alle 7 + harmonisch mineur op willekeurige grondtonen (Niveau 3).</li>
+        <li><strong>Modale cadensen &amp; akkoordpendels:</strong> Hoor kenmerkende modale lussen van twee akkoorden (<code>i – IV</code> dorisch, <code>I – ♭VII</code> mixolydisch, <code>I – II</code> lydisch, <code>i – ♭II</code> frygisch) — beginnend met 4 standaard akkoordpendels in <code>C</code> (Niveau 1) tot alle 6 getransponeerde modale akkoordpendels (Niveau 2). Een akkoordpendel bestaat uit twee akkoorden die elkaar steeds afwisselen, waardoor de kleur van de modus hoorbaar wordt.</li>
+        <li><strong>Toonladders &amp; modi spelen:</strong> Speel de getoonde toonladder stap voor stap omhoog, op je eigen keyboard of op het klavier op het scherm. Majeur en mineur komen eerst, daarna de kerktoonladders, en vervolgens harmonisch en melodisch mineur en de pentatonische toonladders.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grondtoonklank, ankerkwint &amp; vergelijken</h4>
+        <p>Denk parallel, niet relatief: vergelijk modi vanaf <strong>dezelfde grondtoon</strong> (bijv. <strong>C-ionisch</strong> vs. <strong>C-mixolydisch</strong>). Schakel bovenaan <strong>“Grondtoonklank: Aan/Uit”</strong> in om onder elke opdracht een warme strijkersklank te laten doorklinken; tik op elk moment op <strong>“Ankerkwint”</strong> (of de linker kaart), en gebruik na een fout <strong>Jouw keuze</strong> en <strong>Gezocht</strong> om beide modi over precies die grondtoon te horen. <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> staan ook klaar.</p>
+      </div>
+    `,
     pl: `
       <h3>Ćwiczenia w skrócie</h3>
       <ul class="article-steps-list">
@@ -178,6 +198,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>وسادة الأساس، خامسة الارتكاز والمقارنة</h4>
         <p>فكّر بشكل متوازٍ لا نسبي: قارن الأنماط البادئة من <strong>الأساس نفسه</strong> (مثلاً <strong>دو الأيوني</strong> مقابل <strong>دو الميكسوليدي</strong>). فعّل <strong>«وسادة الأساس: تشغيل/إيقاف»</strong> أعلى المنصة لاستمرار نغمة وتريات دافئة تحت أي تمرين؛ وانقر <strong>«خامسة الارتكاز»</strong> (أو البطاقة الجانبية) في أي وقت، وبعد الخطأ استخدم <strong>اختيارك</strong> و<strong>المطلوب</strong> لسماع النمطين فوق الأساس نفسه تماماً. كما تتوفر <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Övningarna i en överblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen modus / skala:</strong> Efter den neutrala <strong>ankarkvinten</strong> (grundton + kvint utan ters) spelas skalan med 8 toner uppåt: nivå 1 frågar efter de 4 grundläggande modusen (<code>jonisk, eolisk, dorisk, mixolydisk</code>), nivå 2 alla 7 kyrkotonarter i <code>C</code> och nivå 3 alla 7 med växlande grundton.</li>
+        <li><strong>Karaktärston och klangfärg:</strong> Efter ankarkvinten lyfter en kort vändning fram karaktärstonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledtonen <code>♯7</code> i <strong>harmonisk moll</strong>), uppdelat i nivå 1 (durmodus), nivå 2 (mollmodus) och nivå 3 (alla 7 + harmonisk moll på fria grundtoner).</li>
+        <li><strong>Modala kadenser och ackordslingor:</strong> Slingor på två takter (t.ex. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk), först 4 standardslingor i <code>C</code> (nivå 1) och sedan alla 6 modala ackordslingor transponerade (nivå 2). En ackordslinga är två ackord som växlar om och om igen, så att färgen i moduset hörs.</li>
+        <li><strong>Spela skalor och modus:</strong> Spela skalan som visas steg för steg uppåt, på ditt keyboard eller på klaviaturen på skärmen. Efter dur och moll kommer kyrkotonarterna, sedan harmonisk och melodisk moll och pentatonik.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grundtonsmatta, ankarkvint &amp; jämförelser</h4>
+        <p>Jämför i början modus från <strong>samma grundton</strong> (t.ex. <strong>C-jonisk</strong> och <strong>C-mixolydisk</strong>). Med knappen <strong>”Grundtonsmatta: på/av”</strong> lägger du en genomgående stråkmatta under varje uppgift. Ett tryck på <strong>”Ankarkvint”</strong> (eller det vänstra kortet) spelar den neutrala kvintramen, och efter ett fel hör du med <strong>Ditt val</strong> och <strong>Rätt svar</strong> båda modusen över samma grundton. Även <strong>Slinga</strong>, <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong> finns.</p>
       </div>
     `
   })

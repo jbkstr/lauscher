@@ -2971,6 +2971,173 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tabulatura →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Fortepian: od kartki z akordami do piosenki","subtitle":"Dlaczego bas w lewej i trójdźwięk w prawej ręce to jeszcze nie piosenka","tag":"Praktyka fortepianowa","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praktyka</span>
+        <h2>Od kartki z akordami do piosenki</h2>
+        <p class="article-lead">Znasz akordy. Lewą ręką grasz bas, prawą trójdźwięk, a mimo to nie brzmi to jak piosenka. To nie wina twoich chwytów. Na kartce z akordami brakuje większości tego, co słyszysz na nagraniu.</p>
+        <p>Brakuje drogi basu, układu dźwięków, rytmu, wstawek i budowania napięcia. Tutaj dochodzą one po kolei, warstwa po warstwie, zawsze na tych samych czterech akordach.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Za każdym razem na kartce jest C, G, Am, F</h4>
+          <p>Najpierw posłuchaj obu wersji. Na schemacie każdy wiersz to jeden klawisz, od wysokiego do niskiego, a pola pokazują, kiedy brzmi. Dotknij akordu, aby usłyszeć tylko ten takt.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Jak na kartce</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Jak w piosence</span></button>
+          </div>
+        </div>
+        <h3>1. Najpierw słuchaj: kto co gra?</h3>
+        <p>Na nagraniu gra zwykle cały zespół, a ty masz dwie ręce. Nie odtwarzaj więc wszystkiego, tylko przełóż to, co najważniejsze.</p>
+        <ul class="article-steps-list">
+          <li><strong>Bas i stopa perkusji</strong> stają się lewą ręką.</li>
+          <li><strong>Werbel lub klaskanie</strong> stają się akcentami w prawej ręce, zwykle na 2 i 4.</li>
+          <li><strong>Hi-hat lub gitara</strong> stają się cichymi dźwiękami pomiędzy, często granymi kciukiem.</li>
+          <li><strong>Smyczki i pady</strong> stają się długimi dźwiękami i pedałem.</li>
+          <li><strong>Riff, który każdy rozpoznaje,</strong> trafia na górę do prawej ręki.</li>
+          <li><strong>Śpiewu</strong> nie grasz. Zostawiasz mu miejsce.</li>
+        </ul>
+        <p>Posłuchaj refrenu trzy razy: raz tylko basu, raz tylko perkusji i raz tego, co chce się zanucić. Wybierz z tego <strong>jedną linię basu, jeden rytm i jeden znak rozpoznawczy</strong>. Więcej rzadko potrzeba.</p>
+        <h3>2. Lewa ręka: bas dokądś zmierza</h3>
+        <p>Jeśli stawiasz tylko prymę na 1, masz obok siebie cztery osobne akordy. W piosence bas gra linię, która je łączy. Są na to trzy sposoby:</p>
+        <ul class="article-steps-list">
+          <li><strong>Przejmij rytm stopy.</strong> Bardzo częsty to 1, „2 i”, 3.</li>
+          <li><strong>Idź krokami zamiast skakać.</strong> W akordzie G weź w basie dźwięk B (po polsku H), a linia pójdzie C, B, A. Na kartce zapisuje się to jako G/B.</li>
+          <li><strong>Tuż przed zmianą zagraj dźwięk łączący.</strong> Tutaj G prowadzi z A do F, a później z F z powrotem do C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Od prymy do linii</h4>
+          <p>Prawa ręka gra bez zmian. Zmienia się tylko lewa.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Same prymy</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Linia basu</span></button>
+          </div>
+        </div>
+        <h3>3. Prawa ręka: brzmienie zamiast trójdźwięku</h3>
+        <p>W piosenkach pop goły trójdźwięk słychać rzadziej, niż sugeruje kartka. Różnicę robią trzy rzeczy:</p>
+        <ul class="article-steps-list">
+          <li><strong>Jeden dźwięk zostaje.</strong> G pasuje tu do wszystkich czterech akordów. Z Am robi się Am7, a F bez swojej tercji A brzmi otwarcie i szeroko (Fsus2).</li>
+          <li><strong>Zdwojone dźwięki odpadają.</strong> Jeśli B jest już w basie, nie musisz powtarzać go w prawej ręce.</li>
+          <li><strong>Najwyższy dźwięk liczy się najbardziej.</strong> Słychać go jak małą melodię, tutaj C, D, C, C. Jeśli gryzie się ze śpiewem, poszukaj innego układu.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Trójdźwięk czy otwarte brzmienie?</h4>
+          <p>Linia basu jest ta sama. W prawej ręce porusza się tylko to, co musi.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Trójdźwięki</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Otwarte brzmienie</span></button>
+          </div>
+        </div>
+        <h3>4. Obie ręce grają jeden groove</h3>
+        <p>Tu najczęściej pojawia się kłopot. Wiele osób ćwiczy prawą i lewą rękę osobno, a potem je składa. Ale groove powstaje dopiero <strong>pomiędzy</strong> rękami. Podziel więc prawą rękę: górne dźwięki trafiają na miary, a kciuk gra cicho pomiędzy. Razem z basem daje to ciągłe ósemki, jak na hi-hacie.</p>
+        <p>Najpierw wystukaj to na stole i mów: „razem, kciuk, góra, razem, razem, kciuk, góra, kciuk”. Klawisze dołącz dopiero, gdy idzie to płynnie.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Trzymane czy w groovie?</h4>
+          <p>Te same dźwięki, tylko inaczej rozłożone w takcie.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Akordy trzymane</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Z groove’em</span></button>
+          </div>
+        </div>
+        <h3>5. Akord przychodzi wcześniej, niż myślisz</h3>
+        <p>W wielu piosenkach pop akord zmienia się nie na 1, lecz już na „4 i”. Bas i tak wchodzi na 1. To małe przesunięcie dodaje napędu, a bez niego piosenka może brzmieć sztywno. Na schemacie przerywana ramka oznacza dźwięk, który trwa jeszcze z poprzedniego taktu.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Na 1 czy wcześniej?</h4>
+          <p>Zwróć uwagę na przejście między taktami. Wcześniejszą zmianę ćwicz najpierw tylko w jednym miejscu, na przykład przed F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Zmiana na 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Wcześniej</span></button>
+          </div>
+        </div>
+        <h3>6. Gra w lukach</h3>
+        <p>Gdy nikt nie śpiewa, fortepian może odpowiedzieć. Wystarczy od trzech do pięciu dźwięków, a ostatni prowadzi do następnego akordu. W C-dur nad wszystkimi czterema akordami pasują <strong>C, D, E, G i A</strong>. Jeśli piosenka ma znany riff, zagraj go zamiast własnej wstawki. Szybciej niż najpiękniejszy akord powie słuchaczom, co to za piosenka.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Czwarty takt odpowiada</h4>
+          <p>Schemat pokazuje takt ze wstawką.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Bez wstawki</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Ze wstawką</span></button>
+          </div>
+        </div>
+        <h3>7. Zwrotka i refren to nie to samo</h3>
+        <p>Często przez całą piosenkę wracają te same akordy. To, że mimo wszystko coś się rozwija, zależy od czterech rzeczy: ile dźwięków, jak wysoko, jak głośno i jak ruchliwy jest bas.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> riff albo same górne dźwięki.</li>
+          <li><strong>Zwrotka:</strong> długi bas, mało dźwięków, dużo miejsca na tekst.</li>
+          <li><strong>Przed refrenem:</strong> groove wchodzi i robi się głośniejszy. Albo zostawiasz jedną miarę ciszy.</li>
+          <li><strong>Refren:</strong> oktawy w lewej (przy małej dłoni pojedyncze dźwięki basu), pełne akordy w prawej, akcenty na 2 i 4.</li>
+          <li><strong>Ostatnia zwrotka lub bridge:</strong> jeszcze raz prawie nic. Dzięki temu ostatni refren zadziała.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Cztery takty zwrotki, cztery takty refrenu</h4>
+          <p>Obie części mają te same akordy i to samo tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Zwrotka, potem refren</span></button>
+          </div>
+        </div>
+        <h3>8. Jakiego typu jest twoja piosenka?</h3>
+        <p>Nie każda piosenka kołysze się w ósemkach. Linię basu i układ zachowujesz, zmienia się tylko rytm. Wymienione piosenki pokazują sposób grania. Przykłady to nasze własne małe wzory.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Rozłożone szesnastki</h4>
+          <p>Słyszysz równe perlenie, jak w „Someone Like You” Adele. Prawa ręka gra na zmianę dół, góra, środek, góra, a w lewej leży długi bas. Akcentujesz tylko pierwszy dźwięk każdej czwórki.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Rozłożone szesnastki</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Trzy, trzy, dwa</h4>
+          <p>Słyszysz krążący wzór, który ciągnie w poprzek taktu, jak w „Clocks” zespołu Coldplay. Podziel osiem ósemek na 3 + 3 + 2 i za każdym razem zaakcentuj najwyższy dźwięk. Stopa wystukuje przy tym równe ćwierćnuty.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Trzy, trzy, dwa</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballada na sześć ósmych</h4>
+          <p>Możesz liczyć „1 2 3 4 5 6” i kołyszesz się na 1 i 4, jak w „Hallelujah” Leonarda Cohena. Bas wchodzi na 1 i 4, a prawa ręka idzie po akordzie w górę i z powrotem w dół.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballada na sześć ósmych</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Piosenka gitarowa</h4>
+          <p>W oryginale gra głównie gitara. Przenieś jej bicie, zamiast trzymać trójdźwięki. Bardzo popularne jest „dół, dół góra, góra dół góra”: prawa ręka na 1, 2, „2 i”, „3 i”, 4, „4 i”. Na 3 nie ma uderzenia, więc wchodzi tam lewa ręka.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Piosenka gitarowa</span></button>
+          </div>
+        </div>
+        <h3>Jak zabrać się za nową piosenkę</h3>
+        <ol class="article-steps-list">
+          <li><strong>Słuchanie:</strong> trzy razy refren, jak wyżej. Zaznacz na kartce, gdzie gra bas i czy akord zmienia się na 1, czy wcześniej.</li>
+          <li><strong>Bas:</strong> zagraj samą linię basu i nuć do niej melodię.</li>
+          <li><strong>Układ:</strong> znajdź dźwięk, który może zostać, i zapisz najwyższe dźwięki.</li>
+          <li><strong>Groove:</strong> ćwicz go w kółko na dwóch akordach, powoli, aż będziesz w stanie przy tym rozmawiać.</li>
+          <li><strong>Piosenka:</strong> zagraj całość od początku do końca. Potem odchudź zwrotkę, a na końcu dodaj riff i wstawki.</li>
+        </ol>
+        <h3>Gdy coś nie idzie</h3>
+        <ul class="article-steps-list">
+          <li><strong>Za dużo naraz:</strong> odejmuj warstwy w tej kolejności: wstawki, wcześniejsze zmiany, kciuk. Bas zostaje.</li>
+          <li><strong>Groove zacina się przy zmianie:</strong> ćwicz tylko miejsce łączenia, czyli ostatnią miarę taktu i pierwszą następnego.</li>
+          <li><strong>Brzmi sztywno:</strong> sprawdź głośność. Bas i górne dźwięki niosą brzmienie, a kciuk ledwie słychać.</li>
+          <li><strong>Brzmi mętnie:</strong> podnieś pedał przy każdym nowym dźwięku basu i zaraz potem wciśnij go ponownie. A nisko w lewej ręce graj pojedyncze dźwięki, kwinty lub oktawy zamiast ciasnych trójdźwięków.</li>
+          <li><strong>Przy śpiewaniu wszystko się sypie:</strong> cofnij się o jedną warstwę, aż jedno i drugie pójdzie razem.</li>
+          <li><strong>Nikt nie śpiewa:</strong> zagraj melodię na górze prawą ręką, a pod nią na miarach jeden lub dwa dźwięki akordu. Dźwięki pomiędzy przejmuje lewa ręka.</li>
+          <li><strong>Mimo wszystko brzmi źle:</strong> ufaj uchu bardziej niż kartce. W akordach z internetu często brakuje dźwięków basu i szybkich zmian.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Narzędzie: Klawiatura →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Teoria: Śpiewaj i graj →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artykuł: Fenomen 4 akordów →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

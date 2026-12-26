@@ -2967,6 +2967,173 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Théorie : Tablature →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano : de la grille d’accords à la chanson","subtitle":"Pourquoi la basse à gauche et la triade à droite ne sonnent pas encore comme la chanson","tag":"Pratique du piano","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Pratique</span>
+        <h2>De la grille d’accords à la chanson</h2>
+        <p class="article-lead">Tu connais les accords. Tu joues la basse à gauche et la triade à droite, et pourtant ça ne sonne pas comme la chanson. Tes positions ne sont pas en cause. La grille d’accords laisse de côté presque tout ce que tu entends sur l’enregistrement.</p>
+        <p>Il manque le chemin de la basse, la disposition des notes, le rythme, les petites réponses et la construction du morceau. Ici, tu les ajoutes l’un après l’autre, couche par couche, toujours sur les quatre mêmes accords.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Les deux fois, la grille indique C, G, Am, F</h4>
+          <p>Écoute d’abord les deux versions. Dans le schéma, chaque ligne est une touche, de l’aigu au grave, et les cases montrent quand elle sonne. Touche un accord pour n’entendre que cette mesure.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Comme sur la grille</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Comme dans la chanson</span></button>
+          </div>
+        </div>
+        <h3>1. Écoute d’abord : qui joue quoi ?</h3>
+        <p>Sur l’enregistrement, il y a le plus souvent tout un groupe. Toi, tu as deux mains. N’essaie donc pas de tout reproduire, traduis l’essentiel.</p>
+        <ul class="article-steps-list">
+          <li><strong>La basse et la grosse caisse</strong> passent à la main gauche.</li>
+          <li><strong>La caisse claire ou les claps</strong> deviennent des accents à la main droite, en général sur 2 et 4.</li>
+          <li><strong>Le charleston ou la guitare</strong> deviennent des notes douces entre les temps, souvent jouées au pouce.</li>
+          <li><strong>Les cordes et les nappes</strong> deviennent des notes tenues et de la pédale.</li>
+          <li><strong>Le riff que tout le monde reconnaît</strong> se place en haut, à la main droite.</li>
+          <li><strong>Le chant,</strong> tu ne le joues pas. Tu lui laisses de la place.</li>
+        </ul>
+        <p>Écoute le refrain trois fois : une fois seulement la basse, une fois seulement la batterie, une fois ce que tu fredonnerais. Choisis-y <strong>une ligne de basse, un rythme et un signe distinctif</strong>. Il en faut rarement plus.</p>
+        <h3>2. À gauche : la basse va quelque part</h3>
+        <p>Si tu poses seulement la fondamentale sur le premier temps, tu obtiens quatre accords isolés. Dans une chanson, la basse joue une ligne qui les relie. Il y a trois moyens pour cela :</p>
+        <ul class="article-steps-list">
+          <li><strong>Reprendre le rythme de la grosse caisse.</strong> Très souvent, c’est 1, « 2 et », 3.</li>
+          <li><strong>Marcher au lieu de sauter.</strong> Mets un Si (B) à la basse sous l’accord de G, et la ligne descend Do, Si, La. Sur la grille, cela s’écrit G/B.</li>
+          <li><strong>Jouer une note de liaison juste avant le changement.</strong> Ici, un Sol (G) mène de La à Fa, puis plus tard de Fa à Do.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>De la fondamentale à la ligne</h4>
+          <p>La main droite ne change pas. Seule la main gauche change.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Fondamentales seules</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Ligne de basse</span></button>
+          </div>
+        </div>
+        <h3>3. À droite : une couleur plutôt qu’une triade</h3>
+        <p>Dans les chansons pop, la triade toute simple est plus rare que la grille ne le laisse penser. Trois choses font la différence :</p>
+        <ul class="article-steps-list">
+          <li><strong>Une note reste en place.</strong> Ici, le Sol (G) convient aux quatre accords. Il transforme Am en Am7, et sans sa tierce, La, l’accord de F sonne ouvert et large (Fsus2).</li>
+          <li><strong>Les notes doublées disparaissent.</strong> Si le Si est déjà à la basse, pas besoin de le rejouer à droite.</li>
+          <li><strong>La note du haut compte le plus.</strong> On l’entend comme une petite mélodie, ici Do, Ré, Do, Do. Si elle frotte avec le chant, cherche une autre position.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Triade ou son ouvert ?</h4>
+          <p>La ligne de basse est la même. À droite, seules bougent les notes qui doivent bouger.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triades</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Son ouvert</span></button>
+          </div>
+        </div>
+        <h3>4. Les deux mains jouent un seul groove</h3>
+        <p>C’est souvent là que ça coince le plus. Beaucoup travaillent la droite et la gauche séparément, puis les assemblent. Mais le groove ne naît qu’<strong>entre</strong> les mains. Partage donc ta main droite : les notes du haut tombent sur les temps, le pouce joue doucement entre les deux. Avec la basse, cela donne des croches régulières, comme un charleston.</p>
+        <p>Tape-le d’abord sur la table en disant : « ensemble, pouce, haut, ensemble, ensemble, pouce, haut, pouce ». N’ajoute les touches que lorsque ça tourne bien.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Tenu ou dans le groove ?</h4>
+          <p>Les mêmes notes, simplement réparties autrement dans la mesure.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Accords tenus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Avec groove</span></button>
+          </div>
+        </div>
+        <h3>5. L’accord arrive plus tôt que tu ne le crois</h3>
+        <p>Dans beaucoup de chansons pop, l’accord ne change pas sur le 1, mais déjà sur « 4 et ». La basse, elle, tombe quand même sur le 1. Ce petit décalage pousse la musique vers l’avant, et sans lui une chanson peut vite sembler raide. Dans le schéma, un contour en pointillé marque une note encore tenue de la mesure précédente.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Sur le 1 ou en avance ?</h4>
+          <p>Écoute le passage d’une mesure à l’autre. Travaille d’abord l’anticipation à un seul endroit, par exemple avant le F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Changement sur le 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">En avance</span></button>
+          </div>
+        </div>
+        <h3>6. Jouer dans les silences</h3>
+        <p>Quand personne ne chante, le piano peut répondre. Trois à cinq notes suffisent, et la dernière mène à l’accord suivant. En Do majeur, <strong>Do, Ré, Mi, Sol et La</strong> vont sur les quatre accords. Si la chanson a un riff connu, joue-le plutôt qu’une réponse à toi. Il fait reconnaître la chanson plus vite que n’importe quel bel accord.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>La quatrième mesure répond</h4>
+          <p>Le schéma montre la mesure avec la réponse.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Sans réponse</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Avec réponse</span></button>
+          </div>
+        </div>
+        <h3>7. Couplet et refrain ne se jouent pas pareil</h3>
+        <p>Souvent, les mêmes accords reviennent pendant toute la chanson. Si elle évolue quand même, c’est grâce à quatre réglages : le nombre de notes, leur hauteur, le volume et l’activité de la basse.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro :</strong> le riff, ou seulement les notes du haut.</li>
+          <li><strong>Couplet :</strong> basses longues, peu de notes, beaucoup de place pour le texte.</li>
+          <li><strong>Avant le refrain :</strong> le groove démarre et monte en volume. Ou bien tu laisses un temps de silence.</li>
+          <li><strong>Refrain :</strong> octaves à gauche (une seule note de basse si ta main est petite), accords pleins à droite, accents sur 2 et 4.</li>
+          <li><strong>Dernier couplet ou pont :</strong> encore une fois presque rien. Le dernier refrain n’en aura que plus d’effet.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Quatre mesures de couplet, quatre mesures de refrain</h4>
+          <p>Les deux parties ont les mêmes accords et le même tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Couplet, puis refrain</span></button>
+          </div>
+        </div>
+        <h3>8. De quel type est ta chanson ?</h3>
+        <p>Toutes les chansons ne se balancent pas en croches. Garde la ligne de basse et la position, change seulement le rythme. Les chansons citées illustrent une façon de jouer. Les exemples sont de petits motifs à nous.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Doubles croches arpégées</h4>
+          <p>Tu entends un ruissellement régulier, comme dans « Someone Like You » d’Adele. La main droite alterne bas, haut, milieu, haut sur une longue basse. Seule la première note de chaque groupe de quatre est accentuée.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Doubles croches arpégées</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Trois, trois, deux</h4>
+          <p>Tu entends un motif qui tourne et tire contre le temps, comme dans « Clocks » de Coldplay. Partage huit croches en 3 + 3 + 2 et accentue à chaque fois la note du haut. Ton pied continue à battre des noires régulières.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Trois, trois, deux</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballade à six-huit</h4>
+          <p>Tu peux compter « 1 2 3 4 5 6 » et tu te balances sur 1 et 4, comme dans « Hallelujah » de Leonard Cohen. La basse vient sur 1 et 4, la main droite monte l’accord puis le redescend.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballade à six-huit</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Chanson à la guitare</h4>
+          <p>Dans l’original, c’est surtout une guitare. Reprends sa rythmique au lieu de tenir des accords. Un motif très répandu est « bas, bas haut, haut bas haut » : main droite sur 1, 2, « 2 et », « 3 et », 4, « 4 et ». Il n’y a pas de coup sur le 3, c’est donc la main gauche qui le joue.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Chanson à la guitare</span></button>
+          </div>
+        </div>
+        <h3>Comment aborder une nouvelle chanson</h3>
+        <ol class="article-steps-list">
+          <li><strong>Écouter :</strong> le refrain trois fois, comme plus haut. Note sur la grille où joue la basse et si l’accord change sur le 1 ou plus tôt.</li>
+          <li><strong>Basse :</strong> joue seulement la ligne de basse et fredonne la mélodie.</li>
+          <li><strong>Position :</strong> cherche la note qui peut rester en place et écris les notes du haut.</li>
+          <li><strong>Groove :</strong> fais-le tourner sur deux accords seulement, lentement, jusqu’à pouvoir parler en jouant.</li>
+          <li><strong>Chanson :</strong> joue-la d’un bout à l’autre. Allège ensuite le couplet et ajoute le riff et les réponses en dernier.</li>
+        </ol>
+        <h3>Quand ça coince</h3>
+        <ul class="article-steps-list">
+          <li><strong>C’est trop à la fois :</strong> enlève des couches dans cet ordre : réponses, anticipations, pouce. La basse reste.</li>
+          <li><strong>Le groove accroche au changement :</strong> ne travaille que la jointure, le dernier temps d’une mesure et le premier de la suivante.</li>
+          <li><strong>Ça sonne raide :</strong> vérifie les volumes. La basse et les notes du haut portent le son, le pouce se devine à peine.</li>
+          <li><strong>Ça sonne brouillon :</strong> relève la pédale à chaque nouvelle note de basse et remets-la juste après. Et dans le grave, joue à gauche des notes seules, des quintes ou des octaves plutôt que des triades serrées.</li>
+          <li><strong>Tout s’écroule quand tu chantes :</strong> reviens une couche en arrière, jusqu’à ce que les deux tiennent ensemble.</li>
+          <li><strong>Personne ne chante :</strong> joue la mélodie en haut à la main droite, avec une ou deux notes de l’accord en dessous sur les temps. La main gauche prend en charge les notes intermédiaires.</li>
+          <li><strong>Ça sonne faux malgré tout :</strong> fie-toi à ton oreille plus qu’à la grille. Les grilles trouvées sur Internet oublient souvent des notes de basse et des changements rapides.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Outil : Clavier →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Théorie : Chanter &amp; Jouer →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article : Le phénomène des 4 accords →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observez la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

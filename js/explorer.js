@@ -359,19 +359,6 @@ function syncExplorerModeUI() {
     obOn.setAttribute("aria-pressed", String(enabled));
   }
 
-  // Metal-Vorlage im Farbdesigner im Entdecker-Modus ausblenden
-  const tplSelect = document.getElementById("customThemeTemplateSelect");
-  if (tplSelect && typeof tplSelect.querySelector === "function") {
-    const metalOpt = tplSelect.querySelector('option[value="metal-dark"]');
-    if (metalOpt) {
-      metalOpt.hidden = enabled;
-      metalOpt.disabled = enabled;
-    }
-    if (enabled && tplSelect.value === "metal-dark") {
-      tplSelect.value = "waldlichtung-light";
-    }
-  }
-
   if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
   if (typeof renderPracticeStatsSettings === "function") renderPracticeStatsSettings();
 }

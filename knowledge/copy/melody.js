@@ -8,11 +8,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "1. Degrés conjoints, Sauts & Contour",
     "es": "1. Grados conjuntos, Saltos y Contorno",
     "it": "1. Gradi congiunti, Salti e Profilo",
+    "nl": "1. Stappen, sprongen & contour",
     "pl": "1. Krok, Skok i Kontur",
     "tr": "1. Adım, Atlayış & Kontur",
     "uk": "1. Крок, Стрибок і Контур",
     "ur": "1. قدم، چھلانگ اور خاکہ",
-    "ar": "1. الخطوة والقفزة والخط اللحني"
+    "ar": "1. الخطوة والقفزة والخط اللحني",
+    sv: "1. Steg, språng & kontur"
   }),
   sec1Chip: text({
     "de": "Warum Melodien im Ohr bleiben",
@@ -20,11 +22,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Pourquoi un air reste en tête",
     "es": "Por qué se pega una melodía",
     "it": "Perché una melodia resta in mente",
+    "nl": "Waarom melodieën blijven hangen",
     "pl": "Dlaczego melodie wpadają w ucho",
     "tr": "Melodiler Neden Akılda Kalır?",
     "uk": "Чому мелодії запам’ятовуються",
     "ur": "دھنیں کان میں کیوں بس جاتی ہیں",
-    "ar": "لماذا تعلق الألحان في الذهن"
+    "ar": "لماذا تعلق الألحان في الذهن",
+    sv: "Varför melodier fastnar i örat"
   }),
   sec1Title: text({
     "de": "Was eine unvergessliche Melodie ausmacht",
@@ -32,11 +36,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Ce qui rend une mélodie inoubliable",
     "es": "Qué hace inolvidable a una melodía",
     "it": "Cosa rende indimenticabile una melodia",
+    "nl": "Wat een melodie onvergetelijk maakt",
     "pl": "Co sprawia, że melodia zostaje w pamięci",
     "tr": "Unutulmaz Bir Melodiyi Ne Yaratır?",
     "uk": "Що робить мелодію незабутньою",
     "ur": "ایک یادگار دھن کیسے بنتی ہے",
-    "ar": "ما الذي يجعل اللحن لا يُنسى"
+    "ar": "ما الذي يجعل اللحن لا يُنسى",
+    sv: "Vad som gör en melodi oförglömlig"
   }),
   sec1Lead: text({
     "de": "Die stärksten Melodien der Musikgeschichte klingen mühelos singbar – und das ist kein Zufall. Sie folgen einem einfachen Gleichgewicht aus <strong>ruhigen Tonschritten</strong> (Sekunden) und wenigen, gezielten <strong>Sprüngen</strong> als emotionalem Ausrufezeichen:",
@@ -44,11 +50,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Les plus grandes mélodies semblent faciles à chanter — et ce n’est jamais un hasard. Elles équilibrent des <strong>mouvements conjoints</strong> (secondes) avec quelques <strong>sauts ciblés</strong> comme points d’exclamation :",
     "es": "Las mejores melodías parecen fáciles de cantar — y no es casualidad. Combinan <strong>movimientos por grados conjuntos</strong> (segundas) con unos pocos <strong>saltos</strong> bien colocados como signos de exclamación:",
     "it": "Le melodie più grandi sembrano facilissime da cantare — e non è un caso. Equilibrano <strong>movimenti per gradi congiunti</strong> (seconde) con pochi <strong>salti</strong> mirati come punti esclamativi:",
+    "nl": "De sterkste melodieën uit de muziekgeschiedenis klinken moeiteloos zingbaar — en dat is geen toeval. Ze combineren <strong>rustige stapsgewijze bewegingen</strong> (secunden) met een paar gerichte <strong>sprongen</strong> als emotioneel uitroepteken:",
     "pl": "Najlepsze melodie brzmią tak, jakby same chciały się zaśpiewać — i nie jest to przypadek. Łączą <strong>płynny ruch sekundowy</strong> (krok po kroku) z kilkoma celnymi <strong>skokami</strong> jak wykrzykniki:",
     "tr": "Müzik tarihinin en güçlü melodileri zahmetsizce söylenebilir — bu tesadüf değildir. <strong>Yanaşık adımlar</strong> (ikililer) ile duygusal ünlem işareti olan birkaç hedef odaklı <strong>atlayış</strong> arasında denge kurarlar:",
     "uk": "Найсильніші мелодії в історії музики звучать легко й співучо — і це не випадковість. Вони тримаються на простому балансі між <strong>плавними кроками</strong> (секундами) та кількома влучними <strong>стрибками</strong> як емоційним знаком оклику:",
     "ur": "موسیقی کی تاریخ کی سب سے مضبوط دھنیں بڑی آسانی سے گائی جا سکتی ہیں — اور یہ محض اتفاق نہیں۔ وہ <strong>ہموار قدموں</strong> (سیکنڈز) اور چند نپے تلے <strong>چھلانگوں</strong> (لیپس) کے سادہ توازن پر چلتی ہیں:",
-    "ar": "أقوى الألحان في تاريخ الموسيقى تبدو سهلة الغناء بطبيعتها — وليس ذلك مصادفة. إنها تقوم على توازن بسيط بين <strong>الخطوات الهادئة</strong> (الثواني) وبضع <strong>قفزات مدروسة</strong> كعلامة تعجّب عاطفية:"
+    "ar": "أقوى الألحان في تاريخ الموسيقى تبدو سهلة الغناء بطبيعتها — وليس ذلك مصادفة. إنها تقوم على توازن بسيط بين <strong>الخطوات الهادئة</strong> (الثواني) وبضع <strong>قفزات مدروسة</strong> كعلامة تعجّب عاطفية:",
+    sv: "Musikhistoriens största melodier känns självklara att sjunga, och det är ingen slump. De balanserar <strong>mjuka steg</strong> (sekunder) med några få välplacerade <strong>språng</strong> som känslomässiga utropstecken:"
   }),
   sec1LeftTitle: text({
     "de": "Schritte tragen den Fluss",
@@ -56,11 +64,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Les pas portent la fluidité",
     "es": "Los pasos dan fluidez",
     "it": "I passi creano scorrevolezza",
+    "nl": "Stappen dragen de stroom",
     "pl": "Kroki niosą płynność",
     "tr": "Adımlar Akışı Taşır",
     "uk": "Кроки створюють плинність",
     "ur": "قدم روانی پیدا کرتے ہیں",
-    "ar": "الخطوات تصنع الانسيابية"
+    "ar": "الخطوات تصنع الانسيابية",
+    sv: "Stegen bär flödet"
   }),
   sec1LeftText: text({
     "de": "Bewegt sich eine Melodie überwiegend stufenweise (z. B. <code>Do – Re – Mi – Fa – Sol</code>), folgt das Ohr ihr mühelos wie einem gesprochenen Satz. Schritte erzeugen Nähe und Sanglichkeit.",
@@ -68,11 +78,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Quand une mélodie avance surtout note à note (ex. <code>Do – Ré – Mi – Fa – Sol</code>), l’oreille la suit naturellement comme une phrase parlée. Les degrés conjoints créent proximité et naturel.",
     "es": "Cuando una melodía avanza sobre todo nota a nota (p. ej. <code>Do – Re – Mi – Fa – Sol</code>), el oído la sigue sin esfuerzo como el habla natural. Los pasos aportan cercanía y cantabilidad.",
     "it": "Quando una melodia procede soprattutto nota per nota (es. <code>Do – Re – Mi – Fa – Sol</code>), l’orecchio la segue come un discorso naturale. I passi danno calore e cantabilità.",
+    "nl": "Wanneer een melodie vooral stapsgewijs beweegt (bijv. <code>Do – Re – Mi – Fa – Sol</code>), volgt het oor haar moeiteloos als een gesproken zin. Stappen geven warmte en zingbaarheid.",
     "pl": "Gdy melodia porusza się głównie po sąsiednich stopniach (np. <code>Do – Re – Mi – Fa – Sol</code>), ucho podąża za nią naturalnie jak za mową. Kroki dają śpiewność i bliskość.",
     "tr": "Bir melodi çoğunlukla komşu seslerle ilerlediğinde (örn. <code>Do – Re – Mi – Fa – Sol</code>), kulak onu doğal bir konuşma gibi kolayca izler. Adımlar sıcaklık ve söylenebilirlik verir.",
     "uk": "Коли мелодія рухається переважно поступенно (напр. <code>Do – Re – Mi – Fa – Sol</code>), вухо сприймає її так само природно, як живу мову. Кроки дарують близькість і співучість.",
     "ur": "جب دھن زیادہ تر قدم بہ قدم چلے (مثلاً <code dir=\"ltr\">Do – Re – Mi – Fa – Sol</code>)، تو کان اسے بول چال کے جملے کی طرح آسانی سے پکڑ لیتا ہے۔ قدم اپنائیت اور گانے کی سہولت دیتے ہیں۔",
-    "ar": "عندما يتحرك اللحن غالباً خطوةً تلو خطوة (مثل <code dir=\"ltr\">Do – Re – Mi – Fa – Sol</code>)، تتابعه الأذن بسلاسة كجملة منطوقة. الخطوات تمنح القرب وسلاسة الغناء."
+    "ar": "عندما يتحرك اللحن غالباً خطوةً تلو خطوة (مثل <code dir=\"ltr\">Do – Re – Mi – Fa – Sol</code>)، تتابعه الأذن بسلاسة كجملة منطوقة. الخطوات تمنح القرب وسلاسة الغناء.",
+    sv: "När en melodi mest rör sig stegvis (t.ex. <code>Do – Re – Mi – Fa – Sol</code>) följer örat med lika lätt som i vanligt tal. Steg ger värme och sångbarhet."
   }),
   sec1RightTitle: text({
     "de": "Sprünge setzen Höhepunkte",
@@ -80,11 +92,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Les sauts créent l’émotion",
     "es": "Los saltos marcan clímax",
     "it": "I salti accendono l’emozione",
+    "nl": "Sprongen zorgen voor hoogtepunten",
     "pl": "Skoki tworzą emocje",
     "tr": "Atlayışlar Doruk Yaratır",
     "uk": "Стрибки ставлять вершини",
     "ur": "چھلانگیں عروج بناتی ہیں",
-    "ar": "القفزات ترفع الذروة"
+    "ar": "القفزات ترفع الذروة",
+    sv: "Sprången skapar höjdpunkter"
   }),
   sec1RightText: text({
     "de": "Ein großer Sprung nach oben (Quarte, Quinte, Sexte oder Oktave) öffnet plötzlich den Raum und sorgt für Gänsehaut – besonders wirkungsvoll, wenn die Melodie danach <strong>stufenweise in Gegenrichtung</strong> wieder ausgleicht.",
@@ -92,11 +106,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Un grand saut vers l’aigu (quarte, quinte, sixte ou octave) ouvre brusquement l’espace — encore plus saisissant lorsqu’il est suivi d’un <strong>retour conjoint en sens inverse</strong>.",
     "es": "Un salto amplio ascendente (4.ª, 5.ª, 6.ª u octava) abre de golpe el horizonte emocional — sobre todo si después la línea <strong>compensa bajando por grados conjuntos</strong>.",
     "it": "Un ampio salto verso l’alto (4ª, 5ª, 6ª o ottava) apre subito l’orizzonte — ancora più efficace se poi la linea <strong>compensa scendendo per gradi congiunti</strong>.",
+    "nl": "Een grote sprong omhoog (kwart, kwint, sext of octaaf) opent ineens de ruimte en geeft kippenvel — vooral als de melodie daarna <strong>stapsgewijs in tegengestelde richting</strong> weer in balans komt.",
     "pl": "Duży skok w górę (kwarta, kwinta, seksta lub oktawa) nagle otwiera przestrzeń — szczególnie mocno działa, gdy po nim następuje <strong>spokojny powrót krokami w przeciwną stronę</strong>.",
     "tr": "Yukarı doğru geniş bir atlayış (4’lü, 5’li, 6’lı veya oktav) bir anda alanı açar — özellikle sonrasında <strong>ters yönde yanaşık adımlarla dengelendiğinde</strong> çok etkileyicidir.",
     "uk": "Широкий стрибок угору (кварта, квінта, секста чи октава) раптово відкриває простір і викликає мурашки — особливо виразно, якщо після нього мелодія <strong>поступенно повертається у зворотному напрямку</strong>.",
     "ur": "اوپر کی طرف ایک بڑی چھلانگ (فورتھ، ففتھ، سکستھ یا آکٹیو) اچانک فضا کھول دیتی ہے اور رونگٹے کھڑے کر دیتی ہے — خاص طور پر جب دھن اس کے بعد <strong>مخالف سمت میں قدم بہ قدم</strong> توازن بحال کرے۔",
-    "ar": "قفزة واسعة إلى الأعلى (رابعة أو خامسة أو سادسة أو أوكتاف) تفتح الفضاء فجأة وتثير القشعريرة — ويكون أثرها أقوى حين يعوّضها اللحن بعدها <strong>بخطوات هابطة في الاتجاه المعاكس</strong>."
+    "ar": "قفزة واسعة إلى الأعلى (رابعة أو خامسة أو سادسة أو أوكتاف) تفتح الفضاء فجأة وتثير القشعريرة — ويكون أثرها أقوى حين يعوّضها اللحن بعدها <strong>بخطوات هابطة في الاتجاه المعاكس</strong>.",
+    sv: "Ett stort språng uppåt (kvart, kvint, sext eller oktav) öppnar plötsligt himlen och ger gåshud, särskilt när melodin sedan <strong>balanseras med steg åt andra hållet</strong>."
   }),
   sec1Contours: text({
     "de": "<strong>Die 4 klassischen Melodiekonturen:</strong> <em>Bogen</em> (steigt zum Höhepunkt und fällt ruhig ab – der Evergreen), <em>Welle</em> (pendelt sanft auf und ab), <em>Aufstieg</em> (baut Spannung zum Refrain auf) und <em>Abstieg</em> (seufzend, entspannend).",
@@ -104,11 +120,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "<strong>Les 4 grands contours mélodiques :</strong> <em>Arche</em> (monte vers un sommet puis redescend calmement), <em>Vague</em> (ondule en douceur), <em>Ascension</em> (fait monter la tension) et <em>Descente</em> (soupir, détente).",
     "es": "<strong>Los 4 contornos melódicos clásicos:</strong> <em>Arco</em> (sube al punto álgido y desciende en calma), <em>Ola</em> (ondula suavemente), <em>Ascenso</em> (acumula tensión) y <em>Descenso</em> (suspiro, relajación).",
     "it": "<strong>I 4 profili melodici classici:</strong> <em>Arco</em> (sale a un apice e ridiscende sereno), <em>Onda</em> (ondula dolcemente), <em>Ascesa</em> (accumula tensione) e <em>Discesa</em> (sospiro, distensione).",
+    "nl": "<strong>De 4 klassieke melodiecontouren:</strong> <em>Boog</em> (stijgt naar een hoogtepunt en daalt rustig af — de tijdloze klassieker), <em>Golf</em> (deint zacht op en neer), <em>Stijgend</em> (bouwt spanning op naar het refrein) en <em>Dalend</em> (zuchtend, ontspannend).",
     "pl": "<strong>4 klasyczne kontury melodyczne:</strong> <em>Łuk</em> (wznosi się do punktu kulminacyjnego i łagodnie opada), <em>Fala</em> (kołysze się miękko), <em>Wznoszący</em> (buduje napięcie) i <em>Opadający</em> (westchnienie, odprężenie).",
     "tr": "<strong>4 Klasik Melodi Konturu:</strong> <em>Kemer</em> (doruğa çıkıp sakin iner — zamansız klasik), <em>Dalga</em> (yumuşak salınır), <em>Yükseliş</em> (gerilim biriktirir) ve <em>İniş</em> (iç çekiş, rahatlama).",
     "uk": "<strong>4 класичні контури мелодії:</strong> <em>Арка</em> (підіймається до кульмінації й спокійно спадає — вічна класика), <em>Хвиля</em> (м’яко гойдається вгору-вниз), <em>Підйом</em> (нагнітає напругу перед приспівом) і <em>Спад</em> (зітхаючий, заспокійливий).",
     "ur": "<strong>دھن کے 4 کلاسیکی خاکے (Contours):</strong> <em>قوس (Arch)</em> (عروج تک اٹھ کر نرمی سے اترتی ہے — سدا بہار انداز)، <em>لہر (Wave)</em> (نرمی سے اوپر نیچے جھولتی ہے)، <em>چڑھائی (Ascent)</em> (کورس سے پہلے جوش بڑھاتی ہے) اور <em>اترائی (Descent)</em> (پرسکون اور ٹھہراؤ بھری)۔",
-    "ar": "<strong>الخطوط اللحنية الأربعة الكلاسيكية:</strong> <em>القوس (Arch)</em> (يصعد إلى الذروة ثم يهبط بهدوء — الشكل الخالد)، <em>الموجة (Wave)</em> (يتأرجح بلطف صعوداً وهبوطاً)، <em>الصعود (Ascent)</em> (يبني التوتر قبل اللازمة) و<em>الهبوط (Descent)</em> (مريح كالتنهيدة)."
+    "ar": "<strong>الخطوط اللحنية الأربعة الكلاسيكية:</strong> <em>القوس (Arch)</em> (يصعد إلى الذروة ثم يهبط بهدوء — الشكل الخالد)، <em>الموجة (Wave)</em> (يتأرجح بلطف صعوداً وهبوطاً)، <em>الصعود (Ascent)</em> (يبني التوتر قبل اللازمة) و<em>الهبوط (Descent)</em> (مريح كالتنهيدة).",
+    sv: "<strong>De 4 klassiska melodikonturerna:</strong> <em>båge</em> (stiger till en topp och sjunker lugnt, den tidlösa klassikern), <em>våg</em> (böljar mjukt), <em>stigande</em> (bygger energi in i refrängen) och <em>fallande</em> (suckande, förlösande)."
   }),
   sec1BtnStepwise: text({
     "de": "▶ Singbare Bogen-Melodie (Schritte + gezielter Sprung)",
@@ -116,11 +134,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Mélodie en arche chantante (pas + saut équilibré)",
     "es": "▶ Melodía en arco cantable (pasos + salto equilibrado)",
     "it": "▶ Melodia ad arco cantabile (passi + salto equilibrato)",
+    "nl": "▶ Zingbare boogmelodie (stappen + gerichte sprong)",
     "pl": "▶ Śpiewna melodia łukowa (kroki + wyważony skok)",
     "tr": "▶ Söylenebilir Kemer Melodisi (adım + dengeli atlayış)",
     "uk": "▶ Співуча аркова мелодія (кроки + влучний стрибок)",
     "ur": "▶ گانے کے قابل قوسی دھن (قدم + نپی تلی چھلانگ)",
-    "ar": "▶ لحن قوسي سهل الغناء (خطوات + قفزة مدروسة)"
+    "ar": "▶ لحن قوسي سهل الغناء (خطوات + قفزة مدروسة)",
+    sv: "▶ Sångbar bågmelodi (steg + balanserat språng)"
   }),
   sec1BtnJumpy: text({
     "de": "▶ Kontrast: Nur weite Sprünge (unruhig & schwer zu merken)",
@@ -128,11 +148,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Contraste : uniquement de grands sauts (instable)",
     "es": "▶ Contraste: solo saltos amplios (inquieta y difícil)",
     "it": "▶ Contrasto: solo salti ampi (inquieta e difficile)",
+    "nl": "▶ Contrast: alleen wijde sprongen (onrustig & moeilijk te onthouden)",
     "pl": "▶ Kontrast: same duże skoki (niespokojna i trudna)",
     "tr": "▶ Karşıtlık: Sadece Geniş Atlayışlar (huzursuz & zor)",
     "uk": "▶ Контраст: лише широкі стрибки (неспокійно й важко запам’ятати)",
     "ur": "▶ موازنہ: صرف بڑی چھلانگیں (بے چین اور یاد رکھنے میں مشکل)",
-    "ar": "▶ مقارنة: قفزات واسعة فقط (مضطرب ويصعب تذكّره)"
+    "ar": "▶ مقارنة: قفزات واسعة فقط (مضطرب ويصعب تذكّره)",
+    sv: "▶ Kontrast: bara stora språng (orolig & svår att minnas)"
   }),
   sec2Tag: text({
     "de": "2. Motiv, Variation & Sequenz",
@@ -140,11 +162,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "2. Motif, Variation & Marche harmonique",
     "es": "2. Motivo, Variación y Secuencia",
     "it": "2. Motivo, Variazione e Progressione",
+    "nl": "2. Motief, variatie & sequens",
     "pl": "2. Motyw, Wariacja i Sekwencja",
     "tr": "2. Motif, Varyasyon & Sekans",
     "uk": "2. Мотив, Варіація та Секвенція",
     "ur": "2. موٹِف، تبدیلی اور سیکوئنس",
-    "ar": "2. الفكرة اللحنية والتنويع والتتابع"
+    "ar": "2. الفكرة اللحنية والتنويع والتتابع",
+    sv: "2. Motiv, variation & sekvens"
   }),
   sec2Chip: text({
     "de": "Aus 3 Tönen wird ein Song",
@@ -152,11 +176,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "3 notes font une chanson",
     "es": "3 notas crean una canción",
     "it": "Da 3 note nasce una canzone",
+    "nl": "Uit 3 tonen ontstaat een song",
     "pl": "Z 3 dźwięków powstaje piosenka",
     "tr": "3 Notadan Bir Şarkı Doğar",
     "uk": "Із 3 нот народжується пісня",
     "ur": "3 سروں سے پورا گانا",
-    "ar": "من 3 نغمات تولد أغنية"
+    "ar": "من 3 نغمات تولد أغنية",
+    sv: "3 toner blir en låt"
   }),
   sec2Title: text({
     "de": "Wiederholung mit kleiner Änderung: Das Geheimnis von Ohrwürmern",
@@ -164,11 +190,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Répéter avec une petite nuance : le secret des airs entêtants",
     "es": "Repetir con un pequeño giro: el secreto de los temas pegadizos",
     "it": "Ripetere con una piccola svolta: il segreto dei tormentoni",
+    "nl": "Herhaling met een kleine variatie: het geheim achter oorwurmen",
     "pl": "Powtórzenie z małą zmianą: sekret przebojowych melodii",
     "tr": "Küçük Değişimle Tekrar: Akılda Kalan Ezgilerin Sırrı",
     "uk": "Повтор із маленькою зміною: секрет мелодій, які крутяться в голові",
     "ur": "ہلکی سی تبدیلی کے ساتھ تکرار: یادگار دھن کا راز",
-    "ar": "التكرار مع تغيير صغير: سرّ الألحان الجذّابة"
+    "ar": "التكرار مع تغيير صغير: سرّ الألحان الجذّابة",
+    sv: "Upprepning med en twist: hemligheten bakom öronmaskar"
   }),
   sec2Lead: text({
     "de": "Ein <strong>Motiv</strong> ist die kleinste erkennbare musikalische Idee – oft nur 3 bis 5 Töne mit einem griffigen Rhythmus (denke an das legendäre <em>Ta-ta-ta-taaa</em> aus Beethovens 5. Sinfonie). Gute Melodien werfen nicht alle zwei Takte neue Ideen in den Raum, sondern <strong>entwickeln ein einziges Motiv</strong> weiter:",
@@ -176,11 +204,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Un <strong>motif</strong> est la plus petite cellule reconnaissable — souvent 3 à 5 notes au rythme marquant (comme le célèbre <em>ta-ta-ta-taaa</em> de Beethoven). Une bonne mélodie <strong>développe un seul motif</strong> plutôt que d’empiler des idées sans lien :",
     "es": "Un <strong>motivo</strong> es la célula musical mínima reconocible — a menudo solo 3 a 5 notas con un ritmo claro (como el célebre <em>ta-ta-ta-taaa</em> de Beethoven). Las buenas melodías <strong>desarrollan un único motivo</strong>:",
     "it": "Un <strong>motivo</strong> è la più piccola cellula riconoscibile — spesso solo 3–5 note con un ritmo incisivo (come il celebre <em>ta-ta-ta-taaa</em> di Beethoven). Le grandi melodie <strong>sviluppano un solo motivo</strong>:",
+    "nl": "Een <strong>motief</strong> is het kleinste herkenbare muzikale idee — vaak slechts 3 tot 5 noten met een pakkend ritme (denk aan het beroemde <em>ta-ta-ta-taaa</em> uit Beethovens 5e symfonie). Sterke melodieën strooien niet om de twee maten met nieuwe ideeën, maar <strong>ontwikkelen één sterk motief</strong> verder:",
     "pl": "<strong>Motyw</strong> to najmniejsza rozpoznawalna komórka muzyczna — często tylko 3–5 dźwięków z wyrazistym rytmem (jak słynne <em>ta-ta-ta-taaa</em> Beethovena). Dobre melodie <strong>rozwijają jeden silny motyw</strong>:",
     "tr": "<strong>Motif</strong>, tanınabilen en küçük müzikal çekirdektir — çoğu zaman akılda kalıcı ritimli 3–5 nota (Beethoven’ın ünlü <em>da-da-da-daaa</em> motifi gibi). İyi melodiler <strong>tek bir güçlü motifi geliştirir</strong>:",
     "uk": "<strong>Мотив</strong> — це найменша впізнавана музична ідея, часто всього з 3–5 нот із чітким ритмом (згадайте легендарне <em>Та-та-та-тааа</em> з 5-ї симфонії Бетховена). Вдалі мелодії не вигадують нову ідею кожні два такти, а <strong>розвивають один мотив</strong>:",
     "ur": "<strong>موٹِف (Motif)</strong> موسیقی کا سب سے چھوٹا قابلِ شناخت خیال ہے — اکثر صرف 3 سے 5 سر اور ایک جاندار تال (بیتھوون کی پانچویں سمفنی کا مشہور <em>تا-تا-تا-تاااا</em> یاد کریں)۔ عمدہ دھنیں ہر دو بار کے بعد نیا خیال نہیں پھینکتیں بلکہ <strong>ایک ہی موٹِف کو آگے بڑھاتی ہیں</strong>:",
-    "ar": "<strong>الفكرة اللحنية (Motif)</strong> هي أصغر وحدة موسيقية مميّزة — غالباً من 3 إلى 5 نغمات بإيقاع لافت (تذكّر <em>تا-تا-تا-تاااا</em> الشهيرة في السيمفونية الخامسة لبيتهوفن). الألحان الجيدة لا ترمي فكرة جديدة كل مازورتين، بل <strong>تطوّر فكرة واحدة</strong>:"
+    "ar": "<strong>الفكرة اللحنية (Motif)</strong> هي أصغر وحدة موسيقية مميّزة — غالباً من 3 إلى 5 نغمات بإيقاع لافت (تذكّر <em>تا-تا-تا-تاااا</em> الشهيرة في السيمفونية الخامسة لبيتهوفن). الألحان الجيدة لا ترمي فكرة جديدة كل مازورتين، بل <strong>تطوّر فكرة واحدة</strong>:",
+    sv: "Ett <strong>motiv</strong> är det minsta igenkännbara musikaliska fröet, ofta bara 3 till 5 toner med en slagkraftig rytm (tänk på Beethovens berömda <em>da-da-da-daaa</em>). Bra melodier kastar inte in helt nya idéer varannan takt, de <strong>utvecklar ett enda starkt motiv</strong>:"
   }),
   sec2Items: [
     text({
@@ -189,11 +219,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Répétition fidèle :</strong> L’oreille adore reconnaître. Faire entendre un motif deux fois l’ancre immédiatement en mémoire.",
       "es": "<strong>Repetición literal:</strong> Al oído le encanta reconocer. Escuchar un motivo dos veces lo graba de inmediato en la memoria.",
       "it": "<strong>Ripetizione fedele:</strong> L’orecchio ama riconoscere. Ripetere un motivo due volte lo fissa subito nella memoria.",
+      "nl": "<strong>Letterlijke herhaling:</strong> Het oor houdt van herkenning! Een motief twee keer laten klinken zet het meteen vast in het geheugen.",
       "pl": "<strong>Dosłowne powtórzenie:</strong> Ucho kocha rozpoznawalność. Dwukrotne powtórzenie motywu od razu zakotwicza go w pamięci.",
       "tr": "<strong>Birebir Tekrar:</strong> Kulak tanımayı sever. Bir motifi iki kez duymak onu hemen hafızaya kazır.",
       "uk": "<strong>Точний повтор:</strong> Вухо любить упізнавання! Якщо провести мотив двічі, він миттєво закріплюється в пам’яті.",
       "ur": "<strong>ہوبہو تکرار:</strong> کان پہچان کو پسند کرتا ہے! ایک موٹِف کو دو بار سنانے سے وہ فوراً ذہن میں بیٹھ جاتا ہے۔",
-      "ar": "<strong>التكرار الحرفي:</strong> الأذن تعشق الألفة! سماع الفكرة اللحنية مرتين يرسّخها فوراً في الذاكرة."
+      "ar": "<strong>التكرار الحرفي:</strong> الأذن تعشق الألفة! سماع الفكرة اللحنية مرتين يرسّخها فوراً في الذاكرة.",
+      sv: "<strong>Exakt upprepning:</strong> Örat älskar att känna igen. Hör det ett motiv två gånger fastnar det direkt i minnet."
     }),
     text({
       "de": "<strong>Sequenz (Stufenweise Versetzung):</strong> Dasselbe Motiv wandert eine Tonstufe höher oder tiefer weiter (z. B. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). So entsteht Vorwärtsdrang bei maximaler Vertrautheit.",
@@ -201,11 +233,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Séquence (marche) :</strong> Le même motif se décale d’un degré vers le haut ou le bas (ex. <code>Do–Ré–Mi</code> → <code>Ré–Mi–Fa</code> → <code>Mi–Fa–Sol</code>), créant de l’élan tout en restant familier.",
       "es": "<strong>Secuencia (progresión):</strong> El mismo motivo sube o baja grado a grado (p. ej. <code>Do–Re–Mi</code> → <code>Re–Mi–Fa</code> → <code>Mi–Fa–Sol</code>), generando impulso sin perder familiaridad.",
       "it": "<strong>Progressione (sequenza):</strong> Lo stesso motivo sale o scende di un grado alla volta (es. <code>Do–Re–Mi</code> → <code>Re–Mi–Fa</code> → <code>Mi–Fa–Sol</code>), creando slancio con massima familiarità.",
+      "nl": "<strong>Sequens (stapsgewijze verschuiving):</strong> Hetzelfde motief stijgt of daalt telkens een trapje (bijv. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). Zo ontstaat voorwaartse stuwkracht met directe herkenbaarheid.",
       "pl": "<strong>Sekwencja (progresja):</strong> Ten sam motyw wędruje o stopień wyżej lub niżej (np. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>), dając pęd przy pełnej swojskości.",
       "tr": "<strong>Sekans (Basamaklı Kaydırma):</strong> Aynı motif bir derece yukarı ya da aşağı taşınır (örn. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>); hem tanıdık kalır hem ileri iter.",
       "uk": "<strong>Секвенція (зсув по щаблях):</strong> Той самий мотив переноситься на щабель вище або нижче (напр. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). Це створює рух уперед при максимальній знайомості.",
       "ur": "<strong>سیکوئنس (درجہ وار منتقلی):</strong> وہی موٹِف ایک درجہ اوپر یا نیچے منتقل ہو جاتا ہے (مثلاً <code dir=\"ltr\">C–D–E → D–E–F → E–F–G</code>)۔ اس سے مانوسیت کے ساتھ آگے بڑھنے کی روانی آتی ہے۔",
-      "ar": "<strong>التتابع (Sequence):</strong> تنتقل الفكرة نفسها درجةً أعلى أو أدنى (مثل <code dir=\"ltr\">C–D–E → D–E–F → E–F–G</code>)، فتخلق اندفاعاً للأمام مع أقصى قدر من الألفة."
+      "ar": "<strong>التتابع (Sequence):</strong> تنتقل الفكرة نفسها درجةً أعلى أو أدنى (مثل <code dir=\"ltr\">C–D–E → D–E–F → E–F–G</code>)، فتخلق اندفاعاً للأمام مع أقصى قدر من الألفة.",
+      sv: "<strong>Sekvens (stegvis förflyttning):</strong> Samma motiv klättrar uppåt eller nedåt steg för steg (t.ex. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). Det ger framåtdrag och känns ändå välbekant direkt."
     }),
     text({
       "de": "<strong>Rhythmische Variation:</strong> Dieselben Töne mit neuem Rhythmus (Synkope, Punktierung oder Pause) klingen sofort frisch, bleiben aber verwandt.",
@@ -213,11 +247,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Variation rythmique :</strong> Les mêmes hauteurs avec un rythme neuf (syncope, note pointée ou silence) sonnent fraîches tout en restant parentes.",
       "es": "<strong>Variación rítmica:</strong> Las mismas notas con un ritmo nuevo (síncopa, puntillo o silencio) suenan frescas manteniendo el parentesco.",
       "it": "<strong>Variazione ritmica:</strong> Le stesse altezze con un ritmo nuovo (sincope, punto o pausa) suonano fresche pur restando familiari.",
+      "nl": "<strong>Ritmische variatie:</strong> Dezelfde tonen met een nieuw ritme (syncope, gepuncteerde noot of rust) klinken meteen fris, maar blijven toch vertrouwd.",
       "pl": "<strong>Wariacja rytmiczna:</strong> Te same dźwięki w nowym rytmie (synkopa, kropka lub pauza) brzmią świeżo, a wciąż są spokrewnione.",
       "tr": "<strong>Ritmik Varyasyon:</strong> Aynı notalar yeni bir ritimle (senkop, noktalı nota veya es) taze duyulur ama bağı koparmaz.",
       "uk": "<strong>Ритмічна варіація:</strong> Ті самі ноти з новим ритмом (синкопа, пунктир чи пауза) одразу звучать свіжо, але лишаються спорідненими.",
       "ur": "<strong>تال کی تبدیلی (Rhythmic Variation):</strong> وہی سر نئے تال (سنکوپیشن، ڈاٹڈ نوٹ یا وقفے) کے ساتھ فوراً تازہ لگتے ہیں مگر رشتہ برقرار رہتا ہے۔",
-      "ar": "<strong>التنويع الإيقاعي:</strong> النغمات نفسها بإيقاع جديد (سنكوب أو نغمة منقوطة أو سكتة) تبدو منتعشة فوراً مع بقائها قريبة ومألوفة."
+      "ar": "<strong>التنويع الإيقاعي:</strong> النغمات نفسها بإيقاع جديد (سنكوب أو نغمة منقوطة أو سكتة) تبدو منتعشة فوراً مع بقائها قريبة ومألوفة.",
+      sv: "<strong>Rytmisk variation:</strong> Exakt samma toner med en ny rytm (synkop, punkterad not eller paus) låter fräscht men hänger ändå ihop."
     }),
     text({
       "de": "<strong>Höhepunkt (Climax):</strong> Beim dritten Anlauf bricht die Melodie aus dem Muster aus und erreicht ihren höchsten oder ausdrucksstärksten Ton.",
@@ -225,11 +261,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Point culminant (Climax) :</strong> Au troisième élan, la mélodie brise le schéma pour atteindre sa note la plus haute ou la plus expressive.",
       "es": "<strong>Clímax:</strong> En el tercer intento, la melodía rompe el patrón y alcanza su nota más alta o expresiva.",
       "it": "<strong>Climax:</strong> Al terzo slancio la melodia rompe lo schema e tocca la sua nota più alta o espressiva.",
+      "nl": "<strong>Climax (hoogtepunt):</strong> Bij de derde poging breekt de melodie uit het patroon en bereikt haar hoogste of meest expressieve toon.",
       "pl": "<strong>Kulminacja (Climax):</strong> Przy trzecim powtórzeniu melodia przełamuje schemat i sięga najwyższego lub najbardziej wyrazistego dźwięku.",
       "tr": "<strong>Doruk (Climax):</strong> Üçüncü tekrarda melodi kalıbı kırar ve en tiz veya en duygulu notasına ulaşır.",
       "uk": "<strong>Кульмінація (Climax):</strong> На третій спробі мелодія виходить за межі шаблону й досягає своєї найвищої або найвиразнішої ноти.",
       "ur": "<strong>عروج (Climax):</strong> تیسری کوشش پر دھن پیٹرن توڑ کر اپنے سب سے اونچے یا سب سے پُراثر سر تک پہنچ جاتی ہے۔",
-      "ar": "<strong>الذروة (Climax):</strong> في المحاولة الثالثة يكسر اللحن النمط ليصل إلى أعلى أو أكثر نغماته تعبيراً."
+      "ar": "<strong>الذروة (Climax):</strong> في المحاولة الثالثة يكسر اللحن النمط ليصل إلى أعلى أو أكثر نغماته تعبيراً.",
+      sv: "<strong>Höjdpunkt (klimax):</strong> Den tredje gången bryter melodin mönstret och når sin högsta eller mest uttrycksfulla topp."
     })
   ],
   sec2BtnSeq: text({
@@ -238,11 +276,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Séquence mélodique (même motif qui monte)",
     "es": "▶ Secuencia melódica (el mismo motivo asciende)",
     "it": "▶ Progressione melodica (lo stesso motivo sale)",
+    "nl": "▶ Motiefsequens (zelfde motief stijgt stap voor stap)",
     "pl": "▶ Sekwencja motywiczna (ta sama figura wspina się w górę)",
     "tr": "▶ Melodik Sekans (aynı motif basamakla yükseliyor)",
     "uk": "▶ Секвенція мотиву (та сама фігура підіймається вгору)",
     "ur": "▶ موٹِف سیکوئنس (ایک ہی شکل اوپر چڑھتی ہوئی)",
-    "ar": "▶ تتابع لحني (الشكل نفسه يصعد تدريجياً)"
+    "ar": "▶ تتابع لحني (الشكل نفسه يصعد تدريجياً)",
+    sv: "▶ Melodisk sekvens (samma motiv klättrar stegvis)"
   }),
   sec2BtnVar: text({
     "de": "▶ Motiv + rhythmische Variation (gleiche Töne, neuer Groove)",
@@ -250,11 +290,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Motif + variation rythmique (mêmes notes, autre groove)",
     "es": "▶ Motivo + variación rítmica (mismas notas, otro groove)",
     "it": "▶ Motivo + variazione ritmica (stesse note, nuovo groove)",
+    "nl": "▶ Motief + ritmische variatie (zelfde noten, nieuwe groove)",
     "pl": "▶ Motyw + wariacja rytmiczna (te same dźwięki, nowy groove)",
     "tr": "▶ Motif + Ritmik Varyasyon (aynı notalar, yeni groove)",
     "uk": "▶ Мотив + ритмічна варіація (ті самі ноти, новий грув)",
     "ur": "▶ موٹِف + تال کی تبدیلی (وہی سر، نیا گروو)",
-    "ar": "▶ فكرة لحنية + تنويع إيقاعي (النغمات نفسها بإيقاع جديد)"
+    "ar": "▶ فكرة لحنية + تنويع إيقاعي (النغمات نفسها بإيقاع جديد)",
+    sv: "▶ Motiv + rytmisk variation (samma toner, nytt groove)"
   }),
   sec3Tag: text({
     "de": "3. Phrasierung & Frage–Antwort",
@@ -262,11 +304,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "3. Phrasé & Question–Réponse",
     "es": "3. Fraseo y Pregunta–Respuesta",
     "it": "3. Fraseggio e Domanda–Risposta",
+    "nl": "3. Frasering & vraag–antwoord",
     "pl": "3. Frazowanie i Pytanie–Odpowiedź",
     "tr": "3. Cümleleme & Soru–Cevap",
     "uk": "3. Фразування й Питання–Відповідь",
     "ur": "3. فریزنگ اور سوال–جواب",
-    "ar": "3. الصياغة والسؤال والجواب"
+    "ar": "3. الصياغة والسؤال والجواب",
+    sv: "3. Frasering & fråga–svar"
   }),
   sec3Chip: text({
     "de": "Vordersatz • Nachsatz • Atem",
@@ -274,11 +318,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Antécédent • Conséquent • Respiration",
     "es": "Antecedente • Consecuente • Respiro",
     "it": "Antecedente • Conseguente • Respiro",
+    "nl": "Voorzin • Nazin • Adem",
     "pl": "Poprzednik • Następnik • Oddech",
     "tr": "Ön Cümle • Art Cümle • Nefes",
     "uk": "Антецедент • Консеквент • Дихання",
     "ur": "سوالیہ جملہ • جوابی جملہ • سانس",
-    "ar": "جملة أولى • جملة ثانية • تنفّس"
+    "ar": "جملة أولى • جملة ثانية • تنفّس",
+    sv: "Försats • eftersats • andning"
   }),
   sec3Title: text({
     "de": "Satzzeichen der Musik: Warum Pausen genauso wichtig sind wie Töne",
@@ -286,11 +332,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "La ponctuation musicale : pourquoi les silences comptent autant que les notes",
     "es": "Puntuación musical: por qué los silencios importan tanto como las notas",
     "it": "Punteggiatura musicale: perché le pause contano quanto le note",
+    "nl": "Muzikale interpunctie: waarom rusten net zo belangrijk zijn als noten",
     "pl": "Interpunkcja w muzyce: dlaczego pauzy są tak ważne jak dźwięki",
     "tr": "Müziğin Noktalama İşaretleri: Suslar Notalar Kadar Önemlidir",
     "uk": "Розділові знаки музики: чому паузи такі ж важливі, як і ноти",
     "ur": "موسیقی کے رموزِ اوقاف: وقفے سروں جتنے اہم کیوں ہیں",
-    "ar": "علامات الترقيم في الموسيقى: لماذا لا تقل السكتات أهمية عن النغمات"
+    "ar": "علامات الترقيم في الموسيقى: لماذا لا تقل السكتات أهمية عن النغمات",
+    sv: "Musikens skiljetecken: varför pauser är lika viktiga som toner"
   }),
   sec3Lead: text({
     "de": "Eine Melodie ohne Pausen klingt wie ein Text ohne Punkt und Komma. Meist gruppieren sich Melodien in 2- oder 4-taktige <strong>Phrasen</strong>, die wie ein Gespräch aus <strong>Frage (Vordersatz)</strong> und <strong>Antwort (Nachsatz)</strong> funktionieren:",
@@ -298,11 +346,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Une mélodie sans silences ressemble à un texte sans virgule ni point. Elle s’organise généralement en <strong>phrases</strong> de 2 ou 4 mesures formant un dialogue <strong>Question (antécédent)</strong> / <strong>Réponse (conséquent)</strong> :",
     "es": "Una melodía sin pausas suena como un párrafo sin comas ni puntos. Suelen organizarse en <strong>frases</strong> de 2 o 4 compases que dialogan como <strong>Pregunta (antecedente)</strong> y <strong>Respuesta (consecuente)</strong>:",
     "it": "Una melodia senza pause suona come una frase senza virgole né punti. Di solito si organizza in <strong>frasi</strong> di 2 o 4 battute che dialogano come <strong>Domanda (antecedente)</strong> e <strong>Risposta (conseguente)</strong>:",
+    "nl": "Een melodie zonder rusten klinkt als een tekst zonder punten en komma's. De meeste melodieën groeperen zich in <strong>frasen</strong> van 2 of 4 maten die werken als een gesprek tussen een <strong>vraag (voorzin)</strong> en een <strong>antwoord (nazin)</strong>:",
     "pl": "Melodia bez pauz brzmi jak tekst bez kropek i przecinków. Zwykle układa się w 2- lub 4-taktowe <strong>frazy</strong>, które rozmawiają jak <strong>Pytanie (poprzednik)</strong> i <strong>Odpowiedź (następnik)</strong>:",
     "tr": "Susları olmayan bir melodi, noktasız ve virgülsüz bir cümle gibidir. Çoğu melodi 2 veya 4 ölçülük <strong>cümleler</strong> halinde <strong>Soru</strong> ve <strong>Cevap</strong> diyaloğu kurar:",
     "uk": "Мелодія без пауз звучить як текст без крапок і ком. Найчастіше мелодії складаються з 2- або 4-тактових <strong>фраз</strong>, що працюють як діалог із <strong>питання</strong> та <strong>відповіді</strong>:",
     "ur": "وقفوں کے بغیر دھن اس عبارت جیسی لگتی ہے جس میں کوئی کوما یا فل اسٹاپ نہ ہو۔ اکثر دھنیں 2 یا 4 بارز کے <strong>فریزز</strong> میں بٹی ہوتی ہیں جو <strong>سوال</strong> اور <strong>جواب</strong> کی گفتگو کی طرح کام کرتی ہیں:",
-    "ar": "لحن بلا سكتات يبدو كنصٍ بلا نقاط ولا فواصل. غالباً ما تنتظم الألحان في <strong>عبارات (Phrases)</strong> من مازورتين أو أربع، تعمل كحوار بين <strong>سؤال</strong> و<strong>جواب</strong>:"
+    "ar": "لحن بلا سكتات يبدو كنصٍ بلا نقاط ولا فواصل. غالباً ما تنتظم الألحان في <strong>عبارات (Phrases)</strong> من مازورتين أو أربع، تعمل كحوار بين <strong>سؤال</strong> و<strong>جواب</strong>:",
+    sv: "En melodi utan pauser låter som en mening utan punkt och komma. De flesta melodier delas in i <strong>fraser</strong> på 2 eller 4 takter som samtalar som en <strong>fråga (försats)</strong> och ett <strong>svar (eftersats)</strong>:"
   }),
   sec3Steps: [
     text({
@@ -311,11 +361,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>1. La question musicale (demi-cadence) :</strong> S’arrête sur une note tendue de la dominante (<code>V</code> — souvent <code>Ré</code> ou <code>Si</code>). L’oreille attend aussitôt la suite.",
       "es": "<strong>1. La pregunta musical (semicadencia):</strong> Termina en una nota tensa de la dominante (<code>V</code> — a menudo <code>Re</code> o <code>Si</code>). El oído siente enseguida que falta la continuación.",
       "it": "<strong>1. La domanda musicale (semicadenza):</strong> Si ferma su una nota tesa della dominante (<code>V</code> — spesso <code>Re</code> o <code>Si</code>). L’orecchio avverte subito che manca il seguito.",
+      "nl": "<strong>1. De muzikale vraag (halve cadens):</strong> Eindigt op een onopgeloste dominanttoon (<code>V</code> – vaak <code>Re</code> of <code>Ti</code>). Je oor voelt meteen: “Hier komt nog iets achteraan!”",
       "pl": "<strong>1. Muzyczne pytanie (półkadencja):</strong> Kończy się na napiętym dźwięku dominanty (<code>V</code> — często <code>Re</code> lub <code>Ti</code>). Ucho od razu czuje, że to jeszcze nie koniec.",
       "tr": "<strong>1. Müzikal Soru (Yarım Kadans):</strong> Dominantın (<code>V</code> — çoğu kez <code>Re</code> veya <code>Ti</code>) gergin bir sesinde durur. Kulak hemen devamını bekler.",
       "uk": "<strong>1. Музичне питання (половинний каданс):</strong> Завершується на напруженому звуці домінанти (<code>V</code> — часто <code>Re</code> або <code>Ti</code>). Вухо одразу відчуває: «Далі буде продовження!»",
       "ur": "<strong>1. موسیقی کا سوال (ہاف کیڈنس):</strong> ڈومیننٹ (<code>V</code> — اکثر <code>Re</code> یا <code>Ti</code>) کے تناؤ بھرے سر پر رکتا ہے۔ کان فوراً محسوس کرتا ہے: «ابھی آگے کچھ اور آنا ہے!»",
-      "ar": "<strong>1. السؤال الموسيقي (قفلة نصفية):</strong> ينتهي على نغمة مشدودة من الدومينانت (<code>V</code> — غالباً <code>Re</code> أو <code>Ti</code>). تشعر الأذن فوراً: «لا يزال هناك تتمة!»"
+      "ar": "<strong>1. السؤال الموسيقي (قفلة نصفية):</strong> ينتهي على نغمة مشدودة من الدومينانت (<code>V</code> — غالباً <code>Re</code> أو <code>Ti</code>). تشعر الأذن فوراً: «لا يزال هناك تتمة!»",
+      sv: "<strong>1. Den musikaliska frågan (halvkadens):</strong> Slutar på en oupplöst dominantton (<code>V</code>, ofta <code>Re</code> eller <code>Ti</code>). Örat känner direkt: ”Det kommer mer!”"
     }),
     text({
       "de": "<strong>2. Das Atemloch (Pause):</strong> Ein kurzer Moment Stille lässt die Frage wirken, gibt der Stimme Luft und öffnet Platz für ein kleines Begleit-Fill.",
@@ -323,11 +375,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>2. La respiration (silence) :</strong> Un bref silence laisse la question résonner, permet au chanteur de respirer et ouvre un espace pour un petit trait d’accompagnement.",
       "es": "<strong>2. El respiro (silencio):</strong> Un breve silencio deja resonar la pregunta, da aire al cantante y deja sitio a un pequeño adorno instrumental.",
       "it": "<strong>2. Il respiro (pausa):</strong> Un breve silenzio lascia risuonare la domanda, dà fiato alla voce e lascia spazio a un piccolo fill strumentale.",
+      "nl": "<strong>2. De adempauze (rust):</strong> Een kort moment van stilte laat de vraag bezinken, geeft de zanger lucht en maakt ruimte voor een korte fill van de begeleiding.",
       "pl": "<strong>2. Oddech (pauza):</strong> Krótka chwila ciszy pozwala pytaniu wybrzmieć, daje oddech wokaliście i miejsce na drobny motyw akompaniamentu.",
       "tr": "<strong>2. Nefes Alanı (Sus):</strong> Kısa bir sessizlik sorunun etkisini artırır, sese nefes verir ve eşlik için küçük bir geçiş alanı açar.",
       "uk": "<strong>2. Ковток повітря (пауза):</strong> Коротка мить тиші дає питанню прозвучати, голосу — вдихнути, а акомпанементу — вставити коротке заповнення.",
       "ur": "<strong>2. سانس کا وقفہ (Rest):</strong> خاموشی کا ایک مختصر لمحہ سوال کو اثر دکھانے دیتا ہے، گلوکار کو سانس لینے کا موقع دیتا ہے اور سازوں کے چھوٹے فل کے لیے جگہ کھولتا ہے۔",
-      "ar": "<strong>2. وقفة التنفّس (السكتة):</strong> لحظة صمت قصيرة تترك السؤال يتردّد، وتمنح الصوت نفساً، وتفتح مجالاً لحلية مرافقة قصيرة."
+      "ar": "<strong>2. وقفة التنفّس (السكتة):</strong> لحظة صمت قصيرة تترك السؤال يتردّد، وتمنح الصوت نفساً، وتفتح مجالاً لحلية مرافقة قصيرة.",
+      sv: "<strong>2. Andningsrummet (paus):</strong> Ett kort ögonblick av tystnad låter frågan verka, ger sångaren luft och lämnar plats för ett snabbt fill från bandet."
     }),
     text({
       "de": "<strong>3. Die musikalische Antwort (Ganzschluss):</strong> Greift den Anfang der Frage auf, biegt aber am Schluss ruhig auf den Grundton (<code>I</code> / <code>Do</code>) ab – das Gefühl von „Angekommen“.",
@@ -335,11 +389,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>3. La réponse musicale (cadence parfaite) :</strong> Reprend le début de la question mais se pose finalement sur la tonique (<code>I</code> / <code>Do</code>) — sensation d’arrivée.",
       "es": "<strong>3. La respuesta musical (cadencia perfecta):</strong> Retoma el inicio de la pregunta, pero concluye con calma en la tónica (<code>I</code> / <code>Do</code>) — sensación de llegada.",
       "it": "<strong>3. La risposta musicale (cadenza perfetta):</strong> Riprende l’inizio della domanda ma chiude serenamente sulla tonica (<code>I</code> / <code>Do</code>) — senso di arrivo.",
+      "nl": "<strong>3. Het muzikale antwoord (authentieke cadens):</strong> Pakt het begin van de vraag weer op, maar buigt aan het einde rustig terug naar de grondtoon (<code>I</code> / <code>Do</code>) – het gevoel van thuiskomen.",
       "pl": "<strong>3. Muzyczna odpowiedź (kadencja pełna):</strong> Nawiązuje do początku pytania, lecz na końcu spokojnie ląduje na tonice (<code>I</code> / <code>Do</code>) — pełne domknięcie.",
       "tr": "<strong>3. Müzikal Cevap (Tam Kadans):</strong> Sorunun başlangıcını yankılar ama sonunda huzurla toniğe (<code>I</code> / <code>Do</code>) iner — eve varış hissi.",
       "uk": "<strong>3. Музична відповідь (повний каданс):</strong> Підхоплює початок питання, але наприкінці спокійно виходить на тоніку (<code>I</code> / <code>Do</code>) — відчуття «прибули додому».",
       "ur": "<strong>3. موسیقی کا جواب (فل کیڈنس):</strong> سوال کے آغاز کو دوبارہ اٹھاتا ہے مگر آخر میں اطمینان کے ساتھ بنیادی سر (<code>I</code> / <code>Do</code>) پر اترتا ہے — «منزل پر پہنچنے» کا احساس۔",
-      "ar": "<strong>3. الجواب الموسيقي (قفلة تامة):</strong> يستعيد بداية السؤال، لكنه ينعطف في النهاية بهدوء نحو القرار (<code>I</code> / <code>Do</code>) — شعور «الوصول إلى البيت»."
+      "ar": "<strong>3. الجواب الموسيقي (قفلة تامة):</strong> يستعيد بداية السؤال، لكنه ينعطف في النهاية بهدوء نحو القرار (<code>I</code> / <code>Do</code>) — شعور «الوصول إلى البيت».",
+      sv: "<strong>3. Det musikaliska svaret (helkadens):</strong> Tar upp början av frågan men svänger sedan lugnt hem till tonikan (<code>I</code> / <code>Do</code>). Nu är vi framme."
     })
   ],
   sec3BtnQuestion: text({
@@ -348,11 +404,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Question ouverte (suspendue sur V)",
     "es": "▶ Pregunta abierta (suspendida en V)",
     "it": "▶ Domanda aperta (sospesa su V)",
+    "nl": "▶ Open vraag (eindigt vol spanning op V)",
     "pl": "▶ Otwarte pytanie (zawieszone na V)",
     "tr": "▶ Açık Soru (V üzerinde askıda biter)",
     "uk": "▶ Відкрите питання (зависає з напругою на V)",
     "ur": "▶ کھلا سوال (V پر تناؤ کے ساتھ رکتا ہے)",
-    "ar": "▶ سؤال مفتوح (يتوقف بتوتر على V)"
+    "ar": "▶ سؤال مفتوح (يتوقف بتوتر على V)",
+    sv: "▶ Öppen fråga (slutar spänt på V)"
   }),
   sec3BtnAnswer: text({
     "de": "▶ Geschlossene Antwort (landet ruhig auf I)",
@@ -360,11 +418,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Réponse fermée (résolue sur I)",
     "es": "▶ Respuesta cerrada (resuelve en I)",
     "it": "▶ Risposta chiusa (risolve su I)",
+    "nl": "▶ Gesloten antwoord (komt rustig thuis op I)",
     "pl": "▶ Zamknięta odpowiedź (rozwiązana na I)",
     "tr": "▶ Kapalı Cevap (I üzerinde huzurla çözülür)",
     "uk": "▶ Завершена відповідь (спокійно приземляється на I)",
     "ur": "▶ مکمل جواب (I پر سکون سے اترتا ہے)",
-    "ar": "▶ جواب مغلق (يهبط بهدوء على I)"
+    "ar": "▶ جواب مغلق (يهبط بهدوء على I)",
+    sv: "▶ Avslutat svar (löses lugnt upp till I)"
   }),
   sec3BtnPeriod: text({
     "de": "▶ Komplette Frage–Antwort-Periode",
@@ -372,11 +432,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Période complète Question–Réponse",
     "es": "▶ Periodo completo Pregunta–Respuesta",
     "it": "▶ Periodo completo Domanda–Risposta",
+    "nl": "▶ Volledige vraag-antwoordperiode",
     "pl": "▶ Pełny okres Pytanie–Odpowiedź",
     "tr": "▶ Tam Soru–Cevap Dönemi",
     "uk": "▶ Повний період «питання–відповідь»",
     "ur": "▶ مکمل سوال–جواب پیریڈ",
-    "ar": "▶ جملة سؤال وجواب كاملة"
+    "ar": "▶ جملة سؤال وجواب كاملة",
+    sv: "▶ Hel fråga–svar-period"
   }),
   sec4Tag: text({
     "de": "4. Akkordtöne vs. Spannungstöne",
@@ -384,11 +446,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "4. Notes de l’accord vs Notes de tension",
     "es": "4. Notas del acorde vs Notas de tensión",
     "it": "4. Note dell’accordo vs Note di tensione",
+    "nl": "4. Akkoordtonen vs. spanningstonen",
     "pl": "4. Składniki akordu vs Dźwięki napięciowe",
     "tr": "4. Akor Sesleri vs Gerilim Sesleri",
     "uk": "4. Акордові та Напружені тони",
     "ur": "4. کورڈ کے سر بمقابلہ تناؤ کے سر",
-    "ar": "4. نغمات الكورد مقابل نغمات التوتر"
+    "ar": "4. نغمات الكورد مقابل نغمات التوتر",
+    sv: "4. Ackordtoner & spänningstoner"
   }),
   sec4Chip: text({
     "de": "Melodie trifft Harmonie",
@@ -396,11 +460,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Mélodie & Harmonie",
     "es": "Melodía y Armonía",
     "it": "Melodia e Armonia",
+    "nl": "Melodie ontmoet harmonie",
     "pl": "Melodia spotyka harmonię",
     "tr": "Melodi Armoniyle Buluşur",
     "uk": "Мелодія зустрічає гармонію",
     "ur": "دھن اور ہارمنی کا ملاپ",
-    "ar": "حين يلتقي اللحن بالهارموني"
+    "ar": "حين يلتقي اللحن بالهارموني",
+    sv: "Melodi möter harmonik"
   }),
   sec4Title: text({
     "de": "Wie sich Melodietöne an den Akkorden darunter reiben und lösen",
@@ -408,11 +474,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Comment les notes se frottent aux accords puis se résolvent",
     "es": "Cómo rozan y resuelven las notas de la melodía sobre cada acorde",
     "it": "Come le note melodiche si appoggiano e risolvono sugli accordi",
+    "nl": "Hoe melodietonen schuren tegen en oplossen in de akkoorden eronder",
     "pl": "Jak dźwięki melodii trą o akordy i znajdują rozwiązanie",
     "tr": "Melodi Notaları Alttaki Akorlarla Nasıl Sürtüşür ve Çözülür?",
     "uk": "Як звуки мелодії труться об акорди знизу й розв’язуються",
     "ur": "دھن کے سر نیچے بجنے والے کورڈز سے کیسے ٹکراتے اور حل ہوتے ہیں",
-    "ar": "كيف تحتك نغمات اللحن بالكوردات تحتها ثم تستقر"
+    "ar": "كيف تحتك نغمات اللحن بالكوردات تحتها ثم تستقر",
+    sv: "Så skaver melodins toner mot ackorden och löses upp"
   }),
   sec4Lead: text({
     "de": "Über jedem Akkord haben die 7 Töne der Tonleiter ganz unterschiedliche Rollen – wer diesen Unterschied hört, durchschaut sofort den emotionalen Kern einer Melodie:",
@@ -420,11 +488,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Sur chaque accord, les 7 degrés de la gamme jouent des rôles très différents — entendre ce contraste révèle le cœur émotionnel de chaque thème :",
     "es": "Sobre cualquier acorde, las 7 notas de la escala cumplen papeles muy distintos — oír esa diferencia revela el corazón emotivo de cada canción:",
     "it": "Sopra ogni accordo i 7 gradi della scala hanno ruoli molto diversi — sentire questa differenza svela il cuore emotivo di ogni brano:",
+    "nl": "Boven elk akkoord spelen de 7 tonen van de toonladder heel verschillende rollen – als je dat verschil hoort, doorzie je meteen de emotionele kern van elke melodie:",
     "pl": "Nad każdym akordem 7 stopni gamy pełni zupełnie różne role — słysząc ten kontrast, od razu rozumiesz emocjonalny rdzeń melodii:",
     "tr": "Her akorun üzerinde dizinin 7 notası bambaşka roller üstlenir — bu farkı duymak her ezginin duygusal kalbini açar:",
     "uk": "Над кожним акордом 7 ступенів гами виконують зовсім різні ролі — хто чує цю різницю, миттєво розуміє емоційне серце мелодії:",
     "ur": "ہر کورڈ کے اوپر اسکیل کے 7 سروں کے بالکل مختلف کردار ہوتے ہیں — جو یہ فرق سن لیتا ہے وہ دھن کی جذباتی روح کو فوراً سمجھ جاتا ہے:",
-    "ar": "فوق كل كورد تؤدي درجات السلم السبع أدواراً مختلفة تماماً — ومن يسمع هذا الفرق يدرك فوراً النبض العاطفي لأي لحن:"
+    "ar": "فوق كل كورد تؤدي درجات السلم السبع أدواراً مختلفة تماماً — ومن يسمع هذا الفرق يدرك فوراً النبض العاطفي لأي لحن:",
+    sv: "Över varje ackord spelar de 7 skalstegen helt olika roller. Hör du skillnaden förstår du den känslomässiga kärnan i varje melodi:"
   }),
   sec4Items: [
     text({
@@ -433,11 +503,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Notes de l’accord (<code>1, 3, 5</code> — piliers stables) :</strong> Appartiennent à l’accord en cours. Posées sur les temps forts, elles sonnent claires, solides et apaisées.",
       "es": "<strong>Notas del acorde (<code>1, 3, 5</code> — pilares estables):</strong> Pertenecen al acorde actual. En tiempos fuertes suenan claras, firmes y reposadas.",
       "it": "<strong>Note dell’accordo (<code>1, 3, 5</code> — pilastri stabili):</strong> Fanno parte dell’accordo in corso. Sui tempi forti suonano chiare, solide e rassicuranti.",
+      "nl": "<strong>Akkoordtonen (<code>1, 3, 5</code> – stabiele ankers):</strong> Tonen die bij het klinkende akkoord horen. Landt een melodie daarop (vooral op beklemtoonde tellen), dan klinkt ze helder, geaard en zeker.",
       "pl": "<strong>Składniki akordu (<code>1, 3, 5</code> — stabilne kotwice):</strong> Należą do bieżącego akordu. Na mocnych miarach taktu brzmią czysto, pewnie i spokojnie.",
       "tr": "<strong>Akor Sesleri (<code>1, 3, 5</code> — sağlam çıpalar):</strong> Çalan akorun kendi sesleridir. Güçlü vuruşlarda net, güvenli ve dingin duyulurlar.",
       "uk": "<strong>Акордові тони (<code>1, 3, 5</code> — стійкі опори):</strong> Належать безпосередньо до поточного акорду. Коли мелодія потрапляє на них (особливо на сильні долі), вона звучить ясно, впевнено й ґрунтовно.",
       "ur": "<strong>کورڈ کے سر (<code dir=\"ltr\">1, 3, 5</code> — مضبوط لنگر):</strong> یہ براہِ راست موجودہ کورڈ کا حصہ ہوتے ہیں۔ دھن ان پر (خاص طور پر مضبوط بیٹ پر) اترے تو صاف، پُراعتماد اور مستحکم لگتی ہے۔",
-      "ar": "<strong>نغمات الكورد (<code dir=\"ltr\">1, 3, 5</code> — ركائز مستقرة):</strong> تنتمي مباشرةً إلى الكورد الحالي. عندما يهبط اللحن عليها (خصوصاً على النبضات القوية) يبدو واضحاً، ثابتاً ومطمئناً."
+      "ar": "<strong>نغمات الكورد (<code dir=\"ltr\">1, 3, 5</code> — ركائز مستقرة):</strong> تنتمي مباشرةً إلى الكورد الحالي. عندما يهبط اللحن عليها (خصوصاً على النبضات القوية) يبدو واضحاً، ثابتاً ومطمئناً.",
+      sv: "<strong>Ackordtoner (<code>1, 3, 5</code> – stabila ankare):</strong> Toner som ingår i det aktuella ackordet. Att landa på dem (särskilt på betonade slag) låter jordat, klart och säkert."
     }),
     text({
       "de": "<strong>Durchgangstöne &amp; Wechselnoten:</strong> Liegen meist auf unbetonten Schlägen und verbinden zwei Akkordtöne geschmeidig miteinander (z. B. <code>C – D – E</code> über C-Dur: <code>D</code> führt elegant von <code>C</code> nach <code>E</code>).",
@@ -445,11 +517,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Notes de passage &amp; broderies :</strong> Souvent sur temps faibles, elles relient en douceur deux notes de l’accord (ex. <code>Do – Ré – Mi</code> sur Do majeur).",
       "es": "<strong>Notas de paso y bordaduras:</strong> Suelen caer en tiempos débiles y unen con suavidad dos notas del acorde (p. ej. <code>Do – Re – Mi</code> sobre Do mayor).",
       "it": "<strong>Note di passaggio e di volta:</strong> Cadono di solito sui tempi deboli e collegano con fluidità due note dell’accordo (es. <code>Do – Re – Mi</code> su Do maggiore).",
+      "nl": "<strong>Doorgangstonen &amp; wisselnoten:</strong> Liggen meestal op onbeklemtoonde tellen en verbinden twee akkoordtonen soepel met elkaar (bijv. <code>C – D – E</code> boven C-majeur: <code>D</code> leidt elegant van <code>C</code> naar <code>E</code>).",
       "pl": "<strong>Dźwięki przejściowe i sąsiednie:</strong> Zwykle na słabych częściach taktu, gładko łączą dwa składniki akordu (np. <code>C – D – E</code> nad C-dur).",
       "tr": "<strong>Geçit &amp; İşleme Sesleri:</strong> Çoğunlukla zayıf vuruşlara gelir ve iki akor sesini akıcı biçimde bağlar (örn. Do majör üstünde <code>C – D – E</code>).",
       "uk": "<strong>Прохідні та допоміжні звуки:</strong> Зазвичай припадають на слабкі долі й плавно з’єднують два акордові тони (напр. <code>C – D – E</code> над C-мажором: <code>D</code> елегантно веде від <code>C</code> до <code>E</code>).",
       "ur": "<strong>گزرنے والے اور پڑوسی سر (Passing &amp; Neighbor Tones):</strong> عموماً ہلکی بیٹ پر آتے ہیں اور دو کورڈ سروں کو ملائمت سے جوڑتے ہیں (مثلاً C میجر پر <code dir=\"ltr\">C – D – E</code>: یہاں <code>D</code> بڑی نرمی سے <code>C</code> کو <code>E</code> سے ملاتا ہے)۔",
-      "ar": "<strong>نغمات العبور والتجاور (Passing &amp; Neighbor Tones):</strong> تقع غالباً على النبضات الضعيفة وتصل بين نغمتين من الكورد بسلاسة (مثل <code dir=\"ltr\">C – D – E</code> فوق C ميجور: تقود <code>D</code> بأناقة من <code>C</code> إلى <code>E</code>)."
+      "ar": "<strong>نغمات العبور والتجاور (Passing &amp; Neighbor Tones):</strong> تقع غالباً على النبضات الضعيفة وتصل بين نغمتين من الكورد بسلاسة (مثل <code dir=\"ltr\">C – D – E</code> فوق C ميجور: تقود <code>D</code> بأناقة من <code>C</code> إلى <code>E</code>).",
+      sv: "<strong>Genomgångs- &amp; växeltoner:</strong> Ligger oftast på obetonade slag och binder mjukt ihop två ackordtoner (t.ex. <code>C – D – E</code> över C-dur: <code>D</code> glider mjukt från <code>C</code> till <code>E</code>)."
     }),
     text({
       "de": "<strong>Vorhalt (Appoggiatura) – der Gänsehaut-Trick:</strong> Ein akkordfremder Ton steht mutig genau auf dem <em>betonten</em> Taktschlag (z. B. <code>A</code> über C-Dur) und löst sich erst danach um einen Schritt in den Akkordton (<code>G</code>) auf. Genau diese kurze Reibung erzeugt Sehnsucht!",
@@ -457,11 +531,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>Appoggiature (le frisson expressif) :</strong> Une note étrangère à l’accord arrive hardiment sur un temps <em>fort</em> (ex. <code>La</code> sur Do majeur) avant de descendre d’un pas vers la note de l’accord (<code>Sol</code>) : ce court frottement crée une intense émotion !",
       "es": "<strong>Apoyatura (el truco de piel de gallina):</strong> Una nota ajena al acorde entra con valentía en el tiempo <em>fuerte</em> (p. ej. <code>La</code> sobre Do mayor) y resuelve un paso abajo hacia la nota del acorde (<code>Sol</code>), generando pura emoción.",
       "it": "<strong>Appoggiatura (il brivido espressivo):</strong> Una nota estranea all’accordo arriva decisa sul tempo <em>forte</em> (es. <code>La</code> su Do maggiore) prima di scendere di un grado sulla nota dell’accordo (<code>Sol</code>) — quell’attrito genera pura emozione!",
+      "nl": "<strong>Voorhouding (appoggiatura) – de kippenveltruc:</strong> Een akkoordvreemde toon staat gedurfd precies op een <em>beklemtoonde</em> tel (bijv. <code>A</code> boven C-majeur) en lost pas daarna één stap op naar de akkoordtoon (<code>G</code>). Juist die korte wrijving wekt verlangen op!",
       "pl": "<strong>Opóźnienie / Przednutka (efekt gęsiej skórki):</strong> Dźwięk spoza akordu wchodzi śmiało na <em>mocną</em> miarę (np. <code>A</code> nad C-dur) i dopiero po chwili rozwiązuje się o krok na składnik akordu (<code>G</code>) — to krótkie tarcie budzi tęsknotę!",
       "tr": "<strong>Apojatur / Yaslanma Sesi (Tüyleri Diken Diken Eden Numara):</strong> Akor dışı bir ses cesurca <em>güçlü</em> vuruşa gelir (örn. Do majör üstünde <code>A</code>) ve bir adım inerek akor sesine (<code>G</code>) çözülür — bu kısa sürtünme özlem yaratır!",
       "uk": "<strong>Затримання (аподжатура) — прийом для мурашок:</strong> Неакордовий тон сміливо стоїть просто на <em>сильній</em> долі (напр. <code>A</code> над C-мажором) і лише потім кроком розв’язується в акордовий тон (<code>G</code>). Саме це коротке тертя народжує щемливу ніжність!",
       "ur": "<strong>اپوجیاٹورا (Appoggiatura) — جذباتی جھرجھری کا راز:</strong> ایک غیر کورڈ سر دلیری سے عین <em>مضبوط</em> بیٹ پر آتا ہے (مثلاً C میجر پر <code>A</code>) اور پھر ایک قدم اتر کر کورڈ کے سر (<code>G</code>) میں حل ہوتا ہے۔ یہی مختصر کشمکش تڑپ اور کشش پیدا کرتی ہے!",
-      "ar": "<strong>التعليق العاطفي (Appoggiatura) — سرّ القشعريرة:</strong> تقف نغمة خارج الكورد بجرأة على النبضة <em>القوية</em> (مثل <code>A</code> فوق C ميجور) ثم تحلّ بعدها بخطوة واحدة إلى نغمة الكورد (<code>G</code>). هذا الاحتكاك القصير هو ما يولّد الشوق!"
+      "ar": "<strong>التعليق العاطفي (Appoggiatura) — سرّ القشعريرة:</strong> تقف نغمة خارج الكورد بجرأة على النبضة <em>القوية</em> (مثل <code>A</code> فوق C ميجور) ثم تحلّ بعدها بخطوة واحدة إلى نغمة الكورد (<code>G</code>). هذا الاحتكاك القصير هو ما يولّد الشوق!",
+      sv: "<strong>Förhållning / appoggiatura (gåshudstricket):</strong> En ackordfrämmande ton landar medvetet på ett <em>betonat</em> slag (t.ex. <code>A</code> över C-dur) och löses ett steg nedåt till ackordtonen (<code>G</code>). Den korta friktionen skapar omedelbar längtan!"
     })
   ],
   sec4BtnChordTones: text({
@@ -470,11 +546,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Notes de l’accord seules (stable, sobre)",
     "es": "▶ Solo notas del acorde (estable, sobrio)",
     "it": "▶ Solo note dell’accordo (stabile, semplice)",
+    "nl": "▶ Alleen akkoordtonen (stabiel, maar eenvoudig)",
     "pl": "▶ Same składniki akordu (stabilnie, prosto)",
     "tr": "▶ Sadece Akor Sesleri (sağlam, yalın)",
     "uk": "▶ Лише акордові тони (стійко, але просто)",
     "ur": "▶ صرف کورڈ کے سر (مستحکم مگر سادہ)",
-    "ar": "▶ نغمات الكورد فقط (مستقر لكنه بسيط)"
+    "ar": "▶ نغمات الكورد فقط (مستقر لكنه بسيط)",
+    sv: "▶ Bara ackordtoner (stabilt, enkelt)"
   }),
   sec4BtnPassing: text({
     "de": "▶ Mit Durchgangstönen & Vorhalt (lebendig & gefühlvoll)",
@@ -482,11 +560,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "▶ Avec notes de passage & appoggiature (vivant & expressif)",
     "es": "▶ Con notas de paso y apoyatura (vivo y expresivo)",
     "it": "▶ Con note di passaggio e appoggiatura (vivo ed espressivo)",
+    "nl": "▶ Met doorgangstonen & voorhouding (levendig & gevoelvol)",
     "pl": "▶ Z dźwiękami przejściowymi i opóźnieniem (żywo i z uczuciem)",
     "tr": "▶ Geçit & Yaslanma Sesiyle (canlı ve duygulu)",
     "uk": "▶ Із прохідними звуками й затриманням (живо й чуттєво)",
     "ur": "▶ گزرنے والے سر اور اپوجیاٹورا کے ساتھ (جاندار اور پُراحساس)",
-    "ar": "▶ مع نغمات عبور وتعليق (حيوي ومفعم بالإحساس)"
+    "ar": "▶ مع نغمات عبور وتعليق (حيوي ومفعم بالإحساس)",
+    sv: "▶ Med genomgångstoner & förhållning (uttrycksfullt & levande)"
   }),
   sec5Tag: text({
     "de": "5. Songformen & Spannungsbogen",
@@ -494,11 +574,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "5. Formes de chansons & Arc dramatique",
     "es": "5. Formas de canción y Arco dramático",
     "it": "5. Forme della canzone e Arco drammatico",
+    "nl": "5. Songvormen & spanningsboog",
     "pl": "5. Formy piosenek i Łuk napięcia",
     "tr": "5. Şarkı Formları & Dramatik Yay",
     "uk": "5. Пісенні форми й Драматургія",
     "ur": "5. گانے کے حصے اور ساخت",
-    "ar": "5. قوالب الأغاني والقوس الدرامي"
+    "ar": "5. قوالب الأغاني والقوس الدرامي",
+    sv: "5. Låtformer & spänningsbåge"
   }),
   sec5Chip: text({
     "de": "Intro • Strophe • Refrain • Bridge",
@@ -506,11 +588,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Intro • Couplet • Refrain • Pont",
     "es": "Intro • Estrofa • Estribillo • Puente",
     "it": "Intro • Strofa • Ritornello • Bridge",
+    "nl": "Intro • Couplet • Refrein • Bridge",
     "pl": "Intro • Zwrotka • Refren • Mostek",
     "tr": "Intro • Kıta • Nakarat • Köprü",
     "uk": "Intro • Куплет • Приспів • Бридж",
     "ur": "Intro • Verse • Chorus • Bridge",
-    "ar": "مقدمة • كوبليه • لازمة • بريدج"
+    "ar": "مقدمة • كوبليه • لازمة • بريدج",
+    sv: "Intro • vers • refräng • stick"
   }),
   sec5Title: text({
     "de": "Die Architektur ganzer Songs",
@@ -518,11 +602,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "L’architecture d’un morceau complet",
     "es": "La arquitectura de las canciones completas",
     "it": "L’architettura dei brani completi",
+    "nl": "De architectuur van complete songs",
     "pl": "Architektura całych utworów",
     "tr": "Bütün Şarkıların Mimarisi",
     "uk": "Архітектура цілих пісень",
     "ur": "مکمل گانوں کا فنِ تعمیر",
-    "ar": "هندسة الأغنية الكاملة"
+    "ar": "هندسة الأغنية الكاملة",
+    sv: "Hela låtars arkitektur"
   }),
   sec5Lead: text({
     "de": "Ein ganzer Song entsteht, indem man kontrastierende Melodieteile zu einem dramaturgischen Bogen verbindet. Diese sechs Bausteine begegnen dir in fast jedem Pop-, Rock- und Folk-Stück:",
@@ -530,11 +616,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Une chanson entière assemble des sections contrastées en un véritable récit. Ces six blocs se retrouvent dans presque toute la pop, le rock et le folk :",
     "es": "Una canción completa enlaza secciones contrastantes formando una historia. Estos seis bloques aparecen en casi todo el pop, el rock y el folk:",
     "it": "Una canzone completa unisce sezioni contrastanti in un percorso coerente. Questi sei mattoni compaiono in quasi ogni brano pop, rock e folk:",
+    "nl": "Een complete song ontstaat door contrasterende melodiedelen tot een spanningsboog te verbinden. Deze zes bouwstenen kom je in bijna elk pop-, rock- en folknummer tegen:",
     "pl": "Pełny utwór łączy kontrastujące części w spójną opowieść. Te sześć elementów spotkasz niemal w każdym utworze pop, rock i folk:",
     "tr": "Bir şarkı, kontrast oluşturan bölümleri bir hikâye yayında birleştirir. Bu altı yapı taşı neredeyse her pop, rock ve folk şarkıda karşımıza çıkar:",
     "uk": "Ціла пісня складається з контрастних мелодичних розділів, поєднаних у єдину драматичну дугу. Ці шість будівельних блоків трапляються майже в кожній поп-, рок- і фольк-пісні:",
     "ur": "ایک مکمل گانا متضاد دھنی حصوں کو ایک ڈرامائی قوس میں جوڑ کر بنتا ہے۔ یہ چھ بنیادی حصے تقریباً ہر پاپ، راک اور فوک گانے میں ملتے ہیں:",
-    "ar": "تُبنى الأغنية الكاملة بربط أقسام لحنية متباينة في قوس درامي متصاعد. هذه اللبنات الست ستصادفك في معظم أغاني البوب والروك والفولك:"
+    "ar": "تُبنى الأغنية الكاملة بربط أقسام لحنية متباينة في قوس درامي متصاعد. هذه اللبنات الست ستصادفك في معظم أغاني البوب والروك والفولك:",
+    sv: "En hel låt sätter samman kontrasterande melodidelar till en resa. De här sex byggstenarna finns i nästan alla pop-, rock- och folklåtar:"
   }),
   sec5Parts: [
     {
@@ -544,11 +632,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Intro",
         "es": "Intro",
         "it": "Intro",
+        "nl": "Intro",
         "pl": "Intro",
         "tr": "Intro",
         "uk": "Intro (Вступ)",
         "ur": "Intro (آغاز)",
-        "ar": "المقدمة (Intro)"
+        "ar": "المقدمة (Intro)",
+        sv: "Intro"
       }),
       role: text({
         "de": "Eröffnung & Atmosphäre",
@@ -556,11 +646,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Ouverture & Climat",
         "es": "Apertura y Clima",
         "it": "Apertura e Atmosfera",
+        "nl": "Opening & sfeer",
         "pl": "Otwarcie i Klimat",
         "tr": "Açılış & Atmosfer",
         "uk": "Відкриття й атмосфера",
         "ur": "افتتاح اور ماحول",
-        "ar": "الافتتاح والجو العام"
+        "ar": "الافتتاح والجو العام",
+        sv: "Öppning & stämning"
       }),
       desc: text({
         "de": "Stellt Tempo, Tonart und Klangfarbe vor – oft mit dem zentralen Riff oder Akkordmuster, noch ohne Gesang.",
@@ -568,11 +660,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Installe le tempo, la tonalité et la couleur sonore — souvent via le riff ou la boucle d’accords avant la voix.",
         "es": "Presenta el tempo, la tonalidad y el sonido — a menudo con el riff o la secuencia de acordes antes de la voz.",
         "it": "Presenta tempo, tonalità e timbro — spesso con il riff o il giro d’accordi prima della voce.",
+        "nl": "Zet het tempo, de toonsoort en de klankwereld neer – vaak met de centrale riff of het akkoordpatroon, nog voordat de zang inzet.",
         "pl": "Przedstawia tempo, tonację i barwę — często głównym riffem lub pętlą akordów przed wejściem wokalu.",
         "tr": "Tempoyu, tonu ve tını dünyasını tanıtır — çoğu zaman vokal girmeden ana riff veya akor döngüsüyle.",
         "uk": "Знайомить із темпом, тональністю та тембром — часто головним рифом чи акордовим малюнком, ще без вокалу.",
         "ur": "رفتار، کی اور آواز کا رنگ متعارف کراتا ہے — اکثر مرکزی رِف یا کورڈ پیٹرن کے ساتھ، ابھی گائیکی کے بغیر۔",
-        "ar": "تقدّم الإيقاع والمقام واللون الصوتي — غالباً بالريف الرئيسي أو نمط الكوردات قبل دخول الغناء."
+        "ar": "تقدّم الإيقاع والمقام واللون الصوتي — غالباً بالريف الرئيسي أو نمط الكوردات قبل دخول الغناء.",
+        sv: "Anger tempo, tonart och ljudvärld. Presenterar ofta huvudriffet eller ackordslingan innan sången kommer in."
       })
     },
     {
@@ -582,11 +676,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Couplet",
         "es": "Estrofa (Verse)",
         "it": "Strofa (Verse)",
+        "nl": "Couplet (Verse)",
         "pl": "Zwrotka (Verse)",
         "tr": "Kıta (Verse)",
         "uk": "Куплет (Verse)",
         "ur": "Verse (مکھڑا / بند)",
-        "ar": "الكوبليه (Verse)"
+        "ar": "الكوبليه (Verse)",
+        sv: "Vers"
       }),
       role: text({
         "de": "Geschichte & Aufbau",
@@ -594,11 +690,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Récit & Mise en place",
         "es": "Historia y Base",
         "it": "Racconto e Base",
+        "nl": "Verhaal & opbouw",
         "pl": "Opowieść i Baza",
         "tr": "Hikâye & Kurulum",
         "uk": "Історія та розвиток",
         "ur": "کہانی اور تعمیر",
-        "ar": "القصة والتمهيد"
+        "ar": "القصة والتمهيد",
+        sv: "Berättelse & uppbyggnad"
       }),
       desc: text({
         "de": "Erzählt den Text und bewegt sich meist in ruhigerer, tieferer Gesangslage, damit später noch Luft nach oben bleibt.",
@@ -606,11 +704,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Raconte l’histoire dans une tessiture plus calme et plus grave, gardant de la marge pour s’élever ensuite.",
         "es": "Cuenta la letra en un registro más sereno y grave para reservar altura y energía hacia delante.",
         "it": "Sviluppa il testo in un registro più calmo e grave per lasciare spazio alla crescita.",
+        "nl": "Vertelt het verhaal en beweegt zich meestal in een rustigere, lagere zangligging, zodat er later nog ruimte overblijft om te klimmen.",
         "pl": "Prowadzi historię w spokojniejszym, niższym rejestrze, zostawiając zapas na późniejsze otwarcie.",
         "tr": "Sözleri daha sakin ve pest bir bölgede anlatır; ileride yükselmek için yer bırakır.",
         "uk": "Розповідає сюжет тексту й зазвичай тримається в спокійнішому, нижчому регістрі, щоб далі лишився простір для підйому.",
         "ur": "گیت کی کہانی آگے بڑھاتا ہے اور عموماً پرسکون، نچلے سر میں رہتا ہے تاکہ آگے اٹھان کے لیے گنجائش باقی رہے۔",
-        "ar": "يروي كلمات الأغنية ويتحرك غالباً في طبقة أهدأ وأخفض لتبقى هناك مساحة للصعود لاحقاً."
+        "ar": "يروي كلمات الأغنية ويتحرك غالباً في طبقة أهدأ وأخفض لتبقى هناك مساحة للصعود لاحقاً.",
+        sv: "Berättar historien och ligger oftast lugnare och lägre i röstläget, så att det finns utrymme att stiga senare."
       })
     },
     {
@@ -620,11 +720,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Pré-refrain",
         "es": "Pre-estribillo",
         "it": "Pre-Chorus",
+        "nl": "Pre-Chorus",
         "pl": "Pre-Chorus",
         "tr": "Pre-Chorus",
         "uk": "Пре-приспів (Pre-Chorus)",
         "ur": "Pre-Chorus (پیشِ کورس)",
-        "ar": "ما قبل اللازمة (Pre-Chorus)"
+        "ar": "ما قبل اللازمة (Pre-Chorus)",
+        sv: "Brygga (pre-chorus)"
       }),
       role: text({
         "de": "Spannungsrampe",
@@ -632,11 +734,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Rampe de tension",
         "es": "Rampa de tensión",
         "it": "Rampa di tensione",
+        "nl": "Spanningsopbouw",
         "pl": "Rampa napięcia",
         "tr": "Gerilim Rampası",
         "uk": "Трамплін напруги",
         "ur": "جوش کی سیڑھی",
-        "ar": "منحدر التصعيد"
+        "ar": "منحدر التصعيد",
+        sv: "Spänningsramp"
       }),
       desc: text({
         "de": "Kurzer Übergangsteil (2–4 Takte), der harmonisch und melodisch anzieht und maximale Vorfreude auf den Refrain erzeugt.",
@@ -644,11 +748,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Courte transition (2–4 mesures) qui resserre l’harmonie et crée l’impatience avant le refrain.",
         "es": "Transición breve (2–4 compases) que tensa armonía y melodía para disparar la expectación.",
         "it": "Breve passaggio (2–4 battute) che carica armonia e melodia per massimizzare l’attesa.",
+        "nl": "Kort overgangsdeel (2–4 maten) dat harmonisch en melodisch aantrekt en maximale spanning opbouwt richting het refrein.",
         "pl": "Krótki łącznik (2–4 takty), który zagęszcza harmonię i buduje wyczekiwanie na refren.",
         "tr": "2–4 ölçülük kısa geçiş; armoniyi ve melodiyi sıkıştırarak nakarata beklenti yaratır.",
         "uk": "Короткий перехідний розділ (2–4 такти), що гармонічно й мелодично підіймає градус очікування перед приспівом.",
         "ur": "مختصر عبوری حصہ (2–4 بارز) جو ہارمنی اور دھن کو اوپر اٹھا کر کورس کے لیے بھرپور اشتیاق جگاتا ہے۔",
-        "ar": "قسم انتقالي قصير (2–4 مازورات) يصعّد التوتر الهارموني واللحني ليولّد ترقّباً للّازمة."
+        "ar": "قسم انتقالي قصير (2–4 مازورات) يصعّد التوتر الهارموني واللحني ليولّد ترقّباً للّازمة.",
+        sv: "Ett kort lyft på 2–4 takter som stramar åt harmonik och melodi för att bygga förväntan inför refrängen."
       })
     },
     {
@@ -658,11 +764,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Refrain",
         "es": "Estribillo (Chorus)",
         "it": "Ritornello (Chorus)",
+        "nl": "Refrein (Chorus)",
         "pl": "Refren (Chorus)",
         "tr": "Nakarat (Chorus)",
         "uk": "Приспів (Chorus)",
         "ur": "Chorus (کورس / استھائی)",
-        "ar": "اللازمة (Chorus)"
+        "ar": "اللازمة (Chorus)",
+        sv: "Refräng (chorus)"
       }),
       role: text({
         "de": "Höhepunkt & Hook",
@@ -670,11 +778,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Sommet & Hook",
         "es": "Clímax y Gancho",
         "it": "Apice e Hook",
+        "nl": "Hoogtepunt & hook",
         "pl": "Szczyt i Hook",
         "tr": "Doruk & Hook",
         "uk": "Кульмінація й хук",
         "ur": "عروج اور مرکزی ہُک",
-        "ar": "الذروة والخطاف (Hook)"
+        "ar": "الذروة والخطاف (Hook)",
+        sv: "Höjdpunkt & hook"
       }),
       desc: text({
         "de": "Das emotionale Zentrum des Songs: eingängigste Melodie, meist höhere Lage, klarer Rhythmus und volleres Arrangement.",
@@ -682,11 +792,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Le cœur émotionnel du morceau : mélodie la plus mémorable, registre plus haut et arrangement plus plein.",
         "es": "El centro emocional del tema: melodía más memorable, registro más agudo y arreglo más lleno.",
         "it": "Il cuore emotivo del brano: melodia più memorabile, registro più alto e arrangiamento pieno.",
+        "nl": "Het emotionele hart van de song: de meest pakkende melodie, vaak in een hogere ligging, met een helder ritme en een voller arrangement.",
         "pl": "Emocjonalne serce piosenki: najbardziej chwytliwa melodia, wyższy rejestr i pełniejsza aranżacja.",
         "tr": "Şarkının duygusal kalbi: en akılda kalıcı melodi, daha tiz alan ve en dolgun düzenleme.",
         "uk": "Емоційний центр пісні: найяскравіша мелодія, зазвичай вищий регістр, виразний ритм і повніше аранжування.",
         "ur": "گانے کا جذباتی مرکز: سب سے دلکش دھن، عموماً اونچا سر، واضح تال اور بھرپور ارینجمنٹ۔",
-        "ar": "القلب العاطفي للأغنية: أكثر الألحان رسوخاً، غالباً في طبقة أعلى وإيقاع أوضح وتوزيع أوسع."
+        "ar": "القلب العاطفي للأغنية: أكثر الألحان رسوخاً، غالباً في طبقة أعلى وإيقاع أوضح وتوزيع أوسع.",
+        sv: "Låtens känslomässiga kärna: den mest slagkraftiga melodin, ofta högre läge, tydlig rytm och fylligare arrangemang."
       })
     },
     {
@@ -696,11 +808,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Pont (Bridge)",
         "es": "Puente (Bridge)",
         "it": "Bridge",
+        "nl": "Bridge (C-deel)",
         "pl": "Mostek (Bridge)",
         "tr": "Köprü (Bridge)",
         "uk": "Бридж (Bridge / C)",
         "ur": "Bridge (برِج / C حصہ)",
-        "ar": "الجسر (Bridge / C)"
+        "ar": "الجسر (Bridge / C)",
+        sv: "Stick (bridge)"
       }),
       role: text({
         "de": "Kontrast & Wendepunkt",
@@ -708,11 +822,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Contraste & Tournant",
         "es": "Contraste y Giro",
         "it": "Contrasto e Svolta",
+        "nl": "Contrast & keerpunt",
         "pl": "Kontrast i Zwrot",
         "tr": "Kontrast & Dönüşüm",
         "uk": "Контраст і поворот",
         "ur": "تضاد اور موڑ",
-        "ar": "التباين ونقطة التحول"
+        "ar": "التباين ونقطة التحول",
+        sv: "Kontrast & vändpunkt"
       }),
       desc: text({
         "de": "Bricht nach dem 2. Refrain bewusst aus (neue Akkorde, neue Melodiekontur), damit der finale Refrain wieder richtig zündet.",
@@ -720,11 +836,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Casse volontairement la routine après le 2e refrain (nouveaux accords, autre contour) pour relancer le final.",
         "es": "Rompe la rutina tras el 2.º estribillo (nuevos acordes y contorno) para que el cierre vuelva a brillar.",
         "it": "Spezza lo schema dopo il 2° ritornello (nuovi accordi e profilo) per rilanciare il finale.",
+        "nl": "Breekt na het 2e refrein bewust uit het patroon (nieuwe akkoorden, nieuwe melodiecontour), zodat het laatste refrein weer extra hard binnenkomt.",
         "pl": "Świadomie przełamuje schemat po 2. refrenie (nowe akordy, nowy kontur), by finał znów zachwycił.",
         "tr": "2. nakarattan sonra kalıbı bilinçli kırar (yeni akorlar, yeni kontur) ki final nakaratı yeniden parlasın.",
         "uk": "Після другого приспіву навмисно ламає звичний хід (нові акорди, новий контур), щоб фінальний приспів зазвучав із новою силою.",
         "ur": "دوسرے کورس کے بعد جان بوجھ کر رخ بدلتا ہے (نئے کورڈز، نیا خاکہ) تاکہ آخری کورس دوبارہ پوری طاقت سے اثر کرے۔",
-        "ar": "يكسر النمط عمداً بعد اللازمة الثانية (كوردات وخط لحني جديد) لتعود اللازمة الأخيرة بطاقة متجددة."
+        "ar": "يكسر النمط عمداً بعد اللازمة الثانية (كوردات وخط لحني جديد) لتعود اللازمة الأخيرة بطاقة متجددة.",
+        sv: "Bryter medvetet av efter den andra refrängen (nya ackord, ny kontur), så att den sista refrängen träffar med full kraft igen."
       })
     },
     {
@@ -734,11 +852,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Outro",
         "es": "Outro",
         "it": "Outro",
+        "nl": "Outro",
         "pl": "Outro",
         "tr": "Outro",
         "uk": "Outro (Кода)",
         "ur": "Outro (اختتامیہ)",
-        "ar": "الخاتمة (Outro)"
+        "ar": "الخاتمة (Outro)",
+        sv: "Outro"
       }),
       role: text({
         "de": "Ausklang & Schlussbild",
@@ -746,11 +866,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Conclusion",
         "es": "Desenlace",
         "it": "Chiusura",
+        "nl": "Afsluiting & einde",
         "pl": "Zakończenie",
         "tr": "Kapanış",
         "uk": "Згасання й фінал",
         "ur": "سمیٹ اور آخری تاثر",
-        "ar": "التهدئة والختام"
+        "ar": "التهدئة والختام",
+        sv: "Avrundning & slutbild"
       }),
       desc: text({
         "de": "Führt die Energie ruhig zurück, wiederholt die Hook oder setzt einen überraschenden Schlussakkord.",
@@ -758,11 +880,13 @@ registerData("MELODY_REFERENCE_COPY", {
         "fr": "Ramène calmement l’énergie, répète le motif clé ou pose un accord final marquant.",
         "es": "Recoge la energía con calma, repite el gancho o cierra con un acorde memorable.",
         "it": "Accompagna l’energia al riposo, ripete l’hook o chiude con un accordo memorabile.",
+        "nl": "Bouwt de energie rustig af, herhaalt de hook of eindigt op een memorabel slotakkoord.",
         "pl": "Wycisza energię, powtarza motyw przewodni lub stawia wyrazisty akord końcowy.",
         "tr": "Enerjiyi sakince indirir, ana motifi tekrarlar veya unutulmaz bir final akoruyla bitirir.",
         "uk": "Спокійно знижує енергію, повторює головний хук або ставить несподіваний фінальний акорд.",
         "ur": "توانائی کو آہستہ سے نیچے لاتا ہے، مرکزی ہُک دہراتا ہے یا ایک چونکا دینے والے آخری کورڈ پر ختم ہوتا ہے۔",
-        "ar": "تعيد الطاقة بهدوء أو تكرّر الخطاف الرئيسي أو تضع كورد ختامٍ مفاجئاً."
+        "ar": "تعيد الطاقة بهدوء أو تكرّر الخطاف الرئيسي أو تضع كورد ختامٍ مفاجئاً.",
+        sv: "Låter energin mjukt ebba ut, upprepar hooken eller landar i ett minnesvärt slutackord."
       })
     }
   ],
@@ -772,11 +896,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "La forme musicale",
     "es": "La forma musical",
     "it": "La forma musicale",
+    "nl": "Vormleer",
     "pl": "Forma muzyczna",
     "tr": "Müzik biçimleri",
     "uk": "Музична форма",
     "ur": "موسیقی کی ساخت",
-    "ar": "الشكل الموسيقي"
+    "ar": "الشكل الموسيقي",
+    sv: "Formlära"
   }),
   sec5Note: text({
     "de": "<strong>Zwei große Klassiker der Formenlehre:</strong> Moderne Songs nutzen meist die <strong>Strophe–Refrain-Form</strong> (z. B. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazz-Standards, Musicals und viele Beatles-Songs (z. B. „Yesterday“) nutzen die <strong>AABA-Form</strong>: zweimal das Hauptthema (<code>A</code>), ein kontrastierender Mittelteil (<code>B</code> / Bridge) und die Rückkehr zu <code>A</code>.",
@@ -784,11 +910,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "<strong>Deux grands modèles classiques :</strong> La musique moderne privilégie la <strong>forme Couplet–Refrain</strong> (<code>Intro – C1 – R – C2 – R – Pont – R – Outro</code>). Les standards de jazz, comédies musicales et de nombreux classiques des Beatles (« Yesterday ») suivent la <strong>forme AABA</strong> : deux fois le thème principal (<code>A</code>), un pont contrastant (<code>B</code>), puis le retour à <code>A</code>.",
     "es": "<strong>Dos grandes moldes clásicos:</strong> La música actual suele usar la <strong>forma Estrofa–Estribillo</strong> (<code>Intro – E1 – C – E2 – C – Puente – C – Outro</code>). Los estándares de jazz, musicales y muchos temas de los Beatles («Yesterday») usan la <strong>forma AABA</strong>: dos veces el tema principal (<code>A</code>), un puente contrastante (<code>B</code>) y vuelta a <code>A</code>.",
     "it": "<strong>Due grandi modelli classici:</strong> I brani moderni usano soprattutto la <strong>forma Strofa–Ritornello</strong> (<code>Intro – S1 – R – S2 – R – Bridge – R – Outro</code>). Gli standard jazz, i musical e molti classici dei Beatles («Yesterday») seguono la <strong>forma AABA</strong>: due volte il tema (<code>A</code>), una sezione centrale contrastante (<code>B</code>) e il ritorno ad <code>A</code>.",
+    "nl": "<strong>Twee tijdloze vormmodellen:</strong> Moderne nummers gebruiken meestal de <strong>couplet–refreinvorm</strong> (bijv. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazzstandards, musicals en veel Beatles-klassiekers (zoals “Yesterday”) gebruiken de <strong>AABA-vorm</strong>: twee keer het hoofdthema (<code>A</code>), een contrasterend middendeel (<code>B</code> / bridge) en de terugkeer naar <code>A</code>.",
     "pl": "<strong>Dwa wielkie klasyki formy:</strong> Współczesne przeboje zwykle korzystają z <strong>formy Zwrotka–Refren</strong> (<code>Intro – Z1 – R – Z2 – R – Mostek – R – Outro</code>). Standardy jazzowe, musicale i wiele piosenek Beatlesów («Yesterday») używa <strong>formy AABA</strong>: dwukrotny temat główny (<code>A</code>), kontrastujący środek (<code>B</code>) i powrót do <code>A</code>.",
     "tr": "<strong>İki Büyük Klasik Şablon:</strong> Modern şarkılar çoğunlukla <strong>Kıta–Nakarat formunu</strong> kullanır (<code>Intro – K1 – N – K2 – N – Köprü – N – Outro</code>). Caz standartları, müzikaller ve pek çok Beatles klasiği («Yesterday») ise <strong>AABA formunu</strong> izler: iki kez ana tema (<code>A</code>), kontrast orta bölüm (<code>B</code>) ve <code>A</code>’ya dönüş.",
     "uk": "<strong>Дві великі класики музичної форми:</strong> Сучасні пісні зазвичай використовують <strong>куплет-приспівну форму</strong> (напр. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Джазові стандарти, мюзикли та чимало пісень The Beatles (напр. «Yesterday») побудовані за <strong>формою AABA</strong>: двічі головна тема (<code>A</code>), контрастна середина (<code>B</code> / бридж) і повернення до <code>A</code>.",
     "ur": "<strong>گانے کی ساخت کی دو بڑی کلاسیک مثالیں:</strong> جدید گانے زیادہ تر <strong>ورس–کورس فارم</strong> استعمال کرتے ہیں (مثلاً <code dir=\"ltr\">Intro – V1 – C – V2 – C – Bridge – C – Outro</code>)۔ جاز اسٹینڈرڈز، میوزیکلز اور بیٹلز کے کئی گانے (مثلاً «Yesterday») <strong>AABA فارم</strong> پر بنتے ہیں: مرکزی تھیم دو بار (<code>A</code>)، ایک متضاد درمیانی حصہ (<code>B</code> / برِج) اور پھر <code>A</code> پر واپسی۔",
-    "ar": "<strong>قالبان كلاسيكيان كبيران:</strong> تعتمد الأغاني الحديثة غالباً على <strong>قالب الكوبليه واللازمة</strong> (مثل <code dir=\"ltr\">Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). أما معايير الجاز والمسرحيات الغنائية وكثير من أغاني البيتلز (مثل «Yesterday») فتستخدم <strong>قالب AABA</strong>: اللحن الرئيسي مرتين (<code>A</code>)، قسم أوسط متباين (<code>B</code> / بريدج)، ثم العودة إلى <code>A</code>."
+    "ar": "<strong>قالبان كلاسيكيان كبيران:</strong> تعتمد الأغاني الحديثة غالباً على <strong>قالب الكوبليه واللازمة</strong> (مثل <code dir=\"ltr\">Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). أما معايير الجاز والمسرحيات الغنائية وكثير من أغاني البيتلز (مثل «Yesterday») فتستخدم <strong>قالب AABA</strong>: اللحن الرئيسي مرتين (<code>A</code>)، قسم أوسط متباين (<code>B</code> / بريدج)، ثم العودة إلى <code>A</code>.",
+    sv: "<strong>Två tidlösa formmallar:</strong> Moderna låtar använder oftast <strong>vers–refräng-form</strong> (t.ex. <code>Intro – V1 – R – V2 – R – Stick – R – Outro</code>). Jazzstandards, musikaler och många Beatlesklassiker (som ”Yesterday”) använder <strong>AABA-form</strong>: huvudtemat två gånger (<code>A</code>), en kontrasterande mittdel (<code>B</code> / stick) och tillbaka till <code>A</code>."
   }),
   sec6Tag: text({
     "de": "6. Gehörbildungs-Kompass fürs Melodiediktat",
@@ -796,11 +924,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "6. Boussole auditive pour la dictée mélodique",
     "es": "6. Brújula auditiva para el dictado melódico",
     "it": "6. Bussola uditiva per il dettato melodico",
+    "nl": "6. Gehoortrainingskompas voor melodieën",
     "pl": "6. Kompas słuchowy do dyktanda melodycznego",
     "tr": "6. Melodi Diktesi İçin Kulak Pusulası",
     "uk": "6. Компас слуху для мелодичного диктанту",
     "ur": "6. میلوڈی ڈکٹیشن کے لیے سماعتی قطب نما",
-    "ar": "6. بوصلة الأذن للإملاء اللحني"
+    "ar": "6. بوصلة الأذن للإملاء اللحني",
+    sv: "6. Gehörskompass för melodier"
   }),
   sec6Chip: text({
     "de": "4-Schritte-Methode",
@@ -808,11 +938,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Méthode en 4 étapes",
     "es": "Método en 4 pasos",
     "it": "Metodo in 4 passi",
+    "nl": "4-stappenmethode",
     "pl": "Metoda 4 kroków",
     "tr": "4 Adımlı Yöntem",
     "uk": "Метод 4 кроків",
     "ur": "4 قدمی طریقہ",
-    "ar": "طريقة الخطوات الأربع"
+    "ar": "طريقة الخطوات الأربع",
+    sv: "Metod i 4 steg"
   }),
   sec6Title: text({
     "de": "So merkst und erkennst du Melodien im Training sicher",
@@ -820,11 +952,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Comment mémoriser et reconnaître une mélodie à coup sûr",
     "es": "Cómo recordar y reconocer melodías con seguridad",
     "it": "Come ricordare e riconoscere le melodie con sicurezza",
+    "nl": "Zo onthoud en herken je melodieën betrouwbaar tijdens het oefenen",
     "pl": "Jak pewnie zapamiętywać i rozpoznawać melodie",
     "tr": "Egzersizlerde Melodileri Güvenle Nasıl Hatırlarsın?",
     "uk": "Як упевнено запам’ятовувати й розпізнавати мелодії на тренуваннях",
     "ur": "مشق میں دھنوں کو اعتماد سے یاد رکھنے اور پہچاننے کا طریقہ",
-    "ar": "كيف تحفظ الألحان وتتعرف عليها بثقة أثناء التدريب"
+    "ar": "كيف تحفظ الألحان وتتعرف عليها بثقة أثناء التدريب",
+    sv: "Så minns och skriver du säkert ner melodier"
   }),
   sec6Steps: [
     text({
@@ -833,11 +967,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>1. Saisir le contour avant les notes isolées :</strong> Dessinez dans votre tête la silhouette — où la ligne monte, descend ou saute-t-elle ?",
       "es": "<strong>1. Primero el contorno, no notas sueltas:</strong> Dibuja en tu mente la silueta: ¿dónde sube, baja o salta la línea?",
       "it": "<strong>1. Prima il profilo, non le singole note:</strong> Traccia a mente la sagoma — dove la linea sale, scende o salta?",
+      "nl": "<strong>1. Voel eerst de contour, niet de losse noten:</strong> Teken in je hoofd de lijn mee – waar stijgt, daalt of springt de melodie?",
       "pl": "<strong>1. Najpierw kontur, nie pojedyncze dźwięki:</strong> Narysuj w głowie zarys — gdzie linia się wspina, opada lub robi skok?",
       "tr": "<strong>1. Önce tek notaları değil konturu duy:</strong> Zihninde çizgiyi takip et — nerede yükseliyor, iniyor veya atlıyor?",
       "uk": "<strong>1. Спочатку контур, а не окремі ноти:</strong> Уявляйте лінію, де мелодія підіймається, спадає чи робить стрибок — немов невеликий гірський хребет.",
       "ur": "<strong>1. پہلے خاکہ، انفرادی سر نہیں:</strong> ذہن میں لکیر کھینچیں کہ دھن کہاں اوپر جاتی ہے، کہاں نیچے آتی ہے اور کہاں چھلانگ لگاتی ہے — بالکل پہاڑوں کے سلسلے کی طرح۔",
-      "ar": "<strong>1. الخط اللحني أولاً لا النغمات المنفردة:</strong> ارسم في ذهنك أين يصعد اللحن وأين يهبط وأين يقفز — تماماً كسلسلة جبال صغيرة."
+      "ar": "<strong>1. الخط اللحني أولاً لا النغمات المنفردة:</strong> ارسم في ذهنك أين يصعد اللحن وأين يهبط وأين يقفز — تماماً كسلسلة جبال صغيرة.",
+      sv: "<strong>1. Känn konturen först, inte enskilda toner:</strong> Rita linjen i huvudet. Var stiger den, var faller den och var hoppar den?"
     }),
     text({
       "de": "<strong>2. Startton &amp; Zielton in der Tonart verankern:</strong> Höre nach der Referenzkadenz zuerst, auf welcher Solfège-Stufe (<code>Do, Mi, Sol …</code>) die Phrase beginnt und wo sie landet.",
@@ -845,11 +981,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>2. Ancrer la première et la dernière note :</strong> Juste après la cadence, repérez sur quel degré de solfège (<code>Do, Mi, Sol …</code>) la phrase démarre et se pose.",
       "es": "<strong>2. Ancla la nota inicial y final:</strong> Tras la cadencia de referencia, ubica en qué grado de solfeo (<code>Do, Mi, Sol …</code>) arranca y dónde aterriza.",
       "it": "<strong>2. Ancora prima e ultima nota nella tonalità:</strong> Subito dopo la cadenza, individua su quale grado di solfeggio (<code>Do, Mi, Sol …</code>) inizia e dove atterra.",
+      "nl": "<strong>2. Veranker begin- &amp; eindtoon in de toonsoort:</strong> Luister direct na de referentiecadens op welke solfège-trap (<code>Do, Mi, Sol …</code>) de frase begint en waar ze landt.",
       "pl": "<strong>2. Zakotwicz pierwszy i ostatni dźwięk:</strong> Zaraz po kadencji wyłap, od jakiego stopnia solfeżowego (<code>Do, Mi, Sol …</code>) fraza startuje i gdzie ląduje.",
       "tr": "<strong>2. İlk ve son notayı tona sabitle:</strong> Referans kadanstan hemen sonra cümlenin hangi solfej derecesinde (<code>Do, Mi, Sol …</code>) başlayıp bittiğini yakala.",
       "uk": "<strong>2. Закріпіть початкову й кінцеву ноту в тональності:</strong> Після опорного кадансу спершу почуйте, з якого щабля сольфеджіо (<code>Do, Mi, Sol …</code>) починається фраза й де вона зупиняється.",
       "ur": "<strong>2. آغاز اور اختتام کے سر کو کی میں پکڑیں:</strong> حوالہ کیڈنس کے فوراً بعد سنیں کہ جملہ کس سولفیج درجے (<code dir=\"ltr\">Do, Mi, Sol …</code>) سے شروع ہوتا ہے اور کہاں رکتا ہے۔",
-      "ar": "<strong>2. ثبّت نغمة البداية والنهاية في المقام:</strong> بعد القفلة المرجعية استمع أولاً لأي درجة صولفيج (<code dir=\"ltr\">Do, Mi, Sol …</code>) تبدأ بها العبارة وأين تستقر."
+      "ar": "<strong>2. ثبّت نغمة البداية والنهاية في المقام:</strong> بعد القفلة المرجعية استمع أولاً لأي درجة صولفيج (<code dir=\"ltr\">Do, Mi, Sol …</code>) تبدأ بها العبارة وأين تستقر.",
+      sv: "<strong>2. Förankra första och sista tonen i tonarten:</strong> Hör direkt efter referenskadensen vilket solfègesteg (<code>Do, Mi, Sol …</code>) frasen börjar på och var den landar."
     }),
     text({
       "de": "<strong>3. Rhythmus vom Ton trennen:</strong> Klopfe oder sprich im Kopf erst das rhythmische Muster (Achtel, Viertel, Punktierung) und fülle dann die Tonhöhen ein.",
@@ -857,11 +995,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>3. Séparer rythme et hauteurs :</strong> Frappez ou récitez d’abord le rythme (croches, noires, pointées), puis placez les notes dessus.",
       "es": "<strong>3. Separa el ritmo de la altura:</strong> Marca primero el patrón rítmico (corcheas, negras, puntillos) y luego encaja las notas.",
       "it": "<strong>3. Separa ritmo e altezze:</strong> Batti o ripeti prima il ritmo (ottavi, quarti, punti), poi inserisci le note.",
+      "nl": "<strong>3. Scheid ritme en toonhoogte:</strong> Tik of spreek in je hoofd eerst het ritmische patroon (achtsten, kwarten, gepunteerde noten) en vul daarna de toonhoogtes in.",
       "pl": "<strong>3. Oddziel rytm od wysokości:</strong> Wystukaj najpierw schemat rytmiczny (ósemki, ćwierćnuty, kropki), a potem wstaw dźwięki.",
       "tr": "<strong>3. Ritmi perdeden ayır:</strong> Önce ritmik kalıbı (sekizlik, dörtlük, noktalı) zihninde vur, sonra notaları yerleştir.",
       "uk": "<strong>3. Відокремте ритм від висоти:</strong> Простукайте або промовте подумки спершу ритмічний малюнок (восьмі, чверті, пунктир), а вже потім заповніть його висотами.",
       "ur": "<strong>3. تال کو سر سے الگ کریں:</strong> پہلے ذہن میں صرف تال کا پیٹرن (آٹھویں، چوتھائی، ڈاٹڈ نوٹ) تھپتھپائیں یا بولیں، اور پھر اس میں سروں کی اونچائی بھریں۔",
-      "ar": "<strong>3. افصل الإيقاع عن طبقة الصوت:</strong> انقر أو ردّد في ذهنك النمط الإيقاعي أولاً (ثمانيات، أرباع، منقوطة) ثم املأه بعد ذلك بارتفاعات النغمات."
+      "ar": "<strong>3. افصل الإيقاع عن طبقة الصوت:</strong> انقر أو ردّد في ذهنك النمط الإيقاعي أولاً (ثمانيات، أرباع، منقوطة) ثم املأه بعد ذلك بارتفاعات النغمات.",
+      sv: "<strong>3. Skilj rytm från tonhöjd:</strong> Knacka eller säg rytmen först (åttondelar, fjärdedelar, punkteringar) och sätt sedan in tonhöjderna."
     }),
     text({
       "de": "<strong>4. Sofort innerlich mitsingen:</strong> Wer eine Phrase nach einmaligem Hören lautlos nachsingen kann, hat sie im Kurzzeitgedächtnis gespeichert und kann jeden Ton in Ruhe prüfen.",
@@ -869,11 +1009,13 @@ registerData("MELODY_REFERENCE_COPY", {
       "fr": "<strong>4. Rechanter intérieurement tout de suite :</strong> Si vous pouvez fredonner la phrase mentalement après une écoute, elle reste en mémoire le temps d’analyser chaque note.",
       "es": "<strong>4. Tararea mentalmente al instante:</strong> Si puedes cantar la frase por dentro tras oírla una vez, queda guardada para revisar cada nota con calma.",
       "it": "<strong>4. Ricanta subito mentalmente:</strong> Se riesci a canticchiare la frase nella testa dopo un solo ascolto, resta in memoria per analizzare ogni nota con calma.",
+      "nl": "<strong>4. Zing het meteen in stilte na:</strong> Zodra je een frase na één keer luisteren innerlijk kunt neuriën, zit ze in je werkgeheugen en kun je elke noot rustig nakijken.",
       "pl": "<strong>4. Od razu zanuć w myślach:</strong> Jeśli potrafisz powtórzyć frazę w pamięci po jednym odsłuchaniu, spokojnie sprawdzisz każdy jej dźwięk.",
       "tr": "<strong>4. Hemen içinden mırıldan:</strong> Bir dinleyişte içinden söyleyebildiğin cümle belleğine yerleşmiştir; her notasını rahatça kontrol edebilirsin.",
       "uk": "<strong>4. Одразу проспівайте подумки:</strong> Якщо ви можете беззвучно повторити фразу після першого прослуховування, вона вже закріплена в короткочасній пам’яті — і кожну ноту можна спокійно перевірити.",
       "ur": "<strong>4. فوراً اندر ہی اندر گنگنائیں:</strong> اگر آپ ایک بار سن کر فریز کو خاموشی سے ذہن میں دہرا سکتے ہیں تو وہ مختصر یادداشت میں محفوظ ہو چکی ہے — اب ہر سر آرام سے پرکھا جا سکتا ہے۔",
-      "ar": "<strong>4. غنِّها داخلياً فوراً:</strong> من يستطيع ترديد العبارة بصمت بعد سماعها مرة واحدة يكون قد حفظها في ذاكرته القصيرة ويمكنه فحص كل نغمة بهدوء."
+      "ar": "<strong>4. غنِّها داخلياً فوراً:</strong> من يستطيع ترديد العبارة بصمت بعد سماعها مرة واحدة يكون قد حفظها في ذاكرته القصيرة ويمكنه فحص كل نغمة بهدوء.",
+      sv: "<strong>4. Sjung direkt efter i huvudet:</strong> Kan du nynna frasen inom dig efter en enda lyssning ligger den i arbetsminnet, och då kan du undersöka varje ton i lugn och ro."
     })
   ],
   sec6JumpSolfege: text({
@@ -882,11 +1024,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Vers Solfège & Degrés →",
     "es": "Ir a Solfeo y Grados →",
     "it": "Vai a Solfeggio e Gradi →",
+    "nl": "Naar solfège & trappen →",
     "pl": "Do Solfeżu i Stopni →",
     "tr": "Solfej & Derecelere Git →",
     "uk": "До Сольфеджіо й Щаблів →",
-    "ur": "سولفیج اور درجات کی طرف →",
-    "ar": "إلى الصولفيج والدرجات →"
+    "ur": "سولفیج اور درجات کی طرف ←",
+    "ar": "إلى الصولفيج والدرجات ←",
+    sv: "Till solfège & steg →"
   }),
   sec6JumpIntervals: text({
     "de": "Zu Intervallen →",
@@ -894,11 +1038,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Vers les Intervalles →",
     "es": "Ir a Intervalos →",
     "it": "Vai agli Intervalli →",
+    "nl": "Naar intervallen →",
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →"
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
+    sv: "Till intervallen →"
   }),
   sec6JumpRhythm: text({
     "de": "Zu Rhythmus & Takte →",
@@ -906,11 +1052,13 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Vers Rythme & Mesures →",
     "es": "Ir a Ritmo y Compases →",
     "it": "Vai a Ritmo e Tempi →",
+    "nl": "Naar ritme & maatsoort →",
     "pl": "Do Rytmu i Metrum →",
     "tr": "Ritim & Ölçülere Git →",
     "uk": "До Ритму й Розмірів →",
-    "ur": "تال اور میٹر کی طرف →",
-    "ar": "إلى الإيقاع والموازين →"
+    "ur": "تال اور میٹر کی طرف ←",
+    "ar": "إلى الإيقاع والموازين ←",
+    sv: "Till rytm & takt →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -918,10 +1066,12 @@ registerData("MELODY_REFERENCE_COPY", {
     "fr": "Vers l’Arrangement →",
     "es": "Ir a Arreglos →",
     "it": "Vai ad Arrangiamento →",
+    "nl": "Naar arrangeren →",
     "pl": "Do Aranżacji →",
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
-    "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →"
+    "ur": "ارینجنگ کی طرف ←",
+    "ar": "إلى التوزيع الموسيقي ←",
+    sv: "Till arrangering →"
   })
 });

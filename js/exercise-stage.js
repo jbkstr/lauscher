@@ -1089,11 +1089,13 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             fr: "{name}, tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "{name}, presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
             it: "{name}, fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            nl: "{name}, let vooral op de tertsen tussen de tonen — welke akkoordkleur was het?",
             pl: "{name}, wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "{name}, özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "{name}, дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
             ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }
         )
       : tr(
@@ -1102,12 +1104,13 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
           {
             fr: "Tends surtout l’oreille aux tierces entre les notes — quelle couleur d’accord était-ce ?",
             es: "Presta especial atención a las terceras entre las notas: ¿qué color de acorde era?",
-            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?",
+            it: "Fai attenzione soprattutto alle terze tra le note: che colore di accordo era?", nl: "Let vooral op de tertsen tussen de tonen – welke akkoordkleur was het?",
             pl: "Wsłuchaj się przede wszystkim w tercje między dźwiękami — jaka to barwa akordu?",
             tr: "Özellikle notalar arasındaki üçlülere dikkat et — bu hangi akor rengiydi?",
             uk: "Дослухайся насамперед до терцій між нотами — яке це забарвлення акорду?",
             ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کارڈ تھا؟",
-            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟"
+            ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
+            sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?"
           }
         );
   }

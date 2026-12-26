@@ -9,11 +9,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "fr": "Mode d’emploi • Rythme",
     "es": "Instrucciones • Ritmo",
     "it": "Istruzioni • Ritmo",
+    "nl": "Handleiding • Ritme",
     "pl": "Instrukcja • Rytm",
     "tr": "Rehber • Ritim",
     "uk": "Як це працює • Ритм",
     "ur": "طریقہ کار • ردھم",
-    "ar": "كيف يعمل • الإيقاع"
+    "ar": "كيف يعمل • الإيقاع",
+    sv: "Guide • Rytm"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -21,11 +23,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "fr": "Comment fonctionne l’entraînement rythmique",
     "es": "Cómo funciona el entrenamiento rítmico",
     "it": "Come funziona l’allenamento ritmico",
+    "nl": "Zo werkt de ritmetraining",
     "pl": "Jak działają ćwiczenia rytmiczne",
     "tr": "Ritim çalışması nasıl işler?",
     "uk": "Як працюють ритмічні тренування",
     "ur": "ردھم کی تربیت کیسے کام کرتی ہے",
-    "ar": "كيف يعمل تدريب الإيقاع"
+    "ar": "كيف يعمل تدريب الإيقاع",
+    sv: "Så fungerar rytmträningen"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -33,11 +37,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "fr": "Travaillez la pulsation et la mesure, la dictée rythmique, la frappe d’oreille &amp; à vue et le timing du groove, sur une portée à une ligne et au tempo de votre choix (BPM).",
     "es": "Practica el pulso y el compás, el dictado rítmico, los ritmos de oído &amp; a primera vista y el timing del groove, en un pentagrama de una línea y con el tempo (BPM) que elijas.",
     "it": "Allena pulsazione e metro, dettato ritmico, ritmi a orecchio &amp; a prima vista e il timing del groove, su un rigo a una linea e con il tempo (BPM) che preferisci.",
+    "nl": "Train puls en maatgevoel, ritmisch dictee, natikken &amp; van blad tappen en groovegevoel — overzichtelijk genoteerd op een eenlijnige percussienotenbalk en in realtime aan te passen via het tempo (BPM).",
     "pl": "Ćwicz puls i metrum, dyktando rytmiczne, stukanie ze słuchu i z nut oraz wyczucie groove’u — na jednoliniowej pięciolinii i w wybranym tempie (BPM).",
     "tr": "Nabzı ve ölçüyü, ritim diktesini, kulaktan ve notadan ritim çalmayı ve groove zamanlamasını çalış — tek çizgili dizekte ve seçtiğin tempoda (BPM).",
     "uk": "Тренуй пульс і метр, ритмічний диктант, повторення ритмів на слух і з нот та відчуття ґруву — на однолінійному стані й у зручному темпі (BPM).",
     "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
-    "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها."
+    "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
+    sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid."
   }),
   sections: html({
     de: `
@@ -125,6 +131,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
         <p>Inizia <strong>Riproduci il ritmo</strong> con il <strong>click attivo</strong> intorno a 80–95 BPM e attiva <strong>Avanti automatico</strong> in basso a sinistra se preferisci. Quando la tua pulsazione è salda, accetta la sfida della <strong>modalità alla cieca</strong>, della <strong>lettura ritmica senza metronomo</strong>, di <strong>Solo ascolto</strong> o dell’<strong>Esame</strong>.</p>
       </div>
     `,
+    nl: `
+      <h3>De oefeningen in vogelvlucht</h3>
+      <ul class="article-steps-list">
+        <li><strong>Maatsoort &amp; metrum:</strong> Luister naar twee maten percussie (met een geaccentueerde tel <code>1</code>) en onderscheid <code>4/4</code> &amp; <code>3/4</code> (niveau 1), <code>2/4</code> &amp; <code>6/8</code> (niveau 2) en onregelmatige maatsoorten <code>5/4</code> &amp; <code>7/8</code> (niveau 3). Gebruik <strong>Kwartpuls</strong> op elk moment als neutraal referentiepunt.</li>
+        <li><strong>Ritmedictee:</strong> Na één maat voortellen klinkt een ritme op de clave. Tot en met niveau 4 los je één patroon tel voor tel op, van kwartnoten, achtsten &amp; rusten via offbeats &amp; triolen tot zestiende noten en syncopen. Vanaf niveau 5 hoor je meerdere maten en kies je bij elke maat de juiste notatie. <strong>Metronoom (1–4)</strong>, <strong>Tel herhalen</strong> of <strong>Maat herhalen</strong> en <strong>Automatisch volgende</strong> helpen je verder.</li>
+        <li><strong>Puls en echo:</strong> Tik mee met de puls totdat alle vakjes vol zijn. Later benoem je ook de maatsoort of herhaal je twee maten als echo.</li>
+        <li><strong>Ritme natikken:</strong> Lauscher telt voor en speelt het patroon voor, daarna tik je het na op de <strong>Tap-pad</strong> (of <code>Spacebar</code>). <strong>Klik: Aan/Uit</strong> en <strong>Patroon afspelen</strong> helpen je op weg; op niveau 4 (<em>Blinde modus</em>) valt de klik weg tijdens jouw beurt.</li>
+        <li><strong>Ritmes van blad tikken:</strong> Hier is geen audiovoorbeeld. Lees het ritme rechtstreeks van de notenbalk af en tik het na 1 maat voortellen mee met de metronoom (niveau 4: <em>Zonder metronoom</em>).</li>
+        <li><strong>Tijdlijn:</strong> Na het tappen zie je bij elke tel of deze <code>exact</code>, <code>close</code>, <code>missed</code> of <code>extra</code> was.</li>
+        <li><strong>Groove, accenten &amp; microtiming:</strong> Niveau 1 herkent <em>groovestijlen</em> (mars, backbeat, syncope, swing, 3 tegen 2), niveau 2 zoekt het <em>offbeat cowbell-accent</em> (<code>1</code>–<code>4+</code>), niveau 3 traint <em>microtiming (±55 ms)</em> en niveau 4 <em>pro-timing (±28 ms)</em> (te vroeg / gehaast, strak in the pocket of laid-back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Oefentips &amp; categorie-examen</h4>
+        <p>Begin bij <strong>Ritme natikken</strong> met de <strong>klik AAN</strong> rond 80–95 BPM en zet linksonder zo nodig <strong>Automatisch volgende</strong> aan. Zodra je interne klok stevig zit, waag je je aan de <strong>Blinde modus</strong>, <strong>Ritmes van blad tikken zonder metronoom</strong>, <strong>Alleen luisteren</strong> of het <strong>Categorie-examen</strong>.</p>
+      </div>
+    `,
     pl: `
       <h3>Ćwiczenia w skrócie</h3>
       <ul class="article-steps-list">
@@ -208,6 +231,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>نصائح التمرين واختبار الفئة</h4>
         <p>ابدأ <strong>النقر الإيقاعي</strong> مع تشغيل <strong>مساعد النقرة</strong> حول 80–95 BPM وفعّل <strong>التالي تلقائياً</strong> إذا رغبت. وما إن يرسخ إحساسك بالزمن، انتقل إلى <strong>الوضع الأعمى</strong> أو <strong>النقر من النوتة بلا مترونوم</strong> أو <strong>الاستماع فقط</strong> أو <strong>اختبار الفئة</strong>.</p>
+      </div>
+    `,
+    sv: `
+      <h3>Övningarna i en överblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>Känn igen taktart &amp; metrum:</strong> Hör två takter slagverk (med betonad <code>1</code>) och skilj på <code>4/4</code> &amp; <code>3/4</code> (nivå 1), <code>2/4</code> &amp; <code>6/8</code> (nivå 2) och de udda takterna <code>5/4</code> &amp; <code>7/8</code> (nivå 3). Längst ner ger <strong>Fjärdedelspuls</strong> grundpulsen när som helst.</li>
+        <li><strong>Rytmdiktat:</strong> Efter 1 takts inräkning spelas en rytm på clave. Till och med nivå 4 löser du ett mönster slag för slag, från fjärdedelar, åttondelar &amp; pauser via offbeats &amp; trioler till sextondelar och synkoper. Från nivå 5 hör du flera takter och väljer notbilden som passar för var och en. Till hjälp har du <strong>Metronom (1–4)</strong>, <strong>Slaget igen</strong> eller <strong>Takten igen</strong> och automatisk fortsättning.</li>
+        <li><strong>Puls och eko:</strong> Tryck med i pulsen tills alla fält är fulla. Senare bestämmer du dessutom takten eller trycker efter två takter.</li>
+        <li><strong>Tryck efter rytmen:</strong> Du hör inräkningen och förebilden och trycker rytmen på <strong>tryckplattan</strong> (eller med <code>mellanslag</code>). <strong>Klick: på/av</strong> och <strong>Spela upp</strong> hjälper dig. På nivå 4 (<em>I blindo</em>) tystnar klicket under din omgång.</li>
+        <li><strong>Tryck rytmer direkt från noter:</strong> Här spelas inget upp i förväg. Du läser rytmen direkt i notsystemet och trycker den till metronomen efter 1 takts inräkning (nivå 4: <em>utan metronom</em>).</li>
+        <li><strong>Tidslinje:</strong> Efteråt ser du för varje slag om det var <code>exakt</code>, <code>nära</code>, <code>missat</code> eller <code>för mycket</code>.</li>
+        <li><strong>Groove, accenter &amp; mikrotiming:</strong> Nivå 1 skiljer på <em>groovestilar</em> (marsch, backbeat, synkop, swing, 3 mot 2), nivå 2 söker koskällans <em>offbeataccent</em> (<code>1</code>–<code>4+</code>), nivå 3 tränar <em>mikrotiming (±55 ms)</em> och nivå 4 <em>proffstiming (±28 ms)</em> (för tidigt, exakt ”i pocket” eller bakåtlutat).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tips för övningen &amp; kategoriprovet</h4>
+        <p>Börja på <strong>tryckplattan</strong> med <strong>klicket</strong> på i 80–95 BPM, och slå vid behov på automatisk fortsättning nere till vänster. När din inre puls sitter testar du dig <strong>i blindo</strong>, med <strong>noter utan metronom</strong>, i läget <strong>Bara lyssna</strong> eller i <strong>kategoriprovet</strong>.</p>
       </div>
     `
   })

@@ -180,6 +180,95 @@ registerRenderers("modes", {
     </article>
   `;
 },
+  nl: function renderModesReferenceHTML_NL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_NL
+    : MODES_ENCYCLOPEDIA_NL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Kernprincipe</span>
+        <span class="k-ratio-chip">Relatief vs. parallel</span>
+      </div>
+      <h4>Wat zijn modi precies?</h4>
+      <p>
+        Een <strong>modus</strong> ontstaat wanneer je precies dezelfde verzameling tonen gebruikt, maar een andere noot als rustpunt en <strong>thuisbasis (tonica)</strong> kiest. Blijf je strikt op de witte pianotoetsen (de tonen van C majeur), dan levert elke begintoon een eigen patroon van hele en halve toonafstanden op: begin op <code>D</code> voor <em>dorisch</em>, <code>E</code> voor <em>frygisch</em>, <code>F</code> voor <em>lydisch</em>, <code>G</code> voor <em>mixolydisch</em>, <code>A</code> voor <em>eolisch</em> of <code>B</code> voor <em>lokrisch</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relatief (dezelfde toetsen)</h5>
+          <p>Handig voor het klavieroverzicht: “D dorisch gebruikt precies dezelfde toetsen als C majeur.” Voor je gehoor in het begin wel lastig, omdat C steeds als thuishaven probeert te klinken.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallel (dezelfde grondtoon!)</h5>
+          <p><strong>De sleutel voor gehoortraining:</strong> Speel alle 7 modi vanaf <code>C</code>! Nu verraadt één kenmerkende toon meteen de sfeer (bijv. <code>C → Fis</code> = lydisch, <code>C → Bes</code> = mixolydisch).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Het modale helderheidsspectrum</span>
+        <span class="k-ratio-chip">Helder → Donker</span>
+      </div>
+      <h4>Gesorteerd op helderheid (langs de kwintencirkel)</h4>
+      <p>
+        Orden de 7 kerktoonladders van helderst naar donkerst in plaats van trap 1–7, dan zakt er bij elke stap letterlijk <strong>één enkele toon een halve toon omlaag</strong> — precies volgens de kwintencirkel:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisch (♯4)</span>
+        <span class="mode-spec-chip">2. Ionisch</span>
+        <span class="mode-spec-chip">3. Mixolydisch (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisch (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisch (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisch (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Modi filteren">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_NL.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Majeurfamilie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mineurfamilie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mineurvarianten (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (voorbeeld op ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktertoon:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Stappenformule:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Toonladder (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkoordlus: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Songwriting &amp; modale harmonie</span>
+        <span class="k-ratio-chip">Het modale centrum vasthouden</span>
+      </div>
+      <h4>Modaal componeren zonder terug te glijden naar majeur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Ontwijk de tritonus van de hoofdtoonsoort:</strong> Binnen de tonen van C majeur vormen <code>F</code> en <code>B</code> de tritonus van G7, die het gehoor meteen terugtrekt naar C. Schrijf je in D dorisch of G mixolydisch? Vermijd dan om te blijven hangen op G7 → C, zodat je gekozen modus centraal blijft staan.</li>
+        <li><strong>Steun op modale lussen met twee akkoorden:</strong> In plaats van lange reeksen van vier akkoorden pendelen modale grooves rustig tussen het tonica-akkoord en het buurakkoord dat de <strong>karaktertoon</strong> benadrukt (bijv. <code>Cm – F</code> in C dorisch zet de heldere <code>A</code> in de schijnwerpers).</li>
+        <li><strong>Veranker met een pedaaltoon (drone):</strong> Een aangehouden open grondtoon + kwint in de bas legt je modale thuisbasis meteen vast — waardoor elke melodische kleur daarboven helder uitkomt.</li>
+      </ul>
+    </article>
+  `;
+},
   fr: function renderModesReferenceHTML_FR(familyFilter = "all") {
   const list = MODES_ENCYCLOPEDIA_FR.filter(m => familyFilter === "all" || m.family === familyFilter);
 
@@ -865,5 +954,94 @@ registerRenderers("modes", {
   `;
 
   return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  sv: function renderModesReferenceHTML_SV(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_SV
+    : MODES_ENCYCLOPEDIA_SV.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Grundprincip</span>
+        <span class="k-ratio-chip">Relativt eller parallellt</span>
+      </div>
+      <h4>Vad är egentligen modus (kyrkotonarter)?</h4>
+      <p>
+        Ett <strong>modus</strong> uppstår när vi använder samma tonförråd men gör en annan ton till vilande <strong>grundton (toncentrum)</strong>. På pianots vita tangenter (tonerna i C-dur) får man beroende på startton en helt annan följd av hel- och halvtonssteg: från <code>D</code> blir det <em>dorisk</em>, från <code>E</code> <em>frygisk</em>, från <code>F</code> <em>lydisk</em>, från <code>G</code> <em>mixolydisk</em>, från <code>A</code> <em>eolisk</em> och från <code>B</code> <em>lokrisk</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relativt (samma tangenter)</h5>
+          <p>Bra för teori &amp; greppbilder: ”D-dorisk använder exakt samma toner som C-dur.” Men lömskt för gehöret, eftersom C ofta klingar kvar i örat.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallellt (samma grundton!)</h5>
+          <p><strong>Nyckeln för gehöret:</strong> Spela alla 7 modus från <code>C</code>! Då visar en enda karaktärston direkt hur stämningen byts (t.ex. <code>C → fiss</code> = lydisk, <code>C → bess</code> = mixolydisk).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Klangspektrumet</span>
+        <span class="k-ratio-chip">Ljust → mörkt</span>
+      </div>
+      <h4>Ordning efter ljusstyrka (i kvintcirkeln)</h4>
+      <p>
+        Ordnar man de 7 kyrkotonarterna efter <strong>ljusstyrka</strong> i stället för efter steg (1–7), ändras från modus till modus exakt <strong>en enda ton en halvton nedåt</strong>, precis längs kvintcirkeln:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisk (♯4)</span>
+        <span class="mode-spec-chip">2. Jonisk</span>
+        <span class="mode-spec-chip">3. Mixolydisk (♭7)</span>
+        <span class="mode-spec-chip">4. Dorisk (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eolisk (+♭6)</span>
+        <span class="mode-spec-chip">6. Frygisk (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisk (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrera modus">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alla (${MODES_ENCYCLOPEDIA_SV.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamiljen (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mollfamiljen (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollvarianter (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (exempel från ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karaktärston:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Stegföljd:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Ackordslinga: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Komponera i praktiken</span>
+        <span class="k-ratio-chip">Så håller sig modus stabila</span>
+      </div>
+      <h4>Komponera modalt utan att tippa över i vanlig dur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Undvik tritonusfällan:</strong> I klassisk C-dur bildar <code>F</code> och <code>B</code> tillsammans tritonus i G7-ackordet, som drar hårt mot C. Undvik i dorisk (D) och mixolydisk (G) långa V7→I-vändningar från den ursprungliga durtonarten, annars tappar ditt modus sitt eget hem.</li>
+        <li><strong>Använd modala ackordslingor:</strong> I stället för komplexa funktionskedjor med 4 ackord pendlar modala stycken oftast mellan grundackordet och just det grannackord som bär <strong>karaktärstonen</strong> (t.ex. innehåller <code>Cm – F</code> i C-dorisk det ljusa <code>A</code>).</li>
+        <li><strong>Orgelpunkt (bordun):</strong> En liggande grundton + kvint i basen förankrar moduset direkt. Örat hör varje skalsteg som en spänning i förhållande till det centrumet.</li>
+      </ul>
+    </article>
+  `;
 }
 });

@@ -5070,17 +5070,8 @@
   color: var(--raccoon-muted);
 }
 
-.fb-mini-select {
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-pill);
-  padding: 0.22rem 0.62rem;
-  cursor: pointer;
-  max-width: 158px;
+.fb-mini-dropdown {
+  width: 172px;
 }
 
 /* 12 Grundtöne (6 × 2 Raster) */
@@ -5224,10 +5215,6 @@
   background-color: var(--lilac);
   border-color: var(--lilac-strong);
   color: var(--raccoon-dark);
-}
-
-.fb-bass-select {
-  width: 100%;
 }
 
 /* Farblegende */
