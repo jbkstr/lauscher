@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open-sounding chords, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
 
 **Improved**
+- On the Home screen the raccoon sits on the edge of the practice card beside a speech bubble and a curved line of notes. Tap the raccoon or the circular arrow to change the thought.
 - The floating navigation bar and the playback controls in exercises and warm-ups now share a taller capsule with more room to tap.
 - The navigation bar softly refracts scrolling content at its edges while the icons stay sharp. Dark Folk has a deeper graphite background. Selected segments pick up the theme color, and volume sliders have a satin grip.
 - Compact exercise layouts leave room for answer keys and feedback on short screens. Rhythm dictation keeps beat labels available to screen readers in landscape. Notation examples in settings have stronger contrast and the Nashville matrix has larger tap targets.

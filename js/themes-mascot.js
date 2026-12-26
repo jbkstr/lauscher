@@ -241,12 +241,25 @@ function resetMascotSlot(slotName) {
   }
 }
 
+// Sitzende Posen für die Kartenkante, über dieselben Bildschlüssel wie die
+// Effekt-Anker. Die Reihenfolge der kleinen und der HD-Bundles unterscheidet sich.
+const HERO_SEATED_POSES = new Set([
+  "1s8h3gdt4b", "99wq508q2", // Instrumentenkoffer
+  "dqzsrgou7", "1roasc27ga", // Buch
+  "1p8zbu6qwf", "gfuocw81y", // Kopfhörer
+  "16c2c8loln", "5lx1z47ha", // lauschend
+  "13pzu1wrgb", "1tr21qmb5m", "2ewcfrpw7", "1ny4uwe87m", // Metal, sitzend
+  "1vmonhhqz7", "142rthdbq2", "1ea5byrufz", "1bv7j5pcwm" // Metal, lauschend
+]);
+
 function getMascotAssetUri(mood = "idle", options = null) {
   const key = normalizeMascotMoodKey(mood);
   const useMetal = isMetalMascotThemeActive();
   const hdVariants = wantsMascotHd(options) ? getMascotHdVariantsForMood(key) : [];
   const useHd = hdVariants.length > 0;
-  const variants = useHd ? hdVariants : getMascotVariantsForMood(key);
+  const pool = useHd ? hdVariants : getMascotVariantsForMood(key);
+  const seated = options?.slot === "hero" ? pool.filter(uri => HERO_SEATED_POSES.has(getMascotFxPoseKey(uri))) : [];
+  const variants = seated.length ? seated : pool;
   const effectiveMetal = useMetal && (useHd
     ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS))
     : isMascotMetalBundleReady());
@@ -269,7 +282,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
     }
   }
 
-  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key;
+  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key + (seated.length ? ":hero" : "");
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
@@ -360,10 +373,7 @@ function startMascotAmbientRotation() {
     const welcomeEl = document.getElementById("welcomeOnboarding");
     if (welcomeEl && !welcomeEl.classList.contains("hidden")) return;
 
-    if (state.currentView === "home") {
-      const homeMood = Math.random() < 0.22 ? (Math.random() < 0.5 ? "listening" : "happy") : "idle";
-      rotateMascotSlot("heroMascotSvg", homeMood, { slot: "hero", forceRotate: true });
-    } else if (state.currentView === "space") {
+    if (state.currentView === "space") {
       rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
     }
   }, 15000);

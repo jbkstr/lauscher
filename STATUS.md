@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- Codex · `codex/hero-impulse` · Startseite mit sitzendem Lauschebären, Sprechblase und Notenlinie umgesetzt. Offen sind die neuen übungsbezogenen Gedanken, Tests und der Web/Native-Abgleich.
 
 ## Offen am Mac
 

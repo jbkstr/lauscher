@@ -654,8 +654,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const triggerHeroQuoteRefresh = () => {
     pickRandomQuote();
-    const tapMood = Math.random() < 0.25 ? "happy" : "idle";
-    rotateMascotSlot("heroMascotSvg", tapMood, { slot: "hero", forceRotate: true });
+    const item = getLocalizedQuotes()[state.currentQuoteIndex];
+    if (item) announceForScreenReader(item.cat + ". " + item.text);
+    rotateMascotSlot("heroMascotSvg", "listening", { slot: "hero", forceRotate: true });
   };
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);

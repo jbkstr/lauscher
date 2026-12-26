@@ -633,40 +633,51 @@ main:focus,
   gap: 1rem;
 }
 
-/* Lauschebär frei auf der Fläche (ohne Rahmen-Kästchen, Idee 10 Variante A): steht unten bündig neben
-   dem Zitat, das als Sprechblase mit Zipfel zu ihm zeigt. Große Anzeige → HD-Pose (Slot "hero"). */
+/* Der Bär sitzt auf der Kartenkante. Die Notenlinie bleibt unter der Blase,
+   auch wenn deren Text wächst. Auf breiten Bildschirmen endet sie beim Bären. */
 .hero-top {
+  --hero-bear-size: clamp(104px, 33vw, 132px);
   display: flex;
   align-items: flex-end;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  position: relative;
+  isolation: isolate;
+  gap: 8px;
+  margin-block: 11px -18px;
+}
+
+.hero-staff {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: min(100%, 380px);
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+}
+
+[dir="rtl"] .hero-staff {
+  transform: scaleX(-1);
 }
 
 .hero-mascot-btn {
   position: relative;
+  flex: none;
   background: none;
   border: 0;
   border-radius: var(--radius-md);
-  width: 92px;
   padding: 0;
-  margin-inline-start: -0.2rem;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  align-self: flex-end;
+  margin-bottom: -6px;
   cursor: pointer;
-  flex-shrink: 0;
   box-shadow: none;
   transition: transform 0.15s ease;
 }
 
-/* weicher Bodenschatten unter den Pfoten */
 .hero-mascot-btn::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 1px;
-  width: 66px;
+  bottom: 2px;
+  width: 73%;
   height: 11px;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center, rgba(40, 60, 48, 0.22), transparent 70%);
@@ -677,7 +688,8 @@ main:focus,
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 70%);
 }
 
-.hero-mascot-btn:focus-visible {
+.hero-mascot-btn:focus-visible,
+.hero-quote-new-btn:focus-visible {
   outline: 3px solid var(--sage-strong);
   outline-offset: 2px;
 }
@@ -689,17 +701,13 @@ main:focus,
 .hero-mascot-avatar {
   position: relative;
   z-index: 1;
-  width: 92px;
-  height: 92px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.hero-mascot-avatar svg {
-  width: 92px;
-  height: 92px;
+.hero-mascot-avatar,
+.hero-mascot-avatar > svg:not(.mascot-fx) {
   display: block;
+  width: var(--hero-bear-size);
+  height: var(--hero-bear-size);
 }
 
 .hero-bubble {
@@ -707,84 +715,81 @@ main:focus,
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 7px;
   position: relative;
   background: var(--surface-white);
-  border-radius: var(--radius-lg);
-  padding: 1rem;
+  border-radius: 22px;
+  margin-bottom: 39px;
+  padding: 12px 16px 15px;
   box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
 }
 
-/* Zipfel unten zum Bären hin (RTL gespiegelt) */
 .hero-bubble::before {
   content: "";
   position: absolute;
-  inset-inline-start: -6px;
-  bottom: 18px;
+  inset-inline-end: -6px;
+  bottom: min(32%, 38px);
   width: 14px;
   height: 14px;
   background: inherit;
-  border-end-start-radius: 3px;
+  border-start-end-radius: 3px;
   transform: rotate(45deg);
-  pointer-events: none;
 }
 
 [dir="rtl"] .hero-bubble::before {
   transform: rotate(-45deg);
 }
 
-/* Dunkel: Blase eine Stufe heller als die Karte, sonst verschwimmt sie im Verlauf */
 :root[data-appearance="dark"] .hero-bubble {
   background: var(--surface-warm);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
-.hero-bubble-footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 0.45rem;
-}
-
 .hero-quote-new-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.22rem;
-  padding: 0.2rem 0;
+  position: absolute;
+  top: 0;
+  inset-inline-end: 2px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: none;
   color: var(--sage-strong);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
   cursor: pointer;
   box-shadow: none;
-  transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .hero-quote-new-btn:active {
   transform: scale(0.95);
-  opacity: 0.7;
 }
 
-/* Kategorie des Zitats als ruhige Überzeile statt Pille */
 .quote-badge {
-  align-self: flex-start;
-  color: var(--peach-strong);
-  font-size: 0.66rem;
+  padding-inline-end: 34px;
+  font-size: 0.67rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 20px;
+  letter-spacing: 0.085em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--peach-strong);
 }
 
 .hero-quote-text {
-  font-size: 0.9rem;
-  line-height: 1.4;
+  font-size: 0.9375rem;
+  line-height: 1.36;
+  text-wrap: pretty;
   font-weight: 600;
   color: var(--raccoon-dark);
+}
+
+@media (max-width: 365px) {
+  .hero-top { gap: 6px; }
+  .hero-bubble { padding: 10px 12px 12px; gap: 4px; margin-bottom: 34px; }
+  .hero-quote-text { font-size: 0.875rem; }
+  .hero-bubble::before { bottom: min(25%, 28px); }
 }
 
 /* Weiterüben-Zeile in der Hero-Karte (ersetzt den früheren schwebenden Knopf, der Karten verdeckte).
@@ -1831,7 +1836,7 @@ button.practice-cal-day {
   gap: 0.65rem;
 }
 
-/* Wie die Startseite (.hero-top), aber gespiegelt: Sprechblase links, Lauschebär frei rechts.
+/* Wie die Startseite (.hero-top): Sprechblase links, Lauschebär frei rechts.
    Große Anzeige → HD-Pose (Slot "space"). */
 .account-hero-head {
   display: flex;
