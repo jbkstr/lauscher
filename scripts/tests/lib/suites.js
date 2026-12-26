@@ -265,6 +265,10 @@ const SUITES = {
     title: "Bass im Tab – Auswahl, vier Saiten, Bassphrasen, Klang, Fehlergedächtnis, Links und Mixe",
     files: ["js/tab-read.js", "js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/homework.js", "js/practice-mix.js", "js/categories-notation.js", "js/state.js"]
   },
+  "piano-comping": {
+    title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
+    files: ["js/piano-comping.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
+  },
   "tab-path": {
     title: "Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und Wege zu Griffbrett und Wissen – Beispiele, Schritte, Instrument, Grenzen",
     files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/practice-mix.js", "js/categories-notation.js", "js/fretboard.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]

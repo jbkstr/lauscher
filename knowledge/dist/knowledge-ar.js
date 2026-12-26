@@ -3021,6 +3021,173 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">النظرية: التابلاتشر →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"البيانو: من ورقة التآلفات إلى الأغنية","subtitle":"لماذا لا يبدو الباص باليسرى والتآلف باليمنى كالأغنية بعد","tag":"تطبيق على البيانو","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">تطبيق عملي</span>
+        <h2>من ورقة التآلفات إلى الأغنية</h2>
+        <p class="article-lead">أنت تعرف التآلفات. تعزف الباص باليسرى والتآلف الثلاثي باليمنى، ومع ذلك لا يبدو العزف كالأغنية. المشكلة ليست في وضع أصابعك. فمعظم ما تسمعه في التسجيل غير مكتوب على ورقة التآلفات.</p>
+        <p>ما ينقص هو مسار الباص، وتوزيع النغمات، والإيقاع، والجمل القصيرة، وبناء الأغنية. هنا تُضاف واحدًا تلو الآخر، طبقة فوق طبقة، ودائمًا على التآلفات الأربعة نفسها.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>في المرتين تقول الورقة ⁦C, G, Am, F⁩</h4>
+          <p>استمع أولًا إلى النسختين. في الرسم يمثّل كل سطر مفتاحًا واحدًا، من الحاد إلى الغليظ، وتُظهر المربعات متى يصدر الصوت. المس تآلفًا لتسمع مازورته وحدها.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">كما في الورقة</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">كما في الأغنية</span></button>
+          </div>
+        </div>
+        <h3>1. استمع أولًا: من يعزف ماذا؟</h3>
+        <p>في التسجيل تعزف عادةً فرقة كاملة، أما أنت فلديك يدان. لذلك لا تقلّد كل شيء، بل انقل الأهم.</p>
+        <ul class="article-steps-list">
+          <li><strong>الباص والطبل الجهير</strong> يصبحان يدك اليسرى.</li>
+          <li><strong>السنير أو التصفيق</strong> يصبحان نبرات في اليمنى، غالبًا على 2 و4.</li>
+          <li><strong>الهاي-هات أو الغيتار</strong> يصبحان نغمات خافتة بين النبضات، وغالبًا بالإبهام.</li>
+          <li><strong>الوتريات والخلفيات الممتدة</strong> تصبح نغمات طويلة ودواسة.</li>
+          <li><strong>الريف الذي يعرفه الجميع</strong> يأتي في الأعلى في اليد اليمنى.</li>
+          <li><strong>الغناء</strong> لا تعزفه. بل تترك له مساحة.</li>
+        </ul>
+        <p>استمع إلى اللازمة ثلاث مرات: مرة إلى الباص وحده، ومرة إلى الطبول وحدها، ومرة إلى ما قد تدندنه. اختر من ذلك <strong>خط باص واحدًا وإيقاعًا واحدًا وعلامة مميّزة واحدة</strong>. ونادرًا ما تحتاج إلى أكثر.</p>
+        <h3>2. اليسرى: الباص ذاهب إلى مكان ما</h3>
+        <p>إذا وضعت النغمة الأساسية وحدها على النبضة 1، حصلت على أربعة تآلفات منفصلة. أما في الأغنية فيعزف الباص خطًا يربط بينها. ولذلك ثلاث طرق:</p>
+        <ul class="article-steps-list">
+          <li><strong>خذ إيقاع الطبل الجهير.</strong> من أكثرها شيوعًا 1، ثم «2 و»، ثم 3.</li>
+          <li><strong>امشِ خطوة خطوة بدل القفز.</strong> ضع B (سي) في الباص تحت تآلف G، فيسير الخط ⁦C, B, A⁩. ويُكتب ذلك على الورقة ⁦G/B⁩.</li>
+          <li><strong>اعزف نغمة رابطة قبل التغيير مباشرة.</strong> هنا تقود G من A إلى F، ثم لاحقًا من F رجوعًا إلى C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>من النغمة الأساسية إلى الخط</h4>
+          <p>تبقى اليمنى كما هي. اليسرى وحدها تتغيّر.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">النغمات الأساسية فقط</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">خط الباص</span></button>
+          </div>
+        </div>
+        <h3>3. اليمنى: لون بدل التآلف الثلاثي</h3>
+        <p>في أغاني البوب تسمع التآلف الثلاثي المجرّد أقل مما توحي به الورقة. ثلاثة أشياء تصنع الفرق:</p>
+        <ul class="article-steps-list">
+          <li><strong>نغمة تبقى في مكانها.</strong> هنا تناسب G التآلفات الأربعة كلها. فيصبح Am هو Am7، ويبدو F من دون ثالثته A مفتوحًا وواسعًا (⁦Fsus2⁩).</li>
+          <li><strong>تُحذف النغمات المكرّرة.</strong> إذا كانت B في الباص، فلا حاجة إلى تكرارها في اليمنى.</li>
+          <li><strong>النغمة العليا هي الأهم.</strong> تُسمع كلحن صغير، وهو هنا ⁦C, D, C, C⁩. إذا تصادمت مع الغناء، فابحث عن وضع آخر.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>تآلف ثلاثي أم صوت مفتوح؟</h4>
+          <p>خط الباص نفسه. وفي اليمنى لا يتحرّك إلا ما يجب أن يتحرّك.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">تآلفات ثلاثية</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">صوت مفتوح</span></button>
+          </div>
+        </div>
+        <h3>4. اليدان تعزفان غروفًا واحدًا</h3>
+        <p>هنا تظهر الصعوبة الكبرى غالبًا. يتدرّب كثيرون على اليمنى واليسرى منفصلتين ثم يجمعونهما. لكن الغروف لا ينشأ إلا <strong>بين</strong> اليدين. لذلك قسّم يدك اليمنى: النغمات العليا على النبضات، والإبهام يعزف بخفوت بينها. ومع الباص تحصل على نغمات متواصلة من ذوات السن، كما في الهاي-هات.</p>
+        <p>انقره أولًا على الطاولة وقل: «معًا، إبهام، أعلى، معًا، معًا، إبهام، أعلى، إبهام». ولا تنتقل إلى المفاتيح إلا حين يجري ذلك بسلاسة.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>ممتد أم بالغروف؟</h4>
+          <p>النغمات نفسها، لكنها موزّعة بشكل مختلف على المازورة.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">تآلفات ممتدة</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">مع الغروف</span></button>
+          </div>
+        </div>
+        <h3>5. التآلف يصل أبكر مما تظن</h3>
+        <p>في كثير من أغاني البوب لا يتغيّر التآلف على 1، بل قبلها على «4 و». ومع ذلك يأتي الباص على 1. هذه الإزاحة الصغيرة تدفع الموسيقى إلى الأمام، ومن دونها قد تبدو الأغنية جامدة. في الرسم يدل الإطار المتقطّع على نغمة ما زالت ممتدة من المازورة السابقة.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>على 1 أم أبكر؟</h4>
+          <p>انتبه إلى الانتقال بين المازورتين. تدرّب على التغيير المبكّر في موضع واحد أولًا، مثلًا قبل F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">التغيير على 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">تغيير مبكّر</span></button>
+          </div>
+        </div>
+        <h3>6. اعزف في الفراغات</h3>
+        <p>حين لا يغنّي أحد، يمكن للبيانو أن يجيب. تكفي ثلاث إلى خمس نغمات، والأخيرة تقود إلى التآلف التالي. في دو الكبير تناسب <strong>⁦C, D, E, G, A⁩</strong> التآلفات الأربعة كلها. وإن كان للأغنية ريف معروف، فاعزفه بدل جملة من عندك. فهو يكشف اسم الأغنية أسرع من أي تآلف جميل.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>المازورة الرابعة تجيب</h4>
+          <p>يُظهر الرسم المازورة التي فيها الجملة القصيرة.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">من دون جملة</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">مع جملة</span></button>
+          </div>
+        </div>
+        <h3>7. المقطع واللازمة ليسا سواء</h3>
+        <p>كثيرًا ما تتكرّر التآلفات القليلة نفسها طوال الأغنية. ومع ذلك تتطوّر الأغنية بفضل أربعة أمور: عدد النغمات، وارتفاعها، وقوة الصوت، وحركة الباص.</p>
+        <ul class="article-steps-list">
+          <li><strong>المقدمة:</strong> الريف، أو النغمات العليا وحدها.</li>
+          <li><strong>المقطع:</strong> باص طويل، ونغمات قليلة، ومساحة واسعة للكلمات.</li>
+          <li><strong>قبل اللازمة:</strong> يدخل الغروف ويعلو. أو تترك نبضة واحدة من الصمت.</li>
+          <li><strong>اللازمة:</strong> أوكتافات في اليسرى (أو نغمات باص مفردة إن كانت يدك صغيرة)، وتآلفات ممتلئة في اليمنى، ونبرات على 2 و4.</li>
+          <li><strong>المقطع الأخير أو الجسر:</strong> لا شيء تقريبًا مرة أخرى. وهكذا يكون للّازمة الأخيرة أثرها.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>أربع موازير للمقطع وأربع للّازمة</h4>
+          <p>للجزأين التآلفات نفسها والسرعة نفسها.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">المقطع ثم اللازمة</span></button>
+          </div>
+        </div>
+        <h3>8. من أي نوع أغنيتك؟</h3>
+        <p>ليست كل أغنية تتأرجح بذوات السن. احتفظ بخط الباص وبالوضع، وغيّر الإيقاع فقط. الأغاني المذكورة تمثّل أسلوبًا في العزف. أما الأمثلة فهي أنماط صغيرة من عندنا.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>ذوات السنّين مفكّكة</h4>
+          <p>تسمع انسيابًا منتظمًا، كما في «Someone Like You» لأديل. تتنقّل اليمنى بين أسفل، أعلى، وسط، أعلى فوق باص طويل. وتقع النبرة على أول نغمة فقط من كل أربع.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">ذوات السنّين مفكّكة</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>ثلاث، ثلاث، اثنتان</h4>
+          <p>تسمع نمطًا دائريًا يشدّ عكس النبضة، كما في «Clocks» لفرقة Coldplay. قسّم ثماني نغمات من ذوات السن إلى ⁦3 + 3 + 2⁩ وشدّد على النغمة العليا في كل مرة. وتواصل قدمك نقر علامات سوداء منتظمة.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">ثلاث، ثلاث، اثنتان</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>بالاد بميزان ⁦6/8⁩</h4>
+          <p>يمكنك أن تعدّ «⁦1 2 3 4 5 6⁩» وتتمايل على 1 و4، كما في «Hallelujah» لليونارد كوهين. يأتي الباص على 1 و4، وتصعد اليمنى في التآلف ثم تهبط.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">بالاد بميزان ⁦6/8⁩</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>أغنية غيتار</h4>
+          <p>في الأصل يعزف الغيتار أساسًا. انقل نمط ضرباته بدل أن تمدّ التآلفات. من أكثر الأنماط شيوعًا «أسفل، أسفل أعلى، أعلى أسفل أعلى»: اليمنى على 1، 2، «2 و»، «3 و»، 4، «4 و». ولا ضربة على 3، لذلك تدخل اليسرى هناك.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">أغنية غيتار</span></button>
+          </div>
+        </div>
+        <h3>كيف تبدأ بأغنية جديدة</h3>
+        <ol class="article-steps-list">
+          <li><strong>الاستماع:</strong> اللازمة ثلاث مرات كما سبق. دوّن على الورقة أين يعزف الباص، وهل يتغيّر التآلف على 1 أم قبلها.</li>
+          <li><strong>الباص:</strong> اعزف خط الباص وحده ودندن اللحن معه.</li>
+          <li><strong>الوضع:</strong> ابحث عن النغمة التي يمكن أن تبقى في مكانها، واكتب النغمات العليا.</li>
+          <li><strong>الغروف:</strong> كرّره على تآلفين فقط، ببطء، حتى تستطيع الكلام أثناء العزف.</li>
+          <li><strong>الأغنية:</strong> اعزفها كاملة دون توقّف. ثم خفّف المقطع، وأضف الريف والجمل القصيرة في النهاية.</li>
+        </ol>
+        <h3>حين تتعثّر</h3>
+        <ul class="article-steps-list">
+          <li><strong>كثير دفعة واحدة:</strong> احذف الطبقات بهذا الترتيب: الجمل القصيرة، ثم التغيير المبكّر، ثم الإبهام. ويبقى الباص.</li>
+          <li><strong>يتعثّر الغروف عند التغيير:</strong> تدرّب على نقطة الوصل فقط، أي آخر نبضة في المازورة وأول نبضة في التالية.</li>
+          <li><strong>يبدو العزف جامدًا:</strong> راجع قوة الصوت. الباص والنغمات العليا تحمل الصوت، والإبهام يكاد لا يُسمع.</li>
+          <li><strong>يبدو العزف عكرًا:</strong> ارفع الدواسة مع كل نغمة باص جديدة واضغطها من جديد بعدها مباشرة. وفي المنطقة الغليظة اعزف باليسرى نغمات مفردة أو خامسات أو أوكتافات بدل التآلفات الثلاثية المتقاربة.</li>
+          <li><strong>ينهار كل شيء حين تغنّي:</strong> ارجع طبقة إلى الوراء حتى يسير الاثنان معًا.</li>
+          <li><strong>لا أحد يغنّي:</strong> اعزف اللحن في الأعلى باليمنى، وتحته نغمة أو نغمتان من التآلف على النبضات. وتتولّى اليسرى النغمات التي بينها.</li>
+          <li><strong>ما زال يبدو خاطئًا:</strong> ثق بأذنك أكثر من الورقة. فأوراق التآلفات على الإنترنت كثيرًا ما تُسقط نغمات الباص والتغييرات السريعة.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">الأداة: مرجع البيانو →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">النظرية: الغناء والعزف معًا →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">مقال: ظاهرة التآلفات الأربعة →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];

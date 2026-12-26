@@ -2959,6 +2959,173 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Теорія: Табулатура →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Фортепіано: від аркуша з акордами до пісні","subtitle":"Чому бас у лівій і тризвук у правій ще не звучать як пісня","tag":"Фортепіанна практика","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Практика</span>
+        <h2>Від аркуша з акордами до пісні</h2>
+        <p class="article-lead">Акорди ти знаєш. Лівою граєш бас, правою тризвук, а все одно звучить не як пісня. Справа не в твоїх акордах. На аркуші з акордами бракує більшості того, що ти чуєш у записі.</p>
+        <p>Бракує руху баса, розташування звуків, ритму, вставок і розвитку. Тут вони додаються одне за одним, шар за шаром, завжди на тих самих чотирьох акордах.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Обидва рази на аркуші стоїть C, G, Am, F</h4>
+          <p>Спершу послухай обидві версії. На схемі кожен рядок — це одна клавіша, від високої до низької, а поля показують, коли вона звучить. Торкнися акорду, щоб почути лише цей такт.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Як на аркуші</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Як у пісні</span></button>
+          </div>
+        </div>
+        <h3>1. Спершу слухай: хто що грає?</h3>
+        <p>У записі зазвичай грає цілий гурт, а в тебе дві руки. Тож не відтворюй усе, а перенеси найважливіше.</p>
+        <ul class="article-steps-list">
+          <li><strong>Бас і бочка</strong> переходять до лівої руки.</li>
+          <li><strong>Малий барабан або плескання</strong> стають акцентами в правій, зазвичай на 2 і 4.</li>
+          <li><strong>Хай-хет або гітара</strong> стають тихими звуками між долями, часто великим пальцем.</li>
+          <li><strong>Струнні та педи</strong> стають витриманими звуками й педаллю.</li>
+          <li><strong>Риф, який усі впізнають,</strong> іде нагору в праву руку.</li>
+          <li><strong>Спів</strong> ти не граєш. Ти залишаєш йому місце.</li>
+        </ul>
+        <p>Послухай приспів тричі: раз лише бас, раз лише ударні й раз те, що хочеться наспівувати. Вибери з цього <strong>одну басову лінію, один ритм і одну впізнавану деталь</strong>. Більше потрібно рідко.</p>
+        <h3>2. Ліва рука: бас кудись прямує</h3>
+        <p>Якщо ставити на 1 лише основний тон, виходять чотири окремі акорди. У пісні бас грає лінію, яка їх поєднує. Для цього є три способи:</p>
+        <ul class="article-steps-list">
+          <li><strong>Взяти ритм бочки.</strong> Дуже поширений — 1, «2 і», 3.</li>
+          <li><strong>Іти кроками, а не стрибати.</strong> В акорді G візьми в басу B (сі), і лінія піде C, B, A. На аркуші це записують як G/B.</li>
+          <li><strong>Зіграти з’єднувальний звук просто перед зміною.</strong> Тут G веде від A до F, а потім від F назад до C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Від основного тону до лінії</h4>
+          <p>Права рука не змінюється. Змінюється лише ліва.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Лише основні тони</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Басова лінія</span></button>
+          </div>
+        </div>
+        <h3>3. Права рука: барва замість тризвуку</h3>
+        <p>У поппіснях простий тризвук чути рідше, ніж здається з аркуша. Різницю роблять три речі:</p>
+        <ul class="article-steps-list">
+          <li><strong>Один звук лишається на місці.</strong> Тут G пасує до всіх чотирьох акордів. Am стає Am7, а F без своєї терції A звучить відкрито й широко (Fsus2).</li>
+          <li><strong>Подвоєні звуки зникають.</strong> Якщо B уже в басу, у правій руці він не потрібен.</li>
+          <li><strong>Найвищий звук важить найбільше.</strong> Його чути як маленьку мелодію, тут C, D, C, C. Якщо він сперечається зі співом, пошукай інше розташування.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Тризвук чи відкрите звучання?</h4>
+          <p>Басова лінія та сама. У правій руці рухається лише те, що мусить рухатися.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Тризвуки</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Відкрите звучання</span></button>
+          </div>
+        </div>
+        <h3>4. Обидві руки грають один ґрув</h3>
+        <p>Саме тут найчастіше виникають труднощі. Багато хто вчить праву й ліву окремо, а потім поєднує. Але ґрув народжується лише <strong>між</strong> руками. Тому розділи праву руку: верхні звуки припадають на долі, а великий палець тихо грає між ними. Разом із басом це дає рівні вісімки, як на хай-хеті.</p>
+        <p>Спершу простукай це на столі й промовляй: «разом, палець, верх, разом, разом, палець, верх, палець». Клавіші додавай лише тоді, коли все йде плавно.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Витримано чи з ґрувом?</h4>
+          <p>Ті самі звуки, лише інакше розподілені в такті.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Витримані акорди</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">З ґрувом</span></button>
+          </div>
+        </div>
+        <h3>5. Акорд приходить раніше, ніж здається</h3>
+        <p>У багатьох поппіснях акорд змінюється не на 1, а вже на «4 і». Бас усе одно вступає на 1. Цей маленький зсув додає руху, а без нього пісня може звучати скуто. Пунктирна рамка на схемі позначає звук, який ще тягнеться з попереднього такту.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>На 1 чи раніше?</h4>
+          <p>Прислухайся до переходу між тактами. Ранню зміну спершу вчи лише в одному місці, наприклад перед F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Зміна на 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Раніше</span></button>
+          </div>
+        </div>
+        <h3>6. Грай у паузах</h3>
+        <p>Коли ніхто не співає, фортепіано може відповісти. Достатньо трьох-п’яти звуків, і останній веде до наступного акорду. У до мажорі <strong>C, D, E, G і A</strong> пасують до всіх чотирьох акордів. Якщо в пісні є відомий риф, грай його замість власної вставки. Він швидше за будь-який гарний акорд підкаже, що це за пісня.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Четвертий такт відповідає</h4>
+          <p>На схемі показано такт зі вставкою.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Без вставки</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Зі вставкою</span></button>
+          </div>
+        </div>
+        <h3>7. Куплет і приспів — не одне й те саме</h3>
+        <p>Часто всю пісню повертаються ті самі кілька акордів. Розвиток тримається на чотирьох речах: скільки звуків, як високо, як гучно й наскільки рухливий бас.</p>
+        <ul class="article-steps-list">
+          <li><strong>Вступ:</strong> риф або лише верхні звуки.</li>
+          <li><strong>Куплет:</strong> довгий бас, мало звуків, багато місця для тексту.</li>
+          <li><strong>Перед приспівом:</strong> вступає ґрув і стає гучнішим. Або ти залишаєш одну долю тиші.</li>
+          <li><strong>Приспів:</strong> октави в лівій (якщо рука мала, окремі басові звуки), повні акорди в правій, акценти на 2 і 4.</li>
+          <li><strong>Останній куплет або бридж:</strong> ще раз майже нічого. Тоді останній приспів справить враження.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Чотири такти куплету, чотири такти приспіву</h4>
+          <p>В обох частинах ті самі акорди й той самий темп.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Куплет, потім приспів</span></button>
+          </div>
+        </div>
+        <h3>8. Якого типу твоя пісня?</h3>
+        <p>Не кожна пісня гойдається вісімками. Басову лінію й розташування залишай, змінюй лише ритм. Названі пісні показують манеру гри. Приклади — це наші власні маленькі малюнки.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Розкладені шістнадцяті</h4>
+          <p>Ти чуєш рівне перебирання, як у «Someone Like You» Адель. Права рука чергує низ, верх, середину, верх над довгим басом. Акцент падає лише на перший звук кожної четвірки.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Розкладені шістнадцяті</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Три, три, два</h4>
+          <p>Ти чуєш малюнок, що кружляє і тягне проти долі, як у «Clocks» гурту Coldplay. Поділи вісім вісімок на 3 + 3 + 2 і щоразу акцентуй найвищий звук. Нога при цьому рівно відбиває чверті.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Три, три, два</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Балада на шість восьмих</h4>
+          <p>Можна рахувати «1 2 3 4 5 6» і погойдуватися на 1 і 4, як у «Hallelujah» Леонарда Коена. Бас вступає на 1 і 4, а права рука йде акордом угору й назад униз.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Балада на шість восьмих</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Гітарна пісня</h4>
+          <p>В оригіналі звучить переважно гітара. Перенеси її бій, а не тримай тризвуки. Дуже поширений — «вниз, вниз вгору, вгору вниз вгору»: права на 1, 2, «2 і», «3 і», 4, «4 і». На 3 удару немає, тому там вступає ліва рука.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Гітарна пісня</span></button>
+          </div>
+        </div>
+        <h3>Як братися за нову пісню</h3>
+        <ol class="article-steps-list">
+          <li><strong>Слухати:</strong> приспів тричі, як вище. Познач на аркуші, де грає бас і чи змінюється акорд на 1, чи раніше.</li>
+          <li><strong>Бас:</strong> грай лише басову лінію й наспівуй мелодію.</li>
+          <li><strong>Розташування:</strong> знайди звук, який може лишатися на місці, і запиши найвищі звуки.</li>
+          <li><strong>Ґрув:</strong> повторюй його по колу лише на двох акордах, повільно, доки зможеш при цьому розмовляти.</li>
+          <li><strong>Пісня:</strong> зіграй усе від початку до кінця. Потім розрідь куплет, а риф і вставки додай наостанок.</li>
+        </ol>
+        <h3>Коли не виходить</h3>
+        <ul class="article-steps-list">
+          <li><strong>Забагато всього одразу:</strong> прибирай шари в такому порядку: вставки, ранні зміни, великий палець. Бас залишається.</li>
+          <li><strong>Ґрув спотикається на зміні:</strong> вчи лише стик, тобто останню долю такту й першу наступного.</li>
+          <li><strong>Звучить скуто:</strong> перевір гучність. Звук тримають бас і верхні звуки, а великий палець ледь чути.</li>
+          <li><strong>Звучить каламутно:</strong> на кожному новому басовому звуці піднімай педаль і одразу натискай знову. А внизу лівою рукою грай окремі звуки, квінти чи октави замість тісних тризвуків.</li>
+          <li><strong>Під час співу все розсипається:</strong> повернися на шар назад, доки одне й друге піде разом.</li>
+          <li><strong>Ніхто не співає:</strong> грай мелодію вгорі правою рукою, а під нею на долях один чи два звуки акорду. Звуки між ними бере на себе ліва рука.</li>
+          <li><strong>Усе одно звучить неправильно:</strong> довіряй вуху більше, ніж аркушу. В акордах з інтернету часто бракує басових звуків і швидких змін.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Інструмент: Клавіатура →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Теорія: Співай і грай →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Стаття: Феномен 4 акордів →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};
 const PHYSICS_OVERTONES_UK = [{"num":1,"note":"C2","ratio":"1× · Основа","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Октава","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Квінта","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2-га окт.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Вел. терц.","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Квінта","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Нат. 7","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3-тя окт.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Вел. сек.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Вел. терц.","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Альп. фа","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Квінта","freq":784.92,"special":false}];

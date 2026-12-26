@@ -3056,6 +3056,173 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Theorie: Tabulatuur →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: van akkoordenblad naar song","subtitle":"Waarom bas links en drieklank rechts nog niet als de song klinken","tag":"Pianopraktijk","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praktijk</span>
+        <h2>Van akkoordenblad naar song</h2>
+        <p class="article-lead">Je kent de akkoorden. Links speel je de bas, rechts de drieklank, en toch klinkt het niet als de song. Dat ligt niet aan je grepen. Op het akkoordenblad ontbreekt het meeste van wat je op de opname hoort.</p>
+        <p>Wat ontbreekt, is de weg van de bas, de ligging van de tonen, het ritme, de fills en de opbouw. Hier komen ze er een voor een bij, laag voor laag, steeds met dezelfde vier akkoorden.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Beide keren staat er C, G, Am, F op het blad</h4>
+          <p>Luister eerst naar beide versies. In het schema is elke rij een toets, van hoog naar laag, en de blokjes laten zien wanneer die klinkt. Tik op een akkoord om alleen die maat te horen.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Zoals op het blad</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Zoals in de song</span></button>
+          </div>
+        </div>
+        <h3>1. Eerst luisteren: wie speelt wat?</h3>
+        <p>Op de opname speelt meestal een hele band, jij hebt twee handen. Speel dus niet alles na, maar vertaal het belangrijkste.</p>
+        <ul class="article-steps-list">
+          <li><strong>Bas en basdrum</strong> worden je linkerhand.</li>
+          <li><strong>Snare of handgeklap</strong> worden accenten rechts, meestal op 2 en 4.</li>
+          <li><strong>Hi-hat of gitaar</strong> worden zachte tonen ertussen, vaak met de duim.</li>
+          <li><strong>Strijkers en pads</strong> worden liggende tonen en pedaal.</li>
+          <li><strong>De riff die iedereen herkent</strong> komt bovenaan in je rechterhand.</li>
+          <li><strong>De zang</strong> speel je niet mee. Je geeft die de ruimte.</li>
+        </ul>
+        <p>Luister drie keer naar het refrein: één keer alleen naar de bas, één keer alleen naar de drums en één keer naar wat je zou meeneuriën. Kies daaruit <strong>één baslijn, één ritme en één herkenningsteken</strong>. Meer heb je zelden nodig.</p>
+        <h3>2. Links: de bas wil ergens heen</h3>
+        <p>Zet je alleen de grondtoon op de 1, dan staan er vier losse akkoorden naast elkaar. In een song speelt de bas een lijn die ze verbindt. Daar zijn drie manieren voor:</p>
+        <ul class="article-steps-list">
+          <li><strong>Neem het ritme van de basdrum over.</strong> Heel gebruikelijk is 1, “2 en”, 3.</li>
+          <li><strong>Loop in stappen in plaats van te springen.</strong> Neem bij het G-akkoord de B in de bas, dan loopt de lijn C, B, A. Op het blad heet dat G/B.</li>
+          <li><strong>Speel vlak voor de wissel een verbindende toon.</strong> Hier leidt een G van A naar F en later van F terug naar C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Van grondtoon naar lijn</h4>
+          <p>Rechts blijft alles gelijk. Alleen de linkerhand verandert.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Alleen grondtonen</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Baslijn</span></button>
+          </div>
+        </div>
+        <h3>3. Rechts: klank in plaats van drieklank</h3>
+        <p>In popsongs hoor je de kale drieklank minder vaak dan het blad doet vermoeden. Drie dingen maken het verschil:</p>
+        <ul class="article-steps-list">
+          <li><strong>Eén toon blijft liggen.</strong> De G past hier bij alle vier de akkoorden. Am wordt daardoor Am7, en zonder zijn terts A klinkt de F open en wijd (Fsus2).</li>
+          <li><strong>Dubbele tonen vallen weg.</strong> Ligt de B al in de bas, dan heb je die rechts niet nog eens nodig.</li>
+          <li><strong>De bovenste toon telt het meest.</strong> Je hoort hem als een kleine melodie, hier C, D, C, C. Botst hij met de zang, zoek dan een andere ligging.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Drieklank of open klank?</h4>
+          <p>De baslijn is dezelfde. Rechts beweegt alleen nog wat moet bewegen.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Drieklanken</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open klank</span></button>
+          </div>
+        </div>
+        <h3>4. Beide handen spelen één groove</h3>
+        <p>Hier loopt het vaak het meest vast. Velen oefenen rechts en links apart en zetten ze daarna samen. Maar de groove ontstaat pas <strong>tussen</strong> de handen. Verdeel daarom je rechterhand: de bovenste tonen komen op de tellen, de duim speelt er zacht tussen. Samen met de bas geeft dat doorlopende achtsten, zoals bij een hi-hat.</p>
+        <p>Tik het eerst op tafel en zeg erbij: “samen, duim, boven, samen, samen, duim, boven, duim”. Pas als dat soepel loopt, komen de toetsen erbij.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Aangehouden of in de groove?</h4>
+          <p>Dezelfde tonen, alleen anders over de maat verdeeld.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Akkoorden aangehouden</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Met groove</span></button>
+          </div>
+        </div>
+        <h3>5. Het akkoord komt eerder dan je denkt</h3>
+        <p>In veel popsongs wisselt het akkoord niet op de 1, maar al op “4 en”. De bas komt toch op de 1. Die kleine verschuiving geeft vaart, en zonder klinkt een song al snel braaf. In het schema laat het gestippelde kader een toon zien die nog doorklinkt uit de vorige maat.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Op de 1 of vervroegd?</h4>
+          <p>Let op de overgang tussen de maten. Oefen het vervroegen eerst op één plek, bijvoorbeeld vóór de F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Wissel op de 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Vervroegd</span></button>
+          </div>
+        </div>
+        <h3>6. In de gaten spelen</h3>
+        <p>Als er niemand zingt, mag de piano antwoorden. Drie tot vijf tonen zijn genoeg, en de laatste leidt naar het volgende akkoord. In C-majeur passen <strong>C, D, E, G en A</strong> over alle vier de akkoorden. Heeft de song een bekende riff, neem die dan in plaats van een eigen fill. Daaraan hoor je sneller welke song het is dan aan welk mooi akkoord ook.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>De vierde maat antwoordt</h4>
+          <p>Het schema toont de maat met de fill.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Zonder fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Met fill</span></button>
+          </div>
+        </div>
+        <h3>7. Couplet en refrein zijn niet hetzelfde</h3>
+        <p>Vaak komen de hele song dezelfde paar akkoorden terug. Dat er toch iets gebeurt, ligt aan vier regelaars: hoeveel tonen, hoe hoog, hoe luid en hoe beweeglijk de bas is.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> de riff of alleen de bovenste tonen.</li>
+          <li><strong>Couplet:</strong> lange bas, weinig tonen, veel ruimte voor de tekst.</li>
+          <li><strong>Voor het refrein:</strong> de groove begint en wordt luider. Of je laat één tel stilte.</li>
+          <li><strong>Refrein:</strong> octaven links (losse bastonen als je hand klein is), volle akkoorden rechts, accenten op 2 en 4.</li>
+          <li><strong>Laatste couplet of bridge:</strong> nog één keer bijna niets. Dan komt het laatste refrein echt binnen.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Vier maten couplet, vier maten refrein</h4>
+          <p>Beide delen hebben dezelfde akkoorden en hetzelfde tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Couplet, dan refrein</span></button>
+          </div>
+        </div>
+        <h3>8. Welk type is jouw song?</h3>
+        <p>Niet elke song wiegt in achtsten. De baslijn en de ligging neem je mee, alleen het ritme verandert. De genoemde songs staan voor een manier van spelen. De voorbeelden zijn eigen kleine patronen.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Gebroken zestienden</h4>
+          <p>Je hoort een gelijkmatig parelen, zoals in “Someone Like You” van Adele. Rechts wissel je tussen onder, boven, midden, boven, links ligt een lange bas. Alleen de eerste toon van elk groepje van vier krijgt een accent.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Gebroken zestienden</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Drie, drie, twee</h4>
+          <p>Je hoort een rondgaand patroon dat tegen de maat in trekt, zoals in “Clocks” van Coldplay. Verdeel acht achtsten in 3 + 3 + 2 en geef telkens de bovenste toon een accent. Je voet tikt gewoon gelijkmatige kwarten.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Drie, drie, twee</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballade in zes achtste</h4>
+          <p>Je kunt “1 2 3 4 5 6” meetellen en wiegt op 1 en 4, zoals in “Hallelujah” van Leonard Cohen. Links komt de bas op 1 en 4, rechts loopt het akkoord omhoog en weer omlaag.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballade in zes achtste</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Gitaarsong</h4>
+          <p>In het origineel speelt vooral een gitaar. Neem het slagpatroon over in plaats van drieklanken aan te houden. Heel gangbaar is “neer, neer op, op neer op”: rechts op 1, 2, “2 en”, “3 en”, 4, “4 en”. Op de 3 ontbreekt de slag, daar springt de linkerhand in.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitaarsong</span></button>
+          </div>
+        </div>
+        <h3>Zo pak je een nieuwe song aan</h3>
+        <ol class="article-steps-list">
+          <li><strong>Luisteren:</strong> drie keer het refrein, zoals hierboven. Noteer op het blad waar de bas speelt en of het akkoord op de 1 of eerder wisselt.</li>
+          <li><strong>Bas:</strong> speel alleen de baslijn en neurie de melodie erbij.</li>
+          <li><strong>Ligging:</strong> zoek de toon die kan blijven liggen en schrijf de bovenste tonen op.</li>
+          <li><strong>Groove:</strong> oefen hem met maar twee akkoorden in een kringetje, langzaam, tot je erbij kunt praten.</li>
+          <li><strong>Song:</strong> speel alles in één keer door. Dun daarna het couplet uit en voeg als laatste riff en fills toe.</li>
+        </ol>
+        <h3>Als het hapert</h3>
+        <ul class="article-steps-list">
+          <li><strong>Het is te veel tegelijk:</strong> laat lagen weg, in deze volgorde: fills, vervroegen, duim. De bas blijft.</li>
+          <li><strong>De groove hapert bij de wissel:</strong> oefen alleen de naad, dus de laatste tel van een maat en de eerste van de volgende.</li>
+          <li><strong>Het klinkt stijf:</strong> controleer het volume. De bas en de bovenste tonen dragen de klank, de duim hoor je nauwelijks.</li>
+          <li><strong>Het klinkt modderig:</strong> laat het pedaal bij elke nieuwe bastoon even los en trap het direct daarna weer in. En speel links in de laagte losse tonen, kwinten of octaven in plaats van nauwe drieklanken.</li>
+          <li><strong>Bij het zingen stort alles in:</strong> ga een laag terug, tot beide samen lopen.</li>
+          <li><strong>Er zingt niemand:</strong> speel rechts bovenaan de melodie, met daaronder een of twee akkoordtonen op de tellen. De tonen ertussen neemt de linkerhand over.</li>
+          <li><strong>Het klinkt ondanks alles verkeerd:</strong> vertrouw je oor meer dan het blad. Akkoordenbladen van internet laten bastonen en snelle wissels vaak weg.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Hulpmiddel: Klavier →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Theorie: Zingen &amp; spelen →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikel: Het 4-akkoordenfenomeen →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

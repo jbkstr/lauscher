@@ -4,21 +4,26 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 104 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 105 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Neuer Wissens-Artikel „Klavier: vom Akkordblatt zum Song“ mit Hörbeispielen, in allen zwölf Sprachen, mit Musikdidaktik-Prüfung | [105](https://github.com/jbkstr/lauscher/pull/105) |
 | 26.12.2026 | Account 1 | Schwedisch (`sv`, Svenska) als 12. Sprache für App, Übungen und Wissen, mit Musikdidaktik-Prüfung | [104](https://github.com/jbkstr/lauscher/pull/104) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`): Musikdidaktik-Check, Rechtschreib- & Guide-Abgleich mit UI-Kacheln | [103](https://github.com/jbkstr/lauscher/pull/103) |
 | 26.12.2026 | Gemini | Niederländisch (`nl`, Nederlands) als 11. Sprache für App, Übungen und Wissen ergänzt | [102](https://github.com/jbkstr/lauscher/pull/102) |
 | 25.12.2026 | Account 1 | „Griffe setzen“, Akkordstufen: zweiter Tipp macht ein X (nicht gespielt), dritter leert | [101](https://github.com/jbkstr/lauscher/pull/101) |
-| 25.12.2026 | Account 1 | Release `0.63.0-beta` (Build 82) | [100](https://github.com/jbkstr/lauscher/pull/100) |
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Account 1 · Artikel „Klavier: vom Akkordblatt zum Song“** · Zweig `claude/project-thread-pd6dyt`
+
+- Fertig: Artikel auf Deutsch und Englisch (`knowledge/articles/24-piano-comping.js`), Hörbeispiele mit Klaviatur und Taktraster (`js/piano-comping.js`), Tests
+- Fehlt: Durchsicht und Hörprobe durch den Nutzer, Übersetzung in die übrigen Sprachen, Pull Request
+
+Ob inzwischen noch etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 

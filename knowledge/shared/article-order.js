@@ -13,6 +13,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-music-history",
   "art-musical-genres",
   "art-4chords",
+  "art-piano-comping",
   "art-jazz-voicings",
   "art-jazz-progressions",
   "art-jazz-phrasing",

@@ -6487,5 +6487,53 @@ registerColocatedPhrases({
     ar: "الوتر {n} ({name}) مكتوم",
     nl: "snaar {n} ({name}) gedempt",
     sv: "sträng {n} ({name}) dämpad"
+  },
+  "mittleres C": {
+    fr: "Do central",
+    es: "Do central",
+    it: "Do centrale",
+    nl: "Centrale C",
+    pl: "środkowe C",
+    uk: "до першої октави",
+    ur: "درمیانی C",
+    tr: "orta Do",
+    ar: "دو الوسطى",
+    sv: "ettstrukna C"
+  },
+  "{notes} auf {beat}": {
+    fr: "{notes} sur {beat}",
+    es: "{notes} en {beat}",
+    it: "{notes} su {beat}",
+    nl: "{notes} op {beat}",
+    pl: "{notes} na {beat}",
+    uk: "{notes} на {beat}",
+    ur: "{beat} پر {notes}",
+    tr: "{beat} vuruşunda {notes}",
+    ar: "{notes} على {beat}",
+    sv: "{notes} på {beat}"
+  },
+  "Akkord {chord}. Rechte Hand: {right}. Linke Hand: {left}.": {
+    fr: "Accord {chord}. Main droite : {right}. Main gauche : {left}.",
+    es: "Acorde {chord}. Mano derecha: {right}. Mano izquierda: {left}.",
+    it: "Accordo {chord}. Mano destra: {right}. Mano sinistra: {left}.",
+    nl: "Akkoord {chord}. Rechterhand: {right}. Linkerhand: {left}.",
+    pl: "Akord {chord}. Prawa ręka: {right}. Lewa ręka: {left}.",
+    uk: "Акорд {chord}. Права рука: {right}. Ліва рука: {left}.",
+    ur: "کورڈ {chord}۔ دایاں ہاتھ: {right}۔ بایاں ہاتھ: {left}۔",
+    tr: "{chord} akoru. Sağ el: {right}. Sol el: {left}.",
+    ar: "تآلف {chord}. اليد اليمنى: {right}. اليد اليسرى: {left}.",
+    sv: "Ackord {chord}. Höger hand: {right}. Vänster hand: {left}."
+  },
+  "Akkord zeigen und anhören": {
+    fr: "Afficher et écouter un accord",
+    es: "Mostrar y escuchar un acorde",
+    it: "Mostra e ascolta un accordo",
+    nl: "Akkoord tonen en beluisteren",
+    pl: "Pokaż akord i posłuchaj go",
+    uk: "Показати й послухати акорд",
+    ur: "کورڈ دیکھیں اور سنیں",
+    tr: "Akoru göster ve dinle",
+    ar: "عرض تآلف والاستماع إليه",
+    sv: "Visa och lyssna på ett ackord"
   }
 });

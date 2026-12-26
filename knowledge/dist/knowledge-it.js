@@ -2967,6 +2967,173 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tablatura →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Pianoforte: dal foglio degli accordi alla canzone","subtitle":"Perché il basso a sinistra e la triade a destra non suonano ancora come la canzone","tag":"Pratica al pianoforte","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Pratica</span>
+        <h2>Dal foglio degli accordi alla canzone</h2>
+        <p class="article-lead">Gli accordi li conosci. Suoni il basso a sinistra e la triade a destra, eppure non sembra la canzone. Il problema non sono le tue posizioni. Il foglio degli accordi lascia fuori quasi tutto quello che senti nella registrazione.</p>
+        <p>Mancano il percorso del basso, la disposizione delle note, il ritmo, i riempimenti e la costruzione del brano. Qui si aggiungono uno dopo l’altro, strato dopo strato, sempre sugli stessi quattro accordi.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Tutte e due le volte sul foglio c’è C, G, Am, F</h4>
+          <p>Ascolta prima le due versioni. Nello schema ogni riga è un tasto, dall’acuto al grave, e le caselle mostrano quando suona. Tocca un accordo per sentire solo quella battuta.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Come sul foglio</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Come nella canzone</span></button>
+          </div>
+        </div>
+        <h3>1. Prima ascolta: chi suona cosa?</h3>
+        <p>Nella registrazione di solito suona un’intera band, tu hai due mani. Quindi non rifare tutto: traduci l’essenziale.</p>
+        <ul class="article-steps-list">
+          <li><strong>Basso e cassa</strong> diventano la mano sinistra.</li>
+          <li><strong>Rullante o battiti di mani</strong> diventano accenti a destra, di solito su 2 e 4.</li>
+          <li><strong>Hi-hat o chitarra</strong> diventano note leggere tra un tempo e l’altro, spesso con il pollice.</li>
+          <li><strong>Archi e tappeti sonori</strong> diventano note tenute e pedale.</li>
+          <li><strong>Il riff che tutti riconoscono</strong> va in alto, nella mano destra.</li>
+          <li><strong>Il canto</strong> non lo suoni. Gli lasci spazio.</li>
+        </ul>
+        <p>Ascolta il ritornello tre volte: una solo il basso, una solo la batteria e una quello che canticchieresti. Da lì scegli <strong>una linea di basso, un ritmo e un segno di riconoscimento</strong>. Raramente serve di più.</p>
+        <h3>2. Sinistra: il basso va da qualche parte</h3>
+        <p>Se metti solo la fondamentale sull’1, hai quattro accordi separati. In una canzone il basso suona una linea che li collega. Ci sono tre modi per farlo:</p>
+        <ul class="article-steps-list">
+          <li><strong>Prendere il ritmo della cassa.</strong> Molto comune è 1, «2 e», 3.</li>
+          <li><strong>Camminare invece di saltare.</strong> Metti un Si (B) al basso sotto l’accordo di G e la linea scende Do, Si, La. Sul foglio si scrive G/B.</li>
+          <li><strong>Suonare una nota di collegamento poco prima del cambio.</strong> Qui un Sol (G) porta da La a Fa e più avanti da Fa di nuovo a Do.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Dalla fondamentale alla linea</h4>
+          <p>La destra resta uguale. Cambia solo la mano sinistra.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Solo fondamentali</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Linea di basso</span></button>
+          </div>
+        </div>
+        <h3>3. Destra: colore invece di triadi</h3>
+        <p>Nelle canzoni pop la triade semplice si sente meno di quanto il foglio faccia pensare. Tre cose fanno la differenza:</p>
+        <ul class="article-steps-list">
+          <li><strong>Una nota resta ferma.</strong> Qui il Sol (G) va bene per tutti e quattro gli accordi. Trasforma Am in Am7 e, senza la sua terza, La, l’accordo di F suona aperto e ampio (Fsus2).</li>
+          <li><strong>Le note doppie si tolgono.</strong> Se il Si è già al basso, a destra non serve ripeterlo.</li>
+          <li><strong>La nota più alta conta di più.</strong> Si sente come una piccola melodia, qui Do, Re, Do, Do. Se stride con il canto, cerca un’altra posizione.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Triade o suono aperto?</h4>
+          <p>La linea di basso è la stessa. A destra si muove solo ciò che deve muoversi.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triadi</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Suono aperto</span></button>
+          </div>
+        </div>
+        <h3>4. Le due mani suonano un solo groove</h3>
+        <p>Spesso è qui che ci si blocca di più. Molti studiano destra e sinistra separatamente e poi le uniscono. Ma il groove nasce solo <strong>tra</strong> le mani. Dividi quindi la destra: le note alte vanno sui tempi, il pollice suona piano nel mezzo. Insieme al basso ottieni crome continue, come un hi-hat.</p>
+        <p>Prima battilo sul tavolo e di’: «insieme, pollice, alto, insieme, insieme, pollice, alto, pollice». Aggiungi i tasti solo quando scorre bene.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Tenuto o con groove?</h4>
+          <p>Le stesse note, solo distribuite diversamente nella battuta.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Accordi tenuti</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Con groove</span></button>
+          </div>
+        </div>
+        <h3>5. L’accordo arriva prima di quanto pensi</h3>
+        <p>In molte canzoni pop l’accordo non cambia sull’1, ma già su «4 e». Il basso arriva comunque sull’1. Questo piccolo spostamento dà spinta, e senza una canzone può suonare rigida. Nello schema il contorno tratteggiato indica una nota ancora tenuta dalla battuta precedente.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Sull’1 o in anticipo?</h4>
+          <p>Ascolta il passaggio tra una battuta e l’altra. Esercita l’anticipo prima in un solo punto, per esempio prima del F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Cambio sull’1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">In anticipo</span></button>
+          </div>
+        </div>
+        <h3>6. Suonare negli spazi vuoti</h3>
+        <p>Quando nessuno canta, il pianoforte può rispondere. Bastano da tre a cinque note, e l’ultima porta all’accordo successivo. In Do maggiore, <strong>Do, Re, Mi, Sol e La</strong> stanno bene su tutti e quattro gli accordi. Se la canzone ha un riff famoso, usa quello al posto di un tuo riempimento. Fa capire che canzone è più in fretta di qualsiasi bell’accordo.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>La quarta battuta risponde</h4>
+          <p>Lo schema mostra la battuta con il riempimento.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Senza riempimento</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Con riempimento</span></button>
+          </div>
+        </div>
+        <h3>7. Strofa e ritornello non sono uguali</h3>
+        <p>Spesso gli stessi pochi accordi tornano per tutta la canzone. Se comunque succede qualcosa, è grazie a quattro regolazioni: quante note, quanto alte, quanto forti e quanto si muove il basso.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> il riff o solo le note alte.</li>
+          <li><strong>Strofa:</strong> basso lungo, poche note, tanto spazio per il testo.</li>
+          <li><strong>Prima del ritornello:</strong> entra il groove e cresce il volume. Oppure lasci un tempo di silenzio.</li>
+          <li><strong>Ritornello:</strong> ottave a sinistra (note singole se hai la mano piccola), accordi pieni a destra, accenti su 2 e 4.</li>
+          <li><strong>Ultima strofa o bridge:</strong> ancora una volta quasi niente. Così l’ultimo ritornello fa effetto.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Quattro battute di strofa, quattro di ritornello</h4>
+          <p>Le due parti hanno gli stessi accordi e lo stesso tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Strofa, poi ritornello</span></button>
+          </div>
+        </div>
+        <h3>8. Di che tipo è la tua canzone?</h3>
+        <p>Non tutte le canzoni ondeggiano in crome. Tieni la linea di basso e la posizione e cambia solo il ritmo. Le canzoni citate rappresentano un modo di suonare. Gli esempi sono piccoli schemi nostri.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Semicrome arpeggiate</h4>
+          <p>Senti uno scorrere regolare, come in «Someone Like You» di Adele. La destra alterna basso, alto, medio, alto sopra una lunga nota di basso. Si accenta solo la prima nota di ogni gruppo di quattro.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Semicrome arpeggiate</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Tre, tre, due</h4>
+          <p>Senti uno schema che gira e tira contro il tempo, come in «Clocks» dei Coldplay. Dividi otto crome in 3 + 3 + 2 e accenta ogni volta la nota più alta. Il piede continua a battere semiminime regolari.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Tre, tre, due</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballata in sei ottavi</h4>
+          <p>Puoi contare «1 2 3 4 5 6» e dondoli su 1 e 4, come in «Hallelujah» di Leonard Cohen. Il basso arriva su 1 e 4, la destra sale lungo l’accordo e poi ridiscende.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballata in sei ottavi</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Canzone per chitarra</h4>
+          <p>Nell’originale suona soprattutto una chitarra. Trasferisci il suo schema di pennate invece di tenere triadi. Uno molto diffuso è «giù, giù su, su giù su»: destra su 1, 2, «2 e», «3 e», 4, «4 e». Sul 3 manca il colpo, quindi ci pensa la mano sinistra.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Canzone per chitarra</span></button>
+          </div>
+        </div>
+        <h3>Come affrontare una nuova canzone</h3>
+        <ol class="article-steps-list">
+          <li><strong>Ascoltare:</strong> il ritornello tre volte, come sopra. Segna sul foglio dove suona il basso e se l’accordo cambia sull’1 o prima.</li>
+          <li><strong>Basso:</strong> suona solo la linea di basso e canticchia la melodia.</li>
+          <li><strong>Posizione:</strong> cerca la nota che può restare ferma e scrivi le note più alte.</li>
+          <li><strong>Groove:</strong> ripetilo in giro su due soli accordi, lentamente, finché riesci a parlare mentre suoni.</li>
+          <li><strong>Canzone:</strong> suonala tutta d’un fiato. Poi alleggerisci la strofa e aggiungi per ultimi riff e riempimenti.</li>
+        </ol>
+        <h3>Quando ti blocchi</h3>
+        <ul class="article-steps-list">
+          <li><strong>È troppo tutto insieme:</strong> togli strati in quest’ordine: riempimenti, anticipi, pollice. Il basso resta.</li>
+          <li><strong>Il groove inciampa al cambio:</strong> esercita solo la giuntura, l’ultimo tempo di una battuta e il primo della successiva.</li>
+          <li><strong>Suona rigido:</strong> controlla i volumi. Il basso e le note alte reggono il suono, il pollice si intuisce appena.</li>
+          <li><strong>Suona impastato:</strong> alza il pedale a ogni nuova nota di basso e ripremilo subito dopo. E nel registro grave suona a sinistra note singole, quinte o ottave invece di triadi strette.</li>
+          <li><strong>Quando canti crolla tutto:</strong> torna indietro di uno strato, finché le due cose funzionano insieme.</li>
+          <li><strong>Nessuno canta:</strong> suona la melodia in alto con la destra e, sotto, una o due note dell’accordo sui tempi. Alle note in mezzo pensa la mano sinistra.</li>
+          <li><strong>Suona comunque sbagliato:</strong> fidati più del tuo orecchio che del foglio. Gli accordi trovati su Internet spesso tralasciano note di basso e cambi veloci.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Strumento: Tastiera →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Teoria: Cantare e suonare →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Articolo: Il fenomeno dei 4 accordi →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

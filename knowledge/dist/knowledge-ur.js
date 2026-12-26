@@ -2953,6 +2953,173 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">تھیوری: ٹیبلیچر →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"پیانو: کورڈ شیٹ سے گانے تک","subtitle":"بائیں ہاتھ میں باس اور دائیں ہاتھ میں کورڈ ابھی گانے جیسے کیوں نہیں لگتے","tag":"پیانو کی مشق","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">عملی مشق</span>
+        <h2>کورڈ شیٹ سے گانے تک</h2>
+        <p class="article-lead">آپ کو کورڈز آتے ہیں۔ بائیں ہاتھ سے باس اور دائیں ہاتھ سے تین سُروں کا کورڈ بجاتے ہیں، پھر بھی وہ گانے جیسا نہیں لگتا۔ مسئلہ آپ کے کورڈز پکڑنے میں نہیں۔ ریکارڈنگ میں جو کچھ سنائی دیتا ہے، اس کا زیادہ تر حصہ کورڈ شیٹ پر ہوتا ہی نہیں۔</p>
+        <p>کمی ہے باس کے راستے، سُروں کی ترتیب، تال، چھوٹے فِلز اور گانے کی اٹھان کی۔ یہاں یہ سب ایک ایک کر کے، تہہ در تہہ شامل ہوتے ہیں، ہمیشہ انہی چار کورڈز پر۔</p>
+        <div class="article-highlight-box comping-example">
+          <h4>دونوں بار شیٹ پر ⁦C, G, Am, F⁩ ہی لکھا ہے</h4>
+          <p>پہلے دونوں صورتیں سنیں۔ خاکے میں ہر سطر ایک کلید ہے، اونچی سے نیچی تک، اور خانے بتاتے ہیں کہ وہ کب بجتی ہے۔ کسی کورڈ پر ٹیپ کریں تو صرف وہی بار سنائی دے گا۔</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">جیسا شیٹ پر ہے</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">جیسا گانے میں ہے</span></button>
+          </div>
+        </div>
+        <h3>1. پہلے سنیں: کون کیا بجا رہا ہے؟</h3>
+        <p>ریکارڈنگ میں عموماً پورا بینڈ بجاتا ہے اور آپ کے پاس دو ہاتھ ہیں۔ اس لیے سب کچھ نقل نہ کریں، سب سے اہم چیزوں کو منتقل کریں۔</p>
+        <ul class="article-steps-list">
+          <li><strong>باس اور کِک ڈرم</strong> آپ کا بایاں ہاتھ بنتے ہیں۔</li>
+          <li><strong>اسنیئر یا تالیاں</strong> دائیں ہاتھ کا زور بنتی ہیں، عموماً 2 اور 4 پر۔</li>
+          <li><strong>ہائی ہیٹ یا گٹار</strong> درمیان کے ہلکے سُر بنتے ہیں، اکثر انگوٹھے سے۔</li>
+          <li><strong>اسٹرنگز اور پیڈز</strong> لمبے سُر اور پیڈل بنتے ہیں۔</li>
+          <li><strong>وہ رِف جسے سب پہچانتے ہیں</strong> دائیں ہاتھ میں سب سے اوپر آتا ہے۔</li>
+          <li><strong>گائیکی</strong> آپ نہیں بجاتے۔ اس کے لیے جگہ چھوڑتے ہیں۔</li>
+        </ul>
+        <p>کورس تین بار سنیں: ایک بار صرف باس، ایک بار صرف ڈرمز، اور ایک بار وہ چیز جو آپ گنگنانا چاہیں۔ ان میں سے <strong>ایک باس لائن، ایک تال اور ایک پہچان</strong> چنیں۔ اس سے زیادہ کی ضرورت کم ہی پڑتی ہے۔</p>
+        <h3>2. بایاں ہاتھ: باس کہیں جا رہا ہے</h3>
+        <p>اگر آپ صرف بنیادی سُر 1 پر رکھیں تو چار الگ الگ کورڈز بنتے ہیں۔ گانے میں باس ایک ایسی لائن بجاتا ہے جو انہیں جوڑتی ہے۔ اس کے تین طریقے ہیں:</p>
+        <ul class="article-steps-list">
+          <li><strong>کِک ڈرم کی تال اپنائیں۔</strong> بہت عام تال ہے 1، «2 اور»، 3۔</li>
+          <li><strong>چھلانگ کے بجائے قدم قدم چلیں۔</strong> G کورڈ میں باس پر B رکھیں تو لائن ⁦C, B, A⁩ چلتی ہے۔ شیٹ پر اسے ⁦G/B⁩ لکھتے ہیں۔</li>
+          <li><strong>تبدیلی سے ذرا پہلے ایک جوڑنے والا سُر بجائیں۔</strong> یہاں G پہلے A سے F تک اور بعد میں F سے واپس C تک لے جاتا ہے۔</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>بنیادی سُر سے لائن تک</h4>
+          <p>دایاں ہاتھ ویسا ہی رہتا ہے۔ صرف بایاں ہاتھ بدلتا ہے۔</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">صرف بنیادی سُر</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">باس لائن</span></button>
+          </div>
+        </div>
+        <h3>3. دایاں ہاتھ: سادہ کورڈ کے بجائے رنگ</h3>
+        <p>پاپ گانوں میں تین سُروں کا سادہ کورڈ اس سے کم سنائی دیتا ہے جتنا شیٹ سے لگتا ہے۔ تین چیزیں فرق ڈالتی ہیں:</p>
+        <ul class="article-steps-list">
+          <li><strong>ایک سُر اپنی جگہ رہتا ہے۔</strong> یہاں G چاروں کورڈز میں بیٹھتا ہے۔ اس سے Am بن جاتا ہے Am7، اور F اپنے تھرڈ A کے بغیر کھلا اور وسیع لگتا ہے (⁦Fsus2⁩)۔</li>
+          <li><strong>دہرائے گئے سُر نکل جاتے ہیں۔</strong> اگر B پہلے ہی باس میں ہے تو دائیں ہاتھ میں اس کی دوبارہ ضرورت نہیں۔</li>
+          <li><strong>سب سے اوپر کا سُر سب سے اہم ہے۔</strong> وہ ایک چھوٹی دھن کی طرح سنائی دیتا ہے، یہاں ⁦C, D, C, C⁩۔ اگر وہ گائیکی سے ٹکرائے تو کوئی اور پوزیشن تلاش کریں۔</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>سادہ کورڈ یا کھلی آواز؟</h4>
+          <p>باس لائن وہی ہے۔ دائیں ہاتھ میں صرف وہی سُر ہلتے ہیں جنہیں ہلنا ہے۔</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">سادہ کورڈز</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">کھلی آواز</span></button>
+          </div>
+        </div>
+        <h3>4. دونوں ہاتھ مل کر ایک گروو بجاتے ہیں</h3>
+        <p>اکثر سب سے زیادہ مشکل یہیں آتی ہے۔ بہت سے لوگ دائیں اور بائیں ہاتھ کی الگ الگ مشق کرتے ہیں اور پھر انہیں ملاتے ہیں۔ لیکن گروو ہاتھوں کے <strong>درمیان</strong> ہی بنتا ہے۔ اس لیے دائیں ہاتھ کو تقسیم کریں: اوپر کے سُر بیٹ پر آتے ہیں اور انگوٹھا درمیان میں ہلکا بجاتا ہے۔ باس کے ساتھ مل کر یہ ہائی ہیٹ کی طرح مسلسل آٹھویں نوٹس بن جاتے ہیں۔</p>
+        <p>پہلے اسے میز پر تھپتھپائیں اور ساتھ بولیں: «ساتھ، انگوٹھا، اوپر، ساتھ، ساتھ، انگوٹھا، اوپر، انگوٹھا»۔ جب یہ روانی سے ہونے لگے تبھی کلیدیں شامل کریں۔</p>
+        <div class="article-highlight-box comping-example">
+          <h4>لمبے کورڈز یا گروو؟</h4>
+          <p>وہی سُر ہیں، بس بار میں الگ طرح سے پھیلے ہوئے۔</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">لمبے کورڈز</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">گروو کے ساتھ</span></button>
+          </div>
+        </div>
+        <h3>5. کورڈ آپ کے اندازے سے پہلے آتا ہے</h3>
+        <p>بہت سے پاپ گانوں میں کورڈ 1 پر نہیں بلکہ پہلے ہی «4 اور» پر بدل جاتا ہے۔ باس پھر بھی 1 پر آتا ہے۔ یہ چھوٹی سی تبدیلی گانے کو آگے دھکیلتی ہے، اور اس کے بغیر گانا بے جان لگ سکتا ہے۔ خاکے میں ٹوٹی لکیر والا خانہ وہ سُر دکھاتا ہے جو پچھلے بار سے ابھی جاری ہے۔</p>
+        <div class="article-highlight-box comping-example">
+          <h4>1 پر یا پہلے؟</h4>
+          <p>دو بارز کے درمیان کا لمحہ غور سے سنیں۔ پہلے آنے والی تبدیلی کی مشق شروع میں صرف ایک جگہ کریں، مثلاً F سے پہلے۔</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">1 پر تبدیلی</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">پہلے تبدیلی</span></button>
+          </div>
+        </div>
+        <h3>6. خالی جگہوں میں بجائیں</h3>
+        <p>جب کوئی نہ گا رہا ہو تو پیانو جواب دے سکتا ہے۔ تین سے پانچ سُر کافی ہیں، اور آخری سُر اگلے کورڈ تک لے جاتا ہے۔ C میجر میں <strong>⁦C, D, E, G, A⁩</strong> چاروں کورڈز پر بیٹھتے ہیں۔ اگر گانے کا کوئی مشہور رِف ہے تو اپنے فِل کے بجائے وہی بجائیں۔ وہ کسی بھی خوبصورت کورڈ سے جلدی بتا دیتا ہے کہ کون سا گانا ہے۔</p>
+        <div class="article-highlight-box comping-example">
+          <h4>چوتھا بار جواب دیتا ہے</h4>
+          <p>خاکہ فِل والا بار دکھاتا ہے۔</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">فِل کے بغیر</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">فِل کے ساتھ</span></button>
+          </div>
+        </div>
+        <h3>7. ورس اور کورس ایک جیسے نہیں</h3>
+        <p>اکثر پورے گانے میں وہی چند کورڈز بار بار آتے ہیں۔ پھر بھی گانا چار چیزوں سے آگے بڑھتا ہے: کتنے سُر ہیں، کتنے اونچے ہیں، آواز کتنی ہے اور باس کتنا متحرک ہے۔</p>
+        <ul class="article-steps-list">
+          <li><strong>انٹرو:</strong> رِف، یا صرف اوپر کے سُر۔</li>
+          <li><strong>ورس:</strong> لمبا باس، کم سُر، بولوں کے لیے کھلی جگہ۔</li>
+          <li><strong>کورس سے پہلے:</strong> گروو شروع ہوتا ہے اور آواز بڑھتی ہے۔ یا آپ ایک بیٹ خاموشی چھوڑ دیتے ہیں۔</li>
+          <li><strong>کورس:</strong> بائیں ہاتھ میں آکٹیو (ہاتھ چھوٹا ہو تو باس کے اکیلے سُر)، دائیں ہاتھ میں بھرپور کورڈز، 2 اور 4 پر زور۔</li>
+          <li><strong>آخری ورس یا برج:</strong> ایک بار پھر تقریباً کچھ نہیں۔ اس سے آخری کورس کا اثر بڑھتا ہے۔</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>چار بار ورس، چار بار کورس</h4>
+          <p>دونوں حصوں کے کورڈز اور رفتار ایک ہی ہیں۔</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">ورس، پھر کورس</span></button>
+          </div>
+        </div>
+        <h3>8. آپ کا گانا کس قسم کا ہے؟</h3>
+        <p>ہر گانا آٹھویں نوٹس میں نہیں جھومتا۔ باس لائن اور پوزیشن وہی رکھیں، صرف تال بدلیں۔ جن گانوں کے نام دیے ہیں وہ بجانے کے ایک انداز کی مثال ہیں۔ یہاں کے نمونے ہمارے اپنے ہیں۔</p>
+        <div class="article-highlight-box comping-example">
+          <h4>بکھرے ہوئے سولہویں نوٹس</h4>
+          <p>آپ کو ایک ہموار بہاؤ سنائی دیتا ہے، جیسے Adele کے «Someone Like You» میں۔ دایاں ہاتھ لمبے باس کے اوپر نیچے، اوپر، درمیان، اوپر بجاتا ہے۔ زور ہر چار سُروں میں سے صرف پہلے پر ہوتا ہے۔</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">بکھرے ہوئے سولہویں نوٹس</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>تین، تین، دو</h4>
+          <p>آپ کو ایک گھومتا ہوا نمونہ سنائی دیتا ہے جو بیٹ کے خلاف کھنچتا ہے، جیسے Coldplay کے «Clocks» میں۔ آٹھ آٹھویں نوٹس کو ⁦3 + 3 + 2⁩ میں بانٹیں اور ہر بار سب سے اوپر کے سُر پر زور دیں۔ پاؤں اس دوران برابر کوارٹر نوٹس تھپتھپاتا رہتا ہے۔</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">تین، تین، دو</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>چھ آٹھ کا بیلڈ</h4>
+          <p>آپ «⁦1 2 3 4 5 6⁩» گن سکتے ہیں اور 1 اور 4 پر جھومتے ہیں، جیسے Leonard Cohen کے «Hallelujah» میں۔ باس 1 اور 4 پر آتا ہے، اور دایاں ہاتھ کورڈ پر اوپر جا کر واپس نیچے آتا ہے۔</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">چھ آٹھ کا بیلڈ</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>گٹار والا گانا</h4>
+          <p>اصل گانے میں زیادہ تر گٹار بجتا ہے۔ کورڈز تھامنے کے بجائے گٹار کا اسٹرمنگ پیٹرن منتقل کریں۔ بہت عام پیٹرن ہے «نیچے، نیچے اوپر، اوپر نیچے اوپر»: دایاں ہاتھ 1، 2، «2 اور»، «3 اور»، 4، «4 اور» پر۔ 3 پر کوئی اسٹروک نہیں، اس لیے وہاں بایاں ہاتھ آتا ہے۔</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">گٹار والا گانا</span></button>
+          </div>
+        </div>
+        <h3>نئے گانے پر کیسے کام کریں</h3>
+        <ol class="article-steps-list">
+          <li><strong>سنیں:</strong> کورس تین بار، جیسا اوپر بتایا۔ شیٹ پر لکھیں کہ باس کہاں بجتا ہے اور کورڈ 1 پر بدلتا ہے یا اس سے پہلے۔</li>
+          <li><strong>باس:</strong> صرف باس لائن بجائیں اور ساتھ دھن گنگنائیں۔</li>
+          <li><strong>پوزیشن:</strong> وہ سُر ڈھونڈیں جو اپنی جگہ رہ سکتا ہے، اور سب سے اوپر کے سُر لکھ لیں۔</li>
+          <li><strong>گروو:</strong> صرف دو کورڈز پر بار بار، آہستہ بجائیں، یہاں تک کہ بجاتے ہوئے بات کر سکیں۔</li>
+          <li><strong>گانا:</strong> سب کچھ ایک ہی بار میں شروع سے آخر تک بجائیں۔ پھر ورس کو ہلکا کریں اور آخر میں رِف اور فِلز شامل کریں۔</li>
+        </ol>
+        <h3>جب کہیں اٹک جائیں</h3>
+        <ul class="article-steps-list">
+          <li><strong>ایک ساتھ بہت کچھ ہے:</strong> تہیں اس ترتیب سے ہٹائیں: فِلز، پہلے آنے والی تبدیلیاں، انگوٹھا۔ باس رہتا ہے۔</li>
+          <li><strong>گروو تبدیلی پر لڑکھڑاتا ہے:</strong> صرف جوڑ کی مشق کریں، یعنی ایک بار کی آخری بیٹ اور اگلے کی پہلی۔</li>
+          <li><strong>یہ اکڑا ہوا لگتا ہے:</strong> آواز کی سطح دیکھیں۔ باس اور اوپر کے سُر آواز سنبھالتے ہیں، انگوٹھا بمشکل سنائی دیتا ہے۔</li>
+          <li><strong>یہ دھندلا لگتا ہے:</strong> باس کے ہر نئے سُر پر پیڈل ذرا اٹھائیں اور فوراً بعد دوبارہ دبائیں۔ اور بائیں ہاتھ سے نیچے کے حصے میں قریب قریب سُروں والے کورڈز کے بجائے اکیلے سُر، ففتھ یا آکٹیو بجائیں۔</li>
+          <li><strong>گاتے ہی سب بکھر جاتا ہے:</strong> ایک تہہ پیچھے جائیں، یہاں تک کہ دونوں ساتھ چلنے لگیں۔</li>
+          <li><strong>کوئی نہیں گا رہا:</strong> دائیں ہاتھ سے سب سے اوپر دھن بجائیں اور اس کے نیچے بیٹ پر کورڈ کے ایک دو سُر۔ درمیان کے سُر بایاں ہاتھ سنبھالتا ہے۔</li>
+          <li><strong>پھر بھی غلط لگتا ہے:</strong> شیٹ سے زیادہ اپنے کان پر بھروسا کریں۔ انٹرنیٹ کی کورڈ شیٹس میں اکثر باس کے سُر اور تیز تبدیلیاں رہ جاتی ہیں۔</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">ٹول: پیانو کی بورڈ →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">تھیوری: گانا اور بجانا →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">مضمون: 4 کارڈز کا حیرت انگیز راز →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کارڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];
