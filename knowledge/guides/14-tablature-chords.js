@@ -229,15 +229,15 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
         <li><strong>1. Se på:</strong> Tall oppå hverandre slår du an samtidig, tall ved siden av hverandre etter tur. På en linje uten tall klinger ikke strengen med.</li>
         <li><strong>2. Lytte, hvis du vil:</strong> <strong>Hør akkord</strong> spiller grepet. Slik hører du også om den klinger som dur eller moll.</li>
         <li><strong>3. Svare:</strong> Trykk på navnet som passer. Etterpå oppgir scenen tonene i grepet.</li>
-        <li><strong>4. Feil:</strong> Scenen forteller deg hvordan du ville kjent igjen akkorden du valgte. Med <strong>Ditt valg</strong> og <strong>Søkt</strong> sammenligner du klangen av begge.</li>
+        <li><strong>4. Feil:</strong> Scenen forteller deg hvordan du ville kjent igjen akkorden du valgte. Med <strong>Ditt valg</strong> og <strong>Fasit</strong> sammenligner du klangen av begge.</li>
       </ul>
 
-      <h3>De fire trinnene</h3>
+      <h3>De fire nivåene</h3>
       <ul class="article-steps-list">
-        <li><strong>Trinn 1, åpne grep:</strong> Åtte grep med åpne strenger, først sammen, så tone for tone.</li>
-        <li><strong>Trinn 2, septimakkorder:</strong> Åtte åpne grep med septim. Den bringer spenning inn i klangen.</li>
-        <li><strong>Trinn 3, brutt:</strong> Grep fra trinn 1 og 2 som plukkemønstre. Sett tallene sammen igjen til ett grep i hodet.</li>
-        <li><strong>Trinn 4, barré og powerchords:</strong> Her kan du flytte formen, og navnet følger med. En powerchord har bare grunntone og kvint, derfor er den verken dur eller moll.</li>
+        <li><strong>Nivå 1, åpne grep:</strong> Åtte grep med åpne strenger, først sammen, så tone for tone.</li>
+        <li><strong>Nivå 2, septimakkorder:</strong> Åtte åpne grep med septim. Den bringer spenning inn i klangen.</li>
+        <li><strong>Nivå 3, brutt:</strong> Grep fra nivå 1 og 2 som plukkemønstre. Sett tallene sammen igjen til ett grep i hodet.</li>
+        <li><strong>Nivå 4, barré og powerchords:</strong> Her kan du flytte formen, og navnet følger med. En powerchord har bare grunntone og kvint, derfor er den verken dur eller moll.</li>
       </ul>
 
       <h3>Dette kan du se etter</h3>
@@ -249,7 +249,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <div class="article-highlight-box">
         <h4>Én akkord, mange grep</h4>
-        <p>Enhver akkord kan tas flere steder. I trinn 1 til 3 ser du alltid det samme grepet, i trinn 4 noen akkorder på to steder. Flere finner du i gripebrettet under «Verktøy».</p>
+        <p>Enhver akkord kan tas flere steder. I nivå 1 til 3 ser du alltid det samme grepet, i nivå 4 noen akkorder på to steder. Flere finner du i gripebrettet under «Verktøy».</p>
       </div>
     `,
     pl: `

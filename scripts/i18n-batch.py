@@ -2,7 +2,7 @@
 """Lauscher • Batch-Werkzeug für DE+EN-first-Übersetzungen (i18n/*.js).
 
 Ermöglicht es, neue Features zuerst sauber in DE + EN zu bauen (mit `finish.py --dev`)
-und danach alle noch offenen Einträge für die 10 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar, nl, sv)
+und danach alle noch offenen Einträge für die 11 Zielsprachen (fr, es, it, nl, no, pl, uk, ur, tr, ar, sv)
 als kompaktes JSON zu extrahieren, in einem Rutsch (z. B. über ein schnelles Modell)
 zu übersetzen und sicher, formatierungstreu und platzhalter-geprüft wieder einzupflegen.
 

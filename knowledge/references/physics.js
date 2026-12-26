@@ -872,12 +872,12 @@ registerRenderers("physics", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">5. Akustisk sveving</span>
+        <span class="k-card-tag tag-lilac">5. Akustisk svevning</span>
         <span class="k-ratio-chip">Forskjell i Hz = pulser/s</span>
       </div>
       <h4>Vuggende bølger: stemme strenger på gehør</h4>
       <p>
-        Spill to strenger som er nesten likt stemt, så faller bølgetoppene sammen et øyeblikk (dobbelt så sterkt) før de motvirker hverandre (svakere). Den langsomme «wah-wah-wah»-pulseringen kalles <strong>sveving</strong>. Antall pulser i sekundet er lik den nøyaktige <strong>Hz-forskjellen</strong> mellom tonene – så snart de stemmer rent, forsvinner svevingen!
+        Spill to strenger som er nesten likt stemt, så faller bølgetoppene sammen et øyeblikk (dobbelt så sterkt) før de motvirker hverandre (svakere). Den langsomme «wah-wah-wah»-pulseringen kalles <strong>svevning</strong>. Antall pulser i sekundet er lik den nøyaktige <strong>Hz-forskjellen</strong> mellom tonene – så snart de stemmer rent, forsvinner svevningen!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Fjellstø)</button>
@@ -902,7 +902,7 @@ registerRenderers("physics", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Ren naturstemming (5:4)</h5>
-          <p>Ingen sveving – smelter mykt sammen, men fungerer ikke rent i alle tonearter:</p>
+          <p>Ingen svevning – smelter mykt sammen, men fungerer ikke rent i alle tonearter:</p>
           <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Ren ters (5:4 · Stabil)</button>
           <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Ren C-durtreklang</button>
         </div>

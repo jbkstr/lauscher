@@ -193,15 +193,15 @@ registerArticle({
           <p>Dm7 står på det andre trinnet. Forbindelsen ii7–V7–Imaj7 kalles kort ii–V–I. F-en fra Dm7 blir liggende i G7 og synker så én halvtone til E. I det andre eksempelet starter bassen på det fjerde trinnet.</p>
         </div>
         <h3>I moll</h3>
-        <p>Over D hører du nå F, A♭ og C. Den forminskede kvinten A♭ gjør Dm7 om til en halvforminsket akkord (iiø7). Sammenlign den med Fm7 (iv7). G7 løser seg her opp i en enkel c-moll-treklang.</p>
+        <p>Over D hører du nå F, Ass og C. Den forminskede kvinten Ass gjør Dm7 om til en halvforminsket akkord (iiø7). Sammenlign den med Fm7 (iv7). G7 løser seg her opp i en enkel c-moll-treklang.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
         <h3>En turnaround leder tilbake til starten</h3>
-        <p>Hør progresjonen to ganger etter hverandre. Den åpne slutten på G7 trekker tilbake til Cmaj7. I det andre eksempelet stiger tersen i Am7 fra C til C♯. Slik blir vi7 til bidominanten A7 (VI7), som presser mot Dm7.</p>
+        <p>Hør progresjonen to ganger etter hverandre. Den åpne slutten på G7 trekker tilbake til Cmaj7. I det andre eksempelet stiger tersen i Am7 fra C til Ciss. Slik blir vi7 til bidominanten A7 (VI7), som presser mot Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitusjon</h3>
-        <p>Erstatt G7 med D♭7 (♭II7). Grunntonene G og D♭ ligger én tritonus fra hverandre. Begge leietonene H og F fra G7 blir værende i klangen. I D♭7 kalles H nå C♭. Ters og septim bytter roller. Bassen går i to halvtonetrinn fra D via D♭ til C.</p>
+        <p>Erstatt G7 med D♭7 (♭II7). Grunntonene G og Dess ligger én tritonus fra hverandre. Begge guide tones H og F fra G7 blir værende i klangen. I D♭7 kalles H nå Cess. Ters og septim bytter roller. Bassen går i to halvtonetrinn fra D via Dess til C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,

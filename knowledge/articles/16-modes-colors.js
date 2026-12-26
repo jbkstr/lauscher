@@ -609,7 +609,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Miksolydisk = dur med ♭7</h5>
-            <p>Den lave septimen gjør dur jordnær, avslappet og rocka – uten den pågående leietonen. Hør den i <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> og utallige rock- og folkriff.</p>
+            <p>Den lave septimen gjør dur jordnær, avslappet og rocka – uten den pågående ledetonen. Hør den i <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> og utallige rock- og folkriff.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karaktervending</button>
               <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – ♭VII</button>
@@ -635,7 +635,7 @@ registerArticle({
 
         <h3>Naboene med bare én forskjell</h3>
         <p>De fleste forvekslinger skjer mellom to modi som bare skiller seg i én enkelt tone. Hør parene rett etter hverandre, hver gang med grunntone C:</p>
-        <p><strong>Jonisk ↔ Lydisk:</strong> bare kvarten (F eller F♯)</p>
+        <p><strong>Jonisk ↔ Lydisk:</strong> bare kvarten (F eller Fiss)</p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
           <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lydisk</button>
@@ -645,12 +645,12 @@ registerArticle({
           <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jonisk</button>
           <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-miksolydisk</button>
         </div>
-        <p><strong>Eolisk ↔ Dorisk:</strong> bare seksten (A♭ eller A)</p>
+        <p><strong>Eolisk ↔ Dorisk:</strong> bare seksten (Ass eller A)</p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
           <button class="btn-tool" data-play-mode-scale="dorian">▶ C-dorisk</button>
         </div>
-        <p><strong>Eolisk ↔ Frygisk:</strong> bare sekunden (D eller D♭)</p>
+        <p><strong>Eolisk ↔ Frygisk:</strong> bare sekunden (D eller Dess)</p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eolisk</button>
           <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-frygisk</button>

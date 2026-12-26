@@ -361,7 +361,7 @@ registerData("PHYSICS_OVERTONES", [
       "es": "~Fa5/Fa#*",
       "it": "~Fa5/Fa#*",
       "nl": "~F5/Fis*",
-      "no": "~F5/F♯*",
+      "no": "~F5/Fiss*",
       "pl": "~f²/fis²*",
       "tr": "~Fa5/Fa♯*",
       "uk": "~F5/F#*",

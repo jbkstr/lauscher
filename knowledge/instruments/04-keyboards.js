@@ -852,7 +852,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Timbre cálido y respirante del fuelle con un fino batimiento (trémolo) entre lengüetas ligeramente desafinadas.",
         "it": "Suono caldo e respirante del mantice con un leggero battimento (tremolo) tra ance lievemente scordate.",
         "nl": "Warme, ademende balgklank met een subtiele zweving (tremolo) tussen licht ontstemde tongenkoren.",
-        "no": "Varm, pustende belgklang med sart sveving (tremolo) mellom lett forskjellig stemte tungerekker.",
+        "no": "Varm, pustende belgklang med sart svevning (tremolo) mellom lett forskjellig stemte tungerekker.",
         "pl": "Ciepły, oddychający dźwięk miecha z drobnym falowaniem (tremolem) lekko rozstrojonych chórów stroików.",
         "tr": "Hafifçe farklı akortlu dillerin tatlı dalgalanmasıyla (tremolo) sıcak, nefes alan bir körük tınısı.",
         "uk": "Теплий, «дихаючий» тембр міха з тонким биттям (тремоло) між злегка розстроєними язичковими хорами.",

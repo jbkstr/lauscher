@@ -132,7 +132,7 @@ registerRenderers("intervalNamingGuide", {
         </ul>
         <div class="k-meta-box">
           <div><strong>Aktive symboler:</strong> Sekunder: <code>${sym("m2")}</code> (1 HT) vs. <code>${sym("M2")}</code> (2 HT) · Terser: <code>${sym("m3")}</code> (3 HT) vs. <code>${sym("M3")}</code> (4 HT)</div>
-          <div><strong>Tilpass:</strong> Bytt når som helst mellom <strong>Tysk (P / G / k)</strong> og <strong>Internasjonalt (P / M / m)</strong> under <strong>Innstillinger → Musikknotasjon → Intervallnavngivning</strong>.</div>
+          <div><strong>Tilpass:</strong> Bytt når som helst mellom <strong>Tysk (P / G / k)</strong> og <strong>Internasjonalt (P / M / m)</strong> under <strong>Innstillinger → Musikalsk skrivemåte → Intervallnavn</strong>.</div>
         </div>
       </div>
     </details>

@@ -487,7 +487,7 @@ registerRenderers("keys", {
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Hvorfor finnes fortegn?</strong>
-          Hver durskala krever nøyaktig samme trinnformel: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (halvtone mellom 3–4 og 7–8). Flytter du fra C opp til <code>G</code>, ligger 7. trinn (<code>F</code>) for lavt – ved å heve den til <code>Fiss</code> gjenoppretter du den ekte leietonen.
+          Hver durskala krever nøyaktig samme trinnformel: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (halvtone mellom 3–4 og 7–8). Flytter du fra C opp til <code>G</code>, ligger 7. trinn (<code>F</code>) for lavt – ved å heve den til <code>Fiss</code> gjenoppretter du den ekte ledetonen.
         </div>
         <div class="physics-fact-item">
           <strong>Faste fortegn vs. tilfeldige fortegn</strong>
@@ -513,7 +513,7 @@ registerRenderers("keys", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Med klokken: krysstonearter (♯)</h5>
-          <p><strong>Rekkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fiss</em>.<br><strong>Rekkefølge på kryssene:</strong> <code>Fiss – Ciss – Giss – Diss – Aiss – Eiss</code> (huskeregel: «<em>Ferske Citroner Gir Deilig Aroma Etter Hverandre</em>» – det nyeste krysset er alltid 7. trinn / leietonen!).</p>
+          <p><strong>Rekkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fiss</em>.<br><strong>Rekkefølge på kryssene:</strong> <code>Fiss – Ciss – Giss – Diss – Aiss – Eiss</code> (huskeregel: «<em>Ferske Citroner Gir Deilig Aroma Etter Hverandre</em>» – det nyeste krysset er alltid 7. trinn / ledetonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mot klokken: b-tonearter (♭)</h5>
@@ -560,7 +560,7 @@ registerRenderers("keys", {
       </div>
       <h4>Ren, harmonisk &amp; melodisk moll (i a-moll)</h4>
       <p>
-        Mens dur har én fast form, bruker mollmusikk tre utfyllende former fordi ren moll mangler en tett halvtones leietone til tonika (<code>G → A</code> er en heltone, som trekker mykt i stedet for å løse seg sterkt opp som <code>Giss → A</code>):
+        Mens dur har én fast form, bruker mollmusikk tre utfyllende former fordi ren moll mangler en tett halvtones ledetone til tonika (<code>G → A</code> er en heltone, som trekker mykt i stedet for å løse seg sterkt opp som <code>Giss → A</code>):
       </p>
       <ul class="k-physics-list">
         <li><strong>Ren moll (eolisk):</strong> Bruker nøyaktig fortegnene til parallell-dur (<code>A–H–C–D–E–F–G–A</code>). Folkelig, naturlig, jordnær.</li>

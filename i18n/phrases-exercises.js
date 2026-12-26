@@ -160,7 +160,7 @@ registerColocatedPhrases({
     ar: "بيمول",
     nl: "Mol",
     sv: "♭-förtecken",
-    no: "B"
+    no: "b"
   },
   "Auflösungszeichen": {
     fr: "Bécarre",
@@ -186,7 +186,7 @@ registerColocatedPhrases({
     ar: "نفس الصوت، اسم نغمة آخر.",
     nl: "Zelfde klank, andere stamtoon.",
     sv: "Samma klang, annan stamton.",
-    no: "Samme klang, annen stammetone."
+    no: "Samme klang, annen stamtone."
   },
   "Zähle den Ausgangston mit.": {
     fr: "Compte aussi la note de départ.",
@@ -749,7 +749,7 @@ registerColocatedPhrases({
     ar: "أنواع القفلات",
     nl: "Slotwendingen",
     sv: "Slutfall",
-    no: "Kadensavslutninger"
+    no: "Kadenstyper"
   },
   "Schlussarten (Moll)": {
     fr: "Types de cadences (mineur)",
@@ -762,7 +762,7 @@ registerColocatedPhrases({
     ar: "أنواع القفلات (الصغير)",
     nl: "Cadenssluitingen (mineur)",
     sv: "Slutfall (moll)",
-    no: "Kadensavslutninger (moll)"
+    no: "Kadenstyper (moll)"
   },
   "Ganz- & Halbschluss": {
     fr: "Parfaite et demi-cadence",
@@ -918,7 +918,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: الانقلابات",
     nl: "Niveau 5: Omkeringen",
     sv: "Nivå 5: Omvändningar",
-    no: "Trinn 5: Omvendinger"
+    no: "Nivå 5: Omvendinger"
   },
   "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung": {
     fr: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ et V⁶₅ – accord et position",
@@ -957,7 +957,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: تامة أم نصف قفلة",
     nl: "Niveau 1: Heel of half slot",
     sv: "Nivå 1: Helkadens eller halvkadens",
-    no: "Trinn 1: Hel- eller halvkadens"
+    no: "Nivå 1: Hel- eller halvkadens"
   },
   "Endet die Phrase auf der Tonika oder offen auf der Dominante?": {
     fr: "La phrase finit-elle sur la tonique ou reste-t-elle ouverte sur la dominante ?",
@@ -983,7 +983,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: + القفلة الخادعة",
     nl: "Niveau 2: + Bedrieglijk slot",
     sv: "Nivå 2: + bedräglig kadens",
-    no: "Trinn 2: + Skuffende kadens"
+    no: "Nivå 2: + Skuffende kadens"
   },
   "Die Dominante biegt überraschend auf die Parallele ab": {
     fr: "La dominante bifurque par surprise vers le relatif",
@@ -1009,7 +1009,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: القفلات الأربع",
     nl: "Niveau 3: Alle vier de slotcadensen",
     sv: "Nivå 3: Alla fyra sluttyper",
-    no: "Trinn 3: Alle fire kadenstyper"
+    no: "Nivå 3: Alle fire kadenstyper"
   },
   "Dazu der Plagalschluss (Subdominante → Tonika)": {
     fr: "Plus la cadence plagale (sous-dominante → tonique)",
@@ -1035,7 +1035,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: مع الانقلابات",
     nl: "Niveau 4: Met omkeringen",
     sv: "Nivå 4: Med omvändningar",
-    no: "Trinn 4: Med omvendinger"
+    no: "Nivå 4: Med omvendinger"
   },
   "Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷": {
     fr: "Les quatre avec accords de sixte, quarte et sixte de cadence et V⁷",
@@ -1048,7 +1048,7 @@ registerColocatedPhrases({
     ar: "الأربع مع تآلفات السادسة والسادسة والرابعة القفلية وV⁷",
     nl: "Alle vier met sextakkoorden, kwartsextvoorhouding en V⁷",
     sv: "Alla fyra med sextackord, kvartsextförhållning och V⁷",
-    no: "Alle fire med sekstakkorder, kvartsekstopphold og V⁷"
+    no: "Alle fire med sekstakkorder, kvartsekstforholdning og V⁷"
   },
   "Dur • Schlussarten": {
     fr: "Majeur • Types de cadences",
@@ -1126,7 +1126,7 @@ registerColocatedPhrases({
     ar: "القفلات نفسها في السلالم الصغيرة – دائمًا مع مسيطر كبير وحساسة",
     nl: "Dezelfde slotcadensen in mineurtoonsoorten – altijd met majeurdominant en leidtoon",
     sv: "Samma slutfall i molltonarter – alltid med durdominant och ledton",
-    no: "De samme kadenstypene i molltonearter – alltid med durdominant og leietone"
+    no: "De samme kadenstypene i molltonearter – alltid med durdominant og ledetone"
   },
   "Umkehrungen &amp; Quartsextvorhalt": {
     fr: "Renversements &amp; quarte et sixte de cadence",
@@ -1139,7 +1139,7 @@ registerColocatedPhrases({
     ar: "الانقلابات &amp; السادسة والرابعة القفلية",
     nl: "Omkeringen &amp; kwartsextvoorhouding",
     sv: "Omvändningar &amp; kvartsextförhållning",
-    no: "Omvendinger &amp; kvartsekstopphold"
+    no: "Omvendinger &amp; kvartsekstforholdning"
   },
   "Welcher Akkord – und welcher Ton liegt im Bass? Vierstimmiger Satz mit geführter Bassstimme": {
     fr: "Quel accord – et quelle note à la basse ? Écriture à quatre voix avec une basse conduite",
@@ -1373,7 +1373,7 @@ registerColocatedPhrases({
     ar: "نصيحة: هادئ ومن دون جذب الحساسة – مثل «آمين».",
     nl: "Tip: Rustig en zonder leidtoondrang – als een “Amen”.",
     sv: "Tips: Lugnt och utan ledtonens dragning – som ett ”Amen”.",
-    no: "Tips: Rolig og uten leietonedragning – som et «amen»."
+    no: "Tips: Rolig og uten ledetonedragning – som et «amen»."
   },
   "Tipp: Achte nur auf die letzten beiden Takte.": {
     fr: "Astuce : écoute seulement les deux dernières mesures.",
@@ -1438,7 +1438,7 @@ registerColocatedPhrases({
     ar: "القفلة البلاغالية: تحت المسيطر ← القرار، من دون حساسة.",
     nl: "Plagale cadens: subdominant → tonica, helemaal zonder leidtoon.",
     sv: "Plagal kadens: subdominant → tonika, utan ledton.",
-    no: "Plagalkadens: Subdominant → tonika, helt uten leietone."
+    no: "Plagalkadens: Subdominant → tonika, helt uten ledetone."
   },
   "Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.": {
     fr: "Bravo ! La prochaine fois, écoute de nouveau la fin de la phrase.",
@@ -1620,7 +1620,7 @@ registerColocatedPhrases({
     ar: "وصول مع جذب (تامة) أم من دون حساسة (بلاغالية)؟ انفتاح على التوتر (نصف قفلة) أم انحراف ناعم (خادعة)؟",
     nl: "Aangekomen met stuwkracht (heel slot) of helemaal zonder leidtoon (plagaal slot)? Open op de spanning (half slot) of zachtjes ernaast (bedrieglijk slot)?",
     sv: "Framme med dragning (helkadens) eller helt utan ledton (plagal)? Öppet på spänningen (halvkadens) eller mjukt vid sidan av (bedräglig)?",
-    no: "Fremme med trekk (helkadens) eller helt uten leietone (plagalkadens)? Åpen på spenningen (halvkadens) eller mykt ved siden av (skuffende kadens)?"
+    no: "Fremme med trekk (helkadens) eller helt uten ledetone (plagalkadens)? Åpen på spenningen (halvkadens) eller mykt ved siden av (skuffende kadens)?"
   },
   "Hör die 4 Takte an – achte besonders auf Takt 3 und 4: Wie endet die Phrase?": {
     fr: "Écoute les 4 mesures – surtout les mesures 3 et 4 : comment finit la phrase ?",
@@ -1685,7 +1685,7 @@ registerColocatedPhrases({
     ar: "أنواع القفلات وتآلفات القفلة مع الانقلابات كما تطلبها امتحانات موسيقية كثيرة.",
     nl: "Cadensen en cadensakkoorden met omkeringen, zoals veel muziekexamens vragen.",
     sv: "Slutfall och slutackord med omvändningar, som i många musikprov.",
-    no: "Kadensavslutninger og kadensakkorder med omvendinger, slik mange musikkprøver krever."
+    no: "Kadenstyper og kadensakkorder med omvendinger, slik mange musikkprøver krever."
   },
   "Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.": {
     fr: "La dominante (V, souvent avec septième) se résout sur la tonique : la sensible monte vers la tonique, la basse descend d’une quinte. La phrase est arrivée – comme un point final.",
@@ -1698,7 +1698,7 @@ registerColocatedPhrases({
     ar: "يُحَلّ المسيطر (V، غالبًا مع السابعة) إلى القرار: تصعد الحساسة إلى الأساس ويهبط الباص خامسة. وصلت الجملة – مثل نقطة في آخر السطر.",
     nl: "De dominant (V, vaak met septiem) lost op naar de tonica: de leidtoon stijgt naar de grondtoon en de bas daalt een kwint. De frase is aangekomen — als een punt aan het eind van een zin.",
     sv: "Dominanten (V, ofta med septima) löses upp till tonikan: ledtonen stiger till grundtonen och basen faller en kvint. Frasen är framme – som en punkt.",
-    no: "Dominanten (V, ofte med septim) løses opp til tonika: Leietonen stiger til grunntonen, og bassen faller en kvint. Frasen har kommet frem – som et punktum til slutt i en setning."
+    no: "Dominanten (V, ofte med septim) løses opp til tonika: Ledetonen stiger til grunntonen, og bassen faller en kvint. Frasen har kommet frem – som et punktum til slutt i en setning."
   },
   "Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.": {
     fr: "La phrase s’arrête sur la dominante (V). Cela sonne ouvert et interrogatif – comme une virgule ou deux-points : la suite arrive.",
@@ -1737,7 +1737,7 @@ registerColocatedPhrases({
     ar: "ينتقل تحت المسيطر (IV أو iv) مباشرة إلى القرار – من دون حساسة. يبدو ناعمًا وهادئًا مثل «آمين» في نهاية الترنيمة.",
     nl: "De subdominant (IV of iv) gaat rechtstreeks naar de tonica — zonder leidtoon. Dat klinkt zacht en rustig, zoals het “Amen” aan het einde van een koraal.",
     sv: "Subdominanten (IV eller iv) går direkt till tonikan – utan ledton. Det låter mjukt och lugnt, som ”Amen” i slutet av en psalm.",
-    no: "Subdominanten (IV eller iv) går rett til tonika – uten leietone. Det klinger mykt og rolig, som et «amen» på slutten av en koral."
+    no: "Subdominanten (IV eller iv) går rett til tonika – uten ledetone. Det klinger mykt og rolig, som et «amen» på slutten av en koral."
   },
   // B5: Sixte ajoutée, erweiterte Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“
   "Prüfungsnah vierstimmig": {
@@ -1777,7 +1777,7 @@ registerColocatedPhrases({
     ar: "رباعي الأصوات، الوضع الضيق",
     nl: "Vierstemmig, nauwe ligging",
     sv: "Fyrstämmigt, sammanträngt läge",
-    no: "Firestemmig, trang leie"
+    no: "Firestemmig, tett leie"
   },
   "Vierstimmig, weite Lage": {
     fr: "À quatre voix, position large",
@@ -1881,7 +1881,7 @@ registerColocatedPhrases({
     ar: "الوضع الواسع",
     nl: "wijde ligging",
     sv: "spritt läge",
-    no: "åpent leie"
+    no: "spredt leie"
   },
   "enge Lage": {
     fr: "position serrée",
@@ -2024,7 +2024,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: بأسلوب الامتحان، رباعي الأصوات",
     nl: "Niveau 5: Examengericht vierstemmig",
     sv: "Nivå 5: Provlikt fyrstämmigt",
-    no: "Trinn 5: Eksamensnær firstemmig"
+    no: "Nivå 5: Eksamensnær firstemmig"
   },
   "Dur, Moll, übermäßig, D7, maj7, m7, °7 + Sixte ajoutée (6, m6)": {
     fr: "Majeur, mineur, augmenté, 7, maj7, m7, °7 + sixte ajoutée (6, m6)",
@@ -2089,7 +2089,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: كبير وصغير وناقص",
     nl: "Niveau 4: Majeur, mineur &amp; verminderd",
     sv: "Nivå 4: Dur, moll &amp; förminskat",
-    no: "Trinn 4: Dur, moll &amp; forminsket"
+    no: "Nivå 4: Dur, moll &amp; forminsket"
   },
   "Grundstellung, Sext- &amp; Quartsextakkord": {
     fr: "État fond., 1er &amp; 2e renversement",
@@ -2115,7 +2115,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: رباعي الأصوات، الوضع الضيق",
     nl: "Niveau 5: Vierstemmig, nauwe ligging",
     sv: "Nivå 5: Fyrstämmigt, sammanträngt läge",
-    no: "Trinn 5: Firstemmig, tett leie"
+    no: "Nivå 5: Firstemmig, tett leie"
   },
   "Oberstimmen innerhalb einer Oktave über dem Bass": {
     fr: "Voix supérieures dans une octave au-dessus de la basse",
@@ -2141,7 +2141,7 @@ registerColocatedPhrases({
     ar: "المستوى 6: رباعي الأصوات، الوضع الواسع",
     nl: "Niveau 6: Vierstemmig, wijde ligging",
     sv: "Nivå 6: Fyrstämmigt, spritt läge",
-    no: "Trinn 6: Firstemmig, spredt leie"
+    no: "Nivå 6: Firstemmig, spredt leie"
   },
   "Oberstimmen über mehr als eine Oktave gespreizt": {
     fr: "Voix supérieures réparties sur plus d’une octave",
@@ -2180,7 +2180,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: ثلاثيات رباعية الأصوات",
     nl: "Niveau 2: Drieklanken vierstemmig",
     sv: "Nivå 2: Fyrstämmiga treklanger",
-    no: "Trinn 2: Treklanger firstemmig"
+    no: "Nivå 2: Treklanger firstemmig"
   },
   "Wie Stufe 1 – in enger und weiter Lage": {
     fr: "Comme le niveau 1 – en position serrée et large",
@@ -2193,7 +2193,7 @@ registerColocatedPhrases({
     ar: "مثل المستوى 1 – في الوضعين الضيق والواسع",
     nl: "Zoals niveau 1 – in nauwe en wijde ligging",
     sv: "Som nivå 1 – i tätt och spritt läge",
-    no: "Som trinn 1 – i tett og spredt leie"
+    no: "Som nivå 1 – i tett og spredt leie"
   },
   "Stufe 3: Septakkorde": {
     fr: "Niveau 3 : Accords de septième",
@@ -2206,7 +2206,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: تآلفات سباعية",
     nl: "Niveau 3: Septiemakkoorden",
     sv: "Nivå 3: Septimackord",
-    no: "Trinn 3: Septimakkorder"
+    no: "Nivå 3: Septimakkorder"
   },
   "D7, maj7, m7 &amp; ø7 inkl. 3. Umkehrung": {
     fr: "7, maj7, m7 &amp; ø7 incl. 3e renversement",
@@ -2232,7 +2232,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: ثلاثيات وتآلفات سباعية",
     nl: "Niveau 4: Drie- &amp; vierklanken",
     sv: "Nivå 4: Tre- &amp; fyrklanger",
-    no: "Trinn 4: Tre- &amp; firklanger"
+    no: "Nivå 4: Tre- &amp; firklanger"
   },
   "Alle sieben Akkordtypen, enge &amp; weite Lage": {
     fr: "Les sept types d’accords, position serrée &amp; large",
@@ -2451,7 +2451,9 @@ registerColocatedPhrases({
     uk: "Типи акордів чотириголосно",
     ur: "چار آوازی کارڈ اقسام",
     ar: "أنواع التآلفات بأربعة أصوات",
-    sv: "Fyrstämmiga ackordtyper"
+    sv: "Fyrstämmiga ackordtyper",
+    no: "Firstemmige akkordtyper",
+    nl: "Vierstemmige akkoordtypes"
   },
   "Dur, Moll, übermäßig, D7, maj7, m7, °7 sowie Dur und Moll mit großer Sexte – Grundstellung, enge Lage, alle Tonarten": {
     fr: "Majeur, mineur, augmenté, 7, maj7, m7, °7 ainsi que majeur et mineur avec sixte majeure – état fondamental, position serrée, toutes les tonalités",
@@ -2462,7 +2464,9 @@ registerColocatedPhrases({
     uk: "Мажор, мінор, збільшений, D7, maj7, m7, °7, а також мажор і мінор із великою секстою – основний вид, тісне розташування, усі тональності",
     ur: "میجر، مائنر، آگمینٹڈ، 7, maj7, m7, °7 اور بڑی سکستھ کے ساتھ میجر و مائنر – بنیادی حالت، قریبی ترتیب، تمام اسکیلز",
     ar: "كبير، صغير، زائد، 7, maj7, m7, °7 وكذلك الكبير والصغير مع السادسة الكبيرة – الوضع الأساسي، الوضع الضيق، كل المقامات",
-    sv: "Dur, moll, överstigande, D7, maj7, m7, °7 samt dur och moll med stor sext – grundläge, sammanträngt läge, alla tonarter"
+    sv: "Dur, moll, överstigande, D7, maj7, m7, °7 samt dur och moll med stor sext – grundläge, sammanträngt läge, alla tonarter",
+    no: "Dur, moll, forstørret, D7, maj7, m7, °7 samt dur og moll med stor sekst – grunnstilling, tett leie, alle tonearter",
+    nl: "Majeur, mineur, overmatig, dom7, maj7, m7, °7 en majeur en mineur met grote sext – grondligging, nauwe ligging, alle toonsoorten"
   },
   "Dreiklänge: Typ + Stellung": {
     fr: "Triades : type + renversement",
@@ -2473,7 +2477,9 @@ registerColocatedPhrases({
     uk: "Тризвуки: тип + обернення",
     ur: "ٹرائیڈز: قسم + اُلٹاؤ",
     ar: "الثلاثيات: النوع + الانقلاب",
-    sv: "Treklanger: typ + läge"
+    sv: "Treklanger: typ + läge",
+    no: "Treklanger: type + stilling",
+    nl: "Drieklanken: type + omkering"
   },
   "Dur, Moll und vermindert in Grundstellung, Sext- oder Quartsextakkord – vierstimmig in enger und weiter Lage": {
     fr: "Majeur, mineur et diminué à l’état fondamental, 1er ou 2e renversement – à quatre voix en position serrée et large",
@@ -2484,7 +2490,9 @@ registerColocatedPhrases({
     uk: "Мажор, мінор і зменшений в основному виді, як секстакорд або квартсекстакорд – чотириголосно в тісному й широкому розташуванні",
     ur: "بنیادی حالت، 1st یا 2nd اُلٹاؤ میں میجر، مائنر اور ڈِمنشڈ – قریبی اور کھلی ترتیب میں چار آوازی",
     ar: "الكبير والصغير والناقص في الوضع الأساسي أو الانقلاب 1 أو 2 – بأربعة أصوات في الوضعين الضيق والواسع",
-    sv: "Dur, moll och förminskat i grundläge, som sextackord eller kvartsextackord – fyrstämmigt i tätt och spritt läge"
+    sv: "Dur, moll och förminskat i grundläge, som sextackord eller kvartsextackord – fyrstämmigt i tätt och spritt läge",
+    no: "Dur, moll og forminsket i grunnstilling, som sekst- eller kvartsekstakkord – firstemmig i tett og spredt leie",
+    nl: "Majeur, mineur en verminderd in grondligging, als sext- of kwartsextakkoord – vierstemmig in nauwe en wijde ligging"
   },
   "Drei- und Vierklänge: Typ + Stellung": {
     fr: "Triades et accords de 7e : type + renversement",
@@ -2495,7 +2503,9 @@ registerColocatedPhrases({
     uk: "Тризвуки й септакорди: тип + обернення",
     ur: "ٹرائیڈز اور سیونتھ کارڈز: قسم + اُلٹاؤ",
     ar: "الثلاثيات والتآلفات السباعية: النوع + الانقلاب",
-    sv: "Tre- och fyrklanger: typ + läge"
+    sv: "Tre- och fyrklanger: typ + läge",
+    no: "Tre- og firklanger: type + stilling",
+    nl: "Drie- en vierklanken: type + omkering"
   },
   "Dreiklänge sowie D7, maj7, m7 und ø7 mit allen Umkehrungen – vierstimmig in enger und weiter Lage": {
     fr: "Triades ainsi que 7, maj7, m7 et ø7 avec tous les renversements – à quatre voix en position serrée et large",
@@ -2506,7 +2516,9 @@ registerColocatedPhrases({
     uk: "Тризвуки, а також D7, maj7, m7 і ø7 з усіма оберненнями – чотириголосно в тісному й широкому розташуванні",
     ur: "ٹرائیڈز اور تمام اُلٹاؤ کے ساتھ 7, maj7, m7 اور ø7 – قریبی اور کھلی ترتیب میں چار آوازی",
     ar: "الثلاثيات وكذلك 7 وmaj7 وm7 وø7 بكل انقلاباتها – بأربعة أصوات في الوضعين الضيق والواسع",
-    sv: "Treklanger samt D7, maj7, m7 och ø7 med alla omvändningar – fyrstämmigt i tätt och spritt läge"
+    sv: "Treklanger samt D7, maj7, m7 och ø7 med alla omvändningar – fyrstämmigt i tätt och spritt läge",
+    no: "Treklanger samt D7, maj7, m7 og ø7 med alle omvendinger – firstemmig i tett og spredt leie",
+    nl: "Drieklanken en dom7, maj7, m7 en ø7 met alle omkeringen – vierstemmig in nauwe en wijde ligging"
   },
   "Ohne Pausen": {
     fr: "Sans silences",
@@ -2571,7 +2583,7 @@ registerColocatedPhrases({
     ar: "ميّز بالسماع النبضات المفردة ثم الموازير الكاملة بدءًا من المستوى 5.",
     nl: "Kies eerst losse tellen, vanaf niveau 5 hele maten op het gehoor.",
     sv: "Hör ut enskilda slag och från nivå 5 hela takter.",
-    no: "Velg først enkeltslag, fra trinn 5 hele takter etter gehør."
+    no: "Velg først enkeltslag, fra nivå 5 hele takter etter gehør."
   },
   "Geführtes Vorspielen": {
     fr: "Écoute guidée",
@@ -2636,7 +2648,7 @@ registerColocatedPhrases({
     ar: "تظهر علامات تحويل إضافية بدءًا من المستوى الرابع.",
     nl: "Vanaf niveau 4 komen er extra toevallige voortekens bij.",
     sv: "Från nivå 4 kan enskilda noter också ha tillfälliga förtecken.",
-    no: "Fra trinn 4 kommer det til ekstra tilfeldige fortegn."
+    no: "Fra nivå 4 kommer det til ekstra tilfeldige fortegn."
   },
   "überm. Sek.": {
     fr: "2de aug.",
@@ -3063,7 +3075,9 @@ registerColocatedPhrases({
     uk: "Рівень 8 • Читання інтервалів",
     ur: "درجہ 8 • وقفے پڑھیں",
     ar: "المستوى 8 • قراءة المسافات",
-    sv: "Nivå 8 • Läsa intervall"
+    sv: "Nivå 8 • Läsa intervall",
+    no: "Nivå 8 • Lese intervaller",
+    nl: "Niveau 8 • Intervallen lezen"
   },
   "Melodische und harmonische Intervalle bis zur Oktave in drei Schlüsseln": {
     fr: "Intervalles mélodiques et harmoniques jusqu’à l’octave dans trois clés",
@@ -3074,7 +3088,9 @@ registerColocatedPhrases({
     uk: "Мелодичні й гармонічні інтервали до октави у трьох ключах",
     ur: "تین کلیف میں آکٹیو تک یکے بعد دیگرے اور ایک ساتھ بجنے والے وقفے",
     ar: "مسافات لحنية وهارمونية حتى الأوكتاف في ثلاثة مفاتيح",
-    sv: "Melodiska och harmoniska intervall upp till oktaven i tre klaver"
+    sv: "Melodiska och harmoniska intervall upp till oktaven i tre klaver",
+    no: "Melodiske og harmoniske intervaller opp til oktaven i tre nøkler",
+    nl: "Melodische en harmonische intervallen tot en met het octaaf in drie sleutels"
   },
   "Tippe auf die Kachel für „{lbl}“.": {
     fr: "Touche la case « {lbl} ».",
@@ -3711,7 +3727,7 @@ registerColocatedPhrases({
     ar: "جاهز للنقر الإيقاعي",
     nl: "Klaar om te tikken",
     sv: "Redo att trycka",
-    no: "Klar til å trykke"
+    no: "Klar til å klappe"
   },
   "Bereits gelöst ({lbl})": {
     fr: "Déjà trouvé ({lbl})",
@@ -3750,7 +3766,7 @@ registerColocatedPhrases({
     ar: "المستوى الأعمى: يُعطَّل النقر المساعد أثناء إدخالك",
     nl: "Blinde modus: de hulpklik is gedempt tijdens jouw invoer",
     sv: "I blindo: hjälpklicket är tyst när det är din tur",
-    no: "Blindnivå: Hjelpeklikket er slått av mens du trykker inn svaret"
+    no: "Blindflyging: Hjelpeklikket er slått av mens du klapper"
   },
   "Blindflug: Jetzt klopfen!": {
     fr: "Mode aveugle : Frappez maintenant !",
@@ -3763,7 +3779,7 @@ registerColocatedPhrases({
     ar: "وضع أعمى: انقر الإيقاع الآن!",
     nl: "Blinde modus: tik nu!",
     sv: "I blindo: tryck nu!",
-    no: "Blindmodus: Trykk nå!"
+    no: "Blindflyging: Klapp nå!"
   },
   "CHARAKTERTON": {
     fr: "NOTE CARACTÉRISTIQUE",
@@ -3815,7 +3831,7 @@ registerColocatedPhrases({
     ar: "انقر الإيقاع فورًا بعد ذلك!",
     nl: "Tik het daarna meteen na!",
     sv: "Tryck efter direkt sedan!",
-    no: "Trykk rett etterpå!"
+    no: "Klapp etter med en gang!"
   },
   "Danach: Einzelton": {
     fr: "Ensuite : Note seule",
@@ -3995,7 +4011,9 @@ registerColocatedPhrases({
     ur: "پوری توجہ سے سنیں!",
     tr: "Kulak kesil!",
     ar: "كلي آذان صاغية!",
-    sv: "Idel öra!"
+    sv: "Idel öra!",
+    no: "Lutter øre!",
+    nl: "Een en al oor!"
   },
   "Gelöster Ton ({note})": {
     fr: "Note trouvée ({note})",
@@ -4034,7 +4052,7 @@ registerColocatedPhrases({
     ar: "مطلوب",
     nl: "Gezocht",
     sv: "Rätt svar",
-    no: "Mål"
+    no: "Fasit"
   },
   "Gesuchter Modus": {
     fr: "Mode recherché",
@@ -4113,7 +4131,7 @@ registerColocatedPhrases({
     ar: "تشغيل أو إيقاف النقر المساعد أثناء مرحلة النقر الإيقاعي",
     nl: "Hulpklik tijdens het nakloppen in- of uitschakelen",
     sv: "Slå på eller av hjälpklicket när du trycker",
-    no: "Slå av eller på hjelpeklikket mens du trykker rytmen etter"
+    no: "Slå hjelpeklikket av eller på mens du klapper etter"
   },
   "Hör dir beide Klänge direkt nacheinander an:": {
     fr: "Écoutez les deux sons l’un après l’autre :",
@@ -4243,7 +4261,7 @@ registerColocatedPhrases({
     ar: "انقر الإيقاع الآن!",
     nl: "Tik het nu na!",
     sv: "Tryck efter nu!",
-    no: "Trykk rytmen tilbake nå!"
+    no: "Klapp etter nå!"
   },
   "KIRCHENTONART": {
     fr: "MODE",
@@ -4334,7 +4352,7 @@ registerColocatedPhrases({
     ar: "شبكة النقر",
     nl: "Klopraster",
     sv: "Tryckraster",
-    no: "Trykkrutenett"
+    no: "Klapperutenett"
   },
   "Klopfe das Muster im {m}-Takt nach.": {
     fr: "Reproduisez le motif en mesure {m}.",
@@ -4347,7 +4365,7 @@ registerColocatedPhrases({
     ar: "انقر النمط الإيقاعي بوزن {m}.",
     nl: "Tik het patroon in de {m}-maat na.",
     sv: "Tryck efter mönstret i {m}-takt.",
-    no: "Trykk mønsteret tilbake i {m}-takt."
+    no: "Klapp mønsteret etter i {m}-takt."
   },
   "Klopfen!": {
     fr: "Frappez !",
@@ -4360,7 +4378,7 @@ registerColocatedPhrases({
     ar: "انقر!",
     nl: "Tik!",
     sv: "Tryck!",
-    no: "Trykk!"
+    no: "Klapp!"
   },
   "Kontext Kadenz": {
     fr: "Cadence de contexte",
@@ -4605,7 +4623,9 @@ registerColocatedPhrases({
     ur: "تو، وہ کیا تھا؟",
     tr: "Peki, neydi?",
     ar: "حسنًا، ماذا كانت؟",
-    sv: "Nå, vad var det?"
+    sv: "Nå, vad var det?",
+    no: "Nå, hva var det?",
+    nl: "En, wat was het?"
   },
   "Nach bestandenem Nachklopfen automatisch nächste Runde starten": {
     fr: "Lancer automatiquement la manche suivante après une frappe réussie",
@@ -5637,7 +5657,9 @@ registerColocatedPhrases({
     ur: "اور …؟",
     tr: "Peki …?",
     ar: "و…؟",
-    sv: "Nå …?"
+    sv: "Nå …?",
+    no: "Og …?",
+    nl: "En …?"
   },
   "VORSPIEL • SCHLAG {n}/{tot}": {
     fr: "DÉMO • TEMPS {n}/{tot}",
@@ -5778,7 +5800,9 @@ registerColocatedPhrases({
     ur: "آپ کا کیا خیال ہے؟",
     tr: "Sence hangisi?",
     ar: "ما رأيك؟",
-    sv: "Vad tror du?"
+    sv: "Vad tror du?",
+    no: "Hva tror du?",
+    nl: "Wat denk je?"
   },
   "Welche Akkordfarbe ist hängengeblieben? Wähle unten aus.": {
     fr: "Quelle couleur d’accord vous est restée ? Choisissez ci-dessous.",
@@ -6712,7 +6736,9 @@ registerColocatedPhrases({
     ur: "ڈاٹڈ کوارٹر",
     tr: "Noktalı dörtlük",
     ar: "سوداء منقوطة",
-    sv: "Punkt. fjärdedel"
+    sv: "Punkt. fjärdedel",
+    no: "Punktert fjerdedel",
+    nl: "Gepunt. kwart"
   },
   "TON {n} VON {tot} (EINZELN)": {
     fr: "NOTE {n} SUR {tot} (ISOLÉE)",
@@ -7856,7 +7882,7 @@ registerColocatedPhrases({
     ar: "تشغيل النغمة الأساسية للنمط كخلفية وتريات ممتدة",
     nl: "Speel de grondtoon van de modus als aangehouden strijkerspad",
     sv: "Låt skalans grundton klinga som en liggande stråkmatta",
-    no: "Legg modusens grunntone under som strykeflate"
+    no: "Legg modusens grunntone under som strykerflate"
   },
   "exakt": {
     fr: "exact",
@@ -8129,7 +8155,7 @@ registerColocatedPhrases({
     ar: "سنبدأ حالًا – الدخول على النبضة الأولى!",
     nl: "Zo meteen beginnen we — inzet op de één!",
     sv: "Snart börjar det – kom in på ettan!",
-    no: "Gjør deg klar – innsats på eneren!"
+    no: "Gjør deg klar – start på eneren!"
   },
   "Blindflug: Jetzt vom Blatt tappen!": {
     fr: "Mode aveugle : tapez à vue maintenant !",
@@ -8142,7 +8168,7 @@ registerColocatedPhrases({
     ar: "وضع أعمى: انقر الآن من النوتة مباشرة!",
     nl: "Blinde modus: tik nu van blad!",
     sv: "I blindo: tryck från noter nu!",
-    no: "Blindmodus: Trykk rett fra notene nå!"
+    no: "Blindflyging: Klapp fra notene nå!"
   },
   "Jetzt vom Blatt tappen!": {
     fr: "Tapez à vue maintenant !",
@@ -8155,7 +8181,7 @@ registerColocatedPhrases({
     ar: "انقر الآن من النوتة مباشرة!",
     nl: "Tik nu van blad!",
     sv: "Tryck från noter nu!",
-    no: "Trykk fra notene nå!"
+    no: "Klapp fra notene nå!"
   },
   "Tempo: {p}": {
     fr: "Tempo : {p}",
@@ -8337,7 +8363,7 @@ registerColocatedPhrases({
     ar: "النغمة الأساسية (خلفية وتريات)",
     nl: "Grondtoon (Strijkerspad)",
     sv: "Grundton (stråkmatta)",
-    no: "Grunntone (strykeflate)"
+    no: "Grunntone (strykerflate)"
   },
   "Streicher-Fläche": {
     fr: "Nappe de cordes",
@@ -8428,7 +8454,7 @@ registerColocatedPhrases({
     ar: "سماع الخلفية",
     nl: "Grondpad horen",
     sv: "Lyssna på mattan",
-    no: "Hør strykeflate"
+    no: "Hør strykerflate"
   },
   "Streicher-Fläche hält den Grundton – gleich folgt das Klavier…": {
     fr: "La nappe de cordes tient la fondamentale – le piano arrive…",
@@ -8569,7 +8595,9 @@ registerColocatedPhrases({
     ur: "{name}، آپ نے کیا سنا؟",
     tr: "Sence hangisi, {name}?",
     ar: "ما رأيك يا {name}؟",
-    sv: "Vad tror du, {name}?"
+    sv: "Vad tror du, {name}?",
+    no: "Hva tror du, {name}?",
+    nl: "Wat denk je, {name}?"
   },
   "Na, was war’s, {name}?": {
     fr: "Alors, c’était quoi, {name} ?",
@@ -8580,7 +8608,9 @@ registerColocatedPhrases({
     ur: "تو یہ کیا تھا، {name}؟",
     tr: "Peki, neydi {name}?",
     ar: "حسنًا، ماذا كانت يا {name}؟",
-    sv: "Nå, vad var det, {name}?"
+    sv: "Nå, vad var det, {name}?",
+    no: "Nå, hva var det, {name}?",
+    nl: "En, wat was het, {name}?"
   },
   "Ganz Ohr, {name}!": {
     fr: "Tout ouïe, {name} !",
@@ -8591,7 +8621,9 @@ registerColocatedPhrases({
     ur: "ہمہ تن گوش، {name}!",
     tr: "Kulak kesil, {name}!",
     ar: "كلي آذان صاغية يا {name}!",
-    sv: "Idel öra, {name}!"
+    sv: "Idel öra, {name}!",
+    no: "Lutter øre, {name}!",
+    nl: "Een en al oor, {name}!"
   },
   "Dein Tipp, {name}?": {
     fr: "Ton avis, {name} ?",
@@ -8602,7 +8634,9 @@ registerColocatedPhrases({
     ur: "{name}، آپ کا اندازہ؟",
     tr: "Tahminin ne, {name}?",
     ar: "إجابتك يا {name}؟",
-    sv: "Ditt svar, {name}?"
+    sv: "Ditt svar, {name}?",
+    no: "Ditt tips, {name}?",
+    nl: "Jouw keuze, {name}?"
   },
   "RICHTIG, {name}!": {
     fr: "EXACT, {name} !",
@@ -8613,7 +8647,9 @@ registerColocatedPhrases({
     ur: "بالکل درست، {name}!",
     tr: "DOĞRU, {name}!",
     ar: "صحيح يا {name}!",
-    sv: "RÄTT, {name}!"
+    sv: "RÄTT, {name}!",
+    no: "RIKTIG, {name}!",
+    nl: "JUIST, {name}!"
   },
   "STARK GEHÖRT, {name}!": {
     fr: "BIEN ENTENDU, {name} !",
@@ -8624,7 +8660,9 @@ registerColocatedPhrases({
     ur: "شاندار سماعت، {name}!",
     tr: "HARİKA DUYDUN, {name}!",
     ar: "سماع رائع يا {name}!",
-    sv: "STARKT LYSSNAT, {name}!"
+    sv: "STARKT LYSSNAT, {name}!",
+    no: "GODT HØRT, {name}!",
+    nl: "GOED GEHOORD, {name}!"
   },
   "TREFFER, {name}!": {
     fr: "DANS LE MILLE, {name} !",
@@ -8635,7 +8673,9 @@ registerColocatedPhrases({
     ur: "عین نشانے پر، {name}!",
     tr: "İSABET, {name}!",
     ar: "إصابة موفّقة يا {name}!",
-    sv: "TRÄFF, {name}!"
+    sv: "TRÄFF, {name}!",
+    no: "BLINK, {name}!",
+    nl: "RAAK, {name}!"
   },
   "SAUBER, {name}!": {
     fr: "BIEN JOUÉ, {name} !",
@@ -8646,7 +8686,9 @@ registerColocatedPhrases({
     ur: "بہت خوب، {name}!",
     tr: "SÜPER, {name}!",
     ar: "ممتاز يا {name}!",
-    sv: "RENT, {name}!"
+    sv: "RENT, {name}!",
+    no: "FLOTT, {name}!",
+    nl: "NETJES, {name}!"
   },
   "Vergleichen hilft, {name}": {
     fr: "Comparer aide, {name}",
@@ -9117,7 +9159,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: كبير 1–4",
     nl: "Niveau 2: Majeur 1–4",
     sv: "Nivå 2: Dur 1–4",
-    no: "Trinn 2: Dur 1–4"
+    no: "Nivå 2: Dur 1–4"
   },
   "Untere Hälfte: Prime, gr. Sek., gr. Terz, Quarte": {
     fr: "Moitié inf. : unisson, 2de maj., 3ce maj., quarte",
@@ -9143,7 +9185,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: كبير 5–8",
     nl: "Niveau 3: Majeur 5–8",
     sv: "Nivå 3: Dur 5–8",
-    no: "Trinn 3: Dur 5–8"
+    no: "Nivå 3: Dur 5–8"
   },
   "Obere Hälfte: Quinte, gr. Sexte, gr. Sept., Oktave": {
     fr: "Moitié sup. : quinte, 6te maj., 7e maj., octave",
@@ -9169,7 +9211,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: السلم الكبير",
     nl: "Niveau 4: Majeurtoonladder",
     sv: "Nivå 4: Durskala",
-    no: "Trinn 4: Durskala"
+    no: "Nivå 4: Durskala"
   },
   "Alle 8 diatonischen Dur-Intervalle": {
     fr: "Les 8 intervalles diatoniques majeurs",
@@ -9299,7 +9341,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: كروماتي",
     nl: "Niveau 5: Chromatisch",
     sv: "Nivå 5: Kromatiskt",
-    no: "Trinn 5: Kromatisk"
+    no: "Nivå 5: Kromatisk"
   },
   "Freie Tonart & Modi (Eigenes Intervall-Training)": {
     fr: "Tonalité & modes libres (Entraînement sur mesure)",
@@ -9988,7 +10030,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: Do–Fa (دو كبير)",
     nl: "Niveau 1: Do–Fa (C-majeur)",
     sv: "Nivå 1: Do–Fa (C-dur)",
-    no: "Trinn 1: Do–Fa (C-dur)"
+    no: "Nivå 1: Do–Fa (C-dur)"
   },
   "Stufe 2: Sol–Do (C-Dur)": {
     fr: "Niveau 2 : Sol–Do (Do majeur)",
@@ -10001,7 +10043,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: Sol–Do (دو كبير)",
     nl: "Niveau 2: Sol–Do (C-majeur)",
     sv: "Nivå 2: Sol–Do (C-dur)",
-    no: "Trinn 2: Sol–Do (C-dur)"
+    no: "Nivå 2: Sol–Do (C-dur)"
   },
   "Stufe 3: C-Dur (1 Oktave)": {
     fr: "Niveau 3 : Do majeur (1 octave)",
@@ -10014,7 +10056,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: دو كبير (أوكتاف واحد)",
     nl: "Niveau 3: C-majeur (1 octaaf)",
     sv: "Nivå 3: C-dur (1 oktav)",
-    no: "Trinn 3: C-dur (1 oktav)"
+    no: "Nivå 3: C-dur (1 oktav)"
   },
   "Stufe 4: Zufällige Tonart (1 Okt.)": {
     fr: "Niveau 4 : Tonalité aléatoire (1 oct.)",
@@ -10027,7 +10069,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: مقام عشوائي (أوكتاف واحد)",
     nl: "Niveau 4: Willekeurige toonsoort (1 oct.)",
     sv: "Nivå 4: Slumpad tonart (1 okt.)",
-    no: "Trinn 4: Tilfeldig toneart (1 okt.)"
+    no: "Nivå 4: Tilfeldig toneart (1 okt.)"
   },
   "Stufe 5: C-Dur (Mehrere Oktaven)": {
     fr: "Niveau 5 : Do majeur (plus. octaves)",
@@ -10040,7 +10082,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: دو كبير (عدة أوكتافات)",
     nl: "Niveau 5: C-majeur (meerdere octaven)",
     sv: "Nivå 5: C-dur (flera oktaver)",
-    no: "Trinn 5: C-dur (flere oktaver)"
+    no: "Nivå 5: C-dur (flere oktaver)"
   },
   "Stufe 6: Zufällige Tonart (Mehrere Okt.)": {
     fr: "Niveau 6 : Tonalité aléatoire (plus. oct.)",
@@ -10053,7 +10095,7 @@ registerColocatedPhrases({
     ar: "المستوى 6: مقام عشوائي (عدة أوكتافات)",
     nl: "Niveau 6: Willekeurige toonsoort (meerdere oct.)",
     sv: "Nivå 6: Slumpad tonart (flera okt.)",
-    no: "Trinn 6: Tilfeldig toneart (flere okt.)"
+    no: "Nivå 6: Tilfeldig toneart (flere okt.)"
   },
   "Stufe 7: Tonartwechsel (1 Oktave)": {
     fr: "Niveau 7 : Changements de tonalité (1 oct.)",
@@ -10066,7 +10108,7 @@ registerColocatedPhrases({
     ar: "المستوى 7: تغيير المقام (أوكتاف واحد)",
     nl: "Niveau 7: Toonsoortwisselingen (1 octaaf)",
     sv: "Nivå 7: Tonartsbyte (1 oktav)",
-    no: "Trinn 7: Toneartsskifte (1 oktav)"
+    no: "Nivå 7: Toneartsskifte (1 oktav)"
   },
   "Stufe 8: Tonartwechsel (Mehrere Okt.)": {
     fr: "Niveau 8 : Changements de tonalité (plus. oct.)",
@@ -10079,7 +10121,7 @@ registerColocatedPhrases({
     ar: "المستوى 8: تغيير المقام (عدة أوكتافات)",
     nl: "Niveau 8: Toonsoortwisselingen (meerdere oct.)",
     sv: "Nivå 8: Tonartsbyte (flera okt.)",
-    no: "Trinn 8: Toneartsskifte (flere okt.)"
+    no: "Nivå 8: Toneartsskifte (flere okt.)"
   },
   "Tonart, Dur/Moll & Tonraum wählen": {
     fr: "Choisir tonalité, majeur/mineur et étendue",
@@ -10261,7 +10303,7 @@ registerColocatedPhrases({
     ar: "{n} مستويات",
     nl: "{n} niveaus",
     sv: "{n} nivåer",
-    no: "{n} trinn"
+    no: "{n} nivåer"
   },
   "Dur • Zufälliger Takt": {
     fr: "Majeur • Mesure aléatoire",
@@ -10386,7 +10428,9 @@ registerColocatedPhrases({
     uk: "Довгі фрази",
     ur: "طویل فقرے",
     ar: "جمل طويلة",
-    sv: "Långa fraser"
+    sv: "Långa fraser",
+    no: "Lange fraser",
+    nl: "Lange frasen"
   },
   "6 oder 8 Halbe mit Dreiklangssprüngen": {
     fr: "6 ou 8 blanches avec des sauts sur les notes de l’accord parfait",
@@ -11160,7 +11204,7 @@ registerColocatedPhrases({
     ar: "استمع: عُدّ بهدوء حتى النبضة الأولى المشددة التالية.",
     nl: "Luister: tel zachtjes mee tot de volgende geaccentueerde één.",
     sv: "Lyssna: räkna tyst med till nästa betonade etta.",
-    no: "Lytt: Tell stille med frem til neste betonte én-er."
+    no: "Lytt: Tell stille med frem til neste betonte ener."
   },
   "Das gehörte Muster ist {lbl} – tippe unten auf diese Kachel.": {
     fr: "Le motif entendu est {lbl} — touchez cette case en bas.",
@@ -11760,7 +11804,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: الديناميك وشدة الصوت",
     nl: "Niveau 1: Dynamiek & volume",
     sv: "Nivå 1: Dynamik och volym",
-    no: "Trinn 1: Dynamikk & lydstyrke"
+    no: "Nivå 1: Dynamikk & lydstyrke"
   },
   "ppp bis fff, Crescendo/Decrescendo, sfz, fp & subito p": {
     fr: "ppp à fff, crescendo/decrescendo, sfz, fp & subito p",
@@ -11786,7 +11830,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: سرعة الإيقاع والتعبير",
     nl: "Niveau 2: Tempo, agogiek & expressie",
     sv: "Nivå 2: Tempo, agogik och uttryck",
-    no: "Trinn 2: Tempo, agogikk & uttrykk"
+    no: "Nivå 2: Tempo, agogikk & uttrykk"
   },
   "Largo bis Presto, rit./accel., Fermate, dolce & maestoso": {
     fr: "Largo à Presto, rit./accel., point d’orgue, dolce & maestoso",
@@ -11812,7 +11856,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: الأداء التعبيري وأساليب العزف",
     nl: "Niveau 3: Articulatie & speelwijzen",
     sv: "Nivå 3: Artikulation och spelsätt",
-    no: "Trinn 3: Artikulasjon & spillemåter"
+    no: "Nivå 3: Artikulasjon & spillemåter"
   },
   "Staccato, Legato, Haltebogen, Triller, 8va, Pedal & pizz.": {
     fr: "Staccato, legato, liaisons, trilles, 8va, pédale & pizz.",
@@ -11838,7 +11882,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: التسلسل والشكل و Coda",
     nl: "Niveau 4: Vorm, herhalingen & Coda",
     sv: "Nivå 4: Ordningsföljd, form och coda",
-    no: "Trinn 4: Forløp, form & Coda"
+    no: "Nivå 4: Forløp, form & Coda"
   },
   "Wiederholung, 1./2. Klammer, D.C., Segno, Coda & Spielreihenfolge": {
     fr: "Reprises, 1re/2e fins, D.C., Segno, Coda & ordre de jeu",
@@ -11864,7 +11908,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: جميع المجالات معًا",
     nl: "Niveau 5: Alle onderdelen gemengd",
     sv: "Nivå 5: Alla områden blandade",
-    no: "Trinn 5: Alle områder blandet"
+    no: "Nivå 5: Alle områder blandet"
   },
   "Kompletter Profi-Mix aus Begriffen, Symbolen & Ablauf-Partituren": {
     fr: "Mix complet de termes, symboles et parcours de partition",
@@ -11888,7 +11932,9 @@ registerColocatedPhrases({
     ur: "درجہ 7 • علامات، اصطلاحات اور ترتیب",
     tr: "Seviye 7 • Semboller, terimler ve akış",
     ar: "المستوى 7 • الرموز والمصطلحات والتسلسل",
-    sv: "Nivå 7 • Symboler, begrepp och förlopp"
+    sv: "Nivå 7 • Symboler, begrepp och förlopp",
+    no: "Nivå 7 • Symboler, begreper & forløp",
+    nl: "Niveau 7 • Symbolen, termen & verloop"
   },
   "Dynamik, Tempo, Artikulation, Verzierungen, Coda, Segno & Spielreihenfolgen": {
     fr: "Nuances, tempo, articulation, ornements, Coda, Segno & ordres de jeu",
@@ -11899,7 +11945,9 @@ registerColocatedPhrases({
     ur: "آواز، رفتار، ادائیگی، سجاوٹ، کوڈا، سیگنو اور بجانے کی ترتیب",
     tr: "Gürlük, tempo, artikülasyon, süslemeler, Coda, Segno ve çalım sıraları",
     ar: "الديناميك وسرعة الإيقاع والأداء التعبيري والزخارف و Coda و Segno وترتيب العزف",
-    sv: "Dynamik, tempo, artikulation, ornament, coda, segno och spelordning"
+    sv: "Dynamik, tempo, artikulation, ornament, coda, segno och spelordning",
+    no: "Dynamikk, tempo, artikulasjon, forsiringer, coda, segno & spillerekkefølge",
+    nl: "Dynamiek, tempo, articulatie, versieringen, coda, segno & speelvolgorde"
   },
   "Aktuelle Frage überspringen": {
     fr: "Passer la question actuelle",
@@ -12404,7 +12452,7 @@ registerColocatedPhrases({
     fr: "Recherché (?)", es: "Buscado (?)", it: "Cercato (?)", pl: "Szukany (?)",
     uk: "Шуканий (?)", ur: "مطلوبہ (?)", tr: "Aranan (?)", ar: "المطلوب (?)",
     nl: "Gezocht (?)", sv: "Sökt (?)",
-    no: "Søkt (?)"
+    no: "Fasit (?)"
   },
   "Start": {
     fr: "Départ", es: "Inicio", it: "Partenza", pl: "Start",
@@ -13423,7 +13471,7 @@ registerColocatedPhrases({
     ar: "فوق البوردون تُعزف نغمة ثانية – هل هي منخفضة أم مضبوطة أم مرتفعة؟ يشحذ الأذن لسماع الخفقان، كما يحتاجه عازفو الوتريات والنفخ والجوقات.",
     nl: "Boven een bourdon klinkt een tweede toon – is die te laag, zuiver of te hoog? Scherpt je gehoor voor zwevingen, precies zoals strijkers, blazers en koorzangers dat nodig hebben.",
     sv: "Över en bordun klingar en andra ton – är den för låg, ren eller för hög? Tränar örat att höra svävningar, precis som stråkmusiker, blåsare och körsångare behöver.",
-    no: "Over en bordun klinger en andre tone – er den for lav, ren eller for høy? Skjerper øret for svevinger, slik strykere, blåsere og kor trenger."
+    no: "Over en bordun klinger en andre tone – er den for lav, ren eller for høy? Skjerper øret for svevninger, slik strykere, blåsere og kor trenger."
   },
   "5 Stufen • 35 bis 5 Cent": {
     fr: "5 niveaux • de 35 à 5 cents",
@@ -13436,7 +13484,7 @@ registerColocatedPhrases({
     ar: "5 مستويات • من 35 إلى 5 سنت",
     nl: "5 niveaus • 35 tot 5 cent",
     sv: "5 nivåer • 35 till 5 cent",
-    no: "5 trinn • 35 til 5 cent"
+    no: "5 nivåer • 35 til 5 cent"
   },
   "im Dur- & Moll-Akkord": {
     fr: "dans un accord majeur ou mineur",
@@ -13488,7 +13536,7 @@ registerColocatedPhrases({
     ar: "«مضبوط» هنا يعني ضبطًا نقيًا بالنسبة إلى المرجع (الثالثة 5:4، الخامسة 3:2) – هكذا يضبط عازفو الوتريات والنفخ والجوقات نغماتهم فوق نغمة ممتدة. مع سماعات الرأس تسمع الخفقان بأوضح صورة.",
     nl: "“Zuiver” betekent hier rein gestemd ten opzichte van de referentietoon (terts 5:4, kwint 3:2) – zo intoneren strijkers, blazers en koren boven een aangehouden toon. Met een koptelefoon hoor je de zweving het duidelijkst.",
     sv: "”Rent” betyder rent stämt mot referenstonen (ters 5:4, kvint 3:2) – så som stråkar, blåsare och körer intonerar mot en liggande ton. Svävningarna hörs bäst i hörlurar.",
-    no: "«Ren» betyr her rent stemt i forhold til referansen (ters 5:4, kvint 3:2) – slik intonerer strykere, blåsere og kor over en liggende tone. Med hodetelefoner hører du svevingen tydeligst."
+    no: "«Ren» betyr her rent stemt i forhold til referansen (ters 5:4, kvint 3:2) – slik intonerer strykere, blåsere og kor over en liggende tone. Med hodetelefoner hører du svevningen tydeligst."
   },
   "Bordun": {
     fr: "Bourdon",
@@ -13774,7 +13822,7 @@ registerColocatedPhrases({
     ar: "أنصت إلى الخفقان: منخفض أم مضبوط أم مرتفع؟",
     nl: "Luister naar de zweving: te laag, zuiver of te hoog?",
     sv: "Lyssna efter svävningarna: för lågt, rent eller för högt?",
-    no: "Lytt etter svevingen: for lav, ren eller for høy?"
+    no: "Lytt etter svevningen: for lav, ren eller for høy?"
   },
   "Richtig: {c}. So klingt es sauber:": {
     fr: "Exact : {c}. Voici le son juste :",
@@ -13849,7 +13897,7 @@ registerColocatedPhrases({
     fr: "Faux · battements", es: "Desafinado · batimiento", it: "Stonato · battimenti", pl: "Rozstrojone · dudnienie",
     uk: "Фальш · биття", ur: "بے سُر · لرزش", tr: "Bozuk · vurum", ar: "نشاز · خفقان",
     nl: "Ontstemd · zweving", sv: "Ostämt · svävar",
-    no: "Ustemt · sveving"
+    no: "Ustemt · svevning"
   },
   "Summe leise vom ersten zum zweiten Ton – nah oder weit?": {
     fr: "Fredonne doucement de la 1re à la 2e note – proche ou loin ?",
@@ -14122,7 +14170,7 @@ registerColocatedPhrases({
     ar: "تلميح: أنصت جيدًا – بلا خفقان، النغمة تندمج بهدوء.",
     nl: "Tip: luister goed – geen zweving, de toon versmelt rustig.",
     sv: "Tips: Lyssna noga – inga svävningar, tonen smälter in jämnt.",
-    no: "Tips: Lytt nøye – ingen sveving, tonen smelter rolig sammen."
+    no: "Tips: Lytt nøye – ingen svevning, tonen smelter rolig sammen."
   },
   "Tipp: Erst „Sauber“ hören, dann die Aufgabe – der Ton hängt leicht darunter.": {
     fr: "Astuce : écoute d’abord « Juste », puis l’exercice – la note est un peu en dessous.",
@@ -14161,7 +14209,7 @@ registerColocatedPhrases({
     ar: "هادئ تمامًا بلا خفقان – هكذا تمامًا يبدو الضبط النقي!",
     nl: "Helemaal rustig zonder zweving – precies zo klinkt reine stemming!",
     sv: "Helt lugnt utan svävningar – det är ren intonation!",
-    no: "Helt rolig uten sveving – akkurat slik låter ren stemming!"
+    no: "Helt rolig uten svevning – akkurat slik låter ren stemming!"
   },
   "Zu tief erkannt! Das leichte Wabern verrät die Verstimmung sofort.": {
     fr: "Trop bas repéré ! Le léger battement trahit aussitôt le désaccord.",
@@ -14174,7 +14222,7 @@ registerColocatedPhrases({
     ar: "أحسنت في تمييز المنخفض! الخفقان الخفيف يكشف النشاز فورًا.",
     nl: "Te laag herkend! De lichte zweving verraadt de ontstemming meteen.",
     sv: "För lågt, rätt hört! De mjuka svävningarna avslöjar det direkt.",
-    no: "For lav gjenkjent! Den lette svevingen avslører ustemtheten med en gang."
+    no: "For lav gjenkjent! Den lette svevningen avslører ustemtheten med en gang."
   },
   "Zu hoch erkannt! Sobald es ruhig wird, passt die Stimmung.": {
     fr: "Trop haut repéré ! Dès que le son se calme, la justesse est là.",
@@ -14512,7 +14560,7 @@ registerColocatedPhrases({
     fr: "Comprendre le rythme à taper", es: "Entender el ritmo a golpear", it: "Capire il ritmo da battere", pl: "Zrozumieć wyklaskiwanie rytmu",
     uk: "Як зрозуміти простукування ритму", ur: "ردھم ٹیپنگ کو سمجھنا", tr: "Ritim vurmayı anlamak", ar: "فهم نقر الإيقاع",
     nl: "Ritme tikken begrijpen", sv: "Förstå Tryck efter rytmen",
-    no: "Forstå rytmetrykking"
+    no: "Forstå rytmeklapping"
   },
   "Puls & Muster spüren": {
     fr: "Sentir la pulsation et le motif", es: "Sentir el pulso y el patrón", it: "Sentire la pulsazione e il ritmo", pl: "Poczuj puls i wzór",
@@ -14531,7 +14579,7 @@ registerColocatedPhrases({
     ar: "يعدّ المترونوم أولًا مازورة منتظمة (1–2–3–4)، ثم تنقر النمط القصير على نفس النبض.",
     nl: "Eerst telt de metronoom één rustige maat voor (1–2–3–4). Daarna tik je het korte patroon in dezelfde puls na.",
     sv: "Först räknar metronomen in en jämn takt (1–2–3–4). Sedan trycker du det korta mönstret i samma puls.",
-    no: "Først teller metronomen opp én rolig takt (1–2–3–4). Deretter trykker du det korte mønsteret tilbake i samme puls."
+    no: "Først teller metronomen opp én rolig takt (1–2–3–4). Deretter klapper du det korte mønsteret etter i samme puls."
   },
   "Die „1“ ist immer etwas lauter – sie hilft dir, im Takt zu bleiben!": {
     fr: "Le « 1 » est toujours un peu plus fort – il t’aide à garder la mesure !",
@@ -14626,7 +14674,7 @@ registerColocatedPhrases({
     ar: "شاهد أولًا بالحركة البطيئة وانقر بحرية على اللوحة دون تقييم!",
     nl: "Kijk eerst in slow motion en tik zonder puntentelling mee op de pad!",
     sv: "Titta först i slow motion och tryck med på plattan utan att det räknas!",
-    no: "Se først i sakte film og trykk med på pad-en uten poengføring!"
+    no: "Se først i sakte film og klapp med på paden uten poeng!"
   },
   "▶ Klang-Lupe starten": {
     fr: "▶ Lancer la loupe rythmique", es: "▶ Iniciar lupa rítmica", it: "▶ Avvia lente ritmica", pl: "▶ Uruchom lupę rytmu",
@@ -14651,7 +14699,7 @@ registerColocatedPhrases({
     ar: "ابدأ الحركة البطيئة – تابع المؤشر وانقر بحرية في المازورة 2!",
     nl: "Start de slow motion – volg de balk en tik in maat 2 gewoon vrij mee!",
     sv: "Starta slow motion – följ markören och tryck fritt med i takt 2!",
-    no: "Start sakte film – følg markøren og trykk fritt med i takt 2 uten vurdering!"
+    no: "Start sakte film – følg markøren og klapp fritt med i takt 2 uten poeng!"
   },
   "Takt 1: Nur Puls spüren (1 – 2 – 3 – 4)…": {
     fr: "Mesure 1 : ressens juste la pulsation (1 – 2 – 3 – 4)…",
@@ -14670,7 +14718,7 @@ registerColocatedPhrases({
     fr: "Mesure 2 : tape à chaque point marqué !", es: "Compás 2: ¡golpea en cada punto marcado!", it: "Battuta 2: batti su ogni punto evidenziato!", pl: "Takt 2: stukaj na każdą zaznaczoną kropkę!",
     uk: "Такт 2: стукай на кожну позначену крапку!", ur: "بار 2: ہر نشان زدہ نقطے پر ساتھ ٹیپ کریں!", tr: "2. ölçü: her işaretli noktada eşlik et!", ar: "المازورة 2: انقر عند كل نقطة مميزة!",
     nl: "Maat 2: Tik bij elk gemarkeerd punt mee!", sv: "Takt 2: tryck med på varje markerad punkt!",
-    no: "Takt 2: Trykk med på hvert merket punkt!"
+    no: "Takt 2: Klapp med på hvert merket punkt!"
   },
   "Super! Genau so folgen Einzähler und Klopf-Takt aufeinander.": {
     fr: "Super ! C’est exactement ainsi que le décompte et ta mesure s’enchaînent.",
@@ -14683,7 +14731,7 @@ registerColocatedPhrases({
     ar: "رائع! هكذا تمامًا تتوالى مازورة العدّ ومازورة النقر.",
     nl: "Super! Precies zo volgen de aftelmaat en de tikmaat elkaar op.",
     sv: "Toppen! Precis så följer inräkning och trycktakt på varandra.",
-    no: "Supert! Akkurat slik følger opptelling og trykketakt etter hverandre."
+    no: "Supert! Akkurat slik følger opptelling og klappetakt etter hverandre."
   },
   "Takt 1: Einzähler → Takt 2: direkt vom Blatt klopfen.": {
     fr: "Mesure 1 : décompte → Mesure 2 : tape directement à vue.",
@@ -14696,7 +14744,7 @@ registerColocatedPhrases({
     ar: "المازورة 1: عدّ ← المازورة 2: انقر مباشرة من النوتة.",
     nl: "Maat 1: Aftellen → Maat 2: meteen van blad tikken.",
     sv: "Takt 1: inräkning → takt 2: tryck direkt från noterna.",
-    no: "Takt 1: opptelling → takt 2: trykk rett fra notebladet."
+    no: "Takt 1: opptelling → takt 2: klapp rett fra notebladet."
   },
   "Erst Einzähler → dann Muster hören → dann klopfst du!": {
     fr: "Décompte → écoute du motif → puis à toi de taper !",
@@ -14747,7 +14795,7 @@ registerColocatedPhrases({
     fr: "Juste ou « battements » ?", es: "¿Afinado o «batimiento»?", it: "Intonato o «battimenti»?", pl: "Czysto czy „dudnienie”?",
     uk: "Чисто чи «биття»?", ur: "درست یا «لرزش»؟", tr: "Temiz mi, “vurum” mu?", ar: "مضبوط أم «خفقان»؟",
     nl: "Zuiver of “golven”?", sv: "Rent eller ”wobblande”?",
-    no: "Rent eller «sveving»?"
+    no: "Rent eller «svevning»?"
   },
   "Wenn zwei Töne perfekt zusammenpassen, klingt es ruhig und glatt. Ist ein Ton verstimmt, hörst du ein leichtes „Wabern“ (Schwebung).": {
     fr: "Quand deux notes s’accordent parfaitement, le son est calme et lisse. Si l’une est fausse, on entend un léger battement.",
@@ -14760,7 +14808,7 @@ registerColocatedPhrases({
     ar: "عندما تنسجم نغمتان تمامًا يبدو الصوت هادئًا وسلسًا، وعند النشاز تسمع خفقانًا خفيفًا.",
     nl: "Als twee tonen perfect samenklinken, klinkt het rustig en glad. Is een toon ontstemd, dan hoor je een licht “golven” (zweving).",
     sv: "När två toner passar perfekt ihop känns klangen lugn och jämn. Är en av dem ostämd hör du ett mjukt ”wobblande” (svävningar).",
-    no: "Når to toner passer perfekt sammen, låter det rolig og jevnt. Er én tone ustemt, hører du en lett «bølging» (sveving)."
+    no: "Når to toner passer perfekt sammen, låter det rolig og jevnt. Er én tone ustemt, hører du en lett «bølging» (svevning)."
   },
   "Verlass dich auf dieses ruhige oder unruhige Gefühl – man hört es sofort!": {
     fr: "Fie-toi à cette sensation calme ou agitée – on l’entend tout de suite !",
@@ -14779,7 +14827,7 @@ registerColocatedPhrases({
     fr: "Écouter Juste vs. Battements", es: "Escuchar Afinado vs. Batimiento", it: "Ascolta Intonato vs. Battimenti", pl: "Posłuchaj: Czysto kontra Dudnienie",
     uk: "Послухай: Чисто проти Биття", ur: "درست بمقابلہ لرزش سنیں", tr: "Temiz ve Vurum farkını dinle", ar: "استمع للمضبوط مقابل الخفقان",
     nl: "Zuiver vs. zweving horen", sv: "Hör rent mot svävande",
-    no: "Hør rent vs. sveving"
+    no: "Hør rent vs. svevning"
   },
   "Tippe beide an – hörst du das ruhige Verschmelzen vs. das Wabern?": {
     fr: "Touche les deux – tu entends la fusion calme contre les battements ?",
@@ -14792,7 +14840,7 @@ registerColocatedPhrases({
     ar: "انقر على كليهما – هل تسمع الاندماج الهادئ مقابل الخفقان؟",
     nl: "Tik op allebei – hoor je het rustige versmelten vs. het golven?",
     sv: "Tryck på båda – hör du den lugna klangen mot wobblandet?",
-    no: "Trykk på begge – hører du den rolige sammensmeltingen mot svevingen?"
+    no: "Trykk på begge – hører du den rolige sammensmeltingen mot svevningen?"
   },
   "Genau dieses Wabern ist dein Kompass für jede Intonations-Aufgabe!": {
     fr: "Ce battement est précisément ta boussole pour chaque exercice d’intonation !",
@@ -14805,7 +14853,7 @@ registerColocatedPhrases({
     ar: "هذا الخفقان تحديدًا هو بوصلتك في كل تمرين تنغيم!",
     nl: "Precies dat golven is jouw kompas bij elke intonatie-opdracht!",
     sv: "Just det wobblandet är din kompass i varje intonationsuppgift!",
-    no: "Akkurat denne svevingen er kompasset ditt i hver intonasjonsoppgave!"
+    no: "Akkurat denne svevningen er kompasset ditt i hver intonasjonsoppgave!"
   },
   "Sauber (0 ct)": {
     fr: "Juste (0 ct)", es: "Afinado (0 ct)", it: "Intonato (0 ct)", pl: "Czysto (0 ct)",
@@ -14829,7 +14877,7 @@ registerColocatedPhrases({
     fr: "agité · battements", es: "inquieto · batimiento", it: "mosso · battimenti", pl: "niespokojne · dudnienie",
     uk: "неспокійне · биття", ur: "بے چین · لرزش", tr: "dalgalı · vurum", ar: "مضطرب · خفقان",
     nl: "onrustig · zweving", sv: "oroligt · svävar",
-    no: "urolig · sveving"
+    no: "urolig · svevning"
   },
   "Dein Intonations-Trick": {
     fr: "Ton astuce d’intonation", es: "Tu truco de afinación", it: "Il tuo trucco d’intonazione", pl: "Twój trik intonacyjny",
@@ -14874,7 +14922,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمة فوق البوردون – هل تشعر بالخفقان؟ قارنها مع «مضبوط»!",
     nl: "Luister naar de doeltoon boven de bourdon – voel je het golven? Vergelijk gerust met “Zuiver”!",
     sv: "Hör måltonen över bordunen – känner du wobblandet? Jämför gärna med ”Rent” också!",
-    no: "Hør måltonen over bordunen – kjenner du svevingen? Sammenlign gjerne med «Rent»!"
+    no: "Hør måltonen over bordunen – kjenner du svevningen? Sammenlign gjerne med «Rent»!"
   },
   "Sauber vergleichen": {
     fr: "Comparer avec Juste", es: "Comparar afinado", it: "Confronta intonato", pl: "Porównaj z czystym",
@@ -14918,7 +14966,7 @@ registerColocatedPhrases({
     fr: "Écoute les battements sur la référence.", es: "Fíjate en el batimiento sobre la referencia.", it: "Ascolta i battimenti sul riferimento.", pl: "Wsłuchaj się w dudnienie nad odniesieniem.",
     uk: "Слухай биття над опорним звуком.", ur: "حوالہ سُر پر لرزش پر دھیان دیں۔", tr: "Referans üzerindeki vuruma kulak ver.", ar: "انتبه للخفقان فوق النغمة المرجعية.",
     nl: "Let op zweving (“golven”) boven de referentie.", sv: "Lyssna efter svävningar (”wobblande”) mot referensen.",
-    no: "Lytt etter sveving over referansetonen."
+    no: "Lytt etter svevning over referansetonen."
   },
   "So funktioniert: Intonation": {
     fr: "Comment ça marche : Intonation", es: "Cómo funciona: Afinación", it: "Come funziona: Intonazione", pl: "Jak to działa: Intonacja",
@@ -14943,7 +14991,7 @@ registerColocatedPhrases({
     fr: "Écoute les battements – calme signifie juste.", es: "Escucha el batimiento: suave significa afinado.", it: "Ascolta i battimenti: calmo significa intonato.", pl: "Słuchaj dudnienia – spokój oznacza czystość.",
     uk: "Слухай биття — спокій означає чисто.", ur: "لرزش پر دھیان دیں – پرسکون کا مطلب درست ہے۔", tr: "Vurumu dinle – sakin olması temiz demektir.", ar: "أنصت للخفقان – الهدوء يعني الضبط.",
     nl: "Let op zweving (“golven”) — rustig betekent zuiver.", sv: "Lyssna efter svävningar (”wobblande”) – jämnt betyder rent.",
-    no: "Lytt etter sveving («bølging») – rolig klang betyr ren."
+    no: "Lytt etter svevning («bølging») – rolig klang betyr ren."
   },
   "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.": {
     fr: "La bonne réponse est {lbl} – touche la tuile mise en évidence ci-dessous.",
@@ -15058,7 +15106,7 @@ registerColocatedPhrases({
     fr: "Tape librement à la mesure 2 !", es: "¡Golpea libremente en el compás 2!", it: "Batti liberamente nella battuta 2!", pl: "Po prostu stukaj w takcie 2!",
     uk: "Просто підстукуй у такті 2!", ur: "بار 2 میں بس ساتھ ٹیپ کریں!", tr: "2. ölçüde rahatça eşlik et!", ar: "انقر ببساطة في المازورة 2!",
     nl: "Tik in maat 2 gewoon mee!", sv: "Tryck bara med i takt 2!",
-    no: "Bank med i takt 2!"
+    no: "Klapp med i takt 2!"
   },
   "Demo-Tempo": {
     fr: "Tempo démo", es: "Tempo demo", it: "Tempo demo", pl: "Tempo demo",
@@ -15088,7 +15136,7 @@ registerColocatedPhrases({
     fr: "Mesure 2 · Taper ici", es: "Compás 2 · Golpea aquí", it: "Battuta 2 · Batti qui", pl: "Takt 2 · Stukaj tutaj",
     uk: "Такт 2 · Стукай тут", ur: "بار 2 · یہاں ٹیپ کریں", tr: "2. ölçü · Burada vur", ar: "المازورة 2 · انقر هنا",
     nl: "Maat 2 · Hier tikken", sv: "Takt 2 · Tryck här",
-    no: "Takt 2 · Bank her"
+    no: "Takt 2 · Klapp her"
   },
   "↻ Neu starten": {
     fr: "↻ Recommencer", es: "↻ Reiniciar", it: "↻ Riavvia", pl: "↻ Zacznij od nowa",
@@ -15118,7 +15166,7 @@ registerColocatedPhrases({
     fr: "Tape maintenant en rythme !", es: "¡Golpea ahora a tiempo!", it: "Batti ora a tempo!", pl: "Teraz stukaj w rytmie!",
     uk: "Тепер стукай у такт!", ur: "اب تال کے ساتھ ٹیپ کریں!", tr: "Şimdi ritimde eşlik et!", ar: "انقر الآن مع الإيقاع!",
     nl: "Tik nu in de maat mee!", sv: "Tryck med i takt nu!",
-    no: "Bank med i takt nå!"
+    no: "Klapp med i takt nå!"
   },
   "AHA-TIPP": {
     fr: "DÉCLIC", es: "CLAVE", it: "SPUNTO", pl: "WSKAZÓWKA",
@@ -15619,13 +15667,13 @@ registerColocatedPhrases({
     fr: "Cadence complète (i → iv → V → i)", es: "Cadencia completa (i → iv → V → i)", it: "Cadenza completa (i → iv → V → i)", pl: "Pełna kadencja (i → iv → V → i)",
     uk: "Повна каденція (i → iv → V → i)", ur: "مکمل کیڈنس (i → iv → V → i)", tr: "Tam kadans (i → iv → V → i)", ar: "قفلة كاملة (i → iv → V → i)",
     nl: "Hele cadens (i → iv → V → i)", sv: "Hel kadens (i → iv → V → i)",
-    no: "Hel kadens (i → iv → V → i)"
+    no: "Fullstendig kadens (i → iv → V → i)"
   },
   "Ganze Kadenz (I → IV → V → I)": {
     fr: "Cadence complète (I → IV → V → I)", es: "Cadencia completa (I → IV → V → I)", it: "Cadenza completa (I → IV → V → I)", pl: "Pełna kadencja (I → IV → V → I)",
     uk: "Повна каденція (I → IV → V → I)", ur: "مکمل کیڈنس (I → IV → V → I)", tr: "Tam kadans (I → IV → V → I)", ar: "قفلة كاملة (I → IV → V → I)",
     nl: "Hele cadens (I → IV → V → I)", sv: "Hel kadens (I → IV → V → I)",
-    no: "Hel kadens (I → IV → V → I)"
+    no: "Fullstendig kadens (I → IV → V → I)"
   },
   "Ausflug → Spannung → wieder Zuhause!": {
     fr: "Escapade → tension → retour à la maison !", es: "Paseo → tensión → ¡de vuelta a casa!", it: "Gita → tensione → di nuovo a casa!", pl: "Wycieczka → napięcie → znów w domu!",
@@ -16326,7 +16374,7 @@ registerColocatedPhrases({
     ar: "يشير وسط مفتاح الآلتو تمامًا إلى الخط الثالث (= دو الوسطى)، ومنه تنتقل خطوة بخطوة.",
     nl: "Het midden van de altsleutel wijst precies naar de 3e lijn (= centrale C). Naar boven en beneden ga je stap voor stap verder.",
     sv: "Mitten av altklaven pekar rakt på den 3:e linjen (= ettstrukna C). Gå uppåt eller nedåt därifrån.",
-    no: "Midten av altnøkkelen peker nøyaktig på den 3. linjen (= midt-C). Oppover og nedover går det trinn for trinn videre."
+    no: "Midten av altnøkkelen peker nøyaktig på den 3. linjen (= enstrøken C). Oppover og nedover går det trinn for trinn videre."
   },
   "Oben steht der Violinschlüssel (meist rechte Hand), unten der Bassschlüssel (linke Hand). Lies immer die hervorgehobene Note links!": {
     fr: "En haut la clé de Sol (main droite), en bas la clé de Fa (main gauche). Lis toujours la note mise en avant à gauche !",
@@ -16564,7 +16612,7 @@ registerColocatedPhrases({
     fr: "Do mineur (avec Mi♭)", es: "Do menor (con Mi♭)", it: "Do minore (con Mi♭)", pl: "c-moll (z Es)",
     uk: "До мінор (із Мі♭)", ur: "C مائنر (E♭ کے ساتھ)", tr: "Do Minör (Mi♭ ile)", ar: "دو صغير (مع مي♭)",
     nl: "C-mineur (met E♭)", sv: "c-moll (med E♭)",
-    no: "c-moll (med E♭)"
+    no: "c-moll (med Ess)"
   },
   "C – Es – G · weich": {
     fr: "Do – Mi♭ – Sol · doux", es: "Do – Mi♭ – Sol · suave", it: "Do – Mi♭ – Sol · morbido", pl: "C – Es – G · miękki",
@@ -16782,7 +16830,7 @@ registerColocatedPhrases({
     fr: "Demande-toi : volume, tempo, articulation ou déroulement ?", es: "Pregúntate: ¿volumen, tempo, articulación o estructura?", it: "Chiediti: volume, tempo, articolazione o percorso?", pl: "Zapytaj siebie: głośność, tempo, artykulacja czy przebieg?",
     uk: "Запитай себе: гучність, темп, спосіб гри чи порядок?", ur: "خود سے پوچھیں: آواز کی بلندی، رفتار، انداز یا ترتیب؟", tr: "Kendine sor: gürlük, tempo, çalım tarzı mı yoksa akış mı?", ar: "اسأل نفسك: هل يتعلق بالشدة أم السرعة أم الأداء أم التسلسل؟",
     nl: "Vraag jezelf af: volume, tempo, speelwijze of volgorde?", sv: "Fråga dig: styrka, tempo, artikulation eller förlopp?",
-    no: "Spør deg selv: Lydstyrke, tempo, spilleart eller forløp?"
+    no: "Spør deg selv: Lydstyrke, tempo, spillemåte eller forløp?"
   },
   "Tipp: {tip}": {
     fr: "Astuce : {tip}", es: "Pista: {tip}", it: "Suggerimento: {tip}", pl: "Wskazówka: {tip}",
@@ -16849,7 +16897,7 @@ registerColocatedPhrases({
     ar: "لكل مازورة نبضة «1» مشددة. عدّ ببساطة من «1» إلى «1» التالية – 3 نبضات = فالس (3/4)، 4 نبضات = قياسي (4/4).",
     nl: "Elke maat heeft een beklemtoonde “1”. Tel gewoon zachtjes van de ene beklemtoonde één naar de volgende – 3 tellen = wals (3/4), 4 tellen = standaard (4/4).",
     sv: "Varje takt har ett betonat slag ”1”. Räkna helt enkelt från ett tungt slag till nästa – 3 slag = vals (3/4), 4 slag = standard (4/4).",
-    no: "Hver takt har et betont «1». Tell bare stille fra et betont én-slag til det neste – 3 slag = vals (3/4), 4 slag = standard (4/4)."
+    no: "Hver takt har en betont «1». Tell bare stille fra en betont ener til den neste – 3 slag = vals (3/4), 4 slag = standard (4/4)."
   },
   "Neben den Hauptschlägen (1–2–3–4) gibt es die „Und“-Schläge genau dazwischen (1+, 2+, 3+, 4+) – sie geben der Musik Schwung!": {
     fr: "Entre les temps principaux (1–2–3–4) se trouvent les « et » (1+, 2+, 3+, 4+) – ce sont eux qui donnent l’élan !",
@@ -17056,7 +17104,7 @@ registerColocatedPhrases({
     fr: "Compte doucement d’un « 1 » fort jusqu’au prochain !", es: "¡Cuenta suavemente desde el uno fuerte hasta el siguiente uno!", it: "Conta piano dall’uno accentato fino all’uno successivo!", pl: "Licz cicho od mocnego raz do kolejnego raz!",
     uk: "Тихо порахуй від сильного раз до наступного раз!", ur: "مضبوط ایک سے اگلے ایک تک آہستہ گنیں!", tr: "Vurgulu birden bir sonraki bire kadar içinden say!", ar: "عدّ بهدوء من الواحد المشدد إلى الواحد التالي!",
     nl: "Tel zachtjes mee vanaf de sterke één tot de volgende één!", sv: "Räkna tyst från den betonade ettan till nästa!",
-    no: "Tell stille med fra det betonte én-slaget til neste én-slag!"
+    no: "Tell stille med fra den betonte eneren til neste ener!"
   },
   "Hör auf das Grundgefühl und den Akzent – gerade, schwingend oder dazwischen?": {
     fr: "Écoute le groove et l’accent – droit, balancé ou à contretemps ?", es: "Escucha el groove y el acento: ¿recto, con swing o a contratiempo?", it: "Ascolta il groove e l’accento: dritto, swing o in levare?", pl: "Wsłuchaj się w groove i akcent – prosto, swingowo czy pomiędzy?",
@@ -17092,7 +17140,7 @@ registerColocatedPhrases({
     fr: "Astuce : compte chaque temps précisément jusqu’au prochain 1 fort.", es: "Pista: cuenta cada pulso con precisión hasta el siguiente 1 fuerte.", it: "Suggerimento: conta con cura ogni battito fino al prossimo 1 forte.", pl: "Wskazówka: dokładnie policz wszystkie uderzenia do następnego mocnego raz.",
     uk: "Підказка: точно порахуй усі частки до наступного сильного раз.", ur: "اشارہ: اگلے مضبوط ایک تک ہر نبض کو ٹھیک سے گنیں۔", tr: "İpucu: Bir sonraki güçlü 1’e kadar tüm vuruşları netçe say.", ar: "تلميح: عدّ كل النبضات بدقة حتى الواحد القوي التالي.",
     nl: "Tip: Tel alle tellen nauwkeurig af tot de volgende sterke één.", sv: "Tips: Räkna varje slag noga fram till nästa tunga.",
-    no: "Tips: Tell alle slagene nøyaktig fram til neste sterke én-slag."
+    no: "Tips: Tell alle slagene nøyaktig fram til neste sterke ener."
   },
   "Tipp: Achte auf den Unterschied zwischen geradem Puls und verschobener Betonung.": {
     fr: "Astuce : écoute la différence entre pulsation droite et accent décalé.", es: "Pista: nota la diferencia entre pulso recto y acento desplazado.", it: "Suggerimento: ascolta la differenza tra battito dritto e accento spostato.", pl: "Wskazówka: zwróć uwagę na różnicę między równym pulsem a przesuniętym akcentem.",
@@ -19062,7 +19110,7 @@ registerColocatedPhrases({
     ar: "12 مستوى • كبير وصغير ومدى وكروماتي",
     nl: "12 niveaus • Majeur, mineur, bereik & chromatisch",
     sv: "12 nivåer • Dur, moll, omfång och kromatiskt",
-    no: "12 trinn • Dur, moll, omfang & kromatisk"
+    no: "12 nivåer • Dur, moll, omfang & kromatisk"
   },
   "Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen": {
     fr: "Ensembles d’intervalles fixes sans unisson – identiques aux examens par étendue",
@@ -20817,7 +20865,7 @@ registerColocatedPhrases({
     ar: "4/4 و3/4 و6/8 مع نغمة حساسة مرفوعة",
     nl: "4/4, 3/4 & 6/8 met verhoogde leidtoon",
     sv: "4/4, 3/4 och 6/8 med höjd ledton",
-    no: "4/4, 3/4 og 6/8 med hevet leietone"
+    no: "4/4, 3/4 og 6/8 med hevet ledetone"
   },
   "Setze zuerst eine Note, um ihr ein Vorzeichen zu geben.": {
     fr: "Place d’abord une note pour lui ajouter une altération.",
@@ -21519,7 +21567,7 @@ registerColocatedPhrases({
     ar: "5 مستويات • بالميكروفون",
     nl: "5 niveaus • met microfoon",
     sv: "5 nivåer • med mikrofon",
-    no: "5 trinn • med mikrofon"
+    no: "5 nivåer • med mikrofon"
   },
   "Startton der Melodie anspielen": {
     fr: "Jouer la première note de la mélodie",
@@ -21571,7 +21619,7 @@ registerColocatedPhrases({
     ar: "كيف تكرّر الألحان بصوتك",
     nl: "Zo werkt het: Melodieën zingen",
     sv: "Så fungerar det: Träffa melodier",
-    no: "Slik fungerer: Treffe melodier"
+    no: "Slik fungerer: Syng melodier"
   },
   "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.": {
     fr: "Lauscher joue lentement 3 à 5 notes. Reprends toute la suite en chantant ou en fredonnant.",
@@ -22546,7 +22594,7 @@ registerColocatedPhrases({
     ar: "إملاء بصوتين",
     nl: "Tweestemmig dictee",
     sv: "Tvåstämmigt diktat",
-    no: "Tostemmig diktat"
+    no: "Tostemt diktat"
   },
   "Höre zwei Stimmen gemeinsam und notiere erst eine Außenstimme im festen Raster, dann beide Stimmen frei mit Rhythmus, Pausen und Bindungen.": {
     fr: "Écoute deux voix ensemble et note d'abord une voix extrême sur une grille fixe, puis les deux voix librement avec rythme, silences et liaisons.",
@@ -24867,7 +24915,7 @@ registerColocatedPhrases({
     ar: "إعادة ضبط جميع المستويات ({n})",
     nl: "Alle {n} niveaus resetten",
     sv: "Återställ alla {n} nivåer",
-    no: "Tilbakestill alle {n} trinn"
+    no: "Tilbakestill alle {n} nivåer"
   },
   "Fortschritt": {
     fr: "Progression",
@@ -24906,7 +24954,7 @@ registerColocatedPhrases({
     ar: "جميع المستويات ({n})",
     nl: "Alle {n} niveaus",
     sv: "Alla {n} nivåer",
-    no: "Alle {n} trinn"
+    no: "Alle {n} nivåer"
   },
   "Fortschritt zurückgesetzt.": {
     fr: "Progression réinitialisée.",
@@ -24932,7 +24980,7 @@ registerColocatedPhrases({
     ar: "تمت إعادة ضبط جميع المستويات ({n}).",
     nl: "Alle {n} niveaus gereset.",
     sv: "Alla {n} nivåer har återställts.",
-    no: "Alle {n} trinn tilbakestilt."
+    no: "Alle {n} nivåer tilbakestilt."
   },
   "{target} zurückgesetzt.": {
     fr: "{target} réinitialisé.",
@@ -25712,7 +25760,7 @@ registerColocatedPhrases({
     ar: "عيّن رمز PIN من 4 أرقام حتى لا يتمكن الأطفال من إيقاف وضع المستكشف أو تفعيل إحصاءات التمرين بأنفسهم.",
     nl: "Stel een 4-cijferige pincode in zodat kinderen de Ontdekkersmodus niet zelf kunnen uitschakelen en de oefenstatistieken niet zonder pincode kunnen inschakelen.",
     sv: "Välj en 4-siffrig PIN-kod så att barn inte själva kan stänga av upptäckarläget eller slå på övningsstatistiken.",
-    no: "Angi en 4-sifret PIN slik at barn ikke selv kan slå av oppdagermodus eller slå på øvingsstatistikken uten PIN."
+    no: "Angi en 4-sifret PIN slik at barn ikke selv kan slå av utforskermodus eller slå på øvingsstatistikken uten PIN."
   },
   "Tabs lesen": {
     fr: "Lire des tablatures",
@@ -26444,7 +26492,7 @@ registerColocatedPhrases({
     ar: "خمس نغمات، والتابلاتشر متشابه جدًا",
     nl: "Vijf noten, de tabs zijn bijna hetzelfde",
     sv: "Fem toner, tabbarna är nästan lika",
-    no: "Fem toner, tabbene er nesten like"
+    no: "Fem toner, tabene er nesten like"
   },
   "Ein Takt mit Hälsen und Balken": {
     fr: "Une mesure avec hampes et ligatures",
@@ -26470,7 +26518,7 @@ registerColocatedPhrases({
     ar: "أي نغمة لا تطابق التابلاتشر؟",
     nl: "Welke noot past niet bij de tab?",
     sv: "Vilken ton stämmer inte med tabben?",
-    no: "Hvilken tone passer ikke til tabben?"
+    no: "Hvilken tone passer ikke til taben?"
   },
   "Tab {x}": {
     fr: "Tablature {x}",
@@ -26626,7 +26674,7 @@ registerColocatedPhrases({
     ar: "في التابلاتشر كُتب الحاجز {a}، لكن عُزف الحاجز {b}.",
     nl: "In de tab stond fret {a}, maar fret {b} werd gespeeld.",
     sv: "I tabben stod band {a}, men band {b} spelades.",
-    no: "I tabben sto det bånd {a}, men bånd {b} ble spilt."
+    no: "I taben sto det bånd {a}, men bånd {b} ble spilt."
   },
   "Im Tab stand die {a}-Saite, gespielt wurde die {b}-Saite.": {
     fr: "La tablature indiquait la corde {a}, mais c’est la corde {b} qui a été jouée.",
@@ -26639,7 +26687,7 @@ registerColocatedPhrases({
     ar: "في التابلاتشر كُتب وتر {a}، لكن عُزف وتر {b}.",
     nl: "In de tab stond de {a}-snaar, maar de {b}-snaar werd gespeeld.",
     sv: "I tabben stod {a}-strängen, men {b}-strängen spelades.",
-    no: "I tabben sto det {a}-strengen, men {b}-strengen ble spilt."
+    no: "I taben sto det {a}-strengen, men {b}-strengen ble spilt."
   },
   "auf": {
     fr: "monte",
@@ -27133,7 +27181,7 @@ registerColocatedPhrases({
     ar: "انقر الإيقاع. يجب أن تصيب كل النقرات.",
     nl: "Tik het ritme. Elke tel moet raak zijn.",
     sv: "Tryck rytmen. Varje slag måste sitta.",
-    no: "Trykk rytmen. Alle slag må sitte."
+    no: "Klapp rytmen. Alle slag må sitte."
   },
   "Verfehlt: {n}": {
     fr: "Manqués : {n}",
@@ -29131,7 +29179,7 @@ registerColocatedPhrases({
     ar: "اقرأ تابلاتشر الجيتار والباص، واعرف بالسمع هل هو صحيح.",
     nl: "Tabulatuur voor gitaar en bas lezen en horen of een tab klopt.",
     sv: "Läs tabulatur för gitarr och bas och hör om en tabb stämmer.",
-    no: "Les tabulatur for gitar og bass, og hør om et tabulatur stemmer."
+    no: "Les tabulatur for gitar og bass, og hør om en tabulatur stemmer."
   },
   "Linien und Zahlen": {
     fr: "Lignes et chiffres",
@@ -29664,7 +29712,7 @@ registerColocatedPhrases({
     ar: "المستويات من 3 إلى 5 للجيتار فقط.",
     nl: "Niveaus 3 tot 5 zijn alleen voor gitaar.",
     sv: "Nivå 3 till 5 finns bara för gitarr.",
-    no: "Trinn 3 til 5 finnes bare for gitar."
+    no: "Nivå 3 til 5 finnes bare for gitar."
   },
   "Setzen": {
     fr: "Placer",
@@ -29768,7 +29816,7 @@ registerColocatedPhrases({
     ar: "نغمات طبيعية حتى الحاجز 4، ويكفي موضع واحد",
     nl: "Stamtonen t/m fret 4, één plek is genoeg",
     sv: "Stamtoner till band 4, ett ställe räcker",
-    no: "Stammetoner opp til 4. bånd, ett sted holder"
+    no: "Stamtoner opp til 4. bånd, ett sted holder"
   },
   "Alle zwölf Töne, bis zum 12. Bund": {
     fr: "Les douze notes, jusqu’à la case 12",
@@ -31835,7 +31883,7 @@ registerColocatedPhrases({
     ar: "لم تصل أي نقرة. انقر بعد العدّ التمهيدي.",
     nl: "Geen tikken ontvangen. Tik mee na het aftellen.",
     sv: "Inga tryck registrerades. Haka på efter inräkningen.",
-    no: "Ingen slag registrert. Tapp med etter opptellingen."
+    no: "Ingen slag registrert. Klapp med etter opptellingen."
   },
   "Du klopfst zu früh. Warte den Schlag ab.": {
     fr: "Tu frappes trop tôt. Attends le temps.",
@@ -31848,7 +31896,7 @@ registerColocatedPhrases({
     ar: "تنقر مبكرًا. انتظر النبضة.",
     nl: "Je tikt te vroeg. Wacht de tel af.",
     sv: "Du trycker för tidigt. Vänta in slaget.",
-    no: "Du tapper for tidlig. Vent på slaget."
+    no: "Du klapper for tidlig. Vent på slaget."
   },
   "Zu früh bei Schlag {n}. Warte ihn ab.": {
     fr: "Trop tôt au temps {n}. Attends-le.",
@@ -31874,7 +31922,7 @@ registerColocatedPhrases({
     ar: "تنقر متأخرًا. عُدّ في ذهنك.",
     nl: "Je tikt te laat. Tel in gedachten mee.",
     sv: "Du trycker för sent. Räkna med i huvudet.",
-    no: "Du tapper for sent. Tell med inni deg."
+    no: "Du klapper for sent. Tell med inni deg."
   },
   "Zu spät bei Schlag {n}. Zähle innerlich mit.": {
     fr: "Trop tard au temps {n}. Compte dans ta tête.",
@@ -32225,7 +32273,7 @@ registerColocatedPhrases({
     ar: "استمع أولًا، لا تنقر بعد",
     nl: "Voorspelen — nog niet tikken",
     sv: "Förlaga – tryck inte än",
-    no: "Spill av – ikke trykk ennå"
+    no: "Mønsteret spilles – ikke klapp ennå"
   },
   "Das Rauschen läuft weiter: Höre das angehobene Band heraus oder tippe „Neutral hören“": {
     fr: "Le bruit continue : repère la bande amplifiée ou touche « Écouter neutre »",

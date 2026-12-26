@@ -12,7 +12,7 @@ registerArticle({
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
     "nl": "Magnetisme in het oor: leidtoon & tritonus",
-    "no": "Magnetisme i øret: Leietone og tritonus",
+    "no": "Magnetisme i øret: Ledetone og tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
@@ -251,7 +251,7 @@ registerArticle({
           Når vi lytter til tonal musikk, oppfatter vi ikke toner isolert, men kjenner krefter mellom dem – nesten som tyngdekraft eller magnetisme. To fenomener står for det meste av denne kraften.
         </p>
 
-        <h3>1. Leietonen (7 → 1)</h3>
+        <h3>1. Ledetonen (7 → 1)</h3>
         <p>
           I en durskala ligger det bare ett eneste halvtonetrinn mellom den 7. tonen (i C-dur er det <strong>H</strong>) og den øvre grunntonen (<strong>C</strong>). Spiller du en skala fra C opp til H og stopper brått, protesterer øret nærmest av seg selv:
         </p>

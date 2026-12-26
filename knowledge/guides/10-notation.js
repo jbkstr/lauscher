@@ -323,8 +323,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <h3>Lese noter</h3>
       <ul class="article-steps-list">
         <li><strong>Enkeltoner:</strong> I <strong>G-</strong>, <strong>F-</strong>, <strong>alt-</strong>, <strong>tenornøkkel</strong> og i <strong>Alle nøkler blandet</strong> (bytter hver 3. note med et lite nøkkelsignal) samt i det tolinjers <strong>dobbeltnotesystemet</strong> (G- &amp; F-nøkkel sammen) lyser den aktuelle målnoten til venstre. Du trykker den inn på klaviaturet nedenfor – ved treff flytter rekken seg smidig videre.</li>
-        <li><strong>Lese akkorder:</strong> Stablede treklanger &amp; septimakkorder vises direkte i notesystemet. I stedet for enkelttangenter velger du nedenfor blant <strong>akkordsymbolbrikker</strong> (f.eks. <code>E, Em, E7, Esus4</code>): trinn 1 i G-nøkkel, trinn 2 i F-nøkkel, trinn 3 med omvendinger i begge nøkler og trinn 4 med alle typer &amp; septimakkorder.</li>
-        <li><strong>Lese intervaller:</strong> Melodisk står notene ved siden av hverandre, harmonisk oppå hverandre. Tell med begge notene. Fra trinn 3 teller også kvaliteten. I tilfeldig modus bytter tonearten etter åtte notepar.</li>
+        <li><strong>Lese akkorder:</strong> Stablede treklanger &amp; septimakkorder vises direkte i notesystemet. I stedet for enkelttangenter velger du nedenfor blant <strong>akkordsymbolbrikker</strong> (f.eks. <code>E, Em, E7, Esus4</code>): nivå 1 i G-nøkkel, nivå 2 i F-nøkkel, nivå 3 med omvendinger i begge nøkler og nivå 4 med alle typer &amp; septimakkorder.</li>
+        <li><strong>Lese intervaller:</strong> Melodisk står notene ved siden av hverandre, harmonisk oppå hverandre. Tell med begge notene. Fra nivå 3 teller også kvaliteten. I tilfeldig modus bytter tonearten etter åtte notepar.</li>
         <li><strong>Bladspill med fortegn:</strong> Les hele fraser med faste fortegn i starten av systemet.</li>
         <li><strong>Syng fra bladet:</strong> Du hører starttonen og synger notene i ditt eget tempo. Mikrofonen sjekker tonehøydene.</li>
         <li><strong>Feil &amp; Hopp over:</strong> Feil tangenter eller brikker markeres som feil og stopper rekken, slik at du rolig kan sjekke plassering, nøkkel eller omvending. Med <strong>Hopp over</strong> ser du løsningen og går videre.</li>
@@ -355,7 +355,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <h3>Vanskelighetsgrader &amp; faste fortegn</h3>
       <ul class="article-steps-list">
-        <li><strong>Enkeltoner:</strong> Trinn 1 (5 linjer &amp; 4 mellomrom), trinn 2 (<code>±2 hjelpelinjer</code>), trinn 3 (<code>±3 hjelpelinjer</code>) og trinn 4 med tilfeldige fortegn (<code>♯</code>/<code>♭</code> ) eller <strong>oppløsningstegn (<code>♮</code>)</strong> ved aktiv toneart – i tysk (<code>H / B / Fis</code>) eller internasjonal skrivemåte (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Enkeltoner:</strong> Nivå 1 (5 linjer &amp; 4 mellomrom), nivå 2 (<code>±2 hjelpelinjer</code>), nivå 3 (<code>±3 hjelpelinjer</code>) og nivå 4 med tilfeldige fortegn (<code>♯</code>/<code>♭</code> ) eller <strong>oppløsningstegn (<code>♮</code>)</strong> ved aktiv toneart – i norsk (<code>H / B / Fiss</code>) eller internasjonal skrivemåte (<code>B / B♭ / F♯</code>).</li>
         <li><strong>Faste fortegn (1–6 ♯/♭):</strong> Velg enkelte tonearter eller roterende utvalg (Lett, Middels, Alle 12) øverst på utvalgssiden eller direkte via knappen <strong>Toneart</strong> i oppgavehodet. Fortegnene står i starten av systemet, akkurat som i et ekte notehefte.</li>
       </ul>
 

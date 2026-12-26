@@ -141,7 +141,7 @@ registerData("KEYS_CIRCLE_DATA", [
       "es": "1♯: Fa♯ (sensible hacia Sol)",
       "it": "1♯: Fa♯ (sensibile verso Sol)",
       "nl": "1♯: Fis (leidtoon naar G)",
-      "no": "1♯: Fiss (leietone til G)",
+      "no": "1♯: Fiss (ledetone til G)",
       "pl": "1♯: Fis (dźwięk prowadzący do G)",
       "tr": "1♯: Fa♯ (Sol'e giden yeden ses)",
       "uk": "1♯: Фа# (F# — ввідний тон до Соль)",

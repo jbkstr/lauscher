@@ -405,7 +405,7 @@ registerRenderers("rhythm", {
           <span>Seks åttendedeler delt i to rullende treergrupper (<strong>1</strong>-2-3-<strong>4</strong>-5-6): det typiske vuggende draget i store ballader (<em>Nothing Else Matters</em>).</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>5/4-takt (Ujevn taktart)</strong>
+          <strong>5/4-takt (Skjev taktart)</strong>
           <span>Asymmetrisk gruppering på 3 + 2 (eller 2 + 3), berømt fra Dave Brubecks jazzklassiker <em>Take Five</em> og temaet fra <em>Mission: Impossible</em>.</span>
         </div>
       </div>
@@ -414,7 +414,7 @@ registerRenderers("rhythm", {
         <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Standard</button>
         <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Vals</button>
         <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Vuggende</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Ujevn (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Skjev (3+2)</button>
       </div>
     </article>
 

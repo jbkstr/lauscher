@@ -261,7 +261,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Nivå 1 – Do–Fa:</strong> Korte fraser fra det nedre tetrakordet (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Nivå 2 – Sol–Do:</strong> Korte fraser fra det øvre området opp til oktaven (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Nivå 3 – Hel toneart:</strong> Alle sju solfège-trinnene (<code>Do</code> til <code>Do</code>).</li>
-        <li><strong>Nivå 4 – Harmonisk moll:</strong> Mollskalaen med forhøyet leietone (<code>Ti</code>).</li>
+        <li><strong>Nivå 4 – Harmonisk moll:</strong> Mollskalaen med forhøyet ledetone (<code>Ti</code>).</li>
         <li><strong>Nivå 5 og 6 – Lange fraser:</strong> Flere toner og treklangssprang, først i dur, så i harmonisk moll.</li>
         <li><strong>Toneart og omfang:</strong> Over nivålisten velger du <strong>C-dur / c-moll</strong> eller <strong>Tilfeldige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen telles separat for hver kombinasjon. «Også øvd» nevner ved hvert nivå de andre kombinasjonene du allerede kan.</li>
         <li><strong>Hjelpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: På/Av</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-neste</strong> (til venstre), <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</li>
@@ -277,7 +277,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>To lyttespørsmål:</strong> Hør en frase og svar på begge spørsmålene før du sjekker.</li>
         <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra gjenkjenning og utfylling til swingdiktat.</li>
         <li><strong>Synge etter én stemme:</strong> Hør flere stemmer og syng den etterspurte alene etterpå. Bare tonefølgen teller.</li>
-        <li><strong>Treffe melodier:</strong> Lauscher spiller en kort melodi, og du synger den etter. Via mikrofonen får du tilbakemelding på hver tone.</li>
+        <li><strong>Syng melodier:</strong> Lauscher spiller en kort melodi, og du synger den etter. Via mikrofonen får du tilbakemelding på hver tone.</li>
       </ul>
     `,
     pl: `

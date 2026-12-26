@@ -65,7 +65,7 @@
       "defaultNotation": "de",
       "tone": "du, rolig, presis og oppmuntrende (Bokmål)",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Bokmål (htmlLang='nb'). Skandinavische/deutsche Standardnotation (H og B, Fiss/Ess). Musikdidaktisch korrekte norwegische Fachbegriffe (kvint, treklang, leietone, grunntone, omvending)."
+      "notes": "Bokmål (htmlLang='nb'). Skandinavische/deutsche Standardnotation (H og B, Ciss/Fiss/Ess). Musikdidaktisch korrekte norwegische Fachbegriffe (kvint, treklang, leietone, grunntone, omvending, modi, stemmeapparat)."
     },
     "pl": {
       "name": "Polski",
@@ -963,13 +963,16 @@
         "es": "Modos",
         "it": "Modi",
         "nl": "Modi",
-        "no": "Moduser",
+        "no": "Modi",
         "pl": "Tryby",
         "sv": "Modus",
         "tr": "Modlar",
         "uk": "Лади",
         "ur": "موڈز",
         "ar": "الأنماط"
+      },
+      "avoid": {
+        "no": ["moduser"]
       }
     },
     "music.circle_of_fifths": {
