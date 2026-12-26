@@ -612,6 +612,17 @@ def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
     return info
 
 
+def check_glossary(root: Path, errors: list[str], warnings: list[str], allow_missing_targets: bool = False) -> Optional[dict]:
+    """Prüft i18n/glossary.json auf Struktur, Vollständigkeit aller aktiven Sprachen und Widerspruchsfreiheit."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import glossary  # noqa: E402 (liegt neben diesem Skript)
+
+    g_errors, g_warnings, stats = glossary.validate_glossary(root, allow_missing_targets=allow_missing_targets)
+    errors.extend(g_errors)
+    warnings.extend(g_warnings)
+    return stats
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prüft Syntax, i18n/Knowledge-Parität, PWA, Tests und Bundle-Stand.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -657,6 +668,7 @@ def main() -> int:
 
     check_i18n_bundles(root, errors)
     check_knowledge_bundles(root, errors, warnings, args.dev)
+    glossary_stats = check_glossary(root, errors, warnings, allow_missing_targets=args.dev)
     if not args.no_bundle:
         check_mobile_bundle(root, errors)
     check_pwa(root, node_bin, errors)
@@ -706,7 +718,8 @@ def main() -> int:
         f"{stats.get('staticKeys', '?')} data-i18n-Keys (13 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
-        f"{test_summary}"
+        + (f", Glossar ({glossary_stats['terms']} Begriffe)" if glossary_stats and glossary_stats.get("terms") else "")
+        + f"{test_summary}"
         + (f", Kontrast ohne neue Verstöße ({contrast_info.get('known', 0)} bekannte in der Baseline)" if contrast_info else "")
         + (" (ohne Bundle-Check)" if args.no_bundle else ", Bundle aktuell")
         + "."

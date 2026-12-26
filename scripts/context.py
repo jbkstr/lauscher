@@ -11,6 +11,7 @@ import sys
 
 scope = import_module("test-scope")
 mapping = import_module("build-map")
+glossary = import_module("glossary")
 ROOT = Path(scope.ROOT)
 
 
@@ -71,6 +72,8 @@ TOPIC_ALIASES = {
     "homework": "exercise-modes#hausaufgaben-links",
     "explorer": "exercise-modes#entdecker-modus",
     "daily-round": "learning-paths#tagesrunde",
+    "glossary": "i18n#feste-begriffe-glossar",
+    "glossar": "i18n#feste-begriffe-glossar",
 }
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "ae", "Ö": "oe", "Ü": "ue"})
 
@@ -461,6 +464,8 @@ def main():
     choices.add_argument("--rules", nargs="+", metavar="PFAD", help="Passende Regeln zu Projektpfaden abrufen")
     choices.add_argument("--topic", nargs="+", metavar="NAME", help="Regeldatei oder Abschnitt abrufen (z. B. ui-themes#themes)")
     choices.add_argument("--topics", action="store_true", help="Übersicht aller Regelthemen und Abschnitte")
+    choices.add_argument("--glossary", nargs="*", default=None, metavar="LANG",
+                         help="Verbindliches Musik- und UI-Glossar abrufen (optional Sprachcodes, z. B. de en no)")
     parser.add_argument("--commit", help="Für --changed/--diff: Commit gegen ersten Elterncommit")
     parser.add_argument("--include-generated", action="store_true", help="Erzeugte Dateien einbeziehen")
     parser.add_argument("--path", action="append", help="Suche auf Datei oder Verzeichnis begrenzen (wiederholbar)")
@@ -471,11 +476,11 @@ def main():
     args.explicit_limit = args.limit is not None
     if args.limit is None:
         args.limit = 8 if args.search else 12 if args.selector else 24
-    if args.path and (args.file or args.changed or args.diff or args.rules or args.topic or args.topics):
+    if args.path and (args.file or args.changed or args.diff or args.rules or args.topic or args.topics or args.glossary is not None):
         parser.error("--path nur bei Suchabfragen verwenden")
     if args.regex and not args.search:
         parser.error("--regex erfordert --search")
-    if args.limit < 1 or "" in vars(args).values() or any(not v.strip() for v in (args.rules or args.topic or [])):
+    if args.limit < 1 or "" in vars(args).values() or any(not v.strip() for v in (args.rules or args.topic or args.glossary or [])):
         parser.error("Positive Grenze und nicht leere Suchbegriffe erforderlich.")
     if args.commit and not (args.diff or args.changed):
         parser.error("--commit erfordert --diff oder --changed")
@@ -487,6 +492,13 @@ def main():
         return
     if args.topics:
         show_topics([])
+        return
+    if args.glossary is not None:
+        try:
+            data = glossary.load_glossary(ROOT)
+        except (OSError, ValueError) as error:
+            sys.exit(f"Fehler: {error}")
+        print(glossary.format_glossary_text(data, langs=args.glossary or None))
         return
     if args.mode == "list":
         for mid, label in list_registry_modes():

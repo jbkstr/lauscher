@@ -219,6 +219,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
                 [find_node(), str(SCRIPTS_DIR / "run-tests.js"), f"--suite={suite_arg}", "--quiet"],
                 True,
             ))
+        if any(scope.GLOSSARY_TOOL_RE.match(f) for f in files):
+            steps.append(("test-glossary", [py, "-m", "unittest", "scripts/tests/test_glossary.py"], False))
     else:
         check_cmd = [py, str(SCRIPTS_DIR / "check-project.py")]
         if args.dev:
@@ -247,6 +249,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         # Bewusst nicht in check-project.py: Das sperrt auch den Deploy, und dieser Test betrifft nur ein Werkzeug
         if any(scope.CONTEXT_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
             steps.append(("test-context", [py, "-m", "unittest", "scripts/tests/test_context.py"], False))
+        if any(scope.GLOSSARY_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
+            steps.append(("test-glossary", [py, "-m", "unittest", "scripts/tests/test_glossary.py"], False))
         if CONTRAST_TOOL_FILES.intersection(files) or args.tier == "deep" or args.force:
             steps.append(("test-contrast", [py, "-m", "unittest", "scripts/tests/test_check_css_contrast.py"], False))
 
