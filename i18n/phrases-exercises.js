@@ -34994,5 +34994,33 @@ registerColocatedPhrases({
     ar: "تم نسخ الرابط",
     sv: "Länken har kopierats",
     el: "Ο σύνδεσμος αντιγράφηκε"
+  },
+  "Mit Begleitung in {key}": {
+    fr: "Avec accompagnement en {key}",
+    es: "Con acompañamiento en {key}",
+    it: "Con accompagnamento in {key}",
+    nl: "Met begeleiding in {key}",
+    no: "Med akkompagnement i {key}",
+    pl: "Z akompaniamentem w {key}",
+    uk: "З акомпанементом: {key}",
+    ur: "سنگت کے ساتھ، {key} میں",
+    tr: "{key} tonunda eşlikle",
+    ar: "مع مرافقة في {key}",
+    sv: "Med komp i {key}",
+    el: "Με συνοδεία σε {key}"
+  },
+  "Dein Rhythmus als Groove": {
+    fr: "Ton rythme en groove",
+    es: "Tu ritmo como groove",
+    it: "Il tuo ritmo come groove",
+    nl: "Jouw ritme als groove",
+    no: "Rytmen din som groove",
+    pl: "Twój rytm jako groove",
+    uk: "Твій ритм як ґрув",
+    ur: "آپ کا ردھم بطور گروو",
+    tr: "Ritmin groove olarak",
+    ar: "إيقاعك على شكل غروف",
+    sv: "Din rytm som groove",
+    el: "Ο ρυθμός σου ως γκρουβ"
   }
 });

@@ -260,7 +260,8 @@ function getSuccessEchoFullness(streakCount) {
 }
 
 /**
- * Klingende Antwort zur gelösten Aufgabe: { events, caption?, endSec? } oder null, wenn es still bleiben soll. Würdigt die Bühne
+ * Klingende Antwort zur gelösten Aufgabe: { events, caption?, endSec?, percussion?, steps? } oder null, wenn es still bleiben
+ * soll. percussion = [[Sekunde, Klang, Stärke]], steps = [{ at, index }] lässt die Kacheln mitlaufen. Würdigt die Bühne
  * gerade eine Stufe, ist es deren Musik (js/musical-moments-mastery.js), auch in Übungen ohne eigenen Hook.
  */
 function prepareSuccessEcho(ex, streakCount = 0) {
@@ -287,17 +288,46 @@ function getSuccessEchoTailMs() {
  * Spielt die klingende Antwort und liefert die Wartezeit bis zur nächsten Aufgabe in ms. Alle Töne sind sofort geplant;
  * stopPlayback() nimmt auch die noch nicht erklungenen zurück, deshalb hängt die Sitzung nur an der playbackId.
  */
-function playSuccessEcho(ex, echo, advance) {
+function playSuccessEcho(ex, echo, advance, { startAtSec = 0 } = {}) {
   prepareAudioNonBlocking();
-  const leadSec = audioEngine.getScheduleLookaheadSec();
-  const startAt = getAudioClockSec() + leadSec;
+  const nowSec = getAudioClockSec();
+  const startAt = Math.max(nowSec + audioEngine.getScheduleLookaheadSec(), startAtSec);
+  const leadSec = startAt - nowSec;
   echo.events.forEach(ev => {
     audioEngine.playStep(ev.notes.map(midiToNote), ev.dur, null, "success-echo", {
-      atTime: startAt + ev.at, velocity: ev.velocity, legato: false, releaseSec: ev.releaseSec
+      atTime: startAt + ev.at, velocity: ev.velocity, level: ev.level, legato: false, releaseSec: ev.releaseSec
     });
   });
+  (echo.percussion || []).forEach(([at, kind, velocity]) => {
+    audioEngine.triggerPercussion(kind, startAt + at, velocity, null, "playback");
+  });
   successEchoSession = { ex, advance, playbackId: audioEngine.playbackId, startedAt: Date.now() };
+  followSuccessEchoSteps(echo, leadSec);
   return Math.round((leadSec + (echo.endSec || ECHO_END_SEC)) * 1000) + getSuccessEchoTailMs();
+}
+
+/** Die Kacheln der Aufgabe laufen mit dem Klang mit, wie bei der Wiedergabe */
+function followSuccessEchoSteps({ steps = [], endSec = ECHO_END_SEC }, leadSec) {
+  if (!steps.length) return;
+  const mark = active => {
+    if (!isSuccessEchoActive()) return;
+    steps.forEach(({ index }) => document.getElementById(`barCard_${index}`)?.classList.toggle("bar-active", index === active));
+  };
+  steps.forEach(({ at, index }) => audioEngine.registerTimer(() => mark(index), Math.round((leadSec + at) * 1000)));
+  audioEngine.registerTimer(() => mark(null), Math.round((leadSec + endSec) * 1000));
+}
+
+/**
+ * Für Übungen mit eigenem Antwortweg (Melodie, Diktat, Nachklopfen …): spielt die klingende Antwort, falls es eine gibt, und geht
+ * frühestens nach minMs mit advance weiter. Ohne autoNext klingt sie nur nach, die Aufgabe bleibt stehen.
+ */
+function continueWithSuccessEcho(ex, echo, minMs, advance, { autoNext = true, startAtSec = 0 } = {}) {
+  const echoMs = echo ? playSuccessEcho(ex, echo, autoNext ? advance : null, { startAtSec }) : 0;
+  if (!autoNext) return;
+  const playbackId = audioEngine.playbackId;
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId === playbackId) advance();
+  }, holdForStageMoment(Math.max(minMs, echoMs), echo ? advance : null));
 }
 
 function isSuccessEchoActive() {
@@ -306,14 +336,14 @@ function isSuccessEchoActive() {
     && successEchoSession.ex === state.currentExercise;
 }
 
-/** Tipp während des Nachklangs: sofort weiter zur nächsten Aufgabe. */
+/** Tipp während des Nachklangs: sofort weiter zur nächsten Aufgabe. Geht die Übung nicht von selbst weiter, wird es nur still. */
 function skipSuccessEcho({ guard = true } = {}) {
   if (!isSuccessEchoActive() || (guard && Date.now() - successEchoSession.startedAt < ECHO_SKIP_GUARD_MS)) return false;
   const { advance } = successEchoSession;
   successEchoSession = null;
   audioEngine.stopPlayback();
-  advance();
-  return true;
+  advance?.();
+  return Boolean(advance);
 }
 
 function initSuccessEcho() {

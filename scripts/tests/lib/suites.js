@@ -71,7 +71,7 @@ const SUITES = {
   },
   "musical-moments": {
     title: "Klingende Antwort und Musik zu „Sitzt jetzt sicher“ (Tonsatz, Ablauf, Stille, Überspringen)",
-    files: ["js/musical-moments.js", "js/musical-moments-harmony.js", "js/musical-moments-mastery.js", "js/stage-moments.js", "js/modulation.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
+    files: ["js/musical-moments.js", "js/musical-moments-harmony.js", "js/musical-moments-melody.js", "js/musical-moments-rhythm.js", "js/musical-moments-mastery.js", "js/stage-moments.js", "js/modulation.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
   },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",

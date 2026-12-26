@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Account 1 · `main` bei PR 123 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 124 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 | 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
 | 26.12.2026 | Account 1 | Schrift auf allen Hauptknöpfen (`.btn-primary-action`) steht mittig, zum Beispiel bei „Etappe öffnen“, „Gezielt üben“ und „Prüfung starten“ | [122](https://github.com/jbkstr/lauscher/pull/122) |
 | 26.12.2026 | Account 1 | Sync nach iOS und Android kopiert jetzt jeden Schriftordner unter `css/fonts/`, vorher fehlte die griechische Schrift in beiden Apps | [121](https://github.com/jbkstr/lauscher/pull/121) |
 | 26.12.2026 | Account 1 | Griechisch als 14. Sprache mit allen App- und Wissenstexten, griechischen Zeichen in der App-Schrift und eigenen Merksprüchen. „Solfège“ als Überschrift ist jetzt in allen Sprachen übersetzt, `glossary.py --audit` kennt griechische Großschreibung | [120](https://github.com/jbkstr/lauscher/pull/120) |
-| 26.12.2026 | Gemini | Roh-Screenshot-Bibliothek 3.0 (`scripts/capture-screenshots.py`): 34 kuratierte Shots (inkl. Rauchglas-Scroll, Ambient-Glasmenü, Zweistimmdiktat, Klavier-Groove-Artikel, Glaspillen-Suche, Einstellungen teilen & repariertes „Griffe setzen“ mit `×`), Galerie-Upgrade mit Hell/Dunkel, Filtern & Vergleichs-Lightbox; altes `scripts/build-store-graphics.py` für Neuaufbau entfernt | [119](https://github.com/jbkstr/lauscher/pull/119) |
 
 ## Gerade in Arbeit
 
@@ -26,6 +26,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
+- [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern
 - [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 

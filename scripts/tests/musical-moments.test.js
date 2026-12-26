@@ -376,6 +376,9 @@ module.exports = (t) => {
       assert.equal(env.msUntilNext(), SILENT_ADVANCE_MS, name);
     }
     const other = setup(ctx, { mode: "rhythm-meter" });
+    other.engine.stemLevels = { piano: 0.8, guitar: 0, strings: 0, brass: 0, voice: 0, bass: 0 };
+    const getHandler = sb.getExerciseModeHandler;
+    sb.getExerciseModeHandler = (mode, hook) => (hook === "successEcho" ? null : getHandler(mode, hook));
     other.answer();
     assert.equal(other.echoCalls().length, 0);
     assert.equal(other.msUntilNext(), SILENT_ADVANCE_MS);

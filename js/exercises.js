@@ -3055,18 +3055,17 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
   }
   document.getElementById("stageSubtext").textContent = tf("MELODIE GELÖST! ({tot}/{tot})", "MELODY SOLVED! ({tot}/{tot})", { tot });
   document.getElementById("stageMainText").textContent = getSolvedMelodyLabel(ex.melodySlots);
-  document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
+  const successEcho = prepareSuccessEcho(ex, streakRes.count);
+  document.getElementById("stageFunctionText").textContent = successEcho?.caption || tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
   announceStageFeedback();
 
-  const completionPlaybackId = audioEngine.playbackId;
-  audioEngine.registerTimer(() => {
-    if (audioEngine.playbackId !== completionPlaybackId) return;
-    if (state.currentView !== "exercise" || state.settings.mode !== "melody") return;
+  continueWithSuccessEcho(ex, successEcho, 1150, () => {
+    if (state.currentView !== "exercise" || state.settings.mode !== "melody" || state.currentExercise !== ex) return;
     generateExercise();
     if (state.settings.melodyAutoNext) {
       playSequence();
     }
-  }, holdForStageMoment(1150));
+  });
 }
 
 /**

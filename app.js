@@ -2022,7 +2022,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (session.phase === "listen") {
         handleRhythmTapInput(null, null, e);
       }
-    } else if (!state.isPlaying && !isRhythmTapStartLocked()) {
+    } else if (!state.isPlaying && !isSuccessEchoActive() && !isRhythmTapStartLocked()) {
       if (state.exam?.active) {
         if (!state.exam.currentAnswered) triggerExamPlayAction();
       } else {
