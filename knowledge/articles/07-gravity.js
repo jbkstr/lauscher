@@ -390,7 +390,7 @@ registerArticle({
 
         <h3>2. ٹرائی ٹون کا ملاپ (V7 → I)</h3>
         <p>
-          ڈومیننٹ کارڈ (G میجر) میں مائنر سیونتھ (<strong>F</strong>) شامل کر کے <strong>G7</strong> بنائیں تو دو نوٹ آپس میں <strong>ٹرائی ٹون</strong> پر ٹکراتے ہیں:
+          ڈومیننٹ کورڈ (G میجر) میں مائنر سیونتھ (<strong>F</strong>) شامل کر کے <strong>G7</strong> بنائیں تو دو نوٹ آپس میں <strong>ٹرائی ٹون</strong> پر ٹکراتے ہیں:
         </p>
         <ul class="article-steps-list">
           <li><strong>B</strong> (ساتواں درجہ) آدھا قدم اوپر <strong>C</strong> کی طرف کھنچنا چاہتا ہے۔</li>

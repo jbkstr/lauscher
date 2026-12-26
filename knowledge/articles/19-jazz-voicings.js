@@ -263,8 +263,8 @@ registerArticle({
       </div>`,
     ur: `
       <div class="article-body">
-        <h2>ایک کارڈ، دو وائسنگز</h2>
-        <p class="article-lead">وائسنگ سے مراد آوازوں میں کارڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
+        <h2>ایک کورڈ، دو وائسنگز</h2>
+        <p class="article-lead">وائسنگ سے مراد آوازوں میں کورڈ کے سُروں کی تقسیم ہے۔ C7 کو دو بار سنیں۔ بنیادی سُر C باس میں رہتا ہے۔ کون سا سُر اوپر جاتا ہے؟</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ قریبی C7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ کھلا C7</button>
@@ -274,13 +274,13 @@ registerArticle({
         <p>دونوں مثالوں میں ففتھ یعنی G شامل نہیں ہے۔ C کے اوپر بڑا تھرڈ اور چھوٹا سیونتھ پہلے ہی بتا دیتے ہیں کہ یہ C7 ہے۔ سیونتھ کو ایک سیمی ٹون اوپر اٹھائیں تو Cmaj7 بن جاتا ہے۔ بڑا نائنتھ یعنی D شامل کریں تو Cmaj9 بن جاتا ہے۔</p>
         <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ ففتھ کے بغیر Cmaj9</button>
         <h3>جب ایک سیمی ٹون فیصلہ کرتا ہے</h3>
-        <p>اگلے دو کارڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
+        <p>اگلے دو کورڈز میں بنیادی سُر، چھوٹا تھرڈ اور چھوٹا سیونتھ ایک جیسے رہتے ہیں۔ باقی سُروں کے درمیان ففتھ یعنی G پر دھیان دیں۔ دوسری مثال میں یہ ایک سیمی ٹون نیچے اترتا ہے۔</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کارڈ کو نمایاں بناتا ہے۔</p>
+          <p>یہی ڈمنشڈ ففتھ، ہاف ڈمنشڈ کورڈ کو نمایاں بناتا ہے۔</p>
         </div>
-        <p>maj9، ⁦7♭9⁩ اور ⁦7♯9⁩ کی مزید مشق کے لیے «کارڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
+        <p>maj9، ⁦7♭9⁩ اور ⁦7♯9⁩ کی مزید مشق کے لیے «کورڈز (بیک وقت)» کا لیول 4 آزمائیں۔</p>
       </div>`,
     ar: `
       <div class="article-body">

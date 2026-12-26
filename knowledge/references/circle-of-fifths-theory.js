@@ -1123,8 +1123,8 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>1. گیت نگاری اور جیم کا فوری کارڈ نقشہ</strong>
-            نمایاں 3 خانوں کے ٹکڑے میں آپ کے ٹانک اور اس کے دائیں بائیں پڑوسی مل کر کسی بھی کلید کے <strong>تمام 6 مرکزی کارڈز</strong> (باہر <code>IV – I – V</code> + اندر <code>ii – vi – iii</code>) دے دیتے ہیں!
+            <strong>1. گیت نگاری اور جیم کا فوری کورڈ نقشہ</strong>
+            نمایاں 3 خانوں کے ٹکڑے میں آپ کے ٹانک اور اس کے دائیں بائیں پڑوسی مل کر کسی بھی کلید کے <strong>تمام 6 مرکزی کورڈز</strong> (باہر <code>IV – I – V</code> + اندر <code>ii – vi – iii</code>) دے دیتے ہیں!
           </div>
           <div class="physics-fact-item">
             <strong>2. آسان ٹرانسپوزنگ</strong>
@@ -1156,7 +1156,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <ul class="k-physics-list">
           <li><strong>«صرف C اور G» کی عادت توڑیں:</strong> کوئی بھی نئی دھن روزانہ ایک قدم آگے (<code>C → G → D → A</code>) یا فلیٹ سمت (<code>F → B♭ → E♭</code>) منتقل کریں۔</li>
-          <li><strong>دائرے کی کشش (<code>vi–ii–V–I</code>) سنیں:</strong> ہر کارڈ اگلے خانے کے لیے ڈومیننٹ بن کر گھر کھینچتا ہے۔</li>
+          <li><strong>دائرے کی کشش (<code>vi–ii–V–I</code>) سنیں:</strong> ہر کورڈ اگلے خانے کے لیے ڈومیننٹ بن کر گھر کھینچتا ہے۔</li>
           <li><strong>پڑوسی رنگ ادھار لیں (سیکنڈری ڈومیننٹ):</strong> C میجر میں G سے پہلے ایک قدم دائیں سے F♯ لیں تو Dm روشن <strong>D7 (V/V)</strong> بن جاتا ہے!</li>
           <li><strong>گرم بمقابلہ روشن رخ:</strong> بائیں جانب سفر (<code>I → IV → ♭VII</code>) سول فل اور پُرسکون، جبکہ دائیں چڑھاؤ (<code>I → V → V/V</code>) روشن اور جوش بھرا لگتا ہے۔</li>
         </ul>

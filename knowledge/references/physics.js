@@ -2396,7 +2396,7 @@ registerRenderers("physics", {
         </div>
         <div class="physics-fact-chip">
           <strong>مِڈز اور گرمائش (250 Hz – 2 kHz)</strong>
-          <span>آواز، پیانو کی گہرائی اور گٹار کارڈز۔ اس حصے میں بہت زیادہ بھیڑ آواز کو «ڈبے جیسا» بنا دیتی ہے۔</span>
+          <span>آواز، پیانو کی گہرائی اور گٹار کورڈز۔ اس حصے میں بہت زیادہ بھیڑ آواز کو «ڈبے جیسا» بنا دیتی ہے۔</span>
         </div>
         <div class="physics-fact-chip">
           <strong>وضاحت اور کاٹ (2 – 6 kHz)</strong>
@@ -2458,7 +2458,7 @@ registerRenderers("physics", {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <p class="k-meta-text"><strong>میجر اتنا فطری کیوں لگتا ہے:</strong> اجزاء <strong>4 : 5 : 6</strong> نیچے ہی خود بخود ایک روشن میجر کارڈ بنا دیتے ہیں، جبکہ خالص مائنر کارڈ بہت اوپر <strong>10 : 12 : 15</strong> پر ملتا ہے!</p>
+        <p class="k-meta-text"><strong>میجر اتنا فطری کیوں لگتا ہے:</strong> اجزاء <strong>4 : 5 : 6</strong> نیچے ہی خود بخود ایک روشن میجر کورڈ بنا دیتے ہیں، جبکہ خالص مائنر کورڈ بہت اوپر <strong>10 : 12 : 15</strong> پر ملتا ہے!</p>
       </div>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_UR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ مکمل سلسلہ (1–12)</button>

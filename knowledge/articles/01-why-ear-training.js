@@ -83,7 +83,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Fortgeschrittene &amp; Prüfungsvorbereitung</h5>
-            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Solfège-Modul trainierst du gezielt auch anspruchsvolles Material.</p>
+            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Bereich Solfège trainierst du gezielt auch anspruchsvolles Material.</p>
           </div>
         </div>
 
@@ -629,7 +629,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>نغمہ نگار، بیٹ میکرز اور پروڈیوسرز</h5>
-            <p>DAW میں کارڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
+            <p>DAW میں کورڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>ماہر موسیقار اور امتحان کی تیاری</h5>
@@ -639,13 +639,13 @@ registerArticle({
 
         <h3>سب سے بڑا بھرم: کیا «Perfect Pitch» ضروری ہے؟</h3>
         <p>
-          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کارڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
+          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کورڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
         </p>
 
         <div class="article-highlight-box">
           <h4>فوری ثبوت: آپ کا کان پہلے سے سیاق سمجھتا ہے</h4>
           <p>چاہے کلید C میجر ہو یا F میجر، جیسے ہی کلید قائم ہوتی ہے، آپ کا کان خود بخود ڈومیننٹ (<strong>V</strong>) کی تڑپ اور ٹانک (<strong>I</strong>) پر گھر لوٹنے کا سکون محسوس کر لیتا ہے:</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈنس سنیں (I – IV – V7 – I)</button>
         </div>
 
         <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>

@@ -4256,12 +4256,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       shortLabel: tr("Wissen: Akkorde", "Theory: Chords", {
         fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi", nl: "Theorie: Akkoorden", no: "Teori: Akkorder",
         pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
-        ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات", sv: "Kunskap: Ackord"
+        ur: "تھیوری: کورڈز", ar: "النظرية: التآلفات", sv: "Kunskap: Ackord"
       }),
       openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
         fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →", nl: "Theoriemodule: Akkoorden openen →", no: "Åpne kunnskapsmodul: Akkorder →",
         pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
-        ur: "کارڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →"
+        ur: "کورڈز گائیڈ کھولیں ←", ar: "فتح مرجع التآلفات ←", sv: "Öppna kunskapsdelen Ackord →"
       })
     },
     cadence: {
@@ -4269,12 +4269,12 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
       shortLabel: tr("Wissen: Kadenzen", "Theory: Cadences", {
         fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze", nl: "Theorie: Cadensen", no: "Teori: Kadenser",
         pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
-        ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات", sv: "Kunskap: Kadenser"
+        ur: "تھیوری: کیڈنسز", ar: "النظرية: القفلات", sv: "Kunskap: Kadenser"
       }),
       openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
         fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →", nl: "Theoriemodule: Cadensen openen →", no: "Åpne kunnskapsmodul: Kadenser →",
         pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
-        ur: "کیڈینسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →"
+        ur: "کیڈنسز گائیڈ کھولیں ←", ar: "فتح مرجع القفلات ←", sv: "Öppna kunskapsdelen Kadenser →"
       })
     },
     solfege: {

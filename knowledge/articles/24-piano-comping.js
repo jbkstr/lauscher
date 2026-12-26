@@ -1896,7 +1896,7 @@ registerArticle({
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-tool="piano-guide">ٹول: پیانو کی بورڈ →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">تھیوری: گانا اور بجانا →</button>
-          <button type="button" class="btn-tool" data-open-article-link="art-4chords">مضمون: 4 کارڈز کا حیرت انگیز راز →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">مضمون: 4 کورڈز کا حیرت انگیز راز →</button>
         </div>
       </div>
     `,

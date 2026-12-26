@@ -1407,7 +1407,7 @@ registerArticle({
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">7°</span>
-            <span class="nns-legend-desc">دائرہ = ڈمنشڈ ٹرائی ایڈ</span>
+            <span class="nns-legend-desc">دائرہ = ڈمنشڈ ٹرائڈ</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">^ / &lt;</span>

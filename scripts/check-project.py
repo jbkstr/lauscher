@@ -613,13 +613,15 @@ def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
 
 
 def check_glossary(root: Path, errors: list[str], warnings: list[str], allow_missing_targets: bool = False) -> Optional[dict]:
-    """Prüft i18n/glossary.json auf Struktur, Vollständigkeit aller aktiven Sprachen und Widerspruchsfreiheit."""
+    """Prüft i18n/glossary.json (Struktur, Vollständigkeit, Widersprüche) und gleicht die App-Texte damit ab (Hinweise)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import glossary  # noqa: E402 (liegt neben diesem Skript)
 
     g_errors, g_warnings, stats = glossary.validate_glossary(root, allow_missing_targets=allow_missing_targets)
     errors.extend(g_errors)
     warnings.extend(g_warnings)
+    if not g_errors:
+        warnings.extend(f"Glossar-Abgleich: {finding}" for finding in glossary.audit_app_texts(root))
     return stats
 
 

@@ -935,7 +935,7 @@ registerRenderers("modes", {
           <p>${m.usage}</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-mode-scale="${m.id}">▶ اسکیل (${m.rootLabel})</button>
-            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کارڈ لوپ: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کورڈ لوپ: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}
@@ -949,7 +949,7 @@ registerRenderers("modes", {
       <h4>موڈل موسیقی لکھتے ہوئے واپس میجر میں پھسلنے سے کیسے بچیں</h4>
       <ul class="k-physics-list">
         <li><strong>اصل کلید کے ٹرائی ٹون سے بچیں:</strong> سفید کنجیوں میں <code>F</code> اور <code>B</code> مل کر G7 کا ٹرائی ٹون بناتے ہیں جو کان کو واپس C کی طرف کھینچتا ہے۔ D ڈورین میں G7 → C بجانے سے گریز کریں۔</li>
-        <li><strong>دو کارڈز کے موڈل لوپس استعمال کریں:</strong> طویل کارڈ سلسلوں کے بجائے ٹانک اور اس پڑوسی کارڈ پر جھولیں جو <strong>امتیازی سُر</strong> چمکائے (مثلاً C ڈورین میں <code>Cm – F</code> روشن <code>A</code> ابھارتا ہے)۔</li>
+        <li><strong>دو کورڈز کے موڈل لوپس استعمال کریں:</strong> طویل کورڈ سلسلوں کے بجائے ٹانک اور اس پڑوسی کورڈ پر جھولیں جو <strong>امتیازی سُر</strong> چمکائے (مثلاً C ڈورین میں <code>Cm – F</code> روشن <code>A</code> ابھارتا ہے)۔</li>
         <li><strong>باس ڈرون (تانپورہ انداز) قائم کریں:</strong> جڑ + ففتھ کا مستقل ڈرون بجانے سے موڈ کا گھر مضبوط رہتا ہے اور ہر امتیازی سُر چمک اٹھتا ہے۔</li>
       </ul>
     </article>

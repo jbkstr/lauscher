@@ -214,7 +214,7 @@ registerColocatedTables({
       no: { label: "Akkorder & harmoni", hint: "Skjerp kadenser og akkordfarger" },
       pl: { label: "Akordy i harmonia", hint: "Pewniejsze rozpoznawanie kadencji i akordów" },
       uk: { label: "Акорди та гармонія", hint: "Впевненіше розпізнавати каданси й акорди" },
-      ur: { label: "کارڈز اور ہارمونی", hint: "کیڈینسز اور کارڈز کے رنگ نکھاریں" },
+      ur: { label: "کورڈز اور ہارمونی", hint: "کیڈنسز اور کورڈز کے رنگ نکھاریں" },
       tr: { label: "Akor ve Armoni", hint: "Kadansları ve akor renklerini keskinleştir" },
       ar: { label: "التآلفات والهارموني", hint: "صقل القفلات الموسيقية وألوان التآلفات" },
       sv: { label: "Ackord och harmoni", hint: "Skärp kadenser och ackordfärger" }
@@ -329,7 +329,7 @@ registerColocatedTables({
       pl: "Tabulatura • Akordy w tabulaturze",
       tr: "Tablatür • Tabda Akorlar",
       uk: "Табулатура • Акорди в табулатурі",
-      ur: "ٹیبلیچر • ٹیب میں کارڈز",
+      ur: "ٹیبلیچر • ٹیب میں کورڈز",
       ar: "تابلاتشر • التآلفات في التابلاتشر",
       sv: "Tabulatur • Ackord i tabbar"
     },
@@ -486,7 +486,7 @@ registerColocatedTables({
       no: "Kadenser",
       pl: "Kadencje",
       uk: "Каданси",
-      ur: "کیڈینسز",
+      ur: "کیڈنسز",
       tr: "Kadanslar",
       ar: "القفلات الموسيقية",
       sv: "Kadenser"
@@ -500,7 +500,7 @@ registerColocatedTables({
       no: "Kadenser (moll)",
       pl: "Kadencje (moll)",
       uk: "Каданси (мінор)",
-      ur: "کیڈینسز (مائنر)",
+      ur: "کیڈنسز (مائنر)",
       tr: "Kadanslar (Minör)",
       ar: "القفلات الموسيقية (الصغير)",
       sv: "Kadenser (moll)"
@@ -612,7 +612,7 @@ registerColocatedTables({
       no: "Akkorder (arpeggio ↗)",
       pl: "Akordy (Arpeggio ↗)",
       uk: "Акорди (Арпеджіо ↗)",
-      ur: "کارڈز (آرپیجیو ↗)",
+      ur: "کورڈز (آرپیجیو ↗)",
       tr: "Akorlar (Arpej ↗)",
       ar: "التآلفات (أربيجيو ↗)",
       sv: "Ackord (arpeggio ↗)"
@@ -626,7 +626,7 @@ registerColocatedTables({
       no: "Akkorder (arpeggio ↘)",
       pl: "Akordy (Arpeggio ↘)",
       uk: "Акорди (Арпеджіо ↘)",
-      ur: "کارڈز (آرپیجیو ↘)",
+      ur: "کورڈز (آرپیجیو ↘)",
       tr: "Akorlar (Arpej ↘)",
       ar: "التآلفات (أربيجيو ↘)",
       sv: "Ackord (arpeggio ↘)"
@@ -640,7 +640,7 @@ registerColocatedTables({
       no: "Akkorder (samtidig)",
       pl: "Akordy (Jednoczesne)",
       uk: "Акорди (Одночасні)",
-      ur: "کارڈز (بیک وقت)",
+      ur: "کورڈز (بیک وقت)",
       tr: "Akorlar (Eş Zamanlı)",
       ar: "التآلفات (متزامنة)",
       sv: "Ackord (samtidigt)"
@@ -654,7 +654,7 @@ registerColocatedTables({
       no: "Akkordomvendinger",
       pl: "Przewroty akordów",
       uk: "Обернення акордів",
-      ur: "کارڈ انورژنز",
+      ur: "کورڈ انورژنز",
       tr: "Akor Çevrimleri",
       ar: "انقلابات التآلفات",
       sv: "Ackordomvändningar"
@@ -668,7 +668,7 @@ registerColocatedTables({
       no: "Akkordtype + omvending",
       pl: "Rodzaj akordu + przewrót",
       uk: "Тип акорду + обернення",
-      ur: "کارڈ کی قسم + اُلٹاؤ",
+      ur: "کورڈ کی قسم + اُلٹاؤ",
       tr: "Akor türü + çevrim",
       ar: "نوع التآلف + الانقلاب",
       sv: "Ackordtyp + omvändning"
@@ -850,7 +850,7 @@ registerColocatedTables({
       no: "Modi • Modale akkordrekker",
       pl: "Tryby • Kadencje modalne",
       uk: "Лади • Модальні звороти",
-      ur: "موڈز • موڈل کارڈ لوپس",
+      ur: "موڈز • موڈل کورڈ لوپس",
       tr: "Modlar • Modal Akor Döngüleri",
       ar: "الأنماط • دورات التآلفات النمطية",
       sv: "Modus • Modala ackordslingor"
@@ -1144,7 +1144,7 @@ registerColocatedTables({
       no: "Notasjon • Les akkorder",
       pl: "Nuty • Czytanie akordów",
       uk: "Нотопис • Читання акордів",
-      ur: "نوٹیشن • کارڈز پڑھنا",
+      ur: "نوٹیشن • کورڈز پڑھنا",
       tr: "Nota • Akor Okuma",
       ar: "التدوين • قراءة التآلفات",
       sv: "Notation • Läsa ackord"
@@ -1981,7 +1981,7 @@ registerColocatedTables({
       nl: {"label":"Dominant eerste omkering","short":"Leidtoon in de bas"},
       no: { label: "Dominant 1. omvending", short: "Ledetone i bassen" },
       pl: { label: "Dominanta w pierwszym przewrocie", short: "Prowadzący w basie" },
-      uk: { label: "Домінантовий секстакорд", short: "Вступний тон у басу" },
+      uk: { label: "Домінантовий секстакорд", short: "Ввідний тон у басу" },
       ur: { label: "ڈومیننٹ پہلا اُلٹاؤ", short: "باس میں لیڈنگ ٹون" },
       tr: { label: "Dominant birinci çevrim", short: "Basta yeden" },
       ar: { label: "المسيطر في الانقلاب الأول", short: "الحساسة في الباص" },
@@ -3761,7 +3761,7 @@ registerColocatedTables({
       no: { "1": "4 standard akkordrekker", "2": "Alle 6 modale akkordrekker" },
       pl: { "1": "4 główne zwroty", "2": "Wszystkie 6 zwrotów modalnych" },
       uk: { "1": "4 основні звороти", "2": "Усі 6 модальних зворотів" },
-      ur: { "1": "4 معیاری کارڈ لوپس", "2": "تمام 6 موڈل کارڈ لوپس" },
+      ur: { "1": "4 معیاری کورڈ لوپس", "2": "تمام 6 موڈل کورڈ لوپس" },
       tr: { "1": "4 Standart Akor Döngüsü", "2": "6 Modal Akor Döngüsünün Tümü" },
       ar: { "1": "4 دورات تآلفات قياسية", "2": "جميع الدورات النمطية الـ 6" },
       sv: { "1": "4 vanliga ackordslingor", "2": "Alla 6 modala ackordslingor" }

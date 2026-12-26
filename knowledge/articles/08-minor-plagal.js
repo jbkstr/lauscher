@@ -363,7 +363,7 @@ registerArticle({
     ur: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">ہارمونک رنگت</span>
-        <h2>پاپ موسیقی کا سب سے دل گداز کارڈ موڑ؟</h2>
+        <h2>پاپ موسیقی کا سب سے دل گداز کورڈ موڑ؟</h2>
         <p class="article-lead">
           تصور کریں دھوپ بھرا دوپہر (میجر ٹانک <strong>I</strong>)، سامنے ایک روشن بادل آتا ہے (سب ڈومیننٹ <strong>IV</strong>) — اور لمحہ بھر کو روشنی سنہری یادوں میں بدل کر دوبارہ دھوپ لوٹ آتی ہے۔
         </p>

@@ -63,7 +63,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "pl": "Także w molu Do pozostaje toniką, do której wszystko wraca. Akord molowy Do – Me – Sol barwi ten dom ciemniej i poważniej niż w durze.",
       "tr": "Minörde de Do her şeyin geri döndüğü tonik olarak kalır. Do – Me – Sol minör akoru bu yuvayı majöre göre daha koyu ve ciddi renklendirir.",
       "uk": "І в мінорі Do лишається тонікою, до якої все повертається. Мінорний акорд Do – Me – Sol забарвлює цей дім темніше й серйозніше, ніж у мажорі.",
-      "ur": "مائنر میں بھی Do وہ بنیادی سُر رہتا ہے جس پر سب کچھ لوٹتا ہے۔ مائنر کارڈ Do – Me – Sol اس گھر کو میجر کے مقابلے میں زیادہ گہرا اور سنجیدہ رنگ دیتا ہے۔",
+      "ur": "مائنر میں بھی Do وہ بنیادی سُر رہتا ہے جس پر سب کچھ لوٹتا ہے۔ مائنر کورڈ Do – Me – Sol اس گھر کو میجر کے مقابلے میں زیادہ گہرا اور سنجیدہ رنگ دیتا ہے۔",
       "ar": "في السلم الصغير أيضًا يبقى Do هو القرار الذي يعود إليه كل شيء. يلوّن الكورد الصغير Do – Me – Sol هذا البيت بلون أغمق وأكثر جدية من السلم الكبير.",
       sv: "Även i moll är Do grundtonen som allt faller tillbaka till. Molltreklangen Do – Me – Sol färgar hemmet mörkare och allvarligare än i dur."
     })
@@ -443,7 +443,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "no": "Myk, modal, uten ledetonepress",
       "pl": "Miękki, modalny, bez napięcia dźwięku prowadzącego",
       "tr": "Yumuşak, modal, yeden baskısı yok",
-      "uk": "М’який, модальний, без тиску вступного тону",
+      "uk": "М’який, модальний, без тиску ввідного тону",
       "ur": "نرم، موڈل، لیڈنگ ٹون کے دباؤ کے بغیر",
       "ar": "ناعم، مقامي، بلا ضغط الحساسة",
       sv: "Mjuk, modal, utan ledtonens tryck"
@@ -459,7 +459,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "pl": "Te leży cały ton pod górnym Do, więc ciągnie znacznie słabiej niż Ti w durze. Dla mocnego zakończenia mol harmoniczny podwyższa ten stopień z powrotem do Ti – słyszysz go w durowym akordzie V kadencji.",
       "tr": "Te, tiz Do’nun bir tam ses altındadır ve bu yüzden majördeki Ti’den çok daha az iter. Güçlü bir bitiş için armonik minör bu dereceyi yeniden Ti’ye yükseltir – onu kadanstaki majör V akorunda duyarsın.",
       "uk": "Te лежить на цілий тон нижче за верхнє Do, тому тягне значно слабше, ніж Ti у мажорі. Для сильного завершення гармонічний мінор знову підвищує цей ступінь до Ti — його чути в мажорному акорді V каденції.",
-      "ur": "Te اونچے Do سے ایک پورا سُر نیچے ہے، اس لیے یہ میجر کے Ti سے کہیں کم دھکیلتا ہے۔ مضبوط اختتام کے لیے ہارمونک مائنر اسے دوبارہ Ti بنا دیتا ہے – یہ آپ کیڈینس کے میجر V کارڈ میں سنتے ہیں۔",
+      "ur": "Te اونچے Do سے ایک پورا سُر نیچے ہے، اس لیے یہ میجر کے Ti سے کہیں کم دھکیلتا ہے۔ مضبوط اختتام کے لیے ہارمونک مائنر اسے دوبارہ Ti بنا دیتا ہے – یہ آپ کیڈنس کے میجر V کورڈ میں سنتے ہیں۔",
       "ar": "تقع Te على بُعد درجة كاملة تحت Do العالية، لذا تدفع أقل بكثير من Ti في السلم الكبير. ولختام قوي يرفع السلم الصغير الهارموني هذه الدرجة مجددًا إلى Ti – تسمعها في كورد V الكبير ضمن التتابع.",
       sv: "Te ligger en helton under höga Do och trycker därför på mycket mindre än Ti i dur. För ett starkt slut höjer harmonisk moll steget till Ti. Det hör du i kadensens V-ackord i dur."
     })

@@ -1240,7 +1240,7 @@ registerArticle({
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
-            <div class="spectrum-sub">آکٹیو (2:1)، پرفیکٹ ففتھ (3:2) اور پرفیکٹ فورتھ (4:3): اتنے صاف کہ گویا ایک آواز بن جائیں — پاور کارڈز، ڈرون اور مضبوط اختتام کے لیے بہترین۔</div>
+            <div class="spectrum-sub">آکٹیو (2:1)، پرفیکٹ ففتھ (3:2) اور پرفیکٹ فورتھ (4:3): اتنے صاف کہ گویا ایک آواز بن جائیں — پاور کورڈز، ڈرون اور مضبوط اختتام کے لیے بہترین۔</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="P8">▶ آکٹیو (2:1)</button>
               <button class="btn-tool" data-play-interval-harm="P5">▶ ففتھ (3:2)</button>
@@ -1268,7 +1268,7 @@ registerArticle({
               <span>9:8 · 16:9</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
-            <div class="spectrum-sub">میجر سیکنڈ اور مائنر سیونتھ ہلکی حرکت دیتے ہیں — بلوز، آر اینڈ بی اور جاز سیونتھ کارڈز کی جان۔</div>
+            <div class="spectrum-sub">میجر سیکنڈ اور مائنر سیونتھ ہلکی حرکت دیتے ہیں — بلوز، آر اینڈ بی اور جاز سیونتھ کورڈز کی جان۔</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="M2">▶ میجر 2nd (9:8)</button>
               <button class="btn-tool" data-play-interval-harm="m7">▶ مائنر 7th (16:9)</button>
@@ -1314,7 +1314,7 @@ registerArticle({
 
         <h3>3. سیاق کا جادو: رگڑ سے چمک تک</h3>
         <p>
-          کوئی سُر چبھے گا یا دل موہ لے گا، اس کا دارومدار اتنا ہی ہارمونک سیاق پر بھی ہوتا ہے جتنا فزکس پر۔ دو نوٹس اکیلے سنیں، پھر پورے کارڈ کے اندر:
+          کوئی سُر چبھے گا یا دل موہ لے گا، اس کا دارومدار اتنا ہی ہارمونک سیاق پر بھی ہوتا ہے جتنا فزکس پر۔ دو نوٹس اکیلے سنیں، پھر پورے کورڈ کے اندر:
         </p>
 
         <div class="article-highlight-box">

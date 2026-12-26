@@ -126,7 +126,7 @@ registerRenderers("vocals", {
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stimmaufbau (Bass → Sopran)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Voller SATB-Chorklang</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Modul „Singen“ öffnen</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Bereich „Singen“ öffnen</button>
       </div>
     </article>
   `;
@@ -1322,7 +1322,7 @@ registerRenderers("vocals", {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کارڈ سنیں</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کورڈ سنیں</button>
       </div>
     </article>
 
@@ -1385,7 +1385,7 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>باس (B) • رینج E2–E4</strong>
-          سب سے گہری مردانہ آواز اور کورس کا صوتی لنگر۔ باس کارڈ کی جڑ قائم کرتا ہے — باس سُر میں جمتے ہی پورا کارڈ کھل اٹھتا ہے۔
+          سب سے گہری مردانہ آواز اور کورس کا صوتی لنگر۔ باس کورڈ کی جڑ قائم کرتا ہے — باس سُر میں جمتے ہی پورا کورڈ کھل اٹھتا ہے۔
         </div>
         <div class="physics-fact-item">
           <strong>میزو سوپرانو، بیریٹون اور کاؤنٹر ٹینر</strong>
@@ -1412,10 +1412,10 @@ registerRenderers("vocals", {
       </div>
       <h4>بغیر ساز کے کورس پیانو سے زیادہ خالص کیوں سنائی دے سکتا ہے</h4>
       <p>پیانو <strong>12-ٹون مساوی تقسیم</strong> پر ٹیون ہوتے ہیں: ان کے میجر تھرڈز تقریباً 14 سینٹ تیز ہوتے ہیں تاکہ بارہوں کلیدیں بج سکیں۔ گلوکار مقررہ فریٹس یا ہتھوڑیوں کے پابند نہیں ہوتے۔</p>
-      <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کارڈ یکدم روشن ہو اٹھتا ہے!</p>
+      <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کورڈ یکدم روشن ہو اٹھتا ہے!</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ ایک ایک آواز جوڑیں (باس ← سوپ)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کارڈ</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کورڈ</button>
         <button class="btn-tool" data-open-warmup="true">▶ 5 منٹ ووکل وارم اپ کھولیں</button>
       </div>
     </article>
@@ -1658,7 +1658,7 @@ registerRenderers("vocals", {
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Bygg stämmorna (bas → sopran)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB-körklang</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Öppna modulen ”Sång”</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Öppna avsnittet ”Sång”</button>
       </div>
     </article>
   `;

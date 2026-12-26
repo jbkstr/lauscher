@@ -537,7 +537,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>3. غلطیاں:</strong> آپ کو معلوم ہوتا ہے کہ آپ کا انتخاب کس علامت کا ہے، اور آپ دوبارہ کوشش کر سکتے ہیں۔ دونوں بعد میں پھر آتی ہیں۔</li>
       </ul>
 
-      <h3>درجہ 1: بنیادی علامتیں</h3>
+      <h3>لیول 1: بنیادی علامتیں</h3>
       <ul class="article-steps-list">
         <li><strong>کھلا تار</strong> <code>0</code>: آپ تار کو دبائے بغیر بجاتے ہیں۔</li>
         <li><strong>دبا ہوا سُر</strong> <code>x</code>: گردن والا ہاتھ تار کو صرف چھوتا ہے۔ صاف سُر کے بجائے ٹک کی آواز آتی ہے۔</li>
@@ -549,7 +549,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>وائبریٹو</strong> <code>7~</code>: دبانے والی انگلی تار کو ہلکا سا ہلاتی ہے اور سُر لہراتا ہے۔</li>
       </ul>
 
-      <h3>درجہ 2: مزید علامتیں</h3>
+      <h3>لیول 2: مزید علامتیں</h3>
       <ul class="article-steps-list">
         <li><strong>آدھے سُر کا bend</strong> <code>7b8</code>: تیر پر ½ لکھا ہوتا ہے۔ آپ سُر کو ایک سیمی ٹون اونچا کرتے ہیں، یعنی ایک فریٹ جتنا۔</li>
         <li><strong>پورے سُر کا bend</strong> <code>7b9</code>: تیر پر «full» لکھا ہوتا ہے۔ آپ سُر کو ایک پورا ٹون اونچا کرتے ہیں، یعنی دو فریٹ جتنا۔</li>
@@ -564,7 +564,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>قوسین میں عدد</strong> <code>(5)</code>: سُر صرف بجتا رہتا ہے، یا آپ اسے ہلکا بجاتے ہیں۔ کیا مراد ہے، یہ علامتوں کی وضاحت میں لکھا ہوتا ہے۔</li>
       </ul>
 
-      <h3>درجہ 3: سُن کر</h3>
+      <h3>لیول 3: سُن کر</h3>
       <ul class="article-steps-list">
         <li><strong>سنیں:</strong> اس بار آپ تکنیک سنتے ہیں اور درست علامت ڈھونڈتے ہیں۔ چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔</li>
         <li><strong>دو سُر:</strong> Hammer-on میں دوسرا سُر بغیر چھیڑے اوپر چھلانگ لگاتا ہے، slide میں فریٹ بہ فریٹ پھسلتا ہے، اور bend میں بغیر سیڑھیوں کے ہموار اوپر جاتا ہے۔</li>

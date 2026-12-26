@@ -22,17 +22,10 @@ def extract(cards, root=ROOT):
          "translations": dict.fromkeys(card.missing(), "")}
         for key, card in cards.items()
     ]}
-    if cards and glossary.glossary_path(root).is_file():
-        missing_langs = []
-        for card in cards.values():
-            for lang in card.missing():
-                if lang not in missing_langs:
-                    missing_langs.append(lang)
-        if missing_langs:
-            try:
-                payload["glossary"] = glossary.subset_for_languages(glossary.load_glossary(root), missing_langs)
-            except (OSError, ValueError):
-                pass
+    excerpt = glossary.glossary_for_batch(
+        root, [lang for card in cards.values() for lang in card.missing()], [card.values["de"] for card in cards.values()])
+    if excerpt:
+        payload["glossary"] = excerpt
     return payload
 
 

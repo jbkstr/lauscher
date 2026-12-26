@@ -122,7 +122,7 @@ registerRenderers("singAndPlay", {
           Oft stolpert man nicht am Takt <em>in</em> einer Zeile, sondern vor dem Einsatz der nächsten. Plane eine bewusste Viertel-Atmungs-Pause vor dem Refrain ein, während das Instrument sicher weiterträgt.
         </div>
       </div>
-      <p class="k-tip"><strong>Lauscher-Tipp für zwischendurch:</strong> Kombiniere in Lauscher das Modul <strong>Solfège</strong> oder <strong>Melodien</strong> bewusst damit, den gesuchten Zielton zuerst laut zu singen, bevor du tippst – so verknüpfen Ohr, Stimme und Griff direkt im Alltag.</p>
+      <p class="k-tip"><strong>Lauscher-Tipp für zwischendurch:</strong> Kombiniere in Lauscher den Bereich <strong>Solfège</strong> oder <strong>Melodien</strong> bewusst damit, den gesuchten Zielton zuerst laut zu singen, bevor du tippst – so verknüpfen Ohr, Stimme und Griff direkt im Alltag.</p>
     </article>
   `;
 },
@@ -1251,7 +1251,7 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>بیک وقت گانا اور بجانا شروع میں اتنا مشکل کیوں لگتا ہے</h4>
       <p>
-        جس لمحے آپ ساتھ گاتے اور بجاتے ہیں، دو بالکل الگ نظام ایک ہی وقت میں کام مانگتے ہیں: آپ کے <strong>ہاتھ</strong> (کارڈز، اسٹرمنگ، پٹّیاں) اور آپ کی <strong>آواز</strong> (سانس، سُر، بول)۔ انسانی دماغ ایک وقت میں دو <em>نئے</em> پیٹرنز کو باریکی سے نہیں سنبھال سکتا۔
+        جس لمحے آپ ساتھ گاتے اور بجاتے ہیں، دو بالکل الگ نظام ایک ہی وقت میں کام مانگتے ہیں: آپ کے <strong>ہاتھ</strong> (کورڈز، اسٹرمنگ، پٹّیاں) اور آپ کی <strong>آواز</strong> (سانس، سُر، بول)۔ انسانی دماغ ایک وقت میں دو <em>نئے</em> پیٹرنز کو باریکی سے نہیں سنبھال سکتا۔
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -1283,10 +1283,10 @@ registerRenderers("singAndPlay", {
         ہر بار شروع سے بجا کر اسی مشکل مقام پر اٹکنے کے بجائے مشق کو ان پانچ مختصر مرحلوں میں بانٹیں:
       </p>
       <ul class="article-steps-list">
-        <li><strong>1. گفتگو کا امتحان (ہاتھ خودکار بنائیں):</strong> 1–2 منٹ صرف کارڈ پیٹرن بجائیں جب تک آپ اوپر باآسانی 20 تک گن سکیں یا بات کر سکیں۔</li>
-        <li><strong>2. بول تال میں بولیں:</strong> کارڈز بجاتے ہوئے دھن کے بجائے صرف بول <strong>عین تال میں</strong> ایک سُر پر پڑھیں تاکہ پتا چلے کون سا لفظ کس بیٹ پر آتا ہے۔</li>
+        <li><strong>1. گفتگو کا امتحان (ہاتھ خودکار بنائیں):</strong> 1–2 منٹ صرف کورڈ پیٹرن بجائیں جب تک آپ اوپر باآسانی 20 تک گن سکیں یا بات کر سکیں۔</li>
+        <li><strong>2. بول تال میں بولیں:</strong> کورڈز بجاتے ہوئے دھن کے بجائے صرف بول <strong>عین تال میں</strong> ایک سُر پر پڑھیں تاکہ پتا چلے کون سا لفظ کس بیٹ پر آتا ہے۔</li>
         <li><strong>3. ملاپ کے نشانی نقاط لگائیں:</strong> خاص جگہیں طے کریں مثلاً <em>«اس لفظ پر انگوٹھے کی باس ضرب آتی ہے»</em> — دماغ ٹھوس نشانوں پر فوراً توازن پکڑ لیتا ہے!</li>
-        <li><strong>4. کارڈ سادہ کر کے 1–2 بار لوپ کریں:</strong> پہلے صرف <strong>بیٹ 1 پر ایک بار کارڈ</strong> بجائیں اور اوپر کھل کر گائیں، پھر آہستہ آہستہ پورا پیٹرن لوٹائیں۔</li>
+        <li><strong>4. کورڈ سادہ کر کے 1–2 بار لوپ کریں:</strong> پہلے صرف <strong>بیٹ 1 پر ایک بار کورڈ</strong> بجائیں اور اوپر کھل کر گائیں، پھر آہستہ آہستہ پورا پیٹرن لوٹائیں۔</li>
         <li><strong>5. سلو موشن (60%) اور «خاموش گائیکی»:</strong> رفتار تقریباً آدھی کر دیں اور مشکل آغاز پر پہلے دل میں دھن دہراتے ہوئے بجائیں۔</li>
       </ul>
     </article>
@@ -1299,7 +1299,7 @@ registerRenderers("singAndPlay", {
       <h4>ہم آہنگی اور خود مختاری کی 6 خاص مشقیں</h4>
       <ul class="k-physics-list">
         <li><strong>مشق 1 – گنگناتے ہوئے بات اور گنتی:</strong> ہموار <code>I – V – vi – IV</code> بجاتے ہوئے 20 سے 1 الٹی گنتی کریں اور گروو بالکل نہ ڈگمگائے۔</li>
-        <li><strong>مشق 2 – بیٹ 1 ڈائمنڈ لنگر:</strong> ہر بار کی صرف پہلی بیٹ پر کارڈ چھیڑ کر گونجنے دیں اور اوپر پورا شعر گائیں۔</li>
+        <li><strong>مشق 2 – بیٹ 1 ڈائمنڈ لنگر:</strong> ہر بار کی صرف پہلی بیٹ پر کورڈ چھیڑ کر گونجنے دیں اور اوپر پورا شعر گائیں۔</li>
         <li><strong>مشق 3 – پیڈل ڈرون ٹیوننگ:</strong> ساز پر کھلا جڑ + ففتھ (<code>C3 + G3</code>) چلائیں اور اوپر راگ/انٹرولز گائیں۔</li>
         <li><strong>مشق 4 – 4-اور (Offbeat) پیش قدمی:</strong> گائیکی اکثر آدھی بیٹ <em>پہلے</em> (<code>4-اور</code> پر) داخل ہوتی ہے جبکہ ہاتھ بیٹ 1 پر بدلتے ہیں۔</li>
         <li><strong>مشق 5 – چلتا باس بمقابلہ ٹھہرا سُر:</strong> باس <code>C – F – G – C</code> چلائیں جبکہ آواز ایک ہی سُر <code>G</code> تھامے رکھے۔</li>
@@ -1326,7 +1326,7 @@ registerRenderers("singAndPlay", {
         </div>
         <div class="physics-fact-item">
           <strong>پیانو: ایک وقت میں ایک تہہ</strong>
-          پہلے صرف <em>بائیں ہاتھ کی جڑ بیٹ 1 پر + گانا</em>، پھر دائیں ہاتھ کے سادہ کارڈز، اور سب سے آخر میں باریک سجاوٹ شامل کریں۔
+          پہلے صرف <em>بائیں ہاتھ کی جڑ بیٹ 1 پر + گانا</em>، پھر دائیں ہاتھ کے سادہ کورڈز، اور سب سے آخر میں باریک سجاوٹ شامل کریں۔
         </div>
         <div class="physics-fact-item">
           <strong>آرام دہ رینج کے لیے ٹرانسپوز کریں</strong>

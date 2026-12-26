@@ -382,7 +382,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ur: `
       <h3>دھنیں سن کر حل کرنا</h3>
       <ul class="article-steps-list">
-        <li><strong>1. کیڈینس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
+        <li><strong>1. کیڈنس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
         <li><strong>2. قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (سادہ ہاف نوٹس)۔</li>
         <li><strong>3. اسٹاف پر قدم بہ قدم دریافت:</strong> ہر نوٹ حل ہونے پر اس کا نام (<code>Do–Ti</code> یا درجہ نمبر <code>1–7</code>) نیچے ظاہر ہوتا اور اگلا سوالیہ نشان فعال ہو جاتا ہے۔</li>
         <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
@@ -390,7 +390,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
 
       <h3>لیولز، کلیدیں اور کنٹرولز</h3>
       <ul class="article-steps-list">
-        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کارڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
+        <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کورڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 2 – Sol–Do:</strong> بالائی حصے (<code>Sol, La, Ti, Do</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 3 – مکمل کلید:</strong> تمام سات درجات (<code>Do</code> تا <code>Do</code>)۔</li>
         <li><strong>لیول 4 – ہارمونک مائنر:</strong> مائنر اسکیل، بلند کیے گئے لیڈنگ ٹون (<code>Ti</code>) کے ساتھ۔</li>

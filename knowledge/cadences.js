@@ -16,7 +16,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Klasyczna kadencja doskonała",
       "tr": "Klasik tam (otantik) kadans",
       "uk": "Класичний автентичний каданс",
-      "ur": "کلاسیکی مستند کیڈینس (Authentic)",
+      "ur": "کلاسیکی مستند کیڈنس (Authentic)",
       "ar": "القفلة الأصيلة الكلاسيكية",
       sv: "Den klassiska helkadensen"
     }),
@@ -130,7 +130,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Kadencja plagalna (Zakończenie „Amen”)",
       "tr": "Plagal («Amin») kadansı",
       "uk": "Плагальний каданс («Амінь»-завершення)",
-      "ur": "پلیگل کیڈینس («آمین» اختتام)",
+      "ur": "پلیگل کیڈنس («آمین» اختتام)",
       "ar": "القفلة البلاغالية (نهاية «آمين»)",
       sv: "Plagalkadensen (”Amen-slutet”)"
     }),
@@ -163,7 +163,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "W przeciwieństwie do napiętej Dominanty (**V**), akord **IV** nie ma ostrego dźwięku prowadzącego do prymy. Dlatego przejście **IV → I** nie wpada dramatycznie do celu, lecz miękko opada w spokój — klasyczne chóralne „Amen”.",
       "tr": "Gergin dominantın (**V**) aksine **IV** akorunda toniği sertçe talep eden bir yeden ses bulunmaz. Bu yüzden **IV → I** vurmaz; ilahilerdeki ünlü «Amin» kapanışı gibi sıcak ve yumuşak bir biçimde yerine oturur.",
       "uk": "На відміну від напруженої Домінанти (**V**), акорд **IV** не має гострого ввідного тону, що рветься до прими. Тому хід **IV → I** не вривається драматично, а тихо й світло опускається додому — класичне хорове «Амінь».",
-      "ur": "تند و تیز ڈومیننٹ (**V**) کے برعکس **IV** کارڈ میں تیز لیڈنگ ٹون نہیں ہوتا۔ اس لیے **IV → I** کا سفر ڈرامائی جھٹکے کے بغیر نرمی اور گرمائش سے گھر بیٹھتا ہے۔",
+      "ur": "تند و تیز ڈومیننٹ (**V**) کے برعکس **IV** کورڈ میں تیز لیڈنگ ٹون نہیں ہوتا۔ اس لیے **IV → I** کا سفر ڈرامائی جھٹکے کے بغیر نرمی اور گرمائش سے گھر بیٹھتا ہے۔",
       "ar": "على عكس الدرجة المسيطرة المتوترة (**V**)، يفتقر تآلف **IV** إلى نغمة حساسة حادة تشدّه بقوة نحو القرار. لذلك لا يندفع الانتقال **IV → I** بعنف درامي نحو البيت — بل يستقر بدفء ولطف، تماماً كما يُغنّى «آمين» في ختام الترانيم.",
       sv: "Till skillnad från den spända dominanten (**V**) saknar **IV**-ackordet en vass ledton som drar tillbaka mot grundtonen. Därför känns **IV → I** inte som en dramatisk smäll utan som en varm, mjuk landning, välkänd som ”Amen” i slutet av psalmer."
     }),
@@ -209,7 +209,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "pl": "Hymny kościelne i finały gospel („Amen”)",
         "tr": "Geleneksel gospel ve koro kapanışları («Amin»)",
         "uk": "Церковні гімни та госпел-фінали («Amen»)",
-        "ur": "روایتی گاسپل اور دعاؤں کے اختتامی «آمین» کارڈز",
+        "ur": "روایتی گاسپل اور دعاؤں کے اختتامی «آمین» کورڈز",
         "ar": "نهايات موسيقى الغوسبل والترانيم التقليدية («آمين»)",
         sv: "Traditionell gospel och psalmslut (”Amen”)"
       })
@@ -229,7 +229,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Półkadencja (Otwarte pytanie)",
       "tr": "Yarım kadans (açık soru)",
       "uk": "Половинний каданс (Відкрите запитання)",
-      "ur": "ہاف کیڈینس (کھلا سوال)",
+      "ur": "ہاف کیڈنس (کھلا سوال)",
       "ar": "نصف القفلة (السؤال المفتوح)",
       sv: "Halvkadensen (öppen fråga)"
     }),
@@ -444,7 +444,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Popowa formuła 4 akordów",
       "tr": "Popun «4 sihirli akoru»",
       "uk": "Поп-формула з 4 акордів",
-      "ur": "مشہور «4-کارڈ» پاپ فارمولا",
+      "ur": "مشہور «4-کورڈ» پاپ فارمولا",
       "ar": "تتابع البوب الشهير ذو التآلفات الأربعة",
       sv: "Pophymnen med fyra ackord"
     }),
@@ -477,7 +477,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Prawdopodobnie najpopularniejszy obieg akordów ostatnich 50 lat! Jego sekret to ukryta **kadencja zwodnicza (V → vi)**, wnosząca ciepłą nutę wzruszenia, a otwarta **IV** na końcu płynnie zapętla cały refren.",
       "tr": "Muhtemelen son 50 yılın en başarılı akor yürüyüşü! Sırrı şu: tam ortasında kalbe dokunan bir **kırık kadans (V → vi)** gizlidir. **IV** ile bitmek ise nakaratı sonsuz döngüde tekrar etmeye açık kapı bırakır.",
       "uk": "Ймовірно, найуспішніший зворот останніх 50 років! Його таємниця: усередині схований **перерваний зворот (V → vi)**, який миттєво додає теплого щему. А відкрита **IV** наприкінці дозволяє приспіву кружляти без кінця.",
-      "ur": "شاید پچھلی نصف صدی کا کامیاب ترین سلسلہ! اس کا راز بیچ میں چھپا **دھوکا دہی کیڈینس (V → vi)** ہے جو فوری جذباتی کَسک دیتا ہے، اور کھلے **IV** پر رکنا اسے بار بار دوہرانے کے قابل بناتا ہے۔",
+      "ur": "شاید پچھلی نصف صدی کا کامیاب ترین سلسلہ! اس کا راز بیچ میں چھپا **دھوکا دہی کیڈنس (V → vi)** ہے جو فوری جذباتی کَسک دیتا ہے، اور کھلے **IV** پر رکنا اسے بار بار دوہرانے کے قابل بناتا ہے۔",
       "ar": "ربما يكون أنجح تتابع هارموني في آخر 50 عاماً! سرّه: في منتصفه تختبئ **قفلة مخادعة (V → vi)** تمنح شحنة عاطفية فورية. والختام على **IV** المفتوح يبقيه دون استقرار تام فتدور اللازمة بسلاسة إلى الأبد.",
       sv: "Kanske de senaste 50 årens mest framgångsrika ackordföljd! Hemligheten: mitt i den finns en **bedräglig kadens (V → vi)** som direkt ger en känslomässig stöt. Och eftersom **IV** på slutet lämnar allt öppet kan refrängen gå runt i all oändlighet."
     }),
@@ -720,7 +720,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Sprytna sztuczka: to dokładnie te same cztery akordy co w „I – V – vi – IV”, tylko pętla startuje od **mola równoległego (vi)**! Molowy początek zamienia słoneczną pogodę w dramat, zachowując nośny refren przez **I** i **V**.",
       "tr": "Dahiyane numara: «I – V – vi – IV» ile birebir aynı dört akor, sadece **ilgili minörden (vi)** başlayacak şekilde kaydırılmış! Minörle başlamak güneşli havayı dokunaklı bir yoğunluğa dönüştürürken **I** ve **V**'in tüm enerjisini korur.",
       "uk": "Ось хитрий фокус: це ті самі чотири акорди, що й у «I – V – vi – IV» — просто цикл починається з **паралельного мінору (vi)**! Старт із мінору миттєво перетворює сонячний настрій на драму, зберігаючи потужний підйом через **I** і **V**.",
-      "ur": "یہیں اصل چال ہے: یہ وہی «I – V – vi – IV» کے چار کارڈز ہیں — بس گھما کر **متوازی مائنر (vi)** سے شروع کیے گئے ہیں! مائنر آغاز پورے موڈ کو دھوپ سے گہری شدت میں بدل دیتا ہے۔",
+      "ur": "یہیں اصل چال ہے: یہ وہی «I – V – vi – IV» کے چار کورڈز ہیں — بس گھما کر **متوازی مائنر (vi)** سے شروع کیے گئے ہیں! مائنر آغاز پورے موڈ کو دھوپ سے گہری شدت میں بدل دیتا ہے۔",
       "ar": "إليك المفاجأة: هذه هي التآلفات الأربعة نفسها في «I – V – vi – IV» — لكنها أُديرت لتبدأ من **الصغير النسبي (vi)**! البدء بالصغير يقلب المزاج بالكامل من التفاؤل المشرق إلى الكثافة العاطفية مع استمرار الاندفاع القوي عبر **I** و **V**.",
       sv: "Det fina är att det är exakt samma fyra ackord som i ”I – V – vi – IV”, bara förskjutna så att de börjar i **parallelltonarten (vi)**! Mollstarten vänder hela stämningen från solig optimism till grubblande intensitet, medan **I** och **V** ändå driver på med full kraft."
     }),
@@ -834,7 +834,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Jeden z najbardziej poruszających zwrotów w harmonii: najpierw pewnie wchodzimy na **IV (F-dur)**, po czym akord roztapia się w **iv (f-moll)** — pożyczce z jednoimiennego mola. Środkowy głos spływa gładko: **A → As → G**.",
       "tr": "Armoninin en dokunaklı hareketlerinden biri: coşkuyla **IV (Fa majör)** akoruna açılırız, ardından aynı akor Do minörden *modal ödünçleme* yoluyla **iv (Fa minör)** içinde erir. İç seste **La** yarım ton inerek **La♭** olur ve I üzerinde **Sol**'e kayar.",
       "uk": "Один із найзворушливіших прийомів гармонії: спершу ми впевнено крокуємо на **IV (фа мажор)**, а потім цей самий акорд тане в **iv (фа мінор)** — запозичення з однойменного мінору. Усередині голосів **A** плавно опускається до **Ab** і далі в **G** на тоніці.",
-      "ur": "ہارمونی کا سب سے دل چھو لینے والا موڑ: پہلے ہم پُرامید **IV (F میجر)** پر جاتے ہیں، پھر وہی کارڈ پگھل کر **iv (F مائنر)** بن جاتا ہے — جس کے اندر **A** آدھا قدم اتر کر **Ab** اور پھر **G** پر ٹک جاتا ہے۔",
+      "ur": "ہارمونی کا سب سے دل چھو لینے والا موڑ: پہلے ہم پُرامید **IV (F میجر)** پر جاتے ہیں، پھر وہی کورڈ پگھل کر **iv (F مائنر)** بن جاتا ہے — جس کے اندر **A** آدھا قدم اتر کر **Ab** اور پھر **G** پر ٹک جاتا ہے۔",
       "ar": "واحدة من أكثر الحركات الهارمونية إثارة للمشاعر: ننطلق أولاً بتفاؤل نحو **IV (فا كبير)**، ثم يذوب التآلف نفسه فوراً إلى **iv (فا صغير)** — وهي حركة تُعرف بـ *الاستعارة النمطية* (مقتبسة من سلم دو الصغير). داخل التآلف، تنزلق **A** نصف خطوة إلى **Ab** ثم تذوب في **G** على درجة القرار.",
       sv: "Ett av harmonilärans mest rörande knep: först går det optimistiskt till **IV (F-dur)**, men sedan färgas just det ackordet om till **iv (f-moll)**. Det kallas *modal interchange*, ett lån från c-moll. Tonen **A** sjunker då en halvton till **Ass** och dras ömt vidare till tonikans **G**."
     }),
@@ -1047,7 +1047,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Ulubiony zwrot japońskiego popu: muzyka rusza już w biegu od **IV**, rozpędza się przez **V**, lecz omija **I**, ślizgając się przez **iii** do **vi**. Brak twardego lądowania daje poczucie ciągłego unoszenia się.",
       "tr": "Japonya'da kraliyet yürüyüşü olarak ünlüdür: doğrudan **IV** üzerinde hızla başlar, **V**'ten son sürat geçer, sonra **I**'i teğet geçerek **iii** üzerinden **vi**'ya kayar. Tam çözümden kaçınmak o bitmeyen sinematik akışı yaratır.",
       "uk": "Улюблений японський зворот: музика стартує вже в русі з **IV**, розганяється через **V**, але оминає **I**, ковзаючи через **iii** у **vi**. Відмова від прямої зупинки створює безперервний окрилений політ.",
-      "ur": "جاپانی پاپ موسیقی میں کارڈ سلسلوں کا شاہی راستہ کہلاتا ہے: یہ سیدھا **IV** پر دوڑ شروع کرتا ہے، **V** سے گزرتا ہے، اور **I** کو چکمہ دے کر **iii** اور **vi** پر پھسل جاتا ہے — جس سے مسلسل اڑان کا احساس رہتا ہے۔",
+      "ur": "جاپانی پاپ موسیقی میں کورڈ سلسلوں کا شاہی راستہ کہلاتا ہے: یہ سیدھا **IV** پر دوڑ شروع کرتا ہے، **V** سے گزرتا ہے، اور **I** کو چکمہ دے کر **iii** اور **vi** پر پھسل جاتا ہے — جس سے مسلسل اڑان کا احساس رہتا ہے۔",
       "ar": "يُحتفى به في البوب الياباني باعتباره الطريق الملكي لتتابعات التآلفات: ينطلق مباشرةً في الحركة من **IV**، ويمرّ مسرعاً بـ **V**، ثم يتجاوز **I** تماماً لينساب عبر **iii** و **vi**. تجنّب الاستقرار التام يولّد ذلك الزخم المحلّق الذي لا يهدأ.",
       sv: "I japansk pop kallas den här ackordföljden för kungsvägen: den startar mitt i rörelsen på **IV**, rusar förbi **V**, väjer helt för **I** och glider i stället genom **iii** och **vi**. Just för att den aldrig löser upp helt får den sin andlösa, svävande soundtrackkänsla."
     }),
@@ -1146,7 +1146,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "W akordzie **Vsus4** tercja wielka dominanty (**H** w G-dur) zostaje chwilowo zastąpiona czystą kwartą (**C**). To dźwięczne zawieszenie opada czysto o półton (**C → H**) do pełnej **V**, a potem ląduje w **I**.",
       "tr": "**Vsus4** içinde dominantın büyük üçlüsü (Sol akorundaki **Si**) bekletilir ve yerine dörtlü (**Do**) gelir. Bu parlak askı sonra bir yarım ton kayarak (**Do → Si**) saf **V** akoruna çözülür ve **I**'e iner.",
       "uk": "В акорді **Vsus4** велику терцію домінанти (**B** в акорді G) тимчасово замінює чиста кварта (**C**). Це прозоре, дзвінке зависання чисто опускається на півтон (**C → B**) у справжню **V**, а далі розв’язується в **I**.",
-      "ur": "**Vsus4** پر ڈومیننٹ کا میجر تھرڈ (G کارڈ میں **B**) روک کر اس کی جگہ فورتھ (**C**) بجایا جاتا ہے۔ یہ دھاتی چمک نرمی سے آدھا قدم نیچے (**C → B**) اتر کر خالص **V** اور پھر **I** بن جاتی ہے۔",
+      "ur": "**Vsus4** پر ڈومیننٹ کا میجر تھرڈ (G کورڈ میں **B**) روک کر اس کی جگہ فورتھ (**C**) بجایا جاتا ہے۔ یہ دھاتی چمک نرمی سے آدھا قدم نیچے (**C → B**) اتر کر خالص **V** اور پھر **I** بن جاتی ہے۔",
       "ar": "في **Vsus4**، تُؤجَّل الثالثة الكبيرة للدرجة المسيطرة (**B** في تآلف G) وتحلّ محلها الرابعة (**C**). ثم يذوب هذا التعليق المتلألئ بسلاسة نصف خطوة إلى الأسفل (**C → B**) نحو **V** النقي قبل أن ينفرج إلى **I**.",
       sv: "I **Vsus4** hålls dominantackordets stora ters (**B** i G-dur) tillbaka en stund och ersätts av kvarten (**C**). Det ger en svävande, metallisk spänning som i nästa slag löses upp med det lilla steget **C → B** till den riktiga dominanten **V** och sedan till **I**."
     }),
@@ -1212,7 +1212,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Kadencja zwodnicza",
       "tr": "Kırık (aldatıcı) kadans",
       "uk": "Перерваний каданс",
-      "ur": "دھوکا دہی کیڈینس (Deceptive)",
+      "ur": "دھوکا دہی کیڈنس (Deceptive)",
       "ar": "القفلة المخادعة",
       sv: "Den bedrägliga kadensen"
     }),
@@ -1311,7 +1311,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "„Kadencja Mario” (Fanfara zwycięstwa)",
       "tr": "«Mario» kadansı (zafer fanfarı)",
       "uk": "«Каданс Маріо» (Фанфара перемоги)",
-      "ur": "«ماریو کیڈینس» (فتح کی گونج)",
+      "ur": "«ماریو کیڈنس» (فتح کی گونج)",
       "ar": "«قفلة ماريو» (نغمة الانتصار)",
       sv: "”Mariokadensen” (segerfanfar)"
     }),
@@ -1344,7 +1344,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Dwa mocne trójdźwięki durowe pożyczone z jednoimiennego mola — **♭VI (As-dur)** i **♭VII (B-dur)** — wspinają się pewnymi krokami całotonowymi w górę (**As → B → C**), wywołując czysty triumf ukończonego etapu!",
       "tr": "Paralel minörden ödünç alınan iki majör akor, **♭VI (La♭ majör)** ve **♭VII (Si♭ majör)**, iki tam ton basamakla tırmanarak (**La♭ → Si♭ → Do**) anında macera ve bölüm geçme hissi uyandırır.",
       "uk": "Два яскраві мажорні тризвуки з однойменного мінору — **♭VI (ля♭ мажор)** і **♭VII (сі♭ мажор)** — впевнено крокують цілими тонами вгору (**Ab → Bb → C**), даруючи чистий тріумф і завершення рівня!",
-      "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کارڈز — **⁦♭VI⁩ (Ab میجر)** اور **⁦♭VII⁩ (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
+      "ur": "متوازی مائنر سے لیے گئے دو نڈر میجر کورڈز — **⁦♭VI⁩ (Ab میجر)** اور **⁦♭VII⁩ (Bb میجر)** — پورے قدموں سے چڑھتے ہوئے (**Ab → Bb → C**) فتح، مہم جوئی اور لیول مکمل ہونے کی خوشی بکھیرتے ہیں!",
       "ar": "تآلفان كبيران جريئان مستعاران مباشرةً من السلم الصغير الموازي — **⁦♭VI⁩ (لا بيمول كبير)** و **⁦♭VII⁩ (سي بيمول كبير)** — يصعدان بخطوات كاملة (**Ab → Bb → C**)، ليمنحا دفعة فورية من الانتصار والمغامرة وإتمام المرحلة!",
       sv: "Här dyker två kraftiga durackord från mollvärlden plötsligt upp: **♭VI (Ass-dur)** och **♭VII (Bess-dur)**. När basen hjältemodigt marscherar uppåt i heltonssteg (**Ass → Bess → C**) kommer direkt den där triumferande känslan av seger, äventyr och avklarad bana!"
     }),
@@ -1410,7 +1410,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Miksolidyjska kadencja rockowa",
       "tr": "Stadyum rock kadansı (miksolidyen)",
       "uk": "Міксолідійський рок-каданс",
-      "ur": "اسٹیڈیم راک کیڈینس (مکسولیڈین)",
+      "ur": "اسٹیڈیم راک کیڈنس (مکسولیڈین)",
       "ar": "قفلة روك الملاعب (الميكسوليدي)",
       sv: "Arenarockskadensen (mixolydisk)"
     }),
@@ -1524,7 +1524,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Kadencja andaluzyjska",
       "tr": "Endülüs kadansı",
       "uk": "Андалузький каданс",
-      "ur": "اندلسی کیڈینس (Andalusian)",
+      "ur": "اندلسی کیڈنس (Andalusian)",
       "ar": "القفلة الأندلسية",
       sv: "Den andalusiska kadensen"
     }),
@@ -1557,7 +1557,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Stulecia żaru w czterech akordach: bas nieubłaganie schodzi stopniami (**A → G → F → E**), po czym wybucha ognista dominanta **E7 (III7)**, trzymając słuchacza w napięciu przed powrotem.",
       "tr": "Dört akorda yüzyıllık tutku: bas çizgisi adım adım kararlıca iner (**La → Sol → Fa → Mi**) ve ardından majör dominant **E7 (III7)** ile alevlenerek döngüyü karşı konulmaz biçimde yeniden başlatır.",
       "uk": "Століття пристрасті в чотирьох акордах: бас невпинно спускається сходинками (**A → G → F → E**), перш ніж спалахнути вогняним мажорним домінантсептакордом **E7 (III7)**, що приковує увагу перед новим колом.",
-      "ur": "چار کارڈز میں صدیوں کا جوش: باس لگاتار قدم بہ قدم نیچے اترتا ہے (**A → G → F → E**) اور پھر شعلہ دار **E7 (III7)** پر بھڑک اٹھتا ہے، جس سے پورا چکر دوبارہ شروع ہونے کے لیے بے تاب ہو جاتا ہے۔",
+      "ur": "چار کورڈز میں صدیوں کا جوش: باس لگاتار قدم بہ قدم نیچے اترتا ہے (**A → G → F → E**) اور پھر شعلہ دار **E7 (III7)** پر بھڑک اٹھتا ہے، جس سے پورا چکر دوبارہ شروع ہونے کے لیے بے تاب ہو جاتا ہے۔",
       "ar": "قرون من الشغف في أربعة تآلفات: يهبط الباس بإصرار خطوةً تلو الأخرى (**A → G → F → E**) قبل أن يشتعل على الدرجة المسيطرة الكبيرة النارية **E7 (III7)**، مما يجذب الانتباه بحدة لتكرار الدورة.",
       sv: "I århundraden själva sinnebilden för passion och drama: basen glider obevekligt nedåt steg för steg (**A → G → F → E**), tills det eldiga durackordet **E7 (III7)** riktar blicken uppåt igen och tänder kretsloppet på nytt."
     }),
@@ -1920,7 +1920,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Dominantowa kadencja bluesowa",
       "tr": "Dominantlı blues yürüyüşü",
       "uk": "Домінантний блюзовий каданс",
-      "ur": "ڈومیننٹ بلوز کیڈینس",
+      "ur": "ڈومیننٹ بلوز کیڈنس",
       "ar": "قفلة البلوز الدومينانت",
       sv: "Blueskadensen (dominantblues)"
     }),
@@ -1953,7 +1953,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "pl": "Klasyczna teoria rezerwowała septymę małą wyłącznie dla V stopnia. Blues złamał tę regułę i doprawił każdy główny akord (**I7, IV7, V7**) zadziornym tarciem tercji wielkiej i septymy małej — czysty duch bluesa.",
       "tr": "Klasik armoni dominant yedili akorunu yalnızca V. dereceye saklar. Blues bu kuralı pencereden atar ve her ana dereceyi (**I7, IV7, V7**) büyük üçlü ile küçük yedili arasındaki o pürüzlü sürtünmeyle giydirir: katıksız blues.",
       "uk": "Класична теорія берегла септакорд лише для V ступеня. Блюз порушив це правило й приправив кожен головний акорд (**I7, IV7, V7**) пряним тертям великої терції та малої септими — чистий характер блюзу.",
-      "ur": "کلاسیکی ہارمونی سیونتھ کارڈ صرف V کے لیے رکھتی ہے۔ بلوز یہ قاعدہ توڑ کر ہر مرکزی کارڈ (**I7, IV7, V7**) میں میجر تھرڈ اور فلیٹ سیونتھ کی کھردری چمک شامل کر دیتا ہے — خالص بلوز انداز۔",
+      "ur": "کلاسیکی ہارمونی سیونتھ کورڈ صرف V کے لیے رکھتی ہے۔ بلوز یہ قاعدہ توڑ کر ہر مرکزی کورڈ (**I7, IV7, V7**) میں میجر تھرڈ اور فلیٹ سیونتھ کی کھردری چمک شامل کر دیتا ہے — خالص بلوز انداز۔",
       "ar": "تقصر الهارمونية الكلاسيكية تآلفات الدومينانت السباعية على الدرجة V وحدها. لكن البلوز يكسر هذه القاعدة ويُتبّل كل تآلف رئيسي (**I7, IV7, V7**) بالاحتكاك الخشن بين الثالثة الكبيرة والسابعة المخفضة — روح البلوز الخالصة.",
       sv: "I klassisk harmonilära hör dominantseptimackord bara hemma på V. Bluesen struntar i den regeln och kryddar alla tre huvudackorden (**I7, IV7, V7**) med den sträva friktionen mellan stor ters och liten septima. Ren bluesattityd."
     }),

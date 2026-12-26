@@ -426,7 +426,7 @@ const ACHIEVEMENTS_I18N = {
     },
     desc: {
       de: "Ein komplettes Programm im Bereich „Singen“ abgeschlossen.",
-      en: "Completed a full routine in the Singing module.",
+      en: "Completed a full routine in the Singing section.",
       fr: "Tu as terminé un programme complet dans le module Chant.",
       es: "Has completado un programa entero en el módulo de Canto.",
       it: "Hai completato un programma intero nella sezione Canto.",
@@ -479,7 +479,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano poziom interwałów z trytonem („Wszystkie interwały” lub „Do oktawy z trytonem”).",
       tr: "Triton içeren bir aralık seviyesi oturdu (“Tüm Aralıklar” veya “Triton dahil sekizliye kadar”).",
       uk: "Засвоєно рівень інтервалів із тритоном («Усі інтервали» або «До октави з тритоном»).",
-      ur: "ٹرائٹون والا ایک انٹرول لیول پختہ ہو گیا («تمام انٹرولز» یا «ٹرائٹون سمیت آکٹیو تک»)۔",
+      ur: "ٹرائی ٹون والا ایک انٹرول لیول پختہ ہو گیا («تمام انٹرولز» یا «ٹرائی ٹون سمیت آکٹیو تک»)۔",
       ar: "أتقنت مستوى مسافات يتضمّن التريتون («جميع المسافات» أو «حتى الأوكتاف مع التريتون»).",
       sv: "En intervallnivå med tritonus sitter säkert (”Alla intervall” eller ”Till oktaven med tritonus”)."
     }
@@ -545,7 +545,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano poziom w ćwiczeniu „Przewroty akordów” lub „Rodzaj akordu + przewrót”.",
       tr: "“Akor Çevrimleri” veya “Akor türü + çevrim” alıştırmasında bir seviye oturdu.",
       uk: "Засвоєно рівень у вправі «Обернення акордів» або «Тип акорду + обернення».",
-      ur: "«کارڈ انورژنز» یا «کارڈ کی قسم + اُلٹاؤ» میں ایک لیول پختہ ہو گیا۔",
+      ur: "«کورڈ انورژنز» یا «کورڈ کی قسم + اُلٹاؤ» میں ایک لیول پختہ ہو گیا۔",
       ar: "أتقنت مستوى في «انقلابات التآلفات» أو «نوع التآلف + الانقلاب».",
       sv: "En nivå i ”Ackordomvändningar” eller ”Ackordtyp + omvändning” sitter säkert."
     }
@@ -567,7 +567,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano poziom molowy w ćwiczeniu „Kadencje” lub „Rodzaje kadencji”.",
       tr: "“Kadanslar” veya “Kadans türleri” alıştırmasında bir minör seviye oturdu.",
       uk: "Засвоєно мінорний рівень у вправі «Каданси» або «Види кадансів».",
-      ur: "«کیڈینسز» یا «کیڈنس کی اقسام» میں ایک مائنر لیول پختہ ہو گیا۔",
+      ur: "«کیڈنسز» یا «کیڈنس کی اقسام» میں ایک مائنر لیول پختہ ہو گیا۔",
       ar: "أتقنت مستوى من السلم الصغير في «القفلات الموسيقية» أو «أنواع القفلات».",
       sv: "En mollnivå i ”Kadenser” eller ”Slutfall” sitter säkert."
     }
@@ -589,7 +589,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano trzy poziomy w ćwiczeniach „Kadencje” lub „Rodzaje kadencji”, w dur lub moll.",
       tr: "“Kadanslar” veya “Kadans türleri” alıştırmalarında majör veya minör üç seviye oturdu.",
       uk: "Засвоєно три рівні у вправах «Каданси» або «Види кадансів», у мажорі чи мінорі.",
-      ur: "«کیڈینسز» یا «کیڈنس کی اقسام» میں تین لیول پختہ ہو گئے، میجر یا مائنر میں۔",
+      ur: "«کیڈنسز» یا «کیڈنس کی اقسام» میں تین لیول پختہ ہو گئے، میجر یا مائنر میں۔",
       ar: "أتقنت ثلاثة مستويات في «القفلات الموسيقية» أو «أنواع القفلات»، في الكبير أو الصغير.",
       sv: "Tre nivåer i ”Kadenser” eller ”Slutfall” sitter säkert, i dur eller moll."
     }
@@ -611,7 +611,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano po jednym poziomie w każdym z 3 ćwiczeń modalnych (skale, dźwięk charakterystyczny i kadencje).",
       tr: "3 mod alıştırmasının her birinde bir seviye oturdu (diziler, karakteristik nota ve kadanslar).",
       uk: "Засвоєно по одному рівню в кожній із 3 вправ на лади (гами, характерний звук і каданси).",
-      ur: "موڈز کی تینوں مشقوں (اسکیلز، خاص سُر اور کیڈینسز) میں ایک ایک لیول پختہ ہو گیا۔",
+      ur: "موڈز کی تینوں مشقوں (اسکیلز، خاص سُر اور کیڈنسز) میں ایک ایک لیول پختہ ہو گیا۔",
       ar: "أتقنت مستوى في كل من تمارين الصيغ الثلاثة (السلالم والنغمة المميزة والقفلات).",
       sv: "En nivå i var och en av de 3 modusövningarna sitter säkert (skalor, karaktärston och kadenser)."
     }
@@ -720,7 +720,7 @@ const ACHIEVEMENTS_I18N = {
       no: "Plassert alle 3 instrumenter i en miks på nivå 4 nøyaktig i panoramaet på første forsøk.",
       pl: "Na poziomie 4 bezbłędnie rozmieszczono wszystkie 3 instrumenty miksu za pierwszym razem.",
       uk: "На рівні 4 з першої спроби точно розміщено всі 3 інструменти міксу.",
-      ur: "درجہ 4 پر ایک مکس کے تینوں ساز پہلی کوشش میں درست مقام پر رکھے۔",
+      ur: "لیول 4 پر ایک مکس کے تینوں ساز پہلی کوشش میں درست مقام پر رکھے۔",
       tr: "4. seviyede bir miksin 3 enstrümanını da ilk denemede doğru konumlandırdın.",
       ar: "وضعت الآلات الثلاث للمزيج في المستوى 4 بدقة من المحاولة الأولى.",
       sv: "Du har placerat alla 3 instrumenten i en mix på nivå 4 rätt på första försöket."
@@ -811,7 +811,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano poziom w ćwiczeniu „Czytanie akordów”.",
       tr: "“Akor Okuma” alıştırmasında bir seviye oturdu.",
       uk: "Засвоєно рівень у вправі «Читання акордів».",
-      ur: "«کارڈز پڑھنا» میں ایک لیول پختہ ہو گیا۔",
+      ur: "«کورڈز پڑھنا» میں ایک لیول پختہ ہو گیا۔",
       ar: "أتقنت مستوى في «قراءة التآلفات».",
       sv: "En nivå i ”Läsa ackord” sitter säkert."
     }
@@ -899,7 +899,7 @@ const ACHIEVEMENTS_I18N = {
       pl: "Opanowano poziom w ćwiczeniu „Chwytaj akordy” lub „Graj gamy i skale”.",
       tr: "“Akorları çal” veya “Gam ve modları çal” alıştırmasında bir seviye oturdu.",
       uk: "Засвоєно рівень у вправі «Грай акорди» або «Грай гами та лади».",
-      ur: "«کارڈز بجائیں» یا «اسکیلز اور موڈز بجائیں» میں ایک لیول پختہ ہو گیا۔",
+      ur: "«کورڈز بجائیں» یا «اسکیلز اور موڈز بجائیں» میں ایک لیول پختہ ہو گیا۔",
       ar: "أتقنت مستوى في «اعزف الكوردات» أو «اعزف السلالم والمقامات».",
       sv: "En nivå i ”Spela ackord” eller ”Spela skalor och modus” sitter säkert."
     }
@@ -1479,8 +1479,8 @@ const ACHIEVEMENTS_UI_I18N = {
   statusOpen:    { de: "Offen", en: "Open", fr: "En cours", es: "Pendientes", it: "Da sbloccare", nl: "Open", no: "Åpne", pl: "Do zdobycia", uk: "Відкриті", ur: "باقی", tr: "Açık", ar: "المتبقية", sv: "Öppet" },
   statusUnlocked:{ de: "Erreicht", en: "Unlocked", fr: "Obtenus", es: "Logrados", it: "Ottenuti", nl: "Behaald", no: "Oppnådd", pl: "Zdobyte", uk: "Отримані", ur: "حاصل شدہ", tr: "Kazanılan", ar: "المكتملة", sv: "Uppnådd" },
   nextUpHeading: { de: "Kurz vor dem Ziel", en: "Almost there", fr: "Presque atteint", es: "Casi logrado", it: "Quasi raggiunto", nl: "Bijna daar", no: "Nesten i mål", pl: "Już blisko", uk: "Майже біля мети", ur: "منزل کے قریب", tr: "Hedefe Çok Yakın", ar: "على وشك الإنجاز", sv: "Nära målet" },
-  emptyFilter:   { de: "In dieser Ansicht gibt es gerade keine Einträge.", en: "No milestones match this filter right now.", fr: "Aucun jalon dans cette vue pour le moment.", es: "No hay logros en esta vista por ahora.", it: "Nessun traguardo in questa vista al momento.", nl: "Er zijn momenteel geen mijlpalen die aan dit filter voldoen.", no: "Ingen milepæler passer dette filteret akkurat nå.", pl: "Brak kamieni milowych w tym widoku.", uk: "У цьому фільтрі наразі немає досягнень.", ur: "اس منظر میں ابھی کوئی سنگِ میل نہیں۔", tr: "Bu görünümde şu an dönüm noktası yok.", ar: "لا توجد إنجازات في هذا العرض حالياً.", sv: "Det finns inga milstolpar i den här vyn just nu." },
-  toastPrefix:   { de: "Meilenstein:", en: "Milestone:", fr: "Jalon :", es: "Logro:", it: "Traguardo:", nl: "Mijlpaal:", no: "Milepæl:", pl: "Kamień milowy:", uk: "Досягнення:", ur: "سنگِ میل:", tr: "Dönüm noktası:", ar: "إنجاز:", sv: "Milstolpe:" },
+  emptyFilter:   { de: "In dieser Ansicht gibt es gerade keine Einträge.", en: "No milestones match this filter right now.", fr: "Aucun jalon dans cette vue pour le moment.", es: "No hay logros en esta vista por ahora.", it: "Nessun traguardo in questa vista al momento.", nl: "Er zijn momenteel geen mijlpalen die aan dit filter voldoen.", no: "Ingen milepæler passer dette filteret akkurat nå.", pl: "Brak osiągnięć w tym widoku.", uk: "У цьому фільтрі наразі немає досягнень.", ur: "اس منظر میں ابھی کوئی سنگِ میل نہیں۔", tr: "Bu görünümde şu an dönüm noktası yok.", ar: "لا توجد إنجازات في هذا العرض حالياً.", sv: "Det finns inga milstolpar i den här vyn just nu." },
+  toastPrefix:   { de: "Meilenstein:", en: "Milestone:", fr: "Jalon :", es: "Logro:", it: "Traguardo:", nl: "Mijlpaal:", no: "Milepæl:", pl: "Osiągnięcie:", uk: "Досягнення:", ur: "سنگِ میل:", tr: "Dönüm noktası:", ar: "إنجاز:", sv: "Milstolpe:" },
   toastMore:     { de: "(+{n} weitere)", en: "(+{n} more)", fr: "(+{n} autres)", es: "(+{n} más)", it: "(+{n} altri)", nl: "(+{n} meer)", no: "(+{n} flere)", pl: "(+{n} więcej)", uk: "(ще +{n})", ur: "(+{n} مزید)", tr: "(+{n} daha)", ar: "(+{n} أخرى)", sv: "(+{n} till)" },
   bonusToast:    { de: "Bonus-Theme freigeschaltet:", en: "Bonus theme unlocked:", fr: "Thème bonus débloqué :", es: "Tema extra desbloqueado:", it: "Tema bonus sbloccato:", nl: "Bonusthema vrijgespeeld:", no: "Bonustema låst opp:", pl: "Odblokowano motyw bonusowy:", uk: "Відкрито бонусну тему:", ur: "بونس تھیم کھل گئی:", tr: "Bonus tema açıldı:", ar: "تم فتح سمة إضافية:", sv: "Bonustema upplåst:" },
   bonusHeading:  { de: "Freischaltbare Bonus-Themes", en: "Unlockable Bonus Themes", fr: "Thèmes bonus à débloquer", es: "Temas extra desbloqueables", it: "Temi bonus sbloccabili", nl: "Vrij te spelen bonusthema's", no: "Bonustemaer som kan låses opp", pl: "Bonusowe motywy do odblokowania", uk: "Бонусні теми за досягнення", ur: "کھولنے کے قابل بونس تھیمز", tr: "Açılabilir Bonus Temalar", ar: "سمات إضافية قابلة للفتح", sv: "Bonusteman att låsa upp" },

@@ -20,6 +20,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The menus for tuning and bass note on the fretboard, for your own setup in the exams and for the template in the theme designer now have the same look as the rest of the app and follow your theme, instead of opening the system's own list.
 
 **Fixed**
+- In Urdu, "chord" is now spelled کورڈ everywhere instead of the word for "card". Difficulty levels are always called لیول, the first note of an interval is no longer called the root, and spellings of cadence, drone, triad and tritone are consistent.
+- Milestones now have one name throughout the app in French, Spanish, Polish and Turkish. In the mix editor, "Exercise" is no longer called "exercise module" in eight languages.
+- In Ukrainian, the leading tone is now "ввідний тон" everywhere. In Dutch, semitones are now always "halve tonen".
 - Norwegian music terms have been reviewed for teaching. The leading tone is now "ledetone", note names use the Norwegian spelling (Fiss, Ess, Ass), beats are "svevning", chord spacing is "tett leie" and "spredt leie", and transposing instruments are in B and Ess. Difficulty levels are now called "nivå", so they no longer get mixed up with scale degrees ("trinn").
 - In Norwegian, more than 400 texts that still appeared in English are now translated, including the whole vocal warm-up, all exam levels, the interactive circle of fifths and the names of chords, modes and tunings. Exercises now have the same name on the tile, in lists and in the instructions.
 - In Norwegian, intervals now use the international short forms (m3, M3) by default, and the vowel exercise in the vocal warm-up uses Norwegian vowels.

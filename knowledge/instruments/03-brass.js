@@ -463,7 +463,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "pl": "Pełne pedały, płynne glissando i siła w jazzie",
         "tr": "Dolgun akor halıları, akıcı glissandolar ve caz enerjisi",
         "uk": "Насичені педали, плавне глісандо й джазова міць",
-        "ur": "گہرے کارڈ پیڈز، ہموار گلسانڈو اور جاز پنچ",
+        "ur": "گہرے کورڈ پیڈز، ہموار گلسانڈو اور جاز پنچ",
         "ar": "بساط تآلفات غني، غليساندو سلس وطاقة الجاز",
         sv: "Fylliga ackordmattor, mjukt glissando & jazztryck"
       }),

@@ -17,7 +17,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk • Poziom 1",
       "tr": "Üçlü Akor • Seviye 1",
       "uk": "Тризвук • Рівень 1",
-      "ur": "تین سُری کارڈ • درجہ 1",
+      "ur": "تین سُری کورڈ • لیول 1",
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1"
     }),
@@ -33,7 +33,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk durowy (C / Cmaj)",
       "tr": "Majör Üçlü Akor (C / Cmaj)",
       "uk": "Мажорний тризвук (C / Cmaj)",
-      "ur": "میجر ٹرائی ایڈ (C / Cmaj)",
+      "ur": "میجر ٹرائڈ (C / Cmaj)",
       "ar": "التآلف الثلاثي الكبير (C / Cmaj)",
       sv: "Durtreklang (C / Cmaj)"
     }),
@@ -78,7 +78,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jasny, stabilny, otwarty i spokojny. Akustycznie najbardziej zrównoważony trójdźwięk, ponieważ jego dźwięki odpowiadają pierwszym alikwotom (4:5:6) prymy.",
       "tr": "Parlak, dengeli, açık ve huzurlu. Kök sesin ilk doğal doğuşkanlarını (4:5:6) yansıttığı için akustik olarak en kararlı üçlü akordur.",
       "uk": "Світлий, стійкий, відкритий і спокійний. Акустично найбільш урівноважений тризвук, бо його звуки відповідають першим обертонам (4:5:6) основного тону.",
-      "ur": "روشن، مستحکم، کھلا اور پُرسکون۔ آواز کی فطرت کے لحاظ سے سب سے متوازن کارڈ کیونکہ اس کے سُر بنیادی آواز کے پہلے اوورٹونز (4:5:6) سے ملتے ہیں۔",
+      "ur": "روشن، مستحکم، کھلا اور پُرسکون۔ آواز کی فطرت کے لحاظ سے سب سے متوازن کورڈ کیونکہ اس کے سُر بنیادی آواز کے پہلے اوورٹونز (4:5:6) سے ملتے ہیں۔",
       "ar": "مشرق ومستقر ومفتوح ومطمئن. هو أكثر التآلفات توازناً صوتياً لأن نغماته تعكس أوائل التوافقيات الطبيعية (4:5:6) للنغمة الأساسية.",
       sv: "Ljus, stabil, öppen och jordad. Akustiskt den mest stabila treklangen, eftersom tonerna speglar grundtonens lägsta övertoner (4:5:6)."
     }),
@@ -93,7 +93,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord domowy i zakończenie większości utworów durowych (Tonika I), jasne refreny, hymny i pieśni ludowe.",
       "tr": "Neredeyse tüm majör eserlerin ana ve kapanış akoru (Tonik I), coşkulu nakaratlar, marşlar ve halk ezgileri.",
       "uk": "Тонічний причал і завершення майже всіх мажорних творів (Тоніка I), яскраві приспіви, гімни та народні пісні.",
-      "ur": "تقریباً ہر میجر دھن کا گھریلو اور اختتامی کارڈ (ٹونک I)، روشن کورس، ترانے اور لوک گیت۔",
+      "ur": "تقریباً ہر میجر دھن کا گھریلو اور اختتامی کورڈ (ٹونک I)، روشن کورس، ترانے اور لوک گیت۔",
       "ar": "نقطة الاستقرار والختام في معظم القطع الكبيرة (الأساس I)، واللازمات المضيئة والأناشيد والأغاني الشعبية.",
       sv: "Hemackord och upplösning i nästan alla låtar i dur (tonika I), lyftande refränger, hymner och folkvisor."
     }),
@@ -115,7 +115,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk • Poziom 1",
       "tr": "Üçlü Akor • Seviye 1",
       "uk": "Тризвук • Рівень 1",
-      "ur": "تین سُری کارڈ • درجہ 1",
+      "ur": "تین سُری کورڈ • لیول 1",
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1"
     }),
@@ -131,7 +131,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk molowy (Cm / Cmin)",
       "tr": "Minör Üçlü Akor (Cm / Cmin)",
       "uk": "Мінорний тризвук (Cm / Cmin)",
-      "ur": "مائنر ٹرائی ایڈ (Cm / Cmin)",
+      "ur": "مائنر ٹرائڈ (Cm / Cmin)",
       "ar": "التآلف الثلاثي الصغير (Cm / Cmin)",
       sv: "Molltreklang (Cm / Cmin)"
     }),
@@ -191,7 +191,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Tonika w tonacjach molowych (i) oraz emocjonalny równoległy stopień (vi) w niezliczonych balladach pop.",
       "tr": "Minör tonların toniği (i) ve sayısız pop baladın duygusal ilgili minör derecesi (vi).",
       "uk": "Тоніка мінорних тональностей (i) та чуттєвий паралельний ступінь (vi) у безлічі поп-балад.",
-      "ur": "مائنر اسکیل کا بنیادی کارڈ (i) اور لاتعداد پاپ بیلڈز کا جذباتی رشتہ دار درجہ (vi)۔",
+      "ur": "مائنر اسکیل کا بنیادی کورڈ (i) اور لاتعداد پاپ بیلڈز کا جذباتی رشتہ دار درجہ (vi)۔",
       "ar": "تآلف القرار في السلالم الصغيرة (i) والدرجة النسبية المؤثرة (vi) في عدد لا يُحصى من أغاني البوب الهادئة.",
       sv: "Hemackord i molltonarter (i) och känslosam parallelltonart (vi) i otaliga popballader."
     }),
@@ -213,7 +213,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk • Poziom 1",
       "tr": "Üçlü Akor • Seviye 1",
       "uk": "Тризвук • Рівень 1",
-      "ur": "تین سُری کارڈ • درجہ 1",
+      "ur": "تین سُری کورڈ • لیول 1",
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1"
     }),
@@ -229,7 +229,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk zmniejszony (C° / Cdim)",
       "tr": "Eksik Üçlü Akor (C° / Cdim)",
       "uk": "Зменшений тризвук (C° / Cdim)",
-      "ur": "ڈمنشڈ ٹرائی ایڈ (C° / Cdim)",
+      "ur": "ڈمنشڈ ٹرائڈ (C° / Cdim)",
       "ar": "التآلف الثلاثي الناقص (C° / Cdim)",
       sv: "Förminskad treklang (C° / Cdim)"
     }),
@@ -289,7 +289,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord dźwięku prowadzącego na VII stopniu w dur (vii°) i II stopniu w moll (ii°) oraz dramatyczny akord przejściowy.",
       "tr": "Majör dizide 7. derece (vii°) ve minör dizide 2. derece (ii°) akoru ile dramatik geçiş akorları.",
       "uk": "Акорд ввідного тону на VII ступені мажору (vii°) та II ступені мінору (ii°), а також драматичний прохідний акорд.",
-      "ur": "میجر کے ساتویں درجے (vii°) اور مائنر کے دوسرے درجے (ii°) پر، نیز ڈرامائی عبوری کارڈ کے طور پر۔",
+      "ur": "میجر کے ساتویں درجے (vii°) اور مائنر کے دوسرے درجے (ii°) پر، نیز ڈرامائی عبوری کورڈ کے طور پر۔",
       "ar": "تآلف الحساس على الدرجة السابعة في السلم الكبير (vii°) والدرجة الثانية في الصغير (ii°)، وتآلف عبور درامي.",
       sv: "Ledtonsackord på steg 7 i dur (vii°) och steg 2 i moll (ii°), samt dramatiska genomgångsackord."
     }),
@@ -311,7 +311,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk • Poziom 1",
       "tr": "Üçlü Akor • Seviye 1",
       "uk": "Тризвук • Рівень 1",
-      "ur": "تین سُری کارڈ • درجہ 1",
+      "ur": "تین سُری کورڈ • لیول 1",
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1"
     }),
@@ -327,7 +327,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Trójdźwięk zwiększony (C+ / Caug)",
       "tr": "Artık Üçlü Akor (C+ / Caug)",
       "uk": "Збільшений тризвук (C+ / Caug)",
-      "ur": "آگمینٹڈ ٹرائی ایڈ (C+ / Caug)",
+      "ur": "آگمینٹڈ ٹرائڈ (C+ / Caug)",
       "ar": "التآلف الثلاثي الزائد (C+ / Caug)",
       sv: "Överstigande treklang (C+ / Caug)"
     }),
@@ -409,7 +409,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Zawieszony • Poziom 2",
       "tr": "Askıda • Seviye 2",
       "uk": "Затримання • Рівень 2",
-      "ur": "معّلق (Sus) • درجہ 2",
+      "ur": "معّلق (Sus) • لیول 2",
       "ar": "معلّق • المستوى 2",
       sv: "Förhållning • nivå 2"
     }),
@@ -425,7 +425,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord zawieszony 4 (Csus4 / Csus)",
       "tr": "Askıda 4’lü Akor (Csus4 / Csus)",
       "uk": "Акорд із затриманням 4 (Csus4 / Csus)",
-      "ur": "سسپنڈڈ 4 کارڈ (Csus4 / Csus)",
+      "ur": "سسپنڈڈ 4 کورڈ (Csus4 / Csus)",
       "ar": "التآلف المعلّق الرابع (Csus4 / Csus)",
       sv: "Kvartförhållning (Csus4 / Csus)"
     }),
@@ -507,7 +507,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Zawieszony • Poziom 3",
       "tr": "Askıda • Seviye 3",
       "uk": "Затримання • Рівень 3",
-      "ur": "معّلق (Sus) • درجہ 3",
+      "ur": "معّلق (Sus) • لیول 3",
       "ar": "معلّق • المستوى 3",
       sv: "Förhållning • nivå 3"
     }),
@@ -523,7 +523,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord zawieszony 2 (Csus2)",
       "tr": "Askıda 2’li Akor (Csus2)",
       "uk": "Акорд із затриманням 2 (Csus2)",
-      "ur": "سسپنڈڈ 2 کارڈ (Csus2)",
+      "ur": "سسپنڈڈ 2 کورڈ (Csus2)",
       "ar": "التآلف المعلّق الثاني (Csus2)",
       sv: "Sekundförhållning (Csus2)"
     }),
@@ -621,7 +621,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Power chord / Akord kwintowy (C5)",
       "tr": "Power Chord / Beşli Akor (C5)",
       "uk": "Пауер-акорд / Квінтакорд (C5)",
-      "ur": "پاور کارڈ (C5)",
+      "ur": "پاور کورڈ (C5)",
       "ar": "باور كورد / تآلف الخامسة (C5)",
       sv: "Powerchord (C5)"
     }),
@@ -719,7 +719,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord durowy z sekstą (C6)",
       "tr": "Majör 6’lı Akor (C6)",
       "uk": "Мажорний секстакорд (C6)",
-      "ur": "میجر سکستھ کارڈ (C6)",
+      "ur": "میجر سکستھ کورڈ (C6)",
       "ar": "تآلف السادسة الكبير (C6)",
       sv: "Durackord med stor sext (C6)"
     }),
@@ -749,7 +749,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk durowy + seksta wielka (9 PT)",
       "tr": "majör üçlü + büyük 6’lı (9 YT)",
       "uk": "мажорний тризвук + велика секста (9 ПТ)",
-      "ur": "میجر ٹرائی ایڈ + بڑا سکستھ (9 سیمی ٹون)",
+      "ur": "میجر ٹرائڈ + بڑا سکستھ (9 سیمی ٹون)",
       "ar": "ثلاثي كبير + سادسة كبيرة (9 أنصاف أبعاد)",
       sv: "durtreklang + stor sext (9 HT)"
     }),
@@ -817,7 +817,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord molowy z sekstą (Cm6)",
       "tr": "Minör 6’lı Akor (Cm6)",
       "uk": "Мінорний акорд із секстою (Cm6)",
-      "ur": "مائنر سکستھ کارڈ (Cm6)",
+      "ur": "مائنر سکستھ کورڈ (Cm6)",
       "ar": "تآلف السادسة الصغير (Cm6)",
       sv: "Mollackord med stor sext (Cm6)"
     }),
@@ -847,7 +847,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk molowy + seksta wielka (9 PT)",
       "tr": "minör üçlü + büyük 6’lı (9 YT)",
       "uk": "мінорний тризвук + велика секста (9 ПТ)",
-      "ur": "مائنر ٹرائی ایڈ + بڑا سکستھ (9 سیمی ٹون)",
+      "ur": "مائنر ٹرائڈ + بڑا سکستھ (9 سیمی ٹون)",
       "ar": "ثلاثي صغير + سادسة كبيرة (9 أنصاف أبعاد)",
       sv: "molltreklang + stor sext (9 HT)"
     }),
@@ -915,7 +915,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord add9 (Cadd9)",
       "tr": "Add9 Akoru (Cadd9)",
       "uk": "Акорд add9 (Cadd9)",
-      "ur": "ایڈ 9 کارڈ (Cadd9)",
+      "ur": "ایڈ 9 کورڈ (Cadd9)",
       "ar": "تآلف add9 (Cadd9)",
       sv: "Add9-ackord (Cadd9)"
     }),
@@ -945,7 +945,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk durowy + nona wielka (14 PT), bez 7",
       "tr": "majör üçlü + büyük 9’lu (14 YT), 7’lisiz",
       "uk": "мажорний тризвук + велика нона (14 ПТ), без 7",
-      "ur": "میجر ٹرائی ایڈ + بڑا نائنتھ (14 سیمی ٹون)، سیونتھ کے بغیر",
+      "ur": "میجر ٹرائڈ + بڑا نائنتھ (14 سیمی ٹون)، سیونتھ کے بغیر",
       "ar": "ثلاثي كبير + تاسعة كبيرة (14 نصف بُعد)، بلا سابعة",
       sv: "durtreklang + stor nona (14 HT), utan septima"
     }),
@@ -975,7 +975,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jeden z ulubionych akordów popu i singer-songwriterów (Oasis „Wonderwall”, Green Day, ballady akustyczne).",
       "tr": "Pop ve söz yazarı müziğinin en sevilen akorlarından biri (Oasis “Wonderwall”, Green Day, akustik baladlar).",
       "uk": "Один із найулюбленіших акордів поп-музики та авторів-виконавців (Oasis «Wonderwall», Green Day, акустичні балади).",
-      "ur": "پاپ اور گیت نگاروں کے پسندیدہ ترین کارڈز میں سے ایک (Oasis «Wonderwall»، Green Day، اکوسٹک بیلڈز)۔",
+      "ur": "پاپ اور گیت نگاروں کے پسندیدہ ترین کورڈز میں سے ایک (Oasis «Wonderwall»، Green Day، اکوسٹک بیلڈز)۔",
       "ar": "من أكثر التآلفات المحبوبة في البوب وموسيقى المؤلفين المغنين (Oasis «Wonderwall»، Green Day، البالاد الصوتي).",
       sv: "En av de mest älskade ackordfärgerna någonsin hos pop- och singer-songwriter-artister (Oasis ”Wonderwall”, Green Day, akustiska ballader)."
     }),
@@ -997,7 +997,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 2",
       "tr": "7’li Akor • Seviye 2",
       "uk": "Септакорд • Рівень 2",
-      "ur": "سیونتھ کارڈ • درجہ 2",
+      "ur": "سیونتھ کورڈ • لیول 2",
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2"
     }),
@@ -1013,7 +1013,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord dominantowy 7 (C7)",
       "tr": "Dominant 7’li Akor (C7)",
       "uk": "Домінантсептакорд (C7)",
-      "ur": "ڈومیننٹ سیونتھ کارڈ (C7)",
+      "ur": "ڈومیننٹ سیونتھ کورڈ (C7)",
       "ar": "تآلف السابعة المسيطر (C7)",
       sv: "Dominantseptimackord (C7)"
     }),
@@ -1043,7 +1043,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk durowy + septyma mała (10 PT)",
       "tr": "majör üçlü + küçük 7’li (10 YT)",
       "uk": "мажорний тризвук + мала септима (10 ПТ)",
-      "ur": "میجر ٹرائی ایڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
+      "ur": "میجر ٹرائڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
       "ar": "ثلاثي كبير + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "durtreklang + liten septima (10 HT)"
     }),
@@ -1073,7 +1073,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Silnik harmonii zachodniej na V stopniu (V7 → I), a w bluesie surowa barwa wszystkich trzech głównych akordów (I7, IV7, V7).",
       "tr": "Batı armonisinin V. derecedeki motoru (V7 → I) ve blues’ta her üç derecenin de temel rengi (I7, IV7, V7).",
       "uk": "Двигун західної гармонії на V ступені (V7 → I), а в блюзі — соковитий основний колір усіх трьох ступенів (I7, IV7, V7).",
-      "ur": "مغربی ہارمونی میں پانچویں درجے کا انجن (V7 → I)، اور بلوز میں تینوں بنیادی کارڈز کا مخصوص رنگ (I7، IV7، V7)۔",
+      "ur": "مغربی ہارمونی میں پانچویں درجے کا انجن (V7 → I)، اور بلوز میں تینوں بنیادی کورڈز کا مخصوص رنگ (I7، IV7، V7)۔",
       "ar": "محرك الهارموني الغربي على الدرجة الخامسة (V7 → I)، وفي البلوز يشكل اللون الأساسي لكل الدرجات الثلاث (I7، IV7، V7).",
       sv: "Motorn i västerländsk harmonik på steg V (V7 → I), och i bluesen den sträva grundfärgen på alla tre ackorden (I7, IV7, V7)."
     }),
@@ -1095,7 +1095,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 2",
       "tr": "7’li Akor • Seviye 2",
       "uk": "Септакорд • Рівень 2",
-      "ur": "سیونتھ کارڈ • درجہ 2",
+      "ur": "سیونتھ کورڈ • لیول 2",
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2"
     }),
@@ -1111,7 +1111,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord wielkoseptymowy (Cmaj7 / CΔ7)",
       "tr": "Majör 7’li Akor (Cmaj7 / CΔ7)",
       "uk": "Великий мажорний септакорд (Cmaj7 / CΔ7)",
-      "ur": "میجر سیونتھ کارڈ (Cmaj7 / CΔ7)",
+      "ur": "میجر سیونتھ کورڈ (Cmaj7 / CΔ7)",
       "ar": "تآلف السابعة الكبير (Cmaj7 / CΔ7)",
       sv: "Stort septimackord (Cmaj7 / CΔ7)"
     }),
@@ -1141,7 +1141,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk durowy + septyma wielka (11 PT)",
       "tr": "majör üçlü + büyük 7’li (11 YT)",
       "uk": "мажорний тризвук + велика септима (11 ПТ)",
-      "ur": "میجر ٹرائی ایڈ + بڑا سیونتھ (11 سیمی ٹون)",
+      "ur": "میجر ٹرائڈ + بڑا سیونتھ (11 سیمی ٹون)",
       "ar": "ثلاثي كبير + سابعة كبيرة (11 نصف بُعد)",
       sv: "durtreklang + stor septima (11 HT)"
     }),
@@ -1156,7 +1156,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jedwabisty, marzycielski, szlachetny, ciepły i unoszący się. Subtelne migotanie między septymą wielką a oktawą od razu dodaje elegancji.",
       "tr": "İpeksi, düşsel, zarif, sıcak ve süzülen. Büyük 7’li ile oktav arasındaki ince ışıltı majör akora anında derinlik katar.",
       "uk": "Шовковистий, мрійливий, шляхетний, теплий і летючий. Делікатне мерехтіння між великою септимою та октавою одразу додає глибини.",
-      "ur": "ریشمی، خوابناک، نفیس، گرم اور ہلکا پھلکا۔ بڑے سیونتھ اور آکٹیو کی لطیف چمک میجر کارڈ کو فوراً گہرائی دیتی ہے۔",
+      "ur": "ریشمی، خوابناک، نفیس، گرم اور ہلکا پھلکا۔ بڑے سیونتھ اور آکٹیو کی لطیف چمک میجر کورڈ کو فوراً گہرائی دیتی ہے۔",
       "ar": "حريري وحالم وراقٍ ودافئ وطافٍ. البريق اللطيف بين السابعة الكبيرة والأوكتاف يضفي عمقاً وأناقة فورية.",
       sv: "Silkeslen, drömsk, fyllig, varm och svävande. Det mjuka skimret mellan stor septima och oktav ger genast durklangen djup och elegans."
     }),
@@ -1171,7 +1171,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Bossa nova, neo-soul, lo-fi, ballady jazzowe oraz szlachetne akordy toniki i subdominanty (Imaj7, IVmaj7).",
       "tr": "Bossa nova, neo-soul, lo-fi, caz baladları ve incelikli tonik veya subdominant akorları (Imaj7, IVmaj7).",
       "uk": "Босанова, нео-соул, лоу-фай, джазові балади та витончені акорди тоніки чи субдомінанти (Imaj7, IVmaj7).",
-      "ur": "بوسا نووا، نیو سول، لو فائی بیٹس، جاز بیلڈز اور نفیس ٹونک یا سب ڈومیننٹ کارڈز (Imaj7، IVmaj7)۔",
+      "ur": "بوسا نووا، نیو سول، لو فائی بیٹس، جاز بیلڈز اور نفیس ٹونک یا سب ڈومیننٹ کورڈز (Imaj7، IVmaj7)۔",
       "ar": "البوسا نوفا، النيو سول، اللو-فاي، بالاد الجاز، وتآلفات القرار أو تحت المسيطر الراقية (Imaj7، IVmaj7).",
       sv: "Bossa nova, neosoul, lo-fi-beats, jazzballader och som förfinat tonika- eller subdominantackord (Imaj7, IVmaj7)."
     }),
@@ -1193,7 +1193,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 2",
       "tr": "7’li Akor • Seviye 2",
       "uk": "Септакорд • Рівень 2",
-      "ur": "سیونتھ کارڈ • درجہ 2",
+      "ur": "سیونتھ کورڈ • لیول 2",
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2"
     }),
@@ -1209,7 +1209,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord molowy septymowy (Cm7 / Cmin7)",
       "tr": "Minör 7’li Akor (Cm7 / Cmin7)",
       "uk": "Малий мінорний септакорд (Cm7 / Cmin7)",
-      "ur": "مائنر سیونتھ کارڈ (Cm7 / Cmin7)",
+      "ur": "مائنر سیونتھ کورڈ (Cm7 / Cmin7)",
       "ar": "تآلف السابعة الصغير (Cm7 / Cmin7)",
       sv: "Mollseptimackord (Cm7 / Cmin7)"
     }),
@@ -1239,7 +1239,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk molowy + septyma mała (10 PT)",
       "tr": "minör üçlü + küçük 7’li (10 YT)",
       "uk": "мінорний тризвук + мала септима (10 ПТ)",
-      "ur": "مائنر ٹرائی ایڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
+      "ur": "مائنر ٹرائڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
       "ar": "ثلاثي صغير + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "molltreklang + liten septima (10 HT)"
     }),
@@ -1291,7 +1291,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 3",
       "tr": "7’li Akor • Seviye 3",
       "uk": "Септакорд • Рівень 3",
-      "ur": "سیونتھ کارڈ • درجہ 3",
+      "ur": "سیونتھ کورڈ • لیول 3",
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3"
     }),
@@ -1337,7 +1337,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk zmniejszony + septyma mała (10 PT)",
       "tr": "eksik üçlü + küçük 7’li (10 YT)",
       "uk": "зменшений тризвук + мала септима (10 ПТ)",
-      "ur": "ڈمنشڈ ٹرائی ایڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
+      "ur": "ڈمنشڈ ٹرائڈ + چھوٹا سیونتھ (10 سیمی ٹون)",
       "ar": "ثلاثي ناقص + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "förminskad treklang + liten septima (10 HT)"
     }),
@@ -1389,7 +1389,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 3",
       "tr": "7’li Akor • Seviye 3",
       "uk": "Септакорд • Рівень 3",
-      "ur": "سیونتھ کارڈ • درجہ 3",
+      "ur": "سیونتھ کورڈ • لیول 3",
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3"
     }),
@@ -1465,7 +1465,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Budowanie napięcia w muzyce klasycznej i kinie niemym, chromatyczne przejścia (C → C♯°7 → Dm7) i uniwersalny klucz do modulacji.",
       "tr": "Klasik müzik ve sessiz filmlerde gerilim artırma, kromatik geçiş (C → C♯°7 → Dm7) ve modülasyon jokeri.",
       "uk": "Нагнітання напруги в класиці й німому кіно, хроматичні переходи (C → C♯°7 → Dm7) та універсальний джокер для модуляцій.",
-      "ur": "کلاسیکل اور خاموش فلموں میں سسپنس، کرومیٹک گزر (C → C♯°7 → Dm7) اور اسکیل بدلنے (ماڈیولیشن) کا جادوئی کارڈ۔",
+      "ur": "کلاسیکل اور خاموش فلموں میں سسپنس، کرومیٹک گزر (C → C♯°7 → Dm7) اور اسکیل بدلنے (ماڈیولیشن) کا جادوئی کورڈ۔",
       "ar": "تصعيد التوتر في الموسيقى الكلاسيكية والسينما الصامتة، والعبور الكروماتي (C → C♯°7 → Dm7) والانتقال المقامي السريع.",
       sv: "Spänningshöjare i klassisk musik och stumfilmsmusik, kromatiskt genomgångsackord (t.ex. C → C♯°7 → Dm7) och flexibel joker vid tonartsbyten."
     }),
@@ -1487,7 +1487,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Septymowy • Poziom 3",
       "tr": "7’li Akor • Seviye 3",
       "uk": "Септакорд • Рівень 3",
-      "ur": "سیونتھ کارڈ • درجہ 3",
+      "ur": "سیونتھ کورڈ • لیول 3",
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3"
     }),
@@ -1533,7 +1533,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "trójdźwięk molowy + septyma wielka (11 PT)",
       "tr": "minör üçlü + büyük 7’li (11 YT)",
       "uk": "мінорний тризвук + велика септима (11 ПТ)",
-      "ur": "مائنر ٹرائی ایڈ + بڑا سیونتھ (11 سیمی ٹون)",
+      "ur": "مائنر ٹرائڈ + بڑا سیونتھ (11 سیمی ٹون)",
       "ar": "ثلاثي صغير + سابعة كبيرة (11 نصف بُعد)",
       sv: "molltreklang + stor septima (11 HT)"
     }),
@@ -1548,7 +1548,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Tajemniczy, filmowy i pełen napięcia noir. W jego trzech górnych dźwiękach (Es–G–H) kryje się trójdźwięk zwiększony!",
       "tr": "Gizemli, sinematik ve gerilimli. Üstteki üç notası (E♭–G–B) içinde bir artık üçlü akor gizlidir!",
       "uk": "Загадковий, кінематографічний і напружений. У трьох верхніх звуках (E♭–G–B) ховається збільшений тризвук!",
-      "ur": "پراسرار، فلمی اور سنسنی خیز۔ اس کے اوپر کے تین سُروں (E♭–G–B) میں ایک آگمینٹڈ ٹرائی ایڈ چھپا ہوتا ہے!",
+      "ur": "پراسرار، فلمی اور سنسنی خیز۔ اس کے اوپر کے تین سُروں (E♭–G–B) میں ایک آگمینٹڈ ٹرائڈ چھپا ہوتا ہے!",
       "ar": "غامض وسينمائي ومشحون بالتوتر. تختبئ داخل نغماته الثلاث العليا (E♭–G–B) بنية تآلف زائد!",
       sv: "Gåtfull, filmisk, spänd och noir-aktig. I de tre översta tonerna (Ess–G–B) gömmer sig en överstigande treklang!"
     }),
@@ -1563,7 +1563,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Słynny finałowy akord „Jamesa Bonda” i kina noir oraz chromatyczne linie molowe („Stairway to Heaven”, „My Funny Valentine”).",
       "tr": "Meşhur “James Bond” ve kara film final akoru ile kromatik minör hatlar (“Stairway to Heaven”, “My Funny Valentine”).",
       "uk": "Знаменитий фінальний акорд «Джеймса Бонда» та фільмів нуар, а також хроматичні мінорні лінії («Stairway to Heaven», «My Funny Valentine»).",
-      "ur": "مشہور «جیمز بانڈ» اور فلم نوائر کا اختتامی کارڈ، نیز کرومیٹک مائنر دھنیں («Stairway to Heaven»، «My Funny Valentine»)۔",
+      "ur": "مشہور «جیمز بانڈ» اور فلم نوائر کا اختتامی کورڈ، نیز کرومیٹک مائنر دھنیں («Stairway to Heaven»، «My Funny Valentine»)۔",
       "ar": "تآلف الختام الشهير في أفلام «جيمس بوند» والسينما السوداء، وخطوط الباص الكروماتية في الصغير («Stairway to Heaven»، «My Funny Valentine»).",
       sv: "Det berömda slutackordet i James Bond och film noir, och den typiska klangen i kromatiska mollinjer (”Stairway to Heaven”, ”My Funny Valentine”)."
     }),
@@ -1585,7 +1585,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jazz i rozszerzenia • Poziom 4",
       "tr": "Caz &amp; Uzantı • Seviye 4",
       "uk": "Джаз і надбудови • Рівень 4",
-      "ur": "جاز اور اضافی سُر • درجہ 4",
+      "ur": "جاز اور اضافی سُر • لیول 4",
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4"
     }),
@@ -1601,7 +1601,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Akord major-9 (Cmaj9)",
       "tr": "Majör 9’lu Akor (Cmaj9)",
       "uk": "Мажорний нонакорд (Cmaj9)",
-      "ur": "میجر 9 کارڈ (Cmaj9)",
+      "ur": "میجر 9 کورڈ (Cmaj9)",
       "ar": "تآلف التاسعة الكبير (Cmaj9)",
       sv: "Major 9-ackord (Cmaj9)"
     }),
@@ -1631,7 +1631,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "akord maj7 + nona wielka (14 PT)",
       "tr": "maj7 akoru + büyük 9’lu (14 YT)",
       "uk": "акорд maj7 + велика нона (14 ПТ)",
-      "ur": "maj7 کارڈ + بڑا نائنتھ (14 سیمی ٹون)",
+      "ur": "maj7 کورڈ + بڑا نائنتھ (14 سیمی ٹون)",
       "ar": "تآلف maj7 + تاسعة كبيرة (14 نصف بُعد)",
       sv: "stort septimackord + stor nona (14 HT)"
     }),
@@ -1646,7 +1646,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Bogaty, lśniący, lekki i luksusowy. Na górze unosi się pełny trójdźwięk G-dur (G–H–D) nad ciepłym fundamentem C.",
       "tr": "Zengin, parıltılı, hafif ve lüks. Sıcak C temelinin üzerinde tam bir G majör üçlüsü (G–B–D) süzülür.",
       "uk": "Пишний, мерехтливий, легкий і розкішний. Над теплою основою C угорі ширяє цілий тризвук G-мажор (G–B–D).",
-      "ur": "پُررونق، چمکدار، ہلکا پھلکا اور شاہانہ۔ گرم C بنیاد کے اوپر ایک مکمل G میجر ٹرائی ایڈ (G–B–D) تیرتا محسوس ہوتا ہے۔",
+      "ur": "پُررونق، چمکدار، ہلکا پھلکا اور شاہانہ۔ گرم C بنیاد کے اوپر ایک مکمل G میجر ٹرائڈ (G–B–D) تیرتا محسوس ہوتا ہے۔",
       "ar": "غني ومتلألئ وخفيف وفاخر. فوق أساس C الدافئ يطفو تآلف G كبير كامل (G–B–D).",
       sv: "Fyllig, skimrande, tyngdlös och lyxig. Ovanpå det varma C-fundamentet svävar en hel G-durtreklang (G–B–D)."
     }),
@@ -1661,7 +1661,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Neo-soul, fusion, smooth jazz, R&amp;B oraz promienne akordy końcowe nowoczesnych aranżacji.",
       "tr": "Neo-soul, fusion, smooth jazz, R&amp;B ve modern düzenlemelerin parlak bitiş akorları.",
       "uk": "Нео-соул, ф’южн, смуз-джаз, R&amp;B і сяючі фінальні акорди сучасних аранжувань.",
-      "ur": "نیو سول، فیوژن، سموتھ جاز، R&amp;B اور جدید ارینجمنٹس کے تابناک اختتامی کارڈز۔",
+      "ur": "نیو سول، فیوژن، سموتھ جاز، R&amp;B اور جدید ارینجمنٹس کے تابناک اختتامی کورڈز۔",
       "ar": "النيو سول، الفيوجن، الجاز الهادئ، R&amp;B، وتآلفات الختام المشرقة في التوزيعات الحديثة.",
       sv: "Neosoul, fusion, smooth jazz, R&amp;B och strålande slutackord i moderna arrangemang."
     }),
@@ -1683,7 +1683,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jazz i rozszerzenia • Poziom 4",
       "tr": "Caz &amp; Uzantı • Seviye 4",
       "uk": "Джаз і надбудови • Рівень 4",
-      "ur": "جاز اور اضافی سُر • درجہ 4",
+      "ur": "جاز اور اضافی سُر • لیول 4",
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4"
     }),
@@ -1744,7 +1744,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Ognisty, dramatyczny, korzenny i niezwykle spragniony rozwiązania. Nad prymą C stoi pełny akord zmniejszony 7 (E–G–B–Des)!",
       "tr": "Ateşli, dramatik, baharatlı ve çözülmeye son derece istekli. C kök sesinin üzerinde eksiksiz bir eksik 7’li akor (E–G–B♭–D♭) yer alır!",
       "uk": "Палкий, драматичний, пряний і вкрай спраглий розв’язання. Над басом C розташований повний зменшений септакорд (E–G–B♭–D♭)!",
-      "ur": "پُرجوش، ڈرامائی، تیکھا اور حل ہونے کے لیے بے تاب۔ روٹ C کے اوپر ایک مکمل ڈمنشڈ 7 کارڈ (E–G–B♭–D♭) بیٹھا ہوتا ہے!",
+      "ur": "پُرجوش، ڈرامائی، تیکھا اور حل ہونے کے لیے بے تاب۔ روٹ C کے اوپر ایک مکمل ڈمنشڈ 7 کورڈ (E–G–B♭–D♭) بیٹھا ہوتا ہے!",
       "ar": "متقد ودرامي ولاذع ومتعطش بشدة للحل. فوق النغمة الأساسية C يستقر تآلف سابعة ناقص كامل (E–G–B♭–D♭)!",
       sv: "Eldig, dramatisk, kryddig och extremt sugen på upplösning. Ovanför grundtonen C ligger ett helt helförminskat septimackord (E–G–Bess–Dess)!"
     }),
@@ -1759,7 +1759,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Klasyczna dominanta jazzowa i flamenco przed akordem molowym (V7♭9 → i) — ciągnie nieodparcie do celu.",
       "tr": "Minör akora bağlanan klasik caz ve flamenko dominantı (V7♭9 → i) — karşı konulmaz bir çekim yaratır.",
       "uk": "Класична джазова й фламенко-домінанта перед мінорним акордом (V7♭9 → i) — непереборне тяжіння до мети.",
-      "ur": "مائنر کارڈ کی طرف لے جانے والا کلاسیکی جاز اور فلیمنکو ڈومیننٹ (V7♭9 → i) — زبردست کشش پیدا کرتا ہے۔",
+      "ur": "مائنر کورڈ کی طرف لے جانے والا کلاسیکی جاز اور فلیمنکو ڈومیننٹ (V7♭9 → i) — زبردست کشش پیدا کرتا ہے۔",
       "ar": "المسيطر الكلاسيكي في الجاز والفلامنكو قبل تآلف صغير (V7♭9 → i) — يجذب بقوة لا تُقاوَم.",
       sv: "Den klassiska dominanten i jazz och flamenco på väg till ett mollackord (V7♭9 → i). Drar oemotståndligt hemåt."
     }),
@@ -1781,7 +1781,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Jazz i rozszerzenia • Poziom 4",
       "tr": "Caz &amp; Uzantı • Seviye 4",
       "uk": "Джаз і надбудови • Рівень 4",
-      "ur": "جاز اور اضافی سُر • درجہ 4",
+      "ur": "جاز اور اضافی سُر • لیول 4",
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4"
     }),
@@ -1797,7 +1797,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "pl": "Dominanta 7♯9 • „Akord Hendriksa” (C7♯9)",
       "tr": "Dominant 7♯9 • “Hendrix Akoru” (C7♯9)",
       "uk": "Домінанта 7♯9 • «Акорд Гендрікса» (C7♯9)",
-      "ur": "ڈومیننٹ ⁦7♯9⁩ • «ہینڈرکس کارڈ» (C7♯9)",
+      "ur": "ڈومیننٹ ⁦7♯9⁩ • «ہینڈرکس کورڈ» (C7♯9)",
       "ar": "تآلف مسيطر ⁦7♯9⁩ • «تآلف هندريكس» (C7♯9)",
       sv: "Dominant 7♯9 • ”Hendrixackordet” (C7♯9)"
     }),

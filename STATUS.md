@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 26.12.2026, Gemini · `main` bei PR 113 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 26.12.2026, Account 1 · `main` bei PR 113 · veröffentlicht ist `0.63.0-beta` (Build 82), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,12 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Glossar robust machen** (Account 1, Zweig `claude/project-thread-pstydg`)
+
+- Fertig: Prüfung für Sprachen ohne Leerzeichen, Tonnamen je Verwendung, 128 statt 67 Begriffe, Abgleich mit den App-Texten (`glossary.py --audit`), berichtigte Texte (Urdu „Akkord“, „Meilensteine“ in vier Sprachen, Ukrainisch „Leitton“)
+- Fehlt: Pull Request nach Ja des Nutzers. Danach Sprachprofil für Japanisch als Entwurf
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
