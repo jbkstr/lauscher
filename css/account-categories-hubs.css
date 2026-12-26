@@ -5978,7 +5978,7 @@ button.account-row:focus-visible {
   stroke-width: 1;
 }
 
-.comping-key.is-right rect { fill: var(--sage); }
+.comping-key.is-right:not(.is-extra) rect { fill: var(--sage); }
 .comping-key.is-left rect { fill: var(--peach); }
 .comping-key.is-right.is-playing rect { fill: var(--sage-strong); }
 .comping-key.is-left.is-playing rect { fill: var(--peach-strong); }
@@ -5991,6 +5991,7 @@ button.account-row:focus-visible {
 }
 
 .comping-key.is-left text { fill: var(--peach-strong); }
+.comping-key.is-extra:not(.is-playing) text { fill: none; }
 .comping-key.is-playing text { fill: var(--on-strong-accent); }
 
 .comping-key-black {
@@ -6010,58 +6011,70 @@ button.account-row:focus-visible {
 
 .comping-grid {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 4px 8px;
+  gap: 8px;
+}
+
+/* Spalten: Hand, Tonname, Zeitleiste. Feste Breiten, damit alle Zeilen untereinander stehen */
+.comping-hand-rows {
+  display: grid;
+  grid-template-columns: 3.1rem 0.9rem minmax(0, 1fr);
+  gap: 2px 4px;
   align-items: center;
 }
 
-.comping-lane {
-  display: grid;
-  grid-template-columns: repeat(var(--comping-eighths, 8), minmax(0, 1fr));
-  min-height: 30px;
-  border-radius: 8px;
-  background: var(--bg-base);
+.comping-hand {
+  align-self: center;
+  font-size: 0.72rem;
+  font-weight: 800;
 }
 
-.comping-lane.comping-counts {
-  min-height: 0;
-  background: none;
+.comping-note {
+  color: var(--raccoon-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.comping-hand-rows.is-right .comping-hand { color: var(--sage-strong); }
+.comping-hand-rows.is-left .comping-hand { color: var(--peach-strong); }
+
+.comping-lane {
+  display: grid;
+  grid-template-columns: repeat(var(--comping-steps, 16), minmax(0, 1fr));
+  height: 14px;
+  border-radius: 3px;
+  background-color: var(--bg-base);
+  /* Feine Linie an jedem Schlag */
+  background-image: linear-gradient(90deg, var(--border-strong) 1px, transparent 1px);
+  background-size: calc(100% / var(--comping-beats, 4)) 100%;
+}
+
+.comping-lane.is-empty { visibility: hidden; }
+
+.comping-counts {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--comping-steps, 16) / 2), minmax(0, 1fr));
   color: var(--text-muted);
   font-size: 0.68rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .comping-counts .is-beat {
   color: var(--raccoon-dark);
-  font-size: 0.78rem;
   font-weight: 800;
 }
-
-.comping-counts span { padding-inline-start: 5px; }
-
-.comping-hand {
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
-.comping-hand.is-right { color: var(--sage-strong); }
-.comping-hand.is-left { color: var(--peach-strong); }
 
 .comping-hit {
   grid-row: 1;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  margin: 2px 1px;
-  padding-inline: 4px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  white-space: nowrap;
+  margin: 1px 1px 1px 0;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
 }
 
-.comping-hit.is-right { background: var(--sage); color: var(--sage-strong); }
-.comping-hit.is-left { background: var(--peach); color: var(--peach-strong); }
-.comping-hit.is-right.is-playing { background: var(--sage-strong); color: var(--on-strong-accent); }
-.comping-hit.is-left.is-playing { background: var(--peach-strong); color: var(--on-strong-accent); }
+.is-right .comping-hit { background: var(--sage); border-color: var(--sage-strong); }
+.is-left .comping-hit { background: var(--peach); border-color: var(--peach-strong); }
+.is-right .comping-hit.is-tie { background: none; border-style: dashed; }
+.is-right .comping-hit.is-playing { background: var(--sage-strong); }
+.is-left .comping-hit.is-playing { background: var(--peach-strong); }

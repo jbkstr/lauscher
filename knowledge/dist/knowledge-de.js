@@ -1611,146 +1611,167 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           <button type="button" class="btn-tool" data-jump-ref="tablature">Wissen: Tabulatur →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Klavier nach Akkorden begleiten","subtitle":"Was welche Hand spielt, wenn nur Akkorde über dem Text stehen","tag":"Klavierpraxis","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Klavier: vom Akkordblatt zum Song","subtitle":"Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen","tag":"Klavierpraxis","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praxis</span>
-        <h2>Was spielt welche Hand?</h2>
-        <p class="article-lead">Über dem Liedtext steht nur C, G, Am, F. Keine Noten, kein Rhythmus. Die kurze Antwort: Die linke Hand spielt den Bass, die rechte den Akkord, und die Melodie singt jemand. Alles Weitere baust du Schritt für Schritt darauf auf.</p>
-        <p>Ein Akkordsymbol sagt dir nur, <strong>welche Töne</strong> passen. Wo du sie greifst, wann du sie anschlägst und wie oft, entscheidest du. Deshalb gibt es hier nicht die eine richtige Lösung, aber ein paar Muster, die fast immer funktionieren.</p>
+        <h2>Vom Akkordblatt zum Song</h2>
+        <p class="article-lead">Du kannst die Akkorde. Links spielst du den Bass, rechts den Dreiklang, und trotzdem klingt es nicht nach dem Song. Das liegt nicht an deinen Griffen. Auf dem Akkordblatt fehlt das meiste von dem, was du auf der Aufnahme hörst.</p>
+        <p>Es fehlen der Weg des Basses, die Lage der Töne, der Rhythmus, die Einwürfe und der Aufbau. Hier kommen sie nacheinander dazu, Schicht für Schicht, immer mit denselben vier Akkorden.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Die Grundform</h4>
-          <p>Links ein einzelner Grundton, rechts der Dreiklang, beides auf der 1. So klingt es schon nach Begleitung. Tippe auf einen Akkord, um seine Tasten zu sehen und den Takt zu hören.</p>
-          <div data-comping-figure="hold"></div>
+          <h4>Beide Male steht C, G, Am, F auf dem Blatt</h4>
+          <p>Hör zuerst beide Fassungen. Im Bild ist jede Zeile eine Taste, von hoch nach tief, und die Kästchen zeigen, wann sie klingt. Tippst du auf einen Akkord, hörst du nur diesen Takt.</p>
+          <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Grundform</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Wie auf dem Blatt</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Wie im Song</span></button>
           </div>
         </div>
-        <h3>1. Klär zuerst, wer die Melodie hat</h3>
+        <h3>1. Erst hören: Wer spielt was?</h3>
+        <p>Auf der Aufnahme spielt meist eine ganze Band, du hast zwei Hände. Spiel deshalb nicht alles nach, sondern übersetze das Wichtigste.</p>
         <ul class="article-steps-list">
-          <li><strong>Jemand singt, vielleicht du selbst:</strong> Links Bass, rechts Akkorde. Die Melodie spielst du nicht mit, sonst kommst du dem Gesang in die Quere. Darum geht es in den meisten Popsongs und in diesem Artikel.</li>
-          <li><strong>Niemand singt:</strong> Die rechte Hand übernimmt die Melodie, die linke Bass und Akkorde zusammen. Das ist schwerer und kommt weiter unten.</li>
-          <li><strong>Du spielst in einer Band:</strong> Den Grundton hat schon der Bass. Links reicht dann wenig oder gar nichts.</li>
+          <li><strong>Bass und Bassdrum</strong> werden zur linken Hand.</li>
+          <li><strong>Snare oder Klatschen</strong> werden zu Akzenten rechts, meist auf 2 und 4.</li>
+          <li><strong>Hi-Hat oder Gitarre</strong> werden zu leisen Tönen dazwischen, oft mit dem Daumen.</li>
+          <li><strong>Streicher und Flächen</strong> werden zu liegenden Tönen und Pedal.</li>
+          <li><strong>Das Riff, das jeder erkennt,</strong> kommt nach oben in die rechte Hand.</li>
+          <li><strong>Den Gesang</strong> spielst du nicht mit. Du lässt ihm Platz.</li>
         </ul>
-        <h3>2. Links: ein Ton genügt</h3>
-        <p>Der Buchstabe vorn im Symbol ist der Grundton: bei Am das A, bei G das G. Den spielst du links, gut eine Oktave unter dem mittleren C. Willst du mehr Fülle, nimm die Oktave oder die Quinte dazu. Die Terz lässt du dort unten weg, denn tiefe, enge Töne klingen schnell matschig.</p>
-        <div class="article-highlight-box comping-example">
-          <h4>Matschig oder klar?</h4>
-          <p>Rechts bleibt alles gleich. Nur links wechselt der volle Dreiklang zum einzelnen Grundton.</p>
-          <div data-comping-figure="muddy"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="muddy">▶ <span class="demo-action">Links voller Akkord</span></button>
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Links nur Grundton</span></button>
-          </div>
-        </div>
-        <p>Steht ein Schrägstrich im Symbol, sagt er dir den Basston: Bei <strong>C/E</strong> spielst du rechts C und links E.</p>
-        <h3>3. Rechts: der kürzeste Weg</h3>
-        <p>Hier bleiben viele stecken. Wer jeden Akkord vom Grundton aus greift, springt mit der ganzen Hand über die Tasten. Du darfst die drei Töne aber in jeder Reihenfolge greifen. Das heißt <strong>Umkehrung</strong>. Such die Lage, die am nächsten liegt, und lass gemeinsame Töne einfach liegen.</p>
+        <p>Hör den Refrain dreimal: einmal nur auf den Bass, einmal nur auf das Schlagzeug und einmal auf das, was du mitsummen würdest. Daraus wählst du <strong>eine Basslinie, einen Rhythmus und ein Erkennungszeichen</strong>. Mehr braucht es selten.</p>
+        <h3>2. Links: Der Bass will irgendwohin</h3>
+        <p>Setzt du nur den Grundton auf die 1, stehen vier Akkorde nebeneinander. Im Song spielt der Bass eine Linie, die sie verbindet. Dafür gibt es drei Mittel:</p>
         <ul class="article-steps-list">
-          <li><strong>C:</strong> C–E–G, Finger 1–3–5</li>
-          <li><strong>G:</strong> H–D–G, Finger 1–2–5. Das G bleibt liegen.</li>
-          <li><strong>Am:</strong> C–E–A, Finger 1–2–5. Alle drei rücken eine Taste nach oben.</li>
-          <li><strong>F:</strong> C–F–A, Finger 1–3–5. C und A bleiben liegen.</li>
+          <li><strong>Den Rhythmus der Bassdrum übernehmen.</strong> Sehr häufig ist 1, „2 und“, 3.</li>
+          <li><strong>In Schritten gehen statt zu springen.</strong> Nimm beim G-Akkord das H in den Bass, dann läuft er C, H, A. Auf dem Blatt heißt das G/H, international G/B.</li>
+          <li><strong>Kurz vor dem Wechsel einen Zwischenton spielen.</strong> Hier führt ein G von A nach F und später von F zurück nach C.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Springen oder gleiten?</h4>
-          <p>Dieselben vier Akkorde. Achte auf den obersten Ton: Einmal hüpft er, einmal bewegt er sich höchstens um eine Taste.</p>
-          <div data-comping-figure="jumps"></div>
+          <h4>Vom Grundton zur Linie</h4>
+          <p>Rechts bleibt alles gleich, nur die linke Hand ändert sich.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="jumps">▶ <span class="demo-action">Immer Grundstellung</span></button>
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Kurze Wege</span></button>
-          </div>
-          <p>Kurze Wege sind nicht nur leichter zu spielen, sie klingen auch ruhiger.</p>
-        </div>
-        <h3>4. Sechs Muster für den Rhythmus</h3>
-        <p>Die Griffe bleiben ab jetzt immer gleich. Neu ist nur, wann welche Hand spielt. Fang oben an und nimm das nächste Muster erst, wenn das vorige ohne Nachdenken läuft.</p>
-        <div class="article-highlight-box comping-example">
-          <h4>Muster 1: Ruhiger Puls</h4>
-          <p>Rechts auf jeden Schlag, links hält den Bass. Passt zu sehr vielen Popsongs. Spiel die 1 etwas kräftiger und den Rest leise.</p>
-          <div data-comping-figure="pulse"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="pulse">▶ <span class="demo-action">Ruhiger Puls</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Nur Grundtöne</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Basslinie</span></button>
           </div>
         </div>
+        <h3>3. Rechts: Klang statt Dreiklang</h3>
+        <p>In Popsongs hörst du den blanken Dreiklang seltener, als das Blatt vermuten lässt. Drei Dinge machen den Unterschied:</p>
+        <ul class="article-steps-list">
+          <li><strong>Ein Ton bleibt liegen.</strong> Das G passt hier zu allen vier Akkorden. Aus Am wird dadurch Am7, und das F klingt ohne seine Terz A offen und weit (Fsus2).</li>
+          <li><strong>Doppelte Töne fallen weg.</strong> Liegt das H schon im Bass, brauchst du es rechts nicht noch einmal.</li>
+          <li><strong>Der oberste Ton zählt am meisten.</strong> Man hört ihn als kleine Melodie, hier C, D, C, C. Reibt er sich mit dem Gesang, such eine andere Lage.</li>
+        </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Muster 2: Wechselschlag</h4>
-          <p>Links auf 1 und 3, rechts auf 2 und 4. Die Hände wechseln sich ab, nie spielen beide zugleich. Typisch für Folk, Country und viele Mitsinglieder. Links wechselst du zwischen Grundton und Quinte.</p>
-          <div data-comping-figure="alternate"></div>
+          <h4>Dreiklang oder offene Lage?</h4>
+          <p>Die Basslinie ist dieselbe. Rechts bewegt sich nur noch, was sich bewegen muss.</p>
+          <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="alternate">▶ <span class="demo-action">Wechselschlag</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Dreiklänge</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Offene Lage</span></button>
           </div>
         </div>
+        <h3>4. Beide Hände spielen einen Groove</h3>
+        <p>Hier hakt es oft am meisten. Viele üben rechts und links getrennt und setzen beides dann zusammen. Der Groove entsteht aber erst <strong>zwischen</strong> den Händen. Teil dafür die rechte Hand auf: Die oberen Töne kommen auf die Schläge, der Daumen spielt leise dazwischen. Zusammen mit dem Bass ergibt das durchgehende Achtel, wie bei einer Hi-Hat.</p>
+        <p>Klopf es zuerst auf den Tisch und sprich dazu: „beide, Daumen, oben, beide, beide, Daumen, oben, Daumen“. Erst wenn das rund läuft, kommen die Tasten dazu.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Muster 3: Zerlegter Akkord</h4>
-          <p>Rechts spielst du die Töne nacheinander in Achteln: unten, Mitte, oben, Mitte. Links bleibt der lange Grundton. Gut für ruhige Strophen, am besten mit Pedal.</p>
-          <div data-comping-figure="broken"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Zerlegter Akkord</span></button>
-          </div>
-        </div>
-        <div class="article-highlight-box comping-example">
-          <h4>Muster 4: Balladen-Bass</h4>
-          <p>Jetzt bewegt sich die linke Hand: Grundton, Quinte, Oktave, Quinte, meist mit den Fingern 5–2–1–2. Rechts liegt der Akkord. Klingt groß und ist leichter, als es wirkt, weil die Handform bei jedem dieser Akkorde gleich bleibt.</p>
-          <div data-comping-figure="ballad"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="ballad">▶ <span class="demo-action">Balladen-Bass</span></button>
-          </div>
-        </div>
-        <div class="article-highlight-box comping-example">
-          <h4>Muster 5: Pop-Groove</h4>
-          <p>Rechts auf 1, auf „2 und“ und auf 4, links auf 1 und 3. Zähl laut „1 und 2 und 3 und 4 und“. Der zweite Akkord kommt genau zwischen 2 und 3 und gibt den Schwung.</p>
+          <h4>Gehalten oder im Groove?</h4>
+          <p>Dieselben Töne, nur anders über den Takt verteilt.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Pop-Groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Akkorde gehalten</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Mit Groove</span></button>
           </div>
         </div>
+        <h3>5. Der Akkord kommt früher als gedacht</h3>
+        <p>In vielen Popsongs wechselt der Akkord nicht auf der 1, sondern schon auf „4 und“. Der Bass kommt trotzdem auf der 1. Diese kleine Verschiebung gibt Schub, und ohne sie klingt ein Song schnell brav. Im Bild zeigt der gestrichelte Rahmen einen Ton, der aus dem Takt davor noch liegt.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Muster 6: Dreivierteltakt</h4>
-          <p>Hat der Song drei Schläge pro Takt, spielst du links auf 1 und rechts auf 2 und 3.</p>
-          <div data-comping-figure="waltz"></div>
+          <h4>Auf der 1 oder vorgezogen?</h4>
+          <p>Achte auf den Übergang zwischen den Takten. Üb das Vorziehen zuerst nur an einer einzigen Stelle, zum Beispiel vor dem F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="waltz">▶ <span class="demo-action">Dreivierteltakt</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Wechsel auf der 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Vorgezogen</span></button>
           </div>
         </div>
-        <h3>5. Strophe leise, Refrain groß</h3>
-        <p>Ein ganzer Song mit nur einem Muster wird schnell eintönig. Du brauchst dafür keine neuen Akkorde. Nimm für die Strophe ein ruhiges Muster und für den Refrain ein volleres: links Oktaven, rechts Akkorde auf jeden Schlag. Vor dem Refrain darfst du auch einen Takt lang fast nichts spielen.</p>
+        <h3>6. In die Lücken spielen</h3>
+        <p>Singt gerade niemand, darf das Klavier antworten. Drei bis fünf Töne reichen, und der letzte führt in den nächsten Akkord. In C-Dur passen <strong>C, D, E, G und A</strong> über alle vier Akkorde. Hat der Song ein bekanntes Riff, nimm das statt eines eigenen Einwurfs. Es sagt den Leuten schneller als jeder schöne Akkord, welcher Song gerade läuft.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Gleiche Akkorde, zwei Stimmungen</h4>
-          <p>Erst viermal zerlegt, dann viermal voll.</p>
+          <h4>Der vierte Takt antwortet</h4>
+          <p>Im Bild siehst du den Takt mit dem Einwurf.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Ohne Einwurf</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Mit Einwurf</span></button>
+          </div>
+        </div>
+        <h3>7. Strophe und Refrain sind nicht gleich</h3>
+        <p>Meist kommen im ganzen Song dieselben paar Akkorde wieder. Dass sich trotzdem etwas entwickelt, liegt an vier Reglern: wie viele Töne, wie hoch, wie laut und wie bewegt der Bass ist.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> das Riff oder die oberen Töne allein.</li>
+          <li><strong>Strophe:</strong> langer Bass, wenige Töne, viel Platz für den Text.</li>
+          <li><strong>Vor dem Refrain:</strong> der Groove setzt ein und wird lauter. Oder du lässt einen Schlag Stille.</li>
+          <li><strong>Refrain:</strong> Oktaven links, volle Akkorde rechts, Akzente auf 2 und 4.</li>
+          <li><strong>Letzte Strophe oder Bridge:</strong> noch einmal fast nichts. Dann wirkt der letzte Refrain.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Vier Takte Strophe, vier Takte Refrain</h4>
+          <p>Beide Teile haben dieselben Akkorde und dasselbe Tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Strophe, dann Refrain</span></button>
+          </div>
+        </div>
+        <h3>8. Welcher Typ ist dein Song?</h3>
+        <p>Nicht jeder Song schaukelt in Achteln. Basslinie und Lage nimmst du mit, nur der Rhythmus wechselt. Die genannten Songs stehen für die Spielart, die Beispiele sind eigene kleine Muster.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Zerlegte Sechzehntel</h4>
+          <p>Du hörst ein gleichmäßiges Perlen, wie in „Someone Like You“ von Adele. Rechts wechselst du zwischen unten, oben, Mitte, oben, links liegt ein langer Bass. Betont wird nur der erste Ton jeder Vierergruppe.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken,chorus">▶ <span class="demo-action">Strophe und Refrain</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Zerlegte Sechzehntel</span></button>
           </div>
         </div>
-        <h3>6. Wenn niemand singt</h3>
-        <p>Dann spielt die rechte Hand die Melodie, am besten etwas lauter als alles andere. Links nimmst du den Balladen-Bass oder einfach den Grundton. Klingt es zu dünn, leg auf der 1 rechts einen Akkordton unter die Melodie.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Melodie rechts, Begleitung links</h4>
-          <p>Links spielt genau dasselbe wie im Balladen-Bass.</p>
-          <div data-comping-figure="melody"></div>
+          <h4>Drei, drei, zwei</h4>
+          <p>Du hörst ein kreisendes Muster, das sich gegen den Takt stellt, wie in „Clocks“ von Coldplay. Teil acht Achtel in 3 + 3 + 2 und betone jeweils den obersten Ton. Der Fuß klopft dabei gleichmäßig Viertel.</p>
+          <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="melody">▶ <span class="demo-action">Melodie und Begleitung</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Drei, drei, zwei</span></button>
           </div>
         </div>
-        <h3>7. Das Pedal: erst spielen, dann wechseln</h3>
-        <p>Das rechte Pedal verbindet die Akkorde. Der Trick ist die Reihenfolge: Spiel den neuen Akkord, heb <strong>direkt danach</strong> den Fuß und tritt sofort wieder. Trittst du durch, ohne zu wechseln, mischen sich alle Akkorde. Hebst du zu früh, entsteht ein Loch. Üb es zuerst mit der Grundform.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Sechsachtel-Ballade</h4>
+          <p>Du kannst „1 2 3 4 5 6“ mitzählen und wiegst dich auf 1 und 4, wie in „Hallelujah“ von Leonard Cohen. Links kommt der Bass auf 1 und 4, rechts läuft der Akkord hoch und wieder herunter.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Sechsachtel-Ballade</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Gitarrensong</h4>
+          <p>Im Original spielt vor allem eine Gitarre. Übertrag ihr Schlagmuster, statt Dreiklänge zu halten. Sehr verbreitet ist „ab, ab auf, auf ab auf“: rechts auf 1, 2, „2 und“, „3 und“, 4, „4 und“. Auf der 3 fehlt der Schlag, dort springt die linke Hand ein.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitarrensong</span></button>
+          </div>
+        </div>
+        <h3>So gehst du an einen neuen Song</h3>
+        <ol class="article-steps-list">
+          <li><strong>Hören:</strong> Refrain dreimal, wie oben. Notiere auf dem Blatt, wo der Bass spielt und ob der Akkord auf der 1 oder früher wechselt.</li>
+          <li><strong>Bass:</strong> Spiel nur die Basslinie und summ die Melodie dazu.</li>
+          <li><strong>Lage:</strong> Such den Ton, der liegen bleiben kann, und schreib dir die obersten Töne auf.</li>
+          <li><strong>Groove:</strong> Üb ihn mit nur zwei Akkorden im Kreis, langsam, bis du dabei reden kannst.</li>
+          <li><strong>Song:</strong> Spiel alles in einem Zug durch. Danach dünnst du die Strophe aus und setzt zuletzt Riff und Einwürfe dazu.</li>
+        </ol>
         <h3>Wenn es hakt</h3>
         <ul class="article-steps-list">
-          <li><strong>Vor jedem Wechsel entsteht eine Pause:</strong> Spiel langsamer und lass den letzten Schlag im Takt weg. So hat die Hand Zeit für den Weg, und die 1 kommt pünktlich. Ein pünktlicher Bass ist wichtiger als ein vollständiger Akkord.</li>
-          <li><strong>Die Hände kleben aneinander:</strong> Klopf das Muster zuerst mit beiden Händen auf den Tisch, ganz ohne Töne. Klappt das, kommen die Tasten dazu.</li>
-          <li><strong>Beim Singen bricht alles zusammen:</strong> Geh ein Muster zurück. Singen und Grundform zusammen klingt besser als ein schweres Muster, das stockt.</li>
-          <li><strong>Das Symbol ist zu kompliziert:</strong> Aus C7, Cmaj7 oder Cadd9 darf beim Üben erst einmal C werden, aus Am7 ein Am. Die Farbe holst du später dazu. Bei <strong>Csus4</strong> ersetzt du das E durch F.</li>
-          <li><strong>Es klingt langweilig:</strong> Spiel nicht mehr Töne, sondern mehr Unterschied: leiser, lauter, Pause, anderes Muster.</li>
+          <li><strong>Es ist zu viel auf einmal:</strong> Lass Schichten weg, und zwar in dieser Reihenfolge: Einwürfe, Vorziehen, Daumen. Der Bass bleibt.</li>
+          <li><strong>Der Groove stockt beim Wechsel:</strong> Üb nur die Nahtstelle, also den letzten Schlag eines Takts und den ersten des nächsten.</li>
+          <li><strong>Es klingt steif:</strong> Prüf die Lautstärken. Bass und obere Töne tragen, der Daumen ist fast nur zu ahnen.</li>
+          <li><strong>Es klingt matschig:</strong> Wechsle das Pedal mit jedem neuen Basston, direkt nach dem Anschlag. Und lass links die Terz weg.</li>
+          <li><strong>Beim Singen bricht alles zusammen:</strong> Geh eine Schicht zurück, bis beides zusammen läuft.</li>
+          <li><strong>Niemand singt:</strong> Dann spielt rechts oben die Melodie, darunter ein oder zwei Akkordtöne auf den Schlägen. Die Töne dazwischen übernimmt die linke Hand.</li>
+          <li><strong>Es klingt trotz allem falsch:</strong> Trau deinem Ohr mehr als dem Blatt. Akkordblätter aus dem Internet lassen Basstöne und schnelle Wechsel oft weg.</li>
         </ul>
-        <h3>Ein neuer Song in fünf Runden</h3>
-        <p>Das klappt allein und im Unterricht. Jede Runde geht einmal durch den ganzen Song, damit du ihn von Anfang an als Ganzes spielst.</p>
-        <ol class="article-steps-list">
-          <li><strong>Nur links:</strong> Grundtöne auf der 1, dazu singen oder summen.</li>
-          <li><strong>Nur rechts:</strong> Such für jeden Akkord die nächste Lage und schreib sie dir auf.</li>
-          <li><strong>Zusammen:</strong> die Grundform, langsam und ohne anzuhalten.</li>
-          <li><strong>Ein Muster:</strong> such dir eins aus, das zum Song passt.</li>
-          <li><strong>Zwei Muster:</strong> eins für die Strophe, eins für den Refrain.</li>
-        </ol>
-        <p>Andere Akkorde im Song? Unter „Werkzeuge“ zeigt dir die Klaviatur zu den gängigen Akkorden alle Umkehrungen mit Fingersatz.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Werkzeug: Klaviatur →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Wissen: Singen &amp; Spielen →</button>

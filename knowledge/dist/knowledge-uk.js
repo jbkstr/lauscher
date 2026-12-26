@@ -2959,146 +2959,167 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Теорія: Табулатура →</button>
         </div>
       </div>
-    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano accompaniment from chord symbols","subtitle":"What each hand plays when all you have is chords above the lyrics","tag":"Piano practice","render":() => `
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano: from chord sheet to song","subtitle":"Why bass on the left and triads on the right don’t sound like the song yet","tag":"Piano practice","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Practice</span>
-        <h2>Which hand plays what?</h2>
-        <p class="article-lead">Above the lyrics it just says C, G, Am, F. No notes, no rhythm. The short answer: your left hand plays the bass, your right hand plays the chord, and someone sings the melody. Everything else builds on that, one step at a time.</p>
-        <p>A chord symbol only tells you <strong>which notes</strong> fit. Where you play them, when and how often is up to you. So there is no single right answer, but there are a few patterns that almost always work.</p>
+        <h2>From chord sheet to song</h2>
+        <p class="article-lead">You know the chords. You play the bass on the left and the triad on the right, and it still doesn’t sound like the song. Your chord shapes are not the problem. The chord sheet leaves out most of what you hear on the recording.</p>
+        <p>What’s missing is where the bass is heading, how the notes are spread, the rhythm, the fills and the build-up. Here they are added one after another, layer by layer, always over the same four chords.</p>
         <div class="article-highlight-box comping-example">
-          <h4>The basic form</h4>
-          <p>One root note on the left, the triad on the right, both on beat 1. That already sounds like an accompaniment. Tap a chord to see its keys and hear the bar.</p>
-          <div data-comping-figure="hold"></div>
+          <h4>Both times the sheet says C, G, Am, F</h4>
+          <p>Listen to both versions first. In the chart, each row is one key, from high to low, and the boxes show when it sounds. Tap a chord to hear just that bar.</p>
+          <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Basic form</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">As on the sheet</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">As in a song</span></button>
           </div>
         </div>
-        <h3>1. First, find out who has the melody</h3>
+        <h3>1. Listen first: who plays what?</h3>
+        <p>On the recording, there is usually a whole band. You have two hands. So don’t try to copy everything. Translate what matters most.</p>
         <ul class="article-steps-list">
-          <li><strong>Someone is singing, maybe you:</strong> bass on the left, chords on the right. You don’t play the melody as well, or you get in the singer’s way. This is what most pop songs need, and what this article is mainly about.</li>
-          <li><strong>Nobody is singing:</strong> your right hand takes the melody, and your left hand covers bass and chords together. That is harder and comes further down.</li>
-          <li><strong>You play in a band:</strong> the bass player already has the root. Your left hand can do very little, or nothing at all.</li>
+          <li><strong>Bass and kick drum</strong> become your left hand.</li>
+          <li><strong>Snare or claps</strong> become right-hand accents, usually on 2 and 4.</li>
+          <li><strong>Hi-hat or guitar</strong> become soft notes in between, often played with the thumb.</li>
+          <li><strong>Strings and pads</strong> become held notes and pedal.</li>
+          <li><strong>The riff everyone recognizes</strong> goes on top in your right hand.</li>
+          <li><strong>The vocals</strong> are not yours to play. You leave room for them.</li>
         </ul>
-        <h3>2. Left hand: one note is enough</h3>
-        <p>The letter at the start of the symbol is the root: A for Am, G for G. Play it with your left hand, an octave or so below middle C. For a fuller sound, add the octave or the fifth. Leave out the third down there, because low notes close together quickly sound muddy.</p>
-        <div class="article-highlight-box comping-example">
-          <h4>Muddy or clear?</h4>
-          <p>The right hand stays the same. Only the left hand changes, from a full triad to a single root.</p>
-          <div data-comping-figure="muddy"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="muddy">▶ <span class="demo-action">Full chord on the left</span></button>
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Root only</span></button>
-          </div>
-        </div>
-        <p>If the symbol has a slash, it tells you the bass note: for <strong>C/E</strong>, play C on the right and E on the left.</p>
-        <h3>3. Right hand: the shortest way</h3>
-        <p>This is where many people get stuck. If you build every chord up from its root, your whole hand jumps across the keys. But you can stack the three notes in any order. That is called an <strong>inversion</strong>. Look for the position that is closest, and simply hold on to the notes both chords share.</p>
+        <p>Listen to the chorus three times: once for the bass only, once for the drums only, and once for whatever you would hum along to. From that, pick <strong>one bass line, one rhythm and one signature element</strong>. You rarely need more.</p>
+        <h3>2. Left hand: the bass is going somewhere</h3>
+        <p>If you only put the root on beat 1, you get four separate chords. In a song, the bass plays a line that connects them. There are three ways to do that:</p>
         <ul class="article-steps-list">
-          <li><strong>C:</strong> C–E–G, fingers 1–3–5</li>
-          <li><strong>G:</strong> B–D–G, fingers 1–2–5. The G stays.</li>
-          <li><strong>Am:</strong> C–E–A, fingers 1–2–5. All three move up one key.</li>
-          <li><strong>F:</strong> C–F–A, fingers 1–3–5. C and A stay.</li>
+          <li><strong>Borrow the rhythm of the kick drum.</strong> A very common one is 1, the “and” of 2, and 3.</li>
+          <li><strong>Walk instead of jumping.</strong> Put a B in the bass under the G chord, and the line runs C, B, A. On a chord sheet, that is written G/B.</li>
+          <li><strong>Play a connecting note just before the change.</strong> Here, a G leads from A to F, and later from F back to C.</li>
         </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Jump or glide?</h4>
-          <p>The same four chords. Listen to the top note: one version leaps around, the other never moves more than one key.</p>
-          <div data-comping-figure="jumps"></div>
+          <h4>From roots to a line</h4>
+          <p>The right hand stays the same. Only the left hand changes.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="jumps">▶ <span class="demo-action">Always root position</span></button>
-            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Short moves</span></button>
-          </div>
-          <p>Short moves are not only easier to play, they also sound calmer.</p>
-        </div>
-        <h3>4. Six rhythm patterns</h3>
-        <p>From here on, the chord shapes stay the same. The only new thing is when each hand plays. Start at the top and move on only when the previous pattern runs without thinking.</p>
-        <div class="article-highlight-box comping-example">
-          <h4>Pattern 1: Steady pulse</h4>
-          <p>The right hand plays on every beat, the left holds the bass. This fits a great many pop songs. Play beat 1 a little stronger and keep the rest soft.</p>
-          <div data-comping-figure="pulse"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="pulse">▶ <span class="demo-action">Steady pulse</span></button>
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Roots only</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bass line</span></button>
           </div>
         </div>
+        <h3>3. Right hand: sound, not triads</h3>
+        <p>In pop songs, you hear plain triads less often than the sheet suggests. Three things make the difference:</p>
+        <ul class="article-steps-list">
+          <li><strong>One note stays put.</strong> Here, the G fits all four chords. It turns Am into Am7, and without its third, A, the F sounds open and wide (Fsus2).</li>
+          <li><strong>Doubled notes are dropped.</strong> If the B is already in the bass, you don’t need it again on the right.</li>
+          <li><strong>The top note matters most.</strong> People hear it as a small melody, here C, D, C, C. If it clashes with the vocals, find another position.</li>
+        </ul>
         <div class="article-highlight-box comping-example">
-          <h4>Pattern 2: Bass and chord in turn</h4>
-          <p>Left on 1 and 3, right on 2 and 4. The hands take turns and never play together. Typical of folk, country and many singalong songs. The left hand alternates between root and fifth.</p>
-          <div data-comping-figure="alternate"></div>
+          <h4>Triads or open voicing?</h4>
+          <p>The bass line is the same. On the right, only the notes that have to move still move.</p>
+          <div data-comping-figure="voicing"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="alternate">▶ <span class="demo-action">Bass and chord in turn</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Triads</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Open voicing</span></button>
           </div>
         </div>
+        <h3>4. Both hands play one groove</h3>
+        <p>This is often the hardest part. Many people practice right and left separately and then put them together. But the groove only happens <strong>between</strong> the hands. So split your right hand: the upper notes go on the beats, and the thumb plays softly in between. Together with the bass, that gives you steady eighth notes, like a hi-hat.</p>
+        <p>Tap it on a table first and say: “both, thumb, top, both, both, thumb, top, thumb.” Add the keys only once that feels smooth.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Pattern 3: Broken chord</h4>
-          <p>The right hand plays the notes one after another in eighth notes: bottom, middle, top, middle. The left hand keeps its long root. Good for quiet verses, ideally with pedal.</p>
-          <div data-comping-figure="broken"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken chord</span></button>
-          </div>
-        </div>
-        <div class="article-highlight-box comping-example">
-          <h4>Pattern 4: Ballad bass</h4>
-          <p>Now the left hand moves: root, fifth, octave, fifth, usually with fingers 5–2–1–2. The right hand holds the chord. It sounds big and is easier than it seems, because your hand keeps the same shape for each of these chords.</p>
-          <div data-comping-figure="ballad"></div>
-          <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="ballad">▶ <span class="demo-action">Ballad bass</span></button>
-          </div>
-        </div>
-        <div class="article-highlight-box comping-example">
-          <h4>Pattern 5: Pop groove</h4>
-          <p>Right on 1, on the “and” of 2, and on 4, left on 1 and 3. Count out loud: “1 and 2 and 3 and 4 and.” The second chord lands exactly between 2 and 3 and gives the pattern its drive.</p>
+          <h4>Held or in the groove?</h4>
+          <p>The same notes, just spread differently across the bar.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Pop groove</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Chords held</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">With groove</span></button>
           </div>
         </div>
+        <h3>5. The chord arrives earlier than you think</h3>
+        <p>In many pop songs, the chord doesn’t change on beat 1 but already on the “and” of 4. The bass still lands on 1. This small shift pushes the music forward, and without it a song can sound stiff. In the chart, a dashed outline marks a note that is still held from the bar before.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Pattern 6: Three-four time</h4>
-          <p>If the song has three beats per bar, play the left hand on 1 and the right on 2 and 3.</p>
-          <div data-comping-figure="waltz"></div>
+          <h4>On beat 1 or early?</h4>
+          <p>Listen to the moment between two bars. Practice the early change in just one place at first, for example before the F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="waltz">▶ <span class="demo-action">Three-four time</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Change on beat 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Early change</span></button>
           </div>
         </div>
-        <h3>5. Quiet verse, big chorus</h3>
-        <p>A whole song with a single pattern soon gets monotonous. You don’t need new chords to fix that. Use a quiet pattern for the verse and a fuller one for the chorus: octaves on the left, chords on every beat on the right. Just before the chorus, you can also play almost nothing for a bar.</p>
+        <h3>6. Play into the gaps</h3>
+        <p>When nobody is singing, the piano can answer. Three to five notes are enough, and the last one leads into the next chord. In C major, <strong>C, D, E, G and A</strong> fit over all four chords. If the song has a well-known riff, use that instead of a fill of your own. It tells people which song this is faster than any beautiful chord.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Same chords, two moods</h4>
-          <p>Four broken chords first, then four full ones.</p>
+          <h4>The fourth bar answers</h4>
+          <p>The chart shows the bar with the fill.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Without fill</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">With fill</span></button>
+          </div>
+        </div>
+        <h3>7. Verse and chorus are not the same</h3>
+        <p>Often the same few chords come around for the whole song. It still goes somewhere because of four controls: how many notes, how high, how loud, and how busy the bass is.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> the riff, or just the upper notes.</li>
+          <li><strong>Verse:</strong> long bass notes, few notes on top, plenty of room for the words.</li>
+          <li><strong>Before the chorus:</strong> the groove comes in and gets louder. Or you leave one beat of silence.</li>
+          <li><strong>Chorus:</strong> octaves on the left, full chords on the right, accents on 2 and 4.</li>
+          <li><strong>Last verse or bridge:</strong> almost nothing once more. That makes the final chorus count.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Four bars of verse, four bars of chorus</h4>
+          <p>Both parts use the same chords and the same tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Verse, then chorus</span></button>
+          </div>
+        </div>
+        <h3>8. What type is your song?</h3>
+        <p>Not every song rocks along in eighth notes. Keep the bass line and the voicing, and just change the rhythm. The songs named here stand for a way of playing. The examples are small patterns of our own.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Broken sixteenths</h4>
+          <p>You hear an even ripple, as in “Someone Like You” by Adele. The right hand alternates bottom, top, middle, top over a long bass note. Only the first note of each group of four is stressed.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="broken,chorus">▶ <span class="demo-action">Verse and chorus</span></button>
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken sixteenths</span></button>
           </div>
         </div>
-        <h3>6. When nobody is singing</h3>
-        <p>Then the right hand plays the melody, ideally a little louder than everything else. The left hand takes the ballad bass or simply the root. If it sounds thin, add one chord note below the melody on beat 1.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Melody right, accompaniment left</h4>
-          <p>The left hand plays exactly what it plays in the ballad bass.</p>
-          <div data-comping-figure="melody"></div>
+          <h4>Three, three, two</h4>
+          <p>You hear a circling pattern that pulls against the beat, as in “Clocks” by Coldplay. Divide eight eighth notes into 3 + 3 + 2 and stress the top note each time. Your foot keeps tapping steady quarter notes.</p>
+          <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-comping="melody">▶ <span class="demo-action">Melody and accompaniment</span></button>
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Three, three, two</span></button>
           </div>
         </div>
-        <h3>7. The pedal: play first, then change</h3>
-        <p>The right pedal connects the chords. The trick is the order: play the new chord, lift your foot <strong>right after it</strong> and press again at once. If you hold the pedal without changing, all the chords blur together. If you lift too early, you get a gap. Practice it with the basic form first.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Ballad in six-eight</h4>
+          <p>You can count “1 2 3 4 5 6” and sway on 1 and 4, as in “Hallelujah” by Leonard Cohen. The bass comes on 1 and 4, and the right hand runs up the chord and back down.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Ballad in six-eight</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Guitar song</h4>
+          <p>The original is mostly a guitar. Transfer its strumming pattern instead of holding triads. A very common one is “down, down up, up down up”: right hand on 1, 2, the “and” of 2, the “and” of 3, 4, and the “and” of 4. There is no strum on 3, so your left hand fills in.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Guitar song</span></button>
+          </div>
+        </div>
+        <h3>How to approach a new song</h3>
+        <ol class="article-steps-list">
+          <li><strong>Listen:</strong> the chorus three times, as above. Mark on the sheet where the bass plays and whether the chord changes on beat 1 or earlier.</li>
+          <li><strong>Bass:</strong> play only the bass line and hum the melody.</li>
+          <li><strong>Voicing:</strong> find the note that can stay put, and write down the top notes.</li>
+          <li><strong>Groove:</strong> loop it over just two chords, slowly, until you can talk while playing.</li>
+          <li><strong>Song:</strong> play it all the way through. Then thin out the verse, and add the riff and fills last.</li>
+        </ol>
         <h3>When you get stuck</h3>
         <ul class="article-steps-list">
-          <li><strong>There is a pause before every change:</strong> slow down and leave out the last beat of the bar. That gives your hand time to travel, and beat 1 arrives on time. A bass note on time matters more than a complete chord.</li>
-          <li><strong>Your hands stick together:</strong> tap the pattern on a table with both hands first, without any notes. Once that works, add the keys.</li>
-          <li><strong>Everything falls apart when you sing:</strong> go back one pattern. Singing over the basic form sounds better than a hard pattern that keeps stopping.</li>
-          <li><strong>The symbol is too complicated:</strong> while practicing, C7, Cmaj7 or Cadd9 can simply become C, and Am7 can become Am. Add the color later. For <strong>Csus4</strong>, replace the E with F.</li>
-          <li><strong>It sounds boring:</strong> don’t add more notes, add more contrast: softer, louder, a rest, a different pattern.</li>
+          <li><strong>It’s too much at once:</strong> take layers away in this order: fills, early changes, thumb. The bass stays.</li>
+          <li><strong>The groove stumbles at the change:</strong> practice only the seam, the last beat of one bar and the first beat of the next.</li>
+          <li><strong>It sounds stiff:</strong> check your volumes. The bass and upper notes carry the sound, and the thumb is barely there.</li>
+          <li><strong>It sounds muddy:</strong> change the pedal with every new bass note, right after you play it. And leave out the third on the left.</li>
+          <li><strong>It all falls apart when you sing:</strong> go back one layer until both work together.</li>
+          <li><strong>Nobody is singing:</strong> play the melody on top in your right hand, with one or two chord notes below it on the beats. Your left hand takes over the notes in between.</li>
+          <li><strong>It still sounds wrong:</strong> trust your ear more than the sheet. Chord sheets from the internet often leave out bass notes and quick changes.</li>
         </ul>
-        <h3>A new song in five rounds</h3>
-        <p>This works on your own and in lessons. Each round goes through the whole song once, so you play it as a whole right from the start.</p>
-        <ol class="article-steps-list">
-          <li><strong>Left hand only:</strong> roots on beat 1 while you sing or hum.</li>
-          <li><strong>Right hand only:</strong> find the closest position for each chord and write it down.</li>
-          <li><strong>Together:</strong> the basic form, slowly and without stopping.</li>
-          <li><strong>One pattern:</strong> choose one that suits the song.</li>
-          <li><strong>Two patterns:</strong> one for the verse, one for the chorus.</li>
-        </ol>
-        <p>Different chords in your song? Under “Tools,” the Piano Guide shows you every inversion of the common chords, with fingering.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>

@@ -78,14 +78,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5795–6089` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6090–6263` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (6067 Zeilen)
+## `css/account-categories-hubs.css` (6080 Zeilen)
 
 - `L2–1817` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1818–2736` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
 - `L2737–3706` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
 - `L3707–3898` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
 - `L3899–4820` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4821–6067` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L4821–6080` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (927 Zeilen)
 
@@ -110,9 +110,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L7399–7462` SUCHFELDER: GLASPILLE MIT LUPE
 - `L7463–7509` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (367 Zeilen)
+## `css/forced-colors.css` (366 Zeilen)
 
-- `L1–367` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–366` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5034 Zeilen) – Views, Modals & Haupt-Container
 
@@ -211,7 +211,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/intonation.js`** (550 Z.): `buildIntonationFrequencies` (L136), `pickIntonationRandomInt` (L151), `pickIntonationChoiceKey` (L158), `generateIntonationExercise` (L170), `playIntonationCueForExercise` (L259), `playIntonationExercise` (L275), `playIntonationReference` (L312)
 - **`js/transpose.js`** (634 Z.): `getTransposeInstrumentById` (L168), `getTransposeInstrumentName` (L172), `playTransposeReferencePitch` (L275), `renderTransposeModePills` (L291), `renderTransposeView` (L300), `initTransposeEventListeners` (L542), `openTransposeView` (L628)
 - **`js/piano-guide.js`** (900 Z.): `stopPianoGuideSession` (L74), `playPianoGuideNote` (L363), `playPianoGuideChord` (L377), `playPianoGuideScale` (L403), `renderPianoGuideKeyboard` (L432), `renderPianoGuideRootGrid` (L490), `renderPianoGuideQualityGrid` (L500)
-- **`js/piano-comping.js`** (266 Z.): `getPianoCompingHits` (L57), `getPianoCompingNoteName` (L69), `buildPianoCompingKeyboardSVG` (L74), `describePianoCompingBar` (L101), `buildPianoCompingBarHTML` (L110), `showPianoCompingBar` (L130), `playPianoComping` (L154)
+- **`js/piano-comping.js`** (368 Z.): `getPianoCompingSteps` (L110), `getPianoCompingHits` (L115), `getPianoCompingNoteName` (L123), `buildPianoCompingKeyboardSVG` (L134), `buildPianoCompingRowsHTML` (L181), `buildPianoCompingBarHTML` (L193), `playPianoComping` (L270)
 - **`js/onboarding.js`** (745 Z.): `startWelcomeGreeting` (L49), `syncWelcomeBeginnerUI` (L114), `applyWelcomeBeginnerPreset` (L166), `renderWelcomeProgress` (L184), `renderWelcomeLanguageList` (L200), `renderWelcomeProfileStep` (L226), `renderWelcomeFocusStep` (L275)
 - **`js/exam.js`** (4094 Z.): `buildExamCustomIntervalScopeOptionsHtml` (L346), `buildExamCustomIntervalControlsHtml` (L352), `buildExamCustomSolfegeControlsHtml` (L395), `buildExamLevelTileHtml` (L481), `openExamSetupPage` (L510), `buildExamQuestionPlan` (L914), `buildMixedExamQuestionSpecs` (L956)
 - **`js/hearing-comparison.js`** (1276 Z.): `syncHearingComparisonMidnightTimer` (L31), `buildLearningPathHearingComparisonHtml` (L250), `renderSpaceHearingComparison` (L267), `openHearingComparisonFromEntry` (L352), `openHearingComparison` (L403), `openHearingComparisonResult` (L424), `stopHearingComparisonPlayback` (L468)

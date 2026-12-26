@@ -6,7 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Dutch (`nl`, Nederlands) is now available as the 11th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
-- New article "Piano accompaniment from chord symbols" under "Knowledge" shows what each hand plays when a song only gives you chords: bass on the left, the closest chord shapes on the right, six rhythm patterns, verse and chorus, pedal, and help for typical problems. Every example has a small keyboard and a beat chart that follow along while you listen.
+- New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open voicings, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
 
 **Improved**
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.

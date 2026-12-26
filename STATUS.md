@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-**Account 1 · Artikel „Klavier nach Akkorden begleiten“** · Zweig `claude/project-thread-pd6dyt`
+**Account 1 · Artikel „Klavier: vom Akkordblatt zum Song“** · Zweig `claude/project-thread-pd6dyt`
 
 - Fertig: Artikel auf Deutsch und Englisch (`knowledge/articles/24-piano-comping.js`), Hörbeispiele mit Klaviatur und Taktraster (`js/piano-comping.js`), Tests
 - Fehlt: Durchsicht und Hörprobe durch den Nutzer, Übersetzung in die übrigen Sprachen, Pull Request
