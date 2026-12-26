@@ -20,8 +20,8 @@
 
 **Schwedisch (`sv`) als 12. Sprache** · Account 1 · Zweig `claude/project-thread-cxc0fl`
 
-- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (H/B, Ciss, Ess), Einbau in Sprachlisten und Tests
-- Fehlt: Wissen (`knowledge/`), danach `knowledge/dist/knowledge-sv.js` bauen, Browser-Prüfung, CHANGELOG
+- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (H/B, Ciss, Ess), komplettes Wissen, Pakete, Browser-Prüfung
+- Fehlt: Pull Request nach Freigabe
 
 ## Offen am Mac
 

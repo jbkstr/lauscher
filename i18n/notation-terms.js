@@ -3996,7 +3996,7 @@ const NOTATION_REF_UI_I18N = {
     ur: "ابھی مشق کریں: علامات اور ہدایات ←",
     tr: "Hemen çalış: Semboller ve Çalım İşaretleri →",
     ar: "تدرّب الآن: الرموز وإرشادات العزف ←",
-    sv: "Öva direkt: Symboler och spelanvisningar →"
+    sv: "Öva direkt: Symboler och spelanvisningar →"
   },
   backToClefsLink: {
     de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",
@@ -4010,7 +4010,7 @@ const NOTATION_REF_UI_I18N = {
     ur: "یہ بھی دیکھیں: نوٹیشن، کلیفس اور کلیدی علامات ←",
     tr: "Bilgi Merkezi'nde de var: Nota Yazısı, Anahtarlar ve Donanım →",
     ar: "أيضاً في مركز المعرفة: التدوين الموسيقي والمفاتيح وعلامات التحويل ←",
-    sv: "Också i kunskapsdelen: Notsystem, klaver och fasta förtecken →"
+    sv: "Också i kunskapsdelen: Notsystem, klaver och fasta förtecken →"
   },
   secDynamics: {
     de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", nl: "Dynamiek & volume", pl: "Dynamika i głośność", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت", sv: "Dynamik och styrka"

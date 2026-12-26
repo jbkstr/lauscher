@@ -25969,7 +25969,7 @@ registerColocatedPhrases({
     tr: "Farkı gör →",
     ar: "شاهد الفرق →",
     nl: "Verschil bekijken →",
-    sv: "Se skillnaden →"
+    sv: "Se skillnaden →"
   },
   "DIE IDEE · 1 / 3": {
     fr: "L’IDÉE · 1 / 3",
@@ -25993,7 +25993,7 @@ registerColocatedPhrases({
     tr: "Hatırlama ipucu →",
     ar: "حيلة للتذكّر →",
     nl: "Geheugentruc →",
-    sv: "Till minnesknepet →"
+    sv: "Till minnesknepet →"
   },
   "Akkorde im Tab": {
     fr: "Accords en tablature",

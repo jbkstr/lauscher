@@ -749,7 +749,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "uk": "Стаття: Чи правильна ця табулатура? →",
     "ur": "مضمون: کیا یہ ٹیب درست ہے؟ →",
     "ar": "مقالة: هل هذا التابلاتشر صحيح؟ →",
-    sv: "Artikel: Stämmer den här tabben? →"
+    sv: "Artikel: Stämmer den här tabben? →"
   }),
   sec5Tag: text({
     "de": "5. Spielzeichen",
@@ -1202,6 +1202,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "uk": "Знання: табулатура →",
     "ur": "علم: ٹیبلیچر →",
     "ar": "المعرفة: تابلاتشر →",
-    sv: "Kunskap: Tabulatur →"
+    sv: "Kunskap: Tabulatur →"
   })
 });
