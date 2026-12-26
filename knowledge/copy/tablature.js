@@ -747,8 +747,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Artykuł: Czy ta tabulatura się zgadza? →",
     "tr": "Makale: Bu Tab Doğru mu? →",
     "uk": "Стаття: Чи правильна ця табулатура? →",
-    "ur": "مضمون: کیا یہ ٹیب درست ہے؟ →",
-    "ar": "مقالة: هل هذا التابلاتشر صحيح؟ →",
+    "ur": "مضمون: کیا یہ ٹیب درست ہے؟ ←",
+    "ar": "مقالة: هل هذا التابلاتشر صحيح؟ ←",
     sv: "Artikel: Stämmer den här tabben? →"
   }),
   sec5Tag: text({
@@ -1200,8 +1200,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "pl": "Wiedza: tabulatura →",
     "tr": "Bilgi: Tablatür →",
     "uk": "Знання: табулатура →",
-    "ur": "علم: ٹیبلیچر →",
-    "ar": "المعرفة: تابلاتشر →",
+    "ur": "علم: ٹیبلیچر ←",
+    "ar": "المعرفة: تابلاتشر ←",
     sv: "Kunskap: Tabulatur →"
   })
 });

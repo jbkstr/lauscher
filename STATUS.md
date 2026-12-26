@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Kleine Anzeigefehler** (Account 1, Zweig `claude/project-thread-3tgqby`): Pfeile in Urdu und Arabisch, Lernpfad und polnische Startseite auf 320 px, doppelter Punkt im Ukrainischen. Umgesetzt, es fehlt der Pull Request.
 
 ## Offen am Mac
 
@@ -34,11 +34,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Größere Änderungen**
 
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
-
-**Beim Umsetzen aufgefallen**
-
-- [ ] Sehr schmale Bildschirme (320 px): Auf der Lernpfad-Seite lässt das Schild „Als Nächstes“ langen Namen wie „Violinschlüssel“ zu wenig Platz, auch auf Französisch, Spanisch und Italienisch. Auf der polnischen Startseite ist der Text im Startkasten unten 3 px abgeschnitten
-- [ ] Übersetzungen: In Urdu und Arabisch zeigt der Pfeil für „weiter“ auf 25 Knöpfen noch nach rechts. Im Ukrainischen steht im Hörvergleich nach dem Datum ein doppelter Punkt
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

@@ -610,8 +610,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "▶ Akord durowy: temperowany → czysty",
     "tr": "▶ Majör akor: eşit → doğal",
     "uk": "▶ Мажорний акорд: темперований → чистий",
-    "ur": "▶ میجر کورڈ: مساوی → خالص",
-    "ar": "▶ تآلف كبير: متساوٍ → خالص",
+    "ur": "▶ میجر کورڈ: مساوی ← خالص",
+    "ar": "▶ تآلف كبير: متساوٍ ← خالص",
     sv: "▶ Durackord: liksvävande → rent"
   }),
   sec4Tag: text({
@@ -1072,8 +1072,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →",
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
     sv: "Till intervallen →"
   }),
   sec6JumpVocals: text({
@@ -1086,8 +1086,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Śpiewu i głosu →",
     "tr": "Ses ve Şan’a Git →",
     "uk": "До Голосу і співу →",
-    "ur": "گلوکاری اور آواز کی طرف →",
-    "ar": "إلى الصوت والغناء →",
+    "ur": "گلوکاری اور آواز کی طرف ←",
+    "ar": "إلى الصوت والغناء ←",
     sv: "Till sång &amp; röst →"
   }),
   sec6JumpPhysics: text({
@@ -1100,8 +1100,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Do Fizyki i dźwięku →",
     "tr": "Fizik ve Ses’e Git →",
     "uk": "До Фізики й звуку →",
-    "ur": "طبیعیات اور آواز کی طرف →",
-    "ar": "إلى الفيزياء والصوت →",
+    "ur": "طبیعیات اور آواز کی طرف ←",
+    "ar": "إلى الفيزياء والصوت ←",
     sv: "Till fysik &amp; klang →"
   }),
   sec6JumpTemperament: text({
@@ -1114,8 +1114,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "pl": "Artykuł: Strój i komat →",
     "tr": "Makale: Tampereman ve Koma →",
     "uk": "Стаття: Стрій і кома →",
-    "ur": "مضمون: ٹیمپرامینٹ اور کومہ →",
-    "ar": "مقال: التعديل والكوما →",
+    "ur": "مضمون: ٹیمپرامینٹ اور کومہ ←",
+    "ar": "مقال: التعديل والكوما ←",
     sv: "Artikel: Stämning &amp; komma →"
   })
 });

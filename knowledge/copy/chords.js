@@ -616,7 +616,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Gama → Akordy",
     "tr": "Dizi → Akorlar",
     "uk": "Гама → Акорди",
-    "ur": "اسکیل → کارڈز",
+    "ur": "اسکیل ← کارڈز",
     "ar": "السلم ← التآلفات",
     sv: "Skala → ackord"
   }),
@@ -1664,8 +1664,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →",
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
     sv: "Till intervallen →"
   }),
   sec7JumpCadences: text({
@@ -1678,8 +1678,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Do Kadencji i Harmonii →",
     "tr": "Kadanslar & Armoni →",
     "uk": "До Кадансів і Гармонії →",
-    "ur": "کیڈنسز اور ہارمونی کی طرف →",
-    "ar": "إلى القفلات والهارموني →",
+    "ur": "کیڈنسز اور ہارمونی کی طرف ←",
+    "ar": "إلى القفلات والهارموني ←",
     sv: "Till kadenser & harmonik →"
   }),
   sec7JumpCircle: text({
@@ -1692,8 +1692,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Do Koła kwintowego →",
     "tr": "Beşliler Çemberi →",
     "uk": "До Квінтового кола →",
-    "ur": "سرکل آف ففتھس کی طرف →",
-    "ar": "إلى دائرة الخامسات →",
+    "ur": "سرکل آف ففتھس کی طرف ←",
+    "ar": "إلى دائرة الخامسات ←",
     sv: "Till kvintcirkeln →"
   }),
   sec7JumpArranging: text({
@@ -1706,8 +1706,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "pl": "Do Aranżacji →",
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
-    "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →",
+    "ur": "ارینجنگ کی طرف ←",
+    "ar": "إلى التوزيع الموسيقي ←",
     sv: "Till arrangering →"
   })
 });

@@ -1028,8 +1028,8 @@ registerData("MELODY_REFERENCE_COPY", {
     "pl": "Do Solfeżu i Stopni →",
     "tr": "Solfej & Derecelere Git →",
     "uk": "До Сольфеджіо й Щаблів →",
-    "ur": "سولفیج اور درجات کی طرف →",
-    "ar": "إلى الصولفيج والدرجات →",
+    "ur": "سولفیج اور درجات کی طرف ←",
+    "ar": "إلى الصولفيج والدرجات ←",
     sv: "Till solfège & steg →"
   }),
   sec6JumpIntervals: text({
@@ -1042,8 +1042,8 @@ registerData("MELODY_REFERENCE_COPY", {
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →",
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
     sv: "Till intervallen →"
   }),
   sec6JumpRhythm: text({
@@ -1056,8 +1056,8 @@ registerData("MELODY_REFERENCE_COPY", {
     "pl": "Do Rytmu i Metrum →",
     "tr": "Ritim & Ölçülere Git →",
     "uk": "До Ритму й Розмірів →",
-    "ur": "تال اور میٹر کی طرف →",
-    "ar": "إلى الإيقاع والموازين →",
+    "ur": "تال اور میٹر کی طرف ←",
+    "ar": "إلى الإيقاع والموازين ←",
     sv: "Till rytm & takt →"
   }),
   sec6JumpArranging: text({
@@ -1070,8 +1070,8 @@ registerData("MELODY_REFERENCE_COPY", {
     "pl": "Do Aranżacji →",
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
-    "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →",
+    "ur": "ارینجنگ کی طرف ←",
+    "ar": "إلى التوزيع الموسيقي ←",
     sv: "Till arrangering →"
   })
 });

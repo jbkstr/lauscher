@@ -1323,7 +1323,7 @@ button.account-row:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding-inline-start: calc(40px + 0.75rem);
+  padding-inline-start: calc(40px + 0.6rem);
 }
 
 .account-mix-menu button {
@@ -3076,6 +3076,30 @@ button.account-row:focus-visible {
   line-height: 1.1;
   text-align: center;
   white-space: normal;
+}
+
+/* Sehr schmale Handys: „Als Nächstes“ in eigener Zeile unter dem Titel, sonst bricht „Violinschlüssel“ mitten im Wort */
+@media (max-width: 359px) {
+  #viewPathDetail .lp-step-row {
+    gap: 0.6rem;
+    padding-inline: 0.8rem;
+  }
+
+  #viewPathDetail .lp-step-row.is-next {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  #viewPathDetail .lp-step-row.is-next .node-row-trail {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    padding-inline-start: calc(40px + 0.6rem);
+  }
+
+  #viewPathDetail .lp-step-row .node-next-badge {
+    max-width: none;
+  }
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-desc,

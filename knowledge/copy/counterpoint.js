@@ -301,8 +301,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         "pl": "Oba głosy idą w tę samą stronę, lecz ze zmiennym interwałem (np. tercja → seksta). Stosowany z umiarem utrzymuje równowagę.",
         "tr": "İki ses aynı yöne gider ama aralık değişir (örn. üçlü → altılı). Ölçülü kullanıldığında dengeyi korur.",
         "uk": "Обидва голоси йдуть в одному напрямку, але інтервал змінюється (напр., терція → секста). Помірне вживання зберігає рівновагу.",
-        "ur": "دونوں آوازیں ایک سمت چلیں مگر ان کا درمیانی فاصلہ بدل جائے (جیسے تھرڈ → سکستھ)۔ اعتدال سے استعمال کرنے پر توازن برقرار رہتا ہے۔",
-        "ar": "يتجه الصوتان في الاتجاه نفسه لكن مع تغيّر المسافة (مثل ثالثة → سادسة). استخدامها باعتدال يحفظ التوازن.",
+        "ur": "دونوں آوازیں ایک سمت چلیں مگر ان کا درمیانی فاصلہ بدل جائے (جیسے تھرڈ ← سکستھ)۔ اعتدال سے استعمال کرنے پر توازن برقرار رہتا ہے۔",
+        "ar": "يتجه الصوتان في الاتجاه نفسه لكن مع تغيّر المسافة (مثل ثالثة ← سادسة). استخدامها باعتدال يحفظ التوازن.",
         sv: "Båda stämmorna rör sig åt samma håll men med olika intervall (t.ex. ters → sext). Använd den sparsamt, då håller den flödet i balans."
       })
     }
@@ -1092,8 +1092,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "pl": "Do Melodii i Formy →",
     "tr": "Melodi ve Forma Git →",
     "uk": "До Мелодії та Форми →",
-    "ur": "میلوڈی اور ساخت کی طرف →",
-    "ar": "إلى اللحن والصيغة →",
+    "ur": "میلوڈی اور ساخت کی طرف ←",
+    "ar": "إلى اللحن والصيغة ←",
     sv: "Till melodi & sångform →"
   }),
   sec6JumpIntervals: text({
@@ -1106,8 +1106,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "pl": "Do Interwałów →",
     "tr": "Aralıklara Git →",
     "uk": "До Інтервалів →",
-    "ur": "انٹرولز کی طرف →",
-    "ar": "إلى المسافات الموسيقية →",
+    "ur": "انٹرولز کی طرف ←",
+    "ar": "إلى المسافات الموسيقية ←",
     sv: "Till intervallen →"
   }),
   sec6JumpChords: text({
@@ -1120,8 +1120,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "pl": "Do Akordów →",
     "tr": "Akorlara Git →",
     "uk": "До Акордів →",
-    "ur": "کورڈز کی طرف →",
-    "ar": "إلى الكوردات →",
+    "ur": "کورڈز کی طرف ←",
+    "ar": "إلى الكوردات ←",
     sv: "Till ackorden →"
   }),
   sec6JumpArranging: text({
@@ -1134,8 +1134,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "pl": "Do Aranżacji →",
     "tr": "Aranjmana Git →",
     "uk": "До Аранжування →",
-    "ur": "ارینجنگ کی طرف →",
-    "ar": "إلى التوزيع الموسيقي →",
+    "ur": "ارینجنگ کی طرف ←",
+    "ar": "إلى التوزيع الموسيقي ←",
     sv: "Till arrangering →"
   })
 });

@@ -948,9 +948,9 @@ registerColocatedPhrases({
     it: "Alla cieca: conteggio → demo → tieni la pulsazione a mente!",
     pl: "Tryb ślepy: odliczanie → wzór → licz w głowie!",
     uk: "Сліпий режим: відлік → зразок → тримай пульс у голові!",
-    ur: "بلائنڈ موڈ: گنتی → نمونہ → ذہن میں نبض جاری رکھیں!",
+    ur: "بلائنڈ موڈ: گنتی ← نمونہ ← ذہن میں نبض جاری رکھیں!",
     tr: "Kör uçuş: Ön sayım → Örnek → Zihninde saymaya devam et!",
-    ar: "إيقاع أعمى: عدّ تمهيدي → نموذج → واصل النقر في ذهنك!"
+    ar: "إيقاع أعمى: عدّ تمهيدي ← نموذج ← واصل النقر في ذهنك!"
   },
   "Breiter EQ": {
     fr: "EQ large",
@@ -4835,9 +4835,9 @@ registerColocatedPhrases({
     it: "Conteggio → Demo → Riproduci subito il ritmo:",
     pl: "Odliczanie → Wzór → Teraz powtórz rytm:",
     uk: "Відлік → Зразок → Одразу відстукай ритм:",
-    ur: "گنتی → نمونہ → ردھم فوراً خود بجائیں:",
+    ur: "گنتی ← نمونہ ← ردھم فوراً خود بجائیں:",
     tr: "Ön sayım → Örnek → Ritmi hemen tekrar et:",
-    ar: "عدّ تمهيدي → نموذج → انقر الإيقاع مباشرة:"
+    ar: "عدّ تمهيدي ← نموذج ← انقر الإيقاع مباشرة:"
   },
   "Warnung": {
     fr: "Alerte",
@@ -5065,7 +5065,7 @@ registerColocatedPhrases({
     uk: "← Назад до вибору вправ",
     ur: "→ مشقوں کے انتخاب پر واپس",
     tr: "← Alıştırma seçimine dön",
-    ar: "← العودة إلى اختيار التمرين",
+    ar: "→ العودة إلى اختيار التمرين",
     nl: "← Terug naar oefeningen",
     sv: "← Tillbaka till övningsvalet"
   },
@@ -5510,7 +5510,7 @@ registerColocatedPhrases({
     uk: "Зрозуміти квінтове коло →",
     ur: "حلقۂ خمسہ کو سمجھیں ←",
     tr: "Beşliler çemberini anla →",
-    ar: "فهم دائرة الخامسات →",
+    ar: "فهم دائرة الخامسات ←",
     sv: "Förstå kvintcirkeln →"
   },
   "Interaktives Klangrad, Akkorde, Vorzeichen & Modulation": {
@@ -5554,7 +5554,7 @@ registerColocatedPhrases({
     uk: "Тональності й знаки →",
     ur: "کلیدیں اور کی سگنیچرز ←",
     tr: "Tonaliteler &amp; İşaretler →",
-    ar: "السلالم &amp; علامات التحويل →",
+    ar: "السلالم &amp; علامات التحويل ←",
     sv: "Tonarter &amp; förtecken →"
   },
   "4 gleichlange Halbe": {
@@ -6202,7 +6202,7 @@ registerColocatedPhrases({
     uk: "Іспит →",
     ur: "امتحان ←",
     tr: "Sınav →",
-    ar: "الاختبار →"
+    ar: "الاختبار ←"
   },
   "Prüfung: {cat}": {
     fr: "Examen : {cat}",
@@ -7822,9 +7822,9 @@ registerColocatedPhrases({
     it: "Conteggio iniziale → batti il ritmo a prima vista (senza metronomo):",
     pl: "Odliczanie → wystukaj zapisany rytm (bez metronomu):",
     uk: "Відлік → вистукай записаний ритм (без метронома):",
-    ur: "گنتی → لکھا ہوا ردھم ٹیپ کریں (بغیر میٹرونوم):",
+    ur: "گنتی ← لکھا ہوا ردھم ٹیپ کریں (بغیر میٹرونوم):",
     tr: "Ön sayım → Ritmi notadan dokunarak çal (metronomsuz):",
-    ar: "عدّ تمهيدي → انقر الإيقاع قراءةً وهلية (دون مترونوم):"
+    ar: "عدّ تمهيدي ← انقر الإيقاع قراءةً وهلية (دون مترونوم):"
   },
   "Vorzähler → Rhythmus vom Blatt zum Metronom tappen:": {
     fr: "Décompte → tapez le rythme écrit avec le métronome :",
@@ -7832,9 +7832,9 @@ registerColocatedPhrases({
     it: "Conteggio iniziale → batti il ritmo a prima vista a metronomo:",
     pl: "Odliczanie → wystukaj zapisany rytm z metronomem:",
     uk: "Відлік → вистукай записаний ритм із метрономом:",
-    ur: "گنتی → لکھا ہوا ردھم میٹرونوم کے ساتھ ٹیپ کریں:",
+    ur: "گنتی ← لکھا ہوا ردھم میٹرونوم کے ساتھ ٹیپ کریں:",
     tr: "Ön sayım → Ritmi notadan metronomla dokunarak çal:",
-    ar: "عدّ تمهيدي → انقر الإيقاع قراءةً وهلية مع المترونوم:"
+    ar: "عدّ تمهيدي ← انقر الإيقاع قراءةً وهلية مع المترونوم:"
   },
   "Rhythmus: Vom Blatt tappen": {
     fr: "Rythme : taper à vue",
@@ -10544,7 +10544,7 @@ registerColocatedPhrases({
     it: "Esercizio salvato — disponibile in Account → Avvio rapido e mix",
     pl: "Ćwiczenie zapisane — dostępne w Konto → Szybki start i miksy",
     uk: "Вправу збережено — доступна в Профіль → Швидкий старт і мікси",
-    ur: "مشق محفوظ ہو گئی — اکاؤنٹ → فوری آغاز اور مکس میں دستیاب ہے",
+    ur: "مشق محفوظ ہو گئی — اکاؤنٹ ← فوری آغاز اور مکس میں دستیاب ہے",
     tr: "Alıştırma kaydedildi — Hesap → Hızlı Başlat ve Karmalar altında hazır",
     ar: "تم حفظ التمرين — متاح في الحساب ← البدء السريع والخلطات",
     nl: "Oefening opgeslagen — beschikbaar onder Account → Snelstart & Mixen",
@@ -12750,7 +12750,7 @@ registerColocatedPhrases({
     es: "Podrás hacer la segunda prueba auditiva a partir del {date}.",
     it: "Potrai fare il secondo ascolto dal {date}.",
     pl: "Drugi odsłuch możesz wykonać od {date}.",
-    uk: "Друге прослуховування буде доступне з {date}.",
+    uk: "З {date} буде доступне друге прослуховування.",
     ur: "تم {date} سے دوسرا سماعتی جائزہ کر سکتے ہو۔",
     tr: "İkinci dinleme turunu {date} tarihinden itibaren yapabilirsin.",
     ar: "يمكنك إجراء الجولة السمعية الثانية ابتداءً من {date}.",

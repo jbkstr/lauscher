@@ -667,7 +667,7 @@ registerColocatedPhrases({
     it: "U → O → A → E → I",
     pl: "U → O → A → E → I",
     uk: "У → О → А → Е → І",
-    ur: "اُ → او → آ → اے → اِی",
+    ur: "اُ ← او ← آ ← اے ← اِی",
     tr: "U → O → A → E → İ",
     ar: "U ← O ← A ← E ← I",
     sv: "O → Å → A → E → I"

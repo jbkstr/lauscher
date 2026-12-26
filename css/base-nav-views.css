@@ -849,6 +849,13 @@ main:focus,
   overflow: hidden;
 }
 
+/* Sehr schmale Handys: Polnisch braucht neben der Pille drei Zeilen */
+@media (max-width: 340px) {
+  .home-continue-sub {
+    -webkit-line-clamp: 3;
+  }
+}
+
 .home-continue-pill {
   flex-shrink: 0;
   max-width: 52%;
