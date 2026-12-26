@@ -2173,22 +2173,22 @@ function renderCustomThemeContrastReport(report) {
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
       fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", pl: "dobrze czytelny",
-      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة"
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa"
     }),
     adjusted: tr("angepasst", "adjusted", {
       fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", pl: "dopasowany",
-      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل"
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad"
     }),
     low: tr("schwer lesbar", "hard to read", {
       fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", pl: "słabo czytelny",
-      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة"
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
         fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", pl: "Tekst główny",
-        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي"
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext"
       }),
       part: report.mainText
     },
@@ -2196,7 +2196,7 @@ function renderCustomThemeContrastReport(report) {
     {
       label: tr("Statustexte", "Status text", {
         fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", pl: "Teksty statusu",
-        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة"
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter"
       }),
       part: report.statusText
     }
@@ -2220,7 +2220,8 @@ function renderCustomThemeContrastReport(report) {
         tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
         uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
         ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
-        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح."
+        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح.",
+        sv: "Huvudtexten syns knappt mot bakgrunden – välj en mörkare eller ljusare färg."
       }
     ));
   }
@@ -2236,13 +2237,14 @@ function renderCustomThemeContrastReport(report) {
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
         uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
         ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
-        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك."
+        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك.",
+        sv: "Lauscher justerar automatiskt textfärger med för låg kontrast så att texten går att läsa. Ytorna behåller din färg."
       }
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
     fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", pl: "Czytelność",
-    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة"
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet"
   });
   wrap.innerHTML = `
     <div class="theme-contrast-head">${escapeHtml(heading)}</div>
@@ -3688,7 +3690,8 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
     tr: "Kalıcı olarak sıfırla",
     uk: "Остаточно скинути",
     ur: "مستقل طور پر ری سیٹ کریں",
-    ar: "إعادة التعيين نهائياً"
+    ar: "إعادة التعيين نهائياً",
+    sv: "Återställ permanent"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3701,7 +3704,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3720,7 +3723,8 @@ function armProfileResetConfirm() {
         tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
         ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
+        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى.",
+        sv: "Vill du verkligen återställa profilen? Namn, framsteg, provhistorik, milstolpar och egna teman försvinner – det går inte att ångra. Tips: spara först profilen med ”Säkerhetskopiera profil” ovan."
       }
     );
   }
@@ -3824,7 +3828,8 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
     tr: "Her şeyi kalıcı olarak sil",
     uk: "Остаточно видалити все",
     ur: "سب کچھ مستقل طور پر حذف کریں",
-    ar: "حذف كل شيء نهائياً"
+    ar: "حذف كل شيء نهائياً",
+    sv: "Radera allt permanent"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3838,7 +3843,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3861,7 +3866,8 @@ function armAppResetConfirm() {
         tr: "Her şeyi gerçekten silmek istiyor musun? Ayarlar, temalar ve profilin kaybolacak – bu işlem geri alınamaz. İpucu: Önce Hesap → Yedekleme altından profilini yedekle.",
         uk: "Справді видалити все? Налаштування, теми й профіль буде втрачено – це не можна скасувати. Порада: спершу збережи профіль у Профіль → Резервна копія.",
         ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ → بیک اپ میں اپنا پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي."
+        ar: "هل تريد حقاً حذف كل شيء؟ ستُفقد الإعدادات والسمات والملف الشخصي – ولا يمكن التراجع عن هذا الإجراء. نصيحة: احفظ ملفك أولاً من الحساب ← النسخ الاحتياطي.",
+        sv: "Vill du verkligen radera allt? Inställningar, teman och din profil försvinner – det går inte att ångra. Tips: säkerhetskopiera först profilen under Konto → Säkerhetskopiering."
       }
     );
   }

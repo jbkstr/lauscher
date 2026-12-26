@@ -369,7 +369,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "tr": "Dinle",
     "uk": "Слухати",
     "ur": "سنیں",
-    "ar": "استمع"
+    "ar": "استمع",
+    sv: "Lyssna"
   }),
   sec3TabTitle: text({
     "de": "Tab",
@@ -447,7 +448,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     "tr": "Notalar",
     "uk": "Ноти",
     "ur": "نوٹ",
-    "ar": "النوتة"
+    "ar": "النوتة",
+    sv: "Noter"
   }),
   sec3NotesText: text({
     "de": "<strong>Zeigen</strong> Tonhöhe und Dauer, für jedes Instrument. <strong>Es fehlt,</strong> auf welcher Saite du den Ton spielst.",

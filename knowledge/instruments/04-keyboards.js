@@ -13,7 +13,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
     "tr": "Tuşlu çalgılar",
     "uk": "Клавішні інструменти",
     "ur": "کی بورڈ ساز (Keyboards)",
-    "ar": "الآلات ذات المفاتيح"
+    "ar": "الآلات ذات المفاتيح",
+    sv: "Klaverinstrument"
   }),
   subtitle: text({
     "de": "Hammer, Federkiel, Pfeifenluft, Elektromechanik & Balg",

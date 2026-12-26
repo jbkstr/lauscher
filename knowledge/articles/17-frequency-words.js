@@ -42,7 +42,8 @@ registerArticle({
     "tr": "Prodüksiyon ve miks",
     "uk": "Продюсування й зведення",
     "ur": "پروڈکشن اور مکس",
-    "ar": "الإنتاج والمزج"
+    "ar": "الإنتاج والمزج",
+    sv: "Produktion och mixning"
   }),
   render: variants({
     de: () => `

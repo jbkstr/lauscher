@@ -42,7 +42,8 @@ registerArticle({
     "tr": "Dinleme ve öğrenme",
     "uk": "Слух і навчання",
     "ur": "سننا اور سیکھنا",
-    "ar": "الاستماع والتعلّم"
+    "ar": "الاستماع والتعلّم",
+    sv: "Lyssna och lära"
   }),
   render: variants({
     de: () => renderMusicHistoryArticle({

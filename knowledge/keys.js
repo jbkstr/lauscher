@@ -29,7 +29,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "tr": "Do majör",
       "uk": "До мажор",
       "ur": "C میجر",
-      "ar": "C كبير"
+      "ar": "C كبير",
+      sv: "C-dur"
     }),
     minorName: text({
       "de": "a-Moll",
@@ -690,7 +691,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "tr": "Do minör",
       "uk": "До мінор",
       "ur": "C مائنر",
-      "ar": "C صغير"
+      "ar": "C صغير",
+      sv: "c-moll"
     }),
     rootMidi: 63,
     minorMidi: 60,

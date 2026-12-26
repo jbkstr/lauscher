@@ -15,7 +15,8 @@ registerColocatedStatic({
     ur: "Lauscher • ذرا غور سے سنیں۔",
     tr: "Lauscher • Biraz daha dikkatli dinle.",
     ar: "Lauscher • استمع بتركيز أكبر.",
-    nl: "Lauscher • Luister iets aandachtiger."
+    nl: "Lauscher • Luister iets aandachtiger.",
+    sv: "Lauscher • Lyssna lite noggrannare."
   },
   "app.tagline": {
     de: "Genauer hinhören.",
@@ -28,7 +29,8 @@ registerColocatedStatic({
     ur: "ذرا غور سے سنیں۔",
     tr: "Biraz daha dikkatli dinle.",
     ar: "استمع بتركيز أكبر.",
-    nl: "Luister iets aandachtiger."
+    nl: "Luister iets aandachtiger.",
+    sv: "Lyssna lite noggrannare."
   },
   "welcome.stepProgress": {
     de: "Schritt {n} von {total}",
@@ -41,7 +43,8 @@ registerColocatedStatic({
     ur: "مرحلہ {n} از {total}",
     tr: "Adım {n} / {total}",
     ar: "الخطوة {n} من {total}",
-    nl: "Stap {n} van {total}"
+    nl: "Stap {n} van {total}",
+    sv: "Steg {n} av {total}"
   },
   "welcome.backBtn": {
     de: "← Zurück",
@@ -54,7 +57,8 @@ registerColocatedStatic({
     ur: "→ واپس",
     tr: "← Geri",
     ar: "→ رجوع",
-    nl: "← Terug"
+    nl: "← Terug",
+    sv: "←\u00a0Tillbaka"
   },
   "welcome.nextBtn": {
     de: "Weiter →",
@@ -67,7 +71,8 @@ registerColocatedStatic({
     ur: "اگلا ←",
     tr: "İleri →",
     ar: "التالي ←",
-    nl: "Volgende →"
+    nl: "Volgende →",
+    sv: "Nästa\u00a0→"
   },
   "welcome.autoNextTitle": {
     de: "Nach richtiger Lösung weiter?",
@@ -80,7 +85,8 @@ registerColocatedStatic({
     ur: "صحیح جواب کے بعد خودکار آگے بڑھیں؟",
     tr: "Sonraki Görev Otomatik Çalsın mı?",
     ar: "تشغيل التمرين التالي تلقائيًا؟",
-    nl: "Doorgaan na goed antwoord?"
+    nl: "Doorgaan na goed antwoord?",
+    sv: "Vidare efter rätt svar?"
   },
   "welcome.autoNextSub": {
     de: "Bestimme, ob automatisch die nächste Aufgabe abgespielt wird.",
@@ -93,7 +99,8 @@ registerColocatedStatic({
     ur: "طے کریں کہ اگلا سوال خود بخود چلے یا آپ کے کلک کا انتظار کرے۔",
     tr: "Doğru yanıtın hemen ardından bir sonraki alıştırmanın otomatik başlayıp başlamayacağını seç.",
     ar: "اختر ما إذا كان التمرين التالي سيبدأ تلقائيًا فور الإجابة الصحيحة.",
-    nl: "Bepaal of de volgende opdracht automatisch wordt afgespeeld na een goed antwoord."
+    nl: "Bepaal of de volgende opdracht automatisch wordt afgespeeld na een goed antwoord.",
+    sv: "Välj om nästa uppgift ska spelas automatiskt efter ett rätt svar."
   },
   "welcome.autoNextOnTitle": {
     de: "Automatisch weiterspielen (Empfohlen)",
@@ -106,7 +113,8 @@ registerColocatedStatic({
     ur: "خودکار اگلا سوال (تجویز کردہ)",
     tr: "Sonrakini Otomatik Çal (Önerilen)",
     ar: "تشغيل تلقائي للتالي (موصى به)",
-    nl: "Automatisch doorspelen (Aanbevolen)"
+    nl: "Automatisch doorspelen (Aanbevolen)",
+    sv: "Fortsätt automatiskt (rekommenderas)"
   },
   "welcome.autoNextOnDesc": {
     de: "Startet nach einer richtigen Antwort sofort die nächste Aufgabe für flüssigen Spielfluss.",
@@ -119,7 +127,8 @@ registerColocatedStatic({
     ur: "ہر صحیح جواب کے فوراً بعد اگلی مشق چلاتا ہے تاکہ تسلسل برقرار رہے۔",
     tr: "Kesintisiz ve akıcı bir çalışma için her çözümün hemen ardından yeni görevi başlatır.",
     ar: "يبدأ التمرين التالي فورًا بعد الحل الصحيح لتجربة تدرّب سلسة ومتواصلة.",
-    nl: "Start na een goed antwoord meteen de volgende opdracht voor een vloeiend oefentempo."
+    nl: "Start na een goed antwoord meteen de volgende opdracht voor een vloeiend oefentempo.",
+    sv: "Startar nästa uppgift direkt efter lösningen så att övningen flyter på."
   },
   "welcome.autoNextOffTitle": {
     de: "Manuell abspielen",
@@ -132,7 +141,8 @@ registerColocatedStatic({
     ur: "خود پلے کریں",
     tr: "Manuel Oynatma",
     ar: "تشغيل يدوي",
-    nl: "Handmatig afspelen"
+    nl: "Handmatig afspelen",
+    sv: "Spela manuellt"
   },
   "welcome.autoNextOffDesc": {
     de: "Wartet nach jeder Lösung, bis du bewusst selbst den nächsten Ton abspielst.",
@@ -145,7 +155,8 @@ registerColocatedStatic({
     ur: "ہر حل کے بعد رکتا ہے تاکہ آپ اطمینان سے سنیں اور خود اگلا سُر چلائیں۔",
     tr: "Her çözümün ardından bir sonraki alıştırma için sen Çal'a basana kadar bekler.",
     ar: "ينتظر بعد كل حل حتى تضغط بنفسك على زر التشغيل للتمرين التالي.",
-    nl: "Wacht na elke oplossing tot je zelf bewust de volgende oefening afspeelt."
+    nl: "Wacht na elke oplossing tot je zelf bewust de volgende oefening afspeelt.",
+    sv: "Väntar efter varje lösning tills du själv trycker på Spela för nästa uppgift."
   },
   "welcome.profileTitle": {
     de: "Dein Musiker-Profil",
@@ -158,7 +169,8 @@ registerColocatedStatic({
     ur: "آپ کا موسیقار پروفائل",
     tr: "Müzisyen Profilin",
     ar: "ملفك الموسيقي",
-    nl: "Jouw muzikantenprofiel"
+    nl: "Jouw muzikantenprofiel",
+    sv: "Din musikerprofil"
   },
   "welcome.profileSub": {
     de: "Wie darf dich Lauscher begrüßen und welche Instrumente spielst du?",
@@ -171,7 +183,8 @@ registerColocatedStatic({
     ur: "Lauscher آپ کو کس نام سے پکارے اور آپ کون سے ساز بجاتے ہیں؟",
     tr: "Lauscher sana nasıl hitap etsin ve hangi enstrümanları çalıyorsun?",
     ar: "بأي اسم تودّ أن يرحّب بك Lauscher، وما الآلات التي تعزفها؟",
-    nl: "Hoe mag Lauscher je begroeten en welke instrumenten bespeel je?"
+    nl: "Hoe mag Lauscher je begroeten en welke instrumenten bespeel je?",
+    sv: "Vad ska Lauscher kalla dig, och vilka instrument spelar du?"
   },
   "welcome.restoreTitle": {
     de: "Schon mal mit Lauscher geübt?",
@@ -184,7 +197,8 @@ registerColocatedStatic({
     ur: "کیا آپ پہلے Lauscher استعمال کر چکے ہیں؟",
     tr: "Lauscher'ı daha önce kullandın mı?",
     ar: "هل استخدمت Lauscher من قبل؟",
-    nl: "Al eerder met Lauscher geoefend?"
+    nl: "Al eerder met Lauscher geoefend?",
+    sv: "Har du använt Lauscher förut?"
   },
   "welcome.restoreSub": {
     de: "Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.",
@@ -197,7 +211,8 @@ registerColocatedStatic({
     ur: "اپنا بیک اپ لوڈ کریں – نام، مشق کی پیش رفت، امتحانات اور سنگِ میل فوراً واپس آ جائیں گے۔",
     tr: "Yedeğini yükle – adın, ilerlemen, sınavların ve kilometre taşların hemen geri gelir.",
     ar: "حمّل نسختك الاحتياطية – يعود اسمك وتقدّمك والاختبارات والإنجازات فورًا.",
-    nl: "Laad je back-up – je naam, oefenvoortgang, examens en mijlpalen staan meteen weer klaar."
+    nl: "Laad je back-up – je naam, oefenvoortgang, examens en mijlpalen staan meteen weer klaar.",
+    sv: "Läs in din säkerhetskopia, så är ditt namn, dina framsteg, prov och milstolpar tillbaka direkt."
   },
   "welcome.restoreBtn": {
     de: "Sicherung laden",
@@ -210,7 +225,8 @@ registerColocatedStatic({
     ur: "بیک اپ لوڈ کریں",
     tr: "Yedeği yükle",
     ar: "تحميل النسخة",
-    nl: "Back-up laden"
+    nl: "Back-up laden",
+    sv: "Läs in säkerhetskopia"
   },
   "welcome.startTitle": {
     de: "Wie möchtest du anfangen?",
@@ -223,7 +239,8 @@ registerColocatedStatic({
     ur: "آپ کیسے شروع کرنا چاہتے ہیں؟",
     tr: "Nasıl başlamak istersin?",
     ar: "كيف تودّ أن تبدأ؟",
-    nl: "Hoe wil je beginnen?"
+    nl: "Hoe wil je beginnen?",
+    sv: "Hur vill du börja?"
   },
   "welcome.startSub": {
     de: "Die Auswahl ist freiwillig. Du kannst sie später ändern.",
@@ -236,7 +253,8 @@ registerColocatedStatic({
     ur: "یہ انتخاب اختیاری ہے۔ آپ اسے بعد میں بدل سکتے ہیں۔",
     tr: "Bu seçim isteğe bağlı. Daha sonra değiştirebilirsin.",
     ar: "هذه الخطوة اختيارية. يمكنك تغيير اختيارك لاحقًا.",
-    nl: "Deze keuze is optioneel. Je kunt dit later wijzigen."
+    nl: "Deze keuze is optioneel. Je kunt dit later wijzigen.",
+    sv: "Det här är valfritt. Du kan ändra det senare."
   },
   "welcome.startNewTitle": {
     de: "Ich fange gerade erst an",
@@ -249,7 +267,8 @@ registerColocatedStatic({
     ur: "میری ابھی شروعات ہے",
     tr: "Daha yeni başlıyorum",
     ar: "ما زلت في البداية",
-    nl: "Ik begin net"
+    nl: "Ik begin net",
+    sv: "Jag har precis börjat"
   },
   "welcome.startNewDesc": {
     de: "Kurze Einsteiger-Tour und leichte Lernpfade",
@@ -262,7 +281,8 @@ registerColocatedStatic({
     ur: "مختصر تعارف اور سیکھنے کے آسان راستے",
     tr: "Kısa Başlangıç Turu ve kolay öğrenme yolları",
     ar: "جولة قصيرة للمبتدئين ومسارات تعلّم سهلة",
-    nl: "Korte Beginnerstour en makkelijke leerpaden"
+    nl: "Korte Beginnerstour en makkelijke leerpaden",
+    sv: "En kort nybörjartur och lätta lärstigar"
   },
   "welcome.startKnownTitle": {
     de: "Ich weiß, was ich üben will",
@@ -275,7 +295,8 @@ registerColocatedStatic({
     ur: "مجھے معلوم ہے کہ کیا مشق کرنی ہے",
     tr: "Ne çalışmak istediğimi biliyorum",
     ar: "أعرف ما أريد التدرّب عليه",
-    nl: "Ik weet wat ik wil oefenen"
+    nl: "Ik weet wat ik wil oefenen",
+    sv: "Jag vet vad jag vill öva på"
   },
   "welcome.startKnownDesc": {
     de: "Eigener Schwerpunkt und passende Lernpfade",
@@ -288,7 +309,8 @@ registerColocatedStatic({
     ur: "اپنا ہدف اور سیکھنے کے مناسب راستے",
     tr: "Kendi odağın ve uygun öğrenme yolları",
     ar: "تركيزك الخاص ومسارات تعلّم مناسبة",
-    nl: "Eigen focus en bijpassende leerpaden"
+    nl: "Eigen focus en bijpassende leerpaden",
+    sv: "Eget fokus och passande lärstigar"
   },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
@@ -301,7 +323,8 @@ registerColocatedStatic({
     ur: "آپ کا تعلیمی ہدف",
     tr: "Çalışma Odağın",
     ar: "تركيزك التعليمي",
-    nl: "Jouw leerfocus"
+    nl: "Jouw leerfocus",
+    sv: "Ditt fokusområde"
   },
   "welcome.focusSub": {
     de: "Worauf möchtest du dich zuerst konzentrieren?",
@@ -314,7 +337,8 @@ registerColocatedStatic({
     ur: "آپ سب سے پہلے کس چیز پر توجہ دینا چاہتے ہیں؟",
     tr: "İlk olarak neye öncelik vermek istersin?",
     ar: "ما الذي تودّ التركيز عليه أولًا؟",
-    nl: "Waar wil je je eerst op richten?"
+    nl: "Waar wil je je eerst op richten?",
+    sv: "Vad vill du fokusera på först?"
   },
   "welcome.pathsTitle": {
     de: "Ein konkretes Ziel? (optional)",
@@ -327,7 +351,8 @@ registerColocatedStatic({
     ur: "کوئی خاص ہدف؟ (اختیاری)",
     tr: "Belirli bir hedef mi? (isteğe bağlı)",
     ar: "هدف محدّد؟ (اختياري)",
-    nl: "Een specifiek doel? (optioneel)"
+    nl: "Een specifiek doel? (optioneel)",
+    sv: "Ett konkret mål? (valfritt)"
   },
   "welcome.pathsSub": {
     de: "Ein Lernpfad führt dich in Etappen dorthin. Du findest ihn später auf der Startseite und kannst jederzeit wechseln.",
@@ -340,7 +365,8 @@ registerColocatedStatic({
     ur: "سیکھنے کا راستہ آپ کو مرحلہ وار وہاں تک لے جاتا ہے۔ بعد میں یہ ہوم اسکرین پر ملے گا اور آپ اسے کبھی بھی بدل سکتے ہیں۔",
     tr: "Bir öğrenme yolu seni oraya aşama aşama götürür. Daha sonra onu ana sayfada bulursun ve istediğin zaman değiştirebilirsin.",
     ar: "يقودك مسار التعلّم إلى هناك على مراحل. ستجده لاحقًا في الصفحة الرئيسية ويمكنك تغييره في أي وقت.",
-    nl: "Een leerpad leidt je in etappes naar je doel. Je vindt het later op de Startpagina en kunt altijd wisselen."
+    nl: "Een leerpad leidt je in etappes naar je doel. Je vindt het later op de Startpagina en kunt altijd wisselen.",
+    sv: "En lärstig tar dig dit i etapper. Du hittar den på startsidan sedan och kan byta när som helst."
   },
   "welcome.skipTourBtn": {
     de: "Tour überspringen",
@@ -353,7 +379,8 @@ registerColocatedStatic({
     ur: "تعارف چھوڑیں",
     tr: "Turu atla",
     ar: "تخطّي الجولة",
-    nl: "Tour overslaan"
+    nl: "Tour overslaan",
+    sv: "Hoppa över turen"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",
@@ -366,7 +393,8 @@ registerColocatedStatic({
     ur: "نئے سیکھنے والوں کے لیے تعارف • 1 / 3",
     tr: "Başlangıç Turu • 1 / 3",
     ar: "جولة المبتدئين • 1 / 3",
-    nl: "Beginnerstour • 1 / 3"
+    nl: "Beginnerstour • 1 / 3",
+    sv: "Nybörjartur • 1 / 3"
   },
   "welcome.begStep1Title": {
     de: "Die Bausteine der Musik – leicht erklärt",
@@ -379,7 +407,8 @@ registerColocatedStatic({
     ur: "موسیقی کی بنیادی اینٹیں — آسان الفاظ میں",
     tr: "Müziğin Yapı Taşları — Basitçe",
     ar: "لبِنات الموسيقى الأساسية — بشرح مبسّط",
-    nl: "De bouwstenen van muziek – eenvoudig uitgelegd"
+    nl: "De bouwstenen van muziek – eenvoudig uitgelegd",
+    sv: "Musikens byggstenar – enkelt förklarade"
   },
   "welcome.begStep1Sub": {
     de: "Was für Musiker selbstverständlich klingt, besteht aus vier einfachen Grundideen:",
@@ -392,7 +421,8 @@ registerColocatedStatic({
     ur: "جو اصطلاحات موسیقاروں کے لیے عام ہیں وہ دراصل چار سادہ تصورات پر مشتمل ہیں:",
     tr: "Müzisyenlerin sıkça kullandığı terimler aslında dört basit fikre dayanır:",
     ar: "المصطلحات التي يراها الموسيقيون بديهية تختصر في أربع أفكار بسيطة:",
-    nl: "Wat voor muzikanten vanzelfsprekend klinkt, bestaat uit vier eenvoudige basisideeën:"
+    nl: "Wat voor muzikanten vanzelfsprekend klinkt, bestaat uit vier eenvoudige basisideeën:",
+    sv: "Begrepp som musiker tar för givna bygger på fyra enkla idéer:"
   },
   "welcome.begTermIntervalsTitle": {
     de: "Intervalle (Ton-Abstände)",
@@ -405,7 +435,8 @@ registerColocatedStatic({
     ur: "انٹرولز (سُروں کا درمیانی فاصلہ)",
     tr: "Aralıklar (Sesler Arasındaki Mesafeler)",
     ar: "المسافات الموسيقية (الأبعاد بين النغمات)",
-    nl: "Intervallen (Toonafstanden)"
+    nl: "Intervallen (Toonafstanden)",
+    sv: "Intervall (avstånd mellan toner)"
   },
   "welcome.begTermIntervalsDesc": {
     de: "Ein Intervall ist einfach der Abstand zwischen zwei Tönen – wie zwei Treppenstufen. Liegen sie nah beieinander, klingt es nach einem kleinen Schritt; liegen sie weit auseinander, nach einem großen Sprung. Aus solchen Sprüngen entsteht jede Melodie.",
@@ -418,7 +449,8 @@ registerColocatedStatic({
     ur: "انٹرول صرف دو سُروں کے درمیان فاصلے کا نام ہے — جیسے سیڑھی کے دو قدم۔ قریبی سُر چھوٹے قدم جیسے اور دور کے سُر بڑی چھلانگ جیسے لگتے ہیں۔ ہر دھن انہیں سے بنتی ہے۔",
     tr: "Aralık, iki ses arasındaki mesafedir — tıpkı bir merdivenin basamakları gibi. Yakın sesler küçük bir adım, uzak sesler ise geniş bir sıçrama gibi duyulur. Her melodi bu adım ve sıçramalardan oluşur.",
     ar: "المسافة هي ببساطة البُعد بين نغمتين — مثل درجتين على سلّم. النغمات المتقاربة تبدو كخطوة صغيرة، والمتباعدة كقفزة واسعة. وكل لحن يُبنى من هذه الخطوات والقفزات.",
-    nl: "Een interval is simpelweg de afstand tussen twee tonen — zoals treden van een trap. Liggen ze dicht bij elkaar, dan klinkt het als een kleine stap; liggen ze ver uit elkaar, als een grote sprong. Uit zulke stappen en sprongen ontstaat elke melodie."
+    nl: "Een interval is simpelweg de afstand tussen twee tonen — zoals treden van een trap. Liggen ze dicht bij elkaar, dan klinkt het als een kleine stap; liggen ze ver uit elkaar, als een grote sprong. Uit zulke stappen en sprongen ontstaat elke melodie.",
+    sv: "Ett intervall är helt enkelt avståndet mellan två toner – som trappsteg. Toner nära varandra låter som ett litet steg, toner långt ifrån varandra som ett stort språng. Alla melodier byggs av sådana steg och språng."
   },
   "welcome.begTermChordsTitle": {
     de: "Akkorde (Zusammenklänge)",
@@ -431,7 +463,8 @@ registerColocatedStatic({
     ur: "کارڈز (اکٹھے بجنے والے سُر)",
     tr: "Akorlar (Birlikte Tınlayan Sesler)",
     ar: "التآلفات (نغمات تُعزف معًا)",
-    nl: "Akkoorden (Samenklanken)"
+    nl: "Akkoorden (Samenklanken)",
+    sv: "Ackord (samklanger)"
   },
   "welcome.begTermChordsDesc": {
     de: "Wenn drei oder mehr Töne gleichzeitig erklingen, nennt man das einen Akkord. Die beiden wichtigsten Klangfarben sind Dur (wirkt oft hell, offen, strahlend) und Moll (wirkt oft weich, nachdenklich, warm).",
@@ -444,7 +477,8 @@ registerColocatedStatic({
     ur: "جب تین یا زیادہ سُر ایک ساتھ گونجتے ہیں تو کارڈ بنتا ہے۔ دو اہم ترین رنگ میجر (روشن اور کھلا) اور مائنر (نرم، گہرا اور پُرسکون) ہیں۔",
     tr: "Üç veya daha fazla ses aynı anda tınladığında bir akor oluşturur. En önemli iki renk Majör (genellikle parlak, açık, güneşli) ve Minördür (genellikle yumuşak, düşünceli, sıcak).",
     ar: "عندما ترنّ ثلاث نغمات أو أكثر في الوقت نفسه، تشكّل تآلفًا. وأهم لونين هما الكبير (مشرق ومفتوح غالبًا) والصغير (ناعم ودافئ وتأمّلي غالبًا).",
-    nl: "Wanneer drie of meer tonen tegelijk klinken, noem je dat een akkoord. De twee belangrijkste klankkleuren zijn majeur (klinkt vaak helder, open, stralend) en mineur (klinkt vaak zacht, peinzend, warm)."
+    nl: "Wanneer drie of meer tonen tegelijk klinken, noem je dat een akkoord. De twee belangrijkste klankkleuren zijn majeur (klinkt vaak helder, open, stralend) en mineur (klinkt vaak zacht, peinzend, warm).",
+    sv: "När tre eller fler toner klingar samtidigt bildar de ett ackord. De två viktigaste färgerna är dur (ofta ljus, öppen, solig) och moll (ofta mjuk, eftertänksam, varm)."
   },
   "welcome.begTermCadencesTitle": {
     de: "Kadenzen (Harmonische Wegweiser)",
@@ -457,7 +491,8 @@ registerColocatedStatic({
     ur: "کیڈینسز (ہم آہنگی کے اشارے)",
     tr: "Kadanslar (Armonik İşaret Levhaları)",
     ar: "القفلات الموسيقية (إشارات الهارموني)",
-    nl: "Cadensen (Harmonische wegwijzers)"
+    nl: "Cadensen (Harmonische wegwijzers)",
+    sv: "Kadenser (harmoniska vägvisare)"
   },
   "welcome.begTermCadencesDesc": {
     de: "Eine Kadenz ist eine kurze Folge von Akkorden – wie Satzzeichen in einer Geschichte. Manche Akkorde bauen Spannung auf (wie ein Fragezeichen), andere führen wieder entspannt nach Hause zum Grundton (wie ein Punkt am Satzende).",
@@ -470,7 +505,8 @@ registerColocatedStatic({
     ur: "کیڈینس کارڈز کا ایک چھوٹا سلسلہ ہے — جیسے کہانی میں رموزِ اوقاف۔ کچھ کارڈز تجسس پیدا کرتے ہیں (جیسے سوالیہ نشان) اور کچھ واپس بنیادی سُر پر سکون دیتے ہیں (جیسے جملے کے آخر میں فل اسٹاپ)۔",
     tr: "Kadans, kısa bir akor dizisidir — bir hikâyedeki noktalama işaretleri gibi. Bazı akorlar gerilim kurar (soru işareti gibi), bazıları ise sakinleşerek toniğe, yani eve döner (cümle sonundaki nokta gibi).",
     ar: "القفلة هي تتابع قصير من التآلفات — مثل علامات الترقيم في القصة. بعض التآلفات تبني التوتر (كعلامة الاستفهام)، وأخرى تحلّ بهدوء عائدةً إلى درجة القرار (كالنقطة في نهاية الجملة).",
-    nl: "Een cadens is een korte reeks akkoorden — zoals leestekens in een verhaal. Sommige akkoorden bouwen spanning op (zoals een vraagteken), andere brengen je weer rustig thuis naar de grondtoon (zoals een punt aan het eind van een zin)."
+    nl: "Een cadens is een korte reeks akkoorden — zoals leestekens in een verhaal. Sommige akkoorden bouwen spanning op (zoals een vraagteken), andere brengen je weer rustig thuis naar de grondtoon (zoals een punt aan het eind van een zin).",
+    sv: "En kadens är en kort följd av ackord – som skiljetecken i en berättelse. Vissa ackord bygger upp spänning (som ett frågetecken), andra löser upp sig lugnt hem till tonikan (som en punkt i slutet av meningen)."
   },
   "welcome.begTermScalesTitle": {
     de: "Tonleitern, Solfège & Rhythmus",
@@ -483,7 +519,8 @@ registerColocatedStatic({
     ur: "اسکیلز، سولفیج اور ردھم",
     tr: "Gamlar, Solfej ve Ritim",
     ar: "السلالم والصولفيج والإيقاع",
-    nl: "Toonladders, solfège & ritme"
+    nl: "Toonladders, solfège & ritme",
+    sv: "Skalor, solfège och rytm"
   },
   "welcome.begTermScalesDesc": {
     de: "Eine Tonleiter ist der Ton-Vorrat eines Liedes. Mit Solfège (Do–Re–Mi) bekommt jede Stufe einen festen Rufnamen im Ohr, und der Rhythmus gibt der Musik ihren Puls, zu dem man automatisch mitwippt.",
@@ -496,7 +533,8 @@ registerColocatedStatic({
     ur: "اسکیل کسی گیت کے سُروں کا مجموعہ ہے۔ سولفیج (Do–Re–Mi) ہر درجے کو کان میں ایک پہچان دیتا ہے، اور ردھم موسیقی کو وہ نبض دیتا ہے جس پر قدم خود بخود تھپتھپاتے ہیں۔",
     tr: "Gam, bir şarkının kullandığı ses havuzudur. Solfej (Do–Re–Mi) gamdaki her basamağa kulağında tanıdık bir ad verir; ritim ise ayağınla tempo tuttuğun düzenli nabzı sağlar.",
     ar: "السلم هو مجموعة النغمات التي تستخدمها المقطوعة. والصولفيج (Do–Re–Mi) يمنح كل درجة اسمًا مألوفًا في أذنك، بينما يمنح الإيقاع النبض الثابت الذي تتفاعل معه.",
-    nl: "Een toonladder is de voorraad noten die een lied gebruikt. Met solfège (Do–Re–Mi) krijgt elke trap een vertrouwde roepnaam in je oor, en het ritme geeft de muziek haar puls waarop je vanzelf meetikt."
+    nl: "Een toonladder is de voorraad noten die een lied gebruikt. Met solfège (Do–Re–Mi) krijgt elke trap een vertrouwde roepnaam in je oor, en het ritme geeft de muziek haar puls waarop je vanzelf meetikt.",
+    sv: "En skala är det tonförråd som en låt använder. Solfège (Do–Re–Mi) ger varje skalsteg ett välbekant namn i örat, och rytmen ger den stadiga puls som du stampar takten till."
   },
   "welcome.begStep2Tag": {
     de: "Einsteiger-Tour • 2 / 3",
@@ -509,7 +547,8 @@ registerColocatedStatic({
     ur: "نئے سیکھنے والوں کے لیے تعارف • 2 / 3",
     tr: "Başlangıç Turu • 2 / 3",
     ar: "جولة المبتدئين • 2 / 3",
-    nl: "Beginnerstour • 2 / 3"
+    nl: "Beginnerstour • 2 / 3",
+    sv: "Nybörjartur • 2 / 3"
   },
   "welcome.begStep2Title": {
     de: "Was ist am Anfang sinnvoll zu üben?",
@@ -522,7 +561,8 @@ registerColocatedStatic({
     ur: "شروع میں کس چیز کی مشق سب سے مفید ہے؟",
     tr: "İlk Olarak Ne Çalışmak Mantıklı?",
     ar: "بماذا يُنصح أن تبدأ التدرّب؟",
-    nl: "Wat is handig om als eerste te oefenen?"
+    nl: "Wat is handig om als eerste te oefenen?",
+    sv: "Vad är bra att öva först?"
   },
   "welcome.begStep2Sub": {
     de: "Du musst nicht alles auf einmal ausprobieren. Mit diesen 3 Schritten gelingt der Einstieg ganz entspannt:",
@@ -535,7 +575,8 @@ registerColocatedStatic({
     ur: "سب کچھ ایک ساتھ کرنے کی ضرورت نہیں۔ آغاز کے لیے یہ 3 آسان قدم بہترین ہیں:",
     tr: "Her şeyi bir anda denemek zorunda değilsin. Bu 3 yumuşak adım başlamak için idealdir:",
     ar: "لا داعي لتجربة كل شيء دفعة واحدة. هذه الخطوات الثلاث الهادئة مثالية للبداية:",
-    nl: "Je hoeft niet alles tegelijk uit te proberen. Met deze 3 rustige stappen maak je een ontspannen start:"
+    nl: "Je hoeft niet alles tegelijk uit te proberen. Met deze 3 rustige stappen maak je een ontspannen start:",
+    sv: "Du behöver inte prova allt på en gång. De här 3 lugna stegen är en bra början:"
   },
   "welcome.begTip1Title": {
     de: "1. Intervalle (Stufe 1) & „Nur hören“",
@@ -548,7 +589,8 @@ registerColocatedStatic({
     ur: "1. انٹرولز (لیول 1) اور ’صرف سنیں‘",
     tr: "1. Aralıklar (Seviye 1) ve «Sadece Dinle»",
     ar: "1. المسافات (المستوى 1) و«استماع فقط»",
-    nl: "1. Intervallen (Niveau 1) & ‘Alleen luisteren’"
+    nl: "1. Intervallen (Niveau 1) & ‘Alleen luisteren’",
+    sv: "1. Intervall (nivå 1) och ”Bara lyssna”"
   },
   "welcome.begTip1Desc": {
     de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
@@ -561,7 +603,8 @@ registerColocatedStatic({
     ur: "’انٹرولز • لیول 1 (ابتدائی)‘ سے شروع کریں جہاں صرف چند واضح فاصلے ہوتے ہیں۔ مشورہ: پہلے جوابات کے اوپر ’صرف سنیں‘ آن کریں تاکہ سوالوں کے دباؤ کے بغیر آوازوں کو محسوس کر سکیں۔",
     tr: "Yalnızca birkaç belirgin ses mesafesi kullanan «Aralıklar • Seviye 1 (Başlangıç)» ile başla. İpucu: Önce yanıtların üstündeki «Sadece Dinle» seçeneğini aç, böylece sesleri soru baskısı olmadan tanırsın.",
     ar: "ابدأ بـ «المسافات • المستوى 1 (مبتدئ)»، حيث توجد مسافات قليلة وواضحة التمييز. نصيحة: فعّل أولًا «استماع فقط» فوق الإجابات لتتشبّع بالأصوات دون ضغط الأسئلة.",
-    nl: "Begin met ‘Intervallen • Niveau 1 (Beginner)’. Daar zitten maar een paar goed te onderscheiden toonafstanden in. Tip: zet boven de antwoorden gerust eerst ‘Alleen luisteren’ aan om zonder toetsdruk naar de klanken te luisteren."
+    nl: "Begin met ‘Intervallen • Niveau 1 (Beginner)’. Daar zitten maar een paar goed te onderscheiden toonafstanden in. Tip: zet boven de antwoorden gerust eerst ‘Alleen luisteren’ aan om zonder toetsdruk naar de klanken te luisteren.",
+    sv: "Börja med ”Intervall • Nivå 1 (Nybörjare)”, som bara använder några få tydliga tonavstånd. Tips: Slå först på ”Bara lyssna” ovanför svaren, så kan du ta in klangerna utan frågepress."
   },
   "welcome.begTip2Title": {
     de: "2. Akkorde (Dur vs. Moll) & Rhythmus-Puls",
@@ -574,7 +617,8 @@ registerColocatedStatic({
     ur: "2. کارڈز (میجر بمقابلہ مائنر) اور ردھم کی نبض",
     tr: "2. Akorlar (Majör ve Minör) ve Ritim Nabzı",
     ar: "2. التآلفات (الكبير مقابل الصغير) ونبض الإيقاع",
-    nl: "2. Akkoorden (Majeur vs. mineur) & Ritmepuls"
+    nl: "2. Akkoorden (Majeur vs. mineur) & Ritmepuls",
+    sv: "2. Ackord (dur eller moll) och rytmpuls"
   },
   "welcome.begTip2Desc": {
     de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
@@ -587,7 +631,8 @@ registerColocatedStatic({
     ur: "کارڈز کے ’ابتدائی لیول: میجر یا مائنر‘ میں صرف اپنے احساس پر بھروسہ کریں: کیا آواز روشن ہے (میجر) یا نرم اور سنجیدہ (مائنر)؟ ’تال اور ردھم‘ میں آپ سادہ تال ٹیپ پیڈ پر دہرا بھی سکتے ہیں۔",
     tr: "Akorlarda «Giriş seviyesi: Majör veya minör» için yalnızca içgüdüne güven: daha çok parlak mı (majör), yoksa yumuşak ve düşünceli mi (minör) tınlıyor? «Ritim» bölümünde ayrıca basit ölçüleri tap pedinde vurarak tekrarlayabilirsin.",
     ar: "في «المستوى التمهيدي: كبير أم صغير» ضمن التآلفات، اعتمد على إحساسك فقط: هل يبدو الصوت مشرقًا (كبير) أم ناعمًا وتأمّليًا (صغير)؟ وفي «الإيقاع» يمكنك أيضًا تقليد موازير بسيطة على لوحة النقر.",
-    nl: "Bij het instapniveau ‘Majeur of mineur’ van de akkoorden telt alleen je onderbuikgevoel: klinkt het eerder helder (majeur) of zacht en peinzend (mineur)? Onder ‘Ritme’ kun je bovendien eenvoudige maten nakloppen op de tap-pad."
+    nl: "Bij het instapniveau ‘Majeur of mineur’ van de akkoorden telt alleen je onderbuikgevoel: klinkt het eerder helder (majeur) of zacht en peinzend (mineur)? Onder ‘Ritme’ kun je bovendien eenvoudige maten nakloppen op de tap-pad.",
+    sv: "På ackordens startnivå ”Dur eller moll” kan du lita på magkänslan: låter det ljust (dur) eller mjukt och eftertänksamt (moll)? Under ”Rytm” kan du också trycka enkla takter på tryckplattan."
   },
   "welcome.begTip3Title": {
     de: "3. Kurze Melodien (Do – Fa) & „Wissen“",
@@ -600,7 +645,8 @@ registerColocatedStatic({
     ur: "3. مختصر دھنیں (Do – Fa) اور ’علم و معلومات‘",
     tr: "3. Kısa melodiler (Do – Fa) ve «Bilgi»",
     ar: "3. ألحان قصيرة (Do – Fa) و«المعرفة»",
-    nl: "3. Korte melodieën (Do – Fa) & ‘Kennis’"
+    nl: "3. Korte melodieën (Do – Fa) & ‘Kennis’",
+    sv: "3. Korta melodier (Do – Fa) och ”Kunskap”"
   },
   "welcome.begTip3Desc": {
     de: "Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
@@ -613,7 +659,8 @@ registerColocatedStatic({
     ur: "’دھنیں‘ میں ’لیول 1: Do – Fa‘ پر صرف 4 سُروں سے چھوٹے جملے دوبارہ بنائیں۔ اور جب کوئی لفظ نیا لگے تو نیچے کی پٹی میں کتاب کا آئیکن (’علم و معلومات‘) دبائیں — وہاں سب کچھ صوتی مثالوں کے ساتھ سمجھایا گیا ہے۔",
     tr: "«Melodiler» bölümündeki «Seviye 1: Do – Fa» ile yalnızca 4 ses kullanarak kısa ezgileri yeniden kurarsın. Bir terim yabancı geldiğinde alt çubuktaki kitap simgesine («Bilgi») dokun: orada her şey sesli örneklerle açıklanır.",
     ar: "في «الألحان»، يتيح لك «المستوى 1: Do – Fa» إعادة بناء جمل قصيرة من 4 نغمات فقط. ومتى ما صادفك مصطلح جديد، اضغط على أيقونة الكتاب («المعرفة») في الشريط السفلي — فهناك كل شيء مشروح مع أمثلة صوتية تفاعلية.",
-    nl: "Onder ‘Melodieën’ bouw je op ‘Niveau 1: Do – Fa’ korte melodieën na van slechts 4 tonen. En wanneer een begrip nieuw voor je is, tik je onderaan in de balk op het boekicoon (‘Kennis’) — daar wordt alles uitgelegd met klinkende voorbeelden om aan te tikken."
+    nl: "Onder ‘Melodieën’ bouw je op ‘Niveau 1: Do – Fa’ korte melodieën na van slechts 4 tonen. En wanneer een begrip nieuw voor je is, tik je onderaan in de balk op het boekicoon (‘Kennis’) — daar wordt alles uitgelegd met klinkende voorbeelden om aan te tikken.",
+    sv: "Under ”Melodier” bygger du på ”Nivå 1: Do – Fa” korta fraser med bara 4 toner. När ett begrepp känns främmande trycker du på bokikonen (”Kunskap”) längst ner för interaktiva förklaringar med ljud."
   },
   "welcome.begApplyPresetBtn": {
     de: "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen",
@@ -626,7 +673,8 @@ registerColocatedStatic({
     ur: "تجویز کردہ آغاز (انٹرولز • لیول 1) منتخب کریں",
     tr: "Önerilen başlangıç noktasını seç (Aralıklar • Seviye 1)",
     ar: "اختيار نقطة البداية الموصى بها (المسافات • المستوى 1)",
-    nl: "Aanbevolen startpunt (Intervallen • Niveau 1) selecteren"
+    nl: "Aanbevolen startpunt (Intervallen • Niveau 1) selecteren",
+    sv: "Välj rekommenderad start (Intervall • Nivå 1)"
   },
   "welcome.begApplyPresetDone": {
     de: "✓ Empfohlener Startpunkt (Intervalle • Stufe 1) ausgewählt",
@@ -639,7 +687,8 @@ registerColocatedStatic({
     ur: "✓ تجویز کردہ آغاز (انٹرولز • لیول 1) منتخب ہو گیا",
     tr: "✓ Önerilen başlangıç noktası (Aralıklar • Seviye 1) seçildi",
     ar: "✓ تم اختيار نقطة البداية الموصى بها (المسافات • المستوى 1)",
-    nl: "✓ Aanbevolen startpunt (Intervallen • Niveau 1) geselecteerd"
+    nl: "✓ Aanbevolen startpunt (Intervallen • Niveau 1) geselecteerd",
+    sv: "✓ Rekommenderad start (Intervall • Nivå 1) vald"
   },
   "welcome.begStep3Tag": {
     de: "Einsteiger-Tour • 3 / 3",
@@ -652,7 +701,8 @@ registerColocatedStatic({
     ur: "نئے سیکھنے والوں کے لیے تعارف • 3 / 3",
     tr: "Başlangıç Turu • 3 / 3",
     ar: "جولة المبتدئين • 3 / 3",
-    nl: "Beginnerstour • 3 / 3"
+    nl: "Beginnerstour • 3 / 3",
+    sv: "Nybörjartur • 3 / 3"
   },
   "welcome.begStep3Title": {
     de: "Lass dich am Anfang nicht erschlagen!",
@@ -665,7 +715,8 @@ registerColocatedStatic({
     ur: "شروع میں معلومات کی کثرت سے بالکل نہ گھبرائیں!",
     tr: "Başta Gözün Korkmasın!",
     ar: "لا تشعر بالارتباك في البداية!",
-    nl: "Laat je in het begin niet overdonderen!"
+    nl: "Laat je in het begin niet overdonderen!",
+    sv: "Låt dig inte överväldigas i början!"
   },
   "welcome.begStep3Sub": {
     de: "Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:",
@@ -678,7 +729,8 @@ registerColocatedStatic({
     ur: "پہلا سُر بجانے سے پہلے ایک مخلصانہ حوصلہ افزائی:",
     tr: "İlk notanı çalmadan önce samimi bir cesaretlendirme notu:",
     ar: "كلمة تشجيع صادقة قبل أن تسمع أول نغمة:",
-    nl: "Een eerlijke tip voordat je je eerste noot afspeelt:"
+    nl: "Een eerlijke tip voordat je je eerste noot afspeelt:",
+    sv: "Några uppmuntrande ord innan du spelar din första ton:"
   },
   "welcome.begEncourage1Title": {
     de: "Es ist völlig normal, sich anfangs überwältigt zu fühlen",
@@ -691,7 +743,8 @@ registerColocatedStatic({
     ur: "شروع میں الجھن یا بوجھ محسوس ہونا بالکل فطری ہے",
     tr: "Başlangıçta bunalmış hissetmek tamamen normaldir",
     ar: "من الطبيعي تمامًا أن تشعر بكثرة المعلومات في البداية",
-    nl: "Het is heel normaal om je in het begin overweldigd te voelen"
+    nl: "Het is heel normaal om je in het begin overweldigd te voelen",
+    sv: "Det är helt normalt att känna sig överväldigad i början"
   },
   "welcome.begEncourage1Desc": {
     de: "Begriffe wie „Quinte“, „Kadenz“, „Solfège“ oder „Notenschlüssel“ wirken am Anfang oft wie eine riesige Flut an Informationen. Wenn du dich davon erst einmal erschlagen fühlst oder oft danebenliegst, ist das vollkommen normal – und bedeutet niemals, dass du „unmusikalisch“ bist!",
@@ -704,7 +757,8 @@ registerColocatedStatic({
     ur: "’ففتھ‘، ’کیڈینس‘، ’سولفیج‘ یا ’کلیف‘ جیسے الفاظ پہلے دن بہت زیادہ لگ سکتے ہیں۔ اگر شروع میں یہ سب بھاری لگے یا کئی جوابات غلط ہوں تو یہ بالکل نارمل ہے — اس کا ہرگز یہ مطلب نہیں کہ آپ میں موسیقی کی صلاحیت نہیں!",
     tr: "«Beşli», «kadans», «solfej» veya «anahtar» gibi terimler ilk günde büyük bir bilgi dalgası gibi gelebilir. Başta çok fazla gelirse ya da pek çok soruda yanılırsan bu tamamen normaldir — asla «müzik kulağın yok» demek değildir!",
     ar: "مصطلحات مثل «خامسة» أو «قفلة موسيقية» أو «صولفيج» أو «مفتاح» قد تبدو كسيل كبير من المعلومات في اليوم الأول. إذا شعرت بالارتباك أو أخطأت كثيرًا في البداية، فهذا طبيعي جدًا — ولا يعني أبدًا أنك «غير موسيقي»!",
-    nl: "Termen als ‘kwint’, ‘cadens’, ‘solfège’ of ‘muzieksleutel’ kunnen in het begin overweldigend overkomen. Als het eerst veel lijkt of als je vaak misgokt, is dat heel normaal — en het betekent nooit dat je ‘onmuzikaal’ bent!"
+    nl: "Termen als ‘kwint’, ‘cadens’, ‘solfège’ of ‘muzieksleutel’ kunnen in het begin overweldigend overkomen. Als het eerst veel lijkt of als je vaak misgokt, is dat heel normaal — en het betekent nooit dat je ‘onmuzikaal’ bent!",
+    sv: "Ord som ”kvint”, ”kadens”, ”solfège” eller ”klav” kan kännas som en jättevåg av information den första dagen. Om det känns mycket i början eller om du svarar fel ofta är det helt normalt – och det betyder aldrig att du är ”omusikalisk”!"
   },
   "welcome.begEncourage2Title": {
     de: "Das Geheimnis ist einfach, entspannt am Ball zu bleiben",
@@ -717,7 +771,8 @@ registerColocatedStatic({
     ur: "اصل راز صرف مستقل مزاجی اور سکون سے جڑے رہنا ہے",
     tr: "Sır, kendi hızında istikrarlı devam etmektir",
     ar: "السرّ هو الاستمرار بهدوء وفق وتيرتك الخاصة",
-    nl: "Het geheim is simpelweg ontspannen op je eigen tempo doorgaan"
+    nl: "Het geheim is simpelweg ontspannen op je eigen tempo doorgaan",
+    sv: "Hemligheten är att hålla i det i din egen takt"
   },
   "welcome.begEncourage2Desc": {
     de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
@@ -730,7 +785,8 @@ registerColocatedStatic({
     ur: "موسیقی کی سماعت کسی نئی زبان کی طرح چھوٹے، مستقل قدموں سے نکھرتی ہے۔ چند دنوں میں صرف 5 پرسکون منٹ بھی کافی ہیں۔ Lauscher میں اسکور کا کوئی دباؤ نہیں: ہر غلط اندازہ آپ کے کان کے لیے ایک مفت تقابلی سبق ہے۔",
     tr: "Müzik kulağın tıpkı bir dil öğrenmek gibi küçük ve düzenli alışkanlıklarla gelişir. Birkaç günde bir sakin 5 dakika bile yeterlidir. Lauscher'da puan baskısı yoktur: her yanlış tahmin kulağın için ücretsiz bir dinleme karşılaştırmasıdır.",
     ar: "الأذن الموسيقية تنمو تمامًا مثل تعلّم لغة جديدة — عبر عادات صغيرة ومنتظمة. حتى 5 دقائق هادئة كل بضعة أيام تكفي. لا يوجد ضغط نقاط في Lauscher: كل إجابة خاطئة هي ببساطة مقارنة سمعية مجانية لأذنك.",
-    nl: "Je muzikale gehoor groeit net als een taal door kleine, regelmatige gewoontes. Al 5 rustige minuten om de paar dagen zijn genoeg. In Lauscher is er geen puntendruk: elke foute gok is gewoon een gratis luistervergelijking voor je oor."
+    nl: "Je muzikale gehoor groeit net als een taal door kleine, regelmatige gewoontes. Al 5 rustige minuten om de paar dagen zijn genoeg. In Lauscher is er geen puntendruk: elke foute gok is gewoon een gratis luistervergelijking voor je oor.",
+    sv: "Ditt gehör växer precis som när du lär dig ett språk: med små, regelbundna steg. Redan 5 lugna minuter med några dagars mellanrum räcker. I Lauscher finns ingen poängpress. Varje fel svar är bara en gratis lyssningsjämförelse för ditt öra."
   },
   "welcome.begEncourage3Title": {
     de: "Nimm dir Zeit & nutze alle Hörhilfen",
@@ -743,7 +799,8 @@ registerColocatedStatic({
     ur: "اپنا وقت لیں اور تمام صوتی مدد استعمال کریں",
     tr: "Acele etme ve dinleme yardımcılarını kullan",
     ar: "خذ وقتك واستفد من أدوات المساعدة السمعية",
-    nl: "Neem de tijd & gebruik alle luisterhulpen"
+    nl: "Neem de tijd & gebruik alle luisterhulpen",
+    sv: "Ta god tid på dig och använd hjälpmedlen"
   },
   "welcome.begEncourage3Desc": {
     de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
@@ -756,7 +813,8 @@ registerColocatedStatic({
     ur: "’بنیادی سُر‘ جب چاہیں دوبارہ سنیں اور غلط جواب کے بعد اپنے انتخاب کا درست جواب سے موازنہ کریں۔ جب ذہن تھک جائے تو وقفہ لیں اور بس شوق سے جڑے رہیں — جلد ہی آپ حیران رہ جائیں گے کہ آپ کا کان خود بخود کتنی باریکیاں پہچاننے لگا ہے!",
     tr: "«Başlangıç sesi»ni istediğin zaman yeniden dinle ve yanlış bir tahminden sonra seçimini doğru yanıtla karşılaştır. Kafan dolduğunda mola ver ve merakla devam et — çok geçmeden kulağının kendiliğinden neler tanıdığına şaşıracaksın!",
     ar: "أعد سماع «نغمة البداية» متى شئت، وبعد كل إجابة خاطئة قارن اختيارك بالحل. خذ استراحة متى شعرت بالتعب، وواصل بفضول — وسرعان ما ستندهش مما باتت أذنك تميّزه تلقائيًا!",
-    nl: "Luister gerust nog eens naar de ‘Begintoon’ wanneer je wilt en vergelijk na een foute gok je keuze met de oplossing. Neem een pauze zodra je hoofd vol zit en blijf nieuwsgierig doorgaan — voor je het weet sta je versteld van wat je oor ineens vanzelf herkent!"
+    nl: "Luister gerust nog eens naar de ‘Begintoon’ wanneer je wilt en vergelijk na een foute gok je keuze met de oplossing. Neem een pauze zodra je hoofd vol zit en blijf nieuwsgierig doorgaan — voor je het weet sta je versteld van wat je oor ineens vanzelf herkent!",
+    sv: "Lyssna på starttonen så ofta du vill och jämför ditt val med lösningen efter ett fel svar. Ta en paus när huvudet känns fullt och fortsätt av nyfikenhet. Snart märker du hur mycket örat plötsligt känner igen av sig självt!"
   },
   "welcome.greetBeginnerBtn": {
     de: "Komplett neu in der Musik? Einsteiger-Tour starten",
@@ -769,7 +827,8 @@ registerColocatedStatic({
     ur: "موسیقی میں بالکل نئے ہیں؟ نئے سیکھنے والوں کے لیے تعارف شروع کریں",
     tr: "Müziğe yepyeni misin? Başlangıç Turu’nu aç",
     ar: "جديد تمامًا في الموسيقى؟ ابدأ جولة المبتدئين",
-    nl: "Helemaal nieuw in de muziek? Start de Beginnerstour"
+    nl: "Helemaal nieuw in de muziek? Start de Beginnerstour",
+    sv: "Helt ny i musiken? Starta nybörjarturen"
   },
   "welcome.greetTitle": {
     de: "Hallo! Schön, dass du da bist.",
@@ -782,7 +841,8 @@ registerColocatedStatic({
     ur: "خوش آمدید! Lauscher میں آپ کا آنا بہت اچھا لگا۔",
     tr: "Merhaba! Lauscher'a hoş geldin.",
     ar: "مرحبًا! أهلًا بك في Lauscher.",
-    nl: "Hallo! Leuk dat je er bent."
+    nl: "Hallo! Leuk dat je er bent.",
+    sv: "Hej! Vad kul att du är här."
   },
   "welcome.greetNamedTitle": {
     de: "Hallo, {name}! Schön, dass du da bist.",
@@ -795,7 +855,8 @@ registerColocatedStatic({
     ur: "خوش آمدید، {name}! Lauscher میں آپ کا آنا بہت اچھا لگا۔",
     tr: "Merhaba, {name}! Lauscher'a hoş geldin.",
     ar: "مرحبًا يا {name}! أهلًا بك في Lauscher.",
-    nl: "Hallo, {name}! Leuk dat je er bent."
+    nl: "Hallo, {name}! Leuk dat je er bent.",
+    sv: "Hej, {name}! Vad kul att du är här."
   },
   "welcome.greetBody": {
     de: "Ich bin Lauscher und freue mich darauf, mit dir zu hören, Noten zu entdecken und Musik zu verstehen. Viel Freude und Erfolg beim Lernen!",
@@ -808,7 +869,8 @@ registerColocatedStatic({
     ur: "میں Lauscher ہوں، اور آپ کے ساتھ کان کی تربیت، نوٹیشن پڑھنا اور موسیقی کا نظریہ سیکھنے کے لیے پُرجوش ہوں۔ آرام سے اپنے انداز میں مشق کریں اور سیکھنے کا لطف اٹھائیں!",
     tr: "Ben Lauscher; kulak eğitimi, nota okuma ve müzik teorisini seninle birlikte keşfetmek için sabırsızlanıyorum. Acele etme ve öğrenirken bolca keyif al!",
     ar: "أنا Lauscher، ومتحمّس لاستكشاف تدريب الأذن وقراءة النوتة ونظريات الموسيقى معك. خذ وقتك واستمتع بالتعلّم!",
-    nl: "Ik ben Lauscher en kijk ernaar uit om samen met jou te luisteren, noten te ontdekken en muziek te begrijpen. Veel plezier en succes met leren!"
+    nl: "Ik ben Lauscher en kijk ernaar uit om samen met jou te luisteren, noten te ontdekken en muziek te begrijpen. Veel plezier en succes met leren!",
+    sv: "Jag heter Lauschebär och ser fram emot att upptäcka gehörsträning, notläsning och musikteori tillsammans med dig. Ta den tid du behöver och ha riktigt kul!"
   },
   "welcome.continueBtn": {
     de: "Los geht’s →",
@@ -821,7 +883,8 @@ registerColocatedStatic({
     ur: "چلو شروع کریں ←",
     tr: "Hadi başlayalım →",
     ar: "هيا نبدأ ←",
-    nl: "Aan de slag →"
+    nl: "Aan de slag →",
+    sv: "Nu kör vi\u00a0→"
   },
   "welcome.redirectHint": {
     de: "Du wirst gleich zur Startseite weitergeleitet …",
@@ -834,7 +897,8 @@ registerColocatedStatic({
     ur: "آپ کو ہوم اسکرین پر لے جایا جا رہا ہے…",
     tr: "Ana sayfaya yönlendiriliyorsun…",
     ar: "جارٍ نقلك إلى الشاشة الرئيسية…",
-    nl: "Je wordt zo naar de Startpagina doorgestuurd …"
+    nl: "Je wordt zo naar de Startpagina doorgestuurd …",
+    sv: "Vi går till startsidan…"
   },
   "nav.skipToContent": {
     de: "Zum Inhalt",
@@ -847,7 +911,8 @@ registerColocatedStatic({
     ur: "مواد پر جائیں",
     tr: "İçeriğe geç",
     ar: "الانتقال إلى المحتوى",
-    nl: "Naar de inhoud"
+    nl: "Naar de inhoud",
+    sv: "Till innehållet"
   },
   "nav.backTitle": {
     de: "Zurück",
@@ -860,7 +925,8 @@ registerColocatedStatic({
     ur: "واپس",
     tr: "Geri",
     ar: "رجوع",
-    nl: "Terug"
+    nl: "Terug",
+    sv: "Tillbaka"
   },
   "header.masterVolTitle": {
     de: "Master-Lautstärke",
@@ -873,7 +939,8 @@ registerColocatedStatic({
     ur: "ماسٹر والیوم",
     tr: "Ana Ses Düzeyi",
     ar: "مستوى الصوت الرئيسي",
-    nl: "Mastervolume"
+    nl: "Mastervolume",
+    sv: "Huvudvolym"
   },
   "header.muteTitle": {
     de: "Stummschalten",
@@ -886,7 +953,8 @@ registerColocatedStatic({
     ur: "آواز بند کریں",
     tr: "Sesi Kapat",
     ar: "كتم الصوت",
-    nl: "Geluid dempen"
+    nl: "Geluid dempen",
+    sv: "Stäng av ljudet"
   },
   "header.unmuteTitle": {
     de: "Ton einschalten",
@@ -899,7 +967,8 @@ registerColocatedStatic({
     ur: "آواز آن کریں",
     tr: "Sesi Aç",
     ar: "تشغيل الصوت",
-    nl: "Geluid aanzetten"
+    nl: "Geluid aanzetten",
+    sv: "Slå på ljudet"
   },
   "header.aboutTitle": {
     de: "Info, Hilfe & Rechtliches",
@@ -912,7 +981,8 @@ registerColocatedStatic({
     ur: "معلومات، مدد اور قانونی معلومات",
     tr: "Bilgi, Yardım ve Yasal",
     ar: "معلومات ومساعدة وقانوني",
-    nl: "Info, hulp & juridisch"
+    nl: "Info, hulp & juridisch",
+    sv: "Info, hjälp och juridiskt"
   },
   "header.aboutAria": {
     de: "Info, Hilfe & Rechtliches",
@@ -925,7 +995,8 @@ registerColocatedStatic({
     ur: "معلومات، مدد اور قانونی معلومات",
     tr: "Bilgi, Yardım ve Yasal",
     ar: "معلومات ومساعدة وقانوني",
-    nl: "Info, hulp & juridisch"
+    nl: "Info, hulp & juridisch",
+    sv: "Info, hjälp och juridiskt"
   },
   "header.mixerTitle": {
     de: "Lautstärke",
@@ -938,7 +1009,8 @@ registerColocatedStatic({
     ur: "والیوم",
     tr: "Ses Düzeyi",
     ar: "مستوى الصوت",
-    nl: "Volume"
+    nl: "Volume",
+    sv: "Volym"
   },
   "header.settingsTitle": {
     de: "Einstellungen, Lautstärke & Theme",
@@ -951,7 +1023,8 @@ registerColocatedStatic({
     ur: "ترتیبات، والیوم اور تھیم",
     tr: "Ayarlar, Ses Düzeyi ve Tema",
     ar: "الإعدادات والصوت والمظهر",
-    nl: "Instellingen, volume & thema"
+    nl: "Instellingen, volume & thema",
+    sv: "Inställningar, volym och tema"
   },
   "header.settingsAria": {
     de: "Einstellungen",
@@ -964,7 +1037,8 @@ registerColocatedStatic({
     ur: "ترتیبات",
     tr: "Ayarlar",
     ar: "الإعدادات",
-    nl: "Instellingen"
+    nl: "Instellingen",
+    sv: "Inställningar"
   },
   "master.on": {
     de: "An",
@@ -977,7 +1051,8 @@ registerColocatedStatic({
     ur: "آن",
     tr: "Açık",
     ar: "مفعّل",
-    nl: "Aan"
+    nl: "Aan",
+    sv: "På"
   },
   "master.muted": {
     de: "Stumm",
@@ -990,7 +1065,8 @@ registerColocatedStatic({
     ur: "خاموش",
     tr: "Sessiz",
     ar: "مكتوم",
-    nl: "Gedempt"
+    nl: "Gedempt",
+    sv: "Tyst"
   },
   "home.refreshQuoteTitle": {
     de: "Tippe für einen neuen Gedanken",
@@ -1003,7 +1079,8 @@ registerColocatedStatic({
     ur: "نئی بات یا مشورے کے لیے ٹیپ کریں",
     tr: "Yeni bir ipucu için dokun",
     ar: "اضغط لنصيحة جديدة",
-    nl: "Tik voor een nieuwe gedachte"
+    nl: "Tik voor een nieuwe gedachte",
+    sv: "Tryck för en ny tanke"
   },
   "home.newQuote": {
     de: "Neuer Gedanke",
@@ -1016,7 +1093,8 @@ registerColocatedStatic({
     ur: "نئی سوچ",
     tr: "Yeni düşünce",
     ar: "فكرة جديدة",
-    nl: "Nieuwe gedachte"
+    nl: "Nieuwe gedachte",
+    sv: "Ny tanke"
   },
   "home.continue": {
     de: "▶ Weiterüben",
@@ -1029,7 +1107,8 @@ registerColocatedStatic({
     ur: "▶ مشق جاری رکھیں",
     tr: "▶ Devam et",
     ar: "▶ متابعة التدرّب",
-    nl: "▶ Verder oefenen"
+    nl: "▶ Verder oefenen",
+    sv: "▶\u00a0Fortsätt öva"
   },
   "home.continueKicker": {
     de: "Weiter mit",
@@ -1042,7 +1121,8 @@ registerColocatedStatic({
     ur: "پچھلی مشق",
     tr: "Kaldığın yer",
     ar: "آخر تمرين",
-    nl: "Verder met"
+    nl: "Verder met",
+    sv: "Fortsätt med"
   },
   "home.firstStartKicker": {
     de: "Dein Einstieg",
@@ -1055,7 +1135,8 @@ registerColocatedStatic({
     ur: "آپ کا آغاز",
     tr: "Başlangıç noktan",
     ar: "نقطة انطلاقك",
-    nl: "Jouw eerste stap"
+    nl: "Jouw eerste stap",
+    sv: "Din start"
   },
   "home.firstStart": {
     de: "▶ Loslegen",
@@ -1068,7 +1149,8 @@ registerColocatedStatic({
     ur: "▶ شروع کریں",
     tr: "▶ Başla",
     ar: "▶ ابدأ",
-    nl: "▶ Aan de slag"
+    nl: "▶ Aan de slag",
+    sv: "▶\u00a0Kom igång"
   },
   "home.startHere": {
     de: "▶ Beginne hier",
@@ -1081,7 +1163,8 @@ registerColocatedStatic({
     ur: "▶ یہاں سے شروع کریں",
     tr: "▶ Buradan Başla",
     ar: "▶ ابدأ من هنا",
-    nl: "▶ Begin hier"
+    nl: "▶ Begin hier",
+    sv: "▶\u00a0Börja här"
   },
   "space.mixNewRowTitle": {
     de: "Neuer Mix",
@@ -1094,7 +1177,8 @@ registerColocatedStatic({
     ur: "نیا مکس",
     tr: "Yeni karışım",
     ar: "خلطة جديدة",
-    nl: "Nieuwe mix"
+    nl: "Nieuwe mix",
+    sv: "Ny mix"
   },
   "space.mixNewRowSub": {
     de: "Mehrere Übungen als Übungsreihe verbinden",
@@ -1107,7 +1191,8 @@ registerColocatedStatic({
     ur: "متعدد مشقوں کو ایک سلسلے میں جوڑیں",
     tr: "Birden fazla alıştırmayı tek bir seride birleştir",
     ar: "ادمج عدة تمارين في سلسلة تدريب واحدة",
-    nl: "Meerdere oefeningen combineren tot een oefenreeks"
+    nl: "Meerdere oefeningen combineren tot een oefenreeks",
+    sv: "Koppla ihop flera övningar till en övningskedja"
   },
   "space.mixesChainsHeading": {
     de: "Übe-Mixe",
@@ -1120,7 +1205,8 @@ registerColocatedStatic({
     ur: "مشقی مکس",
     tr: "Çalışma Karmaları",
     ar: "خلطات التدريب",
-    nl: "Oefenmixen"
+    nl: "Oefenmixen",
+    sv: "Övningsmixar"
   },
   "space.savedExercisesHeading": {
     de: "Gemerkte Übungen",
@@ -1133,7 +1219,8 @@ registerColocatedStatic({
     ur: "محفوظ مشقیں",
     tr: "Kaydedilen Alıştırmalar",
     ar: "التمارين المحفوظة",
-    nl: "Bewaarde oefeningen"
+    nl: "Bewaarde oefeningen",
+    sv: "Sparade övningar"
   },
   "space.mixChainLabel": {
     de: "Übungsreihe",
@@ -1146,7 +1233,8 @@ registerColocatedStatic({
     ur: "مشقوں کا سلسلہ",
     tr: "Alıştırma Serisi",
     ar: "سلسلة التمارين",
-    nl: "Oefenreeks"
+    nl: "Oefenreeks",
+    sv: "Övningskedja"
   },
   "space.mixPickSavedLabel": {
     de: "Aus deinen gemerkten Übungen hinzufügen",
@@ -1159,7 +1247,8 @@ registerColocatedStatic({
     ur: "اپنی محفوظ مشقوں میں سے شامل کریں",
     tr: "Kaydedilen alıştırmalarından ekle",
     ar: "أضف من تمارينك المحفوظة",
-    nl: "Toevoegen uit je bewaarde oefeningen"
+    nl: "Toevoegen uit je bewaarde oefeningen",
+    sv: "Lägg till från dina sparade övningar"
   },
   "space.mixPickSavedEmpty": {
     de: "Noch keine Übungen gemerkt. Tippe in einer Übung oben rechts auf das Teilen-Symbol und wähle „Übung merken“.",
@@ -1172,7 +1261,8 @@ registerColocatedStatic({
     ur: "ابھی تک کوئی مشق محفوظ نہیں۔ کسی بھی مشق میں اوپر دائیں جانب شیئر آئیکن پر ٹیپ کریں اور «مشق محفوظ کریں» منتخب کریں۔",
     tr: "Henüz kaydedilmiş alıştırma yok. Herhangi bir alıştırmada sağ üstteki paylaş simgesine dokun ve «Alıştırmayı kaydet» seçeneğini seç.",
     ar: "لا توجد تمارين محفوظة بعد. اضغط على أيقونة المشاركة أعلى يسار أي تمرين واختر «حفظ التمرين».",
-    nl: "Nog geen oefeningen bewaard. Tik in een oefening rechtsboven op het deelpictogram en kies “Oefening bewaren”."
+    nl: "Nog geen oefeningen bewaard. Tik in een oefening rechtsboven op het deelpictogram en kies “Oefening bewaren”.",
+    sv: "Inga sparade övningar än. Tryck på delningsikonen högst upp till höger i en övning och välj ”Spara övning”."
   },
   "space.mixCatalogToggle": {
     de: "Übung direkt aus dem Katalog wählen",
@@ -1185,7 +1275,8 @@ registerColocatedStatic({
     ur: "کیٹلاگ سے براہِ راست مشق منتخب کریں",
     tr: "Katalogdan doğrudan alıştırma seç",
     ar: "اختر تمرينًا مباشرة من الدليل",
-    nl: "Kies een oefening direct uit de catalogus"
+    nl: "Kies een oefening direct uit de catalogus",
+    sv: "Välj en övning direkt ur katalogen"
   },
   "space.mixAddStepBtn": {
     de: "+ Zur Reihe hinzufügen",
@@ -1198,7 +1289,8 @@ registerColocatedStatic({
     ur: "+ سلسلے میں شامل کریں",
     tr: "+ Seriye ekle",
     ar: "+ إضافة إلى السلسلة",
-    nl: "+ Toevoegen aan reeks"
+    nl: "+ Toevoegen aan reeks",
+    sv: "+ Lägg till i kedjan"
   },
   "space.mixSaveAndStartBtn": {
     de: "Speichern & starten",
@@ -1211,7 +1303,8 @@ registerColocatedStatic({
     ur: "محفوظ کریں اور شروع کریں",
     tr: "Kaydet ve başlat",
     ar: "حفظ وبدء",
-    nl: "Opslaan & starten"
+    nl: "Opslaan & starten",
+    sv: "Spara och starta"
   },
   "space.deleteCustomThemeBtn": {
     de: "Theme löschen",
@@ -1224,7 +1317,8 @@ registerColocatedStatic({
     ur: "تھیم حذف کریں",
     tr: "Temayı sil",
     ar: "حذف السمة",
-    nl: "Thema verwijderen"
+    nl: "Thema verwijderen",
+    sv: "Radera tema"
   },
   "space.mixesHomeToggleLabel": {
     de: "Schnellstart auf der Startseite anzeigen",
@@ -1237,7 +1331,8 @@ registerColocatedStatic({
     ur: "ہوم اسکرین پر فوری آغاز دکھائیں",
     tr: "Ana sayfada hızlı başlatmayı göster",
     ar: "إظهار البدء السريع في الشاشة الرئيسية",
-    nl: "Snelstart op de startpagina tonen"
+    nl: "Snelstart op de startpagina tonen",
+    sv: "Visa snabbstart på startsidan"
   },
   "home.quickStartAria": {
     de: "Schnellstart",
@@ -1250,7 +1345,8 @@ registerColocatedStatic({
     ur: "فوری آغاز",
     tr: "Hızlı başlat",
     ar: "بدء سريع",
-    nl: "Snelstart"
+    nl: "Snelstart",
+    sv: "Snabbstart"
   },
   "space.mixModeGroupAria": {
     de: "Schnellstart-Quelle",
@@ -1263,7 +1359,8 @@ registerColocatedStatic({
     ur: "فوری آغاز کا ذریعہ",
     tr: "Hızlı başlatma kaynağı",
     ar: "مصدر البدء السريع",
-    nl: "Snelstartbron"
+    nl: "Snelstartbron",
+    sv: "Källa för snabbstart"
   },
   "space.mixModeAuto": {
     de: "Automatisch",
@@ -1276,7 +1373,8 @@ registerColocatedStatic({
     ur: "خودکار",
     tr: "Otomatik",
     ar: "تلقائي",
-    nl: "Automatisch"
+    nl: "Automatisch",
+    sv: "Automatiskt"
   },
   "space.mixModeCustom": {
     de: "Eigene Mixe",
@@ -1289,7 +1387,8 @@ registerColocatedStatic({
     ur: "اپنے مکسز",
     tr: "Kendi karışımlarım",
     ar: "خَلطاتي",
-    nl: "Eigen mixen"
+    nl: "Eigen mixen",
+    sv: "Egna mixar"
   },
   "home.surpriseTitle": {
     de: "Zufällige Übung starten",
@@ -1302,7 +1401,8 @@ registerColocatedStatic({
     ur: "بے ترتیب مشق شروع کریں",
     tr: "Rastgele bir alıştırma başlat",
     ar: "ابدأ تمرينًا عشوائيًا",
-    nl: "Willekeurige oefening starten"
+    nl: "Willekeurige oefening starten",
+    sv: "Starta en slumpad övning"
   },
   "home.surprise": {
     de: "Zufall",
@@ -1315,7 +1415,8 @@ registerColocatedStatic({
     ur: "سرپرائز",
     tr: "Rastgele",
     ar: "عشوائي",
-    nl: "Willekeurig"
+    nl: "Willekeurig",
+    sv: "Slump"
   },
   "home.exercisesHeading": {
     de: "Gehörtraining & Musik",
@@ -1328,7 +1429,8 @@ registerColocatedStatic({
     ur: "سماعت اور موسیقی کا نظریہ",
     tr: "Kulak Eğitimi ve Müzik",
     ar: "تدريب الأذن والموسيقى",
-    nl: "Gehoortraining & muziek"
+    nl: "Gehoortraining & muziek",
+    sv: "Gehörsträning och musik"
   },
   "home.focusLegend": {
     de: "Dein Fokus",
@@ -1341,7 +1443,8 @@ registerColocatedStatic({
     ur: "آپ کا فوکس",
     tr: "Odağın",
     ar: "مجال تركيزك",
-    nl: "Jouw focus"
+    nl: "Jouw focus",
+    sv: "Ditt fokus"
   },
   "home.studioHeading": {
     de: "Studio & Mixing",
@@ -1354,7 +1457,8 @@ registerColocatedStatic({
     ur: "اسٹوڈیو اور مکسنگ",
     tr: "Stüdyo ve Miks",
     ar: "الاستوديو والمكساج",
-    nl: "Studio & mixen"
+    nl: "Studio & mixen",
+    sv: "Studio och mixning"
   },
   "home.catIntervals": {
     de: "Intervalle",
@@ -1367,7 +1471,8 @@ registerColocatedStatic({
     ur: "انٹرولز (سُروں کا فاصلہ)",
     tr: "Aralıklar",
     ar: "المسافات الموسيقية",
-    nl: "Intervallen"
+    nl: "Intervallen",
+    sv: "Intervall"
   },
   "home.catIntervalsDesc": {
     de: "Auf-, abwärts & harmonisch",
@@ -1380,7 +1485,8 @@ registerColocatedStatic({
     ur: "اوپر، نیچے اور ہارمونک",
     tr: "Çıkıcı, inici ve armonik",
     ar: "صاعدة وهابطة وهارمونية",
-    nl: "Stijgend, dalend & harmonisch"
+    nl: "Stijgend, dalend & harmonisch",
+    sv: "Uppåt, nedåt och harmoniskt"
   },
   "home.catChords": {
     de: "Akkorde",
@@ -1393,7 +1499,8 @@ registerColocatedStatic({
     ur: "کارڈز",
     tr: "Akorlar",
     ar: "التآلفات",
-    nl: "Akkoorden"
+    nl: "Akkoorden",
+    sv: "Ackord"
   },
   "home.catChordsDesc": {
     de: "Arpeggios, Vollklänge, Umkehrungen",
@@ -1406,7 +1513,8 @@ registerColocatedStatic({
     ur: "آرپیجیو، کارڈز اور اُلٹاؤ",
     tr: "Arpejler, blok akorlar, çevrimler",
     ar: "أربيجيو وتآلفات وانقلابات",
-    nl: "Arpeggio's, blokakkoorden, omkeringen"
+    nl: "Arpeggio's, blokakkoorden, omkeringen",
+    sv: "Arpeggion, hela ackord, omvändningar"
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
@@ -1419,7 +1527,8 @@ registerColocatedStatic({
     ur: "آرپیجیو اور کارڈز",
     tr: "Arpejler ve blok akorlar",
     ar: "أربيجيو وتآلفات",
-    nl: "Arpeggio's & blokakkoorden"
+    nl: "Arpeggio's & blokakkoorden",
+    sv: "Arpeggion och hela ackord"
   },
   "home.catCadences": {
     de: "Kadenzen",
@@ -1432,7 +1541,8 @@ registerColocatedStatic({
     ur: "کیڈینسز (کارڈ سلسلے)",
     tr: "Kadanslar",
     ar: "القفلات الموسيقية",
-    nl: "Cadensen"
+    nl: "Cadensen",
+    sv: "Kadenser"
   },
   "home.catCadencesDesc": {
     de: "Akkordfolgen im Kontext",
@@ -1445,7 +1555,8 @@ registerColocatedStatic({
     ur: "سیاق میں کارڈ پروگریشن",
     tr: "Bağlamda akor dizileri",
     ar: "تتابعات التآلفات في سياقها",
-    nl: "Akkoordprogressies in context"
+    nl: "Akkoordprogressies in context",
+    sv: "Ackordföljder i sammanhang"
   },
   "home.catSolfege": {
     de: "Solfège",
@@ -1458,7 +1569,8 @@ registerColocatedStatic({
     ur: "سولفیج (سرگم)",
     tr: "Solfej",
     ar: "الصولفيج",
-    nl: "Solfège"
+    nl: "Solfège",
+    sv: "Solfège"
   },
   "home.catSolfegeDesc": {
     de: "Do, Re, Mi in einer Tonart",
@@ -1471,7 +1583,8 @@ registerColocatedStatic({
     ur: "کسی کلید میں Do–Re–Mi",
     tr: "Bir tonda Do, Re, Mi",
     ar: "درجات Do–Re–Mi في المقام",
-    nl: "Do, Re, Mi in een toonsoort"
+    nl: "Do, Re, Mi in een toonsoort",
+    sv: "Do, re, mi i en tonart"
   },
   "home.catModes": {
     de: "Tonleitern & Modi",
@@ -1484,7 +1597,8 @@ registerColocatedStatic({
     ur: "اسکیلز اور موڈز",
     tr: "Gamlar ve Modlar",
     ar: "السلالم والأنماط",
-    nl: "Toonladders & modi"
+    nl: "Toonladders & modi",
+    sv: "Skalor och modus"
   },
   "home.catModesDesc": {
     de: "Kirchentonarten & Charaktertöne",
@@ -1497,7 +1611,8 @@ registerColocatedStatic({
     ur: "چرچ موڈز اور خاص سُر",
     tr: "Kilise modları ve karakter sesleri",
     ar: "الأنماط الكنسية ونغماتها المميّزة",
-    nl: "Kerktoonladders & karaktertonen"
+    nl: "Kerktoonladders & karaktertonen",
+    sv: "Kyrkotonarter och karaktärstoner"
   },
   "home.catMelodies": {
     de: "Melodien",
@@ -1510,7 +1625,8 @@ registerColocatedStatic({
     ur: "دھنیں (Melodies)",
     tr: "Melodiler",
     ar: "الألحان",
-    nl: "Melodieën"
+    nl: "Melodieën",
+    sv: "Melodier"
   },
   "home.catMelodiesDesc": {
     de: "Kurze Melodien nach Gehör",
@@ -1523,7 +1639,8 @@ registerColocatedStatic({
     ur: "چھوٹی دھنیں کان سے",
     tr: "Kulaktan kısa ezgiler",
     ar: "ألحان قصيرة عن طريق السمع",
-    nl: "Korte melodieën op gehoor"
+    nl: "Korte melodieën op gehoor",
+    sv: "Korta melodier på gehör"
   },
   "home.catRhythm": {
     de: "Rhythmus",
@@ -1536,7 +1653,8 @@ registerColocatedStatic({
     ur: "تال اور ردھم",
     tr: "Ritim",
     ar: "الإيقاع",
-    nl: "Ritme"
+    nl: "Ritme",
+    sv: "Rytm"
   },
   "home.catRhythmDesc": {
     de: "Takt, Puls & Notenwerte",
@@ -1549,7 +1667,8 @@ registerColocatedStatic({
     ur: "تال، نبض اور نوٹ ویلیوز",
     tr: "Ölçü, nabız ve nota değerleri",
     ar: "الوزن والنبض وقيم النوتات",
-    nl: "Maat, puls & nootwaarden"
+    nl: "Maat, puls & nootwaarden",
+    sv: "Takt, puls och notvärden"
   },
   "home.catNotation": {
     de: "Notation",
@@ -1562,7 +1681,8 @@ registerColocatedStatic({
     ur: "نوٹیشن (اسٹاف ریڈنگ)",
     tr: "Nota Okuma",
     ar: "التدوين الموسيقي",
-    nl: "Notatie"
+    nl: "Notatie",
+    sv: "Notation"
   },
   "home.catNotationDesc": {
     de: "Noten lesen, Diktate & Tabulatur",
@@ -1575,7 +1695,8 @@ registerColocatedStatic({
     ur: "کلیفس، ڈکٹیشن اور ٹیبلیچر",
     tr: "Anahtarlar, dikteler ve tablatür",
     ar: "قراءة النوتات والإملاء والتابلاتشر",
-    nl: "Noten lezen, dictees & tabulatuur"
+    nl: "Noten lezen, dictees & tabulatuur",
+    sv: "Notläsning, diktat och tabulatur"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -1588,7 +1709,8 @@ registerColocatedStatic({
     ur: "ٹریبل اور باس کلیف",
     tr: "Sol ve Fa anahtarları",
     ar: "مفتاحا صول وفا",
-    nl: "Viool- & bassleutel"
+    nl: "Viool- & bassleutel",
+    sv: "G-klav och basklav"
   },
   "home.catProduction": {
     de: "Produktion",
@@ -1601,7 +1723,8 @@ registerColocatedStatic({
     ur: "پروڈکشن",
     tr: "Prodüksiyon",
     ar: "الإنتاج الصوتي",
-    nl: "Productie"
+    nl: "Productie",
+    sv: "Produktion"
   },
   "home.catProductionDesc": {
     de: "Frequenzen, EQ im Noise & Stereobild (Panorama) heraushören",
@@ -1614,7 +1737,8 @@ registerColocatedStatic({
     ur: "فریکوئنسیز، EQ بوسٹ اور ساؤنڈ اسٹیج (پینوراما) پہچانیں",
     tr: "Frekansları, EQ yükseltmelerini ve stereo sahneyi (panorama) tanı",
     ar: "تمييز الترددات وتعزيزات EQ والمجال الستيريو (البانوراما)",
-    nl: "Frequenties, EQ in ruis & stereobeeld (panning) eruit horen"
+    nl: "Frequenties, EQ in ruis & stereobeeld (panning) eruit horen",
+    sv: "Hör frekvenser, EQ-höjningar och panorering i stereobilden"
   },
   "home.voiceHeading": {
     de: "Stimme & Chor",
@@ -1627,7 +1751,8 @@ registerColocatedStatic({
     ur: "آواز اور کورس",
     tr: "Ses ve Koro",
     ar: "الصوت والكورال",
-    nl: "Stem & koor"
+    nl: "Stem & koor",
+    sv: "Röst och kör"
   },
   "home.catWarmup": {
     de: "Singen",
@@ -1640,7 +1765,8 @@ registerColocatedStatic({
     ur: "گانا",
     tr: "Şan",
     ar: "الغناء",
-    nl: "Zingen"
+    nl: "Zingen",
+    sv: "Sång"
   },
   "home.catWarmupDesc": {
     de: "Atem, Sirenen, Einsingen, Tonleitern & Chorklang",
@@ -1653,7 +1779,8 @@ registerColocatedStatic({
     ur: "سانس، سائرن، آواز کی تیاری، اسکیلز اور کورس",
     tr: "Nefes, sirenler, ses ısıtma, gamlar ve koro uyumu",
     ar: "التنفّس، تمارين الإحماء الصوتي، السلالم وتجانس الكورال",
-    nl: "Adem, sirenes, inzingen, toonladders & koorklank"
+    nl: "Adem, sirenes, inzingen, toonladders & koorklank",
+    sv: "Andning, sirener, uppsjungning, skalor och körklang"
   },
   "tools.metronomeTitle": {
     de: "Metronom",
@@ -1666,7 +1793,8 @@ registerColocatedStatic({
     ur: "میٹرونوم",
     tr: "Metronom",
     ar: "المترونوم",
-    nl: "Metronoom"
+    nl: "Metronoom",
+    sv: "Metronom"
   },
   "tools.metronomeSub": {
     de: "Tap-Tempo, Zählzeiten, Unterteilungen & Profile",
@@ -1679,7 +1807,8 @@ registerColocatedStatic({
     ur: "ٹیپ ٹیمپو، بیٹس، ذیلی تقسیمیں اور پروفائلز",
     tr: "Tap tempo, özel vuruşlar, alt bölümler ve profiller",
     ar: "نقر السرعة، نبضات مخصّصة، تقسيمات وملفات محفوظة",
-    nl: "Tap-tempo, maatsoorten, onderverdelingen & profielen"
+    nl: "Tap-tempo, maatsoorten, onderverdelingen & profielen",
+    sv: "Tap tempo, egna slag, underdelningar och profiler"
   },
   "tools.tunerTitle": {
     de: "Tuner",
@@ -1692,7 +1821,8 @@ registerColocatedStatic({
     ur: "ٹیونر",
     tr: "Akort Aleti",
     ar: "الموالِف",
-    nl: "Tuner"
+    nl: "Tuner",
+    sv: "Stämapparat"
   },
   "tools.tunerSub": {
     de: "Stimmgerät & präzise Tonhöhen-Anzeige per Mikrofon",
@@ -1705,7 +1835,8 @@ registerColocatedStatic({
     ur: "مائیکروفون کے ذریعے کرومیٹک ٹیونر اور درست سُر کی شناخت",
     tr: "Mikrofonla kromatik akort ve canlı perde algılama",
     ar: "موالِف كروماتي وكشف مباشر لطبقة الصوت عبر الميكروفون",
-    nl: "Stemapparaat & nauwkeurige toonhoogteweergave via microfoon"
+    nl: "Stemapparaat & nauwkeurige toonhoogteweergave via microfoon",
+    sv: "Kromatisk stämapparat och direkt tonhöjdsavkänning via mikrofon"
   },
   "tools.freeplayTitle": {
     de: "Freies Spiel",
@@ -1718,7 +1849,8 @@ registerColocatedStatic({
     ur: "آزاد مشق",
     tr: "Ses Laboratuvarı",
     ar: "العزف الحر",
-    nl: "Vrij spelen"
+    nl: "Vrij spelen",
+    sv: "Fritt spel"
   },
   "tools.freeplaySub": {
     de: "Freie Klaviatur & Akkord-Flächen mit allen Mixer-Klängen",
@@ -1731,7 +1863,8 @@ registerColocatedStatic({
     ur: "مکسر کے تمام سازوں کے ساتھ آزاد کی بورڈ اور کورڈ پیڈز",
     tr: "Tüm mikser enstrümanlarıyla serbest klavye ve akor pad'leri",
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات بجميع آلات المازج",
-    nl: "Vrij klavier & akkoordpads met alle mixerklanken"
+    nl: "Vrij klavier & akkoordpads met alle mixerklanken",
+    sv: "Fri klaviatur och ackordplattor med alla mixerinstrument"
   },
   "tools.fretboardTitle": {
     de: "Griffbrett",
@@ -1744,7 +1877,8 @@ registerColocatedStatic({
     ur: "گٹار فریٹ بورڈ",
     tr: "Gitar Klavyesi",
     ar: "رقبة الجيتار",
-    nl: "Toets"
+    nl: "Toets",
+    sv: "Greppbräda"
   },
   "tools.fretboardSub": {
     de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
@@ -1757,7 +1891,8 @@ registerColocatedStatic({
     ur: "کورڈز، ریورس فائنڈر اور اسکیلز، ٹیب میں بھی",
     tr: "Akorlar, ters arama ve gamlar, tab olarak da",
     ar: "التآلفات والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر",
-    nl: "Gitaarakkoorden, omgekeerd zoeken & toonladders, ook als tab"
+    nl: "Gitaarakkoorden, omgekeerd zoeken & toonladders, ook als tab",
+    sv: "Gitarrackord, omvänd ackordsökning och skalor, även som tabb"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
@@ -1770,7 +1905,8 @@ registerColocatedStatic({
     ur: "سرکل آف ففتھس",
     tr: "Beşliler Çemberi",
     ar: "دائرة الخامسات",
-    nl: "Kwintencirkel"
+    nl: "Kwintencirkel",
+    sv: "Kvintcirkeln"
   },
   "tools.circleSub": {
     de: "Interaktives Klangrad, Akkorde, Vorzeichen & Modulation",
@@ -1783,7 +1919,8 @@ registerColocatedStatic({
     ur: "انٹرایکٹو پہیہ، کورڈز، کلیدی علامات اور ماڈیولیشن",
     tr: "Etkileşimli ton çarkı, akorlar, donanımlar ve modülasyon",
     ar: "عجلة المقامات التفاعلية، التآلفات، دليل المقام والانتقال",
-    nl: "Interactief toonsoortwiel, akkoorden, voortekens & modulatie"
+    nl: "Interactief toonsoortwiel, akkoorden, voortekens & modulatie",
+    sv: "Interaktivt tonartshjul, ackord, förtecken och modulation"
   },
   "tools.capoTitle": {
     de: "Kapodaster-Übersetzer",
@@ -1796,7 +1933,8 @@ registerColocatedStatic({
     ur: "کیپو ٹرانسلیٹر",
     tr: "Kapo Çevirici",
     ar: "مترجم الكابو",
-    nl: "Capo-omzetter"
+    nl: "Capo-omzetter",
+    sv: "Capoöversättare"
   },
   "tools.capoSub": {
     de: "Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen",
@@ -1809,7 +1947,8 @@ registerColocatedStatic({
     ur: "اصل کی، کیپو فریٹ اور گٹار شیپس کو فوراً تبدیل کریں",
     tr: "Duyulan ton, kapo perdesi ve akor kalıplarını anında çevir",
     ar: "تحويل فوري للمقام المسموع وموضع الكابو وأشكال التآلفات",
-    nl: "Klinkende toonsoort, capopositie & akkoordgrepen direct omrekenen"
+    nl: "Klinkende toonsoort, capopositie & akkoordgrepen direct omrekenen",
+    sv: "Räkna direkt om mellan klingande tonart, capoband och ackordgrepp"
   },
   "tools.droneTitle": {
     de: "Bordun & Stimmton",
@@ -1822,7 +1961,8 @@ registerColocatedStatic({
     ur: "ڈروون اور حوالہ سُر",
     tr: "Dem Sesi & Referans Ton",
     ar: "البوردون والنغمة المرجعية",
-    nl: "Bourdon & Stemtoon"
+    nl: "Bourdon & Stemtoon",
+    sv: "Bordun och stämton"
   },
   "tools.droneSub": {
     de: "Dauerhafter Grundton, reine Quinte & Kammerton zum Üben",
@@ -1835,7 +1975,8 @@ registerColocatedStatic({
     ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
     tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
     ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف",
-    nl: "Aanhoudende grondtoon, reine kwint & A4-stemtoon om te oefenen"
+    nl: "Aanhoudende grondtoon, reine kwint & A4-stemtoon om te oefenen",
+    sv: "Ihållande grundton, ren kvint och kammarton A4 för övning"
   },
   "tools.transposeTitle": {
     de: "Transponierende Instrumente",
@@ -1848,7 +1989,8 @@ registerColocatedStatic({
     ur: "ٹرانسپوزنگ ساز",
     tr: "Transpoze Enstrümanlar",
     ar: "الآلات المحوِّلة للمقام",
-    nl: "Transponerende instrumenten"
+    nl: "Transponerende instrumenten",
+    sv: "Transponerande instrument"
   },
   "tools.transposeSub": {
     de: "Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente",
@@ -1861,7 +2003,8 @@ registerColocatedStatic({
     ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
     tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
     ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
-    nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten"
+    nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
+    sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G"
   },
   "tools.pianoGuideTitle": {
     de: "Klaviatur",
@@ -1874,7 +2017,8 @@ registerColocatedStatic({
     ur: "پیانو کی بورڈ",
     tr: "Klavye Rehberi",
     ar: "مرجع البيانو",
-    nl: "Klavier"
+    nl: "Klavier",
+    sv: "Klaviatur"
   },
   "tools.pianoGuideSub": {
     de: "Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche",
@@ -1887,7 +2031,8 @@ registerColocatedStatic({
     ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
     tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
     ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
-    nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken"
+    nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
+    sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning"
   },
   "tools.groupPractice": {
     de: "Üben & Stimmen",
@@ -1900,7 +2045,8 @@ registerColocatedStatic({
     ur: "مشق اور ٹیوننگ",
     tr: "Çalışma & Akort",
     ar: "التمرين والضبط",
-    nl: "Oefenen & Stemmen"
+    nl: "Oefenen & Stemmen",
+    sv: "Öva och stämma"
   },
   "tools.groupInstruments": {
     de: "Instrumente",
@@ -1913,7 +2059,8 @@ registerColocatedStatic({
     ur: "ساز",
     tr: "Enstrümanlar",
     ar: "الآلات",
-    nl: "Instrumenten"
+    nl: "Instrumenten",
+    sv: "Instrument"
   },
   "tools.groupTheory": {
     de: "Theorie & Umrechnen",
@@ -1926,7 +2073,8 @@ registerColocatedStatic({
     ur: "تھیوری اور تبدیلی",
     tr: "Teori & Dönüştürme",
     ar: "النظرية والتحويل",
-    nl: "Theorie & Omrekenen"
+    nl: "Theorie & Omrekenen",
+    sv: "Teori och omräkning"
   },
   "drone.statusReady": {
     de: "Bereit",
@@ -1939,7 +2087,8 @@ registerColocatedStatic({
     ur: "تیار",
     tr: "Hazır",
     ar: "جاهز",
-    nl: "Klaar"
+    nl: "Klaar",
+    sv: "Redo"
   },
   "drone.statusPlaying": {
     de: "Klingt",
@@ -1952,7 +2101,8 @@ registerColocatedStatic({
     ur: "چل رہا ہے",
     tr: "Çalıyor",
     ar: "قيد التشغيل",
-    nl: "Speelt"
+    nl: "Speelt",
+    sv: "Klingar"
   },
   "drone.startBtn": {
     de: "▶ Bordun starten",
@@ -1965,7 +2115,8 @@ registerColocatedStatic({
     ur: "▶ ڈروون شروع کریں",
     tr: "▶ Dem sesini başlat",
     ar: "▶ تشغيل البوردون",
-    nl: "▶ Bourdon starten"
+    nl: "▶ Bourdon starten",
+    sv: "▶\u00a0Starta bordun"
   },
   "drone.stopBtn": {
     de: "■ Bordun stoppen",
@@ -1978,7 +2129,8 @@ registerColocatedStatic({
     ur: "■ ڈروون روکیں",
     tr: "■ Dem sesini durdur",
     ar: "■ إيقاف البوردون",
-    nl: "■ Bourdon stoppen"
+    nl: "■ Bourdon stoppen",
+    sv: "■ Stoppa bordun"
   },
   "drone.voicingLabel": {
     de: "Schichtung",
@@ -1991,7 +2143,8 @@ registerColocatedStatic({
     ur: "سُروں کی تہہ",
     tr: "Ses katmanı",
     ar: "توزيع النغمات",
-    nl: "Ligging"
+    nl: "Ligging",
+    sv: "Skiktning"
   },
   "drone.voicingRoot": {
     de: "Grundton",
@@ -2004,7 +2157,8 @@ registerColocatedStatic({
     ur: "بنیادی سُر",
     tr: "Kök ses",
     ar: "القرار",
-    nl: "Grondtoon"
+    nl: "Grondtoon",
+    sv: "Grundton"
   },
   "drone.voicingFifth": {
     de: "Reine Quinte",
@@ -2017,7 +2171,8 @@ registerColocatedStatic({
     ur: "خالص ففتھ",
     tr: "Tam beşli",
     ar: "خامسة نقية",
-    nl: "Reine kwint"
+    nl: "Reine kwint",
+    sv: "Ren kvint"
   },
   "drone.voicingOctave": {
     de: "Oktave",
@@ -2030,7 +2185,8 @@ registerColocatedStatic({
     ur: "آکٹیو",
     tr: "Oktav",
     ar: "أوكتاف",
-    nl: "Octaaf"
+    nl: "Octaaf",
+    sv: "Oktav"
   },
   "drone.voicingFull": {
     de: "Voll",
@@ -2043,7 +2199,8 @@ registerColocatedStatic({
     ur: "مکمل",
     tr: "Tam",
     ar: "كامل",
-    nl: "Vol"
+    nl: "Vol",
+    sv: "Fyllig"
   },
   "drone.timbreLabel": {
     de: "Klangfarbe",
@@ -2056,7 +2213,8 @@ registerColocatedStatic({
     ur: "آواز کا رنگ",
     tr: "Tını",
     ar: "لون الصوت",
-    nl: "Klankkleur"
+    nl: "Klankkleur",
+    sv: "Klangfärg"
   },
   "drone.timbreStrings": {
     de: "Streicher",
@@ -2069,7 +2227,8 @@ registerColocatedStatic({
     ur: "اسٹرنگز",
     tr: "Yaylılar",
     ar: "وتريات",
-    nl: "Strijkers"
+    nl: "Strijkers",
+    sv: "Stråkar"
   },
   "drone.timbreTanpura": {
     de: "Tanpura",
@@ -2082,7 +2241,8 @@ registerColocatedStatic({
     ur: "تنبورہ",
     tr: "Tanpura",
     ar: "تانبورا",
-    nl: "Tanpura"
+    nl: "Tanpura",
+    sv: "Tanpura"
   },
   "drone.timbreOrgan": {
     de: "Orgel",
@@ -2095,7 +2255,8 @@ registerColocatedStatic({
     ur: "آرگن",
     tr: "Org",
     ar: "أورغن",
-    nl: "Orgel"
+    nl: "Orgel",
+    sv: "Orgel"
   },
   "drone.timbreSine": {
     de: "Sinus",
@@ -2108,7 +2269,8 @@ registerColocatedStatic({
     ur: "سائن",
     tr: "Sinüs",
     ar: "جيبية",
-    nl: "Sinus"
+    nl: "Sinus",
+    sv: "Sinus"
   },
   "drone.targetsTitle": {
     de: "Zieltöne darüber",
@@ -2121,7 +2283,8 @@ registerColocatedStatic({
     ur: "اوپر کے ہدف سُر",
     tr: "Üstteki hedef sesler",
     ar: "النغمات المستهدفة فوقه",
-    nl: "Doeltonen erboven"
+    nl: "Doeltonen erboven",
+    sv: "Måltoner ovanför"
   },
   "drone.targetsSub": {
     de: "Tippe ein Intervall an, hör es über dem Bordun und sing oder spiel es nach.",
@@ -2134,7 +2297,8 @@ registerColocatedStatic({
     ur: "کوئی انٹرول دبائیں، اسے ڈروون کے اوپر سنیں، پھر گائیں یا بجائیں۔",
     tr: "Bir aralığa dokun, dem sesinin üstünde dinle, sonra söyle ya da çal.",
     ar: "اضغط على مسافة، استمع إليها فوق البوردون، ثم غنِّها أو اعزفها.",
-    nl: "Tik op een interval, hoor het boven de bourdon en zing of speel het na."
+    nl: "Tik op een interval, hoor het boven de bourdon en zing of speel het na.",
+    sv: "Tryck på ett intervall, hör det över bordunen och sjung eller spela det sedan själv."
   },
   "drone.volumeLabel": {
     de: "Lautstärke",
@@ -2147,7 +2311,8 @@ registerColocatedStatic({
     ur: "والیوم",
     tr: "Ses seviyesi",
     ar: "مستوى الصوت",
-    nl: "Volume"
+    nl: "Volume",
+    sv: "Volym"
   },
   "drone.a4Label": {
     de: "Kammerton",
@@ -2160,7 +2325,8 @@ registerColocatedStatic({
     ur: "حوالہ پِچ",
     tr: "Referans perde",
     ar: "طبقة الضبط",
-    nl: "Kamertoon"
+    nl: "Kamertoon",
+    sv: "Kammarton"
   },
   "drone.a4DownAria": {
     de: "Kammerton −1 Hz",
@@ -2173,7 +2339,8 @@ registerColocatedStatic({
     ur: "حوالہ پِچ −1 Hz",
     tr: "Referans perde −1 Hz",
     ar: "طبقة الضبط −1 هرتز",
-    nl: "Kamertoon −1 Hz"
+    nl: "Kamertoon −1 Hz",
+    sv: "Kammarton −1\u00a0Hz"
   },
   "drone.a4UpAria": {
     de: "Kammerton +1 Hz",
@@ -2186,7 +2353,8 @@ registerColocatedStatic({
     ur: "حوالہ پِچ +1 Hz",
     tr: "Referans perde +1 Hz",
     ar: "طبقة الضبط +1 هرتز",
-    nl: "Kamertoon +1 Hz"
+    nl: "Kamertoon +1 Hz",
+    sv: "Kammarton +1\u00a0Hz"
   },
   "drone.a4Hint": {
     de: "Der Kammerton gilt auch für den Tuner.",
@@ -2199,7 +2367,8 @@ registerColocatedStatic({
     ur: "یہ حوالہ پِچ ٹیونر پر بھی لاگو ہوتی ہے۔",
     tr: "Referans perde akort cihazı için de geçerlidir.",
     ar: "تنطبق طبقة الضبط على المُدوزِن أيضاً.",
-    nl: "De kamertoon geldt ook voor het stemapparaat."
+    nl: "De kamertoon geldt ook voor het stemapparaat.",
+    sv: "Kammartonen gäller även för stämapparaten."
   },
   "drone.jumpIntonation": {
     de: "Intonation →",
@@ -2212,7 +2381,8 @@ registerColocatedStatic({
     ur: "انٹونیشن →",
     tr: "Entonasyon →",
     ar: "التنغيم →",
-    nl: "Intonatie →"
+    nl: "Intonatie →",
+    sv: "Intonation\u00a0→"
   },
   "pg.tabsAria": {
     de: "Klaviatur-Bereiche",
@@ -2225,7 +2395,8 @@ registerColocatedStatic({
     ur: "کی بورڈ کے حصے",
     tr: "Klavye bölümleri",
     ar: "أقسام لوحة المفاتيح",
-    nl: "Klavierbereiken"
+    nl: "Klavierbereiken",
+    sv: "Pianots delar"
   },
   "pg.hintPlay": {
     de: "Tippe Tasten zum Anhören.",
@@ -2238,7 +2409,8 @@ registerColocatedStatic({
     ur: "سننے کے لیے کیز دبائیں۔",
     tr: "Dinlemek için tuşlara dokun.",
     ar: "اضغط على المفاتيح للاستماع.",
-    nl: "Tik toetsen aan om te luisteren."
+    nl: "Tik toetsen aan om te luisteren.",
+    sv: "Tryck på tangenter för att lyssna."
   },
   "pg.hintReverse": {
     de: "Tippe Tasten an – nochmal tippen nimmt sie weg.",
@@ -2251,7 +2423,8 @@ registerColocatedStatic({
     ur: "کیز شامل کرنے کے لیے دبائیں – ہٹانے کے لیے دوبارہ دبائیں۔",
     tr: "Eklemek için tuşlara dokun – kaldırmak için tekrar dokun.",
     ar: "اضغط على المفاتيح لإضافتها – واضغط مجدداً لإزالتها.",
-    nl: "Tik toetsen aan – nogmaals tikken verwijdert ze."
+    nl: "Tik toetsen aan – nogmaals tikken verwijdert ze.",
+    sv: "Tryck på tangenter för att lägga till dem, tryck igen för att ta bort."
   },
   "pg.emptyTitle": {
     de: "Tippe Tasten an",
@@ -2264,7 +2437,8 @@ registerColocatedStatic({
     ur: "کیز دبائیں",
     tr: "Tuşlara dokun",
     ar: "اضغط على المفاتيح",
-    nl: "Tik toetsen aan"
+    nl: "Tik toetsen aan",
+    sv: "Tryck på tangenter"
   },
   "pg.emptySub": {
     de: "Wähle Töne auf der Klaviatur – hier erscheint live der erkannte Akkord.",
@@ -2277,7 +2451,8 @@ registerColocatedStatic({
     ur: "کی بورڈ پر سُر چنیں – پہچانا گیا کورڈ یہاں فوراً نظر آئے گا۔",
     tr: "Klavyede notalar seç – tanınan akor burada anında görünür.",
     ar: "اختر نغمات على لوحة المفاتيح – سيظهر التآلف المُتعرَّف عليه هنا مباشرة.",
-    nl: "Kies tonen op het klavier – hier verschijnt live het herkende akkoord."
+    nl: "Kies tonen op het klavier – hier verschijnt live het herkende akkoord.",
+    sv: "Välj toner på klaviaturen – det igenkända ackordet visas här direkt."
   },
   "pg.reverseCardTitle": {
     de: "Eigene Akkorde entschlüsseln",
@@ -2290,7 +2465,8 @@ registerColocatedStatic({
     ur: "اپنے کورڈز پہچانیں",
     tr: "Kendi akorlarını çöz",
     ar: "فكّ رموز تآلفاتك الخاصة",
-    nl: "Eigen akkoorden ontcijferen"
+    nl: "Eigen akkoorden ontcijferen",
+    sv: "Tolka egna ackord"
   },
   "pg.reverseCardSub": {
     de: "Greife bis zu 7 Töne auf der Klaviatur – Akkord, Umkehrung und Basston erscheinen oben live. Nochmal tippen nimmt einen Ton weg.",
@@ -2303,7 +2479,8 @@ registerColocatedStatic({
     ur: "کی بورڈ پر 7 تک سُر بجائیں – کورڈ، انورژن اور باس اوپر فوراً نظر آئیں گے۔ کوئی سُر ہٹانے کے لیے دوبارہ دبائیں۔",
     tr: "Klavyede en fazla 7 nota çal – akor, çevrim ve bas notası yukarıda anında görünür. Bir notayı kaldırmak için tekrar dokun.",
     ar: "اعزف حتى 7 نغمات على لوحة المفاتيح – يظهر التآلف والانقلاب ونغمة الباص في الأعلى مباشرة. اضغط مجدداً لإزالة نغمة.",
-    nl: "Speel tot 7 tonen op het klavier – akkoord, omkering en bastoon verschijnen bovenaan live. Nogmaals tikken verwijdert een toon."
+    nl: "Speel tot 7 tonen op het klavier – akkoord, omkering en bastoon verschijnen bovenaan live. Nogmaals tikken verwijdert een toon.",
+    sv: "Spela upp till 7 toner på klaviaturen – ackord, omvändning och baston visas direkt ovanför. Tryck igen för att ta bort en ton."
   },
   "pg.openAsChord": {
     de: "Im Akkord-Reiter öffnen:",
@@ -2316,7 +2493,8 @@ registerColocatedStatic({
     ur: "کورڈز ٹیب میں کھولیں:",
     tr: "Akorlar sekmesinde aç:",
     ar: "افتح في تبويب التآلفات:",
-    nl: "Openen in tabblad Akkoorden:"
+    nl: "Openen in tabblad Akkoorden:",
+    sv: "Öppna i ackordfliken:"
   },
   "pg.rightHand": {
     de: "Rechte Hand",
@@ -2329,7 +2507,8 @@ registerColocatedStatic({
     ur: "دایاں ہاتھ",
     tr: "Sağ el",
     ar: "اليد اليمنى",
-    nl: "Rechterhand"
+    nl: "Rechterhand",
+    sv: "Höger hand"
   },
   "tools.nashvilleTitle": {
     de: "Nashville-Zahlensystem",
@@ -2342,7 +2521,8 @@ registerColocatedStatic({
     ur: "نیش وِل نمبر سسٹم",
     tr: "Nashville Sayı Sistemi",
     ar: "نظام أرقام ناشفيل",
-    nl: "Nashville-cijfersysteem"
+    nl: "Nashville-cijfersysteem",
+    sv: "Nashvillesystemet"
   },
   "tools.nashvilleSub": {
     de: "Tonarten-Diagramm & 12-Tonarten-Matrix",
@@ -2355,7 +2535,8 @@ registerColocatedStatic({
     ur: "کی ڈایاگرام اور 12 کیز ٹیبل",
     tr: "Ton diyagramı ve 12 tonluk matris",
     ar: "مخطط المقام ومصفوفة الـ 12 مقامًا",
-    nl: "Toonsoortdiagram & 12-toonsoortenmatrix"
+    nl: "Toonsoortdiagram & 12-toonsoortenmatrix",
+    sv: "Tonartsdiagram och matris med 12 tonarter"
   },
   "tools.soonBadge": {
     de: "Bald",
@@ -2368,7 +2549,8 @@ registerColocatedStatic({
     ur: "جلد",
     tr: "Yakında",
     ar: "قريبًا",
-    nl: "Binnenkort"
+    nl: "Binnenkort",
+    sv: "Snart"
   },
   "tools.previewBadge": {
     de: "Bald verfügbar",
@@ -2381,7 +2563,8 @@ registerColocatedStatic({
     ur: "جلد دستیاب",
     tr: "Çok yakında",
     ar: "يتوفّر قريبًا",
-    nl: "Binnenkort beschikbaar"
+    nl: "Binnenkort beschikbaar",
+    sv: "Kommer snart"
   },
   "tools.tunerPageTitle": {
     de: "Chromatischer Tuner",
@@ -2394,7 +2577,8 @@ registerColocatedStatic({
     ur: "کرومیٹک ٹیونر",
     tr: "Kromatik Akort Aleti",
     ar: "الموالِف الكروماتي",
-    nl: "Chromatisch stemapparaat"
+    nl: "Chromatisch stemapparaat",
+    sv: "Kromatisk stämapparat"
   },
   "tools.tunerPageDesc": {
     de: "Live-Tonhöhenerkennung und Kammerton-Referenz direkt über das Mikrofon deines Geräts.",
@@ -2407,7 +2591,8 @@ registerColocatedStatic({
     ur: "آپ کے آلے کے مائیکروفون کے ذریعے براہِ راست سُر کی شناخت اور حوالہ جاتی سُر۔",
     tr: "Cihazının mikrofonuyla doğrudan canlı perde algılama ve akort referansı.",
     ar: "كشف مباشر لطبقة الصوت ونغمة مرجعية للدوزنة عبر ميكروفون جهازك.",
-    nl: "Live toonhoogteherkenning en stemtoonreferentie rechtstreeks via de microfoon van je apparaat."
+    nl: "Live toonhoogteherkenning en stemtoonreferentie rechtstreeks via de microfoon van je apparaat.",
+    sv: "Direkt tonhöjdsavkänning och stämton via enhetens mikrofon."
   },
   "tuner.modeAuto": {
     de: "Automatisch",
@@ -2420,7 +2605,8 @@ registerColocatedStatic({
     ur: "خودکار",
     tr: "Otomatik",
     ar: "تلقائي",
-    nl: "Automatisch"
+    nl: "Automatisch",
+    sv: "Automatiskt"
   },
   "tuner.modeSingle": {
     de: "Einzelton",
@@ -2433,7 +2619,8 @@ registerColocatedStatic({
     ur: "ایک سُر",
     tr: "Tek nota",
     ar: "نغمة مفردة",
-    nl: "Enkele noot"
+    nl: "Enkele noot",
+    sv: "Enskild ton"
   },
   "tuner.modeAria": {
     de: "Erkennung",
@@ -2446,7 +2633,8 @@ registerColocatedStatic({
     ur: "شناخت",
     tr: "Algılama",
     ar: "وضع الكشف",
-    nl: "Detectie"
+    nl: "Detectie",
+    sv: "Avkänning"
   },
   "tuner.referenceBtn": {
     de: "Referenzton",
@@ -2459,7 +2647,8 @@ registerColocatedStatic({
     ur: "حوالہ سُر",
     tr: "Referans sesi",
     ar: "نغمة مرجعية",
-    nl: "Referentietoon"
+    nl: "Referentietoon",
+    sv: "Referenston"
   },
   "tuner.a4Label": {
     de: "Kammerton",
@@ -2472,7 +2661,8 @@ registerColocatedStatic({
     ur: "معیاری سُر",
     tr: "Referans frekans",
     ar: "تردد الدوزنة",
-    nl: "Stemtoon"
+    nl: "Stemtoon",
+    sv: "Kammarton"
   },
   "tuner.a4DownAria": {
     de: "Kammerton tiefer",
@@ -2485,7 +2675,8 @@ registerColocatedStatic({
     ur: "معیاری سُر نیچا",
     tr: "Referans frekansı düşür",
     ar: "خفض تردد الدوزنة",
-    nl: "Stemtoon lager"
+    nl: "Stemtoon lager",
+    sv: "Lägre kammarton"
   },
   "tuner.a4UpAria": {
     de: "Kammerton höher",
@@ -2498,7 +2689,8 @@ registerColocatedStatic({
     ur: "معیاری سُر اونچا",
     tr: "Referans frekansı yükselt",
     ar: "رفع تردد الدوزنة",
-    nl: "Stemtoon hoger"
+    nl: "Stemtoon hoger",
+    sv: "Högre kammarton"
   },
   "tuner.noteDownAria": {
     de: "Halbton tiefer",
@@ -2511,7 +2703,8 @@ registerColocatedStatic({
     ur: "نیم سُر نیچے",
     tr: "Yarım ton aşağı",
     ar: "نصف درجة للأسفل",
-    nl: "Halve toon lager"
+    nl: "Halve toon lager",
+    sv: "Halvton ner"
   },
   "tuner.noteUpAria": {
     de: "Halbton höher",
@@ -2524,7 +2717,8 @@ registerColocatedStatic({
     ur: "نیم سُر اوپر",
     tr: "Yarım ton yukarı",
     ar: "نصف درجة للأعلى",
-    nl: "Halve toon hoger"
+    nl: "Halve toon hoger",
+    sv: "Halvton upp"
   },
   "tuner.spectrumAria": {
     de: "Live-Frequenzspektrum",
@@ -2537,7 +2731,8 @@ registerColocatedStatic({
     ur: "لائیو فریکوئنسی اسپیکٹرم",
     tr: "Canlı frekans spektrumu",
     ar: "طيف الترددات المباشر",
-    nl: "Live frequentiespectrum"
+    nl: "Live frequentiespectrum",
+    sv: "Frekvensspektrum i realtid"
   },
   "tuner.viewModeAria": {
     de: "Anzeige",
@@ -2550,7 +2745,8 @@ registerColocatedStatic({
     ur: "ڈسپلے",
     tr: "Görünüm",
     ar: "العرض",
-    nl: "Weergave"
+    nl: "Weergave",
+    sv: "Visning"
   },
   "tuner.viewGauge": {
     de: "Zeiger",
@@ -2563,7 +2759,8 @@ registerColocatedStatic({
     ur: "سوئی",
     tr: "İbre",
     ar: "مؤشّر",
-    nl: "Wijzer"
+    nl: "Wijzer",
+    sv: "Visare"
   },
   "tuner.viewStrobe": {
     de: "Strobe",
@@ -2576,7 +2773,8 @@ registerColocatedStatic({
     ur: "اسٹروب",
     tr: "Stroboskop",
     ar: "ستروب",
-    nl: "Strobe"
+    nl: "Strobe",
+    sv: "Strob"
   },
   "tuner.strobeAria": {
     de: "Strobe-Anzeige",
@@ -2589,7 +2787,8 @@ registerColocatedStatic({
     ur: "اسٹروب ڈسپلے",
     tr: "Stroboskop görünümü",
     ar: "عرض الستروب",
-    nl: "Strobeweergave"
+    nl: "Strobeweergave",
+    sv: "Strobvisning"
   },
   "tools.freeplayPageTitle": {
     de: "Freies Spiel",
@@ -2602,7 +2801,8 @@ registerColocatedStatic({
     ur: "آزاد مشق",
     tr: "Ses Laboratuvarı",
     ar: "العزف الحر",
-    nl: "Vrij spelen"
+    nl: "Vrij spelen",
+    sv: "Fritt spel"
   },
   "tools.freeplayPageDesc": {
     de: "Freie Klaviatur und Akkord-Flächen zum Ausprobieren, Improvisieren und Nachspielen mit deinen Mixer-Instrumenten.",
@@ -2615,7 +2815,8 @@ registerColocatedStatic({
     ur: "مکسر کے سازوں کے ساتھ آزادانہ بجانے، تجربہ کرنے اور کورڈ پیڈز کے لیے مفت کی بورڈ۔",
     tr: "Doğaçlama yapmak, tınıları keşfetmek ve mikser enstrümanlarınla eşlik etmek için serbest klavye ve akor pad'leri.",
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات للارتجال واستكشاف الأصوات والعزف بآلات المازج.",
-    nl: "Vrij klavier en akkoordpads om uit te proberen, te improviseren en mee te spelen met je mixer-instrumenten."
+    nl: "Vrij klavier en akkoordpads om uit te proberen, te improviseren en mee te spelen met je mixer-instrumenten.",
+    sv: "Fri klaviatur och ackordplattor för att improvisera, utforska klanger och spela till dina mixerinstrument."
   },
   "tools.backBtn": {
     de: "← Zurück zu Werkzeuge",
@@ -2628,7 +2829,8 @@ registerColocatedStatic({
     ur: "اوزار پر واپس جائیں ←",
     tr: "← Araçlar'a Dön",
     ar: "→ العودة إلى الأدوات",
-    nl: "← Terug naar Hulpmiddelen"
+    nl: "← Terug naar Hulpmiddelen",
+    sv: "←\u00a0Tillbaka till Verktyg"
   },
   "freeplay.playChord": {
     de: "▶ Akkord",
@@ -2641,7 +2843,8 @@ registerColocatedStatic({
     ur: "▶ کورڈ",
     tr: "▶ Akor",
     ar: "▶ تآلف",
-    nl: "▶ Akkoord"
+    nl: "▶ Akkoord",
+    sv: "▶\u00a0Ackord"
   },
   "freeplay.playArp": {
     de: "↗ Arpeggio",
@@ -2654,7 +2857,8 @@ registerColocatedStatic({
     ur: "↗ آرپیجیو",
     tr: "↗ Arpej",
     ar: "↗ أربيجيو",
-    nl: "↗ Arpeggio"
+    nl: "↗ Arpeggio",
+    sv: "↗ Arpeggio"
   },
   "freeplay.clear": {
     de: "✕ Leeren",
@@ -2667,7 +2871,8 @@ registerColocatedStatic({
     ur: "✕ صاف کریں",
     tr: "✕ Temizle",
     ar: "✕ مسح",
-    nl: "✕ Wissen"
+    nl: "✕ Wissen",
+    sv: "✕ Rensa"
   },
   "freeplay.modeAria": {
     de: "Spielmodus",
@@ -2680,7 +2885,8 @@ registerColocatedStatic({
     ur: "بجانے کا انداز",
     tr: "Çalma modu",
     ar: "وضع العزف",
-    nl: "Speelmodus"
+    nl: "Speelmodus",
+    sv: "Spelläge"
   },
   "freeplay.modeLive": {
     de: "Frei",
@@ -2693,7 +2899,8 @@ registerColocatedStatic({
     ur: "آزاد",
     tr: "Canlı",
     ar: "حر",
-    nl: "Vrij"
+    nl: "Vrij",
+    sv: "Fritt"
   },
   "freeplay.modeHold": {
     de: "Akkord bauen",
@@ -2706,7 +2913,8 @@ registerColocatedStatic({
     ur: "کورڈ بنائیں",
     tr: "Akor Kur",
     ar: "بناء تآلف",
-    nl: "Akkoord bouwen"
+    nl: "Akkoord bouwen",
+    sv: "Bygg ackord"
   },
   "freeplay.octDownAria": {
     de: "Oktave tiefer",
@@ -2719,7 +2927,8 @@ registerColocatedStatic({
     ur: "ایک آکٹیو نیچے",
     tr: "Bir oktav aşağı",
     ar: "أوكتاف للأسفل",
-    nl: "Octaaf lager"
+    nl: "Octaaf lager",
+    sv: "En oktav ner"
   },
   "freeplay.octUpAria": {
     de: "Oktave höher",
@@ -2732,7 +2941,8 @@ registerColocatedStatic({
     ur: "ایک آکٹیو اوپر",
     tr: "Bir oktav yukarı",
     ar: "أوكتاف للأعلى",
-    nl: "Octaaf hoger"
+    nl: "Octaaf hoger",
+    sv: "En oktav upp"
   },
   "freeplay.labelsBtn": {
     de: "Noten",
@@ -2745,7 +2955,8 @@ registerColocatedStatic({
     ur: "سُر",
     tr: "Notalar",
     ar: "النغمات",
-    nl: "Noten"
+    nl: "Noten",
+    sv: "Noter"
   },
   "freeplay.instrumentsTitle": {
     de: "6 Mixer-Instrumente",
@@ -2758,7 +2969,8 @@ registerColocatedStatic({
     ur: "مکسر کے 6 ساز",
     tr: "6 Mikser Enstrümanı",
     ar: "6 آلات في المازج",
-    nl: "6 mixer-instrumenten"
+    nl: "6 mixer-instrumenten",
+    sv: "6 mixerinstrument"
   },
   "freeplay.instrumentsSub": {
     de: "Tippe zum Zuschalten oder Mischen – dein Klang gilt live",
@@ -2771,7 +2983,8 @@ registerColocatedStatic({
     ur: "ملا کر سننے کے لیے ٹیپ کریں — آواز فوراً بدلتی ہے",
     tr: "Katmanlamak veya değiştirmek için dokun — anında duyulur",
     ar: "اضغط لدمج الآلات أو التبديل بينها — يُسمع التغيير فورًا",
-    nl: "Tik om te combineren of te wisselen — je hoort het direct"
+    nl: "Tik om te combineren of te wisselen — je hoort het direct",
+    sv: "Tryck för att lägga till eller byta – hörs direkt"
   },
   "freeplay.openMixerBtn": {
     de: "Regler & Hall",
@@ -2784,7 +2997,8 @@ registerColocatedStatic({
     ur: "مکسر اور ریورب",
     tr: "Sürgüler ve Yankı",
     ar: "المزج والصدى",
-    nl: "Faders & galm"
+    nl: "Faders & galm",
+    sv: "Reglage och reverb"
   },
   "freeplay.presetSolo": {
     de: "Solo Klavier",
@@ -2797,7 +3011,8 @@ registerColocatedStatic({
     ur: "سولو پیانو",
     tr: "Solo Piyano",
     ar: "بيانو منفرد",
-    nl: "Solopiano"
+    nl: "Solopiano",
+    sv: "Solopiano"
   },
   "freeplay.presetDuo": {
     de: "Duo",
@@ -2810,7 +3025,8 @@ registerColocatedStatic({
     ur: "ڈوئو",
     tr: "Düo",
     ar: "ثنائي",
-    nl: "Duo"
+    nl: "Duo",
+    sv: "Duo"
   },
   "freeplay.presetEnsemble": {
     de: "Ensemble",
@@ -2823,7 +3039,8 @@ registerColocatedStatic({
     ur: "انسمبل",
     tr: "Ensemble",
     ar: "فرقة صغيرة",
-    nl: "Ensemble"
+    nl: "Ensemble",
+    sv: "Ensemble"
   },
   "freeplay.presetOrchestra": {
     de: "Orchester",
@@ -2836,7 +3053,8 @@ registerColocatedStatic({
     ur: "آرکسٹرا",
     tr: "Orkestra",
     ar: "أوركسترا",
-    nl: "Orkest"
+    nl: "Orkest",
+    sv: "Orkester"
   },
   "freeplay.padsTitle": {
     de: "Akkord-Flächen & Impulse",
@@ -2849,7 +3067,8 @@ registerColocatedStatic({
     ur: "کورڈ پیڈز اور تجاویز",
     tr: "Akor Pad'leri ve İlhamlar",
     ar: "لوحات التآلفات والأفكار",
-    nl: "Akkoordpads & impulsen"
+    nl: "Akkoordpads & impulsen",
+    sv: "Ackordplattor och idéer"
   },
   "freeplay.padsSub": {
     de: "Tippe einen Akkord an und verändere einzelne Tasten oben",
@@ -2862,7 +3081,8 @@ registerColocatedStatic({
     ur: "کسی کورڈ کو ٹیپ کریں اور اوپر کلیدیں بدل کر تجربہ کریں",
     tr: "Bir akora dokun, sonra yukarıdaki tek tek tuşları değiştir",
     ar: "اضغط على تآلف ثم عدّل المفاتيح الفردية أعلاه",
-    nl: "Tik op een akkoord en pas hierboven losse toetsen aan"
+    nl: "Tik op een akkoord en pas hierboven losse toetsen aan",
+    sv: "Tryck på ett ackord och ändra sedan enskilda tangenter ovanför"
   },
   "freeplay.bridgeLabel": {
     de: "Direkt weiterüben:",
@@ -2875,7 +3095,8 @@ registerColocatedStatic({
     ur: "سیدھے مشق کی طرف:",
     tr: "Alıştırmaya geç:",
     ar: "انتقل مباشرة إلى التدرّب:",
-    nl: "Direct verder oefenen:"
+    nl: "Direct verder oefenen:",
+    sv: "Öva vidare direkt:"
   },
   "freeplay.jumpChords": {
     de: "Akkorde →",
@@ -2888,7 +3109,8 @@ registerColocatedStatic({
     ur: "کورڈز ←",
     tr: "Akorlar →",
     ar: "التآلفات ←",
-    nl: "Akkoorden →"
+    nl: "Akkoorden →",
+    sv: "Ackord\u00a0→"
   },
   "freeplay.jumpIntervals": {
     de: "Intervalle →",
@@ -2901,7 +3123,8 @@ registerColocatedStatic({
     ur: "انٹرولز ←",
     tr: "Aralıklar →",
     ar: "المسافات ←",
-    nl: "Intervallen →"
+    nl: "Intervallen →",
+    sv: "Intervall\u00a0→"
   },
   "freeplay.jumpCadences": {
     de: "Kadenzen →",
@@ -2914,7 +3137,8 @@ registerColocatedStatic({
     ur: "کیڈینسز ←",
     tr: "Kadanslar →",
     ar: "القفلات ←",
-    nl: "Cadensen →"
+    nl: "Cadensen →",
+    sv: "Kadenser\u00a0→"
   },
   "fb.tabsAria": {
     de: "Griffbrett-Bereiche",
@@ -2927,7 +3151,8 @@ registerColocatedStatic({
     ur: "فریٹ بورڈ کے حصے",
     tr: "Gitar klavyesi bölümleri",
     ar: "أقسام رقبة الجيتار",
-    nl: "Toetsgebieden"
+    nl: "Toetsgebieden",
+    sv: "Greppbrädans delar"
   },
   "fb.tabChords": {
     de: "Akkorde",
@@ -2940,7 +3165,8 @@ registerColocatedStatic({
     ur: "کورڈز",
     tr: "Akorlar",
     ar: "التآلفات",
-    nl: "Akkoorden"
+    nl: "Akkoorden",
+    sv: "Ackord"
   },
   "fb.tabReverse": {
     de: "Akkord finden",
@@ -2953,7 +3179,8 @@ registerColocatedStatic({
     ur: "کورڈ تلاش کریں",
     tr: "Akor Bul",
     ar: "اكتشاف التآلف",
-    nl: "Akkoord vinden"
+    nl: "Akkoord vinden",
+    sv: "Hitta ackord"
   },
   "fb.tabScales": {
     de: "Tonleitern",
@@ -2966,7 +3193,8 @@ registerColocatedStatic({
     ur: "اسکیلز",
     tr: "Gamlar",
     ar: "السلالم",
-    nl: "Toonladders"
+    nl: "Toonladders",
+    sv: "Skalor"
   },
   "fb.modifiedBadge": {
     de: "Bearbeitet",
@@ -2979,7 +3207,8 @@ registerColocatedStatic({
     ur: "تبدیل شدہ",
     tr: "Değiştirildi",
     ar: "معدّل",
-    nl: "Aangepast"
+    nl: "Aangepast",
+    sv: "Ändrat"
   },
   "fb.strumBtn": {
     de: "▶ Anschlagen",
@@ -2992,7 +3221,8 @@ registerColocatedStatic({
     ur: "▶ اسٹرم",
     tr: "▶ Taramalı Çal",
     ar: "▶ ضرب الأوتار",
-    nl: "▶ Aanslaan"
+    nl: "▶ Aanslaan",
+    sv: "▶\u00a0Slå an"
   },
   "fb.pluckBtn": {
     de: "↗ Zupfen",
@@ -3005,7 +3235,8 @@ registerColocatedStatic({
     ur: "↗ آرپیجیو",
     tr: "↗ Tek Tek Çal",
     ar: "↗ نبر متتابع",
-    nl: "↗ Tokkelen"
+    nl: "↗ Tokkelen",
+    sv: "↗ Knäpp"
   },
   "fb.asTabBtn": {
     de: "Als Tab",
@@ -3018,7 +3249,8 @@ registerColocatedStatic({
     ur: "بطور ٹیب",
     tr: "Tab olarak",
     ar: "تابلاتشر",
-    nl: "Als tab"
+    nl: "Als tab",
+    sv: "Som tabb"
   },
   "fb.prevPosAria": {
     de: "Vorherige Lage",
@@ -3031,7 +3263,8 @@ registerColocatedStatic({
     ur: "پچھلی پوزیشن",
     tr: "Önceki pozisyon",
     ar: "الوضعية السابقة",
-    nl: "Vorige positie"
+    nl: "Vorige positie",
+    sv: "Föregående läge"
   },
   "fb.nextPosAria": {
     de: "Nächste Lage",
@@ -3044,7 +3277,8 @@ registerColocatedStatic({
     ur: "اگلی پوزیشن",
     tr: "Sonraki pozisyon",
     ar: "الوضعية التالية",
-    nl: "Volgende positie"
+    nl: "Volgende positie",
+    sv: "Nästa läge"
   },
   "fb.openAllBtn": {
     de: "◯ Alle offen",
@@ -3057,7 +3291,8 @@ registerColocatedStatic({
     ur: "◯ سب کھلے تار",
     tr: "◯ Tüm Teller Boş",
     ar: "◯ كلها مطلقة",
-    nl: "◯ Alle open"
+    nl: "◯ Alle open",
+    sv: "◯ Alla lösa"
   },
   "fb.clearAllBtn": {
     de: "✕ Leeren",
@@ -3070,7 +3305,8 @@ registerColocatedStatic({
     ur: "✕ صاف کریں",
     tr: "✕ Temizle",
     ar: "✕ مسح",
-    nl: "✕ Wissen"
+    nl: "✕ Wissen",
+    sv: "✕ Rensa"
   },
   "fb.showPositionsBtn": {
     de: "→ Alle Lagen",
@@ -3083,7 +3319,8 @@ registerColocatedStatic({
     ur: "تمام پوزیشنز ←",
     tr: "→ Tüm Pozisyonlar",
     ar: "← جميع الوضعيات",
-    nl: "→ Alle posities"
+    nl: "→ Alle posities",
+    sv: "→\u00a0Alla lägen"
   },
   "fb.labelModeAria": {
     de: "Beschriftung",
@@ -3096,7 +3333,8 @@ registerColocatedStatic({
     ur: "فریٹ بورڈ لیبلز",
     tr: "Nota etiketleri",
     ar: "تسميات النغمات",
-    nl: "Nootlabels"
+    nl: "Nootlabels",
+    sv: "Etiketter"
   },
   "fb.lblNotes": {
     de: "Noten",
@@ -3109,7 +3347,8 @@ registerColocatedStatic({
     ur: "سُر",
     tr: "Notalar",
     ar: "النغمات",
-    nl: "Noten"
+    nl: "Noten",
+    sv: "Noter"
   },
   "fb.lblIntervals": {
     de: "Stufen",
@@ -3122,7 +3361,8 @@ registerColocatedStatic({
     ur: "درجات",
     tr: "Dereceler",
     ar: "الدرجات",
-    nl: "Trappen"
+    nl: "Trappen",
+    sv: "Steg"
   },
   "fb.lblFingers": {
     de: "Finger",
@@ -3135,7 +3375,8 @@ registerColocatedStatic({
     ur: "انگلیاں",
     tr: "Parmaklar",
     ar: "الأصابع",
-    nl: "Vingers"
+    nl: "Vingers",
+    sv: "Fingrar"
   },
   "fb.rootLabel": {
     de: "Grundton",
@@ -3148,7 +3389,8 @@ registerColocatedStatic({
     ur: "بنیادی سُر",
     tr: "Kök Ses",
     ar: "النغمة الأساسية",
-    nl: "Grondtoon"
+    nl: "Grondtoon",
+    sv: "Grundton"
   },
   "fb.tuningLabel": {
     de: "Stimmung",
@@ -3161,7 +3403,8 @@ registerColocatedStatic({
     ur: "ٹیوننگ",
     tr: "Akort Düzeni",
     ar: "الدوزنة",
-    nl: "Stemming"
+    nl: "Stemming",
+    sv: "Stämning"
   },
   "fb.qualityLabel": {
     de: "Akkordtyp / Qualität",
@@ -3174,7 +3417,8 @@ registerColocatedStatic({
     ur: "کورڈ کی قسم",
     tr: "Akor Türü / Niteliği",
     ar: "نوع / صفة التآلف",
-    nl: "Akkoordtype / Kwaliteit"
+    nl: "Akkoordtype / Kwaliteit",
+    sv: "Ackordtyp / kvalitet"
   },
   "fb.bassLabel": {
     de: "Basston (Umkehrung / Slash-Akkord)",
@@ -3187,7 +3431,8 @@ registerColocatedStatic({
     ur: "بیس نوٹ (انورژن / سلیش کورڈ)",
     tr: "Bas Sesi (Çevrim / Slash Akor)",
     ar: "نغمة الباص (انقلاب / تآلف مائل)",
-    nl: "Basnoot (Omkering / Slash-akkoord)"
+    nl: "Basnoot (Omkering / Slash-akkoord)",
+    sv: "Baston (omvändning / slashackord)"
   },
   "fb.reverseCardTitle": {
     de: "Eigene Griffe entschlüsseln",
@@ -3200,7 +3445,8 @@ registerColocatedStatic({
     ur: "کسی بھی گرفت کا نام معلوم کریں",
     tr: "Herhangi Bir Basışı Çöz",
     ar: "فكّ شيفرة أي قبضة",
-    nl: "Eigen grepen ontcijferen"
+    nl: "Eigen grepen ontcijferen",
+    sv: "Tolka egna grepp"
   },
   "fb.reverseCardSub": {
     de: "Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).",
@@ -3213,7 +3459,8 @@ registerColocatedStatic({
     ur: "فریٹ بورڈ پر فریٹس کو ٹیپ کریں — بائیں جانب نٹ پر کھلے تار (◯) اور بند تار (✕) بدلیں۔",
     tr: "Klavyedeki perdelere dokun — soldaki üst eşikte boş (◯) veya susturulmuş (✕) telleri değiştir.",
     ar: "اضغط على الدساتين في الرقبة — وعند الأنف يسارًا بدّل بين الوتر المطلق (◯) والمكتوم (✕).",
-    nl: "Tik op frets op de toets — links bij de kam wissel je tussen losse snaar (◯) en gedempt (✕)."
+    nl: "Tik op frets op de toets — links bij de kam wissel je tussen losse snaar (◯) en gedempt (✕).",
+    sv: "Tryck på banden på halsen. Vid sadeln till vänster växlar du strängar mellan lös\u00a0(◯) och dämpad\u00a0(✕)."
   },
   "fb.legendRoot": {
     de: "Grundton (1)",
@@ -3226,7 +3473,8 @@ registerColocatedStatic({
     ur: "بنیادی سُر (1)",
     tr: "Kök Ses (1)",
     ar: "الأساس (1)",
-    nl: "Grondtoon (1)"
+    nl: "Grondtoon (1)",
+    sv: "Grundton (1)"
   },
   "fb.legendTone": {
     de: "Akkordton",
@@ -3239,7 +3487,8 @@ registerColocatedStatic({
     ur: "کورڈ کا سُر",
     tr: "Akor Sesi",
     ar: "نغمة التآلف",
-    nl: "Akkoordtoon"
+    nl: "Akkoordtoon",
+    sv: "Ackordton"
   },
   "fb.legendOpen": {
     de: "Leersaite (0)",
@@ -3252,7 +3501,8 @@ registerColocatedStatic({
     ur: "کھلا تار (0)",
     tr: "Boş Tel (0)",
     ar: "وتر مطلق (0)",
-    nl: "Losse snaar (0)"
+    nl: "Losse snaar (0)",
+    sv: "Lös sträng (0)"
   },
   "fb.legendChar": {
     de: "Charakterton / Blue Note",
@@ -3265,7 +3515,8 @@ registerColocatedStatic({
     ur: "امتیازی سُر / بلیو نوٹ",
     tr: "Karakteristik / Blue Note",
     ar: "نغمة مميّزة / بلو نوت",
-    nl: "Karaktertoon / Blue note"
+    nl: "Karaktertoon / Blue note",
+    sv: "Karaktärston / blue note"
   },
   "fb.legendScaleTone": {
     de: "Leiterton",
@@ -3278,7 +3529,8 @@ registerColocatedStatic({
     ur: "اسکیل کا سُر",
     tr: "Gam Sesi",
     ar: "نغمة السلم",
-    nl: "Toonladdertoon"
+    nl: "Toonladdertoon",
+    sv: "Skalton"
   },
   "fb.scaleRootLabel": {
     de: "Grundton der Tonleiter",
@@ -3291,7 +3543,8 @@ registerColocatedStatic({
     ur: "اسکیل کا بنیادی سُر",
     tr: "Gam Kök Sesi",
     ar: "أساس السلم",
-    nl: "Grondtoon van toonladder"
+    nl: "Grondtoon van toonladder",
+    sv: "Skalans grundton"
   },
   "fb.scaleTypeLabel": {
     de: "Tonleiter / Modus",
@@ -3304,7 +3557,8 @@ registerColocatedStatic({
     ur: "اسکیل / موڈ",
     tr: "Gam / Mod",
     ar: "السلم / النمط",
-    nl: "Toonladder / Modus"
+    nl: "Toonladder / Modus",
+    sv: "Skala / modus"
   },
   "fb.scalePositionLabel": {
     de: "Griffbrett-Lage (CAGED-Boxen)",
@@ -3317,7 +3571,8 @@ registerColocatedStatic({
     ur: "فریٹ بورڈ پوزیشن (CAGED باکسز)",
     tr: "Klavye Pozisyonu (CAGED Kutuları)",
     ar: "وضعية الرقبة (مربعات CAGED)",
-    nl: "Toetspositie (CAGED-boxen)"
+    nl: "Toetspositie (CAGED-boxen)",
+    sv: "Läge på greppbrädan (CAGED-boxar)"
   },
   "fb.jumpTabPlace": {
     de: "Griffe setzen →",
@@ -3330,7 +3585,8 @@ registerColocatedStatic({
     ur: "انگلیاں رکھنا ←",
     tr: "Parmak yerleştirme →",
     ar: "وضع الأصابع ←",
-    nl: "Grepen plaatsen →"
+    nl: "Grepen plaatsen →",
+    sv: "Sätt greppen\u00a0→"
   },
   "fb.jumpTablature": {
     de: "Tabulatur →",
@@ -3343,7 +3599,8 @@ registerColocatedStatic({
     ur: "ٹیبلیچر ←",
     tr: "Tablatür →",
     ar: "التابلاتشر ←",
-    nl: "Tabulatuur →"
+    nl: "Tabulatuur →",
+    sv: "Tabulatur\u00a0→"
   },
   "fb.jumpModes": {
     de: "Tonleitern & Modi →",
@@ -3356,7 +3613,8 @@ registerColocatedStatic({
     ur: "اسکیلز اور موڈز ←",
     tr: "Gamlar ve Modlar →",
     ar: "السلالم والأنماط ←",
-    nl: "Toonladders & modi →"
+    nl: "Toonladders & modi →",
+    sv: "Skalor och modus\u00a0→"
   },
   "knowledge.tabsAria": {
     de: "Wissensbereiche",
@@ -3369,7 +3627,8 @@ registerColocatedStatic({
     ur: "علم کے شعبے",
     tr: "Bilgi bölümleri",
     ar: "أقسام المعرفة",
-    nl: "Kennisgebieden"
+    nl: "Kennisgebieden",
+    sv: "Kunskapsområden"
   },
   "knowledge.tabTheory": {
     de: "Theorie",
@@ -3382,7 +3641,8 @@ registerColocatedStatic({
     ur: "نظریہ",
     tr: "Teori",
     ar: "النظريات",
-    nl: "Theorie"
+    nl: "Theorie",
+    sv: "Teori"
   },
   "knowledge.tabArticles": {
     de: "Artikel",
@@ -3395,7 +3655,8 @@ registerColocatedStatic({
     ur: "مضامین",
     tr: "Makaleler",
     ar: "المقالات",
-    nl: "Artikelen"
+    nl: "Artikelen",
+    sv: "Artiklar"
   },
   "knowledge.tabInstruments": {
     de: "Instrumente",
@@ -3408,7 +3669,8 @@ registerColocatedStatic({
     ur: "ساز",
     tr: "Enstrümanlar",
     ar: "الآلات",
-    nl: "Instrumenten"
+    nl: "Instrumenten",
+    sv: "Instrument"
   },
   "knowledge.refHeading": {
     de: "Referenzmaterialien",
@@ -3421,7 +3683,8 @@ registerColocatedStatic({
     ur: "حوالہ جاتی گائیڈز",
     tr: "Başvuru Rehberleri",
     ar: "المراجع النظرية",
-    nl: "Naslagwerken"
+    nl: "Naslagwerken",
+    sv: "Referensmaterial"
   },
   "knowledge.groupPitchKeys": {
     de: "Töne & Tonarten",
@@ -3434,7 +3697,8 @@ registerColocatedStatic({
     ur: "سُر اور ٹونالٹی",
     tr: "Sesler ve Tonlar",
     ar: "النغمات والمقامات",
-    nl: "Tonen & toonsoorten"
+    nl: "Tonen & toonsoorten",
+    sv: "Toner och tonarter"
   },
   "knowledge.groupHarmonyMelody": {
     de: "Harmonie & Melodie",
@@ -3447,7 +3711,8 @@ registerColocatedStatic({
     ur: "ہم آہنگی اور میلوڈی",
     tr: "Armoni ve Melodi",
     ar: "الهارموني واللحن",
-    nl: "Harmonie & melodie"
+    nl: "Harmonie & melodie",
+    sv: "Harmoni och melodi"
   },
   "knowledge.groupRhythmNotation": {
     de: "Rhythmus & Noten",
@@ -3460,7 +3725,8 @@ registerColocatedStatic({
     ur: "رِدھم اور نوٹیشن",
     tr: "Ritim ve Nota",
     ar: "الإيقاع والتدوين",
-    nl: "Ritme & notatie"
+    nl: "Ritme & notatie",
+    sv: "Rytm och noter"
   },
   "knowledge.groupVoicePractice": {
     de: "Stimme & Praxis",
@@ -3473,7 +3739,8 @@ registerColocatedStatic({
     ur: "آواز اور مشق",
     tr: "Ses ve Pratik",
     ar: "الصوت والممارسة",
-    nl: "Stem & praktijk"
+    nl: "Stem & praktijk",
+    sv: "Röst och praktik"
   },
   "knowledge.groupSoundProduction": {
     de: "Klang & Produktion",
@@ -3486,7 +3753,8 @@ registerColocatedStatic({
     ur: "آواز اور پروڈکشن",
     tr: "Ses ve Prodüksiyon",
     ar: "الصوت والإنتاج",
-    nl: "Klank & productie"
+    nl: "Klank & productie",
+    sv: "Klang och produktion"
   },
   "knowledge.instGroupFamilies": {
     de: "Instrumentenfamilien",
@@ -3499,7 +3767,8 @@ registerColocatedStatic({
     ur: "سازوں کے خاندان",
     tr: "Enstrüman Aileleri",
     ar: "عائلات الآلات",
-    nl: "Instrumentenfamilies"
+    nl: "Instrumentenfamilies",
+    sv: "Instrumentfamiljer"
   },
   "knowledge.instGroupModern": {
     de: "Elektronik & Ensembles",
@@ -3512,7 +3781,8 @@ registerColocatedStatic({
     ur: "الیکٹرانک اور انسمبل",
     tr: "Elektronik ve Topluluklar",
     ar: "الإلكترونيات والفرق",
-    nl: "Elektronica & ensembles"
+    nl: "Elektronica & ensembles",
+    sv: "Elektronik och ensembler"
   },
   "knowledge.refIntervals": {
     de: "Intervalle",
@@ -3525,7 +3795,8 @@ registerColocatedStatic({
     ur: "انٹرولز",
     tr: "Aralıklar",
     ar: "المسافات الموسيقية",
-    nl: "Intervallen"
+    nl: "Intervallen",
+    sv: "Intervall"
   },
   "knowledge.refIntervalsSub": {
     de: "Stimmungen, Lieder & Frequenzen",
@@ -3538,7 +3809,8 @@ registerColocatedStatic({
     ur: "مزاج، مشہور گانے اور فریکوئنسی نسبتیں",
     tr: "Karakter, şarkı ipuçları ve frekans oranları",
     ar: "الطابع، أمثلة الأغاني ونسب الترددات",
-    nl: "Sfeer, liedjes & frequenties"
+    nl: "Sfeer, liedjes & frequenties",
+    sv: "Karaktär, låtar och frekvensförhållanden"
   },
   "knowledge.refChords": {
     de: "Akkorde",
@@ -3551,7 +3823,8 @@ registerColocatedStatic({
     ur: "کارڈز",
     tr: "Akorlar",
     ar: "التآلفات",
-    nl: "Akkoorden"
+    nl: "Akkoorden",
+    sv: "Ackord"
   },
   "knowledge.refChordsSub": {
     de: "Aufbau, Typen, Umkehrungen & Symbole",
@@ -3564,7 +3837,8 @@ registerColocatedStatic({
     ur: "ساخت، اقسام، اُلٹ (انورژنز) اور علامات",
     tr: "Yapı, türler, çevrimler ve semboller",
     ar: "البنية، الأنواع، الانقلابات والرموز",
-    nl: "Opbouw, typen, omkeringen & symbolen"
+    nl: "Opbouw, typen, omkeringen & symbolen",
+    sv: "Uppbyggnad, typer, omvändningar och symboler"
   },
   "knowledge.searchPlaceholder": {
     de: "Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …",
@@ -3577,7 +3851,8 @@ registerColocatedStatic({
     ur: "علم میں تلاش کریں (مثلاً tritone, m7♭5, EQ) …",
     tr: "Bilgi alanında ara (örn. triton, m7♭5, EQ, puandorg) …",
     ar: "ابحث في المعرفة (مثل ترايتون، m7♭5، EQ، فيرماتا) …",
-    nl: "Kennis doorzoeken (bijv. tritonus, m7♭5, EQ, fermate) …"
+    nl: "Kennis doorzoeken (bijv. tritonus, m7♭5, EQ, fermate) …",
+    sv: "Sök kunskap (t.ex. tritonus, m7♭5, EQ, fermat)\u00a0…"
   },
   "knowledge.searchAria": {
     de: "Wissensbereich durchsuchen",
@@ -3590,7 +3865,8 @@ registerColocatedStatic({
     ur: "علمی حصے میں تلاش کریں",
     tr: "Bilgi bölümünde ara",
     ar: "البحث في قسم المعرفة",
-    nl: "Kennisgebied doorzoeken"
+    nl: "Kennisgebied doorzoeken",
+    sv: "Sök i kunskapsdelen"
   },
   "knowledge.searchClearAria": {
     de: "Suche leeren",
@@ -3603,7 +3879,8 @@ registerColocatedStatic({
     ur: "تلاش صاف کریں",
     tr: "Aramayı temizle",
     ar: "مسح البحث",
-    nl: "Zoekopdracht wissen"
+    nl: "Zoekopdracht wissen",
+    sv: "Rensa sökningen"
   },
   "knowledge.refMelody": {
     de: "Melodie & Songform",
@@ -3616,7 +3893,8 @@ registerColocatedStatic({
     ur: "میلوڈی اور ساخت",
     tr: "Melodi ve Form",
     ar: "اللحن والصيغة",
-    nl: "Melodie & songvorm"
+    nl: "Melodie & songvorm",
+    sv: "Melodi och låtform"
   },
   "knowledge.refMelodySub": {
     de: "Motiv, Phrasierung, Frage–Antwort & Aufbau",
@@ -3629,7 +3907,8 @@ registerColocatedStatic({
     ur: "موٹف، فریزنگ، سوال و جواب اور گانے کی ساخت",
     tr: "Motifler, cümleleme, soru-cevap ve şarkı yapısı",
     ar: "الزخرفة اللحنية، الجمل، السؤال والجواب وبنية الأغنية",
-    nl: "Motief, frasering, vraag–antwoord & opbouw"
+    nl: "Motief, frasering, vraag–antwoord & opbouw",
+    sv: "Motiv, frasering, fråga–svar och uppbyggnad"
   },
   "knowledge.refCounterpoint": {
     de: "Kontrapunkt",
@@ -3642,7 +3921,8 @@ registerColocatedStatic({
     ur: "کاؤنٹرپوائنٹ",
     tr: "Kontrpuan",
     ar: "الكونترابنط",
-    nl: "Contrapunt"
+    nl: "Contrapunt",
+    sv: "Kontrapunkt"
   },
   "knowledge.refCounterpointSub": {
     de: "Stimmführung, Gegenbewegung, Gattungen & Kanon",
@@ -3655,7 +3935,8 @@ registerColocatedStatic({
     ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام اور کینن",
     tr: "Ses yürüyüşü, ters hareket, türler ve kanon",
     ar: "قيادة الأصوات، الحركة العكسية، الأنواع والكانون",
-    nl: "Stemvoering, tegenbeweging, soorten & canon"
+    nl: "Stemvoering, tegenbeweging, soorten & canon",
+    sv: "Stämföring, motrörelse, arter och kanon"
   },
   "knowledge.refCadences": {
     de: "Kadenzen",
@@ -3668,7 +3949,8 @@ registerColocatedStatic({
     ur: "کیڈینسز",
     tr: "Kadanslar",
     ar: "القفلات الموسيقية",
-    nl: "Cadensen"
+    nl: "Cadensen",
+    sv: "Kadenser"
   },
   "knowledge.refCadencesSub": {
     de: "Harmonien & Pop-Formeln",
@@ -3681,7 +3963,8 @@ registerColocatedStatic({
     ur: "ہارمونک سلسلے اور پاپ ہٹ فارمولے",
     tr: "Armonik diziler ve hit formülleri",
     ar: "التتابعات الهارمونية وصيغ الأغاني الشهيرة",
-    nl: "Harmonieën & popformules"
+    nl: "Harmonieën & popformules",
+    sv: "Harmonier och popformler"
   },
   "knowledge.refPhysics": {
     de: "Physik & Klang",
@@ -3694,7 +3977,8 @@ registerColocatedStatic({
     ur: "فزکس اور آواز",
     tr: "Fizik ve Ses",
     ar: "الفيزياء والصوت",
-    nl: "Fysica & klank"
+    nl: "Fysica & klank",
+    sv: "Fysik och klang"
   },
   "knowledge.refPhysicsSub": {
     de: "Wellen-Labor & Obertöne",
@@ -3707,7 +3991,8 @@ registerColocatedStatic({
     ur: "موجوں کی لیب، اوورٹونز اور ٹیوننگ",
     tr: "Dalga laboratuvarı, doğuşkanlar ve akort",
     ar: "مختبر الموجات، التوافقيات والدوزنة",
-    nl: "Golvenlab, boventonen & stemming"
+    nl: "Golvenlab, boventonen & stemming",
+    sv: "Våglabb och övertoner"
   },
   "knowledge.refSolfege": {
     de: "Solfège & Stufen",
@@ -3720,7 +4005,8 @@ registerColocatedStatic({
     ur: "سولفیج اور اسکیل درجات",
     tr: "Solfej ve Gam Dereceleri",
     ar: "الصولفيج ودرجات السلم",
-    nl: "Solfège & trappen"
+    nl: "Solfège & trappen",
+    sv: "Solfège och skalsteg"
   },
   "knowledge.refSolfegeSub": {
     de: "Charakter der 7 Tonstufen in Dur & Moll",
@@ -3733,7 +4019,8 @@ registerColocatedStatic({
     ur: "میجر اور مائنر میں ساتوں درجے",
     tr: "Majör ve minörde 7 derece",
     ar: "الدرجات السبع في الكبير والصغير",
-    nl: "Karakter van de 7 trappen in majeur & mineur"
+    nl: "Karakter van de 7 trappen in majeur & mineur",
+    sv: "De 7 skalstegens karaktär i dur och moll"
   },
   "knowledge.refRhythm": {
     de: "Rhythmus & Takte",
@@ -3746,7 +4033,8 @@ registerColocatedStatic({
     ur: "ردھم اور تال",
     tr: "Ritim ve Ölçü",
     ar: "الإيقاع والوزن",
-    nl: "Ritme & maatsoorten"
+    nl: "Ritme & maatsoorten",
+    sv: "Rytm och takter"
   },
   "knowledge.refRhythmSub": {
     de: "Puls, Notenwerte & Grooves",
@@ -3759,7 +4047,8 @@ registerColocatedStatic({
     ur: "نبض، نوٹ ویلیوز اور گرووز",
     tr: "Vuruş, alt bölümler ve groove'lar",
     ar: "النبض، التقسيمات والجروف",
-    nl: "Puls, nootwaarden & grooves"
+    nl: "Puls, nootwaarden & grooves",
+    sv: "Puls, notvärden och groove"
   },
   "knowledge.refVocals": {
     de: "Gesang & Stimme",
@@ -3772,7 +4061,8 @@ registerColocatedStatic({
     ur: "گلوکاری اور آواز",
     tr: "Ses ve Şan",
     ar: "الصوت والغناء",
-    nl: "Zang & stem"
+    nl: "Zang & stem",
+    sv: "Sång och röst"
   },
   "knowledge.refVocalsSub": {
     de: "Anatomie, Register & Chorsatz",
@@ -3785,7 +4075,8 @@ registerColocatedStatic({
     ur: "اناٹومی، رجسٹرز اور SATB کورس",
     tr: "Anatomi, ses bölgeleri ve SATB koro",
     ar: "التشريح الصوتي، الطبقات وتوزيع الكورال SATB",
-    nl: "Anatomie, registers & koorzetting"
+    nl: "Anatomie, registers & koorzetting",
+    sv: "Anatomi, register och körsats"
   },
   "knowledge.refIntonation": {
     de: "Intonation",
@@ -3798,7 +4089,8 @@ registerColocatedStatic({
     ur: "انٹونیشن",
     tr: "Entonasyon",
     ar: "التنغيم",
-    nl: "Intonatie"
+    nl: "Intonatie",
+    sv: "Intonation"
   },
   "knowledge.refIntonationSub": {
     de: "Cent, Schwebungen, reine Stimmung & Zusammenspiel",
@@ -3811,7 +4103,8 @@ registerColocatedStatic({
     ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ پرفارمنس",
     tr: "Cent, vurumlar, doğal akort ve topluluk uyumu",
     ar: "السنت، النبضات، الضبط الخالص والعزف الجماعي",
-    nl: "Cent, zwevingen, reine stemming & samenspel"
+    nl: "Cent, zwevingen, reine stemming & samenspel",
+    sv: "Cent, svävningar, ren stämning och ensembler"
   },
   "knowledge.refModes": {
     de: "Modi & Tonleitern",
@@ -3824,7 +4117,8 @@ registerColocatedStatic({
     ur: "موڈز اور اسکیلز",
     tr: "Modlar ve Gamlar",
     ar: "الأنماط والسلالم",
-    nl: "Modi & toonladders"
+    nl: "Modi & toonladders",
+    sv: "Modus och skalor"
   },
   "knowledge.refModesSub": {
     de: "Kirchentonarten, Klangfarbe & Funktion",
@@ -3837,7 +4131,8 @@ registerColocatedStatic({
     ur: "چرچ موڈز، رنگدار سُر اور کردار",
     tr: "Kilise modları, renk sesleri ve işlev",
     ar: "الأنماط الكنسية، النغمات الملوّنة والوظيفة",
-    nl: "Kerktoonladders, klankkleur & functie"
+    nl: "Kerktoonladders, klankkleur & functie",
+    sv: "Kyrkotonarter, klangfärg och funktion"
   },
   "knowledge.refKeys": {
     de: "Tonarten & Vorzeichen",
@@ -3850,7 +4145,8 @@ registerColocatedStatic({
     ur: "کلیدیں اور کی سگنیچر",
     tr: "Tonlar ve Donanımlar",
     ar: "المقامات وأدلّتها",
-    nl: "Toonsoorten & voortekens"
+    nl: "Toonsoorten & voortekens",
+    sv: "Tonarter och förtecken"
   },
   "knowledge.refKeysSub": {
     de: "12 Tonarten, Vorzeichen & Moll-Varianten",
@@ -3863,7 +4159,8 @@ registerColocatedStatic({
     ur: "12 کلیدیں، علامتیں اور مائنر اقسام",
     tr: "12 ton, donanımlar ve minör türleri",
     ar: "12 مقامًا، علامات التحويل وأنواع السلم الصغير",
-    nl: "12 toonsoorten, voortekens & mineurvarianten"
+    nl: "12 toonsoorten, voortekens & mineurvarianten",
+    sv: "12 tonarter, förtecken och mollvarianter"
   },
   "knowledge.refCircle": {
     de: "Quintenzirkel",
@@ -3876,7 +4173,8 @@ registerColocatedStatic({
     ur: "سرکل آف ففتھس",
     tr: "Beşliler Çemberi",
     ar: "دائرة الخامسات",
-    nl: "Kwintencirkel"
+    nl: "Kwintencirkel",
+    sv: "Kvintcirkeln"
   },
   "knowledge.refCircleSub": {
     de: "Grundidee, Leselogik, Nutzen & Praxis",
@@ -3889,7 +4187,8 @@ registerColocatedStatic({
     ur: "بنیادی تصور، پڑھنے کی منطق، فوائد اور مشق",
     tr: "Temel mantık, okuma yöntemi, faydalar ve pratik",
     ar: "الفكرة الأساسية، منطق القراءة، الفوائد والتطبيق",
-    nl: "Basisidee, leeslogica, nut & praktijk"
+    nl: "Basisidee, leeslogica, nut & praktijk",
+    sv: "Grundidé, läsanvisning, nytta och praktik"
   },
   "knowledge.refSingPlay": {
     de: "Singen & Spielen",
@@ -3902,7 +4201,8 @@ registerColocatedStatic({
     ur: "گانا اور بجانا",
     tr: "Çal ve Söyle",
     ar: "الغناء والعزف معًا",
-    nl: "Zingen & spelen"
+    nl: "Zingen & spelen",
+    sv: "Sjunga och spela"
   },
   "knowledge.refSingPlaySub": {
     de: "Koordination, Groove & Praxis-Übungen",
@@ -3915,7 +4215,8 @@ registerColocatedStatic({
     ur: "ہم آہنگی، فلو اور عملی مشقیں",
     tr: "Koordinasyon, akış ve pratik egzersizler",
     ar: "التناسق الحركي، الانسيابية وتمارين عملية",
-    nl: "Coördinatie, groove & praktijkoefeningen"
+    nl: "Coördinatie, groove & praktijkoefeningen",
+    sv: "Koordination, groove och praktiska övningar"
   },
   "knowledge.refNotation": {
     de: "Notenschrift & Schlüssel",
@@ -3928,7 +4229,8 @@ registerColocatedStatic({
     ur: "نوٹیشن اور کلیفس",
     tr: "Nota Okuma ve Anahtarlar",
     ar: "التدوين والمفاتيح",
-    nl: "Notenschrift & sleutels"
+    nl: "Notenschrift & sleutels",
+    sv: "Notskrift och klaver"
   },
   "knowledge.refNotationSub": {
     de: "Violin-, Bass- & Altschlüssel, Hilfslinien & Vorzeichen",
@@ -3941,7 +4243,8 @@ registerColocatedStatic({
     ur: "ٹریبل، باس اور آلٹو کلیف، لیجر لائنز اور علامتیں",
     tr: "Sol, Fa ve Alto anahtarları, ek çizgiler ve değiştiriciler",
     ar: "مفاتيح صول وفا وألتو، الخطوط الإضافية وعلامات التحويل",
-    nl: "Viool-, bas- & altsleutel, hulplijntjes & voortekens"
+    nl: "Viool-, bas- & altsleutel, hulplijntjes & voortekens",
+    sv: "G-klav, basklav och altklav, hjälplinjer och förtecken"
   },
   "knowledge.refNotationSymbols": {
     de: "Vortragszeichen & Symbole",
@@ -3954,7 +4257,8 @@ registerColocatedStatic({
     ur: "علامات اور ہدایات",
     tr: "İfade İşaretleri ve Semboller",
     ar: "علامات التعبير والرموز",
-    nl: "Voordrachtstekens & symbolen"
+    nl: "Voordrachtstekens & symbolen",
+    sv: "Föredragsbeteckningar och symboler"
   },
   "knowledge.refNotationSymbolsSub": {
     de: "Dynamik, Tempo, Artikulation, Coda & Ablauf",
@@ -3967,7 +4271,8 @@ registerColocatedStatic({
     ur: "آواز، رفتار، ادائیگی، کوڈا اور ترتیب",
     tr: "Dinamikler, tempo, artikülasyon, Coda ve akış",
     ar: "الديناميكية، السرعة، الأداء، الكودا وخرائط التكرار",
-    nl: "Dynamiek, tempo, articulatie, Coda & verloop"
+    nl: "Dynamiek, tempo, articulatie, Coda & verloop",
+    sv: "Dynamik, tempo, artikulation, coda och ordningsföljd"
   },
   "knowledge.refTablature": {
     de: "Tabulatur",
@@ -3980,7 +4285,8 @@ registerColocatedStatic({
     ur: "ٹیبلیچر",
     tr: "Tablatür",
     ar: "تابلاتشر",
-    nl: "Tabulatuur"
+    nl: "Tabulatuur",
+    sv: "Tabulatur"
   },
   "knowledge.refTablatureSub": {
     de: "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen",
@@ -3993,7 +4299,8 @@ registerColocatedStatic({
     ur: "ٹیب پڑھنا: لکیریں، اعداد، تال اور علامتیں",
     tr: "Tab okuma: çizgiler, sayılar, ritim ve çalış işaretleri",
     ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات",
-    nl: "Tabs lezen: lijnen, cijfers, ritme & speeltekens"
+    nl: "Tabs lezen: lijnen, cijfers, ritme & speeltekens",
+    sv: "Läsa tabbar: linjer, siffror, rytm och speltecken"
   },
   "knowledge.refProduction": {
     de: "Produktion & Mixing",
@@ -4006,7 +4313,8 @@ registerColocatedStatic({
     ur: "پروڈکشن اور مکسنگ",
     tr: "Prodüksiyon ve Miks",
     ar: "الإنتاج والمكساج",
-    nl: "Productie & mixing"
+    nl: "Productie & mixing",
+    sv: "Produktion och mixning"
   },
   "knowledge.refProductionSub": {
     de: "Frequenzen, EQ, Stereobild, Hall & Dynamik",
@@ -4019,7 +4327,8 @@ registerColocatedStatic({
     ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب اور ڈائنامکس",
     tr: "Frekanslar, EQ, stereo alan, yankı ve dinamik",
     ar: "الترددات، المعادل، الستيريو، الصدى والديناميكية",
-    nl: "Frequenties, EQ, stereobeeld, galm & dynamiek"
+    nl: "Frequenties, EQ, stereobeeld, galm & dynamiek",
+    sv: "Frekvenser, EQ, stereobild, reverb och dynamik"
   },
   "knowledge.refArranging": {
     de: "Arrangieren",
@@ -4032,7 +4341,8 @@ registerColocatedStatic({
     ur: "ارینجنگ (ترتیبِ موسیقی)",
     tr: "Düzenleme (Aranjman)",
     ar: "التوزيع الموسيقي",
-    nl: "Arrangeren"
+    nl: "Arrangeren",
+    sv: "Arrangering"
   },
   "knowledge.refArrangingSub": {
     de: "Stimmenverteilung, Spannungsbogen & Klangfarben",
@@ -4045,7 +4355,8 @@ registerColocatedStatic({
     ur: "آوازوں کی تقسیم، ساخت، پرتیں اور سازوں کا انتخاب",
     tr: "Voicing'ler, form yayı, katmanlar ve enstrümantasyon",
     ar: "توزيع الأصوات، قوس البناء، الطبقات والآلات",
-    nl: "Stemverdeling, spanningsboog & klankkleuren"
+    nl: "Stemverdeling, spanningsboog & klankkleuren",
+    sv: "Stämläggning, dramaturgi, lager och instrumentering"
   },
   "knowledge.articlesHeading": {
     de: "Artikel & Entdeckungen",
@@ -4058,7 +4369,8 @@ registerColocatedStatic({
     ur: "مضامین اور انکشافات",
     tr: "Makaleler ve İncelemeler",
     ar: "مقالات واكتشافات",
-    nl: "Artikelen & inzichten"
+    nl: "Artikelen & inzichten",
+    sv: "Artiklar och upptäckter"
   },
   "knowledge.articlesIntro": {
     de: "Vertiefende Hintergründe zu Geschichte, Psychologie, Gehirn und Improvisation – mit direkten Hörbeispielen.",
@@ -4071,7 +4383,8 @@ registerColocatedStatic({
     ur: "موسیقی کی تاریخ، نفسیات، دماغ اور امپرووائزیشن پر گہرے مضامین — فوری آڈیو مثالوں کے ساتھ۔",
     tr: "Tarih, müzik psikolojisi, nörobilim ve doğaçlama üzerine derinlemesine yazılar — yerleşik ses örnekleriyle.",
     ar: "مقالات معمّقة حول التاريخ وعلم النفس الموسيقي وعلم الأعصاب والارتجال — مع أمثلة صوتية مدمجة.",
-    nl: "Verdiepende achtergronden over geschiedenis, muziekpsychologie, het brein en improvisatie – met directe luistervoorbeelden."
+    nl: "Verdiepende achtergronden over geschiedenis, muziekpsychologie, het brein en improvisatie – met directe luistervoorbeelden.",
+    sv: "Fördjupande texter om historia, musikpsykologi, hjärnforskning och improvisation – med inbyggda ljudexempel."
   },
   "knowledge.instHeading": {
     de: "Instrumentenfamilien & Moderne Klänge",
@@ -4084,7 +4397,8 @@ registerColocatedStatic({
     ur: "سازوں کے خاندان اور جدید آوازیں",
     tr: "Enstrüman Aileleri ve Modern Tını",
     ar: "عائلات الآلات والصوت الحديث",
-    nl: "Instrumentenfamilies & moderne klanken"
+    nl: "Instrumentenfamilies & moderne klanken",
+    sv: "Instrumentfamiljer och moderna klanger"
   },
   "knowledge.instIntro": {
     de: "Entdecke, wie Instrumente physikalisch klingen, welche Tonumfänge und Spielweisen sie prägen – von der Violine bis zum Synthesizer.",
@@ -4097,7 +4411,8 @@ registerColocatedStatic({
     ur: "جانیں کہ ساز طبعی طور پر کیسے آواز بناتے ہیں، ان کی رینج اور بجانے کا انداز کیا ہے — وائلن سے سنتھیسائزر تک۔",
     tr: "Enstrümanların sesi nasıl ürettiğini, ses aralıklarını, çalım stillerini ve tınılarını keşfet — kemandan sentezleyiciye.",
     ar: "اكتشف كيف تُنتج الآلات الصوت، ونطاقاتها وأساليب عزفها وطوابعها — من الكمان إلى السنثسايزر.",
-    nl: "Ontdek hoe instrumenten fysisch klingen en welke toonbereiken en speelwijzen ze kenmerken – van viool tot synthesizer."
+    nl: "Ontdek hoe instrumenten fysisch klingen en welke toonbereiken en speelwijzen ze kenmerken – van viool tot synthesizer.",
+    sv: "Upptäck hur instrument bildar ljud, deras omfång, spelsätt och klangfärger – från violin till synt."
   },
   "knowledge.instStrings": {
     de: "Streichinstrumente",
@@ -4110,7 +4425,8 @@ registerColocatedStatic({
     ur: "تار والے کمانی ساز",
     tr: "Yaylı Çalgılar",
     ar: "الوتريات القوسية",
-    nl: "Strijkinstrumenten"
+    nl: "Strijkinstrumenten",
+    sv: "Stråkinstrument"
   },
   "knowledge.instStringsSub": {
     de: "Violine, Viola, Cello & Kontrabass",
@@ -4123,7 +4439,8 @@ registerColocatedStatic({
     ur: "وائلن، وائولا، چیلّو اور ڈبل باس",
     tr: "Keman, viyola, viyolonsel ve kontrbas",
     ar: "الكمان، الفيولا، التشيلو والكونترباص",
-    nl: "Viool, altviool, cello & contrabas"
+    nl: "Viool, altviool, cello & contrabas",
+    sv: "Violin, viola, cello och kontrabas"
   },
   "knowledge.instWoodwinds": {
     de: "Holzblasinstrumente",
@@ -4136,7 +4453,8 @@ registerColocatedStatic({
     ur: "لکڑی کے پھونک ساز",
     tr: "Tahta Üflemeliler",
     ar: "آلات النفخ الخشبية",
-    nl: "Houtblaasinstrumenten"
+    nl: "Houtblaasinstrumenten",
+    sv: "Träblåsinstrument"
   },
   "knowledge.instWoodwindsSub": {
     de: "Flöte, Oboe, Klarinette, Fagott & Saxophon",
@@ -4149,7 +4467,8 @@ registerColocatedStatic({
     ur: "بانسری (فلوٹ)، اوبو، کلارنیٹ، بسون اور سیکسوفون",
     tr: "Flüt, obua, klarnet, fagot ve saksafon",
     ar: "الفلوت، الأوبوا، الكلارينيت، الفاجوت والساكسفون",
-    nl: "Fluit, hobo, klarinet, fagot & saxofoon"
+    nl: "Fluit, hobo, klarinet, fagot & saxofoon",
+    sv: "Flöjt, oboe, klarinett, fagott och saxofon"
   },
   "knowledge.instBrass": {
     de: "Blechblasinstrumente",
@@ -4162,7 +4481,8 @@ registerColocatedStatic({
     ur: "پیتل کے پھونک ساز (Brass)",
     tr: "Bakır Üflemeliler",
     ar: "آلات النفخ النحاسية",
-    nl: "Koperblaasinstrumenten"
+    nl: "Koperblaasinstrumenten",
+    sv: "Bleckblåsinstrument"
   },
   "knowledge.instBrassSub": {
     de: "Trompete, Horn, Posaune & Tuba",
@@ -4175,7 +4495,8 @@ registerColocatedStatic({
     ur: "ٹرمپٹ، فرنچ ہارن، ٹرامبون اور ٹیوبا",
     tr: "Trompet, korno, trombon ve tuba",
     ar: "الترومبيت، الهورن الفرنسي، الترومبون والتيوبا",
-    nl: "Trompet, hoorn, trombone & tuba"
+    nl: "Trompet, hoorn, trombone & tuba",
+    sv: "Trumpet, valthorn, trombon och tuba"
   },
   "knowledge.instKeyboards": {
     de: "Tasteninstrumente",
@@ -4188,7 +4509,8 @@ registerColocatedStatic({
     ur: "کی بورڈ ساز",
     tr: "Tuşlu Çalgılar",
     ar: "الآلات ذات المفاتيح",
-    nl: "Toetsinstrumenten"
+    nl: "Toetsinstrumenten",
+    sv: "Klaverinstrument"
   },
   "knowledge.instKeyboardsSub": {
     de: "Klavier, Cembalo, Orgel & E-Piano",
@@ -4201,7 +4523,8 @@ registerColocatedStatic({
     ur: "پیانو، ہارپسی کارڈ، آرگن اور الیکٹرک پیانو",
     tr: "Piyano, klavsen, org ve elektro piyano",
     ar: "البيانو، الهاربسيكورد، الأورغن والبيانو الكهربائي",
-    nl: "Piano, klavecimbel, orgel & e-piano"
+    nl: "Piano, klavecimbel, orgel & e-piano",
+    sv: "Piano, cembalo, orgel och elpiano"
   },
   "knowledge.instPlucked": {
     de: "Zupf- & Gitarren",
@@ -4214,7 +4537,8 @@ registerColocatedStatic({
     ur: "مضرابی ساز اور گٹار",
     tr: "Telli Çalgılar ve Gitarlar",
     ar: "الوتريات المنبورة والجيتار",
-    nl: "Tokkelinstrumenten & gitaren"
+    nl: "Tokkelinstrumenten & gitaren",
+    sv: "Knäppinstrument och gitarrer"
   },
   "knowledge.instPluckedSub": {
     de: "Akustik-, E-Gitarre, E-Bass & Harfe",
@@ -4227,7 +4551,8 @@ registerColocatedStatic({
     ur: "ایکوسٹک، الیکٹرک گٹار، باس گٹار اور ہارپ",
     tr: "Akustik gitar, elektro gitar, bas gitar ve arp",
     ar: "الجيتار الأكوستيك والكهربائي، الباص والقيثارة",
-    nl: "Akoestische & elektrische gitaar, basgitaar & harp"
+    nl: "Akoestische & elektrische gitaar, basgitaar & harp",
+    sv: "Akustisk gitarr, elgitarr, elbas och harpa"
   },
   "knowledge.instRhythm": {
     de: "Rhythmus-Instrumente",
@@ -4240,7 +4565,8 @@ registerColocatedStatic({
     ur: "تال اور پرکشن ساز",
     tr: "Perküsyon ve Davul",
     ar: "الآلات الإيقاعية والطبول",
-    nl: "Slagwerk & drums"
+    nl: "Slagwerk & drums",
+    sv: "Rytminstrument"
   },
   "knowledge.instRhythmSub": {
     de: "Drumset, Percussion & Rollen",
@@ -4253,7 +4579,8 @@ registerColocatedStatic({
     ur: "ڈرم کِٹ، ہینڈ پرکشن اور گروو کردار",
     tr: "Bateri, el perküsyonu ve groove rolleri",
     ar: "طقم الدرامز، الإيقاعات اليدوية وأدوار الجروف",
-    nl: "Drumstel, percussie & rollen"
+    nl: "Drumstel, percussie & rollen",
+    sv: "Trumset, slagverk och roller"
   },
   "knowledge.instElectronic": {
     de: "Moderne & Elektronik",
@@ -4266,7 +4593,8 @@ registerColocatedStatic({
     ur: "الیکٹرانک اور اسٹوڈیو",
     tr: "Elektronik ve Stüdyo",
     ar: "الآلات الإلكترونية والاستوديو",
-    nl: "Elektronisch & studio"
+    nl: "Elektronisch & studio",
+    sv: "Modernt och elektroniskt"
   },
   "knowledge.instElectronicSub": {
     de: "Synthesizer, Sampler, Drumcomputer & DAW",
@@ -4279,7 +4607,8 @@ registerColocatedStatic({
     ur: "سنتھس، سیمپلرز، ڈرم مشینز اور DAW",
     tr: "Sentezleyiciler, sampler'lar, davul makineleri ve DAW",
     ar: "السنثسايزر، السامبلر، آلات الإيقاع وبرامج DAW",
-    nl: "Synthesizers, samplers, drumcomputers & DAW"
+    nl: "Synthesizers, samplers, drumcomputers & DAW",
+    sv: "Synt, sampler, trummaskin och DAW"
   },
   "knowledge.instEnsembles": {
     de: "Orchester & Bands",
@@ -4292,7 +4621,8 @@ registerColocatedStatic({
     ur: "آرکسٹرا اور بینڈز",
     tr: "Orkestralar ve Gruplar",
     ar: "الأوركسترا والفرق الموسيقية",
-    nl: "Orkesten & bands"
+    nl: "Orkesten & bands",
+    sv: "Orkestrar och band"
   },
   "knowledge.instEnsemblesSub": {
     de: "Besetzungen, Klangrollen & Frequenzräume",
@@ -4305,7 +4635,8 @@ registerColocatedStatic({
     ur: "سازوں کی تقسیم، کردار اور فریکوئنسی اسپیس",
     tr: "Enstrümantasyon, roller ve frekans alanı",
     ar: "التشكيلات، الأدوار الصوتية وتوزيع الترددات",
-    nl: "Bezetting, klankrollen & frequentieruimte"
+    nl: "Bezetting, klankrollen & frequentieruimte",
+    sv: "Besättningar, klangroller och frekvensutrymme"
   },
   "space.localTag": {
     de: "Kein Punktestand",
@@ -4318,7 +4649,8 @@ registerColocatedStatic({
     ur: "کوئی اسکور نہیں",
     tr: "Puan Baskısı Yok",
     ar: "بلا نقاط",
-    nl: "Geen scores"
+    nl: "Geen scores",
+    sv: "Inga poäng"
   },
   "space.profileEditSummary": {
     de: "Profil bearbeiten",
@@ -4331,7 +4663,8 @@ registerColocatedStatic({
     ur: "پروفائل میں ترمیم کریں",
     tr: "Profili düzenle",
     ar: "تعديل الملف الشخصي",
-    nl: "Profiel bewerken"
+    nl: "Profiel bewerken",
+    sv: "Redigera profil"
   },
   "space.profileTitleDefault": {
     de: "Dein Musiker-Profil",
@@ -4344,7 +4677,8 @@ registerColocatedStatic({
     ur: "آپ کا موسیقار پروفائل",
     tr: "Müzisyen Profilin",
     ar: "ملفك الموسيقي",
-    nl: "Je muzikantenprofiel"
+    nl: "Je muzikantenprofiel",
+    sv: "Din musikerprofil"
   },
   "space.profileSubDefault": {
     de: "Persönliche Vorlieben & entspannte Routinen – ganz ohne Fortschrittsdruck.",
@@ -4357,7 +4691,8 @@ registerColocatedStatic({
     ur: "ذاتی ترجیحات اور پُرسکون مشق — کارکردگی کے کسی دباؤ کے بغیر۔",
     tr: "Kişisel tercihler ve sakin çalışma rutinleri — sıfır performans baskısıyla.",
     ar: "تفضيلات شخصية وروتين تدرّب هادئ — دون أي ضغط للأداء.",
-    nl: "Persoonlijke voorkeuren & ontspannen routines — helemaal zonder prestatiedruk."
+    nl: "Persoonlijke voorkeuren & ontspannen routines — helemaal zonder prestatiedruk.",
+    sv: "Personliga inställningar och lugna övningsrutiner – helt utan prestationspress."
   },
   "space.nameLabel": {
     de: "Rufname für die Begrüßung",
@@ -4370,7 +4705,8 @@ registerColocatedStatic({
     ur: "خوش آمدید کے لیے نام",
     tr: "Karşılama için görünen ad",
     ar: "اسم العرض للترحيب",
-    nl: "Roepnaam voor de begroeting"
+    nl: "Roepnaam voor de begroeting",
+    sv: "Namn för hälsningen"
   },
   "space.namePlaceholder": {
     de: "z. B. Dein Name (optional)",
@@ -4383,7 +4719,8 @@ registerColocatedStatic({
     ur: "مثلاً آپ کا نام (اختیاری)",
     tr: "ör. Adın (isteğe bağlı)",
     ar: "مثلًا: اسمك (اختياري)",
-    nl: "bijv. Je naam (optioneel)"
+    nl: "bijv. Je naam (optioneel)",
+    sv: "t.ex. ditt namn (valfritt)"
   },
   "space.roleLabel": {
     de: "Deine Rolle",
@@ -4396,7 +4733,8 @@ registerColocatedStatic({
     ur: "آپ کا کردار",
     tr: "Rolün",
     ar: "دورك",
-    nl: "Je rol"
+    nl: "Je rol",
+    sv: "Din roll"
   },
   "space.instrumentsLabel": {
     de: "Deine Instrumente",
@@ -4409,7 +4747,8 @@ registerColocatedStatic({
     ur: "آپ کے ساز",
     tr: "Enstrümanların",
     ar: "آلاتك الموسيقية",
-    nl: "Jouw instrumenten"
+    nl: "Jouw instrumenten",
+    sv: "Dina instrument"
   },
   "space.focusLabel": {
     de: "Trainings-Schwerpunkte",
@@ -4422,7 +4761,8 @@ registerColocatedStatic({
     ur: "مشق کے مراکز",
     tr: "Çalışma odak alanları",
     ar: "مجالات التركيز في التدرّب",
-    nl: "Focusgebieden"
+    nl: "Focusgebieden",
+    sv: "Fokusområden i övningen"
   },
   "space.mixesTitle": {
     de: "Schnellstart & Mixe",
@@ -4435,7 +4775,8 @@ registerColocatedStatic({
     ur: "فوری آغاز اور مکس",
     tr: "Hızlı Başlat ve Karmalar",
     ar: "البدء السريع والخلطات",
-    nl: "Snelstart & Mixen"
+    nl: "Snelstart & Mixen",
+    sv: "Snabbstart och mixar"
   },
   "space.mixesSub": {
     de: "Persönliche Favoriten-Konfigurationen – direkt startbar, ganz ohne Bewertung.",
@@ -4448,7 +4789,8 @@ registerColocatedStatic({
     ur: "پسندیدہ ذاتی سیٹ اپ — ایک ٹیپ پر فوری شروع، بغیر کسی جانچ کے۔",
     tr: "Kişisel favori kurulumlar — tek dokunuşla istediğin zaman başlat.",
     ar: "إعداداتك المفضّلة — ابدأها في أي وقت بلمسة واحدة.",
-    nl: "Persoonlijke favoriete instellingen – direct te starten, helemaal zonder beoordeling."
+    nl: "Persoonlijke favoriete instellingen – direct te starten, helemaal zonder beoordeling.",
+    sv: "Dina favoritkombinationer – starta när som helst med ett tryck."
   },
   "space.mixCreateBtn": {
     de: "+ Neuen Mix erstellen",
@@ -4461,7 +4803,8 @@ registerColocatedStatic({
     ur: "+ نیا مکس بنائیں",
     tr: "+ Yeni Karışım Oluştur",
     ar: "+ إنشاء خلطة جديدة",
-    nl: "+ Nieuwe mix maken"
+    nl: "+ Nieuwe mix maken",
+    sv: "+ Skapa ny mix"
   },
   "space.mixSaveCurrentBtn": {
     de: "Aktuelle Übung merken",
@@ -4474,7 +4817,8 @@ registerColocatedStatic({
     ur: "موجودہ مشق محفوظ کریں",
     tr: "Mevcut Alıştırmayı Kaydet",
     ar: "حفظ التمرين الحالي",
-    nl: "Huidige oefening bewaren"
+    nl: "Huidige oefening bewaren",
+    sv: "Spara aktuell övning"
   },
   "space.mixNameLabel": {
     de: "Name des Mixes",
@@ -4487,7 +4831,8 @@ registerColocatedStatic({
     ur: "مکس کا نام",
     tr: "Karışım adı",
     ar: "اسم الخلطة",
-    nl: "Naam van de mix"
+    nl: "Naam van de mix",
+    sv: "Mixens namn"
   },
   "space.mixNamePlaceholder": {
     de: "z. B. Abend-Routine",
@@ -4500,7 +4845,8 @@ registerColocatedStatic({
     ur: "مثلاً شام کی روٹین",
     tr: "ör. Akşam Rutini",
     ar: "مثلًا: روتين المساء",
-    nl: "bijv. Avondroutine"
+    nl: "bijv. Avondroutine",
+    sv: "t.ex. Kvällsrutin"
   },
   "space.mixModuleLabel": {
     de: "Übung",
@@ -4513,7 +4859,8 @@ registerColocatedStatic({
     ur: "مشق ماڈیول",
     tr: "Alıştırma modülü",
     ar: "وحدة التمرين",
-    nl: "Oefening"
+    nl: "Oefening",
+    sv: "Övning"
   },
   "space.mixLevelLabel": {
     de: "Stufe / Umfang",
@@ -4526,7 +4873,8 @@ registerColocatedStatic({
     ur: "لیول / رینج",
     tr: "Seviye / Aralık",
     ar: "المستوى / النطاق",
-    nl: "Niveau / Bereik"
+    nl: "Niveau / Bereik",
+    sv: "Nivå / omfång"
   },
   "space.mixBpmLabel": {
     de: "Tempo",
@@ -4539,7 +4887,8 @@ registerColocatedStatic({
     ur: "ٹیمپو (رفتار)",
     tr: "Tempo",
     ar: "سرعة الإيقاع",
-    nl: "Tempo"
+    nl: "Tempo",
+    sv: "Tempo"
   },
   "space.mixBpmDefault": {
     de: "Standardtempo",
@@ -4552,7 +4901,8 @@ registerColocatedStatic({
     ur: "طے شدہ ٹیمپو",
     tr: "Varsayılan tempo",
     ar: "السرعة الافتراضية",
-    nl: "Standaardtempo"
+    nl: "Standaardtempo",
+    sv: "Standardtempo"
   },
   "space.mixBpm70": {
     de: "70 BPM (Ruhig)",
@@ -4565,7 +4915,8 @@ registerColocatedStatic({
     ur: "70 BPM (پُرسکون)",
     tr: "70 BPM (Sakin)",
     ar: "70 BPM (هادئ)",
-    nl: "70 BPM (Rustig)"
+    nl: "70 BPM (Rustig)",
+    sv: "70\u00a0BPM (lugnt)"
   },
   "space.mixBpm85": {
     de: "85 BPM (Entspannt)",
@@ -4578,7 +4929,8 @@ registerColocatedStatic({
     ur: "85 BPM (آرام دہ)",
     tr: "85 BPM (Rahat)",
     ar: "85 BPM (مريح)",
-    nl: "85 BPM (Ontspannen)"
+    nl: "85 BPM (Ontspannen)",
+    sv: "85\u00a0BPM (avspänt)"
   },
   "space.mixBpm95": {
     de: "95 BPM (Mittel)",
@@ -4591,7 +4943,8 @@ registerColocatedStatic({
     ur: "95 BPM (معتدل)",
     tr: "95 BPM (Orta)",
     ar: "95 BPM (معتدل)",
-    nl: "95 BPM (Gemiddeld)"
+    nl: "95 BPM (Gemiddeld)",
+    sv: "95\u00a0BPM (medel)"
   },
   "space.mixBpm110": {
     de: "110 BPM (Flott)",
@@ -4604,7 +4957,8 @@ registerColocatedStatic({
     ur: "110 BPM (تازہ دم)",
     tr: "110 BPM (Canlı)",
     ar: "110 BPM (نشيط)",
-    nl: "110 BPM (Vlot)"
+    nl: "110 BPM (Vlot)",
+    sv: "110\u00a0BPM (raskt)"
   },
   "space.mixBpm125": {
     de: "125 BPM (Sportlich)",
@@ -4617,7 +4971,8 @@ registerColocatedStatic({
     ur: "125 BPM (تیز)",
     tr: "125 BPM (Hızlı)",
     ar: "125 BPM (سريع)",
-    nl: "125 BPM (Energiek)"
+    nl: "125 BPM (Energiek)",
+    sv: "125\u00a0BPM (sportigt)"
   },
   "space.mixSaveBtn": {
     de: "Mix speichern",
@@ -4630,7 +4985,8 @@ registerColocatedStatic({
     ur: "مکس محفوظ کریں",
     tr: "Karışımı Kaydet",
     ar: "حفظ الخلطة",
-    nl: "Mix opslaan"
+    nl: "Mix opslaan",
+    sv: "Spara mix"
   },
   "space.mixCancelBtn": {
     de: "Abbrechen",
@@ -4643,7 +4999,8 @@ registerColocatedStatic({
     ur: "منسوخ کریں",
     tr: "İptal",
     ar: "إلغاء",
-    nl: "Annuleren"
+    nl: "Annuleren",
+    sv: "Avbryt"
   },
   "space.notationTitle": {
     de: "Musikalische Schreibweise",
@@ -4656,7 +5013,8 @@ registerColocatedStatic({
     ur: "موسیقی کی علامتی تحریر",
     tr: "Müzik Notasyonu",
     ar: "التدوين الموسيقي",
-    nl: "Muzikale notatie"
+    nl: "Muzikale notatie",
+    sv: "Musikaliskt skrivsätt"
   },
   "space.notationSub": {
     de: "Tonnamen und Beschriftungen in deinen Übungen.",
@@ -4669,7 +5027,8 @@ registerColocatedStatic({
     ur: "آپ کی مشقوں میں سروں کے نام اور لیبلز۔",
     tr: "Alıştırmalardaki nota adları ve etiketler.",
     ar: "أسماء النغمات والتسميات في تمارينك.",
-    nl: "Nootnamen en labels die in je oefeningen worden gebruikt."
+    nl: "Nootnamen en labels die in je oefeningen worden gebruikt.",
+    sv: "Notnamn och beteckningar som används i dina övningar."
   },
   "space.notationSystem": {
     de: "Notensystem",
@@ -4682,7 +5041,8 @@ registerColocatedStatic({
     ur: "سُروں کے ناموں کا نظام",
     tr: "Nota Adlandırma",
     ar: "تسمية النغمات",
-    nl: "Nootbenaming"
+    nl: "Nootbenaming",
+    sv: "Tonnamn"
   },
   "space.notationDe": {
     de: "Deutsch (H / B / Cis)",
@@ -4695,7 +5055,8 @@ registerColocatedStatic({
     ur: "جرمن نظام (H / B / Cis)",
     tr: "Alman Sistemi (H / B / Cis)",
     ar: "الألمانية (H / B / Cis)",
-    nl: "Duits (H / B / Cis)"
+    nl: "Duits (H / B / Cis)",
+    sv: "Tysk (H / B / Cis)"
   },
   "space.notationIntl": {
     de: "International (B / Bb / C#)",
@@ -4708,7 +5069,8 @@ registerColocatedStatic({
     ur: "عالمی نظام (B / Bb / C#)",
     tr: "Uluslararası (B / Bb / C#)",
     ar: "الدولية (B / Bb / C#)",
-    nl: "Internationaal (B / Bb / C#)"
+    nl: "Internationaal (B / Bb / C#)",
+    sv: "Internationell (B / Bb / C#)"
   },
   "space.intervalNotationSystem": {
     de: "Intervall-Namensgebung",
@@ -4721,7 +5083,8 @@ registerColocatedStatic({
     ur: "انٹرول کے مخففات",
     tr: "Aralık Adlandırma",
     ar: "اختصارات المسافات",
-    nl: "Intervalnaamgeving"
+    nl: "Intervalnaamgeving",
+    sv: "Intervallnamn"
   },
   "space.intervalNotationDe": {
     de: "Deutsch (P / G / k)",
@@ -4734,7 +5097,8 @@ registerColocatedStatic({
     ur: "جرمن نظام (P / G / k)",
     tr: "Alman Sistemi (P / G / k)",
     ar: "الألمانية (P / G / k)",
-    nl: "Duits (P / G / k)"
+    nl: "Duits (P / G / k)",
+    sv: "Tysk (P / G / k)"
   },
   "space.intervalNotationIntl": {
     de: "International (P / M / m)",
@@ -4747,7 +5111,8 @@ registerColocatedStatic({
     ur: "عالمی نظام (P / M / m)",
     tr: "Uluslararası (P / M / m)",
     ar: "الدولية (P / M / m)",
-    nl: "Internationaal (P / M / m)"
+    nl: "Internationaal (P / M / m)",
+    sv: "Internationell (P / M / m)"
   },
   "space.solfegeLabelSystem": {
     de: "Klaviatur-Beschriftung (Solfège & Melodie)",
@@ -4760,7 +5125,8 @@ registerColocatedStatic({
     ur: "کی بورڈ لیبلز (سولفیج اور دھنیں)",
     tr: "Klavye Etiketleri (Solfej ve Melodiler)",
     ar: "تسميات لوحة المفاتيح (الصولفيج والألحان)",
-    nl: "Klavierlabels (solfège & melodie)"
+    nl: "Klavierlabels (solfège & melodie)",
+    sv: "Etiketter på klaviaturen (solfège och melodi)"
   },
   "space.solfegeSyllables": {
     de: "Silben (Do – Ti)",
@@ -4773,7 +5139,8 @@ registerColocatedStatic({
     ur: "ہجّے (Do – Ti)",
     tr: "Heceler (Do – Ti)",
     ar: "المقاطع (Do – Ti)",
-    nl: "Lettergrepen (Do – Ti)"
+    nl: "Lettergrepen (Do – Ti)",
+    sv: "Stavelser (Do – Ti)"
   },
   "space.solfegeNumbers": {
     de: "Stufenzahlen (1 – 7)",
@@ -4786,7 +5153,8 @@ registerColocatedStatic({
     ur: "اسکیل درجات (1 – 7)",
     tr: "Gam Dereceleri (1 – 7)",
     ar: "درجات السلم (1 – 7)",
-    nl: "Toontrappen (1 – 7)"
+    nl: "Toontrappen (1 – 7)",
+    sv: "Skalsteg (1 – 7)"
   },
   "space.harmonyLabelSystem": {
     de: "Akkordbezeichnung (Kadenzen)",
@@ -4799,7 +5167,8 @@ registerColocatedStatic({
     ur: "کارڈ کی علامات (کیڈینسز)",
     tr: "Akor Gösterimi (Kadanslar)",
     ar: "تسمية التآلفات (القفلات)",
-    nl: "Akkoordaanduiding (Cadensen)"
+    nl: "Akkoordaanduiding (Cadensen)",
+    sv: "Ackordbeteckning (kadenser)"
   },
   "space.harmonyRoman": {
     de: "Stufen (I – IV – V)",
@@ -4812,7 +5181,8 @@ registerColocatedStatic({
     ur: "درجات (I – IV – V)",
     tr: "Dereceler (I – IV – V)",
     ar: "الدرجات (I – IV – V)",
-    nl: "Trappen (I – IV – V)"
+    nl: "Trappen (I – IV – V)",
+    sv: "Steg (I – IV – V)"
   },
   "space.harmonyFunctions": {
     de: "Funktionen (T – S – D)",
@@ -4825,7 +5195,8 @@ registerColocatedStatic({
     ur: "فنکشنز (T – S – D)",
     tr: "İşlevler (T – S – D)",
     ar: "الوظائف (T – S – D)",
-    nl: "Functies (T – S – D)"
+    nl: "Functies (T – S – D)",
+    sv: "Funktioner (T – S – D)"
   },
   "space.backupTitle": {
     de: "Lokal & Privat",
@@ -4838,7 +5209,8 @@ registerColocatedStatic({
     ur: "مقامی اور نجی",
     tr: "Yerel ve Gizli",
     ar: "محلي وخاص",
-    nl: "Lokaal & Privé"
+    nl: "Lokaal & Privé",
+    sv: "Lokalt och privat"
   },
   "space.backupInfoAria": {
     de: "Infos zu Lokal & Privat",
@@ -4851,7 +5223,8 @@ registerColocatedStatic({
     ur: "مقامی اور نجی کے بارے میں معلومات",
     tr: "Yerel ve Gizli hakkında bilgi",
     ar: "معلومات حول محلي وخاص",
-    nl: "Info over Lokaal & Privé"
+    nl: "Info over Lokaal & Privé",
+    sv: "Info om lokalt och privat"
   },
   "space.privacyInfoLocalTitle": {
     de: "100 % lokal auf deinem Gerät",
@@ -4864,7 +5237,8 @@ registerColocatedStatic({
     ur: "آپ کی ڈیوائس پر 100% مقامی",
     tr: "Cihazında %100 yerel",
     ar: "محلي بنسبة 100% على جهازك",
-    nl: "100 % lokaal op je apparaat"
+    nl: "100 % lokaal op je apparaat",
+    sv: "100\u00a0% lokalt på din enhet"
   },
   "space.privacyInfoLocalBody": {
     de: "Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
@@ -4877,7 +5251,8 @@ registerColocatedStatic({
     ur: "کوئی اکاؤنٹ نہیں، کوئی ذاتی سرور نہیں، کوئی ٹریکنگ نہیں — Lauscher آپ کا پروفائل، مشق کی پیش رفت اور ترتیبات مقامی طور پر آپ کی ڈیوائس پر محفوظ کرتا ہے (ڈیوائس بیک اپ یا شیئر کی گئی کاپیوں کے علاوہ)۔ مائیکروفون کی آواز صرف لائیو پرکھی جاتی ہے اور کبھی آڈیو کے طور پر محفوظ نہیں کی جاتی۔",
     tr: "Hesap yok, kendi sunucumuz yok, takip yok — Lauscher profilini, alıştırma ilerlemeni ve ayarlarını cihazında yerel olarak saklar (cihaz yedekleri veya paylaştığın yedekler hariç). Mikrofon girişi yalnızca canlı olarak analiz edilir ve asla ses olarak kaydedilmez.",
     ar: "بلا حساب وبلا خادم خاص وبلا تتبّع — يحفظ Lauscher ملفك الشخصي وتقدمك وإعداداتك محليًا على جهازك (باستثناء النسخ الاحتياطية للجهاز أو النسخ التي تشاركها). يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا كملف صوتي.",
-    nl: "Geen account, geen eigen server, geen tracking — Lauscher slaat je profiel, oefenvoortgang en instellingen lokaal op je apparaat op (apparaatback-ups of eigen back-ups uitgezonderd). Microfooninvoer wordt alleen live geanalyseerd en nooit als audio opgeslagen."
+    nl: "Geen account, geen eigen server, geen tracking — Lauscher slaat je profiel, oefenvoortgang en instellingen lokaal op je apparaat op (apparaatback-ups of eigen back-ups uitgezonderd). Microfooninvoer wordt alleen live geanalyseerd en nooit als audio opgeslagen.",
+    sv: "Inget konto, ingen egen server, ingen spårning. Lauscher sparar din profil, dina framsteg och dina inställningar lokalt på enheten (undantaget enhetens säkerhetskopior eller kopior du själv delar). Mikrofonen analyseras bara direkt och sparas aldrig som ljud."
   },
   "space.privacyInfoBackupTitle": {
     de: "Was „Profil sichern“ enthält",
@@ -4890,7 +5265,8 @@ registerColocatedStatic({
     ur: "„پروفائل محفوظ کریں“ میں کیا شامل ہے",
     tr: "„Profili Yedekle“ neleri içerir",
     ar: "ماذا يشمل «نسخ احتياطي للملف»",
-    nl: "Wat “Profiel back-uppen” bevat"
+    nl: "Wat “Profiel back-uppen” bevat",
+    sv: "Vad ”Säkerhetskopiera profil” innehåller"
   },
   "space.privacyInfoBackupBody": {
     de: "Eine unverschlüsselte Sicherungsdatei (.json) für den Gerätewechsel: Name & Instrumente, Übungsstand, Prüfungsverlauf, Meilensteine, eine gespeicherte Übungsstatistik, eigene Mixe, eigene Themes, Erinnerungen und Darstellung (ohne Eltern-PIN).",
@@ -4903,7 +5279,8 @@ registerColocatedStatic({
     ur: "ڈیوائس بدلنے کے لیے ایک غیر خفیہ کردہ بیک اپ فائل (.json): نام اور ساز، مشق کی پیش رفت، امتحانات کی تاریخ، سنگِ میل، محفوظ شدہ مشق کے اعداد و شمار، ذاتی مکس، ذاتی تھیمز، یاد دہانیاں اور ظاہری ترتیبات (والدین کے PIN کے بغیر)۔",
     tr: "Cihaz değiştirmek için şifrelenmemiş bir yedek dosyası (.json): ad ve enstrümanlar, alıştırma ilerlemesi, sınav geçmişi, dönüm noktaları, kayıtlı alıştırma istatistikleri, özel miksler, özel temalar, hatırlatıcılar ve görünüm (ebeveyn PIN’i hariç).",
     ar: "ملف نسخ احتياطي غير مشفّر (.json) للانتقال إلى جهاز آخر: الاسم والآلات، وتقدم التمارين، وسجل الاختبارات، والإنجازات، وأي إحصاءات تمرين محفوظة، والتوليفات الخاصة، والسمات المخصّصة، والتذكيرات، وإعدادات العرض (من دون رمز PIN للوالدين).",
-    nl: "Een onversleuteld back-upbestand (.json) voor als je van apparaat wisselt: naam & instrumenten, oefenvoortgang, examengeschiedenis, mijlpalen, opgeslagen oefenstatistieken, eigen mixen, eigen thema's, herinneringen en weergave-instellingen (zonder ouder-pincode)."
+    nl: "Een onversleuteld back-upbestand (.json) voor als je van apparaat wisselt: naam & instrumenten, oefenvoortgang, examengeschiedenis, mijlpalen, opgeslagen oefenstatistieken, eigen mixen, eigen thema's, herinneringen en weergave-instellingen (zonder ouder-pincode).",
+    sv: "En okrypterad säkerhetskopia (.json) för byte av enhet: namn och instrument, framsteg, provhistorik, milstolpar, eventuell sparad övningsstatistik, egna mixar, egna teman, påminnelser och visningsinställningar (utan föräldra-PIN)."
   },
   "space.privacyInfoTransferTitle": {
     de: "Gerätewechsel & Wiederherstellen",
@@ -4916,7 +5293,8 @@ registerColocatedStatic({
     ur: "ڈیوائس بدلنا اور بحالی",
     tr: "Cihaz değiştirme ve geri yükleme",
     ar: "الانتقال إلى جهاز جديد والاستعادة",
-    nl: "Apparaat wisselen & herstellen"
+    nl: "Apparaat wisselen & herstellen",
+    sv: "Byta enhet och återställa"
   },
   "space.privacyInfoTransferBody": {
     de: "Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein Profil und Lernstand sind sofort wieder da. Die Übungsstatistik bleibt dort ausgeschaltet, bis du sie einschaltest. Die Datei lässt sich direkt über „Teilen“ übertragen.",
@@ -4929,7 +5307,8 @@ registerColocatedStatic({
     ur: "نئی ڈیوائس پر Lauscher کھولیں اور „پروفائل لوڈ کریں“ پر ٹیپ کریں — آپ کا پروفائل اور سیکھنے کی پیش رفت فوراً واپس آ جائے گی۔ وہاں مشق کے اعداد و شمار اس وقت تک آف رہیں گے جب تک آپ انہیں آن نہ کریں۔ آپ فائل کو „شیئر کریں“ کے ذریعے براہِ راست منتقل کر سکتے ہیں۔",
     tr: "Yeni cihazında Lauscher’ı aç ve „Profil Yükle“ye dokun — profilin ve öğrenme ilerlemen anında geri gelir. Alıştırma istatistikleri sen açana kadar orada kapalı kalır. Dosyayı „Paylaş“ üzerinden doğrudan aktarabilirsin.",
     ar: "افتح Lauscher على جهازك الجديد واضغط على «استعادة ملف» — فيعود ملفك الشخصي وتقدمك في التعلم فورًا. وتبقى إحصاءات التمرين متوقفة هناك حتى تقوم بتفعيلها. يمكنك نقل الملف مباشرة عبر «مشاركة».",
-    nl: "Open Lauscher op het nieuwe apparaat en tik op “Profiel laden” — je profiel en leervoortgang zijn meteen weer terug. Oefenstatistieken blijven daar uitgeschakeld totdat je ze aanzet. Je kunt het bestand direct via “Delen” overzetten."
+    nl: "Open Lauscher op het nieuwe apparaat en tik op “Profiel laden” — je profiel en leervoortgang zijn meteen weer terug. Oefenstatistieken blijven daar uitgeschakeld totdat je ze aanzet. Je kunt het bestand direct via “Delen” overzetten.",
+    sv: "Öppna Lauscher på din nya enhet och tryck på ”Läs in profil”, så är din profil och dina framsteg tillbaka direkt. Övningsstatistiken är avstängd där tills du slår på den. Du kan föra över filen direkt via ”Dela”."
   },
   "space.privacyInfoTipTitle": {
     de: "Wann sich eine Sicherung lohnt",
@@ -4942,7 +5321,8 @@ registerColocatedStatic({
     ur: "بیک اپ کب خاص طور پر مفید ہے",
     tr: "Yedekleme ne zaman işe yarar",
     ar: "متى يُنصح بأخذ نسخة احتياطية",
-    nl: "Wanneer een back-up vooral handig is"
+    nl: "Wanneer een back-up vooral handig is",
+    sv: "När en säkerhetskopia lönar sig"
   },
   "space.privacyInfoTipBody": {
     de: "Vor einem Gerätewechsel, einer Neuinstallation oder dem Löschen von Browser-Daten. Im mobilen Safari empfiehlt sich eine gelegentliche Sicherung, da iOS ungenutzte Website-Daten nach 7 Tagen bereinigen kann.",
@@ -4955,7 +5335,8 @@ registerColocatedStatic({
     ur: "ڈیوائس بدلنے، ایپ دوبارہ انسٹال کرنے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے۔ موبائل Safari میں کبھی کبھار بیک اپ لینا بہتر ہے، کیونکہ iOS 7 دن تک نہ کھلنے والی ویب سائٹس کا ڈیٹا حذف کر سکتا ہے۔",
     tr: "Cihaz değiştirmeden, uygulamayı yeniden yüklemeden veya tarayıcı verilerini temizlemeden önce. Mobil Safari’de arada bir yedek alman önerilir; çünkü iOS 7 gün açılmayan site verilerini temizleyebilir.",
     ar: "قبل تغيير الجهاز أو إعادة تثبيت التطبيق أو مسح بيانات المتصفح. وفي Safari على الجوال يُنصح بأخذ نسخة من حين لآخر لأن iOS قد يحذف بيانات المواقع التي لم تُفتح لمدة 7 أيام.",
-    nl: "Voordat je van apparaat wisselt, de app opnieuw installeert of browsergegevens wist. In mobiele Safari is af en toe een back-up aan te raden, omdat iOS ongebruikte websitegegevens na 7 dagen kan wissen."
+    nl: "Voordat je van apparaat wisselt, de app opnieuw installeert of browsergegevens wist. In mobiele Safari is af en toe een back-up aan te raden, omdat iOS ongebruikte websitegegevens na 7 dagen kan wissen.",
+    sv: "Innan du byter enhet, installerar om appen eller rensar webbläsardata. I Safari på mobilen rekommenderas en säkerhetskopia då och då, eftersom iOS kan radera oanvända webbplatsdata efter 7\u00a0dagar."
   },
   "space.privacyInfoDoneBtn": {
     de: "Verstanden",
@@ -4968,7 +5349,8 @@ registerColocatedStatic({
     ur: "سمجھ گیا",
     tr: "Anladım",
     ar: "فهمت",
-    nl: "Begrepen"
+    nl: "Begrepen",
+    sv: "Okej"
   },
   "space.safariStorageHint": {
     de: "Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.",
@@ -4981,7 +5363,8 @@ registerColocatedStatic({
     ur: "Safari کے لیے نوٹ: iOS اُن ویب سائٹس کا مقامی ڈیٹا حذف کر دیتا ہے جو 7 دن سے نہیں کھولی گئیں۔ وقتاً فوقتاً اپنا پروفائل محفوظ کریں۔ ہوم اسکرین پر ایپ کے طور پر („شیئر ← ہوم اسکرین میں شامل کریں“) ڈیٹا محفوظ رہتا ہے – لیکن یہ اپنی الگ اسٹوریج سے شروع ہوتی ہے، اس لیے پہلے پروفائل محفوظ کریں اور وہاں لوڈ کریں۔",
     tr: "Safari için not: iOS, 7 gündür açılmayan web sitelerinin yerel verilerini siler. Profilini arada bir yedekle. Ana ekranda uygulama olarak („Paylaş → Ana Ekrana Ekle”) veriler korunur – ancak kendi depolamasıyla başlar; önce profilini yedekle ve orada yükle.",
     ar: "ملاحظة لـ Safari: يحذف iOS البيانات المحلية للمواقع التي لم تُفتح منذ 7 أيام. احفظ نسخة من ملفك الشخصي من حين لآخر. كتطبيق على الشاشة الرئيسية («مشاركة ← إضافة إلى الشاشة الرئيسية») تبقى البيانات محفوظة، لكنه يبدأ بتخزين خاص به، لذا احفظ ملفك الشخصي أولًا ثم حمّله هناك.",
-    nl: "Tip voor Safari: iOS verwijdert lokale gegevens van websites die 7 dagen niet zijn geopend. Maak af en toe een back-up van je profiel. Als app op je beginscherm (“Delen → Zet op beginscherm”) blijven de gegevens bewaard – maar die start met eigen opslag, dus maak eerst een back-up van je profiel en laad die daar."
+    nl: "Tip voor Safari: iOS verwijdert lokale gegevens van websites die 7 dagen niet zijn geopend. Maak af en toe een back-up van je profiel. Als app op je beginscherm (“Delen → Zet op beginscherm”) blijven de gegevens bewaard – maar die start met eigen opslag, dus maak eerst een back-up van je profiel en laad die daar.",
+    sv: "Info för Safari: iOS raderar lokala data för webbplatser som inte har öppnats på 7 dagar. Säkerhetskopiera din profil då och då. Som app på hemskärmen (”Dela → Lägg till på hemskärmen”) finns dina data kvar, men den börjar med ett eget lagringsutrymme. Säkerhetskopiera därför profilen först och läs in den där."
   },
   "space.backupDisclosureSummary": {
     de: "Datensicherung & Profil zurücksetzen",
@@ -4994,7 +5377,8 @@ registerColocatedStatic({
     ur: "بیک اپ اور پروفائل ری سیٹ",
     tr: "Profili Yedekle ve Sıfırla",
     ar: "النسخ الاحتياطي وإعادة ضبط الملف الشخصي",
-    nl: "Back-up & profiel resetten"
+    nl: "Back-up & profiel resetten",
+    sv: "Säkerhetskopiering och återställning av profil"
   },
   "space.backupSub": {
     de: "Kein Server, kein Tracking – deine Vorlieben & Prüfungen bleiben lokal und lassen sich als Datei sichern.",
@@ -5007,7 +5391,8 @@ registerColocatedStatic({
     ur: "کوئی سرور نہیں، کوئی ٹریکنگ نہیں — آپ کی ترجیحات اور امتحان کا ریکارڈ مقامی طور پر محفوظ رہتا ہے اور فائل کے طور پر محفوظ کیا جا سکتا ہے۔",
     tr: "Sunucu yok, takip yok — tercihlerin ve sınav geçmişin yerel olarak saklanır ve dosya olarak yedeklenebilir.",
     ar: "لا خوادم ولا تتبّع — تبقى تفضيلاتك وسجلّ اختباراتك محليًا ويمكن حفظها في ملف.",
-    nl: "Geen server, geen tracking – je voorkeuren en examens blijven lokaal en je kunt ze als bestand opslaan."
+    nl: "Geen server, geen tracking – je voorkeuren en examens blijven lokaal en je kunt ze als bestand opslaan.",
+    sv: "Ingen server, ingen spårning. Dina inställningar och din provhistorik stannar lokalt och kan sparas som en fil."
   },
   "space.exportBtn": {
     de: "Profil sichern",
@@ -5020,7 +5405,8 @@ registerColocatedStatic({
     ur: "پروفائل محفوظ کریں",
     tr: "Profili Yedekle",
     ar: "نسخ احتياطي للملف",
-    nl: "Profiel back-uppen"
+    nl: "Profiel back-uppen",
+    sv: "Säkerhetskopiera profil"
   },
   "space.backupContents": {
     de: "„Profil sichern“ speichert alles für einen Gerätewechsel in einer Datei: Profil, Übungsstand, Prüfungsverlauf, Meilensteine und Darstellung.",
@@ -5033,7 +5419,8 @@ registerColocatedStatic({
     ur: "„پروفائل محفوظ کریں“ ڈیوائس بدلنے کے لیے سب کچھ ایک فائل میں محفوظ کرتا ہے: پروفائل، مشق کی پیش رفت، امتحانات کی تاریخ، سنگِ میل اور ظاہری ترتیبات۔",
     tr: "„Profili Yedekle“ cihaz değiştirmek için gereken her şeyi tek bir dosyaya kaydeder: profil, alıştırma ilerlemesi, sınav geçmişi, dönüm noktaları ve görünüm.",
     ar: "«نسخ احتياطي للملف» يحفظ كل ما تحتاجه لتغيير الجهاز في ملف واحد: الملف الشخصي وتقدم التمارين وسجل الاختبارات والإنجازات وإعدادات العرض.",
-    nl: "“Profiel back-uppen” slaat alles voor een apparaatwissel op in één bestand: profiel, oefenvoortgang, examengeschiedenis, mijlpalen en weergave."
+    nl: "“Profiel back-uppen” slaat alles voor een apparaatwissel op in één bestand: profiel, oefenvoortgang, examengeschiedenis, mijlpalen en weergave.",
+    sv: "”Säkerhetskopiera profil” sparar allt du behöver för att byta enhet i en fil: profil, framsteg, provhistorik, milstolpar och visningsinställningar."
   },
   "space.exportChooseHint": {
     de: "Wie möchtest du dein Profil sichern?",
@@ -5046,7 +5433,8 @@ registerColocatedStatic({
     ur: "آپ اپنا پروفائل کیسے محفوظ کرنا چاہتے ہیں؟",
     tr: "Profilini nasıl yedeklemek istersin?",
     ar: "كيف ترغب في حفظ نسخة احتياطية من ملفك؟",
-    nl: "Hoe wil je je profiel back-uppen?"
+    nl: "Hoe wil je je profiel back-uppen?",
+    sv: "Hur vill du säkerhetskopiera din profil?"
   },
   "space.exportSaveLocalBtn": {
     de: "Auf Gerät speichern",
@@ -5059,7 +5447,8 @@ registerColocatedStatic({
     ur: "آلے پر محفوظ کریں",
     tr: "Cihaza Kaydet",
     ar: "حفظ على الجهاز",
-    nl: "Opslaan op apparaat"
+    nl: "Opslaan op apparaat",
+    sv: "Spara på enheten"
   },
   "space.exportShareBtn": {
     de: "Teilen …",
@@ -5072,7 +5461,8 @@ registerColocatedStatic({
     ur: "شیئر کریں …",
     tr: "Paylaş …",
     ar: "مشاركة …",
-    nl: "Delen …"
+    nl: "Delen …",
+    sv: "Dela\u00a0…"
   },
   "space.importBtn": {
     de: "Profil laden",
@@ -5085,7 +5475,8 @@ registerColocatedStatic({
     ur: "پروفائل لوڈ کریں",
     tr: "Profili İçe Aktar",
     ar: "استيراد ملف",
-    nl: "Profiel laden"
+    nl: "Profiel laden",
+    sv: "Läs in profil"
   },
   "profileImport.heading": {
     de: "Profil laden?",
@@ -5098,7 +5489,8 @@ registerColocatedStatic({
     ur: "پروفائل لوڈ کریں؟",
     tr: "Profil yüklensin mi?",
     ar: "تحميل الملف الشخصي؟",
-    nl: "Profiel laden?"
+    nl: "Profiel laden?",
+    sv: "Läsa in profilen?"
   },
   "profileImport.introWelcome": {
     de: "Lauscher übernimmt diese Sicherung mit Übungsstand, Prüfungen und Meilensteinen – die Einrichtung entfällt.",
@@ -5111,7 +5503,8 @@ registerColocatedStatic({
     ur: "Lauscher یہ بیک اپ مشق کی پیش رفت، امتحانات اور سنگِ میل سمیت لے لے گا – سیٹ اپ کی ضرورت نہیں۔",
     tr: "Lauscher bu yedeği çalışma ilerlemen, sınavların ve kilometre taşlarınla birlikte alır – kurulum gerekmez.",
     ar: "يستعيد Lauscher هذه النسخة مع تقدّم التمرين والاختبارات والإنجازات – دون الحاجة إلى إعداد.",
-    nl: "Lauscher neemt deze back-up over met je oefenvoortgang, examens en mijlpalen – instellen is niet nodig."
+    nl: "Lauscher neemt deze back-up over met je oefenvoortgang, examens en mijlpalen – instellen is niet nodig.",
+    sv: "Lauscher tar över säkerhetskopian med dina framsteg, prov och milstolpar – ingen konfigurering behövs."
   },
   "profileImport.intro": {
     de: "Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.",
@@ -5124,7 +5517,8 @@ registerColocatedStatic({
     ur: "بیک اپ اس ڈیوائس پر آپ کا موجودہ پروفائل بدل دے گا – مشق کی پیش رفت، امتحانات اور سنگِ میل سمیت۔",
     tr: "Yedek, bu cihazdaki mevcut profilinin yerini alır – çalışma ilerlemen, sınavların ve kilometre taşlarınla birlikte.",
     ar: "ستحلّ النسخة الاحتياطية محلّ ملفك الحالي على هذا الجهاز – مع تقدّم التمرين والاختبارات والإنجازات.",
-    nl: "De back-up vervangt je huidige profiel op dit apparaat – inclusief oefenvoortgang, examens en mijlpalen."
+    nl: "De back-up vervangt je huidige profiel op dit apparaat – inclusief oefenvoortgang, examens en mijlpalen.",
+    sv: "Säkerhetskopian ersätter din nuvarande profil på den här enheten – inklusive framsteg, prov och milstolpar."
   },
   "profileImport.dateLabel": {
     de: "Gesichert am",
@@ -5137,7 +5531,8 @@ registerColocatedStatic({
     ur: "محفوظ کیا گیا",
     tr: "Kaydedilme",
     ar: "تاريخ الحفظ",
-    nl: "Opgeslagen op"
+    nl: "Opgeslagen op",
+    sv: "Sparad den"
   },
   "profileImport.examsLabel": {
     de: "Prüfungen",
@@ -5150,7 +5545,8 @@ registerColocatedStatic({
     ur: "امتحانات",
     tr: "Sınavlar",
     ar: "الاختبارات",
-    nl: "Examens"
+    nl: "Examens",
+    sv: "Prov"
   },
   "profileImport.milestonesLabel": {
     de: "Meilensteine",
@@ -5163,7 +5559,8 @@ registerColocatedStatic({
     ur: "سنگِ میل",
     tr: "Kilometre taşları",
     ar: "الإنجازات",
-    nl: "Mijlpalen"
+    nl: "Mijlpalen",
+    sv: "Milstolpar"
   },
   "profileImport.newerHint": {
     de: "Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.",
@@ -5176,7 +5573,8 @@ registerColocatedStatic({
     ur: "یہ بیک اپ Lauscher کے نئے ورژن سے ہے۔ جو چیزیں یہ ورژن ابھی نہیں جانتا، وہ شامل نہیں ہوں گی۔",
     tr: "Bu yedek, Lauscher’ın daha yeni bir sürümünden geliyor. Bu sürümün henüz tanımadığı şeyler aktarılmaz.",
     ar: "هذه النسخة الاحتياطية من إصدار أحدث من Lauscher. ما لا يعرفه هذا الإصدار بعد لن يُنقل.",
-    nl: "Deze back-up komt uit een nieuwere versie van Lauscher. Wat deze versie nog niet kent, wordt overgeslagen."
+    nl: "Deze back-up komt uit een nieuwere versie van Lauscher. Wat deze versie nog niet kent, wordt overgeslagen.",
+    sv: "Säkerhetskopian kommer från en nyare version av Lauscher. Det som den här versionen inte känner till hoppas över."
   },
   "profileImport.tip": {
     de: "Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.",
@@ -5189,7 +5587,8 @@ registerColocatedStatic({
     ur: "مشورہ: اگر آپ موجودہ پروفائل رکھنا چاہتے ہیں تو پہلے اسے محفوظ کر لیں۔",
     tr: "İpucu: Mevcut profilini korumak istiyorsan önce onu yedekle.",
     ar: "نصيحة: احفظ ملفك الحالي أولاً إن أردت الاحتفاظ به.",
-    nl: "Tip: Maak eerst een back-up van je huidige profiel als je het wilt bewaren."
+    nl: "Tip: Maak eerst een back-up van je huidige profiel als je het wilt bewaren.",
+    sv: "Tips: Säkerhetskopiera din nuvarande profil först om du vill behålla den."
   },
   "profileImport.cancelBtn": {
     de: "Abbrechen",
@@ -5202,7 +5601,8 @@ registerColocatedStatic({
     ur: "منسوخ کریں",
     tr: "Vazgeç",
     ar: "إلغاء",
-    nl: "Annuleren"
+    nl: "Annuleren",
+    sv: "Avbryt"
   },
   "profileImport.confirmBtn": {
     de: "Laden & ersetzen",
@@ -5215,7 +5615,8 @@ registerColocatedStatic({
     ur: "لوڈ کریں اور بدلیں",
     tr: "Yükle ve değiştir",
     ar: "تحميل واستبدال",
-    nl: "Laden & vervangen"
+    nl: "Laden & vervangen",
+    sv: "Läs in och ersätt"
   },
   "space.resetBtn": {
     de: "Profil zurücksetzen",
@@ -5228,7 +5629,8 @@ registerColocatedStatic({
     ur: "پروفائل ری سیٹ",
     tr: "Profili Sıfırla",
     ar: "إعادة ضبط الملف الشخصي",
-    nl: "Profiel resetten"
+    nl: "Profiel resetten",
+    sv: "Återställ profil"
   },
   "space.appResetBtn": {
     de: "App-Reset",
@@ -5241,7 +5643,8 @@ registerColocatedStatic({
     ur: "ایپ ری سیٹ",
     tr: "Uygulamayı Sıfırla",
     ar: "إعادة ضبط التطبيق",
-    nl: "App-reset"
+    nl: "App-reset",
+    sv: "Återställning av appen"
   },
   "space.examHistoryTitle": {
     de: "Prüfungsverlauf",
@@ -5254,7 +5657,8 @@ registerColocatedStatic({
     ur: "امتحان کا ریکارڈ",
     tr: "Sınav Geçmişi",
     ar: "سجلّ الاختبارات",
-    nl: "Examengeschiedenis"
+    nl: "Examengeschiedenis",
+    sv: "Provhistorik"
   },
   "space.examHistorySub": {
     de: "Deine abgeschlossenen Kategorie-Prüfungen & Bestwerte (lokal auf deinem Gerät).",
@@ -5267,7 +5671,8 @@ registerColocatedStatic({
     ur: "آپ کے مکمل کردہ زمرہ امتحانات اور بہترین نتائج (صرف آپ کے آلے پر محفوظ)۔",
     tr: "Tamamladığın kategori sınavların ve en iyi sonuçların (cihazında yerel olarak saklanır).",
     ar: "اختبارات الفئات المكتملة وأفضل نتائجك (محفوظة محليًا على جهازك).",
-    nl: "Je voltooide categorie-examens en persoonlijke records (lokaal op je apparaat)."
+    nl: "Je voltooide categorie-examens en persoonlijke records (lokaal op je apparaat).",
+    sv: "Dina genomförda kategoriprov och personliga rekord (sparas lokalt på din enhet)."
   },
   "space.achievementsTitle": {
     de: "Meilensteine",
@@ -5280,7 +5685,8 @@ registerColocatedStatic({
     ur: "سنگِ میل",
     tr: "Dönüm Noktaları",
     ar: "الإنجازات",
-    nl: "Mijlpalen"
+    nl: "Mijlpalen",
+    sv: "Milstolpar"
   },
   "space.achievementsSub": {
     de: "Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.",
@@ -5293,7 +5699,8 @@ registerColocatedStatic({
     ur: "موسیقی کی چھوٹی یادگاریں — 100% مقامی، بغیر کسی دباؤ کے اور کسی بھی وقت بند کی جا سکتی ہیں۔",
     tr: "Sakin müzikal hatıralar — %100 yerel, sıfır baskı ve istediğin zaman açılıp kapatılabilir.",
     ar: "تذكارات موسيقية لطيفة — محلية 100%، بلا ضغط، ويمكن إخفاؤها في أي وقت.",
-    nl: "Kleine muzikale herinneringen – 100% lokaal, zonder druk en altijd uit te schakelen."
+    nl: "Kleine muzikale herinneringen – 100% lokaal, zonder druk en altijd uit te schakelen.",
+    sv: "Fina musikaliska minnen. Helt lokalt, utan press och kan stängas av när som helst."
   },
   "space.achievementsToggleAria": {
     de: "Meilensteine anzeigen",
@@ -5306,7 +5713,8 @@ registerColocatedStatic({
     ur: "سنگِ میل دکھائیں",
     tr: "Dönüm noktalarını göster",
     ar: "إظهار الإنجازات",
-    nl: "Mijlpalen tonen"
+    nl: "Mijlpalen tonen",
+    sv: "Visa milstolpar"
   },
   "space.examHistoryClear": {
     de: "Verlauf löschen",
@@ -5319,7 +5727,8 @@ registerColocatedStatic({
     ur: "ریکارڈ صاف کریں",
     tr: "Geçmişi Temizle",
     ar: "مسح السجلّ",
-    nl: "Geschiedenis wissen"
+    nl: "Geschiedenis wissen",
+    sv: "Radera historik"
   },
   "space.examHistoryConfirmTitle": {
     de: "Prüfungsverlauf wirklich löschen?",
@@ -5332,7 +5741,8 @@ registerColocatedStatic({
     ur: "کیا واقعی امتحانی ریکارڈ حذف کرنا ہے؟",
     tr: "Sınav geçmişi silinsin mi?",
     ar: "حذف سجلّ الاختبارات؟",
-    nl: "Examengeschiedenis echt verwijderen?"
+    nl: "Examengeschiedenis echt verwijderen?",
+    sv: "Vill du radera provhistoriken?"
   },
   "space.examHistoryConfirmSub": {
     de: "Alle gespeicherten Prüfungsergebnisse und Bestwerte werden dauerhaft entfernt.",
@@ -5345,7 +5755,8 @@ registerColocatedStatic({
     ur: "تمام محفوظ امتحانی نتائج اور بہترین اسکور مستقل طور پر حذف ہو جائیں گے۔",
     tr: "Kayıtlı tüm sınav sonuçları ve en iyi dereceler kalıcı olarak silinecek.",
     ar: "سيتم حذف جميع نتائج الاختبارات المحفوظة وأفضل الأرقام نهائيًا.",
-    nl: "Alle opgeslagen examenresultaten en persoonlijke records worden definitief verwijderd."
+    nl: "Alle opgeslagen examenresultaten en persoonlijke records worden definitief verwijderd.",
+    sv: "Alla sparade provresultat och personliga rekord tas bort permanent."
   },
   "space.examHistoryConfirmBtn": {
     de: "Endgültig löschen",
@@ -5358,7 +5769,8 @@ registerColocatedStatic({
     ur: "مستقل طور پر حذف کریں",
     tr: "Kalıcı Olarak Sil",
     ar: "حذف نهائي",
-    nl: "Definitief verwijderen"
+    nl: "Definitief verwijderen",
+    sv: "Radera permanent"
   },
   "space.examHistoryCancelBtn": {
     de: "Abbrechen",
@@ -5371,7 +5783,8 @@ registerColocatedStatic({
     ur: "منسوخ کریں",
     tr: "İptal",
     ar: "إلغاء",
-    nl: "Annuleren"
+    nl: "Annuleren",
+    sv: "Avbryt"
   },
   "ex.keyBtnTitle": {
     de: "Tonart-Modus wählen",
@@ -5384,7 +5797,8 @@ registerColocatedStatic({
     ur: "کلید کا موڈ منتخب کریں",
     tr: "Ton modunu seç",
     ar: "اختر وضع المقام",
-    nl: "Toonsoortmodus kiezen"
+    nl: "Toonsoortmodus kiezen",
+    sv: "Välj tonartsläge"
   },
   "ex.notationKeyBtnTitle": {
     de: "Tonart & Generalvorzeichen fürs Notenlesen wählen",
@@ -5397,7 +5811,8 @@ registerColocatedStatic({
     ur: "اسٹاف ریڈنگ کے لیے کلید اور کی سگنیچر منتخب کریں",
     tr: "Deşifre için ton donanımını seç",
     ar: "اختر دليل المقام لقراءة النوتة",
-    nl: "Toonsoort & vaste voortekens voor notenlezen kiezen"
+    nl: "Toonsoort & vaste voortekens voor notenlezen kiezen",
+    sv: "Välj tonart för notläsning"
   },
   "ex.notationPaceBtnTitle": {
     de: "Tempo für den Nur-Hören-Modus wählen",
@@ -5410,7 +5825,8 @@ registerColocatedStatic({
     ur: "صرف سنیں موڈ کے لیے رفتار منتخب کریں",
     tr: "Sadece Dinle modu için hızı seç",
     ar: "اختر السرعة لوضع الاستماع فقط",
-    nl: "Tempo voor de alleen-luisteren-modus kiezen"
+    nl: "Tempo voor de alleen-luisteren-modus kiezen",
+    sv: "Välj tempo för Bara lyssna"
   },
   "ex.paceSlowEdge": {
     de: "Langsam",
@@ -5423,7 +5839,8 @@ registerColocatedStatic({
     ur: "آہستہ",
     tr: "Yavaş",
     ar: "بطيء",
-    nl: "Langzaam"
+    nl: "Langzaam",
+    sv: "Långsamt"
   },
   "ex.paceFastEdge": {
     de: "Schnell",
@@ -5436,7 +5853,8 @@ registerColocatedStatic({
     ur: "تیز",
     tr: "Hızlı",
     ar: "سريع",
-    nl: "Snel"
+    nl: "Snel",
+    sv: "Snabbt"
   },
   "ex.notationPaceSliderAria": {
     de: "Tempo von langsam bis schnell",
@@ -5449,7 +5867,8 @@ registerColocatedStatic({
     ur: "آہستہ سے تیز تک رفتار",
     tr: "Yavaştan hızlıya tempo ayarı",
     ar: "السرعة من بطيء إلى سريع",
-    nl: "Tempo van langzaam naar snel"
+    nl: "Tempo van langzaam naar snel",
+    sv: "Tempo från långsamt till snabbt"
   },
   "ex.timeSigBtnTitle": {
     de: "Taktart wählen",
@@ -5462,7 +5881,8 @@ registerColocatedStatic({
     ur: "ٹائم سگنیچر (تال) منتخب کریں",
     tr: "Ölçü birimini seç",
     ar: "اختر الوزن الإيقاعي",
-    nl: "Maatsoort kiezen"
+    nl: "Maatsoort kiezen",
+    sv: "Välj taktart"
   },
   "ex.melodyPulseTitle": {
     de: "Metrum-Puls während der Melodie ein-/ausschalten",
@@ -5475,7 +5895,8 @@ registerColocatedStatic({
     ur: "دھن کے دوران نبض (Pulse) آن/آف کریں",
     tr: "Melodi sırasında vuruş nabzını aç/kapat",
     ar: "تبديل نبض الإيقاع أثناء اللحن",
-    nl: "Maatpuls tijdens de melodie in-/uitschakelen"
+    nl: "Maatpuls tijdens de melodie in-/uitschakelen",
+    sv: "Slå på eller av taktpuls under melodin"
   },
   "ex.bpmBtnTitle": {
     de: "Tempo-Schieberegler öffnen",
@@ -5488,7 +5909,8 @@ registerColocatedStatic({
     ur: "ٹیمپو سلائیڈر کھولیں",
     tr: "Tempo sürgüsünü aç",
     ar: "فتح شريط سرعة الإيقاع",
-    nl: "Temposchuifregelaar openen"
+    nl: "Temposchuifregelaar openen",
+    sv: "Öppna temporeglaget"
   },
   "ex.tempoLabel": {
     de: "Tempo:",
@@ -5501,7 +5923,8 @@ registerColocatedStatic({
     ur: "ٹیمپو:",
     tr: "Tempo:",
     ar: "السرعة:",
-    nl: "Tempo:"
+    nl: "Tempo:",
+    sv: "Tempo:"
   },
   "ex.random": {
     de: "Zufall",
@@ -5514,7 +5937,8 @@ registerColocatedStatic({
     ur: "بے ترتیب",
     tr: "Rastgele",
     ar: "عشوائي",
-    nl: "Willekeurig"
+    nl: "Willekeurig",
+    sv: "Slump"
   },
   "ex.keyLabel": {
     de: "Tonart:",
@@ -5527,7 +5951,8 @@ registerColocatedStatic({
     ur: "کلید:",
     tr: "Ton:",
     ar: "المقام:",
-    nl: "Toonsoort:"
+    nl: "Toonsoort:",
+    sv: "Tonart:"
   },
   "ex.keyFixed": {
     de: "Fest auf C",
@@ -5540,7 +5965,8 @@ registerColocatedStatic({
     ur: "C پر مقرر",
     tr: "Sabit Do",
     ar: "ثابت على C",
-    nl: "Vast op C"
+    nl: "Vast op C",
+    sv: "Fast på C"
   },
   "ex.keyEasy": {
     de: "Leichte (G, F, D, B)",
@@ -5553,7 +5979,8 @@ registerColocatedStatic({
     ur: "آسان کلیدیں (G, F, D, Bb)",
     tr: "Kolay Tonlar (Sol, Fa, Re, Si♭)",
     ar: "مقامات سهلة (G, F, D, Bb)",
-    nl: "Makkelijke (G, F, D, Bes)"
+    nl: "Makkelijke (G, F, D, Bes)",
+    sv: "Lätta (G, F, D, B)"
   },
   "ex.keyAll": {
     de: "Alle 12 (Zufall)",
@@ -5566,7 +5993,8 @@ registerColocatedStatic({
     ur: "تمام 12 (بے ترتیب)",
     tr: "12 Tonun Tümü (Rastgele)",
     ar: "جميع الـ 12 (عشوائي)",
-    nl: "Alle 12 (Willekeurig)"
+    nl: "Alle 12 (Willekeurig)",
+    sv: "Alla 12 (slump)"
   },
   "ex.timeSigLabel": {
     de: "Taktart:",
@@ -5579,7 +6007,8 @@ registerColocatedStatic({
     ur: "ٹائم سگنیچر:",
     tr: "Ölçü:",
     ar: "الوزن:",
-    nl: "Maatsoort:"
+    nl: "Maatsoort:",
+    sv: "Taktart:"
   },
   "ex.waltz34": {
     de: "3/4 Walzer",
@@ -5592,7 +6021,8 @@ registerColocatedStatic({
     ur: "3/4 والٹز",
     tr: "3/4 Vals",
     ar: "3/4 فالس",
-    nl: "3/4 Wals"
+    nl: "3/4 Wals",
+    sv: "3/4 vals"
   },
   "ex.diagChosen": {
     de: "Deine Wahl",
@@ -5605,7 +6035,8 @@ registerColocatedStatic({
     ur: "آپ کا انتخاب",
     tr: "Senin seçimin",
     ar: "اختيارك",
-    nl: "Jouw keuze"
+    nl: "Jouw keuze",
+    sv: "Ditt val"
   },
   "ex.diagTarget": {
     de: "Gesucht",
@@ -5618,7 +6049,8 @@ registerColocatedStatic({
     ur: "مطلوب",
     tr: "Aranan",
     ar: "المطلوب",
-    nl: "Gezocht"
+    nl: "Gezocht",
+    sv: "Rätt svar"
   },
   "ex.diagBass": {
     de: "Grundton",
@@ -5631,7 +6063,8 @@ registerColocatedStatic({
     ur: "باس / بنیادی سُر",
     tr: "Bas / Kök Ses",
     ar: "الباص / الأساس",
-    nl: "Grondtoon"
+    nl: "Grondtoon",
+    sv: "Grundton"
   },
   "ex.solfegeKeyTitle": {
     de: "Aktuelle Tonart (Tippen für Tonika-Akkord)",
@@ -5644,7 +6077,8 @@ registerColocatedStatic({
     ur: "موجودہ کلید (ٹانک کارڈ کے لیے ٹیپ کریں)",
     tr: "Mevcut ton (tonik akoru için dokun)",
     ar: "المقام الحالي (اضغط لسماع تآلف القرار)",
-    nl: "Huidige toonsoort (tik voor tonica-akkoord)"
+    nl: "Huidige toonsoort (tik voor tonica-akkoord)",
+    sv: "Aktuell tonart (tryck för tonikaackord)"
   },
   "ex.tonicBtnTitle": {
     de: "Tonika anspielen",
@@ -5657,7 +6091,8 @@ registerColocatedStatic({
     ur: "ٹانک / بنیادی سُر بجائیں",
     tr: "Toniği / kök sesi çal",
     ar: "عزف درجة القرار / الأساس",
-    nl: "Tonica afspelen"
+    nl: "Tonica afspelen",
+    sv: "Spela tonikan"
   },
   "ex.tonicRefDefault": {
     de: "Tonika (I)",
@@ -5670,7 +6105,8 @@ registerColocatedStatic({
     ur: "ٹانک (I)",
     tr: "Tonik (I)",
     ar: "القرار (I)",
-    nl: "Tonica (I)"
+    nl: "Tonica (I)",
+    sv: "Tonika (I)"
   },
   "ex.repeatToneTitle": {
     de: "Gerade abgefragten Ton nochmal abspielen",
@@ -5683,7 +6119,8 @@ registerColocatedStatic({
     ur: "موجودہ مطلوبہ سُر دوبارہ سنیں",
     tr: "Hedef sesi tekrarla",
     ar: "إعادة تشغيل النغمة المطلوبة",
-    nl: "Huidige doeltoon opnieuw afspelen"
+    nl: "Huidige doeltoon opnieuw afspelen",
+    sv: "Spela den efterfrågade tonen igen"
   },
   "ex.repeatTone": {
     de: "Ton nochmal",
@@ -5696,7 +6133,8 @@ registerColocatedStatic({
     ur: "سُر دوبارہ سنیں",
     tr: "Sesi Tekrarla",
     ar: "إعادة النغمة",
-    nl: "Toon opnieuw"
+    nl: "Toon opnieuw",
+    sv: "Tonen igen"
   },
   "ex.dronePadVol": {
     de: "Grundton-Fläche",
@@ -5709,7 +6147,8 @@ registerColocatedStatic({
     ur: "بنیادی پیڈ",
     tr: "Kök Ses Pedi",
     ar: "وسادة الأساس المستمرّة",
-    nl: "Grondtoon-pad"
+    nl: "Grondtoon-pad",
+    sv: "Grundtonsmatta"
   },
   "ex.dronePadVolAria": {
     de: "Lautstärke der Grundton-Fläche",
@@ -5722,7 +6161,8 @@ registerColocatedStatic({
     ur: "بنیادی پیڈ کی آواز",
     tr: "Kök ses pedi ses düzeyi",
     ar: "مستوى صوت وسادة الأساس",
-    nl: "Volume grondtoon-pad"
+    nl: "Volume grondtoon-pad",
+    sv: "Volym för grundtonsmattan"
   },
   "ex.droneToneVol": {
     de: "Intervall",
@@ -5735,7 +6175,8 @@ registerColocatedStatic({
     ur: "انٹرول",
     tr: "Aralık",
     ar: "المسافة",
-    nl: "Interval"
+    nl: "Interval",
+    sv: "Intervall"
   },
   "ex.droneToneVolAria": {
     de: "Lautstärke des Intervalls",
@@ -5748,7 +6189,8 @@ registerColocatedStatic({
     ur: "انٹرول کی آواز",
     tr: "Aralık ses düzeyi",
     ar: "مستوى صوت المسافة",
-    nl: "Volume interval"
+    nl: "Volume interval",
+    sv: "Volym för intervallet"
   },
   "ex.answerSoundOn": {
     de: "Notenton: An",
@@ -5761,7 +6203,8 @@ registerColocatedStatic({
     ur: "نوٹ آواز: آن",
     tr: "Nota Sesi: Açık",
     ar: "صوت النغمة: مفعّل",
-    nl: "Nootgeluid: Aan"
+    nl: "Nootgeluid: Aan",
+    sv: "Notljud: på"
   },
   "ex.answerSoundTitle": {
     de: "Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)",
@@ -5774,7 +6217,8 @@ registerColocatedStatic({
     ur: "صحیح جواب پر نوٹ کی آواز آن/آف کریں (آف = خاموشی سے اگلے نوٹ پر جائیں)",
     tr: "Doğru nota sesinin çalınmasını aç/kapat (Kapalı = sessizce sonraki notaya geç)",
     ar: "تبديل تشغيل صوت النغمة الصحيحة (إيقاف = الانتقال بصمت للنغمة التالية)",
-    nl: "Afspelen van de juiste noot aan-/uitzetten (Uit = stil door naar de volgende noot)"
+    nl: "Afspelen van de juiste noot aan-/uitzetten (Uit = stil door naar de volgende noot)",
+    sv: "Slå på eller av ljudet för rätt ton (av = tyst vidare till nästa not)"
   },
   "ex.listenOnly": {
     de: "Nur hören",
@@ -5787,7 +6231,8 @@ registerColocatedStatic({
     ur: "صرف سنیں",
     tr: "Sadece Dinle",
     ar: "استماع فقط",
-    nl: "Alleen luisteren"
+    nl: "Alleen luisteren",
+    sv: "Bara lyssna"
   },
   "ex.listenOnlyTitle": {
     de: "Nur-Hören-Modus ein-/ausschalten",
@@ -5800,7 +6245,8 @@ registerColocatedStatic({
     ur: "صرف سننے کا موڈ آن/آف کریں",
     tr: "Sadece Dinle Modunu aç/kapat",
     ar: "تبديل وضع الاستماع فقط",
-    nl: "Alleen-luisteren-modus in-/uitschakelen"
+    nl: "Alleen-luisteren-modus in-/uitschakelen",
+    sv: "Slå på eller av Bara lyssna"
   },
   "ex.listenOnlyAria": {
     de: "Nur-Hören-Modus",
@@ -5813,7 +6259,8 @@ registerColocatedStatic({
     ur: "صرف سننے کا موڈ",
     tr: "Sadece Dinle Modu",
     ar: "وضع الاستماع فقط",
-    nl: "Alleen-luisteren-modus"
+    nl: "Alleen-luisteren-modus",
+    sv: "Läget Bara lyssna"
   },
   "ex.loopTitle": {
     de: "Endlosschleife umschalten",
@@ -5826,7 +6273,8 @@ registerColocatedStatic({
     ur: "مسلسل لوپ آن/آف کریں",
     tr: "Döngüyü aç/kapat",
     ar: "تبديل التكرار المستمر",
-    nl: "Herhalen in-/uitschakelen"
+    nl: "Herhalen in-/uitschakelen",
+    sv: "Slå på eller av slinga"
   },
   "ex.loopAria": {
     de: "Endlosschleife",
@@ -5839,7 +6287,8 @@ registerColocatedStatic({
     ur: "لوپ",
     tr: "Döngü",
     ar: "تكرار مستمر",
-    nl: "Herhalen"
+    nl: "Herhalen",
+    sv: "Slinga"
   },
   "ex.playBtn": {
     de: "▶ Abspielen",
@@ -5852,7 +6301,8 @@ registerColocatedStatic({
     ur: "▶ چلائیں",
     tr: "▶ Çal",
     ar: "▶ تشغيل",
-    nl: "▶ Afspelen"
+    nl: "▶ Afspelen",
+    sv: "▶\u00a0Spela"
   },
   "ex.skipTitle": {
     de: "Nächste Abfrage",
@@ -5865,7 +6315,8 @@ registerColocatedStatic({
     ur: "اگلی مشق",
     tr: "Sonraki alıştırma",
     ar: "التمرين التالي",
-    nl: "Volgende opgave"
+    nl: "Volgende opgave",
+    sv: "Nästa uppgift"
   },
   "ex.skipLabel": {
     de: "Überspringen",
@@ -5878,7 +6329,8 @@ registerColocatedStatic({
     ur: "چھوڑیں",
     tr: "Geç",
     ar: "تخطّي",
-    nl: "Overslaan"
+    nl: "Overslaan",
+    sv: "Hoppa över"
   },
   "ex.examAbortBtn": {
     de: "Abbrechen",
@@ -5891,7 +6343,8 @@ registerColocatedStatic({
     ur: "منسوخ کریں",
     tr: "İptal",
     ar: "إلغاء",
-    nl: "Annuleren"
+    nl: "Annuleren",
+    sv: "Avbryt"
   },
   "ex.examAbortTitle": {
     de: "Prüfung wirklich abbrechen?",
@@ -5904,7 +6357,8 @@ registerColocatedStatic({
     ur: "امتحان واقعی منسوخ کریں؟",
     tr: "Sınav iptal edilsin mi?",
     ar: "إنهاء الاختبار؟",
-    nl: "Toets echt afbreken?"
+    nl: "Toets echt afbreken?",
+    sv: "Vill du avbryta provet?"
   },
   "ex.examAbortSub": {
     de: "Der aktuelle Prüfdurchlauf wird nicht im Verlauf gespeichert.",
@@ -5917,7 +6371,8 @@ registerColocatedStatic({
     ur: "موجودہ امتحان کی پیش رفت ریکارڈ میں محفوظ نہیں کی جائے گی۔",
     tr: "Mevcut sınav ilerlemen geçmişe kaydedilmeyecek.",
     ar: "لن يُحفظ تقدّمك في هذا الاختبار داخل السجلّ.",
-    nl: "Je huidige toetsvoortgang wordt niet opgeslagen in de geschiedenis."
+    nl: "Je huidige toetsvoortgang wordt niet opgeslagen in de geschiedenis.",
+    sv: "Ditt pågående prov sparas inte i historiken."
   },
   "ex.examContinueBtn": {
     de: "Weiterprüfen",
@@ -5930,7 +6385,8 @@ registerColocatedStatic({
     ur: "جاری رکھیں",
     tr: "Devam Et",
     ar: "مواصلة الاختبار",
-    nl: "Doorgaan"
+    nl: "Doorgaan",
+    sv: "Fortsätt provet"
   },
   "ex.examConfirmAbortBtn": {
     de: "Prüfung beenden",
@@ -5943,7 +6399,8 @@ registerColocatedStatic({
     ur: "امتحان ختم کریں",
     tr: "Sınavı Bitir",
     ar: "إنهاء الاختبار",
-    nl: "Toets beëindigen"
+    nl: "Toets beëindigen",
+    sv: "Avsluta provet"
   },
   "warmup.defaultTitle": {
     de: "5-Minuten Einsingen",
@@ -5956,7 +6413,8 @@ registerColocatedStatic({
     ur: "5 منٹ ووکل وارم اپ",
     tr: "5 Dk Ses Isıtma",
     ar: "إحماء صوتي 5 دقائق",
-    nl: "5 minuten inzingen"
+    nl: "5 minuten inzingen",
+    sv: "5 minuters uppsjungning"
   },
   "warmup.voiceBtnTitle": {
     de: "Tonumfang wählen",
@@ -5969,7 +6427,8 @@ registerColocatedStatic({
     ur: "آواز کی رینج منتخب کریں",
     tr: "Ses aralığını seç",
     ar: "اختر النطاق الصوتي",
-    nl: "Stembereik kiezen"
+    nl: "Stembereik kiezen",
+    sv: "Välj röstomfång"
   },
   "warmup.soundBtnTitle": {
     de: "Begleitklang wählen",
@@ -5982,7 +6441,8 @@ registerColocatedStatic({
     ur: "ساتھ بجنے والا ساز منتخب کریں",
     tr: "Eşlik sesini seç",
     ar: "اختر صوت المرافقة",
-    nl: "Begeleidingsklank kiezen"
+    nl: "Begeleidingsklank kiezen",
+    sv: "Välj kompljud"
   },
   "warmup.voiceLabel": {
     de: "Tonumfang:",
@@ -5995,7 +6455,8 @@ registerColocatedStatic({
     ur: "رینج:",
     tr: "Ses Aralığı:",
     ar: "النطاق:",
-    nl: "Stembereik:"
+    nl: "Stembereik:",
+    sv: "Omfång:"
   },
   "warmup.voiceMixed": {
     de: "Chor-Mitte",
@@ -6008,7 +6469,8 @@ registerColocatedStatic({
     ur: "کورس مڈ",
     tr: "Koro Orta",
     ar: "وسط الكورال",
-    nl: "Koor-midden"
+    nl: "Koor-midden",
+    sv: "Körens mellanläge"
   },
   "warmup.voiceSoprano": {
     de: "Sopran",
@@ -6021,7 +6483,8 @@ registerColocatedStatic({
     ur: "سوپرانو",
     tr: "Soprano",
     ar: "سوبرانو",
-    nl: "Sopraan"
+    nl: "Sopraan",
+    sv: "Sopran"
   },
   "warmup.voiceAlto": {
     de: "Alt",
@@ -6034,7 +6497,8 @@ registerColocatedStatic({
     ur: "آلٹو",
     tr: "Alto",
     ar: "ألتو",
-    nl: "Alt"
+    nl: "Alt",
+    sv: "Alt"
   },
   "warmup.voiceTenor": {
     de: "Tenor",
@@ -6047,7 +6511,8 @@ registerColocatedStatic({
     ur: "ٹینر",
     tr: "Tenor",
     ar: "تينور",
-    nl: "Tenor"
+    nl: "Tenor",
+    sv: "Tenor"
   },
   "warmup.voiceBass": {
     de: "Bass",
@@ -6060,7 +6525,8 @@ registerColocatedStatic({
     ur: "باس",
     tr: "Bas",
     ar: "باص",
-    nl: "Bas"
+    nl: "Bas",
+    sv: "Bas"
   },
   "warmup.soundLabel": {
     de: "Klang:",
@@ -6073,7 +6539,8 @@ registerColocatedStatic({
     ur: "آواز:",
     tr: "Ses:",
     ar: "الصوت:",
-    nl: "Klank:"
+    nl: "Klank:",
+    sv: "Klang:"
   },
   "warmup.soundPiano": {
     de: "Klavier",
@@ -6086,7 +6553,8 @@ registerColocatedStatic({
     ur: "پیانو",
     tr: "Piyano",
     ar: "بيانو",
-    nl: "Piano"
+    nl: "Piano",
+    sv: "Piano"
   },
   "warmup.soundBoth": {
     de: "Klavier + Stimme",
@@ -6099,7 +6567,8 @@ registerColocatedStatic({
     ur: "پیانو + آواز",
     tr: "Piyano + Ses",
     ar: "بيانو + صوت",
-    nl: "Piano + stem"
+    nl: "Piano + stem",
+    sv: "Piano + röst"
   },
   "warmup.soundVoice": {
     de: "Stimme",
@@ -6112,7 +6581,8 @@ registerColocatedStatic({
     ur: "آواز",
     tr: "Ses",
     ar: "صوت",
-    nl: "Stem"
+    nl: "Stem",
+    sv: "Röst"
   },
   "warmup.semiDownTitle": {
     de: "Einen Halbton tiefer modulieren",
@@ -6125,7 +6595,8 @@ registerColocatedStatic({
     ur: "ایک سیمی ٹون نیچے لے جائیں",
     tr: "Bir yarım ton aşağı transpoze et",
     ar: "خفض نصف درجة",
-    nl: "Een halve toon lager transponeren"
+    nl: "Een halve toon lager transponeren",
+    sv: "Gå en halvton ner"
   },
   "warmup.semiDown": {
     de: "−1 Halbton",
@@ -6138,7 +6609,8 @@ registerColocatedStatic({
     ur: "−1 سیمی ٹون",
     tr: "−1 Yarım Ton",
     ar: "−1 نصف درجة",
-    nl: "−1 halve toon"
+    nl: "−1 halve toon",
+    sv: "−1 halvton"
   },
   "warmup.replayTitle": {
     de: "Aktuelles Muster wiederholen",
@@ -6151,7 +6623,8 @@ registerColocatedStatic({
     ur: "موجودہ پیٹرن دوبارہ چلائیں",
     tr: "Mevcut kalıbı tekrarla",
     ar: "إعادة النمط الحالي",
-    nl: "Huidig patroon herhalen"
+    nl: "Huidig patroon herhalen",
+    sv: "Upprepa aktuellt mönster"
   },
   "warmup.replayStep": {
     de: "Nochmal",
@@ -6164,7 +6637,8 @@ registerColocatedStatic({
     ur: "دوبارہ",
     tr: "Tekrarla",
     ar: "إعادة",
-    nl: "Opnieuw"
+    nl: "Opnieuw",
+    sv: "Igen"
   },
   "warmup.semiUpTitle": {
     de: "Einen Halbton höher modulieren",
@@ -6177,7 +6651,8 @@ registerColocatedStatic({
     ur: "ایک سیمی ٹون اوپر لے جائیں",
     tr: "Bir yarım ton yukarı transpoze et",
     ar: "رفع نصف درجة",
-    nl: "Een halve toon hoger transponeren"
+    nl: "Een halve toon hoger transponeren",
+    sv: "Gå en halvton upp"
   },
   "warmup.semiUp": {
     de: "+1 Halbton",
@@ -6190,7 +6665,8 @@ registerColocatedStatic({
     ur: "+1 سیمی ٹون",
     tr: "+1 Yarım Ton",
     ar: "+1 نصف درجة",
-    nl: "+1 halve toon"
+    nl: "+1 halve toon",
+    sv: "+1 halvton"
   },
   "warmup.prevTitle": {
     de: "Vorherige Übung",
@@ -6203,7 +6679,8 @@ registerColocatedStatic({
     ur: "پچھلی مشق",
     tr: "Önceki alıştırma",
     ar: "التمرين السابق",
-    nl: "Vorige oefening"
+    nl: "Vorige oefening",
+    sv: "Föregående övning"
   },
   "warmup.startBtn": {
     de: "▶ Singen starten",
@@ -6216,7 +6693,8 @@ registerColocatedStatic({
     ur: "▶ گانا شروع کریں",
     tr: "▶ Şarkı Söylemeye Başla",
     ar: "▶ ابدأ الغناء",
-    nl: "▶ Zingen starten"
+    nl: "▶ Zingen starten",
+    sv: "▶\u00a0Börja sjunga"
   },
   "warmup.nextTitle": {
     de: "Nächste Übung",
@@ -6229,7 +6707,8 @@ registerColocatedStatic({
     ur: "اگلی مشق",
     tr: "Sonraki alıştırma",
     ar: "التمرين التالي",
-    nl: "Volgende oefening"
+    nl: "Volgende oefening",
+    sv: "Nästa övning"
   },
   "nav.mainAria": {
     de: "Hauptnavigation",
@@ -6242,7 +6721,8 @@ registerColocatedStatic({
     ur: "مرکزی نیویگیشن",
     tr: "Ana gezinme",
     ar: "التنقّل الرئيسي",
-    nl: "Hoofdnavigatie"
+    nl: "Hoofdnavigatie",
+    sv: "Huvudnavigering"
   },
   "nav.home": {
     de: "Startseite",
@@ -6255,7 +6735,8 @@ registerColocatedStatic({
     ur: "ہوم",
     tr: "Ana Sayfa",
     ar: "الرئيسية",
-    nl: "Startpagina"
+    nl: "Startpagina",
+    sv: "Startsidan"
   },
   "nav.tools": {
     de: "Werkzeuge",
@@ -6268,7 +6749,8 @@ registerColocatedStatic({
     ur: "اوزار",
     tr: "Araçlar",
     ar: "الأدوات",
-    nl: "Hulpmiddelen"
+    nl: "Hulpmiddelen",
+    sv: "Verktyg"
   },
   "nav.knowledge": {
     de: "Wissen",
@@ -6281,7 +6763,8 @@ registerColocatedStatic({
     ur: "علم و معلومات",
     tr: "Bilgi",
     ar: "المعرفة",
-    nl: "Kennis"
+    nl: "Kennis",
+    sv: "Kunskap"
   },
   "nav.space": {
     de: "Mein Konto",
@@ -6294,7 +6777,8 @@ registerColocatedStatic({
     ur: "میرا اکاؤنٹ",
     tr: "Hesabım",
     ar: "حسابي",
-    nl: "Mijn account"
+    nl: "Mijn account",
+    sv: "Mitt konto"
   },
   "mixer.title": {
     de: "Lautstärke",
@@ -6307,7 +6791,8 @@ registerColocatedStatic({
     ur: "والیوم",
     tr: "Ses Düzeyi",
     ar: "مستوى الصوت",
-    nl: "Volume"
+    nl: "Volume",
+    sv: "Volym"
   },
   "mixer.tabsAria": {
     de: "Mixer-Bereich wählen",
@@ -6320,7 +6805,8 @@ registerColocatedStatic({
     ur: "مکسر کا منظر منتخب کریں",
     tr: "Mikser bölümünü seç",
     ar: "اختر قسم المازج",
-    nl: "Mixeronderdeel kiezen"
+    nl: "Mixeronderdeel kiezen",
+    sv: "Välj mixerdel"
   },
   "mixer.tabLevels": {
     de: "Lautstärken",
@@ -6333,7 +6819,8 @@ registerColocatedStatic({
     ur: "والیوم",
     tr: "Ses Düzeyleri",
     ar: "مستويات الصوت",
-    nl: "Volumes"
+    nl: "Volumes",
+    sv: "Volymer"
   },
   "mixer.tabReverb": {
     de: "Klang & Hall",
@@ -6346,7 +6833,8 @@ registerColocatedStatic({
     ur: "آواز اور گونج",
     tr: "Ses ve yankı",
     ar: "الصوت والصدى",
-    nl: "Klank & galm"
+    nl: "Klank & galm",
+    sv: "Klang och reverb"
   },
   "mixer.pianoTone": {
     de: "Klavierklang",
@@ -6359,7 +6847,8 @@ registerColocatedStatic({
     ur: "پیانو کی آواز",
     tr: "Piyano tınısı",
     ar: "نبرة البيانو",
-    nl: "Pianoklank"
+    nl: "Pianoklank",
+    sv: "Pianoklang"
   },
   "mixer.toneFocus": {
     de: "Fokus",
@@ -6372,7 +6861,8 @@ registerColocatedStatic({
     ur: "واضح",
     tr: "Net",
     ar: "واضح",
-    nl: "Focus"
+    nl: "Focus",
+    sv: "Fokus"
   },
   "mixer.toneWarm": {
     de: "Warm",
@@ -6385,7 +6875,8 @@ registerColocatedStatic({
     ur: "گرم",
     tr: "Sıcak",
     ar: "دافئ",
-    nl: "Warm"
+    nl: "Warm",
+    sv: "Varm"
   },
   "mixer.toneHint.focus": {
     de: "Klarer Anschlag, kurzer Ausklang. So hörst du einzelne Töne leichter heraus.",
@@ -6398,7 +6889,8 @@ registerColocatedStatic({
     ur: "صاف آغاز اور جلد ختم ہوتی آواز سے ہر سُر الگ سنائی دیتا ہے۔",
     tr: "Net başlangıç ve kısa sönüm sayesinde her notayı daha kolay ayırt edersin.",
     ar: "بداية واضحة وتلاشٍ سريع يساعدانك على تمييز كل نغمة.",
-    nl: "Heldere aanslag en korte uitklank. Zo hoor je afzonderlijke tonen makkelijker apart."
+    nl: "Heldere aanslag en korte uitklank. Zo hoor je afzonderlijke tonen makkelijker apart.",
+    sv: "Tydligt anslag och kort utklang gör det lättare att höra enskilda toner."
   },
   "mixer.toneHint.natural": {
     de: "Ausgewogener Klang mit leicht versetzten Anschlägen im Akkord.",
@@ -6411,7 +6903,8 @@ registerColocatedStatic({
     ur: "متوازن آواز جس میں کورڈ کے سُر معمولی وقفے سے بجتے ہیں۔",
     tr: "Akor seslerinin hafif aralıklarla başladığı dengeli bir tını.",
     ar: "نبرة متوازنة مع فاصل زمني طفيف بين نغمات التآلف.",
-    nl: "Evenwichtige klank met een lichte spreiding tussen de tonen in een akkoord."
+    nl: "Evenwichtige klank met een lichte spreiding tussen de tonen in een akkoord.",
+    sv: "Balanserad klang där ackordets toner sprids lätt."
   },
   "mixer.toneHint.warm": {
     de: "Sanfte Höhen und längerer Ausklang für ruhige Begleitungen.",
@@ -6424,7 +6917,8 @@ registerColocatedStatic({
     ur: "ہلکی سنگت کے لیے نرم اونچے سُر اور دیر تک رہنے والی آواز۔",
     tr: "Sakin eşlikler için yumuşak tizler ve uzun sönüm.",
     ar: "طبقات عليا ناعمة وتلاشٍ أطول لمرافقة هادئة.",
-    nl: "Zachte hoge tonen en een langere uitklank voor rustige begeleiding."
+    nl: "Zachte hoge tonen en een langere uitklank voor rustige begeleiding.",
+    sv: "Mjuk diskant och längre utklang för lugnt ackompanjemang."
   },
   "mixer.toneLegacy": {
     de: "Dein bisheriger Klavierklang bleibt auch beim Raumwechsel erhalten.",
@@ -6437,7 +6931,8 @@ registerColocatedStatic({
     ur: "کمرہ بدلنے پر بھی پیانو کی پچھلی آواز برقرار رہتی ہے۔",
     tr: "Odayı değiştirdiğinde önceki piyano tının korunur.",
     ar: "تبقى نبرة البيانو السابقة عند تغيير القاعة.",
-    nl: "Je gekozen pianoklank blijft behouden, ook als je van ruimte wisselt."
+    nl: "Je gekozen pianoklank blijft behouden, ook als je van ruimte wisselt.",
+    sv: "Din tidigare pianoklang är oförändrad när du byter rum."
   },
   "mixer.levelsHeading": {
     de: "Instrumente",
@@ -6450,7 +6945,8 @@ registerColocatedStatic({
     ur: "ساز",
     tr: "Enstrümanlar",
     ar: "الآلات",
-    nl: "Instrumenten"
+    nl: "Instrumenten",
+    sv: "Instrument"
   },
   "mixer.piano": {
     de: "Klavier",
@@ -6463,7 +6959,8 @@ registerColocatedStatic({
     ur: "پیانو",
     tr: "Piyano",
     ar: "بيانو",
-    nl: "Piano"
+    nl: "Piano",
+    sv: "Piano"
   },
   "mixer.guitar": {
     de: "Gitarre",
@@ -6476,7 +6973,8 @@ registerColocatedStatic({
     ur: "گٹار",
     tr: "Gitar",
     ar: "جيتار",
-    nl: "Gitaar"
+    nl: "Gitaar",
+    sv: "Gitarr"
   },
   "mixer.strings": {
     de: "Streicher",
@@ -6489,7 +6987,8 @@ registerColocatedStatic({
     ur: "اسٹرنگز",
     tr: "Yaylılar",
     ar: "وتريات",
-    nl: "Strijkers"
+    nl: "Strijkers",
+    sv: "Stråkar"
   },
   "mixer.brass": {
     de: "Bläser",
@@ -6502,7 +7001,8 @@ registerColocatedStatic({
     ur: "براس اور ونڈز",
     tr: "Üflemeliler",
     ar: "نفخيات",
-    nl: "Blazers"
+    nl: "Blazers",
+    sv: "Blås"
   },
   "mixer.voice": {
     de: "Stimme",
@@ -6515,7 +7015,8 @@ registerColocatedStatic({
     ur: "آواز",
     tr: "Vokal",
     ar: "صوت",
-    nl: "Stem"
+    nl: "Stem",
+    sv: "Röst"
   },
   "mixer.bass": {
     de: "Bass",
@@ -6528,7 +7029,8 @@ registerColocatedStatic({
     ur: "باس",
     tr: "Bas",
     ar: "باص",
-    nl: "Bas"
+    nl: "Bas",
+    sv: "Bas"
   },
   "mixer.presetsHeading": {
     de: "Mix-Presets",
@@ -6541,7 +7043,8 @@ registerColocatedStatic({
     ur: "مِکس پری سیٹس",
     tr: "Miks Ön Ayarları",
     ar: "إعدادات المزج المسبقة",
-    nl: "Mix-presets"
+    nl: "Mix-presets",
+    sv: "Mixförval"
   },
   "mixer.presetDuo": {
     de: "Duo (Klavier & Gitarre)",
@@ -6554,7 +7057,8 @@ registerColocatedStatic({
     ur: "ڈوئو (پیانو اور گٹار)",
     tr: "Düo (Piyano ve Gitar)",
     ar: "ثنائي (بيانو وجيتار)",
-    nl: "Duo (Piano & Gitaar)"
+    nl: "Duo (Piano & Gitaar)",
+    sv: "Duo (piano och gitarr)"
   },
   "mixer.presetEnsemble": {
     de: "Ensemble",
@@ -6567,7 +7071,8 @@ registerColocatedStatic({
     ur: "اینسمبل",
     tr: "Ensemble",
     ar: "فرقة صغيرة",
-    nl: "Ensemble"
+    nl: "Ensemble",
+    sv: "Ensemble"
   },
   "mixer.presetOrchestra": {
     de: "Orchester (Streicher & Bläser)",
@@ -6580,7 +7085,8 @@ registerColocatedStatic({
     ur: "آرکسٹرا (اسٹرنگز اور براس)",
     tr: "Orkestra (Yaylılar ve Üflemeliler)",
     ar: "أوركسترا (وتريات ونفخيات)",
-    nl: "Orkest (Strijkers & Blazers)"
+    nl: "Orkest (Strijkers & Blazers)",
+    sv: "Orkester (stråkar och blås)"
   },
   "mixer.presetPiano": {
     de: "Solo Klavier (Standard)",
@@ -6593,7 +7099,8 @@ registerColocatedStatic({
     ur: "سولو پیانو (معیاری)",
     tr: "Solo Piyano (Varsayılan)",
     ar: "بيانو منفرد (افتراضي)",
-    nl: "Solo piano (standaard)"
+    nl: "Solo piano (standaard)",
+    sv: "Solopiano (standard)"
   },
   "mixer.presetCustom": {
     de: "Benutzerdefiniert",
@@ -6606,7 +7113,8 @@ registerColocatedStatic({
     ur: "اپنی مرضی کا",
     tr: "Özel",
     ar: "مخصّص",
-    nl: "Aangepast"
+    nl: "Aangepast",
+    sv: "Anpassad"
   },
   "mixer.presetHint": {
     de: "Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.",
@@ -6619,7 +7127,8 @@ registerColocatedStatic({
     ur: "دستی تبدیلیوں پر خودکار طور پر «حسبِ ضرورت» فعال ہو جاتا ہے۔",
     tr: "El ile yapılan değişiklikler otomatik olarak Özel’e geçer.",
     ar: "التعديلات اليدوية تنتقل تلقائيًا إلى «مخصّص».",
-    nl: "Handmatige aanpassingen aan de schuifregelaars worden automatisch overgenomen als 'Aangepast'."
+    nl: "Handmatige aanpassingen aan de schuifregelaars worden automatisch overgenomen als 'Aangepast'.",
+    sv: "Om du flyttar reglagen själv växlar läget automatiskt till Anpassad."
   },
   "settings.title": {
     de: "App-Einstellungen",
@@ -6632,7 +7141,8 @@ registerColocatedStatic({
     ur: "ایپ کی ترتیبات",
     tr: "Uygulama Ayarları",
     ar: "إعدادات التطبيق",
-    nl: "App-instellingen"
+    nl: "App-instellingen",
+    sv: "Appinställningar"
   },
   "settings.groupAudio": {
     de: "Übungen",
@@ -6645,7 +7155,8 @@ registerColocatedStatic({
     ur: "مشقیں",
     tr: "Çalışma",
     ar: "التدريب",
-    nl: "Oefenen"
+    nl: "Oefenen",
+    sv: "Övningar"
   },
   "settings.groupLanguageNotation": {
     de: "Sprache & Schreibweise",
@@ -6658,7 +7169,8 @@ registerColocatedStatic({
     ur: "زبان اور تحریر",
     tr: "Dil ve Notasyon",
     ar: "اللغة والتدوين",
-    nl: "Taal & notatie"
+    nl: "Taal & notatie",
+    sv: "Språk och skrivsätt"
   },
   "settings.groupAppearance": {
     de: "Optik & Farbschema",
@@ -6671,7 +7183,8 @@ registerColocatedStatic({
     ur: "ظاہری شکل اور تھیمز",
     tr: "Görünüm ve Temalar",
     ar: "المظهر والسمات",
-    nl: "Uiterlijk & thema's"
+    nl: "Uiterlijk & thema's",
+    sv: "Utseende och färgschema"
   },
   "settings.defaultTempoHeading": {
     de: "Standardtempo",
@@ -6684,7 +7197,8 @@ registerColocatedStatic({
     ur: "طے شدہ ٹیمپو",
     tr: "Varsayılan Tempo",
     ar: "سرعة الإيقاع الافتراضية",
-    nl: "Standaardtempo"
+    nl: "Standaardtempo",
+    sv: "Standardtempo"
   },
   "settings.defaultTempoHint": {
     de: "Wird beim Start einer Übung übernommen, bis du das Tempo im Modul manuell anpasst.",
@@ -6697,7 +7211,8 @@ registerColocatedStatic({
     ur: "جب تک آپ ماڈیول کے اندر ٹیمپو نہیں بدلتے، ہر مشق اس رفتار سے شروع ہوگی۔",
     tr: "Bir alıştırma açıldığında modül içinden değiştirilene kadar bu tempo uygulanır.",
     ar: "تُطبَّق عند فتح أي تمرين حتى تغيّر السرعة يدويًا داخل الوحدة.",
-    nl: "Wordt overgenomen bij het starten van een oefening, totdat je het tempo in de module handmatig aanpast."
+    nl: "Wordt overgenomen bij het starten van een oefening, totdat je het tempo in de module handmatig aanpast.",
+    sv: "Gäller när du öppnar en övning, tills du ändrar tempot i själva övningen."
   },
   "settings.pianoSoundHeading": {
     de: "Raumklang & Hall",
@@ -6710,7 +7225,8 @@ registerColocatedStatic({
     ur: "کمرے کی گونج اور آواز",
     tr: "Oda Tınısı ve Yankı",
     ar: "صوت الغرفة والصدى",
-    nl: "Ruimteklank & galm"
+    nl: "Ruimteklank & galm",
+    sv: "Rumsklang och reverb"
   },
   "settings.pianoSoundHint": {
     de: "Wähle den Raumklang und passe den Hall je Instrument an.",
@@ -6723,7 +7239,8 @@ registerColocatedStatic({
     ur: "کمرے کی گونج منتخب کریں اور ہر ساز کا ہال ایڈجسٹ کریں۔",
     tr: "Oda tınısını seç ve her enstrüman için yankıyı ayarla.",
     ar: "اختر طابع الصوت المكاني واضبط الصدى لكل آلة.",
-    nl: "Kies de ruimteklank en pas de galm per instrument aan."
+    nl: "Kies de ruimteklank en pas de galm per instrument aan.",
+    sv: "Välj ett rum och justera reverb per instrument."
   },
   "settings.pianoCharAria": {
     de: "Raumcharakter",
@@ -6736,7 +7253,8 @@ registerColocatedStatic({
     ur: "کمرے کی گونج کا مزاج",
     tr: "Oda karakteri",
     ar: "طابع الغرفة",
-    nl: "Ruimteklank"
+    nl: "Ruimteklank",
+    sv: "Rummets karaktär"
   },
   "settings.pianoCharDry": {
     de: "Trocken",
@@ -6749,7 +7267,8 @@ registerColocatedStatic({
     ur: "خشک",
     tr: "Kuru",
     ar: "جاف",
-    nl: "Droog"
+    nl: "Droog",
+    sv: "Torr"
   },
   "settings.pianoCharNatural": {
     de: "Natürlich",
@@ -6762,7 +7281,8 @@ registerColocatedStatic({
     ur: "قدرتی",
     tr: "Doğal",
     ar: "طبيعي",
-    nl: "Natuurlijk"
+    nl: "Natuurlijk",
+    sv: "Naturlig"
   },
   "settings.pianoCharConcert": {
     de: "Konzertsaal",
@@ -6775,7 +7295,8 @@ registerColocatedStatic({
     ur: "ہال",
     tr: "Salon",
     ar: "قاعة",
-    nl: "Concertzaal"
+    nl: "Concertzaal",
+    sv: "Konsertsal"
   },
   "settings.reverbPerInstHeading": {
     de: "Hall pro Instrument",
@@ -6788,7 +7309,8 @@ registerColocatedStatic({
     ur: "ہر ساز کی گونج",
     tr: "Enstrüman Başına Yankı",
     ar: "الصدى لكل آلة",
-    nl: "Galm per instrument"
+    nl: "Galm per instrument",
+    sv: "Reverb per instrument"
   },
   "settings.reverbInstAria": {
     de: "Instrument für Hall-Einstellung",
@@ -6801,7 +7323,8 @@ registerColocatedStatic({
     ur: "گونج کے لیے ساز منتخب کریں",
     tr: "Yankı ayarı için enstrüman",
     ar: "اختر الآلة لضبط الصدى",
-    nl: "Instrument voor galminstelling"
+    nl: "Instrument voor galminstelling",
+    sv: "Instrument för reverbinställning"
   },
   "settings.pianoReverbLabel": {
     de: "Raumhall",
@@ -6814,7 +7337,8 @@ registerColocatedStatic({
     ur: "ہال گونج",
     tr: "Yankı",
     ar: "الصدى",
-    nl: "Ruimtegalm"
+    nl: "Ruimtegalm",
+    sv: "Reverb"
   },
   "settings.pianoReverbAria": {
     de: "Instrumenten-Raumhall",
@@ -6827,7 +7351,8 @@ registerColocatedStatic({
     ur: "ساز کی ہال گونج",
     tr: "Enstrüman oda yankısı",
     ar: "صدى الغرفة للآلة",
-    nl: "Instrument-ruimtegalm"
+    nl: "Instrument-ruimtegalm",
+    sv: "Rumsklang för instrument"
   },
   "settings.pianoTestBtn": {
     de: "▶ Klang testen",
@@ -6840,7 +7365,8 @@ registerColocatedStatic({
     ur: "▶ آواز ٹیسٹ کریں",
     tr: "▶ Sesi Önizle",
     ar: "▶ معاينة الصوت",
-    nl: "▶ Geluid testen"
+    nl: "▶ Geluid testen",
+    sv: "▶\u00a0Testa klangen"
   },
   "settings.autoNextHeading": {
     de: "Nächste Abfragung automatisch abspielen",
@@ -6853,7 +7379,8 @@ registerColocatedStatic({
     ur: "اگلا سوال خودکار چلائیں",
     tr: "Sonraki Görevi Otomatik Çal",
     ar: "تشغيل التمرين التالي تلقائيًا",
-    nl: "Volgende opgave automatisch afspelen"
+    nl: "Volgende opgave automatisch afspelen",
+    sv: "Spela nästa uppgift automatiskt"
   },
   "settings.autoNextHint": {
     de: "Spielt nach einer richtigen Lösung automatisch die nächste Aufgabe ab.",
@@ -6866,7 +7393,8 @@ registerColocatedStatic({
     ur: "صحیح جواب کے بعد اگلی مشق خود بخود چل پڑے گی۔",
     tr: "Doğru yanıtın ardından bir sonraki görevi otomatik olarak çalar.",
     ar: "يشغّل التمرين التالي تلقائيًا بعد كل إجابة صحيحة.",
-    nl: "Speelt na een goed antwoord automatisch de volgende opgave af."
+    nl: "Speelt na een goed antwoord automatisch de volgende opgave af.",
+    sv: "Spelar nästa uppgift automatiskt efter ett rätt svar."
   },
   "settings.answerSoundShort": {
     de: "Klang bei richtiger Antwort",
@@ -6879,7 +7407,8 @@ registerColocatedStatic({
     ur: "صحیح جواب پر آواز",
     tr: "Doğru yanıtta ses",
     ar: "صوت عند الإجابة الصحيحة",
-    nl: "Geluid bij juist antwoord"
+    nl: "Geluid bij juist antwoord",
+    sv: "Ljud vid rätt svar"
   },
   "settings.answerSoundHint": {
     de: "Intervalle, Kadenzen und Modi klingen kurz nach, beim Notenlesen ertönt die Note.",
@@ -6892,7 +7421,8 @@ registerColocatedStatic({
     ur: "انٹرولز، کیڈینسز اور موڈز تھوڑی دیر گونجتے رہتے ہیں، اور نوٹ پڑھتے وقت نوٹ سنائی دیتا ہے۔",
     tr: "Aralıklar, kadanslar ve modlar kısa bir süre daha tınlar, nota okurken de notanın sesi duyulur.",
     ar: "يستمر رنين المسافات والقفلات والأنماط لحظة قصيرة، وعند قراءة النوتة تُسمع النغمة.",
-    nl: "Intervallen, cadensen en modi klinken kort na; bij noten lezen hoor je de noot."
+    nl: "Intervallen, cadensen en modi klinken kort na; bij noten lezen hoor je de noot.",
+    sv: "Intervall, kadenser och modus klingar ut en stund. Vid notläsning hör du tonen."
   },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
@@ -6905,7 +7435,8 @@ registerColocatedStatic({
     ur: "کی بورڈ شارٹ کٹس",
     tr: "Klavye kısayolları",
     ar: "اختصارات لوحة المفاتيح",
-    nl: "Sneltoetsen"
+    nl: "Sneltoetsen",
+    sv: "Kortkommandon"
   },
   "settings.keyShortcutsHint": {
     de: "Einzelne Buchstaben und Ziffern spielen Töne oder wählen Antworten.",
@@ -6918,7 +7449,8 @@ registerColocatedStatic({
     ur: "اکیلے حروف اور ہندسے سُر بجاتے یا جواب چنتے ہیں۔",
     tr: "Tek harfler ve rakamlar nota çalar veya yanıt seçer.",
     ar: "تعزف الحروف والأرقام المفردة نغمات أو تختار الإجابات.",
-    nl: "Losse letters en cijfers spelen tonen of kiezen antwoorden."
+    nl: "Losse letters en cijfers spelen tonen of kiezen antwoorden.",
+    sv: "Enstaka bokstäver och siffror spelar toner eller väljer svar."
   },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",
@@ -6931,7 +7463,8 @@ registerColocatedStatic({
     ur: "مشق کے دوران وائبریشن",
     tr: "Alıştırmalarda titreşim",
     ar: "الاهتزاز أثناء التمرين",
-    nl: "Trillen tijdens oefenen"
+    nl: "Trillen tijdens oefenen",
+    sv: "Vibration vid övning"
   },
   "settings.exerciseHapticsHint": {
     de: "Ein Impuls bei richtiger Antwort, zwei bei falscher. Keine Vibration bei MIDI-Eingabe.",
@@ -6944,7 +7477,8 @@ registerColocatedStatic({
     ur: "درست جواب پر ایک بار، غلط جواب پر دو بار۔ MIDI ان پٹ پر وائبریشن نہیں ہوتی۔",
     tr: "Doğru yanıtta bir, yanlış yanıtta iki kez titrer. MIDI girişinde titreşim olmaz.",
     ar: "اهتزاز واحد للإجابة الصحيحة واهتزازان للإجابة الخاطئة. لا اهتزاز عند استخدام إدخال MIDI.",
-    nl: "Eén puls bij een juist antwoord, twee bij een fout antwoord. Geen trilling bij MIDI-invoer."
+    nl: "Eén puls bij een juist antwoord, twee bij een fout antwoord. Geen trilling bij MIDI-invoer.",
+    sv: "En puls för rätt svar, två för fel. Ingen vibration vid MIDI-inmatning."
   },
   "settings.autoNextAria": {
     de: "Nächste Abfragung automatisch abspielen",
@@ -6957,7 +7491,8 @@ registerColocatedStatic({
     ur: "اگلا سوال خودکار چلائیں",
     tr: "Sonraki görevi otomatik çal",
     ar: "تشغيل التمرين التالي تلقائيًا",
-    nl: "Volgende opgave automatisch afspelen"
+    nl: "Volgende opgave automatisch afspelen",
+    sv: "Spela nästa uppgift automatiskt"
   },
   "settings.tapLatencyHeading": {
     de: "Rhythmus: Tap-Verzögerung",
@@ -6970,7 +7505,8 @@ registerColocatedStatic({
     ur: "ردم: ٹیپ میں تاخیر",
     tr: "Ritim: dokunma gecikmesi",
     ar: "الإيقاع: تأخّر النقرات",
-    nl: "Ritme: tikvertraging"
+    nl: "Ritme: tikvertraging",
+    sv: "Rytm: tryckfördröjning"
   },
   "settings.tapLatencyHint": {
     de: "Gleicht verzögerten Ton bei Bluetooth-Kopfhörern fürs Nachklopfen aus.",
@@ -6983,7 +7519,8 @@ registerColocatedStatic({
     ur: "بلوٹوتھ ہیڈفون کی تاخیر کو تال کی مشق کے لیے درست کرتا ہے۔",
     tr: "Ritim dokunma alıştırmalarında Bluetooth kulaklık gecikmesini dengeler.",
     ar: "يعوّض تأخر سماعات البلوتوث عند النقر على الإيقاع.",
-    nl: "Compenseert geluidsvertraging van Bluetooth-koptelefoons bij het natikken."
+    nl: "Compenseert geluidsvertraging van Bluetooth-koptelefoons bij het natikken.",
+    sv: "Kompenserar fördröjningen i Bluetooth-hörlurar när du trycker rytmer."
   },
   "settings.tapLatencyCalibrateBtn": {
     de: "Verzögerung messen",
@@ -6996,7 +7533,8 @@ registerColocatedStatic({
     ur: "تاخیر ناپیں",
     tr: "Gecikmeyi ölç",
     ar: "قياس التأخّر",
-    nl: "Vertraging meten"
+    nl: "Vertraging meten",
+    sv: "Mät fördröjningen"
   },
   "settings.tapLatencyResetBtn": {
     de: "Zurücksetzen",
@@ -7009,7 +7547,8 @@ registerColocatedStatic({
     ur: "ری سیٹ کریں",
     tr: "Sıfırla",
     ar: "إعادة الضبط",
-    nl: "Resetten"
+    nl: "Resetten",
+    sv: "Återställ"
   },
   "settings.tapLatencyPad": {
     de: "Hier im Takt tippen",
@@ -7022,7 +7561,8 @@ registerColocatedStatic({
     ur: "یہاں تال کے ساتھ ٹیپ کریں",
     tr: "Buraya tempoda dokun",
     ar: "انقر هنا مع الإيقاع",
-    nl: "Tik hier in de maat"
+    nl: "Tik hier in de maat",
+    sv: "Tryck här i takt"
   },
   "settings.singHeading": {
     de: "Mitsingen",
@@ -7035,7 +7575,8 @@ registerColocatedStatic({
     ur: "ساتھ گانا",
     tr: "Eşlik Ederek Söyle",
     ar: "الغناء المصاحب",
-    nl: "Meezingen"
+    nl: "Meezingen",
+    sv: "Sjung med"
   },
   "settings.singHint": {
     de: "Erinnert dich beim Üben ans Mitsingen und Mitsummen.",
@@ -7048,7 +7589,8 @@ registerColocatedStatic({
     ur: "مشق کے دوران ساتھ گانے یا گنگنانے کی یاد دلاتا ہے۔",
     tr: "Çalışırken eşlik ederek söylemeni veya mırıldanmanı hatırlatır.",
     ar: "يذكّرك بالغناء أو الدندنة أثناء التدريب.",
-    nl: "Herinnert je er tijdens het oefenen aan om mee te zingen en te neuriën."
+    nl: "Herinnert je er tijdens het oefenen aan om mee te zingen en te neuriën.",
+    sv: "Påminner dig om att sjunga eller nynna med när du övar."
   },
   "settings.singTipsLabel": {
     de: "Mitsing-Tipps",
@@ -7061,7 +7603,8 @@ registerColocatedStatic({
     ur: "ساتھ گانے کی تجاویز",
     tr: "Eşlik ipuçları",
     ar: "نصائح الغناء المصاحب",
-    nl: "Meezingtips"
+    nl: "Meezingtips",
+    sv: "Tips om att sjunga med"
   },
   "settings.singPauseLabel": {
     de: "Summ-Pause nach dem Abspielen (3 Sek.)",
@@ -7074,7 +7617,8 @@ registerColocatedStatic({
     ur: "سننے کے بعد گنگنانے کا وقفہ (3 سیکنڈ)",
     tr: "Çaldıktan sonra mırıldanma molası (3 sn)",
     ar: "وقفة للدندنة بعد التشغيل (3 ثوانٍ)",
-    nl: "Neuriepauze na het afspelen (3 sec.)"
+    nl: "Neuriepauze na het afspelen (3 sec.)",
+    sv: "Nynnpaus efter uppspelningen (3 sek.)"
   },
   "settings.autoNextOn": {
     de: "Ein",
@@ -7087,7 +7631,8 @@ registerColocatedStatic({
     ur: "آن",
     tr: "Açık",
     ar: "مفعّل",
-    nl: "Aan"
+    nl: "Aan",
+    sv: "På"
   },
   "settings.autoNextOff": {
     de: "Aus",
@@ -7100,7 +7645,8 @@ registerColocatedStatic({
     ur: "آف",
     tr: "Kapalı",
     ar: "متوقف",
-    nl: "Uit"
+    nl: "Uit",
+    sv: "Av"
   },
   "settings.breakReminderHeading": {
     de: "Pausen-Erinnerung bei Übungen",
@@ -7113,7 +7659,8 @@ registerColocatedStatic({
     ur: "مشق کے دوران وقفے کی یاد دہانی",
     tr: "Çalışma Molası Hatırlatıcısı",
     ar: "تذكير باستراحة التدرّب",
-    nl: "Pauzeherinnering bij oefeningen"
+    nl: "Pauzeherinnering bij oefeningen",
+    sv: "Pauspåminnelse i övningar"
   },
   "settings.breakReminderHint": {
     de: "Erinnert dich beim Üben nach der gewählten Zeit an eine Pause.",
@@ -7126,7 +7673,8 @@ registerColocatedStatic({
     ur: "منتخب وقت کے بعد وقفہ لینے کی یاد دلاتا ہے۔",
     tr: "Seçtiğin sürenin ardından mola vermeni hatırlatır.",
     ar: "يذكّرك بأخذ استراحة بعد المدة المختارة.",
-    nl: "Herinnert je tijdens het oefenen na de gekozen tijd aan een pauze."
+    nl: "Herinnert je tijdens het oefenen na de gekozen tijd aan een pauze.",
+    sv: "Påminner dig om att ta en paus efter vald övningstid."
   },
   "settings.breakReminderAria": {
     de: "Pausen-Erinnerung bei Übungen",
@@ -7139,7 +7687,8 @@ registerColocatedStatic({
     ur: "مشق کے دوران وقفے کی یاد دہانی",
     tr: "Çalışma molası hatırlatıcısı",
     ar: "تذكير باستراحة التدرّب",
-    nl: "Pauzeherinnering bij oefeningen"
+    nl: "Pauzeherinnering bij oefeningen",
+    sv: "Pauspåminnelse i övningar"
   },
   "settings.breakReminderIntervalLabel": {
     de: "Erinnerung nach",
@@ -7152,7 +7701,8 @@ registerColocatedStatic({
     ur: "یاد دہانی کا وقت",
     tr: "Hatırlatma süresi",
     ar: "التذكير بعد",
-    nl: "Herinneren na"
+    nl: "Herinneren na",
+    sv: "Påminn efter"
   },
   "settings.breakReminderSliderAria": {
     de: "Pausen-Erinnerung nach Minuten",
@@ -7165,7 +7715,8 @@ registerColocatedStatic({
     ur: "منٹوں میں وقفے کی یاد دہانی",
     tr: "Dakika cinsinden mola hatırlatma aralığı",
     ar: "مدة التذكير بالاستراحة بالدقائق",
-    nl: "Pauzeherinnering na minuten"
+    nl: "Pauzeherinnering na minuten",
+    sv: "Pauspåminnelse efter antal minuter"
   },
   "break.tag": {
     de: "Kurze Übe-Pause",
@@ -7178,7 +7729,8 @@ registerColocatedStatic({
     ur: "مختصر وقفہ",
     tr: "Kısa Çalışma Molası",
     ar: "استراحة تدرّب قصيرة",
-    nl: "Korte oefenpauze"
+    nl: "Korte oefenpauze",
+    sv: "Kort övningspaus"
   },
   "break.title": {
     de: "Zeit für eine kurze Pause",
@@ -7191,7 +7743,8 @@ registerColocatedStatic({
     ur: "تھوڑے آرام کا وقت ہو گیا ہے",
     tr: "Kısa Bir Mola Zamanı",
     ar: "حان وقت استراحة قصيرة",
-    nl: "Tijd voor een korte pauze"
+    nl: "Tijd voor een korte pauze",
+    sv: "Dags för en kort paus"
   },
   "break.takePauseBtn": {
     de: "Pause einlegen",
@@ -7204,7 +7757,8 @@ registerColocatedStatic({
     ur: "وقفہ کریں",
     tr: "Mola Ver",
     ar: "أخذ استراحة",
-    nl: "Neem een pauze"
+    nl: "Neem een pauze",
+    sv: "Ta en paus"
   },
   "break.continueBtn": {
     de: "Weiterüben",
@@ -7217,7 +7771,8 @@ registerColocatedStatic({
     ur: "مشق جاری رکھیں",
     tr: "Çalışmaya Devam Et",
     ar: "مواصلة التدرّب",
-    nl: "Verder oefenen"
+    nl: "Verder oefenen",
+    sv: "Fortsätt öva"
   },
   "break.disableBtn": {
     de: "Erinnerung ausschalten",
@@ -7230,7 +7785,8 @@ registerColocatedStatic({
     ur: "یاد دہانی بند کریں",
     tr: "Hatırlatıcıyı Kapat",
     ar: "إيقاف التذكير",
-    nl: "Herinnering uitschakelen"
+    nl: "Herinnering uitschakelen",
+    sv: "Stäng av påminnelsen"
   },
   "settings.quickMixHeading": {
     de: "Quick-Mixe (Startseite)",
@@ -7243,7 +7799,8 @@ registerColocatedStatic({
     ur: "کوئیک مکسز (ہوم اسکرین)",
     tr: "Hızlı Karışımlar (Ana Sayfa)",
     ar: "الخلطات السريعة (الرئيسية)",
-    nl: "Snelmixen (Startpagina)"
+    nl: "Snelmixen (Startpagina)",
+    sv: "Snabbmixar (startsidan)"
   },
   "settings.quickMixHint": {
     de: "Verwalte deine Übe-Favoriten für die Startseite.",
@@ -7256,7 +7813,8 @@ registerColocatedStatic({
     ur: "ہوم اسکرین کے لیے اپنی پسندیدہ مشقوں کا انتظام کریں۔",
     tr: "Ana ekran için favori çalışma kısayollarını yönet.",
     ar: "أدِر اختصارات التدريب المفضلة لديك على الشاشة الرئيسية.",
-    nl: "Beheer je oefenfavorieten voor de startpagina."
+    nl: "Beheer je oefenfavorieten voor de startpagina.",
+    sv: "Hantera dina favoritgenvägar till övningar på startsidan."
   },
   "settings.manageMixesBtn": {
     de: "Quick-Mixe anpassen →",
@@ -7269,7 +7827,8 @@ registerColocatedStatic({
     ur: "کوئیک مکسز ترتیب دیں ←",
     tr: "Hızlı Karışımları Düzenle →",
     ar: "تخصيص الخلطات السريعة ←",
-    nl: "Snelmixen aanpassen →"
+    nl: "Snelmixen aanpassen →",
+    sv: "Anpassa snabbmixar\u00a0→"
   },
   "settings.languageHeading": {
     de: "Anwendungssprache",
@@ -7282,7 +7841,8 @@ registerColocatedStatic({
     ur: "ایپ کی زبان",
     tr: "Uygulama Dili",
     ar: "لغة التطبيق",
-    nl: "Apptaal"
+    nl: "Apptaal",
+    sv: "Appens språk"
   },
   "settings.languageHint": {
     de: "Sprache der App sofort wechseln.",
@@ -7295,7 +7855,8 @@ registerColocatedStatic({
     ur: "ایپ کی زبان فوراً تبدیل کریں۔",
     tr: "Uygulama dilini hemen değiştir.",
     ar: "غيّر لغة التطبيق فورًا.",
-    nl: "Taal van de app direct wijzigen."
+    nl: "Taal van de app direct wijzigen.",
+    sv: "Byt språk i appen direkt."
   },
   "settings.languageSelectAria": {
     de: "Anwendungssprache wählen",
@@ -7308,7 +7869,8 @@ registerColocatedStatic({
     ur: "ایپ کی زبان منتخب کریں",
     tr: "Uygulama dilini seç",
     ar: "اختر لغة التطبيق",
-    nl: "Apptaal kiezen"
+    nl: "Apptaal kiezen",
+    sv: "Välj språk för appen"
   },
   "settings.langDe": {
     de: "Deutsch",
@@ -7321,7 +7883,8 @@ registerColocatedStatic({
     ur: "Deutsch",
     tr: "Deutsch",
     ar: "Deutsch",
-    nl: "Deutsch"
+    nl: "Deutsch",
+    sv: "Deutsch"
   },
   "settings.langEn": {
     de: "English",
@@ -7334,7 +7897,8 @@ registerColocatedStatic({
     ur: "English",
     tr: "English",
     ar: "English",
-    nl: "English"
+    nl: "English",
+    sv: "English"
   },
   "settings.langFr": {
     de: "Français",
@@ -7347,7 +7911,8 @@ registerColocatedStatic({
     ur: "Français",
     tr: "Français",
     ar: "Français",
-    nl: "Français"
+    nl: "Français",
+    sv: "Français"
   },
   "settings.langSoon": {
     de: "demnächst",
@@ -7360,7 +7925,8 @@ registerColocatedStatic({
     ur: "جلد آرہا ہے",
     tr: "çok yakında",
     ar: "قريبًا",
-    nl: "binnenkort"
+    nl: "binnenkort",
+    sv: "kommer snart"
   },
   "settings.appearanceHeading": {
     de: "Erscheinungsbild",
@@ -7373,7 +7939,8 @@ registerColocatedStatic({
     ur: "ظاہری انداز",
     tr: "Görünüm",
     ar: "المظهر",
-    nl: "Weergave"
+    nl: "Weergave",
+    sv: "Utseende"
   },
   "settings.appearanceAria": {
     de: "Erscheinungsbild",
@@ -7386,7 +7953,8 @@ registerColocatedStatic({
     ur: "ظاہری انداز",
     tr: "Görünüm",
     ar: "المظهر",
-    nl: "Weergave"
+    nl: "Weergave",
+    sv: "Utseende"
   },
   "settings.appearanceHint": {
     de: "Hell, Dunkel oder wie auf deinem Gerät.",
@@ -7399,7 +7967,8 @@ registerColocatedStatic({
     ur: "روشن، تاریک یا آپ کے آلے کے مطابق۔",
     tr: "Açık, koyu veya cihazına uygun.",
     ar: "فاتح، داكن، أو مطابق لجهازك.",
-    nl: "Licht, donker of zoals op je apparaat."
+    nl: "Licht, donker of zoals op je apparaat.",
+    sv: "Ljust, mörkt eller som på din enhet."
   },
   "settings.stageStickerHeading": {
     de: "Lauschebär-Sticker in Übungen",
@@ -7412,7 +7981,8 @@ registerColocatedStatic({
     ur: "مشقوں میں Lauscher اسٹیکر",
     tr: "Alıştırmalarda Lauscher çıkartması",
     ar: "ملصق Lauscher في التمارين",
-    nl: "Lauschebär-sticker bij oefeningen"
+    nl: "Lauschebär-sticker bij oefeningen",
+    sv: "Lauschebär-klistermärke i övningar"
   },
   "settings.stageStickerHint": {
     de: "Zeigt Lauschebär als kleinen Sticker auf der Übungsbühne. Ausgeschaltet bleibt die Bühne ganz schlicht.",
@@ -7425,7 +7995,8 @@ registerColocatedStatic({
     ur: "مشق کے اسٹیج پر ریکون کو چھوٹے اسٹیکر کے طور پر دکھاتا ہے۔ بند ہونے پر اسٹیج سادہ رہتا ہے۔",
     tr: "Rakunu alıştırma sahnesinde küçük bir çıkartma olarak gösterir. Kapalıyken sahne sade kalır.",
     ar: "يعرض الراكون كملصق صغير على منصة التمرين. عند الإيقاف تبقى المنصة بسيطة.",
-    nl: "Toont Lauschebär als kleine sticker op het oefenpodium. Uitgeschakeld blijft het podium helemaal rustig."
+    nl: "Toont Lauschebär als kleine sticker op het oefenpodium. Uitgeschakeld blijft het podium helemaal rustig.",
+    sv: "Visar tvättbjörnen som ett litet klistermärke på övningsscenen. Avstängt är scenen tom."
   },
   "settings.stageStickerAria": {
     de: "Lauschebär-Sticker auf der Übungsbühne zeigen",
@@ -7438,7 +8009,8 @@ registerColocatedStatic({
     ur: "مشق کے اسٹیج پر Lauscher اسٹیکر دکھائیں",
     tr: "Alıştırma sahnesinde Lauscher çıkartmasını göster",
     ar: "إظهار ملصق Lauscher على منصة التمرين",
-    nl: "Lauschebär-sticker op het oefenpodium tonen"
+    nl: "Lauschebär-sticker op het oefenpodium tonen",
+    sv: "Visa Lauschebär-klistermärket på övningsscenen"
   },
   "settings.appearanceLight": {
     de: "Hell",
@@ -7451,7 +8023,8 @@ registerColocatedStatic({
     ur: "روشن",
     tr: "Açık",
     ar: "فاتح",
-    nl: "Licht"
+    nl: "Licht",
+    sv: "Ljust"
   },
   "settings.appearanceDark": {
     de: "Dunkel",
@@ -7464,7 +8037,8 @@ registerColocatedStatic({
     ur: "تاریک",
     tr: "Karanlık",
     ar: "داكن",
-    nl: "Donker"
+    nl: "Donker",
+    sv: "Mörkt"
   },
   "settings.appearanceSystem": {
     de: "System",
@@ -7477,7 +8051,8 @@ registerColocatedStatic({
     ur: "سسٹم",
     tr: "Sistem",
     ar: "النظام",
-    nl: "Systeem"
+    nl: "Systeem",
+    sv: "System"
   },
   "settings.themeHeading": {
     de: "Farbschema / Themes",
@@ -7490,7 +8065,8 @@ registerColocatedStatic({
     ur: "رنگ اسکیم / تھیمز",
     tr: "Renk Düzeni / Temalar",
     ar: "لوحة الألوان / السمات",
-    nl: "Kleurenschema / Thema's"
+    nl: "Kleurenschema / Thema's",
+    sv: "Färgschema / teman"
   },
   "settings.themeHint": {
     de: "Farben für hellen und dunklen Modus.",
@@ -7503,7 +8079,8 @@ registerColocatedStatic({
     ur: "روشن اور تاریک موڈ کے لیے رنگوں کے انتخاب۔",
     tr: "Açık ve koyu mod için renk paletleri.",
     ar: "لوحات ألوان للوضع الفاتح والداكن.",
-    nl: "Kleurenpaletten voor lichte en donkere modus."
+    nl: "Kleurenpaletten voor lichte en donkere modus.",
+    sv: "Färger för ljust och mörkt läge."
   },
   "settings.themeForest": {
     de: "Folk",
@@ -7516,7 +8093,8 @@ registerColocatedStatic({
     ur: "فوک",
     tr: "Folk",
     ar: "فولك",
-    nl: "Folk"
+    nl: "Folk",
+    sv: "Folk"
   },
   "settings.themeCoast": {
     de: "Klassik",
@@ -7529,7 +8107,8 @@ registerColocatedStatic({
     ur: "کلاسیکی",
     tr: "Klasik",
     ar: "كلاسيكي",
-    nl: "Klassiek"
+    nl: "Klassiek",
+    sv: "Klassiskt"
   },
   "settings.themeDusk": {
     de: "Jazz",
@@ -7542,7 +8121,8 @@ registerColocatedStatic({
     ur: "جاز",
     tr: "Caz",
     ar: "جاز",
-    nl: "Jazz"
+    nl: "Jazz",
+    sv: "Jazz"
   },
   "settings.themeAmbient": {
     de: "Ambient",
@@ -7555,7 +8135,8 @@ registerColocatedStatic({
     ur: "ایمبیئنٹ",
     tr: "Ambient",
     ar: "أمبينت",
-    nl: "Ambient"
+    nl: "Ambient",
+    sv: "Ambient"
   },
   "settings.themeMetal": {
     de: "Metal",
@@ -7568,7 +8149,8 @@ registerColocatedStatic({
     ur: "میٹل",
     tr: "Metal",
     ar: "ميتال",
-    nl: "Metal"
+    nl: "Metal",
+    sv: "Metal"
   },
   "settings.themeConcert": {
     de: "Konzertsaal",
@@ -7581,7 +8163,8 @@ registerColocatedStatic({
     ur: "کنسرٹ ہال",
     tr: "Konser Salonu",
     ar: "قاعة حفلات",
-    nl: "Concertzaal"
+    nl: "Concertzaal",
+    sv: "Konsertsal"
   },
   "settings.themeMidnight": {
     de: "Mitternachts-Jazz",
@@ -7594,7 +8177,8 @@ registerColocatedStatic({
     ur: "آدھی رات جاز",
     tr: "Gece Yarısı Cazı",
     ar: "جاز منتصف الليل",
-    nl: "Middernacht-jazz"
+    nl: "Middernacht-jazz",
+    sv: "Midnattsjazz"
   },
   "settings.themeStudio": {
     de: "Analog-Studio",
@@ -7607,7 +8191,8 @@ registerColocatedStatic({
     ur: "اینالاگ اسٹوڈیو",
     tr: "Analog Stüdyo",
     ar: "الاستوديو التناظري",
-    nl: "Analoge studio"
+    nl: "Analoge studio",
+    sv: "Analog studio"
   },
   "settings.themeCosmos": {
     de: "Klangkosmos",
@@ -7620,7 +8205,8 @@ registerColocatedStatic({
     ur: "صوتی کائنات",
     tr: "Ses Kozmosu",
     ar: "كون الصوت",
-    nl: "Klankkosmos"
+    nl: "Klankkosmos",
+    sv: "Klangkosmos"
   },
   "settings.themeActive": {
     de: "Aktiv",
@@ -7633,7 +8219,8 @@ registerColocatedStatic({
     ur: "فعال",
     tr: "Etkin",
     ar: "نشط",
-    nl: "Actief"
+    nl: "Actief",
+    sv: "Aktivt"
   },
   "settings.themeSelect": {
     de: "Auswählen",
@@ -7646,7 +8233,8 @@ registerColocatedStatic({
     ur: "منتخب کریں",
     tr: "Seç",
     ar: "اختيار",
-    nl: "Selecteren"
+    nl: "Selecteren",
+    sv: "Välj"
   },
   "settings.customizeThemesBtn": {
     de: "Eigenes Theme im Konto gestalten →",
@@ -7659,7 +8247,8 @@ registerColocatedStatic({
     ur: "اکاؤنٹ میں اپنا تھیم بنائیں ←",
     tr: "Hesap'ta Özel Tema Tasarla →",
     ar: "تصميم سمة مخصّصة في حسابي ←",
-    nl: "Eigen thema ontwerpen in Account →"
+    nl: "Eigen thema ontwerpen in Account →",
+    sv: "Skapa eget tema i kontot\u00a0→"
   },
   "space.themesTitle": {
     de: "Farbdesigner",
@@ -7672,7 +8261,8 @@ registerColocatedStatic({
     ur: "رنگ اسٹوڈیو",
     tr: "Renk Stüdyosu",
     ar: "مصمّم الألوان",
-    nl: "Kleurenstudio"
+    nl: "Kleurenstudio",
+    sv: "Färgstudio"
   },
   "space.chooseThemeInSettingsBtn": {
     de: "Theme auswählen →",
@@ -7685,7 +8275,8 @@ registerColocatedStatic({
     ur: "تھیم منتخب کریں ←",
     tr: "Tema seç →",
     ar: "اختر سمة ←",
-    nl: "Thema kiezen →"
+    nl: "Thema kiezen →",
+    sv: "Välj tema\u00a0→"
   },
   "space.themesSub": {
     de: "Gestalte bis zu 3 eigene Farbschemas mit R/G/B/A-Farbwähler. Auswählen kannst du sie – wie alle Themes – in den App-Einstellungen unter „Optik & Farbschema“.",
@@ -7698,7 +8289,8 @@ registerColocatedStatic({
     ur: "R/G/B/A کلر پکر سے 3 تک اپنے ذاتی تھیمز بنائیں۔ انہیں – باقی تمام تھیمز کی طرح – ایپ سیٹنگز میں «ظاہری شکل اور تھیمز» کے تحت منتخب کریں۔",
     tr: "R/G/B/A renk seçiciyle 3’e kadar özel tema tasarla. Onları – tüm temalar gibi – uygulama ayarlarında «Görünüm ve Temalar» altında seçersin.",
     ar: "صمّم ما يصل إلى 3 سمات خاصة بك عبر منتقي الألوان R/G/B/A. تختارها – مثل كل السمات – من إعدادات التطبيق ضمن «المظهر والسمات».",
-    nl: "Ontwerp tot 3 eigen kleurenthema's met de R/G/B/A-kleurenkiezer. Je kiest ze – net als elk thema – in de app-instellingen onder “Uiterlijk & thema”."
+    nl: "Ontwerp tot 3 eigen kleurenthema's met de R/G/B/A-kleurenkiezer. Je kiest ze – net als elk thema – in de app-instellingen onder “Uiterlijk & thema”.",
+    sv: "Skapa upp till 3 egna teman med färgväljaren R/G/B/A. Du väljer dem som alla andra teman i appinställningarna under ”Utseende och färgschema”."
   },
   "space.customSlotsLabel": {
     de: "Deine 3 eigenen Theme-Plätze",
@@ -7711,7 +8303,8 @@ registerColocatedStatic({
     ur: "آپ کی 3 ذاتی تھیم جگہیں",
     tr: "3 Özel Tema Yuvan",
     ar: "خانات السمات المخصّصة (3)",
-    nl: "Je 3 eigen themaplekken"
+    nl: "Je 3 eigen themaplekken",
+    sv: "Dina 3 egna temaplatser"
   },
   "space.createCustomThemeBtn": {
     de: "Eigenes Theme kreieren",
@@ -7724,7 +8317,8 @@ registerColocatedStatic({
     ur: "اپنا تھیم تخلیق کریں",
     tr: "Özel Tema Oluştur",
     ar: "إنشاء سمة مخصّصة",
-    nl: "Eigen thema maken"
+    nl: "Eigen thema maken",
+    sv: "Skapa eget tema"
   },
   "space.editorSlotLabel": {
     de: "Speicherplatz (1–3)",
@@ -7737,7 +8331,8 @@ registerColocatedStatic({
     ur: "محفوظ کرنے کی جگہ (1–3)",
     tr: "Kayıt Yuvası (1–3)",
     ar: "خانة الحفظ (1–3)",
-    nl: "Opslagplek (1–3)"
+    nl: "Opslagplek (1–3)",
+    sv: "Plats (1–3)"
   },
   "space.customThemeNameLabel": {
     de: "Name des Themes",
@@ -7750,7 +8345,8 @@ registerColocatedStatic({
     ur: "تھیم کا نام",
     tr: "Tema Adı",
     ar: "اسم السمة",
-    nl: "Themanaam"
+    nl: "Themanaam",
+    sv: "Temats namn"
   },
   "space.customThemeNamePlaceholder": {
     de: "z. B. Studio Warm",
@@ -7763,7 +8359,8 @@ registerColocatedStatic({
     ur: "مثلاً اسٹوڈیو وارم",
     tr: "ör. Sıcak Stüdyo",
     ar: "مثلًا: دفء الاستوديو",
-    nl: "bijv. Studio Warm"
+    nl: "bijv. Studio Warm",
+    sv: "t.ex. Studio varm"
   },
   "space.templateLabel": {
     de: "Basis-Vorlage",
@@ -7776,7 +8373,8 @@ registerColocatedStatic({
     ur: "بنیادی ٹیمپلیٹ",
     tr: "Temel Şablon",
     ar: "القالب الأساسي",
-    nl: "Basissjabloon"
+    nl: "Basissjabloon",
+    sv: "Grundmall"
   },
   "space.loadTemplateBtn": {
     de: "Laden",
@@ -7789,7 +8387,8 @@ registerColocatedStatic({
     ur: "لوڈ کریں",
     tr: "Yükle",
     ar: "تحميل",
-    nl: "Laden"
+    nl: "Laden",
+    sv: "Läs in"
   },
   "space.pickRoleLabel": {
     de: "Farben anpassen (Antippen öffnet / schließt Color-Picker)",
@@ -7802,7 +8401,8 @@ registerColocatedStatic({
     ur: "رنگ ترتیب دیں (کلر پکر کھولنے / بند کرنے کے لیے ٹیپ کریں)",
     tr: "Renkleri özelleştir (seçiciyi açmak / kapatmak için dokun)",
     ar: "تخصيص الألوان (اضغط لفتح / إغلاق المنتقي)",
-    nl: "Kleuren aanpassen (tikken opent / sluit kleurenkiezer)"
+    nl: "Kleuren aanpassen (tikken opent / sluit kleurenkiezer)",
+    sv: "Anpassa färger (tryck för att öppna / stänga väljaren)"
   },
   "space.rgbaPickerLabel": {
     de: "Farbe per Color-Picker (R, G, B, A) anpassen",
@@ -7815,7 +8415,8 @@ registerColocatedStatic({
     ur: "کلر پکر (R, G, B, A) سے رنگ بدلیں",
     tr: "RGBA renk seçiciyle rengi ayarla",
     ar: "ضبط اللون بمنتقي RGBA",
-    nl: "Kleur aanpassen met kleurenkiezer (R, G, B, A)"
+    nl: "Kleur aanpassen met kleurenkiezer (R, G, B, A)",
+    sv: "Justera färg med färgväljaren (R, G, B, A)"
   },
   "space.nativePickerTitle": {
     de: "System-Farbwähler öffnen",
@@ -7828,7 +8429,8 @@ registerColocatedStatic({
     ur: "سسٹم کلر پکر کھولیں",
     tr: "Sistem renk seçicisini aç",
     ar: "فتح منتقي ألوان النظام",
-    nl: "Systeemkleurenkiezer openen"
+    nl: "Systeemkleurenkiezer openen",
+    sv: "Öppna systemets färgväljare"
   },
   "space.svPadLabel": {
     de: "Sättigung und Helligkeit",
@@ -7841,7 +8443,8 @@ registerColocatedStatic({
     ur: "سیرابی اور چمک",
     tr: "Doygunluk ve parlaklık",
     ar: "التشبع والسطوع",
-    nl: "Verzadiging en helderheid"
+    nl: "Verzadiging en helderheid",
+    sv: "Mättnad och ljusstyrka"
   },
   "space.hueLabel": {
     de: "Farbton",
@@ -7854,7 +8457,8 @@ registerColocatedStatic({
     ur: "رنگت (Hue)",
     tr: "Ton",
     ar: "درجة اللون",
-    nl: "Kleurtoon"
+    nl: "Kleurtoon",
+    sv: "Färgton"
   },
   "space.channelRedSliderLabel": {
     de: "Rot (R)",
@@ -7867,7 +8471,8 @@ registerColocatedStatic({
     ur: "سرخ (R)",
     tr: "Kırmızı (R)",
     ar: "الأحمر (R)",
-    nl: "Rood (R)"
+    nl: "Rood (R)",
+    sv: "Rött (R)"
   },
   "space.channelRedValueLabel": {
     de: "Rotwert (R)",
@@ -7880,7 +8485,8 @@ registerColocatedStatic({
     ur: "سرخ رنگ کی قدر (R)",
     tr: "Kırmızı değeri (R)",
     ar: "قيمة الأحمر (R)",
-    nl: "Roodwaarde (R)"
+    nl: "Roodwaarde (R)",
+    sv: "Rödvärde (R)"
   },
   "space.channelGreenSliderLabel": {
     de: "Grün (G)",
@@ -7893,7 +8499,8 @@ registerColocatedStatic({
     ur: "سبز (G)",
     tr: "Yeşil (G)",
     ar: "الأخضر (G)",
-    nl: "Groen (G)"
+    nl: "Groen (G)",
+    sv: "Grönt (G)"
   },
   "space.channelGreenValueLabel": {
     de: "Grünwert (G)",
@@ -7906,7 +8513,8 @@ registerColocatedStatic({
     ur: "سبز رنگ کی قدر (G)",
     tr: "Yeşil değeri (G)",
     ar: "قيمة الأخضر (G)",
-    nl: "Groenwaarde (G)"
+    nl: "Groenwaarde (G)",
+    sv: "Grönvärde (G)"
   },
   "space.channelBlueSliderLabel": {
     de: "Blau (B)",
@@ -7919,7 +8527,8 @@ registerColocatedStatic({
     ur: "نیلا (B)",
     tr: "Mavi (B)",
     ar: "الأزرق (B)",
-    nl: "Blauw (B)"
+    nl: "Blauw (B)",
+    sv: "Blått (B)"
   },
   "space.channelBlueValueLabel": {
     de: "Blauwert (B)",
@@ -7932,7 +8541,8 @@ registerColocatedStatic({
     ur: "نیلے رنگ کی قدر (B)",
     tr: "Mavi değeri (B)",
     ar: "قيمة الأزرق (B)",
-    nl: "Blauwwaarde (B)"
+    nl: "Blauwwaarde (B)",
+    sv: "Blåvärde (B)"
   },
   "space.channelAlphaSliderLabel": {
     de: "Deckkraft (A)",
@@ -7945,7 +8555,8 @@ registerColocatedStatic({
     ur: "غیر شفافیت (A)",
     tr: "Opaklık (A)",
     ar: "العتامة (A)",
-    nl: "Dekking (A)"
+    nl: "Dekking (A)",
+    sv: "Täckning (A)"
   },
   "space.channelAlphaValueLabel": {
     de: "Deckkraftwert (A)",
@@ -7958,7 +8569,8 @@ registerColocatedStatic({
     ur: "غیر شفافیت کی قدر (A)",
     tr: "Opaklık değeri (A)",
     ar: "قيمة العتامة (A)",
-    nl: "Dekkingswaarde (A)"
+    nl: "Dekkingswaarde (A)",
+    sv: "Täckningsvärde (A)"
   },
   "space.livePreviewLabel": {
     de: "Live in der App ansehen",
@@ -7971,7 +8583,8 @@ registerColocatedStatic({
     ur: "ایپ میں براہِ راست دیکھیں",
     tr: "Uygulama genelinde canlı önizle",
     ar: "معاينة فورية في التطبيق",
-    nl: "Live bekijken in de app"
+    nl: "Live bekijken in de app",
+    sv: "Förhandsvisa direkt i appen"
   },
   "space.saveCustomThemeBtn": {
     de: "Theme speichern & aktivieren",
@@ -7984,7 +8597,8 @@ registerColocatedStatic({
     ur: "تھیم محفوظ اور فعال کریں",
     tr: "Temayı Kaydet ve Etkinleştir",
     ar: "حفظ وتفعيل السمة",
-    nl: "Thema opslaan & activeren"
+    nl: "Thema opslaan & activeren",
+    sv: "Spara och aktivera tema"
   },
   "space.cancelCustomThemeBtn": {
     de: "Schließen",
@@ -7997,7 +8611,8 @@ registerColocatedStatic({
     ur: "بند کریں",
     tr: "Kapat",
     ar: "إغلاق",
-    nl: "Sluiten"
+    nl: "Sluiten",
+    sv: "Stäng"
   },
   "space.tplForestLight": {
     de: "Folk • Hell",
@@ -8010,7 +8625,8 @@ registerColocatedStatic({
     ur: "فوک • روشن",
     tr: "Folk • Açık",
     ar: "فولك • فاتح",
-    nl: "Folk • Licht"
+    nl: "Folk • Licht",
+    sv: "Folk • Ljust"
   },
   "space.tplForestDark": {
     de: "Folk • Dunkel",
@@ -8023,7 +8639,8 @@ registerColocatedStatic({
     ur: "فوک • تاریک",
     tr: "Folk • Karanlık",
     ar: "فولك • داكن",
-    nl: "Folk • Donker"
+    nl: "Folk • Donker",
+    sv: "Folk • Mörkt"
   },
   "space.tplCoastLight": {
     de: "Klassik • Hell",
@@ -8036,7 +8653,8 @@ registerColocatedStatic({
     ur: "کلاسیکی • روشن",
     tr: "Klasik • Açık",
     ar: "كلاسيكي • فاتح",
-    nl: "Klassiek • Licht"
+    nl: "Klassiek • Licht",
+    sv: "Klassiskt • Ljust"
   },
   "space.tplCoastDark": {
     de: "Klassik • Dunkel",
@@ -8049,7 +8667,8 @@ registerColocatedStatic({
     ur: "کلاسیکی • تاریک",
     tr: "Klasik • Karanlık",
     ar: "كلاسيكي • داكن",
-    nl: "Klassiek • Donker"
+    nl: "Klassiek • Donker",
+    sv: "Klassiskt • Mörkt"
   },
   "space.tplDuskLight": {
     de: "Jazz • Hell",
@@ -8062,7 +8681,8 @@ registerColocatedStatic({
     ur: "جاز • روشن",
     tr: "Caz • Açık",
     ar: "جاز • فاتح",
-    nl: "Jazz • Licht"
+    nl: "Jazz • Licht",
+    sv: "Jazz • Ljust"
   },
   "space.tplDuskDark": {
     de: "Jazz • Dunkel",
@@ -8075,7 +8695,8 @@ registerColocatedStatic({
     ur: "جاز • تاریک",
     tr: "Caz • Karanlık",
     ar: "جاز • داكن",
-    nl: "Jazz • Donker"
+    nl: "Jazz • Donker",
+    sv: "Jazz • Mörkt"
   },
   "space.tplAmbientLight": {
     de: "Ambient • Hell",
@@ -8088,7 +8709,8 @@ registerColocatedStatic({
     ur: "ایمبیئنٹ • روشن",
     tr: "Ambient • Açık",
     ar: "أمبينت • فاتح",
-    nl: "Ambient • Licht"
+    nl: "Ambient • Licht",
+    sv: "Ambient • Ljust"
   },
   "space.tplAmbientDark": {
     de: "Ambient • Dunkel",
@@ -8101,7 +8723,8 @@ registerColocatedStatic({
     ur: "ایمبیئنٹ • تاریک",
     tr: "Ambient • Karanlık",
     ar: "أمبينت • داكن",
-    nl: "Ambient • Donker"
+    nl: "Ambient • Donker",
+    sv: "Ambient • Mörkt"
   },
   "space.tplMetal": {
     de: "Metal • Dunkel",
@@ -8114,7 +8737,8 @@ registerColocatedStatic({
     ur: "میٹل • تاریک",
     tr: "Metal • Karanlık",
     ar: "ميتال • داكن",
-    nl: "Metal • Donker"
+    nl: "Metal • Donker",
+    sv: "Metal • Mörkt"
   },
   "metro.bpmEditTitle": {
     de: "Tippen, um BPM genau einzugeben",
@@ -8127,7 +8751,8 @@ registerColocatedStatic({
     ur: "درست BPM درج کرنے کے لیے ٹیپ کریں",
     tr: "Tam BPM girmek için dokun",
     ar: "اضغط لإدخال قيمة BPM دقيقة",
-    nl: "Tik om exacte BPM in te voeren"
+    nl: "Tik om exacte BPM in te voeren",
+    sv: "Tryck för att ange exakt BPM"
   },
   "metro.bpmEditAria": {
     de: "BPM genau eingeben",
@@ -8140,7 +8765,8 @@ registerColocatedStatic({
     ur: "درست BPM درج کریں",
     tr: "Tam BPM gir",
     ar: "إدخال قيمة BPM دقيقة",
-    nl: "Exacte BPM invoeren"
+    nl: "Exacte BPM invoeren",
+    sv: "Ange exakt BPM"
   },
   "metro.bpmInputAria": {
     de: "Genaue BPM eingeben (30–240)",
@@ -8153,7 +8779,8 @@ registerColocatedStatic({
     ur: "درست BPM درج کریں (30–240)",
     tr: "Tam BPM gir (30–240)",
     ar: "إدخال قيمة BPM دقيقة (30–240)",
-    nl: "Exacte BPM invoeren (30–240)"
+    nl: "Exacte BPM invoeren (30–240)",
+    sv: "Ange exakt BPM (30–240)"
   },
   "metro.tapTitle": {
     de: "Tippen für Live-Tempo (Tap-Tempo)",
@@ -8166,7 +8793,8 @@ registerColocatedStatic({
     ur: "لائیو رفتار جاننے کے لیے ٹیپ کریں (Tap Tempo)",
     tr: "Canlı tempo için dokun (Tap Tempo)",
     ar: "انقر لتحديد السرعة مباشرة (Tap Tempo)",
-    nl: "Tik voor live tempo (taptempo)"
+    nl: "Tik voor live tempo (taptempo)",
+    sv: "Tryck för livetempo (tap tempo)"
   },
   "metro.tapLabel": {
     de: "TAP",
@@ -8179,7 +8807,8 @@ registerColocatedStatic({
     ur: "TAP",
     tr: "TAP",
     ar: "نقر",
-    nl: "TAP"
+    nl: "TAP",
+    sv: "TAP"
   },
   "metro.tapHint": {
     de: "Tempo tippen",
@@ -8192,7 +8821,8 @@ registerColocatedStatic({
     ur: "ٹیمپو ٹیپ کریں",
     tr: "Tempo vur",
     ar: "انقر للسرعة",
-    nl: "Tempo tikken"
+    nl: "Tempo tikken",
+    sv: "Tryck in tempot"
   },
   "metro.sliderAria": {
     de: "Tempo in BPM",
@@ -8205,7 +8835,8 @@ registerColocatedStatic({
     ur: "BPM میں رفتار",
     tr: "BPM cinsinden tempo",
     ar: "السرعة بوحدة BPM",
-    nl: "Tempo in BPM"
+    nl: "Tempo in BPM",
+    sv: "Tempo i BPM"
   },
   "metro.startBtn": {
     de: "▶ Metronom starten",
@@ -8218,7 +8849,8 @@ registerColocatedStatic({
     ur: "▶ میٹرونوم شروع کریں",
     tr: "▶ Metronomu Başlat",
     ar: "▶ تشغيل المترونوم",
-    nl: "▶ Metronoom starten"
+    nl: "▶ Metronoom starten",
+    sv: "▶\u00a0Starta metronomen"
   },
   "metro.beatsHeading": {
     de: "Zählzeiten & Betonung",
@@ -8231,7 +8863,8 @@ registerColocatedStatic({
     ur: "بیٹس اور زور (Accents)",
     tr: "Vuruşlar ve Vurgular",
     ar: "النبضات والنبر",
-    nl: "Tellen & accenten"
+    nl: "Tellen & accenten",
+    sv: "Taktslag och betoning"
   },
   "metro.beatRemoveTitle": {
     de: "Zählzeit entfernen",
@@ -8244,7 +8877,8 @@ registerColocatedStatic({
     ur: "بیٹ کم کریں",
     tr: "Vuruşu kaldır",
     ar: "إزالة نبضة",
-    nl: "Tel verwijderen"
+    nl: "Tel verwijderen",
+    sv: "Ta bort taktslag"
   },
   "metro.beatAddTitle": {
     de: "Zählzeit hinzufügen",
@@ -8257,7 +8891,8 @@ registerColocatedStatic({
     ur: "بیٹ شامل کریں",
     tr: "Vuruş ekle",
     ar: "إضافة نبضة",
-    nl: "Tel toevoegen"
+    nl: "Tel toevoegen",
+    sv: "Lägg till taktslag"
   },
   "metro.presetsAria": {
     de: "Takt-Vorlagen",
@@ -8270,7 +8905,8 @@ registerColocatedStatic({
     ur: "تال کے سانچے",
     tr: "Ölçü ön ayarları",
     ar: "قوالب الأوزان",
-    nl: "Maatsoort-presets"
+    nl: "Maatsoort-presets",
+    sv: "Taktmallar"
   },
   "metro.beatsAria": {
     de: "Zählzeiten",
@@ -8283,7 +8919,8 @@ registerColocatedStatic({
     ur: "بیٹس",
     tr: "Vuruşlar",
     ar: "النبضات",
-    nl: "Tellen"
+    nl: "Tellen",
+    sv: "Taktslag"
   },
   "metro.stateAccent": {
     de: "Akzent",
@@ -8296,7 +8933,8 @@ registerColocatedStatic({
     ur: "اکسنٹ",
     tr: "Vurgulu",
     ar: "نبر",
-    nl: "Accent"
+    nl: "Accent",
+    sv: "Accent"
   },
   "metro.stateNormal": {
     de: "Normal",
@@ -8309,7 +8947,8 @@ registerColocatedStatic({
     ur: "نارمل",
     tr: "Normal",
     ar: "عادي",
-    nl: "Normaal"
+    nl: "Normaal",
+    sv: "Normal"
   },
   "metro.stateMuted": {
     de: "Stumm",
@@ -8322,7 +8961,8 @@ registerColocatedStatic({
     ur: "خاموش",
     tr: "Sessiz",
     ar: "صامت",
-    nl: "Gedempt"
+    nl: "Gedempt",
+    sv: "Tyst"
   },
   "metro.subdivLabel": {
     de: "Unterteilung:",
@@ -8335,7 +8975,8 @@ registerColocatedStatic({
     ur: "ذیلی تقسیم:",
     tr: "Alt bölüm:",
     ar: "التقسيم:",
-    nl: "Onderverdeling:"
+    nl: "Onderverdeling:",
+    sv: "Underdelning:"
   },
   "metro.sub1": {
     de: "1×",
@@ -8348,7 +8989,8 @@ registerColocatedStatic({
     ur: "1×",
     tr: "1×",
     ar: "1×",
-    nl: "1×"
+    nl: "1×",
+    sv: "1×"
   },
   "metro.sub2": {
     de: "2×",
@@ -8361,7 +9003,8 @@ registerColocatedStatic({
     ur: "2×",
     tr: "2×",
     ar: "2×",
-    nl: "2×"
+    nl: "2×",
+    sv: "2×"
   },
   "metro.sub3": {
     de: "3×",
@@ -8374,7 +9017,8 @@ registerColocatedStatic({
     ur: "3×",
     tr: "3×",
     ar: "3×",
-    nl: "3×"
+    nl: "3×",
+    sv: "3×"
   },
   "metro.sub4": {
     de: "4×",
@@ -8387,7 +9031,8 @@ registerColocatedStatic({
     ur: "4×",
     tr: "4×",
     ar: "4×",
-    nl: "4×"
+    nl: "4×",
+    sv: "4×"
   },
   "metro.subShuffle": {
     de: "Shuffle",
@@ -8400,7 +9045,8 @@ registerColocatedStatic({
     ur: "شفل",
     tr: "Shuffle",
     ar: "شفل",
-    nl: "Shuffle"
+    nl: "Shuffle",
+    sv: "Shuffle"
   },
   "metro.subShuffleTitle": {
     de: "Shuffle: Achtel im Triolen-Feeling (lang – kurz)",
@@ -8413,7 +9059,8 @@ registerColocatedStatic({
     ur: "شفل: ٹرپلٹ احساس کے ساتھ آٹھویں (لمبا – چھوٹا)",
     tr: "Shuffle: üçleme hissiyle sekizlik notalar (uzun – kısa)",
     ar: "شفل: ذوات سن بإحساس ثلاثي (طويل – قصير)",
-    nl: "Shuffle: achtste noten met triolengevoel (lang – kort)"
+    nl: "Shuffle: achtste noten met triolengevoel (lang – kort)",
+    sv: "Shuffle: åttondelar med triolkänsla (lång – kort)"
   },
   "metro.profilesHeading": {
     de: "Metronom-Profile",
@@ -8426,7 +9073,8 @@ registerColocatedStatic({
     ur: "میٹرونوم پروفائلز",
     tr: "Metronom Profilleri",
     ar: "ملفات المترونوم",
-    nl: "Metronoomprofielen"
+    nl: "Metronoomprofielen",
+    sv: "Metronomprofiler"
   },
   "metro.profileNamePlaceholder": {
     de: "Profilname (z. B. 7/8 Funk · 116 BPM)",
@@ -8439,7 +9087,8 @@ registerColocatedStatic({
     ur: "پروفائل کا نام (مثلاً 7/8 Funk · 116 BPM)",
     tr: "Profil adı (ör. 7/8 Funk · 116 BPM)",
     ar: "اسم الملف (مثلًا 7/8 Funk · 116 BPM)",
-    nl: "Profielnaam (bijv. 7/8 Funk · 116 BPM)"
+    nl: "Profielnaam (bijv. 7/8 Funk · 116 BPM)",
+    sv: "Profilnamn (t.ex. 7/8 funk · 116\u00a0BPM)"
   },
   "metro.profileNameAria": {
     de: "Metronom-Profilname",
@@ -8452,7 +9101,8 @@ registerColocatedStatic({
     ur: "میٹرونوم پروفائل کا نام",
     tr: "Metronom profil adı",
     ar: "اسم ملف المترونوم",
-    nl: "Naam metronoomprofiel"
+    nl: "Naam metronoomprofiel",
+    sv: "Namn på metronomprofil"
   },
   "metro.saveProfileBtn": {
     de: "Speichern",
@@ -8465,7 +9115,8 @@ registerColocatedStatic({
     ur: "محفوظ کریں",
     tr: "Kaydet",
     ar: "حفظ",
-    nl: "Opslaan"
+    nl: "Opslaan",
+    sv: "Spara"
   },
   "metro.soundHeading": {
     de: "Klick-Sounds",
@@ -8478,7 +9129,8 @@ registerColocatedStatic({
     ur: "کلک آوازیں",
     tr: "Klik Sesleri",
     ar: "أصوات النقرة",
-    nl: "Klikgeluiden"
+    nl: "Klikgeluiden",
+    sv: "Klickljud"
   },
   "metro.soundDesc": {
     de: "Wähle aus verschiedenen Klick- und Percussion-Stimmen für dein Metronom.",
@@ -8491,7 +9143,8 @@ registerColocatedStatic({
     ur: "اپنے میٹرونوم کے لیے مختلف کلک اور پرکشن آوازوں میں سے منتخب کریں۔",
     tr: "Metronomun için farklı klik ve perküsyon sesleri arasından seçim yap.",
     ar: "اختر من بين أصوات النقرات والإيقاعات المختلفة للمترونوم.",
-    nl: "Kies uit verschillende klik- en percussiegeluiden voor je metronoom."
+    nl: "Kies uit verschillende klik- en percussiegeluiden voor je metronoom.",
+    sv: "Välj mellan olika klick- och slagverksljud för metronomen."
   },
   "metro.soundStandard": {
     de: "Standard-Klick",
@@ -8504,7 +9157,8 @@ registerColocatedStatic({
     ur: "معیاری کلک",
     tr: "Standart Klik",
     ar: "نقرة قياسية",
-    nl: "Standaardklik"
+    nl: "Standaardklik",
+    sv: "Standardklick"
   },
   "metro.soundWoodblock": {
     de: "Woodblock",
@@ -8517,7 +9171,8 @@ registerColocatedStatic({
     ur: "ووڈ بلاک",
     tr: "Woodblock",
     ar: "وود بلوك",
-    nl: "Woodblock"
+    nl: "Woodblock",
+    sv: "Woodblock"
   },
   "metro.soundCowbell": {
     de: "Cowbell",
@@ -8530,7 +9185,8 @@ registerColocatedStatic({
     ur: "کاؤ بیل",
     tr: "Cowbell",
     ar: "كاو بيل",
-    nl: "Cowbell"
+    nl: "Cowbell",
+    sv: "Koskälla"
   },
   "metro.soundRimshot": {
     de: "Rimshot",
@@ -8543,7 +9199,8 @@ registerColocatedStatic({
     ur: "رِم شاٹ",
     tr: "Rimshot",
     ar: "ريم شوت",
-    nl: "Rimshot"
+    nl: "Rimshot",
+    sv: "Rimshot"
   },
   "metro.mixHeading": {
     de: "Lautstärke",
@@ -8556,7 +9213,8 @@ registerColocatedStatic({
     ur: "والیوم",
     tr: "Ses Düzeyi",
     ar: "مستوى الصوت",
-    nl: "Volume"
+    nl: "Volume",
+    sv: "Volym"
   },
   "metro.volMaster": {
     de: "Gesamtlautstärke",
@@ -8569,7 +9227,8 @@ registerColocatedStatic({
     ur: "مجموعی والیوم",
     tr: "Ana ses düzeyi",
     ar: "الصوت الرئيسي",
-    nl: "Hoofdvolume"
+    nl: "Hoofdvolume",
+    sv: "Total volym"
   },
   "metro.volMasterAria": {
     de: "Gesamtlautstärke des Metronoms anpassen",
@@ -8582,7 +9241,8 @@ registerColocatedStatic({
     ur: "میٹرونوم کا مجموعی والیوم ترتیب دیں",
     tr: "Metronom ana ses düzeyini ayarla",
     ar: "ضبط الصوت الرئيسي للمترونوم",
-    nl: "Hoofdvolume van de metronoom aanpassen"
+    nl: "Hoofdvolume van de metronoom aanpassen",
+    sv: "Justera metronomens totala volym"
   },
   "metro.volAccent": {
     de: "Akzente",
@@ -8595,7 +9255,8 @@ registerColocatedStatic({
     ur: "اکسنٹس (زور)",
     tr: "Vurgular",
     ar: "النبضات المنبورة",
-    nl: "Accenten"
+    nl: "Accenten",
+    sv: "Accenter"
   },
   "metro.volAccentAria": {
     de: "Lautstärke der akzentuierten Zählzeiten anpassen",
@@ -8608,7 +9269,8 @@ registerColocatedStatic({
     ur: "زور والی بیٹس کا والیوم ترتیب دیں",
     tr: "Vurgulu vuruş ses düzeyini ayarla",
     ar: "ضبط صوت النبضات المنبورة",
-    nl: "Volume van geaccentueerde tellen aanpassen"
+    nl: "Volume van geaccentueerde tellen aanpassen",
+    sv: "Justera volymen för betonade slag"
   },
   "metro.volNormal": {
     de: "Normale Zählzeiten",
@@ -8621,7 +9283,8 @@ registerColocatedStatic({
     ur: "عام بیٹس",
     tr: "Normal vuruşlar",
     ar: "النبضات العادية",
-    nl: "Normale tellen"
+    nl: "Normale tellen",
+    sv: "Vanliga slag"
   },
   "metro.volNormalAria": {
     de: "Lautstärke der normalen Zählzeiten anpassen",
@@ -8634,7 +9297,8 @@ registerColocatedStatic({
     ur: "عام بیٹس کا والیوم ترتیب دیں",
     tr: "Normal vuruş ses düzeyini ayarla",
     ar: "ضبط صوت النبضات العادية",
-    nl: "Volume van de normale tellen aanpassen"
+    nl: "Volume van de normale tellen aanpassen",
+    sv: "Justera volymen för vanliga slag"
   },
   "settings.appResetHeading": {
     de: "App zurücksetzen",
@@ -8647,7 +9311,8 @@ registerColocatedStatic({
     ur: "ایپ ری سیٹ کریں",
     tr: "Uygulamayı Sıfırla",
     ar: "إعادة ضبط التطبيق",
-    nl: "App resetten"
+    nl: "App resetten",
+    sv: "Återställ appen"
   },
   "settings.appResetHint": {
     de: "Löscht alle Daten auf diesem Gerät und startet neu.",
@@ -8660,7 +9325,8 @@ registerColocatedStatic({
     ur: "اس آلے کا تمام ڈیٹا حذف کر کے نئے سرے سے شروع کرتا ہے۔",
     tr: "Bu cihazdaki tüm verileri siler ve yeniden başlar.",
     ar: "يحذف جميع البيانات على هذا الجهاز ويبدأ من جديد.",
-    nl: "Wist alle gegevens op dit apparaat en start opnieuw."
+    nl: "Wist alle gegevens op dit apparaat en start opnieuw.",
+    sv: "Raderar alla data på den här enheten och börjar om."
   },
   "settings.aboutHeading": {
     de: "Über die App",
@@ -8673,7 +9339,8 @@ registerColocatedStatic({
     ur: "ایپ کے بارے میں",
     tr: "Uygulama Hakkında",
     ar: "حول التطبيق",
-    nl: "Over de app"
+    nl: "Over de app",
+    sv: "Om appen"
   },
   "settings.openAboutBtn": {
     de: "Über Lauscher →",
@@ -8686,7 +9353,8 @@ registerColocatedStatic({
     ur: "Lauscher کے بارے میں →",
     tr: "Lauscher Hakkında →",
     ar: "حول Lauscher ←",
-    nl: "Over Lauscher →"
+    nl: "Over Lauscher →",
+    sv: "Om Lauscher\u00a0→"
   },
   "about.title": {
     de: "Über Lauscher",
@@ -8699,7 +9367,8 @@ registerColocatedStatic({
     ur: "Lauscher کے بارے میں",
     tr: "Lauscher Hakkında",
     ar: "حول Lauscher",
-    nl: "Over Lauscher"
+    nl: "Over Lauscher",
+    sv: "Om Lauscher"
   },
   "about.version": {
     de: "Version",
@@ -8712,7 +9381,8 @@ registerColocatedStatic({
     ur: "ورژن",
     tr: "Sürüm",
     ar: "الإصدار",
-    nl: "Versie"
+    nl: "Versie",
+    sv: "Version"
   },
   "about.description": {
     de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
@@ -8725,7 +9395,8 @@ registerColocatedStatic({
     ur: "Lauscher سماعت کی تربیت اور میوزک تھیوری کے لیے آپ کا پرسکون ساتھی ہے: انٹرولز، کورڈز، اسکیلز، تال، نوٹ پڑھنا، گانا اور اسٹوڈیو سننا — امتحانات، علم کے حصے اور ٹیونر، میٹرونوم اور سرکل آف ففتھس جیسے اوزاروں کے ساتھ۔ نہ اشتہارات، نہ اکاؤنٹ، نہ ٹریکنگ — سب کچھ مکمل طور پر آپ کے آلے پر۔",
     tr: "Lauscher, kulak eğitimi ve müzik teorisi için sakin yol arkadaşındır: aralıklar, akorlar, gamlar, ritim, nota okuma, şarkı söyleme ve stüdyo dinlemesi – sınavlar, bilgi bölümü ve akort cihazı, metronom ve beşliler çemberi gibi araçlarla. Reklam, hesap ve takip yok; her şey tamamen cihazında yerel olarak çalışır.",
     ar: "Lauscher هو رفيقك الهادئ لتدريب الأذن الموسيقية ونظريات الموسيقى: الفواصل والأكوردات والسلالم والإيقاع وقراءة النوتة والغناء والاستماع الاستوديوي — مع اختبارات وقسم للمعرفة وأدوات مثل الموالف والمترونوم ودائرة الخامسات. بلا إعلانات ولا حساب ولا تتبّع، ويعمل محليًا بالكامل على جهازك.",
-    nl: "Lauscher is jouw rustige metgezel voor gehoortraining en muziektheorie: intervallen, akkoorden, toonladders, ritme, noten lezen, zingen en studio-luisteren – met examens, kennisbank en hulpmiddelen zoals een stemapparaat, metronoom en kwintencirkel. Zonder reclame, account of tracking – alles draait lokaal op jouw apparaat."
+    nl: "Lauscher is jouw rustige metgezel voor gehoortraining en muziektheorie: intervallen, akkoorden, toonladders, ritme, noten lezen, zingen en studio-luisteren – met examens, kennisbank en hulpmiddelen zoals een stemapparaat, metronoom en kwintencirkel. Zonder reclame, account of tracking – alles draait lokaal op jouw apparaat.",
+    sv: "Lauscher är ditt lugna sällskap för gehörsträning och musikteori: intervall, ackord, skalor, rytm, notläsning, sång och studiolyssning – med prov, en kunskapsdel och verktyg som stämapparat, metronom och kvintcirkel. Ingen reklam, inget konto, ingen spårning – allt körs lokalt på din enhet."
   },
   "about.linksHeading": {
     de: "Kontakt & Rechtliches",
@@ -8738,7 +9409,8 @@ registerColocatedStatic({
     ur: "رابطہ اور قانونی معلومات",
     tr: "İletişim ve Yasal",
     ar: "التواصل والشؤون القانونية",
-    nl: "Contact & juridisch"
+    nl: "Contact & juridisch",
+    sv: "Kontakt och juridiskt"
   },
   "about.linkContact": {
     de: "Nachricht an den Entwickler / Kontakt",
@@ -8751,7 +9423,8 @@ registerColocatedStatic({
     ur: "ڈویلپر کو پیغام / رابطہ",
     tr: "Geliştiriciye Yaz / İletişim",
     ar: "مراسلة المطوّر / التواصل",
-    nl: "Bericht aan de ontwikkelaar / Contact"
+    nl: "Bericht aan de ontwikkelaar / Contact",
+    sv: "Meddelande till utvecklaren / kontakt"
   },
   "about.linkRate": {
     de: "App bewerten",
@@ -8764,7 +9437,8 @@ registerColocatedStatic({
     ur: "ایپ کی درجہ بندی کریں",
     tr: "Uygulamayı Değerlendir",
     ar: "تقييم التطبيق",
-    nl: "Beoordeel de app"
+    nl: "Beoordeel de app",
+    sv: "Betygsätt appen"
   },
   "about.linkShare": {
     de: "Lauscher teilen",
@@ -8777,7 +9451,8 @@ registerColocatedStatic({
     ur: "Lauscher شیئر کریں",
     tr: "Lauscher'ı Paylaş",
     ar: "مشاركة Lauscher",
-    nl: "Deel Lauscher"
+    nl: "Deel Lauscher",
+    sv: "Dela Lauscher"
   },
   "about.linkWebVersion": {
     de: "Webversion",
@@ -8790,7 +9465,8 @@ registerColocatedStatic({
     ur: "ویب ورژن",
     tr: "Web Sürümü",
     ar: "نسخة الويب",
-    nl: "Webversie"
+    nl: "Webversie",
+    sv: "Webbversion"
   },
   "about.linkGetApp": {
     de: "Hol dir die App",
@@ -8803,7 +9479,8 @@ registerColocatedStatic({
     ur: "ایپ حاصل کریں",
     tr: "Uygulamayı İndir",
     ar: "الحصول على التطبيق",
-    nl: "Download de app"
+    nl: "Download de app",
+    sv: "Skaffa appen"
   },
   "about.linkDonate": {
     de: "Lauscher unterstützen",
@@ -8816,7 +9493,8 @@ registerColocatedStatic({
     ur: "Lauscher کی حمایت کریں",
     tr: "Lauscher'ı Destekle",
     ar: "دعم Lauscher",
-    nl: "Steun Lauscher"
+    nl: "Steun Lauscher",
+    sv: "Stöd Lauscher"
   },
   "about.legalHeading": {
     de: "Rechtliches",
@@ -8829,7 +9507,8 @@ registerColocatedStatic({
     ur: "قانونی معلومات",
     tr: "Yasal",
     ar: "معلومات قانونية",
-    nl: "Juridisch"
+    nl: "Juridisch",
+    sv: "Juridiskt"
   },
   "about.contactHeading": {
     de: "Kontakt & Teilen",
@@ -8842,7 +9521,8 @@ registerColocatedStatic({
     ur: "رابطہ اور شیئر کریں",
     tr: "İletişim ve Paylaş",
     ar: "التواصل والمشاركة",
-    nl: "Contact & delen"
+    nl: "Contact & delen",
+    sv: "Kontakt och dela"
   },
   "about.linkImprint": {
     de: "Impressum",
@@ -8855,7 +9535,8 @@ registerColocatedStatic({
     ur: "قانونی نوٹس",
     tr: "Künye",
     ar: "بيانات قانونية",
-    nl: "Colofon"
+    nl: "Colofon",
+    sv: "Utgivaruppgifter"
   },
   "about.linkPrivacy": {
     de: "Datenschutz",
@@ -8868,7 +9549,8 @@ registerColocatedStatic({
     ur: "رازداری کی پالیسی",
     tr: "Gizlilik Politikası",
     ar: "سياسة الخصوصية",
-    nl: "Privacybeleid"
+    nl: "Privacybeleid",
+    sv: "Integritetspolicy"
   },
   "about.linkTerms": {
     de: "Nutzungsbedingungen",
@@ -8881,7 +9563,8 @@ registerColocatedStatic({
     ur: "استعمال کی شرائط",
     tr: "Kullanım Koşulları",
     ar: "شروط الاستخدام",
-    nl: "Gebruiksvoorwaarden"
+    nl: "Gebruiksvoorwaarden",
+    sv: "Användarvillkor"
   },
   "about.linkLicenses": {
     de: "Lizenzen",
@@ -8894,7 +9577,8 @@ registerColocatedStatic({
     ur: "لائسنس",
     tr: "Lisanslar",
     ar: "التراخيص",
-    nl: "Licenties"
+    nl: "Licenties",
+    sv: "Licenser"
   },
   "about.placeholderHint": {
     de: "Dieser Bereich wird in einer späteren Version verknüpft.",
@@ -8907,7 +9591,8 @@ registerColocatedStatic({
     ur: "یہ حصہ اگلے ورژن میں شامل کیا جائے گا۔",
     tr: "Bu bölüm gelecek bir sürümde bağlanacaktır.",
     ar: "سيتم ربط هذا القسم في إصدار قادم.",
-    nl: "Dit onderdeel wordt in een latere versie gekoppeld."
+    nl: "Dit onderdeel wordt in een latere versie gekoppeld.",
+    sv: "Den här delen kopplas in i en kommande version."
   },
   "about.linkHelp": {
     de: "Hilfe",
@@ -8920,7 +9605,8 @@ registerColocatedStatic({
     ur: "مدد",
     tr: "Yardım",
     ar: "مساعدة",
-    nl: "Help"
+    nl: "Help",
+    sv: "Hjälp"
   },
   "about.linkHelpSub": {
     de: "Benutzung der App einfach erklärt",
@@ -8933,7 +9619,8 @@ registerColocatedStatic({
     ur: "ایپ کے استعمال کی آسان وضاحت",
     tr: "Uygulamanın kullanımı basitçe anlatılır",
     ar: "شرح مبسّط لطريقة استخدام التطبيق",
-    nl: "Gebruik van de app eenvoudig uitgelegd"
+    nl: "Gebruik van de app eenvoudig uitgelegd",
+    sv: "Så använder du appen, enkelt förklarat"
   },
   "about.helpTitle": {
     de: "Hilfe",
@@ -8946,7 +9633,8 @@ registerColocatedStatic({
     ur: "مدد",
     tr: "Yardım",
     ar: "مساعدة",
-    nl: "Help"
+    nl: "Help",
+    sv: "Hjälp"
   },
   "about.helpIntro": {
     de: "Lauscher ist so aufgebaut, dass du ohne Vorkenntnisse sofort loslegen kannst. Hier findest du die Grundlagen auf einen Blick.",
@@ -8959,7 +9647,8 @@ registerColocatedStatic({
     ur: "Lauscher کو اس طرح بنایا گیا ہے کہ آپ بغیر کسی پیشگی تجربے کے فوراً شروع کر سکیں۔ یہاں بنیادی باتیں ایک نظر میں ہیں۔",
     tr: "Lauscher, ön bilgin olmasa bile hemen başlayabileceğin şekilde tasarlandı. İşte temel özellikler bir bakışta.",
     ar: "صُمّم Lauscher لتتمكن من البدء فوراً دون خبرة سابقة. إليك الأساسيات في نظرة واحدة.",
-    nl: "Lauscher is zo opgebouwd dat je zonder voorkennis meteen aan de slag kunt. Hier vind je de basis in één oogopslag."
+    nl: "Lauscher is zo opgebouwd dat je zonder voorkennis meteen aan de slag kunt. Hier vind je de basis in één oogopslag.",
+    sv: "Lauscher är gjord så att du kan komma igång direkt utan förkunskaper. Här är det viktigaste i korthet."
   },
   "about.helpNavTitle": {
     de: "Die vier Bereiche unten",
@@ -8972,7 +9661,8 @@ registerColocatedStatic({
     ur: "نیچے موجود چار حصے",
     tr: "Alttaki dört bölüm",
     ar: "الأقسام الأربعة في الأسفل",
-    nl: "De vier tabbladen onderaan"
+    nl: "De vier tabbladen onderaan",
+    sv: "De fyra flikarna längst ner"
   },
   "about.helpNavHome": {
     de: "Alle Übungskategorien sowie Weiterüben, Tagesrunde und Lernpfade.",
@@ -8985,7 +9675,8 @@ registerColocatedStatic({
     ur: "مشق کے تمام زمرے، نیز مشق جاری رکھیں، روزانہ راؤنڈ اور سیکھنے کے راستے۔",
     tr: "Tüm alıştırma kategorileri ile Devam et, Günlük tur ve Öğrenme yolları.",
     ar: "جميع فئات التمارين، بالإضافة إلى متابعة التدرّب وجولة اليوم ومسارات التعلّم.",
-    nl: "Alle oefencategorieën en Verder oefenen, Dagronde en Leerpaden."
+    nl: "Alle oefencategorieën en Verder oefenen, Dagronde en Leerpaden.",
+    sv: "Alla övningskategorier samt Fortsätt, Dagens runda och Lärstigar."
   },
   "about.helpNavTools": {
     de: "Metronom, Stimmgerät (Tuner), Bordun, Klaviatur, Griffbrett, Quintenzirkel und mehr.",
@@ -8998,7 +9689,8 @@ registerColocatedStatic({
     ur: "میٹرونوم، ٹیونر، ڈرون، کی بورڈ گائیڈ، فریٹ بورڈ، سرکل آف ففتھس اور مزید اوزار۔",
     tr: "Metronom, akort cihazı (tuner), dem sesi, klavye rehberi, klavye/sap, beşliler çemberi ve daha fazlası.",
     ar: "المترونوم والموالف والنغمة الممتدة ودليل لوحة المفاتيح ولوحة الفريت ودائرة الخامسات وغيرها.",
-    nl: "Metronoom, stemapparaat, bourdon, klavier, toets, kwintencirkel en meer."
+    nl: "Metronoom, stemapparaat, bourdon, klavier, toets, kwintencirkel en meer.",
+    sv: "Metronom, stämapparat, bordun, pianoguide, greppbräda, kvintcirkel och mer."
   },
   "about.helpNavKnowledge": {
     de: "Musiktheorie, Artikel und Instrumente mit Klangbeispielen zum Antippen – plus Suche oben.",
@@ -9011,7 +9703,8 @@ registerColocatedStatic({
     ur: "میوزک تھیوری، مضامین اور ساز سننے کی مثالوں کے ساتھ — اور اوپر تلاش کی سہولت۔",
     tr: "Dokunup dinleyebileceğin ses örnekleriyle müzik teorisi, yazılar ve enstrümanlar — üstte arama çubuğuyla.",
     ar: "نظريات الموسيقى والمقالات والآلات مع أمثلة صوتية تفاعلية — مع شريط بحث في الأعلى.",
-    nl: "Muziektheorie, artikelen en instrumenten met geluidsvoorbeelden om op te tikken – plus zoeken bovenaan."
+    nl: "Muziektheorie, artikelen en instrumenten met geluidsvoorbeelden om op te tikken – plus zoeken bovenaan.",
+    sv: "Musikteori, artiklar och instrument med ljudexempel att trycka på – och sökning högst upp."
   },
   "about.helpNavSpace": {
     de: "Übe-Kalender, Wochenziel, Prüfungs-Bestwerte, Meilensteine, eigene Mixe und Profil-Sicherung.",
@@ -9024,7 +9717,8 @@ registerColocatedStatic({
     ur: "مشق کا کیلنڈر، ہفتہ وار ہدف، امتحانی ریکارڈ، سنگِ میل، ذاتی مکس اور پروفائل بیک اپ۔",
     tr: "Çalışma takvimi, haftalık hedef, sınav rekorları, başarılar, özel karışımlar ve profil yedeği.",
     ar: "تقويم التمرّن والهدف الأسبوعي وأفضل نتائج الاختبارات والإنجازات والتوليفات الخاصة ونسخ الملف الاحتياطي.",
-    nl: "Oefenkalender, weekdoel, hoogste examenscores, mijlpalen, eigen mixen en profielback-up."
+    nl: "Oefenkalender, weekdoel, hoogste examenscores, mijlpalen, eigen mixen en profielback-up.",
+    sv: "Övningskalender, veckomål, bästa provresultat, milstolpar, egna mixar och säkerhetskopia av profilen."
   },
   "about.helpExTitle": {
     de: "So funktioniert eine Übung",
@@ -9037,7 +9731,8 @@ registerColocatedStatic({
     ur: "مشق کیسے کام کرتی ہے",
     tr: "Bir alıştırma nasıl çalışır",
     ar: "كيف يعمل التمرين",
-    nl: "Zo werkt een oefening"
+    nl: "Zo werkt een oefening",
+    sv: "Så fungerar en övning"
   },
   "about.helpExChoose": {
     de: "Wähle auf der Startseite eine Kategorie, dann einen Aufgabentyp und eine Stufe – Stufe\u00a01 startet immer leicht.",
@@ -9050,7 +9745,8 @@ registerColocatedStatic({
     ur: "ہوم پر کوئی زمرہ چنیں، پھر مشق کی قسم اور درجہ منتخب کریں — درجہ\u00a01 ہمیشہ آسان شروع ہوتا ہے۔",
     tr: "Ana Sayfa’dan bir kategori, ardından görev türü ve seviye seç — Seviye\u00a01 her zaman kolay başlar.",
     ar: "اختر فئة من الرئيسية، ثم نوع التمرين والمستوى — المستوى\u00a01 يبدأ دائماً بسهولة.",
-    nl: "Kies op de Startpagina een categorie, dan een oefentype en een niveau – niveau 1 begint altijd rustig."
+    nl: "Kies op de Startpagina een categorie, dan een oefentype en een niveau – niveau 1 begint altijd rustig.",
+    sv: "Välj en kategori på startsidan, sedan övningstyp och nivå. Nivå\u00a01 börjar alltid lugnt."
   },
   "about.helpExDock": {
     de: "Unten steuerst du den Klang: „Abspielen“ wiederholt die Aufgabe, das Schleifen-Symbol spielt sie fortlaufend und der Pfeil rechts springt weiter.",
@@ -9063,7 +9759,8 @@ registerColocatedStatic({
     ur: "نیچے سے آواز کنٹرول کریں: ‹چلائیں› سوال دہراتا ہے، لوپ آئیکن اسے مسلسل بجاتا ہے اور اگلا تیر نئے سوال پر لے جاتا ہے۔",
     tr: "Alttan sesi yönetirsin: “Çal” soruyu tekrarlar, döngü simgesi sürekli çalar, sağdaki ok ise sonraki soruya geçer.",
     ar: "تحكّم بالصوت من الأسفل: «تشغيل» يعيد السؤال، ورمز التكرار يعزفه باستمرار، والسهم ينتقل إلى السؤال التالي.",
-    nl: "Onderaan bedien je het afspelen: “Afspelen” herhaalt de opdracht, het herhaalicoon speelt deze doorlopend af en de pijl rechts gaat door naar de volgende."
+    nl: "Onderaan bedien je het afspelen: “Afspelen” herhaalt de opdracht, het herhaalicoon speelt deze doorlopend af en de pijl rechts gaat door naar de volgende.",
+    sv: "Styr uppspelningen längst ner: ”Spela” upprepar uppgiften, slingikonen spelar den om och om igen och pilen till höger hoppar till nästa uppgift."
   },
   "about.helpExPills": {
     de: "Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur hören“ an.",
@@ -9076,7 +9773,8 @@ registerColocatedStatic({
     ur: "اوپر موجود چھوٹے بٹنوں سے ٹیمپو، ساز، مددگار اشارے یا ‹صرف سنیں› موڈ بدل سکتے ہیں۔",
     tr: "Üstteki küçük düğmelerle tempo, enstrüman, öğrenme yardımcıları veya “Sadece Dinle” modunu ayarlarsın.",
     ar: "من الأزرار الصغيرة في الأعلى يمكنك ضبط السرعة أو الآلة أو المساعدات أو وضع «استماع فقط».",
-    nl: "Via de kleine knoppen bovenaan pas je tempo, instrument, leerhulpmiddelen of de modus “Alleen luisteren” aan."
+    nl: "Via de kleine knoppen bovenaan pas je tempo, instrument, leerhulpmiddelen of de modus “Alleen luisteren” aan.",
+    sv: "Med de små knapparna högst upp ställer du in tempo, instrument, hjälpmedel eller läget ”Bara lyssna”."
   },
   "about.helpExDemo": {
     de: "Neu in einer Übung? Tipp oben auf „Demo“ für eine kurze Vormach-Runde mit Klangbeispielen.",
@@ -9089,7 +9787,8 @@ registerColocatedStatic({
     ur: "کسی مشق میں نئے ہیں؟ اوپر ‹ڈیمو› دبائیں اور صوتی مثالوں کے ساتھ مختصر تعارف دیکھیں۔",
     tr: "Bir alıştırmada yeni misin? Sesli örneklerle kısa bir gösterim için üstteki “Demo”ya dokun.",
     ar: "جديد على تمرين معيّن؟ اضغط «عرض توضيحي» في الأعلى لجولة إرشادية قصيرة بأمثلة صوتية.",
-    nl: "Nieuw bij een oefening? Tik bovenaan op “Demo” voor een korte demonstratie met geluidsvoorbeelden."
+    nl: "Nieuw bij een oefening? Tik bovenaan op “Demo” voor een korte demonstratie met geluidsvoorbeelden.",
+    sv: "Ny övning? Tryck på ”Demo” högst upp för en kort genomgång med ljudexempel."
   },
   "about.helpLearnTitle": {
     de: "Ohne Punktedruck üben",
@@ -9102,7 +9801,8 @@ registerColocatedStatic({
     ur: "بغیر نمبروں کے دباؤ کے مشق کریں",
     tr: "Puan baskısı olmadan çalış",
     ar: "تدرّب بلا ضغط نقاط",
-    nl: "Oefenen zonder puntendruk"
+    nl: "Oefenen zonder puntendruk",
+    sv: "Öva utan poängpress"
   },
   "about.helpLearnCompare": {
     de: "Daneben getippt? Kein Problem – du kannst deinen Tipp und die richtige Lösung sofort im Klang vergleichen und über „Warum?“ kurz nachlesen.",
@@ -9115,7 +9815,8 @@ registerColocatedStatic({
     ur: "اندازہ غلط نکلا؟ کوئی بات نہیں — فوراً اپنے جواب اور درست حل کی آواز کا موازنہ کریں اور ‹کیوں؟› میں مختصر وضاحت پڑھیں۔",
     tr: "Yanlış mı tahmin ettin? Sorun değil — seçimin ile doğru cevabı hemen sesli karşılaştırıp “Neden?” bölümünden kısaca okuyabilirsin.",
     ar: "أخطأت التخمين؟ لا بأس — قارن إجابتك بالحل الصحيح صوتياً على الفور، واضغط «لماذا؟» لقراءة شرح موجز.",
-    nl: "Niet goed geraden? Geen probleem – vergelijk jouw antwoord en de juiste oplossing meteen op gehoor en tik op “Waarom?” voor een korte uitleg."
+    nl: "Niet goed geraden? Geen probleem – vergelijk jouw antwoord en de juiste oplossing meteen op gehoor en tik op “Waarom?” voor een korte uitleg.",
+    sv: "Gissade du fel? Ingen fara – jämför ditt svar och lösningen direkt i ljud och tryck på ”Varför?” för en kort förklaring."
   },
   "about.helpLearnModes": {
     de: "Die Tagesrunde auf der Startseite mischt automatisch passende Aufgaben; für einen kurzen Check hat jede Kategorie eine eigene Prüfung ohne Timer.",
@@ -9128,7 +9829,8 @@ registerColocatedStatic({
     ur: "ہوم پر روزانہ راؤنڈ خودکار طور پر مناسب مشقیں ملاتا ہے، اور ہر زمرے میں بغیر ٹائمر کا اپنا امتحان بھی موجود ہے۔",
     tr: "Ana Sayfa’daki Günlük tur sana uygun soruları otomatik harmanlar; kısa bir kontrol için her kategorinin süresiz kendi sınavı vardır.",
     ar: "تجمع جولة اليوم في الرئيسية تمارين مناسبة تلقائياً، ولدى كل فئة اختبارها الخاص دون مؤقّت متى أردت قياس مستواك.",
-    nl: "De Dagronde op de Startpagina mengt automatisch passende opdrachten; voor een korte check heeft elke categorie een eigen examen zonder timer."
+    nl: "De Dagronde op de Startpagina mengt automatisch passende opdrachten; voor een korte check heeft elke categorie een eigen examen zonder timer.",
+    sv: "Dagens runda på startsidan blandar automatiskt passande uppgifter. När du vill stämma av hur det går har varje kategori ett eget prov utan tidspress."
   },
   "about.helpTopTitle": {
     de: "Oben in der Leiste",
@@ -9141,7 +9843,8 @@ registerColocatedStatic({
     ur: "اوپر والی پٹی میں",
     tr: "Üst çubukta",
     ar: "في الشريط العلوي",
-    nl: "Bovenaan in de balk"
+    nl: "Bovenaan in de balk",
+    sv: "Högst upp i listen"
   },
   "about.helpTopAbout": {
     de: "Hilfe, Kontakt, Impressum & Datenschutz jederzeit mit einem Tipp erreichbar.",
@@ -9154,7 +9857,8 @@ registerColocatedStatic({
     ur: "مدد، رابطہ، قانونی نوٹس اور رازداری کی پالیسی ہمیشہ ایک ٹیپ کی دوری پر۔",
     tr: "Yardım, iletişim, künye ve gizlilik politikası her zaman tek dokunuşla erişilebilir.",
     ar: "المساعدة والتواصل والبيانات القانونية والخصوصية متاحة دائماً بلمسة واحدة.",
-    nl: "Help, contact, colofon & privacybeleid altijd met één tik bereikbaar."
+    nl: "Help, contact, colofon & privacybeleid altijd met één tik bereikbaar.",
+    sv: "Hjälp, kontakt, utgivaruppgifter och integritetspolicy är alltid ett tryck bort."
   },
   "about.helpTopVolume": {
     de: "Gesamtlautstärke, Stummschaltung, Instrumenten-Mix und Raumhall.",
@@ -9167,7 +9871,8 @@ registerColocatedStatic({
     ur: "مجموعی والیوم، میوٹ بٹن، سازوں کا مکس اور ریورب۔",
     tr: "Ana ses düzeyi, sessize alma, enstrüman karışımı ve oda yankısı.",
     ar: "مستوى الصوت العام وكتم الصوت ومزج الآلات والصدى.",
-    nl: "Hoofdvolume, dempen, instrumentmix en ruimtelijke galm."
+    nl: "Hoofdvolume, dempen, instrumentmix en ruimtelijke galm.",
+    sv: "Huvudvolym, ljud av, instrumentmix och rumsklang."
   },
   "about.helpTopSettings": {
     de: "Lautstärke & Instrumenten-Mix, Sprache (10\u00a0Sprachen), Farbschema & Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.",
@@ -9180,7 +9885,8 @@ registerColocatedStatic({
     ur: "والیوم اور سازوں کا مکس، زبان (10\u00a0زبانیں)، رنگین تھیم اور روشن/تاریک موڈ، بچوں اور نئے سیکھنے والوں کے لیے ایکسپلورر موڈ، ٹیمپو اور MIDI کی بورڈ۔",
     tr: "Ses düzeyi ve enstrüman karışımı, dil (10\u00a0dil), renk teması ve açık/koyu görünüm, çocuklar ve yeni başlayanlar için Kaşif Modu, tempo gösterimi ve MIDI klavye.",
     ar: "مستوى الصوت ومزج الآلات، اللغة (10\u00a0لغات)، السمة والوضع الفاتح/الداكن، وضع الاستكشاف للأطفال والمبتدئين، عرض السرعة ولوحة MIDI.",
-    nl: "Volume & instrumentmix, taal (10 talen), kleurenthema & licht/donker, Ontdekkermodus voor kinderen en beginners, tempoweergave en MIDI-keyboard."
+    nl: "Volume & instrumentmix, taal (10 talen), kleurenthema & licht/donker, Ontdekkermodus voor kinderen en beginners, tempoweergave en MIDI-keyboard.",
+    sv: "Volym och instrumentmix, språk (11\u00a0språk), färgtema och ljust/mörkt läge, upptäckarläge för barn och nybörjare, tempovisning och MIDI-keyboard."
   },
   "settings.groupVolume": {
     de: "Lautstärke & Klang",
@@ -9193,7 +9899,8 @@ registerColocatedStatic({
     ur: "والیوم اور آواز",
     tr: "Ses Düzeyi ve Ses",
     ar: "مستوى الصوت والصوت",
-    nl: "Volume & klank"
+    nl: "Volume & klank",
+    sv: "Volym och klang"
   },
   "settings.mixerRowTitle": {
     de: "Instrumenten-Mix & Hall",
@@ -9206,7 +9913,8 @@ registerColocatedStatic({
     ur: "سازوں کا مکس اور ریورب",
     tr: "Enstrüman Karışımı ve Yankı",
     ar: "مزج الآلات والصدى",
-    nl: "Instrumentmix & galm"
+    nl: "Instrumentmix & galm",
+    sv: "Instrumentmix och\u00a0reverb"
   },
   "settings.mixerRowSub": {
     de: "Instrumente, Klavierklang & Raumhall",
@@ -9219,7 +9927,8 @@ registerColocatedStatic({
     ur: "ساز، پیانو کی آواز اور کمرے کا ریورب",
     tr: "Enstrümanlar, piyano tınısı ve oda yankısı",
     ar: "الآلات، نغمة البيانو وصدى الغرفة",
-    nl: "Instrumenten, pianoklank & ruimtegalm"
+    nl: "Instrumenten, pianoklank & ruimtegalm",
+    sv: "Instrument, pianoklang och\u00a0rumsklang"
   },
   "about.helpLocalTitle": {
     de: "Privat, offline & Profil sichern",
@@ -9232,7 +9941,8 @@ registerColocatedStatic({
     ur: "نجی، آف لائن اور پروفائل بیک اپ",
     tr: "Gizli, çevrimdışı ve profil yedeği",
     ar: "خصوصية، دون إنترنت ونسخ احتياطي",
-    nl: "Privé, offline & profielback-up"
+    nl: "Privé, offline & profielback-up",
+    sv: "Privat, offline och spara profilen"
   },
   "about.helpLocalDesc": {
     de: "Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.",
@@ -9245,7 +9955,8 @@ registerColocatedStatic({
     ur: "Lauscher کو سائن اِن کی ضرورت نہیں اور پہلی بار لوڈ ہونے کے بعد یہ آف لائن بھی چلتا ہے۔ آپ کا پروفائل اور نتائج آپ کے آلے پر محفوظ رہتے ہیں اور ڈیولپر کو نہیں بھیجے جاتے۔ میرا اکاؤنٹ میں آپ کسی بھی وقت اپنا پروفائل فائل کے طور پر محفوظ کر کے دوسرے آلے پر لوڈ کر سکتے ہیں۔",
     tr: "Lauscher için oturum açman gerekmez; ilk yüklemeden sonra çevrimdışı da çalışır. Profilin ve sonuçların cihazında saklanır ve geliştiriciye gönderilmez. Hesabım bölümünden profilini istediğin zaman dosya olarak yedekleyip başka bir cihaza aktarabilirsin.",
     ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
-    nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden."
+    nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
+    sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet."
   },
   "about.helpTipTitle": {
     de: "Tipp für den Alltag",
@@ -9258,7 +9969,8 @@ registerColocatedStatic({
     ur: "روزمرہ مشق کا مشورہ",
     tr: "Günlük çalışma ipucu",
     ar: "نصيحة للممارسة اليومية",
-    nl: "Tip voor elke dag"
+    nl: "Tip voor elke dag",
+    sv: "Tips för vardagen"
   },
   "about.helpTipDesc": {
     de: "Schon 5–10\u00a0Minuten ganz in Ruhe ein paar Mal pro Woche schärfen dein Ohr spürbar. Nutze Lauscher als Begleiter neben deinem Instrument oder Unterricht.",
@@ -9271,7 +9983,8 @@ registerColocatedStatic({
     ur: "ہفتے میں چند بار صرف 5 سے 10\u00a0پرسکون منٹ بھی آپ کی سماعت کو نمایاں طور پر نکھار دیتے ہیں۔ Lauscher کو اپنے ساز یا اسباق کے ساتھ ساتھی بنا کر استعمال کریں۔",
     tr: "Haftada birkaç kez sakin 5–10\u00a0dakika bile kulağını belirgin biçimde keskinleştirir. Lauscher’ı enstrümanının veya derslerinin yanında bir eşlikçi olarak kullan.",
     ar: "حتى 5–10\u00a0دقائق هادئة بضع مرات في الأسبوع تصقل أذنك بشكل ملحوظ. استخدم Lauscher رفيقاً بجانب آلتك أو دروسك.",
-    nl: "Al 5–10 minuten in alle rust een paar keer per week scherpen je gehoor merkbaar aan. Gebruik Lauscher als metgezel naast je instrument of muziekles."
+    nl: "Al 5–10 minuten in alle rust een paar keer per week scherpen je gehoor merkbaar aan. Gebruik Lauscher als metgezel naast je instrument of muziekles.",
+    sv: "Redan 5–10\u00a0lugna minuter några gånger i veckan skärper gehöret märkbart. Använd Lauscher som komplement till ditt instrument eller dina lektioner."
   },
   "ex.demoBtn": {
     de: "Demo",
@@ -9284,7 +9997,8 @@ registerColocatedStatic({
     ur: "ڈیمو",
     tr: "Demo",
     ar: "عرض توضيحي",
-    nl: "Demo"
+    nl: "Demo",
+    sv: "Demo"
   },
   "ex.demoBtnTitle": {
     de: "Übung einmal vormachen lassen",
@@ -9297,7 +10011,8 @@ registerColocatedStatic({
     ur: "مختصر مثال دیکھیں",
     tr: "Kısa bir örnek anlatım izle",
     ar: "مشاهدة مثال توضيحي سريع",
-    nl: "Oefening een keer laten voordoen"
+    nl: "Oefening een keer laten voordoen",
+    sv: "Se övningen visas en gång"
   },
   "ex.demoBtnAria": {
     de: "Demo: Übung einmal vormachen",
@@ -9310,7 +10025,8 @@ registerColocatedStatic({
     ur: "ڈیمو: مشق کی ایک مثال دکھائیں",
     tr: "Demo: Alıştırmayı bir kez göster",
     ar: "عرض توضيحي: عرض مثال توضيحي للتمرين مرة واحدة",
-    nl: "Demo: Oefening een keer voordoen"
+    nl: "Demo: Oefening een keer voordoen",
+    sv: "Demo: visa övningen en gång"
   },
   "settings.tutorialsHeading": {
     de: "Übungs-Tutorials (Vormachen)",
@@ -9323,7 +10039,8 @@ registerColocatedStatic({
     ur: "مشق کے رہنما (ڈیمو)",
     tr: "Alıştırma Tanıtımları (Örnek Tur)",
     ar: "شروحات التمارين (عرض توضيحي)",
-    nl: "Oefentutorials (Voordoen)"
+    nl: "Oefentutorials (Voordoen)",
+    sv: "Övningsintroduktioner (visa hur)"
   },
   "settings.tutorialsHint": {
     de: "Zeigt bei neuen Übungen zuerst eine kurze Beispielrunde.",
@@ -9336,7 +10053,8 @@ registerColocatedStatic({
     ur: "نئی مشق شروع کرنے پر پہلے ایک مختصر مثال دکھاتا ہے۔",
     tr: "Yeni bir alıştırmada önce kısa bir örnek tur gösterir.",
     ar: "يعرض جولة مثال قصيرة أولًا عند تجربة تمرين جديد.",
-    nl: "Toont bij nieuwe oefeningen eerst een korte voorbeeldronde."
+    nl: "Toont bij nieuwe oefeningen eerst een korte voorbeeldronde.",
+    sv: "Visar en kort exempelrunda innan du provar en ny övning."
   },
   "settings.tutorialsAria": {
     de: "Übungs-Tutorials automatisch zeigen",
@@ -9349,7 +10067,8 @@ registerColocatedStatic({
     ur: "مشق کے رہنما خودکار دکھائیں",
     tr: "Alıştırma tanıtımlarını otomatik göster",
     ar: "إظهار شروحات التمارين تلقائيًا",
-    nl: "Oefentutorials automatisch tonen"
+    nl: "Oefentutorials automatisch tonen",
+    sv: "Visa övningsintroduktioner automatiskt"
   },
   "settings.tutorialsResetBtn": {
     de: "Alle Einführungen erneut zeigen",
@@ -9362,7 +10081,8 @@ registerColocatedStatic({
     ur: "تمام رہنما دوبارہ دکھائیں",
     tr: "Görülen tanıtımları sıfırla",
     ar: "إعادة عرض جميع الشروحات",
-    nl: "Alle introducties opnieuw tonen"
+    nl: "Alle introducties opnieuw tonen",
+    sv: "Visa alla introduktioner igen"
   },
   "settings.midiHeading": {
     de: "Keyboard & Digitalpiano (USB & Bluetooth)",
@@ -9375,7 +10095,8 @@ registerColocatedStatic({
     ur: "کی بورڈ اور ڈیجیٹل پیانو (USB اور بلوٹوتھ)",
     tr: "Org ve Dijital Piyano (USB ve Bluetooth)",
     ar: "الكيبورد والبيانو الرقمي (USB وبلوتوث)",
-    nl: "Keyboard & digitale piano (USB & Bluetooth)"
+    nl: "Keyboard & digitale piano (USB & Bluetooth)",
+    sv: "Keyboard och digitalpiano (USB och Bluetooth)"
   },
   "settings.midiHint": {
     de: "Verbinde dein E-Piano oder Keyboard, um direkt in den Übungen mitzuspielen.",
@@ -9388,7 +10109,8 @@ registerColocatedStatic({
     ur: "مشقوں میں براہِ راست بجانے کے لیے اپنا ڈیجیٹل پیانو یا کی بورڈ جوڑیں۔",
     tr: "Alıştırmalarda doğrudan çalmak için dijital piyanoyu veya klavyeni bağla.",
     ar: "وصّل البيانو الرقمي أو لوحة المفاتيح للعزف مباشرة داخل التمارين.",
-    nl: "Verbind je digitale piano of keyboard om direct in de oefeningen mee te spelen."
+    nl: "Verbind je digitale piano of keyboard om direct in de oefeningen mee te spelen.",
+    sv: "Anslut ditt digitalpiano eller keyboard för att spela direkt i övningarna."
   },
   "settings.midiAria": {
     de: "Keyboard verbinden",
@@ -9401,7 +10123,8 @@ registerColocatedStatic({
     ur: "کی بورڈ جوڑیں",
     tr: "Org bağla",
     ar: "توصيل الكيبورد",
-    nl: "Keyboard verbinden"
+    nl: "Keyboard verbinden",
+    sv: "Anslut keyboard"
   },
   "settings.midiDeviceLabel": {
     de: "Dein Keyboard",
@@ -9414,7 +10137,8 @@ registerColocatedStatic({
     ur: "آپ کا کی بورڈ",
     tr: "Orgun",
     ar: "الكيبورد الخاص بك",
-    nl: "Jouw keyboard"
+    nl: "Jouw keyboard",
+    sv: "Ditt keyboard"
   },
   "settings.midiActivateBtn": {
     de: "Keyboard jetzt verbinden",
@@ -9427,7 +10151,8 @@ registerColocatedStatic({
     ur: "ابھی کی بورڈ جوڑیں",
     tr: "Orgu şimdi bağla",
     ar: "وصّل الكيبورد الآن",
-    nl: "Keyboard nu verbinden"
+    nl: "Keyboard nu verbinden",
+    sv: "Anslut keyboard nu"
   },
   "settings.midiRescanBtn": {
     de: "Geräte neu suchen",
@@ -9440,7 +10165,8 @@ registerColocatedStatic({
     ur: "آلات دوبارہ تلاش کریں",
     tr: "Cihazları yeniden tara",
     ar: "إعادة البحث عن الأجهزة",
-    nl: "Apparaten opnieuw zoeken"
+    nl: "Apparaten opnieuw zoeken",
+    sv: "Sök efter enheter igen"
   },
   "settings.midiBleScanBtn": {
     de: "Keyboard per Bluetooth suchen",
@@ -9453,7 +10179,8 @@ registerColocatedStatic({
     ur: "بلوٹوتھ سے کی بورڈ تلاش کریں",
     tr: "Bluetooth ile org ara",
     ar: "البحث عن كيبورد عبر بلوتوث",
-    nl: "Keyboard via Bluetooth zoeken"
+    nl: "Keyboard via Bluetooth zoeken",
+    sv: "Sök keyboard via Bluetooth"
   },
   "settings.midiAppSoundLabel": {
     de: "App-Klang beim Spielen auf dem Keyboard",
@@ -9466,7 +10193,8 @@ registerColocatedStatic({
     ur: "کی بورڈ بجاتے وقت ایپ کی آواز",
     tr: "Org çalarken uygulama sesi",
     ar: "صوت التطبيق عند العزف على الكيبورد",
-    nl: "App-geluid tijdens spelen op je keyboard"
+    nl: "App-geluid tijdens spelen op je keyboard",
+    sv: "Appljud när du spelar på ditt keyboard"
   },
   "settings.midiAppSoundAria": {
     de: "App-Klang beim Spielen auf dem Keyboard",
@@ -9479,7 +10207,8 @@ registerColocatedStatic({
     ur: "کی بورڈ بجاتے وقت ایپ کی آواز",
     tr: "Org çalarken uygulama sesi",
     ar: "صوت التطبيق عند العزف على الكيبورد",
-    nl: "App-geluid tijdens spelen op je keyboard"
+    nl: "App-geluid tijdens spelen op je keyboard",
+    sv: "Appljud när du spelar på ditt keyboard"
   },
   "settings.midiAppSoundHint": {
     de: "Aus, wenn du lieber den eigenen Klang deines Instruments hörst.",
@@ -9492,7 +10221,8 @@ registerColocatedStatic({
     ur: "اگر آپ اپنے ساز کی اپنی آواز سننا پسند کرتے ہیں تو اسے بند کر دیں۔",
     tr: "Kendi enstrümanının sesini duymayı tercih ediyorsan kapat.",
     ar: "أوقِفه إذا كنت تفضّل سماع صوت آلتك نفسها.",
-    nl: "Zet uit als je liever het eigen geluid van je instrument hoort."
+    nl: "Zet uit als je liever het eigen geluid van je instrument hoort.",
+    sv: "Stäng av om du hellre hör ditt instruments eget ljud."
   },
   "settings.midiLocalCtrlLabel": {
     de: "Eigenklang des Instruments stummschalten",
@@ -9505,7 +10235,8 @@ registerColocatedStatic({
     ur: "ساز کی اپنی آواز خاموش کریں",
     tr: "Enstrümanın kendi sesini kapat",
     ar: "كتم الصوت المدمج للآلة",
-    nl: "Eigen geluid van instrument dempen"
+    nl: "Eigen geluid van instrument dempen",
+    sv: "Tysta instrumentets eget ljud"
   },
   "settings.midiLocalCtrlAria": {
     de: "Keyboard-Eigenklang stummschalten",
@@ -9518,7 +10249,8 @@ registerColocatedStatic({
     ur: "کی بورڈ کی اندرونی آواز خاموش کریں",
     tr: "Klavyenin kendi sesini sustur",
     ar: "كتم الصوت الداخلي للكيبورد",
-    nl: "Eigen geluid van keyboard dempen"
+    nl: "Eigen geluid van keyboard dempen",
+    sv: "Tysta keyboardets eget ljud"
   },
   "settings.midiLocalCtrlHint": {
     de: "Verhindert doppelten Klang beim Spielen. Klingt dein Instrument trotzdem mit, dreh einfach seine Lautstärke leise.",
@@ -9531,7 +10263,8 @@ registerColocatedStatic({
     ur: "بجاتے وقت دوہری آواز سے بچاتا ہے۔ اگر ساز پھر بھی بجے تو بس اس کی آواز کم کر دیں۔",
     tr: "Çalarken çift sesi önler. Enstrümanın yine de ses veriyorsa sesini kısman yeterli.",
     ar: "يمنع تداخل الصوت المزدوج أثناء العزف. إذا استمرت الآلة بإصدار الصوت، اخفض صوتها فقط.",
-    nl: "Voorkomt dubbel geluid tijdens het spelen. Klinkt je instrument toch mee, draai dan het volume omlaag."
+    nl: "Voorkomt dubbel geluid tijdens het spelen. Klinkt je instrument toch mee, draai dan het volume omlaag.",
+    sv: "Förhindrar dubbelt ljud när du spelar. Om instrumentet ändå låter kan du helt enkelt sänka dess volym."
   },
   "settings.midiLocalCtrlRecoverHint": {
     de: "Bleibt dein Instrument später stumm, schalte es kurz aus und wieder ein.",
@@ -9544,7 +10277,8 @@ registerColocatedStatic({
     ur: "اگر ساز بعد میں خاموش رہے تو اسے بند کر کے دوبارہ چالو کریں۔",
     tr: "Enstrümanın daha sonra sessiz kalırsa kapatıp tekrar aç.",
     ar: "إذا بقيت آلتك صامتة لاحقًا، أطفئها ثم أعد تشغيلها.",
-    nl: "Blijft je instrument later stil, zet het dan even uit en weer aan."
+    nl: "Blijft je instrument later stil, zet het dan even uit en weer aan.",
+    sv: "Om instrumentet senare förblir tyst kan du stänga av det och slå på det igen."
   },
   "settings.midiExactOctaveLabel": {
     de: "Notenlesen: Exakte Oktave verlangen",
@@ -9557,7 +10291,8 @@ registerColocatedStatic({
     ur: "نوٹ خوانی: عین اوکٹیو لازم رکھیں",
     tr: "Nota okuma: tam oktavı iste",
     ar: "قراءة النوتة: اشتراط الأوكتاف الدقيق",
-    nl: "Noten lezen: exact octaaf vereisen"
+    nl: "Noten lezen: exact octaaf vereisen",
+    sv: "Notläsning: kräv exakt oktav"
   },
   "settings.midiExactOctaveAria": {
     de: "Notenlesen exakte Oktave",
@@ -9570,7 +10305,8 @@ registerColocatedStatic({
     ur: "نوٹ خوانی میں عین اوکٹیو",
     tr: "Nota okumada tam oktav",
     ar: "الأوكتاف الدقيق في قراءة النوتة",
-    nl: "Noten lezen exact octaaf"
+    nl: "Noten lezen exact octaaf",
+    sv: "Notläsning: exakt oktav"
   },
   "settings.midiExactOctaveHint": {
     de: "Prüft beim Notenlesen die genaue Oktave (bei kleinen Keyboards ausschalten).",
@@ -9583,7 +10319,8 @@ registerColocatedStatic({
     ur: "نوٹ پڑھتے وقت عین اوکٹیو جانچتا ہے (چھوٹے کی بورڈز کے لیے بند کریں)۔",
     tr: "Nota okurken tam oktavı kontrol eder (küçük klavyelerde kapat).",
     ar: "يتحقق من الأوكتاف الدقيق عند قراءة النوتة (أوقِفه مع لوحات المفاتيح الصغيرة).",
-    nl: "Controleert bij noten lezen het exacte octaaf (zet uit bij kleine keyboards)."
+    nl: "Controleert bij noten lezen het exacte octaaf (zet uit bij kleine keyboards).",
+    sv: "Kontrollerar rätt oktav vid notläsning (stäng av för små keyboard)."
   },
   "settings.groupPracticeHelp": {
     de: "Übungen & Lernhilfen",
@@ -9596,7 +10333,8 @@ registerColocatedStatic({
     ur: "مشقیں اور مددگار",
     tr: "Alıştırmalar ve Yardımlar",
     ar: "التدريب والمساعدات",
-    nl: "Oefeningen & leerhulpen"
+    nl: "Oefeningen & leerhulpen",
+    sv: "Övningar och hjälpmedel"
   },
   "settings.groupBreaks": {
     de: "Pausen",
@@ -9609,7 +10347,8 @@ registerColocatedStatic({
     ur: "وقفے",
     tr: "Molalar",
     ar: "الاستراحات",
-    nl: "Pauzes"
+    nl: "Pauzes",
+    sv: "Pauser"
   },
   "settings.groupDevices": {
     de: "Geräte & Timing",
@@ -9622,7 +10361,8 @@ registerColocatedStatic({
     ur: "آلات اور ٹائمنگ",
     tr: "Cihazlar ve Zamanlama",
     ar: "الأجهزة والتوقيت",
-    nl: "Apparaten & timing"
+    nl: "Apparaten & timing",
+    sv: "Enheter och timing"
   },
   "settings.groupAppData": {
     de: "App & Daten",
@@ -9635,7 +10375,8 @@ registerColocatedStatic({
     ur: "ایپ اور ڈیٹا",
     tr: "Uygulama ve Veriler",
     ar: "التطبيق والبيانات",
-    nl: "App & gegevens"
+    nl: "App & gegevens",
+    sv: "App och data"
   },
   "settings.explorerSub": {
     de: "Kinder & Einsteiger · kurze Prüfungen",
@@ -9648,7 +10389,8 @@ registerColocatedStatic({
     ur: "بچے اور نئے سیکھنے والے · مختصر امتحانات",
     tr: "Çocuklar ve yeni başlayanlar · kısa sınavlar",
     ar: "للأطفال والمبتدئين · اختبارات قصيرة",
-    nl: "Kinderen & beginners · korte toetsen"
+    nl: "Kinderen & beginners · korte toetsen",
+    sv: "Barn och nybörjare · korta prov"
   },
   "settings.explorerPinLabel": {
     de: "Eltern-PIN",
@@ -9661,7 +10403,8 @@ registerColocatedStatic({
     ur: "والدین کا پن",
     tr: "Ebeveyn PIN’i",
     ar: "رمز الوالدين",
-    nl: "Ouder-pincode"
+    nl: "Ouder-pincode",
+    sv: "Föräldra-PIN"
   },
   "settings.explorerPinSub": {
     de: "Schützt Entdecker-Modus & Reset",
@@ -9674,7 +10417,8 @@ registerColocatedStatic({
     ur: "ایکسپلورر موڈ اور ری سیٹ کی حفاظت کرتا ہے",
     tr: "Kaşif modunu ve sıfırlamayı korur",
     ar: "يحمي وضع المستكشف وإعادة الضبط",
-    nl: "Beschermt ontdekmodus & reset"
+    nl: "Beschermt ontdekmodus & reset",
+    sv: "Skyddar upptäckarläge och återställning"
   },
   "settings.tutorialsShort": {
     de: "Übungs-Tutorials",
@@ -9687,7 +10431,8 @@ registerColocatedStatic({
     ur: "مشقوں کے ٹیوٹوریلز",
     tr: "Alıştırma öğreticileri",
     ar: "شروحات التمارين",
-    nl: "Oefentutorials"
+    nl: "Oefentutorials",
+    sv: "Övningsintroduktioner"
   },
   "settings.singPauseShort": {
     de: "Summ-Pause (3 Sek.)",
@@ -9700,7 +10445,8 @@ registerColocatedStatic({
     ur: "گنگنانے کا وقفہ (3 سیکنڈ)",
     tr: "Mırıldanma molası (3 sn)",
     ar: "مهلة للهمهمة (3 ثوانٍ)",
-    nl: "Neuriepauze (3 sec.)"
+    nl: "Neuriepauze (3 sec.)",
+    sv: "Nynnpaus (3 sek.)"
   },
   "settings.singPauseSub": {
     de: "Kurze Pause nach dem Abspielen",
@@ -9713,7 +10459,8 @@ registerColocatedStatic({
     ur: "چلانے کے بعد مختصر وقفہ",
     tr: "Çaldıktan sonra kısa duraklama",
     ar: "توقف قصير بعد التشغيل",
-    nl: "Korte pauze na het afspelen"
+    nl: "Korte pauze na het afspelen",
+    sv: "Kort paus efter uppspelningen"
   },
   "settings.autoNextShort": {
     de: "Automatisch weiter",
@@ -9726,7 +10473,8 @@ registerColocatedStatic({
     ur: "خودکار اگلا سوال",
     tr: "Otomatik ilerle",
     ar: "الانتقال التلقائي",
-    nl: "Automatisch door"
+    nl: "Automatisch door",
+    sv: "Vidare automatiskt"
   },
   "settings.tempoBpmShort": {
     de: "Tempo in BPM",
@@ -9739,7 +10487,8 @@ registerColocatedStatic({
     ur: "ٹیمپو BPM میں",
     tr: "Tempo BPM olarak",
     ar: "سرعة الإيقاع بوحدة BPM",
-    nl: "Tempo in BPM"
+    nl: "Tempo in BPM",
+    sv: "Tempo i BPM"
   },
   "settings.tempoBpmShortSub": {
     de: "Aus: einfach von langsam bis schnell",
@@ -9752,7 +10501,8 @@ registerColocatedStatic({
     ur: "بند: بس آہستہ سے تیز تک",
     tr: "Kapalı: sadece yavaştan hızlıya",
     ar: "عند الإيقاف: ببساطة من بطيء إلى سريع",
-    nl: "Uit: gewoon van langzaam naar snel"
+    nl: "Uit: gewoon van langzaam naar snel",
+    sv: "Av: helt enkelt från långsamt till snabbt"
   },
   "settings.exerciseHintsShortSub": {
     de: "Klangfarben, Wegweiser & Takt-Punkte",
@@ -9765,7 +10515,8 @@ registerColocatedStatic({
     ur: "آواز کے رنگ، اشارے اور تال کے نقطے",
     tr: "Tınılar, ipuçları ve ölçü noktaları",
     ar: "ألوان صوتية وإشارات ونقاط إيقاع",
-    nl: "Klankkleuren, wegwijzers & telpunten"
+    nl: "Klankkleuren, wegwijzers & telpunten",
+    sv: "Klangfärger, vägvisare och taktpunkter"
   },
   "settings.progressHintsShortSub": {
     de: "Knifflige Paare, Serie & Stand auf Kacheln",
@@ -9778,7 +10529,8 @@ registerColocatedStatic({
     ur: "مشکل جوڑے، تسلسل اور پیش رفت",
     tr: "Zor çiftler, seri ve ilerleme",
     ar: "الأزواج الصعبة والسلسلة والتقدم",
-    nl: "Lastige paren, reeks & voortgang op tegels"
+    nl: "Lastige paren, reeks & voortgang op tegels",
+    sv: "Kluriga par, svit och status på plattorna"
   },
   "settings.categoryDetails": {
     de: "Beschreibungen auf Auswahlseiten",
@@ -9791,7 +10543,8 @@ registerColocatedStatic({
     ur: "انتخاب کے صفحات پر تفصیلات",
     tr: "Seçim sayfalarında açıklamalar",
     ar: "الأوصاف في صفحات الاختيار",
-    nl: "Beschrijvingen op keuzepagina's"
+    nl: "Beschrijvingen op keuzepagina's",
+    sv: "Beskrivningar på urvalssidor"
   },
   "settings.categoryDetailsShortSub": {
     de: "Erklärtexte bei Übungen, Stufen & Wissen direkt anzeigen",
@@ -9804,7 +10557,8 @@ registerColocatedStatic({
     ur: "مشقوں، سطحوں اور علم کے ساتھ وضاحت دکھائیں",
     tr: "Alıştırma, seviye ve bilgi açıklamalarını doğrudan göster",
     ar: "إظهار الشروحات مباشرة في قوائم التمارين والمستويات والمعرفة",
-    nl: "Uitleg bij oefeningen, niveaus & kennis direct tonen"
+    nl: "Uitleg bij oefeningen, niveaus & kennis direct tonen",
+    sv: "Visa förklaringar i listor över övningar, nivåer och kunskap"
   },
   "category.detailsLabel": {
     de: "Details",
@@ -9817,7 +10571,8 @@ registerColocatedStatic({
     ur: "تفصیلات",
     tr: "Detay",
     ar: "التفاصيل",
-    nl: "Details"
+    nl: "Details",
+    sv: "Detaljer"
   },
   "category.exerciseTypesHeading": {
     de: "Aufgabentypen",
@@ -9830,7 +10585,8 @@ registerColocatedStatic({
     ur: "مشق کی اقسام",
     tr: "Alıştırma türleri",
     ar: "أنواع التمارين",
-    nl: "Oefentypen"
+    nl: "Oefentypen",
+    sv: "Övningstyper"
   },
   "category.detailsToggleAria": {
     de: "Beschreibungen auf Auswahlseiten ein- oder ausblenden",
@@ -9843,7 +10599,8 @@ registerColocatedStatic({
     ur: "انتخاب کے صفحات پر تفصیلات دکھائیں یا چھپائیں",
     tr: "Seçim sayfalarındaki açıklamaları göster veya gizle",
     ar: "إظهار أو إخفاء الأوصاف في صفحات الاختيار",
-    nl: "Beschrijvingen op keuzepagina's tonen of verbergen"
+    nl: "Beschrijvingen op keuzepagina's tonen of verbergen",
+    sv: "Visa eller dölj beskrivningar på urvalssidorna"
   },
   "category.progressManageAria": {
     de: "Fortschritt verwalten",
@@ -9856,7 +10613,8 @@ registerColocatedStatic({
     ur: "پیش رفت کا انتظام کریں",
     tr: "İlerlemeyi yönet",
     ar: "إدارة التقدّم",
-    nl: "Voortgang beheren"
+    nl: "Voortgang beheren",
+    sv: "Hantera framsteg"
   },
   "category.progressResetTitle": {
     de: "Fortschritt zurücksetzen",
@@ -9869,7 +10627,8 @@ registerColocatedStatic({
     ur: "پیش رفت ری سیٹ کریں",
     tr: "İlerlemeyi sıfırla",
     ar: "إعادة ضبط التقدّم",
-    nl: "Voortgang resetten"
+    nl: "Voortgang resetten",
+    sv: "Återställ framsteg"
   },
   "category.progressResetWhichAria": {
     de: "Welche Stufen?",
@@ -9882,7 +10641,8 @@ registerColocatedStatic({
     ur: "کون سی سطحیں؟",
     tr: "Hangi seviyeler?",
     ar: "أي مستويات؟",
-    nl: "Welke niveaus?"
+    nl: "Welke niveaus?",
+    sv: "Vilka nivåer?"
   },
   "category.progressResetSingle": {
     de: "Einzelne Stufe",
@@ -9895,7 +10655,8 @@ registerColocatedStatic({
     ur: "ایک سطح",
     tr: "Tek seviye",
     ar: "مستوى واحد",
-    nl: "Enkel niveau"
+    nl: "Enkel niveau",
+    sv: "Enskild nivå"
   },
   "category.progressResetSelectAria": {
     de: "Geübte Stufe auswählen",
@@ -9908,7 +10669,8 @@ registerColocatedStatic({
     ur: "مشق کی گئی سطح منتخب کریں",
     tr: "Çalışılan seviyeyi seç",
     ar: "اختر مستوى تم التمرّن عليه",
-    nl: "Geoefend niveau kiezen"
+    nl: "Geoefend niveau kiezen",
+    sv: "Välj en övad nivå"
   },
   "category.progressResetNote": {
     de: "Übezeit, Kalender und Meilensteine bleiben erhalten.",
@@ -9921,7 +10683,8 @@ registerColocatedStatic({
     ur: "مشق کا وقت، کیلنڈر اور سنگِ میل برقرار رہیں گے۔",
     tr: "Çalışma süresi, takvim ve dönüm noktaları korunur.",
     ar: "يبقى وقت التمرين والتقويم والإنجازات دون تغيير.",
-    nl: "Oefentijd, kalender en mijlpalen blijven behouden."
+    nl: "Oefentijd, kalender en mijlpalen blijven behouden.",
+    sv: "Övningstid, kalender och milstolpar ändras inte."
   },
   "settings.distanceHelpShortSub": {
     de: "Halbtöne, Klaviertasten oder Bünde",
@@ -9934,7 +10697,8 @@ registerColocatedStatic({
     ur: "سیمی ٹونز، پیانو کیز یا فریٹس",
     tr: "Yarım ton, piyano tuşu veya perde",
     ar: "أنصاف نغمات أو مفاتيح أو خانات",
-    nl: "Halve tonen, pianotoetsen of frets"
+    nl: "Halve tonen, pianotoetsen of frets",
+    sv: "Halvtoner, pianotangenter eller band"
   },
   "settings.breakReminderShort": {
     de: "Pausen-Erinnerung",
@@ -9947,7 +10711,8 @@ registerColocatedStatic({
     ur: "وقفے کی یاد دہانی",
     tr: "Mola hatırlatıcısı",
     ar: "تذكير بالاستراحة",
-    nl: "Pauzeherinnering"
+    nl: "Pauzeherinnering",
+    sv: "Pauspåminnelse"
   },
   "settings.tapLatencyShort": {
     de: "Tap-Verzögerung",
@@ -9960,7 +10725,8 @@ registerColocatedStatic({
     ur: "ٹیپ کی تاخیر",
     tr: "Vuruş gecikmesi",
     ar: "تأخير النقر",
-    nl: "Tikvertraging"
+    nl: "Tikvertraging",
+    sv: "Tryckfördröjning"
   },
   "settings.tapLatencyShortSub": {
     de: "Ausgleich für Bluetooth-Kopfhörer",
@@ -9973,7 +10739,8 @@ registerColocatedStatic({
     ur: "بلوٹوتھ ہیڈفونز کی تاخیر کا توازن",
     tr: "Bluetooth kulaklık gecikmesini dengeler",
     ar: "يعوّض تأخير سماعات البلوتوث",
-    nl: "Compensatie voor Bluetooth-koptelefoons"
+    nl: "Compensatie voor Bluetooth-koptelefoons",
+    sv: "Kompenserar för Bluetooth-hörlurar"
   },
   "settings.midiShort": {
     de: "Keyboard & E-Piano",
@@ -9986,7 +10753,8 @@ registerColocatedStatic({
     ur: "کی بورڈ اور ڈیجیٹل پیانو",
     tr: "Klavye ve Dijital Piyano",
     ar: "لوحة المفاتيح والبيانو الرقمي",
-    nl: "Keyboard & digitale piano"
+    nl: "Keyboard & digitale piano",
+    sv: "Keyboard och digitalpiano"
   },
   "settings.midiShortSub": {
     de: "USB & Bluetooth (MIDI)",
@@ -9999,7 +10767,8 @@ registerColocatedStatic({
     ur: "USB اور بلوٹوتھ (MIDI)",
     tr: "USB ve Bluetooth (MIDI)",
     ar: "USB وبلوتوث (MIDI)",
-    nl: "USB & Bluetooth (MIDI)"
+    nl: "USB & Bluetooth (MIDI)",
+    sv: "USB och Bluetooth (MIDI)"
   },
   "settings.midiEnableLabel": {
     de: "MIDI aktivieren",
@@ -10012,7 +10781,8 @@ registerColocatedStatic({
     ur: "MIDI فعال کریں",
     tr: "MIDI’yi etkinleştir",
     ar: "تفعيل MIDI",
-    nl: "MIDI inschakelen"
+    nl: "MIDI inschakelen",
+    sv: "Aktivera MIDI"
   },
   "settings.languageShort": {
     de: "Sprache",
@@ -10025,7 +10795,8 @@ registerColocatedStatic({
     ur: "زبان",
     tr: "Dil",
     ar: "اللغة",
-    nl: "Taal"
+    nl: "Taal",
+    sv: "Språk"
   },
   "settings.stageStickerShort": {
     de: "Lauschebär-Sticker",
@@ -10038,7 +10809,8 @@ registerColocatedStatic({
     ur: "لاؤشے بیئر اسٹیکر",
     tr: "Lauschebär çıkartması",
     ar: "ملصق لاوشيبر",
-    nl: "Lauschebär-sticker"
+    nl: "Lauschebär-sticker",
+    sv: "Lauschebär-klistermärke"
   },
   "settings.stageStickerShortSub": {
     de: "Als Sticker auf der Übungsbühne",
@@ -10051,7 +10823,8 @@ registerColocatedStatic({
     ur: "مشق کے اسٹیج پر اسٹیکر کے طور پر",
     tr: "Alıştırma sahnesinde çıkartma olarak",
     ar: "يظهر كملصق على منصة التدريب",
-    nl: "Als sticker op het oefenpodium"
+    nl: "Als sticker op het oefenpodium",
+    sv: "Som klistermärke på övningsscenen"
   },
   "settings.transparencyShort": {
     de: "Transparenz reduzieren",
@@ -10064,7 +10837,8 @@ registerColocatedStatic({
     ur: "شفافیت کم کریں",
     tr: "Saydamlığı azalt",
     ar: "تقليل الشفافية",
-    nl: "Transparantie verminderen"
+    nl: "Transparantie verminderen",
+    sv: "Minska genomskinlighet"
   },
   "settings.transparencyShortSub": {
     de: "Untere Leiste deckend statt aus Glas",
@@ -10077,7 +10851,8 @@ registerColocatedStatic({
     ur: "نیچے کی پٹی شیشے کے بجائے ٹھوس",
     tr: "Alt çubuk cam yerine opak",
     ar: "شريط سفلي معتم بدلًا من الزجاجي",
-    nl: "Dekkende onderste balk in plaats van glas"
+    nl: "Dekkende onderste balk in plaats van glas",
+    sv: "Täckande list längst ner i stället för glas"
   },
   "settings.themeShort": {
     de: "Farbschema",
@@ -10090,7 +10865,8 @@ registerColocatedStatic({
     ur: "رنگوں کا تھیم",
     tr: "Renk teması",
     ar: "سمة الألوان",
-    nl: "Kleurthema"
+    nl: "Kleurthema",
+    sv: "Färgschema"
   },
   "settings.customizeThemesLink": {
     de: "Im Konto gestalten",
@@ -10103,7 +10879,8 @@ registerColocatedStatic({
     ur: "اکاؤنٹ میں ڈیزائن کریں",
     tr: "Hesapta tasarla",
     ar: "صمّم في الحساب",
-    nl: "Ontwerpen in Account"
+    nl: "Ontwerpen in Account",
+    sv: "Skapa i kontot"
   },
   "settings.bonusThemesCap": {
     de: "Bonus-Themes",
@@ -10116,7 +10893,8 @@ registerColocatedStatic({
     ur: "بونس تھیمز",
     tr: "Bonus temalar",
     ar: "سمات إضافية",
-    nl: "Bonusthema's"
+    nl: "Bonusthema's",
+    sv: "Bonusteman"
   },
   "settings.bonusThemesMilestoneCap": {
     de: "Meilensteine",
@@ -10129,7 +10907,8 @@ registerColocatedStatic({
     ur: "سنگِ میل",
     tr: "Dönüm noktaları",
     ar: "الإنجازات",
-    nl: "Mijlpalen"
+    nl: "Mijlpalen",
+    sv: "Milstolpar"
   },
   "settings.colorVisionTitle": {
     de: "Themes für Farbsehschwächen",
@@ -10142,7 +10921,8 @@ registerColocatedStatic({
     ur: "رنگ بینی کی کمزوری کے لیے تھیمز",
     tr: "Renk körlüğü temaları",
     ar: "سمات لعمى الألوان",
-    nl: "Thema's voor kleurenblindheid"
+    nl: "Thema's voor kleurenblindheid",
+    sv: "Teman för färgseende"
   },
   "settings.colorVisionShortSub": {
     de: "Für Rot, Grün, Blau oder ganz ohne Farben",
@@ -10155,7 +10935,8 @@ registerColocatedStatic({
     ur: "سرخ، سبز، نیلے یا بالکل بغیر رنگ کے",
     tr: "Kırmızı, yeşil, mavi ya da tamamen renksiz",
     ar: "للأحمر أو الأخضر أو الأزرق أو من دون ألوان تمامًا",
-    nl: "Voor rood, groen, blauw of helemaal zonder kleur"
+    nl: "Voor rood, groen, blauw of helemaal zonder kleur",
+    sv: "För rött, grönt, blått eller helt utan färger"
   },
   "settings.colorVisionIntro": {
     de: "Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.",
@@ -10168,7 +10949,8 @@ registerColocatedStatic({
     ur: "ہر تھیم درست اور غلط کو رنگ اور چمک دونوں سے الگ کرتی ہے۔ غلطیوں کے گرد کٹی ہوئی لکیر بھی ہوتی ہے۔",
     tr: "Her tema doğru ile yanlışı hem renk hem parlaklıkla ayırır. Hataların ayrıca kesik çizgili bir çerçevesi olur.",
     ar: "تميّز كل سمة بين الصحيح والخطأ باللون والسطوع معًا. وتحصل الأخطاء أيضًا على إطار متقطع.",
-    nl: "Elk thema scheidt goed en fout via kleur én helderheid. Fouten krijgen bovendien een stippellijn."
+    nl: "Elk thema scheidt goed en fout via kleur én helderheid. Fouten krijgen bovendien een stippellijn.",
+    sv: "Varje tema skiljer rätt från fel med både färg och ljushet. Fel får dessutom en streckad kant."
   },
   "settings.themeProtan": {
     de: "Rotsehschwäche",
@@ -10181,7 +10963,8 @@ registerColocatedStatic({
     ur: "سرخ رنگ کی کمزوری",
     tr: "Kırmızı zayıflığı",
     ar: "ضعف رؤية الأحمر",
-    nl: "Roodzwakte"
+    nl: "Roodzwakte",
+    sv: "Rödsvaghet"
   },
   "settings.themeProtanDesc": {
     de: "Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)",
@@ -10194,7 +10977,8 @@ registerColocatedStatic({
     ur: "سرخ گہرا اور تقریباً سبز جیسا لگتا ہے (پروٹانومالی، پروٹانوپیا)",
     tr: "Kırmızı koyu ve neredeyse yeşil gibi görünür (protanomali, protanopi)",
     ar: "يبدو الأحمر داكنًا وقريبًا من الأخضر (بروتانومالي، بروتانوبيا)",
-    nl: "Rood oogt donker en bijna als groen (protanomalie, protanopie)"
+    nl: "Rood oogt donker en bijna als groen (protanomalie, protanopie)",
+    sv: "Rött ser mörkt ut och liknar grönt (protanomali, protanopi)"
   },
   "settings.themeDeutan": {
     de: "Grünsehschwäche",
@@ -10207,7 +10991,8 @@ registerColocatedStatic({
     ur: "سبز رنگ کی کمزوری",
     tr: "Yeşil zayıflığı",
     ar: "ضعف رؤية الأخضر",
-    nl: "Groenzwakte"
+    nl: "Groenzwakte",
+    sv: "Grönsvaghet"
   },
   "settings.themeDeutanDesc": {
     de: "Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)",
@@ -10220,7 +11005,8 @@ registerColocatedStatic({
     ur: "سبز اور سرخ آپس میں مل جاتے ہیں، سب سے عام قسم (ڈیوٹرانومالی، ڈیوٹرانوپیا)",
     tr: "Yeşil ile kırmızı birbirine karışır, en yaygın tür (döteranomali, döteranopi)",
     ar: "يختلط الأخضر بالأحمر، وهو النوع الأكثر شيوعًا (ديوترانومالي، ديوترانوبيا)",
-    nl: "Groen en rood lopen in elkaar over, de meest voorkomende vorm (deuteranomalie, deuteranopie)"
+    nl: "Groen en rood lopen in elkaar over, de meest voorkomende vorm (deuteranomalie, deuteranopie)",
+    sv: "Grönt och rött flyter ihop, den vanligaste formen (deuteranomali, deuteranopi)"
   },
   "settings.themeTritan": {
     de: "Blausehschwäche",
@@ -10233,7 +11019,8 @@ registerColocatedStatic({
     ur: "نیلے رنگ کی کمزوری",
     tr: "Mavi zayıflığı",
     ar: "ضعف رؤية الأزرق",
-    nl: "Blauwzwakte"
+    nl: "Blauwzwakte",
+    sv: "Blåsvaghet"
   },
   "settings.themeTritanDesc": {
     de: "Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)",
@@ -10246,7 +11033,8 @@ registerColocatedStatic({
     ur: "نیلا سبز جیسا اور پیلا گلابی جیسا لگتا ہے، اکثر بڑی عمر میں (ٹرائٹانومالی، ٹرائٹانوپیا)",
     tr: "Mavi yeşile, sarı pembeye benzer, çoğu zaman ileri yaşta ortaya çıkar (tritanomali, tritanopi)",
     ar: "يشبه الأزرق الأخضر والأصفر الوردي، وغالبًا مع التقدم في العمر فقط (تريتانومالي، تريتانوبيا)",
-    nl: "Blauw oogt als groen en geel als roze, vaak pas op latere leeftijd (tritanomalie, tritanopie)"
+    nl: "Blauw oogt als groen en geel als roze, vaak pas op latere leeftijd (tritanomalie, tritanopie)",
+    sv: "Blått liknar grönt och gult liknar rosa, ofta först senare i livet (tritanomali, tritanopi)"
   },
   "settings.themeAchromat": {
     de: "Ohne Farben",
@@ -10259,7 +11047,8 @@ registerColocatedStatic({
     ur: "بغیر رنگ",
     tr: "Renksiz",
     ar: "بلا ألوان",
-    nl: "Zonder kleuren"
+    nl: "Zonder kleuren",
+    sv: "Utan färger"
   },
   "settings.themeAchromatDesc": {
     de: "Nur Graustufen und wenig Blendung (Achromatopsie)",
@@ -10272,7 +11061,8 @@ registerColocatedStatic({
     ur: "صرف سرمئی رنگ اور کم چکاچوند (ایکرومیٹوپسیا)",
     tr: "Yalnızca gri tonlar ve az kamaşma (akromatopsi)",
     ar: "درجات الرمادي فقط مع وهج أقل (عمى الألوان الكلي)",
-    nl: "Alleen grijstinten en weinig schittering (achromatopsie)"
+    nl: "Alleen grijstinten en weinig schittering (achromatopsie)",
+    sv: "Gråtoner med lite bländning (akromatopsi)"
   },
   "settings.colorVisionSampleTitle": {
     de: "So sieht es gerade aus",
@@ -10285,7 +11075,8 @@ registerColocatedStatic({
     ur: "ابھی ایسا نظر آتا ہے",
     tr: "Şu anki görünüm",
     ar: "هكذا يبدو الآن",
-    nl: "Zo ziet het er nu uit"
+    nl: "Zo ziet het er nu uit",
+    sv: "Så ser det ut just nu"
   },
   "settings.colorVisionSampleRight": {
     de: "Richtig",
@@ -10298,7 +11089,8 @@ registerColocatedStatic({
     ur: "درست",
     tr: "Doğru",
     ar: "صحيح",
-    nl: "Goed"
+    nl: "Goed",
+    sv: "Rätt"
   },
   "settings.colorVisionSampleWrong": {
     de: "Falsch",
@@ -10311,7 +11103,8 @@ registerColocatedStatic({
     ur: "غلط",
     tr: "Yanlış",
     ar: "خطأ",
-    nl: "Fout"
+    nl: "Fout",
+    sv: "Fel"
   },
   "settings.colorVisionSampleHint": {
     de: "Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.",
@@ -10324,7 +11117,8 @@ registerColocatedStatic({
     ur: "معلوم نہیں کون سی مناسب ہے؟ سب پر ٹیپ کریں اور وہ تھیم رکھیں جس میں دونوں خانے سب سے آسانی سے الگ نظر آئیں۔",
     tr: "Hangisinin uygun olduğundan emin değil misin? Hepsine dokun ve iki kutuyu en kolay ayırt ettiğin temayı seç.",
     ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة.",
-    nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt."
+    nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt.",
+    sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt."
   },
   "settings.colorVisionBackHint": {
     de: "Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.",
@@ -10337,7 +11131,8 @@ registerColocatedStatic({
     ur: "ہلکا اور گہرا موڈ معمول کے مطابق کام کرتے ہیں۔ کوئی اور تھیم چننے کے لیے پچھلے صفحے پر واپس جائیں۔",
     tr: "Açık ve koyu mod her zamanki gibi çalışır. Başka bir temayı genel bakışta seçebilirsin.",
     ar: "يعمل الوضعان الفاتح والداكن كالمعتاد. لاختيار سمة أخرى، ارجع إلى الصفحة السابقة.",
-    nl: "Licht en donker werken zoals gewoonlijk. Een ander kleurenschema kies je in het overzicht."
+    nl: "Licht en donker werken zoals gewoonlijk. Een ander kleurenschema kies je in het overzicht.",
+    sv: "Ljust och mörkt fungerar som vanligt. För ett annat färgschema går du tillbaka till översikten."
   },
   "settings.customThemesCap": {
     de: "Eigene Themes",
@@ -10350,7 +11145,8 @@ registerColocatedStatic({
     ur: "اپنے تھیمز",
     tr: "Özel temalar",
     ar: "سماتك الخاصة",
-    nl: "Eigen thema's"
+    nl: "Eigen thema's",
+    sv: "Egna teman"
   },
   "settings.manageMixesTitle": {
     de: "Übe-Mixe verwalten",
@@ -10363,7 +11159,8 @@ registerColocatedStatic({
     ur: "مشقی مکسز کا انتظام",
     tr: "Karışımları yönet",
     ar: "إدارة خلطات التدريب",
-    nl: "Oefenmixen beheren"
+    nl: "Oefenmixen beheren",
+    sv: "Hantera övningsmixar"
   },
   "settings.manageMixesShortSub": {
     de: "Schnellstart-Favoriten im Konto",
@@ -10376,7 +11173,8 @@ registerColocatedStatic({
     ur: "اکاؤنٹ میں فوری آغاز کے پسندیدہ",
     tr: "Hesaptaki hızlı başlangıç favorileri",
     ar: "مفضلات البدء السريع في الحساب",
-    nl: "Snelstartfavorieten in account"
+    nl: "Snelstartfavorieten in account",
+    sv: "Snabbstartsfavoriter i kontot"
   },
   "settings.aboutRowTitle": {
     de: "Über Lauscher",
@@ -10389,7 +11187,8 @@ registerColocatedStatic({
     ur: "لاؤشر کے بارے میں",
     tr: "Lauscher Hakkında",
     ar: "حول لاوشر",
-    nl: "Over Lauscher"
+    nl: "Over Lauscher",
+    sv: "Om Lauscher"
   },
   "settings.localFootnote": {
     de: "Alle Einstellungen bleiben lokal auf diesem Gerät.",
@@ -10402,7 +11201,8 @@ registerColocatedStatic({
     ur: "تمام ترتیبات مقامی طور پر اسی آلے پر محفوظ رہتی ہیں۔",
     tr: "Tüm ayarlar yalnızca bu cihazda yerel olarak saklanır.",
     ar: "تبقى جميع الإعدادات محلية على هذا الجهاز.",
-    nl: "Alle instellingen blijven lokaal op dit apparaat."
+    nl: "Alle instellingen blijven lokaal op dit apparaat.",
+    sv: "Alla inställningar stannar lokalt på den här enheten."
   },
   "settings.subBack": {
     de: "Zurück",
@@ -10415,7 +11215,8 @@ registerColocatedStatic({
     ur: "واپس",
     tr: "Geri",
     ar: "رجوع",
-    nl: "Terug"
+    nl: "Terug",
+    sv: "Tillbaka"
   },
   "whySound.heading": {
     de: "Warum klingt das so?",
@@ -10428,7 +11229,8 @@ registerColocatedStatic({
     ur: "یہ ایسا کیوں لگتا ہے؟",
     tr: "Neden böyle duyuluyor?",
     ar: "لماذا يبدو الصوت هكذا؟",
-    nl: "Waarom klinkt dit zo?"
+    nl: "Waarom klinkt dit zo?",
+    sv: "Varför låter det så?"
   },
   "whySound.btn": {
     de: "Warum? (mit Lösung)",
@@ -10441,7 +11243,8 @@ registerColocatedStatic({
     ur: "کیوں؟ (جواب کے ساتھ)",
     tr: "Neden? (yanıtlı)",
     ar: "لماذا؟ (مع الإجابة)",
-    nl: "Waarom? (met antwoord)"
+    nl: "Waarom? (met antwoord)",
+    sv: "Varför? (med lösning)"
   },
   "whySound.intro": {
     de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",
@@ -10454,7 +11257,8 @@ registerColocatedStatic({
     ur: "مطلوب جواب اور آپ کا انتخاب آمنے سامنے۔ دونوں کو آرام سے سنیں:",
     tr: "Aranan cevap ve senin seçimin yan yana. İkisini de sakince dinle:",
     ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:",
-    nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:"
+    nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:",
+    sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:"
   },
   "whySound.backBtn": {
     de: "Weiter üben",
@@ -10467,7 +11271,8 @@ registerColocatedStatic({
     ur: "مشق جاری رکھیں",
     tr: "Çalışmaya devam et",
     ar: "تابع التمرين",
-    nl: "Verder oefenen"
+    nl: "Verder oefenen",
+    sv: "Fortsätt öva"
   },
   "common.close": {
     de: "Schließen",
@@ -10480,7 +11285,8 @@ registerColocatedStatic({
     ur: "بند کریں",
     tr: "Kapat",
     ar: "إغلاق",
-    nl: "Sluiten"
+    nl: "Sluiten",
+    sv: "Stäng"
   },
   "homework.headerBtnTitle": {
     de: "Als Hausaufgabe teilen (Link & QR-Code)",
@@ -10493,7 +11299,8 @@ registerColocatedStatic({
     ur: "ہوم ورک کے طور پر شیئر کریں (لنک اور کیو آر کوڈ)",
     tr: "Ödev olarak paylaş (bağlantı ve QR kod)",
     ar: "مشاركة كواجب منزلي (رابط ورمز QR)",
-    nl: "Delen als huiswerk (link & QR-code)"
+    nl: "Delen als huiswerk (link & QR-code)",
+    sv: "Dela som läxa (länk och QR-kod)"
   },
   "homework.exerciseHeaderBtnTitle": {
     de: "Übung teilen (Link & QR-Code)",
@@ -10506,7 +11313,8 @@ registerColocatedStatic({
     ur: "مشق شیئر کریں (لنک اور کیو آر کوڈ)",
     tr: "Alıştırmayı paylaş (bağlantı ve QR kod)",
     ar: "مشاركة التمرين (رابط ورمز QR)",
-    nl: "Oefening delen (link & QR-code)"
+    nl: "Oefening delen (link & QR-code)",
+    sv: "Dela övning (länk och QR-kod)"
   },
   "homework.headerBtnAria": {
     de: "Als Hausaufgabe teilen",
@@ -10519,7 +11327,8 @@ registerColocatedStatic({
     ur: "ہوم ورک کے طور پر شیئر کریں",
     tr: "Ödev olarak paylaş",
     ar: "مشاركة كواجب منزلي",
-    nl: "Delen als huiswerk"
+    nl: "Delen als huiswerk",
+    sv: "Dela som läxa"
   },
   "homework.exerciseHeaderBtnAria": {
     de: "Übung teilen",
@@ -10532,7 +11341,8 @@ registerColocatedStatic({
     ur: "مشق شیئر کریں",
     tr: "Alıştırmayı paylaş",
     ar: "مشاركة التمرين",
-    nl: "Oefening delen"
+    nl: "Oefening delen",
+    sv: "Dela övning"
   },
   "homework.shareTitle": {
     de: "Hausaufgabe teilen",
@@ -10545,7 +11355,8 @@ registerColocatedStatic({
     ur: "ہوم ورک شیئر کریں",
     tr: "Ödevi paylaş",
     ar: "مشاركة الواجب",
-    nl: "Huiswerk delen"
+    nl: "Huiswerk delen",
+    sv: "Dela läxa"
   },
   "homework.exerciseShareTitle": {
     de: "Übung teilen",
@@ -10558,7 +11369,8 @@ registerColocatedStatic({
     ur: "مشق شیئر کریں",
     tr: "Alıştırmayı paylaş",
     ar: "مشاركة التمرين",
-    nl: "Oefening delen"
+    nl: "Oefening delen",
+    sv: "Dela övning"
   },
   "homework.infoBtnAria": {
     de: "Infos zum Teilen und Merken",
@@ -10571,7 +11383,8 @@ registerColocatedStatic({
     ur: "شیئر کرنے اور محفوظ کرنے کے بارے میں معلومات",
     tr: "Paylaşma ve kaydetme hakkında bilgi",
     ar: "معلومات حول المشاركة والحفظ",
-    nl: "Info over delen en opslaan"
+    nl: "Info over delen en opslaan",
+    sv: "Info om att dela och spara"
   },
   "homework.shareIntro": {
     de: "Teilen (Link & QR-Code): Lass deine Schülerin oder deinen Schüler den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server.",
@@ -10584,7 +11397,8 @@ registerColocatedStatic({
     ur: "شیئر کریں (لنک اور کیو آر کوڈ): طالب علم کو کیو آر کوڈ اسکین کرنے دیں یا لنک بھیجیں — یہ موجودہ سیٹنگز کے ساتھ یہی مشق بغیر کسی اکاؤنٹ یا سرور کے کھول دیتا ہے۔",
     tr: "Paylaş (Bağlantı ve QR kod): Öğrencinin QR kodu taramasını sağla veya bağlantıyı gönder — hesap ya da sunucu olmadan tam bu alıştırmayı mevcut ayarlarla açar.",
     ar: "المشاركة (الرابط ورمز QR): دع الطالب يمسح رمز QR أو أرسل الرابط — يفتح هذا التمرين بالضبط بجميع الإعدادات الحالية، دون حساب أو خادم.",
-    nl: "Delen (link & QR-code): laat je leerling de QR-code scannen of stuur de link – die opent precies deze oefening met de huidige instellingen, helemaal zonder account of server."
+    nl: "Delen (link & QR-code): laat je leerling de QR-code scannen of stuur de link – die opent precies deze oefening met de huidige instellingen, helemaal zonder account of server.",
+    sv: "Dela (länk och QR-kod): Låt din elev skanna QR-koden eller skicka länken. Den öppnar just den här övningen med alla aktuella inställningar, utan konto eller server."
   },
   "homework.exerciseShareIntro": {
     de: "Teilen (Link & QR-Code): Andere können den QR-Code scannen oder deinen Direktlink öffnen – die Übung startet dann exakt mit diesen Einstellungen, ganz ohne Konto oder Server.",
@@ -10597,7 +11411,8 @@ registerColocatedStatic({
     ur: "شیئر کریں (لنک اور کیو آر کوڈ): دوسرے افراد کیو آر کوڈ اسکین کر سکتے ہیں یا براہِ راست لنک کھول سکتے ہیں — مشق بالکل انہی سیٹنگز کے ساتھ بغیر اکاؤنٹ یا سرور کے کھل جائے گی۔",
     tr: "Paylaş (Bağlantı ve QR kod): Başkaları QR kodu tarayabilir veya doğrudan bağlantını açabilir — alıştırma hesap ya da sunucu olmadan tam bu ayarlarla açılır.",
     ar: "المشاركة (الرابط ورمز QR): يمكن للآخرين مسح رمز QR أو فتح الرابط المباشر — سيبدأ التمرين بهذه الإعدادات نفسها تمامًا، دون حساب أو خادم.",
-    nl: "Delen (link & QR-code): anderen kunnen de QR-code scannen of je directe link openen – de oefening start dan met precies deze instellingen, helemaal zonder account of server."
+    nl: "Delen (link & QR-code): anderen kunnen de QR-code scannen of je directe link openen – de oefening start dan met precies deze instellingen, helemaal zonder account of server.",
+    sv: "Dela (länk och QR-kod): Andra kan skanna QR-koden eller öppna din direktlänk. Övningen startar med exakt de här inställningarna, utan konto eller server."
   },
   "homework.saveIntro": {
     de: "Übung merken (lokal speichern): Sichert genau diese Übung auf deinem Gerät. Unter Konto → Schnellstart & Mixe kannst du sie jederzeit einzeln starten oder mit anderen Übungen zu einer eigenen Übungsreihe verbinden.",
@@ -10610,7 +11425,8 @@ registerColocatedStatic({
     ur: "مشق محفوظ کریں (مقامی طور پر): یہ مشق آپ کے آلے پر محفوظ ہو جاتی ہے۔ اکاؤنٹ → فوری آغاز اور مکس میں آپ اسے الگ سے شروع کر سکتے ہیں یا دوسری مشقوں کے ساتھ ملا کر سلسلہ بنا سکتے ہیں۔",
     tr: "Alıştırmayı kaydet (yerel olarak saklanır): Tam bu alıştırmayı cihazına kaydeder. Hesap → Hızlı Başlat ve Karmalar bölümünde tek başına başlatabilir veya diğer alıştırmalarla bir seri oluşturabilirsin.",
     ar: "حفظ التمرين (محليًا على جهازك): يحفظ هذا التمرين بالضبط على جهازك. في الحساب ← البدء السريع والخلطات يمكنك تشغيله بمفرده أو دمجه مع تمارين أخرى في سلسلة تدريب خاصة بك.",
-    nl: "Oefening opslaan (lokaal bewaren): bewaart precies deze oefening op je apparaat. Onder Account → Snelstart & mixen kun je hem altijd los starten of met andere opgeslagen oefeningen combineren tot een eigen oefenreeks."
+    nl: "Oefening opslaan (lokaal bewaren): bewaart precies deze oefening op je apparaat. Onder Account → Snelstart & mixen kun je hem altijd los starten of met andere opgeslagen oefeningen combineren tot een eigen oefenreeks.",
+    sv: "Spara övning (sparas lokalt): Sparar just den här övningen på din enhet. Under Konto → Snabbstart och mixar kan du starta den separat när som helst eller kombinera den med andra sparade övningar till en egen övningskedja."
   },
   "homework.saveExerciseBtn": {
     de: "Übung merken",
@@ -10623,7 +11439,8 @@ registerColocatedStatic({
     ur: "مشق محفوظ کریں",
     tr: "Alıştırmayı kaydet",
     ar: "حفظ التمرين",
-    nl: "Oefening opslaan"
+    nl: "Oefening opslaan",
+    sv: "Spara övning"
   },
   "homework.linkLabel": {
     de: "Direktlink",
@@ -10636,7 +11453,8 @@ registerColocatedStatic({
     ur: "براہِ راست لنک",
     tr: "Doğrudan bağlantı",
     ar: "الرابط المباشر",
-    nl: "Directe link"
+    nl: "Directe link",
+    sv: "Direktlänk"
   },
   "homework.copyLinkBtn": {
     de: "Link kopieren",
@@ -10649,7 +11467,8 @@ registerColocatedStatic({
     ur: "لنک کاپی کریں",
     tr: "Bağlantıyı kopyala",
     ar: "نسخ الرابط",
-    nl: "Link kopiëren"
+    nl: "Link kopiëren",
+    sv: "Kopiera länk"
   },
   "homework.shareNativeBtn": {
     de: "Teilen …",
@@ -10662,7 +11481,8 @@ registerColocatedStatic({
     ur: "شیئر کریں …",
     tr: "Paylaş …",
     ar: "مشاركة …",
-    nl: "Delen …"
+    nl: "Delen …",
+    sv: "Dela\u00a0…"
   },
   "homework.startHeading": {
     de: "Deine Hausaufgabe",
@@ -10675,7 +11495,8 @@ registerColocatedStatic({
     ur: "آپ کا ہوم ورک",
     tr: "Ödevin",
     ar: "واجبك المنزلي",
-    nl: "Jouw huiswerk"
+    nl: "Jouw huiswerk",
+    sv: "Din läxa"
   },
   "homework.exerciseStartHeading": {
     de: "Geteilte Übung",
@@ -10688,7 +11509,8 @@ registerColocatedStatic({
     ur: "شیئر کی گئی مشق",
     tr: "Paylaşılan alıştırma",
     ar: "تمرين مشترك",
-    nl: "Gedeelde oefening"
+    nl: "Gedeelde oefening",
+    sv: "Delad övning"
   },
   "homework.startLaunchBtn": {
     de: "▶ Loslegen",
@@ -10701,7 +11523,8 @@ registerColocatedStatic({
     ur: "▶ شروع کریں",
     tr: "▶ Başla",
     ar: "▶ ابدأ الآن",
-    nl: "▶ Begin met oefenen"
+    nl: "▶ Begin met oefenen",
+    sv: "▶\u00a0Kom igång"
   },
   "homework.saveMixBtn": {
     de: "Als Übe-Mix speichern",
@@ -10714,7 +11537,8 @@ registerColocatedStatic({
     ur: "مشقی مکس کے طور پر محفوظ کریں",
     tr: "Çalışma karması olarak kaydet",
     ar: "حفظ كمزيج تدريب",
-    nl: "Opslaan als oefenmix"
+    nl: "Opslaan als oefenmix",
+    sv: "Spara som övningsmix"
   },
   "homework.laterBtn": {
     de: "Später",
@@ -10727,7 +11551,8 @@ registerColocatedStatic({
     ur: "بعد میں",
     tr: "Daha sonra",
     ar: "لاحقًا",
-    nl: "Later"
+    nl: "Later",
+    sv: "Senare"
   },
   "explorer.badge": {
     de: "Entdecker-Modus",
@@ -10740,7 +11565,8 @@ registerColocatedStatic({
     ur: "ایکسپلورر موڈ",
     tr: "Kaşif Modu",
     ar: "وضع الاستكشاف",
-    nl: "Ontdekkersmodus"
+    nl: "Ontdekkersmodus",
+    sv: "Upptäckarläge"
   },
   "explorer.homeBadgeTitle": {
     de: "Entdecker-Modus in den Einstellungen verwalten",
@@ -10753,7 +11579,8 @@ registerColocatedStatic({
     ur: "سیٹنگز میں ایکسپلورر موڈ کا انتظام کریں",
     tr: "Ayarlardan Kaşif Modu’nu yönet",
     ar: "إدارة وضع الاستكشاف في الإعدادات",
-    nl: "Ontdekkersmodus beheren in Instellingen"
+    nl: "Ontdekkersmodus beheren in Instellingen",
+    sv: "Hantera upptäckarläget i inställningarna"
   },
   "explorer.welcomeTitle": {
     de: "Für Kinder & Musik-Einsteiger",
@@ -10766,7 +11593,8 @@ registerColocatedStatic({
     ur: "بچوں اور نئے سیکھنے والوں کے لیے",
     tr: "Çocuklar ve yeni başlayanlar için",
     ar: "للأطفال والمبتدئين في الموسيقى",
-    nl: "Voor kinderen & muziekbeginners"
+    nl: "Voor kinderen & muziekbeginners",
+    sv: "För barn och nybörjare i musik"
   },
   "explorer.welcomeDesc": {
     de: "Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.",
@@ -10779,7 +11607,8 @@ registerColocatedStatic({
     ur: "صرف اہم مشقیں اور آسان امتحانات دکھاتا ہے۔ والدین کا PIN بعد میں سیٹنگز میں مقرر کیا جا سکتا ہے۔",
     tr: "Yalnızca temel alıştırmaları ve kolay sınavları gösterir. Ebeveyn PIN’ini daha sonra ayarlardan belirleyebilirsin.",
     ar: "يعرض التمارين الأساسية والاختبارات السهلة فقط. يمكنك تعيين رمز PIN للأهل لاحقًا في الإعدادات.",
-    nl: "Toont alleen de belangrijkste oefeningen en makkelijke toetsen. Je kunt later altijd een ouderpincode instellen in Instellingen."
+    nl: "Toont alleen de belangrijkste oefeningen en makkelijke toetsen. Je kunt later altijd een ouderpincode instellen in Instellingen.",
+    sv: "Visar bara grundövningarna och lugna prov. Du kan när som helst skapa en föräldra-PIN i inställningarna."
   },
   "explorer.optAll": {
     de: "Alle Inhalte",
@@ -10792,7 +11621,8 @@ registerColocatedStatic({
     ur: "تمام مواد",
     tr: "Tüm içerikler",
     ar: "كل المحتوى",
-    nl: "Alle inhoud"
+    nl: "Alle inhoud",
+    sv: "Allt innehåll"
   },
   "explorer.optOn": {
     de: "Entdecker-Modus",
@@ -10805,7 +11635,8 @@ registerColocatedStatic({
     ur: "ایکسپلورر موڈ",
     tr: "Kaşif Modu",
     ar: "وضع الاستكشاف",
-    nl: "Ontdekkersmodus"
+    nl: "Ontdekkersmodus",
+    sv: "Upptäckarläge"
   },
   "explorer.settingsHeading": {
     de: "Entdecker-Modus (Kinder & Einsteiger)",
@@ -10818,7 +11649,8 @@ registerColocatedStatic({
     ur: "ایکسپلورر موڈ (بچے اور نئے سیکھنے والے)",
     tr: "Kaşif Modu (Çocuklar ve Yeni Başlayanlar)",
     ar: "وضع الاستكشاف (الأطفال والمبتدئون)",
-    nl: "Ontdekkersmodus (Kinderen & beginners)"
+    nl: "Ontdekkersmodus (Kinderen & beginners)",
+    sv: "Upptäckarläge (barn och nybörjare)"
   },
   "explorer.settingsHint": {
     de: "Zeigt nur die wichtigsten Übungen und kurze 10-Fragen-Prüfungen. Hausaufgaben-Links funktionieren immer.",
@@ -10831,7 +11663,8 @@ registerColocatedStatic({
     ur: "صرف اہم مشقیں اور 10 سوالات کے مختصر امتحانات دکھاتا ہے۔ ہوم ورک لنکس ہمیشہ کام کرتے ہیں۔",
     tr: "Yalnızca temel alıştırmaları ve 10 soruluk kısa sınavları gösterir. Ödev bağlantıları her zaman çalışır.",
     ar: "يعرض التمارين الأساسية واختبارات قصيرة من 10 أسئلة فقط. روابط الواجبات تعمل دائمًا.",
-    nl: "Toont alleen de belangrijkste oefeningen en korte toetsen van 10 vragen. Huiswerklinks werken altijd."
+    nl: "Toont alleen de belangrijkste oefeningen en korte toetsen van 10 vragen. Huiswerklinks werken altijd.",
+    sv: "Visar bara grundövningarna och korta prov med 10 frågor. Läxlänkar fungerar alltid."
   },
   "explorer.pinSettingsHint": {
     de: "Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.",
@@ -10844,7 +11677,8 @@ registerColocatedStatic({
     ur: "ایکسپلورر موڈ اور ری سیٹ کو 4 ہندسوں کے PIN سے محفوظ رکھتا ہے۔",
     tr: "Kaşif Modu’nu ve sıfırlamayı 4 haneli bir PIN ile korur.",
     ar: "يحمي وضع الاستكشاف وإعادة الضبط برمز PIN من 4 أرقام.",
-    nl: "Beschermt de ontdekkersmodus en het resetten van de app met een 4-cijferige pincode."
+    nl: "Beschermt de ontdekkersmodus en het resetten van de app met een 4-cijferige pincode.",
+    sv: "Skyddar upptäckarläget och återställning av appen med en 4-siffrig PIN-kod."
   },
   "explorer.setPinBtn": {
     de: "Eltern-PIN festlegen",
@@ -10857,7 +11691,8 @@ registerColocatedStatic({
     ur: "والدین کا PIN مقرر کریں",
     tr: "Ebeveyn PIN’i belirle",
     ar: "تعيين رمز PIN للأهل",
-    nl: "Ouderpincode instellen"
+    nl: "Ouderpincode instellen",
+    sv: "Skapa föräldra-PIN"
   },
   "explorer.removePinBtn": {
     de: "PIN entfernen",
@@ -10870,7 +11705,8 @@ registerColocatedStatic({
     ur: "PIN ہٹائیں",
     tr: "PIN’i kaldır",
     ar: "إزالة الرمز",
-    nl: "Pincode verwijderen"
+    nl: "Pincode verwijderen",
+    sv: "Ta bort PIN-koden"
   },
   "explorer.pinModalTitle": {
     de: "Eltern-PIN eingeben",
@@ -10883,7 +11719,8 @@ registerColocatedStatic({
     ur: "والدین کا PIN درج کریں",
     tr: "Ebeveyn PIN’ini gir",
     ar: "أدخل رمز PIN للأهل",
-    nl: "Ouderpincode invoeren"
+    nl: "Ouderpincode invoeren",
+    sv: "Ange föräldra-PIN"
   },
   "explorer.pinLabel": {
     de: "4-stellige PIN",
@@ -10896,7 +11733,8 @@ registerColocatedStatic({
     ur: "4 ہندسوں کا PIN",
     tr: "4 haneli PIN",
     ar: "رمز PIN من 4 أرقام",
-    nl: "4-cijferige pincode"
+    nl: "4-cijferige pincode",
+    sv: "4-siffrig PIN-kod"
   },
   "explorer.pinConfirmLabel": {
     de: "PIN wiederholen",
@@ -10909,7 +11747,8 @@ registerColocatedStatic({
     ur: "PIN دوبارہ درج کریں",
     tr: "PIN’i tekrarla",
     ar: "أعد إدخال الرمز",
-    nl: "Pincode herhalen"
+    nl: "Pincode herhalen",
+    sv: "Upprepa PIN-koden"
   },
   "explorer.pinSetupNote": {
     de: "Bitte notiere dir diese PIN – da Lauscher ohne Konto und Server läuft, gibt es kein „PIN vergessen“ per E-Mail.",
@@ -10922,7 +11761,8 @@ registerColocatedStatic({
     ur: "براہِ کرم یہ PIN لکھ لیں — چونکہ Lauscher بغیر اکاؤنٹ اور سرور کے چلتا ہے، اس لیے ای میل سے PIN بحال نہیں ہو سکتا۔",
     tr: "Lütfen bu PIN’i not et — Lauscher hesap ve sunucu olmadan çalıştığı için e-posta ile PIN kurtarma yoktur.",
     ar: "يرجى تدوين هذا الرمز — بما أن Lauscher يعمل بدون حساب أو خادم، فلا توجد استعادة للرمز عبر البريد الإلكتروني.",
-    nl: "Schrijf deze pincode op — omdat Lauscher zonder account of server werkt, kun je je pincode niet via e-mail herstellen."
+    nl: "Schrijf deze pincode op — omdat Lauscher zonder account of server werkt, kun je je pincode niet via e-mail herstellen.",
+    sv: "Skriv gärna upp PIN-koden. Lauscher fungerar utan konto och server, så den kan inte återställas via e-post."
   },
   "explorer.pinCancelBtn": {
     de: "Abbrechen",
@@ -10935,7 +11775,8 @@ registerColocatedStatic({
     ur: "منسوخ کریں",
     tr: "İptal",
     ar: "إلغاء",
-    nl: "Annuleren"
+    nl: "Annuleren",
+    sv: "Avbryt"
   },
   "explorer.pinSubmitBtn": {
     de: "Entsperren",
@@ -10948,7 +11789,8 @@ registerColocatedStatic({
     ur: "ان لاک کریں",
     tr: "Kilidi aç",
     ar: "فتح القفل",
-    nl: "Ontgrendelen"
+    nl: "Ontgrendelen",
+    sv: "Lås upp"
   },
   "ex.intervalHelpTitle": {
     de: "Abstandshilfe (Halbtöne, Klaviertasten oder Gitarrenbünde)",
@@ -10961,7 +11803,8 @@ registerColocatedStatic({
     ur: "فاصلے کی مدد (سیمی ٹونز، پیانو کیز یا گٹار فریٹس)",
     tr: "Mesafe yardımı (yarım ton, piyano tuşu veya gitar perdesi)",
     ar: "مساعدة المسافة (أنصاف نغمات أو مفاتيح البيانو أو عتبات الجيتار)",
-    nl: "Afstandshulp (halve tonen, pianotoetsen of gitaarfrets)"
+    nl: "Afstandshulp (halve tonen, pianotoetsen of gitaarfrets)",
+    sv: "Avståndshjälp (halvtoner, pianotangenter eller gitarrband)"
   },
   "ex.intervalHelpLabel": {
     de: "Abstandshilfe:",
@@ -10974,7 +11817,8 @@ registerColocatedStatic({
     ur: "فاصلے کی مدد:",
     tr: "Mesafe yardımı:",
     ar: "مساعدة المسافة:",
-    nl: "Afstandshulp:"
+    nl: "Afstandshulp:",
+    sv: "Avståndshjälp:"
   },
   "space.intervalDistanceHelp": {
     de: "Intervall-Abstandshilfe",
@@ -10987,7 +11831,8 @@ registerColocatedStatic({
     ur: "انٹرول فاصلے کی مدد",
     tr: "Aralık Mesafe Yardımı",
     ar: "مساعدة مسافة الأبعاد",
-    nl: "Interval-afstandshulp"
+    nl: "Interval-afstandshulp",
+    sv: "Avståndshjälp för intervall"
   },
   "space.intervalDistanceHelpHint": {
     de: "Zeigt Schritte & eine Mini-Ansicht für Anfänger und Kinder (im Entdecker-Modus automatisch aktiv).",
@@ -11000,7 +11845,8 @@ registerColocatedStatic({
     ur: "نئے سیکھنے والوں اور بچوں کے لیے قدم اور منی تصویر دکھاتا ہے (ایکسپلورر موڈ میں خودکار فعال)۔",
     tr: "Yeni başlayanlar ve çocuklar için adımları ve mini görünümü gösterir (Kaşif Modunda otomatik etkindir).",
     ar: "يعرض الخطوات وعرضًا مصغرًا للمبتدئين والأطفال (مفعّل تلقائيًا في وضع المستكشف).",
-    nl: "Toont stappen en een mini-weergave voor beginners en kinderen (automatisch actief in de Ontdekkermodus)."
+    nl: "Toont stappen en een mini-weergave voor beginners en kinderen (automatisch actief in de Ontdekkermodus).",
+    sv: "Visar steg och en liten bild för nybörjare och barn (automatiskt aktivt i upptäckarläget)."
   },
   "space.intervalHelpOff": {
     de: "Aus",
@@ -11013,7 +11859,8 @@ registerColocatedStatic({
     ur: "بند",
     tr: "Kapalı",
     ar: "إيقاف",
-    nl: "Uit"
+    nl: "Uit",
+    sv: "Av"
   },
   "space.intervalHelpSemitones": {
     de: "Halbtöne",
@@ -11026,7 +11873,8 @@ registerColocatedStatic({
     ur: "سیمی ٹونز",
     tr: "Yarım ton",
     ar: "أنصاف نغمات",
-    nl: "Halve tonen"
+    nl: "Halve tonen",
+    sv: "Halvtoner"
   },
   "space.intervalHelpKeys": {
     de: "Klaviertasten",
@@ -11039,7 +11887,8 @@ registerColocatedStatic({
     ur: "پیانو کیز",
     tr: "Piyano tuşları",
     ar: "مفاتيح البيانو",
-    nl: "Pianotoetsen"
+    nl: "Pianotoetsen",
+    sv: "Pianotangenter"
   },
   "space.intervalHelpFrets": {
     de: "Gitarrenbünde",
@@ -11052,7 +11901,8 @@ registerColocatedStatic({
     ur: "گٹار فریٹس",
     tr: "Gitar perdeleri",
     ar: "عتبات الجيتار",
-    nl: "Gitaarfrets"
+    nl: "Gitaarfrets",
+    sv: "Gitarrband"
   },
   "ex.exerciseHintsTitle": {
     de: "Lernhilfen ein- oder ausschalten (Stimmung, Takt-Pulse, Mini-Klaviatur)",
@@ -11065,7 +11915,8 @@ registerColocatedStatic({
     ur: "سیکھنے کی مدد آن یا آف کریں (احساس، تال کے نقطے، منی کی بورڈ)",
     tr: "Öğrenme yardımlarını aç veya kapat (renk, vuruş noktaları, mini klavye)",
     ar: "تفعيل أو إيقاف المساعدات التعليمية (الطابع، نقاط الإيقاع، لوحة مفاتيح مصغّرة)",
-    nl: "Leerhulpen in- of uitschakelen (sfeerhints, telstippen, miniklavier)"
+    nl: "Leerhulpen in- of uitschakelen (sfeerhints, telstippen, miniklavier)",
+    sv: "Slå på eller av hjälpmedel (stämningstips, taktpunkter, miniklaviatur)"
   },
   "space.exerciseHints": {
     de: "Lernhilfen in Übungen",
@@ -11078,7 +11929,8 @@ registerColocatedStatic({
     ur: "مشقوں میں سیکھنے کی مدد",
     tr: "Alıştırma Öğrenme Yardımları",
     ar: "مساعدات التعلم في التمارين",
-    nl: "Leerhulpen in oefeningen"
+    nl: "Leerhulpen in oefeningen",
+    sv: "Hjälpmedel i övningar"
   },
   "space.exerciseHintsHint": {
     de: "Zeigt Klangfarben bei Akkorden & Kadenzen, Zähl-Punkte bei Taktarten und Richtungs-Hinweise beim Solfège (im Entdecker-Modus automatisch aktiv).",
@@ -11091,7 +11943,8 @@ registerColocatedStatic({
     ur: "کورڈز اور کیڈنس کا احساس، تال کے نقطے اور سولفیج میں سمت کی رہنمائی دکھاتا ہے (ایکسپلورر موڈ میں خودکار فعال)۔",
     tr: "Akor ve kadanslarda renk ipuçları, ölçülerde vuruş noktaları ve solfejde yön ipucu gösterir (Kaşif Modunda otomatik etkindir).",
     ar: "يعرض طابع التآلفات والقفلات، ونقاط الإيقاع للأوزان، وتلميحات الاتجاه في الصولفيج (مفعّل تلقائيًا في وضع المستكشف).",
-    nl: "Toont klankkleuren bij akkoorden en cadensen, telpunten bij maatsoorten en richtingsaanwijzingen bij solfège (automatisch actief in de Ontdekkermodus)."
+    nl: "Toont klankkleuren bij akkoorden en cadensen, telpunten bij maatsoorten en richtingsaanwijzingen bij solfège (automatisch actief in de Ontdekkermodus).",
+    sv: "Visar stämningstips för ackord och kadenser, pulspunkter för taktarter och riktningstips i solfège (automatiskt aktivt i upptäckarläget)."
   },
   "space.progressHints": {
     de: "Fortschrittshinweise",
@@ -11104,7 +11957,8 @@ registerColocatedStatic({
     ur: "پیش رفت کے اشارے",
     tr: "İlerleme ipuçları",
     ar: "تلميحات التقدّم",
-    nl: "Voortgangshints"
+    nl: "Voortgangshints",
+    sv: "Framstegstips"
   },
   "space.progressHintsHint": {
     de: "Zeigt, was du gerade öfter verwechselst, und markiert deinen Stand auf den Übungs-Kacheln.",
@@ -11117,7 +11971,8 @@ registerColocatedStatic({
     ur: "دکھاتا ہے کہ آپ آج کل کیا زیادہ گڈمڈ کرتے ہیں، اور مشق کے خانوں پر آپ کی پیش رفت نشان زد کرتا ہے۔",
     tr: "Şu sıralar neyi daha sık karıştırdığını gösterir ve alıştırma kutucuklarında ilerlemeni işaretler.",
     ar: "يعرض ما تخلط بينه أكثر هذه الأيام ويضع علامة على تقدّمك في بطاقات التمارين.",
-    nl: "Toont wat je momenteel vaker door elkaar haalt en markeert je voortgang op de oefentegels."
+    nl: "Toont wat je momenteel vaker door elkaar haalt en markeert je voortgang op de oefentegels.",
+    sv: "Visar vad du blandar ihop oftare just nu och markerar din status på övningsplattorna."
   },
 
   "space.pathsTitle": {
@@ -11131,7 +11986,8 @@ registerColocatedStatic({
     ur: "سیکھنے کا راستہ",
     tr: "Öğrenme yolu",
     ar: "مسار التعلّم",
-    nl: "Leerpad"
+    nl: "Leerpad",
+    sv: "Lärstig"
   },
   "space.overviewTitle": {
     de: "Dein Übe-Überblick",
@@ -11144,7 +12000,8 @@ registerColocatedStatic({
     ur: "آپ کی مشق کا خلاصہ",
     tr: "Çalışma özetin",
     ar: "نظرة على تمرّنك",
-    nl: "Je oefenoverzicht"
+    nl: "Je oefenoverzicht",
+    sv: "Din övningsöversikt"
   },
   "space.calTapHint": {
     de: "Tag antippen für Details",
@@ -11157,7 +12014,8 @@ registerColocatedStatic({
     ur: "تفصیلات کے لیے دن پر ٹیپ کریں",
     tr: "Detaylar için bir güne dokun",
     ar: "انقر على يوم للتفاصيل",
-    nl: "Tik op een dag voor details"
+    nl: "Tik op een dag voor details",
+    sv: "Tryck på en dag för detaljer"
   },
   "space.overviewSub": {
     de: "Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.",
@@ -11170,7 +12028,8 @@ registerColocatedStatic({
     ur: "آپ کے مشق کے دن – آپ کے آلے پر مقامی، بغیر تسلسل کے دباؤ کے۔",
     tr: "Çalıştığın günler – cihazında yerel olarak, seri baskısı olmadan.",
     ar: "أيام تمرّنك – محفوظة على جهازك فقط، دون ضغط السلاسل.",
-    nl: "Je oefendagen – lokaal op je apparaat, zonder reeksdruk."
+    nl: "Je oefendagen – lokaal op je apparaat, zonder reeksdruk.",
+    sv: "Dina övningsdagar – sparas lokalt på din enhet, utan krav på obrutna sviter."
   },
   "space.trickyTitle": {
     de: "Gerade knifflig",
@@ -11183,7 +12042,8 @@ registerColocatedStatic({
     ur: "ابھی مشکل",
     tr: "Şu an zorlayanlar",
     ar: "صعب حاليًا",
-    nl: "Nu even lastig"
+    nl: "Nu even lastig",
+    sv: "Klurigt just nu"
   },
   "space.trickySub": {
     de: "Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.",
@@ -11196,7 +12056,8 @@ registerColocatedStatic({
     ur: "آپ آج کل ان جوڑوں کو زیادہ گڈمڈ کرتے ہیں۔ 8 سوالات کا مختصر موازنہ مدد کرتا ہے۔",
     tr: "Bu çiftleri şu sıralar daha sık karıştırıyorsun. 8 soruluk kısa bir karşılaştırma yardımcı olur.",
     ar: "تخلط بين هذه الأزواج أكثر هذه الأيام. مقارنة قصيرة من 8 أسئلة تساعدك.",
-    nl: "Deze paren haal je momenteel vaker door elkaar. Een korte vergelijking met 8 opgaven helpt."
+    nl: "Deze paren haal je momenteel vaker door elkaar. Een korte vergelijking met 8 opgaven helpt.",
+    sv: "De här paren blandar du ihop oftare just nu. En kort jämförelse med 8 uppgifter hjälper."
   },
   "space.exerciseHintsOn": {
     de: "An",
@@ -11209,7 +12070,8 @@ registerColocatedStatic({
     ur: "آن",
     tr: "Açık",
     ar: "تشغيل",
-    nl: "Aan"
+    nl: "Aan",
+    sv: "På"
   },
   "home.pathsHeading": {
     de: "Lernpfade",
@@ -11222,7 +12084,8 @@ registerColocatedStatic({
     ur: "سیکھنے کے راستے",
     tr: "Öğrenme yolları",
     ar: "مسارات التعلّم",
-    nl: "Leerpaden"
+    nl: "Leerpaden",
+    sv: "Lärstigar"
   },
   "home.pathsEntryTitle": {
     de: "Ein Ziel wählen",
@@ -11235,7 +12098,8 @@ registerColocatedStatic({
     ur: "ایک ہدف چنیں",
     tr: "Bir hedef seç",
     ar: "اختر هدفًا",
-    nl: "Kies een doel"
+    nl: "Kies een doel",
+    sv: "Välj ett mål"
   },
   "home.pathsEntryDesc": {
     de: "Geführte Wege in Etappen – z. B. Chorsänger-Fit oder Songs nach Gehör",
@@ -11248,7 +12112,8 @@ registerColocatedStatic({
     ur: "مرحلہ وار رہنمائی والے راستے – مثلاً کوئر کے لیے تیار یا کان سے گانے",
     tr: "Aşama aşama rehberli yollar – örn. Koroya hazır veya Kulaktan şarkılar",
     ar: "طرق موجَّهة على مراحل – مثل «جاهز للكورال» أو «أغانٍ بالسمع»",
-    nl: "Begeleide routes in etappes – bijv. Klaar voor het koor of Nummers op gehoor"
+    nl: "Begeleide routes in etappes – bijv. Klaar voor het koor of Nummers op gehoor",
+    sv: "Vägledda etapper, till exempel Redo för kören eller Låtar på gehör"
   },
   "home.pathsEntryDescExplorer": {
     de: "Ein geführter Weg in Etappen: Erstes Instrumentenjahr",
@@ -11261,7 +12126,8 @@ registerColocatedStatic({
     ur: "مرحلہ وار رہنمائی والا راستہ: ساز کے ساتھ پہلا سال",
     tr: "Aşama aşama rehberli bir yol: Çalgıyla ilk yıl",
     ar: "طريق موجَّه على مراحل: السنة الأولى مع الآلة",
-    nl: "Een begeleide route in etappes: Eerste jaar op een instrument"
+    nl: "Een begeleide route in etappes: Eerste jaar op een instrument",
+    sv: "En vägledd rutt i etapper: Första året på instrumentet"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",
@@ -11274,7 +12140,8 @@ registerColocatedStatic({
     ur: "روزانہ راؤنڈ",
     tr: "Günlük tur",
     ar: "جولة اليوم",
-    nl: "Dagronde"
+    nl: "Dagronde",
+    sv: "Dagens runda"
   },
   "home.dailyRoundStart": {
     de: "Starten",
@@ -11287,7 +12154,8 @@ registerColocatedStatic({
     ur: "شروع کریں",
     tr: "Başla",
     ar: "ابدأ",
-    nl: "Starten"
+    nl: "Starten",
+    sv: "Starta"
   },
   "dailyRound.startHeading": {
     de: "Deine Tagesrunde",
@@ -11300,7 +12168,8 @@ registerColocatedStatic({
     ur: "آپ کا روزانہ راؤنڈ",
     tr: "Günlük turun",
     ar: "جولتك اليومية",
-    nl: "Jouw dagronde"
+    nl: "Jouw dagronde",
+    sv: "Dagens runda"
   },
   "dailyRound.startSub": {
     de: "Kurze Teile, passend zu deinem Stand. Nach jeder richtigen Antwort geht es automatisch weiter.",
@@ -11313,7 +12182,8 @@ registerColocatedStatic({
     ur: "آپ کی سطح کے مطابق مختصر حصے۔ ہر درست جواب کے بعد خود بخود آگے بڑھتا ہے۔",
     tr: "Seviyene uygun kısa bölümler. Her doğru cevaptan sonra otomatik olarak devam eder.",
     ar: "أجزاء قصيرة تناسب مستواك. بعد كل إجابة صحيحة تنتقل تلقائيًا.",
-    nl: "Korte onderdelen die passen bij jouw niveau. Na elk goed antwoord gaat het automatisch verder."
+    nl: "Korte onderdelen die passen bij jouw niveau. Na elk goed antwoord gaat het automatisch verder.",
+    sv: "Korta delar som passar din nivå. Efter varje rätt svar går det vidare automatiskt."
   },
   "dailyRound.lengthLabel": {
     de: "Länge",
@@ -11326,7 +12196,8 @@ registerColocatedStatic({
     ur: "دورانیہ",
     tr: "Süre",
     ar: "المدة",
-    nl: "Lengte"
+    nl: "Lengte",
+    sv: "Längd"
   },
   "dailyRound.lengthShort": {
     de: "Kurz",
@@ -11339,7 +12210,8 @@ registerColocatedStatic({
     ur: "مختصر",
     tr: "Kısa",
     ar: "قصيرة",
-    nl: "Kort"
+    nl: "Kort",
+    sv: "Kort"
   },
   "dailyRound.lengthNormal": {
     de: "Normal",
@@ -11352,7 +12224,8 @@ registerColocatedStatic({
     ur: "معمول",
     tr: "Normal",
     ar: "عادية",
-    nl: "Normaal"
+    nl: "Normaal",
+    sv: "Normal"
   },
   "dailyRound.lengthLong": {
     de: "Lang",
@@ -11365,7 +12238,8 @@ registerColocatedStatic({
     ur: "طویل",
     tr: "Uzun",
     ar: "طويلة",
-    nl: "Lang"
+    nl: "Lang",
+    sv: "Lång"
   },
   "dailyRound.startBtn": {
     de: "▶ Runde starten",
@@ -11378,7 +12252,8 @@ registerColocatedStatic({
     ur: "▶ راؤنڈ شروع کریں",
     tr: "▶ Turu başlat",
     ar: "▶ ابدأ الجولة",
-    nl: "▶ Ronde starten"
+    nl: "▶ Ronde starten",
+    sv: "▶\u00a0Starta rundan"
   },
   "dailyRound.weekLabel": {
     de: "Deine Woche",
@@ -11391,7 +12266,8 @@ registerColocatedStatic({
     ur: "آپ کا ہفتہ",
     tr: "Haftan",
     ar: "أسبوعك",
-    nl: "Jouw week"
+    nl: "Jouw week",
+    sv: "Din vecka"
   },
   "dailyRound.doneBtn": {
     de: "Fertig für heute",
@@ -11404,7 +12280,8 @@ registerColocatedStatic({
     ur: "آج کے لیے بس",
     tr: "Bugünlük bu kadar",
     ar: "انتهيت لليوم",
-    nl: "Klaar voor vandaag"
+    nl: "Klaar voor vandaag",
+    sv: "Klar för i dag"
   },
   "dailyRound.againBtn": {
     de: "Noch eine Runde",
@@ -11417,7 +12294,8 @@ registerColocatedStatic({
     ur: "ایک اور راؤنڈ",
     tr: "Bir tur daha",
     ar: "جولة أخرى",
-    nl: "Nog een ronde"
+    nl: "Nog een ronde",
+    sv: "En runda till"
   },
   "space.weeklyGoalTitle": {
     de: "Wochenziel",
@@ -11430,7 +12308,8 @@ registerColocatedStatic({
     ur: "ہفتہ وار ہدف",
     tr: "Haftalık hedef",
     ar: "الهدف الأسبوعي",
-    nl: "Weekdoel"
+    nl: "Weekdoel",
+    sv: "Veckomål"
   },
   "space.weeklyGoalSub": {
     de: "Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.",
@@ -11443,7 +12322,8 @@ registerColocatedStatic({
     ur: "اختیاری: آپ ہفتے میں کتنے دن مشق کرنا چاہتے ہیں؟ آرام کے دن بالکل ٹھیک ہیں۔",
     tr: "İsteğe bağlı: Haftada kaç gün çalışmak istersin? Dinlenme günleri her zaman normaldir.",
     ar: "اختياري: كم يومًا في الأسبوع ترغب في التمرّن؟ أيام الراحة مرحّب بها دائمًا.",
-    nl: "Optioneel: hoe vaak wil je per week oefenen? Rustdagen zijn helemaal prima."
+    nl: "Optioneel: hoe vaak wil je per week oefenen? Rustdagen zijn helemaal prima.",
+    sv: "Valfritt: hur många dagar i veckan vill du öva? Vilodagar är alltid okej."
   },
   "space.weeklyGoalGroupAria": {
     de: "Wochenziel in Tagen pro Woche",
@@ -11456,7 +12336,8 @@ registerColocatedStatic({
     ur: "فی ہفتہ دنوں میں ہفتہ وار ہدف",
     tr: "Haftada gün olarak haftalık hedef",
     ar: "الهدف الأسبوعي بعدد الأيام في الأسبوع",
-    nl: "Weekdoel in dagen per week"
+    nl: "Weekdoel in dagen per week",
+    sv: "Veckomål i dagar per vecka"
   },
   "settings.localReminderHeading": {
     de: "Übe-Erinnerung",
@@ -11469,7 +12350,8 @@ registerColocatedStatic({
     ur: "مشق کی یاددہانی",
     tr: "Çalışma hatırlatıcısı",
     ar: "تذكير بالتمرّن",
-    nl: "Oefenherinnering"
+    nl: "Oefenherinnering",
+    sv: "Övningspåminnelse"
   },
   "settings.localReminderHint": {
     de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
@@ -11482,7 +12364,8 @@ registerColocatedStatic({
     ur: "آپ کے آلے پر براہ راست نرم یاددہانی — 100% مقامی، بغیر کلاؤڈ، اور کسی بھی وقت بند کی جا سکتی ہے۔",
     tr: "Doğrudan cihazında nazik bir hatırlatma — %100 yerel, bulutsuz ve istediğin zaman kapatılabilir.",
     ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت.",
-    nl: "Een vriendelijke herinnering direct op je apparaat – 100 % lokaal, zonder cloud en altijd uit te schakelen."
+    nl: "Een vriendelijke herinnering direct op je apparaat – 100 % lokaal, zonder cloud en altijd uit te schakelen.",
+    sv: "En vänlig påminnelse direkt på din enhet. Helt lokalt, utan moln, och lätt att stänga av när som helst."
   },
   "settings.localReminderToggleAria": {
     de: "Lokale Übe-Erinnerung ein- oder ausschalten",
@@ -11495,7 +12378,8 @@ registerColocatedStatic({
     ur: "مقامی مشق کی یاددہانی آن یا آف کریں",
     tr: "Yerel çalışma hatırlatıcısını aç veya kapat",
     ar: "تشغيل أو إيقاف التذكير المحلي بالتمرّن",
-    nl: "Lokale oefenherinnering aan- of uitzetten"
+    nl: "Lokale oefenherinnering aan- of uitzetten",
+    sv: "Slå på eller av lokal övningspåminnelse"
   },
   "settings.localReminderDaysLabel": {
     de: "Wochentage",
@@ -11508,7 +12392,8 @@ registerColocatedStatic({
     ur: "ہفتے کے دن",
     tr: "Haftanın günleri",
     ar: "أيام الأسبوع",
-    nl: "Weekdagen"
+    nl: "Weekdagen",
+    sv: "Veckodagar"
   },
   "settings.localReminderTimeLabel": {
     de: "Uhrzeit",
@@ -11521,7 +12406,8 @@ registerColocatedStatic({
     ur: "وقت",
     tr: "Saat",
     ar: "الوقت",
-    nl: "Tijdstip"
+    nl: "Tijdstip",
+    sv: "Klockslag"
   },
   "settings.localReminderTimeHint": {
     de: "Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.",
@@ -11534,7 +12420,8 @@ registerColocatedStatic({
     ur: "عادت سب سے آسانی سے تب بنتی ہے جب آپ کوئی مقررہ وقت چنیں، مثلاً ناشتے کے بعد یا ساز بجانے سے پہلے۔",
     tr: "Sabit bir an seçersen en kolay alışkanlığa dönüşür; örneğin kahvaltıdan sonra ya da çalgını çalmadan önce.",
     ar: "يصبح الأمر عادة بأسهل صورة إذا اخترت وقتًا ثابتًا، مثل ما بعد الفطور أو قبل العزف على آلتك.",
-    nl: "Het wordt het makkelijkst een gewoonte als je een vast moment kiest, bijvoorbeeld na het ontbijt of voordat je gaat spelen."
+    nl: "Het wordt het makkelijkst een gewoonte als je een vast moment kiest, bijvoorbeeld na het ontbijt of voordat je gaat spelen.",
+    sv: "Det blir lättast en vana om du kopplar det till något fast, till exempel efter frukosten eller innan du spelar ditt instrument."
   },
   "settings.localReminderRhythmHint": {
     de: "Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.",
@@ -11547,7 +12434,8 @@ registerColocatedStatic({
     ur: "اگر آپ اس دن مشق کر چکے ہوں تو یاددہانی نہیں آتی۔ اگر آپ کچھ عرصہ Lauscher نہ کھولیں تو یہ کم ہو جاتی ہیں اور چھ ہفتوں بعد رک جاتی ہیں۔",
     tr: "O gün zaten çalıştıysan hatırlatma gelmez. Lauscher’ı uzun süre açmazsan hatırlatmalar seyrekleşir ve altı hafta sonra durur.",
     ar: "إذا تمرّنت في ذلك اليوم فلن يصلك تذكير. وإذا لم تفتح Lauscher لفترة، تقلّ التذكيرات ثم تتوقف بعد ستة أسابيع.",
-    nl: "Heb je die dag al geoefend, dan krijg je geen herinnering. Open je Lauscher langere tijd niet, dan komen ze minder vaak en stoppen ze na zes weken."
+    nl: "Heb je die dag al geoefend, dan krijg je geen herinnering. Open je Lauscher langere tijd niet, dan komen ze minder vaak en stoppen ze na zes weken.",
+    sv: "Har du redan övat den dagen kommer ingen påminnelse. Om du inte öppnar Lauscher på ett tag kommer de mer sällan och upphör efter sex veckor."
   },
   "settings.localReminderHourDownAria": {
     de: "Stunde verringern",
@@ -11560,7 +12448,8 @@ registerColocatedStatic({
     ur: "گھنٹہ کم کریں",
     tr: "Saati azalt",
     ar: "إنقاص الساعة",
-    nl: "Uur verlagen"
+    nl: "Uur verlagen",
+    sv: "Minska timmen"
   },
   "settings.localReminderHourUpAria": {
     de: "Stunde erhöhen",
@@ -11573,7 +12462,8 @@ registerColocatedStatic({
     ur: "گھنٹہ بڑھائیں",
     tr: "Saati artır",
     ar: "زيادة الساعة",
-    nl: "Uur verhogen"
+    nl: "Uur verhogen",
+    sv: "Öka timmen"
   },
   "settings.localReminderMinDownAria": {
     de: "Minuten verringern",
@@ -11586,7 +12476,8 @@ registerColocatedStatic({
     ur: "منٹ کم کریں",
     tr: "Dakikayı azalt",
     ar: "إنقاص الدقائق",
-    nl: "Minuten verlagen"
+    nl: "Minuten verlagen",
+    sv: "Minska minuterna"
   },
   "settings.localReminderMinUpAria": {
     de: "Minuten erhöhen",
@@ -11599,7 +12490,8 @@ registerColocatedStatic({
     ur: "منٹ بڑھائیں",
     tr: "Dakikayı artır",
     ar: "زيادة الدقائق",
-    nl: "Minuten verhogen"
+    nl: "Minuten verhogen",
+    sv: "Öka minuterna"
   },
   "welcome.reminderTitle": {
     de: "Erinnerung an deine Tagesrunde?",
@@ -11612,7 +12504,8 @@ registerColocatedStatic({
     ur: "کیا روزانہ راؤنڈ کی یاددہانی چاہیے؟",
     tr: "Günlük turun için hatırlatma ister misin?",
     ar: "تذكير لجولتك اليومية؟",
-    nl: "Herinnering voor je dagronde?"
+    nl: "Herinnering voor je dagronde?",
+    sv: "Påminnelse om dagens runda?"
   },
   "welcome.reminderSub": {
     de: "Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.",
@@ -11625,7 +12518,8 @@ registerColocatedStatic({
     ur: "اگر آپ چاہیں تو Lauscher آپ کے منتخب دنوں میں نرم یاددہانی بھیج سکتا ہے — 100% مقامی اور کسی بھی وقت بند کیا جا سکتا ہے۔",
     tr: "İstersen Lauscher seçtiğin günlerde sana nazik bir hatırlatma gönderebilir — tamamen cihazında yerel ve her an kapatılabilir.",
     ar: "إن رغبت، يمكن لـ Lauscher إرسال تذكير لطيف في الأيام التي تختارها — محلي 100% على جهازك ويمكن إيقافه في أي وقت.",
-    nl: "Als je wilt, stuurt Lauscher je op je gekozen dagen een vriendelijke herinnering — 100 % lokaal op je apparaat en altijd uit te schakelen."
+    nl: "Als je wilt, stuurt Lauscher je op je gekozen dagen een vriendelijke herinnering — 100 % lokaal op je apparaat en altijd uit te schakelen.",
+    sv: "Om du vill kan Lauscher skicka en vänlig påminnelse på valda dagar. Helt lokalt på din enhet och lätt att stänga av när som helst."
   },
   "welcome.reminderOptNo": {
     de: "Lieber ohne",
@@ -11638,7 +12532,8 @@ registerColocatedStatic({
     ur: "نہیں، شکریہ",
     tr: "Gerek yok",
     ar: "أفضّل بدون",
-    nl: "Liever niet"
+    nl: "Liever niet",
+    sv: "Nej tack"
   },
   "welcome.reminderOptYes": {
     de: "Ja, erinnern",
@@ -11651,7 +12546,8 @@ registerColocatedStatic({
     ur: "جی ہاں، یاد دلائیں",
     tr: "Evet, hatırlat",
     ar: "نعم، ذكّرني",
-    nl: "Ja, herinner me"
+    nl: "Ja, herinner me",
+    sv: "Ja, påminn mig"
   },
   "welcome.statsTitle": {
     de: "Deine Übungsstatistik",
@@ -11664,7 +12560,8 @@ registerColocatedStatic({
     ur: "آپ کی مشق کے اعداد و شمار",
     tr: "Çalışma istatistiklerin",
     ar: "إحصاءات تمرّنك",
-    nl: "Je oefenstatistieken"
+    nl: "Je oefenstatistieken",
+    sv: "Din övningsstatistik"
   },
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
@@ -11677,7 +12574,8 @@ registerColocatedStatic({
     ur: "کیا آپ دیکھنا چاہتے ہیں کہ آپ نے کن دنوں میں اور کتنی دیر مشق کی؟ اس کے لیے Lauscher آپ کی مشق کے اعداد و شمار اس ڈیوائس پر محفوظ کر سکتا ہے۔",
     tr: "Hangi günlerde ve ne kadar süre çalıştığını görmek ister misin? Lauscher bunun için çalışma istatistiklerini bu cihaza kaydedebilir.",
     ar: "هل تريد أن ترى في أي أيام تمرّنت وكم من الوقت؟ يمكن لـ Lauscher أن يحفظ لذلك إحصاءات تمرّنك على هذا الجهاز.",
-    nl: "Wil je zien op welke dagen en hoe lang je hebt geoefend? Lauscher kan daarvoor je oefenstatistieken op dit apparaat opslaan."
+    nl: "Wil je zien op welke dagen en hoe lang je hebt geoefend? Lauscher kan daarvoor je oefenstatistieken op dit apparaat opslaan.",
+    sv: "Vill du se vilka dagar och hur länge du har övat? Då kan Lauscher spara din övningsstatistik på den här enheten."
   },
   "welcome.statsOptOff": {
     de: "Ohne Statistik",
@@ -11690,7 +12588,8 @@ registerColocatedStatic({
     ur: "اعداد و شمار کے بغیر",
     tr: "İstatistiksiz",
     ar: "من دون إحصاءات",
-    nl: "Zonder statistieken"
+    nl: "Zonder statistieken",
+    sv: "Utan statistik"
   },
   "welcome.statsOptOn": {
     de: "Mit Statistik",
@@ -11703,7 +12602,8 @@ registerColocatedStatic({
     ur: "اعداد و شمار کے ساتھ",
     tr: "İstatistikli",
     ar: "مع إحصاءات",
-    nl: "Met statistieken"
+    nl: "Met statistieken",
+    sv: "Med statistik"
   },
   "welcome.statsNote": {
     de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
@@ -11716,7 +12616,8 @@ registerColocatedStatic({
     ur: "آپ کی سیکھنے کی پیش رفت ان اعداد و شمار کے بغیر بھی برقرار رہتی ہے۔ آپ اپنا فیصلہ کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔",
     tr: "Öğrenme ilerlemen bu istatistikler olmadan da korunur. Kararını istediğin zaman ayarlardan değiştirebilirsin.",
     ar: "يبقى تقدّمك في التعلّم محفوظًا حتى من دون هذه الإحصاءات. يمكنك تغيير قرارك في أي وقت من الإعدادات.",
-    nl: "Je leervoortgang blijft ook zonder deze statistieken bewaard. Je kunt je keuze op elk moment in de instellingen wijzigen."
+    nl: "Je leervoortgang blijft ook zonder deze statistieken bewaard. Je kunt je keuze op elk moment in de instellingen wijzigen.",
+    sv: "Dina framsteg sparas även utan den här statistiken. Du kan ändra ditt beslut i inställningarna när som helst."
   },
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
@@ -11729,7 +12630,8 @@ registerColocatedStatic({
     ur: "مشق کے اعداد و شمار: فیصلہ آپ کا",
     tr: "Çalışma istatistikleri: Karar senin",
     ar: "إحصاءات التمرّن: القرار لك",
-    nl: "Oefenstatistieken: jij beslist"
+    nl: "Oefenstatistieken: jij beslist",
+    sv: "Övningsstatistik: du bestämmer"
   },
   "home.statsNoticeText": {
     de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
@@ -11742,7 +12644,8 @@ registerColocatedStatic({
     ur: "اب Lauscher مشق کے دن اور مشق کا وقت صرف تب محفوظ کرتا ہے جب آپ چاہیں۔ اس وقت مشق کے اعداد و شمار بند ہیں۔ آپ کی سیکھنے کی پیش رفت ہر صورت میں برقرار رہتی ہے، اور آپ اپنا انتخاب کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔",
     tr: "Lauscher artık çalışılan günleri ve çalışma süresini yalnızca sen istersen kaydeder. Çalışma istatistikleri şu anda kapalı. Öğrenme ilerlemen her durumda korunur ve seçimini istediğin zaman ayarlardan değiştirebilirsin.",
     ar: "لم يعد Lauscher يحفظ أيام التمرّن ووقت التمرين إلا إذا أردت ذلك. إحصاءات التمرّن متوقفة حاليًا. يبقى تقدّمك في التعلّم محفوظًا في كل الأحوال، ويمكنك تغيير اختيارك في أي وقت من الإعدادات.",
-    nl: "Lauscher bewaart oefendagen en oefentijd voortaan alleen nog als jij dat wilt. De oefenstatistieken staan nu uit. Je leervoortgang blijft hoe dan ook behouden en je kunt je keuze op elk moment in de instellingen aanpassen."
+    nl: "Lauscher bewaart oefendagen en oefentijd voortaan alleen nog als jij dat wilt. De oefenstatistieken staan nu uit. Je leervoortgang blijft hoe dan ook behouden en je kunt je keuze op elk moment in de instellingen aanpassen.",
+    sv: "Lauscher sparar nu övningsdagar och övningstid bara om du vill det. Övningsstatistiken är just nu avstängd. Dina framsteg sparas oavsett, och du kan ändra ditt val i inställningarna när som helst."
   },
   "home.statsNoticeKept": {
     de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
@@ -11755,7 +12658,8 @@ registerColocatedStatic({
     ur: "آپ کے پچھلے اعداد و شمار محفوظ رہیں گے جب تک آپ انہیں سیٹنگز میں حذف نہ کریں۔",
     tr: "Önceki istatistiklerin, sen ayarlardan silene kadar kayıtlı kalır.",
     ar: "تبقى إحصاءاتك السابقة محفوظة إلى أن تحذفها في الإعدادات.",
-    nl: "Je eerdere statistieken blijven bewaard totdat je ze in de instellingen verwijdert."
+    nl: "Je eerdere statistieken blijven bewaard totdat je ze in de instellingen verwijdert.",
+    sv: "Din tidigare statistik finns kvar tills du raderar den i inställningarna."
   },
   "home.statsNoticeOff": {
     de: "Ausgeschaltet lassen",
@@ -11768,7 +12672,8 @@ registerColocatedStatic({
     ur: "بند رہنے دیں",
     tr: "Kapalı kalsın",
     ar: "إبقاؤها متوقفة",
-    nl: "Uitgeschakeld laten"
+    nl: "Uitgeschakeld laten",
+    sv: "Låt den vara av"
   },
   "home.statsNoticeOn": {
     de: "Einschalten",
@@ -11781,7 +12686,8 @@ registerColocatedStatic({
     ur: "آن کریں",
     tr: "Aç",
     ar: "تفعيل",
-    nl: "Inschakelen"
+    nl: "Inschakelen",
+    sv: "Slå på"
   },
   "space.statsOffTitle": {
     de: "Übungsstatistik ist ausgeschaltet",
@@ -11794,7 +12700,8 @@ registerColocatedStatic({
     ur: "مشق کے اعداد و شمار بند ہیں",
     tr: "Çalışma istatistikleri kapalı",
     ar: "إحصاءات التمرّن متوقفة",
-    nl: "Oefenstatistieken zijn uitgeschakeld"
+    nl: "Oefenstatistieken zijn uitgeschakeld",
+    sv: "Övningsstatistiken är avstängd"
   },
   "space.statsOffSub": {
     de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
@@ -11807,7 +12714,8 @@ registerColocatedStatic({
     ur: "آپ کی سیکھنے کی پیش رفت پھر بھی محفوظ ہوتی ہے۔ آپ اسے سیٹنگز میں بدل سکتے ہیں۔",
     tr: "Öğrenme ilerlemen yine de kaydedilir. Bunu ayarlardan değiştirebilirsin.",
     ar: "يُحفظ تقدّمك في التعلّم رغم ذلك. يمكنك تغيير هذا في الإعدادات.",
-    nl: "Je leervoortgang wordt toch opgeslagen. Je kunt dit wijzigen in de instellingen."
+    nl: "Je leervoortgang wordt toch opgeslagen. Je kunt dit wijzigen in de instellingen.",
+    sv: "Dina framsteg sparas ändå. Du kan ändra det i inställningarna."
   },
   "settings.practiceStats": {
     de: "Übungsstatistik speichern",
@@ -11820,7 +12728,8 @@ registerColocatedStatic({
     ur: "مشق کے اعداد و شمار محفوظ کریں",
     tr: "Çalışma istatistiklerini kaydet",
     ar: "حفظ إحصاءات التمرّن",
-    nl: "Oefenstatistieken opslaan"
+    nl: "Oefenstatistieken opslaan",
+    sv: "Spara övningsstatistik"
   },
   "settings.practiceStatsDelete": {
     de: "Bisherige Statistik löschen",
@@ -11833,7 +12742,8 @@ registerColocatedStatic({
     ur: "محفوظ اعداد و شمار حذف کریں",
     tr: "Kayıtlı istatistikleri sil",
     ar: "حذف الإحصاءات المحفوظة",
-    nl: "Opgeslagen statistieken wissen"
+    nl: "Opgeslagen statistieken wissen",
+    sv: "Radera sparad statistik"
   },
   "settings.practiceStatsDeleteSub": {
     de: "Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.",
@@ -11846,7 +12756,8 @@ registerColocatedStatic({
     ur: "سیکھنے کی پیش رفت، امتحانات اور سنگِ میل برقرار رہیں گے۔",
     tr: "Öğrenme ilerlemesi, sınavlar ve dönüm noktaları korunur.",
     ar: "يبقى تقدّم التعلّم والاختبارات والإنجازات محفوظًا.",
-    nl: "Leervoortgang, toetsen en mijlpalen blijven behouden."
+    nl: "Leervoortgang, toetsen en mijlpalen blijven behouden.",
+    sv: "Framsteg, prov och milstolpar finns kvar."
   },
   "profileImport.statsLabel": {
     de: "Übungsstatistik mit laden",
@@ -11859,7 +12770,8 @@ registerColocatedStatic({
     ur: "مشق کے اعداد و شمار بھی لوڈ کریں",
     tr: "Çalışma istatistiklerini de yükle",
     ar: "تحميل إحصاءات التمرّن أيضًا",
-    nl: "Oefenstatistieken ook laden"
+    nl: "Oefenstatistieken ook laden",
+    sv: "Läs även in övningsstatistiken"
   },
   "profileImport.statsHint": {
     de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
@@ -11872,6 +12784,7 @@ registerColocatedStatic({
     ur: "بیک اپ میں مشق کے دن اور مشق کے اوقات شامل ہیں۔ یہ سوئچ انہیں بھی لوڈ کرتا ہے۔ پھر بھی Lauscher مشق کے نئے دن تبھی محفوظ کرتا ہے جب آپ سیٹنگز میں اعداد و شمار آن کریں۔",
     tr: "Yedekte çalışılan günler ve çalışma süreleri var. Bu anahtar onları da yükler. Lauscher yeni çalışma günlerini yine de ancak istatistikleri ayarlardan açtığında kaydeder.",
     ar: "تتضمن النسخة الاحتياطية أيام التمرّن وأوقاته. يحمّلها هذا المفتاح أيضًا. ومع ذلك لا يحفظ Lauscher أيام تمرّن جديدة إلا عند تفعيل الإحصاءات في الإعدادات.",
-    nl: "De back-up bevat oefendagen en oefentijden. Met de schakelaar laad je die ook mee. Nieuwe oefendagen slaat Lauscher toch pas op zodra je de statistieken in de instellingen inschakelt."
+    nl: "De back-up bevat oefendagen en oefentijden. Met de schakelaar laad je die ook mee. Nieuwe oefendagen slaat Lauscher toch pas op zodra je de statistieken in de instellingen inschakelt.",
+    sv: "Säkerhetskopian innehåller övningsdagar och övningstider. Med reglaget läses de också in. Lauscher sparar nya övningsdagar först när du slår på statistiken i inställningarna."
   }
 });

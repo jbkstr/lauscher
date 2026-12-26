@@ -221,7 +221,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "tr": "Tümü",
     "uk": "Усі",
     "ur": "سب",
-    "ar": "الكل"
+    "ar": "الكل",
+    sv: "Alla"
   }),
   filterTriad: text({
     "de": "Dreiklänge",
@@ -234,7 +235,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "tr": "Üçlüler",
     "uk": "Тризвуки",
     "ur": "ٹرائی ایڈز",
-    "ar": "الثلاثيات"
+    "ar": "الثلاثيات",
+    sv: "Treklanger"
   }),
   filterSus: text({
     "de": "Sus & Farbe",
@@ -299,7 +301,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     "tr": "Yapı:",
     "uk": "Будова:",
     "ur": "ساخت:",
-    "ar": "البنية:"
+    "ar": "البنية:",
+    sv: "Uppbyggnad:"
   }),
   lblCharacter: text({
     "de": "Klangcharakter:",

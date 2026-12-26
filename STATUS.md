@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Schwedisch (`sv`) als 12. Sprache** · Account 1 · Zweig `claude/project-thread-cxc0fl`
+
+- Fertig: App-Texte, Tabellen, Zitate, Meilensteine, Notationsbegriffe, Tonnamen (H/B, Ciss, Ess), Einbau in Sprachlisten und Tests
+- Fehlt: Wissen (`knowledge/`), danach `knowledge/dist/knowledge-sv.js` bauen, Browser-Prüfung, CHANGELOG
 
 ## Offen am Mac
 

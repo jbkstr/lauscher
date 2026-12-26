@@ -1702,13 +1702,13 @@ function syncMidiSettingsUI(options = {}) {
     if (connected) {
       midiRowVal.textContent = tr("Verbunden", "Connected", {
         fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", pl: "Połączono",
-        tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل"
+        tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل", sv: "Ansluten"
       });
     } else if (_midi.prefs.enabled) {
       midiRowVal.textContent = unsupported
         ? tr("Nicht verfügbar", "Unavailable", {
           fr: "Indisponible", es: "No disponible", it: "Non disponibile", nl: "Niet beschikbaar", pl: "Niedostępne",
-          tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر"
+          tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر", sv: "Inte tillgänglig"
         })
         : tr("Bereit", "Ready");
     } else {

@@ -13,7 +13,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     "tr": "Tahta üflemeliler",
     "uk": "Дерев’яні духові",
     "ur": "لکڑی کے پھونک ساز (Woodwinds)",
-    "ar": "آلات النفخ الخشبية"
+    "ar": "آلات النفخ الخشبية",
+    sv: "Träblåsinstrument"
   }),
   subtitle: text({
     "de": "Luftblatt, Einfach- & Doppelrohrblatt, Klangfarben & Saxophon",

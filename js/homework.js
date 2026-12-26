@@ -801,7 +801,7 @@ function getHomeworkPitchClassName(pcStr) {
   const names = useGerman
     ? ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]
     : ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
-  return names[pc];
+  return localizeGermanNoteName(names[pc]);
 }
 
 // Entdecker-Modus (inkl. Eltern-PIN): Hausaufgaben-Links dürfen nur Modi & Stufen starten, die dort freigegeben sind –

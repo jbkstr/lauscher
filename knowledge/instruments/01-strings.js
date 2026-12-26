@@ -13,7 +13,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     "tr": "Yaylılar",
     "uk": "Смичкові струнні",
     "ur": "تار والے کمانی ساز (Bowed Strings)",
-    "ar": "الوتريات القوسية"
+    "ar": "الوتريات القوسية",
+    sv: "Stråkinstrument"
   }),
   subtitle: text({
     "de": "Akustik des Bogens, Orchesterfamilie, Tonumfänge & Spieltechniken",

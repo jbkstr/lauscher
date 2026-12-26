@@ -13,7 +13,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     "tr": "Bakır üflemeliler",
     "uk": "Мідні духові",
     "ur": "پیتل کے پھونک ساز (Brass)",
-    "ar": "آلات النفخ النحاسية"
+    "ar": "آلات النفخ النحاسية",
+    sv: "Bleckblåsinstrument"
   }),
   subtitle: text({
     "de": "Naturtonreihe, Ventile, Züge & Dämpfer im Hörvergleich",

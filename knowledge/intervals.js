@@ -271,7 +271,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "tr": "Küçük üçlü",
       "uk": "Мала терція",
       "ur": "مائنر تھرڈ (کومل گا)",
-      "ar": "ثالثة صغيرة"
+      "ar": "ثالثة صغيرة",
+      sv: "Liten ters"
     }),
     semitones: 3,
     ratio: "6 : 5",
@@ -356,7 +357,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "tr": "Büyük üçlü",
       "uk": "Велика терція",
       "ur": "میجر تھرڈ (شدھ گا)",
-      "ar": "ثالثة كبيرة"
+      "ar": "ثالثة كبيرة",
+      sv: "Stor ters"
     }),
     semitones: 4,
     ratio: "5 : 4",
@@ -623,7 +625,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "tr": "Tam beşli",
       "uk": "Чиста квінта",
       "ur": "پرفیکٹ ففتھ (پا)",
-      "ar": "خامسة تامة"
+      "ar": "خامسة تامة",
+      sv: "Ren kvint"
     }),
     semitones: 7,
     ratio: "3 : 2",

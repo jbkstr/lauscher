@@ -596,7 +596,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "tr": "Armoni ve melodi",
     "uk": "Гармонія і мелодія",
     "ur": "ہارمنی اور دھن",
-    "ar": "الهارموني واللحن"
+    "ar": "الهارموني واللحن",
+    sv: "Harmoni och melodi"
   }),
   sec4Title: text({
     "de": "Dieselbe Note braucht je nach Rolle eine andere Feinabstimmung",

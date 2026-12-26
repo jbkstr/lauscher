@@ -15,7 +15,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "Lidyen",
       "uk": "Лідійський",
       "ur": "لِڈین (Lydian • ٹھاٹ کلیان)",
-      "ar": "ليدي (Lydian)"
+      "ar": "ليدي (Lydian)",
+      sv: "Lydisk"
     }),
     family: "major",
     familyLabel: text({
@@ -153,7 +154,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "İyonik (majör)",
       "uk": "Іонійський (Натуральний мажор)",
       "ur": "آئیونین (Ionian / میجر • ٹھاٹ بلاول)",
-      "ar": "أيوني (السلم الكبير)"
+      "ar": "أيوني (السلم الكبير)",
+      sv: "Jonisk (dur)"
     }),
     family: "major",
     familyLabel: text({
@@ -279,7 +281,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "Miksolidyen",
       "uk": "Міксолідійський",
       "ur": "مکسولیڈین (Mixolydian • ٹھاٹ کھماج)",
-      "ar": "ميكسوليدي (Mixolydian)"
+      "ar": "ميكسوليدي (Mixolydian)",
+      sv: "Mixolydisk"
     }),
     family: "major",
     familyLabel: text({
@@ -417,7 +420,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "Doryen",
       "uk": "Дорійський",
       "ur": "ڈورین (Dorian • ٹھاٹ کافی)",
-      "ar": "دوري (Dorian)"
+      "ar": "دوري (Dorian)",
+      sv: "Dorisk"
     }),
     family: "minor",
     familyLabel: text({
@@ -693,7 +697,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "Frigyen",
       "uk": "Фригійський",
       "ur": "فریجین (Phrygian • ٹھاٹ بھیرویں)",
-      "ar": "فريجي (Phrygian)"
+      "ar": "فريجي (Phrygian)",
+      sv: "Frygisk"
     }),
     family: "minor",
     familyLabel: text({
@@ -831,7 +836,8 @@ registerData("MODES_ENCYCLOPEDIA", [
       "tr": "Lokriyen",
       "uk": "Локрійський",
       "ur": "لوکرین (Locrian)",
-      "ar": "لوكري (Locrian)"
+      "ar": "لوكري (Locrian)",
+      sv: "Lokrisk"
     }),
     family: "minor",
     familyLabel: text({

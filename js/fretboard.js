@@ -765,7 +765,7 @@ function getFretboardVoicingShortLabel(v) {
   return v.posFret === 0
     ? tr("Offen", "Open", {
       fr: "Ouvert", es: "Abierto", it: "Aperto", nl: "Open", pl: "Otwarty",
-      tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح"
+      tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح", sv: "Öppet"
     })
     : tf("Bund {f}", "Fret {f}", { f: v.posFret });
 }
