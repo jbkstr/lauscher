@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.64.0-beta (Build 83) – 2026-12-26
 
 **Added**
 - You can now share app settings by QR code or link, for example as a teacher for parents and children. Under Settings, "App & data", "Share settings" lets you put together Explorer Mode, instruments, focus, learning path, daily round, learning aids, note names and the break reminder. Your own app stays as it is. The other person sees what will change, decides, and can undo it. If a parent PIN is active, Lauscher asks for it first. On the very first start, the shared settings replace the questions about profile and starting point.
