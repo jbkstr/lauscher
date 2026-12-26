@@ -961,6 +961,16 @@
   background-color: var(--lilac);
 }
 
+.why-sound-ref-btn {
+  background-color: var(--lilac-soft);
+  color: var(--lilac-strong);
+  border-color: var(--lilac);
+}
+
+.why-sound-ref-btn:active {
+  background-color: var(--lilac);
+}
+
 .repeat-tone-btn {
   background-color: var(--peach-soft);
   color: var(--peach-strong);

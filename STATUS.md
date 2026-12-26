@@ -11,10 +11,10 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 26.12.2026 | Gemini | Neuer Wissensartikel „Warum bekommen wir einen Ohrwurm?“ (`art-earworms`) zu Wiederholung, Erwartung und musikalischem Gedächtnis in allen 14 Sprachen mit vier eigenen Hörbeispielen; Web/Native synchronisiert | [127](https://github.com/jbkstr/lauscher/pull/127) |
+| 26.12.2026 | Account 1 | „Warum klingt das so?“ auch für Umkehrungen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild und Solfège, mit Hörbeispielen wie in der Übung (`js/why-sound.js`). Texte in allen 14 Sprachen | [126](https://github.com/jbkstr/lauscher/pull/126) |
 | 26.12.2026 | Codex | Übungen und kurze Hörbeispiele klingen durch instrumentenspezifische Phrasierung natürlicher. Bei melodischen Intervallen berücksichtigt der Pegelabgleich die Samples und den Raum. Keine neue Einstellung. | [125](https://github.com/jbkstr/lauscher/pull/125) |
 | 26.12.2026 | Account 1 | Klingende Antwort jetzt auch für Melodien und Rhythmen (neun Übungen): gelöste Melodien klingen mit leiser Begleitung nach, gelöste Rhythmen als kurzer Groove. In „Puls und Echo“ und beim Nachklopfen läuft der Puls dabei weiter, Klang nach Hörprobe freigegeben | [124](https://github.com/jbkstr/lauscher/pull/124) |
 | 26.12.2026 | Account 1 | Pull Requests werden automatisch geprüft (`.github/workflows/check.yml`), `LICENSE.md` mit „alle Rechte vorbehalten“, Nutzungsbedingungen dazu angeglichen, README aufgefrischt | [123](https://github.com/jbkstr/lauscher/pull/123) |
-| 26.12.2026 | Account 1 | Schrift auf allen Hauptknöpfen (`.btn-primary-action`) steht mittig, zum Beispiel bei „Etappe öffnen“, „Gezielt üben“ und „Prüfung starten“ | [122](https://github.com/jbkstr/lauscher/pull/122) |
 
 ## Gerade in Arbeit
 
@@ -24,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync
 - [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
@@ -49,7 +50,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 ## Fahrplan und Ideen
 
 - **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
-- **Größere Ideen:** Studio-Übungen auf den Band-Loops, „Warum klingt das so?“ für weitere Themen, Haltebögen über den Taktstrich als Aufgaben im Melodiediktat, eigenes Instrument per Mikrofon als Antwort.
+- **Größere Ideen:** Studio-Übungen auf den Band-Loops, Haltebögen über den Taktstrich als Aufgaben im Melodiediktat, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell
 

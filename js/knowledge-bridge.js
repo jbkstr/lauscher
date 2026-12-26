@@ -4,6 +4,7 @@
 // 1. „Warum klingt das so?“ nach einer falschen Antwort: Fenster #whySoundBackdrop stellt
 //    gesuchte Antwort und eigene Wahl mit Wissenstexten & Hörbeispielen aus dem Wissens-Hub
 //    gegenüber (Intervalle, Akkordtypen, Modi, Kadenz-Stufen). Die Übung bleibt dabei offen.
+//    Karten für Umkehrungen, Rhythmus, Produktion und Solfège: js/why-sound.js
 // 2. „Jetzt im Gehör trainieren ▶“ am Ende passender Wissensmodule & Artikel
 //    (Werkzeuge nutzen die vorhandene Zeile „Direkt weiterüben“, Attribut data-train-ear-category).
 "use strict";
@@ -91,12 +92,38 @@ function getWhySoundKind(ex) {
   const type = ex?.type || "";
   if (type.startsWith("interval-") && type !== "interval-chords") return "interval";
   if (typeof isChordQualityMode === "function" && isChordQualityMode(type)) return "chord";
-  // „Typ + Stellung“: Vergleich der Akkordtypen (nur sinnvoll, wenn der Typ falsch war)
+  // „Typ + Stellung“: Vergleich der Akkordtypen, bei richtigem Typ der Stellungen (getWhySoundPick)
   if (type === "chord-type-inversion" || type === "jazz-voicings") return "chord";
   if (type.startsWith("modes-")) return "mode";
   if (type === "cadence") return "cadence";
   if (type === "cadence-ending") return "cadence-ending";
+  if (type === "chord-inversions") return "inversion";
+  if (type === "rhythm-meter") return "meter";
+  if (type === "rhythm-groove") return "groove";
+  if (type === "rhythm-dictation") return "cell";
+  if (type === "prod-tone" || type === "prod-eq-noise") return "frequency";
+  if (type === "prod-soundstage") return "pan";
+  if (type === "solfege") return "solfege";
   return null;
+}
+
+/** Letzte falsche Antwort als { kind, targetKey, chosenKey }, null ohne sinnvollen Vergleich. */
+function getWhySoundPick(ex) {
+  const kind = getWhySoundKind(ex);
+  if (!kind) return null;
+  const targetKey = ex.whySoundPick ? ex.whySoundPick.targetKey : ex.targetItem?.key;
+  const chosenKey = ex.whySoundPick ? ex.whySoundPick.chosenKey : state.wrongAnswerData?.chosen?.key;
+  if (!targetKey || !chosenKey || targetKey === chosenKey) return null;
+  if (ex.type === "chord-type-inversion") {
+    // Typ richtig, Stellung falsch: dann erklärt der Basston den Unterschied, nicht die Akkordfarbe
+    const target = parseChordTypeInversionKey(targetKey);
+    const chosen = parseChordTypeInversionKey(chosenKey);
+    if (!target || !chosen) return null;
+    if (target.chordKey === chosen.chordKey) {
+      return { kind: "inversion", targetKey: target.inversionKey, chosenKey: chosen.inversionKey };
+    }
+  }
+  return { kind, targetKey, chosenKey };
 }
 
 /** Schlüssel des Wissens-Elements zu einer Antwort (bei „Typ + Stellung“ nur der Akkordtyp). */
@@ -108,7 +135,10 @@ function getWhySoundElementKey(ex, key) {
 }
 
 function getWhySoundCategory(kind) {
-  return { interval: "interval", chord: "chords", mode: "modes", cadence: "cadence", "cadence-ending": "cadence" }[kind] || null;
+  return {
+    interval: "interval", chord: "chords", mode: "modes", cadence: "cadence", "cadence-ending": "cadence",
+    inversion: "chords", meter: "rhythm", groove: "rhythm", cell: "rhythm", frequency: "production", pan: "production", solfege: "solfege"
+  }[kind] || null;
 }
 
 function getWhySoundPlayLabel() {
@@ -314,31 +344,41 @@ function bindWhySoundCadenceButtons(rootEl, ex) {
 }
 
 function buildWhySoundCard(kind, rawKey, ex) {
-  const key = getWhySoundElementKey(ex, rawKey);
+  const key = kind === "chord" ? getWhySoundElementKey(ex, rawKey) : rawKey;
   if (!key) return null;
   if (kind === "interval") return buildWhySoundIntervalCard(key, ex);
-  if (kind === "chord") return buildWhySoundChordCard(key, ex);
+  if (kind === "chord") {
+    const card = buildWhySoundChordCard(key, ex);
+    const combo = card && ex.type === "chord-type-inversion" ? getChordTypeInversionChoiceItem(rawKey) : null;
+    // „Typ + Stellung“: Stellung nennen und den Akkord genau so spielen
+    return combo
+      ? { ...card, body: `${card.body}<p class="why-sound-meta">${escapeHtml(combo.inversionLabel)}</p>`, play: "", hasExample: true }
+      : card;
+  }
   if (kind === "mode") return buildWhySoundModeCard(key, ex);
   if (kind === "cadence") return buildWhySoundCadenceCard(key, ex);
   if (kind === "cadence-ending") return buildWhySoundCadenceEndingCard(key, ex);
+  if (kind === "inversion") return buildWhySoundInversionCard(key, ex);
+  if (kind === "meter") return buildWhySoundMeterCard(key);
+  if (kind === "groove") return buildWhySoundGrooveCard(key, ex);
+  if (kind === "cell") return buildWhySoundCellCard(key, ex);
+  if (kind === "frequency") return buildWhySoundFrequencyCard(key);
+  if (kind === "pan") return buildWhySoundPanCard(key, ex);
+  if (kind === "solfege") return buildWhySoundSolfegeCard(key, ex);
   return null;
 }
 
 /** Gibt es zur aktuellen falschen Antwort einen Vergleich? (Knopf „Warum?“ nur dann zeigen) */
 function canShowWhySound(ex) {
   if (!ex || state?.exam?.active || state?.listenOnly?.active) return false;
-  const kind = getWhySoundKind(ex);
-  if (!kind) return false;
-  const diag = state.wrongAnswerData;
-  const targetKey = getWhySoundElementKey(ex, ex.targetItem?.key);
-  const chosenKey = getWhySoundElementKey(ex, diag?.chosen?.key);
-  return Boolean(targetKey && chosenKey && targetKey !== chosenKey);
+  return Boolean(getWhySoundPick(ex));
 }
 
 function syncWhySoundButton(ex) {
-  const btn = document.getElementById("btnWhySound");
-  if (!btn) return;
-  btn.classList.toggle("hidden", !canShowWhySound(ex));
+  const canShow = canShowWhySound(ex);
+  document.getElementById("btnWhySound")?.classList.toggle("hidden", !canShow);
+  // Übungen ohne Hörpaar-Karte: derselbe Knopf in der Referenz-Zeile
+  document.getElementById("whySoundRefBtn")?.classList.toggle("hidden", !canShow || !ex.whySoundPick);
 }
 
 function renderWhySoundCardHtml(card, role) {
@@ -346,13 +386,31 @@ function renderWhySoundCardHtml(card, role) {
   const tag = isTarget
     ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", nl: "Gezocht", no: "Fasit", pl: "Szukane", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب", sv: "Rätt svar", el: "Ζητείται" })
     : tr("Deine Wahl", "Your pick", { fr: "Ton choix", es: "Tu elección", it: "La tua scelta", nl: "Jouw keuze", no: "Ditt valg", pl: "Twój wybór", tr: "Senin seçimin", uk: "Твій вибір", ur: "آپ کا انتخاب", ar: "اختيارك", sv: "Ditt val", el: "Η επιλογή σου" });
+  const play = card.hasExample
+    ? `<button type="button" class="btn-tool" data-why-sound-play="${role}">${getWhySoundPlayLabel()}</button>`
+    : card.play;
   return `
     <article class="why-sound-card ${isTarget ? "is-target" : "is-chosen"}">
       <span class="why-sound-tag">${tag}</span>
       <h4 class="why-sound-title">${card.title}</h4>
       ${card.body}
-      ${card.play ? `<div class="why-sound-play">${card.play}</div>` : ""}
+      ${play ? `<div class="why-sound-play">${play}</div>` : ""}
     </article>`;
+}
+
+function formatWhySoundSemitoneDiff(n) {
+  return n === 1
+    ? tr("Unterschied: nur 1 Halbton – genau hinhören lohnt sich.", "Difference: just 1 semitone – worth a careful listen.", {
+        fr: "Différence : seulement 1 demi-ton – écoute attentivement.", es: "Diferencia: solo 1 semitono; escucha con atención.",
+        it: "Differenza: solo 1 semitono – ascolta con attenzione.", nl: "Verschil: maar 1 halve toon – goed luisteren loont.", no: "Forskjell: bare 1 halvtone – det lønner seg å lytte nøye.", pl: "Różnica: tylko 1 półton – warto wsłuchać się uważnie.",
+        tr: "Fark: yalnızca 1 yarım ses – dikkatle dinlemeye değer.", uk: "Різниця: лише 1 півтон – варто уважно прислухатися.",
+        ur: "فرق: صرف 1 نیم سُر – غور سے سننا فائدہ مند ہے۔", ar: "الفرق: نصف نغمة واحدة فقط – يستحق الإصغاء بعناية.", sv: "Skillnad: bara 1 halvton – lyssna extra noga.", el: "Διαφορά: μόνο 1 ημιτόνιο, αξίζει μια προσεκτική ακρόαση."
+      })
+    : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
+        fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.", nl: "Verschil: {n} halve tonen.", no: "Forskjell: {n} halvtoner.",
+        pl: "Różnica: {n} {n|półton|półtony|półtonów}.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} {n|півтон|півтони|півтонів}.",
+        ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}.", sv: "Skillnad: {n} halvtoner.", el: "Διαφορά: {n} ημιτόνια."
+      });
 }
 
 function openWhySoundModal() {
@@ -367,13 +425,13 @@ function openWhySoundModal() {
     });
     return;
   }
-  const kind = getWhySoundKind(ex);
-  const targetKey = ex.targetItem.key;
-  const chosenKey = state.wrongAnswerData.chosen.key;
+  const { kind, targetKey, chosenKey } = getWhySoundPick(ex);
   const targetCard = buildWhySoundCard(kind, targetKey, ex);
   const chosenCard = buildWhySoundCard(kind, chosenKey, ex);
   if (!targetCard || !chosenCard) return;
 
+  // Läuft die Aufgabe noch in Schleife, überlagert sie sonst die Hörbeispiele
+  if (state.isPlaying) stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
   _whySoundContext = { kind, category: getWhySoundCategory(kind), article: ex.type === "jazz-voicings" ? "art-jazz-voicings" : null };
 
   const cardsEl = document.getElementById("whySoundCards");
@@ -381,26 +439,16 @@ function openWhySoundModal() {
     cardsEl.innerHTML = renderWhySoundCardHtml(targetCard, "target") + renderWhySoundCardHtml(chosenCard, "chosen");
     if (typeof bindKnowledgeAudioButtons === "function") bindKnowledgeAudioButtons(cardsEl);
     bindWhySoundCadenceButtons(cardsEl, ex);
+    cardsEl.querySelectorAll("[data-why-sound-play]").forEach(btn => {
+      btn.addEventListener("click", () => playWhySoundExample(kind, ex, btn.dataset.whySoundPlay === "target" ? targetKey : chosenKey));
+    });
   }
 
   const diffEl = document.getElementById("whySoundDiff");
   if (diffEl) {
-    let diffText = "";
-    if (kind === "interval" && Number.isFinite(targetCard.semitones) && Number.isFinite(chosenCard.semitones)) {
-      const n = Math.abs(targetCard.semitones - chosenCard.semitones);
-      diffText = n === 1
-        ? tr("Unterschied: nur 1 Halbton – genau hinhören lohnt sich.", "Difference: just 1 semitone – worth a careful listen.", {
-            fr: "Différence : seulement 1 demi-ton – écoute attentivement.", es: "Diferencia: solo 1 semitono; escucha con atención.",
-            it: "Differenza: solo 1 semitono – ascolta con attenzione.", nl: "Verschil: maar 1 halve toon – goed luisteren loont.", no: "Forskjell: bare 1 halvtone – det lønner seg å lytte nøye.", pl: "Różnica: tylko 1 półton – warto wsłuchać się uważnie.",
-            tr: "Fark: yalnızca 1 yarım ses – dikkatle dinlemeye değer.", uk: "Різниця: лише 1 півтон – варто уважно прислухатися.",
-            ur: "فرق: صرف 1 نیم سُر – غور سے سننا فائدہ مند ہے۔", ar: "الفرق: نصف نغمة واحدة فقط – يستحق الإصغاء بعناية.", sv: "Skillnad: bara 1 halvton – lyssna extra noga.", el: "Διαφορά: μόνο 1 ημιτόνιο, αξίζει μια προσεκτική ακρόαση."
-          })
-        : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
-            fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.", nl: "Verschil: {n} halve tonen.", no: "Forskjell: {n} halvtoner.",
-            pl: "Różnica: {n} {n|półton|półtony|półtonów}.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} {n|півтон|півтони|півтонів}.",
-            ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}.", sv: "Skillnad: {n} halvtoner.", el: "Διαφορά: {n} ημιτόνια."
-          });
-    }
+    const diffText = Number.isFinite(targetCard.semitones) && Number.isFinite(chosenCard.semitones)
+      ? formatWhySoundSemitoneDiff(Math.abs(targetCard.semitones - chosenCard.semitones))
+      : getWhySoundDiffText(kind, ex, targetKey, chosenKey);
     diffEl.textContent = diffText;
     diffEl.classList.toggle("hidden", !diffText);
   }
@@ -518,8 +566,8 @@ function openTrainEarCategory(categoryKey, sectionId = null) {
 }
 
 function initKnowledgeBridge() {
-  document.getElementById("btnWhySound")?.addEventListener("click", () => {
-    openWhySoundModal();
+  ["btnWhySound", "whySoundRefBtn"].forEach(id => {
+    document.getElementById(id)?.addEventListener("click", openWhySoundModal);
   });
   document.getElementById("closeWhySoundBtn")?.addEventListener("click", closeWhySoundModal);
   document.getElementById("whySoundBackBtn")?.addEventListener("click", closeWhySoundModal);

@@ -359,13 +359,8 @@ function playWrongAnswerCompareSide(side) {
     return;
   }
   if (ex.type === "rhythm-groove") {
-    const res = buildRhythmGrooveEvents(ex, def.key, state.activeBpm || 90);
-    // Nur ein Takt: beim Offbeat-Groove der zweite (dort liegt der Unterschied), sonst der erste
-    const events = ex.grooveKind === "offbeat"
-      ? res.events.filter(([t]) => t >= res.barMs - 10).map(([t, k, v]) => [Math.max(0, Math.round(t - res.barMs)), k, v])
-      : res.events.filter(([t]) => t < res.barMs - 10);
     audioEngine.stopPlayback();
-    audioEngine.playRhythmSequence(events);
+    audioEngine.playRhythmSequence(buildRhythmGrooveCompareEvents(ex, def.key, state.activeBpm || 90));
     return;
   }
 
@@ -512,10 +507,12 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     document.getElementById("stageMainText").textContent = wrongAnswerText(chosenCell?.short || cellKey);
     document.getElementById("stageFunctionText").textContent =
       ex.byBar ? getRhythmBarPrompt() : tr("Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).", "Keep trying or tap “Replay Beat” (or the ? card).");
+    noteWhySoundPick(ex, { targetKey: slot.cellKey, chosenKey: cellKey, index: currentIdx });
     return;
   }
 
   slot.solved = true;
+  clearWhySoundPick(ex);
   document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
     el.classList.remove("btn-wrong", "btn-correct");
   });
@@ -645,16 +642,7 @@ async function repeatRhythmDictationBeat(slotIdx = null) {
   }
 
   const beatMs = 60000 / (state.activeBpm || 90);
-  const events = [
-    [0, "tick", 0.56],
-    [Math.round(beatMs), idx === 0 ? "accent" : "tick", 0.34]
-  ];
-  slot.cell.offsets.forEach(off => {
-    events.push([Math.round((1 + off) * beatMs), "clave", 0.96]);
-  });
-  events.push([Math.round(2 * beatMs), "tick", 0.28]);
-
-  audioEngine.playRhythmSequence(events);
+  audioEngine.playRhythmSequence(buildRhythmDictationBeatEvents(slot.cell, idx, beatMs));
 
   const singlePlaybackId = audioEngine.playbackId;
   audioEngine.registerTimer(() => {
@@ -1861,6 +1849,7 @@ function clearTransientExerciseWrongMarks() {
   document.getElementById("feedbackContainer")?.classList.add("hidden");
   state.lastAnswerWasWrong = false;
   state.wrongAnswerData = null;
+  clearWhySoundPick(state.currentExercise);
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt

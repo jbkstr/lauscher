@@ -12,6 +12,7 @@ paths:
   - "js/homework.js"
   - "js/settings-share.js"
   - "js/knowledge-bridge.js"
+  - "js/why-sound.js"
   - "js/tutorial.js"
   - "js/tutorial-recipes.js"
   - "js/interval-help.js"
@@ -99,9 +100,11 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Für Kinder & Musik-Einsteiger: `data-explorer-mode="1"`, `data-explorer-hide="1"`, `EXPLORER_MODE_POLICY`; kurze 10-Fragen-Prüfungen mit Sofort-Feedback; optionale 4-stellige Eltern-/Lehrkraft-PIN (`#explorerPinBackdrop`, gehasht in `lauschebaer_visual_prefs_v1`).
 - js/interval-help.js liefert Abstandshilfen (Halbtöne/Tasten/Bünde, Mini-Klaviatur/-Griffbrett) und Klartext-Fragen im Entdecker-Modus.
 
-## Wissen ↔ Übung (js/knowledge-bridge.js)
+## Wissen ↔ Übung (js/knowledge-bridge.js, js/why-sound.js)
 
-- Knopf „Warum? (mit Lösung)“ (`#btnWhySound`) in der Feedback-Karte nach falscher Antwort öffnet `#whySoundBackdrop` mit gesuchter Antwort & eigener Wahl (Wissenstexte & Hörbeispiele über `bindKnowledgeAudioButtons`) für Intervalle, Akkordtypen, Modi & Kadenz-Stufen (`getWhySoundKind`); Kapitel-Link mit `returnView: "exercise"` (nicht in der Tagesrunde).
+- Knopf „Warum? (mit Lösung)“ (`#btnWhySound`) in der Feedback-Karte nach falscher Antwort öffnet `#whySoundBackdrop` mit gesuchter Antwort & eigener Wahl (Wissenstexte & Hörbeispiele über `bindKnowledgeAudioButtons`) für Intervalle, Akkordtypen, Umkehrungen, Modi, Kadenzen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild & Solfège (`getWhySoundKind`, Vergleichspaar aus `getWhySoundPick`); Kapitel-Link mit `returnView: "exercise"` (nicht in der Tagesrunde).
+- Übungen ohne Hörpaar-Karte (Solfège, Rhythmus-Diktat, Stereobild) melden den Fehler mit `noteWhySoundPick(ex, { targetKey, chosenKey, … })` und räumen ihn mit `clearWhySoundPick(ex)` weg. Der Knopf steht dann in der Referenz-Zeile (`#whySoundRefBtn`).
+- Karten mit `hasExample: true` spielt `playWhySoundExample` in Lage, Tempo und Klang der Aufgabe. Akkorde und Töne laufen über `playStep` ohne eigene Lautstärke bzw. über `scheduleSolfegeResolution`, damit die Phrasierung wie in der Übung greift. Schlagzeug und Vergleichsklänge (Sinus, Rauschen, Stereobild) bleiben unverändert.
 - Umgekehrt hängt `appendKnowledgeTrainEarCta` „Jetzt im Gehör trainieren ▶“ an Wissensmodule & Artikel (`KNOWLEDGE_REF_TRAIN_CATEGORY` / `KNOWLEDGE_ARTICLE_TRAIN_CATEGORY`); Knöpfe mit `data-train-ear-category` (auch „Direkt weiterüben“ in Werkzeugen) öffnen die Kategorie.
 
 ## Hausaufgaben-Links (js/homework.js)

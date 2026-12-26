@@ -1248,10 +1248,12 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
     document.getElementById("stageFunctionText").textContent = (solfegeDirInfo && solfegeDirInfo.text)
       || tr("Tippe weiter oder hör dir den Ton nochmal an!", "Keep trying or replay the tone!");
     announceStageFeedback();
+    if (!isListenOnly) noteWhySoundPick(ex, contrastKey ? { targetKey: target.key, chosenKey: contrastKey } : null);
     return;
   }
 
   // Richtige Antwort!
+  clearWhySoundPick(ex);
   state.solfegeAnswered = true;
   state.exerciseSolved = true;
   ex.isSolved = true;
