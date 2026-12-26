@@ -2452,7 +2452,8 @@ registerColocatedPhrases({
     ur: "چار آوازی کارڈ اقسام",
     ar: "أنواع التآلفات بأربعة أصوات",
     sv: "Fyrstämmiga ackordtyper",
-    no: "Firstemmige akkordtyper"
+    no: "Firstemmige akkordtyper",
+    nl: "Vierstemmige akkoordtypes"
   },
   "Dur, Moll, übermäßig, D7, maj7, m7, °7 sowie Dur und Moll mit großer Sexte – Grundstellung, enge Lage, alle Tonarten": {
     fr: "Majeur, mineur, augmenté, 7, maj7, m7, °7 ainsi que majeur et mineur avec sixte majeure – état fondamental, position serrée, toutes les tonalités",
@@ -2464,7 +2465,8 @@ registerColocatedPhrases({
     ur: "میجر، مائنر، آگمینٹڈ، 7, maj7, m7, °7 اور بڑی سکستھ کے ساتھ میجر و مائنر – بنیادی حالت، قریبی ترتیب، تمام اسکیلز",
     ar: "كبير، صغير، زائد، 7, maj7, m7, °7 وكذلك الكبير والصغير مع السادسة الكبيرة – الوضع الأساسي، الوضع الضيق، كل المقامات",
     sv: "Dur, moll, överstigande, D7, maj7, m7, °7 samt dur och moll med stor sext – grundläge, sammanträngt läge, alla tonarter",
-    no: "Dur, moll, forstørret, D7, maj7, m7, °7 samt dur og moll med stor sekst – grunnstilling, tett leie, alle tonearter"
+    no: "Dur, moll, forstørret, D7, maj7, m7, °7 samt dur og moll med stor sekst – grunnstilling, tett leie, alle tonearter",
+    nl: "Majeur, mineur, overmatig, dom7, maj7, m7, °7 en majeur en mineur met grote sext – grondligging, nauwe ligging, alle toonsoorten"
   },
   "Dreiklänge: Typ + Stellung": {
     fr: "Triades : type + renversement",
@@ -2476,7 +2478,8 @@ registerColocatedPhrases({
     ur: "ٹرائیڈز: قسم + اُلٹاؤ",
     ar: "الثلاثيات: النوع + الانقلاب",
     sv: "Treklanger: typ + läge",
-    no: "Treklanger: type + stilling"
+    no: "Treklanger: type + stilling",
+    nl: "Drieklanken: type + omkering"
   },
   "Dur, Moll und vermindert in Grundstellung, Sext- oder Quartsextakkord – vierstimmig in enger und weiter Lage": {
     fr: "Majeur, mineur et diminué à l’état fondamental, 1er ou 2e renversement – à quatre voix en position serrée et large",
@@ -2488,7 +2491,8 @@ registerColocatedPhrases({
     ur: "بنیادی حالت، 1st یا 2nd اُلٹاؤ میں میجر، مائنر اور ڈِمنشڈ – قریبی اور کھلی ترتیب میں چار آوازی",
     ar: "الكبير والصغير والناقص في الوضع الأساسي أو الانقلاب 1 أو 2 – بأربعة أصوات في الوضعين الضيق والواسع",
     sv: "Dur, moll och förminskat i grundläge, som sextackord eller kvartsextackord – fyrstämmigt i tätt och spritt läge",
-    no: "Dur, moll og forminsket i grunnstilling, som sekst- eller kvartsekstakkord – firstemmig i tett og spredt leie"
+    no: "Dur, moll og forminsket i grunnstilling, som sekst- eller kvartsekstakkord – firstemmig i tett og spredt leie",
+    nl: "Majeur, mineur en verminderd in grondligging, als sext- of kwartsextakkoord – vierstemmig in nauwe en wijde ligging"
   },
   "Drei- und Vierklänge: Typ + Stellung": {
     fr: "Triades et accords de 7e : type + renversement",
@@ -2500,7 +2504,8 @@ registerColocatedPhrases({
     ur: "ٹرائیڈز اور سیونتھ کارڈز: قسم + اُلٹاؤ",
     ar: "الثلاثيات والتآلفات السباعية: النوع + الانقلاب",
     sv: "Tre- och fyrklanger: typ + läge",
-    no: "Tre- og firklanger: type + stilling"
+    no: "Tre- og firklanger: type + stilling",
+    nl: "Drie- en vierklanken: type + omkering"
   },
   "Dreiklänge sowie D7, maj7, m7 und ø7 mit allen Umkehrungen – vierstimmig in enger und weiter Lage": {
     fr: "Triades ainsi que 7, maj7, m7 et ø7 avec tous les renversements – à quatre voix en position serrée et large",
@@ -2512,7 +2517,8 @@ registerColocatedPhrases({
     ur: "ٹرائیڈز اور تمام اُلٹاؤ کے ساتھ 7, maj7, m7 اور ø7 – قریبی اور کھلی ترتیب میں چار آوازی",
     ar: "الثلاثيات وكذلك 7 وmaj7 وm7 وø7 بكل انقلاباتها – بأربعة أصوات في الوضعين الضيق والواسع",
     sv: "Treklanger samt D7, maj7, m7 och ø7 med alla omvändningar – fyrstämmigt i tätt och spritt läge",
-    no: "Treklanger samt D7, maj7, m7 og ø7 med alle omvendinger – firstemmig i tett og spredt leie"
+    no: "Treklanger samt D7, maj7, m7 og ø7 med alle omvendinger – firstemmig i tett og spredt leie",
+    nl: "Drieklanken en dom7, maj7, m7 en ø7 met alle omkeringen – vierstemmig in nauwe en wijde ligging"
   },
   "Ohne Pausen": {
     fr: "Sans silences",
@@ -3070,7 +3076,8 @@ registerColocatedPhrases({
     ur: "درجہ 8 • وقفے پڑھیں",
     ar: "المستوى 8 • قراءة المسافات",
     sv: "Nivå 8 • Läsa intervall",
-    no: "Nivå 8 • Lese intervaller"
+    no: "Nivå 8 • Lese intervaller",
+    nl: "Niveau 8 • Intervallen lezen"
   },
   "Melodische und harmonische Intervalle bis zur Oktave in drei Schlüsseln": {
     fr: "Intervalles mélodiques et harmoniques jusqu’à l’octave dans trois clés",
@@ -3082,7 +3089,8 @@ registerColocatedPhrases({
     ur: "تین کلیف میں آکٹیو تک یکے بعد دیگرے اور ایک ساتھ بجنے والے وقفے",
     ar: "مسافات لحنية وهارمونية حتى الأوكتاف في ثلاثة مفاتيح",
     sv: "Melodiska och harmoniska intervall upp till oktaven i tre klaver",
-    no: "Melodiske og harmoniske intervaller opp til oktaven i tre nøkler"
+    no: "Melodiske og harmoniske intervaller opp til oktaven i tre nøkler",
+    nl: "Melodische en harmonische intervallen tot en met het octaaf in drie sleutels"
   },
   "Tippe auf die Kachel für „{lbl}“.": {
     fr: "Touche la case « {lbl} ».",
@@ -4004,7 +4012,8 @@ registerColocatedPhrases({
     tr: "Kulak kesil!",
     ar: "كلي آذان صاغية!",
     sv: "Idel öra!",
-    no: "Lutter øre!"
+    no: "Lutter øre!",
+    nl: "Een en al oor!"
   },
   "Gelöster Ton ({note})": {
     fr: "Note trouvée ({note})",
@@ -4615,7 +4624,8 @@ registerColocatedPhrases({
     tr: "Peki, neydi?",
     ar: "حسنًا، ماذا كانت؟",
     sv: "Nå, vad var det?",
-    no: "Nå, hva var det?"
+    no: "Nå, hva var det?",
+    nl: "En, wat was het?"
   },
   "Nach bestandenem Nachklopfen automatisch nächste Runde starten": {
     fr: "Lancer automatiquement la manche suivante après une frappe réussie",
@@ -5648,7 +5658,8 @@ registerColocatedPhrases({
     tr: "Peki …?",
     ar: "و…؟",
     sv: "Nå …?",
-    no: "Og …?"
+    no: "Og …?",
+    nl: "En …?"
   },
   "VORSPIEL • SCHLAG {n}/{tot}": {
     fr: "DÉMO • TEMPS {n}/{tot}",
@@ -5790,7 +5801,8 @@ registerColocatedPhrases({
     tr: "Sence hangisi?",
     ar: "ما رأيك؟",
     sv: "Vad tror du?",
-    no: "Hva tror du?"
+    no: "Hva tror du?",
+    nl: "Wat denk je?"
   },
   "Welche Akkordfarbe ist hängengeblieben? Wähle unten aus.": {
     fr: "Quelle couleur d’accord vous est restée ? Choisissez ci-dessous.",
@@ -6725,7 +6737,8 @@ registerColocatedPhrases({
     tr: "Noktalı dörtlük",
     ar: "سوداء منقوطة",
     sv: "Punkt. fjärdedel",
-    no: "Punktert fjerdedel"
+    no: "Punktert fjerdedel",
+    nl: "Gepunt. kwart"
   },
   "TON {n} VON {tot} (EINZELN)": {
     fr: "NOTE {n} SUR {tot} (ISOLÉE)",
@@ -8583,7 +8596,8 @@ registerColocatedPhrases({
     tr: "Sence hangisi, {name}?",
     ar: "ما رأيك يا {name}؟",
     sv: "Vad tror du, {name}?",
-    no: "Hva tror du, {name}?"
+    no: "Hva tror du, {name}?",
+    nl: "Wat denk je, {name}?"
   },
   "Na, was war’s, {name}?": {
     fr: "Alors, c’était quoi, {name} ?",
@@ -8595,7 +8609,8 @@ registerColocatedPhrases({
     tr: "Peki, neydi {name}?",
     ar: "حسنًا، ماذا كانت يا {name}؟",
     sv: "Nå, vad var det, {name}?",
-    no: "Nå, hva var det, {name}?"
+    no: "Nå, hva var det, {name}?",
+    nl: "En, wat was het, {name}?"
   },
   "Ganz Ohr, {name}!": {
     fr: "Tout ouïe, {name} !",
@@ -8607,7 +8622,8 @@ registerColocatedPhrases({
     tr: "Kulak kesil, {name}!",
     ar: "كلي آذان صاغية يا {name}!",
     sv: "Idel öra, {name}!",
-    no: "Lutter øre, {name}!"
+    no: "Lutter øre, {name}!",
+    nl: "Een en al oor, {name}!"
   },
   "Dein Tipp, {name}?": {
     fr: "Ton avis, {name} ?",
@@ -8619,7 +8635,8 @@ registerColocatedPhrases({
     tr: "Tahminin ne, {name}?",
     ar: "إجابتك يا {name}؟",
     sv: "Ditt svar, {name}?",
-    no: "Ditt tips, {name}?"
+    no: "Ditt tips, {name}?",
+    nl: "Jouw keuze, {name}?"
   },
   "RICHTIG, {name}!": {
     fr: "EXACT, {name} !",
@@ -8631,7 +8648,8 @@ registerColocatedPhrases({
     tr: "DOĞRU, {name}!",
     ar: "صحيح يا {name}!",
     sv: "RÄTT, {name}!",
-    no: "RIKTIG, {name}!"
+    no: "RIKTIG, {name}!",
+    nl: "JUIST, {name}!"
   },
   "STARK GEHÖRT, {name}!": {
     fr: "BIEN ENTENDU, {name} !",
@@ -8643,7 +8661,8 @@ registerColocatedPhrases({
     tr: "HARİKA DUYDUN, {name}!",
     ar: "سماع رائع يا {name}!",
     sv: "STARKT LYSSNAT, {name}!",
-    no: "GODT HØRT, {name}!"
+    no: "GODT HØRT, {name}!",
+    nl: "GOED GEHOORD, {name}!"
   },
   "TREFFER, {name}!": {
     fr: "DANS LE MILLE, {name} !",
@@ -8655,7 +8674,8 @@ registerColocatedPhrases({
     tr: "İSABET, {name}!",
     ar: "إصابة موفّقة يا {name}!",
     sv: "TRÄFF, {name}!",
-    no: "BLINK, {name}!"
+    no: "BLINK, {name}!",
+    nl: "RAAK, {name}!"
   },
   "SAUBER, {name}!": {
     fr: "BIEN JOUÉ, {name} !",
@@ -8667,7 +8687,8 @@ registerColocatedPhrases({
     tr: "SÜPER, {name}!",
     ar: "ممتاز يا {name}!",
     sv: "RENT, {name}!",
-    no: "FLOTT, {name}!"
+    no: "FLOTT, {name}!",
+    nl: "NETJES, {name}!"
   },
   "Vergleichen hilft, {name}": {
     fr: "Comparer aide, {name}",
@@ -10408,7 +10429,8 @@ registerColocatedPhrases({
     ur: "طویل فقرے",
     ar: "جمل طويلة",
     sv: "Långa fraser",
-    no: "Lange fraser"
+    no: "Lange fraser",
+    nl: "Lange frasen"
   },
   "6 oder 8 Halbe mit Dreiklangssprüngen": {
     fr: "6 ou 8 blanches avec des sauts sur les notes de l’accord parfait",
@@ -11911,7 +11933,8 @@ registerColocatedPhrases({
     tr: "Seviye 7 • Semboller, terimler ve akış",
     ar: "المستوى 7 • الرموز والمصطلحات والتسلسل",
     sv: "Nivå 7 • Symboler, begrepp och förlopp",
-    no: "Nivå 7 • Symboler, begreper & forløp"
+    no: "Nivå 7 • Symboler, begreper & forløp",
+    nl: "Niveau 7 • Symbolen, termen & verloop"
   },
   "Dynamik, Tempo, Artikulation, Verzierungen, Coda, Segno & Spielreihenfolgen": {
     fr: "Nuances, tempo, articulation, ornements, Coda, Segno & ordres de jeu",
@@ -11923,7 +11946,8 @@ registerColocatedPhrases({
     tr: "Gürlük, tempo, artikülasyon, süslemeler, Coda, Segno ve çalım sıraları",
     ar: "الديناميك وسرعة الإيقاع والأداء التعبيري والزخارف و Coda و Segno وترتيب العزف",
     sv: "Dynamik, tempo, artikulation, ornament, coda, segno och spelordning",
-    no: "Dynamikk, tempo, artikulasjon, forsiringer, coda, segno & spillerekkefølge"
+    no: "Dynamikk, tempo, artikulasjon, forsiringer, coda, segno & spillerekkefølge",
+    nl: "Dynamiek, tempo, articulatie, versieringen, coda, segno & speelvolgorde"
   },
   "Aktuelle Frage überspringen": {
     fr: "Passer la question actuelle",

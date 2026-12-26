@@ -1182,7 +1182,8 @@ registerColocatedPhrases({
     tr: "Majör 7",
     ar: "كبير 7",
     sv: "Major 7",
-    no: "Major 7"
+    no: "Major 7",
+    nl: "Majeur 7"
   },
   "Dominant 7": {
     fr: "Dominante 7",
@@ -1194,7 +1195,8 @@ registerColocatedPhrases({
     tr: "Dominant 7",
     ar: "سائد 7",
     sv: "Dominant 7",
-    no: "Dominant 7"
+    no: "Dominant 7",
+    nl: "Dominant 7"
   },
   "Moll 7": {
     fr: "Mineur 7",
@@ -1206,7 +1208,8 @@ registerColocatedPhrases({
     tr: "Minör 7",
     ar: "صغير 7",
     sv: "Moll 7",
-    no: "Moll 7"
+    no: "Moll 7",
+    nl: "Mineur 7"
   },
   "Halbverm. 7": {
     fr: "Demi-dim. 7",
@@ -1218,7 +1221,8 @@ registerColocatedPhrases({
     tr: "Yarı eksiltilmiş 7",
     ar: "نصف ناقص 7",
     sv: "Halvförm. 7",
-    no: "Halvform. 7"
+    no: "Halvform. 7",
+    nl: "Halfverm. 7"
   },
   "Melodisch Moll": {
     fr: "Mineur mélodique",
@@ -1241,7 +1245,8 @@ registerColocatedPhrases({
     tr: "Majör pentatonik",
     ar: "خماسي كبير",
     sv: "Durpentatonik",
-    no: "Durpentatonikk"
+    no: "Durpentatonikk",
+    nl: "Majeur pentatonisch"
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -1253,7 +1258,8 @@ registerColocatedPhrases({
     tr: "Minör pentatonik",
     ar: "خماسي صغير",
     sv: "Mollpentatonik",
-    no: "Mollpentatonikk"
+    no: "Mollpentatonikk",
+    nl: "Mineur pentatonisch"
   },
   "Basston": {
     fr: "Note de basse",
@@ -1642,7 +1648,8 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 1",
     ar: "عزف • المستوى 1",
     sv: "Spela • Nivå 1",
-    no: "Spille • Nivå 1"
+    no: "Spille • Nivå 1",
+    nl: "Spelen • Niveau 1"
   },
   "Spielen • Stufe 2": {
     fr: "Jeu • Niveau 2",
@@ -1654,7 +1661,8 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 2",
     ar: "عزف • المستوى 2",
     sv: "Spela • Nivå 2",
-    no: "Spille • Nivå 2"
+    no: "Spille • Nivå 2",
+    nl: "Spelen • Niveau 2"
   },
   "Spielen • Stufe 3": {
     fr: "Jeu • Niveau 3",
@@ -1666,7 +1674,8 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 3",
     ar: "عزف • المستوى 3",
     sv: "Spela • Nivå 3",
-    no: "Spille • Nivå 3"
+    no: "Spille • Nivå 3",
+    nl: "Spelen • Niveau 3"
   },
   "Spielen • Stufe 4": {
     fr: "Jeu • Niveau 4",
@@ -1678,7 +1687,8 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 4",
     ar: "عزف • المستوى 4",
     sv: "Spela • Nivå 4",
-    no: "Spille • Nivå 4"
+    no: "Spille • Nivå 4",
+    nl: "Spelen • Niveau 4"
   },
   "Intervalle spielen • Grundlagen": {
     fr: "Jouer les intervalles • Bases",
@@ -1690,7 +1700,8 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Temeller",
     ar: "عزف المسافات • الأساسيات",
     sv: "Spela intervall • Grunder",
-    no: "Spille intervaller • Grunnlag"
+    no: "Spille intervaller • Grunnlag",
+    nl: "Intervallen spelen • Basis"
   },
   "Prime, Terzen, Quarte, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur": {
     fr: "Unisson, tierces, quarte, quinte et octave ascendants au clavier ou à l’écran",
@@ -1702,7 +1713,8 @@ registerColocatedPhrases({
     tr: "Orgda veya ekran klavyesinde çıkıcı ünison, üçlüler, dörtlü, beşli ve oktav",
     ar: "الموحدة والثالثات والرابعة والخامسة والأوكتاف صعودًا على الكيبورد أو لوحة المفاتيح على الشاشة",
     sv: "Prim, terser, kvart, kvint och oktav uppåt på keyboardet eller skärmens klaviatur",
-    no: "Prim, terser, kvart, kvint & oktav oppover på keyboardet eller skjermklaviaturet"
+    no: "Prim, terser, kvart, kvint & oktav oppover på keyboardet eller skjermklaviaturet",
+    nl: "Prime, tertsen, kwart, kwint & octaaf omhoog op het keyboard of het schermklavier"
   },
   "Intervalle spielen • Alle Oktav-Intervalle": {
     fr: "Jouer les intervalles • Toute l’octave",
@@ -1714,7 +1726,8 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Tam Oktav",
     ar: "عزف المسافات • أوكتاف كامل",
     sv: "Spela intervall • Alla intervall inom oktaven",
-    no: "Spille intervaller • Alle opp til oktaven"
+    no: "Spille intervaller • Alle opp til oktaven",
+    nl: "Intervallen spelen • Alle tot het octaaf"
   },
   "Alle 12 Intervalle bis zur Oktave aufwärts & abwärts gemischt spielen": {
     fr: "Jouer les 12 intervalles jusqu’à l’octave en directions montante et descendante mélangées",
@@ -1726,7 +1739,8 @@ registerColocatedPhrases({
     tr: "Oktava kadar tüm 12 aralığı karışık çıkıcı ve inici yönlerde çal",
     ar: "اعزف جميع المسافات الـ12 حتى الأوكتاف صعودًا وهبوطًا بشكل مختلط",
     sv: "Spela alla 12 intervall upp till oktaven, uppåt och nedåt blandat",
-    no: "Spill alle 12 intervaller opp til oktaven, oppover og nedover om hverandre"
+    no: "Spill alle 12 intervaller opp til oktaven, oppover og nedover om hverandre",
+    nl: "Speel alle 12 intervallen tot en met het octaaf, stijgend en dalend door elkaar"
   },
   "Intervalle spielen • Profi (inkl. Nonen)": {
     fr: "Jouer les intervalles • Pro (avec neuvièmes)",
@@ -1738,7 +1752,8 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Pro (Dokuzlular dahil)",
     ar: "عزف المسافات • محترف (مع التاسعة)",
     sv: "Spela intervall • Proffs (inkl. nonor)",
-    no: "Spille intervaller • Proff (inkl. noner)"
+    no: "Spille intervaller • Proff (inkl. noner)",
+    nl: "Intervallen spelen • Pro (incl. nonen)"
   },
   "Alle Intervalle inkl. Tritonus, kl. & gr. None in gemischten Richtungen": {
     fr: "Tous les intervalles dont triton, 9e mineure et majeure en directions mélangées",
@@ -1750,7 +1765,8 @@ registerColocatedPhrases({
     tr: "Karışık yönlerde triton, küçük ve büyük dokuzlu dahil tüm aralıklar",
     ar: "جميع المسافات بما فيها التريتون والتاسعة الصغيرة والكبيرة في اتجاهات مختلطة",
     sv: "Alla intervall inkl. tritonus samt liten och stor nona i blandade riktningar",
-    no: "Alle intervaller inkl. tritonus, liten & stor none i blandede retninger"
+    no: "Alle intervaller inkl. tritonus, liten & stor none i blandede retninger",
+    nl: "Alle intervallen incl. tritonus, kl. & gr. none in wisselende richtingen"
   },
   "Akkorde greifen • Dur & Moll": {
     fr: "Jouer les accords • Majeur & mineur",
@@ -1762,7 +1778,8 @@ registerColocatedPhrases({
     tr: "Akor Basma • Majör ve Minör",
     ar: "عزف الكوردات • كبير وصغير",
     sv: "Spela ackord • Dur och moll",
-    no: "Spille akkorder • Dur & moll"
+    no: "Spille akkorder • Dur & moll",
+    nl: "Akkoorden spelen • Majeur & mineur"
   },
   "Dur- und Moll-Dreiklänge direkt auf dem Keyboard oder der Bildschirm-Klaviatur greifen": {
     fr: "Plaque des triades majeures et mineures au clavier ou à l’écran",
@@ -1774,7 +1791,8 @@ registerColocatedPhrases({
     tr: "Majör ve minör üçlü akorları doğrudan orgda veya ekran klavyesinde bas",
     ar: "اعزف الثلاثيات الكبيرة والصغيرة مباشرة على الكيبورد أو لوحة المفاتيح على الشاشة",
     sv: "Ta dur- och molltreklanger direkt på keyboardet eller skärmens klaviatur",
-    no: "Spill dur- og molltreklanger direkte på keyboardet eller skjermklaviaturet"
+    no: "Spill dur- og molltreklanger direkte på keyboardet eller skjermklaviaturet",
+    nl: "Speel majeur- en mineurdrieklanken direct op het keyboard of het schermklavier"
   },
   "Akkorde greifen • Alle Dreiklänge": {
     fr: "Jouer les accords • Toutes les triades",
@@ -1786,7 +1804,8 @@ registerColocatedPhrases({
     tr: "Akor Basma • Tüm Üçlü Akorlar",
     ar: "عزف الكوردات • جميع الثلاثيات",
     sv: "Spela ackord • Alla treklanger",
-    no: "Spille akkorder • Alle treklanger"
+    no: "Spille akkorder • Alle treklanger",
+    nl: "Akkoorden spelen • Alle drieklanken"
   },
   "Dur, Moll, vermindert & übermäßig in allen Tonarten greifen": {
     fr: "Majeur, mineur, diminué et augmenté dans toutes les tonalités",
@@ -1798,7 +1817,8 @@ registerColocatedPhrases({
     tr: "Tüm tonlarda majör, minör, eksik ve artık akorlar bas",
     ar: "كبير وصغير وناقص وزائد في جميع المقامات",
     sv: "Ta dur, moll, förminskat och överstigande i alla tonarter",
-    no: "Spill dur, moll, forminsket & forstørret i alle tonearter"
+    no: "Spill dur, moll, forminsket & forstørret i alle tonearter",
+    nl: "Speel majeur, mineur, verminderd & overmatig in alle toonsoorten"
   },
   "Akkorde greifen • Umkehrungen": {
     fr: "Jouer les accords • Renversements",
@@ -1810,7 +1830,8 @@ registerColocatedPhrases({
     tr: "Akor Basma • Çevrimler",
     ar: "عزف الكوردات • الانقلابات",
     sv: "Spela ackord • Omvändningar",
-    no: "Spille akkorder • Omvendinger"
+    no: "Spille akkorder • Omvendinger",
+    nl: "Akkoorden spelen • Omkeringen"
   },
   "Dreiklänge in Grundstellung, 1. und 2. Umkehrung mit Basston-Prüfung": {
     fr: "Triades à l’état fondamental, 1er et 2e renversement avec contrôle de la basse",
@@ -1822,7 +1843,8 @@ registerColocatedPhrases({
     tr: "Bas notası kontrolüyle kök durum, 1. ve 2. çevrim üçlü akorlar",
     ar: "ثلاثيات في الوضع الأساسي والانقلاب الأول والثاني مع فحص نغمة الباص",
     sv: "Treklanger i grundläge, 1:a och 2:a omvändningen med kontroll av bastonen",
-    no: "Treklanger i grunnstilling, 1. og 2. omvending med sjekk av basstonen"
+    no: "Treklanger i grunnstilling, 1. og 2. omvending med sjekk av basstonen",
+    nl: "Drieklanken in grondligging, 1e en 2e omkering met controle van de bastoon"
   },
   "Akkorde greifen • Vierklänge (Sept)": {
     fr: "Jouer les accords • Accords de 7e",
@@ -1834,7 +1856,8 @@ registerColocatedPhrases({
     tr: "Akor Basma • Yedili Akorlar",
     ar: "عزف الكوردات • الكوردات السباعية",
     sv: "Spela ackord • Fyrklanger (septima)",
-    no: "Spille akkorder • Firklanger (septim)"
+    no: "Spille akkorder • Firklanger (septim)",
+    nl: "Akkoorden spelen • Vierklanken (septiem)"
   },
   "Maj7, Dominant-Sept, Moll-7 & Halbvermindert-7 sicher greifen": {
     fr: "Plaque avec assurance Maj7, 7e de dominante, m7 et demi-diminué 7",
@@ -1846,7 +1869,8 @@ registerColocatedPhrases({
     tr: "Maj7, dominant yedili, m7 ve yarı-eksik 7 akorlarını güvenle bas",
     ar: "اعزف Maj7 وسباعي السائدة وm7 ونصف الناقص بثقة",
     sv: "Ta maj7, dominantseptima, moll 7 och halvförminskat 7 säkert",
-    no: "Spill maj7, dominantseptim, moll-7 & halvforminsket 7 med trygg hånd"
+    no: "Spill maj7, dominantseptim, moll-7 & halvforminsket 7 med trygg hånd",
+    nl: "Speel maj7, dominant 7, mineur 7 & halfverminderd 7 met vaste hand"
   },
   "Tonleitern spielen • Dur & Moll": {
     fr: "Jouer les gammes • Majeur & mineur",
@@ -1858,7 +1882,8 @@ registerColocatedPhrases({
     tr: "Gam Çalma • Majör ve Minör",
     ar: "عزف السلالم • كبير وصغير",
     sv: "Spela skalor • Dur och moll",
-    no: "Spille skalaer • Dur & moll"
+    no: "Spille skalaer • Dur & moll",
+    nl: "Toonladders spelen • Majeur & mineur"
   },
   "Dur- und natürliche Moll-Tonleitern komplett aufwärts durchspielen (anteilige Wertung)": {
     fr: "Joue les gammes majeures et mineures naturelles en entier (notation par degré)",
@@ -1870,7 +1895,8 @@ registerColocatedPhrases({
     tr: "Majör ve doğal minör gamları baştan sona çıkıcı çal (kısmi puanlama)",
     ar: "اعزف السلالم الكبيرة والصغيرة الطبيعية كاملة صعودًا (تقييم جزئي لكل درجة)",
     sv: "Spela durskalor och naturliga mollskalor hela vägen uppåt (delpoäng ges)",
-    no: "Spill dur- og naturlige mollskalaer hele veien oppover (delvis poeng)"
+    no: "Spill dur- og naturlige mollskalaer hele veien oppover (delvis poeng)",
+    nl: "Speel majeur- en natuurlijke mineurtoonladders helemaal omhoog (gedeeltelijke score)"
   },
   "Modi spielen • Alle 7 Kirchentonarten": {
     fr: "Jouer les modes • Les 7 modes",
@@ -1882,7 +1908,8 @@ registerColocatedPhrases({
     tr: "Mod Çalma • Tüm 7 Kilise Modu",
     ar: "عزف المقامات • الأنماط السبعة",
     sv: "Spela modus • Alla 7 kyrkotonarter",
-    no: "Spille modi • Alle 7 kirketonearter"
+    no: "Spille modi • Alle 7 kirketonearter",
+    nl: "Modi spelen • Alle 7 kerktoonladders"
   },
   "Ionisch bis Lokrisch aufwärts durchspielen mit stufengenauer Fehler-Rückschau": {
     fr: "D’ionien à locrien en montant, avec bilan précis de chaque degré",
@@ -1894,7 +1921,8 @@ registerColocatedPhrases({
     tr: "İyonyen’den Lokriyen’e çıkıcı çal, adım adım hata incelemesiyle",
     ar: "من الأيوني إلى اللوكري صعودًا مع مراجعة دقيقة لكل درجة",
     sv: "Spela jonisk till lokrisk uppåt med felgenomgång steg för steg",
-    no: "Spill fra jonisk til lokrisk oppover, med feilgjennomgang trinn for trinn"
+    no: "Spill fra jonisk til lokrisk oppover, med feilgjennomgang trinn for trinn",
+    nl: "Speel van ionisch tot locrisch omhoog, met een foutenoverzicht per trap"
   },
   "Skalen spielen • Erweitert (+ Pent./Harm.)": {
     fr: "Jouer les gammes • Étendu (+ pent./harm.)",
@@ -1906,7 +1934,8 @@ registerColocatedPhrases({
     tr: "Gam Çalma • Genişletilmiş (+ Pent./Harm.)",
     ar: "عزف السلالم • موسّع (+ خماسي/توافقي)",
     sv: "Spela skalor • Utökat (+ pent./harm.)",
-    no: "Spille skalaer • Utvidet (+ pent./harm.)"
+    no: "Spille skalaer • Utvidet (+ pent./harm.)",
+    nl: "Toonladders spelen • Uitgebreid (+ pent./harm.)"
   },
   "Alle Kirchentonarten plus Pentatonik, Harmonisch & Melodisch Moll durchspielen": {
     fr: "Tous les modes plus pentatonique, mineur harmonique et mélodique en entier",
@@ -1918,7 +1947,8 @@ registerColocatedPhrases({
     tr: "Tüm kilise modları ile pentatonik, armonik ve melodik minörü baştan sona çal",
     ar: "جميع الأنماط بالإضافة إلى الخماسي والصغير التوافقي واللحني كاملة",
     sv: "Spela alla kyrkotonarter plus pentatonik samt harmonisk och melodisk moll",
-    no: "Spill alle kirketonearter samt pentatonikk, harmonisk & melodisk moll"
+    no: "Spill alle kirketonearter samt pentatonikk, harmonisk & melodisk moll",
+    nl: "Speel alle kerktoonladders plus pentatonisch, harmonisch & melodisch mineur"
   },
   "Antwort prüfen": {
     fr: "Vérifier",
@@ -2476,6 +2506,7 @@ registerColocatedPhrases({
     tr: "Artık",
     ar: "زائد",
     sv: "Överstigande",
-    no: "Forstørret"
+    no: "Forstørret",
+    nl: "Overmatig"
   }
 });

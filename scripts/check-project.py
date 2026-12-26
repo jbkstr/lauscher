@@ -414,6 +414,19 @@ for (const lang of langs) {
   }
 }
 
+// Texte, die ein Sprachpaket kennt und die App nutzt, müssen in allen Paketen stehen. Fängt Schlüssel,
+// die erst zur Laufzeit an tr() gehen (z. B. titleDe/titleEn) und sonst still auf Englisch zurückfallen.
+const appSource = appScripts.map(rel => fs.readFileSync(path.join(root, rel), "utf8")).join("\n");
+const phraseKeys = new Set(langs.flatMap(lang => Object.keys(TRANSLATIONS_BY_LANG[lang] || {})));
+const usedPhraseKeys = [...phraseKeys].filter(key => appSource.includes(JSON.stringify(key)));
+for (const lang of langs) {
+  const dict = TRANSLATIONS_BY_LANG[lang] || {};
+  const missing = usedPhraseKeys.filter(key => !Object.prototype.hasOwnProperty.call(dict, key));
+  if (missing.length > 0) {
+    pushLangIssue(lang, `Genutzte Texte ohne ${lang}-Übersetzung (${missing.length}): ${missing.slice(0, 4).map(s => JSON.stringify(s)).join(", ")}${missing.length > 4 ? " …" : ""}`);
+  }
+}
+
 process.stdout.write(JSON.stringify(report));
 """
 

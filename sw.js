@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.63.0-beta-b82-078b662a4124";
+const CACHE_NAME = "lauscher-0.63.0-beta-b82-0997f293ede8";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -242,7 +242,7 @@ const PRECACHE_KEYS = {
   "./js/tutorial.js": "./js/tutorial.js?h=98e6bad17f3c",
   "./js/profile.js": "./js/profile.js?h=606848315258",
   "./app.js": "./app.js?h=e3cf4fa002a5",
-  "./js/warmup.js": "./js/warmup.js?h=c0c0a315dd01",
+  "./js/warmup.js": "./js/warmup.js?h=31c434d89685",
   "./js/metronome.js": "./js/metronome.js?h=abef6754cca4",
   "./js/tuner.js": "./js/tuner.js?h=3e42dabafee4",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=4b4c251524ed",
@@ -311,7 +311,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=976332303c0c",
   "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=45b42a8c9881",
   "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=1bb08bc24f85",
-  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=0780d4aa326a",
+  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=5fd167621715",
   "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=2743d02da53e",
   "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=a3e56036d13a",
   "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=2932bbdbd15a",
@@ -324,7 +324,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=daa4d8c7b10b",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=842b95adf18f",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=2c203bd7e604",
-  "./knowledge/dist/knowledge-nl.js": "./knowledge/dist/knowledge-nl.js?h=c00938c30965",
+  "./knowledge/dist/knowledge-nl.js": "./knowledge/dist/knowledge-nl.js?h=d44925a30242",
   "./knowledge/dist/knowledge-no.js": "./knowledge/dist/knowledge-no.js?h=47cbb93df5cb",
   "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=5abaa839429b",
   "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=77ea2808e59e",
