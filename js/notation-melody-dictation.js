@@ -1595,6 +1595,7 @@ function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, 
           if (audioEngine.playbackId !== currentId) return;
           audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
             atTime: startsAt + ms / 1000,
+            phrase: sequencePhrasing("melody", i, spans.length, startPulse),
             legato: "melody",
             velocity
           });
@@ -1613,6 +1614,7 @@ function scheduleMelodyDictationBars(plan, targetSpanBars, beats, ticksPerBeat, 
           if (audioEngine.playbackId !== currentId) return;
           audioEngine.playStep([sp.noteName], durPulse * beatMs / 1000 * 0.94, null, "melody-note", {
             atTime: startsAt + ms / 1000,
+            phrase: sequencePhrasing("melody", i, spans.length, startPulse),
             legato: "melody",
             velocity: i === 0 ? 0.94 : 0.84
           });
@@ -1632,6 +1634,7 @@ function scheduleMelodyDictationIntroCadence(cadenceBars, beatMs, base, currentI
       if (audioEngine.playbackId !== currentId) return;
       audioEngine.playStep(bar.notes, chordSec, bar.bass, "cadence", {
         atTime: base + ms / 1000,
+        phrase: sequencePhrasing("cadence", idx, cadenceBars.length),
         legato: "chord"
       });
     }, Math.max(0, ms - 110));

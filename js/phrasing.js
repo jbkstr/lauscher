@@ -77,10 +77,57 @@ function intervalLevelDb(inst, pair, index, sustained) {
   return reference + Math.max(-5, Math.min(4, goal - diff));
 }
 
+// Alle Zeiten bleiben relativ zum ursprünglichen Raster. Ein vorgezogener
+// Schritt verschiebt also weder den nächsten Takt noch die nächste Schleife.
+function sequencePhrasing(kind, index, count, beat) {
+  return { kind, index, count, beat };
+}
+
+function sequenceGesture(phrase, duration) {
+  const { kind, index, count, beat } = phrase;
+  const last = index === count - 1;
+  const pos = count > 1 ? index / (count - 1) : 0;
+  const short = duration < .46;
+  const shape = last ? "land" : short ? "quick" : "arch";
+  if (kind === "cadence" && count > 1) {
+    // Zur vorletzten Harmonie hinspielen, vor dem Ruhepunkt Luft lassen.
+    const drive = index > 0 && index === count - 2;
+    const push = index / Math.max(1, count - 2);
+    return {
+      index, shape: last ? "land" : drive ? "drive" : index ? "arch" : "lead",
+      db: last ? -2.35 : -1.5 + 3.4 * push,
+      delay: last ? Math.min(.082, duration * .055) : -Math.min(.04, duration * .045) * push,
+      gate: drive ? 1.06 : 1
+    };
+  }
+  if (kind === "scale" || kind === "arpeggio") {
+    const arc = Math.sin(Math.PI * pos);
+    const step = Math.min(.04, duration * .095);
+    return {
+      index, shape: last ? "land" : "quick", db: -1.7 + 3.25 * arc,
+      delay: last ? step : step * (.55 * Math.sin(2 * Math.PI * pos) - .45 * arc),
+      gate: kind === "arpeggio" ? 1 : .97 + .08 * pos
+    };
+  }
+  // Im Diktat sind die Einsatzzeiten unveränderlich. Unbetonte Achtel
+  // leichter loslassen, den Klang auf dem Zielton tragen.
+  const weak = Number.isFinite(beat) && Math.abs(beat - Math.round(beat)) > .01;
+  const arc = Math.sin(Math.PI * pos);
+  return {
+    index, shape, db: last ? -1.25 : -.55 + 1.55 * arc - (weak ? 1.75 : 0),
+    delay: 0, gate: weak && short ? .87 : 1, melody: kind === "melody"
+  };
+}
+
 function planStepPhrasing(mode, duration, opts) {
   const phrase = opts?.phrase;
-  if (!EXPRESSIVE_PLAYBACK || phrase === false || opts?.exactVoices ||
+  if (!EXPRESSIVE_PLAYBACK || phrase === false ||
       opts?.staccato || Number.isFinite(opts?.releaseSec)) return null;
+  if (opts?.exactVoices) {
+    // Bei notierten Stimmen bleibt der Satz einschließlich Artikulation exakt.
+    if (phrase?.kind !== "score") return null;
+    return { shape: duration < .46 ? "quick" : "arch", db: 0, delay: 0, gate: 1, exact: true };
+  }
   if (phrase?.kind === "interval") {
     const { pair, index } = phrase;
     const up = pair[1] >= pair[0];
@@ -89,7 +136,11 @@ function planStepPhrasing(mode, duration, opts) {
       gate: index ? (up ? 1.11 : .93) : .91, db: 0 };
   }
   if (mode === "interval-harmonic") return { shape: "pair", gate: .93, delay: 0, db: 0 };
-  return null;
+  if (phrase) return sequenceGesture(phrase, duration);
+  // MIDI, Freies Spiel, Dynamikaufgaben und fertig arrangierte Antworten
+  // führen ihre eigene Anschlagsstärke und Artikulation.
+  if (Number.isFinite(opts?.velocity) || !["interval", "chord", "cadence", "melody-note"].includes(mode)) return null;
+  return { shape: duration < .46 ? "quick" : "arch", db: 0, delay: 0, gate: 1 };
 }
 
 /** Eigener Zufallsstrom pro Schritt: dieselben Finger und derselbe Versatz beim Wiederholen. */
@@ -107,18 +158,28 @@ function phraseEnvelope(inst, stem, plan, env, at, dur, velocity) {
   if (!plan || !profile || !inst.rawCtx?.createGain) return env;
   const { shape, pair, index } = plan;
   const { swell, attack, spread } = profile;
-  const result = { ...env, spreadMs: spread, random: phraseRandom(index, stem) };
+  // Kurze Akkorde nicht zum Arpeggio auseinanderziehen. Der gewählte
+  // Klavierklang behält seine eigene Breite relativ zum Profil „Natürlich“.
+  const tone = inst.getSoundProfile?.();
+  const width = tone ? spread * tone.spreadMs / PIANO_TONE_PROFILES.natural.spreadMs : spread;
+  const result = { ...env, spreadMs: Math.min(width, dur * 90), random: phraseRandom(index, stem) };
+  if (plan.exact) {
+    result.humanize = false;
+  } else if (plan.melody) {
+    // Keine abrupten Layerwechsel zwischen benachbarten Diktattönen.
+    result.dynamic = .64;
+  }
   if (pair) {
     // Dieselbe Anschlagsfarbe für beide Töne, auch bei sehr kräftigem Einsatz.
     result.dynamic = .64;
     result.humanize = false;
   }
-  if (swell) {
+  if (swell && !plan.exact) {
     result.attackSec ??= Math.min(dur * .22, dur > .53 ? attack : attack * .52);
     result.legatoOverlapSec = (inst.legatoOverlapSec || .04) + .026;
   }
-  const release = inst.getSoundProfile?.()?.releaseSec ?? inst.releaseSec;
-  if (release && !Number.isFinite(result.releaseSec)) {
+  const release = tone?.releaseSec ?? inst.releaseSec;
+  if (!plan.exact && release && !Number.isFinite(result.releaseSec)) {
     result.releaseSec = release * (shape === "land" ? 1.24 : shape === "quick" ? .58 : .75);
   }
 
@@ -126,9 +187,10 @@ function phraseEnvelope(inst, stem, plan, env, at, dur, velocity) {
   const curve = swell ? PHRASE_CURVES[shape] : [[0, 0], [.5, 0], [1, shape === "land" ? -1.6 : -.44]];
   // Kräftige, ausdrücklich gesetzte Anschläge nicht zusätzlich aufschaukeln.
   const headroom = Number.isFinite(velocity) ? Math.max(.25, Math.min(1, (1.1 - velocity) * 3)) : 1;
+  const depth = plan.exact ? .45 : 1;
   const gain = inst.rawCtx.createGain();
   curve.forEach(([fraction, db], i) => {
-    const total = level + db * (swell || 1);
+    const total = level + db * (swell || 1) * depth;
     const value = 10 ** ((total > 0 && !pair ? total * headroom : total) / 20);
     if (!i) gain.gain.setValueAtTime(value, at);
     else gain.gain.exponentialRampToValueAtTime(value, at + dur * fraction);

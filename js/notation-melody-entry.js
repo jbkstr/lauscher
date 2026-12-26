@@ -205,6 +205,7 @@ function playMelodyEntry({ ex, currentId = audioEngine.playbackId }) {
       if (!valid()) return;
       audioEngine.playStep([target.tones[i].noteName], duration * tickMs / 1000 * 0.94, null, "melody-note", {
         atTime: base + delay / 1000, legato: "melody",
+        phrase: sequencePhrasing("melody", i, ex.melodySlots.length, start / ex.ticksPerBeat),
         velocity: !i || ex.melodySlots[i - 1].bar !== bar ? 0.96 : 0.82
       });
     }, Math.max(0, delay - 70));

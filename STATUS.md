@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/ausdruck-uebungen` · Natürlicher Vortrag ohne neue Einstellung. Intervallkurven und Pegelabgleich anhand der Instrumentenaufnahmen eingebaut. Offen sind die übrigen Übungen, Wissensbeispiele und die abschließende Hör- und Funktionsprüfung.
+- `codex/ausdruck-uebungen` · Natürlicher Vortrag ohne neue Einstellung. Pegelabgleich für Intervalle, Phrasierung für Akkorde, Tonleitern, Kadenzen, Diktate und Wissensbeispiele eingebaut. Offen sind Audio-Audit, Abschlussprüfung und nativer Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -94,6 +94,11 @@ module.exports = (t) => {
       assert.equal(steps[0].args[3], "interval");
       assert.equal(steps[1].args[3], "interval");
       assert.equal(steps[2].args[3], "interval-harmonic");
+      const pair = [ex.targetItem.refNote, ex.targetItem.targetNote].map(getLex("EarLabSampledInstrument").noteToMidi);
+      for (const i of [0, 1]) {
+        assert.deepEqual([...steps[i].args[4].phrase.pair], pair);
+        assert.equal(steps[i].args[4].phrase.index, i);
+      }
       const at0 = steps[0].args[4].atTime;
       const at1 = steps[1].args[4].atTime;
       const at2 = steps[2].args[4].atTime;

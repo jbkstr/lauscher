@@ -3529,8 +3529,8 @@ class AudioEngine {
     let shapedProfile = SAMPLED_STYLE_PROFILES[style] || null;
     const baseStyle = shapedProfile ? shapedProfile.base : style;
     const demoSampler = this.demoSamplers[baseStyle] || (baseStyle === "piano" ? this.demoPiano : null);
+    const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
     if (!demoSampler) {
-      const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
       if (stemKey) this.prioritizeStemDecode(stemKey);
       // Der Ersatzklang gäbe dem abgedämpften Schlag eine klare Tonhöhe – daher kurzer, ungestimmter perkussiver Impuls
       if (shapedProfile?.samplesOnly) {
@@ -3621,6 +3621,20 @@ class AudioEngine {
       const entry = { demoSampler, stopChain: chain?.stopChain || null };
       this.activeDemoNodes.push(entry);
 
+      // Nur musikalische Beispiele. Zeit, Hüllkurve und Effekte der
+      // Spieltechnik-, Vergleichs- und Referenzklänge bleiben unverändert.
+      const phraseDemo = EXPRESSIVE_PLAYBACK && !isStaccato && (articulation === "auto" || isMonoLegato)
+        && !style.startsWith("fx-") && !style.startsWith("guitar-")
+        && !shapedProfile?.wah && (!isSeq || arpeggioStepMs >= 90)
+        && (!envOverride || envOverride.phrase || (!Number.isFinite(envOverride.atTime)
+          && !envOverride.pitch && !envOverride.attackSec && !envOverride.releaseSec && envOverride.phrase !== false));
+      const demoEnv = (env, index, at, duration) => {
+        if (!phraseDemo) return env;
+        const phrase = envOverride?.phrase || (isSeq ? sequencePhrasing("example", index, samplerNotes.length) : null);
+        const plan = planStepPhrasing("interval", duration, { phrase });
+        return phraseEnvelope(demoSampler, stemKey, plan, env, at, duration, vel);
+      };
+
       if (isSeq) {
         samplerNotes.forEach((n, idx) => {
           const isLast = idx === samplerNotes.length - 1;
@@ -3639,10 +3653,10 @@ class AudioEngine {
               noteEnv.releaseSec = Math.min(0.16, stepSec * 0.42);
             }
           }
-          demoSampler.triggerAttackRelease(n, noteDur, tNote, vel, noteEnv);
+          demoSampler.triggerAttackRelease(n, noteDur, tNote, vel, demoEnv(noteEnv, idx, tNote, noteDur));
         });
       } else {
-        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, baseEnv);
+        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, demoEnv(baseEnv, 0, baseAt, stepDur));
       }
 
       setTimeout(() => {
@@ -4536,8 +4550,9 @@ class AudioEngine {
     }
 
     if (hasBass) {
-      const bassEnv = legatoMode ? { legatoGroup: legatoMode } : null;
       const bassOffset = sampleEnsembleOffsetSec("bass");
+      const bassEnv = phraseEnvelope(this.bass, "bass", phrasing, legatoMode ? { legatoGroup: legatoMode } : null,
+        at + bassOffset, dur, timingOpts?.velocity);
       this.bass.triggerAttackRelease(bassNote, dur, at + bassOffset, 0.95 * velScale, bassEnv);
     }
   }

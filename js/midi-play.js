@@ -351,10 +351,10 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
 
   if (ex.type === "midi-interval") {
     const notes = [midiToNote(task.rootMidi), midiToNote(task.targetMidi)];
-    audioEngine.playStep([notes[0]], 0.55, null, "interval", { velocity: 0.75 });
+    audioEngine.playStep([notes[0]], 0.55, null, "interval", intervalNoteOptions(notes[0], notes[1], 0));
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
-      audioEngine.playStep([notes[1]], 0.9, null, "interval", { velocity: 0.82 });
+      audioEngine.playStep([notes[1]], 0.9, null, "interval", intervalNoteOptions(notes[0], notes[1], 1));
     }, 520);
   } else if (ex.type === "midi-chord") {
     const notes = task.targetMidis.map(m => midiToNote(m));
@@ -364,7 +364,7 @@ function playMidiPlaySolution(ex = state?.currentExercise) {
     task.scaleMidis.forEach((m, idx) => {
       const fire = () => {
         if (audioEngine.playbackId !== playId || state.currentExercise !== ex || state.currentView !== "exercise") return;
-        audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76 });
+        audioEngine.playStep([midiToNote(m)], 0.35, null, "interval", { velocity: 0.76, phrase: sequencePhrasing("scale", idx, task.scaleMidis.length) });
       };
       if (idx === 0) fire();
       else audioEngine.registerTimer(fire, idx * stepMs);

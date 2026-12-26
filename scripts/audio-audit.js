@@ -120,6 +120,20 @@ window.audit = (() => {
           add(`note-${k}-${layer}-${m}`, 2.8, e => step(e, m, 0.1, 1.15, { velocity }), { mix });
         }
       }
+      if (k !== "bass") {
+        // Gleiche vier Tonpaare wie im Hörvergleich. Die echten Aufnahmen
+        // und den gesamten Signalweg einschließlich Raum und Limiter prüfen.
+        add("interval-balance-" + k, 10.6, (e, later) => {
+          const timing = getMelodicIntervalTiming(76);
+          [["C4", "E4"], ["D4", "A4"], ["C5", "G4"], ["A4", "F#4"]].forEach((pair, i) => {
+            pair.forEach((note, j) => {
+              const at = .16 + i * 2.52 + j * timing.stepMs / 1000;
+              later(at - .085, () => e.playStep([note], j ? timing.note2DurSec : timing.note1DurSec,
+                null, "interval", intervalNoteOptions(pair[0], pair[1], j, at)));
+            });
+          });
+        }, { mix });
+      }
       add("phrase-" + k, 7.3, e => {
         [mid-12,mid,mid+12].forEach((m,i) => step(e, m, 0.1+i, 0.72));
         [0,2,4,5,7,9,11,12].forEach((n,i) => step(e, mid+n, 3.2+i*0.22, 0.24, { legato: true }));
@@ -136,6 +150,21 @@ window.audit = (() => {
         chords.forEach((c,i) => e.playStep(c.notes, 0.78, c.bass, "cadence", {atTime: 3+i*0.78}));
       }, { profile });
     }
+    add("phrased-cadence", 7.6, (e, later) => {
+      const t = getCadenceStepTiming(84, "4/4");
+      chords.forEach((c, i) => {
+        const atTime = .15 + i * t.stepMs / 1000;
+        later(atTime - .09, () => e.playStep(c.notes, i === 3 ? t.finalDurSec : t.stepDurSec, c.bass,
+          "cadence", { atTime, phrase: sequencePhrasing("cadence", i, chords.length) }));
+      });
+    }, { mix: all });
+    add("phrased-dictation", 5.2, e => {
+      const notes = ["D4", "F4", "E4", "A4", "G4", "F4", "E4", "D4"];
+      notes.forEach((note, i) => e.playStep([note], i === 7 ? 1 : .4, null, "melody-note", {
+        atTime: .15 + i * .4, legato: "melody", velocity: i % 2 ? .84 : .98,
+        phrase: sequencePhrasing("melody", i, notes.length, i / 2)
+      }));
+    }, { mix: { piano: .7, strings: .6 } });
     add("bass-groove", 4, e => e.playInstrumentSample("ebass", ["E1","E1","G1","A1","B1","E2"], 0.65, 260, 1, { articulation:"legato" }));
     add("interval-drone", 4.5, e => e.playDroneIntervalCue(["C3","C4"],["E4"],{delayMs:1100}));
     for (const key of ["early","exact","late","swing","poly32"]) {
@@ -295,6 +324,20 @@ window.audit = (() => {
         if (peak > 1e-6) error = "Ton trotz Stummschaltung";
       } else if (first === null) error = "Stille";
       if (name === "sing-degree" && !hasSignal(0.1,0.3)) error = "Kadenzanfang fehlt";
+      if (name.startsWith("interval-balance-")) {
+        const windowSec = /piano|guitar/.test(name) ? .45 : .65;
+        const energy = at => {
+          let sum = 0;
+          const from = 2 * Math.round(at * sr);
+          for (let i = from; i < from + 2 * Math.round(windowSec * sr); i++) sum += pcm[i] ** 2;
+          return sum;
+        };
+        for (let j = 0; j < 4; j++) {
+          const at = .16 + 2.52 * j;
+          const change = 10 * Math.log10(energy(at + (j < 2 ? .823 : .836)) / energy(at));
+          if (!Number.isFinite(change) || Math.abs(change) > 3) error = "Tonpaar " + (j + 1) + ": " + change.toFixed(2) + " dB";
+        }
+      }
       if (name.startsWith("tremolo") && !hasSignal(0,0.12)) error = "Erster Einsatz fehlt";
       // Zwischen 0,9 und 1,3 s darf der Hall ausklingen. Neue Bogenstriche liegen hier deutlich über −60 dBFS.
       if (name === "tremolo-stop" && pcm.subarray(Math.round(1.8*sr),Math.round(2.6*sr)).some(x => Math.abs(x)>0.001)) error = "Noten nach Stopp";

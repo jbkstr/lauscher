@@ -79,4 +79,63 @@ module.exports = t => {
       assert.equal(a.env.outputNode, b.env.outputNode);
     }
   });
+
+  t.test("Kadenzen und Tonleitern ziehen zum Ziel, der Puls driftet nicht", () => {
+    for (const kind of ["cadence", "scale", "arpeggio"]) {
+      const { engine, calls } = capture("piano");
+      const count = kind === "cadence" ? 4 : 8;
+      for (let i = 0; i < count; i++) {
+        const opts = { atTime: 2 + i * .4, phrase: sb.sequencePhrasing(kind, i, count) };
+        engine.playStep(["C4", "E4", "G4"], .42, null, "cadence", opts);
+      }
+      assert.equal(calls[0].at, 2);
+      assert.ok(calls.at(-2).at < 2 + (count - 2) * .4);
+      assert.ok(calls.at(-1).at > 2 + (count - 1) * .4);
+      assert.ok(calls.every(({ at }, i) => Math.abs(at - (2 + i * .4)) < .05));
+      assert.ok(calls.at(-2).points[0][0] > calls.at(-1).points[0][0]);
+      const first = calls[0].env.random();
+      assert.equal(first, sb.phraseRandom(0, "piano")());
+      assert.notEqual(first, calls[1].env.random());
+    }
+  });
+
+  t.test("Melodiediktat: feste Einsätze, leichtere Achtel und begrenzte Akzente bei hoher Velocity", () => {
+    const { engine, calls } = capture("strings");
+    for (const velocity of [.7, 1]) {
+      for (let i = 0; i < 4; i++) {
+        engine.playStep(["D4"], .35, null, "melody-note", {
+          atTime: 2 + i * .34, velocity, phrase: sb.sequencePhrasing("melody", i, 4, i / 2)
+        });
+      }
+    }
+    calls.forEach(({ at, env }, i) => {
+      assert.equal(at, 2 + (i % 4) * .34);
+      assert.equal(env.dynamic, .64);
+    });
+    assert.ok(calls[1].dur < calls[0].dur);
+    const peak = i => Math.max(...calls[i].points.map(([value]) => value));
+    assert.ok(peak(6) < peak(2));
+    assert.ok(peak(6) < 1.1);
+  });
+
+  t.test("Notierter Satz behält Stimmen, Dauer und Einsatz, Vergleichsklänge behalten ihre Vorgaben", () => {
+    const { engine, calls } = capture("strings");
+    const notes = ["D4", "F4"];
+    const opts = { atTime: 2, velocity: .98, exactVoices: true, phrase: { kind: "score" } };
+    engine.playStep(notes, .73, null, "melody-note", opts);
+    assert.deepEqual([...calls[0].notes], notes);
+    assert.equal(calls[0].at, 2);
+    assert.equal(calls[0].dur, .73);
+    assert.equal(calls[0].env.dynamic, .98);
+    assert.equal(calls[0].env.humanize, false);
+    assert.equal(calls[0].env.attackSec, undefined);
+    for (const [mode, settings] of [
+      ["success-echo", {}], ["encore", {}], ["melody-note", { velocity: .97 }],
+      ["interval", { velocity: .2 }], ["cadence", { releaseSec: .2 }],
+      ["interval", { phrase: false }], ["melody-note", { ...opts, staccato: true }]
+    ]) {
+      engine.playStep(notes, .73, null, mode, settings);
+      assert.equal(calls.at(-1).points, undefined);
+    }
+  });
 };
