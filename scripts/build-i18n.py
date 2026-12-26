@@ -99,20 +99,16 @@ const sandbox = {
       }
     }
   },
-  registerColocatedQuotes(list) {
-    if (!Array.isArray(list)) return;
-    for (const item of list) {
-      if (!item || typeof item !== "object") continue;
-      const weight = Number(item.weight) > 0 ? Number(item.weight) : 1;
-      for (const [lang, q] of Object.entries(item)) {
-        if (lang === "weight" || !q || typeof q !== "object") continue;
-        const p = ensurePack(lang);
-        if (!p) continue;
-        if (lang === "de" && weight !== 1) {
-          p.quotes.push({ ...q, weight });
-        } else {
-          p.quotes.push(q);
-        }
+  registerColocatedQuotes(entries) {
+    for (const [id, item] of Object.entries(entries)) {
+      if (!item.badge) continue;
+      const label = entries[item.badge];
+      if (!label || label.badge) throw new Error("Unbekannte Rubrik: " + item.badge);
+      for (const lang of langs) {
+        // Lücken behalten ihren Platz. Im Dev-Modus greift der englische Ersatz pro Gedanke.
+        const q = item[lang] && label[lang] ? { cat: label[lang], text: item[lang] } : null;
+        if (lang === "de" && q) Object.assign(q, { id, badge: item.badge, modes: item.modes });
+        packs[lang].quotes.push(q);
       }
     }
   },

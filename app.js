@@ -360,7 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProfileAccountView();
   populateMixCreatorControls();
 
-  pickRandomQuote();
   state.updateQuickStartLabel();
   if (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded()) {
     renderKnowledgeHub();
@@ -652,11 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
     performFullAppReset();
   });
 
-  const triggerHeroQuoteRefresh = () => {
-    pickRandomQuote();
-    const tapMood = Math.random() < 0.25 ? "happy" : "idle";
-    rotateMascotSlot("heroMascotSvg", tapMood, { slot: "hero", forceRotate: true });
-  };
+  const triggerHeroQuoteRefresh = () => state.updateQuickStartLabel({ nextQuote: true });
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
 

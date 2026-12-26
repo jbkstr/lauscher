@@ -7,14 +7,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (3173 Zeilen)
+## `css/base-nav-views.css` (3185 Zeilen)
 
 - `L2–40` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
 - `L41–415` TOP APP BAR
-- `L416–1519` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1520–1817` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L1818–2552` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L2553–3173` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+- `L416–1531` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1532–1829` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1830–2564` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2565–3185` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
 
 ## `css/exercise-stage.css` (1738 Zeilen)
 
@@ -63,20 +63,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2743–3009` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3010–4261` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6400 Zeilen)
+## `css/input-landscape-tools.css` (6390 Zeilen)
 
 - `L2–390` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L391–818` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
 - `L819–942` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
 - `L943–2129` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
-- `L2130–3612` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L3613–4014` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L4015–4168` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L4169–5035` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L5036–5618` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5619–5931` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L5932–6226` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L6227–6400` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L2130–3602` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+- `L3603–4004` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L4005–4158` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L4159–5025` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L5026–5608` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5609–5921` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L5922–6216` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L6217–6390` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
 ## `css/account-categories-hubs.css` (6123 Zeilen)
 
@@ -114,11 +114,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–369` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5151 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5165 Zeilen) – Views, Modals & Haupt-Container
 
-- **Views:** `#viewHome` (L604), `#viewCategory` (L871), `#viewPaths` (L878), `#viewPathDetail` (L881), `#viewCategoryHelp` (L888), `#viewExamSetup` (L895), `#viewTools` (L902), `#viewKnowledge` (L1051), `#viewKnowledgeDetail` (L1500), `#viewSpace` (L1507), `#viewExercise` (L1732), `#viewExamResult` (L2016), `#viewWarmup` (L2023), `#viewMetronome` (L2124), `#viewTuner` (L2259), `#viewFreeplay` (L2347), `#viewFretboard` (L2449), `#viewCircle` (L2627), `#viewCapo` (L2634), `#viewNashville` (L2641), `#viewDrone` (L2662), `#viewTranspose` (L2761), `#viewPianoGuide` (L2768)
-- **Modals:** `#exerciseTutorialBackdrop` (L1994), `#mixerBackdrop` (L2985), `#settingsBackdrop` (L3135), `#breakReminderBackdrop` (L4050), `#themeUnlockBackdrop` (L4067), `#homeworkShareBackdrop` (L4086), `#homeworkStartBackdrop` (L4130), `#settingsReceiveBackdrop` (L4154), `#whySoundBackdrop` (L4178), `#hearingComparisonBackdrop` (L4197), `#dailyRoundBackdrop` (L4238), `#explorerPinBackdrop` (L4314), `#accountSheetBackdrop` (L4354), `#profileImportBackdrop` (L4637), `#aboutBackdrop` (L4689)
-- **Kern-Anker:** `#startupSplash` (L151), `#welcomeOnboarding` (L190), `#exerciseModuleCard` (L1759), `#bottomNav` (L2915), `#a11yAnnouncer` (L4983)
+- **Views:** `#viewHome` (L604), `#viewCategory` (L885), `#viewPaths` (L892), `#viewPathDetail` (L895), `#viewCategoryHelp` (L902), `#viewExamSetup` (L909), `#viewTools` (L916), `#viewKnowledge` (L1065), `#viewKnowledgeDetail` (L1514), `#viewSpace` (L1521), `#viewExercise` (L1746), `#viewExamResult` (L2030), `#viewWarmup` (L2037), `#viewMetronome` (L2138), `#viewTuner` (L2273), `#viewFreeplay` (L2361), `#viewFretboard` (L2463), `#viewCircle` (L2641), `#viewCapo` (L2648), `#viewNashville` (L2655), `#viewDrone` (L2676), `#viewTranspose` (L2775), `#viewPianoGuide` (L2782)
+- **Modals:** `#exerciseTutorialBackdrop` (L2008), `#mixerBackdrop` (L2999), `#settingsBackdrop` (L3149), `#breakReminderBackdrop` (L4064), `#themeUnlockBackdrop` (L4081), `#homeworkShareBackdrop` (L4100), `#homeworkStartBackdrop` (L4144), `#settingsReceiveBackdrop` (L4168), `#whySoundBackdrop` (L4192), `#hearingComparisonBackdrop` (L4211), `#dailyRoundBackdrop` (L4252), `#explorerPinBackdrop` (L4328), `#accountSheetBackdrop` (L4368), `#profileImportBackdrop` (L4651), `#aboutBackdrop` (L4703)
+- **Kern-Anker:** `#startupSplash` (L151), `#welcomeOnboarding` (L190), `#exerciseModuleCard` (L1773), `#bottomNav` (L2929), `#a11yAnnouncer` (L4997)
 - **Skript-Ladeliste:** ab `L163` (147 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
@@ -126,19 +126,19 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/mascot-fx.js`** (481 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L456), `getMascotFxAnchor` (L460), `renderMascotFx` (L465), `renderSplashMascotFx` (L470), `playMascotFxResonance` (L475), `playMascotFxNod` (L479)
 - **`js/icons.js`** (385 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L350), `hydrateLauscherIcons` (L360)
 - **`audio.js`** (5478 Z.): `triRand01` (L19), `safeStopAudioNode` (L27), `buildPitchCurve` (L135), `buildNativeReverbIR` (L241), `buildLoopedPinkNoiseBuffer` (L299), `buildWhiteNoiseBuffer` (L344), `startSamplePackBundleLoading` (L5431)
-- **`i18n.js`** (926 Z.): `registerLanguageBundle` (L192), `registerColocatedStatic` (L229), `registerColocatedQuotes` (L248), `registerColocatedTables` (L271), `registerColocatedPhrases` (L292), `applyFrenchTypography` (L313), `applyFrenchTypographyDeep` (L327)
+- **`i18n.js`** (918 Z.): `registerLanguageBundle` (L192), `registerColocatedStatic` (L229), `registerColocatedQuotes` (L245), `registerColocatedTables` (L263), `registerColocatedPhrases` (L284), `applyFrenchTypography` (L305), `applyFrenchTypographyDeep` (L319)
 - **`knowledge.js`** (2109 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L193)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
-- **`legal.js`** (870 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L857)
+- **`legal.js`** (872 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L859)
 - **`js/music-utils.js`** (221 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `pickRootLetter` (L165), `pickRootLetterForTones` (L174)
-- **`js/themes-mascot.js`** (1675 Z.): `loadMascotMetalBundle` (L82), `loadMascotMetalHdBundle` (L132), `loadMascotHdBundle` (L161), `pickNextMascotVariantIndex` (L211), `startMascotAmbientRotation` (L348), `renderSplashMascotInto` (L391), `pickReadableInk` (L785)
+- **`js/themes-mascot.js`** (1685 Z.): `loadMascotMetalBundle` (L82), `loadMascotMetalHdBundle` (L132), `loadMascotHdBundle` (L161), `pickNextMascotVariantIndex` (L211), `startMascotAmbientRotation` (L361), `renderSplashMascotInto` (L401), `pickReadableInk` (L795)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
 - **`js/catalogs.js`** (3540 Z.): `startsExerciseSilently` (L602), `getExerciseModeSpec` (L607), `registerExerciseMode` (L639), `getExerciseModeHandlers` (L666), `getExerciseModeHandler` (L673), `getExerciseModeLevelLabel` (L687), `getExerciseModeLevelSettingKey` (L709)
 - **`js/achievements.js`** (1803 Z.): `pickAchievementLang` (L642), `playBonusThemeJingle` (L936), `openBonusThemeUnlockModal` (L947), `applyRevealedBonusTheme` (L975), `initBonusThemeUnlockModal` (L986), `evaluateAchievementUnlocks` (L1007), `syncRetroactiveAchievements` (L1139)
 - **`js/practice-stats.js`** (310 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L223), `renderWelcomeStatsStep` (L233), `renderPracticeStatsNotice` (L252), `openPracticeStatsSettings` (L273), `initPracticeStats` (L282)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
-- **`js/state.js`** (1828 Z.): `syncColorVisionSettingsRow` (L896), `applyThemeAndAppearance` (L908), `syncLanguageControls` (L1051), `syncAutoNextControls` (L1238), `syncAnswerSoundToggleUI` (L1277), `applyPracticeProgressToSettings` (L1347), `switchMixerTab` (L1430)
+- **`js/state.js`** (1832 Z.): `syncColorVisionSettingsRow` (L901), `applyThemeAndAppearance` (L913), `syncLanguageControls` (L1056), `syncAutoNextControls` (L1242), `syncAnswerSoundToggleUI` (L1281), `applyPracticeProgressToSettings` (L1351), `switchMixerTab` (L1434)
 - **`js/notation.js`** (2899 Z.): `pickRandomNotationNoteItem` (L400), `buildNotationNoteGlyph` (L541), `buildNotationGrandStaffSVG` (L626), `buildNotationNoteLabelSVG` (L728), `buildNotationStaffSVG` (L738), `buildNotationMiniStaffSVG` (L882), `buildNotationKnowledgeStaffSVG` (L924)
 - **`js/notation-theory.js`** (186 Z.): `notationTheoryTitle` (L4), `notationTheoryHint` (L11), `notationTheoryPrompt` (L20), `notationTheoryLevelLabel` (L27), `notationKeyTonic` (L44), `notationKeyLabel` (L52), `buildNotationTheorySVG` (L170)
 - **`js/modulation.js`** (98 Z.): `modulationRelationName` (L9), `modulationLevelLabel` (L15), `modulationDestination` (L23), `modulationChoice` (L29), `modulationChords` (L36), `generateModulation` (L51), `playModulationExample` (L70)
@@ -146,7 +146,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/interval-help.js`** (1253 Z.): `syncIntervalHelpSettingsUI` (L69), `syncIntervalHelpChipUI` (L258), `buildIntervalAnchorMarkerSvgMarkup` (L293), `buildIntervalArcSvgMarkup` (L306), `buildIntervalMiniKeyboardSVG` (L346), `buildIntervalMiniFretboardSVG` (L522), `renderStageIntervalVisual` (L658)
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1352 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
-- **`js/navigation.js`** (2694 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L71), `openAboutHelp` (L109), `closeAboutHelp` (L121), `closeAboutSubPane` (L129), `openAboutLegal` (L186), `closeAboutLegal` (L250)
+- **`js/navigation.js`** (2654 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L71), `openAboutHelp` (L109), `closeAboutHelp` (L121), `closeAboutSubPane` (L129), `openAboutLegal` (L186), `closeAboutLegal` (L250)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3551 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L458), `renderKnowledgeHub` (L483), `renderKnowledgeRefIntervals` (L618), `renderKnowledgeRefChords` (L702), `renderKnowledgeRefCadences` (L747), `renderKnowledgeRefPhysics` (L811)
 - **`js/rhythm-wheel.js`** (844 Z.): `getRhythmWheelCurrentLang` (L200), `getRhythmWheelDefaultLabelMode` (L205), `buildRhythmWheelNotationSvg` (L237), `renderRhythmWheelSvg` (L376), `renderRhythmWheelInfoStrip` (L493), `startRhythmWheel` (L666), `stopRhythmWheel` (L701)
@@ -187,8 +187,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-place.js`** (745 Z.): `buildTabPlaceExercise` (L111), `generateTabPlaceExercise` (L131), `renderTabPlaceAnswer` (L294), `syncTabPlaceFoot` (L319), `renderTabPlaceStage` (L348), `renderTabPlaceExercise` (L362), `playTabPlaceBeats` (L385)
 - **`js/tab-dictation.js`** (696 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L227), `syncTabDictationSheet` (L274), `renderTabDictationAnswer` (L306), `syncTabDictationFoot` (L331), `renderTabDictationStage` (L368)
 - **`js/tutorial.js`** (3251 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L671), `renderTutorialCardActions` (L717), `syncExerciseDemoButtonUI` (L807), `stopExerciseTutorial` (L815), `openExerciseTutorialIntro` (L918)
-- **`js/profile.js`** (4199 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L178), `openQuickMixSettingsFromHome` (L292), `renderHomeQuickMixBar` (L299), `syncHomeQuickMixToggle` (L421), `syncHomeFocusHighlights` (L448)
-- **`app.js`** (2036 Z.): `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L71), `showPendingPwaUpdatedNotice` (L93), `initPwaServiceWorker` (L136), `initKeyboardFocusVisibility` (L232), `disarmAudioUnlockListeners` (L268), `handleAudioSessionInterrupted` (L300)
+- **`js/profile.js`** (4193 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L178), `openQuickMixSettingsFromHome` (L292), `renderHomeQuickMixBar` (L299), `syncHomeQuickMixToggle` (L421), `syncHomeFocusHighlights` (L448)
+- **`app.js`** (2031 Z.): `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L71), `showPendingPwaUpdatedNotice` (L93), `initPwaServiceWorker` (L136), `initKeyboardFocusVisibility` (L232), `disarmAudioUnlockListeners` (L268), `handleAudioSessionInterrupted` (L300)
 - **`js/warmup.js`** (2002 Z.): `syncWarmupBreathLegendActive` (L780), `renderWarmupBreathLegend` (L788), `stopWarmupBreathPhaseTimer` (L868), `startWarmupBreathPhaseTimer` (L875), `stopWarmupSirenAnimation` (L895), `renderWarmupSirenStage` (L918), `startWarmupSirenAnimation` (L975)
 - **`js/metronome.js`** (1061 Z.): `syncMetronomeTransportUI` (L103), `startMetronome` (L312), `stopMetronome` (L343), `openMetronomeBpmEditor` (L368), `closeMetronomeBpmEditor` (L379), `renderMetronomeBpmUI` (L450), `handleMetronomeTap` (L508)
 - **`js/tuner.js`** (2569 Z.): `applyTunerBandpass` (L162), `buildTunerGauge` (L775), `renderTunerBadges` (L1107), `renderTunerReadout` (L1142), `renderTunerStrings` (L1203), `renderTunerContextRow` (L1233), `syncTunerDisplayModeUI` (L1274)

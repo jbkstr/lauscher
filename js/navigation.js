@@ -2588,107 +2588,67 @@ function getProfileUserName(shortForStage = false) {
   return raw;
 }
 
-function formatHeroQuoteWithProfileName(quoteText, quoteIndex) {
-  const text = String(quoteText || "");
-  const name = getProfileUserName(true);
-  if (!text || !name || !(quoteIndex >= 0)) return text;
-  const step = Number(state.quotePersonalizeStep || 0);
-  // Hin und wieder (etwa jeder zweite bis dritte Spruch) den Nutzer direkt mit Namen ansprechen
-  const shouldPersonalize = step > 0 ? (step % 2 === 1) : (quoteIndex % 2 === 0);
-  if (!shouldPersonalize) return text;
-
-  const rawQuote = LAUSCHEBAER_QUOTES[quoteIndex];
-  const rawCat = rawQuote?.cat || "";
-  if (rawCat === "Wusstest du?") {
-    return `${tf("{name}, wusstest du schon?", "{name}, did you know?", { name })} ${text}`;
-  }
-  if (rawCat === "Praxis-Tipp") {
-    return `${tf("Tipp für dich, {name}:", "Tip for you, {name}:", { name })} ${text}`;
-  }
-  if (rawCat === "Mutmacher" || rawCat === "Hinweis") {
-    return `${tf("{name}, denk dran:", "{name}, remember:", { name })} ${text}`;
-  }
-  if (quoteIndex % 3 === 0) {
-    return `${tf("Für dein Ohr, {name}:", "For your ear, {name}:", { name })} ${text}`;
-  }
-  return `${tf("Hey {name}:", "Hey {name}:", { name })} ${text}`;
+// Die Bubble folgt demselben Ziel wie der Hauptknopf. Kein Rückschluss aus
+// Fehlern, Übetagen oder Namen. Die Auswahl lebt nur bis zum nächsten App-Start.
+function getHeroQuotePool(mode) {
+  const pool = [];
+  LAUSCHEBAER_QUOTES.forEach((quote, index) => {
+    if (!quote.modes || quote.modes.includes(mode)) pool.push(index);
+  });
+  return pool;
 }
 
-function getQuoteWeight(quoteIndex) {
-  const raw = LAUSCHEBAER_QUOTES[quoteIndex];
-  const w = Number(raw?.weight);
-  return Number.isFinite(w) && w > 0 ? w : 1;
-}
+function pickHeroQuote(mode, firstStart, advance = false) {
+  const context = (firstStart ? "start:" : "continue:") + mode;
+  const changed = context !== state.heroQuoteContext;
+  if (!changed && !advance && state.currentQuoteIndex >= 0) return;
 
-function isPriorityNoticeQuote(quoteIndex) {
-  return getQuoteWeight(quoteIndex) > 1;
-}
-
-function pickWeightedQuoteIndex(candidates) {
-  if (!candidates.length) return -1;
-  let totalWeight = 0;
-  for (const idx of candidates) totalWeight += getQuoteWeight(idx);
-  let r = Math.random() * totalWeight;
-  for (const idx of candidates) {
-    r -= getQuoteWeight(idx);
-    if (r <= 0) return idx;
+  if (changed || !state.heroQuoteRemaining.length) {
+    state.heroQuoteRemaining = getHeroQuotePool(mode);
+    state.heroQuoteContext = context;
   }
-  return candidates[candidates.length - 1];
+
+  // Erst begrüßen, danach einen passenden Impuls bevorzugen. Beim Blättern
+  // jeden passenden Text nur einmal zeigen, bevor der Vorrat neu beginnt.
+  const remaining = state.heroQuoteRemaining;
+  if (!remaining.length) return;
+  const previous = LAUSCHEBAER_QUOTES[state.currentQuoteIndex];
+  const fresh = remaining.filter(i => i !== state.currentQuoteIndex);
+  const choices = fresh.length ? fresh : remaining;
+  const draw = pool => pool[Math.floor(Math.random() * pool.length)];
+  let preferred = [];
+  if (changed) {
+    const greetings = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge === "hero.welcome");
+    const tips = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
+    // Beim erneuten Öffnen konkurriert eine Begrüßung mit den passenden Tipps.
+    // So führt auch eine Übung mit nur einem Tipp nicht immer zum selben Satz.
+    if (firstStart || !tips.length) preferred = greetings;
+    else if (!previous && greetings.length) preferred = [...tips, draw(greetings)];
+    else preferred = tips;
+  } else if (previous?.badge === "hero.welcome") {
+    preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].modes);
+  }
+  if (!preferred.length) {
+    preferred = choices.filter(i => LAUSCHEBAER_QUOTES[i].badge !== previous?.badge);
+  }
+  const next = draw(preferred.length ? preferred : choices);
+  remaining.splice(remaining.indexOf(next), 1);
+  state.currentQuoteIndex = next;
 }
 
-function refreshCurrentQuoteLocalization() {
-  const quotes = getLocalizedQuotes();
-  if (!quotes.length || state.currentQuoteIndex < 0 || !quotes[state.currentQuoteIndex]) return;
-  const item = quotes[state.currentQuoteIndex];
+function renderHeroQuote(mode, firstStart, advance = false) {
+  const previous = state.currentQuoteIndex;
+  pickHeroQuote(mode, firstStart, advance);
+  const index = state.currentQuoteIndex;
+  const item = getLocalizedQuote(index);
+  if (!item) return;
   const badgeEl = document.getElementById("quoteCategoryBadge");
   const textEl = document.getElementById("heroQuoteText");
   if (badgeEl) badgeEl.textContent = item.cat;
-  if (textEl) textEl.textContent = formatHeroQuoteWithProfileName(item.text, state.currentQuoteIndex);
-}
-
-function pickRandomQuote() {
-  const quotes = getLocalizedQuotes();
-  if (quotes.length === 0) return;
-
-  const priorityIndices = [];
-  const regularIndices = [];
-  for (let i = 0; i < quotes.length; i++) {
-    if (isPriorityNoticeQuote(i)) priorityIndices.push(i);
-    else regularIndices.push(i);
+  if (textEl) textEl.textContent = item.text;
+  if (previous !== index) {
+    const mood = LAUSCHEBAER_QUOTES[index].badge === "hero.listen" ? "listening" : "idle";
+    rotateMascotSlot("heroMascotSvg", mood, { slot: "hero", forceRotate: true, animate: advance });
   }
-
-  const prevIdx = state.currentQuoteIndex;
-  const prevWasPriority = prevIdx >= 0 && isPriorityNoticeQuote(prevIdx);
-  const sincePriority = Number(state.quotesSincePriorityNotice || 0);
-  const lastPriorityIdx = Number.isInteger(state.lastPriorityQuoteIndex) ? state.lastPriorityQuoteIndex : -1;
-
-  let nextIdx = -1;
-  if (quotes.length === 1) {
-    nextIdx = 0;
-  } else if (priorityIndices.length > 0 && sincePriority >= 4 && !prevWasPriority) {
-    const pool = priorityIndices.length > 1
-      ? priorityIndices.filter(i => i !== lastPriorityIdx)
-      : priorityIndices;
-    nextIdx = pickWeightedQuoteIndex(pool);
-  } else if (prevWasPriority && regularIndices.length > 0) {
-    nextIdx = pickWeightedQuoteIndex(regularIndices);
-  } else {
-    const pool = [];
-    for (let i = 0; i < quotes.length; i++) {
-      if (i === prevIdx) continue;
-      if (isPriorityNoticeQuote(i) && priorityIndices.length > 1 && i === lastPriorityIdx) continue;
-      pool.push(i);
-    }
-    nextIdx = pickWeightedQuoteIndex(pool.length ? pool : [0]);
-  }
-
-  state.currentQuoteIndex = nextIdx;
-  if (isPriorityNoticeQuote(nextIdx)) {
-    state.quotesSincePriorityNotice = 0;
-    state.lastPriorityQuoteIndex = nextIdx;
-  } else {
-    state.quotesSincePriorityNotice = sincePriority + 1;
-  }
-  state.quotePersonalizeStep = Number(state.quotePersonalizeStep || 0) + 1;
-  refreshCurrentQuoteLocalization();
+  if (advance) announceForScreenReader(item.cat + ". " + item.text);
 }

@@ -189,8 +189,8 @@ class AppState {
     this.wrongAnswerData = null;
     this.streakState = { count: 0, activeNoticeMilestone: 0, scopeKey: null };
     this.currentQuoteIndex = -1;
-    this.quotesSincePriorityNotice = 0;
-    this.lastPriorityQuoteIndex = -1;
+    this.heroQuoteContext = null;
+    this.heroQuoteRemaining = [];
     this.waveAnimFrame = null;
     this.waveResume = null;
     this.waveResizeObserver = null;
@@ -834,7 +834,7 @@ class AppState {
   // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
   // Vor der ersten Übung heißt sie „Dein Einstieg“ und zeigt den ersten Schritt des aktiven Lernpfads (getHomeFirstPathStep
   // in js/learning-paths.js), ohne Pfad den Startpunkt aus applyHomeFreshStartSuggestion (js/profile.js).
-  updateQuickStartLabel() {
+  updateQuickStartLabel({ nextQuote = false } = {}) {
     if (typeof document === "undefined") return;
     const isFirstStart = this.profile?.hasPracticed === false;
     const setStaticText = (el, key) => {
@@ -852,13 +852,18 @@ class AppState {
     if (!titleEl || !subEl) return;
     let title = "";
     let sub = "";
+    let pathStep;
     try {
-      const pathStep = getHomeFirstPathStep()?.step;
+      pathStep = getHomeFirstPathStep()?.step;
       title = pathStep ? getLearningPathStepTitle(pathStep) : getCategoryTitle(getCategoryForMode(this.settings.mode));
       sub = pathStep ? getLearningPathStepSub(pathStep) : this.getModeSummaryText(false);
     } catch (_) {
       // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
       return;
+    }
+    // Bei Artikel oder Prüfung gibt es keinen Übungsmodus für den Hörtipp.
+    if (this.currentView === "home" && typeof renderHeroQuote === "function") {
+      renderHeroQuote(pathStep ? pathStep.mode || "" : this.settings.mode, isFirstStart, nextQuote);
     }
     titleEl.textContent = title;
     subEl.textContent = sub;
@@ -1129,7 +1134,6 @@ function refreshLanguageDependentUI(lang) {
     if (inlineBpmVal) inlineBpmVal.textContent = tr("Zufall", "Random");
   }
 
-  refreshCurrentQuoteLocalization();
   renderHomeProfileGreeting();
   // Willkommens-Assistent: per JS erzeugte Texte (Fortschritt, Instrumente, Schwerpunkte, Lernpfade) nach dem
   // Nachladen des Sprachpakets neu beschriften
