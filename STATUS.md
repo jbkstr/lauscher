@@ -19,8 +19,9 @@
 ## Gerade in Arbeit
 
 - Codex · `codex/rauchglas` · Rauchglas und höhere Leiste in Menü, Übungen und Einsingen.
-  Stand von PR 108 integriert. 56 px Höhe und Überdeckungsprüfung eingebaut, kurze
-  Displays bei Stimmen und Tab-Diktat angepasst. Offen: letzte Nachtests und App-Sync.
+  56 px Höhe, Lichtbrechung und kompakte Übungslayouts fertig. Alle 154 Fälle bei
+  667×300 bestanden, Android und iOS synchronisiert. Offen: Sichttest der Lichtbrechung
+  und VoiceOver/TalkBack auf echten Geräten, Freigabe für den Pull Request.
 
 ## Offen am Mac
 

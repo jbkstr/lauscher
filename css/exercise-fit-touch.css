@@ -5376,6 +5376,13 @@
     max-height: 76px;
   }
 }
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  /* In der untersten Zeile darf die unsichtbare Trefferfläche von „Nächster
+     Fehler“ nur bis in den Abstand zur Nachbarzeile und zum Pult reichen. */
+  #viewExercise.fit-4 .tv-dict-footer .tv-error-jump-btn::before {
+    height: min(44px, calc(100% + 4px));
+  }
+}
 
 /* ── C5 / Phase 5d: Akkordfolgen-Diktat (cadence-dictation) ──────────────────────────── */
 #barsGrid.is-cadence-dictation {

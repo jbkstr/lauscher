@@ -95,20 +95,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (7575 Zeilen)
+## `css/exercise-fit-touch.css` (7582 Zeilen)
 
 - `L2–1887` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1888–2859` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
 - `L2860–3298` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
 - `L3299–3732` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3733–4094` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L4095–6214` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6215–7158` DIKTATE IM FLACHEN QUERFORMAT
-- `L7159–7359` GLAS-KNÖPFE, REGLER & SCHALTER
-- `L7360–7405` KOPFZEILE: INHALT LÄUFT WEICH AUS
-- `L7406–7464` UMSCHALTER: AUSWAHL ALS GLASPILLE
-- `L7465–7528` SUCHFELDER: GLASPILLE MIT LUPE
-- `L7529–7575` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L4095–6221` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L6222–7165` DIKTATE IM FLACHEN QUERFORMAT
+- `L7166–7366` GLAS-KNÖPFE, REGLER & SCHALTER
+- `L7367–7412` KOPFZEILE: INHALT LÄUFT WEICH AUS
+- `L7413–7471` UMSCHALTER: AUSWAHL ALS GLASPILLE
+- `L7472–7535` SUCHFELDER: GLASPILLE MIT LUPE
+- `L7536–7582` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (369 Zeilen)
 
