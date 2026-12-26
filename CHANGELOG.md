@@ -7,6 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - The floating navigation bar and the playback controls in exercises and warm-ups now share a taller capsule with more room to tap.
 - The navigation bar softly refracts scrolling content at its edges while the icons stay sharp. Dark Folk has a deeper graphite background. Selected segments pick up the theme color, and volume sliders have a satin grip.
+- Compact exercise layouts leave room for answer keys and feedback on short screens. Rhythm dictation keeps beat labels available to screen readers in landscape. Notation examples in settings have stronger contrast and the Nashville matrix has larger tap targets.
 - In the chord levels of "Find the frets", tapping a note again now turns it into an X, as in chord diagrams: you don't play this string. A third tap clears the spot. An X and an untouched string count the same, and an open string still shows the 0.
 
 ## 0.63.0-beta (Build 82) – 2026-12-25

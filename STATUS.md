@@ -19,8 +19,8 @@
 ## Gerade in Arbeit
 
 - Codex · `codex/rauchglas` · Rauchglas und höhere Leiste in Menü, Übungen und Einsingen.
-  Gemeinsame Höhe, Prüfung auf Überdeckung, Bedienelemente und Lichtbrechung eingebaut.
-  Offen: Auswertung der Layout- und A11y-Läufe, Abschlussprüfung und App-Sync.
+  Gemeinsame Höhe, Lichtbrechung und Überdeckungsprüfung eingebaut. Engpässe im flachen
+  Querformat und beim Tabulaturdiktat behoben. Offen: letzte Nachtests und App-Sync.
 
 ## Offen am Mac
 

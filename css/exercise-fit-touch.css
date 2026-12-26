@@ -1349,8 +1349,7 @@
   }
 }
 
-/* Glas: Weichzeichner mit einem Hauch der Themenfarbe. Die Deckkraft (62 %) hält die Symbole in allen Themes
-   über jedem Inhalt lesbar (gemessen ≥ 3,5:1); weniger reicht nicht. */
+/* Unter den Symbolen bleibt die Tönung dichter als an der Lichtkante. */
 @supports (background: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:not([data-transparency="reduced"]) {
     --capsule-bg:
@@ -1762,9 +1761,19 @@
   border-radius: 999px;
 }
 
-/* Kombi-Prüfung im sehr flachen Querformat: Kopfzeile nennt bereits Modus und Frage.
-   Die Wiederholungsleiste bleibt links, damit die Antwortflächen rechts die volle Höhe nutzen. */
+/* Sehr flaches Querformat: In der letzten Verdichtung Platz aus den doppelten
+   Rändern holen, bevor die 56-px-Leiste Platz von den Antworttasten nimmt. */
 @media (orientation: landscape) and (min-width: 480px) and (max-height: 360px) {
+  #viewExercise.fit-3.fit-4 {
+    padding-bottom: 2px;
+  }
+  #viewExercise.fit-3.fit-4 > .bottom-dock {
+    padding-block: 0;
+    row-gap: 2px;
+  }
+
+  /* Kombi-Prüfung: Kopfzeile nennt bereits Modus und Frage. Die Wiederholungsleiste
+     bleibt links, damit die Antwortflächen rechts die volle Höhe nutzen. */
   #viewExercise.is-mixed-exam > #examStatusBar {
     grid-column: 1;
     position: relative;
@@ -6908,8 +6917,9 @@
     height: 58px;
   }
 }
-/* Kleinste Höhe: Text links, Tab rechts daneben über die volle Bühnenhöhe. Braucht der Text drei Zeilen, wird der Waschbär kleiner. */
-@media (orientation: portrait) and (max-height: 580px) {
+/* Kurze Displays: Auch bei 640 px bleiben mit Status- und Systemleiste teils nur
+   72 px Bühne. Text und Tab stehen dann nebeneinander, ebenso im Tutorial. */
+@media (orientation: portrait) and (max-height: 660px) {
   #viewExercise:has(.tab-dict-grid) {
     padding-bottom: 0;
   }
@@ -7085,7 +7095,7 @@
     display: none;
   }
 }
-@media (orientation: portrait) and (max-height: 580px) {
+@media (orientation: portrait) and (max-height: 660px) {
   #viewExercise:has(.tab-dict-grid) #centralStageCard:is(.is-coach-guided, .is-coach-scaffold) {
     grid-template-rows: minmax(0, 1fr) auto;
     row-gap: 2px;
