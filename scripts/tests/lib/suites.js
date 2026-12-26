@@ -228,6 +228,10 @@ const SUITES = {
     title: "Lokale Übe-Erinnerungen",
     files: ["js/reminders.js"]
   },
+  "android-widgets": {
+    title: "Android-Homescreen-Widgets (Snapshot, Themes, Datumswechsel, Bridge & Sitzungsschutz)",
+    files: ["js/android-widgets.js", "scripts/android/widgets/*.java", "scripts/sync-android.sh"]
+  },
   "onboarding": {
     title: "Willkommens-Assistent & Startbildschirm",
     files: ["js/onboarding.js", "js/welcome-music.js", "js/closing-music-performance.js"]

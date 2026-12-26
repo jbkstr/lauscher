@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Android-Widgets (Phase 1 abgeschlossen):** Zweig `android_widgets_integration` · Plan lokal in `docs/android-widgets-plan.md`. Fertig: JS-Snapshot-Builder, Theme-/Farbauflösung, Sitzungsschutz-Routing (`js/android-widgets.js`), Capacitor-Plugin (`LauscherWidgetsPlugin.java`), `SharedPreferences`-Store (`WidgetSnapshotStore.java`), `sync-android.sh`/`MainActivity` + Logik-Tests (`android-widgets`). Fehlend: Phase 2 (Einzel-Widgets: Weiterüben, Tagesrunde, Lernpfad), Phase 3 (Kombi-Widget + Übe-Übersicht), Phase 4 (Übersetzungen, TalkBack/A11y, Gerätetests).
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

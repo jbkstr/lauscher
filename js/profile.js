@@ -4090,6 +4090,7 @@ function performFullAppReset() {
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();
   if (typeof saveTapLatencyExtraMs === "function") saveTapLatencyExtraMs(null);
   if (typeof resetLocalRemindersForAppReset === "function") resetLocalRemindersForAppReset();
+  if (typeof clearAndroidWidgetSnapshot === "function") clearAndroidWidgetSnapshot();
   // Übungs-Einstellungen auf Standard, sonst schreibt generateExercise() die alten Stufen sofort zurück
   if (typeof applyPracticeProgressToSettings === "function") {
     applyPracticeProgressToSettings({}, { resetMissing: true });

@@ -3472,6 +3472,7 @@ function saveUserProfile(profile, options = null) {
     saveCustomThemesToStorage(sanitized.customThemes);
     syncNativeStorageMirror();
     if (typeof scheduleLocalRemindersContentRefresh === "function") scheduleLocalRemindersContentRefresh();
+    if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
   } catch (_cacheErr) {}
   return true;
 }
