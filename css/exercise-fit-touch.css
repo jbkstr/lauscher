@@ -1292,16 +1292,13 @@
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:
    Scrollende Ansichten laufen unter der Kapsel durch (Platz am Ende per ::after), Übungen und Einsingen enden darüber.
-   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Das sind 57 px + Safe-Area, im flachen Querformat 48 px + Safe-Area, auf iPhone und iPad etwas weniger. */
+   Maße: --bottom-bar-h = Abstand unten + Kapsel + 2 px. Nur der Abstand hängt vom Systemrand ab. */
 :root {
   --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
-  /* Mit Home-Balken wächst die Kapsel um bis zu 6 px */
-  --capsule-grow: min(6px, calc(var(--safe-bottom) * 0.25));
-  --capsule-h: calc(48px + var(--capsule-grow));
-  --capsule-pad: calc(3px + var(--capsule-grow) / 3);
-  /* Die Kapsel steht ganz über Gestenstrich bzw. Knopfleiste von Android; zusammen bleiben es 57 px + Safe-Area.
-     iOS weicht unten ab. */
-  --capsule-gap: calc(7px + var(--safe-bottom) - var(--capsule-grow));
+  --capsule-h: 56px;
+  --capsule-pad: 4px;
+  --capsule-inset: 12px;
+  --capsule-gap: calc(var(--capsule-inset) + var(--safe-bottom));
   --bottom-bar-h: calc(var(--capsule-gap) + var(--capsule-h) + 2px);
 
   /* Deckende Fläche als Rückfall (ältere Browser, „Transparenz reduzieren“); Glas weiter unten */
@@ -1316,11 +1313,13 @@
   --capsule-shadow: 0 8px 26px rgba(0, 0, 0, 0.44);
 }
 
+@media (max-height: 660px) {
+  :root { --capsule-inset: 7px; }
+}
+
 @media (orientation: landscape) and (max-height: 540px) {
   :root {
-    --capsule-grow: 0px;
-    --capsule-h: 42px;
-    --capsule-gap: calc(4px + var(--safe-bottom));
+    --capsule-inset: 4px;
   }
 }
 
@@ -1328,12 +1327,7 @@
    sonst stünde sie zu hoch. Übungen gewinnen die Höhe. */
 @supports (-webkit-touch-callout: none) {
   :root {
-    --capsule-gap: calc(7px + var(--safe-bottom) * 0.5);
-  }
-  @media (orientation: landscape) and (max-height: 540px) {
-    :root {
-      --capsule-gap: calc(4px + var(--safe-bottom) * 0.5);
-    }
+    --capsule-gap: calc(var(--capsule-inset) + var(--safe-bottom) * 0.5);
   }
 }
 
@@ -1537,7 +1531,7 @@
 /* Loop- & Weiter-Symbole: frei stehend ohne Rahmen/Kachel, exakt zentriert */
 #appBottomBar .dock-icon-btn {
   width: 44px;
-  height: 42px;
+  height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding: 0;
   line-height: 1;
   border: 0;
@@ -1594,7 +1588,7 @@
 #appBottomBar .dock-action-btn {
   width: 100%;
   min-width: 0;
-  height: 42px;
+  height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding: 0 1rem;
   line-height: 1;
   gap: 0.48rem;
@@ -1669,10 +1663,6 @@
     background-color: var(--bg-base);
     box-shadow: none;
   }
-  #appBottomBar .dock-action-btn,
-  #appBottomBar .dock-icon-btn {
-    height: 36px;
-  }
   #appBottomBar .dock-icon-btn:not(.is-labeled) {
     width: 36px;
   }
@@ -1692,16 +1682,9 @@
   align-items: center;
   width: 100%;
   height: 100%;
-  min-height: 42px;
+  min-height: calc(var(--capsule-h) - 2 * var(--capsule-pad));
   padding-block: 0.3rem;
   border-radius: 999px;
-}
-
-/* Flache Leiste: Platz für den Fokusring lassen */
-@media (orientation: landscape) and (max-height: 540px) {
-  #exerciseDockBar.is-exam-next #examNextQuestionBtn {
-    min-height: 36px;
-  }
 }
 
 /* Kombi-Prüfung im sehr flachen Querformat: Kopfzeile nennt bereits Modus und Frage.

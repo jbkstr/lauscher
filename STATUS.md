@@ -18,7 +18,8 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- Codex · `codex/rauchglas` · Rauchglas und höhere Leiste in Menü, Übungen und Einsingen.
+  Gemeinsame Höhe und Prüfung auf Überdeckung eingebaut. Offen: Layoutläufe, Glasflächen, Lichtbrechung und App-Sync.
 
 ## Offen am Mac
 

@@ -204,6 +204,18 @@
       }
     }
     if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
+    // Ein festes Pult kann Inhalte verdecken, auch wenn die Ansicht selbst nicht scrollt.
+    // Im Griffbrett-Querformat steht es nur links, deshalb beide Achsen vergleichen.
+    const bar = d.getElementById("exerciseDockBar")?.getBoundingClientRect();
+    if (bar?.height) {
+      if (bar.bottom > w.innerHeight + 1) problems.push("Transportleiste außerhalb des Bildschirms");
+      for (const el of [stageWrap, dock, ...view.querySelectorAll(".tab-place-foot, .tab-input-board")]) {
+        const r = el?.getBoundingClientRect();
+        if (r?.width && r.height && r.right > bar.left + 1 && r.left < bar.right - 1 && r.bottom > bar.top + 1) {
+          problems.push(`${el.classList[0]} überlappt Transportleiste um ${Math.ceil(r.bottom - bar.top)}px`);
+        }
+      }
+    }
     if (!stageHidden && stageH < minStage) problems.push(`Bühne ${stageH}px < ${minStage}px`);
     // Wie fits(): ohne die Wackel-Animation des Stickers messen (getStageCardOverflowPx, js/exercise-stage.js)
     const stageOverflow = stageCard && !stageHidden
