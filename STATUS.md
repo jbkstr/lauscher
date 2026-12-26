@@ -18,7 +18,12 @@
 
 ## Gerade in Arbeit
 
-Nichts. Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+**Account 1 · Übrige Dropdowns im App-Design** · Zweig `claude/project-thread-m5055j`
+
+- Fertig: „Eigene Zusammenstellung“ in den Prüfungen (7 Felder) und Basis-Vorlage im Farbdesigner nutzen `renderFieldDropdown`, im Browser geprüft
+- Fehlt: Durchsicht durch den Nutzer, Pull Request
+
+Ob inzwischen noch etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
@@ -39,7 +44,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 - [ ] Sehr schmale Bildschirme (320 px): Auf der Lernpfad-Seite lässt das Schild „Als Nächstes“ langen Namen wie „Violinschlüssel“ zu wenig Platz, auch auf Französisch, Spanisch und Italienisch. Auf der polnischen Startseite ist der Text im Startkasten unten 3 px abgeschnitten
 - [ ] Übersetzungen: In Urdu und Arabisch zeigt der Pfeil für „weiter“ auf 25 Knöpfen noch nach rechts. Im Ukrainischen steht im Hörvergleich nach dem Datum ein doppelter Punkt
-- [ ] Systemlisten gibt es noch bei „Eigene Auswahl“ in den Prüfungen (7 Felder) und bei der Basis-Vorlage im Farbdesigner. `renderFieldDropdown` passt auch dort
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

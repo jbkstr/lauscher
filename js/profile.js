@@ -1199,7 +1199,7 @@ function renderProfileSingleDropdown({
   restoreProfileDropdownFocus(containerEl, key, focusSnapshot);
 }
 
-// ---------- Auswahlfelder außerhalb des Kontos (Griffbrett) ----------
+// ---------- Auswahlfelder außerhalb des Kontos (Griffbrett, Prüfungen, Farbdesigner) ----------
 // Gleiche Liste wie im Konto, aber schwebend über dem Inhalt (.field-dropdown-host). Schlüssel beginnen mit "field-".
 const _fieldDropdowns = new Map(); // Schlüssel → letzte Angaben, damit sich jedes Feld selbst neu zeichnen kann
 
@@ -1820,6 +1820,7 @@ function handleAccountSheetHidden() {
   if (state.customThemeEditor?.open) {
     closeCustomThemeEditor(true);
   }
+  closeFieldDropdown();
   const openKey = String(_openProfileDropdownKey || "");
   if (openKey && (PROFILE_EDIT_DROPDOWN_KEYS.has(openKey) || openKey.startsWith("mix-"))) {
     _openProfileDropdownKey = null;
@@ -2526,6 +2527,43 @@ function selectCustomThemeEditorSlot(slotIndex) {
   ed.pickerHsv = rgbToHsv(activeRgba);
 }
 
+const CUSTOM_THEME_TEMPLATE_SPECS = [
+  { key: "waldlichtung-light",    i18nKey: "space.tplForestLight",  fallback: "Folk • Hell" },
+  { key: "waldlichtung-dark",     i18nKey: "space.tplForestDark",   fallback: "Folk • Dunkel" },
+  { key: "morgentau-light",       i18nKey: "space.tplCoastLight",   fallback: "Klassik • Hell" },
+  { key: "morgentau-dark",        i18nKey: "space.tplCoastDark",    fallback: "Klassik • Dunkel" },
+  { key: "abenddaemmerung-light", i18nKey: "space.tplDuskLight",    fallback: "Jazz • Hell" },
+  { key: "abenddaemmerung-dark",  i18nKey: "space.tplDuskDark",     fallback: "Jazz • Dunkel" },
+  { key: "ambient-light",         i18nKey: "space.tplAmbientLight", fallback: "Ambient • Hell" },
+  { key: "ambient-dark",          i18nKey: "space.tplAmbientDark",  fallback: "Ambient • Dunkel" },
+  { key: "metal-dark",            i18nKey: "space.tplMetal",        fallback: "Metal • Dunkel" }
+];
+let _customThemeTemplateKey = CUSTOM_THEME_TEMPLATE_SPECS[0].key;
+
+// Die Metal-Vorlage gibt es im Entdecker-Modus nicht
+function getCustomThemeTemplateOptions() {
+  const explorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  return CUSTOM_THEME_TEMPLATE_SPECS
+    .filter(spec => !explorer || spec.key !== "metal-dark")
+    .map(spec => ({ key: spec.key, label: getStaticI18nText(spec.i18nKey) || spec.fallback }));
+}
+
+function getSelectedCustomThemeTemplateKey() {
+  const options = getCustomThemeTemplateOptions();
+  return options.some(opt => opt.key === _customThemeTemplateKey) ? _customThemeTemplateKey : options[0].key;
+}
+
+function renderCustomThemeTemplateDropdown() {
+  renderFieldDropdown({
+    containerEl: document.getElementById("customThemeTemplateDropdown"),
+    key: "field-theme-template",
+    ariaLabelledBy: "customThemeTemplateLabel",
+    options: getCustomThemeTemplateOptions(),
+    selectedKey: getSelectedCustomThemeTemplateKey(),
+    onSelect: (nextKey) => { _customThemeTemplateKey = nextKey; }
+  });
+}
+
 function renderCustomThemeEditor() {
   const edEl = document.getElementById("customThemeEditor");
   if (!edEl) return;
@@ -2598,6 +2636,7 @@ function renderCustomThemeEditor() {
     });
   }
 
+  renderCustomThemeTemplateDropdown();
   syncActiveRoleDrawer();
   syncColorPickerUI();
   if (ed.livePreview) {

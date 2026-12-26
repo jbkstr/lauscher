@@ -2246,6 +2246,11 @@
 }
 
 /* Eigene Zusammenstellung (Custom Interval / Solfège Exam) */
+/* Die Auswahllisten ragen über die Karte hinaus */
+#viewExamSetup .exam-custom-card {
+  overflow: visible;
+}
+
 #viewExamSetup .exam-custom-card-body {
   padding: 0.95rem 1rem 1rem;
   display: flex;
@@ -2275,14 +2280,8 @@
   color: var(--raccoon-mid);
 }
 
-#viewExamSetup .exam-custom-select {
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
+#viewExamSetup .exam-custom-field .multi-dropdown-trigger {
   background: var(--surface-white);
-  color: var(--raccoon-dark);
-  padding: 0.44rem 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
 }
 
 #viewExamSetup .exam-custom-preview {
