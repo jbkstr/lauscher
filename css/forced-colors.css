@@ -110,6 +110,25 @@
     .ikb-black.is-step {
       fill: var(--hc-paper) !important;
     }
+    /* Klavierbegleitung im Artikel: gegriffene Tasten dick umrandet, klingende Tasten und Schläge gefüllt */
+    .comping-key:is(.is-right, .is-left) rect {
+      fill: var(--hc-paper) !important;
+      stroke-width: 2.5 !important;
+    }
+    .comping-key:is(.is-right, .is-left) text {
+      fill: var(--hc-ink) !important;
+    }
+    .comping-key.is-playing rect {
+      fill: var(--hc-accent) !important;
+    }
+    .comping-key.is-playing text {
+      fill: var(--hc-on-accent) !important;
+    }
+    .comping-hit.is-playing {
+      forced-color-adjust: none !important;
+      background: var(--hc-accent) !important;
+      color: var(--hc-on-accent) !important;
+    }
 
     /* Vollbild mit Verlauf als Grund: Ohne eigene Fläche schiene die Startseite durch */
     .welcome-onboarding {

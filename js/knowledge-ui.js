@@ -405,6 +405,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "harmony",
     ids: [
       "art-4chords",
+      "art-piano-comping",
       "art-jazz-voicings",
       "art-jazz-progressions",
       "art-jazz-phrasing",
@@ -1395,6 +1396,7 @@ function openKnowledgeArticle(articleId, options = {}) {
   container.querySelectorAll("[data-tab-figure]").forEach(el => {
     el.innerHTML = buildTablatureExampleSVG(el.dataset.tabFigure);
   });
+  setupPianoCompingExamples(container);
   bindKnowledgeAudioButtons(container);
   if (typeof appendKnowledgeTrainEarCta === "function") {
     appendKnowledgeTrainEarCta(container, { kind: "article", id: articleId });

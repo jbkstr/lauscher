@@ -3056,6 +3056,152 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-jump-ref="tablature">Theory: Tablature →</button>
         </div>
       </div>
+    `},{"id":"art-piano-comping","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 13v7M15 13v7\"/><path d=\"M7.5 4v9h3V4M13.5 4v9h3V4\"/></svg>","badgeClass":"badge-sage","title":"Piano accompaniment from chord symbols","subtitle":"What each hand plays when all you have is chords above the lyrics","tag":"Piano practice","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Practice</span>
+        <h2>Which hand plays what?</h2>
+        <p class="article-lead">Above the lyrics it just says C, G, Am, F. No notes, no rhythm. The short answer: your left hand plays the bass, your right hand plays the chord, and someone sings the melody. Everything else builds on that, one step at a time.</p>
+        <p>A chord symbol only tells you <strong>which notes</strong> fit. Where you play them, when and how often is up to you. So there is no single right answer, but there are a few patterns that almost always work.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>The basic form</h4>
+          <p>One root note on the left, the triad on the right, both on beat 1. That already sounds like an accompaniment. Tap a chord to see its keys and hear the bar.</p>
+          <div data-comping-figure="hold"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Basic form</span></button>
+          </div>
+        </div>
+        <h3>1. First, find out who has the melody</h3>
+        <ul class="article-steps-list">
+          <li><strong>Someone is singing, maybe you:</strong> bass on the left, chords on the right. You don’t play the melody as well, or you get in the singer’s way. This is what most pop songs need, and what this article is mainly about.</li>
+          <li><strong>Nobody is singing:</strong> your right hand takes the melody, and your left hand covers bass and chords together. That is harder and comes further down.</li>
+          <li><strong>You play in a band:</strong> the bass player already has the root. Your left hand can do very little, or nothing at all.</li>
+        </ul>
+        <h3>2. Left hand: one note is enough</h3>
+        <p>The letter at the start of the symbol is the root: A for Am, G for G. Play it with your left hand, an octave or so below middle C. For a fuller sound, add the octave or the fifth. Leave out the third down there, because low notes close together quickly sound muddy.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Muddy or clear?</h4>
+          <p>The right hand stays the same. Only the left hand changes, from a full triad to a single root.</p>
+          <div data-comping-figure="muddy"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="muddy">▶ <span class="demo-action">Full chord on the left</span></button>
+            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Root only</span></button>
+          </div>
+        </div>
+        <p>If the symbol has a slash, it tells you the bass note: for <strong>C/E</strong>, play C on the right and E on the left.</p>
+        <h3>3. Right hand: the shortest way</h3>
+        <p>This is where many people get stuck. If you build every chord up from its root, your whole hand jumps across the keys. But you can stack the three notes in any order. That is called an <strong>inversion</strong>. Look for the position that is closest, and simply hold on to the notes both chords share.</p>
+        <ul class="article-steps-list">
+          <li><strong>C:</strong> C–E–G, fingers 1–3–5</li>
+          <li><strong>G:</strong> B–D–G, fingers 1–2–5. The G stays.</li>
+          <li><strong>Am:</strong> C–E–A, fingers 1–2–5. All three move up one key.</li>
+          <li><strong>F:</strong> C–F–A, fingers 1–3–5. C and A stay.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Jump or glide?</h4>
+          <p>The same four chords. Listen to the top note: one version leaps around, the other never moves more than one key.</p>
+          <div data-comping-figure="jumps"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="jumps">▶ <span class="demo-action">Always root position</span></button>
+            <button type="button" class="btn-tool" data-play-comping="hold">▶ <span class="demo-action">Short moves</span></button>
+          </div>
+          <p>Short moves are not only easier to play, they also sound calmer.</p>
+        </div>
+        <h3>4. Six rhythm patterns</h3>
+        <p>From here on, the chord shapes stay the same. The only new thing is when each hand plays. Start at the top and move on only when the previous pattern runs without thinking.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 1: Steady pulse</h4>
+          <p>The right hand plays on every beat, the left holds the bass. This fits a great many pop songs. Play beat 1 a little stronger and keep the rest soft.</p>
+          <div data-comping-figure="pulse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="pulse">▶ <span class="demo-action">Steady pulse</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 2: Bass and chord in turn</h4>
+          <p>Left on 1 and 3, right on 2 and 4. The hands take turns and never play together. Typical of folk, country and many singalong songs. The left hand alternates between root and fifth.</p>
+          <div data-comping-figure="alternate"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="alternate">▶ <span class="demo-action">Bass and chord in turn</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 3: Broken chord</h4>
+          <p>The right hand plays the notes one after another in eighth notes: bottom, middle, top, middle. The left hand keeps its long root. Good for quiet verses, ideally with pedal.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Broken chord</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 4: Ballad bass</h4>
+          <p>Now the left hand moves: root, fifth, octave, fifth, usually with fingers 5–2–1–2. The right hand holds the chord. It sounds big and is easier than it seems, because your hand keeps the same shape for each of these chords.</p>
+          <div data-comping-figure="ballad"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="ballad">▶ <span class="demo-action">Ballad bass</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 5: Pop groove</h4>
+          <p>Right on 1, on the “and” of 2, and on 4, left on 1 and 3. Count out loud: “1 and 2 and 3 and 4 and.” The second chord lands exactly between 2 and 3 and gives the pattern its drive.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Pop groove</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Pattern 6: Three-four time</h4>
+          <p>If the song has three beats per bar, play the left hand on 1 and the right on 2 and 3.</p>
+          <div data-comping-figure="waltz"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="waltz">▶ <span class="demo-action">Three-four time</span></button>
+          </div>
+        </div>
+        <h3>5. Quiet verse, big chorus</h3>
+        <p>A whole song with a single pattern soon gets monotonous. You don’t need new chords to fix that. Use a quiet pattern for the verse and a fuller one for the chorus: octaves on the left, chords on every beat on the right. Just before the chorus, you can also play almost nothing for a bar.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Same chords, two moods</h4>
+          <p>Four broken chords first, then four full ones.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken,chorus">▶ <span class="demo-action">Verse and chorus</span></button>
+          </div>
+        </div>
+        <h3>6. When nobody is singing</h3>
+        <p>Then the right hand plays the melody, ideally a little louder than everything else. The left hand takes the ballad bass or simply the root. If it sounds thin, add one chord note below the melody on beat 1.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Melody right, accompaniment left</h4>
+          <p>The left hand plays exactly what it plays in the ballad bass.</p>
+          <div data-comping-figure="melody"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="melody">▶ <span class="demo-action">Melody and accompaniment</span></button>
+          </div>
+        </div>
+        <h3>7. The pedal: play first, then change</h3>
+        <p>The right pedal connects the chords. The trick is the order: play the new chord, lift your foot <strong>right after it</strong> and press again at once. If you hold the pedal without changing, all the chords blur together. If you lift too early, you get a gap. Practice it with the basic form first.</p>
+        <h3>When you get stuck</h3>
+        <ul class="article-steps-list">
+          <li><strong>There is a pause before every change:</strong> slow down and leave out the last beat of the bar. That gives your hand time to travel, and beat 1 arrives on time. A bass note on time matters more than a complete chord.</li>
+          <li><strong>Your hands stick together:</strong> tap the pattern on a table with both hands first, without any notes. Once that works, add the keys.</li>
+          <li><strong>Everything falls apart when you sing:</strong> go back one pattern. Singing over the basic form sounds better than a hard pattern that keeps stopping.</li>
+          <li><strong>The symbol is too complicated:</strong> while practicing, C7, Cmaj7 or Cadd9 can simply become C, and Am7 can become Am. Add the color later. For <strong>Csus4</strong>, replace the E with F.</li>
+          <li><strong>It sounds boring:</strong> don’t add more notes, add more contrast: softer, louder, a rest, a different pattern.</li>
+        </ul>
+        <h3>A new song in five rounds</h3>
+        <p>This works on your own and in lessons. Each round goes through the whole song once, so you play it as a whole right from the start.</p>
+        <ol class="article-steps-list">
+          <li><strong>Left hand only:</strong> roots on beat 1 while you sing or hum.</li>
+          <li><strong>Right hand only:</strong> find the closest position for each chord and write it down.</li>
+          <li><strong>Together:</strong> the basic form, slowly and without stopping.</li>
+          <li><strong>One pattern:</strong> choose one that suits the song.</li>
+          <li><strong>Two patterns:</strong> one for the verse, one for the chorus.</li>
+        </ol>
+        <p>Different chords in your song? Under “Tools,” the Piano Guide shows you every inversion of the common chords, with fingering.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Tool: Piano Guide →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Knowledge: Sing &amp; Play →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article: The 4-Chord Phenomenon →</button>
+        </div>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_EN = {"2,1":"<strong>Octave (2 : 1):</strong> Two long green root waves fit exactly <strong>4 half-length orange waves</strong>. In Track 3, the combined shape repeats identically at every dashed vertical mark — that’s why octaves almost fuse into one note.","3,2":"<strong>Perfect 5th (3 : 2):</strong> While the root completes 2 long green waves, the upper tone draws exactly <strong>3 orange waves</strong>. They lock cleanly together again every 2 cycles — steady, open, and full of power.","4,3":"<strong>Perfect 4th (4 : 3):</strong> 3 green cycles line up neatly with 4 orange cycles, then the whole pattern restarts in sync.","5,4":"<strong>Major 3rd (5 : 4):</strong> 4 green cycles meet 5 orange cycles. Track 3 draws a smooth, rolling wave — the warm sound behind major chords.","6,5":"<strong>Minor 3rd (6 : 5):</strong> 5 green cycles against 6 orange cycles — slightly tighter overlap than the Major 3rd, giving minor harmony its soulful color.","5,3":"<strong>Major 6th (5 : 3):</strong> Ratio 1.67 : 1 — the inversion of the Minor 3rd. Wide, singing, and nicely settled.","45,32":"<strong>Tritone (45 : 32):</strong> The orange wave crests refuse to line up cleanly with the green grid — watch Track 3 turn spiky and restless with tension!","16,15":"<strong>Minor 2nd (16 : 15):</strong> Both waves move at nearly the same speed, drifting slowly in and out of sync — creating those pulsing thick-and-thin swells in Track 3 (beating)."};
 const PHYSICS_OVERTONES_EN = [{"num":1,"note":"C2","ratio":"1× · Root","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Perf. 5th","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd Oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Maj 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Perf. 5th","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Nat. 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd Oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Maj 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Maj 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Alphorn Fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Perf. 5th","freq":784.92,"special":false}];
