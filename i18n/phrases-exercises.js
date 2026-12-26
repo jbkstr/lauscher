@@ -5364,7 +5364,7 @@ registerColocatedPhrases({
     ur: "جوڑا (Dyad)",
     tr: "Birlikte tını",
     ar: "عزف متزامن",
-    nl: "Samenklang"
+    nl: "Samenklank"
   },
   "{exact} exakt, {close} knapp • Ø {avg} ms": {
     fr: "{exact} exacts, {close} justes • Moy. {avg} ms",

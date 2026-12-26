@@ -372,7 +372,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
           – <strong>Kleine letter <code>m</code></strong> (<em>Minor</em>, Duits <strong><code>k</code></strong> = <em>klein</em>) is altijd <strong>1 halve toon smaller</strong> en klinkt warmer of spannender (bijv. <code>m3</code> / <code>k3</code> = kleine terts, 3 halve tonen). Let goed op het verschil tussen <code>m</code> en <code>M</code> — ze staan voor totaal verschillende klanken!</li>
         <li><strong><code>TT</code> = Tritonus:</strong> Het opvallende middelpunt van 6 halve tonen dat het octaaf precies middendoor deelt tussen <code>P4</code> en <code>P5</code>.</li>
       </ul>
-      <p><em>Notatie wisselen:</em> Je kunt altijd schakelen tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzikale notatie → Intervalbenaming</strong>.</p>
+      <p><em>Notatie wisselen:</em> Je kunt altijd schakelen tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzikale notatie → Intervalnaamgeving</strong>.</p>
 
       <div class="article-highlight-box">
         <h4>Meezingen, vergelijken &amp; examen</h4>

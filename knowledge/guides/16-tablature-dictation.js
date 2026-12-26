@@ -224,7 +224,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
         <li><strong>1. Luisteren:</strong> De frase klinkt meteen. Met <strong>Frase beluisteren</strong> hoor je haar zo vaak je wilt. Een markering loopt mee in de tab en laat zien welke noot er klinkt.</li>
         <li><strong>2. Schrijven:</strong> Tik op de toets op snaar en fret. De noot klinkt, het cijfer verschijnt op de gemarkeerde plek in de tab en de volgende plek is aan de beurt.</li>
         <li><strong>3. Vergelijken:</strong> <strong>Mijn tab</strong> speelt af wat je tot nu toe hebt opgeschreven. Tik in de tab op een plek om die te horen en aan te passen. Met de Delete-toets haal je een noot weer weg.</li>
-        <li><strong>4. Controleren:</strong> Er telt niets mee totdat je op <strong>Controleer</strong> tikt. Goede noten krijgen een vinkje en blijven staan. Bij de eerste foute noot hoor je of die te hoog of te laag is.</li>
+        <li><strong>4. Controleren:</strong> Er telt niets mee totdat je op <strong>Controleren</strong> tikt. Goede noten krijgen een vinkje en blijven staan. Bij de eerste foute noot hoor je of die te hoog of te laag is.</li>
       </ul>
       <p><strong>Volgende</strong> lost de opgave op en toont je de hele tab.</p>
 

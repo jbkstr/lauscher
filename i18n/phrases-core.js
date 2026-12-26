@@ -318,7 +318,7 @@ registerColocatedPhrases({
     ur: "3. کان میں مشترکہ موج (مجموعہ)",
     tr: "3. Kulaktaki tınlama (toplam dalga)",
     ar: "3. التناغم في الأذن (الموجة المركّبة)",
-    nl: "3. Samenklang in je oor (somgolf)"
+    nl: "3. Samenklank in je oor (somgolf)"
   },
   "4 halbe Noten aus Do, Re, Mi und Fa – ideal für den Einstieg": {
     fr: "4 blanches parmi Do, Re, Mi et Fa — idéal pour débuter",
@@ -13610,7 +13610,7 @@ registerColocatedPhrases({
     ur: "یہ فقرہ Cmaj7 پر C4 سے شروع ہوتا ہے اور B4 (بڑی ساتویں) کو ہدف بناتا ہے۔",
     tr: "Cümle Cmaj7 üzerinde C4 ile başlar ve B4 (büyük yedili) sesini hedefler.",
     ar: "تبدأ العبارة على C4 فوق Cmaj7 وتستهدف B4 (السابعة الكبيرة).",
-    nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (groot septiem)."
+    nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (grote septiem)."
   },
   "Wähle das passende Notenbild": {
     fr: "Choisis la partition correspondante",
