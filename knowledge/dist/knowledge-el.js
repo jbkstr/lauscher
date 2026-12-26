@@ -3162,39 +3162,39 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Άρθρο: Το φαινόμενο των 4 συγχορδιών →</button>
         </div>
       </div>
-    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Γιατί η μείζονα ακούγεται κάποιες φορές λυπητερή;","subtitle":"Τέσσερις συγχορδίες, τρεις εκδοχές. Πώς αλλάζουν το τέμπο και η μελωδία τη διάθεση;","tag":"Μείζονα και συναίσθημα","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Listening experiment</span>
-        <h2>A reunion or a goodbye?</h2>
-        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+        <span class="k-card-tag tag-lilac">Πείραμα ακρόασης</span>
+        <h2>Αντάμωμα ή αποχαιρετισμός;</h2>
+        <p class="article-lead">Δύο άνθρωποι χαιρετιούνται κουνώντας το χέρι στην αποβάθρα. Το τρένο φτάνει ή φεύγει; Άκου και τις δύο εκδοχές. Ποια σου ταιριάζει σε κάθε σκηνή;</p>
 
         <div class="article-highlight-box">
-          <h3>What changes the second time?</h3>
+          <h3>Τι αλλάζει τη δεύτερη φορά;</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Ζωηρά</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Αργά</button>
           </div>
         </div>
 
-        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+        <p>Και στις δύο εκδοχές ακούς <strong>Ντο μείζονα, Φα μείζονα, Σολ μείζονα και πάλι Ντο μείζονα</strong>. Ακόμη και οι ψηλότερες νότες ανεβαίνουν με τον ίδιο τρόπο. Στην εκδοχή B όμως περιμένεις δυόμισι φορές περισσότερο μέχρι την επόμενη συγχορδία. Τραγούδησε την ψηλότερη νότα κάθε συγχορδίας. Στην τρίτη, νιώθεις πόσο περιμένεις την τελευταία νότα;</p>
 
-        <h3>What does “major” tell you?</h3>
-        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+        <h3>Τι σου λέει η λέξη «μείζονα»;</h3>
+        <p>Παίξε μαζί Ντο, Μι και Σολ. Θα ακούσεις τη συγχορδία Ντο μείζονα. Το Μι είναι μια μεγάλη τρίτη πάνω από το Ντο. Από αυτή την τρίτη καταλαβαίνεις ότι η συγχορδία είναι μείζονα. Το αν η μουσική σού φαίνεται χαρούμενη, ήρεμη ή μελαγχολική εξαρτάται και από το <strong>πώς κινούνται οι νότες</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Now follow the top note</h3>
-          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <h3>Ακολούθησε την ψηλότερη νότα</h3>
+          <p>Σύγκρινε τις εκδοχές B και C. Είναι εξίσου αργές. Σιγοτραγούδησε πρώτα τη μία γραμμή και μετά την άλλη.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Ανοδικά</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Καθοδικά</button>
           </div>
         </div>
 
-        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
-        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
-        <h3>Back at the station</h3>
-        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
-        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+        <p>Στην εκδοχή B η ψηλότερη φωνή ανεβαίνει βήμα βήμα ως την τονική <strong>(Σολ – Λα – Σι – Ντο)</strong>. Στην εκδοχή C κατεβαίνει <strong>(Ντο – Λα – Σολ – Μι)</strong>. Όλες οι άλλες φωνές μένουν ίδιες. Η καθοδική γραμμή μπορεί να μοιάζει με αναστεναγμό. Ίσως ακούς και λίγη ανακούφιση.</p>
+        <p>Δοκίμασέ το με τη φωνή σου. Πες δύο φορές «Τα λέμε», πρώτα γρήγορα ανεβάζοντας τον τόνο και μετά αργά χαμηλώνοντάς τον. Τη δεύτερη φορά ίσως νιώσεις λίγη από τη θλίψη του αποχαιρετισμού. Τέτοιες γνώριμες κινήσεις της φωνής όταν μιλάμε τις ακούμε και στη μελωδία.</p>
+        <h3>Πίσω στην αποβάθρα</h3>
+        <p>Άκου ξανά την εκδοχή C και φαντάσου ότι το πρόσωπο που περιμένεις κατεβαίνει επιτέλους από το τρένο. Μετά άκου την ίδια εκδοχή και φαντάσου το τρένο να απομακρύνεται. Αλλάζει η εντύπωσή σου; Η ιστορία που έχεις στο μυαλό σου επηρεάζει κι αυτή το πώς νιώθεις.</p>
+        <p><strong>Την επόμενη φορά που θα ακούσεις ένα τραγούδι,</strong> περίγραψε πρώτα τη διάθεση που σου δημιουργεί. Μετά πρόσεξε το τέμπο και τραγούδησε τη μελωδία. Μόνο τότε έλεγξε αν η τελευταία συγχορδία είναι μείζονα ή ελάσσονα. Έτσι θα ξεχωρίζεις τα δύο, ακόμη κι όταν ο αποχαιρετισμός ακούγεται σε μείζονα.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};

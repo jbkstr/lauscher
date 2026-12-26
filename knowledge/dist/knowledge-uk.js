@@ -3126,39 +3126,39 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Стаття: Феномен 4 акордів →</button>
         </div>
       </div>
-    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Чому мажор іноді звучить сумно?","subtitle":"Чотири акорди, три версії. Як темп і мелодія змінюють настрій?","tag":"Мажор і почуття","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Listening experiment</span>
-        <h2>A reunion or a goodbye?</h2>
-        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+        <span class="k-card-tag tag-lilac">Слуховий експеримент</span>
+        <h2>Зустріч чи прощання?</h2>
+        <p class="article-lead">Двоє людей махають одне одному на пероні. Потяг прибуває чи від’їжджає? Послухай обидві версії. Яка, на твою думку, пасує до кожної сцени?</p>
 
         <div class="article-highlight-box">
-          <h3>What changes the second time?</h3>
+          <h3>Що змінюється вдруге?</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Жваво</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Повільно</button>
           </div>
         </div>
 
-        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+        <p>В обох версіях звучать <strong>До мажор, Фа мажор, Соль мажор і знову До мажор</strong>. Навіть найвищі звуки піднімаються однаково. Але у версії B на наступний акорд доводиться чекати у два з половиною рази довше. Підспівуй найвищий звук кожного акорду. Відчуваєш на третьому акорді, як довго ти чекаєш на останній звук?</p>
 
-        <h3>What does “major” tell you?</h3>
-        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+        <h3>Про що говорить слово «мажор»?</h3>
+        <p>Зіграй одночасно До, Мі й Соль, і ти почуєш тризвук До мажор. Мі на велику терцію вище за До. Саме за цією терцією ти впізнаєш мажорний тризвук. А чи здається тобі музика радісною, спокійною або тужливою, залежить і від того, <strong>як рухаються голоси</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Now follow the top note</h3>
-          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <h3>Простеж за найвищим звуком</h3>
+          <p>Порівняй B і C. Обидві версії однаково повільні. Наспівай спочатку одну мелодію, потім іншу.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Вгору</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Вниз</button>
           </div>
         </div>
 
-        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
-        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
-        <h3>Back at the station</h3>
-        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
-        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+        <p>У версії B верхній голос крок за кроком піднімається до тоніки <strong>(Соль – Ля – Сі – До)</strong>. У версії C він спускається <strong>(До – Ля – Соль – Мі)</strong>. Інші голоси не змінюються. Низхідна мелодія може нагадувати зітхання. Можливо, ти чуєш у ньому й полегшення.</p>
+        <p>Спробуй це власним голосом. Двічі скажи «До зустрічі», спершу швидко й підвищуючи тон, потім повільно й знижуючи його. Вдруге, можливо, вже відчуєш легкий смуток прощання. Такі знайомі мовні інтонації можна почути й у мелодії.</p>
+        <h3>Знову на пероні</h3>
+        <p>Ще раз увімкни C й уяви, що людина, на яку ти чекаєш, нарешті виходить із потяга. Потім послухай ту саму версію й уяви, як потяг віддаляється. Чи змінилося твоє враження? Історія, яку ти уявляєш, теж впливає на твої почуття.</p>
+        <p><strong>Коли наступного разу почуєш пісню,</strong> спочатку опиши її настрій. Потім прислухайся до темпу й наспівай мелодію. Лише тоді перевір, який останній акорд, мажорний чи мінорний. Так ти зможеш розрізняти ці дві речі, навіть коли прощання звучить у мажорі.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};

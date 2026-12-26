@@ -3120,39 +3120,39 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">مضمون: 4 کورڈز کا حیرت انگیز راز →</button>
         </div>
       </div>
-    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"میجر کبھی کبھی اداس کیوں لگتا ہے؟","subtitle":"چار کورڈ، تین انداز۔ رفتار اور دھن سے موسیقی کا تاثر کیسے بدلتا ہے؟","tag":"میجر اور احساس","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Listening experiment</span>
-        <h2>A reunion or a goodbye?</h2>
-        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+        <span class="k-card-tag tag-lilac">سننے کا تجربہ</span>
+        <h2>ملاقات یا الوداع؟</h2>
+        <p class="article-lead">پلیٹ فارم پر دو لوگ ایک دوسرے کو ہاتھ ہلا کر اشارہ کر رہے ہیں۔ ٹرین آ رہی ہے یا جا رہی ہے؟ دونوں انداز سنیے۔ آپ کے خیال میں کس منظر کے لیے کون سا انداز موزوں ہے؟</p>
 
         <div class="article-highlight-box">
-          <h3>What changes the second time?</h3>
+          <h3>دوسری بار کیا بدلتا ہے؟</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · تیز</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · آہستہ</button>
           </div>
         </div>
 
-        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+        <p>دونوں بار آپ کو <strong>⁦C⁩ میجر، ⁦F⁩ میجر، ⁦G⁩ میجر اور پھر ⁦C⁩ میجر</strong> سنائی دیتے ہیں۔ یہاں تک کہ سب سے اونچے سُر بھی ایک ہی طرح اوپر جاتے ہیں۔ مگر انداز ⁦B⁩ میں اگلے کورڈ تک کا وقفہ ڈھائی گنا ہو جاتا ہے۔ ہر کورڈ کا سب سے اونچا سُر ساتھ ساتھ گائیے۔ تیسرے کورڈ پر محسوس کیجیے کہ آخری سُر کے لیے کتنا انتظار کرنا پڑتا ہے۔</p>
 
-        <h3>What does “major” tell you?</h3>
-        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+        <h3>لفظ «میجر» سے کیا پتا چلتا ہے؟</h3>
+        <p>⁦C⁩، ⁦E⁩ اور ⁦G⁩ ایک ساتھ بجائیے تو آپ کو ⁦C⁩ میجر کا تین سُروں والا کورڈ سنائی دے گا۔ ⁦E⁩ کا سُر ⁦C⁩ سے ایک میجر تھرڈ اوپر ہے۔ اسی سے آپ پہچانتے ہیں کہ یہ کورڈ میجر ہے۔ موسیقی آپ کو خوش گوار، پُرسکون یا اداس لگتی ہے، اس کا انحصار اس بات پر بھی ہے کہ <strong>سُر کس طرح حرکت کرتے ہیں</strong>۔</p>
 
         <div class="article-highlight-box">
-          <h3>Now follow the top note</h3>
-          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <h3>اب سب سے اونچے سُر پر دھیان دیجیے</h3>
+          <p>⁦B⁩ اور ⁦C⁩ کا موازنہ کیجیے۔ دونوں کی رفتار یکساں طور پر دھیمی ہے۔ پہلے ایک دھن کے ساتھ گنگنائیے، پھر دوسری کے ساتھ۔</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · اوپر کی طرف</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · نیچے کی طرف</button>
           </div>
         </div>
 
-        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
-        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
-        <h3>Back at the station</h3>
-        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
-        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+        <p>انداز ⁦B⁩ میں سب سے اونچی آواز قدم بہ قدم ٹانک تک چڑھتی ہے <strong>⁦(G ‑ A ‑ B ‑ C)⁩</strong>۔ انداز ⁦C⁩ میں یہ نیچے اترتی ہے <strong>⁦(C ‑ A ‑ G ‑ E)⁩</strong>۔ باقی تمام آوازیں وہی رہتی ہیں۔ اترتی ہوئی دھن ایک آہ جیسی لگ سکتی ہے۔ شاید آپ کو اس میں سکون کی سانس بھی سنائی دے۔</p>
+        <p>اپنی آواز سے آزمائیے۔ دو بار کہیے «پھر ملیں گے»۔ پہلی بار تیزی سے سُر اوپر لے جاتے ہوئے اور دوسری بار آہستہ سے سُر نیچے لاتے ہوئے۔ شاید دوسری بار آپ کو جدائی کی ہلکی سی اداسی محسوس ہو۔ بول چال کے یہ مانوس اتار چڑھاؤ ہمیں دھن میں بھی سنائی دے سکتے ہیں۔</p>
+        <h3>پھر اسی پلیٹ فارم پر</h3>
+        <p>دوبارہ ⁦C⁩ سنیے اور تصور کیجیے کہ جس کا آپ انتظار کر رہے ہیں وہ آخرکار ٹرین سے اتر رہا ہے۔ اب یہی دھن پھر سنیے اور تصور کیجیے کہ ٹرین دور جا رہی ہے۔ کیا آپ کا تاثر بدلا؟ آپ کے ذہن میں چلنے والی کہانی بھی آپ کے احساس پر اثر ڈالتی ہے۔</p>
+        <p><strong>اگلی بار جب کوئی گانا سنیں تو</strong> پہلے بتائیے کہ اس سے کیسا احساس ہوتا ہے۔ پھر رفتار پر دھیان دیجیے اور دھن کے ساتھ گائیے۔ اس کے بعد دیکھیے کہ آخری کورڈ میجر ہے یا مائنر۔ یوں آپ دونوں باتوں میں فرق کر سکیں گے، چاہے الوداع کی دھن میجر ہی میں کیوں نہ ہو۔</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};

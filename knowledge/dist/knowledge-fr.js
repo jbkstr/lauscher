@@ -3134,39 +3134,39 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article : Le phénomène des 4 accords →</button>
         </div>
       </div>
-    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Pourquoi le majeur sonne-t-il parfois triste ?","subtitle":"Quatre accords, trois versions. Comment le tempo et la mélodie changent-ils l’ambiance ?","tag":"Majeur et émotions","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Listening experiment</span>
-        <h2>A reunion or a goodbye?</h2>
-        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+        <span class="k-card-tag tag-lilac">Expérience d’écoute</span>
+        <h2>Retrouvailles ou adieux ?</h2>
+        <p class="article-lead">Sur le quai, deux personnes se font signe. Le train arrive ou il repart ? Écoute les deux versions. Laquelle choisirais-tu pour chaque scène ?</p>
 
         <div class="article-highlight-box">
-          <h3>What changes the second time?</h3>
+          <h3>Qu’est-ce qui change à la deuxième écoute ?</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Vif</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Lent</button>
           </div>
         </div>
 
-        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+        <p>Dans les deux versions, tu entends <strong>Do majeur, Fa majeur, Sol majeur et à nouveau Do majeur</strong>. Même les notes les plus aiguës montent de la même façon. Mais dans B, il faut attendre deux fois et demie plus longtemps entre deux accords. Chante la note la plus aiguë de chaque accord. Au troisième, tu sens comme la dernière note se fait attendre ?</p>
 
-        <h3>What does “major” tell you?</h3>
-        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+        <h3>Que veut dire « majeur » ?</h3>
+        <p>Joue Do, Mi et Sol ensemble. Tu entends l’accord parfait de Do majeur. Du Do au Mi, il y a une tierce majeure. C’est à elle que tu reconnais ici le majeur. Que la musique te semble joyeuse, paisible ou mélancolique dépend aussi du <strong>mouvement des notes</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Now follow the top note</h3>
-          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <h3>Suis la note la plus aiguë</h3>
+          <p>Compare B et C. Les deux versions sont aussi lentes l’une que l’autre. Fredonne une ligne, puis l’autre.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · En montant</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · En descendant</button>
           </div>
         </div>
 
-        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
-        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
-        <h3>Back at the station</h3>
-        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
-        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+        <p>Dans B, la voix du haut monte pas à pas vers la tonique <strong>(Sol – La – Si – Do)</strong>. Dans C, elle descend <strong>(Do – La – Sol – Mi)</strong>. Toutes les autres voix restent identiques. La descente peut évoquer un soupir. Peut-être même un soupir de soulagement.</p>
+        <p>Essaie avec ta voix. Dis deux fois « À bientôt », d’abord vite en montant, puis lentement en descendant. La deuxième fois, tu ressens peut-être déjà un peu la tristesse du départ. On retrouve ces inflexions familières de la parole dans les mélodies.</p>
+        <h3>Retour sur le quai</h3>
+        <p>Réécoute C en imaginant que la personne que tu attends descend enfin du train. Puis écoute la même version en imaginant le train qui s’éloigne. Ton impression change ? L’histoire que tu imagines joue aussi sur ce que tu ressens.</p>
+        <p><strong>La prochaine fois que tu écoutes une chanson,</strong> décris d’abord son ambiance. Écoute ensuite le tempo et chante la mélodie. Puis vérifie si le dernier accord est majeur ou mineur. Tu apprendras à distinguer les deux, même quand les adieux sont en majeur.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};

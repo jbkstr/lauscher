@@ -3188,39 +3188,39 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">مقال: ظاهرة التآلفات الأربعة →</button>
         </div>
       </div>
-    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Why can a major key sound sad?","subtitle":"Four chords, three versions. How do tempo and melody change the mood?","tag":"Major keys & mood","render":() => `
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"لماذا يبدو السلم الكبير حزينًا أحيانًا؟","subtitle":"أربعة تآلفات وثلاث نسخ. كيف تؤثر السرعة واللحن في إحساسك بالموسيقى؟","tag":"السلم الكبير والمشاعر","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Listening experiment</span>
-        <h2>A reunion or a goodbye?</h2>
-        <p class="article-lead">Two people wave to each other at a train station. Is the train pulling in or pulling away? Listen to both versions. Which one fits each scene for you?</p>
+        <span class="k-card-tag tag-lilac">تجربة استماع</span>
+        <h2>لقاء أم وداع؟</h2>
+        <p class="article-lead">شخصان يلوّح كل منهما للآخر على رصيف المحطة. هل القطار قادم أم مغادر؟ استمع إلى النسختين. أيّهما تناسب كل مشهد في رأيك؟</p>
 
         <div class="article-highlight-box">
-          <h3>What changes the second time?</h3>
+          <h3>ما الذي يتغيّر في المرة الثانية؟</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Brisk</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Slow</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · بنشاط</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · ببطء</button>
           </div>
         </div>
 
-        <p>Both versions use <strong>C major, F major, G major and C major again</strong>. Even the top notes rise in exactly the same way. In B, though, each new chord takes two and a half times as long to arrive. Sing along with the top notes. On the third chord, can you feel the wait for the last note?</p>
+        <p>في النسختين تسمع <strong>⁦C⁩ كبير، ثم ⁦F⁩ كبير، ثم ⁦G⁩ كبير، ثم ⁦C⁩ كبير من جديد</strong>. حتى النغمات الأعلى تصعد بالطريقة نفسها. لكن في النسخة ⁦B⁩ يستغرق الانتقال إلى التآلف التالي ضعفين ونصف ضعف الوقت. غنِّ أعلى نغمة في كل تآلف مع الموسيقى. عند التآلف الثالث، هل تشعر بطول انتظارك للنغمة الأخيرة؟</p>
 
-        <h3>What does “major” tell you?</h3>
-        <p>Play C, E and G together and you hear a C major triad. E is a major third above C. That interval tells you this triad is major. Whether the music feels cheerful, calm or wistful also depends on <strong>how the notes move</strong>.</p>
+        <h3>ماذا تعني كلمة «كبير»؟</h3>
+        <p>اعزف النغمات ⁦C⁩ و⁦E⁩ و⁦G⁩ معًا لتسمع تآلف ⁦C⁩ الكبير الثلاثي. تفصل بين ⁦C⁩ و⁦E⁩ مسافة ثالثة كبيرة صعودًا. منها تعرف أن التآلف كبير. أما إحساسك بالفرح أو الهدوء أو الشجن فيعتمد أيضًا على <strong>حركة النغمات</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Now follow the top note</h3>
-          <p>Compare B and C. Both are equally slow. Hum along with one line, then the other.</p>
+          <h3>تتبّع الآن أعلى نغمة</h3>
+          <p>قارن بين النسختين ⁦B⁩ و⁦C⁩. كلتاهما بالسرعة البطيئة نفسها. دندن مع اللحن الأول ثم مع الثاني.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Rising</button>
-            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Falling</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · صعودًا</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · هبوطًا</button>
           </div>
         </div>
 
-        <p>In B the top line climbs step by step to the tonic <strong>(G – A – B – C)</strong>. In C it falls <strong>(C – A – G – E)</strong>. All the other parts stay the same. The falling line might sound like a sigh. You might even hear relief in it.</p>
-        <p>Try it with your own voice. Say “See you soon” twice, first quickly with a rising voice, then slowly with a falling voice. The second time you might hear a hint of sadness in the goodbye. We can hear those familiar patterns of speech in a melody, too.</p>
-        <h3>Back at the station</h3>
-        <p>Play C again and picture someone finally stepping off the train. Then listen to that same version as you imagine the train pulling away. Does it feel different? The story you have in mind shapes what you feel, too.</p>
-        <p><strong>Next time you hear a song,</strong> describe its mood first. Then listen for the tempo and sing along with the melody. Only then check whether the final chord is major or minor. That way you can tell the two questions apart, even when a goodbye is in a major key.</p>
+        <p>في النسخة ⁦B⁩ يصعد الصوت الأعلى خطوة خطوة إلى درجة القرار <strong>⁦(G ‑ A ‑ B ‑ C)⁩</strong>. وفي النسخة ⁦C⁩ يهبط <strong>⁦(C ‑ A ‑ G ‑ E)⁩</strong>. تبقى الأصوات الأخرى كما هي. قد يبدو هبوط اللحن كأنه تنهيدة. وربما تسمع فيها شيئًا من الارتياح.</p>
+        <p>جرّب بصوتك. قل «إلى اللقاء» مرتين، أولًا بسرعة مع رفع نبرة صوتك، ثم ببطء مع خفضها. ربما تشعر في المرة الثانية بشيء من حزن الوداع. يمكننا أن نسمع في اللحن أيضًا هذه النبرات المألوفة من كلامنا.</p>
+        <h3>عودة إلى رصيف المحطة</h3>
+        <p>استمع مجددًا إلى النسخة ⁦C⁩ وتخيّل أن الشخص الذي تنتظره ينزل أخيرًا من القطار. ثم استمع إلى النسخة نفسها وتخيّل القطار يبتعد. هل تغيّر انطباعك؟ القصة التي تتخيّلها تؤثر هي أيضًا في مشاعرك.</p>
+        <p><strong>في المرة القادمة التي تسمع فيها أغنية،</strong> صِف أولًا الجو الذي توحي به. ثم انتبه إلى السرعة وغنِّ مع اللحن. بعد ذلك فقط تحقّق مما إذا كان التآلف الأخير كبيرًا أم صغيرًا. هكذا تميّز بين نوع التآلف وإحساسك، حتى لو كان الوداع على سلم كبير.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
