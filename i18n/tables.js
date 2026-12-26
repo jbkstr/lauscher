@@ -1,6 +1,6 @@
 /**
  * Lauscher • Lokalisierte Musik- & App-Tabellen (ko-lokalisiert je Eintrag)
- * Enthält alle 23 Katalog-Tabellen (Intervalle, Akkorde, Modi, Rhythmus, Produktion, Profil usw.) in 10 Sprachen.
+ * Enthält alle 23 Katalog-Tabellen (Intervalle, Akkorde, Modi, Rhythmus, Produktion, Profil usw.) in 12 Sprachen.
  */
 
 registerColocatedTables({
@@ -276,7 +276,7 @@ registerColocatedTables({
       fr: "Tablature • Dictée",
       es: "Tablatura • Dictado",
       it: "Tablatura • Dettato",
-      nl: "Tablatuur • Tabdictee",
+      nl: "Tabulatuur • Tabdictee",
       pl: "Tabulatura • Dyktando",
       tr: "Tablatür • Dikte",
       uk: "Табулатура • Диктант",
@@ -289,7 +289,7 @@ registerColocatedTables({
       fr: "Tablature • Placer les doigts",
       es: "Tablatura • Colocar los dedos",
       it: "Tablatura • Posizionare le dita",
-      nl: "Tablatuur • Vind de frets",
+      nl: "Tabulatuur • Grepen plaatsen",
       pl: "Tabulatura • Ustawianie palców",
       tr: "Tablatür • Parmak Yerleştirme",
       uk: "Табулатура • Пошук ладів",
@@ -302,7 +302,7 @@ registerColocatedTables({
       fr: "Tablature • Accords en tablature",
       es: "Tablatura • Acordes en tablatura",
       it: "Tablatura • Accordi in tablatura",
-      nl: "Tablatuur • Akkoorden in tabs",
+      nl: "Tabulatuur • Akkoorden in tab",
       pl: "Tabulatura • Akordy w tabulaturze",
       tr: "Tablatür • Tabda Akorlar",
       uk: "Табулатура • Акорди в табулатурі",
@@ -315,7 +315,7 @@ registerColocatedTables({
       fr: "Tablature • Signes de jeu",
       es: "Tablatura • Signos de ejecución",
       it: "Tablatura • Segni di esecuzione",
-      nl: "Tablatuur • Speeltekens",
+      nl: "Tabulatuur • Speeltekens",
       pl: "Tabulatura • Znaki wykonawcze",
       tr: "Tablatür • Çalış İşaretleri",
       uk: "Табулатура • Знаки виконання",
@@ -328,7 +328,7 @@ registerColocatedTables({
       fr: "Tablature • Tablature à l’oreille",
       es: "Tablatura • Tablatura de oído",
       it: "Tablatura • Tablatura a orecchio",
-      nl: "Tablatuur • Tab op gehoor",
+      nl: "Tabulatuur • Tab op het gehoor",
       pl: "Tabulatura • Tabulatura ze słuchu",
       tr: "Tablatür • Kulaktan tab",
       uk: "Табулатура • Табулатура на слух",
@@ -341,7 +341,7 @@ registerColocatedTables({
       fr: "Tablature • Lire des tablatures",
       es: "Tablatura • Leer tablaturas",
       it: "Tablatura • Leggere le tablature",
-      nl: "Tablatuur • Tabs lezen",
+      nl: "Tabulatuur • Tabs lezen",
       pl: "Tabulatura • Czytanie tabulatury",
       tr: "Tablatür • Tab okuma",
       uk: "Табулатура • Читання табулатури",

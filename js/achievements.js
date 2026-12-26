@@ -1,7 +1,7 @@
 /**
  * Lauscher • Lokale Meilensteine, Musiker-Titel & Bonus-Themes
  * 100 % lokal im Profil gespeichert, abschaltbar, ohne Punktestand- oder Serien-Zwang.
- * Texte liegen ko-lokalisiert für alle 10 Sprachen in i18n/achievements.js.
+ * Texte liegen ko-lokalisiert für alle 12 Sprachen in i18n/achievements.js.
  */
 
 // Zum Testen aller Meilensteine & Bonus-Themes: dev/lauscher-dev-profile.json über „Profil laden“

@@ -23,7 +23,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "fr": "Comment fonctionne « Tablature à l’oreille »",
     "es": "Cómo funciona «Tablatura de oído»",
     "it": "Come funziona «Tablatura a orecchio»",
-    "nl": "Zo werkt “Tab op gehoor”",
+    "nl": "Zo werkt “Tab op het gehoor”",
     "pl": "Jak działa „Tabulatura ze słuchu”",
     "tr": "“Kulaktan tab” nasıl işler?",
     "uk": "Як працює «Табулатура на слух»",

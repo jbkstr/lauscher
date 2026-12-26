@@ -1,4 +1,4 @@
-// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 10 Sprachen und kaputte Template-Strings.
+// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 12 Sprachen und kaputte Template-Strings.
 //  • Quellen i18n/*.js: Jede Übersetzung hat genau die Platzhalter ({n}, {name} …) ihrer Referenz
 //    (deutscher Schlüssel bei registerColocatedPhrases, sonst de bzw. en desselben Eintrags).
 //  • Keine Reste wie „undefined“, „NaN“, „${…}“ oder „{{…}}“ in Übersetzungen.
@@ -301,7 +301,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(calls.issues.map(x => x.replace(/^probe\.js:(\d+).*$/, "$1")).sort(), ["2", "3", "5"], calls.issues.join("\n"));
   });
 
-  t.test("Übersetzungen: Platzhalter-Parität über alle 10 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
+  t.test("Übersetzungen: Platzhalter-Parität über alle 12 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
     const entries = loadI18nSources();
     assert.ok(entries.some(e => e.kind === "phrases") && entries.some(e => e.kind === "static"), "i18n-Quellen nicht geladen");
     const res = scanTranslations(entries);

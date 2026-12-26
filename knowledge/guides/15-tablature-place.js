@@ -23,7 +23,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "fr": "Comment fonctionne « Placer les doigts »",
     "es": "Cómo funciona «Colocar los dedos»",
     "it": "Come funziona «Posizionare le dita»",
-    "nl": "Zo werkt “Vind de frets”",
+    "nl": "Zo werkt “Grepen plaatsen”",
     "pl": "Jak działa „Ustawianie palców”",
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
@@ -211,7 +211,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <ul class="article-steps-list">
         <li><strong>1. Lezen:</strong> Het podium noemt een noot of akkoord. De toets ligt zoals in een tab, met de hoogste snaar bovenaan.</li>
         <li><strong>2. Plaatsen:</strong> Tik op een snaar en fret. Elke noot klinkt. Bij akkoorden maakt een tweede tik van de noot een <strong>X</strong>: deze snaar speel je niet. De derde tik maakt het vakje weer leeg. Tik op een andere fret op dezelfde snaar om je vinger te verplaatsen.</li>
-        <li><strong>3. Controleren:</strong> Noten tellen meteen mee. Bij akkoorden tik je op <strong>Controleer</strong> zodra je greep klaarstaat.</li>
+        <li><strong>3. Controleren:</strong> Noten tellen meteen mee. Bij akkoorden tik je op <strong>Controleren</strong> zodra je greep klaarstaat.</li>
         <li><strong>4. Fouten:</strong> Alleen wat niet klopt wordt gemarkeerd. Met <strong>Doel</strong> hoor je vervolgens hoe het akkoord hoort te klinken. Met <strong>Volgende</strong> krijg je het antwoord te zien.</li>
       </ul>
 

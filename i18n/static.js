@@ -1,5 +1,5 @@
 /**
- * Lauscher • Statische UI-Texte (data-i18n, alle 10 Sprachen ko-lokalisiert)
+ * Lauscher • Statische UI-Texte (data-i18n, alle 12 Sprachen ko-lokalisiert)
  * Jeder Schlüssel bündelt de, en, fr, es, it, pl, uk, ur, tr und ar direkt untereinander.
  */
 

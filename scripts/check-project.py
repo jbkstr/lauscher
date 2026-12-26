@@ -296,7 +296,7 @@ for (const tbl of tablesToCheck) {
   }
 }
 
-// 4. Alle zehn Pakete registrieren dieselbe Datenstruktur, ohne Laufzeit-Fallback.
+// 4. Alle zwölf Pakete registrieren dieselbe Datenstruktur, ohne Laufzeit-Fallback.
 const knowledge = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", sandbox);
 const base = knowledge.de?.data;
 if (!base?.knowledgeArticles?.length || !base?.categoryHelpGuides || !base?.chordsEncyclopedia?.length) {
@@ -690,7 +690,7 @@ def main() -> int:
         test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
-        f"{stats.get('staticKeys', '?')} data-i18n-Keys (11 Sprachen), "
+        f"{stats.get('staticKeys', '?')} data-i18n-Keys (12 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
         f"{test_summary}"

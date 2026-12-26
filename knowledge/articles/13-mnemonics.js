@@ -919,7 +919,7 @@ registerArticle({
               <strong>Spreek onderverdelingen hardop uit:</strong><br>
               • Kwartnoot (♩): <em>“Taart”</em> / <em>“Stap”</em><br>
               • Achtste paar (♪♪): <em>“Ap-pel”</em> / <em>“Lo-pen”</em><br>
-              • Achtste triool (3 per tel): <em>“A-na-nas”</em> / <em>“Tri-o-ol”</em><br>
+              • Achtste triool (3 per tel): <em>“A-na-nas”</em> / <em>“Ko-ko-noot”</em><br>
               • Vier zestienden (4 per tel): <em>“Cho-co-la-de”</em> / <em>“A-vo-ca-do”</em><br>
               <strong>Drieklank-recept in halve tonen:</strong><br>
               • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>

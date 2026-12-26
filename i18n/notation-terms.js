@@ -1,5 +1,5 @@
 /**
- * Lauscher • Ko-lokalisierte Texte für Notationsbegriffe, Symbole & Ablaufzeichen (alle 10 Sprachen)
+ * Lauscher • Ko-lokalisierte Texte für Notationsbegriffe, Symbole & Ablaufzeichen (alle 12 Sprachen)
  * Speist sowohl den Übungsmodus „Symbole & Spielanweisungen“ als auch das Wissensmodul.
  */
 

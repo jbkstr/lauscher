@@ -1,6 +1,6 @@
 /**
  * Lauscher • Dynamische Phrasen (Kern, Navigation, Konto, Wissen & Allgemein)
- * Alle 8 Zielsprachen (fr, es, it, pl, tr, uk, ur, ar) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
+ * Alle 10 Zielsprachen (fr, es, it, pl, tr, uk, ur, ar, nl, sv) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
  */
 
 registerColocatedPhrases({
@@ -344,7 +344,7 @@ registerColocatedPhrases({
     ur: "3. کان میں مشترکہ موج (مجموعہ)",
     tr: "3. Kulaktaki tınlama (toplam dalga)",
     ar: "3. التناغم في الأذن (الموجة المركّبة)",
-    nl: "3. Samenklang in je oor (somgolf)",
+    nl: "3. Samenklank in je oor (somgolf)",
     sv: "3. Samklangen i örat (summavåg)"
   },
   "4 halbe Noten aus Do, Re, Mi und Fa – ideal für den Einstieg": {
@@ -14710,7 +14710,7 @@ registerColocatedPhrases({
     ur: "یہ فقرہ Cmaj7 پر C4 سے شروع ہوتا ہے اور B4 (بڑی ساتویں) کو ہدف بناتا ہے۔",
     tr: "Cümle Cmaj7 üzerinde C4 ile başlar ve B4 (büyük yedili) sesini hedefler.",
     ar: "تبدأ العبارة على C4 فوق Cmaj7 وتستهدف B4 (السابعة الكبيرة).",
-    nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (groot septiem).",
+    nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (grote septiem).",
     sv: "Frasen börjar på C4 över Cmaj7 och siktar på H4 (stor septima)."
   },
   "Wähle das passende Notenbild": {

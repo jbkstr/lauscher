@@ -1,6 +1,6 @@
 /**
  * Lauscher • Dynamische Phrasen („… treffen“: Nachsingen mit Rückmeldung, js/sing-match.js)
- * Alle 8 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
+ * Alle 10 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar, nl, sv) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
  */
 
 registerColocatedPhrases({

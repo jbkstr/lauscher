@@ -282,7 +282,7 @@ module.exports = t => {
     }
   });
 
-  t.test("Anleitungen haben die Bass-Zeilen in allen zehn Sprachen", { tier: "fast" }, () => {
+  t.test("Anleitungen haben die Bass-Zeilen in allen zwölf Sprachen", { tier: "fast" }, () => {
     // Fehlende Zeilen innerhalb eines Sprachtextes meldet knowledge-batch.py nicht
     const fs = require("fs");
     const path = require("path");

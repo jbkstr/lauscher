@@ -1,6 +1,6 @@
 /**
  * Lauscher • Dynamische Phrasen (MIDI-Eingabe & MIDI-Spielübungen, js/midi.js & js/midi-play.js)
- * Alle 8 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
+ * Alle 10 Zielsprachen (fr, es, it, pl, uk, ur, tr, ar, nl, sv) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
  */
 
 registerColocatedPhrases({
@@ -769,7 +769,7 @@ registerColocatedPhrases({
     ur: "نصف یا مکمل سُر کا فاصلہ چیک کریں اور یہ سُر دوبارہ آزمائیں۔",
     tr: "Yarım/tam ses adımını kontrol et ve bu notayı tekrar dene.",
     ar: "تحقّق من خطوة نصف الدرجة أو الدرجة الكاملة وجرّب هذه النغمة مجددًا.",
-    nl: "Controleer de halve of hele toonsafstand en probeer deze noot opnieuw.",
+    nl: "Controleer de halve of hele toonafstand en probeer deze noot opnieuw.",
     sv: "Avgör om det är en halvton eller en helton och prova tonen igen."
   },
   "Starte auf {root} und spiele alle {n} Töne aufwärts.": {
@@ -2081,7 +2081,7 @@ registerColocatedPhrases({
     ur: "بائیں جانب دونوں اسٹافز کو اپنے کی بورڈ پر بجائیں:",
     tr: "Soldaki her iki porteyi orgunda çal:",
     ar: "اعزف المدرّجين على اليسار على الكيبورد:",
-    nl: "Speel beide balken links op je toetsenbord:",
+    nl: "Speel beide balken links op je keyboard:",
     sv: "Spela båda systemen till vänster på ditt keyboard:"
   },
   "Alle Töne links auf der Klaviatur antippen:": {

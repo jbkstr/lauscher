@@ -498,7 +498,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Modi horen</span>
         <h2>Zeven kleuren uit dezelfde zeven tonen</h2>
         <p class="article-lead">
-          Speel op een piano alleen de witte toetsen – één keer van C tot C, en één keer van D tot D. Het zijn precies dezelfde tonen, en toch klinkt de ene als een kinderliedje en de andere als Santana's <em>“Oye Como Va”</em>. De reden: als de grondtoon verschuift, verhuist het thuisgevoel mee en komen de halve toonsafstanden op andere plekken te liggen. Precies dat geeft elke modus zijn kleur.
+          Speel op een piano alleen de witte toetsen – één keer van C tot C, en één keer van D tot D. Het zijn precies dezelfde tonen, en toch klinkt de ene als een kinderliedje en de andere als Santana's <em>“Oye Como Va”</em>. De reden: als de grondtoon verschuift, verhuist het thuisgevoel mee en komen de halve toonafstanden op andere plekken te liggen. Precies dat geeft elke modus zijn kleur.
         </p>
 
         <h3>De truc: vergelijk altijd met majeur of mineur</h3>

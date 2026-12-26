@@ -332,7 +332,7 @@ registerRenderers("keys", {
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Waarom bestaan voortekens?</strong>
-          Elke majeurtoonladder vereist exact dezelfde stappenformule: <code>H – H – h – H – H – H – h</code> (halve toonafstanden tussen 3–4 en 7–8). Verschuif je van C omhoog naar <code>G</code>, dan ligt de 7e trap (<code>F</code>) te laag — door die te verhogen naar <code>Fis</code> herstel je de echte leidtoon.
+          Elke majeurtoonladder vereist exact dezelfde stappenformule: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (hele en halve stappen; halve toonafstanden tussen 3–4 en 7–8). Verschuif je van C omhoog naar <code>G</code>, dan ligt de 7e trap (<code>F</code>) te laag — door die te verhogen naar <code>Fis</code> herstel je de echte leidtoon.
         </div>
         <div class="physics-fact-item">
           <strong>Vaste voortekens vs. toevallige voortekens</strong>

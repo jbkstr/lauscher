@@ -98,7 +98,7 @@ registerRenderers("intervalNamingGuide", {
         </ul>
         <div class="k-meta-box">
           <div><strong>Actieve symbolen:</strong> Secunden: <code>${sym("m2")}</code> (1 HT) vs. <code>${sym("M2")}</code> (2 HT) · Tertsen: <code>${sym("m3")}</code> (3 HT) vs. <code>${sym("M3")}</code> (4 HT)</div>
-          <div><strong>Aanpassen:</strong> Wissel op elk moment tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzieknotatie → Intervalnaamgeving</strong>.</div>
+          <div><strong>Aanpassen:</strong> Wissel op elk moment tussen <strong>Internationaal (P / M / m)</strong> en <strong>Duits (P / G / k)</strong> via <strong>App-instellingen → Muzikale notatie → Intervalnaamgeving</strong>.</div>
         </div>
       </div>
     </details>

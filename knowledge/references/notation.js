@@ -532,7 +532,7 @@ registerRenderers("notation", {
         <li><strong>Octaaf 7</strong> (viergestreept, <code>c'''' – b''''</code>), gevolgd door alleen nog <code>C8</code>, de hoogste pianotoets.</li>
       </ul>
       <div class="k-meta-box">
-        <div><strong>In deze app:</strong> De labels onder de noten volgen je instelling voor “Toonbenaming” in de app-instellingen: “Internationaal” toont <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “Duits” toont <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>In deze app:</strong> De labels onder de noten volgen je instelling voor “Nootbenaming” in de app-instellingen: “Internationaal” toont <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “Duits” toont <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
         <div><strong>Let op bij keyboards &amp; DAW's:</strong> Sommige programma's en instrumenten (bijv. Ableton Live of Yamaha-keyboards) noemen de centrale C <code>C3</code> in plaats van <code>C4</code>. Het MIDI-nummer is altijd eenduidig: de centrale C is altijd noot 60.</div>
       </div>
     </article>
@@ -583,7 +583,7 @@ registerRenderers("notation", {
       </div>
       <h4>Boven en onder de balk lezen zonder traag te tellen</h4>
       <p>
-        Wanneer noten boven lijn 5 uitstijgen of onder lijn 1 duiken, verlengen korte horizontale streepjes — <strong>hulplijnen</strong> genoemd — de notenbalk alleen achter die noten. Deze trainer behandelt tot <strong>3 hulplijnen in beide richtingen</strong> — het kernbereik dat nodig is voor echte orkest-, band- en pianopartituren.
+        Wanneer noten boven lijn 5 uitstijgen of onder lijn 1 duiken, verlengen korte horizontale streepjes — <strong>hulplijnen</strong> genoemd — de notenbalk alleen bij die noten. Deze trainer behandelt tot <strong>3 hulplijnen in beide richtingen</strong> — het kernbereik dat nodig is voor echte orkest-, band- en pianopartituren.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">

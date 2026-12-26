@@ -915,7 +915,7 @@ runTest("Profil-Rolle: Entkopplung, Sanitization, i18n & rollenabhängige Teilen
   assert.equal(sb.sanitizeUserProfile({ role: "ungueltig" }).role, "self");
   assert.equal(sb.sanitizeUserProfile({}).role, "self");
 
-  // Alle Rollen haben Übersetzungen in allen 10 Sprachen
+  // Alle Rollen haben Übersetzungen in allen 12 Sprachen
   const langs = getLex("VALID_LANGUAGES");
   langs.forEach(lang => {
     st.settings.language = lang;
@@ -1392,7 +1392,7 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
     );
   }
 
-  // Alle 10 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
+  // Alle 12 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
   for (const lang of ["de", "en", "fr", "es", "it", "nl", "pl", "tr", "uk", "ur", "ar", "sv"]) {
     assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
   }

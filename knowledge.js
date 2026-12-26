@@ -17,7 +17,7 @@ function registerKnowledgeBundle(langCode, bundle) {
   };
 }
 
-// Nachladen der Wissens-Sprachen (alle 10 Sprachen inkl. DE/EN). index.html führt sie als
+// Nachladen der Wissens-Sprachen (alle 12 Sprachen inkl. DE/EN). index.html führt sie als
 // Platzhalter auf (type="text/plain" mit data-lazy-lang und data-lazy-src); im Mobile-Bundle sind sie
 // bereits eingebettet (dann gibt es keine solchen Platzhalter und hier passiert nichts).
 // knowledge-de.js enthält neben den deutschen Texten die gemeinsamen Struktur-Kataloge (Artikel-Reihenfolge,

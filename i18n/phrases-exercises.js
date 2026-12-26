@@ -1,6 +1,6 @@
 /**
  * Lauscher • Dynamische Phrasen (Übungen, Auswertung, Prüfung & Audio-Feedback)
- * Alle 8 Zielsprachen (fr, es, it, pl, tr, uk, ur, ar) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
+ * Alle 10 Zielsprachen (fr, es, it, pl, tr, uk, ur, ar, nl, sv) stehen direkt unter dem deutschen tr()/tf()-Schlüssel.
  */
 
 registerColocatedPhrases({
@@ -5849,7 +5849,7 @@ registerColocatedPhrases({
     ur: "جوڑا (Dyad)",
     tr: "Birlikte tını",
     ar: "عزف متزامن",
-    nl: "Samenklang",
+    nl: "Samenklank",
     sv: "Samklang"
   },
   "{exact} exakt, {close} knapp • Ø {avg} ms": {

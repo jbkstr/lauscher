@@ -24,7 +24,7 @@ const SUITES = {
     files: ["css/*.css", "index.html"]
   },
   "guards-i18n": {
-    title: "i18n-Platzhalter, Template-Reste & Typografie (10 Sprachen)",
+    title: "i18n-Platzhalter, Template-Reste & Typografie (12 Sprachen)",
     files: ["i18n.js", "i18n/*.js", "legal.js"]
   },
   "guards-knowledge": {

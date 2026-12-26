@@ -1,6 +1,6 @@
 /**
- * Lauscher • Startseiten-Zitate (alle 10 Sprachen ko-lokalisiert)
- * Neuen Spruch einfach als einen Eintrag mit de/en/fr/es/it/pl/uk/ur/tr/ar ergänzen.
+ * Lauscher • Startseiten-Zitate (alle 12 Sprachen ko-lokalisiert)
+ * Neuen Spruch einfach als einen Eintrag mit de/en/fr/es/it/pl/uk/ur/tr/ar/nl/sv ergänzen.
  */
 
 registerColocatedQuotes([
@@ -201,17 +201,17 @@ registerColocatedQuotes([
     sv: { cat: "Välkommen", text: "”Händerna upptagna? Slå på ’Bara lyssna’ så rullar övningarna vidare medan du tränar örat i tankarna!”" }
   },
   {
-    de: { cat: "Willkommen", text: "„Neugierig auf Fachbegriffe in einer anderen Sprache? In den Einstellungen wechselst du jederzeit zwischen zehn Sprachen – von Italiano über Türkçe bis العربية!“" },
-    en: { cat: "Welcome", text: "“Curious how music terms sound in other languages? In Settings you can switch between ten languages anytime — from Italiano to Türkçe to العربية!”" },
-    fr: { cat: "Bienvenue", text: "« Curieux de découvrir les termes musicaux dans d’autres langues ? Dans les Paramètres, tu passes à tout moment d’une langue à l’autre parmi dix — de l’Italiano au Türkçe jusqu’à l’العربية ! »" },
-    es: { cat: "Bienvenida", text: "«¿Curiosidad por los términos musicales en otros idiomas? En Ajustes puedes cambiar en cualquier momento entre diez idiomas: ¡del Italiano al Türkçe o al العربية!»" },
-    it: { cat: "Benvenuto", text: "«Curioso di scoprire i termini musicali in altre lingue? Nelle Impostazioni puoi passare in qualsiasi momento tra dieci lingue, dal Deutsch al Türkçe fino a العربية!»" },
-    nl: { cat: "Welkom", text: "“Benieuwd naar muziektermen in een andere taal? Bij Instellingen wissel je op elk moment tussen tien talen — van Italiano en Türkçe tot العربية!”" },
-    pl: { cat: "Powitanie", text: "„Ciekawi Cię, jak terminy muzyczne brzmią w innych językach? W Ustawieniach w każdej chwili przełączysz się między dziesięcioma językami — od Italiano przez Türkçe po العربية!”" },
-    uk: { cat: "Ласкаво просимо", text: "«Цікаво, як музичні терміни звучать іншими мовами? У Налаштуваннях можна будь-коли перемикатися між десятьма мовами — від Italiano й Türkçe до العربية!»" },
-    ur: { cat: "خوش آمدید", text: "«جاننا چاہتے ہیں کہ موسیقی کی اصطلاحات دوسری زبانوں میں کیسی لگتی ہیں؟ ترتیبات میں آپ کسی بھی وقت دس زبانوں کے درمیان بدل سکتے ہیں — Deutsch سے Türkçe اور العربية تک!»" },
-    tr: { cat: "Hoş Geldin", text: "“Müzik terimlerinin başka dillerde nasıl söylendiğini merak ediyor musun? Ayarlar’dan istediğin an on dil arasında geçiş yapabilirsin — Deutsch’tan Italiano’ya, oradan العربية’ya!”" },
-    ar: { cat: "أهلاً بك", text: "«فضولي لمعرفة المصطلحات الموسيقية بلغات أخرى؟ من الإعدادات يمكنك التبديل في أي وقت بين عشر لغات — من Deutsch إلى Türkçe وحتى اردو!»" },
+    de: { cat: "Willkommen", text: "„Neugierig auf Fachbegriffe in einer anderen Sprache? In den Einstellungen wechselst du jederzeit zwischen zwölf Sprachen – von Italiano über Türkçe bis العربية!“" },
+    en: { cat: "Welcome", text: "“Curious how music terms sound in other languages? In Settings you can switch between twelve languages anytime — from Italiano to Türkçe to العربية!”" },
+    fr: { cat: "Bienvenue", text: "« Curieux de découvrir les termes musicaux dans d’autres langues ? Dans les Paramètres, tu passes à tout moment d’une langue à l’autre parmi douze — de l’Italiano au Türkçe jusqu’à l’العربية ! »" },
+    es: { cat: "Bienvenida", text: "«¿Curiosidad por los términos musicales en otros idiomas? En Ajustes puedes cambiar en cualquier momento entre doce idiomas: ¡del Italiano al Türkçe o al العربية!»" },
+    it: { cat: "Benvenuto", text: "«Curioso di scoprire i termini musicali in altre lingue? Nelle Impostazioni puoi passare in qualsiasi momento tra dodici lingue, dal Deutsch al Türkçe fino a العربية!»" },
+    nl: { cat: "Welkom", text: "“Benieuwd naar muziektermen in een andere taal? Bij Instellingen wissel je op elk moment tussen twaalf talen — van Italiano en Türkçe tot العربية!”" },
+    pl: { cat: "Powitanie", text: "„Ciekawi Cię, jak terminy muzyczne brzmią w innych językach? W Ustawieniach w każdej chwili przełączysz się między dwunastoma językami — od Italiano przez Türkçe po العربية!”" },
+    uk: { cat: "Ласкаво просимо", text: "«Цікаво, як музичні терміни звучать іншими мовами? У Налаштуваннях можна будь-коли перемикатися між дванадцятьма мовами — від Italiano й Türkçe до العربية!»" },
+    ur: { cat: "خوش آمدید", text: "«جاننا چاہتے ہیں کہ موسیقی کی اصطلاحات دوسری زبانوں میں کیسی لگتی ہیں؟ ترتیبات میں آپ کسی بھی وقت بارہ زبانوں کے درمیان بدل سکتے ہیں — Deutsch سے Türkçe اور العربية تک!»" },
+    tr: { cat: "Hoş Geldin", text: "“Müzik terimlerinin başka dillerde nasıl söylendiğini merak ediyor musun? Ayarlar’dan istediğin an on iki dil arasında geçiş yapabilirsin — Deutsch’tan Italiano’ya, oradan العربية’ya!”" },
+    ar: { cat: "أهلاً بك", text: "«فضولي لمعرفة المصطلحات الموسيقية بلغات أخرى؟ من الإعدادات يمكنك التبديل في أي وقت بين اثنتي عشرة لغة — من Deutsch إلى Türkçe وحتى اردو!»" },
     sv: { cat: "Välkommen", text: "”Nyfiken på vad musiktermer heter på andra språk? I inställningarna byter du språk när du vill – från Italiano via Türkçe till العربية!”" }
   },
   {
@@ -1004,7 +1004,7 @@ registerColocatedQuotes([
     fr: { cat: "Astuce", text: "« As-tu déjà découvert le système numérique de Nashville dans les outils ? Penser en chiffres plutôt qu’en noms d’accords fixes te libère dans toutes les tonalités — avec traducteur de capodastre inclus ! »" },
     es: { cat: "Consejo", text: "«¿Ya descubriste el sistema numérico de Nashville en Herramientas? Pensar en números en lugar de acordes fijos te da libertad en cualquier tonalidad, ¡con traductor de cejilla incluido!»" },
     it: { cat: "Consiglio", text: "«Hai già scoperto il Sistema numerico di Nashville tra gli Strumenti? Pensare in numeri invece che in accordi fissi ti rende libero in qualsiasi tonalità — con traduttore per capotasto incluso!»" },
-    nl: { cat: "Tip", text: "“Het Nashville-nummersysteem bij Hulpmiddelen al ontdekt? Met cijfers in plaats van vaste akkoordnamen denk je flexibel in elke toonsoort — inclusief capovertaler voor gitaar!”" },
+    nl: { cat: "Tip", text: "“Het Nashville-cijfersysteem bij Hulpmiddelen al ontdekt? Met cijfers in plaats van vaste akkoordnamen denk je flexibel in elke toonsoort — inclusief capo-omzetter voor gitaar!”" },
     pl: { cat: "Wskazówka", text: "„Widziałeś już system liczbowy Nashville w narzędziach? Myślenie cyframi zamiast sztywnych nazw akordów daje swobodę w każdej tonacji — razem z tłumaczem kapodastra dla gitary!”" },
     uk: { cat: "Порада", text: "«Вже бачив систему цифр Нешвілла в Інструментах? Мислення цифрами замість жорстких назв акордів дає свободу в будь-якій тональності — ще й із перекладачем каподастра для гітари!»" },
     ur: { cat: "مشورہ", text: "«کیا آپ نے ٹولز میں نیش وِل نمبر سسٹم دیکھ لیا؟ فکسڈ کورڈ ناموں کے بجائے ہندسوں میں سوچنا ہر کی میں آسانی دیتا ہے — اور ساتھ گٹار کیپو ٹرانسلیٹر بھی موجود ہے!»" },
@@ -1368,7 +1368,7 @@ registerColocatedQuotes([
     fr: { cat: "Le saviez-vous ?", text: "« Le Nashville Number System est né à la fin des années 1950 dans les studios de Nashville : les accords notés en chiffres permettaient au groupe de jouer chaque chanson dans n’importe quelle tonalité. »" },
     es: { cat: "¿Lo sabías?", text: "«El sistema numérico de Nashville nació a finales de los años 50 en los estudios de Nashville: los acordes se escribían como números para que la banda tocara cualquier canción en cualquier tono al momento.»" },
     it: { cat: "Lo sapevi?", text: "«Il Nashville Number System nacque alla fine degli anni ’50 negli studi di Nashville: gli accordi scritti come numeri permettevano alla band di suonare ogni brano in qualsiasi tonalità all’istante.»" },
-    nl: { cat: "Wist je dat?", text: "“Het Nashville-nummersysteem ontstond eind jaren 50 in de studio’s van Nashville: akkoorden werden als cijfers genoteerd zodat de band elk nummer meteen in elke toonsoort kon spelen.”" },
+    nl: { cat: "Wist je dat?", text: "“Het Nashville-cijfersysteem ontstond eind jaren 50 in de studio’s van Nashville: akkoorden werden als cijfers genoteerd zodat de band elk nummer meteen in elke toonsoort kon spelen.”" },
     pl: { cat: "Czy wiesz, że…", text: "„System liczbowy Nashville powstał pod koniec lat 50. w studiach Nashville: akordy zapisywano cyframi, by zespół mógł od razu zagrać każdą piosenkę w dowolnej tonacji.”" },
     uk: { cat: "Цікавий факт", text: "«Нешвільська система чисел з’явилася наприкінці 1950-х у студіях Нешвілла: акорди записували цифрами, щоб гурт міг одразу зіграти будь-яку пісню в будь-якій тональності.»" },
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«نیش وِل نمبر سسٹم 1950 کی دہائی کے آخر میں نیش وِل کے اسٹوڈیوز میں پیدا ہوا: کارڈز کو اعداد میں لکھا جاتا تاکہ بینڈ کوئی بھی گانا فوراً کسی بھی کلید میں بجا سکے۔»" },

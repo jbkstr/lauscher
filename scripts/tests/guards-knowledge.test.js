@@ -41,7 +41,7 @@ module.exports = (t) => {
     }
   });
 
-  t.test("Wissenspakete: alle zehn Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
+  t.test("Wissenspakete: alle zwölf Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
     const vm = require("node:vm");
     const html = read("index.html");
     const tags = [...html.matchAll(/<script [^>]*src="(knowledge[^"]*\.js)"[^>]*><\/script>/g)];
@@ -64,7 +64,7 @@ module.exports = (t) => {
     assert.equal(tags[0][0], '<script src="knowledge.js"></script>');
     load("knowledge.js");
 
-    // Vor dem Nachladen sind alle getter null-sicher und alle 10 Sprachen stehen als data-lazy-lang in index.html
+    // Vor dem Nachladen sind alle getter null-sicher und alle 12 Sprachen stehen als data-lazy-lang in index.html
     assert.equal(ctx.getLocalizedKnowledgeArticles().length, 0);
     assert.equal(ctx.isKnowledgeBaseLoaded(), false);
     for (const lang of ["de", ...KNOWLEDGE_LANG_FILES]) {
