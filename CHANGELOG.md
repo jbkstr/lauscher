@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Four new studio ear-training exercises built directly on the multi-track band grooves in Production & Mixing: **EQ in Band Mix (Boost & Cut)**, **Volume Balance** (including live 1-track and 2-track fader matching), **Reverb Depth & Space** (depth layers, room sizes, and 3-instrument depth stage), and **Compression & Dynamics** (A/B detection, amount, attack time, and dynamics character with transfer curve and gain-reduction meter), plus two new Production exam levels (**Level 5: EQ & Balance**, **Level 6: Space & Dynamics**) and the **Mixing Desk Ear** milestone.
+- Eight musical motifs on the home screen with a gentle ripple when you ask Lauschebär for a new thought. With practice statistics and progress hints enabled, the staff starts with one note and gains another after 1, 5 and 15 minutes of active practice each day. Reduced motion keeps the staff still.
 - “The scale that never ends” lets you hear a Shepard scale in both directions, isolate its three layers and compare the first and last sounds.
 - “Why do I only hear the melody?” lets you follow the bass, drums and piano from a solo into the same full band mix.
 - “How do you find the key by ear?” invites you to hum the missing home note in two phrases and compare major and minor endings.
@@ -16,6 +17,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 
 **Improved**
+- Level 3 of “Playing Symbols” now includes descending pairs. Listen for two plucks, a pull-off or a downward slide and compare your choice with the target after a mistake.
+- "Melody dictation", level 5, now has tasks in which a note is held across the bar line, in 4/4, 3/4 and 6/8. The introduction explains how to write them, and the tie is drawn as one smooth curve across the bar line, also in "Two-voice dictation".
+- "Melody dictation" has larger, clearer notation at every level. On phones, four bars now sit on two lines of two bars, and the staff grows into the free space on the screen. The staff lines also stay visible in the selected bar, in checked bars and behind the selected note.
 - Fresh installations now start with a master volume of 85%. Changes to the master volume are saved locally on the device so restarts and app updates keep your volume setting, while existing installations keep their previous 67% level until you adjust the slider.
 
 **Fixed**

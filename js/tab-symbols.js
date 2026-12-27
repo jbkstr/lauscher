@@ -151,7 +151,7 @@ const TAB_SYMBOL_BPM = Object.freeze({
 });
 
 /**
- * Stufe 3 „Nach Gehör“, vom Nutzer nach einem Blindtest freigegeben. Alle vier Antworten einer Gruppe beginnen auf demselben
+ * Stufe 3 „Nach Gehör“, vom Nutzer nach einer Hörprobe freigegeben. Alle Antworten einer Gruppe beginnen auf demselben
  * Bund. at: Startstelle { s, f }, web: Internet-Form, clue: woran man die Spielweise hört.
  */
 const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
@@ -179,6 +179,25 @@ const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
     clue: () => tr("Der Ton steigt ohne Stufen an.", "The note rises without steps."),
     look: params => tf("{from} mit gebogenem Pfeil nach oben, darüber full", "{from} with a curved arrow pointing up, full above it", params)
   },
+  // Abwärts kein Bending mit Release: Das stiege erst an und käme zum Ausgangston zurück.
+  pluckDown: {
+    group: "down", beats: ({ s, f }) => [{ notes: [{ s, f }] }, { notes: [{ s, f: f - 2 }] }], web: f => `${f} ${f - 2}`,
+    name: () => TAB_SYMBOL_EAR_OPTIONS.pluck.name(),
+    clue: () => TAB_SYMBOL_EAR_OPTIONS.pluck.clue(),
+    look: params => TAB_SYMBOL_EAR_OPTIONS.pluck.look(params)
+  },
+  pull: {
+    group: "down", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "p" }, { notes: [{ s, f: f - 2 }] }], web: f => `${f}p${f - 2}`,
+    name: () => TAB_SYMBOL_CATALOG.pull.name(),
+    clue: () => tr("Der Ton springt ohne neuen Anschlag nach unten.", "The note jumps down without another pluck."),
+    look: params => tf("{from} und {to} mit Bogen, darüber ein P", "{from} and {to} joined by an arc, with a P above", params)
+  },
+  slideDown: {
+    group: "down", beats: ({ s, f }) => [{ notes: [{ s, f }], tech: "\\" }, { notes: [{ s, f: f - 2 }] }], web: f => `${f}\\${f - 2}`,
+    name: () => tr("Slide abwärts", "Slide down"),
+    clue: () => tr("Du hörst kurz den Bund dazwischen.", "You briefly hear the fret in between."),
+    look: params => tf("Fallender Strich zwischen {from} und {to}", "A downward slanting line between {from} and {to}", params)
+  },
   plain: {
     group: "tone", beats: ({ s, f }) => [{ notes: [{ s, f }] }], web: f => `${f}`,
     name: () => tr("Ohne Zeichen", "No symbol"),
@@ -204,10 +223,11 @@ const TAB_SYMBOL_EAR_OPTIONS = Object.freeze({
     look: params => tf("{from} mit gebogenem Pfeil nach oben, darüber full", "{from} with a curved arrow pointing up, full above it", params)
   }
 });
-const TAB_SYMBOL_EAR_BPM = Object.freeze({ run: 92, tone: 50 });
-// G- und H-Saite, Zahlen bleiben auch zwei Bünde höher einstellig
+const TAB_SYMBOL_EAR_BPM = Object.freeze({ run: 92, down: 92, tone: 50 });
+// G- und H-Saite, abwärts dieselben Bundpaare in umgekehrter Richtung
 const TAB_SYMBOL_EAR_STRINGS = Object.freeze([3, 4]);
 const TAB_SYMBOL_EAR_FRETS = Object.freeze([5, 6, 7]);
+const TAB_SYMBOL_EAR_DOWN_FRETS = Object.freeze(TAB_SYMBOL_EAR_FRETS.map(f => f + 2));
 
 /** Leicht zu verwechseln: Falsche Antworten kommen zuerst aus der Gruppe des gesuchten Zeichens */
 const TAB_SYMBOL_GROUPS = Object.freeze([
@@ -283,7 +303,7 @@ function isTabSymbolsByEar(ex) {
   return ex?.type === TAB_SYMBOLS && ex.level === TAB_SYMBOLS_EAR_LEVEL;
 }
 
-/** at: Startstelle { s, f } für alle vier Antworten. Sie stehen immer in derselben Reihenfolge, so prägt sich der Klang ein. */
+/** at: Startstelle { s, f } für alle Antworten. Sie stehen immer in derselben Reihenfolge, so prägt sich der Klang ein. */
 function buildTabSymbolsEarExercise(key, at) {
   const { group } = TAB_SYMBOL_EAR_OPTIONS[key];
   const ex = {
@@ -312,8 +332,10 @@ function generateTabSymbolsExercise() {
   const lastKey = prev?.type === TAB_SYMBOLS && isTabSymbolsByEar(prev) === (level === TAB_SYMBOLS_EAR_LEVEL) ? prev.reviewKey : null;
   if (level === TAB_SYMBOLS_EAR_LEVEL) {
     const earKeys = Object.keys(TAB_SYMBOL_EAR_OPTIONS).filter(key => key !== lastKey);
-    return buildTabSymbolsEarExercise(pickTargetKeyWithSessionReview(TAB_SYMBOLS_EAR_SCOPE, earKeys, lastKey), {
-      s: shuffleNotationArray([...TAB_SYMBOL_EAR_STRINGS])[0], f: shuffleNotationArray([...TAB_SYMBOL_EAR_FRETS])[0]
+    const key = pickTargetKeyWithSessionReview(TAB_SYMBOLS_EAR_SCOPE, earKeys, lastKey);
+    const frets = TAB_SYMBOL_EAR_OPTIONS[key].group === "down" ? TAB_SYMBOL_EAR_DOWN_FRETS : TAB_SYMBOL_EAR_FRETS;
+    return buildTabSymbolsEarExercise(key, {
+      s: shuffleNotationArray([...TAB_SYMBOL_EAR_STRINGS])[0], f: shuffleNotationArray([...frets])[0]
     });
   }
   const keys = getTabSymbolKeys(level).filter(key => key !== lastKey);
@@ -336,13 +358,15 @@ function describeTabSymbol(key) {
 }
 
 function describeTabSymbolEarOption(ex, key) {
-  const { look, web } = TAB_SYMBOL_EAR_OPTIONS[key];
+  const { look, web, group } = TAB_SYMBOL_EAR_OPTIONS[key];
   const { f } = ex.at;
-  return tf("{look}. Im Internet-Tab: {web}", "{look}. In internet tabs: {web}", { look: look({ from: f, to: f + 2 }), web: web(f) });
+  const to = group === "down" ? f - 2 : f + 2;
+  return tf("{look}. Im Internet-Tab: {web}", "{look}. In internet tabs: {web}", { look: look({ from: f, to }), web: web(f) });
 }
 
 /** Worauf man in Stufe 3 achtet, ohne die Lösung zu nennen */
 function getTabSymbolsEarHint(group) {
+  if (group === "down") return tr("Hörst du abwärts einen neuen Anschlag, einen Sprung oder eine Zwischenstufe?", "On the way down, do you hear another pluck, a jump or a step in between?");
   return group === "run"
     ? tr("Achte auf den zweiten Ton: neuer Anschlag, Sprung, Stufen oder gleitend?", "Listen to the second note: a new pluck, a jump, steps or a smooth rise?")
     : tr("Bleibt der Ton stehen, bebt er oder steigt er? Und wie weit?", "Does the note stay, waver or rise? And how far?");
@@ -460,7 +484,7 @@ function renderTabSymbolsStage(ex) {
     tr("TABULATUR", "TABLATURE"),
     ex.asksSign ? tr("Welches Zeichen passt?", "Which symbol fits?") : tr("Was heißt das Zeichen?", "What does the symbol mean?"),
     isTabSymbolsByEar(ex)
-      ? tf("Alle vier beginnen gleich: {place}.", "All four start the same: {place}.", { place: getTabReadPlaceName(ex.at, "guitar") })
+      ? getTabReadPlaceName(ex.at, "guitar")
       : getTabSymbolLegendNote()
   ];
   document.getElementById("stageSubtext").textContent = sub;
@@ -782,7 +806,7 @@ const TAB_SYMBOLS_EAR_TUTORIAL = {
     ideaTitle: () => tr("Jede Spielweise klingt anders", "Every technique sounds different"),
     ideaText: () => tr("Vom selben Bund aus kannst du auf viele Arten weiterspielen. Du hörst eine davon und wählst das passende Zeichen.",
       "From the same fret you can play on in many ways. You hear one of them and pick the matching symbol."),
-    ideaMascotNote: () => tr("Alle vier Antworten beginnen auf demselben Bund. Achte also nur auf die Spielweise.", "All four answers start on the same fret, so just listen to how it is played."),
+    ideaMascotNote: () => tr("Alle Antworten beginnen auf demselben Bund. Achte auch abwärts auf die Spielweise.", "All answers start on the same fret. Listen for the technique on the way down, too."),
     ideaSvg: () => buildTabSymbolsEarDemo("hammer"),
     contrastTitle: () => tr("Mit oder ohne Anschlag", "With or without a pluck"),
     contrastHint: () => tr("Tippe beide an und achte auf den zweiten Ton.", "Tap both and listen to the second note."),

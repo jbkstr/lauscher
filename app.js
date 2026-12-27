@@ -1747,6 +1747,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
+      refreshHomeStaff();
     } else if (document.visibilityState === "hidden") {
       interruptHearingComparison();
       // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)

@@ -80,6 +80,82 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
+  t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights"] }, ctx => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const path = () => dom.el("heroStaffCurve").getAttribute("d");
+      let step;
+      sb.requestAnimationFrame = fn => { step = fn; return 42; };
+      sb.window.matchMedia = () => ({ matches: false });
+      sb.renderHomeStaff();
+      const initial = path();
+      assert.ok(initial.startsWith("M0 "));
+      sb.renderHomeStaff();
+      assert.equal(path(), initial);
+      assert.equal(step, undefined);
+      sb.renderHomeStaff(true);
+      step(sb.performance.now() + 900);
+      const middle = path();
+      assert.notEqual(middle, initial);
+      step(sb.performance.now() + 2000);
+      assert.notEqual(path(), middle);
+      assert.notEqual(path(), initial);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      const last = path();
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.document.documentElement.dir = "rtl";
+      sb.renderHomeStaff(true);
+      assert.notEqual(path(), last);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
+    });
+
+  t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight"] }, ctx => {
+      const { state, dom, timers } = setupDom(ctx);
+      state.currentView = "home";
+      state.profile.showProgressHints = true;
+      ctx.clock.set(new Date(2026, 9, 25, 23, 59, 59).getTime());
+      const day = sb.getLocalDateKey(ctx.clock.now());
+      const stats = state.profile.achievements.stats;
+      stats.practiceDaySeconds[day] = 900;
+      const staff = dom.el("heroStaff");
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const visible = () => notes.filter(note => note.getAttribute("opacity") === "1").length;
+      sb.renderHomeStaff();
+      assert.equal(visible(), getLex("homeStaffMotif").count);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      sb.storePracticeStatsChoice(true);
+      for (const [seconds, count] of [[0, 1], [59, 1], [60, 2], [299, 2], [300, 3], [899, 3], [900, 4], [5000, 4]]) {
+        stats.practiceDaySeconds[day] = seconds;
+        sb.refreshHomeStaff();
+        assert.equal(visible(), count, seconds + " Sekunden");
+        assert.equal(staff.getAttribute("aria-hidden"), count === 1 ? "true" : null);
+        if (count > 1) assert.ok(staff.getAttribute("aria-label").includes(["eine Minute", "5 Minuten", "15 Minuten"][count - 2]));
+      }
+      state.settings.language = "ar";
+      for (const [seconds, time] of [[60, "دقيقة واحدة"], [300, "5 دقائق"], [900, "15 دقيقة"]]) {
+        stats.practiceDaySeconds[day] = seconds;
+        sb.refreshHomeStaff();
+        assert.ok(staff.getAttribute("aria-label").includes(time));
+      }
+      state.profile.showProgressHints = false;
+      sb.refreshHomeStaff();
+      assert.equal(visible(), getLex("homeStaffMotif").count);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      state.profile.showProgressHints = true;
+      sb.refreshHomeStaff();
+      assert.equal(visible(), 4);
+      timers.advance(1100);
+      assert.equal(visible(), 1);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      assert.deepEqual(Object.keys(stats.practiceDaySeconds), [day]);
+    });
+
   t.test("Barrierefreiheit: Ansagen ziehen in den offenen Dialog um, Toast und Ergebnis verdrängen sich nicht",
     { tier: "fast", lex: ["_appToastFadeTimer", "_appToastHideTimer"] }, (ctx) => {
       // .app-shell ist bei offenem Dialog inert: Beide Bereiche müssen direkt im body stehen

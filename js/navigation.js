@@ -1519,6 +1519,7 @@ function initCapacitorNativeBridge() {
       }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
+      refreshHomeStaff();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
       if (state?.currentView === "exercise" && state.breakReminder?.pausedOnBreak === false && state.profile?.breakReminderEnabled) {
@@ -2651,6 +2652,7 @@ function renderHeroQuote(mode, firstStart, advance = false) {
   const index = state.currentQuoteIndex;
   const item = getLocalizedQuote(index);
   if (!item) return;
+  renderHomeStaff(advance && previous !== index);
   const badgeEl = document.getElementById("quoteCategoryBadge");
   const textEl = document.getElementById("heroQuoteText");
   if (badgeEl) badgeEl.textContent = item.cat;

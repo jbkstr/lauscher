@@ -203,7 +203,7 @@ const SUITES = {
   },
   "navigation": {
     title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",
-    files: ["js/navigation.js", "app.js"]
+    files: ["js/navigation.js", "js/home-staff.js", "app.js"]
   },
   "a11y-focus": {
     title: "Fokus beim Seitenwechsel und Neuaufbau, Listentasten, Namen & Zustände",
