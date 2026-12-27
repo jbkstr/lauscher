@@ -598,7 +598,8 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
 
 /** Grundton eines Akkords. Finnisch unterscheidet ihn (pohjasävel) vom Grundton einer Tonleiter (perussävel). */
 function getChordRootLabel(enText = "Root") {
-  return tr("Grundton", enText, { fi: "Pohjasävel" });
+  const fi = { fi: "Pohjasävel" };
+  return enText === "Chord Root" ? tr("Grundton", "Chord Root", fi) : tr("Grundton", "Root", fi);
 }
 
 function setElementLocalizedText(el, text) {
