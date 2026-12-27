@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Why do I only hear the melody?” lets you follow the bass, drums and piano from a solo into the same full band mix.
 - “How do you find the key by ear?” invites you to hum the missing home note in two phrases and compare major and minor endings.
 - “Where’s beat one?” lets you find the downbeat in two grooves that start mid-bar, then check your count with a moving beat marker and a woodblock accent.
 - “Why can’t I recognize intervals in songs?” lets you find a major third in a short melody, sing the missing note and compare two phrases starting on a different pitch.

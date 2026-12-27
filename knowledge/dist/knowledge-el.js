@@ -3484,6 +3484,43 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Πάτησε παύση λίγο πριν τελειώσει ένας στίχος του ρεφρέν. Σιγοτραγούδησε τη νότα με την οποία θα έκλεινες τον στίχο. Ψάξε τη στο πιάνο πλήκτρο πλήκτρο. Δεν χρειάζεται να έχεις απόλυτη ακοή. Παίξε πάνω σε αυτή τη νότα μια μείζονα και μια ελάσσονα τρίφωνη συγχορδία. Σύγκρινέ τες με το σημείο όπου ηρεμεί το ρεφρέν.</p>
         <p>Δοκίμασε και σε άλλο σημείο. Μια μελωδία μπορεί να τελειώνει και στην τρίτη ή την πέμπτη της τονικής συγχορδίας. Ακόμη κι αν ξέρεις όλες τις νότες, μπορεί να έχεις αμφιβολίες. Η Ντο μείζονα και η φυσική Λα ελάσσονα έχουν τις ίδιες επτά νότες. Σε ποια θέλεις να επιστρέφεις κάθε φορά, στο Ντο ή στο Λα;</p>
         <p>Ταιριάζουν και οι δύο; Κάποιες ακολουθίες συγχορδιών που επαναλαμβάνονται αφήνουν το ερώτημα ανοιχτό. Αν στο κουπλέ βρίσκεις ηρεμία σε άλλη νότα από ό,τι στο ρεφρέν, ίσως έχει αλλάξει η τονικότητα.</p>
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>What will you hum back?</h2>
+        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
+        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+
+        <h3>One voice among many</h3>
+        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
+        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
+        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+
+        <div class="article-highlight-box">
+          <h3>First solo, then together</h3>
+          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
+          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
+          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
+          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+        </div>
+
+        <h3>Now without a head start</h3>
+        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+          </div>
+        </details>
+
+        <h3>Try it with your favorite song</h3>
+        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
+        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};
 const PHYSICS_OVERTONES_EL = [{"num":1,"note":"Ντο2","ratio":"1× · Θεμέλιος","freq":65.41,"special":false},{"num":2,"note":"Ντο3","ratio":"2× · Οκτάβα","freq":130.82,"special":false},{"num":3,"note":"Σολ3","ratio":"3× · Πέμπτη","freq":196.23,"special":false},{"num":4,"note":"Ντο4","ratio":"4× · 2η οκτ.","freq":261.64,"special":false},{"num":5,"note":"Μι4","ratio":"5× · Μεγ. τρίτη","freq":327.05,"special":false},{"num":6,"note":"Σολ4","ratio":"6× · Πέμπτη","freq":392.46,"special":false},{"num":7,"note":"~Σι♭4*","ratio":"7× · Φυσ. 7η","freq":457.87,"special":true},{"num":8,"note":"Ντο5","ratio":"8× · 3η οκτ.","freq":523.28,"special":false},{"num":9,"note":"Ρε5","ratio":"9× · Δευτέρα","freq":588.69,"special":false},{"num":10,"note":"Μι5","ratio":"10× · Μεγ. τρίτη","freq":654.1,"special":false},{"num":11,"note":"~Φα5/Φα♯*","ratio":"11× · Alphorn-Fa","freq":719.51,"special":true},{"num":12,"note":"Σολ5","ratio":"12× · Πέμπτη","freq":784.92,"special":false}];
