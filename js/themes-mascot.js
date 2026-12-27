@@ -467,6 +467,9 @@ function getMascotSVG(mood = "idle", options = null) {
 
 const VISUAL_PREFS_STORAGE_KEY = "lauschebaer_visual_prefs_v1";
 const CUSTOM_THEMES_STORAGE_KEY = "lauschebaer_custom_themes_v1";
+const MASTER_VOLUME_STORAGE_KEY = "lauschebaer_master_volume_v1";
+const MASTER_VOLUME_DEFAULT = 0.85;
+const MASTER_VOLUME_LEGACY_DEFAULT = 0.67;
 const VALID_APPEARANCES = ["light", "dark", "system"];
 /** Themes für Farbsehschwächen: Palette in css/color-vision.css, Auswahl in der Unter-Ansicht „color-vision“ der App-Einstellungen. */
 const COLOR_VISION_THEMES = [
@@ -1521,6 +1524,50 @@ function loadVisualPrefs() {
   }
 }
 
+function sanitizeMasterVolume(val, fallback = MASTER_VOLUME_DEFAULT) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.round(Math.max(0, Math.min(1, num)) * 100) / 100;
+}
+
+function loadMasterVolume() {
+  try {
+    if (typeof localStorage === "undefined") return MASTER_VOLUME_DEFAULT;
+    const raw = localStorage.getItem(MASTER_VOLUME_STORAGE_KEY);
+    if (typeof raw === "string" && raw.trim() !== "") {
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed)) {
+        return sanitizeMasterVolume(parsed, MASTER_VOLUME_DEFAULT);
+      }
+    }
+    // Frische Installation (oder nach App-Reset vor abgeschlossenem Assistenten): neuer Standard 85 %.
+    // Bestehende Installationen, die vor Einführung der Speicherung aktualisiert wurden, behalten
+    // den bisherigen Standard 67 %, bis der Nutzer den Regler selbst bewegt.
+    if (isFirstRunOnboardingNeeded()) return MASTER_VOLUME_DEFAULT;
+    return MASTER_VOLUME_LEGACY_DEFAULT;
+  } catch (_err) {
+    return MASTER_VOLUME_DEFAULT;
+  }
+}
+
+function saveMasterVolume(val) {
+  const safe = sanitizeMasterVolume(val, MASTER_VOLUME_DEFAULT);
+  try {
+    if (typeof localStorage === "undefined") return safe;
+    localStorage.setItem(MASTER_VOLUME_STORAGE_KEY, String(safe));
+    syncNativeStorageMirror();
+  } catch (_err) {}
+  return safe;
+}
+
+function clearMasterVolumeForAppReset() {
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(MASTER_VOLUME_STORAGE_KEY);
+    }
+  } catch (_err) {}
+}
+
 const NATIVE_STORAGE_MIRROR_PATH = "lauscher-local-mirror-v1.json";
 let _nativeMirrorTimerId = null;
 
@@ -1544,10 +1591,11 @@ function writeNativeStorageMirrorNow() {
     const reminders = typeof REMINDER_PREFS_STORAGE_KEY === "string"
       ? localStorage.getItem(REMINDER_PREFS_STORAGE_KEY)
       : null;
+    const masterVolume = localStorage.getItem(MASTER_VOLUME_STORAGE_KEY);
     if (!visual && !profile && !customThemes && !reminders) return;
     // Eine Zustimmung zur Übungsstatistik gilt nur für den Speicher dieser Installation, gespiegelt wird nur das Nein
     const practiceStats = getPracticeStatsChoice() === "off" ? "off" : null;
-    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders, practiceStats });
+    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders, practiceStats, masterVolume });
     Promise.resolve(fs.writeFile({
       path: NATIVE_STORAGE_MIRROR_PATH,
       data: payload,
@@ -1618,6 +1666,9 @@ async function restoreNativeStorageMirrorIfNeeded() {
     if (typeof REMINDER_PREFS_STORAGE_KEY === "string" && typeof parsed.reminders === "string" && parsed.reminders) {
       localStorage.setItem(REMINDER_PREFS_STORAGE_KEY, parsed.reminders);
       restoredAny = true;
+    }
+    if (typeof parsed.masterVolume === "string" && parsed.masterVolume.trim() !== "") {
+      localStorage.setItem(MASTER_VOLUME_STORAGE_KEY, parsed.masterVolume);
     }
     if (parsed.practiceStats === "off") localStorage.setItem(PRACTICE_STATS_STORAGE_KEY, "off");
     return restoredAny;

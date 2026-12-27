@@ -605,6 +605,9 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   state.settings.onboardingDone = true;
+  if (typeof saveMasterVolume === "function") {
+    saveMasterVolume(state.master?.volume);
+  }
   saveVisualPrefs(
     state.settings.appearance,
     state.settings.theme,
@@ -710,6 +713,11 @@ function applyRestoredNativeAppState() {
   state.settings.explorerMode = Boolean(restoredVisual.explorerMode);
   state.settings.explorerPinHash = restoredVisual.explorerPinHash || "";
   state.profile = loadUserProfile();
+  if (typeof loadMasterVolume === "function" && state.master) {
+    state.master.volume = loadMasterVolume();
+    if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
+    audioEngine?.setMasterVolume?.(state.master.volume, state.master.muted);
+  }
   if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   if (typeof applyPracticeProgressToSettings === "function") applyPracticeProgressToSettings();
 

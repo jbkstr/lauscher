@@ -889,4 +889,102 @@ module.exports = (t) => {
       chooser.classList.add("hidden");
     }
   });
+
+  t.test("Master-Lautstärke: 85 % bei Frischinstallation, Bestands-Updates und Nutzerwerte bleiben erhalten, App-Reset setzt zurück", { tier: "fast" }, async (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const volKey = getLex("MASTER_VOLUME_STORAGE_KEY");
+    const visualKey = getLex("VISUAL_PREFS_STORAGE_KEY");
+    const defVol = getLex("MASTER_VOLUME_DEFAULT");
+    const legacyVol = getLex("MASTER_VOLUME_LEGACY_DEFAULT");
+    assert.strictEqual(defVol, 0.85);
+    assert.strictEqual(legacyVol, 0.67);
+
+    // 1. Frische Installation: leerer Speicher -> 85 %
+    assert.strictEqual(sb.loadMasterVolume(), 0.85);
+    assert.strictEqual(state.master.volume, 0.85);
+    assert.strictEqual(getLex("new AudioEngine()").masterLevel, 0.85);
+
+    // Nach Abschluss des Willkommens-Assistenten bleibt 85 % gespeichert
+    sb.completeWelcomeOnboarding();
+    assert.strictEqual(sb.localStorage.getItem(volKey), "0.85");
+    assert.strictEqual(getLex("new AppState()").master.volume, 0.85);
+
+    // 2. Bestands-Update (Alt-Installation ohne Master-Lautstärke-Schlüssel): behält 67 %
+    sb.localStorage.removeItem(volKey);
+    assert.strictEqual(sb.loadMasterVolume(), 0.67);
+    assert.strictEqual(getLex("new AppState()").master.volume, 0.67);
+
+    // Auch wenn nur ein gespeichertes Profil existiert (ohne VISUAL_PREFS)
+    sb.localStorage.removeItem(visualKey);
+    sb.localStorage.setItem(PROFILE_KEY, JSON.stringify(sb.createDefaultProfile()));
+    assert.strictEqual(sb.loadMasterVolume(), 0.67);
+
+    // 3. Nutzer wählt eigene Lautstärke (inkl. 0 % und Grenzen): bleibt nach Neustart/Update erhalten
+    assert.strictEqual(sb.saveMasterVolume(0.42), 0.42);
+    assert.strictEqual(sb.localStorage.getItem(volKey), "0.42");
+    assert.strictEqual(getLex("new AppState()").master.volume, 0.42);
+
+    assert.strictEqual(sb.saveMasterVolume(0), 0);
+    assert.strictEqual(sb.localStorage.getItem(volKey), "0");
+    assert.strictEqual(getLex("new AppState()").master.volume, 0);
+
+    assert.strictEqual(sb.saveMasterVolume(1.5), 1);
+    assert.strictEqual(sb.saveMasterVolume(-0.2), 0);
+
+    // Kaputter Speicherwert fällt sauber zurück (Bestand -> 67 %, frisch -> 85 %)
+    sb.localStorage.setItem(volKey, "nicht-numerisch");
+    assert.strictEqual(sb.loadMasterVolume(), 0.67);
+    sb.localStorage.setItem(volKey, "   ");
+    assert.strictEqual(sb.loadMasterVolume(), 0.67);
+
+    // 4. Nativer Spiegel: sichert & stellt gespeicherte Lautstärke wieder her; Alt-Spiegel ohne Feld behält 67 %
+    const origCapacitor = sb.window.Capacitor;
+    let mirrorData = "";
+    try {
+      sb.window.Capacitor = {
+        isNativePlatform: () => true,
+        Plugins: {
+          Filesystem: {
+            writeFile: async ({ data }) => { mirrorData = data; },
+            readFile: async () => ({ data: mirrorData }),
+            deleteFile: async () => { mirrorData = ""; }
+          }
+        }
+      };
+      sb.saveVisualPrefs("light", "waldlichtung", "de", true, true, true);
+      sb.saveMasterVolume(0.52);
+      sb.writeNativeStorageMirrorNow();
+      assert.ok(mirrorData.includes('"masterVolume":"0.52"'), mirrorData);
+
+      // WebView-Speicher weg -> Spiegel stellt 52 % wieder her
+      sb.localStorage.clear();
+      assert.strictEqual(sb.loadMasterVolume(), 0.85);
+      const restored = await sb.restoreNativeStorageMirrorIfNeeded();
+      assert.strictEqual(restored, true);
+      sb.applyRestoredNativeAppState();
+      assert.strictEqual(state.master.volume, 0.52);
+
+      // Alt-Spiegel ohne masterVolume-Feld -> behält 67 %
+      const legacyMirror = JSON.parse(mirrorData);
+      delete legacyMirror.masterVolume;
+      mirrorData = JSON.stringify(legacyMirror);
+      sb.localStorage.clear();
+      assert.strictEqual(await sb.restoreNativeStorageMirrorIfNeeded(), true);
+      sb.applyRestoredNativeAppState();
+      assert.strictEqual(state.master.volume, 0.67);
+    } finally {
+      sb.window.Capacitor = origCapacitor;
+    }
+
+    // 5. App-Reset entfernt Schlüssel und setzt auf 85 % (ungestummt) zurück
+    state.master.volume = 0.3;
+    state.master.muted = true;
+    sb.saveMasterVolume(0.3);
+    sb.performFullAppReset();
+    assert.strictEqual(sb.localStorage.getItem(volKey), null);
+    assert.strictEqual(state.master.volume, 0.85);
+    assert.strictEqual(state.master.muted, false);
+    assert.strictEqual(getLex("new AppState()").master.volume, 0.85);
+  });
 };

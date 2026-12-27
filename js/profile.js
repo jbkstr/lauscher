@@ -4083,6 +4083,13 @@ function performFullAppReset() {
   cleanupSharedProfileBackups({ all: true });
   // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, Tastenkürzel, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
+  if (typeof clearMasterVolumeForAppReset === "function") clearMasterVolumeForAppReset();
+  if (state.master) {
+    state.master.volume = typeof MASTER_VOLUME_DEFAULT === "number" ? MASTER_VOLUME_DEFAULT : 0.85;
+    state.master.muted = false;
+    if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
+    audioEngine?.setMasterVolume?.(state.master.volume, state.master.muted);
+  }
   setExerciseHaptics(false);
   setKeyShortcutsEnabled(true);
   resetClosingMusicHistory();
