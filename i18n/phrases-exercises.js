@@ -486,7 +486,7 @@ registerColocatedPhrases({
     da: "Stærkere",
     no: "Sterkere",
     el: "Πιο δυνατά",
-    fi: "Voimakkaammin"
+    fi: "Kovempaa"
   },
   "Leiser": {
     fr: "Moins fort",
@@ -38307,7 +38307,7 @@ registerColocatedPhrases({
     da: "Bidominant",
     no: "Bidominant",
     el: "Δεσπόζουσα της δεσπόζουσας",
-    fi: "Välidominantti (V/V)"
+    fi: "Välidominantti"
   },
   "Vermindert": {
     fr: "Diminué",
@@ -42915,7 +42915,7 @@ registerColocatedPhrases({
     ar: "أعلى بكثير",
     sv: "Mycket starkare",
     el: "Πολύ πιο δυνατά",
-    fi: "Paljon voimakkaampi"
+    fi: "Paljon kovempi"
   },
   "Hauch lauter": {
     fr: "Un peu plus fort",
@@ -42931,7 +42931,7 @@ registerColocatedPhrases({
     ar: "أعلى قليلًا",
     sv: "Aningen starkare",
     el: "Ελαφρώς πιο δυνατά",
-    fi: "Hieman voimakkaampi"
+    fi: "Hieman kovempi"
   },
   "Fader auf Referenz-Balance abgeglichen": {
     fr: "Faders alignés sur la balance de référence",

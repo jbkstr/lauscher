@@ -871,7 +871,7 @@ function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
     ar: "يمكن تغيير النغمة الأساسية",
     sv: "Grundtonen kan väljas",
     el: "Πάτησε για επιλογή θεμέλιου",
-    fi: "Valitse perussävel napauttamalla"
+    fi: flagKey === "chordRootHintSeen" ? "Valitse pohjasävel napauttamalla" : "Valitse perussävel napauttamalla"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1521,7 +1521,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
         ? tr("Tonart, Dur/Moll & Tonraum wählen", "Choose key, major/minor & range")
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
-            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel" }));
+            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel" }));
       if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");

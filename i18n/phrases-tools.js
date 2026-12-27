@@ -6414,7 +6414,7 @@ registerColocatedPhrases({
     da: "Tonikaparallel",
     no: "Tonikaparallell",
     el: "Σχετ. τονικής",
-    fi: "Toonikan rinnakkaissointu"
+    fi: "Toonikan rinnakkainen"
   },
   "Subdom.-Parallele": {
     fr: "Relative sous-dom.",
@@ -6430,7 +6430,7 @@ registerColocatedPhrases({
     da: "Subdominantparallel",
     no: "Subdominantparallell",
     el: "Σχετ. υποδ.",
-    fi: "Subdom. rinnakkaissointu"
+    fi: "Subdom. rinnakkainen"
   },
   "Dominant-Parallele": {
     fr: "Relative de dominante",
@@ -6446,7 +6446,7 @@ registerColocatedPhrases({
     da: "Dominantparallel",
     no: "Dominantparallell",
     el: "Σχετ. δεσπόζ.",
-    fi: "Dominantin rinnakkaissointu"
+    fi: "Dominantin rinnakkainen"
   },
   "Leitton-Dominante": {
     fr: "Accord sensible",

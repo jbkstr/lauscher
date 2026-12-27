@@ -2770,9 +2770,9 @@ function getDegreeCaption(degKey) {
   }
 }
 
-/** Weicher Trennstrich für lange Zusammensetzungen: „Doppel-dominante“ steht in schmalen Kacheln zweizeilig. */
+/** Weicher Trennstrich für lange Zusammensetzungen: „Doppel-dominante“ und „Väli-dominantti“ stehen in schmalen Kacheln zweizeilig. */
 function addCaptionBreak(caption) {
-  return caption.replace(/^(Doppel|Tritonus|Halb|Neapo)(?=[a-z])/, "$1\u00ad");
+  return caption.replace(/^(Doppel|Tritonus|Halb|Neapo|Väli|Puoli|Molli|Harha|Sub(?=mediantti))(?=[a-zä])/, "$1\u00ad");
 }
 
 const HARMONY_LABEL_MODES = Object.freeze(["roman", "functions"]);
