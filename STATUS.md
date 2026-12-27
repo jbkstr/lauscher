@@ -4,24 +4,19 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Codex · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Account 1 · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Account 1 | `Start-Lauscher.command` und `Start-Android-Studio.command` gibt es nur noch lokal am Haupt-Mac, Sicherung in `docs/lokale-starter/` | [142](https://github.com/jbkstr/lauscher/pull/142) |
 | 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 | 27.12.2026 | Codex | „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen, Dur-Moll-Vergleich und Solfège-Einstieg in allen 14 Sprachen | [138](https://github.com/jbkstr/lauscher/pull/138) |
 | 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136), [137](https://github.com/jbkstr/lauscher/pull/137) |
 | 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
-| 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
 
 ## Gerade in Arbeit
-
-**Startdateien nur noch lokal** (Account 1, Zweig `claude/project-thread-vsta7j`)
-
-- Fertig: `Start-Lauscher.command` und `Start-Android-Studio.command` sind aus dem Repo und stehen in `.gitignore`, Verweise in README, Regeln und MIDI-Hinweis angepasst. Am Mac liegt eine Sicherung in `docs/lokale-starter/`.
-- Fehlt: Pull Request und Merge nach Ja. Git löscht beide Dateien am Mac beim nächsten Holen von `main`, danach aus der Sicherung zurücklegen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
