@@ -14,6 +14,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-music-history",
   "art-musical-genres",
   "art-4chords",
+  "art-major-mood",
   "art-piano-comping",
   "art-jazz-voicings",
   "art-jazz-progressions",
@@ -24,6 +25,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-enharmonics",
   "art-modes-colors",
   "art-physics-waves",
+  "art-missing-fundamental",
   "art-temperament",
   "art-frequency-words",
   "art-world-music-cultures"

@@ -3266,6 +3266,87 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Varför kommer mina fel tillbaka? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Varför låter dur ibland sorgligt?","subtitle":"Fyra ackord, tre versioner. Hur påverkar tempo och melodi stämningen?","tag":"Dur och känslor","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Lyssningsexperiment</span>
+        <h2>Återseende eller avsked?</h2>
+        <p class="article-lead">Två personer vinkar till varandra på perrongen. Rullar tåget in eller är det på väg bort? Lyssna på båda versionerna. Vilken tycker du passar till vilken scen?</p>
+
+        <div class="article-highlight-box">
+          <h3>Vad förändras andra gången?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Snabbt</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Långsamt</button>
+          </div>
+        </div>
+
+        <p>I båda versionerna hör du <strong>C-dur, F-dur, G-dur och C-dur igen</strong>. Till och med de högsta tonerna stiger på precis samma sätt. Men i B tar det två och en halv gång så lång tid innan nästa ackord kommer. Sjung med i den högsta tonen i varje ackord. Känner du vid det tredje ackordet hur länge du väntar på den sista tonen?</p>
+
+        <h3>Vad säger ordet ”dur”?</h3>
+        <p>Spela C, E och G samtidigt så hör du en treklang i C-dur. E ligger en stor ters över C. Det är så du känner igen dur här. Om musiken känns glad, lugn eller vemodig beror också på <strong>hur tonerna rör sig</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Följ den högsta tonen</h3>
+          <p>Jämför B och C. Båda går lika långsamt. Nynna först med i den ena stämman och sedan i den andra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Uppåt</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Nedåt</button>
+          </div>
+        </div>
+
+        <p>I B stiger överstämman steg för steg till grundtonen <strong>(G – A – B – C)</strong>. I C sjunker den <strong>(C – A – G – E)</strong>. Alla andra stämmor är oförändrade. Den fallande linjen kan låta som en suck. Kanske hör du också en känsla av lättnad.</p>
+        <p>Prova med din egen röst. Säg ”Vi ses” två gånger, först snabbt med stigande tonfall och sedan långsamt med fallande tonfall. Andra gången kanske du redan hör lite av avskedets vemod. Sådana välbekanta tonfall kan vi också höra i en melodi.</p>
+        <h3>Tillbaka på perrongen</h3>
+        <p>Spela C igen och föreställ dig att den du väntat på äntligen kliver av tåget. Lyssna sedan på samma version medan du ser framför dig hur tåget åker iväg. Ändras ditt intryck? Berättelsen du har i huvudet påverkar också vad du känner.</p>
+        <p><strong>Nästa gång du hör en låt,</strong> börja med att beskriva stämningen. Lyssna sedan på tempot och sjung med i melodin. Först därefter tar du reda på om slutackordet är dur eller moll. Så kan du skilja på de två sakerna, även när ett avsked går i dur.</p>
+      </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Tonen som inte finns där","subtitle":"Vad hör du när Lauschebär tar bort den lägsta tonen?","tag":"Psykoakustik","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Kan du fortsätta nynna på samma ton?</h2>
+        <p class="article-lead">Lauschebär har blandat fem rena toner till en enda klang. Andra gången tar han bort den lägsta. Lyssna på måttlig volym. Använd gärna hörlurar.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Lyssna först, nynna sedan</h3>
+          <p>Lyssna på klang 1 och nynna på tonen som dröjer sig kvar i örat. Spela nu klang 2. Behöver du gå upp i tonhöjd?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klang 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2</button>
+          </div>
+        </div>
+
+        <p>Kanske låter den andra klangen tunnare eller ljusare, men du kan fortsätta nynna på samma tonhöjd. Då är det framför allt <strong>klangfärgen</strong> som förändras för dig. Om du hör flera höga toner var för sig kan du lyssna på den låga tonen ensam och sedan jämföra igen.</p>
+
+        <h3>Vilken ton saknas?</h3>
+        <p>Den lägsta tonen i klang 1 svänger 220 gånger i sekunden. Det är <strong>grundtonen</strong>, ett A på 220 Hz. Ovanför den finns fyra <strong>övertoner</strong> på 440, 660, 880 och 1100 Hz. I klang 2 spelar Lauschebär bara de fyra.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Plocka isär klang 2</h3>
+          <p>Lyssna först på tonen som saknas. Lägg märke till hur höga de fyra övertonerna låter var för sig. Hör du det låga A:et igen när alla fyra klingar tillsammans?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Bara 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Övertoner en i taget</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Övertoner tillsammans</button>
+          </div>
+        </div>
+
+        <h3>Varifrån kommer det låga A:et?</h3>
+        <p>Föreställ dig fyra hjul med en röd prick på kanten av varje hjul. Alla prickar börjar högst upp. Medan det första hjulet snurrar två varv snurrar de andra exakt tre, fyra och fem varv. Nu är alla prickar högst upp igen.</p>
+        <p>De fyra övertonerna svänger två, tre, fyra och fem gånger så snabbt som den grundton som saknas. Mönstret de bildar tillsammans upprepas <strong>220 gånger i sekunden</strong>. Du kan uppfatta en tonhöjd på 220 Hz trots att appen inte spelar någon sinuston med den frekvensen. Fenomenet kallas <strong>den saknade grundtonen</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Är A:et lika lågt nu?</h3>
+          <p>Jämför klang 2 och 3. Den lägsta tonen som spelas är fortfarande 440 Hz. Talen under strecken visar frekvenserna i hertz. Streckade linjer visar var toner saknas.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2 · Fyra övertoner
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klang 3 · Bara 440 och 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Tar du bort 660 och 1100 Hz återstår två hjul. När det ena har snurrat ett varv har det andra snurrat två. Prickarna är tillbaka högst upp på halva tiden. Nu upprepas mönstret 440 gånger i sekunden. Om du hörde det låga A:et förut kanske du hör ett språng <strong>en oktav uppåt</strong>.</p>
+        <h3>Basen från mobilens högtalare</h3>
+        <p>Du kanske har märkt det med en liten högtalare. Den återger knappt de lägsta tonerna i en basgång, men ändå kan du nynna med. Ofta räcker övertonerna för att du ska kunna följa basgången.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];

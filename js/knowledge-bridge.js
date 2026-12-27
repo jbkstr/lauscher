@@ -41,6 +41,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-earworms": "melody",
   "art-musical-form": "melody",
   "art-4chords": "cadence",
+  "art-major-mood": "cadence",
   "art-piano-comping": { category: "chords", sectionId: "chord-inversions" },
   "art-jazz-voicings": { category: "chords", sectionId: "jazz-voicings" },
   "art-jazz-progressions": { category: "cadence", sectionId: "jazz-progressions" },
@@ -51,6 +52,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-gravity": "solfege",
   "art-functional": "solfege",
   "art-physics-waves": "interval",
+  "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
   "art-song-tricks": "interval",
   "art-temperament": "interval",
   "art-modes-colors": "modes",
@@ -459,7 +461,8 @@ function openWhySoundModal() {
   if (chapterBtn) {
     const showChapter = Boolean(refInfo) && !state.dailyRound?.active && !state.practiceMix?.active;
     chapterBtn.classList.toggle("hidden", !showChapter);
-    if (refInfo) chapterBtn.textContent = _whySoundContext.article ? tr("Jazz-Voicings verstehen", "Explore jazz voicings") : refInfo.openLabel;
+    // Lange Beschriftungen brechen um, der Pfeil am Ende bleibt dabei beim letzten Wort
+    if (refInfo) chapterBtn.textContent = (_whySoundContext.article ? tr("Jazz-Voicings verstehen", "Explore jazz voicings") : refInfo.openLabel).replace(/ ([→←])$/, "\u00a0$1");
   }
 
   if (typeof setModalVisibility === "function") setModalVisibility("whySound");

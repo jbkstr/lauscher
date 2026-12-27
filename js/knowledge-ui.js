@@ -412,6 +412,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "harmony",
     ids: [
       "art-4chords",
+      "art-major-mood",
       "art-piano-comping",
       "art-jazz-voicings",
       "art-jazz-progressions",
@@ -440,6 +441,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "sound-world",
     ids: [
       "art-physics-waves",
+      "art-missing-fundamental",
       "art-temperament",
       "art-frequency-words",
       "art-world-music-cultures"

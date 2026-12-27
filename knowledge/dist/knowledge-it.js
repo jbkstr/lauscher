@@ -3218,6 +3218,87 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Articolo: Perché i miei errori ritornano? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Perché il modo maggiore a volte suona triste?","subtitle":"Quattro accordi, tre versioni. Come cambia l’atmosfera con il tempo e la melodia?","tag":"Modo maggiore ed emozioni","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Esperimento di ascolto</span>
+        <h2>Un incontro o un addio?</h2>
+        <p class="article-lead">Due persone si salutano con la mano sul binario. Il treno arriva o parte? Ascolta entrambe le versioni. Quale sceglieresti per ciascuna scena?</p>
+
+        <div class="article-highlight-box">
+          <h3>Cosa cambia la seconda volta?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Vivace</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Lento</button>
+          </div>
+        </div>
+
+        <p>In entrambe le versioni senti <strong>Do maggiore, Fa maggiore, Sol maggiore e di nuovo Do maggiore</strong>. Anche le note più acute salgono allo stesso modo. In B, però, l’attesa tra un accordo e l’altro dura due volte e mezzo tanto. Canta la nota più acuta di ogni accordo. Al terzo, senti quanto si fa aspettare l’ultima nota?</p>
+
+        <h3>Cosa ti dice la parola «maggiore»?</h3>
+        <p>Suona insieme Do, Mi e Sol. Sentirai la triade di Do maggiore. Tra Do e Mi c’è una terza maggiore. È da questa che riconosci la triade maggiore. Che la musica ti sembri allegra, tranquilla o malinconica dipende anche da <strong>come si muovono le note</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Segui la nota più acuta</h3>
+          <p>Confronta B e C. Sono lente allo stesso modo. Canticchia prima una linea, poi l’altra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Ascendente</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Discendente</button>
+          </div>
+        </div>
+
+        <p>In B la voce superiore sale per gradi fino alla tonica <strong>(Sol – La – Si – Do)</strong>. In C scende <strong>(Do – La – Sol – Mi)</strong>. Tutte le altre voci restano uguali. La discesa può sembrare un sospiro. Magari ci senti anche un po’ di sollievo.</p>
+        <p>Prova con la tua voce. Di’ «A presto» due volte, prima in fretta e alzando il tono, poi lentamente e abbassandolo. La seconda volta potresti già sentire un po’ della tristezza del distacco. Anche in una melodia possiamo riconoscere queste inflessioni del parlato.</p>
+        <h3>Di nuovo in stazione</h3>
+        <p>Riascolta C e immagina che la persona che aspetti scenda finalmente dal treno. Poi ascolta la stessa versione immaginando il treno che si allontana. Cambia la tua impressione? Anche la storia che hai in mente influisce su ciò che provi.</p>
+        <p><strong>La prossima volta che ascolti una canzone,</strong> descrivi prima l’atmosfera. Poi fai attenzione al tempo e canta la melodia. Solo alla fine controlla se l’ultimo accordo è maggiore o minore. Così imparerai a distinguere le due cose, anche quando un addio suona in maggiore.</p>
+      </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"La nota che non c’è","subtitle":"Che cosa senti quando Lauschebär toglie il suono più grave?","tag":"Psicoacustica","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Riesci a continuare a canticchiare la stessa nota?</h2>
+        <p class="article-lead">Lauschebär ha mescolato cinque toni puri in un unico suono. La seconda volta toglie il più grave. Ascolta a volume moderato. Se vuoi, usa le cuffie.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Prima ascolta, poi canticchia</h3>
+          <p>Ascolta il suono 1 e canticchia la nota che ti rimane nell’orecchio. Ora ascolta il suono 2. Devi salire con la voce?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Suono 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Suono 2</button>
+          </div>
+        </div>
+
+        <p>Forse il secondo suono ti sembra più sottile o brillante, eppure riesci a cantare alla stessa altezza. In questo caso per te cambia soprattutto il <strong>timbro</strong>. Se distingui più note acute, ascolta la nota grave da sola e riprova a fare il confronto.</p>
+
+        <h3>Quale nota manca?</h3>
+        <p>Nel suono 1 il tono più grave vibra 220 volte al secondo. È la <strong>fondamentale</strong>, un La a 220 Hz. Al di sopra ci sono quattro <strong>armonici</strong> a 440, 660, 880 e 1100 Hz. Nel suono 2 Lauschebär suona solo questi quattro.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Scomponi il suono 2</h3>
+          <p>Ascolta prima la nota che manca. Nota quanto sono acuti i quattro armonici presi singolarmente. Riesci a sentire di nuovo il La grave quando suonano insieme?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Solo 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Armonici uno alla volta</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Armonici insieme</button>
+          </div>
+        </div>
+
+        <h3>Da dove viene il La grave?</h3>
+        <p>Immagina quattro ruote, ciascuna con un punto rosso sul bordo. All’inizio i punti sono tutti in alto. Mentre la prima ruota fa due giri, le altre ne fanno esattamente tre, quattro e cinque. Ora tutti i punti sono di nuovo in alto.</p>
+        <p>I quattro armonici vibrano a una frequenza pari a due, tre, quattro e cinque volte quella della fondamentale mancante. La forma d’onda che creano insieme si ripete <strong>220 volte al secondo</strong>. Il tuo orecchio può percepire un’altezza di 220 Hz anche se l’app non genera alcuna sinusoide a quella frequenza. È il fenomeno della <strong>fondamentale mancante</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Il La resta così grave?</h3>
+          <p>Confronta i suoni 2 e 3. La frequenza più bassa riprodotta è sempre 440 Hz. I numeri sotto le barre indicano le frequenze in hertz. Le linee tratteggiate segnano i toni mancanti.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Suono 2 · Quattro armonici
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Suono 3 · Solo 440 e 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Se togli i toni a 660 e 1100 Hz, restano due ruote. Mentre una fa un giro, l’altra ne fa due. I punti tornano in alto in metà tempo. Ora la forma d’onda si ripete 440 volte al secondo. Se prima sentivi il La grave, potresti sentire un salto di <strong>un’ottava verso l’alto</strong>.</p>
+        <h3>Il basso dall’altoparlante del telefono</h3>
+        <p>Forse l’hai notato con un piccolo altoparlante. Riproduce appena le note più gravi di una linea di basso, eppure riesci a canticchiarla. Spesso bastano gli armonici per seguire il movimento del basso.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

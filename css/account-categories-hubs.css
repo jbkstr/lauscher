@@ -4676,6 +4676,32 @@ button.account-row:focus-visible {
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
+#viewKnowledgeDetail .fundamental-demo .btn-tool {
+  min-height: 44px;
+}
+
+#viewKnowledgeDetail .fundamental-demo > .btn-tool {
+  align-self: stretch;
+}
+
+.partial-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0.55rem auto 0.2rem;
+  max-width: 22rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.partial-strip > span {
+  border-top: 0.3rem solid currentColor;
+  padding-top: 0.25rem;
+}
+
+.partial-strip > .absent {
+  border-top-style: dashed;
+}
+
 @media (hover: hover) {
   #viewKnowledgeDetail .btn-tool:not(.active):hover,
   #viewCategoryHelp .btn-tool:not(.active):hover {

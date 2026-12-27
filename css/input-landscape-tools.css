@@ -1344,6 +1344,9 @@ html.is-pinch-zoomed .view-container {
   width: 100%;
   justify-content: center;
   text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .train-ear-cta {
