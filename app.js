@@ -1098,7 +1098,9 @@ document.addEventListener("DOMContentLoaded", () => {
   syncMasterVolumeControls();
 
   const onMasterVolInput = async (e) => {
-    state.master.volume = parseFloat(e.target.value);
+    state.master.volume = typeof saveMasterVolume === "function"
+      ? saveMasterVolume(e.target.value)
+      : parseFloat(e.target.value);
     if (state.master.volume > 0 && state.master.muted) {
       state.master.muted = false;
     }
