@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.65.0-beta (Build 84) – 2026-12-27
 
 **Added**
 - Four new studio ear-training exercises built directly on the multi-track band grooves in Production & Mixing: **EQ in Band Mix (Boost & Cut)**, **Volume Balance** (including live 1-track and 2-track fader matching), **Reverb Depth & Space** (depth layers, room sizes, and 3-instrument depth stage), and **Compression & Dynamics** (A/B detection, amount, attack time, and dynamics character with transfer curve and gain-reduction meter), plus two new Production exam levels (**Level 5: EQ & Balance**, **Level 6: Space & Dynamics**) and the **Mixing Desk Ear** milestone.
