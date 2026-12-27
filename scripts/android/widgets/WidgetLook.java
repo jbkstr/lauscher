@@ -38,10 +38,11 @@ final class WidgetLook {
 
     /**
      * Je durchsichtiger die Karte, desto kräftiger die gedämpften Texte, damit sie auf dem Hintergrundbild lesbar
-     * bleiben: 0 = wie im Theme, 1 = eine Stufe kräftiger, 2 = alle in der Hauptfarbe.
+     * bleiben (bis 75 % Deckkraft 4,5:1 im dunklen Modus, selbst vor Weiß): 0 = wie im Theme, 1 = eine Stufe kräftiger, 2 = alle in
+     * der Hauptfarbe.
      */
     int inkBoost() {
-        return opacity > 75 ? 0 : (opacity > 45 ? 1 : 2);
+        return opacity >= 95 ? 0 : (opacity > 75 ? 1 : 2);
     }
 
     private static SharedPreferences prefs(Context context) {

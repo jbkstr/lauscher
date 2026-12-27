@@ -475,6 +475,7 @@ module.exports = (t) => {
       assert.ok(info.includes('android:widgetFeatures="reconfigurable|configuration_optional"'), `${p.xml}: widgetFeatures fehlt`);
       assert.ok(fs.readFileSync(path.join(widgetsDir, `${p.cls}.java`), "utf8").includes("WidgetLook.delete("), `${p.cls}: onDeleted räumt nicht auf`);
     }
+    assert.ok(configSrc.includes("background.addState(states[1], rounded(Color.TRANSPARENT"), "Ohne Form für nicht gewählte Felder verschwinden deren Bezeichnungen auf dem Gerät");
     assert.ok(rendererSrc.includes('"setImageAlpha", look.backgroundAlpha()'), "Deckkraft muss bei jedem Zeichnen gesetzt werden");
     // Wortlaut wie in den Einstellungen der App
     for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-ar", "ar"]]) {
