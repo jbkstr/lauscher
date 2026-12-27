@@ -13,13 +13,13 @@ public class LauscherContinueWidgetProvider extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         if (appWidgetIds == null) return;
         for (int appWidgetId : appWidgetIds) {
-            WidgetRenderer.renderContinueWidget(context, appWidgetManager, appWidgetId);
+            WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherContinueWidgetProvider.class);
         }
     }
 
     @Override
     public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
-        WidgetRenderer.renderContinueWidget(context, appWidgetManager, appWidgetId);
+        WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherContinueWidgetProvider.class);
     }
 
     @Override

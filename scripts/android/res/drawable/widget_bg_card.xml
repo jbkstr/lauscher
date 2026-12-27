@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Randlose Kartenfläche, wird im Theme eingefärbt -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="#FFFFFFFF" />
-    <corners android:radius="16dp" />
+    <corners android:radius="@dimen/lauscher_widget_radius" />
 </shape>

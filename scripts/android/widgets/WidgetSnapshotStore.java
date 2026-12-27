@@ -5,8 +5,8 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.graphics.Color;
+import android.os.Build;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -16,7 +16,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Lauscher • Lokaler Speicher & Datums-/Theme-Helfer für Android-Homescreen-Widgets.
+ * Lauscher • Lokaler Speicher & Datums-/Farb-Helfer für Android-Homescreen-Widgets.
  *
  * Speichert den von js/android-widgets.js gelieferten JSON-Snapshot in privaten SharedPreferences
  * (durch lauscher_data_extraction_rules.xml von Cloud-Backup und Geräte-Übertragung ausgeschlossen)
@@ -26,6 +26,7 @@ public final class WidgetSnapshotStore {
 
     public static final String PREFS_NAME = "lauscher_widgets_v1";
     public static final String KEY_SNAPSHOT_JSON = "snapshot_json";
+    private static final String KEY_PREVIEW_DAY = "preview_day";
     public static final String EXTRA_WIDGET_TARGET = "lauscher_widget_target";
 
     private static final String[] PROVIDER_CLASS_NAMES = new String[] {
@@ -60,7 +61,8 @@ public final class WidgetSnapshotStore {
         if (context == null) return;
         SharedPreferences prefs = context.getApplicationContext()
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().remove(KEY_SNAPSHOT_JSON).apply();
+        // Auch die Vorschau in der Widget-Auswahl gleich neu zeichnen, sie zeigt sonst noch den alten Stand
+        prefs.edit().remove(KEY_SNAPSHOT_JSON).remove(KEY_PREVIEW_DAY).apply();
     }
 
     /** Lädt den gespeicherten JSON-Snapshot oder liefert null, falls noch keiner existiert. */
@@ -159,25 +161,6 @@ public final class WidgetSnapshotStore {
         return (jsDay - firstWeekday + 7) % 7;
     }
 
-    /** Ermittelt, ob das Widget dunkel dargestellt werden soll (Theme-Vorgabe oder System-Nachtmodus). */
-    public static boolean shouldUseDarkPalette(Context context, JSONObject snapshot) {
-        String pref = snapshot != null ? snapshot.optString("appearancePref", "system") : "system";
-        if ("dark".equals(pref)) return true;
-        if ("light".equals(pref)) return false;
-        if (context == null) return false;
-        int nightMode = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return nightMode == Configuration.UI_MODE_NIGHT_YES;
-    }
-
-    /** Liefert die passende Farbpalette (hell oder dunkel) aus dem Snapshot oder null als Fallback. */
-    public static JSONObject getActivePalette(Context context, JSONObject snapshot) {
-        if (snapshot == null) return null;
-        boolean dark = shouldUseDarkPalette(context, snapshot);
-        JSONObject palette = snapshot.optJSONObject(dark ? "paletteDark" : "paletteLight");
-        if (palette != null) return palette;
-        return snapshot.optJSONObject(dark ? "paletteLight" : "paletteDark");
-    }
-
     /** Parst eine Hex-Farbe sicher mit Rückfallwert. */
     public static int parseColorSafe(JSONObject palette, String key, int fallbackColor) {
         if (palette == null || key == null) return fallbackColor;
@@ -190,12 +173,22 @@ public final class WidgetSnapshotStore {
         }
     }
 
+    /** Android begrenzt neue Vorschauen auf wenige pro Stunde, einmal am Tag genügt. */
+    private static boolean claimDailyPreviewUpdate(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String today = getTodayKey();
+        if (today.equals(prefs.getString(KEY_PREVIEW_DAY, ""))) return false;
+        prefs.edit().putString(KEY_PREVIEW_DAY, today).apply();
+        return true;
+    }
+
     /** Stößt ein Update für alle aktuell auf dem Homescreen platzierten Lauscher-Widgets an. */
     public static void notifyAllWidgetsUpdated(Context context) {
         if (context == null) return;
         Context appCtx = context.getApplicationContext();
         AppWidgetManager manager = AppWidgetManager.getInstance(appCtx);
         if (manager == null) return;
+        boolean publishPreviews = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && claimDailyPreviewUpdate(appCtx);
 
         for (String className : PROVIDER_CLASS_NAMES) {
             Class<?> providerClass;
@@ -207,6 +200,7 @@ public final class WidgetSnapshotStore {
             }
             ComponentName component = new ComponentName(appCtx, providerClass);
             int[] ids = manager.getAppWidgetIds(component);
+            if (publishPreviews) WidgetRenderer.publishPreview(appCtx, manager, providerClass);
             if (ids == null || ids.length == 0) continue;
 
             Intent updateIntent = new Intent(appCtx, providerClass);

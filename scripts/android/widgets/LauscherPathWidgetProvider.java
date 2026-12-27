@@ -13,13 +13,13 @@ public class LauscherPathWidgetProvider extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         if (appWidgetIds == null) return;
         for (int appWidgetId : appWidgetIds) {
-            WidgetRenderer.renderPathWidget(context, appWidgetManager, appWidgetId);
+            WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherPathWidgetProvider.class);
         }
     }
 
     @Override
     public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
-        WidgetRenderer.renderPathWidget(context, appWidgetManager, appWidgetId);
+        WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherPathWidgetProvider.class);
     }
 
     @Override

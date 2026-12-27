@@ -1,7 +1,7 @@
 /**
  * Lauscher • Android-Homescreen-Widgets (native Android-App)
  * - Nur aktiv, wenn das Capacitor-Plugin LauscherWidgets vorhanden ist (im Browser und auf iOS inaktiv).
- * - Baut einen lokalisierten JSON-Snapshot (Texte, Fortschritt, aufgelöste Theme-Farben) aus dem bestehenden
+ * - Baut einen lokalisierten JSON-Snapshot (Texte, Fortschritt, Theme-Farben für Hell und Dunkel) aus dem bestehenden
  *   App-Stand und schiebt ihn entprellt ans native Android-Plugin (SharedPreferences + AppWidgetManager).
  * - Empfängt Antipp-Ziele (Kaltstart via consumePendingAction, Warmstart via Event „widgetAction“) und
  *   navigiert dorthin, ohne laufende Runden, Prüfungen, Audio- oder Mikrofon-Sitzungen abzubrechen.
@@ -12,7 +12,7 @@ const ANDROID_WIDGETS_ENABLED = true;
 const ANDROID_WIDGET_PLUGIN_NAME = "LauscherWidgets";
 const ANDROID_WIDGET_SNAPSHOT_SCHEMA = 1;
 const ANDROID_WIDGET_SYNC_DEBOUNCE_MS = 600;
-const ANDROID_WIDGET_RECENT_WEEKS = 4;
+const ANDROID_WIDGET_RECENT_DAYS = 62;
 const ANDROID_WIDGET_RTL_LANGS = new Set(["ar", "he", "ur", "fa"]);
 
 const ANDROID_WIDGET_DEFAULT_PALETTE_LIGHT = Object.freeze({
@@ -27,14 +27,12 @@ const ANDROID_WIDGET_DEFAULT_PALETTE_LIGHT = Object.freeze({
   sage: "#B8E0C8",
   sageSoft: "#E5F4EB",
   sageStrong: "#2A6648",
+  onStrongAccent: "#FFFFFF",
+  statusOkText: "#087B4E",
   lilacSoft: "#F2EEFF",
   lilacStrong: "#4A3B8C",
   peachSoft: "#FFF0E5",
-  peachStrong: "#9C4A1A",
-  calLvl1: "#D6ECDF",
-  calLvl2: "#92CFAF",
-  calLvl3: "#2A6648",
-  examDot: "#9C4A1A"
+  peachStrong: "#9C4A1A"
 });
 
 const ANDROID_WIDGET_DEFAULT_PALETTE_DARK = Object.freeze({
@@ -49,20 +47,42 @@ const ANDROID_WIDGET_DEFAULT_PALETTE_DARK = Object.freeze({
   sage: "#385E4C",
   sageSoft: "#263B32",
   sageStrong: "#8FD7B0",
+  onStrongAccent: "#191C21",
+  statusOkText: "#6BC898",
   lilacSoft: "#2E2942",
   lilacStrong: "#CABEFF",
   peachSoft: "#3E2C24",
-  peachStrong: "#FFC099",
-  calLvl1: "#2A4438",
-  calLvl2: "#3E6B55",
-  calLvl3: "#8FD7B0",
-  examDot: "#FFC099"
+  peachStrong: "#FFC099"
 });
+
+/** Paletten-Schlüssel der Widgets → CSS-Variable der App */
+const ANDROID_WIDGET_TOKEN_MAP = Object.freeze({
+  surfaceCard: "--surface-card",
+  surfaceWarm: "--surface-warm",
+  borderSoft: "--border-soft",
+  inkPrimary: "--raccoon-dark",
+  inkSecondary: "--raccoon-mid",
+  inkMuted: "--raccoon-muted",
+  btnPrimaryBg: "--btn-primary-bg",
+  btnPrimaryFg: "--btn-primary-fg",
+  sage: "--sage",
+  sageSoft: "--sage-soft",
+  sageStrong: "--sage-strong",
+  onStrongAccent: "--on-strong-accent",
+  statusOkText: "--status-ok-text",
+  lilacSoft: "--lilac-soft",
+  lilacStrong: "--lilac-strong",
+  peachSoft: "--peach-soft",
+  peachStrong: "--peach-strong"
+});
+
+const ANDROID_WIDGET_DARK_ONLY_THEMES = new Set(["metal", "mitternacht", "klangkosmos"]);
 
 let _androidWidgetSyncTimer = null;
 let _androidWidgetLastSignature = "";
 let _androidWidgetListenerBound = false;
 let _androidWidgetPendingCheckDone = false;
+const _androidWidgetTokenCache = new Map();
 
 // ---------- FARB- & THEME-AUFLÖSUNG ----------
 
@@ -125,155 +145,125 @@ function mixWidgetHex(hexA, hexB, weightB, fallback) {
   return `#${r}${g}${bl}`;
 }
 
-function withWidgetAlpha(hex, alpha, fallback) {
-  const rgb = parseHexToRgb(hex);
-  if (!rgb) return fallback;
-  const a = byteToWidgetHex(Math.max(0, Math.min(1, Number(alpha) || 0)) * 255);
-  return `#${a}${byteToWidgetHex(rgb[0])}${byteToWidgetHex(rgb[1])}${byteToWidgetHex(rgb[2])}`;
+/** Prüft, ob ein einfacher Wurzel-Selektor (`:root`, `[data-theme=…]`, `[data-appearance=…]`) zu Theme und Modus passt. */
+function matchWidgetRootSelector(selector, themeId, appearance) {
+  const m = /^(?::root|html)?((?:\[[^\]]+\])*)$/.exec(selector.trim());
+  if (!m || !selector.trim()) return -1;
+  const attrs = m[1].match(/\[[^\]]+\]/g) || [];
+  for (const attr of attrs) {
+    const part = /^\[data-(theme|appearance)(\^?)=["']?([^"'\]]+)["']?\]$/.exec(attr);
+    if (!part) return -1;
+    const actual = part[1] === "theme" ? themeId : appearance;
+    if (part[2] ? !actual.startsWith(part[3]) : actual !== part[3]) return -1;
+  }
+  return attrs.length + (/^(:root|html)/.test(selector.trim()) ? 1 : 0);
 }
 
-function deriveWidgetPaletteFromMeta(meta, isDark) {
+/**
+ * Liest die CSS-Variablen eines Themes direkt aus den Stylesheets, auch für den gerade nicht angezeigten Modus.
+ * So bekommt das Widget in Hell und Dunkel exakt die Farben der App, ohne dass die App umschalten muss.
+ */
+function readWidgetThemeTokens(themeId, appearance) {
+  const cacheKey = `${themeId}|${appearance}`;
+  if (_androidWidgetTokenCache.has(cacheKey)) return _androidWidgetTokenCache.get(cacheKey);
+  const tokens = Object.create(null);
+  const weights = Object.create(null);
+  const sheets = typeof document !== "undefined" && document.styleSheets ? Array.from(document.styleSheets) : [];
+  sheets.forEach(sheet => {
+    let rules = null;
+    try {
+      rules = sheet.cssRules;
+    } catch (_) {
+      return;
+    }
+    Array.from(rules || []).forEach(rule => {
+      if (!rule.selectorText || !rule.style || !rule.selectorText.includes("[data-") && !rule.selectorText.includes(":root")) return;
+      const weight = Math.max(...rule.selectorText.split(",").map(sel => matchWidgetRootSelector(sel, themeId, appearance)));
+      if (weight < 0) return;
+      for (let i = 0; i < rule.style.length; i++) {
+        const prop = rule.style[i];
+        if (!prop.startsWith("--") || (weights[prop] || 0) > weight) continue;
+        tokens[prop] = rule.style.getPropertyValue(prop).trim();
+        weights[prop] = weight;
+      }
+    });
+  });
+  const result = tokens["--surface-card"] ? tokens : null;
+  if (result) _androidWidgetTokenCache.set(cacheKey, result);
+  return result;
+}
+
+function resolveWidgetToken(tokens, name, depth = 0) {
+  const raw = tokens?.[name] || "";
+  const ref = /^var\(\s*(--[a-z0-9-]+)\s*(?:,\s*(.+))?\)$/i.exec(raw);
+  if (!ref) return raw;
+  return depth < 8 ? (resolveWidgetToken(tokens, ref[1], depth + 1) || ref[2] || "") : "";
+}
+
+/** Übersetzt CSS-Variablen in eine Widget-Palette. Durchscheinende Karten werden auf den Seitengrund gerechnet. */
+function buildWidgetPaletteFromTokens(tokens, isDark) {
   const base = isDark ? ANDROID_WIDGET_DEFAULT_PALETTE_DARK : ANDROID_WIDGET_DEFAULT_PALETTE_LIGHT;
-  if (!meta || typeof meta !== "object") return { ...base };
-  const swatches = Array.isArray(meta.swatches) ? meta.swatches : [];
-  const bg = normalizeAndroidWidgetColor(meta.bg, isDark ? "#191C21" : "#FAF7F2");
-  const surfaceCard = isDark ? mixWidgetHex(bg, "#FFFFFF", 0.06, base.surfaceCard) : "#FFFFFF";
-  const surfaceWarm = isDark ? mixWidgetHex(bg, "#FFFFFF", 0.11, base.surfaceWarm) : mixWidgetHex(bg, "#000000", 0.04, base.surfaceWarm);
-  const inkPrimary = normalizeAndroidWidgetColor(meta.track3Label, base.inkPrimary);
-  const inkSecondary = mixWidgetHex(inkPrimary, surfaceCard, 0.22, base.inkSecondary);
-  const inkMuted = mixWidgetHex(inkPrimary, surfaceCard, 0.34, base.inkMuted);
-  const borderSoft = withWidgetAlpha(inkPrimary, isDark ? 0.16 : 0.11, base.borderSoft);
+  const palette = {};
+  for (const [key, cssVar] of Object.entries(ANDROID_WIDGET_TOKEN_MAP)) {
+    palette[key] = normalizeAndroidWidgetColor(resolveWidgetToken(tokens, cssVar), base[key]);
+  }
+  if (palette.surfaceCard.length === 9) {
+    const alpha = parseInt(palette.surfaceCard.slice(1, 3), 16) / 255;
+    const ground = normalizeAndroidWidgetColor(resolveWidgetToken(tokens, "--bg-base"), isDark ? "#191C21" : "#FAF7F2");
+    palette.surfaceCard = mixWidgetHex(ground, palette.surfaceCard, alpha, base.surfaceCard);
+  }
+  return palette;
+}
 
-  const sage = normalizeAndroidWidgetColor(swatches[1], base.sage);
-  const peach = normalizeAndroidWidgetColor(swatches[2], base.peachSoft);
-  const lilac = normalizeAndroidWidgetColor(swatches[3], base.lilacSoft);
-  const sageStrong = normalizeAndroidWidgetColor(meta.track1Label, base.sageStrong);
-  const peachStrong = normalizeAndroidWidgetColor(meta.track2Label, base.peachStrong);
-  const lilacStrong = isDark
-    ? mixWidgetHex(lilac, "#FFFFFF", 0.55, base.lilacStrong)
-    : mixWidgetHex(lilac, "#1A1633", 0.58, base.lilacStrong);
-
-  const sageSoft = isDark ? mixWidgetHex(surfaceCard, sage, 0.45, base.sageSoft) : mixWidgetHex(surfaceCard, sage, 0.35, base.sageSoft);
-  const lilacSoft = isDark ? mixWidgetHex(surfaceCard, lilac, 0.45, base.lilacSoft) : mixWidgetHex(surfaceCard, lilac, 0.38, base.lilacSoft);
-  const peachSoft = isDark ? mixWidgetHex(surfaceCard, peach, 0.45, base.peachSoft) : mixWidgetHex(surfaceCard, peach, 0.38, base.peachSoft);
-
-  const btnPrimaryBg = isDark ? sageStrong : inkPrimary;
-  const btnPrimaryFg = isDark ? bg : "#FFFFFF";
-
+/**
+ * Gegenstück für Themes, die es nur hell oder nur dunkel gibt (Metal, Mitternachts-Jazz, Klangkosmos, eigene Themes):
+ * neutrale Flächen und Schrift aus der Waldlichtung, Akzente im Farbton des Themes mit lesbarem Kontrast.
+ */
+function deriveWidgetCounterpartPalette(source, targetDark) {
+  const base = targetDark ? ANDROID_WIDGET_DEFAULT_PALETTE_DARK : ANDROID_WIDGET_DEFAULT_PALETTE_LIGHT;
+  const card = base.surfaceCard;
+  const readable = (color, ground) => {
+    for (let step = 0; step <= 10; step++) {
+      const candidate = mixWidgetHex(color, targetDark ? "#FFFFFF" : "#000000", step / 10, color);
+      if (typeof contrastRatio !== "function" || contrastRatio(candidate, ground) >= 4.5) return candidate;
+    }
+    return base.inkPrimary;
+  };
+  const softOf = accent => mixWidgetHex(card, accent, targetDark ? 0.2 : 0.14, card);
+  const sageSoft = softOf(source.sageStrong);
+  const lilacSoft = softOf(source.lilacStrong);
+  const peachSoft = softOf(source.peachStrong);
+  const sage = mixWidgetHex(card, source.sageStrong, targetDark ? 0.34 : 0.36, base.sage);
+  const sageStrong = readable(source.sageStrong, sageSoft);
   return {
-    surfaceCard,
-    surfaceWarm,
-    borderSoft,
-    inkPrimary,
-    inkSecondary,
-    inkMuted,
-    btnPrimaryBg,
-    btnPrimaryFg,
+    ...base,
     sage,
     sageSoft,
     sageStrong,
+    statusOkText: sageStrong,
     lilacSoft,
-    lilacStrong,
+    lilacStrong: readable(source.lilacStrong, lilacSoft),
     peachSoft,
-    peachStrong,
-    calLvl1: isDark ? mixWidgetHex(surfaceCard, sageStrong, 0.25, base.calLvl1) : mixWidgetHex(surfaceCard, sage, 0.55, base.calLvl1),
-    calLvl2: isDark ? mixWidgetHex(surfaceCard, sageStrong, 0.55, base.calLvl2) : mixWidgetHex(sage, sageStrong, 0.35, base.calLvl2),
-    calLvl3: sageStrong,
-    examDot: peachStrong
+    peachStrong: readable(source.peachStrong, peachSoft),
+    btnPrimaryBg: targetDark ? sageStrong : base.btnPrimaryBg
   };
 }
 
-function readComputedWidgetPaletteOverlay(basePalette, isDark) {
-  if (typeof document === "undefined" || !document.documentElement || typeof getComputedStyle !== "function") {
-    return basePalette;
-  }
-  let cs;
-  try {
-    cs = getComputedStyle(document.documentElement);
-  } catch (_) {
-    return basePalette;
-  }
-  if (!cs || typeof cs.getPropertyValue !== "function") return basePalette;
-  const pick = (cssVar, fallback) => {
-    const val = cs.getPropertyValue(cssVar);
-    return val ? normalizeAndroidWidgetColor(val, fallback) : fallback;
-  };
-  const surfaceCard = pick("--surface-card", basePalette.surfaceCard);
-  const sage = pick("--sage", basePalette.sage);
-  const sageStrong = pick("--sage-strong", basePalette.sageStrong);
-  const peachStrong = pick("--peach-strong", basePalette.peachStrong);
-  return {
-    surfaceCard,
-    surfaceWarm: pick("--surface-warm", basePalette.surfaceWarm),
-    borderSoft: pick("--border-soft", basePalette.borderSoft),
-    inkPrimary: pick("--raccoon-dark", basePalette.inkPrimary),
-    inkSecondary: pick("--raccoon-mid", basePalette.inkSecondary),
-    inkMuted: pick("--raccoon-muted", basePalette.inkMuted),
-    btnPrimaryBg: pick("--btn-primary-bg", basePalette.btnPrimaryBg),
-    btnPrimaryFg: pick("--btn-primary-fg", basePalette.btnPrimaryFg),
-    sage,
-    sageSoft: pick("--sage-soft", basePalette.sageSoft),
-    sageStrong,
-    lilacSoft: pick("--lilac-soft", basePalette.lilacSoft),
-    lilacStrong: pick("--lilac-strong", basePalette.lilacStrong),
-    peachSoft: pick("--peach-soft", basePalette.peachSoft),
-    peachStrong,
-    calLvl1: isDark ? mixWidgetHex(surfaceCard, sageStrong, 0.25, basePalette.calLvl1) : mixWidgetHex(surfaceCard, sage, 0.55, basePalette.calLvl1),
-    calLvl2: isDark ? mixWidgetHex(surfaceCard, sageStrong, 0.55, basePalette.calLvl2) : mixWidgetHex(sage, sageStrong, 0.35, basePalette.calLvl2),
-    calLvl3: sageStrong,
-    examDot: peachStrong
-  };
-}
-
+/** Beide Paletten des aktiven Themes. Welche gilt, entscheidet allein die Hell-/Dunkel-Einstellung des Geräts. */
 function buildAndroidWidgetThemePalettes() {
   const themeId = typeof state !== "undefined" && state?.settings?.theme ? state.settings.theme : "waldlichtung";
-  const rawAppearance = typeof state !== "undefined" && state?.settings?.appearance ? state.settings.appearance : "system";
   const customEntry = typeof getCustomThemeEntry === "function" ? getCustomThemeEntry(themeId) : null;
-  const darkOnly = themeId === "metal" || themeId === "mitternacht" || themeId === "klangkosmos";
-  const effectiveAppearance = customEntry
-    ? (customEntry.isDark ? "dark" : "light")
-    : (darkOnly ? "dark" : (typeof resolveEffectiveAppearance === "function" ? resolveEffectiveAppearance(rawAppearance) : "light"));
-
-  const appearancePref = customEntry
-    ? (customEntry.isDark ? "dark" : "light")
-    : (darkOnly ? "dark" : (rawAppearance === "light" || rawAppearance === "dark" ? rawAppearance : "system"));
-
-  const themeEntry = (typeof THEME_PALETTE_META !== "undefined" && THEME_PALETTE_META[themeId])
-    || (typeof THEME_PALETTE_META !== "undefined" && THEME_PALETTE_META.waldlichtung)
-    || null;
-
-  let paletteLight = customEntry
-    ? deriveWidgetPaletteFromMeta(customEntry.paletteMeta, Boolean(customEntry.isDark))
-    : deriveWidgetPaletteFromMeta(themeEntry?.light || themeEntry?.dark, darkOnly);
-  let paletteDark = customEntry
-    ? deriveWidgetPaletteFromMeta(customEntry.paletteMeta, Boolean(customEntry.isDark))
-    : deriveWidgetPaletteFromMeta(themeEntry?.dark || themeEntry?.light, true);
-
-  const domAppearance = typeof document !== "undefined" ? document.documentElement?.getAttribute?.("data-appearance") : null;
-  const domTheme = typeof document !== "undefined" ? document.documentElement?.getAttribute?.("data-theme") : null;
-  if (domTheme === themeId && (domAppearance === "light" || domAppearance === "dark")) {
-    if (customEntry) {
-      const overlaid = readComputedWidgetPaletteOverlay(customEntry.isDark ? paletteDark : paletteLight, Boolean(customEntry.isDark));
-      paletteLight = overlaid;
-      paletteDark = overlaid;
-    } else if (darkOnly) {
-      const overlaid = readComputedWidgetPaletteOverlay(paletteDark, true);
-      paletteLight = overlaid;
-      paletteDark = overlaid;
-    } else if (domAppearance === "dark") {
-      paletteDark = readComputedWidgetPaletteOverlay(paletteDark, true);
-    } else {
-      paletteLight = readComputedWidgetPaletteOverlay(paletteLight, false);
-    }
+  if (customEntry) {
+    const isDark = Boolean(customEntry.isDark);
+    const own = buildWidgetPaletteFromTokens(customEntry.cssVars, isDark);
+    const other = deriveWidgetCounterpartPalette(own, !isDark);
+    return { theme: themeId, paletteLight: isDark ? other : own, paletteDark: isDark ? own : other };
   }
-
-  return {
-    theme: themeId,
-    appearancePref,
-    effectiveAppearance,
-    paletteLight,
-    paletteDark
-  };
+  const paletteDark = buildWidgetPaletteFromTokens(readWidgetThemeTokens(themeId, "dark"), true);
+  const paletteLight = ANDROID_WIDGET_DARK_ONLY_THEMES.has(themeId)
+    ? deriveWidgetCounterpartPalette(paletteDark, false)
+    : buildWidgetPaletteFromTokens(readWidgetThemeTokens(themeId, "light"), false);
+  return { theme: themeId, paletteLight, paletteDark };
 }
 
 // ---------- SNAPSHOT-AUFBAU FÜR ALLE 5 WIDGETS ----------
@@ -459,10 +449,10 @@ function buildWidgetOverviewSection(refDate, todayKey) {
   let weeklyGoal = 0;
   let weekStartDay = "";
   let weekEndDay = "";
-  let weekPracticedCount = 0;
-  let weekDayPracticed = [0, 0, 0, 0, 0, 0, 0];
   let weekGoalLabel = "";
   let weekGoalEmptyLabel = "";
+  let weekGoalShort = "";
+  let weekGoalEmptyShort = "";
   let weekGoalReached = false;
   let weekGoalReachedLabel = "";
 
@@ -470,59 +460,49 @@ function buildWidgetOverviewSection(refDate, todayKey) {
     const week = getCurrentWeekPracticeStats(refDate);
     weekStartDay = week.days[0]?.key || "";
     weekEndDay = week.days[6]?.key || "";
-    if (statsEnabled) {
-      weeklyGoal = typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
-      weekPracticedCount = week.practicedCount;
-      weekDayPracticed = week.days.map(d => (d.practiced ? 1 : 0));
-      if (weeklyGoal > 0) {
-        weekGoalReached = weekPracticedCount >= weeklyGoal;
-        weekGoalLabel = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal}\u00A0days", {
-          done: weekPracticedCount,
-          goal: weeklyGoal
-        });
-        weekGoalEmptyLabel = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal}\u00A0days", {
-          done: 0,
-          goal: weeklyGoal
-        });
-        weekGoalReachedLabel = tr("Wochenziel erreicht ✓", "Weekly goal reached ✓");
-      }
+    weeklyGoal = statsEnabled && typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
+    if (weeklyGoal > 0) {
+      const goalText = done => tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal}\u00A0days", { done, goal: weeklyGoal });
+      weekGoalReached = week.practicedCount >= weeklyGoal;
+      weekGoalLabel = goalText(week.practicedCount);
+      weekGoalEmptyLabel = goalText(0);
+      const shortText = done => tf("Woche: {done}/{goal}", "Week: {done}/{goal}", { done, goal: weeklyGoal });
+      weekGoalShort = shortText(week.practicedCount);
+      weekGoalEmptyShort = shortText(0);
+      weekGoalReachedLabel = tr("Wochenziel erreicht ✓", "Weekly goal reached ✓");
     }
   }
 
-  // Letzte 4 volle Kalenderwochen (28 Tage), endend am letzten Tag der laufenden Woche
-  const recentDays = [];
-  let monthPracticedDays = 0;
+  // Nur Tage mit Eintrag. Das Raster baut das Widget selbst, damit es auch nach einem Datumswechsel ohne App-Start stimmt.
+  const days = {};
+  const months = {};
   if (showCalendar) {
-    const offsetInWeek = (refDate.getDay() - firstWeekday + 7) % 7;
-    const currentWeekStart = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate() - offsetInWeek);
-    const gridStart = new Date(currentWeekStart.getFullYear(), currentWeekStart.getMonth(), currentWeekStart.getDate() - (ANDROID_WIDGET_RECENT_WEEKS - 1) * 7);
-    const totalCells = ANDROID_WIDGET_RECENT_WEEKS * 7;
-    for (let i = 0; i < totalCells; i++) {
-      const cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
-      const key = getLocalDateKey(cellDate.getTime());
+    const oldest = getLocalDateKey(new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate() - ANDROID_WIDGET_RECENT_DAYS).getTime());
+    [...new Set([...daySet, ...examDays])].filter(key => key >= oldest && key <= todayKey).sort().forEach(key => {
       const practiced = daySet.has(key);
-      const count = Number(counts[key]) || 0;
       const lvl = practiced && typeof getPracticeDayLevel === "function"
-        ? getPracticeDayLevel(daySeconds[key], count)
+        ? getPracticeDayLevel(daySeconds[key], Number(counts[key]) || 0)
         : (practiced ? 1 : 0);
-      recentDays.push({
-        day: key,
-        lvl,
-        exam: examDays.has(key)
-      });
-    }
-
-    const monthPrefix = todayKey.slice(0, 7);
-    daySet.forEach(key => {
-      if (typeof key === "string" && key.startsWith(monthPrefix)) monthPracticedDays += 1;
+      days[key] = examDays.has(key) ? [lvl, 1] : [lvl];
     });
+
+    // Aktueller Monat und die beiden folgenden, falls die App länger nicht geöffnet wird
+    for (let i = 0; i < 3; i++) {
+      const monthStart = new Date(refDate.getFullYear(), refDate.getMonth() + i, 1);
+      const monthKey = getLocalDateKey(monthStart.getTime()).slice(0, 7);
+      const practicedKeys = [...daySet].filter(key => typeof key === "string" && key.startsWith(monthKey));
+      const tasks = practicedKeys.reduce((sum, key) => sum + (Number(counts[key]) || 0), 0);
+      const short = tf("Übungstage: {n}", "Practice days: {n}", { n: practicedKeys.length });
+      months[monthKey] = {
+        title: typeof formatPracticeCalendarDate === "function" ? formatPracticeCalendarDate(monthStart, { month: "long", year: "numeric" }) : monthKey,
+        short,
+        summary: tasks > 0
+          ? tf("Übungstage: {days} · Aufgaben: {tasks}", "Practice days: {days} · Tasks: {tasks}", { days: practicedKeys.length, tasks })
+          : short
+      };
+    }
   }
 
-  const monthSummary = showCalendar
-    ? tf("Übungstage: {n}", "Practice days: {n}", { n: monthPracticedDays })
-    : "";
-
-  const masteredCount = typeof getMasteredLevels === "function" ? getMasteredLevels().size : 0;
   const noStatsTitle = getWidgetStaticText("space.statsOffTitle", "Übungsstatistik ist ausgeschaltet", "Practice statistics are turned off");
   const noStatsSub = getWidgetStaticText(
     "space.statsOffSub",
@@ -538,16 +518,16 @@ function buildWidgetOverviewSection(refDate, todayKey) {
     weekStartDay,
     weekEndDay,
     firstWeekday,
-    weekPracticedCount,
-    weekDayPracticed,
     weekWeekdayLabels,
+    weekGoalTitle: getWidgetStaticText("space.weeklyGoalTitle", "Wochenziel", "Weekly goal"),
     weekGoalLabel,
     weekGoalEmptyLabel,
+    weekGoalShort,
+    weekGoalEmptyShort,
     weekGoalReached,
     weekGoalReachedLabel,
-    recentDays,
-    monthSummary,
-    masteredCount,
+    days,
+    months,
     noStatsTitle,
     noStatsSub,
     target: "space:overview"
@@ -568,8 +548,6 @@ function buildAndroidWidgetSnapshot(nowDate = new Date()) {
     lang,
     dir,
     theme: themeData.theme,
-    appearancePref: themeData.appearancePref,
-    effectiveAppearance: themeData.effectiveAppearance,
     paletteLight: themeData.paletteLight,
     paletteDark: themeData.paletteDark,
     continueCard: buildWidgetContinueSection(),

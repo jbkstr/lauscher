@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Eckenradius der Karte. Ab Android 12 gilt der Radius des Launchers (values-v31). -->
+    <dimen name="lauscher_widget_radius">20dp</dimen>
+    <!-- Sicherheitsnetz für Hell/Dunkel und Datum. Ab Android 12 schaltet der Launcher selbst um. -->
+    <integer name="lauscher_widget_update_millis">3600000</integer>
+</resources>
