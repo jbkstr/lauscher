@@ -23,6 +23,11 @@ public class LauscherDailyRoundWidgetProvider extends AppWidgetProvider {
     }
 
     @Override
+    public void onDeleted(Context context, int[] appWidgetIds) {
+        WidgetLook.delete(context, appWidgetIds);
+    }
+
+    @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         WidgetRenderer.handleDateChangeBroadcast(context, intent, LauscherDailyRoundWidgetProvider.class);

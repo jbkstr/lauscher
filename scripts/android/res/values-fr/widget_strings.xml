@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Objectif hebdomadaire et derniers jours d’entraînement en un coup d’œil.</string>
     <string name="lauscher_widget_overview_title_default">Ton aperçu d’entraînement</string>
     <string name="lauscher_widget_overview_sub_default">Appuie pour ouvrir ton aperçu dans Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Apparence</string>
+    <string name="lauscher_widget_look_hint">Clair, sombre ou selon ton appareil.</string>
+    <string name="lauscher_widget_look_system">Système</string>
+    <string name="lauscher_widget_look_light">Clair</string>
+    <string name="lauscher_widget_look_dark">Sombre</string>
+    <string name="lauscher_widget_look_opacity">Opacité</string>
+    <string name="lauscher_widget_look_save">Enregistrer</string>
+    <string name="lauscher_widget_look_cancel">Annuler</string>
 </resources>

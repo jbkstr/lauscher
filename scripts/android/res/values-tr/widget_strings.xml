@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Haftalık hedefin ve son çalışma günlerin bir bakışta.</string>
     <string name="lauscher_widget_overview_title_default">Çalışma özetin</string>
     <string name="lauscher_widget_overview_sub_default">Lauscher içinde özetini açmak için dokun.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Görünüm</string>
+    <string name="lauscher_widget_look_hint">Açık, koyu veya cihazına uygun.</string>
+    <string name="lauscher_widget_look_system">Sistem</string>
+    <string name="lauscher_widget_look_light">Açık</string>
+    <string name="lauscher_widget_look_dark">Karanlık</string>
+    <string name="lauscher_widget_look_opacity">Opaklık</string>
+    <string name="lauscher_widget_look_save">Kaydet</string>
+    <string name="lauscher_widget_look_cancel">İptal</string>
 </resources>

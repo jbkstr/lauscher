@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Cel tygodniowy i ostatnie dni ćwiczeń na jeden rzut oka.</string>
     <string name="lauscher_widget_overview_title_default">Twój przegląd ćwiczeń</string>
     <string name="lauscher_widget_overview_sub_default">Dotknij, aby otworzyć swój przegląd w Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Wygląd</string>
+    <string name="lauscher_widget_look_hint">Jasny, ciemny lub jak na urządzeniu.</string>
+    <string name="lauscher_widget_look_system">Systemowy</string>
+    <string name="lauscher_widget_look_light">Jasny</string>
+    <string name="lauscher_widget_look_dark">Ciemny</string>
+    <string name="lauscher_widget_look_opacity">Krycie</string>
+    <string name="lauscher_widget_look_save">Zapisz</string>
+    <string name="lauscher_widget_look_cancel">Anuluj</string>
 </resources>

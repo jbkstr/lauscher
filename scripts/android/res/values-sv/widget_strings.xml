@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Veckomål och dina senaste övningsdagar på ett ögonblick.</string>
     <string name="lauscher_widget_overview_title_default">Din övningsöversikt</string>
     <string name="lauscher_widget_overview_sub_default">Tryck för att öppna din översikt i Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Utseende</string>
+    <string name="lauscher_widget_look_hint">Ljust, mörkt eller som på din enhet.</string>
+    <string name="lauscher_widget_look_system">System</string>
+    <string name="lauscher_widget_look_light">Ljust</string>
+    <string name="lauscher_widget_look_dark">Mörkt</string>
+    <string name="lauscher_widget_look_opacity">Täckning</string>
+    <string name="lauscher_widget_look_save">Spara</string>
+    <string name="lauscher_widget_look_cancel">Avbryt</string>
 </resources>

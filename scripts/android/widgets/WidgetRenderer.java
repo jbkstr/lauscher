@@ -31,7 +31,8 @@ import org.json.JSONObject;
  * Lauscher • Baut die RemoteViews aller Android-Homescreen-Widgets.
  *
  * - Hell oder Dunkel richtet sich nach dem Gerät, nicht nach der App. Ab Android 12 reisen beide Fassungen mit,
- *   der Launcher schaltet dann sofort um, auch wenn Lauscher nicht läuft.
+ *   der Launcher schaltet dann sofort um, auch wenn Lauscher nicht läuft. Wer in WidgetConfigActivity Hell oder
+ *   Dunkel fest einstellt, bekommt nur diese Fassung (WidgetLook).
  * - Größe: Jede vom Launcher gemeldete Größe (Hoch- und Querformat) bekommt ein eigenes, passend gezeichnetes Bild.
  * - Form: Die Karte füllt das Widget randlos. Die Ecken folgen ab Android 12 dem Radius des Launchers.
  * - Inhalte malt WidgetPainter in der App-Schrift, vorgelesen wird die contentDescription der Zeile.
@@ -67,7 +68,7 @@ public final class WidgetRenderer {
         final int lilacStrong;
         final int peachStrong;
 
-        ResolvedPalette(Context context, JSONObject snapshot, boolean dark) {
+        ResolvedPalette(Context context, JSONObject snapshot, boolean dark, int inkBoost) {
             JSONObject pal = snapshot != null ? snapshot.optJSONObject(dark ? "paletteDark" : "paletteLight") : null;
             // Rückfallfarben aus values/ bzw. values-night/ passend zum gewünschten Modus, nicht zum momentanen
             Configuration config = new Configuration(context.getResources().getConfiguration());
@@ -78,8 +79,10 @@ public final class WidgetRenderer {
             this.surfaceWarm = WidgetSnapshotStore.parseColorSafe(pal, "surfaceWarm", themed.getColor(R.color.lauscher_widget_surface_warm));
             this.borderSoft = WidgetSnapshotStore.parseColorSafe(pal, "borderSoft", themed.getColor(R.color.lauscher_widget_border_soft));
             this.inkPrimary = WidgetSnapshotStore.parseColorSafe(pal, "inkPrimary", themed.getColor(R.color.lauscher_widget_ink_primary));
-            this.inkSecondary = WidgetSnapshotStore.parseColorSafe(pal, "inkSecondary", themed.getColor(R.color.lauscher_widget_ink_secondary));
-            this.inkMuted = WidgetSnapshotStore.parseColorSafe(pal, "inkMuted", themed.getColor(R.color.lauscher_widget_ink_muted));
+            int secondary = WidgetSnapshotStore.parseColorSafe(pal, "inkSecondary", themed.getColor(R.color.lauscher_widget_ink_secondary));
+            int muted = WidgetSnapshotStore.parseColorSafe(pal, "inkMuted", themed.getColor(R.color.lauscher_widget_ink_muted));
+            this.inkSecondary = inkBoost >= 2 ? inkPrimary : secondary;
+            this.inkMuted = inkBoost >= 2 ? inkPrimary : (inkBoost == 1 ? secondary : muted);
             this.btnPrimaryBg = WidgetSnapshotStore.parseColorSafe(pal, "btnPrimaryBg", themed.getColor(R.color.lauscher_widget_btn_primary_bg));
             this.btnPrimaryFg = WidgetSnapshotStore.parseColorSafe(pal, "btnPrimaryFg", themed.getColor(R.color.lauscher_widget_btn_primary_fg));
             this.sage = WidgetSnapshotStore.parseColorSafe(pal, "sage", themed.getColor(R.color.lauscher_widget_sage));
@@ -101,7 +104,7 @@ public final class WidgetRenderer {
         return snapshot != null && "rtl".equalsIgnoreCase(snapshot.optString("dir", "ltr"));
     }
 
-    private static boolean isDeviceDark(Context context) {
+    static boolean isDeviceDark(Context context) {
         int nightMode = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         return nightMode == Configuration.UI_MODE_NIGHT_YES;
     }
@@ -121,18 +124,21 @@ public final class WidgetRenderer {
         final Context context;
         final JSONObject snapshot;
         final int appWidgetId;
-        final boolean bothModes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        final WidgetLook look;
+        final boolean bothModes;
         final ResolvedPalette light;
         final ResolvedPalette dark;
         final float density;
         private int sizeCount = 1;
 
-        Stage(Context context, JSONObject snapshot, int appWidgetId) {
+        Stage(Context context, JSONObject snapshot, int appWidgetId, WidgetLook look) {
             this.context = context;
             this.snapshot = snapshot;
             this.appWidgetId = appWidgetId;
-            this.light = new ResolvedPalette(context, snapshot, false);
-            this.dark = new ResolvedPalette(context, snapshot, true);
+            this.look = look;
+            this.bothModes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && look.followsDevice();
+            this.light = new ResolvedPalette(context, snapshot, false, look.inkBoost());
+            this.dark = new ResolvedPalette(context, snapshot, true, look.inkBoost());
             this.density = context.getResources().getDisplayMetrics().density;
         }
 
@@ -143,13 +149,26 @@ public final class WidgetRenderer {
             return Math.min(density, (float) Math.sqrt(budget / (size.getWidth() * size.getHeight())));
         }
 
-        /** Färbt die randlose Kartenfläche. */
+        /** Die eine Palette, wenn nicht beide mitreisen: fest eingestellt oder nach dem momentanen Gerätemodus. */
+        ResolvedPalette single() {
+            boolean useDark = look.followsDevice() ? isDeviceDark(context) : WidgetLook.MODE_DARK.equals(look.mode);
+            return useDark ? dark : light;
+        }
+
+        /** Färbt die randlose Kartenfläche und setzt ihre Deckkraft. */
         void applyCard(RemoteViews views) {
-            if (bothModes) {
-                views.setColorStateList(R.id.widgetCardBg, "setImageTintList", ColorStateList.valueOf(light.surfaceCard), ColorStateList.valueOf(dark.surfaceCard));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // Auch bei festem Modus per Tönung: Ein Farbfilter bliebe beim Zurückstellen auf „System“ am Launcher hängen
+                views.setColorStateList(
+                    R.id.widgetCardBg,
+                    "setImageTintList",
+                    ColorStateList.valueOf((bothModes ? light : single()).surfaceCard),
+                    ColorStateList.valueOf((bothModes ? dark : single()).surfaceCard)
+                );
             } else {
-                views.setInt(R.id.widgetCardBg, "setColorFilter", (isDeviceDark(context) ? dark : light).surfaceCard);
+                views.setInt(R.id.widgetCardBg, "setColorFilter", single().surfaceCard);
             }
+            views.setInt(R.id.widgetCardBg, "setImageAlpha", look.backgroundAlpha());
         }
 
         void setImage(RemoteViews views, int viewId, SizeF size, float pxPerDp, Drawer drawer) {
@@ -161,7 +180,7 @@ public final class WidgetRenderer {
                     Icon.createWithBitmap(paint(dark, size, pxPerDp, drawer))
                 );
             } else {
-                views.setImageViewBitmap(viewId, paint(isDeviceDark(context) ? dark : light, size, pxPerDp, drawer));
+                views.setImageViewBitmap(viewId, paint(single(), size, pxPerDp, drawer));
             }
         }
 
@@ -378,7 +397,19 @@ public final class WidgetRenderer {
         scheduleNewDayUpdate(context);
         JSONObject snapshot = WidgetSnapshotStore.loadSnapshot(context);
         List<SizeF> sizes = getSizes(manager, appWidgetId, defaultSize(providerClass));
-        manager.updateAppWidget(appWidgetId, build(context, snapshot, appWidgetId, sizes, providerClass));
+        manager.updateAppWidget(appWidgetId, build(context, snapshot, appWidgetId, sizes, providerClass, WidgetLook.load(context, appWidgetId)));
+    }
+
+    /** Größe im Hochformat, so wie das Widget gerade auf dem Homescreen liegt (für die Vorschau in den Einstellungen). */
+    static SizeF currentSize(Context context, int appWidgetId, Class<?> providerClass) {
+        return getSizes(AppWidgetManager.getInstance(context), appWidgetId, defaultSize(providerClass)).get(0);
+    }
+
+    /** Ein Widget mit noch nicht gespeichertem Aussehen, für die Vorschau in den Einstellungen. */
+    static RemoteViews buildLookPreview(Context context, int appWidgetId, Class<?> providerClass, SizeF size, WidgetLook look) {
+        List<SizeF> sizes = new ArrayList<>();
+        sizes.add(size);
+        return build(context, WidgetSnapshotStore.loadSnapshot(context), appWidgetId, sizes, providerClass, look);
     }
 
     /** Übliche Größe beim Ablegen, falls der Launcher (noch) keine meldet. */
@@ -388,8 +419,8 @@ public final class WidgetRenderer {
         return new SizeF(340f, 84f);
     }
 
-    private static RemoteViews build(Context context, JSONObject snapshot, int appWidgetId, List<SizeF> sizes, Class<?> providerClass) {
-        Stage stage = new Stage(context, snapshot, appWidgetId);
+    private static RemoteViews build(Context context, JSONObject snapshot, int appWidgetId, List<SizeF> sizes, Class<?> providerClass, WidgetLook look) {
+        Stage stage = new Stage(context, snapshot, appWidgetId, look);
         if (providerClass == LauscherHomeWidgetProvider.class) return buildForSizes(stage, sizes, WidgetRenderer::buildHome);
         if (providerClass == LauscherOverviewWidgetProvider.class) return buildForSizes(stage, sizes, WidgetRenderer::buildOverview);
         if (providerClass == LauscherDailyRoundWidgetProvider.class) return buildForSizes(stage, sizes, WidgetRenderer::buildDailyRound);
@@ -506,7 +537,7 @@ public final class WidgetRenderer {
         try {
             List<SizeF> sizes = new ArrayList<>();
             sizes.add(defaultSize(providerClass));
-            RemoteViews preview = build(context, WidgetSnapshotStore.loadSnapshot(context), AppWidgetManager.INVALID_APPWIDGET_ID, sizes, providerClass);
+            RemoteViews preview = build(context, WidgetSnapshotStore.loadSnapshot(context), AppWidgetManager.INVALID_APPWIDGET_ID, sizes, providerClass, WidgetLook.DEFAULT);
             manager.setWidgetPreview(new ComponentName(context, providerClass), AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN, preview);
         } catch (RuntimeException ignored) {
             // Nur Zierde: Dann bleibt die feste Vorschau aus res/layout/widget_preview_*.xml

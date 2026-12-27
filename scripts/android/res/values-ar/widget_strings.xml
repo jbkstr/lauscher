@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">الهدف الأسبوعي وآخر أيام التمرّن بنظرة سريعة.</string>
     <string name="lauscher_widget_overview_title_default">نظرة على تمرّنك</string>
     <string name="lauscher_widget_overview_sub_default">انقر لفتح نظرة عامة على تمرّنك في Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">المظهر</string>
+    <string name="lauscher_widget_look_hint">فاتح، داكن، أو مطابق لجهازك.</string>
+    <string name="lauscher_widget_look_system">النظام</string>
+    <string name="lauscher_widget_look_light">فاتح</string>
+    <string name="lauscher_widget_look_dark">داكن</string>
+    <string name="lauscher_widget_look_opacity">العتامة</string>
+    <string name="lauscher_widget_look_save">حفظ</string>
+    <string name="lauscher_widget_look_cancel">إلغاء</string>
 </resources>
