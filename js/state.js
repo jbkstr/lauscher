@@ -537,6 +537,12 @@ class AppState {
       const lbl = typeof getProdEqMixLevelLabel === "function" ? getProdEqMixLevelLabel(lvl) : "";
       return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
     }
+    if (this.settings.mode === "prod-balance") {
+      const lvl = this.settings.prodBalanceDifficulty || 1;
+      const prefix = includeCategory ? tr("Produktion: Lautstärke-Balance", "Production: Volume Balance") : tr("Lautstärke-Balance", "Volume Balance");
+      const lbl = typeof getProdBalanceLevelLabel === "function" ? getProdBalanceLevelLabel(lvl) : "";
+      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+    }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Tonleitern", "Modes: Scales") : tr("Tonleitern", "Scales");

@@ -2883,6 +2883,17 @@ function getChoiceItem(exType, choiceKey) {
       label: hasDir ? `${def.symbol} · ${dirShort}` : `${def.symbol} · ${def.short}`
     };
   }
+  if (exType === "prod-balance" && typeof getProdBalanceZoneDef === "function") {
+    const z = getProdBalanceZoneDef(choiceKey, state?.currentExercise?.level || 2);
+    const dbText = typeof formatStudioDb === "function" ? formatStudioDb(z.db) : `${z.db}\u00A0dB`;
+    const subText = typeof getProdBalanceZoneSubLabel === "function" ? getProdBalanceZoneSubLabel(z.db) : "";
+    return {
+      key: z.key,
+      symbol: dbText,
+      short: subText || dbText,
+      label: subText ? `${dbText} (${subText})` : dbText
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }

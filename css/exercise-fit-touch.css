@@ -1456,6 +1456,202 @@
   }
 }
 
+/* Studio-Band-Übungen: Lautstärke-Balance (Kanalzug-SVG & 1-/2-Spur-Live-Fader) */
+.studio-bal-svg .st-bal-slot {
+  stroke: var(--border-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.studio-bal-svg .st-bal-slot.is-target {
+  stroke: var(--border-strong);
+  stroke-width: 3.4;
+}
+
+.studio-bal-svg .st-bal-ch-target {
+  fill: var(--raccoon-dark);
+}
+
+.studio-bal-svg .st-bal-cap.is-context {
+  fill: var(--surface-warm);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.studio-bal-svg .st-bal-cap.is-target.is-up,
+.studio-bal-svg .st-bal-cap.is-target.is-zero {
+  fill: var(--sage-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-target.is-down {
+  fill: var(--peach-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-live {
+  fill: var(--st-ch-color, var(--sage-strong));
+  stroke: var(--surface-white);
+  stroke-width: 1.4;
+}
+
+.studio-bal-svg .st-bal-cap.is-live.is-ok {
+  fill: var(--sage-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-live.is-wrong {
+  fill: var(--status-err);
+}
+
+.studio-bal-svg .st-bal-cap-line {
+  stroke: var(--surface-white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.studio-bal-svg .st-bal-fill.is-up {
+  fill: var(--sage-soft);
+  fill: color-mix(in srgb, var(--sage-strong) 42%, transparent);
+}
+
+.studio-bal-svg .st-bal-fill.is-down {
+  fill: var(--peach-soft);
+  fill: color-mix(in srgb, var(--peach-strong) 42%, transparent);
+}
+
+.studio-bal-svg .st-bal-mystery-circle {
+  fill: var(--surface-white);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.studio-bal-svg .st-bal-mystery-txt {
+  fill: var(--raccoon-dark);
+}
+
+.studio-bal-svg .st-bal-goal-mark {
+  stroke: var(--status-warn);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 2;
+}
+
+#viewExercise .studio-bal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.62rem 0.8rem;
+}
+
+#viewExercise .studio-bal-panel.is-dual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.34rem;
+  padding: 0.46rem 0.7rem;
+}
+
+#viewExercise .studio-bal-panel.is-dual .ss-submit-btn {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 520px) {
+  #viewExercise .studio-bal-panel.is-dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.36rem 0.65rem;
+  }
+}
+
+#viewExercise.fit-2 .studio-bal-panel.is-dual,
+#viewExercise.fit-3 .studio-bal-panel.is-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.24rem 0.45rem;
+  padding: 0.32rem 0.52rem;
+}
+
+#viewExercise.fit-3 .studio-bal-panel .ss-submit-btn {
+  padding-block: 0.36rem;
+  min-height: 36px;
+}
+
+#viewExercise .studio-bal-fader-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.24rem 0.34rem;
+  border-radius: var(--radius-sm);
+}
+
+#viewExercise .studio-bal-fader-row.is-ok {
+  background: var(--sage-soft);
+}
+
+#viewExercise .studio-bal-fader-row.is-wrong {
+  background: var(--peach-soft);
+}
+
+#viewExercise .studio-bal-fader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+#viewExercise .studio-bal-fader-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+#viewExercise .studio-bal-fader-name .ss-cast-dot {
+  background: var(--st-ch-color, var(--sage-strong));
+}
+
+#viewExercise .studio-bal-fader-val {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+#viewExercise .studio-bal-eval-mark.is-ok {
+  color: var(--status-ok-text);
+  font-weight: 900;
+}
+
+#viewExercise .studio-bal-eval-mark.is-wrong {
+  color: var(--status-err-text);
+  font-weight: 900;
+}
+
+#viewExercise .studio-bal-slider-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+#viewExercise .studio-bal-slider {
+  width: 100%;
+  margin: 0;
+}
+
+#viewExercise.fit-2 .studio-bal-panel,
+#viewExercise.fit-3 .studio-bal-panel {
+  gap: 0.28rem;
+  padding: 0.38rem 0.62rem;
+}
+
+#viewExercise.fit-2 .studio-bal-fader-row,
+#viewExercise.fit-3 .studio-bal-fader-row {
+  gap: 0.1rem;
+  padding: 0.14rem 0.26rem;
+}
+
+#viewExercise.fit-3 .studio-bal-fader-head {
+  font-size: 0.76rem;
+}
+
 /* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:

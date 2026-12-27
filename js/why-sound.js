@@ -354,6 +354,46 @@ function buildWhySoundStudioEqCard(key, ex) {
   };
 }
 
+function getStudioBalanceWhyText(db) {
+  const n = Number(db) || 0;
+  const abs = Math.abs(n);
+  if (abs < 0.1) {
+    return tr("Unveränderte Referenz (0 dB): Das Instrument sitzt genau in der Grundbalance der Band.",
+      "Unchanged reference (0 dB): The instrument sits right in the band’s baseline balance.");
+  }
+  if (abs <= 2) {
+    return n > 0
+      ? tr("Eine feine Anhebung (+1,5 dB): Das Instrument rückt nur einen Hauch weiter nach vorn.",
+          "A subtle lift (+1.5 dB): The instrument nudges just a touch closer.")
+      : tr("Eine feine Absenkung (−1,5 dB): Das Instrument tritt nur ganz leicht in den Hintergrund.",
+          "A subtle trim (−1.5 dB): The instrument steps back ever so slightly.");
+  }
+  if (abs <= 4) {
+    return n > 0
+      ? tr("Etwa +3 dB entsprechen der doppelten Schallleistung – das Instrument hebt sich klar von der Band ab.",
+          "Around +3 dB doubles acoustic power — the instrument clearly steps out ahead of the band.")
+      : tr("Etwa −3 dB halbieren die Schallleistung – das Instrument weicht spürbar hinter die Band zurück.",
+          "Around −3 dB halves acoustic power — the instrument noticeably drops behind the band.");
+  }
+  return n > 0
+    ? tr("Rund +6 dB verdoppeln den Pegel – das Instrument steht dominant ganz vorn im Mix.",
+        "Around +6 dB doubles signal amplitude — the instrument dominates right at the front of the mix.")
+    : tr("Rund −6 dB halbieren den Pegel – das Instrument ist deutlich leiser und tritt stark zurück.",
+        "Around −6 dB halves signal amplitude — the instrument sits markedly quieter in the back.");
+}
+
+function buildWhySoundStudioBalanceCard(key, ex) {
+  const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(key, ex?.level || 2) : { db: Number(key) || 0 };
+  const trackId = ex?.whySoundPick?.trackId || ex?.targetInstrumentId;
+  const instName = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(trackId) : "";
+  const dbStr = typeof formatStudioDb === "function" ? formatStudioDb(z.db) : `${z.db}\u00A0dB`;
+  return {
+    title: `${escapeHtml(instName)} · <span dir="ltr">${escapeHtml(dbStr)}</span>`,
+    body: renderWhySoundText(getStudioBalanceWhyText(z.db)),
+    hasExample: true
+  };
+}
+
 // ---------- Solfège ----------
 
 function getWhySoundSolfegeStep(key, ex) {
@@ -461,6 +501,16 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
     const chosen = getLocalizedProdFreq(cParsed.bandKey);
     return target && chosen ? getWhySoundFrequencyDiff(target.freqHz, chosen.freqHz) : "";
   }
+  if (kind === "studio-balance" && typeof getProdBalanceZoneDef === "function") {
+    const tDb = getProdBalanceZoneDef(targetKey, ex?.level || 2).db;
+    const cDb = getProdBalanceZoneDef(chosenKey, ex?.level || 2).db;
+    const diff = Math.abs(Math.round((tDb - cDb) * 10) / 10);
+    if (diff < 0.1) return "";
+    const diffStr = typeof formatStudioDb === "function" ? formatStudioDb(diff, { showPlus: false }) : `${diff}\u00A0dB`;
+    return tDb > cDb
+      ? tf("Unterschied: {diff} – das Ziel liegt lauter als deine Wahl.", "Difference: {diff} — the target is louder than your pick.", { diff: diffStr })
+      : tf("Unterschied: {diff} – das Ziel liegt leiser als deine Wahl.", "Difference: {diff} — the target is quieter than your pick.", { diff: diffStr });
+  }
   if (kind === "solfege") {
     const target = getWhySoundSolfegeStep(targetKey, ex);
     const chosen = getWhySoundSolfegeStep(chosenKey, ex);
@@ -535,6 +585,13 @@ function playWhySoundExample(kind, ex, key) {
     };
     audioEngine.playStudioMix(ex.arrangement, {
       ...buildProdEqMixOptions(ex, eqParams),
+      bypassed: false
+    });
+  } else if (kind === "studio-balance" && ex?.arrangement && typeof buildProdBalanceMixOptions === "function") {
+    const trackId = ex.whySoundPick?.trackId || ex.targetInstrumentId;
+    const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(key, ex.level || 2) : { db: Number(key) || 0 };
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdBalanceMixOptions(ex, { [trackId]: z.db }),
       bypassed: false
     });
   } else if (kind === "solfege") {

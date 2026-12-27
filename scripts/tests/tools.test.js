@@ -241,6 +241,9 @@ module.exports = (t) => {
         const tracks = ex.level === 4 ? ex.targetTracks : [{ zoneKey: ex.targetItem.key }];
         return tracks.flatMap(t => zones.map(z => ({ targetKey: t.zoneKey, chosenKey: z.key, trackId: t.id })));
       }
+      if (ex.type === "prod-balance" && ex.level >= 3) {
+        return ["-6", "-3", "0", "+3", "+6"].map(k => ({ targetKey: "0", chosenKey: k, trackId: ex.targetInstrumentId }));
+      }
       return null;
     };
     const problems = [];
@@ -293,7 +296,7 @@ module.exports = (t) => {
       }
     }
     assert.deepStrictEqual([...kinds].sort(), [
-      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-eq"
+      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-balance", "studio-eq"
     ], "alle „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));

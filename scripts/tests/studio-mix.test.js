@@ -351,4 +351,90 @@ module.exports = (t) => {
       sb.document.getElementById = prevGetById;
     }
   });
+
+  t.test("prod-balance: alle 4 Stufen, Kanalzug-SVG, 1-Spur- & 2-Spur-Live-Fader mit Teil-Feedback, Warum? & Tutorial", { tier: "standard" }, () => {
+    const prevMode = appState.settings.mode;
+    const prevLvl = appState.settings.prodBalanceDifficulty;
+    const prevEx = appState.currentExercise;
+    const prevExam = appState.exam;
+    const prevView = appState.currentView;
+    const prevGetById = sb.document.getElementById;
+    const stubs = {
+      centralStageCard: t.createStubElement(),
+      stageSubtext: t.createStubElement(),
+      stageMainText: t.createStubElement(),
+      stageFunctionText: t.createStubElement(),
+      stageBurstLayer: t.createStubElement(),
+      stageSoundstageVisual: t.createStubElement(),
+      feedbackContainer: t.createStubElement(),
+      soundstageControlWrap: t.createStubElement(),
+      tonicRefBtn: t.createStubElement(),
+      tonicRefLabel: t.createStubElement(),
+      studioBalSubmitBtn: t.createStubElement()
+    };
+    sb.document.getElementById = (id) => stubs[id] || prevGetById.call(sb.document, id);
+    try {
+      appState.exam = { active: false };
+      appState.currentView = "exercise";
+
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        appState.setProdLevel("prod-balance", lvl);
+        sb.generateProdBalanceExercise();
+        const ex = appState.currentExercise;
+        assert.equal(ex.type, "prod-balance");
+        assert.equal(ex.level, lvl);
+        assert.ok(ex.arrangement && ex.arrangement.tracks.length >= 5, `Stufe ${lvl}: Band-Arrangement vorhanden`);
+
+        if (lvl === 1) assert.equal(ex.choices.length, 5);
+        if (lvl === 2) assert.equal(ex.choices.length, 7);
+        if (lvl === 3) {
+          assert.equal(ex.choices.length, 0);
+          assert.equal(ex.targetTracks.length, 1);
+          assert.ok(Math.abs(ex.targetTracks[0].targetFaderDb) >= 3);
+          assert.equal(ex.faderValues[ex.targetTracks[0].id], 0);
+        }
+        if (lvl === 4) {
+          assert.equal(ex.choices.length, 0);
+          assert.equal(ex.targetTracks.length, 2);
+          assert.notEqual(ex.targetTracks[0].id, ex.targetTracks[1].id, "2 verschiedene Zielspuren");
+          assert.ok(ex.targetTracks[0].targetFaderDb * ex.targetTracks[1].targetFaderDb < 0, "Eine Spur zu laut, eine zu leise");
+        }
+
+        const svgBefore = sb.buildProdBalanceVisualSVG(ex);
+        assert.ok(svgBefore.includes("studio-bal-svg"), `Kanalzug-SVG Stufe ${lvl}`);
+        assert.equal(sb.getTutorialGroupId(ex), "studio-balance");
+      }
+
+      // Stufe 4: 2-Spur-Fader-Abgleich mit Teil-Feedback (Spur 1 stimmt, Spur 2 noch daneben)
+      appState.setProdLevel("prod-balance", 4);
+      sb.generateProdBalanceExercise();
+      const ex4 = appState.currentExercise;
+      const [t0, t1] = ex4.targetTracks;
+      ex4.faderValues[t0.id] = t0.targetFaderDb; // exakt getroffen
+      ex4.faderValues[t1.id] = 0;                // >= 3 dB daneben
+      sb.handleProdBalanceFaderSubmit();
+      assert.equal(ex4.solved, undefined, "Bei nur 1 von 2 Spuren noch nicht gelöst");
+      assert.equal(ex4.faderEval[t0.id], "ok", "Spur 1 wird als passend markiert");
+      assert.equal(ex4.faderEval[t1.id], "wrong", "Spur 2 wird als falsch markiert");
+
+      // Spur 2 innerhalb ±1,5 dB angleichen → gelöst!
+      ex4.faderValues[t1.id] = t1.targetFaderDb - 1.0;
+      sb.handleProdBalanceFaderSubmit();
+      assert.equal(ex4.solved, true, "Beide Spuren innerhalb ±1,5 dB → gelöst");
+      assert.equal(ex4.faderEval[t0.id], "ok");
+      assert.equal(ex4.faderEval[t1.id], "ok");
+
+      // Warum-Karte für studio-balance
+      assert.equal(sb.getWhySoundKind(ex4), "studio-balance");
+      const card = sb.buildWhySoundCard("studio-balance", "+3", ex4);
+      assert.ok(card && card.hasExample === true && card.title.includes("+3"));
+    } finally {
+      appState.settings.mode = prevMode;
+      appState.settings.prodBalanceDifficulty = prevLvl;
+      appState.currentExercise = prevEx;
+      appState.exam = prevExam;
+      appState.currentView = prevView;
+      sb.document.getElementById = prevGetById;
+    }
+  });
 };

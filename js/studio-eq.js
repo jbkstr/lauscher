@@ -617,6 +617,7 @@ function handleProdEqMixBandPick(bandKey, btnEl, inputEvent = null) {
 }
 
 function evaluateProdEqMixPick(ex, pickedDir, pickedBand, btnEl, inputEvent = null) {
+  if (!ex || ex.type !== "prod-eq-mix" || ex.solved || ex.isSolved) return;
   const chosenKey = makeStudioEqChoiceKey(pickedDir, pickedBand, ex.allowCut);
 
   if (state.exam?.active && typeof handleExamChoiceAnswer === "function") {

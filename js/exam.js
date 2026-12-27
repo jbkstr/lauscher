@@ -57,6 +57,7 @@ function getLocalizedExamModeName(mode) {
     "prod-eq-noise": tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
     "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
     "prod-eq-mix": tr("EQ im Band-Mix", "EQ in Band Mix"),
+    "prod-balance": tr("Lautstärke-Balance", "Volume Balance"),
     "notation-treble": tr("Violinschlüssel", "Treble Clef"),
     "notation-bass": tr("Bassschlüssel", "Bass Clef"),
     "notation-tenor": getLocalizedNotationClefName("tenor"),
@@ -1715,6 +1716,16 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       gainDb: ex.gainDb,
       q: ex.q,
       makeupGain: ex.makeupGain,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-balance") {
+    return {
+      type: "prod-balance",
+      arrangement: ex.arrangement,
+      targetTracks: ex.targetTracks,
+      targetInstrumentId: ex.targetInstrumentId,
       chosenKey: chosenKey,
       targetKey: targetKey
     };

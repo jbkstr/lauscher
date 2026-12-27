@@ -885,6 +885,21 @@ registerColocatedTables({
       sv: "EQ i bandmix (Boost & Cut)",
       el: "EQ στη μίξη μπάντας (Boost & Cut)"
     },
+    "prod-balance": {
+      en: "Volume Balance",
+      fr: "Équilibre des volumes",
+      es: "Balance de volumen",
+      it: "Bilanciamento dei volumi",
+      nl: "Volumebalans",
+      no: "Volumbalanse",
+      pl: "Balans głośności",
+      uk: "Баланс гучності",
+      ur: "آواز کا توازن",
+      tr: "Ses Dengesi",
+      ar: "توازن مستوى الصوت",
+      sv: "Volymbalans",
+      el: "Ισορροπία έντασης"
+    },
     "modes-scale": {
       en: "Modes • Scale Recognition",
       fr: "Modes • Reconnaître la gamme",

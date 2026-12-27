@@ -1515,7 +1515,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "aural-pulse": "type-tap",
     "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
   },
-  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq" },
+  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
     "notation-treble": "type-clef-treble", "notation-bass": "type-clef-bass",
@@ -3825,6 +3825,37 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
           <span class="node-sub">${tr("EQ auf einem Instrument mitten in der Band", "EQ on one instrument inside the band")}</span>
         </button>
       `
+    },
+    {
+      id: "prod-balance",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Lautstärke-Balance", "Volume Balance"),
+      plainTitle: tr("Lautstärke-Balance", "Volume Balance"),
+      desc: tr("Höre Pegelunterschiede in dB heraus und gleiche einzelne oder zwei Spuren live per Fader an die Referenz an", "Spot level shifts in dB and match one or two tracks live with faders against the reference"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="1">
+          <div class="node-circle circle-sage node-circle-compact">±6 dB</div>
+          <span class="node-title">${tr("Stufe 1: 5 Pegel-Zonen", "Level 1: 5 Level Zones")}</span>
+          <span class="node-sub">${tr("−6 · −3 · 0 · +3 · +6 dB im Band-Mix", "−6 · −3 · 0 · +3 · +6 dB in band mix")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="2">
+          <div class="node-circle circle-sage node-circle-compact">±1,5 dB</div>
+          <span class="node-title">${tr("Stufe 2: 7 feine Stufen", "Level 2: 7 Fine Steps")}</span>
+          <span class="node-sub">${tr("Feine Nuancen bis ±1,5 dB im A/B-Vergleich", "Fine nuances down to ±1.5 dB in A/B")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="3">
+          <div class="node-circle circle-sage node-circle-compact">Fader</div>
+          <span class="node-title">${tr("Stufe 3: Live-Fader", "Level 3: Live Fader")}</span>
+          <span class="node-sub">${tr("1 Spur live auf Referenz abgleichen (±1,5 dB)", "Match 1 track live to reference (±1.5 dB)")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="4">
+          <div class="node-circle circle-sage node-circle-compact">2× Mix</div>
+          <span class="node-title">${tr("Stufe 4: 2-Spur-Fader", "Level 4: 2-Track Faders")}</span>
+          <span class="node-sub">${tr("2 Instrumente gleichzeitig live einpegeln", "Balance 2 instruments live simultaneously")}</span>
+        </button>
+      `
     }
   ];
 
@@ -4607,6 +4638,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("production", "prod-eq-noise", "prod-eq-noise", [1, 2, 3]);
   pushLevels("production", "prod-soundstage", "prod-soundstage", [1, 2, 3, 4]);
   pushLevels("production", "prod-eq-mix", "prod-eq-mix", [1, 2, 3, 4]);
+  pushLevels("production", "prod-balance", "prod-balance", [1, 2, 3, 4]);
 
   return seqs;
 }

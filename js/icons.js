@@ -115,6 +115,9 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-symbols": `<path d="M3.5 10C5.5 2 18.5 2 20.5 10" stroke-width="1.9"/>` + dot(12, 8.7, 1.5) +
       `<text x="12" y="21" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text>`,
     "type-stereo": `<path d="M2.5 9.8H5L8 7.3V16.7L5 14.2H2.5Z M21.5 9.8H19L16 7.3V16.7L19 14.2H21.5Z" stroke-width="1.7"/>` + dot(10.6, 12, 2.2),
+    "type-faders": `<path d="M6 3.5v17M12 3.5v17M18 3.5v17" stroke-width="1.6"/><rect x="4" y="6.5" width="4" height="3.2" rx="1" fill="currentColor" stroke="none"/><rect x="10" y="13.5" width="4" height="3.2" rx="1" fill="currentColor" stroke="none"/><rect x="16" y="9.2" width="4" height="3.2" rx="1" fill="currentColor" stroke="none"/>`,
+    "type-reverb": dot(12, 18.5, 2.1) + `<path d="M8.2 15.2a5.2 5.2 0 0 1 7.6 0M5.3 11.7a9.4 9.4 0 0 1 13.4 0M3 8a13.2 13.2 0 0 1 18 0" stroke-width="1.6"/>`,
+    "type-comp": `<path d="M3.5 20.5H20.5M3.5 20.5V3.5" stroke-width="1.3" opacity=".55"/><path d="M4.5 19.5L11.5 12.5L20 9.5" stroke-width="2"/><path d="M11.5 12.5L19.5 4.5" stroke-width="1.3" stroke-dasharray="2.4 2.4" opacity=".6"/>`,
 
     /* ---------- Aufgabentypen: Tätigkeiten ---------- */
     "type-mic": `<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5H15.5"/>`,
