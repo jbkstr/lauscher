@@ -1515,7 +1515,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "aural-pulse": "type-tap",
     "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
   },
-  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo" },
+  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders", "prod-reverb": "type-reverb", "prod-comp": "type-comp" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
     "notation-treble": "type-clef-treble", "notation-bass": "type-clef-bass",
@@ -3714,6 +3714,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
   const PROD_SECTIONS = [
     {
       id: "prod-tone",
+      group: tr("Grundlagen", "Fundamentals"),
       title: tr("Frequenzen erkennen (Reinton / Sinus)", "Frequency Recognition (Sine Wave)"),
       plainTitle: tr("Frequenzen erkennen (Sinus)", "Frequency Recognition (Sine)"),
       desc: tr("Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)", "Train absolute frequency recall from sub-bass (63 Hz) up to the air band (12 kHz)"),
@@ -3739,6 +3740,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "prod-eq-noise",
+      group: tr("Grundlagen", "Fundamentals"),
       title: tr("EQ-Boost im Pink Noise (Fortgeschritten)", "EQ Boost in Pink Noise (Advanced)"),
       plainTitle: tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
       desc: tr("Erst erklingt neutrales Rauschen, dann hebt ein Equalizer genau eine Frequenz an", "First you hear neutral noise, then an equalizer boosts exactly one frequency"),
@@ -3764,6 +3766,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "prod-soundstage",
+      group: tr("Im Band-Mix", "In the Band Mix"),
       title: tr("Stereobild & Panorama", "Soundstage & Panorama"),
       plainTitle: tr("Stereobild & Panorama", "Soundstage & Panorama"),
       desc: tr("Orte einzelne Instrumente im nuancierten Panorama voller Studio-Mixes (am besten mit Kopfhörern)", "Pinpoint instruments across the nuanced stereo field of full studio mixes (best with headphones)"),
@@ -3789,6 +3792,130 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
           <div class="node-circle circle-peach node-circle-compact">3× Mix</div>
           <span class="node-title">${tr("Stufe 4: Ganze Bühne", "Level 4: Full Stage")}</span>
           <span class="node-sub">${tr("3 Instrumente gleichzeitig einordnen", "Map 3 instruments simultaneously")}</span>
+        </button>
+      `
+    },
+    {
+      id: "prod-eq-mix",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("EQ im Band-Mix (Boost & Cut)", "EQ in Band Mix (Boost & Cut)"),
+      plainTitle: tr("EQ im Band-Mix", "EQ in Band Mix"),
+      desc: tr("Erkenne Anhebungen (+ Boost) und Absenkungen (− Cut) direkt in laufenden Band-Mixes mit Live-A/B-Vergleich", "Spot boosts (+ Boost) and cuts (− Cut) directly inside full band mixes with instant A/B comparison"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-eq-mix" data-prod-lvl="1">
+          <div class="node-circle circle-lilac node-circle-compact">+8 dB</div>
+          <span class="node-title">${tr("Stufe 1: Boost im Mix", "Level 1: Boost in Mix")}</span>
+          <span class="node-sub">${tr("5 Hauptbänder • +8 dB Anhebung", "5 core bands • +8 dB boost")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-eq-mix" data-prod-lvl="2">
+          <div class="node-circle circle-lilac node-circle-compact">±8 dB</div>
+          <span class="node-title">${tr("Stufe 2: Boost oder Cut", "Level 2: Boost or Cut")}</span>
+          <span class="node-sub">${tr("5 Hauptbänder • angehoben oder abgesenkt", "5 core bands • boosted or cut")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-eq-mix" data-prod-lvl="3">
+          <div class="node-circle circle-lilac node-circle-compact">7× ±</div>
+          <span class="node-title">${tr("Stufe 3: Fein im Mix", "Level 3: Fine in Mix")}</span>
+          <span class="node-sub">${tr("7 Bänder (125 Hz – 8 kHz) • schmaleres Q", "7 bands (125 Hz – 8 kHz) • narrower Q")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-eq-mix" data-prod-lvl="4">
+          <div class="node-circle circle-lilac node-circle-compact">Spur</div>
+          <span class="node-title">${tr("Stufe 4: Einzelspur im Mix", "Level 4: Single Track in Mix")}</span>
+          <span class="node-sub">${tr("EQ auf einem Instrument mitten in der Band", "EQ on one instrument inside the band")}</span>
+        </button>
+      `
+    },
+    {
+      id: "prod-balance",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Lautstärke-Balance", "Volume Balance"),
+      plainTitle: tr("Lautstärke-Balance", "Volume Balance"),
+      desc: tr("Höre Pegelunterschiede in dB heraus und gleiche einzelne oder zwei Spuren live per Fader an die Referenz an", "Spot level shifts in dB and match one or two tracks live with faders against the reference"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="1">
+          <div class="node-circle circle-sage node-circle-compact">±6 dB</div>
+          <span class="node-title">${tr("Stufe 1: 5 Pegel-Zonen", "Level 1: 5 Level Zones")}</span>
+          <span class="node-sub">${tr("−6 · −3 · 0 · +3 · +6 dB im Band-Mix", "−6 · −3 · 0 · +3 · +6 dB in band mix")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="2">
+          <div class="node-circle circle-sage node-circle-compact">±1,5 dB</div>
+          <span class="node-title">${tr("Stufe 2: 7 feine Stufen", "Level 2: 7 Fine Steps")}</span>
+          <span class="node-sub">${tr("Feine Nuancen bis ±1,5 dB im A/B-Vergleich", "Fine nuances down to ±1.5 dB in A/B")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="3">
+          <div class="node-circle circle-sage node-circle-compact">Fader</div>
+          <span class="node-title">${tr("Stufe 3: Live-Fader", "Level 3: Live Fader")}</span>
+          <span class="node-sub">${tr("1 Spur live auf Referenz abgleichen (±1,5 dB)", "Match 1 track live to reference (±1.5 dB)")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-balance" data-prod-lvl="4">
+          <div class="node-circle circle-sage node-circle-compact">2× Mix</div>
+          <span class="node-title">${tr("Stufe 4: 2-Spur-Fader", "Level 4: 2-Track Faders")}</span>
+          <span class="node-sub">${tr("2 Instrumente gleichzeitig live einpegeln", "Balance 2 instruments live simultaneously")}</span>
+        </button>
+      `
+    },
+    {
+      id: "prod-reverb",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Halltiefe & Raum", "Reverb Depth & Space"),
+      plainTitle: tr("Halltiefe & Raum", "Reverb Depth & Space"),
+      desc: tr("Höre die dritte Dimension im Mix: wie nah oder tief ein Instrument im Raum steht und wie groß die Hallfahne klingt", "Hear the third dimension in a mix: how close or far back an instrument sits and how large the room sounds"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="1">
+          <div class="node-circle circle-peach node-circle-compact">3× Tief</div>
+          <span class="node-title">${tr("Stufe 1: 3 Tiefen-Ebenen", "Level 1: 3 Depth Layers")}</span>
+          <span class="node-sub">${tr("Vorn (trocken) · Mitte · Hinten im Mix", "Close (dry) · Mid · Far back in mix")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="2">
+          <div class="node-circle circle-peach node-circle-compact">4× Tief</div>
+          <span class="node-title">${tr("Stufe 2: 4 Tiefen-Stufen", "Level 2: 4 Depth Steps")}</span>
+          <span class="node-sub">${tr("Klar gestaffelt von Trocken bis Kathedrale", "Clearly staged from Dry to Far Back")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="3">
+          <div class="node-circle circle-peach node-circle-compact">Raum</div>
+          <span class="node-title">${tr("Stufe 3: Raumgröße", "Level 3: Room Size")}</span>
+          <span class="node-sub">${tr("Trocken · Kleiner Raum · Platte · Großer Saal", "Dry · Small Room · Plate · Concert Hall")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="4">
+          <div class="node-circle circle-peach node-circle-compact">3× Mix</div>
+          <span class="node-title">${tr("Stufe 4: Tiefen-Bühne", "Level 4: Depth Stage")}</span>
+          <span class="node-sub">${tr("3 Instrumente nach Tiefe staffeln", "Arrange 3 instruments by depth")}</span>
+        </button>
+      `
+    },
+    {
+      id: "prod-comp",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Kompression & Dynamik", "Compression & Dynamics"),
+      plainTitle: tr("Kompression & Dynamik", "Compression & Dynamics"),
+      desc: tr("Höre Dynamik ohne Lautheits-Trick: Verdichtung, Stärke, Attack-Zeit und Kompressor-Charakter im Band-Mix", "Hear dynamics without loudness tricks: compression, amount, attack time, and compressor character in the band mix"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="1">
+          <div class="node-circle circle-lilac node-circle-compact">A / B</div>
+          <span class="node-title">${tr("Stufe 1: A oder B?", "Level 1: A or B?")}</span>
+          <span class="node-sub">${tr("Welcher Band-Mix ist komprimiert?", "Which band mix is compressed?")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="2">
+          <div class="node-circle circle-lilac node-circle-compact">Ratio</div>
+          <span class="node-title">${tr("Stufe 2: Stärke", "Level 2: Amount")}</span>
+          <span class="node-sub">${tr("Aus · Deutlich · Stark verdichtet", "Off · Clear · Heavily compressed")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="3">
+          <div class="node-circle circle-lilac node-circle-compact">Attack</div>
+          <span class="node-title">${tr("Stufe 3: Attack-Zeit", "Level 3: Attack Time")}</span>
+          <span class="node-sub">${tr("Schnell (weich) vs. Langsam (knackig)", "Fast (soft) vs. Slow (snappy)")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="4">
+          <div class="node-circle circle-lilac node-circle-compact">Style</div>
+          <span class="node-title">${tr("Stufe 4: Charakter", "Level 4: Character")}</span>
+          <span class="node-sub">${tr("Punchy · Weich · Pumpend unterscheiden", "Distinguish Punchy · Smooth · Pumping")}</span>
         </button>
       `
     }
@@ -4572,6 +4699,10 @@ function buildAutoQuickMixSequences() {
   pushLevels("production", "prod-tone", "prod-tone", [1, 2, 3]);
   pushLevels("production", "prod-eq-noise", "prod-eq-noise", [1, 2, 3]);
   pushLevels("production", "prod-soundstage", "prod-soundstage", [1, 2, 3, 4]);
+  pushLevels("production", "prod-eq-mix", "prod-eq-mix", [1, 2, 3, 4]);
+  pushLevels("production", "prod-balance", "prod-balance", [1, 2, 3, 4]);
+  pushLevels("production", "prod-reverb", "prod-reverb", [1, 2, 3, 4]);
+  pushLevels("production", "prod-comp", "prod-comp", [1, 2, 3, 4]);
 
   return seqs;
 }

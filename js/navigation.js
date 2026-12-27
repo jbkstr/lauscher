@@ -1542,6 +1542,7 @@ function stopAllAudioSessionsForBackground(options = {}) {
   stopClosingMusic()?.();
   interruptListeningPause();
   cancelExerciseHaptics();
+  if (typeof stopStudioCompGrMeterLoop === "function") stopStudioCompGrMeterLoop();
   stopPlayback();
   if (typeof stopMetronome === "function") stopMetronome();
   if (typeof stopRhythmWheel === "function") stopRhythmWheel();

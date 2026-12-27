@@ -21,7 +21,7 @@ module.exports = (t) => {
     const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
     const langs = ["de", "en", "fr", "es", "it", "nl", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el"];
 
-    assert.equal(catalog.length, 61, "Erwartet 61 Meilensteine im Katalog");
+    assert.equal(catalog.length, 62, "Erwartet 62 Meilensteine im Katalog");
     assert.deepEqual(Array.from(catalog.filter(item => item.retired), item => item.id), ["day-time-60", "day-time-120", "solved-50"]);
     assert.equal(bonusThemes.length, 4, "Erwartet 4 Bonus-Themes");
 
@@ -150,6 +150,7 @@ module.exports = (t) => {
     "solfege-deep": [["solfege:1", "solfege:9", "solfege:18"], ["solfege:1", "solfege:2", "sing-degree:1"]],
     "prod-studio-ear": [["prod-tone:1", "prod-eq-noise:1"], ["prod-tone:1", "prod-tone:2", "prod-soundstage:1"]],
     "soundstage-ear": [["prod-soundstage:1"], ["prod-tone:3"]],
+    "studio-mix-console": [["prod-eq-mix:1", "prod-comp:2"], ["prod-eq-mix:1", "prod-eq-mix:2", "prod-soundstage:1"]],
     "peak-challenge": [["modes-cadence:2"], ["modes-cadence:1", "interval-melodic:13", "solfege:18", "cadence:4:random"]],
     "three-clefs": [["notation-treble:1", "notation-bass:2:easy", "notation-alto:1:hard"], ["notation-treble:1", "notation-bass:2:easy", "notation-tenor:1", "notation-mixed:1"]],
     "score-pilot": [["notation-symbols:4"], ["notation-symbols:1", "notation-symbols:2", "notation-symbols:3"]],
@@ -242,11 +243,11 @@ module.exports = (t) => {
     sb.syncRetroactiveAchievements({ save: false });
     ["day-time-60", "day-time-120", "solved-50"].forEach(id => assert.equal(data.unlocked[id], undefined, id));
     ["day-time-30", "solved-250", "solved-1000"].forEach(id => assert.ok(data.unlocked[id], id));
-    assert.equal(sb.getVisibleAchievements(data).length, 58);
+    assert.equal(sb.getVisibleAchievements(data).length, 59);
 
     const before = sb.getUnlockedAchievementCount();
     data.unlocked["day-time-120"] = 1700000000000;
-    assert.equal(sb.getVisibleAchievements(data).length, 59);
+    assert.equal(sb.getVisibleAchievements(data).length, 60);
     assert.equal(sb.getUnlockedAchievementCount(), before + 1, "Ein Bonus-Theme darf sich nicht wieder sperren");
     assert.equal(sb.sanitizeAchievementsData(plain(data)).unlocked["day-time-120"], 1700000000000);
   });

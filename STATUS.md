@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Codex · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Gemini · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Gemini | Vier Studio-Übungen auf Band-Loops (EQ im Band-Mix, Lautstärke-Balance inkl. 2-Spur-Fader, Halltiefe & Raum, Kompression & Dynamik mit 0-dB-LUFS-Abgleich), Produktions-Prüfungen Stufe 5–6, Meilenstein „Mischpult-Gehör“ und Ratgeber in allen 14 Sprachen | [148](https://github.com/jbkstr/lauscher/pull/148) |
 | 27.12.2026 | Codex | „Warum höre ich den Ton, treffe ihn aber beim Singen nicht?“ mit Hörversuchen ohne Mikrofon, Oktavvergleich und Anschluss an „Stufen treffen“ in allen 14 Sprachen | [147](https://github.com/jbkstr/lauscher/pull/147) |
 | 27.12.2026 | Codex | Acht Notenmotive und eine sanfte Welle beim Spruchwechsel auf der Startseite. Mit Übungsstatistik und Fortschrittshinweisen kommt nach 1, 5 und 15 Übeminuten je eine Note dazu. Screenreader-Texte in allen 14 Sprachen. | [146](https://github.com/jbkstr/lauscher/pull/146) |
 | 27.12.2026 | Codex | Spielzeichen Stufe 3 mit 18 absteigenden Aufgaben zu zwei Anschlägen, Pull-off und Slide samt Hörvergleich und Anleitung in allen 14 Sprachen | [145](https://github.com/jbkstr/lauscher/pull/145) |
 | 27.12.2026 | Account 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
-| 27.12.2026 | Account 1 | Test zur Shepard-Tonleiter verträgt winzige Rundungsunterschiede zwischen Node-Versionen, App unverändert | [143](https://github.com/jbkstr/lauscher/pull/143) |
 
 ## Gerade in Arbeit
 
@@ -53,7 +53,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 ## Fahrplan und Ideen
 
 - **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
-- **Größere Ideen:** Studio-Übungen auf den Band-Loops, eigenes Instrument per Mikrofon als Antwort.
+- **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell
 

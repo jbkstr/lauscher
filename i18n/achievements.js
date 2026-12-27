@@ -737,6 +737,30 @@ const ACHIEVEMENTS_I18N = {
       el: "Κατέκτησες ένα επίπεδο στο «Ηχητικός χώρος και πανόραμα»."
     }
   },
+  "studio-mix-console": {
+    title: {
+      de: "Mischpult-Gehör", en: "Mixing Desk Ear", fr: "Oreille de console", es: "Oído de mesa",
+      it: "Orecchio da mixer", nl: "Mengtafelgehoor", no: "Miksebord-øre", pl: "Ucho realizatora",
+      uk: "Слух мікшерного пульта", ur: "مکسنگ کنسول کان", tr: "Miks Masası Kulağı",
+      ar: "أذن طاولة المكساج", sv: "Mixeröra", el: "Αυτί κονσόλας"
+    },
+    desc: {
+      de: "In zwei Band-Mix-Übungen (EQ, Balance, Halltiefe oder Kompression) je eine Stufe gemeistert.",
+      en: "Mastered a level in two band-mix exercises (EQ, Balance, Reverb Depth, or Compression).",
+      fr: "Un niveau maîtrisé dans deux exercices de mixage (EQ, Balance, Réverbération ou Compression).",
+      es: "Un nivel dominado en dos ejercicios de mezcla (EQ, Balance, Reverberación o Compresión).",
+      it: "Un livello padroneggiato in due esercizi di mix (EQ, Bilanciamento, Riverbero o Compressione).",
+      nl: "Een niveau onder de knie in twee bandmix-oefeningen (EQ, Balans, Galm of Compressie).",
+      no: "Ett nivå mestret i to bandmiks-øvelser (EQ, Balanse, Romklang eller Kompresjon).",
+      pl: "Opanowano po jednym poziomie w dwóch ćwiczeniach miksu (EQ, Balans, Pogłos lub Kompresja).",
+      tr: "İki grup miksi alıştırmasında (EQ, Denge, Reverb veya Kompresyon) birer seviye oturdu.",
+      uk: "Засвоєно по одному рівню у двох вправах зі зведення (EQ, Баланс, Реверберація або Компресія).",
+      ur: "دو بینڈ مکس مشقوں (EQ، توازن، ریورب یا کمپریشن) میں ایک ایک لیول پختہ ہو گیا۔",
+      ar: "أتقنت مستوى في تمرينين من تمارين ميكس الفرقة (EQ أو التوازن أو الصدى أو الضغط).",
+      sv: "En nivå klarad i två bandmixövningar (EQ, Balans, Reverbdjup eller Komprimering).",
+      el: "Κατέκτησες από ένα επίπεδο σε δύο ασκήσεις μίξης μπάντας (EQ, Ισορροπία, Αντήχηση ή Συμπίεση)."
+    }
+  },
   "soundstage-architect": {
     title: {
       de: "Bühnen-Architekt", en: "Stage Architect", fr: "Architecte de scène", es: "Arquitecto de escena",

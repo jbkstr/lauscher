@@ -1214,6 +1214,10 @@
   gap: 2px;
 }
 
+#viewExercise .ss-reveal-compare.studio-compare-bar.is-count-3 {
+  width: min(100%, 348px);
+}
+
 #viewExercise .ss-compare-btn {
   border: 0;
   border-radius: var(--radius-sm);
@@ -1286,6 +1290,480 @@
   background: var(--sage-soft);
   color: var(--sage-strong);
   box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
+}
+
+/* Studio-Band-Übungen: EQ-Kurven-Bühne & Boost/Cut-Steuerung */
+.studio-eq-svg .st-eq-grid-v {
+  stroke: var(--border-soft);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 3;
+}
+
+.studio-eq-svg .st-eq-grid-v.is-choice {
+  stroke: var(--border-strong);
+  stroke-dasharray: 2 2;
+}
+
+.studio-eq-svg .st-eq-grid-h {
+  stroke: var(--border-soft);
+  stroke-width: 0.9;
+}
+
+.studio-eq-svg .st-eq-zero-line {
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+}
+
+.studio-eq-svg .st-eq-pill-bg {
+  fill: var(--surface-white);
+  stroke: var(--sage-strong);
+  stroke-width: 1.6;
+}
+
+.studio-eq-svg .st-eq-mystery.is-neutral .st-eq-pill-bg {
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 3;
+}
+
+.studio-eq-svg .st-eq-pill-txt {
+  fill: var(--raccoon-dark);
+}
+
+.studio-eq-svg .st-eq-fill.is-boost {
+  fill: var(--sage-soft);
+  fill: color-mix(in srgb, var(--sage-strong) 22%, transparent);
+}
+
+.studio-eq-svg .st-eq-fill.is-cut {
+  fill: var(--peach-soft);
+  fill: color-mix(in srgb, var(--peach-strong) 22%, transparent);
+}
+
+.studio-eq-svg .st-eq-curve {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.studio-eq-svg .st-eq-curve.is-boost,
+.studio-eq-svg .st-eq-stem.is-boost {
+  stroke: var(--sage-strong);
+}
+
+.studio-eq-svg .st-eq-curve.is-cut,
+.studio-eq-svg .st-eq-stem.is-cut {
+  stroke: var(--peach-strong);
+}
+
+.studio-eq-svg .st-eq-stem {
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+
+.studio-eq-svg .st-eq-dot.is-boost {
+  fill: var(--sage-strong);
+  stroke: var(--surface-white);
+  stroke-width: 2;
+}
+
+.studio-eq-svg .st-eq-dot.is-cut {
+  fill: var(--peach-strong);
+  stroke: var(--surface-white);
+  stroke-width: 2;
+}
+
+.studio-eq-svg .st-eq-wrong-curve {
+  stroke: var(--status-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+
+#viewExercise .studio-eq-dir-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.44rem;
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+
+#viewExercise .studio-eq-dir-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  min-height: 44px;
+  padding: 0.42rem 0.65rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-sign {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#viewExercise .studio-eq-dir-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+}
+
+#viewExercise .studio-eq-dir-btn.is-boost.active,
+#viewExercise .studio-eq-dir-btn.btn-correct {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  border-color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1px var(--sage-strong), var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-btn.is-cut.active {
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  border-color: var(--peach-strong);
+  box-shadow: inset 0 0 0 1px var(--peach-strong), var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-btn.btn-wrong {
+  background: var(--peach-soft);
+  border-color: var(--status-err);
+}
+
+#viewExercise .studio-eq-dir-btn.active .studio-eq-dir-sub,
+#viewExercise .studio-eq-dir-btn.btn-correct .studio-eq-dir-sub {
+  color: var(--raccoon-dark);
+}
+
+#viewExercise.fit-2 .studio-eq-dir-btn,
+#viewExercise.fit-3 .studio-eq-dir-btn {
+  min-height: 38px;
+  padding: 0.28rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+#viewExercise.fit-3 .studio-eq-dir-sub {
+  display: none;
+}
+
+@media (hover: hover) {
+  #viewExercise .studio-eq-dir-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
+}
+
+/* Studio-Band-Übungen: Lautstärke-Balance (Kanalzug-SVG & 1-/2-Spur-Live-Fader) */
+.studio-bal-svg .st-bal-slot {
+  stroke: var(--border-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.studio-bal-svg .st-bal-slot.is-target {
+  stroke: var(--border-strong);
+  stroke-width: 3.4;
+}
+
+.studio-bal-svg .st-bal-ch-target {
+  fill: var(--raccoon-dark);
+}
+
+.studio-bal-svg .st-bal-cap.is-context {
+  fill: var(--surface-warm);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.studio-bal-svg .st-bal-cap.is-target.is-up,
+.studio-bal-svg .st-bal-cap.is-target.is-zero {
+  fill: var(--sage-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-target.is-down {
+  fill: var(--peach-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-live {
+  fill: var(--st-ch-color, var(--sage-strong));
+  stroke: var(--surface-white);
+  stroke-width: 1.4;
+}
+
+.studio-bal-svg .st-bal-cap.is-live.is-ok {
+  fill: var(--sage-strong);
+}
+
+.studio-bal-svg .st-bal-cap.is-live.is-wrong {
+  fill: var(--status-err);
+}
+
+.studio-bal-svg .st-bal-cap-line {
+  stroke: var(--surface-white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.studio-bal-svg .st-bal-fill.is-up {
+  fill: var(--sage-soft);
+  fill: color-mix(in srgb, var(--sage-strong) 42%, transparent);
+}
+
+.studio-bal-svg .st-bal-fill.is-down {
+  fill: var(--peach-soft);
+  fill: color-mix(in srgb, var(--peach-strong) 42%, transparent);
+}
+
+.studio-bal-svg .st-bal-mystery-circle {
+  fill: var(--surface-white);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.studio-bal-svg .st-bal-mystery-txt {
+  fill: var(--raccoon-dark);
+}
+
+.studio-bal-svg .st-bal-goal-mark {
+  stroke: var(--status-warn);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 2;
+}
+
+#viewExercise .studio-bal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.56rem;
+  padding: 0.64rem 0.8rem;
+}
+
+#viewExercise .studio-bal-panel.is-dual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.44rem;
+  padding: 0.52rem 0.72rem;
+}
+
+#viewExercise .studio-bal-panel .ss-submit-btn {
+  margin-top: 0.55rem;
+}
+
+#viewExercise .studio-bal-panel.is-dual .ss-submit-btn {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 520px) {
+  #viewExercise .studio-bal-panel.is-dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem 0.72rem;
+  }
+}
+
+#viewExercise.fit-2 .studio-bal-panel.is-dual,
+#viewExercise.fit-3 .studio-bal-panel.is-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem 0.5rem;
+  padding: 0.34rem 0.52rem;
+}
+
+#viewExercise.fit-2 .studio-bal-panel .ss-submit-btn {
+  margin-top: 0.36rem;
+}
+
+#viewExercise.fit-3 .studio-bal-panel .ss-submit-btn {
+  margin-top: 0.22rem;
+  padding-block: 0.36rem;
+  min-height: 36px;
+}
+
+#viewExercise .studio-bal-fader-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.24rem 0.34rem;
+  border-radius: var(--radius-sm);
+}
+
+#viewExercise .studio-bal-fader-row.is-ok {
+  background: var(--sage-soft);
+}
+
+#viewExercise .studio-bal-fader-row.is-wrong {
+  background: var(--peach-soft);
+}
+
+#viewExercise .studio-bal-fader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+#viewExercise .studio-bal-fader-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+#viewExercise .studio-bal-fader-name .ss-cast-dot {
+  background: var(--st-ch-color, var(--sage-strong));
+}
+
+#viewExercise .studio-bal-fader-val {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+#viewExercise .studio-bal-eval-mark.is-ok {
+  color: var(--status-ok-text);
+  font-weight: 900;
+}
+
+#viewExercise .studio-bal-eval-mark.is-wrong {
+  color: var(--status-err-text);
+  font-weight: 900;
+}
+
+#viewExercise .studio-bal-slider-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+#viewExercise .studio-bal-slider {
+  width: 100%;
+  margin: 0;
+}
+
+#viewExercise.fit-2 .studio-bal-panel,
+#viewExercise.fit-3 .studio-bal-panel {
+  gap: 0.28rem;
+  padding: 0.38rem 0.62rem;
+}
+
+#viewExercise.fit-2 .studio-bal-fader-row,
+#viewExercise.fit-3 .studio-bal-fader-row {
+  gap: 0.1rem;
+  padding: 0.14rem 0.26rem;
+}
+
+#viewExercise.fit-3 .studio-bal-fader-head {
+  font-size: 0.76rem;
+}
+
+/* Studio-Band-Übungen: Halltiefe & Raum (Tiefen-Perspektive & Hallfahne) */
+.studio-rev-svg .st-rev-room-bg {
+  fill: var(--surface-warm);
+  fill: color-mix(in srgb, var(--lilac-soft) 36%, transparent);
+}
+
+.studio-rev-svg .st-rev-wall {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.studio-rev-svg .st-rev-zone-line {
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.studio-rev-svg .st-rev-halo {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.studio-rev-svg .st-rev-decay-fill {
+  fill: var(--lilac-soft);
+  fill: color-mix(in srgb, var(--lilac-strong) 24%, transparent);
+}
+
+.studio-rev-svg .st-rev-decay-curve {
+  stroke: var(--lilac-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.studio-rev-svg .st-rev-impulse {
+  stroke: var(--peach-strong);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.studio-rev-svg .st-rev-dot {
+  fill: var(--peach-strong);
+  stroke: var(--surface-white);
+  stroke-width: 1.8;
+}
+
+/* Studio-Band-Übungen: Kompression & Dynamik (Transferkurve & GR-Meter) */
+.studio-comp-svg .st-comp-box {
+  fill: var(--surface-warm);
+  fill: color-mix(in srgb, var(--lilac-soft) 28%, transparent);
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+
+.studio-comp-svg .st-comp-unity {
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.studio-comp-svg .st-comp-thresh-line {
+  stroke: var(--lilac-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.studio-comp-svg .st-comp-curve.is-active {
+  stroke: var(--peach-strong);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.studio-comp-svg .st-comp-curve.is-off {
+  stroke: var(--sage-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.studio-comp-svg .st-comp-dot {
+  fill: var(--peach-strong);
+  stroke: var(--surface-white);
+  stroke-width: 1.8;
+}
+
+.studio-comp-svg .st-comp-gr-track {
+  fill: var(--surface-warm);
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+
+.studio-comp-svg .st-comp-gr-fill {
+  fill: var(--peach-strong);
+}
+
+#viewExercise .studio-comp-ab-bar {
+  margin-bottom: 0.42rem;
+}
+
+#viewExercise.fit-2 .studio-comp-ab-bar,
+#viewExercise.fit-3 .studio-comp-ab-bar {
+  margin-bottom: 0.28rem;
 }
 
 /* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------

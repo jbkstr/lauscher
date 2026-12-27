@@ -578,6 +578,24 @@ registerColocatedQuotes({
     sv: "Tänk dig bandet framför dig. Var står instrumentet du letar efter?",
     el: "Φαντάσου την μπάντα. Πού στέκεται το όργανο που ψάχνεις;"
   },
+  "hero.studio-mix": {
+    badge: "hero.listen",
+    modes: ["prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"],
+    de: "Schalte kurz auf Neutral um. Was verändert sich im Klang der Band?",
+    en: "Switch to Neutral for a moment. What changes in the band’s sound?",
+    fr: "Passe un instant en Neutre. Qu’est-ce qui change dans le son du groupe ?",
+    es: "Cambia un momento a Neutro. ¿Qué cambia en el sonido de la banda?",
+    it: "Passa un attimo a Neutro. Cosa cambia nel suono della band?",
+    nl: "Schakel even naar Neutraal. Wat verandert er in het geluid van de band?",
+    no: "Bytt kort til Nøytral. Hva endrer seg i lyden til bandet?",
+    pl: "Przełącz na chwilę na Neutralny. Co zmienia się w brzmieniu zespołu?",
+    uk: "Перемкни на мить у Нейтральний. Що змінюється у звучанні гурту?",
+    ur: "ایک لمحے کے لیے نیوٹرل پر جائیں۔ بینڈ کی آواز میں کیا بدلتا ہے؟",
+    tr: "Bir anlığına Nötr’e geç. Grubun tınısında ne değişiyor?",
+    ar: "بدّل لحظة إلى الوضع المحايد. ما الذي يتغيّر في صوت الفرقة؟",
+    sv: "Byt kort till Neutral. Vad förändras i bandets klang?",
+    el: "Γύρισε για λίγο στο Ουδέτερο. Τι αλλάζει στον ήχο της μπάντας;"
+  },
   "hero.tone": {
     badge: "hero.listen",
     modes: ["prod-tone"],

@@ -227,7 +227,7 @@ module.exports = (t) => {
     const registry = getLex("EXERCISE_MODE_REGISTRY");
     const engine = getLex("audioEngine");
     const played = [];
-    for (const name of ["playStep", "playRhythmSequence", "playProductionTone", "playProductionNoiseEQ", "playSoundstageMix"]) {
+    for (const name of ["playStep", "playRhythmSequence", "playProductionTone", "playProductionNoiseEQ", "playSoundstageMix", "playStudioMix"]) {
       engine[name] = (...args) => { played.push([name, ...args]); };
     }
     engine.registerTimer = (fn) => { fn(); };
@@ -240,6 +240,12 @@ module.exports = (t) => {
         const zones = sb.getSoundstageZonesForLevel(ex.level);
         const tracks = ex.level === 4 ? ex.targetTracks : [{ zoneKey: ex.targetItem.key }];
         return tracks.flatMap(t => zones.map(z => ({ targetKey: t.zoneKey, chosenKey: z.key, trackId: t.id })));
+      }
+      if (ex.type === "prod-balance" && ex.level >= 3) {
+        return ["-6", "-3", "0", "+3", "+6"].map(k => ({ targetKey: "0", chosenKey: k, trackId: ex.targetInstrumentId }));
+      }
+      if (ex.type === "prod-reverb" && ex.level === 4) {
+        return ex.targetTracks.flatMap(t => ["close", "mid", "far"].map(k => ({ targetKey: t.reverbKey, chosenKey: k, trackId: t.id })));
       }
       return null;
     };
@@ -293,7 +299,7 @@ module.exports = (t) => {
       }
     }
     assert.deepStrictEqual([...kinds].sort(), [
-      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege"
+      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-balance", "studio-comp", "studio-eq", "studio-reverb"
     ], "alle „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));

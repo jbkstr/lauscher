@@ -417,6 +417,70 @@ module.exports = (t) => {
         async wrong() { sb.handleSoundstageZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
+    if (type === "prod-eq-mix") {
+      return {
+        name: `${type}/eq`,
+        async correct() { sb.evaluateProdEqMixPick(ex, ex.direction, ex.bandKey, null); },
+        async wrong() {
+          const otherBand = (ex.bandChoices || []).find(b => b !== ex.bandKey) || ex.bandKey;
+          const otherDir = ex.allowCut && otherBand === ex.bandKey ? (ex.direction === "cut" ? "boost" : "cut") : ex.direction;
+          sb.evaluateProdEqMixPick(ex, otherDir, otherBand, null);
+        },
+      };
+    }
+    if (type === "prod-balance") {
+      if (ex.level >= 3) {
+        return {
+          name: `${type}/fader`,
+          async correct() {
+            ex.faderValues = {};
+            for (const tr of ex.targetTracks) ex.faderValues[tr.id] = tr.targetFaderDb;
+            sb.handleProdBalanceFaderSubmit();
+          },
+          async wrong() {
+            ex.faderValues = {};
+            for (const tr of ex.targetTracks) ex.faderValues[tr.id] = tr.targetFaderDb > 0 ? -9 : 9;
+            sb.handleProdBalanceFaderSubmit();
+          },
+        };
+      }
+      return {
+        name: `${type}/zonen`,
+        async correct() { sb.handleProdBalanceZoneAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleProdBalanceZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (type === "prod-reverb") {
+      if (ex.level === 4) {
+        return {
+          name: `${type}/tiefe-multi`,
+          async correct() {
+            ex.multiAssignments = {};
+            for (const tr of ex.targetTracks) ex.multiAssignments[tr.id] = tr.reverbKey;
+            sb.handleProdReverbMultiSubmit();
+          },
+          async wrong() {
+            ex.multiAssignments = {};
+            const keys = ex.targetTracks.map(tr => tr.reverbKey);
+            ex.targetTracks.forEach((tr, i) => { ex.multiAssignments[tr.id] = keys[(i + 1) % keys.length]; });
+            if (ex.targetTracks.every(tr => ex.multiAssignments[tr.id] === tr.reverbKey)) return false;
+            sb.handleProdReverbMultiSubmit();
+          },
+        };
+      }
+      return {
+        name: `${type}/tiefe`,
+        async correct() { sb.handleProdReverbChoiceAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleProdReverbChoiceAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (type === "prod-comp") {
+      return {
+        name: `${type}/dynamik`,
+        async correct() { sb.handleProdCompAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleProdCompAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
     if (ex.isTabKeyboard) {
       return {
         name: "tab/klaviatur",

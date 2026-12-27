@@ -169,6 +169,10 @@ const SUITES = {
     title: "Stereobild & Panorama",
     files: ["js/soundstage.js"]
   },
+  "studio-mix": {
+    title: "Studio-Übungen auf Band-Loops (DSP & Kern)",
+    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js"]
+  },
   "intonation": {
     title: "Intonations-Trainer",
     files: ["js/intonation.js"]

@@ -56,6 +56,10 @@ function getLocalizedExamModeName(mode) {
     "prod-tone": tr("Isolierte Frequenzen", "Isolated Frequencies"),
     "prod-eq-noise": tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
     "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
+    "prod-eq-mix": tr("EQ im Band-Mix", "EQ in Band Mix"),
+    "prod-balance": tr("Lautstärke-Balance", "Volume Balance"),
+    "prod-reverb": tr("Halltiefe & Raum", "Reverb Depth & Space"),
+    "prod-comp": tr("Kompression & Dynamik", "Compression & Dynamics"),
     "notation-treble": tr("Violinschlüssel", "Treble Clef"),
     "notation-bass": tr("Bassschlüssel", "Bass Clef"),
     "notation-tenor": getLocalizedNotationClefName("tenor"),
@@ -1704,6 +1708,52 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       targetKey: targetKey
     };
   }
+  if (type === "prod-eq-mix") {
+    return {
+      type: "prod-eq-mix",
+      arrangement: ex.arrangement,
+      eqScope: ex.eqScope,
+      targetInstrumentId: ex.targetInstrumentId,
+      freqHz: ex.freqHz,
+      gainDb: ex.gainDb,
+      q: ex.q,
+      makeupGain: ex.makeupGain,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-balance") {
+    return {
+      type: "prod-balance",
+      arrangement: ex.arrangement,
+      targetTracks: ex.targetTracks,
+      targetInstrumentId: ex.targetInstrumentId,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-reverb") {
+    return {
+      type: "prod-reverb",
+      arrangement: ex.arrangement,
+      level: ex.level,
+      targetTracks: ex.targetTracks,
+      targetInstrumentId: ex.targetInstrumentId,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-comp") {
+    return {
+      type: "prod-comp",
+      styleId: ex.styleId,
+      level: ex.level,
+      arrangement: ex.arrangement,
+      compPreset: ex.compPreset,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
   return null;
 }
 
@@ -1828,8 +1878,8 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
       lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
     }
-    if (ex.type === "prod-soundstage") {
-      document.querySelectorAll("#soundstageControlWrap [data-ss-zone]").forEach(el => {
+    if (ex.type === "prod-soundstage" || (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type))) {
+      document.querySelectorAll("#soundstageControlWrap button").forEach(el => {
         el.disabled = true;
       });
     }
@@ -1876,6 +1926,16 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     }
     if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
     if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
+  } else if (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type)) {
+    ex.solved = true;
+    if (!isCorrect) {
+      if (!Array.isArray(ex.wrongKeys)) ex.wrongKeys = [];
+      if (!ex.wrongKeys.includes(selectedKey)) ex.wrongKeys.push(selectedKey);
+    }
+    const renderMode = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "render") : null;
+    const renderAns = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "renderAnswer") : null;
+    if (renderMode) renderMode({ ex, phase: isCorrect ? "solved" : "wrong" });
+    if (renderAns) renderAns({ ex });
   }
 
   document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
@@ -3793,6 +3853,58 @@ function playSingleExamReviewSnapshot(snap, side) {
     const soloId = side === "target" ? snap.targetInstrumentId : null;
     const totalMs = audioEngine.playSoundstageMix(snap.arrangement, { soloTrackId: soloId });
     return Math.min(3400, totalMs || 2600);
+  }
+
+  if (type === "prod-eq-mix" && snap.arrangement && typeof buildProdEqMixOptions === "function") {
+    const pickKey = side === "chosen" && snap.chosenKey ? snap.chosenKey : snap.targetKey;
+    const parsed = typeof parseStudioEqChoiceKey === "function" ? parseStudioEqChoiceKey(pickKey) : { direction: "boost", bandKey: pickKey };
+    const def = typeof getLocalizedProdFreq === "function" ? getLocalizedProdFreq(parsed.bandKey) : null;
+    const gainAbs = Math.abs(Number(snap.gainDb) || 8);
+    const gainDb = parsed.direction === "cut" ? -gainAbs : gainAbs;
+    const q = Number(snap.q) || 1.6;
+    const eqParams = {
+      freqHz: def?.freqHz || snap.freqHz || 1000,
+      q,
+      gainDb,
+      makeupGain: typeof computeStudioEqMakeupGain === "function" ? computeStudioEqMakeupGain(gainDb, q) : 1
+    };
+    const totalMs = audioEngine.playStudioMix(snap.arrangement, {
+      ...buildProdEqMixOptions(snap, eqParams),
+      bypassed: false
+    });
+    return Math.min(3600, totalMs || 2600);
+  }
+
+  if (type === "prod-balance" && snap.arrangement && typeof buildProdBalanceMixOptions === "function") {
+    const pickKey = side === "chosen" && snap.chosenKey ? snap.chosenKey : snap.targetKey;
+    const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(pickKey, 2) : { db: Number(pickKey) || 0 };
+    const totalMs = audioEngine.playStudioMix(snap.arrangement, {
+      ...buildProdBalanceMixOptions(snap, { [snap.targetInstrumentId]: z.db }),
+      bypassed: false
+    });
+    return Math.min(3600, totalMs || 2600);
+  }
+
+  if (type === "prod-reverb" && snap.arrangement && typeof buildProdReverbMixOptions === "function") {
+    const pickKey = side === "chosen" && snap.chosenKey ? snap.chosenKey : snap.targetKey;
+    const totalMs = audioEngine.playStudioMix(snap.arrangement, {
+      ...buildProdReverbMixOptions(snap, { [snap.targetInstrumentId]: pickKey }),
+      bypassed: false
+    });
+    return Math.min(4200, totalMs || 3200);
+  }
+
+  if (type === "prod-comp" && snap.arrangement && typeof buildProdCompMixOptions === "function") {
+    const pickKey = side === "chosen" && snap.chosenKey ? snap.chosenKey : snap.targetKey;
+    const lvl = snap.level || 2;
+    const preset = lvl === 1
+      ? (pickKey === snap.targetKey ? STUDIO_COMP_PRESETS.ab_comp : STUDIO_COMP_PRESETS.off)
+      : (typeof getProdCompPresetForChoice === "function" ? getProdCompPresetForChoice(pickKey, lvl) : snap.compPreset);
+    const totalMs = audioEngine.playStudioMix(snap.arrangement, {
+      ...buildProdCompMixOptions(snap, preset),
+      bypassed: false
+    });
+    return Math.min(3600, totalMs || 2600);
   }
 
   if (type === "midi-interval") {

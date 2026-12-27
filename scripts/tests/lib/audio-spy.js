@@ -12,7 +12,7 @@
 
 // Methoden, die tatsächlich Klang erzeugen (für „spielt überhaupt etwas?“ und „nach dem Stopp ist Ruhe“)
 const SOUND_METHODS = new Set([
-  "playStep", "playFrequencies", "playRhythmSequence", "playSoundstageMix", "playIntonationCue", "playProductionTone",
+  "playStep", "playFrequencies", "playRhythmSequence", "playSoundstageMix", "playStudioMix", "playIntonationCue", "playProductionTone",
   "playProductionNoiseEQ", "startProductionNoiseContinuous", "playDroneIntervalCue", "playRootPad", "triggerPercussion",
   "playPercussionSample", "playClosingMusic", "triggerNativePercussionSynth", "playExpressiveSynthDemo", "playInstrumentEnsembleDemo",
   "playInstrumentSample", "playWarmupNotes", "playWarmupBreathCue", "playWarmupBreathPulse",

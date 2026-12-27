@@ -15,7 +15,7 @@ const SKIP_PLAYBACK_KINDS = new Set(["sing"]);
 const isSilentMode = (mode, level) => mode === "notation-symbols" || (mode === "tab-symbols" && level !== 3) || (mode === "tab-place" && level > 2);
 // Dauerklang bis zum Stopp bzw. bis zum Auto-Stopp der echten Engine (120 s Rauschen, Stereobild-Schleife) –
 // ohne AudioContext meldet die Engine das Ende nicht, isPlaying bleibt hier also absichtlich true
-const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage"]);
+const CONTINUOUS_MODES = new Set(["prod-eq-noise", "prod-soundstage", "prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"]);
 
 module.exports = (t) => {
   const { assert, sb, getLex } = t;
@@ -558,9 +558,10 @@ module.exports = (t) => {
         state.currentView = "exercise";
         sb.generateExercise();
         const ex = state.currentExercise;
-        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Tabulatur-/Stereobild-Mechanik)
+        // Nur Übungen mit einfacher Auswahl und Hörpaar (keine Diktat-/Notations-/Tabulatur-/Stereobild-/Studio-Band-Mechanik)
         if (!Array.isArray(ex.choices) || ex.choices.length < 2 || ex.isNotationSymbols || ex.isChordReading
             || ex.type === "rhythm-dictation" || ex.type === "melody" || ex.type === "solfege" || ex.type === "prod-soundstage"
+            || (typeof sb.isStudioBandMode === "function" && sb.isStudioBandMode(ex.type))
             || ex.isNotationReading || sb.isTabMode(ex.type) || String(ex.type).startsWith("notation")) continue;
         const target = ex.targetItem && ex.targetItem.key;
         const wrong = ex.choices.find(k => k !== target);

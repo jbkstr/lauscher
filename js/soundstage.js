@@ -111,14 +111,32 @@ function transposeMidiList(baseMidi, offsets, preferFlat = false) {
   return offsets.map(semi => midiToNote(baseMidi + semi, preferFlat));
 }
 
-function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, targetTrackIds = []) {
+function applyStudioDynamicAccents(arrangement) {
+  if (!arrangement || !Array.isArray(arrangement.tracks)) return arrangement;
+  arrangement.tracks.forEach(track => {
+    if (!track || !Array.isArray(track.events)) return;
+    track.events.forEach(ev => {
+      if (!ev || !Number.isFinite(ev.vel)) return;
+      if (ev.vel >= 0.82) ev.vel = Math.min(1.0, Math.round(ev.vel * 1.09 * 100) / 100);
+      else if (ev.vel <= 0.68) ev.vel = Math.max(0.28, Math.round(ev.vel * 0.72 * 100) / 100);
+    });
+  });
+  return arrangement;
+}
+
+function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, targetTrackIds = [], options = {}) {
   const preferFlat = [1, 3, 5, 8, 10].includes(((rootOffset % 12) + 12) % 12);
   const rootMid = 60 + rootOffset; // C4-Umgebung
   const rootLow = 36 + rootOffset; // C2-Umgebung
+  const neutralBalance = Boolean(options?.neutralBalance);
+  const dynamicAccent = Boolean(options?.dynamicAccent);
   const targetSet = new Set(Array.isArray(targetTrackIds) ? targetTrackIds : [targetTrackIds]);
-  const boostFor = (id, baseGain) => baseGain * (targetSet.has(id) ? 1.16 : 0.92);
+  const boostFor = (id, baseGain) => neutralBalance
+    ? baseGain
+    : baseGain * (targetSet.has(id) ? 1.16 : 0.92);
   const panFor = (id, fallback = 0) => (Number.isFinite(trackPans[id]) ? trackPans[id] : fallback);
   const n = (semi, base = rootMid) => transposeMidiList(base, Array.isArray(semi) ? semi : [semi], preferFlat);
+  const finalizeArr = (arr) => (dynamicAccent ? applyStudioDynamicAccents(arr) : arr);
 
   if (styleId === "soul-funk") {
     // 2 Takte Soul/Funk (i7 → IV9), 96 BPM, lebendig & rhythmisch getrennt
@@ -126,7 +144,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
     const iv9 = n([5, 9, 12, 15, 19]);
     const gtr1 = n([0, 3, 7, 10], rootMid - 12);
     const gtr2 = n([5, 9, 12, 15], rootMid - 12);
-    return {
+    return finalizeArr({
       styleId,
       bpm: 96,
       durationSec: 5.1,
@@ -203,7 +221,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
           ]
         }
       ]
-    };
+    });
   }
 
   if (styleId === "acoustic-pop") {
@@ -212,7 +230,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
     const chV = n([-5, -1, 2, 7]);
     const chVi = n([-3, 0, 4, 9]);
     const chIV = n([-7, -3, 0, 5]);
-    return {
+    return finalizeArr({
       styleId,
       bpm: 104,
       durationSec: 4.8,
@@ -291,7 +309,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
           ]
         }
       ]
-    };
+    });
   }
 
   if (styleId === "jazz-bossa") {
@@ -299,7 +317,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
     const ii7 = n([2, 5, 9, 12]);
     const v7 = n([5, 7, 11, 16]);
     const imaj7 = n([0, 4, 7, 11]);
-    return {
+    return finalizeArr({
       styleId,
       bpm: 110,
       durationSec: 4.6,
@@ -370,11 +388,11 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
           ]
         }
       ]
-    };
+    });
   }
 
   // chamber-pop (90 BPM, vi – IV – I – V) mit Chor, Streichern, Klavier & Gitarre
-  return {
+  return finalizeArr({
     styleId: "chamber-pop",
     bpm: 90,
     durationSec: 5.5,
@@ -436,7 +454,7 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
         ]
       }
     ]
-  };
+  });
 }
 
 /* =====================================================

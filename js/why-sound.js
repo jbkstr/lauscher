@@ -335,6 +335,140 @@ function buildWhySoundPanCard(key, ex) {
   };
 }
 
+function buildWhySoundStudioEqCard(key, ex) {
+  const parsed = typeof parseStudioEqChoiceKey === "function" ? parseStudioEqChoiceKey(key) : { direction: "boost", bandKey: key };
+  const def = getLocalizedProdFreq(parsed.bandKey);
+  if (!def) return null;
+  const bands = pickLocalizedKnowledgeData("productionReferenceCopy")?.bands;
+  const band = Array.isArray(bands) ? bands.find(b => b.hz === def.freqHz) : null;
+  const dirText = parsed.direction === "cut"
+    ? tr("Absenkung (− Cut): Dieser Bereich tritt zurück und wirkt schlanker oder hohler.", "Cut (− Cut): This range steps back and sounds thinner or more scooped.")
+    : tr("Anhebung (+ Boost): Dieser Bereich tritt nach vorn und prägt die Klangfarbe.", "Boost (+ Boost): This range steps forward and colors the sound.");
+  const dirTag = parsed.direction === "cut" ? "− Cut" : "+ Boost";
+  const body = (band?.desc ? `<p class="why-sound-char">${band.desc}</p>` : renderWhySoundText(getFrequencyWhyText(parsed.bandKey)))
+    + (ex?.allowCut ? `<p class="why-sound-meta">${escapeHtml(dirText)}</p>` : "");
+  return {
+    title: `<span dir="ltr">${escapeHtml(def.symbol)}</span> · ${escapeHtml(ex?.allowCut ? dirTag : def.short)}`,
+    body,
+    hasExample: true
+  };
+}
+
+function getStudioBalanceWhyText(db) {
+  const n = Number(db) || 0;
+  const abs = Math.abs(n);
+  if (abs < 0.1) {
+    return tr("Unveränderte Referenz (0 dB): Das Instrument sitzt genau in der Grundbalance der Band.",
+      "Unchanged reference (0 dB): The instrument sits right in the band’s baseline balance.");
+  }
+  if (abs <= 2) {
+    return n > 0
+      ? tr("Eine feine Anhebung (+1,5 dB): Das Instrument rückt nur einen Hauch weiter nach vorn.",
+          "A subtle lift (+1.5 dB): The instrument nudges just a touch closer.")
+      : tr("Eine feine Absenkung (−1,5 dB): Das Instrument tritt nur ganz leicht in den Hintergrund.",
+          "A subtle trim (−1.5 dB): The instrument steps back ever so slightly.");
+  }
+  if (abs <= 4) {
+    return n > 0
+      ? tr("Etwa +3 dB entsprechen der doppelten Schallleistung – das Instrument hebt sich klar von der Band ab.",
+          "Around +3 dB doubles acoustic power — the instrument clearly steps out ahead of the band.")
+      : tr("Etwa −3 dB halbieren die Schallleistung – das Instrument weicht spürbar hinter die Band zurück.",
+          "Around −3 dB halves acoustic power — the instrument noticeably drops behind the band.");
+  }
+  return n > 0
+    ? tr("Rund +6 dB verdoppeln den Pegel – das Instrument steht dominant ganz vorn im Mix.",
+        "Around +6 dB doubles signal amplitude — the instrument dominates right at the front of the mix.")
+    : tr("Rund −6 dB halbieren den Pegel – das Instrument ist deutlich leiser und tritt stark zurück.",
+        "Around −6 dB halves signal amplitude — the instrument sits markedly quieter in the back.");
+}
+
+function buildWhySoundStudioBalanceCard(key, ex) {
+  const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(key, ex?.level || 2) : { db: Number(key) || 0 };
+  const trackId = ex?.whySoundPick?.trackId || ex?.targetInstrumentId;
+  const instName = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(trackId) : "";
+  const dbStr = typeof formatStudioDb === "function" ? formatStudioDb(z.db) : `${z.db}\u00A0dB`;
+  return {
+    title: `${escapeHtml(instName)} · <span dir="ltr">${escapeHtml(dbStr)}</span>`,
+    body: renderWhySoundText(getStudioBalanceWhyText(z.db)),
+    hasExample: true
+  };
+}
+
+function getStudioReverbWhyText(key, level = 1) {
+  if (Number(level) === 3) {
+    switch (key) {
+      case "dry":   return tr("Trocken (ohne Hall): Jeder Ton bricht sauber ab, sobald er endet – maximale Direktheit.", "Dry (no reverb): Every note ends cleanly with no lingering tail — maximum immediacy.");
+      case "room":  return tr("Kleiner Raum (~0,4 s): Kurze, warme Reflexionen geben Körper, ohne eine lange Fahne nachzuziehen.", "Small room (~0.4 s): Short, warm reflections add body without a long lingering tail.");
+      case "plate": return tr("Studio-Platte (~1,1 s): Dichter, heller Nachhall, der sich weich um das Instrument legt.", "Studio plate (~1.1 s): Dense, bright reverb that wraps smoothly around the instrument.");
+      case "hall":  return tr("Großer Saal (~2,1 s): Weite, lange Hallfahne, die deutlich in die Pausen hineinträgt.", "Concert hall (~2.1 s): Wide, long reverb tail that carries well into the gaps.");
+      default:      return "";
+    }
+  }
+  switch (key) {
+    case "close":
+    case "dry":  return tr("Direktes Signal ohne Hall: Das Instrument wirkt zum Greifen nah ganz vorn im Mix.", "Direct signal without reverb: the instrument feels close enough to touch right up front.");
+    case "near": return tr("Dezenter Raumanteil: Das Instrument steht weit vorn, hat aber eine leichte natürliche Umgebung.", "Subtle room touch: the instrument stays up front with just a hint of natural space.");
+    case "mid":  return tr("Ausgewogener Raum: Direktklang und Hall sind im Gleichgewicht – das Instrument sitzt mitten auf der Bühne.", "Balanced space: direct sound and reverb sit in equilibrium — right in the middle of the stage.");
+    case "deep": return tr("Deutlicher Hallanteil bei weicherem Direktsignal: Das Instrument rückt tief in den Hintergrund.", "Generous reverb with a softer direct signal: the instrument steps deep into the background.");
+    case "far":  return tr("Viel Hall, gedämpfte Höhen und leiseres Direktsignal: Das Instrument schwebt weit hinten im Raum.", "Lush reverb, softer highs, and lower direct level: the instrument floats far back in the room.");
+    default:     return "";
+  }
+}
+
+function buildWhySoundStudioReverbCard(key, ex) {
+  const lvl = ex?.level || 1;
+  const trackId = ex?.whySoundPick?.trackId || ex?.targetInstrumentId;
+  const instName = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(trackId) : "";
+  const lbl = typeof getProdReverbOptionShort === "function" ? getProdReverbOptionShort(key, lvl) : String(key || "");
+  return {
+    title: `${escapeHtml(instName)} · ${escapeHtml(lbl)}`,
+    body: renderWhySoundText(getStudioReverbWhyText(key, lvl)),
+    hasExample: true
+  };
+}
+
+function getStudioCompWhyText(key, level, ex) {
+  if (Number(level) === 1) {
+    const isTarget = key === ex?.targetItem?.key;
+    return isTarget
+      ? tr("In diesem Mix greift der Kompressor deutlich zu: Kick und Snare werden eingefangen, während leise Shaker und Ausklänge spürbar dichter nach vorn rücken.", "In this mix the compressor clamps down clearly: kick and snare peaks are tamed while quiet shakers and tails step noticeably forward.")
+      : tr("Dieser Mix läuft komplett offen ohne Kompressor: Die Spitzen bleiben frei und spitz, die leisen Stellen zwischen den Schlägen bleiben zurückhaltend.", "This mix runs completely open without compression: peaks stay free and sharp while quiet details between hits stay tucked back.");
+  }
+  switch (key) {
+    case "off":
+      return tr("Ohne Kompression (1:1) bleiben volle Lautstärkespitzen erhalten – Kick und Snare stechen deutlich über den Rest hinaus.", "Without compression (1:1), full volume peaks stay intact — kick and snare stand out sharply above the rest.");
+    case "medium":
+      return tr("Mittlere Kompression (~6\u00A0dB GR) schweißt die Band hörbar zusammen, ohne die Schläge komplett plattzudrücken.", "Clear compression (~6\u00A0dB GR) glues the band together audibly without completely squashing the hits.");
+    case "heavy":
+      return tr("Starke Kompression (~15\u00A0dB GR) bügelt Spitzen fast vollständig glatt und holt leise Ausklänge laut nach vorn.", "Heavy compression (~15\u00A0dB GR) flattens peaks almost completely and brings quiet tails loudly forward.");
+    case "fast":
+      return tr("Schneller Attack (1\u00A0ms) greift sofort auf dem ersten Einschlag zu – die Snare wirkt weicher und runder, der Knack verschwindet.", "Fast attack (1\u00A0ms) grabs the very first hit immediately — the snare feels softer and rounder, losing its sharp snap.");
+    case "slow":
+      return tr("Langsamer Attack (55\u00A0ms) lässt den ersten Einschlag voll durch, bevor der Kompressor den Ausklang bremst – dadurch knallt es deutlich knackiger.", "Slow attack (55\u00A0ms) lets the initial hit punch through untouched before clamping the tail — making it sound noticeably snappier.");
+    case "punchy":
+      return tr("Punchy (50\u00A0ms Attack): Der erste Schlag knallt spitz durch, danach verdichtet der Kompressor den Groove straff.", "Punchy (50\u00A0ms attack): the initial transient snaps through sharply, then the compressor tightens the groove behind it.");
+    case "smooth":
+      return tr("Weich & ruhig (2\u00A0ms Attack, 480\u00A0ms Release): Der Kompressor fängt Spitzen sofort ab und hält den Pegel sanft und gleichmäßig unten.", "Smooth & steady (2\u00A0ms attack, 480\u00A0ms release): the compressor catches peaks immediately and holds the level down evenly without pumping.");
+    case "pumping":
+      return tr("Pumpend (sehr kurzer Release 38\u00A0ms): Nach jedem Kick- oder Snare-Schlag schnellt der Pegel sofort hoch, sodass der ganze Mix hörbar atmet.", "Pumping (very fast 38\u00A0ms release): right after every kick or snare hit, the level rebounds sharply so the whole mix audibly breathes.");
+    default:
+      return tr("Achte auf den Anschlag von Kick und Snare sowie die leisen Stellen zwischen den Schlägen.", "Listen to the kick and snare attacks as well as the quiet spaces between hits.");
+  }
+}
+
+function buildWhySoundStudioCompCard(key, ex) {
+  if (typeof getProdCompChoiceShort !== "function") return null;
+  const lvl = ex?.level || 2;
+  const short = getProdCompChoiceShort(key, lvl);
+  const sub = typeof getProdCompChoiceSub === "function" ? getProdCompChoiceSub(key, lvl) : "";
+  const title = sub && lvl > 1 ? `${short}\u00A0·\u00A0${sub}` : short;
+  return {
+    title: escapeHtml(title),
+    body: renderWhySoundText(getStudioCompWhyText(key, lvl, ex)),
+    hasExample: true
+  };
+}
+
 // ---------- Solfège ----------
 
 function getWhySoundSolfegeStep(key, ex) {
@@ -430,6 +564,58 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
       ? tr("Das Instrument sitzt weiter rechts als deine Wahl.", "The instrument sits further right than your pick.")
       : tr("Das Instrument sitzt weiter links als deine Wahl.", "The instrument sits further left than your pick.");
   }
+  if (kind === "studio-eq" && typeof parseStudioEqChoiceKey === "function") {
+    const tParsed = parseStudioEqChoiceKey(targetKey);
+    const cParsed = parseStudioEqChoiceKey(chosenKey);
+    if (tParsed.bandKey === cParsed.bandKey && tParsed.direction !== cParsed.direction) {
+      return tParsed.direction === "cut"
+        ? tr("Dasselbe Band – hier wurde aber abgesenkt (− Cut), nicht angehoben.", "Same band — but here it was cut (− Cut), not boosted.")
+        : tr("Dasselbe Band – hier wurde aber angehoben (+ Boost), nicht abgesenkt.", "Same band — but here it was boosted (+ Boost), not cut.");
+    }
+    const target = getLocalizedProdFreq(tParsed.bandKey);
+    const chosen = getLocalizedProdFreq(cParsed.bandKey);
+    return target && chosen ? getWhySoundFrequencyDiff(target.freqHz, chosen.freqHz) : "";
+  }
+  if (kind === "studio-balance" && typeof getProdBalanceZoneDef === "function") {
+    const tDb = getProdBalanceZoneDef(targetKey, ex?.level || 2).db;
+    const cDb = getProdBalanceZoneDef(chosenKey, ex?.level || 2).db;
+    const diff = Math.abs(Math.round((tDb - cDb) * 10) / 10);
+    if (diff < 0.1) return "";
+    const diffStr = typeof formatStudioDb === "function" ? formatStudioDb(diff, { showPlus: false }) : `${diff}\u00A0dB`;
+    return tDb > cDb
+      ? tf("Unterschied: {diff} – das Ziel liegt lauter als deine Wahl.", "Difference: {diff} — the target is louder than your pick.", { diff: diffStr })
+      : tf("Unterschied: {diff} – das Ziel liegt leiser als deine Wahl.", "Difference: {diff} — the target is quieter than your pick.", { diff: diffStr });
+  }
+  if (kind === "studio-reverb" && typeof getProdReverbOptionDef === "function") {
+    const lvl = ex?.level || 1;
+    const tDef = getProdReverbOptionDef(targetKey, lvl);
+    const cDef = getProdReverbOptionDef(chosenKey, lvl);
+    if (lvl === 3) {
+      return (tDef.decaySec || 0) > (cDef.decaySec || 0)
+        ? tr("Die gesuchte Hallfahne klingt deutlich länger nach als deine Wahl.", "The target reverb tail decays noticeably longer than your pick.")
+        : tr("Die gesuchte Hallfahne klingt kürzer und trockener ab als deine Wahl.", "The target reverb tail decays shorter and drier than your pick.");
+    }
+    return (tDef.depth || 0) > (cDef.depth || 0)
+      ? tr("Das Ziel steht weiter hinten im Raum (mehr Hall) als deine Wahl.", "The target sits further back in the room (more reverb) than your pick.")
+      : tr("Das Ziel steht weiter vorn (trockener) als deine Wahl.", "The target sits closer up front (drier) than your pick.");
+  }
+  if (kind === "studio-comp" && typeof getProdCompPresetForChoice === "function") {
+    const lvl = ex?.level || 2;
+    if (lvl === 1) {
+      return tr("Nur einer der beiden Mixe ist verdichtet – hör auf den dichteren Groove und die vorgeholten leisen Details.", "Only one of the two mixes is compressed — listen for the tighter groove and louder quiet details.");
+    }
+    if (lvl === 3) {
+      return tr("Achte direkt auf den ersten Snare-Anschlag: schneller Attack macht ihn weich, langsamer Attack lässt ihn spitz durchknallen.", "Focus right on the initial snare hit: fast attack softens it, while slow attack lets its sharp snap punch through.");
+    }
+    if (lvl === 4) {
+      return tr("Vergleiche den Snare-Knack und die Pausen zwischen den Schlägen: Punchy knallt, Weich bleibt ruhig, Pumpend atmet hoch.", "Compare snare snap and the gaps between hits: Punchy snaps, Smooth stays steady, Pumping breathes up.");
+    }
+    const tGr = Math.abs(getProdCompPresetForChoice(targetKey, lvl)?.nominalGrDb || 0);
+    const cGr = Math.abs(getProdCompPresetForChoice(chosenKey, lvl)?.nominalGrDb || 0);
+    return tGr > cGr
+      ? tr("Im Ziel greift der Kompressor spürbar stärker zu und macht den Mix dichter als deine Wahl.", "In the target, the compressor clamps down noticeably harder and makes the mix denser than your pick.")
+      : tr("Im Ziel arbeitet der Kompressor offener und lockerer als bei deiner Wahl.", "In the target, the compressor leaves the mix more open and relaxed than your pick.");
+  }
   if (kind === "solfege") {
     const target = getWhySoundSolfegeStep(targetKey, ex);
     const chosen = getWhySoundSolfegeStep(chosenKey, ex);
@@ -491,6 +677,44 @@ function playWhySoundExample(kind, ex, key) {
     const pan = getWhySoundPanPct(key, ex) / 100;
     const tracks = ex.arrangement.tracks.map(track => track.id === trackId ? { ...track, pan } : track);
     audioEngine.playSoundstageMix({ ...ex.arrangement, tracks }, { soloTrackId: trackId });
+  } else if (kind === "studio-eq" && ex?.arrangement && typeof buildProdEqMixOptions === "function") {
+    const parsed = typeof parseStudioEqChoiceKey === "function" ? parseStudioEqChoiceKey(key) : { direction: "boost", bandKey: key };
+    const def = getLocalizedProdFreq(parsed.bandKey);
+    const cfg = (typeof STUDIO_EQ_MIX_LEVELS !== "undefined" && STUDIO_EQ_MIX_LEVELS[ex.level]) || { boostDb: 8, cutDb: -8, q: 1.6 };
+    const gainDb = parsed.direction === "cut" ? (cfg.cutDb || -8) : cfg.boostDb;
+    const eqParams = {
+      freqHz: def?.freqHz || ex.freqHz || 1000,
+      q: ex.q || cfg.q || 1.6,
+      gainDb,
+      makeupGain: computeStudioEqMakeupGain(gainDb, ex.q || cfg.q || 1.6)
+    };
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdEqMixOptions(ex, eqParams),
+      bypassed: false
+    });
+  } else if (kind === "studio-balance" && ex?.arrangement && typeof buildProdBalanceMixOptions === "function") {
+    const trackId = ex.whySoundPick?.trackId || ex.targetInstrumentId;
+    const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(key, ex.level || 2) : { db: Number(key) || 0 };
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdBalanceMixOptions(ex, { [trackId]: z.db }),
+      bypassed: false
+    });
+  } else if (kind === "studio-reverb" && ex?.arrangement && typeof buildProdReverbMixOptions === "function") {
+    const trackId = ex.whySoundPick?.trackId || ex.targetInstrumentId;
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdReverbMixOptions(ex, { [trackId]: key }),
+      soloTrackId: trackId,
+      bypassed: false
+    });
+  } else if (kind === "studio-comp" && ex?.arrangement && typeof buildProdCompMixOptions === "function") {
+    const lvl = ex.level || 2;
+    const preset = lvl === 1
+      ? (key === ex.targetItem?.key ? STUDIO_COMP_PRESETS.ab_comp : STUDIO_COMP_PRESETS.off)
+      : getProdCompPresetForChoice(key, lvl);
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdCompMixOptions(ex, preset),
+      bypassed: false
+    });
   } else if (kind === "solfege") {
     playWhySoundSolfege(key, ex);
   }

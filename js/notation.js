@@ -2869,6 +2869,53 @@ function getChoiceItem(exType, choiceKey) {
       label: typeof formatSoundstagePanLabel === "function" ? formatSoundstagePanLabel(z.pct) : z.short
     };
   }
+  if (exType === "prod-eq-mix" && typeof parseStudioEqChoiceKey === "function") {
+    const parsed = parseStudioEqChoiceKey(choiceKey);
+    const def = getLocalizedProdFreq(parsed.bandKey) || { symbol: `${parsed.bandKey}\u00A0Hz`, short: "" };
+    const hasDir = String(choiceKey || "").includes(":");
+    const dirShort = hasDir && typeof getStudioEqDirectionLabel === "function"
+      ? getStudioEqDirectionLabel(parsed.direction, true)
+      : def.short;
+    return {
+      key: String(choiceKey),
+      symbol: def.symbol,
+      short: dirShort,
+      label: hasDir ? `${def.symbol} · ${dirShort}` : `${def.symbol} · ${def.short}`
+    };
+  }
+  if (exType === "prod-balance" && typeof getProdBalanceZoneDef === "function") {
+    const z = getProdBalanceZoneDef(choiceKey, state?.currentExercise?.level || 2);
+    const dbText = typeof formatStudioDb === "function" ? formatStudioDb(z.db) : `${z.db}\u00A0dB`;
+    const subText = typeof getProdBalanceZoneSubLabel === "function" ? getProdBalanceZoneSubLabel(z.db) : "";
+    return {
+      key: z.key,
+      symbol: dbText,
+      short: subText || dbText,
+      label: subText ? `${dbText} (${subText})` : dbText
+    };
+  }
+  if (exType === "prod-reverb" && typeof getProdReverbOptionShort === "function") {
+    const lvl = state?.currentExercise?.level || 1;
+    const short = getProdReverbOptionShort(choiceKey, lvl);
+    const sub = typeof getProdReverbOptionSub === "function" ? getProdReverbOptionSub(choiceKey, lvl) : "";
+    return {
+      key: String(choiceKey),
+      symbol: short,
+      short: sub || short,
+      label: sub && sub !== short ? `${short} (${sub})` : short
+    };
+  }
+  if (exType === "prod-comp" && typeof getProdCompChoiceShort === "function") {
+    const lvl = state?.currentExercise?.level || 2;
+    const short = getProdCompChoiceShort(choiceKey, lvl);
+    const sub = typeof getProdCompChoiceSub === "function" ? getProdCompChoiceSub(choiceKey, lvl) : "";
+    return {
+      key: String(choiceKey),
+      symbol: short,
+      short: sub || short,
+      label: sub && sub !== short ? `${short} (${sub})` : short
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }
