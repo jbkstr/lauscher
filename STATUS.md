@@ -18,6 +18,10 @@
 
 ## Gerade in Arbeit
 
+- **Tschechisch (`cs`)**, Claude 2, Zweig `claude/project-thread-dulcut`
+  - Fertig: Sprachprofil und Glossar, alle App-Texte, Sprachwahl, Intervallkürzel (v/m/č), Mehrzahlformen
+  - Fehlt: Wissenstexte, Android-Widgets, zweite fachliche Durchsicht, Tests und Browserprüfung
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

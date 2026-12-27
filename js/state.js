@@ -776,7 +776,7 @@ class AppState {
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
-        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura",
+        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura", cs: "Klaviatura",
         tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
@@ -786,6 +786,7 @@ class AppState {
         da: "Pianoakkorder, omvendinger, skalaer & omvendt søg",
         no: "Pianoakkorder, omvendinger, skalaer & omvendt søk",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
+        cs: "Klavírní akordy, obraty, stupnice a zpětné hledání",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
         uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
         ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
@@ -803,7 +804,8 @@ class AppState {
     } else if (this.currentView === "drone") {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
         fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", da: "Bordun & referencetone", no: "Bordun & referansetone",
-        pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
+        pl: "Burdon i Kamerton",
+        cs: "Bordun a ladicí tón", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
         ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
@@ -813,6 +815,7 @@ class AppState {
         da: "Vedvarende grundtone, ren kvint & kammertone A4 til øvning",
         no: "Vedvarende grunntone, ren kvint & kammertone A4 til øving",
         pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
+        cs: "Trvalý základní tón, čistá kvinta a komorní a ke cvičení",
         tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
         uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
         ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
@@ -824,7 +827,8 @@ class AppState {
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
         fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", da: "Transponerende instrumenter", no: "Transponerende instrumenter",
-        pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
+        pl: "Instrumenty transponujące",
+        cs: "Transponující nástroje", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
         ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
@@ -834,6 +838,7 @@ class AppState {
         da: "Klingende & noteret toneart for B-, Es-, F-, A- & G-instrumenter",
         no: "Klingende & notert toneart for B-, Ess-, F-, A- & G-instrumenter",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
+        cs: "Znějící a psaná tónina pro nástroje in B, Es, F, A a G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
         ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",

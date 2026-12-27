@@ -114,13 +114,13 @@ function getKnowledgeSearchIndex() {
 
   const entries = [];
   const theoryLabel = tr("Theorie", "Theory", {
-    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", da: "Teori", no: "Teori", pl: "Teoria", tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية", sv: "Teori", el: "Θεωρία", fi: "Teoria"
+    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", da: "Teori", no: "Teori", pl: "Teoria", cs: "Teorie", tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية", sv: "Teori", el: "Θεωρία", fi: "Teoria"
   });
   const articleLabel = tr("Artikel", "Article", {
-    fr: "Article", es: "Artículo", it: "Articolo", nl: "Artikel", da: "Artikel", no: "Artikkel", pl: "Artykuł", tr: "Makale", uk: "Стаття", ur: "مضمون", ar: "مقال", sv: "Artikel", el: "Άρθρο", fi: "Artikkeli"
+    fr: "Article", es: "Artículo", it: "Articolo", nl: "Artikel", da: "Artikel", no: "Artikkel", pl: "Artykuł", cs: "Články", tr: "Makale", uk: "Стаття", ur: "مضمون", ar: "مقال", sv: "Artikel", el: "Άρθρο", fi: "Artikkeli"
   });
   const instLabel = tr("Instrumente", "Instruments", {
-    fr: "Instruments", es: "Instrumentos", it: "Strumenti", nl: "Instrumenten", da: "Instrumenter", no: "Instrumenter", pl: "Instrumenty", tr: "Enstrümanlar", uk: "Інструменти", ur: "ساز", ar: "الآلات", sv: "Instrument", el: "Όργανα", fi: "Soittimet"
+    fr: "Instruments", es: "Instrumentos", it: "Strumenti", nl: "Instrumenten", da: "Instrumenter", no: "Instrumenter", pl: "Instrumenty", cs: "Nástroje", tr: "Enstrümanlar", uk: "Інструменти", ur: "ساز", ar: "الآلات", sv: "Instrument", el: "Όργανα", fi: "Soittimet"
   });
 
   // 1. Theorie- & Instrumenten-Kacheln direkt aus #viewKnowledge
@@ -316,6 +316,7 @@ function runKnowledgeSearch(rawQuery) {
             da: "Ingen træf. Prøv et andet søgeord (f.eks. akkord, interval, EQ, rytme).",
             no: "Ingen treff. Prøv et annet søkeord (f.eks. akkord, intervall, EQ, rytme).",
             pl: "Brak wyników. Spróbuj innego hasła (np. akord, interwał, EQ, rytm).",
+            cs: "Nic se nenašlo. Zkus jiné heslo (např. akord, interval, EQ, rytmus).",
             tr: "Sonuç bulunamadı. Başka bir anahtar kelime dene (örn. akor, aralık, EQ, ritim).",
             uk: "Нічого не знайдено. Спробуйте інше слово (напр. акорд, інтервал, EQ, ритм).",
             ur: "کوئی نتیجہ نہیں ملا۔ کوئی دوسرا لفظ آزمائیں (مثلاً کورڈ، انٹرول، EQ، رِدھم)۔",
@@ -332,16 +333,16 @@ function runKnowledgeSearch(rawQuery) {
 
   const countText = matches.length === 1
     ? tr("1 Treffer", "1 match", {
-      fr: "1 résultat", es: "1 resultado", it: "1 risultato", nl: "1 resultaat", da: "1 træf", no: "1 treff", pl: "1 wynik",
+      fr: "1 résultat", es: "1 resultado", it: "1 risultato", nl: "1 resultaat", da: "1 træf", no: "1 treff", pl: "1 wynik", cs: "1 výsledek",
       tr: "1 sonuç", uk: "1 результат", ur: "1 نتیجہ", ar: "نتيجة واحدة", sv: "1 träff", el: "1 αποτέλεσμα", fi: "1 osuma"
     })
     : tf("{n} Treffer", "{n} matches", { n: matches.length }, {
-      fr: "{n} résultats", es: "{n} resultados", it: "{n} risultati", nl: "{n} resultaten", da: "{n} træf", no: "{n} treff", pl: "{n} wyników",
+      fr: "{n} résultats", es: "{n} resultados", it: "{n} risultati", nl: "{n} resultaten", da: "{n} træf", no: "{n} treff", pl: "{n} wyników", cs: "Počet výsledků: {n}",
       tr: "{n} sonuç", uk: "{n} результатів", ur: "{n} نتائج", ar: "{n} نتائج", sv: "{n} träffar", el: "{n} αποτελέσματα", fi: "{n} osumaa"
     });
 
   const resultsTitle = tr("Suchergebnisse", "Search results", {
-    fr: "Résultats", es: "Resultados", it: "Risultati", nl: "Zoekresultaten", da: "Søgeresultater", no: "Søkeresultater", pl: "Wyniki wyszukiwania",
+    fr: "Résultats", es: "Resultados", it: "Risultati", nl: "Zoekresultaten", da: "Søgeresultater", no: "Søkeresultater", pl: "Wyniki wyszukiwania", cs: "Výsledky hledání",
     tr: "Arama sonuçları", uk: "Результати пошуку", ur: "تلاش کے نتائج", ar: "نتائج البحث", sv: "Sökresultat", el: "Αποτελέσματα αναζήτησης", fi: "Hakutulokset"
   });
 
@@ -408,6 +409,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       da: "Lytning & læring",
       no: "Lytting & læring",
       pl: "Słuch i nauka",
+      cs: "Poslech a učení",
       tr: "Dinleme ve Öğrenme",
       uk: "Слух і навчання",
       ur: "سننا اور سیکھنا",
@@ -439,6 +441,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       da: "Harmoni & sangskrivning",
       no: "Harmoni & låtskriving",
       pl: "Harmonia i tworzenie",
+      cs: "Harmonie a psaní písní",
       tr: "Armoni ve Şarkı Yazımı",
       uk: "Гармонія й пісні",
       ur: "ہم آہنگی اور نغمہ نگاری",
@@ -465,6 +468,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       da: "Klang, fysik & verden",
       no: "Klang, fysikk & verden",
       pl: "Brzmienie, fizyka i świat",
+      cs: "Zvuk, fyzika a svět",
       tr: "Ses, Fizik ve Dünya",
       uk: "Звук, фізика й світ",
       ur: "آواز، طبیعیات اور دنیا",
@@ -728,6 +732,7 @@ function renderKnowledgeRefChords(container) {
     da: "Akkorder",
     no: "Akkorder",
     pl: "Akordy",
+    cs: "Akordy",
     tr: "Akorlar",
     uk: "Акорди",
     ur: "کورڈز",
@@ -746,6 +751,7 @@ function renderKnowledgeRefChords(container) {
       da: "Opbygning, typer, omvendinger, trinakkorder & symboler",
       no: "Oppbygning, typer, omvendinger, trinnakkorder & symboler",
       pl: "Budowa, typy, przewroty, stopnie i symbole",
+      cs: "Stavba, druhy, obraty, akordy na stupních a značky",
       tr: "Yapı, türler, çevrimler, derece akorları ve semboller",
       uk: "Будова, типи, обернення, акорди ступенів і символи",
       ur: "ساخت، اقسام، اُلٹ، اسکیل کورڈز اور علامات",
@@ -896,6 +902,7 @@ function renderKnowledgeRefSolfege(container) {
         da: "Molkadence (i–VI–iv–V) + trin + opløsning til tonika",
         no: "Mollkadens (i–VI–iv–V) + trinn + oppløsning til tonika",
         pl: "Kadencja molowa (i–VI–iv–V) + stopień + rozwiązanie do toniki",
+        cs: "Mollová kadence (i–VI–iv–V) + stupeň + rozvod do tóniky",
         tr: "Minör kadans (i–VI–iv–V) + derece + toniğe çözülme",
         uk: "Мінорна каденція (i–VI–iv–V) + ступінь + розв’язання до тоніки",
         ur: "مائنر کیڈنس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
@@ -922,6 +929,7 @@ function renderKnowledgeRefSolfege(container) {
               da: "Lyt til molkadencen <strong>i – VI – iv – V</strong>, og forestil dig grundtonen Do. Efter pausen hører du et trin og derefter <strong>vejen tilbage til Do</strong>. Fra <em>Re, Me og Fa</em> går du nedad, fra <em>Sol, Le og Te</em> opad. Hører du Do, gentager du tonen.",
               no: "Hvert eksempel begynner med en mollkadens (<strong>i – VI – iv – V</strong>) slik at øret ditt kjenner sitt hjem i moll. Etter en pause hører du trinnet og deretter <strong>oppløsningen til tonika (Do)</strong>: nedover fra <em>Do til Fa</em>, oppover fra <em>Sol</em> via Le og Te!",
               pl: "Każdy przykład zaczyna się kadencją molową (<strong>i – VI – iv – V</strong>), aby twoje ucho poznało molowy dom. Po pauzie słyszysz dany stopień, a potem jego <strong>rozwiązanie do toniki (Do)</strong>: w dół od <em>Do do Fa</em>, w górę od <em>Sol</em> przez Le i Te!",
+              cs: "Každá ukázka nejdřív zahraje mollovou kadenci (<strong>i – VI – iv – V</strong>), aby tvůj sluch poznal, kde je v moll doma. Po pauze uslyšíš daný stupeň – a po něm jeho <strong>rozvod do tóniky (Do)</strong>: od <em>Do po Fa</em> dolů, od <em>Sol</em> nahoru přes Le a Te!",
               tr: "Her örnek önce bir minör kadansla (<strong>i – VI – iv – V</strong>) başlar; böylece kulağın minör yuvasını tanır. Kısa bir aradan sonra dereceyi ve ardından <strong>toniğe (Do) çözülmesini</strong> duyarsın: <em>Do–Fa</em> arası aşağı, <em>Sol</em>’den itibaren Le ve Te üzerinden yukarı!",
               uk: "Кожен приклад починається з мінорної каденції (<strong>i – VI – iv – V</strong>), щоб твій слух знав мінорний дім. Після паузи ти чуєш ступінь, а потім його <strong>розв’язання до тоніки (Do)</strong>: униз від <em>Do до Fa</em>, угору від <em>Sol</em> через Le і Te!",
               ur: "ہر مثال پہلے ایک مائنر کیڈنس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
@@ -943,6 +951,7 @@ function renderKnowledgeRefSolfege(container) {
               da: "Præcis som i solfège-øvelserne bruger Lauscher i mol en <strong>Do-baseret solfège</strong>: grundtonen hedder altid Do, og de tre sænkede trin hedder <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) og <strong>Te</strong> (♭7).",
               no: "Akkurat som i solfège-øvelsene bruker Lauscher i moll en <strong>Do-basert solfège</strong>: grunntonen heter alltid Do, og de tre senkede trinnene heter <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) og <strong>Te</strong> (♭7).",
               pl: "Tak jak w ćwiczeniach solfeżowych, Lauscher używa w molu <strong>solfeżu opartego na Do</strong>: tonika zawsze nazywa się Do, a trzy obniżone stopnie to <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) i <strong>Te</strong> (♭7).",
+              cs: "Stejně jako ve cvičeních solmizace používá Lauscher v moll <strong>solmizaci se základem Do</strong>: základní tón se vždy jmenuje Do a tři snížené stupně se jmenují <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) a <strong>Te</strong> (♭7).",
               tr: "Solfej alıştırmalarında olduğu gibi Lauscher minörde <strong>Do tabanlı solfej</strong> kullanır: Tonik her zaman Do’dur, pesleştirilmiş üç derece ise <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ve <strong>Te</strong> (♭7) adını alır.",
               uk: "Як і у вправах сольфеджіо, Lauscher у мінорі використовує <strong>сольфеджіо від Do</strong>: тоніка завжди називається Do, а три знижені ступені — <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) і <strong>Te</strong> (♭7).",
               ur: "سولفیج مشقوں کی طرح Lauscher مائنر میں <strong>Do پر مبنی سولفیج</strong> استعمال کرتا ہے: بنیادی سُر ہمیشہ Do کہلاتا ہے، اور تین نیچے کیے گئے درجے <strong>Me</strong> (♭3)، <strong>Le</strong> (♭6) اور <strong>Te</strong> (♭7) کہلاتے ہیں۔",
@@ -1162,6 +1171,7 @@ function renderKnowledgeRefMelody(container) {
     da: "Melodi & sangform",
     no: "Melodi & sangform",
     pl: "Melodia i Forma",
+    cs: "Melodie a forma písně",
     tr: "Melodi ve Form",
     uk: "Мелодія та Форма",
     ur: "میلوڈی اور ساخت",
@@ -1180,6 +1190,7 @@ function renderKnowledgeRefMelody(container) {
       da: "Motiver, kontur, spørgsmål–svar, gennemgangstoner & sangform",
       no: "Motiver, kontur, spørsmål–svar, gjennomgangstoner & sangform",
       pl: "Motywy, kontur, pytanie–odpowiedź, dźwięki przejściowe i forma",
+      cs: "Motiv, kontura, otázka–odpověď, průchodné tóny a stavba písně",
       tr: "Motifler, kontur, soru-cevap, geçit sesleri ve şarkı yapısı",
       uk: "Мотиви, контур, питання–відповідь, прохідні звуки й форма",
       ur: "موٹف، خاکہ، سوال و جواب، عبوری سُر اور گانے کی ساخت",
@@ -1203,6 +1214,7 @@ function renderKnowledgeRefCounterpoint(container) {
     da: "Kontrapunkt",
     no: "Kontrapunkt",
     pl: "Kontrapunkt",
+    cs: "Kontrapunkt",
     tr: "Kontrpuan",
     uk: "Контрапункт",
     ur: "کاؤنٹرپوائنٹ",
@@ -1221,6 +1233,7 @@ function renderKnowledgeRefCounterpoint(container) {
       da: "Stemmeføring, modbevægelse, arter, kanon & fuge",
       no: "Stemmeføring, motbevegelse, arter, kanon & fuge",
       pl: "Prowadzenie głosów, ruch przeciwny, gatunki, kanon i fuga",
+      cs: "Vedení hlasů, protipohyb, druhy, kánon a fuga",
       tr: "Ses yürüyüşü, ters hareket, türler, kanon ve füg",
       uk: "Голосоведення, протилежний рух, види, канон і фуга",
       ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام، کینن اور فیوگ",
@@ -1244,6 +1257,7 @@ function renderKnowledgeRefIntonation(container) {
     da: "Intonation",
     no: "Intonasjon",
     pl: "Intonacja",
+    cs: "Intonace",
     tr: "Entonasyon",
     uk: "Інтонація",
     ur: "انٹونیشن (سُر کی صفائی)",
@@ -1262,6 +1276,7 @@ function renderKnowledgeRefIntonation(container) {
       da: "Cent, svævninger, ren stemning & rent sammenspil",
       no: "Cent, svevninger, ren stemming & rent samspill",
       pl: "Centy, dudnienia, strój czysty i precyzja w zespole",
+      cs: "Centy, rázy, čisté ladění a čistá souhra",
       tr: "Cent, vurumlar, doğal akort ve toplulukta temiz entonasyon",
       uk: "Центи, биття, чистий стрій і точність в ансамблі",
       ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ میں درست ادائیگی",
@@ -1285,6 +1300,7 @@ function renderKnowledgeRefProduction(container) {
     da: "Produktion & mixning",
     no: "Produksjon & miksing",
     pl: "Produkcja i Miks",
+    cs: "Produkce a mix",
     tr: "Prodüksiyon ve Miks",
     uk: "Продакшн і Міксування",
     ur: "پروڈکشن اور مکسنگ",
@@ -1303,6 +1319,7 @@ function renderKnowledgeRefProduction(container) {
       da: "Frekvenser, EQ, stereobillede, rumklang, dynamik & høreværn",
       no: "Frekvenser, EQ, stereobilde, romklang, dynamikk & hørselsvern",
       pl: "Częstotliwości, EQ, stereo, pogłos, dynamika i słuch",
+      cs: "Frekvence, EQ, stereo obraz, dozvuk, dynamika a ochrana sluchu",
       tr: "Frekanslar, EQ, stereo alan, yankı, dinamik ve kulak sağlığı",
       uk: "Частоти, EQ, стерео, реверберація, динаміка й захист слуху",
       ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب، ڈائنامکس اور کان کی حفاظت",
@@ -1329,6 +1346,7 @@ function renderKnowledgeRefArranging(container) {
     da: "Arrangering",
     no: "Arrangering",
     pl: "Aranżacja",
+    cs: "Aranžování",
     tr: "Aranjman",
     uk: "Аранжування",
     ur: "ارینجنگ (ترتیبِ موسیقی)",
@@ -1347,6 +1365,7 @@ function renderKnowledgeRefArranging(container) {
       da: "Hvordan en enkel skitse bliver til et levende stykke for band, kor eller orkester",
       no: "Hvordan en enkel skisse blir til et levende stykke for band, kor eller orkester",
       pl: "Jak zamienić prosty szkic w żywe brzmienie dla zespołu, chóru lub orkiestry",
+      cs: "Jak z náčrtu vznikne živý celek pro kapelu, sbor nebo orchestr",
       tr: "Basit bir taslağın grup, koro veya orkestra için canlı bir esere dönüşmesi",
       uk: "Як перетворити простий ескіз на живе звучання для гурту, хору чи оркестру",
       ur: "ایک سادہ خاکے کو بینڈ، کوائر یا آرکسٹرا کے لیے جاندار موسیقی میں کیسے بدلا جائے",

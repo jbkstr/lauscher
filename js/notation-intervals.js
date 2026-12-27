@@ -58,7 +58,8 @@ function getNotationIntervalChoice(key) {
   };
   const label = labels[key];
   const number = key.slice(1);
-  const symbol = key.startsWith("N") ? number : (state.profile.intervalNotation === "intl" ? key : key.replace("A", "ü").replace("d", "v"));
+  const symbol = key.startsWith("N") ? number : (state.profile.intervalNotation === "intl" ? key
+    : getAppLanguage() === "cs" ? formatIntervalSymbol(key) : key.replace("A", "ü").replace("d", "v"));
   const short = {
     A2: tr("überm. Sek.", "Aug 2nd"), d3: tr("verm. Terz", "Dim 3rd"),
     A4: tr("überm. Quarte", "Aug 4th"), d5: tr("verm. Quinte", "Dim 5th")

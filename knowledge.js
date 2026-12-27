@@ -320,11 +320,11 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
     : merged.filter(i => i.category === filterCat);
 
   const roleLabel = tr("Rolle:", "Role:", {
-    fr: "Rôle :", es: "Rol:", it: "Ruolo:", nl: "Rol:", da: "Rolle:", no: "Rolle:", pl: "Rola:",
+    fr: "Rôle :", es: "Rol:", it: "Ruolo:", nl: "Rol:", da: "Rolle:", no: "Rolle:", pl: "Rola:", cs: "Role:",
     tr: "Rolü:", uk: "Роль:", ur: "کردار:", ar: "الدور:", sv: "Roll:", el: "Ρόλος:", fi: "Rooli:"
   });
   const earLabel = tr("Woran du es hörst:", "How to spot it by ear:", {
-    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", nl: "Waaraan je het hoort:", da: "Sådan hører du det:", no: "Slik hører du det:", pl: "Po czym je rozpoznać:",
+    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", nl: "Waaraan je het hoort:", da: "Sådan hører du det:", no: "Slik hører du det:", pl: "Po czym je rozpoznać:", cs: "Podle čeho to poznáš:",
     tr: "Kulakla nasıl tanırsın:", uk: "Як упізнати на слух:", ur: "کان سے کیسے پہچانیں:", ar: "كيف تميّزه بالسماع:", sv: "Så hör du det:", el: "Πώς το αναγνωρίζεις με το αυτί:", fi: "Näin tunnistat sen:"
   });
 
@@ -337,6 +337,7 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
         da: "Sådan deler instrumenter på en groove (frekvensfordeling):",
         no: "Slik deler instrumenter på en groove (frekvensfordeling):",
         pl: "Jak instrumenty dzielą między sobą groove (podział pasm):",
+        cs: "Tak se nástroje dělí o groove (rozdělení frekvencí):",
         tr: "Enstrümanlar bir groove’u nasıl paylaşır (frekans paylaşımı):",
         uk: "Як інструменти ділять ґрув (розподіл частот):",
         ur: "ساز ایک گروو کو آپس میں کیسے بانٹتے ہیں (فریکوئنسی کی تقسیم):",
@@ -354,6 +355,7 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
           da: "Hvert rytmeinstrument har sit eget frekvensområde så groovet forbliver tydelig: <strong>stortromme</strong> nederst, <strong>lilletromme</strong> i den slagkraftige mellemtone og <strong>hi-hat &amp; shaker</strong> øverst.",
           no: "Hvert rytmeinstrument har sitt eget frekvensområde slik at grooven forblir tydelig: <strong>basstromme</strong> nederst, <strong>skarptromme</strong> i den slagkraftige mellomtonen og <strong>hi-hat &amp; shaker</strong> øverst.",
           pl: "Każdy instrument zajmuje własne pasmo: <strong>stopa</strong> na samym dole, <strong>werbel</strong> w wyrazistym środku, a <strong>hi-hat i shaker</strong> na samej górze.",
+          cs: "Každý rytmický nástroj má svůj vlastní zvukový prostor, aby se zvuk neslil: <strong>kopák</strong> úplně dole, <strong>malý buben</strong> v úderném středu, <strong>hi-hat a shaker</strong> úplně nahoře ve výškách.",
           tr: "Her ritim enstrümanı kendi frekans alanında kalır: <strong>kick</strong> en altta, <strong>trampet</strong> orta bölgede, <strong>hi-hat ve shaker</strong> en tizde.",
           uk: "Кожен ударний інструмент займає свій простір: <strong>бочка</strong> внизу, <strong>малий барабан</strong> у середині, а <strong>хай-хет і шейкер</strong> у верхах.",
           ur: "ہر تال کا ساز اپنی فریکوئنسی کی جگہ سنبھالتا ہے: <strong>کِک</strong> سب سے نیچے، <strong>اسنیئر</strong> درمیان میں، اور <strong>ہائی ہیٹ و شیکر</strong> اوپر۔",
@@ -371,6 +373,7 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
           da: "Band-groove (Stortromme + Lilletromme + Hi-hat + Shaker)",
           no: "Band-groove (Basstromme + Skarptromme + Hi-hat + Shaker)",
           pl: "Groove zespołu (Stopa + Werbel + Hi-Hat + Shaker)",
+          cs: "Groove kapely (kopák + malý buben + hi-hat + shaker)",
           tr: "Grup Groove’u (Kick + Trampet + Hi-Hat + Shaker)",
           uk: "Ґрув гурту (Бочка + Малий + Хай-хет + Шейкер)",
           ur: "بینڈ گروو (کِک + اسنیئر + ہائی ہیٹ + شیکر)",
@@ -426,7 +429,7 @@ function renderInstrumentRangeBarHTML(rangeMidi, toneClass, rangeLabel) {
   const widthPct = Math.max(4.5, (((hi - lo) / span) * 100)).toFixed(1);
   const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const isGermanNames = lang === "de" || lang === "pl" || lang === "sv";
+  const isGermanNames = lang === "de" || lang === "pl" || lang === "cs" || lang === "sv";
   const lowMark = isGermanNames ? "A₂" : "A0";
   const midMark = isGermanNames ? "c¹" : "C4";
   const highMark = isGermanNames ? "c⁵" : "C8";
@@ -455,7 +458,7 @@ function renderInstrumentFamilyChartHTML(items) {
   const span = maxPiano - minPiano;
   const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const isGermanNames = lang === "de" || lang === "pl" || lang === "sv";
+  const isGermanNames = lang === "de" || lang === "pl" || lang === "cs" || lang === "sv";
   const lowMark = isGermanNames ? "A₂" : "A0";
   const midMark = isGermanNames ? "c¹" : "C4";
   const highMark = isGermanNames ? "c⁵" : "C8";
@@ -466,6 +469,7 @@ function renderInstrumentFamilyChartHTML(items) {
     da: "Toneomfang sammenlignet (88-tangent-klaviatur)",
     no: "Toneomfang sammenlignet (88-tangent-klaviatur)",
     pl: "Porównanie skali (na tle 88 klawiszy fortepianu)",
+    cs: "Srovnání tónových rozsahů (v měřítku klaviatury)",
     tr: "Ses aralıkları karşılaştırması (88 tuşlu piyano ölçeği)",
     uk: "Порівняння діапазонів (шкала 88-клавішного фортепіано)",
     ur: "سُری حدود کا موازنہ (88 کنجیوں والے پیانو کے پیمانے پر)",
@@ -513,43 +517,43 @@ function renderInstrumentFamilyChartHTML(items) {
 function getInstrumentToolLinkLabel(link) {
   const labels = {
     "tool:piano-guide": tr("Klaviatur öffnen →", "Open Piano Guide →", {
-      fr: "Ouvrir le Clavier →", es: "Abrir Teclado →", it: "Apri Tastiera →", nl: "Klavier openen →", da: "Åbn klaviatur →", no: "Åpne klaviatur →", pl: "Otwórz Klawiaturę →",
+      fr: "Ouvrir le Clavier →", es: "Abrir Teclado →", it: "Apri Tastiera →", nl: "Klavier openen →", da: "Åbn klaviatur →", no: "Åpne klaviatur →", pl: "Otwórz Klawiaturę →", cs: "Otevřít klaviaturu →",
       tr: "Klavyeyi aç →", uk: "Відкрити клавіатуру →", ur: "کی بورڈ کھولیں ←", ar: "افتح لوحة المفاتيح ←", sv: "Öppna klaviaturen →", el: "Άνοιγμα πλήκτρων πιάνου →", fi: "Avaa koskettimisto →"
     }),
     "tool:fretboard": tr("Griffbrett öffnen →", "Open Fretboard →", {
-      fr: "Ouvrir le Manche →", es: "Abrir Diapasón →", it: "Apri Tastiera chitarra →", nl: "Toets openen →", da: "Åbn gribebræt →", no: "Åpne gripebrett →", pl: "Otwórz Gryf →",
+      fr: "Ouvrir le Manche →", es: "Abrir Diapasón →", it: "Apri Tastiera chitarra →", nl: "Toets openen →", da: "Åbn gribebræt →", no: "Åpne gripebrett →", pl: "Otwórz Gryf →", cs: "Otevřít hmatník →",
       tr: "Klavye/Sapı aç →", uk: "Відкрити гриф →", ur: "فریٹ بورڈ کھولیں ←", ar: "افتح لوحة الأصابع ←", sv: "Öppna greppbrädan →", el: "Άνοιγμα ταστιέρας →", fi: "Avaa otelauta →"
     }),
     "tool:capo": tr("Kapodaster-Rechner →", "Capo Calculator →", {
-      fr: "Calculateur de capodastre →", es: "Calculadora de cejilla →", it: "Calcolatore capotasto →", nl: "Capodaster-calculator →", da: "Capoberegner →", no: "Kapo-kalkulator →", pl: "Kalkulator kapodastra →",
+      fr: "Calculateur de capodastre →", es: "Calculadora de cejilla →", it: "Calcolatore capotasto →", nl: "Capodaster-calculator →", da: "Capoberegner →", no: "Kapo-kalkulator →", pl: "Kalkulator kapodastra →", cs: "Kapodastrová kalkulačka →",
       tr: "Kapo hesaplayıcı →", uk: "Калькулятор каподастра →", ur: "کیپو کیلکولیٹر ←", ar: "حاسبة الكابو ←", sv: "Capokalkylator →", el: "Υπολογιστής καποτάστου →", fi: "Capolaskuri →"
     }),
     "tool:transpose": tr("Transponier-Helfer →", "Transposing Helper →", {
-      fr: "Outil de transposition →", es: "Ayuda de transposición →", it: "Strumento trasposizione →", nl: "Transponeerhulp →", da: "Transponeringshjælp →", no: "Transponeringshjelp →", pl: "Narzędzie transpozycji →",
+      fr: "Outil de transposition →", es: "Ayuda de transposición →", it: "Strumento trasposizione →", nl: "Transponeerhulp →", da: "Transponeringshjælp →", no: "Transponeringshjelp →", pl: "Narzędzie transpozycji →", cs: "Pomocník s transpozicí →",
       tr: "Transpoze aracı →", uk: "Транспонування →", ur: "ٹرانسپوزیشن ٹول ←", ar: "أداة النقل النغمي ←", sv: "Transponeringshjälp →", el: "Βοηθός μεταφοράς →", fi: "Transponointiapu →"
     }),
     "tool:tuner": tr("Stimmgerät öffnen →", "Open Tuner →", {
-      fr: "Ouvrir l’accordeur →", es: "Abrir afinador →", it: "Apri accordatore →", nl: "Stemapparaat openen →", da: "Åbn tuner →", no: "Åpne stemmer →", pl: "Otwórz stroik →",
+      fr: "Ouvrir l’accordeur →", es: "Abrir afinador →", it: "Apri accordatore →", nl: "Stemapparaat openen →", da: "Åbn tuner →", no: "Åpne stemmer →", pl: "Otwórz stroik →", cs: "Otevřít ladičku →",
       tr: "Akort cihazını aç →", uk: "Відкрити тюнер →", ur: "ٹیونر کھولیں ←", ar: "افتح الموالِف ←", sv: "Öppna stämapparaten →", el: "Άνοιγμα κουρδιστηριού →", fi: "Avaa viritysmittari →"
     }),
     "tool:freeplay": tr("Klang-Labor öffnen →", "Open Sound Lab →", {
-      fr: "Ouvrir le Labo sonore →", es: "Abrir Laboratorio sonoro →", it: "Apri Laboratorio suoni →", nl: "Klanklab openen →", da: "Åbn klanglab →", no: "Åpne klanglab →", pl: "Otwórz Laboratorium dźwięku →",
+      fr: "Ouvrir le Labo sonore →", es: "Abrir Laboratorio sonoro →", it: "Apri Laboratorio suoni →", nl: "Klanklab openen →", da: "Åbn klanglab →", no: "Åpne klanglab →", pl: "Otwórz Laboratorium dźwięku →", cs: "Otevřít zvukovou laboratoř →",
       tr: "Ses Laboratuvarını aç →", uk: "Відкрити лабораторію звуку →", ur: "ساؤنڈ لیب کھولیں ←", ar: "افتح مختبر الصوت ←", sv: "Öppna klanglabbet →", el: "Άνοιγμα εργαστηρίου ήχου →", fi: "Avaa sointilaboratorio →"
     }),
     "ref:intonation": tr("Wissen: Intonation →", "Theory: Intonation →", {
-      fr: "Théorie : Intonation →", es: "Teoría: Entonación →", it: "Teoria: Intonazione →", nl: "Theorie: Intonatie →", da: "Teori: Intonation →", no: "Teori: Intonasjon →", pl: "Teoria: Intonacja →",
+      fr: "Théorie : Intonation →", es: "Teoría: Entonación →", it: "Teoria: Intonazione →", nl: "Theorie: Intonatie →", da: "Teori: Intonation →", no: "Teori: Intonasjon →", pl: "Teoria: Intonacja →", cs: "Znalosti: Intonace →",
       tr: "Teori: Entonasyon →", uk: "Теорія: Інтонація →", ur: "نظریہ: سُر کی درستگی ←", ar: "النظرية: ضبط النغمة ←", sv: "Kunskap: Intonation →", el: "Γνώσεις: Τονική ακρίβεια →", fi: "Tietopankki: Intonaatio →"
     }),
     "ref:production": tr("Wissen: Klang & Produktion →", "Theory: Sound & Production →", {
-      fr: "Théorie : Son & Production →", es: "Teoría: Sonido y Producción →", it: "Teoria: Suono e Produzione →", nl: "Theorie: Klank & Productie →", da: "Teori: Klang & produktion →", no: "Teori: Klang & produksjon →", pl: "Teoria: Dźwięk i Produkcja →",
+      fr: "Théorie : Son & Production →", es: "Teoría: Sonido y Producción →", it: "Teoria: Suono e Produzione →", nl: "Theorie: Klank & Productie →", da: "Teori: Klang & produktion →", no: "Teori: Klang & produksjon →", pl: "Teoria: Dźwięk i Produkcja →", cs: "Znalosti: Zvuk a produkce →",
       tr: "Teori: Ses ve Prodüksiyon →", uk: "Теорія: Звук і продакшн →", ur: "نظریہ: آواز اور پروڈکشن ←", ar: "النظرية: الصوت والإنتاج ←", sv: "Kunskap: Klang och produktion →", el: "Γνώσεις: Ήχος και παραγωγή →", fi: "Tietopankki: Sointi ja tuotanto →"
     }),
     "ref:vocals": tr("Wissen: Gesang & Stimme →", "Theory: Voice & Singing →", {
-      fr: "Théorie : Voix & Chant →", es: "Teoría: Voz y Canto →", it: "Teoria: Voce e Canto →", nl: "Theorie: Zang & Stem →", da: "Teori: Sang & stemme →", no: "Teori: Sang & stemme →", pl: "Teoria: Śpiew i głos →",
+      fr: "Théorie : Voix & Chant →", es: "Teoría: Voz y Canto →", it: "Teoria: Voce e Canto →", nl: "Theorie: Zang & Stem →", da: "Teori: Sang & stemme →", no: "Teori: Sang & stemme →", pl: "Teoria: Śpiew i głos →", cs: "Znalosti: Zpěv a hlas →",
       tr: "Teori: Şan ve Ses →", uk: "Теорія: Вокал і голос →", ur: "نظریہ: گلوکاری اور آواز ←", ar: "النظرية: الغناء والصوت ←", sv: "Kunskap: Sång och röst →", el: "Γνώσεις: Φωνή και τραγούδι →", fi: "Tietopankki: Laulu ja ääni →"
     }),
     "ref:arranging": tr("Wissen: Arrangieren →", "Theory: Arranging →", {
-      fr: "Théorie : Arrangement →", es: "Teoría: Arreglos →", it: "Teoria: Arrangiamento →", nl: "Theorie: Arrangeren →", da: "Teori: Arrangering →", no: "Teori: Arrangering →", pl: "Teoria: Aranżacja →",
+      fr: "Théorie : Arrangement →", es: "Teoría: Arreglos →", it: "Teoria: Arrangiamento →", nl: "Theorie: Arrangeren →", da: "Teori: Arrangering →", no: "Teori: Arrangering →", pl: "Teoria: Aranżacja →", cs: "Znalosti: Aranžování →",
       tr: "Teori: Aranjman →", uk: "Теорія: Аранжування →", ur: "نظریہ: ارینجمنٹ ←", ar: "النظرية: التوزيع الموسيقي ←", sv: "Kunskap: Arrangering →", el: "Γνώσεις: Ενορχήστρωση →", fi: "Tietopankki: Sovittaminen →"
     })
   };
@@ -567,27 +571,27 @@ function renderInstrumentModuleHTML(refKey) {
     : baseMod;
 
   const rangePrefix = tr("Umfang:", "Range:", {
-    fr: "Étendue :", es: "Registro:", it: "Estensione:", nl: "Bereik:", da: "Omfang:", no: "Omfang:", pl: "Skala:",
+    fr: "Étendue :", es: "Registro:", it: "Estensione:", nl: "Bereik:", da: "Omfang:", no: "Omfang:", pl: "Skala:", cs: "Rozsah:",
     tr: "Aralık:", uk: "Діапазон:", ur: "حد:", ar: "المدى:", sv: "Omfång:", el: "Έκταση:", fi: "Laajuus:"
   });
   const roleLabel = tr("Rolle:", "Role:", {
-    fr: "Rôle :", es: "Rol:", it: "Ruolo:", nl: "Rol:", da: "Rolle:", no: "Rolle:", pl: "Rola:",
+    fr: "Rôle :", es: "Rol:", it: "Ruolo:", nl: "Rol:", da: "Rolle:", no: "Rolle:", pl: "Rola:", cs: "Role:",
     tr: "Rolü:", uk: "Роль:", ur: "کردار:", ar: "الدور:", sv: "Roll:", el: "Ρόλος:", fi: "Rooli:"
   });
   const earLabel = tr("Woran du es hörst:", "How to spot it by ear:", {
-    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", nl: "Waaraan je het hoort:", da: "Sådan hører du det:", no: "Slik hører du det:", pl: "Po czym je rozpoznać:",
+    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", nl: "Waaraan je het hoort:", da: "Sådan hører du det:", no: "Slik hører du det:", pl: "Po czym je rozpoznać:", cs: "Podle čeho to poznáš:",
     tr: "Kulakla nasıl tanırsın:", uk: "Як упізнати на слух:", ur: "کان سے کیسے پہچانیں:", ar: "كيف تميّزه بالسماع:", sv: "Så hör du det:", el: "Πώς το αναγνωρίζεις με το αυτί:", fi: "Näin tunnistat sen:"
   });
   const extraTag = tr("Praxis & Klangtipps", "Technique & Listening Tips", {
-    fr: "Pratique & Conseils d’écoute", es: "Práctica y consejos de escucha", it: "Pratica e consigli d’ascolto", nl: "Praktijk & Luistertips", da: "Praksis & lyttetips", no: "Praksis & lyttetips", pl: "Praktyka i wskazówki słuchowe",
+    fr: "Pratique & Conseils d’écoute", es: "Práctica y consejos de escucha", it: "Pratica e consigli d’ascolto", nl: "Praktijk & Luistertips", da: "Praksis & lyttetips", no: "Praksis & lyttetips", pl: "Praktyka i wskazówki słuchowe", cs: "Praxe a zvukové tipy",
     tr: "Pratik ve Dinleme İpuçları", uk: "Практика та поради для слуху", ur: "عملی اور سماعتی نکات", ar: "نصائح عملية وللاستماع", sv: "Praktik och lyssningstips", el: "Πράξη και συμβουλές ήχου", fi: "Soitto- ja kuunteluvinkkejä"
   });
   const extraChip = tr("Vertiefung", "Deep Dive", {
-    fr: "Approfondissement", es: "Profundización", it: "Approfondimento", nl: "Verdieping", da: "Fordybning", no: "Fordypning", pl: "Pogłębienie",
+    fr: "Approfondissement", es: "Profundización", it: "Approfondimento", nl: "Verdieping", da: "Fordybning", no: "Fordypning", pl: "Pogłębienie", cs: "Více do hloubky",
     tr: "Derinlemesine", uk: "Поглиблення", ur: "مزید گہرائی", ar: "تعمّق أكثر", sv: "Fördjupning", el: "Εμβάθυνση", fi: "Syvennä"
   });
   const toolsHeading = tr("Passend dazu in Lauscher", "Explore further in Lauscher", {
-    fr: "Pour aller plus loin dans Lauscher", es: "Explora más en Lauscher", it: "Approfondisci in Lauscher", nl: "Passend hierbij in Lauscher", da: "Passer til dette i Lauscher", no: "Passer til dette i Lauscher", pl: "Powiązane w Lauscher",
+    fr: "Pour aller plus loin dans Lauscher", es: "Explora más en Lauscher", it: "Approfondisci in Lauscher", nl: "Passend hierbij in Lauscher", da: "Passer til dette i Lauscher", no: "Passer til dette i Lauscher", pl: "Powiązane w Lauscher", cs: "K tomu se v Lauscheru hodí",
     tr: "Lauscher’da devam et", uk: "Пов’язане в Lauscher", ur: "لاؤشر میں مزید دیکھیں", ar: "استكشف المزيد في لاوشر", sv: "Passar ihop med det här i Lauscher", el: "Σχετικά στον Lauscher", fi: "Aiheeseen sopivaa Lauscherissa"
   });
 

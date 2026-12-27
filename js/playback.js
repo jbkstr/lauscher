@@ -1097,6 +1097,9 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
       } else {
         subEl.textContent = `${n} uderzeń zapisanych`;
       }
+    } else if (lang === "cs") {
+      const n = session.tapsMs.length;
+      subEl.textContent = `${n} ${pickPluralForm(n, ["úder zaznamenán", "údery zaznamenány", "úderů zaznamenáno"])}`;
     } else if (lang === "ur") {
       const n = session.tapsMs.length;
       subEl.textContent = n === 1 ? "1 تھاپ ریکارڈ ہوئی" : `${n} تھاپیں ریکارڈ ہوئیں`;

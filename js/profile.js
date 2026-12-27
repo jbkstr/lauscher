@@ -2240,22 +2240,22 @@ function renderCustomThemeContrastReport(report) {
   const minRatio = typeof CUSTOM_THEME_MIN_TEXT_CONTRAST === "number" ? CUSTOM_THEME_MIN_TEXT_CONTRAST : 4.5;
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
-      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", da: "godt læsbar", no: "godt lesbar", pl: "dobrze czytelny",
+      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", da: "godt læsbar", no: "godt lesbar", pl: "dobrze czytelny", cs: "dobře čitelné",
       tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο", fi: "helppolukuinen"
     }),
     adjusted: tr("angepasst", "adjusted", {
-      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", da: "tilpasset", no: "tilpasset", pl: "dopasowany",
+      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", da: "tilpasset", no: "tilpasset", pl: "dopasowany", cs: "upraveno",
       tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο", fi: "mukautettu"
     }),
     low: tr("schwer lesbar", "hard to read", {
-      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", da: "svært at læse", no: "vanskelig å lese", pl: "słabo czytelny",
+      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", da: "svært at læse", no: "vanskelig å lese", pl: "słabo czytelny", cs: "špatně čitelné",
       tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο", fi: "vaikealukuinen"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
-        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", da: "Hovedtekst", no: "Hovedtekst", pl: "Tekst główny",
+        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", da: "Hovedtekst", no: "Hovedtekst", pl: "Tekst główny", cs: "Hlavní text",
         tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο", fi: "Pääteksti"
       }),
       part: report.mainText
@@ -2263,7 +2263,7 @@ function renderCustomThemeContrastReport(report) {
     { label: tr("Nebentext", "Secondary text"), part: report.secondaryText },
     {
       label: tr("Statustexte", "Status text", {
-        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", da: "Statustekster", no: "Statustekster", pl: "Teksty statusu",
+        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", da: "Statustekster", no: "Statustekster", pl: "Teksty statusu", cs: "Stavové texty",
         tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης", fi: "Tilatekstit"
       }),
       part: report.statusText
@@ -2287,6 +2287,7 @@ function renderCustomThemeContrastReport(report) {
         da: "Hovedteksten skiller sig knapt fra baggrunden – vælg en mørkere eller lysere farve.",
         no: "Hovedteksten skiller seg knapt fra bakgrunnen – velg en mørkere eller lysere farge.",
         pl: "Tekst główny ledwo odróżnia się od tła – wybierz ciemniejszy lub jaśniejszy kolor.",
+        cs: "Hlavní text se od pozadí skoro neodlišuje – zvol tmavší nebo světlejší barvu.",
         tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
         uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
         ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
@@ -2308,6 +2309,7 @@ function renderCustomThemeContrastReport(report) {
         da: "Lauscher tilpasser automatisk tekstfarver med for lav kontrast så teksten forbliver læsbar. Felterne beholder den farve, du har valgt.",
         no: "Lauscher tilpasser automatisk tekstfarger med for lav kontrast slik at teksten forblir lesbar. Flatene beholder fargen din.",
         pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
+        cs: "Barvy písma s příliš malým kontrastem Lauscher automaticky upraví, aby texty zůstaly čitelné. Plochy si nechají tvou barvu.",
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
         uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
         ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
@@ -2319,7 +2321,7 @@ function renderCustomThemeContrastReport(report) {
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
-    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", da: "Læsbarhed", no: "Lesbarhet", pl: "Czytelność",
+    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", da: "Læsbarhed", no: "Lesbarhet", pl: "Czytelność", cs: "Čitelnost",
     tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα", fi: "Luettavuus"
   });
   wrap.innerHTML = `
@@ -3804,6 +3806,7 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
     da: "Nulstil permanent",
     no: "Tilbakestill permanent",
     pl: "Zresetuj na stałe",
+    cs: "Definitivně resetovat",
     tr: "Kalıcı olarak sıfırla",
     uk: "Остаточно скинути",
     ur: "مستقل طور پر ری سیٹ کریں",
@@ -3823,7 +3826,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3841,6 +3844,7 @@ function armProfileResetConfirm() {
         da: "Vil du virkelig tilbagestille profilen? Navn, fremgang, prøver, milepæle og egne temaer går tabt – dette kan ikke angres. Tip: Gem din profil ovenfor først.",
         no: "Vil du virkelig tilbakestille profilen? Navn, fremgang, prøver, milepæler og egne temaer går tapt – dette kan ikke angres. Tips: Lagre profilen din ovenfor først.",
         pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, osiągnięcia i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
+        cs: "Opravdu resetovat profil? Jméno, postup ve cvičení, historie zkoušek, milníky a vlastní motivy se ztratí – nejde to vrátit zpět. Tip: Nejdřív si profil zálohuj nahoře přes „Zálohovat profil“.",
         tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, dönüm noktaları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
         ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
@@ -3951,6 +3955,7 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
     da: "Slet alt permanent",
     no: "Slett alt permanent",
     pl: "Usuń wszystko na stałe",
+    cs: "Definitivně smazat všechno",
     tr: "Her şeyi kalıcı olarak sil",
     uk: "Остаточно видалити все",
     ur: "سب کچھ مستقل طور پر حذف کریں",
@@ -3971,7 +3976,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3993,6 +3998,7 @@ function armAppResetConfirm() {
         da: "Vil du virkelig slette alt? Indstillinger, temaer og profil går tabt – dette kan ikke angres. Tip: Tag sikkerhedskopi af din profil under Konto → Sikkerhedskopi først.",
         no: "Vil du virkelig slette alt? Innstillinger, temaer og profil går tapt – dette kan ikke angres. Tips: Ta sikkerhetskopi av profilen din under Konto → Sikkerhetskopi først.",
         pl: "Na pewno usunąć wszystko? Ustawienia, motywy i profil zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil w Konto → Kopia zapasowa.",
+        cs: "Opravdu smazat všechno? Nastavení, motivy a profil se ztratí – nejde to vrátit zpět. Tip: Nejdřív si profil zálohuj v části Můj profil → Záloha dat.",
         tr: "Her şeyi gerçekten silmek istiyor musun? Ayarlar, temalar ve profilin kaybolacak – bu işlem geri alınamaz. İpucu: Önce Hesap → Yedekleme altından profilini yedekle.",
         uk: "Справді видалити все? Налаштування, теми й профіль буде втрачено – це не можна скасувати. Порада: спершу збережи профіль у Профіль → Резервна копія.",
         ur: "کیا واقعی سب کچھ حذف کرنا ہے؟ سیٹنگز، تھیمز اور پروفائل ختم ہو جائیں گے – اسے واپس نہیں کیا جا سکتا۔ مشورہ: پہلے اکاؤنٹ ← بیک اپ میں اپنا پروفائل محفوظ کریں۔",

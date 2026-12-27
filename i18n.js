@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 16 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi)
+ * Standardsprache ist Deutsch ("de"); alle 17 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, cs)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -96,6 +96,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "de",
     tagline: "Wsłuchaj się uważniej.",
     htmlLang: "pl",
+    available: true,
+    placeholder: false
+  },
+  cs: {
+    code: "cs",
+    nativeName: "Čeština",
+    defaultNotation: "de",
+    defaultIntervalNotation: "de",
+    tagline: "Poslouchej o kousek pozorněji.",
+    htmlLang: "cs",
     available: true,
     placeholder: false
   },
@@ -579,6 +589,8 @@ function pickPluralForm(count, forms) {
     if (n === 1 || n === 2) return forms[n - 1];
     return tens >= 3 && tens <= 10 ? forms[2] : forms[3];
   }
+  // Tschechisch: nur 1 und genau 2 bis 4, ab 5 immer die dritte Form (21, 22 … půltónů).
+  if (getAppLanguage() === "cs") return n === 1 ? forms[0] : (n >= 2 && n <= 4 ? forms[1] : forms[2]);
   const ones = n % 10;
   if (n === 1 || (ones === 1 && tens !== 11 && getAppLanguage() === "uk")) return forms[0];
   return ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? forms[1] : forms[2];
@@ -857,13 +869,19 @@ const INTERVAL_GERMAN_SYMBOLS = {
 // Finnisch schreibt pieni/suuri: p3, s3. Das große P steht wie in den anderen Sprachen für reine Intervalle.
 const INTERVAL_FINNISH_LETTERS = { k: "p", G: "s" };
 
+// Tschechisch schreibt alle Kürzel klein und kennzeichnet auch reine Intervalle: č5, v3, m3, zv4, zm5.
+const INTERVAL_CZECH_PREFIXES = { P: "č", M: "v", m: "m", A: "zv", d: "zm" };
+
 /**
  * Formats an interval symbol according to the user's interval notation preference
- * ('de' -> P / G / k, in Finnish P / s / p, 'intl' -> P / M / m).
+ * ('de' -> P / G / k, in Finnish P / s / p, in Czech č / v / m, 'intl' -> P / M / m).
  */
 function formatIntervalSymbol(keyOrSym) {
   const sym = String(keyOrSym || "");
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  if (useGerman && getAppLanguage() === "cs") {
+    return sym.replace(/^([PMmAd])(?=\d+$)/, (_m, quality) => INTERVAL_CZECH_PREFIXES[quality]);
+  }
   const national = useGerman ? INTERVAL_GERMAN_SYMBOLS[sym] : null;
   if (!national) return sym;
   return getAppLanguage() === "fi" ? INTERVAL_FINNISH_LETTERS[national[0]] + national.slice(1) : national;
