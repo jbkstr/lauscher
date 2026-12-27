@@ -233,10 +233,11 @@ const SUITES = {
     files: ["js/reminders.js"]
   },
   "android-widgets": {
-    title: "Android-Homescreen-Widgets (Snapshot, Themes, Datumswechsel, Bridge & Sitzungsschutz)",
+    title: "Android-Homescreen-Widgets (Snapshot, Themes, Datumswechsel, Bridge & Sitzungsschutz) & App-Rückkehr",
     files: [
       "js/android-widgets.js",
       "scripts/android/widgets/*.java",
+      "scripts/android/WebViewWakeGuard.java",
       "scripts/android/res/drawable/*.xml",
       "scripts/android/res/layout/*.xml",
       "scripts/android/res/xml/*.xml",
