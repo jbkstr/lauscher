@@ -90,6 +90,7 @@ module.exports = (t) => {
       assert.equal(progress.tabDictationLevel, v < 26 ? 1 : undefined);
       assert.equal(progress.prodEqMixDifficulty, v < 27 ? 1 : undefined);
       assert.equal(progress.prodBalanceDifficulty, v < 27 ? 1 : undefined);
+      assert.equal(progress.prodReverbDifficulty, v < 27 ? 1 : undefined);
       for (const key of ["auralPulseLevel", "auralFeatureLevel", "auralCadenceLevel", "singVoiceDifficulty"]) {
         assert.equal(progress[key], v < 17 ? 1 : undefined);
       }

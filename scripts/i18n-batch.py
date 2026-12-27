@@ -95,6 +95,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/studio-shared.js": "i18n/phrases-exercises.js",
     "js/studio-eq.js": "i18n/phrases-exercises.js",
     "js/studio-balance.js": "i18n/phrases-exercises.js",
+    "js/studio-reverb.js": "i18n/phrases-exercises.js",
     "js/why-sound.js": "i18n/phrases-exercises.js",
     "js/intonation.js": "i18n/phrases-exercises.js",
     "js/modulation.js": "i18n/phrases-exercises.js",

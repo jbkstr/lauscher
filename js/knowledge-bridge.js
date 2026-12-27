@@ -112,6 +112,7 @@ function getWhySoundKind(ex) {
   if (type === "prod-soundstage") return "pan";
   if (type === "prod-eq-mix") return "studio-eq";
   if (type === "prod-balance") return "studio-balance";
+  if (type === "prod-reverb") return "studio-reverb";
   if (type === "solfege") return "solfege";
   return null;
 }
@@ -146,7 +147,7 @@ function getWhySoundElementKey(ex, key) {
 function getWhySoundCategory(kind) {
   return {
     interval: "interval", chord: "chords", mode: "modes", cadence: "cadence", "cadence-ending": "cadence",
-    inversion: "chords", meter: "rhythm", groove: "rhythm", cell: "rhythm", frequency: "production", pan: "production", "studio-eq": "production", "studio-balance": "production", solfege: "solfege"
+    inversion: "chords", meter: "rhythm", groove: "rhythm", cell: "rhythm", frequency: "production", pan: "production", "studio-eq": "production", "studio-balance": "production", "studio-reverb": "production", solfege: "solfege"
   }[kind] || null;
 }
 
@@ -375,6 +376,7 @@ function buildWhySoundCard(kind, rawKey, ex) {
   if (kind === "pan") return buildWhySoundPanCard(key, ex);
   if (kind === "studio-eq") return buildWhySoundStudioEqCard(key, ex);
   if (kind === "studio-balance") return buildWhySoundStudioBalanceCard(key, ex);
+  if (kind === "studio-reverb") return buildWhySoundStudioReverbCard(key, ex);
   if (kind === "solfege") return buildWhySoundSolfegeCard(key, ex);
   return null;
 }

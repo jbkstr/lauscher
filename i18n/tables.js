@@ -900,6 +900,21 @@ registerColocatedTables({
       sv: "Volymbalans",
       el: "Ισορροπία έντασης"
     },
+    "prod-reverb": {
+      en: "Reverb Depth & Space",
+      fr: "Profondeur de réverbération",
+      es: "Profundidad de reverberación",
+      it: "Profondità di riverbero",
+      nl: "Galm & ruimtediepte",
+      no: "Romklang & dybde",
+      pl: "Głębia pogłosu i przestrzeń",
+      uk: "Глибина реверберації",
+      ur: "ریورب کی گہرائی اور فضا",
+      tr: "Reverb Derinliği ve Mekan",
+      ar: "عمق الصدى والمجال",
+      sv: "Reverbdjup & rum",
+      el: "Βάθος αντήχησης και χώρος"
+    },
     "modes-scale": {
       en: "Modes • Scale Recognition",
       fr: "Modes • Reconnaître la gamme",

@@ -450,6 +450,30 @@ module.exports = (t) => {
         async wrong() { sb.handleProdBalanceZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
+    if (type === "prod-reverb") {
+      if (ex.level === 4) {
+        return {
+          name: `${type}/tiefe-multi`,
+          async correct() {
+            ex.multiAssignments = {};
+            for (const tr of ex.targetTracks) ex.multiAssignments[tr.id] = tr.reverbKey;
+            sb.handleProdReverbMultiSubmit();
+          },
+          async wrong() {
+            ex.multiAssignments = {};
+            const keys = ex.targetTracks.map(tr => tr.reverbKey);
+            ex.targetTracks.forEach((tr, i) => { ex.multiAssignments[tr.id] = keys[(i + 1) % keys.length]; });
+            if (ex.targetTracks.every(tr => ex.multiAssignments[tr.id] === tr.reverbKey)) return false;
+            sb.handleProdReverbMultiSubmit();
+          },
+        };
+      }
+      return {
+        name: `${type}/tiefe`,
+        async correct() { sb.handleProdReverbChoiceAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleProdReverbChoiceAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
     if (ex.isTabKeyboard) {
       return {
         name: "tab/klaviatur",

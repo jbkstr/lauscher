@@ -2894,6 +2894,17 @@ function getChoiceItem(exType, choiceKey) {
       label: subText ? `${dbText} (${subText})` : dbText
     };
   }
+  if (exType === "prod-reverb" && typeof getProdReverbOptionShort === "function") {
+    const lvl = state?.currentExercise?.level || 1;
+    const short = getProdReverbOptionShort(choiceKey, lvl);
+    const sub = typeof getProdReverbOptionSub === "function" ? getProdReverbOptionSub(choiceKey, lvl) : "";
+    return {
+      key: String(choiceKey),
+      symbol: short,
+      short: sub || short,
+      label: sub && sub !== short ? `${short} (${sub})` : short
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }

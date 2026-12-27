@@ -1515,7 +1515,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "aural-pulse": "type-tap",
     "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
   },
-  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders" },
+  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders", "prod-reverb": "type-reverb" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
     "notation-treble": "type-clef-treble", "notation-bass": "type-clef-bass",
@@ -3856,6 +3856,37 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
           <span class="node-sub">${tr("2 Instrumente gleichzeitig live einpegeln", "Balance 2 instruments live simultaneously")}</span>
         </button>
       `
+    },
+    {
+      id: "prod-reverb",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Halltiefe & Raum", "Reverb Depth & Space"),
+      plainTitle: tr("Halltiefe & Raum", "Reverb Depth & Space"),
+      desc: tr("Höre die dritte Dimension im Mix: wie nah oder tief ein Instrument im Raum steht und wie groß die Hallfahne klingt", "Hear the third dimension in a mix: how close or far back an instrument sits and how large the room sounds"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="1">
+          <div class="node-circle circle-peach node-circle-compact">3× Tief</div>
+          <span class="node-title">${tr("Stufe 1: 3 Tiefen-Ebenen", "Level 1: 3 Depth Layers")}</span>
+          <span class="node-sub">${tr("Vorn (trocken) · Mitte · Hinten im Mix", "Close (dry) · Mid · Far back in mix")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="2">
+          <div class="node-circle circle-peach node-circle-compact">5× Tief</div>
+          <span class="node-title">${tr("Stufe 2: 5 Tiefen-Stufen", "Level 2: 5 Depth Steps")}</span>
+          <span class="node-sub">${tr("Feine Staffelung von Trocken bis Weit hinten", "Fine depth staging from Dry to Far Back")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="3">
+          <div class="node-circle circle-peach node-circle-compact">Raum</div>
+          <span class="node-title">${tr("Stufe 3: Raumgröße", "Level 3: Room Size")}</span>
+          <span class="node-sub">${tr("Trocken · Kleiner Raum · Platte · Großer Saal", "Dry · Small Room · Plate · Concert Hall")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="4">
+          <div class="node-circle circle-peach node-circle-compact">3× Mix</div>
+          <span class="node-title">${tr("Stufe 4: Tiefen-Bühne", "Level 4: Depth Stage")}</span>
+          <span class="node-sub">${tr("3 Instrumente nach Tiefe staffeln", "Arrange 3 instruments by depth")}</span>
+        </button>
+      `
     }
   ];
 
@@ -4639,6 +4670,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("production", "prod-soundstage", "prod-soundstage", [1, 2, 3, 4]);
   pushLevels("production", "prod-eq-mix", "prod-eq-mix", [1, 2, 3, 4]);
   pushLevels("production", "prod-balance", "prod-balance", [1, 2, 3, 4]);
+  pushLevels("production", "prod-reverb", "prod-reverb", [1, 2, 3, 4]);
 
   return seqs;
 }

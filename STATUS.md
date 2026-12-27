@@ -19,8 +19,8 @@
 ## Gerade in Arbeit
 
 - **Studio-Übungen auf Band-Loops** (Zweig `studio_exercises_soundstage`, Gemini): 5-Etappen-Plan (`prod-eq-mix`, `prod-balance` inkl. 2-Spur-Fader, `prod-reverb`, `prod-comp`, eigene Prüfungen; Lernpfad später).
-  - Fertig: Etappe 1 (Studio-Mix-DSP-Engine, `js/studio-shared.js`), Etappe 2 (`prod-eq-mix`, 4 Stufen, EQ-SVG, Live-A/B), Etappe 3 (`prod-balance`, 4 Stufen inkl. 1-/2-Spur-Live-Fader, Kanalzug-SVG, Warum?, Tutorial, A11y).
-  - Fehlt: Etappe 4 (`prod-reverb`), Etappe 5 (`prod-comp`, Prüfungen, Wissen, Abschluss-A11y).
+  - Fertig: Etappe 1–4 (DSP-Engine + `js/studio-shared.js`, `prod-eq-mix`, `prod-balance` inkl. Fader-Abstand-Feinschliff, `prod-reverb` mit Tiefenstaffelung, Raumgröße & 3-Spur-Tiefen-Bühne).
+  - Fehlt: Etappe 5 (`prod-comp`, Prüfungen `prod_l5`/`prod_l6`, Produktions-Guide & Meilenstein, Abschluss-A11y).
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

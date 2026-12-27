@@ -394,6 +394,39 @@ function buildWhySoundStudioBalanceCard(key, ex) {
   };
 }
 
+function getStudioReverbWhyText(key, level = 1) {
+  if (Number(level) === 3) {
+    switch (key) {
+      case "dry":   return tr("Trocken (ohne Hall): Jeder Ton bricht sauber ab, sobald er endet – maximale Direktheit.", "Dry (no reverb): Every note ends cleanly with no lingering tail — maximum immediacy.");
+      case "room":  return tr("Kleiner Raum (~0,4 s): Kurze, warme Reflexionen geben Körper, ohne eine lange Fahne nachzuziehen.", "Small room (~0.4 s): Short, warm reflections add body without a long lingering tail.");
+      case "plate": return tr("Studio-Platte (~1,1 s): Dichter, heller Nachhall, der sich weich um das Instrument legt.", "Studio plate (~1.1 s): Dense, bright reverb that wraps smoothly around the instrument.");
+      case "hall":  return tr("Großer Saal (~2,1 s): Weite, lange Hallfahne, die deutlich in die Pausen hineinträgt.", "Concert hall (~2.1 s): Wide, long reverb tail that carries well into the gaps.");
+      default:      return "";
+    }
+  }
+  switch (key) {
+    case "close":
+    case "dry":  return tr("Direktes Signal ohne Hall: Das Instrument wirkt zum Greifen nah ganz vorn im Mix.", "Direct signal without reverb: the instrument feels close enough to touch right up front.");
+    case "near": return tr("Dezenter Raumanteil: Das Instrument steht weit vorn, hat aber eine leichte natürliche Umgebung.", "Subtle room touch: the instrument stays up front with just a hint of natural space.");
+    case "mid":  return tr("Ausgewogener Raum: Direktklang und Hall sind im Gleichgewicht – das Instrument sitzt mitten auf der Bühne.", "Balanced space: direct sound and reverb sit in equilibrium — right in the middle of the stage.");
+    case "deep": return tr("Deutlicher Hallanteil bei weicherem Direktsignal: Das Instrument rückt tief in den Hintergrund.", "Generous reverb with a softer direct signal: the instrument steps deep into the background.");
+    case "far":  return tr("Viel Hall, gedämpfte Höhen und leiseres Direktsignal: Das Instrument schwebt weit hinten im Raum.", "Lush reverb, softer highs, and lower direct level: the instrument floats far back in the room.");
+    default:     return "";
+  }
+}
+
+function buildWhySoundStudioReverbCard(key, ex) {
+  const lvl = ex?.level || 1;
+  const trackId = ex?.whySoundPick?.trackId || ex?.targetInstrumentId;
+  const instName = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(trackId) : "";
+  const lbl = typeof getProdReverbOptionShort === "function" ? getProdReverbOptionShort(key, lvl) : String(key || "");
+  return {
+    title: `${escapeHtml(instName)} · ${escapeHtml(lbl)}`,
+    body: renderWhySoundText(getStudioReverbWhyText(key, lvl)),
+    hasExample: true
+  };
+}
+
 // ---------- Solfège ----------
 
 function getWhySoundSolfegeStep(key, ex) {
@@ -511,6 +544,19 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
       ? tf("Unterschied: {diff} – das Ziel liegt lauter als deine Wahl.", "Difference: {diff} — the target is louder than your pick.", { diff: diffStr })
       : tf("Unterschied: {diff} – das Ziel liegt leiser als deine Wahl.", "Difference: {diff} — the target is quieter than your pick.", { diff: diffStr });
   }
+  if (kind === "studio-reverb" && typeof getProdReverbOptionDef === "function") {
+    const lvl = ex?.level || 1;
+    const tDef = getProdReverbOptionDef(targetKey, lvl);
+    const cDef = getProdReverbOptionDef(chosenKey, lvl);
+    if (lvl === 3) {
+      return (tDef.decaySec || 0) > (cDef.decaySec || 0)
+        ? tr("Die gesuchte Hallfahne klingt deutlich länger nach als deine Wahl.", "The target reverb tail decays noticeably longer than your pick.")
+        : tr("Die gesuchte Hallfahne klingt kürzer und trockener ab als deine Wahl.", "The target reverb tail decays shorter and drier than your pick.");
+    }
+    return (tDef.depth || 0) > (cDef.depth || 0)
+      ? tr("Das Ziel steht weiter hinten im Raum (mehr Hall) als deine Wahl.", "The target sits further back in the room (more reverb) than your pick.")
+      : tr("Das Ziel steht weiter vorn (trockener) als deine Wahl.", "The target sits closer up front (drier) than your pick.");
+  }
   if (kind === "solfege") {
     const target = getWhySoundSolfegeStep(targetKey, ex);
     const chosen = getWhySoundSolfegeStep(chosenKey, ex);
@@ -592,6 +638,13 @@ function playWhySoundExample(kind, ex, key) {
     const z = typeof getProdBalanceZoneDef === "function" ? getProdBalanceZoneDef(key, ex.level || 2) : { db: Number(key) || 0 };
     audioEngine.playStudioMix(ex.arrangement, {
       ...buildProdBalanceMixOptions(ex, { [trackId]: z.db }),
+      bypassed: false
+    });
+  } else if (kind === "studio-reverb" && ex?.arrangement && typeof buildProdReverbMixOptions === "function") {
+    const trackId = ex.whySoundPick?.trackId || ex.targetInstrumentId;
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdReverbMixOptions(ex, { [trackId]: key }),
+      soloTrackId: trackId,
       bypassed: false
     });
   } else if (kind === "solfege") {

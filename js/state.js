@@ -543,6 +543,12 @@ class AppState {
       const lbl = typeof getProdBalanceLevelLabel === "function" ? getProdBalanceLevelLabel(lvl) : "";
       return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
     }
+    if (this.settings.mode === "prod-reverb") {
+      const lvl = this.settings.prodReverbDifficulty || 1;
+      const prefix = includeCategory ? tr("Produktion: Halltiefe & Raum", "Production: Reverb Depth & Space") : tr("Halltiefe & Raum", "Reverb Depth & Space");
+      const lbl = typeof getProdReverbLevelLabel === "function" ? getProdReverbLevelLabel(lvl) : "";
+      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+    }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Tonleitern", "Modes: Scales") : tr("Tonleitern", "Scales");

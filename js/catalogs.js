@@ -320,6 +320,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "prod-reverb": Object.freeze({
+    label: "Halltiefe & Raum", category: "production", kind: "mix",
+    levelSettingKey: "prodReverbDifficulty", practiceNodeLevelKey: "prodReverbDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "modes-scale": Object.freeze({
     label: "Modi • Tonleitern erkennen", category: "modes", kind: "mix",
     levelSettingKey: "modesScaleDifficulty", practiceNodeLevelKey: "modesScaleDifficulty",
@@ -2539,7 +2545,7 @@ function migrateUserProfileSchema(raw, options = {}) {
   }
   if (version < 27) {
     if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
-      out.practice = { prodEqMixDifficulty: 1, prodBalanceDifficulty: 1, ...out.practice };
+      out.practice = { prodEqMixDifficulty: 1, prodBalanceDifficulty: 1, prodReverbDifficulty: 1, ...out.practice };
     }
     version = 27;
   }

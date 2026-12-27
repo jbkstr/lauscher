@@ -58,6 +58,7 @@ function getLocalizedExamModeName(mode) {
     "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
     "prod-eq-mix": tr("EQ im Band-Mix", "EQ in Band Mix"),
     "prod-balance": tr("Lautstärke-Balance", "Volume Balance"),
+    "prod-reverb": tr("Halltiefe & Raum", "Reverb Depth & Space"),
     "notation-treble": tr("Violinschlüssel", "Treble Clef"),
     "notation-bass": tr("Bassschlüssel", "Bass Clef"),
     "notation-tenor": getLocalizedNotationClefName("tenor"),
@@ -1724,6 +1725,17 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
     return {
       type: "prod-balance",
       arrangement: ex.arrangement,
+      targetTracks: ex.targetTracks,
+      targetInstrumentId: ex.targetInstrumentId,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-reverb") {
+    return {
+      type: "prod-reverb",
+      arrangement: ex.arrangement,
+      level: ex.level,
       targetTracks: ex.targetTracks,
       targetInstrumentId: ex.targetInstrumentId,
       chosenKey: chosenKey,

@@ -437,4 +437,89 @@ module.exports = (t) => {
       sb.document.getElementById = prevGetById;
     }
   });
+
+  t.test("prod-reverb: alle 4 Stufen, Raum- & Hallfahnen-SVG, 3-Instrumenten-Tiefenstaffelung, Warum? & Tutorial", { tier: "standard" }, () => {
+    const prevMode = appState.settings.mode;
+    const prevLvl = appState.settings.prodReverbDifficulty;
+    const prevEx = appState.currentExercise;
+    const prevExam = appState.exam;
+    const prevView = appState.currentView;
+    const prevGetById = sb.document.getElementById;
+    const stubs = {
+      centralStageCard: t.createStubElement(),
+      stageSubtext: t.createStubElement(),
+      stageMainText: t.createStubElement(),
+      stageFunctionText: t.createStubElement(),
+      stageBurstLayer: t.createStubElement(),
+      stageSoundstageVisual: t.createStubElement(),
+      feedbackContainer: t.createStubElement(),
+      soundstageControlWrap: t.createStubElement(),
+      tonicRefBtn: t.createStubElement(),
+      tonicRefLabel: t.createStubElement(),
+      studioRevMultiSubmitBtn: t.createStubElement()
+    };
+    sb.document.getElementById = (id) => stubs[id] || prevGetById.call(sb.document, id);
+    try {
+      appState.exam = { active: false };
+      appState.currentView = "exercise";
+
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        appState.setProdLevel("prod-reverb", lvl);
+        sb.generateProdReverbExercise();
+        const ex = appState.currentExercise;
+        assert.equal(ex.type, "prod-reverb");
+        assert.equal(ex.level, lvl);
+        assert.ok(ex.arrangement && ex.arrangement.tracks.length >= 5);
+
+        if (lvl === 1) assert.equal(ex.choices.length, 3);
+        if (lvl === 2) assert.equal(ex.choices.length, 5);
+        if (lvl === 3) {
+          assert.equal(ex.choices.length, 4);
+          assert.ok(ex.arrangement.tracks.every(tr => tr.reverbSend === 0.02), "Stufe 3 hält Begleitspuren trocken");
+        }
+        if (lvl === 4) {
+          assert.equal(ex.targetTracks.length, 3);
+          const keys = new Set(ex.targetTracks.map(tr => tr.reverbKey));
+          assert.equal(keys.size, 3, "Stufe 4 verteilt alle 3 Tiefen-Ebenen eindeutig");
+        }
+
+        const svgBefore = sb.buildProdReverbVisualSVG(ex);
+        assert.ok(svgBefore.includes("studio-rev-svg"), `Reverb-SVG Stufe ${lvl}`);
+        ex.solved = true;
+        const svgSolved = sb.buildProdReverbVisualSVG(ex);
+        assert.ok(svgSolved.includes("studio-rev-svg"));
+        ex.solved = false;
+        assert.equal(sb.getTutorialGroupId(ex), "studio-reverb");
+      }
+
+      // Stufe 4: 3-Instrumenten-Tiefenstaffelung mit Teil-Feedback
+      appState.setProdLevel("prod-reverb", 4);
+      sb.generateProdReverbExercise();
+      const ex4 = appState.currentExercise;
+      const [a, b, c] = ex4.targetTracks;
+      ex4.multiAssignments = { [a.id]: a.reverbKey, [b.id]: c.reverbKey, [c.id]: b.reverbKey };
+      sb.handleProdReverbMultiSubmit();
+      assert.equal(ex4.solved, undefined);
+      assert.equal(ex4.multiEval[a.id], "ok");
+      assert.equal(ex4.multiEval[b.id], "wrong");
+      assert.equal(ex4.multiEval[c.id], "wrong");
+
+      // Korrigieren → gelöst!
+      ex4.multiAssignments = { [a.id]: a.reverbKey, [b.id]: b.reverbKey, [c.id]: c.reverbKey };
+      sb.handleProdReverbMultiSubmit();
+      assert.equal(ex4.solved, true);
+
+      // Warum-Karte für studio-reverb
+      assert.equal(sb.getWhySoundKind(ex4), "studio-reverb");
+      const card = sb.buildWhySoundCard("studio-reverb", "far", ex4);
+      assert.ok(card && card.hasExample === true && card.title.length > 0);
+    } finally {
+      appState.settings.mode = prevMode;
+      appState.settings.prodReverbDifficulty = prevLvl;
+      appState.currentExercise = prevEx;
+      appState.exam = prevExam;
+      appState.currentView = prevView;
+      sb.document.getElementById = prevGetById;
+    }
+  });
 };
