@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-57e6c6e5e88b";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-7202078b5bd5";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -189,7 +189,7 @@ const PRECACHE_KEYS = {
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
   "./js/icons.js": "./js/icons.js?h=478bd4dc030d",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
-  "./audio.js": "./audio.js?h=2327409416c2",
+  "./audio.js": "./audio.js?h=10769d7231a1",
   "./i18n.js": "./i18n.js?h=d3af45f2a9cd",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=85b195727d8b",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=e19ce7938529",
@@ -269,7 +269,7 @@ const PRECACHE_KEYS = {
   "./js/studio-shared.js": "./js/studio-shared.js?h=905080eef874",
   "./js/studio-eq.js": "./js/studio-eq.js?h=54896d004d67",
   "./js/studio-balance.js": "./js/studio-balance.js?h=8f56bef92000",
-  "./js/studio-reverb.js": "./js/studio-reverb.js?h=6821d1ccd1f2",
+  "./js/studio-reverb.js": "./js/studio-reverb.js?h=e5a9f5c90c12",
   "./js/studio-comp.js": "./js/studio-comp.js?h=9ed17720aba1",
   "./js/midi.js": "./js/midi.js?h=b93a8eef583e",
   "./js/midi-play.js": "./js/midi-play.js?h=f1b534f9ae58",

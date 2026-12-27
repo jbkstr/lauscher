@@ -9,23 +9,23 @@
  */
 
 const STUDIO_REVERB_DEPTH_3 = Object.freeze([
-  Object.freeze({ key: "close", depth: 0.08, space: "plate", wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "mid",   depth: 0.50, space: "plate", wet: 0.78, dry: 0.78, preDelaySec: 0.022, airShelfDb: -1.5 }),
-  Object.freeze({ key: "far",   depth: 0.92, space: "hall",  wet: 1.85, dry: 0.34, preDelaySec: 0.004, airShelfDb: -5.0 })
+  Object.freeze({ key: "close", depth: 0.08, space: "plate", wet: 0.00, dry: 1.04, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "mid",   depth: 0.50, space: "plate", wet: 0.65, dry: 0.84, preDelaySec: 0.020, airShelfDb: -1.0 }),
+  Object.freeze({ key: "far",   depth: 0.92, space: "hall",  wet: 1.18, dry: 0.48, preDelaySec: 0.006, airShelfDb: -3.2 })
 ]);
 
 const STUDIO_REVERB_DEPTH_4 = Object.freeze([
-  Object.freeze({ key: "dry",  depth: 0.06, space: "room",  wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "near", depth: 0.34, space: "room",  wet: 0.55, dry: 0.90, preDelaySec: 0.020, airShelfDb: -0.5 }),
-  Object.freeze({ key: "deep", depth: 0.66, space: "plate", wet: 1.15, dry: 0.62, preDelaySec: 0.012, airShelfDb: -2.5 }),
-  Object.freeze({ key: "far",  depth: 0.94, space: "hall",  wet: 2.05, dry: 0.28, preDelaySec: 0.003, airShelfDb: -5.5 })
+  Object.freeze({ key: "dry",  depth: 0.06, space: "room",  wet: 0.00, dry: 1.04, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "near", depth: 0.34, space: "room",  wet: 0.45, dry: 0.94, preDelaySec: 0.014, airShelfDb: 0.0 }),
+  Object.freeze({ key: "deep", depth: 0.66, space: "plate", wet: 0.92, dry: 0.68, preDelaySec: 0.012, airShelfDb: -2.0 }),
+  Object.freeze({ key: "far",  depth: 0.94, space: "hall",  wet: 1.28, dry: 0.44, preDelaySec: 0.005, airShelfDb: -3.5 })
 ]);
 
 const STUDIO_REVERB_SPACES_4 = Object.freeze([
-  Object.freeze({ key: "dry",   decaySec: 0.00, space: "room",  wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "room",  decaySec: 0.32, space: "room",  wet: 1.35, dry: 0.80, preDelaySec: 0.006, airShelfDb: -1.0 }),
-  Object.freeze({ key: "plate", decaySec: 1.20, space: "plate", wet: 1.30, dry: 0.72, preDelaySec: 0.022, airShelfDb: 0.0 }),
-  Object.freeze({ key: "hall",  decaySec: 2.85, space: "hall",  wet: 1.75, dry: 0.54, preDelaySec: 0.026, airShelfDb: -2.0 })
+  Object.freeze({ key: "dry",   decaySec: 0.00, space: "room",  wet: 0.00, dry: 1.04, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "room",  decaySec: 0.32, space: "room",  wet: 0.72, dry: 0.94, preDelaySec: 0.008, airShelfDb: 0.0 }),
+  Object.freeze({ key: "plate", decaySec: 1.20, space: "plate", wet: 0.95, dry: 0.80, preDelaySec: 0.022, airShelfDb: 0.0 }),
+  Object.freeze({ key: "hall",  decaySec: 2.85, space: "hall",  wet: 1.20, dry: 0.66, preDelaySec: 0.026, airShelfDb: -1.5 })
 ]);
 
 function getProdReverbLevelLabel(level) {

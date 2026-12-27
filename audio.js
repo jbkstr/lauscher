@@ -5284,7 +5284,7 @@ class AudioEngine {
     headroomGain.connect(this.masterGain);
 
     // 2. Session-eigene Hall-Convolver je genutztem Raum (cachen nur die IR-Puffer)
-    const studioReverbReturns = { room: 1.35, plate: 1.65, hall: 2.15 };
+    const studioReverbReturns = { room: 1.15, plate: 1.45, hall: 1.75 };
     const sessionReverbInputs = Object.create(null);
     const getSessionReverbInput = (spaceKey) => {
       const key = ["room", "plate", "hall"].includes(spaceKey) ? spaceKey : defaultReverbSpace;
