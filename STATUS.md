@@ -20,6 +20,8 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
+- Claude 1 · `claude/project-thread-lbtddy` · Finnisch: Sprachprofil und 128 Begriffe im Glossar sind angelegt. Offen sind App-Texte, Wissen, Einbau und Tests.
+
 ## Offen am Mac
 
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
