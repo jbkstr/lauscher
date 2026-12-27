@@ -14,4 +14,8 @@
     <color name="lauscher_widget_lilac_strong">#CABEFF</color>
     <color name="lauscher_widget_peach_soft">#3E2C24</color>
     <color name="lauscher_widget_peach_strong">#FFC099</color>
+    <color name="lauscher_widget_cal_lvl1">#2A4438</color>
+    <color name="lauscher_widget_cal_lvl2">#3E6B55</color>
+    <color name="lauscher_widget_cal_lvl3">#8FD7B0</color>
+    <color name="lauscher_widget_exam_dot">#FFC099</color>
 </resources>

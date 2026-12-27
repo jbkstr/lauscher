@@ -8,8 +8,10 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -112,6 +114,49 @@ public final class WidgetSnapshotStore {
         String end = overview.optString("weekEndDay", "");
         if (start.length() != 10 || end.length() != 10) return false;
         return todayKey.compareTo(start) >= 0 && todayKey.compareTo(end) <= 0;
+    }
+
+    /** Wandelt YYYY-MM-DD DST-sicher in eine fortlaufende UTC-Tageszahl um (-1 bei ungültigem Schlüssel). */
+    public static long parseDayKeyToUtcDay(String dayKey) {
+        if (dayKey == null || dayKey.length() != 10 || dayKey.charAt(4) != '-' || dayKey.charAt(7) != '-') {
+            return -1L;
+        }
+        try {
+            int year = Integer.parseInt(dayKey.substring(0, 4));
+            int month = Integer.parseInt(dayKey.substring(5, 7));
+            int day = Integer.parseInt(dayKey.substring(8, 10));
+            if (month < 1 || month > 12 || day < 1 || day > 31) return -1L;
+            Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+            cal.clear();
+            cal.set(year, month - 1, day, 0, 0, 0);
+            return cal.getTimeInMillis() / 86_400_000L;
+        } catch (NumberFormatException err) {
+            return -1L;
+        }
+    }
+
+    /** Tagesabstand toDayKey - fromDayKey (Integer.MIN_VALUE bei ungültigen Schlüsseln). */
+    public static int getDayOffset(String fromDayKey, String toDayKey) {
+        long from = parseDayKeyToUtcDay(fromDayKey);
+        long to = parseDayKeyToUtcDay(toDayKey);
+        if (from < 0L || to < 0L) return Integer.MIN_VALUE;
+        return (int) (to - from);
+    }
+
+    /**
+     * Liefert den 0-basierten Index (0..6) des heutigen Wochentags relativ zum Wochenstart (firstWeekday).
+     * Funktioniert sowohl innerhalb der Snapshot-Woche als auch nach einem Wochenwechsel ohne App-Start.
+     */
+    public static int getTodayIndexInWeek(JSONObject overview, String todayKey) {
+        if (overview != null && isWithinSnapshotWeek(overview, todayKey)) {
+            int offset = getDayOffset(overview.optString("weekStartDay", ""), todayKey);
+            if (offset >= 0 && offset <= 6) return offset;
+        }
+        int firstWeekday = overview != null ? overview.optInt("firstWeekday", 1) : 1;
+        if (firstWeekday < 0 || firstWeekday > 6) firstWeekday = 1;
+        Calendar now = Calendar.getInstance();
+        int jsDay = (now.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY + 7) % 7; // 0 = Sonntag … 6 = Samstag
+        return (jsDay - firstWeekday + 7) % 7;
     }
 
     /** Ermittelt, ob das Widget dunkel dargestellt werden soll (Theme-Vorgabe oder System-Nachtmodus). */

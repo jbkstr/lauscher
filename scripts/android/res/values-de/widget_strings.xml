@@ -14,4 +14,14 @@
     <string name="lauscher_widget_path_desc">Zeigt deinen aktiven Lernpfad samt Fortschritt und führt direkt dorthin.</string>
     <string name="lauscher_widget_path_title_default">Lernpfad wählen</string>
     <string name="lauscher_widget_path_sub_default">Geführte Wege zu einem Ziel – in Etappen.</string>
+
+    <string name="lauscher_widget_home_label">Startseite (Kombi)</string>
+    <string name="lauscher_widget_home_desc">Weiterüben, Lernpfad, Tagesrunde und Gerade knifflig gemeinsam in einer Karte.</string>
+    <string name="lauscher_widget_tricky_context_default">Gerade knifflig</string>
+    <string name="lauscher_widget_tricky_action_default">Vergleichen</string>
+
+    <string name="lauscher_widget_overview_label">Übe-Übersicht</string>
+    <string name="lauscher_widget_overview_desc">Wochenziel und deine letzten Übungstage auf einen Blick.</string>
+    <string name="lauscher_widget_overview_title_default">Dein Übe-Überblick</string>
+    <string name="lauscher_widget_overview_sub_default">Tippen, um deine Übersicht in Lauscher zu öffnen.</string>
 </resources>

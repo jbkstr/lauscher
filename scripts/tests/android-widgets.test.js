@@ -302,24 +302,37 @@ module.exports = (t) => {
     assert.ok(syncSrc.includes("LauscherWidgetsPlugin.dispatchFromIntent("));
     assert.ok(syncSrc.includes("LAUSCHER_TEXT_ZOOM_LOCK v2"));
     assert.ok(syncSrc.includes('WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"'));
-    assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v1"));
+    assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v2"));
+    assert.ok(storeSrc.includes("parseDayKeyToUtcDay("));
+    assert.ok(storeSrc.includes("getDayOffset("));
+    assert.ok(storeSrc.includes("getTodayIndexInWeek("));
   });
 
-  t.test("Phase-2-Widgets: Provider, Renderer, Layouts, Drawables, RTL & Ressourcen-Referenzen sind vollständig", { tier: "fast" }, () => {
+  t.test("Alle 5 Android-Widgets: Provider, Renderer, Layouts, Drawables, R.*-Referenzen, RTL & A11y", { tier: "fast" }, () => {
     const root = path.resolve(__dirname, "..", "..");
     const widgetsDir = path.join(root, "scripts", "android", "widgets");
     const resDir = path.join(root, "scripts", "android", "res");
     const syncSrc = fs.readFileSync(path.join(root, "scripts", "sync-android.sh"), "utf8");
 
     const rendererSrc = fs.readFileSync(path.join(widgetsDir, "WidgetRenderer.java"), "utf8");
-    assert.ok(rendererSrc.includes("renderContinueWidget("));
-    assert.ok(rendererSrc.includes("renderDailyRoundWidget("));
-    assert.ok(rendererSrc.includes("renderPathWidget("));
-    assert.ok(rendererSrc.includes("createTargetPendingIntent("));
-    assert.ok(rendererSrc.includes("createProgressBarBitmap("));
-    assert.ok(rendererSrc.includes("handleDateChangeBroadcast("));
+    for (const fn of [
+      "renderContinueWidget(",
+      "renderDailyRoundWidget(",
+      "renderPathWidget(",
+      "renderHomeWidget(",
+      "renderOverviewWidget(",
+      "createTargetPendingIntent(",
+      "createProgressBarBitmap(",
+      "createWeeklyStripBitmap(",
+      "createCalendarGridBitmap(",
+      "handleDateChangeBroadcast("
+    ]) {
+      assert.ok(rendererSrc.includes(fn), `WidgetRenderer.java fehlt ${fn}`);
+    }
 
     const providers = [
+      { cls: "LauscherHomeWidgetProvider", xml: "widget_info_home", label: "lauscher_widget_home_label" },
+      { cls: "LauscherOverviewWidgetProvider", xml: "widget_info_overview", label: "lauscher_widget_overview_label" },
       { cls: "LauscherContinueWidgetProvider", xml: "widget_info_continue", label: "lauscher_widget_continue_label" },
       { cls: "LauscherDailyRoundWidgetProvider", xml: "widget_info_daily_round", label: "lauscher_widget_daily_round_label" },
       { cls: "LauscherPathWidgetProvider", xml: "widget_info_path", label: "lauscher_widget_path_label" }
@@ -357,14 +370,21 @@ module.exports = (t) => {
 
     // Alle Layouts & Provider-Infos auf gültige Referenzen, RemoteViews-Typen, RTL & A11y prüfen
     const xmlFiles = [];
+    const layoutIds = new Set();
     for (const sub of fs.readdirSync(resDir)) {
       const subPath = path.join(resDir, sub);
       if (!fs.statSync(subPath).isDirectory()) continue;
       for (const f of fs.readdirSync(subPath)) {
-        if (f.endsWith(".xml")) xmlFiles.push({ sub, name: f, content: fs.readFileSync(path.join(subPath, f), "utf8") });
+        if (f.endsWith(".xml")) {
+          const content = fs.readFileSync(path.join(subPath, f), "utf8");
+          xmlFiles.push({ sub, name: f, content });
+          if (sub === "layout") {
+            for (const m of content.matchAll(/@\+id\/([a-zA-Z0-9_]+)/g)) layoutIds.add(m[1]);
+          }
+        }
       }
     }
-    assert.ok(xmlFiles.length >= 18, `Erwartet >= 18 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
+    assert.ok(xmlFiles.length >= 28, `Erwartet >= 28 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
 
     for (const f of xmlFiles) {
       assert.ok(f.content.startsWith("<?xml version=\"1.0\" encoding=\"utf-8\"?>"), `${f.sub}/${f.name} fehlt XML-Kopf`);
@@ -384,6 +404,15 @@ module.exports = (t) => {
           assert.ok(tag.includes('android:importantForAccessibility="no"'), `${f.sub}/${f.name}: ImageView ohne importantForAccessibility="no"`);
         }
       }
+    }
+
+    // Alle R.id.*, R.layout.*, R.color.*, R.string.* in WidgetRenderer.java gegen echte XML-Ressourcen prüfen
+    for (const m of rendererSrc.matchAll(/\bR\.(id|layout|color|string)\.([a-zA-Z0-9_]+)/g)) {
+      const [, kind, ref] = m;
+      if (kind === "id") assert.ok(layoutIds.has(ref), `WidgetRenderer.java: unbekannte R.id.${ref}`);
+      if (kind === "layout") assert.ok(layouts.has(ref), `WidgetRenderer.java: unbekanntes R.layout.${ref}`);
+      if (kind === "color") assert.ok(colorNames.has(ref), `WidgetRenderer.java: unbekannte R.color.${ref}`);
+      if (kind === "string") assert.ok(stringNames.has(ref), `WidgetRenderer.java: unbekannter R.string.${ref}`);
     }
   });
 };

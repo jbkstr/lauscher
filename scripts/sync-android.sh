@@ -430,9 +430,37 @@ PYEOF
 import re, sys
 path = sys.argv[1]
 s = open(path, encoding="utf-8").read()
-marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v1 -->"
+marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v2 -->"
 marker_end = "<!-- LAUSCHER_WIDGET_RECEIVERS_END -->"
 block = f"""        {marker_begin}
+        <receiver
+            android:name=".LauscherHomeWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_home_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_home" />
+        </receiver>
+        <receiver
+            android:name=".LauscherOverviewWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_overview_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_overview" />
+        </receiver>
         <receiver
             android:name=".LauscherContinueWidgetProvider"
             android:exported="true"
