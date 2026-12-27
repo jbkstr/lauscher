@@ -9,30 +9,29 @@
  */
 
 const STUDIO_REVERB_DEPTH_3 = Object.freeze([
-  Object.freeze({ key: "close", depth: 0.08, space: "plate", wet: 0.00, dry: 1.00, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "mid",   depth: 0.50, space: "plate", wet: 0.44, dry: 0.84, preDelaySec: 0.018, airShelfDb: -0.5 }),
-  Object.freeze({ key: "far",   depth: 0.92, space: "plate", wet: 0.94, dry: 0.58, preDelaySec: 0.005, airShelfDb: -2.0 })
+  Object.freeze({ key: "close", depth: 0.08, space: "plate", wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "mid",   depth: 0.50, space: "plate", wet: 0.78, dry: 0.78, preDelaySec: 0.022, airShelfDb: -1.5 }),
+  Object.freeze({ key: "far",   depth: 0.92, space: "hall",  wet: 1.85, dry: 0.34, preDelaySec: 0.004, airShelfDb: -5.0 })
 ]);
 
-const STUDIO_REVERB_DEPTH_5 = Object.freeze([
-  Object.freeze({ key: "dry",  depth: 0.06, space: "plate", wet: 0.00, dry: 1.00, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "near", depth: 0.28, space: "plate", wet: 0.22, dry: 0.93, preDelaySec: 0.022, airShelfDb: 0.0 }),
-  Object.freeze({ key: "mid",  depth: 0.50, space: "plate", wet: 0.46, dry: 0.82, preDelaySec: 0.016, airShelfDb: -0.6 }),
-  Object.freeze({ key: "deep", depth: 0.72, space: "plate", wet: 0.74, dry: 0.69, preDelaySec: 0.010, airShelfDb: -1.3 }),
-  Object.freeze({ key: "far",  depth: 0.94, space: "plate", wet: 1.02, dry: 0.55, preDelaySec: 0.004, airShelfDb: -2.2 })
+const STUDIO_REVERB_DEPTH_4 = Object.freeze([
+  Object.freeze({ key: "dry",  depth: 0.06, space: "room",  wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "near", depth: 0.34, space: "room",  wet: 0.55, dry: 0.90, preDelaySec: 0.020, airShelfDb: -0.5 }),
+  Object.freeze({ key: "deep", depth: 0.66, space: "plate", wet: 1.15, dry: 0.62, preDelaySec: 0.012, airShelfDb: -2.5 }),
+  Object.freeze({ key: "far",  depth: 0.94, space: "hall",  wet: 2.05, dry: 0.28, preDelaySec: 0.003, airShelfDb: -5.5 })
 ]);
 
 const STUDIO_REVERB_SPACES_4 = Object.freeze([
-  Object.freeze({ key: "dry",   decaySec: 0.00, space: "room",  wet: 0.00, dry: 1.00, preDelaySec: 0.000, airShelfDb: 0.0 }),
-  Object.freeze({ key: "room",  decaySec: 0.36, space: "room",  wet: 0.72, dry: 0.84, preDelaySec: 0.008, airShelfDb: -0.5 }),
-  Object.freeze({ key: "plate", decaySec: 1.10, space: "plate", wet: 0.64, dry: 0.80, preDelaySec: 0.018, airShelfDb: 0.0 }),
-  Object.freeze({ key: "hall",  decaySec: 2.15, space: "hall",  wet: 0.78, dry: 0.72, preDelaySec: 0.024, airShelfDb: -1.2 })
+  Object.freeze({ key: "dry",   decaySec: 0.00, space: "room",  wet: 0.00, dry: 1.06, preDelaySec: 0.000, airShelfDb: 0.0 }),
+  Object.freeze({ key: "room",  decaySec: 0.32, space: "room",  wet: 1.35, dry: 0.80, preDelaySec: 0.006, airShelfDb: -1.0 }),
+  Object.freeze({ key: "plate", decaySec: 1.20, space: "plate", wet: 1.30, dry: 0.72, preDelaySec: 0.022, airShelfDb: 0.0 }),
+  Object.freeze({ key: "hall",  decaySec: 2.85, space: "hall",  wet: 1.75, dry: 0.54, preDelaySec: 0.026, airShelfDb: -2.0 })
 ]);
 
 function getProdReverbLevelLabel(level) {
   switch (Number(level)) {
     case 1: return tr("3 Tiefen-Ebenen", "3 Depth Layers");
-    case 2: return tr("5 Tiefen-Stufen", "5 Depth Steps");
+    case 2: return tr("4 Tiefen-Stufen", "4 Depth Steps");
     case 3: return tr("Raumgröße (Hallfahne)", "Room Size (Decay)");
     case 4: return tr("Tiefen-Bühne (3 Spuren)", "Depth Stage (3 Tracks)");
     default: return tr("3 Tiefen-Ebenen", "3 Depth Layers");
@@ -41,7 +40,7 @@ function getProdReverbLevelLabel(level) {
 
 function getProdReverbOptionsForLevel(level) {
   const n = Number(level) || 1;
-  if (n === 2) return STUDIO_REVERB_DEPTH_5;
+  if (n === 2) return STUDIO_REVERB_DEPTH_4;
   if (n === 3) return STUDIO_REVERB_SPACES_4;
   return STUDIO_REVERB_DEPTH_3;
 }
@@ -50,7 +49,7 @@ function getProdReverbOptionDef(key, level = 1) {
   const k = String(key || "");
   const list = getProdReverbOptionsForLevel(level);
   return list.find(o => o.key === k)
-    || STUDIO_REVERB_DEPTH_5.find(o => o.key === k)
+    || STUDIO_REVERB_DEPTH_4.find(o => o.key === k)
     || STUDIO_REVERB_SPACES_4.find(o => o.key === k)
     || STUDIO_REVERB_DEPTH_3[0];
 }
@@ -80,9 +79,9 @@ function getProdReverbOptionSub(key, level = 1) {
   if (Number(level) === 3) {
     switch (key) {
       case "dry":   return tr("ohne Hall", "no reverb");
-      case "room":  return tr("kurz ~0,4\u00A0s", "short ~0.4\u00A0s");
-      case "plate": return tr("mittel ~1,1\u00A0s", "medium ~1.1\u00A0s");
-      case "hall":  return tr("lang ~2,1\u00A0s", "long ~2.1\u00A0s");
+      case "room":  return tr("kurz ~0,3\u00A0s", "short ~0.3\u00A0s");
+      case "plate": return tr("mittel ~1,2\u00A0s", "medium ~1.2\u00A0s");
+      case "hall":  return tr("riesig ~2,8\u00A0s", "huge ~2.8\u00A0s");
       default:      return "";
     }
   }
@@ -116,14 +115,22 @@ function generateProdReverbExercise() {
     prefetch: true
   });
 
-  // In Stufe 3 (Raumgröße) halten wir die Begleitspuren extra trocken, damit die Hallfahne klar ausklingt
-  if (lvl === 3) {
-    arrangement.tracks.forEach(t => { t.reverbSend = 0.02; });
-  }
+  // Begleitband bleibt komplett trocken und leicht zurückgenommen, damit Halltiefe & Fahne auch mobil klar heraustreten
+  arrangement.tracks.forEach(t => { t.reverbSend = 0; });
 
-  // Bass im Hall ist schwer ortbar → bevorzugt Mittel-/Hochton-Instrumente als Ziel
-  const preferredTargets = arrangement.tracks.filter(t => t.queryable && t.id !== "bass");
-  const targetPool = preferredTargets.length >= 3 ? preferredTargets : arrangement.tracks.filter(t => t.queryable);
+  // Bass im Hall ist schwer ortbar → bevorzugt impulshafte Mittel-/Hochton-Instrumente als Ziel
+  const impulsiveIds = new Set(["guitar", "piano", "brass", "perc"]);
+  const preferredTargets = lvl === 3
+    ? arrangement.tracks.filter(t => t.queryable && impulsiveIds.has(t.id))
+    : arrangement.tracks.filter(t => t.queryable && t.id !== "bass");
+  const targetPool = preferredTargets.length >= (lvl === 4 ? 3 : 1)
+    ? preferredTargets
+    : arrangement.tracks.filter(t => t.queryable && t.id !== "bass");
+
+  if (lvl === 3) {
+    // Zusätzliche Ausklang-Luft am Ende des Loops, damit lange Saal-Fahnen klar in die Stille nachklingen
+    arrangement.durationSec = (Number(arrangement.durationSec) || 4.8) + 0.75;
+  }
 
   let targetTracks = [];
   let choices = [];
@@ -162,6 +169,15 @@ function generateProdReverbExercise() {
   }
 
   const primary = targetTracks[0];
+  // Zielspur(en) klar aus dem trockenen Band-Fundament herausheben (besonders wichtig auf Handylautsprechern)
+  const targetIdSet = new Set(targetTracks.map(t => t.id));
+  arrangement.tracks.forEach(t => {
+    if (targetIdSet.has(t.id)) {
+      t.gain = Math.round((Number(t.gain) || 0.85) * (lvl === 4 ? 1.18 : 1.28) * 100) / 100;
+    } else {
+      t.gain = Math.round((Number(t.gain) || 0.85) * 0.72 * 100) / 100;
+    }
+  });
   const instLbl = getSoundstageInstrumentLabel(primary.id);
   const optShort = getProdReverbOptionShort(primary.reverbKey, lvl);
   const displayMain = lvl === 4
@@ -303,12 +319,12 @@ function buildProdReverbDecaySVG(ex) {
 
   const ticks = [
     { sec: 0, label: "0\u00A0s" },
-    { sec: 0.5, label: "0,5\u00A0s" },
-    { sec: 1.0, label: "1,0\u00A0s" },
-    { sec: 1.5, label: "1,5\u00A0s" },
-    { sec: 2.0, label: "2,0\u00A0s" }
+    { sec: 0.7, label: "0,7\u00A0s" },
+    { sec: 1.4, label: "1,4\u00A0s" },
+    { sec: 2.1, label: "2,1\u00A0s" },
+    { sec: 2.8, label: "2,8\u00A0s" }
   ].map(tk => {
-    const x = Math.round((x0 + (tk.sec / 2.2) * (xEnd - x0)) * 10) / 10;
+    const x = Math.round((x0 + (tk.sec / 3.0) * (xEnd - x0)) * 10) / 10;
     return `
       <line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBase}" class="st-eq-grid-v" />
       <text x="${x}" y="113" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700" class="ss-axis-label">${tk.label}</text>
@@ -327,15 +343,15 @@ function buildProdReverbDecaySVG(ex) {
     } else {
       const pts = [];
       const steps = 36;
-      const maxT = Math.min(2.2, decay * 1.05);
+      const maxT = Math.min(3.0, decay * 1.04);
       for (let i = 0; i <= steps; i++) {
         const t = (i / steps) * maxT;
         const env = Math.exp(-3.4 * (t / decay));
-        const x = Math.round((x0 + (t / 2.2) * (xEnd - x0)) * 10) / 10;
+        const x = Math.round((x0 + (t / 3.0) * (xEnd - x0)) * 10) / 10;
         const y = Math.round((yBase - env * (yBase - yTop - 6)) * 10) / 10;
         pts.push(`${i === 0 ? "M" : "L"} ${x} ${y}`);
       }
-      const xLast = Math.round((x0 + (maxT / 2.2) * (xEnd - x0)) * 10) / 10;
+      const xLast = Math.round((x0 + (maxT / 3.0) * (xEnd - x0)) * 10) / 10;
       const lineD = pts.join(" ");
       const fillD = `${lineD} L ${xLast} ${yBase} L ${x0} ${yBase} Z`;
       contentSvg = `

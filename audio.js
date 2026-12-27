@@ -247,7 +247,7 @@ function dbToLinearGain(db) {
  */
 function buildNativeReverbIR(rawCtx, durationSec = 1.35, dampHz = 4800) {
   const sr = rawCtx.sampleRate || 44100;
-  const len = Math.max(1024, Math.floor(sr * Math.max(0.25, Math.min(2.4, durationSec))));
+  const len = Math.max(1024, Math.floor(sr * Math.max(0.25, Math.min(3.2, durationSec))));
   const buffer = rawCtx.createBuffer(2, len, sr);
   const attackSamples = Math.max(64, Math.floor(sr * 0.014));
   const preDelaySamples = Math.floor(sr * 0.012);
@@ -5062,9 +5062,9 @@ class AudioEngine {
     }
     const lite = Boolean(this.liteReverb);
     const buffers = {
-      room:  buildNativeReverbIR(this.rawCtx, 0.36, 3600),
-      plate: buildNativeReverbIR(this.rawCtx, lite ? 0.95 : 1.10, 6200),
-      hall:  buildNativeReverbIR(this.rawCtx, lite ? 1.55 : 2.15, 4400)
+      room:  buildNativeReverbIR(this.rawCtx, 0.32, 2400),
+      plate: buildNativeReverbIR(this.rawCtx, lite ? 1.05 : 1.20, 8500),
+      hall:  buildNativeReverbIR(this.rawCtx, lite ? 2.35 : 2.85, 3600)
     };
     this.studioReverbIRs = { rawCtx: this.rawCtx, buffers };
     return buffers;
@@ -5284,7 +5284,7 @@ class AudioEngine {
     headroomGain.connect(this.masterGain);
 
     // 2. Session-eigene Hall-Convolver je genutztem Raum (cachen nur die IR-Puffer)
-    const studioReverbReturns = { room: 0.62, plate: 0.66, hall: 0.72 };
+    const studioReverbReturns = { room: 1.35, plate: 1.65, hall: 2.15 };
     const sessionReverbInputs = Object.create(null);
     const getSessionReverbInput = (spaceKey) => {
       const key = ["room", "plate", "hall"].includes(spaceKey) ? spaceKey : defaultReverbSpace;
@@ -5379,11 +5379,11 @@ class AudioEngine {
         ? Math.max(0, Math.min(0.85, track.reverbSend))
         : (track.stem === "bass" || track.stem === "percussion" ? 0.04 : 0.12);
 
-      const activeDry = revCfg && Number.isFinite(revCfg.dry) ? Math.max(0.25, Math.min(1.25, revCfg.dry)) : 1.0;
-      const bypassDry = revCfg && Number.isFinite(revCfg.bypassDry) ? Math.max(0.25, Math.min(1.25, revCfg.bypassDry)) : 1.0;
-      const activeWet = revCfg && Number.isFinite(revCfg.wet) ? Math.max(0, Math.min(1.15, revCfg.wet)) : defaultWet;
-      const bypassWet = revCfg && Number.isFinite(revCfg.bypassWet) ? Math.max(0, Math.min(1.15, revCfg.bypassWet)) : (revCfg ? 0 : defaultWet);
-      const airShelfDb = revCfg && Number.isFinite(revCfg.airShelfDb) ? Math.max(-6, Math.min(0, revCfg.airShelfDb)) : 0;
+      const activeDry = revCfg && Number.isFinite(revCfg.dry) ? Math.max(0.15, Math.min(1.35, revCfg.dry)) : 1.0;
+      const bypassDry = revCfg && Number.isFinite(revCfg.bypassDry) ? Math.max(0.15, Math.min(1.35, revCfg.bypassDry)) : 1.0;
+      const activeWet = revCfg && Number.isFinite(revCfg.wet) ? Math.max(0, Math.min(2.4, revCfg.wet)) : defaultWet;
+      const bypassWet = revCfg && Number.isFinite(revCfg.bypassWet) ? Math.max(0, Math.min(2.4, revCfg.bypassWet)) : (revCfg ? 0 : defaultWet);
+      const airShelfDb = revCfg && Number.isFinite(revCfg.airShelfDb) ? Math.max(-8, Math.min(0, revCfg.airShelfDb)) : 0;
 
       const dryGain = trackNode(rawCtx.createGain());
       dryGain.gain.value = bypassed ? bypassDry : activeDry;

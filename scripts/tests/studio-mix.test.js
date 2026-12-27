@@ -472,10 +472,10 @@ module.exports = (t) => {
         assert.ok(ex.arrangement && ex.arrangement.tracks.length >= 5);
 
         if (lvl === 1) assert.equal(ex.choices.length, 3);
-        if (lvl === 2) assert.equal(ex.choices.length, 5);
+        if (lvl === 2) assert.equal(ex.choices.length, 4);
         if (lvl === 3) {
           assert.equal(ex.choices.length, 4);
-          assert.ok(ex.arrangement.tracks.every(tr => tr.reverbSend === 0.02), "Stufe 3 hält Begleitspuren trocken");
+          assert.ok(ex.arrangement.tracks.every(tr => tr.reverbSend === 0), "Begleitspuren bleiben trocken für klare Hallfahne");
         }
         if (lvl === 4) {
           assert.equal(ex.targetTracks.length, 3);

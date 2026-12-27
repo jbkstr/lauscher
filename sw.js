@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-4d26fb8e367b";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-c88ae6ea2598";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -188,7 +188,7 @@ const PRECACHE_KEYS = {
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
   "./js/icons.js": "./js/icons.js?h=478bd4dc030d",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
-  "./audio.js": "./audio.js?h=f7fcd356befe",
+  "./audio.js": "./audio.js?h=830fddddf260",
   "./i18n.js": "./i18n.js?h=d3af45f2a9cd",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=4297665f069b",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=e82049356d2f",
@@ -215,7 +215,7 @@ const PRECACHE_KEYS = {
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=2243c40bd60f",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=562ad959a96b",
   "./js/categories-notation.js": "./js/categories-notation.js?h=b3c7151f7678",
-  "./js/categories.js": "./js/categories.js?h=c573d8df68a7",
+  "./js/categories.js": "./js/categories.js?h=9ec33f4caf1a",
   "./js/generators.js": "./js/generators.js?h=45570d5efd10",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=94d208796914",
   "./js/entry-editor.js": "./js/entry-editor.js?h=9012f6f36337",
@@ -268,7 +268,7 @@ const PRECACHE_KEYS = {
   "./js/studio-shared.js": "./js/studio-shared.js?h=fb246fb3bfe1",
   "./js/studio-eq.js": "./js/studio-eq.js?h=54896d004d67",
   "./js/studio-balance.js": "./js/studio-balance.js?h=8f56bef92000",
-  "./js/studio-reverb.js": "./js/studio-reverb.js?h=358631479675",
+  "./js/studio-reverb.js": "./js/studio-reverb.js?h=6821d1ccd1f2",
   "./js/midi.js": "./js/midi.js?h=b93a8eef583e",
   "./js/midi-play.js": "./js/midi-play.js?h=f1b534f9ae58",
   "./js/haptics.js": "./js/haptics.js?h=d496b8fae876",

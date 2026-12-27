@@ -3872,9 +3872,9 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
           <span class="node-sub">${tr("Vorn (trocken) · Mitte · Hinten im Mix", "Close (dry) · Mid · Far back in mix")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="2">
-          <div class="node-circle circle-peach node-circle-compact">5× Tief</div>
-          <span class="node-title">${tr("Stufe 2: 5 Tiefen-Stufen", "Level 2: 5 Depth Steps")}</span>
-          <span class="node-sub">${tr("Feine Staffelung von Trocken bis Weit hinten", "Fine depth staging from Dry to Far Back")}</span>
+          <div class="node-circle circle-peach node-circle-compact">4× Tief</div>
+          <span class="node-title">${tr("Stufe 2: 4 Tiefen-Stufen", "Level 2: 4 Depth Steps")}</span>
+          <span class="node-sub">${tr("Klar gestaffelt von Trocken bis Kathedrale", "Clearly staged from Dry to Far Back")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="3">
           <div class="node-circle circle-peach node-circle-compact">Raum</div>
