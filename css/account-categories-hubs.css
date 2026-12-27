@@ -4676,6 +4676,7 @@ button.account-row:focus-visible {
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
+#viewKnowledgeDetail .finding-key .btn-tool,
 #viewKnowledgeDetail .song-intervals .btn-tool,
 #viewKnowledgeDetail .fundamental-demo .btn-tool {
   min-height: 44px;
