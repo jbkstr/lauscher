@@ -16,6 +16,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Level 3 of “Playing Symbols” now includes descending pairs. Listen for two plucks, a pull-off or a downward slide and compare your choice with the target after a mistake.
+- "Melody dictation", level 5, now has tasks in which a note is held across the bar line, in 4/4, 3/4 and 6/8. The introduction explains how to write them, and the tie is drawn as one smooth curve across the bar line, also in "Two-voice dictation".
+- "Melody dictation" has larger, clearer notation at every level. On phones, four bars now sit on two lines of two bars, and the staff grows into the free space on the screen. The staff lines also stay visible in the selected bar, in checked bars and behind the selected note.
 - Fresh installations now start with a master volume of 85%. Changes to the master volume are saved locally on the device so restarts and app updates keep your volume setting, while existing installations keep their previous 67% level until you adjust the slider.
 
 **Fixed**
