@@ -3238,52 +3238,52 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>دوبارہ ⁦C⁩ سنیے اور تصور کیجیے کہ جس کا آپ انتظار کر رہے ہیں وہ آخرکار ٹرین سے اتر رہا ہے۔ اب یہی دھن پھر سنیے اور تصور کیجیے کہ ٹرین دور جا رہی ہے۔ کیا آپ کا تاثر بدلا؟ آپ کے ذہن میں چلنے والی کہانی بھی آپ کے احساس پر اثر ڈالتی ہے۔</p>
         <p><strong>اگلی بار جب کوئی گانا سنیں تو</strong> پہلے بتائیے کہ اس سے کیسا احساس ہوتا ہے۔ پھر رفتار پر دھیان دیجیے اور دھن کے ساتھ گائیے۔ اس کے بعد دیکھیے کہ آخری کورڈ میجر ہے یا مائنر۔ یوں آپ دونوں باتوں میں فرق کر سکیں گے، چاہے الوداع کی دھن میجر ہی میں کیوں نہ ہو۔</p>
       </div>
-    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The note that isn’t there","subtitle":"What do you hear when Lauschebär takes away the lowest note?","tag":"Psychoacoustics","render":() => `
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"وہ سُر جو موجود ہی نہیں","subtitle":"جب ⁦Lauschebär⁩ سب سے نیچا سُر ہٹا دیتا ہے تو آپ کو کیا سنائی دیتا ہے؟","tag":"صوتی ادراک","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you keep humming the same note?</h2>
-        <p class="article-lead">Lauschebär has mixed five pure tones into one sound. The second time around, he leaves out the lowest one. Listen at a moderate volume. Try headphones if you like.</p>
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>کیا آپ وہی سُر گنگناتے رہ سکتے ہیں؟</h2>
+        <p class="article-lead">⁦Lauschebär⁩ نے پانچ خالص سُر ملا کر ایک آواز بنائی ہے۔ دوسری بار وہ سب سے نیچا سُر نکال دیتا ہے۔ آواز کی شدت درمیانی رکھیے۔ چاہیں تو ہیڈفون استعمال کیجیے۔</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Listen first, then hum</h3>
-          <p>Play sound 1 and hum the note that sticks in your ear. Now play sound 2. Do you need to hum a higher note?</p>
+          <h3>پہلے سنیے، پھر گنگنائیے</h3>
+          <p>پہلی آواز سنیے اور جو سُر کان میں رہ جائے اسے گنگنائیے۔ اب دوسری آواز سنیے۔ کیا آپ کو پہلے سے اونچا سُر گانا پڑا؟</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sound 1</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2</button>
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ پہلی آواز</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ دوسری آواز</button>
           </div>
         </div>
 
-        <p>The second sound may seem thinner or brighter, yet you can keep humming at the same pitch. In that case, the main change you hear is in the <strong>timbre</strong>. If you hear separate high notes, try the comparison again after listening to the low note on its own.</p>
+        <p>شاید دوسری آواز زیادہ باریک یا چمک دار لگے، پھر بھی آپ اسی اونچائی پر گنگناتے رہ سکیں۔ ایسی صورت میں آپ کو سب سے زیادہ فرق <strong>آواز کے رنگ</strong> میں محسوس ہوا۔ اگر آپ کو الگ الگ اونچے سُر سنائی دیں تو پہلے نیچا سُر اکیلا سنیے اور پھر دونوں آوازوں کا موازنہ کیجیے۔</p>
 
-        <h3>Which note is missing?</h3>
-        <p>The lowest tone in sound 1 vibrates 220 times a second. That’s the <strong>fundamental</strong>, an A at 220 Hz. Above it are four <strong>overtones</strong> at 440, 660, 880 and 1100 Hz. In sound 2, Lauschebär plays just those four.</p>
+        <h3>کون سا سُر غائب ہے؟</h3>
+        <p>پہلی آواز کے سب سے نیچے سُر میں ایک سیکنڈ میں 220 ارتعاش ہوتے ہیں۔ یہ <strong>بنیادی سُر</strong> ہے، یعنی 220 ہرٹز کا ⁦A⁩۔ اس کے اوپر چار <strong>اوورٹونز</strong> ہیں جن کی فریکوئنسی 440، 660، 880 اور 1100 ہرٹز ہے۔ دوسری آواز میں ⁦Lauschebär⁩ صرف یہی چار بجاتا ہے۔</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Take sound 2 apart</h3>
-          <p>Listen to the missing note first. Then notice how high the four overtones sound on their own. Can you pick out the low A again when all four play together?</p>
+          <h3>دوسری آواز کے سُر الگ الگ سنیے</h3>
+          <p>پہلے غائب سُر سنیے۔ پھر غور کیجیے کہ چاروں اوورٹونز الگ الگ کتنے اونچے لگتے ہیں۔ جب چاروں ایک ساتھ بجتے ہیں تو کیا آپ کو پھر سے نیچا ⁦A⁩ سنائی دیتا ہے؟</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alone</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtones one by one</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtones together</button>
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ صرف 220 ہرٹز</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ اوورٹونز ایک ایک کر کے</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ اوورٹونز ایک ساتھ</button>
           </div>
         </div>
 
-        <h3>Where does the low A come from?</h3>
-        <p>Picture four wheels, each with a red dot on its rim. All the dots start at the top. By the time the first wheel has turned twice, the others have turned exactly three, four and five times. Now all the dots are back at the top.</p>
-        <p>The four overtones vibrate two, three, four and five times as fast as the missing fundamental. Their combined pattern repeats <strong>220 times a second</strong>. Your ear can pick up a pitch of 220 Hz even though the app plays no sine wave at that frequency. This is called the <strong>missing fundamental</strong>.</p>
+        <h3>نیچا ⁦A⁩ کہاں سے آتا ہے؟</h3>
+        <p>چار پہیوں کا تصور کیجیے جن میں سے ہر ایک کے کنارے پر ایک سرخ نقطہ ہے۔ شروع میں سب نقطے اوپر ہیں۔ جتنی دیر میں پہلا پہیہ دو چکر لگاتا ہے، اتنی دیر میں باقی پہیے بالترتیب پورے تین، چار اور پانچ چکر لگاتے ہیں۔ اب سب نقطے پھر اوپر ہیں۔</p>
+        <p>چاروں اوورٹونز کی فریکوئنسی غائب بنیادی سُر کی فریکوئنسی سے بالترتیب دو، تین، چار اور پانچ گنا ہے۔ ان کی لہروں سے مل کر بننے والی شکل <strong>ایک سیکنڈ میں 220 بار</strong> دہرائی جاتی ہے۔ آپ کو 220 ہرٹز کا سُر سنائی دے سکتا ہے حالانکہ ایپ اس فریکوئنسی کی کوئی سائن لہر پیدا نہیں کرتی۔ اسی کو <strong>غائب بنیادی سُر</strong> کا مظہر کہتے ہیں۔</p>
 
         <div class="article-highlight-box fundamental-demo">
-          <h3>Will the A stay low this time?</h3>
-          <p>Compare sound 2 with sound 3. The lowest tone played is still 440 Hz. The numbers below the bars are frequencies in hertz. Dashed lines mark missing tones.</p>
-          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2 · Four overtones
+          <h3>کیا ⁦A⁩ اب بھی اتنا ہی نیچا ہے؟</h3>
+          <p>دوسری اور تیسری آواز کا موازنہ کیجیے۔ سب سے نیچے بجنے والے سُر کی فریکوئنسی اب بھی 440 ہرٹز ہے۔ لکیروں کے نیچے درج اعداد ہرٹز میں فریکوئنسی بتاتے ہیں۔ ٹوٹی ہوئی لکیر غائب سُر کی جگہ دکھاتی ہے۔</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ دوسری آواز · چار اوورٹونز
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
           </button>
-          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sound 3 · Only 440 and 880 Hz
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ تیسری آواز · صرف 440 اور 880 ہرٹز
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
           </button>
         </div>
 
-        <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
-        <h3>Bass from a phone speaker</h3>
-        <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+        <p>660 اور 1100 ہرٹز کے سُر ہٹا دیں تو صرف دو پہیے رہ جاتے ہیں۔ جتنی دیر میں ایک پہیہ ایک چکر لگاتا ہے، دوسرا دو چکر لگا لیتا ہے۔ دونوں نقطے آدھے وقت میں پھر اوپر پہنچ جاتے ہیں۔ اب لہروں کی شکل ایک سیکنڈ میں 440 بار دہرائی جاتی ہے۔ اگر پہلے آپ کو نیچا ⁦A⁩ سنائی دیا تھا تو اب شاید آپ کو سُر <strong>ایک آکٹیو اوپر</strong> جاتا سنائی دے۔</p>
+        <h3>فون کے اسپیکر سے بیس کی آواز</h3>
+        <p>شاید آپ نے چھوٹے اسپیکر پر یہ محسوس کیا ہو۔ بیس لائن کے سب سے نیچے سُر اس پر بمشکل سنائی دیتے ہیں، پھر بھی آپ بیس لائن گنگنا سکتے ہیں۔ اکثر صرف اوورٹونز ہی سے اندازہ ہو جاتا ہے کہ بیس کس طرف جا رہی ہے۔</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};

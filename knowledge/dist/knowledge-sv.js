@@ -3300,52 +3300,52 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Spela C igen och föreställ dig att den du väntat på äntligen kliver av tåget. Lyssna sedan på samma version medan du ser framför dig hur tåget åker iväg. Ändras ditt intryck? Berättelsen du har i huvudet påverkar också vad du känner.</p>
         <p><strong>Nästa gång du hör en låt,</strong> börja med att beskriva stämningen. Lyssna sedan på tempot och sjung med i melodin. Först därefter tar du reda på om slutackordet är dur eller moll. Så kan du skilja på de två sakerna, även när ett avsked går i dur.</p>
       </div>
-    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The note that isn’t there","subtitle":"What do you hear when Lauschebär takes away the lowest note?","tag":"Psychoacoustics","render":() => `
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Tonen som inte finns där","subtitle":"Vad hör du när Lauschebär tar bort den lägsta tonen?","tag":"Psykoakustik","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you keep humming the same note?</h2>
-        <p class="article-lead">Lauschebär has mixed five pure tones into one sound. The second time around, he leaves out the lowest one. Listen at a moderate volume. Try headphones if you like.</p>
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Kan du fortsätta nynna på samma ton?</h2>
+        <p class="article-lead">Lauschebär har blandat fem rena toner till en enda klang. Andra gången tar han bort den lägsta. Lyssna på måttlig volym. Använd gärna hörlurar.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Listen first, then hum</h3>
-          <p>Play sound 1 and hum the note that sticks in your ear. Now play sound 2. Do you need to hum a higher note?</p>
+          <h3>Lyssna först, nynna sedan</h3>
+          <p>Lyssna på klang 1 och nynna på tonen som dröjer sig kvar i örat. Spela nu klang 2. Behöver du gå upp i tonhöjd?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sound 1</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2</button>
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klang 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2</button>
           </div>
         </div>
 
-        <p>The second sound may seem thinner or brighter, yet you can keep humming at the same pitch. In that case, the main change you hear is in the <strong>timbre</strong>. If you hear separate high notes, try the comparison again after listening to the low note on its own.</p>
+        <p>Kanske låter den andra klangen tunnare eller ljusare, men du kan fortsätta nynna på samma tonhöjd. Då är det framför allt <strong>klangfärgen</strong> som förändras för dig. Om du hör flera höga toner var för sig kan du lyssna på den låga tonen ensam och sedan jämföra igen.</p>
 
-        <h3>Which note is missing?</h3>
-        <p>The lowest tone in sound 1 vibrates 220 times a second. That’s the <strong>fundamental</strong>, an A at 220 Hz. Above it are four <strong>overtones</strong> at 440, 660, 880 and 1100 Hz. In sound 2, Lauschebär plays just those four.</p>
+        <h3>Vilken ton saknas?</h3>
+        <p>Den lägsta tonen i klang 1 svänger 220 gånger i sekunden. Det är <strong>grundtonen</strong>, ett A på 220 Hz. Ovanför den finns fyra <strong>övertoner</strong> på 440, 660, 880 och 1100 Hz. I klang 2 spelar Lauschebär bara de fyra.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Take sound 2 apart</h3>
-          <p>Listen to the missing note first. Then notice how high the four overtones sound on their own. Can you pick out the low A again when all four play together?</p>
+          <h3>Plocka isär klang 2</h3>
+          <p>Lyssna först på tonen som saknas. Lägg märke till hur höga de fyra övertonerna låter var för sig. Hör du det låga A:et igen när alla fyra klingar tillsammans?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alone</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtones one by one</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtones together</button>
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Bara 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Övertoner en i taget</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Övertoner tillsammans</button>
           </div>
         </div>
 
-        <h3>Where does the low A come from?</h3>
-        <p>Picture four wheels, each with a red dot on its rim. All the dots start at the top. By the time the first wheel has turned twice, the others have turned exactly three, four and five times. Now all the dots are back at the top.</p>
-        <p>The four overtones vibrate two, three, four and five times as fast as the missing fundamental. Their combined pattern repeats <strong>220 times a second</strong>. Your ear can pick up a pitch of 220 Hz even though the app plays no sine wave at that frequency. This is called the <strong>missing fundamental</strong>.</p>
+        <h3>Varifrån kommer det låga A:et?</h3>
+        <p>Föreställ dig fyra hjul med en röd prick på kanten av varje hjul. Alla prickar börjar högst upp. Medan det första hjulet snurrar två varv snurrar de andra exakt tre, fyra och fem varv. Nu är alla prickar högst upp igen.</p>
+        <p>De fyra övertonerna svänger två, tre, fyra och fem gånger så snabbt som den grundton som saknas. Mönstret de bildar tillsammans upprepas <strong>220 gånger i sekunden</strong>. Du kan uppfatta en tonhöjd på 220 Hz trots att appen inte spelar någon sinuston med den frekvensen. Fenomenet kallas <strong>den saknade grundtonen</strong>.</p>
 
         <div class="article-highlight-box fundamental-demo">
-          <h3>Will the A stay low this time?</h3>
-          <p>Compare sound 2 with sound 3. The lowest tone played is still 440 Hz. The numbers below the bars are frequencies in hertz. Dashed lines mark missing tones.</p>
-          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2 · Four overtones
+          <h3>Är A:et lika lågt nu?</h3>
+          <p>Jämför klang 2 och 3. Den lägsta tonen som spelas är fortfarande 440 Hz. Talen under strecken visar frekvenserna i hertz. Streckade linjer visar var toner saknas.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2 · Fyra övertoner
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
           </button>
-          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sound 3 · Only 440 and 880 Hz
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klang 3 · Bara 440 och 880 Hz
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
           </button>
         </div>
 
-        <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
-        <h3>Bass from a phone speaker</h3>
-        <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+        <p>Tar du bort 660 och 1100 Hz återstår två hjul. När det ena har snurrat ett varv har det andra snurrat två. Prickarna är tillbaka högst upp på halva tiden. Nu upprepas mönstret 440 gånger i sekunden. Om du hörde det låga A:et förut kanske du hör ett språng <strong>en oktav uppåt</strong>.</p>
+        <h3>Basen från mobilens högtalare</h3>
+        <p>Du kanske har märkt det med en liten högtalare. Den återger knappt de lägsta tonerna i en basgång, men ändå kan du nynna med. Ofta räcker övertonerna för att du ska kunna följa basgången.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};

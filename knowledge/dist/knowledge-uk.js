@@ -3244,52 +3244,52 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Ще раз увімкни C й уяви, що людина, на яку ти чекаєш, нарешті виходить із потяга. Потім послухай ту саму версію й уяви, як потяг віддаляється. Чи змінилося твоє враження? Історія, яку ти уявляєш, теж впливає на твої почуття.</p>
         <p><strong>Коли наступного разу почуєш пісню,</strong> спочатку опиши її настрій. Потім прислухайся до темпу й наспівай мелодію. Лише тоді перевір, який останній акорд, мажорний чи мінорний. Так ти зможеш розрізняти ці дві речі, навіть коли прощання звучить у мажорі.</p>
       </div>
-    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The note that isn’t there","subtitle":"What do you hear when Lauschebär takes away the lowest note?","tag":"Psychoacoustics","render":() => `
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Звук, якого немає","subtitle":"Що ти чуєш, коли Lauschebär прибирає найнижчий тон?","tag":"Психоакустика","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you keep humming the same note?</h2>
-        <p class="article-lead">Lauschebär has mixed five pure tones into one sound. The second time around, he leaves out the lowest one. Listen at a moderate volume. Try headphones if you like.</p>
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Чи можеш ти й далі наспівувати ту саму ноту?</h2>
+        <p class="article-lead">Lauschebär поєднав п’ять чистих тонів в один звук. Удруге він прибирає найнижчий тон. Слухай на помірній гучності. Якщо хочеш, скористайся навушниками.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Listen first, then hum</h3>
-          <p>Play sound 1 and hum the note that sticks in your ear. Now play sound 2. Do you need to hum a higher note?</p>
+          <h3>Спочатку послухай, потім наспівай</h3>
+          <p>Послухай звук 1 і наспівай ноту, що залишилася у вухах. Тепер увімкни звук 2. Чи треба співати вище?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sound 1</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2</button>
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Звук 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Звук 2</button>
           </div>
         </div>
 
-        <p>The second sound may seem thinner or brighter, yet you can keep humming at the same pitch. In that case, the main change you hear is in the <strong>timbre</strong>. If you hear separate high notes, try the comparison again after listening to the low note on its own.</p>
+        <p>Можливо, другий звук здається тоншим або яскравішим, а ти й далі можеш співати на тій самій висоті. Тоді для тебе змінився передусім <strong>тембр</strong>. Якщо чуєш окремі високі тони, послухай низький тон окремо й порівняй звуки ще раз.</p>
 
-        <h3>Which note is missing?</h3>
-        <p>The lowest tone in sound 1 vibrates 220 times a second. That’s the <strong>fundamental</strong>, an A at 220 Hz. Above it are four <strong>overtones</strong> at 440, 660, 880 and 1100 Hz. In sound 2, Lauschebär plays just those four.</p>
+        <h3>Якого тону бракує?</h3>
+        <p>Найнижчий тон у звуці 1 здійснює 220 коливань за секунду. Це <strong>основний тон</strong>, нота Ля з частотою 220 Гц. Вище звучать чотири <strong>обертони</strong> з частотами 440, 660, 880 і 1100 Гц. У звуці 2 Lauschebär грає лише ці чотири тони.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Take sound 2 apart</h3>
-          <p>Listen to the missing note first. Then notice how high the four overtones sound on their own. Can you pick out the low A again when all four play together?</p>
+          <h3>Розбери звук 2 на складові</h3>
+          <p>Спершу послухай тон, якого бракує. Зверни увагу, як високо звучить кожен із чотирьох обертонів окремо. Коли всі чотири звучать разом, чи знову чуєш низьке Ля?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alone</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtones one by one</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtones together</button>
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Лише 220 Гц</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Обертони по черзі</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Обертони разом</button>
           </div>
         </div>
 
-        <h3>Where does the low A come from?</h3>
-        <p>Picture four wheels, each with a red dot on its rim. All the dots start at the top. By the time the first wheel has turned twice, the others have turned exactly three, four and five times. Now all the dots are back at the top.</p>
-        <p>The four overtones vibrate two, three, four and five times as fast as the missing fundamental. Their combined pattern repeats <strong>220 times a second</strong>. Your ear can pick up a pitch of 220 Hz even though the app plays no sine wave at that frequency. This is called the <strong>missing fundamental</strong>.</p>
+        <h3>Звідки береться низьке Ля?</h3>
+        <p>Уяви чотири колеса з червоною цяткою на ободі кожного. Спочатку всі цятки вгорі. Поки перше колесо робить два оберти, інші роблять рівно три, чотири й п’ять обертів. Тепер усі цятки знову вгорі.</p>
+        <p>Частоти чотирьох обертонів у два, три, чотири й п’ять разів вищі за частоту відсутнього основного тону. Спільний малюнок коливань повторюється <strong>220 разів за секунду</strong>. Ти можеш чути звук висотою 220 Гц, хоча застосунок не відтворює синусоїду такої частоти. Це явище <strong>відсутнього основного тону</strong>.</p>
 
         <div class="article-highlight-box fundamental-demo">
-          <h3>Will the A stay low this time?</h3>
-          <p>Compare sound 2 with sound 3. The lowest tone played is still 440 Hz. The numbers below the bars are frequencies in hertz. Dashed lines mark missing tones.</p>
-          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2 · Four overtones
+          <h3>Чи й тепер Ля таке низьке?</h3>
+          <p>Порівняй звуки 2 і 3. Найнижчий відтворюваний тон і далі має частоту 440 Гц. Числа під рисками позначають частоти в герцах. Пунктир показує, де бракує тону.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Звук 2 · Чотири обертони
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
           </button>
-          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sound 3 · Only 440 and 880 Hz
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Звук 3 · Лише 440 і 880 Гц
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
           </button>
         </div>
 
-        <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
-        <h3>Bass from a phone speaker</h3>
-        <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+        <p>Якщо прибрати 660 і 1100 Гц, залишиться два колеса. Поки одне робить один оберт, друге робить два. Цятки повертаються нагору вдвічі швидше. Тепер малюнок повторюється 440 разів за секунду. Якщо раніше тобі було чутно низьке Ля, тепер можеш почути стрибок <strong>на октаву вгору</strong>.</p>
+        <h3>Бас із динаміка телефона</h3>
+        <p>Можливо, тобі знайоме це звучання маленького динаміка. Він ледь відтворює найнижчі ноти басової лінії, а ти все одно можеш її наспівувати. Часто самих обертонів досить, щоб стежити за рухом баса.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};

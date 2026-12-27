@@ -6,16 +6,52 @@ registerArticle({
   icon: articleIcon("inst-electronic"),
   badgeClass: "badge-sage",
   title: text({
-    de: "Der Ton, der gar nicht da ist",
-    en: "The note that isn’t there"
+    "de": "Der Ton, der gar nicht da ist",
+    "en": "The note that isn’t there",
+    "fr": "La note qui n’est pas là",
+    "es": "La nota que no está",
+    "it": "La nota che non c’è",
+    "nl": "De toon die er niet is",
+    "no": "Tonen som ikke er der",
+    "pl": "Dźwięk, którego nie ma",
+    "tr": "Aslında orada olmayan ses",
+    "uk": "Звук, якого немає",
+    "ur": "وہ سُر جو موجود ہی نہیں",
+    "ar": "النغمة التي لا وجود لها",
+    "sv": "Tonen som inte finns där",
+    "el": "Η νότα που δεν υπάρχει"
   }),
   subtitle: text({
-    de: "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
-    en: "What do you hear when Lauschebär takes away the lowest note?"
+    "de": "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
+    "en": "What do you hear when Lauschebär takes away the lowest note?",
+    "fr": "Qu’entends-tu quand Lauschebär retire le son le plus grave ?",
+    "es": "¿Qué oyes cuando Lauschebär quita el tono más grave?",
+    "it": "Che cosa senti quando Lauschebär toglie il suono più grave?",
+    "nl": "Wat hoor je als Lauschebär de laagste toon weglaat?",
+    "no": "Hva hører du når Lauschebär tar bort den dypeste tonen?",
+    "pl": "Co słyszysz, gdy Lauschebär usuwa najniższy ton?",
+    "tr": "Lauschebär en pes sesi çıkarınca ne duyuyorsun?",
+    "uk": "Що ти чуєш, коли Lauschebär прибирає найнижчий тон?",
+    "ur": "جب ⁦Lauschebär⁩ سب سے نیچا سُر ہٹا دیتا ہے تو آپ کو کیا سنائی دیتا ہے؟",
+    "ar": "ماذا تسمع عندما يحذف ⁦Lauschebär⁩ أغلظ نغمة؟",
+    "sv": "Vad hör du när Lauschebär tar bort den lägsta tonen?",
+    "el": "Τι ακούς όταν ο Lauschebär αφαιρεί τον χαμηλότερο τόνο;"
   }),
   tag: text({
-    de: "Psychoakustik",
-    en: "Psychoacoustics"
+    "de": "Psychoakustik",
+    "en": "Psychoacoustics",
+    "fr": "Psychoacoustique",
+    "es": "Psicoacústica",
+    "it": "Psicoacustica",
+    "nl": "Psychoakoestiek",
+    "no": "Psykoakustikk",
+    "pl": "Psychoakustyka",
+    "tr": "Psikoakustik",
+    "uk": "Психоакустика",
+    "ur": "صوتی ادراک",
+    "ar": "الصوتيات النفسية",
+    "sv": "Psykoakustik",
+    "el": "Ψυχοακουστική"
   }),
   render: articleBody(html({
     de: `
@@ -112,6 +148,582 @@ registerArticle({
         <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
         <h3>Bass from a phone speaker</h3>
         <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Peux-tu continuer à fredonner la même note ?</h2>
+        <p class="article-lead">Lauschebär a mélangé cinq sons purs pour former un seul son. La deuxième fois, il retire le plus grave. Écoute à volume modéré, au casque si tu veux.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Écoute, puis fredonne</h3>
+          <p>Écoute le son 1 et fredonne la note qui te reste dans l’oreille. Passe au son 2. Dois-tu chanter plus haut ?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Son 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Son 2</button>
+          </div>
+        </div>
+
+        <p>Le deuxième son te paraît peut-être plus fin ou plus brillant, mais tu peux continuer à fredonner à la même hauteur. Dans ce cas, c’est surtout le <strong>timbre</strong> qui change pour toi. Si tu entends plusieurs notes aiguës distinctes, écoute la note grave seule avant de refaire la comparaison.</p>
+
+        <h3>Quelle note manque ?</h3>
+        <p>Dans le son 1, la note la plus grave vibre 220 fois par seconde. C’est la <strong>fondamentale</strong>, un La à 220 Hz. Au-dessus, on trouve quatre <strong>harmoniques</strong> à 440, 660, 880 et 1100 Hz. Dans le son 2, Lauschebär ne joue que ces quatre-là.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Décompose le son 2</h3>
+          <p>Écoute d’abord la note absente. Remarque comme les quatre harmoniques sont aigus quand tu les écoutes séparément. Retrouves-tu le La grave quand ils sonnent ensemble ?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz seulement</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Harmoniques un par un</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Harmoniques ensemble</button>
+          </div>
+        </div>
+
+        <h3>D’où vient le La grave ?</h3>
+        <p>Imagine quatre roues avec un point rouge sur le bord de chacune. Au départ, tous les points sont en haut. Le temps que la première roue fasse deux tours, les autres en font exactement trois, quatre et cinq. Tous les points se retrouvent en haut.</p>
+        <p>Les quatre harmoniques vibrent deux, trois, quatre et cinq fois plus vite que la fondamentale absente. Le motif qu’ils forment se répète <strong>220 fois par seconde</strong>. Ton oreille peut percevoir une hauteur de 220 Hz même si l’appli ne joue aucune sinusoïde à cette fréquence. C’est le phénomène de la <strong>fondamentale absente</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Le La reste-t-il aussi grave ?</h3>
+          <p>Compare les sons 2 et 3. La fréquence la plus basse jouée reste de 440 Hz. Les nombres sous les barres indiquent les fréquences en hertz. Les pointillés marquent les sons absents.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Son 2 · Quatre harmoniques
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Son 3 · Seulement 440 et 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Retire les sons à 660 et 1100 Hz. Il reste deux roues. Quand l’une fait un tour, l’autre en fait deux. Les points reviennent en haut en deux fois moins de temps. Le motif se répète maintenant 440 fois par seconde. Si tu entendais le La grave, tu peux entendre un saut <strong>d’une octave vers le haut</strong>.</p>
+        <h3>Les basses sur ton téléphone</h3>
+        <p>Tu l’as peut-être remarqué sur un petit haut-parleur. Il restitue à peine les notes les plus graves d’une ligne de basse, et pourtant tu peux la fredonner. Les harmoniques suffisent souvent pour suivre la basse.</p>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escucha</span>
+        <h2>¿Puedes seguir tarareando la misma nota?</h2>
+        <p class="article-lead">Lauschebär ha mezclado cinco tonos puros en un solo sonido. La segunda vez quita el más grave. Escucha a un volumen moderado. Si quieres, usa auriculares.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Primero escucha, luego tararea</h3>
+          <p>Escucha el sonido 1 y tararea la nota que se te queda en el oído. Ahora escucha el sonido 2. ¿Tienes que subir de tono?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sonido 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sonido 2</button>
+          </div>
+        </div>
+
+        <p>Quizá el segundo sonido te parezca más fino o brillante y aun así puedas seguir tarareando a la misma altura. En ese caso, lo que más cambia para ti es el <strong>timbre</strong>. Si distingues varias notas agudas, escucha la nota grave sola y vuelve a comparar.</p>
+
+        <h3>¿Qué nota falta?</h3>
+        <p>En el sonido 1, el tono más grave vibra 220 veces por segundo. Es la <strong>fundamental</strong>, un La de 220 Hz. Por encima hay cuatro <strong>armónicos</strong> de 440, 660, 880 y 1100 Hz. En el sonido 2, Lauschebär solo toca esos cuatro.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Descompón el sonido 2</h3>
+          <p>Escucha primero la nota que falta. Fíjate en lo agudos que suenan los cuatro armónicos por separado. ¿Vuelves a oír el La grave cuando suenan juntos?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz a solas</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Armónicos uno a uno</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Armónicos juntos</button>
+          </div>
+        </div>
+
+        <h3>¿De dónde sale el La grave?</h3>
+        <p>Imagina cuatro ruedas con un punto rojo en el borde de cada una. Al principio todos los puntos están arriba. Mientras la primera rueda da dos vueltas, las otras dan exactamente tres, cuatro y cinco. Todos los puntos vuelven a estar arriba.</p>
+        <p>Los cuatro armónicos vibran al doble, al triple, al cuádruple y al quíntuple de la frecuencia de la fundamental ausente. El patrón que forman se repite <strong>220 veces por segundo</strong>. Tu oído puede percibir una altura de 220 Hz aunque la aplicación no genere ninguna onda sinusoidal a esa frecuencia. Es el fenómeno de la <strong>fundamental ausente</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>¿Sigue sonando tan grave el La?</h3>
+          <p>Compara los sonidos 2 y 3. La frecuencia más baja que se reproduce sigue siendo de 440 Hz. Los números bajo las barras indican frecuencias en hercios. Las líneas discontinuas marcan los tonos ausentes.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sonido 2 · Cuatro armónicos
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sonido 3 · Solo 440 y 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Quita los tonos de 660 y 1100 Hz y te quedan dos ruedas. Cuando una da una vuelta, la otra da dos. Los puntos vuelven arriba en la mitad de tiempo. El patrón se repite ahora 440 veces por segundo. Si antes oías el La grave, puede que oigas un salto de <strong>una octava hacia arriba</strong>.</p>
+        <h3>El bajo en el altavoz del móvil</h3>
+        <p>Quizá lo hayas notado con un altavoz pequeño. Apenas reproduce las notas más graves de una línea de bajo y aun así puedes tararearla. A menudo basta con los armónicos para seguir el movimiento del bajo.</p>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Riesci a continuare a canticchiare la stessa nota?</h2>
+        <p class="article-lead">Lauschebär ha mescolato cinque toni puri in un unico suono. La seconda volta toglie il più grave. Ascolta a volume moderato. Se vuoi, usa le cuffie.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Prima ascolta, poi canticchia</h3>
+          <p>Ascolta il suono 1 e canticchia la nota che ti rimane nell’orecchio. Ora ascolta il suono 2. Devi salire con la voce?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Suono 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Suono 2</button>
+          </div>
+        </div>
+
+        <p>Forse il secondo suono ti sembra più sottile o brillante, eppure riesci a cantare alla stessa altezza. In questo caso per te cambia soprattutto il <strong>timbro</strong>. Se distingui più note acute, ascolta la nota grave da sola e riprova a fare il confronto.</p>
+
+        <h3>Quale nota manca?</h3>
+        <p>Nel suono 1 il tono più grave vibra 220 volte al secondo. È la <strong>fondamentale</strong>, un La a 220 Hz. Al di sopra ci sono quattro <strong>armonici</strong> a 440, 660, 880 e 1100 Hz. Nel suono 2 Lauschebär suona solo questi quattro.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Scomponi il suono 2</h3>
+          <p>Ascolta prima la nota che manca. Nota quanto sono acuti i quattro armonici presi singolarmente. Riesci a sentire di nuovo il La grave quando suonano insieme?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Solo 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Armonici uno alla volta</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Armonici insieme</button>
+          </div>
+        </div>
+
+        <h3>Da dove viene il La grave?</h3>
+        <p>Immagina quattro ruote, ciascuna con un punto rosso sul bordo. All’inizio i punti sono tutti in alto. Mentre la prima ruota fa due giri, le altre ne fanno esattamente tre, quattro e cinque. Ora tutti i punti sono di nuovo in alto.</p>
+        <p>I quattro armonici vibrano a una frequenza pari a due, tre, quattro e cinque volte quella della fondamentale mancante. La forma d’onda che creano insieme si ripete <strong>220 volte al secondo</strong>. Il tuo orecchio può percepire un’altezza di 220 Hz anche se l’app non genera alcuna sinusoide a quella frequenza. È il fenomeno della <strong>fondamentale mancante</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Il La resta così grave?</h3>
+          <p>Confronta i suoni 2 e 3. La frequenza più bassa riprodotta è sempre 440 Hz. I numeri sotto le barre indicano le frequenze in hertz. Le linee tratteggiate segnano i toni mancanti.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Suono 2 · Quattro armonici
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Suono 3 · Solo 440 e 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Se togli i toni a 660 e 1100 Hz, restano due ruote. Mentre una fa un giro, l’altra ne fa due. I punti tornano in alto in metà tempo. Ora la forma d’onda si ripete 440 volte al secondo. Se prima sentivi il La grave, potresti sentire un salto di <strong>un’ottava verso l’alto</strong>.</p>
+        <h3>Il basso dall’altoparlante del telefono</h3>
+        <p>Forse l’hai notato con un piccolo altoparlante. Riproduce appena le note più gravi di una linea di basso, eppure riesci a canticchiarla. Spesso bastano gli armonici per seguire il movimento del basso.</p>
+      </div>
+    `,
+    nl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Kun je dezelfde toon blijven neuriën?</h2>
+        <p class="article-lead">Lauschebär heeft vijf zuivere tonen tot één klank gemengd. De tweede keer laat hij de laagste weg. Luister op een matig volume. Gebruik gerust een koptelefoon.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Eerst luisteren, dan neuriën</h3>
+          <p>Luister naar klank 1 en neurie de toon die in je oor blijft hangen. Speel nu klank 2 af. Moet je hoger gaan neuriën?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klank 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klank 2</button>
+          </div>
+        </div>
+
+        <p>Misschien klinkt de tweede klank dunner of helderder, maar kun je op dezelfde toonhoogte blijven neuriën. Dan hoor je vooral een verschil in <strong>klankkleur</strong>. Hoor je losse hoge tonen? Luister dan eerst naar de lage toon op zichzelf en vergelijk de klanken opnieuw.</p>
+
+        <h3>Welke toon ontbreekt?</h3>
+        <p>De laagste toon van klank 1 trilt 220 keer per seconde. Dat is de <strong>grondtoon</strong>, een A van 220 Hz. Daarboven liggen vier <strong>boventonen</strong> van 440, 660, 880 en 1100 Hz. Bij klank 2 speelt Lauschebär alleen die vier.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Haal klank 2 uit elkaar</h3>
+          <p>Luister eerst naar de ontbrekende toon. Hoor je hoe hoog de vier boventonen afzonderlijk klinken? Hoor je de lage A weer als ze samen klinken?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Alleen 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Boventonen één voor één</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Boventonen samen</button>
+          </div>
+        </div>
+
+        <h3>Waar komt die lage A vandaan?</h3>
+        <p>Stel je vier wielen voor met elk een rode stip op de rand. Alle stippen beginnen bovenaan. Terwijl het eerste wiel twee keer ronddraait, draaien de andere precies drie, vier en vijf keer rond. Nu staan alle stippen weer bovenaan.</p>
+        <p>De vier boventonen trillen twee, drie, vier en vijf keer zo snel als de ontbrekende grondtoon. Het patroon dat ze samen vormen, herhaalt zich <strong>220 keer per seconde</strong>. Je kunt een toonhoogte van 220 Hz horen, ook al speelt de app geen sinustoon van die frequentie. Dit heet het verschijnsel van de <strong>ontbrekende grondtoon</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Blijft de A nu ook zo laag?</h3>
+          <p>Vergelijk klank 2 en klank 3. De laagste gespeelde toon is nog steeds 440 Hz. De getallen onder de balkjes geven de frequenties in hertz aan. Een stippellijn geeft aan waar een toon ontbreekt.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klank 2 · Vier boventonen
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klank 3 · Alleen 440 en 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Laat 660 en 1100 Hz weg en er blijven twee wielen over. Als het ene één keer rond is, is het andere al twee keer rond. De stippen zijn in de helft van de tijd weer bovenaan. Het patroon herhaalt zich nu 440 keer per seconde. Hoorde je eerst de lage A? Dan hoor je nu misschien een sprong van <strong>een octaaf omhoog</strong>.</p>
+        <h3>De bas uit je telefoon</h3>
+        <p>Misschien ken je dit van een kleine luidspreker. Die geeft de laagste tonen van een baslijn nauwelijks weer en toch kun je de baslijn meeneuriën. Vaak zijn de boventonen genoeg om de bas te volgen.</p>
+      </div>
+    `,
+    no: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Kan du fortsette å nynne på samme tone?</h2>
+        <p class="article-lead">Lauschebär har blandet fem rene toner til én klang. Andre gang tar han bort den dypeste. Lytt med moderat lydstyrke. Bruk gjerne hodetelefoner.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Lytt først, så nynn</h3>
+          <p>Lytt til klang 1 og nynn tonen som sitter igjen i øret. Spill så klang 2. Må du gå opp i tonehøyde?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klang 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2</button>
+          </div>
+        </div>
+
+        <p>Kanskje den andre klangen virker tynnere eller lysere, men du kan fortsette å nynne i samme tonehøyde. Da er det først og fremst <strong>klangfargen</strong> som endrer seg for deg. Hører du flere høye toner hver for seg, kan du lytte til den dype tonen alene og prøve igjen.</p>
+
+        <h3>Hvilken tone mangler?</h3>
+        <p>Den dypeste tonen i klang 1 svinger 220 ganger i sekundet. Det er <strong>grunntonen</strong>, en A på 220 Hz. Over den ligger fire <strong>overtoner</strong> på 440, 660, 880 og 1100 Hz. I klang 2 spiller Lauschebär bare disse fire.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Plukk klang 2 fra hverandre</h3>
+          <p>Lytt først til tonen som mangler. Legg merke til hvor høye de fire overtonene er hver for seg. Hører du den dype A-en igjen når alle fire klinger sammen?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alene</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtoner én om gangen</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtoner sammen</button>
+          </div>
+        </div>
+
+        <h3>Hvor kommer den dype A-en fra?</h3>
+        <p>Se for deg fire hjul med en rød prikk på kanten av hvert hjul. Alle prikkene starter øverst. Mens det første hjulet går to runder, går de andre nøyaktig tre, fire og fem runder. Nå er alle prikkene øverst igjen.</p>
+        <p>De fire overtonene svinger to, tre, fire og fem ganger så raskt som grunntonen som mangler. Mønsteret de danner sammen, gjentar seg <strong>220 ganger i sekundet</strong>. Du kan høre en tonehøyde på 220 Hz selv om appen ikke spiller noen sinustone med den frekvensen. Dette fenomenet kalles <strong>den manglende grunntonen</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Er A-en like dyp nå?</h3>
+          <p>Sammenlign klang 2 og 3. Den dypeste tonen som spilles, er fortsatt 440 Hz. Tallene under strekene viser frekvensene i hertz. En stiplet strek viser at en tone mangler.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2 · Fire overtoner
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klang 3 · Bare 440 og 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Tar du bort 660 og 1100 Hz, står du igjen med to hjul. Når det ene har gått én runde, har det andre gått to. Prikkene er tilbake på toppen på halve tiden. Nå gjentar mønsteret seg 440 ganger i sekundet. Hvis du hørte den dype A-en i sted, hører du kanskje et sprang <strong>en oktav opp</strong>.</p>
+        <h3>Bassen fra mobilhøyttaleren</h3>
+        <p>Kanskje du har lagt merke til det med en liten høyttaler. Den gjengir knapt de dypeste tonene i en basslinje, men du kan likevel nynne med. Ofte er overtonene nok til at du kan følge bassen.</p>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Czy nadal możesz nucić ten sam dźwięk?</h2>
+        <p class="article-lead">Lauschebär połączył pięć czystych tonów w jeden dźwięk. Za drugim razem pomija najniższy ton. Ustaw umiarkowaną głośność. Jeśli chcesz, użyj słuchawek.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Najpierw posłuchaj, potem zanuć</h3>
+          <p>Posłuchaj dźwięku 1 i zanuć to, co zostało ci w uchu. Teraz włącz dźwięk 2. Czy musisz nucić wyżej?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Dźwięk 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Dźwięk 2</button>
+          </div>
+        </div>
+
+        <p>Drugi dźwięk może wydawać się cieńszy lub jaśniejszy, a mimo to nadal możesz nucić na tej samej wysokości. Wtedy słyszysz głównie zmianę <strong>barwy</strong>. Jeśli słyszysz osobne wysokie tony, posłuchaj najpierw samego niskiego tonu i powtórz porównanie.</p>
+
+        <h3>Którego tonu brakuje?</h3>
+        <p>Najniższy ton w dźwięku 1 drga 220 razy na sekundę. To <strong>ton podstawowy</strong>, czyli A o częstotliwości 220 Hz. Powyżej są cztery <strong>alikwoty</strong> o częstotliwościach 440, 660, 880 i 1100 Hz. W dźwięku 2 Lauschebär gra tylko te cztery.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Rozłóż dźwięk 2 na części</h3>
+          <p>Posłuchaj najpierw brakującego tonu. Zwróć uwagę, jak wysoko brzmi każdy z czterech alikwotów z osobna. Czy znów słyszysz niskie A, gdy wszystkie brzmią razem?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Samo 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Alikwoty po kolei</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Alikwoty razem</button>
+          </div>
+        </div>
+
+        <h3>Skąd się bierze niskie A?</h3>
+        <p>Wyobraź sobie cztery koła, każde z czerwoną kropką na obwodzie. Na początku wszystkie kropki są na górze. Gdy pierwsze koło wykona dwa obroty, pozostałe wykonają dokładnie trzy, cztery i pięć obrotów. Wszystkie kropki znów są na górze.</p>
+        <p>Cztery alikwoty drgają dwa, trzy, cztery i pięć razy szybciej niż brakujący ton podstawowy. Wspólny wzór ich drgań powtarza się <strong>220 razy na sekundę</strong>. Możesz więc słyszeć dźwięk o wysokości 220 Hz, choć aplikacja nie generuje tonu sinusoidalnego o tej częstotliwości. To zjawisko <strong>brakującego tonu podstawowego</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Czy A nadal brzmi tak nisko?</h3>
+          <p>Porównaj dźwięki 2 i 3. Najniższy odtwarzany ton wciąż ma 440 Hz. Liczby pod kreskami podają częstotliwości w hercach. Linie przerywane oznaczają brakujące tony.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Dźwięk 2 · Cztery alikwoty
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Dźwięk 3 · Tylko 440 i 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Po usunięciu tonów 660 i 1100 Hz zostają dwa koła. Gdy jedno wykona jeden obrót, drugie wykona dwa. Kropki wracają na górę w czasie o połowę krótszym. Teraz wzór powtarza się 440 razy na sekundę. Jeśli wcześniej było słychać niskie A, możesz teraz usłyszeć skok <strong>o oktawę w górę</strong>.</p>
+        <h3>Bas z głośnika telefonu</h3>
+        <p>Może znasz ten efekt z małego głośnika. Ledwo odtwarza najniższe dźwięki linii basu, a mimo to możesz ją zanucić. Często wystarczą same alikwoty, żeby śledzić przebieg linii basu.</p>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Aynı sesi mırıldanmaya devam edebilir misin?</h2>
+        <p class="article-lead">Lauschebär beş saf tonu birleştirip tek bir ses oluşturdu. İkinci seferde en pes tonu çıkarıyor. Ses düzeyini orta seviyede tut. İstersen kulaklık kullan.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Önce dinle, sonra mırıldan</h3>
+          <p>İlk sesi dinle ve kulağında kalan notayı mırıldan. Şimdi ikinci sesi dinle. Daha tiz bir nota söylemen gerekiyor mu?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ 1. ses</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. ses</button>
+          </div>
+        </div>
+
+        <p>İkinci ses sana daha ince ya da parlak gelebilir. Yine de aynı yükseklikte mırıldanmaya devam edebiliyorsan senin için asıl değişen şey <strong>tını</strong> demektir. Tiz sesleri ayrı ayrı duyuyorsan önce pes sesi tek başına dinle, sonra iki sesi yeniden karşılaştır.</p>
+
+        <h3>Hangi ses eksik?</h3>
+        <p>İlk sesteki en pes ton saniyede 220 kez titreşir. Bu, 220 Hz frekansındaki La, yani <strong>temel ses</strong>. Üstünde dört <strong>doğuşkan</strong> var. Frekansları 440, 660, 880 ve 1100 Hz. İkinci seste Lauschebär yalnızca bu dördünü çalıyor.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>İkinci sesi parçalarına ayır</h3>
+          <p>Önce eksik olan sesi dinle. Ardından dört doğuşkanın tek tek ne kadar tiz duyulduğuna dikkat et. Dördü birlikte çalınca pes La sesini yeniden duyabiliyor musun?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Yalnızca 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Doğuşkanlar tek tek</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Doğuşkanlar birlikte</button>
+          </div>
+        </div>
+
+        <h3>Pes La nereden geliyor?</h3>
+        <p>Her birinin kenarında kırmızı bir nokta olan dört tekerlek düşün. Başlangıçta tüm noktalar en üstte. İlk tekerlek iki tur atarken diğerleri tam üç, dört ve beş tur atıyor. Şimdi bütün noktalar yine en üstte.</p>
+        <p>Dört doğuşkan, eksik olan temel sesin frekansının iki, üç, dört ve beş katında titreşir. Birlikte oluşturdukları dalga biçimi <strong>saniyede 220 kez</strong> tekrarlanır. Uygulama bu frekansta bir sinüs dalgası üretmese de kulağın 220 Hz’lik bir ses algılayabilir. Bu olaya <strong>eksik temel ses</strong> denir.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>La yine bu kadar pes mi?</h3>
+          <p>İkinci ve üçüncü sesi karşılaştır. Çalınan en pes ton hâlâ 440 Hz. Çubukların altındaki sayılar frekansı hertz cinsinden gösterir. Kesik çizgiler eksik sesleri belirtir.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. ses · Dört doğuşkan
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ 3. ses · Yalnızca 440 ve 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>660 ve 1100 Hz’lik sesleri çıkarınca geriye iki tekerlek kalır. Biri bir tur atarken diğeri iki tur atar. Noktalar yarı sürede yeniden en üste gelir. Dalga biçimi artık saniyede 440 kez tekrarlanır. Daha önce pes La sesini duyduysan şimdi sesin <strong>bir oktav tizleştiğini</strong> duyabilirsin.</p>
+        <h3>Telefonun hoparlöründen gelen bas</h3>
+        <p>Belki küçük bir hoparlörde fark etmişsindir. Bas çizgisinin en pes notalarını zar zor verir, ama sen yine de bası mırıldanabilirsin. Basın nereye gittiğini duymak için çoğu zaman doğuşkanlar yeter.</p>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Чи можеш ти й далі наспівувати ту саму ноту?</h2>
+        <p class="article-lead">Lauschebär поєднав п’ять чистих тонів в один звук. Удруге він прибирає найнижчий тон. Слухай на помірній гучності. Якщо хочеш, скористайся навушниками.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Спочатку послухай, потім наспівай</h3>
+          <p>Послухай звук 1 і наспівай ноту, що залишилася у вухах. Тепер увімкни звук 2. Чи треба співати вище?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Звук 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Звук 2</button>
+          </div>
+        </div>
+
+        <p>Можливо, другий звук здається тоншим або яскравішим, а ти й далі можеш співати на тій самій висоті. Тоді для тебе змінився передусім <strong>тембр</strong>. Якщо чуєш окремі високі тони, послухай низький тон окремо й порівняй звуки ще раз.</p>
+
+        <h3>Якого тону бракує?</h3>
+        <p>Найнижчий тон у звуці 1 здійснює 220 коливань за секунду. Це <strong>основний тон</strong>, нота Ля з частотою 220 Гц. Вище звучать чотири <strong>обертони</strong> з частотами 440, 660, 880 і 1100 Гц. У звуці 2 Lauschebär грає лише ці чотири тони.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Розбери звук 2 на складові</h3>
+          <p>Спершу послухай тон, якого бракує. Зверни увагу, як високо звучить кожен із чотирьох обертонів окремо. Коли всі чотири звучать разом, чи знову чуєш низьке Ля?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Лише 220 Гц</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Обертони по черзі</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Обертони разом</button>
+          </div>
+        </div>
+
+        <h3>Звідки береться низьке Ля?</h3>
+        <p>Уяви чотири колеса з червоною цяткою на ободі кожного. Спочатку всі цятки вгорі. Поки перше колесо робить два оберти, інші роблять рівно три, чотири й п’ять обертів. Тепер усі цятки знову вгорі.</p>
+        <p>Частоти чотирьох обертонів у два, три, чотири й п’ять разів вищі за частоту відсутнього основного тону. Спільний малюнок коливань повторюється <strong>220 разів за секунду</strong>. Ти можеш чути звук висотою 220 Гц, хоча застосунок не відтворює синусоїду такої частоти. Це явище <strong>відсутнього основного тону</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Чи й тепер Ля таке низьке?</h3>
+          <p>Порівняй звуки 2 і 3. Найнижчий відтворюваний тон і далі має частоту 440 Гц. Числа під рисками позначають частоти в герцах. Пунктир показує, де бракує тону.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Звук 2 · Чотири обертони
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Звук 3 · Лише 440 і 880 Гц
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Якщо прибрати 660 і 1100 Гц, залишиться два колеса. Поки одне робить один оберт, друге робить два. Цятки повертаються нагору вдвічі швидше. Тепер малюнок повторюється 440 разів за секунду. Якщо раніше тобі було чутно низьке Ля, тепер можеш почути стрибок <strong>на октаву вгору</strong>.</p>
+        <h3>Бас із динаміка телефона</h3>
+        <p>Можливо, тобі знайоме це звучання маленького динаміка. Він ледь відтворює найнижчі ноти басової лінії, а ти все одно можеш її наспівувати. Часто самих обертонів досить, щоб стежити за рухом баса.</p>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>کیا آپ وہی سُر گنگناتے رہ سکتے ہیں؟</h2>
+        <p class="article-lead">⁦Lauschebär⁩ نے پانچ خالص سُر ملا کر ایک آواز بنائی ہے۔ دوسری بار وہ سب سے نیچا سُر نکال دیتا ہے۔ آواز کی شدت درمیانی رکھیے۔ چاہیں تو ہیڈفون استعمال کیجیے۔</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>پہلے سنیے، پھر گنگنائیے</h3>
+          <p>پہلی آواز سنیے اور جو سُر کان میں رہ جائے اسے گنگنائیے۔ اب دوسری آواز سنیے۔ کیا آپ کو پہلے سے اونچا سُر گانا پڑا؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ پہلی آواز</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ دوسری آواز</button>
+          </div>
+        </div>
+
+        <p>شاید دوسری آواز زیادہ باریک یا چمک دار لگے، پھر بھی آپ اسی اونچائی پر گنگناتے رہ سکیں۔ ایسی صورت میں آپ کو سب سے زیادہ فرق <strong>آواز کے رنگ</strong> میں محسوس ہوا۔ اگر آپ کو الگ الگ اونچے سُر سنائی دیں تو پہلے نیچا سُر اکیلا سنیے اور پھر دونوں آوازوں کا موازنہ کیجیے۔</p>
+
+        <h3>کون سا سُر غائب ہے؟</h3>
+        <p>پہلی آواز کے سب سے نیچے سُر میں ایک سیکنڈ میں 220 ارتعاش ہوتے ہیں۔ یہ <strong>بنیادی سُر</strong> ہے، یعنی 220 ہرٹز کا ⁦A⁩۔ اس کے اوپر چار <strong>اوورٹونز</strong> ہیں جن کی فریکوئنسی 440، 660، 880 اور 1100 ہرٹز ہے۔ دوسری آواز میں ⁦Lauschebär⁩ صرف یہی چار بجاتا ہے۔</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>دوسری آواز کے سُر الگ الگ سنیے</h3>
+          <p>پہلے غائب سُر سنیے۔ پھر غور کیجیے کہ چاروں اوورٹونز الگ الگ کتنے اونچے لگتے ہیں۔ جب چاروں ایک ساتھ بجتے ہیں تو کیا آپ کو پھر سے نیچا ⁦A⁩ سنائی دیتا ہے؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ صرف 220 ہرٹز</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ اوورٹونز ایک ایک کر کے</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ اوورٹونز ایک ساتھ</button>
+          </div>
+        </div>
+
+        <h3>نیچا ⁦A⁩ کہاں سے آتا ہے؟</h3>
+        <p>چار پہیوں کا تصور کیجیے جن میں سے ہر ایک کے کنارے پر ایک سرخ نقطہ ہے۔ شروع میں سب نقطے اوپر ہیں۔ جتنی دیر میں پہلا پہیہ دو چکر لگاتا ہے، اتنی دیر میں باقی پہیے بالترتیب پورے تین، چار اور پانچ چکر لگاتے ہیں۔ اب سب نقطے پھر اوپر ہیں۔</p>
+        <p>چاروں اوورٹونز کی فریکوئنسی غائب بنیادی سُر کی فریکوئنسی سے بالترتیب دو، تین، چار اور پانچ گنا ہے۔ ان کی لہروں سے مل کر بننے والی شکل <strong>ایک سیکنڈ میں 220 بار</strong> دہرائی جاتی ہے۔ آپ کو 220 ہرٹز کا سُر سنائی دے سکتا ہے حالانکہ ایپ اس فریکوئنسی کی کوئی سائن لہر پیدا نہیں کرتی۔ اسی کو <strong>غائب بنیادی سُر</strong> کا مظہر کہتے ہیں۔</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>کیا ⁦A⁩ اب بھی اتنا ہی نیچا ہے؟</h3>
+          <p>دوسری اور تیسری آواز کا موازنہ کیجیے۔ سب سے نیچے بجنے والے سُر کی فریکوئنسی اب بھی 440 ہرٹز ہے۔ لکیروں کے نیچے درج اعداد ہرٹز میں فریکوئنسی بتاتے ہیں۔ ٹوٹی ہوئی لکیر غائب سُر کی جگہ دکھاتی ہے۔</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ دوسری آواز · چار اوورٹونز
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ تیسری آواز · صرف 440 اور 880 ہرٹز
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>660 اور 1100 ہرٹز کے سُر ہٹا دیں تو صرف دو پہیے رہ جاتے ہیں۔ جتنی دیر میں ایک پہیہ ایک چکر لگاتا ہے، دوسرا دو چکر لگا لیتا ہے۔ دونوں نقطے آدھے وقت میں پھر اوپر پہنچ جاتے ہیں۔ اب لہروں کی شکل ایک سیکنڈ میں 440 بار دہرائی جاتی ہے۔ اگر پہلے آپ کو نیچا ⁦A⁩ سنائی دیا تھا تو اب شاید آپ کو سُر <strong>ایک آکٹیو اوپر</strong> جاتا سنائی دے۔</p>
+        <h3>فون کے اسپیکر سے بیس کی آواز</h3>
+        <p>شاید آپ نے چھوٹے اسپیکر پر یہ محسوس کیا ہو۔ بیس لائن کے سب سے نیچے سُر اس پر بمشکل سنائی دیتے ہیں، پھر بھی آپ بیس لائن گنگنا سکتے ہیں۔ اکثر صرف اوورٹونز ہی سے اندازہ ہو جاتا ہے کہ بیس کس طرف جا رہی ہے۔</p>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>هل تستطيع أن تواصل الدندنة على النغمة نفسها؟</h2>
+        <p class="article-lead">مزج ⁦Lauschebär⁩ خمس نغمات نقية في صوت واحد. في المرة الثانية يحذف أغلظها. استمع بمستوى صوت معتدل. يمكنك استخدام سماعات الرأس إن شئت.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>استمع أولًا ثم دندن</h3>
+          <p>استمع إلى الصوت 1 ودندن بالنغمة التي تبقى في أذنك. شغّل الآن الصوت 2. هل تحتاج إلى رفع طبقة صوتك؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ الصوت 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ الصوت 2</button>
+          </div>
+        </div>
+
+        <p>قد يبدو الصوت الثاني أرقّ أو أكثر إشراقًا، ومع ذلك تستطيع مواصلة الدندنة على الطبقة نفسها. في هذه الحالة، أهم ما تغيّر في أذنك هو <strong>لون الصوت</strong>. إذا سمعت نغمات حادّة منفصلة، فاستمع إلى النغمة الغليظة وحدها ثم أعد المقارنة.</p>
+
+        <h3>أيّ نغمة غابت؟</h3>
+        <p>تهتز أغلظ نغمة في الصوت 1 بمعدّل 220 مرة في الثانية. هذه هي <strong>النغمة الأساسية</strong>، وهي نغمة ⁦A⁩ بتردد 220 هرتز. وفوقها أربع <strong>نغمات توافقية</strong> بترددات 440 و660 و880 و1100 هرتز. في الصوت 2 يعزف ⁦Lauschebär⁩ هذه النغمات الأربع فقط.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>استمع إلى مكوّنات الصوت 2</h3>
+          <p>استمع أولًا إلى النغمة الغائبة. ثم لاحظ كم تبدو النغمات التوافقية الأربع حادّة حين تسمع كلًّا منها على حدة. هل تسمع نغمة ⁦A⁩ الغليظة من جديد حين تجتمع النغمات الأربع؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 هرتز وحدها</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ التوافقيات واحدة تلو الأخرى</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ التوافقيات معًا</button>
+          </div>
+        </div>
+
+        <h3>من أين تأتي نغمة ⁦A⁩ الغليظة؟</h3>
+        <p>تخيّل أربع عجلات على حافة كل منها نقطة حمراء. تبدأ النقاط كلها من الأعلى. ريثما تُتمّ العجلة الأولى دورتين، تُتمّ الأخريات ثلاث دورات وأربعًا وخمسًا بالضبط. ها هي النقاط كلها في الأعلى من جديد.</p>
+        <p>ترددات النغمات التوافقية الأربع تساوي ضعف تردد النغمة الأساسية الغائبة وثلاثة أضعافه وأربعة أضعافه وخمسة أضعافه. يتكرر النمط الذي تشكّله معًا <strong>220 مرة في الثانية</strong>. تستطيع أذنك إدراك طبقة صوت ترددها 220 هرتز رغم أن التطبيق لا يولّد موجة جيبية بهذا التردد. هذه ظاهرة <strong>النغمة الأساسية الغائبة</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>هل تبقى نغمة ⁦A⁩ بهذا الغِلَظ؟</h3>
+          <p>قارن الصوت 2 بالصوت 3. ما زال أقل تردد يصدره التطبيق 440 هرتز. تبيّن الأرقام تحت الخطوط الترددات بالهرتز. يشير الخط المتقطع إلى نغمة غائبة.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ الصوت 2 · أربع نغمات توافقية
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ الصوت 3 · 440 و880 هرتز فقط
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>احذف نغمتَي 660 و1100 هرتز، فتبقى عجلتان فقط. عندما تُتمّ إحداهما دورة واحدة، تُتمّ الأخرى دورتين. تعود النقطتان إلى الأعلى في نصف الوقت. الآن يتكرر النمط 440 مرة في الثانية. إذا كنت تسمع نغمة ⁦A⁩ الغليظة من قبل، فقد تسمع الآن قفزة <strong>بمقدار أوكتاف إلى الأعلى</strong>.</p>
+        <h3>الباص من مكبّر صوت الهاتف</h3>
+        <p>ربما لاحظت هذا مع مكبّر صوت صغير. بالكاد يُسمع منه أغلظ نغمات خط الباص، ومع ذلك يمكنك أن تدندن معه. غالبًا ما تكفي التوافقيات لتتبع حركة الباص.</p>
+      </div>
+    `,
+    sv: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Kan du fortsätta nynna på samma ton?</h2>
+        <p class="article-lead">Lauschebär har blandat fem rena toner till en enda klang. Andra gången tar han bort den lägsta. Lyssna på måttlig volym. Använd gärna hörlurar.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Lyssna först, nynna sedan</h3>
+          <p>Lyssna på klang 1 och nynna på tonen som dröjer sig kvar i örat. Spela nu klang 2. Behöver du gå upp i tonhöjd?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klang 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2</button>
+          </div>
+        </div>
+
+        <p>Kanske låter den andra klangen tunnare eller ljusare, men du kan fortsätta nynna på samma tonhöjd. Då är det framför allt <strong>klangfärgen</strong> som förändras för dig. Om du hör flera höga toner var för sig kan du lyssna på den låga tonen ensam och sedan jämföra igen.</p>
+
+        <h3>Vilken ton saknas?</h3>
+        <p>Den lägsta tonen i klang 1 svänger 220 gånger i sekunden. Det är <strong>grundtonen</strong>, ett A på 220 Hz. Ovanför den finns fyra <strong>övertoner</strong> på 440, 660, 880 och 1100 Hz. I klang 2 spelar Lauschebär bara de fyra.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Plocka isär klang 2</h3>
+          <p>Lyssna först på tonen som saknas. Lägg märke till hur höga de fyra övertonerna låter var för sig. Hör du det låga A:et igen när alla fyra klingar tillsammans?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Bara 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Övertoner en i taget</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Övertoner tillsammans</button>
+          </div>
+        </div>
+
+        <h3>Varifrån kommer det låga A:et?</h3>
+        <p>Föreställ dig fyra hjul med en röd prick på kanten av varje hjul. Alla prickar börjar högst upp. Medan det första hjulet snurrar två varv snurrar de andra exakt tre, fyra och fem varv. Nu är alla prickar högst upp igen.</p>
+        <p>De fyra övertonerna svänger två, tre, fyra och fem gånger så snabbt som den grundton som saknas. Mönstret de bildar tillsammans upprepas <strong>220 gånger i sekunden</strong>. Du kan uppfatta en tonhöjd på 220 Hz trots att appen inte spelar någon sinuston med den frekvensen. Fenomenet kallas <strong>den saknade grundtonen</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Är A:et lika lågt nu?</h3>
+          <p>Jämför klang 2 och 3. Den lägsta tonen som spelas är fortfarande 440 Hz. Talen under strecken visar frekvenserna i hertz. Streckade linjer visar var toner saknas.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2 · Fyra övertoner
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klang 3 · Bara 440 och 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Tar du bort 660 och 1100 Hz återstår två hjul. När det ena har snurrat ett varv har det andra snurrat två. Prickarna är tillbaka högst upp på halva tiden. Nu upprepas mönstret 440 gånger i sekunden. Om du hörde det låga A:et förut kanske du hör ett språng <strong>en oktav uppåt</strong>.</p>
+        <h3>Basen från mobilens högtalare</h3>
+        <p>Du kanske har märkt det med en liten högtalare. Den återger knappt de lägsta tonerna i en basgång, men ändå kan du nynna med. Ofta räcker övertonerna för att du ska kunna följa basgången.</p>
+      </div>
+    `,
+    el: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Πείραμα ακρόασης</span>
+        <h2>Μπορείς να συνεχίσεις να σιγοτραγουδάς την ίδια νότα;</h2>
+        <p class="article-lead">Ο Lauschebär ένωσε πέντε καθαρούς τόνους σε έναν ήχο. Τη δεύτερη φορά αφαιρεί τον χαμηλότερο. Άκου σε μέτρια ένταση. Αν θέλεις, βάλε ακουστικά.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Άκου και μετά σιγοτραγούδησε</h3>
+          <p>Άκου τον ήχο 1 και σιγοτραγούδησε τη νότα που σου μένει στο αυτί. Τώρα άκου τον ήχο 2. Χρειάζεται να τραγουδήσεις πιο ψηλά;</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Ήχος 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Ήχος 2</button>
+          </div>
+        </div>
+
+        <p>Ίσως ο δεύτερος ήχος να σου φαίνεται πιο λεπτός ή πιο λαμπερός, αλλά να μπορείς να συνεχίσεις στο ίδιο τονικό ύψος. Τότε αυτό που αλλάζει κυρίως για σένα είναι το <strong>ηχόχρωμα</strong>. Αν ξεχωρίζεις μεμονωμένες ψηλές νότες, άκου πρώτα τη χαμηλή νότα μόνη της και κάνε ξανά τη σύγκριση.</p>
+
+        <h3>Ποια νότα λείπει;</h3>
+        <p>Ο χαμηλότερος τόνος στον ήχο 1 κάνει 220 ταλαντώσεις το δευτερόλεπτο. Είναι η <strong>θεμελιώδης συχνότητα</strong>, ένα Λα στα 220 Hz. Πιο ψηλά ακούγονται τέσσερις <strong>αρμονικοί</strong> στα 440, 660, 880 και 1100 Hz. Στον ήχο 2 ο Lauschebär παίζει μόνο αυτούς τους τέσσερις.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Από τι αποτελείται ο ήχος 2;</h3>
+          <p>Άκου πρώτα τη νότα που λείπει. Πρόσεξε πόσο ψηλά ακούγεται ο καθένας από τους τέσσερις αρμονικούς χωριστά. Ακούς ξανά το χαμηλό Λα όταν ακούγονται όλοι μαζί;</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Μόνο 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Αρμονικοί ένας ένας</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Αρμονικοί μαζί</button>
+          </div>
+        </div>
+
+        <h3>Από πού έρχεται το χαμηλό Λα;</h3>
+        <p>Φαντάσου τέσσερις τροχούς με μια κόκκινη κουκκίδα στην περιφέρεια του καθενός. Όλες οι κουκκίδες ξεκινούν από το πάνω μέρος. Όσο ο πρώτος τροχός κάνει δύο στροφές, οι άλλοι κάνουν ακριβώς τρεις, τέσσερις και πέντε. Τώρα όλες οι κουκκίδες είναι πάλι πάνω.</p>
+        <p>Οι τέσσερις αρμονικοί έχουν συχνότητες δύο, τρεις, τέσσερις και πέντε φορές τη θεμελιώδη συχνότητα που λείπει. Το μοτίβο που σχηματίζουν μαζί επαναλαμβάνεται <strong>220 φορές το δευτερόλεπτο</strong>. Μπορείς να αντιληφθείς τονικό ύψος 220 Hz παρόλο που η εφαρμογή δεν παράγει ημιτονοειδές κύμα σε αυτή τη συχνότητα. Είναι το φαινόμενο της <strong>απούσας θεμελιώδους</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Μένει το Λα τόσο χαμηλά;</h3>
+          <p>Σύγκρινε τους ήχους 2 και 3. Η χαμηλότερη συχνότητα που παίζει η εφαρμογή παραμένει στα 440 Hz. Οι αριθμοί κάτω από τις γραμμές δείχνουν τις συχνότητες σε χερτζ. Οι διακεκομμένες γραμμές δείχνουν ποιοι τόνοι λείπουν.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Ήχος 2 · Τέσσερις αρμονικοί
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Ήχος 3 · Μόνο 440 και 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Αν αφαιρέσεις τα 660 και τα 1100 Hz, μένουν δύο τροχοί. Όσο ο ένας κάνει μία στροφή, ο άλλος κάνει δύο. Οι κουκκίδες επιστρέφουν στην κορυφή στον μισό χρόνο. Τώρα το μοτίβο επαναλαμβάνεται 440 φορές το δευτερόλεπτο. Αν πριν άκουγες το χαμηλό Λα, ίσως τώρα ακούσεις ένα άλμα <strong>μιας οκτάβας προς τα πάνω</strong>.</p>
+        <h3>Το μπάσο από το ηχείο του κινητού</h3>
+        <p>Ίσως το έχεις προσέξει σε ένα μικρό ηχείο. Με το ζόρι αναπαράγει τις χαμηλότερες νότες του μπάσου, κι όμως μπορείς να σιγοτραγουδήσεις τη γραμμή του. Συχνά οι αρμονικοί αρκούν για να ακολουθήσεις την κίνηση του μπάσου.</p>
       </div>
     `
   }))

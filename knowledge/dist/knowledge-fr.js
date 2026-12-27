@@ -3252,52 +3252,52 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Réécoute C en imaginant que la personne que tu attends descend enfin du train. Puis écoute la même version en imaginant le train qui s’éloigne. Ton impression change ? L’histoire que tu imagines joue aussi sur ce que tu ressens.</p>
         <p><strong>La prochaine fois que tu écoutes une chanson,</strong> décris d’abord son ambiance. Écoute ensuite le tempo et chante la mélodie. Puis vérifie si le dernier accord est majeur ou mineur. Tu apprendras à distinguer les deux, même quand les adieux sont en majeur.</p>
       </div>
-    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The note that isn’t there","subtitle":"What do you hear when Lauschebär takes away the lowest note?","tag":"Psychoacoustics","render":() => `
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"La note qui n’est pas là","subtitle":"Qu’entends-tu quand Lauschebär retire le son le plus grave ?","tag":"Psychoacoustique","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you keep humming the same note?</h2>
-        <p class="article-lead">Lauschebär has mixed five pure tones into one sound. The second time around, he leaves out the lowest one. Listen at a moderate volume. Try headphones if you like.</p>
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Peux-tu continuer à fredonner la même note ?</h2>
+        <p class="article-lead">Lauschebär a mélangé cinq sons purs pour former un seul son. La deuxième fois, il retire le plus grave. Écoute à volume modéré, au casque si tu veux.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Listen first, then hum</h3>
-          <p>Play sound 1 and hum the note that sticks in your ear. Now play sound 2. Do you need to hum a higher note?</p>
+          <h3>Écoute, puis fredonne</h3>
+          <p>Écoute le son 1 et fredonne la note qui te reste dans l’oreille. Passe au son 2. Dois-tu chanter plus haut ?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sound 1</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2</button>
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Son 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Son 2</button>
           </div>
         </div>
 
-        <p>The second sound may seem thinner or brighter, yet you can keep humming at the same pitch. In that case, the main change you hear is in the <strong>timbre</strong>. If you hear separate high notes, try the comparison again after listening to the low note on its own.</p>
+        <p>Le deuxième son te paraît peut-être plus fin ou plus brillant, mais tu peux continuer à fredonner à la même hauteur. Dans ce cas, c’est surtout le <strong>timbre</strong> qui change pour toi. Si tu entends plusieurs notes aiguës distinctes, écoute la note grave seule avant de refaire la comparaison.</p>
 
-        <h3>Which note is missing?</h3>
-        <p>The lowest tone in sound 1 vibrates 220 times a second. That’s the <strong>fundamental</strong>, an A at 220 Hz. Above it are four <strong>overtones</strong> at 440, 660, 880 and 1100 Hz. In sound 2, Lauschebär plays just those four.</p>
+        <h3>Quelle note manque ?</h3>
+        <p>Dans le son 1, la note la plus grave vibre 220 fois par seconde. C’est la <strong>fondamentale</strong>, un La à 220 Hz. Au-dessus, on trouve quatre <strong>harmoniques</strong> à 440, 660, 880 et 1100 Hz. Dans le son 2, Lauschebär ne joue que ces quatre-là.</p>
         <div class="article-highlight-box fundamental-demo">
-          <h3>Take sound 2 apart</h3>
-          <p>Listen to the missing note first. Then notice how high the four overtones sound on their own. Can you pick out the low A again when all four play together?</p>
+          <h3>Décompose le son 2</h3>
+          <p>Écoute d’abord la note absente. Remarque comme les quatre harmoniques sont aigus quand tu les écoutes séparément. Retrouves-tu le La grave quand ils sonnent ensemble ?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alone</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtones one by one</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtones together</button>
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz seulement</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Harmoniques un par un</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Harmoniques ensemble</button>
           </div>
         </div>
 
-        <h3>Where does the low A come from?</h3>
-        <p>Picture four wheels, each with a red dot on its rim. All the dots start at the top. By the time the first wheel has turned twice, the others have turned exactly three, four and five times. Now all the dots are back at the top.</p>
-        <p>The four overtones vibrate two, three, four and five times as fast as the missing fundamental. Their combined pattern repeats <strong>220 times a second</strong>. Your ear can pick up a pitch of 220 Hz even though the app plays no sine wave at that frequency. This is called the <strong>missing fundamental</strong>.</p>
+        <h3>D’où vient le La grave ?</h3>
+        <p>Imagine quatre roues avec un point rouge sur le bord de chacune. Au départ, tous les points sont en haut. Le temps que la première roue fasse deux tours, les autres en font exactement trois, quatre et cinq. Tous les points se retrouvent en haut.</p>
+        <p>Les quatre harmoniques vibrent deux, trois, quatre et cinq fois plus vite que la fondamentale absente. Le motif qu’ils forment se répète <strong>220 fois par seconde</strong>. Ton oreille peut percevoir une hauteur de 220 Hz même si l’appli ne joue aucune sinusoïde à cette fréquence. C’est le phénomène de la <strong>fondamentale absente</strong>.</p>
 
         <div class="article-highlight-box fundamental-demo">
-          <h3>Will the A stay low this time?</h3>
-          <p>Compare sound 2 with sound 3. The lowest tone played is still 440 Hz. The numbers below the bars are frequencies in hertz. Dashed lines mark missing tones.</p>
-          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2 · Four overtones
+          <h3>Le La reste-t-il aussi grave ?</h3>
+          <p>Compare les sons 2 et 3. La fréquence la plus basse jouée reste de 440 Hz. Les nombres sous les barres indiquent les fréquences en hertz. Les pointillés marquent les sons absents.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Son 2 · Quatre harmoniques
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
           </button>
-          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sound 3 · Only 440 and 880 Hz
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Son 3 · Seulement 440 et 880 Hz
             <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
           </button>
         </div>
 
-        <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
-        <h3>Bass from a phone speaker</h3>
-        <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+        <p>Retire les sons à 660 et 1100 Hz. Il reste deux roues. Quand l’une fait un tour, l’autre en fait deux. Les points reviennent en haut en deux fois moins de temps. Le motif se répète maintenant 440 fois par seconde. Si tu entendais le La grave, tu peux entendre un saut <strong>d’une octave vers le haut</strong>.</p>
+        <h3>Les basses sur ton téléphone</h3>
+        <p>Tu l’as peut-être remarqué sur un petit haut-parleur. Il restitue à peine les notes les plus graves d’une ligne de basse, et pourtant tu peux la fredonner. Les harmoniques suffisent souvent pour suivre la basse.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
