@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "كيف يعمل تمرين «علامات العزف»",
     sv: "Så fungerar ”Speltecken”",
     el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»",
-    fi: "Näin ”Soittomerkit” toimii"
+    fi: "Näin ”Soittomerkit” toimii",
+    ja: "「奏法記号」の仕組み"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
     sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet.",
     el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου.",
-    fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa."
+    fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa.",
+    ja: "数字は押さえる場所を、記号は弾き方を示します。ここでは、印刷譜の形と、ネットのタブ譜での形の両方を覚えます。"
   }),
   sections: html({
     de: `
@@ -840,6 +843,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Ei yhtä vakiintunutta käytäntöä</h4>
         <p>Tabulatuurit eivät ole yhtenäisiä. Sama merkki voi näyttää erilaiselta tai tarkoittaa jotain muuta. Alussa tai lopussa on usein merkkien selitys, ja se ratkaisee.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 読む：</strong>記号を見て意味を選ぶ問題と、その逆の問題があります。迷ったら<strong>ヒント</strong>を使いましょう。</li>
+        <li><strong>2. 答える：</strong>答えると、記号の名前が表示され、その響きが鳴ります。先に出すと答えがわかってしまうからです。</li>
+        <li><strong>3. 間違えたとき：</strong>選んだ答えがどの記号のものかがわかり、もう一度答えられます。どちらの記号も、あとでまた出てきます。</li>
+      </ul>
+
+      <h3>レベル1：基本の記号</h3>
+      <ul class="article-steps-list">
+        <li><strong>開放弦</strong><code>0</code>：弦を押さえずに弾きます。</li>
+        <li><strong>ミュート音</strong><code>x</code>：押さえるほうの手で弦に触れるだけです。はっきりした音ではなく、「カツッ」という音がします。</li>
+        <li><strong>縦に重なった数字：</strong>すべての音を同時に弾きます。</li>
+        <li><strong>ハンマリング・オン</strong><code>5h7</code>：弾くのは最初の音だけです。2つ目の音は、押さえるほうの指で弦を叩いて鳴らします。</li>
+        <li><strong>プリング・オフ</strong><code>7p5</code>：指を弦から離し、低いほうの音を鳴らします。</li>
+        <li><strong>スライド</strong><code>5/7</code>と<code>7&#92;5</code>：指を弦の上で、次のフレットまで上か下へ滑らせます。</li>
+        <li><strong>チョーキング（ベンド）</strong><code>7b8</code>：弦を横に押して、音を高くします。</li>
+        <li><strong>ヴィブラート</strong><code>7~</code>：押さえている指で弦を軽く動かし、音を揺らします。</li>
+      </ul>
+
+      <h3>レベル2：そのほかの記号</h3>
+      <ul class="article-steps-list">
+        <li><strong>半音チョーキング</strong><code>7b8</code>：矢印に½と書かれています。半音、つまり1フレット分押し上げます。</li>
+        <li><strong>1音チョーキング</strong><code>7b9</code>：矢印に「full」と書かれています。全音、つまり2フレット分押し上げます。</li>
+        <li><strong>チョーキングとリリース</strong><code>7b9r7</code>：押し上げてから、弦を元に戻します。</li>
+        <li><strong>ブリッジミュート</strong><code>PM---</code>：弾くほうの手の側面を、ブリッジのところで弦に軽くのせます。短く、こもった音になります。破線は、どこまで続くかを示します。</li>
+        <li><strong>レット・リング</strong><code>let ring---</code>：音を止めずに、重ねて響かせます。</li>
+        <li><strong>ナチュラル・ハーモニクス</strong><code>&lt;12&gt;</code>：フレットの真上で、押さえずに弦に触れます。鐘のように明るい音がします。</li>
+        <li><strong>タッピング</strong><code>12t</code>：弾くほうの手の指で、フレットを叩きます。</li>
+        <li><strong>トリル</strong><code>5tr7</code>：2つの音をすばやく行き来します。</li>
+        <li><strong>ダウン・ピッキング</strong><code>d</code>：床のほうへ、下向きに弾きます。印刷譜の記号は四角く、下が開いています。</li>
+        <li><strong>アップ・ピッキング</strong><code>u</code>：上向きに弾きます。印刷譜の記号はVの形です。</li>
+        <li><strong>かっこ付きの数字</strong><code>(5)</code>：音がそのまま響き続けているか、弱く弾くかのどちらかです。どちらなのかは、タブ譜の凡例でわかります。</li>
+      </ul>
+
+      <h3>レベル3：耳で</h3>
+      <ul class="article-steps-list">
+        <li><strong>聴く：</strong>どの答えも、同じフレットから始まります。よく聴いて、合う記号を選びましょう。</li>
+        <li><strong>上がるとき：</strong>ハンマリングでは、2つ目の音が弾き直さずに跳び上がります。スライドではフレットごとに進み、チョーキングでは段差なく上がります。</li>
+        <li><strong>下がるとき：</strong>弾き直しが聞こえますか？ それなら、両方の音を弾いています。プリングでは音がすぐに下がり、スライドでは間のフレットの音が一瞬聞こえます。</li>
+        <li><strong>1つの音：</strong>そのままですか、揺れますか、1フレット分または2フレット分上がりますか？</li>
+        <li><strong>聴き比べる：</strong>間違えたときは、<strong>自分の答え</strong>と<strong>正解</strong>で両方の響きを聴けます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>決まった標準はない</h4>
+        <p>タブ譜の書き方はまちまちです。同じ記号でも、形や意味が違うことがあります。始めか終わりに凡例があることが多く、それが決め手になります。</p>
       </div>
     `
   })

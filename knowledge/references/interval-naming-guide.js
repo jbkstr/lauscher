@@ -554,5 +554,37 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  ja: function getIntervalNamingGuideHTML_JA() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "使用中：P / G / k" : "使用中：P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">名前と記号</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>音程の記号の仕組み（文字＋数字）</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>音程の記号は、2つの情報をまとめたものです。<strong>数字</strong>（度数）は音階の音をいくつ数えるかを、<strong>前の文字</strong>は半音の数、つまり正確な広さを表します。</p>
+        <ul class="k-physics-list">
+          <li><strong>1. 数字（<code>1</code>〜<code>9</code>）は度数：</strong><code>1</code>＝1度（同じ音）、<code>2</code>＝2度、<code>3</code>＝3度、<code>4</code>＝4度、<code>5</code>＝5度、<code>6</code>＝6度、<code>7</code>＝7度、<code>8</code>＝8度（オクターブ）、<code>9</code>＝9度。</li>
+          <li><strong>2. 完全音程（<code>P</code>）：</strong><code>P1</code>（完全1度）、<code>P4</code>（完全4度）、<code>P5</code>（完全5度）、<code>P8</code>（完全8度）には、澄んだ形が1つだけあります。開いた、安定した振動比で、長・短の区別はありません。</li>
+          <li><strong>3. 長音程と短音程の組（<code>2</code>、<code>3</code>、<code>6</code>、<code>7</code>、<code>9</code>）：</strong>この5つの度数には、<strong>半音1つ分</strong>違う2つの種類があります。<br> – <strong>国際式（<code>P / M / m</code>）：</strong>大文字の<strong><code>M</code></strong>（<em>major</em>＝長）は、広くて明るいほう。小文字の<strong><code>m</code></strong>（<em>minor</em>＝短）は、半音1つ分狭いほうです（例：<code>M3</code>＝長3度、<code>m3</code>＝短3度）。大文字と小文字の違いが、とても大切です！<br> – <strong>ドイツ式（<code>P / G / k</code>）：</strong>大文字の<strong><code>G</code></strong>（<em>groß</em>＝長）と、小文字の<strong><code>k</code></strong>（<em>klein</em>＝短）で書きます（例：<code>G3</code>と<code>k3</code>）。</li>
+          <li><strong>4. トライトーン（<code>TT</code>）：</strong>オクターブを<strong>半音6つ分</strong>ずつ、ちょうど半分に分けます。<code>P4</code>と<code>P5</code>の間にあります（増4度／減5度）。</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>今の記号：</strong>2度：<code>${sym("m2")}</code>（半音1つ）と<code>${sym("M2")}</code>（半音2つ）• 3度：<code>${sym("m3")}</code>（半音3つ）と<code>${sym("M3")}</code>（半音4つ）</div>
+          <div><strong>切り替え：</strong><strong>国際式（P / M / m）</strong>と<strong>ドイツ式（P / G / k）</strong>は、<strong>設定 → 音楽の表記 → 音程の記号</strong>でいつでも切り替えられます。</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

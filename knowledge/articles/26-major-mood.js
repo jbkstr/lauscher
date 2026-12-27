@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا يبدو السلم الكبير حزينًا أحيانًا؟",
     "sv": "Varför låter dur ibland sorgligt?",
     "el": "Γιατί η μείζονα ακούγεται κάποιες φορές λυπητερή;",
-    fi: "Miksi duuri voi kuulostaa surulliselta?"
+    fi: "Miksi duuri voi kuulostaa surulliselta?",
+    ja: "長調なのに、なぜ悲しく聞こえる？"
   }),
   subtitle: text({
     "de": "Vier Akkorde, drei Fassungen. Was machen Tempo und Melodie mit der Stimmung?",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "أربعة تآلفات وثلاث نسخ. كيف تؤثر السرعة واللحن في إحساسك بالموسيقى؟",
     "sv": "Fyra ackord, tre versioner. Hur påverkar tempo och melodi stämningen?",
     "el": "Τέσσερις συγχορδίες, τρεις εκδοχές. Πώς αλλάζουν το τέμπο και η μελωδία τη διάθεση;",
-    fi: "Neljä sointua, kolme versiota. Miten tempo ja melodia muuttavat tunnelmaa?"
+    fi: "Neljä sointua, kolme versiota. Miten tempo ja melodia muuttavat tunnelmaa?",
+    ja: "4つのコード、3つのバージョン。テンポとメロディで気分はどう変わる？"
   }),
   tag: text({
     "de": "Dur & Gefühl",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "السلم الكبير والمشاعر",
     "sv": "Dur och känslor",
     "el": "Μείζονα και συναίσθημα",
-    fi: "Duuri ja tunne"
+    fi: "Duuri ja tunne",
+    ja: "長調と気分"
   }),
   render: articleBody(html({
     de: `
@@ -618,6 +621,41 @@ registerArticle({
         <h3>Takaisin asemalle</h3>
         <p>Soita C vielä kerran ja kuvittele, miten joku viimein astuu junasta. Kuuntele sitten täsmälleen sama versio ja kuvittele, että juna lähtee. Tuntuuko se erilaiselta? Myös tarina mielessäsi muovaa sitä, mitä tunnet.</p>
         <p><strong>Kun seuraavan kerran kuulet kappaleen,</strong> kuvaile ensin sen tunnelma. Kiinnitä sitten huomiota tempoon ja laula melodiaa mukana. Tarkista vasta sen jälkeen, onko loppusointu duuria vai mollia. Näin erotat kysymykset toisistaan, vaikka hyvästit olisivat duurissa.</p>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">聴く実験</span>
+        <h2>再会？ それとも別れ？</h2>
+        <p class="article-lead">駅で、2人が手を振り合っています。電車は着いたところ？ それとも出ていくところ？ 両方のバージョンを聴きましょう。どちらの場面に、どちらが合いますか？</p>
+
+        <div class="article-highlight-box">
+          <h3>2回目は、何が変わる？</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · 軽快</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · ゆっくり</button>
+          </div>
+        </div>
+
+        <p>どちらも<strong>Cメジャー、Fメジャー、Gメジャー、そしてまたCメジャー</strong>です。いちばん上の音も、まったく同じように上がります。でもBでは、新しいコードが来るまでの時間が2.5倍です。上の音をいっしょに歌いましょう。3つ目のコードで、最後の音を待つ感じがしますか？</p>
+
+        <h3>「長調」からわかること</h3>
+        <p>C、E、Gを同時に弾くと、Cメジャーの三和音が聞こえます。EはCの長3度上で、この音程が長三和音の印です。明るく、穏やかに、それとも切なく感じるかは、<strong>音がどう動くか</strong>にもよります。</p>
+
+        <div class="article-highlight-box">
+          <h3>今度は上の音を追う</h3>
+          <p>BとCを比べましょう。どちらも同じくらいゆっくりです。まず片方の線を、次にもう片方をハミングしましょう。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · 上がる</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · 下がる</button>
+          </div>
+        </div>
+
+        <p>Bでは、いちばん上の線が1歩ずつ主音へ上がります<strong>（G – A – B – C）</strong>。Cでは下がります<strong>（C – A – G – E）</strong>。ほかの声部はすべて同じです。下がる線は、ため息のように聞こえるかもしれません。ほっとした気持ちが聞こえるかもしれません。</p>
+        <p>自分の声でも試しましょう。「またね」を2回言います。1回目は早く、声を上げて。2回目はゆっくり、声を下げて。2回目には、別れの寂しさが少し聞こえるかもしれません。話し方のおなじみの形は、メロディの中にも聞こえるのです。</p>
+        <h3>もう一度、駅で</h3>
+        <p>Cをもう一度鳴らして、待っていた人がやっと電車から降りてくるところを思い浮かべてください。次に、電車が出ていくところを思い浮かべながら、同じバージョンを聴きます。違って感じますか？ 頭の中の物語も、感じ方を変えます。</p>
+        <p><strong>次に曲を聴くときは、</strong>まず気分を言葉にしてみましょう。それからテンポに耳をすませ、メロディをいっしょに歌います。最後のコードがメジャーかマイナーかを確かめるのは、そのあとです。そうすれば、別れの歌が長調でも、2つの問いを分けて考えられます。</p>
       </div>
     `
   }))

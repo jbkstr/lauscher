@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
     sv: "Så fungerar ”Tabb på gehör”",
     el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»",
-    fi: "Näin ”Tabulatuuri korvakuulolta” toimii"
+    fi: "Näin ”Tabulatuuri korvakuulolta” toimii",
+    ja: "「耳で選ぶタブ譜」の仕組み"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
     sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer.",
     el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος.",
-    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku."
+    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku.",
+    ja: "短いフレーズを聴き、合うタブ譜を確かめます。インターネットのタブ譜の数字が間違っていることにも、気づけるようになります。"
   }),
   sections: html({
     de: `
@@ -488,6 +491,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Matalien sävelten kuuleminen</h4>
         <p>Tässä kuulokkeet ovat parhaat. Puhelimen kaiuttimet toistavat basson matalat sävelet vain hiljaa.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 聴く：</strong><strong>再生</strong>をタップします。3つのタブ譜は、どれも同じ場所から始まります。<strong>最初の音</strong>は最初の音だけを、<strong>フレーズ</strong>は全体をもう一度鳴らします。</li>
+        <li><strong>2. 比べる：</strong>タブ譜の違っているところを見つけ、そこに耳をすませましょう。</li>
+        <li><strong>3. 答える：</strong>合うタブ譜をタップします。フレーズがもう一度流れ、印がいっしょに動きます。タップすると、すぐ次へ進みます。</li>
+        <li><strong>4. 間違えたとき：</strong>違っている数字に枠が付きます。<strong>自分の答え</strong>と<strong>正解</strong>で、両方を聴き比べられます。同じフレーズが、あとでもう一度出てきます。</li>
+      </ul>
+
+      <h3>4つのレベル</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1、上がる・下がる：</strong>3〜4音。メロディがどこで上がり、どこで下がるかが決め手です。</li>
+        <li><strong>レベル2、正確なフレット：</strong>5音。1つの数字が1〜2フレットずれているか、2つの音が入れ替わっています。</li>
+        <li><strong>レベル3、リズムつきのリフ：</strong>静かなクリック4回のあとに1小節。符尾と連桁が、短い音を示します。</li>
+        <li><strong>レベル4、間違いを見つける：</strong>タブ譜は1つだけで、その中の数字が1つ間違っています。違って聞こえる音を見つけましょう。最初の音はいつも合っています。間違えたら、<strong>書かれたとおり</strong>と<strong>弾かれたとおり</strong>を聴き比べてください。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>速すぎるときは</h4>
+        <p>テンポを下げましょう。ハミングも役に立ちます。音を歌ってみると、次の音が高いか低いかがわかりやすくなります。</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>低い音を聴く</h4>
+        <p>ここではヘッドホンがおすすめです。スマートフォンのスピーカーでは、低いベース音がほとんど聞こえません。</p>
       </div>
     `
   })

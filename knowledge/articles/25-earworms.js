@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا يعلق لحن في أذهاننا؟",
     "sv": "Varför får vi en öronmask?",
     "el": "Γιατί μας κολλάει μια μελωδία;",
-    fi: "Miksi saamme korvamatoja?"
+    fi: "Miksi saamme korvamatoja?",
+    ja: "なぜ曲が頭から離れない？"
   }),
   subtitle: text({
     "de": "Wie Wiederholung, Erwartung und musikalisches Gedächtnis Melodien im Kopf kreisen lassen",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف تجعل الإعادة والتوقّع والذاكرة الموسيقية لحنًا يدور في ذهنك بلا توقّف",
     "sv": "Hur upprepning, förväntan och musikaliskt minne får en melodi att snurra i huvudet",
     "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό",
-    fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi"
+    fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi",
+    ja: "繰り返し、予想、音楽の記憶が、頭の中でメロディをめぐらせる仕組み"
   }),
   tag: text({
     "de": "Hören & Gedächtnis",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الاستماع والذاكرة",
     "sv": "Lyssning & minne",
     "el": "Ακρόαση και μνήμη",
-    fi: "Kuuntelu ja muisti"
+    fi: "Kuuntelu ja muisti",
+    ja: "聴くことと記憶"
   }),
   render: articleBody(html({
     de: `
@@ -1417,6 +1420,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Siirry melodian tietosivulle →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikkeli: Musiikillinen magnetismi →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkeli: Miksi virheeni palaavat yhä uudelleen? →</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">聴くことと記憶</span>
+        <h2>脳がひとりでに作るループ</h2>
+        <p class="article-lead">
+          たまたま数小節聴いただけの曲が、何時間たっても頭の中で回っている。音楽心理学では<strong>不随意的音楽イメージ</strong>、ふだんの言葉では<strong>イヤーワーム（耳の虫）</strong>と呼びます。メロディがこんなふうに残るのは、故障ではありません。<strong>繰り返し</strong>、<strong>予想</strong>、<strong>音楽の記憶</strong>が、ぴったり協力した結果です。
+        </p>
+
+        <h3>1. 繰り返し：脳はパターンが大好き</h3>
+        <p>
+          頭から離れないのは、曲全体であることはほとんどありません。たいていは短い断片、サビのフックや2〜4小節の動機です。このくらいの大きさは作業記憶にすっぽり収まり、楽々と再生されます：
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>短くて歌いやすい形：</strong>覚えやすいメロディは、主に小さな、歌いやすい歩み（2度と3度）で動きます。耳は、話し言葉のように自然に線を追います。</li>
+          <li><strong>心に残るフックが1つ：</strong>なめらかすぎると先が読め、跳びすぎると覚えにくくなります。いちばん残るのは、落ち着いた順次進行に、特徴のある跳躍やリズムが<em>1つ</em>だけあるメロディです。</li>
+          <li><strong>少しだけ変えた繰り返し：</strong>同じ動機がすぐに、少しずれたり、新しい音に着いたりして戻ってくると、なじみがあるのに飽きません。</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>聴き比べる：耳に残りやすいのはどちら？</h4>
+          <p>どちらも、調とテンポは同じです。1つ目は、繰り返す動機と、上へのはっきりしたフックがあります。2つ目は、繰り返しなしに大きな跳躍でさまよいます：</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ 耳に残るループ（動機＋フック）</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ 対比：繰り返しなし</button>
+          </div>
+        </div>
+
+        <h3>2. 予想：開いたループの引力</h3>
+        <p>
+          脳は、音楽をただ受け身で聴いてはいません。いつも一歩先を予想しています。次の拍、音階の次の音、そして何より、「家」の音（<strong>主音</strong>）への和声の解決を待っています。
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>終わっていない考えは残る：</strong>よく知っているフレーズが、ドミナントや導音のような緊張した音で止まると、耳は着地がないことに気づきます。終わっていない仕事の<strong>ツァイガルニク効果</strong>と似ていて、脳は、きれいに解決したアイデアより、開いたままのアイデアを近くに置いておきます。</li>
+          <li><strong>戻るように作られている：</strong>多くのポップスのサビや4つのコードのループは、最後の主和音に落ち着きません。最後のコードと弱起の音が、そのまま1小節目へ傾きます。わざと作られた、終わらないループです。</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>引力を感じる：開いている？ 落ち着いている？</h4>
+          <p>まず開いたほうを聴きましょう。ドミナントの上の導音<strong>B</strong>で止まるので、足りない<strong>C</strong>を、頭がほとんど自分で補ってしまいます。次に、同じフレーズが穏やかに落ち着くところを聴きます：</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ 開いた終わり（先へ引っぱる）</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ 閉じた終わり（落ち着く）</button>
+          </div>
+        </div>
+
+        <h3>3. 音楽の記憶：頭の中の聴くループ</h3>
+        <p>
+          スピーカーなしでメロディが頭の中に聞こえるのは、作業記憶の<strong>音韻ループ</strong>のおかげです。電話番号を心の中で繰り返して覚えておくのと同じ、短いメモ帳です。ただし、ここに入るのは、音の高さ、音色、リズムです。
+        </p>
+        <p>
+          このループの中では、聴くことと動くことが強く結びついています。声を出さずに頭の中で歌うだけでも、声、息、拍の運動の領域が働きます。長期記憶に深く刻まれたメロディは、注意が少しゆるんだときに浮かんできます。歯みがき、散歩、シャワー、眠りに落ちるときなどです。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>ふだんの生活のきっかけ</h5>
+            <p>歌詞の中の言葉、足音やウインカーのような似たリズム、なじみのある場所、頭が休んでいる静かなとき。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>耳の練習に役立つわけ</h5>
+            <p>まさにこの内側のループが、<strong>内的聴覚（オーディエーション）</strong>を支えています。音程や階名、メロディを、頭の中だけで聴く力です。曲が頭から離れないのは、音楽の記憶がもうしっかり目を覚ましている証拠です。</p>
+          </div>
+        </div>
+
+        <h3>4. 離れない曲を練習に変える、そして手放す</h3>
+        <p>
+          しつこいメロディと戦う代わりに、短い聴音の練習にしてみましょう。フックを作っているのは、どの跳躍？ フレーズは宙ぶらりんで終わる？ それとも主音に落ち着く？ 好奇心をもって聴くだけで、ループがほどけることがよくあります。
+        </p>
+        <p>
+          それでも離れないときは、たいてい4つの簡単な方法が役に立ちます：
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>本当の終わりまで聴く：</strong>脳がずっと求めていた解決を与えましょう。曲がきれいに終わるのを聴くと、開いた予想が閉じることがよくあります。</li>
+          <li><strong>作業記憶に別の仕事を：</strong>短い言葉のパズル、音読、暗算などは、同じ内側のループを使うので、メロディをやさしく脇へ押しやります。</li>
+          <li><strong>短くて、きちんと終わる曲を：</strong>はっきりした終止のある簡単なメロディが、残った断片を作業記憶の中で上書きしてくれます。</li>
+          <li><strong>無理に追い払わない：</strong>メロディを<em>考えないように</em>がんばると、まだあるかどうかを何度も確かめることになり、そのたびにループが始まってしまいます。</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">メロディの図鑑へ →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">記事：音楽の引力 →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">記事：同じ間違いが、なぜ戻ってくる？ →</button>
         </div>
       </div>
     `

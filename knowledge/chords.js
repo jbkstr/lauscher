@@ -22,7 +22,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1",
       el: "Τρίφωνη • Επίπεδο 1",
-      fi: "Kolmisointu • Taso 1"
+      fi: "Kolmisointu • Taso 1",
+      ja: "三和音 • レベル1"
     }),
     formula: "1 – 3 – 5",
     name: text({
@@ -41,7 +42,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف الثلاثي الكبير (C / Cmaj)",
       sv: "Durtreklang (C / Cmaj)",
       el: "Μείζονα τρίφωνη (C / Cmaj)",
-      fi: "Duurikolmisointu (C / Cmaj)"
+      fi: "Duurikolmisointu (C / Cmaj)",
+      ja: "メジャーコード（C / Cmaj）"
     }),
     notesC: text({
       "de": "C · E · G",
@@ -59,7 +61,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G",
       sv: "C · E · G",
       el: "Ντο · Μι · Σολ",
-      fi: "C · E · G"
+      fi: "C · E · G",
+      ja: "C · E · G"
     }),
     structure: text({
       "de": "große Terz (4 HT) + kleine Terz (3 HT)",
@@ -77,7 +80,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثالثة كبيرة (4 أنصاف أبعاد) + ثالثة صغيرة (3 أنصاف أبعاد)",
       sv: "stor ters (4 HT) + liten ters (3 HT)",
       el: "μεγάλη τρίτη (4 ημ.) + μικρή τρίτη (3 ημ.)",
-      fi: "suuri terssi (4 ps) + pieni terssi (3 ps)"
+      fi: "suuri terssi (4 ps) + pieni terssi (3 ps)",
+      ja: "長3度（半音4）＋短3度（半音3）"
     }),
     character: text({
       "de": "Hell, stabil, offen und ruhend. Der akustisch ausgewogenste Dreiklang, weil seine Töne direkt aus den ersten Obertönen (4:5:6) eines Grundtons stammen.",
@@ -95,7 +99,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "مشرق ومستقر ومفتوح ومطمئن. هو أكثر التآلفات توازناً صوتياً لأن نغماته تعكس أوائل التوافقيات الطبيعية (4:5:6) للنغمة الأساسية.",
       sv: "Ljus, stabil, öppen och jordad. Akustiskt den mest stabila treklangen, eftersom tonerna speglar grundtonens lägsta övertoner (4:5:6).",
       el: "Φωτεινή, σταθερή, ανοιχτή και γειωμένη. Ακουστικά η πιο ήρεμη τρίφωνη, γιατί οι νότες της αντιστοιχούν στους πρώτους αρμονικούς (4:5:6) μιας θεμελίου.",
-      fi: "Kirkas, vakaa, avoin ja tukeva. Akustisesti levollisin kolmisointu, koska sen sävelet vastaavat perusäänen alimpia yläsäveliä (4:5:6)."
+      fi: "Kirkas, vakaa, avoin ja tukeva. Akustisesti levollisin kolmisointu, koska sen sävelet vastaavat perusäänen alimpia yläsäveliä (4:5:6).",
+      ja: "明るく、安定し、開放的で、どっしりしています。構成音が、基音のいちばん低い倍音（4:5:6）と重なるので、音響的に最も落ち着いた三和音です。"
     }),
     usage: text({
       "de": "Heimathafen und Schlussakkord fast aller Dur-Stücke (Tonika I), strahlende Refrains, Hymnen und Volkslieder.",
@@ -113,7 +118,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "نقطة الاستقرار والختام في معظم القطع الكبيرة (الأساس I)، واللازمات المضيئة والأناشيد والأغاني الشعبية.",
       sv: "Hemackord och upplösning i nästan alla låtar i dur (tonika I), lyftande refränger, hymner och folkvisor.",
       el: "Συγχορδία-σπίτι και λύση σχεδόν κάθε τραγουδιού σε μείζονα (τονική I), δυναμικά ρεφρέν, ύμνοι και παραδοσιακές μελωδίες.",
-      fi: "Lähes jokaisen duurikappaleen kotisointu ja päätepiste (toonika I), nostattavat kertosäkeet, virret ja kansansävelmät."
+      fi: "Lähes jokaisen duurikappaleen kotisointu ja päätepiste (toonika I), nostattavat kertosäkeet, virret ja kansansävelmät.",
+      ja: "ほとんどの長調の曲で、よりどころとなり解決先となるコード（トニックI）。力強いサビ、賛歌、民謡。"
     }),
     offsets: [0, 4, 7],
     bassMidi: 48
@@ -138,7 +144,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1",
       el: "Τρίφωνη • Επίπεδο 1",
-      fi: "Kolmisointu • Taso 1"
+      fi: "Kolmisointu • Taso 1",
+      ja: "三和音 • レベル1"
     }),
     formula: "1 – ♭3 – 5",
     name: text({
@@ -157,7 +164,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف الثلاثي الصغير (Cm / Cmin)",
       sv: "Molltreklang (Cm / Cmin)",
       el: "Ελάσσονα τρίφωνη (Cm / Cmin)",
-      fi: "Mollikolmisointu (Cm / Cmin)"
+      fi: "Mollikolmisointu (Cm / Cmin)",
+      ja: "マイナーコード（Cm / Cmin）"
     }),
     notesC: text({
       "de": "C · Es · G",
@@ -175,7 +183,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G",
       sv: "C · Ess · G",
       el: "Ντο · Μι♭ · Σολ",
-      fi: "C · Es · G"
+      fi: "C · Es · G",
+      ja: "C · E♭ · G"
     }),
     structure: text({
       "de": "kleine Terz (3 HT) + große Terz (4 HT)",
@@ -193,7 +202,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثالثة صغيرة (3 أنصاف أبعاد) + ثالثة كبيرة (4 أنصاف أبعاد)",
       sv: "liten ters (3 HT) + stor ters (4 HT)",
       el: "μικρή τρίτη (3 ημ.) + μεγάλη τρίτη (4 ημ.)",
-      fi: "pieni terssi (3 ps) + suuri terssi (4 ps)"
+      fi: "pieni terssi (3 ps) + suuri terssi (4 ps)",
+      ja: "短3度（半音3）＋長3度（半音4）"
     }),
     character: text({
       "de": "Warm, nachdenklich, sanft melancholisch oder ernst. Schon ein einziger Halbton tiefer auf der Terz dreht die gesamte Grundstimmung.",
@@ -211,7 +221,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "دافئ ومتأمل وشجيّ برقة أو جادّ. خفض الثالثة بنصف بُعد واحد فقط يقلب المزاج العاطفي بالكامل.",
       sv: "Varm, eftertänksam, lätt melankolisk eller allvarlig. Att bara mittentonen ligger en halvton lägre förändrar hela den känslomässiga färgen.",
       el: "Ζεστή, στοχαστική, ελαφρά μελαγχολική ή σοβαρή. Αρκεί η μεσαία νότα να κατέβει ένα μόνο ημιτόνιο και αλλάζει όλο το συναισθηματικό χρώμα.",
-      fi: "Lämmin, mietteliäs, hieman kaihoisa tai vakava. Kun keskimmäinen sävel laskee vain puolisävelaskeleen, koko tunnelma muuttuu."
+      fi: "Lämmin, mietteliäs, hieman kaihoisa tai vakava. Kun keskimmäinen sävel laskee vain puolisävelaskeleen, koko tunnelma muuttuu.",
+      ja: "温かく、もの思いにふけるようで、ほのかに哀愁を帯びた、まじめな響きです。まん中の音を半音下げるだけで、気分全体が変わります。"
     }),
     usage: text({
       "de": "Tonika in Moll-Stücken (i) sowie die gefühlvolle Parallelstufe (vi) in unzähligen Pop-Balladen.",
@@ -229,7 +240,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف القرار في السلالم الصغيرة (i) والدرجة النسبية المؤثرة (vi) في عدد لا يُحصى من أغاني البوب الهادئة.",
       sv: "Hemackord i molltonarter (i) och känslosam parallelltonart (vi) i otaliga popballader.",
       el: "Συγχορδία-σπίτι στις ελάσσονες τονικότητες (i) και συναισθηματική σχετική ελάσσονα (vi) σε αμέτρητες ποπ μπαλάντες.",
-      fi: "Mollisävellajien kotisointu (i) ja tunteikas rinnakkaismolli (vi) lukemattomissa popballadeissa."
+      fi: "Mollisävellajien kotisointu (i) ja tunteikas rinnakkaismolli (vi) lukemattomissa popballadeissa.",
+      ja: "短調のよりどころとなるコード（i）。長調では、数えきれないポップバラードを彩るviのコード。"
     }),
     offsets: [0, 3, 7],
     bassMidi: 48
@@ -254,7 +266,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1",
       el: "Τρίφωνη • Επίπεδο 1",
-      fi: "Kolmisointu • Taso 1"
+      fi: "Kolmisointu • Taso 1",
+      ja: "三和音 • レベル1"
     }),
     formula: "1 – ♭3 – ♭5",
     name: text({
@@ -273,7 +286,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف الثلاثي الناقص (C° / Cdim)",
       sv: "Förminskad treklang (C° / Cdim)",
       el: "Ελαττωμένη τρίφωνη (C° / Cdim)",
-      fi: "Vähennetty kolmisointu (C° / Cdim)"
+      fi: "Vähennetty kolmisointu (C° / Cdim)",
+      ja: "ディミニッシュコード（C° / Cdim）"
     }),
     notesC: text({
       "de": "C · Es · Ges",
@@ -291,7 +305,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G♭",
       sv: "C · Ess · Gess",
       el: "Ντο · Μι♭ · Σολ♭",
-      fi: "C · Es · Ges"
+      fi: "C · Es · Ges",
+      ja: "C · E♭ · G♭"
     }),
     structure: text({
       "de": "kleine Terz (3 HT) + kleine Terz (3 HT)",
@@ -309,7 +324,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثالثة صغيرة (3 أنصاف أبعاد) + ثالثة صغيرة (3 أنصاف أبعاد)",
       sv: "liten ters (3 HT) + liten ters (3 HT)",
       el: "μικρή τρίτη (3 ημ.) + μικρή τρίτη (3 ημ.)",
-      fi: "pieni terssi (3 ps) + pieni terssi (3 ps)"
+      fi: "pieni terssi (3 ps) + pieni terssi (3 ps)",
+      ja: "短3度（半音3）＋短3度（半音3）"
     }),
     character: text({
       "de": "Eng, gespannt, unruhig und geheimnisvoll. Zwischen Grundton und ♭5 entsteht der spannungsgeladene Tritonus (6 HT), der dringend nach Auflösung sucht.",
@@ -327,7 +343,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ضيق ومتوتر وقلق وغامض. بين الأساس و⁦♭5⁩ تنشأ مسافة الترايتون المتوترة (6 أنصاف أبعاد) التي تتطلب حلاً فورياً.",
       sv: "Trång, spänd, orolig och gåtfull. Grundtonen och ♭5 bildar en spänd tritonus (6 HT) som trycker på för att lösas upp.",
       el: "Στενή, τεταμένη, ανήσυχη και μυστηριώδης. Θεμέλιος και ♭5 σχηματίζουν ένα τεταμένο τρίτονο (6 ημ.) που ζητά επίμονα λύση.",
-      fi: "Tiukka, jännittynyt, levoton ja salaperäinen. Pohjasävel ja ♭5 muodostavat jännitteisen tritonuksen (6 ps), joka pyrkii voimakkaasti purkaukseen."
+      fi: "Tiukka, jännittynyt, levoton ja salaperäinen. Pohjasävel ja ♭5 muodostavat jännitteisen tritonuksen (6 ps), joka pyrkii voimakkaasti purkaukseen.",
+      ja: "狭く、張りつめて、落ち着かず、神秘的です。根音と♭5がトライトーン（半音6）を作り、解決へ強く引っぱります。"
     }),
     usage: text({
       "de": "Leitton-Akkord auf der 7. Stufe in Dur (vii°) und 2. Stufe in Moll (ii°) sowie als dramatischer Durchgangsakkord.",
@@ -345,7 +362,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف الحساس على الدرجة السابعة في السلم الكبير (vii°) والدرجة الثانية في الصغير (ii°)، وتآلف عبور درامي.",
       sv: "Ledtonsackord på steg 7 i dur (vii°) och steg 2 i moll (ii°), samt dramatiska genomgångsackord.",
       el: "Συγχορδία του προσαγωγέα στην 7η βαθμίδα της μείζονας (vii°) και στη 2η της ελάσσονας (ii°), αλλά και δραματική διαβατική συγχορδία.",
-      fi: "Johtosävelen sointu duurin 7. asteella (vii°) ja mollin 2. asteella (ii°) sekä dramaattiset lomasoinnut."
+      fi: "Johtosävelen sointu duurin 7. asteella (vii°) ja mollin 2. asteella (ii°) sekä dramaattiset lomasoinnut.",
+      ja: "長調の7番目（vii°）と短調の2番目（ii°）の和音。劇的な経過和音にも使われます。"
     }),
     offsets: [0, 3, 6],
     bassMidi: 48
@@ -370,7 +388,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف ثلاثي • المستوى 1",
       sv: "Treklang • nivå 1",
       el: "Τρίφωνη • Επίπεδο 1",
-      fi: "Kolmisointu • Taso 1"
+      fi: "Kolmisointu • Taso 1",
+      ja: "三和音 • レベル1"
     }),
     formula: "1 – 3 – ♯5",
     name: text({
@@ -389,7 +408,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف الثلاثي الزائد (C+ / Caug)",
       sv: "Överstigande treklang (C+ / Caug)",
       el: "Αυξημένη τρίφωνη (C+ / Caug)",
-      fi: "Ylinouseva kolmisointu (C+ / Caug)"
+      fi: "Ylinouseva kolmisointu (C+ / Caug)",
+      ja: "オーグメントコード（C+ / Caug）"
     }),
     notesC: text({
       "de": "C · E · Gis",
@@ -407,7 +427,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G♯",
       sv: "C · E · Giss",
       el: "Ντο · Μι · Σολ♯",
-      fi: "C · E · Gis"
+      fi: "C · E · Gis",
+      ja: "C · E · G♯"
     }),
     structure: text({
       "de": "große Terz (4 HT) + große Terz (4 HT)",
@@ -425,7 +446,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثالثة كبيرة (4 أنصاف أبعاد) + ثالثة كبيرة (4 أنصاف أبعاد)",
       sv: "stor ters (4 HT) + stor ters (4 HT)",
       el: "μεγάλη τρίτη (4 ημ.) + μεγάλη τρίτη (4 ημ.)",
-      fi: "suuri terssi (4 ps) + suuri terssi (4 ps)"
+      fi: "suuri terssi (4 ps) + suuri terssi (4 ps)",
+      ja: "長3度（半音4）＋長3度（半音4）"
     }),
     character: text({
       "de": "Schwebend, verträumt, surreal und leicht unheimlich. Da alle Abstände gleich groß sind (symmetrische Drittelung der Oktave), verliert das Ohr kurz den Boden.",
@@ -443,7 +465,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "معلّق وحالم وسريالي وغامض قليلاً. لأن المسافتين متساويتان (تقسيم الأوكتاف إلى 3 أجزاء متماثلة)، تفقد الأذن الإحساس بالجاذبية للحظة.",
       sv: "Svävande, drömsk, surrealistisk och lite kuslig. Eftersom båda intervallen är lika stora (oktaven delas i tre lika delar) tappar örat fotfästet en stund.",
       el: "Αιωρούμενη, ονειρική, σουρεαλιστική και λίγο απόκοσμη. Επειδή τα δύο διαστήματα είναι ίδια (και χωρίζουν την οκτάβα σε τρία ίσα μέρη), το αυτί χάνει για λίγο το κέντρο βάρους.",
-      fi: "Leijuva, unenomainen, epätodellinen ja hieman aavemainen. Koska molemmat intervallit ovat samat (oktaavi jakautuu kolmeen yhtä suureen osaan), korva menettää hetkeksi painovoiman."
+      fi: "Leijuva, unenomainen, epätodellinen ja hieman aavemainen. Koska molemmat intervallit ovat samat (oktaavi jakautuu kolmeen yhtä suureen osaan), korva menettää hetkeksi painovoiman.",
+      ja: "浮遊感があり、夢のようで、不思議で、少し不気味です。2つの音程が同じで、オクターブを3等分するので、耳が一瞬、重心を見失います。"
     }),
     usage: text({
       "de": "Chromatische Aufwärts-Übergänge (z. B. C → C+ → C6 → C7), Beatles-Balladen („Oh! Darling“), Filmmusik und Traumsequenzen.",
@@ -461,7 +484,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "الخطوط الكروماتية الصاعدة (مثل C → C+ → C6 → C7)، أغاني البيتلز («Oh! Darling»)، والموسيقى التصويرية ومشاهد الأحلام.",
       sv: "Kromatiskt stigande linjer (t.ex. C → C+ → C6 → C7), Beatlesballader (”Oh! Darling”), filmmusik och drömscener.",
       el: "Χρωματικές γραμμές που ανεβαίνουν (π.χ. C → C+ → C6 → C7), μπαλάντες των Beatles («Oh! Darling»), μουσική ταινιών και σκηνές ονείρου.",
-      fi: "Kromaattisesti nousevat linjat (esim. C → C+ → C6 → C7), Beatles-balladit (”Oh! Darling”), elokuvamusiikki ja unijaksot."
+      fi: "Kromaattisesti nousevat linjat (esim. C → C+ → C6 → C7), Beatles-balladit (”Oh! Darling”), elokuvamusiikki ja unijaksot.",
+      ja: "半音ずつ上がる動き（C → C+ → C6 → C7など）、ビートルズのバラード（「オー！ダーリン」）、映画音楽、夢の場面。"
     }),
     offsets: [0, 4, 8],
     bassMidi: 48
@@ -486,7 +510,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "معلّق • المستوى 2",
       sv: "Förhållning • nivå 2",
       el: "Καθυστέρηση • Επίπεδο 2",
-      fi: "Pidätys • Taso 2"
+      fi: "Pidätys • Taso 2",
+      ja: "サスペンデッド • レベル2"
     }),
     formula: "1 – 4 – 5",
     name: text({
@@ -505,7 +530,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف المعلّق الرابع (Csus4 / Csus)",
       sv: "Kvartförhållning (Csus4 / Csus)",
       el: "Καθυστέρηση τετάρτης (Csus4 / Csus)",
-      fi: "Sus4-sointu (Csus4 / Csus)"
+      fi: "Sus4-sointu (Csus4 / Csus)",
+      ja: "サスフォー（Csus4 / Csus）"
     }),
     notesC: text({
       "de": "C · F · G",
@@ -523,7 +549,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · F · G",
       sv: "C · F · G",
       el: "Ντο · Φα · Σολ",
-      fi: "C · F · G"
+      fi: "C · F · G",
+      ja: "C · F · G"
     }),
     structure: text({
       "de": "reine Quarte (5 HT) + große Sekunde (2 HT)",
@@ -541,7 +568,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رابعة تامة (5 أنصاف أبعاد) + ثانية كبيرة (نصفا بُعد)",
       sv: "ren kvart (5 HT) + stor sekund (2 HT)",
       el: "καθαρή τετάρτη (5 ημ.) + μεγάλη δευτέρα (2 ημ.)",
-      fi: "puhdas kvartti (5 ps) + suuri sekunti (2 ps)"
+      fi: "puhdas kvartti (5 ps) + suuri sekunti (2 ps)",
+      ja: "完全4度（半音5）＋長2度（半音2）"
     }),
     character: text({
       "de": "Offen, erwartungsvoll und schwebend – weder Dur noch Moll, weil die Terz fehlt und durch die 4 ersetzt (vorgehalten) wird.",
@@ -559,7 +587,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "مفتوح ومترقب ومعلّق — ليس كبيراً ولا صغيراً لأن الرابعة تحلّ مؤقتاً محل الثالثة.",
       sv: "Öppen, förväntansfull och svävande, varken dur eller moll, eftersom tersen ersätts (hålls tillbaka) av kvarten.",
       el: "Ανοιχτή, γεμάτη προσμονή και αιωρούμενη. Ούτε μείζονα ούτε ελάσσονα, γιατί την τρίτη την αντικαθιστά η τετάρτη.",
-      fi: "Avoin, odottava ja leijuva – ei duuria eikä mollia, koska terssin paikalla on pidätyksenä kvartti."
+      fi: "Avoin, odottava ja leijuva – ei duuria eikä mollia, koska terssin paikalla on pidätyksenä kvartti.",
+      ja: "開放的で、何かを待つように宙に浮いています。第3音が4度に置き換わっているので、メジャーでもマイナーでもありません。"
     }),
     usage: text({
       "de": "Drängt klassisch zurück auf die Durterz (Csus4 → C). Berühmt in Rock-Riffs (The Who „Pinball Wizard“), Worship, Folk und feierlichen Schlüssen.",
@@ -577,7 +606,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "يُحلّ تقليدياً بالهبوط إلى الثالثة الكبيرة (Csus4 → C). شهير في ريفات الروك (The Who «Pinball Wizard») والفولك والنهايات المهيبة.",
       sv: "Löses klassiskt nedåt till den stora tersen (Csus4 → C). Vanlig i rockriff (The Who ”Pinball Wizard”), lovsång, folk och storslagna slut.",
       el: "Κλασικά λύνεται προς τα κάτω, στη μεγάλη τρίτη (Csus4 → C). Σήμα κατατεθέν σε ροκ ριφ (The Who «Pinball Wizard»), ύμνους, φολκ και μεγάλα φινάλε.",
-      fi: "Purkautuu perinteisesti alas suureen terssiin (Csus4 → C). Tuttu rockriffeistä (The Who, ”Pinball Wizard”), gospelista, folkista ja suurista lopetuksista."
+      fi: "Purkautuu perinteisesti alas suureen terssiin (Csus4 → C). Tuttu rockriffeistä (The Who, ”Pinball Wizard”), gospelista, folkista ja suurista lopetuksista.",
+      ja: "長3度へ下りて解決するのが基本です（Csus4 → C）。ロックのリフ（ザ・フー「ピンボールの魔術師」）、フォーク、壮大な終わりの部分でおなじみです。"
     }),
     offsets: [0, 5, 7],
     bassMidi: 48
@@ -602,7 +632,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "معلّق • المستوى 3",
       sv: "Förhållning • nivå 3",
       el: "Καθυστέρηση • Επίπεδο 3",
-      fi: "Pidätys • Taso 3"
+      fi: "Pidätys • Taso 3",
+      ja: "サスペンデッド • レベル3"
     }),
     formula: "1 – 2 – 5",
     name: text({
@@ -621,7 +652,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "التآلف المعلّق الثاني (Csus2)",
       sv: "Sekundförhållning (Csus2)",
       el: "Καθυστέρηση δευτέρας (Csus2)",
-      fi: "Sus2-sointu (Csus2)"
+      fi: "Sus2-sointu (Csus2)",
+      ja: "サスツー（Csus2）"
     }),
     notesC: text({
       "de": "C · D · G",
@@ -639,7 +671,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · D · G",
       sv: "C · D · G",
       el: "Ντο · Ρε · Σολ",
-      fi: "C · D · G"
+      fi: "C · D · G",
+      ja: "C · D · G"
     }),
     structure: text({
       "de": "große Sekunde (2 HT) + reine Quarte (5 HT)",
@@ -657,7 +690,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثانية كبيرة (نصفا بُعد) + رابعة تامة (5 أنصاف أبعاد)",
       sv: "stor sekund (2 HT) + ren kvart (5 HT)",
       el: "μεγάλη δευτέρα (2 ημ.) + καθαρή τετάρτη (5 ημ.)",
-      fi: "suuri sekunti (2 ps) + puhdas kvartti (5 ps)"
+      fi: "suuri sekunti (2 ps) + puhdas kvartti (5 ps)",
+      ja: "長2度（半音2）＋完全4度（半音5）"
     }),
     character: text({
       "de": "Luftig, weit, klar und modern – noch offener und weniger drängend als sus4. Lässt viel Raum für Gesang und Melodien.",
@@ -675,7 +709,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "هوائي وواسع وصافٍ وعصري — أكثر انفتاحاً وهدوءاً من sus4 ويترك مساحة رحبة للغناء واللحن.",
       sv: "Luftig, vid, klar och modern. Ännu öppnare och mindre pådrivande än sus4, med gott om plats för sång och melodier.",
       el: "Αέρινη, πλατιά, καθαρή και μοντέρνα. Ακόμη πιο ανοιχτή και λιγότερο πιεστική από τη sus4, αφήνει άπλετο χώρο για φωνή και μελωδία.",
-      fi: "Ilmava, avara, selkeä ja moderni – vielä avoimempi ja vähemmän vaativa kuin sus4, ja jättää runsaasti tilaa laululle ja melodialle."
+      fi: "Ilmava, avara, selkeä ja moderni – vielä avoimempi ja vähemmän vaativa kuin sus4, ja jättää runsaasti tilaa laululle ja melodialle.",
+      ja: "軽やかで広く、澄んだ現代的な響きです。sus4よりもさらに開放的で、解決を急がず、歌やメロディにたっぷり余白を残します。"
     }),
     usage: text({
       "de": "Akustik-Pop, Indie, Ambient, Gitarren-Arpeggios (The Police, Coldplay, Tom Petty „Free Fallin’“).",
@@ -693,7 +728,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "البوب الصوتي، الإندي، الأمبينت، وأربيجيو الجيتار (The Police، Coldplay، Tom Petty «Free Fallin’»).",
       sv: "Akustisk pop, indie, ambient och skimrande gitarrarpeggion (The Police, Coldplay, Tom Petty ”Free Fallin’”).",
       el: "Ακουστική ποπ, indie, ambient, λαμπεροί αρπισμοί στην κιθάρα (The Police, Coldplay, Tom Petty «Free Fallin’»).",
-      fi: "Akustinen pop, indie, ambient ja helmeilevät kitaran murtosoinnut (The Police, Coldplay, Tom Petty ”Free Fallin’”)."
+      fi: "Akustinen pop, indie, ambient ja helmeilevät kitaran murtosoinnut (The Police, Coldplay, Tom Petty ”Free Fallin’”).",
+      ja: "アコースティックポップ、インディー、アンビエント、きらめくギターのアルペジオ（ザ・ポリス、コールドプレイ、トム・ペティ「フリー・フォーリン」）。"
     }),
     offsets: [0, 2, 7],
     bassMidi: 48
@@ -718,7 +754,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "لون عملي • ثنائي",
       sv: "Vardagsfärg • tvåklang",
       el: "Χρώμα της πράξης • Διφωνία",
-      fi: "Käytännön väri • Kaksisointu"
+      fi: "Käytännön väri • Kaksisointu",
+      ja: "実用的な色合い • 2音"
     }),
     formula: "1 – 5 (– 8)",
     name: text({
@@ -737,7 +774,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "باور كورد / تآلف الخامسة (C5)",
       sv: "Powerchord (C5)",
       el: "Power chord (C5)",
-      fi: "Voimasointu (C5)"
+      fi: "Voimasointu (C5)",
+      ja: "パワーコード（C5）"
     }),
     notesC: text({
       "de": "C · G (· C)",
@@ -755,7 +793,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · G (· C)",
       sv: "C · G (· C)",
       el: "Ντο · Σολ (· Ντο)",
-      fi: "C · G (· C)"
+      fi: "C · G (· C)",
+      ja: "C · G（· C）"
     }),
     structure: text({
       "de": "reine Quinte (7 HT), bewusst ohne Terz",
@@ -773,7 +812,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "خامسة تامة (7 أنصاف أبعاد)، بلا ثالثة عمداً",
       sv: "ren kvint (7 HT), medvetet utan ters",
       el: "καθαρή πέμπτη (7 ημ.), επίτηδες χωρίς τρίτη",
-      fi: "puhdas kvintti (7 ps), tarkoituksella ilman terssiä"
+      fi: "puhdas kvintti (7 ps), tarkoituksella ilman terssiä",
+      ja: "完全5度（半音7）、あえて第3音なし"
     }),
     character: text({
       "de": "Druckvoll, roh, direkt und ohne Tongeschlecht (weder Dur noch Moll). Da keine Terz mitschwingt, verschmelzen die Obertöne selbst bei starker Gitarren-Verzerrung ohne zu matschen.",
@@ -791,7 +831,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "قوي وخام ومباشر ومحايد. بغياب الثالثة تندمج التوافقيات بنقاء حتى مع تشويه الجيتار الكهربائي العالي دون تشويش.",
       sv: "Kraftig, rå, rak och neutral. Utan ters smälter övertonerna ihop även med kraftig gitarrdistorsion, utan att det blir grötigt.",
       el: "Δυνατό, ωμό, άμεσο και ουδέτερο. Χωρίς τρίτη οι αρμονικοί δένουν σφιχτά και με έντονη παραμόρφωση στην κιθάρα, χωρίς να θολώνει ο ήχος.",
-      fi: "Iskevä, raaka, suora ja neutraali. Ilman terssiä yläsävelet sulautuvat yhteen selkeästi myös kitaran voimakkaassa särössä."
+      fi: "Iskevä, raaka, suora ja neutraali. Ilman terssiä yläsävelet sulautuvat yhteen selkeästi myös kitaran voimakkaassa särössä.",
+      ja: "力強く、荒々しく、直接的で、中立的です。第3音がないので、ギターを強く歪ませても倍音がぴったりかみ合い、濁りません。"
     }),
     usage: text({
       "de": "Das Rückgrat von Rock, Punk und Metal – lässt sich mit einem einzigen Griffmuster über das gesamte Griffbrett schieben.",
@@ -809,7 +850,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "العمود الفقري للروك والبانك والميتال — شكل واحد قابل للتحريك بسهولة على كامل زند الجيتار.",
       sv: "Ryggraden i rock, punk och metal: ett enda grepp som går att skjuta fritt upp och ner längs greppbrädan.",
       el: "Η ραχοκοκαλιά του ροκ, του πανκ και του μέταλ: ένα μόνο σχήμα που γλιστρά άνετα πάνω κάτω στην ταστιέρα.",
-      fi: "Rockin, punkin ja metallin selkäranka – yksi siirrettävä ote, joka liukuu vaivattomasti pitkin otelautaa."
+      fi: "Rockin, punkin ja metallin selkäranka – yksi siirrettävä ote, joka liukuu vaivattomasti pitkin otelautaa.",
+      ja: "ロック、パンク、メタルの土台。1つの形のまま、指板の上を自由に移動できます。"
     }),
     offsets: [0, 7, 12],
     bassMidi: 48
@@ -834,7 +876,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "لون عملي • 4 نغمات",
       sv: "Vardagsfärg • fyrklang",
       el: "Χρώμα της πράξης • Τετράφωνη",
-      fi: "Käytännön väri • Nelisointu"
+      fi: "Käytännön väri • Nelisointu",
+      ja: "実用的な色合い • 4音"
     }),
     formula: "1 – 3 – 5 – 6",
     name: text({
@@ -853,7 +896,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السادسة الكبير (C6)",
       sv: "Durackord med stor sext (C6)",
       el: "Μείζονα με έκτη (C6)",
-      fi: "Duuri ja suuri seksti (C6)"
+      fi: "Duuri ja suuri seksti (C6)",
+      ja: "メジャーシックス（C6）"
     }),
     notesC: text({
       "de": "C · E · G · A",
@@ -871,7 +915,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · A",
       sv: "C · E · G · A",
       el: "Ντο · Μι · Σολ · Λα",
-      fi: "C · E · G · A"
+      fi: "C · E · G · A",
+      ja: "C · E · G · A"
     }),
     structure: text({
       "de": "Dur-Dreiklang + große Sexte (9 HT)",
@@ -889,7 +934,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي كبير + سادسة كبيرة (9 أنصاف أبعاد)",
       sv: "durtreklang + stor sext (9 HT)",
       el: "μείζονα τρίφωνη + μεγάλη έκτη (9 ημ.)",
-      fi: "duurikolmisointu + suuri seksti (9 ps)"
+      fi: "duurikolmisointu + suuri seksti (9 ps)",
+      ja: "長三和音＋長6度（半音9）"
     }),
     character: text({
       "de": "Sonnig, charmant, nostalgisch und wohlig – wie ein warmes Vintage-Lächeln ohne die Reibung einer Septime. (Enthält dieselben Töne wie Am7!)",
@@ -907,7 +953,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "مشمس وساحر وحنيني ودافئ بلا احتكاك السابعة. (يضمّ نفس نغمات Am7 تماماً!)",
       sv: "Solig, charmig, nostalgisk och hemtrevlig, som ett varmt retroleende utan septimans skärpa. (Har exakt samma toner som Am7!)",
       el: "Ηλιόλουστη, γοητευτική, νοσταλγική και ζεστή, σαν ένα παλιό χαμόγελο χωρίς την κόψη της εβδόμης. (Έχει ακριβώς τις ίδιες νότες με την Am7!)",
-      fi: "Aurinkoinen, viehättävä, nostalginen ja kodikas – kuin lämmin vanhan ajan hymy ilman septimin terävyyttä. (Täsmälleen samat sävelet kuin soinnussa Am7!)"
+      fi: "Aurinkoinen, viehättävä, nostalginen ja kodikas – kuin lämmin vanhan ajan hymy ilman septimin terävyyttä. (Täsmälleen samat sävelet kuin soinnussa Am7!)",
+      ja: "晴れやかで、愛らしく、懐かしく、心地よい響き。7thの鋭さのない、古い写真の温かな笑顔のようです。（Am7とまったく同じ音です！）"
     }),
     usage: text({
       "de": "Swing, Beatles-Schlüsse („She Loves You“), Hawaiian-Gitarre, Chanson und als weiche Alternative zu maj7 auf der Tonika.",
@@ -925,7 +972,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "السوينغ، نهايات البيتلز («She Loves You»)، جيتار هاواي، وكبديل لطيف لـ maj7 على الدرجة الأولى.",
       sv: "Swing, klassiska Beatlesslut (”She Loves You”), hawaiigitarr, chanson och som ett mjukt alternativ till maj7 på tonikan.",
       el: "Swing, κλασικά φινάλε των Beatles («She Loves You»), χαβανέζικη κιθάρα, γαλλικό τραγούδι και απαλή εναλλακτική της maj7 στην τονική.",
-      fi: "Swing, Beatlesin klassiset lopetukset (”She Loves You”), havaijilainen kitara, chanson ja pehmeä vaihtoehto maj7-soinnulle toonikalla."
+      fi: "Swing, Beatlesin klassiset lopetukset (”She Loves You”), havaijilainen kitara, chanson ja pehmeä vaihtoehto maj7-soinnulle toonikalla.",
+      ja: "スウィング、ビートルズの曲の終わり（「シー・ラヴズ・ユー」）、ハワイアンギター、シャンソン。トニックで、maj7のやさしい代わりにも使われます。"
     }),
     offsets: [0, 4, 7, 9],
     bassMidi: 48
@@ -950,7 +998,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "لون عملي • 4 نغمات",
       sv: "Vardagsfärg • fyrklang",
       el: "Χρώμα της πράξης • Τετράφωνη",
-      fi: "Käytännön väri • Nelisointu"
+      fi: "Käytännön väri • Nelisointu",
+      ja: "実用的な色合い • 4音"
     }),
     formula: "1 – ♭3 – 5 – 6",
     name: text({
@@ -969,7 +1018,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السادسة الصغير (Cm6)",
       sv: "Mollackord med stor sext (Cm6)",
       el: "Ελάσσονα με μεγάλη έκτη (Cm6)",
-      fi: "Molli ja suuri seksti (Cm6)"
+      fi: "Molli ja suuri seksti (Cm6)",
+      ja: "マイナーシックス（Cm6）"
     }),
     notesC: text({
       "de": "C · Es · G · A",
@@ -987,7 +1037,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G · A",
       sv: "C · Ess · G · A",
       el: "Ντο · Μι♭ · Σολ · Λα",
-      fi: "C · Es · G · A"
+      fi: "C · Es · G · A",
+      ja: "C · E♭ · G · A"
     }),
     structure: text({
       "de": "Moll-Dreiklang + große Sexte (9 HT)",
@@ -1005,7 +1056,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي صغير + سادسة كبيرة (9 أنصاف أبعاد)",
       sv: "molltreklang + stor sext (9 HT)",
       el: "ελάσσονα τρίφωνη + μεγάλη έκτη (9 ημ.)",
-      fi: "mollikolmisointu + suuri seksti (9 ps)"
+      fi: "mollikolmisointu + suuri seksti (9 ps)",
+      ja: "短三和音＋長6度（半音9）"
     }),
     character: text({
       "de": "Herb, elegant und leicht geheimnisvoll: Die große Sexte hellt den Moll-Klang auf, zwischen kleiner Terz und Sexte liegt ein Tritonus. (Enthält dieselben Töne wie Aø7!)",
@@ -1023,7 +1075,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "حلو مُر وأنيق وغامض قليلًا: السادسة الكبيرة تضيء اللون الصغير، وبين الثالثة الصغيرة والسادسة يقع تريتون. (يضمّ نفس نغمات Aø7 تماماً!)",
       sv: "Bitterljuv, elegant och lite gåtfull: den stora sexten gör mollklangen ljusare, och mellan den lilla tersen och sexten ligger en tritonus. (Har exakt samma toner som Aø7!)",
       el: "Γλυκόπικρη, κομψή και λίγο μυστηριώδης: η μεγάλη έκτη φωτίζει την ελάσσονα, ενώ ανάμεσα στη μικρή τρίτη και την έκτη υπάρχει τρίτονο. (Έχει ακριβώς τις ίδιες νότες με την Aø7!)",
-      fi: "Haikea, tyylikäs ja hieman salaperäinen: suuri seksti kirkastaa mollin sointia, ja pienen terssin ja sekstin välissä on tritonus. (Täsmälleen samat sävelet kuin soinnussa Aø7!)"
+      fi: "Haikea, tyylikäs ja hieman salaperäinen: suuri seksti kirkastaa mollin sointia, ja pienen terssin ja sekstin välissä on tritonus. (Täsmälleen samat sävelet kuin soinnussa Aø7!)",
+      ja: "ほろ苦く、上品で、少し謎めいています。長6度が短調の響きを明るくし、短3度と6度の間にはトライトーンがあります。（Aø7とまったく同じ音です！）"
     }),
     usage: text({
       "de": "Als Moll-Subdominante mit Sixte ajoutée vor der Dominante, als Moll-Tonika in Jazz und Bossa Nova sowie in Film- und Krimimusik.",
@@ -1041,7 +1094,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "كتآلف تحت مسيطر صغير مع سادسة مضافة قبل المسيطر، وكدرجة أولى صغيرة في الجاز والبوسا نوفا، وفي موسيقى الأفلام والتشويق.",
       sv: "Som mollsubdominant med tillagd sext före dominanten, som mollfärgad tonika i jazz och bossa nova samt i film- och deckarmusik.",
       el: "Ως ελάσσονα υποδεσπόζουσα με πρόσθετη έκτη πριν από τη δεσπόζουσα, ως ελάσσονα τονική στην τζαζ και στη bossa nova και σε μουσική για ταινίες και αστυνομικά.",
-      fi: "Mollisubdominanttina, johon on lisätty seksti, ennen dominanttia, mollitoonikana jazzissa ja bossa novassa sekä elokuva- ja rikosmusiikissa."
+      fi: "Mollisubdominanttina, johon on lisätty seksti, ennen dominanttia, mollitoonikana jazzissa ja bossa novassa sekä elokuva- ja rikosmusiikissa.",
+      ja: "ドミナントの前に置く、6度を加えた短調のサブドミナント。ジャズやボサノヴァの短調のトニック。映画音楽やサスペンス音楽。"
     }),
     offsets: [0, 3, 7, 9],
     bassMidi: 48
@@ -1066,7 +1120,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "لون عملي • 4 نغمات",
       sv: "Vardagsfärg • fyrklang",
       el: "Χρώμα της πράξης • Τετράφωνη",
-      fi: "Käytännön väri • Nelisointu"
+      fi: "Käytännön väri • Nelisointu",
+      ja: "実用的な色合い • 4音"
     }),
     formula: "1 – 3 – 5 – 9",
     name: text({
@@ -1085,7 +1140,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف add9 (Cadd9)",
       sv: "Add9-ackord (Cadd9)",
       el: "Συγχορδία add9 (Cadd9)",
-      fi: "Add9-sointu (Cadd9)"
+      fi: "Add9-sointu (Cadd9)",
+      ja: "アドナインス（Cadd9）"
     }),
     notesC: text({
       "de": "C · E · G · D",
@@ -1103,7 +1159,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · D",
       sv: "C · E · G · D",
       el: "Ντο · Μι · Σολ · Ρε",
-      fi: "C · E · G · D"
+      fi: "C · E · G · D",
+      ja: "C · E · G · D"
     }),
     structure: text({
       "de": "Dur-Dreiklang + große None (14 HT), ohne Septime",
@@ -1121,7 +1178,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي كبير + تاسعة كبيرة (14 نصف بُعد)، بلا سابعة",
       sv: "durtreklang + stor nona (14 HT), utan septima",
       el: "μείζονα τρίφωνη + μεγάλη ενάτη (14 ημ.), χωρίς εβδόμη",
-      fi: "duurikolmisointu + suuri nooni (14 ps), ei septimiä"
+      fi: "duurikolmisointu + suuri nooni (14 ps), ei septimiä",
+      ja: "長三和音＋長9度（半音14）、7thなし"
     }),
     character: text({
       "de": "Glänzend, frisch, emotional und modern. Anders als sus2 bleibt die warme Durterz erhalten; anders als maj9 fehlt die jazzige Septime.",
@@ -1139,7 +1197,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "متلألئ ومنعش وعاطفي وعصري. بخلاف sus2 يحافظ على الثالثة الكبيرة الدافئة، وبخلاف maj9 يستغني عن السابعة الجازية.",
       sv: "Gnistrande, fräsch, känslosam och modern. Till skillnad från sus2 behåller den den varma stora tersen, och till skillnad från maj9 hoppar den över den jazziga septiman.",
       el: "Λαμπερή, φρέσκια, συναισθηματική και μοντέρνα. Σε αντίθεση με τη sus2 κρατά τη ζεστή μεγάλη τρίτη, σε αντίθεση με τη maj9 αφήνει έξω την τζαζ εβδόμη.",
-      fi: "Kimalteleva, raikas, tunteikas ja moderni. Toisin kuin sus2, se säilyttää lämpimän suuren terssin; toisin kuin maj9, siinä ei ole jazzahtavaa septimiä."
+      fi: "Kimalteleva, raikas, tunteikas ja moderni. Toisin kuin sus2, se säilyttää lämpimän suuren terssin; toisin kuin maj9, siinä ei ole jazzahtavaa septimiä.",
+      ja: "きらめくように新鮮で、情感があり、現代的です。sus2と違って温かい長3度が残り、maj9と違ってジャズ風の7thは入りません。"
     }),
     usage: text({
       "de": "Einer der beliebtesten Pop- & Singer-Songwriter-Akkorde überhaupt (Oasis „Wonderwall“, Green Day, akustische Balladen).",
@@ -1157,7 +1216,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "من أكثر التآلفات المحبوبة في البوب وموسيقى المؤلفين المغنين (Oasis «Wonderwall»، Green Day، البالاد الصوتي).",
       sv: "En av de mest älskade ackordfärgerna någonsin hos pop- och singer-songwriter-artister (Oasis ”Wonderwall”, Green Day, akustiska ballader).",
       el: "Από τα πιο αγαπημένα voicings της ποπ και των τραγουδοποιών (Oasis «Wonderwall», Green Day, ακουστικές μπαλάντες).",
-      fi: "Yksi popin ja laulaja-lauluntekijöiden kaikkien aikojen rakastetuimmista soinnuista (Oasis ”Wonderwall”, Green Day, akustiset balladit)."
+      fi: "Yksi popin ja laulaja-lauluntekijöiden kaikkien aikojen rakastetuimmista soinnuista (Oasis ”Wonderwall”, Green Day, akustiset balladit).",
+      ja: "ポップスや弾き語りで、特に愛されているヴォイシングの1つです（オアシス「ワンダーウォール」、グリーン・デイ、アコースティックバラード）。"
     }),
     offsets: [0, 4, 7, 14],
     bassMidi: 48
@@ -1182,7 +1242,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2",
       el: "Με εβδόμη • Επίπεδο 2",
-      fi: "Septimisointu • Taso 2"
+      fi: "Septimisointu • Taso 2",
+      ja: "七の和音 • レベル2"
     }),
     formula: "1 – 3 – 5 – ♭7",
     name: text({
@@ -1201,7 +1262,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السابعة المسيطر (C7)",
       sv: "Dominantseptimackord (C7)",
       el: "Μείζονα με μικρή εβδόμη (C7)",
-      fi: "Dominanttiseptimisointu (C7)"
+      fi: "Dominanttiseptimisointu (C7)",
+      ja: "セブンス（C7）"
     }),
     notesC: text({
       "de": "C · E · G · B",
@@ -1219,7 +1281,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · B♭",
       sv: "C · E · G · Bess",
       el: "Ντο · Μι · Σολ · Σι♭",
-      fi: "C · E · G · B"
+      fi: "C · E · G · B",
+      ja: "C · E · G · B♭"
     }),
     structure: text({
       "de": "Dur-Dreiklang + kleine Septime (10 HT)",
@@ -1237,7 +1300,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي كبير + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "durtreklang + liten septima (10 HT)",
       el: "μείζονα τρίφωνη + μικρή εβδόμη (10 ημ.)",
-      fi: "duurikolmisointu + pieni septimi (10 ps)"
+      fi: "duurikolmisointu + pieni septimi (10 ps)",
+      ja: "長三和音＋短7度（半音10）"
     }),
     character: text({
       "de": "Kraftvoll, bluesig und vorwärtsdrängend. Zwischen der großen Terz (E) und der kleinen Septime (B) liegt ein Tritonus, der wie ein Magnet zur Tonika (F) zieht.",
@@ -1255,7 +1319,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "نابض بالحيوية وبطابع البلوز ويدفع للأمام بقوة. بين الثالثة الكبيرة (E) والسابعة الصغيرة (B♭) يتوتر ترايتون يجذب نحو القرار (F).",
       sv: "Kraftfull, bluesig och framåtdrivande. Mellan den stora tersen (E) och den lilla septiman (Bess) ligger en tritonus som dras som en magnet mot tonikan (F).",
       el: "Ενεργητική, μπλουζ, με ορμή προς τα εμπρός. Ανάμεσα στη μεγάλη τρίτη (μι) και τη μικρή εβδόμη (σι♭) υπάρχει τρίτονο που τραβά σαν μαγνήτης προς την τονική (F).",
-      fi: "Energinen, bluesmainen ja eteenpäin pyrkivä. Suuren terssin (E) ja pienen septimin (B) välissä on tritonus, joka vetää magneetin lailla toonikaan (F)."
+      fi: "Energinen, bluesmainen ja eteenpäin pyrkivä. Suuren terssin (E) ja pienen septimin (B) välissä on tritonus, joka vetää magneetin lailla toonikaan (F).",
+      ja: "活気があり、ブルージーで、前へ進みます。長3度（E）と短7度（B♭）の間にトライトーンがあり、磁石のようにトニック（F）へ引っぱります。"
     }),
     usage: text({
       "de": "Der Motor der westlichen Harmonik auf der V. Stufe (V7 → I) – und im Blues sogar als erdige Grundfarbe auf allen drei Stufen (I7, IV7, V7).",
@@ -1273,7 +1338,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "محرك الهارموني الغربي على الدرجة الخامسة (V7 → I)، وفي البلوز يشكل اللون الأساسي لكل الدرجات الثلاث (I7، IV7، V7).",
       sv: "Motorn i västerländsk harmonik på steg V (V7 → I), och i bluesen den sträva grundfärgen på alla tre ackorden (I7, IV7, V7).",
       el: "Ο κινητήρας της δυτικής αρμονίας στην V βαθμίδα (V7 → I). Στο μπλουζ είναι το τραχύ βασικό χρώμα και στις τρεις συγχορδίες (I7, IV7, V7).",
-      fi: "Länsimaisen harmonian moottori V asteella (V7 → I) – ja bluesissa kaikkien kolmen soinnun (I7, IV7, V7) karhea kotiväri."
+      fi: "Länsimaisen harmonian moottori V asteella (V7 → I) – ja bluesissa kaikkien kolmen soinnun (I7, IV7, V7) karhea kotiväri.",
+      ja: "Vの上で西洋のハーモニーを動かす原動力（V7 → I）。ブルースでは、3つのコードすべて（I7、IV7、V7）で、渋い基本の色合いになります。"
     }),
     offsets: [0, 4, 7, 10],
     bassMidi: 48
@@ -1298,7 +1364,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2",
       el: "Με εβδόμη • Επίπεδο 2",
-      fi: "Septimisointu • Taso 2"
+      fi: "Septimisointu • Taso 2",
+      ja: "七の和音 • レベル2"
     }),
     formula: "1 – 3 – 5 – 7",
     name: text({
@@ -1317,7 +1384,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السابعة الكبير (Cmaj7 / CΔ7)",
       sv: "Stort septimackord (Cmaj7 / CΔ7)",
       el: "Μείζονα με μεγάλη εβδόμη (Cmaj7 / CΔ7)",
-      fi: "Suurseptimisointu (Cmaj7 / CΔ7)"
+      fi: "Suurseptimisointu (Cmaj7 / CΔ7)",
+      ja: "メジャーセブンス（Cmaj7 / CΔ7）"
     }),
     notesC: text({
       "de": "C · E · G · H",
@@ -1335,7 +1403,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · B",
       sv: "C · E · G · B",
       el: "Ντο · Μι · Σολ · Σι",
-      fi: "C · E · G · H"
+      fi: "C · E · G · H",
+      ja: "C · E · G · B"
     }),
     structure: text({
       "de": "Dur-Dreiklang + große Septime (11 HT)",
@@ -1353,7 +1422,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي كبير + سابعة كبيرة (11 نصف بُعد)",
       sv: "durtreklang + stor septima (11 HT)",
       el: "μείζονα τρίφωνη + μεγάλη εβδόμη (11 ημ.)",
-      fi: "duurikolmisointu + suuri septimi (11 ps)"
+      fi: "duurikolmisointu + suuri septimi (11 ps)",
+      ja: "長三和音＋長7度（半音11）"
     }),
     character: text({
       "de": "Seidig, verträumt, edel, warm und schwebend. Die sanfte Reibung zwischen großer Septime und Oktave verleiht dem Dur-Klang sofort Tiefe und Eleganz.",
@@ -1371,7 +1441,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "حريري وحالم وراقٍ ودافئ وطافٍ. البريق اللطيف بين السابعة الكبيرة والأوكتاف يضفي عمقاً وأناقة فورية.",
       sv: "Silkeslen, drömsk, fyllig, varm och svävande. Det mjuka skimret mellan stor septima och oktav ger genast durklangen djup och elegans.",
       el: "Μεταξένια, ονειρική, πλούσια, ζεστή και αιωρούμενη. Η απαλή τριβή ανάμεσα στη μεγάλη εβδόμη και την οκτάβα δίνει αμέσως βάθος και φινέτσα στη μείζονα.",
-      fi: "Silkkinen, unenomainen, täyteläinen, lämmin ja leijuva. Suuren septimin ja oktaavin välinen hieno kimallus tuo duuriin heti syvyyttä ja tyylikkyyttä."
+      fi: "Silkkinen, unenomainen, täyteläinen, lämmin ja leijuva. Suuren septimin ja oktaavin välinen hieno kimallus tuo duuriin heti syvyyttä ja tyylikkyyttä.",
+      ja: "絹のようになめらかで、夢見るように豊かで、温かく漂います。長7度とオクターブのやさしいきらめきが、メジャーに深みと洗練を加えます。"
     }),
     usage: text({
       "de": "Bossa Nova, Neo-Soul, Lo-Fi-Beats, Jazz-Balladen und als edler Tonika- oder Subdominant-Akkord (Imaj7, IVmaj7).",
@@ -1389,7 +1460,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "البوسا نوفا، النيو سول، اللو-فاي، بالاد الجاز، وتآلفات القرار أو تحت المسيطر الراقية (Imaj7، IVmaj7).",
       sv: "Bossa nova, neosoul, lo-fi-beats, jazzballader och som förfinat tonika- eller subdominantackord (Imaj7, IVmaj7).",
       el: "Bossa nova, neo-soul, lo-fi, μπαλάντες της τζαζ και ως εκλεπτυσμένη τονική ή υποδεσπόζουσα (Imaj7, IVmaj7).",
-      fi: "Bossa nova, neosoul, lo-fi-biitit, jazzballadit sekä hienostunut toonika tai subdominantti (Imaj7, IVmaj7)."
+      fi: "Bossa nova, neosoul, lo-fi-biitit, jazzballadit sekä hienostunut toonika tai subdominantti (Imaj7, IVmaj7).",
+      ja: "ボサノヴァ、ネオソウル、ローファイ、ジャズバラード。洗練されたトニックやサブドミナントとしても（Imaj7、IVmaj7）。"
     }),
     offsets: [0, 4, 7, 11],
     bassMidi: 48
@@ -1414,7 +1486,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 2",
       sv: "Septimackord • nivå 2",
       el: "Με εβδόμη • Επίπεδο 2",
-      fi: "Septimisointu • Taso 2"
+      fi: "Septimisointu • Taso 2",
+      ja: "七の和音 • レベル2"
     }),
     formula: "1 – ♭3 – 5 – ♭7",
     name: text({
@@ -1433,7 +1506,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السابعة الصغير (Cm7 / Cmin7)",
       sv: "Mollseptimackord (Cm7 / Cmin7)",
       el: "Ελάσσονα με μικρή εβδόμη (Cm7 / Cmin7)",
-      fi: "Molliseptimisointu (Cm7 / Cmin7)"
+      fi: "Molliseptimisointu (Cm7 / Cmin7)",
+      ja: "マイナーセブンス（Cm7 / Cmin7）"
     }),
     notesC: text({
       "de": "C · Es · G · B",
@@ -1451,7 +1525,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G · B♭",
       sv: "C · Ess · G · Bess",
       el: "Ντο · Μι♭ · Σολ · Σι♭",
-      fi: "C · Es · G · B"
+      fi: "C · Es · G · B",
+      ja: "C · E♭ · G · B♭"
     }),
     structure: text({
       "de": "Moll-Dreiklang + kleine Septime (10 HT)",
@@ -1469,7 +1544,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي صغير + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "molltreklang + liten septima (10 HT)",
       el: "ελάσσονα τρίφωνη + μικρή εβδόμη (10 ημ.)",
-      fi: "mollikolmisointu + pieni septimi (10 ps)"
+      fi: "mollikolmisointu + pieni septimi (10 ps)",
+      ja: "短三和音＋短7度（半音10）"
     }),
     character: text({
       "de": "Samtig, entspannt, cool und weich. Die kleine Septime nimmt dem reinen Moll die Schwere und macht es rund und geschmeidig.",
@@ -1487,7 +1563,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "مخملي ومسترخٍ ولين ومستدير. السابعة الصغيرة تخفف صرامة الصغير الخالص وتجعله سلساً ومرناً.",
       sv: "Sammetslen, avslappnad, cool och mjuk. Den lilla septiman tar udden av den rena molltreklangen och gör den rund och behaglig.",
       el: "Βελούδινη, χαλαρή, κουλ και απαλή. Η μικρή εβδόμη μαλακώνει την αυστηρότητα της απλής ελάσσονας τρίφωνης και την κάνει στρογγυλή και ώριμη.",
-      fi: "Samettinen, rento, viileä ja pehmeä. Pieni septimi pehmentää mollikolmisoinnun karuutta ja tekee siitä pyöreän ja lempeän."
+      fi: "Samettinen, rento, viileä ja pehmeä. Pieni septimi pehmentää mollikolmisoinnun karuutta ja tekee siitä pyöreän ja lempeän.",
+      ja: "ビロードのようになめらかで、くつろいだ、クールな響きです。短7度が短三和音の硬さを和らげ、丸くまろやかにします。"
     }),
     usage: text({
       "de": "Allgegenwärtig in Funk, R&B, Soul, Lo-Fi und als klassischer Einstieg der Jazz-Kadenz ii7 – V7 – Imaj7.",
@@ -1505,7 +1582,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "حاضر بقوة في الفانك وR&amp;B والسول واللو-فاي، وهو الخطوة الأولى في قفلة الجاز الشهيرة ii7 – V7 – Imaj7.",
       sv: "Överallt i funk, R&amp;B, soul och lo-fi, och som det typiska inledande ackordet i jazzkadensen ii7 – V7 – Imaj7.",
       el: "Παντού στη funk, στο R&amp;B, στη soul, στο lo-fi και ως χαρακτηριστική πρώτη συγχορδία της πτώσης ii7 – V7 – Imaj7 στην τζαζ.",
-      fi: "Kaikkialla funkissa, R&amp;B:ssä, soulissa ja lo-fissa sekä jazzkadenssin ii7 – V7 – Imaj7 tunnusomaisena avaussointuna."
+      fi: "Kaikkialla funkissa, R&amp;B:ssä, soulissa ja lo-fissa sekä jazzkadenssin ii7 – V7 – Imaj7 tunnusomaisena avaussointuna.",
+      ja: "ファンク、R&amp;B、ソウル、ローファイのいたるところに。ジャズのカデンツii7 – V7 – Imaj7の、最初のコードとしてもおなじみです。"
     }),
     offsets: [0, 3, 7, 10],
     bassMidi: 48
@@ -1530,7 +1608,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3",
       el: "Με εβδόμη • Επίπεδο 3",
-      fi: "Septimisointu • Taso 3"
+      fi: "Septimisointu • Taso 3",
+      ja: "七の和音 • レベル3"
     }),
     formula: "1 – ♭3 – ♭5 – ♭7",
     name: text({
@@ -1549,7 +1628,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السابعة نصف الناقص (Cm7♭5 / Cø7)",
       sv: "Halvförminskat septimackord (Cm7♭5 / Cø7)",
       el: "Ημιελαττωμένη (Cm7♭5 / Cø7)",
-      fi: "Puolivähennetty septimisointu (Cm7♭5 / Cø7)"
+      fi: "Puolivähennetty septimisointu (Cm7♭5 / Cø7)",
+      ja: "ハーフディミニッシュ（Cm7♭5 / Cø7）"
     }),
     notesC: text({
       "de": "C · Es · Ges · B",
@@ -1567,7 +1647,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G♭ · B♭",
       sv: "C · Ess · Gess · Bess",
       el: "Ντο · Μι♭ · Σολ♭ · Σι♭",
-      fi: "C · Es · Ges · B"
+      fi: "C · Es · Ges · B",
+      ja: "C · E♭ · G♭ · B♭"
     }),
     structure: text({
       "de": "verminderter Dreiklang + kleine Septime (10 HT)",
@@ -1585,7 +1666,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي ناقص + سابعة صغيرة (10 أنصاف أبعاد)",
       sv: "förminskad treklang + liten septima (10 HT)",
       el: "ελαττωμένη τρίφωνη + μικρή εβδόμη (10 ημ.)",
-      fi: "vähennetty kolmisointu + pieni septimi (10 ps)"
+      fi: "vähennetty kolmisointu + pieni septimi (10 ps)",
+      ja: "減三和音＋短7度（半音10）"
     }),
     character: text({
       "de": "Bittersüß, sehnsüchtig, nachdenklich und edel-düster. Weniger spitz als vollvermindert, sondern voll warmer, herbstlicher Spannung.",
@@ -1603,7 +1685,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "حلو ومرّ ومشتاق ومتأمل وداكن بأناقة. أقل حدة من الناقص الكامل، ومليء بتوتر خريفي دافئ.",
       sv: "Bitterljuv, längtansfull, eftertänksam och mörkt elegant. Mindre skarp än den helförminskade och full av varm, höstlig spänning.",
       el: "Γλυκόπικρη, γεμάτη λαχτάρα, σκεπτική και σκοτεινά κομψή. Λιγότερο αιχμηρή από την ελαττωμένη με εβδόμη, γεμάτη ζεστή, φθινοπωρινή ένταση.",
-      fi: "Haikea, kaipaava, mietteliäs ja tummasti tyylikäs. Lievempi kuin kokonaan vähennetty – täynnä lämmintä, syksyistä jännitettä."
+      fi: "Haikea, kaipaava, mietteliäs ja tummasti tyylikäs. Lievempi kuin kokonaan vähennetty – täynnä lämmintä, syksyistä jännitettä.",
+      ja: "ほろ苦く、あこがれに満ち、もの思いにふけるようで、暗い気品があります。ディミニッシュセブンスほど鋭くなく、秋のような温かな緊張に満ちています。"
     }),
     usage: text({
       "de": "Die zentrale II. Stufe jeder Moll-Kadenz (iiø7 – V7 – i) – berühmt aus „Autumn Leaves“, Chanson und Film-Balladen.",
@@ -1621,7 +1704,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "الدرجة الثانية المحورية في كل قفلة صغيرة (iiø7 – V7 – i)، شهير في «Autumn Leaves» والموسيقى السينمائية.",
       sv: "Det typiska ii-ackordet i varje mollkadens (iiø7 – V7 – i), känt från ”Autumn Leaves”, chanson och filmiska ballader.",
       el: "Η τυπική συγχορδία ii κάθε πτώσης σε ελάσσονα (iiø7 – V7 – i), γνωστή από το «Autumn Leaves», το γαλλικό τραγούδι και κινηματογραφικές μπαλάντες.",
-      fi: "Jokaisen mollikadenssin tunnusomainen toisen asteen sointu (iiø7 – V7 – i), tuttu kappaleesta ”Autumn Leaves”, chansonista ja elokuvaballadeista."
+      fi: "Jokaisen mollikadenssin tunnusomainen toisen asteen sointu (iiø7 – V7 – i), tuttu kappaleesta ”Autumn Leaves”, chansonista ja elokuvaballadeista.",
+      ja: "短調のカデンツを特徴づけるiiの和音（iiø7 – V7 – i）。「枯葉」、シャンソン、映画のようなバラードでおなじみです。"
     }),
     offsets: [0, 3, 6, 10],
     bassMidi: 48
@@ -1646,7 +1730,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3",
       el: "Με εβδόμη • Επίπεδο 3",
-      fi: "Septimisointu • Taso 3"
+      fi: "Septimisointu • Taso 3",
+      ja: "七の和音 • レベル3"
     }),
     formula: "1 – ♭3 – ♭5 – ♭♭7",
     name: text({
@@ -1665,7 +1750,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف السابعة الناقص الكامل (C°7 / Cdim7)",
       sv: "Helförminskat septimackord (C°7 / Cdim7)",
       el: "Ελαττωμένη με εβδόμη (C°7 / Cdim7)",
-      fi: "Vähennetty septimisointu (C°7 / Cdim7)"
+      fi: "Vähennetty septimisointu (C°7 / Cdim7)",
+      ja: "ディミニッシュセブンス（C°7 / Cdim7）"
     }),
     notesC: text({
       "de": "C · Es · Ges · Heses (A)",
@@ -1683,7 +1769,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G♭ · B♭♭ (A)",
       sv: "C · Ess · Gess · Bessess (A)",
       el: "Ντο · Μι♭ · Σολ♭ · Σι♭♭ (Λα)",
-      fi: "C · Es · Ges · Heses (A)"
+      fi: "C · Es · Ges · Heses (A)",
+      ja: "C · E♭ · G♭ · B♭♭（A）"
     }),
     structure: text({
       "de": "3 kleine Terzen übereinander (3 + 3 + 3 HT)",
@@ -1701,7 +1788,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "3 ثالثات صغيرة متتالية (3 + 3 + 3 أنصاف أبعاد)",
       sv: "3 staplade små terser (3 + 3 + 3 HT)",
       el: "3 μικρές τρίτες η μία πάνω στην άλλη (3 + 3 + 3 ημ.)",
-      fi: "3 pientä terssiä päällekkäin (3 + 3 + 3 ps)"
+      fi: "3 pientä terssiä päällekkäin (3 + 3 + 3 ps)",
+      ja: "短3度を3つ重ねる（3＋3＋3）"
     }),
     character: text({
       "de": "Hochdramatisch, zugespitzt, theatralisch – enthält gleich zwei ineinander verschränkte Tritoni. Vollständig symmetrisch: Jeder seiner 4 Töne kann Grundton sein!",
@@ -1719,7 +1807,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "شديد الدرامية والمسرحية — يضمّ ترايتونين متشابكين. متماثل تماماً: يمكن لأي نغمة من نغماته الأربع أن تكون الأساس!",
       sv: "Högdramatisk, tillspetsad och teatralisk. Innehåller två tritonus som griper in i varandra. Helt symmetrisk: vilken som helst av de 4 tonerna kan vara grundton!",
       el: "Πολύ δραματική, κοφτερή και θεατρική, περιέχει δύο τρίτονα πλεγμένα μεταξύ τους. Απόλυτα συμμετρική: καθεμία από τις 4 νότες μπορεί να γίνει θεμέλιος!",
-      fi: "Hyvin dramaattinen, terävä ja teatraalinen – sisältää kaksi lomittaista tritonusta. Täysin symmetrinen: mikä tahansa sen 4 sävelestä voi olla pohjasävel!"
+      fi: "Hyvin dramaattinen, terävä ja teatraalinen – sisältää kaksi lomittaista tritonusta. Täysin symmetrinen: mikä tahansa sen 4 sävelestä voi olla pohjasävel!",
+      ja: "とても劇的で、鋭く、芝居がかった響きです。組み合わさった2つのトライトーンを含みます。完全に対称なので、4つの音のどれもが根音になれます！"
     }),
     usage: text({
       "de": "Spannungs-Steigerer in Klassik & Stummfilm, chromatischer Übergangsakkord (z. B. C → C♯°7 → Dm7) und flexibler Modulations-Joker.",
@@ -1737,7 +1826,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تصعيد التوتر في الموسيقى الكلاسيكية والسينما الصامتة، والعبور الكروماتي (C → C♯°7 → Dm7) والانتقال المقامي السريع.",
       sv: "Spänningshöjare i klassisk musik och stumfilmsmusik, kromatiskt genomgångsackord (t.ex. C → C♯°7 → Dm7) och flexibel joker vid tonartsbyten.",
       el: "Χτίζει ένταση στην κλασική μουσική και στον βωβό κινηματογράφο, λειτουργεί ως χρωματική διαβατική συγχορδία (π.χ. C → C♯°7 → Dm7) και ως μπαλαντέρ για μετατροπίες.",
-      fi: "Jännityksen luoja klassisessa ja mykkäelokuvien musiikissa, kromaattinen lomasointu (esim. C → Cis°7 → Dm7) ja monipuolinen modulaation jokerikortti."
+      fi: "Jännityksen luoja klassisessa ja mykkäelokuvien musiikissa, kromaattinen lomasointu (esim. C → Cis°7 → Dm7) ja monipuolinen modulaation jokerikortti.",
+      ja: "クラシックや無声映画の音楽で緊張を高めます。半音の経過和音（C → C♯°7 → Dm7など）や、転調の万能カードとしても使われます。"
     }),
     offsets: [0, 3, 6, 9],
     bassMidi: 48
@@ -1762,7 +1852,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "رباعي سابعة • المستوى 3",
       sv: "Septimackord • nivå 3",
       el: "Με εβδόμη • Επίπεδο 3",
-      fi: "Septimisointu • Taso 3"
+      fi: "Septimisointu • Taso 3",
+      ja: "七の和音 • レベル3"
     }),
     formula: "1 – ♭3 – 5 – 7",
     name: text({
@@ -1781,7 +1872,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "صغير بسابعة كبيرة (Cm(maj7))",
       sv: "Moll med stor septima (Cm(maj7))",
       el: "Ελάσσονα με μεγάλη εβδόμη (Cm(maj7))",
-      fi: "Molli ja suuri septimi (Cm(maj7))"
+      fi: "Molli ja suuri septimi (Cm(maj7))",
+      ja: "マイナーメジャーセブンス（Cm(maj7)）"
     }),
     notesC: text({
       "de": "C · Es · G · H",
@@ -1799,7 +1891,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E♭ · G · B",
       sv: "C · Ess · G · B",
       el: "Ντο · Μι♭ · Σολ · Σι",
-      fi: "C · Es · G · H"
+      fi: "C · Es · G · H",
+      ja: "C · E♭ · G · B"
     }),
     structure: text({
       "de": "Moll-Dreiklang + große Septime (11 HT)",
@@ -1817,7 +1910,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "ثلاثي صغير + سابعة كبيرة (11 نصف بُعد)",
       sv: "molltreklang + stor septima (11 HT)",
       el: "ελάσσονα τρίφωνη + μεγάλη εβδόμη (11 ημ.)",
-      fi: "mollikolmisointu + suuri septimi (11 ps)"
+      fi: "mollikolmisointu + suuri septimi (11 ps)",
+      ja: "短三和音＋長7度（半音11）"
     }),
     character: text({
       "de": "Geheimnisvoll, cineastisch, spannungsgeladen und leicht zwielichtig. In den oberen drei Tönen (Es–G–H) versteckt sich ein übermäßiger Dreiklang!",
@@ -1835,7 +1929,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "غامض وسينمائي ومشحون بالتوتر. تختبئ داخل نغماته الثلاث العليا (E♭–G–B) بنية تآلف زائد!",
       sv: "Gåtfull, filmisk, spänd och noir-aktig. I de tre översta tonerna (Ess–G–B) gömmer sig en överstigande treklang!",
       el: "Μυστηριώδης, κινηματογραφική, τεταμένη, σαν φιλμ νουάρ. Στις τρεις πάνω νότες της (μι♭–σολ–σι) κρύβεται μια αυξημένη τρίφωνη!",
-      fi: "Salaperäinen, elokuvallinen, jännittynyt ja film noir -henkinen. Kolmessa ylimmässä sävelessä (Es–G–H) piilee ylinouseva kolmisointu!"
+      fi: "Salaperäinen, elokuvallinen, jännittynyt ja film noir -henkinen. Kolmessa ylimmässä sävelessä (Es–G–H) piilee ylinouseva kolmisointu!",
+      ja: "神秘的で、映画的で、張りつめた、フィルム・ノワール風の響きです。上の3つの音（E♭–G–B）には、オーグメントコードが隠れています！"
     }),
     usage: text({
       "de": "Der berühmte „James-Bond“- und Film-Noir-Schlussakkord sowie charakteristischer Klang chromatischer Moll-Linien („Stairway to Heaven“, „My Funny Valentine“).",
@@ -1853,7 +1948,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف الختام الشهير في أفلام «جيمس بوند» والسينما السوداء، وخطوط الباص الكروماتية في الصغير («Stairway to Heaven»، «My Funny Valentine»).",
       sv: "Det berömda slutackordet i James Bond och film noir, och den typiska klangen i kromatiska mollinjer (”Stairway to Heaven”, ”My Funny Valentine”).",
       el: "Η διάσημη τελική συγχορδία του «James Bond» και του φιλμ νουάρ, αλλά και χρωματικές κατιούσες γραμμές σε ελάσσονα («Stairway to Heaven», «My Funny Valentine»).",
-      fi: "Kuuluisa ”James Bondin” ja film noirin loppusointu sekä kromaattisesti laskevat mollilinjat (”Stairway to Heaven”, ”My Funny Valentine”)."
+      fi: "Kuuluisa ”James Bondin” ja film noirin loppusointu sekä kromaattisesti laskevat mollilinjat (”Stairway to Heaven”, ”My Funny Valentine”).",
+      ja: "「ジェームズ・ボンド」やフィルム・ノワールの有名な終わりのコード。短調で半音ずつ下がる動きにも使われます（「天国への階段」「マイ・ファニー・ヴァレンタイン」）。"
     }),
     offsets: [0, 3, 7, 11],
     bassMidi: 48
@@ -1878,7 +1974,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4",
       el: "Τζαζ και επεκτάσεις • Επίπεδο 4",
-      fi: "Jazz ja lisäsävelet • Taso 4"
+      fi: "Jazz ja lisäsävelet • Taso 4",
+      ja: "ジャズとテンション • レベル4"
     }),
     formula: "1 – 3 – 5 – 7 – 9",
     name: text({
@@ -1897,7 +1994,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف التاسعة الكبير (Cmaj9)",
       sv: "Major 9-ackord (Cmaj9)",
       el: "Συγχορδία maj9 (Cmaj9)",
-      fi: "Suurnoonisointu (Cmaj9)"
+      fi: "Suurnoonisointu (Cmaj9)",
+      ja: "メジャーナインス（Cmaj9）"
     }),
     notesC: text({
       "de": "C · E · G · H · D",
@@ -1915,7 +2013,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · B · D",
       sv: "C · E · G · B · D",
       el: "Ντο · Μι · Σολ · Σι · Ρε",
-      fi: "C · E · G · H · D"
+      fi: "C · E · G · H · D",
+      ja: "C · E · G · B · D"
     }),
     structure: text({
       "de": "Großer Septakkord + große None (14 HT)",
@@ -1933,7 +2032,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف maj7 + تاسعة كبيرة (14 نصف بُعد)",
       sv: "stort septimackord + stor nona (14 HT)",
       el: "συγχορδία maj7 + μεγάλη ενάτη (14 ημ.)",
-      fi: "suurseptimisointu + suuri nooni (14 ps)"
+      fi: "suurseptimisointu + suuri nooni (14 ps)",
+      ja: "メジャーセブンス＋長9度（半音14）"
     }),
     character: text({
       "de": "Üppig, schimmernd, schwebend und luxuriös. Oben schwingt ein kompletter G-Dur-Dreiklang (G–H–D) über dem warmen C-Fundament mit.",
@@ -1951,7 +2051,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "غني ومتلألئ وخفيف وفاخر. فوق أساس C الدافئ يطفو تآلف G كبير كامل (G–B–D).",
       sv: "Fyllig, skimrande, tyngdlös och lyxig. Ovanpå det varma C-fundamentet svävar en hel G-durtreklang (G–B–D).",
       el: "Πλούσια, λαμπερή, ανάλαφρη και πολυτελής. Από πάνω αιωρείται μια ολόκληρη συγχορδία G (σολ–σι–ρε) πάνω από τη ζεστή βάση του ντο.",
-      fi: "Täyteläinen, hohtava, painoton ja ylellinen. Lämpimän C-perustan yllä leijuu kokonainen G-duurikolmisointu (G–H–D)."
+      fi: "Täyteläinen, hohtava, painoton ja ylellinen. Lämpimän C-perustan yllä leijuu kokonainen G-duurikolmisointu (G–H–D).",
+      ja: "豊かで、きらめき、重さを感じさせない、贅沢な響きです。Cの温かな土台の上に、完全なGのメジャーコード（G–B–D）が浮かびます。"
     }),
     usage: text({
       "de": "Neo-Soul, Fusion, Smooth Jazz, R&B und als weit strahlender Schlussakkord moderner Arrangements.",
@@ -1969,7 +2070,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "النيو سول، الفيوجن، الجاز الهادئ، R&amp;B، وتآلفات الختام المشرقة في التوزيعات الحديثة.",
       sv: "Neosoul, fusion, smooth jazz, R&amp;B och strålande slutackord i moderna arrangemang.",
       el: "Neo-soul, fusion, smooth jazz, R&amp;B και λαμπερές τελικές συγχορδίες σε μοντέρνες ενορχηστρώσεις.",
-      fi: "Neosoul, fuusio, smooth jazz, R&amp;B ja säteilevät loppusoinnut moderneissa sovituksissa."
+      fi: "Neosoul, fuusio, smooth jazz, R&amp;B ja säteilevät loppusoinnut moderneissa sovituksissa.",
+      ja: "ネオソウル、フュージョン、スムーズジャズ、R&amp;B。現代的な編曲の、輝かしい終わりのコードにも。"
     }),
     offsets: [0, 4, 7, 11, 14],
     bassMidi: 48
@@ -1994,7 +2096,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4",
       el: "Τζαζ και επεκτάσεις • Επίπεδο 4",
-      fi: "Jazz ja lisäsävelet • Taso 4"
+      fi: "Jazz ja lisäsävelet • Taso 4",
+      ja: "ジャズとテンション • レベル4"
     }),
     formula: "1 – 3 – 5 – ♭7 – ♭9",
     name: text({
@@ -2013,7 +2116,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف مسيطر ⁦7♭9⁩ (C7♭9)",
       sv: "Dominant 7♭9 (C7♭9)",
       el: "Δεσπόζουσα 7♭9 (C7♭9)",
-      fi: "Dominantti 7♭9 (C7♭9)"
+      fi: "Dominantti 7♭9 (C7♭9)",
+      ja: "セブンスフラットナインス（C7♭9）"
     }),
     notesC: text({
       "de": "C · E · G · B · Des",
@@ -2031,7 +2135,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · B♭ · D♭",
       sv: "C · E · G · Bess · Dess",
       el: "Ντο · Μι · Σολ · Σι♭ · Ρε♭",
-      fi: "C · E · G · B · Des"
+      fi: "C · E · G · B · Des",
+      ja: "C · E · G · B♭ · D♭"
     }),
     structure: text({
       "de": "Dominantseptakkord + kleine None (13 HT)",
@@ -2049,7 +2154,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف مسيطر 7 + تاسعة صغيرة (13 نصف بُعد)",
       sv: "dominantseptimackord + liten nona (13 HT)",
       el: "μείζονα με μικρή εβδόμη + μικρή ενάτη (13 ημ.)",
-      fi: "dominanttiseptimisointu + pieni nooni (13 ps)"
+      fi: "dominanttiseptimisointu + pieni nooni (13 ps)",
+      ja: "セブンス＋短9度（半音13）"
     }),
     character: text({
       "de": "Feurig, dramatisch, orientalisch-würzig und extrem auflösungshungrig. Über dem Grundton C steht ein kompletter vollverminderter Septakkord (E–G–B–Des)!",
@@ -2067,7 +2173,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "متقد ودرامي ولاذع ومتعطش بشدة للحل. فوق النغمة الأساسية C يستقر تآلف سابعة ناقص كامل (E–G–B♭–D♭)!",
       sv: "Eldig, dramatisk, kryddig och extremt sugen på upplösning. Ovanför grundtonen C ligger ett helt helförminskat septimackord (E–G–Bess–Dess)!",
       el: "Φλογερή, δραματική, πικάντικη, ανυπομονεί να λυθεί. Πάνω από τη θεμέλιο ντο υπάρχει μια ολόκληρη ελαττωμένη συγχορδία με εβδόμη (μι–σολ–σι♭–ρε♭)!",
-      fi: "Tulinen, dramaattinen, mausteinen ja purkausta kiihkeästi odottava. Pohjasävelen C yllä on kokonainen vähennetty septimisointu (E–G–B–Des)!"
+      fi: "Tulinen, dramaattinen, mausteinen ja purkausta kiihkeästi odottava. Pohjasävelen C yllä on kokonainen vähennetty septimisointu (E–G–B–Des)!",
+      ja: "燃えるように劇的で、刺激的で、強く解決を求めます。根音Cの上には、完全なディミニッシュセブンス（E–G–B♭–D♭）があります！"
     }),
     usage: text({
       "de": "Die klassische Jazz- & Flamenco-Dominante vor einem Moll-Akkord (V7♭9 → i) – zieht unwiderstehlich ins Ziel.",
@@ -2085,7 +2192,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "المسيطر الكلاسيكي في الجاز والفلامنكو قبل تآلف صغير (V7♭9 → i) — يجذب بقوة لا تُقاوَم.",
       sv: "Den klassiska dominanten i jazz och flamenco på väg till ett mollackord (V7♭9 → i). Drar oemotståndligt hemåt.",
       el: "Η κλασική δεσπόζουσα της τζαζ και του φλαμένκο πριν από ελάσσονα συγχορδία (V7♭9 → i), τραβά ακαταμάχητα προς το σπίτι.",
-      fi: "Jazzin ja flamencon klassinen dominantti mollisoinnun edellä (V7♭9 → i) – vetää vastustamattomasti kotiin."
+      fi: "Jazzin ja flamencon klassinen dominantti mollisoinnun edellä (V7♭9 → i) – vetää vastustamattomasti kotiin.",
+      ja: "マイナーコードへ向かう、ジャズとフラメンコの代表的なドミナント（V7♭9 → i）。抗いがたく家へ引っぱります。"
     }),
     offsets: [0, 4, 7, 10, 13],
     bassMidi: 48
@@ -2110,7 +2218,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "جاز وامتدادات • المستوى 4",
       sv: "Jazz & färgtoner • nivå 4",
       el: "Τζαζ και επεκτάσεις • Επίπεδο 4",
-      fi: "Jazz ja lisäsävelet • Taso 4"
+      fi: "Jazz ja lisäsävelet • Taso 4",
+      ja: "ジャズとテンション • レベル4"
     }),
     formula: "1 – 3 – 5 – ♭7 – ♯9",
     name: text({
@@ -2129,7 +2238,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف مسيطر ⁦7♯9⁩ • «تآلف هندريكس» (C7♯9)",
       sv: "Dominant 7♯9 • ”Hendrixackordet” (C7♯9)",
       el: "Δεσπόζουσα 7♯9 • «Συγχορδία Hendrix» (C7♯9)",
-      fi: "Dominantti 7♯9 • ”Hendrix-sointu” (C7♯9)"
+      fi: "Dominantti 7♯9 • ”Hendrix-sointu” (C7♯9)",
+      ja: "セブンスシャープナインス • 「ジミヘンコード」（C7♯9）"
     }),
     notesC: text({
       "de": "C · E · G · B · Dis",
@@ -2147,7 +2257,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "C · E · G · B♭ · D♯",
       sv: "C · E · G · Bess · Diss",
       el: "Ντο · Μι · Σολ · Σι♭ · Ρε♯",
-      fi: "C · E · G · B · Dis"
+      fi: "C · E · G · B · Dis",
+      ja: "C · E · G · B♭ · D♯"
     }),
     structure: text({
       "de": "Dominantseptakkord + übermäßige None (15 HT)",
@@ -2165,7 +2276,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "تآلف مسيطر 7 + تاسعة زائدة (15 نصف بُعد)",
       sv: "dominantseptimackord + överstigande nona (15 HT)",
       el: "μείζονα με μικρή εβδόμη + αυξημένη ενάτη (15 ημ.)",
-      fi: "dominanttiseptimisointu + ylinouseva nooni (15 ps)"
+      fi: "dominanttiseptimisointu + ylinouseva nooni (15 ps)",
+      ja: "セブンス＋増9度（半音15）"
     }),
     character: text({
       "de": "Roh, funkig, bissig und elektrisierend! Klingt wie Dur und Moll gleichzeitig, weil unten die große Terz (E) und oben die ♯9 (klingt wie Mollterz Es) aufeinanderprallen.",
@@ -2183,7 +2295,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "خشن وفانكي وحادّ ومكهرب! يبدو كبيراً وصغيراً في آنٍ واحد لأن الثالثة الكبيرة (E) أسفل تصطدم مع ⁦♯9⁩ (التي تُسمع كثالثة صغيرة E♭) في الأعلى.",
       sv: "Rå, funkig, bitsk och elektrisk! Låter som dur och moll samtidigt, eftersom den stora tersen (E) nere krockar med ♯9 däruppe (som låter som den lilla tersen Ess).",
       el: "Τραχιά, φάνκι, δαγκωτή και ηλεκτρισμένη! Ακούγεται μείζονα και ελάσσονα ταυτόχρονα, γιατί η μεγάλη τρίτη (μι) κάτω συγκρούεται με τη ♯9 πάνω (που ηχεί σαν μικρή τρίτη μι♭).",
-      fi: "Karhea, funky, pureva ja sähköistävä! Kuulostaa yhtä aikaa duurilta ja mollilta, koska alhaalla suuri terssi (E) törmää ylhäällä ♯9:ään (joka kuulostaa pieneltä terssiltä Es)."
+      fi: "Karhea, funky, pureva ja sähköistävä! Kuulostaa yhtä aikaa duurilta ja mollilta, koska alhaalla suuri terssi (E) törmää ylhäällä ♯9:ään (joka kuulostaa pieneltä terssiltä Es).",
+      ja: "荒々しく、ファンキーで、鋭く、しびれるような響きです！ 下の長3度（E）と、上の♯9（短3度のE♭に聞こえます）がぶつかり、メジャーとマイナーが同時に鳴っているように聞こえます。"
     }),
     usage: text({
       "de": "Unsterblich gemacht durch Jimi Hendrix („Purple Haze“), Funk, Blues-Rock, Soul und moderne Jazz-Dominanten.",
@@ -2201,7 +2314,8 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       "ar": "خلّده جيمي هندريكس («Purple Haze»)، ويزدهر في الفانك والبلوز روك والسول ومسيطرات الجاز الحديثة.",
       sv: "Odödliggjort av Jimi Hendrix (”Purple Haze”), och vanligt i funk, bluesrock, soul och knastriga moderna jazzdominanter.",
       el: "Αθάνατη χάρη στον Jimi Hendrix («Purple Haze»), στη funk, στο μπλουζ ροκ, στη soul και σε τραγανές δεσπόζουσες της μοντέρνας τζαζ.",
-      fi: "Jimi Hendrixin ikuistama (”Purple Haze”), funk, bluesrock, soul ja modernin jazzin rouheat dominantit."
+      fi: "Jimi Hendrixin ikuistama (”Purple Haze”), funk, bluesrock, soul ja modernin jazzin rouheat dominantit.",
+      ja: "ジミ・ヘンドリックス（「紫のけむり」）で不朽のものになりました。ファンク、ブルースロック、ソウル、モダンジャズの鋭いドミナントにも使われます。"
     }),
     offsets: [0, 4, 7, 10, 15],
     bassMidi: 48

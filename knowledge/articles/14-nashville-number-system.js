@@ -21,7 +21,8 @@ registerArticle({
     "ar": "نظام أرقام ناشفيل (Nashville Number System)",
     sv: "Nashvillesystemet",
     el: "Το σύστημα αριθμών του Νάσβιλ",
-    fi: "Nashvillen numerojärjestelmä"
+    fi: "Nashvillen numerojärjestelmä",
+    ja: "ナッシュビル・ナンバー・システム"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ",
     sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen",
     el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα",
-    fi: "Miten asteiden numerot auttavat koko studiobändiä transponoimaan sekunneissa"
+    fi: "Miten asteiden numerot auttavat koko studiobändiä transponoimaan sekunneissa",
+    ja: "度数の数字だけで、スタジオのバンド全員が数秒で移調できるわけ"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الاستوديو والتطبيق",
     sv: "Praktik & studio",
     el: "Πράξη και στούντιο",
-    fi: "Studio ja käytäntö"
+    fi: "Studio ja käytäntö",
+    ja: "スタジオと実践"
   }),
   render: articleBody(html({
     de: `
@@ -2198,6 +2201,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Avaa Nashville-kaavio</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Avaa capomuunnin</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">スタジオの現場と和声</span>
+        <h2>ナッシュビル・ナンバー・システム（NNS）</h2>
+        <p class="article-lead">
+          レコーディングの場面を想像してください。5人のミュージシャンが初めて曲を聴き、3分で<strong>1 – 5 – 6- – 4</strong>のような数字だけの紙を1枚書きます。歌手が<em>「全音下げよう！」</em>と言っても、数字は1つも変わりません。これが<strong>ナッシュビル・ナンバー・システム</strong>の魔法です。
+        </p>
+
+        <h3>1. どうやって生まれた？</h3>
+        <p>
+          <strong>1950年代後半のナッシュビル</strong>、有名な<em>ミュージック・ロウ</em>で生まれました：
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>ニール・マシューズ・ジュニアとジョーダネアーズ（1950年代後半）：</strong>エルヴィス・プレスリーや多くのカントリー歌手のコーラスを務めた彼らは、毎日、違う歌手や直前の調の変更に合わせる必要がありました。そこでマシューズは、コードを音名ではなく、音階の数字で書き始めました。
+          </li>
+          <li>
+            <strong>チャーリー・マッコイとスタジオのリズムセクション（1960年代）：</strong>ハーモニカの名手でマルチ奏者の<strong>チャーリー・マッコイ</strong>が、このアイデアを、リズムセクション（ギター、ベース、ピアノ、ペダルスティール、ドラム）のための記譜法に育てました。わずか3時間のセッションで、ナッシュビルの伝説的なスタジオ奏者たち（<em>ナッシュビル・Aチーム</em>）は、楽譜なしで3〜4曲を録音することもよくありました。
+          </li>
+          <li>
+            <strong>スタジオのメモから、世界の標準へ：</strong>1枚の紙が12の調すべてですぐに使えるので、カントリーを越えて、ポップス、ロック、ゴスペル、世界中のツアーバンドに広まりました。
+          </li>
+        </ul>
+
+        <h3>2. どう使う？</h3>
+        <p>
+          決まったコード名（<em>G、C、D、Em</em>など）の代わりに、<strong>長音階の7つの音</strong>に<strong>1〜7</strong>の番号を付けます。調は、いちばん上に1回だけ書きます（例：<strong>Key: G</strong>）：
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 – 3つのメジャーコード（トニック、サブドミナント、ドミナント）</strong>
+              <span>数字だけで書きます。ハ長調なら、<strong>C（1）</strong>、<strong>F（4）</strong>、<strong>G（5）</strong>です。</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- – 3つのマイナーコード</strong>
+              <span>マイナス記号（<strong>-</strong>）か<strong>m</strong>がマイナーを表します。ハ長調なら、<strong>Dm（2-）</strong>、<strong>Em（3-）</strong>、<strong>Am（6-）</strong>です。</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° – ディミニッシュの度数（または5/7）</strong>
+              <span>第7音の上は、自然にディミニッシュになります（ハ長調なら<strong>B°</strong>）。ポップスやカントリーでは、代わりに第1転回形の分数コード<strong>5/7</strong>（G/B）をよく使います。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>数字とローマ数字（I – V – vi – IV）</h4>
+          <p>
+            和声の意味はまったく同じです。<strong>I – V – vi – IV</strong>も<strong>1 – 5 – 6- – 4</strong>も、同じコードを表します。忙しいスタジオでは、算用数字のほうが有利です。手早く書けて、暗い譜面台でも見間違えません（<code>4</code>と<code>6-</code>は間違えませんが、手書きの<code>iv</code>と<code>vi</code>はとてもよく似ています）。
+          </p>
+        </div>
+
+        <h3>3. 大切な記号（スタジオの略記）</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">マイナス（またはm）＝マイナーコード</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">スラッシュ＝別のバス音の上のコード</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">下線＝1小節に2つのコード（分割小節）</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">ひし形＝1回弾いて、響かせたまま</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">丸＝ディミニッシュの三和音</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">プッシュ＝先取りの拍（シンコペーション）</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>数字1つ＝1小節：</strong><code>1  4  5  1</code>と書けば、コードはそれぞれ1小節（ふつう4拍）です。
+          </li>
+          <li>
+            <strong>下線＝分割小節：</strong>下線でつないだ2つの数字（<u>4 &nbsp; 5</u>）は、1小節を分け合います（2拍ずつ）。
+          </li>
+          <li>
+            <strong>NNSの短調の曲：</strong>ナッシュビルでは、短調の曲も<em>平行長調</em>の番号で書く人が多くいます。イ短調の曲は、「Key: C」と書いて<strong>6- – 4 – 1 – 5</strong>とすることがよくあります。見慣れた並びがそのまま使えます。
+          </li>
+        </ul>
+
+        <h3>4. スタジオでよく使う色と分数コード</h3>
+        <p>
+          7つの基本のコードのほかに、カントリー、ポップス、ゴスペルの譜面に毎日のように出てくる、6つの定番があります（<strong>ハ長調</strong>の例）：
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3（C/E） – 第1転回形のベースの動き</strong>
+              <span><strong>1 → 1/3 → 4</strong>（C → C/E → F）を、上へ歌うようなベース（C → E → F）でなめらかにつなぎます。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5（F/G） – ゴスペルとポップスの浮遊感（9sus4）</strong>
+              <span>家に帰る直前の、温かく漂う緊張。ポップスやソウルのバラードの定番です。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7（G/B） – 1へ向かう導音のベース</strong>
+              <span>バンドでは、ディミニッシュの7°の代わりによく使います。<strong>1 → 5/7 → 6-</strong>のように、ベースが下がっていく進行を支えます。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7（B♭） – ロックやサザンの借用コード</strong>
+              <span>ミクソリディアから借りたコードで（<strong>1 – ♭7 – 4 – 1</strong>）、すぐに勢いと高揚感が出ます。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4-（Fm） – サブドミナント・マイナー</strong>
+              <span><strong>4 → 4- → 1</strong>（F → Fm → C）は、映画のような、ほろ苦い温かさを生みます。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2（Dmではなく、Dメジャー） – 副属和音 → 5</strong>
+              <span>マイナス記号のない、メジャーの<strong>2</strong>は、<strong>5</strong>のコードへ強く進みたがります（D → G → C）。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>動く図で試してみる</h4>
+          <p>
+            <strong>ナッシュビル・ナンバー・システム</strong>のツールで、12の調のどれかをタップして、すべての度数を鳴らしてみましょう。<strong>カポ早見</strong>では、実際の調、カポの位置、コードの形をすぐに変換できます：
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ ナッシュビルの図を開く</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ カポ早見を開く</button>
         </div>
       </div>
     `

@@ -21,7 +21,8 @@ registerColocatedQuotes({
     ar: "أهلًا بك",
     sv: "Välkommen",
     el: "Καλώς ήρθες",
-    fi: "Tervetuloa"
+    fi: "Tervetuloa",
+    ja: "ようこそ"
   },
   "hero.listen": {
     de: "Hörimpuls",
@@ -39,7 +40,8 @@ registerColocatedQuotes({
     ar: "فكرة للاستماع",
     sv: "Lyssningstips",
     el: "Άκου προσεκτικά",
-    fi: "Kuunteluvinkki"
+    fi: "Kuunteluvinkki",
+    ja: "聴くヒント"
   },
   "hero.practice": {
     de: "Übetipp",
@@ -57,7 +59,8 @@ registerColocatedQuotes({
     ar: "نصيحة للتمرّن",
     sv: "Övningstips",
     el: "Συμβουλή εξάσκησης",
-    fi: "Harjoitusvinkki"
+    fi: "Harjoitusvinkki",
+    ja: "練習のヒント"
   },
   "hero.pause": {
     de: "Kleine Pause",
@@ -75,7 +78,8 @@ registerColocatedQuotes({
     ar: "استراحة قصيرة",
     sv: "En liten paus",
     el: "Μικρό διάλειμμα",
-    fi: "Pieni tauko"
+    fi: "Pieni tauko",
+    ja: "ひと息"
   },
   "hero.discover": {
     de: "Zum Entdecken",
@@ -93,7 +97,8 @@ registerColocatedQuotes({
     ar: "للاكتشاف",
     sv: "Att upptäcka",
     el: "Για εξερεύνηση",
-    fi: "Kokeile tätä"
+    fi: "Kokeile tätä",
+    ja: "やってみよう"
   },
   "hero.ears": {
     badge: "hero.welcome",
@@ -112,7 +117,8 @@ registerColocatedQuotes({
     ar: "أذناي مستيقظتان منذ الآن. ماذا نسمع اليوم؟",
     sv: "Mina öron är redan vakna. Vad ska vi lyssna på i dag?",
     el: "Τα αυτιά μου ξύπνησαν ήδη. Τι θα ακούσουμε σήμερα;",
-    fi: "Korvani ovat ihan hereillä. Mitä kuunnellaan tänään?"
+    fi: "Korvani ovat ihan hereillä. Mitä kuunnellaan tänään?",
+    ja: "耳はすっかり目を覚ましています。今日は何を聴きましょうか。"
   },
   "hero.company": {
     badge: "hero.welcome",
@@ -131,7 +137,8 @@ registerColocatedQuotes({
     ar: "ما أجمل وجودك هنا! أستمع معك.",
     sv: "Vad fint att du är här. Jag lyssnar med dig.",
     el: "Χαίρομαι που ήρθες. Ακούω κι εγώ μαζί σου.",
-    fi: "Kiva, että tulit. Minä kuuntelen mukana."
+    fi: "Kiva, että tulit. Minä kuuntelen mukana.",
+    ja: "会えてうれしいです。一緒に聴いていますね。"
   },
   "hero.paws": {
     badge: "hero.welcome",
@@ -150,7 +157,8 @@ registerColocatedQuotes({
     ar: "أذناي منتصبتان وكفّاي مسترخيتان. هل نبدأ؟",
     sv: "Spetsade öron, avslappnade tassar. Redo?",
     el: "Αυτιά όρθια, πατούσες χαλαρές. Πάμε;",
-    fi: "Korvat höröllä, tassut rentoina. Valmiina?"
+    fi: "Korvat höröllä, tassut rentoina. Valmiina?",
+    ja: "耳はぴんと、手はゆったり。準備はいいですか？"
   },
   "hero.time": {
     badge: "hero.welcome",
@@ -169,7 +177,8 @@ registerColocatedQuotes({
     ar: "لا وقت اليوم إلّا لبضع نغمات؟ أنا معك.",
     sv: "Bara tid för några toner i dag? Jag är med.",
     el: "Έχεις χρόνο μόνο για λίγες νότες σήμερα; Είμαι μέσα.",
-    fi: "Onko tänään aikaa vain muutamalle sävelelle? Olen mukana."
+    fi: "Onko tänään aikaa vain muutamalle sävelelle? Olen mukana.",
+    ja: "今日は少しの音だけ？ もちろんお付き合いします。"
   },
   "hero.breath": {
     badge: "hero.pause",
@@ -188,7 +197,8 @@ registerColocatedQuotes({
     ar: "أُرخي كتفيّ وأُخرج الهواء بهدوء.",
     sv: "Jag sänker axlarna och andas ut.",
     el: "Χαλαρώνω τους ώμους και πρώτα βγάζω μια ανάσα.",
-    fi: "Annan hartioiden laskeutua ja hengitän hitaasti ulos."
+    fi: "Annan hartioiden laskeutua ja hengitän hitaasti ulos.",
+    ja: "肩の力を抜いて、ゆっくり息を吐いています。"
   },
   "hero.quiet": {
     badge: "hero.pause",
@@ -207,7 +217,8 @@ registerColocatedQuotes({
     ar: "هسّ. أي صوت تسمع في الخلفية الآن؟",
     sv: "Sch. Vilket ljud hör du i bakgrunden just nu?",
     el: "Σσσ. Ποιον ήχο ακούς τώρα στο βάθος;",
-    fi: "Hys. Minkä äänen kuulet juuri nyt taustalta?"
+    fi: "Hys. Minkä äänen kuulet juuri nyt taustalta?",
+    ja: "しーっ。今、うしろではどんな音が聞こえますか？"
   },
   "hero.song": {
     badge: "hero.discover",
@@ -226,7 +237,8 @@ registerColocatedQuotes({
     ar: "حين تسمع أغنيتك المفضّلة، جرّب تتبّع صوت الباص وحده.",
     sv: "Prova att följa bara basen nästa gång du hör din favoritlåt.",
     el: "Όταν παίζει το αγαπημένο σου τραγούδι, ακολούθησε μόνο το μπάσο.",
-    fi: "Kun seuraavan kerran kuulet lempikappaleesi, seuraa pelkkää bassoa."
+    fi: "Kun seuraavan kerran kuulet lempikappaleesi, seuraa pelkkää bassoa.",
+    ja: "次に好きな曲を聴くときは、ベースだけを追いかけてみましょう。"
   },
   "hero.memory": {
     badge: "hero.discover",
@@ -245,7 +257,8 @@ registerColocatedQuotes({
     ar: "فكّر في أغنية. هل تسمع بدايتها في ذهنك الآن؟",
     sv: "Tänk på en sång. Hör du redan början i huvudet?",
     el: "Σκέψου ένα τραγούδι. Ακούς ήδη την αρχή στο μυαλό σου;",
-    fi: "Ajattele jotakin laulua. Kuuletko sen alun mielessäsi?"
+    fi: "Ajattele jotakin laulua. Kuuletko sen alun mielessäsi?",
+    ja: "曲を一つ思い浮かべてください。出だしが頭の中で聞こえますか？"
   },
   "hero.echo": {
     badge: "hero.discover",
@@ -264,7 +277,8 @@ registerColocatedQuotes({
     ar: "صفّق مع مقاطع اسمك. ما الإيقاع الذي تسمعه؟",
     sv: "Klappa stavelserna i ditt namn. Vilken rytm blir det?",
     el: "Χτύπα τις συλλαβές του ονόματός σου. Τι ρυθμός βγαίνει;",
-    fi: "Taputa oma nimesi. Miltä se kuulostaa rytminä?"
+    fi: "Taputa oma nimesi. Miltä se kuulostaa rytminä?",
+    ja: "自分の名前を手で叩いてみましょう。どんなリズムになりますか？"
   },
   "hero.sounds": {
     badge: "hero.discover",
@@ -283,7 +297,8 @@ registerColocatedQuotes({
     ar: "كيف تميّز صوتًا مألوفًا وعيناك مغمضتان؟",
     sv: "Hur känner du igen en välbekant röst när du blundar?",
     el: "Με κλειστά μάτια, από τι αναγνωρίζεις μια γνωστή φωνή;",
-    fi: "Mistä tunnistat tutun äänen silmät kiinni?"
+    fi: "Mistä tunnistat tutun äänen silmät kiinni?",
+    ja: "目を閉じていても、なじみの声だとわかるのはなぜでしょう？"
   },
   "hero.small": {
     badge: "hero.practice",
@@ -302,7 +317,8 @@ registerColocatedQuotes({
     ar: "تكفي خطوة صغيرة. لدينا وقت.",
     sv: "Ett litet steg räcker. Vi har gott om tid.",
     el: "Ένα μικρό βήμα φτάνει. Έχουμε χρόνο.",
-    fi: "Yksi pieni askel riittää. Meillä on aikaa."
+    fi: "Yksi pieni askel riittää. Meillä on aikaa.",
+    ja: "小さな一歩で十分。時間はたっぷりあります。"
   },
   "hero.interval": {
     badge: "hero.listen",
@@ -322,7 +338,8 @@ registerColocatedQuotes({
     ar: "أُدندن النغمة الأولى. ما حجم القفزة إلى الثانية؟",
     sv: "Jag nynnar med i första tonen. Hur stort är språnget till nästa?",
     el: "Μουρμουρίζω την πρώτη νότα. Πόσο μακριά πηδά η δεύτερη;",
-    fi: "Hyräilen ensimmäisen sävelen. Kuinka kauas toinen hyppää?"
+    fi: "Hyräilen ensimmäisen sävelen. Kuinka kauas toinen hyppää?",
+    ja: "最初の音をハミングしています。次の音はどのくらい跳ぶでしょう？"
   },
   "hero.distance": {
     badge: "hero.listen",
@@ -342,7 +359,8 @@ registerColocatedQuotes({
     ar: "هل النغمتان متقاربتان أم متباعدتان؟",
     sv: "Ligger tonerna nära varandra eller långt ifrån varandra?",
     el: "Οι δύο νότες είναι κοντά ή μακριά η μία από την άλλη;",
-    fi: "Kuulostavatko sävelet olevan lähellä toisiaan vai kaukana toisistaan?"
+    fi: "Kuulostavatko sävelet olevan lähellä toisiaan vai kaukana toisistaan?",
+    ja: "2つの音は近いですか？ それとも離れていますか？"
   },
   "hero.together": {
     badge: "hero.listen",
@@ -362,7 +380,8 @@ registerColocatedQuotes({
     ar: "هل تستطيع دندنة النغمة الأكثر حدّة من بين النغمتين اللتين تسمعهما معًا؟",
     sv: "Kan du nynna den högre av de två tonerna som klingar samtidigt?",
     el: "Μπορείς να μουρμουρίσεις την πιο ψηλή από τις δύο νότες που ακούς μαζί;",
-    fi: "Kun kaksi säveltä soi yhtä aikaa, osaatko hyräillä niistä ylemmän?"
+    fi: "Kun kaksi säveltä soi yhtä aikaa, osaatko hyräillä niistä ylemmän?",
+    ja: "同時に鳴る2つの音のうち、高いほうをハミングできますか？"
   },
   "hero.tuning": {
     badge: "hero.listen",
@@ -382,7 +401,8 @@ registerColocatedQuotes({
     ar: "استمع أولًا إلى الصوت في الخلفية. كيف تنسجم معه النغمة التالية؟",
     sv: "Lyssna först på ljudet i bakgrunden. Hur passar nästa ton in?",
     el: "Άκου πρώτα τον ήχο στο βάθος. Πώς ταιριάζει η επόμενη νότα;",
-    fi: "Kuuntele ensin taustalla soivaa säveltä. Miten seuraava sävel sopii siihen?"
+    fi: "Kuuntele ensin taustalla soivaa säveltä. Miten seuraava sävel sopii siihen?",
+    ja: "まず背景の音を聴いてみましょう。次の音はどんなふうになじみますか？"
   },
   "hero.chord": {
     badge: "hero.listen",
@@ -402,7 +422,8 @@ registerColocatedQuotes({
     ar: "بأي كلمة تصف هذا التآلف؟",
     sv: "Vilket ord skulle du välja för att beskriva ackordet?",
     el: "Με ποια μία λέξη θα περιέγραφες αυτή τη συγχορδία;",
-    fi: "Millä yhdellä sanalla kuvailisit tätä sointua?"
+    fi: "Millä yhdellä sanalla kuvailisit tätä sointua?",
+    ja: "このコードをひとことで表すとしたら？"
   },
   "hero.arpeggio": {
     badge: "hero.listen",
@@ -422,7 +443,8 @@ registerColocatedQuotes({
     ar: "تخيّل أن نغمات التآلف كلها تصدر معًا.",
     sv: "Föreställ dig att alla tonerna i ackordet klingar samtidigt.",
     el: "Φαντάσου όλες τις νότες της συγχορδίας να ηχούν μαζί.",
-    fi: "Kuvittele, että kaikki soinnun sävelet soivat yhtä aikaa."
+    fi: "Kuvittele, että kaikki soinnun sävelet soivat yhtä aikaa.",
+    ja: "コードの音が全部いっしょに響くところを想像してみましょう。"
   },
   "hero.bass": {
     badge: "hero.listen",
@@ -442,7 +464,8 @@ registerColocatedQuotes({
     ar: "أُرهف سمعي. أين تختبئ أغلظ نغمة في التآلف؟",
     sv: "Jag spetsar öronen. Var i ackordet hör du den lägsta tonen?",
     el: "Τεντώνω τα αυτιά για την πιο χαμηλή νότα. Ποια θέση έχει στη συγχορδία;",
-    fi: "Kuuntelen matalinta säveltä. Mikä sen paikka on soinnussa?"
+    fi: "Kuuntelen matalinta säveltä. Mikä sen paikka on soinnussa?",
+    ja: "いちばん低い音に耳をすませています。コードの中のどの音でしょう？"
   },
   "hero.ending": {
     badge: "hero.listen",
@@ -462,7 +485,8 @@ registerColocatedQuotes({
     ar: "هل تبدو هذه نهاية؟ أم تتوقّع تآلفًا آخر؟",
     sv: "Låter det som ett slut? Eller väntar du på ett ackord till?",
     el: "Ακούγεται σαν τέλος; Ή περιμένεις ακόμη μία συγχορδία;",
-    fi: "Kuulostaako tuo sinusta lopulta, vai haluatko kuulla vielä yhden soinnun?"
+    fi: "Kuulostaako tuo sinusta lopulta, vai haluatko kuulla vielä yhden soinnun?",
+    ja: "これで終わった感じがしますか？ それとも、もう一つ和音が聴きたいですか？"
   },
   "hero.movement": {
     badge: "hero.listen",
@@ -482,7 +506,8 @@ registerColocatedQuotes({
     ar: "أتتبّع صوت الباص. أين يبقى على النغمة نفسها وأين يتحرّك؟",
     sv: "Jag följer basen. Var ligger den kvar på samma ton och var rör den sig?",
     el: "Ακολουθώ το μπάσο. Πού μένει στη θέση του και πού κινείται;",
-    fi: "Seuraan bassoa. Missä se pysyy paikallaan ja missä se liikkuu?"
+    fi: "Seuraan bassoa. Missä se pysyy paikallaan ja missä se liikkuu?",
+    ja: "ベースを追いかけています。どこでとどまり、どこで動くでしょう？"
   },
   "hero.center": {
     badge: "hero.listen",
@@ -502,7 +527,8 @@ registerColocatedQuotes({
     ar: "احتفظ بدرجة القرار في ذهنك. كيف تبدو النغمة التالية معها؟",
     sv: "Håll kvar grundtonen i tankarna. Hur låter nästa ton tillsammans med den?",
     el: "Κράτα την τονική στο μυαλό σου. Πώς ακούγεται δίπλα της η επόμενη νότα;",
-    fi: "Pidä toonika mielessäsi. Miltä seuraava sävel kuulostaa sitä vasten?"
+    fi: "Pidä toonika mielessäsi. Miltä seuraava sävel kuulostaa sitä vasten?",
+    ja: "主音を心に残しておきましょう。次の音はそれに対してどう響きますか？"
   },
   "hero.contour": {
     badge: "hero.listen",
@@ -522,7 +548,8 @@ registerColocatedQuotes({
     ar: "ارسم اللحن بإصبعك في الهواء. أين يغيّر اتجاهه؟",
     sv: "Rita melodin i luften med fingret. Var vänder den?",
     el: "Ζωγράφισε τη μελωδία στον αέρα με το δάχτυλο. Πού αλλάζει κατεύθυνση;",
-    fi: "Piirrä melodia sormella ilmaan. Missä se vaihtaa suuntaa?"
+    fi: "Piirrä melodia sormella ilmaan. Missä se vaihtaa suuntaa?",
+    ja: "指で空中にメロディを描いてみましょう。どこで向きが変わりますか？"
   },
   "hero.hum": {
     badge: "hero.listen",
@@ -542,7 +569,8 @@ registerColocatedQuotes({
     ar: "أُكمل الدندنة في ذهني. كيف ينتهي اللحن؟",
     sv: "Jag nynnar vidare i huvudet. Hur slutar melodin?",
     el: "Συνεχίζω την αρχή στο μυαλό μου. Πώς τελειώνει η μελωδία;",
-    fi: "Hyräilen alun mielessäni. Miten melodia päättyy?"
+    fi: "Hyräilen alun mielessäni. Miten melodia päättyy?",
+    ja: "頭の中で出だしを口ずさんでいます。メロディはどう終わるでしょう？"
   },
   "hero.voices": {
     badge: "hero.listen",
@@ -562,7 +590,8 @@ registerColocatedQuotes({
     ar: "أتتبّع أولًا صوتًا واحدًا. ماذا يفعل الآخر في هذه الأثناء؟",
     sv: "Jag följer en stämma först. Vad gör den andra under tiden?",
     el: "Ακολουθώ πρώτα τη μία φωνή. Τι κάνει η άλλη στο μεταξύ;",
-    fi: "Seuraan ensin yhtä stemmaa. Mitä toinen tekee samaan aikaan?"
+    fi: "Seuraan ensin yhtä stemmaa. Mitä toinen tekee samaan aikaan?",
+    ja: "まず一つの声部を追いかけます。もう一つは、そのとき何をしているでしょう？"
   },
   "hero.pulse": {
     badge: "hero.practice",
@@ -582,7 +611,8 @@ registerColocatedQuotes({
     ar: "أتابع النبض بكفّي حتى أثناء السكتات.",
     sv: "Min tass håller pulsen. Även i pauserna.",
     el: "Η πατούσα μου κρατά τον παλμό. Και στις παύσεις.",
-    fi: "Tassuni pitää sykettä myös taukojen läpi."
+    fi: "Tassuni pitää sykettä myös taukojen läpi.",
+    ja: "休符の間も、手はずっと拍をとっています。"
   },
   "hero.beat": {
     badge: "hero.practice",
@@ -602,7 +632,8 @@ registerColocatedQuotes({
     ar: "تمايل مع الإيقاع. أين تشعر بالضربة الأولى؟",
     sv: "Gunga i takt. Var känner du ettan?",
     el: "Λικνίσου με τον ρυθμό. Πού νιώθεις το ένα;",
-    fi: "Keinu sykkeen mukana. Missä tunnet ykkösen?"
+    fi: "Keinu sykkeen mukana. Missä tunnet ykkösen?",
+    ja: "拍に合わせて体をゆらしてみましょう。1拍目はどこに感じますか？"
   },
   "hero.eq": {
     badge: "hero.listen",
@@ -622,7 +653,8 @@ registerColocatedQuotes({
     ar: "استمع إلى الضجيج أولًا من دون معادلة. ما الذي يبرز عند تشغيل معادل الصوت؟",
     sv: "Lyssna först på bruset utan EQ. Vad träder fram med EQ?",
     el: "Άκου πρώτα τον θόρυβο ουδέτερο. Τι βγαίνει μπροστά με το EQ;",
-    fi: "Kuuntele kohinaa ensin ilman EQ:ta. Mikä siitä nousee esiin, kun EQ on päällä?"
+    fi: "Kuuntele kohinaa ensin ilman EQ:ta. Mikä siitä nousee esiin, kun EQ on päällä?",
+    ja: "まずEQをオフにしてノイズを聴きましょう。オンにすると何が目立ちますか？"
   },
   "hero.stereo": {
     badge: "hero.listen",
@@ -642,7 +674,8 @@ registerColocatedQuotes({
     ar: "تخيّل الفرقة أمامك. أين الآلة التي تبحث عنها؟",
     sv: "Tänk dig bandet framför dig. Var står instrumentet du letar efter?",
     el: "Φαντάσου την μπάντα. Πού στέκεται το όργανο που ψάχνεις;",
-    fi: "Kuvittele bändi eteesi. Missä kohtaa on se soitin, jota kuuntelet?"
+    fi: "Kuvittele bändi eteesi. Missä kohtaa on se soitin, jota kuuntelet?",
+    ja: "バンドを思い浮かべてください。探している楽器はどこにいますか？"
   },
   "hero.studio-mix": {
     badge: "hero.listen",
@@ -662,7 +695,8 @@ registerColocatedQuotes({
     ar: "بدّل لحظة إلى الوضع المحايد. ما الذي يتغيّر في صوت الفرقة؟",
     sv: "Byt kort till Neutral. Vad förändras i bandets klang?",
     el: "Γύρισε για λίγο στο Ουδέτερο. Τι αλλάζει στον ήχο της μπάντας;",
-    fi: "Vaihda hetkeksi neutraaliin. Mikä bändin soinnissa muuttuu?"
+    fi: "Vaihda hetkeksi neutraaliin. Mikä bändin soinnissa muuttuu?",
+    ja: "少しだけ「ニュートラル」に切り替えてみましょう。バンドの響きはどう変わりますか？"
   },
   "hero.tone": {
     badge: "hero.listen",
@@ -682,7 +716,8 @@ registerColocatedQuotes({
     ar: "أقدّر طبقة النغمة أولًا. هل هي غليظة أم متوسّطة أم حادّة؟",
     sv: "Jag lyssnar först efter ungefär var tonen ligger. Lågt, i mitten eller högt?",
     el: "Πρώτα μαντεύω χοντρικά. Ακούγεται χαμηλά, στη μέση ή ψηλά;",
-    fi: "Aloitan karkealla arviolla. Onko sävel matalalla, keskellä vai korkealla?"
+    fi: "Aloitan karkealla arviolla. Onko sävel matalalla, keskellä vai korkealla?",
+    ja: "まずはおおまかに。低い、中くらい、高い、どれでしょう？"
   },
   "hero.clef": {
     badge: "hero.practice",
@@ -702,7 +737,8 @@ registerColocatedQuotes({
     ar: "هل تعرف نغمة في هذا المفتاح؟ ابدأ العدّ منها.",
     sv: "Känner du igen en not i den här klaven? Räkna vidare därifrån.",
     el: "Ξέρεις μία νότα σε αυτό το κλειδί; Μέτρα από εκεί.",
-    fi: "Tunnetko tältä avaimelta jonkin sävelen? Laske siitä eteenpäin."
+    fi: "Tunnetko tältä avaimelta jonkin sävelen? Laske siitä eteenpäin.",
+    ja: "この音部記号で知っている音はありますか？ そこから数えてみましょう。"
   },
   "hero.read": {
     badge: "hero.practice",
@@ -722,7 +758,8 @@ registerColocatedQuotes({
     ar: "عند عدّ أسماء النغمات، احسب الأولى أيضًا.",
     sv: "När du räknar notnamn räknar du med det första också.",
     el: "Μέτρα τα ονόματα από την πρώτη νότα. Αυτή μετρά ως ένα.",
-    fi: "Kun lasket intervallin sävelniminä, myös ensimmäinen lasketaan mukaan."
+    fi: "Kun lasket intervallin sävelniminä, myös ensimmäinen lasketaan mukaan.",
+    ja: "音程を数えるときは、最初の音も「1」と数えます。"
   },
   "hero.spelling": {
     badge: "hero.practice",
@@ -742,7 +779,8 @@ registerColocatedQuotes({
     ar: "أي نغمة في الأسفل؟ ليست بالضرورة النغمة الأساسية للتآلف.",
     sv: "Vilken not står längst ner? Det behöver inte vara grundtonen.",
     el: "Ποια νότα είναι κάτω κάτω; Δεν είναι πάντα η θεμέλιος.",
-    fi: "Mikä sävel on alimpana? Se ei välttämättä ole pohjasävel."
+    fi: "Mikä sävel on alimpana? Se ei välttämättä ole pohjasävel.",
+    ja: "いちばん下はどの音でしょう？ 根音とはかぎりません。"
   },
   "hero.key": {
     badge: "hero.practice",
@@ -762,7 +800,8 @@ registerColocatedQuotes({
     ar: "ما النغمات التي يغيّرها دليل السلم؟ راجعها واحدة تلو الأخرى.",
     sv: "Vilka toner ändras av de fasta förtecknen? Ta en i taget.",
     el: "Ποιες νότες αλλάζει ο οπλισμός; Πάρε τες μία μία.",
-    fi: "Mitä säveliä etumerkit muuttavat? Tarkista ne yksi kerrallaan."
+    fi: "Mitä säveliä etumerkit muuttavat? Tarkista ne yksi kerrallaan.",
+    ja: "シャープやフラットは、どの音を変えていますか？ 一つずつ確かめましょう。"
   },
   "hero.meter": {
     badge: "hero.practice",
@@ -782,7 +821,8 @@ registerColocatedQuotes({
     ar: "انظر أولًا إلى الرقم السفلي. إلى أي قيمة زمنية يشير؟",
     sv: "Titta först på den nedre siffran. Vilket notvärde står den för?",
     el: "Κοίτα πρώτα τον κάτω αριθμό. Ποια αξία νότας δείχνει;",
-    fi: "Katso ensin alempaa lukua. Mitä aika-arvoa se tarkoittaa?"
+    fi: "Katso ensin alempaa lukua. Mitä aika-arvoa se tarkoittaa?",
+    ja: "まず下の数字を見ましょう。どの音符を表していますか？"
   },
   "hero.symbols": {
     badge: "hero.practice",
@@ -802,7 +842,8 @@ registerColocatedQuotes({
     ar: "ما الذي تغيّره في عزفك عندما ترى هذه العلامة؟",
     sv: "Vad gör du annorlunda när du spelar och ser det här tecknet?",
     el: "Τι θα άλλαζες στο παίξιμό σου όταν βλέπεις αυτό το σημάδι;",
-    fi: "Mitä soittaisit toisin, kun näet tämän merkinnän?"
+    fi: "Mitä soittaisit toisin, kun näet tämän merkinnän?",
+    ja: "この記号を見たら、弾き方をどう変えますか？"
   },
   "hero.tabs": {
     badge: "hero.practice",
@@ -822,7 +863,8 @@ registerColocatedQuotes({
     ar: "في التابلاتشر يدلّ الخط على الوتر والرقم على العتبة.",
     sv: "I tabulatur visar linjen strängen och siffran bandet.",
     el: "Στην ταμπλατούρα η γραμμή δείχνει τη χορδή και ο αριθμός το τάστο.",
-    fi: "Tabulatuurissa viiva kertoo kielen ja luku nauhan."
+    fi: "Tabulatuurissa viiva kertoo kielen ja luku nauhan.",
+    ja: "タブ譜では、線が弦を、数字がフレットを表します。"
   },
   "hero.sing": {
     badge: "hero.practice",
@@ -842,7 +884,8 @@ registerColocatedQuotes({
     ar: "تخيّل النغمة في صمت قبل أن تغنّيها.",
     sv: "Hör tonen inom dig innan du sjunger den.",
     el: "Φαντάσου πρώτα σιωπηλά τη νότα και μετά τραγούδησέ τη.",
-    fi: "Yritä kuulla sävel mielessäsi ennen kuin laulat sen."
+    fi: "Yritä kuulla sävel mielessäsi ennen kuin laulat sen.",
+    ja: "歌う前に、その音を頭の中で鳴らしてみましょう。"
   },
   "hero.keys": {
     badge: "hero.practice",
@@ -862,6 +905,7 @@ registerColocatedQuotes({
     ar: "تخيّل الصوت قبل الضغط على المفاتيح.",
     sv: "Tänk dig hur det låter innan du trycker på tangenterna.",
     el: "Πριν πατήσεις τα πλήκτρα, φαντάσου τον ήχο.",
-    fi: "Kuvittele sointi ennen kuin painat koskettimia."
+    fi: "Kuvittele sointi ennen kuin painat koskettimia.",
+    ja: "鍵盤を押す前に、響きを思い浮かべてみましょう。"
   }
 });

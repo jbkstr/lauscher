@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»",
     sv: "Så fungerar ”Ackord i tabb”",
     el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»",
-    fi: "Näin ”Soinnut tabulatuurina” toimii"
+    fi: "Näin ”Soinnut tabulatuurina” toimii",
+    ja: "「タブ譜のコード」の仕組み"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده.",
     sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra.",
     el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό.",
-    fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen."
+    fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen.",
+    ja: "タブ譜では、コードは数字の並びです。数字を1つずつ読むのではなく、並びを一目で見分けられるようになりましょう。"
   }),
   sections: html({
     de: `
@@ -520,6 +523,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Yksi sointu, monta otetta</h4>
         <p>Jokaisen soinnun voi soittaa monessa paikassa. Tasoilla 1–3 näet aina saman otteen, tasolla 4 jotkin soinnut esiintyvät kahdessa paikassa. Lisää löydät otelaudalta kohdasta ”Työkalut”.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 見る：</strong>縦に重なった数字は同時に、横に並んだ数字は順番に弾きます。数字のない線の弦は鳴りません。</li>
+        <li><strong>2. 必要なら聴く：</strong><strong>コードを聴く</strong>でコードが鳴ります。メジャーかマイナーかも、耳で確かめられます。</li>
+        <li><strong>3. 答える：</strong>合う名前をタップします。続けて、コードの構成音が表示されます。</li>
+        <li><strong>4. 間違えたとき：</strong>選んだコードの見分け方が表示されます。<strong>自分の答え</strong>と<strong>正解</strong>で、響きを聴き比べられます。</li>
+      </ul>
+
+      <h3>4つのレベル</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1、オープンコード：</strong>開放弦を使う8つのコード。まず同時に、次に1音ずつ。</li>
+        <li><strong>レベル2、七の和音：</strong>7thを加えた8つのオープンコード。響きに緊張が加わります。</li>
+        <li><strong>レベル3、分散和音：</strong>レベル1と2のコードを、アルペジオの形で。数字を頭の中で1つのコードにまとめましょう。</li>
+        <li><strong>レベル4、バレーコードとパワーコード：</strong>この形はそのままずらせて、名前もいっしょに変わります。パワーコードは根音と5度だけなので、メジャーでもマイナーでもありません。</li>
+      </ul>
+
+      <h3>見るポイント</h3>
+      <ul class="article-steps-list">
+        <li><strong>いちばん低い数字：</strong>この練習のコードは、どれもいちばん低い音が根音です。</li>
+        <li><strong>同じ数字、違う弦：</strong>EメジャーとAマイナーは、並びがほとんど同じです。Aマイナーでは、1本上の線にずれています。</li>
+        <li><strong>メジャーかマイナーか：</strong>違いは数字1つ、1フレット分だけです。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>1つのコード、たくさんの形</h4>
+        <p>どのコードも、いろいろな場所で弾けます。レベル1〜3ではいつも同じ形、レベル4では2か所に出てくるコードもあります。もっと知りたいときは、「ツール」の指板を開きましょう。</p>
       </div>
     `
   })

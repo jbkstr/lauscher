@@ -496,5 +496,39 @@ registerRenderers("rhythmInstruments", {
       ` : ""}
     </article>
   `).join("");
+},
+  ja: function renderRhythmInstrumentsHTML_JA(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_JA
+    : RHYTHM_INSTRUMENTS_DATA_JA.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>打楽器が1つのグルーヴを分け合う仕組み（周波数の分担）：</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        それぞれの楽器に自分の場所があるので、グルーヴはすっきり聞こえます。いちばん下に<strong>キック</strong>、中音域に力強い<strong>スネア</strong>、上できらめく<strong>ハイハットとシェイカー</strong>。
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ バンドのグルーヴ（キック＋スネア＋ハイハット＋シェイカー）</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>役割：</strong>${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
 }
 });

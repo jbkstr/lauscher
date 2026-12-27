@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا تدرّب أذنك الموسيقية؟",
     sv: "Varför träna gehöret?",
     el: "Γιατί εξάσκηση της ακοής;",
-    fi: "Miksi sävelkorvaa kannattaa harjoittaa?"
+    fi: "Miksi sävelkorvaa kannattaa harjoittaa?",
+    ja: "なぜ耳を育てるの？"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ",
     sv: "Vad ett tränat gehör öppnar för dig, vem som har mest nytta av det och hur du kommer igång",
     el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς",
-    fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun"
+    fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun",
+    ja: "よく聴ける耳が開く扉、向いている人、始め方"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الأساسيات والتحفيز",
     sv: "Grunder & motivation",
     el: "Βάσεις και κίνητρο",
-    fi: "Perusteet ja motivaatio"
+    fi: "Perusteet ja motivaatio",
+    ja: "基礎とモチベーション"
   }),
   render: articleBody(html({
     de: `
@@ -937,6 +940,61 @@ registerArticle({
           <li><strong>Vähän ja usein voittaa:</strong> 5–10 keskittynyttä minuuttia neljä kertaa viikossa voittaa aina yhden kahden tunnin sunnuntaimaratonin.</li>
           <li><strong>Ota keho mukaan:</strong> Hyräile haettua säveltä hiljaa, taputa perussykettä jalalla ja vertaa virheen jälkeen kohtia <strong>Valintasi</strong> ja <strong>Haettu</strong>.</li>
           <li><strong>Uteliaisuutta, ei painetta:</strong> Jokainen väärä vastaus opettaa yhtä paljon kuin osuma – suora vertailu on se, joka kehittää korvaasi.</li>
+        </ul>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">なぜ聴音の練習を？</span>
+        <h2>頭の中の音と、自分の音楽をつなぐ橋</h2>
+        <p class="article-lead">
+          こんな経験はありませんか？ 頭の中でメロディが鳴っていたり、好きな曲を聴いたりしているのに、楽器の前では音を探して手がさまよってしまう。<strong>聴音の練習</strong>は、この2つの世界をつなぎます。パターン、和音の緊張、グルーヴが、音だけですぐにわかるようになります。
+        </p>
+
+        <h3>聴音の練習で、具体的に何ができるようになる？</h3>
+        <ul class="article-steps-list">
+          <li><strong>メロディや曲を、もっと早く耳コピできる：</strong>1音ずつ当てずっぽうに探す代わりに、跳躍（<em>「これは上への完全5度！」</em>）や、おなじみの進行（<em>「I–V–vi–IVだ！」</em>）がわかります。</li>
+          <li><strong>もっと自由に弾く、即興する、作曲する：</strong>サブドミナント、導音、シンコペーションの感じがわかると、セッション、作曲、DAWでの編曲が、アイデアからそのまま流れ出します。</li>
+          <li><strong>音程が良くなり、アンサンブルがそろう：</strong>自分の音が合っているか、2つの声がどう溶け合うか、バンドのノリがどこにあるかに、早く気づけます。</li>
+          <li><strong>楽譜やコード譜を、頭の中で鳴らせる：</strong>楽譜はただのインクではなくなります。弾く前に、次の音が聞こえてきます。</li>
+        </ul>
+
+        <h3>どんな人に向いている？</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>はじめての人、好奇心のある人（8歳くらいから）</h5>
+            <p>長年のレッスンも、すらすら読める楽譜の知識もいりません。好奇心をもって聴き、直接比べることで、最初の日から本物の音楽の勘が育ちます。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>楽器を弾く人、歌う人</h5>
+            <p>ギター、ピアノ、管楽器を弾く人や歌う人で、楽譜に頼りすぎず、バンドや合唱のハーモニーにもっと深く入り込みたい人にぴったりです。</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>作曲する人、ビートを作る人、プロデューサー</h5>
+            <p>コードループ、ベースの動き、ドラムのグルーヴ、キックやスネア、打楽器の周波数のバランスを聴き取る力がつき、DAWでの作業がはかどります。</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>経験者と、受験の準備をする人</h5>
+            <p>裏コード、すべての音程、変拍子、ピンクノイズの細かなEQ帯域、階名の調の変化まで進めます。音大や音楽科の聴音・新曲視唱の準備にも役立ちます。</p>
+          </div>
+        </div>
+
+        <h3>いちばん多い誤解：「絶対音感」は必要？</h3>
+        <p>
+          <strong>まったく必要ありません！</strong> 絶対音感（手がかりなしに、1つの音の名前がわかる力）は珍しく、ふだんの音楽ではほとんど必要ありません。音楽のほとんどは、<strong>相対音感</strong>でできています。音やコードが、<em>互いの関係の中で</em>どう働くかを聴く力です。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>その場で確かめる：耳はもう前後関係を聴いている</h4>
+          <p>ハ長調でもヘ長調でも、調が定まると、ドミナント（<strong>V</strong>）の「進みたい」感じと、トニック（<strong>I</strong>）に帰る安心感が、自然に感じられます。</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ 全終止を聴く（I – IV – V7 – I）</button>
+        </div>
+
+        <h3>着実に上達するには（10分の習慣）</h3>
+        <ul class="article-steps-list">
+          <li><strong>短く、こまめに：</strong>集中した5〜10分を週4回のほうが、日曜日の2時間より、ずっと効果があります。</li>
+          <li><strong>体を使う：</strong>問題の音を小さくハミングし、足で拍を取り、間違えたら<strong>自分の答え</strong>と<strong>正解</strong>を聴き比べましょう。</li>
+          <li><strong>プレッシャーより好奇心：</strong>間違いからも、正解と同じだけ学べます。耳を育てるのは、並べて聴き比べることです。</li>
         </ul>
       </div>
     `

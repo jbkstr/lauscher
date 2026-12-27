@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
     sv: "Varför låter dorisk som Santana?",
     el: "Γιατί ο δώριος θυμίζει Santana;",
-    fi: "Miksi doorinen kuulostaa Santanalta?"
+    fi: "Miksi doorinen kuulostaa Santanalta?",
+    ja: "ドリアは、なぜサンタナのように聞こえる？"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
     sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston",
     el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα",
-    fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä"
+    fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä",
+    ja: "違いはたった1音。特性音でモードを聴き分ける方法"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الأنماط ولون الصوت",
     sv: "Modus & klangfärg",
     el: "Τρόποι και ηχόχρωμα",
-    fi: "Moodit ja sointiväri"
+    fi: "Moodit ja sointiväri",
+    ja: "モードと色"
   }),
   render: articleBody(html({
     de: `
@@ -1480,6 +1483,95 @@ registerArticle({
             <li><strong>Päätä ensin, onko kyse duurista vai mollista:</strong> Terssi perussävelen yläpuolella puolittaa vaihtoehdot heti.</li>
             <li><strong>Kytke perussävelen borduna päälle:</strong> Pitkän perussävelen päällä kuulet tunnussävelen jokaisen hankauksen paljon selvemmin.</li>
             <li><strong>Hyräile perussäveltä mukana:</strong> Huomaa, mikä sävel tuntuu ”vieraalta mutta kauniilta”. Se on melkein aina tunnussävel.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">モードを聴く</span>
+        <h2>同じ7つの音から生まれる、7つの色</h2>
+        <p class="article-lead">
+          ピアノの白鍵だけを、CからC、次にDからDまで弾いてみましょう。まったく同じ音なのに、片方は童謡のように、もう片方はサンタナの<em>「オエ・コモ・バ（僕のリズムを聞いとくれ）」</em>のように聞こえます。理由は、主音が動くと「家」もいっしょに動き、半音の場所が変わるからです。それがモードの色になります。
+        </p>
+
+        <h3>コツ：いつも長調か短調と比べる</h3>
+        <p>
+          7つの音階を耳で丸暗記する人はいません。慣れた耳は、2つの質問をします。<strong>中心のコードはメジャー、マイナー？</strong> そして、<strong>ふつうの長音階や短音階と違う音は、どれ？</strong> その音が<strong>特性音</strong>で、モードの個性そのものです。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>リディア＝長音階＋♯4</h5>
+            <p>上げた第4音が、長調を地面からふわりと浮かせます。漂うような、驚きに満ちた、映画のような響きです。ジョン・ウィリアムズの映画音楽、<em>「ザ・シンプソンズ」</em>のテーマ、ジョー・サトリアーニでおなじみです。</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ 特徴的な動き</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ ループ I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>ミクソリディア＝長音階＋♭7</h5>
+            <p>下げた第7音が、長調を素朴で、ゆったりした、ロックの響きにします。せかすような導音がありません。<em>「スウィート・ホーム・アラバマ」</em>、<em>「ノルウェーの森」</em>、数えきれないロックやフォークのリフで聴けます。</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ 特徴的な動き</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ ループ I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>ドリア＝短音階＋♮6</h5>
+            <p>長6度が短調を明るくします。クールで、グルーヴがあり、少し希望があります。<em>「オエ・コモ・バ」</em>、マイルス・デイヴィスの<em>「ソー・ホワット」</em>、<em>「スカボロー・フェア」</em>が、この色です。</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ 特徴的な動き</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ ループ i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>フリジア＝短音階＋♭2</h5>
+            <p>主音のすぐ上の下げた第2音が、暗く、スペイン風で、迫るような響きになります。フラメンコやメタルのリフが大好きな音です。</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ 特徴的な動き</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ ループ i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>違いが1つだけの、お隣さん</h3>
+        <p>間違いの多くは、1音だけ違う2つのモードの間で起こります。Cから始まる組を、続けて聴き比べましょう：</p>
+        <p><strong>イオニア ↔ リディア：</strong>違いは第4音だけ（FかF♯）</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Cイオニア</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Cリディア</button>
+        </div>
+        <p><strong>イオニア ↔ ミクソリディア：</strong>違いは第7音だけ（BかB♭）</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Cイオニア</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Cミクソリディア</button>
+        </div>
+        <p><strong>エオリア ↔ ドリア：</strong>違いは第6音だけ（A♭かA）</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Cエオリア</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Cドリア</button>
+        </div>
+        <p><strong>エオリア ↔ フリジア：</strong>違いは第2音だけ（DかD♭）</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Cエオリア</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Cフリジア</button>
+        </div>
+
+        <h3>明るいほうから暗いほうへ</h3>
+        <p>
+          7つのモードを、リディアと比べて下がった音の数で並べると、いちばん明るい響きからいちばん暗い響きへのはしごができます：<strong>リディア → イオニア → ミクソリディア → ドリア → エオリア → フリジア → ロクリア</strong>。右へ1歩進むごとに、音が1つだけ下がります。いちばん下のロクリアは、減5度のせいで安定した中心のコードがなく、出てくるのはほとんどメタルとジャズだけです。
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">モードの図鑑へ →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>モードの練習のコツ</h4>
+          <ul class="article-steps-list">
+            <li><strong>まず長調系か短調系かを決める：</strong>主音の上の3度で、選択肢がすぐに半分になります。</li>
+            <li><strong>主音パッドをオンに：</strong>主音が鳴り続けていると、特性音のこすれ合いがずっとはっきり聞こえます。</li>
+            <li><strong>主音をいっしょにハミングする：</strong>「よそから来たのに、美しい」と感じる音に注目しましょう。それがほとんどの場合、特性音です。</li>
           </ul>
         </div>
       </div>

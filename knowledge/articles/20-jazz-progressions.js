@@ -21,7 +21,8 @@ registerArticle({
     "ar": "سماع تتابعات الجاز",
     sv: "Hör ackordföljder i jazz",
     el: "Άκου διαδοχές της τζαζ",
-    fi: "Jazzin sointukulkujen kuuleminen"
+    fi: "Jazzin sointukulkujen kuuleminen",
+    ja: "ジャズのコード進行を聴く"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون",
     sv: "Från ii–V–I till turnarounds och tritonussubstitution",
     el: "Από το ii–V–I ως τα turnaround και την αντικατάσταση τριτόνου",
-    fi: "Kulusta ii–V–I turnaroundeihin ja tritonuskorvaukseen"
+    fi: "Kulusta ii–V–I turnaroundeihin ja tritonuskorvaukseen",
+    ja: "ii–V–Iから、ターンアラウンドと裏コードまで"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "هارمونية الجاز",
     sv: "Jazzharmonik",
     el: "Αρμονία της τζαζ",
-    fi: "Jazzharmonia"
+    fi: "Jazzharmonia",
+    ja: "ジャズの和声"
   }),
   render: articleBody(html({
     de: `
@@ -411,6 +414,28 @@ registerArticle({
         <p>Korvaa G7 soinnulla Des7 (♭II7). Pohjasävelet G ja Des ovat tritonuksen päässä toisistaan. G7:n molemmat johtavat sävelet, H ja F, soivat yhä. Des7:ssä H kirjoitetaan nimellä Ces. Terssi ja septimi vaihtavat rooleja. Basso laskee kaksi puolisävelaskelta: D, Des, C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
+      </div>`,
+    ja: `
+      <div class="article-body">
+        <h2>ハ長調への2つの道</h2>
+        <p class="article-lead">バスを追いましょう。始まりはDですか、Fですか？ どちらの進行も、G7を通って主和音Cmaj7に戻ります。ここの例はすぐに始まります。練習では、手がかりとして、はじめに主和音が鳴ります。</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7は、第2音の上のコードです。ii7–V7–Imaj7を、短くii–V–I（ツー・ファイブ・ワン）と呼びます。Dm7のFはG7にも残り、そのあと半音下がってEになります。2つ目の例では、バスが第4音から始まります。</p>
+        </div>
+        <h3>短調では</h3>
+        <p>Dの上に、今度はF、A♭、Cが聞こえます。減5度のA♭が、Dm7をハーフディミニッシュ（iiø7）に変えます。Fm7（iv7）と比べましょう。ここではG7が、素朴なCマイナーの三和音に解決します。</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>ターンアラウンドは、始めへ戻る道</h3>
+        <p>進行を2回続けて弾いてみましょう。G7の開いた終わりが、Cmaj7へ引き戻します。2つ目の例では、Am7の3度がCからC♯へ上がります。すると、vi7が副属和音のA7（VI7）になり、Dm7へ導きます。</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>裏コード</h3>
+        <p>G7をD♭7（♭II7）に置き換えます（裏コード）。根音のGとD♭は、トライトーンの関係です。G7の2つのガイドトーン、BとFは、そのまま鳴ります。D♭7では、BをC♭と書きます。3度と7度の役割が入れ替わるのです。バスは、DからD♭を通ってCへ、半音ずつ2回下がります。</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`
   }))
 });

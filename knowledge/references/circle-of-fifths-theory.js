@@ -1685,5 +1685,107 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
     </details>
   `;
+},
+  ja: function renderCircleOfFifthsTheoryHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 基本の考え方</span>
+        <span class="k-ratio-chip">3:2 • 12の調</span>
+      </div>
+      <h4>五度圏とは？ なぜ円になる？</h4>
+      <p>
+        オクターブ（<code>2:1</code>）の次に強い音の結びつきが、<strong>完全5度（3:2）</strong>です。<strong>C</strong>から5度ずつ上がっていくと（<code>C → G → D → A → E → B → F♯…</code>）、1歩ごとに音階の音が1つだけ上がり、それが次の調の新しい導音になります。つまり、時計回りに<strong>♯が1つずつ</strong>増えます。反対に、5度ずつ下がると（<strong>4度</strong>ずつ上がるのと同じ：<code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>）、緊張が少しずつやわらぎ、1歩ごとに<strong>♭が1つずつ</strong>増えます。
+      </p>
+      <p>
+        どちらの向きでも6歩進むと、♯側と♭側が<strong>6時の位置（F♯ / G♭）</strong>で出会います。平均律では、♯6つと♭6つは、まったく同じ鍵盤です。12回の5度で、Cに戻ります（<strong>異名同音</strong>）。12の音階をばらばらに覚える代わりに、1つの羅針盤が手に入ります！
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>時計回り（♯が1つ増える） • 5度上へ</h5>
+          <p><code>C → G → D → A → E → B → F♯</code><br>1歩ごとに明るくなります。♯の付く順番：<code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code>（覚え方：<em>ファ・ド・ソ・レ・ラ・ミ・シ</em>）。</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>反時計回り（♭が1つ増える） • 4度上へ</h5>
+          <p><code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code><br>温かく、落ち着いた色になります。♭の付く順番はその逆：<code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code>（<em>シ・ミ・ラ・レ・ソ・ド・ファ</em>）。</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. 読み方</span>
+            <span class="k-ratio-chip">時計のように</span>
+          </div>
+          <h4>20秒でわかる、五度圏の読み方と使い方</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>外側の輪は長調、内側の輪は平行短調：</strong>どの区切りも、長調のすぐ内側に<strong>平行短調</strong>が並びます（<code>C / Am</code>、<code>G / Em</code>、<code>D / Bm</code>…）。2つは<em>まったく同じ7つの音と調号</em>を使い、短調は半音3つ分低いところ（第6音、<em>ラ</em>）が中心になるだけです。</li>
+          <li><strong>♯の調を1秒で当てるコツ：</strong>調号の<em>最後の♯</em>を見て、<strong>半音1つ</strong>上がります。それが長調の主音です！（例：♯が2つ、<code>F♯、C♯</code>なら、<code>C♯</code>の半音上で<strong>ニ長調（D）</strong>）</li>
+          <li><strong>♭の調を1秒で当てるコツ：</strong>調号の<em>最後から2番目の♭</em>が、そのまま長調の主音です！（例：♭が3つ、<code>B♭、E♭、A♭</code>なら、最後から2番目で<strong>変ホ長調（E♭）</strong>。<code>♭1つ＝ヘ長調（F）</code>だけは覚えましょう）</li>
+          <li><strong>左、中央、右を地図のように読む：</strong>選んだ区切りが<code>I</code>（家）です。左隣はいつも<strong>サブドミナント（IV）</strong>、右隣はいつも<strong>ドミナント（V）</strong>です！</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. なぜ強力なのか</span>
+            <span class="k-ratio-chip">音楽での実際の効果</span>
+          </div>
+          <h4>五度圏がわかると、何が上達する？</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. 作曲やセッションのコードの地図</strong> 上の図で光っている3つの区切りを見てください。主音とその左右の隣だけで、その調の<strong>主なコード6つ全部</strong>（外側に<code>IV – I – V</code>、内側に<code>ii – vi – iii</code>）がそろいます！ ポップス、ロック、フォークの何千ものヒット曲が、この一切れだけでできています。
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. 楽な移調とカポの計算</strong> 歌うには高すぎる？ 3つの区切りのまとまりを、円に沿って時計回りか反時計回りにずらしましょう。関係はそのままです（ハ長調の<code>I–V–vi–IV</code>は、<code>G–D–Em–C</code>や<code>F–C–Dm–B♭</code>になります）。
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. 自然な転調</strong> 隣どうしの調は、<strong>音が1つしか</strong>違いません（7つのうち6つが共通！）。だからCメロへの転調が、なめらかに聞こえます。円の反対側（6歩、トライトーンの位置）へ跳ぶと、ほとんどの音が変わり、映画のような衝撃が生まれます。
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. 聴き取りと読譜が速くなる</strong> ジャズやポップスの有名な進行（<code>iii – vi – ii – V – I</code>）は、円の上を1つずつ<em>反時計回り</em>に進みます！ 耳が当てずっぽうではなく、図形としてコードの根音を先読みするようになります。
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. 練習のしかた</span>
+            <span class="k-ratio-chip">弾いて、聴く</span>
+          </div>
+          <h4>五度圏を使った、効果の高い4つの練習</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>「CとGだけ」の癖を破る：</strong>新しいフレーズ、音階、コード進行を、1日1歩ずつ時計回り（<code>C → G → D → A</code>）か、管楽器に向いた♭の調へ反時計回り（<code>F → B♭ → E♭ → A♭</code>）に動かしましょう。12日で、鍵盤や指板を一周できます。</li>
+          <li><strong>五度の連なりを聴く（<code>vi–ii–V–I</code>）：</strong>12時へ向かって戻っていきます。どのコードも小さなドミナントのように、次の区切りへ引っぱられます！ 下のボタンで、その引力をハ長調で聴いてみましょう。</li>
+          <li><strong>隣の色を1つ借りる（副属和音）：</strong>ハ長調で、<code>G（V）</code>の前にもっと勢いがほしいときは？ 時計回りに1歩進んで<code>F♯</code>を借りましょう。マイナーの<code>ii（Dm）</code>が、Gをまっすぐ指す明るい<strong>D7（V/V）</strong>に変わります！</li>
+          <li><strong>曲の中で、温かい引力と明るい引力を比べる：</strong>円を左へ進む（<code>I → IV → ♭VII</code>）と、落ち着いてソウルフルに、右へ進む（<code>I → V → V/V</code>）と、わくわくと明るく響きます。</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ 五度圏の引力を聴く（Am–Dm–G7–C）</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ 時計回りの高まりを聴く（C–D (V/V)–G–C）</button>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

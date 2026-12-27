@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "كيف يعمل تمرين «إملاء التابلاتشر»",
     sv: "Så fungerar ”Tabbdiktat”",
     el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»",
-    fi: "Näin ”Tabulatuuridiktaatti” toimii"
+    fi: "Näin ”Tabulatuuridiktaatti” toimii",
+    ja: "「タブ譜の聴音」の仕組み"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع.",
     sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör.",
     el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί.",
-    fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta."
+    fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta.",
+    ja: "短いフレーズを聴いて、1音ずつタブ譜に書き取ります。曲を耳コピするときに必要な力です。"
   }),
   sections: html({
     de: `
@@ -616,6 +619,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Näppäimistöllä</h4>
         <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti kirjoittaa sävelen ja Delete poistaa sen. Kun pikanäppäimet ovat käytössä, numeronäppäin kirjoittaa kyseisen nauhan nykyiselle kielelle.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 聴く：</strong>フレーズはすぐに流れます。<strong>フレーズを聴く</strong>で、何度でも繰り返せます。印がタブ譜の上を動き、今鳴っている音を示します。</li>
+        <li><strong>2. 書く：</strong>指板の弦とフレットをタップします。音が鳴り、タブ譜の印の場所に数字が入って、次の場所へ進みます。</li>
+        <li><strong>3. 比べる：</strong><strong>自分のタブ譜</strong>で、ここまで書いた音を聴けます。タブ譜の場所をタップすると、その音を聴いて直せます。削除キーで音を消せます。</li>
+        <li><strong>4. 確認する：</strong><strong>確認</strong>をタップするまで、判定はされません。合っている音にはチェックが付いて、そのまま残ります。最初に間違えた音については、高すぎるか低すぎるかがわかります。</li>
+      </ul>
+      <p><strong>次へ</strong>をタップすると答えが出て、タブ譜全体が表示されます。</p>
+
+      <h3>4つのレベル</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1、短いフレーズ：</strong>3〜4音。最初の音は書かれています。</li>
+        <li><strong>レベル2、5つの音：</strong>短いメロディ。最初の音は書かれています。</li>
+        <li><strong>レベル3、リフ：</strong>1小節。リズムは線の下に書かれているので、音を見つけます。静かな4拍のカウントで始まります。</li>
+        <li><strong>レベル4、最初の音なし：</strong>メロディとリフ。最初の音も自分で見つけます。</li>
+      </ul>
+
+      <h3>正解になる音</h3>
+      <ul class="article-steps-list">
+        <li><strong>決め手は音：</strong>同じ音を、いくつかの弦で弾けることがよくあります。高さがぴったり同じなら、どの場所でも正解です。</li>
+        <li><strong>範囲が手がかり：</strong>フレーズの音はすべて、見えている5フレットの中にあります。</li>
+        <li><strong>数えるのは1回目：</strong>そのあとは、落ち着いて直せます。</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>ベースの場合</h4>
+        <p>ここではヘッドホンがおすすめです。スマートフォンのスピーカーでは、低いベース音がほとんど聞こえません。</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>キーボードで操作する</h4>
+        <p>矢印キーで指板の上を移動し、Enterかスペースで音を書き、Deleteで消します。キーボードショートカットをオンにすると、数字キーで今の弦のそのフレットを書けます。</p>
       </div>
     `
   })

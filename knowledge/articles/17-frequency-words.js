@@ -21,7 +21,8 @@ registerArticle({
     "ar": "القلب والحدّة والهواء",
     sv: "Kropp, kant & luft",
     el: "Σώμα, κόψη και αέρας",
-    fi: "Vatsa, reuna ja ilma"
+    fi: "Vatsa, reuna ja ilma",
+    ja: "芯、エッジ、空気感"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
     sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna",
     el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής",
-    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat"
+    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat",
+    ja: "エンジニアは周波数をどう話す？ 音楽制作の練習に出てくる帯域の意味"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الإنتاج والمزج",
     sv: "Produktion och mixning",
     el: "Παραγωγή και μίξη",
-    fi: "Tuotanto ja miksaus"
+    fi: "Tuotanto ja miksaus",
+    ja: "音楽制作とミックス"
   }),
   render: variants({
     de: () => `
@@ -1113,6 +1116,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Siirry tuotannon tietosivulle →</button>
+        </div>
+      </div>
+    `,
+    ja: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">周波数を聴く</span>
+        <h2>20 Hzから20 kHzまでの地図</h2>
+        <p class="article-lead">
+          スタジオで「2.5 kHzを3 dB上げてください」と言う人は、ほとんどいません。代わりに「ギターにもっとエッジを」「ミックスがこもっている」「ボーカルに空気感を」と言います。こうした言葉の裏には、かなりはっきりした周波数の範囲があります。それを知ると、ミックスの助言がすぐにわかり、音楽制作の練習でも帯域を早く当てられます。
+        </p>
+
+        <p>
+          耳は、およそ20 Hzから20 kHzまで聞こえます。上の限界は、年齢とともに下がります。音の高さは、差ではなく比率で感じるので、周波数が2倍になるごとに1オクターブです。63 → 125 → 250 → 500 Hzは、数字の差がどんどん広がっても、耳には同じ幅の歩みです。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>聴いて確かめる：スペクトルを横切る</h4>
+          <p>サイン波が、63 Hzから12 kHzまで、オクターブずつ上がります。いちばん下と上を聴くには、良いヘッドホンが必要です。スマートフォンのスピーカーでは、ほとんど聞こえません。小さな音から始めてください！</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ サイン波 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>帯域と、その呼び名</h3>
+        <p>どのボタンも、ピンクノイズを、まず加工なしで、次にその帯域を強く上げて鳴らします。EQの練習と同じです。何が変わるかに注目して、自分の言葉を見つけましょう。</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>低音：土台とパンチ</h5>
+            <p>キックドラム、ベース、低い楽器の基音がある場所です。サブベースは、耳で聴くより体で感じます。多すぎると、ぼわぼわ、ごろごろした音に。少なすぎると、薄く弱々しい音になります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>中低音：温かさか、こもりか</h5>
+            <p>ほとんどの楽器がここに力をもつので、すぐに重なりすぎます。少しなら温かく豊かに、多すぎるとこもったり、箱の中のように聞こえたりします。ミックスでいちばんよく削られる場所です。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>中音：ボディと芯</h5>
+            <p>ギター、ピアノ、声の中心です。多すぎると、鼻にかかった音、ブリキのような音、電話のような音に。少なすぎると、うつろになります。楽器がそれとわかるかどうかは、ここで決まります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>中高音：エッジと明瞭さ</h5>
+            <p>耳がいちばん敏感なところです。少し上げると、声やギターが前に出て、子音がはっきりします。多すぎると、すぐにきつく、攻撃的で、疲れる音になります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>高音：きらめきと空気感</h5>
+            <p>6〜8 kHzあたりには、サ行の音とシンバルがあります（多すぎると、鋭くシャリシャリした音に）。その上には、きらめきと、ミックスを広く上質に聞かせる「空気感」があります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>なぜ数字ではなく、言葉で？</h3>
+        <p>
+          数字は正確で、言葉は聞こえるものを表します。しかも、周波数の数字は、いつも範囲です。広いEQ（EQの練習のレベル1）はほぼ1オクターブに効き、狭いEQ（レベル3）は細い帯だけに効きます。だから「エッジ」という言葉も、1つの点ではなく、ご近所全体を指します。
+        </p>
+        <div class="k-song-ref">
+          <strong>プロの技「上げて探す」：</strong>エンジニアは、狭い帯域を強く上げ、問題の音が飛び出すまで、ゆっくりスペクトルの中を動かします。見つけたら、そこを削ります。EQの練習は、まさにこの聴き方を鍛えます。
+        </div>
+
+        <h3>耳を守る</h3>
+        <p>
+          周波数の練習は、小さな音量がいちばん効果的です。音が大きいと、低音と高音が実際より大きく聞こえ、耳もすぐに疲れます。隣でふつうに会話ができる音量にして、20〜30分ごとに休みましょう。
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">音楽制作の図鑑へ →</button>
         </div>
       </div>
     `

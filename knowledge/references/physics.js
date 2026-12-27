@@ -3653,5 +3653,232 @@ registerRenderers("physics", {
       </div>
     </article>
   `;
+},
+  ja: function renderPhysicsReferenceHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 音が生まれる仕組み</span>
+        <span class="k-ratio-chip">約343 m/s</span>
+      </div>
+      <h4>震える空気からサイン波へ</h4>
+      <p>
+        ギターの弦をはじいたり、ハミングを始めたりすると、何かがすばやく行ったり来たりします。その小さな振動が近くの空気の分子を押し、圧力の波が<strong>1秒に約343 m</strong>の速さで部屋に広がります。波が耳に届くと、鼓膜がまったく同じリズムで震え、脳がそれを音楽に変えます。
+      </p>
+      <p>
+        公園のブランコが、なめらかに揺れるところを思い浮かべてください。そのやさしい動きを時間に沿って描くと、<strong>サイン波</strong>（<em>正弦波</em>）になります。自然界でいちばん純粋な部品で、<strong>1つの周波数だけ</strong>でできています。でも本物の楽器は、たくさんの波が同時に混ざるので、もっと複雑な形に揺れます。
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>純粋なサイン波（1つの周波数）</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>角のない、なめらかなS字の曲線。音叉ややわらかい口笛のように、澄んで素直に聞こえます。</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>本物の音（基音＋倍音）</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>いくつものサイン波が重なります。その山と谷が、楽器それぞれの声を作ります。</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>ヘルツ（Hz）＝速さ</strong>
+          <span><code>65 Hz</code>（低い<code>C2</code>）は、1秒に65回震えます。実際の空気の波の長さは<strong>5.24 m</strong>です！ <code>440 Hz</code>（<code>A4</code>）では、わずか<strong>78 cm</strong>になります。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>オクターブ＝2倍の速さ</strong>
+          <span>耳が感じるのは、Hzの差ではなく比率です。<code>220 → 440 Hz</code>（+220 Hz）と<code>440 → 880 Hz</code>（+440 Hz）は、まったく同じ幅に聞こえます。どちらも2:1です！</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>振幅＝音量</strong>
+          <span>波がどれだけ強く振れるか（デシベル、dB）で、音の大きさが決まります。音の高さは変わりません。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>波の形＝音色</strong>
+          <span>なめらかな波は、フルートのようにやわらかい音。ぎざぎざの波は、トランペットや歪んだギターのように鋭く明るい音です。</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>聴いてみる – オクターブの跳躍と、C4（261.6 Hz）の波の形：</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ 純粋なサイン波</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ 三角波（やわらかめ）</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ ノコギリ波（鋭い）</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. 周波数スペクトル</span>
+        <span class="k-ratio-chip">20 Hz〜20 kHz</span>
+      </div>
+      <h4>音の指紋：1つの音の中には何がある？</h4>
+      <p>
+        ピアノとギターが、まったく同じ<code>C4</code>を弾いても、一瞬で聴き分けられます。中心の高さは同じなのに！ 秘密は<strong>周波数スペクトル</strong>にあります。本物の音は、同時に鳴るたくさんのサイン波のチームなのです。
+      </p>
+      <p>
+        スペクトル（音楽アプリのイコライザーの表示のようなもの）は、音のレントゲン写真です。いちばん左が基音（<code>1×</code>）、右へ向かって、より速い倍音（<code>2×</code>〜<code>10×</code>）が並びます。下の音を選んで、その成分を見て、聴いてみましょう。
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>純粋なサイン波：</strong> 1×のところに、棒が1本だけ。倍音はありません。色を付ける高い成分がないので、とても澄んで、少しそっけなく聞こえます。">▶ サイン波（C4）</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>ピアノ（サンプル）：</strong> しっかりした基音を、丸い低めの倍音が支え、高くなるほどゆるやかに減ります。これがピアノの豊かで温かい響きです。">▶ ピアノのサンプル（C4）</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>ギター（サンプル）：</strong> はじいた弦は、真ん中や上の棒にずっと多くのエネルギーをもっています。明るさと、はじいた瞬間の鋭さがここにあります。">▶ ギターのサンプル（C4）</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>ストリングス（サンプル）：</strong> 弓は、高い倍音（6×〜10×）にもエネルギーを送り続けます。ミックスの中でもよく通る、絹のような輝きが生まれます。">▶ ストリングスのサンプル（C4）</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>純粋なサイン波：</strong>1×のところに、棒が1本だけ。倍音はありません。色を付ける高い成分がないので、とても澄んで、少しそっけなく聞こえます。
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>低音（20〜250 Hz）</strong>
+          <span>キックドラム、ベースライン、低い土台。頭で考えるより先に、胸で感じることも多い長い波です。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>中音と温かさ（250 Hz〜2 kHz）</strong>
+          <span>歌、ピアノの響き、ギターのコード。音の厚みを作りますが、多すぎると箱の中のような音になります。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>輪郭と鋭さ（2〜6 kHz）</strong>
+          <span>子音（「タ」「カ」）、ピックの音、スネアの歯切れ。人の耳がとくに敏感なところです。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>空気感ときらめき（6〜20 kHz）</strong>
+          <span>シンバルの響き、歌の息、人の聴力の上限まで続く細かなきらめき。</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 波の実験室</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ 波を止める</button>
+      </div>
+      <h4>2つの波が重なるところを見る</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        点線は、<strong>根音（緑）の1周期</strong>を示します。その下が<strong>2つ目の音（オレンジ）</strong>、いちばん下が、鼓膜に届く<strong>重なった波</strong>です。
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_JA["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">オクターブ（2:1）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">5度（3:2）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">4度（4:3）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">長3度（5:4）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">短3度（6:5）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">長6度（5:3）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">トライトーン（45:32）</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">短2度（16:15）</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. 自然の中の音階</span>
+        <span class="k-ratio-chip">基音の1倍〜12倍</span>
+      </div>
+      <h4>定常波と倍音列（第1〜第12倍音）</h4>
+      <p>
+        ギターの弦の両端を固定してはじくと、端は動けません。そこで弦は、全体が1つの弓形で揺れると同時に、2つに分かれて（2倍の速さ）、3つに分かれて（3倍の速さ）、4つに分かれて（4倍）…と揺れます。つまり、たった1つの音の中に、倍音のはしごが丸ごと隠れているのです！
+      </p>
+      <p>
+        下のタイルをタップしてみましょう！ 紫で示した<strong>7</strong>と<strong>11</strong>（「アルプホルンのファ」）に注目してください。ピアノの鍵盤の<em>ちょうど間</em>にある、自然のままの倍音です。
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_JA.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">第${ot.num}倍音</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>長三和音が安定して聞こえるわけ：</strong>倍音<strong>4 : 5 : 6</strong>は、低いほうで自然に明るい長三和音を作ります。純正な短三和音は、ずっと上の<strong>10 : 12 : 15</strong>に隠れています！</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_JA.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ 倍音列全体（1〜12）</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ 長三和音の核（4:5:6）</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ 短三和音の核（10:12:15）</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. うなり</span>
+        <span class="k-ratio-chip">Hzの差＝1秒の回数</span>
+      </div>
+      <h4>揺れる波：耳で弦を合わせる</h4>
+      <p>
+        ほとんど同じ高さの2本の弦を鳴らすと、波の山が重なって（2倍の強さ）、そのあと逆さまにぶつかります（一瞬小さくなる）。このゆっくりした「ワウ、ワウ、ワウ」という揺れが<strong>うなり</strong>です。1秒に聞こえる回数は、2つの音の<strong>Hzの差</strong>とぴったり同じ。高さが合うと、うなりは消えます！
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz（440+440 · 揺れなし）</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz（440+442 · 1秒に2回）</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz（440+446 · 速い震え）</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz（440+466 · ざらざらした摩擦）</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. 調律とピアノの折り合い</span>
+        <span class="k-ratio-chip">+23.5セントの差</span>
+      </div>
+      <h4>「完全に純正な」ピアノが、世界に1台もないわけ</h4>
+      <p>
+        数学の不思議です。数学的に純正な5度（3:2）を12回重ねると、純正な7オクターブを約<strong>23.5セント</strong>超えてしまいます！ ピアノをハ長調に合わせて純正に調律すると、嬰ヘ長調のような遠い調は、ひどく外れて聞こえます。
+      </p>
+      <p>
+        今の音楽を支える賢い解決策が、<strong>平均律</strong>です。オクターブを、まったく同じ広さの12の小さな歩みに分けます。どの曲もどの調でも弾けますが、ピアノの長3度（C–E）は、純正な3度より<strong>14セント高く</strong>なります。理論上の純正律と、本物のピアノのサンプルを聴き比べましょう。
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>純正律（5:4）</h5>
+          <p>うなりがなく、なめらかに溶け合います。ただし、すべての調ではきれいに合いません。</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ 純正な3度（5:4 · 揺れなし）</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ 純正なハ長調の三和音</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>ピアノ／平均律（+14セント）</h5>
+          <p>本物のピアノのサンプル。わずかに揺らぎますが、12の調すべてできれいに弾けます。</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ ピアノの3度（サンプルC4＋E4）</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ ピアノのハ長調（サンプル）</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

@@ -18,7 +18,8 @@ registerColocatedPhrases({
     da: "Søger efter keyboard og digitalpianoer via Bluetooth …",
     no: "Søker etter keyboard og digitalpianoer via Bluetooth …",
     el: "Αναζήτηση για keyboard και ψηφιακά πιάνα Bluetooth …",
-    fi: "Etsitään Bluetooth-kosketinsoittimia ja sähköpianoja …"
+    fi: "Etsitään Bluetooth-kosketinsoittimia ja sähköpianoja …",
+    ja: "Bluetoothのキーボードや電子ピアノを探しています…"
   },
   "Bitte schalte Bluetooth auf deinem Gerät ein.": {
     fr: "Active le Bluetooth sur ton appareil.",
@@ -34,7 +35,8 @@ registerColocatedPhrases({
     da: "Aktivér Bluetooth på din enhed.",
     no: "Slå på Bluetooth på enheten din.",
     el: "Άνοιξε το Bluetooth στη συσκευή σου.",
-    fi: "Ota Bluetooth käyttöön laitteessasi."
+    fi: "Ota Bluetooth käyttöön laitteessasi.",
+    ja: "端末のBluetoothをオンにしてください。"
   },
   "Bluetooth-Berechtigung verweigert – erlaube „Geräte in der Nähe“ in den Android-Einstellungen.": {
     fr: "Autorisation Bluetooth refusée – autorise « Appareils à proximité » dans les réglages Android.",
@@ -50,7 +52,8 @@ registerColocatedPhrases({
     da: "Bluetooth-tilladelse slået fra – tillad »Enheder i nærheden« i Android-indstillingerne.",
     no: "Bluetooth-tillatelse avslått – tillat «Enheter i nærheten» i Android-innstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση στο Bluetooth. Επίτρεψε τις «Συσκευές σε κοντινή απόσταση» στις ρυθμίσεις του Android.",
-    fi: "Bluetooth-lupa evätty – salli ”Lähellä olevat laitteet” Androidin asetuksissa."
+    fi: "Bluetooth-lupa evätty – salli ”Lähellä olevat laitteet” Androidin asetuksissa.",
+    ja: "Bluetoothの使用が拒否されました。Androidの設定で「付近のデバイス」を許可してください。"
   },
   "Bluetooth-Suche konnte nicht gestartet werden.": {
     fr: "Impossible de lancer la recherche Bluetooth.",
@@ -66,7 +69,8 @@ registerColocatedPhrases({
     da: "Bluetooth-søgningen kunne ikke starte.",
     no: "Kunne ikke starte Bluetooth-søk.",
     el: "Δεν ήταν δυνατή η αναζήτηση Bluetooth.",
-    fi: "Bluetooth-hakua ei voitu käynnistää."
+    fi: "Bluetooth-hakua ei voitu käynnistää.",
+    ja: "Bluetoothの検索を開始できませんでした。"
   },
   "Verbinde mit {name} …": {
     fr: "Connexion à {name} …",
@@ -82,7 +86,8 @@ registerColocatedPhrases({
     da: "Opretter forbindelse til {name} …",
     no: "Kobler til {name} …",
     el: "Σύνδεση: {name} …",
-    fi: "Yhdistetään: {name} …"
+    fi: "Yhdistetään: {name} …",
+    ja: "{name}に接続中…"
   },
   "Verbunden mit {name}!": {
     fr: "Connecté à {name} !",
@@ -98,7 +103,8 @@ registerColocatedPhrases({
     da: "Koblet til {name}!",
     no: "Koblet til {name}!",
     el: "Συνδέθηκε: {name}!",
-    fi: "Yhdistetty: {name}!"
+    fi: "Yhdistetty: {name}!",
+    ja: "{name}に接続しました！"
   },
   "Keyboard verbunden: {name}": {
     fr: "Clavier connecté : {name}",
@@ -114,7 +120,8 @@ registerColocatedPhrases({
     da: "Keyboard tilsluttet: {name}",
     no: "Keyboard tilkoblet: {name}",
     el: "Το keyboard συνδέθηκε: {name}",
-    fi: "Kosketinsoitin yhdistetty: {name}"
+    fi: "Kosketinsoitin yhdistetty: {name}",
+    ja: "キーボードを接続しました：{name}"
   },
   "Verbindung fehlgeschlagen – schalte dein Keyboard ein, aktiviere dort Bluetooth und versuche es noch einmal.": {
     fr: "Échec de la connexion – allume ton clavier, active son Bluetooth et réessaie.",
@@ -130,7 +137,8 @@ registerColocatedPhrases({
     da: "Der kunne ikke oprettes forbindelse. Tænd keyboardet og Bluetooth, og prøv igen.",
     no: "Tilkoblingen mislyktes – slå på keyboardet, aktiver Bluetooth på det og prøv igjen.",
     el: "Η σύνδεση απέτυχε. Άνοιξε το keyboard, ενεργοποίησε το Bluetooth του και δοκίμασε ξανά.",
-    fi: "Yhdistäminen epäonnistui – kytke kosketinsoitin päälle, ota sen Bluetooth käyttöön ja yritä uudelleen."
+    fi: "Yhdistäminen epäonnistui – kytke kosketinsoitin päälle, ota sen Bluetooth käyttöön ja yritä uudelleen.",
+    ja: "接続できませんでした。キーボードの電源とBluetoothをオンにして、もう一度お試しください。"
   },
   "Anschlag": {
     fr: "Vél.",
@@ -146,7 +154,8 @@ registerColocatedPhrases({
     da: "Anslag",
     no: "Anslag",
     el: "Δύναμη",
-    fi: "Kosketus"
+    fi: "Kosketus",
+    ja: "Vel"
   },
   "RICHTIGER AKKORD, ANDERE OKTAVE": {
     fr: "BON ACCORD, AUTRE OCTAVE",
@@ -162,7 +171,8 @@ registerColocatedPhrases({
     da: "RIGTIG AKKORD, ANDEN OKTAV",
     no: "RIKTIG AKKORD, ANNEN OKTAV",
     el: "ΣΩΣΤΗ ΣΥΓΧΟΡΔΙΑ, ΑΛΛΗ ΟΚΤΑΒΑ",
-    fi: "OIKEA SOINTU, VÄÄRÄ OKTAAVI"
+    fi: "OIKEA SOINTU, VÄÄRÄ OKTAAVI",
+    ja: "コードは正解、オクターブが違います"
   },
   "Spiele den Akkord in der notierten Oktavlage!": {
     fr: "Joue l’accord dans l’octave écrite !",
@@ -178,7 +188,8 @@ registerColocatedPhrases({
     da: "Spil akkorden i den noterede oktav!",
     no: "Spill akkorden i den noterte oktaven!",
     el: "Παίξε τη συγχορδία στη γραμμένη οκτάβα!",
-    fi: "Soita sointu kirjoitetussa oktaavissa!"
+    fi: "Soita sointu kirjoitetussa oktaavissa!",
+    ja: "書かれたオクターブでコードを弾きましょう！"
   },
   "Halte alle Akkordtöne gleichzeitig gedrückt!": {
     fr: "Maintiens toutes les notes de l’accord enfoncées ensemble !",
@@ -194,7 +205,8 @@ registerColocatedPhrases({
     da: "Hold alle akkordtoner nede samtidig!",
     no: "Hold alle akkordtonene nede samtidig!",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί!",
-    fi: "Pidä kaikki soinnun sävelet pohjassa yhtä aikaa!"
+    fi: "Pidä kaikki soinnun sävelet pohjassa yhtä aikaa!",
+    ja: "コードの音をすべて同時に押さえましょう！"
   },
   "Prüfe Vorzeichen und Lage im Notensystem.": {
     fr: "Vérifie les altérations et l’octave sur la portée.",
@@ -210,7 +222,8 @@ registerColocatedPhrases({
     da: "Tjek fortegn og placering i nodesystemet.",
     no: "Sjekk fortegn og plassering i notesystemet.",
     el: "Έλεγξε τις αλλοιώσεις και την οκτάβα στο πεντάγραμμο.",
-    fi: "Tarkista etumerkit ja oktaavi viivastolta."
+    fi: "Tarkista etumerkit ja oktaavi viivastolta.",
+    ja: "五線の臨時記号とオクターブを確かめましょう。"
   },
   "1 Oktave zu hoch": {
     fr: "1 octave trop haut",
@@ -226,7 +239,8 @@ registerColocatedPhrases({
     da: "1 oktav for højt",
     no: "1 oktav for høyt",
     el: "1 οκτάβα πολύ ψηλά",
-    fi: "1 oktaavin liian korkea"
+    fi: "1 oktaavin liian korkea",
+    ja: "1オクターブ高すぎます"
   },
   "{n} Oktaven zu hoch": {
     fr: "{n} octaves trop haut",
@@ -242,7 +256,8 @@ registerColocatedPhrases({
     da: "{n} oktaver for højt",
     no: "{n} oktaver for høyt",
     el: "{n} οκτάβες πολύ ψηλά",
-    fi: "{n} oktaavia liian korkea"
+    fi: "{n} oktaavia liian korkea",
+    ja: "{n}オクターブ高すぎます"
   },
   "1 Oktave zu tief": {
     fr: "1 octave trop bas",
@@ -258,7 +273,8 @@ registerColocatedPhrases({
     da: "1 oktav for dybt",
     no: "1 oktav for dypt",
     el: "1 οκτάβα πολύ χαμηλά",
-    fi: "1 oktaavin liian matala"
+    fi: "1 oktaavin liian matala",
+    ja: "1オクターブ低すぎます"
   },
   "{n} Oktaven zu tief": {
     fr: "{n} octaves trop bas",
@@ -274,7 +290,8 @@ registerColocatedPhrases({
     da: "{n} oktaver for dybt",
     no: "{n} oktaver for dypt",
     el: "{n} οκτάβες πολύ χαμηλά",
-    fi: "{n} oktaavia liian matala"
+    fi: "{n} oktaavia liian matala",
+    ja: "{n}オクターブ低すぎます"
   },
   "RICHTIGER TON, ANDERE OKTAVE": {
     fr: "BONNE NOTE, AUTRE OCTAVE",
@@ -290,7 +307,8 @@ registerColocatedPhrases({
     da: "RIGTIG TONE, FORKERT OKTAV",
     no: "RIKTIG TONE, FEIL OKTAV",
     el: "ΣΩΣΤΗ ΝΟΤΑ, ΑΛΛΗ ΟΚΤΑΒΑ",
-    fi: "OIKEA SÄVEL, VÄÄRÄ OKTAAVI"
+    fi: "OIKEA SÄVEL, VÄÄRÄ OKTAAVI",
+    ja: "音は正解、オクターブが違います"
   },
   "Gesucht ist {target} – spiele in der notierten Oktave.": {
     fr: "La cible est {target} – joue dans l’octave écrite.",
@@ -306,7 +324,8 @@ registerColocatedPhrases({
     da: "Målet er {target} – spil i den noterede oktav.",
     no: "Målet er {target} – spill i den noterte oktaven.",
     el: "Ο στόχος είναι {target}. Παίξε στη γραμμένη οκτάβα.",
-    fi: "Oikea sävel on {target} – soita kirjoitetussa oktaavissa."
+    fi: "Oikea sävel on {target} – soita kirjoitetussa oktaavissa.",
+    ja: "目標は{target}です。書かれたオクターブで弾きましょう。"
   },
   "NICHT IN DER TONLEITER": {
     fr: "HORS DE LA GAMME",
@@ -322,7 +341,8 @@ registerColocatedPhrases({
     da: "IKKE I SKALAEN",
     no: "IKKE I SKALAEN",
     el: "ΕΚΤΟΣ ΚΛΙΜΑΚΑΣ",
-    fi: "EI KUULU ASTEIKKOON"
+    fi: "EI KUULU ASTEIKKOON",
+    ja: "音階にない音です"
   },
   "Dieser Ton gehört nicht zur aktuellen Tonleiter.": {
     fr: "Cette note ne fait pas partie de la gamme actuelle.",
@@ -338,7 +358,8 @@ registerColocatedPhrases({
     da: "Denne tone hører ikke til den aktuelle skala.",
     no: "Denne tonen hører ikke til den aktuelle skalaen.",
     el: "Αυτή η νότα δεν ανήκει στην τωρινή κλίμακα.",
-    fi: "Tämä sävel ei kuulu nykyiseen asteikkoon."
+    fi: "Tämä sävel ei kuulu nykyiseen asteikkoon.",
+    ja: "その音は、今の音階に含まれません。"
   },
   "Ausgeschaltet – schalte es ein, um mit deinem Keyboard oder Digitalpiano (Kabel oder Bluetooth) zu spielen.": {
     fr: "Désactivé – active-le pour jouer avec ton clavier ou piano numérique (câble ou Bluetooth).",
@@ -354,7 +375,8 @@ registerColocatedPhrases({
     da: "Slået fra. Slå MIDI til for at spille på et keyboard eller et digitalklaver via kabel eller Bluetooth.",
     no: "Slått av – slå det på for å spille med keyboard eller digitalpiano (kabel eller Bluetooth).",
     el: "Κλειστό. Ενεργοποίησέ το για να παίζεις με το keyboard ή το ψηφιακό πιάνο σου (καλώδιο ή Bluetooth).",
-    fi: "Pois päältä – kytke päälle, niin voit soittaa kosketinsoittimellasi tai sähköpianollasi (kaapeli tai Bluetooth)."
+    fi: "Pois päältä – kytke päälle, niin voit soittaa kosketinsoittimellasi tai sähköpianollasi (kaapeli tai Bluetooth).",
+    ja: "オフ。オンにすると、キーボードや電子ピアノで演奏できます（ケーブルかBluetooth）。"
   },
   "MIDI-Zugriff wurde verweigert. Bitte in den Browser- oder App-Einstellungen erlauben.": {
     fr: "L’accès MIDI a été refusé. Autorise-le dans les réglages du navigateur ou de l’application.",
@@ -370,7 +392,8 @@ registerColocatedPhrases({
     da: "MIDI-adgang blev slået fra. Tillad den i browser- eller appindstillingerne.",
     no: "MIDI-tilgang ble avslått. Tillat den i nettleser- eller appinnstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Δώσε άδεια στις ρυθμίσεις του προγράμματος περιήγησης ή της εφαρμογής.",
-    fi: "MIDI-käyttö evättiin. Salli se selaimen tai sovelluksen asetuksissa."
+    fi: "MIDI-käyttö evättiin. Salli se selaimen tai sovelluksen asetuksissa.",
+    ja: "MIDIの使用が拒否されました。ブラウザかアプリの設定で許可してください。"
   },
   "MIDI-Zugriff wurde verweigert. Firefox braucht ein Hilfsprogramm (Website-Berechtigung) und erkennt nur Geräte, die schon beim Start angeschlossen waren: Keyboard anschließen, Firefox ganz neu starten, MIDI einschalten und die Installation erlauben. Schon abgelehnt? Unter Add-ons → Website-Berechtigungen prüfen.": {
     fr: "L’accès MIDI a été refusé. Firefox a besoin d’un module complémentaire (autorisation de site) et ne détecte que les appareils branchés au démarrage : branche ton clavier, redémarre complètement Firefox, active MIDI et autorise l’installation. Déjà refusé ? Vérifie dans Modules complémentaires → Autorisations de sites.",
@@ -386,7 +409,8 @@ registerColocatedPhrases({
     da: "MIDI-adgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilsluttet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
     no: "MIDI-tilgang ble avslått. Firefox trenger et tillegg (nettstedstillatelse) og gjenkjenner bare enheter som allerede var tilkoblet ved oppstart: koble til keyboardet, start Firefox helt på nytt, slå på MIDI og tillat installasjonen. Allerede avslått? Sjekk under Utvidelser → Nettstedstillatelser.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Ο Firefox χρειάζεται ένα βοηθητικό πρόσθετο (άδεια ιστοτόπου) και αναγνωρίζει μόνο συσκευές που είναι συνδεδεμένες όταν ξεκινά: σύνδεσε το keyboard, κλείσε τελείως και ξανάνοιξε τον Firefox, ενεργοποίησε το MIDI και επίτρεψε την εγκατάσταση. Το απέρριψες ήδη; Δες Πρόσθετα → Άδειες ιστοτόπων.",
-    fi: "MIDI-käyttö evättiin. Firefox tarvitsee apulisäosan (sivustolupa) ja tunnistaa vain laitteet, jotka on yhdistetty ennen käynnistystä: kytke kosketinsoitin, käynnistä Firefox kokonaan uudelleen, ota MIDI käyttöön ja salli asennus. Hylkäsitkö jo pyynnön? Tarkista Lisäosat → Sivustoluvat."
+    fi: "MIDI-käyttö evättiin. Firefox tarvitsee apulisäosan (sivustolupa) ja tunnistaa vain laitteet, jotka on yhdistetty ennen käynnistystä: kytke kosketinsoitin, käynnistä Firefox kokonaan uudelleen, ota MIDI käyttöön ja salli asennus. Hylkäsitkö jo pyynnön? Tarkista Lisäosat → Sivustoluvat.",
+    ja: "MIDIの使用が拒否されました。Firefoxでは補助アドオン（サイトの許可）が必要で、起動時につながっていた機器だけを認識します。キーボードをつなぎ、Firefoxを完全に再起動してからMIDIをオンにし、インストールを許可してください。すでに断った場合は、アドオン → サイトの許可を確かめてください。"
   },
   "Verbinde mit deinem Keyboard … Erlaube den Zugriff, falls dein Browser nachfragt.": {
     fr: "Connexion à ton clavier … Autorise l’accès si ton navigateur le demande.",
@@ -402,7 +426,8 @@ registerColocatedPhrases({
     da: "Opretter forbindelse til dit keyboard … Giv adgang, hvis browseren spørger.",
     no: "Kobler til keyboardet ditt … Tillat tilgang hvis nettleseren spør.",
     el: "Σύνδεση με το keyboard σου… Επίτρεψε την πρόσβαση, αν ζητηθεί.",
-    fi: "Yhdistetään kosketinsoittimeen … Salli käyttö, jos selain kysyy."
+    fi: "Yhdistetään kosketinsoittimeen … Salli käyttö, jos selain kysyy.",
+    ja: "キーボードに接続中… ブラウザに確認が出たら、許可してください。"
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel oder Bluetooth.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB ou en Bluetooth.",
@@ -418,7 +443,8 @@ registerColocatedPhrases({
     da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel eller Bluetooth.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel eller Bluetooth.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB ή Bluetooth.",
-    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla tai Bluetoothilla."
+    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla tai Bluetoothilla.",
+    ja: "キーボードを待っています… 電源を入れ、USBケーブルかBluetoothで接続してください。"
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel – oder kopple es in den Bluetooth-Einstellungen deines Geräts.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB – ou associe-le dans les réglages Bluetooth de ton appareil.",
@@ -434,7 +460,8 @@ registerColocatedPhrases({
     da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel – eller par det i enhedens Bluetooth-indstillinger.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel – eller par det i enhetens Bluetooth-innstillinger.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB ή κάνε σύζευξη στις ρυθμίσεις Bluetooth της συσκευής.",
-    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla – tai muodosta laitepari laitteesi Bluetooth-asetuksissa."
+    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla – tai muodosta laitepari laitteesi Bluetooth-asetuksissa.",
+    ja: "キーボードを待っています… 電源を入れ、USBケーブルで接続するか、端末のBluetooth設定でペアリングしてください。"
   },
   "Verbunden: {name}": {
     fr: "Connecté : {name}",
@@ -450,7 +477,8 @@ registerColocatedPhrases({
     da: "Tilsluttet: {name}",
     no: "Tilkoblet: {name}",
     el: "Συνδέθηκε: {name}",
-    fi: "Yhdistetty: {name}"
+    fi: "Yhdistetty: {name}",
+    ja: "接続済み：{name}"
   },
   "{n} Keyboards verbunden": {
     fr: "{n} claviers connectés",
@@ -466,7 +494,8 @@ registerColocatedPhrases({
     da: "{n} keyboard tilsluttet",
     no: "{n} keyboard tilkoblet",
     el: "{n} keyboard συνδεδεμένα",
-    fi: "{n} kosketinsoitinta yhdistetty"
+    fi: "{n} kosketinsoitinta yhdistetty",
+    ja: "キーボード{n}台を接続済み"
   },
   "● Empfangen: {note} (Anschlag {vel}) • {dev}": {
     fr: "● Reçu : {note} (vél. {vel}) • {dev}",
@@ -482,7 +511,8 @@ registerColocatedPhrases({
     da: "● Modtaget: {note} (anslag {vel}) • {dev}",
     no: "● Mottatt: {note} (anslag {vel}) • {dev}",
     el: "● Λήψη: {note} (δύναμη {vel}) • {dev}",
-    fi: "● Vastaanotettu: {note} (kosketus {vel}) • {dev}"
+    fi: "● Vastaanotettu: {note} (kosketus {vel}) • {dev}",
+    ja: "● 受信：{note}（vel {vel}） • {dev}"
   },
   "Alle verbundenen Geräte": {
     fr: "Tous les appareils connectés",
@@ -498,7 +528,8 @@ registerColocatedPhrases({
     da: "Alle tilkoblede enheder",
     no: "Alle tilkoblede enheter",
     el: "Όλες οι συνδεδεμένες συσκευές",
-    fi: "Kaikki yhdistetyt laitteet"
+    fi: "Kaikki yhdistetyt laitteet",
+    ja: "接続中のすべての機器"
   },
   "Suche stoppen": {
     fr: "Arrêter la recherche",
@@ -514,7 +545,8 @@ registerColocatedPhrases({
     da: "Stop søg",
     no: "Stopp søk",
     el: "Διακοπή αναζήτησης",
-    fi: "Lopeta haku"
+    fi: "Lopeta haku",
+    ja: "検索を停止"
   },
   "Keyboard per Bluetooth suchen": {
     fr: "Rechercher un clavier Bluetooth",
@@ -530,7 +562,8 @@ registerColocatedPhrases({
     da: "Søg efter keyboard via Bluetooth",
     no: "Søk etter keyboard via Bluetooth",
     el: "Αναζήτηση keyboard μέσω Bluetooth",
-    fi: "Etsi kosketinsoitin Bluetoothilla"
+    fi: "Etsi kosketinsoitin Bluetoothilla",
+    ja: "Bluetoothでキーボードを探す"
   },
   "Verbinden": {
     fr: "Connecter",
@@ -546,7 +579,8 @@ registerColocatedPhrases({
     da: "Forbind til",
     no: "Koble til",
     el: "Σύνδεση",
-    fi: "Yhdistä"
+    fi: "Yhdistä",
+    ja: "接続"
   },
   "Drück zum Testen eine Taste auf deinem Keyboard …": {
     fr: "Appuie sur une touche de ton clavier pour tester …",
@@ -562,7 +596,8 @@ registerColocatedPhrases({
     da: "Tryk på en tangent på dit keyboard for at teste …",
     no: "Trykk på en tangent på keyboardet ditt for å teste …",
     el: "Πάτησε ένα πλήκτρο στο keyboard για δοκιμή …",
-    fi: "Testaa painamalla jotakin kosketinta …"
+    fi: "Testaa painamalla jotakin kosketinta …",
+    ja: "キーボードの鍵盤を押して試してください…"
   },
   "Kein Keyboard": {
     fr: "Pas de clavier",
@@ -578,7 +613,8 @@ registerColocatedPhrases({
     da: "Ingen keyboard",
     no: "Ingen keyboard",
     el: "Κανένα keyboard",
-    fi: "Ei kosketinsoitinta"
+    fi: "Ei kosketinsoitinta",
+    ja: "キーボードなし"
   },
   "{n} Geräte": {
     fr: "{n} appareils",
@@ -594,7 +630,8 @@ registerColocatedPhrases({
     da: "{n} enheder",
     no: "{n} enheter",
     el: "{n} συσκευές",
-    fi: "{n} laitetta"
+    fi: "{n} laitetta",
+    ja: "{n}台"
   },
   "Kein Gerät verbunden": {
     fr: "Aucun appareil connecté",
@@ -610,7 +647,8 @@ registerColocatedPhrases({
     da: "Ingen enhed tilsluttet",
     no: "Ingen enhet tilkoblet",
     el: "Καμία συσκευή συνδεδεμένη",
-    fi: "Laitetta ei ole yhdistetty"
+    fi: "Laitetta ei ole yhdistetty",
+    ja: "接続中の機器なし"
   },
   "Keyboard:": {
     fr: "Clavier :",
@@ -626,7 +664,8 @@ registerColocatedPhrases({
     da: "Keyboard:",
     no: "Keyboard:",
     el: "Keyboard:",
-    fi: "Kosketinsoitin:"
+    fi: "Kosketinsoitin:",
+    ja: "キーボード："
   },
   "App-Klang: Ein": {
     fr: "Son de l’app : Activé",
@@ -642,7 +681,8 @@ registerColocatedPhrases({
     da: "App-lyd: Til",
     no: "App-lyd: På",
     el: "Ήχος εφαρμογής: Ναι",
-    fi: "Sovelluksen ääni: päällä"
+    fi: "Sovelluksen ääni: päällä",
+    ja: "アプリの音：オン"
   },
   "App-Klang: Aus": {
     fr: "Son de l’app : Désactivé",
@@ -658,7 +698,8 @@ registerColocatedPhrases({
     da: "App-lyd: Fra",
     no: "App-lyd: Av",
     el: "Ήχος εφαρμογής: Όχι",
-    fi: "Sovelluksen ääni: pois"
+    fi: "Sovelluksen ääni: pois",
+    ja: "アプリの音：オフ"
   },
   "Oktave: Exakt": {
     fr: "Octave : Exacte",
@@ -674,7 +715,8 @@ registerColocatedPhrases({
     da: "Oktav: Eksakt",
     no: "Oktav: Eksakt",
     el: "Οκτάβα: Ακριβής",
-    fi: "Oktaavi: tarkka"
+    fi: "Oktaavi: tarkka",
+    ja: "オクターブ：正確に"
   },
   "Oktave: Tolerant": {
     fr: "Octave : Libre",
@@ -690,7 +732,8 @@ registerColocatedPhrases({
     da: "Oktav: Valgfri",
     no: "Oktav: Valgfri",
     el: "Οκτάβα: Οποιαδήποτε",
-    fi: "Oktaavi: vapaa"
+    fi: "Oktaavi: vapaa",
+    ja: "オクターブ：自由"
   },
   "Einstellungen …": {
     fr: "Réglages …",
@@ -706,7 +749,8 @@ registerColocatedPhrases({
     da: "Indstillinger …",
     no: "Innstillinger …",
     el: "Ρυθμίσεις …",
-    fi: "Asetukset …"
+    fi: "Asetukset …",
+    ja: "設定…"
   },
   "Akkorde greifen": {
     fr: "Jouer des accords",
@@ -722,7 +766,8 @@ registerColocatedPhrases({
     da: "Spil akkorder",
     no: "Spille akkorder",
     el: "Παίξε συγχορδίες",
-    fi: "Soita sointuja"
+    fi: "Soita sointuja",
+    ja: "コードを弾く"
   },
   "Tonleitern & Modi spielen": {
     fr: "Jouer gammes et modes",
@@ -738,7 +783,8 @@ registerColocatedPhrases({
     da: "Spil skalaer & kirketonearter",
     no: "Spille skalaer & modi",
     el: "Παίξε κλίμακες και τρόπους",
-    fi: "Soita asteikkoja ja moodeja"
+    fi: "Soita asteikkoja ja moodeja",
+    ja: "音階とモードを弾く"
   },
   "Intervalle spielen": {
     fr: "Jouer les intervalles",
@@ -754,7 +800,8 @@ registerColocatedPhrases({
     da: "Spille intervaller",
     no: "Spille intervaller",
     el: "Παίξε διαστήματα",
-    fi: "Soita intervalleja"
+    fi: "Soita intervalleja",
+    ja: "音程を弾く"
   },
   "Alle Dreiklänge": {
     fr: "Toutes les triades",
@@ -770,7 +817,8 @@ registerColocatedPhrases({
     da: "Alle treklange",
     no: "Alle treklanger",
     el: "Όλες οι τρίφωνες",
-    fi: "Kaikki kolmisoinnut"
+    fi: "Kaikki kolmisoinnut",
+    ja: "すべての三和音"
   },
   "Vierklänge (Sept)": {
     fr: "Accords de 7e",
@@ -786,7 +834,8 @@ registerColocatedPhrases({
     da: "Firklange (septim)",
     no: "Firklanger (septim)",
     el: "Συγχορδίες με εβδόμη",
-    fi: "Septimisoinnut"
+    fi: "Septimisoinnut",
+    ja: "七の和音"
   },
   "7 Kirchentonarten": {
     fr: "Les 7 modes",
@@ -802,7 +851,8 @@ registerColocatedPhrases({
     da: "7 kirketonearter",
     no: "7 kirketonearter",
     el: "Και οι 7 τρόποι",
-    fi: "Kaikki 7 moodia"
+    fi: "Kaikki 7 moodia",
+    ja: "7つのモードすべて"
   },
   "Erweitert (+ Pent./Harm.)": {
     fr: "Avancé (+ pent./harm.)",
@@ -818,7 +868,8 @@ registerColocatedPhrases({
     da: "Udvidet (+ pænt./harm.)",
     no: "Utvidet (+ pent./harm.)",
     el: "Εκτεταμένα (+ πεντ./αρμ.)",
-    fi: "Laajennettu (+ pent./harm.)"
+    fi: "Laajennettu (+ pent./harm.)",
+    ja: "拡張（ペンタトニック・和声短音階を含む）"
   },
   "SAUBER GESPIELT!": {
     fr: "BIEN JOUÉ !",
@@ -834,7 +885,8 @@ registerColocatedPhrases({
     da: "RENT SPILLET!",
     no: "RENT SPILT!",
     el: "ΩΡΑΙΑ ΠΑΙΓΜΕΝΟ!",
-    fi: "HIENOSTI SOITETTU!"
+    fi: "HIENOSTI SOITETTU!",
+    ja: "上手に弾けました！"
   },
   "zu hoch": {
     fr: "trop haut",
@@ -850,7 +902,8 @@ registerColocatedPhrases({
     da: "for høj",
     no: "for høy",
     el: "πολύ ψηλά",
-    fi: "liian korkea"
+    fi: "liian korkea",
+    ja: "高すぎます"
   },
   "zu tief": {
     fr: "trop bas",
@@ -866,7 +919,8 @@ registerColocatedPhrases({
     da: "for lav",
     no: "for lav",
     el: "πολύ χαμηλά",
-    fi: "liian matala"
+    fi: "liian matala",
+    ja: "低すぎます"
   },
   "Gesucht: {dir} ab {root}": {
     fr: "Cible : {dir} depuis {root}",
@@ -882,7 +936,8 @@ registerColocatedPhrases({
     da: "Søgt: {dir} fra {root}",
     no: "Søkt: {dir} fra {root}",
     el: "Στόχος: {dir} από {root}",
-    fi: "Haettu: {dir} sävelestä {root}"
+    fi: "Haettu: {dir} sävelestä {root}",
+    ja: "目標：{root}から{dir}"
   },
   "Gesucht: {name} {arrow} ab {root}": {
     fr: "Cible : {name} {arrow} depuis {root}",
@@ -898,7 +953,8 @@ registerColocatedPhrases({
     da: "Søgt: {name} {arrow} fra {root}",
     no: "Søkt: {name} {arrow} fra {root}",
     el: "Στόχος: {name} {arrow} από {root}",
-    fi: "Haettu: {name} {arrow} sävelestä {root}"
+    fi: "Haettu: {name} {arrow} sävelestä {root}",
+    ja: "目標：{root}から{name} {arrow}"
   },
   "BASSTON PRÜFEN": {
     fr: "VÉRIFIE LA BASSE",
@@ -914,7 +970,8 @@ registerColocatedPhrases({
     da: "TJEK BASTONEN",
     no: "SJEKK BASSTONEN",
     el: "ΕΛΕΓΞΕ ΤΟ ΜΠΑΣΟ",
-    fi: "TARKISTA BASSOSÄVEL"
+    fi: "TARKISTA BASSOSÄVEL",
+    ja: "バス音を確かめましょう"
   },
   "Richtige Töne, aber für {inv} muss {bass} ganz unten liegen!": {
     fr: "Bonnes notes, mais pour {inv} la note la plus grave doit être {bass} !",
@@ -930,7 +987,8 @@ registerColocatedPhrases({
     da: "Rigtige toner, men for {inv} må {bass} ligge nederst!",
     no: "Riktige toner, men for {inv} må {bass} ligge nederst!",
     el: "Σωστές νότες, αλλά για {inv} η πιο χαμηλή νότα πρέπει να είναι {bass}!",
-    fi: "Oikeat sävelet, mutta muodossa {inv} alimman sävelen on oltava {bass}!"
+    fi: "Oikeat sävelet, mutta muodossa {inv} alimman sävelen on oltava {bass}!",
+    ja: "音は合っていますが、{inv}では{bass}をいちばん低くします！"
   },
   "Gesucht: {chord} – probiere es nochmal!": {
     fr: "Cible : {chord} – essaie encore !",
@@ -946,7 +1004,8 @@ registerColocatedPhrases({
     da: "Søgt: {chord} – prøv igen!",
     no: "Søkt: {chord} – prøv igjen!",
     el: "Στόχος: {chord}. Δοκίμασε ξανά!",
-    fi: "Haettu: {chord} – yritä uudelleen!"
+    fi: "Haettu: {chord} – yritä uudelleen!",
+    ja: "目標：{chord}。もう一度弾いてみましょう！"
   },
   "TON {n} VON {tot}": {
     fr: "NOTE {n} SUR {tot}",
@@ -962,7 +1021,8 @@ registerColocatedPhrases({
     da: "TONE {n} AF {tot}",
     no: "TONE {n} AV {tot}",
     el: "ΝΟΤΑ {n} ΑΠΟ {tot}",
-    fi: "SÄVEL {n}/{tot}"
+    fi: "SÄVEL {n}/{tot}",
+    ja: "{tot}音中の{n}音目"
   },
   "Weiter aufwärts zum nächsten Ton!": {
     fr: "Continue en montant vers la note suivante !",
@@ -978,7 +1038,8 @@ registerColocatedPhrases({
     da: "Videre opad til næste tone!",
     no: "Videre oppover til neste tone!",
     el: "Συνέχισε προς τα πάνω στην επόμενη νότα!",
-    fi: "Jatka ylöspäin seuraavaan säveleen!"
+    fi: "Jatka ylöspäin seuraavaan säveleen!",
+    ja: "次の音へ、さらに上がりましょう！"
   },
   "Spiele den nächsten Ton aufwärts ({note}).": {
     fr: "Joue la note suivante en montant ({note}).",
@@ -994,7 +1055,8 @@ registerColocatedPhrases({
     da: "Spil næste tone opad ({note}).",
     no: "Spill neste tone oppover ({note}).",
     el: "Παίξε την επόμενη νότα προς τα πάνω ({note}).",
-    fi: "Soita seuraava sävel ylöspäin ({note})."
+    fi: "Soita seuraava sävel ylöspäin ({note}).",
+    ja: "次の音（{note}）を上へ弾きましょう。"
   },
   "Starte auf dem Grundton {root}!": {
     fr: "Commence sur la tonique {root} !",
@@ -1010,7 +1072,8 @@ registerColocatedPhrases({
     da: "Start på grundtonen {root}!",
     no: "Start på grunntonen {root}!",
     el: "Ξεκίνα από τη θεμέλιο: {root}!",
-    fi: "Aloita perussävelestä {root}!"
+    fi: "Aloita perussävelestä {root}!",
+    ja: "主音{root}から始めましょう！"
   },
   "Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.": {
     fr: "Vérifie le demi-ton ou le ton et réessaie cette note.",
@@ -1026,7 +1089,8 @@ registerColocatedPhrases({
     da: "Tjek halvtone-/heltone-trinnet og prøv denne tone igen.",
     no: "Sjekk halvtone-/heltone-trinnet og prøv denne tonen igjen.",
     el: "Σκέψου αν είναι ημιτόνιο ή τόνος και δοκίμασε ξανά αυτή τη νότα.",
-    fi: "Mieti, onko väli puoli- vai kokosävelaskel, ja kokeile tätä säveltä uudelleen."
+    fi: "Mieti, onko väli puoli- vai kokosävelaskel, ja kokeile tätä säveltä uudelleen.",
+    ja: "半音か全音かを確かめて、もう一度この音を弾きましょう。"
   },
   "Starte auf {root} und spiele alle {n} Töne aufwärts.": {
     fr: "Commence sur {root} et joue les {n} notes en montant.",
@@ -1042,7 +1106,8 @@ registerColocatedPhrases({
     da: "Start på {root} og spil alle {n} tonerne opad.",
     no: "Start på {root} og spill alle {n} tonene oppover.",
     el: "Ξεκίνα από {root} και παίξε και τις {n} νότες προς τα πάνω.",
-    fi: "Aloita sävelestä {root} ja soita kaikki {n} säveltä ylöspäin."
+    fi: "Aloita sävelestä {root} ja soita kaikki {n} säveltä ylöspäin.",
+    ja: "{root}から始めて、{n}音すべてを上へ弾きましょう。"
   },
   "Warte auf dein Keyboard …": {
     fr: "En attente de ton clavier …",
@@ -1058,7 +1123,8 @@ registerColocatedPhrases({
     da: "Venter på dit keyboard …",
     no: "Venter på keyboardet ditt …",
     el: "Αναμονή για το keyboard σου …",
-    fi: "Odotetaan kosketinsoitinta …"
+    fi: "Odotetaan kosketinsoitinta …",
+    ja: "キーボードを待っています…"
   },
   "Keyboard verbinden …": {
     fr: "Connecter le clavier …",
@@ -1074,7 +1140,8 @@ registerColocatedPhrases({
     da: "Forbind til keyboard …",
     no: "Koble til keyboard …",
     el: "Σύνδεση keyboard …",
-    fi: "Yhdistä kosketinsoitin …"
+    fi: "Yhdistä kosketinsoitin …",
+    ja: "キーボードを接続…"
   },
   "Zuletzt: {note}": {
     fr: "Dernière : {note}",
@@ -1090,7 +1157,8 @@ registerColocatedPhrases({
     da: "Sidst: {note}",
     no: "Sist: {note}",
     el: "Τελευταία: {note}",
-    fi: "Viimeisin: {note}"
+    fi: "Viimeisin: {note}",
+    ja: "直前の音：{note}"
   },
   "Warte auf Taste …": {
     fr: "En attente d’une touche …",
@@ -1106,7 +1174,8 @@ registerColocatedPhrases({
     da: "Venter på tangent …",
     no: "Venter på tangent …",
     el: "Αναμονή για πλήκτρο …",
-    fi: "Odotetaan kosketinta …"
+    fi: "Odotetaan kosketinta …",
+    ja: "鍵盤の入力を待っています…"
   },
   "Greife den Akkord …": {
     fr: "Joue l’accord …",
@@ -1122,7 +1191,8 @@ registerColocatedPhrases({
     da: "Tag akkorden …",
     no: "Ta akkorden …",
     el: "Κράτα τη συγχορδία …",
-    fi: "Paina sointu …"
+    fi: "Paina sointu …",
+    ja: "コードを押さえたまま…"
   },
   "Lösung": {
     fr: "Solution",
@@ -1138,7 +1208,8 @@ registerColocatedPhrases({
     da: "Løsning",
     no: "Løsning",
     el: "Λύση",
-    fi: "Ratkaisu"
+    fi: "Ratkaisu",
+    ja: "答え"
   },
   "Weiter": {
     fr: "Suivant",
@@ -1154,7 +1225,8 @@ registerColocatedPhrases({
     da: "Næste",
     no: "Neste",
     el: "Επόμενο",
-    fi: "Seuraava"
+    fi: "Seuraava",
+    ja: "次へ"
   },
   "Tonleiter aufwärts": {
     fr: "Gamme ascendante",
@@ -1170,7 +1242,8 @@ registerColocatedPhrases({
     da: "Stigende skala",
     no: "Stigende skala",
     el: "Ανιούσα κλίμακα",
-    fi: "Nouseva asteikko"
+    fi: "Nouseva asteikko",
+    ja: "音階の上行"
   },
   "Stufe 1: Dur &amp; Moll": {
     fr: "Niveau 1 : Majeur &amp; mineur",
@@ -1186,7 +1259,8 @@ registerColocatedPhrases({
     da: "Niveau 1: Dur &amp; mol",
     no: "Nivå 1: Dur &amp; moll",
     el: "Επίπεδο 1: Μείζονα και ελάσσονα",
-    fi: "Taso 1: Duuri ja molli"
+    fi: "Taso 1: Duuri ja molli",
+    ja: "レベル1：メジャーとマイナー"
   },
   "Dur- &amp; Moll-Dreiklänge in leichten Tonarten": {
     fr: "Triades majeures et mineures dans des tonalités simples",
@@ -1202,7 +1276,8 @@ registerColocatedPhrases({
     da: "Dur- &amp; moltreklange i lette tonearter",
     no: "Dur- &amp; molltreklanger i lette tonearter",
     el: "Μείζονες και ελάσσονες τρίφωνες σε εύκολες τονικότητες",
-    fi: "Duuri- ja mollikolmisoinnut helpoissa sävellajeissa"
+    fi: "Duuri- ja mollikolmisoinnut helpoissa sävellajeissa",
+    ja: "やさしい調の長三和音と短三和音"
   },
   "Stufe 2: Alle Dreiklänge": {
     fr: "Niveau 2 : Toutes les triades",
@@ -1218,7 +1293,8 @@ registerColocatedPhrases({
     da: "Niveau 2: Alle treklange",
     no: "Nivå 2: Alle treklanger",
     el: "Επίπεδο 2: Όλες οι τρίφωνες",
-    fi: "Taso 2: Kaikki kolmisoinnut"
+    fi: "Taso 2: Kaikki kolmisoinnut",
+    ja: "レベル2：すべての三和音"
   },
   "Dur, Moll, Vermindert &amp; Übermäßig in allen 12 Tonarten": {
     fr: "Majeur, mineur, diminué et augmenté dans les 12 tonalités",
@@ -1234,7 +1310,8 @@ registerColocatedPhrases({
     da: "Dur, mol, formindsket &amp; forstørret i alle 12 tonearter",
     no: "Dur, moll, forminsket &amp; forstørret i alle 12 tonearter",
     el: "Μείζονα, ελάσσονα, ελαττωμένη και αυξημένη και στις 12 τονικότητες",
-    fi: "Duuri, molli, vähennetty ja ylinouseva kaikissa 12 sävellajissa"
+    fi: "Duuri, molli, vähennetty ja ylinouseva kaikissa 12 sävellajissa",
+    ja: "メジャー、マイナー、ディミニッシュ、オーグメントを12の調すべてで"
   },
   "Stufe 3: Umkehrungen": {
     fr: "Niveau 3 : Renversements",
@@ -1247,7 +1324,8 @@ registerColocatedPhrases({
     ar: "المستوى 3: الانقلابات",
     sv: "Nivå 3: Omvändningar",
     el: "Επίπεδο 3: Αναστροφές",
-    fi: "Taso 3: Käännökset"
+    fi: "Taso 3: Käännökset",
+    ja: "レベル3：転回形"
   },
   "Grundstellung, 1. &amp; 2. Umkehrung – Basston wird geprüft!": {
     fr: "Position fondamentale, 1er et 2e renversement – la basse est vérifiée !",
@@ -1263,7 +1341,8 @@ registerColocatedPhrases({
     da: "Grundstilling, 1. &amp; 2. omvending – bastonen kontrolleres!",
     no: "Grunnstilling, 1. &amp; 2. omvending – basstonen kontrolleres!",
     el: "Ευθεία κατάσταση, 1η και 2η αναστροφή, με έλεγχο της νότας του μπάσου!",
-    fi: "Perusmuoto, 1. ja 2. käännös – bassosävel tarkistetaan!"
+    fi: "Perusmuoto, 1. ja 2. käännös – bassosävel tarkistetaan!",
+    ja: "基本形、第1・第2転回形。バス音も確かめます！"
   },
   "Stufe 4: Vierklänge (Sept)": {
     fr: "Niveau 4 : Accords de 7e",
@@ -1279,7 +1358,8 @@ registerColocatedPhrases({
     da: "Niveau 4: Firklange (septim)",
     no: "Nivå 4: Firklanger (septim)",
     el: "Επίπεδο 4: Συγχορδίες με εβδόμη",
-    fi: "Taso 4: Septimisoinnut"
+    fi: "Taso 4: Septimisoinnut",
+    ja: "レベル4：七の和音"
   },
   "4. Tonleitern &amp; Modi spielen": {
     fr: "4. Jouer gammes &amp; modes",
@@ -1295,7 +1375,8 @@ registerColocatedPhrases({
     da: "4. Spil skalaer &amp; kirketonearter",
     no: "4. Spille skalaer &amp; modi",
     el: "4. Παίξε κλίμακες και τρόπους",
-    fi: "4. Soita asteikkoja ja moodeja"
+    fi: "4. Soita asteikkoja ja moodeja",
+    ja: "4. 音階とモードを弾く"
   },
   "Ionisch &amp; Äolisch über leichte Grundtöne": {
     fr: "Ionien et éolien sur des toniques simples",
@@ -1311,7 +1392,8 @@ registerColocatedPhrases({
     da: "Jonisk &amp; æolisk over enkle grundtoner",
     no: "Jonisk &amp; eolisk over enkle grunntoner",
     el: "Ιωνικός και αιολικός σε εύκολες θεμέλιους",
-    fi: "Jooninen ja aiolinen helpoilta perussäveliltä"
+    fi: "Jooninen ja aiolinen helpoilta perussäveliltä",
+    ja: "やさしい主音でイオニアとエオリア"
   },
   "Stufe 2: 7 Kirchentonarten": {
     fr: "Niveau 2 : Les 7 modes",
@@ -1327,7 +1409,8 @@ registerColocatedPhrases({
     da: "Niveau 2: 7 kirketonearter",
     no: "Nivå 2: 7 kirketonearter",
     el: "Επίπεδο 2: Και οι 7 τρόποι",
-    fi: "Taso 2: Kaikki 7 moodia"
+    fi: "Taso 2: Kaikki 7 moodia",
+    ja: "レベル2：7つの教会旋法"
   },
   "Ionisch, Dorisch, Phrygisch, Lydisch, Mixolydisch, Äolisch, Lokrisch": {
     fr: "Ionien, dorien, phrygien, lydien, mixolydien, éolien, locrien",
@@ -1343,7 +1426,8 @@ registerColocatedPhrases({
     da: "Jonisk, dorisk, frygisk, lydisk, mixolydisk, æolisk, lokrisk",
     no: "Jonisk, dorisk, frygisk, lydisk, miksolydisk, eolisk, lokrisk",
     el: "Ιωνικός, δώριος, φρύγιος, λύδιος, μιξολύδιος, αιολικός, λόκριος",
-    fi: "Jooninen, doorinen, fryyginen, lyydinen, miksolyydinen, aiolinen, lokrinen"
+    fi: "Jooninen, doorinen, fryyginen, lyydinen, miksolyydinen, aiolinen, lokrinen",
+    ja: "イオニア、ドリア、フリジア、リディア、ミクソリディア、エオリア、ロクリア"
   },
   "Stufe 3: Erweitert &amp; alle 12 Tonarten": {
     fr: "Niveau 3 : Avancé &amp; 12 tonalités",
@@ -1359,7 +1443,8 @@ registerColocatedPhrases({
     da: "Niveau 3: Udvidet &amp; alle 12 tonearter",
     no: "Nivå 3: Utvidet &amp; alle 12 tonearter",
     el: "Επίπεδο 3: Εκτεταμένα και στις 12 τονικότητες",
-    fi: "Taso 3: Laajennettu ja kaikki 12 sävellajia"
+    fi: "Taso 3: Laajennettu ja kaikki 12 sävellajia",
+    ja: "レベル3：拡張、12の調すべて"
   },
   "+ Harmonisch/Melodisch Moll &amp; Pentatonik": {
     fr: "+ Mineur harmonique/mélodique et pentatonique",
@@ -1375,7 +1460,8 @@ registerColocatedPhrases({
     da: "+ Harmonisk/melodisk mol &amp; pentatonik",
     no: "+ Harmonisk/melodisk moll &amp; pentatonikk",
     el: "+ αρμονική/μελωδική ελάσσονα και πεντατονική",
-    fi: "+ harmoninen ja melodinen molli sekä pentatoninen"
+    fi: "+ harmoninen ja melodinen molli sekä pentatoninen",
+    ja: "＋和声・旋律短音階とペンタトニック"
   },
   "Greife den Akkord auf deinem Keyboard:": {
     fr: "Joue l’accord sur ton clavier :",
@@ -1391,7 +1477,8 @@ registerColocatedPhrases({
     da: "Spil akkorden på dit keyboard:",
     no: "Spill akkorden på keyboardet ditt:",
     el: "Παίξε τη συγχορδία στο keyboard σου:",
-    fi: "Soita sointu kosketinsoittimellasi:"
+    fi: "Soita sointu kosketinsoittimellasi:",
+    ja: "キーボードでコードを弾いてください："
   },
   "Spiele die Tonleiter aufwärts auf deinem Keyboard:": {
     fr: "Joue la gamme en montant sur ton clavier :",
@@ -1407,7 +1494,8 @@ registerColocatedPhrases({
     da: "Spil skalaen opad på dit keyboard:",
     no: "Spill skalaen oppover på keyboardet ditt:",
     el: "Παίξε την κλίμακα προς τα πάνω στο keyboard σου:",
-    fi: "Soita asteikko nousevana kosketinsoittimellasi:"
+    fi: "Soita asteikko nousevana kosketinsoittimellasi:",
+    ja: "キーボードで音階を上へ弾いてください："
   },
   "Spiele das gesuchte Intervall auf deinem Keyboard:": {
     fr: "Joue l’intervalle demandé sur ton clavier :",
@@ -1423,7 +1511,8 @@ registerColocatedPhrases({
     da: "Spil det søgte interval på dit keyboard:",
     no: "Spill det søkte intervallet på keyboardet ditt:",
     el: "Παίξε το ζητούμενο διάστημα στο keyboard σου:",
-    fi: "Soita kysytty intervalli kosketinsoittimellasi:"
+    fi: "Soita kysytty intervalli kosketinsoittimellasi:",
+    ja: "キーボードで目標の音程を弾いてください："
   },
   "Spiele auf dem Keyboard": {
     fr: "Joue au clavier",
@@ -1439,7 +1528,8 @@ registerColocatedPhrases({
     da: "Spil på keyboardet",
     no: "Spill på keyboardet",
     el: "Παίξε στο keyboard σου",
-    fi: "Soita kosketinsoittimella"
+    fi: "Soita kosketinsoittimella",
+    ja: "キーボードで弾く"
   },
   "Major 7": {
     fr: "Majeur 7",
@@ -1455,7 +1545,8 @@ registerColocatedPhrases({
     no: "Major 7",
     nl: "Majeur 7",
     el: "Maj7",
-    fi: "Maj7"
+    fi: "Maj7",
+    ja: "メジャーセブンス"
   },
   "Dominant 7": {
     fr: "Dominante 7",
@@ -1471,7 +1562,8 @@ registerColocatedPhrases({
     no: "Dominant 7",
     nl: "Dominant 7",
     el: "Δεσπόζουσα 7",
-    fi: "Dominantti 7"
+    fi: "Dominantti 7",
+    ja: "セブンス"
   },
   "Moll 7": {
     fr: "Mineur 7",
@@ -1487,7 +1579,8 @@ registerColocatedPhrases({
     no: "Moll 7",
     nl: "Mineur 7",
     el: "Ελάσσονα 7",
-    fi: "Molli 7"
+    fi: "Molli 7",
+    ja: "マイナーセブンス"
   },
   "Halbverm. 7": {
     fr: "Demi-dim. 7",
@@ -1503,7 +1596,8 @@ registerColocatedPhrases({
     no: "Halvform. 7",
     nl: "Halfverm. 7",
     el: "Ημιελαττωμένη 7",
-    fi: "Puoliväh. 7"
+    fi: "Puoliväh. 7",
+    ja: "ハーフディミニッシュ"
   },
   "Melodisch Moll": {
     fr: "Mineur mélodique",
@@ -1516,7 +1610,8 @@ registerColocatedPhrases({
     ar: "صغير ميلودي",
     sv: "Melodisk moll",
     el: "Μελωδική ελάσσονα",
-    fi: "Melodinen molli"
+    fi: "Melodinen molli",
+    ja: "旋律短音階"
   },
   "Dur-Pentatonik": {
     fr: "Pentatonique majeure",
@@ -1532,7 +1627,8 @@ registerColocatedPhrases({
     no: "Durpentatonikk",
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
-    fi: "Pentatoninen duuri"
+    fi: "Pentatoninen duuri",
+    ja: "メジャーペンタトニック"
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -1548,7 +1644,8 @@ registerColocatedPhrases({
     no: "Mollpentatonikk",
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
-    fi: "Pentatoninen molli"
+    fi: "Pentatoninen molli",
+    ja: "マイナーペンタトニック"
   },
   "Basston": {
     fr: "Note de basse",
@@ -1564,7 +1661,8 @@ registerColocatedPhrases({
     da: "Bastone",
     no: "Basstone",
     el: "Νότα μπάσου",
-    fi: "Bassosävel"
+    fi: "Bassosävel",
+    ja: "バス音"
   },
   "Basston anspielen": {
     fr: "Jouer la note de basse",
@@ -1580,7 +1678,8 @@ registerColocatedPhrases({
     da: "Afspil bastonen",
     no: "Spill av basstonen",
     el: "Παίξε τη νότα μπάσου",
-    fi: "Soita bassosävel"
+    fi: "Soita bassosävel",
+    ja: "バス音を弾く"
   },
   "Greife den Akkord auf der Klaviatur:": {
     fr: "Joue l’accord sur le clavier :",
@@ -1596,7 +1695,8 @@ registerColocatedPhrases({
     da: "Spil akkorden på klaviaturet:",
     no: "Spill akkorden på klaviaturet:",
     el: "Παίξε τη συγχορδία στα πλήκτρα:",
-    fi: "Soita sointu koskettimilla:"
+    fi: "Soita sointu koskettimilla:",
+    ja: "鍵盤でコードを弾いてください："
   },
   "Spiele die Tonleiter aufwärts auf der Klaviatur:": {
     fr: "Joue la gamme en montant sur le clavier :",
@@ -1612,7 +1712,8 @@ registerColocatedPhrases({
     da: "Spil skalaen opad på klaviaturet:",
     no: "Spill skalaen oppover på klaviaturet:",
     el: "Παίξε την κλίμακα προς τα πάνω στα πλήκτρα:",
-    fi: "Soita asteikko nousevana koskettimilla:"
+    fi: "Soita asteikko nousevana koskettimilla:",
+    ja: "鍵盤で音階を上へ弾いてください："
   },
   "Spiele das gesuchte Intervall auf der Klaviatur:": {
     fr: "Joue l’intervalle demandé sur le clavier :",
@@ -1628,7 +1729,8 @@ registerColocatedPhrases({
     da: "Spil det søgte interval på klaviaturet:",
     no: "Spill det søkte intervallet på klaviaturet:",
     el: "Παίξε το ζητούμενο διάστημα στα πλήκτρα:",
-    fi: "Soita kysytty intervalli koskettimilla:"
+    fi: "Soita kysytty intervalli koskettimilla:",
+    ja: "鍵盤で目標の音程を弾いてください："
   },
   "Tippe alle Akkordtöne an – nochmal tippen hebt die Auswahl auf.": {
     fr: "Touche toutes les notes de l’accord – touche à nouveau pour désélectionner.",
@@ -1644,7 +1746,8 @@ registerColocatedPhrases({
     da: "Tryk på alle akkordtonerne – tryk igen for at fjerne valget.",
     no: "Trykk på alle akkordtonene – trykk igjen for å fjerne valget.",
     el: "Πάτησε όλες τις νότες της συγχορδίας, πάτησε ξανά για αποεπιλογή.",
-    fi: "Napauta kaikkia soinnun säveliä – uusi napautus poistaa valinnan."
+    fi: "Napauta kaikkia soinnun säveliä – uusi napautus poistaa valinnan.",
+    ja: "コードの音をすべてタップしてください。もう一度タップすると外れます。"
   },
   "Dein Einsatz": {
     fr: "À toi",
@@ -1660,7 +1763,8 @@ registerColocatedPhrases({
     da: "Din tur",
     no: "Din tur",
     el: "Σειρά σου",
-    fi: "Sinun vuorosi"
+    fi: "Sinun vuorosi",
+    ja: "どうぞ"
   },
   "Tippe den Zielton ab {root} auf der Klaviatur.": {
     fr: "Touche la note cible à partir de {root} sur le clavier.",
@@ -1676,7 +1780,8 @@ registerColocatedPhrases({
     da: "Tryk på måltonen fra {root} på klaviaturet.",
     no: "Trykk på måltonen fra {root} på klaviaturet.",
     el: "Πάτησε στα πλήκτρα τη νότα-στόχο από {root}.",
-    fi: "Napauta koskettimilta haettu sävel, lähtösävel on {root}."
+    fi: "Napauta koskettimilta haettu sävel, lähtösävel on {root}.",
+    ja: "{root}から見た目標の音を、鍵盤でタップしてください。"
   },
   "Spiele den Zielton ab {root} auf deinem Keyboard.": {
     fr: "Joue la note cible à partir de {root} sur ton clavier.",
@@ -1692,7 +1797,8 @@ registerColocatedPhrases({
     da: "Spil måltonen fra {root} på dit keyboard.",
     no: "Spill måltonen fra {root} på keyboardet ditt.",
     el: "Παίξε στο keyboard σου τη νότα-στόχο από {root}.",
-    fi: "Soita kosketinsoittimella haettu sävel, lähtösävel on {root}."
+    fi: "Soita kosketinsoittimella haettu sävel, lähtösävel on {root}.",
+    ja: "{root}から見た目標の音を、キーボードで弾いてください。"
   },
   "Tippe alle Akkordtöne an.": {
     fr: "Touche toutes les notes de l’accord.",
@@ -1708,7 +1814,8 @@ registerColocatedPhrases({
     da: "Tryk på alle akkordtonerne.",
     no: "Trykk på alle akkordtonene.",
     el: "Πάτησε όλες τις νότες της συγχορδίας.",
-    fi: "Napauta kaikkia soinnun säveliä."
+    fi: "Napauta kaikkia soinnun säveliä.",
+    ja: "コードの音をすべてタップしてください。"
   },
   "Halte alle Akkordtöne gleichzeitig gedrückt.": {
     fr: "Maintiens toutes les notes de l’accord enfoncées en même temps.",
@@ -1724,7 +1831,8 @@ registerColocatedPhrases({
     da: "Hold alle akkordtoner nede samtidig.",
     no: "Hold alle akkordtonene nede samtidig.",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί.",
-    fi: "Pidä kaikki soinnun sävelet pohjassa yhtä aikaa."
+    fi: "Pidä kaikki soinnun sävelet pohjassa yhtä aikaa.",
+    ja: "コードの音をすべて同時に押さえてください。"
   },
   "{bass} muss ganz unten liegen.": {
     fr: "{bass} doit être la note la plus grave.",
@@ -1740,7 +1848,8 @@ registerColocatedPhrases({
     da: "{bass} må ligge nederst.",
     no: "{bass} må ligge nederst.",
     el: "Η πιο χαμηλή νότα πρέπει να είναι {bass}.",
-    fi: "Sävelen {bass} on oltava alimpana."
+    fi: "Sävelen {bass} on oltava alimpana.",
+    ja: "いちばん低い音は{bass}です。"
   },
   "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
     fr: "La note de départ retentit, tu joues l’intervalle affiché sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
@@ -1756,7 +1865,8 @@ registerColocatedPhrases({
     da: "Lyt til udgangstonen. Spil den anden tone i det viste interval på dit keyboard, digitalklaver eller skærmklaviatur.",
     no: "Utgangstonen klinger, du spiller det viste intervallet på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Ηχεί η θεμέλιος και παίζεις το διάστημα που εμφανίζεται στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης.",
-    fi: "Lähtösävel soi, ja soitat näytetyn intervallin kosketinsoittimellasi tai sähköpianollasi – tai ilman niitä näytön koskettimilla."
+    fi: "Lähtösävel soi, ja soitat näytetyn intervallin kosketinsoittimellasi tai sähköpianollasi – tai ilman niitä näytön koskettimilla.",
+    ja: "主音が鳴ったら、表示された音程をキーボードか電子ピアノで弾きます。ない場合は、画面の鍵盤で弾けます。"
   },
   "9 Stufen • Keyboard oder Bildschirm": {
     fr: "9 niveaux • clavier ou écran",
@@ -1772,7 +1882,8 @@ registerColocatedPhrases({
     da: "9 niveauer • Keyboard eller skærm",
     no: "9 nivåer • Keyboard eller skjerm",
     el: "9 επίπεδα • keyboard ή οθόνη",
-    fi: "9 tasoa • Koskettimet tai näyttö"
+    fi: "9 tasoa • Koskettimet tai näyttö",
+    ja: "全9レベル • キーボードか画面"
   },
   "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
     fr: "Joue l’accord affiché (renversements et accords de septième inclus) sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
@@ -1788,7 +1899,8 @@ registerColocatedPhrases({
     da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
     no: "Ta den viste akkorden (inkl. omvendinger & firklanger) på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Παίξε τη συγχορδία που εμφανίζεται (μαζί με αναστροφές και εβδόμες) στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης.",
-    fi: "Soita näytetty sointu (myös käännökset ja septimisoinnut) kosketinsoittimellasi tai sähköpianollasi – tai ilman niitä näytön koskettimilla."
+    fi: "Soita näytetty sointu (myös käännökset ja septimisoinnut) kosketinsoittimellasi tai sähköpianollasi – tai ilman niitä näytön koskettimilla.",
+    ja: "表示されたコード（転回形や七の和音を含む）を、キーボードか電子ピアノで弾きます。ない場合は、画面の鍵盤で弾けます。"
   },
   "4 Stufen • Keyboard oder Bildschirm": {
     fr: "4 niveaux • clavier ou écran",
@@ -1804,7 +1916,8 @@ registerColocatedPhrases({
     da: "4 niveauer • Keyboard eller skærm",
     no: "4 nivåer • Keyboard eller skjerm",
     el: "4 επίπεδα • keyboard ή οθόνη",
-    fi: "4 tasoa • Koskettimet tai näyttö"
+    fi: "4 tasoa • Koskettimet tai näyttö",
+    ja: "全4レベル • キーボードか画面"
   },
   "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
     fr: "Joue la gamme ou le mode affiché note par note en montant – sur ton clavier, ton piano numérique ou le clavier à l’écran.",
@@ -1820,7 +1933,8 @@ registerColocatedPhrases({
     da: "Spil den viste skala eller kirketonearten trin for trin opad – på dit keyboard, dit digitalklaver eller skærmklaviaturet.",
     no: "Spill den viste skalaen eller kirketonearten trinn for trinn oppover – på keyboardet ditt, digitalpianoet eller skjermklaviaturet.",
     el: "Παίξε βήμα βήμα προς τα πάνω την κλίμακα ή τον τρόπο που εμφανίζεται, στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης.",
-    fi: "Soita näytetty asteikko tai moodi sävel kerrallaan ylöspäin – kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla."
+    fi: "Soita näytetty asteikko tai moodi sävel kerrallaan ylöspäin – kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla.",
+    ja: "表示された音階や教会旋法を、1音ずつ上へ弾きます。キーボード、電子ピアノ、画面の鍵盤のどれでも弾けます。"
   },
   "3 Stufen • Keyboard oder Bildschirm": {
     fr: "3 niveaux • clavier ou écran",
@@ -1836,7 +1950,8 @@ registerColocatedPhrases({
     da: "3 niveauer • Keyboard eller skærm",
     no: "3 nivåer • Keyboard eller skjerm",
     el: "3 επίπεδα • keyboard ή οθόνη",
-    fi: "3 tasoa • Koskettimet tai näyttö"
+    fi: "3 tasoa • Koskettimet tai näyttö",
+    ja: "全3レベル • キーボードか画面"
   },
   "{n} Keyboard(s) gefunden": {
     fr: "{n} clavier(s) trouvé(s)",
@@ -1852,7 +1967,8 @@ registerColocatedPhrases({
     da: "{n} keyboard fundet",
     no: "{n} keyboard funnet",
     el: "Keyboard που βρέθηκαν: {n}",
-    fi: "Kosketinsoittimia löytyi: {n}"
+    fi: "Kosketinsoittimia löytyi: {n}",
+    ja: "キーボードが{n}台見つかりました"
   },
   "Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?": {
     fr: "Aucun clavier trouvé – est-il allumé et connecté par câble ou Bluetooth ?",
@@ -1868,7 +1984,8 @@ registerColocatedPhrases({
     da: "Ingen keyboard fundet – er det slået på og koblet til med kabel eller Bluetooth?",
     no: "Ingen keyboard funnet – er det slått på og koblet til med kabel eller Bluetooth?",
     el: "Δεν βρέθηκε keyboard. Είναι ανοιχτό και συνδεδεμένο με καλώδιο ή Bluetooth;",
-    fi: "Kosketinsoitinta ei löytynyt – onko se päällä ja yhdistetty kaapelilla tai Bluetoothilla?"
+    fi: "Kosketinsoitinta ei löytynyt – onko se päällä ja yhdistetty kaapelilla tai Bluetoothilla?",
+    ja: "キーボードが見つかりません。電源が入っていて、ケーブルかBluetoothで接続されていますか？"
   },
   "Dein Browser braucht einen kurzen Klick, um dein Keyboard für diese Sitzung freizugeben.": {
     fr: "Ton navigateur a besoin d’un clic pour activer ton clavier pour cette session.",
@@ -1884,7 +2001,8 @@ registerColocatedPhrases({
     da: "Klik én gang for at aktivere keyboardet i denne øvesession.",
     no: "Nettleseren din trenger et kort klikk for å aktivere keyboardet for denne økten.",
     el: "Το πρόγραμμα περιήγησης χρειάζεται ένα κλικ για να ενεργοποιήσει το keyboard σου αυτή τη φορά.",
-    fi: "Selaimesi tarvitsee yhden napsautuksen, jotta kosketinsoittimesi otetaan käyttöön tässä istunnossa."
+    fi: "Selaimesi tarvitsee yhden napsautuksen, jotta kosketinsoittimesi otetaan käyttöön tässä istunnossa.",
+    ja: "今回キーボードを使うには、ブラウザの制限により、一度クリックが必要です。"
   },
   "Jetzt verbinden": {
     fr: "Connecter",
@@ -1900,7 +2018,8 @@ registerColocatedPhrases({
     da: "Forbind til nu",
     no: "Koble til nå",
     el: "Σύνδεση τώρα",
-    fi: "Yhdistä nyt"
+    fi: "Yhdistä nyt",
+    ja: "今すぐ接続"
   },
   "Neu suchen": {
     fr: "Actualiser",
@@ -1916,7 +2035,8 @@ registerColocatedPhrases({
     da: "Søg igen",
     no: "Søk på nytt",
     el: "Νέα αναζήτηση",
-    fi: "Etsi uudelleen"
+    fi: "Etsi uudelleen",
+    ja: "もう一度検索"
   },
   "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über http://localhost:8000, über https:// oder öffne lauscher-mobile.html in Chrome/Edge.": {
     fr: "Ce navigateur bloque Web MIDI pour les fichiers locaux (file://). Ouvre Lauscher via http://localhost:8000, en https:// ou ouvre lauscher-mobile.html dans Chrome/Edge.",
@@ -1932,7 +2052,8 @@ registerColocatedPhrases({
     da: "Via en lokal fil (file://) blokerer denne browser Web MIDI af sikkerhedsgrunder. Åbn Lauscher via http://localhost:8000, via https://, eller åbn lauscher-mobile.html i Chrome/Edge.",
     no: "Via en lokal fil (file://) blokkerer denne nettleseren Web MIDI av sikkerhetsgrunner. Åpne Lauscher via http://localhost:8000, via https://, eller åpne lauscher-mobile.html i Chrome/Edge.",
     el: "Αυτό το πρόγραμμα περιήγησης μπλοκάρει το Web MIDI για τοπικά αρχεία (file://). Άνοιξε τον Lauscher μέσω http://localhost:8000, μέσω https:// ή άνοιξε το lauscher-mobile.html σε Chrome/Edge.",
-    fi: "Tämä selain estää Web MIDIn paikallisissa tiedostoissa (file://). Avaa Lauscher osoitteessa http://localhost:8000 tai https://-osoitteessa, tai avaa lauscher-mobile.html Chromessa tai Edgessä."
+    fi: "Tämä selain estää Web MIDIn paikallisissa tiedostoissa (file://). Avaa Lauscher osoitteessa http://localhost:8000 tai https://-osoitteessa, tai avaa lauscher-mobile.html Chromessa tai Edgessä.",
+    ja: "このブラウザでは、ローカルファイル（file://）でWeb MIDIを使えません。http://localhost:8000かhttps://でLauscherを開くか、Chrome／Edgeでlauscher-mobile.htmlを開いてください。"
   },
   "Web MIDI braucht eine sichere Verbindung (https:// oder localhost). Über unverschlüsseltes http:// sperrt der Browser den MIDI-Zugriff.": {
     fr: "Web MIDI nécessite une connexion sécurisée (https:// ou localhost). Le navigateur bloque le MIDI en http:// non chiffré.",
@@ -1948,7 +2069,8 @@ registerColocatedPhrases({
     da: "Web MIDI kræver en sikker tilkobling (https:// eller localhost). Over ukrypteret http:// blokerer browseren MIDI-adgang.",
     no: "Web MIDI krever en sikker tilkobling (https:// eller localhost). Over ukryptert http:// blokkerer nettleseren MIDI-tilgang.",
     el: "Το Web MIDI χρειάζεται ασφαλή σύνδεση (https:// ή localhost). Το πρόγραμμα περιήγησης μπλοκάρει το MIDI σε μη κρυπτογραφημένο http://.",
-    fi: "Web MIDI vaatii suojatun yhteyden (https:// tai localhost). Selain estää MIDIn salaamattomassa http://-yhteydessä."
+    fi: "Web MIDI vaatii suojatun yhteyden (https:// tai localhost). Selain estää MIDIn salaamattomassa http://-yhteydessä.",
+    ja: "Web MIDIには、安全な接続（https://かlocalhost）が必要です。暗号化されていないhttp://では、ブラウザがMIDIを止めます。"
   },
   "Firefox stellt Web MIDI in diesem Fenster nicht bereit (z. B. Privates Fenster oder abgeschaltetes dom.webmidi.enabled). Öffne Lauscher in einem normalen Firefox-Fenster oder in Chrome/Edge.": {
     fr: "Firefox ne propose pas Web MIDI dans cette fenêtre (ex. navigation privée ou dom.webmidi.enabled désactivé). Ouvre Lauscher dans une fenêtre Firefox normale ou dans Chrome/Edge.",
@@ -1964,7 +2086,8 @@ registerColocatedPhrases({
     da: "Firefox giver ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
     no: "Firefox gir ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindu eller deaktivert dom.webmidi.enabled). Åpne Lauscher i et vanlig Firefox-vindu eller i Chrome/Edge.",
     el: "Ο Firefox δεν δίνει Web MIDI σε αυτό το παράθυρο (π.χ. ιδιωτική περιήγηση ή απενεργοποιημένο dom.webmidi.enabled). Άνοιξε τον Lauscher σε κανονικό παράθυρο του Firefox ή σε Chrome/Edge.",
-    fi: "Firefox ei anna Web MIDIä käyttöön tässä ikkunassa (esim. yksityinen selaus tai dom.webmidi.enabled pois käytöstä). Avaa Lauscher tavallisessa Firefox-ikkunassa tai Chromessa tai Edgessä."
+    fi: "Firefox ei anna Web MIDIä käyttöön tässä ikkunassa (esim. yksityinen selaus tai dom.webmidi.enabled pois käytöstä). Avaa Lauscher tavallisessa Firefox-ikkunassa tai Chromessa tai Edgessä.",
+    ja: "このFirefoxのウィンドウでは、Web MIDIを使えません（プライベートブラウジング中、またはdom.webmidi.enabledが無効など）。Firefoxの通常のウィンドウか、Chrome／EdgeでLauscherを開いてください。"
   },
   "Hören & Erkennen": {
     fr: "Écoute & reconnaissance",
@@ -1980,7 +2103,8 @@ registerColocatedPhrases({
     da: "Lytning og genkending",
     no: "Lytting og gjenkjenning",
     el: "Ακρόαση και αναγνώριση",
-    fi: "Kuuntelu ja tunnistus"
+    fi: "Kuuntelu ja tunnistus",
+    ja: "聴く・聴き分ける"
   },
   "Aktiv spielen (Keyboard / Bildschirm)": {
     fr: "Jeu actif (clavier / écran)",
@@ -1996,7 +2120,8 @@ registerColocatedPhrases({
     da: "Spil aktivt (keyboard / skærm)",
     no: "Spill aktivt (keyboard / skjerm)",
     el: "Ενεργό παίξιμο (keyboard / οθόνη)",
-    fi: "Oma soitto (koskettimet / näyttö)"
+    fi: "Oma soitto (koskettimet / näyttö)",
+    ja: "自分で弾く（キーボード／画面）"
   },
   "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
     fr: "Joue tes réponses directement sur ton clavier, ton piano numérique ou le clavier à l’écran.",
@@ -2012,7 +2137,8 @@ registerColocatedPhrases({
     da: "Spil dine svar direkte på keyboard, digitalpiano eller skærmklaviaturet.",
     no: "Spill svarene dine direkte på keyboard, digitalpiano eller skjermklaviaturet.",
     el: "Παίξε τις απαντήσεις σου απευθείας στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης.",
-    fi: "Soita vastauksesi suoraan kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla."
+    fi: "Soita vastauksesi suoraan kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla.",
+    ja: "キーボード、電子ピアノ、または画面の鍵盤で、答えを直接弾きます。"
   },
   "Spielen • Stufe 1": {
     fr: "Jeu • Niveau 1",
@@ -2028,7 +2154,8 @@ registerColocatedPhrases({
     no: "Spille • Nivå 1",
     nl: "Spelen • Niveau 1",
     el: "Παίξιμο • Επίπεδο 1",
-    fi: "Soitto • Taso 1"
+    fi: "Soitto • Taso 1",
+    ja: "弾く • レベル1"
   },
   "Spielen • Stufe 2": {
     fr: "Jeu • Niveau 2",
@@ -2044,7 +2171,8 @@ registerColocatedPhrases({
     no: "Spille • Nivå 2",
     nl: "Spelen • Niveau 2",
     el: "Παίξιμο • Επίπεδο 2",
-    fi: "Soitto • Taso 2"
+    fi: "Soitto • Taso 2",
+    ja: "弾く • レベル2"
   },
   "Spielen • Stufe 3": {
     fr: "Jeu • Niveau 3",
@@ -2060,7 +2188,8 @@ registerColocatedPhrases({
     no: "Spille • Nivå 3",
     nl: "Spelen • Niveau 3",
     el: "Παίξιμο • Επίπεδο 3",
-    fi: "Soitto • Taso 3"
+    fi: "Soitto • Taso 3",
+    ja: "弾く • レベル3"
   },
   "Spielen • Stufe 4": {
     fr: "Jeu • Niveau 4",
@@ -2076,7 +2205,8 @@ registerColocatedPhrases({
     no: "Spille • Nivå 4",
     nl: "Spelen • Niveau 4",
     el: "Παίξιμο • Επίπεδο 4",
-    fi: "Soitto • Taso 4"
+    fi: "Soitto • Taso 4",
+    ja: "弾く • レベル4"
   },
   "Intervalle spielen • Grundlagen": {
     fr: "Jouer les intervalles • Bases",
@@ -2092,7 +2222,8 @@ registerColocatedPhrases({
     no: "Spille intervaller • Grunnlag",
     nl: "Intervallen spelen • Basis",
     el: "Παίξε διαστήματα • Βάσεις",
-    fi: "Soita intervalleja • Perusteet"
+    fi: "Soita intervalleja • Perusteet",
+    ja: "音程を弾く • 基礎"
   },
   "Prime, Terzen, Quarte, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur": {
     fr: "Unisson, tierces, quarte, quinte et octave ascendants au clavier ou à l’écran",
@@ -2108,7 +2239,8 @@ registerColocatedPhrases({
     no: "Prim, terser, kvart, kvint & oktav oppover på keyboardet eller skjermklaviaturet",
     nl: "Prime, tertsen, kwart, kwint & octaaf omhoog op het keyboard of het schermklavier",
     el: "Ταυτοφωνία, τρίτες, τετάρτη, πέμπτη και οκτάβα προς τα πάνω, στο keyboard ή στα πλήκτρα της οθόνης",
-    fi: "Priimi, terssit, kvartti, kvintti ja oktaavi nousevina kosketinsoittimella tai näytön koskettimilla"
+    fi: "Priimi, terssit, kvartti, kvintti ja oktaavi nousevina kosketinsoittimella tai näytön koskettimilla",
+    ja: "1度、3度、4度、5度、オクターブの上行を、キーボードか画面の鍵盤で"
   },
   "Intervalle spielen • Alle Oktav-Intervalle": {
     fr: "Jouer les intervalles • Toute l’octave",
@@ -2124,7 +2256,8 @@ registerColocatedPhrases({
     no: "Spille intervaller • Alle opp til oktaven",
     nl: "Intervallen spelen • Alle tot het octaaf",
     el: "Παίξε διαστήματα • Όλα έως την οκτάβα",
-    fi: "Soita intervalleja • Kaikki oktaavin intervallit"
+    fi: "Soita intervalleja • Kaikki oktaavin intervallit",
+    ja: "音程を弾く • オクターブ内の全音程"
   },
   "Alle 12 Intervalle bis zur Oktave aufwärts & abwärts gemischt spielen": {
     fr: "Jouer les 12 intervalles jusqu’à l’octave en directions montante et descendante mélangées",
@@ -2140,7 +2273,8 @@ registerColocatedPhrases({
     no: "Spill alle 12 intervaller opp til oktaven, oppover og nedover om hverandre",
     nl: "Speel alle 12 intervallen tot en met het octaaf, stijgend en dalend door elkaar",
     el: "Παίξε και τα 12 διαστήματα έως την οκτάβα, ανιόντα και κατιόντα ανάμεικτα",
-    fi: "Soita kaikki 12 intervallia oktaaviin asti, nousevat ja laskevat sekaisin"
+    fi: "Soita kaikki 12 intervallia oktaaviin asti, nousevat ja laskevat sekaisin",
+    ja: "オクターブまでの12の音程すべてを、上行と下行を混ぜて弾く"
   },
   "Intervalle spielen • Profi (inkl. Nonen)": {
     fr: "Jouer les intervalles • Pro (avec neuvièmes)",
@@ -2156,7 +2290,8 @@ registerColocatedPhrases({
     no: "Spille intervaller • Proff (inkl. noner)",
     nl: "Intervallen spelen • Pro (incl. nonen)",
     el: "Παίξε διαστήματα • Για προχωρημένους (με ενάτες)",
-    fi: "Soita intervalleja • Ammattilainen (myös noonit)"
+    fi: "Soita intervalleja • Ammattilainen (myös noonit)",
+    ja: "音程を弾く • 上級（9度を含む）"
   },
   "Alle Intervalle inkl. Tritonus, kl. & gr. None in gemischten Richtungen": {
     fr: "Tous les intervalles dont triton, 9e mineure et majeure en directions mélangées",
@@ -2172,7 +2307,8 @@ registerColocatedPhrases({
     no: "Alle intervaller inkl. tritonus, liten & stor none i blandede retninger",
     nl: "Alle intervallen incl. tritonus, kl. & gr. none in wisselende richtingen",
     el: "Όλα τα διαστήματα μαζί με τρίτονο, μικρή και μεγάλη ενάτη, σε ανάμεικτες κατευθύνσεις",
-    fi: "Kaikki intervallit, myös tritonus sekä pieni ja suuri nooni, vaihtelevin suunnin"
+    fi: "Kaikki intervallit, myös tritonus sekä pieni ja suuri nooni, vaihtelevin suunnin",
+    ja: "トライトーン、短9度、長9度を含むすべての音程を、向きを混ぜて"
   },
   "Akkorde greifen • Dur & Moll": {
     fr: "Jouer les accords • Majeur & mineur",
@@ -2188,7 +2324,8 @@ registerColocatedPhrases({
     no: "Spille akkorder • Dur & moll",
     nl: "Akkoorden spelen • Majeur & mineur",
     el: "Παίξε συγχορδίες • Μείζονα και ελάσσονα",
-    fi: "Soita sointuja • Duuri ja molli"
+    fi: "Soita sointuja • Duuri ja molli",
+    ja: "コードを弾く • メジャーとマイナー"
   },
   "Dur- und Moll-Dreiklänge direkt auf dem Keyboard oder der Bildschirm-Klaviatur greifen": {
     fr: "Plaque des triades majeures et mineures au clavier ou à l’écran",
@@ -2204,7 +2341,8 @@ registerColocatedPhrases({
     no: "Spill dur- og molltreklanger direkte på keyboardet eller skjermklaviaturet",
     nl: "Speel majeur- en mineurdrieklanken direct op het keyboard of het schermklavier",
     el: "Παίξε μείζονες και ελάσσονες τρίφωνες στο keyboard ή στα πλήκτρα της οθόνης",
-    fi: "Soita duuri- ja mollikolmisointuja suoraan kosketinsoittimella tai näytön koskettimilla"
+    fi: "Soita duuri- ja mollikolmisointuja suoraan kosketinsoittimella tai näytön koskettimilla",
+    ja: "長三和音と短三和音を、キーボードか画面の鍵盤で弾く"
   },
   "Akkorde greifen • Alle Dreiklänge": {
     fr: "Jouer les accords • Toutes les triades",
@@ -2220,7 +2358,8 @@ registerColocatedPhrases({
     no: "Spille akkorder • Alle treklanger",
     nl: "Akkoorden spelen • Alle drieklanken",
     el: "Παίξε συγχορδίες • Όλες οι τρίφωνες",
-    fi: "Soita sointuja • Kaikki kolmisoinnut"
+    fi: "Soita sointuja • Kaikki kolmisoinnut",
+    ja: "コードを弾く • すべての三和音"
   },
   "Dur, Moll, vermindert & übermäßig in allen Tonarten greifen": {
     fr: "Majeur, mineur, diminué et augmenté dans toutes les tonalités",
@@ -2236,7 +2375,8 @@ registerColocatedPhrases({
     no: "Spill dur, moll, forminsket & forstørret i alle tonearter",
     nl: "Speel majeur, mineur, verminderd & overmatig in alle toonsoorten",
     el: "Παίξε μείζονα, ελάσσονα, ελαττωμένη και αυξημένη σε όλες τις τονικότητες",
-    fi: "Soita duuri-, molli-, vähennettyjä ja ylinousevia kolmisointuja kaikissa sävellajeissa"
+    fi: "Soita duuri-, molli-, vähennettyjä ja ylinousevia kolmisointuja kaikissa sävellajeissa",
+    ja: "メジャー、マイナー、ディミニッシュ、オーグメントを、すべての調で弾く"
   },
   "Akkorde greifen • Umkehrungen": {
     fr: "Jouer les accords • Renversements",
@@ -2252,7 +2392,8 @@ registerColocatedPhrases({
     no: "Spille akkorder • Omvendinger",
     nl: "Akkoorden spelen • Omkeringen",
     el: "Παίξε συγχορδίες • Αναστροφές",
-    fi: "Soita sointuja • Käännökset"
+    fi: "Soita sointuja • Käännökset",
+    ja: "コードを弾く • 転回形"
   },
   "Dreiklänge in Grundstellung, 1. und 2. Umkehrung mit Basston-Prüfung": {
     fr: "Triades à l’état fondamental, 1er et 2e renversement avec contrôle de la basse",
@@ -2268,7 +2409,8 @@ registerColocatedPhrases({
     no: "Treklanger i grunnstilling, 1. og 2. omvending med sjekk av basstonen",
     nl: "Drieklanken in grondligging, 1e en 2e omkering met controle van de bastoon",
     el: "Τρίφωνες σε ευθεία κατάσταση, 1η και 2η αναστροφή, με έλεγχο της νότας του μπάσου",
-    fi: "Kolmisoinnut perusmuodossa, 1. ja 2. käännöksessä; bassosävel tarkistetaan"
+    fi: "Kolmisoinnut perusmuodossa, 1. ja 2. käännöksessä; bassosävel tarkistetaan",
+    ja: "三和音の基本形、第1転回形、第2転回形。バス音も確かめます"
   },
   "Akkorde greifen • Vierklänge (Sept)": {
     fr: "Jouer les accords • Accords de 7e",
@@ -2284,7 +2426,8 @@ registerColocatedPhrases({
     no: "Spille akkorder • Firklanger (septim)",
     nl: "Akkoorden spelen • Vierklanken (septiem)",
     el: "Παίξε συγχορδίες • Με εβδόμη",
-    fi: "Soita sointuja • Septimisoinnut"
+    fi: "Soita sointuja • Septimisoinnut",
+    ja: "コードを弾く • 七の和音"
   },
   "Maj7, Dominant-Sept, Moll-7 & Halbvermindert-7 sicher greifen": {
     fr: "Plaque avec assurance Maj7, 7e de dominante, m7 et demi-diminué 7",
@@ -2300,7 +2443,8 @@ registerColocatedPhrases({
     no: "Spill maj7, dominantseptim, moll-7 & halvforminsket 7 med trygg hånd",
     nl: "Speel maj7, dominant 7, mineur 7 & halfverminderd 7 met vaste hand",
     el: "Παίξε με σιγουριά maj7, δεσπόζουσα με εβδόμη, m7 και ημιελαττωμένη",
-    fi: "Soita varmasti maj7-, dominanttiseptimi-, molliseptimi- ja puolivähennettyjä sointuja"
+    fi: "Soita varmasti maj7-, dominanttiseptimi-, molliseptimi- ja puolivähennettyjä sointuja",
+    ja: "メジャーセブンス、セブンス、マイナーセブンス、ハーフディミニッシュを確実に弾く"
   },
   "Tonleitern spielen • Dur & Moll": {
     fr: "Jouer les gammes • Majeur & mineur",
@@ -2316,7 +2460,8 @@ registerColocatedPhrases({
     no: "Spille skalaer • Dur & moll",
     nl: "Toonladders spelen • Majeur & mineur",
     el: "Παίξε κλίμακες • Μείζονα και ελάσσονα",
-    fi: "Soita asteikkoja • Duuri ja molli"
+    fi: "Soita asteikkoja • Duuri ja molli",
+    ja: "音階を弾く • 長調と短調"
   },
   "Dur- und natürliche Moll-Tonleitern komplett aufwärts durchspielen (anteilige Wertung)": {
     fr: "Joue les gammes majeures et mineures naturelles en entier (notation par degré)",
@@ -2332,7 +2477,8 @@ registerColocatedPhrases({
     no: "Spill dur- og naturlige mollskalaer hele veien oppover (delvis poeng)",
     nl: "Speel majeur- en natuurlijke mineurtoonladders helemaal omhoog (gedeeltelijke score)",
     el: "Παίξε ολόκληρες μείζονες και φυσικές ελάσσονες κλίμακες προς τα πάνω (μετρά κάθε νότα)",
-    fi: "Soita duuri- ja luonnolliset molliasteikot kokonaan ylöspäin (myös osittain oikea tuo pisteitä)"
+    fi: "Soita duuri- ja luonnolliset molliasteikot kokonaan ylöspäin (myös osittain oikea tuo pisteitä)",
+    ja: "長音階と自然短音階を、上へ最後まで弾く（部分点あり）"
   },
   "Modi spielen • Alle 7 Kirchentonarten": {
     fr: "Jouer les modes • Les 7 modes",
@@ -2348,7 +2494,8 @@ registerColocatedPhrases({
     no: "Spille modi • Alle 7 kirketonearter",
     nl: "Modi spelen • Alle 7 kerktoonladders",
     el: "Παίξε τρόπους • Και οι 7 τρόποι",
-    fi: "Soita moodeja • Kaikki 7 moodia"
+    fi: "Soita moodeja • Kaikki 7 moodia",
+    ja: "モードを弾く • 7つの教会旋法"
   },
   "Ionisch bis Lokrisch aufwärts durchspielen mit stufengenauer Fehler-Rückschau": {
     fr: "D’ionien à locrien en montant, avec bilan précis de chaque degré",
@@ -2364,7 +2511,8 @@ registerColocatedPhrases({
     no: "Spill fra jonisk til lokrisk oppover, med feilgjennomgang trinn for trinn",
     nl: "Speel van ionisch tot locrisch omhoog, met een foutenoverzicht per trap",
     el: "Από τον ιωνικό ως τον λόκριο προς τα πάνω, με ανασκόπηση λαθών για κάθε βαθμίδα",
-    fi: "Soita moodit joonisesta lokriseen ylöspäin; virheet näytetään jälkikäteen aste asteelta"
+    fi: "Soita moodit joonisesta lokriseen ylöspäin; virheet näytetään jälkikäteen aste asteelta",
+    ja: "イオニアからロクリアまでを上へ弾く。1音ごとに振り返れます"
   },
   "Skalen spielen • Erweitert (+ Pent./Harm.)": {
     fr: "Jouer les gammes • Étendu (+ pent./harm.)",
@@ -2380,7 +2528,8 @@ registerColocatedPhrases({
     no: "Spille skalaer • Utvidet (+ pent./harm.)",
     nl: "Toonladders spelen • Uitgebreid (+ pent./harm.)",
     el: "Παίξε κλίμακες • Εκτεταμένα (+ πεντ./αρμ.)",
-    fi: "Soita asteikkoja • Laajennettu (+ pent./harm.)"
+    fi: "Soita asteikkoja • Laajennettu (+ pent./harm.)",
+    ja: "音階を弾く • 拡張（＋ペンタトニック・和声短音階）"
   },
   "Alle Kirchentonarten plus Pentatonik, Harmonisch & Melodisch Moll durchspielen": {
     fr: "Tous les modes plus pentatonique, mineur harmonique et mélodique en entier",
@@ -2396,7 +2545,8 @@ registerColocatedPhrases({
     no: "Spill alle kirketonearter samt pentatonikk, harmonisk & melodisk moll",
     nl: "Speel alle kerktoonladders plus pentatonisch, harmonisch & melodisch mineur",
     el: "Όλοι οι τρόποι και επιπλέον πεντατονική, αρμονική και μελωδική ελάσσονα",
-    fi: "Soita kaikki moodit sekä pentatoninen, harmoninen ja melodinen molli"
+    fi: "Soita kaikki moodit sekä pentatoninen, harmoninen ja melodinen molli",
+    ja: "すべての教会旋法に加えて、ペンタトニック、和声短音階、旋律短音階を弾く"
   },
   "Antwort prüfen": {
     fr: "Vérifier",
@@ -2412,7 +2562,8 @@ registerColocatedPhrases({
     da: "Tjek svar",
     no: "Sjekk svar",
     el: "Έλεγχος απάντησης",
-    fi: "Tarkista vastaus"
+    fi: "Tarkista vastaus",
+    ja: "答えを確認"
   },
   "GEWÄHLTE TÖNE {n}/{total}": {
     fr: "NOTES CHOISIES {n}/{total}",
@@ -2428,7 +2579,8 @@ registerColocatedPhrases({
     da: "VALGTE TONER {n}/{total}",
     no: "VALGTE TONER {n}/{total}",
     el: "ΕΠΙΛΕΓΜΕΝΕΣ ΝΟΤΕΣ {n}/{total}",
-    fi: "VALITUT SÄVELET {n}/{total}"
+    fi: "VALITUT SÄVELET {n}/{total}",
+    ja: "選んだ音{n}/{total}"
   },
   "Tippe auf „Antwort prüfen“, sobald dein Akkord steht.": {
     fr: "Appuie sur « Vérifier » dès que ton accord est prêt.",
@@ -2444,7 +2596,8 @@ registerColocatedPhrases({
     da: "Tryk på »Tjek svar« så snart din akkord er klar.",
     no: "Trykk på «Sjekk svar» så snart akkorden din er klar.",
     el: "Πάτησε «Έλεγχος απάντησης» όταν είναι έτοιμη η συγχορδία σου.",
-    fi: "Napauta ”Tarkista vastaus”, kun sointusi on valmis."
+    fi: "Napauta ”Tarkista vastaus”, kun sointusi on valmis.",
+    ja: "コードができたら、「答えを確認」をタップしてください。"
   },
   "GEGRIFFENE TÖNE {n}/{total}": {
     fr: "NOTES TENUES {n}/{total}",
@@ -2460,7 +2613,8 @@ registerColocatedPhrases({
     da: "HOLDTE TONER {n}/{total}",
     no: "HOLDTE TONER {n}/{total}",
     el: "ΝΟΤΕΣ ΠΟΥ ΚΡΑΤΑΣ {n}/{total}",
-    fi: "PAINETUT SÄVELET {n}/{total}"
+    fi: "PAINETUT SÄVELET {n}/{total}",
+    ja: "押さえている音{n}/{total}"
   },
   "Ziel": {
     fr: "Cible",
@@ -2476,7 +2630,8 @@ registerColocatedPhrases({
     da: "Mål",
     no: "Mål",
     el: "Στόχος",
-    fi: "Tavoite"
+    fi: "Tavoite",
+    ja: "目標"
   },
   "Spiele die Tonleiter einfach weiter bis zum Schluss!": {
     fr: "Continue simplement la gamme jusqu’à la fin !",
@@ -2492,7 +2647,8 @@ registerColocatedPhrases({
     da: "Fortsæt kun at spille skalaen helt til slutningen!",
     no: "Fortsett bare å spille skalaen helt til slutten!",
     el: "Παίξε την υπόλοιπη κλίμακα ως το τέλος!",
-    fi: "Soita loputkin asteikosta loppuun asti!"
+    fi: "Soita loputkin asteikosta loppuun asti!",
+    ja: "残りの音階も、最後まで弾きましょう！"
   },
   "Richtiger Ton, aber {dir}": {
     fr: "Bonne note, mais {dir}",
@@ -2508,7 +2664,8 @@ registerColocatedPhrases({
     da: "Rigtig tone, men {dir}",
     no: "Riktig tone, men {dir}",
     el: "Σωστή νότα, αλλά {dir}",
-    fi: "Oikea sävel, mutta {dir}"
+    fi: "Oikea sävel, mutta {dir}",
+    ja: "音名は正解ですが、{dir}"
   },
   "Basston musste {bass} sein": {
     fr: "La basse devait être {bass}",
@@ -2524,7 +2681,8 @@ registerColocatedPhrases({
     da: "Bastonen måtte være {bass}",
     no: "Basstonen måtte være {bass}",
     el: "Η νότα του μπάσου έπρεπε να είναι {bass}",
-    fi: "Bassosävelen piti olla {bass}"
+    fi: "Bassosävelen piti olla {bass}",
+    ja: "バス音は{bass}でした"
   },
   "Töne": {
     fr: "Notes",
@@ -2540,7 +2698,8 @@ registerColocatedPhrases({
     da: "Toner",
     no: "Toner",
     el: "Νότες",
-    fi: "Sävelet"
+    fi: "Sävelet",
+    ja: "音"
   },
   "Ton {n}: {got} statt {exp}": {
     fr: "Note {n} : {got} au lieu de {exp}",
@@ -2556,7 +2715,8 @@ registerColocatedPhrases({
     da: "Tone {n}: {got} i stedet for {exp}",
     no: "Tone {n}: {got} i stedet for {exp}",
     el: "Νότα {n}: {got} αντί για {exp}",
-    fi: "Sävel {n}: {got}, piti olla {exp}"
+    fi: "Sävel {n}: {got}, piti olla {exp}",
+    ja: "{n}音目：{exp}のところ{got}"
   },
   "TONLEITER ERFASST": {
     fr: "GAMME ENREGISTRÉE",
@@ -2572,7 +2732,8 @@ registerColocatedPhrases({
     da: "SKALA REGISTRERET",
     no: "SKALA REGISTRERT",
     el: "Η ΚΛΙΜΑΚΑ ΚΑΤΑΓΡΑΦΗΚΕ",
-    fi: "ASTEIKKO KIRJATTU"
+    fi: "ASTEIKKO KIRJATTU",
+    ja: "音階を記録しました"
   },
   "{ok}/{tot} TÖNE RICHTIG": {
     fr: "{ok}/{tot} NOTES JUSTES",
@@ -2588,7 +2749,8 @@ registerColocatedPhrases({
     da: "{ok}/{tot} TONER RIGTIGE",
     no: "{ok}/{tot} TONER RIKTIGE",
     el: "{ok}/{tot} ΝΟΤΕΣ ΣΩΣΤΕΣ",
-    fi: "{ok}/{tot} SÄVELTÄ OIKEIN"
+    fi: "{ok}/{tot} SÄVELTÄ OIKEIN",
+    ja: "{ok}/{tot}音 正解"
   },
   "Dein Spiel:": {
     fr: "Ton jeu :",
@@ -2604,7 +2766,8 @@ registerColocatedPhrases({
     da: "Dit spil:",
     no: "Ditt spill:",
     el: "Το παίξιμό σου:",
-    fi: "Soittosi:"
+    fi: "Soittosi:",
+    ja: "自分の演奏："
   },
   "Mein Spiel": {
     fr: "Mon jeu",
@@ -2620,7 +2783,8 @@ registerColocatedPhrases({
     da: "Mit spil",
     no: "Mitt spill",
     el: "Το παίξιμό μου",
-    fi: "Oma soittoni"
+    fi: "Oma soittoni",
+    ja: "自分の演奏"
   },
   "Klaviersystem mit beiden Schlüsseln gleichzeitig: von Einzelnoten über zweihändige Zweiklänge bis zu Akkorden auf beide Hände verteilt.": {
     fr: "Système piano avec les deux clés à la fois : des notes seules aux intervalles à deux mains jusqu’aux accords répartis sur les deux mains.",
@@ -2636,7 +2800,8 @@ registerColocatedPhrases({
     da: "Pianosystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
     no: "Pianosystem med begge nøklene samtidig: fra enkeltoner via tohendige toklanger til akkorder fordelt på begge hender.",
     el: "Διπλό πεντάγραμμο πιάνου με τα δύο κλειδιά μαζί: από μεμονωμένες νότες ως διφωνίες με δύο χέρια και συγχορδίες μοιρασμένες στα δύο χέρια.",
-    fi: "Pianon kaksoisviivasto, molemmat avaimet yhtä aikaa: yksittäisistä nuoteista kahden käden kaksisoinnuiksi ja molemmille käsille jaetuiksi soinnuiksi."
+    fi: "Pianon kaksoisviivasto, molemmat avaimet yhtä aikaa: yksittäisistä nuoteista kahden käden kaksisoinnuiksi ja molemmille käsille jaetuiksi soinnuiksi.",
+    ja: "2つの音部記号を同時に使うピアノの大譜表。単音から、両手の重音、両手に分かれたコードまで。"
   },
   "Stufe 1: Einzelnoten (Stammtöne)": {
     fr: "Niveau 1 : Notes seules (naturelles)",
@@ -2652,7 +2817,8 @@ registerColocatedPhrases({
     da: "Niveau 1: Enkeltoner (stamtoner)",
     no: "Nivå 1: Enkeltoner (stamtoner)",
     el: "Επίπεδο 1: Μεμονωμένες νότες (φυσικές)",
-    fi: "Taso 1: Yksittäiset nuotit (ilman etumerkkejä)"
+    fi: "Taso 1: Yksittäiset nuotit (ilman etumerkkejä)",
+    ja: "レベル1：単音（♯・♭なし）"
   },
   "Violin- & Bassschlüssel abwechselnd im 5-Linien-System": {
     fr: "Clé de sol et clé de fa en alternance sur les 5 lignes",
@@ -2668,7 +2834,8 @@ registerColocatedPhrases({
     da: "Violin- & F-nøgle vekselvis i 5-linjerssystemet",
     no: "Fiolin- & bassnøkkel vekselvis i 5-linjerssystemet",
     el: "Κλειδί του σολ και του φα εναλλάξ, στις 5 γραμμές",
-    fi: "G- ja F-avain vuorotellen 5 viivalla"
+    fi: "G- ja F-avain vuorotellen 5 viivalla",
+    ja: "五線の中で、ト音記号とヘ音記号を交互に"
   },
   "Stufe 2: Einzelnoten erweitert": {
     fr: "Niveau 2 : Notes seules étendues",
@@ -2684,7 +2851,8 @@ registerColocatedPhrases({
     da: "Niveau 2: Enkeltoner udvidet",
     no: "Nivå 2: Enkeltoner utvidet",
     el: "Επίπεδο 2: Μεμονωμένες νότες, εκτεταμένα",
-    fi: "Taso 2: Laajennetut yksittäiset nuotit"
+    fi: "Taso 2: Laajennetut yksittäiset nuotit",
+    ja: "レベル2：広い音域の単音"
   },
   "Beide Schlüssel mit ±2 Hilfslinien & Versetzungszeichen": {
     fr: "Les deux clés avec ±2 lignes supplémentaires et altérations",
@@ -2700,7 +2868,8 @@ registerColocatedPhrases({
     da: "Begge nøgler med ±2 hjælpelinjer & tilfældige fortegn",
     no: "Begge nøkler med ±2 hjelpelinjer & tilfeldige fortegn",
     el: "Και τα δύο κλειδιά με ±2 βοηθητικές και αλλοιώσεις",
-    fi: "Molemmat avaimet, ±2 apuviivaa ja etumerkit"
+    fi: "Molemmat avaimet, ±2 apuviivaa ja etumerkit",
+    ja: "両方の音部記号、加線は上下2本まで、臨時記号も"
   },
   "Stufe 3: Zweihändige Zweiklänge": {
     fr: "Niveau 3 : Intervalles à deux mains",
@@ -2716,7 +2885,8 @@ registerColocatedPhrases({
     da: "Niveau 3: Tohånds toklange",
     no: "Nivå 3: Tohendige toklanger",
     el: "Επίπεδο 3: Διφωνίες με δύο χέρια",
-    fi: "Taso 3: Kahden käden kaksisoinnut"
+    fi: "Taso 3: Kahden käden kaksisoinnut",
+    ja: "レベル3：両手の重音"
   },
   "Je 1 Note links (Bass) und rechts (Violin) gleichzeitig": {
     fr: "1 note à gauche (fa) et 1 note à droite (sol) en même temps",
@@ -2732,7 +2902,8 @@ registerColocatedPhrases({
     da: "1 node venstre (bas) og 1 højre (violin) samtidig",
     no: "1 note venstre (bass) og 1 høyre (fiolin) samtidig",
     el: "1 νότα στο μπάσο (αριστερό) και 1 στο κλειδί του σολ (δεξί) μαζί",
-    fi: "1 nuotti F-avaimella (VK) ja 1 G-avaimella (OK) yhtä aikaa"
+    fi: "1 nuotti F-avaimella (VK) ja 1 G-avaimella (OK) yhtä aikaa",
+    ja: "ヘ音（左手）1音とト音（右手）1音を同時に"
   },
   "Stufe 4: Akkorde im Doppelsystem": {
     fr: "Niveau 4 : Accords sur double portée",
@@ -2748,7 +2919,8 @@ registerColocatedPhrases({
     da: "Niveau 4: Akkorder i dobbeltsystem",
     no: "Nivå 4: Akkorder i dobbeltsystem",
     el: "Επίπεδο 4: Συγχορδίες στο διπλό πεντάγραμμο",
-    fi: "Taso 4: Soinnut kaksoisviivastolla"
+    fi: "Taso 4: Soinnut kaksoisviivastolla",
+    ja: "レベル4：大譜表のコード"
   },
   "3–4 Töne: Basston links + Dreiklang/Voicing über beide Hände": {
     fr: "3–4 notes : basse à gauche + triade/voicing sur les deux mains",
@@ -2764,7 +2936,8 @@ registerColocatedPhrases({
     da: "3–4 toner: bastone venstre + treklang/voicing over begge hænder",
     no: "3–4 toner: basstone venstre + treklang/voicing over begge hender",
     el: "3–4 νότες: μπάσο αριστερά + τρίφωνη ή voicing στα δύο χέρια",
-    fi: "3–4 säveltä: bassosävel vasemmalla + kolmisointu tai hajotus molemmille käsille"
+    fi: "3–4 säveltä: bassosävel vasemmalla + kolmisointu tai hajotus molemmille käsille",
+    ja: "3〜4音：左手のバス音と、両手に広がる三和音"
   },
   "Stufe 5: Meisterstufe Blattspiel": {
     fr: "Niveau 5 : Maîtrise du déchiffrage",
@@ -2780,7 +2953,8 @@ registerColocatedPhrases({
     da: "Niveau 5: Mestertrin bladspil",
     no: "Nivå 5: Mestertrinn bladspill",
     el: "Επίπεδο 5: Μαεστρία στην πρώτη ανάγνωση",
-    fi: "Taso 5: Nuotinluvun mestari"
+    fi: "Taso 5: Nuotinluvun mestari",
+    ja: "レベル5：初見読譜の達人"
   },
   "Gemischte Zweiklänge, Dreiklänge & Septakkorde in beiden Systemen": {
     fr: "Intervalles, triades et accords de 7e mélangés sur les deux portées",
@@ -2796,7 +2970,8 @@ registerColocatedPhrases({
     da: "Blandede toklange, treklange & septimakkorder i begge systemer",
     no: "Blandede toklanger, treklanger & septimakkorder i begge systemer",
     el: "Ανάμεικτες διφωνίες, τρίφωνες και voicings με εβδόμη στα δύο πεντάγραμμα",
-    fi: "Kaksisointuja, kolmisointuja ja septimihajotuksia sekaisin molemmilla viivastoilla"
+    fi: "Kaksisointuja, kolmisointuja ja septimihajotuksia sekaisin molemmilla viivastoilla",
+    ja: "重音、三和音、七の和音を、両方の五線で混ぜて"
   },
   "Beide Systeme links auf deinem Keyboard greifen:": {
     fr: "Joue les deux portées à gauche sur ton clavier :",
@@ -2812,7 +2987,8 @@ registerColocatedPhrases({
     da: "Tag begge systemer til venstre på dit keyboard:",
     no: "Ta begge systemene til venstre på keyboardet ditt:",
     el: "Παίξε στο keyboard σου και τα δύο πεντάγραμμα που βλέπεις αριστερά:",
-    fi: "Soita kosketinsoittimella vasemmalla olevat molemmat viivastot:"
+    fi: "Soita kosketinsoittimella vasemmalla olevat molemmat viivastot:",
+    ja: "左の両方の五線を、キーボードで弾いてください："
   },
   "Alle Töne links auf der Klaviatur antippen:": {
     fr: "Appuie sur toutes les notes à gauche sur le clavier :",
@@ -2828,7 +3004,8 @@ registerColocatedPhrases({
     da: "Tryk på alle toner til venstre på klaviaturet:",
     no: "Trykk på alle tonene til venstre på klaviaturet:",
     el: "Πάτησε στα πλήκτρα όλες τις νότες που βλέπεις αριστερά:",
-    fi: "Napauta koskettimilta kaikki vasemmalla näkyvät nuotit:"
+    fi: "Napauta koskettimilta kaikki vasemmalla näkyvät nuotit:",
+    ja: "左の音をすべて、鍵盤でタップしてください："
   },
   "Einzelnoten • 5 Linien": {
     fr: "Notes seules • 5 lignes",
@@ -2844,7 +3021,8 @@ registerColocatedPhrases({
     da: "Enkeltnoter • 5 linjer",
     no: "Enkeltnoter • 5 linjer",
     el: "Μεμονωμένες νότες • 5 γραμμές",
-    fi: "Yksittäiset nuotit • 5 viivaa"
+    fi: "Yksittäiset nuotit • 5 viivaa",
+    ja: "単音 • 五線の中"
   },
   "Einzelnoten • ±2 Hilfsl. + ♯/♭": {
     fr: "Notes seules • ±2 lignes + ♯/♭",
@@ -2860,7 +3038,8 @@ registerColocatedPhrases({
     da: "Enkeltnoter • ±2 hjælpel. + ♯/♭",
     no: "Enkeltnoter • ±2 hjelpel. + ♯/♭",
     el: "Μεμονωμένες νότες • ±2 βοηθ. + ♯/♭",
-    fi: "Yksittäiset nuotit • ±2 apuv. + ♯/♭"
+    fi: "Yksittäiset nuotit • ±2 apuv. + ♯/♭",
+    ja: "単音 • 加線±2本＋♯/♭"
   },
   "Zweihändig • Zweiklänge": {
     fr: "Deux mains • Intervalles",
@@ -2876,7 +3055,8 @@ registerColocatedPhrases({
     da: "To hænder • Toklange",
     no: "To hender • Toklanger",
     el: "Δύο χέρια • Διφωνίες",
-    fi: "Kaksi kättä • Kaksisoinnut"
+    fi: "Kaksi kättä • Kaksisoinnut",
+    ja: "両手 • 重音"
   },
   "Akkorde • Beide Hände": {
     fr: "Accords • Deux mains",
@@ -2892,7 +3072,8 @@ registerColocatedPhrases({
     da: "Akkorder • Begge hænder",
     no: "Akkorder • Begge hender",
     el: "Συγχορδίες • Και τα δύο χέρια",
-    fi: "Soinnut • Molemmat kädet"
+    fi: "Soinnut • Molemmat kädet",
+    ja: "コード • 両手"
   },
   "Meisterstufe Blattspiel": {
     fr: "Maîtrise déchiffrage",
@@ -2908,7 +3089,8 @@ registerColocatedPhrases({
     da: "Mesterniveau bladlæsning",
     no: "Mesternivå bladlesing",
     el: "Μαεστρία στην πρώτη ανάγνωση",
-    fi: "Nuotinluvun mestari"
+    fi: "Nuotinluvun mestari",
+    ja: "初見読譜の達人"
   },
   "2 Hände (Violin + Bass)": {
     fr: "2 mains (sol + fa)",
@@ -2924,7 +3106,8 @@ registerColocatedPhrases({
     da: "2 hænder (G- + F-nøgle)",
     no: "2 hender (G- + F-nøkkel)",
     el: "2 χέρια (σολ + φα)",
-    fi: "2 kättä (G- + F-avain)"
+    fi: "2 kättä (G- + F-avain)",
+    ja: "両手（ト音＋ヘ音）"
   },
   "Klaviatur zeigen": {
     fr: "Afficher le clavier",
@@ -2940,7 +3123,8 @@ registerColocatedPhrases({
     da: "Vis klaviatur",
     no: "Vis klaviatur",
     el: "Εμφάνιση πλήκτρων",
-    fi: "Näytä koskettimet"
+    fi: "Näytä koskettimet",
+    ja: "鍵盤を表示"
   },
   "Klaviatur ausblenden": {
     fr: "Masquer le clavier",
@@ -2956,7 +3140,8 @@ registerColocatedPhrases({
     da: "Skjul klaviatur",
     no: "Skjul klaviatur",
     el: "Απόκρυψη πλήκτρων",
-    fi: "Piilota koskettimet"
+    fi: "Piilota koskettimet",
+    ja: "鍵盤を隠す"
   },
   "SAUBER GEGRIFFEN!": {
     fr: "BIEN PLAQUÉ !",
@@ -2972,7 +3157,8 @@ registerColocatedPhrases({
     da: "RENT SPILLET!",
     no: "RENT SPILT!",
     el: "ΚΑΘΑΡΟ ΠΑΙΞΙΜΟ!",
-    fi: "PUHTAASTI SOITETTU!"
+    fi: "PUHTAASTI SOITETTU!",
+    ja: "きれいに弾けました！"
   },
   "Halte alle Töne in beiden Systemen gleichzeitig gedrückt!": {
     fr: "Maintiens ensemble toutes les notes des deux portées !",
@@ -2988,7 +3174,8 @@ registerColocatedPhrases({
     da: "Hold alle toner i begge nodesystemer nede samtidig!",
     no: "Hold alle tonene i begge notesystemene nede samtidig!",
     el: "Κράτα μαζί όλες τις νότες και στα δύο πεντάγραμμα!",
-    fi: "Pidä molempien viivastojen kaikki sävelet pohjassa yhtä aikaa!"
+    fi: "Pidä molempien viivastojen kaikki sävelet pohjassa yhtä aikaa!",
+    ja: "両方の五線の音を、すべて同時に押さえましょう！"
   },
   "Keyboard": {
     fr: "Clavier",
@@ -3004,7 +3191,8 @@ registerColocatedPhrases({
     da: "Keyboard",
     no: "Keyboard",
     el: "Keyboard",
-    fi: "Koskettimet"
+    fi: "Koskettimet",
+    ja: "キーボード"
   },
   "Bluetooth-Berechtigung verweigert – erlaube Bluetooth für Lauscher in den Systemeinstellungen.": {
     fr: "Autorisation Bluetooth refusée – autorise Bluetooth pour Lauscher dans les réglages système.",
@@ -3020,7 +3208,8 @@ registerColocatedPhrases({
     da: "Bluetooth-tilladelse slået fra – tillad Bluetooth for Lauscher i systemindstillingerne.",
     no: "Bluetooth-tillatelse avslått – tillat Bluetooth for Lauscher i systeminnstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση στο Bluetooth. Επίτρεψε το Bluetooth για τον Lauscher στις ρυθμίσεις του συστήματος.",
-    fi: "Bluetooth-lupa evätty – salli Lauscherin Bluetooth-käyttö järjestelmän asetuksissa."
+    fi: "Bluetooth-lupa evätty – salli Lauscherin Bluetooth-käyttö järjestelmän asetuksissa.",
+    ja: "Bluetoothの使用が拒否されました。システム設定で、LauscherにBluetoothを許可してください。"
   },
   "Dein aktueller Browser unterstützt kein Web MIDI (z. B. Safari/iOS). Nutze Chrome, Edge oder Firefox am Computer oder die Lauscher App (Android/iOS).": {
     fr: "Ton navigateur actuel ne prend pas en charge Web MIDI (ex. Safari/iOS). Utilise Chrome, Edge ou Firefox sur ordinateur, ou l’app Lauscher (Android/iOS).",
@@ -3036,7 +3225,8 @@ registerColocatedPhrases({
     da: "Din browser understøtter ikke Web MIDI (f.eks. Safari/iOS). Brug Chrome, Edge eller Firefox på computeren eller Lauscher-appen (Android/iOS).",
     no: "Den nåværende nettleseren din støtter ikke Web MIDI (f.eks. Safari/iOS). Bruk Chrome, Edge eller Firefox på datamaskinen eller Lauscher-appen (Android/iOS).",
     el: "Το πρόγραμμα περιήγησής σου δεν υποστηρίζει Web MIDI (π.χ. Safari/iOS). Χρησιμοποίησε Chrome, Edge ή Firefox σε υπολογιστή ή την εφαρμογή Lauscher (Android/iOS).",
-    fi: "Nykyinen selaimesi ei tue Web MIDIä (esim. Safari/iOS). Käytä tietokoneella Chromea, Edgeä tai Firefoxia tai Lauscher-sovellusta (Android/iOS)."
+    fi: "Nykyinen selaimesi ei tue Web MIDIä (esim. Safari/iOS). Käytä tietokoneella Chromea, Edgeä tai Firefoxia tai Lauscher-sovellusta (Android/iOS).",
+    ja: "お使いのブラウザは、Web MIDIに対応していません（Safari／iOSなど）。パソコンのChrome、Edge、Firefoxか、Lauscherアプリ（Android／iOS）を使ってください。"
   },
   "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel, Bluetooth oder über Audio-MIDI-Setup.": {
     fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB, en Bluetooth ou via Configuration audio et MIDI.",
@@ -3052,7 +3242,8 @@ registerColocatedPhrases({
     da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel, Bluetooth eller via Lyd- og MIDI-opsætning.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel, Bluetooth eller via Lyd- og MIDI-oppsett.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB, Bluetooth ή μέσω του Audio MIDI Setup.",
-    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla, Bluetoothilla tai Audio-MIDI-asetusten kautta."
+    fi: "Odotetaan kosketinsoitinta … Kytke se päälle ja yhdistä USB-kaapelilla, Bluetoothilla tai Audio-MIDI-asetusten kautta.",
+    ja: "キーボードを待っています… 電源を入れ、USBケーブル、Bluetooth、または「Audio MIDI設定」で接続してください。"
   },
   "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher App.": {
     fr: "Info pour Firefox : Firefox rend Web MIDI contraignant (module d’autorisation dédié, pas de MIDI sur fichiers locaux, détection souvent absente après démarrage). Pour un MIDI fluide sur ordinateur, nous recommandons Chrome, Edge ou Brave – ou l’app Lauscher.",
@@ -3068,7 +3259,8 @@ registerColocatedPhrases({
     da: "Bemærkning for Firefox: Firefox gør desværre Web MIDI besværlig (eget tilladelsestilføjelse, ingen MIDI i lokale filer, ofte ingen plug-and-play efter browserstart). For problemfri MIDI på computeren anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     no: "Merknad for Firefox: Firefox gjør dessverre Web MIDI tungvint (eget tillatelsestillegg, ingen MIDI i lokale filer, ofte ingen plug-and-play etter nettleserstart). For problemfri MIDI på datamaskinen anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     el: "Σημείωση για τον Firefox: το Web MIDI είναι εκεί δύσχρηστο (θέλει πρόσθετο με άδεια ιστοτόπου, μπλοκάρει τοπικά αρχεία και συχνά δεν βλέπει keyboard που συνδέθηκαν μετά την εκκίνηση). Για εύκολο MIDI σε υπολογιστή προτείνουμε Chrome, Edge ή Brave, ή την εφαρμογή Lauscher.",
-    fi: "Huomautus Firefoxista: Firefoxissa Web MIDI on hankala (vaatii sivustolupalisäosan, estää paikalliset tiedostot eikä usein löydä käynnistyksen jälkeen kytkettyjä soittimia). Helpoimmin MIDI toimii tietokoneella Chromessa, Edgessä tai Bravessa – tai Lauscher-sovelluksessa."
+    fi: "Huomautus Firefoxista: Firefoxissa Web MIDI on hankala (vaatii sivustolupalisäosan, estää paikalliset tiedostot eikä usein löydä käynnistyksen jälkeen kytkettyjä soittimia). Helpoimmin MIDI toimii tietokoneella Chromessa, Edgessä tai Bravessa – tai Lauscher-sovelluksessa.",
+    ja: "Firefoxについて：FirefoxでのWeb MIDIは手間がかかります（サイト許可のアドオンが必要で、ローカルファイルは使えず、起動後につないだキーボードを認識しないこともよくあります）。パソコンで手軽にMIDIを使うには、Chrome、Edge、BraveかLauscherアプリをおすすめします。"
   },
   "Übermäßig": {
     fr: "Augmenté",
@@ -3084,6 +3276,7 @@ registerColocatedPhrases({
     no: "Forstørret",
     nl: "Overmatig",
     el: "Αυξημένη",
-    fi: "Ylinouseva"
+    fi: "Ylinouseva",
+    ja: "オーグメント"
   }
 });

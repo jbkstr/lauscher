@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "كيف يعمل • الإنتاج والمكساج",
     sv: "Guide • Produktion & mixning",
     el: "Οδηγός • Παραγωγή και μίξη",
-    fi: "Näin se toimii: Tuotanto ja miksaus"
+    fi: "Näin se toimii: Tuotanto ja miksaus",
+    ja: "仕組み • 音楽制作とミックス"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "كيف يعمل تدريب الإنتاج والمكساج",
     sv: "Så fungerar produktions- & mixträningen",
     el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη",
-    fi: "Näin tuotanto- ja miksausharjoitus toimii"
+    fi: "Näin tuotanto- ja miksausharjoitus toimii",
+    ja: "音楽制作とミックスの練習の仕組み"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "درّب أذن الاستوديو لديك من الأساسيات وصولًا إلى مزيج الفرقة: موجات جيبية نقية ومعادل EQ في الضوضاء الوردية، إلى جانب توزيع البانوراما والمجال الستيريو، وتعزيز/خفض الـ EQ، وتوازن الصوت، وعمق الصدى، والضغط على إيقاعات حقيقية متعددة المسارات.",
     sv: "Träna ditt studioöra från grunderna rakt in i bandmixen: rena sinustoner och rosa brus-EQ samt stereobild, EQ-boost/cut, volymbalans, reverbdjup och kompression på riktiga flerspårsgrooves.",
     el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove.",
-    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio."
+    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio.",
+    ja: "基礎からバンドミックスまで、スタジオの耳を育てます。単独のサイン波、ピンクノイズのEQに加えて、本物のマルチトラックのグルーヴで、定位、EQのブースト／カット、音量バランス、リバーブの奥行き、コンプレッションを練習します。"
   }),
   sections: html({
     de: `
@@ -328,6 +331,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Kuulokkeet, kuulon suojelu ja koe</h4>
         <p>Käytä <strong>kuulokkeita</strong> (tai tasapainoisia stereokaiuttimia) harjoituksessa <strong>Äänikuva ja panorointi</strong>; bändimiksiharjoitukset on säädetty niin, että erot kuulee myös puhelimen kaiuttimesta ja tavallisista kuulokkeista. Korviasi suojaavat sisäänrakennettu −14 dBFS:n rajoitin, kuulokäyrän mukainen kompensointi noin 2–4 kilohertsin kohdalla ja pehmeät häivytykset. Virheen jälkeen auttavat <strong>Miksi? (ja ratkaisu)</strong>, suora vertailu <strong>neutraaliin</strong> ja äänikuvassa halutessasi haetun soittimen kevyt <strong>korostus</strong>. Kun olosi on varma, testaa itsesi <strong>kategoriakokeessa</strong> – mukana ovat myös studiomiksauksen kokeet <strong>tasolla 5 (EQ ja tasapaino)</strong> ja <strong>tasolla 6 (tila ja dynamiikka)</strong>.</p>
+      </div>
+    `,
+    ja: `
+      <h3>練習の種類</h3>
+      <ul class="article-steps-list">
+        <li><strong>周波数の聴き分け（サイン波）：</strong>聞こえる大きさをそろえたサイン波を、サブベース（<code>63 Hz</code>）から空気感の高域（<code>12 kHz</code>）まで、<strong>主な5帯域</strong>、<strong>オクターブごとの8帯域</strong>、<strong>12帯域</strong>で聴き分けます。<strong>「基準：1 kHz」</strong>をタップすると、いつでも耳を整え直せます。</li>
+        <li><strong>ピンクノイズのEQブースト：</strong><strong>自由練習</strong>では、<strong>EQブーストをかけた</strong>ピンクノイズがすぐに流れ続けます（レベル1：広いEQ<code>+10 dB / Q 1.6</code>、レベル2：オクターブEQ<code>+8.5 dB / Q 2.6</code>、レベル3：狭いEQ<code>+7 dB / Q 4.2</code>）。上の<strong>原音</strong>のカードか<strong>「原音を聴く」</strong>ボタンで、強調した音と加工なしの音をいつでもなめらかに切り替えられます。<strong>聴くだけ</strong>では、まず加工なしのノイズ、次に長めの<em>EQブースト</em>が流れ、自動で答えが表示されます。</li>
+        <li><strong>ステレオ音場と定位：</strong>短いバンドのグルーヴ（<em>ソウルファンク、アコースティックポップ、ジャズボサ、室内楽風ポップ</em>）を聴き、問題の楽器の左右の位置を答えます。<strong>レベル1</strong>は<strong>5つの位置</strong>（<code>L 100 %</code>〜<code>R 100 %</code>）、<strong>レベル2</strong>は<strong>細かい7つの位置</strong>、<strong>レベル3</strong>は<strong>無段階のスライダー</strong>（許容範囲<code>±15 %</code>）、<strong>レベル4</strong>では<strong>3つの楽器を同時に</strong>配置します。<strong>ループ</strong>は自動でオンになり、<strong>「L / Rチェック」</strong>でヘッドホンの左右を確かめられます。解いたあとは、<strong>半円形のステージ</strong>と<strong>「ミックス全体」／「ソロ」</strong>でミックスを確かめられます。</li>
+        <li><strong>バンドミックスのEQ（ブースト／カット）：</strong>バンド全体、または1つのトラックにかけたEQを聴き分けます。<strong>主な5帯域（＋ブースト）</strong>から、<strong>ブーストとカット</strong>、<strong>7帯域</strong>、<strong>ミックスの中の1トラック</strong>へ進みます（<strong>原音</strong>とのA/B切り替え、解いたあとのソロ比較つき）。</li>
+        <li><strong>音量バランス：</strong>問題の楽器の音量差を、<strong>5段階か7段階のdB</strong>で答えます。<strong>レベル3・4</strong>では、<strong>1〜2本のフェーダー</strong>を動かして、基準のミックスに合わせます（許容範囲<code>±1.5 dB</code>）。</li>
+        <li><strong>リバーブの奥行きと空間：</strong>ミックスの奥行きを聴き取ります。楽器がどのくらい手前・奥にあるか（<strong>奥行き3〜4段階</strong>）、<strong>空間の広さ</strong>（<em>ドライ · 小部屋 · プレート · コンサートホール</em>）を聴き分け、<strong>レベル4</strong>では<strong>3つの楽器</strong>を手前から奥へ配置します。</li>
+        <li><strong>コンプレッションとダイナミクス：</strong>音量差に惑わされずに、ダイナミクスを聴き取ります（音量は自動でそろえます）。<strong>A/B比較</strong>で圧縮されたミックスを選び、<strong>圧縮の強さ</strong>、<strong>アタックタイム</strong>（<em>速い／やわらか</em>と<em>遅い／歯切れよい</em>）、<strong>ダイナミクスの性格</strong>（<em>パンチ · スムーズ · ポンピング</em>）を聴き分けます。解いたあとは、特性曲線とゲインリダクションのメーターも表示されます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>ヘッドホン、耳の保護、テスト</h4>
+        <p><strong>ステレオ音場と定位</strong>では、<strong>ヘッドホン</strong>（または左右のバランスがとれたスピーカー）を使いましょう。バンドミックスの練習は、スマートフォンのスピーカーやふだんのヘッドホンでも違いがわかるように調整してあります。−14 dBFSの安全リミッター、2〜4 kHzあたりの聞こえ方の補正、なめらかなフェードが耳を守ります。間違えたときは、<strong>なぜ？（答えつき）</strong>、<strong>原音</strong>との比較、定位の練習で問題の楽器を少し前に出す<strong>補助</strong>が助けになります。自信がついたら、<strong>分野テスト</strong>に挑戦しましょう。<strong>レベル5（EQとバランス）</strong>と<strong>レベル6（空間とダイナミクス）</strong>には、スタジオミックスのテストもあります。</p>
       </div>
     `
   })

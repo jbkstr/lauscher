@@ -114,13 +114,13 @@ function getKnowledgeSearchIndex() {
 
   const entries = [];
   const theoryLabel = tr("Theorie", "Theory", {
-    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", da: "Teori", no: "Teori", pl: "Teoria", tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية", sv: "Teori", el: "Θεωρία", fi: "Teoria"
+    fr: "Théorie", es: "Teoría", it: "Teoria", nl: "Theorie", da: "Teori", no: "Teori", pl: "Teoria", tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية", sv: "Teori", el: "Θεωρία", fi: "Teoria", ja: "理論"
   });
   const articleLabel = tr("Artikel", "Article", {
-    fr: "Article", es: "Artículo", it: "Articolo", nl: "Artikel", da: "Artikel", no: "Artikkel", pl: "Artykuł", tr: "Makale", uk: "Стаття", ur: "مضمون", ar: "مقال", sv: "Artikel", el: "Άρθρο", fi: "Artikkeli"
+    fr: "Article", es: "Artículo", it: "Articolo", nl: "Artikel", da: "Artikel", no: "Artikkel", pl: "Artykuł", tr: "Makale", uk: "Стаття", ur: "مضمون", ar: "مقال", sv: "Artikel", el: "Άρθρο", fi: "Artikkeli", ja: "読みもの"
   });
   const instLabel = tr("Instrumente", "Instruments", {
-    fr: "Instruments", es: "Instrumentos", it: "Strumenti", nl: "Instrumenten", da: "Instrumenter", no: "Instrumenter", pl: "Instrumenty", tr: "Enstrümanlar", uk: "Інструменти", ur: "ساز", ar: "الآلات", sv: "Instrument", el: "Όργανα", fi: "Soittimet"
+    fr: "Instruments", es: "Instrumentos", it: "Strumenti", nl: "Instrumenten", da: "Instrumenter", no: "Instrumenter", pl: "Instrumenty", tr: "Enstrümanlar", uk: "Інструменти", ur: "ساز", ar: "الآلات", sv: "Instrument", el: "Όργανα", fi: "Soittimet", ja: "楽器"
   });
 
   // 1. Theorie- & Instrumenten-Kacheln direkt aus #viewKnowledge
@@ -322,7 +322,8 @@ function runKnowledgeSearch(rawQuery) {
             ar: "لم يتم العثور على نتائج. جرّب كلمة أخرى (مثل تآلف، مسافة، EQ، إيقاع).",
             sv: "Inga träffar. Prova ett annat sökord (t.ex. ackord, intervall, EQ, rytm).",
             el: "Δεν βρέθηκε τίποτα. Δοκίμασε άλλη λέξη (π.χ. συγχορδία, διάστημα, EQ, ρυθμός).",
-            fi: "Ei osumia. Kokeile toista hakusanaa (esim. sointu, intervalli, EQ, rytmi)."
+            fi: "Ei osumia. Kokeile toista hakusanaa (esim. sointu, intervalli, EQ, rytmi).",
+            ja: "見つかりませんでした。別の言葉（コード、音程、EQ、リズムなど）でお試しください。"
           }
         ))}
       </div>
@@ -333,16 +334,16 @@ function runKnowledgeSearch(rawQuery) {
   const countText = matches.length === 1
     ? tr("1 Treffer", "1 match", {
       fr: "1 résultat", es: "1 resultado", it: "1 risultato", nl: "1 resultaat", da: "1 træf", no: "1 treff", pl: "1 wynik",
-      tr: "1 sonuç", uk: "1 результат", ur: "1 نتیجہ", ar: "نتيجة واحدة", sv: "1 träff", el: "1 αποτέλεσμα", fi: "1 osuma"
+      tr: "1 sonuç", uk: "1 результат", ur: "1 نتیجہ", ar: "نتيجة واحدة", sv: "1 träff", el: "1 αποτέλεσμα", fi: "1 osuma", ja: "1件"
     })
     : tf("{n} Treffer", "{n} matches", { n: matches.length }, {
       fr: "{n} résultats", es: "{n} resultados", it: "{n} risultati", nl: "{n} resultaten", da: "{n} træf", no: "{n} treff", pl: "{n} wyników",
-      tr: "{n} sonuç", uk: "{n} результатів", ur: "{n} نتائج", ar: "{n} نتائج", sv: "{n} träffar", el: "{n} αποτελέσματα", fi: "{n} osumaa"
+      tr: "{n} sonuç", uk: "{n} результатів", ur: "{n} نتائج", ar: "{n} نتائج", sv: "{n} träffar", el: "{n} αποτελέσματα", fi: "{n} osumaa", ja: "{n}件"
     });
 
   const resultsTitle = tr("Suchergebnisse", "Search results", {
     fr: "Résultats", es: "Resultados", it: "Risultati", nl: "Zoekresultaten", da: "Søgeresultater", no: "Søkeresultater", pl: "Wyniki wyszukiwania",
-    tr: "Arama sonuçları", uk: "Результати пошуку", ur: "تلاش کے نتائج", ar: "نتائج البحث", sv: "Sökresultat", el: "Αποτελέσματα αναζήτησης", fi: "Hakutulokset"
+    tr: "Arama sonuçları", uk: "Результати пошуку", ur: "تلاش کے نتائج", ar: "نتائج البحث", sv: "Sökresultat", el: "Αποτελέσματα αναζήτησης", fi: "Hakutulokset", ja: "検索結果"
   });
 
   resultsEl.innerHTML = `
@@ -414,7 +415,8 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       ar: "الاستماع والتعلّم",
       sv: "Lyssna och lära",
       el: "Ακρόαση και μάθηση",
-      fi: "Kuuntelu ja oppiminen"
+      fi: "Kuuntelu ja oppiminen",
+      ja: "聴く・学ぶ"
     })
   },
   {
@@ -445,7 +447,8 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       ar: "الهارموني والتأليف",
       sv: "Harmoni och låtskrivande",
       el: "Αρμονία και σύνθεση τραγουδιών",
-      fi: "Harmonia ja laulunteko"
+      fi: "Harmonia ja laulunteko",
+      ja: "ハーモニーと作曲"
     })
   },
   {
@@ -471,7 +474,8 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       ar: "الصوت والفيزياء والعالم",
       sv: "Klang, fysik och världen",
       el: "Ήχος, φυσική και κόσμος",
-      fi: "Sointi, fysiikka ja maailma"
+      fi: "Sointi, fysiikka ja maailma",
+      ja: "音、物理、世界"
     })
   }
 ];
@@ -734,7 +738,8 @@ function renderKnowledgeRefChords(container) {
     ar: "التآلفات",
     sv: "Ackord",
     el: "Συγχορδίες",
-    fi: "Soinnut"
+    fi: "Soinnut",
+    ja: "コード"
   });
   state.knowledgeSub = tr(
     "Aufbau, Typen, Umkehrungen, Stufenakkorde & Symbole",
@@ -752,7 +757,8 @@ function renderKnowledgeRefChords(container) {
       ar: "البنية، الأنواع، الانقلابات، تآلفات الدرجات والرموز",
       sv: "Uppbyggnad, ackordtyper, omvändningar, diatoniska ackord och symboler",
       el: "Δομή, είδη συγχορδιών, αναστροφές, διατονικές συγχορδίες και σύμβολα",
-      fi: "Rakenne, sointutyypit, käännökset, asteikon omat soinnut ja sointumerkit"
+      fi: "Rakenne, sointutyypit, käännökset, asteikon omat soinnut ja sointumerkit",
+      ja: "仕組み、コードの種類、転回形、ダイアトニックコード、コード記号"
     }
   );
 
@@ -902,7 +908,8 @@ function renderKnowledgeRefSolfege(container) {
         ar: "قفلة صغيرة (i–VI–iv–V) + درجة + حلّ إلى القرار",
         sv: "Mollkadens (i–VI–iv–V) + skalsteg + upplösning till tonikan",
         el: "Πτώση σε ελάσσονα (i–VI–iv–V) + βαθμίδα + λύση στην τονική",
-        fi: "Mollikadenssi (i–VI–iv–V) + asteikon sävel + purkaus toonikaan"
+        fi: "Mollikadenssi (i–VI–iv–V) + asteikon sävel + purkaus toonikaan",
+        ja: "短調のカデンツ（i–VI–iv–V）＋音階の音＋主音への解決"
       })
       : tr("Kadenz (I–vi–IV–V) + Stufe + Auflösung zur Tonika", "Cadence (I–vi–IV–V) + scale degree + resolution to tonic");
     knowledgeSolfegeTonality = isMinor ? "minor" : "major";
@@ -928,7 +935,8 @@ function renderKnowledgeRefSolfege(container) {
               ar: "يبدأ كل مثال بقفلة صغيرة (<strong>i – VI – iv – V</strong>) لتتعرّف أذنك على البيت الصغير. بعد وقفة تسمع الدرجة ثم <strong>حلّها إلى القرار (Do)</strong>: هبوطًا من <em>Do إلى Fa</em>، وصعودًا من <em>Sol</em> عبر Le وTe!",
               sv: "Varje exempel börjar med en mollkadens (<strong>i – VI – iv – V</strong>) så att örat vet var det är hemma i moll. Efter en kort paus hör du skalsteget och sedan dess <strong>upplösning tillbaka till Do</strong> – nedåt från <em>Do–Fa</em> och uppåt från <em>Sol</em> via Le och Te!",
               el: "Κάθε παράδειγμα ξεκινά με μια πτώση σε ελάσσονα (<strong>i – VI – iv – V</strong>), για να γνωρίσει το αυτί σου το ελάσσονα σπίτι του. Μετά από μια μικρή παύση ακούς τη βαθμίδα και έπειτα τη <strong>λύση της πίσω στο Do</strong>: από <em>Do–Fa</em> προς τα κάτω και από <em>Sol</em> προς τα πάνω, μέσω Le και Te!",
-              fi: "Jokainen esimerkki alkaa mollikadenssilla (<strong>i – VI – iv – V</strong>), jotta korvasi löytää mollin kodin. Lyhyen tauon jälkeen kuulet asteikon sävelen ja sitten sen <strong>purkauksen takaisin do-säveleen</strong> – sävelistä <em>Do–Fa</em> alaspäin ja sävelestä <em>Sol</em> ylöspäin Len ja Ten kautta!"
+              fi: "Jokainen esimerkki alkaa mollikadenssilla (<strong>i – VI – iv – V</strong>), jotta korvasi löytää mollin kodin. Lyhyen tauon jälkeen kuulet asteikon sävelen ja sitten sen <strong>purkauksen takaisin do-säveleen</strong> – sävelistä <em>Do–Fa</em> alaspäin ja sävelestä <em>Sol</em> ylöspäin Len ja Ten kautta!",
+              ja: "どの例も、まず短調のカデンツ（<strong>i – VI – iv – V</strong>）が鳴り、短調の「家」が耳に定まります。短い間のあとに音階の音が鳴り、続けて<strong>主音のラへ解決</strong>します。<em>ラ〜レ</em>からは下へ、<em>ミ</em>からはファとソを通って上へ向かいます。"
             }
           )}
         </p>
@@ -949,7 +957,8 @@ function renderKnowledgeRefSolfege(container) {
               ar: "كما في تمارين الصولفيج، يستخدم Lauscher في السلم الصغير <strong>صولفيج قائمًا على Do</strong>: يُسمّى القرار دائمًا Do، وتُسمّى الدرجات الثلاث المخفّضة <strong>Me</strong> (♭3) و<strong>Le</strong> (♭6) و<strong>Te</strong> (♭7).",
               sv: "Precis som i solfègeövningarna använder Lauscher <strong>do-baserad solfège</strong> i moll: grundtonen är alltid Do, och de tre sänkta stegen heter <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) och <strong>Te</strong> (♭7).",
               el: "Όπως και στις ασκήσεις σολφέζ, ο Lauscher χρησιμοποιεί στην ελάσσονα <strong>σολφέζ με βάση το Do</strong>: η θεμέλιος είναι πάντα Do και οι τρεις χαμηλωμένες βαθμίδες λέγονται <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) και <strong>Te</strong> (♭7).",
-              fi: "Kuten solmisaatioharjoituksissa, Lauscher käyttää mollissakin <strong>do-pohjaista solmisaatiota</strong>: perussävel on aina Do, ja kolmen alennetun asteen nimet ovat <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ja <strong>Te</strong> (♭7)."
+              fi: "Kuten solmisaatioharjoituksissa, Lauscher käyttää mollissakin <strong>do-pohjaista solmisaatiota</strong>: perussävel on aina Do, ja kolmen alennetun asteen nimet ovat <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ja <strong>Te</strong> (♭7).",
+              ja: "日本の音楽の授業と同じように、短調では<strong>主音を「ラ」</strong>と読みます。長調と同じ階名をそのまま使うので、第3音は<strong>ド</strong>（♭3）、第6音は<strong>ファ</strong>（♭6）、第7音は<strong>ソ</strong>（♭7）です。和声短音階の導音はソ♯になります。"
             }
           )}
         </p>`
@@ -1168,7 +1177,8 @@ function renderKnowledgeRefMelody(container) {
     ar: "اللحن والصيغة",
     sv: "Melodi och låtform",
     el: "Μελωδία και μορφή τραγουδιού",
-    fi: "Melodia ja laulun muoto"
+    fi: "Melodia ja laulun muoto",
+    ja: "メロディと曲の形式"
   });
   state.knowledgeSub = tr(
     "Motiv, Kontur, Frage–Antwort, Durchgangstöne & Song-Aufbau",
@@ -1186,7 +1196,8 @@ function renderKnowledgeRefMelody(container) {
       ar: "الزخرفة اللحنية، المنحنى، السؤال والجواب، نغمات العبور والبنية",
       sv: "Motiv, kontur, fråga–svar, genomgångstoner och låtstruktur",
       el: "Μοτίβα, περίγραμμα, ερώτηση–απάντηση, διαβατικές νότες και δομή τραγουδιού",
-      fi: "Motiivit, melodian kaari, kysymys ja vastaus, lomasävelet ja laulun rakenne"
+      fi: "Motiivit, melodian kaari, kysymys ja vastaus, lomasävelet ja laulun rakenne",
+      ja: "動機、旋律の線、問いと答え、経過音、曲の構成"
     }
   );
 
@@ -1209,7 +1220,8 @@ function renderKnowledgeRefCounterpoint(container) {
     ar: "الكونترابنط",
     sv: "Kontrapunkt",
     el: "Αντίστιξη",
-    fi: "Kontrapunkti"
+    fi: "Kontrapunkti",
+    ja: "対位法"
   });
   state.knowledgeSub = tr(
     "Stimmführung, Gegenbewegung, Gattungen, Kanon & Fuge",
@@ -1227,7 +1239,8 @@ function renderKnowledgeRefCounterpoint(container) {
       ar: "قيادة الأصوات، الحركة العكسية، الأنواع، الكانون والفوجا",
       sv: "Stämföring, motrörelse, arter, kanon och fuga",
       el: "Κίνηση των φωνών, αντίθετη κίνηση, είδη, κανόνας και φούγκα",
-      fi: "Äänenkuljetus, vastaliike, lajikontrapunkti, kaanon ja fuuga"
+      fi: "Äänenkuljetus, vastaliike, lajikontrapunkti, kaanon ja fuuga",
+      ja: "声部の動き、反進行、類的対位法、カノンとフーガ"
     }
   );
 
@@ -1250,7 +1263,8 @@ function renderKnowledgeRefIntonation(container) {
     ar: "التنغيم وضبط الطبقة",
     sv: "Intonation",
     el: "Τονική ακρίβεια",
-    fi: "Intonaatio"
+    fi: "Intonaatio",
+    ja: "イントネーション"
   });
   state.knowledgeSub = tr(
     "Cent, Schwebungen, reine Stimmung & sauberes Zusammenspiel",
@@ -1268,7 +1282,8 @@ function renderKnowledgeRefIntonation(container) {
       ar: "السنت، النبضات، الضبط الخالص والدقة في العزف الجماعي",
       sv: "Cent, svävningar, ren stämning och intonation i ensembler",
       el: "Σεντς, διακροτήματα, φυσικό κούρδισμα και κούρδισμα σε σύνολα",
-      fi: "Sentit, huojunta, puhdas viritys ja intonaatio yhteissoitossa"
+      fi: "Sentit, huojunta, puhdas viritys ja intonaatio yhteissoitossa",
+      ja: "セント、うなり、純正律、合奏での音程の合わせ方"
     }
   );
 
@@ -1291,7 +1306,8 @@ function renderKnowledgeRefProduction(container) {
     ar: "الإنتاج والمكساج",
     sv: "Produktion och mixning",
     el: "Παραγωγή και μίξη",
-    fi: "Tuotanto ja miksaus"
+    fi: "Tuotanto ja miksaus",
+    ja: "音楽制作とミックス"
   });
   state.knowledgeSub = tr(
     "Frequenzen, EQ, Stereobild, Hall, Dynamik & Gehörschutz",
@@ -1309,7 +1325,8 @@ function renderKnowledgeRefProduction(container) {
       ar: "الترددات، المعادل، الستيريو، الصدى، الديناميكية وحماية السمع",
       sv: "Frekvenser, EQ, stereobild, reverb, dynamik och hörselvård",
       el: "Συχνότητες, EQ, στερεοφωνική εικόνα, αντήχηση, δυναμική και προστασία της ακοής",
-      fi: "Taajuudet, EQ, stereokuva, kaiku, dynamiikka ja kuulon suojelu"
+      fi: "Taajuudet, EQ, stereokuva, kaiku, dynamiikka ja kuulon suojelu",
+      ja: "周波数、EQ、ステレオ音場、リバーブ、ダイナミクス、耳のケア"
     }
   );
 
@@ -1335,7 +1352,8 @@ function renderKnowledgeRefArranging(container) {
     ar: "التوزيع الموسيقي",
     sv: "Arrangering",
     el: "Ενορχήστρωση",
-    fi: "Sovittaminen"
+    fi: "Sovittaminen",
+    ja: "アレンジ"
   });
   state.knowledgeSub = tr(
     "Wie aus einer Skizze ein lebendiges Gesamtwerk für Band, Chor oder Orchester wird",
@@ -1353,7 +1371,8 @@ function renderKnowledgeRefArranging(container) {
       ar: "كيف تتحوّل فكرة موسيقية بسيطة إلى عمل حيّ لفرقة أو جوقة أو أوركسترا",
       sv: "Hur en enkel skiss blir ett levande stycke för band, kör eller orkester",
       el: "Πώς ένα απλό σχέδιο γίνεται ζωντανό κομμάτι για μπάντα, χορωδία ή ορχήστρα",
-      fi: "Miten yksinkertaisesta luonnoksesta tulee elävä kappale bändille, kuorolle tai orkesterille"
+      fi: "Miten yksinkertaisesta luonnoksesta tulee elävä kappale bändille, kuorolle tai orkesterille",
+      ja: "簡単なスケッチが、バンド、合唱、オーケストラの生き生きとした曲になるまで"
     }
   );
 

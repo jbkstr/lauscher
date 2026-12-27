@@ -2449,5 +2449,155 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>Sävellajien ”persoonallisuus”:</strong> Ennen nykyistä tasavireistä viritystä epätasaiset intervallit antoivat jokaiselle sävellajille oman maun (lämmin <em>Des-duuri</em>, säihkyvä <em>D-duuri</em>). Nykyään kaikki 12 sävellajia ovat laskennallisesti samanlaisia – ja silti oikeat soittimet värittävät jokaisen omalla tavallaan vapaiden kielten, puhaltimien akustiikan ja mukavien lauluäänialojen vuoksi.</p>
     </article>
   `;
+},
+  ja: function renderKeysReferenceHTML_JA(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_JA
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_JA.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_JA.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 基本の考え方</span>
+        <span class="k-ratio-chip">調性と調号</span>
+      </div>
+      <h4>音階と調：調とはいったい何？</h4>
+      <p>
+        <strong>音階</strong>は、音を高さの順に並べたものです（例：C–D–E–F–G–A–B–C）。<strong>調</strong>は、中心になる音のまわりにできる<em>引力の仕組み</em>全体を表します。落ち着く場所（<strong>主音</strong>）、種類（明るい<strong>長調</strong>か、深みのある<strong>短調</strong>か）、そして<strong>調号</strong>によってどの音に♯や♭が付くかを決めます。
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>調号はなぜあるの？</strong> 長音階は、いつもまったく同じ並びです：<code>全 – 全 – 半 – 全 – 全 – 全 – 半</code>（3と4の間、7と8の間が半音）。Cから<code>G</code>に移ると、第7音（<code>F</code>）が低すぎます。<code>F♯</code>に上げると、本来の導音に戻ります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>調号と臨時記号</strong>
+          <strong>調号</strong>は音部記号のすぐ右に書かれ、曲全体に効きます。小節の中の<strong>臨時記号</strong>は、次の小節線までだけ効き、一時的に響きの色を変えます。
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>見て、聴いて確かめる：</strong>コードと転調をその場で聴ける、動く五度圏を開きましょう。</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">五度圏を開く →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 五度圏の仕組み</span>
+        <span class="k-ratio-chip">3:2 → 12の調</span>
+      </div>
+      <h4>12の調が、時計のようにきれいに並ぶわけ</h4>
+      <p>
+        オクターブ（2:1）の次に強い音の結びつきが、<strong>完全5度（3:2）</strong>です。5度ずつ時計回りに進むと（<code>C → G → D → A → E → B → F♯</code>）、調ごとに新しい<strong>♯</strong>が1つ増えます。4度ずつ反時計回りに進むと（<code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>）、1歩ごとに新しい<strong>♭</strong>が1つ増えます。
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>時計回り：♯の調</h5>
+          <p><strong>♯の調の順番：</strong><em>G、D、A、E、B、F♯</em>。<br><strong>♯の付く順番：</strong><code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code>（「<em>ファ・ド・ソ・レ・ラ・ミ・シ</em>」と覚えます。いちばん新しい♯は、いつも第7音、つまり導音です！）</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>反時計回り：♭の調</h5>
+          <p><strong>♭の調の順番：</strong><em>F、B♭、E♭、A♭、D♭、G♭</em>。<br><strong>♭の付く順番：</strong><code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code>（「<em>シ・ミ・ラ・レ・ソ・ド・ファ</em>」と覚えます）。コツ：<strong>最後から2番目の♭</strong>が、長調の主音です！</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>ピタゴラスコンマと異名同音：</strong>純正な3:2の5度を12回重ねると、7オクターブを約23.5セント超えてしまいます（<em>ピタゴラスコンマ</em>）。今の<strong>12平均律</strong>は、このわずかなずれを12の歩みに均等に分けています。そのため<code>嬰ヘ長調</code>（♯6つ）と<code>変ト長調</code>（♭6つ）は、まったく同じ鍵盤でぴったり重なります。</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. 12の調の図鑑</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filter keys by signature">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">12の調すべて</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am（調号なし）</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">♯の調</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">♭の調</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName}と平行短調${k.minorName}</h4>
+          <p><strong>調号：</strong>${k.accidentalList}</p>
+          <p><strong>音階の上の三和音：</strong><code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}のカデンツ</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 短音階の3つの種類</span>
+        <span class="k-ratio-chip">短音階が3つあるわけ</span>
+      </div>
+      <h4>自然・和声・旋律短音階（イ短調の例）</h4>
+      <p>
+        長音階の形は1つですが、短調の音楽は、互いに補い合う3つの形を使います。自然短音階には、主音へ半音で進む導音がないからです（<code>G → A</code>は全音で、<code>G♯ → A</code>ほど強く引っぱりません）。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>自然短音階（エオリア）：</strong>平行長調とまったく同じ調号を使います（<code>A–B–C–D–E–F–G–A</code>）。素朴で、自然で、落ち着いた響きです。</li>
+        <li><strong>和声短音階：</strong>第7音を上げます（<code>G → G♯</code>）。すると、Vのコードが推進力のある<strong>メジャーのドミナント（E7）</strong>になります。<code>F</code>と<code>G♯</code>の間には、異国風の、半音3つ分の跳躍（増2度）が残ります。</li>
+        <li><strong>旋律短音階：</strong>歌やベースがなめらかに進めるように、上行では第6音も上げて、その跳躍をなくします（<code>F → F♯、G → G♯</code>）。クラシックでは、下行で自然短音階に戻ることが多く、ジャズでは、上行でも下行でも上げた形を使います。</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ イ短調の自然短音階</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ イ短調の和声短音階</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ イ短調の旋律短音階</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. 調どうしの関係と転調</span>
+        <span class="k-ratio-chip">調を変える</span>
+      </div>
+      <h4>調はどう関係し、どうなめらかにつながる？</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>平行調（半音3つ分の差）</strong> まったく同じ音と調号を使います：<code>ハ長調 ↔ イ短調</code>、<code>ト長調 ↔ ホ短調</code>。中心が移るだけなので、とても自然です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>同主調（主音が同じ）</strong> 主音はそのままで、長調と短調の色だけが入れ替わります：<code>ハ長調 ↔ ハ短調</code>（♭3つ分の差！）。明るい「ピカルディの3度」のように、気分を劇的に変えます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>近親調（五度圏の隣）</strong> 時計回りか反時計回りに1つ隣の調（<code>ハ長調 ↔ ト長調</code>や<code>ヘ長調</code>）は、音が1つしか違いません。両方の調に共通の和音（<code>Am</code>など）が、気づかないうちに橋渡しをします。
+        </div>
+        <div class="physics-fact-item">
+          <strong>3度関係の転調と、終盤の半音上げ</strong> 3度離れた調への移動（<code>C → A♭</code>や<code>E</code>）は、たくさんの調号が一度に変わり、映画のような魔法が生まれます。J-POPでもおなじみの、最後のサビで半音か全音上げる転調は、一気に勢いを加えます。
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ 同主調 C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ 3度関係 C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. 移調楽器と調の色</span>
+        <span class="k-ratio-chip">合奏の実際</span>
+      </div>
+      <h4>管楽器の調号が、ピアノと違うわけ</h4>
+      <p>
+        ピアノ、弦楽器、フルートの楽譜は<strong>実音（C）</strong>で書かれます。一方、多くの管楽器は移調して書かれます。大きさの違う楽器でも、同じ指づかいで吹けるようにするためです。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B♭管（トランペット、クラリネット、テナーサックス）：</strong>楽譜の<code>C</code>が、実音の<code>B♭</code>で鳴ります（トランペットとクラリネットでは長2度下。テナーサックスはさらに1オクターブ低く、長9度下）。合奏が<code>変ロ長調（♭2つ）</code>のとき、トランペットの楽譜は、すっきりした<code>ハ長調（調号なし）</code>です！</li>
+        <li><strong>E♭管（アルトサックス、バリトンサックス）：</strong>楽譜の<code>C</code>が、実音の<code>E♭</code>で鳴ります（アルトサックスでは長6度下。バリトンサックスはさらに1オクターブ下）。合奏が<code>変ホ長調（♭3つ）</code>のとき、アルトサックスは楽々と<code>ハ長調</code>で吹いています。</li>
+        <li><strong>F管（ホルン、イングリッシュ・ホルン）：</strong>楽譜の<code>C</code>が、完全5度下の実音<code>F</code>で鳴ります。</li>
+      </ul>
+      <p class="k-tip"><strong>調の「性格」：</strong>平均律が広まる前は、音程の広さがそろっていなかったので、調ごとに独特の味わいがありました（温かい<em>変ニ長調</em>、輝かしい<em>ニ長調</em>）。今の12の調は、計算の上では同じです。それでも本物の楽器では、開放弦、管の響き、歌いやすい音域によって、調ごとに色が違います。</p>
+    </article>
+  `;
 }
 });

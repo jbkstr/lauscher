@@ -2319,5 +2319,162 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  ja: function renderArrangingReferenceHTML_JA() {
+  return `
+    <!-- 1. What Is Arranging? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 編曲とは？</span>
+        <span class="k-ratio-chip">スケッチから総譜へ</span>
+      </div>
+      <h4>音楽のアイデアを、生き生きした音の風景に変える技</h4>
+      <p>
+        <strong>作曲</strong>が曲の設計図（中心のメロディ、基本のコード、歌詞）なら、<strong>編曲</strong>は、建物、照明、色、舞台演出のすべてです。<em>誰が、何を、いつ、どのオクターブで、どんなリズム、強弱、音色で演奏するのか？</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>楽器と音色</strong> 主旋律、ベースライン、和音のパッド、リズムを、どの楽器や声が受け持つか、そして音色がどう混ざるかを決めます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>構成と盛り上がり</strong> 静かなイントロから、AメロとBメロを経て、クライマックス、Cメロ、アウトロまでの、感情の流れを作ります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>音域とヴォイシング</strong> 低音、温かい中音、きらめく高音に音を分け、どの楽器も濁らずに聞こえるようにします。
+        </div>
+        <div class="physics-fact-item">
+          <strong>テクスチュア、対話、間</strong> 全員で弾くところ（<em>トゥッティ</em>）、歌の合間に1つの楽器が答えるところ、静けさで鳥肌が立つところを決めます。
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Purpose & Applications -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. 目的と実際の使い道</span>
+        <span class="k-ratio-chip">編曲する理由</span>
+      </div>
+      <h4>編曲は何のため？ なぜそんなに大切？</h4>
+      <p>
+        同じ4つのコードの同じ曲が、<strong>静かなピアノバラード</strong>にも、<strong>勢いのあるファンク</strong>にも、<strong>アカペラの四部合唱</strong>にも、<strong>壮大な映画音楽</strong>にもなります。ジャンル、感情の重み、聴きやすさを決めるのは、編曲です。
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. 耳を導く：</strong>人の耳が意識して追えるのは、せいぜい<strong>同時に2〜3つの要素</strong>です。良い編曲は、歌や主旋律をほかの音で埋もれさせず、中音域に場所を空けます。
+        </li>
+        <li>
+          <strong>2. 感情とスタイルを伝える：</strong>持続する弦は温かさと広がりを、短い金管の一撃は勢いを、1本の指弾きギターは近さと繊細さを生みます。
+        </li>
+        <li>
+          <strong>3. 耳を飽きさせない（重ねる工夫）：</strong>1小節目から全部の楽器が鳴り続けると、30秒ほどで耳が慣れてしまいます。場面ごとに音を足したり引いたりすると、サビもAメロも新鮮に聞こえます。
+        </li>
+        <li>
+          <strong>4. 実際の編成に合わせる：</strong>学校のバンド、弦楽四重奏、混声合唱、ビッグバンド、ピアノ独奏。編曲は、曲を実際の楽器、音域、演奏者に合わせます。
+        </li>
+        <li>
+          <strong>5. つなぎと「音楽の接着剤」：</strong>弱起、ドラムのフィル、ベースの動き、クレッシェンド、突然の休止（<em>ブレイク</em>）が場面をつなぎ、どの移り変わりも自然に感じられます。
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. The 4 Musical Layers -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. 4つの層で考える</span>
+        <span class="k-ratio-chip">音楽の役割</span>
+      </div>
+      <h4>ほとんどの編曲にある、4つの大切な役割</h4>
+      <p>
+        ポップスでも、ジャズでも、オーケストラでも、わかりやすい編曲は、楽器を<strong>はっきりした4つの役割</strong>に分けています。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. 主役（前景）：</strong>主旋律と物語を担う、歌やソロ楽器。ほかのすべてが、この線を支えます。</li>
+        <li><strong>2. 土台（ベースとグルーヴ）：</strong>低音（エレキベース、コントラバス、テューバ、ピアノの左手）と、ドラムや打楽器がそろい、根音とリズムを支えます。</li>
+        <li><strong>3. 和音のパッドと伴奏（中景）：</strong>弦、合唱、オルガンやシンセの持続音、リズミカルなギターやピアノのコードが、和音の色と温かさを加えます。</li>
+        <li><strong>4. 対旋律、フィル、「耳のごほうび」：</strong>主旋律が息をつくすき間に置く、短い返事、対旋律、高いきらめきです。</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. 骨組みだけ（メロディと根音）</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. 4つの層の編曲（グルーヴ＋パッド＋フィル）</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicings & Frequency Separation -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. 音域とヴォイシング</span>
+        <span class="k-ratio-chip">すっきり？ 濁る？</span>
+      </div>
+      <h4>澄んで聞こえる編曲と、濁って聞こえる編曲の違い</h4>
+      <p>
+        いちばん多い落とし穴は、ピアノ、ギター、弦がみんな、まったく同じ真ん中のオクターブ（<code>C3〜C4</code>）で厚い和音を弾くことです。互いに隠し合い、歌の場所もなくなります。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>倍音のルール（低音は広く、高音は狭く）：</strong><code>C3</code>より下では、近い音どうしが、聴覚の同じ臨界帯域に入ります。低音の狭い3度や2度は、濁ってごろごろ鳴ります（<em>低音域での音程の限界</em>）。低い音域は<strong>根音、オクターブ、5度</strong>で支え、3度、7度、テンション（<code>9、11、13</code>）は、中音域と高音域に置きましょう。</li>
+        <li><strong>クローズとオープン／ドロップ2：</strong>密集した四和音の、上から2番目の音を1オクターブ下げる（<em>ドロップ2</em>）と、弦、管、合唱に、豊かで広い、映画のような響きがすぐに生まれます。</li>
+        <li><strong>リズムで補い合う：</strong>2つの楽器の音域が近いときは、リズムを対照的にしましょう。たとえば、全音符で伸ばす弦に、歯切れのよい16分音符のアコースティックギターを合わせます。</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ 濁る：低音に集まった狭い3度</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ 澄む：広いヴォイシング（低音は広く、高音は彩り豊かに）</button>
+      </div>
+    </article>
+
+    <!-- 5. Tension Over Time: Call & Response, Counterpoint & Drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. 強弱と対話</span>
+        <span class="k-ratio-chip">コール＆レスポンス • ドロップ</span>
+      </div>
+      <h4>4分の曲を、最初から最後まで飽きさせない</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>コール＆レスポンス：</strong>歌がフレーズを終えて2拍休むと、そのすき間に、管楽器の合いの手、ギターの動機、ピアノのフィルが答えます。伴奏が会話になります。
+        </li>
+        <li>
+          <strong>反進行と対旋律：</strong>良い対旋律は、主旋律と<em>反対の向き</em>に動く（主旋律が下がるときに上がる）か、主旋律が長く伸ばしている間に動きます。
+        </li>
+        <li>
+          <strong>引き算の力（「ドロップ」）：</strong>いちばん心が動くのは、さらに5トラック足したときではなく、ほとんどの音を<strong>突然なくした</strong>とき、ということがよくあります。1小節だけ歌とベース（またはキック）にして、そのあと全員が戻ってきます。
+        </li>
+        <li>
+          <strong>サビでオクターブを広げる：</strong>メロディを1オクターブ上で重ね、ベースを1オクターブ下げると、響きが上にも下にも一気に広がります。
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ コール＆レスポンス（メロディが呼びかけ、伴奏が答える）</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ 反進行（声部が外へ開く）</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonization & 5-Point Checklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. リハーモナイズとチェックリスト</span>
+        <span class="k-ratio-chip">同じ音に新しい光を</span>
+      </div>
+      <h4>メロディを1音も変えずに、感情の意味を変える</h4>
+      <p>
+        とくに表情豊かな手法が<strong>リハーモナイズ</strong>です。メロディは100 %そのままで、下のコードだけを替えます。たとえば、素朴な<code>Cメジャー（I）</code>を、温かい<code>Fmaj7（IVmaj7）</code>、ほろ苦い<code>Fm6（iv6）</code>、豊かな<code>Am9（vi9）</code>に替えます。
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ メロディ（E–D–C）と素朴な三和音（I–V–I）</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ まったく同じメロディを、映画のようにリハーモナイズ</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>自分の編曲のための、5つのチェック：</strong></div>
+        <div>1. <strong>今の主役は誰？</strong> 前に出る要素は、いつも1つだけにしましょう。</div>
+        <div>2. <strong>息をつく場所はどこ？</strong> フィルや対旋律は、主旋律の休みに置きましょう。</div>
+        <div>3. <strong>低音はすっきりしている？</strong> <code>C3</code>より下では狭い3度を避け、根音、5度、オクターブで支えましょう。</div>
+        <div>4. <strong>Aメロとサビの違いが、すぐにわかる？</strong> 音域の広さ、リズムの細かさ、楽器の数に差をつけましょう。</div>
+        <div>5. <strong>ミュートテスト：</strong>トラックを1つ、少しの間消してみましょう。なくても困らないなら、はっきりした役割を与えるか、思い切って外しましょう！</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">アンサンブルとオーケストラへ →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">カデンツと和声へ →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">物理と倍音へ →</button>
+      </div>
+    </article>
+  `;
 }
 });

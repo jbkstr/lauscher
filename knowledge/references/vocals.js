@@ -2017,5 +2017,119 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  ja: function renderVocalsReferenceHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">人の声</span>
+        <span class="k-ratio-chip">最初の楽器</span>
+      </div>
+      <h4>声はどう生まれる？</h4>
+      <p>声は、3つの仕組みを1つにした、生きた楽器です。ギターやフルートと違い、「胴」の形を一瞬で変えられます。高さ、大きさ、倍音の輝き、母音と子音を、同時に作り出しています。</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. 力の源（息と支え）</strong> 息を吸うと<em>横隔膜</em>が下がり、肺が広がります。歌うときは、のどを締める代わりに、おなかと肋間の筋肉が、一定の<em>声門下圧</em>を保ちます（「息の支え」）。
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. 振動するところ（喉頭と声帯）</strong> 喉頭には、弾力のある2枚の<em>声帯</em>があります。流れる息がやさしく閉じたり開いたりさせ（<em>ベルヌーイ効果</em>の働きもあり、1秒に100〜1,000回）、倍音の豊かな元の音を作ります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. 共鳴するところ（声道とフォルマント）</strong> のど、口、鼻の空間が、その音を選り分けます。舌、あご、唇、軟口蓋を動かすと、<em>フォルマント</em>と呼ばれる共鳴の山が移り、温かい「ウ」が明るい「イ」に変わります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. 歌手のフォルマント（約3,000 Hz）</strong> 訓練を積んだクラシックの歌手は、のどの下のほうを広げて、2.8〜3.2 kHzあたりに力を集めます。オーケストラの音がちょうど弱くなるところなので、マイクのない1人の声が、80人の楽器を越えて届きます！
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ 合唱の母音の和音を聴く</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">声区とテクニック</span>
+        <span class="k-ratio-chip">声の色</span>
+      </div>
+      <h4>声区と歌い方のテクニック</h4>
+      <p>のどのどの筋肉が働くか、声帯の全体が振動するか、薄い縁だけが振動するかで、声はまったく変わります。</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>胸声（地声、モーダル、M1）</strong> 声帯の筋肉全体がいっしょに振動します。温かく、しっかりした、倍音の豊かな音で、ふだん話す声であり、低音から中音の力の土台です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>頭声とファルセット（裏声、M2）</strong> 声帯が長く薄くなり、主に薄い縁だけが振動します。軽く、フルートのような、浮かぶ音です（なめらかな頭声、または息の多い<em>ファルセット</em>）。
+        </div>
+        <div class="physics-fact-item">
+          <strong>ミックスボイス</strong> 声区の変わり目（<em>パッサッジョ</em>）をなめらかにつなぎます。筋肉のバランスを保つので、急にひっくり返ることなく、低い音から高い音まで音色がつながります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>ベルティング（ポップス、ミュージカル、ゴスペル）</strong> しっかりした息の支えと明るい母音で、胸声の力強さを高い音域まで運びます。迫力のある、まっすぐな声です。ふつう、女声でD5〜F5、男声でA4〜C5あたりまでです。
+        </div>
+        <div class="physics-fact-item">
+          <strong>ヴィブラート</strong> 力の抜けた、自然な周期的な揺れです（高さと大きさが1秒に約5〜7回）。長い音に温かさを加え、アンサンブルの中でもソロの声がはっきり聞こえます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>スキャットと倍音唱法</strong> ジャズの<em>スキャット</em>は、リズミカルな言葉（「シュビドゥ」）で管楽器のソロをまねます。<em>倍音唱法（ホーミーなど）</em>では、舌の形を細かく整えて、持続音の上の倍音を1つ強め、2つの音が同時に聞こえるようにします！
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">合唱の書き方（混声四部）</span>
+        <span class="k-ratio-chip">パートと音域</span>
+      </div>
+      <h4>合唱の中：混声四部のパートと音域</h4>
+      <p>混声合唱は、世界中で<strong>SATB</strong>（混声四部）の並びです。4つの主なパートを上から順に並べた名前です。大きな合唱団では、それぞれのパートをさらに上（I）と下（II）に分けて、8声にすることもあります：<em>SSAATTBB</em>。</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>ソプラノ（S）• 音域の目安 C4〜C6</strong> いちばん高い女声・児童の声。多くは主旋律と、和音のいちばん上の輝きを受け持ちます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>アルト（A）• 音域の目安 F3〜E5</strong> 低めの女声（またはカウンターテナー）。旋律のすぐ下で、和音の内側の温かさ（3度、7度、豊かな掛留）を加えます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>テノール（T）• 音域の目安 C3〜A4</strong> 高い男声（ト音記号で書いて、1オクターブ低く歌うことが多いです！）。歌うような対旋律や輝く高音で、上と下をつなぎます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>バス（B）• 音域の目安 E2〜E4</strong> いちばん低い男声で、合唱を支える土台です。バスの音が和音の根音を決めます。バスの高さが安定すると、残りの和音もぴたりと決まります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>メゾソプラノ、バリトン、カウンターテナー</strong> 大切な中間の声が3つあります。<em>メゾソプラノ</em>（A3〜A5、ソプラノとアルトをつなぐ豊かな声）、<em>バリトン</em>（G2〜G4、男声でいちばん多い声）、<em>カウンターテナー</em>（鍛えたファルセットや頭声で、アルトの音域を歌う男声）です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>そのほかの編成</strong>
+          <em>女声合唱（SSAA）</em>や<em>男声合唱（TTBB／バーバーショップ）</em>は、声を近くに集めて、よく響くハーモニーを作ります。今の<em>アカペラ</em>グループは、ドラムの代わりにボイスパーカッションを加えます。
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ ソプラノの音域</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ アルトの音域</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ テノールの音域</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ バスの土台</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">音程を合わせる、聴き合う</span>
+        <span class="k-ratio-chip">純正律</span>
+      </div>
+      <h4>アカペラの合唱が、ピアノより澄んで響くことがあるわけ</h4>
+      <p>ピアノは<strong>12平均律</strong>で調律されています。12の調すべてを使えるように、長3度は約14セント（半音のおよそ7分の1）高めです。でも歌う人は、フレットや鍵盤に縛られません。</p>
+      <p>伴奏なしで歌うとき、耳のよい合唱団は、自然に<strong>純正な振動比</strong>（オクターブ2:1、5度3:2、長3度5:4）に合わせます。長3度がうなりなく決まった瞬間、共通の倍音が強め合い、和音全体が急に豊かに、明るく花開きます（合唱で「ハモる」と言うのは、まさにこの瞬間です）。</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ 1声ずつ重ねる（バス → ソプラノ）</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ 混声四部の和音</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5分間の発声ウォーミングアップを開く</button>
+      </div>
+    </article>
+  `;
 }
 });

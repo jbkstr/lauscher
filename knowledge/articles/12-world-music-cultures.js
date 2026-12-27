@@ -21,7 +21,8 @@ registerArticle({
     "ar": "الأنظمة الموسيقية في العالم: 12 نغمة، الميكروتونالية والثقافة",
     sv: "Världens musiksystem: 12 toner, mikrotonalitet & kultur",
     el: "Μουσικά συστήματα του κόσμου: 12 νότες, μικροτονικότητα και πολιτισμός",
-    fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri"
+    fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri",
+    ja: "世界の音階と音律：12の音、微分音、文化"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "لماذا يُعدّ البيانو الغربي مجرد واحد من عوالم الإنسان الصوتية",
     sv: "Varför det västerländska pianot bara är ett av mänsklighetens klanguniversum",
     el: "Γιατί το δυτικό πιάνο είναι μόνο ένας από τους ηχητικούς κόσμους της ανθρωπότητας",
-    fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista"
+    fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista",
+    ja: "西洋のピアノは、たくさんある音の宇宙の1つにすぎない"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "موسيقى العالم والصوتيات",
     sv: "Världsmusik & akustik",
     el: "Μουσικές του κόσμου και ακουστική",
-    fi: "Maailmanmusiikki ja akustiikka"
+    fi: "Maailmanmusiikki ja akustiikka",
+    ja: "世界の音楽と音響"
   }),
   render: articleBody(html({
     de: `
@@ -2589,6 +2592,161 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>Mitä korvasi saa tästä?</strong> Jokainen perinne harjoittaa omaa musiikillista supervoimaansa: länsimainen harmonia terävöittää sointujen tehtävien ja modulaation kuulemista; maqam ja raga herkistävät <strong>mikrotonaalisen tutkasi</strong> sekä laulun ja jousisoittimien intonaation; gamelan ja afrikkalainen polyrytmi irrottavat jäykästä tahtien laskemisesta ja ankkuroivat grooven koko kehoon. Aina kun harjoittelet intervalleja Lauscherissa, kuuntelet <em>suhteita etkä jäykkiä nimiä</em> – ja juuri tämä uteliaisuus avaa jokaisen musiikkikulttuurin maailmassa.
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">文化、音律、微分音</span>
+        <h2>12の音の網目は「発明」。自然の法則ではない</h2>
+        <p class="article-lead">
+          ピアノやギター、西洋のポップスとともに育つと、1オクターブに12の決まった半音があることが、音楽の当たり前の姿に思えるかもしれません。でも世界を見わたすと、ずっと豊かな風景が広がります。オクターブを22や53の細かい歩みに分ける伝統、ピアノの鍵盤の間をすべるように音を曲げる伝統、2台1組の楽器をわざとうなりが出るように調律する伝統、西洋のコード進行を1つも使わずに1時間もの物語を語る伝統があります。
+        </p>
+
+        <h3>1. 西洋の折り合い：なぜピアノを少し「ずらして」調律したのか</h3>
+        <p>
+          物理では、いちばん澄んだ音程は、単純な整数の比で振動します（<em>純正律</em>）。純正な5度は<code>3:2</code>（約701.96セント）、純正な長3度は<code>5:4</code>（386.31セント）です。ところが純正な5度を12回重ねても、7オクターブ上にぴったりとは着きません。約<strong>23.5セント</strong>行きすぎてしまいます（<em>ピタゴラスコンマ</em>）。鍵盤楽器で1つの調を完全に純正に合わせると、遠い調はひどく外れて聞こえます。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>西洋の選択（19世紀から今日まで）</h5>
+            <p>何世紀もの間、不均等な<em>ウェル・テンペラメント</em>（バッハの時代のように、調ごとに性格がある音律）が使われたあと、西洋では<strong>12平均律（12-TET）</strong>が標準になりました。どの半音も、数学的にちょうど<code>100セント</code>です。耳は小さな代償を払います。長3度はどれも約<strong>14セント</strong>高く、5度はどれも約<strong>2セント</strong>狭くなります。その代わり、12の調すべてに自由に転調でき、声部が高く積み重なる和声（<em>縦</em>の構造）が手に入りました。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>世界の多くの伝統が選んだ道</h5>
+            <p>持続する基準の音（<em>ドローン／ブルドン</em>）の上で、巧みな旋律の物語（<em>横</em>の構造）を中心にする音楽は、和音で12の調をめぐる必要がありません。等しい半音を使わないので、倍音が澄んだまま残り、西洋の音の間にある表情豊かな微妙な色合いが使え、広大な音の世界（<em>マカーム</em>、<em>ラーガ</em>、<em>ダストガー</em>）が生まれます。</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>聴く実験：純正な三和音と、西洋の12平均律のピアノ</h4>
+          <p>まず音響的に純正な長三和音（<code>4:5:6</code>。5度は<code>3:2</code>、長3度は<code>5:4</code>）を聴き、続けて同じハ長調の和音を12平均律で聴きましょう。12平均律の長3度の、わずかな揺らぎに気づきますか？</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ 純正な三和音（4:5:6）</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ 12平均律</button>
+          </div>
+        </div>
+
+        <h3>2. 「微分音」とは？（セントとコンマ）</h3>
+        <p>
+          西洋の鍵盤の外にある音の高さを測るため、音響学ではオクターブをちょうど<strong>1,200セント</strong>に分けます。ピアノの半音は<code>100セント</code>。でもその間には、表情豊かな広い世界があります。
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>人の耳が聴き分けられる差</strong> 中音域では、訓練した耳なら、わずか<strong>3〜6セント</strong>の違いにも気づきます。とくに持続音に重ねると、小さなうなりや音色の変化でわかります。
+          </div>
+          <div class="physics-fact-item">
+            <strong>四分音と中立の歩み</strong> 本物の<strong>四分音</strong>は<code>50セント</code>、中立の<strong>四分の三音</strong>は<code>150セント</code>です。長調のように明るくも、短調のように悲しくもない、独特の落ち着いた旋律が生まれます。
+          </div>
+          <div class="physics-fact-item">
+            <strong>コンマ（約22〜24セント）</strong> トルコのマカーム理論では、全音を<strong>9つのホルダーのコンマ</strong>（1つ約22.6セント）に分けます。オクターブ全体では、とても細かい<strong>53の音の網目</strong>になります！
+          </div>
+          <div class="physics-fact-item">
+            <strong>音は点ではなく、動き</strong> 世界の多くの地域では、音は止まった鍵盤の1打ではありません。すべり、ヴィブラート、中心の高さのまわりの引力からなる、生きた身ぶりです。
+          </div>
+        </div>
+
+        <h3>3. アラブ、ペルシア、トルコの伝統：マカームとダストガー</h3>
+        <p>
+          モロッコからカイロ、バグダード、テヘランを経てイスタンブールまで、古典の芸術音楽はコード進行ではなく、表情豊かな旋律の道筋の中に息づいています。<strong>マカーム</strong>（アラブ）、<strong>マカム</strong>（トルコ）、<strong>ダストガー</strong>（ペルシア。<em>コロン</em>や<em>ソリ</em>という微分音の記号を使う）です。7音の音階を固定した材料として扱うのではなく、<strong>ジンス</strong>（複数形<em>アジュナース</em>）と呼ばれる、3〜5音の小さな部品で組み立てます。マカームは、細かな音律、好んで進む旋律の道（<em>サイル</em>。どこで始まり、向きを変え、落ち着くか）、感情の性格を、まとめて決めています。
+        </p>
+        <p>
+          いちばん特徴的なのが<strong>中立の音程</strong>です。とくに<em>中立3度</em>は約<strong>350セント</strong>で、短3度（300セント）と長3度（400セント）のちょうど真ん中です！ 西洋のピアノには、この高さがありません。フレットのない<em>ウード</em>や、葦笛の<em>ナーイ（ネイ）</em>では、明るくほろ苦い温かさで輝き、何世紀ものレパートリーの中心になっています。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>微分音の実験：3つの3度を並べる（マカーム・ラーストとバヤーティー）</h4>
+          <p>同じ根音の上で、西洋の長3度（<code>400セント</code>）、アラブの中立3度（<code>350セント</code>）、西洋の短3度（<code>300セント</code>）を比べましょう。続いて<strong>マカーム・ラースト</strong>（中立の第3音と第7音）と、<strong>マカーム・バヤーティー</strong>の特徴的な四分音の動きを聴きます：</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 長3度・中立3度・短3度</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ マカーム・ラースト（350と1050セント）</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ マカーム・バヤーティー（150セントの動き）</button>
+          </div>
+        </div>
+
+        <h3>4. 南アジア（パキスタンとインド）：ラーガ、22のシュルティ、タンプーラ、ターラ</h3>
+        <p>
+          北インドとパキスタンの古典音楽には、声楽の<em>カヤール</em>、信仰の歌<em>カッワーリー</em>、シタール、サーランギー、バーンスリーなどがあります。すべては、途切れることのない、倍音豊かな1つの基準の上に成り立っています。<strong>タンプーラ</strong>のきらめく持続音（ふつう主音<code>サ</code>と5度<code>パ</code>）です。和音が根音から根音へ跳ばないので、平均律の折り合いも必要ありません。
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22のシュルティ（微分音の目印）：</strong><em>ラーガ</em>が使う主な音（<em>スヴァラ</em>）は5、6、7つですが、音程は、オクターブの中の<strong>22の細かな位置（シュルティ）</strong>から選ばれます。たとえばラーガ・バイラヴの、とても低い<code>アティ・コーマル・レ</code>は、主音<code>サ</code>の約90セント上。ピアノの短2度（100セント）より少し近く、夜明けの荘厳な重みを生みます。</li>
+          <li><strong>音と音の間で生きる（ミーンド、アーンドーラン、ガマク）：</strong>シタールや声では、飾りのないまっすぐな音は、物足りなく感じられることがよくあります。本当の芸は、<em>ミーンド</em>（音と音をつなぐなめらかなすべり）、<em>アーンドーラン</em>（微分音のまわりのゆっくりした揺れ）、<em>ガマク</em>（力強い装飾）に宿ります。音楽は、着いた先の音と同じくらい、その間の曲線の中に生きています。</li>
+          <li><strong>ラーガと時間：</strong>ラーガは、1つの旋律の人格のようなものです。上行（<em>アーローハ</em>）と下行（<em>アヴァローハ</em>）の決まり、中心になる音（<em>ヴァーディー</em>）、さらにふさわしい時刻（朝の<em>バイラヴ</em>、真夜中の<em>ダルバーリー・カーナダー</em>など）まで決まっています。</li>
+          <li><strong>ターラ（めぐる時間）：</strong><em>タブラ</em>のリズムは、小節線をまっすぐ進むのではなく、閉じた輪をめぐります。16拍（<em>ティーンタール</em>）、10拍（<em>ジャプタール</em>）、7拍（<em>ルーパク</em>）などです。そして、磁石のような1拍目、<strong>サム</strong>に、いつも戻ってきます。</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>聴く実験：タンプーラの持続音（サ–パ）の上のラーガ・バイラヴ</h4>
+          <p>とくに低い第2音（<code>アティ・コーマル・レ</code>）と、下げた第6音（<code>コーマル・ダ</code>）に注目しましょう。旋律は<code>サ</code>へ戻って落ち着きます：</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ ラーガ・バイラヴ（タンプーラと22シュルティの音程）</button>
+          </div>
+        </div>
+
+        <h3>5. インドネシア（ジャワとバリ）：ガムラン、スレンドロ、ペロッグ、海の波</h3>
+        <p>
+          ジャワとバリの青銅の合奏<strong>ガムラン</strong>ほど、西洋の常識を大きく揺さぶる伝統は、なかなかありません。<code>A = 440 Hz</code>のような共通の基準はなく、<strong>主なガムランの楽団は、それぞれ大切に守られた独自の調律をもっています！</strong> 2つの楽団がいっしょに演奏することさえ、ふつうはできません。どの楽団も、自分だけの生きた声を守っているのです。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>スレンドロ：ほぼ等しい5つの歩み</h5>
+            <p>オクターブを12ではなく、およそ<strong>5つの広い歩み</strong>に分けます。1つは平均して約<code>240セント</code>です。大切なのは、理想的なスレンドロには、西洋の長3度も、純正な5度や4度もないことです。耳を、西洋の三和音の習慣から解き放ってくれます。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>ペロッグとオンバック（きらめく「波」）</h5>
+            <p><strong>ペロッグ</strong>は、不均等な7つの音（狭い歩みと広い跳躍）をもち、そこから5音の旋法を選びます。バリのガムランでは、青銅の鍵盤打楽器を2台1組で調律します。少し低い<em>プングンバン</em>と、相棒の<em>プンギサップ</em>（<strong>5〜8 Hz高い</strong>）です。いっしょに鳴らすと<strong>オンバック</strong>（「海の波」）が生まれます。わざと作るうなりで、わずかなずれが、合奏の響きの魂として大切にされています。</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ スレンドロ（ほぼ等しい約240セント）</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ バリのオンバック（約7 Hzのうなり）</button>
+        </div>
+
+        <h3>6. サハラ以南のアフリカと東アジア：ポリリズム、ブルーノート、静けさの芸術</h3>
+        <ul class="article-steps-list">
+          <li><strong>サハラ以南のアフリカ – かみ合う輪とタイムライン：</strong>ヨーロッパの交響曲が縦の和声を織るのに対し、西アフリカや中央アフリカの伝統的な合奏は、息をのむようなリズムの網を作ります。対照的な拍を同時にかみ合わせ（<strong>3対4</strong>や<strong>3対2</strong>、本物の<em>ポリリズム</em>）、鉄のベルの不均等な型<strong>ベル・タイムライン</strong>（12/8の<code>x . x . x x . x . x . x</code>など）が全体を導きます。1つの声が支配するのではなく、みんなのかみ合いと<em>コール＆レスポンス</em>が、生きたグルーヴを生みます。</li>
+          <li><strong>西アフリカが、ブルース、ジャズ、ポップスを変えた（ブルーノート！）：</strong>奴隷として連れて来られたアフリカの人々が、北アメリカで西洋のギター、ピアノ、金管に出会ったとき、声のように自在に下がる3度、5度、7度は、平均律の固いフレットや鍵盤には収まりませんでした。この文化の出会いから、微分音の<strong>ブルーノート</strong>が生まれました。今のブルース、ゴスペル、ジャズ、ソウル、ロックの、表情豊かな鼓動です。</li>
+          <li><strong>東アジア – 音色、指の表情、「間（ま）」：</strong>中国の古典音楽（<em>古琴</em>には100を超える触れ方やすべりの技法があります）も、日本の音楽（竹の<em>尺八</em>など）も、五音音階を中心にすることが多く、音の揺れ、息の質感、そして<strong>間（ま）</strong>の美しさに、とても細やかな表情を込めます。音と音の<em>あいだ</em>の張りつめた静けさが、音そのものと同じくらいの重みをもちます。</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8のベル・タイムライン＋4対3のポリリズム</button>
+        </div>
+
+        <h3>7. 文化を見わたす4つの軸と、耳が得るもの</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. 音の材料と音律</strong>
+              <span>西洋：12の固定した100セントの歩み（12平均律）。世界：5音のスレンドロ（約240セント）、22のシュルティ、53コンマのマカーム、自在に動く声の中心音。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. 縦の構造と横の構造</strong>
+              <span>西洋の和声は、積み重ねた和音で動きます。マカームやラーガは、途切れない基準の音の上に、細やかな微分音の線を織ります。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. 理想の響き</strong>
+              <span>きれいに溶け合う響きか、バリの<em>オンバック</em>のきらめくうなりか、シタールの駒（<em>ジャワーリー</em>）が生む「ビーン」という倍音か、竹の息まじりの響き（尺八）か。日本の三味線の「さわり」も、同じ仲間です。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. 音楽の時間</strong>
+              <span>まっすぐ進む3/4や4/4の小節か、めぐる<em>ターラ</em>か、不均等な12/8のタイムラインか、ゆったりと瞑想的な静けさ（<em>間</em>）か。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>耳は何を得る？</strong> どの伝統も、それぞれ違う力を育てます。西洋の和声は、コードの働きや転調を聴く力を、マカームとラーガは<strong>微分音のレーダー</strong>と、歌や弦楽器の音程を、ガムランとアフリカのポリリズムは、小節線を数える癖を破り、グルーヴを体全体に根づかせます。Lauscherで音程を練習するとき、聴いているのは<em>名札ではなく、音の関係</em>です。その好奇心が、地球のすべての音楽文化への扉を開きます。
         </div>
       </div>
     `
