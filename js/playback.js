@@ -1111,6 +1111,8 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "colpo registrato" : "colpi registrati"}`;
     } else if (lang === "fr") {
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "frappe enregistrée" : "frappes enregistrées"}`;
+    } else if (lang === "da") {
+      subEl.textContent = `${session.tapsMs.length} slag registreret`;
     } else if (lang === "no") {
       subEl.textContent = `${session.tapsMs.length} slag registrert`;
     } else if (lang === "el") {

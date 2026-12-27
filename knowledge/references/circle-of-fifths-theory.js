@@ -320,6 +320,112 @@ registerRenderers("circleOfFifthsTheory", {
     </details>
   `;
 },
+  da: function renderCircleOfFifthsTheoryHTML_DA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Den store ideen</span>
+        <span class="k-ratio-chip">3:2 • 12 tonearter</span>
+      </div>
+      <h4>Hvad er kvintcirklen – og hvorfor er den en cirkel?</h4>
+      <p>
+        Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>én b (♭)</strong> til på hvert trin.
+      </p>
+      <p>
+        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenterne. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Med klokken (+1 ♯) • Kvinter opad</h5>
+          <p><code>C → G → D → A → E → H → Fis</code><br>Klangen bliver lysere trin for trin. Rækkefølge på kryssene: <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: <em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Mod klokken (+1 ♭) • Kvarter opad</h5>
+          <p><code>C → F → B → Es → As → Des → Ges</code><br>Klangfarven bliver varmere og blødere. Rækkefølgen på b-ene er spejlvendt: <code>B – Es – As – Des – Ges – Ces</code> (<em>Kun En Abe Danser Gerne Cha-cha Frejdigt</em>).</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Sådan læser du den</span>
+            <span class="k-ratio-chip">Klokkelogik</span>
+          </div>
+          <h4>Læse &amp; bruge kvintcirklen på 20 sekunder</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Ytre ring = durtonearter, indre ring = parallelmol:</strong> Hvert kagestykke kobler en durtoneart med sin <strong>parallelmol</strong> lige under (<code>C / Am</code>, <code>G / Em</code>, <code>D / Hm</code>…). Begge deler <em>præcis de samme 7 toner og fortegnene</em> – mol ligger kun 3 halvtoner lavere (6. trin / <em>La</em>).</li>
+          <li><strong>1-sekunds-tricket for kryds:</strong> Se på det <em>sidste krydset</em> i fortegnene og gå <strong>én halvtone op</strong> – det er durtonika din! (f.eks. 2 kryds <code>Fis, Cis</code> → én halvtone over <code>Cis</code> = <strong>d-dur</strong>).</li>
+          <li><strong>1-sekunds-tricket for b-er:</strong> Den <em>næst sidste b-en</em> i fortegnene giver dig durtonearten direkte! (f.eks. 3 b-er <code>B, Es, As</code> → næst sidste er <strong>es-dur</strong>; kun <code>1♭ = f-dur</code> lærer du udenad).</li>
+          <li><strong>Læs venstre, midten &amp; højre som et vejkort:</strong> Hvert felt du vælger er <code>I</code> (tonika / hjemme). Venstre nabo er altid <strong>subdominanten (IV)</strong> og højre nabo er altid <strong>dominanten (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Hvorfor den er så nyttig</span>
+            <span class="k-ratio-chip">Umiddelbart musikalsk udbytte</span>
+          </div>
+          <h4>Hvad bliver virkelig enklere når du forstår kvintcirklen?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Direkte akkordkart for sangskrivning &amp; jamming</strong>
+            Se på blokken med 3 felt i cirklen over: tonika din plus venstre og højre nabo giver dig <strong>alle 6 vigtigste diatoniske akkorder</strong> i tonearten (<code>IV – I – V</code> yderst + <code>ii – vi – iii</code> inderst)! Tusindvis af pop-, rock-, vise- og gospelhits bruger ingenting udenfor denne kompakte blokken.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Uanstrengt transponering &amp; capobrug</strong>
+            For højt at synge? Skub akkordblokken på 3 felt med eller mod klokken langs cirklen – forholdene forbliver identiske (<code>I–V–vi–IV</code> i C flytter lige til <code>G–D–Em–C</code>, eller <code>F–C–Dm–B</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Naturlige toneartskifter (modulationer)</strong>
+            Nabofelt skiller sig kun med <strong>én enkelt tone</strong> (6 af 7 toner er lige!), så overganger fra vers til bro lyder silkebløde. At hoppe lige over cirklen (6 trin / tritonuspol) ændrer næsten hver tone for maksimal filmisk kontrast.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Hurtigere hørelære &amp; nodelæsning</strong>
+            Læg mærke til hvordan berømte jazz- og popprogressioner (<code>iii – vi – ii – V – I</code>) vandrer felt for felt <em>mod klokken</em> gennem yder- og inderringen! Øret begynder at føle grundtoner nærmest geometrisk i stedet for at gætte i blinde.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Øvningstips</span>
+            <span class="k-ratio-chip">Spil &amp; lyt</span>
+          </div>
+          <h4>4 effektive måder at øve med kvintcirklen på</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Bryd »kun C &amp; G«-vanen:</strong> Tag en ny frase, skala eller akkordkadence og flyt ét trin med klokken hver dag (<code>C → G → D → A</code>) eller mod klokken gennem de blæserevenlige b-tonearterne (<code>F → B → Es → As</code>). På 12 dage har du udforsket hele klaviaturet eller halsen.</li>
+          <li><strong>Lyt til kvintcirkelsekvenser (<code>vi–ii–V–I</code>):</strong> Tæl bagud mod kl. 12: hver akkord virker som en lille dominant som trækker mod næste felt! Tryk på afspil under for at høre denne magnetiske tiltrækningen i c-dur.</li>
+          <li><strong>Lån én nabofarve (bidominanter):</strong> Spiller du i c-dur og vil ha ekstra driv ind mod <code>G (V)</code>? Gå ét trin med klokken for at hente <code>Fis</code> og forvandle mol-<code>ii (Dm)</code> til en lys <strong>D7 (V/V)</strong> som peger lige mod G!</li>
+          <li><strong>Kontraster varme og lyse retninger i lyder:</strong> At gå mod venstre i cirklen (<code>I → IV → ♭VII</code>) lyder jordnært, sjælfuldt og afslappet; at klatre mod højre (<code>I → V → V/V</code>) driver spænding og lyshed fremover.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Hør cirkelgravitationen (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Hør drivet med klokken (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
+},
   no: function renderCircleOfFifthsTheoryHTML_NO() {
   return `
     <article class="knowledge-card">

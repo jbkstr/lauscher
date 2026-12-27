@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Uitleg • Tabulatuur",
+    "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "es": "Cómo funciona «Colocar los dedos»",
     "it": "Come funziona «Posizionare le dita»",
     "nl": "Zo werkt “Grepen plaatsen”",
+    "da": "Sådan fungerer »Placer greb«",
     "no": "Slik fungerer «Plasser grep»",
     "pl": "Jak działa „Ustawianie palców”",
     "tr": "“Parmak yerleştirme” nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "es": "Aquí colocas tú: lees una nota o un acorde y tocas la cuerda y el traste en el mástil.",
     "it": "Qui posizioni tu: leggi una nota o un accordo e tocchi corda e tasto sulla tastiera.",
     "nl": "Hier plaats je zelf: je leest een toon of akkoord en tikt op de toets op snaar en fret.",
+    "da": "Her sætter du ind selv: Du læser en tone eller akkord og trykker på streng og bånd på gribebrættet.",
     "no": "Her setter du inn selv: Du leser en tone eller akkord og trykker på streng og bånd på gripebrettet.",
     "pl": "Tutaj ustawiasz samodzielnie: czytasz dźwięk lub akord i dotykasz struny i progu na gryfie.",
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
@@ -242,6 +245,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Met het toetsenbord</h4>
         <p>De pijltjestoetsen bewegen je over de toets, Enter of spatie tikt op het vakje en Delete maakt de snaar leeg. Als sneltoetsen zijn ingeschakeld, zet een cijfertoets direct die fret op de huidige snaar.</p>
+      </div>
+    `,
+    da: `
+      <h3>Sådan går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Læse:</strong> Scenen angiver en tone eller akkord. Gribebrættet ligger som i taben, med den lyse streng øverst.</li>
+        <li><strong>2. Sette ind:</strong> Tryk på streng og bånd. Hver tone klinger. Ved akkorder gør et andre tryk tonen om til en <strong>X</strong>: denne streng spiller du ikke. Det tredje trykket tømmer feltet igen. Et andet bånd på samme streng flytter fingeren.</li>
+        <li><strong>3. Vurdere:</strong> Toner tæller med det samme. Ved akkorder trykker du på <strong>Tjek</strong> så snart grebet dit er klart.</li>
+        <li><strong>4. Fejl:</strong> Kun det som ikke passer bliver markeret. Med <strong>Facit</strong> hører du hvordan akkorden skal lyde. Med <strong>Næste</strong> får du se løsningen.</li>
+      </ul>
+
+      <h3>De fem niveauerne</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, én tone:</strong> Stamtoner op til 4. bånd. Ét rigtigt sted er nok, ringene viser derefter de øvrige.</li>
+        <li><strong>Niveau 2, alle steder:</strong> Alle tolv toner i udsnit op til 12. bånd. Her leder du op hvert sted der tonen ligger.</li>
+        <li><strong>Niveau 3, åbn greb:</strong> Otte akkorder med løse strenge.</li>
+        <li><strong>Niveau 4, septimakkorder:</strong> Otte åbn greb med septim.</li>
+        <li><strong>Niveau 5, barré og powerchords:</strong> Flytbare former op til 9. bånd, uden løse strenge.</li>
+      </ul>
+      <p>Niveau 1 og 2 findes også for bas, akkordniveauerne kun for guitar.</p>
+
+      <h3>Når et greb godkendes</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kun akkordtoner:</strong> Ingen tone hører hjemme et andet sted, og ingen mangler. I septimakkorder kan kvinten udelades, som i almindelig C7.</li>
+        <li><strong>Grundtone nederst:</strong> Den dybeste tone er grundtonen.</li>
+        <li><strong>Spilbart:</strong> Fire fingre er nok. Det behøver ikke at være det mest kendte grebet, og tre strenge holder ofte.</li>
+        <li><strong>Stumme strenge:</strong> En streng med X og en urørt streng tæller ens, ingen af dem klinger. X-en hjælper dig at tænke gennem grebet, men er ikke påbudt. En åben streng som klinger med, har 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Med tastaturet</h4>
+        <p>Piltasterne flytter dig over gribebrættet, Enter eller mellemrumstasten trykker på feltet, Delete tømmer strengen. Når hurtigtaster er slået på, sætter et ciffer direkte ind båndet på den aktuelle streng.</p>
       </div>
     `,
     no: `

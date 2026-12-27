@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Uitleg • Tabulatuur",
+    "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "es": "Cómo funciona «Acordes en tablatura»",
     "it": "Come funziona «Accordi in tablatura»",
     "nl": "Zo werkt “Akkoorden in tab”",
+    "da": "Sådan fungerer »Akkorder i tab«",
     "no": "Slik fungerer «Akkorder i tab»",
     "pl": "Jak działają „Akordy w tabulaturze”",
     "tr": "“Tabda akorlar” nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "es": "En una tablatura, un acorde forma un dibujo de números. Aquí aprendes a reconocerlo de un vistazo, sin leer cada número por separado.",
     "it": "In una tablatura un accordo forma un disegno di numeri. Qui impari a riconoscerlo a colpo d’occhio, senza leggere ogni numero da solo.",
     "nl": "In een tab staat een akkoord als een cijferpatroon. Hier leer je dit patroon in één oogopslag te herkennen, in plaats van elk cijfer apart te lezen.",
+    "da": "En akkord står i taben som et talbillede. Her lærer du at kende igen dette billedet med ét blik i stedet for at læse hvert tal for sig.",
     "no": "En akkord står i taben som et tallbilde. Her lærer du å kjenne igjen dette bildet med ett blikk i stedet for å lese hvert tall for seg.",
     "pl": "W tabulaturze akord tworzy układ liczb. Tutaj nauczysz się rozpoznawać go od razu, bez czytania każdej liczby z osobna.",
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
@@ -224,6 +227,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Eén akkoord, veel grepen</h4>
         <p>Elk akkoord kun je op meerdere plekken pakken. In niveau 1 tot en met 3 zie je steeds dezelfde greep, in niveau 4 komen sommige akkoorden op twee plekken voor. Meer vind je op de toets onder “Hulpmiddelen”.</p>
+      </div>
+    `,
+    da: `
+      <h3>Sådan går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Se på:</strong> Tal oven på hinanden slår du an samtidig, tal ved siden af hinanden efter tur. På en linje uden tal klinger ikke strengen med.</li>
+        <li><strong>2. Lytte, hvis du vil:</strong> <strong>Hør akkord</strong> spiller grebet. Sådan hører du også om den klinger som dur eller mol.</li>
+        <li><strong>3. Svare:</strong> Tryk på navnet som passer. Bagefter angiver scenen tonerne i grebet.</li>
+        <li><strong>4. Fejl:</strong> Scenen fortæller dig hvordan du ville kendt igen akkorden du valgte. Med <strong>Dit valg</strong> og <strong>Facit</strong> sammenligner du klangen af begge.</li>
+      </ul>
+
+      <h3>De fire niveauer</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, åbn greb:</strong> Otte greb med løse strenge, først sammen, så tone for tone.</li>
+        <li><strong>Niveau 2, septimakkorder:</strong> Otte åbn greb med septim. Den bringer spænding ind i klangen.</li>
+        <li><strong>Niveau 3, brudt:</strong> Greb fra niveau 1 og 2 som plukkemønstre. Sæt tallene sammen igen til ét greb i hovedet.</li>
+        <li><strong>Niveau 4, barré og powerchords:</strong> Her kan du flytte formen, og navnet følger med. En powerchord har kun grundtone og kvint, derfor er den hverken dur eller mol.</li>
+      </ul>
+
+      <h3>Dette kan du se efter</h3>
+      <ul class="article-steps-list">
+        <li><strong>Det nederste tal:</strong> I alle greb i denne øvelse er den dybeste tone grundtone.</li>
+        <li><strong>Samme tal, andre strenge:</strong> e-dur og a-mol har næsten samme talbillede. For a-mol ligger det én linje højere.</li>
+        <li><strong>Dur eller mol:</strong> Forskellen er ét eneste tal, ét bånd fra hinanden.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Én akkord, mange greb</h4>
+        <p>Enhver akkord kan tages flere steder. I niveau 1 til 3 ser du altid det samme grebet, i niveau 4 nogle akkorder på to steder. Flere finder du i gribebrættet under »Værktøjer«.</p>
       </div>
     `,
     no: `

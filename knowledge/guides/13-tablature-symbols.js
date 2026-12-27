@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Handleiding • Tabulatuur",
+    "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "es": "Cómo funcionan los «Signos de ejecución»",
     "it": "Come funzionano i «Segni di esecuzione»",
     "nl": "Zo werkt “Speeltekens”",
+    "da": "Sådan fungerer »Spilletegn«",
     "no": "Slik fungerer «Spilletegn»",
     "pl": "Jak działają „Znaki wykonawcze”",
     "tr": "“Çalış İşaretleri” nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "es": "Los números dicen dónde pisar. Los signos dicen cómo se toca la nota. Aquí aprendes las dos formas: impresa y tal como aparece en las tablaturas de internet.",
     "it": "I numeri dicono dove premere. I segni dicono come si suona la nota. Qui impari entrambe le forme: stampata e come appare nelle tablature in internet.",
     "nl": "Cijfers vertellen waar je je vingers zet. Tekens vertellen hoe de noot wordt gespeeld. Hier leer je beide vormen: gedrukt en zoals ze in tabs van internet staan.",
+    "da": "Tal fortæller hvor du tager greb. Tegn fortæller hvordan tonen spilles. Her lærer du begge formene: trykte noder og sådan de ser ud i internet-tabs.",
     "no": "Tall forteller hvor du tar grep. Tegn forteller hvordan tonen spilles. Her lærer du begge formene: trykte noter og slik de ser ut i internett-tabs.",
     "pl": "Liczby mówią, gdzie przycisnąć strunę. Znaki mówią, jak zagrać dźwięk. Tutaj poznasz obie formy: drukowaną i taką, jaką widać w tabulaturach internetowych.",
     "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",
@@ -344,6 +347,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Geen vaste norm</h4>
         <p>Tabs zijn niet uniform. Hetzelfde teken kan er anders uitzien of iets anders betekenen. Vaak staat er aan het begin of einde een legenda, en die is bepalend.</p>
+      </div>
+    `,
+    da: `
+      <h3>Sådan går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Læse:</strong> Nogle gange ser du et tegn og leder efter betydningen, anden gange er det omvendt. <strong>Hint</strong> giver dig et tip.</li>
+        <li><strong>2. Svare:</strong> Bagefter står navnet på tegnet på scenen, og du hører hvordan det lyder. På forhånd ville begge dele afsløret løsningen.</li>
+        <li><strong>3. Fejl:</strong> Du får vide hvilket tegn dit valg hører til, og kan prøve én gang til. Begge kommer tilbage senere.</li>
+      </ul>
+
+      <h3>Niveau 1: Grundtegn</h3>
+      <ul class="article-steps-list">
+        <li><strong>Åben streng</strong> <code>0</code>: Du spiller strengen uden at trykke den ned.</li>
+        <li><strong>Dæmpet tone</strong> <code>x</code>: Gribehånden kun berører strengen. Det klikker, uden klar tone.</li>
+        <li><strong>Tal oven på hinanden:</strong> Alle toner slås an samtidig.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår kun an den første tone. For den anden slår en gribefinger ned på strengen.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Du trækker fingeren af, og den dybere tone klinger.</li>
+        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glider langs strengen til næste bånd, op eller ned.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Du trækker strengen til siden til tonen stiger.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Gribefingeren bevæger strengen let, så tonen dirrer.</li>
+      </ul>
+
+      <h3>Niveau 2: Flere tegn</h3>
+      <ul class="article-steps-list">
+        <li><strong>Halvtone-bend</strong> <code>7b8</code>: Pilen bærer ½. Du bender én halvtone op, så langt som ét bånd.</li>
+        <li><strong>Heltone-bend</strong> <code>7b9</code>: Pilen bærer »fuld«. Du bender én heltone op, så langt som to bånd.</li>
+        <li><strong>Bend med release</strong> <code>7b9r7</code>: Du bender op og slipper strengen tilbage igen.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Håndryggen ligger let på strengene ved stolen. Det lyder kort og dæmpet. Den stiplede linje viser hvor længe.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Tonerne klinger videre og overlapper hinanden.</li>
+        <li><strong>Flageolet</strong> <code>&lt;12&gt;</code>: Du berører strengen lige over båndstaven uden at trykke den ned. Tonen klinger lyst som en klokke.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: En finger på anslagshånden slår ned på båndet.</li>
+        <li><strong>Trille</strong> <code>5tr7</code>: Du veksler hurtigt mellem to toner.</li>
+        <li><strong>Nedslag</strong> <code>d</code>: Du slår an nedad, mod gulvet. På tryk er tegnet kantede og åbent nederst.</li>
+        <li><strong>Opslag</strong> <code>u</code>: Du slår an opad. På tryk ser tegnet ud som en V.</li>
+        <li><strong>Tal i parentes</strong> <code>(5)</code>: Tonen klinger kun videre, eller du spiller den svagt. Hvad som menes, står i tegnforklaringen.</li>
+      </ul>
+
+      <h3>Niveau 3: Efter gehør</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lyt:</strong> Alle svar begynder på samme bånd. Lyt nøje og vælg tegnet som passer.</li>
+        <li><strong>Opad:</strong> Ved hammer-on hopper den anden tone op uden nyt anslag, ved slide glider den bånd for bånd, og ved bend stiger den trinløst.</li>
+        <li><strong>Nedad:</strong> Hører du et nyt anslag? Da er begge toner slået an. Ved pull-off hopper tonen lige ned. Ved slide hører du kort tonen på båndet imellem.</li>
+        <li><strong>Én tone:</strong> Bliver den stående, dirrer den, eller stiger den med ét eller to bånd?</li>
+        <li><strong>Sammenligne:</strong> Efter en fejl spiller du af begge lydene med <strong>Dit valg</strong> og <strong>Facit</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ingen fast norm</h4>
+        <p>Tabs er ikke ensartede. Det samme tegn kan se anderledes ud eller betyde noget andet. Ofte står det en tegnforklaring i starten eller slutningen, og den gælder.</p>
       </div>
     `,
     no: `

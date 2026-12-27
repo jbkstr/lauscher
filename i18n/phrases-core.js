@@ -15,6 +15,7 @@ registerColocatedPhrases({
     ar: "الملف فارغ.",
     nl: "Het bestand is leeg.",
     sv: "Filen är tom.",
+    da: "Filen er tom.",
     no: "Filen er tom.",
     el: "Το αρχείο είναι κενό."
   },
@@ -29,6 +30,7 @@ registerColocatedPhrases({
     ar: "الملف كبير جدًا بالنسبة لنسخة احتياطية من الملف الشخصي.",
     nl: "Het bestand is te groot voor een profielback-up.",
     sv: "Filen är för stor för en profilkopia.",
+    da: "Filen er for stor til at være en profilsikkerhedskopi.",
     no: "Filen er for stor til å være en profilsikkerhetskopi.",
     el: "Το αρχείο είναι πολύ μεγάλο για αντίγραφο προφίλ."
   },
@@ -43,6 +45,7 @@ registerColocatedPhrases({
     ar: "تعذّرت قراءة الملف – حاول مرة أخرى.",
     nl: "Het bestand kon niet worden gelezen – probeer het opnieuw.",
     sv: "Filen kunde inte läsas – försök igen.",
+    da: "Filen kunne ikke læses – prøv igen.",
     no: "Filen kunne ikke leses – prøv igjen.",
     el: "Δεν ήταν δυνατή η ανάγνωση του αρχείου. Δοκίμασε ξανά."
   },
@@ -57,6 +60,7 @@ registerColocatedPhrases({
     ar: "فشل الحفظ (مساحة التخزين ممتلئة أو محظورة) – يبقى ملفك الحالي دون تغيير.",
     nl: "Opslaan mislukt (opslag vol of geblokkeerd) – je huidige profiel blijft ongewijzigd.",
     sv: "Det gick inte att spara (lagringen är full eller blockerad) – din nuvarande profil är oförändrad.",
+    da: "Lagring mislykkedes (lagringen er fuld eller blokeret) – din nuværende profil forbliver uændret.",
     no: "Lagring mislyktes (lagringen er full eller blokkert) – den nåværende profilen din forblir uendret.",
     el: "Η αποθήκευση απέτυχε (ο χώρος είναι γεμάτος ή κλειδωμένος). Το τωρινό προφίλ σου δεν αλλάζει."
   },
@@ -71,6 +75,7 @@ registerColocatedPhrases({
     ar: "هذا الملف ليس نسخة احتياطية من Lauscher. اختر ملفًا باسم «lauscher-profil-….json».",
     nl: "Dit bestand is geen Lauscher-back-up. Kies een bestand “lauscher-profil-….json”.",
     sv: "Den här filen är ingen säkerhetskopia från Lauscher. Välj en fil av typen ”lauscher-profil-….json”.",
+    da: "Denne fil er ikke en Lauscher-sikkerhedskopi. Vælg en fil som hedder »lauscher-profil-….json«.",
     no: "Denne filen er ikke en Lauscher-sikkerhetskopi. Velg en fil som heter «lauscher-profil-….json».",
     el: "Αυτό το αρχείο δεν είναι αντίγραφο του Lauscher. Διάλεξε ένα αρχείο «lauscher-profil-….json»."
   },
@@ -85,6 +90,7 @@ registerColocatedPhrases({
     ar: "لم يُحمَّل الملف الشخصي",
     nl: "Profiel niet geladen",
     sv: "Profilen lästes inte in",
+    da: "Profil ikke indlæst",
     no: "Profil ikke lastet inn",
     el: "Το προφίλ δεν φορτώθηκε"
   },
@@ -99,6 +105,7 @@ registerColocatedPhrases({
     ar: "تم تحميل الملف الشخصي",
     nl: "Profiel geladen",
     sv: "Profilen har lästs in",
+    da: "Profil indlæst",
     no: "Profil lastet inn",
     el: "Το προφίλ φορτώθηκε"
   },
@@ -113,6 +120,7 @@ registerColocatedPhrases({
     ar: "نسخة Lauscher الاحتياطية",
     nl: "Lauscher-back-up",
     sv: "Säkerhetskopia från Lauscher",
+    da: "Lauscher-sikkerhedskopi",
     no: "Lauscher-sikkerhetskopi",
     el: "Αντίγραφο Lauscher"
   },
@@ -127,6 +135,7 @@ registerColocatedPhrases({
     ar: "حلقة",
     nl: "Pendel",
     sv: "Slinga",
+    da: "Pendel",
     no: "Pendel",
     el: "Λούπα"
   },
@@ -163,6 +172,7 @@ registerColocatedPhrases({
     ar: "(مازورة عشوائية)",
     nl: "(Willekeurige maat)",
     sv: "(Slumpad takt)",
+    da: "(Tilfældig takt)",
     no: "(Tilfeldig takt)",
     el: "(Τυχαίο μέτρο)"
   },
@@ -177,6 +187,7 @@ registerColocatedPhrases({
     ar: "+ تصميم",
     nl: "+ Ontwerpen",
     sv: "+ Skapa",
+    da: "+ Udform",
     no: "+ Utform",
     el: "+ Σχεδίαση"
   },
@@ -191,6 +202,7 @@ registerColocatedPhrases({
     ar: "+ sus2، نصف ناقص وناقص كامل، m(maj7)",
     nl: "+ sus2, half- &amp; volledig verm., m(maj7)",
     sv: "+ sus2, halv- &amp; helförm., m(maj7)",
+    da: "+ sus2, halv- &amp; helformindsket, m(maj7)",
     no: "+ sus2, halv- &amp; helforminsket, m(maj7)",
     el: "+ sus2, ημιελαττωμένη και ελαττωμένη, m(maj7)"
   },
@@ -205,6 +217,7 @@ registerColocatedPhrases({
     ar: "+ النبضة الصاعدة «و» &amp; ثلاثية ذات السن",
     nl: "+ „en“-offbeats &amp; achtstetriolen",
     sv: "+ ”och”-offbeat &amp; åttondelstriol",
+    da: "+ »og«-offbeat &amp; ottendedelstriol",
     no: "+ «og»-offbeat &amp; åttendedelstriol",
     el: "+ off-beat στο «και» και τρίηχα ογδόων"
   },
@@ -219,6 +232,7 @@ registerColocatedPhrases({
     ar: "+8.5 dB",
     nl: "+8,5 dB",
     sv: "+8,5 dB",
+    da: "+8,5 dB",
     no: "+8,5 dB",
     el: "+8,5 dB"
   },
@@ -233,6 +247,7 @@ registerColocatedPhrases({
     ar: "أوكتاف واحد",
     nl: "1 octaaf",
     sv: "1 oktav",
+    da: "1 oktav",
     no: "1 oktav",
     el: "1 οκτάβα"
   },
@@ -247,6 +262,7 @@ registerColocatedPhrases({
     ar: "مازورة عدّ تمهيدي، مازورة نموذجية – ثم تنقر الإيقاع مباشرة على اللوحة",
     nl: "1 maat aftellen, 1 maat voorbeeld – daarna tik je het ritme direct na op de pad",
     sv: "1 takts inräkning, 1 takts förlaga – tryck sedan rytmen direkt på plattan",
+    da: "1 takt optælling, 1 takt mønster – så klapper du rytmen efter på feltet",
     no: "1 takt opptelling, 1 takt mønster – så klapper du rytmen etter på paden",
     el: "1 μέτρο προμέτρημα, 1 μέτρο ρυθμός, και μετά χτύπα τον ρυθμό στην επιφάνεια"
   },
@@ -261,6 +277,7 @@ registerColocatedPhrases({
     ar: "1. النغمة الأساسية (موجتان طويلتان)",
     nl: "1. Grondtoon (2 lange golven)",
     sv: "1. Grundton (2 långa vågor)",
+    da: "1. Grundtone (2 lange bølger)",
     no: "1. Grunntone (2 lange bølger)",
     el: "1. Θεμέλιος (2 μεγάλα κύματα)"
   },
@@ -275,6 +292,7 @@ registerColocatedPhrases({
     ar: "1. التعرّف على النمط / السلم",
     nl: "1. Modus / toonladder herkennen",
     sv: "1. Känn igen modus / skala",
+    da: "1. Genkend kirketoneart / skala",
     no: "1. Gjenkjenne modus / skala",
     el: "1. Αναγνώριση τρόπου / κλίμακας"
   },
@@ -289,6 +307,7 @@ registerColocatedPhrases({
     ar: "1. اختيار المدى الصوتي",
     nl: "1. Stembereik kiezen",
     sv: "1. Välj röstomfång",
+    da: "1. Vælg stemmeomfang",
     no: "1. Velg stemmeomfang",
     el: "1. Επιλογή φωνητικής έκτασης"
   },
@@ -303,6 +322,7 @@ registerColocatedPhrases({
     ar: "12 نطاقًا تشمل 800 Hz و1.6k &amp; 12k",
     nl: "12 banden incl. 800 Hz, 1,6k &amp; 12k",
     sv: "12 band inkl. 800 Hz, 1,6k &amp; 12k",
+    da: "12 bånd inkl. 800 Hz, 1,6k &amp; 12k",
     no: "12 bånd inkl. 800 Hz, 1,6k &amp; 12k",
     el: "12 ζώνες μαζί με 800 Hz, 1,6k και 12k"
   },
@@ -317,6 +337,7 @@ registerColocatedPhrases({
     ar: "12 سلمًا، علامات التحويل، السلالم المتوازية وتنويعات الصغير",
     nl: "12 toonsoorten, voortekens, parallellen & mineurvarianten",
     sv: "12 tonarter, förtecken, varianttonart och parallelltonart samt mollformer",
+    da: "12 tonearter, fortegn, paralleler & molvarianter",
     no: "12 tonearter, fortegn, paralleller & mollvarianter",
     el: "12 τονικότητες, οπλισμοί, ομώνυμη/σχετική ελάσσονα και μορφές ελάσσονας"
   },
@@ -331,6 +352,7 @@ registerColocatedPhrases({
     ar: "2. النغمة المميِّزة &amp; اللون الصوتي",
     nl: "2. Karakteristieke noot &amp; klankkleur",
     sv: "2. Karaktärston &amp; klangfärg",
+    da: "2. Karaktertone &amp; klangfarve",
     no: "2. Karaktertone &amp; klangfarge",
     el: "2. Χαρακτηριστική νότα και ηχόχρωμα"
   },
@@ -355,6 +377,7 @@ registerColocatedPhrases({
     ar: "2. نغمة المسافة ({r}× عدد الموجات)",
     nl: "2. Intervaltoon ({r}x zoveel golven)",
     sv: "2. Intervallton ({r}x så många vågor)",
+    da: "2. Intervaltone ({r}x så mange bølger)",
     no: "2. Intervalltone ({r}x så mange bølger)",
     el: "2. Νότα διαστήματος ({r}x κύματα)"
   },
@@ -369,6 +392,7 @@ registerColocatedPhrases({
     ar: "2/4 و3/4 و4/4 &amp; الوزن المترنّح 6/8",
     nl: "2/4, 3/4, 4/4 &amp; samengestelde 6/8",
     sv: "2/4, 3/4, 4/4 &amp; gungande 6/8",
+    da: "2/4, 3/4, 4/4 &amp; 6/8-vuggetakt",
     no: "2/4, 3/4, 4/4 &amp; 6/8-vuggetakt",
     el: "2/4, 3/4, 4/4 και σύνθετο 6/8"
   },
@@ -383,6 +407,7 @@ registerColocatedPhrases({
     ar: "3. القفلات النمطية &amp; حلقات التآلفات",
     nl: "3. Modale cadensen &amp; akkoordpendels",
     sv: "3. Modala kadenser &amp; ackordslingor",
+    da: "3. Modale kadencer &amp; akkordpendler",
     no: "3. Modale kadenser &amp; akkordpendler",
     el: "3. Τροπικές πτώσεις και λούπες συγχορδιών"
   },
@@ -397,6 +422,7 @@ registerColocatedPhrases({
     ar: "3. التناغم في الأذن (الموجة المركّبة)",
     nl: "3. Samenklank in je oor (somgolf)",
     sv: "3. Samklangen i örat (summavåg)",
+    da: "3. Samklang i øret (sumbølge)",
     no: "3. Samklang i øret (sumbølge)",
     el: "3. Συνολική κυματομορφή στο αυτί σου (άθροισμα)"
   },
@@ -411,6 +437,7 @@ registerColocatedPhrases({
     ar: "4 علامات بيضاء من Do وRe وMi وFa – مثالي للبداية",
     nl: "4 halve noten uit Do, Re, Mi en Fa – ideaal om te beginnen",
     sv: "4 halvnoter av Do, Re, Mi och Fa – perfekt som start",
+    da: "4 halvnoder fra Do, Re, Mi og Fa – ideelt for at komme i gang",
     no: "4 halvnoter fra Do, Re, Mi og Fa – ideelt for å komme i gang",
     el: "4 μισά από Do, Re, Mi και Fa, ιδανικά για αρχή"
   },
@@ -425,6 +452,7 @@ registerColocatedPhrases({
     ar: "4 علامات بيضاء في منطقة التوتر العليا (Sol وLa وTi وDo)",
     nl: "4 halve noten in het bovenste tetrachord (Sol, La, Ti, Do)",
     sv: "4 halvnoter i det övre tetrakordet (Sol, La, Ti, Do)",
+    da: "4 halvnoder i øvre spændingsrum (Sol, La, Ti, Do)",
     no: "4 halvnoter i øvre spenningsrom (Sol, La, Ti, Do)",
     el: "4 μισά στο πάνω τετράχορδο (Sol, La, Ti, Do)"
   },
@@ -439,6 +467,7 @@ registerColocatedPhrases({
     ar: "4 علامات بيضاء عبر جميع درجات السولفيج السبع (من Do إلى Do)",
     nl: "4 halve noten over alle zeven solfège-trappen (Do tot Do)",
     sv: "4 halvnoter över alla sju solfègesteg (Do till Do)",
+    da: "4 halvnoder over alle syv solfège-trin (Do til Do)",
     no: "4 halvnoter over alle sju solfège-trinn (Do til Do)",
     el: "4 μισά σε όλες τις επτά βαθμίδες του σολφέζ (Do έως Do)"
   },
@@ -453,6 +482,7 @@ registerColocatedPhrases({
     ar: "وزن 4/4 مقابل فالس 3/4",
     nl: "4/4-maat vs. 3/4-wals",
     sv: "4/4-takt eller 3/4-vals",
+    da: "4/4-takt vs. 3/4-vals",
     no: "4/4-takt vs. 3/4-vals",
     el: "Κοινό 4/4 ή βαλς 3/4"
   },
@@ -479,6 +509,7 @@ registerColocatedPhrases({
     ar: "63 Hz إلى 8 kHz (معادل قياسي)",
     nl: "63 Hz tot 8 kHz (standaard-EQ)",
     sv: "63 Hz till 8 kHz (standard-EQ)",
+    da: "63 Hz til 8 kHz (standard-EQ)",
     no: "63 Hz til 8 kHz (standard-EQ)",
     el: "63 Hz έως 8 kHz (τυπικό EQ)"
   },
@@ -513,6 +544,7 @@ registerColocatedPhrases({
     ar: "8× أوكتاف",
     nl: "8× oct",
     sv: "8× okt",
+    da: "8× okt",
     no: "8× okt",
     el: "8× οκτ."
   },
@@ -527,6 +559,7 @@ registerColocatedPhrases({
     ar: "هابط",
     nl: "Dalend",
     sv: "Nedåt",
+    da: "Nedad",
     no: "Nedover",
     el: "Κατιόντα"
   },
@@ -541,6 +574,7 @@ registerColocatedPhrases({
     ar: "هابط:",
     nl: "Dalend:",
     sv: "Nedåt:",
+    da: "Nedad:",
     no: "Nedover:",
     el: "Κατιόντα:"
   },
@@ -555,6 +589,7 @@ registerColocatedPhrases({
     ar: "ذوات السن والثلاثيات",
     nl: "Achtsten & triolen",
     sv: "Åttondelar och trioler",
+    da: "Ottendedele & trioler",
     no: "Åttendedeler & trioler",
     el: "Όγδοα και τρίηχα"
   },
@@ -569,6 +604,7 @@ registerColocatedPhrases({
     ar: "أزواج ذوات السن في 4/4 &amp; فالس 3/4",
     nl: "Achtsteparen in 4/4 &amp; 3/4-wals",
     sv: "Åttondelspar i 4/4 &amp; 3/4-vals",
+    da: "Ottendedelspar i 4/4 &amp; 3/4-vals",
     no: "Åttendedelspar i 4/4 &amp; 3/4-vals",
     el: "Ζευγάρια ογδόων σε 4/4 και βαλς 3/4"
   },
@@ -583,6 +619,7 @@ registerColocatedPhrases({
     ar: "أربيجيو التآلف (هابط ↘)",
     nl: "Akkoorden (Arpeggio ↘)",
     sv: "Ackordarpeggio (nedåt ↘)",
+    da: "Akkord-arpeggio (nedad ↘)",
     no: "Akkord-arpeggio (nedover ↘)",
     el: "Συγχορδίες (αρπισμός ↘)"
   },
@@ -597,6 +634,7 @@ registerColocatedPhrases({
     ar: "أربيجيو التآلف (صاعد ↗)",
     nl: "Akkoord-arpeggio (omhoog ↗)",
     sv: "Ackordarpeggio (uppåt ↗)",
+    da: "Akkord-arpeggio (opad ↗)",
     no: "Akkord-arpeggio (oppover ↗)",
     el: "Συγχορδίες (αρπισμός ↗)"
   },
@@ -611,6 +649,7 @@ registerColocatedPhrases({
     ar: "التآلفات",
     nl: "Akkoorden",
     sv: "Ackord",
+    da: "Akkorder",
     no: "Akkorder",
     el: "Συγχορδίες"
   },
@@ -625,6 +664,7 @@ registerColocatedPhrases({
     ar: "التآلفات (متزامنة)",
     nl: "Akkoorden (Gelijktijdig)",
     sv: "Ackord (samtidigt)",
+    da: "Akkorder (samklang)",
     no: "Akkorder (samtidig)",
     el: "Συγχορδίες (ταυτόχρονες)"
   },
@@ -639,6 +679,7 @@ registerColocatedPhrases({
     ar: "تُعزف نغمات التآلف بالتتابع من الأعلى إلى الأسفل",
     nl: "Akkoordtonen klinken na elkaar van boven naar beneden",
     sv: "Ackordets toner faller uppifrån och ner",
+    da: "Akkordtoner klinger efter hinanden ovenfra og ned",
     no: "Akkordtoner klinger etter hverandre ovenfra og ned",
     el: "Οι νότες της συγχορδίας κατεβαίνουν από πάνω προς τα κάτω"
   },
@@ -653,6 +694,7 @@ registerColocatedPhrases({
     ar: "تُعزف نغمات التآلف بالتتابع من الأسفل إلى الأعلى – مثالي لتمييز الثالثات والسابعات المفردة",
     nl: "Akkoordtonen klinken na elkaar van onder naar boven – ideaal om aparte tertsen &amp; septiemen te onderscheiden",
     sv: "Ackordets toner rullar uppåt en i taget – perfekt för att höra ters, kvint &amp; septima tydligt",
+    da: "Akkordtoner klinger efter hinanden nedenfra og op – ideelt for at høre de enkelte tertser &amp; septimer",
     no: "Akkordtoner klinger etter hverandre nedenfra og opp – ideelt for å høre ut enkelte terser &amp; septimer",
     el: "Οι νότες της συγχορδίας ανεβαίνουν μία μία, ιδανικά για να ακούς καθαρά κάθε τρίτη, πέμπτη και εβδόμη"
   },
@@ -677,6 +719,7 @@ registerColocatedPhrases({
     ar: "انقلابات التآلفات",
     nl: "Akkoordomkeringen",
     sv: "Ackordomvändningar",
+    da: "Akkordomvendinger",
     no: "Akkordomvendinger",
     el: "Αναστροφές συγχορδιών"
   },
@@ -691,6 +734,7 @@ registerColocatedPhrases({
     ar: "نشط",
     nl: "Actief",
     sv: "Aktivt",
+    da: "Aktiv",
     no: "Aktiv",
     el: "Ενεργό"
   },
@@ -715,6 +759,7 @@ registerColocatedPhrases({
     ar: "الكل",
     nl: "Alle",
     sv: "Alla",
+    da: "Alle",
     no: "Alle",
     el: "Όλα"
   },
@@ -729,6 +774,7 @@ registerColocatedPhrases({
     ar: "الكل (15)",
     nl: "Alle (15)",
     sv: "Alla (15)",
+    da: "Alle (15)",
     no: "Alle (15)",
     el: "Όλα (15)"
   },
@@ -743,6 +789,7 @@ registerColocatedPhrases({
     ar: "جميع المسافات الـ 15 حتى التاسعة",
     nl: "Alle 15 intervallen tot en met de none",
     sv: "Alla 15 intervall upp till nona",
+    da: "Alle 15 intervaller op til none",
     no: "Alle 15 intervaller opp til none",
     el: "Και τα 15 διαστήματα έως την ενάτη"
   },
@@ -767,6 +814,7 @@ registerColocatedPhrases({
     ar: "جميع الأنماط الـ 7 (+ الليدي، الفريجي، اللوكري)",
     nl: "Alle 7 modi (+ Lydisch, Frygisch, Lokrisch)",
     sv: "Alla 7 modus (+ lydisk, frygisk, lokrisk)",
+    da: "Alle 7 kirketonearter (+ lydisk, frygisk, lokrisk)",
     no: "Alle 7 modi (+ lydisk, frygisk, lokrisk)",
     el: "Και οι 7 τρόποι (+ λύδιος, φρύγιος, λόκριος)"
   },
@@ -781,6 +829,7 @@ registerColocatedPhrases({
     ar: "جميع الأنماط الـ 7 + الصغير الهارموني",
     nl: "Alle 7 modi + harmonisch mineur",
     sv: "Alla 7 modus + harmonisk moll",
+    da: "Alle 7 kirketonearter + harmonisk mol",
     no: "Alle 7 modi + harmonisk moll",
     el: "Και οι 7 τρόποι + αρμονική ελάσσονα"
   },
@@ -795,6 +844,7 @@ registerColocatedPhrases({
     ar: "جميع الأنماط الـ 7 على نغمات أساسية متغيّرة",
     nl: "Alle 7 modi vanaf wisselende grondtonen",
     sv: "Alla 7 modus över växlande grundtoner",
+    da: "Alle 7 kirketonearter over vekslende grundtoner",
     no: "Alle 7 modi over vekslende grunntoner",
     el: "Και οι 7 τρόποι με εναλλαγή θεμέλιου"
   },
@@ -809,6 +859,7 @@ registerColocatedPhrases({
     ar: "جميع المسافات",
     nl: "Alle intervallen",
     sv: "Alla intervall",
+    da: "Alle intervaller",
     no: "Alle intervaller",
     el: "Όλα τα διαστήματα"
   },
@@ -823,6 +874,7 @@ registerColocatedPhrases({
     ar: "يحدّ التطبيق من مستوى الصوت تلقائيًا ويُدخل الأصوات ويُخرجها بنعومة. ومع ذلك اضبط جهازك على مستوى مريح وغير مرتفع – ويُفضَّل مع سماعات الرأس.",
     nl: "De app begrenst het volume automatisch en laat tonen zacht in- en uitfaden. Zet je apparaat toch op een prettig, niet te luid niveau – het liefst met een koptelefoon.",
     sv: "Appen begränsar volymen automatiskt och tonar in och ut ljud mjukt. Ställ ändå in en behaglig, inte för hög nivå på enheten – gärna med hörlurar.",
+    da: "Appen begrænser lydstyrken automatisk og fader toner blødt ind og ud. Still alligevel enheden på et behagelig, ikke for højt niveau – helst med hovedtelefoner.",
     no: "Appen begrenser lydstyrken automatisk og fader toner mykt inn og ut. Still likevel enheten på et behagelig, ikke for høyt nivå – helst med hodetelefoner.",
     el: "Η εφαρμογή περιορίζει αυτόματα την ένταση και ανοίγει και κλείνει απαλά τους ήχους. Κράτα όμως τη συσκευή σε άνετη, όχι πολύ δυνατή ένταση, ιδίως με ακουστικά."
   },
@@ -837,6 +889,7 @@ registerColocatedPhrases({
     ar: "جميع الدرجات السلمية",
     nl: "Alle diatonische trappen",
     sv: "Alla skalegna steg",
+    da: "Alle toneartsegne trin",
     no: "Alle toneartsegne trinn",
     el: "Όλες οι διατονικές βαθμίδες"
   },
@@ -850,6 +903,7 @@ registerColocatedPhrases({
     tr: "Alto",
     ar: "ألتو",
     sv: "Alt",
+    da: "Alt",
     no: "Alt",
     nl: "Alt",
     el: "Άλτο"
@@ -865,6 +919,7 @@ registerColocatedPhrases({
     ar: "تشغيل",
     nl: "Aan",
     sv: "På",
+    da: "Til",
     no: "På",
     el: "Ναι"
   },
@@ -879,6 +934,7 @@ registerColocatedPhrases({
     ar: "التشريح، المناطق الصوتية، فئات الأصوات والغناء الكورالي",
     nl: "Anatomie, registers, stemsoorten & koorzetting",
     sv: "Anatomi, röstregister, röstfack och körsats",
+    da: "Anatomi, registre, stemmefag & korsats",
     no: "Anatomi, registre, stemmefag & korsats",
     el: "Ανατομία, φωνητικές περιοχές, είδη φωνών και χορωδία SATB"
   },
@@ -893,6 +949,7 @@ registerColocatedPhrases({
     ar: "أربيجيو (هابط ↘)",
     nl: "Arpeggio (Dalend ↘)",
     sv: "Arpeggio (nedåt ↘)",
+    da: "Arpeggio (nedad ↘)",
     no: "Arpeggio (nedover ↘)",
     el: "Αρπισμός (κατιών ↘)"
   },
@@ -907,6 +964,7 @@ registerColocatedPhrases({
     ar: "أربيجيو (صاعد ↗)",
     nl: "Arpeggio (Stijgend ↗)",
     sv: "Arpeggio (uppåt ↗)",
+    da: "Arpeggio (opad ↗)",
     no: "Arpeggio (oppover ↗)",
     el: "Αρπισμός (ανιών ↗)"
   },
@@ -931,6 +989,7 @@ registerColocatedPhrases({
     ar: "مسار الحلّ:",
     nl: "Oplossingspad:",
     sv: "Upplösningsväg:",
+    da: "Opløsningsvej:",
     no: "Oppløsningsvei:",
     el: "Διαδρομή λύσης:"
   },
@@ -945,6 +1004,7 @@ registerColocatedPhrases({
     ar: "صاعد",
     nl: "Stijgend",
     sv: "Uppåt",
+    da: "Opad",
     no: "Oppover",
     el: "Ανιόντα"
   },
@@ -959,6 +1019,7 @@ registerColocatedPhrases({
     ar: "صاعد:",
     nl: "Stijgend:",
     sv: "Uppåt:",
+    da: "Opad:",
     no: "Oppover:",
     el: "Ανιόντα:"
   },
@@ -985,6 +1046,7 @@ registerColocatedPhrases({
     ar: "أساسي",
     nl: "Basis",
     sv: "Grund",
+    da: "Grundlæggende",
     no: "Grunnleggende",
     el: "Βασικά"
   },
@@ -999,6 +1061,7 @@ registerColocatedPhrases({
     ar: "أساسي &amp; كلاسيكي",
     nl: "Basis &amp; Klassiek",
     sv: "Grund &amp; klassiskt",
+    da: "Basis &amp; klassisk",
     no: "Basis &amp; klassisk",
     el: "Βασικά και κλασικά"
   },
@@ -1013,6 +1076,7 @@ registerColocatedPhrases({
     ar: "باص",
     nl: "Bas",
     sv: "Bas",
+    da: "Bas",
     no: "Bass",
     el: "Μπάσο"
   },
@@ -1037,6 +1101,7 @@ registerColocatedPhrases({
     ar: "مزيج من لوني التآلف الثلاثي",
     nl: "Majeur- &amp; mineurdrieklanken gemengd",
     sv: "Båda treklangsfärgerna blandade",
+    da: "Begge treklangsfarverne blandet",
     no: "Begge treklangsfargene blandet",
     el: "Μείζονες και ελάσσονες τρίφωνες ανάμεικτα"
   },
@@ -1051,6 +1116,7 @@ registerColocatedPhrases({
     ar: "تُعزف النغمتان معًا في وقت واحد كصوت متناغم",
     nl: "Beide tonen klinken tegelijk als samenklank",
     sv: "Båda tonerna klingar samtidigt",
+    da: "Begge toner klinger samtidig som samklang",
     no: "Begge tonene klinger samtidig som samklang",
     el: "Και οι δύο νότες ηχούν ταυτόχρονα"
   },
@@ -1065,6 +1131,7 @@ registerColocatedPhrases({
     ar: "أمثلة أغانٍ معروفة:",
     nl: "Bekende songvoorbeelden:",
     sv: "Kända låtexempel:",
+    da: "Kendte sangeksempler:",
     no: "Kjente låteksempler:",
     el: "Γνωστά τραγούδια ως παραδείγματα:"
   },
@@ -1079,6 +1146,7 @@ registerColocatedPhrases({
     ar: "جاهز",
     nl: "Klaar",
     sv: "Redo",
+    da: "Klar",
     no: "Klar",
     el: "Έτοιμο"
   },
@@ -1103,6 +1171,7 @@ registerColocatedPhrases({
     ar: "معادل عريض (EQ)",
     nl: "Brede EQ",
     sv: "Bred EQ",
+    da: "Bred EQ",
     no: "Bred EQ",
     el: "Πλατύ EQ"
   },
@@ -1117,6 +1186,7 @@ registerColocatedPhrases({
     ar: "معادل عريض (+10 dB)",
     nl: "Brede EQ (+10 dB)",
     sv: "Bred EQ (+10 dB)",
+    da: "Bred EQ (+10 dB)",
     no: "Bred EQ (+10 dB)",
     el: "Πλατύ EQ (+10 dB)"
   },
@@ -1131,6 +1201,7 @@ registerColocatedPhrases({
     ar: "C كبير، أوكتاف واحد",
     nl: "C-majeur, 1 octaaf",
     sv: "C-dur, 1 oktav",
+    da: "c-dur, 1 oktav",
     no: "C-dur, 1 oktav",
     el: "Ντο μείζονα, 1 οκτάβα"
   },
@@ -1145,6 +1216,7 @@ registerColocatedPhrases({
     ar: "C كبير، عدة أوكتافات",
     nl: "C-majeur, meerdere octaven",
     sv: "C-dur, flera oktaver",
+    da: "c-dur, flere oktaver",
     no: "C-dur, flere oktaver",
     el: "Ντο μείζονα, πολλές οκτάβες"
   },
@@ -1159,6 +1231,7 @@ registerColocatedPhrases({
     ar: "النغمة المميِّزة",
     nl: "Karaktertoon",
     sv: "Karaktärston",
+    da: "Karaktertone",
     no: "Karaktertone",
     el: "Χαρακτηριστική νότα"
   },
@@ -1183,6 +1256,7 @@ registerColocatedPhrases({
     ar: "دقيق (+7 dB)",
     nl: "Chirurgisch (+7 dB)",
     sv: "Kirurgisk (+7 dB)",
+    da: "Kirurgisk (+7 dB)",
     no: "Kirurgisk (+7 dB)",
     el: "Χειρουργικό (+7 dB)"
   },
@@ -1197,6 +1271,7 @@ registerColocatedPhrases({
     ar: "وسط الكورال",
     nl: "Koormidden",
     sv: "Körens mellanläge",
+    da: "Kor-midt",
     no: "Kor-midt",
     el: "Μέση χορωδίας"
   },
@@ -1211,6 +1286,7 @@ registerColocatedPhrases({
     ar: "ك/ص",
     nl: "M/m",
     sv: "D/m",
+    da: "D/m",
     no: "D/m",
     el: "M/m"
   },
@@ -1235,6 +1311,7 @@ registerColocatedPhrases({
     ar: "ملفك الموسيقي",
     nl: "Jouw muzikantenprofiel",
     sv: "Din musikerprofil",
+    da: "Din musikerprofil",
     no: "Din musikerprofil",
     el: "Το μουσικό σου προφίλ"
   },
@@ -1249,6 +1326,7 @@ registerColocatedPhrases({
     ar: "دياتوني (سلمي)",
     nl: "Diatonisch",
     sv: "Diatoniskt",
+    da: "Diatonisk",
     no: "Diatonisk",
     el: "Διατονικά"
   },
@@ -1263,6 +1341,7 @@ registerColocatedPhrases({
     ar: "الدرجة المفقودة تظهر في موضع عشوائي (المازورة 1–4)",
     nl: "Het ontbrekende akkoord staat op een willekeurige plek (maat 1–4)",
     sv: "Ackordet som saknas ligger på slumpad plats (takt 1–4)",
+    da: "Den manglende akkord står på et tilfældig sted (takt 1–4)",
     no: "Den manglende akkorden står på et tilfeldig sted (takt 1–4)",
     el: "Η συγχορδία που λείπει εμφανίζεται σε τυχαία θέση (μέτρα 1–4)"
   },
@@ -1277,6 +1356,7 @@ registerColocatedPhrases({
     ar: "إملاء",
     nl: "Dictee",
     sv: "Diktat",
+    da: "Diktat",
     no: "Diktat",
     el: "Υπαγόρευση"
   },
@@ -1291,6 +1371,7 @@ registerColocatedPhrases({
     ar: "المسيطرة (الدومينانت)",
     nl: "Dominant",
     sv: "Dominant",
+    da: "Dominant",
     no: "Dominant",
     el: "Δεσπόζουσα"
   },
@@ -1305,6 +1386,7 @@ registerColocatedPhrases({
     ar: "مسيطرة ثانوية",
     nl: "Sec. dom.",
     sv: "Växeldom.",
+    da: "Bidom.",
     no: "Bidom.",
     el: "Παρ. δεσπ."
   },
@@ -1319,6 +1401,7 @@ registerColocatedPhrases({
     ar: "من ثلاث إلى خمس نغمات معًا كصوت كامل – من التآلفات الثلاثية البسيطة إلى تآلفات الجاز",
     nl: "Drie tot vijf tonen tegelijk als samenklank – van eenvoudige drieklanken tot jazzakkoorden",
     sv: "Tre till fem toner som ett samlat ackord – från enkla treklanger till jazzvoicingar",
+    da: "Tre til fem toner samtidig som fuld klang – fra enkle treklange til jazzakkorder",
     no: "Tre til fem toner samtidig som full klang – fra enkle treklanger til jazzakkorder",
     el: "Τρεις έως πέντε νότες ηχούν μαζί ως συγχορδία, από απλές τρίφωνες ως voicings της τζαζ"
   },
@@ -1333,6 +1416,7 @@ registerColocatedPhrases({
     ar: "التآلفات الثلاثية",
     nl: "Drieklanken",
     sv: "Treklanger",
+    da: "Treklange",
     no: "Treklanger",
     el: "Τρίφωνες"
   },
@@ -1347,6 +1431,7 @@ registerColocatedPhrases({
     ar: "كبير",
     nl: "Majeur",
     sv: "Dur",
+    da: "Dur",
     no: "Dur",
     el: "Μείζονα"
   },
@@ -1361,6 +1446,7 @@ registerColocatedPhrases({
     ar: "كبير ومشرق",
     nl: "Majeur & Helder",
     sv: "Dur och ljust",
+    da: "Dur & lys",
     no: "Dur & lys",
     el: "Μείζονα και φωτεινά"
   },
@@ -1375,6 +1461,7 @@ registerColocatedPhrases({
     ar: "كبير وصغير",
     nl: "Majeur & mineur",
     sv: "Dur och moll",
+    da: "Dur & mol",
     no: "Dur & moll",
     el: "Μείζονα και ελάσσονα"
   },
@@ -1389,6 +1476,7 @@ registerColocatedPhrases({
     ar: "استمع إلى الدرجات",
     nl: "Toontrappen horen",
     sv: "Hör skalsteg",
+    da: "Hør skalatrin",
     no: "Høre tonetrinn",
     el: "Άκου τις βαθμίδες"
   },
@@ -1403,6 +1491,7 @@ registerColocatedPhrases({
     ar: "تُثبّت القفلة المقام – تعرّف على الدرجة التي تليها. في الكبير أو الصغير.",
     nl: "Een cadens bepaalt de toonsoort – herken de trap die daarna klinkt. In majeur of mineur.",
     sv: "En kadens etablerar tonarten – känn igen skalsteget som följer. I dur eller moll.",
+    da: "En kadence viser tonearten – genkend trinnet som klinger bagefter. I dur eller mol.",
     no: "En kadens setter tonearten – gjenkjenn trinnet som klinger etterpå. I dur eller moll.",
     el: "Μια πτώση ορίζει την τονικότητα. Αναγνώρισε τη βαθμίδα που ακολουθεί. Σε μείζονα ή ελάσσονα."
   },
@@ -1417,6 +1506,7 @@ registerColocatedPhrases({
     ar: "كبير، صغير، ناقص &amp; زائد",
     nl: "Majeur, mineur, verminderd &amp; overmatig",
     sv: "Dur, moll, förminskat &amp; överstigande",
+    da: "Dur, mol, formindsket &amp; forstørret",
     no: "Dur, moll, forminsket &amp; forstørret",
     el: "Μείζονα, ελάσσονα, ελαττωμένη και αυξημένη"
   },
@@ -1431,6 +1521,7 @@ registerColocatedPhrases({
     ar: "تآلف ثلاثي كبير",
     nl: "Grote drieklank",
     sv: "Durtreklang",
+    da: "Durtreklang",
     no: "Durtreklang",
     el: "Μείζονα τρίφωνη"
   },
@@ -1445,6 +1536,7 @@ registerColocatedPhrases({
     ar: "سلم كبير",
     nl: "Majeurtoonladder",
     sv: "Durskala",
+    da: "Durskala",
     no: "Durskala",
     el: "Μείζονα κλίμακα"
   },
@@ -1459,6 +1551,7 @@ registerColocatedPhrases({
     ar: "معادل EQ في الضوضاء",
     nl: "EQ in roze ruis",
     sv: "EQ i brus",
+    da: "EQ i rosa støj",
     no: "EQ i rosa støy",
     el: "EQ σε ροζ θόρυβο"
   },
@@ -1473,6 +1566,7 @@ registerColocatedPhrases({
     ar: "تعزيز EQ في الضوضاء الوردية (متقدّم)",
     nl: "EQ-boost in roze ruis (gevorderd)",
     sv: "EQ-höjning i rosa brus (avancerat)",
+    da: "EQ-forhøjelse i rosa støj (viderekommen)",
     no: "EQ-heving i rosa støy (viderekommen)",
     el: "Ενίσχυση EQ σε ροζ θόρυβο (για προχωρημένους)"
   },
@@ -1487,6 +1581,7 @@ registerColocatedPhrases({
     ar: "سمة مخصّصة {n}",
     nl: "Eigen thema {n}",
     sv: "Eget tema {n}",
+    da: "Eget tema {n}",
     no: "Eget tema {n}",
     el: "Δικό σου θέμα {n}"
   },
@@ -1513,6 +1608,7 @@ registerColocatedPhrases({
     ar: "مبتدئ",
     nl: "Beginner",
     sv: "Nybörjare",
+    da: "Begynder",
     no: "Nybegynner",
     el: "Αρχάριοι"
   },
@@ -1527,6 +1623,7 @@ registerColocatedPhrases({
     ar: "التوصية: {hint}",
     nl: "Aanbevolen: {hint}",
     sv: "Förslag: {hint}",
+    da: "Anbefaling: {hint}",
     no: "Anbefaling: {hint}",
     el: "Πρόταση: {hint}"
   },
@@ -1541,6 +1638,7 @@ registerColocatedPhrases({
     ar: "تبديل التكرار اللانهائي",
     nl: "Doorlopende herhaling in-/uitschakelen",
     sv: "Slå på eller av slinga",
+    da: "Slå til eller fra kontinuerlig løkke",
     no: "Slå av/på kontinuerlig sløyfe",
     el: "Εναλλαγή συνεχούς επανάληψης"
   },
@@ -1555,6 +1653,7 @@ registerColocatedPhrases({
     ar: "تعرّف على النمط مباشرة من احتكاكه المميِّز (⁦♯4⁩ أو ⁦♭7⁩ أو ⁦♮6⁩ أو ⁦♭2⁩ أو ⁦♭5⁩ أو ⁦♯7⁩)",
     nl: "Herken elke modus direct aan zijn karakteristieke kleurtoon (♯4, ♭7, ♮6, ♭2, ♭5 of ♯7)",
     sv: "Känn igen varje modus direkt på karaktärstonen (♯4, ♭7, ♮6, ♭2, ♭5 eller ♯7)",
+    da: "Genkend kirketonearten på karaktertonen (♯4, ♭7, ♮6, ♭2, ♭5 eller ♯7)",
     no: "Kjenn igjen modus direkte på den karakteristiske spenningen (♯4, ♭7, ♮6, ♭2, ♭5 eller ♯7)",
     el: "Αναγνώρισε κάθε τρόπο αμέσως από τη χαρακτηριστική του νότα (♯4, ♭7, ♮6, ♭2, ♭5 ή ♮7)"
   },
@@ -1569,6 +1668,7 @@ registerColocatedPhrases({
     ar: "تعرّف على نغمة التآلف الموجودة في الأسفل في الباص (الوضع الأساسي، الانقلاب 1 أو 2 أو 3)",
     nl: "Herken welke akkoordtoon onderaan in de bas ligt (grondligging, 1e, 2e of 3e omkering)",
     sv: "Känn igen vilken ackordton som ligger lägst i basen (grundläge, 1:a, 2:a eller 3:e omvändningen)",
+    da: "Genkend hvilken akkordtone som ligger nederst i bassen (grundstilling, 1., 2. eller 3. omvending)",
     no: "Gjenkjenn hvilken akkordtone som ligger nederst i bassen (grunnstilling, 1., 2. eller 3. omvending)",
     el: "Βρες ποια νότα της συγχορδίας είναι πιο χαμηλά στο μπάσο (ευθεία κατάσταση, 1η, 2η ή 3η αναστροφή)"
   },
@@ -1583,6 +1683,7 @@ registerColocatedPhrases({
     ar: "تسمع أولًا الخامسة المرجعية المحايدة (بلا ثالثة)، ثم السلم المكوّن من 8 نغمات صعودًا",
     nl: "Eerst hoor je de neutrale ankerkwint (zonder terts), daarna de 8-tonige toonladder omhoog",
     sv: "Först hör du ett neutralt kvintankare (utan ters), sedan den stigande skalan med 8 toner",
+    da: "Først hører du grundtonen og kvinten uden terts. Så hører du skalaens otte toner opad.",
     no: "Først hører du det nøytrale anker-kvintgrepet (uten ters), deretter den 8-tonige skalaen oppover",
     el: "Πρώτα ακούς μια ουδέτερη πέμπτη ως άγκυρα (χωρίς τρίτη) και μετά την ανιούσα κλίμακα με 8 νότες"
   },
@@ -1597,6 +1698,7 @@ registerColocatedPhrases({
     ar: "متقدّم",
     nl: "Uitgebreid",
     sv: "Utökat",
+    da: "Udvidet",
     no: "Utvidet",
     el: "Εκτεταμένα"
   },
@@ -1611,6 +1713,7 @@ registerColocatedPhrases({
     ar: "تحديد موضع نبرة جرس البقر (Cowbell) بدقة",
     nl: "Bepaal exact het cowbell-accent",
     sv: "Hitta koskällans accent exakt",
+    da: "Find den nøjagtige koklokke-accenten",
     no: "Finn den nøyaktige kubjelle-aksenten",
     el: "Εντόπισε τον ακριβή τονισμό του cowbell"
   },
@@ -1625,6 +1728,7 @@ registerColocatedPhrases({
     ar: "خطأ",
     nl: "Fout",
     sv: "Fel",
+    da: "Fejl",
     no: "Feil",
     el: "Λάθος"
   },
@@ -1639,6 +1743,7 @@ registerColocatedPhrases({
     ar: "تمييز أدقّ الانحرافات بثقة",
     nl: "Hoor de kleinste timingafwijkingen haarscherp",
     sv: "Hör säkert ut de minsta avvikelserna",
+    da: "Hør de mindste tidsafvigelser tydelig",
     no: "Hør de minste tidsavvikene tydelig",
     el: "Άκου καθαρά και τις πιο μικρές χρονικές μετατοπίσεις"
   },
@@ -1653,6 +1758,7 @@ registerColocatedPhrases({
     ar: "سلم ثابت C كبير، أوكتافات متغيّرة",
     nl: "Vaste toonsoort C-majeur, wisselende octaven",
     sv: "Fast tonart C-dur, växlande oktaver",
+    da: "Fast toneart c-dur, vekslende oktaver",
     no: "Fast toneart C-dur, vekslende oktaver",
     el: "Σταθερά Ντο μείζονα, εναλλαγή οκτάβας"
   },
@@ -1667,6 +1773,7 @@ registerColocatedPhrases({
     ar: "سلم عشوائي ثابت، أوكتاف واحد",
     nl: "Vaste willekeurige toonsoort, 1 oct.",
     sv: "Fast slumpad tonart, 1 okt.",
+    da: "Fast tilfældig toneart, 1 okt.",
     no: "Fast tilfeldig toneart, 1 okt.",
     el: "Σταθερή τυχαία τονικότητα, 1 οκτ."
   },
@@ -1681,6 +1788,7 @@ registerColocatedPhrases({
     ar: "سلم عشوائي ثابت، عدة أوكتافات",
     nl: "Vaste willekeurige toonsoort, meerdere oct.",
     sv: "Fast slumpad tonart, flera okt.",
+    da: "Fast tilfældig toneart, flere okt.",
     no: "Fast tilfeldig toneart, flere okt.",
     el: "Σταθερή τυχαία τονικότητα, πολλές οκτ."
   },
@@ -1695,6 +1803,7 @@ registerColocatedPhrases({
     ar: "سينما &amp; ملحمي",
     nl: "Film &amp; Episch",
     sv: "Film &amp; epik",
+    da: "Film &amp; episk",
     no: "Film &amp; episk",
     el: "Κινηματογράφος και έπος"
   },
@@ -1708,6 +1817,7 @@ registerColocatedPhrases({
     tr: "Lila (Zemin)",
     ar: "أرجواني فاتح (خلفية)",
     sv: "Syren (yta)",
+    da: "Syren (flade)",
     no: "Syrin (flate)",
     nl: "Sering (vlak)",
     el: "Λιλά (επιφάνεια)"
@@ -1722,6 +1832,7 @@ registerColocatedPhrases({
     tr: "Lila (Yazı)",
     ar: "أرجواني فاتح (نص)",
     sv: "Syren (text)",
+    da: "Syren (tekst)",
     no: "Syrin (tekst)",
     nl: "Sering (tekst)",
     el: "Λιλά (κείμενο)"
@@ -1737,6 +1848,7 @@ registerColocatedPhrases({
     ar: "مساحة تخزين فارغة",
     nl: "Lege opslagplek",
     sv: "Ledig plats",
+    da: "Ledig lagringsplads",
     no: "Ledig lagringsplass",
     el: "Κενή θέση αποθήκευσης"
   },
@@ -1751,6 +1863,7 @@ registerColocatedPhrases({
     ar: "التردد",
     nl: "Verhouding",
     sv: "Frekvens",
+    da: "Frekvens",
     no: "Frekvens",
     el: "Λόγος"
   },
@@ -1775,6 +1888,7 @@ registerColocatedPhrases({
     ar: "الترددات",
     nl: "Frequenties",
     sv: "Frekvenser",
+    da: "Frekvenser",
     no: "Frekvenser",
     el: "Συχνότητες"
   },
@@ -1789,6 +1903,7 @@ registerColocatedPhrases({
     ar: "التعرّف على الترددات (نغمة نقية / جيبية)",
     nl: "Frequenties herkennen (zuivere toon / sinus)",
     sv: "Känn igen frekvenser (ren ton / sinus)",
+    da: "Genkende frekvenser (ren tone / sinus)",
     no: "Gjenkjenne frekvenser (ren tone / sinus)",
     el: "Αναγνώριση συχνότητας (ημίτονο)"
   },
@@ -1813,6 +1928,7 @@ registerColocatedPhrases({
     ar: "احمِ أذنيك:",
     nl: "Bescherm je oren:",
     sv: "Var rädd om öronen:",
+    da: "Skån dine ører:",
     no: "Skån ørene dine:",
     el: "Προστάτευσε τα αυτιά σου:"
   },
@@ -1839,6 +1955,7 @@ registerColocatedPhrases({
     ar: "إعادة تشغيل النغمة المطلوبة حاليًا",
     nl: "Huidige doeltoon opnieuw afspelen",
     sv: "Spela den efterfrågade tonen igen",
+    da: "Spil aktuelle måltone igen",
     no: "Spill gjeldende måltone på nytt",
     el: "Άκου ξανά τη νότα-στόχο"
   },
@@ -1853,6 +1970,7 @@ registerColocatedPhrases({
     ar: "الغناء والصوت",
     nl: "Zang & stem",
     sv: "Sång och röst",
+    da: "Sang & stemme",
     no: "Sang & stemme",
     el: "Φωνή και τραγούδι"
   },
@@ -1867,6 +1985,7 @@ registerColocatedPhrases({
     ar: "متزامن",
     nl: "Gelijktijdig",
     sv: "Samtidigt",
+    da: "Samtidig",
     no: "Samtidig",
     el: "Αρμονικά"
   },
@@ -1881,6 +2000,7 @@ registerColocatedPhrases({
     ar: "صوت متزامن",
     nl: "Gelijktijdig",
     sv: "Samtidig klang",
+    da: "Samtidig klang",
     no: "Samtidig klang",
     el: "Ταυτόχρονα"
   },
@@ -1905,6 +2025,7 @@ registerColocatedPhrases({
     ar: "الإيقاع والتوقيت",
     nl: "Groove & timing",
     sv: "Groove och timing",
+    da: "Groove & timing",
     no: "Groove & timing",
     el: "Γκρουβ και συγχρονισμός"
   },
@@ -1919,6 +2040,7 @@ registerColocatedPhrases({
     ar: "الإيقاع، النبرات &amp; التوقيت الدقيق",
     nl: "Groove, accenten &amp; microtiming",
     sv: "Groove, accenter &amp; mikrotiming",
+    da: "Groove, accenter &amp; mikro-timing",
     no: "Groove, aksenter &amp; mikro-timing",
     el: "Γκρουβ, τονισμοί και micro-timing"
   },
@@ -1933,6 +2055,7 @@ registerColocatedPhrases({
     ar: "أساليب الإيقاع (Groove)",
     nl: "Groovestijlen",
     sv: "Groovestilar",
+    da: "Groove-stiler",
     no: "Groove-stiler",
     el: "Στιλ γκρουβ"
   },
@@ -1947,6 +2070,7 @@ registerColocatedPhrases({
     ar: "الوضع الأساسي، الانقلاب 1 &amp; الانقلاب 2",
     nl: "Grondligging, 1e &amp; 2e omkering",
     sv: "Grundläge, 1:a &amp; 2:a omvändningen",
+    da: "Grundstilling, 1. &amp; 2. omvending",
     no: "Grunnstilling, 1. &amp; 2. omvending",
     el: "Ευθεία κατάσταση, 1η και 2η αναστροφή"
   },
@@ -1961,6 +2085,7 @@ registerColocatedPhrases({
     ar: "النغمة الأساسية",
     nl: "Grondtoon",
     sv: "Grundton",
+    da: "Grundtone",
     no: "Grunntone",
     el: "Θεμέλιος"
   },
@@ -1985,6 +2110,7 @@ registerColocatedPhrases({
     ar: "مرحبًا، {name}!",
     nl: "Hallo, {name}!",
     sv: "Hej, {name}!",
+    da: "Hej, {name}!",
     no: "Hei, {name}!",
     el: "Γεια σου, {name}!"
   },
@@ -1999,6 +2125,7 @@ registerColocatedPhrases({
     ar: "إيقاعات يدوية &amp; عالمية",
     nl: "Hand- &amp; wereldpercussie",
     sv: "Hand- &amp; världsslagverk",
+    da: "Hånd- &amp; verdenspercussion",
     no: "Hånd- &amp; verdensperkusjon",
     el: "Κρουστά χειρός και κρουστά του κόσμου"
   },
@@ -2013,6 +2140,7 @@ registerColocatedPhrases({
     ar: "هارموني",
     nl: "Harmonisch",
     sv: "Harmoniskt",
+    da: "Harmonisk",
     no: "Harmonisk",
     el: "Αρμονικά"
   },
@@ -2027,6 +2155,7 @@ registerColocatedPhrases({
     ar: "مسافات هارمونية",
     nl: "Harmonische intervallen",
     sv: "Harmoniska intervall",
+    da: "Harmoniske intervaller",
     no: "Harmoniske intervaller",
     el: "Αρμονικά διαστήματα"
   },
@@ -2050,6 +2179,7 @@ registerColocatedPhrases({
     tr: "Ana metin ve simgeler",
     ar: "النص الرئيسي والأيقونات",
     sv: "Huvudtext och ikoner",
+    da: "Hovedtekst & ikoner",
     no: "Hovedtekst & ikoner",
     nl: "Hoofdtekst & iconen",
     el: "Κύριο κείμενο και εικονίδια"
@@ -2064,6 +2194,7 @@ registerColocatedPhrases({
     tr: "Arka plan",
     ar: "الخلفية",
     sv: "Bakgrund",
+    da: "Baggrund",
     no: "Bakgrunn",
     nl: "Achtergrond",
     el: "Φόντο"
@@ -2079,6 +2210,7 @@ registerColocatedPhrases({
     ar: "الخلفيات، علم نفس الموسيقى والمعرفة العملية",
     nl: "Achtergronden, muziekpsychologie & praktijkkennis",
     sv: "Bakgrund, musikpsykologi och praktisk kunskap",
+    da: "Baggrund, musikpsykologi & praksisviden",
     no: "Bakgrunn, musikkpsykologi & praksiskunnskap",
     el: "Ιδέες, μουσική ψυχολογία και πρακτικά κείμενα"
   },
@@ -2093,6 +2225,7 @@ registerColocatedPhrases({
     ar: "ملاحظة: التخزين الدائم للمتصفح محدود هنا – سماتك الـ 3 صالحة لهذه الجلسة (يمكن حفظها عبر .json أدناه).",
     nl: "Let op: permanente browseropslag is hier beperkt – je 3 thema's blijven deze sessie actief (hieronder op te slaan via .json).",
     sv: "Obs: webbläsarens lagring är begränsad här. Dina 3 egna teman gäller under den här sessionen (spara dem som .json nedan).",
+    da: "Browseren har begrænset lagerplads. Dine tre temaer gælder kun i denne øvesession. Gem en sikkerhedskopi som en .json-fil nedenfor.",
     no: "Merk: Varig nettleserlagring er begrenset her – de 3 temaene dine gjelder for denne økten (kan sikkerhetskopieres via .json nedenfor).",
     el: "Σημείωση: η μόνιμη αποθήκευση στο πρόγραμμα περιήγησης είναι περιορισμένη. Τα 3 δικά σου θέματα μένουν ενεργά για αυτή τη φορά (κράτα αντίγραφο .json πιο κάτω)."
   },
@@ -2106,6 +2239,7 @@ registerColocatedPhrases({
     tr: "Üzerine gelme alanı",
     ar: "سطح التمرير",
     sv: "Hovringsyta",
+    da: "Hover-flade",
     no: "Hover-flate",
     nl: "Hover-vlak",
     el: "Επιφάνεια κάτω από τον δείκτη"
@@ -2131,6 +2265,7 @@ registerColocatedPhrases({
     ar: "استمع إلى ثلاث موازير سياقية وحدّد الدرجة الرابعة المطلوبة",
     nl: "Luister naar drie maten context en bepaal het akkoord in maat 4",
     sv: "Lyssna på tre takters sammanhang och känn igen ackordet i takt 4",
+    da: "Hør tre takter kontekst og bestem akkorden i takt 4",
     no: "Hør tre takter kontekst og bestem akkorden i takt 4",
     el: "Άκου τρία μέτρα ως πλαίσιο και αναγνώρισε τη συγχορδία στο μέτρο 4"
   },
@@ -2145,6 +2280,7 @@ registerColocatedPhrases({
     ar: "استمع إلى مازورتين من الإيقاع وتعرّف على النبضة الأساسية ونبرة الوزن",
     nl: "Luister naar twee maten percussie en herken de puls en het maataccent",
     sv: "Lyssna på två takter slagverk och känn igen puls och taktbetoning",
+    da: "Hør to takter percussion og genkend grundslaget samt taktbetoningen",
     no: "Hør to takter perkusjon og gjenkjenn grunnslaget samt taktbetoningen",
     el: "Άκου δύο μέτρα κρουστών και αναγνώρισε τον παλμό και τον τονισμό του μέτρου"
   },
@@ -2159,6 +2295,7 @@ registerColocatedPhrases({
     ar: "استمع بتركيز أكبر.",
     nl: "Luister iets aandachtiger.",
     sv: "Lyssna lite noggrannare.",
+    da: "Lyt lidt nærmere.",
     no: "Lytt litt nøyere.",
     el: "Άκου λίγο πιο προσεκτικά."
   },
@@ -2173,6 +2310,7 @@ registerColocatedPhrases({
     ar: "I وIV وV وvi",
     nl: "I, IV, V en vi",
     sv: "I, IV, V och vi",
+    da: "I, IV, V og vi",
     no: "I, IV, V og vi",
     el: "I, IV, V και vi"
   },
@@ -2187,6 +2325,7 @@ registerColocatedPhrases({
     ar: "يشمل الليدي (I–II) &amp; الفريجي (⁦i–♭II⁩)",
     nl: "Incl. Lydisch (I–II) &amp; Frygisch (i–♭II)",
     sv: "Inkl. lydisk (I–II) &amp; frygisk (i–♭II)",
+    da: "Inkl. lydisk (I–II) &amp; frygisk (i–♭II)",
     no: "Inkl. lydisk (I–II) &amp; frygisk (i–♭II)",
     el: "Μαζί με λύδιο (I–II) και φρύγιο (i–♭II)"
   },
@@ -2201,6 +2340,7 @@ registerColocatedPhrases({
     ar: "يشمل 5/4 (3+2) &amp; 7/8",
     nl: "Inclusief 5/4 (3+2) &amp; 7/8",
     sv: "Inklusive 5/4 (3+2) &amp; 7/8",
+    da: "Inklusive 5/4 (3+2) &amp; 7/8",
     no: "Inkludert 5/4 (3+2) &amp; 7/8",
     el: "Μαζί με 5/4 (3+2) και 7/8"
   },
@@ -2215,6 +2355,7 @@ registerColocatedPhrases({
     ar: "يشمل استبدال الترايتون",
     nl: "Inclusief tritonussubstitutie",
     sv: "Inklusive tritonussubstitution",
+    da: "Inklusive tritonussubstitution",
     no: "Inkludert tritonussubstitusjon",
     el: "Μαζί με αντικατάσταση τριτόνου"
   },
@@ -2229,6 +2370,7 @@ registerColocatedPhrases({
     ar: "علم الآلات، التشكيلات والألوان الصوتية",
     nl: "Instrumentenleer, bezettingen & klankkleuren",
     sv: "Instrument, besättningar och klangfärger",
+    da: "Instrumentlære, besetninger & klangfarver",
     no: "Instrumentlære, besetninger & klangfarger",
     el: "Οικογένειες οργάνων, σύνολα και ηχοχρώματα"
   },
@@ -2253,6 +2395,7 @@ registerColocatedPhrases({
     ar: "المسافات",
     nl: "Intervallen",
     sv: "Intervall",
+    da: "Intervaller",
     no: "Intervaller",
     el: "Διαστήματα"
   },
@@ -2267,6 +2410,7 @@ registerColocatedPhrases({
     ar: "المسافات الهارمونية",
     nl: "Harmonische intervallen",
     sv: "Harmoniska intervall",
+    da: "Intervaller harmonisk",
     no: "Intervaller harmonisk",
     el: "Αρμονικά διαστήματα"
   },
@@ -2281,6 +2425,7 @@ registerColocatedPhrases({
     ar: "المسافات اللحنية (هابطة)",
     nl: "Melodische intervallen (Dalend)",
     sv: "Melodiska intervall (nedåt)",
+    da: "Intervaller melodisk (nedad)",
     no: "Intervaller melodisk (nedover)",
     el: "Μελωδικά διαστήματα (κατιόντα)"
   },
@@ -2295,6 +2440,7 @@ registerColocatedPhrases({
     ar: "المسافات اللحنية (صاعدة)",
     nl: "Melodische intervallen (Stijgend)",
     sv: "Melodiska intervall (uppåt)",
+    da: "Intervaller melodisk (opad)",
     no: "Intervaller melodisk (oppover)",
     el: "Μελωδικά διαστήματα (ανιόντα)"
   },
@@ -2309,6 +2455,7 @@ registerColocatedPhrases({
     ar: "الأيوني مقابل الليدي مقابل الميكسوليدي",
     nl: "Ionisch vs. Lydisch vs. Mixolydisch",
     sv: "Jonisk, lydisk eller mixolydisk",
+    da: "Jonisk vs. lydisk vs. mixolydisk",
     no: "Jonisk vs. lydisk vs. miksolydisk",
     el: "Ιωνικός, λύδιος ή μιξολύδιος"
   },
@@ -2323,6 +2470,7 @@ registerColocatedPhrases({
     ar: "الأيوني، الدوري، الميكسوليدي &amp; الإيولي",
     nl: "Ionisch, Dorisch, Mixolydisch &amp; Eolisch",
     sv: "Jonisk, dorisk, mixolydisk &amp; eolisk",
+    da: "Jonisk, dorisk, mixolydisk &amp; æolisk",
     no: "Jonisk, dorisk, miksolydisk &amp; eolisk",
     el: "Ιωνικός, δώριος, μιξολύδιος και αιολικός"
   },
@@ -2337,6 +2485,7 @@ registerColocatedPhrases({
     ar: "الأيوني، الإيولي، الدوري &amp; الميكسوليدي",
     nl: "Ionisch, Eolisch, Dorisch &amp; Mixolydisch",
     sv: "Jonisk, eolisk, dorisk &amp; mixolydisk",
+    da: "Jonisk, æolisk, dorisk &amp; mixolydisk",
     no: "Jonisk, eolisk, dorisk &amp; miksolydisk",
     el: "Ιωνικός, αιολικός, δώριος και μιξολύδιος"
   },
@@ -2351,6 +2500,7 @@ registerColocatedPhrases({
     ar: "الجاز والنغمات الإضافية",
     nl: "Jazz & extensies",
     sv: "Jazz och färgtoner",
+    da: "Jazz & tentioner",
     no: "Jazz & tensjoner",
     el: "Τζαζ και εντάσεις"
   },
@@ -2365,6 +2515,7 @@ registerColocatedPhrases({
     ar: "الجاز والترايتون",
     nl: "Jazz & tritonus",
     sv: "Jazz och tritonus",
+    da: "Jazz & tritonus",
     no: "Jazz & tritonus",
     el: "Τζαζ και τρίτονο"
   },
@@ -2379,6 +2530,7 @@ registerColocatedPhrases({
     ar: "الجاز &amp; البلوز",
     nl: "Jazz &amp; Blues",
     sv: "Jazz &amp; blues",
+    da: "Jazz &amp; blues",
     no: "Jazz &amp; blues",
     el: "Τζαζ και μπλουζ"
   },
@@ -2393,6 +2545,7 @@ registerColocatedPhrases({
     ar: "يعزف كل مثال أولًا قفلة موسيقية (<strong>I – vi – IV – V</strong>) ليعرف سمعك أين «الموطن». بعد وقفة تسمع الدرجة المعنية – ثم <strong>حلّها الطبيعي نحو درجة القرار (Do)</strong>: من <em>Do إلى Fa</em> هبوطًا، ومن <em>Sol</em> صعودًا!",
     nl: "Elk voorbeeld begint met een cadens (<strong>I – vi – IV – V</strong>), zodat je oor weet waar ‘thuis’ is. Na een korte pauze hoor je de betreffende toontrap – en daarna de natuurlijke <strong>oplossing naar de tonica (Do)</strong>: van <em>Do tot Fa</em> omlaag, en vanaf <em>Sol</em> omhoog!",
     sv: "Varje exempel börjar med en kadens (<strong>I – vi – IV – V</strong>) som förankrar örat i tonarten. Efter en kort paus hör du skalsteget och sedan dess naturliga <strong>upplösning tillbaka till Do</strong> – nedåt från <em>Do–Fa</em> och uppåt från <em>Sol–Ti</em>!",
+    da: "Lyt til kadencen <strong>I – vi – IV – V</strong>, og forestil dig grundtonen Do. Efter pausen hører du et trin og derefter <strong>vejen tilbage til Do</strong>. Fra <em>Re, Mi og Fa</em> går du nedad, fra <em>Sol, La og Ti</em> opad. Hører du Do, gentager du tonen.",
     no: "Hvert eksempel spiller først en kadens (<strong>I – vi – IV – V</strong>), slik at øret ditt vet hvor «hjemme» er. Etter en pause hører du det aktuelle trinnet – og deretter den naturlige <strong>oppløsningen til tonika (Do)</strong>: Fra <em>Do til Fa</em> nedover, fra <em>Sol</em> oppover!",
     el: "Κάθε παράδειγμα ξεκινά με μια πτώση (<strong>I – vi – IV – V</strong>), για να στεριώσει η τονικότητα στο αυτί σου. Μετά από μια μικρή παύση ακούς τη βαθμίδα και έπειτα τη φυσική της <strong>λύση πίσω στο Do</strong>: από <em>Do–Fa</em> προς τα κάτω και από <em>Sol–Ti</em> προς τα πάνω!"
   },
@@ -2417,6 +2570,7 @@ registerColocatedPhrases({
     ar: "تدرّب الآن ▶",
     nl: "Nu oefenen ▶",
     sv: "Öva nu ▶",
+    da: "Øv nu ▶",
     no: "Øv nå ▶",
     el: "Εξασκήσου τώρα ▶"
   },
@@ -2431,6 +2585,7 @@ registerColocatedPhrases({
     ar: "قفلة (I–vi–IV–V) + درجة + حلّ نحو القرار",
     nl: "Cadens (I–vi–IV–V) + toontrap + oplossing naar tonica",
     sv: "Kadens (I–vi–IV–V) + skalsteg + upplösning till tonikan",
+    da: "Kadence (I–vi–IV–V) + trin + opløsning til tonika",
     no: "Kadens (I–vi–IV–V) + trinn + oppløsning til tonika",
     el: "Πτώση (I–vi–IV–V) + βαθμίδα + λύση στην τονική"
   },
@@ -2445,6 +2600,7 @@ registerColocatedPhrases({
     ar: "استمع للقفلة + «{s}» + الحلّ",
     nl: "Cadens + “{s}” + oplossing horen",
     sv: "Lyssna på kadens + ”{s}” + upplösning",
+    da: "Kadence + »{s}« + opløsning",
     no: "Kadens + «{s}» + oppløsning",
     el: "Άκου πτώση + «{s}» + λύση"
   },
@@ -2459,6 +2615,7 @@ registerColocatedPhrases({
     ar: "القفلات الموسيقية",
     nl: "Cadensen",
     sv: "Kadenser",
+    da: "Kadencer",
     no: "Kadenser",
     el: "Πτώσεις"
   },
@@ -2473,6 +2630,7 @@ registerColocatedPhrases({
     ar: "القفلات والهارمونيا",
     nl: "Cadensen & Harmonieën",
     sv: "Kadenser och harmonier",
+    da: "Kadencer & harmonier",
     no: "Kadenser & harmonier",
     el: "Πτώσεις και αρμονίες"
   },
@@ -2487,6 +2645,7 @@ registerColocatedPhrases({
     ar: "القفلات وحلقات التآلفات",
     nl: "Cadensen & akkoordreeksen",
     sv: "Kadenser och ackordslingor",
+    da: "Kadencer & akkordpendler",
     no: "Kadenser & akkordpendler",
     el: "Τροπικές λούπες συγχορδιών"
   },
@@ -2500,6 +2659,7 @@ registerColocatedPhrases({
     tr: "Kartlar ve alanlar",
     ar: "البطاقات والحقول",
     sv: "Kort och fält",
+    da: "Kort & felt",
     no: "Kort & felt",
     nl: "Kaarten & velden",
     el: "Κάρτες και πεδία"
@@ -2515,6 +2675,7 @@ registerColocatedPhrases({
     ar: "بلا آلة",
     nl: "Geen instrument",
     sv: "Inget instrument",
+    da: "Intet instrument",
     no: "Ingen instrument",
     el: "Κανένα όργανο"
   },
@@ -2529,6 +2690,7 @@ registerColocatedPhrases({
     ar: "لم يتم اختيار آلة",
     nl: "Geen instrument gekozen",
     sv: "Inget instrument valt",
+    da: "Intet instrument valgt",
     no: "Ingen instrument valgt",
     el: "Δεν επιλέχθηκε όργανο"
   },
@@ -2543,6 +2705,7 @@ registerColocatedPhrases({
     ar: "اختر …",
     nl: "Kiezen …",
     sv: "Välj …",
+    da: "Vælg …",
     no: "Velg …",
     el: "Επιλογή …"
   },
@@ -2557,6 +2720,7 @@ registerColocatedPhrases({
     ar: "تم اختيار {n}",
     nl: "{n} geselecteerd",
     sv: "{n} valda",
+    da: "{n} valgt",
     no: "{n} valgt",
     el: "Επιλεγμένα: {n}"
   },
@@ -2571,6 +2735,7 @@ registerColocatedPhrases({
     ar: "إزالة {item}",
     nl: "{item} verwijderen",
     sv: "Ta bort {item}",
+    da: "Fjern {item}",
     no: "Fjern {item}",
     el: "Αφαίρεση: {item}"
   },
@@ -2585,6 +2750,7 @@ registerColocatedPhrases({
     ar: "{mins} د",
     nl: "{mins} min",
     sv: "{mins} min",
+    da: "{mins} min",
     no: "{mins} min",
     el: "{mins} λεπτά"
   },
@@ -2599,6 +2765,7 @@ registerColocatedPhrases({
     ar: "أنت تتدرّب منذ {mins} دقيقة متواصلة. استراحة قصيرة لمدة 2–3 دقائق تحافظ على انتعاش أذنيك!",
     nl: "Je oefent al {mins} minuten achter elkaar. Een korte pauze van 2–3 minuten houdt je oren fris!",
     sv: "Du har övat i {mins} minuter i sträck. En kort paus på 2–3 minuter håller öronen pigga!",
+    da: "Du har øvet i {mins} minutter i træk. En kort pustepause på 2–3 minutter holder ørerne friske!",
     no: "Du har øvd i {mins} minutter i strekk. En kort pustepause på 2–3 minutter holder ørene friske!",
     el: "Εξασκείσαι ήδη {mins} λεπτά συνεχόμενα. Ένα μικρό διάλειμμα 2–3 λεπτών κρατά τα αυτιά σου ξεκούραστα!"
   },
@@ -2613,6 +2780,7 @@ registerColocatedPhrases({
     ar: "مواصلة التدريب (+{mins} د)",
     nl: "Verder oefenen (+{mins} min)",
     sv: "Fortsätt öva (+{mins} min)",
+    da: "Fortsæt med at øve (+{mins} min)",
     no: "Fortsett å øve (+{mins} min)",
     el: "Συνέχεια (+{mins} λεπτά)"
   },
@@ -2627,6 +2795,7 @@ registerColocatedPhrases({
     ar: "الأنماط الكنسية، النغمات المميِّزة والوظيفة الموسيقية",
     nl: "Kerktoonladders, karakteristieke tonen & muzikale functie",
     sv: "Kyrkotonarter, karaktärstoner och musikalisk funktion",
+    da: "Kirketonearter, karaktertoner & musikalsk funktion",
     no: "Kirketonearter, karaktertoner & musikalsk funksjon",
     el: "Εκκλησιαστικοί τρόποι, χαρακτηριστικές νότες και λειτουργία"
   },
@@ -2641,6 +2810,7 @@ registerColocatedPhrases({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
+    da: "Piano",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -2654,6 +2824,7 @@ registerColocatedPhrases({
     tr: "Piyano + Ses",
     ar: "بيانو + صوت",
     sv: "Piano + röst",
+    da: "Piano + stemme",
     no: "Piano + stemme",
     nl: "Piano + stem",
     el: "Πιάνο + φωνή"
@@ -2669,6 +2840,7 @@ registerColocatedPhrases({
     ar: "إيقاعات صغيرة &amp; ضابط الإيقاع",
     nl: "Kleine percussie &amp; maatgevers",
     sv: "Småslagverk &amp; taktgivare",
+    da: "Småpercussion &amp; taktgivere",
     no: "Småperkusjon &amp; taktgivere",
     el: "Μικρά κρουστά και χρονομετρητές"
   },
@@ -2683,6 +2855,7 @@ registerColocatedPhrases({
     ar: "يصمت النقر أثناء دورك",
     nl: "Metronoom valt weg tijdens jouw beurt",
     sv: "Klicket tystnar under din runda",
+    da: "Klikket stilner under din runde",
     no: "Klikket stilner under runden din",
     el: "Ο μετρονόμος σωπαίνει όταν είναι η σειρά σου"
   },
@@ -2697,6 +2870,7 @@ registerColocatedPhrases({
     ar: "النقر: تشغيل",
     nl: "Klik: Aan",
     sv: "Klick: på",
+    da: "Klik: Til",
     no: "Klikk: På",
     el: "Κλικ: Ναι"
   },
@@ -2711,6 +2885,7 @@ registerColocatedPhrases({
     ar: "النقر: إيقاف",
     nl: "Klik: Uit",
     sv: "Klick: av",
+    da: "Klik: Fra",
     no: "Klikk: Av",
     el: "Κλικ: Όχι"
   },
@@ -2724,6 +2899,7 @@ registerColocatedPhrases({
     tr: "Profili sıfırla",
     ar: "إعادة ضبط الملف الشخصي",
     sv: "Återställ profil",
+    da: "Nulstil profil",
     no: "Tilbakestill profil",
     nl: "Profiel resetten",
     el: "Επαναφορά προφίλ"
@@ -2739,6 +2915,7 @@ registerColocatedPhrases({
     ar: "التناسق، الاستقلالية وتمارين عملية فعّالة",
     nl: "Coördinatie, onafhankelijkheid & effectieve praktijkoefeningen",
     sv: "Koordination, oberoende mellan hand och röst samt praktiska övningar",
+    da: "Koordination, uafhængighed & effektive øvelser",
     no: "Koordinasjon, uavhengighet & effektive øvelser",
     el: "Συντονισμός, ανεξαρτησία χεριού και φωνής, πρακτικές ασκήσεις"
   },
@@ -2763,6 +2940,7 @@ registerColocatedPhrases({
     ar: "معاينة حيّة",
     nl: "Livevoorbeeld",
     sv: "Direkt förhandsvisning",
+    da: "Realtidsvisning",
     no: "Sanntidsvisning",
     el: "Ζωντανή προεπισκόπηση"
   },
@@ -2787,6 +2965,7 @@ registerColocatedPhrases({
     ar: "تمت إعادة ضبط الملف الشخصي المحلي إلى الإعدادات الافتراضية.",
     nl: "Lokaal profiel teruggezet naar standaardwaarden.",
     sv: "Den lokala profilen har återställts.",
+    da: "Lokal profil nulstillet til standardværdier.",
     no: "Lokal profil tilbakestilt til standardverdier.",
     el: "Το τοπικό προφίλ επανήλθε στις αρχικές τιμές."
   },
@@ -2801,6 +2980,7 @@ registerColocatedPhrases({
     ar: "تكرار",
     nl: "Loop",
     sv: "Slinga",
+    da: "Løkke",
     no: "Sløyfe",
     el: "Επανάληψη"
   },
@@ -2847,6 +3027,7 @@ registerColocatedPhrases({
     ar: "مارش، باكبيت، سوينغ &amp; 3 مقابل 2",
     nl: "Mars, backbeat, swing &amp; 3 tegen 2",
     sv: "Marsch, backbeat, swing &amp; 3 mot 2",
+    da: "March, backbeat, swing &amp; 3 mod 2",
     no: "Marsj, backbeat, swing &amp; 3 mot 2",
     el: "Εμβατήριο, backbeat, swing και 3 εναντίον 2"
   },
@@ -2861,6 +3042,7 @@ registerColocatedPhrases({
     ar: "عدة أوكتافات",
     nl: "Meerdere oct.",
     sv: "Flera oktaver",
+    da: "Flere okt.",
     no: "Flere okt.",
     el: "Πολλές οκτ."
   },
@@ -2875,6 +3057,7 @@ registerColocatedPhrases({
     ar: "حسابي",
     nl: "Mijn account",
     sv: "Mitt konto",
+    da: "Min konto",
     no: "Min konto",
     el: "Ο λογαριασμός μου"
   },
@@ -2889,6 +3072,7 @@ registerColocatedPhrases({
     ar: "مزيجي الخاص",
     nl: "Mijn mix",
     sv: "Min mix",
+    da: "Mit mix",
     no: "Min miks",
     el: "Το μιξ μου"
   },
@@ -2913,6 +3097,7 @@ registerColocatedPhrases({
     ar: "الألحان",
     nl: "Melodieën",
     sv: "Melodier",
+    da: "Melodier",
     no: "Melodier",
     el: "Μελωδίες"
   },
@@ -2927,6 +3112,7 @@ registerColocatedPhrases({
     ar: "لحني (هابط)",
     nl: "Melodisch (Dalend)",
     sv: "Melodiskt (nedåt)",
+    da: "Melodisk (nedad)",
     no: "Melodisk (nedover)",
     el: "Μελωδικά (κατιόντα)"
   },
@@ -2941,6 +3127,7 @@ registerColocatedPhrases({
     ar: "لحني (صاعد)",
     nl: "Melodisch (Stijgend)",
     sv: "Melodiskt (uppåt)",
+    da: "Melodisk (opad)",
     no: "Melodisk (oppover)",
     el: "Μελωδικά (ανιόντα)"
   },
@@ -2955,6 +3142,7 @@ registerColocatedPhrases({
     ar: "مسافات لحنية (هابطة)",
     nl: "Melodische intervallen (dalend)",
     sv: "Melodiska intervall (nedåt)",
+    da: "Melodiske intervaller (nedadgående)",
     no: "Melodiske intervaller (nedadgående)",
     el: "Μελωδικά διαστήματα (κατιόντα)"
   },
@@ -2969,6 +3157,7 @@ registerColocatedPhrases({
     ar: "مسافات لحنية (صاعدة)",
     nl: "Melodische intervallen (stijgend)",
     sv: "Melodiska intervall (uppåt)",
+    da: "Melodiske intervaller (opadgående)",
     no: "Melodiske intervaller (oppadgående)",
     el: "Μελωδικά διαστήματα (ανιόντα)"
   },
@@ -3003,6 +3192,7 @@ registerColocatedPhrases({
     ar: "التوقيت الدقيق (متوسط)",
     nl: "Microtiming (Gemiddeld)",
     sv: "Mikrotiming (medel)",
+    da: "Mikrotiming (Middel)",
     no: "Mikrotiming (Middels)",
     el: "Micro-timing (μεσαίο)"
   },
@@ -3017,6 +3207,7 @@ registerColocatedPhrases({
     ar: "التوقيت الدقيق (احترافي)",
     nl: "Microtiming (Pro)",
     sv: "Mikrotiming (proffs)",
+    da: "Mikrotiming (Professionel)",
     no: "Mikrotiming (Proff)",
     el: "Micro-timing (για προχωρημένους)"
   },
@@ -3041,6 +3232,7 @@ registerColocatedPhrases({
     ar: "مع مسيطرة ثانوية وV7",
     nl: "Met tussendominant & V7",
     sv: "Med mellandominant och V7",
+    da: "Med bidominant & V7",
     no: "Med bidominant & V7",
     el: "Με παρενθετική δεσπόζουσα και V7"
   },
@@ -3065,6 +3257,7 @@ registerColocatedPhrases({
     ar: "إزالة المزيج",
     nl: "Mix verwijderen",
     sv: "Ta bort mix",
+    da: "Fjern mix",
     no: "Fjern miks",
     el: "Αφαίρεση μιξ"
   },
@@ -3089,6 +3282,7 @@ registerColocatedPhrases({
     ar: "الأنماط والسلالم",
     nl: "Modi & toonladders",
     sv: "Modus och skalor",
+    da: "Kirketonearter & skalaer",
     no: "Modi & skalaer",
     el: "Τρόποι και κλίμακες"
   },
@@ -3103,6 +3297,7 @@ registerColocatedPhrases({
     ar: "الأنماط: النغمة المميِّزة",
     nl: "Modi: Karaktertoon",
     sv: "Modus: Karaktärston",
+    da: "Kirketonearter: Karaktertone",
     no: "Modi: Karaktertone",
     el: "Τρόποι: Χαρακτηριστική νότα"
   },
@@ -3117,6 +3312,7 @@ registerColocatedPhrases({
     ar: "الأنماط: القفلات",
     nl: "Modi: Cadensen",
     sv: "Modus: Kadenser",
+    da: "Kirketonearter: Kadencer",
     no: "Modi: Kadenser",
     el: "Τρόποι: Λούπες συγχορδιών"
   },
@@ -3131,6 +3327,7 @@ registerColocatedPhrases({
     ar: "الأنماط: السلالم",
     nl: "Modi: Toonladders",
     sv: "Modus: Skalor",
+    da: "Kirketonearter: Skalaer",
     no: "Modi: Skalaer",
     el: "Τρόποι: Κλίμακες"
   },
@@ -3145,6 +3342,7 @@ registerColocatedPhrases({
     ar: "صغير ودافئ",
     nl: "Mineur & Warm",
     sv: "Moll och varmt",
+    da: "Mol & varm",
     no: "Moll & varm",
     el: "Ελάσσονα και ζεστά"
   },
@@ -3159,6 +3357,7 @@ registerColocatedPhrases({
     ar: "صغير / اللون",
     nl: "Mineur / Kleur",
     sv: "Moll / klang",
+    da: "Mol / Klang",
     no: "Moll / Klang",
     el: "Ελάσσονα / Χρώμα"
   },
@@ -3173,6 +3372,7 @@ registerColocatedPhrases({
     ar: "النقر المتتابع",
     nl: "Natikken",
     sv: "Tryck efter",
+    da: "Klap efter gehør",
     no: "Klapp etter gehør",
     el: "Χτύπημα ρυθμού"
   },
@@ -3196,6 +3396,7 @@ registerColocatedPhrases({
     tr: "İkincil zemin",
     ar: "سطح ثانوي",
     sv: "Sekundär yta",
+    da: "Sekundærflade",
     no: "Sekundærflate",
     nl: "Secundair vlak",
     el: "Δευτερεύουσα επιφάνεια"
@@ -3211,6 +3412,7 @@ registerColocatedPhrases({
     ar: "نص ثانوي",
     nl: "Secundaire tekst",
     sv: "Bitext",
+    da: "Sekundærtekst",
     no: "Sekundærtekst",
     el: "Δευτερεύον κείμενο"
   },
@@ -3225,6 +3427,7 @@ registerColocatedPhrases({
     ar: "سلم وأوكتاف جديدان بعد كل إجابة",
     nl: "Nieuwe toonsoort & octaaf na elk antwoord",
     sv: "Ny tonart och oktav efter varje svar",
+    da: "Ny toneart & oktav efter hvert svar",
     no: "Ny toneart & oktav etter hvert svar",
     el: "Νέα τονικότητα και οκτάβα μετά από κάθε απάντηση"
   },
@@ -3239,6 +3442,7 @@ registerColocatedPhrases({
     ar: "سلم جديد بعد كل إجابة، أوكتاف واحد",
     nl: "Nieuwe toonsoort na elk antwoord, 1 oct.",
     sv: "Ny tonart efter varje svar, 1 okt.",
+    da: "Ny toneart efter hvert svar, 1 okt.",
     no: "Ny toneart etter hvert svar, 1 okt.",
     el: "Νέα τονικότητα μετά από κάθε απάντηση, 1 οκτ."
   },
@@ -3253,6 +3457,7 @@ registerColocatedPhrases({
     ar: "ليس C كبير (ثابت)، أوكتافات متغيّرة",
     nl: "Geen C-majeur (vast), wisselende octaven",
     sv: "Inte C-dur (fast), växlande oktaver",
+    da: "Ikke c-dur (fast), vekslende oktaver",
     no: "Ikke C-dur (fast), vekslende oktaver",
     el: "Σταθερή τονικότητα εκτός Ντο, εναλλαγή οκτάβας"
   },
@@ -3267,6 +3472,7 @@ registerColocatedPhrases({
     ar: "ليس C كبير، ثابت لهذه الجلسة",
     nl: "Geen C-majeur, vast voor deze sessie",
     sv: "Inte C-dur, fast under hela passet",
+    da: "Ikke c-dur, fast for denne øvesession",
     no: "Ikke C-dur, fast for denne økten",
     el: "Τονικότητα εκτός Ντο, σταθερή για αυτή την εξάσκηση"
   },
@@ -3301,6 +3507,7 @@ registerColocatedPhrases({
     ar: "الاستماع فقط",
     nl: "Alleen luisteren",
     sv: "Bara lyssna",
+    da: "Lyt kun",
     no: "Bare lytt",
     el: "Μόνο ακρόαση"
   },
@@ -3315,6 +3522,7 @@ registerColocatedPhrases({
     ar: "تشغيل/إيقاف وضع الاستماع فقط",
     nl: "Alleen-luisteren-modus in-/uitschakelen",
     sv: "Slå på eller av Bara lyssna",
+    da: "Slå »Lyt kun« til eller fra",
     no: "Slå Bare lytt-modus av/på",
     el: "Εναλλαγή της λειτουργίας «Μόνο ακρόαση»"
   },
@@ -3339,6 +3547,7 @@ registerColocatedPhrases({
     ar: "حسنًا",
     nl: "OK",
     sv: "OK",
+    da: "OK",
     no: "OK",
     el: "OK"
   },
@@ -3353,6 +3562,7 @@ registerColocatedPhrases({
     ar: "نبرة خارج النبضة (Offbeat)",
     nl: "Offbeat-accent",
     sv: "Offbeataccent",
+    da: "Offbeat-accent",
     no: "Offbeat-aksent",
     el: "Τονισμός off-beat"
   },
@@ -3379,6 +3589,7 @@ registerColocatedPhrases({
     ar: "معادل الأوكتاف (+8.5 dB)",
     nl: "Octaaf-EQ (+8,5 dB)",
     sv: "Oktav-EQ (+8,5 dB)",
+    da: "Oktav-EQ (+8,5 dB)",
     no: "Oktav-EQ (+8,5 dB)",
     el: "EQ οκτάβας (+8,5 dB)"
   },
@@ -3393,6 +3604,7 @@ registerColocatedPhrases({
     ar: "يضبط النغمة الأساسية ونطاق الانتقال في التمارين ليناسبك أو يناسب كورالك",
     nl: "Past begintoon en modulatiebereik van de oefeningen aan op jou of je koor",
     sv: "Anpassar starttonen och modulationsområdet till din röst eller körstämma",
+    da: "Tilpasser grundtone og modulationsområde i øvelserne til dig eller dit kor",
     no: "Tilpasser grunntone og modulasjonsområde i øvelsene til deg eller koret ditt",
     el: "Προσαρμόζει την αρχική νότα και την έκταση στη φωνή σου ή στη φωνή της χορωδίας σου"
   },
@@ -3416,6 +3628,7 @@ registerColocatedPhrases({
     tr: "Şeftali (Zemin)",
     ar: "خوخي (خلفية)",
     sv: "Persika (yta)",
+    da: "Fersken (flade)",
     no: "Fersken (flate)",
     nl: "Perzik (vlak)",
     el: "Ροδακινί (επιφάνεια)"
@@ -3430,6 +3643,7 @@ registerColocatedPhrases({
     tr: "Şeftali (Yazı)",
     ar: "خوخي (نص)",
     sv: "Persika (text)",
+    da: "Fersken (tekst)",
     no: "Fersken (tekst)",
     nl: "Perzik (tekst)",
     el: "Ροδακινί (κείμενο)"
@@ -3445,6 +3659,7 @@ registerColocatedPhrases({
     ar: "الفيزياء والصوت",
     nl: "Fysica & Klank",
     sv: "Fysik och klang",
+    da: "Fysik & klang",
     no: "Fysikk & klang",
     el: "Ήχος και φυσική"
   },
@@ -3459,6 +3674,7 @@ registerColocatedPhrases({
     ar: "الفيزياء:",
     nl: "Akoestiek:",
     sv: "Fysik:",
+    da: "Fysik:",
     no: "Fysikk:",
     el: "Ακουστική:"
   },
@@ -3473,6 +3689,7 @@ registerColocatedPhrases({
     ar: "الخانة {n}",
     nl: "Plek {n}",
     sv: "Plats {n}",
+    da: "Plads {n}",
     no: "Plass {n}",
     el: "Θέση {n}"
   },
@@ -3487,6 +3704,7 @@ registerColocatedPhrases({
     ar: "بوب &amp; كلاسيكيات خالدة",
     nl: "Pop &amp; Klassiekers",
     sv: "Pop &amp; evergreens",
+    da: "Pop &amp; evergreens",
     no: "Pop &amp; evergreens",
     el: "Pop και κλασικές επιτυχίες"
   },
@@ -3501,6 +3719,7 @@ registerColocatedPhrases({
     ar: "تطابق، ثالثة كبيرة، خامسة، أوكتاف",
     nl: "Prime, gr. terts, kwint, octaaf",
     sv: "Prim, stor ters, kvint, oktav",
+    da: "Prim, st. terts, kvint, oktav",
     no: "Prim, st. ters, kvint, oktav",
     el: "Ταυτοφωνία, μεγάλη τρίτη, πέμπτη και οκτάβα"
   },
@@ -3515,6 +3734,7 @@ registerColocatedPhrases({
     ar: "الإنتاج الصوتي",
     nl: "Productie",
     sv: "Produktion",
+    da: "Produktion",
     no: "Produksjon",
     el: "Παραγωγή"
   },
@@ -3529,6 +3749,7 @@ registerColocatedPhrases({
     ar: "الإنتاج: معادل EQ في الضوضاء",
     nl: "Productie: EQ in roze ruis",
     sv: "Produktion: EQ i brus",
+    da: "Produktion: EQ i rosa støj",
     no: "Produksjon: EQ i rosa støy",
     el: "Παραγωγή: EQ σε ροζ θόρυβο"
   },
@@ -3543,6 +3764,7 @@ registerColocatedPhrases({
     ar: "الإنتاج: الترددات",
     nl: "Productie: Frequenties",
     sv: "Produktion: Frekvenser",
+    da: "Produktion: Frekvenser",
     no: "Produksjon: Frekvenser",
     el: "Παραγωγή: Συχνότητες"
   },
@@ -3557,6 +3779,7 @@ registerColocatedPhrases({
     ar: "الملف الشخصي، الخَلطات والتفضيلات",
     nl: "Profiel, mixen & voorkeuren",
     sv: "Profil, mixar och önskemål",
+    da: "Profil, mixer & præferencer",
     no: "Profil, mikser & preferanser",
     el: "Προφίλ, μιξ και προτιμήσεις"
   },
@@ -3571,6 +3794,7 @@ registerColocatedPhrases({
     ar: "حفظ ملف Lauscher الشخصي",
     nl: "Back-up maken van Lauscher-profiel",
     sv: "Säkerhetskopiera Lauscher-profilen",
+    da: "Sikkerhedskopier Lauscher-profil",
     no: "Sikkerhetskopier Lauscher-profil",
     el: "Αντίγραφο προφίλ Lauscher"
   },
@@ -3585,6 +3809,7 @@ registerColocatedPhrases({
     ar: "تم إلغاء الحفظ – لم يُحفظ شيء.",
     nl: "Back-up geannuleerd – er is niets opgeslagen.",
     sv: "Säkerhetskopieringen avbröts – inget sparades.",
+    da: "Sikkerhedskopiering afbrudt – ingenting blev gemt.",
     no: "Sikkerhetskopiering avbrutt – ingenting ble lagret.",
     el: "Το αντίγραφο ακυρώθηκε. Δεν αποθηκεύτηκε τίποτα."
   },
@@ -3599,6 +3824,7 @@ registerColocatedPhrases({
     ar: "فشل الحفظ – يرجى المحاولة مجددًا.",
     nl: "Back-up mislukt – probeer het opnieuw.",
     sv: "Säkerhetskopieringen misslyckades – försök igen.",
+    da: "Sikkerhedskopiering mislykkedes – prøv igen.",
     no: "Sikkerhetskopiering mislyktes – prøv igjen.",
     el: "Το αντίγραφο απέτυχε. Δοκίμασε ξανά."
   },
@@ -3623,6 +3849,7 @@ registerColocatedPhrases({
     ar: "بدأ التنزيل",
     nl: "Download gestart",
     sv: "Nedladdningen har startat",
+    da: "Download startet",
     no: "Nedlasting startet",
     el: "Η λήψη ξεκίνησε"
   },
@@ -3637,6 +3864,7 @@ registerColocatedPhrases({
     ar: "بدأ التنزيل ({file})",
     nl: "Download gestart ({file})",
     sv: "Nedladdningen har startat ({file})",
+    da: "Download startet ({file})",
     no: "Nedlasting startet ({file})",
     el: "Η λήψη ξεκίνησε ({file})"
   },
@@ -3651,6 +3879,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الملف الشخصي محليًا",
     nl: "Profiel lokaal opgeslagen",
     sv: "Profilen har sparats lokalt",
+    da: "Profil gemt lokalt",
     no: "Profil lagret lokalt",
     el: "Το προφίλ αποθηκεύτηκε τοπικά"
   },
@@ -3665,6 +3894,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الملف الشخصي محليًا ({file})",
     nl: "Profiel lokaal opgeslagen ({file})",
     sv: "Profilen har sparats lokalt ({file})",
+    da: "Profil gemt lokalt ({file})",
     no: "Profil lagret lokalt ({file})",
     el: "Το προφίλ αποθηκεύτηκε τοπικά ({file})"
   },
@@ -3679,6 +3909,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الملف الشخصي في Dokumente/Lauscher/{file}",
     nl: "Profiel opgeslagen in Documenten/Lauscher/{file}",
     sv: "Profilen har sparats i Dokument/Lauscher/{file}",
+    da: "Profil gemt under Dokumenter/Lauscher/{file}",
     no: "Profil lagret under Dokumenter/Lauscher/{file}",
     el: "Το προφίλ αποθηκεύτηκε στα Έγγραφα/Lauscher/{file}"
   },
@@ -3693,6 +3924,7 @@ registerColocatedPhrases({
     ar: "تمت مشاركة نسخة الملف الشخصي",
     nl: "Profielback-up gedeeld",
     sv: "Säkerhetskopian av profilen har delats",
+    da: "Profilsikkerhedskopi delt",
     no: "Profilsikkerhetskopi delt",
     el: "Το αντίγραφο προφίλ κοινοποιήθηκε"
   },
@@ -3707,6 +3939,7 @@ registerColocatedPhrases({
     ar: "تمت مشاركة نسخة الملف الشخصي ({file})",
     nl: "Profielback-up gedeeld ({file})",
     sv: "Säkerhetskopian av profilen har delats ({file})",
+    da: "Profilsikkerhedskopi delt ({file})",
     no: "Profilsikkerhetskopi delt ({file})",
     el: "Το αντίγραφο προφίλ κοινοποιήθηκε ({file})"
   },
@@ -3721,6 +3954,7 @@ registerColocatedPhrases({
     ar: "توقيت دقيق مع النبضات الصاعدة &amp; الثلاثيات",
     nl: "Strakke timing met offbeats &amp; triolen",
     sv: "Exakt timing med offbeat &amp; trioler",
+    da: "Præcis timing med offbeats &amp; trioler",
     no: "Presis timing med offbeats &amp; trioler",
     el: "Σφιχτός χρόνος με off-beat και τρίηχα"
   },
@@ -3735,6 +3969,7 @@ registerColocatedPhrases({
     ar: "النبض والسكتات",
     nl: "Puls & rusten",
     sv: "Puls och pauser",
+    da: "Puls & pauser",
     no: "Puls & pauser",
     el: "Παλμός και παύσεις"
   },
@@ -3749,6 +3984,7 @@ registerColocatedPhrases({
     ar: "النبض، قيم العلامات، الأوزان الإيقاعية والـ Grooves",
     nl: "Puls, nootwaarden, maatsoorten & grooves",
     sv: "Puls, notvärden, taktarter och groove",
+    da: "Puls, nodeværdier, taktarter & grooves",
     no: "Puls, noteverdier, taktarter & grooves",
     el: "Παλμός, αξίες, ενδείξεις μέτρου και γκρουβ"
   },
@@ -3763,6 +3999,7 @@ registerColocatedPhrases({
     ar: "مرساة النبض",
     nl: "Pulsanker",
     sv: "Pulsankare",
+    da: "Pulsanker",
     no: "Pulsanker",
     el: "Σταθερός παλμός"
   },
@@ -3777,6 +4014,7 @@ registerColocatedPhrases({
     ar: "منقوطة وسنكوب",
     nl: "Gepunt. & syncopen",
     sv: "Punkt. och synkoper",
+    da: "Punkterede & synkoper",
     no: "Punkterte & synkoper",
     el: "Παρεστιγμένα και συγκοπές"
   },
@@ -3791,6 +4029,7 @@ registerColocatedPhrases({
     ar: "ذوات سن منقوطة &amp; سنكوب ذات السنّين",
     nl: "Gepunteerde achtsten &amp; 16e-syncopen",
     sv: "Punkterade åttondelar &amp; sextondelssynkoper",
+    da: "Punkterede ottendedele &amp; 16-delssynkoper",
     no: "Punkterte åttendedeler &amp; 16-delssynkoper",
     el: "Παρεστιγμένα όγδοα και συγκοπές 16ων"
   },
@@ -3805,6 +4044,7 @@ registerColocatedPhrases({
     ar: "Q 1.6 • 6 نطاقات مزج رئيسية",
     nl: "Q 1,6 • 6 centrale mixbanden",
     sv: "Q 1,6 • 6 centrala mixband",
+    da: "Q 1,6 • 6 centrale mixbånd",
     no: "Q 1,6 • 6 sentrale miksbånd",
     el: "Q 1,6 • 6 κεντρικές ζώνες μίξης"
   },
@@ -3819,6 +4059,7 @@ registerColocatedPhrases({
     ar: "Q 2.6 • 8 نطاقات (63 Hz – 8 kHz)",
     nl: "Q 2,6 • 8 banden (63 Hz – 8 kHz)",
     sv: "Q 2,6 • 8 band (63 Hz – 8 kHz)",
+    da: "Q 2,6 • 8 bånd (63 Hz – 8 kHz)",
     no: "Q 2,6 • 8 bånd (63 Hz – 8 kHz)",
     el: "Q 2,6 • 8 ζώνες (63 Hz – 8 kHz)"
   },
@@ -3833,6 +4074,7 @@ registerColocatedPhrases({
     ar: "Q 4.2 • 10 رنينات ضيّقة",
     nl: "Q 4,2 • 10 smalle resonanties",
     sv: "Q 4,2 • 10 smala resonanser",
+    da: "Q 4,2 • 10 smalle resonanser",
     no: "Q 4,2 • 10 smale resonanser",
     el: "Q 4,2 • 10 στενοί συντονισμοί"
   },
@@ -3847,6 +4089,7 @@ registerColocatedPhrases({
     ar: "دائرة الخامسات",
     nl: "Kwintencirkel",
     sv: "Kvintcirkeln",
+    da: "Kvintcirklen",
     no: "Kvintsirkel",
     el: "Κύκλος των πεμπτών"
   },
@@ -3860,6 +4103,7 @@ registerColocatedPhrases({
     tr: "Kenarlıklar ve çizgiler",
     ar: "الإطارات والخطوط",
     sv: "Ramar och linjer",
+    da: "Rammer & linjer",
     no: "Rammer & linjer",
     nl: "Randen & lijnen",
     el: "Πλαίσια και γραμμές"
@@ -3875,6 +4119,7 @@ registerColocatedPhrases({
     ar: "المراجع، دائرة الخامسات، الغناء وفيزياء الصوت",
     nl: "Naslagwerk, kwintencirkel, zang & akoestiek",
     sv: "Referenser, kvintcirkel, röst och akustik",
+    da: "Referencer, kvintcirkel, sang & akustik",
     no: "Referanser, kvintsirkel, sang & akustikk",
     el: "Υλικό αναφοράς, κύκλος των πεμπτών, φωνή και ακουστική"
   },
@@ -3889,6 +4134,7 @@ registerColocatedPhrases({
     ar: "نقي ومستقر",
     nl: "Rein & Stabiel",
     sv: "Rent och stabilt",
+    da: "Ren & stabil",
     no: "Ren & stabil",
     el: "Καθαρά και σταθερά"
   },
@@ -3903,6 +4149,7 @@ registerColocatedPhrases({
     ar: "الإيقاع",
     nl: "Ritme",
     sv: "Rytm",
+    da: "Rytme",
     no: "Rytme",
     el: "Ρυθμός"
   },
@@ -3917,6 +4164,7 @@ registerColocatedPhrases({
     ar: "الإيقاع والموازير",
     nl: "Ritme & maten",
     sv: "Rytm och takter",
+    da: "Rytme & takter",
     no: "Rytme & takter",
     el: "Ρυθμός και μέτρα"
   },
@@ -3931,6 +4179,7 @@ registerColocatedPhrases({
     ar: "النقر الإيقاعي (لوحة النقر)",
     nl: "Ritme natikken (tap-pad)",
     sv: "Tryck efter rytmen (tryckplatta)",
+    da: "Klap rytme efter gehør (tryk-pad)",
     no: "Klapp rytme etter gehør (tap-pad)",
     el: "Χτύπημα ρυθμού (επιφάνεια αφής)"
   },
@@ -3965,6 +4214,7 @@ registerColocatedPhrases({
     ar: "آلات الإيقاع",
     nl: "Ritme-instrumenten",
     sv: "Rytminstrument",
+    da: "Rytmeinstrumenter",
     no: "Rytmeinstrumenter",
     el: "Κρουστά και ντραμς"
   },
@@ -3979,6 +4229,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: الإملاء",
     nl: "Ritme: Dictee",
     sv: "Rytm: Diktat",
+    da: "Rytme: Diktat",
     no: "Rytme: Diktat",
     el: "Ρυθμός: Υπαγόρευση"
   },
@@ -3993,6 +4244,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: Groove والتوقيت",
     nl: "Ritme: Groove & timing",
     sv: "Rytm: Groove och timing",
+    da: "Rytme: Groove & timing",
     no: "Rytme: Groove & timing",
     el: "Ρυθμός: Γκρουβ και συγχρονισμός"
   },
@@ -4007,6 +4259,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: النقر المتتابع",
     nl: "Ritme: Natikken",
     sv: "Rytm: Tryck efter",
+    da: "Rytme: Klap efter gehør",
     no: "Rytme: Klapp etter gehør",
     el: "Ρυθμός: Χτύπημα ρυθμού"
   },
@@ -4021,6 +4274,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: الوزن الإيقاعي",
     nl: "Ritme: Maatsoort",
     sv: "Rytm: Taktart",
+    da: "Rytme: Taktart",
     no: "Rytme: Taktart",
     el: "Ρυθμός: Μέτρο"
   },
@@ -4034,6 +4288,7 @@ registerColocatedPhrases({
     tr: "Adaçayı (Zemin)",
     ar: "ميرمية (خلفية)",
     sv: "Salvia (yta)",
+    da: "Salvie (flade)",
     no: "Salvie (flate)",
     nl: "Salie (vlak)",
     el: "Πράσινο της φασκομηλιάς (επιφάνεια)"
@@ -4048,6 +4303,7 @@ registerColocatedPhrases({
     tr: "Adaçayı (Yazı)",
     ar: "ميرمية (نص)",
     sv: "Salvia (text)",
+    da: "Salvie (tekst)",
     no: "Salvie (tekst)",
     nl: "Salie (tekst)",
     el: "Πράσινο της φασκομηλιάς (κείμενο)"
@@ -4063,6 +4319,7 @@ registerColocatedPhrases({
     ar: "الصوت، التوافقيات، الخفقان والضبط",
     nl: "Geluidsgolven, boventonen, zweving & stemming",
     sv: "Ljudvågor, övertoner, svävning och stämning",
+    da: "Lyd, overtoner, svævning & stemning",
     no: "Lyd, overtoner, svevning & stemming",
     el: "Ηχητικά κύματα, αρμονικοί, διακροτήματα και κούρδισμα"
   },
@@ -4077,6 +4334,7 @@ registerColocatedPhrases({
     ar: "الطقم الإيقاعي، الإيقاعات وتكاملها",
     nl: "Drumstel, percussie & hun samenspel",
     sv: "Trummor, slagverk och hur de samspelar",
+    da: "Trommesæt, percussion & samspillet deres",
     no: "Trommesett, perkusjon & samspillet deres",
     el: "Ντραμς, κρουστά του κόσμου και ρόλοι στο γκρουβ"
   },
@@ -4091,6 +4349,7 @@ registerColocatedPhrases({
     ar: "طقم الطبول",
     nl: "Drumstel",
     sv: "Trumset",
+    da: "Trommesæt",
     no: "Trommesett",
     el: "Σετ ντραμς"
   },
@@ -4115,6 +4374,7 @@ registerColocatedPhrases({
     ar: "ذوات السنّين (16tel)",
     nl: "Zestiende noten",
     sv: "Sextondelar",
+    da: "Sekstendedele",
     no: "Sekstendedeler",
     el: "Δέκατα έκτα"
   },
@@ -4145,6 +4405,7 @@ registerColocatedPhrases({
     ar: "سابعة وSus",
     nl: "Septiem & Sus",
     sv: "Sept. och sus",
+    da: "Septim & sus",
     no: "Septim & sus",
     el: "Εβδόμες και sus"
   },
@@ -4159,6 +4420,7 @@ registerColocatedPhrases({
     ar: "تآلفات سباعية (4)",
     nl: "Septiemakkoorden (4)",
     sv: "Septimackord (4)",
+    da: "Septimakkorder (4)",
     no: "Septimakkorder (4)",
     el: "Με εβδόμη (4)"
   },
@@ -4173,6 +4435,7 @@ registerColocatedPhrases({
     ar: "الغناء والعزف",
     nl: "Zingen & spelen",
     sv: "Sjunga och spela",
+    da: "Synge & spille",
     no: "Synge & spille",
     el: "Τραγούδι και παίξιμο"
   },
@@ -4187,6 +4450,7 @@ registerColocatedPhrases({
     ar: "هكذا تعمل الأمثلة الصوتية هنا:",
     nl: "Zo werken de luistervoorbeelden hier:",
     sv: "Så fungerar ljudexemplen här:",
+    da: "Sådan fungerer lytteeksemplerne her:",
     no: "Slik fungerer lytteeksemplene her:",
     el: "Πώς λειτουργούν αυτά τα ηχητικά παραδείγματα:"
   },
@@ -4201,6 +4465,7 @@ registerColocatedPhrases({
     ar: "كيف يعمل؟",
     nl: "Zo werkt het",
     sv: "Så fungerar det",
+    da: "Sådan gør du",
     no: "Slik fungerer det",
     el: "Πώς λειτουργεί"
   },
@@ -4215,6 +4480,7 @@ registerColocatedPhrases({
     ar: "كيف يعمل؟ • الدليل والمهام",
     nl: "Zo werkt het • Uitleg & niveaus",
     sv: "Så fungerar det • Guide och uppgifter",
+    da: "Sådan fungerer det • Vejledning & opgaver",
     no: "Slik fungerer det • Veiledning & oppgaver",
     el: "Πώς λειτουργεί • Οδηγός και επίπεδα"
   },
@@ -4229,6 +4495,7 @@ registerColocatedPhrases({
     ar: "الصولفيج",
     nl: "Solfège",
     sv: "Solfège",
+    da: "Solfège",
     no: "Solfège",
     el: "Σολφέζ"
   },
@@ -4243,6 +4510,7 @@ registerColocatedPhrases({
     ar: "السولفيج ودرجات السلم",
     nl: "Solfège & Toontrappen",
     sv: "Solfège och skalsteg",
+    da: "Solfège & skalatrin",
     no: "Solfège & skalatrinn",
     el: "Σολφέζ και βαθμίδες"
   },
@@ -4256,6 +4524,7 @@ registerColocatedPhrases({
     tr: "Soprano",
     ar: "سوبرانو",
     sv: "Sopran",
+    da: "Sopran",
     no: "Sopran",
     nl: "Sopraan",
     el: "Σοπράνο"
@@ -4271,6 +4540,7 @@ registerColocatedPhrases({
     ar: "التوتر والاحتكاك",
     nl: "Spanning & Wrijving",
     sv: "Spänning och friktion",
+    da: "Spænding & friktion",
     no: "Spenning & friksjon",
     el: "Ένταση και τριβή"
   },
@@ -4285,6 +4555,7 @@ registerColocatedPhrases({
     ar: "أحسّ بأساليب الإيقاع، ونبرات الـ Offbeat، وأدقّ الانزياحات في سياق الفرقة",
     nl: "Voel groovestijlen, offbeat-accenten en subtiele timingverschuivingen in een bandcontext",
     sv: "Känn groovestilar, offbeataccenter och små timingförskjutningar i ett band",
+    da: "Mærk groove-stiler, efterslagsaccenter og de fineste tidsforskydninger i bandsammenhæng",
     no: "Kjenn groove-stiler, etterslagsaksenter og de fineste tidsforskyvningene i bandsammenheng",
     el: "Νιώσε στιλ γκρουβ, τονισμούς off-beat και λεπτές χρονικές μετατοπίσεις μέσα στην μπάντα"
   },
@@ -4298,6 +4569,7 @@ registerColocatedPhrases({
     tr: "Hata durumu",
     ar: "حالة الخطأ",
     sv: "Status fel",
+    da: "Status fejl",
     no: "Status feil",
     nl: "Status fout",
     el: "Κατάσταση: λάθος"
@@ -4312,6 +4584,7 @@ registerColocatedPhrases({
     tr: "Doğru durumu",
     ar: "حالة الصواب",
     sv: "Status rätt",
+    da: "Status rigtigt",
     no: "Status riktig",
     nl: "Status juist",
     el: "Κατάσταση: σωστό"
@@ -4326,6 +4599,7 @@ registerColocatedPhrases({
     tr: "Uyarı durumu",
     ar: "حالة التحذير",
     sv: "Status varning",
+    da: "Status advarsel",
     no: "Status advarsel",
     nl: "Status waarschuwing",
     el: "Κατάσταση: προσοχή"
@@ -4341,6 +4615,7 @@ registerColocatedPhrases({
     ar: "الصوت",
     nl: "Stem",
     sv: "Röst",
+    da: "Stemme",
     no: "Stemme",
     el: "Φωνή"
   },
@@ -4365,6 +4640,7 @@ registerColocatedPhrases({
     ar: "المزاج والطابع:",
     nl: "Sfeer & Karakter:",
     sv: "Stämning och karaktär:",
+    da: "Stemning & karakter:",
     no: "Stemning & karakter:",
     el: "Διάθεση και χαρακτήρας:"
   },
@@ -4379,6 +4655,7 @@ registerColocatedPhrases({
     ar: "المستوى",
     nl: "Niveau",
     sv: "Nivå",
+    da: "Niveau",
     no: "Nivå",
     el: "Επίπεδο"
   },
@@ -4393,6 +4670,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: أساسي",
     nl: "Niveau 1: Basis",
     sv: "Nivå 1: Grund",
+    da: "Niveau 1: Grundlæggende",
     no: "Nivå 1: Grunnleggende",
     el: "Επίπεδο 1: Βασικά"
   },
@@ -4407,6 +4685,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: الأنماط الأساسية",
     nl: "Niveau 1: Basismodi",
     sv: "Nivå 1: Grundmodus",
+    da: "Niveau 1: Grundmodi",
     no: "Nivå 1: Grunnmodi",
     el: "Επίπεδο 1: Βασικοί τρόποι"
   },
@@ -4421,6 +4700,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: معادل عريض",
     nl: "Niveau 1: Brede EQ",
     sv: "Nivå 1: Bred EQ",
+    da: "Niveau 1: Bred EQ",
     no: "Nivå 1: Bred EQ",
     el: "Επίπεδο 1: Πλατύ EQ"
   },
@@ -4445,6 +4725,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: Do – Fa",
     nl: "Niveau 1: Do – Fa",
     sv: "Nivå 1: Do – Fa",
+    da: "Niveau 1: Do – Fa",
     no: "Nivå 1: Do – Fa",
     el: "Επίπεδο 1: Do – Fa"
   },
@@ -4459,6 +4740,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: التآلفات الثلاثية",
     nl: "Niveau 1: Drieklanken",
     sv: "Nivå 1: Treklanger",
+    da: "Niveau 1: Treklange",
     no: "Nivå 1: Treklanger",
     el: "Επίπεδο 1: Τρίφωνες"
   },
@@ -4473,6 +4755,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: تآلف ثلاثي كبير",
     nl: "Niveau 1: Majeurdrieklank",
     sv: "Nivå 1: Durtreklang",
+    da: "Niveau 1: Durtreklang",
     no: "Nivå 1: Durtreklang",
     el: "Επίπεδο 1: Μείζονα τρίφωνη"
   },
@@ -4487,6 +4770,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: أنماط الكبير",
     nl: "Niveau 1: Majeurmodi",
     sv: "Nivå 1: Durmodus",
+    da: "Niveau 1: Durmodi",
     no: "Nivå 1: Durmodi",
     el: "Επίπεδο 1: Μείζονες τρόποι"
   },
@@ -4501,6 +4785,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: مبتدئ",
     nl: "Niveau 1: Beginner",
     sv: "Nivå 1: Nybörjare",
+    da: "Niveau 1: Begynder",
     no: "Nivå 1: Nybegynner",
     el: "Επίπεδο 1: Αρχάριοι"
   },
@@ -4515,6 +4800,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: أساليب الإيقاع",
     nl: "Niveau 1: Groovestijlen",
     sv: "Nivå 1: Groovestilar",
+    da: "Niveau 1: Groove-stiler",
     no: "Nivå 1: Groove-stiler",
     el: "Επίπεδο 1: Στιλ γκρουβ"
   },
@@ -4529,6 +4815,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: النبض &amp; السكتات",
     nl: "Niveau 1: Puls &amp; rusten",
     sv: "Nivå 1: Puls &amp; pauser",
+    da: "Niveau 1: Puls &amp; pauser",
     no: "Nivå 1: Puls &amp; pauser",
     el: "Επίπεδο 1: Παλμός και παύσεις"
   },
@@ -4543,6 +4830,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: مرساة النبض",
     nl: "Niveau 1: Pulsanker",
     sv: "Nivå 1: Pulsankare",
+    da: "Niveau 1: Pulsanker",
     no: "Nivå 1: Pulsanker",
     el: "Επίπεδο 1: Σταθερός παλμός"
   },
@@ -4557,6 +4845,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: حلقات التآلفات القياسية",
     nl: "Niveau 1: Standaard akkoordpendels",
     sv: "Nivå 1: Vanliga ackordslingor",
+    da: "Niveau 1: Standard akkordpendler",
     no: "Nivå 1: Standard akkordpendler",
     el: "Επίπεδο 1: Τυπικές λούπες συγχορδιών"
   },
@@ -4571,6 +4860,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: ذوات السن &amp; 3/4",
     nl: "Niveau 2: Achtsten &amp; 3/4",
     sv: "Nivå 2: Åttondelar &amp; 3/4",
+    da: "Niveau 2: Ottendedele &amp; 3/4",
     no: "Nivå 2: Åttendedeler &amp; 3/4",
     el: "Επίπεδο 2: Όγδοα και 3/4"
   },
@@ -4585,6 +4875,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: جميع حلقات التآلفات النمطية الـ 6",
     nl: "Niveau 2: Alle 6 modale akkoordpendels",
     sv: "Nivå 2: Alla 6 modala ackordslingor",
+    da: "Niveau 2: Alle 6 modale akkordpendler",
     no: "Nivå 2: Alle 6 modale akkordpendler",
     el: "Επίπεδο 2: Και οι 6 τροπικές λούπες συγχορδιών"
   },
@@ -4599,6 +4890,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: دياتوني (سلمي)",
     nl: "Niveau 2: Diatonisch",
     sv: "Nivå 2: Diatoniskt",
+    da: "Niveau 2: Diatonisk",
     no: "Nivå 2: Diatonisk",
     el: "Επίπεδο 2: Διατονικά"
   },
@@ -4613,6 +4905,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: كبير &amp; صغير",
     nl: "Niveau 2: Majeur &amp; mineur",
     sv: "Nivå 2: Dur &amp; moll",
+    da: "Niveau 2: Dur &amp; mol",
     no: "Nivå 2: Dur &amp; moll",
     el: "Επίπεδο 2: Μείζονα και ελάσσονα"
   },
@@ -4637,6 +4930,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: الأنماط الكنسية",
     nl: "Niveau 2: Kerktoonladders",
     sv: "Nivå 2: Kyrkotonarter",
+    da: "Niveau 2: Kirketonearter",
     no: "Nivå 2: Kirketonearter",
     el: "Επίπεδο 2: Και οι 7 τρόποι"
   },
@@ -4651,6 +4945,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: أنماط الصغير",
     nl: "Niveau 2: Mineurmodi",
     sv: "Nivå 2: Mollmodus",
+    da: "Niveau 2: Molmodi",
     no: "Nivå 2: Mollmodi",
     el: "Επίπεδο 2: Ελάσσονες τρόποι"
   },
@@ -4665,6 +4960,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: Offbeat &amp; ثلاثيات",
     nl: "Niveau 2: Offbeat &amp; triolen",
     sv: "Nivå 2: Offbeat &amp; trioler",
+    da: "Niveau 2: Offbeat &amp; trioler",
     no: "Nivå 2: Offbeat &amp; trioler",
     el: "Επίπεδο 2: Off-beat και τρίηχα"
   },
@@ -4679,6 +4975,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: حسّ الـ Offbeat",
     nl: "Niveau 2: Offbeat-radar",
     sv: "Nivå 2: Offbeatkänsla",
+    da: "Niveau 2: Efterslagsfølelse",
     no: "Nivå 2: Etterslagsfølelse",
     el: "Επίπεδο 2: Αίσθηση του off-beat"
   },
@@ -4693,6 +4990,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: معادل الأوكتاف",
     nl: "Niveau 2: Octaaf-EQ",
     sv: "Nivå 2: Oktav-EQ",
+    da: "Niveau 2: Oktav-EQ",
     no: "Nivå 2: Oktav-EQ",
     el: "Επίπεδο 2: EQ οκτάβας"
   },
@@ -4707,6 +5005,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: نطاقات الأوكتاف",
     nl: "Niveau 2: Octaafbanden",
     sv: "Nivå 2: Oktavband",
+    da: "Niveau 2: Oktavbånd",
     no: "Nivå 2: Oktavbånd",
     el: "Επίπεδο 2: Ζώνες οκτάβας"
   },
@@ -4721,6 +5020,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: سابعة &amp; Sus",
     nl: "Niveau 2: Septiem &amp; Sus",
     sv: "Nivå 2: Septima &amp; sus",
+    da: "Niveau 2: Septim &amp; sus",
     no: "Nivå 2: Septim &amp; sus",
     el: "Επίπεδο 2: Εβδόμες και sus"
   },
@@ -4735,6 +5035,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: Sol – Do",
     nl: "Niveau 2: Sol – Do",
     sv: "Nivå 2: Sol – Do",
+    da: "Niveau 2: Sol – Do",
     no: "Nivå 2: Sol – Do",
     el: "Επίπεδο 2: Sol – Do"
   },
@@ -4749,6 +5050,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: التقسيم الفرعي",
     nl: "Niveau 2: Onderverdelingen",
     sv: "Nivå 2: Underdelning",
+    da: "Niveau 2: Underdeling",
     no: "Nivå 2: Underdeling",
     el: "Επίπεδο 2: Υποδιαιρέσεις"
   },
@@ -4783,6 +5085,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: دقيق",
     nl: "Niveau 3: Chirurgisch",
     sv: "Nivå 3: Kirurgisk",
+    da: "Niveau 3: Kirurgisk",
     no: "Nivå 3: Kirurgisk",
     el: "Επίπεδο 3: Χειρουργικό"
   },
@@ -4807,6 +5110,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: متقدّم",
     nl: "Niveau 3: Uitgebreid",
     sv: "Nivå 3: Utökat",
+    da: "Niveau 3: Udvidet",
     no: "Nivå 3: Utvidet",
     el: "Επίπεδο 3: Εκτεταμένα"
   },
@@ -4821,6 +5125,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: السلم كاملًا",
     nl: "Niveau 3: Hele toonsoort",
     sv: "Nivå 3: Hela tonarten",
+    da: "Niveau 3: Hele tonearten",
     no: "Nivå 3: Hele tonearten",
     el: "Επίπεδο 3: Όλη η τονικότητα"
   },
@@ -4835,6 +5140,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: الطيف الكامل",
     nl: "Niveau 3: Volledig spectrum",
     sv: "Nivå 3: Hela spektrumet",
+    da: "Niveau 3: Hele spekteret",
     no: "Nivå 3: Hele spekteret",
     el: "Επίπεδο 3: Πλήρες φάσμα"
   },
@@ -4849,6 +5155,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: التوقيت الدقيق",
     nl: "Niveau 3: Microtiming",
     sv: "Nivå 3: Mikrotiming",
+    da: "Niveau 3: Mikro-timing",
     no: "Nivå 3: Mikro-timing",
     el: "Επίπεδο 3: Micro-timing"
   },
@@ -4863,6 +5170,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: شبكة احترافية",
     nl: "Niveau 3: Pro-raster",
     sv: "Nivå 3: Proffsraster",
+    da: "Niveau 3: Professionel-rutenet",
     no: "Nivå 3: Proff-rutenett",
     el: "Επίπεδο 3: Επαγγελματικό πλέγμα"
   },
@@ -4877,6 +5185,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: ذوات السنّين",
     nl: "Niveau 3: Zestiende noten",
     sv: "Nivå 3: Sextondelar",
+    da: "Niveau 3: Sekstendedele",
     no: "Nivå 3: Sekstendedeler",
     el: "Επίπεδο 3: Δέκατα έκτα"
   },
@@ -4891,6 +5200,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: تآلفات سباعية (4)",
     nl: "Niveau 3: Septiemakkoorden (4)",
     sv: "Nivå 3: Septimackord (4)",
+    da: "Niveau 3: Septimakkorder (4)",
     no: "Nivå 3: Septimakkorder (4)",
     el: "Επίπεδο 3: Με εβδόμη (4)"
   },
@@ -4905,6 +5215,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: سنكوب &amp; ثلاثيات",
     nl: "Niveau 3: Syncopen &amp; triolen",
     sv: "Nivå 3: Synkoper &amp; trioler",
+    da: "Niveau 3: Synkoper &amp; trioler",
     no: "Nivå 3: Synkoper &amp; trioler",
     el: "Επίπεδο 3: Συγκοπές και τρίηχα"
   },
@@ -4919,6 +5230,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: منقول (Transposed)",
     nl: "Niveau 3: Getransponeerd",
     sv: "Nivå 3: Transponerat",
+    da: "Niveau 3: Transponeret",
     no: "Nivå 3: Transponert",
     el: "Επίπεδο 3: Με μεταφορά"
   },
@@ -4933,6 +5245,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: أوزان فردية",
     nl: "Niveau 3: Onregelmatige maten",
     sv: "Nivå 3: Udda taktarter",
+    da: "Niveau 3: Skæve taktarter",
     no: "Nivå 3: Skjeve taktarter",
     el: "Επίπεδο 3: Ασύμμετρα μέτρα"
   },
@@ -4947,6 +5260,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: إيقاع أعمى",
     nl: "Niveau 4: Blinde modus",
     sv: "Nivå 4: I blindo",
+    da: "Niveau 4: Blindflyvning",
     no: "Nivå 4: Blindflyging",
     el: "Επίπεδο 4: Στα τυφλά"
   },
@@ -4961,6 +5275,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: الجاز والترايتون",
     nl: "Niveau 4: Jazz & Tritonus",
     sv: "Nivå 4: Jazz och tritonus",
+    da: "Niveau 4: Jazz & tritonus",
     no: "Nivå 4: Jazz & tritonus",
     el: "Επίπεδο 4: Τζαζ και τρίτονο"
   },
@@ -4975,6 +5290,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: الجاز &amp; النغمات الإضافية",
     nl: "Niveau 4: Jazz &amp; extensies",
     sv: "Nivå 4: Jazz &amp; färgtoner",
+    da: "Niveau 4: Jazz &amp; farvetoner",
     no: "Nivå 4: Jazz &amp; fargetoner",
     el: "Επίπεδο 4: Τζαζ και εντάσεις"
   },
@@ -4989,6 +5305,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: توقيت احترافي",
     nl: "Niveau 4: Pro-timing",
     sv: "Nivå 4: Proffstiming",
+    da: "Niveau 4: Professionel-timing",
     no: "Nivå 4: Proff-timing",
     el: "Επίπεδο 4: Συγχρονισμός για προχωρημένους"
   },
@@ -5003,6 +5320,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: منقوطة &amp; سنكوب",
     nl: "Niveau 4: Gepunt. &amp; syncopen",
     sv: "Nivå 4: Punkt. &amp; synkoper",
+    da: "Niveau 4: Punkteret &amp; synkoper",
     no: "Nivå 4: Punktert &amp; synkoper",
     el: "Επίπεδο 4: Παρεστιγμένα και συγκοπές"
   },
@@ -5047,6 +5365,7 @@ registerColocatedPhrases({
     ar: "المستوى {lvl}",
     nl: "Niveau {lvl}",
     sv: "Nivå {lvl}",
+    da: "Niveau {lvl}",
     no: "Nivå {lvl}",
     el: "Επίπεδο {lvl}"
   },
@@ -5061,6 +5380,7 @@ registerColocatedPhrases({
     ar: "المستوى {lvl} ({lbl})",
     nl: "Niveau {lvl} ({lbl})",
     sv: "Nivå {lvl} ({lbl})",
+    da: "Niveau {lvl} ({lbl})",
     no: "Nivå {lvl} ({lbl})",
     el: "Επίπεδο {lvl} ({lbl})"
   },
@@ -5075,6 +5395,7 @@ registerColocatedPhrases({
     ar: "صامت",
     nl: "Gedempt",
     sv: "Tyst",
+    da: "Dæmpet",
     no: "Dempet",
     el: "Σε σίγαση"
   },
@@ -5089,6 +5410,7 @@ registerColocatedPhrases({
     ar: "كتم الصوت",
     nl: "Geluid dempen",
     sv: "Stäng av ljudet",
+    da: "Dæmp lyd",
     no: "Demp lyd",
     el: "Σίγαση ήχου"
   },
@@ -5133,6 +5455,7 @@ registerColocatedPhrases({
     ar: "المازورة 4",
     nl: "Maat 4",
     sv: "Takt 4",
+    da: "Takt 4",
     no: "Takt 4",
     el: "Μέτρο 4"
   },
@@ -5147,6 +5470,7 @@ registerColocatedPhrases({
     ar: "الوزن الإيقاعي",
     nl: "Maatsoort",
     sv: "Taktart",
+    da: "Taktart",
     no: "Taktart",
     el: "Μέτρο"
   },
@@ -5173,6 +5497,7 @@ registerColocatedPhrases({
     ar: "التعرّف على الوزن &amp; المقياس الإيقاعي",
     nl: "Maatsoort &amp; metrum herkennen",
     sv: "Känn igen taktart &amp; metrum",
+    da: "Genkend taktart &amp; metrum",
     no: "Gjenkjenn taktart &amp; metrum",
     el: "Αναγνώριση μέτρου και παλμού"
   },
@@ -5186,6 +5511,7 @@ registerColocatedPhrases({
     tr: "Tenor",
     ar: "تينور",
     sv: "Tenor",
+    da: "Tenor",
     no: "Tenor",
     nl: "Tenor",
     el: "Τενόρος"
@@ -5201,6 +5527,7 @@ registerColocatedPhrases({
     ar: "تعديل السمة",
     nl: "Thema bewerken",
     sv: "Redigera tema",
+    da: "Rediger tema",
     no: "Rediger tema",
     el: "Επεξεργασία θέματος"
   },
@@ -5247,6 +5574,7 @@ registerColocatedPhrases({
     ar: "اضغط على «التردد» لشرح النسبة ببساطة",
     nl: "Tik op ‘Verhouding’ om te zien hoe de frequentieverhouding werkt",
     sv: "Tryck på ett förhållande för att se hur frekvenserna hänger ihop",
+    da: "Tryk på »Frekvens« for at få forholdet enkelt forklaret",
     no: "Trykk på «Frekvens» for å få forholdet enkelt forklart",
     el: "Πάτησε έναν λόγο για να δεις τι σημαίνει η αναλογία συχνοτήτων"
   },
@@ -5291,6 +5619,7 @@ registerColocatedPhrases({
     ar: "تشغيل الصوت",
     nl: "Geluid aanzetten",
     sv: "Slå på ljudet",
+    da: "Slå lyden til",
     no: "Slå på lyd",
     el: "Ενεργοποίηση ήχου"
   },
@@ -5305,6 +5634,7 @@ registerColocatedPhrases({
     ar: "إعادة النغمة",
     nl: "Toon opnieuw",
     sv: "Tonen igen",
+    da: "Tone igen",
     no: "Tone på nytt",
     el: "Η νότα ξανά"
   },
@@ -5339,6 +5669,7 @@ registerColocatedPhrases({
     ar: "السلالم وعلامات التحويل",
     nl: "Toonsoorten & voortekens",
     sv: "Tonarter och förtecken",
+    da: "Tonearter & fortegn",
     no: "Tonearter & fortegn",
     el: "Τονικότητες και οπλισμοί"
   },
@@ -5353,6 +5684,7 @@ registerColocatedPhrases({
     ar: "تغيير السلم، أوكتاف واحد",
     nl: "Wisselende toonsoorten, 1 octaaf",
     sv: "Tonartsbyte, 1 oktav",
+    da: "Toneartsskifte, 1 oktav",
     no: "Toneartsskifte, 1 oktav",
     el: "Εναλλαγή τονικότητας, 1 οκτάβα"
   },
@@ -5367,6 +5699,7 @@ registerColocatedPhrases({
     ar: "تغيير السلم، عدة أوكتافات",
     nl: "Wisselende toonsoorten, meerdere oct.",
     sv: "Tonartsbyte, flera okt.",
+    da: "Toneartsskifte, flere okt.",
     no: "Toneartsskifte, flere okt.",
     el: "Εναλλαγή τονικότητας, πολλές οκτ."
   },
@@ -5381,6 +5714,7 @@ registerColocatedPhrases({
     ar: "درجة القرار (I)",
     nl: "Tonica (I)",
     sv: "Tonika (I)",
+    da: "Tonika (I)",
     no: "Tonika (I)",
     el: "Τονική (I)"
   },
@@ -5395,6 +5729,7 @@ registerColocatedPhrases({
     ar: "القرار / ميرمية",
     nl: "Tonica / Salie",
     sv: "Tonika / salvia",
+    da: "Tonika / Salvie",
     no: "Tonika / Salvie",
     el: "Τονική / Φασκόμηλο"
   },
@@ -5419,6 +5754,7 @@ registerColocatedPhrases({
     ar: "السلالم",
     nl: "Toonladders",
     sv: "Skalor",
+    da: "Skalaer",
     no: "Skalaer",
     el: "Κλίμακες"
   },
@@ -5433,6 +5769,7 @@ registerColocatedPhrases({
     ar: "السلالم والأنماط",
     nl: "Toonladders & modi",
     sv: "Skalor och modus",
+    da: "Skalaer & kirketonearter",
     no: "Skalaer & modi",
     el: "Κλίμακες και τρόποι"
   },
@@ -5447,6 +5784,7 @@ registerColocatedPhrases({
     ar: "درّب إحساسك المطلق بالترددات من تحت-الباص (63 Hz) حتى الترددات الهوائية العليا (12 kHz)",
     nl: "Train je absolute frequentiegevoel van subbas (63 Hz) tot in het air-hoog (12 kHz)",
     sv: "Träna ditt absoluta frekvensminne från subbas (63 Hz) till luftbandet (12 kHz)",
+    da: "Træn dit øre i at genkende frekvenser fra subbas (63 Hz) helt op til luftdiskant (12 kHz)",
     no: "Tren din absolutte frekvensfølelse fra subbass (63 Hz) helt opp til luftdiskant (12 kHz)",
     el: "Εξάσκησε την απόλυτη μνήμη συχνοτήτων, από τα υπομπάσα (63 Hz) ως τον «αέρα» (12 kHz)"
   },
@@ -5461,6 +5799,7 @@ registerColocatedPhrases({
     ar: "حلقة التآلفات: يتناوب تآلفان باستمرار فيجعلا لون النمط مسموعًا بوضوح (مثل i–IV أو ⁦I–♭VII⁩ أو I–II أو ⁦i–♭II⁩).",
     nl: "Akkoordpendel: twee akkoorden wisselen elkaar steeds af en maken zo de kleur van een modus hoorbaar (bijv. i–IV, I–♭VII, I–II of i–♭II).",
     sv: "Ackordslingor: två ackord växlar om och om igen och visar ett modus färg (t.ex. i–IV, I–♭VII, I–II eller i–♭II).",
+    da: "Akkordpendel: To akkorder veksler om og om igen og gør farven til en kirketoneart hørbar (f.eks. i–IV, I–♭VII, I–II eller i–♭II).",
     no: "Akkordpendel: To akkorder veksler om og om igjen og gjør fargen til en modus hørbar (f.eks. i–IV, I–♭VII, I–II eller i–♭II).",
     el: "Λούπες συγχορδιών: δύο συγχορδίες εναλλάσσονται ξανά και ξανά και δείχνουν το χρώμα ενός τρόπου (π.χ. i–IV, I–♭VII, I–II ή i–♭II)."
   },
@@ -5475,6 +5814,7 @@ registerColocatedPhrases({
     ar: "الانقلابات",
     nl: "Omkeringen",
     sv: "Omvändningar",
+    da: "Omvendinger",
     no: "Omvendinger",
     el: "Αναστροφές"
   },
@@ -5489,6 +5829,7 @@ registerColocatedPhrases({
     ar: "أوزان فردية",
     nl: "Oneven maatsoorten",
     sv: "Udda taktarter",
+    da: "Skæve taktarter",
     no: "Skjeve taktarter",
     el: "Ασύμμετρα μέτρα"
   },
@@ -5503,6 +5844,7 @@ registerColocatedPhrases({
     ar: "تركيبات السوداء وذات السن &amp; ذات السنّين",
     nl: "Vier-16e, 8e &amp; 16e-combinaties",
     sv: "Fyrgrupper, åttondels- &amp; sextondelskombinationer",
+    da: "Firer-, ottendedels- &amp; 16-delskombinationer",
     no: "Firer-, åttendedels- &amp; 16-delskombinasjoner",
     el: "Συνδυασμοί με ομάδες 16ων, όγδοα και 16α"
   },
@@ -5517,6 +5859,7 @@ registerColocatedPhrases({
     ar: "رباعي الأصوات يشمل الانقلاب 3 (الباص: 7)",
     nl: "Vierstemmig incl. 3e omkering (bas: 7)",
     sv: "Fyrstämmigt inkl. 3:e omvändningen (bas: 7)",
+    da: "Firstemmig inkl. 3. omvending (bas: 7)",
     no: "Firstemmig inkl. 3. omvending (bass: 7)",
     el: "Τετράφωνες μαζί με 3η αναστροφή (μπάσο: 7)"
   },
@@ -5531,6 +5874,7 @@ registerColocatedPhrases({
     ar: "علامات سوداء &amp; سكتات في وزن 4/4",
     nl: "Kwartnoten &amp; rusten in 4/4-maat",
     sv: "Fjärdedelar &amp; pauser i 4/4-takt",
+    da: "Fjerdedele &amp; pauser i 4/4-takt",
     no: "Fjerdedeler &amp; pauser i 4/4-takt",
     el: "Τέταρτα και παύσεις σε μέτρο 4/4"
   },
@@ -5545,6 +5889,7 @@ registerColocatedPhrases({
     ar: "سوداء، زوج ذوات سن &amp; سكتة",
     nl: "Kwarten, achtsteparen &amp; rusten",
     sv: "Fjärdedelar, åttondelspar &amp; paus",
+    da: "Fjerdedel, ottendedelspar &amp; pause",
     no: "Fjerdedel, åttendedelspar &amp; pause",
     el: "Τέταρτα, ζευγάρια ογδόων και παύσεις"
   },
@@ -5559,6 +5904,7 @@ registerColocatedPhrases({
     ar: "معاينة",
     nl: "Voorbeeld",
     sv: "Förhandsvisning",
+    da: "Forhåndsvisning",
     no: "Forhåndsvisning",
     el: "Προεπισκόπηση"
   },
@@ -5583,6 +5929,7 @@ registerColocatedPhrases({
     ar: "تحذير",
     nl: "Waarschuwing",
     sv: "Varning",
+    da: "Advarsel",
     no: "Advarsel",
     el: "Προσοχή"
   },
@@ -5597,6 +5944,7 @@ registerColocatedPhrases({
     ar: "ماذا تعني النسبة {ratio}؟",
     nl: "Wat betekent {ratio}?",
     sv: "Vad betyder {ratio}?",
+    da: "Hvad betyder {ratio}?",
     no: "Hva betyr {ratio}?",
     el: "Τι σημαίνει {ratio};"
   },
@@ -5611,6 +5959,7 @@ registerColocatedPhrases({
     ar: "كيف تحكي تتابعات التآلفات القصص",
     nl: "Hoe akkoordprogressies muzikale verhalen vertellen",
     sv: "Hur ackordföljder berättar historier",
+    da: "Hvordan akkordprogressioner fortæller historier",
     no: "Hvordan akkordprogresjoner forteller historier",
     el: "Πώς οι διαδοχές συγχορδιών λένε μουσικές ιστορίες"
   },
@@ -5645,6 +5994,7 @@ registerColocatedPhrases({
     ar: "المعرفة",
     nl: "Kennis",
     sv: "Kunskap",
+    da: "Viden",
     no: "Kunnskap",
     el: "Γνώσεις"
   },
@@ -5669,6 +6019,7 @@ registerColocatedPhrases({
     ar: "اختر البرنامج والمدى الصوتي",
     nl: "Kies programma & stembereik",
     sv: "Välj program och röstomfång",
+    da: "Vælg program & toneomfang",
     no: "Velg program & toneomfang",
     el: "Επιλογή προγράμματος και φωνητικής έκτασης"
   },
@@ -5683,6 +6034,7 @@ registerColocatedPhrases({
     ar: "مبكّر أم مضبوط («Pocket») أم متأخّر؟",
     nl: "Te vroeg, precies (‘pocket’) of te laat?",
     sv: "För tidigt, mitt i (”pocket”) eller för sent?",
+    da: "For tidlig, præcis (»pocket«) eller for sent?",
     no: "For tidlig, nøyaktig («pocket») eller for sent?",
     el: "Μπροστά, στον χτύπο ή πίσω;"
   },
@@ -5697,6 +6049,7 @@ registerColocatedPhrases({
     ar: "عشوائي",
     nl: "Willekeurig",
     sv: "Slump",
+    da: "Tilfældig",
     no: "Tilfeldig",
     el: "Τυχαία"
   },
@@ -5711,6 +6064,7 @@ registerColocatedPhrases({
     ar: "مازورة عشوائية",
     nl: "Willekeurige maat",
     sv: "Slumpad takt",
+    da: "Tilfældig takt",
     no: "Tilfeldig takt",
     el: "Τυχαίο μέτρο"
   },
@@ -5725,6 +6079,7 @@ registerColocatedPhrases({
     ar: "سلم عشوائي",
     nl: "Willekeurige toonsoort",
     sv: "Slumpade tonarter",
+    da: "Tilfældig toneart",
     no: "Tilfeldig toneart",
     el: "Τυχαίες τονικότητες"
   },
@@ -5739,6 +6094,7 @@ registerColocatedPhrases({
     ar: "مازورة عشوائية",
     nl: "Willekeurige maat",
     sv: "Slumpad takt",
+    da: "Tilfældig takt",
     no: "Tilfeldig takt",
     el: "Τυχαίο μέτρο"
   },
@@ -5773,6 +6129,7 @@ registerColocatedPhrases({
     ar: "استماع إلى {f} في C كبير",
     nl: "Beluister {f} in C-majeur",
     sv: "Lyssna på {f} i C-dur",
+    da: "Hør {f} i c-dur",
     no: "Hør {f} i C-dur",
     el: "Άκου {f} σε Ντο μείζονα"
   },
@@ -5787,6 +6144,7 @@ registerColocatedPhrases({
     ar: "الإيولي، الدوري، الفريجي &amp; اللوكري",
     nl: "Eolisch, Dorisch, Frygisch &amp; Lokrisch",
     sv: "Eolisk, dorisk, frygisk &amp; lokrisk",
+    da: "Æolisk, dorisk, frygisk &amp; lokrisk",
     no: "Eolisk, dorisk, frygisk &amp; lokrisk",
     el: "Αιολικός, δώριος, φρύγιος και λόκριος"
   },
@@ -5801,6 +6159,7 @@ registerColocatedPhrases({
     ar: "التمارين",
     nl: "Oefeningen",
     sv: "Övningar",
+    da: "Øvelser",
     no: "Øvelser",
     el: "Ασκήσεις"
   },
@@ -5815,6 +6174,7 @@ registerColocatedPhrases({
     ar: "تمارين القفلات • مازورة عشوائية",
     nl: "Cadensoefeningen • Willekeurige maat",
     sv: "Kadensövningar • Slumpad takt",
+    da: "Øvelser om kadencer • Tilfældig takt",
     no: "Øvelser om kadenser • Tilfeldig takt",
     el: "Ασκήσεις πτώσεων • Τυχαίο μέτρο"
   },
@@ -5829,6 +6189,7 @@ registerColocatedPhrases({
     ar: "→ العودة إلى اختيار التمرين",
     nl: "← Terug naar oefeningen",
     sv: "← Tillbaka till övningsvalet",
+    da: "← Tilbage til øvelsesvalget",
     no: "← Tilbake til øvelsesvalget",
     el: "← Πίσω στις ασκήσεις"
   },
@@ -5843,6 +6204,7 @@ registerColocatedPhrases({
     ar: "⏸ إيقاف مؤقت",
     nl: "⏸ Pauze",
     sv: "⏸ Paus",
+    da: "⏸ Pause",
     no: "⏸ Pause",
     el: "⏸ Παύση"
   },
@@ -5857,6 +6219,7 @@ registerColocatedPhrases({
     ar: "⏸ إيقاف الموجة",
     nl: "⏸ Golf pauzeren",
     sv: "⏸ Pausa vågen",
+    da: "⏸ Sæt bølge på pause",
     no: "⏸ Sett bølge på pause",
     el: "⏸ Παύση κύματος"
   },
@@ -5871,6 +6234,7 @@ registerColocatedPhrases({
     ar: "▶ تشغيل",
     nl: "▶ Afspelen",
     sv: "▶ Spela",
+    da: "▶ Afspil",
     no: "▶ Spill av",
     el: "▶ Αναπαραγωγή"
   },
@@ -5905,6 +6269,7 @@ registerColocatedPhrases({
     ar: "▶ تحريك الموجة",
     nl: "▶ Golf animeren",
     sv: "▶ Rör vågen",
+    da: "▶ Animer bølge",
     no: "▶ Animer bølge",
     el: "▶ Κίνηση κύματος"
   },
@@ -5917,6 +6282,7 @@ registerColocatedPhrases({
     tr: "Etkileşimli Beşliler Çemberi",
     ar: "دائرة الخامسات التفاعلية",
     sv: "Interaktiv kvintcirkel",
+    da: "Interaktiv kvintcirkel",
     no: "Interaktiv kvintsirkel",
     nl: "Interactieve kwintencirkel",
     el: "Διαδραστικός κύκλος των πεμπτών"
@@ -5930,6 +6296,7 @@ registerColocatedPhrases({
     tr: "Majör veya Minör odağı",
     ar: "التركيز على الكبير أو الصغير",
     sv: "Fokus på dur eller moll",
+    da: "Fokus på dur eller mol",
     no: "Fokus på dur eller moll",
     nl: "Focus op majeur of mineur",
     el: "Εστίαση σε μείζονα ή ελάσσονα"
@@ -5943,6 +6310,7 @@ registerColocatedPhrases({
     tr: "Majör (Dış)",
     ar: "كبير (الخارج)",
     sv: "Dur (ytterst)",
+    da: "Dur (yderst)",
     no: "Dur (ytterst)",
     nl: "Majeur (buiten)",
     el: "Μείζονα (έξω)"
@@ -5956,6 +6324,7 @@ registerColocatedPhrases({
     tr: "Minör (İç)",
     ar: "صغير (الداخل)",
     sv: "Moll (innerst)",
+    da: "Mol (inderst)",
     no: "Moll (innerst)",
     nl: "Mineur (binnen)",
     el: "Ελάσσονα (μέσα)"
@@ -5969,6 +6338,7 @@ registerColocatedPhrases({
     tr: "Saat yönünün tersine (+1♭)",
     ar: "عكس عقارب الساعة (+1♭)",
     sv: "Moturs (+1♭)",
+    da: "Mod klokken (+1♭)",
     no: "Mot klokken (+1♭)",
     nl: "Tegen de klok in (+1♭)",
     el: "Αριστερόστροφα (+1♭)"
@@ -5982,6 +6352,7 @@ registerColocatedPhrases({
     tr: "Saat yönünde (+1♯)",
     ar: "مع عقارب الساعة (+1♯)",
     sv: "Medurs (+1♯)",
+    da: "Med klokken (+1♯)",
     no: "Med klokken (+1♯)",
     nl: "Met de klok mee (+1♯)",
     el: "Δεξιόστροφα (+1♯)"
@@ -5995,6 +6366,7 @@ registerColocatedPhrases({
     tr: "Etkileşimli beşliler çemberi çarkı",
     ar: "عجلة دائرة الخامسات التفاعلية",
     sv: "Interaktivt kvintcirkelhjul",
+    da: "Interaktivt kvintcirkelhjul",
     no: "Interaktivt kvintsirkelhjul",
     nl: "Interactief kwintencirkelwiel",
     el: "Διαδραστικός τροχός του κύκλου των πεμπτών"
@@ -6008,6 +6380,7 @@ registerColocatedPhrases({
     tr: "MİNÖR",
     ar: "صغير",
     sv: "MOLL",
+    da: "MOL",
     no: "MOLL",
     nl: "MINEUR",
     el: "ΕΛΑΣΣΟΝΑ"
@@ -6021,6 +6394,7 @@ registerColocatedPhrases({
     tr: "MAJÖR",
     ar: "كبير",
     sv: "DUR",
+    da: "DUR",
     no: "DUR",
     nl: "MAJEUR",
     el: "ΜΕΙΖΟΝΑ"
@@ -6034,6 +6408,7 @@ registerColocatedPhrases({
     tr: "İlg:",
     ar: "الموازي:",
     sv: "Par:",
+    da: "Par.:",
     no: "Par.:",
     nl: "Par.:",
     el: "Σχετ.:"
@@ -6047,6 +6422,7 @@ registerColocatedPhrases({
     tr: "Alana dokun",
     ar: "اضغط على خانة",
     sv: "Tryck på ett fält",
+    da: "Tryk på et felt",
     no: "Trykk på et felt",
     nl: "Tik op een vak",
     el: "Πάτησε ένα πεδίο"
@@ -6061,6 +6437,7 @@ registerColocatedPhrases({
     ar: "القرار (التونيك)",
     nl: "Tonica",
     sv: "Tonika",
+    da: "Tonika",
     no: "Tonika",
     el: "Τονική"
   },
@@ -6073,6 +6450,7 @@ registerColocatedPhrases({
     tr: "İlgili",
     ar: "السلم الموازي",
     sv: "Parallell",
+    da: "Parallel",
     no: "Parallell",
     nl: "Parallel",
     el: "Σχετική"
@@ -6086,6 +6464,7 @@ registerColocatedPhrases({
     tr: "Komşular (IV / V)",
     ar: "الجيران (IV / V)",
     sv: "Grannar (IV / V)",
+    da: "Naboer (IV / V)",
     no: "Naboer (IV / V)",
     nl: "Buren (IV / V)",
     el: "Γειτονικές (IV / V)"
@@ -6099,6 +6478,7 @@ registerColocatedPhrases({
     tr: "Karşıt kutup",
     ar: "القطب المقابل",
     sv: "Motpol",
+    da: "Motpol",
     no: "Motpol",
     nl: "Tegenpool",
     el: "Αντίθετος πόλος"
@@ -6112,6 +6492,7 @@ registerColocatedPhrases({
     tr: "Çember görünümleri",
     ar: "عروض الدائرة",
     sv: "Kvintcirkelns vyer",
+    da: "Cirkelvisninger",
     no: "Sirkelvisninger",
     nl: "Cirkelweergaven",
     el: "Προβολές του κύκλου"
@@ -6127,6 +6508,7 @@ registerColocatedPhrases({
     fr: "Armure",
     nl: "Voortekens",
     sv: "Förtecken",
+    da: "Fortegn",
     no: "Fortegn",
     el: "Αλλοιώσεις"
   },
@@ -6139,6 +6521,7 @@ registerColocatedPhrases({
     tr: "Modülasyon",
     ar: "الانتقال النغمي",
     sv: "Modulation",
+    da: "Modulation",
     no: "Modulasjon",
     nl: "Modulatie",
     el: "Μετατροπία"
@@ -6152,6 +6535,7 @@ registerColocatedPhrases({
     tr: "Dinlemek için dokun",
     ar: "اضغط للاستماع",
     sv: "Tryck för att lyssna",
+    da: "Tryk for at lytte",
     no: "Trykk for å lytte",
     nl: "Tik om te luisteren",
     el: "Πάτησε για να ακούσεις"
@@ -6165,6 +6549,7 @@ registerColocatedPhrases({
     tr: "Gamı dinle",
     ar: "استماع إلى السلم",
     sv: "Lyssna på skalan",
+    da: "Hør skalaen",
     no: "Hør skalaen",
     nl: "Toonladder beluisteren",
     el: "Άκου την κλίμακα"
@@ -6178,6 +6563,7 @@ registerColocatedPhrases({
     tr: "I–IV–V–I Kadansı",
     ar: "قفلة I–IV–V–I",
     sv: "Kadens I–IV–V–I",
+    da: "Kadence I–IV–V–I",
     no: "Kadens I–IV–V–I",
     nl: "Cadens I–IV–V–I",
     el: "Πτώση I–IV–V–I"
@@ -6191,6 +6577,7 @@ registerColocatedPhrases({
     tr: "Okuma ve ezberleme ipucu:",
     ar: "حيلة القراءة والحفظ:",
     sv: "Läs- och minnesknep:",
+    da: "Læse- & huskeregel:",
     no: "Lese- & husketriks:",
     nl: "Lees- & geheugentruc:",
     el: "Κόλπο ανάγνωσης και μνήμης:"
@@ -6204,6 +6591,7 @@ registerColocatedPhrases({
     tr: "Anarmonik:",
     ar: "الترادف النغمي (Enharmonic):",
     sv: "Enharmonik:",
+    da: "Enharmonik:",
     no: "Enharmonikk:",
     nl: "Enharmoniek:",
     el: "Εναρμόνια:"
@@ -6217,6 +6605,7 @@ registerColocatedPhrases({
     tr: "Tını ve çalgılar:",
     ar: "اللون الصوتي والآلات:",
     sv: "Klang och instrument:",
+    da: "Klang & instrumenter:",
     no: "Klang & instrumenter:",
     nl: "Klank & instrumenten:",
     el: "Ήχος και όργανα:"
@@ -6230,6 +6619,7 @@ registerColocatedPhrases({
     tr: "En yakın komşular (±1 adım • 6/7 ses ortak)",
     ar: "أقرب الجيران (±1 خطوة • 6/7 نغمات مشتركة)",
     sv: "Närmaste grannar (±1 steg • 6/7 toner lika)",
+    da: "Nærmeste naboer (±1 trin • 6/7 lige toner)",
     no: "Nærmeste naboer (±1 steg • 6/7 like toner)",
     nl: "Naaste buren (±1 stap • 6/7 tonen gelijk)",
     el: "Οι κοντινότερες (±1 βήμα • 6/7 νότες ίδιες)"
@@ -6243,6 +6633,7 @@ registerColocatedPhrases({
     tr: "Sol (−1♭):",
     ar: "يسارًا (−1♭):",
     sv: "Vänster (−1♭):",
+    da: "Venstre (−1♭):",
     no: "Venstre (−1♭):",
     nl: "Links (−1♭):",
     el: "Αριστερά (−1♭):"
@@ -6256,6 +6647,7 @@ registerColocatedPhrases({
     tr: "Sağ (+1♯):",
     ar: "يمينًا (+1♯):",
     sv: "Höger (+1♯):",
+    da: "Højre (+1♯):",
     no: "Høyre (+1♯):",
     nl: "Rechts (+1♯):",
     el: "Δεξιά (+1♯):"
@@ -6269,6 +6661,7 @@ registerColocatedPhrases({
     tr: "Aynı sesler / En güçlü karşıtlık",
     ar: "النغمات نفسها / أقوى تباين",
     sv: "Samma toner / starkaste kontrasten",
+    da: "Samme toner / stærkest kontrast",
     no: "Samme toner / sterkest kontrast",
     nl: "Zelfde tonen / sterkste contrast",
     el: "Ίδιες νότες / Μέγιστη αντίθεση"
@@ -6282,6 +6675,7 @@ registerColocatedPhrases({
     tr: "İlgili:",
     ar: "السلم الموازي:",
     sv: "Parallell:",
+    da: "Parallel:",
     no: "Parallell:",
     nl: "Parallel:",
     el: "Σχετική:"
@@ -6295,6 +6689,7 @@ registerColocatedPhrases({
     tr: "Triton kutbu (6 adım):",
     ar: "قطب الترايتون (6 خطوات):",
     sv: "Tritonuspol (6 steg):",
+    da: "Tritonuspol (6 trin):",
     no: "Tritonuspol (6 steg):",
     nl: "Tritonuspool (6 stappen):",
     el: "Πόλος τριτόνου (6 βήματα):"
@@ -6308,6 +6703,7 @@ registerColocatedPhrases({
     tr: "Zarif eksen modülasyonu",
     ar: "انتقال نغمي محوري أنيق",
     sv: "Elegant modulation via vridackord",
+    da: "Elegant modulation via fællesakkord",
     no: "Elegant modulasjon via fellesakkord",
     nl: "Elegante modulatie via een spilakkoord",
     el: "Κομψή μετατροπία με κοινή συγχορδία"
@@ -6321,6 +6717,7 @@ registerColocatedPhrases({
     tr: "Ortak bir minör akor eksen görevi görür ve kulağı fark ettirmeden komşu tonaliteye taşır.",
     ar: "يعمل تآلف صغير مشترك كمحور ارتكاز يقود الأذن بسلاسة إلى السلم المجاور.",
     sv: "Ett gemensamt mollackord blir vridpunkt och leder örat obemärkt in i granntonarten.",
+    da: "En fælles molakkord fungerer som omdreiningspunkt og leder øret umærkelig over i nabotonearten.",
     no: "En felles mollakkord fungerer som omdreiningspunkt og leder øret umerkelig over i nabotonearten.",
     nl: "Een gemeenschappelijk mineurakkoord dient als spil en leidt je oor ongemerkt naar de naburige toonsoort.",
     el: "Μια κοινή ελάσσονα συγχορδία λειτουργεί ως άξονας και οδηγεί διακριτικά το αυτί στη γειτονική τονικότητα."
@@ -6334,6 +6731,7 @@ registerColocatedPhrases({
     tr: "Modülasyonu dinle",
     ar: "استماع إلى الانتقال النغمي",
     sv: "Lyssna på modulationen",
+    da: "Hør modulationen",
     no: "Hør modulasjonen",
     nl: "Modulatie beluisteren",
     el: "Άκου τη μετατροπία"
@@ -6347,6 +6745,7 @@ registerColocatedPhrases({
     tr: "Ayrıntılı olarak tüm 12 tonalite:",
     ar: "جميع السلالم الـ 12 بالتفصيل:",
     sv: "Alla 12 tonarter i detalj:",
+    da: "Alle 12 tonearter i detalj:",
     no: "Alle 12 tonearter i detalj:",
     nl: "Alle 12 toonsoorten in detail:",
     el: "Και οι 12 τονικότητες αναλυτικά:"
@@ -6361,6 +6760,7 @@ registerColocatedPhrases({
     tr: "Arka plan ve pratik bilgiler:",
     ar: "الخلفيات والمعرفة العملية:",
     sv: "Bakgrund och praktisk kunskap:",
+    da: "Baggrund & praksis:",
     no: "Bakgrunn & praksis:",
     nl: "Achtergrond & praktijkkennis:",
     el: "Υπόβαθρο και πράξη:"
@@ -6375,6 +6775,7 @@ registerColocatedPhrases({
     tr: "Çemberin neden kapandığını, onu saniyeler içinde nasıl okuyacağını ve çalışırken nasıl kullanacağını öğren.",
     ar: "تعرّف لماذا تُغلق الدائرة، وكيف تقرأها في ثوانٍ وتستخدمها في التدريب.",
     sv: "Se varför cirkeln sluts, hur du läser den på några sekunder och hur du övar med den.",
+    da: "Find ud hvorfor cirklen lukker sig, hvordan du læser den på sekunder og hvordan du bruger den når du øver.",
     no: "Finn ut hvorfor sirkelen lukker seg, hvordan du leser den på sekunder og hvordan du bruker den når du øver.",
     nl: "Ontdek waarom de cirkel zich sluit, hoe je hem in een paar seconden leest en hoe je hem bij het oefenen gebruikt.",
     el: "Μάθε γιατί κλείνει ο κύκλος, πώς τον διαβάζεις σε δευτερόλεπτα και πώς τον χρησιμοποιείς στην εξάσκηση."
@@ -6389,6 +6790,7 @@ registerColocatedPhrases({
     tr: "Beşliler çemberini anla →",
     ar: "فهم دائرة الخامسات ←",
     sv: "Förstå kvintcirkeln →",
+    da: "Forstå kvintcirklen →",
     no: "Forstå kvintsirkelen →",
     nl: "De kwintencirkel begrijpen →",
     el: "Κατανόησε τον κύκλο των πεμπτών →"
@@ -6404,6 +6806,7 @@ registerColocatedPhrases({
     ar: "عجلة صوتية تفاعلية، التآلفات، التحويلات والانتقال النغمي",
     nl: "Interactief toonsoortwiel, akkoorden, voortekens & modulatie",
     sv: "Interaktivt tonartshjul, ackord, förtecken och modulation",
+    da: "Interaktivt tonehjul, akkorder, fortegn & modulation",
     no: "Interaktivt tonehjul, akkorder, fortegn & modulasjon",
     el: "Διαδραστικός τροχός τονικοτήτων, συγχορδίες, οπλισμοί και μετατροπία"
   },
@@ -6418,6 +6821,7 @@ registerColocatedPhrases({
     ar: "الفكرة الأساسية، منطق القراءة، الفائدة والتمارين العملية",
     nl: "Basisidee, leeslogica, nut & praktijkoefeningen",
     sv: "Grundidé, läsanvisning, nytta och praktiska övningar",
+    da: "Grundidé, læselogik, nytte & praktiske øvelser",
     no: "Grunnidé, leselogikk, nytte & praktiske øvelser",
     el: "Βασική ιδέα, λογική ανάγνωσης, οφέλη και πρακτικές ασκήσεις"
   },
@@ -6430,6 +6834,7 @@ registerColocatedPhrases({
     tr: "Tüm donanım işaretleri, üçlü akorlar ve minör çeşitleri bir bakışta.",
     ar: "جميع علامات الدليل والتآلفات الثلاثية وتنويعات الصغير بنظرة واحدة.",
     sv: "Alla fasta förtecken, treklanger och mollvarianter i en överblick.",
+    da: "Alle faste fortegn, treklange og molvarianter samlet på ét sted.",
     no: "Alle faste fortegn, treklanger og mollvarianter samlet på ett sted.",
     nl: "Alle vaste voortekens, drieklanken & mineurvarianten in één oogopslag.",
     el: "Όλοι οι οπλισμοί, οι τρίφωνες και οι μορφές ελάσσονας με μια ματιά."
@@ -6443,6 +6848,7 @@ registerColocatedPhrases({
     tr: "Tonaliteler &amp; İşaretler →",
     ar: "السلالم &amp; علامات التحويل ←",
     sv: "Tonarter &amp; förtecken →",
+    da: "Tonearter &amp; fortegn →",
     no: "Tonearter &amp; fortegn →",
     nl: "Toonsoorten &amp; voortekens →",
     el: "Τονικότητες και οπλισμοί →"
@@ -6468,6 +6874,7 @@ registerColocatedPhrases({
     ar: "4–5 نغمات (Do–Fa): تعرّف على درجة السلم ومدة العلامة (♪, ♩, ♩., 𝅗𝅥)",
     nl: "4–5 noten (Do–Fa): herken toontrap EN nootduur (♪, ♩, ♩., 𝅗𝅥)",
     sv: "4–5 toner (Do–Fa): känn igen både tonhöjd OCH notvärde (♪, ♩, ♩., 𝅗𝅥)",
+    da: "4–5 toner (Do–Fa): genkend tonetrin OG nodelængde (♪, ♩, ♩., 𝅗𝅥)",
     no: "4–5 toner (Do–Fa): gjenkjenn tonetrinn OG notelengde (♪, ♩, ♩., 𝅗𝅥)",
     el: "4–5 νότες (Do–Fa): αναγνώρισε ύψος ΚΑΙ διάρκεια (♪, ♩, ♩., 𝅗𝅥)"
   },
@@ -6482,6 +6889,7 @@ registerColocatedPhrases({
     ar: "4–6 نغمات (Sol–Do): التقط الإيقاع والطبقة الصوتية معًا ضمن النبض",
     nl: "4–6 noten (Sol–Do): ritme en toonhoogte samen in de puls herkennen",
     sv: "4–6 toner (Sol–Do): fånga rytm och tonhöjd tillsammans i pulsen",
+    da: "4–6 toner (Sol–Do): fange rytme og tonehøjde sammen i pulsen",
     no: "4–6 toner (Sol–Do): fange rytme og tonehøyde sammen i pulsen",
     el: "4–6 νότες (Sol–Do): πιάσε ρυθμό και ύψος μαζί, στον παλμό"
   },
@@ -6496,6 +6904,7 @@ registerColocatedPhrases({
     ar: "4–6 نغمات عبر السلم كاملًا – إملاء لحني متكامل",
     nl: "4–6 noten over de hele toonladder – volledig melodiedictee",
     sv: "4–6 toner över hela skalan – fullständigt melodidiktat",
+    da: "4–6 toner over hele tonearten – fuldstændig melodidiktat",
     no: "4–6 toner over hele tonearten – fullstendig melodidiktat",
     el: "4–6 νότες σε όλη την κλίμακα, πλήρης μελωδική υπαγόρευση"
   },
@@ -6519,6 +6928,7 @@ registerColocatedPhrases({
     tr: "Tüm sesler, değişen tonaliteler, oktavlar ve gerçek cümle ritmi",
     ar: "جميع النغمات، سلالم متغيّرة، أوكتافات وإيقاعات جُمل حقيقية",
     sv: "Alla toner, växlande tonarter, oktavlägen och äkta frasrytmik",
+    da: "Alle toner, skiftende tonearter, oktavlejer & ægte fraserytmik",
     no: "Alle toner, skiftende tonearter, oktavleier & ekte fraserytmikk",
     nl: "Alle tonen, wisselende toonsoorten, octaafliggingen & echte fraseritmiek",
     el: "Όλες οι νότες, εναλλαγή τονικοτήτων και οκτάβων, ρυθμός αληθινών φράσεων"
@@ -6534,6 +6944,7 @@ registerColocatedPhrases({
     ar: "ألحان تعبيرية من 4–6 نغمات عبر جميع الدرجات (من Do إلى Do)",
     nl: "Expressieve melodieën van 4–6 noten over alle trappen (Do tot Do)",
     sv: "Uttrycksfulla melodier med 4–6 toner över alla skalsteg (Do till Do)",
+    da: "Udtryksfulde 4–6-toners melodier over alle trin (Do til Do)",
     no: "Uttrykksfulle 4–6-toners melodier over alle trinn (Do til Do)",
     el: "Εκφραστικές μελωδίες 4–6 νοτών σε όλες τις βαθμίδες (Do έως Do)"
   },
@@ -6548,6 +6959,7 @@ registerColocatedPhrases({
     ar: "منتظم",
     nl: "Gelijkmatig",
     sv: "Jämnt",
+    da: "Jævn",
     no: "Jevn",
     el: "Ομοιόμορφη"
   },
@@ -6562,6 +6974,7 @@ registerColocatedPhrases({
     ar: "منتظم (أساسي)",
     nl: "Gelijkmatig (basis)",
     sv: "Jämnt (grund)",
+    da: "Jævn (grundlag)",
     no: "Jevn (grunnlag)",
     el: "Ομοιόμορφη (βασικά)"
   },
@@ -6576,6 +6989,7 @@ registerColocatedPhrases({
     ar: "إملاء مركّب",
     nl: "Volledig dictee",
     sv: "Kombinerat diktat",
+    da: "Kombidiktat",
     no: "Kombidiktat",
     el: "Πλήρης υπαγόρευση"
   },
@@ -6600,6 +7014,7 @@ registerColocatedPhrases({
     ar: "جُمل موسيقية من 4–5 نغمات من Do وRe وMi وFa (4/4 و3/4)",
     nl: "Muzikale frasen van 4–5 noten uit Do, Re, Mi en Fa (4/4 & 3/4)",
     sv: "Musikaliska fraser med 4–5 toner av Do, Re, Mi och Fa (4/4 och 3/4)",
+    da: "Musikalske 4–5-toners fraser fra Do, Re, Mi og Fa (4/4 & 3/4)",
     no: "Musikalske 4–5-toners fraser fra Do, Re, Mi og Fa (4/4 & 3/4)",
     el: "Μουσικές φράσεις 4–5 νοτών από Do, Re, Mi και Fa (4/4 και 3/4)"
   },
@@ -6614,6 +7029,7 @@ registerColocatedPhrases({
     ar: "النبض: تشغيل",
     nl: "Puls: Aan",
     sv: "Puls: på",
+    da: "Puls: Til",
     no: "Puls: På",
     el: "Παλμός: Ναι"
   },
@@ -6628,6 +7044,7 @@ registerColocatedPhrases({
     ar: "النبض: إيقاف",
     nl: "Puls: Uit",
     sv: "Puls: av",
+    da: "Puls: Fra",
     no: "Puls: Av",
     el: "Παλμός: Όχι"
   },
@@ -6642,6 +7059,7 @@ registerColocatedPhrases({
     ar: "إيقاعي",
     nl: "Ritmisch",
     sv: "Rytmiskt",
+    da: "Rytmisk",
     no: "Rytmisk",
     el: "Ρυθμική"
   },
@@ -6655,6 +7073,7 @@ registerColocatedPhrases({
     tr: "Alt tetrakordda ritmik 4–5 sesli melodiler (1 oktav, Do Majör)",
     ar: "ألحان إيقاعية من 4–5 نغمات في التتراكورد السفلي (أوكتاف واحد، C كبير)",
     sv: "Rytmiska melodier med 4–5 toner i det nedre tetrakordet (1 oktav, C-dur)",
+    da: "Rytmiske melodier med 4–5 toner i det nedre tetrakord (1 oktav, c-dur)",
     no: "Rytmiske melodier med 4–5 toner i det nedre tetrakordet (1 oktav, C-dur)",
     nl: "Ritmische melodieën van 4–5 tonen in het onderste tetrachord (1 octaaf, C-majeur)",
     el: "Ρυθμικές μελωδίες 4–5 νοτών στο κάτω τετράχορδο (1 οκτάβα, Ντο μείζονα)"
@@ -6669,6 +7088,7 @@ registerColocatedPhrases({
     tr: "Yeden ses Si dahil üst tetrakordda ritmik 4–6 sesli melodiler",
     ar: "ألحان إيقاعية من 4–6 نغمات في التتراكورد العلوي مع النغمة الحساسة Ti",
     sv: "Rytmiska melodier med 4–6 toner i det övre tetrakordet inkl. ledtonen Ti",
+    da: "Rytmiske melodier med 4–6 toner i det øvre tetrakord inkl. ledetonen Ti",
     no: "Rytmiske melodier med 4–6 toner i det øvre tetrakordet inkl. ledetonen Ti",
     nl: "Ritmische melodieën van 4–6 tonen in het bovenste tetrachord incl. leidtoon Ti",
     el: "Ρυθμικές μελωδίες 4–6 νοτών στο πάνω τετράχορδο με τον προσαγωγέα Ti"
@@ -6683,6 +7103,7 @@ registerColocatedPhrases({
     tr: "Değişen tonalitelerle ritmik 4–6 sesli Do–Do cümleleri (1 oktav)",
     ar: "جُمل إيقاعية من 4–6 نغمات Do–Do بسلالم متغيّرة (أوكتاف واحد)",
     sv: "Rytmiska fraser med 4–6 toner Do–Do med växlande tonarter (1 oktav)",
+    da: "Rytmiske fraser med 4–6 toner fra Do til Do i skiftende tonearter (1 oktav)",
     no: "Rytmiske fraser med 4–6 toner fra Do til Do i skiftende tonearter (1 oktav)",
     nl: "Ritmische frasen van 4–6 tonen van Do tot Do in wisselende toonsoorten (1 octaaf)",
     el: "Ρυθμικές φράσεις 4–6 νοτών Do–Do με εναλλαγή τονικότητας (1 οκτάβα)"
@@ -6698,6 +7119,7 @@ registerColocatedPhrases({
     ar: "جُمل إيقاعية من 4–6 نغمات في المجال العلوي (Sol وLa وTi وDo)",
     nl: "Ritmische frasen van 4–6 noten in het bovenste tetrachord (Sol, La, Ti, Do)",
     sv: "Rytmiska fraser med 4–6 toner i det övre tetrakordet (Sol, La, Ti, Do)",
+    da: "Rytmiske 4–6-toners fraser i øvre rum (Sol, La, Ti, Do)",
     no: "Rytmiske 4–6-toners fraser i øvre rom (Sol, La, Ti, Do)",
     el: "Ρυθμικές φράσεις 4–6 νοτών στο πάνω τετράχορδο (Sol, La, Ti, Do)"
   },
@@ -6712,6 +7134,7 @@ registerColocatedPhrases({
     ar: "لحن إيقاعي",
     nl: "Ritmische melodie",
     sv: "Rytmisk melodi",
+    da: "Rytmisk melodi",
     no: "Rytmisk melodi",
     el: "Ρυθμική μελωδία"
   },
@@ -6735,6 +7158,7 @@ registerColocatedPhrases({
     tr: "Seviye 5 • Karma Melodi Diktesi",
     ar: "المستوى 5 • إملاء لحني مركّب",
     sv: "Nivå 5 • Kombinerat melodidiktat",
+    da: "Niveau 5 • Kombineret melodidiktat",
     no: "Nivå 5 • Kombinert melodidiktat",
     nl: "Niveau 5 • Gecombineerd melodiedictee",
     el: "Επίπεδο 5 • Πλήρης μελωδική υπαγόρευση"
@@ -6759,6 +7183,7 @@ registerColocatedPhrases({
     tr: "Perde ve ritmi birlikte kulaktan çıkar (4–6 ses, Do–Do)",
     ar: "تمييز الطبقة الصوتية والإيقاع معًا (4–6 نغمات، Do–Do)",
     sv: "Hör ut tonhöjd och rytm tillsammans (4–6 toner, Do–Do)",
+    da: "Lyt efter tonehøjde og rytme samtidig (4–6 toner, Do–Do)",
     no: "Hør ut tonehøyde og rytme samtidig (4–6 toner, Do–Do)",
     nl: "Toonhoogte & ritme tegelijk op het gehoor bepalen (4–6 tonen, Do–Do)",
     el: "Άκου μαζί ύψος και ρυθμό (4–6 νότες, Do–Do)"
@@ -6794,6 +7219,7 @@ registerColocatedPhrases({
     ar: "محاولة واحدة لكل سؤال • مستويات متنوعة وتقييم صوتي",
     nl: "1 poging per vraag • verschillende niveaus & luisteranalyse",
     sv: "1 försök per fråga • valbara nivåer och genomgång med ljud",
+    da: "1 forsøg per spørgsmål • forskellige niveauer & lyttevurdering",
     no: "1 forsøk per spørsmål • ulike nivåer & lyttevurdering",
     el: "1 προσπάθεια ανά ερώτηση • επιλογή επιπέδου και σύγκριση ακοής"
   },
@@ -6827,6 +7253,7 @@ registerColocatedPhrases({
     tr: "Değişen hedef ölçüyle (1–4) V7 ve V/V dahil 7 derece",
     ar: "7 درجات تشمل V7 وV/V مع مازورة هدف متغيّرة (1–4)",
     sv: "7 steg inkl. V7 och V/V med växlande måltakt (1–4)",
+    da: "7 trin inkl. V7 & V/V med skiftende måltakt (1–4)",
     no: "7 trinn inkl. V7 & V/V med skiftende måltakt (1–4)",
     nl: "7 trappen incl. V7 & V/V met wisselende doelmaat (1–4)",
     el: "7 βαθμίδες μαζί με V7 και V/V, με εναλλαγή μέτρου-στόχου (1–4)"
@@ -6861,6 +7288,7 @@ registerColocatedPhrases({
     tr: "12 tonalitenin tamamında tüm akor türleri ve çevrimler",
     ar: "جميع أنواع التآلفات والانقلابات في جميع السلالم الـ 12",
     sv: "Alla ackordtyper och omvändningar i alla 12 tonarter",
+    da: "Alle akkordtyper & omvendinger i alle 12 tonearter",
     no: "Alle akkordtyper & omvendinger i alle 12 tonearter",
     nl: "Alle akkoordtypen & omkeringen in alle 12 toonsoorten",
     el: "Όλα τα είδη συγχορδιών και οι αναστροφές και στις 12 τονικότητες"
@@ -6875,6 +7303,7 @@ registerColocatedPhrases({
     tr: "♭II7 (triton ikamesi) dahil tüm dereceler, rastgele ölçü ve tüm 12 tonalite",
     ar: "جميع الدرجات تشمل ♭II7 (بديل التريتون)، مازورة عشوائية وجميع السلالم الـ 12",
     sv: "Alla steg inkl. ♭II7 (tritonussubstitut), slumpad takt och alla 12 tonarter",
+    da: "Alle trin inkl. ♭II7 (tritonussubstitution), tilfældig takt & alle 12 tonearter",
     no: "Alle trinn inkl. ♭II7 (tritonussubstitusjon), tilfeldig takt & alle 12 tonearter",
     nl: "Alle trappen incl. ♭II7 (tritonusvervanging), willekeurige maat & alle 12 toonsoorten",
     el: "Όλες οι βαθμίδες μαζί με ♭II7 (αντικατάσταση τριτόνου), τυχαίο μέτρο και οι 12 τονικότητες"
@@ -6909,6 +7338,7 @@ registerColocatedPhrases({
     tr: "Hassas miks: dar Q 4,5 (+3 dB) ile 13 frekans",
     ar: "مزج دقيق: 13 ترددًا بمعامل Q ضيّق 4.5 (+3 dB)",
     sv: "Kirurgisk mixning: 13 frekvenser med smalt Q 4,5 (+3 dB)",
+    da: "Kirurgisk mixning: 13 frekvenser med smal Q 4,5 (+3 dB)",
     no: "Kirurgisk miksing: 13 frekvenser med smal Q 4,5 (+3 dB)",
     nl: "Chirurgisch mixen: 13 frequenties met smalle Q 4,5 (+3 dB)",
     el: "Χειρουργική μίξη: 13 συχνότητες με στενό Q 4,5 (+3 dB)"
@@ -6923,6 +7353,7 @@ registerColocatedPhrases({
     tr: "Orta EQ artışlı (+4 dB • Q 2,8) klasik 8 stüdyo bandı",
     ar: "8 نطاقات استوديو كلاسيكية بتعزيز EQ متوسط (+4 dB • Q 2.8)",
     sv: "8 klassiska studioband med medelstor EQ-höjning (+4 dB • Q 2,8)",
+    da: "8 klassiske studiobånd med middel EQ-forhøjelse (+4 dB • Q 2,8)",
     no: "8 klassiske studiobånd med middels EQ-heving (+4 dB • Q 2,8)",
     nl: "8 klassieke studiobanden met gemiddelde EQ-boost (+4 dB • Q 2,8)",
     el: "Οι 8 κλασικές ζώνες στούντιο με μεσαία ενίσχυση EQ (+4 dB • Q 2,8)"
@@ -6937,6 +7368,7 @@ registerColocatedPhrases({
     tr: "Temel ölçü birimleri, dörtlük/sekizlik dikte, ritim tekrarı ve groove stilleri",
     ar: "الأوزان الأساسية، إملاء السوداء/ذات السن، النقر المتتابع وأساليب الـ Groove",
     sv: "Grundtaktarter, diktat med fjärdedelar/åttondelar, tryck efter och groovestilar",
+    da: "Grundlæggende taktarter, diktat med fjerdedele og ottendedele, klap efter gehør & groovestiler",
     no: "Grunnleggende taktarter, diktat med fjerdedeler og åttendedeler, klapping etter gehør & groovestiler",
     nl: "Basismaatsoorten, dictee met kwartnoten en achtsten, natikken & groovestijlen",
     el: "Βασικά μέτρα, υπαγόρευση με τέταρτα/όγδοα, χτύπημα ρυθμού και στιλ γκρουβ"
@@ -6951,6 +7383,7 @@ registerColocatedPhrases({
     tr: "Bastan parlaklığa (Pembe Gürültüde +6 dB EQ ve sinüs tonları)",
     ar: "من الباص حتى اللمعان (+6 dB EQ في الضوضاء الوردية والموجات الجيبية)",
     sv: "Från bas till briljans (+6 dB EQ i rosa brus och sinustoner)",
+    da: "Fra bas til brillans (+6 dB EQ i rosa støj & sinustoner)",
     no: "Fra bass til briljans (+6 dB EQ i rosa støy & sinustoner)",
     nl: "Van bas tot briljantie (+6 dB EQ in roze ruis & sinustonen)",
     el: "Από μπάσα ως λάμψη (+6 dB EQ σε ροζ θόρυβο και ημίτονα)"
@@ -6995,6 +7428,7 @@ registerColocatedPhrases({
     tr: "Kolay tonalitelerde üçlü akorlar + Maj7 ve Dom7 ile 1./2. çevrimler",
     ar: "تآلفات ثلاثية + Maj7 وDom7 والانقلاب 1 و2 في سلالم سهلة",
     sv: "Treklanger + maj7 och dom7 samt 1:a/2:a omvändningen i lätta tonarter",
+    da: "Treklange + maj7 & dominantseptim samt 1./2. omvending i lette tonearter",
     no: "Treklanger + maj7 & dominantseptim samt 1./2. omvending i lette tonearter",
     nl: "Drieklanken + maj7 & dom7 en 1e/2e omkering in makkelijke toonsoorten",
     el: "Τρίφωνες + maj7 και 7, μαζί με 1η/2η αναστροφή σε εύκολες τονικότητες"
@@ -7009,6 +7443,7 @@ registerColocatedPhrases({
     tr: "Majör, Minör, Eksik, Artık ve üçlü akor çevrimleri (Arp ↗/↘, Akor ve Bas)",
     ar: "كبير، صغير، ناقص، زائد وانقلابات التآلف الثلاثي (أربيجيو ↗/↘، تآلف وباص)",
     sv: "Dur, moll, förminskat, överstigande och treklangsomvändningar (arp. ↗/↘, ackord och bas)",
+    da: "Dur, mol, formindsket, forstørret & treklangsomvendinger (arp. ↗/↘, akkord & bas)",
     no: "Dur, moll, forminsket, forstørret & treklangsomvendinger (arp. ↗/↘, akkord & bass)",
     nl: "Majeur, mineur, verminderd, overmatig & omkeringen van drieklanken (arp. ↗/↘, akkoord & bas)",
     el: "Μείζονα, ελάσσονα, ελαττωμένη, αυξημένη και αναστροφές τρίφωνων (αρπισμός ↗/↘, συγχορδία και μπάσο)"
@@ -7024,6 +7459,7 @@ registerColocatedPhrases({
     ar: "السؤال {n} / {tot}",
     nl: "Vraag {n} / {tot}",
     sv: "Fråga {n} / {tot}",
+    da: "Spørgsmål {n} / {tot}",
     no: "Spørsmål {n} / {tot}",
     el: "Ερώτηση {n} / {tot}"
   },
@@ -7037,6 +7473,7 @@ registerColocatedPhrases({
     tr: "Do Majörde sabit hedef konumda (4. ölçü) I, IV, V ve vi",
     ar: "I وIV وV وvi في موضع هدف ثابت (المازورة 4) في C كبير",
     sv: "I, IV, V och vi på fast målposition (takt 4) i C-dur",
+    da: "I, IV, V & vi på fast plads (takt 4) i c-dur",
     no: "I, IV, V & vi på fast plass (takt 4) i C-dur",
     nl: "I, IV, V & vi op een vaste plek (maat 4) in C-majeur",
     el: "I, IV, V και vi σε σταθερή θέση (μέτρο 4) σε Ντο μείζονα"
@@ -7051,6 +7488,7 @@ registerColocatedPhrases({
     tr: "Kolay tonalitelerde I, ii, iii, IV, V ve vi",
     ar: "I وii وiii وIV وV وvi في سلالم سهلة",
     sv: "I, ii, iii, IV, V och vi i lätta tonarter",
+    da: "I, ii, iii, IV, V & vi i lette tonearter",
     no: "I, ii, iii, IV, V & vi i lette tonearter",
     nl: "I, ii, iii, IV, V & vi in makkelijke toonsoorten",
     el: "I, ii, iii, IV, V και vi σε εύκολες τονικότητες"
@@ -7065,6 +7503,7 @@ registerColocatedPhrases({
     tr: "Serbest kök seslerle Lokriyen ve Armonik Minör dahil",
     ar: "يشمل اللوكري والصغير الهارموني بنغمات أساسية حرة",
     sv: "Inkl. lokrisk och harmonisk moll med fria grundtoner",
+    da: "Inkl. lokrisk & harmonisk mol med frie grundtoner",
     no: "Inkl. lokrisk & harmonisk moll med frie grunntoner",
     nl: "Incl. locrisch & harmonisch mineur met vrije grondtonen",
     el: "Μαζί με λόκριο και αρμονική ελάσσονα, με ελεύθερη θεμέλιο"
@@ -7080,6 +7519,7 @@ registerColocatedPhrases({
     ar: "المسافات (هابطة)",
     nl: "Intervallen (dalend)",
     sv: "Intervall (nedåt)",
+    da: "Intervaller (nedad)",
     no: "Intervaller (nedover)",
     el: "Διαστήματα (κατιόντα)"
   },
@@ -7094,6 +7534,7 @@ registerColocatedPhrases({
     ar: "المسافات (صاعدة)",
     nl: "Intervallen (stijgend)",
     sv: "Intervall (uppåt)",
+    da: "Intervaller (opad)",
     no: "Intervaller (oppover)",
     el: "Διαστήματα (ανιόντα)"
   },
@@ -7107,6 +7548,7 @@ registerColocatedPhrases({
     tr: "İyonik, Eolyen, Doryen ve Miksolidyen (gam, karakter sesi ve akor salınımı)",
     ar: "الأيوني، الإيولي، الدوري والميكسوليدي (السلم، النغمة المميِّزة وحلقة التآلفات)",
     sv: "Jonisk, eolisk, dorisk och mixolydisk (skala, karaktärston och ackordslinga)",
+    da: "Jonisk, æolisk, dorisk & mixolydisk (skala, karaktertone & akkordpendel)",
     no: "Jonisk, eolisk, dorisk & miksolydisk (skala, karaktertone & akkordpendel)",
     nl: "Ionisch, eolisch, dorisch & mixolydisch (toonladder, karaktertoon & akkoordpendel)",
     el: "Ιωνικός, αιολικός, δώριος και μιξολύδιος (κλίμακα, χαρακτηριστική νότα και λούπες συγχορδιών)"
@@ -7122,6 +7564,7 @@ registerColocatedPhrases({
     ar: "أداء اختبار الفئة",
     nl: "Categorie-examen afleggen",
     sv: "Gör kategoriprovet",
+    da: "Tag kategoriprøve",
     no: "Ta kategoriprøve",
     el: "Εξέταση κατηγορίας"
   },
@@ -7135,6 +7578,7 @@ registerColocatedPhrases({
     tr: "Karmaşık dikteler, hassas dokunuş (±28 ms) ve mikro zamanlama",
     ar: "إملاءات معقّدة، نقر دقيق (±28 ms) وتوقيت دقيق",
     sv: "Komplexa diktat, precisionstryck (±28 ms) och mikrotiming",
+    da: "Krævende diktater, præcisionsklap (±28 ms) & mikrotiming",
     no: "Krevende diktater, presisjonsklapping (±28 ms) & mikrotiming",
     nl: "Complexe dictees, precies tikken (±28 ms) & microtiming",
     el: "Σύνθετες υπαγορεύσεις, χτύπημα ακριβείας (±28 ms) και micro-timing"
@@ -7169,6 +7613,7 @@ registerColocatedPhrases({
     tr: "Suslar, noktalı değerler, 6/8 ve 2/4 ile aksak vuruş vurguları",
     ar: "سكتات، قيم منقوطة، 6/8 و2/4 ونبرات خارج النبضة (Offbeat)",
     sv: "Pauser, punkterade värden, 6/8 och 2/4 samt offbeataccenter",
+    da: "Pauser, punkterede nodeværdier, 6/8 & 2/4 samt offbeat-accenter",
     no: "Pauser, punkterte noteverdier, 6/8 & 2/4 samt offbeat-aksenter",
     nl: "Rusten, gepunteerde nootwaarden, 6/8 & 2/4 en offbeat-accenten",
     el: "Παύσεις, παρεστιγμένα, 6/8 και 2/4 και τονισμοί off-beat"
@@ -7204,6 +7649,7 @@ registerColocatedPhrases({
     ar: "اختبار: {cat}",
     nl: "Examen: {cat}",
     sv: "Prov: {cat}",
+    da: "Prøve: {cat}",
     no: "Prøve: {cat}",
     el: "Εξέταση: {cat}"
   },
@@ -7228,6 +7674,7 @@ registerColocatedPhrases({
     ar: "النتيجة",
     nl: "Resultaat",
     sv: "Resultat",
+    da: "Resultat",
     no: "Resultat",
     el: "Αποτέλεσμα"
   },
@@ -7242,6 +7689,7 @@ registerColocatedPhrases({
     ar: "اختيار مستوى الصعوبة والخيارات",
     nl: "Kies niveau & examenopties",
     sv: "Välj svårighetsgrad och alternativ",
+    da: "Vælg niveau & alternativer",
     no: "Velg nivå & alternativer",
     el: "Επιλογή επιπέδου και ρυθμίσεων εξέτασης"
   },
@@ -7275,6 +7723,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • 5 Ana Bant",
     ar: "المستوى 1 • 5 نطاقات رئيسية",
     sv: "Nivå 1 • 5 huvudband",
+    da: "Niveau 1 • 5 hovedbånd",
     no: "Nivå 1 • 5 hovedbånd",
     nl: "Niveau 1 • 5 hoofdbanden",
     el: "Επίπεδο 1 • 5 κύριες ζώνες"
@@ -7289,6 +7738,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Temel Üçlü Akorlar ve Çevrimler",
     ar: "المستوى 1 • التآلفات الثلاثية والأوضاع الأساسية",
     sv: "Nivå 1 • Grundtreklanger och lägen",
+    da: "Niveau 1 • Grundlæggende treklange & omvendinger",
     no: "Nivå 1 • Grunnleggende treklanger & omvendinger",
     nl: "Niveau 1 • Basisdrieklanken & omkeringen",
     el: "Επίπεδο 1 • Βασικές τρίφωνες και θέσεις"
@@ -7303,6 +7753,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Temel Modlar",
     ar: "المستوى 1 • الأنماط الأساسية",
     sv: "Nivå 1 • Grundmodus",
+    da: "Niveau 1 • Grundmodi",
     no: "Nivå 1 • Grunnmodi",
     nl: "Niveau 1 • Basismodi",
     el: "Επίπεδο 1 • Βασικοί τρόποι"
@@ -7327,6 +7778,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Do–Fa (Do Majör)",
     ar: "المستوى 1 • Do–Fa (C كبير)",
     sv: "Nivå 1 • Do–Fa (C-dur)",
+    da: "Niveau 1 • Do–Fa (c-dur)",
     no: "Nivå 1 • Do–Fa (C-dur)",
     nl: "Niveau 1 • Do–Fa (C-majeur)",
     el: "Επίπεδο 1 • Do–Fa (Ντο μείζονα)"
@@ -7341,6 +7793,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Temel İşlevler",
     ar: "المستوى 1 • الوظائف الأساسية",
     sv: "Nivå 1 • Grundfunktioner",
+    da: "Niveau 1 • Hovedfunktioner",
     no: "Nivå 1 • Hovedfunksjoner",
     nl: "Niveau 1 • Hoofdfuncties",
     el: "Επίπεδο 1 • Βασικές λειτουργίες"
@@ -7365,6 +7818,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Nabız ve Temel Yapılar",
     ar: "المستوى 1 • النبض والوحدات الأساسية",
     sv: "Nivå 1 • Puls och grundbyggstenar",
+    da: "Niveau 1 • Puls & grundlæggende byggeklodser",
     no: "Nivå 1 • Puls & grunnleggende byggeklosser",
     nl: "Niveau 1 • Puls & basisbouwstenen",
     el: "Επίπεδο 1 • Παλμός και βασικά στοιχεία"
@@ -7379,6 +7833,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • 8 Oktav Bandı",
     ar: "المستوى 2 • 8 نطاقات أوكتاف",
     sv: "Nivå 2 • 8 oktavband",
+    da: "Niveau 2 • 8 oktavbånd",
     no: "Nivå 2 • 8 oktavbånd",
     nl: "Niveau 2 • 8 octaafbanden",
     el: "Επίπεδο 2 • 8 ζώνες οκτάβας"
@@ -7393,6 +7848,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • 13 ISO Üçlü Oktav Bandı",
     ar: "المستوى 3 • 13 نطاق ثلث-أوكتاف ISO",
     sv: "Nivå 3 • 13 ISO-tersband",
+    da: "Niveau 3 • 13 ISO-tertsbånd",
     no: "Nivå 3 • 13 ISO-tersbånd",
     nl: "Niveau 3 • 13 ISO-tertsbanden",
     el: "Επίπεδο 3 • 13 ζώνες ISO ενός τρίτου οκτάβας"
@@ -7427,6 +7883,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Genişletilmiş Diyatonik",
     ar: "المستوى 2 • دياتوني موسّع",
     sv: "Nivå 2 • Utökad diatonik",
+    da: "Niveau 2 • Udvidet diatonik",
     no: "Nivå 2 • Utvidet diatonikk",
     nl: "Niveau 2 • Uitgebreide diatoniek",
     el: "Επίπεδο 2 • Διευρυμένη διατονική αρμονία"
@@ -7441,6 +7898,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Genişletilmiş Modlar",
     ar: "المستوى 2 • أنماط موسّعة",
     sv: "Nivå 2 • Utökade modus",
+    da: "Niveau 2 • Flere kirketonearter",
     no: "Nivå 2 • Flere modi",
     nl: "Niveau 2 • Meer modi",
     el: "Επίπεδο 2 • Περισσότεροι τρόποι"
@@ -7455,6 +7913,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Yedili Akorlar ve Çevrimler",
     ar: "المستوى 2 • تآلفات سباعية وأوضاع",
     sv: "Nivå 2 • Septimackord och lägen",
+    da: "Niveau 2 • Septimakkorder & omvendinger",
     no: "Nivå 2 • Septimakkorder & omvendinger",
     nl: "Niveau 2 • Septiemakkoorden & omkeringen",
     el: "Επίπεδο 2 • Συγχορδίες με εβδόμη και θέσεις"
@@ -7469,6 +7928,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Sol–Do (Do Majör)",
     ar: "المستوى 2 • Sol–Do (C كبير)",
     sv: "Nivå 2 • Sol–Do (C-dur)",
+    da: "Niveau 2 • Sol–Do (c-dur)",
     no: "Nivå 2 • Sol–Do (C-dur)",
     nl: "Niveau 2 • Sol–Do (C-majeur)",
     el: "Επίπεδο 2 • Sol–Do (Ντο μείζονα)"
@@ -7483,6 +7943,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Senkoplar ve Aksak Vuruşlar",
     ar: "المستوى 2 • سنكوب ونبضات صاعدة",
     sv: "Nivå 2 • Synkoper och offbeat",
+    da: "Niveau 2 • Synkoper & offbeats",
     no: "Nivå 2 • Synkoper & offbeats",
     nl: "Niveau 2 • Syncopen & offbeats",
     el: "Επίπεδο 2 • Συγκοπές και off-beat"
@@ -7507,6 +7968,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • Tüm 8 Kilise Modu",
     ar: "المستوى 3 • جميع الأنماط الكنسية الـ 8",
     sv: "Nivå 3 • Alla 8 kyrkotonarter",
+    da: "Niveau 3 • Alle 8 skalaer",
     no: "Nivå 3 • Alle 8 modi",
     nl: "Niveau 3 • Alle 8 modi",
     el: "Επίπεδο 3 • Και οι 8 τρόποι"
@@ -7521,6 +7983,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • Tüm Dört Sesli Akorlar",
     ar: "المستوى 3 • جميع التآلفات الرباعية",
     sv: "Nivå 3 • Alla fyrklanger",
+    da: "Niveau 3 • Alle firklange",
     no: "Nivå 3 • Alle firklanger",
     nl: "Niveau 3 • Alle vierklanken",
     el: "Επίπεδο 3 • Όλες οι τετράφωνες"
@@ -7545,6 +8008,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • Tüm Tonalite (Rastgele Tonaliteler)",
     ar: "المستوى 3 • السلم كاملًا (سلالم عشوائية)",
     sv: "Nivå 3 • Hela tonarten (slumpade tonarter)",
+    da: "Niveau 3 • Hele tonearten (tilfældige tonearter)",
     no: "Nivå 3 • Hele tonearten (tilfeldige tonearter)",
     nl: "Niveau 3 • Hele toonsoort (willekeurige toonsoorten)",
     el: "Επίπεδο 3 • Όλη η τονικότητα (τυχαίες τονικότητες)"
@@ -7559,6 +8023,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • Üçlemeler, Onaltılıklar ve Pocket",
     ar: "المستوى 3 • ثلاثيات، ذوات سنّين وPocket",
     sv: "Nivå 3 • Trioler, sextondelar och pocket",
+    da: "Niveau 3 • Trioler, sekstendedele & pocket",
     no: "Nivå 3 • Trioler, sekstendedeler & pocket",
     nl: "Niveau 3 • Triolen, zestienden & pocket",
     el: "Επίπεδο 3 • Τρίηχα, 16α και pocket"
@@ -7573,6 +8038,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • V7 ve İkincil Dominant",
     ar: "المستوى 3 • V7 والمسيطرة الثانوية",
     sv: "Nivå 3 • V7 och mellandominant",
+    da: "Niveau 3 • V7 & bidominant",
     no: "Nivå 3 • V7 & bidominant",
     nl: "Niveau 3 • V7 & tussendominant",
     el: "Επίπεδο 3 • V7 και παρενθετική δεσπόζουσα"
@@ -7597,6 +8063,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Usta (Birden Fazla Oktav)",
     ar: "المستوى 4 • خبير (عدة أوكتافات)",
     sv: "Nivå 4 • Mästare (flera oktaver)",
+    da: "Niveau 4 • Mester (flere oktaver)",
     no: "Nivå 4 • Mester (flere oktaver)",
     nl: "Niveau 4 • Meester (meerdere octaven)",
     el: "Επίπεδο 4 • Για δεξιοτέχνες (πολλές οκτάβες)"
@@ -7611,6 +8078,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Usta Armoni",
     ar: "المستوى 4 • هارمونيا متقدّمة",
     sv: "Nivå 4 • Mästarharmonik",
+    da: "Niveau 4 • Mesterharmonik",
     no: "Nivå 4 • Mesterharmonikk",
     nl: "Niveau 4 • Meesterharmonie",
     el: "Επίπεδο 4 • Αρμονία για δεξιοτέχνες"
@@ -7625,6 +8093,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Pro ve Kör Uçuş",
     ar: "المستوى 4 • احترافي وإيقاع أعمى",
     sv: "Nivå 4 • Proffs och i blindo",
+    da: "Niveau 4 • Professionel & blindflyvning",
     no: "Nivå 4 • Proff & blindflyging",
     nl: "Niveau 4 • Pro & blinde modus",
     el: "Επίπεδο 4 • Για προχωρημένους και στα τυφλά"
@@ -7639,6 +8108,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Pro Armoni",
     ar: "المستوى 4 • هارمونيا احترافية",
     sv: "Nivå 4 • Proffsharmonik",
+    da: "Niveau 4 • Proffharmonik",
     no: "Nivå 4 • Proffharmonikk",
     nl: "Niveau 4 • Pro-harmonie",
     el: "Επίπεδο 4 • Αρμονία για προχωρημένους"
@@ -7673,6 +8143,7 @@ registerColocatedPhrases({
     tr: "Aksak ölçüler (5/4, 7/8), en ince mikro zamanlama ve kör uçuş ritim tekrarı",
     ar: "أوزان فردية (5/4، 7/8)، أدقّ توقيت دقيق ونقر أعمى",
     sv: "Udda taktarter (5/4, 7/8), finaste mikrotiming och tryck i blindo",
+    da: "Skæve taktarter (5/4, 7/8), meget fin mikrotiming & klap i blindflyvning",
     no: "Skjeve taktarter (5/4, 7/8), svært fin mikrotiming & klapping i blindflyging",
     nl: "Onregelmatige maatsoorten (5/4, 7/8), zeer fijne microtiming & tikken in blinde modus",
     el: "Ασύμμετρα μέτρα (5/4, 7/8), λεπτό micro-timing και χτύπημα στα τυφλά"
@@ -7688,6 +8159,7 @@ registerColocatedPhrases({
     ar: "مسح السجل",
     nl: "Geschiedenis wissen",
     sv: "Radera historik",
+    da: "Tøm historik",
     no: "Tøm historikk",
     el: "Διαγραφή ιστορικού"
   },
@@ -7711,6 +8183,7 @@ registerColocatedPhrases({
     tr: "Tam akor ve çevrim yelpazesi (m7, m7♭5 ve 3. çevrim dahil)",
     ar: "طيف التآلفات والانقلابات الكامل (يشمل m7 وm7♭5 والانقلاب 3)",
     sv: "Hela spektrumet av ackord och omvändningar (inkl. m7, m7♭5 och 3:e omvändningen)",
+    da: "Hele spekteret af akkorder & omvendinger (inkl. m7, m7♭5 & 3. omvending)",
     no: "Hele spekteret av akkorder & omvendinger (inkl. m7, m7♭5 & 3. omvending)",
     nl: "Volledig spectrum van akkoorden & omkeringen (incl. m7, m7♭5 & 3e omkering)",
     el: "Όλο το φάσμα συγχορδιών και αναστροφών (μαζί με m7, m7♭5 και 3η αναστροφή)"
@@ -7735,6 +8208,7 @@ registerColocatedPhrases({
     tr: "Ayrıca kolay tonalitelerde Lidyen ve Frigyen",
     ar: "إضافةً إلى الليدي والفريجي في سلالم سهلة",
     sv: "Dessutom lydisk och frygisk i lätta tonarter",
+    da: "I tillæg lydisk & frygisk i lette tonearter",
     no: "I tillegg lydisk & frygisk i lette tonearter",
     nl: "Daarnaast lydisch & frygisch in makkelijke toonsoorten",
     el: "Επιπλέον λύδιος και φρύγιος σε εύκολες τονικότητες"
@@ -7750,6 +8224,7 @@ registerColocatedPhrases({
     ar: "{cat} • اختبار",
     nl: "{cat} • Examen",
     sv: "{cat} • Prov",
+    da: "{cat} • Prøve",
     no: "{cat} • Prøve",
     el: "{cat} • Εξέταση"
   },
@@ -7764,6 +8239,7 @@ registerColocatedPhrases({
     ar: "التدوين الموسيقي",
     nl: "Notatie",
     sv: "Notation",
+    da: "Notation",
     no: "Notasjon",
     el: "Σημειογραφία"
   },
@@ -7778,6 +8254,7 @@ registerColocatedPhrases({
     ar: "مفتاح صول",
     nl: "Vioolsleutel",
     sv: "G-klav",
+    da: "G-nøgle",
     no: "G-nøkkel",
     el: "Κλειδί του σολ"
   },
@@ -7792,6 +8269,7 @@ registerColocatedPhrases({
     ar: "مفتاح فا",
     nl: "Bassleutel",
     sv: "Basklav",
+    da: "F-nøgle",
     no: "F-nøkkel",
     el: "Κλειδί του φα"
   },
@@ -7806,6 +8284,7 @@ registerColocatedPhrases({
     ar: "مفتاح دو (ألتو)",
     nl: "Altsleutel",
     sv: "Altklav",
+    da: "Altnøgle",
     no: "Altnøkkel",
     el: "Κλειδί του ντο (άλτο)"
   },
@@ -7820,6 +8299,7 @@ registerColocatedPhrases({
     ar: "مزيج المفاتيح",
     nl: "Sleutelmix",
     sv: "Klavmix",
+    da: "Nøglemix",
     no: "Nøkkelmiks",
     el: "Ανάμεικτα κλειδιά"
   },
@@ -7834,6 +8314,7 @@ registerColocatedPhrases({
     ar: "5 خطوط",
     nl: "5 lijnen",
     sv: "5 linjer",
+    da: "5 linjer",
     no: "5 linjer",
     el: "5 γραμμές"
   },
@@ -7848,6 +8329,7 @@ registerColocatedPhrases({
     ar: "±2 خطان إضافيان",
     nl: "±2 hulplijnen",
     sv: "±2 hjälplinjer",
+    da: "±2 hjælpelinjer",
     no: "±2 hjelpelinjer",
     el: "±2 βοηθητικές"
   },
@@ -7862,6 +8344,7 @@ registerColocatedPhrases({
     ar: "±3 خطوط إضافية",
     nl: "±3 hulplijnen",
     sv: "±3 hjälplinjer",
+    da: "±3 hjælpelinjer",
     no: "±3 hjelpelinjer",
     el: "±3 βοηθητικές"
   },
@@ -7876,6 +8359,7 @@ registerColocatedPhrases({
     ar: "3 خطوط إض. + ♯/♭",
     nl: "3 hulpl. + ♯/♭",
     sv: "3 hjälpl. + ♯/♭",
+    da: "3 hjælpel. + ♯/♭",
     no: "3 hjelpel. + ♯/♭",
     el: "3 βοηθ. + ♯/♭"
   },
@@ -7890,6 +8374,7 @@ registerColocatedPhrases({
     ar: "±3 خطوط إض. + ♯/♭",
     nl: "±3 hulpl. + ♯/♭",
     sv: "±3 hjälpl. + ♯/♭",
+    da: "±3 hjælpel. + ♯/♭",
     no: "±3 hjelpel. + ♯/♭",
     el: "±3 βοηθ. + ♯/♭"
   },
@@ -7904,6 +8389,7 @@ registerColocatedPhrases({
     ar: "المدرج الموسيقي",
     nl: "Notenbalk",
     sv: "Notsystem",
+    da: "Nodesystem",
     no: "Notesystem",
     el: "Πεντάγραμμο"
   },
@@ -7918,6 +8404,7 @@ registerColocatedPhrases({
     ar: "التدوين والمفاتيح",
     nl: "Notatie & sleutels",
     sv: "Notation och klaver",
+    da: "Notation & nøgler",
     no: "Notasjon & nøkler",
     el: "Σημειογραφία και κλειδιά"
   },
@@ -7932,6 +8419,7 @@ registerColocatedPhrases({
     ar: "إتقان المدرج الموسيقي وأسماء النغمات والأوكتافات والمفاتيح والخطوط الإضافية وعلامات التحويل بثقة",
     nl: "Notenbalk, nootnamen & octaven, sleutels, hulplijnen & voortekens goed beheersen",
     sv: "Notsystemet, notnamn och oktaver, klaver, hjälplinjer och förtecken",
+    da: "Mestre nodesystemet, nodenavn & oktaver, nøgler, hjælpelinjer & fortegn",
     no: "Mestre notesystemet, notenavn & oktaver, nøkler, hjelpelinjer & fortegn",
     el: "Μάθε το πεντάγραμμο, ονόματα νοτών και οκτάβες, κλειδιά, βοηθητικές γραμμές και αλλοιώσεις"
   },
@@ -7946,6 +8434,7 @@ registerColocatedPhrases({
     ar: "مفتاح صول (مفتاح G)",
     nl: "Vioolsleutel (G-sleutel)",
     sv: "G-klav (diskantklav)",
+    da: "G-nøgle (G-nøgle)",
     no: "Fiolinnøkkel (G-nøkkel)",
     el: "Κλειδί του σολ (G)"
   },
@@ -7960,6 +8449,7 @@ registerColocatedPhrases({
     ar: "يحدّد مفتاح صول النغمة g' (G4) على الخط الثاني من الأسفل – الأساس للبيانو (اليد اليمنى)، الغناء، الكمان، الفلوت &amp; الجيتار.",
     nl: "De G-sleutel markeert g' (G4) op de 2e lijn van onderen – de basis voor piano (rechterhand), zang, viool, fluit &amp; gitaar.",
     sv: "Markerar G4 på 2:a linjen nerifrån – viktig för pianots högerhand, sång, violin, flöjt &amp; gitarr.",
+    da: "G-nøglen markerer g' (G4) på 2. linje nedenfra – grundlaget for piano (højre hånd), sang, violin, fløjte &amp; guitar.",
     no: "G-nøkkelen markerer g' (G4) på 2. linje nedenfra – grunnlaget for piano (høyre hånd), sang, fiolin, fløyte &amp; gitar.",
     el: "Δείχνει το σολ (G4) στη 2η γραμμή από κάτω. Απαραίτητο για το δεξί χέρι στο πιάνο, για φωνή, βιολί, φλάουτο και κιθάρα."
   },
@@ -7974,6 +8464,7 @@ registerColocatedPhrases({
     ar: "مفتاح فا (مفتاح F)",
     nl: "Bassleutel (F-sleutel)",
     sv: "Basklav (F-klav)",
+    da: "F-nøgle (F-nøgle)",
     no: "Bassnøkkel (F-nøkkel)",
     el: "Κλειδί του φα (F)"
   },
@@ -7988,6 +8479,7 @@ registerColocatedPhrases({
     ar: "يحدّد مفتاح فا النغمة f (F3) على الخط الرابع بين النقطتين – القياسي للباص، التشيلو، الترومبون &amp; البيانو (اليد اليسرى).",
     nl: "De F-sleutel markeert f (F3) op de 4e lijn tussen de twee punten – standaard voor bas, cello, trombone &amp; piano (linkerhand).",
     sv: "Markerar F3 på 4:e linjen mellan de två punkterna – standard för bas, cello, trombon &amp; pianots vänsterhand.",
+    da: "F-nøglen markerer f (F3) på 4. linje mellem de to prikker – standard for bas, cello, trombone &amp; piano (venstre hånd).",
     no: "F-nøkkelen markerer f (F3) på 4. linje mellom de to prikkene – standard for bass, cello, trombone &amp; piano (venstre hånd).",
     el: "Δείχνει το φα (F3) στην 4η γραμμή, ανάμεσα στις δύο τελείες. Συνηθισμένο για μπάσο, τσέλο, τρομπόνι και το αριστερό χέρι στο πιάνο."
   },
@@ -8002,6 +8494,7 @@ registerColocatedPhrases({
     ar: "مفتاح دو (ألتو / مفتاح C)",
     nl: "Altsleutel (C-sleutel)",
     sv: "Altklav (C-klav)",
+    da: "Altnøgle (C-nøgle)",
     no: "Altnøkkel (C-nøkkel)",
     el: "Κλειδί του ντο, άλτο (C)"
   },
@@ -8016,6 +8509,7 @@ registerColocatedPhrases({
     ar: "يضع مفتاح دو النغمة الوسطى c' (C4) تمامًا على الخط الثالث (الأوسط) – المفتاح الأساسي للفيولا &amp; قراءة المدونات الأوركسترالية.",
     nl: "De C-sleutel legt de centrale c' (C4) precies op de 3e (middelste) notenlijn – standaardsleutel voor altviool &amp; partituurlezen.",
     sv: "Placerar ettstrukna C (C4) på 3:e linjen, i mitten – standardklav för viola och vid partiturläsning.",
+    da: "C-nøglen lægger enstreget c' (C4) præcis på 3. (midterste) nodelinje – standardnøgle for bratsch &amp; partiturlæsning.",
     no: "C-nøkkelen legger enstrøken c' (C4) nøyaktig på 3. (midtre) notelinje – standardnøkkel for bratsj &amp; partiturlesing.",
     el: "Βάζει το μεσαίο ντο (C4) ακριβώς στην 3η (μεσαία) γραμμή. Το κλειδί της βιόλας και της ανάγνωσης παρτιτούρας."
   },
@@ -8030,6 +8524,7 @@ registerColocatedPhrases({
     ar: "مزيج جميع المفاتيح",
     nl: "Alle sleutels gemengd",
     sv: "Alla klaver blandade",
+    da: "Alle nøgler blandet",
     no: "Alle nøkler blandet",
     el: "Όλα τα κλειδιά ανάμεικτα"
   },
@@ -8054,6 +8549,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: داخل المدرج",
     nl: "Niveau 1: Op de notenbalk",
     sv: "Nivå 1: I systemet",
+    da: "Niveau 1: I systemet",
     no: "Nivå 1: I systemet",
     el: "Επίπεδο 1: Στο πεντάγραμμο"
   },
@@ -8068,6 +8564,7 @@ registerColocatedPhrases({
     ar: "5 خطوط &amp; 4 مسافات (النغمات الأصلية)",
     nl: "5 lijnen &amp; 4 tussenruimtes (stamtonen)",
     sv: "5 linjer &amp; 4 mellanrum (stamtoner)",
+    da: "5 linjer &amp; 4 mellemrum (stamtoner)",
     no: "5 linjer &amp; 4 mellomrom (stamtoner)",
     el: "5 γραμμές και 4 διαστήματα (χωρίς αλλοιώσεις)"
   },
@@ -8082,6 +8579,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: ±1–2 خطان إضافيان",
     nl: "Niveau 2: ±1–2 hulplijntjes",
     sv: "Nivå 2: ±1–2 hjälplinjer",
+    da: "Niveau 2: ±1–2 hjælpelinjer",
     no: "Nivå 2: ±1–2 hjelpelinjer",
     el: "Επίπεδο 2: ±1–2 βοηθητικές"
   },
@@ -8096,6 +8594,7 @@ registerColocatedPhrases({
     ar: "مدى موسّع دون علامات تحويل",
     nl: "Uitgebreid bereik zonder voortekens",
     sv: "Utökat omfång utan förtecken",
+    da: "Udvidet omfang uden fortegn",
     no: "Utvidet omfang uten fortegn",
     el: "Μεγαλύτερη έκταση χωρίς αλλοιώσεις"
   },
@@ -8110,6 +8609,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: حتى 3 خطوط إضافية",
     nl: "Niveau 3: Tot 3 hulplijntjes",
     sv: "Nivå 3: Upp till 3 hjälplinjer",
+    da: "Niveau 3: Op til 3 hjælpelinjer",
     no: "Nivå 3: Opptil 3 hjelpelinjer",
     el: "Επίπεδο 3: Έως 3 βοηθητικές"
   },
@@ -8124,6 +8624,7 @@ registerColocatedPhrases({
     ar: "المدى الكامل صعودًا &amp; هبوطًا",
     nl: "Volledig bereik naar boven &amp; beneden",
     sv: "Hela området uppåt &amp; nedåt",
+    da: "Fuldt område opad &amp; nedad",
     no: "Fullt område oppover &amp; nedover",
     el: "Έως 3 βοηθητικές γραμμές πάνω και κάτω"
   },
@@ -8138,6 +8639,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: 3 خطوط إض. + تحويلات",
     nl: "Niveau 4: 3 hulpl. + voortekens",
     sv: "Nivå 4: 3 hjälpl. + förtecken",
+    da: "Niveau 4: 3 hjælpel. + fortegn",
     no: "Nivå 4: 3 hjelpel. + fortegn",
     el: "Επίπεδο 4: 3 βοηθητικές + ♯/♭"
   },
@@ -8152,6 +8654,7 @@ registerColocatedPhrases({
     ar: "المدى الكامل مع ♯ و♭",
     nl: "Volledig bereik met ♯ en ♭",
     sv: "Fullt omfång med ♯ och ♭",
+    da: "Fuldt omfang med ♯ og ♭",
     no: "Fullt omfang med ♯ og ♭",
     el: "Όλη η έκταση με διέσεις και υφέσεις"
   },
@@ -8166,6 +8669,7 @@ registerColocatedPhrases({
     ar: "السؤال التالي",
     nl: "Volgende opgave",
     sv: "Nästa uppgift",
+    da: "Næste opgave",
     no: "Neste oppgave",
     el: "Επόμενη ερώτηση"
   },
@@ -8180,6 +8684,7 @@ registerColocatedPhrases({
     ar: "تخطّي",
     nl: "Overslaan",
     sv: "Hoppa över",
+    da: "Spring over",
     no: "Hopp over",
     el: "Παράλειψη"
   },
@@ -8194,6 +8699,7 @@ registerColocatedPhrases({
     ar: "الخطوط الأساسية",
     nl: "5-lijnige notenbalk",
     sv: "Fem linjer",
+    da: "5 nodelinjer",
     no: "5 notelinjer",
     el: "Μόνο πεντάγραμμο"
   },
@@ -8218,6 +8724,7 @@ registerColocatedPhrases({
     ar: "صوت النغمة: تشغيل",
     nl: "Nootgeluid: Aan",
     sv: "Notljud: på",
+    da: "Nodelyd: Til",
     no: "Notelyd: På",
     el: "Ήχος νοτών: Ναι"
   },
@@ -8232,6 +8739,7 @@ registerColocatedPhrases({
     ar: "صوت النغمة: إيقاف",
     nl: "Nootgeluid: Uit",
     sv: "Notljud: av",
+    da: "Nodelyd: Fra",
     no: "Notelyd: Av",
     el: "Ήχος νοτών: Όχι"
   },
@@ -8246,6 +8754,7 @@ registerColocatedPhrases({
     ar: "تشغيل/إيقاف عزف النغمة الصحيحة (إيقاف = انتقال صامت للنغمة التالية)",
     nl: "Afspelen van de juiste noot aan-/uitzetten (Uit = stil naar de volgende noot)",
     sv: "Slå på eller av ljudet för rätt ton (av = tyst vidare till nästa not)",
+    da: "Afspil den rigtige tone. Slå fra for at fortsætte lydløst til næste tone.",
     no: "Slå av/på avspilling av riktig tone (Av = gå stille videre til neste tone)",
     el: "Εναλλαγή του ήχου της σωστής νότας (Όχι = αθόρυβα στην επόμενη νότα)"
   },
@@ -8259,6 +8768,7 @@ registerColocatedPhrases({
     tr: "Seviye 1 • Sol ve Fa (Porte İçinde)",
     ar: "المستوى 1 • صول وفا (داخل المدرج)",
     sv: "Nivå 1 • G- och basklav (i systemet)",
+    da: "Niveau 1 • Diskant- & F-nøgle (i systemet)",
     no: "Nivå 1 • Diskant- & bassnøkkel (i systemet)",
     nl: "Niveau 1 • Viool- & bassleutel (op de balk)",
     el: "Επίπεδο 1 • Σολ και φα (στο πεντάγραμμο)"
@@ -8273,6 +8783,7 @@ registerColocatedPhrases({
     tr: "Ek çizgisiz 5 çizgi ve 4 aralık (temel sesler)",
     ar: "5 خطوط و4 مسافات دون خطوط إضافية (النغمات الأصلية)",
     sv: "5 linjer och 4 mellanrum utan hjälplinjer (stamtoner)",
+    da: "5 linjer & 4 mellemrum uden hjælpelinjer (stamtoner)",
     no: "5 linjer & 4 mellomrom uten hjelpelinjer (stamtoner)",
     nl: "5 lijnen & 4 tussenruimtes zonder hulplijnen (stamtonen)",
     el: "5 γραμμές και 4 διαστήματα χωρίς βοηθητικές (φυσικές νότες)"
@@ -8287,6 +8798,7 @@ registerColocatedPhrases({
     tr: "Seviye 2 • Tüm Anahtarlar (±2 Ek Çizgi)",
     ar: "المستوى 2 • جميع المفاتيح (±2 خطان إضافيان)",
     sv: "Nivå 2 • Alla klaver (±2 hjälplinjer)",
+    da: "Niveau 2 • Alle nøgler (±2 hjælpelinjer)",
     no: "Nivå 2 • Alle nøkler (±2 hjelpelinjer)",
     nl: "Niveau 2 • Alle sleutels (±2 hulplijnen)",
     el: "Επίπεδο 2 • Όλα τα κλειδιά (±2 βοηθητικές)"
@@ -8301,6 +8813,7 @@ registerColocatedPhrases({
     tr: "2 ek çizgiye kadar Sol, Fa ve Alto anahtarları",
     ar: "مفتاح صول ومفتاح فا ومفتاح دو حتى خطّين إضافيين",
     sv: "G-klav, basklav och altklav med upp till 2 hjälplinjer",
+    da: "G-nøgle, F-nøgle & altnøgle med op til 2 hjælpelinjer",
     no: "Diskantnøkkel, bassnøkkel & altnøkkel med opptil 2 hjelpelinjer",
     nl: "Vioolsleutel, bassleutel & altsleutel tot 2 hulplijnen",
     el: "Κλειδί του σολ, του φα και του ντο με έως 2 βοηθητικές γραμμές"
@@ -8315,6 +8828,7 @@ registerColocatedPhrases({
     tr: "Seviye 3 • 3 Ek Çizgiye Kadar (Tüm Anahtarlar)",
     ar: "المستوى 3 • حتى 3 خطوط إضافية (جميع المفاتيح)",
     sv: "Nivå 3 • Upp till 3 hjälplinjer (alla klaver)",
+    da: "Niveau 3 • Op til 3 hjælpelinjer (alle nøgler)",
     no: "Nivå 3 • Opptil 3 hjelpelinjer (alle nøkler)",
     nl: "Niveau 3 • Tot 3 hulplijnen (alle sleutels)",
     el: "Επίπεδο 3 • Έως 3 βοηθητικές (όλα τα κλειδιά)"
@@ -8329,6 +8843,7 @@ registerColocatedPhrases({
     tr: "Yukarı ve aşağı 3 ek çizgiye kadar tam aralık",
     ar: "المدى الكامل حتى 3 خطوط إضافية صعودًا وهبوطًا",
     sv: "Fullt omfång med upp till 3 hjälplinjer uppåt och nedåt",
+    da: "Fuldt omfang med op til 3 hjælpelinjer over og under systemet",
     no: "Fullt omfang med opptil 3 hjelpelinjer over og under systemet",
     nl: "Volledig bereik met tot 3 hulplijnen boven en onder de balk",
     el: "Όλη η έκταση με έως 3 βοηθητικές γραμμές πάνω και κάτω"
@@ -8343,6 +8858,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Usta Sınavı (3 Ek Çizgi + ♯/♭)",
     ar: "المستوى 4 • الاختبار المتقدّم (3 خطوط إضافية + ♯/♭)",
     sv: "Nivå 4 • Mästarprov (3 hjälplinjer + ♯/♭)",
+    da: "Niveau 4 • Mesterprøve (3 hjælpelinjer + ♯/♭)",
     no: "Nivå 4 • Mesterprøve (3 hjelpelinjer + ♯/♭)",
     nl: "Niveau 4 • Meesterproef (3 hulplijnen + ♯/♭)",
     el: "Επίπεδο 4 • Για δεξιοτέχνες (3 βοηθητικές + ♯/♭)"
@@ -8357,6 +8873,7 @@ registerColocatedPhrases({
     tr: "3 anahtarın tamamı, her iki yönde 3 ek çizgi ve değiştirici işaretler (♯/♭)",
     ar: "جميع المفاتيح الـ 3، حتى 3 خطوط إضافية من الجهتين وعلامات التحويل (♯/♭)",
     sv: "Alla 3 klaver, upp till 3 hjälplinjer åt båda håll och förtecken (♯/♭)",
+    da: "Alle 3 nøgler, op til 3 hjælpelinjer begge veje & fortegn (♯/♭)",
     no: "Alle 3 nøkler, opptil 3 hjelpelinjer begge veier & fortegn (♯/♭)",
     nl: "Alle 3 sleutels, tot 3 hulplijnen naar beide kanten & voortekens (♯/♭)",
     el: "Και τα 3 κλειδιά, έως 3 βοηθητικές πάνω και κάτω και αλλοιώσεις (♯/♭)"
@@ -8403,6 +8920,7 @@ registerColocatedPhrases({
     tr: "4/4 Standart",
     ar: "4/4 قياسي",
     sv: "4/4 standard",
+    da: "4/4 standard",
     no: "4/4 standard",
     nl: "4/4 standaard",
     el: "4/4 τυπικό"
@@ -8417,6 +8935,7 @@ registerColocatedPhrases({
     tr: "3/4 Vals",
     ar: "3/4 فالس",
     sv: "3/4 vals",
+    da: "3/4 vals",
     no: "3/4 vals",
     nl: "3/4 wals",
     el: "3/4 βαλς"
@@ -8431,6 +8950,7 @@ registerColocatedPhrases({
     tr: "4/4 Boşluk (3 sessiz)",
     ar: "4/4 فجوة (3 صامتة)",
     sv: "4/4 gap (3 tysta)",
+    da: "4/4 gap (3 er stille)",
     no: "4/4 gap (3 er stille)",
     nl: "4/4 gap (3 stil)",
     el: "4/4 με κενό (3 βουβά)"
@@ -8446,6 +8966,7 @@ registerColocatedPhrases({
     ar: "المترونوم",
     nl: "Metronoom",
     sv: "Metronom",
+    da: "Metronom",
     no: "Metronom",
     el: "Μετρονόμος"
   },
@@ -8460,6 +8981,7 @@ registerColocatedPhrases({
     ar: "▶ تشغيل المترونوم",
     nl: "▶ Metronoom starten",
     sv: "▶ Starta metronomen",
+    da: "▶ Start metronom",
     no: "▶ Start metronom",
     el: "▶ Έναρξη μετρονόμου"
   },
@@ -8474,6 +8996,7 @@ registerColocatedPhrases({
     ar: "نقر السرعة",
     nl: "Tempo tikken",
     sv: "Tryck in tempot",
+    da: "Tryk tempo",
     no: "Trykk tempo",
     el: "Χτύπα το τέμπο"
   },
@@ -8488,6 +9011,7 @@ registerColocatedPhrases({
     ar: "عادي",
     nl: "Normaal",
     sv: "Normal",
+    da: "Normal",
     no: "Normal",
     el: "Κανονικό"
   },
@@ -8501,6 +9025,7 @@ registerColocatedPhrases({
     tr: "Vurgu",
     ar: "نبرة قوية",
     sv: "Accent",
+    da: "Accent",
     no: "Aksent",
     nl: "Accent",
     el: "Τονισμός"
@@ -8526,6 +9051,7 @@ registerColocatedPhrases({
     ar: "دون دليل (C كبير)",
     nl: "Geen (C-majeur)",
     sv: "Utan (C-dur)",
+    da: "Uden (c-dur)",
     no: "Uten (C-dur)",
     el: "Χωρίς (Ντο μείζονα)"
   },
@@ -8540,6 +9066,7 @@ registerColocatedPhrases({
     ar: "سهل (1–2 ♯/♭)",
     nl: "Makkelijk (1–2 ♯/♭)",
     sv: "Lätt (1–2 ♯/♭)",
+    da: "Let (1–2 ♯/♭)",
     no: "Lett (1–2 ♯/♭)",
     el: "Εύκολες (1–2 ♯/♭)"
   },
@@ -8554,6 +9081,7 @@ registerColocatedPhrases({
     ar: "متوسط (3–4 ♯/♭)",
     nl: "Gemiddeld (3–4 ♯/♭)",
     sv: "Medel (3–4 ♯/♭)",
+    da: "Middel (3–4 ♯/♭)",
     no: "Middels (3–4 ♯/♭)",
     el: "Μεσαίες (3–4 ♯/♭)"
   },
@@ -8568,6 +9096,7 @@ registerColocatedPhrases({
     ar: "صعب (5–6 ♯/♭)",
     nl: "Moeilijk (5–6 ♯/♭)",
     sv: "Svårt (5–6 ♯/♭)",
+    da: "Svært (5–6 ♯/♭)",
     no: "Vanskelig (5–6 ♯/♭)",
     el: "Δύσκολες (5–6 ♯/♭)"
   },
@@ -8582,6 +9111,7 @@ registerColocatedPhrases({
     ar: "جميع السلالم الـ 12 (1–6 ♯/♭)",
     nl: "Alle 12 toonsoorten (1–6 ♯/♭)",
     sv: "Alla 12 tonarter (1–6 ♯/♭)",
+    da: "Alle 12 tonearter (1–6 ♯/♭)",
     no: "Alle 12 tonearter (1–6 ♯/♭)",
     el: "Και οι 12 τονικότητες (1–6 ♯/♭)"
   },
@@ -8596,6 +9126,7 @@ registerColocatedPhrases({
     ar: "الكل (1–6 ♯/♭)",
     nl: "Alle (1–6 ♯/♭)",
     sv: "Alla (1–6 ♯/♭)",
+    da: "Alle (1–6 ♯/♭)",
     no: "Alle (1–6 ♯/♭)",
     el: "Όλες (1–6 ♯/♭)"
   },
@@ -8610,6 +9141,7 @@ registerColocatedPhrases({
     ar: "مثال: {ex}",
     nl: "Voorbeeld: {ex}",
     sv: "Exempel: {ex}",
+    da: "Eksempel: {ex}",
     no: "Eksempel: {ex}",
     el: "Παράδειγμα: {ex}"
   },
@@ -8624,6 +9156,7 @@ registerColocatedPhrases({
     ar: "دون دليل سلم (C كبير)",
     nl: "Geen vaste voortekens (C majeur)",
     sv: "Inga fasta förtecken (C-dur)",
+    da: "Ingen faste fortegn (c-dur)",
     no: "Ingen faste fortegn (C-dur)",
     el: "Χωρίς οπλισμό (Ντο μείζονα)"
   },
@@ -8638,6 +9171,7 @@ registerColocatedPhrases({
     ar: "تُعامل جميع النغمات مبدئيًا كنغمات أصلية (في المستوى 4 مع ♯/♭ مباشرة أمام النغمات الفردية).",
     nl: "Alle noten gelden eerst als stamtonen (bij niveau 4 met ♯/♭ direct vóór losse noten).",
     sv: "Alla noter läses utan förtecken, om inte nivå 4 sätter ett tillfälligt förtecken precis före noten.",
+    da: "Alle noder gælder først som stamtoner (på niveau 4 med ♯/♭ lige foran enkeltoner).",
     no: "Alle noter gjelder først som stamtoner (på nivå 4 med ♯/♭ rett foran enkeltoner).",
     el: "Όλες οι νότες είναι φυσικές, εκτός αν στο επίπεδο 4 υπάρχει αλλοίωση ακριβώς πριν από τη νότα."
   },
@@ -8652,6 +9186,7 @@ registerColocatedPhrases({
     ar: "يسري دليل السلم على المدرج كاملًا: انتبه تلقائيًا للمفاتيح السوداء في الخطوط &amp; المسافات المتأثّرة!",
     nl: "De vaste voortekens gelden voor de hele notenbalk: let bij de betreffende lijnen &amp; tussenruimtes automatisch op de zwarte toetsen!",
     sv: "Förtecknen gäller i hela notsystemet: spela korsen/b-förtecknen automatiskt på de berörda tonerna!",
+    da: "De faste fortegn gælder for hele systemet: Husk automatisk de sorte tangenter på berørte linjer &amp; mellemrum!",
     no: "De faste fortegnene gjelder for hele systemet: Husk automatisk de svarte tangentene på berørte linjer &amp; mellomrom!",
     el: "Ο οπλισμός ισχύει σε όλο το πεντάγραμμο: παίζε αυτόματα διέσεις/υφέσεις στις νότες που αλλάζουν!"
   },
@@ -8666,6 +9201,7 @@ registerColocatedPhrases({
     ar: "5 خطوط • {key}",
     nl: "5 lijnen • {key}",
     sv: "5 linjer • {key}",
+    da: "5 linjer • {key}",
     no: "5 linjer • {key}",
     el: "5 γραμμές • {key}"
   },
@@ -8680,6 +9216,7 @@ registerColocatedPhrases({
     ar: "±2 خطان إضافيان • {key}",
     nl: "±2 hulplijntjes • {key}",
     sv: "±2 hjälplinjer • {key}",
+    da: "±2 hjælpelinjer • {key}",
     no: "±2 hjelpelinjer • {key}",
     el: "±2 βοηθητικές • {key}"
   },
@@ -8694,6 +9231,7 @@ registerColocatedPhrases({
     ar: "±3 خطوط إضافية • {key}",
     nl: "±3 hulplijntjes • {key}",
     sv: "±3 hjälplinjer • {key}",
+    da: "±3 hjælpelinjer • {key}",
     no: "±3 hjelpelinjer • {key}",
     el: "±3 βοηθητικές • {key}"
   },
@@ -8708,6 +9246,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: + علامة البيكار (♮)",
     nl: "Niveau 4: + Herstellingstekens (♮)",
     sv: "Nivå 4: + återställningstecken (♮)",
+    da: "Niveau 4: + opløsningstegn (♮)",
     no: "Nivå 4: + oppløsningstegn (♮)",
     el: "Επίπεδο 4: + αναιρέσεις (♮)"
   },
@@ -8722,6 +9261,7 @@ registerColocatedPhrases({
     ar: "السلم مع ♮ &amp; تحويلات إضافية",
     nl: "Toonsoort incl. ♮ &amp; extra voortekens",
     sv: "Tonart inkl. ♮ &amp; tillfälliga förtecken",
+    da: "Toneart inkl. ♮ &amp; ekstra fortegn",
     no: "Toneart inkl. ♮ &amp; ekstra fortegn",
     el: "Οπλισμός μαζί με ♮ και αλλοιώσεις"
   },
@@ -8736,6 +9276,7 @@ registerColocatedPhrases({
     ar: "سلالم سهلة (1–2 ♯/♭)",
     nl: "Eenvoudige toonsoorten (1–2 ♯/♭)",
     sv: "Lätta tonarter (1–2 ♯/♭)",
+    da: "Lette tonearter (1–2 ♯/♭)",
     no: "Lette tonearter (1–2 ♯/♭)",
     el: "Εύκολες τονικότητες (1–2 ♯/♭)"
   },
@@ -8750,6 +9291,7 @@ registerColocatedPhrases({
     ar: "G وD وF &amp; Bb كبير في بداية المدرج",
     nl: "G-, D-, F- &amp; Bes-majeur aan het begin van de balk",
     sv: "G-, D-, F- &amp; Bess-dur i början av systemet",
+    da: "G-, D-, F- &amp; b-dur først i systemet",
     no: "G-, D-, F- &amp; B-dur først i systemet",
     el: "Οπλισμοί Σολ, Ρε, Φα και Σι♭ μείζονας"
   },
@@ -8764,6 +9306,7 @@ registerColocatedPhrases({
     ar: "سلالم متوسطة (3–4 ♯/♭)",
     nl: "Gemiddelde toonsoorten (3–4 ♯/♭)",
     sv: "Medelsvåra tonarter (3–4 ♯/♭)",
+    da: "Middel tonearter (3–4 ♯/♭)",
     no: "Middels tonearter (3–4 ♯/♭)",
     el: "Μεσαίες τονικότητες (3–4 ♯/♭)"
   },
@@ -8778,6 +9321,7 @@ registerColocatedPhrases({
     ar: "A وE وEb &amp; Ab كبير بالتناوب",
     nl: "A-, E-, Es- &amp; As-majeur afwisselend",
     sv: "A-, E-, Ess- &amp; Ass-dur växelvis",
+    da: "A-, E-, Es- &amp; as-dur i veksling",
     no: "A-, E-, Ess- &amp; Ass-dur i veksling",
     el: "Λα, Μι, Μι♭ και Λα♭ μείζονα εναλλάξ"
   },
@@ -8792,6 +9336,7 @@ registerColocatedPhrases({
     ar: "دائرة الخامسات الكاملة حتى F♯/G♭",
     nl: "Volledige kwintencirkel t/m Fis/Ges",
     sv: "Hela kvintcirkeln upp till Fiss/Gess",
+    da: "Fuld kvintcirkel op til Fis/Ges",
     no: "Full kvintsirkel opp til Fiss/Gess",
     el: "Όλος ο κύκλος των πεμπτών έως Φα♯ / Σολ♭"
   },
@@ -8806,6 +9351,7 @@ registerColocatedPhrases({
     ar: "السلالم + علامة البيكار",
     nl: "Toonsoorten + herstellingstekens",
     sv: "Tonarter + återställningstecken",
+    da: "Tonearter + opløsningstegn",
     no: "Tonearter + oppløsningstegn",
     el: "Οπλισμοί + αναιρέσεις (♮)"
   },
@@ -8820,6 +9366,7 @@ registerColocatedPhrases({
     ar: "قراءة وهلية احترافية مع ♮ &amp; تحويلات عارضة",
     nl: "Bladlees-pro met ♮ &amp; toevallige voortekens",
     sv: "Notläsning för proffs med ♮ &amp; tillfälliga förtecken",
+    da: "Bladspil-professionel med ♮ &amp; vekslende fortegn",
     no: "Bladspill-proff med ♮ &amp; vekslende fortegn",
     el: "Πρώτη ανάγνωση για προχωρημένους με ♮ και αλλοιώσεις"
   },
@@ -8864,6 +9411,7 @@ registerColocatedPhrases({
     ar: "اقرأ جُملًا كاملة من 8 نغمات بسلم محدّد على المدرج وانتبه لعلامات التحويل أثناء القراءة الوهلية!",
     nl: "Lees volledige frasen van 8 noten met een opgegeven toonsoort op de notenbalk en let tijdens het spelen op de voortekens!",
     sv: "Läs fraser med 8 toner med fasta förtecken i notsystemet och kom ihåg korsen &amp; b-förtecknen när du spelar!",
+    da: "Læs hele 8-noters fraser med angivet toneart i nodesystemet og husk de faste fortegn fra bladet!",
     no: "Les hele 8-noters fraser med oppgitt toneart i notesystemet og husk de faste fortegnene fra bladet!",
     el: "Διάβασε φράσεις 8 νοτών με οπλισμό στο πεντάγραμμο και θυμήσου τις διέσεις και τις υφέσεις ενώ παίζεις!"
   },
@@ -8878,6 +9426,7 @@ registerColocatedPhrases({
     ar: "المفتاح &amp; المدى لهذا البدء المباشر:",
     nl: "Sleutel &amp; bereik voor deze snelstart:",
     sv: "Klav &amp; omfång för snabbstartskorten:",
+    da: "Nøgle &amp; omfang for denne hurtigstart:",
     no: "Nøkkel &amp; omfang for denne hurtigstarten:",
     el: "Κλειδί και έκταση για τις κάρτες γρήγορης έναρξης:"
   },
@@ -8891,6 +9440,7 @@ registerColocatedPhrases({
     tr: "Seviye 5 • Tonaliteli Deşifre (1–2 ♯/♭)",
     ar: "المستوى 5 • قراءة وهلية للسلالم (1–2 ♯/♭)",
     sv: "Nivå 5 • Notläsning i tonarter (1–2 ♯/♭)",
+    da: "Niveau 5 • Bladspil i tonearter (1–2 ♯/♭)",
     no: "Nivå 5 • Bladspill i tonearter (1–2 ♯/♭)",
     nl: "Niveau 5 • Bladlezen in toonsoorten (1–2 ♯/♭)",
     el: "Επίπεδο 5 • Πρώτη ανάγνωση με τονικότητες (1–2 ♯/♭)"
@@ -8905,6 +9455,7 @@ registerColocatedPhrases({
     tr: "Portede donanım işaretli Sol, Re, Fa ve Si♭ Majör (±2 ek çizgi)",
     ar: "G وD وF وBb كبير على المدرج (±2 خطان إضافيان) بدليل سلم محدّد",
     sv: "G-, D-, F- och Bess-dur i notsystemet (±2 hjälplinjer) med givna förtecken",
+    da: "G-, D-, F- & b-dur i nodesystemet (±2 hjælpelinjer) med faste fortegn",
     no: "G-, D-, F- & B-dur i notesystemet (±2 hjelpelinjer) med faste fortegn",
     nl: "G-, D-, F- & Bes-majeur op de notenbalk (±2 hulplijnen) met vaste voortekens",
     el: "Σολ, Ρε, Φα και Σι♭ μείζονα στο πεντάγραμμο (±2 βοηθητικές) με δοσμένο οπλισμό"
@@ -8919,6 +9470,7 @@ registerColocatedPhrases({
     tr: "Seviye 6 • Tüm Tonaliteler + ♮ (1–6 ♯/♭)",
     ar: "المستوى 6 • جميع السلالم + ♮ (1–6 ♯/♭)",
     sv: "Nivå 6 • Alla tonarter + ♮ (1–6 ♯/♭)",
+    da: "Niveau 6 • Alle tonearter + ♮ (1–6 ♯/♭)",
     no: "Nivå 6 • Alle tonearter + ♮ (1–6 ♯/♭)",
     nl: "Niveau 6 • Alle toonsoorten + ♮ (1–6 ♯/♭)",
     el: "Επίπεδο 6 • Όλες οι τονικότητες + ♮ (1–6 ♯/♭)"
@@ -8933,6 +9485,7 @@ registerColocatedPhrases({
     tr: "Natürel işareti (♮) dahil 12 donanımlı tonalitenin tamamı (±3 ek çizgi)",
     ar: "جميع السلالم الـ 12 ذات الأدلة (±3 خطوط إضافية) بما فيها علامة البيكار (♮)",
     sv: "Alla 12 tonarter med förtecken (±3 hjälplinjer) inklusive återställningstecken (♮)",
+    da: "Alle 12 tonearter med fortegn (±3 hjælpelinjer) inklusive opløsningstegn (♮)",
     no: "Alle 12 tonearter med fortegn (±3 hjelpelinjer) inkludert oppløsningstegn (♮)",
     nl: "Alle 12 toonsoorten met voortekens (±3 hulplijnen) inclusief herstellingstekens (♮)",
     el: "Και οι 12 τονικότητες με οπλισμό (±3 βοηθητικές), μαζί με αναιρέσεις (♮)"
@@ -8948,6 +9501,7 @@ registerColocatedPhrases({
     ar: "الضبط (الموالفة)",
     nl: "Stemming",
     sv: "Stämning",
+    da: "Stemning",
     no: "Stemming",
     el: "Κούρδισμα"
   },
@@ -8961,6 +9515,7 @@ registerColocatedPhrases({
     tr: "Otomatik",
     ar: "تلقائي",
     sv: "Automatiskt",
+    da: "Automatisk",
     no: "Automatisk",
     nl: "Automatisch",
     el: "Αυτόματα"
@@ -8976,6 +9531,7 @@ registerColocatedPhrases({
     ar: "جيتار",
     nl: "Gitaar",
     sv: "Gitarr",
+    da: "Guitar",
     no: "Gitar",
     el: "Κιθάρα"
   },
@@ -8989,6 +9545,7 @@ registerColocatedPhrases({
     tr: "Kontrbas",
     ar: "كونترباص",
     sv: "Kontrabas",
+    da: "Kontrabas",
     no: "Kontrabass",
     nl: "Contrabas",
     el: "Κοντραμπάσο"
@@ -9003,6 +9560,7 @@ registerColocatedPhrases({
     pl: "Śpiew",
     uk: "Вокал",
     sv: "Sång",
+    da: "Sang",
     no: "Sang",
     nl: "Zang",
     el: "Τραγούδι"
@@ -9017,6 +9575,7 @@ registerColocatedPhrases({
     tr: "Yarım ton pes",
     ar: "أخفض بنصف نغمة",
     sv: "Halvton ner",
+    da: "Halvtone ned",
     no: "Halvtone ned",
     nl: "Halve toon lager",
     el: "Ένα ημιτόνιο κάτω"
@@ -9031,6 +9590,7 @@ registerColocatedPhrases({
     tr: "Orkestra",
     ar: "أوركسترا",
     sv: "Orkester",
+    da: "Orkester",
     no: "Orkester",
     nl: "Orkest",
     el: "Ορχήστρα"
@@ -9046,6 +9606,7 @@ registerColocatedPhrases({
     ar: "شافل (Shuffle)",
     nl: "Shuffle",
     sv: "Shuffle",
+    da: "Shuffle",
     no: "Shuffle",
     el: "Shuffle"
   },
@@ -9059,6 +9620,7 @@ registerColocatedPhrases({
     tr: "{n}. Derece",
     ar: "المستوى {n}",
     sv: "Steg {n}",
+    da: "{n}. trin",
     no: "{n}. trinn",
     nl: "{n}e trap",
     el: "{n}η βαθμίδα"
@@ -9074,6 +9636,7 @@ registerColocatedPhrases({
     ar: "الغناء مع التمرين",
     nl: "Meezingen",
     sv: "Sjung med",
+    da: "Syng med",
     no: "Syng med",
     el: "Τραγούδα μαζί"
   },
@@ -9088,6 +9651,7 @@ registerColocatedPhrases({
     ar: "إغلاق",
     nl: "Sluiten",
     sv: "Stäng",
+    da: "Luk",
     no: "Lukk",
     el: "Κλείσιμο"
   },
@@ -9122,6 +9686,7 @@ registerColocatedPhrases({
     ar: "الإيقاع: النقر من النوتة",
     nl: "Ritme: Van blad tikken",
     sv: "Rytm: Tryck från noter",
+    da: "Rytme: Klap fra noder",
     no: "Rytme: Klapp fra noter",
     el: "Ρυθμός: Χτύπημα από τις νότες"
   },
@@ -9136,6 +9701,7 @@ registerColocatedPhrases({
     ar: "النقر من النوتة",
     nl: "Van blad tikken",
     sv: "Tryck från noter",
+    da: "Klap fra noder",
     no: "Klapp fra noter",
     el: "Χτύπημα από τις νότες"
   },
@@ -9150,6 +9716,7 @@ registerColocatedPhrases({
     ar: "المدرج المزدوج",
     nl: "Dubbele notenbalk",
     sv: "Dubbelsystem",
+    da: "Dobbeltsystem",
     no: "Dobbeltsystem",
     el: "Διπλό πεντάγραμμο"
   },
@@ -9164,6 +9731,7 @@ registerColocatedPhrases({
     ar: "قراءة التآلفات",
     nl: "Akkoorden lezen",
     sv: "Läsa ackord",
+    da: "Læse akkorder",
     no: "Lese akkorder",
     el: "Ανάγνωση συγχορδιών"
   },
@@ -9178,6 +9746,7 @@ registerColocatedPhrases({
     ar: "نقر الإيقاع من النوتة",
     nl: "Ritmes van blad tikken",
     sv: "Tryck rytmer direkt från noter",
+    da: "Tryk rytmer fra bladet",
     no: "Trykk rytmer fra bladet",
     el: "Χτύπημα ρυθμού από τις νότες"
   },
@@ -9192,6 +9761,7 @@ registerColocatedPhrases({
     ar: "يظهر الإيقاع على المدرج الموسيقي – دون عزف مسبق. بعد مازورة عدّ تمهيدي تنقره مع المترونوم على اللوحة.",
     nl: "Het ritme staat op de notenbalk – zonder voorspelen. Na 1 maat aftellen tik je het mee met de metronoom op de pad.",
     sv: "Rytmen står i noterna – utan förlaga. Efter en inräkningstakt trycker du den på plattan tillsammans med metronomen.",
+    da: "Rytmen står i nodesystemet – uden afspilning. Efter 1 takt optælling trykker du den på feltet til metronomen.",
     no: "Rytmen står i notesystemet – uten avspilling. Etter 1 takt opptelling trykker du den på paden til metronomen.",
     el: "Ο ρυθμός είναι γραμμένος στο πεντάγραμμο, χωρίς επίδειξη. Μετά από 1 μέτρο προμέτρημα, χτύπα τον στην επιφάνεια μαζί με τον μετρονόμο."
   },
@@ -9206,6 +9776,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: سوداء &amp; سكتات",
     nl: "Niveau 1: Kwarten &amp; rusten",
     sv: "Nivå 1: Fjärdedelar &amp; pauser",
+    da: "Niveau 1: Fjerdedele &amp; pauser",
     no: "Nivå 1: Fjerdedeler &amp; pauser",
     el: "Επίπεδο 1: Τέταρτα και παύσεις"
   },
@@ -9220,6 +9791,7 @@ registerColocatedPhrases({
     ar: "قراءة وهلية في وزن 4/4",
     nl: "Van blad in 4/4-maat",
     sv: "Från bladet i 4/4-takt",
+    da: "Fra bladet i 4/4-takt",
     no: "Fra bladet i 4/4-takt",
     el: "Πρώτη ανάγνωση σε μέτρο 4/4"
   },
@@ -9234,6 +9806,7 @@ registerColocatedPhrases({
     ar: "أزواج ذوات السن في 4/4 &amp; 3/4",
     nl: "Achtstenparen in 4/4 &amp; 3/4",
     sv: "Åttondelspar i 4/4 &amp; 3/4",
+    da: "Ottendedelspar i 4/4 &amp; 3/4",
     no: "Åttendedelspar i 4/4 &amp; 3/4",
     el: "Ζευγάρια ογδόων σε 4/4 και 3/4"
   },
@@ -9248,6 +9821,7 @@ registerColocatedPhrases({
     ar: "قراءة ونقر الـ Offbeats &amp; الثلاثيات",
     nl: "Offbeats &amp; triolen lezen en tikken",
     sv: "Läs och tryck offbeat &amp; trioler",
+    da: "Læs og tryk efterslag &amp; trioler",
     no: "Les og trykk etterslag &amp; trioler",
     el: "Διάβασε και χτύπα off-beat και τρίηχα"
   },
@@ -9262,6 +9836,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: دون مترونوم",
     nl: "Niveau 4: Zonder metronoom",
     sv: "Nivå 4: Utan metronom",
+    da: "Niveau 4: Uden metronom",
     no: "Nivå 4: Uten metronom",
     el: "Επίπεδο 4: Χωρίς μετρονόμο"
   },
@@ -9276,6 +9851,7 @@ registerColocatedPhrases({
     ar: "بعد العدّ التمهيدي تحافظ على سرعة الإيقاع وحدك",
     nl: "Na het aftellen houd je zelf het tempo vast",
     sv: "Efter inräkningen håller du tempot själv",
+    da: "Efter optællingen holder du tempoet selv",
     no: "Etter opptellingen holder du tempoet selv",
     el: "Μετά το προμέτρημα κρατάς μόνος ή μόνη τον χρόνο"
   },
@@ -9290,6 +9866,7 @@ registerColocatedPhrases({
     ar: "المدرج المزدوج (مفتاح صول &amp; مفتاح فا)",
     nl: "Dubbele notenbalk (viool- &amp; bassleutel)",
     sv: "Dubbelsystem (G- &amp; basklav)",
+    da: "Dobbeltsystem (violin- &amp; F-nøgle)",
     no: "Dobbeltsystem (fiolin- &amp; bassnøkkel)",
     el: "Διπλό πεντάγραμμο (κλειδί του σολ και του φα)"
   },
@@ -9324,6 +9901,7 @@ registerColocatedPhrases({
     ar: "عدة نغمات متراكبة: اقرأ النغمة الأساسية وبنية التآلف على المدرج واختر رمز التآلف المناسب (مثل E أو Em أو E7 أو Esus4).",
     nl: "Meerdere noten boven elkaar: lees grondtoon en akkoordopbouw op de notenbalk en kies het juiste akkoordsymbool (bijv. E, Em, E7, Esus4).",
     sv: "Staplade noter: läs av grundton och ackorduppbyggnad i notsystemet och välj rätt ackordsymbol (t.ex. E, Em, E7, Esus4).",
+    da: "Flere noder over hinanden: Læs grundtone og akkordopbygning i nodesystemet og vælg passende akkordsymbol (f.eks. E, Em, E7, Esus4).",
     no: "Flere noter over hverandre: Les grunntone og akkordoppbygging i notesystemet og velg passende akkordsymbol (f.eks. E, Em, E7, Esus4).",
     el: "Στοιβαγμένες νότες: διάβασε στο πεντάγραμμο τη θεμέλιο και τη δομή και διάλεξε το σωστό σύμβολο συγχορδίας (π.χ. E, Em, E7, Esus4)."
   },
@@ -9338,6 +9916,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: تآلفات ثلاثية (مفتاح صول)",
     nl: "Niveau 1: Drieklanken (viool)",
     sv: "Nivå 1: Treklanger (G-klav)",
+    da: "Niveau 1: Treklange (G-nøgle)",
     no: "Nivå 1: Treklanger (G-nøkkel)",
     el: "Επίπεδο 1: Τρίφωνες (κλειδί του σολ)"
   },
@@ -9352,6 +9931,7 @@ registerColocatedPhrases({
     ar: "كبير، صغير، ناقص، زائد وSus",
     nl: "Majeur, mineur, verminderd, overmatig & sus",
     sv: "Dur, moll, förminskat, överstigande och sus",
+    da: "Dur, mol, formindsket, forstørret & sus",
     no: "Dur, moll, forminsket, forstørret & sus",
     el: "Μείζονα, ελάσσονα, ελαττωμένη, αυξημένη και sus (ευθεία κατάσταση)"
   },
@@ -9376,6 +9956,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: تآلفات ثلاثية (مفتاح فا)",
     nl: "Niveau 2: Drieklanken (bas)",
     sv: "Nivå 2: Treklanger (basklav)",
+    da: "Niveau 2: Treklange (bas)",
     no: "Nivå 2: Treklanger (bass)",
     el: "Επίπεδο 2: Τρίφωνες (κλειδί του φα)"
   },
@@ -9390,6 +9971,7 @@ registerColocatedPhrases({
     ar: "جميع الأنواع الأساسية في مفتاح فا",
     nl: "Alle basistypen in de bassleutel",
     sv: "Alla grundtyper i basklav",
+    da: "Alle grundtyper i F-nøgle",
     no: "Alle grunntyper i bassnøkkel",
     el: "Όλα τα βασικά είδη στο κλειδί του φα"
   },
@@ -9414,6 +9996,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: الانقلابات",
     nl: "Niveau 3: Omkeringen",
     sv: "Nivå 3: Omvändningar",
+    da: "Niveau 3: Omvendinger",
     no: "Nivå 3: Omvendinger",
     el: "Επίπεδο 3: Αναστροφές"
   },
@@ -9428,6 +10011,7 @@ registerColocatedPhrases({
     ar: "تآلفات ثلاثية وSus في جميع الأوضاع، كلا المفتاحين",
     nl: "Drieklanken & sus in alle omkeringen, beide sleutels",
     sv: "Treklanger och sus i alla omvändningar, båda klaverna",
+    da: "Treklange & sus i alle beliggenheder, begge nøgler",
     no: "Treklanger & sus i alle leier, begge nøkler",
     el: "Τρίφωνες και sus σε όλες τις αναστροφές, και στα δύο κλειδιά"
   },
@@ -9452,6 +10036,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: جميع الأنواع والتآلفات السباعية",
     nl: "Niveau 4: Alle typen & septiemakkoorden",
     sv: "Nivå 4: Alla typer och septimackord",
+    da: "Niveau 4: Alle typer & septimakkorder",
     no: "Nivå 4: Alle typer & septimakkorder",
     el: "Επίπεδο 4: Όλα τα είδη και εβδόμες"
   },
@@ -9466,6 +10051,7 @@ registerColocatedPhrases({
     ar: "E وEm وE7 وEmaj7 وEsus4 وغيرها مع الانقلابات",
     nl: "E, Em, E7, Emaj7, Esus4 e.v.a. incl. omkeringen",
     sv: "E, Em, E7, Emaj7, Esus4 m.fl. + omvändningar",
+    da: "E, Em, E7, Emaj7, Esus4 m.m. inkl. omvendinger",
     no: "E, Em, E7, Emaj7, Esus4 m.m. inkl. omvendinger",
     el: "E, Em, E7, Emaj7, Esus4 και άλλα + αναστροφές"
   },
@@ -9530,6 +10116,7 @@ registerColocatedPhrases({
     ar: "صغير",
     nl: "Mineur",
     sv: "Moll",
+    da: "Mol",
     no: "Moll",
     el: "Ελάσσονα"
   },
@@ -9544,6 +10131,7 @@ registerColocatedPhrases({
     ar: "i وiv وV وVI",
     nl: "i, iv, V en VI",
     sv: "i, iv, V och VI",
+    da: "i, iv, V og VI",
     no: "i, iv, V og VI",
     el: "i, iv, V και VI"
   },
@@ -9558,6 +10146,7 @@ registerColocatedPhrases({
     ar: "جميع الدرجات السلمية بما فيها v وV",
     nl: "Alle diatonische trappen incl. v en V",
     sv: "Alla skalegna steg inkl. v och V",
+    da: "Alle toneartsegne trin inkl. v og V",
     no: "Alle toneartsegne trinn inkl. v og V",
     el: "Όλες οι διατονικές βαθμίδες μαζί με v και V"
   },
@@ -9572,6 +10161,7 @@ registerColocatedPhrases({
     ar: "مع V7 وV/V والنابولي",
     nl: "Met V7, V/V & Napolitaan",
     sv: "Med V7, V/V och neapolitanskt ackord",
+    da: "Med V7, V/V & neapolitaner",
     no: "Med V7, V/V & neapolitaner",
     el: "Με V7, V/V και ναπολιτάνικη"
   },
@@ -9586,6 +10176,7 @@ registerColocatedPhrases({
     ar: "ii–V الصغير واستبدال الترايتون",
     nl: "Mineur ii–V & tritonussubstitutie",
     sv: "ii–V i moll och tritonussubstitution",
+    da: "Mol-ii–V & tritonussubstitution",
     no: "Moll-ii–V & tritonussubstitusjon",
     el: "ii–V σε ελάσσονα και αντικατάσταση τριτόνου"
   },
@@ -9600,6 +10191,7 @@ registerColocatedPhrases({
     ar: "التمارين نفسها في السلالم الصغيرة: استمع إلى ثلاث موازير سياقية وحدّد الدرجة الرابعة المطلوبة",
     nl: "Dezelfde oefeningen in mineurtoonsoorten: luister naar drie maten context en bepaal het akkoord in maat 4",
     sv: "Samma övningar i molltonarter: lyssna på tre takters sammanhang och känn igen ackordet i takt 4",
+    da: "De samme øvelser i moltonearter: hør tre takter kontekst og bestem akkorden i takt 4",
     no: "De samme øvelsene i molltonearter: hør tre takter kontekst og bestem akkorden i takt 4",
     el: "Οι ίδιες ασκήσεις σε ελάσσονα: άκου τρία μέτρα ως πλαίσιο και αναγνώρισε τη συγχορδία στο μέτρο 4"
   },
@@ -9614,6 +10206,7 @@ registerColocatedPhrases({
     ar: "قفلات الصغير • مازورة عشوائية",
     nl: "Mineurcadensen • Willekeurige maat",
     sv: "Mollkadenser • Slumpad takt",
+    da: "Molkadencer • Tilfældig takt",
     no: "Mollkadenser • Tilfeldig takt",
     el: "Πτώσεις σε ελάσσονα • Τυχαίο μέτρο"
   },
@@ -9628,6 +10221,7 @@ registerColocatedPhrases({
     ar: "تظهر درجة الصغير المفقودة في موضع عشوائي (المازورة 1–4)",
     nl: "Het ontbrekende mineurakkoord staat op een willekeurige plek (maat 1–4)",
     sv: "Mollackordet som saknas ligger på slumpad plats (takt 1–4)",
+    da: "Den manglende molakkord står på et tilfældig sted (takt 1–4)",
     no: "Den manglende mollakkorden står på et tilfeldig sted (takt 1–4)",
     el: "Η συγχορδία που λείπει στην ελάσσονα εμφανίζεται σε τυχαία θέση (μέτρα 1–4)"
   },
@@ -9642,6 +10236,7 @@ registerColocatedPhrases({
     ar: "القفلات (الصغير)",
     nl: "Cadensen (mineur)",
     sv: "Kadenser (moll)",
+    da: "Kadencer (mol)",
     no: "Kadenser (moll)",
     el: "Πτώσεις (ελάσσονα)"
   },
@@ -9655,6 +10250,7 @@ registerColocatedPhrases({
     tr: "Minör • Temel İşlevler",
     ar: "الصغير • الوظائف الأساسية",
     sv: "Moll • Grundfunktioner",
+    da: "Mol • Hovedfunktioner",
     no: "Moll • Hovedfunksjoner",
     nl: "Mineur • Hoofdfuncties",
     el: "Ελάσσονα • Βασικές λειτουργίες"
@@ -9669,6 +10265,7 @@ registerColocatedPhrases({
     tr: "Minör • Genişletilmiş Diyatonik",
     ar: "الصغير • دياتوني موسّع",
     sv: "Moll • Utökad diatonik",
+    da: "Mol • Udvidet diatonik",
     no: "Moll • Utvidet diatonikk",
     nl: "Mineur • Uitgebreide diatoniek",
     el: "Ελάσσονα • Διευρυμένη διατονική αρμονία"
@@ -9683,6 +10280,7 @@ registerColocatedPhrases({
     tr: "Minör • V7, V/V ve Napoliten",
     ar: "الصغير • V7 وV/V والنابولي",
     sv: "Moll • V7, V/V och neapolitanskt ackord",
+    da: "Mol • V7, V/V & neapolitaner",
     no: "Moll • V7, V/V & neapolitaner",
     nl: "Mineur • V7, V/V & Napolitaan",
     el: "Ελάσσονα • V7, V/V και ναπολιτάνικη"
@@ -9697,6 +10295,7 @@ registerColocatedPhrases({
     tr: "Minör • Usta Armoni",
     ar: "الصغير • هارمونيا متقدّمة",
     sv: "Moll • Mästarharmonik",
+    da: "Mol • Mesterharmonik",
     no: "Moll • Mesterharmonikk",
     nl: "Mineur • Meesterharmonie",
     el: "Ελάσσονα • Αρμονία για δεξιοτέχνες"
@@ -9711,6 +10310,7 @@ registerColocatedPhrases({
     tr: "Do Minörde sabit hedef konumda (4. ölçü) i, iv, V ve VI",
     ar: "i وiv وV وVI في موضع هدف ثابت (المازورة 4) في c صغير",
     sv: "i, iv, V och VI på fast målposition (takt 4) i c-moll",
+    da: "i, iv, V & VI på fast plads (takt 4) i c-mol",
     no: "i, iv, V & VI på fast plass (takt 4) i c-moll",
     nl: "i, iv, V & VI op een vaste plek (maat 4) in c-mineur",
     el: "i, iv, V και VI σε σταθερή θέση (μέτρο 4) σε Ντο ελάσσονα"
@@ -9725,6 +10325,7 @@ registerColocatedPhrases({
     tr: "Kolay tonalitelerde v ve V dahil gamın tüm minör dereceleri",
     ar: "جميع درجات الصغير السلمية بما فيها v وV في سلالم سهلة",
     sv: "Alla skalegna mollsteg inkl. v och V i lätta tonarter",
+    da: "Alle skalaegne moltrin inkl. v & V i lette tonearter",
     no: "Alle skalaegne molltrinn inkl. v & V i lette tonearter",
     nl: "Alle diatonische mineurtrappen incl. v & V in makkelijke toonsoorten",
     el: "Όλες οι διατονικές βαθμίδες της ελάσσονας μαζί με v και V σε εύκολες τονικότητες"
@@ -9739,6 +10340,7 @@ registerColocatedPhrases({
     tr: "Değişen hedef ölçüyle (1–4) V7, V/V ve N6 dahil 8 derece",
     ar: "8 درجات تشمل V7 وV/V وN6 مع مازورة هدف متغيّرة (1–4)",
     sv: "8 steg inkl. V7, V/V och N6 med växlande måltakt (1–4)",
+    da: "8 trin inkl. V7, V/V & N6 med skiftende måltakt (1–4)",
     no: "8 trinn inkl. V7, V/V & N6 med skiftende måltakt (1–4)",
     nl: "8 trappen incl. V7, V/V & N6 met wisselende doelmaat (1–4)",
     el: "8 βαθμίδες μαζί με V7, V/V και N6, με εναλλαγή μέτρου-στόχου (1–4)"
@@ -9753,6 +10355,7 @@ registerColocatedPhrases({
     tr: "Minör ii–V (iiø7), ♭II7, rastgele ölçü ve tüm 12 tonalite",
     ar: "ii–V الصغير (iiø7)، ⁦♭II7⁩، مازورة عشوائية وجميع السلالم الـ 12",
     sv: "ii–V i moll (iiø7), ♭II7, slumpad takt och alla 12 tonarter",
+    da: "Mol-ii–V (iiø7), ♭II7, tilfældig takt & alle 12 tonearter",
     no: "Moll-ii–V (iiø7), ♭II7, tilfeldig takt & alle 12 tonearter",
     nl: "Mineur-ii–V (iiø7), ♭II7, willekeurige maat & alle 12 toonsoorten",
     el: "ii–V σε ελάσσονα (iiø7), ♭II7, τυχαίο μέτρο και οι 12 τονικότητες"
@@ -9768,6 +10371,7 @@ registerColocatedPhrases({
     ar: "المسافات فوق بساط النغمة الأساسية",
     nl: "Intervallen boven grondtoon-pad",
     sv: "Intervall över grundtonsmatta",
+    da: "Intervaller over bordun",
     no: "Intervaller over grunntoneflate",
     el: "Διαστήματα πάνω από χαλί θεμέλιου"
   },
@@ -9782,6 +10386,7 @@ registerColocatedPhrases({
     ar: "بساط النغمة الأساسية",
     nl: "Grondtoon-pad",
     sv: "Grundtonsmatta",
+    da: "Bordun",
     no: "Grunntoneflate",
     el: "Χαλί θεμέλιου"
   },
@@ -9796,6 +10401,7 @@ registerColocatedPhrases({
     ar: "يحافظ بساط وتري دافئ على النغمة الأساسية – وبعد لحظة قصيرة تُعزف نغمة المسافة المطلوبة على البيانو فوقه",
     nl: "Een warme strijkersklank houdt de grondtoon aan — na een korte pauze speelt de piano de gezochte intervaltoon erboven",
     sv: "En varm stråkmatta håller grundtonen. Efter en kort stund spelar pianot intervalltonen ovanför",
+    da: "Strygerne holder grundtonen. Lyt til klavertonen, og find intervallet mellem de to toner.",
     no: "En varm strykerflate holder grunntonen – etter en kort forsinkelse klinger den søkte intervalltonen på piano over",
     el: "Ένα ζεστό χαλί εγχόρδων κρατά τη θεμέλιο. Λίγο μετά, το πιάνο παίζει από πάνω τη νότα του διαστήματος"
   },
@@ -9820,6 +10426,7 @@ registerColocatedPhrases({
     ar: "المسافات (بساط النغمة الأساسية)",
     nl: "Intervallen (Grondtoon-pad)",
     sv: "Intervall (grundtonsmatta)",
+    da: "Intervaller (bordun)",
     no: "Intervaller (grunntone-flate)",
     el: "Διαστήματα (χαλί θεμέλιου)"
   },
@@ -9834,6 +10441,7 @@ registerColocatedPhrases({
     ar: "الأدوات",
     nl: "Hulpmiddelen",
     sv: "Verktyg",
+    da: "Værktøjer",
     no: "Verktøy",
     el: "Εργαλεία"
   },
@@ -9848,6 +10456,7 @@ registerColocatedPhrases({
     ar: "التمرين والضبط، الآلات، أدوات النظرية",
     nl: "Oefenen & stemmen, instrumenten, theoriehulpen",
     sv: "Öva och stämma, instrument, teorihjälp",
+    da: "Øvning & stemning, instrumenter, teorihjælpere",
     no: "Øving & stemming, instrumenter, teorihjelpere",
     el: "Εξάσκηση και κούρδισμα, όργανα, βοηθοί θεωρίας"
   },
@@ -9862,6 +10471,7 @@ registerColocatedPhrases({
     ar: "الموالِف",
     nl: "Stemapparaat",
     sv: "Stämapparat",
+    da: "Tuner",
     no: "Stemmeapparat",
     el: "Κουρδιστήρι"
   },
@@ -9876,6 +10486,7 @@ registerColocatedPhrases({
     ar: "جهاز الموالفة ومؤشّر طبقة الصوت",
     nl: "Chromatisch stemapparaat & toonhoogtemeter",
     sv: "Stämapparat och tonhöjdsvisning",
+    da: "Tuner & tonehøjdeviser",
     no: "Stemmeapparat & tonehøydeviser",
     el: "Χρωματικό κουρδιστήρι και ένδειξη ύψους"
   },
@@ -9890,6 +10501,7 @@ registerColocatedPhrases({
     ar: "العزف الحر",
     nl: "Vrij spelen",
     sv: "Fritt spel",
+    da: "Frit spil",
     no: "Fritt spill",
     el: "Ελεύθερο παίξιμο"
   },
@@ -9904,6 +10516,7 @@ registerColocatedPhrases({
     ar: "تجربة حرة بلوحة المفاتيح والأصوات",
     nl: "Vrij uitproberen met klavier & klanken",
     sv: "Testa fritt med klaviatur och klanger",
+    da: "Prøv dig frit frem med klaviatur & klange",
     no: "Prøv deg fritt frem med klaviatur & klanger",
     el: "Εξερεύνησε ελεύθερα νότες και ήχους"
   },
@@ -9938,6 +10551,7 @@ registerColocatedPhrases({
     ar: "نغمة مفردة",
     nl: "Losse noot",
     sv: "Enskild ton",
+    da: "Enkelttone",
     no: "Enkelttone",
     el: "Μεμονωμένη νότα"
   },
@@ -9952,6 +10566,7 @@ registerColocatedPhrases({
     ar: "رقبة الجيتار",
     nl: "Gitaartoets",
     sv: "Greppbräda",
+    da: "Gribebræt",
     no: "Gripebrett",
     el: "Ταστιέρα"
   },
@@ -9966,6 +10581,7 @@ registerColocatedPhrases({
     ar: "تآلفات الجيتار، البحث العكسي والسلالم",
     nl: "Gitaarakkoorden, omgekeerd zoeken & toonladders",
     sv: "Gitarrackord, omvänd sökning och skalor",
+    da: "Guitarakkorder, omvendt akkordsøgning & skalaer",
     no: "Gitarakkorder, omvendt akkordsøk & skalaer",
     el: "Συγχορδίες κιθάρας, αντίστροφη αναζήτηση και κλίμακες"
   },
@@ -9980,6 +10596,7 @@ registerColocatedPhrases({
     ar: "▶ ضرب الأوتار",
     nl: "▶ Aanslaan",
     sv: "▶ Slå an",
+    da: "▶ Slå an",
     no: "▶ Slå an",
     el: "▶ Χτύπημα"
   },
@@ -9994,6 +10611,7 @@ registerColocatedPhrases({
     ar: "↗ نقر الأوتار",
     nl: "↗ Tokkelen",
     sv: "↗ Knäpp",
+    da: "↗ Pluk",
     no: "↗ Plukk",
     el: "↗ Τσίμπημα"
   },
@@ -10020,6 +10638,7 @@ registerColocatedPhrases({
     ar: "دوري",
     nl: "Dorisch",
     sv: "Dorisk",
+    da: "Dorisk",
     no: "Dorisk",
     el: "Δώριος"
   },
@@ -10034,6 +10653,7 @@ registerColocatedPhrases({
     ar: "ميكسوليدي",
     nl: "Mixolydisch",
     sv: "Mixolydisk",
+    da: "Mixolydisk",
     no: "Miksolydisk",
     el: "Μιξολύδιος"
   },
@@ -10048,6 +10668,7 @@ registerColocatedPhrases({
     ar: "ليدي",
     nl: "Lydisch",
     sv: "Lydisk",
+    da: "Lydisk",
     no: "Lydisk",
     el: "Λύδιος"
   },
@@ -10062,6 +10683,7 @@ registerColocatedPhrases({
     ar: "فريجي",
     nl: "Frygisch",
     sv: "Frygisk",
+    da: "Frygisk",
     no: "Frygisk",
     el: "Φρύγιος"
   },
@@ -10076,6 +10698,7 @@ registerColocatedPhrases({
     ar: "لوكري",
     nl: "Lokrisch",
     sv: "Lokrisk",
+    da: "Lokrisk",
     no: "Lokrisk",
     el: "Λόκριος"
   },
@@ -10090,6 +10713,7 @@ registerColocatedPhrases({
     ar: "الوتريات",
     nl: "Strijkers",
     sv: "Stråkar",
+    da: "Strygere",
     no: "Strykere",
     el: "Έγχορδα"
   },
@@ -10104,6 +10728,7 @@ registerColocatedPhrases({
     ar: "النفخيات",
     nl: "Koperblazers",
     sv: "Blås",
+    da: "Blæsere",
     no: "Blåsere",
     el: "Πνευστά"
   },
@@ -10142,6 +10767,7 @@ registerColocatedPhrases({
     ar: "تلقائي ({ms} مللي ثانية)",
     nl: "Automatisch ({ms} ms)",
     sv: "Automatisk ({ms} ms)",
+    da: "Automatisk ({ms} ms)",
     no: "Automatisk ({ms} ms)",
     el: "Αυτόματα ({ms} ms)"
   },
@@ -10156,6 +10782,7 @@ registerColocatedPhrases({
     ar: "تمت المعايرة: {ms} مللي ثانية",
     nl: "Gekalibreerd: {ms} ms",
     sv: "Kalibrerat: {ms} ms",
+    da: "Kalibreret: {ms} ms",
     no: "Kalibrert: {ms} ms",
     el: "Μετρημένο: {ms} ms"
   },
@@ -10170,6 +10797,7 @@ registerColocatedPhrases({
     ar: "تم القياس: {ms} مللي ثانية – تم الحفظ.",
     nl: "Gemeten: {ms} ms – opgeslagen.",
     sv: "Uppmätt: {ms} ms – sparat.",
+    da: "Målt: {ms} ms – gemt.",
     no: "Målt: {ms} ms – lagret.",
     el: "Μετρήθηκε: {ms} ms, αποθηκεύτηκε."
   },
@@ -10184,6 +10812,7 @@ registerColocatedPhrases({
     ar: "نقرات قليلة جدًا أو غير منتظمة – يُرجى المحاولة مرة أخرى.",
     nl: "Te weinig of te onregelmatige tikken – probeer het opnieuw.",
     sv: "För få eller för ojämna tryck – försök igen.",
+    da: "For få eller for ujævne tryk – prøv igen.",
     no: "For få eller for ujevne trykk – prøv på nytt.",
     el: "Πολύ λίγα ή πολύ άνισα χτυπήματα. Δοκίμασε ξανά."
   },
@@ -10198,6 +10827,7 @@ registerColocatedPhrases({
     ar: "{n} من {total} نقرات",
     nl: "{n} van {total} tikken",
     sv: "{n} av {total} tryck",
+    da: "{n} af {total} tryk",
     no: "{n} av {total} trykk",
     el: "{n} από {total} χτυπήματα"
   },
@@ -10212,6 +10842,7 @@ registerColocatedPhrases({
     ar: "جارٍ التحضير …",
     nl: "Voorbereiden …",
     sv: "Förbereder …",
+    da: "Forbereder …",
     no: "Forbereder …",
     el: "Προετοιμασία …"
   },
@@ -10226,6 +10857,7 @@ registerColocatedPhrases({
     ar: "استمع إلى العدّ التمهيدي، ثم انقر مع إيقاع النقرات.",
     nl: "Luister naar het aftellen en tik daarna mee op de klikken.",
     sv: "Lyssna på inräkningen och tryck sedan med i klicken.",
+    da: "Lyt til optællingen, og tryk derefter i takt med klikkene.",
     no: "Lytt til opptellingen, og trykk deretter i takt med klikkene.",
     el: "Άκου το προμέτρημα και μετά χτύπα μαζί με τα κλικ."
   }
@@ -10236,18 +10868,21 @@ registerColocatedPhrases({
     fr: "Annuler", es: "Deshacer", it: "Annulla", pl: "Cofnij",
     uk: "Скасувати", ur: "واپس کریں", tr: "Geri al", ar: "تراجع",
     nl: "Ongedaan maken", sv: "Ångra",
+    da: "Angre",
     no: "Angre", el: "Αναίρεση"
   },
   "Mix „{name}“ gelöscht.": {
     fr: "Mix « {name} » supprimé.", es: "Mezcla «{name}» eliminada.", it: "Mix «{name}» eliminato.", pl: "Usunięto miks „{name}”.",
     uk: "Мікс «{name}» видалено.", ur: "مکس „{name}“ حذف ہو گیا۔", tr: "“{name}” karması silindi.", ar: "تم حذف المزيج «{name}».",
     nl: "Mix “{name}” verwijderd.", sv: "Mixen ”{name}” har raderats.",
+    da: "Mixet »{name}« slettet.",
     no: "Miksen «{name}» slettet.", el: "Το μιξ «{name}» διαγράφηκε."
   },
   "Theme „{name}“ gelöscht.": {
     fr: "Thème « {name} » supprimé.", es: "Tema «{name}» eliminado.", it: "Tema «{name}» eliminato.", pl: "Usunięto motyw „{name}”.",
     uk: "Тему «{name}» видалено.", ur: "تھیم „{name}“ حذف ہو گئی۔", tr: "“{name}” teması silindi.", ar: "تم حذف السمة «{name}».",
     nl: "Thema “{name}” verwijderd.", sv: "Temat ”{name}” har raderats.",
+    da: "Temaet »{name}« slettet.",
     no: "Temaet «{name}» slettet.", el: "Το θέμα «{name}» διαγράφηκε."
   },
   "Prüfung wiederhergestellt (Frage {n}/{total}) – tippe auf Abspielen.": {
@@ -10261,6 +10896,7 @@ registerColocatedPhrases({
     ar: "تمت استعادة الاختبار (سؤال {n}/{total}) — انقر على تشغيل.",
     nl: "Examen hersteld (vraag {n}/{total}) – tik op Afspelen.",
     sv: "Provet har återställts (fråga {n}/{total}) – tryck på Spela.",
+    da: "Prøve gendannet (spørgsmål {n}/{total}) – tryk på Afspil.",
     no: "Prøve gjenopprettet (spørsmål {n}/{total}) – trykk på Spill av.",
     el: "Η εξέταση επανήλθε (ερώτηση {n}/{total}). Πάτησε αναπαραγωγή."
   },
@@ -10268,96 +10904,112 @@ registerColocatedPhrases({
     fr: "Partager en devoir", es: "Compartir como tarea", it: "Condividi come compito", pl: "Udostępnij jako zadanie domowe",
     uk: "Поділитися як домашнім завданням", ur: "ہوم ورک کے طور پر شیئر کریں", tr: "Ödev olarak paylaş", ar: "مشاركة كواجب منزلي",
     nl: "Delen als huiswerk", sv: "Dela som läxa",
+    da: "Del som lektie",
     no: "Del som lekse", el: "Κοινοποίηση ως εργασία"
   },
   "Übung teilen": {
     fr: "Partager l’exercice", es: "Compartir ejercicio", it: "Condividi esercizio", pl: "Udostępnij ćwiczenie",
     uk: "Поділитися вправою", ur: "مشق شیئر کریں", tr: "Alıştırmayı paylaş", ar: "مشاركة التمرين",
     nl: "Oefening delen", sv: "Dela övning",
+    da: "Del øvelse",
     no: "Del øvelse", el: "Κοινοποίηση άσκησης"
   },
   "Intervalle • Eigene Auswahl": {
     fr: "Intervalles • Sélection libre", es: "Intervalos • Selección propia", it: "Intervalli • Selezione libera", pl: "Interwały • Własny wybór",
     uk: "Інтервали • Власний вибір", ur: "وقفے • ذاتی انتخاب", tr: "Aralıklar • Özel seçim", ar: "المسافات • اختيار مخصص",
     nl: "Intervallen • Eigen selectie", sv: "Intervall • Eget urval",
+    da: "Intervaller • Eget udvalg",
     no: "Intervaller • Eget utvalg", el: "Διαστήματα • Δική σου επιλογή"
   },
   "{n} Intervalle": {
     fr: "{n} intervalles", es: "{n} intervalos", it: "{n} intervalli", pl: "{n} interwałów",
     uk: "{n} інтервалів", ur: "{n} وقفے", tr: "{n} aralık", ar: "{n} مسافات",
     nl: "{n} intervallen", sv: "{n} intervall",
+    da: "{n} intervaller",
     no: "{n} intervaller", el: "{n} διαστήματα"
   },
   "Eigene Auswahl": {
     fr: "Sélection libre", es: "Selección propia", it: "Selezione libera", pl: "Własny wybór",
     uk: "Власний вибір", ur: "ذاتی انتخاب", tr: "Özel seçim", ar: "اختيار مخصص",
     nl: "Eigen selectie", sv: "Eget urval",
+    da: "Eget udvalg",
     no: "Eget utvalg", el: "Δική σου επιλογή"
   },
   "Tonart: Leichte": {
     fr: "Tonalité : faciles", es: "Tonalidad: fáciles", it: "Tonalità: facili", pl: "Tonacja: łatwe",
     uk: "Тональність: прості", ur: "سر: آسان", tr: "Ton: Kolay", ar: "المقام: سهل",
     nl: "Toonsoort: Eenvoudig", sv: "Tonart: lätta",
+    da: "Toneart: Enkle",
     no: "Toneart: Enkle", el: "Τονικότητα: Εύκολες"
   },
   "Tonart: Alle 12": {
     fr: "Tonalité : les 12", es: "Tonalidad: las 12", it: "Tonalità: tutte e 12", pl: "Tonacja: wszystkie 12",
     uk: "Тональність: усі 12", ur: "سر: تمام 12", tr: "Ton: Tümü (12)", ar: "المقام: الكل 12",
     nl: "Toonsoort: Alle 12", sv: "Tonart: alla 12",
+    da: "Toneart: Alle 12",
     no: "Toneart: Alle 12", el: "Τονικότητα: Και οι 12"
   },
   "Taktart: Zufall": {
     fr: "Mesure : aléatoire", es: "Compás: aleatorio", it: "Tempo: casuale", pl: "Metrum: losowe",
     uk: "Розмір: випадковий", ur: "تال: بے ترتیب", tr: "Ölçü: Rastgele", ar: "الوزن: عشوائي",
     nl: "Maatsoort: Willekeurig", sv: "Taktart: slump",
+    da: "Taktart: Tilfældig",
     no: "Taktart: Tilfeldig", el: "Μέτρο: Τυχαίο"
   },
   "Zufällige Tonart": {
     fr: "Tonalité aléatoire", es: "Tonalidad aleatoria", it: "Tonalità casuale", pl: "Losowa tonacja",
     uk: "Випадкова тональність", ur: "بے ترتیب سر", tr: "Rastgele ton", ar: "مقام عشوائي",
     nl: "Willekeurige toonsoort", sv: "Slumpad tonart",
+    da: "Tilfældig toneart",
     no: "Tilfeldig toneart", el: "Τυχαία τονικότητα"
   },
   "Vom Blatt": {
     fr: "À vue", es: "A primera vista", it: "A prima vista", pl: "A vista",
     uk: "З листа", ur: "بغیر تیاری کے", tr: "Deşifre", ar: "قراءة فورية",
     nl: "Van blad", sv: "Från bladet",
+    da: "Fra bladet",
     no: "Fra bladet", el: "Πρώτη ανάγνωση"
   },
   "Grundton: Zufall": {
     fr: "Fondamentale : aléatoire", es: "Tónica: aleatoria", it: "Tonica: casuale", pl: "Pryma: losowa",
     uk: "Основний тон: випадковий", ur: "بنیادی سر: بے ترتیب", tr: "Kök ses: Rastgele", ar: "النغمة الأساسية: عشوائية",
     nl: "Grondtoon: Willekeurig", sv: "Grundton: slump",
+    da: "Grundtone: Tilfældig",
     no: "Grunntone: Tilfeldig", el: "Θεμέλιος: Τυχαία"
   },
   "Grundton: {n}": {
     fr: "Fondamentale : {n}", es: "Tónica: {n}", it: "Tonica: {n}", pl: "Pryma: {n}",
     uk: "Основний тон: {n}", ur: "بنیادی سر: {n}", tr: "Kök ses: {n}", ar: "النغمة الأساسية: {n}",
     nl: "Grondtoon: {n}", sv: "Grundton: {n}",
+    da: "Grundtone: {n}",
     no: "Grunntone: {n}", el: "Θεμέλιος: {n}"
   },
   "Gemischt (↗/↘)": {
     fr: "Mixte (↗/↘)", es: "Mixto (↗/↘)", it: "Misto (↗/↘)", pl: "Mieszane (↗/↘)",
     uk: "Змішані (↗/↘)", ur: "مخلوط (↗/↘)", tr: "Karışık (↗/↘)", ar: "مختلط (↗/↘)",
     nl: "Gemengd (↗/↘)", sv: "Blandat (↗/↘)",
+    da: "Blandet (↗/↘)",
     no: "Blandet (↗/↘)", el: "Ανάμεικτα (↗/↘)"
   },
   "Tonart: Zufall": {
     fr: "Tonalité : aléatoire", es: "Tonalidad: aleatoria", it: "Tonalità: casuale", pl: "Tonacja: losowa",
     uk: "Тональність: випадкова", ur: "سر: بے ترتیب", tr: "Ton: Rastgele", ar: "المقام: عشوائي",
     nl: "Toonsoort: Willekeurig", sv: "Tonart: slump",
+    da: "Toneart: Tilfældig",
     no: "Toneart: Tilfeldig", el: "Τονικότητα: Τυχαία"
   },
   "QR-Code für diese Hausaufgabe": {
     fr: "Code QR pour ce devoir", es: "Código QR para esta tarea", it: "Codice QR per questo compito", pl: "Kod QR dla tego zadania",
     uk: "QR-код для цього завдання", ur: "اس ہوم ورک کے لیے کیو آر کوڈ", tr: "Bu ödev için QR kod", ar: "رمز QR لهذا الواجب",
     nl: "QR-code voor dit huiswerk", sv: "QR-kod för den här läxan",
+    da: "QR-kode for denne lektien",
     no: "QR-kode for denne leksen", el: "Κωδικός QR για αυτή την εργασία"
   },
   "QR-Code für diese Übung": {
     fr: "Code QR pour cet exercice", es: "Código QR para este ejercicio", it: "Codice QR per questo esercizio", pl: "Kod QR dla tego ćwiczenia",
     uk: "QR-код для цієї вправи", ur: "اس مشق کے لیے کیو آر کوڈ", tr: "Bu alıştırma için QR kod", ar: "رمز QR لهذا التمرين",
     nl: "QR-code voor deze oefening", sv: "QR-kod för den här övningen",
+    da: "QR-kode for denne øvelse",
     no: "QR-kode for denne øvelsen", el: "Κωδικός QR για αυτή την άσκηση"
   },
   "Link ist für einen QR-Code zu lang – bitte kopieren.": {
@@ -10371,6 +11023,7 @@ registerColocatedPhrases({
     ar: "الرابط طويل جدًا لرمز QR — يرجى نسخه.",
     nl: "Link is te lang voor een QR-code — kopieer de link.",
     sv: "Länken är för lång för en QR-kod – kopiera den i stället.",
+    da: "Linket er for lang for en QR-kode – venligst kopier den.",
     no: "Lenken er for lang for en QR-kode – vennligst kopier den.",
     el: "Ο σύνδεσμος είναι πολύ μεγάλος για κωδικό QR. Αντίγραψέ τον."
   },
@@ -10378,30 +11031,35 @@ registerColocatedPhrases({
     fr: "Lien du devoir copié", es: "Enlace de la tarea copiado", it: "Link del compito copiato", pl: "Skopiowano link do zadania",
     uk: "Посилання на завдання скопійовано", ur: "ہوم ورک کا لنک کاپی ہو گیا", tr: "Ödev bağlantısı kopyalandı", ar: "تم نسخ رابط الواجب",
     nl: "Huiswerk-link gekopieerd", sv: "Läxlänken har kopierats",
+    da: "Link til lektie kopieret",
     no: "Lenke til lekse kopiert", el: "Ο σύνδεσμος της εργασίας αντιγράφηκε"
   },
   "Übungs-Link kopiert": {
     fr: "Lien de l’exercice copié", es: "Enlace del ejercicio copiado", it: "Link dell’esercizio copiato", pl: "Skopiowano link do ćwiczenia",
     uk: "Посилання на вправу скопійовано", ur: "مشق کا لنک کاپی ہو گیا", tr: "Alıştırma bağlantısı kopyalandı", ar: "تم نسخ رابط التمرين",
     nl: "Oefening-link gekopieerd", sv: "Övningslänken har kopierats",
+    da: "Link til øvelse kopieret",
     no: "Lenke til øvelse kopiert", el: "Ο σύνδεσμος της άσκησης αντιγράφηκε"
   },
   "Bitte Link manuell kopieren": {
     fr: "Copie le lien manuellement", es: "Copia el enlace manualmente", it: "Copia il link manualmente", pl: "Skopiuj link ręcznie",
     uk: "Скопіюй посилання вручну", ur: "براہِ کرم لنک خود کاپی کریں", tr: "Lütfen bağlantıyı elle kopyala", ar: "يرجى نسخ الرابط يدويًا",
     nl: "Kopieer de link handmatig", sv: "Kopiera länken manuellt",
+    da: "Kopier linket manuelt",
     no: "Kopier lenken manuelt", el: "Αντίγραψε τον σύνδεσμο με το χέρι"
   },
   "Lauscher Hausaufgabe": {
     fr: "Devoir Lauscher", es: "Tarea de Lauscher", it: "Compito Lauscher", pl: "Zadanie domowe Lauscher",
     uk: "Домашнє завдання Lauscher", ur: "Lauscher ہوم ورک", tr: "Lauscher Ödevi", ar: "واجب Lauscher",
     nl: "Lauscher Huiswerk", sv: "Lauscher-läxa",
+    da: "Lauscher lektie",
     no: "Lauscher lekse", el: "Εργασία Lauscher"
   },
   "Lauscher Übung": {
     fr: "Exercice Lauscher", es: "Ejercicio de Lauscher", it: "Esercizio Lauscher", pl: "Ćwiczenie Lauscher",
     uk: "Вправа Lauscher", ur: "Lauscher مشق", tr: "Lauscher Alıştırması", ar: "تمرين Lauscher",
     nl: "Lauscher Oefening", sv: "Lauscher-övning",
+    da: "Lauscher øvelse",
     no: "Lauscher øvelse", el: "Άσκηση Lauscher"
   },
   "Als Übe-Mix speichern": {
@@ -10424,60 +11082,70 @@ registerColocatedPhrases({
     fr: "{n} plages", es: "{n} rangos", it: "{n} estensioni", pl: "{n} zakresy",
     uk: "{n} діапазони", ur: "{n} حدود", tr: "{n} aralık", ar: "{n} نطاقات",
     nl: "{n} bereiken", sv: "{n} områden",
+    da: "{n} områder",
     no: "{n} områder", el: "{n} τομείς"
   },
   "Entdecker-Modus (PIN)": {
     fr: "Mode Découverte (PIN)", es: "Modo Explorador (PIN)", it: "Modalità Esploratore (PIN)", pl: "Tryb Odkrywcy (PIN)",
     uk: "Режим відкривача (PIN)", ur: "ایکسپلورر موڈ (PIN)", tr: "Kaşif Modu (PIN)", ar: "وضع الاستكشاف (PIN)",
     nl: "Ontdekkersmodus (pincode)", sv: "Upptäckarläge (PIN)",
+    da: "Gå på opdagelse (PIN)",
     no: "Utforskermodus (PIN)", el: "Λειτουργία εξερεύνησης (PIN)"
   },
   "Entdecker-Modus": {
     fr: "Mode Découverte", es: "Modo Explorador", it: "Modalità Esploratore", pl: "Tryb Odkrywcy",
     uk: "Режим відкривача", ur: "ایکسپلورر موڈ", tr: "Kaşif Modu", ar: "وضع الاستكشاف",
     nl: "Ontdekkersmodus", sv: "Upptäckarläge",
+    da: "Gå på opdagelse",
     no: "Utforskermodus", el: "Λειτουργία εξερεύνησης"
   },
   "Eltern-PIN aktiv": {
     fr: "PIN parental actif", es: "PIN parental activo", it: "PIN genitori attivo", pl: "PIN rodzicielski aktywny",
     uk: "Батьківський PIN активний", ur: "والدین کا PIN فعال ہے", tr: "Ebeveyn PIN’i etkin", ar: "رمز PIN للأهل مُفعّل",
     nl: "Ouderpincode actief", sv: "Föräldra-PIN aktiv",
+    da: "Forældre-PIN aktiv",
     no: "Foreldre-PIN aktiv", el: "Το γονικό PIN είναι ενεργό"
   },
   "Keine PIN gesetzt": {
     fr: "Aucun PIN défini", es: "Sin PIN configurado", it: "Nessun PIN impostato", pl: "Brak ustawionego PIN-u",
     uk: "PIN не встановлено", ur: "کوئی PIN مقرر نہیں", tr: "PIN ayarlanmadı", ar: "لم يتم تعيين رمز PIN",
     nl: "Geen pincode ingesteld", sv: "Ingen PIN-kod vald",
+    da: "Ingen PIN angivet",
     no: "Ingen PIN angitt", el: "Δεν έχει οριστεί PIN"
   },
   "Eltern-PIN ändern": {
     fr: "Modifier le PIN parental", es: "Cambiar PIN parental", it: "Cambia PIN genitori", pl: "Zmień PIN rodzicielski",
     uk: "Змінити батьківський PIN", ur: "والدین کا PIN تبدیل کریں", tr: "Ebeveyn PIN’ini değiştir", ar: "تغيير رمز PIN للأهل",
     nl: "Ouderpincode wijzigen", sv: "Ändra föräldra-PIN",
+    da: "Skift forældre-PIN",
     no: "Endre foreldre-PIN", el: "Αλλαγή γονικού PIN"
   },
   "Eltern-PIN festlegen": {
     fr: "Définir un PIN parental", es: "Establecer PIN parental", it: "Imposta PIN genitori", pl: "Ustaw PIN rodzicielski",
     uk: "Встановити батьківський PIN", ur: "والدین کا PIN مقرر کریں", tr: "Ebeveyn PIN’i belirle", ar: "تعيين رمز PIN للأهل",
     nl: "Ouderpincode instellen", sv: "Skapa föräldra-PIN",
+    da: "Angiv forældre-PIN",
     no: "Angi foreldre-PIN", el: "Ορισμός γονικού PIN"
   },
   "Entdecker-Modus aktiviert": {
     fr: "Mode Découverte activé", es: "Modo Explorador activado", it: "Modalità Esploratore attivata", pl: "Tryb Odkrywcy włączony",
     uk: "Режим відкривача увімкнено", ur: "ایکسپلورر موڈ فعال ہو گیا", tr: "Kaşif Modu açıldı", ar: "تم تفعيل وضع الاستكشاف",
     nl: "Ontdekkersmodus ingeschakeld", sv: "Upptäckarläget är aktiverat",
+    da: "Gå på opdagelse aktiveret",
     no: "Utforskermodus aktivert", el: "Η Λειτουργία εξερεύνησης ενεργοποιήθηκε"
   },
   "Alle Inhalte wieder sichtbar": {
     fr: "Tout le contenu est à nouveau visible", es: "Todo el contenido vuelve a ser visible", it: "Tutti i contenuti sono di nuovo visibili", pl: "Wszystkie treści są znowu widoczne",
     uk: "Усі матеріали знову видимі", ur: "تمام مواد دوبارہ ظاہر ہو گیا", tr: "Tüm içerikler yeniden görünür", ar: "أصبح كل المحتوى مرئيًا مجددًا",
     nl: "Alle inhoud weer zichtbaar", sv: "Allt innehåll visas igen",
+    da: "Alt indhold synlig igen",
     no: "Alt innhold synlig igjen", el: "Όλο το περιεχόμενο εμφανίζεται ξανά"
   },
   "Eltern-PIN eingeben": {
     fr: "Entrer le PIN parental", es: "Introducir PIN parental", it: "Inserisci il PIN genitori", pl: "Wpisz PIN rodzicielski",
     uk: "Введи батьківський PIN", ur: "والدین کا PIN درج کریں", tr: "Ebeveyn PIN’ini gir", ar: "أدخل رمز PIN للأهل",
     nl: "Ouderpincode invoeren", sv: "Ange föräldra-PIN",
+    da: "Skriv ind forældre-PIN",
     no: "Skriv inn foreldre-PIN", el: "Εισαγωγή γονικού PIN"
   },
   "Vergib eine 4-stellige PIN, damit Kinder den Entdecker-Modus nicht selbst ausschalten können.": {
@@ -10501,6 +11169,7 @@ registerColocatedPhrases({
     ar: "يرجى إدخال رمز PIN للأهل أو المعلم المكوّن من 4 أرقام للمتابعة.",
     nl: "Voer de 4-cijferige pincode voor ouders of docenten in om door te gaan.",
     sv: "Ange den 4-siffriga PIN-koden från förälder eller lärare för att fortsätta.",
+    da: "Skriv ind den 4-cifrede forældre- eller lærer-PIN-en for at fortsette.",
     no: "Skriv inn den 4-sifrede foreldre- eller lærer-PIN-en for å fortsette.",
     el: "Γράψε το τετραψήφιο PIN των γονιών ή του δασκάλου για να συνεχίσεις."
   },
@@ -10508,36 +11177,42 @@ registerColocatedPhrases({
     fr: "Enregistrer le PIN", es: "Guardar PIN", it: "Salva PIN", pl: "Zapisz PIN",
     uk: "Зберегти PIN", ur: "PIN محفوظ کریں", tr: "PIN’i kaydet", ar: "حفظ الرمز",
     nl: "Pincode opslaan", sv: "Spara PIN-koden",
+    da: "Gem PIN",
     no: "Lagre PIN", el: "Αποθήκευση PIN"
   },
   "Entsperren": {
     fr: "Déverrouiller", es: "Desbloquear", it: "Sblocca", pl: "Odblokuj",
     uk: "Розблокувати", ur: "ان لاک کریں", tr: "Kilidi aç", ar: "فتح القفل",
     nl: "Ontgrendelen", sv: "Lås upp",
+    da: "Lås op",
     no: "Lås opp", el: "Ξεκλείδωμα"
   },
   "Bitte gib genau 4 Ziffern ein.": {
     fr: "Entre exactement 4 chiffres.", es: "Introduce exactamente 4 dígitos.", it: "Inserisci esattamente 4 cifre.", pl: "Wpisz dokładnie 4 cyfry.",
     uk: "Введи рівно 4 цифри.", ur: "براہِ کرم ٹھیک 4 ہندسے درج کریں۔", tr: "Lütfen tam 4 rakam gir.", ar: "يرجى إدخال 4 أرقام بالضبط.",
     nl: "Voer precies 4 cijfers in.", sv: "Ange exakt 4 siffror.",
+    da: "Skriv ind præcis 4 cifre.",
     no: "Skriv inn nøyaktig 4 sifre.", el: "Γράψε ακριβώς 4 ψηφία."
   },
   "Die beiden PINs stimmen nicht überein.": {
     fr: "Les deux codes PIN ne correspondent pas.", es: "Los dos PIN no coinciden.", it: "I due PIN non corrispondono.", pl: "Oba kody PIN nie są identyczne.",
     uk: "Обидва PIN-коди не збігаються.", ur: "دونوں PIN آپس میں مطابقت نہیں رکھتے۔", tr: "İki PIN eşleşmiyor.", ar: "رمزا PIN غير متطابقين.",
     nl: "De twee pincodes komen niet overeen.", sv: "PIN-koderna stämmer inte överens.",
+    da: "De to PIN-koderne stemmer ikke overens.",
     no: "De to PIN-kodene stemmer ikke overens.", el: "Τα δύο PIN δεν ταιριάζουν."
   },
   "Eltern-PIN gespeichert": {
     fr: "PIN parental enregistré", es: "PIN parental guardado", it: "PIN genitori salvato", pl: "Zapisano PIN rodzicielski",
     uk: "Батьківський PIN збережено", ur: "والدین کا PIN محفوظ ہو گیا", tr: "Ebeveyn PIN’i kaydedildi", ar: "تم حفظ رمز PIN للأهل",
     nl: "Ouderpincode opgeslagen", sv: "Föräldra-PIN har sparats",
+    da: "Forældre-PIN gemt",
     no: "Foreldre-PIN lagret", el: "Το γονικό PIN αποθηκεύτηκε"
   },
   "Falsche PIN – bitte erneut versuchen.": {
     fr: "Code PIN incorrect — réessaie.", es: "PIN incorrecto; inténtalo de nuevo.", it: "PIN errato — riprova.", pl: "Nieprawidłowy PIN — spróbuj ponownie.",
     uk: "Неправильний PIN — спробуй ще раз.", ur: "غلط PIN — دوبارہ کوشش کریں۔", tr: "Yanlış PIN — lütfen tekrar dene.", ar: "رمز PIN غير صحيح — حاول مجددًا.",
     nl: "Verkeerde pincode — probeer het opnieuw.", sv: "Fel PIN-kod – försök igen.",
+    da: "Fejl PIN – prøv igen.",
     no: "Feil PIN – prøv igjen.", el: "Λάθος PIN. Δοκίμασε ξανά."
   },
   "Gib die Eltern-PIN ein, um den Entdecker-Modus zu verlassen und alle Inhalte freizugeben.": {
@@ -10551,6 +11226,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للأهل للخروج من وضع الاستكشاف وإظهار كل المحتوى.",
     nl: "Voer de ouderpincode in om de Ontdekkersmodus te verlaten en alle inhoud vrij te geven.",
     sv: "Ange föräldra-PIN för att lämna upptäckarläget och låsa upp allt innehåll.",
+    da: "Indtast forældre-PIN-koden for at afslutte »Gå på opdagelse« og låse alt indhold op.",
     no: "Skriv inn foreldre-PIN-en for å gå ut av utforskermodus og låse opp alt innhold.",
     el: "Γράψε το γονικό PIN για να βγεις από τη Λειτουργία εξερεύνησης και να δεις όλο το περιεχόμενο."
   },
@@ -10565,6 +11241,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN الحالي للأهل أولًا لتعيين رمز جديد.",
     nl: "Voer eerst de huidige ouderpincode in om een nieuwe in te stellen.",
     sv: "Ange först den nuvarande föräldra-PIN-koden för att välja en ny.",
+    da: "Skriv først ind aktuelle forældre-PIN for at angiv en ny.",
     no: "Skriv først inn gjeldende foreldre-PIN for å angi en ny.",
     el: "Γράψε πρώτα το τωρινό γονικό PIN για να ορίσεις νέο."
   },
@@ -10579,6 +11256,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للأهل لإزالة الحماية بالرمز.",
     nl: "Voer de ouderpincode in om de pincodebeveiliging te verwijderen.",
     sv: "Ange föräldra-PIN för att ta bort PIN-skyddet.",
+    da: "Skriv ind forældre-PIN-en for at fjerne PIN-beskyttelsen.",
     no: "Skriv inn foreldre-PIN-en for å fjerne PIN-beskyttelsen.",
     el: "Γράψε το γονικό PIN για να αφαιρέσεις την προστασία."
   },
@@ -10586,6 +11264,7 @@ registerColocatedPhrases({
     fr: "PIN parental supprimé", es: "PIN parental eliminado", it: "PIN genitori rimosso", pl: "Usunięto PIN rodzicielski",
     uk: "Батьківський PIN видалено", ur: "والدین کا PIN ہٹا دیا گیا", tr: "Ebeveyn PIN’i kaldırıldı", ar: "تمت إزالة رمز PIN للأهل",
     nl: "Ouderpincode verwijderd", sv: "Föräldra-PIN har tagits bort",
+    da: "Forældre-PIN fjernet",
     no: "Foreldre-PIN fjernet", el: "Το γονικό PIN αφαιρέθηκε"
   },
   "Entdecker-Prüfung: 10 kurze Fragen mit direktem Sofort-Feedback und unbegrenztem Anhören.": {
@@ -10599,6 +11278,7 @@ registerColocatedPhrases({
     ar: "اختبار الاستكشاف: 10 أسئلة قصيرة مع تقييم فوري واستماع غير محدود.",
     nl: "Ontdekkersexamen: 10 korte vragen met directe feedback en onbeperkt opnieuw luisteren.",
     sv: "Upptäckarprov: 10 korta frågor med direkt återkoppling och obegränsat antal lyssningar.",
+    da: "Opdagelsesprøve: 10 korte spørgsmål med umiddelbar tilbagemelding og ubegrænset afspilning.",
     no: "Utforskerprøve: 10 korte spørsmål med umiddelbar tilbakemelding og ubegrenset avspilling.",
     el: "Εξέταση εξερεύνησης: 10 σύντομες ερωτήσεις με άμεση απάντηση και απεριόριστες ακροάσεις."
   },
@@ -10613,6 +11293,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للأهل للسماح بإعادة ضبط التطبيق.",
     nl: "Voer de ouder-PIN in om de app-reset vrij te geven.",
     sv: "Ange föräldra-PIN för att låsa upp återställning av appen.",
+    da: "Skriv ind forældre-PIN-en for at låse op nulstilling af appen.",
     no: "Skriv inn foreldre-PIN-en for å låse opp tilbakestilling av appen.",
     el: "Γράψε το γονικό PIN για να ξεκλειδώσεις την επαναφορά της εφαρμογής."
   }
@@ -10624,6 +11305,7 @@ registerColocatedPhrases({
     fr: "Comparaison : {pair}", es: "Comparación: {pair}", it: "Confronto: {pair}", pl: "Porównanie: {pair}",
     uk: "Порівняння: {pair}", ur: "موازنہ: {pair}", tr: "Karşılaştırma: {pair}", ar: "مقارنة: {pair}",
     nl: "Vergelijking: {pair}", sv: "Jämförelse: {pair}",
+    da: "Sammenligning: {pair}",
     no: "Sammenligning: {pair}", el: "Σύγκριση: {pair}"
   },
   "Vergleich geschafft – weiter wie gewohnt.": {
@@ -10637,6 +11319,7 @@ registerColocatedPhrases({
     ar: "انتهت المقارنة – نواصل كالمعتاد.",
     nl: "Vergelijking klaar – weer verder zoals gewoonlijk.",
     sv: "Jämförelsen är klar – vidare som vanligt.",
+    da: "Sammenligning fuldført – videre som almindelig.",
     no: "Sammenligning fullført – videre som vanlig.",
     el: "Η σύγκριση τελείωσε. Πίσω στην κανονική εξάσκηση."
   },
@@ -10644,36 +11327,42 @@ registerColocatedPhrases({
     fr: "Comparer", es: "Comparar", it: "Confronta", pl: "Porównaj",
     uk: "Порівняти", ur: "موازنہ کریں", tr: "Karşılaştır", ar: "قارن",
     nl: "Vergelijken", sv: "Jämför",
+    da: "Sammenlign",
     no: "Sammenlign", el: "Σύγκριση"
   },
   "Gerade knifflig": {
     fr: "Délicat en ce moment", es: "Difícil ahora mismo", it: "Difficile in questo momento", pl: "Teraz trudne",
     uk: "Зараз складно", ur: "ابھی مشکل", tr: "Şu an zorlayanlar", ar: "صعب حاليًا",
     nl: "Nu even lastig", sv: "Klurigt just nu",
+    da: "Svært præcis nu",
     no: "Vanskelig akkurat nå", el: "Δύσκολα αυτό τον καιρό"
   },
   "Gelöste Aufgaben: {n}": {
     fr: "Exercices réussis : {n}", es: "Ejercicios resueltos: {n}", it: "Esercizi risolti: {n}", pl: "Rozwiązane zadania: {n}",
     uk: "Розв’язані завдання: {n}", ur: "حل شدہ سوالات: {n}", tr: "Çözülen sorular: {n}", ar: "الأسئلة المحلولة: {n}",
     nl: "Opgeloste opgaven: {n}", sv: "Lösta uppgifter: {n}",
+    da: "Løste opgaver: {n}",
     no: "Løste oppgaver: {n}", el: "Λυμένες ασκήσεις: {n}"
   },
   "Geübt": {
     fr: "Entraînement fait", es: "Practicado", it: "Esercitato", pl: "Ćwiczono",
     uk: "Заняття було", ur: "مشق کی", tr: "Çalışıldı", ar: "تمرّنت",
     nl: "Geoefend", sv: "Övad",
+    da: "Øvet",
     no: "Øvd", el: "Εξασκήθηκε"
   },
   "Vorheriger Monat": {
     fr: "Mois précédent", es: "Mes anterior", it: "Mese precedente", pl: "Poprzedni miesiąc",
     uk: "Попередній місяць", ur: "پچھلا مہینہ", tr: "Önceki ay", ar: "الشهر السابق",
     nl: "Vorige maand", sv: "Föregående månad",
+    da: "Forrige måned",
     no: "Forrige måned", el: "Προηγούμενος μήνας"
   },
   "Nächster Monat": {
     fr: "Mois suivant", es: "Mes siguiente", it: "Mese successivo", pl: "Następny miesiąc",
     uk: "Наступний місяць", ur: "اگلا مہینہ", tr: "Sonraki ay", ar: "الشهر التالي",
     nl: "Volgende maand", sv: "Nästa månad",
+    da: "Næste måned",
     no: "Neste måned", el: "Επόμενος μήνας"
   },
   "Übungstage diesen Monat: {n}": {
@@ -10687,6 +11376,7 @@ registerColocatedPhrases({
     uk: "Днів занять: {days} · Завдань: {tasks}", ur: "مشق کے دن: {days} · مشقیں: {tasks}",
     tr: "Çalışılan günler: {days} · Görevler: {tasks}", ar: "أيام التمرّن: {days} · المهام: {tasks}",
     nl: "Oefendagen: {days} · Opgaven: {tasks}", sv: "Övningsdagar: {days} · Uppgifter: {tasks}",
+    da: "Øvedage: {days} · Opgaver: {tasks}",
     no: "Øvingsdager: {days} · Oppgaver: {tasks}", el: "Μέρες εξάσκησης: {days} · Ασκήσεις: {tasks}"
   },
   "Vergleich mit {n} Aufgaben": {
@@ -10694,30 +11384,35 @@ registerColocatedPhrases({
     pl: "Porównanie w {n} zadaniach", uk: "Порівняння в {n} завданнях", ur: "{n} مشقوں میں موازنہ",
     tr: "{n} görevle karşılaştırma", ar: "مقارنة عبر {n} مهام",
     nl: "Vergelijking met {n} opgaven", sv: "Jämförelse med {n} uppgifter",
+    da: "Sammenligning med {n} opgaver",
     no: "Sammenligning med {n} oppgaver", el: "Σύγκριση με {n} ασκήσεις"
   },
   "Bestwert": {
     fr: "Meilleur", es: "Mejor", it: "Migliore", pl: "Najlepszy",
     uk: "Найкраще", ur: "بہترین", tr: "En iyi", ar: "الأفضل",
     nl: "Beste score", sv: "Bäst",
+    da: "Beste",
     no: "Beste", el: "Καλύτερο"
   },
   "Alle ({n})": {
     fr: "Tout ({n})", es: "Todo ({n})", it: "Tutti ({n})", pl: "Wszystkie ({n})",
     uk: "Усі ({n})", ur: "سب ({n})", tr: "Tümü ({n})", ar: "الكل ({n})",
     nl: "Alle ({n})", sv: "Alla ({n})",
+    da: "Alle ({n})",
     no: "Alle ({n})", el: "Όλα ({n})"
   },
   "{name} starten": {
     fr: "Lancer {name}", es: "Iniciar {name}", it: "Avvia {name}", pl: "Uruchom {name}",
     uk: "Запустити {name}", ur: "{name} شروع کریں", tr: "{name} başlat", ar: "بدء {name}",
     nl: "{name} starten", sv: "Starta {name}",
+    da: "Start {name}",
     no: "Start {name}", el: "Έναρξη: {name}"
   },
   "Weitere Aktionen": {
     fr: "Autres actions", es: "Más acciones", it: "Altre azioni", pl: "Więcej działań",
     uk: "Інші дії", ur: "مزید اقدامات", tr: "Diğer işlemler", ar: "إجراءات أخرى",
     nl: "Meer acties", sv: "Fler åtgärder",
+    da: "Flere handlinger",
     no: "Flere handlinger", el: "Περισσότερες ενέργειες"
   },
   "Noch keine eigenen Mixe – stelle unten deinen ersten Favoriten zusammen.": {
@@ -10735,18 +11430,21 @@ registerColocatedPhrases({
     pl: "Dni ćwiczeń: {n}", uk: "Днів занять: {n}", ur: "مشق کے دن: {n}",
     tr: "Çalışılan günler: {n}", ar: "أيام التمرّن: {n}",
     nl: "Oefendagen: {n}", sv: "Övningsdagar: {n}",
+    da: "Øvedage: {n}",
     no: "Øvingsdager: {n}", el: "Μέρες εξάσκησης: {n}"
   },
   "Sitzt sicher": {
     fr: "Maîtrisé", es: "Dominado", it: "Padroneggiato", pl: "Opanowane",
     uk: "Засвоєно", ur: "پختہ", tr: "Oturdu", ar: "متقَن",
     nl: "Beheerst", sv: "Sitter säkert",
+    da: "Sidder trygt",
     no: "Sitter trygt", el: "Κατακτήθηκε"
   },
   "Als Nächstes": {
     fr: "Ensuite", es: "Lo siguiente", it: "Prossimo passo", pl: "Następnie",
     uk: "Далі", ur: "اگلا قدم", tr: "Sıradaki", ar: "التالي",
     nl: "Hierna", sv: "Härnäst",
+    da: "Næste",
     no: "Neste", el: "Επόμενο"
   }
 });
@@ -10764,6 +11462,7 @@ registerColocatedPhrases({
     ar: "إحماء",
     nl: "Warming-up",
     sv: "Uppvärmning",
+    da: "Opvarmning",
     no: "Oppvarming",
     el: "Ζέσταμα"
   },
@@ -10778,6 +11477,7 @@ registerColocatedPhrases({
     ar: "صقل",
     nl: "Fijnslijpen",
     sv: "Finslipning",
+    da: "Finpuds",
     no: "Finpuss",
     el: "Λεπτοδουλειά"
   },
@@ -10792,6 +11492,7 @@ registerColocatedPhrases({
     ar: "شيء جديد",
     nl: "Iets nieuws",
     sv: "Något nytt",
+    da: "Noget nyt",
     no: "Noe nytt",
     el: "Κάτι νέο"
   },
@@ -10806,6 +11507,7 @@ registerColocatedPhrases({
     ar: "ختام هادئ",
     nl: "Afsluiting",
     sv: "Nedvarvning",
+    da: "Afrunding",
     no: "Avrunding",
     el: "Χαλάρωση"
   },
@@ -10820,6 +11522,7 @@ registerColocatedPhrases({
     ar: "التركيز: {pair}",
     nl: "Focus: {pair}",
     sv: "Fokus: {pair}",
+    da: "Fokus: {pair}",
     no: "Fokus: {pair}",
     el: "Εστίαση: {pair}"
   },
@@ -10834,6 +11537,7 @@ registerColocatedPhrases({
     ar: "جولة اليوم • {block} • {n} / {total}",
     nl: "Dagronde • {block} • {n} / {total}",
     sv: "Dagens runda • {block} • {n} / {total}",
+    da: "Dagens runde • {block} • {n} / {total}",
     no: "Dagens runde • {block} • {n} / {total}",
     el: "Γύρος της ημέρας • {block} • {n} / {total}"
   },
@@ -10848,6 +11552,7 @@ registerColocatedPhrases({
     ar: "الجزء {n}: {block}",
     nl: "Deel {n}: {block}",
     sv: "Del {n}: {block}",
+    da: "Del {n}: {block}",
     no: "Del {n}: {block}",
     el: "Μέρος {n}: {block}"
   },
@@ -10862,6 +11567,7 @@ registerColocatedPhrases({
     ar: "انتهت جولة اليوم",
     nl: "Dagronde beëindigd",
     sv: "Dagens runda avslutad",
+    da: "Dagens runde afsluttet",
     no: "Dagens runde avsluttet",
     el: "Ο Γύρος της ημέρας τελείωσε"
   },
@@ -10876,6 +11582,7 @@ registerColocatedPhrases({
     ar: "أصبح متقَنًا: {name}",
     nl: "Nu onder de knie: {name}",
     sv: "Sitter nu säkert: {name}",
+    da: "Sidder trygt nu: {name}",
     no: "Sitter trygt nå: {name}",
     el: "Κατακτήθηκε τώρα: {name}"
   },
@@ -10920,6 +11627,7 @@ registerColocatedPhrases({
     ar: "الأسئلة: {n}",
     nl: "Opdrachten: {n}",
     sv: "Uppgifter: {n}",
+    da: "Opgaver: {n}",
     no: "Oppgaver: {n}",
     el: "Ασκήσεις: {n}"
   },
@@ -10934,6 +11642,7 @@ registerColocatedPhrases({
     ar: "≈ {n} د",
     nl: "≈ {n} min.",
     sv: "≈ {n} min",
+    da: "≈ {n} min",
     no: "≈ {n} min",
     el: "≈ {n} λεπτά"
   },
@@ -10948,6 +11657,7 @@ registerColocatedPhrases({
     ar: "أنجزت جولة اليوم!",
     nl: "Dagronde gehaald!",
     sv: "Dagens runda är klar!",
+    da: "Dagens runde fuldført!",
     no: "Dagens runde fullført!",
     el: "Τον έβγαλες τον Γύρο της ημέρας!"
   },
@@ -10962,6 +11672,7 @@ registerColocatedPhrases({
     ar: "انتهت الجولة",
     nl: "Ronde beëindigd",
     sv: "Rundan avslutad",
+    da: "Runde afsluttet",
     no: "Runde avsluttet",
     el: "Ο γύρος τελείωσε"
   },
@@ -10976,6 +11687,7 @@ registerColocatedPhrases({
     ar: "جولتك اليومية",
     nl: "Jouw dagronde",
     sv: "Dagens runda",
+    da: "Dagens runde for dig",
     no: "Dagens runde for deg",
     el: "Ο Γύρος της ημέρας σου"
   },
@@ -10990,6 +11702,7 @@ registerColocatedPhrases({
     ar: "صحيح من المحاولة الأولى: {first} من {done}",
     nl: "In één keer goed: {first} van {done}",
     sv: "Rätt på första försöket: {first} av {done}",
+    da: "Rigtigt på første forsøg: {first} af {done}",
     no: "Riktig på første forsøk: {first} av {done}",
     el: "Σωστά με την πρώτη: {first} από {done}"
   },
@@ -11004,6 +11717,7 @@ registerColocatedPhrases({
     ar: "الأصوات المتدرَّب عليها: {n}",
     nl: "Geoefende klanken: {n}",
     sv: "Övade klanger: {n}",
+    da: "Øvede klange: {n}",
     no: "Øvde klanger: {n}",
     el: "Ήχοι που εξασκήθηκαν: {n}"
   },
@@ -11018,6 +11732,7 @@ registerColocatedPhrases({
     ar: "أُنجزت اليوم ✓ · جولة أخرى؟",
     nl: "Vandaag gehaald ✓ · Zin in nog een?",
     sv: "Klart för i dag ✓ · Sugen på en till?",
+    da: "Fuldført for i dag ✓ · Lyst på en til?",
     no: "Fullført for i dag ✓ · Lyst på en til?",
     el: "Έτοιμο για σήμερα ✓ · Θέλεις άλλον έναν;"
   },
@@ -11032,6 +11747,7 @@ registerColocatedPhrases({
     ar: "إحماء وصقل وشيء جديد · ≈ {n} د",
     nl: "Warming-up, fijnslijpen & iets nieuws · ≈ {n} min.",
     sv: "Uppvärmning, finslipning och något nytt · ≈ {n} min",
+    da: "Opvarmning, finpuds & nyt · ≈ {n} min",
     no: "Oppvarming, finpuss & nytt · ≈ {n} min",
     el: "Ζέσταμα, λεπτοδουλειά και κάτι νέο · ≈ {n} λεπτά"
   },
@@ -11046,6 +11762,7 @@ registerColocatedPhrases({
     ar: "جولة اليوم",
     nl: "Dagronde",
     sv: "Dagens runda",
+    da: "Dagens runde",
     no: "Dagens runde",
     el: "Γύρος της ημέρας"
   },
@@ -11060,6 +11777,7 @@ registerColocatedPhrases({
     ar: "هذا الأسبوع: {done} من {goal} أيام",
     nl: "Deze week: {done} van {goal} dagen",
     sv: "Den här veckan: {done} av {goal} dagar",
+    da: "Denne uge: {done} af {goal} dage",
     no: "Denne uken: {done} av {goal} dager",
     el: "Αυτή την εβδομάδα: {done} από {goal}\u00a0μέρες"
   },
@@ -11074,6 +11792,7 @@ registerColocatedPhrases({
     ar: "تحقّق الهدف الأسبوعي ✓",
     nl: "Weekdoel bereikt ✓",
     sv: "Veckomålet nått ✓",
+    da: "Ugemål nået ✓",
     no: "Ukesmål nådd ✓",
     el: "Ο εβδομαδιαίος στόχος επιτεύχθηκε ✓"
   },
@@ -11088,6 +11807,7 @@ registerColocatedPhrases({
     ar: "الهدف الأسبوعي ✓",
     nl: "Weekdoel ✓",
     sv: "Veckomål ✓",
+    da: "Ugemål ✓",
     no: "Ukesmål ✓",
     el: "Εβδομαδιαίος στόχος ✓"
   },
@@ -11102,6 +11822,7 @@ registerColocatedPhrases({
     ar: "الأسبوع: {done}/{goal}",
     nl: "Week: {done}/{goal}",
     sv: "Vecka: {done}/{goal}",
+    da: "Uge: {done}/{goal}",
     no: "Uke: {done}/{goal}",
     el: "Εβδομάδα: {done}/{goal}"
   },
@@ -11116,6 +11837,7 @@ registerColocatedPhrases({
     ar: "{n} أيام في الأسبوع",
     nl: "{n} dagen per week",
     sv: "{n} dagar per vecka",
+    da: "{n} dage per uge",
     no: "{n} dager per uke",
     el: "Μέρες την εβδομάδα: {n}"
   },
@@ -11130,6 +11852,7 @@ registerColocatedPhrases({
     ar: "مرحبًا {name}! {msg}",
     nl: "Hé {name}! {msg}",
     sv: "Hej {name}! {msg}",
+    da: "Hej {name}! {msg}",
     no: "Hei {name}! {msg}",
     el: "Γεια, {name}! {msg}"
   },
@@ -11144,6 +11867,7 @@ registerColocatedPhrases({
     ar: "أهلًا {name}! {msg}",
     nl: "Hoi {name}! {msg}",
     sv: "Hej {name}! {msg}",
+    da: "Hallo {name}! {msg}",
     no: "Hallo {name}! {msg}",
     el: "Γεια σου, {name}! {msg}"
   },
@@ -11158,6 +11882,7 @@ registerColocatedPhrases({
     ar: "الإشعارات معطّلة. يمكنك السماح بها في أي وقت من إعدادات الجهاز.",
     nl: "Meldingen zijn uitgeschakeld. Je kunt ze altijd toestaan in je apparaatinstellingen.",
     sv: "Aviseringar är avstängda. Du kan tillåta dem när som helst i enhetens inställningar.",
+    da: "Varsler er deaktiveret. Du kan når som helst tillade dem i enhedsindstillingerne.",
     no: "Varsler er deaktivert. Du kan når som helst tillate dem i enhetsinnstillingene.",
     el: "Οι ειδοποιήσεις είναι κλειστές. Μπορείς να τις επιτρέψεις όποτε θέλεις στις ρυθμίσεις της συσκευής."
   },
@@ -11172,6 +11897,7 @@ registerColocatedPhrases({
     ar: "اختر يومًا واحدًا على الأقل.",
     nl: "Kies minstens één weekdag.",
     sv: "Välj minst en veckodag.",
+    da: "Vælg mindst én ugedag.",
     no: "Velg minst én ukedag.",
     el: "Διάλεξε τουλάχιστον μία μέρα της εβδομάδας."
   },
@@ -11186,6 +11912,7 @@ registerColocatedPhrases({
     ar: "تم حفظ تذكير التمرّن.",
     nl: "Oefenherinnering opgeslagen.",
     sv: "Övningspåminnelsen har sparats.",
+    da: "Øvningspåmindelse gemt.",
     no: "Øvingspåminnelse lagret.",
     el: "Η υπενθύμιση εξάσκησης αποθηκεύτηκε."
   },
@@ -11200,6 +11927,7 @@ registerColocatedPhrases({
     ar: "تم إيقاف تذكير التمرّن.",
     nl: "Oefenherinnering uitgeschakeld.",
     sv: "Övningspåminnelsen är avstängd.",
+    da: "Øvningspåmindelse slået fra.",
     no: "Øvingspåminnelse slått av.",
     el: "Η υπενθύμιση εξάσκησης έκλεισε."
   },
@@ -11214,6 +11942,7 @@ registerColocatedPhrases({
     ar: "تعذّرت جدولة التذكير.",
     nl: "Herinnering kon niet worden gepland.",
     sv: "Påminnelsen kunde inte schemaläggas.",
+    da: "Påmindelsen kunne ikke planlægges.",
     no: "Påminnelsen kunne ikke planlegges.",
     el: "Δεν ήταν δυνατός ο προγραμματισμός της υπενθύμισης."
   }
@@ -11232,6 +11961,7 @@ registerColocatedPhrases({
     ar: "تمّ التمرين · بقي {n} على الأقل حتى علامة الإتقان",
     nl: "Geoefend · nog min. {n} tot het vinkje",
     sv: "Övad · minst {n} kvar till bocken",
+    da: "Øvet · mindst {n} igen til fluebenet",
     no: "Øvd · minst {n} igjen til haken",
     el: "Εξασκήθηκε · τουλάχιστον {n} ακόμη ως το τσεκ"
   },
@@ -11246,6 +11976,7 @@ registerColocatedPhrases({
     ar: "تمّ التمرين · بقي يوم تمرين آخر حتى علامة الإتقان",
     nl: "Geoefend · nog één oefendag tot het vinkje",
     sv: "Övad · en övningsdag till, sedan kommer bocken",
+    da: "Øvet · mangler én øvedag til fluebenet",
     no: "Øvd · mangler én øvingsdag til haken",
     el: "Εξασκήθηκε · μία ακόμη μέρα εξάσκησης ως το τσεκ"
   },
@@ -11260,6 +11991,7 @@ registerColocatedPhrases({
     ar: "يُحتسب التقدّم لـ: {group}",
     nl: "Voortgang telt mee voor: {group}",
     sv: "Framstegen räknas för: {group}",
+    da: "Fremgangen tæller for: {group}",
     no: "Fremgangen teller for: {group}",
     el: "Η πρόοδος μετρά για: {group}"
   }
@@ -11278,6 +12010,7 @@ registerColocatedPhrases({
     ar: "متقَن · هل نراجعه؟",
     nl: "Beheerst · tijd voor een opfrisser?",
     sv: "Sitter säkert · lyssna igen?",
+    da: "Det sidder fast · lyt igen?",
     no: "Sitter trygt · høre på nytt igjen?",
     el: "Κατακτήθηκε · ώρα για φρεσκάρισμα;"
   },
@@ -11292,6 +12025,7 @@ registerColocatedPhrases({
     ar: "هناك مستوى لم تستمع إليه منذ فترة.",
     nl: "Er is een niveau dat je al een tijdje niet hebt gehoord.",
     sv: "En nivå har du inte hört på länge.",
+    da: "Det er et trin du ikke har hørt på en stund.",
     no: "Det er et trinn du ikke har hørt på en stund.",
     el: "Υπάρχει ένα επίπεδο που έχεις καιρό να ακούσεις."
   },
@@ -11316,6 +12050,7 @@ registerColocatedPhrases({
     ar: "مراجعة",
     nl: "Opfrissen",
     sv: "Fräscha upp",
+    da: "Frisk op",
     no: "Frisk opp",
     el: "Φρεσκάρισμα"
   },
@@ -11330,6 +12065,7 @@ registerColocatedPhrases({
     ar: "راجِع الآن",
     nl: "Nu opfrissen",
     sv: "Fräscha upp nu",
+    da: "Frisk op nu",
     no: "Frisk opp nå",
     el: "Φρεσκάρισμα τώρα"
   },
@@ -11344,6 +12080,7 @@ registerColocatedPhrases({
     ar: "آخر تمرين: قبل {n} يوم · فحص قصير",
     nl: "Laatst geoefend {n} dagen geleden · korte check",
     sv: "Övades senast för {n} dagar sedan · snabbkoll",
+    da: "Sidst øvet for {n} dage siden · kort tjek",
     no: "Sist øvd for {n} dager siden · kort sjekk",
     el: "Τελευταία εξάσκηση πριν από {n}\u00a0μέρες · γρήγορος έλεγχος"
   },
@@ -11358,6 +12095,7 @@ registerColocatedPhrases({
     ar: "مراجعة قصيرة",
     nl: "Korte opfrischeck",
     sv: "Kort uppfräschning",
+    da: "Kort opfriskningstjek",
     no: "Kort oppfriskningssjekk",
     el: "Γρήγορος έλεγχος φρεσκαρίσματος"
   },
@@ -11372,6 +12110,7 @@ registerColocatedPhrases({
     ar: "تمت المراجعة – ما زال متقَنًا: {name}",
     nl: "Opgefrist – nog steeds onder de knie: {name}",
     sv: "Uppfräschat – sitter fortfarande säkert: {name}",
+    da: "Opfrisket – sidder stadig trygt: {name}",
     no: "Oppfrisket – sitter fortsatt trygt: {name}",
     el: "Φρεσκαρίστηκε, το κατέχεις ακόμη: {name}"
   },
@@ -11386,6 +12125,7 @@ registerColocatedPhrases({
     ar: "مراجعة وصقل وشيء جديد · ≈ {n} د",
     nl: "Opfrissen, fijnslijpen & iets nieuws · ≈ {n} min.",
     sv: "Uppfräschning, finslipning och något nytt · ≈ {n} min",
+    da: "Opfriskning, finpuds & nyt · ≈ {n} min",
     no: "Oppfriskning, finpuss & nytt · ≈ {n} min",
     el: "Φρεσκάρισμα, λεπτοδουλειά και κάτι νέο · ≈ {n} λεπτά"
   },
@@ -11401,6 +12141,7 @@ registerColocatedPhrases({
     ar: "هل تودّ إعادة الاختبار؟",
     nl: "Zin in een herexamen?",
     sv: "Sugen på ett repetitionsprov?",
+    da: "Lyst på en ny prøve?",
     no: "Lyst på en ny prøve?",
     el: "Θέλεις να επαναλάβεις μια εξέταση;"
   },
@@ -11415,6 +12156,7 @@ registerColocatedPhrases({
     ar: "نجحت قبل {n} يوم – هل تودّ الإعادة؟",
     nl: "{n} dagen geleden gehaald – zin in een herhaling?",
     sv: "Godkänt för {n} dagar sedan – vill du repetera?",
+    da: "Bestået for {n} dage siden – lyst på en repetition?",
     no: "Bestått for {n} dager siden – lyst på en repetisjon?",
     el: "Την πέρασες πριν από {n} μέρες. Θέλεις επανάληψη;"
   },
@@ -11429,6 +12171,7 @@ registerColocatedPhrases({
     ar: "نجحت في الإعادة",
     nl: "Herhaling gehaald",
     sv: "Repetitionen godkänd",
+    da: "Repetition bestået",
     no: "Repetisjon bestått",
     el: "Πέρασες την επανάληψη"
   },
@@ -11444,6 +12187,7 @@ registerColocatedPhrases({
     ar: "بدء سريع",
     nl: "Snelstart",
     sv: "Snabbstart",
+    da: "Hurtigstart",
     no: "Hurtigstart",
     el: "Γρήγορη έναρξη"
   },
@@ -11458,6 +12202,7 @@ registerColocatedPhrases({
     ar: "تلقائي · تخصيص",
     nl: "Automatisch · Aanpassen",
     sv: "Automatiskt · Anpassa",
+    da: "Automatisk · Tilpas",
     no: "Automatisk · Tilpass",
     el: "Αυτόματα · Προσαρμογή"
   },
@@ -11472,6 +12217,7 @@ registerColocatedPhrases({
     ar: "خَلطاتي · تخصيص",
     nl: "Eigen mixen · Aanpassen",
     sv: "Egna mixar · Anpassa",
+    da: "Egne mix · Tilpas",
     no: "Egne mikser · Tilpass",
     el: "Δικά σου μιξ · Προσαρμογή"
   },
@@ -11496,6 +12242,7 @@ registerColocatedPhrases({
     ar: "حتى 3 تمارين موسومة بـ «التالي» — مع أولوية لتركيزك والمجالات التي تدرّبت عليها مؤخرًا.",
     nl: "Maximaal 3 oefeningen met het label “Hierna” — bij voorkeur uit jouw focus en recent geoefende onderdelen.",
     sv: "Upp till 3 övningar märkta ”Härnäst” – med förtur för ditt fokus och områden du övat nyligen.",
+    da: "Op til 3 øvelser mærket »Næste« – helst fra dit fokus og områderne du øvede på sidst.",
     no: "Opptil 3 øvelser merket «Neste» – helst fra fokuset ditt og områdene du øvde på sist.",
     el: "Έως 3 ασκήσεις με το σήμα «Επόμενο», με προτεραιότητα στην εστίασή σου και σε όσα εξάσκησες πρόσφατα."
   },
@@ -11510,6 +12257,7 @@ registerColocatedPhrases({
     ar: "لا يوجد مستوى متقَن بعد — لذلك تُقترَح تمارين بداية مناسبة لتنطلق فورًا.",
     nl: "Nog geen niveau onder de knie — daarom worden passende startoefeningen voorgesteld.",
     sv: "Ingen nivå sitter säkert än – vi föreslår passande nybörjarövningar så att du kan börja direkt.",
+    da: "Ingen niveauer sidder helt trygt endnu – derfor foreslås passende startøvelser.",
     no: "Ingen nivåer sitter helt trygt ennå – derfor foreslås passende startøvelser.",
     el: "Δεν έχεις κατακτήσει ακόμη κανένα επίπεδο. Προτείνουμε κατάλληλες ασκήσεις για να ξεκινήσεις αμέσως."
   },
@@ -11524,6 +12272,7 @@ registerColocatedPhrases({
     ar: "لا تتوفر اقتراحات تلقائية حاليًا.",
     nl: "Er zijn momenteel geen automatische suggesties beschikbaar.",
     sv: "Inga automatiska förslag tillgängliga just nu.",
+    da: "Ingen automatiske forslag er tilgængelige præcis nu.",
     no: "Ingen automatiske forslag er tilgjengelige akkurat nå.",
     el: "Αυτή τη στιγμή δεν υπάρχουν αυτόματες προτάσεις."
   },
@@ -11548,6 +12297,7 @@ registerColocatedPhrases({
     ar: "دو كبير",
     nl: "C-majeur",
     sv: "C-dur",
+    da: "c-dur",
     no: "C-dur",
     el: "Ντο μείζονα"
   },
@@ -11562,6 +12312,7 @@ registerColocatedPhrases({
     ar: "مقامات عشوائية",
     nl: "Willekeurige toonsoorten",
     sv: "Slumpade tonarter",
+    da: "Tilfældige tonearter",
     no: "Tilfeldige tonearter",
     el: "Τυχαίες τονικότητες"
   },
@@ -11576,6 +12327,7 @@ registerColocatedPhrases({
     ar: "{n} د",
     nl: "{n} min.",
     sv: "{n} min",
+    da: "{n} min",
     no: "{n} min",
     el: "{n} λεπτά"
   },
@@ -11590,6 +12342,7 @@ registerColocatedPhrases({
     ar: "مهمة واحدة",
     nl: "1 opdracht",
     sv: "1 uppgift",
+    da: "1 opgave",
     no: "1 oppgave",
     el: "1 άσκηση"
   },
@@ -11604,6 +12357,7 @@ registerColocatedPhrases({
     ar: "{n} مهام",
     nl: "{n} opdrachten",
     sv: "{n} uppgifter",
+    da: "{n} opgaver",
     no: "{n} oppgaver",
     el: "{n} ασκήσεις"
   },
@@ -11618,6 +12372,7 @@ registerColocatedPhrases({
     ar: "تمرين واحد",
     nl: "1 oefening",
     sv: "1 övning",
+    da: "1 øvelse",
     no: "1 øvelse",
     el: "1 άσκηση"
   },
@@ -11632,6 +12387,7 @@ registerColocatedPhrases({
     ar: "{n} تمارين",
     nl: "{n} oefeningen",
     sv: "{n} övningar",
+    da: "{n} øvelser",
     no: "{n} øvelser",
     el: "{n} ασκήσεις"
   },
@@ -11646,6 +12402,7 @@ registerColocatedPhrases({
     ar: "تمت إزالة التمرين «{name}».",
     nl: "Oefening “{name}” verwijderd.",
     sv: "Övningen ”{name}” har tagits bort.",
+    da: "Øvelse »{name}« fjernet.",
     no: "Øvelse «{name}» fjernet.",
     el: "Η άσκηση «{name}» αφαιρέθηκε."
   },
@@ -11660,6 +12417,7 @@ registerColocatedPhrases({
     ar: "هذا التمرين مخفي في وضع المستكشف.",
     nl: "Deze oefening is verborgen in de ontdekkersmodus.",
     sv: "Den här övningen är dold i upptäckarläget.",
+    da: "Denne øvelse er skjult i »Gå på opdagelse«.",
     no: "Denne øvelsen er skjult i utforskermodus.",
     el: "Αυτή η άσκηση είναι κρυμμένη στη Λειτουργία εξερεύνησης."
   },
@@ -11674,6 +12432,7 @@ registerColocatedPhrases({
     ar: "انتهى الوقت — أكمل هذه المهمة الأخيرة فقط.",
     nl: "De tijd is om — nog even deze laatste opdracht.",
     sv: "Tiden är ute – bara den här sista uppgiften kvar.",
+    da: "Tiden er ude – kun denne sidste opgave.",
     no: "Tiden er ute – bare denne siste oppgaven.",
     el: "Ο χρόνος τελείωσε. Ολοκλήρωσε μόνο αυτή την άσκηση."
   },
@@ -11688,6 +12447,7 @@ registerColocatedPhrases({
     ar: "انتهى الوقت — سننتقل للجزء التالي بعد هذه المهمة.",
     nl: "De tijd is om — na deze opdracht gaan we verder.",
     sv: "Tiden är ute – vi går vidare efter den här uppgiften.",
+    da: "Tiden er ude – efter denne opgave går vi videre.",
     no: "Tiden er ute – etter denne oppgaven går vi videre.",
     el: "Ο χρόνος τελείωσε. Συνεχίζουμε μετά από αυτή την άσκηση."
   },
@@ -11702,6 +12462,7 @@ registerColocatedPhrases({
     ar: "الجزء {n}/{total}: {title} ({limit})",
     nl: "Deel {n}/{total}: {title} ({limit})",
     sv: "Del {n}/{total}: {title} ({limit})",
+    da: "Del {n}/{total}: {title} ({limit})",
     no: "Del {n}/{total}: {title} ({limit})",
     el: "Μέρος {n}/{total}: {title} ({limit})"
   },
@@ -11716,6 +12477,7 @@ registerColocatedPhrases({
     ar: "تمارين هذه الخلطة مخفية في وضع المستكشف.",
     nl: "De oefeningen in deze mix zijn verborgen in de ontdekkersmodus.",
     sv: "Övningarna i den här mixen är dolda i upptäckarläget.",
+    da: "Øvelserne i dette mix er skjult i »Gå på opdagelse«.",
     no: "Øvelsene i denne miksen er skjult i utforskermodus.",
     el: "Οι ασκήσεις αυτού του μιξ είναι κρυμμένες στη Λειτουργία εξερεύνησης."
   },
@@ -11730,6 +12492,7 @@ registerColocatedPhrases({
     ar: "{tasks} مهام · {time}",
     nl: "{tasks} opdrachten · {time}",
     sv: "{tasks} uppgifter · {time}",
+    da: "{tasks} opgaver · {time}",
     no: "{tasks} oppgaver · {time}",
     el: "Ασκήσεις: {tasks} · {time}"
   },
@@ -11744,6 +12507,7 @@ registerColocatedPhrases({
     ar: "{done} مهام (الكل من المحاولة الأولى)",
     nl: "{done} opdrachten (alles in één keer)",
     sv: "{done} uppgifter (alla på första försöket)",
+    da: "{done} opgaver (alt på første forsøg)",
     no: "{done} oppgaver (alt på første forsøk)",
     el: "Ασκήσεις: {done} (όλες με την πρώτη)"
   },
@@ -11758,6 +12522,7 @@ registerColocatedPhrases({
     ar: "{done} مهام",
     nl: "{done} opdrachten",
     sv: "{done} uppgifter",
+    da: "{done} opgaver",
     no: "{done} oppgaver",
     el: "Ασκήσεις: {done}"
   },
@@ -11772,6 +12537,7 @@ registerColocatedPhrases({
     ar: "انتهت الخلطة",
     nl: "Mix beëindigd",
     sv: "Mixen avslutad",
+    da: "Mix afsluttet",
     no: "Miks avsluttet",
     el: "Το μιξ τελείωσε"
   },
@@ -11786,6 +12552,7 @@ registerColocatedPhrases({
     ar: "تعديل الخلطة",
     nl: "Mix bewerken",
     sv: "Redigera mix",
+    da: "Rediger mix",
     no: "Rediger miks",
     el: "Επεξεργασία μιξ"
   },
@@ -11800,6 +12567,7 @@ registerColocatedPhrases({
     ar: "خلطة جديدة",
     nl: "Nieuwe mix",
     sv: "Ny mix",
+    da: "Nyt mix",
     no: "Ny miks",
     el: "Νέο μιξ"
   },
@@ -11814,6 +12582,7 @@ registerColocatedPhrases({
     ar: "الحد الأقصى {n} تمارين لكل خلطة.",
     nl: "Maximaal {n} oefeningen per mix mogelijk.",
     sv: "Högst {n} övningar per mix.",
+    da: "Maksimalt {n} øvelser per mix er mulig.",
     no: "Maksimalt {n} øvelser per miks er mulig.",
     el: "Έως {n} ασκήσεις ανά μιξ."
   },
@@ -11828,6 +12597,7 @@ registerColocatedPhrases({
     ar: "لا توجد تمارين في السلسلة بعد — اختر أدناه من تمارينك المحفوظة أو من الدليل.",
     nl: "Nog geen oefeningen in de reeks — kies hieronder bewaarde oefeningen of een oefening uit de catalogus.",
     sv: "Inga övningar i kedjan än – välj sparade övningar eller en övning ur katalogen nedan.",
+    da: "Ingen øvelser i rækken endnu – vælg gemte øvelser eller en øvelse fra kataloget nedenfor.",
     no: "Ingen øvelser i rekken ennå – velg lagrede øvelser eller en øvelse fra katalogen nedenfor.",
     el: "Δεν υπάρχουν ακόμη ασκήσεις στη σειρά. Διάλεξε πιο κάτω αποθηκευμένες ασκήσεις ή μια άσκηση από τον κατάλογο."
   },
@@ -11842,6 +12612,7 @@ registerColocatedPhrases({
     ar: "دقيقة",
     nl: "Min.",
     sv: "Min.",
+    da: "min",
     no: "min",
     el: "λεπτά"
   },
@@ -11856,6 +12627,7 @@ registerColocatedPhrases({
     ar: "تحريك للأعلى",
     nl: "Omhoog",
     sv: "Flytta upp",
+    da: "Flyt op",
     no: "Flytt opp",
     el: "Μετακίνηση πάνω"
   },
@@ -11870,6 +12642,7 @@ registerColocatedPhrases({
     ar: "تحريك للأسفل",
     nl: "Omlaag",
     sv: "Flytta ner",
+    da: "Flyt ned",
     no: "Flytt ned",
     el: "Μετακίνηση κάτω"
   },
@@ -11884,6 +12657,7 @@ registerColocatedPhrases({
     ar: "إزالة الخطوة",
     nl: "Stap verwijderen",
     sv: "Ta bort steg",
+    da: "Fjern trin",
     no: "Fjern trinn",
     el: "Αφαίρεση βήματος"
   },
@@ -11898,6 +12672,7 @@ registerColocatedPhrases({
     ar: "أقل",
     nl: "Minder",
     sv: "Minska",
+    da: "Mindre",
     no: "Mindre",
     el: "Λιγότερο"
   },
@@ -11912,6 +12687,7 @@ registerColocatedPhrases({
     ar: "أكثر",
     nl: "Meer",
     sv: "Öka",
+    da: "Mere",
     no: "Mer",
     el: "Περισσότερο"
   },
@@ -11926,6 +12702,7 @@ registerColocatedPhrases({
     ar: "مهمة",
     nl: "opdracht",
     sv: "uppgift",
+    da: "opgave",
     no: "oppgave",
     el: "άσκηση"
   },
@@ -11940,6 +12717,7 @@ registerColocatedPhrases({
     ar: "نوع الحد",
     nl: "Soort limiet",
     sv: "Typ av gräns",
+    da: "Begrænsningstype",
     no: "Begrensningstype",
     el: "Είδος ορίου"
   },
@@ -11954,6 +12732,7 @@ registerColocatedPhrases({
     ar: "المجموع: {summary}",
     nl: "Totaal: {summary}",
     sv: "Totalt: {summary}",
+    da: "Totalt: {summary}",
     no: "Totalt: {summary}",
     el: "Σύνολο: {summary}"
   },
@@ -11968,6 +12747,7 @@ registerColocatedPhrases({
     ar: "حفظ التغييرات",
     nl: "Wijzigingen opslaan",
     sv: "Spara ändringar",
+    da: "Gem ændringer",
     no: "Lagre endringer",
     el: "Αποθήκευση αλλαγών"
   },
@@ -11982,6 +12762,7 @@ registerColocatedPhrases({
     ar: "حفظ الخلطة",
     nl: "Mix opslaan",
     sv: "Spara mix",
+    da: "Gem mix",
     no: "Lagre miks",
     el: "Αποθήκευση μιξ"
   },
@@ -11996,6 +12777,7 @@ registerColocatedPhrases({
     ar: "أضف تمرينًا واحدًا على الأقل إلى السلسلة أولًا.",
     nl: "Voeg eerst minstens één oefening aan de reeks toe.",
     sv: "Lägg först till minst en övning i kedjan.",
+    da: "Føj først mindst én øvelse i rækken.",
     no: "Legg først til minst én øvelse i rekken.",
     el: "Πρόσθεσε πρώτα τουλάχιστον μία άσκηση στη σειρά."
   },
@@ -12010,6 +12792,7 @@ registerColocatedPhrases({
     ar: "{first} + {n} أخرى",
     nl: "{first} + {n} meer",
     sv: "{first} + {n} till",
+    da: "{first} + {n} til",
     no: "{first} + {n} til",
     el: "{first} + {n} ακόμη"
   },
@@ -12024,6 +12807,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الخلطة",
     nl: "Mix opgeslagen",
     sv: "Mixen har sparats",
+    da: "Mix gemt",
     no: "Miks lagret",
     el: "Το μιξ αποθηκεύτηκε"
   },
@@ -12038,6 +12822,7 @@ registerColocatedPhrases({
     ar: "تم إنشاء الخلطة «{name}»",
     nl: "Mix “{name}” aangemaakt",
     sv: "Mixen ”{name}” har skapats",
+    da: "Mix »{name}« oprettet",
     no: "Miks «{name}» opprettet",
     el: "Το μιξ «{name}» δημιουργήθηκε"
   },
@@ -12052,6 +12837,7 @@ registerColocatedPhrases({
     ar: "البدء السريع مخفي في الشاشة الرئيسية — ومع ذلك يمكنك تشغيل خلطاتك وتمارينك المحفوظة من هنا في أي وقت.",
     nl: "Snelstart is verborgen op de Startpagina — je kunt je oefenmixen en bewaarde oefeningen hier nog steeds altijd starten.",
     sv: "Snabbstarten är dold på startsidan. Här kan du ändå alltid starta dina mixar och sparade övningar.",
+    da: "Hurtigstart er skjult på forsiden – du kan stadig starte øvningsmixerne og dine gemte øvelser her når som helst.",
     no: "Hurtigstart er skjult på startsiden – du kan fortsatt starte øvingsmiksene og de lagrede øvelsene dine her når som helst.",
     el: "Η γρήγορη έναρξη είναι κρυμμένη στην αρχική. Μπορείς όμως να ξεκινάς εδώ τα μιξ και τις αποθηκευμένες ασκήσεις σου όποτε θέλεις."
   },
@@ -12066,6 +12852,7 @@ registerColocatedPhrases({
     ar: "يعرض حتى 3 من خلطاتك الخاصة مباشرة على الشاشة الرئيسية.",
     nl: "Toont maximaal 3 van je eigen oefenmixen direct op de Startpagina.",
     sv: "Visar upp till 3 av dina egna övningsmixar direkt på startsidan.",
+    da: "Viser op til 3 af dine egne øvningsmixer direkte på forsiden.",
     no: "Viser opptil 3 av dine egne øvingsmikser direkte på startsiden.",
     el: "Δείχνει έως 3 δικά σου μιξ εξάσκησης κατευθείαν στην αρχική."
   },
@@ -12080,6 +12867,7 @@ registerColocatedPhrases({
     ar: "إزالة التمرين",
     nl: "Oefening verwijderen",
     sv: "Ta bort övning",
+    da: "Fjern øvelse",
     no: "Fjern øvelse",
     el: "Αφαίρεση άσκησης"
   },
@@ -12094,6 +12882,7 @@ registerColocatedPhrases({
     ar: "لا توجد خلطات خاصة بك بعد — ادمج عدة تمارين أدناه لإنشاء أول سلسلة تدريب.",
     nl: "Nog geen eigen mixen – combineer hieronder meerdere oefeningen tot je eerste oefenreeks.",
     sv: "Inga egna mixar än – koppla ihop flera övningar nedan till din första övningskedja.",
+    da: "Ingen egne mix endnu – sæt sammen flere øvelser nedenfor til din første øverække.",
     no: "Ingen egne mikser ennå – sett sammen flere øvelser nedenfor til din første øvingsrekke.",
     el: "Δεν υπάρχουν ακόμη δικά σου μιξ. Συνδύασε πιο κάτω πολλές ασκήσεις στην πρώτη σου σειρά εξάσκησης."
   },
@@ -12108,6 +12897,7 @@ registerColocatedPhrases({
     ar: "لا توجد تمارين محفوظة بعد — اضغط على أيقونة المشاركة أعلى يسار التمرين واختر «حفظ التمرين».",
     nl: "Nog geen bewaarde oefeningen – tik in een oefening rechtsboven op het deel-icoon en kies “Oefening bewaren”.",
     sv: "Inga sparade övningar än – tryck på delningsikonen högst upp till höger i en övning och välj ”Spara övning”.",
+    da: "Ingen gemte øvelser endnu – tryk på deleikonet øverst til højre i en øvelse og vælg »Gem øvelse«.",
     no: "Ingen lagrede øvelser ennå – trykk på deleikonet øverst til høyre i en øvelse og velg «Lagre øvelse».",
     el: "Δεν υπάρχουν ακόμη αποθηκευμένες ασκήσεις. Πάτησε το εικονίδιο κοινοποίησης επάνω δεξιά σε μια άσκηση και διάλεξε «Αποθήκευση άσκησης»."
   },
@@ -12122,6 +12912,7 @@ registerColocatedPhrases({
     ar: "محفوظ بالفعل",
     nl: "Al opgeslagen",
     sv: "Redan sparad",
+    da: "Allerede gemt",
     no: "Allerede lagret",
     el: "Ήδη αποθηκευμένη"
   },
@@ -12136,6 +12927,7 @@ registerColocatedPhrases({
     ar: "حفظ التمرين",
     nl: "Oefening opslaan",
     sv: "Spara övning",
+    da: "Gem øvelse",
     no: "Lagre øvelse",
     el: "Αποθήκευση άσκησης"
   },
@@ -12150,6 +12942,7 @@ registerColocatedPhrases({
     ar: "تم حفظ التمرين",
     nl: "Oefening opgeslagen",
     sv: "Övningen har sparats",
+    da: "Øvelse gemt",
     no: "Øvelse lagret",
     el: "Η άσκηση αποθηκεύτηκε"
   },
@@ -12164,6 +12957,7 @@ registerColocatedPhrases({
     ar: "هذا التمرين محفوظ بالفعل.",
     nl: "Deze oefening is al opgeslagen.",
     sv: "Den här övningen är redan sparad.",
+    da: "Denne øvelse er allerede gemt.",
     no: "Denne øvelsen er allerede lagret.",
     el: "Αυτή η άσκηση είναι ήδη αποθηκευμένη."
   },
@@ -12178,6 +12972,7 @@ registerColocatedPhrases({
     ar: "تم حفظ التمرين — متاح في الحساب ← البدء السريع والخلطات",
     nl: "Oefening opgeslagen — beschikbaar onder Account → Snelstart & Mixen",
     sv: "Övningen har sparats – finns under Konto → Snabbstart och mixar",
+    da: "Øvelse gemt – tilgængelig under Konto → Hurtigstart og mixer",
     no: "Øvelse lagret – tilgjengelig under Konto → Hurtigstart og mikser",
     el: "Η άσκηση αποθηκεύτηκε. Θα τη βρεις στον λογαριασμό → «Γρήγορη έναρξη και μιξ»"
   },
@@ -12192,6 +12987,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الواجب محليًا",
     nl: "Huiswerk lokaal opgeslagen",
     sv: "Läxan har sparats lokalt",
+    da: "Lektie gemt lokalt",
     no: "Lekse lagret lokalt",
     el: "Η εργασία αποθηκεύτηκε τοπικά"
   },
@@ -12206,6 +13002,7 @@ registerColocatedPhrases({
     ar: "تم حفظ التمرين محليًا",
     nl: "Oefening lokaal opgeslagen",
     sv: "Övningen har sparats lokalt",
+    da: "Øvelse gemt lokalt",
     no: "Øvelse lagret lokalt",
     el: "Η άσκηση αποθηκεύτηκε τοπικά"
   },
@@ -12220,6 +13017,7 @@ registerColocatedPhrases({
     ar: "أنجزت {name}!",
     nl: "{name} gehaald!",
     sv: "{name} klar!",
+    da: "{name} fuldført!",
     no: "{name} fullført!",
     el: "Τα κατάφερες: {name}!"
   },
@@ -12234,6 +13032,7 @@ registerColocatedPhrases({
     ar: "أنجزت الخلطة!",
     nl: "Mix gehaald!",
     sv: "Mixen är klar!",
+    da: "Mix fuldført!",
     no: "Miks fullført!",
     el: "Τα κατάφερες με το μιξ!"
   },
@@ -12248,6 +13047,7 @@ registerColocatedPhrases({
     ar: "تم",
     nl: "Klaar",
     sv: "Klar",
+    da: "Færdig",
     no: "Ferdig",
     el: "Τέλος"
   },
@@ -12262,6 +13062,7 @@ registerColocatedPhrases({
     ar: "انتهيت لليوم",
     nl: "Klaar voor vandaag",
     sv: "Klar för i dag",
+    da: "Færdig for i dag",
     no: "Ferdig for i dag",
     el: "Τέλος για σήμερα"
   },
@@ -12276,6 +13077,7 @@ registerColocatedPhrases({
     ar: "إعادة الخلطة",
     nl: "Mix herhalen",
     sv: "Upprepa mixen",
+    da: "Gentag mix",
     no: "Gjenta miks",
     el: "Επανάληψη μιξ"
   },
@@ -12290,6 +13092,7 @@ registerColocatedPhrases({
     ar: "جولة أخرى",
     nl: "Nog een ronde",
     sv: "En runda till",
+    da: "En runde til",
     no: "En runde til",
     el: "Άλλος ένας γύρος"
   },
@@ -12305,6 +13108,7 @@ registerColocatedPhrases({
     ar: "جاهز للكورال",
     nl: "Klaar voor het koor",
     sv: "Redo för kören",
+    da: "Korsanger-klar",
     no: "Korsanger-klar",
     el: "Έτοιμο για χορωδία"
   },
@@ -12319,6 +13123,7 @@ registerColocatedPhrases({
     ar: "السلّم كمرتكز، وفواصل نظيفة، وضبط جيد للنغمة – لكل من يريد الغناء في الكورال بثقة أكبر.",
     nl: "De toonladder als anker, zuivere intervallen en goede intonatie – voor iedereen die zekerder in een koor wil zingen.",
     sv: "Skalan som ankare, rena intervall och god intonation – för dig som vill sjunga säkrare i kör.",
+    da: "Skalaen som anker, rene intervaller og god intonation – for alle som vil synge tryggere i kor.",
     no: "Skalaen som anker, rene intervaller og god intonasjon – for alle som vil synge tryggere i kor.",
     el: "Η κλίμακα ως άγκυρα, καθαρά διαστήματα και καλή τονική ακρίβεια, για όποιον θέλει να τραγουδά με περισσότερη σιγουριά σε χορωδία."
   },
@@ -12333,6 +13138,7 @@ registerColocatedPhrases({
     ar: "السلّم كمرتكز",
     nl: "De toonladder als anker",
     sv: "Skalan som ankare",
+    da: "Skalaen som anker",
     no: "Skalaen som anker",
     el: "Η κλίμακα ως άγκυρα"
   },
@@ -12347,6 +13153,7 @@ registerColocatedPhrases({
     ar: "خطوات وقفزات في الماجور",
     nl: "Stappen en sprongen in majeur",
     sv: "Steg och språng i dur",
+    da: "Trin og spring i dur",
     no: "Trinn og sprang i dur",
     el: "Βήματα και πηδήματα σε μείζονα"
   },
@@ -12361,6 +13168,7 @@ registerColocatedPhrases({
     ar: "السلّم الكبير كاملاً",
     nl: "De hele majeurtoonladder",
     sv: "Hela durskalan",
+    da: "Hele durskalaen",
     no: "Hele durskalaen",
     el: "Ολόκληρη η μείζονα κλίμακα"
   },
@@ -12375,6 +13183,7 @@ registerColocatedPhrases({
     ar: "المينور والضبط النظيف",
     nl: "Mineur en zuiver stemmen",
     sv: "Moll och ren intonation",
+    da: "Mol og ren stemning",
     no: "Moll og ren stemming",
     el: "Ελάσσονα και σωστό κούρδισμα"
   },
@@ -12389,6 +13198,7 @@ registerColocatedPhrases({
     ar: "أغانٍ بالسمع",
     nl: "Nummers op gehoor",
     sv: "Låtar på gehör",
+    da: "Lyder på gehør",
     no: "Låter på gehør",
     el: "Τραγούδια με το αυτί"
   },
@@ -12403,6 +13213,7 @@ registerColocatedPhrases({
     ar: "تعرّف على الأكوردات والقفلات والألحان – لتستخرج الأغاني بالسمع بسرعة أكبر.",
     nl: "Akkoorden, cadensen en melodieën herkennen – zodat je nummers sneller op het gehoor uitzoekt.",
     sv: "Känn igen ackord, ackordföljder och melodier – så att du snabbare kan ta ut låtar.",
+    da: "Genkend akkorder, kadencer og melodier, så du lettere kan spille sange efter gehør.",
     no: "Kjenn igjen akkorder, kadenser og melodier – så du plukker sanger raskere på gehør.",
     el: "Αναγνώρισε συγχορδίες, διαδοχές και μελωδίες, για να βγάζεις τραγούδια πιο γρήγορα."
   },
@@ -12417,6 +13228,7 @@ registerColocatedPhrases({
     ar: "ماجور أم مينور؟",
     nl: "Majeur of mineur?",
     sv: "Dur eller moll?",
+    da: "Dur eller mol?",
     no: "Dur eller moll?",
     el: "Μείζονα ή ελάσσονα;"
   },
@@ -12431,6 +13243,7 @@ registerColocatedPhrases({
     ar: "الأكوردات الأربعة",
     nl: "De vier akkoorden",
     sv: "De fyra ackorden",
+    da: "De fire akkorder",
     no: "De fire akkordene",
     el: "Οι τέσσερις συγχορδίες"
   },
@@ -12445,6 +13258,7 @@ registerColocatedPhrases({
     ar: "تتبّع الألحان",
     nl: "Melodieën volgen",
     sv: "Känna in melodier",
+    da: "Følge melodier",
     no: "Følge melodier",
     el: "Στα ίχνη της μελωδίας"
   },
@@ -12459,6 +13273,7 @@ registerColocatedPhrases({
     ar: "التحكم في الإيقاع",
     nl: "Ritme in de vingers",
     sv: "Koll på rytmen",
+    da: "Kontrol på rytmen",
     no: "Kontroll på rytmen",
     el: "Ο ρυθμός στο χέρι σου"
   },
@@ -12473,6 +13288,7 @@ registerColocatedPhrases({
     ar: "كل شيء معًا",
     nl: "Alles samen",
     sv: "Allt tillsammans",
+    da: "Alt sammen",
     no: "Alt sammen",
     el: "Όλα μαζί"
   },
@@ -12487,6 +13303,7 @@ registerColocatedPhrases({
     ar: "السنة الأولى مع الآلة",
     nl: "Eerste jaar op een instrument",
     sv: "Första året på instrumentet",
+    da: "Første år med instrument",
     no: "Første år med instrument",
     el: "Πρώτος χρόνος με το όργανο"
   },
@@ -12501,6 +13318,7 @@ registerColocatedPhrases({
     ar: "اقرأ النوتات، واشعر بالإيقاع، واسمع فواصلك الأولى – بداية هادئة إلى جانب دروسك.",
     nl: "Noten lezen, ritme voelen en je eerste intervallen horen – een rustige start naast je lessen.",
     sv: "Läs noter, känn rytmen och hör dina första intervall – en lugn start vid sidan av lektionerna.",
+    da: "Læs noder, mærk rytmen og hør de første intervaller – en rolig start ved siden af undervisningen.",
     no: "Les noter, kjenn rytmen og hør de første intervallene – en rolig start ved siden av undervisningen.",
     el: "Διάβασε νότες, νιώσε τον ρυθμό και άκου τα πρώτα σου διαστήματα: μια ήρεμη αρχή δίπλα στα μαθήματά σου."
   },
@@ -12515,6 +13333,7 @@ registerColocatedPhrases({
     ar: "النوتات على المدرج",
     nl: "Noten op de notenbalk",
     sv: "Noter i systemet",
+    da: "Noder på nodesystemet",
     no: "Noter på notesystemet",
     el: "Νότες στο πεντάγραμμο"
   },
@@ -12529,6 +13348,7 @@ registerColocatedPhrases({
     ar: "النبض والميزان",
     nl: "Puls en maatsoort",
     sv: "Puls och takt",
+    da: "Puls og takt",
     no: "Puls og takt",
     el: "Παλμός και μέτρο"
   },
@@ -12543,6 +13363,7 @@ registerColocatedPhrases({
     ar: "الفواصل الأولى",
     nl: "Eerste intervallen",
     sv: "Första intervallen",
+    da: "Første intervaller",
     no: "Første intervaller",
     el: "Πρώτα διαστήματα"
   },
@@ -12557,6 +13378,7 @@ registerColocatedPhrases({
     ar: "الرموز والمصطلحات",
     nl: "Tekens en termen",
     sv: "Tecken och begrepp",
+    da: "Tegn og begreber",
     no: "Tegn og begreper",
     el: "Σύμβολα και όροι"
   },
@@ -12571,6 +13393,7 @@ registerColocatedPhrases({
     ar: "تدريب السمع لمساق الموسيقى المتقدم",
     nl: "Gehoortraining voor gevorderd muziekonderwijs",
     sv: "Gehörsträning för fördjupningskurser i musik",
+    da: "Hørelære for musikfordybning",
     no: "Hørelære for musikkfordypning",
     el: "Εξάσκηση της ακοής για προχωρημένα μαθήματα μουσικής"
   },
@@ -12585,6 +13408,7 @@ registerColocatedPhrases({
     ar: "إملاء موسيقي ومسافات وتآلفات بأربعة أصوات على غرار مساق الموسيقى المتقدم في بادن فورتمبيرغ. مسار مستقل وغير رسمي.",
     nl: "Dictees, intervallen en vierstemmige akkoorden naar voorbeeld van het gevorderde muziekvak in Baden-Württemberg. Onafhankelijk, niet officieel.",
     sv: "Diktat, intervall och fyrstämmiga ackord med fördjupningskursen i musik i Baden-Württemberg som förebild. Oberoende, inte officiellt.",
+    da: "Diktater, intervaller og firstemmige akkorder efter mønster af fordybningsfaget musik i Baden-Württemberg. Uafhængig, ikke officiel.",
     no: "Diktater, intervaller og firstemmige akkorder etter mønster av fordypningsfaget musikk i Baden-Württemberg. Uavhengig, ikke offisiell.",
     el: "Υπαγορεύσεις, διαστήματα και τετράφωνες συγχορδίες με βάση το προχωρημένο μάθημα μουσικής στη Βάδη-Βυρτεμβέργη. Ανεξάρτητο, όχι επίσημο."
   },
@@ -12599,6 +13423,7 @@ registerColocatedPhrases({
     ar: "أساسيات تدريب السمع للدراسة الجامعية",
     nl: "Conservatorium-gehoortraining · Basis",
     sv: "Gehör för musikhögskolan · Grunder",
+    da: "Hørelære for musikstudier · Grundlag",
     no: "Hørelære for musikkstudier · Grunnlag",
     el: "Ακοή για μουσικές σπουδές · Βάσεις"
   },
@@ -12613,6 +13438,7 @@ registerColocatedPhrases({
     ar: "مسافات وتوزيع أصوات التآلفات وانتقالات مقامية لاختبار القبول. تختلف المتطلبات من مؤسسة إلى أخرى. مسار مستقل وغير رسمي.",
     nl: "Intervallen, akkoordliggingen en modulaties voor het toelatingsexamen. De eisen verschillen per instelling. Onafhankelijk, niet officieel.",
     sv: "Intervall, ackordlägen och modulationer inför antagningsprov. Kraven varierar mellan skolorna. Oberoende, inte officiellt.",
+    da: "Intervaller, akkordbeliggenheder og modulationer til optagelsesprøven. Kravene varierer fra lærested til lærested. Uafhængig, ikke officiel.",
     no: "Intervaller, akkordleier og modulasjoner til opptaksprøven. Kravene varierer fra lærested til lærested. Uavhengig, ikke offisiell.",
     el: "Διαστήματα, θέσεις συγχορδιών και μετατροπίες για εισαγωγικές εξετάσεις. Οι απαιτήσεις διαφέρουν ανά ίδρυμα. Ανεξάρτητο, όχι επίσημο."
   },
@@ -12627,6 +13453,7 @@ registerColocatedPhrases({
     ar: "إملاء لحني في السلمين الكبير والصغير",
     nl: "Melodiedictee in majeur en mineur",
     sv: "Melodidiktat i dur och moll",
+    da: "Melodidiktat i dur og mol",
     no: "Melodidiktat i dur og moll",
     el: "Μελωδική υπαγόρευση σε μείζονα και ελάσσονα"
   },
@@ -12641,6 +13468,7 @@ registerColocatedPhrases({
     ar: "تآلفات بأربعة أصوات",
     nl: "Vierstemmige akkoorden",
     sv: "Fyrstämmiga ackord",
+    da: "Firstemmige akkorder",
     no: "Firstemmige akkorder",
     el: "Τετράφωνες συγχορδίες"
   },
@@ -12655,6 +13483,7 @@ registerColocatedPhrases({
     ar: "القفلات وأنواع النهايات",
     nl: "Cadensen en slotwendingen",
     sv: "Kadenser och slutfall",
+    da: "Kadencer og afslutningsformer",
     no: "Kadenser og avslutningsformer",
     el: "Πτώσεις και καταλήξεις"
   },
@@ -12669,6 +13498,7 @@ registerColocatedPhrases({
     ar: "مقارنة الجمل الموسيقية",
     nl: "Frasen vergelijken",
     sv: "Jämföra fraser",
+    da: "Sammenligne fraser",
     no: "Sammenligne fraser",
     el: "Σύγκριση φράσεων"
   },
@@ -12683,6 +13513,7 @@ registerColocatedPhrases({
     ar: "النوتات والمفاتيح",
     nl: "Noten en sleutels",
     sv: "Noter och klaver",
+    da: "Noder og nøgler",
     no: "Noter og nøkler",
     el: "Νότες και κλειδιά"
   },
@@ -12697,6 +13528,7 @@ registerColocatedPhrases({
     ar: "التآلفات وانقلاباتها",
     nl: "Akkoorden en omkeringen",
     sv: "Ackord och omvändningar",
+    da: "Akkorder og omvendinger",
     no: "Akkorder og omvendinger",
     el: "Συγχορδίες και αναστροφές"
   },
@@ -12711,6 +13543,7 @@ registerColocatedPhrases({
     ar: "نوع التآلف وانقلابه",
     nl: "Akkoordtype en omkering",
     sv: "Ackordtyp och läge",
+    da: "Akkordtype og omvending",
     no: "Akkordtype og omvending",
     el: "Είδος συγχορδίας και αναστροφή"
   },
@@ -12725,6 +13558,7 @@ registerColocatedPhrases({
     ar: "تمييز تغيّر السلم بالسمع",
     nl: "Toonsoortwisselingen horen",
     sv: "Höra tonartsbyten",
+    da: "Høre toneartskifte",
     no: "Høre toneartskifte",
     el: "Άκου αλλαγές τονικότητας"
   },
@@ -12739,6 +13573,7 @@ registerColocatedPhrases({
     ar: "النظرية والأذن · المستوى الأساسي",
     nl: "Theorie & gehoor · Basis",
     sv: "Musiklära och gehör · Grundnivå",
+    da: "Musikteori og gehør · Grundniveau",
     no: "Musikkteori og gehør · Grunnivå",
     el: "Θεωρία και ακοή · Βασικό επίπεδο"
   },
@@ -12753,6 +13588,7 @@ registerColocatedPhrases({
     ar: "النظرية والأذن · المستوى المتوسط",
     nl: "Theorie & gehoor · Vervolg",
     sv: "Musiklära och gehör · Mellannivå",
+    da: "Musikteori og gehør · Mellemniveau",
     no: "Musikkteori og gehør · Mellomnivå",
     el: "Θεωρία και ακοή · Μεσαίο επίπεδο"
   },
@@ -12767,6 +13603,7 @@ registerColocatedPhrases({
     ar: "النظرية والأذن · المستوى المتقدم",
     nl: "Theorie & gehoor · Gevorderd",
     sv: "Musiklära och gehör · Avancerad nivå",
+    da: "Musikteori og gehør · Videregående niveau",
     no: "Musikkteori og gehør · Videregående nivå",
     el: "Θεωρία και ακοή · Προχωρημένο επίπεδο"
   },
@@ -12781,6 +13618,7 @@ registerColocatedPhrases({
     ar: "الميزان، الفواصل حتى الخامسة، النوتات والمصطلحات الموسيقية – على غرار امتحان النظرية والأذن للمستوى البرونزي (D1) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي.",
     nl: "Maat, intervallen tot de kwint, noten en muziektermen – gebaseerd op het theorie- en gehoorexamen op bronsniveau (D1). Onafhankelijk, niet officieel.",
     sv: "Taktarter, intervall upp till kvinten, noter och musiktermer – med det tyska D1-provet i teori och gehör (brons) som förebild. Oberoende, inte officiellt.",
+    da: "Takt, intervaller op til kvinten, noder og fagbegreber – inspireret af teori- og hørelæreprøven på bronzeniveau (D1). Uafhængig, ikke officiel.",
     no: "Takt, intervaller opp til kvinten, noter og fagbegreper – inspirert av teori- og hørelæreprøven på bronsenivå (D1). Uavhengig, ikke offisiell.",
     el: "Μέτρο, διαστήματα έως την πέμπτη, νότες και μουσικοί όροι, κατά το πρότυπο της γερμανικής χάλκινης εξέτασης (D1). Ανεξάρτητο, όχι επίσημο."
   },
@@ -12795,6 +13633,7 @@ registerColocatedPhrases({
     ar: "أربعة موازين، الفواصل حتى الأوكتاف، الألحان وجميع السلالم – على غرار امتحان النظرية والأذن للمستوى الفضي (D2) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي.",
     nl: "Vier maatsoorten, intervallen tot het octaaf, melodieën en alle toonsoorten – gebaseerd op het theorie- en gehoorexamen op zilverniveau (D2). Onafhankelijk, niet officieel.",
     sv: "Fyra taktarter, intervall upp till oktaven, melodier och alla tonarter – med det tyska D2-provet i teori och gehör (silver) som förebild. Oberoende, inte officiellt.",
+    da: "Fire taktarter, intervaller op til oktaven, melodier og alle tonearter – inspireret af teori- og hørelæreprøven på sølvniveau (D2). Uafhængig, ikke officiel.",
     no: "Fire taktarter, intervaller opp til oktaven, melodier og alle tonearter – inspirert av teori- og hørelæreprøven på sølvnivå (D2). Uavhengig, ikke offisiell.",
     el: "Τέσσερα μέτρα, διαστήματα έως την οκτάβα, μελωδίες και όλες οι τονικότητες, κατά το πρότυπο της γερμανικής αργυρής εξέτασης (D2). Ανεξάρτητο, όχι επίσημο."
   },
@@ -12809,6 +13648,7 @@ registerColocatedPhrases({
     ar: "التريتون، الثلاثيات مع انقلاباتها، كوردات السابعة والإملاء اللحني – على غرار امتحان النظرية والأذن للمستوى الذهبي (D3) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي.",
     nl: "Tritonus, drieklanken met omkeringen, septiemakkoorden en melodiedictee – gebaseerd op het theorie- en gehoorexamen op goudniveau (D3). Onafhankelijk, niet officieel.",
     sv: "Tritonus, treklanger med omvändningar, septimackord och melodidiktat – med det tyska D3-provet i teori och gehör (guld) som förebild. Oberoende, inte officiellt.",
+    da: "Tritonus, treklange med omvendinger, septimakkorder og melodidiktat – inspireret af teori- og hørelæreprøven på guldniveau (D3). Uafhængig, ikke officiel.",
     no: "Tritonus, treklanger med omvendinger, septimakkorder og melodidiktat – inspirert av teori- og hørelæreprøven på gullnivå (D3). Uavhengig, ikke offisiell.",
     el: "Τρίτονο, τρίφωνες με αναστροφές, συγχορδίες με εβδόμη και μελωδική υπαγόρευση, κατά το πρότυπο της γερμανικής χρυσής εξέτασης (D3). Ανεξάρτητο, όχι επίσημο."
   },
@@ -12823,6 +13663,7 @@ registerColocatedPhrases({
     ar: "الفواصل حتى الخامسة",
     nl: "Intervallen tot de kwint",
     sv: "Intervall upp till kvinten",
+    da: "Intervaller op til kvinten",
     no: "Intervaller opp til kvinten",
     el: "Διαστήματα έως την πέμπτη"
   },
@@ -12837,6 +13678,7 @@ registerColocatedPhrases({
     ar: "النوتات والرموز",
     nl: "Noten en tekens",
     sv: "Noter och tecken",
+    da: "Noder og tegn",
     no: "Noter og tegn",
     el: "Νότες και σύμβολα"
   },
@@ -12851,6 +13693,7 @@ registerColocatedPhrases({
     ar: "السلالم الكبيرة والثلاثي",
     nl: "Majeurtoonsoorten en drieklanken",
     sv: "Durtonarter och treklang",
+    da: "Durtonearter og treklang",
     no: "Durtonearter og treklang",
     el: "Μείζονες τονικότητες και τρίφωνη"
   },
@@ -12865,6 +13708,7 @@ registerColocatedPhrases({
     ar: "الإيقاع في أربعة موازين",
     nl: "Ritme in vier maatsoorten",
     sv: "Rytm i fyra taktarter",
+    da: "Rytme i fire taktarter",
     no: "Rytme i fire taktarter",
     el: "Ρυθμός σε τέσσερα μέτρα"
   },
@@ -12879,6 +13723,7 @@ registerColocatedPhrases({
     ar: "الفواصل حتى الأوكتاف",
     nl: "Intervallen tot het octaaf",
     sv: "Intervall upp till oktaven",
+    da: "Intervaller op til oktaven",
     no: "Intervaller opp til oktaven",
     el: "Διαστήματα έως την οκτάβα"
   },
@@ -12893,6 +13738,7 @@ registerColocatedPhrases({
     ar: "نظرية الموسيقى",
     nl: "Muziektheorie",
     sv: "Musiklära",
+    da: "Musikteori",
     no: "Musikkteori",
     el: "Θεωρία της μουσικής"
   },
@@ -12907,6 +13753,7 @@ registerColocatedPhrases({
     ar: "الفواصل مع التريتون",
     nl: "Intervallen met tritonus",
     sv: "Intervall med tritonus",
+    da: "Intervaller med tritonus",
     no: "Intervaller med tritonus",
     el: "Διαστήματα με τρίτονο"
   },
@@ -12921,6 +13768,7 @@ registerColocatedPhrases({
     ar: "سماع الثلاثيات",
     nl: "Drieklanken horen",
     sv: "Höra treklanger",
+    da: "Høre treklange",
     no: "Høre treklanger",
     el: "Άκου τρίφωνες"
   },
@@ -12935,6 +13783,7 @@ registerColocatedPhrases({
     ar: "الإيقاع والرموز ومسار العزف",
     nl: "Ritme, tekens en verloop",
     sv: "Rytm, tecken och ordningsföljd",
+    da: "Rytme, tegn og forløb",
     no: "Rytme, tegn og forløp",
     el: "Ρυθμός, σύμβολα και πορεία"
   },
@@ -12949,6 +13798,7 @@ registerColocatedPhrases({
     ar: "مقالة معرفية",
     nl: "Kennisartikel",
     sv: "Kunskapsartikel",
+    da: "Vidensartikel",
     no: "Kunnskapsartikkel",
     el: "Άρθρο γνώσεων"
   },
@@ -12963,6 +13813,7 @@ registerColocatedPhrases({
     ar: "ناجح من {n}%",
     nl: "geslaagd vanaf {n} %",
     sv: "godkänt från {n} %",
+    da: "bestået fra {n} %",
     no: "bestått fra {n} %",
     el: "επιτυχία από {n} %"
   },
@@ -12977,6 +13828,7 @@ registerColocatedPhrases({
     ar: "معرفة · اقرأ مرة واحدة",
     nl: "Kennis · eenmaal lezen",
     sv: "Kunskap · läs en gång",
+    da: "Viden · læs én gang",
     no: "Kunnskap · les én gang",
     el: "Γνώσεις · μία ανάγνωση"
   },
@@ -12991,6 +13843,7 @@ registerColocatedPhrases({
     ar: "اكتملت كل المراحل",
     nl: "Alle etappes voltooid",
     sv: "Alla etapper klara",
+    da: "Alle etaper fuldført",
     no: "Alle etapper fullført",
     el: "Όλα τα στάδια ολοκληρώθηκαν"
   },
@@ -13005,6 +13858,7 @@ registerColocatedPhrases({
     ar: "المرحلة {n} من {total}",
     nl: "Etappe {n} van {total}",
     sv: "Etapp {n} av {total}",
+    da: "Etappe {n} af {total}",
     no: "Etappe {n} av {total}",
     el: "Στάδιο {n} από {total}"
   },
@@ -13019,6 +13873,7 @@ registerColocatedPhrases({
     ar: "{done} من {total} خطوات",
     nl: "{done} van {total} stappen",
     sv: "{done} av {total} steg",
+    da: "{done} af {total} trin",
     no: "{done} av {total} trinn",
     el: "{done} από {total} βήματα"
   },
@@ -13033,6 +13888,7 @@ registerColocatedPhrases({
     ar: "انتهى مسار «{title}» – يبقى تقدّمك محفوظًا.",
     nl: "Leerpad “{title}” beëindigd – je voortgang blijft bewaard.",
     sv: "Lärstigen ”{title}” har avslutats – dina framsteg finns kvar.",
+    da: "Læringsforløb »{title}« afsluttet – dine fremskridt bliver bevaret.",
     no: "Læringssti «{title}» avsluttet – fremgangen din blir bevart.",
     el: "Το μονοπάτι μάθησης «{title}» τελείωσε. Η πρόοδός σου διατηρείται."
   },
@@ -13047,6 +13903,7 @@ registerColocatedPhrases({
     ar: "مسار جديد: «{title}».",
     nl: "Nieuw leerpad: “{title}”.",
     sv: "Ny lärstig: ”{title}”.",
+    da: "Nyt læringsforløb: »{title}«.",
     no: "Ny læringssti: «{title}».",
     el: "Νέο μονοπάτι μάθησης: «{title}»."
   },
@@ -13061,6 +13918,7 @@ registerColocatedPhrases({
     ar: "المرحلة {n}",
     nl: "Etappe {n}",
     sv: "Etapp {n}",
+    da: "Etappe {n}",
     no: "Etappe {n}",
     el: "Στάδιο {n}"
   },
@@ -13075,6 +13933,7 @@ registerColocatedPhrases({
     ar: "اكتمل مسار «{title}»!",
     nl: "Leerpad “{title}” voltooid!",
     sv: "Lärstigen ”{title}” är klar!",
+    da: "Læringsforløb »{title}« fuldført!",
     no: "Læringssti «{title}» fullført!",
     el: "Ολοκλήρωσες το μονοπάτι μάθησης «{title}»!"
   },
@@ -13089,6 +13948,7 @@ registerColocatedPhrases({
     ar: "اكتملت الخطوة – أصبحت متمكنًا منها.",
     nl: "Stap voltooid – die zit er goed in.",
     sv: "Steget är klart – det sitter säkert.",
+    da: "Trin fuldført – sidder trygt.",
     no: "Trinn fullført – sitter trygt.",
     el: "Το βήμα ολοκληρώθηκε, το κατέχεις."
   },
@@ -13103,6 +13963,7 @@ registerColocatedPhrases({
     ar: "مكتمل",
     nl: "Voltooid",
     sv: "Klart",
+    da: "Fuldført",
     no: "Fullført",
     el: "Ολοκληρώθηκε"
   },
@@ -13117,6 +13978,7 @@ registerColocatedPhrases({
     ar: "{n} مراحل · نحو {w} أسابيع",
     nl: "{n} etappes · ca. {w} weken",
     sv: "{n} etapper · cirka {w} veckor",
+    da: "{n} etaper · ca. {w} uger",
     no: "{n} etapper · ca. {w} uker",
     el: "{n} στάδια · περίπου {w} εβδομάδες"
   },
@@ -13131,6 +13993,7 @@ registerColocatedPhrases({
     ar: "يقودك المسار على مراحل نحو هدف. يستخدم التمارين الموجودة – ويُحتسب تقدّمك تلقائيًا، بما في ذلك ما أنجزته سابقًا.",
     nl: "Een leerpad brengt je in etappes naar een doel. Het gebruikt de oefeningen die er al zijn – je voortgang telt automatisch mee, ook wat je eerder hebt gedaan.",
     sv: "En lärstig leder dig i etapper mot ett mål. Den använder övningarna du redan känner till – framstegen räknas automatiskt, även det du har gjort tidigare.",
+    da: "Et læringsforløb leder dig i etaper mod et mål. Den bruger øvelserne som allerede findes – dine fremskridt tæller automatisk med, også det du har gjort tidligere.",
     no: "En læringssti leder deg i etapper mot et mål. Den bruker øvelsene som allerede finnes – fremgangen din teller automatisk med, også det du har gjort tidligere.",
     el: "Ένα μονοπάτι μάθησης σε οδηγεί σταδιακά σε έναν στόχο. Χρησιμοποιεί ασκήσεις που ήδη ξέρεις, και η πρόοδός σου μετρά αυτόματα, μαζί με όσα έκανες πριν."
   },
@@ -13155,6 +14018,7 @@ registerColocatedPhrases({
     ar: "التالي: {step}",
     nl: "Verder: {step}",
     sv: "Fortsätt: {step}",
+    da: "Videre: {step}",
     no: "Videre: {step}",
     el: "Συνέχεια: {step}"
   },
@@ -13169,6 +14033,7 @@ registerColocatedPhrases({
     ar: "تابع المسار: {step}",
     nl: "Pad hervatten: {step}",
     sv: "Fortsätt stigen: {step}",
+    da: "Fortsæt sti: {step}",
     no: "Fortsett sti: {step}",
     el: "Συνέχεια μονοπατιού: {step}"
   },
@@ -13183,6 +14048,7 @@ registerColocatedPhrases({
     ar: "ابدأ هذا المسار",
     nl: "Pad starten",
     sv: "Starta stigen",
+    da: "Start sti",
     no: "Start sti",
     el: "Έναρξη μονοπατιού"
   },
@@ -13197,6 +14063,7 @@ registerColocatedPhrases({
     ar: "تمّ",
     nl: "Klaar",
     sv: "Klart",
+    da: "Færdig",
     no: "Ferdig",
     el: "Έγινε"
   },
@@ -13211,6 +14078,7 @@ registerColocatedPhrases({
     ar: "الأفضل {n}%",
     nl: "Beste score {n} %",
     sv: "Bäst {n} %",
+    da: "Beste {n} %",
     no: "Beste {n} %",
     el: "Καλύτερο {n} %"
   },
@@ -13225,6 +14093,7 @@ registerColocatedPhrases({
     ar: "المرحلة {n} · {title}",
     nl: "Etappe {n} · {title}",
     sv: "Etapp {n} · {title}",
+    da: "Etappe {n} · {title}",
     no: "Etappe {n} · {title}",
     el: "Στάδιο {n} · {title}"
   },
@@ -13239,6 +14108,7 @@ registerColocatedPhrases({
     ar: "أنهِ هذا المسار",
     nl: "Pad beëindigen",
     sv: "Avsluta stigen",
+    da: "Afslut sti",
     no: "Avslutt sti",
     el: "Τέλος μονοπατιού"
   },
@@ -13253,6 +14123,7 @@ registerColocatedPhrases({
     ar: "يبقى تقدّمك محفوظًا.",
     nl: "Je voortgang blijft bewaard.",
     sv: "Dina framsteg finns kvar.",
+    da: "Dine fremskridt bliver bevaret.",
     no: "Fremgangen din blir bevart.",
     el: "Η πρόοδός σου διατηρείται."
   },
@@ -13267,6 +14138,7 @@ registerColocatedPhrases({
     ar: "كل المسارات",
     nl: "Alle leerpaden",
     sv: "Alla lärstigar",
+    da: "Alle læringsforløb",
     no: "Alle læringsstier",
     el: "Όλα τα μονοπάτια μάθησης"
   },
@@ -13281,6 +14153,7 @@ registerColocatedPhrases({
     ar: "مسارات التعلّم",
     nl: "Leerpaden",
     sv: "Lärstigar",
+    da: "Læringsforløb",
     no: "Læringsstier",
     el: "Μονοπάτια μάθησης"
   },
@@ -13295,6 +14168,7 @@ registerColocatedPhrases({
     ar: "أحسنت! هل تريد مسارًا جديدًا؟",
     nl: "Gelukt! Zin in een nieuw pad?",
     sv: "Klart! Sugen på en ny stig?",
+    da: "Fuldført! Lyst på en ny sti?",
     no: "Fullført! Lyst på en ny sti?",
     el: "Τα κατάφερες! Θέλεις νέο μονοπάτι;"
   },
@@ -13309,6 +14183,7 @@ registerColocatedPhrases({
     ar: "مسار التعلّم",
     nl: "Leerpad",
     sv: "Lärstig",
+    da: "Læringsforløb",
     no: "Læringssti",
     el: "Μονοπάτι μάθησης"
   },
@@ -13323,6 +14198,7 @@ registerColocatedPhrases({
     ar: "اختر مسارًا",
     nl: "Leerpad kiezen",
     sv: "Välj lärstig",
+    da: "Vælg læringsforløb",
     no: "Velg læringssti",
     el: "Επιλογή μονοπατιού μάθησης"
   },
@@ -13337,6 +14213,7 @@ registerColocatedPhrases({
     ar: "طرق موجَّهة نحو هدف – على مراحل.",
     nl: "Begeleide routes naar een doel – in etappes.",
     sv: "Vägledda rutter till ett mål – i etapper.",
+    da: "Guidede veje mod et mål – i etaper.",
     no: "Veiledede veier mot et mål – i etapper.",
     el: "Καθοδηγούμενες διαδρομές προς έναν στόχο, σε στάδια."
   },
@@ -13351,6 +14228,7 @@ registerColocatedPhrases({
     ar: "طرق موجَّهة نحو هدف",
     nl: "Begeleide routes naar een doel",
     sv: "Vägledda rutter till ett mål",
+    da: "Guidede veje mod et mål",
     no: "Veiledede veier mot et mål",
     el: "Καθοδηγούμενες διαδρομές προς έναν στόχο"
   },
@@ -13365,6 +14243,7 @@ registerColocatedPhrases({
     ar: "من مسار تعلّمك",
     nl: "Uit je leerpad",
     sv: "Från din lärstig",
+    da: "Fra dit læringsforløb",
     no: "Fra læringsstien din",
     el: "Από το μονοπάτι μάθησής σου"
   },
@@ -13379,6 +14258,7 @@ registerColocatedPhrases({
     ar: "{done} من {total} خطوة إلزامية",
     nl: "{done} van {total} verplichte stappen",
     sv: "{done} av {total} obligatoriska steg",
+    da: "{done} af {total} obligatoriske trin",
     no: "{done} av {total} obligatoriske trinn",
     el: "{done} από {total} απαραίτητα βήματα"
   },
@@ -13393,6 +14273,7 @@ registerColocatedPhrases({
     ar: "اختياري",
     nl: "Optioneel",
     sv: "Valfritt",
+    da: "Valgfrit",
     no: "Valgfritt",
     el: "Προαιρετικά"
   },
@@ -13407,6 +14288,7 @@ registerColocatedPhrases({
     ar: "أحسنت! أتقنت جميع الخطوات الإلزامية. ستعود المستويات التي أتقنتها في الجولة اليومية للمراجعة.",
     nl: "Gelukt! Alle verplichte stappen zijn onder de knie. Beheerste niveaus komen terug als opfrisser in je dagronde.",
     sv: "Klart! Alla obligatoriska steg sitter säkert. Säkra nivåer kommer tillbaka för uppfräschning i dagens runda.",
+    da: "Fuldført! Alle obligatoriske trin sidder. Trygge niveauer kommer tilbage for opfriskning i dagens runde.",
     no: "Fullført! Alle obligatoriske trinn sitter. Trygge nivåer kommer tilbake for oppfriskning i dagens runde.",
     el: "Τα κατάφερες! Έχεις κατακτήσει όλα τα απαραίτητα βήματα. Τα επίπεδα που κατέχεις επιστρέφουν για φρεσκάρισμα στον Γύρο της ημέρας."
   },
@@ -13421,6 +14303,7 @@ registerColocatedPhrases({
     ar: "شارك المرحلة: {title}",
     nl: "Etappe delen: {title}",
     sv: "Dela etapp: {title}",
+    da: "Del etape: {title}",
     no: "Del etappe: {title}",
     el: "Κοινοποίηση σταδίου: {title}"
   },
@@ -13435,6 +14318,7 @@ registerColocatedPhrases({
     ar: "{done} من {total} خطوة اختيارية",
     nl: "{done} van {total} optionele stappen",
     sv: "{done} av {total} valfria steg",
+    da: "{done} af {total} valgfrie trin",
     no: "{done} av {total} valgfrie trinn",
     el: "{done} από {total} προαιρετικά βήματα"
   },
@@ -13449,6 +14333,7 @@ registerColocatedPhrases({
     ar: "عدد الخطوات: {n}",
     nl: "{n} stappen",
     sv: "{n} steg",
+    da: "{n} trin",
     no: "{n} trinn",
     el: "{n} βήματα"
   },
@@ -13463,6 +14348,7 @@ registerColocatedPhrases({
     ar: "مسار التعلّم هذا مخفي في وضع الاستكشاف.",
     nl: "Dit leerpad is verborgen in de Ontdekkersmodus.",
     sv: "Den här lärstigen är dold i upptäckarläget.",
+    da: "Dette læringsforløb er skjult i »Gå på opdagelse«.",
     no: "Denne læringsstien er skjult i utforskermodus.",
     el: "Αυτό το μονοπάτι μάθησης είναι κρυμμένο στη Λειτουργία εξερεύνησης."
   },
@@ -13477,6 +14363,7 @@ registerColocatedPhrases({
     ar: "شارك مسار التعلّم",
     nl: "Leerpad delen",
     sv: "Dela lärstig",
+    da: "Del læringsforløb",
     no: "Del læringssti",
     el: "Κοινοποίηση μονοπατιού μάθησης"
   },
@@ -13491,6 +14378,7 @@ registerColocatedPhrases({
     ar: "شارك رابط مسار التعلّم أو المرحلة أو رمز QR الخاص بهما، من دون حساب أو خادم.",
     nl: "Deel de link of QR-code voor het leerpad of de etappe, helemaal zonder account of server.",
     sv: "Dela länken eller QR-koden till lärstigen eller etappen, utan konto eller server.",
+    da: "Del linket eller QR-koden til læringsforløbet eller etapen, helt uden konto eller server.",
     no: "Del lenken eller QR-koden til læringsstien eller etappen, helt uten konto eller server.",
     el: "Μοιράσου τον σύνδεσμο ή τον κωδικό QR για το μονοπάτι ή το στάδιο, χωρίς λογαριασμό ή διακομιστή."
   },
@@ -13505,6 +14393,7 @@ registerColocatedPhrases({
     ar: "رمز QR لمسار التعلّم",
     nl: "QR-code voor het leerpad",
     sv: "QR-kod för lärstigen",
+    da: "QR-kode for læringsforløbet",
     no: "QR-kode for læringsstien",
     el: "Κωδικός QR για το μονοπάτι μάθησης"
   },
@@ -13519,6 +14408,7 @@ registerColocatedPhrases({
     ar: "نُسخ رابط مسار التعلّم",
     nl: "Leerpad-link gekopieerd",
     sv: "Länken till lärstigen har kopierats",
+    da: "Link til læringsforløb kopieret",
     no: "Lenke til læringssti kopiert",
     el: "Ο σύνδεσμος του μονοπατιού αντιγράφηκε"
   },
@@ -13533,6 +14423,7 @@ registerColocatedPhrases({
     ar: "مسار تعلّم Lauscher",
     nl: "Lauscher Leerpad",
     sv: "Lauscher-lärstig",
+    da: "Lauscher læringsforløb",
     no: "Lauscher læringssti",
     el: "Μονοπάτι μάθησης Lauscher"
   },
@@ -13547,6 +14438,7 @@ registerColocatedPhrases({
     ar: "مرحلة مشتركة",
     nl: "Gedeelde etappe",
     sv: "Delad etapp",
+    da: "Delt etape",
     no: "Delt etappe",
     el: "Κοινοποιημένο στάδιο"
   },
@@ -13561,6 +14453,7 @@ registerColocatedPhrases({
     ar: "مسار تعلّم مشترك",
     nl: "Gedeeld leerpad",
     sv: "Delad lärstig",
+    da: "Delt læringsforløb",
     no: "Delt læringssti",
     el: "Κοινοποιημένο μονοπάτι μάθησης"
   },
@@ -13575,6 +14468,7 @@ registerColocatedPhrases({
     ar: "افتح المرحلة",
     nl: "Etappe openen",
     sv: "Öppna etappen",
+    da: "Åbn etape",
     no: "Åpne etappe",
     el: "Άνοιγμα σταδίου"
   },
@@ -13589,6 +14483,7 @@ registerColocatedPhrases({
     ar: "افتح المسار",
     nl: "Pad openen",
     sv: "Öppna stigen",
+    da: "Åbn sti",
     no: "Åpne sti",
     el: "Άνοιγμα μονοπατιού"
   },
@@ -13603,6 +14498,7 @@ registerColocatedPhrases({
     ar: "فعّل المسار وافتحه",
     nl: "Pad activeren & openen",
     sv: "Aktivera och öppna stigen",
+    da: "Aktiver og åbn sti",
     no: "Aktiver og åpne sti",
     el: "Ενεργοποίηση και άνοιγμα μονοπατιού"
   },
@@ -13617,6 +14513,7 @@ registerColocatedPhrases({
     ar: "▶ ابدأ",
     nl: "▶ Aan de slag",
     sv: "▶ Kom igång",
+    da: "▶ Kom i gang",
     no: "▶ Kom i gang",
     el: "▶ Ξεκινάμε"
   },
@@ -13631,6 +14528,7 @@ registerColocatedPhrases({
     ar: "عرض فقط",
     nl: "Alleen bekijken",
     sv: "Visa bara",
+    da: "Kun se",
     no: "Bare se",
     el: "Μόνο προβολή"
   },
@@ -13645,6 +14543,7 @@ registerColocatedPhrases({
     ar: "♫ استمع إلى عزف إضافي · كبير وصغير",
     nl: "♫ Toegift horen · Majeur en mineur",
     sv: "♫ Lyssna på ett extranummer · Dur och moll",
+    da: "♫ Hør ekstranummer · Dur og mol",
     no: "♫ Hør ekstranummer · Dur og moll",
     el: "♫ Άκου ένα encore · Μείζονα και ελάσσονα"
   },
@@ -13659,6 +14558,7 @@ registerColocatedPhrases({
     ar: "فعّل الصوت واختر آلة لعزف التآلفات في المازج.",
     nl: "Zet het geluid en een akkoordinstrument in de mixer aan.",
     sv: "Slå på ljudet och ett ackordinstrument i mixern.",
+    da: "Slå lyden til og et akkordinstrument i mixeren.",
     no: "Slå på lyden og et akkordinstrument i mikseren.",
     el: "Άνοιξε τον ήχο και ένα όργανο συγχορδιών στον μίκτη."
   },
@@ -13673,6 +14573,7 @@ registerColocatedPhrases({
     ar: "تنخفض الدرجة الثالثة نصف نغمة.",
     nl: "De terts daalt een halve toon.",
     sv: "Tersen sjunker en halvton.",
+    da: "Tertsen synker med en halvtone.",
     no: "Tersen synker med en halvtone.",
     el: "Η τρίτη κατεβαίνει ένα ημιτόνιο."
   },
@@ -13687,6 +14588,7 @@ registerColocatedPhrases({
     ar: "الكبير أولًا، ثم الصغير.",
     nl: "Eerst majeur, dan mineur.",
     sv: "Först dur, sedan moll.",
+    da: "Først dur, derefter mol.",
     no: "Først dur, deretter moll.",
     el: "Πρώτα μείζονα, μετά ελάσσονα."
   },
@@ -13701,6 +14603,7 @@ registerColocatedPhrases({
     ar: "نهاية بتآلف كبير",
     nl: "Slot in majeur",
     sv: "Slut i dur",
+    da: "Afslutning i dur",
     no: "Avslutning i dur",
     el: "Τέλος σε μείζονα"
   },
@@ -13715,6 +14618,7 @@ registerColocatedPhrases({
     ar: "نهاية بتآلف صغير",
     nl: "Slot in mineur",
     sv: "Slut i moll",
+    da: "Afslutning i mol",
     no: "Avslutning i moll",
     el: "Τέλος σε ελάσσονα"
   },
@@ -13729,6 +14633,7 @@ registerColocatedPhrases({
     ar: "أعِد التشغيل.",
     nl: "Start het afspelen opnieuw.",
     sv: "Starta uppspelningen igen.",
+    da: "Prøv at starte afspilningen igen.",
     no: "Prøv å starte avspillingen på nytt.",
     el: "Δοκίμασε ξανά την αναπαραγωγή."
   },
@@ -13743,6 +14648,7 @@ registerColocatedPhrases({
     ar: "▶ كبير",
     nl: "▶ Majeur",
     sv: "▶ Dur",
+    da: "▶ Dur",
     no: "▶ Dur",
     el: "▶ Μείζονα"
   },
@@ -13757,6 +14663,7 @@ registerColocatedPhrases({
     ar: "▶ صغير",
     nl: "▶ Mineur",
     sv: "▶ Moll",
+    da: "▶ Mol",
     no: "▶ Moll",
     el: "▶ Ελάσσονα"
   },
@@ -13771,6 +14678,7 @@ registerColocatedPhrases({
     ar: "استمع إلى الفرق فقط",
     nl: "Alleen het verschil horen",
     sv: "Lyssna bara på skillnaden",
+    da: "Hør kun forskellen",
     no: "Hør bare forskjellen",
     el: "Άκου μόνο τη διαφορά"
   },
@@ -13785,6 +14693,7 @@ registerColocatedPhrases({
     ar: "استمع إلى المقطوعة الأخرى",
     nl: "Ander stuk horen",
     sv: "Lyssna på det andra stycket",
+    da: "Hør det andet stykke",
     no: "Hør det andre stykket",
     el: "Άκου άλλο κομμάτι"
   },
@@ -13799,6 +14708,7 @@ registerColocatedPhrases({
     ar: "تتغيّر نغمة واحدة فقط. أيّ النهايتين تفضّل؟",
     nl: "Alleen één toon verandert. Welk slot vind je mooier?",
     sv: "Bara en ton ändras. Vilket slut gillar du bäst?",
+    da: "Kun én tone ændrer sig. Hvilken afslutning kan lide du bedst?",
     no: "Bare én tone endrer seg. Hvilken avslutning liker du best?",
     el: "Αλλάζει μόνο μία νότα. Ποιο τέλος προτιμάς;"
   },
@@ -13813,6 +14723,7 @@ registerColocatedPhrases({
     ar: "العودة إلى الملخّص",
     nl: "Terug naar de terugblik",
     sv: "Tillbaka till sammanfattningen",
+    da: "Tilbage til opsummeringen",
     no: "Tilbake til oppsummeringen",
     el: "Πίσω στην ανασκόπηση"
   },
@@ -13827,6 +14738,7 @@ registerColocatedPhrases({
     ar: "العودة إلى مسار التعلّم",
     nl: "Terug naar het leerpad",
     sv: "Tillbaka till lärstigen",
+    da: "Tilbage til læringsforløbet",
     no: "Tilbake til læringsstien",
     el: "Πίσω στο μονοπάτι μάθησης"
   },
@@ -13841,6 +14753,7 @@ registerColocatedPhrases({
     ar: "تعذّرت استعادة المقارنة السمعية السابقة.",
     nl: "De eerdere luistervergelijking kon niet worden hersteld.",
     sv: "Den tidigare lyssningsjämförelsen kunde inte återställas.",
+    da: "Den seneste lyttesammenligning kunne ikke gendannes.",
     no: "Den tidligere lyttesammenligningen kunne ikke gjenopprettes.",
     el: "Δεν ήταν δυνατή η επαναφορά της προηγούμενης σύγκρισης ακοής."
   },
@@ -13855,6 +14768,7 @@ registerColocatedPhrases({
     ar: "لم يتم حفظ المقارنة السمعية.",
     nl: "Luistervergelijking niet opgeslagen.",
     sv: "Lyssningsjämförelsen sparades inte.",
+    da: "Lyttesammenligningen blev ikke gemt.",
     no: "Lyttesammenligningen ble ikke lagret.",
     el: "Η σύγκριση ακοής δεν αποθηκεύτηκε."
   },
@@ -13869,6 +14783,7 @@ registerColocatedPhrases({
     ar: "إعادة المحاولة",
     nl: "Opnieuw proberen",
     sv: "Försök igen",
+    da: "Prøv igen",
     no: "Prøv igjen",
     el: "Νέα προσπάθεια"
   },
@@ -13883,6 +14798,7 @@ registerColocatedPhrases({
     ar: "تم حفظ المقارنة السمعية الجديدة.",
     nl: "Nieuwe luistervergelijking opgeslagen.",
     sv: "Ny lyssningsjämförelse sparad.",
+    da: "Ny lyttesammenligning gemt.",
     no: "Ny lyttesammenligning lagret.",
     el: "Η νέα σύγκριση ακοής αποθηκεύτηκε."
   },
@@ -13897,6 +14813,7 @@ registerColocatedPhrases({
     ar: "كانت الجولتان صحيحتين بالكامل.",
     nl: "Beide rondes waren helemaal goed.",
     sv: "Båda omgångarna var helt rätt.",
+    da: "Begge runder var helt rigtige.",
     no: "Begge rundene var helt riktige.",
     el: "Και οι δύο γύροι ήταν ολόσωστοι."
   },
@@ -13911,6 +14828,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية تعرّفت على تآلف واحد أكثر.",
     nl: "De tweede keer heb je één akkoord meer herkend.",
     sv: "Andra gången kände du igen ett ackord till.",
+    da: "Anden gang kendte du igen én akkord mere.",
     no: "Andre gang kjente du igjen én akkord mer.",
     el: "Τη δεύτερη φορά αναγνώρισες μία συγχορδία παραπάνω."
   },
@@ -13925,6 +14843,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية تعرّفت على {n} تآلفات أكثر.",
     nl: "De tweede keer heb je {n} akkoorden meer herkend.",
     sv: "Andra gången kände du igen {n} ackord till.",
+    da: "Anden gang kendte du igen {n} akkorder mere.",
     no: "Andre gang kjente du igjen {n} akkorder mer.",
     el: "Τη δεύτερη φορά αναγνώρισες {n} συγχορδίες παραπάνω."
   },
@@ -13939,6 +14858,7 @@ registerColocatedPhrases({
     ar: "لم يكن أي تآلف صحيحاً في كلتا الجولتين بعد.",
     nl: "In beide rondes was nog geen akkoord goed.",
     sv: "Inget ackord var rätt någon av dagarna än.",
+    da: "Ingen rigtige akkorder på de to dage.",
     no: "Ingen av dagene hadde noen riktig akkord ennå.",
     el: "Σε κανέναν γύρο δεν υπήρχε ακόμη σωστή συγχορδία."
   },
@@ -13953,6 +14873,7 @@ registerColocatedPhrases({
     ar: "في كلا اليومين تعرّفت على {n} من {total}.",
     nl: "Op beide dagen heb je er {n} van de {total} herkend.",
     sv: "Båda dagarna kände du igen {n} av {total}.",
+    da: "På begge dagene kendte du igen {n} af {total}.",
     no: "På begge dagene kjente du igjen {n} av {total}.",
     el: "Και τις δύο μέρες αναγνώρισες {n} από {total}."
   },
@@ -13967,6 +14888,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية لم يكن أي تآلف صحيحاً.",
     nl: "De tweede keer was geen enkel akkoord goed.",
     sv: "Andra gången var inget ackord rätt.",
+    da: "Anden gang var ingen af akkorderne rigtige.",
     no: "Andre gang var ingen akkord riktig.",
     el: "Τη δεύτερη φορά καμία συγχορδία δεν ήταν σωστή."
   },
@@ -13981,6 +14903,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية كانت النتيجة {n} من {total}.",
     nl: "De tweede keer waren het er {n} van de {total}.",
     sv: "Andra gången blev det {n} av {total}.",
+    da: "Anden gang var det {n} af {total}.",
     no: "Andre gang var det {n} av {total}.",
     el: "Τη δεύτερη φορά ήταν {n} από {total}."
   },
@@ -13995,6 +14918,7 @@ registerColocatedPhrases({
     ar: "عرض النتيجة السابقة",
     nl: "Eerder resultaat bekijken",
     sv: "Visa tidigare resultat",
+    da: "Se tidligere resultat",
     no: "Se tidligere resultat",
     el: "Προβολή προηγούμενου αποτελέσματος"
   },
@@ -14009,6 +14933,7 @@ registerColocatedPhrases({
     ar: "من خطة سابقة · يمكنك البدء من جديد متى شئت",
     nl: "Uit een eerder takenplan · begin opnieuw als je wilt",
     sv: "Från en äldre uppgiftsplan · börja om om du vill",
+    da: "Fra en tidligere opgaveplan · start igen hvis du vil",
     no: "Fra en tidligere oppgaveplan · start på nytt hvis du vil",
     el: "Από παλιότερο σχέδιο ασκήσεων · ξεκίνα από την αρχή, αν θέλεις"
   },
@@ -14023,6 +14948,7 @@ registerColocatedPhrases({
     ar: "عرض",
     nl: "Bekijken",
     sv: "Visa",
+    da: "Se",
     no: "Se",
     el: "Προβολή"
   },
@@ -14037,6 +14963,7 @@ registerColocatedPhrases({
     ar: "ما مدى تمييزك اليوم بين الكبير والصغير؟",
     nl: "Hoe goed herken je vandaag majeur en mineur?",
     sv: "Hur bra känner du igen dur och moll i dag?",
+    da: "Hvor godt genkender du dur og mol i dag?",
     no: "Hvor godt kjenner du igjen dur og moll i dag?",
     el: "Πόσο καλά ξεχωρίζεις σήμερα μείζονα από ελάσσονα;"
   },
@@ -14051,6 +14978,7 @@ registerColocatedPhrases({
     ar: "اختياري · 12 تآلفاً على البيانو",
     nl: "Vrijwillig · 12 akkoorden op de piano",
     sv: "Frivilligt · 12 ackord på flygel",
+    da: "Valgfrit · 12 akkorder på flygel",
     no: "Valgfritt · 12 akkorder på flygel",
     el: "Προαιρετικά · 12 συγχορδίες στο πιάνο"
   },
@@ -14065,6 +14993,7 @@ registerColocatedPhrases({
     ar: "الاستماع إلى 12 تآلفاً",
     nl: "12 akkoorden horen",
     sv: "Lyssna på 12 ackord",
+    da: "Hør 12 akkorder",
     no: "Hør 12 akkorder",
     el: "Άκου 12 συγχορδίες"
   },
@@ -14079,6 +15008,7 @@ registerColocatedPhrases({
     ar: "تم حفظ الجولة الأولى · يمكنك عرض النتيجة متى شئت",
     nl: "Eerste ronde opgeslagen · bekijk het resultaat als je wilt",
     sv: "Första omgången sparad · visa resultatet om du vill",
+    da: "Første runde gemt · se resultat hvis du vil",
     no: "Første runde lagret · se resultat hvis du vil",
     el: "Ο πρώτος έλεγχος αποθηκεύτηκε · δες το αποτέλεσμα, αν θέλεις"
   },
@@ -14093,6 +15023,7 @@ registerColocatedPhrases({
     ar: "النتيجة الأولى",
     nl: "Eerste resultaat",
     sv: "Första resultatet",
+    da: "Første resultat",
     no: "Første resultat",
     el: "Πρώτο αποτέλεσμα"
   },
@@ -14107,6 +15038,7 @@ registerColocatedPhrases({
     ar: "هل أنت مستعد للجولة السمعية الثانية؟",
     nl: "Klaar voor de tweede ronde?",
     sv: "Redo för andra omgången?",
+    da: "Klar for andre runde?",
     no: "Klar for andre runde?",
     el: "Έτοιμο το αυτί για τον δεύτερο έλεγχο;"
   },
@@ -14121,6 +15053,7 @@ registerColocatedPhrases({
     ar: "اختياري · 12 تآلفاً جديداً على البيانو",
     nl: "Vrijwillig · 12 nieuwe akkoorden op de piano",
     sv: "Frivilligt · 12 nya ackord på flygel",
+    da: "Valgfrit · 12 nye akkorder på flygel",
     no: "Valgfritt · 12 nye akkorder på flygel",
     el: "Προαιρετικά · 12 νέες συγχορδίες στο πιάνο"
   },
@@ -14135,6 +15068,7 @@ registerColocatedPhrases({
     ar: "عرض مقارنتي السمعية",
     nl: "Mijn luistervergelijking bekijken",
     sv: "Visa min lyssningsjämförelse",
+    da: "Se min lyttesammenligning",
     no: "Se min lyttesammenligning",
     el: "Προβολή της σύγκρισης ακοής μου"
   },
@@ -14149,6 +15083,7 @@ registerColocatedPhrases({
     ar: "{first} و{second}",
     nl: "{first} en {second}",
     sv: "{first} och {second}",
+    da: "{first} og {second}",
     no: "{first} og {second}",
     el: "{first} και {second}"
   },
@@ -14163,6 +15098,7 @@ registerColocatedPhrases({
     ar: "مقارنتي السمعية",
     nl: "Mijn luistervergelijking",
     sv: "Min lyssningsjämförelse",
+    da: "Min lyttesammenligning",
     no: "Min lyttesammenligning",
     el: "Η σύγκριση ακοής μου"
   },
@@ -14177,6 +15113,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية · كبير أم صغير؟",
     nl: "Tweede ronde · Majeur of mineur?",
     sv: "Andra omgången · Dur eller moll?",
+    da: "Andre runde · Dur eller mol?",
     no: "Andre runde · Dur eller moll?",
     el: "Δεύτερος έλεγχος · Μείζονα ή ελάσσονα;"
   },
@@ -14191,6 +15128,7 @@ registerColocatedPhrases({
     ar: "ستسمع اثني عشر تآلفاً مرة واحدة لكل منها. اختر كبيراً أو صغيراً بعد كل تآلف، وسترى النتيجة في النهاية.",
     nl: "Je hoort twaalf akkoorden elk één keer. Kies na elk akkoord majeur of mineur. Aan het eind zie je het resultaat.",
     sv: "Du hör tolv ackord, en gång var. Välj dur eller moll efter varje ackord. Du får resultatet i slutet.",
+    da: "Du hører tolv akkorder én gang hver. Vælg dur eller mol efter hver akkord. Du ser resultatet til slut.",
     no: "Du hører tolv akkorder én gang hver. Velg dur eller moll etter hver akkord. Du ser resultatet til slutt.",
     el: "Θα ακούσεις δώδεκα συγχορδίες, από μία φορά την καθεμία. Μετά από κάθε συγχορδία διάλεξε μείζονα ή ελάσσονα. Στο τέλος θα δεις το αποτέλεσμα."
   },
@@ -14205,6 +15143,7 @@ registerColocatedPhrases({
     ar: "لن تُستبدل مقارنتك السابقة إلا بعد إكمال اثنتي عشرة إجابة. الإلغاء لا يغيّر شيئاً.",
     nl: "Pas na twaalf volledige antwoorden vervang je je eerdere vergelijking. Afbreken heeft geen gevolgen.",
     sv: "Din tidigare jämförelse ersätts först efter tolv fullständiga svar. Om du avbryter förblir allt som det var.",
+    da: "Den tidligere sammenligning erstattes først efter tolv fuldførte svar. Afbryder du, bliver alt som før.",
     no: "Den tidligere sammenligningen erstattes først etter tolv fullførte svar. Avbryter du, blir alt som før.",
     el: "Η προηγούμενη σύγκριση αντικαθίσταται μόνο μετά από δώδεκα πλήρεις απαντήσεις. Αν ακυρώσεις, όλα μένουν όπως ήταν."
   },
@@ -14219,6 +15158,7 @@ registerColocatedPhrases({
     ar: "السؤال {n} من {total}",
     nl: "Vraag {n} van {total}",
     sv: "Uppgift {n} av {total}",
+    da: "Opgave {n} af {total}",
     no: "Oppgave {n} av {total}",
     el: "Ερώτηση {n} από {total}"
   },
@@ -14233,6 +15173,7 @@ registerColocatedPhrases({
     ar: "الصوت مكتوم. شغّل الصوت وأعد بدء جولة الاستماع.",
     nl: "Het geluid staat uit. Zet het aan en start de ronde opnieuw.",
     sv: "Ljudet är avstängt. Slå på det och starta om omgången.",
+    da: "Lyden er slået fra. Slå den til og start runden igen.",
     no: "Lyden er av. Slå den på og start runden på nytt.",
     el: "Ο ήχος είναι κλειστός. Άνοιξέ τον και ξεκίνα ξανά τον έλεγχο."
   },
@@ -14247,6 +15188,7 @@ registerColocatedPhrases({
     ar: "تعذّر تشغيل التآلف. حاول مرة أخرى.",
     nl: "Het akkoord kon niet worden afgespeeld. Probeer het opnieuw.",
     sv: "Ackordet kunde inte spelas. Försök igen.",
+    da: "Akkorden kunne ikke afspilles. Prøv igen.",
     no: "Akkorden kunne ikke spilles av. Prøv igjen.",
     el: "Δεν ήταν δυνατή η αναπαραγωγή της συγχορδίας. Δοκίμασε ξανά."
   },
@@ -14261,6 +15203,7 @@ registerColocatedPhrases({
     ar: "تم الإيقاف مؤقتاً. عند المتابعة ستسمع التآلف نفسه مرة أخرى.",
     nl: "Onderbroken. Als je doorgaat, hoor je hetzelfde akkoord nog een keer.",
     sv: "Pausat. När du fortsätter hör du samma ackord igen.",
+    da: "Sat på pause. Fortsæt for at høre den samme akkord igen.",
     no: "Satt på pause. Fortsett for å høre den samme akkorden på nytt.",
     el: "Σε παύση. Συνέχισε για να ακούσεις ξανά την ίδια συγχορδία."
   },
@@ -14275,6 +15218,7 @@ registerColocatedPhrases({
     ar: "متابعة",
     nl: "Hervatten",
     sv: "Fortsätt",
+    da: "Fortsæt",
     no: "Fortsett",
     el: "Συνέχεια"
   },
@@ -14289,6 +15233,7 @@ registerColocatedPhrases({
     ar: "جارٍ تجهيز البيانو.",
     nl: "De piano wordt klaargezet.",
     sv: "Flygeln förbereds.",
+    da: "Flygelet gøres klart.",
     no: "Flygelet gjøres klart.",
     el: "Το πιάνο ετοιμάζεται."
   },
@@ -14303,6 +15248,7 @@ registerColocatedPhrases({
     ar: "استمع.",
     nl: "Luister.",
     sv: "Lyssna.",
+    da: "Lyt.",
     no: "Lytt.",
     el: "Άκου."
   },
@@ -14317,6 +15263,7 @@ registerColocatedPhrases({
     ar: "تمت استعادة المقارنة السمعية السابقة.",
     nl: "Vorige luistervergelijking hersteld.",
     sv: "Föregående lyssningsjämförelse har återställts.",
+    da: "Forrige lyttesammenligning gendannet.",
     no: "Forrige lyttesammenligning gjenopprettet.",
     el: "Η προηγούμενη σύγκριση ακοής επανήλθε."
   },
@@ -14331,6 +15278,7 @@ registerColocatedPhrases({
     ar: "{n} من {total} صحيحة",
     nl: "{n} van de {total} goed",
     sv: "{n} av {total} rätt",
+    da: "{n} af {total} rigtige",
     no: "{n} av {total} riktige",
     el: "{n} από {total} σωστά"
   },
@@ -14345,6 +15293,7 @@ registerColocatedPhrases({
     ar: "تآلف سابق",
     nl: "Een eerder akkoord",
     sv: "Ett tidigare ackord",
+    da: "En tidligere akkord",
     no: "En tidligere akkord",
     el: "Μια προηγούμενη συγχορδία"
   },
@@ -14359,6 +15308,7 @@ registerColocatedPhrases({
     ar: "الصوت مكتوم. شغّل الصوت واستمع إلى التآلف مرة أخرى.",
     nl: "Het geluid staat uit. Zet het aan en luister nog een keer naar het akkoord.",
     sv: "Ljudet är avstängt. Slå på det och lyssna på ackordet igen.",
+    da: "Lyden er slået fra. Slå den til og hør akkorden igen.",
     no: "Lyden er av. Slå den på og hør akkorden på nytt.",
     el: "Ο ήχος είναι κλειστός. Άνοιξέ τον και άκου ξανά τη συγχορδία."
   },
@@ -14373,6 +15323,7 @@ registerColocatedPhrases({
     ar: "تم الإيقاف مؤقتاً. يمكنك تشغيل التآلف نفسه مرة أخرى.",
     nl: "Onderbroken. Je kunt hetzelfde akkoord nog een keer afspelen.",
     sv: "Pausat. Du kan spela samma ackord igen.",
+    da: "Sat på pause. Du kan afspille den samme akkord igen.",
     no: "Satt på pause. Du kan spille av den samme akkorden på nytt.",
     el: "Σε παύση. Μπορείς να ακούσεις ξανά την ίδια συγχορδία."
   },
@@ -14387,6 +15338,7 @@ registerColocatedPhrases({
     ar: "الاستماع مجدداً",
     nl: "Nog een keer luisteren",
     sv: "Lyssna en gång till",
+    da: "Hør igen",
     no: "Hør på nytt",
     el: "Άκου ξανά"
   },
@@ -14401,6 +15353,7 @@ registerColocatedPhrases({
     ar: "استمع مرة أخرى.",
     nl: "Luister nog een keer.",
     sv: "Lyssna en gång till.",
+    da: "Lyt en gang til.",
     no: "Lytt en gang til.",
     el: "Άκου άλλη μία φορά."
   },
@@ -14415,6 +15368,7 @@ registerColocatedPhrases({
     ar: "كبير أم صغير؟ سترى مباشرة بعدها اختيارك السابق والإجابة الصحيحة.",
     nl: "Majeur of mineur? Daarna zie je je eerdere keuze en de oplossing.",
     sv: "Dur eller moll? Direkt efteråt ser du ditt tidigare val och lösningen.",
+    da: "Dur eller mol? Lige efterpå ser du dit tidligere valg og facit.",
     no: "Dur eller moll? Rett etterpå ser du ditt tidligere valg og fasiten.",
     el: "Μείζονα ή ελάσσονα; Αμέσως μετά θα δεις την παλιότερη επιλογή σου και τη λύση."
   },
@@ -14429,6 +15383,7 @@ registerColocatedPhrases({
     ar: "العودة إلى النتيجة",
     nl: "Terug naar resultaat",
     sv: "Tillbaka till resultatet",
+    da: "Tilbage til resultatet",
     no: "Tilbake til resultatet",
     el: "Πίσω στο αποτέλεσμα"
   },
@@ -14443,6 +15398,7 @@ registerColocatedPhrases({
     ar: "تعرّفت عليه هذه المرة",
     nl: "Deze keer herkend",
     sv: "Den här gången satt det",
+    da: "Genkendt denne gang",
     no: "Gjenkjent denne gangen",
     el: "Αυτή τη φορά την αναγνώρισες"
   },
@@ -14457,6 +15413,7 @@ registerColocatedPhrases({
     ar: "مقارنة مباشرة",
     nl: "Direct naast elkaar",
     sv: "Direkt jämförelse",
+    da: "I direkte sammenligning",
     no: "I direkte sammenligning",
     el: "Δίπλα δίπλα"
   },
@@ -14471,6 +15428,7 @@ registerColocatedPhrases({
     ar: "قارن بين الكبير والصغير على الدرجة الأساسية نفسها تماماً.",
     nl: "Vergelijk majeur en mineur op precies dezelfde grondtoon.",
     sv: "Jämför dur och moll på exakt samma grundton.",
+    da: "Sammenlign dur og mol på præcis samme grundtone.",
     no: "Sammenlign dur og moll på nøyaktig samme grunntone.",
     el: "Σύγκρινε μείζονα και ελάσσονα πάνω στην ίδια ακριβώς θεμέλιο."
   },
@@ -14485,6 +15443,7 @@ registerColocatedPhrases({
     ar: "سابقاً ({date})",
     nl: "Eerder ({date})",
     sv: "Då ({date})",
+    da: "Tidligere ({date})",
     no: "Tidligere ({date})",
     el: "Τότε ({date})"
   },
@@ -14499,6 +15458,7 @@ registerColocatedPhrases({
     ar: "المختار الآن",
     nl: "Zojuist gekozen",
     sv: "Valt nyss",
+    da: "Lige valgt",
     no: "Nettopp valgt",
     el: "Μόλις τώρα"
   },
@@ -14513,6 +15473,7 @@ registerColocatedPhrases({
     ar: "هذا التآلف",
     nl: "Dit akkoord",
     sv: "Det här ackordet",
+    da: "Denne akkord",
     no: "Denne akkorden",
     el: "Αυτή η συγχορδία"
   },
@@ -14527,6 +15488,7 @@ registerColocatedPhrases({
     ar: "الصوت مكتوم. شغّل الصوت للمقارنة.",
     nl: "Het geluid staat uit. Zet het aan om te vergelijken.",
     sv: "Ljudet är avstängt. Slå på det för att jämföra.",
+    da: "Lyden er slået fra. Slå den til for at sammenligne.",
     no: "Lyden er av. Slå den på for å sammenligne.",
     el: "Ο ήχος είναι κλειστός. Άνοιξέ τον για να συγκρίνεις."
   },
@@ -14541,6 +15503,7 @@ registerColocatedPhrases({
     ar: "يُعزف الكبير…",
     nl: "Majeur klinkt…",
     sv: "Dur klingar …",
+    da: "Dur klinger …",
     no: "Dur klinger …",
     el: "Ηχεί η μείζονα…"
   },
@@ -14555,6 +15518,7 @@ registerColocatedPhrases({
     ar: "يُعزف الصغير…",
     nl: "Mineur klinkt…",
     sv: "Moll klingar …",
+    da: "Mol klinger …",
     no: "Moll klinger …",
     el: "Ηχεί η ελάσσονα…"
   },
@@ -14569,6 +15533,7 @@ registerColocatedPhrases({
     ar: "مقارنة الكبير والصغير",
     nl: "Majeur en mineur vergelijken",
     sv: "Jämför dur och moll",
+    da: "Sammenlign dur og mol",
     no: "Sammenlign dur og moll",
     el: "Σύγκριση μείζονας και ελάσσονας"
   },
@@ -14583,6 +15548,7 @@ registerColocatedPhrases({
     ar: "استمع بحرية إلى كلا التآلفين الثلاثيين على الدرجة الأساسية نفسها على البيانو.",
     nl: "Luister vrij naar beide drieklanken op dezelfde grondtoon op de piano.",
     sv: "Lyssna fritt på båda treklangerna på samma grundton på flygeln.",
+    da: "Lyt til de to treklange på flyglet. Grundtonen er den samme.",
     no: "Hør begge treklangene fritt på samme grunntone på flygelet.",
     el: "Άκου ελεύθερα στο πιάνο και τις δύο τρίφωνες πάνω στην ίδια θεμέλιο."
   },
@@ -14597,6 +15563,7 @@ registerColocatedPhrases({
     ar: "النتيجة السابقة",
     nl: "Eerder resultaat",
     sv: "Tidigare resultat",
+    da: "Tidligere resultat",
     no: "Tidligere resultat",
     el: "Προηγούμενο αποτέλεσμα"
   },
@@ -14611,6 +15578,7 @@ registerColocatedPhrases({
     ar: "هذه النتائج من خطط مختلفة ولا تُقارن مباشرة.",
     nl: "Deze resultaten komen uit verschillende opgavenplannen en worden niet rechtstreeks vergeleken.",
     sv: "De här resultaten kommer från olika uppgiftsplaner och jämförs inte direkt.",
+    da: "Disse resultater stammer fra forskellige opgaveplaner og sammenlignes ikke direkte.",
     no: "Disse resultatene stammer fra ulike oppgaveplaner og sammenlignes ikke direkte.",
     el: "Αυτά τα αποτελέσματα προέρχονται από διαφορετικά σχέδια ασκήσεων και δεν συγκρίνονται άμεσα."
   },
@@ -14625,6 +15593,7 @@ registerColocatedPhrases({
     ar: "الجولة الأولى",
     nl: "Eerste ronde",
     sv: "Första omgången",
+    da: "Første runde",
     no: "Første runde",
     el: "Πρώτος έλεγχος"
   },
@@ -14639,6 +15608,7 @@ registerColocatedPhrases({
     ar: "{n} من {total}",
     nl: "{n} van {total}",
     sv: "{n} av {total}",
+    da: "{n} af {total}",
     no: "{n} av {total}",
     el: "{n} από {total}"
   },
@@ -14653,6 +15623,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية",
     nl: "Tweede ronde",
     sv: "Andra omgången",
+    da: "Andre runde",
     no: "Andre runde",
     el: "Δεύτερος έλεγχος"
   },
@@ -14667,6 +15638,7 @@ registerColocatedPhrases({
     ar: "البدء من جديد",
     nl: "Opnieuw beginnen",
     sv: "Börja om",
+    da: "Start igen",
     no: "Start på nytt",
     el: "Από την αρχή"
   },
@@ -14681,6 +15653,7 @@ registerColocatedPhrases({
     ar: "كلتا النتيجتين لقطة لحظية — فحالة اليوم تؤثر دائماً.",
     nl: "Beide scores zijn momentopnamen – de vorm van de dag speelt altijd mee.",
     sv: "Båda resultaten är ögonblicksbilder – dagsformen spelar alltid in.",
+    da: "Begge værdier er øjebliksbilleder – dagsformen spiller altid ind.",
     no: "Begge verdiene er øyeblikksbilder – dagsformen spiller alltid inn.",
     el: "Και τα δύο αποτελέσματα είναι στιγμιότυπα. Η διάθεση της ημέρας παίζει πάντα ρόλο."
   },
@@ -14695,6 +15668,7 @@ registerColocatedPhrases({
     ar: "يفتح «متابعة التدرّب» تمرين «التآلفات (متزامنة)» (المستوى 1)، وهو يشمل تآلفات ثلاثية أخرى أيضاً.",
     nl: "“Verder oefenen” opent “Akkoorden tegelijk” (Niveau 1) – daarin komen ook andere drieklanken voor.",
     sv: "”Fortsätt öva” öppnar ”Hela ackord” (nivå 1) – där ingår även andra treklanger.",
+    da: "»Øv videre« åbner »Akkorder samtidig« (Niveau 1) – der forekommer også andre treklange.",
     no: "«Øv videre» åpner «Akkorder samtidig» (Nivå 1) – der forekommer også andre treklanger.",
     el: "Το «Συνέχεια εξάσκησης» ανοίγει τις «Συγχορδίες (ταυτόχρονες)» (επίπεδο 1), που περιέχουν και άλλες τρίφωνες."
   },
@@ -14709,6 +15683,7 @@ registerColocatedPhrases({
     ar: "الاستماع إلى تآلف سابق مجدداً",
     nl: "Eerder akkoord nog eens horen",
     sv: "Lyssna på ett tidigare ackord igen",
+    da: "Hør en tidligere akkord igen",
     no: "Hør en tidligere akkord på nytt",
     el: "Άκου ξανά μια προηγούμενη συγχορδία"
   },
@@ -14723,6 +15698,7 @@ registerColocatedPhrases({
     ar: "مقارنة الكبير والصغير بحرية",
     nl: "Majeur en mineur vrij vergelijken",
     sv: "Jämför dur och moll fritt",
+    da: "Sammenlign dur og mol frit",
     no: "Sammenlign dur og moll fritt",
     el: "Ελεύθερη σύγκριση μείζονας και ελάσσονας"
   },
@@ -14737,6 +15713,7 @@ registerColocatedPhrases({
     ar: "متابعة التدرّب",
     nl: "Verder oefenen",
     sv: "Fortsätt öva",
+    da: "Øv videre",
     no: "Øv videre",
     el: "Συνέχεια εξάσκησης"
   },
@@ -14751,6 +15728,7 @@ registerColocatedPhrases({
     ar: "يمكنك إجراء الجولة السمعية الثانية ابتداءً من {date}.",
     nl: "Vanaf {date} kun je de tweede ronde doen.",
     sv: "Du kan göra den andra omgången från {date}.",
+    da: "Fra {date} kan du tage den anden runde.",
     no: "Fra {date} kan du ta den andre runden.",
     el: "Μπορείς να κάνεις τον δεύτερο έλεγχο ακοής από τις {date}."
   },
@@ -14765,6 +15743,7 @@ registerColocatedPhrases({
     ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «التآلفات (متزامنة)» (المستوى 1) مع تآلفات ثلاثية أخرى.",
     nl: "Een momentopname zonder invloed op je oefenvoortgang. “Verder oefenen” opent “Akkoorden tegelijk” (Niveau 1) met meer drieklanken.",
     sv: "En ögonblicksbild som inte påverkar dina framsteg. ”Fortsätt öva” öppnar ”Hela ackord” (nivå 1), där även andra treklanger ingår.",
+    da: "Et øjebliksbillede uden indvirkning på dit niveau. »Øv videre« åbner »Akkorder samtidig« (Niveau 1) med flere treklange.",
     no: "Et øyeblikksbilde uten innvirkning på øvingsnivået ditt. «Øv videre» åpner «Akkorder samtidig» (Nivå 1) med flere treklanger.",
     el: "Ένα στιγμιότυπο που δεν επηρεάζει την πρόοδό σου. Το «Συνέχεια εξάσκησης» ανοίγει τις «Συγχορδίες (ταυτόχρονες)» (επίπεδο 1), που περιέχουν και άλλες τρίφωνες."
   },
@@ -14779,6 +15758,7 @@ registerColocatedPhrases({
     ar: "الدرجة الأساسية: {note}",
     nl: "Grondtoon: {note}",
     sv: "Grundton: {note}",
+    da: "Grundtone: {note}",
     no: "Grunntone: {note}",
     el: "Θεμέλιος: {note}"
   },
@@ -14793,6 +15773,7 @@ registerColocatedPhrases({
     ar: "درجة أساسية أخرى",
     nl: "Andere grondtoon",
     sv: "Annan grundton",
+    da: "Anden grundtone",
     no: "Annen grunntone",
     el: "Άλλη θεμέλιος"
   },
@@ -14807,6 +15788,7 @@ registerColocatedPhrases({
     ar: "الثالثة والسابعة",
     nl: "Terts en septiem",
     sv: "Ters och septima",
+    da: "Terts og septim",
     no: "Ters og septim",
     el: "Τρίτη και εβδόμη"
   },
@@ -14821,6 +15803,7 @@ registerColocatedPhrases({
     ar: "توزيعات متغيرة",
     nl: "Wisselende liggingen",
     sv: "Växlande lägen",
+    da: "Vekslende beliggenheder",
     no: "Vekslende leier",
     el: "Εναλλαγή θέσεων"
   },
@@ -14835,6 +15818,7 @@ registerColocatedPhrases({
     ar: "الخامسة في الكورد الصغير",
     nl: "De kwint in het mineurakkoord",
     sv: "Kvinten i mollackordet",
+    da: "Kvinten i molakkorden",
     no: "Kvinten i mollakkorden",
     el: "Η πέμπτη στην ελάσσονα συγχορδία"
   },
@@ -14849,6 +15833,7 @@ registerColocatedPhrases({
     ar: "المسيطرات مع نغمات إضافية",
     nl: "Dominanten met extensies",
     sv: "Dominanter med färgtoner",
+    da: "Dominanter med tilføjede toner",
     no: "Dominanter med tilleggstoner",
     el: "Δεσπόζουσες με εντάσεις"
   },
@@ -14863,6 +15848,7 @@ registerColocatedPhrases({
     ar: "انتبه للنغمتين فوق الباص.",
     nl: "Let op de twee tonen boven de bas.",
     sv: "Lyssna på de två tonerna ovanför basen.",
+    da: "Lyt til de to toner over bassen.",
     no: "Lytt til de to tonene over bassen.",
     el: "Άκου τις δύο νότες πάνω από το μπάσο."
   },
@@ -14877,6 +15863,7 @@ registerColocatedPhrases({
     ar: "قد تقع السابعة أسفل الثالثة.",
     nl: "De septiem kan onder de terts liggen.",
     sv: "Septiman kan ligga under tersen.",
+    da: "Septimen kan ligge under tertsen.",
     no: "Septimen kan ligge under tersen.",
     el: "Η εβδόμη μπορεί να βρίσκεται κάτω από την τρίτη."
   },
@@ -14891,6 +15878,7 @@ registerColocatedPhrases({
     ar: "هل تسمع الخامسة التامة أم الناقصة؟",
     nl: "Hoor je de reine of de verminderde kwint?",
     sv: "Hör du en ren eller en förminskad kvint?",
+    da: "Hører du den rene eller den formindskede kvinten?",
     no: "Hører du den rene eller den forminskede kvinten?",
     el: "Ακούς καθαρή ή ελαττωμένη πέμπτη;"
   },
@@ -14905,6 +15893,7 @@ registerColocatedPhrases({
     ar: "انتبه لاحتكاك التاسعة مع الأساس أو الثالثة.",
     nl: "Let op de wrijving van de none met de grondtoon of terts.",
     sv: "Lyssna efter nonan som skaver mot grundtonen eller tersen.",
+    da: "Lyt efter spændingen mellem nonen og grundtonen eller tertsen.",
     no: "Lytt etter spenningen mellom nonen og grunntonen eller tersen.",
     el: "Άκου πώς τρίβεται η ενάτη με τη θεμέλιο ή την τρίτη."
   },
@@ -14919,6 +15908,7 @@ registerColocatedPhrases({
     ar: "تاسعة",
     nl: "None",
     sv: "Nona",
+    da: "None",
     no: "None",
     el: "Ενάτη"
   },
@@ -14933,6 +15923,7 @@ registerColocatedPhrases({
     ar: "مساعدة – سماع كل نغمة على حدة",
     nl: "Hulp – tonen afzonderlijk horen",
     sv: "Hjälp – hör tonerna en i taget",
+    da: "Hjælp – hør tonerne enkeltvis",
     no: "Hjelp – hør tonene enkeltvis",
     el: "Βοήθεια: άκου κάθε νότα χωριστά"
   },
@@ -14947,6 +15938,7 @@ registerColocatedPhrases({
     ar: "نغمات منفردة",
     nl: "Losse tonen",
     sv: "Enskilda toner",
+    da: "Enkelttoner",
     no: "Enkelttoner",
     el: "Μεμονωμένες νότες"
   },
@@ -14961,6 +15953,7 @@ registerColocatedPhrases({
     ar: "شغّل الصوت.",
     nl: "Zet het geluid aan.",
     sv: "Slå på ljudet.",
+    da: "Slå lyden til.",
     no: "Slå på lyden.",
     el: "Άνοιξε τον ήχο."
   },
@@ -14975,6 +15968,7 @@ registerColocatedPhrases({
     ar: "فعّل آلة كوردات في المازج.",
     nl: "Schakel een akkoordinstrument in via de mixer.",
     sv: "Aktivera ett ackordinstrument i mixern.",
+    da: "Aktiver et akkordinstrument i mixeren.",
     no: "Aktiver et akkordinstrument i mikseren.",
     el: "Άνοιξε ένα όργανο συγχορδιών στον μίκτη."
   },
@@ -14989,6 +15983,7 @@ registerColocatedPhrases({
     ar: "تم استخدام المساعدة – استمع من الأسفل إلى الأعلى.",
     nl: "Hulp gebruikt – luister van laag naar hoog.",
     sv: "Hjälp använd – lyssna nerifrån och upp.",
+    da: "Hjælp brugt – lyt nedenfra og op.",
     no: "Hjelp brukt – lytt nedenfra og opp.",
     el: "Χρησιμοποίησες βοήθεια. Άκου από χαμηλά προς τα ψηλά."
   },
@@ -15003,6 +15998,7 @@ registerColocatedPhrases({
     ar: "تم الحل بمساعدة",
     nl: "Met hulp opgelost",
     sv: "Löst med hjälp",
+    da: "Løst med hjælp",
     no: "Løst med hjelp",
     el: "Λύθηκε με βοήθεια"
   },
@@ -15017,6 +16013,7 @@ registerColocatedPhrases({
     ar: "ثلاث نغمات تكفي",
     nl: "Drie tonen zijn genoeg",
     sv: "Tre toner räcker",
+    da: "Tre toner er nok",
     no: "Tre toner er nok",
     el: "Τρεις νότες φτάνουν"
   },
@@ -15031,6 +16028,7 @@ registerColocatedPhrases({
     ar: "يحدّد الباص النغمة الأساسية. وتكشف لك الثالثة والسابعة أيّ كورد سباعي تسمعه.",
     nl: "De bas geeft de grondtoon aan. De terts en septiem verklappen je welk septiemakkoord je hoort.",
     sv: "Basen ger dig grundtonen. Ters och septima visar vilket septimackord du hör.",
+    da: "Bassen giver grundtonen. Terts og septim afslører hvilken septimakkord du hører.",
     no: "Bassen gir grunntonen. Ters og septim avslører hvilken septimakkord du hører.",
     el: "Το μπάσο σου δίνει τη θεμέλιο. Η τρίτη και η εβδόμη σου λένε ποια συγχορδία με εβδόμη ακούς."
   },
@@ -15045,6 +16043,7 @@ registerColocatedPhrases({
     ar: "تغيب الخامسة هنا. ومع ذلك تبقى هوية الكورد واضحة.",
     nl: "Hier ontbreekt de kwint. Toch is de klank onmiskenbaar.",
     sv: "Här finns ingen kvint. Ackordet är ändå tydligt.",
+    da: "Her mangler kvinten. Klangen er alligevel entydig.",
     no: "Her mangler kvinten. Klangen er likevel entydig.",
     el: "Εδώ δεν υπάρχει πέμπτη. Η συγχορδία έχει παρ’ όλα αυτά ξεκάθαρη ταυτότητα."
   },
@@ -15059,6 +16058,7 @@ registerColocatedPhrases({
     ar: "سابعة مختلفة",
     nl: "Een andere septiem",
     sv: "En annan septima",
+    da: "En anden septim",
     no: "En annen septim",
     el: "Μια άλλη εβδόμη"
   },
@@ -15073,6 +16073,7 @@ registerColocatedPhrases({
     ar: "قارن النغمة الأعلى.",
     nl: "Vergelijk de hoogste toon.",
     sv: "Jämför den högsta tonen.",
+    da: "Sammenlign den højeste tone.",
     no: "Sammenlign den høyeste tonen.",
     el: "Σύγκρινε την ψηλότερη νότα."
   },
@@ -15087,6 +16088,7 @@ registerColocatedPhrases({
     ar: "في Cmaj7 تكون السابعة أعلى بنصف بُعد.",
     nl: "Bij Cmaj7 ligt de septiem een halve toon hoger.",
     sv: "I Cmaj7 ligger septiman en halvton högre.",
+    da: "I Cmaj7 ligger septimen én halvtone højere.",
     no: "I Cmaj7 ligger septimen én halvtone høyere.",
     el: "Στη Cmaj7 η εβδόμη είναι ένα ημιτόνιο ψηλότερα."
   },
@@ -15101,6 +16103,7 @@ registerColocatedPhrases({
     ar: "من الباص إلى الأعلى",
     nl: "Vanaf de bas omhoog",
     sv: "Från basen och uppåt",
+    da: "Fra bassen og op",
     no: "Fra bassen og opp",
     el: "Από το μπάσο προς τα πάνω"
   },
@@ -15115,6 +16118,7 @@ registerColocatedPhrases({
     ar: "استمع أولًا إلى الثالثة. الثالثة الصغيرة تدل على m7.",
     nl: "Luister eerst naar de terts. Een kleine terts wijst naar m7.",
     sv: "Lyssna på tersen först. En liten ters pekar på m7.",
+    da: "Sammenlign tertsen først. En lille terts fører dig til m7.",
     no: "Sammenlign tersen først. En liten ters fører deg til m7.",
     el: "Άκου πρώτα την τρίτη. Μια μικρή τρίτη δείχνει m7."
   },
@@ -15129,6 +16133,7 @@ registerColocatedPhrases({
     ar: "مع الثالثة الكبيرة، تميّز السابعة بين 7 وmaj7.",
     nl: "Bij een grote terts bepaalt de septiem het verschil tussen 7 en maj7.",
     sv: "Med stor ters avgör septiman om det är 7 eller maj7.",
+    da: "Med stor terts afgør septimen mellem 7 og maj7.",
     no: "Med stor ters avgjør septimen mellom 7 og maj7.",
     el: "Με μεγάλη τρίτη, η εβδόμη ξεχωρίζει την 7 από τη maj7."
   },
@@ -15143,6 +16148,7 @@ registerColocatedPhrases({
     ar: "باستخدام «نغمات منفردة» تسمع الكورد مفككًا. يُحتسب ذلك كمساعدة.",
     nl: "Met “Losse tonen” hoor je het akkoord gebroken. Dit telt als hulp.",
     sv: "Med ”Enskilda toner” hör du ackordet uppdelat. Det räknas som hjälp.",
+    da: "Med »Enkelttoner« hører du akkorden brudt op. Dette tæller som hjælp.",
     no: "Med «Enkelttoner» hører du akkorden brutt opp. Dette teller som hjelp.",
     el: "Με το «Μεμονωμένες νότες» ακούς τη συγχορδία νότα νότα. Μετρά ως βοήθεια."
   },
@@ -15157,6 +16163,7 @@ registerColocatedPhrases({
     ar: "استمع إلى السابعة",
     nl: "Luister naar de septiem",
     sv: "Hör septiman",
+    da: "Lyt efter septimen",
     no: "Lytt etter septimen",
     el: "Άκου την εβδόμη"
   },
@@ -15171,6 +16178,7 @@ registerColocatedPhrases({
     ar: "فوق دو تسمع ثالثة كبيرة وسابعة صغيرة.",
     nl: "Boven C hoor je een grote terts en een kleine septiem.",
     sv: "Över C hör du en stor ters och en liten septima.",
+    da: "Over C hører du en stor terts og en lille septim.",
     no: "Over C hører du en stor ters og en liten septim.",
     el: "Πάνω από το ντο ακούς μεγάλη τρίτη και μικρή εβδόμη."
   },
@@ -15185,6 +16193,7 @@ registerColocatedPhrases({
     ar: "اعثر على الكورد السباعي المسيطر",
     nl: "Vind het dominantseptiemakkoord",
     sv: "Hitta dominantseptimackordet",
+    da: "Find dominantseptimakkorden",
     no: "Finn dominantseptimakkorden",
     el: "Βρες τη δεσπόζουσα με εβδόμη"
   },
@@ -15199,6 +16208,7 @@ registerColocatedPhrases({
     ar: "انقر على 7.",
     nl: "Tik op 7.",
     sv: "Tryck på 7.",
+    da: "Tryk på 7.",
     no: "Trykk på 7.",
     el: "Πάτησε 7."
   },
@@ -15213,6 +16223,7 @@ registerColocatedPhrases({
     ar: "هذا هو C7",
     nl: "Dat is C7",
     sv: "Det är C7",
+    da: "Det er C7",
     no: "Det er C7",
     el: "Αυτή είναι η C7"
   },
@@ -15227,6 +16238,7 @@ registerColocatedPhrases({
     ar: "استمع إلى القرار ثم إلى التتابع. أدخل الكوردات الناقصة.",
     nl: "Luister naar de tonica en daarna naar de progressie. Vul de ontbrekende akkoorden in.",
     sv: "Lyssna på tonikan och sedan på följden. Fyll i ackorden som saknas.",
+    da: "Lyt til tonika og derefter akkordfølgen. Fyld ind de manglende akkorder.",
     no: "Lytt til tonika og deretter akkordrekken. Fyll inn de manglende akkordene.",
     el: "Άκου την τονική και μετά τη διαδοχή. Συμπλήρωσε τις συγχορδίες που λείπουν."
   },
@@ -15241,6 +16253,7 @@ registerColocatedPhrases({
     ar: "بداية في الكبير",
     nl: "Begin in majeur",
     sv: "Början i dur",
+    da: "Begyndelse i dur",
     no: "Begynnelse i dur",
     el: "Αρχή σε μείζονα"
   },
@@ -15255,6 +16268,7 @@ registerColocatedPhrases({
     ar: "حل إلى الصغير",
     nl: "Oplossing naar mineur",
     sv: "Upplösning i moll",
+    da: "Opløsning til mol",
     no: "Oppløsning til moll",
     el: "Λύση σε ελάσσονα"
   },
@@ -15269,6 +16283,7 @@ registerColocatedPhrases({
     ar: "Turnaround كبير",
     nl: "Majeur-turnaround",
     sv: "Turnaround i dur",
+    da: "Dur-turnaround",
     no: "Dur-turnaround",
     el: "Turnaround σε μείζονα"
   },
@@ -15283,6 +16298,7 @@ registerColocatedPhrases({
     ar: "استبدال الترايتون",
     nl: "Tritonussubstitutie",
     sv: "Tritonussubstitution",
+    da: "Tritonussubstitution",
     no: "Tritonussubstitusjon",
     el: "Αντικατάσταση τριτόνου"
   },
@@ -15297,6 +16313,7 @@ registerColocatedPhrases({
     ar: "هل يبدأ الباص من الدرجة الثانية أم الرابعة؟",
     nl: "Begint de bas op de tweede of vierde trap?",
     sv: "Börjar basen på andra eller fjärde steget?",
+    da: "Begynder bassen på andre eller fjerde trin?",
     no: "Begynner bassen på andre eller fjerde trinn?",
     el: "Το μπάσο ξεκινά από τη δεύτερη ή από την τέταρτη βαθμίδα;"
   },
@@ -15311,6 +16328,7 @@ registerColocatedPhrases({
     ar: "الكورد الأخير هو ثلاثي صغير.",
     nl: "Aan het eind hoor je een kleine drieklank.",
     sv: "I slutet hör du en molltreklang.",
+    da: "Til slut hører du en moltreklang.",
     no: "Til slutt hører du en molltreklang.",
     el: "Η τελευταία συγχορδία είναι ελάσσονα τρίφωνη."
   },
@@ -15325,6 +16343,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى ثالثة الكورد الثاني.",
     nl: "Let op de terts in het tweede akkoord.",
     sv: "Lyssna på tersen i det andra ackordet.",
+    da: "Lyt til tertsen i den anden akkord.",
     no: "Lytt til tersen i den andre akkorden.",
     el: "Πρόσεξε την τρίτη της δεύτερης συγχορδίας."
   },
@@ -15339,6 +16358,7 @@ registerColocatedPhrases({
     ar: "هل يهبط الباص نصف بُعد في النهاية؟",
     nl: "Daalt de bas aan het eind een halve toon?",
     sv: "Faller basen en halvton i slutet?",
+    da: "Falder bassen med en halvtone til slut?",
     no: "Faller bassen med en halvtone til slutt?",
     el: "Πέφτει το μπάσο ένα ημιτόνιο στο τέλος;"
   },
@@ -15353,6 +16373,7 @@ registerColocatedPhrases({
     ar: "{n} كوردات",
     nl: "{n} akkoorden",
     sv: "{n} ackord",
+    da: "{n} akkorder",
     no: "{n} akkorder",
     el: "{n} συγχορδίες"
   },
@@ -15367,6 +16388,7 @@ registerColocatedPhrases({
     ar: "صحّح الكورد {n}",
     nl: "Controleer akkoord {n}",
     sv: "Rätta ackord {n}",
+    da: "Korriger akkord {n}",
     no: "Korriger akkord {n}",
     el: "Διόρθωσε τη συγχορδία {n}"
   },
@@ -15381,6 +16403,7 @@ registerColocatedPhrases({
     ar: "ما الكورد في الموضع {n}؟",
     nl: "Welk akkoord op positie {n}?",
     sv: "Vilket ackord på plats {n}?",
+    da: "Hvilken akkord på plads {n}?",
     no: "Hvilken akkord på plass {n}?",
     el: "Ποια συγχορδία είναι στη θέση {n};"
   },
@@ -15395,6 +16418,7 @@ registerColocatedPhrases({
     ar: "تشغيل كورد القرار",
     nl: "Tonica-akkoord afspelen",
     sv: "Spela tonikan",
+    da: "Afspil tonika",
     no: "Spill av tonika",
     el: "Αναπαραγωγή τονικής"
   },
@@ -15409,6 +16433,7 @@ registerColocatedPhrases({
     ar: "القرار + التتابع",
     nl: "Tonica + progressie",
     sv: "Tonika + följd",
+    da: "Tonika + række",
     no: "Tonika + rekke",
     el: "Τονική + διαδοχή"
   },
@@ -15423,6 +16448,7 @@ registerColocatedPhrases({
     ar: "قارن إجابتك بالحل.",
     nl: "Vergelijk je invoer met de oplossing.",
     sv: "Jämför ditt svar med lösningen.",
+    da: "Sammenlign dit svar med løsningen.",
     no: "Sammenlign svaret ditt med løsningen.",
     el: "Σύγκρινε την απάντησή σου με τη λύση."
   },
@@ -15437,6 +16463,7 @@ registerColocatedPhrases({
     ar: "الإدخال",
     nl: "Invoer",
     sv: "Ditt svar",
+    da: "Svar",
     no: "Svar",
     el: "Απάντηση"
   },
@@ -15451,6 +16478,7 @@ registerColocatedPhrases({
     ar: "استكشاف تتابعات الجاز",
     nl: "Jazzprogressies begrijpen",
     sv: "Förstå jazzförbindelser",
+    da: "Forstå jazzprogressioner",
     no: "Forstå jazzprogresjoner",
     el: "Κατανόησε τις διαδοχές της τζαζ"
   },
@@ -15465,6 +16493,7 @@ registerColocatedPhrases({
     ar: "الدرجات",
     nl: "Trappen",
     sv: "Steg",
+    da: "Trin",
     no: "Trinn",
     el: "Βαθμίδες"
   },
@@ -15479,6 +16508,7 @@ registerColocatedPhrases({
     ar: "طريقان إلى القرار",
     nl: "Twee wegen naar de tonica",
     sv: "Två vägar till tonikan",
+    da: "To veje til tonika",
     no: "To veier til tonika",
     el: "Δύο δρόμοι προς την τονική"
   },
@@ -15493,6 +16523,7 @@ registerColocatedPhrases({
     ar: "يحدّد الصوت الأول المقام. ابدأ عدّ الكوردات بعده.",
     nl: "De eerste klank geeft de toonsoort aan. De nummering begint daarna.",
     sv: "Den första klangen anger tonarten. Räkna ackorden efter den.",
+    da: "Den første klang angiver tonearten. Nummereringen begynder efter den.",
     no: "Den første klangen angir tonearten. Nummereringen begynner etter den.",
     el: "Ο πρώτος ήχος ορίζει την τονικότητα. Μέτρα τις συγχορδίες μετά από αυτόν."
   },
@@ -15507,6 +16538,7 @@ registerColocatedPhrases({
     ar: "نهاية واحدة، بداية مختلفة",
     nl: "Zelfde slot, ander begin",
     sv: "Samma slut, annan början",
+    da: "Samme slut, forskellig begyndelse",
     no: "Samme slutt, ulik begynnelse",
     el: "Ίδιο τέλος, άλλη αρχή"
   },
@@ -15521,6 +16553,7 @@ registerColocatedPhrases({
     ar: "قارن أول نغمة باص.",
     nl: "Vergelijk de eerste bastoon.",
     sv: "Jämför den första bastonen.",
+    da: "Sammenlign den første bastone.",
     no: "Sammenlign den første basstonen.",
     el: "Σύγκρινε την πρώτη νότα του μπάσου."
   },
@@ -15535,6 +16568,7 @@ registerColocatedPhrases({
     ar: "كلا المسارين يؤديان عبر G7 إلى Cmaj7.",
     nl: "Beide wegen leiden via G7 naar Cmaj7.",
     sv: "Båda vägarna leder via G7 till Cmaj7.",
+    da: "Begge vejene fører via G7 til Cmaj7.",
     no: "Begge veiene fører via G7 til Cmaj7.",
     el: "Και οι δύο δρόμοι περνούν από τη G7 στη Cmaj7."
   },
@@ -15549,6 +16583,7 @@ registerColocatedPhrases({
     ar: "تابع خط الباص",
     nl: "Volg de baslijn",
     sv: "Följ baslinjen",
+    da: "Følg baslinjen",
     no: "Følg basslinjen",
     el: "Άκου τη γραμμή του μπάσου"
   },
@@ -15563,6 +16598,7 @@ registerColocatedPhrases({
     ar: "اختر خانة للاستماع إلى تآلفها منفرداً.",
     nl: "Kies een vakje en luister los naar het akkoord.",
     sv: "Välj ett fält och hör ackordet för sig.",
+    da: "Vælg et felt og hør akkorden enkeltvis.",
     no: "Velg et felt og hør akkorden enkeltvis.",
     el: "Διάλεξε ένα πεδίο για να ακούσεις ξανά τη συγχορδία του."
   },
@@ -15577,6 +16613,7 @@ registerColocatedPhrases({
     ar: "بدّل بين الدرجات وأسماء التآلفات مع الاحتفاظ بإدخالاتك.",
     nl: "Wissel tussen trappen en akkoordnamen. Je invoer blijft bewaard.",
     sv: "Växla mellan steg och ackordnamn utan att förlora dina svar.",
+    da: "Skift mellem trin og akkordnavn. Det du har indsat, bliver værende.",
     no: "Bytt mellom trinn og akkordnavn. Det du har lagt inn, blir værende.",
     el: "Άλλαζε ανάμεσα σε βαθμίδες και ονόματα συγχορδιών χωρίς να χάνεις τις απαντήσεις σου."
   },
@@ -15591,6 +16628,7 @@ registerColocatedPhrases({
     ar: "من D إلى C",
     nl: "Van D naar C",
     sv: "Från D till C",
+    da: "Fra D til C",
     no: "Fra D til C",
     el: "Από D σε C"
   },
@@ -15605,6 +16643,7 @@ registerColocatedPhrases({
     ar: "بعد درجة الأساس تسمع Dm7 وG7 وCmaj7.",
     nl: "Na de tonica hoor je Dm7, G7 en Cmaj7.",
     sv: "Efter tonikan hör du Dm7, G7 och Cmaj7.",
+    da: "Efter tonika hører du Dm7, G7 og Cmaj7.",
     no: "Etter tonika hører du Dm7, G7 og Cmaj7.",
     el: "Μετά την τονική ακούς Dm7, G7 και Cmaj7."
   },
@@ -15619,6 +16658,7 @@ registerColocatedPhrases({
     ar: "أكمل التآلف الأول",
     nl: "Vul het eerste akkoord aan",
     sv: "Fyll i det första ackordet",
+    da: "Fyld ind den første akkord",
     no: "Fyll inn den første akkorden",
     el: "Συμπλήρωσε την πρώτη συγχορδία"
   },
@@ -15633,6 +16673,7 @@ registerColocatedPhrases({
     ar: "اختر ii7 (Dm7) ثم انقر على «تحقّق».",
     nl: "Kies ii7 (Dm7) en tik op “Controleren”.",
     sv: "Välj ii7 (Dm7) och tryck på ”Kontrollera”.",
+    da: "Vælg ii7 (Dm7) og tryk på »Tjek«.",
     no: "Velg ii7 (Dm7) og trykk på «Sjekk».",
     el: "Διάλεξε ii7 (Dm7) και πάτησε «Έλεγχος»."
   },
@@ -15647,6 +16688,7 @@ registerColocatedPhrases({
     ar: "تعرّفت على ii–V–I!",
     nl: "Je hebt ii–V–I herkend!",
     sv: "Du kände igen ii–V–I!",
+    da: "Du genkendte ii–V–I!",
     no: "Du gjenkjente ii–V–I!",
     el: "Αναγνώρισες το ii–V–I!"
   },
@@ -15661,6 +16703,7 @@ registerColocatedPhrases({
     ar: "ثالثة كبيرة",
     nl: "Grote terts",
     sv: "Stor ters",
+    da: "Stor terts",
     no: "Stor ters",
     el: "Μεγάλη τρίτη"
   },
@@ -15675,6 +16718,7 @@ registerColocatedPhrases({
     ar: "ثالثة صغيرة",
     nl: "Kleine terts",
     sv: "Liten ters",
+    da: "Lille terts",
     no: "Liten ters",
     el: "Μικρή τρίτη"
   },
@@ -15689,6 +16733,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية تعرّفت على ثالثة واحدة أكثر.",
     nl: "De tweede keer heb je één terts meer herkend.",
     sv: "Andra gången kände du igen en ters till.",
+    da: "Anden gang kendte du igen én terts mere.",
     no: "Andre gang kjente du igjen én ters mer.",
     el: "Τη δεύτερη φορά αναγνώρισες μία τρίτη παραπάνω."
   },
@@ -15703,6 +16748,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية تعرّفت على {n} ثالثات أكثر.",
     nl: "De tweede keer heb je {n} tertsen meer herkend.",
     sv: "Andra gången kände du igen {n} terser till.",
+    da: "Anden gang kendte du igen {n} tertser mere.",
     no: "Andre gang kjente du igjen {n} terser mer.",
     el: "Τη δεύτερη φορά αναγνώρισες {n} τρίτες παραπάνω."
   },
@@ -15717,6 +16763,7 @@ registerColocatedPhrases({
     ar: "لم تكن أي ثالثة صحيحة في كلتا الجولتين بعد.",
     nl: "In beide rondes was nog geen terts goed.",
     sv: "Ingen ters var rätt någon av dagarna än.",
+    da: "Ingen rigtige tertser på de to dage.",
     no: "Ingen av dagene hadde noen riktig ters ennå.",
     el: "Σε κανέναν γύρο δεν υπήρχε ακόμη σωστή τρίτη."
   },
@@ -15731,6 +16778,7 @@ registerColocatedPhrases({
     ar: "في المرة الثانية لم تكن أي ثالثة صحيحة.",
     nl: "De tweede keer was geen enkele terts goed.",
     sv: "Andra gången var ingen ters rätt.",
+    da: "Anden gang var ingen af tertserne rigtige.",
     no: "Andre gang var ingen ters riktig.",
     el: "Τη δεύτερη φορά καμία τρίτη δεν ήταν σωστή."
   },
@@ -15745,6 +16793,7 @@ registerColocatedPhrases({
     ar: "ما مدى تمييزك اليوم بين الثالثة الصغيرة والكبيرة؟",
     nl: "Hoe goed onderscheid je vandaag kleine en grote tertsen?",
     sv: "Hur bra känner du igen små och stora terser i dag?",
+    da: "Hvor godt skiller du mellem lille og stor terts i dag?",
     no: "Hvor godt skiller du mellom liten og stor ters i dag?",
     el: "Πόσο καλά ξεχωρίζεις σήμερα μικρές από μεγάλες τρίτες;"
   },
@@ -15759,6 +16808,7 @@ registerColocatedPhrases({
     ar: "اختياري · 12 مسافة صاعدة على البيانو",
     nl: "Vrijwillig · 12 stijgende intervallen op de piano",
     sv: "Frivilligt · 12 stigande intervall på flygel",
+    da: "Valgfrit · 12 stigende intervaller på flygel",
     no: "Valgfritt · 12 stigende intervaller på flygel",
     el: "Προαιρετικά · 12 ανιόντα διαστήματα στο πιάνο"
   },
@@ -15773,6 +16823,7 @@ registerColocatedPhrases({
     ar: "الاستماع إلى 12 ثالثة",
     nl: "12 tertsen horen",
     sv: "Lyssna på 12 terser",
+    da: "Hør 12 tertser",
     no: "Hør 12 terser",
     el: "Άκου 12 τρίτες"
   },
@@ -15787,6 +16838,7 @@ registerColocatedPhrases({
     ar: "اختياري · 12 مسافة صاعدة جديدة على البيانو",
     nl: "Vrijwillig · 12 nieuwe stijgende intervallen op de piano",
     sv: "Frivilligt · 12 nya stigande intervall på flygel",
+    da: "Valgfrit · 12 nye stigende intervaller på flygel",
     no: "Valgfritt · 12 nye stigende intervaller på flygel",
     el: "Προαιρετικά · 12 νέα ανιόντα διαστήματα στο πιάνο"
   },
@@ -15801,6 +16853,7 @@ registerColocatedPhrases({
     ar: "مقارنتي السمعية · الكبير والصغير",
     nl: "Mijn luistervergelijking · Majeur en mineur",
     sv: "Min lyssningsjämförelse · Dur och moll",
+    da: "Min lyttesammenligning · Dur og mol",
     no: "Min lyttesammenligning · Dur og moll",
     el: "Η σύγκριση ακοής μου · Μείζονα και ελάσσονα"
   },
@@ -15815,6 +16868,7 @@ registerColocatedPhrases({
     ar: "مقارنتي السمعية · الثالثة الصغيرة والكبيرة",
     nl: "Mijn luistervergelijking · Kleine en grote terts",
     sv: "Min lyssningsjämförelse · Liten och stor ters",
+    da: "Min lyttesammenligning · Lille og stor terts",
     no: "Min lyttesammenligning · Liten og stor ters",
     el: "Η σύγκριση ακοής μου · Μικρή και μεγάλη τρίτη"
   },
@@ -15829,6 +16883,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية · ثالثة صغيرة أم كبيرة؟",
     nl: "Tweede ronde · Kleine of grote terts?",
     sv: "Andra omgången · Liten eller stor ters?",
+    da: "Andre runde · Lille eller stor terts?",
     no: "Andre runde · Liten eller stor ters?",
     el: "Δεύτερος έλεγχος · Μικρή ή μεγάλη τρίτη;"
   },
@@ -15843,6 +16898,7 @@ registerColocatedPhrases({
     ar: "ثالثة صغيرة أم كبيرة؟",
     nl: "Kleine of grote terts?",
     sv: "Liten eller stor ters?",
+    da: "Lille eller stor terts?",
     no: "Liten eller stor ters?",
     el: "Μικρή ή μεγάλη τρίτη;"
   },
@@ -15857,6 +16913,7 @@ registerColocatedPhrases({
     ar: "ستسمع اثنتي عشرة ثالثة صاعدة مرة واحدة لكل منها. اختر ثالثة صغيرة أو كبيرة بعد كل مسافة، وسترى النتيجة في النهاية.",
     nl: "Je hoort twaalf stijgende tertsen elk één keer. Kies daarna kleine of grote terts. Aan het eind zie je het resultaat.",
     sv: "Du hör tolv stigande terser, en gång var. Välj liten eller stor ters efter varje. Du får resultatet i slutet.",
+    da: "Du hører tolv stigende tertser én gang hver. Vælg derefter lille eller stor terts. Du ser resultatet til slut.",
     no: "Du hører tolv stigende terser én gang hver. Velg deretter liten eller stor ters. Du ser resultatet til slutt.",
     el: "Θα ακούσεις δώδεκα ανιούσες τρίτες, από μία φορά την καθεμία. Μετά από καθεμία διάλεξε μικρή ή μεγάλη τρίτη. Στο τέλος θα δεις το αποτέλεσμα."
   },
@@ -15871,6 +16928,7 @@ registerColocatedPhrases({
     ar: "تعذّر تشغيل المسافة. حاول مرة أخرى.",
     nl: "Het interval kon niet worden afgespeeld. Probeer het opnieuw.",
     sv: "Intervallet kunde inte spelas. Försök igen.",
+    da: "Intervallet kunne ikke afspilles. Prøv igen.",
     no: "Intervallet kunne ikke spilles av. Prøv igjen.",
     el: "Δεν ήταν δυνατή η αναπαραγωγή του διαστήματος. Δοκίμασε ξανά."
   },
@@ -15885,6 +16943,7 @@ registerColocatedPhrases({
     ar: "تم الإيقاف مؤقتاً. عند المتابعة ستسمع المسافة نفسها مرة أخرى.",
     nl: "Onderbroken. Als je doorgaat, hoor je hetzelfde interval nog een keer.",
     sv: "Pausat. När du fortsätter hör du samma intervall igen.",
+    da: "Sat på pause. Fortsæt for at høre det samme interval igen.",
     no: "Satt på pause. Fortsett for å høre det samme intervallet på nytt.",
     el: "Σε παύση. Συνέχισε για να ακούσεις ξανά το ίδιο διάστημα."
   },
@@ -15899,6 +16958,7 @@ registerColocatedPhrases({
     ar: "مسافة سابقة",
     nl: "Een eerder interval",
     sv: "Ett tidigare intervall",
+    da: "Et tidligere interval",
     no: "Et tidligere intervall",
     el: "Ένα προηγούμενο διάστημα"
   },
@@ -15913,6 +16973,7 @@ registerColocatedPhrases({
     ar: "الصوت مكتوم. شغّل الصوت واستمع إلى المسافة مرة أخرى.",
     nl: "Het geluid staat uit. Zet het aan en luister nog een keer naar het interval.",
     sv: "Ljudet är avstängt. Slå på det och lyssna på intervallet igen.",
+    da: "Lyden er slået fra. Slå den til og hør intervallet igen.",
     no: "Lyden er av. Slå den på og hør intervallet på nytt.",
     el: "Ο ήχος είναι κλειστός. Άνοιξέ τον και άκου ξανά το διάστημα."
   },
@@ -15927,6 +16988,7 @@ registerColocatedPhrases({
     ar: "تم الإيقاف مؤقتاً. يمكنك تشغيل المسافة نفسها مرة أخرى.",
     nl: "Onderbroken. Je kunt hetzelfde interval nog een keer afspelen.",
     sv: "Pausat. Du kan spela samma intervall igen.",
+    da: "Sat på pause. Du kan afspille det samme interval igen.",
     no: "Satt på pause. Du kan spille av det samme intervallet på nytt.",
     el: "Σε παύση. Μπορείς να ακούσεις ξανά το ίδιο διάστημα."
   },
@@ -15941,6 +17003,7 @@ registerColocatedPhrases({
     ar: "ثالثة صغيرة أم كبيرة؟ سترى مباشرة بعدها اختيارك السابق والإجابة الصحيحة.",
     nl: "Kleine of grote terts? Daarna zie je je eerdere keuze en de oplossing.",
     sv: "Liten eller stor ters? Direkt efteråt ser du ditt tidigare val och lösningen.",
+    da: "Lille eller stor terts? Lige efterpå ser du dit tidligere valg og facit.",
     no: "Liten eller stor ters? Rett etterpå ser du ditt tidligere valg og fasiten.",
     el: "Μικρή ή μεγάλη τρίτη; Αμέσως μετά θα δεις την παλιότερη επιλογή σου και τη λύση."
   },
@@ -15955,6 +17018,7 @@ registerColocatedPhrases({
     ar: "قارن بين الثالثة الصغيرة والكبيرة الصاعدتين من نغمة البداية نفسها تماماً.",
     nl: "Vergelijk de kleine en grote terts stijgend vanaf precies dezelfde begintoon.",
     sv: "Jämför liten och stor ters uppåt från exakt samma startton.",
+    da: "Sammenlign lille og stor terts stigende fra samme udgangstone.",
     no: "Sammenlign liten og stor ters stigende fra samme utgangstone.",
     el: "Σύγκρινε μικρή και μεγάλη τρίτη προς τα πάνω από την ίδια ακριβώς αρχική νότα."
   },
@@ -15969,6 +17033,7 @@ registerColocatedPhrases({
     ar: "هذه المسافة",
     nl: "Dit interval",
     sv: "Det här intervallet",
+    da: "Dette interval",
     no: "Dette intervallet",
     el: "Αυτό το διάστημα"
   },
@@ -15983,6 +17048,7 @@ registerColocatedPhrases({
     ar: "تُعزف الثالثة الكبيرة…",
     nl: "Grote terts klinkt…",
     sv: "Stor ters klingar …",
+    da: "Stor terts klinger …",
     no: "Stor ters klinger …",
     el: "Ηχεί η μεγάλη τρίτη…"
   },
@@ -15997,6 +17063,7 @@ registerColocatedPhrases({
     ar: "تُعزف الثالثة الصغيرة…",
     nl: "Kleine terts klinkt…",
     sv: "Liten ters klingar …",
+    da: "Lille terts klinger …",
     no: "Liten ters klinger …",
     el: "Ηχεί η μικρή τρίτη…"
   },
@@ -16011,6 +17078,7 @@ registerColocatedPhrases({
     ar: "مقارنة الثالثة الصغيرة والكبيرة",
     nl: "Kleine en grote terts vergelijken",
     sv: "Jämför liten och stor ters",
+    da: "Sammenlign lille og stor terts",
     no: "Sammenlign liten og stor ters",
     el: "Σύγκριση μικρής και μεγάλης τρίτης"
   },
@@ -16025,6 +17093,7 @@ registerColocatedPhrases({
     ar: "استمع بحرية إلى كلتا الثالثتين الصاعدتين من نغمة البداية نفسها على البيانو.",
     nl: "Luister vrij naar beide stijgende tertsen vanaf dezelfde begintoon op de piano.",
     sv: "Lyssna fritt på båda de stigande terserna från samma startton på flygeln.",
+    da: "Hør begge tertser opad fra samme udgangstone på flyglet.",
     no: "Hør begge tersene stigende fritt fra samme utgangstone på flygelet.",
     el: "Άκου ελεύθερα στο πιάνο και τις δύο ανιούσες τρίτες από την ίδια αρχική νότα."
   },
@@ -16039,6 +17108,7 @@ registerColocatedPhrases({
     ar: "يفتح «متابعة التدرّب» تمرين «المسافات اللحنية» (حتى الخامسة)، وهو يشمل أيضاً الثواني والرابعة والخامسة.",
     nl: "“Verder oefenen” opent “Intervallen na elkaar” (Tot de kwint) – daarin komen ook secundes, de kwart en de kwint voor.",
     sv: "”Fortsätt öva” öppnar ”Melodiska intervall” (upp till kvinten) – där ingår även sekunder, kvart och kvint.",
+    da: "»Øv videre« åbner »Intervaller efter hinanden« (Op til kvinten) – der forekommer også sekunder, kvart og kvint.",
     no: "«Øv videre» åpner «Intervaller etter hverandre» (Opp til kvinten) – der forekommer også sekunder, kvart og kvint.",
     el: "Το «Συνέχεια εξάσκησης» ανοίγει τα «Μελωδικά διαστήματα» (έως την πέμπτη), που περιέχουν και δευτέρες, τετάρτη και πέμπτη."
   },
@@ -16053,6 +17123,7 @@ registerColocatedPhrases({
     ar: "الاستماع إلى مسافة سابقة مجدداً",
     nl: "Eerder interval nog eens horen",
     sv: "Lyssna på ett tidigare intervall igen",
+    da: "Hør et tidligere interval igen",
     no: "Hør et tidligere intervall på nytt",
     el: "Άκου ξανά ένα προηγούμενο διάστημα"
   },
@@ -16067,6 +17138,7 @@ registerColocatedPhrases({
     ar: "مقارنة الثالثة الصغيرة والكبيرة بحرية",
     nl: "Kleine en grote terts vrij vergelijken",
     sv: "Jämför liten och stor ters fritt",
+    da: "Sammenlign lille og stor terts frit",
     no: "Sammenlign liten og stor ters fritt",
     el: "Ελεύθερη σύγκριση μικρής και μεγάλης τρίτης"
   },
@@ -16081,6 +17153,7 @@ registerColocatedPhrases({
     ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «المسافات اللحنية» (حتى الخامسة) مع مسافات أخرى.",
     nl: "Een momentopname zonder invloed op je oefenvoortgang. “Verder oefenen” opent “Intervallen na elkaar” (Tot de kwint) met meer intervallen.",
     sv: "En ögonblicksbild som inte påverkar dina framsteg. ”Fortsätt öva” öppnar ”Melodiska intervall” (upp till kvinten), där även andra intervall ingår.",
+    da: "Et øjebliksbillede uden indvirkning på dit niveau. »Øv videre« åbner »Intervaller efter hinanden« (Op til kvinten) med flere intervaller.",
     no: "Et øyeblikksbilde uten innvirkning på øvingsnivået ditt. «Øv videre» åpner «Intervaller etter hverandre» (Opp til kvinten) med flere intervaller.",
     el: "Ένα στιγμιότυπο που δεν επηρεάζει την πρόοδό σου. Το «Συνέχεια εξάσκησης» ανοίγει τα «Μελωδικά διαστήματα» (έως την πέμπτη), που περιέχουν και άλλα διαστήματα."
   },
@@ -16095,6 +17168,7 @@ registerColocatedPhrases({
     ar: "مقارنتي السمعية · الثالثات",
     nl: "Mijn luistervergelijking · Tertsen",
     sv: "Min lyssningsjämförelse · Terser",
+    da: "Min lyttesammenligning · Tertser",
     no: "Min lyttesammenligning · Terser",
     el: "Η σύγκριση ακοής μου · Τρίτες"
   },
@@ -16109,6 +17183,7 @@ registerColocatedPhrases({
     ar: "نغمة البداية: {note}",
     nl: "Begintoon: {note}",
     sv: "Startton: {note}",
+    da: "Udgangstone: {note}",
     no: "Utgangstone: {note}",
     el: "Αρχική νότα: {note}"
   },
@@ -16123,6 +17198,7 @@ registerColocatedPhrases({
     ar: "نغمة بداية أخرى",
     nl: "Andere begintoon",
     sv: "Annan startton",
+    da: "Anden udgangstone",
     no: "Annen utgangstone",
     el: "Άλλη αρχική νότα"
   },
@@ -16137,6 +17213,7 @@ registerColocatedPhrases({
     ar: "▶ ثالثة صغيرة",
     nl: "▶ Kleine terts",
     sv: "▶ Liten ters",
+    da: "▶ Lille terts",
     no: "▶ Liten ters",
     el: "▶ Μικρή τρίτη"
   },
@@ -16151,6 +17228,7 @@ registerColocatedPhrases({
     ar: "▶ ثالثة كبيرة",
     nl: "▶ Grote terts",
     sv: "▶ Stor ters",
+    da: "▶ Stor terts",
     no: "▶ Stor ters",
     el: "▶ Μεγάλη τρίτη"
   },
@@ -16165,6 +17243,7 @@ registerColocatedPhrases({
     ar: "♫ استمع إلى عزف إضافي · ثالثة صغيرة وكبيرة",
     nl: "♫ Toegift horen · Kleine en grote terts",
     sv: "♫ Lyssna på ett extranummer · Liten och stor ters",
+    da: "♫ Hør ekstranummer · Lille og stor terts",
     no: "♫ Hør ekstranummer · Liten og stor ters",
     el: "♫ Άκου ένα encore · Μικρή και μεγάλη τρίτη"
   },
@@ -16179,6 +17258,7 @@ registerColocatedPhrases({
     ar: "أولًا الثالثة الكبيرة، ثم الثالثة الصغيرة من نغمة البداية نفسها.",
     nl: "Eerst de grote, dan de kleine terts vanaf dezelfde begintoon.",
     sv: "Först den stora tersen, sedan den lilla från samma startton.",
+    da: "Først den store, derefter den lille terts fra samme udgangstone.",
     no: "Først den store, deretter den lille tersen fra samme utgangstone.",
     el: "Πρώτα η μεγάλη και μετά η μικρή τρίτη από την ίδια αρχική νότα."
   },
@@ -16193,6 +17273,7 @@ registerColocatedPhrases({
     ar: "أولًا الثالثة الكبيرة، ثم الصغيرة.",
     nl: "Eerst grote, dan kleine terts.",
     sv: "Först stor, sedan liten ters.",
+    da: "Først stor, derefter lille terts.",
     no: "Først stor, deretter liten ters.",
     el: "Πρώτα μεγάλη, μετά μικρή τρίτη."
   },
@@ -16207,6 +17288,7 @@ registerColocatedPhrases({
     ar: "بداية بثالثة كبيرة",
     nl: "Begin met grote terts",
     sv: "Början med stor ters",
+    da: "Begyndelse med stor terts",
     no: "Begynnelse med stor ters",
     el: "Αρχή με μεγάλη τρίτη"
   },
@@ -16221,6 +17303,7 @@ registerColocatedPhrases({
     ar: "بداية بثالثة صغيرة",
     nl: "Begin met kleine terts",
     sv: "Början med liten ters",
+    da: "Begyndelse med lille terts",
     no: "Begynnelse med liten ters",
     el: "Αρχή με μικρή τρίτη"
   },
@@ -16235,6 +17318,7 @@ registerColocatedPhrases({
     ar: "تتغيّر النغمة الثانية فقط. أيّ البدايتين تفضّل؟",
     nl: "Alleen de tweede toon verandert. Welk begin vind je mooier?",
     sv: "Bara den andra tonen ändras. Vilken början gillar du bäst?",
+    da: "Kun den anden tone ændrer sig. Hvilken begyndelse kan lide du bedst?",
     no: "Bare den andre tonen endrer seg. Hvilken begynnelse liker du best?",
     el: "Αλλάζει μόνο η δεύτερη νότα. Ποια αρχή προτιμάς;"
   },
@@ -16249,6 +17333,7 @@ registerColocatedPhrases({
     ar: "استكشاف توزيعات الجاز",
     nl: "Jazz-voicings verkennen",
     sv: "Förstå jazzvoicingar",
+    da: "Forstå jazz-voicings",
     no: "Forstå jazz-voicings",
     el: "Κατανόησε τα voicings της τζαζ"
   },
@@ -16263,6 +17348,7 @@ registerColocatedPhrases({
     ar: "موتيفات جاز قصيرة من الاستماع إلى إملاء السوينغ مع المرافقة — المفتاح والنغمة الأولى محددان.",
     nl: "Korte jazzmotieven, van luisteren tot swingdictee met begeleiding – toonsoort en starttoon staan aangegeven.",
     sv: "Korta jazzmotiv, från lyssnande till swingdiktat med komp. Tonart och startton är givna.",
+    da: "Korte jazzmotiver fra lytning til swing-diktat med akkompagnement – toneart og starttone er angivet.",
     no: "Korte jazzmotiver fra lytting til swing-diktat med akkompagnement – toneart og starttone er oppgitt.",
     el: "Σύντομα μοτίβα της τζαζ, από την ακρόαση ως την υπαγόρευση swing με συνοδεία. Η τονικότητα και η αρχική νότα δίνονται."
   },
@@ -16277,6 +17363,7 @@ registerColocatedPhrases({
     ar: "تمييز موتيفات الجاز",
     nl: "Jazzmotieven herkennen",
     sv: "Känn igen jazzmotiv",
+    da: "Genkende jazzmotiver",
     no: "Gjenkjenne jazzmotiver",
     el: "Αναγνώριση μοτίβων της τζαζ"
   },
@@ -16291,6 +17378,7 @@ registerColocatedPhrases({
     ar: "إكمال عبارات الجاز",
     nl: "Jazzfrases aanvullen",
     sv: "Komplettera jazzfraser",
+    da: "Fuldføre jazzfraser",
     no: "Fullføre jazzfraser",
     el: "Συμπλήρωσε τη φράση"
   },
@@ -16305,6 +17393,7 @@ registerColocatedPhrases({
     ar: "إملاء جاز على ii–V–I",
     nl: "Jazzdictee over ii–V–I",
     sv: "Jazzdiktat över ii–V–I",
+    da: "Jazzdiktat over ii–V–I",
     no: "Jazzdiktat over ii–V–I",
     el: "Υπαγόρευση σε ii–V–I"
   },
@@ -16319,6 +17408,7 @@ registerColocatedPhrases({
     ar: "إملاء السوينغ",
     nl: "Swingdictee",
     sv: "Swingdiktat",
+    da: "Swing-diktat",
     no: "Swing-diktat",
     el: "Υπαγόρευση swing"
   },
@@ -16333,6 +17423,7 @@ registerColocatedPhrases({
     ar: "مازورة واحدة · نغمات الكورد والنغمة الهدف",
     nl: "1 maat · akkoordtonen & doeltoon",
     sv: "1 takt · ackordtoner och målton",
+    da: "1 takt · akkordtoner og måltone",
     no: "1 takt · akkordtoner og måltone",
     el: "1 μέτρο · νότες συγχορδίας και νότα-στόχος"
   },
@@ -16347,6 +17438,7 @@ registerColocatedPhrases({
     ar: "مازورتان · التسنكُب والاقتراب الكروماتي",
     nl: "2 maten · syncopen & chromatische benadering",
     sv: "2 takter · synkoper och kromatiskt närmande",
+    da: "2 takter · synkoper og kromatisk tilnærmelse",
     no: "2 takter · synkoper og kromatisk tilnærming",
     el: "2 μέτρα · συγκοπή και χρωματική προσέγγιση"
   },
@@ -16361,6 +17453,7 @@ registerColocatedPhrases({
     ar: "مازورتان · ii–V–I · ثمانيات مستقيمة",
     nl: "2 maten · ii–V–I · rechte achtsten",
     sv: "2 takter · ii–V–I · raka åttondelar",
+    da: "2 takter · ii–V–I · rette ottendedele",
     no: "2 takter · ii–V–I · rette åttendedeler",
     el: "2 μέτρα · ii–V–I · ίσια όγδοα"
   },
@@ -16375,6 +17468,7 @@ registerColocatedPhrases({
     ar: "مازورتان · ثمانيات سوينغ ومرافقة",
     nl: "2 maten · swing-achtsten & begeleiding",
     sv: "2 takter · swingåttondelar och komp",
+    da: "2 takter · swing-ottendedele og akkompagnement",
     no: "2 takter · swing-åttendedeler og akkompagnement",
     el: "2 μέτρα · όγδοα swing και συνοδεία"
   },
@@ -16389,6 +17483,7 @@ registerColocatedPhrases({
     ar: "أنصت إلى النغمة الهدف في نهاية المازورة — الخيارات الثلاثة تبدأ جميعها بالطريقة نفسها.",
     nl: "Luister naar de doeltoon aan het eind van de maat – alle drie de notenbeelden beginnen hetzelfde.",
     sv: "Lyssna efter måltonen i slutet av takten – alla tre alternativen börjar likadant.",
+    da: "Lyt efter måltonen til sidst af takten – alle tre nodebillederne starter ens.",
     no: "Lytt etter måltonen på slutten av takten – alle tre notebildene starter likt.",
     el: "Πρόσεξε τη νότα-στόχο στο τέλος του μέτρου. Και οι τρεις επιλογές ξεκινούν ίδια."
   },
@@ -16403,6 +17498,7 @@ registerColocatedPhrases({
     ar: "الإيقاع ثابت. أكمل فقط درجات الصوت وعلامات التحويل الناقصة.",
     nl: "Het ritme staat vast. Vul alleen de ontbrekende toonhoogtes en voortekens in.",
     sv: "Rytmen är given. Fyll bara i tonhöjder och förtecken som saknas.",
+    da: "Rytmen er git. Fyld kun ind de manglende tonehøjder og fortegnene.",
     no: "Rytmen er gitt. Fyll bare inn de manglende tonehøydene og fortegnene.",
     el: "Ο ρυθμός είναι δοσμένος. Συμπλήρωσε μόνο τα ύψη και τις αλλοιώσεις που λείπουν."
   },
@@ -16417,6 +17513,7 @@ registerColocatedPhrases({
     ar: "يمنحك تتابع ii–V–I مرجعًا واضحًا: انتبه لنغمات الثالثة والسابعة الهدف.",
     nl: "De akkoordprogressie ii–V–I geeft je houvast: let op terts- en septiemdoelen.",
     sv: "Harmonin ii–V–I bär linjen: lyssna efter ters och septima som måltoner.",
+    da: "Akkordfølgen ii–V–I giver dig holdepunkt: lyt efter terts- og septimmål.",
     no: "Akkordrekken ii–V–I gir deg holdepunkt: lytt etter ters- og septimmål.",
     el: "Η αρμονία ii–V–I στηρίζει τη γραμμή: πρόσεξε τις τρίτες και τις εβδόμες ως στόχους."
   },
@@ -16431,6 +17528,7 @@ registerColocatedPhrases({
     ar: "يُكتب السوينغ كثُمانيات عادية. يمكنك الاستماع إلى اللحن وحده في أي وقت.",
     nl: "Swing wordt als normale achtsten genoteerd. Je kunt de melodie altijd los beluisteren.",
     sv: "Swing noteras som raka åttondelar. Du kan alltid höra melodin för sig.",
+    da: "Swing noteres som almindelige ottendedele. Du kan når som helst høre melodien alene.",
     no: "Swing noteres som vanlige åttendedeler. Du kan når som helst høre melodien alene.",
     el: "Το swing γράφεται με ίσια όγδοα. Μπορείς να ακούσεις τη μελωδία μόνη της όποτε θέλεις."
   },
@@ -16445,6 +17543,7 @@ registerColocatedPhrases({
     ar: "فراغ {n} · مازورة {b}",
     nl: "Open plek {n} · Maat {b}",
     sv: "Lucka {n} · takt {b}",
+    da: "Hul {n} · Takt {b}",
     no: "Luke {n} · Takt {b}",
     el: "Κενό {n} · Μέτρο {b}"
   },
@@ -16459,6 +17558,7 @@ registerColocatedPhrases({
     ar: "ضع نغمة في الفراغ أولًا.",
     nl: "Zet eerst een noot op de open plek.",
     sv: "Sätt först en not i luckan.",
+    da: "Indsæt en node i hullet først.",
     no: "Sett inn en note i luken først.",
     el: "Βάλε πρώτα μια νότα στο κενό."
   },
@@ -16473,6 +17573,7 @@ registerColocatedPhrases({
     ar: "تم مسح الفراغ {n}",
     nl: "Open plek {n} gewist",
     sv: "Lucka {n} rensad",
+    da: "Hul {n} tømt",
     no: "Luke {n} tømt",
     el: "Το κενό {n} άδειασε"
   },
@@ -16487,6 +17588,7 @@ registerColocatedPhrases({
     ar: "قريب جدًا — قارن اختيارك بالعبارة المطلوبة.",
     nl: "Nog niet helemaal – vergelijk je keuze met de oplossing.",
     sv: "Inte riktigt – jämför ditt val med lösningen.",
+    da: "Ikke helt rigtigt – sammenlign dit valg med løsningen.",
     no: "Ikke helt riktig – sammenlign valget ditt med løsningen.",
     el: "Όχι ακριβώς. Σύγκρινε την επιλογή σου με τον στόχο."
   },
@@ -16501,6 +17603,7 @@ registerColocatedPhrases({
     ar: "الفراغ {n} ما زال فارغًا.",
     nl: "Open plek {n} is nog leeg.",
     sv: "Lucka {n} är fortfarande tom.",
+    da: "Hul {n} er stadig tom.",
     no: "Luke {n} er fortsatt tom.",
     el: "Το κενό {n} είναι ακόμη άδειο."
   },
@@ -16515,6 +17618,7 @@ registerColocatedPhrases({
     ar: "استمع إلى النغمة الأولى {note}",
     nl: "Starttoon {note} beluisteren",
     sv: "Lyssna på starttonen {note}",
+    da: "Hør starttone {note}",
     no: "Hør starttone {note}",
     el: "Άκου την αρχική νότα {note}"
   },
@@ -16529,6 +17633,7 @@ registerColocatedPhrases({
     ar: "اللحن",
     nl: "Melodie",
     sv: "Melodi",
+    da: "Melodi",
     no: "Melodi",
     el: "Μελωδία"
   },
@@ -16543,6 +17648,7 @@ registerColocatedPhrases({
     ar: "استمع إلى اللحن وحده",
     nl: "Alleen melodie beluisteren",
     sv: "Lyssna bara på melodin",
+    da: "Hør melodien alene",
     no: "Hør melodien alene",
     el: "Άκου μόνο τη μελωδία"
   },
@@ -16557,6 +17663,7 @@ registerColocatedPhrases({
     ar: "استمع إلى المازورة {n} وحدها",
     nl: "Maat {n} los beluisteren",
     sv: "Lyssna bara på takt {n}",
+    da: "Hør takt {n} alene",
     no: "Hør takt {n} alene",
     el: "Άκου μόνο το μέτρο {n}"
   },
@@ -16571,6 +17678,7 @@ registerColocatedPhrases({
     ar: "تحقق من المازج",
     nl: "MIXER CONTROLEREN",
     sv: "KOLLA MIXERN",
+    da: "TJEK MIXER",
     no: "SJEKK MIKSER",
     el: "ΕΛΕΓΞΕ ΤΟΝ ΜΙΚΤΗ"
   },
@@ -16585,6 +17693,7 @@ registerColocatedPhrases({
     ar: "الصوت مكتوم",
     nl: "Geluid staat uit",
     sv: "Ljudet är avstängt",
+    da: "Lyden er dæmpet",
     no: "Lyden er dempet",
     el: "Ο ήχος είναι κλειστός"
   },
@@ -16599,6 +17708,7 @@ registerColocatedPhrases({
     ar: "أعد تشغيل الصوت في المازج.",
     nl: "Zet het geluid aan in de mixer.",
     sv: "Slå på ljudet i mixern.",
+    da: "Slå lyden til i mixeren.",
     no: "Slå på lyden i mikseren.",
     el: "Άνοιξε τον ήχο στον μίκτη."
   },
@@ -16613,6 +17723,7 @@ registerColocatedPhrases({
     ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج.",
     nl: "Schakel in de mixer piano, gitaar of strijkers in.",
     sv: "Aktivera piano, gitarr eller stråkar i mixern.",
+    da: "Aktiver piano, guitar eller strygere i mixeren.",
     no: "Aktiver piano, gitar eller strykere i mikseren.",
     el: "Άνοιξε πιάνο, κιθάρα ή έγχορδα στον μίκτη."
   },
@@ -16627,6 +17738,7 @@ registerColocatedPhrases({
     ar: "تصلح الكتابة الموسيقية نفسها للأداء المستقيم والسوينغ معًا.",
     nl: "Dezelfde notatie werkt recht en in swing.",
     sv: "Samma noter fungerar både rakt och med swing.",
+    da: "Samme notation fungerer både lige og med swing.",
     no: "Samme notasjon fungerer både rett og med swing.",
     el: "Η ίδια γραφή παίζεται και ίσια και με swing."
   },
@@ -16641,6 +17753,7 @@ registerColocatedPhrases({
     ar: "تم تمييز العبارة وكتابتها بدقة.",
     nl: "Frase trefzeker herkend en genoteerd.",
     sv: "Frasen är säkert igenkänd och noterad.",
+    da: "Frasen sikkert genkendt og noteret.",
     no: "Frasen sikkert gjenkjent og notert.",
     el: "Αναγνώρισες και έγραψες σωστά τη φράση."
   },
@@ -16655,6 +17768,7 @@ registerColocatedPhrases({
     ar: "تم عرض الحل — اضغط تشغيل بالأسفل للاستماع.",
     nl: "Voorbeeldoplossing getoond – hieronder kun je ernaar luisteren.",
     sv: "Lösningen visas – tryck på Spela nedan för att lyssna.",
+    da: "Facit vist – nedenfor kan du lytte til den.",
     no: "Fasit vist – nedenfor kan du lytte til den.",
     el: "Η λύση εμφανίζεται. Πάτησε κάτω «Άκου» για να την ακούσεις."
   },
@@ -16669,6 +17783,7 @@ registerColocatedPhrases({
     ar: "قريب جدًا",
     nl: "Nog niet helemaal",
     sv: "Inte riktigt än",
+    da: "Ikke helt",
     no: "Ikke helt",
     el: "Όχι ακριβώς"
   },
@@ -16683,6 +17798,7 @@ registerColocatedPhrases({
     ar: "قارن اختيارك بالعبارة المطلوبة.",
     nl: "Vergelijk je keuze met de gezochte frase.",
     sv: "Jämför ditt val med rätt fras.",
+    da: "Sammenlign dit valg med den søgte frase.",
     no: "Sammenlign valget ditt med den søkte frasen.",
     el: "Σύγκρινε την επιλογή σου με τη φράση-στόχο."
   },
@@ -16697,6 +17813,7 @@ registerColocatedPhrases({
     ar: "أي تدوين موسيقي يطابق ما سمعته؟",
     nl: "Welk notenbeeld klinkt er?",
     sv: "Vilken notbild hör du?",
+    da: "Hvilket nodebillede klinger?",
     no: "Hvilket notebilde klinger?",
     el: "Ποια γραφή ακούγεται;"
   },
@@ -16711,6 +17828,7 @@ registerColocatedPhrases({
     ar: "أكمل الفراغ {n}:",
     nl: "Open plek {n} aanvullen:",
     sv: "Fyll lucka {n}:",
+    da: "Fyld ind hul {n}:",
     no: "Fyll inn luke {n}:",
     el: "Συμπλήρωσε το κενό {n}:"
   },
@@ -16725,6 +17843,7 @@ registerColocatedPhrases({
     ar: "المازورة {n} (سوينغ · اكتبها كثُمانيات):",
     nl: "Maat {n} (Swing · als achtsten noteren):",
     sv: "Takt {n} (swing · notera som åttondelar):",
+    da: "Takt {n} (Swing · noder som ottendedele):",
     no: "Takt {n} (Swing · noter som åttendedeler):",
     el: "Μέτρο {n} (swing · γράψε όγδοα):"
   },
@@ -16739,6 +17858,7 @@ registerColocatedPhrases({
     ar: "اختيارك",
     nl: "Jouw keuze",
     sv: "Ditt val",
+    da: "Dit valg",
     no: "Ditt valg",
     el: "Η επιλογή σου"
   },
@@ -16753,6 +17873,7 @@ registerColocatedPhrases({
     ar: "مع الكوردات",
     nl: "Met begeleiding",
     sv: "Med komp",
+    da: "Med komp",
     no: "Med komp",
     el: "Με συνοδεία"
   },
@@ -16767,6 +17888,7 @@ registerColocatedPhrases({
     ar: "دليل",
     nl: "Artikel",
     sv: "Artikel",
+    da: "Artikel",
     no: "Artikkel",
     el: "Άρθρο"
   },
@@ -16781,6 +17903,7 @@ registerColocatedPhrases({
     ar: "مسح الفراغ",
     nl: "Open plek wissen",
     sv: "Rensa luckan",
+    da: "Tøm hul",
     no: "Tøm luke",
     el: "Άδειασμα κενού"
   },
@@ -16795,6 +17918,7 @@ registerColocatedPhrases({
     ar: "اختر الفراغ",
     nl: "Open plek kiezen",
     sv: "Välj lucka",
+    da: "Vælg hul",
     no: "Velg luke",
     el: "Επιλογή κενού"
   },
@@ -16809,6 +17933,7 @@ registerColocatedPhrases({
     ar: "اللحن فقط",
     nl: "Alleen melodie",
     sv: "Bara melodin",
+    da: "Kun melodi",
     no: "Bare melodi",
     el: "Μόνο μελωδία"
   },
@@ -16823,6 +17948,7 @@ registerColocatedPhrases({
     ar: "عزل اللحن",
     nl: "Alleen de melodie",
     sv: "Melodin för sig",
+    da: "Melodi alene",
     no: "Melodi alene",
     el: "Η μελωδία μόνη της"
   },
@@ -16837,6 +17963,7 @@ registerColocatedPhrases({
     ar: "استمع إلى اللحن دون مرافقة",
     nl: "Melodie zonder begeleiding beluisteren",
     sv: "Lyssna på melodin utan komp",
+    da: "Hør melodien uden akkompagnement",
     no: "Hør melodien uten akkompagnement",
     el: "Άκου τη μελωδία χωρίς συνοδεία"
   },
@@ -16851,6 +17978,7 @@ registerColocatedPhrases({
     ar: "مستقيم",
     nl: "Recht",
     sv: "Rakt",
+    da: "Lige",
     no: "Rett",
     el: "Ίσια"
   },
@@ -16865,6 +17993,7 @@ registerColocatedPhrases({
     ar: "مثال على عبارة جاز",
     nl: "Voorbeeld van een jazzfrase",
     sv: "Exempel på en jazzfras",
+    da: "Eksempel på en jazzfrase",
     no: "Eksempel på en jazzfrase",
     el: "Παράδειγμα φράσης της τζαζ"
   },
@@ -16879,6 +18008,7 @@ registerColocatedPhrases({
     ar: "اسمع الموتيفات ودوّن العبارات",
     nl: "Motieven horen, frasen noteren",
     sv: "Hör motiv, notera fraser",
+    da: "Høre motiver, notere fraser",
     no: "Høre motiver, notere fraser",
     el: "Άκου μοτίβα, γράψε φράσεις"
   },
@@ -16893,6 +18023,7 @@ registerColocatedPhrases({
     ar: "المفتاح والنغمة الأولى ظاهران دائمًا. أنصت أولًا إلى النغمة الهدف والكوردات.",
     nl: "Toonsoort en starttoon staan altijd aangegeven. Let eerst op de doeltoon en de akkoorden.",
     sv: "Tonart och startton visas alltid. Lyssna först efter måltonen och ackorden.",
+    da: "Toneart og starttone er altid angivet. Lyt først efter måltonen og akkorderne.",
     no: "Toneart og starttone er alltid oppgitt. Lytt først etter måltonen og akkordene.",
     el: "Η τονικότητα και η αρχική νότα φαίνονται πάντα. Άκου πρώτα τη νότα-στόχο και τις συγχορδίες."
   },
@@ -16907,6 +18038,7 @@ registerColocatedPhrases({
     ar: "أداء مستقيم وسوينغ من التدوين نفسه",
     nl: "Recht en swing vanuit dezelfde notatie",
     sv: "Rakt och swing från samma noter",
+    da: "Lige og swing fra samme notation",
     no: "Rett og swing fra samme notasjon",
     el: "Ίσια και swing από την ίδια γραφή"
   },
@@ -16921,6 +18053,7 @@ registerColocatedPhrases({
     ar: "استمع إلى عبارة الثمانيات المكتوبة نفسها مستقيمة ثم بالسوينغ.",
     nl: "Beluister dezelfde genoteerde achtstenfrase recht en in swing.",
     sv: "Hör samma noterade åttondelsfras rakt och med swing.",
+    da: "Hør den samme noterede ottendedelsfrasen lige og med swing.",
     no: "Hør den samme noterte åttendedelsfrasen rett og med swing.",
     el: "Άκου την ίδια γραμμένη φράση με όγδοα ίσια και με swing."
   },
@@ -16935,6 +18068,7 @@ registerColocatedPhrases({
     ar: "في الحالتين تُكتب كثُمانيات عادية.",
     nl: "In beide gevallen worden normale achtsten genoteerd.",
     sv: "Båda skrivs med vanliga åttondelar.",
+    da: "I begge tilfælde noteres almindelige ottendedele.",
     no: "I begge tilfeller noteres vanlige åttendedeler.",
     el: "Και οι δύο γράφονται με κανονικά όγδοα."
   },
@@ -16949,6 +18083,7 @@ registerColocatedPhrases({
     ar: "ثمانيات مستقيمة",
     nl: "Rechte achtsten",
     sv: "Raka åttondelar",
+    da: "Rette ottendedele",
     no: "Rette åttendedeler",
     el: "Ίσια όγδοα"
   },
@@ -16963,6 +18098,7 @@ registerColocatedPhrases({
     ar: "تقسيم متساوٍ 50:50",
     nl: "Gelijkmatige 50:50-verdeling",
     sv: "Jämn 50:50-delning",
+    da: "Jævn 50:50-deling",
     no: "Jevn 50:50-deling",
     el: "Ίση διαίρεση 50:50"
   },
@@ -16977,6 +18113,7 @@ registerColocatedPhrases({
     ar: "ثمانيات سوينغ",
     nl: "Swing-achtsten",
     sv: "Swingåttondelar",
+    da: "Swing-ottendedele",
     no: "Swing-åttendedeler",
     el: "Όγδοα swing"
   },
@@ -16991,6 +18128,7 @@ registerColocatedPhrases({
     ar: "طويلة–قصيرة داخل النبضة نفسها",
     nl: "Lang–kort binnen dezelfde tel",
     sv: "Lång–kort inom samma slag",
+    da: "Lang–kort på samme slag",
     no: "Lang–kort på samme slag",
     el: "Μακρύ–κοντό μέσα σε κάθε χτύπο"
   },
@@ -17005,6 +18143,7 @@ registerColocatedPhrases({
     ar: "كيف تبدأ بسهولة",
     nl: "Zo maak je een goede start",
     sv: "Så kommer du igång",
+    da: "Sådan kommer du i gang",
     no: "Slik kommer du i gang",
     el: "Πώς να ξεκινήσεις"
   },
@@ -17019,6 +18158,7 @@ registerColocatedPhrases({
     ar: "صعود نحو النغمة الهدف",
     nl: "Stijgend naar de doeltoon",
     sv: "Uppåt till måltonen",
+    da: "Opad mod måltonen",
     no: "Oppover mot måltonen",
     el: "Άνοδος ως τη νότα-στόχο"
   },
@@ -17033,6 +18173,7 @@ registerColocatedPhrases({
     ar: "تبدأ العبارة على C4 فوق Cmaj7 وتستهدف B4 (السابعة الكبيرة).",
     nl: "De frase begint op C4 over Cmaj7 en gaat naar de B4 (grote septiem).",
     sv: "Frasen börjar på C4 över Cmaj7 och siktar på B4 (stor septima).",
+    da: "Frasen begynder på C4 over Cmaj7 og sigter mod H4 (stor septim).",
     no: "Frasen begynner på C4 over Cmaj7 og sikter mot H4 (stor septim).",
     el: "Η φράση ξεκινά στο ντο (C4) πάνω από Cmaj7 και στοχεύει στο σι (B4, μεγάλη εβδόμη)."
   },
@@ -17047,6 +18188,7 @@ registerColocatedPhrases({
     ar: "اختر التدوين الموسيقي المطابق",
     nl: "Kies het bijpassende notenbeeld",
     sv: "Välj rätt notbild",
+    da: "Vælg det rigtige nodebillede",
     no: "Velg riktig notebilde",
     el: "Διάλεξε τη σωστή γραφή"
   },
@@ -17061,6 +18203,7 @@ registerColocatedPhrases({
     ar: "اضغط على البطاقة التي تعرض C – E – G – B.",
     nl: "Tik op de kaart met C – E – G – B.",
     sv: "Tryck på kortet med C – E – G – B.",
+    da: "Tryk på kortet med C – E – G – H.",
     no: "Trykk på kortet med C – E – G – H.",
     el: "Πάτησε την κάρτα που δείχνει ντο – μι – σολ – σι."
   },
@@ -17075,6 +18218,7 @@ registerColocatedPhrases({
     ar: "لقد ميّزت موتيف الجاز!",
     nl: "Je hebt het jazzmotief herkend!",
     sv: "Du kände igen jazzmotivet!",
+    da: "Du genkendte jazzmotivet!",
     no: "Du gjenkjente jazzmotivet!",
     el: "Αναγνώρισες το μοτίβο της τζαζ!"
   },
@@ -17089,6 +18233,7 @@ registerColocatedPhrases({
     ar: "انقر مع النبض",
     nl: "Puls meetikken",
     sv: "Tryck med i pulsen",
+    da: "Tryk med på pulsen",
     no: "Trykk med på pulsen",
     el: "Χτύπα τον παλμό"
   },
@@ -17103,6 +18248,7 @@ registerColocatedPhrases({
     ar: "انقر وحدد الميزان",
     nl: "Meetikken en maatsoort bepalen",
     sv: "Tryck med och bestäm taktarten",
+    da: "Tryk med og bestem taktarten",
     no: "Trykk med og bestem taktarten",
     el: "Χτύπα μαζί και βρες το μέτρο"
   },
@@ -17117,6 +18263,7 @@ registerColocatedPhrases({
     ar: "كرر مازورتين",
     nl: "Twee maten natikken",
     sv: "Tryck efter två takter",
+    da: "Tryk efter to takter",
     no: "Trykk etter to takter",
     el: "Χτύπα δύο μέτρα σαν ηχώ"
   },
@@ -17131,6 +18278,7 @@ registerColocatedPhrases({
     ar: "الشدة والأداء",
     nl: "Dynamiek en articulatie",
     sv: "Dynamik och artikulation",
+    da: "Dynamik og artikulation",
     no: "Dynamikk og artikulasjon",
     el: "Δυναμική και άρθρωση"
   },
@@ -17145,6 +18293,7 @@ registerColocatedPhrases({
     ar: "السرعة والسلم",
     nl: "Tempo en tonaliteit",
     sv: "Tempo och tonkön",
+    da: "Tempo og tonekøn",
     no: "Tempo og tonekjønn",
     el: "Τέμπο και τρόπος (μείζονα ή ελάσσονα)"
   },
@@ -17159,6 +18308,7 @@ registerColocatedPhrases({
     ar: "النسيج والقالب",
     nl: "Textuur en vorm",
     sv: "Satstyp och form",
+    da: "Tekstur og form",
     no: "Tekstur og form",
     el: "Υφή και μορφή"
   },
@@ -17173,6 +18323,7 @@ registerColocatedPhrases({
     ar: "تآلفان في الوضع الأساسي",
     nl: "Twee akkoorden in grondligging",
     sv: "Två ackord i grundläge",
+    da: "To akkorder i grundstilling",
     no: "To akkorder i grunnstilling",
     el: "Δύο συγχορδίες σε ευθεία κατάσταση"
   },
@@ -17187,6 +18338,7 @@ registerColocatedPhrases({
     ar: "ثلاثة تآلفات مع انقلابات",
     nl: "Drie akkoorden met omkeringen",
     sv: "Tre ackord med omvändningar",
+    da: "Tre akkorder med omvendinger",
     no: "Tre akkorder med omvendinger",
     el: "Τρεις συγχορδίες με αναστροφές"
   },
@@ -17201,6 +18353,7 @@ registerColocatedPhrases({
     ar: "صف الطابع أيضًا ثم قارن بالمثال.",
     nl: "Beschrijf ook het karakter. Vergelijk daarna met het voorbeeld.",
     sv: "Beskriv också karaktären. Jämför sedan med exemplet.",
+    da: "Beskriv også karakteren. Sammenlign derefter med eksemplet.",
     no: "Beskriv også karakteren. Sammenlign deretter med eksempelet.",
     el: "Περίγραψε και τον χαρακτήρα. Μετά σύγκρινε με το παράδειγμα."
   },
@@ -17215,6 +18368,7 @@ registerColocatedPhrases({
     ar: "استمع إلى جملة وأجب عن السؤالين قبل التحقق.",
     nl: "Luister naar één frase en beantwoord beide vragen voordat je controleert.",
     sv: "Lyssna på en fras och svara på båda frågorna innan du kontrollerar.",
+    da: "Hør én frase og svar på begge spørgsmåler før du tjekker.",
     no: "Hør én frase og svar på begge spørsmålene før du sjekker.",
     el: "Άκου μία φράση και απάντησε και στις δύο ερωτήσεις πριν από τον έλεγχο."
   },
@@ -17229,6 +18383,7 @@ registerColocatedPhrases({
     ar: "بعد القرار تسمع القفلة. اختر نوعها أولًا ثم التآلفات.",
     nl: "Na de tonica hoor je het slot. Kies eerst het cadenstype en daarna de akkoorden.",
     sv: "Hör tonikan och sedan slutet. Välj först typ av slut, sedan ackorden.",
+    da: "Efter tonika hører du slutningen. Vælg først slutningstype, derefter akkorderne.",
     no: "Etter tonika hører du slutten. Velg først kadenstype, deretter akkordene.",
     el: "Άκου την τονική και μετά την κατάληξη. Διάλεξε πρώτα το είδος της πτώσης και μετά τις συγχορδίες."
   },
@@ -17243,6 +18398,7 @@ registerColocatedPhrases({
     ar: "صوت واحد",
     nl: "Eenstemmig",
     sv: "Enstämmigt",
+    da: "Enstemmig",
     no: "Enstemmig",
     el: "Μονοφωνικό"
   },
@@ -17257,6 +18413,7 @@ registerColocatedPhrases({
     ar: "صوتان",
     nl: "Tweestimmig",
     sv: "Tvåstämmigt",
+    da: "Tostemmig",
     no: "Tostemmig",
     el: "Δίφωνο"
   },
@@ -17271,6 +18428,7 @@ registerColocatedPhrases({
     ar: "ما الميزان؟",
     nl: "Welke maatsoort?",
     sv: "Vilken taktart?",
+    da: "Hvilken taktart?",
     no: "Hvilken taktart?",
     el: "Ποιο μέτρο;"
   },
@@ -17285,6 +18443,7 @@ registerColocatedPhrases({
     ar: "نوع القفلة",
     nl: "Cadenstype",
     sv: "Typ av slut",
+    da: "Slutningstype",
     no: "Kadenstype",
     el: "Είδος πτώσης"
   },
@@ -17299,6 +18458,7 @@ registerColocatedPhrases({
     ar: "كم صوتًا تسمع؟",
     nl: "Hoeveel stemmen hoor je?",
     sv: "Hur många stämmor hör du?",
+    da: "Hvor mange stemmer hører du?",
     no: "Hvor mange stemmer hører du?",
     el: "Πόσες φωνές ακούς;"
   },
@@ -17313,6 +18473,7 @@ registerColocatedPhrases({
     ar: "تكرار أم قسم جديد؟",
     nl: "Herhaling of nieuw deel?",
     sv: "Upprepning eller ny del?",
+    da: "Gentagelse eller ny del?",
     no: "Gjentakelse eller ny del?",
     el: "Επανάληψη ή νέο μέρος;"
   },
@@ -17327,6 +18488,7 @@ registerColocatedPhrases({
     ar: "تنقر بنصف السرعة. انقر كل نبضة.",
     nl: "Half tempo – tik elke tel.",
     sv: "Halva tempot – tryck på varje slag.",
+    da: "Halvt tempo – tryk på hvert slag.",
     no: "Halvt tempo – trykk på hvert slag.",
     el: "Μισή ταχύτητα. Χτύπα κάθε χτύπο."
   },
@@ -17341,6 +18503,7 @@ registerColocatedPhrases({
     ar: "فاتتك بعض النبضات.",
     nl: "Er ontbreken tikken.",
     sv: "Det saknas slag.",
+    da: "Det mangler slag.",
     no: "Det mangler slag.",
     el: "Λείπουν χτυπήματα."
   },
@@ -17355,6 +18518,7 @@ registerColocatedPhrases({
     ar: "نقرت أكثر من اللازم.",
     nl: "Je hebt te vaak getikt.",
     sv: "Du tryckte för många gånger.",
+    da: "Du har tappet for mange gange.",
     no: "Du har tappet for mange ganger.",
     el: "Χτύπησες πολλές φορές."
   },
@@ -17369,6 +18533,7 @@ registerColocatedPhrases({
     ar: "التوقيت مختلف. استمع مجددًا.",
     nl: "Niet in de maat – luister nog een keer.",
     sv: "Ur takt – lyssna en gång till.",
+    da: "Forskudt i tid – lyt en gang til.",
     no: "Forskjøvet i tid – lytt en gang til.",
     el: "Εκτός χρόνου. Άκου ξανά."
   },
@@ -17383,6 +18548,7 @@ registerColocatedPhrases({
     ar: "مع الإيقاع!",
     nl: "In de maat!",
     sv: "I takt!",
+    da: "I takt!",
     no: "I takt!",
     el: "Στον χρόνο!"
   },
@@ -17397,6 +18563,7 @@ registerColocatedPhrases({
     ar: "انقر الآن",
     nl: "Nu tikken",
     sv: "Tryck nu",
+    da: "Tryk nu",
     no: "Trykk nå",
     el: "Χτύπα τώρα"
   },
@@ -17411,6 +18578,7 @@ registerColocatedPhrases({
     ar: "دورك",
     nl: "Nu jij",
     sv: "Nu är det din tur",
+    da: "Din tur",
     no: "Din tur",
     el: "Σειρά σου"
   },
@@ -17425,6 +18593,7 @@ registerColocatedPhrases({
     ar: "يذكّرني اللحن المنفرد بأغنية شعبية بسيطة. هذا وحده لا يكفي لتحديد العصر.",
     nl: "De enkele melodie klinkt als een eenvoudig volksliedje. Alleen daaraan kun je de stijlperiode niet herkennen.",
     sv: "Den enstämmiga melodin låter som en enkel folkvisa. Enbart det räcker inte för att tidsbestämma musiken.",
+    da: "Den enkle melodi virker som en folkevise. Man kan ikke afgøre nogle bestemt epoke ud fra det alene.",
     no: "Den enkle melodien virker som en folkevise. Man kan ikke avgjøre noen bestemt epoke ut fra det alene.",
     el: "Η μονοφωνική μελωδία ακούγεται σαν απλό δημοτικό τραγούδι. Μόνο από αυτό δεν χρονολογείται η μουσική."
   },
@@ -17439,6 +18608,7 @@ registerColocatedPhrases({
     ar: "يذكّرني الصوت الثاني الهادئ بترنيمة كورالية. يظهر هذا الأسلوب في عصور عدة.",
     nl: "De rustige tweede stem doet denken aan een koraal. Deze stijl komt in meerdere periodes voor.",
     sv: "Den lugna andrastämman påminner om en koral. Stilen finns under flera epoker.",
+    da: "Den rolige andremin stemmeder om en koral. Denne stil findes i flere epoker.",
     no: "Den rolige andrestemmen minner om en koral. Denne stilen finnes i flere epoker.",
     el: "Η ήρεμη δεύτερη φωνή θυμίζει χορικό. Αυτό το ύφος υπάρχει σε πολλές εποχές."
   },
@@ -17453,6 +18623,7 @@ registerColocatedPhrases({
     ar: "اختياري. صف الطابع والتطور بكلماتك. ما السمات الأسلوبية التي تسمعها؟",
     nl: "Optioneel – beschrijf het karakter en het verloop in je eigen woorden. Welke stijlkenmerken hoor je?",
     sv: "Valfritt – beskriv karaktären och förloppet med egna ord. Vilka stildrag hör du?",
+    da: "Frivillig – beskriv karakteren og forløbet med egne ord. Hvilke stiltræk hører du?",
     no: "Frivillig – beskriv karakteren og forløpet med egne ord. Hvilke stiltrekk hører du?",
     el: "Προαιρετικά: περίγραψε με δικά σου λόγια τον χαρακτήρα και τη δομή. Ποια στοιχεία ύφους ακούς;"
   },
@@ -17467,6 +18638,7 @@ registerColocatedPhrases({
     ar: "شغّل المثال",
     nl: "Voorbeeld afspelen",
     sv: "Spela ljudexemplet",
+    da: "Afspil lytteeksempel",
     no: "Spill av lytteeksempel",
     el: "Αναπαραγωγή παραδείγματος"
   },
@@ -17481,6 +18653,7 @@ registerColocatedPhrases({
     ar: "قارن بالإجابة النموذجية",
     nl: "Vergelijken met voorbeeldantwoord",
     sv: "Jämför med ett exempelsvar",
+    da: "Sammenlign med mønstersvar",
     no: "Sammenlign med mønstersvar",
     el: "Σύγκριση με ενδεικτική απάντηση"
   },
@@ -17495,6 +18668,7 @@ registerColocatedPhrases({
     ar: "أسمع لحنًا متحركًا في الأعلى ونغمات أطول تحته. يرتفع النصف الثاني أكثر ثم يعود إلى النغمة الأولى. يذكّرني النبض الهادئ بترنيمة كورالية. هذا الانطباع وحده لا يكفي لتحديد العصر.",
     nl: "Bovenin hoor ik een beweeglijke melodie, daaronder langere tonen. De tweede helft stijgt hoger en keert terug naar de begintoon. De rustige puls doet me denken aan een koraal. Voor een bepaalde periode is deze indruk alleen niet genoeg.",
     sv: "Jag hör en rörlig melodi över längre toner. Den andra halvan går högre upp och återvänder till starttonen. Den jämna pulsen påminner mig om en koral. Enbart det intrycket räcker inte för att placera musiken i en viss epok.",
+    da: "Øverst hører jeg en bevægelig melodi, og under den længere toner. Den anden halvdel stiger højere og vender tilbage til starttonen. Den rolige puls minder mig om en koral. Dette indtryket alene er ikke nok til at bestemme én bestemt epoke.",
     no: "Øverst hører jeg en bevegelig melodi, og under den lengre toner. Den andre halvdelen stiger høyere og vender tilbake til starttonen. Den rolige pulsen minner meg om en koral. Dette inntrykket alene er ikke nok til å bestemme én bestemt epoke.",
     el: "Ακούω μια κινούμενη μελωδία πάνω από μακρύτερες νότες. Το δεύτερο μισό ανεβαίνει ψηλότερα και επιστρέφει στην πρώτη νότα. Ο σταθερός παλμός μού θυμίζει χορικό. Αυτή η εντύπωση από μόνη της δεν αρκεί για να τοποθετήσω τη μουσική σε μια εποχή."
   },
@@ -17509,6 +18683,7 @@ registerColocatedPhrases({
     ar: "النسيج",
     nl: "Textuur",
     sv: "Satstyp",
+    da: "Tekstur",
     no: "Tekstur",
     el: "Υφή"
   },
@@ -17523,6 +18698,7 @@ registerColocatedPhrases({
     ar: "القالب",
     nl: "Vorm",
     sv: "Form",
+    da: "Form",
     no: "Form",
     el: "Μορφή"
   },
@@ -17537,6 +18713,7 @@ registerColocatedPhrases({
     ar: "انقر على المساحة",
     nl: "Tik op het vlak",
     sv: "Tryck på ytan",
+    da: "Tryk på fladen",
     no: "Trykk på flaten",
     el: "Πάτησε την επιφάνεια"
   },
@@ -17551,6 +18728,7 @@ registerColocatedPhrases({
     ar: "صحّح – {field}",
     nl: "Probeer opnieuw – {field}",
     sv: "Rätta – {field}",
+    da: "Lige op – {field}",
     no: "Rett opp – {field}",
     el: "Διόρθωσε: {field}"
   },
@@ -17565,6 +18743,7 @@ registerColocatedPhrases({
     ar: "القفلة",
     nl: "Slot",
     sv: "Slut",
+    da: "Slut",
     no: "Slutt",
     el: "Κατάληξη"
   },
@@ -17579,6 +18758,7 @@ registerColocatedPhrases({
     ar: "القرار + القفلة",
     nl: "Tonica + slot",
     sv: "Tonika + slut",
+    da: "Tonika + slut",
     no: "Tonika + slutt",
     el: "Τονική + κατάληξη"
   },
@@ -17593,6 +18773,7 @@ registerColocatedPhrases({
     ar: "استمع",
     nl: "Luister",
     sv: "Lyssna",
+    da: "Lyt",
     no: "Lytt",
     el: "Άκου"
   },
@@ -17607,6 +18788,7 @@ registerColocatedPhrases({
     ar: "هل نبدأ؟",
     nl: "Klaar?",
     sv: "Redo?",
+    da: "Klar?",
     no: "Klar?",
     el: "Πάμε;"
   },
@@ -17621,6 +18803,7 @@ registerColocatedPhrases({
     ar: "عدّ بدءًا من التآلف الثاني.",
     nl: "Tel vanaf het tweede akkoord.",
     sv: "Räkna från den andra klangen.",
+    da: "Tæl fra den anden klang.",
     no: "Tell fra den andre klangen.",
     el: "Μέτρα από τη δεύτερη συγχορδία."
   },
@@ -17635,6 +18818,7 @@ registerColocatedPhrases({
     ar: "استمع",
     nl: "Luisteren",
     sv: "Lyssna",
+    da: "Lytte",
     no: "Lytte",
     el: "Άκου"
   },
@@ -17649,6 +18833,7 @@ registerColocatedPhrases({
     ar: "عدّ من نبرة قوية إلى التالية.",
     nl: "Tel van het ene accent naar het volgende.",
     sv: "Räkna från en accent till nästa.",
+    da: "Tæl fra én accent til den næste.",
     no: "Tell fra én aksent til den neste.",
     el: "Μέτρα από τον έναν τονισμό ως τον επόμενο."
   },
@@ -17663,6 +18848,7 @@ registerColocatedPhrases({
     ar: "انتبه للقفزة في صوت الباص.",
     nl: "Luister naar de sprong in de bas.",
     sv: "Lyssna efter språnget i basen.",
+    da: "Lyt efter springet i bassen.",
     no: "Lytt etter spranget i bassen.",
     el: "Πρόσεξε το πήδημα στο μπάσο."
   },
@@ -17677,6 +18863,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى شدة الصوت والفواصل بين النغمات.",
     nl: "Let op het volume en de ruimtes tussen de noten.",
     sv: "Lyssna efter volym och mellanrum mellan tonerna.",
+    da: "Læg mærke til lydstyrke og mellemrum mellem tonerne.",
     no: "Legg merke til lydstyrke og mellomrom mellom tonene.",
     el: "Πρόσεξε την ένταση και τα κενά ανάμεσα στις νότες."
   },
@@ -17691,6 +18878,7 @@ registerColocatedPhrases({
     ar: "نصائح للاستماع",
     nl: "Luistertips",
     sv: "Lyssningstips",
+    da: "Lyttetips",
     no: "Lyttetips",
     el: "Συμβουλές ακρόασης"
   },
@@ -17705,6 +18893,7 @@ registerColocatedPhrases({
     ar: "اختر {answer} ثم اضغط على «تحقّق».",
     nl: "Kies {answer} en tik op “Controleren”.",
     sv: "Välj {answer} och tryck på ”Kontrollera”.",
+    da: "Vælg {answer} og tryk på »Tjek«.",
     no: "Velg {answer} og trykk på «Sjekk».",
     el: "Διάλεξε {answer} και πάτησε «Έλεγχος»."
   },
@@ -17719,6 +18908,7 @@ registerColocatedPhrases({
     ar: "استمع ثم غنِّ دون مصاحبة. يُقيّم تسلسل النغمات فقط.",
     nl: "Eerst luisteren, dan zelf zingen. Alleen de toonvolgorde telt.",
     sv: "Lyssna först och sjung sedan själv. Bara tonernas ordning räknas.",
+    da: "Lyt først, og syng alene bagefter. Kun tonefølgen tæller.",
     no: "Lytt først, og syng alene etterpå. Bare tonefølgen teller.",
     el: "Άκου πρώτα και μετά τραγούδησε χωρίς συνοδεία. Μετρά μόνο η σειρά των νοτών."
   },
@@ -17733,6 +18923,7 @@ registerColocatedPhrases({
     ar: "الصوت الأعلى من صوتين",
     nl: "Bovenstem van twee stemmen",
     sv: "Överstämman av två stämmor",
+    da: "Overstemme af to stemmer",
     no: "Overstemme av to stemmer",
     el: "Πάνω φωνή από δύο"
   },
@@ -17747,6 +18938,7 @@ registerColocatedPhrases({
     ar: "الصوت الأدنى من صوتين",
     nl: "Onderstem van twee stemmen",
     sv: "Understämman av två stämmor",
+    da: "Understemme af to stemmer",
     no: "Understemme av to stemmer",
     el: "Κάτω φωνή από δύο"
   },
@@ -17761,6 +18953,7 @@ registerColocatedPhrases({
     ar: "أغلظ الأصوات الثلاثة",
     nl: "Laagste van drie stemmen",
     sv: "Den lägsta av tre stämmor",
+    da: "Dybeste af tre stemmer",
     no: "Dypeste av tre stemmer",
     el: "Η πιο χαμηλή από τρεις φωνές"
   },
@@ -17775,6 +18968,7 @@ registerColocatedPhrases({
     ar: "معًا وكلّ على حدة",
     nl: "Samen en apart",
     sv: "Tillsammans och var för sig",
+    da: "Sammen og hver for sig",
     no: "Sammen og hver for seg",
     el: "Μαζί και χωριστά"
   },
@@ -17789,6 +18983,7 @@ registerColocatedPhrases({
     ar: "الصوتان",
     nl: "Beide stemmen",
     sv: "Båda stämmorna",
+    da: "Begge stemmer",
     no: "Begge stemmene",
     el: "Και οι δύο φωνές"
   },
@@ -17803,6 +18998,7 @@ registerColocatedPhrases({
     ar: "أعد غناء الصوت الأعلى",
     nl: "Zing de bovenstem na",
     sv: "Sjung efter överstämman",
+    da: "Syng efter overstemmen",
     no: "Syng etter overstemmen",
     el: "Τραγούδησε την πάνω φωνή"
   },
@@ -17817,6 +19013,7 @@ registerColocatedPhrases({
     ar: "كان ملفك الشخصي السابق تالفًا. يمكن الآن قراءة النسخة المحفوظة كاملةً من جديد.",
     nl: "Je eerdere profiel was beschadigd. De bewaarde kopie is nu weer volledig leesbaar.",
     sv: "Din tidigare profil var skadad. Kopian som sparades går nu att läsa helt igen.",
+    da: "Din profil var tidligere beskadiget. Hele den gemte kopi kan nu læses igen.",
     no: "Den tidligere profilen din var skadet. Den bevarte kopien kan nå leses fullstendig igjen.",
     el: "Το παλιό σου προφίλ είχε υποστεί ζημιά. Το αντίγραφο που κρατήθηκε διαβάζεται πια ολόκληρο."
   },
@@ -17831,6 +19028,7 @@ registerColocatedPhrases({
     ar: "كان ملفك الشخصي المحفوظ تالفًا. تم الاحتفاظ بكل ما أمكنت قراءته، والحالة السابقة محفوظة كنسخة على هذا الجهاز.",
     nl: "Je opgeslagen profiel was beschadigd. Alles wat nog leesbaar was is overgenomen; de oude versie staat als kopie op dit apparaat.",
     sv: "Din sparade profil var skadad. Allt som gick att läsa finns kvar, och det gamla läget ligger som en kopia på den här enheten.",
+    da: "Din gemte profil var beskadiget. Alle læsbare oplysninger er bevaret, og der ligger en kopi af den oprindelige profil på denne enhed.",
     no: "Den lagrede profilen din var skadet. Alt som fortsatt var leselig er tatt vare på, og den gamle tilstanden ligger som en kopi på denne enheten.",
     el: "Το αποθηκευμένο προφίλ σου είχε υποστεί ζημιά. Κρατήθηκε ό,τι διαβάζεται ακόμη, και η παλιά κατάσταση υπάρχει ως αντίγραφο σε αυτή τη συσκευή."
   },
@@ -17845,6 +19043,7 @@ registerColocatedPhrases({
     ar: "استعادة",
     nl: "Herstellen",
     sv: "Återställ",
+    da: "Gendan",
     no: "Gjenopprett",
     el: "Επαναφορά"
   },
@@ -17859,6 +19058,7 @@ registerColocatedPhrases({
     ar: "حفظ النسخة",
     nl: "Kopie opslaan",
     sv: "Spara kopia",
+    da: "Gem kopi",
     no: "Lagre kopi",
     el: "Αποθήκευση αντιγράφου"
   },
@@ -17873,6 +19073,7 @@ registerColocatedPhrases({
     ar: "حذف النسخة",
     nl: "Kopie verwijderen",
     sv: "Radera kopia",
+    da: "Slet kopi",
     no: "Slett kopi",
     el: "Διαγραφή αντιγράφου"
   },
@@ -17887,6 +19088,7 @@ registerColocatedPhrases({
     ar: "تم حذف النسخة.",
     nl: "Kopie verwijderd.",
     sv: "Kopian har raderats.",
+    da: "Kopi slettet.",
     no: "Kopi slettet.",
     el: "Το αντίγραφο διαγράφηκε."
   },
@@ -17901,6 +19103,7 @@ registerColocatedPhrases({
     ar: "كان ملفك الشخصي تالفًا. توجد نسخة منه ضمن «حسابي».",
     nl: "Je profiel was beschadigd. Een kopie ervan staat onder “Account”.",
     sv: "Din profil var skadad. En kopia finns under ”Konto”.",
+    da: "Din profil var beskadiget. En kopi af den ligger under »Konto«.",
     no: "Profilen din var skadet. En kopi av den ligger under «Konto».",
     el: "Το προφίλ σου είχε υποστεί ζημιά. Ένα αντίγραφό του υπάρχει στον λογαριασμό."
   },
@@ -17915,6 +19118,7 @@ registerColocatedPhrases({
     ar: "التشبع {s}%، السطوع {v}%",
     nl: "Verzadiging {s}%, helderheid {v}%",
     sv: "Mättnad {s} %, ljusstyrka {v} %",
+    da: "Mætning {s} %, lysstyrke {v} %",
     no: "Metning {s} %, lysstyrke {v} %",
     el: "Κορεσμός {s}\u00a0%, φωτεινότητα {v}\u00a0%"
   },
@@ -17929,6 +19133,7 @@ registerColocatedPhrases({
     ar: "تعذّر التفعيل: لا يمكن حفظ أي شيء على هذا الجهاز حاليًا.",
     nl: "Inschakelen is niet gelukt: er kan momenteel niets op dit apparaat worden opgeslagen.",
     sv: "Det gick inte att slå på: inget kan sparas på den här enheten just nu.",
+    da: "Funktionen kunne ikke slås til. Du kan ikke gemme noget på denne enhed lige nu.",
     no: "Kunne ikke slå på: Ingenting kan lagres på denne enheten akkurat nå.",
     el: "Δεν ήταν δυνατή η ενεργοποίηση: αυτή τη στιγμή δεν μπορεί να αποθηκευτεί τίποτα στη συσκευή."
   },
@@ -17943,6 +19148,7 @@ registerColocatedPhrases({
     ar: "تم حذف إحصاءات التمرّن.",
     nl: "Oefenstatistieken verwijderd.",
     sv: "Övningsstatistiken har raderats.",
+    da: "Øvestatistikken er slettet.",
     no: "Øvingsstatistikken er slettet.",
     el: "Τα στατιστικά εξάσκησης διαγράφηκαν."
   },
@@ -17957,6 +19163,7 @@ registerColocatedPhrases({
     ar: "يحفظ Lauscher أيام التمرّن ووقت التمرين والمهام المحلولة على هذا الجهاز. وقد تتضمنها أيضًا النسخ الاحتياطية للملف الشخصي وللجهاز.",
     nl: "Lauscher onthoudt oefendagen, oefentijd en voltooide opdrachten op dit apparaat. Profiel- en apparaatback-ups kunnen deze gegevens ook bevatten.",
     sv: "Lauscher kommer ihåg övningsdagar, övningstid och lösta uppgifter på den här enheten. Profilens och enhetens säkerhetskopior kan också innehålla dem.",
+    da: "Lauscher husker øvedage, øvetid og løste opgaver på denne enhed. Sikkerhedskopier af profil og enhed kan også indeholde dem.",
     no: "Lauscher husker øvingsdager, øvingstid og løste oppgaver på denne enheten. Sikkerhetskopier av profil og enhet kan også inneholde dem.",
     el: "Ο Lauscher θυμάται σε αυτή τη συσκευή μέρες εξάσκησης, χρόνο και λυμένες ασκήσεις. Μπορεί να περιέχονται και σε αντίγραφα προφίλ ή συσκευής."
   },
@@ -17971,6 +19178,7 @@ registerColocatedPhrases({
     ar: "متوقف. لا تُضاف أيام تمرّن جديدة، والهدف الأسبوعي متوقف مؤقتًا. إحصاءاتك السابقة ما زالت موجودة. يمكنك الاحتفاظ بها أو حذفها.",
     nl: "Uitgeschakeld. Er worden geen nieuwe oefendagen toegevoegd en het weekdoel staat op pauze. Je eerdere statistieken zijn er nog. Je kunt ze bewaren of verwijderen.",
     sv: "Avstängd. Inga nya övningsdagar läggs till och veckomålet är pausat. Din tidigare statistik finns kvar. Du kan behålla eller radera den.",
+    da: "Slået fra. Der registreres ingen nye øvedage, og ugemålet er sat på pause. Din tidligere statistik er her stadig. Du kan beholde eller slette den.",
     no: "Slått av. Ingen nye øvingsdager legges til, ukesmålet er satt på pause. Den tidligere statistikken din er her fortsatt. Du kan beholde eller slette den.",
     el: "Κλειστά. Δεν προστίθενται νέες μέρες εξάσκησης και ο εβδομαδιαίος στόχος είναι σε παύση. Τα παλιότερα στατιστικά σου υπάρχουν ακόμη. Μπορείς να τα κρατήσεις ή να τα διαγράψεις."
   },
@@ -17985,6 +19193,7 @@ registerColocatedPhrases({
     ar: "متوقف. لا ينقص سوى تقويم التمرّن والهدف الأسبوعي وإنجازات أيام التمرّن ووقت التمرين وعدد المهام. ومع ذلك يُحفظ تقدّمك في التعلّم.",
     nl: "Uitgeschakeld. Alleen de oefenkalender, het weekdoel en de mijlpalen voor oefendagen, oefentijd en aantal opdrachten ontbreken. Je leervoortgang wordt wel gewoon opgeslagen.",
     sv: "Avstängd. Bara övningskalendern, veckomålet och milstolparna för övningsdagar, övningstid och antal uppgifter saknas. Dina framsteg sparas ändå.",
+    da: "Slået fra. Dine fremskridt gemmes stadig. Du får ingen øvekalender, ugemål eller milepæle for øvedage, øvetid og antal opgaver.",
     no: "Slått av. Bare øvingskalender, ukesmål og milepæler for øvingsdager, øvingstid og antall oppgaver mangler. Læringsfremgangen din lagres likevel.",
     el: "Κλειστά. Λείπουν μόνο το ημερολόγιο, ο εβδομαδιαίος στόχος και τα ορόσημα για μέρες, χρόνο και πλήθος ασκήσεων. Η πρόοδός σου συνεχίζει να αποθηκεύεται."
   },
@@ -17999,6 +19208,7 @@ registerColocatedPhrases({
     ar: "تم تفعيل إحصاءات التمرّن.",
     nl: "Oefenstatistieken ingeschakeld.",
     sv: "Övningsstatistiken är påslagen.",
+    da: "Øvestatistikken er slået på.",
     no: "Øvingsstatistikken er slått på.",
     el: "Τα στατιστικά εξάσκησης ενεργοποιήθηκαν."
   },
@@ -18013,6 +19223,7 @@ registerColocatedPhrases({
     ar: "تبقى إحصاءات التمرّن متوقفة.",
     nl: "Oefenstatistieken blijven uitgeschakeld.",
     sv: "Övningsstatistiken förblir avstängd.",
+    da: "Øvestatistikken forbliver slået fra.",
     no: "Øvingsstatistikken forblir avslått.",
     el: "Τα στατιστικά εξάσκησης μένουν κλειστά."
   },
@@ -18027,6 +19238,7 @@ registerColocatedPhrases({
     ar: "أُعيد ضبط الملف الشخصي المحلي إلى القيم الافتراضية. إحصاءات التمرّن متوقفة الآن.",
     nl: "Lokaal profiel teruggezet naar standaardwaarden. De oefenstatistieken staan nu uit.",
     sv: "Den lokala profilen har återställts. Övningsstatistiken är nu avstängd.",
+    da: "Lokal profil nulstillet til standardværdier. Øvestatistikken er nu slået fra.",
     no: "Lokal profil tilbakestilt til standardverdier. Øvingsstatistikken er nå slått av.",
     el: "Το τοπικό προφίλ επανήλθε στις αρχικές τιμές. Τα στατιστικά εξάσκησης είναι τώρα κλειστά."
   },
@@ -18041,6 +19253,7 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للوالدين لتفعيل إحصاءات التمرين.",
     nl: "Voer de ouderpincode in om oefenstatistieken in te schakelen.",
     sv: "Ange föräldra-PIN för att slå på övningsstatistiken.",
+    da: "Indtast forældre-PIN-koden for at aktivere øvestatistikken.",
     no: "Skriv inn foreldre-PIN for å slå på øvingsstatistikken.",
     el: "Γράψε το γονικό PIN για να ενεργοποιήσεις τα στατιστικά εξάσκησης."
   },
@@ -18055,6 +19268,7 @@ registerColocatedPhrases({
     ar: "يلزم رمز PIN للوالدين للتفعيل.",
     nl: "Voor het inschakelen is de ouderpincode nodig.",
     sv: "Föräldra-PIN krävs för att slå på.",
+    da: "Du skal bruge forældrekoden for at slå funktionen til.",
     no: "Foreldre-PIN kreves for å slå på.",
     el: "Για την ενεργοποίηση χρειάζεται το γονικό PIN."
   },
@@ -18069,6 +19283,7 @@ registerColocatedPhrases({
     ar: "تابلاتشر",
     nl: "Tabulatuur",
     sv: "Tabulatur",
+    da: "Tabulatur",
     no: "Tabulatur",
     el: "Ταμπλατούρα"
   },
@@ -18083,6 +19298,7 @@ registerColocatedPhrases({
     ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات",
     nl: "Tabs lezen: lijnen, cijfers, ritme & speeltekens",
     sv: "Läsa tabbar: linjer, siffror, rytm och speltecken",
+    da: "Læs tabulatur: linjer, tal, rytme & spilletegn",
     no: "Lese tabs: linjer, tall, rytme & spilletegn",
     el: "Ανάγνωση ταμπλατούρας: γραμμές, αριθμοί, ρυθμός και σύμβολα"
   },
@@ -18097,6 +19313,7 @@ registerColocatedPhrases({
     ar: "يمكن أن تكون جولة الاستماع الأولى صغيرة جدًا: اضغط Play واستمع وخمّن. الأخطاء جزء من التعلّم.",
     nl: "Je eerste luisterronde mag piepklein zijn: tik op Play, luister, gok gerust. Fouten horen erbij.",
     sv: "Din första lyssningsrunda kan vara pytteliten: tryck på Spela, lyssna, gissa. Fel hör till.",
+    da: "Start med en kort lytterunde. Tryk på »Afspil«, lyt, og giv dit bud. Det er helt i orden at gætte.",
     no: "Den første lytterunden din kan være bitteliten: trykk Spill av, lytt, gjett. Feil hører med.",
     el: "Ο πρώτος σου γύρος μπορεί να είναι μικροσκοπικός: πάτησε «Άκου», άκου και μάντεψε. Τα λάθη είναι μέρος του παιχνιδιού."
   },
@@ -18111,6 +19328,7 @@ registerColocatedPhrases({
     ar: "هل يدفعك الفضول لمعرفة ما تميّزه أذنك الآن؟ جرّب تمرينًا واحدًا فقط، فهذا يكفي.",
     nl: "Benieuwd wat je al hoort? Probeer één enkele opdracht, meer hoeft niet.",
     sv: "Nyfiken på vad du redan kan höra? Prova en enda uppgift, mer behövs inte.",
+    da: "Nysgerrig på hvad du allerede hører? Prøv én enkelt opgave, det behøver ikke være mere.",
     no: "Nysgjerrig på hva du allerede hører? Prøv én enkelt oppgave, det trenger ikke være mer.",
     el: "Έχεις περιέργεια τι ακούς ήδη; Δοκίμασε μία άσκηση, δεν χρειάζεται τίποτε άλλο."
   },
@@ -18125,6 +19343,7 @@ registerColocatedPhrases({
     ar: "تمرين أمس ومراجعة قصيرة اليوم: مع فاصل زمني صغير يثبت ما تسمعه بشكل أفضل.",
     nl: "Gisteren geoefend, vandaag kort herhaald: met wat tijd ertussen blijft wat je hoort beter hangen.",
     sv: "Övade i går, en kort repetition i dag: med lite avstånd emellan fastnar klangerna bättre.",
+    da: "Øvet i går, kort repeteret i dag: Med lidt mellemrum fester det du hører sig bedre.",
     no: "Øvd i går, kort repetert i dag: Med litt mellomrom fester det du hører seg bedre.",
     el: "Χθες εξάσκηση, σήμερα μια μικρή επανάληψη: με λίγη απόσταση οι ήχοι μένουν καλύτερα."
   },
@@ -18139,6 +19358,7 @@ registerColocatedPhrases({
     ar: "بعد ليلة واحدة: ما الذي بقي في أذنك من «{topic}»؟ بضعة تمارين تكشف لك ذلك.",
     nl: "Een nachtje later: wat is er van “{topic}” blijven hangen? Een paar opdrachten laten het je zien.",
     sv: "En natt senare: hur mycket av ”{topic}” sitter kvar? Några uppgifter visar det.",
+    da: "En nat senere: Hvor meget af »{topic}« sidder igen? Et par opgaver viser det dig.",
     no: "En natt senere: Hvor mye av «{topic}» sitter igjen? Et par oppgaver viser det deg.",
     el: "Μία νύχτα μετά: πόσα έμειναν από το θέμα «{topic}»; Λίγες ασκήσεις θα σου το δείξουν."
   },
@@ -18153,6 +19373,7 @@ registerColocatedPhrases({
     ar: "اجتزت أمس اختبار «{topic}». يمكن أن يكون اليوم خفيفًا، مثل «اليوم استماع فقط».",
     nl: "Gisteren ben je geslaagd voor het examen “{topic}”. Vandaag mag het iets lichts zijn, zoals “Vandaag alleen luisteren”.",
     sv: "Du klarade provet ”{topic}” i går. I dag kan det få vara något lätt, som ”Bara lyssna i dag”.",
+    da: "I går bestod du prøven »{topic}«. I dag kan det være noget let, for eksempel »Kun lyt i dag«.",
     no: "I går besto du prøven «{topic}». I dag kan det være noe lett, for eksempel «Bare lytt i dag».",
     el: "Χθες πέρασες την εξέταση «{topic}». Σήμερα αρκεί κάτι ελαφρύ, όπως το «Σήμερα μόνο ακρόαση»."
   },
@@ -18167,6 +19388,7 @@ registerColocatedPhrases({
     ar: "حان وقت مراجعة مستوى متقن في «{topic}». تكفي {n} تمارين لتنشيطه.",
     nl: "Bij “{topic}” is een beheerst niveau weer aan de beurt. {n} opdrachten zijn genoeg om het op te frissen.",
     sv: "En säker nivå i ”{topic}” är på tur igen. {n} uppgifter räcker för att fräscha upp den.",
+    da: "I »{topic}« står et trygt niveau for tur igen. {n} opgaver er nok til at friske det op.",
     no: "I «{topic}» står et trygt nivå for tur igjen. {n} oppgaver er nok til å friske det opp.",
     el: "Ένα επίπεδο που κατέκτησες στο θέμα «{topic}» θέλει ξανά φρεσκάρισμα. Αρκούν {n} ασκήσεις."
   },
@@ -18181,6 +19403,7 @@ registerColocatedPhrases({
     ar: "لا يوجد ما عليك تعويضه. ابدأ ببساطة بشيء مألوف.",
     nl: "Je hoeft niets in te halen. Begin gewoon met iets vertrouwds.",
     sv: "Det finns inget att ta igen. Börja bara med något bekant.",
+    da: "Du behøver ikke tag igen noget. Kun begynd med noget kendt.",
     no: "Du trenger ikke ta igjen noe. Bare begynn med noe kjent.",
     el: "Δεν έχεις τίποτα να αναπληρώσεις. Ξεκίνα απλώς με κάτι γνώριμο."
   },
@@ -18195,6 +19418,7 @@ registerColocatedPhrases({
     ar: "مرّ وقت دون تمرين؟ يعود الكثير أسرع مما تظن. تكفي جولة قصيرة للعودة.",
     nl: "Langer niet geoefend? Veel komt sneller terug dan je denkt. Eén korte ronde is genoeg om er weer in te komen.",
     sv: "Var det ett tag sedan? Mycket kommer tillbaka snabbare än du tror. En kort runda räcker för att komma in i det.",
+    da: "Længe siden sidst du øvede? Meget kommer hurtigere tilbage end du tror. En kort runde er nok til at komme i gang.",
     no: "Lenge siden sist du øvde? Mye kommer raskere tilbake enn du tror. En kort runde er nok til å komme i gang.",
     el: "Πέρασε καιρός; Πολλά επιστρέφουν πιο γρήγορα απ’ όσο νομίζεις. Ένας σύντομος γύρος αρκεί για αρχή."
   },
@@ -18209,6 +19433,7 @@ registerColocatedPhrases({
     ar: "هذا آخر تذكير مني في الوقت الحالي. عندما تفتح Lauscher من جديد، سأعود في الأيام التي اخترتها.",
     nl: "Dit is voorlopig mijn laatste herinnering. Als je Lauscher weer opent, meld ik me weer op je gekozen dagen.",
     sv: "Det här är min sista påminnelse för nu. Öppna Lauscher igen, så hör jag av mig på dina valda dagar.",
+    da: "Dette er foreløbig min sidste påmindelse. Når du åbner Lauscher igen, minder jeg dig om det på de dage, du har valgt.",
     no: "Dette er foreløpig min siste påminnelse. Når du åpner Lauscher igjen, sier jeg fra på dagene dine.",
     el: "Αυτή είναι η τελευταία υπενθύμιση προς το παρόν. Άνοιξε ξανά τον Lauscher και θα επιστρέψω τις μέρες που διάλεξες."
   },
@@ -18223,6 +19448,7 @@ registerColocatedPhrases({
     ar: "حققت هدفك الأسبوعي (عدد الأيام: {goal}). كل ما يأتي بعد ذلك إضافة ممتعة.",
     nl: "Je weekdoel ({goal} dagen) is gehaald. Alles daarbovenop is een toegift.",
     sv: "Du har nått ditt veckomål ({goal} dagar). Allt därutöver är extranummer.",
+    da: "Dit ugemål ({goal} dage) er nået. Alt udover det er ekstranummer.",
     no: "Ukesmålet ditt ({goal} dager) er nådd. Alt utover det er ekstranummer.",
     el: "Έφτασες τον εβδομαδιαίο στόχο σου ({goal} μέρες). Ό,τι έρθει παραπάνω είναι encore."
   },
@@ -18237,6 +19463,7 @@ registerColocatedPhrases({
     ar: "هدفك الأسبوعي: {done} من أصل {goal} أيام. هل تناسبك جولة قصيرة اليوم؟",
     nl: "Je weekdoel staat op {done} van de {goal} dagen. Past er vandaag een korte ronde?",
     sv: "Veckomålet står på {done} av {goal} dagar. Får en kort runda plats i dag?",
+    da: "Dit ugemål står på {done} af {goal} dage. Passer en kort runde i dag?",
     no: "Ukesmålet ditt står på {done} av {goal} dager. Passer en kort runde i dag?",
     el: "Ο εβδομαδιαίος στόχος σου είναι στις {done} από {goal} μέρες. Χωράει σήμερα ένας σύντομος γύρος;"
   },
@@ -18251,6 +19478,7 @@ registerColocatedPhrases({
     ar: "أسبوع جديد وبداية جديدة. هدفك من أيام التمرّن: {goal}. وزّعها كما يناسبك.",
     nl: "Nieuwe week, nieuw begin: je hebt je {goal} oefendagen voorgenomen. Verdeel ze zoals het jou uitkomt.",
     sv: "Ny vecka, ny start: du siktar på {goal} övningsdagar. Fördela dem som det passar dig.",
+    da: "Ny uge, ny start: Du har sat dig {goal} øvedage som mål. Fordel dem sådan det passer dig.",
     no: "Ny uke, ny start: Du har satt deg {goal} øvingsdager som mål. Fordel dem slik det passer deg.",
     el: "Νέα εβδομάδα, νέα αρχή: στόχος σου είναι {goal} μέρες εξάσκησης. Μοίρασέ τες όπως σε βολεύει."
   },
@@ -18265,6 +19493,7 @@ registerColocatedPhrases({
     ar: "لديك مستوى متقن في «{topic}». ماذا تود أن تجرّب بعد ذلك؟",
     nl: "Bij “{topic}” heb je een niveau goed in je oren. Waar heb je nu zin in?",
     sv: "En nivå i ”{topic}” sitter säkert. Vad vill du prova härnäst?",
+    da: "I »{topic}« har du et niveau trygt i øret. Hvad har du lyst til nu?",
     no: "I «{topic}» har du et nivå trygt i øret. Hva har du lyst til nå?",
     el: "Κατέκτησες ένα επίπεδο στο θέμα «{topic}». Τι θέλεις να δοκιμάσεις μετά;"
   },
@@ -18279,6 +19508,7 @@ registerColocatedPhrases({
     ar: "المستويات المتقنة في «{topic}»: {n}. ماذا تود أن تجرّب بعد ذلك؟",
     nl: "Beheerste niveaus bij “{topic}”: {n}. Waar heb je nu zin in?",
     sv: "Säkra nivåer i ”{topic}”: {n}. Vad vill du prova härnäst?",
+    da: "Trygge niveauer i »{topic}«: {n}. Hvad har du lyst til nu?",
     no: "Trygge nivåer i «{topic}»: {n}. Hva har du lyst til nå?",
     el: "Επίπεδα που κατέκτησες στο θέμα «{topic}»: {n}. Τι θέλεις να δοκιμάσεις μετά;"
   },
@@ -18293,6 +19523,7 @@ registerColocatedPhrases({
     ar: "يسهل الخلط بينهما: {pair}. مقارنة قصيرة تساعدك على التمييز.",
     nl: "Makkelijk te verwarren: {pair}. Een korte vergelijking helpt om ze te onderscheiden.",
     sv: "Lätt att blanda ihop: {pair}. En snabb jämförelse hjälper dig att skilja dem åt.",
+    da: "Til forveksling lige: {pair}. En kort sammenligning hjælper dig at skille dem.",
     no: "Til forveksling like: {pair}. En kort sammenligning hjelper deg å skille dem.",
     el: "Μπερδεύονται εύκολα: {pair}. Μια γρήγορη σύγκριση βοηθά να τα ξεχωρίσεις."
   },
@@ -18307,6 +19538,7 @@ registerColocatedPhrases({
     ar: "هل تود جولة قصيرة من «{topic}»؟",
     nl: "Zin in een korte ronde “{topic}”?",
     sv: "Sugen på en kort runda ”{topic}”?",
+    da: "Lyst på en kort runde med »{topic}«?",
     no: "Lyst på en kort runde med «{topic}»?",
     el: "Έχεις όρεξη για έναν σύντομο γύρο «{topic}»;"
   },
@@ -18321,6 +19553,7 @@ registerColocatedPhrases({
     ar: "مهمة استماع صغيرة: ما أخفض صوت من حولك طبقةً الآن؟",
     nl: "Kleine luisteropdracht: welk geluid om je heen is nu het laagst?",
     sv: "En liten lyssningsuppgift: vilket ljud omkring dig är lägst just nu?",
+    da: "Lille lytteopgave: Hvilken lyd rundt dig er den dybeste præcis nu?",
     no: "Liten lytteoppgave: Hvilken lyd rundt deg er den dypeste akkurat nå?",
     el: "Μια μικρή άσκηση ακοής: ποιος ήχος γύρω σου είναι τώρα ο πιο χαμηλός;"
   },
@@ -18335,6 +19568,7 @@ registerColocatedPhrases({
     ar: "أي أغنية تدور في رأسك؟ دندن آخر جملة: هل تصل إلى استقرار أم تبقى مفتوحة؟",
     nl: "Welk liedje zit er in je hoofd? Neurie de laatste regel: komt hij tot rust of blijft hij open?",
     sv: "Vilken låt har du i huvudet? Nynna sista raden: kommer den till ro eller förblir den öppen?",
+    da: "Hvilken sang har du i hovedet? Nyn den sidste linje: Falder den til ro eller bliver den stående åben?",
     no: "Hvilken sang har du i hodet? Nynn den siste linjen: Faller den til ro eller blir den stående åpen?",
     el: "Ποιο τραγούδι έχεις στο μυαλό σου; Μουρμούρισε τον τελευταίο στίχο: ησυχάζει ή μένει ανοιχτός;"
   },
@@ -18349,6 +19583,7 @@ registerColocatedPhrases({
     ar: "انقر نبضًا هادئًا وعدّ حتى ثمانية. هل يبقى منتظمًا؟",
     nl: "Tik een rustige puls en tel tot acht. Blijft hij gelijkmatig?",
     sv: "Tryck en lugn puls och räkna till åtta. Håller den sig jämn?",
+    da: "Klap en rolig puls og tæl til otte. Holder den sig jævn?",
     no: "Klapp en rolig puls og tell til åtte. Holder den seg jevn?",
     el: "Χτύπα έναν ήρεμο παλμό και μέτρα ως το οκτώ. Μένει σταθερός;"
   },
@@ -18363,6 +19598,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى الصوت التالي: هل يصعد أم يهبط أم يبقى على الطبقة نفسها؟",
     nl: "Let op het volgende geluid: stijgt het, daalt het of blijft het even hoog?",
     sv: "Lyssna på nästa ljud du hör: stiger det, faller det eller ligger det kvar på samma höjd?",
+    da: "Læg mærke til den næste lyd: Stiger den, synker den eller holder den samme tonehøjde?",
     no: "Legg merke til den neste lyden: Stiger den, synker den eller holder den samme tonehøyde?",
     el: "Πρόσεξε τον επόμενο ήχο που θα ακούσεις: ανεβαίνει, κατεβαίνει ή μένει στο ίδιο ύψος;"
   },
@@ -18377,6 +19613,7 @@ registerColocatedPhrases({
     ar: "مدة جولتك اليومية بالدقائق: نحو {n}. هل الوقت مناسب الآن؟",
     nl: "Je dagronde duurt ongeveer {n} minuten. Komt het nu uit?",
     sv: "Dagens runda tar ungefär {n} minuter. Passar det just nu?",
+    da: "Dagens runde tager rundt {n} minutter. Passer den nu?",
     no: "Dagens runde tar rundt {n} minutter. Passer den nå?",
     el: "Ο Γύρος της ημέρας κρατά περίπου {n} λεπτά. Σου ταιριάζει τώρα;"
   },
@@ -18391,6 +19628,7 @@ registerColocatedPhrases({
     ar: "شيء مألوف أم شيء جديد؟ القرار لك اليوم.",
     nl: "Iets vertrouwds of iets nieuws? Vandaag beslis jij.",
     sv: "Något bekant eller något nytt? I dag bestämmer du.",
+    da: "Noget kendt eller noget nyt? I dag bestemmer du.",
     no: "Noe kjent eller noe nytt? I dag bestemmer du.",
     el: "Κάτι γνώριμο ή κάτι νέο; Σήμερα αποφασίζεις εσύ."
   },
@@ -18405,6 +19643,7 @@ registerColocatedPhrases({
     ar: "نصيحة: اربط جولتك اليومية بأمر ثابت، مثل ما بعد الفطور أو قبل العزف. هكذا تصبح عادة بسهولة أكبر.",
     nl: "Tip: koppel je dagronde aan iets vasts, zoals na het ontbijt of voordat je speelt. Zo wordt het makkelijker een gewoonte.",
     sv: "Tips: koppla dagens runda till något fast, till exempel efter frukosten eller innan du spelar. Då blir det lättare en vana.",
+    da: "Tip: Knyt dagens runde til noget fast, som efter frokost eller før du spiller. Da bliver det lettere en vane.",
     no: "Tips: Knytt dagens runde til noe fast, som etter frokost eller før du spiller. Da blir det lettere en vane.",
     el: "Συμβουλή: σύνδεσε τον Γύρο της ημέρας με κάτι σταθερό, όπως μετά το πρωινό ή πριν παίξεις. Έτσι γίνεται πιο εύκολα συνήθεια."
   },
@@ -18419,6 +19658,7 @@ registerColocatedPhrases({
     ar: "الوقت غير مناسب؟ اختر لحظة ستأتي اليوم على أي حال، مثل ما بعد الطعام.",
     nl: "Komt het nu niet uit? Kies een moment dat vandaag toch al komt, bijvoorbeeld na het eten.",
     sv: "Passar det inte nu? Välj ett tillfälle som ändå kommer i dag, till exempel efter nästa måltid.",
+    da: "Passer det ikke præcis nu? Find et øjeblik som uanset kommer i dag, for eksempel efter maten.",
     no: "Passer det ikke akkurat nå? Finn et øyeblikk som uansett kommer i dag, for eksempel etter maten.",
     el: "Δεν είναι καλή στιγμή; Διάλεξε κάτι που θα γίνει σήμερα έτσι κι αλλιώς, όπως μετά το επόμενο γεύμα."
   },
@@ -18433,6 +19673,7 @@ registerColocatedPhrases({
     ar: "القليل المتكرر يفيد أذنك أكثر من الطويل النادر. جولة قصيرة اليوم؟",
     nl: "Kort en vaker helpt je gehoor meer dan lang en zelden. Vandaag een korte ronde?",
     sv: "Kort och ofta hjälper örat mer än långt och sällan. En kort runda i dag?",
+    da: "Kort og ofte hjælper dit øre mere end længe og sjældent. En kort runde i dag?",
     no: "Kort og ofte hjelper øret ditt mer enn lenge og sjelden. En kort runde i dag?",
     el: "Το σύντομο και συχνό βοηθά το αυτί περισσότερο από το μεγάλο και σπάνιο. Ένας σύντομος γύρος σήμερα;"
   },
@@ -18447,6 +19688,7 @@ registerColocatedPhrases({
     ar: "لا رغبة لك في التمارين؟ في جولة اليوم أيضًا «اليوم استماع فقط».",
     nl: "Geen zin in opdrachten? In de dagronde kun je ook kiezen voor “Vandaag alleen luisteren”.",
     sv: "Inte sugen på uppgifter? I dagens runda finns också ”Bara lyssna i dag”.",
+    da: "Ikke i humør til opgaver? I dagens runde findes også »Kun lyt i dag«.",
     no: "Ikke i humør til oppgaver? I dagens runde finnes også «Bare lytt i dag».",
     el: "Δεν έχεις όρεξη για ασκήσεις; Στον Γύρο της ημέρας υπάρχει και το «Σήμερα μόνο ακρόαση»."
   },
@@ -18461,6 +19703,7 @@ registerColocatedPhrases({
     ar: "نشطة: {name}",
     nl: "Actief: {name}",
     sv: "Aktiv: {name}",
+    da: "Aktiv: {name}",
     no: "Aktiv: {name}",
     el: "Ενεργό: {name}"
   },
@@ -18475,6 +19718,7 @@ registerColocatedPhrases({
     ar: "انقر مع النبض حتى تمتلئ الخانات الثماني.",
     nl: "Tik op de puls tot alle 8 vakjes vol zijn.",
     sv: "Tryck i pulsen tills alla 8 rutor är fulla.",
+    da: "Tryk i pulsen til alle 8 felterne er fulde.",
     no: "Trykk i pulsen til alle 8 feltene er fulle.",
     el: "Χτύπα τον παλμό μέχρι να γεμίσουν και τα 8 κουτάκια."
   },
@@ -18489,6 +19733,7 @@ registerColocatedPhrases({
     ar: "املأ الخانات الثماني مع النبض، ثم حدد الميزان.",
     nl: "Vul de 8 vakjes op de puls en bepaal daarna de maatsoort.",
     sv: "Fyll de 8 rutorna i pulsen och ange sedan taktarten.",
+    da: "Fyld de 8 felter i pulsen, og bestem derefter taktarten.",
     no: "Fyll de 8 feltene i pulsen, og bestem deretter taktarten.",
     el: "Γέμισε τα 8 κουτάκια πάνω στον παλμό και μετά πες το μέτρο."
   },
@@ -18503,6 +19748,7 @@ registerColocatedPhrases({
     ar: "استمع إلى مازورتين ثم كرر الإيقاع.",
     nl: "Luister naar twee maten en tik het ritme na.",
     sv: "Lyssna på två takter och tryck efter rytmen.",
+    da: "Hør to takter og tryk rytmen efter.",
     no: "Hør to takter og trykk rytmen etter.",
     el: "Άκου δύο μέτρα και μετά χτύπα τον ίδιο ρυθμό."
   },
@@ -18517,6 +19763,7 @@ registerColocatedPhrases({
     ar: "منتظم، لكن خارج النبض.",
     nl: "Gelijkmatig, maar naast de tel.",
     sv: "Jämnt, men vid sidan av slaget.",
+    da: "Jævnt, men ved siden af slaget.",
     no: "Jevnt, men ved siden av slaget.",
     el: "Σταθερά, αλλά έξω από τον παλμό."
   },
@@ -18531,6 +19778,7 @@ registerColocatedPhrases({
     ar: "لم تنجح بعد",
     nl: "Nog niet gelukt",
     sv: "Inte klart än",
+    da: "Ikke helt i mål endnu",
     no: "Ikke helt i mål ennå",
     el: "Όχι ακόμη"
   },
@@ -18545,6 +19793,7 @@ registerColocatedPhrases({
     ar: "الهدف: {n} إصابات",
     nl: "Doel: {n} treffers",
     sv: "Mål: {n} träffar",
+    da: "Mål: {n} træf",
     no: "Mål: {n} treff",
     el: "Στόχος: {n} σωστά χτυπήματα"
   },
@@ -18559,6 +19808,7 @@ registerColocatedPhrases({
     ar: "انقر مع الموسيقى",
     nl: "Tik mee",
     sv: "Tryck med",
+    da: "Tryk med",
     no: "Trykk med",
     el: "Χτύπα μαζί"
   },
@@ -18573,6 +19823,7 @@ registerColocatedPhrases({
     ar: "ابدأ فور أن تشعر بالنبض.",
     nl: "Doe mee zodra je de puls voelt.",
     sv: "Haka på så snart du känner pulsen.",
+    da: "Blive med så snart du kender pulsen.",
     no: "Bli med så snart du kjenner pulsen.",
     el: "Μπες μόλις νιώσεις τον παλμό."
   },
@@ -18587,6 +19838,7 @@ registerColocatedPhrases({
     ar: "استعد …",
     nl: "Bijna …",
     sv: "Strax …",
+    da: "Gør dig klar …",
     no: "Gjør deg klar …",
     el: "Ετοιμάσου…"
   },
@@ -18601,6 +19853,7 @@ registerColocatedPhrases({
     ar: "سماعات بلوتوث؟ قِس تأخّر النقر في الإعدادات.",
     nl: "Bluetooth-koptelefoon? Meet de tikvertraging in de instellingen.",
     sv: "Bluetooth-hörlurar? Mät tryckfördröjningen i inställningarna.",
+    da: "Bluetooth-hovedtelefoner? Mål trykforsinkelsen i indstillingerne.",
     no: "Bluetooth-hodetelefoner? Mål trykkforsinkelsen i innstillingene.",
     el: "Ακουστικά Bluetooth; Μέτρησε την καθυστέρηση χτυπήματος στις ρυθμίσεις."
   },
@@ -18615,6 +19868,7 @@ registerColocatedPhrases({
     ar: "الإصابات المتبقية: {n}",
     nl: "Nog {n} treffers",
     sv: "Träffar kvar: {n}",
+    da: "{n} træf igen",
     no: "{n} treff igjen",
     el: "Σωστά χτυπήματα που λείπουν: {n}"
   },
@@ -18629,6 +19883,7 @@ registerColocatedPhrases({
     ar: "مبكر قليلًا",
     nl: "Iets te vroeg",
     sv: "Lite för tidigt",
+    da: "Lidt for tidlig",
     no: "Litt for tidlig",
     el: "Λίγο νωρίς"
   },
@@ -18643,6 +19898,7 @@ registerColocatedPhrases({
     ar: "متأخر قليلًا",
     nl: "Iets te laat",
     sv: "Lite för sent",
+    da: "Lidt for sent",
     no: "Litt for sent",
     el: "Λίγο αργά"
   },
@@ -18657,6 +19913,7 @@ registerColocatedPhrases({
     ar: "فاتتك نبضة",
     nl: "Tel gemist",
     sv: "Missade ett slag",
+    da: "Mistet et slag",
     no: "Mistet et slag",
     el: "Έχασες έναν χτύπο"
   },
@@ -18671,6 +19928,7 @@ registerColocatedPhrases({
     ar: "لكل نغمة خانة. يُسمح بخطأ واحد.",
     nl: "Elke noot heeft een vakje. Eén fout is toegestaan.",
     sv: "Varje ton har en ruta. Ett fel är tillåtet.",
+    da: "Hver tone har et felt. Én fejl er tillat.",
     no: "Hver tone har et felt. Én feil er tillatt.",
     el: "Κάθε νότα έχει ένα κουτάκι. Επιτρέπεται ένα λάθος."
   },
@@ -18685,6 +19943,7 @@ registerColocatedPhrases({
     ar: "ابدأ متى شئت. النبضة الفائتة تُفرغ خانة.",
     nl: "Doe mee wanneer je wilt. Een gemiste tel maakt een vakje leeg.",
     sv: "Haka på när du vill. Ett missat slag tömmer en ruta.",
+    da: "Blive med når du vil. Et tabt slag tømmer et felt.",
     no: "Bli med når du vil. Et tapt slag tømmer et felt.",
     el: "Μπες όποτε θέλεις. Ένας χαμένος χτύπος αδειάζει ένα κουτάκι."
   },
@@ -18699,6 +19958,7 @@ registerColocatedPhrases({
     ar: "انقر كل نغمة، لا النبض فقط.",
     nl: "Tik elke noot, niet alleen de puls.",
     sv: "Tryck varje ton, inte bara pulsen.",
+    da: "Tryk på hver tone, ikke kun pulsen.",
     no: "Trykk på hver tone, ikke bare pulsen.",
     el: "Χτύπα κάθε νότα, όχι μόνο τον παλμό."
   },
@@ -18713,6 +19973,7 @@ registerColocatedPhrases({
     ar: "انقر على النغمات تمامًا، لا بينها.",
     nl: "Tik precies op de noten, niet ertussenin.",
     sv: "Tryck exakt på tonerna, inte mellan dem.",
+    da: "Tryk præcis på tonerne, ikke mellem dem.",
     no: "Trykk nøyaktig på tonene, ikke mellom dem.",
     el: "Χτύπα ακριβώς πάνω στις νότες, όχι ανάμεσα."
   },
@@ -18727,6 +19988,7 @@ registerColocatedPhrases({
     ar: "نقر صحيح",
     nl: "Goed getikt",
     sv: "Rätt tryckt",
+    da: "Rigtigt trykket",
     no: "Riktig trykket",
     el: "Σωστό χτύπημα"
   },
@@ -18741,6 +20003,7 @@ registerColocatedPhrases({
     ar: "النبض فقط",
     nl: "Alleen de puls",
     sv: "Bara pulsen",
+    da: "Kun pulsen",
     no: "Bare pulsen",
     el: "Μόνο ο παλμός"
   },
@@ -18755,6 +20018,7 @@ registerColocatedPhrases({
     ar: "بين النغمات",
     nl: "Ertussenin",
     sv: "Mittemellan",
+    da: "Imellem",
     no: "Imellom",
     el: "Ανάμεσα"
   },
@@ -18769,6 +20033,7 @@ registerColocatedPhrases({
     ar: "عدّلت علامة تبويب أخرى ملفك الشخصي – سيُدمج التقدّم عند الحفظ.",
     nl: "Een ander tabblad heeft je profiel gewijzigd – de voortgang wordt bij het opslaan samengevoegd.",
     sv: "En annan flik har uppdaterat din profil – framstegen slås ihop när du sparar.",
+    da: "En anden fane har ændret din profil – fremgangen bliver slået sammen ved lagring.",
     no: "En annen fane har endret profilen din – fremgangen blir slått sammen ved lagring.",
     el: "Μια άλλη καρτέλα ενημέρωσε το προφίλ σου. Η πρόοδος θα συγχωνευτεί στην αποθήκευση."
   },
@@ -18783,6 +20048,7 @@ registerColocatedPhrases({
     ar: "تمت مزامنة الملف الشخصي من علامة تبويب أخرى.",
     nl: "Profiel overgenomen uit ander tabblad.",
     sv: "Profilen har hämtats från en annan flik.",
+    da: "Profil hentet fra en anden fane.",
     no: "Profil hentet fra en annen fane.",
     el: "Το προφίλ συγχρονίστηκε από άλλη καρτέλα."
   },
@@ -18797,6 +20063,7 @@ registerColocatedPhrases({
     ar: "تذكّر هذا الصوت: هذا هو بيتك.",
     nl: "Onthoud deze klank: dit is je thuis.",
     sv: "Lägg klangen på minnet: det här är hemma.",
+    da: "Husk denne klang: Dette er hjemme.",
     no: "Husk denne klangen: Dette er hjemme.",
     el: "Θυμήσου αυτόν τον ήχο: εδώ είναι το σπίτι."
   },
@@ -18810,6 +20077,7 @@ registerColocatedPhrases({
     tr: "Birli, büyük üçlü, beşli ve oktav (Çıkıcı, İnici, Armonik ve Kök Ses Zemini)",
     ar: "تطابق، ثالثة كبيرة، خامسة وأوكتاف (صاعد، هابط، هارموني وفوق بساط النغمة الأساسية)",
     sv: "Prim, stor ters, kvint och oktav (uppåt, nedåt, harmoniskt och grundtonsmatta)",
+    da: "Prim, stor terts, kvint & oktav (opad, nedad, harmonisk & bordun)",
     no: "Prim, stor ters, kvint & oktav (oppover, nedover, harmonisk & grunntoneflate)",
     nl: "Prime, gr. terts, kwint & octaaf (stijgend, dalend, harmonisch & grondtoon-pad)",
     el: "Ταυτοφωνία, μεγάλη τρίτη, πέμπτη και οκτάβα (ανιόντα, κατιόντα, αρμονικά και με χαλί θεμέλιου)"
@@ -18824,6 +20092,7 @@ registerColocatedPhrases({
     tr: "Tam ya da yarım kadans",
     ar: "قفلة تامة أم نصف قفلة",
     sv: "Helkadens eller halvkadens",
+    da: "Helslutning eller halvslutning",
     no: "Helkadens eller halvkadens",
     nl: "Volmaakte of halve cadens",
     el: "Τέλεια ή μισή πτώση"
@@ -18838,6 +20107,7 @@ registerColocatedPhrases({
     tr: "Tonikte bitiş ya da dominantta açık kalış – kök durum, majör ve minör",
     ar: "نهاية على القرار أو مفتوحة على المسيطر – الوضع الأساسي، كبير وصغير",
     sv: "Slut på tonikan eller öppet på dominanten – grundläge, dur och moll",
+    da: "Slut på tonika eller åbent på dominanten – grundstilling, dur og mol",
     no: "Slutt på tonika eller åpent på dominanten – grunnstilling, dur og moll",
     nl: "Slot op de tonica of open op de dominant – grondligging, majeur en mineur",
     el: "Τέλος στην τονική ή ανοιχτό στη δεσπόζουσα: ευθεία κατάσταση, μείζονα και ελάσσονα"
@@ -18852,6 +20122,7 @@ registerColocatedPhrases({
     tr: "Tam, yarım ya da aldatıcı kadans",
     ar: "تامة أم نصف أم خادعة",
     sv: "Helkadens, halvkadens eller bedräglig kadens",
+    da: "Hel-, halv- eller skuffende slutning",
     no: "Hel-, halv- eller skuffende kadens",
     nl: "Volmaakte, halve of bedrieglijke cadens",
     el: "Τέλεια, μισή ή απατηλή πτώση"
@@ -18866,6 +20137,7 @@ registerColocatedPhrases({
     tr: "Kök durumda üç kadans türü, kolay tonalitelerde majör ve minör",
     ar: "ثلاثة أنواع من القفلات في الوضع الأساسي، كبير وصغير في سلالم سهلة",
     sv: "Tre sluttyper i grundläge, dur och moll i lätta tonarter",
+    da: "Tre slutningstyper i grundstilling, dur og mol i lette tonearter",
     no: "Tre kadenstyper i grunnstilling, dur og moll i lette tonearter",
     nl: "Drie cadenstypes in grondligging, majeur en mineur in makkelijke toonsoorten",
     el: "Τρία είδη πτώσεων σε ευθεία κατάσταση, μείζονα και ελάσσονα σε εύκολες τονικότητες"
@@ -18880,6 +20152,7 @@ registerColocatedPhrases({
     tr: "Çevrimlerle dört kadans türü",
     ar: "القفلات الأربع مع الانقلابات",
     sv: "Alla fyra sluttyper med omvändningar",
+    da: "Alle fire slutningstyper med omvendinger",
     no: "Alle fire kadenstyper med omvendinger",
     nl: "Alle vier cadenstypes met omkeringen",
     el: "Και τα τέσσερα είδη πτώσεων με αναστροφές"
@@ -18894,6 +20167,7 @@ registerColocatedPhrases({
     tr: "I⁶, ii⁶, kadans altı-dörtlüsü ve V⁷ ile tam, yarım, aldatıcı ve plagal kadans – tüm 12 tonalite",
     ar: "تامة ونصف وخادعة وبلاغالية مع I⁶ وii⁶ والسادسة والرابعة القفلية وV⁷ – جميع السلالم الـ 12",
     sv: "Helkadens, halvkadens, bedräglig och plagal kadens med I⁶, ii⁶, kvartsextförhållning och V⁷ – alla 12 tonarter",
+    da: "Hel-, halv-, skuffende og plagal slutning med I⁶, ii⁶, kvartsekstforudhold og V⁷ – alle 12 tonearter",
     no: "Hel-, halv-, skuffende og plagal kadens med I⁶, ii⁶, kvartsekstforholdning og V⁷ – alle 12 tonearter",
     nl: "Volmaakte, halve, bedrieglijke en plagale cadens met I⁶, ii⁶, kwartsextvoorhouding en V⁷ – alle 12 toonsoorten",
     el: "Τέλεια, μισή, απατηλή και πλάγια πτώση με I⁶, ii⁶, πτωτική 6/4 και V⁷, και στις 12 τονικότητες"
@@ -18908,6 +20182,7 @@ registerColocatedPhrases({
     tr: "Kadans akorları ve çevrimleri",
     ar: "تآلفات القفلة وانقلاباتها",
     sv: "Kadensackord med läge",
+    da: "Kadenceakkorder med stilling",
     no: "Kadensakkorder med stilling",
     nl: "Cadensakkoorden met omkering",
     el: "Συγχορδίες πτώσης με αναστροφή"
@@ -18922,6 +20197,7 @@ registerColocatedPhrases({
     tr: "Akoru ve çevrimi belirle: rastgele ölçüde I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ ve diğerleri, majör ve minör",
     ar: "حدّد التآلف والانقلاب: I⁶ وI⁶₄ وii⁶ وii⁶₅ وV⁶ وV⁶₅ وغيرها في مازورة عشوائية، كبير وصغير",
     sv: "Bestäm ackord och omvändning: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på slumpad plats, dur och moll",
+    da: "Bestem akkord og omvending: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på tilfældig sted, dur og mol",
     no: "Bestem akkord og omvending: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ m.fl. på tilfeldig sted, dur og moll",
     nl: "Akkoord en omkering bepalen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ e.a. op een willekeurige plek, majeur en mineur",
     el: "Βρες συγχορδία και αναστροφή: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ κ.ά. σε τυχαία θέση, μείζονα και ελάσσονα"
@@ -18936,6 +20212,7 @@ registerColocatedPhrases({
     tr: "Seviye 4 • Ses Sahnesi ve Panorama",
     ar: "المستوى 4 • المجال الستيريو والبانوراما",
     sv: "Nivå 4 • Stereobild och panorama",
+    da: "Niveau 4 • Stereobillede & panorama",
     no: "Nivå 4 • Stereobilde & panorama",
     nl: "Niveau 4 • Stereobeeld & panorama",
     el: "Επίπεδο 4 • Στερεοφωνική εικόνα και πανόραμα"
@@ -18950,6 +20227,7 @@ registerColocatedPhrases({
     tr: "Tam stüdyo mikslerinde enstrümanları 7 stereo bölgede konumlandır",
     ar: "حدّد مواقع الآلات في 7 مناطق ستيريو ضمن مكسات استوديو كاملة",
     sv: "Placera instrument i 7 stereozoner i kompletta studiomixar",
+    da: "Placer instrumenter i 7 stereosoner i fulde studiomixer",
     no: "Plasser instrumenter i 7 stereosoner i fulle studiomikser",
     nl: "Instrumenten plaatsen in 7 stereozones van volledige studiomixen",
     el: "Εντόπισε όργανα στη στερεοφωνική εικόνα 7 ζωνών πλήρων στουντιακών μίξεων"
@@ -18965,6 +20243,7 @@ registerColocatedPhrases({
     ar: "المستوى التمهيدي ({lbl})",
     nl: "Instapniveau ({lbl})",
     sv: "Startnivå ({lbl})",
+    da: "Startniveau ({lbl})",
     no: "Startnivå ({lbl})",
     el: "Αρχικό επίπεδο ({lbl})"
   },
@@ -18979,6 +20258,7 @@ registerColocatedPhrases({
     ar: "اضغط «▶ تشغيل»",
     nl: "Tik op “▶ Afspelen”",
     sv: "Tryck på ”▶ Spela”",
+    da: "Tryk på »▶ Afspil«",
     no: "Trykk på «▶ Spill av»",
     el: "Πάτησε «▶ Αναπαραγωγή»"
   },
@@ -18993,6 +20273,7 @@ registerColocatedPhrases({
     ar: "انقر على اللوحة",
     nl: "Tik op het pad",
     sv: "Tryck på plattan",
+    da: "Tryk på pad-en",
     no: "Trykk på pad-en",
     el: "Πάτησε την επιφάνεια"
   },
@@ -19007,6 +20288,7 @@ registerColocatedPhrases({
     ar: "نغمة الباص صحيحة. استمع إلى النغمات فوقها.",
     nl: "De bastoon klopt. Luister naar de tonen erboven.",
     sv: "Bastonen är rätt. Lyssna på tonerna ovanför.",
+    da: "Bastonen stemmer. Lyt til tonerne over den.",
     no: "Basstonen stemmer. Lytt til tonene over den.",
     el: "Η νότα του μπάσου είναι σωστή. Άκου τις νότες από πάνω."
   },
@@ -19021,6 +20303,7 @@ registerColocatedPhrases({
     ar: "الباص أعلى مما هو في {chord}.",
     nl: "De bas ligt hoger dan bij {chord}.",
     sv: "Basen ligger högre än i {chord}.",
+    da: "Bassen ligger højere end i {chord}.",
     no: "Bassen ligger høyere enn i {chord}.",
     el: "Το μπάσο είναι ψηλότερα από ό,τι στη συγχορδία {chord}."
   },
@@ -19035,6 +20318,7 @@ registerColocatedPhrases({
     ar: "الباص أخفض مما هو في {chord}.",
     nl: "De bas ligt lager dan bij {chord}.",
     sv: "Basen ligger lägre än i {chord}.",
+    da: "Bassen ligger lavere end i {chord}.",
     no: "Bassen ligger lavere enn i {chord}.",
     el: "Το μπάσο είναι χαμηλότερα από ό,τι στη συγχορδία {chord}."
   },
@@ -19049,6 +20333,7 @@ registerColocatedPhrases({
     ar: "في القفلة التامة تقود المسيطرة إلى درجة القرار. استمع إلى آخر تآلفين.",
     nl: "Bij een volkomen cadens leidt de dominant naar de tonica. Luister naar de laatste twee akkoorden.",
     sv: "I en helkadens leder dominanten till tonikan. Lyssna på de två sista ackorden.",
+    da: "Ved helslutninge fører dominanten til tonika. Lyt til de to sidste akkorder.",
     no: "Ved helkadense fører dominanten til tonika. Lytt til de to siste akkordene.",
     el: "Στην τέλεια πτώση η δεσπόζουσα οδηγεί στην τονική. Άκου τις δύο τελευταίες συγχορδίες."
   },
@@ -19063,6 +20348,7 @@ registerColocatedPhrases({
     ar: "تتوقف نصف القفلة مفتوحةً على المسيطرة. هل تبدو النهاية هكذا؟",
     nl: "Een halve cadens blijft open op de dominant staan. Klinkt het einde zo?",
     sv: "En halvkadens stannar öppet på dominanten. Låter slutet så?",
+    da: "Halvslutningen stanser åbent på dominanten. Høres slutningen sådan ud?",
     no: "Halvkadensen stanser åpent på dominanten. Høres slutten slik ut?",
     el: "Η μισή πτώση σταματά ανοιχτή στη δεσπόζουσα. Έτσι ακούγεται η κατάληξη;"
   },
@@ -19077,6 +20363,7 @@ registerColocatedPhrases({
     ar: "في القفلة الخادعة يتجنّب التآلف الأخير درجة القرار. هل تبدو النهاية هكذا؟",
     nl: "Bij een bedrieglijke cadens ontwijkt het laatste akkoord de tonica. Klinkt het einde zo?",
     sv: "I en bedräglig kadens undviker det sista ackordet tonikan. Låter slutet så?",
+    da: "Ved skuffende slutning viger den sidste akkord væk tonika. Høres slutningen sådan ud?",
     no: "Ved skuffende kadens viker den siste akkorden unna tonika. Høres slutten slik ut?",
     el: "Στην απατηλή πτώση η τελευταία συγχορδία αποφεύγει την τονική. Έτσι ακούγεται η κατάληξη;"
   },
@@ -19091,6 +20378,7 @@ registerColocatedPhrases({
     ar: "في القفلة البلاغالية تنتقل تحت المسيطرة إلى درجة القرار دون نغمة حساسة. هل تبدو النهاية هكذا؟",
     nl: "Bij een plagale cadens gaat de subdominant naar de tonica, zonder leidtoon. Klinkt het einde zo?",
     sv: "I en plagal kadens går subdominanten till tonikan utan ledton. Låter slutet så?",
+    da: "Ved plagal slutning går subdominanten til tonika, uden ledetone. Høres slutningen sådan ud?",
     no: "Ved plagal kadens går subdominanten til tonika, uten ledetone. Høres slutten slik ut?",
     el: "Στην πλάγια πτώση η υποδεσπόζουσα πηγαίνει στην τονική χωρίς προσαγωγέα. Έτσι ακούγεται η κατάληξη;"
   },
@@ -19105,6 +20393,7 @@ registerColocatedPhrases({
     ar: "قارن شدة الصوت في البداية والنهاية فقط.",
     nl: "Vergelijk alleen het volume aan het begin en aan het einde.",
     sv: "Jämför bara volymen i början och i slutet.",
+    da: "Sammenlign kun lydstyrken i starten og til sidst.",
     no: "Sammenlign bare lydstyrken i starten og på slutten.",
     el: "Σύγκρινε μόνο την ένταση στην αρχή και στο τέλος."
   },
@@ -19119,6 +20408,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى الفجوات: هل النغمات متصلة أم منفصلة قليلًا؟",
     nl: "Let op de tussenruimtes: klinken de tonen gebonden of kort gescheiden?",
     sv: "Lyssna efter mellanrum: är tonerna bundna eller kort åtskilda?",
+    da: "Læg mærke til mellemrummene: Er tonerne bundet sammen eller kort adskilt?",
     no: "Legg merke til mellomrommene: Er tonene bundet sammen eller kort adskilt?",
     el: "Πρόσεξε τα κενά: οι νότες είναι δεμένες ή χωρίζονται λίγο;"
   },
@@ -19133,6 +20423,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى المسافات: هل تتقارب النغمات في النهاية أم تتباعد؟",
     nl: "Let op de onderlinge afstanden: volgen de tonen aan het einde dichter op elkaar of juist verder uit elkaar?",
     sv: "Lyssna på avstånden: kommer tonerna tätare eller glesare?",
+    da: "Læg mærke til afstanderne: Kommer tonerne tættere eller med større mellemrum mod slutningen?",
     no: "Legg merke til avstandene: Kommer tonene tettere eller med større mellomrom mot slutten?",
     el: "Πρόσεξε τις αποστάσεις: οι νότες πυκνώνουν ή αραιώνουν;"
   },
@@ -19147,6 +20438,7 @@ registerColocatedPhrases({
     ar: "انتبه إلى الثالثة فوق النغمة الأخيرة: هل تبدو مشرقة أم داكنة؟",
     nl: "Let op de terts boven de slottoon: klinkt die helder of donker?",
     sv: "Lyssna på tersen ovanför sluttonen: låter den ljus eller mörk?",
+    da: "Læg mærke til tertsen over sluttonen: Høres den lys eller mørk ud?",
     no: "Legg merke til tersen over sluttonen: Høres den lys eller mørk ut?",
     el: "Άκου την τρίτη πάνω από την τελευταία νότα: ακούγεται φωτεινή ή σκοτεινή;"
   },
@@ -19161,6 +20453,7 @@ registerColocatedPhrases({
     ar: "هل تُسمع نغمة أطول تحت اللحن؟",
     nl: "Klinkt er onder de melodie nog een langere toon mee?",
     sv: "Klingar en längre ton under melodin?",
+    da: "Klinger det også en længere tone under melodien?",
     no: "Klinger det også en lengre tone under melodien?",
     el: "Ηχεί κάτω από τη μελωδία μια πιο μακριά νότα;"
   },
@@ -19175,6 +20468,7 @@ registerColocatedPhrases({
     ar: "قارن بداية النصفين: هل يبدأ الثاني مثل الأول؟",
     nl: "Vergelijk het begin van beide helften: begint de tweede zoals de eerste?",
     sv: "Jämför hur de två halvorna börjar: börjar den andra som den första?",
+    da: "Sammenlign begyndelsen på begge halvdelene: Starter den anden som den første?",
     no: "Sammenlign begynnelsen på begge halvdelene: Starter den andre som den første?",
     el: "Σύγκρινε την αρχή των δύο μισών: το δεύτερο ξεκινά όπως το πρώτο;"
   },
@@ -19189,6 +20483,7 @@ registerColocatedPhrases({
     ar: "مقارنة",
     nl: "Vergelijking",
     sv: "Jämförelse",
+    da: "Sammenligning",
     no: "Sammenligning",
     el: "Σύγκριση"
   },
@@ -19203,6 +20498,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية ابتداءً من {date}",
     nl: "Tweede ronde vanaf {date}",
     sv: "Andra omgången från {date}",
+    da: "Andre runde fra {date}",
     no: "Andre runde fra {date}",
     el: "Δεύτερος έλεγχος από τις {date}"
   },
@@ -19217,6 +20513,7 @@ registerColocatedPhrases({
     ar: "يفتح «متابعة التدرّب» تمرين «المستوى التمهيدي: كبير أم صغير».",
     nl: "“Verder oefenen” opent het instapniveau “Majeur of mineur”.",
     sv: "”Fortsätt öva” öppnar startnivån ”Dur eller moll”.",
+    da: "»Øv videre« åbner indføringen »Dur eller mol«.",
     no: "«Øv videre» åpner innføringen «Dur eller moll».",
     el: "Το «Συνέχεια εξάσκησης» ανοίγει το αρχικό επίπεδο «Μείζονα ή ελάσσονα»."
   },
@@ -19231,6 +20528,7 @@ registerColocatedPhrases({
     ar: "لقطة لحظية لا تؤثر على تقدّمك في التدريب. يفتح «متابعة التدرّب» تمرين «المستوى التمهيدي: كبير أم صغير».",
     nl: "Een momentopname zonder invloed op je oefenvoortgang. “Verder oefenen” opent het instapniveau “Majeur of mineur”.",
     sv: "En ögonblicksbild som inte påverkar dina framsteg. ”Fortsätt öva” öppnar startnivån ”Dur eller moll”.",
+    da: "Et øjebliksbillede uden indvirkning på dit niveau. »Øv videre« åbner indføringen »Dur eller mol«.",
     no: "Et øyeblikksbilde uten innvirkning på øvingsnivået ditt. «Øv videre» åpner innføringen «Dur eller moll».",
     el: "Ένα στιγμιότυπο που δεν επηρεάζει την πρόοδό σου. Το «Συνέχεια εξάσκησης» ανοίγει το αρχικό επίπεδο «Μείζονα ή ελάσσονα»."
   },
@@ -19239,6 +20537,7 @@ registerColocatedPhrases({
     es: "El ejercicio se abrirá después de la configuración",
     it: "L’esercizio si aprirà dopo la configurazione",
     nl: "De oefening opent na het instellen",
+    da: "Øvelsen åbnes når opsætningen er færdig",
     no: "Øvelsen åpnes når oppsettet er ferdig",
     pl: "Ćwiczenie otworzy się po skonfigurowaniu",
     uk: "Вправа відкриється після налаштування",
@@ -19253,6 +20552,7 @@ registerColocatedPhrases({
     es: "Instrumentos",
     it: "Strumenti",
     nl: "Instrumenten",
+    da: "Instrumenter",
     no: "Instrumenter",
     pl: "Instrumenty",
     uk: "Інструменти",
@@ -19267,6 +20567,7 @@ registerColocatedPhrases({
     es: "Enfoque",
     it: "Obiettivo",
     nl: "Focus",
+    da: "Fokus",
     no: "Fokus",
     pl: "Główny obszar",
     uk: "Фокус",
@@ -19281,6 +20582,7 @@ registerColocatedPhrases({
     es: "tras {n} min",
     it: "dopo {n} min",
     nl: "na {n} min.",
+    da: "efter {n} min",
     no: "etter {n} min",
     pl: "po {n} min",
     uk: "через {n} хв",
@@ -19295,6 +20597,7 @@ registerColocatedPhrases({
     es: "No se pudo copiar. Copia el enlace del mensaje en el que te llegó.",
     it: "La copia non è riuscita. Copia il link dal messaggio con cui l’hai ricevuto.",
     nl: "Kopiëren is niet gelukt. Kopieer de link uit het bericht waarin je hem kreeg.",
+    da: "Kopieringen mislykkedes. Kopiér linket fra den besked, du fik det i.",
     no: "Kopieringen mislyktes. Kopier lenken fra meldingen du fikk den i.",
     pl: "Nie udało się skopiować. Skopiuj link z wiadomości, w której przyszedł.",
     uk: "Не вдалося скопіювати. Скопіюй посилання з повідомлення, у якому воно надійшло.",
@@ -19309,6 +20612,7 @@ registerColocatedPhrases({
     es: "Esto cambiará en este dispositivo:",
     it: "Ecco che cosa cambia su questo dispositivo:",
     nl: "Dit verandert op dit apparaat:",
+    da: "Dette ændres på denne enhed:",
     no: "Dette endres på denne enheten:",
     pl: "To zmieni się na tym urządzeniu:",
     uk: "Ось що зміниться на цьому пристрої:",
@@ -19323,6 +20627,7 @@ registerColocatedPhrases({
     es: "En este dispositivo ya está todo configurado así.",
     it: "Su questo dispositivo è già tutto impostato così.",
     nl: "Op dit apparaat is alles al zo ingesteld.",
+    da: "Alt er allerede indstillet ind sådan på denne enhed.",
     no: "Alt er allerede stilt inn slik på denne enheten.",
     pl: "Na tym urządzeniu wszystko jest już tak ustawione.",
     uk: "На цьому пристрої все вже налаштовано саме так.",
@@ -19337,6 +20642,7 @@ registerColocatedPhrases({
     es: "No aplicar",
     it: "Non applicare",
     nl: "Niet toepassen",
+    da: "Ikke brug",
     no: "Ikke bruk",
     pl: "Nie stosuj",
     uk: "Не застосовувати",
@@ -19351,6 +20657,7 @@ registerColocatedPhrases({
     es: "Termina primero el examen en curso.",
     it: "Termina prima l’esame in corso.",
     nl: "Rond eerst de lopende toets af.",
+    da: "Fuldfør først prøven som pågår.",
     no: "Fullfør først prøven som pågår.",
     pl: "Najpierw zakończ trwający egzamin.",
     uk: "Спершу заверши поточний іспит.",
@@ -19365,6 +20672,7 @@ registerColocatedPhrases({
     es: "Ajustes aplicados.",
     it: "Impostazioni applicate.",
     nl: "Instellingen toegepast.",
+    da: "Indstillingerne er taget i brug.",
     no: "Innstillingene er tatt i bruk.",
     pl: "Zastosowano ustawienia.",
     uk: "Налаштування застосовано.",
@@ -19379,6 +20687,7 @@ registerColocatedPhrases({
     es: "Introduce el PIN parental para aplicar los ajustes compartidos.",
     it: "Inserisci il PIN genitori per applicare le impostazioni condivise.",
     nl: "Voer de ouderpincode in om de gedeelde instellingen toe te passen.",
+    da: "Skriv ind forældre-PIN-en for at tage i brug de delte indstillinger.",
     no: "Skriv inn foreldre-PIN-en for å ta i bruk de delte innstillingene.",
     pl: "Wpisz PIN rodzicielski, aby zastosować udostępnione ustawienia.",
     uk: "Введи батьківський PIN, щоб застосувати надіслані налаштування.",
@@ -19393,6 +20702,7 @@ registerColocatedPhrases({
     es: "Para empezar",
     it: "Per iniziare",
     nl: "Om te beginnen",
+    da: "Kom i gang",
     no: "Kom i gang",
     pl: "Na początek",
     uk: "Початок",
@@ -19407,6 +20717,7 @@ registerColocatedPhrases({
     es: "Notas y nombres",
     it: "Note e nomi",
     nl: "Noten & namen",
+    da: "Noder og navn",
     no: "Noter og navn",
     pl: "Nuty i nazwy",
     uk: "Ноти й назви",
@@ -19421,6 +20732,7 @@ registerColocatedPhrases({
     es: "Recordatorio tras (minutos)",
     it: "Promemoria dopo (minuti)",
     nl: "Herinnering na (minuten)",
+    da: "Påmindelse efter (minutter)",
     no: "Påminnelse etter (minutter)",
     pl: "Przypomnienie po (minuty)",
     uk: "Нагадати через (хвилини)",
@@ -19435,6 +20747,7 @@ registerColocatedPhrases({
     es: "No definir",
     it: "Non impostare",
     nl: "Niet vastleggen",
+    da: "Ikke angiv",
     no: "Ikke angi",
     pl: "Nie ustalaj",
     uk: "Не визначати",
@@ -19449,6 +20762,7 @@ registerColocatedPhrases({
     es: "Aquí no hay ningún enlace de Lauscher. Copia el enlace completo y pégalo aquí.",
     it: "Qui non c’è nessun link di Lauscher. Copia il link intero e incollalo qui.",
     nl: "Hier zit geen Lauscher-link in. Kopieer de hele link en plak hem hier.",
+    da: "Det er ikke et Lauscher-link. Kopiér hele linket, og indsæt det her.",
     no: "Her er det ingen Lauscher-lenke. Kopier hele lenken og lim den inn her.",
     pl: "Nie ma tu linku Lauschera. Skopiuj cały link i wklej go tutaj.",
     uk: "Тут немає посилання Lauscher. Скопіюй посилання повністю і встав його сюди.",
@@ -19463,6 +20777,7 @@ registerColocatedPhrases({
     es: "Pega primero un enlace.",
     it: "Incolla prima un link.",
     nl: "Plak eerst een link.",
+    da: "Indsæt et link først.",
     no: "Lim inn en lenke først.",
     pl: "Najpierw wklej link.",
     uk: "Спершу встав посилання.",
@@ -19477,6 +20792,7 @@ registerColocatedPhrases({
     es: "Producción: EQ en mezcla de banda",
     it: "Produzione: EQ nel mix della band",
     nl: "Productie: EQ in bandmix",
+    da: "Produktion: EQ i bandmix",
     no: "Produksjon: EQ i bandmiks",
     pl: "Produkcja: EQ w miksie zespołu",
     uk: "Продакшн: EQ у міксі гурту",
@@ -19491,6 +20807,7 @@ registerColocatedPhrases({
     es: "Producción: Balance de volumen",
     it: "Produzione: Bilanciamento del volume",
     nl: "Productie: Volumebalans",
+    da: "Produktion: Lydstyrkebalance",
     no: "Produksjon: Lydstyrkebalanse",
     pl: "Produkcja: Balans głośności",
     uk: "Продакшн: Баланс гучності",
@@ -19505,6 +20822,7 @@ registerColocatedPhrases({
     es: "Producción: Profundidad y Espacio",
     it: "Produzione: Profondità di riverbero e spazio",
     nl: "Productie: Galmdiepte & ruimte",
+    da: "Produktion: Klangdybde & rum",
     no: "Produksjon: Klangdybde & rom",
     pl: "Produkcja: Głębia pogłosu i przestrzeń",
     uk: "Продакшн: Глибина реверберації та простір",
@@ -19519,6 +20837,7 @@ registerColocatedPhrases({
     es: "Producción: Compresión y Dinámica",
     it: "Produzione: Compressione e dinamica",
     nl: "Productie: Compressie & dynamiek",
+    da: "Produktion: Kompression & dynamik",
     no: "Produksjon: Kompresjon & dynamikk",
     pl: "Produkcja: Kompresja i dynamika",
     uk: "Продакшн: Компресія та динаміка",
@@ -19533,6 +20852,7 @@ registerColocatedPhrases({
     es: "Nivel 5 • Mezcla de estudio: EQ y Balance",
     it: "Livello 5 • Mix da studio: EQ e bilanciamento",
     nl: "Niveau 5 • Studiomix: EQ & balans",
+    da: "Niveau 5 • Studiomix: EQ & balance",
     no: "Nivå 5 • Studiomiks: EQ & balanse",
     pl: "Poziom 5 • Miks studyjny: EQ i balans",
     uk: "Рівень 5 • Студійний мікс: EQ і баланс",
@@ -19547,6 +20867,7 @@ registerColocatedPhrases({
     es: "Escuchar boost/cut de EQ y balance de volumen directamente en la mezcla de banda",
     it: "Ascolta boost/cut di EQ e bilanciamento del volume direttamente nel mix della band",
     nl: "EQ-boost/cut en volumebalans direct in de bandmix horen",
+    da: "Hør EQ-boost/cut og lydstyrkebalance lige i bandmixet",
     no: "Hør EQ-boost/cut og lydstyrkebalanse rett i bandmiksen",
     pl: "Rozpoznawaj Boost/Cut EQ i balans głośności bezpośrednio w miksie zespołu",
     uk: "Розпізнавати Boost/Cut EQ та баланс гучності безпосередньо в міксі гурту",
@@ -19561,6 +20882,7 @@ registerColocatedPhrases({
     es: "Nivel 6 • Práctica de mezcla: Espacio y Dinámica",
     it: "Livello 6 • Pratica di mix: Spazio e dinamica",
     nl: "Niveau 6 • Mixpraktijk: Ruimte & dynamiek",
+    da: "Niveau 6 • Mixepraksis: Rum & dynamik",
     no: "Nivå 6 • Miksepraksis: Rom & dynamikk",
     pl: "Poziom 6 • Praktyka miksu: Przestrzeń i dynamika",
     uk: "Рівень 6 • Практика зведення: Простір і динаміка",
@@ -19575,6 +20897,7 @@ registerColocatedPhrases({
     es: "Reconocer tamaños de sala, colas de reverb y nivel de compresión en la mezcla de banda",
     it: "Riconosci dimensioni della stanza, code di riverbero e intensità di compressione nel mix della band",
     nl: "Ruimtegroottes, galmstaarten en compressiesterkte in de bandmix herkennen",
+    da: "Genkende rumstørrelser, klanghaler og kompressionsgrad i bandmixet",
     no: "Gjenkjenne romstørrelser, klanghaler og kompresjonsstyrke i bandmiksen",
     pl: "Rozpoznawaj wielkość przestrzeni, ogony pogłosu i siłę kompresji w miksie zespołu",
     uk: "Розпізнавати розмір приміщення, хвости реверберації та силу компресії в міксі гурту",
@@ -19589,6 +20912,7 @@ registerColocatedPhrases({
     es: "Hoy has practicado al menos un minuto.",
     it: "Oggi hai fatto pratica per almeno un minuto.",
     nl: "Je hebt vandaag minstens één minuut geoefend.",
+    da: "Du har øvet i mindst ét minut i dag.",
     no: "Du har øvd i minst ett minutt i dag.",
     pl: "Masz dziś za sobą co najmniej minutę ćwiczeń.",
     uk: "Сьогоднішнє тренування тривало щонайменше одну хвилину.",
@@ -19603,6 +20927,7 @@ registerColocatedPhrases({
     es: "Hoy has practicado al menos {minutes} minutos.",
     it: "Oggi hai fatto pratica per almeno {minutes} minuti.",
     nl: "Je hebt vandaag minstens {minutes} minuten geoefend.",
+    da: "Du har øvet i mindst {minutes} minutter i dag.",
     no: "Du har øvd i minst {minutes} minutter i dag.",
     pl: "Masz dziś za sobą co najmniej {minutes} {minutes|minutę|minuty|minut} ćwiczeń.",
     uk: "Сьогоднішнє тренування тривало щонайменше {minutes} {minutes|хвилину|хвилини|хвилин}.",

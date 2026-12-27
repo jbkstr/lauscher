@@ -174,6 +174,8 @@
   const OK_BREAK_AFTER = new Set(["-", "‐", "‑", "–", "—", "/", "­", "​", "·", "|", "_", "+", "="]);
   // „%“ nur ohne folgende Ziffer: im Türkischen steht das Prozentzeichen vorn („%80“) und darf eine Zeile beginnen
   const PUNCT_START_RE = /^(?:[?!:;»…›)\]}]|%(?!\d))/u;
+  // Im Dänischen öffnen » und › ein Zitat. Am Zeilenanfang stören hier « und ‹.
+  const PUNCT_START_DA_RE = /^(?:[?!:;«…‹)\]}]|%(?!\d))/u;
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
@@ -1275,7 +1277,7 @@
       const hasObject = lineTokens[i].some((t) => t.obj);
       if (!hasObject && !/[\p{L}\p{N}\u266D-\u266F\u{1D12A}\u{1D12B}]/u.test(joined)) {
         add("lone-symbol", "error", owner, sample, `Zeile ${i + 1}: „${joined}“`);
-      } else if (i > 0 && PUNCT_START_RE.test(toks[0]) && !lineTokens[i][0].cont) {
+      } else if (i > 0 && (owner.matches(":lang(da)") ? PUNCT_START_DA_RE : PUNCT_START_RE).test(toks[0]) && !lineTokens[i][0].cont) {
         add("punct-start", "error", owner, sample, `Zeile ${i + 1} beginnt mit „${toks[0]}“`);
       }
       if (i > 0) {
@@ -1572,6 +1574,9 @@
     ["word-break", '<div style="width:48px;overflow-wrap:anywhere;hyphens:manual">Subdominante</div>'],
     ["lone-symbol", '<div style="width:200px">Kapitel öffnen<br>→</div>'],
     ["punct-start", '<div style="width:200px">Prêt<br>? Allons-y</div>'],
+    ["ok-da-quote", '<div lang="da" style="width:200px">Vælg<br>»Lyt kun«</div>'],
+    ["punct-start~da", '<div lang="da" style="width:200px">»Lyt kun<br>« og spil</div>'],
+    ["punct-start~fr", '<div lang="fr" style="width:200px">« Écouter<br>» et jouer</div>'],
     ["spill", '<button type="button" style="width:46px;white-space:nowrap;overflow:visible;background:#ddd;border:0;padding:0">Désactivée</button>'],
     ["covered", '<div style="position:relative;height:24px"><span>Darunter liegender Text</span><span style="position:absolute;left:0;top:0;width:60px;height:24px;background:#c33"></span></div>'],
     ["placeholder", '<div>Hallo {name}, du hast undefined Punkte</div>'],

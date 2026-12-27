@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué vuelven mis errores?",
     "it": "Perché i miei errori ritornano?",
     "nl": "Waarom komen mijn fouten steeds terug?",
+    "da": "Hvorfor dukker fejlerne mine op igen?",
     "no": "Hvorfor dukker feilene mine opp igjen?",
     "pl": "Dlaczego moje błędy wracają?",
     "tr": "Hatalarım neden geri geliyor?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Cómo Lauscher repite lo que confundes – y por qué la práctica espaciada funciona tan bien",
     "it": "Come Lauscher ripropone ciò che confondi – e perché la ripetizione distanziata funziona così bene",
     "nl": "Hoe Lauscher terugbrengt wat je door elkaar haalt – en waarom gespreid oefenen zo goed werkt",
+    "da": "Hvordan Lauscher repeterer forvekslinger målrettet – og hvorfor fordelt øvning virker så godt",
     "no": "Hvordan Lauscher repeterer forvekslinger målrettet – og hvorfor fordelt øving virker så godt",
     "pl": "Jak Lauscher powtarza to, co mylisz – i dlaczego rozłożona w czasie nauka działa tak dobrze",
     "tr": "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Aprendizaje y método",
     "it": "Apprendimento e metodo",
     "nl": "Leren & methode",
+    "da": "Læring & metode",
     "no": "Læring & metode",
     "pl": "Nauka i metoda",
     "tr": "Öğrenme ve yöntem",
@@ -453,6 +456,73 @@ registerArticle({
           <li><strong>Klik fouten niet zomaar weg:</strong> Gebruik na een fout antwoord de A/B-vergelijkingsknoppen en luister bewust naar beide klanken.</li>
           <li><strong>Liever kort en vaak:</strong> Meerdere korte sessies verspreid over de week sluiten perfect aan bij de groeiende tussenpozen.</li>
           <li><strong>Luister, gok niet:</strong> Een eerlijke fout helpt meer dan een gelukstreffer – het laat precies zien waar je oor nog oefenstof nodig heeft.</li>
+        </ul>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Systematisk læring</span>
+        <h2>Dine fejl er din personlige øvningsplan</h2>
+        <p class="article-lead">
+          Måske du allerede har lagt mærke til det: Tog du lige en lille sekst for at være en stor, dukker præcis den lille sekst op igen nogle opgaver senere. Det er ingen tilfældighed. Lauscher husker hvad du forveksler, og henter det tilbage helt til det sidder – uden point, uden tællere, helt ubemærket i baggrunden.
+        </p>
+
+        <h3>Hvad som sker i baggrunden</h3>
+        <ul class="article-steps-list">
+          <li><strong>Først en kort pause:</strong> Et forvekslet element kommer aldrig umiddelbart tilbage, men tidligst 2–3 opgaver senere. Sådan må du faktisk kende det igen i stedet for kun at huske det forrige svar.</li>
+          <li><strong>Derefter med stigende afstand:</strong> Efter første træf venter det 5–8 opgaver, derefter 8–11. Hvert mellemrum bliver lidt større – præcis sådan flyttes viden over i langtidshukommelsen.</li>
+          <li><strong>Helt til det virkelig sidder:</strong> Først efter 2 træf på første forsøg regnes det som lært. Har du forvekslet det flere gange, kræves det 3.</li>
+          <li><strong>Også den anden siden:</strong> Svaret du valgte ved en fejl, kommer også op én gang. En forveksling har altid to sider – du øver på begge.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Sådan kan det se ud i en øvningsrunde:</strong></div>
+          <div>Opgave 4: Du tager den lille sekst for at være en stor. ✗</div>
+          <div>Opgave 7: Den lille sekst kommer tilbage – rigtigt denne gang. ✓</div>
+          <div>Opgave 8: Til sammenligning klinger den store sekst én gang.</div>
+          <div>Opgave 14: Nok en gang den lille sekst – rigtigt igen. ✓ Lært!</div>
+        </div>
+
+        <h3>Over flere dage: dine sværvægter</h3>
+        <p>
+          Hukommelsen for den insisterende øvningsrunden varer kun så længe appen er åben. For at vanskelige elementer ikke kun skal forsvinde efter en omstart, lægger Lauscher i tillæg ind små <strong>sværvægter</strong>: Hver fejl øger vægten til et element, hvert træf på første forsøg sænker den. Ved helt almindelig tilfældig udvalg bliver vanskelige kandidater dermed trukket op til fire gange så ofte.
+        </p>
+        <p>
+          Og fordi fremgang er ægte, falmer vægterne af sig selv: Efter fire dage tæller en gammel fejl kun halvparten så meget. Det du har lært i mellemtiden, glider altså automatisk tilbage til det normale midtfelt.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Hvor det virker</h5>
+            <p>I alle øvelser med faste svar: intervaller, akkorder, kadencetrin, kirketonearter, solfège, nodelæsning, taktarter og frekvensbånd.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Hvor det bevidst ikke virker</h5>
+            <p>I prøver forbliver alt retfærdig tilfældig, og i »Lyt kun« bliver ingenting vurderet. Vægterne ligger kun lokalt på din enhed og følger med når du tager sikkerhedskopi af din profil.</p>
+          </div>
+        </div>
+
+        <h3>Hvorfor dette fungerer så godt</h3>
+        <ul class="article-steps-list">
+          <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden den gang har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
+          <li><strong>Hente frem i stedet for kun at lytte:</strong> Hver repetition er en lille test. Aktiv genkaldelse styrker hukommelsessporet mere end kun at høre noget igen.</li>
+          <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskellen som betyder noget.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Lyttetjek: en typisk forveksling</h4>
+          <p>Lille og stor sekst ligger kun én halvtone fra hinanden. Hør begge lige efter hinanden og læg mærke til farven: blød og vemodig – eller åben og strålende?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Lille sekst</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Stor sekst</button>
+          </div>
+        </div>
+
+        <h3>Sådan får du mest mulig ud af det</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ikke klik dig forbi fejl:</strong> Brug A/B-sammenligningsknapperne efter et galt svar, og lyt bevidst til begge klange.</li>
+          <li><strong>Hellere kort og ofte:</strong> Flere korte øvepas spredt udover ugen passer perfekt til de stigende mellemrummene.</li>
+          <li><strong>Lyt i stedet for at gætte:</strong> En ærlig fejl hjælper mere end et lykketræf – den viser præcis hvor dit øre stadig behøver næring.</li>
         </ul>
       </div>
     `,

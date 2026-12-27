@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "es": "Instrucciones • Calentamiento vocal",
     "it": "Istruzioni • Riscaldamento vocale",
     "nl": "Hoe het werkt • Stemopwarming",
+    "da": "Vejledning • Sang",
     "no": "Veiledning • Sang",
     "pl": "Instrukcja • Rozgrzewka głosowa",
     "tr": "Rehber • Ses Isıtma",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "es": "Cómo funciona el calentamiento vocal guiado",
     "it": "Come funziona il riscaldamento vocale guidato",
     "nl": "Zo werkt de begeleide stemopwarming",
+    "da": "Sådan fungerer sang- og stemmetræningen",
     "no": "Slik fungerer sang- og stemmetreningen",
     "pl": "Jak przebiega prowadzona rozgrzewka głosowa",
     "tr": "Rehberli ses ısıtma nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "es": "Pensado para ensayos de coro, clases de canto y rutinas diarias: elige entre 5 tesituras (SATB) y lanza uno de los 5 programas guiados, con esfera de respiración, teclado interactivo y transposición instantánea.",
     "it": "Pensato per prove di coro, lezioni di canto e routine quotidiane: scegli tra 5 registri vocali (SATB) e avvia uno dei 5 programmi guidati, con sfera di respirazione, tastiera interattiva e trasposizione istantanea.",
     "nl": "Gemaakt voor koorrepetities, zanglessen en thuis oefenen: kies een van de 5 stembereiken (SATB) en start een van de 7 gestructureerde programma’s — compleet met een ademhalingsbol voor het tempo, een live klavier en directe toonsoortregeling.",
+    "da": "Ideelt til korøvelse, sangundervisning eller før du øver: Vælg først ét af 5 stemmeomfang (SATB) og start ét af 7 strukturerede programmer – fra intensive pusteøvelser og trinløse sirener til skalaer, arpeggioer og korklang.",
     "no": "Ideelt til korøvelse, sangundervisning eller før du øver: Velg først ett av 5 stemmeomfang (SATB) og start ett av 7 strukturerte programmer – fra intensive pusteøvelser og trinnløse sirener til skalaer, arpeggioer og korklang.",
     "pl": "Stworzona z myślą o próbach chóralnych, lekcjach śpiewu i ćwiczeniu w domu: wybierz jedną z 5 skal głosu (SATB) i uruchom jeden z 5 programów — ze sferą oddechu, żywą klawiaturą i kontrolą półtonów.",
     "tr": "Koro provaları, şan dersleri ve günlük rutinler için tasarlandı: 5 ses grubundan (SATB) birini seç ve nefes küresi, etkileşimli klavye ve anında transpozisyon ile 5 rehberli programdan birini başlat.",
@@ -134,6 +137,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>Live-bediening &amp; klavier</h4>
         <p>Gebruik de chips bovenaan op elk moment om te wisselen tussen <strong>Stembereik (SATB)</strong>, <strong>Klank</strong> (Piano, Piano + stem of Stem) en <strong>Tempo</strong>, of spring direct tussen onderdelen via de <strong>fase-pills</strong>. Tik tijdens een oefening op <strong>“−1 / +1 halve toon”</strong> en <strong>“Opnieuw”</strong>, of speel losse referentietonen direct op het <strong>live-klavier</strong> hieronder.</p>
+      </div>
+    `,
+    da: `
+      <h3>De 7 programmene &amp; 4 fasene</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 valgfrie programmer:</strong> Afhængig af tid og mål kan du starte <strong>Arpeggio &amp; registertræning</strong>, <strong>Skalaer (dur &amp; mol)</strong>, <strong>Pust &amp; støtte</strong> (4–7–8 afspænding, Farinelli-åndedrætstrappe 4–10 s, lang s-udånding op til 20 s &amp; staccato støttestrøm), <strong>Sirener &amp; registerflyt</strong> (trinløs glidning med live-kurve), <strong>Kompakt opvarmning (ca. 3 min)</strong>, <strong>5-minutters komplet opvarmning</strong> eller <strong>Koråndedræt &amp; intonation</strong>.</li>
+        <li><strong>Fase 1 – Pust &amp; krop:</strong> En rolig pustekule på <code>ffff / ssss</code> og bløde rytmiske artikulationsimpulser (<code>P – T – K</code>) vækker pustestøtten uden pres i halsen.</li>
+        <li><strong>Fase 2 – Resonans &amp; sirener:</strong> Blød nynnen / læbevibration (<code>Mmm / Brrr</code>), og nedadgående kvintsuk (<code>5–4–3–2–1</code>) binder bryst- og hovedklang skånsomt sammen.</li>
+        <li><strong>Fase 3 &amp; 4 – Skalaer, arpeggioer &amp; korklang:</strong> Hele oktavskalaer i <strong>dur samt naturlig, harmonisk &amp; melodisk mol</strong> og treklangs-/oktavarpeggioer modulerer i halvtonetrin tilpasset <strong>Kor-midt, Sopran, Alt, Tenor eller Bas</strong>, efterfulgt af vokalvandring (<code>O → At → A → E → I</code>) og en lagvis SATB-slutakkord.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Live-styring &amp; klaviatur</h4>
+        <p>Via knapperne øverst skifter du når som helst mellem <strong>Toneomfang (SATB)</strong>, <strong>Lyd</strong> (Piano, Piano + stemme eller Stemme) og <strong>Tempo</strong>; via <strong>faseknapperne</strong> hopper du direkte til enkelte afsnit. Nederst kan du tilpasse hver øvelse direkte med <strong>»−1 / +1 halvtone«</strong> og <strong>»En gang til«</strong> – eller du kan spille enkelte referencetoner direkte på <strong>live-klaviaturet</strong>.</p>
       </div>
     `,
     no: `

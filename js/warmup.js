@@ -1710,7 +1710,7 @@ function runCurrentWarmupRound() {
                 ? (step.vowelsFr || step.vowelsEn)
                 : lang === "sv"
                   ? (step.vowelsSv || step.vowelsDe)
-                  : lang === "no"
+                  : ["da", "no"].includes(lang)
                     ? (step.vowelsNo || step.vowelsDe)
                     : lang === "nl"
                       ? (step.vowelsNl || step.vowelsDe)
