@@ -1519,6 +1519,7 @@ function initCapacitorNativeBridge() {
       }
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
+      refreshHomeStaff();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
       if (state?.currentView === "exercise" && state.breakReminder?.pausedOnBreak === false && state.profile?.breakReminderEnabled) {

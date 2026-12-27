@@ -1345,6 +1345,7 @@ function setProgressHintsEnabled(enabled) {
   state.profile.showProgressHints = Boolean(enabled);
   if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
   syncProgressHintsSettingsUI();
+  refreshHomeStaff();
   renderHomeTrickyHint();
   renderSpaceTrickyList();
   renderStageStreakUI();

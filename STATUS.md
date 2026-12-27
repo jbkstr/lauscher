@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/home-notenwellen` · Acht Startseitenmotive und eine kurze Welle beim Spruchwechsel eingebaut. Offen sind die Notenzahl nach aktiver Übezeit, Tests und Geräte-Sync.
+- Codex · `codex/home-notenwellen` · Acht Motive, kurze Welle beim Spruchwechsel und mit Statistik und Fortschrittshinweisen eine weitere Note nach 1, 5 und 15 aktiven Minuten. Schwellen, Mitternacht, Tastatur und Hochkontrast geprüft. Offen sind die Übersetzungsentscheidung zur Screenreader-Beschreibung und der Geräte-Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

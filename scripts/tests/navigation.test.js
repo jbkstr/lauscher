@@ -81,7 +81,7 @@ module.exports = (t) => {
   t.suite("navigation");
 
   t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame"] }, ctx => {
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights"] }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -111,6 +111,43 @@ module.exports = (t) => {
       assert.notEqual(path(), last);
       assert.equal(getLex("homeStaffFrame"), 0);
       assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
+    });
+
+  t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight"] }, ctx => {
+      const { state, dom, timers } = setupDom(ctx);
+      state.currentView = "home";
+      state.profile.showProgressHints = true;
+      ctx.clock.set(new Date(2026, 9, 25, 23, 59, 59).getTime());
+      const day = sb.getLocalDateKey(ctx.clock.now());
+      const stats = state.profile.achievements.stats;
+      stats.practiceDaySeconds[day] = 900;
+      const staff = dom.el("heroStaff");
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const visible = () => notes.filter(note => note.getAttribute("opacity") === "1").length;
+      sb.renderHomeStaff();
+      assert.equal(visible(), getLex("homeStaffMotif").count);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      sb.storePracticeStatsChoice(true);
+      for (const [seconds, count] of [[0, 1], [59, 1], [60, 2], [299, 2], [300, 3], [899, 3], [900, 4], [5000, 4]]) {
+        stats.practiceDaySeconds[day] = seconds;
+        sb.refreshHomeStaff();
+        assert.equal(visible(), count, seconds + " Sekunden");
+        assert.equal(staff.getAttribute("aria-hidden"), count === 1 ? "true" : null);
+        if (count > 1) assert.ok(staff.getAttribute("aria-label").includes([1, 5, 15][count - 2]));
+      }
+      state.profile.showProgressHints = false;
+      sb.refreshHomeStaff();
+      assert.equal(visible(), getLex("homeStaffMotif").count);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      state.profile.showProgressHints = true;
+      sb.refreshHomeStaff();
+      assert.equal(visible(), 4);
+      timers.advance(1100);
+      assert.equal(visible(), 1);
+      assert.equal(staff.getAttribute("aria-label"), null);
+      assert.deepEqual(Object.keys(stats.practiceDaySeconds), [day]);
     });
 
   t.test("Barrierefreiheit: Ansagen ziehen in den offenen Dialog um, Toast und Ergebnis verdrängen sich nicht",

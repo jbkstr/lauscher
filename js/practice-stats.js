@@ -192,6 +192,7 @@ function savePracticeStatsChange() {
 
 // ---------- Ansichten ----------
 function refreshPracticeStatsViews() {
+  refreshHomeStaff();
   renderPracticeStatsSettings();
   renderWelcomeStatsStep();
   renderPracticeStatsNotice();

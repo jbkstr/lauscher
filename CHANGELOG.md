@@ -5,7 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
-- Eight musical motifs on the home screen with a gentle ripple when you ask Lauschebär for a new thought. The staff stays still with reduced motion.
+- Eight musical motifs on the home screen with a gentle ripple when you ask Lauschebär for a new thought. With practice statistics and progress hints enabled, the staff starts with one note and gains another after 1, 5 and 15 minutes of active practice each day. Reduced motion keeps the staff still.
 - “The scale that never ends” lets you hear a Shepard scale in both directions, isolate its three layers and compare the first and last sounds.
 - “Why do I only hear the melody?” lets you follow the bass, drums and piano from a solo into the same full band mix.
 - “How do you find the key by ear?” invites you to hum the missing home note in two phrases and compare major and minor endings.

@@ -3,6 +3,7 @@
 
 const HOME_STAFF_ENABLED = true;
 const HOME_STAFF_WAVE_MS = 1800;
+const HOME_STAFF_MINUTES = [1, 5, 15];
 // Wellenlänge und Lage des ersten Wellenbergs in SVG-Einheiten, Noten von links
 // nach rechts (in RTL gespiegelt). Ohne Fortschrittsanzeige ein oder zwei Noten.
 const HOME_STAFF_MOTIFS = [
@@ -18,6 +19,38 @@ const HOME_STAFF_MOTIFS = [
 const HOME_STAFF_GLYPHS = { e: "#heroEighth", q: "#heroQuarter", h: "#heroHalf" };
 let homeStaffMotif = null;
 let homeStaffFrame = 0;
+let homeStaffHeights = null;
+let homeStaffMidnight = null;
+
+// null = rein dekorativ. Auch alte Statistikdaten bleiben dann unberücksichtigt.
+function homeStaffProgress(now) {
+  if (!isProgressHintsEnabled() || !isPracticeStatsEnabled()) return null;
+  const seconds = state.profile?.achievements?.stats?.practiceDaySeconds?.[getLocalDateKey(now)] || 0;
+  return HOME_STAFF_MINUTES.filter(minutes => seconds >= minutes * 60).length;
+}
+
+function refreshHomeStaff() {
+  if (state.currentView === "home" && !document.hidden) renderHomeStaff();
+}
+
+function updateHomeStaffProgress(staff) {
+  const now = new Date();
+  const progress = homeStaffProgress(now.getTime());
+  if (homeStaffMidnight !== null) clearTimeout(homeStaffMidnight);
+  homeStaffMidnight = null;
+  if (progress) {
+    const minutes = HOME_STAFF_MINUTES[progress - 1];
+    staff.setAttribute("aria-label", tf("Heute mindestens {minutes} Min. geübt.", "Practiced for at least {minutes} min today.", { minutes }));
+    staff.removeAttribute("aria-hidden");
+    // Auch bei über Nacht geöffneter Startseite. Lokale Mitternacht statt 24 Stunden.
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    homeStaffMidnight = setTimeout(refreshHomeStaff, midnight - now + 50);
+  } else {
+    staff.setAttribute("aria-hidden", "true");
+    staff.removeAttribute("aria-label");
+  }
+  return progress === null ? null : 1 + progress;
+}
 
 function nextHomeStaffMotif(previous) {
   const choices = HOME_STAFF_MOTIFS.filter(motif => motif !== previous);
@@ -34,46 +67,49 @@ function homeStaffHeight(motif, x) {
 function renderHomeStaff(advance = false) {
   const curve = document.getElementById("heroStaffCurve");
   if (!HOME_STAFF_ENABLED || !curve) return;
-  const previous = homeStaffMotif;
-  if (!previous || advance) homeStaffMotif = nextHomeStaffMotif(previous);
+  if (!homeStaffMotif || advance) homeStaffMotif = nextHomeStaffMotif(homeStaffMotif);
   const motif = homeStaffMotif;
   const notes = document.getElementById("heroStaffNotes").children;
   const rtl = document.documentElement.dir === "rtl";
-  const count = motif.count;
+  const progressCount = updateHomeStaffProgress(document.getElementById("heroStaff"));
+  const count = progressCount ?? motif.count;
   if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
   homeStaffFrame = 0;
+  // Auch bei schnellem Weitertippen vom gerade sichtbaren Bild ausgehen.
+  const from = homeStaffHeights;
+  const target = Array.from({ length: 19 }, (_, i) => homeStaffHeight(motif, i * 20));
+  const opacity = Array.from(notes, note => Number(note.getAttribute("opacity")));
   for (let i = 0; i < notes.length; i++) {
     notes[i].setAttribute("href", HOME_STAFF_GLYPHS[motif.notes[i]]);
   }
 
   function draw(t) {
     const mix = t * t * (3 - 2 * t);
-    const height = x => {
-      const end = homeStaffHeight(motif, x);
-      if (t === 1) return end;
-      const start = homeStaffHeight(previous, x);
-      const distance = (x - 360 * t) / 46;
-      return start + mix * (end - start) - 3 * Math.sin(Math.PI * t) * Math.exp(-distance * distance / 2);
-    };
+    const amplitude = 3 * Math.sin(Math.PI * t);
+    homeStaffHeights = t === 1 ? target : target.map((end, i) => {
+      const distance = (i * 20 - 360 * t) / 46;
+      return from[i] + mix * (end - from[i]) - amplitude * Math.exp(-distance * distance / 2);
+    });
     // Glatte quadratische Bögen. Alle drei Linien nutzen denselben Pfad.
-    let path = "M0 " + height(0).toFixed(2);
-    for (let x = 20; x < 360; x += 20) {
-      const y = height(x);
-      const mid = (y + height(x + 20)) / 2;
+    const heights = homeStaffHeights;
+    let path = "M0 " + heights[0].toFixed(2);
+    for (let i = 1; i < heights.length - 1; i++) {
+      const x = i * 20;
+      const y = heights[i];
+      const mid = (y + heights[i + 1]) / 2;
       path += " Q" + x + " " + y.toFixed(2) + " " + (x + 10) + " " + mid.toFixed(2);
     }
-    curve.setAttribute("d", path + " T370 " + height(360).toFixed(2));
+    curve.setAttribute("d", path + " T370 " + heights[18].toFixed(2));
     for (let i = 0; i < notes.length; i++) {
       const x = 180 + i * 40;
-      const visible = i < count;
-      const opacity = t === 1 || visible === (i < previous.count) ? Number(visible) : visible ? mix : 1 - mix;
-      notes[i].setAttribute("opacity", opacity);
-      if (!opacity) continue;
-      notes[i].setAttribute("transform", "translate(" + x + " " + height(x).toFixed(2) + ")" + (rtl ? " scale(-1 1)" : ""));
+      const alpha = opacity[i] * (1 - mix) + (i < count ? mix : 0);
+      notes[i].setAttribute("opacity", alpha);
+      if (!alpha) continue;
+      notes[i].setAttribute("transform", "translate(" + x + " " + heights[x / 20].toFixed(2) + ")" + (rtl ? " scale(-1 1)" : ""));
     }
   }
 
-  if (!advance || !previous || prefersReducedMotion()) {
+  if (!advance || !from || prefersReducedMotion()) {
     draw(1);
     return;
   }
