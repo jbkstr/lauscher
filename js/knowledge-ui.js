@@ -388,6 +388,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-music-history",
       "art-musical-genres",
       "art-functional",
+      "art-finding-key",
       "art-review-mistakes",
       "art-earworms",
       "art-song-tricks",
@@ -1949,6 +1950,27 @@ function buildSongIntervalSteps(variant) {
     ["G4", 1470, 190], ["F4", 1680, 800]].map(flute);
 }
 
+// Die beiden D-Schlüsse unterscheiden sich nur in der Terz des Klaviers.
+function buildFindingKeySteps(variant) {
+  const second = variant.startsWith("second-");
+  const chords = second
+    ? [["A2", "E3", "C4"], ["D3", "A3", "F4"], ["E3", "D4", "G#4"]]
+    : [["D3", "A3", "F#4"], ["G2", "D3", "B3"], ["A2", "G3", "C#4"]];
+  const melody = second ? ["E5", "C5", "A4", "F4", "G#4"] : ["A4", "F#4", "G4", "B4", "E4"];
+  const steps = chords.map((notes, i) => ({
+    instrument: "piano", ms: i * 1000, notes, dur: 0.96, gain: 0.55
+  }));
+  melody.forEach((note, i) => steps.push({
+    instrument: "flute", ms: i * 500, notes: [note], dur: i === 4 ? 0.9 : 0.46, gain: 0.65
+  }));
+  if (!variant.endsWith("-open")) {
+    const notes = second ? ["A2", "E3", "C4"] : ["D3", "A3", variant === "first-major" ? "F#4" : "F4"];
+    steps.push({ instrument: "piano", ms: 3000, notes, dur: 1.5, gain: 0.55 },
+      { instrument: "flute", ms: 3000, notes: [second ? "A4" : "D4"], dur: 1.3, gain: 0.65 });
+  }
+  return steps.sort((a, b) => a.ms - b.ms);
+}
+
 // Vier Einsen pro Hörversuch. Der Einstieg verschiebt nur den Ausschnitt, nicht den Takt.
 function buildDownbeatDemo(secondGroove, counted) {
   const beatMs = 600;
@@ -2364,6 +2386,8 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
+      } else if (kind.startsWith("finding-key-")) {
+        playSteps(buildFindingKeySteps(kind.slice("finding-key-".length)));
       } else if (kind === "downbeat-a" || kind === "downbeat-b") {
         const demo = buildDownbeatDemo(kind === "downbeat-b", btn.hasAttribute("data-counted"));
         audioEngine.playRhythmSequence(demo.drums, baseAt);

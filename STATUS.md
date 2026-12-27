@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- `codex/tonart-heraushoeren` · „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen auf Deutsch und Englisch umgesetzt. Weitere Sprachen nach Rücksprache.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

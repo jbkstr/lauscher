@@ -51,6 +51,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-nashville-number-system": "cadence",
   "art-gravity": "solfege",
   "art-functional": "solfege",
+  "art-finding-key": "solfege",
   "art-physics-waves": "interval",
   "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
   "art-song-tricks": "interval",
