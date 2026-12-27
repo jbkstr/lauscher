@@ -3447,6 +3447,51 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bij het volgende liedje</h3>
         <p>Zoek een lange toon in het refrein. Spoel een paar seconden terug. Zing alleen de toon vlak ervoor en dan de lange toon. Herhaal die twee tonen op ‘la’, zonder de tekst. Zo heb je van het liedje je eigen intervaloefening gemaakt.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Waar is de één?","subtitle":"Val midden in de groove en vind het begin van de maat.","tag":"Puls en maat","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Je voet tikt al mee. Wanneer zeg je ‘één’?</h2>
+        <p class="article-lead">Je zet de radio aan. De band is al aan het spelen en binnen een paar seconden tik je mee. Probeer nu precies op tijd ‘één’ te zeggen. Waaraan hoor je dat er een nieuwe maat begint?</p>
+        <div class="article-highlight-box">
+          <h3>Val midden in de maat</h3>
+          <p>Tik met je voet mee met de heldere, regelmatige slagen van de hi-hat. Blijf doortikken en tik met je hand alleen waar je denkt dat de één valt. Op elke vier tikken van je voet komt één tik van je hand.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Afspelen</span></button>
+          <p>Begint het fragment op tel één, twee, drie of vier? Luister gerust nog eens voordat je kijkt.</p>
+        </div>
+
+        <h3>Wat elk instrument je vertelt</h3>
+        <p>De <strong>hi-hat</strong> geeft hier de puls aan. De tijd tussen de slagen is steeds gelijk. In een <strong>4/4-maat</strong> groepeer je de tellen per vier. De eerste tel van elk groepje is de één.</p>
+        <p>De <strong>snaredrum</strong> klinkt als een flinke klap in je handen. In deze groove valt hij op twee en vier. Zeg bij elke klap afwisselend ‘twee’ en ‘vier’. Als je ze omwisselt, klopt het nog steeds met de snaredrum.</p>
+        <p>Luister nu naar de lage <strong>basdrum</strong>. Je hoort om de beurt één slag en twee slagen vlak na elkaar. Wat valt er samen met de piano?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Controleer groove A en tel mee</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Je valt in op <strong>tel twee</strong>. Tel ‘twee – drie en – vier – <strong>één</strong>’. De tweede lage slag valt op ‘en’. Houd met je voet hetzelfde tempo aan. Pas bij de vierde tik van je voet hoor je de piano samen met de enkele slag van de basdrum.</p>
+            <p>Een heldere houten tik markeert nu elke eerste tel. De cijfers laten zien waar je in de maat bent.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Groove A meetellen</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspelen</span></button>
+          </div>
+        </details>
+
+        <h3>Moet de één het hardst klinken?</h3>
+        <p>Nee. De één is een plek in de maat. De band kan daar zacht spelen of zelfs een rust laten vallen. Tel hardop ‘één, twee, drie, vier’. Denk de volgende keer de één in stilte en tel vanaf twee weer hardop. Je voet houdt de plek van de één vrij.</p>
+
+        <div class="article-highlight-box">
+          <h3>Probeer het zonder basdrum op de één</h3>
+          <p>Het tweede fragment begint op een andere plek. De basdrum speelt alleen nog de dubbele slag. Tik weer met je hand op de één. Op welke tel begint het fragment?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Afspelen</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Controleer groove B en tel mee</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>De dubbele slag verraadt <strong>tel drie</strong>. Tel ‘drie en – vier – <strong>één</strong>’. De piano valt al bij de derde tik van je voet in. Daar begint de nieuwe maat, ook al zwijgt de basdrum.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Groove B meetellen</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspelen</span></button>
+          </div>
+        </details>
+
+        <h3>En bij je volgende liedje?</h3>
+        <p>Tik eerst mee zonder te tellen. Luister waar een baspatroon opnieuw begint of een akkoord wisselt. Probeer daar je één te zetten en tel een paar maten door. Klopt het de volgende ronde nog? Hoor je alleen een regelmatige puls, dan kunnen meerdere tellingen passen. Wacht tot er een andere partij bijkomt.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

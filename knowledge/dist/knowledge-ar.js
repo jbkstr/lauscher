@@ -3412,6 +3412,51 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>مع الأغنية التالية</h3>
         <p>ابحث عن نغمة طويلة في اللازمة. ارجع بضع ثوانٍ إلى الوراء. غنِّ فقط النغمة التي تسبقها مباشرة ثم النغمة الطويلة نفسها. كرّر النغمتين على المقطع «لا» من دون الكلمات. هكذا صنعت من الأغنية تمرينك الخاص على المسافات.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"أين النبضة الأولى؟","subtitle":"انضمّ إلى الإيقاع من منتصفه واعثر على بداية المازورة.","tag":"النبض والمازورة","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>قدمك تواكب الإيقاع. متى تقول «واحد»؟</h2>
+        <p class="article-lead">تفتح المذياع والفرقة تعزف بالفعل. بعد ثوانٍ تبدأ بتحريك قدمك مع الإيقاع. جرّب الآن أن تقول «واحد» في اللحظة المناسبة. كيف تعرف متى تبدأ مازورة جديدة؟</p>
+        <div class="article-highlight-box">
+          <h3>ابدأ من منتصف المازورة</h3>
+          <p>واكب بقدمك ضربات الهاي هات الحادّة والمنتظمة. واصل تحريك قدمك وانقر بيدك فقط حيث تظن أنّ النبضة الأولى تقع. لكل أربع ضربات بقدمك نقرة واحدة بيدك.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>الإيقاع ⁦A⁩</span><span class="demo-action">تشغيل</span></button>
+          <p>هل يبدأ المقطع على النبضة الأولى أم الثانية أم الثالثة أم الرابعة؟ استمع مرة أخرى إن شئت قبل أن تتحقّق.</p>
+        </div>
+
+        <h3>ما الذي تخبرك به كل آلة؟</h3>
+        <p>هنا يعطيك <strong>الهاي هات</strong> النبض. تفصل بين الضربات فترات متساوية. في <strong>ميزان ⁦4/4⁩</strong> تجمع كل أربع نبضات معًا. أول نبضة في كل مجموعة هي «واحد».</p>
+        <p>يشبه صوت <strong>طبل السنير</strong> تصفيقة قوية. في هذا الإيقاع يقع على النبضتين الثانية والرابعة. قل «اثنان» و«أربعة» بالتناوب مع كل تصفيقة. حتى لو بدّلت ترتيبهما يبقى العدّ متوافقًا مع السنير.</p>
+        <p>استمع الآن إلى الصوت الغليظ الصادر عن <strong>طبل الباص</strong>. تتناوب ضربة منفردة وضربتان متقاربتان. أيّهما يتزامن مع البيانو؟</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>تحقّق من الإيقاع ⁦A⁩ وعُدّ معه</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>تبدأ على <strong>النبضة الثانية</strong>. عُدّ «اثنان – ثلاثة وَ – أربعة – <strong>واحد</strong>». تقع الضربة الغليظة الثانية على «وَ». حافظ على سرعة ثابتة بقدمك. عند الضربة الرابعة بقدمك تسمع البيانو مع الضربة المنفردة لطبل الباص.</p>
+            <p>الآن تسمع نقرة خشبية حادّة مع كل نبضة أولى. تبيّن الأرقام موقعك في المازورة.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>عُدّ مع الإيقاع ⁦A⁩</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">تشغيل</span></button>
+          </div>
+        </details>
+
+        <h3>هل يجب أن تكون النبضة الأولى هي الأقوى؟</h3>
+        <p>لا. النبضة الأولى موضع في المازورة. يمكن للفرقة أن تعزف بهدوء هناك أو حتى أن تترك سكتة. عُدّ بصوت عالٍ «واحد، اثنان، ثلاثة، أربعة». في المرة التالية قل «واحد» في سرّك وواصل بصوت عالٍ من «اثنان». تحفظ قدمك مكان النبضة الغائبة.</p>
+
+        <div class="article-highlight-box">
+          <h3>جرّب من دون طبل الباص على النبضة الأولى</h3>
+          <p>يبدأ المقطع الثاني في موضع مختلف. الآن لا يعزف طبل الباص إلا الضربة المزدوجة. انقر بيدك مجددًا على النبضة الأولى. على أيّ نبضة يبدأ التسجيل؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>الإيقاع ⁦B⁩</span><span class="demo-action">تشغيل</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>تحقّق من الإيقاع ⁦B⁩ وعُدّ معه</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>تكشف الضربة المزدوجة عن <strong>النبضة الثالثة</strong>. عُدّ «ثلاثة وَ – أربعة – <strong>واحد</strong>». يدخل البيانو عند الضربة الثالثة بقدمك. هنا تبدأ المازورة الجديدة رغم صمت طبل الباص.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>عُدّ مع الإيقاع ⁦B⁩</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">تشغيل</span></button>
+          </div>
+        </details>
+
+        <h3>وماذا عن أغنيتك التالية؟</h3>
+        <p>واكب الإيقاع أولًا من دون عدّ. أصغِ إلى اللحظة التي تتكرّر فيها جملة الباص أو يتغيّر فيها التآلف. جرّب أن تقول «واحد» هناك وواصل العدّ لبضع موازير. هل ينسجم العدّ مع التكرار التالي؟ إذا لم تسمع سوى نبض منتظم فقد تناسبه عدّة طرق للعدّ. انتظر حتى ينضمّ صوت آخر.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];

@@ -3344,6 +3344,51 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>اگلی بار گانا سنتے ہوئے</h3>
         <p>گانے کے مکھڑے میں کوئی لمبا سُر تلاش کیجیے۔ چند سیکنڈ پیچھے جائیے۔ صرف اس سے ٹھیک پہلے والا سُر اور پھر وہ لمبا سُر گائیے۔ الفاظ کے بغیر دونوں سُر «لا» پر دہرائیے۔ یوں آپ نے گانے سے انٹرول کی اپنی مشق بنا لی۔</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"پہلی بیٹ کہاں ہے؟","subtitle":"گروو کے بیچ سے ساتھ دیجیے اور بار کا آغاز تلاش کیجیے۔","tag":"نبض اور بار","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>پاؤں تال دے رہا ہے۔ «ایک» کب کہیں گے؟</h2>
+        <p class="article-lead">آپ ریڈیو چلاتے ہیں۔ بینڈ پہلے ہی بجا رہا ہے اور چند سیکنڈ میں آپ کا پاؤں بھی تال دینے لگتا ہے۔ اب عین وقت پر «ایک» کہنے کی کوشش کیجیے۔ آپ کو کیسے پتا چلتا ہے کہ نیا بار کہاں شروع ہوتا ہے؟</p>
+        <div class="article-highlight-box">
+          <h3>بار کے بیچ سے شروع کیجیے</h3>
+          <p>ہائی ہیٹ کی تیز اور باقاعدہ ضربوں کے ساتھ پاؤں سے تال دیجیے۔ پاؤں چلتا رہنے دیجیے اور ہاتھ سے صرف وہاں تھپکی دیجیے جہاں آپ کے خیال میں پہلی بیٹ آتی ہے۔ پاؤں کی ہر چار ضربوں پر ہاتھ کی ایک تھپکی بنتی ہے۔</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>گروو ⁦A⁩</span><span class="demo-action">چلائیں</span></button>
+          <p>کیا یہ ٹکڑا پہلی، دوسری، تیسری یا چوتھی بیٹ پر شروع ہوتا ہے؟ جواب دیکھنے سے پہلے چاہیں تو پھر سنیے۔</p>
+        </div>
+
+        <h3>ہر ساز کیا بتاتا ہے؟</h3>
+        <p>یہاں <strong>ہائی ہیٹ</strong> آپ کو نبض کا احساس دلاتی ہے۔ ضربوں کے درمیان برابر وقفہ ہے۔ <strong>⁦4/4⁩ کے بار</strong> میں آپ چار چار بیٹ کے گروپ بناتے ہیں۔ ہر گروپ کی پہلی بیٹ پر آپ «ایک» کہتے ہیں۔</p>
+        <p>یہاں <strong>سنیئر ڈرم</strong> کی آواز زور سے تالی بجانے جیسی ہے۔ اس گروو میں یہ دوسری اور چوتھی بیٹ پر بجتا ہے۔ ہر تالی کے ساتھ باری باری «دو» اور «چار» کہیے۔ دونوں کی جگہ بدل دیں تب بھی گنتی سنیئر کے ساتھ ملے گی۔</p>
+        <p>اب <strong>بیس ڈرم</strong> کی گہری آواز سنیے۔ باری باری ایک اکیلی ضرب اور دو قریب قریب ضربیں آتی ہیں۔ ان میں سے کون سی پیانو کے ساتھ سنائی دیتی ہے؟</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>گروو ⁦A⁩ کا جواب اور ساتھ گنتی</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>آپ <strong>دوسری بیٹ</strong> سے شروع کرتے ہیں۔ یوں گنیے «دو – تین اور – چار – <strong>ایک</strong>»۔ دوسری گہری ضرب «اور» پر آتی ہے۔ پاؤں کی رفتار یکساں رکھیے۔ پاؤں کی چوتھی ضرب پر آپ کو پیانو اور بیس ڈرم کی اکیلی ضرب ایک ساتھ سنائی دیتے ہیں۔</p>
+            <p>اب ہر بار کی پہلی بیٹ پر لکڑی کی کھٹک سنائی دیتی ہے۔ اعداد بتاتے ہیں کہ آپ بار میں کہاں ہیں۔</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>گروو ⁦A⁩ کے ساتھ گنیے</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">چلائیں</span></button>
+          </div>
+        </details>
+
+        <h3>کیا پہلی بیٹ سب سے زور دار ہونی چاہیے؟</h3>
+        <p>نہیں۔ پہلی بیٹ بار میں ایک جگہ ہے۔ بینڈ وہاں آہستہ بجا سکتا ہے یا بالکل خاموش بھی رہ سکتا ہے۔ اونچی آواز میں «ایک، دو، تین، چار» گنیے۔ اگلی بار «ایک» دل میں کہیے اور «دو» سے پھر اونچی آواز میں گنیے۔ آپ کا پاؤں غائب بیٹ کی جگہ برقرار رکھتا ہے۔</p>
+
+        <div class="article-highlight-box">
+          <h3>پہلی بیٹ پر بیس ڈرم کے بغیر آزمائیے</h3>
+          <p>دوسرا ٹکڑا کسی اور جگہ سے شروع ہوتا ہے۔ اب بیس ڈرم پر صرف دوہری ضرب بجتی ہے۔ پھر سے پہلی بیٹ پر ہاتھ سے تھپکی دیجیے۔ ریکارڈنگ کس بیٹ سے شروع ہوتی ہے؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>گروو ⁦B⁩</span><span class="demo-action">چلائیں</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>گروو ⁦B⁩ کا جواب اور ساتھ گنتی</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>دوہری ضرب سے <strong>تیسری بیٹ</strong> کا پتا چلتا ہے۔ یوں گنیے «تین اور – چار – <strong>ایک</strong>»۔ پیانو پاؤں کی تیسری ضرب پر ہی شروع ہو جاتا ہے۔ بیس ڈرم خاموش ہے پھر بھی نیا بار یہیں شروع ہوتا ہے۔</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>گروو ⁦B⁩ کے ساتھ گنیے</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">چلائیں</span></button>
+          </div>
+        </details>
+
+        <h3>اگلی بار گانا سنتے ہوئے</h3>
+        <p>پہلے گنتی کے بغیر پاؤں سے تال دیجیے۔ سنیے کہ بیس کا انداز کہاں دہرایا جاتا ہے یا کورڈ کہاں بدلتا ہے۔ وہاں «ایک» کہہ کر چند بار تک گنتی جاری رکھیے۔ کیا اگلی بار بھی گنتی میل کھاتی ہے؟ اگر صرف باقاعدہ نبض سنائی دے تو گنتی کے کئی طریقے مناسب ہو سکتے ہیں۔ کسی اور آواز کے شامل ہونے کا انتظار کیجیے۔</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];

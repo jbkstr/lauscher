@@ -3447,6 +3447,51 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Neste gang du hører en sang</h3>
         <p>Finn en lang tone i refrenget. Spol noen sekunder tilbake. Syng bare tonen rett før og så den lange tonen. Gjenta de to tonene på «la» uten teksten. Nå har du laget din egen intervalløvelse av sangen.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Hvor er eneren?","subtitle":"Kom inn midt i grooven og finn starten på takten.","tag":"Puls og takt","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Foten går allerede i takt. Når sier du «én»?</h2>
+        <p class="article-lead">Du slår på radioen. Bandet er i full gang, og etter noen sekunder tramper du takten. Prøv å si «én» på riktig tidspunkt. Hva forteller deg at en ny takt begynner?</p>
+        <div class="article-highlight-box">
+          <h3>Start midt i takten</h3>
+          <p>Følg de lyse, jevne slagene på hi-haten med foten. Hold foten i gang og klapp med hånden bare der du tror eneren er. For hvert fjerde slag med foten slår du én gang med hånden.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Spill av</span></button>
+          <p>Begynner klippet på første, andre, tredje eller fjerde slag? Lytt gjerne en gang til før du sjekker.</p>
+        </div>
+
+        <h3>Hva instrumentene forteller deg</h3>
+        <p>Her gir <strong>hi-haten</strong> deg pulsen. Det er like lang tid mellom slagene. I <strong>4/4-takt</strong> samler du fire og fire slag. Første slag i hver gruppe er eneren.</p>
+        <p>Lyden av <strong>skarptrommen</strong> ligner et kraftig håndklapp. I denne grooven kommer den på to og fire. Si «to» og «fire» annenhver gang du hører klappet. Bytter du om på dem, passer det fortsatt med skarptrommen.</p>
+        <p>Lytt nå til den dype <strong>stortrommen</strong>. Den veksler mellom et enkelt slag og to slag tett etter hverandre. Hva faller sammen med pianoet?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sjekk groove A og tell med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Du kommer inn på <strong>andre slag</strong>. Tell «to – tre og – fire – <strong>én</strong>». Det andre dype slaget kommer på «og». Hold samme tempo med foten. Først på det fjerde slaget med foten hører du pianoet sammen med enkeltslaget på stortrommen.</p>
+            <p>Nå markerer et lyst slag på en treblokk hver ener. Tallene viser hvor du er i takten.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Tell med i groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spill av</span></button>
+          </div>
+        </details>
+
+        <h3>Må eneren være det sterkeste slaget?</h3>
+        <p>Nei. Eneren er en plass i takten. Bandet kan spille svakt der eller til og med ta en pause. Tell «én, to, tre, fire» høyt. Neste gang tenker du «én» inni deg og begynner å telle høyt igjen på «to». Foten holder av plassen til eneren.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prøv uten stortromme på eneren</h3>
+          <p>Det andre klippet begynner et annet sted. Stortrommen spiller bare dobbeltslaget. Slå igjen med hånden på eneren. Hvilket slag starter klippet på?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Spill av</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sjekk groove B og tell med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Dobbeltslaget avslører <strong>tredje slag</strong>. Tell «tre og – fire – <strong>én</strong>». Pianoet kommer inn allerede på det tredje slaget med foten. Der begynner den nye takten selv om stortrommen er stille.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Tell med i groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spill av</span></button>
+          </div>
+        </details>
+
+        <h3>Hva med neste sang?</h3>
+        <p>Følg pulsen med foten uten å telle først. Lytt etter når et bassmønster begynner på nytt eller en akkord skifter. Prøv å legge eneren der og tell videre i noen takter. Passer det neste gang også? Hvis du bare hører en jevn puls, kan flere måter å telle på passe. Vent til en ny stemme kommer inn.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];
