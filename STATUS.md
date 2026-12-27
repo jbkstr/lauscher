@@ -10,15 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
 | 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
 | 27.12.2026 | Codex | „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Flöte und Klavier, Melodiegrafik, Mitsingen und Hörtest in allen 14 Sprachen | [133](https://github.com/jbkstr/lauscher/pull/133) |
 | 27.12.2026 | Gemini | Fünf Android-Homescreen-Widgets im Lauscher-Design (*Startseite-Kombi*, *Übe-Übersicht*, *Weiterüben*, *Tagesrunde*, *Weiter im Lernpfad*) mit Theme- & 14-Sprachen-Anbindung, Datumswechsel ohne App-Start, Sitzungsschutz und `sync-android.sh`-Integration | [132](https://github.com/jbkstr/lauscher/pull/132) |
 | 26.12.2026 | Codex | „Der Ton, der gar nicht da ist“ zum fehlenden Grundton mit zwei Hörvergleichen, Frequenzanzeigen und Einstieg ins Frequenztraining in allen 14 Sprachen | [131](https://github.com/jbkstr/lauscher/pull/131) |
-| 26.12.2026 | Codex | „Warum klingt Dur manchmal traurig?“ mit drei Hörbeispielen zum Einfluss von Tempo und Oberstimme sowie Einstieg ins Kadenztraining in allen 14 Sprachen | [130](https://github.com/jbkstr/lauscher/pull/130) |
 
 ## Gerade in Arbeit
-
-- `codex/wo-ist-die-eins` · „Wo ist die Eins?“ mit zwei Grooves, Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen umgesetzt. Pull Request nach Rücksprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
