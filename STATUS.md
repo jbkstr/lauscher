@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/spielzeichen-abwaerts` · Spielzeichen Stufe 3 abwärts mit zwei Anschlägen, Pull-off und Slide. Hörprobe freigegeben, 18 Aufgaben, Hörvergleich und Anleitung in DE/EN fertig. Browser und A11y geprüft. Offen sind die übrigen Sprachen für Übung und Anleitung.
+- `codex/spielzeichen-abwaerts` · Spielzeichen Stufe 3 abwärts mit zwei Anschlägen, Pull-off und Slide. Hörprobe freigegeben, 18 Aufgaben, Hörvergleich und Anleitung in allen 14 Sprachen fertig. Offen ist die PR-Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
