@@ -7153,7 +7153,7 @@ registerColocatedPhrases({
     no: "Trykk det hørte trinnet på klaviaturet:",
     el: "Πάτησε στα πλήκτρα τη βαθμίδα που άκουσες:",
     fi: "Napauta kuulemasi sävelaste koskettimilta:",
-    ja: "聞こえた音階の音を、鍵盤でタップしてください："
+    ja: "聞こえた音を鍵盤でタップしてください："
   },
   "Tippe weiter oder hör dir den Ton nochmal an!": {
     fr: "Continue ou réécoute la note !",

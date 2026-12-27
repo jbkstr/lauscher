@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.65.0-beta-b84-107ecb293e5d";
+const CACHE_NAME = "lauscher-0.65.0-beta-b84-ad13375376b6";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -177,7 +177,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=4129220cc035",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=59e8958884aa",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=819ca1ab4c7f",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=3874d8ce643b",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=903186b76e4a",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=b1eabc1f95f9",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=553d5709c8ee",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=dada084a3e43",
@@ -346,7 +346,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=ce73838b176e",
   "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=3ede4b52422a",
   "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=2b5396724742",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=29de57654bb7",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=66ce8762f698",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=0785724241ae",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=6b185d54e4dc",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=f6c146d24943",

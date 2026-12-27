@@ -138,7 +138,7 @@ registerColocatedQuotes({
     sv: "Vad fint att du är här. Jag lyssnar med dig.",
     el: "Χαίρομαι που ήρθες. Ακούω κι εγώ μαζί σου.",
     fi: "Kiva, että tulit. Minä kuuntelen mukana.",
-    ja: "会えてうれしいです。一緒に聴いていますね。"
+    ja: "会えてうれしいです。一緒に聴きますね。"
   },
   "hero.paws": {
     badge: "hero.welcome",
