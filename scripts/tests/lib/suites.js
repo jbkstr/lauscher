@@ -230,7 +230,18 @@ const SUITES = {
   },
   "android-widgets": {
     title: "Android-Homescreen-Widgets (Snapshot, Themes, Datumswechsel, Bridge & Sitzungsschutz)",
-    files: ["js/android-widgets.js", "scripts/android/widgets/*.java", "scripts/sync-android.sh"]
+    files: [
+      "js/android-widgets.js",
+      "scripts/android/widgets/*.java",
+      "scripts/android/res/drawable/*.xml",
+      "scripts/android/res/layout/*.xml",
+      "scripts/android/res/xml/*.xml",
+      "scripts/android/res/values/*.xml",
+      "scripts/android/res/values-night/*.xml",
+      "scripts/android/res/values-de/*.xml",
+      "scripts/android/res/values-en/*.xml",
+      "scripts/sync-android.sh"
+    ]
   },
   "onboarding": {
     title: "Willkommens-Assistent & Startbildschirm",

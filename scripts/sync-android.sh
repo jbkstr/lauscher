@@ -424,6 +424,71 @@ if s_new != s:
     open(path, "w", encoding="utf-8").write(s_new)
     print("  → android:screenOrientation=\"unspecified\" im AndroidManifest gesetzt (Hoch- & Querformat)")
 PYEOF
+
+  # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern hochzählen)
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v1 -->"
+marker_end = "<!-- LAUSCHER_WIDGET_RECEIVERS_END -->"
+block = f"""        {marker_begin}
+        <receiver
+            android:name=".LauscherContinueWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_continue_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_continue" />
+        </receiver>
+        <receiver
+            android:name=".LauscherDailyRoundWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_daily_round_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_daily_round" />
+        </receiver>
+        <receiver
+            android:name=".LauscherPathWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_path_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_path" />
+        </receiver>
+        {marker_end}"""
+
+pattern = re.compile(r'[ \t]*<!-- LAUSCHER_WIDGET_RECEIVERS v\d+ -->.*?<!-- LAUSCHER_WIDGET_RECEIVERS_END -->', re.DOTALL)
+if pattern.search(s):
+    s_new = pattern.sub(block, s, count=1)
+elif "</application>" in s:
+    s_new = s.replace("</application>", block + "\n    </application>", 1)
+else:
+    s_new = s
+
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print("  → Android-Widget-Receiver im AndroidManifest aktualisiert")
+PYEOF
 fi
 
 # Version aus version.js → versionName / versionCode in android/app/build.gradle

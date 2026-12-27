@@ -302,5 +302,88 @@ module.exports = (t) => {
     assert.ok(syncSrc.includes("LauscherWidgetsPlugin.dispatchFromIntent("));
     assert.ok(syncSrc.includes("LAUSCHER_TEXT_ZOOM_LOCK v2"));
     assert.ok(syncSrc.includes('WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"'));
+    assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v1"));
+  });
+
+  t.test("Phase-2-Widgets: Provider, Renderer, Layouts, Drawables, RTL & Ressourcen-Referenzen sind vollständig", { tier: "fast" }, () => {
+    const root = path.resolve(__dirname, "..", "..");
+    const widgetsDir = path.join(root, "scripts", "android", "widgets");
+    const resDir = path.join(root, "scripts", "android", "res");
+    const syncSrc = fs.readFileSync(path.join(root, "scripts", "sync-android.sh"), "utf8");
+
+    const rendererSrc = fs.readFileSync(path.join(widgetsDir, "WidgetRenderer.java"), "utf8");
+    assert.ok(rendererSrc.includes("renderContinueWidget("));
+    assert.ok(rendererSrc.includes("renderDailyRoundWidget("));
+    assert.ok(rendererSrc.includes("renderPathWidget("));
+    assert.ok(rendererSrc.includes("createTargetPendingIntent("));
+    assert.ok(rendererSrc.includes("createProgressBarBitmap("));
+    assert.ok(rendererSrc.includes("handleDateChangeBroadcast("));
+
+    const providers = [
+      { cls: "LauscherContinueWidgetProvider", xml: "widget_info_continue", label: "lauscher_widget_continue_label" },
+      { cls: "LauscherDailyRoundWidgetProvider", xml: "widget_info_daily_round", label: "lauscher_widget_daily_round_label" },
+      { cls: "LauscherPathWidgetProvider", xml: "widget_info_path", label: "lauscher_widget_path_label" }
+    ];
+    for (const p of providers) {
+      const src = fs.readFileSync(path.join(widgetsDir, `${p.cls}.java`), "utf8");
+      assert.ok(src.includes("onUpdate("), `${p.cls} fehlt onUpdate`);
+      assert.ok(src.includes("onAppWidgetOptionsChanged("), `${p.cls} fehlt onAppWidgetOptionsChanged`);
+      assert.ok(src.includes("onReceive("), `${p.cls} fehlt onReceive`);
+      assert.ok(syncSrc.includes(`android:name=".${p.cls}"`), `${p.cls} fehlt im Manifest-Patch`);
+      assert.ok(syncSrc.includes(`@xml/${p.xml}`), `${p.xml} fehlt im Manifest-Patch`);
+      assert.ok(syncSrc.includes(`@string/${p.label}`), `${p.label} fehlt im Manifest-Patch`);
+    }
+
+    // Alle definierten Ressourcen sammeln
+    const drawables = new Set(fs.readdirSync(path.join(resDir, "drawable")).map(f => f.replace(/\.xml$/, "")));
+    const layouts = new Set(fs.readdirSync(path.join(resDir, "layout")).map(f => f.replace(/\.xml$/, "")));
+    const xmlInfos = new Set(fs.readdirSync(path.join(resDir, "xml")).map(f => f.replace(/\.xml$/, "")));
+    const colorsXml = fs.readFileSync(path.join(resDir, "values", "widget_colors.xml"), "utf8");
+    const nightColorsXml = fs.readFileSync(path.join(resDir, "values-night", "widget_colors.xml"), "utf8");
+    const stringsDefault = fs.readFileSync(path.join(resDir, "values", "widget_strings.xml"), "utf8");
+    const stringsDe = fs.readFileSync(path.join(resDir, "values-de", "widget_strings.xml"), "utf8");
+    const stringsEn = fs.readFileSync(path.join(resDir, "values-en", "widget_strings.xml"), "utf8");
+
+    const extractNames = (xml, tag) => new Set([...xml.matchAll(new RegExp(`<${tag}\\s+name="([^"]+)"`, "g"))].map(m => m[1]));
+    const colorNames = extractNames(colorsXml, "color");
+    const nightColorNames = extractNames(nightColorsXml, "color");
+    const stringNames = extractNames(stringsDefault, "string");
+    const deStringNames = extractNames(stringsDe, "string");
+    const enStringNames = extractNames(stringsEn, "string");
+
+    assert.deepStrictEqual([...nightColorNames].sort(), [...colorNames].sort(), "values-night/widget_colors.xml weicht von values/ ab");
+    assert.deepStrictEqual([...deStringNames].sort(), [...stringNames].sort(), "values-de/widget_strings.xml weicht von values/ ab");
+    assert.deepStrictEqual([...enStringNames].sort(), [...stringNames].sort(), "values-en/widget_strings.xml weicht von values/ ab");
+
+    // Alle Layouts & Provider-Infos auf gültige Referenzen, RemoteViews-Typen, RTL & A11y prüfen
+    const xmlFiles = [];
+    for (const sub of fs.readdirSync(resDir)) {
+      const subPath = path.join(resDir, sub);
+      if (!fs.statSync(subPath).isDirectory()) continue;
+      for (const f of fs.readdirSync(subPath)) {
+        if (f.endsWith(".xml")) xmlFiles.push({ sub, name: f, content: fs.readFileSync(path.join(subPath, f), "utf8") });
+      }
+    }
+    assert.ok(xmlFiles.length >= 18, `Erwartet >= 18 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
+
+    for (const f of xmlFiles) {
+      assert.ok(f.content.startsWith("<?xml version=\"1.0\" encoding=\"utf-8\"?>"), `${f.sub}/${f.name} fehlt XML-Kopf`);
+      for (const m of f.content.matchAll(/@(drawable|layout|color|string|xml)\/([a-zA-Z0-9_]+)/g)) {
+        const [, kind, ref] = m;
+        if (kind === "drawable") assert.ok(drawables.has(ref), `${f.sub}/${f.name}: unbekanntes @drawable/${ref}`);
+        if (kind === "layout") assert.ok(layouts.has(ref), `${f.sub}/${f.name}: unbekanntes @layout/${ref}`);
+        if (kind === "color") assert.ok(colorNames.has(ref), `${f.sub}/${f.name}: unbekanntes @color/${ref}`);
+        if (kind === "string") assert.ok(stringNames.has(ref), `${f.sub}/${f.name}: unbekanntes @string/${ref}`);
+        if (kind === "xml") assert.ok(xmlInfos.has(ref), `${f.sub}/${f.name}: unbekanntes @xml/${ref}`);
+      }
+      if (f.sub === "layout") {
+        assert.ok(!/ConstraintLayout|RecyclerView|CardView/.test(f.content), `${f.sub}/${f.name}: nicht RemoteViews-kompatible View-Klasse`);
+        assert.ok(!/layout_marginLeft|layout_marginRight|paddingLeft|paddingRight/.test(f.content), `${f.sub}/${f.name}: Start/End statt Left/Right für RTL verwenden`);
+        const imageTags = [...f.content.matchAll(/<ImageView\b[\s\S]*?\/>/g)].map(m => m[0]);
+        for (const tag of imageTags) {
+          assert.ok(tag.includes('android:importantForAccessibility="no"'), `${f.sub}/${f.name}: ImageView ohne importantForAccessibility="no"`);
+        }
+      }
+    }
   });
 };
