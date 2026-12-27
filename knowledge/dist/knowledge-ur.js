@@ -3479,51 +3479,51 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>اپنے پسندیدہ گانے کے ساتھ آزمائیں</h3>
         <p>کوئی ایسا مکھڑا چنیں جو آپ ساتھ گا سکتے ہوں۔ پہلی بار صرف بیس کی تال تھپتھپائیں۔ دوسری بار ساتھ گائیں۔ جب آپ ایک سُر کو دیر تک کھینچتے ہیں تو بیس کیا کرتی ہے؟</p>
         <p>آواز کی سمت بھی ساز کو پہچاننے میں مدد دیتی ہے۔ «<strong>ساؤنڈ اسٹیج اور پینوراما</strong>» کی مشق میں ہیڈفون لگا کر سنیں کہ ساز کی آواز بائیں اور دائیں کے درمیان کہاں سے آ رہی ہے۔</p>
-      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"وہ اسکیل جو کبھی ختم نہیں ہوتا","subtitle":"شیپرڈ اسکیل سنیں اور جانیں کہ تین آوازیں مل کر ایسی سیڑھی کیسے بناتی ہیں جس کا کوئی سرا نہیں۔","tag":"سماعت کا دھوکا","render":() => `
       <div class="article-body shepard">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How high does the scale go?</h2>
-        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
-        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>اسکیل کتنی بلندی تک جاتا ہے؟</h2>
+        <p class="article-lead">⁦Lauschebär⁩ نے سُروں کی ایک سیڑھی بنائی ہے۔ آنکھیں بند کریں اور ہر زینے کے ساتھ اپنا ہاتھ تھوڑا سا حرکت دیں۔ جب آخری سُر مدھم ہو کر ختم ہوتا ہے تو آپ کا ہاتھ کہاں ہوتا ہے؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>سُروں کی سیڑھی</span><span class="demo-action">چلائیں</span></button>
+        <p>آخری سُر آپ کو پہلے سُر سے کتنا اونچا لگتا ہے؟ فاصلے کا اندازہ لگائیں۔ ایک چھوٹا سا قدم، ایک آکٹیو یا کئی آکٹیو؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>صرف پہلا اور آخری سُر</span><span class="demo-action">چلائیں</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>آپ کہاں تک پہنچے؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+            <p>آپ واپس وہیں پہنچ گئے ہیں جہاں سے چلے تھے۔ بارہ سیمی ٹون کے بعد آپ کو بالکل وہی آواز سنائی دیتی ہے جو شروع میں سنی تھی۔ اس مثال میں آپ نے تین چکر لگائے۔ اگر اب آپ کا ہاتھ ہوا میں کافی اوپر ہے تو آپ کے کانوں نے دھوکا کھایا ہے۔</p>
           </div>
         </details>
 
-        <h3>Who takes the next step?</h3>
-        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
-        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+        <h3>اگلا قدم کون سی آواز اٹھاتی ہے؟</h3>
+        <p>تصور کریں کہ تین لوگ ایک ہی دھن گا رہے ہیں۔ ایک نیچے سُروں میں گاتا ہے، دوسرا اس سے ایک آکٹیو اوپر اور تیسرا دوسرے سے ایک آکٹیو مزید اوپر۔ تینوں آوازیں ہر قدم پر ایک ساتھ ایک سیمی ٹون اوپر جاتی ہیں۔</p>
+        <p>سب سے اونچی آواز آہستہ آہستہ مدھم ہوتی جاتی ہے۔ ساتھ ہی نیچے سے آنے والی ایک ہلکی سی آواز زیادہ واضح سنائی دینے لگتی ہے۔ یوں آپ کو سُر مسلسل اوپر جاتے محسوس ہوتے ہیں حالانکہ مجموعی آواز ایک ہی دائرے میں رہتی ہے۔ سماعت کے اس دھوکے کو <strong>شیپرڈ اسکیل</strong> کہتے ہیں۔</p>
 
         <div class="article-highlight-box">
-          <h3>Listen to the three layers</h3>
-          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This voice is strongest halfway through. It ties the other two together.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
-          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+          <h3>تینوں تہوں کو الگ الگ سنیں</h3>
+          <p>⁦Lauschebär⁩ اس کے لیے خالص سائن ٹون استعمال کرتا ہے۔ ہر ستون چکر کے ایک سُر کو ظاہر کرتا ہے۔ ستون کی اونچائی بتاتی ہے کہ تمام آوازوں میں اس تہہ کی آواز کتنی بلند رکھی گئی ہے۔ پہلے اوپر والی تہہ سنیں۔</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>اوپر</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">چلائیں</span></button>
+          <p>سُر اوپر جاتے ہیں اور اتنی آہستگی سے مدھم ہوتے ہیں کہ پتا ہی نہیں چلتا۔ آپ کو وہ کب سنائی دینا بند ہوتے ہیں؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>نیچے</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">چلائیں</span></button>
+          <p>یہاں ابتدا خاموشی سے ہوتی ہے۔ کیا آپ کو نچلے سُر رفتہ رفتہ نمایاں ہوتے سنائی دیتے ہیں؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>درمیان</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">چلائیں</span></button>
+          <p>یہ آواز آدھے راستے پر سب سے زیادہ زور سے سنائی دیتی ہے۔ یہ باقی دونوں آوازوں کو جوڑتی ہے۔</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>تینوں کا ایک چکر ایک ساتھ</span><span class="demo-action">چلائیں</span></button>
+          <p>آخر میں نچلی آواز کا سُر اور اس کی شدت وہی ہوتی ہے جو شروع میں درمیانی آواز کی تھی۔ درمیانی آواز نے اوپر والی کی جگہ لے لی ہے۔ اب اگلا چکر شروع ہو سکتا ہے۔</p>
         </div>
 
-        <h3>Can you go down too?</h3>
-        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <h3>کیا نیچے بھی جا سکتے ہیں؟</h3>
+        <p>سیڑھی پر الٹی سمت میں چلیں۔ اب کس سرے پر ایک آواز کو مدھم ہونا چاہیے تاکہ اترنے کا سلسلہ چلتا رہے؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>سیڑھی سے نیچے</span><span class="demo-action">چلائیں</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>سمت کی جانچ کریں</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+            <p>اس بار سب سے نچلی آواز غائب ہوتی ہے اور اوپر ایک نئی آواز شامل ہو جاتی ہے۔ اگر آپ کو یہ تبدیلی سنائی دے تو اگلی بار صرف دو لگاتار سُروں کے درمیان فاصلے پر توجہ دیں۔</p>
           </div>
         </details>
 
-        <h3>Next time you listen to music</h3>
-        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
-        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
+        <h3>اگلی بار جب آپ موسیقی سنیں</h3>
+        <p>جب کسی گانے کے مکھڑے سے پہلے سُر دیر تک اوپر جاتے رہیں تو بیس پر توجہ دیں۔ کیا یہ دھن کے ساتھ اوپر جاتی ہے، ایک ہی سُر پر رہتی ہے یا بیچ میں کہیں نیچے سے دوبارہ شروع ہوتی ہے؟ اس حصے کو دو بار سنیں اور ہر بار ایک الگ آواز پر توجہ دیں۔</p>
+        <p>فریکوئنسی کی مشق میں آپ الگ الگ سائن ٹون سن کر نچلے، درمیانی اور اونچے سُروں میں فرق کرنا سیکھ سکتے ہیں۔</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];

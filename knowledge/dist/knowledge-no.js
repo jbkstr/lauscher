@@ -3582,51 +3582,51 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Prøv med favorittsangen din</h3>
         <p>Velg et refreng du kan synge med på. Lytt én gang og bank bare rytmen til bassen. Syng med den andre gangen. Hva gjør bassen mens du holder en lang tone?</p>
         <p>Retningen på lyden kan også hjelpe deg å finne igjen et instrument. I <strong>Stereobilde &amp; panorama</strong> hører du med hodetelefoner hvor det ligger mellom venstre og høyre.</p>
-      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Skalaen som aldri tar slutt","subtitle":"Hør Shepard-skalaen og oppdag hvordan tre stemmer danner en endeløs trapp.","tag":"Lydillusjon","render":() => `
       <div class="article-body shepard">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How high does the scale go?</h2>
-        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
-        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hvor høyt går skalaen?</h2>
+        <p class="article-lead">Lauschebär har bygd en trapp av toner. Lukk øynene og flytt hånda litt for hvert trinn. Hvor er hånda når den siste tonen dør ut?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Lydtrappa</span><span class="demo-action">Spill av</span></button>
+        <p>Hvor mye høyere høres den siste tonen ut enn den første? Prøv å anslå avstanden. Et lite trinn, en oktav eller kanskje flere?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Bare starten og slutten</span><span class="demo-action">Spill av</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Hvor langt kom du?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+            <p>Du er tilbake der du startet. Etter tolv halvtoner hører du nøyaktig samme klang som i starten. I dette eksemplet gikk du tre runder. Hvis hånda di nå er høyt i været, har illusjonen virket.</p>
           </div>
         </details>
 
-        <h3>Who takes the next step?</h3>
-        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
-        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+        <h3>Hvem tar over?</h3>
+        <p>Se for deg tre personer som synger samme melodi. Den første synger dypt, den andre en oktav høyere og den tredje enda en oktav over. Alle tre går oppover sammen, en halvtone om gangen.</p>
+        <p>Den høyeste stemmen blir stadig svakere. Samtidig hører du en svak stemme nedenfra stadig tydeligere. Slik kan du følge stigningen selv om klangen som helhet holder seg i samme register. Denne illusjonen kalles <strong>Shepard-skalaen</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Listen to the three layers</h3>
-          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This voice is strongest halfway through. It ties the other two together.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
-          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+          <h3>Lytt til de tre lagene</h3>
+          <p>Lauschebär bruker rene sinustoner. Hver søyle står for én klang i runden. Høyden viser hvor sterkt dette laget er i miksen. Begynn øverst.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Øverst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spill av</span></button>
+          <p>Tonene stiger og forsvinner nesten uten at du merker det. Når slutter du å høre dem?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Nederst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spill av</span></button>
+          <p>Her begynner det i stillhet. Hører du hvordan de dype tonene gradvis trer fram?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Midten</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spill av</span></button>
+          <p>Denne stemmen er sterkest halvveis. Den binder sammen de to andre.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Én runde sammen</span><span class="demo-action">Spill av</span></button>
+          <p>På slutten har den nederste stemmen samme tonehøyde og styrke som den midterste hadde i starten. Den midterste har tatt plassen til den øverste. Nå kan neste runde begynne.</p>
         </div>
 
-        <h3>Can you go down too?</h3>
-        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <h3>Går det an å gå ned også?</h3>
+        <p>Gå den andre veien i trappa. I hvilken ende må en stemme nå bli svakere for at vi skal kunne fortsette nedover?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Ned trappa</span><span class="demo-action">Spill av</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Sjekk retningen</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+            <p>Denne gangen forsvinner den nederste stemmen. En ny kommer inn øverst. Hvis du hører skiftet, kan du prøve å lytte bare til avstanden mellom to påfølgende klanger neste gang.</p>
           </div>
         </details>
 
-        <h3>Next time you listen to music</h3>
-        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
-        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
+        <h3>Neste gang du hører på musikk</h3>
+        <p>Lytt til bassen neste gang du hører en lang stigning før et refreng. Går den opp med melodien, holder den samme tone, eller begynner den på nytt lenger nede underveis? Hør partiet to ganger og følg en ny stemme andre gang.</p>
+        <p>I frekvenstreningen kan du øve med enkeltstående sinustoner på å skille mellom dype, mellomlyse og lyse toner.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

@@ -3521,51 +3521,51 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Δοκίμασε με το αγαπημένο σου τραγούδι</h3>
         <p>Διάλεξε ένα ρεφρέν που μπορείς να τραγουδήσεις. Την πρώτη φορά χτύπα μόνο τον ρυθμό του μπάσου. Τη δεύτερη τραγούδησε κι εσύ. Τι κάνει το μπάσο όσο κρατάς μια μεγάλη νότα;</p>
         <p>Η κατεύθυνση του ήχου σε βοηθά επίσης να εντοπίσεις ένα όργανο. Στην άσκηση «<strong>Ηχητικός χώρος και πανόραμα</strong>» φόρεσε ακουστικά και βρες πού ακούγεται ανάμεσα στο αριστερό και το δεξί άκρο.</p>
-      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Η κλίμακα που δεν τελειώνει ποτέ","subtitle":"Άκου την κλίμακα του Σέπαρντ και ανακάλυψε πώς τρεις φωνές φτιάχνουν ατελείωτα σκαλοπάτια.","tag":"Ακουστική πλάνη","render":() => `
       <div class="article-body shepard">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How high does the scale go?</h2>
-        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
-        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <span class="k-card-tag tag-sage">Πείραμα ακρόασης</span>
+        <h2>Πόσο ψηλά φτάνει η κλίμακα;</h2>
+        <p class="article-lead">Ο Lauschebär έφτιαξε σκαλοπάτια από ήχους. Κλείσε τα μάτια και μετακίνησε λίγο το χέρι σου σε κάθε σκαλοπάτι. Πού βρίσκεται το χέρι σου όταν σβήνει η τελευταία νότα;</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Ηχητικά σκαλοπάτια</span><span class="demo-action">Αναπαραγωγή</span></button>
+        <p>Πόσο ψηλότερα από την πρώτη σού ακούγεται η τελευταία νότα; Δοκίμασε να εκτιμήσεις την απόσταση. Ένα μικρό βήμα, μια οκτάβα ή μήπως περισσότερες;</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Μόνο η αρχή και το τέλος</span><span class="demo-action">Αναπαραγωγή</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Πόσο μακριά έφτασες;</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+            <p>Είσαι πάλι στην αρχή. Μετά από δώδεκα ημιτόνια ακούς ακριβώς τον ίδιο ήχο με αυτόν που άκουσες στην αρχή. Στο παράδειγμα έκανες τρεις κύκλους. Αν το χέρι σου είναι τώρα ψηλά, η πλάνη λειτούργησε.</p>
           </div>
         </details>
 
-        <h3>Who takes the next step?</h3>
-        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
-        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+        <h3>Ποια φωνή παίρνει τη σκυτάλη;</h3>
+        <p>Φαντάσου τρία άτομα να τραγουδούν την ίδια μελωδία. Η πρώτη φωνή τραγουδά χαμηλά, η δεύτερη μια οκτάβα ψηλότερα και η τρίτη άλλη μια οκτάβα πιο πάνω. Ανεβαίνουν και οι τρεις μαζί, ένα ημιτόνιο τη φορά.</p>
+        <p>Η πιο ψηλή φωνή ακούγεται όλο και πιο σιγά. Ταυτόχρονα μια απαλή φωνή από χαμηλά ακούγεται όλο και πιο καθαρά. Έτσι μπορείς να παρακολουθείς την άνοδο, παρόλο που ο συνολικός ήχος μένει στην ίδια περιοχή. Αυτή η ακουστική πλάνη λέγεται <strong>κλίμακα του Σέπαρντ</strong>.</p>
 
         <div class="article-highlight-box">
-          <h3>Listen to the three layers</h3>
-          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This voice is strongest halfway through. It ties the other two together.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
-          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+          <h3>Άκου τις τρεις φωνές</h3>
+          <p>Ο Lauschebär χρησιμοποιεί καθαρούς ημιτονοειδείς ήχους. Κάθε ράβδος αντιστοιχεί σε έναν ήχο του κύκλου. Το ύψος της δείχνει την ένταση της φωνής στη μίξη. Ξεκίνα από την ψηλή φωνή.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Ψηλή</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Αναπαραγωγή</span></button>
+          <p>Οι νότες ανεβαίνουν και χάνονται σχεδόν ανεπαίσθητα. Πότε παύεις να τις ακούς;</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Χαμηλή</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Αναπαραγωγή</span></button>
+          <p>Εδώ όλα ξεκινούν με σιωπή. Ακούς πώς οι χαμηλές νότες έρχονται σιγά σιγά στο προσκήνιο;</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Μεσαία</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Αναπαραγωγή</span></button>
+          <p>Αυτή η φωνή ακούγεται πιο δυνατά στα μισά της διαδρομής. Συνδέει τις άλλες δύο.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Ένας κύκλος με όλες μαζί</span><span class="demo-action">Αναπαραγωγή</span></button>
+          <p>Στο τέλος η χαμηλή φωνή έχει το ίδιο ύψος και την ίδια ένταση που είχε η μεσαία στην αρχή. Η μεσαία έχει πάρει τη θέση της ψηλής. Τώρα μπορεί να ξεκινήσει ο επόμενος κύκλος.</p>
         </div>
 
-        <h3>Can you go down too?</h3>
-        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <h3>Μπορείς και να κατέβεις;</h3>
+        <p>Πάρε τα σκαλοπάτια ανάποδα. Σε ποιο άκρο πρέπει τώρα να σβήνει μια φωνή για να συνεχίζεται η κάθοδος;</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Κατεβαίνοντας</span><span class="demo-action">Αναπαραγωγή</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Έλεγξε την κατεύθυνση</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+            <p>Αυτή τη φορά χάνεται η πιο χαμηλή φωνή. Ψηλά μπαίνει μια καινούργια. Αν ακούς την αλλαγή, την επόμενη φορά πρόσεξε μόνο την απόσταση ανάμεσα σε δύο διαδοχικούς ήχους.</p>
           </div>
         </details>
 
-        <h3>Next time you listen to music</h3>
-        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
-        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
+        <h3>Την επόμενη φορά που θα ακούσεις μουσική</h3>
+        <p>Όταν ακούσεις μια μεγάλη άνοδο πριν από το ρεφρέν, πρόσεξε το μπάσο. Ανεβαίνει μαζί με τη μελωδία, κρατά την ίδια νότα ή κάποια στιγμή ξεκινά πάλι πιο χαμηλά; Άκου το απόσπασμα δύο φορές και ακολούθησε διαφορετική φωνή κάθε φορά.</p>
+        <p>Στην εξάσκηση με τις συχνότητες μπορείς να μάθεις να ξεχωρίζεις τη χαμηλή, τη μεσαία και την ψηλή περιοχή ακούγοντας μεμονωμένους ημιτονοειδείς ήχους.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};
 const PHYSICS_OVERTONES_EL = [{"num":1,"note":"Ντο2","ratio":"1× · Θεμέλιος","freq":65.41,"special":false},{"num":2,"note":"Ντο3","ratio":"2× · Οκτάβα","freq":130.82,"special":false},{"num":3,"note":"Σολ3","ratio":"3× · Πέμπτη","freq":196.23,"special":false},{"num":4,"note":"Ντο4","ratio":"4× · 2η οκτ.","freq":261.64,"special":false},{"num":5,"note":"Μι4","ratio":"5× · Μεγ. τρίτη","freq":327.05,"special":false},{"num":6,"note":"Σολ4","ratio":"6× · Πέμπτη","freq":392.46,"special":false},{"num":7,"note":"~Σι♭4*","ratio":"7× · Φυσ. 7η","freq":457.87,"special":true},{"num":8,"note":"Ντο5","ratio":"8× · 3η οκτ.","freq":523.28,"special":false},{"num":9,"note":"Ρε5","ratio":"9× · Δευτέρα","freq":588.69,"special":false},{"num":10,"note":"Μι5","ratio":"10× · Μεγ. τρίτη","freq":654.1,"special":false},{"num":11,"note":"~Φα5/Φα♯*","ratio":"11× · Alphorn-Fa","freq":719.51,"special":true},{"num":12,"note":"Σολ5","ratio":"12× · Πέμπτη","freq":784.92,"special":false}];

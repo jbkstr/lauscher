@@ -3493,51 +3493,51 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>En sevdiğin şarkıyla dene</h3>
         <p>Eşlik edebildiğin bir nakarat seç. İlk dinleyişte sadece basın ritmini vur. İkinci seferde sen de söyle. Sen uzun bir sesi tutarken bas ne yapıyor?</p>
         <p>Sesin geldiği yön de çalgıyı bulmana yardımcı olur. <strong>Ses Sahnesi ve Panorama</strong> alıştırmasında kulaklıkla dinleyerek çalgının soldan sağa nerede olduğunu bul.</p>
-      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Hiç bitmeyen gam","subtitle":"Shepard gamını dinle ve üç sesin nasıl sonsuz bir merdiven oluşturduğunu keşfet.","tag":"İşitsel yanılsama","render":() => `
       <div class="article-body shepard">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How high does the scale go?</h2>
-        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
-        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Gam ne kadar yükseliyor?</h2>
+        <p class="article-lead">Lauschebär seslerden bir merdiven yaptı. Gözlerini kapat ve her basamakta elini biraz hareket ettir. Son ses söndüğünde elin nerede?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Ses merdiveni</span><span class="demo-action">Çal</span></button>
+        <p>Son ses ilkinden ne kadar tiz geliyor? Aradaki mesafeyi tahmin et. Küçük bir adım mı, bir oktav mı, yoksa birkaç oktav mı?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Yalnızca ilk ve son ses</span><span class="demo-action">Çal</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Ne kadar ilerledin?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+            <p>Başladığın yere döndün. On iki yarım ton sonra başlangıçtaki sesin aynısını duyuyorsun. Bu örnekte üç tur attın. Elin şimdi havadaysa yanılsama işe yaradı.</p>
           </div>
         </details>
 
-        <h3>Who takes the next step?</h3>
-        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
-        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+        <h3>Sıradaki basamağı kim devralıyor?</h3>
+        <p>Üç kişinin aynı melodiyi söylediğini düşün. Biri pes bir sesle söylüyor, ikincisi ondan bir oktav, üçüncüsü de ikinciden bir oktav daha tiz söylüyor. Üçü de her adımda yarım ton yükseliyor.</p>
+        <p>En tiz ses giderek hafifliyor. Aynı anda aşağıdan gelen hafif bir ses gittikçe daha belirgin hâle geliyor. Böylece seslerin bütünü aynı bölgede kalsa da yükselişi takip edebiliyorsun. Bu işitsel yanılsamaya <strong>Shepard gamı</strong> denir.</p>
 
         <div class="article-highlight-box">
-          <h3>Listen to the three layers</h3>
-          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
-          <p>This voice is strongest halfway through. It ties the other two together.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
-          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+          <h3>Üç katmanı dinle</h3>
+          <p>Lauschebär saf sinüs tonları kullanıyor. Her çubuk turdaki bir adımı gösteriyor. Çubuğun yüksekliği o katmanın miksteki ses düzeyini belirtiyor. En üstten başla.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Üst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Çal</span></button>
+          <p>Sesler yükselirken neredeyse fark ettirmeden kayboluyor. Hangi noktadan sonra onları duyamıyorsun?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Alt</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Çal</span></button>
+          <p>Burada önce sessizlik var. Pes seslerin yavaş yavaş öne çıktığını duyuyor musun?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Orta</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Çal</span></button>
+          <p>Bu ses tam ortada en güçlü hâline ulaşıyor. Diğer ikisini birbirine bağlıyor.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Bir tur hep birlikte</span><span class="demo-action">Çal</span></button>
+          <p>Turun sonunda alt ses, orta sesin başlangıçtaki perdesine ve ses düzeyine ulaşıyor. Orta ses de üst sesin yerini alıyor. Artık yeni tur başlayabilir.</p>
         </div>
 
-        <h3>Can you go down too?</h3>
-        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <h3>Peki ya aşağı inerken?</h3>
+        <p>Merdiveni ters yönde kullan. İnişin sürüp gidebilmesi için bu kez hangi uçtaki sesin hafiflemesi gerekiyor?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Merdivenden aşağı</span><span class="demo-action">Çal</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Yönü kontrol et</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+            <p>Bu kez en pes ses kayboluyor. Yukarıdan yeni bir ses katılıyor. Değişimi duyarsan bir sonraki dinleyişte yalnızca art arda gelen iki ses arasındaki mesafeye odaklan.</p>
           </div>
         </details>
 
-        <h3>Next time you listen to music</h3>
-        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
-        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
+        <h3>Bir dahaki sefere müzik dinlerken</h3>
+        <p>Nakarattan önce uzun bir yükseliş duyduğunda basa dikkat et. Bas melodiyle birlikte mi yükseliyor, aynı notada mı kalıyor, yoksa bir noktada daha pesten mi başlıyor? O bölümü iki kez dinle ve her seferinde farklı bir sesi takip et.</p>
+        <p>Frekans alıştırmasında tek tek sinüs tonlarını dinleyerek pes, orta ve tiz ses bölgelerini ayırt etme pratiği yapabilirsin.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];
