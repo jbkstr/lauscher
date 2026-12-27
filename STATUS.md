@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Codex | Acht Notenmotive und eine sanfte Welle beim Spruchwechsel auf der Startseite. Mit Übungsstatistik und Fortschrittshinweisen kommt nach 1, 5 und 15 Übeminuten je eine Note dazu. Screenreader-Texte in allen 14 Sprachen. | [146](https://github.com/jbkstr/lauscher/pull/146) |
 | 27.12.2026 | Codex | Spielzeichen Stufe 3 mit 18 absteigenden Aufgaben zu zwei Anschlägen, Pull-off und Slide samt Hörvergleich und Anleitung in allen 14 Sprachen | [145](https://github.com/jbkstr/lauscher/pull/145) |
 | 27.12.2026 | Account 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
 | 27.12.2026 | Account 1 | Test zur Shepard-Tonleiter verträgt winzige Rundungsunterschiede zwischen Node-Versionen, App unverändert | [143](https://github.com/jbkstr/lauscher/pull/143) |
 | 27.12.2026 | Account 1 | `Start-Lauscher.command` und `Start-Android-Studio.command` gibt es nur noch lokal am Haupt-Mac, Sicherung in `docs/lokale-starter/` | [142](https://github.com/jbkstr/lauscher/pull/142) |
-| 27.12.2026 | Codex | „Die Tonleiter, die niemals endet“ mit Shepard-Tonleiter in beiden Richtungen, drei einzeln hörbaren Oktavlagen und Pegelbalken in allen 14 Sprachen | [141](https://github.com/jbkstr/lauscher/pull/141) |
 
 ## Gerade in Arbeit
 
@@ -22,6 +22,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
 - [ ] Android: alle 5 Homescreen-Widgets testen, davor Sync (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)

@@ -19471,5 +19471,33 @@ registerColocatedPhrases({
     ar: "الصق رابطًا أولًا.",
     sv: "Klistra in en länk först.",
     el: "Επικόλλησε πρώτα έναν σύνδεσμο."
+  },
+  "Heute mindestens eine Minute geübt.": {
+    fr: "Tu as pratiqué au moins une minute aujourd’hui.",
+    es: "Hoy has practicado al menos un minuto.",
+    it: "Oggi hai fatto pratica per almeno un minuto.",
+    nl: "Je hebt vandaag minstens één minuut geoefend.",
+    no: "Du har øvd i minst ett minutt i dag.",
+    pl: "Masz dziś za sobą co najmniej minutę ćwiczeń.",
+    uk: "Сьогоднішнє тренування тривало щонайменше одну хвилину.",
+    ur: "آپ نے آج کم از کم ایک منٹ مشق کی ہے۔",
+    tr: "Bugün en az bir dakika pratik yaptın.",
+    ar: "تدرّبت اليوم لمدة دقيقة واحدة على الأقل.",
+    sv: "Du har övat i minst en minut i dag.",
+    el: "Σήμερα εξασκήθηκες για τουλάχιστον ένα λεπτό."
+  },
+  "Heute mindestens {minutes} Minuten geübt.": {
+    fr: "Tu as pratiqué au moins {minutes} minutes aujourd’hui.",
+    es: "Hoy has practicado al menos {minutes} minutos.",
+    it: "Oggi hai fatto pratica per almeno {minutes} minuti.",
+    nl: "Je hebt vandaag minstens {minutes} minuten geoefend.",
+    no: "Du har øvd i minst {minutes} minutter i dag.",
+    pl: "Masz dziś za sobą co najmniej {minutes} {minutes|minutę|minuty|minut} ćwiczeń.",
+    uk: "Сьогоднішнє тренування тривало щонайменше {minutes} {minutes|хвилину|хвилини|хвилин}.",
+    ur: "آپ نے آج کم از کم {minutes} منٹ مشق کی ہے۔",
+    tr: "Bugün en az {minutes} dakika pratik yaptın.",
+    ar: "تدرّبت اليوم لمدة {minutes|دقيقة واحدة|دقيقتين|# دقائق|# دقيقة} على الأقل.",
+    sv: "Du har övat i minst {minutes} minuter i dag.",
+    el: "Σήμερα εξασκήθηκες για τουλάχιστον {minutes} λεπτά."
   }
 });
