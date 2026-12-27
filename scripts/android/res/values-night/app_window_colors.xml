@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fensterhintergrund der App, bis die WebView ihr erstes Bild zeigt: gleich bg-base der Waldlichtung (dunkel) -->
+    <color name="lauscher_window_background">#191C21</color>
+</resources>
