@@ -734,7 +734,7 @@ registerRenderers("physics", {
         </div>
         <div class="physics-fact-chip">
           <strong>Amplitude = Lydstyrke</strong>
-          <span>Hvor kraftig bølgen skubber frem og tilbage (decibel, db) bestemmer lydstyrken uden at skifte tonehøjden.</span>
+          <span>Hvor kraftig bølgen skubber frem og tilbage (decibel, dB) bestemmer lydstyrken uden at skifte tonehøjden.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Bølgeform = Klangfarve</strong>
@@ -756,22 +756,22 @@ registerRenderers("physics", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. Frekvensspekteret</span>
-        <span class="k-ratio-chip">20 Hz – 20 khz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Klang-fingeraftryk: hvad skjuler sig egentlig i én tone?</h4>
       <p>
         Når et piano og en guitar spiller præcis samme <code>C4</code>, hører du forskellen på brøkdelen af et sekund – selv om grundtonen er identisk! Hemmeligheden er <strong>frekvensspekteret</strong>: hver ægte tone består af en hel buket sinusbølger som klinger samtidig.
       </p>
       <p>
-        Se på et spekter (som en EQ-graf i musikappen din) som et røntgenbillede af lyd: helt til venstre står grundtonen (<code>1×</code>), og til højre strækker de hurtigere overtoner sig udover (<code>2×</code> til <code>10×</code>). Vælg en klang under for at se og høre opskriften:
+        Se på et spekter (som en EQ-graf i din musikapp) som et røntgenbillede af lyd: helt til venstre står grundtonen (<code>1×</code>), og til højre strækker de hurtigere overtoner sig udover (<code>2×</code> til <code>10×</code>). Vælg en klang under for at se og høre opskriften:
       </p>
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button clas="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Ren sinustone:</strong> Kun én enkelt søjle ved 1× – nul overtoner. Lyder krystalrent, næsten sterilt, uden højere frekvenser som farver klangen.">▶ Sinusbølge (C4)</button>
-          <button clas="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-nodes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Stærk grundtone støttet af runde nedre overtoner som fader blødt ud opad – det giver pianoet sin fyldige, varme klang.">▶ Pianosample (C4)</button>
-          <button clas="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-nodes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (sample):</strong> Klimprede strenge sender mærkbart mere energi ind i de midterste og øvre søjlerne – der kommer den lyse kanten og plekteranslaget fra.">▶ Guitarsample (C4)</button>
-          <button clas="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-nodes="C4" data-dur="1.6" data-spec-desc="<strong>Strygere (sample):</strong> Buen holder selv høje overtoner (6×–10×) i stadig bevægelse – noget som giver en silkeblød glans som bærer let gennem en mix.">▶ Strygersample (C4)</button>
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Ren sinustone:</strong> Kun én enkelt søjle ved 1× – nul overtoner. Lyder krystalrent, næsten sterilt, uden højere frekvenser som farver klangen.">▶ Sinusbølge (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Stærk grundtone støttet af runde nedre overtoner som fader blødt ud opad – det giver pianoet sin fyldige, varme klang.">▶ Pianosample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (sample):</strong> Klimprede strenge sender mærkbart mere energi ind i de midterste og øvre søjlerne – der kommer den lyse kanten og plekteranslaget fra.">▶ Guitarsample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strygere (sample):</strong> Buen holder selv høje overtoner (6×–10×) i stadig bevægelse – noget som giver en silkeblød glans som bærer let gennem en mix.">▶ Strygersample (C4)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -798,15 +798,15 @@ registerRenderers("physics", {
           <span>Stortrommer, baslinjer, det dybe fundament. Lange bølger du ofte kender i brystet før du bevidst analyserer dem.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Mellemtone &amp; varme (250 Hz – 2 khz)</strong>
+          <strong>Mellemtone &amp; varme (250 Hz – 2 kHz)</strong>
           <span>Vokal, pianoklang, guitarakkorder. Dette område giver fylde – presser du for meget, lyder det hurtigt boksagtig.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Præsens &amp; skarphed (2 – 6 khz)</strong>
+          <strong>Præsens &amp; skarphed (2 – 6 kHz)</strong>
           <span>Konsonanter (»T«, »K«), plekterklik, snerten i en lilletromme. Menneskeøret er ekstra følsomt her.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Luft &amp; glans (6 – 20 khz)</strong>
+          <strong>Luft &amp; glans (6 – 20 kHz)</strong>
           <span>Bækkensus, pust i vokal, fin gnist helt op til den øvre grænse for menneskelig hørelse.</span>
         </div>
       </div>
@@ -849,11 +849,11 @@ registerRenderers("physics", {
         Hold en guitarstreng fast i begge ender og slå den an: enderne må stå stille, så strengen svinger både som én stor bue OG deler sig samtidig i halvdeler (2× så hurtigt), tredeler (3×), fjerdedele (4×)… Det betyder at én enkelt tone i smug indeholder en hel stige af overtoner!
       </p>
       <p>
-        Tryk på brikkerne under! Læg mærke til de lilla markerede tonerne <strong>7</strong> og <strong>11</strong> (den klassiske »alpehorn-fa«): de ligger lige <em>mellem</em> pianotangentene – rå, naturlige overtoner.
+        Tryk på brikkerne under! Læg mærke til de lilla markerede toner <strong>7</strong> og <strong>11</strong> (den klassiske »alpehorn-fa«): de ligger lige <em>mellem</em> klavertangenterne – rå, naturlige overtoner.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_DA.map(ot => `
-          <button clas="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
             <span class="overtone-num">Deltone #${ot.num}</span>
             <span class="overtone-note">${ot.note}</span>
             <span class="overtone-ratio">${ot.ratio}</span>
@@ -864,7 +864,7 @@ registerRenderers("physics", {
         <p class="k-meta-text"><strong>Hvorfor dur lyder så stabilt:</strong> Overtonerne <strong>4 : 5 : 6</strong> danner nederst helt af sig selv en klar durakkord. En ren molakkord gemmer sig først meget højere ope ved <strong>10 : 12 : 15</strong>!</p>
       </div>
       <div class="k-btn-row">
-        <button clas="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_DA.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Hele rækken (1–12)</button>
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_DA.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Hele rækken (1–12)</button>
         <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Durkerne (4:5:6)</button>
         <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Molkerne (10:12:15)</button>
       </div>

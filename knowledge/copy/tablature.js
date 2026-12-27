@@ -268,7 +268,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
       "es": "<strong>3</strong> significa: pisar en el traste 3. No dice qué dedo usar.",
       "it": "<strong>3</strong> significa: premere al tasto 3. Non dice quale dito usare.",
       "nl": "<strong>3</strong> betekent: indrukken bij fret 3. Welke vinger je gebruikt, staat er niet bij.",
-      "da": "<strong>3</strong> betyder: tryk ned på 3. bånd. Det sier ikke hvilken finger du skal bruge.",
+      "da": "<strong>3</strong> betyder: tryk ned på 3. bånd. Det siger ikke hvilken finger du skal bruge.",
       "no": "<strong>3</strong> betyr: trykk ned på 3. bånd. Det sier ikke hvilken finger du skal bruke.",
       "pl": "<strong>3</strong> oznacza: dociśnij na 3. progu. Którym palcem, tego tu nie ma.",
       "tr": "<strong>3</strong> şu demektir: 3. perdeye bas. Hangi parmağı kullanacağın yazmaz.",

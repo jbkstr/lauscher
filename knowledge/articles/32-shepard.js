@@ -349,7 +349,7 @@ registerArticle({
         </details>
 
         <h3>Hvem tager over?</h3>
-        <p>Se for dig tre personer som synger samme melodi. Den første synger dybt, den anden en oktav højere og den tredje enda en oktav over. Alle tre går opad sammen, en halvtone om gangen.</p>
+        <p>Se for dig tre personer som synger samme melodi. Den første synger dybt, den anden en oktav højere og den tredje endnu en oktav over. Alle tre går opad sammen, en halvtone om gangen.</p>
         <p>Den højeste stemme bliver stadig svagere. Samtidig hører du en svag stemme nedenfra stadig tydeligere. Sådan kan du følge stigningen selv om klangen som helhed holder sig i samme register. Denne illusionen kaldes <strong>Shepard-skalaen</strong>.</p>
 
         <div class="article-highlight-box">
@@ -376,7 +376,7 @@ registerArticle({
         </details>
 
         <h3>Næste gang du hører på musik</h3>
-        <p>Lyt til bassen næste gang du hører en lang stigning før et omkvæd. Går den op med melodien, holder den samme tone, eller begynder den igen længere nede undervejs? Hør partiet to gange og følg en ny stemme andre gang.</p>
+        <p>Lyt til bassen næste gang du hører en lang stigning før et omkvæd. Går den op med melodien, holder den samme tone, eller begynder den igen længere nede undervejs? Hør partiet to gange og følg en ny stemme anden gang.</p>
         <p>I frekvenstræningen kan du øve med enkeltstående sinustoner på at skille mellem dybe, mellemlyse og lyse toner.</p>
       </div>`,
     no: `

@@ -60,7 +60,7 @@ registerColocatedPhrases({
     ar: "تعذّر بدء البحث عبر بلوتوث.",
     nl: "Bluetooth-zoekactie kon niet worden gestart.",
     sv: "Bluetooth-sökningen kunde inte startas.",
-    da: "Kunne ikke starte Bluetooth-søg.",
+    da: "Bluetooth-søgningen kunne ikke starte.",
     no: "Kunne ikke starte Bluetooth-søk.",
     el: "Δεν ήταν δυνατή η αναζήτηση Bluetooth."
   },
@@ -75,7 +75,7 @@ registerColocatedPhrases({
     ar: "جارٍ الاتصال بـ {name} …",
     nl: "Verbinden met {name} …",
     sv: "Ansluter till {name} …",
-    da: "Kobler til {name} …",
+    da: "Opretter forbindelse til {name} …",
     no: "Kobler til {name} …",
     el: "Σύνδεση: {name} …"
   },
@@ -105,7 +105,7 @@ registerColocatedPhrases({
     ar: "تم توصيل الكيبورد: {name}",
     nl: "Keyboard verbonden: {name}",
     sv: "Keyboard anslutet: {name}",
-    da: "Keyboard tilkoblet: {name}",
+    da: "Keyboard tilsluttet: {name}",
     no: "Keyboard tilkoblet: {name}",
     el: "Το keyboard συνδέθηκε: {name}"
   },
@@ -120,7 +120,7 @@ registerColocatedPhrases({
     ar: "فشل الاتصال – شغّل الكيبورد وفعّل البلوتوث فيه ثم حاول مرة أخرى.",
     nl: "Verbinding mislukt – zet je keyboard aan, schakel daar Bluetooth in en probeer het nog eens.",
     sv: "Anslutningen misslyckades – slå på keyboardet och dess Bluetooth och försök igen.",
-    da: "Tilkoblingen mislykkedes – slå på keyboardet, aktiver Bluetooth på det og prøv igen.",
+    da: "Der kunne ikke oprettes forbindelse. Tænd keyboardet og Bluetooth, og prøv igen.",
     no: "Tilkoblingen mislyktes – slå på keyboardet, aktiver Bluetooth på det og prøv igjen.",
     el: "Η σύνδεση απέτυχε. Άνοιξε το keyboard, ενεργοποίησε το Bluetooth του και δοκίμασε ξανά."
   },
@@ -150,7 +150,7 @@ registerColocatedPhrases({
     ar: "كورد صحيح، أوكتاف مختلف",
     nl: "JUISTE AKKOORD, ANDERE OCTAAF",
     sv: "RÄTT ACKORD, FEL OKTAV",
-    da: "RIGTIGT AKKORD, ANDEN OKTAV",
+    da: "RIGTIG AKKORD, ANDEN OKTAV",
     no: "RIKTIG AKKORD, ANNEN OKTAV",
     el: "ΣΩΣΤΗ ΣΥΓΧΟΡΔΙΑ, ΑΛΛΗ ΟΚΤΑΒΑ"
   },
@@ -180,7 +180,7 @@ registerColocatedPhrases({
     ar: "اضغط على جميع نغمات الكورد معًا في وقت واحد!",
     nl: "Houd alle akkoordtonen tegelijk ingedrukt!",
     sv: "Håll ner alla ackordtoner samtidigt!",
-    da: "Hold alle akkordtonerne nede samtidig!",
+    da: "Hold alle akkordtoner nede samtidig!",
     no: "Hold alle akkordtonene nede samtidig!",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί!"
   },
@@ -270,7 +270,7 @@ registerColocatedPhrases({
     ar: "نغمة صحيحة، أوكتاف مختلف",
     nl: "JUISTE NOOT, ANDER OCTAAF",
     sv: "RÄTT TON, FEL OKTAV",
-    da: "RIGTIGT TONE, FEJL OKTAV",
+    da: "RIGTIG TONE, FORKERT OKTAV",
     no: "RIKTIG TONE, FEIL OKTAV",
     el: "ΣΩΣΤΗ ΝΟΤΑ, ΑΛΛΗ ΟΚΤΑΒΑ"
   },
@@ -330,7 +330,7 @@ registerColocatedPhrases({
     ar: "متوقف – فعّله للعزف على الكيبورد أو البيانو الرقمي (بكابل أو بلوتوث).",
     nl: "Uitgeschakeld – schakel dit in om met je keyboard of digitale piano (kabel of Bluetooth) te spelen.",
     sv: "Av – slå på för att spela med ditt keyboard eller digitalpiano (kabel eller Bluetooth).",
-    da: "Slået af – slå det på for at spille med keyboard eller digitalpiano (kabel eller Bluetooth).",
+    da: "Slået fra. Slå MIDI til for at spille på et keyboard eller et digitalklaver via kabel eller Bluetooth.",
     no: "Slått av – slå det på for å spille med keyboard eller digitalpiano (kabel eller Bluetooth).",
     el: "Κλειστό. Ενεργοποίησέ το για να παίζεις με το keyboard ή το ψηφιακό πιάνο σου (καλώδιο ή Bluetooth)."
   },
@@ -345,7 +345,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يرجى السماح به من إعدادات المتصفح أو التطبيق.",
     nl: "MIDI-toegang is geweigerd. Sta dit toe in je browser- of app-instellingen.",
     sv: "MIDI-åtkomst nekades. Tillåt den i webbläsarens eller appens inställningar.",
-    da: "MIDI-tilgang blev slået fra. Tillad den i browser- eller appindstillingerne.",
+    da: "MIDI-adgang blev slået fra. Tillad den i browser- eller appindstillingerne.",
     no: "MIDI-tilgang ble avslått. Tillat den i nettleser- eller appinnstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Δώσε άδεια στις ρυθμίσεις του προγράμματος περιήγησης ή της εφαρμογής."
   },
@@ -360,7 +360,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع.",
     nl: "MIDI-toegang is geweigerd. Firefox heeft een hulpprogramma (websitetoestemming) nodig en herkent alleen apparaten die bij het opstarten al waren aangesloten: sluit je keyboard aan, start Firefox helemaal opnieuw op, zet MIDI aan en sta de installatie toe. Al geweigerd? Controleer dit bij Add-ons → Websitetoestemmingen.",
     sv: "MIDI-åtkomst nekades. Firefox behöver ett hjälptillägg (webbplatsbehörighet) och hittar bara enheter som är anslutna när den startar: anslut keyboardet, starta om Firefox helt, slå på MIDI och tillåt installationen. Har du redan nekat? Kontrollera Tillägg → Webbplatsbehörigheter.",
-    da: "MIDI-tilgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilkoblet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
+    da: "MIDI-adgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilsluttet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
     no: "MIDI-tilgang ble avslått. Firefox trenger et tillegg (nettstedstillatelse) og gjenkjenner bare enheter som allerede var tilkoblet ved oppstart: koble til keyboardet, start Firefox helt på nytt, slå på MIDI og tillat installasjonen. Allerede avslått? Sjekk under Utvidelser → Nettstedstillatelser.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Ο Firefox χρειάζεται ένα βοηθητικό πρόσθετο (άδεια ιστοτόπου) και αναγνωρίζει μόνο συσκευές που είναι συνδεδεμένες όταν ξεκινά: σύνδεσε το keyboard, κλείσε τελείως και ξανάνοιξε τον Firefox, ενεργοποίησε το MIDI και επίτρεψε την εγκατάσταση. Το απέρριψες ήδη; Δες Πρόσθετα → Άδειες ιστοτόπων."
   },
@@ -375,7 +375,7 @@ registerColocatedPhrases({
     ar: "جارٍ الاتصال بالكيبورد … اسمح بالوصول إذا طلب المتصفح ذلك.",
     nl: "Verbinden met je keyboard … Sta toegang toe als je browser daarom vraagt.",
     sv: "Ansluter till ditt keyboard … Tillåt åtkomst om webbläsaren frågar.",
-    da: "Kobler til dit keyboard … Tillad tilgang hvis browseren spørg.",
+    da: "Opretter forbindelse til dit keyboard … Giv adgang, hvis browseren spørger.",
     no: "Kobler til keyboardet ditt … Tillat tilgang hvis nettleseren spør.",
     el: "Σύνδεση με το keyboard σου… Επίτρεψε την πρόσβαση, αν ζητηθεί."
   },
@@ -420,7 +420,7 @@ registerColocatedPhrases({
     ar: "متصل: {name}",
     nl: "Verbonden: {name}",
     sv: "Ansluten: {name}",
-    da: "Tilkoblet: {name}",
+    da: "Tilsluttet: {name}",
     no: "Tilkoblet: {name}",
     el: "Συνδέθηκε: {name}"
   },
@@ -435,7 +435,7 @@ registerColocatedPhrases({
     ar: "عدد الكيبوردات المتصلة: {n}",
     nl: "{n} keyboards verbonden",
     sv: "{n} keyboard anslutna",
-    da: "{n} keyboard tilkoblet",
+    da: "{n} keyboard tilsluttet",
     no: "{n} keyboard tilkoblet",
     el: "{n} keyboard συνδεδεμένα"
   },
@@ -570,7 +570,7 @@ registerColocatedPhrases({
     ar: "لا يوجد جهاز متصل",
     nl: "Geen apparaat verbonden",
     sv: "Ingen enhet ansluten",
-    da: "Ingen enhed tilkoblet",
+    da: "Ingen enhed tilsluttet",
     no: "Ingen enhet tilkoblet",
     el: "Καμία συσκευή συνδεδεμένη"
   },
@@ -1125,7 +1125,7 @@ registerColocatedPhrases({
     ar: "كوردات ثلاثية كبيرة وصغيرة في مقامات سهلة",
     nl: "Majeur- &amp; mineurdrieklanken in makkelijke toonsoorten",
     sv: "Dur- &amp; molltreklanger i lätta tonarter",
-    da: "Dur- &amp; moltreklanger i lette tonearter",
+    da: "Dur- &amp; moltreklange i lette tonearter",
     no: "Dur- &amp; molltreklanger i lette tonearter",
     el: "Μείζονες και ελάσσονες τρίφωνες σε εύκολες τονικότητες"
   },
@@ -1614,7 +1614,7 @@ registerColocatedPhrases({
     ar: "اضغط على جميع نغمات الوتر معًا.",
     nl: "Houd alle akkoordtonen tegelijk ingedrukt.",
     sv: "Håll ner alla ackordtoner samtidigt.",
-    da: "Hold alle akkordtonerne nede samtidig.",
+    da: "Hold alle akkordtoner nede samtidig.",
     no: "Hold alle akkordtonene nede samtidig.",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί."
   },
@@ -1644,7 +1644,7 @@ registerColocatedPhrases({
     ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
     nl: "De begintoon klinkt, jij speelt het getoonde interval op je keyboard of digitale piano – of zonder instrument op het schermklavier.",
     sv: "Grundtonen klingar och du spelar det visade intervallet på ditt keyboard eller digitalpiano – eller på skärmens klaviatur om du inte har något.",
-    da: "Udgangstonen klinger, du spiller det viste interval på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
+    da: "Lyt til udgangstonen. Spil den anden tone i det viste interval på dit keyboard, digitalklaver eller skærmklaviatur.",
     no: "Utgangstonen klinger, du spiller det viste intervallet på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Ηχεί η θεμέλιος και παίζεις το διάστημα που εμφανίζεται στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης."
   },
@@ -1764,7 +1764,7 @@ registerColocatedPhrases({
     ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة.",
     nl: "Je browser heeft een korte klik nodig om je keyboard voor deze sessie vrij te geven.",
     sv: "Webbläsaren behöver ett snabbt klick för att aktivera ditt keyboard under den här sessionen.",
-    da: "Browseren din behøver et kort klik for at aktivere keyboardet for dette øvepasset.",
+    da: "Klik én gang for at aktivere keyboardet i denne øvesession.",
     no: "Nettleseren din trenger et kort klikk for å aktivere keyboardet for denne økten.",
     el: "Το πρόγραμμα περιήγησης χρειάζεται ένα κλικ για να ενεργοποιήσει το keyboard σου αυτή τη φορά."
   },
@@ -1809,7 +1809,7 @@ registerColocatedPhrases({
     ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر http://localhost:8000 أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge.",
     nl: "Via een lokaal bestand (file://) blokkeert deze browser Web MIDI om veiligheidsredenen. Open Lauscher via http://localhost:8000, via https:// of open lauscher-mobile.html in Chrome/Edge.",
     sv: "Den här webbläsaren blockerar Web MIDI för lokala filer (file://). Öppna Lauscher via http://localhost:8000, via https:// eller öppna lauscher-mobile.html i Chrome/Edge.",
-    da: "Via en lokal fil (file://) blokkerer denne browser Web MIDI af sikkerhedsgrunder. Åbn Lauscher via http://localhost:8000, via https://, eller åbn lauscher-mobile.html i Chrome/Edge.",
+    da: "Via en lokal fil (file://) blokerer denne browser Web MIDI af sikkerhedsgrunder. Åbn Lauscher via http://localhost:8000, via https://, eller åbn lauscher-mobile.html i Chrome/Edge.",
     no: "Via en lokal fil (file://) blokkerer denne nettleseren Web MIDI av sikkerhetsgrunner. Åpne Lauscher via http://localhost:8000, via https://, eller åpne lauscher-mobile.html i Chrome/Edge.",
     el: "Αυτό το πρόγραμμα περιήγησης μπλοκάρει το Web MIDI για τοπικά αρχεία (file://). Άνοιξε τον Lauscher μέσω http://localhost:8000, μέσω https:// ή άνοιξε το lauscher-mobile.html σε Chrome/Edge."
   },
@@ -1824,7 +1824,7 @@ registerColocatedPhrases({
     ar: "يتطلب Web MIDI اتصالًا آمنًا (https:// أو localhost). يحظر المتصفح الوصول إلى MIDI عبر http:// غير المشفّر.",
     nl: "Web MIDI heeft een beveiligde verbinding nodig (https:// of localhost). Via onversleuteld http:// blokkeert de browser de MIDI-toegang.",
     sv: "Web MIDI kräver en säker anslutning (https:// eller localhost). Webbläsaren blockerar MIDI via okrypterad http://.",
-    da: "Web MIDI kræver en sikker tilkobling (https:// eller localhost). Over ukrypteret http:// blokkerer browseren MIDI-tilgang.",
+    da: "Web MIDI kræver en sikker tilkobling (https:// eller localhost). Over ukrypteret http:// blokerer browseren MIDI-adgang.",
     no: "Web MIDI krever en sikker tilkobling (https:// eller localhost). Over ukryptert http:// blokkerer nettleseren MIDI-tilgang.",
     el: "Το Web MIDI χρειάζεται ασφαλή σύνδεση (https:// ή localhost). Το πρόγραμμα περιήγησης μπλοκάρει το MIDI σε μη κρυπτογραφημένο http://."
   },
@@ -2063,7 +2063,7 @@ registerColocatedPhrases({
     tr: "Majör ve minör üçlü akorları doğrudan orgda veya ekran klavyesinde bas",
     ar: "اعزف الثلاثيات الكبيرة والصغيرة مباشرة على الكيبورد أو لوحة المفاتيح على الشاشة",
     sv: "Ta dur- och molltreklanger direkt på keyboardet eller skärmens klaviatur",
-    da: "Spil dur- og moltreklanger direkte på keyboardet eller skærmklaviaturet",
+    da: "Spil dur- og moltreklange direkte på keyboardet eller skærmklaviaturet",
     no: "Spill dur- og molltreklanger direkte på keyboardet eller skjermklaviaturet",
     nl: "Speel majeur- en mineurdrieklanken direct op het keyboard of het schermklavier",
     el: "Παίξε μείζονες και ελάσσονες τρίφωνες στο keyboard ή στα πλήκτρα της οθόνης"
@@ -2289,7 +2289,7 @@ registerColocatedPhrases({
     ar: "اضغط «تحقق من الإجابة» عندما يصبح الكورد جاهزًا.",
     nl: "Tik op “Antwoord controleren” zodra je akkoord klaarstaat.",
     sv: "Tryck på ”Kontrollera svaret” när ackordet är klart.",
-    da: "Tryk på »Tjek svar« så snart akkorden din er klar.",
+    da: "Tryk på »Tjek svar« så snart din akkord er klar.",
     no: "Trykk på «Sjekk svar» så snart akkorden din er klar.",
     el: "Πάτησε «Έλεγχος απάντησης» όταν είναι έτοιμη η συγχορδία σου."
   },
@@ -2349,7 +2349,7 @@ registerColocatedPhrases({
     ar: "نغمة صحيحة ولكن {dir}",
     nl: "Juiste toon, maar {dir}",
     sv: "Rätt ton, men {dir}",
-    da: "Rigtigt tone, men {dir}",
+    da: "Rigtig tone, men {dir}",
     no: "Riktig tone, men {dir}",
     el: "Σωστή νότα, αλλά {dir}"
   },
@@ -2844,7 +2844,7 @@ registerColocatedPhrases({
     ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher (Android/iOS).",
     nl: "Je huidige browser ondersteunt geen Web MIDI (bijv. Safari/iOS). Gebruik Chrome, Edge of Firefox op de computer of de Lauscher-app (Android/iOS).",
     sv: "Din webbläsare stöder inte Web MIDI (t.ex. Safari/iOS). Använd Chrome, Edge eller Firefox på datorn, eller Lauscher-appen (Android/iOS).",
-    da: "Den nuværende browser din støtter ikke Web MIDI (f.eks. Safari/iOS). Brug Chrome, Edge eller Firefox på datamaskinen eller Lauscher-appen (Android/iOS).",
+    da: "Din browser understøtter ikke Web MIDI (f.eks. Safari/iOS). Brug Chrome, Edge eller Firefox på computeren eller Lauscher-appen (Android/iOS).",
     no: "Den nåværende nettleseren din støtter ikke Web MIDI (f.eks. Safari/iOS). Bruk Chrome, Edge eller Firefox på datamaskinen eller Lauscher-appen (Android/iOS).",
     el: "Το πρόγραμμα περιήγησής σου δεν υποστηρίζει Web MIDI (π.χ. Safari/iOS). Χρησιμοποίησε Chrome, Edge ή Firefox σε υπολογιστή ή την εφαρμογή Lauscher (Android/iOS)."
   },
@@ -2874,7 +2874,7 @@ registerColocatedPhrases({
     ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher.",
     nl: "Opmerking voor Firefox: Firefox maakt Web MIDI helaas omslachtig (vereist een aparte toestemmings-add-on, geen MIDI in lokale bestanden en vaak geen plug & play na het opstarten). Voor probleemloze MIDI op de computer raden we Chrome, Edge of Brave aan – of de Lauscher-app.",
     sv: "Info för Firefox: Firefox gör Web MIDI krångligt (kräver ett behörighetstillägg, blockerar lokala filer och missar ofta keyboard som ansluts efter start). För smidig MIDI på datorn rekommenderar vi Chrome, Edge eller Brave – eller Lauscher-appen.",
-    da: "Bemærkning for Firefox: Firefox gør desværre Web MIDI besværlig (eget tilladelsestilføjelse, ingen MIDI i lokale filer, ofte ingen plug-and-play efter browserstart). For problemfri MIDI på datamaskinen anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
+    da: "Bemærkning for Firefox: Firefox gør desværre Web MIDI besværlig (eget tilladelsestilføjelse, ingen MIDI i lokale filer, ofte ingen plug-and-play efter browserstart). For problemfri MIDI på computeren anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     no: "Merknad for Firefox: Firefox gjør dessverre Web MIDI tungvint (eget tillatelsestillegg, ingen MIDI i lokale filer, ofte ingen plug-and-play etter nettleserstart). For problemfri MIDI på datamaskinen anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     el: "Σημείωση για τον Firefox: το Web MIDI είναι εκεί δύσχρηστο (θέλει πρόσθετο με άδεια ιστοτόπου, μπλοκάρει τοπικά αρχεία και συχνά δεν βλέπει keyboard που συνδέθηκαν μετά την εκκίνηση). Για εύκολο MIDI σε υπολογιστή προτείνουμε Chrome, Edge ή Brave, ή την εφαρμογή Lauscher."
   },

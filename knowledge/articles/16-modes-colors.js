@@ -29,7 +29,7 @@ registerArticle({
     "es": "Una sola nota marca la diferencia: así reconoces los modos por su nota característica",
     "it": "Una sola nota fa la differenza: così riconosci i modi dalla loro nota caratteristica",
     "nl": "Eén enkele noot maakt het verschil: zo herken je modi aan hun karakteristieke noot",
-    "da": "Én enkelt tone gør forskellen: sådan genkender du kirketonearter på karaktertonen sin",
+    "da": "Én enkelt tone gør forskellen: sådan genkender du kirketonearter på deres karaktertone",
     "no": "Én enkelt tone gjør forskjellen: slik gjenkjenner du modi på karaktertonen sin",
     "pl": "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",

@@ -531,7 +531,7 @@ async function shareLauscherApp() {
         fr: "Ton appareil ne propose pas de fenêtre de partage ici. Envoie le lien directement ou copie-le :",
         es: "Tu dispositivo no ofrece aquí una ventana para compartir. Envía el enlace directamente o cópialo:",
         it: "Il tuo dispositivo non offre qui una finestra di condivisione. Invia direttamente il link o copialo:", nl: "Je apparaat ondersteunt hier geen deelvenster. Stuur de link rechtstreeks door of kopieer hem:",
-        da: "Enheden din støtter ikke delingsmenu her. Send linket direkte eller kopier den:",
+        da: "Din enhed understøtter ikke deling her. Send linket direkte, eller kopiér det:",
         no: "Enheten din støtter ikke delingsmeny her. Send lenken direkte eller kopier den:",
         pl: "Twoje urządzenie nie oferuje tu okna udostępniania. Wyślij link bezpośrednio albo go skopiuj:",
         tr: "Cihazın burada bir paylaşım penceresi sunmuyor. Bağlantıyı doğrudan gönder veya kopyala:",

@@ -863,7 +863,7 @@ registerArticle({
             <strong>Neal Matthews Jr. &amp; The Jordanaires (sent på 1950-tallet):</strong> Som korister for Elvis Presley og utallige countrystjerner stod The Jordanaires daglig overfor skiftende vokalister og stadig nye tonearter. For at tilpasse firestemmige vokalarrangementer lynhurtigt begyndte Neal Matthews at notere harmonierne som enkle tal i skalaen i stedet for faste bogstaver.
           </li>
           <li>
-            <strong>Charlie Mccoy &amp; studiehåndværket (1960-tallet):</strong> Mundharmonikavirtuosen og multiinstrumentalisten <strong>Charlie Mccoy</strong> tog op princippet tidlig på 1960-tallet og videreudviklede det for komplette rytmesektioner (guitar, bas, piano, pedal steel, trommer). I de stramme 3-timersøvelserne til studioeliten (kendt som <em>Nashville A-Team</em>) måtte ofte tre til fire lyder spilles ind per øvepas – helt uden færdige partiturer.
+            <strong>Charlie McCoy &amp; studiehåndværket (1960-tallet):</strong> Mundharmonikavirtuosen og multiinstrumentalisten <strong>Charlie McCoy</strong> tog op princippet tidlig på 1960-tallet og videreudviklede det for komplette rytmesektioner (guitar, bas, piano, pedal steel, trommer). I de stramme 3-timersøvelserne til studioeliten (kendt som <em>Nashville A-Team</em>) måtte ofte tre til fire lyder spilles ind per øvepas – helt uden færdige partiturer.
           </li>
           <li>
             <strong>Fra hemmelig kode til verdensstandard:</strong> Fordi ét enkelt talark fungerer umiddelbart i hvilken som helst toneart, erobret systemet langt mere end kun countrystudier – i dag bruges det af pop-, rock-, gospel-, lovsang- og liveband over hele verden.
@@ -920,7 +920,7 @@ registerArticle({
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">1◇</span>
-            <span class="nns-legend-desc">Diamant = slå an én gang &amp; la klinge ud</span>
+            <span class="nns-legend-desc">Diamant = slå an én gang &amp; lade klinge ud</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">7°</span>
@@ -951,7 +951,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1/3 (C/E) — Første omvending med terts i bassen</strong>
-              <span>Binder sammen <strong>1 → 1/3 → 4</strong> (C → C/E → F) med en nydelig, flytende baslinje (C → E → F).</span>
+              <span>Binder sammen <strong>1 → 1/3 → 4</strong> (C → C/E → F) med en nydelig, flydende baslinje (C → E → F).</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -963,7 +963,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>5/7 (G/H) — Gennemgangsbas (h)</strong>
-              <span>Erstatter meget ofte den formindskede 7° i studio og leder blødt nedad gennem den fallende bas <strong>1 → 5/7 → 6-</strong>.</span>
+              <span>Erstatter meget ofte den formindskede 7° i studio og leder blødt nedad gennem den faldende bas <strong>1 → 5/7 → 6-</strong>.</span>
             </div>
           </div>
           <div class="song-cheat-row">

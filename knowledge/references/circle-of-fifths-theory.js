@@ -332,7 +332,7 @@ registerRenderers("circleOfFifthsTheory", {
         Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>én b (♭)</strong> til på hvert trin.
       </p>
       <p>
-        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme pianotangentene. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
+        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenterne. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">

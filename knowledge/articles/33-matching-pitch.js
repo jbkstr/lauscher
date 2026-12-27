@@ -365,7 +365,7 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Lille afstand</button>
           <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ En oktav</button>
         </div>
-        <p>I det første eksempelet ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med en gang.</p>
+        <p>I det første eksemplet ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med en gang.</p>
         <p>Er den lave D-en for lav for dig, kan du bruge den høje D-en som måltone. Nu kan du lytte efter om du må lidt op eller ned, i et beliggenhed som er behagelig for stemmen.</p>
 
         <h3>Når du kommer ind i omkvædet</h3>

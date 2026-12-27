@@ -41,7 +41,7 @@ module.exports = (t) => {
     }
   });
 
-  t.test("Wissenspakete: alle zwölf Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
+  t.test("Wissenspakete: alle Sprachen lazy, Basis-DE + EN-Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
     const vm = require("node:vm");
     const html = read("index.html");
     const tags = [...html.matchAll(/<script [^>]*src="(knowledge[^"]*\.js)"[^>]*><\/script>/g)];
@@ -64,7 +64,7 @@ module.exports = (t) => {
     assert.equal(tags[0][0], '<script src="knowledge.js"></script>');
     load("knowledge.js");
 
-    // Vor dem Nachladen sind alle getter null-sicher und alle 12 Sprachen stehen als data-lazy-lang in index.html
+    // Vor dem Nachladen sind alle getter null-sicher und alle Sprachen stehen als data-lazy-lang in index.html
     assert.equal(ctx.getLocalizedKnowledgeArticles().length, 0);
     assert.equal(ctx.isKnowledgeBaseLoaded(), false);
     for (const lang of ["de", ...KNOWLEDGE_LANG_FILES]) {
@@ -72,7 +72,7 @@ module.exports = (t) => {
       assert.ok(html.includes(`<script type="text/plain" data-lazy-lang="${lang}" data-lazy-src="${file}"></script>`));
     }
 
-    // DE (Basis) + EN nachladen, danach die 8 weiteren Sprachen inkl. EN-Fallback, Typografie & RTL prüfen
+    // DE (Basis) + EN nachladen, danach die weiteren Sprachen inkl. EN-Fallback, Typografie & RTL prüfen
     const done = [];
     assert.equal(ctx.ensureKnowledgeLanguageLoaded("de", l => done.push(l)), true);
     assert.equal(requested.length, 1);
@@ -114,6 +114,13 @@ module.exports = (t) => {
       assert.equal(article.title, format(raw.title));
       assert.equal(article.render(), format(raw.render()));
       assert.equal(ctx.renderVocalsReferenceHTML(), format(packs[lang].renderers.vocals()));
+      // Die Hörbeispiele brauchen auch nach der Übersetzung ihre HTML-Attribute.
+      const physics = ctx.renderPhysicsReferenceHTML();
+      for (const preset of ["piano", "guitar", "strings"]) {
+        const button = physics.match(new RegExp('<button [^>]*data-spec-preset="' + preset + '"[^>]*>'))?.[0];
+        assert.ok(button?.includes('class="k-filter-pill"'), lang + ": " + preset);
+        assert.ok(button.includes('data-play-inst') && button.includes('data-notes="C4"'), lang + ": " + preset);
+      }
       if (lang === "fr") {
         ctx.registerKnowledgeBundle("fr", { data: { probe: "« Bonjour ! »" } });
         assert.equal(ctx.pickLocalizedKnowledgeData("probe"), "«\u202fBonjour\u202f!\u202f»");

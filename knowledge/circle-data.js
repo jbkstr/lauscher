@@ -91,7 +91,7 @@ registerCircle({
       "enharmonic": "",
       "acc": "3♭: B, Es, As",
       "trick": "Næst sidste b = Es → es-dur.",
-      "vibe": "Edel og kraftfull for messingblæsere, altsaxofon og symfoniorkester."
+      "vibe": "Edel og kraftfuld for messingblæsere, altsaxofon og symfoniorkester."
     },
     "Bb": {
       "sig": "2 b-er (♭)",

@@ -274,7 +274,7 @@ registerArticle({
         <p class="article-lead">To personer vinker til hinanden på perronen. Kommer toget ind eller kører det af gårde? Lyt til begge versioner. Hvilken synes du passer til hver scene?</p>
 
         <div class="article-highlight-box">
-          <h3>Hvad ændrer sig andre gang?</h3>
+          <h3>Hvad ændrer sig anden gang?</h3>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Hurtigt</button>
             <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Langsomt</button>
@@ -295,8 +295,8 @@ registerArticle({
           </div>
         </div>
 
-        <p>I B stiger overstemmen trin for trin op til grundtonen <strong>(G – A – H – C)</strong>. I C synker den <strong>(C – A – G – E)</strong>. Alle de andre stemmer er uændret. Den fallende linje kan høres ud som et suk. Måske hører du også lettelse.</p>
-        <p>Prøv med din egen stemme. Si »Vi ses« to gange, først hurtigt med stigende tonefall, så langsomt med fallende tonefall. Andre gang hører du måske lidt af vemodet ved at tage farvel. Sådanne kendte tonefall kan vi også høre i en melodi.</p>
+        <p>I B stiger overstemmen trin for trin op til grundtonen <strong>(G – A – H – C)</strong>. I C synker den <strong>(C – A – G – E)</strong>. Alle de andre stemmer er uændret. Den faldende linje kan høres ud som et suk. Måske hører du også lettelse.</p>
+        <p>Prøv med din egen stemme. Sig »Vi ses« to gange, først hurtigt med stigende tonefald, så langsomt med faldende tonefald. Anden gang hører du måske lidt af vemodet ved at tage farvel. Sådanne kendte tonefald kan vi også høre i en melodi.</p>
         <h3>Tilbage på perronen</h3>
         <p>Spil C igen og se for dig at den du venter på, endelig går af toget. Lyt så til samme version mens du ser for dig at toget kører af gårde. Ændrer indtryket sig? Historien du ser for dig, påvirker også hvad du føler.</p>
         <p><strong>Næste gang du hører en sang,</strong> kan du først beskrive stemningen. Lyt så til tempoet og syng med på melodien. Først bagefter tjekker du om slutakkorden er dur eller mol. Sådan kan du skille de to tingene fra hinanden, selv når en afsked går i dur.</p>

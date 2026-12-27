@@ -1016,7 +1016,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Kulturer, stemning og mikrotonalitet</span>
         <h2>12-tonerutenettet er en opfindelse – ikke en naturlov</h2>
         <p class="article-lead">
-          Vokser man op med piano, guitar eller vestlig popmusik, føles 12 faste halvtoner per oktav let som den naturlige grundordningen for all musik. Et blik udover i verden viser derimod det modsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trin, bøjer toner lige gennem sprækkerne mellem pianotangentene, stemmer hele orkestre med bevidst svævning – eller fortæller timeslange dramaer helt uden vestlige akkordfølger.
+          Vokser man op med piano, guitar eller vestlig popmusik, føles 12 faste halvtoner per oktav let som den naturlige grundordningen for all musik. Et blik udover i verden viser derimod det modsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trin, bøjer toner lige gennem sprækkerne mellem klavertangenterne, stemmer hele orkestre med bevidst svævning – eller fortæller timeslange dramaer helt uden vestlige akkordfølger.
         </p>
 
         <h3>1. Det vestlige kompromiset: Hvorfor vi »stemte pianoet lille skævt«</h3>
@@ -1070,10 +1070,10 @@ registerArticle({
 
         <h3>3. Arabiske, persiske og tyrkiske traditioner: Maqam, Makam og Dastgāh</h3>
         <p>
-          Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet af den klassiske kunstmusiken ikke i akkordfølger, men i fint afstemte melodiske veje: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for at se en syvtoners skala som rent råmateriale tænker man i små 3- til 5-toners byggesteiner kaldt <strong>Jins</strong> (flertal <em>Ajnas</em>). En Maqam bestemmer både intonationsnuancer, foretrukket melodisk forløb (<em>Sayr</em> – hvor frasen starter, hviler og løser sig op) og emotionel stemning.
+          Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet af den klassiske kunstmusiken ikke i akkordfølger, men i fint afstemte melodiske veje: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for at se en syvtoners skala som rent råmateriale tænker man i små 3- til 5-toners byggesten kaldt <strong>Jins</strong> (flertal <em>Ajnas</em>). En Maqam bestemmer både intonationsnuancer, foretrukket melodisk forløb (<em>Sayr</em> – hvor frasen starter, hviler og løser sig op) og emotionel stemning.
         </p>
         <p>
-          Det mest kendte kendetegnet er de <strong>neutrale intervallene</strong> – særlig den <em>neutrale tertsen</em> rundt <strong>350 cent</strong> (midt mellem en lille terts på 300 cent og en stor terts på 400 cent!). På et vestlig piano findes simpelthen ikke denne tone; på båndløse strengeinstrumenter som <em>Oud</em> eller langfløjten <em>Ney</em> stråler den derimod med en varm, lysende dybde som bærer århundreder af repertoire.
+          Det mest kendte kendetegnet er de <strong>neutrale intervallerne</strong> – særlig den <em>neutrale tertsen</em> rundt <strong>350 cent</strong> (midt mellem en lille terts på 300 cent og en stor terts på 400 cent!). På et vestlig piano findes simpelthen ikke denne tone; på båndløse strengeinstrumenter som <em>Oud</em> eller langfløjten <em>Ney</em> stråler den derimod med en varm, lysende dybde som bærer århundreder af repertoire.
         </p>
 
         <div class="article-highlight-box">

@@ -462,7 +462,7 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Systematisk læring</span>
-        <h2>Fejlerne dine er din personlige øvningsplan</h2>
+        <h2>Dine fejl er din personlige øvningsplan</h2>
         <p class="article-lead">
           Måske du allerede har lagt mærke til det: Tog du lige en lille sekst for at være en stor, dukker præcis den lille sekst op igen nogle opgaver senere. Det er ingen tilfældighed. Lauscher husker hvad du forveksler, og henter det tilbage helt til det sidder – uden point, uden tællere, helt ubemærket i baggrunden.
         </p>
@@ -520,7 +520,7 @@ registerArticle({
 
         <h3>Sådan får du mest mulig ud af det</h3>
         <ul class="article-steps-list">
-          <li><strong>Ikke klik dig forbi fejl:</strong> Brug A/B-sammenligningsknapperne efter et galt svar, og lyt bevidst til begge klangene.</li>
+          <li><strong>Ikke klik dig forbi fejl:</strong> Brug A/B-sammenligningsknapperne efter et galt svar, og lyt bevidst til begge klange.</li>
           <li><strong>Hellere kort og ofte:</strong> Flere korte øvepas spredt udover ugen passer perfekt til de stigende mellemrummene.</li>
           <li><strong>Lyt i stedet for at gætte:</strong> En ærlig fejl hjælper mere end et lykketræf – den viser præcis hvor dit øre stadig behøver næring.</li>
         </ul>

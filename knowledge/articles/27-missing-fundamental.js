@@ -349,7 +349,7 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
         <h2>Kan du fortsette at nynne på samme tone?</h2>
-        <p class="article-lead">Lauschebär har blandet fem rene toner til én klang. Andre gang tager han bort den dybeste. Lyt med moderat lydstyrke. Brug gerne hovedtelefoner.</p>
+        <p class="article-lead">Lauschebär har blandet fem rene toner til én klang. Anden gang tager han bort den dybeste. Lyt med moderat lydstyrke. Brug gerne hovedtelefoner.</p>
         <div class="article-highlight-box fundamental-demo">
           <h3>Lyt først, så nyn</h3>
           <p>Lyt til klang 1 og nyn tonen som sidder igen i øret. Spil så klang 2. Må du gå op i tonehøjde?</p>

@@ -45,7 +45,7 @@ registerColocatedPhrases({
     ar: "تُعزف النغمة الابتدائية، ثم تغني الفاصل المعروض – يستمع Lauscher عبر الميكروفون ويخبرك إن أصبت.",
     nl: "De begintoon klinkt, jij zingt het getoonde interval – Lauscher luistert via de microfoon mee en vertelt of je goed zit.",
     sv: "Grundtonen klingar och du sjunger det visade intervallet. Lauscher lyssnar via mikrofonen och visar om du träffade.",
-    da: "Udgangstonen klinger, du synger det viste interval – Lauscher lytter gennem mikrofonen og fortæller dig om du ramte.",
+    da: "Lyt til udgangstonen. Syng den anden tone i det viste interval. Lauscher lytter via mikrofonen og viser, om du rammer tonen.",
     no: "Utgangstonen klinger, du synger det viste intervallet – Lauscher lytter gjennom mikrofonen og forteller deg om du traff.",
     el: "Ηχεί η θεμέλιος και τραγουδάς το διάστημα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο και σου λέει αν το πέτυχες."
   },
@@ -105,7 +105,7 @@ registerColocatedPhrases({
     ar: "تحدد القفلة المقام، ثم تغني الدرجة المعروضة – يستمع Lauscher عبر الميكروفون.",
     nl: "Een cadens bepaalt de toonsoort, daarna zing je de getoonde trap – Lauscher luistert via de microfoon mee.",
     sv: "En kadens anger tonarten och sedan sjunger du det visade skalsteget. Lauscher lyssnar via mikrofonen.",
-    da: "En kadence sætter tonearten, så synger du det viste trin – Lauscher lytter gennem mikrofonen.",
+    da: "Lyt til kadencen, og find grundtonen i dit indre øre. Syng så det viste trin. Lauscher lytter via mikrofonen.",
     no: "En kadens setter tonearten, så synger du det viste trinnet – Lauscher lytter gjennom mikrofonen.",
     el: "Μια πτώση ορίζει την τονικότητα και μετά τραγουδάς τη βαθμίδα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο."
   },
@@ -375,7 +375,7 @@ registerColocatedPhrases({
     ar: "تحدد القفلة المقام – ثم تُعزف Do.",
     nl: "De cadens bepaalt de toonsoort – daarna klinkt Do.",
     sv: "Kadensen anger tonarten – sedan hör du Do.",
-    da: "Kadencen fastsetter tonearten – derefter klinger Do.",
+    da: "Kadencen fastlægger tonearten – derefter klinger Do.",
     no: "Kadensen fastsetter tonearten – deretter klinger Do.",
     el: "Η πτώση ορίζει την τονικότητα και μετά ακούς το Do."
   },
@@ -975,7 +975,7 @@ registerColocatedPhrases({
     ar: "ستكون المهام مريحة لطبقة صوتك. الأوكتافات تُحتسب بالتساوي.",
     nl: "De opdrachten liggen dan prettig in jouw stembereik. Octaven tellen hetzelfde.",
     sv: "Då ligger uppgifterna bekvämt för dig. Oktaver räknas lika.",
-    da: "Da ligger opgaverne behagelig i dit stemmeleje. Oktaver tæller ens.",
+    da: "Så passer tonerne til dit stemmeleje. Du må også synge tonen i en anden oktav.",
     no: "Da ligger oppgavene behagelig i ditt stemmeleie. Oktaver teller likt.",
     el: "Έτσι οι ασκήσεις βρίσκονται άνετα στην έκτασή σου. Κάθε οκτάβα μετρά το ίδιο."
   },

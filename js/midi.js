@@ -1701,7 +1701,7 @@ function syncMidiSettingsUI(options = {}) {
     const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
     if (connected) {
       midiRowVal.textContent = tr("Verbunden", "Connected", {
-        fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", da: "Tilkoblet", no: "Tilkoblet", pl: "Połączono",
+        fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", da: "Tilsluttet", no: "Tilkoblet", pl: "Połączono",
         tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل", sv: "Ansluten", el: "Συνδέθηκε"
       });
     } else if (_midi.prefs.enabled) {

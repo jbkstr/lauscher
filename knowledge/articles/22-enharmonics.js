@@ -662,7 +662,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoni &amp; notation</span>
         <h2>Én tangent, to navn</h2>
         <p class="article-lead">
-          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, andre gange Ges. Toner som klinger ens, men skrives forskelig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navnet med det andet kaldes <strong>enharmonisk forveksling</strong>.
+          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navnet med det andet kaldes <strong>enharmonisk forveksling</strong>.
         </p>
 
         <h3>Disse toner deler samme tangent</h3>
@@ -740,7 +740,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte enda nærmere målet sit og bliver højere end As.
+          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere målet sit og bliver højere end As.
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artiklen om stemning →</button>

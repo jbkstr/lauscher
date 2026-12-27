@@ -29,7 +29,7 @@ registerArticle({
     "es": "Entra en mitad del groove y encuentra el inicio del compás.",
     "it": "Entra nel groove già avviato e trova l’inizio della battuta.",
     "nl": "Val midden in de groove en vind het begin van de maat.",
-    "da": "Kom ind midt i grooven og find starten på takten.",
+    "da": "Kom ind midt i groovet og find starten på takten.",
     "no": "Kom inn midt i grooven og finn starten på takten.",
     "pl": "Dołącz w środku groove’u i znajdź początek taktu.",
     "tr": "Groove’a ortasından katıl ve ölçünün başını bul.",
@@ -336,8 +336,8 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
-        <h2>Foden går allerede i takt. Når sier du »én«?</h2>
-        <p class="article-lead">Du slår på radioen. Bandet er i fuld gang, og efter nogle sekunder tramper du takten. Prøv at si »én« på rigtigt tidspunkt. Hvad fortæller dig at en ny takt begynder?</p>
+        <h2>Foden går allerede i takt. Når siger du »én«?</h2>
+        <p class="article-lead">Du slår i trækioen. Bandet er i fuld gang, og efter nogle sekunder tramper du takten. Prøv at si »én« på rigtigt tidspunkt. Hvad fortæller dig at en ny takt begynder?</p>
         <div class="article-highlight-box">
           <h3>Start midt i takten</h3>
           <p>Følg de lyse, jævne slagene på hi-haten med foden. Hold foden i gang og klap med hånden kun der du tror eneren er. For hvert fjerde slag med foden slår du én gang med hånden.</p>
@@ -347,7 +347,7 @@ registerArticle({
 
         <h3>Hvad instrumenterne fortæller dig</h3>
         <p>Her giver <strong>hi-haten</strong> dig pulsen. Det er lige lang tid mellem slagene. I <strong>4/4-takt</strong> samler du fire og fire slag. Første slag i hver gruppe er eneren.</p>
-        <p>Lyden af <strong>lilletrommen</strong> ligner et kraftig håndklap. I denne grooven kommer den på to og fire. Si »to« og »fire« hver anden gang du hører klappet. Skifter du om på dem, passer det stadig med lilletrommen.</p>
+        <p>Lyden af <strong>lilletrommen</strong> ligner et kraftig håndklap. I dette groove kommer den på to og fire. Sig »to« og »fire« hver anden gang du hører klappet. Skifter du om på dem, passer det stadig med lilletrommen.</p>
         <p>Lyt nu til den dybe <strong>stortrommen</strong>. Den veksler mellem et enkelt slag og to slag tæt efter hinanden. Hvad falder sammen med pianoet?</p>
 
         <details class="knowledge-card k-accordion">

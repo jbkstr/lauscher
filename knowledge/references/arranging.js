@@ -509,7 +509,7 @@ registerRenderers("arranging", {
         </div>
         <div class="physics-fact-item">
           <strong>Register &amp; akkordlegging (voicing)</strong>
-          Fordele toner mellem dyb bas, varm mellemtone og klar diskant, så hvert instrument får pusterum uden at det bliver grumsete.
+          Fordele toner mellem dyb bas, varm mellemtone og klar diskant, så hvert instrument får pusterum uden at det bliver mudret.
         </div>
         <div class="physics-fact-item">
           <strong>Tekstur, dialog &amp; rum</strong>
@@ -575,12 +575,12 @@ registerRenderers("arranging", {
         <span class="k-card-tag tag-sage">4. Register &amp; voicings</span>
         <span class="k-ratio-chip">Klarhed vs. grums</span>
       </div>
-      <h4>Hvorfor nogle arrangementer lyder glasklare – og andre grumsete</h4>
+      <h4>Hvorfor nogle arrangementer lyder glasklare – og andre mudret</h4>
       <p>
         Den almindeligste fejlen i arrangering er at la piano, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
       </p>
       <ul class="k-physics-list">
-        <li><strong>Overtoneregelen (vidt i bassen, tæt i diskanten):</strong> Under <code>C3</code> falder tætte toner ind i samme kritiske bånd i øret. Tætte tertser eller sekunder i bassen lyder grumsete og urolig (<em>Low-Interval Limit</em>). Forankre dybet med <strong>grundtoner, oktaver og kvinter</strong>, og læg tertser, septimer og farvetoner (<code>9, 11, 13</code>) i mellemtonen og diskanten!</li>
+        <li><strong>Overtoneregelen (vidt i bassen, tæt i diskanten):</strong> Under <code>C3</code> falder tætte toner ind i samme kritiske bånd i øret. Tætte tertser eller sekunder i bassen lyder mudret og urolig (<em>Low-Interval Limit</em>). Forankre dybet med <strong>grundtoner, oktaver og kvinter</strong>, og læg tertser, septimer og farvetoner (<code>9, 11, 13</code>) i mellemtonen og diskanten!</li>
         <li><strong>Tæt beliggenhed vs. åbent / Drop-2-beliggenhed:</strong> Ved at flytte den næst øverste tonen i en tæt firklang én oktav ned (<em>Drop-2</em>) får du umiddelbart en rik, bred, filmisk klang for strygere, blæsere eller kor.</li>
         <li><strong>Rytmisk udfylding:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
       </ul>
@@ -625,7 +625,7 @@ registerRenderers("arranging", {
       </div>
       <h4>Skift stemningen uden at forandre én eneste tone i melodien</h4>
       <p>
-        En af de mest udtryksfulde teknikerne i arrangering er <strong>reharmonisering</strong>: melodien forbliver 100 % uændret mens du skifter ud akkorderne under – for eksempel en enkel <code>c-dur (I)</code> med en varm <code>Fmaj7 (Ivmaj7)</code>, en bittersød <code>Fm6 (iv6)</code> eller en rik <code>Am9 (vi9)</code>.
+        En af de mest udtryksfulde teknikerne i arrangering er <strong>reharmonisering</strong>: melodien forbliver 100 % uændret mens du skifter ud akkorderne under – for eksempel en enkel <code>c-dur (I)</code> med en varm <code>Fmaj7 (IVmaj7)</code>, en bittersød <code>Fm6 (iv6)</code> eller en rik <code>Am9 (vi9)</code>.
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodi (E–D–C) over enkle treklange (I–V–I)</button>

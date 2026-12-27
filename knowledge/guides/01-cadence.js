@@ -378,7 +378,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mol • Tilfældig takt (1–4)</h5>
-          <p>Spørgsmålstegnet står et sted i takt 1–4; for tryg orientering bliver det altid minst én synlig moltonika (<strong>i</strong>) stående i nodesystemet.</p>
+          <p>Spørgsmålstegnet står et sted i takt 1–4; for tryg orientering bliver det altid mindst én synlig moltonika (<strong>i</strong>) stående i nodesystemet.</p>
         </div>
       </div>
 

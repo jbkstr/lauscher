@@ -520,7 +520,7 @@ registerRenderers("keys", {
           <p><strong>Rækkefølge på b-tonearter:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Rækkefølge på b-ene:</strong> <code>B – Es – As – Des – Ges – Ces</code> (huskeregel: »<em>Kun En Abe Danser Gerne Cha-cha</em>«). Tommelfingerregel: den <strong>næst sidste b-en</strong> giver dig durtonika!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskellen jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme pianotangentene.</p>
+      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskellen jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenterne.</p>
     </article>
 
     <div class="section-heading-row">
@@ -528,17 +528,17 @@ registerRenderers("keys", {
     </div>
 
     <div class="k-filter-row" aria-label="Filtrer tonearter efter fortegn">
-      <button clas="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alle 12 tonearter</button>
-      <button clas="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (0 fort.)</button>
-      <button clas="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kryds (♯)</button>
-      <button clas="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">B-er (♭)</button>
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Alle 12 tonearter</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (0 fort.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kryds (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">B-er (♭)</button>
     </div>
 
     <div class="knowledge-list">
       ${keys.map(k => `
         <article class="knowledge-card">
           <div class="k-card-top-row">
-            <span clas="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
             <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
           </div>
           <h4>${k.majorName} &amp; parallel ${k.minorName}</h4>
@@ -546,8 +546,8 @@ registerRenderers("keys", {
           <p><strong>Diatoniske treklange:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button clas="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}-kadence</button>
-            <button clas="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}-kadence</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -614,8 +614,8 @@ registerRenderers("keys", {
         Mens piano, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
       </p>
       <ul class="k-physics-list">
-        <li><strong>B-instrumenter (trompet, klarinet, tenorsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>B</code> (en stor sekund lavere på trompet og klarinet; tenorsaxofon klinger enda én oktav lavere, en stor none). Når bandet spiller i <code>b-dur (2♭)</code>, læser trompeten kun <code>c-dur (0 fort.)</code>!</li>
-        <li><strong>Es-instrumenter (altsaxofon, barytonsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>Es</code> (en stor sekst lavere på altsaxofon; barytonsaxofon klinger enda én oktav lavere). Når ensemblet grooves i <code>es-dur (3♭)</code>, spiller altsaxofonen uanstrengt med i <code>c-dur</code>.</li>
+        <li><strong>B-instrumenter (trompet, klarinet, tenorsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>B</code> (en stor sekund lavere på trompet og klarinet; tenorsaxofon klinger endnu én oktav lavere, en stor none). Når bandet spiller i <code>b-dur (2♭)</code>, læser trompeten kun <code>c-dur (0 fort.)</code>!</li>
+        <li><strong>Es-instrumenter (altsaxofon, barytonsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>Es</code> (en stor sekst lavere på altsaxofon; barytonsaxofon klinger endnu én oktav lavere). Når ensemblet grooves i <code>es-dur (3♭)</code>, spiller altsaxofonen uanstrengt med i <code>c-dur</code>.</li>
         <li><strong>F-instrumenter (valthorn, engelsk horn):</strong> En noteret <code>C</code> klinger en ren kvint lavere som klingende <code>F</code>.</li>
       </ul>
       <p class="k-tip"><strong>Tonearts-»karakter«:</strong> Før moderne ligesvævende stemning gav forskellige temperaturer hver toneart sin egen farve (varm <em>Des</em>, strålende <em>D</em>). I dag deler alle 12 tonearter samme matematik – men ægte instrumenter giver stadig hver toneart sin egen farve gennem løse strenge, blæseakustik og behagelige sangregistre.</p>

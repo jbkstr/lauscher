@@ -407,8 +407,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
           <p>Begge toner klinger samtidig som en toklang. Du lytter efter sammensmeltning eller friktion – efter rigtigt svar vises begge toner øverst (f.eks. <code>C4 + G4</code>).</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Intervaller over grundtonetæppe (strygere ➔ piano)</h5>
-          <p>En varm <strong>strygerklang</strong> lægger ud grundtonen som et klangtæppe. Efter en kort forsinkelse spiller <strong>pianoet</strong> den søgte tone over – med de to skyder <strong>Grundtonetæppe</strong> (standard 50 %) og <strong>Interval</strong> justerer du lydstyrkeforholdet når som helst.</p>
+          <h5>Intervaller over bordun (strygere ➔ piano)</h5>
+          <p>En varm <strong>strygerklang</strong> lægger ud grundtonen som et klangtæppe. Efter en kort forsinkelse spiller <strong>pianoet</strong> den søgte tone over – med de to skyder <strong>Bordun</strong> (standard 50 %) og <strong>Interval</strong> justerer du lydstyrkeforholdet når som helst.</p>
         </div>
       </div>
 
@@ -427,7 +427,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         <li><strong>Øvre halvdel 5–8 (Niveau 3 i dur / mol 3):</strong> Det øvre tetrakord med 4 intervaller: ren kvint (<code>P5</code>), stor eller lille sekst (<code>M6</code> / <code>m6</code>), stor eller lille septim (<code>M7</code> / <code>m7</code>) og oktav (<code>P8</code>).</li>
         <li><strong>Hel skala (Niveau 4 durskala / mol 4 molskala):</strong> Alle de 8 diatoniske intervaller fra udgangstonen til oktaven i dur eller naturlig mol.</li>
         <li><strong>Efter omfang:</strong> Fast udvalg uden prim, som i mange prøver: først op til kvinten, så op til oktaven, til slut med tritonus.</li>
-        <li><strong>Niveau 5 – Kromatisk:</strong> Alle 15 intervallene fra prim op til stor none (<code>M9</code>) inklusive samtlige små/store intervaller og tritonus (<code>TT</code>).</li>
+        <li><strong>Niveau 5 – Kromatisk:</strong> Alle 15 intervaller fra prim op til stor none (<code>M9</code>) inklusive samtlige små/store intervaller og tritonus (<code>TT</code>).</li>
         <li><strong>Fri toneart og kirketonearter (Egen intervaltræning):</strong> Vælg en fast <strong>grundtone</strong> (<code>C</code> til <code>H</code>) eller <strong>Tilfældig</strong>, en <strong>skala eller kirketoneart</strong> (<em>dur/jonisk</em>, <em>naturlig/harmonisk/melodisk mol</em>, <em>dorisk</em>, <em>frygisk</em>, <em>lydisk</em>, <em>mixolydisk</em>, <em>lokrisk</em>, <em>kromatisk</em>), <strong>omfang</strong> (<em>Begynder</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) eller sæt sammen 2 til 8 intervaller selv – fra prim op til stor desim (<code>M10</code>). Grundtone, skala og omfang kan også byttes direkte i øvelsen via mærket øverst til højre.</li>
       </ul>
 

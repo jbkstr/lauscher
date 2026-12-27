@@ -20,7 +20,7 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/danish-localization` · Dänisch: App, Wissen, Merksprüche und Android-Widgets übersetzt. Offen sind abschließende Prüfungen und Sprachlektorat.
+- Codex · `codex/danish-localization` · Dänisch für App, Wissen und Android-Widgets ergänzt, 128 Glossarbegriffe geprüft. Offen sind dänisches Fachlektorat und Gerätetests.
 
 ## Offen am Mac
 

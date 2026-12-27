@@ -179,7 +179,7 @@ registerColocatedPhrases({
     tr: "Tüm 4 aşama: Nefes, mırıldanma, gamlar (majör/minör), arpejler ve SATB koro tınısı",
     ar: "جميع المراحل الأربع: التنفس، الهمهمة، السلالم (الكبير/الصغير)، الأربيجيو وصوت الجوقة SATB",
     sv: "Alla 4 faser: andning, nynna, skalor (dur/moll), arpeggion och SATB-körklang",
-    da: "Alle 4 faser: pust, nynnen, skalaer (dur/mol), arpeggioer & SATB-korklang",
+    da: "Alle 4 faser: åndedræt, nynnen, skalaer (dur/mol), arpeggioer & SATB-korklang",
     no: "Alle 4 faser: pust, nynning, skalaer (dur/moll), arpeggioer & SATB-korklang",
     nl: "Alle 4 fasen: adem, neuriën, toonladders (majeur/mineur), arpeggio’s & SATB-koorklank",
     el: "Και οι 4 φάσεις: αναπνοή, μουρμούρισμα, κλίμακες (μείζονα/ελάσσονα), αρπισμοί και ήχος χορωδίας SATB"
@@ -209,7 +209,7 @@ registerColocatedPhrases({
     tr: "Nefes desteği, diyafram itkileri, ünlü dengesi ve temiz koro tınısı",
     ar: "دعم التنفس، دفعات الحجاب الحاجز، توازن الحروف الصوتية وصوت الجوقة النقي",
     sv: "Andningsstöd, diafragmaimpulser, vokalutjämning och ren körklang",
-    da: "Pustestøtte, mellemgulvsimpulser, vokaludjævning og ren korklang",
+    da: "Åndedrætsstøtte, mellemgulvsimpulser, vokaludjævning og ren korklang",
     no: "Pustestøtte, mellomgulvsimpulser, vokalutjevning og ren korklang",
     nl: "Ademsteun, middenrifimpulsen, klinkers op één lijn en zuivere koorklank",
     el: "Στήριξη αναπνοής, ώθηση διαφράγματος, εξισορρόπηση φωνηέντων και καθαρός ήχος χορωδίας"
@@ -254,7 +254,7 @@ registerColocatedPhrases({
     tr: "Karın kaslarını gevşet ve hisset",
     ar: "أرخِ جدار البطن واشعر بالاسترخاء",
     sv: "Släpp magen och känn efter",
-    da: "Slip magen & mærk efter",
+    da: "Slap af i maven & mærk efter",
     no: "Slipp magen & kjenn etter",
     nl: "Laat je buik los & voel na",
     el: "Χαλάρωσε την κοιλιά και νιώσε το"
@@ -471,7 +471,7 @@ registerColocatedPhrases({
     tr: "Her parti sırayla temiz bitiş akoruna oturur — sakince dinle ve uyum sağla.",
     ar: "ينسجم كل صوت بالتتابع داخل التآلف الختامي النقي — استمع بهدوء واندَمج مع الرنين.",
     sv: "Varje stämma faller in i det rena slutackordet i tur och ordning – lyssna lugnt och klinga in.",
-    da: "Stemmerne falder på plads i den rene slutakkord én efter én – lyt rolig og la klangen smelte sammen.",
+    da: "Stemmerne falder på plads i den rene slutakkord én efter én – lyt roligt og lad klangen smelte sammen.",
     no: "Stemmene faller på plass i den rene sluttakkorden én etter én – lytt rolig og la klangen smelte sammen.",
     nl: "De stemmen vallen één voor één op hun plek in het zuivere slotakkoord – luister rustig en laat de klank samensmelten.",
     el: "Κάθε φωνή κλειδώνει με τη σειρά στην καθαρή τελική συγχορδία. Άκου ήρεμα και μπες στον ήχο."
@@ -546,7 +546,7 @@ registerColocatedPhrases({
     tr: "Nabza uygun kısa, esnek karın itkileri ver — ölçüler arasında rahatça nefes al.",
     ar: "أطلق دفعات بطنية قصيرة ومرنة مع النبض — وتنفّس بارتياح بين الموازير.",
     sv: "Korta, fjädrande magimpulser i pulsen – andas in avspänt mellan takterna.",
-    da: "Giv korte, fjedrende impulser fra magen i pulsen – pust let ind mellem takterne.",
+    da: "Giv korte, fjedrende impulser fra maven i pulsen – træk vejret let ind mellem takterne.",
     no: "Gi korte, fjærende impulser fra magen i pulsen – pust lett inn mellom taktene.",
     nl: "Geef korte, verende impulsen vanuit je buik op de puls – adem tussen de maten ontspannen in.",
     el: "Κάνε σύντομες, ελαστικές ωθήσεις της κοιλιάς στον παλμό και εισέπνευσε χαλαρά ανάμεσα στα μέτρα."
@@ -561,7 +561,7 @@ registerColocatedPhrases({
     tr: "Ders için hızlı başlangıç: Nefes, mırıldanma, üçlü akor ve koro tınısı",
     ar: "بداية سريعة للحصة: التنفس، الهمهمة، التآلف الثلاثي وصوت الجوقة",
     sv: "Kort start på lektionen: andning, nynna, treklang och körklang",
-    da: "Kort start på timen: pust, nynnen, treklang & korklang",
+    da: "Kort start på timen: åndedræt, nynnen, treklang & korklang",
     no: "Kort start på timen: pust, nynning, treklang & korklang",
     nl: "Korte start van de les: adem, neuriën, drieklank & koorklank",
     el: "Σύντομη αρχή για το μάθημα: αναπνοή, μουρμούρισμα, τρίφωνη και ήχος χορωδίας"
@@ -591,7 +591,7 @@ registerColocatedPhrases({
     tr: "Diyaframdan hafif ve net yaylan — tizlerde baskısız ve açık tınla.",
     ar: "ارتدّ بخفة ودقة من الحجاب الحاجز — دع الصوت في الأعلى مفتوحاً وبلا ضغط.",
     sv: "Fjädra lätt och exakt från diafragman – klinga öppet och utan press på höjden.",
-    da: "Fjeder let og præcist fra mellemgulvet – la toppen klinge åbent og uden pres.",
+    da: "Fjeder let og præcist fra mellemgulvet – lad toppen klinge åbent og uden pres.",
     no: "Fjær lett og presist fra mellomgulvet – la toppen klinge åpent og uten press.",
     nl: "Veer licht en precies vanuit je middenrif – laat de top open en zonder druk klinken.",
     el: "Αναπήδησε ελαφρά και με ακρίβεια από το διάφραγμα. Ψηλά ο ήχος μένει ανοιχτός και χωρίς πίεση."
@@ -786,7 +786,7 @@ registerColocatedPhrases({
     tr: "Sakin Diyafram Nefesi",
     ar: "تنفس بطني هادئ",
     sv: "Lugn magandning",
-    da: "Rolig magepust",
+    da: "Rolig vejrtrækning",
     no: "Rolig magepust",
     nl: "Rustige buikademhaling",
     el: "Ήρεμη αναπνοή με την κοιλιά"
@@ -816,7 +816,7 @@ registerColocatedPhrases({
     tr: "Omuzları rahat bırak — karnına yumuşakça nefes al ve ffff/ssss ile dengeli ver.",
     ar: "اترك الكتفين مسترخيين — استنشق بلطف نحو البطن وأخرج الهواء بانتظام على صوت ffff/ssss.",
     sv: "Låt axlarna vara avspända – andas mjukt in i magen och låt luften strömma jämnt på ffff/ssss.",
-    da: "Hold skuldrene afslappet – pust blødt ned i magen og slip luften jævnt ud på ffff/ssss.",
+    da: "Hold skuldrene afslappet – træk vejret roligt og slip luften jævnt ud på ffff/ssss.",
     no: "Hold skuldrene avspent – pust mykt ned i magen og slipp luften jevnt ut på ffff/ssss.",
     nl: "Houd je schouders ontspannen – adem zacht in naar je buik en laat de lucht gelijkmatig wegstromen op ffff/ssss.",
     el: "Άφησε τους ώμους χαλαρούς, εισέπνευσε απαλά στην κοιλιά και εξέπνευσε ομοιόμορφα με φφφφ/σσσσ."
@@ -876,7 +876,7 @@ registerColocatedPhrases({
     tr: "Karnına derin nefes al…",
     ar: "استنشق بعمق نحو البطن…",
     sv: "Andas djupt in i magen…",
-    da: "Pust dybt ned i magen…",
+    da: "Træk vejret dybt ned i maven…",
     no: "Pust dypt ned i magen…",
     nl: "Adem diep in naar je buik…",
     el: "Εισέπνευσε βαθιά στην κοιλιά…"
@@ -907,7 +907,7 @@ registerColocatedPhrases({
     ar: "نتمنى لك متعة كبيرة في الغناء والعزف! اضغط على «ابدأ» بالأسفل لجولة جديدة.",
     nl: "Veel plezier met zingen en muziek maken! Tik hieronder op Starten voor een nieuwe ronde.",
     sv: "Lycka till med repetitionen eller övandet! Tryck nedan för att starta om när som helst.",
-    da: "Lykke til med syngingen og musikudøvelsen! Tryk på Start nedenfor for en ny runde.",
+    da: "God fornøjelse med sangen og musikken! Tryk på Start nedenfor for en ny runde.",
     no: "Lykke til med syngingen og musiseringen! Trykk på Start nedenfor for en ny runde.",
     el: "Καλή πρόβα ή καλή εξάσκηση! Πάτησε κάτω για να ξεκινήσεις ξανά όποτε θέλεις."
   },
@@ -951,7 +951,7 @@ registerColocatedPhrases({
     tr: "Dudakların önüne doğru yumuşakça mırıldan ya da rahatça dudak trili yap (SOVT).",
     ar: "همهم بنعومة للأمام نحو الشفاه أو أطلق اهتزاز الشفاه بحرية (SOVT).",
     sv: "Nynna mjukt framåt mot läpparna eller låt dem bubbla avspänt (SOVT).",
-    da: "Nyn blødt fremme ved læberne, eller la dem vibrere løst (SOVET).",
+    da: "Nyn blødt fremme ved læberne, eller lad dem vibrere løst (SOVT).",
     no: "Nynn mykt fremme ved leppene, eller la dem vibrere løst (SOVT).",
     nl: "Neurie zacht voor in je mond, bij je lippen, of laat ze los trillen (SOVT).",
     el: "Μουρμούρισε απαλά μπροστά, στα χείλη, ή άφησέ τα χαλαρά να τρεμοπαίξουν (SOVT)."
@@ -1234,7 +1234,7 @@ registerColocatedPhrases({
     tr: "♭6 ile tizleşmiş 7. derece arasındaki gerilimi temiz kur — yeden ses (7) oktava yakın çeker.",
     ar: "اضبط المسافة بدقة بين ♭6 والدرجة السابعة المرفوعة — فالنغمة الحساسة (7) تنجذب بقوة إلى الأوكتاف.",
     sv: "Spänn rent mellan ♭6 och det höjda sjunde steget – ledtonen (7) drar tätt mot oktaven.",
-    da: "Syng det store spring mellem ♭6 og hævet 7. trin rent – ledetonen (7) trækker tæt mod oktaven.",
+    da: "Lyt efter den forstørrede sekund fra ♭6 til det hævede 7. trin. Fra ledetonen er der kun en halvtone op til oktaven.",
     no: "Syng det store spranget mellom ♭6 og hevet 7. trinn rent – ledetonen (7) trekker tett mot oktaven.",
     nl: "Zing de grote stap tussen ♭6 en de verhoogde 7e trap zuiver – de leidtoon (7) trekt sterk naar het octaaf.",
     el: "Άνοιξε καθαρά ανάμεσα στην ♭6 και την υψωμένη 7η βαθμίδα. Ο προσαγωγέας (7) έλκεται στενά προς την οκτάβα."
@@ -1279,7 +1279,7 @@ registerColocatedPhrases({
     tr: "Çıkarken tiz 6. ve 7. derecelerle akıcı açıl, inerken ♭7 ve ♭6 üzerinden doğal minöre yumuşakça dön.",
     ar: "صعوداً افتح اللحن بسلاسة مع الدرجتين 6 و7 المرفوعتين، وهبوطاً عُد بنعومة عبر ♭7 و♭6 الطبيعيتين.",
     sv: "Öppna flytande uppåt med högt sjätte och sjunde steg, gå mjukt tillbaka nedåt via ♭7 och ♭6.",
-    da: "Åbn dig flytende opad med hævet 6. og 7. trin, og gå blødt og naturlig ned igen via ♭7 og ♭6.",
+    da: "Syng opad med hævet 6. og 7. trin. Syng nedad som i naturlig mol med ♭7 og ♭6.",
     no: "Åpne deg flytende oppover med hevet 6. og 7. trinn, og gå mykt og naturlig ned igjen via ♭7 og ♭6.",
     nl: "Open je klank omhoog vloeiend met verhoogde 6e en 7e trap en keer omlaag zacht en natuurlijk terug via ♭7 en ♭6.",
     el: "Προς τα πάνω άνοιξε με ροή, με ψηλή 6η και 7η βαθμίδα. Προς τα κάτω γύρισε απαλά μέσα από την ♭7 και την ♭6."
@@ -2065,7 +2065,7 @@ registerColocatedPhrases({
     ar: "إعداد مخصّص",
     nl: "Eigen samenstelling",
     sv: "Egen sammansättning",
-    da: "Eget opsætning",
+    da: "Egen opsætning",
     no: "Eget oppsett",
     el: "Δική σου σύνθεση"
   },
@@ -2095,7 +2095,7 @@ registerColocatedPhrases({
     ar: "اختبار المستكشف",
     nl: "Ontdekkersexamen",
     sv: "Upptäckarprov",
-    da: "Udforskarprøve",
+    da: "Opdagelsesprøve",
     no: "Utforskerprøve",
     el: "Εξέταση εξερεύνησης"
   },
@@ -2272,7 +2272,7 @@ registerColocatedPhrases({
     ar: "اختبار هذا اليوم",
     nl: "Examen op deze dag",
     sv: "Prov den här dagen",
-    da: "Prøve denne dagen",
+    da: "Prøve denne dag",
     no: "Prøve denne dagen",
     el: "Εξέταση αυτής της μέρας"
   },
@@ -2287,7 +2287,7 @@ registerColocatedPhrases({
     ar: "اختبارات هذا اليوم ({n})",
     nl: "Examens op deze dag ({n})",
     sv: "Prov den här dagen ({n})",
-    da: "Prøver denne dagen ({n})",
+    da: "Prøver denne dag ({n})",
     no: "Prøver denne dagen ({n})",
     el: "Εξετάσεις αυτής της μέρας ({n})"
   },
@@ -2557,7 +2557,7 @@ registerColocatedPhrases({
     ar: "نسبة إصابة قوية جداً! استمع سريعاً في المراجعة إلى النقاط القليلة غير الدقيقة للمقارنة.",
     nl: "Heel sterke score! Luister hieronder in de terugblik nog even naar de paar twijfelgevallen.",
     sv: "Mycket stark träffsäkerhet! Jämför de få kluriga ställena direkt nedan.",
-    da: "Meget stærk træfsikkerhed! Hør hurtigt på de få usikre punktene i gennemgangen nedenfor.",
+    da: "Meget stærk træfsikkerhed! Hør hurtigt på de få usikre punkterne i gennemgangen nedenfor.",
     no: "Svært sterk treffprosent! Hør raskt på de få usikre punktene i gjennomgangen nedenfor.",
     el: "Πολύ μεγάλη ακρίβεια! Δες πιο κάτω δίπλα δίπλα τα λίγα δύσκολα σημεία."
   },
@@ -3076,7 +3076,7 @@ registerColocatedPhrases({
     tr: "Kolay tonlarda tüm 8 diyatonik majör aralık karışık (kök ses eşliği dahil)",
     ar: "جميع المسافات الثماني الدياتونية في السلم الكبير مختلطة عبر مقامات سهلة (بما فيها بساط النغمة الأساسية)",
     sv: "Alla 8 diatoniska durintervall blandade i lätta tonarter (inkl. grundtonsmatta)",
-    da: "Alle 8 diatoniske durintervaller blandet i lette tonearter (inkl. grundtonetæppe)",
+    da: "Alle 8 diatoniske durintervaller blandet i lette tonearter (inkl. bordun)",
     no: "Alle 8 diatoniske durintervaller blandet i lette tonearter (inkl. grunntoneflate)",
     nl: "Alle 8 diatonische majeurintervallen door elkaar in makkelijke toonsoorten (incl. grondtoon-pad)",
     el: "Και τα 8 διατονικά διαστήματα της μείζονας ανάμεικτα, σε εύκολες τονικότητες (και με χαλί θεμέλιου)"
@@ -3121,7 +3121,7 @@ registerColocatedPhrases({
     tr: "Birli, küçük üçlü, beşli ve oktav (Çıkıcı, İnici, Armonik ve Kök ses eşliği)",
     ar: "التطابق، الثالثة الصغيرة، الخامسة والأوكتاف (صعوداً وهبوطاً وهارمونياً ومع بساط النغمة الأساسية)",
     sv: "Prim, liten ters, kvint och oktav (uppåt, nedåt, harmoniskt och grundtonsmatta)",
-    da: "Prim, lille terts, kvint & oktav (opad, nedad, harmonisk & grundtonetæppe)",
+    da: "Prim, lille terts, kvint & oktav (opad, nedad, harmonisk & bordun)",
     no: "Prim, liten ters, kvint & oktav (oppover, nedover, harmonisk & grunntoneflate)",
     nl: "Prime, kl. terts, kwint & octaaf (stijgend, dalend, harmonisch & grondtoon-pad)",
     el: "Ταυτοφωνία, μικρή τρίτη, πέμπτη και οκτάβα (ανιόντα, κατιόντα, αρμονικά και με χαλί θεμέλιου)"
@@ -4262,7 +4262,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى الميكروفون — يرجى السماح به من إعدادات المتصفح أو التطبيق.",
     nl: "Microfoontoegang geweigerd – sta dit toe in je browser- of app-instellingen.",
     sv: "Åtkomst till mikrofonen nekades – tillåt den i webbläsarens eller appens inställningar.",
-    da: "Mikrofontilgang slået fra – tillad den i indstillingerne for browseren eller appen.",
+    da: "Mikrofonadgang slået fra – tillad den i indstillingerne for browseren eller appen.",
     no: "Mikrofontilgang avslått – tillat den i innstillingene for nettleseren eller appen.",
     el: "Δεν επιτράπηκε η πρόσβαση στο μικρόφωνο. Δώσε άδεια στις ρυθμίσεις του προγράμματος περιήγησης ή της εφαρμογής."
   },
@@ -4397,7 +4397,7 @@ registerColocatedPhrases({
     ar: "ملاحظة: يعمل الميكروفون فقط عبر HTTPS أو http://localhost — إذ تحظر المتصفحات الوصول عبر file:// أو HTTP غير المشفّر.",
     nl: "Let op: de microfoon werkt alleen via HTTPS of http://localhost – op file:// of onversleutelde LAN-HTTP blokkeren browsers de toegang.",
     sv: "Obs: Mikrofonen fungerar bara via HTTPS eller http://localhost. Webbläsare blockerar åtkomst för file:// eller okrypterad HTTP i nätverket.",
-    da: "Mærk: Mikrofonen fungerer kun via HTTPS eller http://localhost – på file:// eller ukrypteret lokalnet-HTTP blokkerer browsere tilgangen.",
+    da: "Mærk: Mikrofonen fungerer kun via HTTPS eller http://localhost – på file:// eller ukrypteret lokalnet-HTTP blokerer browsere tilgangen.",
     no: "Merk: Mikrofonen fungerer bare via HTTPS eller http://localhost – på file:// eller ukryptert lokalnett-HTTP blokkerer nettlesere tilgangen.",
     el: "Σημείωση: το μικρόφωνο λειτουργεί μόνο μέσω HTTPS ή http://localhost. Τα προγράμματα περιήγησης μπλοκάρουν την πρόσβαση σε file:// ή σε μη κρυπτογραφημένο HTTP στο τοπικό δίκτυο."
   },
@@ -4427,7 +4427,7 @@ registerColocatedPhrases({
     ar: "اضغط على «تشغيل الموالِف» — في المرة الأولى سيطلب جهازك إذن الميكروفون.",
     nl: "Tik op “Tuner starten” – de eerste keer vraagt je apparaat om microfoontoegang.",
     sv: "Tryck på ”Starta stämapparaten” – enheten ber om tillgång till mikrofonen första gången.",
-    da: "Tryk på »Start tuner« – første gang spørg enheden din om tilgang til mikrofonen.",
+    da: "Tryk på »Start tuner« – første gang beder din enhed om adgang til mikrofonen.",
     no: "Trykk på «Start stemmeapparat» – første gang spør enheten din om tilgang til mikrofonen.",
     el: "Πάτησε «Έναρξη κουρδιστηριού». Την πρώτη φορά η συσκευή ζητά άδεια για το μικρόφωνο."
   },
@@ -6269,7 +6269,7 @@ registerColocatedPhrases({
     ar: "tP · موازي 1-",
     nl: "tP · Parallel van 1-",
     sv: "tP · Parallell till 1-",
-    da: "tp · Parallel til 1-",
+    da: "tP · Parallel til 1-",
     no: "tP · Parallell til 1-",
     el: "tP · Σχετική της 1-"
   },
@@ -6314,7 +6314,7 @@ registerColocatedPhrases({
     ar: "sP · الموازي",
     nl: "sP · Parallel",
     sv: "sP · Parallell",
-    da: "sp · Parallel",
+    da: "sP · Parallel",
     no: "sP · Parallell",
     el: "sP · Σχετική της 4-"
   },
@@ -6329,7 +6329,7 @@ registerColocatedPhrases({
     ar: "dP · موازي 5-",
     nl: "dP · Parallel van 5-",
     sv: "dP · Parallell till 5-",
-    da: "dp · Parallel til 5-",
+    da: "dP · Parallel til 5-",
     no: "dP · Parallell til 5-",
     el: "dP · Σχετική της 5-"
   },
@@ -6854,7 +6854,7 @@ registerColocatedPhrases({
     tr: "Nefes ve Destek",
     ar: "التنفس والدعم",
     sv: "Andning och stöd",
-    da: "Pust & støtte",
+    da: "Åndedræt og støtte",
     no: "Pust & støtte",
     nl: "Adem & steun",
     el: "Αναπνοή και στήριξη"
@@ -6959,7 +6959,7 @@ registerColocatedPhrases({
     tr: "4 sn burundan karnına doğru sakince al",
     ar: "4 ثوانٍ شهيق هادئ عبر الأنف نحو البطن",
     sv: "4 s lugnt genom näsan ner i magen",
-    da: "4 s rolig gennem næsen ned i magen",
+    da: "4 s rolig gennem næsen ned i maven",
     no: "4 s rolig gjennom nesen ned i magen",
     nl: "4 s rustig door je neus naar je buik",
     el: "4 δευτ. ήρεμα από τη μύτη στην κοιλιά"
@@ -7174,7 +7174,7 @@ registerColocatedPhrases({
     tr: "Karın kaslarını yumuşakça serbest bırak",
     ar: "دع جدار البطن يرتخي بنعومة",
     sv: "Låt magen falla mjukt",
-    da: "La magen falle blødt ned",
+    da: "Lad maven falde blødt på plads",
     no: "La magen falle mykt ned",
     nl: "Laat je buik zacht zakken",
     el: "Άφησε την κοιλιά να πέσει απαλά"
@@ -7294,7 +7294,7 @@ registerColocatedPhrases({
     tr: "Harika! Derin nefes al ve gevşe",
     ar: "رائع! تنفّس بعمق واسترخِ",
     sv: "Starkt! Andas djupt och släpp",
-    da: "Stærkt! Pust dybt og slip taget",
+    da: "Stærkt! Træk vejret dybt og slip taget",
     no: "Sterkt! Pust dypt og slipp taket",
     nl: "Sterk! Adem diep door en laat los",
     el: "Μπράβο! Ανάσανε βαθιά και χαλάρωσε"
@@ -7360,7 +7360,7 @@ registerColocatedPhrases({
     tr: "2 sn rahat ve derin biçimde nefes al",
     ar: "ثانيتان لدخول الهواء بعمق واسترخاء",
     sv: "Låt luften falla in djupt och avspänt i 2 s",
-    da: "2 s la luften falle afslappet og dybt ind",
+    da: "2 s lad luften strømme afslappet og dybt ind",
     no: "2 s la luften falle avspent og dypt inn",
     nl: "2 s de lucht ontspannen en diep laten invallen",
     el: "2 δευτ. άφησε τον αέρα να πέσει βαθιά και χαλαρά"
@@ -7390,7 +7390,7 @@ registerColocatedPhrases({
     tr: "Karnı gevşet — hava kendiliğinden dolsun",
     ar: "أرخِ جدار البطن — وسيتدفق الهواء تلقائياً",
     sv: "Släpp magen – luften strömmar in av sig själv",
-    da: "Slip magen – luften strømmer ind af sig selv",
+    da: "Slap af i maven – luften strømmer ind af sig selv",
     no: "Slipp magen – luften strømmer inn av seg selv",
     nl: "Laat je buik los – de lucht stroomt vanzelf binnen",
     el: "Άφησε την κοιλιά, ο αέρας μπαίνει μόνος του"
@@ -7525,7 +7525,7 @@ registerColocatedPhrases({
     tr: "Mükemmel! Serbestçe nefes almaya devam et",
     ar: "ممتاز! واصل التنفس بحرية",
     sv: "Utmärkt! Andas fritt vidare",
-    da: "Fremragende! Pust frit videre",
+    da: "Fremragende! Træk vejret frit igen",
     no: "Fremragende! Pust fritt videre",
     nl: "Uitstekend! Adem vrij verder",
     el: "Εξαιρετικά! Ανάσανε ελεύθερα"
@@ -7675,7 +7675,7 @@ registerColocatedPhrases({
     tr: "Sesinin bölge geçişinden (göğüs → kafa → göğüs) kesintisiz kaymasına izin ver — tizde ince ve hafif kal.",
     ar: "دع الصوت ينزلق بسلاسة عبر انتقال الطبقات (صدر ← رأس ← صدر) — وابقَ رشيقاً وخفيفاً في الأعلى.",
     sv: "Låt rösten glida steglöst genom registerövergången (bröst → huvud → bröst) – håll det smalt och lätt på höjden.",
-    da: "La stemmen glid trinløst gennem registerovergangen (bryst → hoved → bryst) – hold den slank og let på toppen.",
+    da: "Lad stemmen glide trinløst gennem registerovergangen (bryst → hoved → bryst) – hold den slank og let på toppen.",
     no: "La stemmen gli trinnløst gjennom registerovergangen (bryst → hode → bryst) – hold den slank og lett på toppen.",
     nl: "Laat je stem traploos door de registerovergang (borst → kop → borst) glijden – blijf bovenin slank en licht.",
     el: "Άφησε τη φωνή να γλιστρήσει συνεχόμενα μέσα από την αλλαγή περιοχής (στήθος → κεφαλή → στήθος). Ψηλά μένει λεπτή και ανάλαφρη."

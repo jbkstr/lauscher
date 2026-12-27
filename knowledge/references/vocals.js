@@ -414,7 +414,7 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>4. Sangerformanten (~3 000 Hz)</strong>
-          Ved at udvide nedre del af svælget samler skolerede klassiske sangere ekstra akustisk energi rundt 2,8–3,2 khz – præcis der et orkesters spekter falder – så én uforstærket operastemme bærer uanstrengt over 80 instrumenter!
+          Ved at udvide nedre del af svælget samler skolerede klassiske sangere ekstra akustisk energi rundt 2,8–3,2 kHz – præcis der et orkesters spekter falder – så én uforstærket operastemme bærer uanstrengt over 80 instrumenter!
         </div>
       </div>
 
@@ -429,12 +429,12 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Stemmefarver</span>
       </div>
       <h4>Stemmeregistre &amp; sangtekniker</h4>
-      <p>Afhængig af hvilke muskler i strubehovedet som jobber, og om hele stemmebåndsmassen svinger eller kun de tynde yderkanter, forvandler stemmen sig fuldstændig:</p>
+      <p>Afhængig af hvilke muskler i strubehovedet som arbejder, og om hele stemmebåndsmassen svinger eller kun de tynde yderkanter, forvandler stemmen sig fuldstændig:</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Bryststemme (modalt register, M1)</strong>
-          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfull, overtonerik klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
+          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfuld, overtonerik klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
         </div>
         <div class="physics-fact-item">
           <strong>Hovedstemme &amp; falset (M2)</strong>

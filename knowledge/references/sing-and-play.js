@@ -387,7 +387,7 @@ registerRenderers("singAndPlay", {
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>Sæt minst én hånd på autopilot</strong>
+          <strong>Sæt mindst én hånd på autopilot</strong>
           Hver gang stemme og hænder kolliderer, styrer hjernen begge aktivt endnu. Løsning: øv akkompagnementet (eller sanglinjen) til det går af sig selv, som at gå i en trappe.
         </div>
         <div class="physics-fact-item">
@@ -400,7 +400,7 @@ registerRenderers("singAndPlay", {
         </div>
         <div class="physics-fact-item">
           <strong>Én fælles indre puls</strong>
-          La en rolig tikkende fod eller en metronom være chefen – stemmen jager ikke hånden, og hånden venter ikke på stemmen; <em>begge</em> hægter sig på slaget.
+          Lad foden eller en metronom holde en rolig puls – stemmen jager ikke hånden, og hånden venter ikke på stemmen; <em>begge</em> hægter sig på slaget.
         </div>
       </div>
     </article>
@@ -410,16 +410,16 @@ registerRenderers("singAndPlay", {
         <span class="k-card-tag tag-sage">2. Effektiv øvning i 5 trin</span>
         <span class="k-ratio-chip">Fremgangsmåte</span>
       </div>
-      <h4>Den afprøvede 5-stegsmetoden for enhver sang</h4>
+      <h4>En metode i fem trin til alle sange</h4>
       <p>
         I stedet for altid at starte fra takt 1 og snuble over den samme overgang hver gang, deler du koordineringen kort op i fem målrettede trin:
       </p>
       <ul class="article-steps-list">
         <li>
-          <strong>1. Snakketesten (automatiser hænderne):</strong> Spil kun grooven eller akkordmønsteret i loop i 1–2 minutter, til du kan tælle højt til 20 eller småsnakke rolig samtidig. Hakker hånden mens du snakker, giv instrumentet 5 minutter alene først.
+          <strong>1. Snakketesten (automatiser hænderne):</strong> Spil kun groovet eller akkordmønsteret i loop i 1–2 minutter, til du kan tælle højt til 20 eller småsnakke rolig samtidig. Hakker hånden mens du snakker, giv instrumentet 5 minutter alene først.
         </li>
         <li>
-          <strong>2. Snak teksten i rytmen:</strong> Slå an akkorderne mens du <strong>sier teksten stramt i takt</strong> på én behagelig taletone. Når sangmelodien er borte, kender du straks hvilke stavelser som falder på slaget og hvilke som ligger imellem.
+          <strong>2. Snak teksten i rytmen:</strong> Slå an akkorderne mens du <strong>siger teksten stramt i takt</strong> på én behagelig taletone. Når sangmelodien er borte, kender du straks hvilke stavelser som falder på slaget og hvilke som ligger imellem.
         </li>
         <li>
           <strong>3. Marker fysiske ankerpunkter:</strong> Find nøjagtige mødepunkter: <em>»Bastommelfingeren rammer på ordet ‘nat’«</em> eller <em>»‘fri’ falder præcis på opslaget mellem 2 og 3.«</em> Hjernen koordinerer uanstrengt rundt konkrete anker!
@@ -444,7 +444,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Øvelse 1 – Snakke- &amp; tælletjek:</strong> Spil en blød fireakkordsprogression (<code>I – V – vi – IV</code>) med jævnt guitar- eller pianomønster mens du læser højt et afsnit eller tæller baglæns fra 20 til 1. Regel: grooven får ikke vakle en millimeter.
+          <strong>Øvelse 1 – Snakke- &amp; tælletjek:</strong> Spil en blød fireakkordsprogression (<code>I – V – vi – IV</code>) med jævnt guitar- eller pianomønster mens du læser højt et afsnit eller tæller baglæns fra 20 til 1. Regel: groovet får ikke vakle en millimeter.
         </li>
         <li>
           <strong>Øvelse 2 – Slag-1-anker:</strong> Spil hver akkord én gang på slag 1 (som holdt helnode) og syng hele verset over den åbn klangen. Sådan træner du frasering, åndedrætskontrol og bløde akkordskifter uden hastværk.

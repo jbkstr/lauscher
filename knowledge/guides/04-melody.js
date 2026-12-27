@@ -266,7 +266,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Do–Fa:</strong> Korte fraser fra det nedre tetrakord (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Niveau 2 – Sol–Do:</strong> Korte fraser fra det øvre område op til oktaven (<code>Sol, La, Ti, Do</code>).</li>
-        <li><strong>Niveau 3 – Hel toneart:</strong> Alle syv solfège-trinnene (<code>Do</code> til <code>Do</code>).</li>
+        <li><strong>Niveau 3 – Hel toneart:</strong> Alle syv solfège-trin (<code>Do</code> til <code>Do</code>).</li>
         <li><strong>Niveau 4 – Harmonisk mol:</strong> Molskalaen med forhøjet ledetone (<code>Ti</code>).</li>
         <li><strong>Niveau 5 og 6 – Lange fraser:</strong> Flere toner og treklangsspring, først i dur, så i harmonisk mol.</li>
         <li><strong>Toneart og omfang:</strong> Over niveaulisten vælger du <strong>c-dur / c-mol</strong> eller <strong>Tilfældige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen tælles separat for hver kombination. »Også øvet« nævner ved hvert niveau de andre kombinationer du allerede kan.</li>
@@ -279,7 +279,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
 
       <h3>Flerstemmig, jazz og sang</h3>
       <ul class="article-steps-list">
-        <li><strong>Høre ud stemmer:</strong> Flere stemmer klinger sammen. Vælg nodebilledet for den angivette stemme.</li>
+        <li><strong>Genkend stemmer:</strong> Flere stemmer klinger sammen. Vælg nodebilledet for den angivne stemme.</li>
         <li><strong>To lyttespørgsmål:</strong> Hør en frase og svar på begge spørgsmåler før du tjekker.</li>
         <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra genkending og udfylding til swingdiktat.</li>
         <li><strong>Synge efter én stemme:</strong> Hør flere stemmer og syng den søgte alene bagefter. Kun tonefølgen tæller.</li>

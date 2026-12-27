@@ -570,14 +570,14 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Lytning og hukommelse</span>
-        <h2>En evig løkke som hjernen din bygger selv</h2>
+        <h2>En evig løkke som din hjerne bygger selv</h2>
         <p class="article-lead">
           Du hører nogle få takter af en sang i forbifarten – og timer senere går præcis den linje stadig i ring i dit hoved. Inden musikpsykologi kaldes dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen simpelthen en <strong>ørehænger</strong>. At en melodi fester sig så godt, er ingen fejl i systemet, men samspillet mellem <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong>.
         </p>
 
         <h3>1. Gentagelse: hvorfor hjernen elsker mønstre</h3>
         <p>
-          En ørehænger er næsten aldrig en hel sang, men et kompakt uddrag – som regel et omkvæd eller et kort motiv på to til fire takter. Sådanne små byggeklodser får let plads i arbejdshukommelsen og kan spilles af om og om igen:
+          En ørehænger er næsten aldrig en hel sang, men et kompakt uddrag – som regel et omkvæd eller et kort motiv på to til fire takter. Sådanne små byggeklodser får let plads i arbejdshukommelsen og kan afspilles om og om igen:
         </p>
         <ul class="article-steps-list">
           <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
@@ -596,7 +596,7 @@ registerArticle({
 
         <h3>2. Forventning: dragsuget i en åben løkke</h3>
         <p>
-          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke minst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
+          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
         </p>
         <ul class="article-steps-list">
           <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>
@@ -617,7 +617,7 @@ registerArticle({
           Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
         </p>
         <p>
-          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankene vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
+          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
         </p>
 
         <div class="k-compare-grid">

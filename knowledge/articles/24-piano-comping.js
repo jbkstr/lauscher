@@ -1091,7 +1091,7 @@ registerArticle({
           <li><strong>Riffet alle kender igen</strong> ligger øverst i højre hånd.</li>
           <li><strong>Vokalen</strong> er ikke din at spille. Du giver den plads.</li>
         </ul>
-        <p>Lyt til omkvædet tre gange: én gang kun for bassen, én gang kun for trommene, og én gang for det du ville nynnet med på. Vælg derfra <strong>én baslinje, én rytme og ét genkendelig kendetegn</strong>. Du behøver sjældent mere.</p>
+        <p>Lyt til omkvædet tre gange: én gang kun for bassen, én gang kun for trommerne, og én gang for det du ville nynnet med på. Vælg derfra <strong>én baslinje, én rytme og ét genkendelig kendetegn</strong>. Du behøver sjældent mere.</p>
         <h3>2. Venstre hånd: bassen er på vej et sted</h3>
         <p>Sætter du kun grundtonen på slag 1, får du fire adskilte akkorder. I en sang spiller bassen en linje som binder dem sammen. Det findes tre måder at gøre det på:</p>
         <ul class="article-steps-list">
@@ -1125,7 +1125,7 @@ registerArticle({
           </div>
         </div>
         <h3>4. Begge hænder spiller én groove</h3>
-        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Men grooven opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
+        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Men groovet opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
         <p>Klap det på et bord først og si: »begge, tommel, top, begge, begge, tommel, top, tommel.« Gå først til tangenterne når det glider af sig selv.</p>
         <div class="article-highlight-box comping-example">
           <h4>Holdt eller i grooven?</h4>
@@ -1163,7 +1163,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Intro:</strong> riffet, eller kun toptonerne.</li>
           <li><strong>Vers:</strong> lange bastoner, få toner på toppen, god plads til teksten.</li>
-          <li><strong>Før omkvædet:</strong> grooven kommer ind og bliver stærkere. Eller du lægger ind ét slag stilhed.</li>
+          <li><strong>Før omkvædet:</strong> groovet kommer ind og bliver stærkere. Eller du lægger ind ét slag stilhed.</li>
           <li><strong>Omkvæd:</strong> oktaver i venstre hånd (enkelte bastoner hvis hånden er lille), fulde akkorder i højre, accenter på 2 og 4.</li>
           <li><strong>Sidste vers eller bro:</strong> næsten ingenting én gang til. Det får det sidste omkvæd til at løfte skikkelig.</li>
         </ul>
@@ -1179,7 +1179,7 @@ registerArticle({
         <p>Ikke alle lyder vugger i ottendedele. Behold baslinjen og akkordlægningen, og skift kun rytme. Sangene som nævnes her står for en spillemåde. Eksemplerne er små mønstre vi har laget selv.</p>
         <div class="article-highlight-box comping-example">
           <h4>Brudte sekstendedele</h4>
-          <p>Du hører en jævn rislen, som i »Someone Lige You« af Adele. Højre hånd veksler bund, top, midt, top over en lang bastone. Kun den første tone i hver gruppe på fire betones.</p>
+          <p>Du hører en jævn rislen, som i »Someone Like You« af Adele. Højre hånd veksler bund, top, midt, top over en lang bastone. Kun den første tone i hver gruppe på fire betones.</p>
           <div data-comping-figure="broken"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Brudte sekstendedele</span></button>
@@ -1187,7 +1187,7 @@ registerArticle({
         </div>
         <div class="article-highlight-box comping-example">
           <h4>Tre, tre, to</h4>
-          <p>Du hører et kredsende mønster som trækker mod pulsen, som i »Clocks« af Coldplay. Del otte ottendedele i 3 + 3 + 2 og beton toptonen hver gang. Foden fortsetter at trampe jævne fjerdedele.</p>
+          <p>Du hører et kredsende mønster som trækker mod pulsen, som i »Clocks« af Coldplay. Del otte ottendedele i 3 + 3 + 2 og beton toptonen hver gang. Foden fortsætter at trampe jævne fjerdedele.</p>
           <div data-comping-figure="tresillo"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Tre, tre, to</span></button>
@@ -1220,9 +1220,9 @@ registerArticle({
         <h3>Når du står fast</h3>
         <ul class="article-steps-list">
           <li><strong>Det bliver for meget på én gang:</strong> tag bort lag i denne rækkefølgen: fills, tidlige skifter, tommel. Bassen bliver stående.</li>
-          <li><strong>Grooven snubler i skiftet:</strong> øv kun overgangen – sidste slag i én takt og første slag i den næste.</li>
+          <li><strong>Groovet snubler i skiftet:</strong> øv kun overgangen – sidste slag i én takt og første slag i den næste.</li>
           <li><strong>Det lyder stift:</strong> tjek balancen i lydstyrke. Bassen og toptonerne bærer klangen, mens tommelen knapt skal høres.</li>
-          <li><strong>Det lyder grumsete:</strong> løft pedalen på hver nye bastone og tryk den ned lige efterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tætte treklange.</li>
+          <li><strong>Det lyder mudret:</strong> løft pedalen på hver nye bastone og tryk den ned lige efterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tætte treklange.</li>
           <li><strong>Alt falder fra hinanden når du synger:</strong> gå ét lag tilbage til begge fungerer sammen.</li>
           <li><strong>Ingen synger:</strong> spil melodien øverst i højre hånd, med én eller to akkordtoner under på slagene. Venstre hånd tager tonerne imellem.</li>
           <li><strong>Det lyder stadig fejl:</strong> stol mere på øret end på arket. Akkordark fra nettet udelader ofte bastoner og hurtige skifter.</li>

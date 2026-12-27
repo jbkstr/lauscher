@@ -2159,7 +2159,7 @@ registerColocatedStatic({
     ar: "التنفّس، تمارين الإحماء الصوتي، السلالم وتجانس الكورال",
     nl: "Adem, sirenes, inzingen, toonladders & koorklank",
     sv: "Andning, sirener, uppsjungning, skalor och körklang",
-    da: "Pust, sirener, opvarmning, skalaer og korklang",
+    da: "Åndedræt, sirener, opvarmning, skalaer og korklang",
     no: "Pust, sirener, oppvarming, skalaer og korklang",
     el: "Αναπνοή, σειρήνες, ζέσταμα, κλίμακες και χορωδιακό ηχόχρωμα"
   },
@@ -3417,7 +3417,7 @@ registerColocatedStatic({
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات للارتجال واستكشاف الأصوات والعزف بآلات المازج.",
     nl: "Vrij klavier en akkoordpads om uit te proberen, te improviseren en mee te spelen met je mixer-instrumenten.",
     sv: "Fri klaviatur och ackordplattor för att improvisera, utforska klanger och spela till dina mixerinstrument.",
-    da: "Frit klaviatur og akkordflader for at prøve ud, improvisere og spille efter med mixerinstrumenterne dine.",
+    da: "Prøv klaviaturet og akkordfelterne. Improvisér eller spil efter gehør med instrumenterne fra mixeren.",
     no: "Fritt klaviatur og akkordflater for å prøve ut, improvisere og spille etter med mikserinstrumentene dine.",
     el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών για δοκιμές, αυτοσχεδιασμό και παίξιμο με τα όργανα του μίκτη σου."
   },
@@ -3621,7 +3621,7 @@ registerColocatedStatic({
     ar: "اضغط لدمج الآلات أو التبديل بينها — يُسمع التغيير فورًا",
     nl: "Tik om te combineren of te wisselen — je hoort het direct",
     sv: "Tryck för att lägga till eller byta – hörs direkt",
-    da: "Tryk for at slå på eller blande – lyden gælder med det samme",
+    da: "Tryk for at slå til eller blande – lyden gælder med det samme",
     no: "Trykk for å slå på eller blande – lyden gjelder med én gang",
     el: "Πάτησε για συνδυασμό ή αλλαγή, ακούγεται αμέσως"
   },
@@ -5712,7 +5712,7 @@ registerColocatedStatic({
     ar: "اسم العرض للترحيب",
     nl: "Roepnaam voor de begroeting",
     sv: "Namn för hälsningen",
-    da: "Navn til hilsen",
+    da: "Hvad hedder du?",
     no: "Navn til hilsen",
     el: "Όνομα για τον χαιρετισμό"
   },
@@ -5729,7 +5729,7 @@ registerColocatedStatic({
     ar: "مثلًا: اسمك (اختياري)",
     nl: "bijv. Je naam (optioneel)",
     sv: "t.ex. ditt namn (valfritt)",
-    da: "f.eks. Dit navn (valgfrit)",
+    da: "Dit navn (valgfrit)",
     no: "f.eks. Ditt navn (valgfritt)",
     el: "π.χ. το όνομά σου (προαιρετικά)"
   },
@@ -7463,7 +7463,7 @@ registerColocatedStatic({
     ar: "وسادة الأساس المستمرّة",
     nl: "Grondtoon-pad",
     sv: "Grundtonsmatta",
-    da: "Grundtone-flade",
+    da: "Bordun",
     no: "Grunntone-flate",
     el: "Χαλί θεμέλιου"
   },
@@ -7480,7 +7480,7 @@ registerColocatedStatic({
     ar: "مستوى صوت وسادة الأساس",
     nl: "Volume grondtoon-pad",
     sv: "Volym för grundtonsmattan",
-    da: "Lydstyrke for grundtone-flade",
+    da: "Lydstyrke for bordun",
     no: "Volum for grunntone-flate",
     el: "Ένταση για το χαλί θεμέλιου"
   },
@@ -8415,7 +8415,7 @@ registerColocatedStatic({
     ar: "تبقى نبرة البيانو السابقة عند تغيير القاعة.",
     nl: "Je gekozen pianoklank blijft behouden, ook als je van ruimte wisselt.",
     sv: "Din tidigare pianoklang är oförändrad när du byter rum.",
-    da: "Den tidligere pianoklangen din beholdes også når du skifter rum.",
+    da: "Du beholder din klaverlyd, når du skifter rum.",
     no: "Den tidligere pianoklangen din beholdes også når du bytter rom.",
     el: "Ο προηγούμενος ήχος πιάνου μένει ίδιος, όταν αλλάζεις χώρο."
   },
@@ -9486,7 +9486,7 @@ registerColocatedStatic({
     ar: "أدِر اختصارات التدريب المفضلة لديك على الشاشة الرئيسية.",
     nl: "Beheer je oefenfavorieten voor de startpagina.",
     sv: "Hantera dina favoritgenvägar till övningar på startsidan.",
-    da: "Administrer øvningsfavoriterne dine for forsiden.",
+    da: "Vælg dine favoritøvelser til forsiden.",
     no: "Administrer øvingsfavorittene dine for startsiden.",
     el: "Διαχειρίσου τις αγαπημένες συντομεύσεις εξάσκησης για την αρχική."
   },
@@ -9707,7 +9707,7 @@ registerColocatedStatic({
     ar: "يعرض الراكون كملصق صغير على منصة التمرين. عند الإيقاف تبقى المنصة بسيطة.",
     nl: "Toont Lauschebär als kleine sticker op het oefenpodium. Uitgeschakeld blijft het podium helemaal rustig.",
     sv: "Visar tvättbjörnen som ett litet klistermärke på övningsscenen. Avstängt är scenen tom.",
-    da: "Viser Lauschebär som et lille klistermærke på øvningsscenen. Slået af forbliver scenen helt enkel.",
+    da: "Viser Lauschebär som et lille klistermærke på øvningsscenen. Slår du det fra, er scenen helt enkel.",
     no: "Viser Lauschebär som et lite klistremerke på øvingsscenen. Slått av forblir scenen helt enkel.",
     el: "Δείχνει το ρακούν ως μικρό αυτοκόλλητο στη σκηνή της άσκησης. Αν το κλείσεις, η σκηνή μένει λιτή."
   },
@@ -10064,7 +10064,7 @@ registerColocatedStatic({
     ar: "صمّم ما يصل إلى 3 سمات خاصة بك عبر منتقي الألوان R/G/B/A. تختارها – مثل كل السمات – من إعدادات التطبيق ضمن «المظهر والسمات».",
     nl: "Ontwerp tot 3 eigen kleurenthema's met de R/G/B/A-kleurenkiezer. Je kiest ze – net als elk thema – in de app-instellingen onder “Uiterlijk & thema”.",
     sv: "Skapa upp till 3 egna teman med färgväljaren R/G/B/A. Du väljer dem som alla andra teman i appinställningarna under ”Utseende och färgschema”.",
-    da: "Lag op til 3 egne farvetemaer med R/G/B/A-farvevælger. Du vælger dem – som alle temaer – i appindstillingerne under »Udseende og farvetema«.",
+    da: "Lav op til 3 egne farvetemaer med R/G/B/A-farvevælger. Du vælger dem – som alle temaer – i appindstillingerne under »Udseende og farvetema«.",
     no: "Lag opptil 3 egne fargetemaer med R/G/B/A-fargevelger. Du velger dem – som alle temaer – i appinnstillingene under «Utseende og fargetema».",
     el: "Φτιάξε έως 3 δικά σου θέματα με τον επιλογέα χρωμάτων R/G/B/A. Τα επιλέγεις, όπως κάθε θέμα, στις ρυθμίσεις της εφαρμογής στο «Εμφάνιση και θέματα»."
   },
@@ -11917,7 +11917,7 @@ registerColocatedStatic({
     ar: "أخطأت التخمين؟ لا بأس — قارن إجابتك بالحل الصحيح صوتياً على الفور، واضغط «لماذا؟» لقراءة شرح موجز.",
     nl: "Niet goed geraden? Geen probleem – vergelijk jouw antwoord en de juiste oplossing meteen op gehoor en tik op “Waarom?” voor een korte uitleg.",
     sv: "Gissade du fel? Ingen fara – jämför ditt svar och lösningen direkt i ljud och tryck på ”Varför?” för en kort förklaring.",
-    da: "Tippet du fejl? Ikke noget problem – du kan sammenligne dit svar og rigtigt løsning i lyd med det samme, og trykke på »Hvorfor?« for en kort forklaring.",
+    da: "Gættede du forkert? Lyt til dit svar og løsningen lige efter hinanden, og tryk på »Hvorfor?« for en kort forklaring.",
     no: "Tippet du feil? Ikke noe problem – du kan sammenligne svaret ditt og riktig løsning i lyd med én gang, og trykke på «Hvorfor?» for en kort forklaring.",
     el: "Έκανες λάθος; Κανένα πρόβλημα. Σύγκρινε αμέσως με το αυτί την απάντησή σου και τη λύση και πάτησε «Γιατί;» για μια σύντομη εξήγηση."
   },
@@ -12087,7 +12087,7 @@ registerColocatedStatic({
     ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
     nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
     sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
-    da: "Lauscher behøver ingen login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
+    da: "Lauscher kræver intet login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
     no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
     el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή."
   },
@@ -12529,7 +12529,7 @@ registerColocatedStatic({
     ar: "يتحقق من الأوكتاف الدقيق عند قراءة النوتة (أوقِفه مع لوحات المفاتيح الصغيرة).",
     nl: "Controleert bij noten lezen het exacte octaaf (zet uit bij kleine keyboards).",
     sv: "Kontrollerar rätt oktav vid notläsning (stäng av för små keyboard).",
-    da: "Tjekker præcis oktav ved nodelæsning (slå af for små keyboard).",
+    da: "Tjekker også oktaven ved nodelæsning. Slå dette fra, hvis du bruger et lille keyboard.",
     no: "Sjekker nøyaktig oktav ved notelesing (slå av for små keyboard).",
     el: "Ελέγχει την ακριβή οκτάβα στην ανάγνωση νοτών (κλείσ’ το για μικρά keyboard)."
   },
@@ -12648,7 +12648,7 @@ registerColocatedStatic({
     ar: "يحمي وضع المستكشف وإعادة الضبط",
     nl: "Beschermt ontdekmodus & reset",
     sv: "Skyddar upptäckarläge och återställning",
-    da: "Beskytter gå på opdagelse og nulstilling",
+    da: "Beskytter »Gå på opdagelse« og nulstilling",
     no: "Beskytter utforskermodus og tilbakestilling",
     el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά"
   },
@@ -13515,7 +13515,7 @@ registerColocatedStatic({
     ar: "يعمل الوضعان الفاتح والداكن كالمعتاد. لاختيار سمة أخرى، ارجع إلى الصفحة السابقة.",
     nl: "Licht en donker werken zoals gewoonlijk. Een ander kleurenschema kies je in het overzicht.",
     sv: "Ljust och mörkt fungerar som vanligt. För ett annat färgschema går du tillbaka till översikten.",
-    da: "Lys og mørk fungerer som almindelig. Du vælger et andet farveopsætning i oversikten.",
+    da: "Lyst og mørkt tema fungerer som sædvanligt. Du kan vælge et andet farvetema i oversigten.",
     no: "Lys og mørk fungerer som vanlig. Du velger et annet fargeoppsett i oversikten.",
     el: "Η φωτεινή και η σκοτεινή εμφάνιση λειτουργούν όπως πάντα. Για άλλα χρώματα, γύρισε στην επισκόπηση."
   },
@@ -13651,7 +13651,7 @@ registerColocatedStatic({
     ar: "لماذا؟ (مع الإجابة)",
     nl: "Waarom? (met antwoord)",
     sv: "Varför? (med lösning)",
-    da: "Hvorfor? (med løsning)",
+    da: "Hvorfor? (svar)",
     no: "Hvorfor? (med løsning)",
     el: "Γιατί; (με λύση)"
   },
@@ -13838,7 +13838,7 @@ registerColocatedStatic({
     ar: "المشاركة (الرابط ورمز QR): دع الطالب يمسح رمز QR أو أرسل الرابط — يفتح هذا التمرين بالضبط بجميع الإعدادات الحالية، دون حساب أو خادم.",
     nl: "Delen (link & QR-code): laat je leerling de QR-code scannen of stuur de link – die opent precies deze oefening met de huidige instellingen, helemaal zonder account of server.",
     sv: "Dela (länk och QR-kod): Låt din elev skanna QR-koden eller skicka länken. Den öppnar just den här övningen med alla aktuella inställningar, utan konto eller server.",
-    da: "Del (link og QR-kode): La eleven din skanne QR-koden eller send linket – den åbner præcis denne øvelse med aktuelle indstillinger, helt uden konto eller server.",
+    da: "Del (link og QR-kode): Lad din elev scanne QR-koden, eller send linket. Det åbner præcis denne øvelse med aktuelle indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): La eleven din skanne QR-koden eller send lenken – den åpner nøyaktig denne øvelsen med gjeldende innstillinger, helt uten konto eller server.",
     el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): ζήτησε να σαρωθεί ο κωδικός QR ή στείλε τον σύνδεσμο. Ανοίγει ακριβώς αυτή την άσκηση με όλες τις τωρινές ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
   },
@@ -13855,7 +13855,7 @@ registerColocatedStatic({
     ar: "المشاركة (الرابط ورمز QR): يمكن للآخرين مسح رمز QR أو فتح الرابط المباشر — سيبدأ التمرين بهذه الإعدادات نفسها تمامًا، دون حساب أو خادم.",
     nl: "Delen (link & QR-code): anderen kunnen de QR-code scannen of je directe link openen – de oefening start dan met precies deze instellingen, helemaal zonder account of server.",
     sv: "Dela (länk och QR-kod): Andra kan skanna QR-koden eller öppna din direktlänk. Övningen startar med exakt de här inställningarna, utan konto eller server.",
-    da: "Del (link og QR-kode): Andre kan skanne QR-koden eller åbn det direkte link din – øvelsen starter da med præcis disse indstillinger, helt uden konto eller server.",
+    da: "Del (link og QR-kode): Andre kan scanne QR-koden eller åbne dit direkte link – øvelsen starter da med præcis disse indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): Andre kan skanne QR-koden eller åpne direktelenken din – øvelsen starter da med nøyaktig disse innstillingene, helt uten konto eller server.",
     el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): άλλοι μπορούν να σαρώσουν τον κωδικό QR ή να ανοίξουν τον άμεσο σύνδεσμο. Η άσκηση ξεκινά ακριβώς με αυτές τις ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
   },
@@ -13957,7 +13957,7 @@ registerColocatedStatic({
     ar: "واجبك المنزلي",
     nl: "Jouw huiswerk",
     sv: "Din läxa",
-    da: "Lektien din",
+    da: "Din lektie",
     no: "Leksen din",
     el: "Η εργασία σου"
   },
@@ -14172,7 +14172,7 @@ registerColocatedStatic({
     es: "Pegar enlace",
     it: "Incolla link",
     nl: "Link plakken",
-    da: "Lim ind link",
+    da: "Indsæt link",
     no: "Lim inn lenke",
     pl: "Wklej link",
     uk: "Вставити посилання",
@@ -14206,7 +14206,7 @@ registerColocatedStatic({
     es: "¿Te han enviado un enlace de Lauscher? Cópialo y pégalo aquí. Funciona con ajustes compartidos, tareas y rutas de aprendizaje.",
     it: "Hai ricevuto un link di Lauscher? Copialo e incollalo qui. Funziona con impostazioni condivise, compiti e percorsi.",
     nl: "Heb je een Lauscher-link gekregen? Kopieer hem en plak hem hier. Dat werkt met gedeelde instellingen, huiswerk en leerpaden.",
-    da: "Har du fået en Lauscher-link? Kopier den og lim den ind her. Det fungerer med delte indstillinger, lektier og læringsforløb.",
+    da: "Har du fået et Lauscher-link? Kopiér det, og indsæt det her. Det fungerer med delte indstillinger, lektier og læringsforløb.",
     no: "Har du fått en Lauscher-lenke? Kopier den og lim den inn her. Det fungerer med delte innstillinger, lekser og læringsstier.",
     pl: "Masz link Lauschera? Skopiuj go i wklej tutaj. Działa to z udostępnionymi ustawieniami, zadaniami domowymi i ścieżkami nauki.",
     uk: "Маєш посилання Lauscher? Скопіюй його і встав сюди. Це працює з надісланими налаштуваннями, домашніми завданнями й навчальними шляхами.",
@@ -14274,7 +14274,7 @@ registerColocatedStatic({
     es: "Tu nombre, tu progreso y tus resultados se quedan como están.",
     it: "Il tuo nome, i tuoi progressi e i tuoi risultati restano come sono.",
     nl: "Je naam, voortgang en resultaten blijven zoals ze zijn.",
-    da: "Navnet dit, fremgangen og dine resultater forbliver som de er.",
+    da: "Dit navn, dine fremskridt og dine resultater forbliver som de er.",
     no: "Navnet ditt, fremgangen og resultatene dine forblir som de er.",
     pl: "Twoje imię, postępy i wyniki pozostaną bez zmian.",
     uk: "Твоє ім’я, прогрес і результати залишаться без змін.",
@@ -14308,7 +14308,7 @@ registerColocatedStatic({
     es: "¿Tienes Lauscher instalado como app? Entonces copia el enlace y pégalo allí: Ajustes → «Pegar enlace».",
     it: "Hai installato Lauscher come app? Allora copia il link e incollalo lì: Impostazioni → «Incolla link».",
     nl: "Heb je Lauscher als app geïnstalleerd? Kopieer dan de link en plak hem daar: Instellingen → ‘Link plakken’.",
-    da: "Har du installeret Lauscher som app? Kopier linket og lim den ind der: Indstillinger → »Lim ind link«.",
+    da: "Har du installeret Lauscher som app? Kopier linket og indsæt det der: Indstillinger → »Indsæt link«.",
     no: "Har du installert Lauscher som app? Kopier lenken og lim den inn der: Innstillinger → «Lim inn lenke».",
     pl: "Masz Lauschera zainstalowanego jako aplikację? Skopiuj link i wklej go tam: Ustawienia → „Wklej link”.",
     uk: "Lauscher установлено як застосунок? Тоді скопіюй посилання і встав його там: Налаштування → «Вставити посилання».",
@@ -14376,7 +14376,7 @@ registerColocatedStatic({
     es: "¿Te han enviado un enlace con ajustes?",
     it: "Hai ricevuto un link con impostazioni?",
     nl: "Link met instellingen gekregen?",
-    da: "Har du fået en link med indstillinger?",
+    da: "Har du fået et link med indstillinger?",
     no: "Har du fått en lenke med innstillinger?",
     pl: "Masz link z ustawieniami?",
     uk: "Маєш посилання з налаштуваннями?",
@@ -14961,7 +14961,7 @@ registerColocatedStatic({
     ar: "أيام تمرّنك – محفوظة على جهازك فقط، دون ضغط السلاسل.",
     nl: "Je oefendagen – lokaal op je apparaat, zonder reeksdruk.",
     sv: "Dina övningsdagar – sparas lokalt på din enhet, utan krav på obrutna sviter.",
-    da: "Øvedagene dine – gemt lokalt på din enhed, uden seriepres.",
+    da: "Dine øvedage – gemt lokalt på din enhed, uden seriepres.",
     no: "Øvingsdagene dine – lagret lokalt på enheten din, uten seriepress.",
     el: "Οι μέρες εξάσκησής σου, αποθηκευμένες τοπικά στη συσκευή, χωρίς πίεση για σερί."
   },
@@ -15250,7 +15250,7 @@ registerColocatedStatic({
     ar: "أسبوعك",
     nl: "Jouw week",
     sv: "Din vecka",
-    da: "Ugen din",
+    da: "Din uge",
     no: "Uken din",
     el: "Η εβδομάδα σου"
   },
@@ -15624,7 +15624,7 @@ registerColocatedStatic({
     ar: "هل تريد أن ترى في أي أيام تمرّنت وكم من الوقت؟ يمكن لـ Lauscher أن يحفظ لذلك إحصاءات تمرّنك على هذا الجهاز.",
     nl: "Wil je zien op welke dagen en hoe lang je hebt geoefend? Lauscher kan daarvoor je oefenstatistieken op dit apparaat opslaan.",
     sv: "Vill du se vilka dagar och hur länge du har övat? Då kan Lauscher spara din övningsstatistik på den här enheten.",
-    da: "Vil du se hvilke dage og hvor længe du har øvet? Lauscher kan gemme øvedin statistik på denne enhed.",
+    da: "Vil du se hvilke dage og hvor længe du har øvet? Lauscher kan gemme din øvestatistik på denne enhed.",
     no: "Vil du se hvilke dager og hvor lenge du har øvd? Lauscher kan lagre øvingsstatistikken din på denne enheten.",
     el: "Θέλεις να βλέπεις ποιες μέρες και πόση ώρα εξασκήθηκες; Για αυτό ο Lauscher μπορεί να αποθηκεύει τα στατιστικά εξάσκησής σου σε αυτή τη συσκευή."
   },
@@ -15675,7 +15675,7 @@ registerColocatedStatic({
     ar: "يبقى تقدّمك في التعلّم محفوظًا حتى من دون هذه الإحصاءات. يمكنك تغيير قرارك في أي وقت من الإعدادات.",
     nl: "Je leervoortgang blijft ook zonder deze statistieken bewaard. Je kunt je keuze op elk moment in de instellingen wijzigen.",
     sv: "Dina framsteg sparas även utan den här statistiken. Du kan ändra ditt beslut i inställningarna när som helst.",
-    da: "Læringsdine fremskridt beholdes også uden denne statistikken. Du kan skifte valget når som helst i indstillingerne.",
+    da: "Dine fremskridt gemmes også uden statistik. Du kan altid ændre dit valg i indstillingerne.",
     no: "Læringsfremgangen din beholdes også uten denne statistikken. Du kan endre valget når som helst i innstillingene.",
     el: "Η πρόοδός σου διατηρείται και χωρίς αυτά τα στατιστικά. Μπορείς να αλλάξεις την απόφασή σου όποτε θέλεις στις ρυθμίσεις."
   },
@@ -15709,7 +15709,7 @@ registerColocatedStatic({
     ar: "لم يعد Lauscher يحفظ أيام التمرّن ووقت التمرين إلا إذا أردت ذلك. إحصاءات التمرّن متوقفة حاليًا. يبقى تقدّمك في التعلّم محفوظًا في كل الأحوال، ويمكنك تغيير اختيارك في أي وقت من الإعدادات.",
     nl: "Lauscher bewaart oefendagen en oefentijd voortaan alleen nog als jij dat wilt. De oefenstatistieken staan nu uit. Je leervoortgang blijft hoe dan ook behouden en je kunt je keuze op elk moment in de instellingen aanpassen.",
     sv: "Lauscher sparar nu övningsdagar och övningstid bara om du vill det. Övningsstatistiken är just nu avstängd. Dina framsteg sparas oavsett, och du kan ändra ditt val i inställningarna när som helst.",
-    da: "Lauscher gemmer nu øvedage og øvetid kun hvis du ønsker det. Foreløbig er øvestatistikken slået fra. Læringsdine fremskridt beholdes uanset, og du kan når som helst skift dit valg i indstillingerne.",
+    da: "Lauscher gemmer kun øvedage og øvetid, hvis du ønsker det. Øvestatistik er slået fra indtil videre. Dine fremskridt gemmes under alle omstændigheder. Du kan altid ændre dit valg i indstillingerne.",
     no: "Lauscher lagrer nå øvingsdager og øvingstid bare hvis du ønsker det. Foreløpig er øvingsstatistikken slått av. Læringsfremgangen din beholdes uansett, og du kan når som helst endre valget ditt i innstillingene.",
     el: "Ο Lauscher αποθηκεύει πλέον μέρες και χρόνο εξάσκησης μόνο αν το θέλεις. Αυτή τη στιγμή τα στατιστικά εξάσκησης είναι κλειστά. Η πρόοδός σου διατηρείται έτσι κι αλλιώς και μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις στις ρυθμίσεις."
   },
@@ -15726,7 +15726,7 @@ registerColocatedStatic({
     ar: "تبقى إحصاءاتك السابقة محفوظة إلى أن تحذفها في الإعدادات.",
     nl: "Je eerdere statistieken blijven bewaard totdat je ze in de instellingen verwijdert.",
     sv: "Din tidigare statistik finns kvar tills du raderar den i inställningarna.",
-    da: "Den tidligere din statistik forbliver gemt til du sletter den i indstillingerne.",
+    da: "Din tidligere statistik forbliver gemt til du sletter den i indstillingerne.",
     no: "Den tidligere statistikken din forblir lagret til du sletter den i innstillingene.",
     el: "Τα παλιότερα στατιστικά σου μένουν αποθηκευμένα, μέχρι να τα διαγράψεις στις ρυθμίσεις."
   },
@@ -15743,7 +15743,7 @@ registerColocatedStatic({
     ar: "إبقاؤها متوقفة",
     nl: "Uitgeschakeld laten",
     sv: "Låt den vara av",
-    da: "La være slået fra",
+    da: "Lad være slået fra",
     no: "La være avslått",
     el: "Να μείνουν κλειστά"
   },
@@ -15794,7 +15794,7 @@ registerColocatedStatic({
     ar: "يُحفظ تقدّمك في التعلّم رغم ذلك. يمكنك تغيير هذا في الإعدادات.",
     nl: "Je leervoortgang wordt toch opgeslagen. Je kunt dit wijzigen in de instellingen.",
     sv: "Dina framsteg sparas ändå. Du kan ändra det i inställningarna.",
-    da: "Læringsdine fremskridt gemmes alligevel. Du kan skifte dette i indstillingerne.",
+    da: "Dine fremskridt gemmes stadig. Du kan ændre dit valg i indstillingerne.",
     no: "Læringsfremgangen din lagres likevel. Du kan endre dette i innstillingene.",
     el: "Η πρόοδός σου συνεχίζει να αποθηκεύεται. Μπορείς να το αλλάξεις στις ρυθμίσεις."
   },

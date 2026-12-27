@@ -247,7 +247,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoniske farver</span>
         <h2>Pophistoriens vakreste akkordskifte?</h2>
         <p class="article-lead">
-          Se for dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himmelen gyllen og vemodig et lille øjeblik før solen skifter gennem igen.
+          Se for dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himlen gylden og vemodig et lille øjeblik før solen skifter gennem igen.
         </p>
 
         <h3>Hvad sker i IV → iv → I?</h3>

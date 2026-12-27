@@ -398,7 +398,7 @@ registerArticle({
         <h3>Hvad giver hørelære dig helt konkret?</h3>
         <ul class="article-steps-list">
           <li><strong>Plukke melodier og lyder hurtigere på gehør:</strong> I stedet for at gætte én og én tone genkender du straks spring (<em>»Det er en ren kvint op!«</em>) og typiske akkordfølger (<em>»Det er I–V–vi–IV!«</em>).</li>
-          <li><strong>Spille friere, improvisere og komponere:</strong> Når du ved hvordan en subdominant, en ledetone eller en synkope føles, finder du træfsikkert næste rigtige klang når du jammer, skriver lyder eller jobber i DAW-en.</li>
+          <li><strong>Spille friere, improvisere og komponere:</strong> Når du ved hvordan en subdominant, en ledetone eller en synkope føles, finder du træfsikkert næste rigtige klang når du jammer, skriver lyder eller arbejder i DAW-en.</li>
           <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Dit øre mærker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den fælles pulsen ligger i et band.</li>
           <li><strong>Høre noder og akkordskemaer inde i dig:</strong> Et nodeark eller et akkordskema er ikke længere taus tekst – du hører i hovedet hvad som kommer før du slår an en eneste tone.</li>
         </ul>
@@ -407,7 +407,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Begyndere og nysgerrige (fra ca. 8 år)</h5>
-            <p>Du behøver hverken årevis med spilletimer eller at kunne læse noder flytende. Du lærer legende let gennem at lytte og sammenligne – og bygger ægte musikalsk forståelse fra første dag.</p>
+            <p>Du behøver hverken årevis med spilletimer eller at kunne læse noder flydende. Du lærer legende let ved at lytte og sammenligne – og bygger ægte musikalsk forståelse fra første dag.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Instrumentalister og sangere</h5>
@@ -438,7 +438,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Hellere ofte og kort end sjældent og længe:</strong> 5 til 10 fokuserede minutter fire dage i ugen slår altid én to timers maratonøvelse på søndag.</li>
           <li><strong>Vær aktivt med:</strong> Nyn tonen du leder efter stille for dig selv, tramp pulsen med foden, og sammenlign <strong>Dit valg</strong> med <strong>Facit</strong> efter en fejl.</li>
-          <li><strong>Nysgerrighed fremfor pres:</strong> Hver fejl lærer hjernen din lige meget som et træf – det er lige gennem direkte sammenligning øret lærer fine nuancer.</li>
+          <li><strong>Nysgerrighed fremfor pres:</strong> Hver fejl lærer din hjerne lige meget som et træf – det er lige gennem direkte sammenligning øret lærer fine nuancer.</li>
         </ul>
       </div>
     `,

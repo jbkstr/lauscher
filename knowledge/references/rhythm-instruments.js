@@ -79,7 +79,7 @@ registerRenderers("rhythmInstruments", {
     <div class="article-highlight-box" style="margin-bottom:0.2rem;">
       <h4>Hvordan percussion deler én groove (frekvensfordeling):</h4>
       <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
-        Hvert instrument tager sit eget klangområde så grooven forbliver stram: <strong>Kick</strong> i dybbasen, <strong>Lilletromme</strong> kraftfuldt i mellemtonen, <strong>Hi-hat &amp; shaker</strong> glitrende i diskanten.
+        Hvert instrument tager sit eget klangområde så groovet forbliver stram: <strong>Kick</strong> i dybbasen, <strong>Lilletromme</strong> kraftfuldt i mellemtonen, <strong>Hi-hat &amp; shaker</strong> glitrende i diskanten.
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
         <button class="btn-tool" data-play-rhythm="band-groove">▶ Bandgroove (Kick + Skarp + Hat + Shaker)</button>
@@ -90,7 +90,7 @@ registerRenderers("rhythmInstruments", {
   return ensembleCard + list.map(item => `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span clas="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
         <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
       </div>
       <h4>${item.name}</h4>
@@ -98,7 +98,7 @@ registerRenderers("rhythmInstruments", {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button clas="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>

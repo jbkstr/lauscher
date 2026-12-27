@@ -247,7 +247,7 @@ for (const lang of ["de", "en", ...langs]) {
   }
 }
 
-// 1. Check index.html data-i18n keys across all 14 languages
+// 1. Check index.html data-i18n keys across all 15 languages
 const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], da: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [], el: [] };
 for (const key of staticKeys) {
   const base = I18N_STATIC[key];

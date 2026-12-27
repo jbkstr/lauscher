@@ -2304,7 +2304,7 @@ function renderCustomThemeContrastReport(report) {
         fr: "Lauscher ajuste automatiquement les couleurs de texte trop peu contrastées pour qu’elles restent lisibles. Les surfaces gardent ta couleur.",
         es: "Lauscher ajusta automáticamente los colores de texto con poco contraste para que sigan siendo legibles. Las superficies conservan tu color.",
         it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.", nl: "Tekstkleuren met te weinig contrast past Lauscher automatisch aan, zodat teksten leesbaar blijven. Vlakken behouden jouw kleur.",
-        da: "Lauscher tilpasser automatisk tekstfarver med for lav kontrast så teksten forbliver læsbar. Flaterne beholder farven din.",
+        da: "Lauscher tilpasser automatisk tekstfarver med for lav kontrast så teksten forbliver læsbar. Felterne beholder den farve, du har valgt.",
         no: "Lauscher tilpasser automatisk tekstfarger med for lav kontrast slik at teksten forblir lesbar. Flatene beholder fargen din.",
         pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",

@@ -352,7 +352,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     da: `
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Læse:</strong> Nogle gange ser du et tegn og leder efter betydningen, andre gange er det omvendt. <strong>Hint</strong> giver dig et tip.</li>
+        <li><strong>1. Læse:</strong> Nogle gange ser du et tegn og leder efter betydningen, anden gange er det omvendt. <strong>Hint</strong> giver dig et tip.</li>
         <li><strong>2. Svare:</strong> Bagefter står navnet på tegnet på scenen, og du hører hvordan det lyder. På forhånd ville begge dele afsløret løsningen.</li>
         <li><strong>3. Fejl:</strong> Du får vide hvilket tegn dit valg hører til, og kan prøve én gang til. Begge kommer tilbage senere.</li>
       </ul>

@@ -223,7 +223,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>1. Kontekstkadence:</strong> Til at begynde med klinger en referencekadence i valgt tempo – i dur <code>I – vi – IV – V</code>, i mol <code>i – VI – iv – V</code> – så dit øre stiller sig trygt ind på tonearten.</li>
         <li><strong>2. Søgt enkelttone:</strong> Efter en tydelig pause hører du præcis ét trin fra det aktive toneområdet.</li>
         <li><strong>3. Svar på klaviaturet:</strong> Kun de aktive toner i den aktuelle øvelse har markering (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mol: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> eller valgfrit <em>trintal</em>), rammet ind af én kanttangent på hver side; inaktive tangenter er nedtonet.</li>
-        <li><strong>4. Tilbagemelding og opløsning:</strong> En fejl tangent markeres stille som fejl, så toneforestillingen din holder sig stabil. Ved den rigtige tangent lyser den op og spiller automatisk opløsningen tilbage til tonika (<code>Do–Fa</code> nedad, <code>Sol–Ti/Te</code> opad).</li>
+        <li><strong>4. Tilbagemelding og opløsning:</strong> En fejl tangent markeres stille som fejl, så din indre forestilling om tonen holder sig stabil. Ved den rigtige tangent lyser den op og spiller automatisk opløsningen tilbage til tonika (<code>Do–Fa</code> nedad, <code>Sol–Ti/Te</code> opad).</li>
       </ul>
 
       <h3>Syng trin</h3>
@@ -232,7 +232,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <h3>Dur, mol og egen toneart (niveauopbygning)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 og 2 – Skalahalvdeler (4 toner hver):</strong> Blød start med kun 4 aktive tangenter: først den nedre halvdelen <code>Do–Fa</code>, så den øvre halvdelen <code>Sol–Do</code> i fast grundtoneart (<code>c-dur</code> eller <code>c-mol</code>).</li>
-        <li><strong>Niveau 3 og 4 – Hel skala (1 oktav):</strong> Alle 7 trinnene i <code>c-dur</code> / <code>c-mol</code> (niveau 3) eller i en tilfældig valgt anden toneart for hele øvepasset (niveau 4).</li>
+        <li><strong>Niveau 3 og 4 – Hel skala (1 oktav):</strong> Alle 7 trin i <code>c-dur</code> / <code>c-mol</code> (niveau 3) eller i en tilfældig valgt anden toneart for hele øvepasset (niveau 4).</li>
         <li><strong>Niveau 5 og 6 – Flere oktaver:</strong> Måltonen hopper også til dybere eller højere oktaver – fast i <code>c-dur</code> / <code>c-mol</code> (niveau 5) eller i en fast tilfældig toneart (niveau 6).</li>
         <li><strong>Niveau 7 og 8 – Toneartsskifte:</strong> Efter hvert rigtigt svar skifter tonearten igen – først indenfor én oktav (niveau 7), så over flere oktaver (niveau 8).</li>
         <li><strong>Komplet i dur og mol:</strong> Alle niveauer står spejlvendt klare for både dur og naturlig mol.</li>

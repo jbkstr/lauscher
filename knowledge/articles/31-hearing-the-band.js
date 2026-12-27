@@ -291,11 +291,11 @@ registerArticle({
         <h2>Hvad nynner du bagefter?</h2>
         <p class="article-lead">Hør på bandet én gang. Når det bliver stille, nynner eller banker du det første du husker.</p>
         <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hele bandet</span><span class="demo-action">Afspil</span></button>
-        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller la mærke til de hurtige pianotoner eller dunkene fra stortrommen.</p>
+        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller lagde mærke til de hurtige pianotoner eller dunkene fra stortrommen.</p>
 
         <h3>Én stemme blandt mange</h3>
         <p>Tænk dig at du sidder sammen med venner rundt et fuldt bord. Alle snakker i munden på hinanden. Så hører du dit navn og kan pludselig følge samtalen i den anden enden af bordet.</p>
-        <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsetter du gerne at følge den.</p>
+        <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsætter du gerne at følge den.</p>
         <p>Hvordan finder du bassen? Giv øret noget at kende igen. Lauschebär ber resten af bandet tag en lille pause.</p>
 
         <div class="article-highlight-box">
@@ -305,7 +305,7 @@ registerArticle({
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
           <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunket og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Piano</strong> · La fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
+          <p><strong>Piano</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Afspil</span></button>
         </div>
 
@@ -315,7 +315,7 @@ registerArticle({
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Sammenlign de to sidste toner</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne enda et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den andre.</p>
+            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne endnu et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den andre.</p>
           </div>
         </details>
 

@@ -278,32 +278,32 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Kerneprincip</span>
-        <span class="k-ratio-chip">Relativ vs. parallel</span>
+        <span class="k-ratio-chip">To måder at lytte på</span>
       </div>
-      <h4>Hvad er egentlig kirketonearter (kirketonearter)?</h4>
+      <h4>Hvad er en kirketoneart?</h4>
       <p>
-        En <strong>kirketoneart</strong> opstår når du bruger præcis det samme toneforråd, men vælger en anden tone som hvilepunkt og <strong>hjem (tonika)</strong>. Holder du dig udelukkende til de hvide pianotangentene (tonerne i c-dur), giver hver starttone sit eget mønster af hel- og halvtoner: start på <code>D</code> for <em>dorisk</em>, <code>E</code> for <em>frygisk</em>, <code>F</code> for <em>lydisk</em>, <code>G</code> for <em>mixolydisk</em>, <code>A</code> for <em>æolisk</em> eller <code>H</code> for <em>lokrisk</em>.
+        Spil på klaverets hvide tangenter. Lad først C være den tone, melodien falder til ro på. Prøv derefter at lade D være <strong>grundtonen</strong>. Du bruger stadig de samme syv toner, men hel- og halvtonetrinnene ligger nu anderledes i forhold til grundtonen. Sådan kan du høre forskel på jonisk og dorisk.
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relativ (samme tangenter)</h5>
-          <p>Nyttig for oversigt på klaviaturet: »D-dorisk bruger præcis de samme tangenter som c-dur.« For øret kan det være svært i starten, fordi C hele tiden prøver at høres ud som hjemme.</p>
+          <h5>1. Samme toner, ny grundtone</h5>
+          <p>Spil d-dorisk på de hvide tangenter. Hold et dybt D som bordun, mens du spiller. Slut melodien på D. Prøv så det samme med C som grundtone.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Parallel (samme grundtone!)</h5>
-          <p><strong>Nøglen til hørelære:</strong> Spil alle 7 kirketonearter fra <code>C</code>! Da afslører én karaktertone stemningen med det samme (f.eks. <code>C → Fis</code> = lydisk, <code>C → B</code> = mixolydisk).</p>
+          <h5>2. Samme grundtone, nye toner</h5>
+          <p>Spil alle syv kirketonearter fra <code>C</code>. Sammenlign først med c-dur. I lydisk hører du <code>Fis</code> i stedet for F. I mixolydisk hører du <code>B</code> i stedet for H.</p>
         </div>
       </div>
     </article>
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">Det modale lyshedsspektret</span>
+        <span class="k-card-tag tag-sage">Fra lydisk til lokrisk</span>
         <span class="k-ratio-chip">Lys → Mørk</span>
       </div>
       <h4>Sorteret efter lyshed (langs kvintcirklen)</h4>
       <p>
-        Ordner du de 7 kirketonearter fra lysest til mørkest i stedet for trin 1–7, synker bogstaveligt talt <strong>én enkelt tone én halvtone ned</strong> på hvert trin – præcis langs kvintcirklen:
+        Spil de syv kirketonearter med samme grundtone i rækkefølgen nedenfor. Hver gang du går videre til den næste, sænker du <strong>én tone en halvtone</strong>. Lyt efter, hvordan klangen gradvist bliver mørkere.
       </p>
       <div class="mode-spectrum-strip">
         <span class="mode-spec-chip is-bright">1. Lydisk (♯4)</span>
@@ -317,17 +317,17 @@ registerRenderers("modes", {
     </article>
 
     <div class="k-filter-row" aria-label="Filtrer kirketonearter">
-      <button clas="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_DA.length})</button>
-      <button clas="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamilien (3)</button>
-      <button clas="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Molfamilien (4)</button>
-      <button clas="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Molvarianter (2)</button>
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA_DA.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durfamilien (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Molfamilien (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Molvarianter (2)</button>
     </div>
 
     <div class="knowledge-list">
       ${list.map(m => `
         <article class="knowledge-card">
           <div class="k-card-top-row">
-            <span clas="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
             <span class="k-ratio-chip">${m.formula}</span>
           </div>
           <h4>${m.name} (eksempel på ${m.rootLabel})</h4>
@@ -337,8 +337,8 @@ registerRenderers("modes", {
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">
-            <button clas="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
-            <button clas="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordfølge: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordfølge: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}

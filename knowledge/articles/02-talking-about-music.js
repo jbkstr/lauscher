@@ -1086,11 +1086,11 @@ registerArticle({
         </p>
 
         <p>
-          Mange tier om musik fordi de tror man må kunne noder, fagudtryk eller navn på instrumenter for at få lov til at delta i samtalen. Det stemmer ikke. I hverdagen – når man lytter sammen, efter en koncert, i undervisning eller på øvning – handler det sjældent om det tekniske <strong>hvorfor</strong>. Det afgørende er <strong>hvad</strong>: Hvad kender du? Hvad lægger du mærke til? Hvordan forandrer klangen sig for dig gennem stykket?
+          Mange tier om musik fordi de tror man må kunne noder, fagudtryk eller navn på instrumenter for at kunne deltage i samtalen. Det stemmer ikke. I hverdagen – når man lytter sammen, efter en koncert, i undervisning eller på øvning – handler det sjældent om det tekniske <strong>hvorfor</strong>. Det afgørende er <strong>hvad</strong>: Hvad kender du? Hvad lægger du mærke til? Hvordan forandrer klangen sig for dig gennem stykket?
         </p>
 
         <div class="k-song-ref">
-          <strong>Vigtig point:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbejdsdagen først og fremst gennem <em>følelser, billeder og kropslige oplevelser</em>. En sætning som <em>»I starten føles det som tæt tåge, og midtvejs åbner himmelen sig pludselig«</em> sier ofte meget mere musikalsk end tørre fagudtryk.
+          <strong>Vigtig point:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbejdsdagen først og fremst gennem <em>følelser, billeder og kropslige oplevelser</em>. En sætning som <em>»I starten føles det som tæt tåge, og midtvejs åbner himlen sig pludselig«</em> siger ofte meget mere musikalsk end tørre fagudtryk.
         </div>
 
         <h3>1. Den vigtigste grundreglen: Fra dom til oplevelse</h3>
@@ -1119,11 +1119,11 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>C. Farve, varme og overflade</h5>
-            <p>Tænk dig at du kunne tag på eller se klangen: Er den <em>varm, gyllen, fløjlsblød, mat, jordnær, røgfyldt, blød</em> – eller mere <em>kølig, sølvagtig, glasklar, lys, skarp, kantede, kornet, ru, metallisk</em>? Tyngde hjælper også: <em>tung som bly</em> mod <em>fjerlet</em>.</p>
+            <p>Tænk dig at du kunne tag på eller se klangen: Er den <em>varm, gylden, fløjlsblød, mat, jordnær, røgfyldt, blød</em> – eller mere <em>kølig, sølvagtig, glasklar, lys, skarp, kantede, kornet, ru, metallisk</em>? Tyngde hjælper også: <em>tung som bly</em> mod <em>fjerlet</em>.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>D. Bevægelse og kropslig driv</h5>
-            <p>Hvad gør kroppen din (eller hvad får den lyst til at gøre)? Ord fulde af liv: <em>fremoverdrivende, spændstig, slæbende, marcherende, snublende, svajende, kredsende, forpustet, tilbagelænet, nølende</em>. Spørg dig selv: <em>Trækker musikken mig med – eller holder den mig igen?</em></p>
+            <p>Hvad gør din krop (eller hvad får den lyst til at gøre)? Ord fulde af liv: <em>fremoverdrivende, spændstig, slæbende, marcherende, snublende, svajende, kredsende, forpustet, tilbagelænet, nølende</em>. Spørg dig selv: <em>Trækker musikken mig med – eller holder den mig igen?</em></p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>E. Spænding, pust og forløb</h5>
@@ -1184,7 +1184,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>4. Oversetteren: Fra »ligesom…« til klare sætninger</h3>
+        <h3>4. Oversætteren: Fra »ligesom…« til klare sætninger</h3>
         <p>
           Ofte skal det kun et lille skub til for at gøre en vag magefølelse om til en rammende sætning. Disse seks hverdags­eksemplerne viser hvor enkelt det er:
         </p>
@@ -1231,8 +1231,8 @@ registerArticle({
         <h3>5. Tip til forskellige situationer</h3>
         <ul class="article-steps-list">
           <li><strong>Efter en koncert eller når du lytter med venner:</strong> Skift <em>»Kunne du lide det?«</em> med spørgsmål som <em>»Hvilket øjeblik husker du bedst?«</em>, <em>»Hvilken tid på døgnet eller filmscene passer til dette?«</em> eller <em>»Hvor fanget musikken dig – og hvor mistet du tråden?«</em></li>
-          <li><strong>I kor, band eller spilletimer:</strong> Spejl det som allerede fungerer før du ønsker dig en ændring (<em>»Versene lyder allerede nydelig vart og tilbagetrukket – i sidste del ønsker jeg mig enda mere glød og løft«</em>). Og når du selv lærer eller synger: Våg at si <em>»Der føles det trangt/tungt/jagende for mig«</em> – præcis sådanne ærlige indtryk kan lærere omsætte direkte til god hjælp!</li>
-          <li><strong>Når to mennesker hører helt forskelige ting:</strong> Det som lyder <em>trøstende</em> for dig, kan opleves som <em>vemodig</em> eller kølig for en anden. I musik findes det ikke noget rigtigt eller galt ved følelser – egne minder, kultur og dagsform lytter altid med. Det er lige forskellene som gør samtalen spændende.</li>
+          <li><strong>I kor, band eller spilletimer:</strong> Spejl det som allerede fungerer før du ønsker dig en ændring (<em>»Versene lyder allerede nydelig vart og tilbagetrukket – i sidste del ønsker jeg mig endnu mere glød og løft«</em>). Og når du selv lærer eller synger: Våg at si <em>»Der føles det trangt/tungt/jagende for mig«</em> – præcis sådanne ærlige indtryk kan lærere omsætte direkte til god hjælp!</li>
+          <li><strong>Når to mennesker hører helt forskellige ting:</strong> Det som lyder <em>trøstende</em> for dig, kan opleves som <em>vemodig</em> eller kølig for en anden. I musik findes det ikke noget rigtigt eller galt ved følelser – egne minder, kultur og dagsform lytter altid med. Det er lige forskellene som gør samtalen spændende.</li>
         </ul>
 
         <div class="article-highlight-box">

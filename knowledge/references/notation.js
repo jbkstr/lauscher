@@ -686,9 +686,9 @@ registerRenderers("notation", {
         <span class="k-card-tag tag-peach">1. 5-linjers nodesystem</span>
         <span class="k-ratio-chip">Linjer &amp; mellemrum</span>
       </div>
-      <h4>Hvordan tonehøjde &amp; tid festes på papiret</h4>
+      <h4>Sådan læser du tonehøjde og rytme</h4>
       <p>
-        Standardnotation fungerer som en musikalsk graf: den <strong>lodrette aksen</strong> viser tonehøjden (højere på siden = højere frekvens, lavere = dybere tone), mens den <strong>vandrette aksen</strong> går gennem tiden fra venstre mod højre.
+        Læs noderne <strong>fra venstre mod højre</strong>. Jo højere en node står i nodesystemet, desto lysere er tonen. Nodens form fortæller dig, hvor længe tonen varer i forhold til de andre toner.
       </p>
       <ul class="k-physics-list">
         <li><strong>Tæl altid nedenfra og op:</strong> Hvert nodesystem har <strong>5 linjer</strong> (linje 1 nederst til linje 5 øverst) med <strong>4 mellemrum</strong> imellem.</li>
@@ -726,7 +726,7 @@ registerRenderers("notation", {
         <div class="notation-knowledge-card">
           ${octaveTrebleSvg}
           <h5>G-nøgle: C4, C5, C6</h5>
-          <p>G-nøglen fortsetter videre: <code>C4</code> på 1. hjælpelinje under, <code>C5</code> i 3. mellemrum og <code>C6</code> på 2. hjælpelinje over.</p>
+          <p>G-nøglen fortsætter videre: <code>C4</code> på 1. hjælpelinje under, <code>C5</code> i 3. mellemrum og <code>C6</code> på 2. hjælpelinje over.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
             <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
@@ -736,7 +736,7 @@ registerRenderers("notation", {
       </div>
       <p><strong>Alle oktaverne på pianoet samlet:</strong></p>
       <ul class="k-physics-list">
-        <li><strong>Oktav 0</strong> (subkontra, <code>C₂ – H₂</code>): kun de tre dybeste pianotangentene, fra <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Oktav 0</strong> (subkontra, <code>C₂ – H₂</code>): kun de tre dybeste klavertangenter, fra <code>A0</code> (27,5 Hz).</li>
         <li><strong>Oktav 1</strong> (kontra, <code>C₁ – H₁</code>): de dybeste bastoner, f.eks. dybe <code>E1</code> på kontrabas og elbas (41 Hz).</li>
         <li><strong>Oktav 2</strong> (stor, <code>C – H</code>): f.eks. C-strengen på cello og dybe <code>E2</code> på guitar.</li>
         <li><strong>Oktav 3</strong> (lille, <code>c – h</code>): kerneområdet for mandsstemmer; laveste tone på violin er <code>G3</code>.</li>
@@ -765,14 +765,14 @@ registerRenderers("notation", {
           ${trebleAnchorSvg}
           <h5>G-nøgle (G-nøgle)</h5>
           <p>Midtspiralen slynger sig rundt <strong>2. linje nedenfra = g' (G4)</strong>. Standard for sang (sopran/alt), violin, fløjte, trompet, guitar og højre hånd på piano.</p>
-          <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>E4 – G4 – H4 – D5 – F5</em> (»En God Hund Drikker Friskt«); mellemrum danner <em>F4 – A4 – C5 – E5</em> (»FACE«).</p>
+          <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>E4 – G4 – H4 – D5 – F5</em> (»En Glad Hund Danser Foxtrot«); mellemrum danner <em>F4 – A4 – C5 – E5</em> (»FACE«).</p>
           <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hør ankertone G4</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>F-nøgle (F-nøgle)</h5>
           <p>De to prikker rammer ind <strong>4. linje nedenfra = f (F3)</strong>. Uundværlig for venstre hånd på piano, cello, kontrabas, elbas, trombone, fagot og dybe stemmer.</p>
-          <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>G2 – H2 – D3 – F3 – A3</em> (»Gode Hunde Danser For Alle«); mellemrum <em>A2 – C3 – E3 – G3</em> (»Alle Cellister Elsker Grød«).</p>
+          <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>G2 – H2 – D3 – F3 – A3</em> (»Glade Hunde Danser For Alle«); mellemrum <em>A2 – C3 – E3 – G3</em> (»Alle Cellister Elsker Grød«).</p>
           <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hør ankertone F3</button>
         </div>
         <div class="notation-knowledge-card">

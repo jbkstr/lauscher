@@ -388,7 +388,7 @@ registerArticle({
         <p class="article-lead">Fløjten og pianoet stopper lige før slutningen. Nyn den tone du synes stykket kan slutte på. Snart kan du sette navn på den.</p>
 
         <div class="article-highlight-box">
-          <h3>Sammenlign tonen din</h3>
+          <h3>Sammenlign din tone</h3>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi uden slut</button>
           </div>
@@ -417,7 +417,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h3>Prøv igen uden hint</h3>
-          <p>Fløjten begynder på E. Hvor vil du lande? Nyn sluttonen din og find den på et instrument. Lyt til den første pianoakkord igen. Høres den ud som dur eller mol?</p>
+          <p>Fløjten begynder på E. Hvor vil du lande? Nyn din sluttone og find den på et instrument. Lyt til den første pianoakkord igen. Høres den ud som dur eller mol?</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andre melodi</button>
           </div>

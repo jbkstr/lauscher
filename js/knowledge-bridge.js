@@ -540,7 +540,7 @@ function getTrainEarCtaHtml(target) {
   const { category: categoryKey, sectionId } = resolved;
   if (!isTrainEarTargetAvailable(categoryKey, sectionId) || typeof getCategoryTitle !== "function") return "";
   const heading = tr("Jetzt im Gehör trainieren", "Now train your ear", {
-    fr: "Entraîne maintenant ton oreille", es: "Ahora entrena tu oído", it: "Ora allena l’orecchio", nl: "Train nu je gehoor", da: "Tren gehøret nu", no: "Tren gehøret nå",
+    fr: "Entraîne maintenant ton oreille", es: "Ahora entrena tu oído", it: "Ora allena l’orecchio", nl: "Train nu je gehoor", da: "Træn gehøret nu", no: "Tren gehøret nå",
     pl: "Teraz trenuj słuch", tr: "Şimdi kulağını çalıştır", uk: "Тепер потренуй слух",
     ur: "اب اپنے کان کی تربیت کریں", ar: "درّب أذنك الآن", sv: "Träna nu på gehör", el: "Εξάσκησέ το τώρα με το αυτί"
   });

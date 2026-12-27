@@ -380,7 +380,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         "es": "Amplia, noble y redonda con ataque suave: brilla como un halo dorado entre la madera y el metal.",
         "it": "Ampio, nobile e rotondo, con un attacco soffice: splende come un ponte dorato tra legni e ottoni.",
         "nl": "Ruim, nobel en rond met een zachte aanzet – glanst als goud tussen de hout- en koperblazers.",
-        "da": "Vid, edel og rund med blød indsvingning – virker som en gyllen glans mellem tre- og messingblæsere.",
+        "da": "Vid, edel og rund med blød indsvingning – virker som en gylden glans mellem tre- og messingblæsere.",
         "no": "Vid, edel og rund med myk innsvinging – virker som en gyllen glans mellom tre- og messingblåsere.",
         "pl": "Szeroka, szlachetna i okrągła z miękkim początkiem dźwięku — lśni jak złoty pomost między drewnem a blachą.",
         "tr": "Yumuşak başlangıçlı, geniş, asil ve yuvarlak — tahta ve bakır üflemeliler arasında altın bir parıltı gibi durur.",

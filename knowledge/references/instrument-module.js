@@ -125,7 +125,7 @@ registerRenderers("instrumentModule", {
   const introCard = mod.intro ? `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span clas="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
         <span class="k-ratio-chip">${mod.intro.chip}</span>
       </div>
       <h4>${mod.intro.heading}</h4>
@@ -136,7 +136,7 @@ registerRenderers("instrumentModule", {
   const itemCards = (mod.items || []).map(item => `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span clas="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
         <span class="k-ratio-chip">${item.role.split(" &")[0]}</span>
       </div>
       <h4>${item.name}</h4>
@@ -149,7 +149,7 @@ registerRenderers("instrumentModule", {
       ${item.demos?.length ? `
         <div class="k-btn-row">
           ${item.demos.map(d => `
-            <button clas="btn-tool" data-play-inst="true" data-style="${d.style}" data-nodes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
           `).join("")}
         </div>
       ` : ""}

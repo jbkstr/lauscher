@@ -542,7 +542,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Grebet dit kan også være anderledes</h3>
+        <h3>Dit greb kan også være anderledes</h3>
         <p>Den samme tone findes ofte flere steder. Tager nogle et andet greb i en video end det som står i taben, kan begge alligevel ha lige. Det afgørende er hvad du hører.</p>
 
         <div class="article-highlight-box">

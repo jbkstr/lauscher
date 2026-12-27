@@ -856,12 +856,12 @@ registerArticle({
 
         <h3>3. Kontekstens magi: Hvordan en akkord forvandler friktion til glans</h3>
         <p>
-          Om en tone virker skarp eller fortryllende afgøres ikke kun af fysik, men også af det musikalske hukommelsen dit og støttetone­ne rundt. Spil to toner isoleret – og hør derefter præcis det samme interval indsat i en fuld akkord:
+          Om en tone virker skarp eller fortryllende afgøres ikke kun af fysik, men også af din musikalske hukommelse og støttetone­ne rundt. Spil to toner isoleret – og hør derefter præcis det samme interval indsat i en fuld akkord:
         </p>
 
         <div class="article-highlight-box">
           <h4>Eksperiment: Den store septim C + H (15 : 8)</h4>
-          <p>Spillet alene skærer <strong>C4 + H4</strong> spidst i øret. Lægger man derimod E4 og G4 imellem (<strong>Cmaj7</strong>), hører hjernen en varm, helhedsorienteret akkord – skarpheden forvandles til gyllen jazzglans!</p>
+          <p>Spillet alene skærer <strong>C4 + H4</strong> spidst i øret. Lægger man derimod E4 og G4 imellem (<strong>Cmaj7</strong>), hører hjernen en varm, helhedsorienteret akkord – skarpheden forvandles til gylden jazzglans!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Isoleret: C4 + H4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ I kontekst: Cmaj7 (C–E–G–H)</button>

@@ -258,19 +258,19 @@ registerArticle({
     da: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Høre frekvenser</span>
-        <h2>Et kart fra 20 Hz til 20 khz</h2>
+        <h2>Et kart fra 20 Hz til 20 kHz</h2>
         <p class="article-lead">
-          I studio sier næsten ingen: »Tilføj 3 db ved 2,5 khz, er du venlig.« I stedet hører du: »Guitaren behøver mere bid«, »Mixet er grumsete« eller »Giv vokalen lidt luft«. Bag disse billeder ligger ganske præcise frekvensområder. Når du først kender dem, bliver mixetips straks forståelige – og du placerer båndene hurtigere i produktionsøvelserne.
+          I studio siger næsten ingen: »Tilføj 3 dB ved 2,5 kHz, er du venlig.« I stedet hører du: »Guitaren behøver mere bid«, »Mixet er mudret« eller »Giv vokalen lidt luft«. Bag disse billeder ligger ganske præcise frekvensområder. Når du først kender dem, bliver mixetips straks forståelige – og du placerer båndene hurtigere i produktionsøvelserne.
         </p>
 
         <p>
-          Ørerne vores hører groft sæt fra 20 Hz til 20 khz, og den øvre grænse synker med alderen. Fordi vi opfatter tonehøjde i forhold og ikke lineært, er hver dobling af frekvensen én oktav: 63 → 125 → 250 → 500 Hz er lige store trin for øret, selv om tallene gør stadig større hop.
+          Ørerne vores hører groft sæt fra 20 Hz til 20 kHz, og den øvre grænse synker med alderen. Fordi vi opfatter tonehøjde i forhold og ikke lineært, er hver dobling af frekvensen én oktav: 63 → 125 → 250 → 500 Hz er lige store trin for øret, selv om tallene gør stadig større hop.
         </p>
 
         <div class="article-highlight-box">
           <h4>Lyttetjek: én tur lige gennem spekteret</h4>
-          <p>En sinustone stiger i oktaver fra 63 Hz til 12 khz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusglidning 63 Hz → 12 khz</button>
+          <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusglidning 63 Hz → 12 kHz</button>
         </div>
 
         <h3>Båndene og kælenavnene deres</h3>
@@ -284,7 +284,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Lav mellemtone: varme eller grums</h5>
-            <p>Næsten alle instrumenter har energi her, så området hober sig hurtigt op. Lidt lyder varmt og fyldig, for meget lyder grumsete eller boksagtig. Her dæmpes det oftest i en mix.</p>
+            <p>Næsten alle instrumenter har energi her, så området hober sig hurtigt op. Lidt lyder varmt og fyldig, for meget lyder mudret eller boksagtig. Her dæmpes det oftest i en mix.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
           </div>
           <div class="k-compare-box is-lilac">
@@ -299,7 +299,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Diskant: glans &amp; luft</h5>
-            <p>Rundt 6–8 khz ligger S-lyder og bækkener (for meget: skarpt og hvislende), og over det ligger glansen og »luften« som gør at en mix lyder åben og rik.</p>
+            <p>Rundt 6–8 kHz ligger S-lyder og bækkener (for meget: skarpt og hvislende), og over det ligger glansen og »luften« som gør at en mix lyder åben og rik.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>

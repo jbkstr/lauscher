@@ -285,7 +285,7 @@ registerArticle({
     da: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Huskeregler</span>
-        <h2>Mærk igen intervaller straks på kendte sangåpninger</h2>
+        <h2>Genkend intervaller straks på kendte sangåpninger</h2>
         <p class="article-lead">
           Den raskeste mentale genvejen for at genkende ethvert tonespring er at forbind det til de to første toner i en uforglemmelig melodi. Her er snydesedlen din for opadgående intervaller:
         </p>
