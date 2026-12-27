@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
+
 **Fixed**
 - In the "Why? (with answer)" window, long labels on the button that leads to Knowledge now wrap onto two lines instead of running past its edge, for example in Norwegian, Swedish and Ukrainian. In Ukrainian, the arrow in "Neutral → Boosted" no longer sits on a line of its own, and a sentence about half cadences in Dutch now breaks in the right place.
 

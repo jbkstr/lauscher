@@ -3307,6 +3307,40 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Waarom komen mijn fouten steeds terug? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Waarom klinkt majeur soms verdrietig?","subtitle":"Vier akkoorden, drie versies. Wat doen tempo en melodie met de sfeer?","tag":"Majeur en gevoel","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Luisterproef</span>
+        <h2>Weerzien of afscheid?</h2>
+        <p class="article-lead">Twee mensen zwaaien naar elkaar op het perron. Komt de trein aan of vertrekt hij? Luister naar beide versies. Welke past volgens jou bij welk tafereel?</p>
+
+        <div class="article-highlight-box">
+          <h3>Wat verandert er de tweede keer?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Vlot</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Langzaam</button>
+          </div>
+        </div>
+
+        <p>In beide versies hoor je <strong>C majeur, F majeur, G majeur en weer C majeur</strong>. Zelfs de hoogste tonen gaan precies zo omhoog. Maar in B duurt het tweeënhalf keer zo lang voor het volgende akkoord klinkt. Zing de hoogste toon van elk akkoord mee. Voel je bij het derde akkoord hoe lang je op de laatste toon wacht?</p>
+
+        <h3>Wat zegt het woord ‘majeur’?</h3>
+        <p>Speel C, E en G tegelijk en je hoort de drieklank van C majeur. De E ligt een grote terts boven de C. Daaraan herken je hier majeur. Of je de muziek vrolijk, rustig of weemoedig vindt, hangt ook af van <strong>hoe de tonen bewegen</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Volg nu de hoogste toon</h3>
+          <p>Vergelijk B en C. Ze zijn allebei even langzaam. Neurie eerst de ene lijn mee en dan de andere.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Stijgend</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Dalend</button>
+          </div>
+        </div>
+
+        <p>In B stijgt de bovenstem stap voor stap naar de grondtoon <strong>(G – A – B – C)</strong>. In C daalt de bovenstem <strong>(C – A – G – E)</strong>. Alle andere stemmen blijven gelijk. De dalende lijn kan als een zucht klinken. Misschien hoor je er ook opluchting in.</p>
+        <p>Probeer het met je eigen stem. Zeg twee keer ‘Tot gauw’, eerst snel met je stem omhoog en dan langzaam met je stem omlaag. De tweede keer klinkt er misschien al wat verdriet in door. Zulke vertrouwde bewegingen uit de spreektaal hoor je ook in een melodie.</p>
+        <h3>Terug op het perron</h3>
+        <p>Speel C nog eens af en stel je voor dat degene op wie je wacht eindelijk uitstapt. Luister dan naar dezelfde versie terwijl je de trein in gedachten ziet wegrijden. Voelt het anders? Ook het verhaal in je hoofd bepaalt wat je voelt.</p>
+        <p><strong>De volgende keer dat je een liedje hoort,</strong> beschrijf je eerst de sfeer. Let dan op het tempo en zing de melodie mee. Ga pas daarna na of het slotakkoord majeur of mineur is. Zo houd je die twee dingen uit elkaar, ook als een afscheid in majeur klinkt.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

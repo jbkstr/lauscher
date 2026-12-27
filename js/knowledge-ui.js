@@ -412,6 +412,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "harmony",
     ids: [
       "art-4chords",
+      "art-major-mood",
       "art-piano-comping",
       "art-jazz-voicings",
       "art-jazz-progressions",

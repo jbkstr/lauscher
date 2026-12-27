@@ -3218,6 +3218,40 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Article : Pourquoi mes erreurs reviennent-elles ? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Pourquoi le majeur sonne-t-il parfois triste ?","subtitle":"Quatre accords, trois versions. Comment le tempo et la mélodie changent-ils l’ambiance ?","tag":"Majeur et émotions","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Expérience d’écoute</span>
+        <h2>Retrouvailles ou adieux ?</h2>
+        <p class="article-lead">Sur le quai, deux personnes se font signe. Le train arrive ou il repart ? Écoute les deux versions. Laquelle choisirais-tu pour chaque scène ?</p>
+
+        <div class="article-highlight-box">
+          <h3>Qu’est-ce qui change à la deuxième écoute ?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Vif</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Lent</button>
+          </div>
+        </div>
+
+        <p>Dans les deux versions, tu entends <strong>Do majeur, Fa majeur, Sol majeur et à nouveau Do majeur</strong>. Même les notes les plus aiguës montent de la même façon. Mais dans B, il faut attendre deux fois et demie plus longtemps entre deux accords. Chante la note la plus aiguë de chaque accord. Au troisième, tu sens comme la dernière note se fait attendre ?</p>
+
+        <h3>Que veut dire « majeur » ?</h3>
+        <p>Joue Do, Mi et Sol ensemble. Tu entends l’accord parfait de Do majeur. Du Do au Mi, il y a une tierce majeure. C’est à elle que tu reconnais ici le majeur. Que la musique te semble joyeuse, paisible ou mélancolique dépend aussi du <strong>mouvement des notes</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Suis la note la plus aiguë</h3>
+          <p>Compare B et C. Les deux versions sont aussi lentes l’une que l’autre. Fredonne une ligne, puis l’autre.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · En montant</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · En descendant</button>
+          </div>
+        </div>
+
+        <p>Dans B, la voix du haut monte pas à pas vers la tonique <strong>(Sol – La – Si – Do)</strong>. Dans C, elle descend <strong>(Do – La – Sol – Mi)</strong>. Toutes les autres voix restent identiques. La descente peut évoquer un soupir. Peut-être même un soupir de soulagement.</p>
+        <p>Essaie avec ta voix. Dis deux fois « À bientôt », d’abord vite en montant, puis lentement en descendant. La deuxième fois, tu ressens peut-être déjà un peu la tristesse du départ. On retrouve ces inflexions familières de la parole dans les mélodies.</p>
+        <h3>Retour sur le quai</h3>
+        <p>Réécoute C en imaginant que la personne que tu attends descend enfin du train. Puis écoute la même version en imaginant le train qui s’éloigne. Ton impression change ? L’histoire que tu imagines joue aussi sur ce que tu ressens.</p>
+        <p><strong>La prochaine fois que tu écoutes une chanson,</strong> décris d’abord son ambiance. Écoute ensuite le tempo et chante la mélodie. Puis vérifie si le dernier accord est majeur ou mineur. Tu apprendras à distinguer les deux, même quand les adieux sont en majeur.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

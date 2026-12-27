@@ -3222,6 +3222,40 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artykuł: Dlaczego moje błędy wracają? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Dlaczego dur czasem brzmi smutno?","subtitle":"Cztery akordy, trzy wersje. Jak tempo i melodia wpływają na nastrój?","tag":"Dur i emocje","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Eksperyment słuchowy</span>
+        <h2>Powitanie czy pożegnanie?</h2>
+        <p class="article-lead">Dwie osoby machają do siebie na peronie. Pociąg właśnie przyjeżdża czy odjeżdża? Posłuchaj obu wersji. Która według ciebie pasuje do której sceny?</p>
+
+        <div class="article-highlight-box">
+          <h3>Co się zmienia za drugim razem?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Żwawo</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Wolno</button>
+          </div>
+        </div>
+
+        <p>W obu wersjach słyszysz <strong>C-dur, F-dur, G-dur i znów C-dur</strong>. Nawet najwyższe dźwięki wznoszą się tak samo. Ale w wersji B na kolejny akord czekasz dwa i pół raza dłużej. Śpiewaj najwyższy dźwięk każdego akordu. Czujesz przy trzecim akordzie, jak długo czekasz na ostatni dźwięk?</p>
+
+        <h3>Co mówi ci słowo „dur”?</h3>
+        <p>Zagraj jednocześnie C, E i G, a usłyszysz trójdźwięk C-dur. E leży o tercję wielką wyżej niż C. Po tym poznasz tu trójdźwięk durowy. To, czy muzyka wydaje ci się radosna, spokojna czy melancholijna, zależy też od tego, <strong>jak poruszają się głosy</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Śledź najwyższy dźwięk</h3>
+          <p>Porównaj B i C. Obie wersje są równie wolne. Zanuć najpierw jedną linię, potem drugą.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · W górę</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · W dół</button>
+          </div>
+        </div>
+
+        <p>W wersji B najwyższy głos wznosi się krok po kroku do toniki <strong>(G – A – H – C)</strong>. W wersji C opada <strong>(C – A – G – E)</strong>. Pozostałe głosy się nie zmieniają. Opadająca linia może brzmieć jak westchnienie. Może słyszysz w nim też ulgę?</p>
+        <p>Spróbuj użyć własnego głosu. Powiedz dwa razy „Do zobaczenia”, najpierw szybko z intonacją wznoszącą, potem wolno z opadającą. Za drugim razem może już słychać odrobinę smutku pożegnania. Takie znajome zmiany intonacji można usłyszeć także w melodii.</p>
+        <h3>Z powrotem na peronie</h3>
+        <p>Włącz jeszcze raz wersję C i wyobraź sobie, że ktoś, na kogo czekasz, wreszcie wysiada z pociągu. Potem posłuchaj tej samej wersji i wyobraź sobie odjeżdżający pociąg. Czy zmienia się twoje wrażenie? Na to, co czujesz, wpływa też historia, którą sobie wyobrażasz.</p>
+        <p><strong>Gdy następnym razem usłyszysz piosenkę,</strong> najpierw opisz jej nastrój. Potem wsłuchaj się w tempo i zaśpiewaj melodię. Dopiero wtedy sprawdź, czy ostatni akord jest durowy, czy molowy. To pomoże ci rozróżnić te dwie rzeczy, nawet gdy pożegnanie brzmi w tonacji durowej.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

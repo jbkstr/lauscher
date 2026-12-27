@@ -3307,6 +3307,40 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkel: Hvorfor dukker feilene mine opp igjen? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Hvorfor kan dur høres trist ut?","subtitle":"Fire akkorder, tre versjoner. Hva gjør tempo og melodi med stemningen?","tag":"Dur og følelser","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Lytteforsøk</span>
+        <h2>Gjensyn eller avskjed?</h2>
+        <p class="article-lead">To personer vinker til hverandre på perrongen. Kommer toget inn eller kjører det av gårde? Lytt til begge versjonene. Hvilken synes du passer til hver scene?</p>
+
+        <div class="article-highlight-box">
+          <h3>Hva endrer seg andre gang?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Raskt</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Langsomt</button>
+          </div>
+        </div>
+
+        <p>I begge versjonene hører du <strong>C-dur, F-dur, G-dur og C-dur igjen</strong>. Selv de høyeste tonene stiger helt likt. Men i B tar det to og en halv gang så lang tid før neste akkord kommer. Syng med på den høyeste tonen i hver akkord. Merker du ved den tredje akkorden hvor lenge du venter på den siste tonen?</p>
+
+        <h3>Hva forteller ordet «dur» deg?</h3>
+        <p>Spiller du C, E og G samtidig, hører du en C-durtreklang. E ligger en stor ters over C. Det er slik du kjenner igjen dur her. Om musikken virker glad, rolig eller vemodig, avhenger også av <strong>hvordan tonene beveger seg</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Følg den høyeste tonen</h3>
+          <p>Sammenlign B og C. Begge går like langsomt. Nynn først den ene linjen, så den andre.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Oppover</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Nedover</button>
+          </div>
+        </div>
+
+        <p>I B stiger overstemmen trinn for trinn opp til grunntonen <strong>(G – A – H – C)</strong>. I C synker den <strong>(C – A – G – E)</strong>. Alle de andre stemmene er uendret. Den fallende linjen kan høres ut som et sukk. Kanskje hører du også lettelse.</p>
+        <p>Prøv med din egen stemme. Si «Vi ses» to ganger, først raskt med stigende tonefall, så langsomt med fallende tonefall. Andre gang hører du kanskje litt av vemodet ved å ta farvel. Slike kjente tonefall kan vi også høre i en melodi.</p>
+        <h3>Tilbake på perrongen</h3>
+        <p>Spill C igjen og se for deg at den du venter på, endelig går av toget. Lytt så til samme versjon mens du ser for deg at toget kjører av gårde. Endrer inntrykket seg? Historien du ser for deg, påvirker også hva du føler.</p>
+        <p><strong>Neste gang du hører en sang,</strong> kan du først beskrive stemningen. Lytt så til tempoet og syng med på melodien. Først etterpå sjekker du om sluttakkorden er dur eller moll. Slik kan du skille de to tingene fra hverandre, selv når en avskjed går i dur.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

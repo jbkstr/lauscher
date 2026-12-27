@@ -3218,6 +3218,40 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artículo: ¿Por qué vuelven mis errores? →</button>
         </div>
       </div>
+    `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"¿Por qué a veces suena triste el modo mayor?","subtitle":"Cuatro acordes, tres versiones. ¿Cómo influyen el tempo y la melodía en lo que sientes?","tag":"Modo mayor y emociones","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Experimento de escucha</span>
+        <h2>¿Reencuentro o despedida?</h2>
+        <p class="article-lead">Dos personas se saludan con la mano en el andén. ¿Llega el tren o se va? Escucha las dos versiones. ¿Cuál elegirías para cada escena?</p>
+
+        <div class="article-highlight-box">
+          <h3>¿Qué cambia la segunda vez?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Ágil</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Lento</button>
+          </div>
+        </div>
+
+        <p>En ambas versiones oyes <strong>Do mayor, Fa mayor, Sol mayor y de nuevo Do mayor</strong>. Hasta las notas más agudas suben igual. Pero en B el tiempo entre acordes se multiplica por dos y medio. Canta la nota más aguda de cada acorde. Al llegar al tercero, ¿sientes cuánto tarda en llegar la última nota?</p>
+
+        <h3>¿Qué te dice la palabra «mayor»?</h3>
+        <p>Toca Do, Mi y Sol a la vez. Oirás la tríada de Do mayor. De Do a Mi hay una tercera mayor. Así reconoces que esta tríada es mayor. Que la música te parezca alegre, tranquila o melancólica también depende de <strong>cómo se mueven las notas</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Sigue la nota más aguda</h3>
+          <p>Compara B y C. Las dos versiones son igual de lentas. Tararea primero una línea y luego la otra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Ascendente</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Descendente</button>
+          </div>
+        </div>
+
+        <p>En B la voz superior sube paso a paso hasta la tónica <strong>(Sol – La – Si – Do)</strong>. En C baja <strong>(Do – La – Sol – Mi)</strong>. Las demás voces siguen igual. La bajada puede sonar como un suspiro. Quizá hasta notes cierto alivio.</p>
+        <p>Pruébalo con tu voz. Di «Hasta pronto» dos veces, primero deprisa y subiendo la voz de tono, luego despacio y bajando el tono. Tal vez la segunda vez ya sientas la tristeza de la despedida. En una melodía también podemos reconocer esas inflexiones del habla.</p>
+        <h3>De vuelta en el andén</h3>
+        <p>Vuelve a escuchar C e imagina que por fin baja del tren la persona que esperas. Luego escucha la misma versión mientras imaginas que el tren se aleja. ¿Cambia tu impresión? La historia que imaginas también influye en lo que sientes.</p>
+        <p><strong>La próxima vez que escuches una canción,</strong> describe primero qué te transmite. Después fíjate en el tempo y canta la melodía. Solo entonces comprueba si el acorde final es mayor o menor. Así podrás distinguir ambas cosas, incluso cuando la despedida suene en modo mayor.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_ES = {"2,1":"<strong>Octava (2 : 1):</strong> En 2 ondas verdes largas caben exactamente <strong>4 ondas naranjas el doble de cortas</strong>. En la pista 3, el dibujo global se repite idéntico en cada línea de puntos: por eso la octava casi se funde en un solo sonido.","3,2":"<strong>Quinta justa (3 : 2):</strong> Mientras la fundamental traza 2 ondas verdes largas, la aguda dibuja exactamente <strong>3 ondas naranjas</strong>. Vuelven a coincidir limpiamente cada 2 ondas: estable, abierta y potente.","4,3":"<strong>Cuarta justa (4 : 3):</strong> 3 ondas verdes se encuentran justo con 4 ondas naranjas, y luego todo el patrón vuelve a empezar sincronizado desde cero.","5,4":"<strong>Tercera mayor (5 : 4):</strong> 4 ciclos verdes se cruzan con 5 ciclos naranjas. En la pista 3 se forma una curva suave y redonda: la calidez de los acordes mayores.","6,5":"<strong>Tercera menor (6 : 5):</strong> 5 ondas verdes contra 6 naranjas: un poco más apretado que la tercera mayor; ese ligero movimiento de onda da al menor su color emotivo.","5,3":"<strong>Sexta mayor (5 : 3):</strong> Proporción 1,67 : 1, la inversión de la tercera menor. Amplia, cantable y agradablemente asentada.","45,32":"<strong>Tritono (45 : 32):</strong> Las crestas naranjas se niegan a alinearse con la cuadrícula verde. Observa la pista 3: ¡una curva en dientes de sierra llena de tensión!","16,15":"<strong>Segunda menor (16 : 15):</strong> Las dos ondas tienen casi la misma velocidad, pero se van desfasando poco a poco, creando esos «vientres» gruesos y luego finos en la pista 3 (batimiento)."};
 const PHYSICS_OVERTONES_ES = [{"num":1,"note":"Do2","ratio":"1× · Fundam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2.ª octava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3.ª may.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7.ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3.ª octava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2.ª may.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3.ª may.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta j.","freq":784.92,"special":false}];
