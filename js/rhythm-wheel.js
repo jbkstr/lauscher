@@ -29,7 +29,7 @@ const RHYTHM_WHEEL_FIGURES = [
     words: { de: "Brot", en: "Drum" },
     count: {
       de: "1", en: "1", fr: "1", es: "1", it: "1", nl: "1", da: "1", no: "1",
-      pl: "1", tr: "1", uk: "1", ur: "1", ar: "1", sv: "1", el: "1", fi: "1", ja: "1"
+      pl: "1", tr: "1", uk: "1", ur: "1", ar: "1", sv: "1", el: "1", fi: "1", ja: "タン"
     },
     takadimi: "Ta",
     kodaly: "Ta"
@@ -47,7 +47,7 @@ const RHYTHM_WHEEL_FIGURES = [
     words: { de: "Ap-fel", en: "Cof-fee" },
     count: {
       de: "1 +", en: "1 &", fr: "1 et", es: "1 y", it: "1 e", nl: "1 en", da: "1 og", no: "1 og",
-      pl: "1 i", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و", sv: "1 och", el: "1 και", fi: "1 +", ja: "1 &"
+      pl: "1 i", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و", sv: "1 och", el: "1 και", fi: "1 +", ja: "タタ"
     },
     takadimi: "Ta-di",
     kodaly: "Ti-ti"
@@ -203,6 +203,7 @@ function getRhythmWheelCurrentLang() {
 }
 
 function getRhythmWheelDefaultLabelMode(lang) {
+  if (lang === "ja") return "count";
   return (lang === "de" || lang === "en") ? "words" : "takadimi";
 }
 

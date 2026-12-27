@@ -329,7 +329,7 @@ function analyzeFreeplayMidis(rawMidis) {
     const letters = FREEPLAY_ROOT_LETTERS;
     const label = formatFreeplayNote(m, letters, true);
     const freqNum = midiToFreq(m);
-    const freqStr = (typeof getAppLanguage === "function" && ["en", "ur", "ar"].includes(getAppLanguage()))
+    const freqStr = (typeof getAppLanguage === "function" && ["en", "ur", "ar", "ja"].includes(getAppLanguage()))
       ? freqNum.toFixed(1)
       : freqNum.toFixed(1).replace(".", ",");
     return {

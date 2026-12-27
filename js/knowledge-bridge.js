@@ -261,7 +261,7 @@ function buildWhySoundCadenceCard(key, ex) {
   const step = steps.find(s => s.semitones === def.semitones);
   const prefix = step?.character
     ? `<p class="why-sound-char">${tf("Grundton auf {syl}: {txt}", "Root on {syl}: {txt}", {
-        syl: escapeHtml(step.syllable), txt: escapeHtml(step.character)
+        syl: escapeHtml(getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major")), txt: escapeHtml(step.character)
       }, {
         fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}", nl: "Grondtoon op {syl}: {txt}", da: "Grundtone på {syl}: {txt}", no: "Grunntone på {syl}: {txt}",
         pl: "Pryma na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",

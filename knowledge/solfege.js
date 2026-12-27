@@ -124,7 +124,7 @@ registerData("SOLFEGE_STEPS", [
       sv: "Löses nedåt till tonikan: Re → Do",
       el: "Λύνεται προς τα κάτω στην τονική: Re → Do",
       fi: "Purkautuu alas toonikalle: Re → Do",
-      ja: "主音へ下行して解決：シ → ラ"
+      ja: "主音へ下行して解決：レ → ド"
     }),
     color: "peach",
     character: text({

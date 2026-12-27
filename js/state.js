@@ -1636,6 +1636,14 @@ const SOLFEGE_DEGREE_NUMBERS = {
   "La": "6", "Le": "♭6",
   "Ti": "7", "Te": "♭7"
 };
+/**
+ * Japanisch singt mit beweglichem Do in Katakana. In Moll liegt der Grundton wie im dortigen
+ * Lehrplan auf ラ, intern bleiben Do, Re, Me … die Schlüssel.
+ */
+const SOLFEGE_NAMES_JA = {
+  major: { Do: "ド", Re: "レ", Mi: "ミ", Fa: "ファ", Sol: "ソ", La: "ラ", Ti: "シ" },
+  minor: { Do: "ラ", Re: "シ", Me: "ド", Mi: "ド♯", Fa: "レ", Sol: "ミ", Le: "ファ", La: "ファ♯", Te: "ソ", Ti: "ソ♯" }
+};
 
 function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) {
   const lvl = parseInt(level, 10) || 1;
@@ -1684,8 +1692,7 @@ function getSolfegeCustomBadgeLabel() {
     ? `${tr("Zufall", "Random")} (${tonality === "minor" ? tr("Moll", "Minor") : tr("Dur", "Major")})`
     : getKeyDisplayName(keySetting, tonality);
   const range = state?.settings?.solfegeCustomRange || "full";
-  const rangeText = range === "do-fa" ? "Do–Fa" : (range === "sol-do" ? "Sol–Do" : "Do–Do");
-  return `${keyText} • ${rangeText}`;
+  return `${keyText} • ${getSolfegeRangeName(range, tonality)}`;
 }
 
 function getCadenceLevelTag(level) {
@@ -1807,13 +1814,40 @@ function getKeyDisplayName(keyCode, tonality = "major") {
   return HARMONIC_DATA.roots[keyCode]?.name || `${keyCode}-Dur`;
 }
 
-function getSolfegeDisplayLabel(syllableOrStep) {
+/** Gesungener Silbenname; ohne `tonality` entscheidet die laufende Übung. */
+function getSolfegeSyllableName(syllable, tonality) {
+  if (getAppLanguage() !== "ja") return syllable;
+  const base = String(syllable || "").replace(/_(?:low|high)$/, "");
+  const isMinor = ["Me", "Le", "Te"].includes(base)
+    || (tonality || (typeof state !== "undefined" ? state?.currentExercise?.tonality : "")) === "minor";
+  return SOLFEGE_NAMES_JA[isMinor ? "minor" : "major"][base] || syllable;
+}
+
+function getSolfegeRangeName(range, tonality = "major") {
+  const [from, to] = range === "do-fa" ? ["Do", "Fa"] : range === "sol-do" ? ["Sol", "Do"] : ["Do", "Do"];
+  const dash = getAppLanguage() === "ja" ? "〜" : "–";
+  return `${getSolfegeSyllableName(from, tonality)}${dash}${getSolfegeSyllableName(to, tonality)}`;
+}
+
+/** Tonvorrat von harmonisch Moll in Silben, ohne den oberen Grundton. */
+function getHarmonicMinorSolfegeRow() {
+  return ["Do", "Re", "Me", "Fa", "Sol", "Le", "Ti"].map(s => getSolfegeSyllableName(s, "minor")).join(" · ");
+}
+
+/** Japanisch: Bereichsangaben in übersetzten Texten („ド〜ファ“) für Moll auf ラ als Grundton umstellen. */
+function adaptSolfegeRangeText(text, tonality) {
+  if (tonality !== "minor" || getAppLanguage() !== "ja") return text;
+  return ["do-fa", "sol-do", "full"].reduce(
+    (out, range) => out.replace(getSolfegeRangeName(range, "major"), getSolfegeRangeName(range, "minor")), text);
+}
+
+function getSolfegeDisplayLabel(syllableOrStep, tonality) {
   const useNums = typeof state !== "undefined" && state?.profile?.solfegeLabels === "numbers";
   if (useNums) {
     const number = SOLFEGE_DEGREE_NUMBERS[syllableOrStep];
     return number ? isolateKeyNameNote(number) : syllableOrStep;
   }
-  return syllableOrStep;
+  return getSolfegeSyllableName(syllableOrStep, tonality);
 }
 const WHITE_PITCH_CLASSES = new Set([0, 2, 4, 5, 7, 9, 11]);
 const NON_C_KEYS = ["G", "D", "F", "Bb", "Eb", "Ab", "A", "E", "B", "F#", "Db"];

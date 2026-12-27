@@ -3510,7 +3510,7 @@ registerColocatedTables({
       sv: "2:a steget (Re → Do)",
       el: "2η βαθμίδα (Re → Do)",
       fi: "2. aste (Re → Do)",
-      ja: "第2音（レ → ド）"
+      ja: "第2音（主音へ）"
     },
     "Mi": {
       en: "3rd Degree (Mi → Do)",

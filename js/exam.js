@@ -458,9 +458,9 @@ function renderExamCustomSolfegeControls(container) {
   });
 
   renderExamCustomField(container, "solfege-range", [
-    { key: "do-fa", label: tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)") },
-    { key: "sol-do", label: tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)") },
-    { key: "full", label: tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)") }
+    { key: "do-fa", label: adaptSolfegeRangeText(tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)"), curTonality) },
+    { key: "sol-do", label: adaptSolfegeRangeText(tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)"), curTonality) },
+    { key: "full", label: adaptSolfegeRangeText(tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)"), curTonality) }
   ], curRange, (range) => {
     settings.solfegeCustomRange = range;
   });
@@ -476,7 +476,7 @@ function renderExamCustomSolfegeControls(container) {
   const activeSteps = curRange === "do-fa" ? scaleSteps.slice(0, 4) : (curRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
   setExamCustomPreview(container, "solfege-key", tf("Aktive Stufen ({n}): {list}", "Active Degrees ({n}): {list}", {
     n: activeSteps.length,
-    list: activeSteps.map(st => getSolfegeDisplayLabel(st.syllable)).join(" • ")
+    list: activeSteps.map(st => getSolfegeDisplayLabel(st.syllable, curTonality)).join(" • ")
   }));
 }
 

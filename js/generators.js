@@ -1612,8 +1612,8 @@ function getSingDegreeLevelConfig(level = state?.settings?.singDegreeDifficulty)
   return SING_DEGREE_LEVELS[lvl] || SING_DEGREE_LEVELS[1];
 }
 
-function getSingDegreeStepLabel(step) {
-  return getSolfegeDisplayLabel(step?.syllable || "Do");
+function getSingDegreeStepLabel(step, tonality) {
+  return getSolfegeDisplayLabel(step?.syllable || "Do", tonality);
 }
 
 function generateSingDegreeExercise() {
@@ -1647,7 +1647,7 @@ function generateSingDegreeExercise() {
     const n = buildChordNotes(cadenceRootMidi, HARMONIC_DATA.degrees[dk]);
     return { notes: n.chordNotes, bass: n.bassNote };
   });
-  const stepLabel = getSingDegreeStepLabel(step);
+  const stepLabel = getSingDegreeStepLabel(step, tonality);
 
   state.currentExercise = {
     type: "sing-degree",
@@ -1671,7 +1671,7 @@ function generateSingDegreeExercise() {
       displayMain: stepLabel
     },
     bars: [
-      { symbol: keyInfo.keyName, label: tr("Tonart", "Key"), short: `${getSolfegeDisplayLabel("Do")} = ${midiToGermanNote(tonicMidi, keyInfo.preferFlat).replace(/[0-9]/g, "")}`, notes: [midiToNote(tonicMidi)], bass: null },
+      { symbol: keyInfo.keyName, label: tr("Tonart", "Key"), short: `${getSolfegeDisplayLabel("Do", tonality)} = ${midiToGermanNote(tonicMidi, keyInfo.preferFlat).replace(/[0-9]/g, "")}`, notes: [midiToNote(tonicMidi)], bass: null },
       { symbol: stepLabel, label: getLocalizedSolfegeStepLabel(step.key, step.label), short: stepLabel, notes: [midiToNote(targetMidi)], bass: null, key: step.key }
     ],
     choices: activeKeys,
@@ -2036,8 +2036,8 @@ function renderModesRootPopover() {
     const curOct = state.settings.solfegeCustomOctave === "multi" ? "multi" : "single";
     const keyOrder = ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"];
     const rangeDefs = [
-      { id: "do-fa",  label: "Do–Fa" },
-      { id: "sol-do", label: "Sol–Do" },
+      { id: "do-fa",  label: getSolfegeRangeName("do-fa", curTonality) },
+      { id: "sol-do", label: getSolfegeRangeName("sol-do", curTonality) },
       { id: "full",   label: tr("Ganze Tonart", "Full Scale") }
     ];
     pop.innerHTML = `

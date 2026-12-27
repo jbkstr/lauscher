@@ -1798,11 +1798,11 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         targetBadgeEl.textContent = getSolfegeCustomBadgeLabel();
       } else if (ex.solfegeRange === "do-fa") {
         targetBadgeEl.textContent = ex.isMultiOctave
-          ? tr("Do–Fa (Mehrere Okt.)", "Do–Fa (Multi-Oct.)")
+          ? adaptSolfegeRangeText(tr("Do–Fa (Mehrere Okt.)", "Do–Fa (Multi-Oct.)"), ex.tonality)
           : tr("Untere Hälfte (Do–Fa)", "Lower Half (Do–Fa)");
       } else if (ex.solfegeRange === "sol-do") {
         targetBadgeEl.textContent = ex.isMultiOctave
-          ? tr("Sol–Do (Mehrere Okt.)", "Sol–Do (Multi-Oct.)")
+          ? adaptSolfegeRangeText(tr("Sol–Do (Mehrere Okt.)", "Sol–Do (Multi-Oct.)"), ex.tonality)
           : tr("Obere Hälfte (Sol–Do)", "Upper Half (Sol–Do)");
       } else {
         targetBadgeEl.textContent = ex.isMultiOctave

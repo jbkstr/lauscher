@@ -615,7 +615,7 @@ function getChordRootLabel(enText = "Root") {
 function setElementLocalizedText(el, text) {
   if (!el || typeof text !== "string") return;
   if (el.dataset?.i18nStacked === "1" || el.classList?.contains("opt-btn-stacked")) {
-    const m = text.match(/^(.*?)\s*(\([^()]+\))$/);
+    const m = text.match(/^(.*?)\s*(\([^()]+\)|（[^（）]+）)$/);
     if (m && typeof document !== "undefined" && typeof document.createElement === "function") {
       el.innerHTML = "";
       const mainSpan = document.createElement("span");
@@ -900,10 +900,10 @@ function getLocalizedSolfegeStepLabel(stepKey, deFallback) {
 function getLocalizedMelodyRange(rangeKey) {
   if (MELODY_RANGE_CONFIG[rangeKey]?.longPhrase) {
     const mode = rangeKey === "long-minor" ? tr("Harmonisch Moll", "Harmonic Minor") : tr("Dur", "Major");
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", MELODY_RANGE_CONFIG[rangeKey].tonality), label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
   }
   if (rangeKey === "harmonic-minor") {
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: tr("Harmonisch Moll", "Harmonic Minor") };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", "minor"), label: tr("Harmonisch Moll", "Harmonic Minor") };
   }
   return localizeEntryByTable(MELODY_RANGE_CONFIG[rangeKey], "melodyRanges", rangeKey);
 }

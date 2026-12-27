@@ -2226,7 +2226,7 @@ function renderCustomThemeMiniPreview() {
 function formatContrastRatioLabel(ratio) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const num = (Math.floor(Math.max(1, Number(ratio) || 1) * 10) / 10).toFixed(1);
-  return `${["en", "ur", "ar"].includes(lang) ? num : num.replace(".", ",")}:1`;
+  return `${["en", "ur", "ar", "ja"].includes(lang) ? num : num.replace(".", ",")}:1`;
 }
 
 // Lesbarkeit im Farb-Editor: Haupttext (gewählte Farbe), Nebentext & Statustexte (automatisch geschützt)

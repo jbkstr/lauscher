@@ -48,7 +48,7 @@ function extractRefBodyTextForSearch(refKey) {
     if (refKey === "solfege" && typeof getLocalizedSolfegeSteps === "function") {
       const maj = getLocalizedSolfegeSteps() || [];
       const min = typeof getLocalizedSolfegeMinorSteps === "function" ? (getLocalizedSolfegeMinorSteps() || []) : [];
-      return [...maj, ...min].map(s => `${s.syllable} ${s.name} ${s.character || ""} ${s.feel || ""}`).join(" ");
+      return [...maj, ...min].map((s, i) => `${getSolfegeSyllableName(s.syllable, i < maj.length ? "major" : "minor")} ${s.name} ${s.character || ""} ${s.feel || ""}`).join(" ");
     }
     if (refKey === "modes" && typeof renderModesReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderModesReferenceHTML("all"));
@@ -916,6 +916,7 @@ function renderKnowledgeRefSolfege(container) {
     if (state.currentView === "knowledge-detail") state.updateHeaderSubtext();
 
     const steps = isMinor ? getLocalizedSolfegeMinorSteps() : getLocalizedSolfegeSteps();
+    const sylName = step => getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major");
     const introHtml = isMinor
       ? `
         <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
@@ -972,8 +973,8 @@ function renderKnowledgeRefSolfege(container) {
 
     container.innerHTML = `
       <div class="k-filter-row" role="group" aria-label="${escapeHtml(tr("Dur", "Major"))} / ${escapeHtml(tr("Moll", "Minor"))}">
-        <button type="button" class="k-filter-pill ${isMinor ? "" : "active"}" data-solf-tonality="major" aria-pressed="${!isMinor}">${escapeHtml(tr("Dur", "Major"))} <span dir="ltr">(Do – Ti)</span></button>
-        <button type="button" class="k-filter-pill ${isMinor ? "active" : ""}" data-solf-tonality="minor" aria-pressed="${isMinor}">${escapeHtml(tr("Moll", "Minor"))} <span dir="ltr">(Do – Te)</span></button>
+        <button type="button" class="k-filter-pill ${isMinor ? "" : "active"}" data-solf-tonality="major" aria-pressed="${!isMinor}">${escapeHtml(tr("Dur", "Major"))} <span dir="ltr">(${getSolfegeSyllableName("Do", "major")} – ${getSolfegeSyllableName("Ti", "major")})</span></button>
+        <button type="button" class="k-filter-pill ${isMinor ? "active" : ""}" data-solf-tonality="minor" aria-pressed="${isMinor}">${escapeHtml(tr("Moll", "Minor"))} <span dir="ltr">(${getSolfegeSyllableName("Do", "minor")} – ${getSolfegeSyllableName("Te", "minor")})</span></button>
       </div>
       <div class="article-highlight-box" style="margin-bottom:0.2rem;">
         <h4>${tr("So funktionieren die Hörbeispiele hier:", "How these audio examples work:")}</h4>
@@ -984,16 +985,16 @@ function renderKnowledgeRefSolfege(container) {
           <article class="knowledge-card">
             <div class="k-card-top-row">
               <span class="k-card-tag tag-${step.color}">${step.degree}</span>
-              <span class="k-ratio-chip">${step.syllable}</span>
+              <span class="k-ratio-chip">${sylName(step)}</span>
             </div>
-            <h4>${step.syllable} – ${step.character}</h4>
+            <h4>${sylName(step)} – ${step.character}</h4>
             <p>${step.desc}</p>
             <div class="k-song-ref">
               <strong>${tr("Auflösungsweg:", "Resolution path:")}</strong> ${step.resolveDesc}
             </div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-solfege-functional="${step.semitones}" data-resolve-path="${step.resolvePath.join(",")}" data-solfege-tonality="${isMinor ? "minor" : "major"}">
-                ▶ ${tf("Kadenz + „{s}“ + Auflösung hören", "Cadence + “{s}” + Resolution", { s: step.syllable })}
+                ▶ ${tf("Kadenz + „{s}“ + Auflösung hören", "Cadence + “{s}” + Resolution", { s: sylName(step) })}
               </button>
             </div>
           </article>

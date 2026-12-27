@@ -484,12 +484,13 @@ function buildWhySoundSolfegeCard(key, ex) {
   // Harmonisch Moll leiht sich das Ti aus Dur
   const info = (isMinor && find(getLocalizedSolfegeMinorSteps())) || find(getLocalizedSolfegeSteps());
   const scaleSteps = getSolfegeScaleSteps(ex.tonality, ex.scale);
-  const path = step.resolveOffsets.map(offset => scaleSteps.find(s => s.semitones === offset)?.syllable).filter(Boolean);
+  const sylName = syllable => getSolfegeSyllableName(syllable, isMinor ? "minor" : "major");
+  const path = step.resolveOffsets.map(offset => scaleSteps.find(s => s.semitones === offset)?.syllable).filter(Boolean).map(sylName);
   // Der Wissenstext zu Le nennt den Weg über Te, in harmonisch Moll führt er über Ti
   const desc = ex.scale === "harmonic-minor" && key === "Le" ? "" : info?.desc;
   const title = key === "Do_high" || !info?.degree
     ? getLocalizedSolfegeStepLabel(step.key, step.label)
-    : `${step.syllable} · ${info.degree}`;
+    : `${sylName(step.syllable)} · ${info.degree}`;
   return {
     title: escapeHtml(title),
     body: renderWhySoundText(info?.character) + (desc ? `<p class="why-sound-meta">${escapeHtml(desc)}</p>` : "")

@@ -490,10 +490,11 @@ function rememberControlFocus(container, { fallback = [] } = {}) {
 // buchstabieren; „✓“ und „•“ würden sie als Zeichen vorlesen.
 function announceFeedbackLines([headline, ...lines], options) {
   const head = String(headline || "");
+  const [comma, stop] = getAppLanguage() === "ja" ? ["、", "。"] : [", ", "."];
   const text = [head.charAt(0) + head.slice(1).toLocaleLowerCase(document.documentElement.lang || undefined), ...lines]
-    .map(line => String(line || "").replace(/✓/g, "").replace(/\s*•\s*/g, ", ").replace(/\s+/g, " ").trim())
+    .map(line => String(line || "").replace(/✓/g, "").replace(/\s*•\s*/g, comma).replace(/\s+/g, " ").trim())
     .filter(Boolean)
-    .map(line => (/[.!?…:؟۔]$/.test(line) ? line : `${line}.`))
+    .map(line => (/[.!?…:؟۔。！？：]$/.test(line) ? line : line + stop))
     .join(" ");
   announceForScreenReader(text, options);
 }

@@ -1320,7 +1320,7 @@ const CATEGORY_CHEVRON_SVG = `<svg class="category-type-chevron" width="18" heig
 
 function formatStackedParenTitle(title) {
   const s = String(title || "").trim();
-  const m = s.match(/^(.+?)\s+(\([^)]+\))$/);
+  const m = s.match(/^(.+?)(?:\s+(?=\()|(?=（))(\([^)]+\)|（[^）]+）)$/);
   if (!m) return s;
   return `<span class="stacked-title-main">${m[1]}</span><span class="stacked-title-paren">${m[2]}</span>`;
 }
@@ -3052,7 +3052,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
         ? tr("6 oder 8 Halbe mit Dreiklangssprüngen", "6 or 8 half notes with triad leaps")
         : tr("6–12 Töne mit Dreiklangssprüngen in 2–4 Takten (3/4, 4/4 oder 6/8)", "6–12 notes with triad leaps across 2–4 bars (3/4, 4/4 or 6/8)");
     }
-    if (range === "harmonic-minor") return '<span dir="ltr">Do · Re · Me · Fa · Sol · Le · Ti · Do</span>';
+    if (range === "harmonic-minor") return `<span dir="ltr">${getHarmonicMinorSolfegeRow()} · ${getSolfegeSyllableName("Do", "minor")}</span>`;
     if (style === "steady") {
       if (range === "do-fa") return tr("4 halbe Noten aus Do, Re, Mi und Fa – ideal für den Einstieg", "4 half notes from Do, Re, Mi, and Fa — ideal for getting started");
       if (range === "sol-do") return tr("4 halbe Noten im oberen Spannungsraum (Sol, La, Ti, Do)", "4 half notes in the upper tetrachord (Sol, La, Ti, Do)");
@@ -3251,7 +3251,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             <button class="subpage-node-btn" data-launch-sing-degree="${card.lvl}">
               <div class="node-circle"></div>
               <span class="node-title">${card.title}</span>
-              <span class="node-sub">${escapeHtml(card.lvl === 6 ? "Do · Re · Me · Fa · Sol · Le · Ti" : getSingDegreeLevelLabel(card.lvl))}</span>
+              <span class="node-sub">${escapeHtml(card.lvl === 6 ? getHarmonicMinorSolfegeRow() : getSingDegreeLevelLabel(card.lvl))}</span>
             </button>
           `).join("")}
         </div>
@@ -3275,13 +3275,13 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         <p class="subpage-section-desc">${tr("Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur", "Hear the major cadence (I–vi–IV–V) and identify the target scale degree on the keyboard")}</p>
         <div class="subpage-nodes-grid">
           <button class="subpage-node-btn" data-launch-solfege="1">
-            <div class="node-circle circle-sage node-circle-compact">Do–Fa</div>
+            <div class="node-circle circle-sage node-circle-compact">${getSolfegeRangeName("do-fa")}</div>
             <span class="node-title">${tr("Stufe 1: Do–Fa (C-Dur)", "Level 1: Do–Fa (C Major)")}</span>
             <span class="node-sub">${tr("Untere Hälfte (4 Töne), feste Tonart C-Dur", "Lower half (4 notes), fixed key C Major")}</span>
           </button>
 
           <button class="subpage-node-btn" data-launch-solfege="2">
-            <div class="node-circle circle-sage node-circle-compact">Sol–Do</div>
+            <div class="node-circle circle-sage node-circle-compact">${getSolfegeRangeName("sol-do")}</div>
             <span class="node-title">${tr("Stufe 2: Sol–Do (C-Dur)", "Level 2: Sol–Do (C Major)")}</span>
             <span class="node-sub">${tr("Obere Hälfte (4 Töne), feste Tonart C-Dur", "Upper half (4 notes), fixed key C Major")}</span>
           </button>
@@ -3336,13 +3336,13 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         <p class="subpage-section-desc">${tr("Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll", "Hear the minor cadence (i–VI–iv–V) and identify the target degree in Natural Minor")}</p>
         <div class="subpage-nodes-grid">
           <button class="subpage-node-btn" data-launch-solfege="9">
-            <div class="node-circle circle-lilac node-circle-compact">Do–Fa</div>
+            <div class="node-circle circle-lilac node-circle-compact">${getSolfegeRangeName("do-fa", "minor")}</div>
             <span class="node-title">${tr("Moll 1: Do–Fa (c-Moll)", "Minor 1: Do–Fa (C Minor)")}</span>
             <span class="node-sub">${tr("Untere Hälfte (Do, Re, Me, Fa), feste Tonart c-Moll", "Lower half (Do, Re, Me, Fa), fixed key C Minor")}</span>
           </button>
 
           <button class="subpage-node-btn" data-launch-solfege="10">
-            <div class="node-circle circle-lilac node-circle-compact">Sol–Do</div>
+            <div class="node-circle circle-lilac node-circle-compact">${getSolfegeRangeName("sol-do", "minor")}</div>
             <span class="node-title">${tr("Moll 2: Sol–Do (c-Moll)", "Minor 2: Sol–Do (C Minor)")}</span>
             <span class="node-sub">${tr("Obere Hälfte (Sol, Le, Te, Do), feste Tonart c-Moll", "Upper half (Sol, Le, Te, Do), fixed key C Minor")}</span>
           </button>
@@ -3390,7 +3390,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
           <button class="subpage-node-btn" data-launch-solfege="18">
             <div class="node-circle circle-lilac">c • 1</div>
             <span class="node-title">${tr("c-Moll, 1 Oktave", "C Minor, 1 Octave")}</span>
-            <span class="node-sub" dir="ltr">Do · Re · Me · Fa · Sol · Le · Ti</span>
+            <span class="node-sub" dir="ltr">${getHarmonicMinorSolfegeRow()}</span>
           </button>
         </div>
       </div>
@@ -3408,14 +3408,14 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       const curOct = state.settings.solfegeCustomOctave === "multi" ? "multi" : "single";
       const keyOrder = ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"];
       const rangeDefs = [
-        { id: "do-fa",  label: tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)") },
-        { id: "sol-do", label: tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)") },
-        { id: "full",   label: tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)") }
+        { id: "do-fa",  label: adaptSolfegeRangeText(tr("Do–Fa (Untere Hälfte)", "Do–Fa (Lower Half)"), curTonality) },
+        { id: "sol-do", label: adaptSolfegeRangeText(tr("Sol–Do (Obere Hälfte)", "Sol–Do (Upper Half)"), curTonality) },
+        { id: "full",   label: adaptSolfegeRangeText(tr("Ganze Tonart (Do–Do)", "Full Scale (Do–Do)"), curTonality) }
       ];
       const summaryKey = curKey === "random"
         ? `${tr("Zufall", "Random")} (${curTonality === "minor" ? tr("Moll", "Minor") : tr("Dur", "Major")})`
         : getKeyDisplayName(curKey, curTonality);
-      const summaryRange = curRange === "do-fa" ? "Do–Fa" : (curRange === "sol-do" ? "Sol–Do" : "Do–Do");
+      const summaryRange = getSolfegeRangeName(curRange, curTonality);
       const summaryOct = curOct === "multi" ? tr("Mehrere Okt.", "Multi-Oct.") : tr("1 Oktave", "1 Octave");
 
       container.innerHTML = `
