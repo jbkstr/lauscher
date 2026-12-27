@@ -20,6 +20,8 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
+- Account 1, Zweig `claude/project-thread-s7tvrx`: Test zur Shepard-Tonleiter verträgt jetzt winzige Rundungsunterschiede (nur Test, keine App-Änderung). Fertig und geprüft, es fehlt nur der Pull Request.
+
 ## Offen am Mac
 
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.

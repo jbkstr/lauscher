@@ -16,7 +16,8 @@ module.exports = (t) => {
       solo.forEach(([tone], step) => {
         assert.deepStrictEqual(tone, round[step][i]);
         if (step) assert.ok(Math.abs(tone.hz / solo[step - 1][0].hz - 2 ** (1 / 12)) < 1e-10);
-        if (i) assert.equal(tone.hz, 2 * round[step][i - 1].hz);
+        // 2 ** x kann je nach Umgebung in der letzten Stelle anders runden, daher Verhältnis mit Toleranz.
+        if (i) assert.ok(Math.abs(tone.hz / round[step][i - 1].hz - 2) < 1e-10);
       });
     }
     assert.equal(round[0][0].weight, 0);
