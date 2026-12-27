@@ -341,7 +341,7 @@ registerColocatedPhrases({
     da: "Paralleltoneart",
     no: "Parallelltoneart",
     el: "Σχετική τονικότητα",
-    fi: "Rinnakkaissävellaji"
+    fi: "Rinnakkais­sävellaji"
   },
   "Dur und Moll im Wechsel": {
     fr: "Alternance majeur et mineur",
@@ -41891,7 +41891,7 @@ registerColocatedPhrases({
     ar: "محايد (0 dB)",
     sv: "Neutralt (0 dB)",
     el: "Ουδέτερο (0 dB)",
-    fi: "Neutraali (0 dB)"
+    fi: "Neutraali (0 dB)"
   },
   "Mit EQ · Boost / Cut ?": {
     fr: "Avec EQ · Boost / Cut ?",
@@ -42467,7 +42467,7 @@ registerColocatedPhrases({
     ar: "+ Boost (2 kHz)",
     sv: "+ Boost (2 kHz)",
     el: "+ Boost (2 kHz)",
-    fi: "+ Korostus (2 kHz)"
+    fi: "+ Korostus (2 kHz)"
   },
   "Präsenz hervorgehoben": {
     fr: "présence mise en avant",
@@ -42499,7 +42499,7 @@ registerColocatedPhrases({
     ar: "− Cut (1 kHz)",
     sv: "− Cut (1 kHz)",
     el: "− Cut (1 kHz)",
-    fi: "− Leikkaus (1 kHz)"
+    fi: "− Leikkaus (1 kHz)"
   },
   "Mitten ausgehöhlt": {
     fr: "médiums creusés",
@@ -42547,7 +42547,7 @@ registerColocatedPhrases({
     ar: "حدّد المنطقة أولًا بشكل عام: منخفضة (125–250 Hz) أم وسطى (500 Hz–2 kHz) أم عالية (4–8 kHz)؟",
     sv: "Ringa in grovt först: bas (125–250 Hz), mellanregister (500 Hz–2 kHz) eller diskant (4–8 kHz)?",
     el: "Περιόρισε πρώτα χονδρικά: χαμηλές (125–250 Hz), μεσαίες (500 Hz–2 kHz) ή πρίμα (4–8 kHz);",
-    fi: "Rajaa ensin karkeasti: bassot (125–250 Hz), keskialue (500 Hz–2 kHz) vai diskantti (4–8 kHz)?"
+    fi: "Rajaa ensin karkeasti: bassot (125–250 Hz), keskialue (500 Hz–2 kHz) vai diskantti (4–8 kHz)?"
   },
   "A/B-Schalter nutzen: Beim Wechsel auf „Neutral“ fällt der Unterschied am klarsten auf.": {
     fr: "Utilise le bouton A/B : c’est en basculant sur « Neutre » que la différence devient la plus évidente.",
@@ -42691,7 +42691,7 @@ registerColocatedPhrases({
     ar: "في نطاق العمق والدفء (125–250 Hz)",
     sv: "i bas-/värmeområdet (125–250 Hz)",
     el: "στην περιοχή μπάσων/ζεστασιάς (125–250 Hz)",
-    fi: "basson ja lämmön alueella (125–250 Hz)"
+    fi: "basson ja lämmön alueella (125–250 Hz)"
   },
   "in den Mitten (500 Hz–2 kHz)": {
     fr: "dans les médiums (500 Hz–2 kHz)",
@@ -42707,7 +42707,7 @@ registerColocatedPhrases({
     ar: "في النطاق الوسطي (500 Hz–2 kHz)",
     sv: "i mellanregistret (500 Hz–2 kHz)",
     el: "στα μεσαία (500 Hz–2 kHz)",
-    fi: "keskialueella (500 Hz–2 kHz)"
+    fi: "keskialueella (500 Hz–2 kHz)"
   },
   "in den Höhen (4–8 kHz)": {
     fr: "dans les aigus (4–8 kHz)",
@@ -42723,7 +42723,7 @@ registerColocatedPhrases({
     ar: "في النطاق العالي (4–8 kHz)",
     sv: "i diskanten (4–8 kHz)",
     el: "στα πρίμα (4–8 kHz)",
-    fi: "diskantissa (4–8 kHz)"
+    fi: "diskantissa (4–8 kHz)"
   },
   "abgesenkt (− Cut)": {
     fr: "atténué (− Cut)",
@@ -43011,7 +43011,7 @@ registerColocatedPhrases({
     ar: "مرجع 0 dB",
     sv: "Ref 0 dB",
     el: "Αναφ. 0 dB",
-    fi: "Ref. 0 dB"
+    fi: "Ref. 0 dB"
   },
   "Balance im Griff!": {
     fr: "Balance maîtrisée !",
@@ -43043,7 +43043,7 @@ registerColocatedPhrases({
     ar: "قارن أدناه بين «مزيجي الخاص» و«المرجع (0 dB)».",
     sv: "Jämför ”Min mix” och ”Referens (0 dB)” nedan.",
     el: "Σύγκρινε παρακάτω το «Το μιξ μου» και την «Αναφορά (0 dB)».",
-    fi: "Vertaa alta: ”Oma miksini” ja ”Referenssi (0 dB)”."
+    fi: "Vertaa alta: ”Oma miksini” ja ”Referenssi (0 dB)”."
   },
   "Vergleiche unten „Mit Abweichung“, „Referenz“ oder „Solo“.": {
     fr: "Compare ci-dessous « Avec écart », « Référence » ou « Solo ».",
@@ -43075,7 +43075,7 @@ registerColocatedPhrases({
     ar: "قارن للحظة مع «المرجع (0 dB)» واضبط المستوى.",
     sv: "Jämför kort med ”Referens (0 dB)” och justera.",
     el: "Σύγκρινε για λίγο με την «Αναφορά (0 dB)» και ρύθμισε.",
-    fi: "Vertaa hetki kohtaan ”Referenssi (0 dB)” ja säädä."
+    fi: "Vertaa hetki kohtaan ”Referenssi (0 dB)” ja säädä."
   },
   "LIVE-FADER • DEIN MIX": {
     fr: "FADER EN DIRECT • MON MIX",
@@ -43123,7 +43123,7 @@ registerColocatedPhrases({
     ar: "اسحب كلا المنزلقين حيًّا ليطابقا مستوى المرجع (0 dB).",
     sv: "Dra båda faders live till nivån i Referens (0 dB).",
     el: "Φέρε και τα δύο ρυθμιστικά ζωντανά στη στάθμη της Αναφοράς (0 dB).",
-    fi: "Säädä molemmat liukusäätimet referenssin (0 dB) mukaisiksi."
+    fi: "Säädä molemmat liukusäätimet referenssin (0 dB) mukaisiksi."
   },
   "Ziehe den Fader live, bis {inst} genauso laut ist wie in der Referenz.": {
     fr: "Glisse le fader en direct jusqu’à ce que {inst} ait le même niveau que dans la référence.",
@@ -43171,7 +43171,7 @@ registerColocatedPhrases({
     ar: "ما مدى علوّ {inst} مقارنة بالمرجع (0 dB)؟",
     sv: "Hur stark är {inst} jämfört med Referens (0 dB)?",
     el: "Πόσο δυνατά ακούγεται το {inst} σε σύγκριση με την Αναφορά (0 dB);",
-    fi: "Kuinka voimakas soitin on verrattuna referenssiin (0 dB): {inst}?"
+    fi: "Kuinka voimakas soitin on verrattuna referenssiin (0 dB): {inst}?"
   },
   "2-SPUR-FADER-ABGLEICH": {
     fr: "ALIGNEMENT FADER 2 PISTES",
@@ -43235,7 +43235,7 @@ registerColocatedPhrases({
     ar: "اضغط تشغيل، قارن مع «المرجع (0 dB)»، وطابق كلا المنزلقين.",
     sv: "Tryck på Spela upp, jämför med ”Referens (0 dB)” och matcha båda faders.",
     el: "Πάτησε Αναπαραγωγή, σύγκρινε με «Αναφορά (0 dB)» και ταίριαξε τα 2 ρυθμιστικά.",
-    fi: "Paina Soita, vertaa kohtaan ”Referenssi (0 dB)” ja säädä molemmat liukusäätimet kohdalleen."
+    fi: "Paina Soita, vertaa kohtaan ”Referenssi (0 dB)” ja säädä molemmat liukusäätimet kohdalleen."
   },
   "Spiele den Mix ab und ziehe {inst} live auf Referenz-Lautstärke.": {
     fr: "Lance le mix et amène {inst} en direct au niveau de référence.",
@@ -43267,7 +43267,7 @@ registerColocatedPhrases({
     ar: "انقر «المرجع (0 dB)» في أي وقت لمقارنة A/B فورية.",
     sv: "Tryck när som helst på ”Referens (0 dB)” för snabb A/B-jämförelse.",
     el: "Πάτησε «Αναφορά (0 dB)» όποτε θέλεις για άμεση σύγκριση A/B.",
-    fi: "Napauta milloin tahansa ”Referenssi (0 dB)”, niin voit verrata A/B."
+    fi: "Napauta milloin tahansa ”Referenssi (0 dB)”, niin voit verrata A/B."
   },
   "Drücke auf Abspielen und vergleiche mit „Referenz (0 dB)“.": {
     fr: "Appuie sur Lecture et compare avec « Référence (0 dB) ».",
@@ -43283,7 +43283,7 @@ registerColocatedPhrases({
     ar: "اضغط تشغيل وقارن مع «المرجع (0 dB)».",
     sv: "Tryck på Spela upp och jämför med ”Referens (0 dB)”.",
     el: "Πάτησε Αναπαραγωγή και σύγκρινε με την «Αναφορά (0 dB)».",
-    fi: "Paina Soita ja vertaa kohtaan ”Referenssi (0 dB)”."
+    fi: "Paina Soita ja vertaa kohtaan ”Referenssi (0 dB)”."
   },
   "Mit Abweichung": {
     fr: "Avec écart",
@@ -43555,7 +43555,7 @@ registerColocatedPhrases({
     ar: "هنا تحرّك منزلق القناة حيًّا أثناء عزف الفرقة! قارن مع «المرجع (0 dB)» في أي وقت وطابق المستوى بدقة.",
     sv: "Här flyttar du kanalfadern live medan bandet spelar! Jämför med ”Referens (0 dB)” när som helst och matcha exakt samma nivå.",
     el: "Εδώ χειρίζεσαι ζωντανά το ρυθμιστικό καναλιού ενώ παίζει η μπάντα! Σύγκρινε όποτε θέλεις με την «Αναφορά (0 dB)» και ταίριαξε την ένταση.",
-    fi: "Tässä liikutat kanavan liukusäädintä bändin soittaessa! Vertaa milloin tahansa kohtaan ”Referenssi (0 dB)” ja etsi täsmälleen sama voimakkuus."
+    fi: "Tässä liikutat kanavan liukusäädintä bändin soittaessa! Vertaa milloin tahansa kohtaan ”Referenssi (0 dB)” ja etsi täsmälleen sama voimakkuus."
   },
   "Schon ±3 dB verändern, ob ein Instrument nach vorn tritt oder im Band-Klang zurückweicht. Mit dem A/B-Knopf „Referenz (0 dB)“ spürst du jeden Sprung sofort.": {
     fr: "Déjà ±3 dB suffisent pour qu’un instrument avance devant ou recule dans le groupe. Avec le bouton A/B « Référence (0 dB) », chaque palier devient évident.",
@@ -43571,7 +43571,7 @@ registerColocatedPhrases({
     ar: "حتى ±3 dB تغيّر إن كانت الآلة تتقدّم للأمام أو تتراجع داخل الفرقة. والتبديل مع «المرجع (0 dB)» يجعل كل درجة واضحة تمامًا.",
     sv: "Redan ±3 dB avgör om ett instrument kliver fram eller sjunker tillbaka i bandet. Med A/B-knappen ”Referens (0 dB)” känns varje steg direkt.",
     el: "Ακόμα και ±3 dB αλλάζουν αν ένα όργανο βγαίνει μπροστά ή χάνεται στη μπάντα. Με το «Αναφορά (0 dB)» κάθε διαφορά γίνεται αμέσως ξεκάθαρη.",
-    fi: "Jo ±3 dB ratkaisee, astuuko soitin eteen vai vetäytyykö se bändin sekaan. Kun vaihdat kohtaan ”Referenssi (0 dB)”, jokainen porras erottuu selvästi."
+    fi: "Jo ±3 dB ratkaisee, astuuko soitin eteen vai vetäytyykö se bändin sekaan. Kun vaihdat kohtaan ”Referenssi (0 dB)”, jokainen porras erottuu selvästi."
   },
   "Tipp: Erst kurz „Referenz (0 dB)“ drücken, dann zurück in den Mix – dein Ohr merkt sofort, ob das Instrument springt oder wegtaucht!": {
     fr: "Astuce : touche vite « Référence (0 dB) » puis reviens au mix — ton oreille sent tout de suite si l’instrument bondit en avant ou s’efface !",
@@ -43587,7 +43587,7 @@ registerColocatedPhrases({
     ar: "نصيحة: انقر «المرجع (0 dB)» للحظة ثم عُد — ستلتقط أذنك فورًا إن كانت الآلة تقفز للأمام أو تغوص للخلف!",
     sv: "Tips: Tryck kort på ”Referens (0 dB)” och växla tillbaka – örat känner direkt om instrumentet hoppar fram eller backar undan!",
     el: "Συμβουλή: Πάτησε για λίγο «Αναφορά (0 dB)» και γύρισε πίσω – το αυτί σου πιάνει αμέσως αν το όργανο πετάγεται μπροστά ή βυθίζεται!",
-    fi: "Vinkki: Napauta hetkeksi ”Referenssi (0 dB)” ja vaihda takaisin – korvasi huomaa heti, hyppääkö soitin eteen vai väistääkö se taakse!"
+    fi: "Vinkki: Napauta hetkeksi ”Referenssi (0 dB)” ja vaihda takaisin – korvasi huomaa heti, hyppääkö soitin eteen vai väistääkö se taakse!"
   },
   "−6 dB · 0 dB · +6 dB spüren!": {
     fr: "Sentir −6 dB · 0 dB · +6 dB !",
@@ -43603,7 +43603,7 @@ registerColocatedPhrases({
     ar: "تذوّق الفارق: −6 dB · 0 dB · +6 dB!",
     sv: "Känn −6 dB · 0 dB · +6 dB!",
     el: "Νιώσε τα −6 dB · 0 dB · +6 dB!",
-    fi: "Tunne −6 dB · 0 dB · +6 dB!"
+    fi: "Tunne −6 dB · 0 dB · +6 dB!"
   },
   "Hör dir die Funk-Gitarre einmal deutlich leiser, einmal ausgewogen und einmal deutlich lauter an.": {
     fr: "Écoute la guitare funk nettement plus faible, puis équilibrée, puis nettement plus forte.",
@@ -43635,7 +43635,7 @@ registerColocatedPhrases({
     ar: "رائع! هذا الإحساس بالمستوى هو ما تصقله هنا حتى دقة ±1.5 dB.",
     sv: "Toppen! Precis den här nivåkänslan tränar du här ner till ±1,5 dB.",
     el: "Τέλεια! Αυτό ακριβώς το αίσθημα στάθμης ακονίζεις εδώ με ακρίβεια έως ±1,5 dB.",
-    fi: "Hienoa! Juuri tätä voimakkuuden vaistoa harjoittelet täällä ±1,5 dB:iin asti."
+    fi: "Hienoa! Juuri tätä voimakkuuden vaistoa harjoittelet täällä ±1,5 dB:iin asti."
   },
   "−6 dB (Leiser)": {
     fr: "−6 dB (Plus faible)",
@@ -43651,7 +43651,7 @@ registerColocatedPhrases({
     ar: "−6 dB (أخفض)",
     sv: "−6 dB (Svagare)",
     el: "−6 dB (Πιο χαμηλά)",
-    fi: "−6 dB (hiljaisempi)"
+    fi: "−6 dB (hiljaisempi)"
   },
   "Gitarre tritt zurück": {
     fr: "la guitare recule",
@@ -43683,7 +43683,7 @@ registerColocatedPhrases({
     ar: "0 dB (المرجع)",
     sv: "0 dB (Referens)",
     el: "0 dB (Αναφορά)",
-    fi: "0 dB (referenssi)"
+    fi: "0 dB (referenssi)"
   },
   "ausgewogener Mix": {
     fr: "mix équilibré",
@@ -43715,7 +43715,7 @@ registerColocatedPhrases({
     ar: "+6 dB (أعلى)",
     sv: "+6 dB (Starkare)",
     el: "+6 dB (Πιο δυνατά)",
-    fi: "+6 dB (voimakkaampi)"
+    fi: "+6 dB (voimakkaampi)"
   },
   "Gitarre dominiert": {
     fr: "la guitare domine",
@@ -43811,7 +43811,7 @@ registerColocatedPhrases({
     ar: "اسمع المزيج وقارنه مع «المرجع (0 dB)» — مساران خارج التوازن.",
     sv: "Hör mixen och jämför med ”Referens (0 dB)” – två spår ligger fel.",
     el: "Άκουσε τη μίξη και σύγκρινε με «Αναφορά (0 dB)» – δύο κανάλια είναι εκτός στάθμης.",
-    fi: "Kuuntele miksiä ja vertaa kohtaan ”Referenssi (0 dB)” – kaksi raitaa on pielessä."
+    fi: "Kuuntele miksiä ja vertaa kohtaan ”Referenssi (0 dB)” – kaksi raitaa on pielessä."
   },
   "Achte auf die Lautstärke von „{inst}“ und vergleiche mit „Referenz (0 dB)“!": {
     fr: "Concentre-toi sur le volume de « {inst} » et compare avec « Référence (0 dB) » !",
@@ -43827,7 +43827,7 @@ registerColocatedPhrases({
     ar: "ركّز على «{inst}» وقارنه مع «المرجع (0 dB)»!",
     sv: "Fokusera på nivån hos ”{inst}” och jämför med ”Referens (0 dB)”!",
     el: "Εστίασε στη στάθμη του «{inst}» και σύγκρινε με «Αναφορά (0 dB)»!",
-    fi: "Keskity tähän: ”{inst}”. Vertaa kohtaan ”Referenssi (0 dB)”!"
+    fi: "Keskity tähän: ”{inst}”. Vertaa kohtaan ”Referenssi (0 dB)”!"
   },
   "Jetzt du – bestätige die Balance!": {
     fr: "À toi — confirme la balance !",
@@ -43907,7 +43907,7 @@ registerColocatedPhrases({
     ar: "بدّل بين المزيج و«المرجع (0 dB)» — هل تتقدّم الآلة أم تتراجع؟",
     sv: "Växla mellan Mix och ”Referens (0 dB)” – kliver instrumentet fram eller sjunker det tillbaka?",
     el: "Άλλαξε ανάμεσα στη μίξη και στην «Αναφορά (0 dB)» – πετάγεται το όργανο μπροστά ή κάνει βήμα πίσω;",
-    fi: "Vaihtele miksin ja kohdan ”Referenssi (0 dB)” välillä – hyppääkö soitin eteen vai vetäytyykö se?"
+    fi: "Vaihtele miksin ja kohdan ”Referenssi (0 dB)” välillä – hyppääkö soitin eteen vai vetäytyykö se?"
   },
   "Tipp: Hier ist gar nichts verändert – beide Versionen sind gleich laut.": {
     fr: "Indice : rien n’a bougé ici — les deux versions ont exactement le même volume.",
@@ -43971,7 +43971,7 @@ registerColocatedPhrases({
     ar: "ممتاز! الإحساس بـ ±3 dB و±1.5 dB يفيدك في كل مزيج.",
     sv: "Grymt! Känslan för ±3 dB och ±1,5 dB i A/B hjälper dig i varje mix.",
     el: "Τέλεια! Η αίσθηση A/B για ±3 dB και ±1,5 dB βοηθά σε κάθε μίξη.",
-    fi: "Loistavaa! ±3 dB:n ja ±1,5 dB:n kuulemisesta on hyötyä jokaisessa miksissä."
+    fi: "Loistavaa! ±3 dB:n ja ±1,5 dB:n kuulemisesta on hyötyä jokaisessa miksissä."
   },
   "3 Tiefen-Ebenen": {
     fr: "3 plans de profondeur",
@@ -46483,7 +46483,7 @@ registerColocatedPhrases({
     ar: "مرجع دون تغيير (0 dB): تجلس الآلة تمامًا في التوازن الأساسي للفرقة.",
     sv: "Oförändrad referens (0 dB): Instrumentet sitter exakt i bandets grundbalans.",
     el: "Αμετάβλητη αναφορά (0 dB): Το όργανο κάθεται ακριβώς στη βασική ισορροπία της μπάντας.",
-    fi: "Muuttumaton referenssi (0 dB): Soitin on täsmälleen bändin perustasapainossa."
+    fi: "Muuttumaton referenssi (0 dB): Soitin on täsmälleen bändin perustasapainossa."
   },
   "Eine feine Anhebung (+1,5 dB): Das Instrument rückt nur einen Hauch weiter nach vorn.": {
     fr: "Léger relèvement (+1,5 dB) : l’instrument avance à peine d’un souffle.",
@@ -46499,7 +46499,7 @@ registerColocatedPhrases({
     ar: "رفع طفيف (+1.5 dB): تتقدّم الآلة قليلًا جدًا نحو الأمام.",
     sv: "En fin höjning (+1,5 dB): Instrumentet kliver bara aningen närmare.",
     el: "Λεπτή ενίσχυση (+1,5 dB): Το όργανο έρχεται ελάχιστα πιο κοντά.",
-    fi: "Pieni nosto (+1,5 dB): Soitin siirtyy aavistuksen lähemmäs."
+    fi: "Pieni nosto (+1,5 dB): Soitin siirtyy aavistuksen lähemmäs."
   },
   "Eine feine Absenkung (−1,5 dB): Das Instrument tritt nur ganz leicht in den Hintergrund.": {
     fr: "Légère baisse (−1,5 dB) : l’instrument recule tout doucement à l’arrière-plan.",
@@ -46515,7 +46515,7 @@ registerColocatedPhrases({
     ar: "خفض طفيف (−1.5 dB): تتراجع الآلة قليلًا جدًا نحو الخلف.",
     sv: "En fin sänkning (−1,5 dB): Instrumentet backar bara helt lätt in i bakgrunden.",
     el: "Λεπτή μείωση (−1,5 dB): Το όργανο υποχωρεί ελάχιστα στο βάθος.",
-    fi: "Pieni lasku (−1,5 dB): Soitin vetäytyy aavistuksen verran."
+    fi: "Pieni lasku (−1,5 dB): Soitin vetäytyy aavistuksen verran."
   },
   "Etwa +3 dB entsprechen der doppelten Schallleistung – das Instrument hebt sich klar von der Band ab.": {
     fr: "Environ +3 dB doublent la puissance acoustique — l’instrument se détache nettement du groupe.",
@@ -46531,7 +46531,7 @@ registerColocatedPhrases({
     ar: "نحو +3 dB يضاعف القدرة الصوتية — فتبرز الآلة بوضوح أمام الفرقة.",
     sv: "Cirka +3 dB motsvarar dubbel ljudeffekt – instrumentet kliver tydligt fram framför bandet.",
     el: "Περίπου +3 dB διπλασιάζουν την ακουστική ισχύ – το όργανο ξεχωρίζει καθαρά μπροστά από την μπάντα.",
-    fi: "Noin +3 dB kaksinkertaistaa äänitehon – soitin astuu selvästi bändin eteen."
+    fi: "Noin +3 dB kaksinkertaistaa äänitehon – soitin astuu selvästi bändin eteen."
   },
   "Etwa −3 dB halbieren die Schallleistung – das Instrument weicht spürbar hinter die Band zurück.": {
     fr: "Environ −3 dB divisent par deux la puissance acoustique — l’instrument passe nettement derrière le groupe.",
@@ -46547,7 +46547,7 @@ registerColocatedPhrases({
     ar: "نحو −3 dB ينصّف القدرة الصوتية — فتتراجع الآلة بوضوح خلف الفرقة.",
     sv: "Cirka −3 dB halverar ljudeffekten – instrumentet faller märkbart tillbaka bakom bandet.",
     el: "Περίπου −3 dB υποδιπλασιάζουν την ακουστική ισχύ – το όργανο πέφτει αισθητά πίσω από την μπάντα.",
-    fi: "Noin −3 dB puolittaa äänitehon – soitin jää selvästi bändin taakse."
+    fi: "Noin −3 dB puolittaa äänitehon – soitin jää selvästi bändin taakse."
   },
   "Rund +6 dB verdoppeln den Pegel – das Instrument steht dominant ganz vorn im Mix.": {
     fr: "Environ +6 dB doublent le niveau du signal — l’instrument domine tout devant dans le mix.",
@@ -46563,7 +46563,7 @@ registerColocatedPhrases({
     ar: "نحو +6 dB يضاعف مطال الإشارة — فتسيطر الآلة في مقدمة المزيج تمامًا.",
     sv: "Cirka +6 dB fördubblar signalnivån – instrumentet dominerar längst fram i mixen.",
     el: "Περίπου +6 dB διπλασιάζουν το πλάτος σήματος – το όργανο κυριαρχεί μπροστά στη μίξη.",
-    fi: "Noin +6 dB kaksinkertaistaa signaalin amplitudin – soitin hallitsee aivan miksin edessä."
+    fi: "Noin +6 dB kaksinkertaistaa signaalin amplitudin – soitin hallitsee aivan miksin edessä."
   },
   "Rund −6 dB halbieren den Pegel – das Instrument ist deutlich leiser und tritt stark zurück.": {
     fr: "Environ −6 dB réduisent le niveau de moitié — l’instrument est nettement plus faible et très en retrait.",
@@ -46579,7 +46579,7 @@ registerColocatedPhrases({
     ar: "نحو −6 dB ينصّف مطال الإشارة — فتبدو الآلة أخفض بوضوح في الخلف.",
     sv: "Cirka −6 dB halverar signalnivån – instrumentet är tydligt svagare och sitter långt bak.",
     el: "Περίπου −6 dB υποδιπλασιάζουν το πλάτος σήματος – το όργανο κάθεται αισθητά πιο σιγανά στο βάθος.",
-    fi: "Noin −6 dB puolittaa signaalin amplitudin – soitin soi selvästi hiljaisempana taustalla."
+    fi: "Noin −6 dB puolittaa signaalin amplitudin – soitin soi selvästi hiljaisempana taustalla."
   },
   "Trocken (ohne Hall): Jeder Ton bricht sauber ab, sobald er endet – maximale Direktheit.": {
     fr: "Sec (sans réverb) : chaque note s’arrête net dès qu’elle finit — proximité maximale.",

@@ -1946,7 +1946,7 @@ registerColocatedStatic({
     da: "Arpeggioer, samklange, omvendinger",
     no: "Arpeggioer, samklanger, omvendinger",
     el: "Αρπισμοί, συνηχήσεις, αναστροφές",
-    fi: "Murtosoinnut, yhtä aikaa soivat soinnut, käännökset"
+    fi: "Murrettuina, yhtä aikaa ja käännöksinä"
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
@@ -1964,7 +1964,7 @@ registerColocatedStatic({
     da: "Arpeggioer og samklange",
     no: "Arpeggioer og samklanger",
     el: "Αρπισμοί και ταυτόχρονες συγχορδίες",
-    fi: "Murtosoinnut ja yhtä aikaa soivat soinnut"
+    fi: "Murrettuina ja yhtä aikaa"
   },
   "home.catCadences": {
     de: "Kadenzen",
@@ -9362,7 +9362,7 @@ registerColocatedStatic({
     da: "Naturlig",
     no: "Naturlig",
     el: "Φυσικός",
-    fi: "Luonnollinen"
+    fi: "Luonteva"
   },
   "settings.pianoCharConcert": {
     de: "Konzertsaal",
@@ -9380,7 +9380,7 @@ registerColocatedStatic({
     da: "Koncertsal",
     no: "Konsertsal",
     el: "Αίθουσα συναυλιών",
-    fi: "Konserttisali"
+    fi: "Sali"
   },
   "settings.reverbPerInstHeading": {
     de: "Hall pro Instrument",

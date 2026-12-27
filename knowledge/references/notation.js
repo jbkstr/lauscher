@@ -3286,7 +3286,7 @@ registerRenderers("notation", {
       </p>
       <ul class="k-physics-list">
         <li><strong>Jokainen oktaaviala alkaa C:stä:</strong> Oktaavinumero on voimassa <code>C</code>:stä <code>H</code>:hon ja vaihtuu vasta seuraavassa C:ssä. Siksi <code>H3</code> on heti <code>C4</code>:n <em>alapuolella</em>, ei sen yläpuolella.</li>
-        <li><strong>Kansainvälinen merkintä:</strong> Keski-C on <code>C4</code> ja viritysääni A on <code>A4</code> = 440 Hz. Oktaavia ylempänä on <code>C5</code>, oktaavia alempana <code>C3</code>. Piano ulottuu <code>A0</code>:sta <code>C8</code>:aan.</li>
+        <li><strong>Kansainvälinen merkintä:</strong> Keski-C on <code>C4</code> ja viritysääni A on <code>A4</code> = 440 Hz. Oktaavia ylempänä on <code>C5</code>, oktaavia alempana <code>C3</code>. Piano ulottuu <code>A0</code>:sta <code>C8</code>:aan.</li>
         <li><strong>Perinteinen merkintä (myös Suomessa, Helmholtzin mukaan):</strong> Isot ja pienet kirjaimet sekä viivat. <code>C</code> (suuri oktaavi) = C2, <code>c</code> (pieni oktaavi) = C3, <code>c'</code> (yksiviivainen oktaavi) = C4, <code>c''</code> (kaksiviivainen) = C5, <code>c'''</code> (kolmiviivainen) = C6. Suuren oktaavin alapuolella ovat <code>C₁</code> (kontraoktaavi, = C1) ja <code>C₂</code> (subkontraoktaavi, = C0).</li>
         <li><strong>Miksi isoja ja pieniä kirjaimia?</strong> Nimet ovat peräisin vanhasta saksalaisesta urkutabulatuurista: matalat sävelet kirjoitettiin isoilla kirjaimilla, korkeammat pienillä, ja jokainen seuraava oktaavi sai viivan kirjaimen päälle – siitä ”yksiviivainen”, ”kaksiviivainen” ja niin edelleen. Muistisääntö pienille kirjaimille: viivojen määrä + 3 = oktaavinumero.</li>
       </ul>
@@ -3314,11 +3314,11 @@ registerRenderers("notation", {
       </div>
       <p><strong>Pianon kaikki oktaavialat yhdellä silmäyksellä:</strong></p>
       <ul class="k-physics-list">
-        <li><strong>Oktaavi 0</strong> (subkontraoktaavi, <code>C₂ – H₂</code>): vain pianon kolme matalinta kosketinta, <code>A0</code>:sta alkaen (27,5 Hz).</li>
-        <li><strong>Oktaavi 1</strong> (kontraoktaavi, <code>C₁ – H₁</code>): syvimmät bassosävelet, esim. kontrabasson ja bassokitaran matala <code>E1</code> (41 Hz).</li>
+        <li><strong>Oktaavi 0</strong> (subkontraoktaavi, <code>C₂ – H₂</code>): vain pianon kolme matalinta kosketinta, <code>A0</code>:sta alkaen (27,5 Hz).</li>
+        <li><strong>Oktaavi 1</strong> (kontraoktaavi, <code>C₁ – H₁</code>): syvimmät bassosävelet, esim. kontrabasson ja bassokitaran matala <code>E1</code> (41 Hz).</li>
         <li><strong>Oktaavi 2</strong> (suuri oktaavi, <code>C – H</code>): esim. sellon C-kieli ja kitaran matala <code>E2</code>.</li>
         <li><strong>Oktaavi 3</strong> (pieni oktaavi, <code>c – h</code>): miesäänten ydinalue; viulun matalin sävel on <code>G3</code>.</li>
-        <li><strong>Oktaavi 4</strong> (yksiviivainen oktaavi, <code>c' – h'</code>): keski-C ja viritysääni <code>A4</code> = 440 Hz.</li>
+        <li><strong>Oktaavi 4</strong> (yksiviivainen oktaavi, <code>c' – h'</code>): keski-C ja viritysääni <code>A4</code> = 440 Hz.</li>
         <li><strong>Oktaavi 5</strong> (kaksiviivainen oktaavi, <code>c'' – h''</code>): korkeat naisäänet, huilu ja viulu.</li>
         <li><strong>Oktaavi 6</strong> (kolmiviivainen oktaavi, <code>c''' – h'''</code>): pikkolo ja sopraanon huippusävelet – Yön kuningatar laulaa <code>F6</code>:een asti.</li>
         <li><strong>Oktaavi 7</strong> (neliviivainen oktaavi, <code>c'''' – h''''</code>), ja sen jälkeen enää <code>C8</code>, pianon korkein kosketin.</li>

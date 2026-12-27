@@ -3464,11 +3464,11 @@ registerRenderers("physics", {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>Hertsi (Hz) = nopeus</strong>
-          <span><code>65 Hz</code> (matala <code>C2</code>) värähtelee 65 kertaa sekunnissa – ilmassa <strong>5,24 metrin</strong> aalto! <code>440 Hz</code> (<code>A4</code>) on enää vain <strong>78 cm</strong>.</span>
+          <span><code>65 Hz</code> (matala <code>C2</code>) värähtelee 65 kertaa sekunnissa – ilmassa <strong>5,24 metrin</strong> aalto! <code>440 Hz</code> (<code>A4</code>) on enää vain <strong>78 cm</strong>.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Oktaavi = kaksinkertainen nopeus</strong>
-          <span>Korvasi seuraa suhteita eikä hertsejä: hyppy <code>220 → 440 Hz</code> (+220 Hz) ja hyppy <code>440 → 880 Hz</code> (+440 Hz) tuntuvat täsmälleen yhtä suurilta – 2:1!</span>
+          <span>Korvasi seuraa suhteita eikä hertsejä: hyppy <code>220 → 440 Hz</code> (+220 Hz) ja hyppy <code>440 → 880 Hz</code> (+440 Hz) tuntuvat täsmälleen yhtä suurilta – 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Amplitudi = voimakkuus</strong>
@@ -3481,9 +3481,9 @@ registerRenderers("physics", {
       </div>
 
       <div class="k-meta-box">
-        <strong>Kuuntele – oktaavihyppyjä ja aaltomuotoja sävelellä C4 (261,6 Hz):</strong>
+        <strong>Kuuntele – oktaavihyppyjä ja aaltomuotoja sävelellä C4 (261,6 Hz):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Puhdas siniaalto</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Kolmioaalto (pehmeämpi)</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sahalaita-aalto (terävä)</button>
@@ -3494,7 +3494,7 @@ registerRenderers("physics", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. Taajuusspektri</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Soinnin sormenjälki: mitä sävelen sisällä oikeastaan on?</h4>
       <p>
@@ -3532,19 +3532,19 @@ registerRenderers("physics", {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Alabasso ja basso (20 – 250 Hz)</strong>
+          <strong>Alabasso ja basso (20 – 250 Hz)</strong>
           <span>Basarit, bassolinjat, matala perusta. Pitkiä aaltoja, jotka tunnet usein rinnassasi ennen kuin ehdit eritellä niitä.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Keskialue ja lämpö (250 Hz – 2 kHz)</strong>
+          <strong>Keskialue ja lämpö (250 Hz – 2 kHz)</strong>
           <span>Laulu, pianon runko, kitarasoinnut. Tämä alue tuo täyteläisyyttä – liika kuulostaa laatikkomaiselta.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Preesens ja terä (2 – 6 kHz)</strong>
+          <strong>Preesens ja terä (2 – 6 kHz)</strong>
           <span>Konsonantit (”T”, ”K”), plektran naksahdukset, virvelin napsahdus. Ihmiskorva on juuri tässä erityisen herkkä.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Ilma ja hohto (6 – 20 kHz)</strong>
+          <strong>Ilma ja hohto (6 – 20 kHz)</strong>
           <span>Symbaalien sihinä, laulun hengitys, hieno yläkimallus ihmisen kuulon ylärajaan asti.</span>
         </div>
       </div>
@@ -3618,10 +3618,10 @@ registerRenderers("physics", {
         Soita kaksi lähes samaan korkeuteen viritettyä kieltä, niin aaltojen huiput osuvat hetkeksi päällekkäin (kaksi kertaa voimakkaammin) ja kumoavat sitten toisensa (hetken hiljempaa). Tätä hidasta ”vau-vau-vau”-sykintää kutsutaan <strong>huojunnaksi</strong>. Sykäysten määrä sekunnissa on täsmälleen sävelten <strong>ero hertseinä</strong> – kun kielet ovat vireessä, huojunta katoaa!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · täysin tasainen)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 sykäystä/s)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · nopea väreily)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · karhea kitka)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · täysin tasainen)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 sykäystä/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · nopea väreily)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · karhea kitka)</button>
       </div>
     </article>
 

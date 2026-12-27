@@ -744,7 +744,7 @@ registerColocatedTables({
       ar: "التآلفات (أربيجيو ↗)",
       sv: "Ackord (arpeggio ↗)",
       el: "Συγχορδίες (αρπισμός ↗)",
-      fi: "Soinnut (murtosointu ↗)"
+      fi: "Murtosoinnut ↗"
     },
     "chord-arp-down": {
       en: "Chords (Arpeggio ↘)",
@@ -761,7 +761,7 @@ registerColocatedTables({
       ar: "التآلفات (أربيجيو ↘)",
       sv: "Ackord (arpeggio ↘)",
       el: "Συγχορδίες (αρπισμός ↘)",
-      fi: "Soinnut (murtosointu ↘)"
+      fi: "Murtosoinnut ↘"
     },
     "interval-chords": {
       en: "Chords (Simultaneous)",
@@ -4183,7 +4183,7 @@ registerColocatedTables({
       ar: { symbol: "63 Hz", roman: "63 Hz", short: "سب-باص", label: "63 Hz – سب-باص وعمق الكيك" },
       sv: { symbol: "63 Hz", roman: "63 Hz", short: "Subbas", label: "63 Hz – Subbas och kicktryck" },
       el: { symbol: "63 Hz", roman: "63 Hz", short: "Υπομπάσα", label: "63 Hz – Υπομπάσα και βάρος του kick" },
-      fi: { symbol: "63 Hz", roman: "63 Hz", short: "Alabasso", label: "63 Hz – alabasso ja basarin tömähdys" }
+      fi: { symbol: "63 Hz", roman: "63 Hz", short: "Alabasso", label: "63 Hz – alabasso ja basarin tömähdys" }
     },
     "125": {
       en: { symbol: "125 Hz", roman: "125 Hz", short: "Bass", label: "125 Hz – Bass Punch & Warmth" },
@@ -4200,7 +4200,7 @@ registerColocatedTables({
       ar: { symbol: "125 Hz", roman: "125 Hz", short: "باص", label: "125 Hz – قوة الباص والدفء" },
       sv: { symbol: "125 Hz", roman: "125 Hz", short: "Bas", label: "125 Hz – Bastryck och värme" },
       el: { symbol: "125 Hz", roman: "125 Hz", short: "Μπάσα", label: "125 Hz – Δύναμη και ζεστασιά στα μπάσα" },
-      fi: { symbol: "125 Hz", roman: "125 Hz", short: "Basso", label: "125 Hz – basson isku ja lämpö" }
+      fi: { symbol: "125 Hz", roman: "125 Hz", short: "Basso", label: "125 Hz – basson isku ja lämpö" }
     },
     "250": {
       en: { symbol: "250 Hz", roman: "250 Hz", short: "Low-Mids", label: "250 Hz – Low-Mids (“Mud” Zone)" },
@@ -4217,7 +4217,7 @@ registerColocatedTables({
       ar: { symbol: "250 Hz", roman: "250 Hz", short: "متوسط منخفض", label: "250 Hz – المتوسط المنخفض (منطقة «العكارة»)" },
       sv: { symbol: "250 Hz", roman: "250 Hz", short: "Lågmellan", label: "250 Hz – Lågt mellanregister (”grumligt”)" },
       el: { symbol: "250 Hz", roman: "250 Hz", short: "Χαμηλές μεσαίες", label: "250 Hz – Χαμηλές μεσαίες (ζώνη «λάσπης»)" },
-      fi: { symbol: "250 Hz", roman: "250 Hz", short: "Alakeskiäänet", label: "250 Hz – alakeskiäänet (”mutainen” alue)" }
+      fi: { symbol: "250 Hz", roman: "250 Hz", short: "Alakeskiäänet", label: "250 Hz – alakeskiäänet (”mutainen” alue)" }
     },
     "500": {
       en: { symbol: "500 Hz", roman: "500 Hz", short: "Boxiness", label: "500 Hz – Lower Mids (“Boxy”)" },
@@ -4244,7 +4244,7 @@ registerColocatedTables({
       ar: { symbol: "500 Hz", roman: "500 Hz", short: "صندوقي", label: "500 Hz – المتوسط السفلي («صندوقي»)" },
       sv: { symbol: "500 Hz", roman: "500 Hz", short: "Burkigt", label: "500 Hz – Undre mellanregister (”burkigt”)" },
       el: { symbol: "500 Hz", roman: "500 Hz", short: "Ήχος κουτιού", label: "500 Hz – Κάτω μεσαίες («σαν κουτί»)" },
-      fi: { symbol: "500 Hz", roman: "500 Hz", short: "Laatikkomaisuus", label: "500 Hz – alemmat keskiäänet (”laatikkomainen”)" }
+      fi: { symbol: "500 Hz", roman: "500 Hz", short: "Laatikkomaisuus", label: "500 Hz – alemmat keskiäänet (”laatikkomainen”)" }
     },
     "800": {
       en: { symbol: "800 Hz", roman: "800 Hz", short: "Core Mids", label: "800 Hz – Nasal Mids & Wood" },
@@ -4261,7 +4261,7 @@ registerColocatedTables({
       ar: { symbol: "800 Hz", roman: "800 Hz", short: "قلب المتوسط", label: "800 Hz – متوسط أنفي وخشبي" },
       sv: { symbol: "800 Hz", roman: "800 Hz", short: "Kärnmellan", label: "800 Hz – Nasalt mellanregister och trä" },
       el: { symbol: "800 Hz", roman: "800 Hz", short: "Κεντρικές μεσαίες", label: "800 Hz – Ένρινες μεσαίες και ξύλο" },
-      fi: { symbol: "800 Hz", roman: "800 Hz", short: "Ydinkeskialue", label: "800 Hz – nasaalit keskiäänet ja puumaisuus" }
+      fi: { symbol: "800 Hz", roman: "800 Hz", short: "Ydinkeskialue", label: "800 Hz – nasaalit keskiäänet ja puumaisuus" }
     },
     "1000": {
       en: { symbol: "1 kHz", roman: "1 kHz", short: "Core", label: "1 kHz – Center Midrange" },
@@ -4278,7 +4278,7 @@ registerColocatedTables({
       ar: { symbol: "1 kHz", roman: "1 kHz", short: "المركز", label: "1 kHz – منتصف النطاق المتوسط" },
       sv: { symbol: "1 kHz", roman: "1 kHz", short: "Kärna", label: "1 kHz – Mitten av mellanregistret" },
       el: { symbol: "1 kHz", roman: "1 kHz", short: "Κέντρο", label: "1 kHz – Κέντρο των μεσαίων" },
-      fi: { symbol: "1 kHz", roman: "1 kHz", short: "Ydin", label: "1 kHz – keskialueen ydin" }
+      fi: { symbol: "1 kHz", roman: "1 kHz", short: "Ydin", label: "1 kHz – keskialueen ydin" }
     },
     "1600": {
       en: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "Attack", label: "1.6 kHz – Upper-Mid Attack" },
@@ -4295,7 +4295,7 @@ registerColocatedTables({
       ar: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "هجوم الصوت", label: "1.6 kHz – هجوم المتوسط العلوي" },
       sv: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack", label: "1,6 kHz – Attack i övre mellanregistret" },
       el: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ατάκα", label: "1,6 kHz – Ατάκα στις πάνω μεσαίες" },
-      fi: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Aluke", label: "1,6 kHz – yläkeskiäänten aluke" }
+      fi: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Aluke", label: "1,6 kHz – yläkeskiäänten aluke" }
     },
     "2000": {
       en: { symbol: "2 kHz", roman: "2 kHz", short: "Presence", label: "2 kHz – Vocal Focus & Presence" },
@@ -4312,7 +4312,7 @@ registerColocatedTables({
       ar: { symbol: "2 kHz", roman: "2 kHz", short: "الحضور", label: "2 kHz – وضوح الغناء والحضور" },
       sv: { symbol: "2 kHz", roman: "2 kHz", short: "Närvaro", label: "2 kHz – Röstfokus och närvaro" },
       el: { symbol: "2 kHz", roman: "2 kHz", short: "Παρουσία", label: "2 kHz – Εστίαση και παρουσία φωνής" },
-      fi: { symbol: "2 kHz", roman: "2 kHz", short: "Läsnäolo", label: "2 kHz – laulun selkeys ja läsnäolo" }
+      fi: { symbol: "2 kHz", roman: "2 kHz", short: "Läsnäolo", label: "2 kHz – laulun selkeys ja läsnäolo" }
     },
     "2500": {
       en: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "Edge", label: "2.5 kHz – Bite & Cut-Through" },
@@ -4329,7 +4329,7 @@ registerColocatedTables({
       ar: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "الحدّة", label: "2.5 kHz – الحدّة والاختراق في المكس" },
       sv: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Bett", label: "2,5 kHz – Bett och genomslag" },
       el: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Αιχμή", label: "2,5 kHz – Αιχμή και διαπεραστικότητα" },
-      fi: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Terävyys", label: "2,5 kHz – purevuus ja erottuvuus" }
+      fi: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Terävyys", label: "2,5 kHz – purevuus ja erottuvuus" }
     },
     "4000": {
       en: { symbol: "4 kHz", roman: "4 kHz", short: "Direct", label: "4 kHz – Definition & Consonants" },
@@ -4346,7 +4346,7 @@ registerColocatedTables({
       ar: { symbol: "4 kHz", roman: "4 kHz", short: "التفاصيل", label: "4 kHz – الدقّة والحروف الساكنة" },
       sv: { symbol: "4 kHz", roman: "4 kHz", short: "Direkt", label: "4 kHz – Tydlighet och konsonanter" },
       el: { symbol: "4 kHz", roman: "4 kHz", short: "Αμεσότητα", label: "4 kHz – Ευκρίνεια και σύμφωνα" },
-      fi: { symbol: "4 kHz", roman: "4 kHz", short: "Suoruus", label: "4 kHz – selkeys ja konsonantit" }
+      fi: { symbol: "4 kHz", roman: "4 kHz", short: "Suoruus", label: "4 kHz – selkeys ja konsonantit" }
     },
     "6300": {
       en: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "Sibilance", label: "6.3 kHz – Sibilance & Crispness" },
@@ -4363,7 +4363,7 @@ registerColocatedTables({
       ar: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "الصفير", label: "6.3 kHz – الصفير (Sibilance) والنقاء" },
       sv: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-ljud", label: "6,3 kHz – S-ljud och skärpa" },
       el: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Συριστικά", label: "6,3 kHz – Συριστικά και τραγανότητα" },
-      fi: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-äänteet", label: "6,3 kHz – s-äänteet ja raikkaus" }
+      fi: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-äänteet", label: "6,3 kHz – s-äänteet ja raikkaus" }
     },
     "8000": {
       en: { symbol: "8 kHz", roman: "8 kHz", short: "Sparkle", label: "8 kHz – High-End Sparkle & Sheen" },
@@ -4380,7 +4380,7 @@ registerColocatedTables({
       ar: { symbol: "8 kHz", roman: "8 kHz", short: "البريق", label: "8 kHz – بريق الترددات العالية ولمعانها" },
       sv: { symbol: "8 kHz", roman: "8 kHz", short: "Glans", label: "8 kHz – Diskantglans och skimmer" },
       el: { symbol: "8 kHz", roman: "8 kHz", short: "Λάμψη", label: "8 kHz – Λάμψη στις υψηλές" },
-      fi: { symbol: "8 kHz", roman: "8 kHz", short: "Kimallus", label: "8 kHz – diskantin kimallus ja kiilto" }
+      fi: { symbol: "8 kHz", roman: "8 kHz", short: "Kimallus", label: "8 kHz – diskantin kimallus ja kiilto" }
     },
     "12000": {
       en: { symbol: "12 kHz", roman: "12 kHz", short: "Air", label: "12 kHz – Super-Highs & “Air” Band" },
@@ -4397,7 +4397,7 @@ registerColocatedTables({
       ar: { symbol: "12 kHz", roman: "12 kHz", short: "الهواء (Air)", label: "12 kHz – الترددات الفائقة ونطاق «Air»" },
       sv: { symbol: "12 kHz", roman: "12 kHz", short: "Luft", label: "12 kHz – Högsta diskanten och ”luft”" },
       el: { symbol: "12 kHz", roman: "12 kHz", short: "Αέρας", label: "12 kHz – Πολύ υψηλές και «αέρας»" },
-      fi: { symbol: "12 kHz", roman: "12 kHz", short: "Ilma", label: "12 kHz – ylin diskantti ja ”ilma”" }
+      fi: { symbol: "12 kHz", roman: "12 kHz", short: "Ilma", label: "12 kHz – ylin diskantti ja ”ilma”" }
     }
   },
   prodLevelLabels: {

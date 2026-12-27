@@ -2529,7 +2529,7 @@ registerArticle({
 
         <h3>5. Indonesia (Jaava ja Bali): gamelan, sléndro, pélog ja meren aallot</h3>
         <p>
-          Harva perinne haastaa länsimaisia oletuksia yhtä rohkeasti kuin Jaavan ja Balin pronssiset <strong>gamelan</strong>-orkesterit. Yhteistä viritystaajuutta kuten <code>A = 440 Hz</code> ei ole: <strong>jokaisella merkittävällä gamelan-orkesterilla on oma, tarkoin varjeltu virityksensä!</strong> Kaksi eri orkesteria ei yleensä voi edes soittaa yhdessä – jokainen vaalii omaa elävää sointiaan.
+          Harva perinne haastaa länsimaisia oletuksia yhtä rohkeasti kuin Jaavan ja Balin pronssiset <strong>gamelan</strong>-orkesterit. Yhteistä viritystaajuutta kuten <code>A = 440 Hz</code> ei ole: <strong>jokaisella merkittävällä gamelan-orkesterilla on oma, tarkoin varjeltu virityksensä!</strong> Kaksi eri orkesteria ei yleensä voi edes soittaa yhdessä – jokainen vaalii omaa elävää sointiaan.
         </p>
 
         <div class="k-compare-grid">
@@ -2539,13 +2539,13 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog ja ombak (väreilevä ”aalto”)</h5>
-            <p><strong>Pélogissa</strong> on 7 epätasaisin välein olevaa säveltä (pieniä askeleita ja suuria hyppyjä), joista valitaan viisisävelisiä moodeja. Balilaisessa gamelanissa pronssiset metallofonit viritetään pareittain: <em>pengumbang</em> (hieman matalampi) ja sen kaksonen <em>pengisep</em> ( <strong>5–8 Hz korkeampi</strong>). Yhdessä soitettuina niistä syntyy <strong>ombak</strong> (”meren aalto”) – tarkoituksellinen akustinen sykintä, jossa pientä vire-eroa arvostetaan yhteissoinnin sieluna.</p>
+            <p><strong>Pélogissa</strong> on 7 epätasaisin välein olevaa säveltä (pieniä askeleita ja suuria hyppyjä), joista valitaan viisisävelisiä moodeja. Balilaisessa gamelanissa pronssiset metallofonit viritetään pareittain: <em>pengumbang</em> (hieman matalampi) ja sen kaksonen <em>pengisep</em> ( <strong>5–8 Hz korkeampi</strong>). Yhdessä soitettuina niistä syntyy <strong>ombak</strong> (”meren aalto”) – tarkoituksellinen akustinen sykintä, jossa pientä vire-eroa arvostetaan yhteissoinnin sieluna.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
           <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko ( 240 ct, tasavälinen)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta ( 7 Hz)</button>
         </div>
 
         <h3>6. Saharan eteläpuolinen Afrikka ja Itä-Aasia: polyrytmi, blue notet ja hiljaisuuden taito</h3>

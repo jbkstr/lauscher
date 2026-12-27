@@ -1811,6 +1811,8 @@
   font-weight: 700;
   line-height: 1.26;
   color: var(--raccoon-dark);
+  -webkit-hyphens: manual;
+  hyphens: manual;
   overflow-wrap: break-word;
   word-break: normal;
   white-space: normal;

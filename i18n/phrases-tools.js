@@ -537,7 +537,7 @@ registerColocatedPhrases({
     no: "Kompakt oppvarming (ca. 3 min)",
     nl: "Compacte warming-up (ca. 3 min.)",
     el: "Σύντομο ζέσταμα (περίπου 3 λεπτά)",
-    fi: "Tiivis lämmittely (n. 3 min)"
+    fi: "Tiivis lämmittely (n. 3 min)"
   },
   "Kopfklang behutsam in die entspannte Mittellage mitnehmen und weich abrunden.": {
     fr: "Ramène doucement la résonance de tête vers le médium détendu.",
@@ -6109,7 +6109,7 @@ registerColocatedPhrases({
     no: "Mollpentatonikk",
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
-    fi: "Mollipentatoninen"
+    fi: "Pentatoninen molli"
   },
   "Dur-Pentatonik": {
     fr: "Pentatonique majeure",
@@ -6125,7 +6125,7 @@ registerColocatedPhrases({
     no: "Durpentatonikk",
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
-    fi: "Duuripentatoninen"
+    fi: "Pentatoninen duuri"
   },
   "Moll-Blues": {
     fr: "Blues mineur",
@@ -7022,7 +7022,7 @@ registerColocatedPhrases({
     da: "Klinger i",
     no: "Klinger i",
     el: "Ηχεί σε",
-    fi: "Soi sävellajissa"
+    fi: "Soiva sävellaji"
   },
   "Kapodaster": {
     fr: "Capodastre",
@@ -7086,7 +7086,7 @@ registerColocatedPhrases({
     da: "Spil grebene fra",
     no: "Spill grepene fra",
     el: "Παίξε σχήματα από",
-    fi: "Otteet kuin sävellajissa"
+    fi: "Otteiden sävellaji"
   },
   "Klingende Ausgangstonart": {
     fr: "Tonalité de départ (son réel)",

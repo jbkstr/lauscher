@@ -1055,17 +1055,17 @@ registerArticle({
         <span class="k-card-tag tag-peach">Taajuuksien kuuleminen</span>
         <h2>Kartta 20 hertsistä 20 kilohertsiin</h2>
         <p class="article-lead">
-          Studiossa tuskin kukaan sanoo: ”Lisää 3 dB kohtaan 2,5 kHz, kiitos.” Sen sijaan kuulet: ”Kitara kaipaa lisää terää”, ”Miksaus on mutainen” tai ”Anna laululle vähän ilmaa”. Kuvien takana on varsin tarkkoja taajuusalueita. Kun tunnet ne, ymmärrät miksausvinkit heti – ja löydät alueet nopeammin tuotantoharjoituksissa.
+          Studiossa tuskin kukaan sanoo: ”Lisää 3 dB kohtaan 2,5 kHz, kiitos.” Sen sijaan kuulet: ”Kitara kaipaa lisää terää”, ”Miksaus on mutainen” tai ”Anna laululle vähän ilmaa”. Kuvien takana on varsin tarkkoja taajuusalueita. Kun tunnet ne, ymmärrät miksausvinkit heti – ja löydät alueet nopeammin tuotantoharjoituksissa.
         </p>
 
         <p>
-          Korvamme kuulevat suunnilleen 20 hertsistä 20 kilohertsiin, ja yläraja laskee iän myötä. Koska koemme sävelkorkeuden suhteina emmekä tasavälein, jokainen taajuuden kaksinkertaistus on yksi oktaavi: 63 → 125 → 250 → 500 Hz ovat korvalle yhtä suuria askelia, vaikka luvut hyppäävät yhä kauemmas.
+          Korvamme kuulevat suunnilleen 20 hertsistä 20 kilohertsiin, ja yläraja laskee iän myötä. Koska koemme sävelkorkeuden suhteina emmekä tasavälein, jokainen taajuuden kaksinkertaistus on yksi oktaavi: 63 → 125 → 250 → 500 Hz ovat korvalle yhtä suuria askelia, vaikka luvut hyppäävät yhä kauemmas.
         </p>
 
         <div class="article-highlight-box">
           <h4>Kuuntelukoe: kerran koko taajuusalueen läpi</h4>
           <p>Siniääni nousee oktaaveittain 63 hertsistä 12 kilohertsiin. Aivan alimpaan ja ylimpään tarvitset hyvät kuulokkeet – puhelimen kaiutin toistaa ääripäitä tuskin lainkaan. Aloita hiljaa!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Siniääni 63 Hz → 12 kHz</button>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Siniääni 63 Hz → 12 kHz</button>
         </div>
 
         <h3>Taajuusalueet ja niiden lempinimet</h3>

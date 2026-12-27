@@ -3595,7 +3595,8 @@ function formatProfileBackupDate(ts) {
     return new Date(ts).toLocaleDateString(lang === "de" ? "de-DE" : lang, {
       day: "numeric",
       month: "short",
-      year: "numeric"
+      // Finnisch kürzt den Monat nicht ab: 27.12.26 statt 27.12.2026, sonst bricht das Datum auf dem Handy um
+      year: lang === "fi" ? "2-digit" : "numeric"
     });
   } catch (_err) {
     return "";

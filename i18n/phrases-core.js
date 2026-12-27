@@ -660,7 +660,7 @@ registerColocatedPhrases({
     da: "Akkord-arpeggio (nedad ↘)",
     no: "Akkord-arpeggio (nedover ↘)",
     el: "Συγχορδίες (αρπισμός ↘)",
-    fi: "Soinnut (murtosointu ↘)"
+    fi: "Murtosoinnut ↘"
   },
   "Akkord-Arpeggio (Aufwärts ↗)": {
     fr: "Accords (Arpège ↗)",
@@ -676,7 +676,7 @@ registerColocatedPhrases({
     da: "Akkord-arpeggio (opad ↗)",
     no: "Akkord-arpeggio (oppover ↗)",
     el: "Συγχορδίες (αρπισμός ↗)",
-    fi: "Soinnut (murtosointu ↗)"
+    fi: "Murtosoinnut ↗"
   },
   "Akkorde": {
     fr: "Accords",
@@ -12099,7 +12099,7 @@ registerColocatedPhrases({
     uk: "Далі", ur: "اگلا قدم", tr: "Sıradaki", ar: "التالي",
     nl: "Hierna", sv: "Härnäst",
     da: "Næste",
-    no: "Neste", el: "Επόμενο", fi: "Seuraavaksi"
+    no: "Neste", el: "Επόμενο", fi: "Seuraava"
   }
 });
 

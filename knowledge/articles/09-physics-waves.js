@@ -1882,7 +1882,7 @@ registerArticle({
         <h3>2. Mitä korvassasi tapahtuu biologisesti?</h3>
         <ul class="article-steps-list">
           <li><strong>Kriittinen kaista (simpukka):</strong> Sisäkorvan basilaarikalvolla taajuuksien aistinsolut ovat vierekkäin. Kun kahden sävelen ero on alle noin 15–20 % hertseinä, ne ärsyttävät yhtä aikaa samoja karvasoluja – ja kuulemme ”karheutta”.</li>
-          <li><strong>Basson puuro (lower interval limit):</strong> Syvässä bassossa taajuudet ovat hertseinä paljon lähempänä toisiaan! Sävelten <code>C2</code> (65 Hz) ja <code>E2</code> (82 Hz) väli on vain 17 Hz – siksi muuten ”ystävällinen” suuri terssi osuu samaan kriittiseen kaistaan ja puuroutuu. Keskialueella (<code>C4 + E4</code>, väli yli 67 Hz) sama intervalli kukoistaa selkeänä.</li>
+          <li><strong>Basson puuro (lower interval limit):</strong> Syvässä bassossa taajuudet ovat hertseinä paljon lähempänä toisiaan! Sävelten <code>C2</code> (65 Hz) ja <code>E2</code> (82 Hz) väli on vain 17 Hz – siksi muuten ”ystävällinen” suuri terssi osuu samaan kriittiseen kaistaan ja puuroutuu. Keskialueella (<code>C4 + E4</code>, väli yli 67 Hz) sama intervalli kukoistaa selkeänä.</li>
           <li><strong>Hankaavat yläsävelet (Helmholtzin ilmiö):</strong> Jokainen luonnollinen sävel tuo mukanaan hiljaisempia yläsäveliä. Parissa <code>C4 + H4</code> (suuri septimi) C4:n 1. yläsävel on <code>C5</code> – ja se hankaa vain puolisävelaskeleen <code>H4</code>:n yläpuolella!</li>
         </ul>
 

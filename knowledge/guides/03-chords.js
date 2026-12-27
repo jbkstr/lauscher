@@ -1052,11 +1052,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <h3>Harjoitukset</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>Murtosointu (nouseva ↗)</h5>
+          <h5>Murtosoinnut ↗</h5>
           <p>Sointusävelet soivat yksitellen alhaalta ylös, joten kuulet jokaisen terssin, kvintin ja septimin selvästi – ratkaisun jälkeen sovellus yhdistää ne kokonaiseksi soinnuksi.</p>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Murtosointu (laskeva ↘)</h5>
+          <h5>Murtosoinnut ↘</h5>
           <p>Sointu puretaan ylhäältä alas. Auttaa irti totutusta kuuntelusuunnasta – vastauksen jälkeen kaikki sävelet soivat yhtä aikaa ja kuulet kokonaisen soinnun.</p>
         </div>
         <div class="k-compare-box is-peach">

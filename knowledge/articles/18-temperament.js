@@ -1285,7 +1285,7 @@ registerArticle({
           <li><strong>Tasavireinen:</strong> oletusasetus. Jokainen kieli viritetään tasavireiseen korkeuteensa.</li>
           <li><strong>Sweetened (kitara, kohdassa ”Intonaatio”):</strong> Nauhat on sijoitettu tasavireistä viritystä varten, mutta kun painat kieltä, sen kireys ja sormen paino nostavat monia säveliä hieman. Siksi Sweetened-viritys laskee useimpia kieliä 0,5 sentistä vähän yli 2 senttiin, ja H-kieli on vertailukohta. Ensimmäisen aseman avoimet soinnut kuulostavat sen ansiosta pyöreämmiltä.</li>
           <li><strong>Railsback (piano, kohdassa ”Venytys”):</strong> Pianon kielet ovat jäykkiä, joten niiden yläsävelet ovat hieman liian korkeita. Siksi pianonvirittäjät venyttävät oktaaveja: bassoa alemmas, diskanttia ylemmäs – ääripäissä jopa 30 senttiä. Käyrä on saanut nimensä fyysikko O. L. Railsbackilta.</li>
-          <li><strong>Viritystaajuus:</strong> A = 440 Hz on kansainvälinen standardi. Monet orkesterit virittävät hieman korkeammalle, 442 tai 443 hertsiin, barokkiyhtyeet usein matalammalle, 415 hertsiin. Viritysmittarissa arvo valitaan A-säätimellä.</li>
+          <li><strong>Viritystaajuus:</strong> A = 440 Hz on kansainvälinen standardi. Monet orkesterit virittävät hieman korkeammalle, 442 tai 443 hertsiin, barokkiyhtyeet usein matalammalle, 415 hertsiin. Viritysmittarissa arvo valitaan A-säätimellä.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Avaa viritysmittari →</button>

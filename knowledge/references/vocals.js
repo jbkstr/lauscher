@@ -1926,7 +1926,7 @@ registerRenderers("vocals", {
           <strong>3. Resonaattori (ääniväylä ja formantit)</strong> Nielu, suu ja nenäontelo suodattavat surinan. Kieli, leuka, huulet ja pehmeä kitalaki siirtävät akustisia resonanssihuippuja, <em>formantteja</em> – ja lämmin ”U” muuttuu kirkkaaksi ”I”:ksi.
         </div>
         <div class="physics-fact-item">
-          <strong>4. Laulajan formantti ( 3 000 Hz)</strong> Koulutetut klassiset laulajat keskittävät alanielua avartamalla energiaa noin 2,8–3,2 kilohertsin alueelle – juuri siihen, missä orkesterin spektrissä on aukko – ja yksi vahvistamaton oopperaääni kuuluu 80 soittimen yli!
+          <strong>4. Laulajan formantti ( 3 000 Hz)</strong> Koulutetut klassiset laulajat keskittävät alanielua avartamalla energiaa noin 2,8–3,2 kilohertsin alueelle – juuri siihen, missä orkesterin spektrissä on aukko – ja yksi vahvistamaton oopperaääni kuuluu 80 soittimen yli!
         </div>
       </div>
 
@@ -1957,7 +1957,7 @@ registerRenderers("vocals", {
           <strong>Belttaus (pop, musikaali, gospel)</strong> Vie rintaäänen täyteläisyyden korkealle vahvan hengitystuen ja kirkkaiden vokaalien avulla – rohkea, suora preesens, tyypillisesti noin D5–F5:een (naiset) tai A4–C5:een (miehet) asti.
         </div>
         <div class="physics-fact-item">
-          <strong>Vibrato</strong> Rento, luonnollinen sävelkorkeuden ja voimakkuuden säännöllinen värinä, noin 5–7 Hz. Tuo lämpöä pitkiin säveliin ja auttaa sooloääntä erottumaan yhtyeestä.
+          <strong>Vibrato</strong> Rento, luonnollinen sävelkorkeuden ja voimakkuuden säännöllinen värinä, noin 5–7 Hz. Tuo lämpöä pitkiin säveliin ja auttaa sooloääntä erottumaan yhtyeestä.
         </div>
         <div class="physics-fact-item">
           <strong>Scat ja ylä-äänilaulu</strong> Jazzin <em>scat</em> jäljittelee puhallinsooloja rytmisillä tavuilla (”shuu-bi-duu”). <em>Ylä-äänilaulussa (kurkkulaulussa)</em> kielen tarkka asento vahvistaa kapean yläsävelen bordunan päällä, kunnes kaksi säveltä kuuluu yhtä aikaa!

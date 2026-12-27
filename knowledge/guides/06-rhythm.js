@@ -322,12 +322,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
         <li><strong>Rytmin taputus:</strong> Lauscher laskee sisään ja soittaa kuvion, sitten taputat sen perässä <strong>taputusalustalla</strong> (tai <code>välilyönnillä</code>). <strong>Klikki: päällä/pois</strong> ja <strong>Soita kuvio</strong> auttavat sinua; tasolla 4 (<em>Sokkolento</em>) klikki vaikenee vuorollasi.</li>
         <li><strong>Taputus nuoteista:</strong> Tässä et kuule mallia. Lue rytmi suoraan nuottiviivastolta ja taputa se metronomin mukana 1 tahdin sisäänlaskun jälkeen (taso 4: <em>Ilman metronomia</em>).</li>
         <li><strong>Aikajana:</strong> Taputuksen jälkeen näet jokaisesta iskusta, oliko se <code>tarkka</code>, <code>lähellä</code>, <code>ohi</code> vai <code>ylimääräinen</code>.</li>
-        <li><strong>Groove, korostukset ja mikroajoitus:</strong> Tasolla 1 tunnistat <em>groovetyylejä</em> (marssi, backbeat, synkooppi, swing, 3 vastaan 2), tasolla 2 löydät <em>lehmänkellon korostuksen</em> (<code>1</code>–<code>4 ja</code>), tasolla 3 harjoittelet <em>mikroajoitusta (±55 ms)</em> ja tasolla 4 <em>ammattilaisen ajoitusta (±28 ms)</em> (edellä, tarkalleen iskulla vai hieman jäljessä).</li>
+        <li><strong>Groove, korostukset ja mikroajoitus:</strong> Tasolla 1 tunnistat <em>groovetyylejä</em> (marssi, backbeat, synkooppi, swing, 3 vastaan 2), tasolla 2 löydät <em>lehmänkellon korostuksen</em> (<code>1</code>–<code>4 ja</code>), tasolla 3 harjoittelet <em>mikroajoitusta (±55 ms)</em> ja tasolla 4 <em>ammattilaisen ajoitusta (±28 ms)</em> (edellä, tarkalleen iskulla vai hieman jäljessä).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Harjoitteluvinkkejä ja kategoriakoe</h4>
-        <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
+        <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
       </div>
     `
   })

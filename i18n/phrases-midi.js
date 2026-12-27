@@ -1532,7 +1532,7 @@ registerColocatedPhrases({
     no: "Durpentatonikk",
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
-    fi: "Duuripentatoninen"
+    fi: "Pentatoninen duuri"
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -1548,7 +1548,7 @@ registerColocatedPhrases({
     no: "Mollpentatonikk",
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
-    fi: "Mollipentatoninen"
+    fi: "Pentatoninen molli"
   },
   "Basston": {
     fr: "Note de basse",
