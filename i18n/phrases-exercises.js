@@ -17148,7 +17148,7 @@ registerColocatedPhrases({
     da: "Ren kvint: vid og åben – som åbningen af Star Wars.",
     no: "Ren kvint: vid og åpen – som åpningen av Star Wars.",
     el: "Καθαρή πέμπτη: μεγάλη και ανοιχτή, όπως η αρχή του Star Wars.",
-    fi: "Puhdas kvintti: leveä ja avoin – kuin Star Warsin alku."
+    fi: "Puhdas kvintti: leveä ja avoin – kuin Tähtien sodan alku."
   },
   "Oktave: derselbe Ton eine Etage höher – ganz klar & stabil.": {
     fr: "Octave : la même note un étage plus haut – claire et stable.",
@@ -18888,7 +18888,7 @@ registerColocatedPhrases({
     da: "Husk sangstarten: kvint opad lyder f.eks. som Star Wars.",
     no: "Husk sangstarten: kvint oppover låter f.eks. som Star Wars.",
     el: "Τραγούδι-άγκυρα: η ανιούσα πέμπτη ακούγεται όπως η αρχή του Star Wars.",
-    fi: "Lauluankkuri: nouseva kvintti kuulostaa Star Warsin alulta."
+    fi: "Lauluankkuri: nouseva kvintti kuulostaa Tähtien sodan alulta."
   },
   "Hör den Zusammenklang – eng mit Reibung oder weit und offen?": {
     fr: "Écoute l’ensemble – friction serrée ou son large et ouvert ?",

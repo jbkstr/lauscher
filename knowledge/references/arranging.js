@@ -2231,7 +2231,7 @@ registerRenderers("arranging", {
         Niin poptuotannoissa, jazzyhtyeissä kuin orkesteripartituureissakin selkeä sovitus jakaa soittimet <strong>neljään rooliin</strong>:
       </p>
       <ul class="k-physics-list">
-        <li><strong>1. Pääääni / keskipiste (etuala):</strong> Päälaulu tai soolosoitin, joka kantaa päämelodiaa ja tarinaa. Kaikki muu tukee tätä linjaa.</li>
+        <li><strong>1. Pää-ääni / keskipiste (etuala):</strong> Päälaulu tai soolosoitin, joka kantaa päämelodiaa ja tarinaa. Kaikki muu tukee tätä linjaa.</li>
         <li><strong>2. Perusta (basso ja groove):</strong> Basso (sähköbasso, kontrabasso, tuuba, pianon vasen käsi) ja rummut tai lyömäsoittimet lukittuvat yhteen ja ankkuroivat harmonian pohjasävelen ja rytmin.</li>
         <li><strong>3. Harmoniamatto ja komppi (keskiala):</strong> Jouset, kuoromatot, urku- tai syntikkamatot tai rytmiset kitara- ja pianosoinnut tuovat harmonista väriä ja lämpöä.</li>
         <li><strong>4. Vastamelodia, fillit ja ”korvakarkit”:</strong> Lyhyitä melodisia vastauksia, vastalinjoja tai korkeaa kimallusta juuri niissä aukoissa, joissa päämelodia hengittää.</li>

@@ -1084,7 +1084,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Keskialue: runko ja ydin</h5>
-            <p>Kitaran, pianon ja lauluäänen keskus. Liika kuulostaa nenäiseltä, peltiseltä tai puhelimelta, liian vähän ontolta. Tässä ratkeaa, pysyykö soitin tunnistettavana.</p>
+            <p>Kitaran, pianon ja lauluäänen keskus. Liika kuulostaa nasaalilta, peltiseltä tai puhelimelta, liian vähän ontolta. Tässä ratkeaa, pysyykö soitin tunnistettavana.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
           </div>
           <div class="k-compare-box is-sage">

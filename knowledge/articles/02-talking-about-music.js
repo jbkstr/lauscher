@@ -2648,7 +2648,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>B. Tila, läheisyys ja tiheys</h5>
-            <p>Kuinka täysi tai läheinen hetki on? Hyödyllisiä vastakohtia: <em>ahdas, täyteen pakattu, raskas, tungoksinen, tiheä</em> ja <em>avara, ilmava, läpikuultava, niukka, hento</em> – tai <em>kuiskauksen lähellä korvaasi</em> ja <em>kaukainen, suuressa salissa kaikuva</em>.</p>
+            <p>Kuinka täysi tai läheinen hetki on? Hyödyllisiä vastakohtia: <em>ahdas, täyteen pakattu, raskas, ruuhkainen, tiheä</em> ja <em>avara, ilmava, läpikuultava, niukka, hento</em> – tai <em>kuiskauksen lähellä korvaasi</em> ja <em>kaukainen, suuressa salissa kaikuva</em>.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>C. Väri, lämpötila ja pinta</h5>
@@ -2709,7 +2709,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Henkilökohtaiset hyökkäykset ja stereotypiat</h5>
-            <p>”Ei yhtään tunnetta” tai ”Kuulostaa hissimusiikilta / pelkältä kaupalliselta höttöltä.” Ihmisten tai tyylilajien leimaaminen sammuttaa uteliaisuuden heti.</p>
+            <p>”Ei yhtään tunnetta” tai ”Kuulostaa hissimusiikilta / pelkältä kaupalliselta hötöltä.” Ihmisten tai tyylilajien leimaaminen sammuttaa uteliaisuuden heti.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Nimeä pinta ja vastakohta</h5>

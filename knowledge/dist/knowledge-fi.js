@@ -69,7 +69,7 @@ function renderArrangingReferenceHTML_FI() {
         Niin poptuotannoissa, jazzyhtyeissä kuin orkesteripartituureissakin selkeä sovitus jakaa soittimet <strong>neljään rooliin</strong>:
       </p>
       <ul class="k-physics-list">
-        <li><strong>1. Pääääni / keskipiste (etuala):</strong> Päälaulu tai soolosoitin, joka kantaa päämelodiaa ja tarinaa. Kaikki muu tukee tätä linjaa.</li>
+        <li><strong>1. Pää-ääni / keskipiste (etuala):</strong> Päälaulu tai soolosoitin, joka kantaa päämelodiaa ja tarinaa. Kaikki muu tukee tätä linjaa.</li>
         <li><strong>2. Perusta (basso ja groove):</strong> Basso (sähköbasso, kontrabasso, tuuba, pianon vasen käsi) ja rummut tai lyömäsoittimet lukittuvat yhteen ja ankkuroivat harmonian pohjasävelen ja rytmin.</li>
         <li><strong>3. Harmoniamatto ja komppi (keskiala):</strong> Jouset, kuoromatot, urku- tai syntikkamatot tai rytmiset kitara- ja pianosoinnut tuovat harmonista väriä ja lämpöä.</li>
         <li><strong>4. Vastamelodia, fillit ja ”korvakarkit”:</strong> Lyhyitä melodisia vastauksia, vastalinjoja tai korkeaa kimallusta juuri niissä aukoissa, joissa päämelodia hengittää.</li>
@@ -1519,7 +1519,7 @@ const KNOWLEDGE_ARTICLES_FI = [{"id":"art-why-ear-training","icon":"<svg width=\
           </div>
           <div class="k-compare-box is-sage">
             <h5>B. Tila, läheisyys ja tiheys</h5>
-            <p>Kuinka täysi tai läheinen hetki on? Hyödyllisiä vastakohtia: <em>ahdas, täyteen pakattu, raskas, tungoksinen, tiheä</em> ja <em>avara, ilmava, läpikuultava, niukka, hento</em> – tai <em>kuiskauksen lähellä korvaasi</em> ja <em>kaukainen, suuressa salissa kaikuva</em>.</p>
+            <p>Kuinka täysi tai läheinen hetki on? Hyödyllisiä vastakohtia: <em>ahdas, täyteen pakattu, raskas, ruuhkainen, tiheä</em> ja <em>avara, ilmava, läpikuultava, niukka, hento</em> – tai <em>kuiskauksen lähellä korvaasi</em> ja <em>kaukainen, suuressa salissa kaikuva</em>.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>C. Väri, lämpötila ja pinta</h5>
@@ -1580,7 +1580,7 @@ const KNOWLEDGE_ARTICLES_FI = [{"id":"art-why-ear-training","icon":"<svg width=\
           </div>
           <div class="k-compare-box is-peach">
             <h5>Henkilökohtaiset hyökkäykset ja stereotypiat</h5>
-            <p>”Ei yhtään tunnetta” tai ”Kuulostaa hissimusiikilta / pelkältä kaupalliselta höttöltä.” Ihmisten tai tyylilajien leimaaminen sammuttaa uteliaisuuden heti.</p>
+            <p>”Ei yhtään tunnetta” tai ”Kuulostaa hissimusiikilta / pelkältä kaupalliselta hötöltä.” Ihmisten tai tyylilajien leimaaminen sammuttaa uteliaisuuden heti.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Nimeä pinta ja vastakohta</h5>
@@ -2656,7 +2656,7 @@ const KNOWLEDGE_ARTICLES_FI = [{"id":"art-why-ear-training","icon":"<svg width=\
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Keskialue: runko ja ydin</h5>
-            <p>Kitaran, pianon ja lauluäänen keskus. Liika kuulostaa nenäiseltä, peltiseltä tai puhelimelta, liian vähän ontolta. Tässä ratkeaa, pysyykö soitin tunnistettavana.</p>
+            <p>Kitaran, pianon ja lauluäänen keskus. Liika kuulostaa nasaalilta, peltiseltä tai puhelimelta, liian vähän ontolta. Tässä ratkeaa, pysyykö soitin tunnistettavana.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
           </div>
           <div class="k-compare-box is-sage">
