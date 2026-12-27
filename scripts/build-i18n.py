@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LANGUAGES = ("de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi")
+LANGUAGES = ("de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "ja")
 PREFERRED_SOURCE_ORDER = (
     "static.js",
     "quotes.js",

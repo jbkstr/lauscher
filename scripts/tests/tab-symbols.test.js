@@ -466,7 +466,7 @@ module.exports = t => {
 
   t.test("Alle Sprachen: Namen und Bedeutungen bleiben eindeutig, Internet-Form in Urdu und Arabisch links nach rechts isoliert", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
-    for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi"]) {
+    for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "ja"]) {
       state.settings.language = lang;
       state.profile.language = lang;
       const items = Object.values(catalog());
