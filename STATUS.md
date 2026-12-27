@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/home-notenwellen` · Acht Motive und eine kurze Welle beim Spruchwechsel. Bei aktiver Statistik und eingeschalteten Fortschrittshinweisen wächst das Motiv nach 1, 5 und 15 Übeminuten um je eine Note. Tests, Layout, A11y und beide Syncs erledigt. Offen sind die Übersetzungsentscheidung für eine Screenreader-Beschreibung und Gerätetests.
+- Codex · `codex/home-notenwellen` · Acht Motive und eine kurze Welle beim Spruchwechsel. Bei aktiver Statistik und eingeschalteten Fortschrittshinweisen wächst das Motiv nach 1, 5 und 15 Übeminuten um je eine Note. Screenreader-Beschreibung in allen 14 Sprachen. Offen sind VoiceOver und TalkBack auf echten Geräten.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -135,7 +135,13 @@ module.exports = (t) => {
         sb.refreshHomeStaff();
         assert.equal(visible(), count, seconds + " Sekunden");
         assert.equal(staff.getAttribute("aria-hidden"), count === 1 ? "true" : null);
-        if (count > 1) assert.ok(staff.getAttribute("aria-label").includes([1, 5, 15][count - 2]));
+        if (count > 1) assert.ok(staff.getAttribute("aria-label").includes(["eine Minute", "5 Minuten", "15 Minuten"][count - 2]));
+      }
+      state.settings.language = "ar";
+      for (const [seconds, time] of [[60, "دقيقة واحدة"], [300, "5 دقائق"], [900, "15 دقيقة"]]) {
+        stats.practiceDaySeconds[day] = seconds;
+        sb.refreshHomeStaff();
+        assert.ok(staff.getAttribute("aria-label").includes(time));
       }
       state.profile.showProgressHints = false;
       sb.refreshHomeStaff();

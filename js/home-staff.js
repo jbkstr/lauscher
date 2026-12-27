@@ -40,7 +40,10 @@ function updateHomeStaffProgress(staff) {
   homeStaffMidnight = null;
   if (progress) {
     const minutes = HOME_STAFF_MINUTES[progress - 1];
-    staff.setAttribute("aria-label", tf("Heute mindestens {minutes} Min. geübt.", "Practiced for at least {minutes} min today.", { minutes }));
+    const label = minutes === 1
+      ? tr("Heute mindestens eine Minute geübt.", "Practiced for at least one minute today.")
+      : tf("Heute mindestens {minutes} Minuten geübt.", "Practiced for at least {minutes} minutes today.", { minutes });
+    staff.setAttribute("aria-label", label);
     staff.removeAttribute("aria-hidden");
     // Auch bei über Nacht geöffneter Startseite. Lokale Mitternacht statt 24 Stunden.
     const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
