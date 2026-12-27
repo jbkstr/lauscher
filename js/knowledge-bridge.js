@@ -54,6 +54,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-finding-key": "solfege",
   "art-physics-waves": "interval",
   "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
+  "art-shepard": { category: "production", sectionId: "prod-tone" },
   "art-song-tricks": "interval",
   "art-song-intervals": { category: "interval", sectionId: "interval-melodic" },
   "art-hearing-the-band": { category: "production", sectionId: "prod-soundstage" },

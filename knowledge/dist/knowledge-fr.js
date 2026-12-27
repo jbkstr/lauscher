@@ -3493,6 +3493,51 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Avec ta chanson préférée</h3>
         <p>Choisis un refrain que tu sais chanter. À la première écoute, tape seulement le rythme de la basse. À la deuxième, chante. Que fait la basse pendant que tu tiens une longue note ?</p>
         <p>La direction du son aussi peut t’aider à retrouver un instrument. Dans <strong>Image stéréo &amp; Panorama</strong>, mets un casque et repère sa position entre la gauche et la droite.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"La gamme sans fin","subtitle":"Écoute la gamme de Shepard et découvre comment trois voix forment un escalier sans fin.","tag":"Illusion sonore","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Jusqu’où monte la gamme ?</h2>
+        <p class="article-lead">Lauschebär a construit un escalier en sons. Ferme les yeux et déplace un peu la main à chaque marche. Où est ta main quand la dernière note s’éteint ?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>L’escalier sonore</span><span class="demo-action">Écouter</span></button>
+        <p>De combien la dernière note te paraît-elle plus aiguë que la première ? Essaie d’estimer l’écart. Un petit intervalle, une octave ou même plusieurs ?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Le début et la fin seuls</span><span class="demo-action">Écouter</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Où en es-tu ?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Te voilà au point de départ. Après douze demi-tons, tu entends exactement le même son qu’au début. Ici, tu as fait trois tours. Si ta main est tout en haut, l’illusion a fonctionné.</p>
+          </div>
+        </details>
+
+        <h3>Qui prend le relais ?</h3>
+        <p>Imagine trois personnes qui chantent la même mélodie. La première chante dans le grave, la deuxième une octave plus haut et la troisième encore une octave au-dessus. Toutes trois montent ensemble, demi-ton par demi-ton.</p>
+        <p>La voix la plus aiguë s’estompe peu à peu. En même temps, une voix discrète se fait de mieux en mieux entendre dans le grave. Tu peux suivre la montée alors que l’ensemble reste dans le même registre. Cette illusion s’appelle la <strong>gamme de Shepard</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Écoute les trois voix</h3>
+          <p>Lauschebär utilise des sons sinusoïdaux purs. Chaque barre correspond à un son du cycle. Sa hauteur indique le volume de la voix dans le mélange. Commence par la voix aiguë.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Aigu</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Écouter</span></button>
+          <p>Les notes montent et s’effacent presque sans que tu t’en aperçoives. À quel moment cesses-tu de les entendre ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Grave</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Écouter</span></button>
+          <p>Tout commence dans le silence. Entends-tu les notes graves passer peu à peu au premier plan ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Médium</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Écouter</span></button>
+          <p>Cette voix est la plus forte à mi-chemin. Elle relie les deux autres.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Un tour à trois voix</span><span class="demo-action">Écouter</span></button>
+          <p>À la fin, la voix grave a la même hauteur et le même volume que la voix du milieu au départ. Celle du milieu a pris la place de la voix aiguë. Le tour suivant peut commencer.</p>
+        </div>
+
+        <h3>Et si on descendait ?</h3>
+        <p>Prends l’escalier dans l’autre sens. De quel côté une voix doit-elle s’effacer pour que la descente puisse continuer ?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>En descendant</span><span class="demo-action">Écouter</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Vérifie le sens</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Cette fois, la voix la plus grave disparaît. Une autre entre dans l’aigu. Si tu entends le passage de relais, essaie de suivre seulement l’écart entre deux sons successifs à la prochaine écoute.</p>
+          </div>
+        </details>
+
+        <h3>À ta prochaine écoute</h3>
+        <p>La prochaine fois que tu entends une longue montée avant un refrain, écoute la basse. Monte-t-elle avec la mélodie, reste-t-elle sur une note ou repart-elle plus bas en cours de route ? Écoute deux fois le passage en suivant une voix différente à chaque fois.</p>
+        <p>Dans l’entraînement aux fréquences, des sons sinusoïdaux isolés t’aident à distinguer le grave, le médium et l’aigu.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

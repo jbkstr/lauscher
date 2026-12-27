@@ -2697,7 +2697,7 @@ class AudioEngine {
    * Spielt exakte Frequenzen in Hz mit wählbarer Wellenform über den Master-Bus ab
    * (z. B. für Wellenform-, Schwebungs- und Stimmungs-Experimente im Wissensbereich).
    */
-  playFrequencies(freqs, durationSec = 1.6, oscType = "sine", level = 0.28) {
+  playFrequencies(freqs, durationSec = 1.6, oscType = "sine", level = 0.28, atTime = null) {
     if (!this.isInitialized || !this.masterGain || !this.rawCtx || !freqs || freqs.length === 0) return;
     const dur = Math.max(0.25, durationSec);
     const wave = oscType || "sine";
@@ -2727,7 +2727,7 @@ class AudioEngine {
 
     const entry = { nativeSynth: tempSynth, gain: tempGain };
     this.activeDemoNodes.push(entry);
-    tempSynth.triggerAttackRelease(freqs, dur, this.getAudioTime() + this.getScheduleLookaheadSec(), 1.0);
+    tempSynth.triggerAttackRelease(freqs, dur, atTime ?? (this.getAudioTime() + this.getScheduleLookaheadSec()), 1.0);
 
     setTimeout(() => {
       safeDisconnectAudioNode(tempGain);

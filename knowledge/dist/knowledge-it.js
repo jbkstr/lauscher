@@ -3493,6 +3493,51 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Prova con la tua canzone preferita</h3>
         <p>Scegli un ritornello che sai cantare. Al primo ascolto batti solo il ritmo del basso. Al secondo canta anche tu. Che cosa fa il basso mentre tieni una nota lunga?</p>
         <p>Anche la direzione del suono ti aiuta a ritrovare uno strumento. In <strong>Immagine stereo e Panorama</strong>, usa le cuffie per capire dove si trova tra sinistra e destra.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"La scala che non finisce mai","subtitle":"Ascolta la scala di Shepard e scopri come tre voci creano una scala senza fine.","tag":"Illusione sonora","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Quanto sale la scala?</h2>
+        <p class="article-lead">Lauschebär ha costruito una scala fatta di suoni. Chiudi gli occhi e sposta un po’ la mano a ogni gradino. Dove si trova la tua mano quando si spegne l’ultima nota?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>La scala di suoni</span><span class="demo-action">Riproduci</span></button>
+        <p>Quanto ti sembra più acuta l’ultima nota rispetto alla prima? Prova a stimare la distanza. Un piccolo intervallo, un’ottava o addirittura più ottave?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Solo l’inizio e la fine</span><span class="demo-action">Riproduci</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>A che punto sei?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Sei di nuovo al punto di partenza. Dopo dodici semitoni senti esattamente lo stesso suono dell’inizio. In questo esempio hai fatto tre giri. Se hai la mano in alto, l’illusione ha funzionato.</p>
+          </div>
+        </details>
+
+        <h3>Chi prende il posto di chi?</h3>
+        <p>Immagina tre persone che cantano la stessa melodia. Una canta nel registro grave, la seconda un’ottava sopra e la terza un’altra ottava più in alto. Salgono tutte insieme, semitono dopo semitono.</p>
+        <p>La voce più acuta si affievolisce. Intanto una voce sommessa si fa sentire sempre più chiaramente nel registro grave. Riesci a seguire la salita anche se il suono d’insieme resta nello stesso registro. Questa illusione si chiama <strong>scala di Shepard</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ascolta le tre voci</h3>
+          <p>Lauschebär usa suoni sinusoidali puri. Ogni barra rappresenta un suono del giro. La sua altezza indica il volume di quella voce nel mix. Inizia dalla voce acuta.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Acuta</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Riproduci</span></button>
+          <p>Le note salgono e svaniscono quasi senza che tu te ne accorga. Quando smetti di sentirle?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Grave</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Riproduci</span></button>
+          <p>Qui si parte dal silenzio. Senti come le note gravi emergono a poco a poco?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Media</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Riproduci</span></button>
+          <p>Questa voce raggiunge il massimo volume a metà percorso. Collega le altre due.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Un giro a tre voci</span><span class="demo-action">Riproduci</span></button>
+          <p>Alla fine la voce grave ha la stessa altezza e lo stesso volume che aveva la voce media all’inizio. La voce media ha preso il posto di quella acuta. Può iniziare il giro successivo.</p>
+        </div>
+
+        <h3>Funziona anche in discesa?</h3>
+        <p>Percorri la scala al contrario. A quale estremità deve affievolirsi una voce perché la discesa possa continuare?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Giù per la scala</span><span class="demo-action">Riproduci</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Controlla la direzione</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Stavolta scompare la voce più grave. In alto ne entra una nuova. Se senti il cambio, al prossimo ascolto concentrati solo sulla distanza fra due suoni consecutivi.</p>
+          </div>
+        </details>
+
+        <h3>Al prossimo ascolto</h3>
+        <p>Quando senti una lunga salita prima di un ritornello, fai attenzione al basso. Sale con la melodia, resta su una nota o a un certo punto riparte più in basso? Ascolta il passaggio due volte seguendo ogni volta una voce diversa.</p>
+        <p>Nell’allenamento sulle frequenze puoi esercitarti a distinguere i registri grave, medio e acuto con singoli suoni sinusoidali.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

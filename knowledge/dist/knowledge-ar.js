@@ -3547,6 +3547,51 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>جرّب مع أغنيتك المفضلة</h3>
         <p>اختر لازمة تستطيع غناءها. في المرة الأولى انقر إيقاع الباص وحده. وفي الثانية غنِّ مع الأغنية. ماذا يفعل الباص وأنت تمدّ نغمة طويلة؟</p>
         <p>يساعدك اتجاه الصوت أيضًا على تمييز الآلة. في تمرين «<strong>المجال الستيريو والبانوراما</strong>» استخدم سماعات الرأس وحدّد موضع صوت الآلة بين اليسار واليمين.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"السلم الموسيقي الذي لا ينتهي","subtitle":"استمع إلى سلّم شيبرد واكتشف كيف تشكّل ثلاثة أصوات درجًا لا نهاية له.","tag":"خداع سمعي","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>إلى أي ارتفاع يصل السلّم؟</h2>
+        <p class="article-lead">بنى ⁦Lauschebär⁩ درجًا من الأصوات. أغمض عينيك وحرّك يدك قليلًا مع كل درجة. أين تكون يدك حين تخفت النغمة الأخيرة؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>درج الأصوات</span><span class="demo-action">تشغيل</span></button>
+        <p>بكم تبدو النغمة الأخيرة أعلى من الأولى؟ حاول تقدير المسافة. هل هي خطوة صغيرة أم أوكتاف واحد أم عدة أوكتافات؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>البداية والنهاية فقط</span><span class="demo-action">تشغيل</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>إلى أين وصلت؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>عدت إلى نقطة البداية. بعد اثنتي عشرة خطوة، كل منها نصف بُعد، تسمع الصوت نفسه الذي سمعته في البداية. أكملت في هذا المثال ثلاث دورات. إذا كانت يدك الآن عالية في الهواء فقد نجح الخداع السمعي.</p>
+          </div>
+        </details>
+
+        <h3>أي صوت يتولّى الخطوة التالية؟</h3>
+        <p>تخيّل ثلاثة أشخاص يغنّون اللحن نفسه. يغنّي الأول في طبقة منخفضة، والثاني أعلى منه بأوكتاف، والثالث أعلى من الثاني بأوكتاف آخر. تصعد الأصوات الثلاثة معًا بمقدار نصف بُعد في كل خطوة.</p>
+        <p>يخفت الصوت الأكثر حدّة تدريجيًا. وفي الوقت نفسه يزداد وضوح صوت خافت يأتي من الطبقة المنخفضة. هكذا يمكنك تتبّع الصعود مع أن الأصوات مجتمعة تظل في النطاق نفسه. يُسمّى هذا الخداع السمعي <strong>سلّم شيبرد</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>استمع إلى الطبقات الثلاث</h3>
+          <p>يستخدم ⁦Lauschebär⁩ نغمات جيبية نقية. يمثّل كل عمود صوتًا واحدًا في الدورة، ويدلّ ارتفاعه على شدّة هذه الطبقة في المزيج. ابدأ بالطبقة العليا.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>العليا</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">تشغيل</span></button>
+          <p>ترتفع النغمات وتتلاشى من دون أن تكاد تلاحظ ذلك. متى تتوقف عن سماعها؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>السفلى</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">تشغيل</span></button>
+          <p>هنا تبدأ بالصمت. هل تسمع كيف تبرز النغمات المنخفضة شيئًا فشيئًا؟</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>الوسطى</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">تشغيل</span></button>
+          <p>يبلغ هذا الصوت أقصى شدّته في منتصف الطريق. وهو يربط بين الصوتين الآخرين.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>دورة واحدة معًا</span><span class="demo-action">تشغيل</span></button>
+          <p>في النهاية يصبح صوت الطبقة السفلى مساويًا لصوت الطبقة الوسطى في البداية من حيث الارتفاع والشدّة. ويأخذ صوت الطبقة الوسطى مكان صوت الطبقة العليا. الآن يمكن أن تبدأ الدورة التالية.</p>
+        </div>
+
+        <h3>هل يمكن النزول أيضًا؟</h3>
+        <p>اسلك الدرج في الاتجاه المعاكس. عند أي طرف يجب أن يخفت أحد الأصوات هذه المرة كي يستمر النزول بلا نهاية؟</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>نزول الدرج</span><span class="demo-action">تشغيل</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>تحقّق من الاتجاه</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>هذه المرة يختفي الصوت الأغلظ ويظهر صوت جديد في الأعلى. إذا لاحظت التبدّل فحاول في المرة القادمة التركيز على المسافة بين كل صوتين متتاليين فقط.</p>
+          </div>
+        </details>
+
+        <h3>في المرة القادمة التي تستمع فيها إلى الموسيقى</h3>
+        <p>عندما تسمع صعودًا طويلًا قبل اللازمة، انتبه إلى الباص. هل يصعد مع اللحن أم يبقى على نغمة واحدة أم يبدأ من جديد في طبقة أخفض أثناء الصعود؟ استمع إلى المقطع مرتين وتابع صوتًا مختلفًا في كل مرة.</p>
+        <p>في تدريب التردّدات يمكنك التدرّب على التمييز بين الطبقات المنخفضة والوسطى والعالية بالاستماع إلى نغمات جيبية منفردة.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];

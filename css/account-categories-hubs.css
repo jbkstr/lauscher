@@ -4812,6 +4812,29 @@ button.account-row:focus-visible {
   grid-template-columns: repeat(4, auto);
 }
 
+/* Dieselben Pegel wie im Hörbeispiel, zeitlich von links nach rechts. */
+.shepard-levels {
+  display: flex;
+  gap: 3px;
+  height: 1.5rem;
+}
+
+.shepard-levels .form-part {
+  display: flex;
+  align-items: end;
+  width: 0.38rem;
+  border-radius: 2px;
+}
+
+.shepard-levels .form-part::after {
+  content: "";
+  width: 100%;
+  height: var(--level);
+  background: currentColor;
+  border-radius: 2px;
+  forced-color-adjust: none;
+}
+
 .form-part.is-current {
   outline: 2px solid currentColor;
   text-decoration: underline;

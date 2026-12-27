@@ -3485,6 +3485,51 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Спробуй з улюбленою піснею</h3>
         <p>Вибери приспів, який можеш підспівувати. Першого разу вистукай лише ритм баса. Другого разу підспівуй. Що робить бас, поки ти тягнеш довгу ноту?</p>
         <p>Напрямок звуку теж допомагає знайти інструмент. У вправі «<strong>Стереопанорама</strong>» у навушниках визнач, де між лівим і правим краєм панорами він звучить.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Гама, що ніколи не закінчується","subtitle":"Послухай гаму Шепарда й дізнайся, як три голоси утворюють нескінченні сходи.","tag":"Слухова ілюзія","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Як високо піднімається гама?</h2>
+        <p class="article-lead">Lauschebär побудував сходи зі звуків. Заплющ очі й на кожній сходинці трохи пересувай руку. Де твоя рука, коли стихає останній звук?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Звукові сходи</span><span class="demo-action">Грати</span></button>
+        <p>Наскільки вищим за перший здається тобі останній звук? Спробуй оцінити відстань. Невеликий крок, октава чи навіть кілька октав?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Лише початок і кінець</span><span class="demo-action">Грати</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Як далеко вдалося піднятися?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Ти знову на початку. Через дванадцять півтонів чуєш те саме звучання, що й на старті. У цьому прикладі було три кола. Якщо твоя рука зараз високо вгорі, ілюзія спрацювала.</p>
+          </div>
+        </details>
+
+        <h3>Хто підхоплює наступну ноту?</h3>
+        <p>Уяви, що троє людей співають ту саму мелодію. Перший голос звучить низько, другий на октаву вище, а третій ще на октаву вище. Усі три голоси разом піднімаються на півтон за крок.</p>
+        <p>Найвищий голос поступово стихає. Водночас знизу дедалі виразніше чути тихий голос. Так ти можеш стежити за рухом угору, хоча загальне звучання залишається в тому самому регістрі. Ця ілюзія має назву «<strong>гама Шепарда</strong>».</p>
+
+        <div class="article-highlight-box">
+          <h3>Послухай три шари</h3>
+          <p>Lauschebär використовує чисті синусоїдальні тони. Кожен стовпчик відповідає одному кроку в колі. Його висота показує гучність цього шару в міксі. Почни з верхнього.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Верхній</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Грати</span></button>
+          <p>Звуки піднімаються й майже непомітно зникають. Коли ти перестаєш їх чути?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Нижній</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Грати</span></button>
+          <p>Тут спочатку тиша. Чуєш, як низькі звуки поступово виходять на передній план?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Середній</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Грати</span></button>
+          <p>Цей голос найгучніший на півдорозі. Він поєднує два інші.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Одне коло разом</span><span class="demo-action">Грати</span></button>
+          <p>Наприкінці нижній голос має таку саму висоту й гучність, як середній на початку. Середній зайняв місце верхнього. Можна починати наступне коло.</p>
+        </div>
+
+        <h3>А можна й униз?</h3>
+        <p>Пройди сходами у зворотному напрямку. З якого краю тепер має стихати голос, щоб спуск міг тривати без кінця?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Сходами вниз</span><span class="demo-action">Грати</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Перевір напрямок</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Цього разу зникає найнижчий голос. Угорі з’являється новий. Якщо чуєш зміну, наступного разу зосередься лише на відстані між двома сусідніми співзвуччями.</p>
+          </div>
+        </details>
+
+        <h3>Коли знову слухатимеш музику</h3>
+        <p>Коли почуєш довгий підйом перед приспівом, зверни увагу на бас. Він піднімається разом із мелодією, тримає одну ноту чи в якийсь момент знову починає нижче? Послухай уривок двічі й щоразу стеж за іншим голосом.</p>
+        <p>У вправі на розпізнавання частот можна вчитися розрізняти низький, середній і високий регістри за окремими синусоїдальними тонами.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};
 const PHYSICS_OVERTONES_UK = [{"num":1,"note":"C2","ratio":"1× · Основа","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Октава","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Квінта","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2-га окт.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Вел. терц.","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Квінта","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Нат. 7","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3-тя окт.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Вел. сек.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Вел. терц.","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Альп. фа","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Квінта","freq":784.92,"special":false}];
