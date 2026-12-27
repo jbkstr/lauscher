@@ -3306,6 +3306,53 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>استمع مجددًا إلى النسخة ⁦C⁩ وتخيّل أن الشخص الذي تنتظره ينزل أخيرًا من القطار. ثم استمع إلى النسخة نفسها وتخيّل القطار يبتعد. هل تغيّر انطباعك؟ القصة التي تتخيّلها تؤثر هي أيضًا في مشاعرك.</p>
         <p><strong>في المرة القادمة التي تسمع فيها أغنية،</strong> صِف أولًا الجو الذي توحي به. ثم انتبه إلى السرعة وغنِّ مع اللحن. بعد ذلك فقط تحقّق مما إذا كان التآلف الأخير كبيرًا أم صغيرًا. هكذا تميّز بين نوع التآلف وإحساسك، حتى لو كان الوداع على سلم كبير.</p>
       </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The note that isn’t there","subtitle":"What do you hear when Lauschebär takes away the lowest note?","tag":"Psychoacoustics","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>Can you keep humming the same note?</h2>
+        <p class="article-lead">Lauschebär has mixed five pure tones into one sound. The second time around, he leaves out the lowest one. Listen at a moderate volume. Try headphones if you like.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Listen first, then hum</h3>
+          <p>Play sound 1 and hum the note that sticks in your ear. Now play sound 2. Do you need to hum a higher note?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Sound 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2</button>
+          </div>
+        </div>
+
+        <p>The second sound may seem thinner or brighter, yet you can keep humming at the same pitch. In that case, the main change you hear is in the <strong>timbre</strong>. If you hear separate high notes, try the comparison again after listening to the low note on its own.</p>
+
+        <h3>Which note is missing?</h3>
+        <p>The lowest tone in sound 1 vibrates 220 times a second. That’s the <strong>fundamental</strong>, an A at 220 Hz. Above it are four <strong>overtones</strong> at 440, 660, 880 and 1100 Hz. In sound 2, Lauschebär plays just those four.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Take sound 2 apart</h3>
+          <p>Listen to the missing note first. Then notice how high the four overtones sound on their own. Can you pick out the low A again when all four play together?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alone</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtones one by one</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtones together</button>
+          </div>
+        </div>
+
+        <h3>Where does the low A come from?</h3>
+        <p>Picture four wheels, each with a red dot on its rim. All the dots start at the top. By the time the first wheel has turned twice, the others have turned exactly three, four and five times. Now all the dots are back at the top.</p>
+        <p>The four overtones vibrate two, three, four and five times as fast as the missing fundamental. Their combined pattern repeats <strong>220 times a second</strong>. Your ear can pick up a pitch of 220 Hz even though the app plays no sine wave at that frequency. This is called the <strong>missing fundamental</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Will the A stay low this time?</h3>
+          <p>Compare sound 2 with sound 3. The lowest tone played is still 440 Hz. The numbers below the bars are frequencies in hertz. Dashed lines mark missing tones.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Sound 2 · Four overtones
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Sound 3 · Only 440 and 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Take away 660 and 1100 Hz and you have just two wheels left. By the time one has turned once, the other has turned twice. Both dots are back at the top in half the time. The pattern now repeats 440 times a second. If you heard the low A before, you may hear the pitch jump <strong>up an octave</strong>.</p>
+        <h3>Bass from a phone speaker</h3>
+        <p>You may have noticed this on a small speaker. It barely reproduces the lowest notes of a bass line, yet you can still hum along. The overtones often tell you where the bass is going.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- `codex/fehlender-grundton` · „Der Ton, der gar nicht da ist“ mit Sinustönen, zwei Hörvergleichen und Einstieg ins Frequenztraining auf DE und EN umgesetzt. Weitere Sprachen nach Rücksprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

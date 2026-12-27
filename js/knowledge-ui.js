@@ -441,6 +441,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     key: "sound-world",
     ids: [
       "art-physics-waves",
+      "art-missing-fundamental",
       "art-temperament",
       "art-frequency-words",
       "art-world-music-cultures"
