@@ -25,6 +25,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-enharmonics",
   "art-modes-colors",
   "art-physics-waves",
+  "art-missing-fundamental",
   "art-temperament",
   "art-frequency-words",
   "art-world-music-cultures"

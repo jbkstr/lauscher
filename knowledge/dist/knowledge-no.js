@@ -3341,6 +3341,53 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Spill C igjen og se for deg at den du venter på, endelig går av toget. Lytt så til samme versjon mens du ser for deg at toget kjører av gårde. Endrer inntrykket seg? Historien du ser for deg, påvirker også hva du føler.</p>
         <p><strong>Neste gang du hører en sang,</strong> kan du først beskrive stemningen. Lytt så til tempoet og syng med på melodien. Først etterpå sjekker du om sluttakkorden er dur eller moll. Slik kan du skille de to tingene fra hverandre, selv når en avskjed går i dur.</p>
       </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Tonen som ikke er der","subtitle":"Hva hører du når Lauschebär tar bort den dypeste tonen?","tag":"Psykoakustikk","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Kan du fortsette å nynne på samme tone?</h2>
+        <p class="article-lead">Lauschebär har blandet fem rene toner til én klang. Andre gang tar han bort den dypeste. Lytt med moderat lydstyrke. Bruk gjerne hodetelefoner.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Lytt først, så nynn</h3>
+          <p>Lytt til klang 1 og nynn tonen som sitter igjen i øret. Spill så klang 2. Må du gå opp i tonehøyde?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Klang 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2</button>
+          </div>
+        </div>
+
+        <p>Kanskje den andre klangen virker tynnere eller lysere, men du kan fortsette å nynne i samme tonehøyde. Da er det først og fremst <strong>klangfargen</strong> som endrer seg for deg. Hører du flere høye toner hver for seg, kan du lytte til den dype tonen alene og prøve igjen.</p>
+
+        <h3>Hvilken tone mangler?</h3>
+        <p>Den dypeste tonen i klang 1 svinger 220 ganger i sekundet. Det er <strong>grunntonen</strong>, en A på 220 Hz. Over den ligger fire <strong>overtoner</strong> på 440, 660, 880 og 1100 Hz. I klang 2 spiller Lauschebär bare disse fire.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Plukk klang 2 fra hverandre</h3>
+          <p>Lytt først til tonen som mangler. Legg merke til hvor høye de fire overtonene er hver for seg. Hører du den dype A-en igjen når alle fire klinger sammen?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alene</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtoner én om gangen</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtoner sammen</button>
+          </div>
+        </div>
+
+        <h3>Hvor kommer den dype A-en fra?</h3>
+        <p>Se for deg fire hjul med en rød prikk på kanten av hvert hjul. Alle prikkene starter øverst. Mens det første hjulet går to runder, går de andre nøyaktig tre, fire og fem runder. Nå er alle prikkene øverst igjen.</p>
+        <p>De fire overtonene svinger to, tre, fire og fem ganger så raskt som grunntonen som mangler. Mønsteret de danner sammen, gjentar seg <strong>220 ganger i sekundet</strong>. Du kan høre en tonehøyde på 220 Hz selv om appen ikke spiller noen sinustone med den frekvensen. Dette fenomenet kalles <strong>den manglende grunntonen</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Er A-en like dyp nå?</h3>
+          <p>Sammenlign klang 2 og 3. Den dypeste tonen som spilles, er fortsatt 440 Hz. Tallene under strekene viser frekvensene i hertz. En stiplet strek viser at en tone mangler.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Klang 2 · Fire overtoner
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Klang 3 · Bare 440 og 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Tar du bort 660 og 1100 Hz, står du igjen med to hjul. Når det ene har gått én runde, har det andre gått to. Prikkene er tilbake på toppen på halve tiden. Nå gjentar mønsteret seg 440 ganger i sekundet. Hvis du hørte den dype A-en i sted, hører du kanskje et sprang <strong>en oktav opp</strong>.</p>
+        <h3>Bassen fra mobilhøyttaleren</h3>
+        <p>Kanskje du har lagt merke til det med en liten høyttaler. Den gjengir knapt de dypeste tonene i en basslinje, men du kan likevel nynne med. Ofte er overtonene nok til at du kan følge bassen.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

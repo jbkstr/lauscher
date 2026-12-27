@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 26.12.2026 | Codex | „Der Ton, der gar nicht da ist“ zum fehlenden Grundton mit zwei Hörvergleichen, Frequenzanzeigen und Einstieg ins Frequenztraining in allen 14 Sprachen | [131](https://github.com/jbkstr/lauscher/pull/131) |
 | 26.12.2026 | Codex | „Warum klingt Dur manchmal traurig?“ mit drei Hörbeispielen zum Einfluss von Tempo und Oberstimme sowie Einstieg ins Kadenztraining in allen 14 Sprachen | [130](https://github.com/jbkstr/lauscher/pull/130) |
 | 26.12.2026 | Account 1 | Lange Knopfbeschriftungen im „Warum?“-Fenster brechen um, dazu zwei Zeilenumbrüche auf Ukrainisch und Niederländisch korrigiert | [129](https://github.com/jbkstr/lauscher/pull/129) |
 | 26.12.2026 | Account 1 | Release `0.64.0-beta` (Build 83). `RELEASING.md` beschreibt jetzt den Weg über einen Pull Request, weil `main` keine direkten Pushes mehr annimmt | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.64.0-beta) |
 | 26.12.2026 | Gemini | Neuer Wissensartikel „Warum bekommen wir einen Ohrwurm?“ (`art-earworms`) zu Wiederholung, Erwartung und musikalischem Gedächtnis in allen 14 Sprachen mit vier eigenen Hörbeispielen; Web/Native synchronisiert | [127](https://github.com/jbkstr/lauscher/pull/127) |
-| 26.12.2026 | Account 1 | „Warum klingt das so?“ auch für Umkehrungen, Taktart, Groove, Rhythmus-Diktat, Frequenzen, Stereobild und Solfège, mit Hörbeispielen wie in der Übung (`js/why-sound.js`). Texte in allen 14 Sprachen | [126](https://github.com/jbkstr/lauscher/pull/126) |
 
 ## Gerade in Arbeit
 

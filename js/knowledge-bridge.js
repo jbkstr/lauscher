@@ -52,6 +52,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-gravity": "solfege",
   "art-functional": "solfege",
   "art-physics-waves": "interval",
+  "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
   "art-song-tricks": "interval",
   "art-temperament": "interval",
   "art-modes-colors": "modes",

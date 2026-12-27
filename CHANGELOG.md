@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “The note that isn’t there” lets you hear the missing fundamental, pick out individual overtones and compare two sounds with the same lowest frequency.
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 
 **Fixed**

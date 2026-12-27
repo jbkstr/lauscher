@@ -3252,6 +3252,53 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>C’yi tekrar dinlerken beklediğin kişinin sonunda trenden indiğini hayal et. Sonra aynı yorumu bir de trenin uzaklaştığını düşünerek dinle. Hislerin değişti mi? Aklındaki hikâye de ne hissettiğini etkiler.</p>
         <p><strong>Bir dahaki sefere bir şarkı dinlerken</strong> önce şarkının havasını tarif et. Sonra tempoya kulak ver ve melodiye eşlik et. Ancak bundan sonra son akorun majör mü minör mü olduğuna bak. Böylece veda majör tonda olsa bile ikisini ayırt edebilirsin.</p>
       </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Aslında orada olmayan ses","subtitle":"Lauschebär en pes sesi çıkarınca ne duyuyorsun?","tag":"Psikoakustik","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Aynı sesi mırıldanmaya devam edebilir misin?</h2>
+        <p class="article-lead">Lauschebär beş saf tonu birleştirip tek bir ses oluşturdu. İkinci seferde en pes tonu çıkarıyor. Ses düzeyini orta seviyede tut. İstersen kulaklık kullan.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Önce dinle, sonra mırıldan</h3>
+          <p>İlk sesi dinle ve kulağında kalan notayı mırıldan. Şimdi ikinci sesi dinle. Daha tiz bir nota söylemen gerekiyor mu?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ 1. ses</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. ses</button>
+          </div>
+        </div>
+
+        <p>İkinci ses sana daha ince ya da parlak gelebilir. Yine de aynı yükseklikte mırıldanmaya devam edebiliyorsan senin için asıl değişen şey <strong>tını</strong> demektir. Tiz sesleri ayrı ayrı duyuyorsan önce pes sesi tek başına dinle, sonra iki sesi yeniden karşılaştır.</p>
+
+        <h3>Hangi ses eksik?</h3>
+        <p>İlk sesteki en pes ton saniyede 220 kez titreşir. Bu, 220 Hz frekansındaki La, yani <strong>temel ses</strong>. Üstünde dört <strong>doğuşkan</strong> var. Frekansları 440, 660, 880 ve 1100 Hz. İkinci seste Lauschebär yalnızca bu dördünü çalıyor.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>İkinci sesi parçalarına ayır</h3>
+          <p>Önce eksik olan sesi dinle. Ardından dört doğuşkanın tek tek ne kadar tiz duyulduğuna dikkat et. Dördü birlikte çalınca pes La sesini yeniden duyabiliyor musun?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Yalnızca 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Doğuşkanlar tek tek</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Doğuşkanlar birlikte</button>
+          </div>
+        </div>
+
+        <h3>Pes La nereden geliyor?</h3>
+        <p>Her birinin kenarında kırmızı bir nokta olan dört tekerlek düşün. Başlangıçta tüm noktalar en üstte. İlk tekerlek iki tur atarken diğerleri tam üç, dört ve beş tur atıyor. Şimdi bütün noktalar yine en üstte.</p>
+        <p>Dört doğuşkan, eksik olan temel sesin frekansının iki, üç, dört ve beş katında titreşir. Birlikte oluşturdukları dalga biçimi <strong>saniyede 220 kez</strong> tekrarlanır. Uygulama bu frekansta bir sinüs dalgası üretmese de kulağın 220 Hz’lik bir ses algılayabilir. Bu olaya <strong>eksik temel ses</strong> denir.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>La yine bu kadar pes mi?</h3>
+          <p>İkinci ve üçüncü sesi karşılaştır. Çalınan en pes ton hâlâ 440 Hz. Çubukların altındaki sayılar frekansı hertz cinsinden gösterir. Kesik çizgiler eksik sesleri belirtir.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. ses · Dört doğuşkan
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ 3. ses · Yalnızca 440 ve 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>660 ve 1100 Hz’lik sesleri çıkarınca geriye iki tekerlek kalır. Biri bir tur atarken diğeri iki tur atar. Noktalar yarı sürede yeniden en üste gelir. Dalga biçimi artık saniyede 440 kez tekrarlanır. Daha önce pes La sesini duyduysan şimdi sesin <strong>bir oktav tizleştiğini</strong> duyabilirsin.</p>
+        <h3>Telefonun hoparlöründen gelen bas</h3>
+        <p>Belki küçük bir hoparlörde fark etmişsindir. Bas çizgisinin en pes notalarını zar zor verir, ama sen yine de bası mırıldanabilirsin. Basın nereye gittiğini duymak için çoğu zaman doğuşkanlar yeter.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];

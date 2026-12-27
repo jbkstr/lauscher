@@ -3256,6 +3256,53 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Włącz jeszcze raz wersję C i wyobraź sobie, że ktoś, na kogo czekasz, wreszcie wysiada z pociągu. Potem posłuchaj tej samej wersji i wyobraź sobie odjeżdżający pociąg. Czy zmienia się twoje wrażenie? Na to, co czujesz, wpływa też historia, którą sobie wyobrażasz.</p>
         <p><strong>Gdy następnym razem usłyszysz piosenkę,</strong> najpierw opisz jej nastrój. Potem wsłuchaj się w tempo i zaśpiewaj melodię. Dopiero wtedy sprawdź, czy ostatni akord jest durowy, czy molowy. To pomoże ci rozróżnić te dwie rzeczy, nawet gdy pożegnanie brzmi w tonacji durowej.</p>
       </div>
+    `},{"id":"art-missing-fundamental","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Dźwięk, którego nie ma","subtitle":"Co słyszysz, gdy Lauschebär usuwa najniższy ton?","tag":"Psychoakustyka","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Czy nadal możesz nucić ten sam dźwięk?</h2>
+        <p class="article-lead">Lauschebär połączył pięć czystych tonów w jeden dźwięk. Za drugim razem pomija najniższy ton. Ustaw umiarkowaną głośność. Jeśli chcesz, użyj słuchawek.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Najpierw posłuchaj, potem zanuć</h3>
+          <p>Posłuchaj dźwięku 1 i zanuć to, co zostało ci w uchu. Teraz włącz dźwięk 2. Czy musisz nucić wyżej?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Dźwięk 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Dźwięk 2</button>
+          </div>
+        </div>
+
+        <p>Drugi dźwięk może wydawać się cieńszy lub jaśniejszy, a mimo to nadal możesz nucić na tej samej wysokości. Wtedy słyszysz głównie zmianę <strong>barwy</strong>. Jeśli słyszysz osobne wysokie tony, posłuchaj najpierw samego niskiego tonu i powtórz porównanie.</p>
+
+        <h3>Którego tonu brakuje?</h3>
+        <p>Najniższy ton w dźwięku 1 drga 220 razy na sekundę. To <strong>ton podstawowy</strong>, czyli A o częstotliwości 220 Hz. Powyżej są cztery <strong>alikwoty</strong> o częstotliwościach 440, 660, 880 i 1100 Hz. W dźwięku 2 Lauschebär gra tylko te cztery.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Rozłóż dźwięk 2 na części</h3>
+          <p>Posłuchaj najpierw brakującego tonu. Zwróć uwagę, jak wysoko brzmi każdy z czterech alikwotów z osobna. Czy znów słyszysz niskie A, gdy wszystkie brzmią razem?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Samo 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Alikwoty po kolei</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Alikwoty razem</button>
+          </div>
+        </div>
+
+        <h3>Skąd się bierze niskie A?</h3>
+        <p>Wyobraź sobie cztery koła, każde z czerwoną kropką na obwodzie. Na początku wszystkie kropki są na górze. Gdy pierwsze koło wykona dwa obroty, pozostałe wykonają dokładnie trzy, cztery i pięć obrotów. Wszystkie kropki znów są na górze.</p>
+        <p>Cztery alikwoty drgają dwa, trzy, cztery i pięć razy szybciej niż brakujący ton podstawowy. Wspólny wzór ich drgań powtarza się <strong>220 razy na sekundę</strong>. Możesz więc słyszeć dźwięk o wysokości 220 Hz, choć aplikacja nie generuje tonu sinusoidalnego o tej częstotliwości. To zjawisko <strong>brakującego tonu podstawowego</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Czy A nadal brzmi tak nisko?</h3>
+          <p>Porównaj dźwięki 2 i 3. Najniższy odtwarzany ton wciąż ma 440 Hz. Liczby pod kreskami podają częstotliwości w hercach. Linie przerywane oznaczają brakujące tony.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Dźwięk 2 · Cztery alikwoty
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Dźwięk 3 · Tylko 440 i 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Po usunięciu tonów 660 i 1100 Hz zostają dwa koła. Gdy jedno wykona jeden obrót, drugie wykona dwa. Kropki wracają na górę w czasie o połowę krótszym. Teraz wzór powtarza się 440 razy na sekundę. Jeśli wcześniej było słychać niskie A, możesz teraz usłyszeć skok <strong>o oktawę w górę</strong>.</p>
+        <h3>Bas z głośnika telefonu</h3>
+        <p>Może znasz ten efekt z małego głośnika. Ledwo odtwarza najniższe dźwięki linii basu, a mimo to możesz ją zanucić. Często wystarczą same alikwoty, żeby śledzić przebieg linii basu.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];
