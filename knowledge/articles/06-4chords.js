@@ -12,6 +12,7 @@ registerArticle({
     "es": "El fenómeno de los 4 acordes",
     "it": "Il fenomeno dei 4 accordi",
     "nl": "Het 4-akkoordenfenomeen",
+    "da": "4-akkord-fænomenet",
     "no": "4-akkord-fenomenet",
     "pl": "Fenomen 4 akordów",
     "tr": "4 akor fenomeni",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Por qué cientos de éxitos mundiales se basan en la misma progresión",
     "it": "Perché centinaia di successi mondiali poggiano sulla stessa progressione",
     "nl": "Waarom honderden wereldhits precies dezelfde vier akkoorden gebruiken",
+    "da": "Hvorfor hundredvis af verdenshits klarer sig med de samme fire trin",
     "no": "Hvorfor hundrevis av verdenshits klarer seg med de samme fire trinnene",
     "pl": "Dlaczego setki światowych hitów opierają się na jednej sekwencji",
     "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Cadencias & pop",
     "it": "Cadenze & pop",
     "nl": "Cadensen & pop",
+    "da": "Kadencer og pop",
     "no": "Kadenser og pop",
     "pl": "Kadencje i pop",
     "tr": "Kadanslar & pop",
@@ -285,6 +288,45 @@ registerArticle({
             Veel producers gebruiken precies dezelfde vier akkoorden, maar starten de loop gewoon op het 3e akkoord (de mineurparallel: <strong>vi – IV – I – V</strong>). Meteen klinkt dezelfde loop dramatischer en serieuzer (zoals in <em>Numb</em> van Linkin Park of <em>Save Tonight</em> van Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Mineurvariant (vi – IV – I – V) vergelijken</button>
+        </div>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kadencer i popmusik</span>
+        <h2>Hvorfor holder 4 akkorder til 1 000 verdenshits?</h2>
+        <p class="article-lead">
+          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formelen: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hør formelen med det samme (i c-dur: C – G – Am – F):</h4>
+          <p>Læg mærke til hvordan stemningen skifter fra takt til takt:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Afspil popkadence (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Psykologien bag de 4 takter</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Takt 1 – Tonika (I):</strong> Alt begynder stabilt, klart og velkendt. Vi ved umiddelbart hvor vi hører hjemme.
+          </li>
+          <li>
+            <strong>Takt 2 – Dominant (V):</strong> Det opstår vidde og et første fremoverdriv.
+          </li>
+          <li>
+            <strong>Takt 3 – Molparallel (vi):</strong> Her sker magien! I stedet for at gå tilbage til tonika svinger musikken af i en <em>skuffende slutning</em>. Pludselig blander en varm, lidt vemodig følelse sig ind i sangen.
+          </li>
+          <li>
+            <strong>Takt 4 – Subdominant (IV):</strong> Den fjerde takt løser ikke spørgsmålet helt, men virker som et åbent indånding – perfekt for at hoppe sømløst lige tilbage til takt 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Tricket med startpunktet</h4>
+          <p>
+            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den 3. akkorden (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme loopen mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Sammenlign molvariant (vi – IV – I – V)</button>
         </div>
       </div>
     `,

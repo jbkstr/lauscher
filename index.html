@@ -49,7 +49,7 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        var lang = (prefs.language === "ar" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
         document.documentElement.lang = (lang === "no") ? "nb" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
@@ -58,6 +58,7 @@
         else if (lang === "fr") document.title = "Lauscher • Écouter d’un peu plus près.";
         else if (lang === "it") document.title = "Lauscher • Ascolta un po’ più da vicino.";
         else if (lang === "nl") document.title = "Lauscher • Luister iets aandachtiger.";
+        else if (lang === "da") document.title = "Lauscher • Lyt lidt nærmere.";
         else if (lang === "no") document.title = "Lauscher • Lytt litt nøyere.";
         else if (lang === "pl") document.title = "Lauscher • Wsłuchaj się uważniej.";
         else if (lang === "tr") document.title = "Lauscher • Biraz daha dikkatli dinle.";
@@ -5046,6 +5047,7 @@
   <script type="text/plain" data-lazy-i18n="es" data-lazy-src="i18n/dist/lang-es.js"></script>
   <script type="text/plain" data-lazy-i18n="it" data-lazy-src="i18n/dist/lang-it.js"></script>
   <script type="text/plain" data-lazy-i18n="nl" data-lazy-src="i18n/dist/lang-nl.js"></script>
+  <script type="text/plain" data-lazy-i18n="da" data-lazy-src="i18n/dist/lang-da.js"></script>
   <script type="text/plain" data-lazy-i18n="no" data-lazy-src="i18n/dist/lang-no.js"></script>
   <script type="text/plain" data-lazy-i18n="pl" data-lazy-src="i18n/dist/lang-pl.js"></script>
   <script type="text/plain" data-lazy-i18n="tr" data-lazy-src="i18n/dist/lang-tr.js"></script>
@@ -5064,6 +5066,7 @@
   <script type="text/plain" data-lazy-lang="es" data-lazy-src="knowledge/dist/knowledge-es.js"></script>
   <script type="text/plain" data-lazy-lang="it" data-lazy-src="knowledge/dist/knowledge-it.js"></script>
   <script type="text/plain" data-lazy-lang="nl" data-lazy-src="knowledge/dist/knowledge-nl.js"></script>
+  <script type="text/plain" data-lazy-lang="da" data-lazy-src="knowledge/dist/knowledge-da.js"></script>
   <script type="text/plain" data-lazy-lang="no" data-lazy-src="knowledge/dist/knowledge-no.js"></script>
   <script type="text/plain" data-lazy-lang="pl" data-lazy-src="knowledge/dist/knowledge-pl.js"></script>
   <script type="text/plain" data-lazy-lang="tr" data-lazy-src="knowledge/dist/knowledge-tr.js"></script>

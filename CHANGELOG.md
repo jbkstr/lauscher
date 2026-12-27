@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
+
 ## 0.65.0-beta (Build 84) – 2026-12-27
 
 **Added**

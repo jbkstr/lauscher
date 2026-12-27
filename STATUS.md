@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Gemini · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Gemini · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -20,7 +20,7 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/danish-localization` · Dänisch: Sprachprofil und 128 Begriffe abgestimmt. Offen sind App, Wissen, Sprachpakete und Tests.
+- Codex · `codex/danish-localization` · Dänisch: App, Wissen, Merksprüche und Android-Widgets übersetzt. Offen sind abschließende Prüfungen und Sprachlektorat.
 
 ## Offen am Mac
 

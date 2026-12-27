@@ -178,6 +178,28 @@ registerCircle({
       "VII": "Subtonica"
     }
   },
+  da: {
+    "major": {
+      "I": "Tonika",
+      "ii": "Supertonika",
+      "iii": "Mediant",
+      "IV": "Subdom.",
+      "V": "Dominant",
+      "V7": "Dom. 7",
+      "vi": "Parallelmol",
+      "vii°": "Form. ledetone"
+    },
+    "minor": {
+      "i": "Moltonika",
+      "ii°": "Formindsket",
+      "III": "Parallel-dur",
+      "iv": "Molsubdom.",
+      "v": "Nat. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "Submediant",
+      "VII": "Subtonika"
+    }
+  },
   no: {
     "major": {
       "I": "Tonika",

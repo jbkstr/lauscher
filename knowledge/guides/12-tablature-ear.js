@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Handleiding • Tabulatuur",
+    "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "es": "Cómo funciona «Tablatura de oído»",
     "it": "Come funziona «Tablatura a orecchio»",
     "nl": "Zo werkt “Tab op het gehoor”",
+    "da": "Sådan fungerer »Tab efter gehør«",
     "no": "Slik fungerer «Tab etter gehør»",
     "pl": "Jak działa „Tabulatura ze słuchu”",
     "tr": "“Kulaktan tab” nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "es": "Oyes una frase corta y compruebas qué tablatura coincide con ella. Así también notas si un número está mal en una tablatura de internet.",
     "it": "Senti una breve frase e controlli quale tablatura le corrisponde. Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
     "nl": "Je hoort een korte frase en kijkt welke tab daarbij past. Zo merk je ook bij tabs van internet meteen of een cijfer niet klopt.",
+    "da": "Du hører en kort frase og tjekker hvilken tab som passer. Sådan mærker du også om et tal i en tab fra internet ikke stemmer.",
     "no": "Du hører en kort frase og sjekker hvilken tab som passer. Slik merker du også om et tall i en tab fra internett ikke stemmer.",
     "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
@@ -212,6 +215,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Lage tonen goed horen</h4>
         <p>Zet bij voorkeur een koptelefoon op. Uit een telefoonspeaker klinken lage basnoten maar zachtjes.</p>
+      </div>
+    `,
+    da: `
+      <h3>Sådan går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lytte:</strong> Tryk på <strong>Afspil</strong>. Alle tre tabene starter på samme sted. <strong>Starttone</strong> spiller kun den første tone, <strong>Frase</strong> spiller alt én gang til.</li>
+        <li><strong>2. Sammenligne:</strong> Find stederne der tabene skiller sig fra hinanden, og lyt ekstra nøje præcis der.</li>
+        <li><strong>3. Svare:</strong> Tryk på taben som passer. Bagefter klinger frasen én gang til, og markeringen følger med. Ét tryk går straks videre.</li>
+        <li><strong>4. Fejl:</strong> Tallet som afviger bliver rammet ind. Med <strong>Dit valg</strong> og <strong>Facit</strong> hører du begge i sammenligning. Den samme frase kommer tilbage senere.</li>
+      </ul>
+
+      <h3>De fire niveauer</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1, op eller ned:</strong> Tre eller fire toner. Det afgørende er hvor melodien stiger og hvor den falder.</li>
+        <li><strong>Niveau 2, på båndet præcis:</strong> Fem toner. Ét tal ligger ét til to bånd fejl, eller to toner er byttet om.</li>
+        <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille optælingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
+        <li><strong>Niveau 4, finde fejlen:</strong> Nu findes det kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som i taben</strong> med <strong>Spillet</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>For hurtigt?</h4>
+        <p>Still ned tempoet. At nynne med hjælper: Den som synger en tone, mærker lettere om den næste ligger lysere eller dybere.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Høre dybe toner godt</h4>
+        <p>Brug helst hovedtelefoner. Fra mobilhøjttaleren kommer dybe bastoner kun svagt frem.</p>
       </div>
     `,
     no: `

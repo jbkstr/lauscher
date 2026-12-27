@@ -2,6 +2,116 @@
 "use strict";
 
 registerCircle({
+  da: {
+    "C": {
+      "sig": "0 fortegn",
+      "major": "c-dur",
+      "minor": "a-mol",
+      "enharmonic": "",
+      "acc": "Ingen kryds eller b-er (kun hvide tangenter på pianoet)",
+      "trick": "Nullpunktet kl. 12 i kvintcirklen: alle stamtonerne som reference.",
+      "vibe": "Åben og neutral: ideel at starte med, for kor og bladlæsning."
+    },
+    "G": {
+      "sig": "1 kryds (♯)",
+      "major": "g-dur",
+      "minor": "e-mol",
+      "enharmonic": "",
+      "acc": "1♯: Fis (ledetone til G)",
+      "trick": "Sidste kryds (Fis) + 1 halvtone op = g-dur.",
+      "vibe": "Åben og klangrik på akustisk guitar, strygere og i folk/pop."
+    },
+    "D": {
+      "sig": "2 kryds (♯)",
+      "major": "d-dur",
+      "minor": "h-mol",
+      "enharmonic": "",
+      "acc": "2♯: Fis, Cis",
+      "trick": "Sidste kryds = Cis → 1 halvtone op = d-dur.",
+      "vibe": "Strålende toneart for strygere, rock og orkester."
+    },
+    "A": {
+      "sig": "3 kryds (♯)",
+      "major": "a-dur",
+      "minor": "fis-mol",
+      "enharmonic": "",
+      "acc": "3♯: Fis, Cis, Gis",
+      "trick": "Sidste kryds = Gis → 1 halvtone op = a-dur.",
+      "vibe": "Varm og lys på guitar, violin og for sang."
+    },
+    "E": {
+      "sig": "4 kryds (♯)",
+      "major": "e-dur",
+      "minor": "cis-mol",
+      "enharmonic": "",
+      "acc": "4♯: Fis, Cis, Gis, Dis",
+      "trick": "Sidste kryds = Dis → 1 halvtone op = e-dur.",
+      "vibe": "Elguitarens, bluesens og den klassiske rockens hjemmebane."
+    },
+    "B": {
+      "sig": "5 kryds (♯) / 7♭",
+      "major": "h-dur",
+      "minor": "gis-mol",
+      "enharmonic": "Enharmonisk: ces-dur (7♭) / as-mol",
+      "acc": "5♯: Fis, Cis, Gis, Dis, Ais",
+      "trick": "Sidste kryds = Ais → 1 halvtone op = h-dur.",
+      "vibe": "Ligger overraskende godt under fingrene på piano (bruger alle 5 sorte tangenter)."
+    },
+    "F#": {
+      "sig": "6 kryds / 6 b-er",
+      "major": "fis-dur",
+      "minor": "dis- / es-mol",
+      "enharmonic": "Enharmonisk bro kl. 6: fis-dur (6♯) klinger præcis ens som ges-dur (6♭: Ges–As–B–Ces–Des–Es–F).",
+      "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (eller 6♭: B, Es, As, Des, Ges, Ces)",
+      "trick": "Lige overfor c-dur (tritonuspol!): herfra er b-er ofte lettere at læse.",
+      "vibe": "Rik, glitrende klangfarve, elsket i gospel, R&B og impretionisme."
+    },
+    "Db": {
+      "sig": "5 b-er (♭) / 7♯",
+      "major": "des-dur",
+      "minor": "b-mol",
+      "enharmonic": "Enharmonisk: cis-dur (7♯) / ais-mol",
+      "acc": "5♭: B, Es, As, Des, Ges",
+      "trick": "Den næst sidste b-en er Des → des-dur!",
+      "vibe": "Fløjlsblød og romantisk, elsket af jazzpianister og i ballader."
+    },
+    "Ab": {
+      "sig": "4 b-er (♭)",
+      "major": "as-dur",
+      "minor": "f-mol",
+      "enharmonic": "",
+      "acc": "4♭: B, Es, As, Des",
+      "trick": "Næst sidste b = As → as-dur.",
+      "vibe": "Blød og bred: en ægte klassiker for jazzstandarder, soul og blæsere."
+    },
+    "Eb": {
+      "sig": "3 b-er (♭)",
+      "major": "es-dur",
+      "minor": "c-mol",
+      "enharmonic": "",
+      "acc": "3♭: B, Es, As",
+      "trick": "Næst sidste b = Es → es-dur.",
+      "vibe": "Edel og kraftfull for messingblæsere, altsaxofon og symfoniorkester."
+    },
+    "Bb": {
+      "sig": "2 b-er (♭)",
+      "major": "b-dur",
+      "minor": "g-mol",
+      "enharmonic": "",
+      "acc": "2♭: B, Es",
+      "trick": "Næst sidste b = B → b-dur.",
+      "vibe": "Hovedtonearten i storband, trompet, klarinet og moderne jazz."
+    },
+    "F": {
+      "sig": "1 b (♭)",
+      "major": "f-dur",
+      "minor": "d-mol",
+      "enharmonic": "",
+      "acc": "1♭: B (H sænkes til B)",
+      "trick": "Den eneste du lærer udenad: én b ved nøglen er altid f-dur.",
+      "vibe": "Varm og pastoral, elsket af kor, horn og viseballader."
+    }
+  },
   no: {
     "C": {
       "sig": "0 fortegn",

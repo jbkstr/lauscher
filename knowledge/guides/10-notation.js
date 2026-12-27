@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "es": "Instrucciones • Notación & lectura de notas",
     "it": "Istruzioni • Notazione & lettura delle note",
     "nl": "Uitleg • Notatie & noten lezen",
+    "da": "Vejledning • Notation & nodelæsning",
     "no": "Veiledning • Notasjon & notelesing",
     "pl": "Instrukcja • Czytanie nut",
     "tr": "Rehber • Notasyon & Nota Okuma",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "es": "Cómo funciona el entrenamiento de lectura de notas",
     "it": "Come funziona l’allenamento di lettura delle note",
     "nl": "Zo werkt de notenleestraining",
+    "da": "Sådan fungerer nodelæsning-træningen",
     "no": "Slik fungerer notelesing-treningen",
     "pl": "Jak działa trening czytania nut",
     "tr": "Nota okuma çalışması nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "es": "Lee notas, intervalos y acordes en distintas claves, escríbelos tú y anota lo que oyes.",
     "it": "Leggi note, intervalli e accordi in varie chiavi, scrivili tu e annota ciò che senti.",
     "nl": "Lees noten, intervallen en akkoorden in verschillende sleutels, schrijf ze zelf en noteer op gehoor wat je hoort.",
+    "da": "Læs noder, intervaller og akkorder i forskellige nøgler, byg dem selv og skriv ned det du hører efter gehør.",
     "no": "Les noter, intervaller og akkorder i ulike nøkler, bygg dem selv og skriv ned det du hører etter gehør.",
     "pl": "Czytaj nuty, interwały i akordy w różnych kluczach, zapisuj je samodzielnie i notuj to, co słyszysz.",
     "tr": "Farklı anahtarlarda nota, aralık ve akor oku, bunları kendin yaz ve duyduklarını notaya dök.",
@@ -320,6 +323,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Audiobediening, Alleen luisteren &amp; Examen</h4>
         <p>Boven het invoerveld kun je met <strong>Nootgeluid: Aan/Uit</strong> de weergave volledig dempen als je geluidloos van blad wilt lezen. Hieronder geeft <strong>▶ Noot beluisteren</strong> / <strong>▶ Akkoord beluisteren</strong> een optionele geluidshint bij vrij oefenen — in het <strong>Categorie-examen</strong> verandert dit in <strong>▶ Ankertoon</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) zodat het antwoord niet wordt verklapt. Rechts start <strong>Alleen luisteren</strong> automatisch van blad lezen op het door jou gekozen <strong>Tempo</strong> (<em>Zeer langzaam</em> tot <em>Zeer snel</em>).</p>
+      </div>
+    `,
+    da: `
+      <h3>Læse noder</h3>
+      <ul class="article-steps-list">
+        <li><strong>Enkeltoner:</strong> I <strong>G-</strong>, <strong>F-</strong>, <strong>alt-</strong>, <strong>tenornøgle</strong> og i <strong>Alle nøgler blandet</strong> (skifter hver 3. node med et lille nøglesignal) samt i det tolinjede <strong>dobbeltnodesystemet</strong> (G- &amp; F-nøgle sammen) lyser den aktuelle målnode til venstre. Du trykker den ind på klaviaturet nedenfor – ved træf flytter rækken sig smidig videre.</li>
+        <li><strong>Læse akkorder:</strong> Stablede treklange &amp; septimakkorder vises direkte i nodesystemet. I stedet for enkelttangenter vælger du nedenfor blandt <strong>akkordsymbolbrikker</strong> (f.eks. <code>E, Em, E7, Esus4</code>): niveau 1 i G-nøgle, niveau 2 i F-nøgle, niveau 3 med omvendinger i begge nøgler og niveau 4 med alle typer &amp; septimakkorder.</li>
+        <li><strong>Læs intervaller:</strong> Melodisk står noderne ved siden af hinanden, harmonisk oven på hinanden. Tæl med begge noder. Fra niveau 3 tæller også kvaliteten. Med tilfældig toneart skifter tonearten efter otte nodepar.</li>
+        <li><strong>Bladspil med fortegn:</strong> Læs hele fraser med faste fortegn i starten af systemet.</li>
+        <li><strong>Syng fra bladet:</strong> Du hører starttonen og synger noderne i dit eget tempo. Mikrofonen tjekker tonehøjderne.</li>
+        <li><strong>Fejl &amp; Spring over:</strong> Fejl tangenter eller brikker markeres som fejl og stopper rækken, så du rolig kan tjekke placering, nøgle eller omvending. Med <strong>Spring over</strong> ser du løsningen og går videre.</li>
+      </ul>
+
+      <h3>Bygge selv</h3>
+      <ul class="article-steps-list">
+        <li><strong>Byg intervaller:</strong> Tryk ind den anden node i systemet, vælg dens fortegn og tjek den.</li>
+        <li><strong>Byg akkorder:</strong> Sæt ind de manglende toner i tæt beliggenhed over bassen. For at skifte vælger du en tone nedenfor.</li>
+      </ul>
+
+      <h3>Diktat</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodihuller:</strong> Hør hele melodien, vælg en hul og tryk tonehøjden ind i systemet. Rytmen er git.</li>
+        <li><strong>Notere rytme:</strong> Skriv hver takt frit på rytmelinjen, med nodeværdier, pauser, punkteringer, buebindinger og trioler.</li>
+        <li><strong>Melodidiktat (frit):</strong> Vælg nodeværdi og tryk tonehøjden ind i nodesystemet. Her skriver du både rytme og toner selv.</li>
+        <li><strong>Tostemmigt diktat:</strong> To stemmer klinger sammen. I starten noterer du én af dem, senere begge.</li>
+      </ul>
+
+      <h3>Musiklære og tabulatur</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bestemme toneart:</strong> Læs tonearten ud fra fortegnene. Samme fortegn kan stå for dur eller mol.</li>
+        <li><strong>Genkende skala:</strong> Halvtonetrinene afslører typen.</li>
+        <li><strong>Læse taktart:</strong> Hver klamme markerer ét slag. Sådan genkender du for eksempel to halvnodeslag i 2/2-takt (alla breve) og fire fjerdedelsslag i 4/4-takt.</li>
+        <li><strong>Symboler &amp; spilleanvisninger:</strong> Dynamik, tempo, artikulation, forsiringer og forløbstegn som <strong>Segno</strong> og <strong>Coda</strong>. Som opslagsværk finder du <strong>Foredragstegn og symboler</strong> med lydeksempler i videnshubben.</li>
+        <li><strong>Tabulatur:</strong> Læs tal og akkorder for guitar og bas, placer greb og skriv ned fraser efter gehør. Dette har egne vejledninger.</li>
+      </ul>
+
+      <h3>Sværhedsgrader &amp; faste fortegn</h3>
+      <ul class="article-steps-list">
+        <li><strong>Enkeltoner:</strong> Niveau 1 (5 linjer &amp; 4 mellemrum), niveau 2 (<code>±2 hjælpelinjer</code>), niveau 3 (<code>±3 hjælpelinjer</code>) og niveau 4 med tilfældige fortegn (<code>♯</code>/<code>♭</code> ) eller <strong>opløsningstegn (<code>♮</code>)</strong> ved aktiv toneart – i dansk (<code>H / B / Fis</code>) eller international skrivemåde (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Faste fortegn (1–6 ♯/♭):</strong> Vælg enkelte tonearter eller roterende udvalg (Let, Middel, Alle 12) øverst på udvalgssiden eller direkte via knappen <strong>Toneart</strong> i opgavehovedet. Fortegnene står i starten af systemet, præcis som i et ægte nodehefte.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Lydstyring, Kun lyt &amp; prøve</h4>
+        <p>Over indtastningen slår <strong>Nodelyd: På/Af</strong> lyden helt af når du vil øve på stille bladlæsning. Nedenfor spiller <strong>▶ Hør tone</strong> eller <strong>▶ Hør akkord</strong> af måltonen til venstre som valgfri lyttehjælp – i <strong>kategoriprøven</strong> ændres knappen til <strong>▶ Ankertone</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>) for ikke at afsløre løsningen. Til højre starter <strong>Lyt kun</strong> automatisk bladlæsning i det valgte <strong>tempoet</strong> (<em>Meget langsomt</em> til <em>Meget hurtig</em>).</p>
       </div>
     `,
     no: `

@@ -486,6 +486,167 @@ registerRenderers("arranging", {
     </article>
   `;
 },
+  da: function renderArrangingReferenceHTML_DA() {
+  return `
+    <!-- 1. Hva er arrangering? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Hvad er arrangering?</span>
+        <span class="k-ratio-chip">Skitse → Fuld partitur</span>
+      </div>
+      <h4>Kunsten at gøre en musikalsk idé til et levende klangbillede</h4>
+      <p>
+        Hvis <strong>kompositionen</strong> er byggetegningen til en sang (hovedmelodi, grundlæggende akkorder og tekst), er <strong>arrangering</strong> hele arkitekturen, lyssætningen, farvepaletten og regien: <em>Hvem spiller hvad, når, i hvilken oktav, med hvilken rytme, dynamik og klangfarve?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Instrumentering &amp; klangfarve</strong>
+          Vælge hvilke instrumenter eller stemmer som bærer hovedmelodien, baslinjen, harmoniske tæpper og rytmisk puls – og hvordan klangfarverne deres smelter sammen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Form &amp; spændingsbue</strong>
+          Forme den følelsesmæssige rejsen, fra intim intro gennem vers og før-omkvæd til højdepunkt, bro og outro.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Register &amp; akkordlegging (voicing)</strong>
+          Fordele toner mellem dyb bas, varm mellemtone og klar diskant, så hvert instrument får pusterum uden at det bliver grumsete.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tekstur, dialog &amp; rum</strong>
+          Afgøre når alle spiller sammen (<em>tutti</em>), når ét instrument svarer i sangpauserne og når selve stilheden giver gåsehud.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Formål & praktisk bruk -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Formål &amp; praksis</span>
+        <span class="k-ratio-chip">Hvorfor vi arrangerer</span>
+      </div>
+      <h4>Hvad bruger du arrangering til – og hvorfor gør det så stor forskel?</h4>
+      <p>
+        Præcis den samme sangen med de samme fire akkorder kan lyde som en <strong>intim pianoballade</strong>, en <strong>drivende funkgroove</strong>, et <strong>firestemt a cappella-korværk</strong> eller <strong>episk orkestral filmmusik</strong>. Arrangementet afgør genre, følelsesmæssigt tyngde og gennemsigtighed:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Styre lytterens opmærksomhed:</strong> Menneskeøret kan bevidst følge højst <strong>2 til 3 musikalske elementer samtidig</strong>. Et godt arrangement skaber rum i mellemtonen for vokal eller solomelodi i stedet for at begrave dem under konkurrerende stemmer.
+        </li>
+        <li>
+          <strong>2. Oversette følelse &amp; stil:</strong> Liggende strygerakkorder skaber varme og vidde, stramme blæserstøt giver energi, og én enkelt fingerspillet guitar giver nærhed og sårbarhed.
+        </li>
+        <li>
+          <strong>3. Undgå lyttetræthed (lagdelingsprincippet):</strong> Hvis alle instrumenter spiller uafbrudt fra takt 1, falder øret af efter 30 sekunder. Ved at lægge til og tag bort lag del for del forbliver hvert omkvæd og vers friskt.
+        </li>
+        <li>
+          <strong>4. Tilpasse musikken til ægte ensembler:</strong> Enten du skriver for skoleband, strygekvartet, SATB-kor, storband eller solopiano: arrangering skræddersyr stykket til tilgængelige instrumenter, toneomfang og udøvere.
+        </li>
+        <li>
+          <strong>5. Bygge overganger &amp; »musikalsk lim«:</strong> Optakter, trommefills, vandrende baslinjer, crescendoer og brat stilheder (<em>breaks</em>) binder delene sammen så hver overgang føles selvfølgelig.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. De 4 musikalske lagene -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. 4-lagsmodellen</span>
+        <span class="k-ratio-chip">Musikalske roller</span>
+      </div>
+      <h4>De 4 kerneopgaver i næsten ethvert arrangement</h4>
+      <p>
+        Enten det er popproduktioner, jazzensembler eller orkesterpartiturer: klare arrangementer fordeler instrumenterne i <strong>fire tydelige funktionele roller</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Hovedmelodi / fokus (forgrund):</strong> Sangstemmen eller soloinstrumentet som bærer hovedmelodien og fortællingen. Alt andet støtter denne linje.</li>
+        <li><strong>2. Fundament (bas &amp; groove):</strong> Bas (elbas, kontrabas, tuba, venstre hånd på piano) og trommer/percussion låser sig sammen for at forankre grundtonen og pulsen.</li>
+        <li><strong>3. Harmonisk fyld &amp; komp (mellemgrund):</strong> Strygere, korakkorder, orgel-/synthpads eller rytmiske guitar-/pianoakkorder giver harmonisk farve og varme.</li>
+        <li><strong>4. Modmelodi, fills &amp; accenter:</strong> Korte melodiske svar, modstemmer eller lyse accenter placeret præcis i pustepauserne til hovedmelodien.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Enkel skitse (kun melodi &amp; grundtone)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Fuldt 4-lagsarrangement (groove + pad + fill)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, voicinger & frekvensskille -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Register &amp; voicings</span>
+        <span class="k-ratio-chip">Klarhed vs. grums</span>
+      </div>
+      <h4>Hvorfor nogle arrangementer lyder glasklare – og andre grumsete</h4>
+      <p>
+        Den almindeligste fejlen i arrangering er at la piano, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Overtoneregelen (vidt i bassen, tæt i diskanten):</strong> Under <code>C3</code> falder tætte toner ind i samme kritiske bånd i øret. Tætte tertser eller sekunder i bassen lyder grumsete og urolig (<em>Low-Interval Limit</em>). Forankre dybet med <strong>grundtoner, oktaver og kvinter</strong>, og læg tertser, septimer og farvetoner (<code>9, 11, 13</code>) i mellemtonen og diskanten!</li>
+        <li><strong>Tæt beliggenhed vs. åbent / Drop-2-beliggenhed:</strong> Ved at flytte den næst øverste tonen i en tæt firklang én oktav ned (<em>Drop-2</em>) får du umiddelbart en rik, bred, filmisk klang for strygere, blæsere eller kor.</li>
+        <li><strong>Rytmisk udfylding:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Grumsete: tætte tertser pakket sammen i bassen</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Klart: åben studiovoicing (vid bas, farverig top)</button>
+      </div>
+    </article>
+
+    <!-- 5. Spenning over tid: spørsmål & svar, kontrapunkt & drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Dynamik &amp; dialog</span>
+        <span class="k-ratio-chip">Spørgsmål &amp; svar • Drop</span>
+      </div>
+      <h4>Sådan holder du et 4-minutters stykke spændende fra start til slut</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Spørgsmål &amp; svar (Call &amp; Response):</strong> Når sangstemmen afslutter en frase og har to slag pause, svarer et blæserløb, guitarmotiv eller klaverfill præcis i det åbn rummet – sådan bliver akkompagnement en samtale.
+        </li>
+        <li>
+          <strong>Modbevægelse &amp; modmelodi:</strong> En stærk modmelodi går i <em>modsat retning</em> af hovedmelodien (stiger når vokalen synker) eller bevæger sig mens hovedmelodien holder en lang tone.
+        </li>
+        <li>
+          <strong>Kraft gennem udeladelse (»Drop«):</strong> Ofte opstår den stærkeste følelsesmæssige effekten ikke ved at lægge på fem ekstra spor, men ved at <strong>pludselig tag bort næsten alt</strong> (for eksempel én takt med kun vokal og bas eller stortromme), før hele ensemblet slår ind igen.
+        </li>
+        <li>
+          <strong>Oktavåbning i omkvædet:</strong> At doble melodien én oktav højere mens bassen synker én oktav lavere, trækker klangbilledet åbent både opad og nedad.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Spørgsmål &amp; svar (melodi spørg, komp svarer)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Kontrapunkt i modbevægelse (stemmer går fra hinanden)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonisering & 5-punkts sjekkliste -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; tjekkliste</span>
+        <span class="k-ratio-chip">Nyt lys på samme toner</span>
+      </div>
+      <h4>Skift stemningen uden at forandre én eneste tone i melodien</h4>
+      <p>
+        En af de mest udtryksfulde teknikerne i arrangering er <strong>reharmonisering</strong>: melodien forbliver 100 % uændret mens du skifter ud akkorderne under – for eksempel en enkel <code>c-dur (I)</code> med en varm <code>Fmaj7 (Ivmaj7)</code>, en bittersød <code>Fm6 (iv6)</code> eller en rik <code>Am9 (vi9)</code>.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodi (E–D–C) over enkle treklange (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Præcis samme melodi filmisk reharmoniseret</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>5-spørgsmåls tjekkliste for dine egne arrangementer:</strong></div>
+        <div>1. <strong>Hvem står i rampelyset præcis nu?</strong> Kun ét element bør kræve hovedrollen om gangen.</div>
+        <div>2. <strong>Hvor er pusterommerne?</strong> Placer fills og modstemmer i pauserne til hovedmelodien.</div>
+        <div>3. <strong>Er bassen overskuelig?</strong> Undgå tætte tertser under <code>C3</code> – forankre bassen med grundtoner, kvinter og oktaver.</div>
+        <div>4. <strong>Hører du straks forskellen mellem vers og omkvæd?</strong> Varier registerbredde, rytmisk tæthed og antal instrumenter.</div>
+        <div>5. <strong>Mute-testen:</strong> Slå fra ét spor et øjeblik. Hvis sangen ikke savner det, giv stemmen en tydelig egen rolle – eller våg at droppe den!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Til ensembler &amp; orkestre →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Til kadencer &amp; harmoni →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Til akustik &amp; overtoner →</button>
+      </div>
+    </article>
+  `;
+},
   no: function renderArrangingReferenceHTML_NO() {
   return `
     <!-- 1. Hva er arrangering? -->

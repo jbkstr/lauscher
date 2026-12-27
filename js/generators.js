@@ -1921,7 +1921,7 @@ function generateProdToneExercise() {
 
 function formatEqParamsLabel(boostDb, q) {
   const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
-  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel });
+  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel });
 }
 
 function generateProdEqNoiseExercise() {
@@ -1980,7 +1980,7 @@ function getModesRootDisplayName(rootMidi) {
 
 function getModesRootSettingLabel(setting = getModesRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα" });
+  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", da: "Automatisk", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα" });
   return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(setting)]);
 }
 
@@ -2159,7 +2159,7 @@ function renderModesRootPopover() {
   if (isChordRootSelectableMode(exType)) {
     const currentChordRoot = getChordRootSetting();
     const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
+    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
     const chordRootHint = tr(
       "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
       "“Random”: a new root after every task.",
@@ -2167,6 +2167,7 @@ function renderModesRootPopover() {
         fr: "« Aléatoire » : une nouvelle tonique après chaque exercice.",
         es: "«Aleatorio»: una nueva tónica tras cada ejercicio.",
         it: "«Casuale»: una nuova tonica dopo ogni esercizio.", nl: "“Willekeurig”: na elke opdracht een nieuwe grondtoon.",
+        da: "»Tilfældig«: en ny grundtone efter hver opgave.",
         no: "«Tilfeldig»: en ny grunntone etter hver oppgave.",
         pl: "„Losowo”: nowy dźwięk podstawowy po każdym zadaniu.",
         tr: "“Rastgele”: her sorudan sonra yeni bir kök ses.",
@@ -2199,7 +2200,7 @@ function renderModesRootPopover() {
   }
   const current = getModesRootSetting();
   const options = ["auto", ...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
+  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
   const hint = tr(
     "„Automatisch“: C auf den Stufen 1–2, wechselnd auf Stufe 3.",
     "“Automatic”: C on levels 1–2, changing on level 3.",
@@ -2207,6 +2208,7 @@ function renderModesRootPopover() {
       fr: "« Automatique » : Do aux niveaux 1–2, variable au niveau 3.",
       es: "«Automático»: Do en los niveles 1–2, variable en el nivel 3.",
       it: "«Automatico»: Do nei livelli 1–2, variabile nel livello 3.", nl: "“Automatisch”: C op niveau 1–2, wisselend op niveau 3.",
+      da: "»Automatisk«: C på niveau 1–2, skiftende på niveau 3.",
       no: "«Automatisk»: C på nivå 1–2, skiftende på nivå 3.",
       pl: "„Automatycznie”: C na poziomach 1–2, zmienny na poziomie 3.",
       tr: "“Otomatik”: 1–2. seviyelerde C, 3. seviyede değişken.",

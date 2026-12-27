@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "es": "Instrucciones • Intervalos",
     "it": "Istruzioni • Intervalli",
     "nl": "Uitleg • Intervallen",
+    "da": "Vejledning • Intervaller",
     "no": "Veiledning • Intervaller",
     "pl": "Instrukcja • Interwały",
     "tr": "Rehber • Aralıklar",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "es": "Cómo funciona el entrenamiento de intervalos",
     "it": "Come funziona l’allenamento sugli intervalli",
     "nl": "Zo werkt de intervaltraining",
+    "da": "Sådan fungerer intervaltræningen",
     "no": "Slik fungerer intervalltreningen",
     "pl": "Jak działają ćwiczenia z interwałów",
     "tr": "Aralık çalışması nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "es": "Afina tu oído con distancias puras de dos notas: melódicas ascendentes, melódicas descendentes, armónicas simultáneas y sobre un colchón de cuerdas. En los modos melódicos y sobre colchón, la nota de partida cambia en cada pregunta dentro de un registro medio claro. (Para acordes &amp; inversiones, ¡ve al módulo <strong>Acordes</strong>!)",
     "it": "Affina l’orecchio su distanze pure di due note: melodiche ascendenti, melodiche discendenti, armoniche simultanee e su un tappeto d’archi. Nelle modalità melodiche e su tappeto, la nota di partenza cambia a ogni domanda entro un registro medio chiaro. (Per accordi &amp; rivolti, vai al modulo <strong>Accordi</strong>!)",
     "nl": "Train je gehoor op zuivere afstanden tussen twee tonen — melodisch stijgend, melodisch dalend, gelijktijdige tweeklanken en tonen boven een aangehouden strijkers-pad. Bij melodische oefeningen en de grondtoon-pad wisselt de begintoon elke ronde binnen een helder middenregister van de piano. (Op zoek naar volledige akkoorden &amp; omkeringen? Die hebben hun eigen module <strong>Akkoorden</strong>!)",
+    "da": "Her skærper du øret for enkelte toneafstande mellem to toner – opad, nedad, samtidig og over en holdt strygerklang. Ved melodiske intervaller og strygerfladen skifter udgangstonen i hver opgave indenfor et godt hørbart mellemregister. (For hele akkorder og omvendinger findes den egne modulen <strong>Akkorder</strong>!)",
     "no": "Her skjerper du øret for enkelte toneavstander mellom to toner – oppover, nedover, samtidig og over en holdt strykerflate. Ved melodiske intervaller og strykerflaten skifter utgangstonen i hver oppgave innenfor et godt hørbart mellomregister. (For hele akkorder og omvendinger finnes den egne modulen <strong>Akkorder</strong>!)",
     "pl": "Trenuj rozpoznawanie czystych dwudźwięków — melodycznych w górę, w dół, harmonicznych oraz nad utrzymywaną plamą smyczków. W zadaniach melodycznych i z plamą dźwięk startowy losuje się w wygodnym rejestrze średnim. (Akordy i przewroty mają osobny dział <strong>Akordy</strong>!)",
     "tr": "Kulağını saf iki sesli uzaklıklar üzerinde keskinleştir: çıkıcı melodik, inici melodik, eşzamanlı armonik ve yaylı dem sesi üzerinde. Melodik ve dem modlarında başlangıç notası her soruda berrak bir orta bölgede değişir. (Akorlar ve çevrimler için <strong>Akorlar</strong> modülüne geç!)",
@@ -386,6 +389,62 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Meezingen, vergelijken &amp; examen</h4>
         <p>De knop <strong>Meezingen</strong> bovenaan (met optionele neuriepauze) nodigt je stem uit om de afstand te voelen. Onderaan herhaalt <strong>Begintoon</strong> op elk moment de starttoon; na een fout spelen <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide intervallen vanaf precies dezelfde begintoon en in dezelfde richting. Gebruik <strong>Loop</strong> om eindeloos te herhalen (schakel <strong>Automatisch verder</strong> in bij de instellingen om bij een goed antwoord direct door te gaan naar de volgende vraag), probeer <strong>Alleen luisteren</strong> voor passieve herhaling, of doe het <strong>Categorie-examen</strong> voor majeur, mineur, beide gemengd, chromatisch, op bereik of je eigen toonsoort.</p>
+      </div>
+    `,
+    da: `
+      <h3>Høre intervaller</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Melodiske intervaller (opad)</h5>
+          <p>To toner klinger efter hinanden opad: Takt 1 viser den tilfældige udgangstone (beliggenhed <code>F3–E4</code>), takt 2 spørg efter springet op til den højere måltone.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Melodiske intervaller (nedad)</h5>
+          <p>To toner klinger efter hinanden nedad: Takt 1 starter på en tilfældig højere udgangstone (beliggenhed <code>Fis4–F5</code>), takt 2 spørg efter afstanden nedad – en klassisk lytteudfordring!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Harmoniske intervaller</h5>
+          <p>Begge toner klinger samtidig som en toklang. Du lytter efter sammensmeltning eller friktion – efter rigtigt svar vises begge toner øverst (f.eks. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervaller over grundtonetæppe (strygere ➔ piano)</h5>
+          <p>En varm <strong>strygerklang</strong> lægger ud grundtonen som et klangtæppe. Efter en kort forsinkelse spiller <strong>pianoet</strong> den søgte tone over – med de to skyder <strong>Grundtonetæppe</strong> (standard 50 %) og <strong>Interval</strong> justerer du lydstyrkeforholdet når som helst.</p>
+        </div>
+      </div>
+
+      <h3>Flere øvelser</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonation:</strong> Over en holdt tone klinger en anden. Er den for lav, ren eller for høj?</li>
+        <li><strong>Læs intervaller:</strong> To noder står i nodesystemet. Vælg det rigtige interval.</li>
+        <li><strong>Syng intervaller:</strong> Udgangstonen klinger, og du synger det viste interval. Lauscher lytter via mikrofonen.</li>
+        <li><strong>Spille intervaller:</strong> Spil det viste interval på dit keyboard eller på skærmklaviaturet.</li>
+      </ul>
+
+      <h3>Niveauopbygning: dur, mol, omfang, kromatisk og eget valg</h3>
+      <ul class="article-steps-list">
+        <li><strong>Begynder (Niveau 1 i dur / mol 1):</strong> Fire tydelige treklangsankre (opad, nedad, samtidig eller over flade): prim (<code>P1</code>), stor terts (<code>M3</code> i dur) eller lille terts (<code>m3</code> i mol), ren kvint (<code>P5</code>) og oktav (<code>P8</code>).</li>
+        <li><strong>Nedre halvdel 1–4 (Niveau 2 i dur / mol 2):</strong> Det nedre tetrakord med 4 intervaller: prim (<code>P1</code>), stor sekund (<code>M2</code>), stor eller lille terts (<code>M3</code> / <code>m3</code>) og ren kvart (<code>P4</code>).</li>
+        <li><strong>Øvre halvdel 5–8 (Niveau 3 i dur / mol 3):</strong> Det øvre tetrakord med 4 intervaller: ren kvint (<code>P5</code>), stor eller lille sekst (<code>M6</code> / <code>m6</code>), stor eller lille septim (<code>M7</code> / <code>m7</code>) og oktav (<code>P8</code>).</li>
+        <li><strong>Hel skala (Niveau 4 durskala / mol 4 molskala):</strong> Alle de 8 diatoniske intervaller fra udgangstonen til oktaven i dur eller naturlig mol.</li>
+        <li><strong>Efter omfang:</strong> Fast udvalg uden prim, som i mange prøver: først op til kvinten, så op til oktaven, til slut med tritonus.</li>
+        <li><strong>Niveau 5 – Kromatisk:</strong> Alle 15 intervallene fra prim op til stor none (<code>M9</code>) inklusive samtlige små/store intervaller og tritonus (<code>TT</code>).</li>
+        <li><strong>Fri toneart og kirketonearter (Egen intervaltræning):</strong> Vælg en fast <strong>grundtone</strong> (<code>C</code> til <code>H</code>) eller <strong>Tilfældig</strong>, en <strong>skala eller kirketoneart</strong> (<em>dur/jonisk</em>, <em>naturlig/harmonisk/melodisk mol</em>, <em>dorisk</em>, <em>frygisk</em>, <em>lydisk</em>, <em>mixolydisk</em>, <em>lokrisk</em>, <em>kromatisk</em>), <strong>omfang</strong> (<em>Begynder</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) eller sæt sammen 2 til 8 intervaller selv – fra prim op til stor desim (<code>M10</code>). Grundtone, skala og omfang kan også byttes direkte i øvelsen via mærket øverst til højre.</li>
+      </ul>
+
+      <h3>Sådan fungerer intervalforkortelserne</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bogstav = klangkarakter (kvalitet), tal = tonetrin (<code>1</code>–<code>9</code>):</strong> Tallet tæller stamtonerne fra start- til måltone (f.eks. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = terts, … til <code>9</code> = none). Bogstaven angiver den nøjagtige størrelse i halvtoner.</li>
+        <li><strong><code>P</code> = Ren (eng. Perfect):</strong> Gælder prim (<code>P1</code>), kvart (<code>P4</code>), kvint (<code>P5</code>) og oktav (<code>P8</code>). Disse afstander findes ikke som »stor« eller »lille« – de smelter akustisk sammen med åben og stabil klarhed.</li>
+        <li><strong><code>M</code> og <code>m</code> (International) eller <code>G</code> og <code>k</code> (Tysk):</strong> Bruges ved sekund (<code>2</code>), terts (<code>3</code>), sekst (<code>6</code>), septim (<code>7</code>) og none (<code>9</code>):<br>
+          – <strong>Stor bogstav <code>M</code></strong> (<em>Major</em>, tysk <strong><code>G</code></strong> = <em>Groß</em>) markerer den større, lysere varianten (f.eks. <code>M3</code> / <code>G3</code> = stor terts, 4 halvtoner).<br>
+          – <strong>Lille bogstav <code>m</code></strong> (<em>minor</em>, tysk <strong><code>k</code></strong> = <em>klein</em>) ligger præcis <strong>1 halvtone trangere</strong> og klinger blødere eller mere spændt (f.eks. <code>m3</code> / <code>k3</code> = lille terts, 3 halvtoner). Vær specielt opmærksom på lille <code>m</code> mod stor <code>M</code> i international skrivemåde!</li>
+        <li><strong><code>TT</code> = Tritonus:</strong> Det karakteristiske 6-halvtonespringet præcis mellem kvart (<code>P4</code>) og kvint (<code>P5</code>).</li>
+      </ul>
+      <p><em>Bytte skrivemåde:</em> I <strong>App-indstillinger → Musikalsk skrivemåde → Intervalnavn</strong> kan du når som helst vælge mellem <strong>International (P / M / m)</strong> og <strong>Tysk (P / G / k)</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Synge med, sammenligne og prøve</h4>
+        <p>Knappen <strong>Syng med</strong> øverst (med valgfri nynnepause) hjælper din stemme at kende afstanden. Nedenfor spiller <strong>Udgangstone</strong> altid starttonen igen; efter en fejl spiller <strong>Dit valg</strong> og <strong>Facit</strong> begge intervaller fra præcis den samme udgangstone og i samme retning. Med <strong>Løkke</strong> gentager du opgaven i det uendelige (<strong>Auto-næste</strong> i indstillingerne går lige til næste ved træf), med <strong>Lyt kun</strong> går gennemgangen passivt med facit – og <strong>kategoriprøven</strong> findes for dur, mol, begge blandet, kromatisk, efter omfang og for din egen toneart.</p>
       </div>
     `,
     no: `

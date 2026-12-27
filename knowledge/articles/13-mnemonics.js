@@ -12,6 +12,7 @@ registerArticle({
     "es": "Reglas mnemotécnicas en música",
     "it": "Regole mnemoniche in musica",
     "nl": "Muzikale ezelsbruggetjes & geheugensteuntjes",
+    "da": "Huskeregler og musikalske trick",
     "no": "Huskeregler og musikalske triks",
     "pl": "Muzyczne mnemotechniki i wierszyki",
     "tr": "Müzikte hafıza ipuçları",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Las fórmulas clásicas del solfeo para la armadura, las claves, las cuerdas, los intervalos y el ritmo",
     "it": "Le formule classiche della teoria musicale per armature di chiave, chiavi, corde, intervalli e ritmo",
     "nl": "Bekende ezelsbruggetjes voor kwintencirkel, notensleutels, losse snaren, intervallen & ritme",
+    "da": "Klassiske huskeregler for kvintcirklen, nodelæsning, løse strenge, intervaller og rytme",
     "no": "Klassiske huskeregler for kvintsirkelen, notelesing, løse strenger, intervaller og rytme",
     "pl": "Najlepsze polskie wierszyki do koła kwintowego, kluczy, strun, interwałów i rytmu",
     "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Trucos & memoria",
     "it": "Trucchi & memoria",
     "nl": "Geheugensteuntjes & praktijk",
+    "da": "Huskeregler og praksis",
     "no": "Huskeregler og praksis",
     "pl": "Wierszyki & Praktyka",
     "tr": "İpuçları & hafıza",
@@ -930,6 +933,161 @@ registerArticle({
               <strong>Drieklank-recept in halve tonen:</strong><br>
               • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>
               • <strong>Verminderd = 3 + 3</strong> • <strong>Overmatig = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Huskeregler &amp; praksis</span>
+        <h2>Musikalske huskeregler som sidder livet ud</h2>
+        <p class="article-lead">
+          En remse kan gøre det lettere at huske en rækkefølge. Prøv først at sige den højt. Brug så <strong>det første bogstav i hvert ord</strong> til at finde tonerne. Spil dem, og prøv igen uden remsen.
+        </p>
+
+        <h3>1. Kvintcirklen &amp; rækkefølgen på kryds og b’er</h3>
+        <p>
+          De faste krydser (<strong>♯</strong>) og b’er (<strong>♭</strong>) står altid i samme rækkefølge. Læs den ene række bagfra, så får du den anden.
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Rækkefølgen på kryds (♯): F – C – G – D – A – E – H</h5>
+            <p>
+              <strong>»<u>F</u>em <u>C</u>yklister <u>G</u>emmer <u>D</u>eres <u>A</u>ppelsiner <u>E</u>fter <u>H</u>åndbold«</strong><br>
+              <em>En anden remse</em> »<strong>F</strong>ire <strong>C</strong>ellister <strong>G</strong>av <strong>D</strong>en <strong>A</strong>lt <strong>E</strong>fter <strong>H</strong>østen«.<br>
+              Durtonearter med klokken fra C (0): <strong>G</strong> (1♯), <strong>D</strong> (2♯), <strong>A</strong> (3♯), <strong>E</strong> (4♯), <strong>H</strong> (5♯), <strong>Fis</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Rækkefølgen på b’er (♭): H/B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>»<u>B</u>jørnen <u>E</u>lsker <u>A</u>t <u>D</u>anse <u>G</u>ennem <u>C</u>irklens <u>F</u>elter«</strong><br>
+              <em>Husk</em> Første b sænker <strong><u>H</u></strong> til <strong><u>B</u></strong>. De næste sænker <strong><u>E</u></strong> til es og <strong><u>A</u></strong> til as.<br>
+              Durtonearter mod klokken: <strong>F</strong> (1♭), <strong>B</strong> (2♭), <strong>Es</strong> (3♭), <strong>As</strong> (4♭), <strong>Des</strong> (5♭), <strong>Ges</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>To lynhurtige genveje for at læse fortegn</h4>
+          <ul class="article-steps-list">
+            <li><strong>Krydser</strong> Find det <em>sidste kryds</em>. Tonen med dette kryds er <strong>ledetonen i dur</strong>. Gå <strong>en halvtone op</strong> for at finde grundtonen. Fra <em>cis</em> kommer du til d i <strong>d-dur</strong>.</li>
+            <li><strong>B’er</strong> Find det <em>næstsidste b</em>. Med tre b’er er tonerne b, <strong>es</strong> og as. Durtonearten er altså <strong>es-dur</strong>. Er der kun ét b, er durtonearten <strong>f-dur</strong>.</li>
+            <li><strong>Parallelmol:</strong> Gå <strong>3 halvtoner (en lille terts) ned</strong> fra durgrundtonen (c-dur → a-mol, g-dur → e-mol).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Åbn den interaktive kvintcirkel</button>
+        </div>
+
+        <h3>2. Nodelinjer &amp; mellemrum (diskant-, bas- og altnøgle)</h3>
+        <p>
+          Læs altid huskereglerne for nodelinjerne <strong>nedenfra og op</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-nøgle • 4 mellemrum: F – A – C – E</strong>
+              <span>Læs det engelske ord <strong>»FACE«</strong> i mellemrummene (»Face in the space!«).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-nøgle • 5 linjer: E – G – H – D – F</strong>
+              <span><em>»<strong>E</strong>n <strong>G</strong>lad <strong>H</strong>und <strong>D</strong>anser <strong>F</strong>oxtrot«</em> (med internationalt B kan du bruge <em>»<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>oy <strong>D</strong>oes <strong>F</strong>ine«</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>F-nøgle • 5 linjer: G – H – D – F – A</strong>
+              <span><em>»<strong>G</strong>lade <strong>H</strong>unde <strong>D</strong>anser <strong>F</strong>or <strong>A</strong>lle«</em> eller <em>»<strong>G</strong>amle <strong>H</strong>este <strong>D</strong>rømmer <strong>F</strong>ør <strong>A</strong>ften«</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>F-nøgle • 4 mellemrum: A – C – E – G</strong>
+              <span><em>»<strong>A</strong>lle <strong>C</strong>ellister <strong>E</strong>lsker <strong>G</strong>rød«</em> (eller engelsk: <em>»<strong>A</strong>ll <strong>C</strong>ows <strong>E</strong>at <strong>G</strong>rass«</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>De 3 nøglemærker (G-, F- &amp; C-nøgle)</strong>
+              <span>• <strong>Diskant = G-nøgle:</strong> Spiralen slynger sig omkring den 2. linje (<strong>g' / G4</strong>).<br>• <strong>Bas = F-nøgle:</strong> De to prikker rammer ind 4. linje (<strong>f / F3</strong>).<br>• <strong>Alt = C-nøgle:</strong> Midtspidsen peger lige på 3. linje = <strong>enstreget C (c' / C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Løse strenge på guitar, bas, strygere &amp; ukulele</h3>
+        <p>
+          Læs fra den <strong>dybeste streng til den lyseste</strong>. På en ukulele med højt G følger du strengenes placering, selv om G ligger over C.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Guitar (6 strenge: E – A – D – G – H – E):</strong> <em>»<strong>E</strong>n <strong>A</strong>nd <strong>D</strong>anser <strong>G</strong>lad <strong>H</strong>enover <strong>E</strong>ngen«</em>.</li>
+          <li><strong>Elbas &amp; kontrabas (4 strenge: E – A – D – G):</strong> <em>»<strong>E</strong>n <strong>A</strong>nd <strong>D</strong>anser <strong>G</strong>lad«</em>.</li>
+          <li><strong>Violin (4 strenge: G – D – A – E):</strong> <em>»<strong>G</strong>iraffen <strong>D</strong>anser <strong>A</strong>ltid <strong>E</strong>legant«</em>.</li>
+          <li><strong>Bratsch &amp; cello (4 strenge: C – G – D – A):</strong> <em>»<strong>C</strong>arl <strong>G</strong>ik <strong>D</strong>er <strong>A</strong>lene«</em> – stigende rene kvinter fra C.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>»<strong>G</strong>ode <strong>C</strong>elloer <strong>E</strong>lsker <strong>A</strong>kkorder«</em> – tjekkes traditionelt på gehør med melodien <em>»My Dog Has Fleas«</em>!</li>
+        </ul>
+
+        <h3>4. Sangankre for intervaller (med lyd)</h3>
+        <p>
+          Forbind hvert intervallspring til de to første toner i en melodi du allerede kan udenad:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Lille sekund (1 HT) &amp; stor sekund (2 HT)</strong>
+              <span>• <strong>Lille sekund:</strong> <em>Dødens gab (tema)</em> opad / <em>Til Elise</em> nedad.<br>• <strong>Stor sekund:</strong> <em>Happy Birthday</em> (tone 2→3) eller <em>Fader Jakob</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ l2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Lille terts (3 HT) &amp; stor terts (4 HT)</strong>
+              <span>• <strong>Lille terts:</strong> <em>Greensleeves</em> opad / <em>Hey Jude</em> nedad.<br>• <strong>Stor terts:</strong> <em>Oh When the Saints</em> opad / <em>Summertime</em> nedad.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ st3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvart (5 HT) &amp; tritonus (6 HT)</strong>
+              <span>• <strong>Ren kvart:</strong> <em>Brudekoret (Wagner)</em> eller <em>Amazing Grace</em>.<br>• <strong>Tritonus (forst. 4 / form. 5):</strong> <em>The Simpsons (»The Simp-sons«)</em> eller <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ren kvint (7 HT), stor sekst (9 HT) &amp; oktav (12 HT)</strong>
+              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
+          </div>
+        </div>
+
+        <h3>5. Kirketonearter, treklange &amp; rytmeord</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>De 7 kirketonearter i rækkefølge (hvide tangenter C til H)</h5>
+            <p>
+              <strong><u>J</u>onisk – <u>D</u>orisk – <u>F</u>rygisk – <u>L</u>ydisk – <u>M</u>ixolydisk – <u>Æ</u>olisk – <u>L</u>okrisk</strong><br>
+              Huskeregel <em>»<strong>J</strong>eg <strong>D</strong>rikker <strong>F</strong>risk <strong>L</strong>imonade <strong>M</strong>ed <strong>Æ</strong>gte <strong>L</strong>ime«</em>.<br>
+              <strong>Genveje for karaktertoner på gehør:</strong><br>
+              • Dur + lys <strong>♯4</strong> = <strong>Lydisk</strong><br>
+              • Dur + bluespræget <strong>♭7</strong> = <strong>Mixolydisk</strong><br>
+              • Mol + lys <strong>♮6</strong> = <strong>Dorisk</strong><br>
+              • Mol + eksotisk <strong>♭2</strong> = <strong>Frygisk</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Rytmeord &amp; treklangsformler</h5>
+            <p>
+              <strong>Sig underdelingerne højt:</strong><br>
+              • Fjerdedel (♩): <em>»Brød«</em> / <em>»Gå«</em><br>
+              • To ottendedele (♪♪): <em>»Æb-le«</em> / <em>»Lø-be«</em><br>
+              • Ottendedelstriol (3 på slaget): <em>»A-na-nas«</em> / <em>»Cy-kel-sti«</em><br>
+              • Fire sekstendedele (4 på slaget): <em>»Cho-ko-la-de«</em> / <em>»A-vo-ca-do«</em><br>
+              <strong>Treklangens halvtoneopskrift:</strong><br>
+              • <strong>Dur = 4 + 3</strong> • <strong>Mol = 3 + 4</strong><br>
+              • <strong>Formindsket = 3 + 3</strong> • <strong>Forstørret = 4 + 4</strong>
             </p>
           </div>
         </div>

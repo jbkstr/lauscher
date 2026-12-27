@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué siempre oigo solo la melodía?",
     "it": "Perché sento sempre e solo la melodia?",
     "nl": "Waarom hoor ik altijd alleen de melodie?",
+    "da": "Hvorfor hører jeg altid kun melodien?",
     "no": "Hvorfor hører jeg alltid bare melodien?",
     "pl": "Dlaczego zawsze słyszę tylko melodię?",
     "tr": "Neden hep sadece melodiyi duyuyorum?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Distingue el bajo, la batería y el piano cuando toca toda la banda.",
     "it": "Ritrova il basso, la batteria e il pianoforte quando suona tutta la band.",
     "nl": "Herken bas, drums en piano als de hele band speelt.",
+    "da": "Find igen bas, trommer og piano når hele bandet spiller.",
     "no": "Finn igjen bass, trommer og piano når hele bandet spiller.",
     "pl": "Wyłów bas, perkusję i fortepian z brzmienia całego zespołu.",
     "tr": "Tüm grup çalarken bası, davulu ve piyanoyu ayırt et.",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Escucha selectiva",
     "it": "Ascolto mirato",
     "nl": "Gericht luisteren",
+    "da": "Målrettet lytning",
     "no": "Målrettet lytting",
     "pl": "Słuchanie selektywne",
     "tr": "Odaklanarak dinleme",
@@ -281,6 +284,44 @@ registerArticle({
         <h3>Probeer het met je lievelingslied</h3>
         <p>Kies een refrein dat je kunt meezingen. Luister één keer en tik alleen het ritme van de bas mee. Zing de tweede keer mee. Wat doet de bas terwijl jij een lange toon aanhoudt?</p>
         <p>Ook de richting van het geluid helpt je een instrument terug te vinden. In <strong>Stereobeeld &amp; panorama</strong> hoor je met een koptelefoon waar het tussen links en rechts klinkt.</p>
+      </div>`,
+    da: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Lytteforsøg</span>
+        <h2>Hvad nynner du bagefter?</h2>
+        <p class="article-lead">Hør på bandet én gang. Når det bliver stille, nynner eller banker du det første du husker.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hele bandet</span><span class="demo-action">Afspil</span></button>
+        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller la mærke til de hurtige pianotoner eller dunkene fra stortrommen.</p>
+
+        <h3>Én stemme blandt mange</h3>
+        <p>Tænk dig at du sidder sammen med venner rundt et fuldt bord. Alle snakker i munden på hinanden. Så hører du dit navn og kan pludselig følge samtalen i den anden enden af bordet.</p>
+        <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsetter du gerne at følge den.</p>
+        <p>Hvordan finder du bassen? Giv øret noget at kende igen. Lauschebär ber resten af bandet tag en lille pause.</p>
+
+        <div class="article-highlight-box">
+          <h3>Først alene, så sammen</h3>
+          <p>Vælg et instrument. Efter to takter begynder det igen, og de andre spiller med. Fortsæt at følge dit instrument. Du hører ofte bassen bedre med hovedtelefoner end gennem mobilhøjttaleren.</p>
+          <p><strong>Bas</strong> · Nyn med på de fire dybe toner. Hvilken vej hopper den sidste tone?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
+          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunket og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
+          <p><strong>Piano</strong> · La fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Afspil</span></button>
+        </div>
+
+        <h3>Nu uden forspring</h3>
+        <p>Her er samme mix som i starten. Følg bassen helt til slut. Går bassen og strygerne i samme retning på den sidste tone?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hør bandet igen</span><span class="demo-action">Afspil</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sammenlign de to sidste toner</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne enda et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den andre.</p>
+          </div>
+        </details>
+
+        <h3>Prøv med din yndlingssang</h3>
+        <p>Vælg et omkvæd du kan synge med på. Lyt én gang og bank kun rytmen til bassen. Syng med den anden gang. Hvad gør bassen mens du holder en lang tone?</p>
+        <p>Retningen på lyden kan også hjælpe dig at finde igen et instrument. I <strong>Stereobillede &amp; panorama</strong> hører du med hovedtelefoner hvor det ligger mellem venstre og højre.</p>
       </div>`,
     no: `
       <div class="article-body hearing-the-band">

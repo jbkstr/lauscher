@@ -2196,7 +2196,7 @@ function renderCustomThemeMiniPreview() {
   const ed = state.customThemeEditor;
   const built = buildDerivedCustomThemeVars(ed.colors);
   const v = built.cssVars;
-  const previewName = (ed.name || "").trim() || tr("Vorschau", "Preview", { fr: "Aperçu", it: "Anteprima", no: "Forhåndsvisning", tr: "Önizleme", ar: "معاينة" });
+  const previewName = (ed.name || "").trim() || tr("Vorschau", "Preview", { fr: "Aperçu", it: "Anteprima", da: "Forhåndsvisning", no: "Forhåndsvisning", tr: "Önizleme", ar: "معاينة" });
 
   wrap.style.backgroundColor = v["--bg-base"];
   wrap.style.borderColor = v["--border-strong"];
@@ -2205,7 +2205,7 @@ function renderCustomThemeMiniPreview() {
     <div class="theme-mini-card" style="background:${escapeHtml(v["--surface-white"])};border:1px solid ${escapeHtml(v["--border-soft"])};">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
         <strong style="font-size:0.8rem;color:${escapeHtml(v["--raccoon-dark"])};">${escapeHtml(previewName)}</strong>
-        <span style="font-size:0.68rem;color:${escapeHtml(v["--raccoon-mid"])};">${tr("Live-Vorschau", "Live Preview", { fr: "Aperçu en direct", it: "Anteprima dal vivo", no: "Forhåndsvisning i sanntid", tr: "Canlı önizleme", ar: "معاينة مباشرة" })}</span>
+        <span style="font-size:0.68rem;color:${escapeHtml(v["--raccoon-mid"])};">${tr("Live-Vorschau", "Live Preview", { fr: "Aperçu en direct", it: "Anteprima dal vivo", da: "Forhåndsvisning i realtid", no: "Forhåndsvisning i sanntid", tr: "Canlı önizleme", ar: "معاينة مباشرة" })}</span>
       </div>
       <div class="theme-mini-badges">
         <span class="theme-mini-pill" style="background:${escapeHtml(v["--sage"])};color:${escapeHtml(v["--sage-strong"])};">${tr("Tonika / Salbei", "Tonic / Sage")}</span>
@@ -2240,22 +2240,22 @@ function renderCustomThemeContrastReport(report) {
   const minRatio = typeof CUSTOM_THEME_MIN_TEXT_CONTRAST === "number" ? CUSTOM_THEME_MIN_TEXT_CONTRAST : 4.5;
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
-      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", no: "godt lesbar", pl: "dobrze czytelny",
+      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", da: "godt læsbar", no: "godt lesbar", pl: "dobrze czytelny",
       tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο"
     }),
     adjusted: tr("angepasst", "adjusted", {
-      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", no: "tilpasset", pl: "dopasowany",
+      fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", da: "tilpasset", no: "tilpasset", pl: "dopasowany",
       tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο"
     }),
     low: tr("schwer lesbar", "hard to read", {
-      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", no: "vanskelig å lese", pl: "słabo czytelny",
+      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", da: "svært at læse", no: "vanskelig å lese", pl: "słabo czytelny",
       tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
-        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", no: "Hovedtekst", pl: "Tekst główny",
+        fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", da: "Hovedtekst", no: "Hovedtekst", pl: "Tekst główny",
         tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο"
       }),
       part: report.mainText
@@ -2263,7 +2263,7 @@ function renderCustomThemeContrastReport(report) {
     { label: tr("Nebentext", "Secondary text"), part: report.secondaryText },
     {
       label: tr("Statustexte", "Status text", {
-        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", no: "Statustekster", pl: "Teksty statusu",
+        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", da: "Statustekster", no: "Statustekster", pl: "Teksty statusu",
         tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης"
       }),
       part: report.statusText
@@ -2284,6 +2284,7 @@ function renderCustomThemeContrastReport(report) {
         fr: "Le texte principal se distingue à peine du fond – choisis une couleur plus foncée ou plus claire.",
         es: "El texto principal apenas se distingue del fondo: elige un color más oscuro o más claro.",
         it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.", nl: "De hoofdtekst steekt nauwelijks af tegen de achtergrond – kies een donkerdere of lichtere kleur.",
+        da: "Hovedteksten skiller sig knapt fra baggrunden – vælg en mørkere eller lysere farve.",
         no: "Hovedteksten skiller seg knapt fra bakgrunnen – velg en mørkere eller lysere farge.",
         pl: "Tekst główny ledwo odróżnia się od tła – wybierz ciemniejszy lub jaśniejszy kolor.",
         tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
@@ -2303,6 +2304,7 @@ function renderCustomThemeContrastReport(report) {
         fr: "Lauscher ajuste automatiquement les couleurs de texte trop peu contrastées pour qu’elles restent lisibles. Les surfaces gardent ta couleur.",
         es: "Lauscher ajusta automáticamente los colores de texto con poco contraste para que sigan siendo legibles. Las superficies conservan tu color.",
         it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.", nl: "Tekstkleuren met te weinig contrast past Lauscher automatisch aan, zodat teksten leesbaar blijven. Vlakken behouden jouw kleur.",
+        da: "Lauscher tilpasser automatisk tekstfarver med for lav kontrast så teksten forbliver læsbar. Flaterne beholder farven din.",
         no: "Lauscher tilpasser automatisk tekstfarger med for lav kontrast slik at teksten forblir lesbar. Flatene beholder fargen din.",
         pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
         tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
@@ -2315,7 +2317,7 @@ function renderCustomThemeContrastReport(report) {
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
-    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", no: "Lesbarhet", pl: "Czytelność",
+    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", da: "Læsbarhed", no: "Lesbarhet", pl: "Czytelność",
     tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα"
   });
   wrap.innerHTML = `
@@ -3796,6 +3798,7 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
     fr: "Réinitialiser définitivement",
     es: "Restablecer definitivamente",
     it: "Reimposta definitivamente", nl: "Definitief resetten",
+    da: "Nulstil permanent",
     no: "Tilbakestill permanent",
     pl: "Zresetuj na stałe",
     tr: "Kalıcı olarak sıfırla",
@@ -3816,7 +3819,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3831,6 +3834,7 @@ function armProfileResetConfirm() {
         fr: "Vraiment réinitialiser le profil ? Nom, progression, examens, jalons et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
         es: "¿De verdad quieres restablecer tu perfil? Se perderán el nombre, el progreso, los exámenes, los logros y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
         it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.", nl: "Profiel echt resetten? Naam, voortgang, examens, mijlpalen en eigen thema’s gaan verloren – dit kan niet ongedaan worden gemaakt. Tip: sla hierboven eerst je profiel op.",
+        da: "Vil du virkelig tilbagestille profilen? Navn, fremgang, prøver, milepæle og egne temaer går tabt – dette kan ikke angres. Tip: Gem din profil ovenfor først.",
         no: "Vil du virkelig tilbakestille profilen? Navn, fremgang, prøver, milepæler og egne temaer går tapt – dette kan ikke angres. Tips: Lagre profilen din ovenfor først.",
         pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, osiągnięcia i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
         tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, dönüm noktaları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
@@ -3939,6 +3943,7 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
     fr: "Tout effacer définitivement",
     es: "Borrar todo definitivamente",
     it: "Elimina tutto definitivamente", nl: "Alles definitief wissen",
+    da: "Slet alt permanent",
     no: "Slett alt permanent",
     pl: "Usuń wszystko na stałe",
     tr: "Her şeyi kalıcı olarak sil",
@@ -3960,7 +3965,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -3979,6 +3984,7 @@ function armAppResetConfirm() {
         fr: "Vraiment tout effacer ? Réglages, thèmes et profil seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil dans Compte → Sauvegarde.",
         es: "¿De verdad quieres borrarlo todo? Se perderán los ajustes, los temas y el perfil, y no se puede deshacer. Consejo: guarda antes tu perfil en Cuenta → Copia de seguridad.",
         it: "Vuoi davvero eliminare tutto? Impostazioni, temi e profilo andranno persi: l’operazione non si può annullare. Consiglio: salva prima il tuo profilo in Account → Backup.", nl: "Echt alles wissen? Instellingen, thema's en profiel gaan verloren – dit kun je niet ongedaan maken. Tip: maak eerst een back-up van je profiel via Account → Back-up.",
+        da: "Vil du virkelig slette alt? Indstillinger, temaer og profil går tabt – dette kan ikke angres. Tip: Tag sikkerhedskopi af din profil under Konto → Sikkerhedskopi først.",
         no: "Vil du virkelig slette alt? Innstillinger, temaer og profil går tapt – dette kan ikke angres. Tips: Ta sikkerhetskopi av profilen din under Konto → Sikkerhetskopi først.",
         pl: "Na pewno usunąć wszystko? Ustawienia, motywy i profil zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil w Konto → Kopia zapasowa.",
         tr: "Her şeyi gerçekten silmek istiyor musun? Ayarlar, temalar ve profilin kaybolacak – bu işlem geri alınamaz. İpucu: Önce Hesap → Yedekleme altından profilini yedekle.",

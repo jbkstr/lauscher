@@ -230,8 +230,7 @@
       },
       "tone": "du, roligt og opmuntrende. Giv én konkret lytteopgave ad gangen.",
       "brand": "Lauscher / Lauschebär",
-      "notes": "Dänische Rechtschreibung, Anführungszeichen »…«. Klang: tone, Notenbild: node. Intervalle: stor/lille, Tongeschlecht: dur/mol. Niveau für Schwierigkeit, trin für Tonleiterstufen.",
-      "status": "draft"
+      "notes": "Dänische Rechtschreibung, Anführungszeichen »…«. Klang: tone, Notenbild: node. Intervalle: stor/lille, Tongeschlecht: dur/mol. Niveau für Schwierigkeit, trin für Tonleiterstufen."
     }
   },
   "terms": {
@@ -695,6 +694,7 @@
         "fr": ["à refaire"],
         "it": ["di nuovo"],
         "no": ["prøv igjen"],
+        "da": ["prøv igen"],
         "pl": ["jeszcze raz"],
         "tr": ["bir daha"],
         "uk": ["ще раз"],
@@ -2102,6 +2102,7 @@
         "it": ["sistema di notazione"],
         "nl": ["nootbenaming"],
         "no": ["tonenavn"],
+        "da": ["tonenavne"],
         "pl": ["nazewnictwo dźwięków"],
         "sv": ["tonnamn"],
         "tr": ["nota adlandırma", "porte"],

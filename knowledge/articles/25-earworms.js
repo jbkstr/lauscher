@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué se nos queda pegada una canción?",
     "it": "Perché una melodia ci resta in testa?",
     "nl": "Waarom krijg je een oorwurm?",
+    "da": "Hvorfor får vi en ørehænger?",
     "no": "Hvorfor får vi en øreorm?",
     "pl": "Dlaczego melodia chodzi nam po głowie?",
     "tr": "Bir melodi neden aklımıza takılır?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Cómo la repetición, la expectativa y la memoria musical mantienen una melodía en bucle",
     "it": "Come ripetizione, attesa e memoria musicale fanno girare una melodia in testa",
     "nl": "Hoe herhaling, verwachting en muzikaal geheugen een melodie in je hoofd laten rondzingen",
+    "da": "Hvordan gentagelse, forventning og musikalsk hukommelse får en melodi til at gå i ring i hovedet",
     "no": "Hvordan gjentakelse, forventning og musikalsk minne får en melodi til å gå i ring i hodet",
     "pl": "Jak powtórzenie, oczekiwanie i pamięć muzyczna wprawiają melodię w niekończącą się pętlę",
     "tr": "Tekrar, beklenti ve müzikal hafızanın bir melodiyi zihinde nasıl döndürdüğü",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Escucha y memoria",
     "it": "Ascolto e memoria",
     "nl": "Luisteren & geheugen",
+    "da": "Lytning og hukommelse",
     "no": "Lytting og hukommelse",
     "pl": "Słuch i pamięć",
     "tr": "Dinleme ve hafıza",
@@ -561,6 +564,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Naar de melodie-referentie →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikel: Magnetisme in het oor →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Waarom komen mijn fouten steeds terug? →</button>
+        </div>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Lytning og hukommelse</span>
+        <h2>En evig løkke som hjernen din bygger selv</h2>
+        <p class="article-lead">
+          Du hører nogle få takter af en sang i forbifarten – og timer senere går præcis den linje stadig i ring i dit hoved. Inden musikpsykologi kaldes dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen simpelthen en <strong>ørehænger</strong>. At en melodi fester sig så godt, er ingen fejl i systemet, men samspillet mellem <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong>.
+        </p>
+
+        <h3>1. Gentagelse: hvorfor hjernen elsker mønstre</h3>
+        <p>
+          En ørehænger er næsten aldrig en hel sang, men et kompakt uddrag – som regel et omkvæd eller et kort motiv på to til fire takter. Sådanne små byggeklodser får let plads i arbejdshukommelsen og kan spilles af om og om igen:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
+          <li><strong>Én tydelig krog:</strong> bliver det for glat, mister vi interessen; bliver det for hoppende, er det svært at huske. En melodi sætter sig bedst når en rolig trinvis linje har <em>ét</em> tydelig spring eller en lille rytmisk forskydning.</li>
+          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med en gang – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Lyt og sammenlign: hvad fester sig lettest?</h4>
+          <p>Begge eksempler bruger samme toneart og samme tempo. Det første bygger på et gentog motiv med ét tydelig spring opad; det andet vandrer gennem store spring uden gentagelse:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Fengende løkke (motiv + krog)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontrast: uden gentagelse</button>
+          </div>
+        </div>
+
+        <h3>2. Forventning: dragsuget i en åben løkke</h3>
+        <p>
+          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke minst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>
+          <li><strong>Bygget for at rulle videre:</strong> mange popomkvæd og 4-akkordsløkker lander aldrig helt til ro på en slut-tonika, men leder harmonisk og rytmisk lige tilbage til første takt. Slutningen forbereder starten – en færdig evighedsløkke.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Mærk draget: åben eller færdig?</h4>
+          <p>Lyt først til den åbn versionen: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Åben slut (trækker videre)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lukket slut (kommer til ro)</button>
+          </div>
+        </div>
+
+        <h3>3. Musikalsk hukommelse: den indre lytteløkke</h3>
+        <p>
+          Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
+        </p>
+        <p>
+          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankene vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Almindelige udløsere i hverdagen</h5>
+            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbeid.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Din fordel i hørelæren</h5>
+            <p>Lige denne indre lytteløkke gør <strong>audiation</strong> mulig – at høre intervaller, trin og melodier inde i dig. Får du ørehængere, har du allerede et meget vågent musikalsk hukommelse.</p>
+          </div>
+        </div>
+
+        <h3>4. Brug ørehængeren – og blive kvit den igen</h3>
+        <p>
+          I stedet for at irritere dig over en stædig melodi kan du gøre den til en lille lytteøvelse: hvilket spring danner krogen? Ender frasen åbent, eller falder den rolig ned til tonika? Ofte er det nok at lytte nysgerrig for at løse op løkken.
+        </p>
+        <p>
+          Hvis melodien alligevel ikke vil slippe taget, hjælper gerne fire enkle greb:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hør sangen helt til en ægte slut:</strong> giv hjernen opløsningen den venter på. Når sangen afsluttes ordentlig, falder ofte den åben forventningen til ro.</li>
+          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> en kort ordgåde, højtlæsning eller lidt hovedregning bruger den samme indre løkken og dytter melodien til side.</li>
+          <li><strong>Spil en kort, afrundet melodi:</strong> et enkelt motiv med en tydelig slutkadence kan overskrive det fastlåste klip.</li>
+          <li><strong>Ikke tving den bort:</strong> prøver du hårdt at <em>ikke</em> tænke på sangen, tjekker du hele tiden om den stadig er der – og starter løkken igen.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Til melodiguiden →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikel: Magnetisme i øret →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikel: Hvorfor dukker fejlerne mine op igen? →</button>
         </div>
       </div>
     `,

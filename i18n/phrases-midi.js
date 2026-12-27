@@ -15,6 +15,7 @@ registerColocatedPhrases({
     ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …",
     nl: "Zoeken naar keyboards en digitale piano's via Bluetooth …",
     sv: "Söker efter Bluetooth-keyboard och digitalpianon …",
+    da: "Søger efter keyboard og digitalpianoer via Bluetooth …",
     no: "Søker etter keyboard og digitalpianoer via Bluetooth …",
     el: "Αναζήτηση για keyboard και ψηφιακά πιάνα Bluetooth …"
   },
@@ -29,6 +30,7 @@ registerColocatedPhrases({
     ar: "يرجى تفعيل البلوتوث على جهازك.",
     nl: "Zet Bluetooth op je apparaat aan.",
     sv: "Slå på Bluetooth på din enhet.",
+    da: "Aktivér Bluetooth på din enhed.",
     no: "Slå på Bluetooth på enheten din.",
     el: "Άνοιξε το Bluetooth στη συσκευή σου."
   },
@@ -43,6 +45,7 @@ registerColocatedPhrases({
     ar: "تم رفض إذن البلوتوث – اسمح بخيار «الأجهزة القريبة» في إعدادات Android.",
     nl: "Bluetooth-toestemming geweigerd – sta “Apparaten in de buurt” toe in de Android-instellingen.",
     sv: "Bluetooth-behörighet nekad – tillåt ”Enheter i närheten” i Android-inställningarna.",
+    da: "Bluetooth-tilladelse slået fra – tillad »Enheder i nærheden« i Android-indstillingerne.",
     no: "Bluetooth-tillatelse avslått – tillat «Enheter i nærheten» i Android-innstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση στο Bluetooth. Επίτρεψε τις «Συσκευές σε κοντινή απόσταση» στις ρυθμίσεις του Android."
   },
@@ -57,6 +60,7 @@ registerColocatedPhrases({
     ar: "تعذّر بدء البحث عبر بلوتوث.",
     nl: "Bluetooth-zoekactie kon niet worden gestart.",
     sv: "Bluetooth-sökningen kunde inte startas.",
+    da: "Kunne ikke starte Bluetooth-søg.",
     no: "Kunne ikke starte Bluetooth-søk.",
     el: "Δεν ήταν δυνατή η αναζήτηση Bluetooth."
   },
@@ -71,6 +75,7 @@ registerColocatedPhrases({
     ar: "جارٍ الاتصال بـ {name} …",
     nl: "Verbinden met {name} …",
     sv: "Ansluter till {name} …",
+    da: "Kobler til {name} …",
     no: "Kobler til {name} …",
     el: "Σύνδεση: {name} …"
   },
@@ -85,6 +90,7 @@ registerColocatedPhrases({
     ar: "تم الاتصال بـ {name}!",
     nl: "Verbonden met {name}!",
     sv: "Ansluten till {name}!",
+    da: "Koblet til {name}!",
     no: "Koblet til {name}!",
     el: "Συνδέθηκε: {name}!"
   },
@@ -99,6 +105,7 @@ registerColocatedPhrases({
     ar: "تم توصيل الكيبورد: {name}",
     nl: "Keyboard verbonden: {name}",
     sv: "Keyboard anslutet: {name}",
+    da: "Keyboard tilkoblet: {name}",
     no: "Keyboard tilkoblet: {name}",
     el: "Το keyboard συνδέθηκε: {name}"
   },
@@ -113,6 +120,7 @@ registerColocatedPhrases({
     ar: "فشل الاتصال – شغّل الكيبورد وفعّل البلوتوث فيه ثم حاول مرة أخرى.",
     nl: "Verbinding mislukt – zet je keyboard aan, schakel daar Bluetooth in en probeer het nog eens.",
     sv: "Anslutningen misslyckades – slå på keyboardet och dess Bluetooth och försök igen.",
+    da: "Tilkoblingen mislykkedes – slå på keyboardet, aktiver Bluetooth på det og prøv igen.",
     no: "Tilkoblingen mislyktes – slå på keyboardet, aktiver Bluetooth på det og prøv igjen.",
     el: "Η σύνδεση απέτυχε. Άνοιξε το keyboard, ενεργοποίησε το Bluetooth του και δοκίμασε ξανά."
   },
@@ -127,6 +135,7 @@ registerColocatedPhrases({
     ar: "القوة",
     nl: "Aanslag",
     sv: "Anslag",
+    da: "Anslag",
     no: "Anslag",
     el: "Δύναμη"
   },
@@ -141,6 +150,7 @@ registerColocatedPhrases({
     ar: "كورد صحيح، أوكتاف مختلف",
     nl: "JUISTE AKKOORD, ANDERE OCTAAF",
     sv: "RÄTT ACKORD, FEL OKTAV",
+    da: "RIGTIGT AKKORD, ANDEN OKTAV",
     no: "RIKTIG AKKORD, ANNEN OKTAV",
     el: "ΣΩΣΤΗ ΣΥΓΧΟΡΔΙΑ, ΑΛΛΗ ΟΚΤΑΒΑ"
   },
@@ -155,6 +165,7 @@ registerColocatedPhrases({
     ar: "اعزف الكورد في الأوكتاف المكتوب!",
     nl: "Speel het akkoord in het genoteerde octaaf!",
     sv: "Spela ackordet i det noterade oktavläget!",
+    da: "Spil akkorden i den noterede oktav!",
     no: "Spill akkorden i den noterte oktaven!",
     el: "Παίξε τη συγχορδία στη γραμμένη οκτάβα!"
   },
@@ -169,6 +180,7 @@ registerColocatedPhrases({
     ar: "اضغط على جميع نغمات الكورد معًا في وقت واحد!",
     nl: "Houd alle akkoordtonen tegelijk ingedrukt!",
     sv: "Håll ner alla ackordtoner samtidigt!",
+    da: "Hold alle akkordtonerne nede samtidig!",
     no: "Hold alle akkordtonene nede samtidig!",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί!"
   },
@@ -183,6 +195,7 @@ registerColocatedPhrases({
     ar: "تحقّق من علامات التحويل والأوكتاف على المدرّج.",
     nl: "Controleer de voortekens en het octaaf op de notenbalk.",
     sv: "Kontrollera förtecken och läge i notsystemet.",
+    da: "Tjek fortegn og placering i nodesystemet.",
     no: "Sjekk fortegn og plassering i notesystemet.",
     el: "Έλεγξε τις αλλοιώσεις και την οκτάβα στο πεντάγραμμο."
   },
@@ -197,6 +210,7 @@ registerColocatedPhrases({
     ar: "أعلى بأوكتاف واحد",
     nl: "1 octaaf te hoog",
     sv: "1 oktav för högt",
+    da: "1 oktav for højt",
     no: "1 oktav for høyt",
     el: "1 οκτάβα πολύ ψηλά"
   },
@@ -211,6 +225,7 @@ registerColocatedPhrases({
     ar: "أعلى بـ {n} أوكتافات",
     nl: "{n} octaven te hoog",
     sv: "{n} oktaver för högt",
+    da: "{n} oktaver for højt",
     no: "{n} oktaver for høyt",
     el: "{n} οκτάβες πολύ ψηλά"
   },
@@ -225,6 +240,7 @@ registerColocatedPhrases({
     ar: "أخفض بأوكتاف واحد",
     nl: "1 octaaf te laag",
     sv: "1 oktav för lågt",
+    da: "1 oktav for dybt",
     no: "1 oktav for dypt",
     el: "1 οκτάβα πολύ χαμηλά"
   },
@@ -239,6 +255,7 @@ registerColocatedPhrases({
     ar: "أخفض بـ {n} أوكتافات",
     nl: "{n} octaven te laag",
     sv: "{n} oktaver för lågt",
+    da: "{n} oktaver for dybt",
     no: "{n} oktaver for dypt",
     el: "{n} οκτάβες πολύ χαμηλά"
   },
@@ -253,6 +270,7 @@ registerColocatedPhrases({
     ar: "نغمة صحيحة، أوكتاف مختلف",
     nl: "JUISTE NOOT, ANDER OCTAAF",
     sv: "RÄTT TON, FEL OKTAV",
+    da: "RIGTIGT TONE, FEJL OKTAV",
     no: "RIKTIG TONE, FEIL OKTAV",
     el: "ΣΩΣΤΗ ΝΟΤΑ, ΑΛΛΗ ΟΚΤΑΒΑ"
   },
@@ -267,6 +285,7 @@ registerColocatedPhrases({
     ar: "الهدف هو {target} – اعزف في الأوكتاف المكتوب.",
     nl: "Doel is {target} — speel in het genoteerde octaaf.",
     sv: "Rätt ton är {target} – spela i den noterade oktaven.",
+    da: "Målet er {target} – spil i den noterede oktav.",
     no: "Målet er {target} – spill i den noterte oktaven.",
     el: "Ο στόχος είναι {target}. Παίξε στη γραμμένη οκτάβα."
   },
@@ -281,6 +300,7 @@ registerColocatedPhrases({
     ar: "خارج السلم",
     nl: "NIET IN DE TOONLADDER",
     sv: "INTE I SKALAN",
+    da: "IKKE I SKALAEN",
     no: "IKKE I SKALAEN",
     el: "ΕΚΤΟΣ ΚΛΙΜΑΚΑΣ"
   },
@@ -295,6 +315,7 @@ registerColocatedPhrases({
     ar: "هذه النغمة لا تنتمي إلى السلم الحالي.",
     nl: "Deze toon hoort niet bij de huidige toonladder.",
     sv: "Den tonen ingår inte i den aktuella skalan.",
+    da: "Denne tone hører ikke til den aktuelle skala.",
     no: "Denne tonen hører ikke til den aktuelle skalaen.",
     el: "Αυτή η νότα δεν ανήκει στην τωρινή κλίμακα."
   },
@@ -309,6 +330,7 @@ registerColocatedPhrases({
     ar: "متوقف – فعّله للعزف على الكيبورد أو البيانو الرقمي (بكابل أو بلوتوث).",
     nl: "Uitgeschakeld – schakel dit in om met je keyboard of digitale piano (kabel of Bluetooth) te spelen.",
     sv: "Av – slå på för att spela med ditt keyboard eller digitalpiano (kabel eller Bluetooth).",
+    da: "Slået af – slå det på for at spille med keyboard eller digitalpiano (kabel eller Bluetooth).",
     no: "Slått av – slå det på for å spille med keyboard eller digitalpiano (kabel eller Bluetooth).",
     el: "Κλειστό. Ενεργοποίησέ το για να παίζεις με το keyboard ή το ψηφιακό πιάνο σου (καλώδιο ή Bluetooth)."
   },
@@ -323,6 +345,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يرجى السماح به من إعدادات المتصفح أو التطبيق.",
     nl: "MIDI-toegang is geweigerd. Sta dit toe in je browser- of app-instellingen.",
     sv: "MIDI-åtkomst nekades. Tillåt den i webbläsarens eller appens inställningar.",
+    da: "MIDI-tilgang blev slået fra. Tillad den i browser- eller appindstillingerne.",
     no: "MIDI-tilgang ble avslått. Tillat den i nettleser- eller appinnstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Δώσε άδεια στις ρυθμίσεις του προγράμματος περιήγησης ή της εφαρμογής."
   },
@@ -337,6 +360,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع.",
     nl: "MIDI-toegang is geweigerd. Firefox heeft een hulpprogramma (websitetoestemming) nodig en herkent alleen apparaten die bij het opstarten al waren aangesloten: sluit je keyboard aan, start Firefox helemaal opnieuw op, zet MIDI aan en sta de installatie toe. Al geweigerd? Controleer dit bij Add-ons → Websitetoestemmingen.",
     sv: "MIDI-åtkomst nekades. Firefox behöver ett hjälptillägg (webbplatsbehörighet) och hittar bara enheter som är anslutna när den startar: anslut keyboardet, starta om Firefox helt, slå på MIDI och tillåt installationen. Har du redan nekat? Kontrollera Tillägg → Webbplatsbehörigheter.",
+    da: "MIDI-tilgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilkoblet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
     no: "MIDI-tilgang ble avslått. Firefox trenger et tillegg (nettstedstillatelse) og gjenkjenner bare enheter som allerede var tilkoblet ved oppstart: koble til keyboardet, start Firefox helt på nytt, slå på MIDI og tillat installasjonen. Allerede avslått? Sjekk under Utvidelser → Nettstedstillatelser.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Ο Firefox χρειάζεται ένα βοηθητικό πρόσθετο (άδεια ιστοτόπου) και αναγνωρίζει μόνο συσκευές που είναι συνδεδεμένες όταν ξεκινά: σύνδεσε το keyboard, κλείσε τελείως και ξανάνοιξε τον Firefox, ενεργοποίησε το MIDI και επίτρεψε την εγκατάσταση. Το απέρριψες ήδη; Δες Πρόσθετα → Άδειες ιστοτόπων."
   },
@@ -351,6 +375,7 @@ registerColocatedPhrases({
     ar: "جارٍ الاتصال بالكيبورد … اسمح بالوصول إذا طلب المتصفح ذلك.",
     nl: "Verbinden met je keyboard … Sta toegang toe als je browser daarom vraagt.",
     sv: "Ansluter till ditt keyboard … Tillåt åtkomst om webbläsaren frågar.",
+    da: "Kobler til dit keyboard … Tillad tilgang hvis browseren spørg.",
     no: "Kobler til keyboardet ditt … Tillat tilgang hvis nettleseren spør.",
     el: "Σύνδεση με το keyboard σου… Επίτρεψε την πρόσβαση, αν ζητηθεί."
   },
@@ -365,6 +390,7 @@ registerColocatedPhrases({
     ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث.",
     nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel of Bluetooth.",
     sv: "Väntar på ditt keyboard … Slå på det och anslut det med USB-kabel eller Bluetooth.",
+    da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel eller Bluetooth.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel eller Bluetooth.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB ή Bluetooth."
   },
@@ -379,6 +405,7 @@ registerColocatedPhrases({
     ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB – أو اقرنه من إعدادات البلوتوث في جهازك.",
     nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel – of koppel het in de Bluetooth-instellingen van je apparaat.",
     sv: "Väntar på ditt keyboard … Slå på det och anslut det med USB-kabel – eller parkoppla det i enhetens Bluetooth-inställningar.",
+    da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel – eller par det i enhedens Bluetooth-indstillinger.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel – eller par det i enhetens Bluetooth-innstillinger.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB ή κάνε σύζευξη στις ρυθμίσεις Bluetooth της συσκευής."
   },
@@ -393,6 +420,7 @@ registerColocatedPhrases({
     ar: "متصل: {name}",
     nl: "Verbonden: {name}",
     sv: "Ansluten: {name}",
+    da: "Tilkoblet: {name}",
     no: "Tilkoblet: {name}",
     el: "Συνδέθηκε: {name}"
   },
@@ -407,6 +435,7 @@ registerColocatedPhrases({
     ar: "عدد الكيبوردات المتصلة: {n}",
     nl: "{n} keyboards verbonden",
     sv: "{n} keyboard anslutna",
+    da: "{n} keyboard tilkoblet",
     no: "{n} keyboard tilkoblet",
     el: "{n} keyboard συνδεδεμένα"
   },
@@ -421,6 +450,7 @@ registerColocatedPhrases({
     ar: "● تم الاستلام: {note} (قوة {vel}) • {dev}",
     nl: "● Ontvangen: {note} (aanslag {vel}) • {dev}",
     sv: "● Mottaget: {note} (anslag {vel}) • {dev}",
+    da: "● Modtaget: {note} (anslag {vel}) • {dev}",
     no: "● Mottatt: {note} (anslag {vel}) • {dev}",
     el: "● Λήψη: {note} (δύναμη {vel}) • {dev}"
   },
@@ -435,6 +465,7 @@ registerColocatedPhrases({
     ar: "جميع الأجهزة المتصلة",
     nl: "Alle verbonden apparaten",
     sv: "Alla anslutna enheter",
+    da: "Alle tilkoblede enheder",
     no: "Alle tilkoblede enheter",
     el: "Όλες οι συνδεδεμένες συσκευές"
   },
@@ -449,6 +480,7 @@ registerColocatedPhrases({
     ar: "إيقاف البحث",
     nl: "Zoeken stoppen",
     sv: "Stoppa sökningen",
+    da: "Stop søg",
     no: "Stopp søk",
     el: "Διακοπή αναζήτησης"
   },
@@ -463,6 +495,7 @@ registerColocatedPhrases({
     ar: "البحث عن كيبورد عبر بلوتوث",
     nl: "Keyboard via Bluetooth zoeken",
     sv: "Sök keyboard via Bluetooth",
+    da: "Søg efter keyboard via Bluetooth",
     no: "Søk etter keyboard via Bluetooth",
     el: "Αναζήτηση keyboard μέσω Bluetooth"
   },
@@ -477,6 +510,7 @@ registerColocatedPhrases({
     ar: "اتصال",
     nl: "Verbinden",
     sv: "Anslut",
+    da: "Forbind til",
     no: "Koble til",
     el: "Σύνδεση"
   },
@@ -491,6 +525,7 @@ registerColocatedPhrases({
     ar: "اضغط مفتاحًا على الكيبورد للتجربة …",
     nl: "Druk om te testen een toets in op je keyboard …",
     sv: "Tryck på en tangent på ditt keyboard för att testa …",
+    da: "Tryk på en tangent på dit keyboard for at teste …",
     no: "Trykk på en tangent på keyboardet ditt for å teste …",
     el: "Πάτησε ένα πλήκτρο στο keyboard για δοκιμή …"
   },
@@ -505,6 +540,7 @@ registerColocatedPhrases({
     ar: "لا يوجد كيبورد",
     nl: "Geen keyboard",
     sv: "Inget keyboard",
+    da: "Ingen keyboard",
     no: "Ingen keyboard",
     el: "Κανένα keyboard"
   },
@@ -519,6 +555,7 @@ registerColocatedPhrases({
     ar: "{n} أجهزة",
     nl: "{n} apparaten",
     sv: "{n} enheter",
+    da: "{n} enheder",
     no: "{n} enheter",
     el: "{n} συσκευές"
   },
@@ -533,6 +570,7 @@ registerColocatedPhrases({
     ar: "لا يوجد جهاز متصل",
     nl: "Geen apparaat verbonden",
     sv: "Ingen enhet ansluten",
+    da: "Ingen enhed tilkoblet",
     no: "Ingen enhet tilkoblet",
     el: "Καμία συσκευή συνδεδεμένη"
   },
@@ -547,6 +585,7 @@ registerColocatedPhrases({
     ar: "الكيبورد:",
     nl: "Keyboard:",
     sv: "Keyboard:",
+    da: "Keyboard:",
     no: "Keyboard:",
     el: "Keyboard:"
   },
@@ -561,6 +600,7 @@ registerColocatedPhrases({
     ar: "صوت التطبيق: تشغيل",
     nl: "App-geluid: Aan",
     sv: "Appljud: på",
+    da: "App-lyd: Til",
     no: "App-lyd: På",
     el: "Ήχος εφαρμογής: Ναι"
   },
@@ -575,6 +615,7 @@ registerColocatedPhrases({
     ar: "صوت التطبيق: إيقاف",
     nl: "App-geluid: Uit",
     sv: "Appljud: av",
+    da: "App-lyd: Fra",
     no: "App-lyd: Av",
     el: "Ήχος εφαρμογής: Όχι"
   },
@@ -589,6 +630,7 @@ registerColocatedPhrases({
     ar: "الأوكتاف: دقيق",
     nl: "Octaaf: Exact",
     sv: "Oktav: exakt",
+    da: "Oktav: Eksakt",
     no: "Oktav: Eksakt",
     el: "Οκτάβα: Ακριβής"
   },
@@ -603,6 +645,7 @@ registerColocatedPhrases({
     ar: "الأوكتاف: مرن",
     nl: "Octaaf: Vrij",
     sv: "Oktav: valfri",
+    da: "Oktav: Valgfri",
     no: "Oktav: Valgfri",
     el: "Οκτάβα: Οποιαδήποτε"
   },
@@ -617,6 +660,7 @@ registerColocatedPhrases({
     ar: "الإعدادات …",
     nl: "Instellingen …",
     sv: "Inställningar …",
+    da: "Indstillinger …",
     no: "Innstillinger …",
     el: "Ρυθμίσεις …"
   },
@@ -631,6 +675,7 @@ registerColocatedPhrases({
     ar: "اعزف الكوردات",
     nl: "Akkoorden spelen",
     sv: "Spela ackord",
+    da: "Spil akkorder",
     no: "Spille akkorder",
     el: "Παίξε συγχορδίες"
   },
@@ -645,6 +690,7 @@ registerColocatedPhrases({
     ar: "اعزف السلالم والمقامات",
     nl: "Toonladders & modi spelen",
     sv: "Spela skalor och modus",
+    da: "Spil skalaer & kirketonearter",
     no: "Spille skalaer & modi",
     el: "Παίξε κλίμακες και τρόπους"
   },
@@ -659,6 +705,7 @@ registerColocatedPhrases({
     ar: "اعزف الفواصل",
     nl: "Intervallen spelen",
     sv: "Spela intervall",
+    da: "Spille intervaller",
     no: "Spille intervaller",
     el: "Παίξε διαστήματα"
   },
@@ -673,6 +720,7 @@ registerColocatedPhrases({
     ar: "جميع الكوردات الثلاثية",
     nl: "Alle drieklanken",
     sv: "Alla treklanger",
+    da: "Alle treklange",
     no: "Alle treklanger",
     el: "Όλες οι τρίφωνες"
   },
@@ -687,6 +735,7 @@ registerColocatedPhrases({
     ar: "الكوردات الرباعية (السابعة)",
     nl: "Septiemakkoorden",
     sv: "Fyrklanger (septima)",
+    da: "Firklange (septim)",
     no: "Firklanger (septim)",
     el: "Συγχορδίες με εβδόμη"
   },
@@ -701,6 +750,7 @@ registerColocatedPhrases({
     ar: "المقامات الكنسية السبعة",
     nl: "7 kerktoonladders",
     sv: "7 kyrkotonarter",
+    da: "7 kirketonearter",
     no: "7 kirketonearter",
     el: "Και οι 7 τρόποι"
   },
@@ -715,6 +765,7 @@ registerColocatedPhrases({
     ar: "موسّع (+ خماسي/هارموني)",
     nl: "Uitgebreid (+ pent./harm.)",
     sv: "Utökat (+ pent./harm.)",
+    da: "Udvidet (+ pænt./harm.)",
     no: "Utvidet (+ pent./harm.)",
     el: "Εκτεταμένα (+ πεντ./αρμ.)"
   },
@@ -729,6 +780,7 @@ registerColocatedPhrases({
     ar: "عزف متقن!",
     nl: "NETJES GESPEELD!",
     sv: "RENT SPELAT!",
+    da: "RENT SPILLET!",
     no: "RENT SPILT!",
     el: "ΩΡΑΙΑ ΠΑΙΓΜΕΝΟ!"
   },
@@ -743,6 +795,7 @@ registerColocatedPhrases({
     ar: "أعلى من المطلوب",
     nl: "te hoog",
     sv: "för högt",
+    da: "for høj",
     no: "for høy",
     el: "πολύ ψηλά"
   },
@@ -757,6 +810,7 @@ registerColocatedPhrases({
     ar: "أخفض من المطلوب",
     nl: "te laag",
     sv: "för lågt",
+    da: "for lav",
     no: "for lav",
     el: "πολύ χαμηλά"
   },
@@ -771,6 +825,7 @@ registerColocatedPhrases({
     ar: "الهدف: {dir} من {root}",
     nl: "Gevraagd: {dir} vanaf {root}",
     sv: "Sökt: {dir} från {root}",
+    da: "Søgt: {dir} fra {root}",
     no: "Søkt: {dir} fra {root}",
     el: "Στόχος: {dir} από {root}"
   },
@@ -785,6 +840,7 @@ registerColocatedPhrases({
     ar: "الهدف: {name} {arrow} من {root}",
     nl: "Gevraagd: {name} {arrow} vanaf {root}",
     sv: "Sökt: {name} {arrow} från {root}",
+    da: "Søgt: {name} {arrow} fra {root}",
     no: "Søkt: {name} {arrow} fra {root}",
     el: "Στόχος: {name} {arrow} από {root}"
   },
@@ -799,6 +855,7 @@ registerColocatedPhrases({
     ar: "تحقّق من نغمة الباص",
     nl: "CONTROLEER DE BASNOOT",
     sv: "KONTROLLERA BASTONEN",
+    da: "TJEK BASTONEN",
     no: "SJEKK BASSTONEN",
     el: "ΕΛΕΓΞΕ ΤΟ ΜΠΑΣΟ"
   },
@@ -813,6 +870,7 @@ registerColocatedPhrases({
     ar: "النغمات صحيحة، لكن في {inv} يجب أن تكون {bass} هي الأخفض!",
     nl: "Juiste tonen, maar voor {inv} moet {bass} helemaal onderaan liggen!",
     sv: "Rätt toner, men för {inv} måste den lägsta tonen vara {bass}!",
+    da: "Rigtige toner, men for {inv} må {bass} ligge nederst!",
     no: "Riktige toner, men for {inv} må {bass} ligge nederst!",
     el: "Σωστές νότες, αλλά για {inv} η πιο χαμηλή νότα πρέπει να είναι {bass}!"
   },
@@ -827,6 +885,7 @@ registerColocatedPhrases({
     ar: "الهدف: {chord} – حاول مرة أخرى!",
     nl: "Gevraagd: {chord} – probeer het opnieuw!",
     sv: "Sökt: {chord} – försök igen!",
+    da: "Søgt: {chord} – prøv igen!",
     no: "Søkt: {chord} – prøv igjen!",
     el: "Στόχος: {chord}. Δοκίμασε ξανά!"
   },
@@ -841,6 +900,7 @@ registerColocatedPhrases({
     ar: "النغمة {n} من {tot}",
     nl: "NOOT {n} VAN {tot}",
     sv: "TON {n} AV {tot}",
+    da: "TONE {n} AF {tot}",
     no: "TONE {n} AV {tot}",
     el: "ΝΟΤΑ {n} ΑΠΟ {tot}"
   },
@@ -855,6 +915,7 @@ registerColocatedPhrases({
     ar: "واصل الصعود إلى النغمة التالية!",
     nl: "Verder omhoog naar de volgende noot!",
     sv: "Vidare uppåt till nästa ton!",
+    da: "Videre opad til næste tone!",
     no: "Videre oppover til neste tone!",
     el: "Συνέχισε προς τα πάνω στην επόμενη νότα!"
   },
@@ -869,6 +930,7 @@ registerColocatedPhrases({
     ar: "اعزف النغمة التالية صعودًا ({note}).",
     nl: "Speel de volgende noot omhoog ({note}).",
     sv: "Spela nästa ton uppåt ({note}).",
+    da: "Spil næste tone opad ({note}).",
     no: "Spill neste tone oppover ({note}).",
     el: "Παίξε την επόμενη νότα προς τα πάνω ({note})."
   },
@@ -883,6 +945,7 @@ registerColocatedPhrases({
     ar: "ابدأ بنغمة الأساس {root}!",
     nl: "Begin op de grondtoon {root}!",
     sv: "Börja på grundtonen {root}!",
+    da: "Start på grundtonen {root}!",
     no: "Start på grunntonen {root}!",
     el: "Ξεκίνα από τη θεμέλιο: {root}!"
   },
@@ -897,6 +960,7 @@ registerColocatedPhrases({
     ar: "تحقّق من خطوة نصف الدرجة أو الدرجة الكاملة وجرّب هذه النغمة مجددًا.",
     nl: "Controleer de halve of hele toonafstand en probeer deze noot opnieuw.",
     sv: "Avgör om det är en halvton eller en helton och prova tonen igen.",
+    da: "Tjek halvtone-/heltone-trinnet og prøv denne tone igen.",
     no: "Sjekk halvtone-/heltone-trinnet og prøv denne tonen igjen.",
     el: "Σκέψου αν είναι ημιτόνιο ή τόνος και δοκίμασε ξανά αυτή τη νότα."
   },
@@ -911,6 +975,7 @@ registerColocatedPhrases({
     ar: "ابدأ من {root} واعزف جميع النغمات الـ {n} صعودًا.",
     nl: "Begin op {root} en speel alle {n} noten stijgend.",
     sv: "Börja på {root} och spela alla {n} toner uppåt.",
+    da: "Start på {root} og spil alle {n} tonerne opad.",
     no: "Start på {root} og spill alle {n} tonene oppover.",
     el: "Ξεκίνα από {root} και παίξε και τις {n} νότες προς τα πάνω."
   },
@@ -925,6 +990,7 @@ registerColocatedPhrases({
     ar: "في انتظار الكيبورد …",
     nl: "Wachten op je keyboard …",
     sv: "Väntar på ditt keyboard …",
+    da: "Venter på dit keyboard …",
     no: "Venter på keyboardet ditt …",
     el: "Αναμονή για το keyboard σου …"
   },
@@ -939,6 +1005,7 @@ registerColocatedPhrases({
     ar: "وصّل الكيبورد …",
     nl: "Keyboard verbinden …",
     sv: "Anslut keyboard …",
+    da: "Forbind til keyboard …",
     no: "Koble til keyboard …",
     el: "Σύνδεση keyboard …"
   },
@@ -953,6 +1020,7 @@ registerColocatedPhrases({
     ar: "الأخيرة: {note}",
     nl: "Laatste: {note}",
     sv: "Senast: {note}",
+    da: "Sidst: {note}",
     no: "Sist: {note}",
     el: "Τελευταία: {note}"
   },
@@ -967,6 +1035,7 @@ registerColocatedPhrases({
     ar: "بانتظار الضغط على مفتاح …",
     nl: "Wachten op toets …",
     sv: "Väntar på tangent …",
+    da: "Venter på tangent …",
     no: "Venter på tangent …",
     el: "Αναμονή για πλήκτρο …"
   },
@@ -981,6 +1050,7 @@ registerColocatedPhrases({
     ar: "اعزف الكورد …",
     nl: "Speel het akkoord …",
     sv: "Ta ackordet …",
+    da: "Tag akkorden …",
     no: "Ta akkorden …",
     el: "Κράτα τη συγχορδία …"
   },
@@ -995,6 +1065,7 @@ registerColocatedPhrases({
     ar: "الحل",
     nl: "Oplossing",
     sv: "Lösning",
+    da: "Løsning",
     no: "Løsning",
     el: "Λύση"
   },
@@ -1009,6 +1080,7 @@ registerColocatedPhrases({
     ar: "التالي",
     nl: "Volgende",
     sv: "Nästa",
+    da: "Næste",
     no: "Neste",
     el: "Επόμενο"
   },
@@ -1023,6 +1095,7 @@ registerColocatedPhrases({
     ar: "سلم صاعد",
     nl: "Stijgende toonladder",
     sv: "Skala uppåt",
+    da: "Stigende skala",
     no: "Stigende skala",
     el: "Ανιούσα κλίμακα"
   },
@@ -1037,6 +1110,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: كبير وصغير",
     nl: "Niveau 1: Majeur &amp; mineur",
     sv: "Nivå 1: Dur &amp; moll",
+    da: "Niveau 1: Dur &amp; mol",
     no: "Nivå 1: Dur &amp; moll",
     el: "Επίπεδο 1: Μείζονα και ελάσσονα"
   },
@@ -1051,6 +1125,7 @@ registerColocatedPhrases({
     ar: "كوردات ثلاثية كبيرة وصغيرة في مقامات سهلة",
     nl: "Majeur- &amp; mineurdrieklanken in makkelijke toonsoorten",
     sv: "Dur- &amp; molltreklanger i lätta tonarter",
+    da: "Dur- &amp; moltreklanger i lette tonearter",
     no: "Dur- &amp; molltreklanger i lette tonearter",
     el: "Μείζονες και ελάσσονες τρίφωνες σε εύκολες τονικότητες"
   },
@@ -1065,6 +1140,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: جميع الثلاثيات",
     nl: "Niveau 2: Alle drieklanken",
     sv: "Nivå 2: Alla treklanger",
+    da: "Niveau 2: Alle treklange",
     no: "Nivå 2: Alle treklanger",
     el: "Επίπεδο 2: Όλες οι τρίφωνες"
   },
@@ -1079,6 +1155,7 @@ registerColocatedPhrases({
     ar: "كبير وصغير وناقص وزائد في جميع المفاتيح الـ 12",
     nl: "Majeur, mineur, verminderd &amp; overmatig in alle 12 toonsoorten",
     sv: "Dur, moll, förminskat &amp; överstigande i alla 12 tonarter",
+    da: "Dur, mol, formindsket &amp; forstørret i alle 12 tonearter",
     no: "Dur, moll, forminsket &amp; forstørret i alle 12 tonearter",
     el: "Μείζονα, ελάσσονα, ελαττωμένη και αυξημένη και στις 12 τονικότητες"
   },
@@ -1105,6 +1182,7 @@ registerColocatedPhrases({
     ar: "الوضع الأساسي والانقلاب الأول والثاني – يتم التحقق من نغمة الباص!",
     nl: "Grondligging, 1e &amp; 2e omkering – bastoon wordt gecontroleerd!",
     sv: "Grundläge, 1:a &amp; 2:a omvändningen – bastonen kontrolleras!",
+    da: "Grundstilling, 1. &amp; 2. omvending – bastonen kontrolleres!",
     no: "Grunnstilling, 1. &amp; 2. omvending – basstonen kontrolleres!",
     el: "Ευθεία κατάσταση, 1η και 2η αναστροφή, με έλεγχο της νότας του μπάσου!"
   },
@@ -1119,6 +1197,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: الكوردات الرباعية",
     nl: "Niveau 4: Vierklanken (septiem)",
     sv: "Nivå 4: Fyrklanger (septima)",
+    da: "Niveau 4: Firklange (septim)",
     no: "Nivå 4: Firklanger (septim)",
     el: "Επίπεδο 4: Συγχορδίες με εβδόμη"
   },
@@ -1133,6 +1212,7 @@ registerColocatedPhrases({
     ar: "4. عزف السلالم والمقامات",
     nl: "4. Toonladders &amp; modi spelen",
     sv: "4. Spela skalor &amp; modus",
+    da: "4. Spil skalaer &amp; kirketonearter",
     no: "4. Spille skalaer &amp; modi",
     el: "4. Παίξε κλίμακες και τρόπους"
   },
@@ -1147,6 +1227,7 @@ registerColocatedPhrases({
     ar: "الأيوني والإيولي على نغمات أساس سهلة",
     nl: "Ionisch &amp; Eolisch op eenvoudige grondtonen",
     sv: "Jonisk &amp; eolisk från lätta grundtoner",
+    da: "Jonisk &amp; æolisk over enkle grundtoner",
     no: "Jonisk &amp; eolisk over enkle grunntoner",
     el: "Ιωνικός και αιολικός σε εύκολες θεμέλιους"
   },
@@ -1161,6 +1242,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: المقامات السبعة",
     nl: "Niveau 2: 7 kerktoonladders",
     sv: "Nivå 2: 7 kyrkotonarter",
+    da: "Niveau 2: 7 kirketonearter",
     no: "Nivå 2: 7 kirketonearter",
     el: "Επίπεδο 2: Και οι 7 τρόποι"
   },
@@ -1175,6 +1257,7 @@ registerColocatedPhrases({
     ar: "أيوني، دوري، فريجي، ليدي، مكسوليدي، إيولي، لوكري",
     nl: "Ionisch, Dorisch, Frygisch, Lydisch, Mixolydisch, Eolisch, Lokrisch",
     sv: "Jonisk, dorisk, frygisk, lydisk, mixolydisk, eolisk, lokrisk",
+    da: "Jonisk, dorisk, frygisk, lydisk, mixolydisk, æolisk, lokrisk",
     no: "Jonisk, dorisk, frygisk, lydisk, miksolydisk, eolisk, lokrisk",
     el: "Ιωνικός, δώριος, φρύγιος, λύδιος, μιξολύδιος, αιολικός, λόκριος"
   },
@@ -1189,6 +1272,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: موسّع وجميع المفاتيح الـ 12",
     nl: "Niveau 3: Uitgebreid &amp; alle 12 toonsoorten",
     sv: "Nivå 3: Utökat &amp; alla 12 tonarter",
+    da: "Niveau 3: Udvidet &amp; alle 12 tonearter",
     no: "Nivå 3: Utvidet &amp; alle 12 tonearter",
     el: "Επίπεδο 3: Εκτεταμένα και στις 12 τονικότητες"
   },
@@ -1203,6 +1287,7 @@ registerColocatedPhrases({
     ar: "+ صغير هارموني/ميلودي وخماسي",
     nl: "+ Harmonisch/melodisch mineur &amp; pentatonisch",
     sv: "+ harmonisk/melodisk moll &amp; pentatonik",
+    da: "+ Harmonisk/melodisk mol &amp; pentatonik",
     no: "+ Harmonisk/melodisk moll &amp; pentatonikk",
     el: "+ αρμονική/μελωδική ελάσσονα και πεντατονική"
   },
@@ -1217,6 +1302,7 @@ registerColocatedPhrases({
     ar: "اعزف الكورد على الكيبورد:",
     nl: "Speel het akkoord op je keyboard:",
     sv: "Ta ackordet på ditt keyboard:",
+    da: "Spil akkorden på dit keyboard:",
     no: "Spill akkorden på keyboardet ditt:",
     el: "Παίξε τη συγχορδία στο keyboard σου:"
   },
@@ -1231,6 +1317,7 @@ registerColocatedPhrases({
     ar: "اعزف السلم صعودًا على الكيبورد:",
     nl: "Speel de toonladder stijgend op je keyboard:",
     sv: "Spela skalan uppåt på ditt keyboard:",
+    da: "Spil skalaen opad på dit keyboard:",
     no: "Spill skalaen oppover på keyboardet ditt:",
     el: "Παίξε την κλίμακα προς τα πάνω στο keyboard σου:"
   },
@@ -1245,6 +1332,7 @@ registerColocatedPhrases({
     ar: "اعزف الفاصل المطلوب على الكيبورد:",
     nl: "Speel het gevraagde interval op je keyboard:",
     sv: "Spela målintervallet på ditt keyboard:",
+    da: "Spil det søgte interval på dit keyboard:",
     no: "Spill det søkte intervallet på keyboardet ditt:",
     el: "Παίξε το ζητούμενο διάστημα στο keyboard σου:"
   },
@@ -1259,6 +1347,7 @@ registerColocatedPhrases({
     ar: "اعزف على الكيبورد",
     nl: "Speel op je keyboard",
     sv: "Spela på ditt keyboard",
+    da: "Spil på keyboardet",
     no: "Spill på keyboardet",
     el: "Παίξε στο keyboard σου"
   },
@@ -1272,6 +1361,7 @@ registerColocatedPhrases({
     tr: "Majör 7",
     ar: "كبير 7",
     sv: "Major 7",
+    da: "Major 7",
     no: "Major 7",
     nl: "Majeur 7",
     el: "Maj7"
@@ -1286,6 +1376,7 @@ registerColocatedPhrases({
     tr: "Dominant 7",
     ar: "سائد 7",
     sv: "Dominant 7",
+    da: "Dominant 7",
     no: "Dominant 7",
     nl: "Dominant 7",
     el: "Δεσπόζουσα 7"
@@ -1300,6 +1391,7 @@ registerColocatedPhrases({
     tr: "Minör 7",
     ar: "صغير 7",
     sv: "Moll 7",
+    da: "Mol 7",
     no: "Moll 7",
     nl: "Mineur 7",
     el: "Ελάσσονα 7"
@@ -1314,6 +1406,7 @@ registerColocatedPhrases({
     tr: "Yarı eksiltilmiş 7",
     ar: "نصف ناقص 7",
     sv: "Halvförm. 7",
+    da: "Halvform. 7",
     no: "Halvform. 7",
     nl: "Halfverm. 7",
     el: "Ημιελαττωμένη 7"
@@ -1340,6 +1433,7 @@ registerColocatedPhrases({
     tr: "Majör pentatonik",
     ar: "خماسي كبير",
     sv: "Durpentatonik",
+    da: "Durpentatonik",
     no: "Durpentatonikk",
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική"
@@ -1354,6 +1448,7 @@ registerColocatedPhrases({
     tr: "Minör pentatonik",
     ar: "خماسي صغير",
     sv: "Mollpentatonik",
+    da: "Molpentatonik",
     no: "Mollpentatonikk",
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική"
@@ -1369,6 +1464,7 @@ registerColocatedPhrases({
     ar: "نغمة الباص",
     nl: "Basnoot",
     sv: "Baston",
+    da: "Bastone",
     no: "Basstone",
     el: "Νότα μπάσου"
   },
@@ -1383,6 +1479,7 @@ registerColocatedPhrases({
     ar: "عزف نغمة الباص",
     nl: "Speel de bastoon",
     sv: "Spela bastonen",
+    da: "Afspil bastonen",
     no: "Spill av basstonen",
     el: "Παίξε τη νότα μπάσου"
   },
@@ -1397,6 +1494,7 @@ registerColocatedPhrases({
     ar: "اعزف الوتر على لوحة المفاتيح:",
     nl: "Speel het akkoord op het klavier:",
     sv: "Ta ackordet på klaviaturen:",
+    da: "Spil akkorden på klaviaturet:",
     no: "Spill akkorden på klaviaturet:",
     el: "Παίξε τη συγχορδία στα πλήκτρα:"
   },
@@ -1411,6 +1509,7 @@ registerColocatedPhrases({
     ar: "اعزف السلم صعودًا على لوحة المفاتيح:",
     nl: "Speel de toonladder stijgend op het klavier:",
     sv: "Spela skalan uppåt på klaviaturen:",
+    da: "Spil skalaen opad på klaviaturet:",
     no: "Spill skalaen oppover på klaviaturet:",
     el: "Παίξε την κλίμακα προς τα πάνω στα πλήκτρα:"
   },
@@ -1425,6 +1524,7 @@ registerColocatedPhrases({
     ar: "اعزف المسافة المطلوبة على لوحة المفاتيح:",
     nl: "Speel het gevraagde interval op het klavier:",
     sv: "Spela målintervallet på klaviaturen:",
+    da: "Spil det søgte interval på klaviaturet:",
     no: "Spill det søkte intervallet på klaviaturet:",
     el: "Παίξε το ζητούμενο διάστημα στα πλήκτρα:"
   },
@@ -1439,6 +1539,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر – المس مرة أخرى لإلغاء التحديد.",
     nl: "Tik alle akkoordtonen aan – nog eens tikken maakt de selectie ongedaan.",
     sv: "Tryck på alla ackordtoner – tryck igen för att avmarkera.",
+    da: "Tryk på alle akkordtonerne – tryk igen for at fjerne valget.",
     no: "Trykk på alle akkordtonene – trykk igjen for å fjerne valget.",
     el: "Πάτησε όλες τις νότες της συγχορδίας, πάτησε ξανά για αποεπιλογή."
   },
@@ -1453,6 +1554,7 @@ registerColocatedPhrases({
     ar: "دورك",
     nl: "Jouw beurt",
     sv: "Din tur",
+    da: "Din tur",
     no: "Din tur",
     el: "Σειρά σου"
   },
@@ -1467,6 +1569,7 @@ registerColocatedPhrases({
     ar: "المس النغمة المستهدفة من {root} على لوحة المفاتيح.",
     nl: "Tik de doelnoot vanaf {root} aan op het klavier.",
     sv: "Tryck på måltonen från {root} på klaviaturen.",
+    da: "Tryk på måltonen fra {root} på klaviaturet.",
     no: "Trykk på måltonen fra {root} på klaviaturet.",
     el: "Πάτησε στα πλήκτρα τη νότα-στόχο από {root}."
   },
@@ -1481,6 +1584,7 @@ registerColocatedPhrases({
     ar: "اعزف النغمة المستهدفة من {root} على الكيبورد.",
     nl: "Speel de doelnoot vanaf {root} op je keyboard.",
     sv: "Spela måltonen från {root} på ditt keyboard.",
+    da: "Spil måltonen fra {root} på dit keyboard.",
     no: "Spill måltonen fra {root} på keyboardet ditt.",
     el: "Παίξε στο keyboard σου τη νότα-στόχο από {root}."
   },
@@ -1495,6 +1599,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر.",
     nl: "Tik alle akkoordtonen aan.",
     sv: "Tryck på alla ackordtoner.",
+    da: "Tryk på alle akkordtonerne.",
     no: "Trykk på alle akkordtonene.",
     el: "Πάτησε όλες τις νότες της συγχορδίας."
   },
@@ -1509,6 +1614,7 @@ registerColocatedPhrases({
     ar: "اضغط على جميع نغمات الوتر معًا.",
     nl: "Houd alle akkoordtonen tegelijk ingedrukt.",
     sv: "Håll ner alla ackordtoner samtidigt.",
+    da: "Hold alle akkordtonerne nede samtidig.",
     no: "Hold alle akkordtonene nede samtidig.",
     el: "Κράτα όλες τις νότες της συγχορδίας μαζί."
   },
@@ -1523,6 +1629,7 @@ registerColocatedPhrases({
     ar: "يجب أن تكون {bass} أخفض نغمة.",
     nl: "{bass} moet helemaal onderaan liggen.",
     sv: "{bass} måste ligga längst ner.",
+    da: "{bass} må ligge nederst.",
     no: "{bass} må ligge nederst.",
     el: "Η πιο χαμηλή νότα πρέπει να είναι {bass}."
   },
@@ -1537,6 +1644,7 @@ registerColocatedPhrases({
     ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
     nl: "De begintoon klinkt, jij speelt het getoonde interval op je keyboard of digitale piano – of zonder instrument op het schermklavier.",
     sv: "Grundtonen klingar och du spelar det visade intervallet på ditt keyboard eller digitalpiano – eller på skärmens klaviatur om du inte har något.",
+    da: "Udgangstonen klinger, du spiller det viste interval på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
     no: "Utgangstonen klinger, du spiller det viste intervallet på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Ηχεί η θεμέλιος και παίζεις το διάστημα που εμφανίζεται στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης."
   },
@@ -1551,6 +1659,7 @@ registerColocatedPhrases({
     ar: "9 مستويات • الكيبورد أو الشاشة",
     nl: "9 niveaus • Keyboard of scherm",
     sv: "9 nivåer • Keyboard eller skärm",
+    da: "9 niveauer • Keyboard eller skærm",
     no: "9 nivåer • Keyboard eller skjerm",
     el: "9 επίπεδα • keyboard ή οθόνη"
   },
@@ -1565,6 +1674,7 @@ registerColocatedPhrases({
     ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
     nl: "Speel het getoonde akkoord (incl. omkeringen & vierklanken) op je keyboard of digitale piano – of zonder instrument op het schermklavier.",
     sv: "Spela det visade ackordet (inklusive omvändningar och septimackord) på ditt keyboard eller digitalpiano – eller på skärmens klaviatur om du inte har något.",
+    da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
     no: "Ta den viste akkorden (inkl. omvendinger & firklanger) på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Παίξε τη συγχορδία που εμφανίζεται (μαζί με αναστροφές και εβδόμες) στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης."
   },
@@ -1579,6 +1689,7 @@ registerColocatedPhrases({
     ar: "4 مستويات • الكيبورد أو الشاشة",
     nl: "4 niveaus • Keyboard of scherm",
     sv: "4 nivåer • Keyboard eller skärm",
+    da: "4 niveauer • Keyboard eller skærm",
     no: "4 nivåer • Keyboard eller skjerm",
     el: "4 επίπεδα • keyboard ή οθόνη"
   },
@@ -1593,6 +1704,7 @@ registerColocatedPhrases({
     ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel de getoonde toonladder of kerktoonladder stap voor stap omhoog – op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela den visade skalan eller kyrkotonarten ton för ton uppåt – på ditt keyboard, digitalpiano eller skärmens klaviatur.",
+    da: "Spil den viste skala eller kirketonearten trin for trin opad – på dit keyboard, dit digitalklaver eller skærmklaviaturet.",
     no: "Spill den viste skalaen eller kirketonearten trinn for trinn oppover – på keyboardet ditt, digitalpianoet eller skjermklaviaturet.",
     el: "Παίξε βήμα βήμα προς τα πάνω την κλίμακα ή τον τρόπο που εμφανίζεται, στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης."
   },
@@ -1607,6 +1719,7 @@ registerColocatedPhrases({
     ar: "3 مستويات • الكيبورد أو الشاشة",
     nl: "3 niveaus • Keyboard of scherm",
     sv: "3 nivåer • Keyboard eller skärm",
+    da: "3 niveauer • Keyboard eller skærm",
     no: "3 nivåer • Keyboard eller skjerm",
     el: "3 επίπεδα • keyboard ή οθόνη"
   },
@@ -1621,6 +1734,7 @@ registerColocatedPhrases({
     ar: "تم العثور على {n} كيبورد",
     nl: "{n} keyboard(s) gevonden",
     sv: "{n} keyboard hittades",
+    da: "{n} keyboard fundet",
     no: "{n} keyboard funnet",
     el: "Keyboard που βρέθηκαν: {n}"
   },
@@ -1635,6 +1749,7 @@ registerColocatedPhrases({
     ar: "لم يُعثر على كيبورد – هل هو مشغّل ومتصل بكابل أو عبر بلوتوث؟",
     nl: "Geen keyboard gevonden – staat het aan en is het via kabel of Bluetooth verbonden?",
     sv: "Inget keyboard hittades – är det påslaget och anslutet med kabel eller Bluetooth?",
+    da: "Ingen keyboard fundet – er det slået på og koblet til med kabel eller Bluetooth?",
     no: "Ingen keyboard funnet – er det slått på og koblet til med kabel eller Bluetooth?",
     el: "Δεν βρέθηκε keyboard. Είναι ανοιχτό και συνδεδεμένο με καλώδιο ή Bluetooth;"
   },
@@ -1649,6 +1764,7 @@ registerColocatedPhrases({
     ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة.",
     nl: "Je browser heeft een korte klik nodig om je keyboard voor deze sessie vrij te geven.",
     sv: "Webbläsaren behöver ett snabbt klick för att aktivera ditt keyboard under den här sessionen.",
+    da: "Browseren din behøver et kort klik for at aktivere keyboardet for dette øvepasset.",
     no: "Nettleseren din trenger et kort klikk for å aktivere keyboardet for denne økten.",
     el: "Το πρόγραμμα περιήγησης χρειάζεται ένα κλικ για να ενεργοποιήσει το keyboard σου αυτή τη φορά."
   },
@@ -1663,6 +1779,7 @@ registerColocatedPhrases({
     ar: "توصيل الآن",
     nl: "Nu verbinden",
     sv: "Anslut nu",
+    da: "Forbind til nu",
     no: "Koble til nå",
     el: "Σύνδεση τώρα"
   },
@@ -1677,6 +1794,7 @@ registerColocatedPhrases({
     ar: "إعادة البحث",
     nl: "Opnieuw zoeken",
     sv: "Sök igen",
+    da: "Søg igen",
     no: "Søk på nytt",
     el: "Νέα αναζήτηση"
   },
@@ -1691,6 +1809,7 @@ registerColocatedPhrases({
     ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر http://localhost:8000 أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge.",
     nl: "Via een lokaal bestand (file://) blokkeert deze browser Web MIDI om veiligheidsredenen. Open Lauscher via http://localhost:8000, via https:// of open lauscher-mobile.html in Chrome/Edge.",
     sv: "Den här webbläsaren blockerar Web MIDI för lokala filer (file://). Öppna Lauscher via http://localhost:8000, via https:// eller öppna lauscher-mobile.html i Chrome/Edge.",
+    da: "Via en lokal fil (file://) blokkerer denne browser Web MIDI af sikkerhedsgrunder. Åbn Lauscher via http://localhost:8000, via https://, eller åbn lauscher-mobile.html i Chrome/Edge.",
     no: "Via en lokal fil (file://) blokkerer denne nettleseren Web MIDI av sikkerhetsgrunner. Åpne Lauscher via http://localhost:8000, via https://, eller åpne lauscher-mobile.html i Chrome/Edge.",
     el: "Αυτό το πρόγραμμα περιήγησης μπλοκάρει το Web MIDI για τοπικά αρχεία (file://). Άνοιξε τον Lauscher μέσω http://localhost:8000, μέσω https:// ή άνοιξε το lauscher-mobile.html σε Chrome/Edge."
   },
@@ -1705,6 +1824,7 @@ registerColocatedPhrases({
     ar: "يتطلب Web MIDI اتصالًا آمنًا (https:// أو localhost). يحظر المتصفح الوصول إلى MIDI عبر http:// غير المشفّر.",
     nl: "Web MIDI heeft een beveiligde verbinding nodig (https:// of localhost). Via onversleuteld http:// blokkeert de browser de MIDI-toegang.",
     sv: "Web MIDI kräver en säker anslutning (https:// eller localhost). Webbläsaren blockerar MIDI via okrypterad http://.",
+    da: "Web MIDI kræver en sikker tilkobling (https:// eller localhost). Over ukrypteret http:// blokkerer browseren MIDI-tilgang.",
     no: "Web MIDI krever en sikker tilkobling (https:// eller localhost). Over ukryptert http:// blokkerer nettleseren MIDI-tilgang.",
     el: "Το Web MIDI χρειάζεται ασφαλή σύνδεση (https:// ή localhost). Το πρόγραμμα περιήγησης μπλοκάρει το MIDI σε μη κρυπτογραφημένο http://."
   },
@@ -1719,6 +1839,7 @@ registerColocatedPhrases({
     ar: "لا يوفّر Firefox ميزة Web MIDI في هذه النافذة (مثل التصفح الخاص أو تعطيل dom.webmidi.enabled). افتح Lauscher في نافذة Firefox عادية أو في Chrome/Edge.",
     nl: "Firefox biedt Web MIDI niet aan in dit venster (bijv. Privévenster of uitgeschakeld dom.webmidi.enabled). Open Lauscher in een normaal Firefox-venster of in Chrome/Edge.",
     sv: "Firefox erbjuder inte Web MIDI i det här fönstret (t.ex. privat läge eller avstängd dom.webmidi.enabled). Öppna Lauscher i ett vanligt Firefox-fönster eller i Chrome/Edge.",
+    da: "Firefox giver ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
     no: "Firefox gir ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindu eller deaktivert dom.webmidi.enabled). Åpne Lauscher i et vanlig Firefox-vindu eller i Chrome/Edge.",
     el: "Ο Firefox δεν δίνει Web MIDI σε αυτό το παράθυρο (π.χ. ιδιωτική περιήγηση ή απενεργοποιημένο dom.webmidi.enabled). Άνοιξε τον Lauscher σε κανονικό παράθυρο του Firefox ή σε Chrome/Edge."
   },
@@ -1733,6 +1854,7 @@ registerColocatedPhrases({
     ar: "الاستماع والتمييز",
     nl: "Luisteren & Herkennen",
     sv: "Lyssna och känna igen",
+    da: "Lytning og genkending",
     no: "Lytting og gjenkjenning",
     el: "Ακρόαση και αναγνώριση"
   },
@@ -1747,6 +1869,7 @@ registerColocatedPhrases({
     ar: "العزف التفاعلي (الكيبورد / الشاشة)",
     nl: "Actief spelen (Keyboard / Scherm)",
     sv: "Spela själv (keyboard / skärm)",
+    da: "Spil aktivt (keyboard / skærm)",
     no: "Spill aktivt (keyboard / skjerm)",
     el: "Ενεργό παίξιμο (keyboard / οθόνη)"
   },
@@ -1761,6 +1884,7 @@ registerColocatedPhrases({
     ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel je antwoorden direct op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela dina svar direkt på ditt keyboard, digitalpiano eller skärmens klaviatur.",
+    da: "Spil dine svar direkte på keyboard, digitalpiano eller skærmklaviaturet.",
     no: "Spill svarene dine direkte på keyboard, digitalpiano eller skjermklaviaturet.",
     el: "Παίξε τις απαντήσεις σου απευθείας στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης."
   },
@@ -1774,6 +1898,7 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 1",
     ar: "عزف • المستوى 1",
     sv: "Spela • Nivå 1",
+    da: "Spille • Niveau 1",
     no: "Spille • Nivå 1",
     nl: "Spelen • Niveau 1",
     el: "Παίξιμο • Επίπεδο 1"
@@ -1788,6 +1913,7 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 2",
     ar: "عزف • المستوى 2",
     sv: "Spela • Nivå 2",
+    da: "Spille • Niveau 2",
     no: "Spille • Nivå 2",
     nl: "Spelen • Niveau 2",
     el: "Παίξιμο • Επίπεδο 2"
@@ -1802,6 +1928,7 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 3",
     ar: "عزف • المستوى 3",
     sv: "Spela • Nivå 3",
+    da: "Spille • Niveau 3",
     no: "Spille • Nivå 3",
     nl: "Spelen • Niveau 3",
     el: "Παίξιμο • Επίπεδο 3"
@@ -1816,6 +1943,7 @@ registerColocatedPhrases({
     tr: "Çalma • Seviye 4",
     ar: "عزف • المستوى 4",
     sv: "Spela • Nivå 4",
+    da: "Spille • Niveau 4",
     no: "Spille • Nivå 4",
     nl: "Spelen • Niveau 4",
     el: "Παίξιμο • Επίπεδο 4"
@@ -1830,6 +1958,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Temeller",
     ar: "عزف المسافات • الأساسيات",
     sv: "Spela intervall • Grunder",
+    da: "Spille intervaller • Grundlag",
     no: "Spille intervaller • Grunnlag",
     nl: "Intervallen spelen • Basis",
     el: "Παίξε διαστήματα • Βάσεις"
@@ -1844,6 +1973,7 @@ registerColocatedPhrases({
     tr: "Orgda veya ekran klavyesinde çıkıcı ünison, üçlüler, dörtlü, beşli ve oktav",
     ar: "الموحدة والثالثات والرابعة والخامسة والأوكتاف صعودًا على الكيبورد أو لوحة المفاتيح على الشاشة",
     sv: "Prim, terser, kvart, kvint och oktav uppåt på keyboardet eller skärmens klaviatur",
+    da: "Prim, tertser, kvart, kvint & oktav opad på keyboardet eller skærmklaviaturet",
     no: "Prim, terser, kvart, kvint & oktav oppover på keyboardet eller skjermklaviaturet",
     nl: "Prime, tertsen, kwart, kwint & octaaf omhoog op het keyboard of het schermklavier",
     el: "Ταυτοφωνία, τρίτες, τετάρτη, πέμπτη και οκτάβα προς τα πάνω, στο keyboard ή στα πλήκτρα της οθόνης"
@@ -1858,6 +1988,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Tam Oktav",
     ar: "عزف المسافات • أوكتاف كامل",
     sv: "Spela intervall • Alla intervall inom oktaven",
+    da: "Spille intervaller • Alle op til oktaven",
     no: "Spille intervaller • Alle opp til oktaven",
     nl: "Intervallen spelen • Alle tot het octaaf",
     el: "Παίξε διαστήματα • Όλα έως την οκτάβα"
@@ -1872,6 +2003,7 @@ registerColocatedPhrases({
     tr: "Oktava kadar tüm 12 aralığı karışık çıkıcı ve inici yönlerde çal",
     ar: "اعزف جميع المسافات الـ12 حتى الأوكتاف صعودًا وهبوطًا بشكل مختلط",
     sv: "Spela alla 12 intervall upp till oktaven, uppåt och nedåt blandat",
+    da: "Spil alle 12 intervaller op til oktaven, opad og nedad om hinanden",
     no: "Spill alle 12 intervaller opp til oktaven, oppover og nedover om hverandre",
     nl: "Speel alle 12 intervallen tot en met het octaaf, stijgend en dalend door elkaar",
     el: "Παίξε και τα 12 διαστήματα έως την οκτάβα, ανιόντα και κατιόντα ανάμεικτα"
@@ -1886,6 +2018,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Pro (Dokuzlular dahil)",
     ar: "عزف المسافات • محترف (مع التاسعة)",
     sv: "Spela intervall • Proffs (inkl. nonor)",
+    da: "Spille intervaller • Professionel (inkl. noner)",
     no: "Spille intervaller • Proff (inkl. noner)",
     nl: "Intervallen spelen • Pro (incl. nonen)",
     el: "Παίξε διαστήματα • Για προχωρημένους (με ενάτες)"
@@ -1900,6 +2033,7 @@ registerColocatedPhrases({
     tr: "Karışık yönlerde triton, küçük ve büyük dokuzlu dahil tüm aralıklar",
     ar: "جميع المسافات بما فيها التريتون والتاسعة الصغيرة والكبيرة في اتجاهات مختلطة",
     sv: "Alla intervall inkl. tritonus samt liten och stor nona i blandade riktningar",
+    da: "Alle intervaller inkl. tritonus, lille & stor none i blandede retninger",
     no: "Alle intervaller inkl. tritonus, liten & stor none i blandede retninger",
     nl: "Alle intervallen incl. tritonus, kl. & gr. none in wisselende richtingen",
     el: "Όλα τα διαστήματα μαζί με τρίτονο, μικρή και μεγάλη ενάτη, σε ανάμεικτες κατευθύνσεις"
@@ -1914,6 +2048,7 @@ registerColocatedPhrases({
     tr: "Akor Basma • Majör ve Minör",
     ar: "عزف الكوردات • كبير وصغير",
     sv: "Spela ackord • Dur och moll",
+    da: "Spil akkorder • Dur & mol",
     no: "Spille akkorder • Dur & moll",
     nl: "Akkoorden spelen • Majeur & mineur",
     el: "Παίξε συγχορδίες • Μείζονα και ελάσσονα"
@@ -1928,6 +2063,7 @@ registerColocatedPhrases({
     tr: "Majör ve minör üçlü akorları doğrudan orgda veya ekran klavyesinde bas",
     ar: "اعزف الثلاثيات الكبيرة والصغيرة مباشرة على الكيبورد أو لوحة المفاتيح على الشاشة",
     sv: "Ta dur- och molltreklanger direkt på keyboardet eller skärmens klaviatur",
+    da: "Spil dur- og moltreklanger direkte på keyboardet eller skærmklaviaturet",
     no: "Spill dur- og molltreklanger direkte på keyboardet eller skjermklaviaturet",
     nl: "Speel majeur- en mineurdrieklanken direct op het keyboard of het schermklavier",
     el: "Παίξε μείζονες και ελάσσονες τρίφωνες στο keyboard ή στα πλήκτρα της οθόνης"
@@ -1942,6 +2078,7 @@ registerColocatedPhrases({
     tr: "Akor Basma • Tüm Üçlü Akorlar",
     ar: "عزف الكوردات • جميع الثلاثيات",
     sv: "Spela ackord • Alla treklanger",
+    da: "Spil akkorder • Alle treklange",
     no: "Spille akkorder • Alle treklanger",
     nl: "Akkoorden spelen • Alle drieklanken",
     el: "Παίξε συγχορδίες • Όλες οι τρίφωνες"
@@ -1956,6 +2093,7 @@ registerColocatedPhrases({
     tr: "Tüm tonlarda majör, minör, eksik ve artık akorlar bas",
     ar: "كبير وصغير وناقص وزائد في جميع المقامات",
     sv: "Ta dur, moll, förminskat och överstigande i alla tonarter",
+    da: "Spil dur, mol, formindsket & forstørret i alle tonearter",
     no: "Spill dur, moll, forminsket & forstørret i alle tonearter",
     nl: "Speel majeur, mineur, verminderd & overmatig in alle toonsoorten",
     el: "Παίξε μείζονα, ελάσσονα, ελαττωμένη και αυξημένη σε όλες τις τονικότητες"
@@ -1970,6 +2108,7 @@ registerColocatedPhrases({
     tr: "Akor Basma • Çevrimler",
     ar: "عزف الكوردات • الانقلابات",
     sv: "Spela ackord • Omvändningar",
+    da: "Spil akkorder • Omvendinger",
     no: "Spille akkorder • Omvendinger",
     nl: "Akkoorden spelen • Omkeringen",
     el: "Παίξε συγχορδίες • Αναστροφές"
@@ -1984,6 +2123,7 @@ registerColocatedPhrases({
     tr: "Bas notası kontrolüyle kök durum, 1. ve 2. çevrim üçlü akorlar",
     ar: "ثلاثيات في الوضع الأساسي والانقلاب الأول والثاني مع فحص نغمة الباص",
     sv: "Treklanger i grundläge, 1:a och 2:a omvändningen med kontroll av bastonen",
+    da: "Treklange i grundstilling, 1. og 2. omvending med tjek af bastonen",
     no: "Treklanger i grunnstilling, 1. og 2. omvending med sjekk av basstonen",
     nl: "Drieklanken in grondligging, 1e en 2e omkering met controle van de bastoon",
     el: "Τρίφωνες σε ευθεία κατάσταση, 1η και 2η αναστροφή, με έλεγχο της νότας του μπάσου"
@@ -1998,6 +2138,7 @@ registerColocatedPhrases({
     tr: "Akor Basma • Yedili Akorlar",
     ar: "عزف الكوردات • الكوردات السباعية",
     sv: "Spela ackord • Fyrklanger (septima)",
+    da: "Spil akkorder • Firklange (septim)",
     no: "Spille akkorder • Firklanger (septim)",
     nl: "Akkoorden spelen • Vierklanken (septiem)",
     el: "Παίξε συγχορδίες • Με εβδόμη"
@@ -2012,6 +2153,7 @@ registerColocatedPhrases({
     tr: "Maj7, dominant yedili, m7 ve yarı-eksik 7 akorlarını güvenle bas",
     ar: "اعزف Maj7 وسباعي السائدة وm7 ونصف الناقص بثقة",
     sv: "Ta maj7, dominantseptima, moll 7 och halvförminskat 7 säkert",
+    da: "Spil maj7, dominantseptim, mol-7 & halvformindsket 7 med tryg hånd",
     no: "Spill maj7, dominantseptim, moll-7 & halvforminsket 7 med trygg hånd",
     nl: "Speel maj7, dominant 7, mineur 7 & halfverminderd 7 met vaste hand",
     el: "Παίξε με σιγουριά maj7, δεσπόζουσα με εβδόμη, m7 και ημιελαττωμένη"
@@ -2026,6 +2168,7 @@ registerColocatedPhrases({
     tr: "Gam Çalma • Majör ve Minör",
     ar: "عزف السلالم • كبير وصغير",
     sv: "Spela skalor • Dur och moll",
+    da: "Spil skalaer • Dur & mol",
     no: "Spille skalaer • Dur & moll",
     nl: "Toonladders spelen • Majeur & mineur",
     el: "Παίξε κλίμακες • Μείζονα και ελάσσονα"
@@ -2040,6 +2183,7 @@ registerColocatedPhrases({
     tr: "Majör ve doğal minör gamları baştan sona çıkıcı çal (kısmi puanlama)",
     ar: "اعزف السلالم الكبيرة والصغيرة الطبيعية كاملة صعودًا (تقييم جزئي لكل درجة)",
     sv: "Spela durskalor och naturliga mollskalor hela vägen uppåt (delpoäng ges)",
+    da: "Spil dur- og naturlige molskalaer hele vejen opad (delvis point)",
     no: "Spill dur- og naturlige mollskalaer hele veien oppover (delvis poeng)",
     nl: "Speel majeur- en natuurlijke mineurtoonladders helemaal omhoog (gedeeltelijke score)",
     el: "Παίξε ολόκληρες μείζονες και φυσικές ελάσσονες κλίμακες προς τα πάνω (μετρά κάθε νότα)"
@@ -2054,6 +2198,7 @@ registerColocatedPhrases({
     tr: "Mod Çalma • Tüm 7 Kilise Modu",
     ar: "عزف المقامات • الأنماط السبعة",
     sv: "Spela modus • Alla 7 kyrkotonarter",
+    da: "Spil kirketonearter • Alle 7 kirketonearter",
     no: "Spille modi • Alle 7 kirketonearter",
     nl: "Modi spelen • Alle 7 kerktoonladders",
     el: "Παίξε τρόπους • Και οι 7 τρόποι"
@@ -2068,6 +2213,7 @@ registerColocatedPhrases({
     tr: "İyonyen’den Lokriyen’e çıkıcı çal, adım adım hata incelemesiyle",
     ar: "من الأيوني إلى اللوكري صعودًا مع مراجعة دقيقة لكل درجة",
     sv: "Spela jonisk till lokrisk uppåt med felgenomgång steg för steg",
+    da: "Spil fra jonisk til lokrisk opad, med fejlgennemgang trin for trin",
     no: "Spill fra jonisk til lokrisk oppover, med feilgjennomgang trinn for trinn",
     nl: "Speel van ionisch tot locrisch omhoog, met een foutenoverzicht per trap",
     el: "Από τον ιωνικό ως τον λόκριο προς τα πάνω, με ανασκόπηση λαθών για κάθε βαθμίδα"
@@ -2082,6 +2228,7 @@ registerColocatedPhrases({
     tr: "Gam Çalma • Genişletilmiş (+ Pent./Harm.)",
     ar: "عزف السلالم • موسّع (+ خماسي/توافقي)",
     sv: "Spela skalor • Utökat (+ pent./harm.)",
+    da: "Spil skalaer • Udvidet (+ pænt./harm.)",
     no: "Spille skalaer • Utvidet (+ pent./harm.)",
     nl: "Toonladders spelen • Uitgebreid (+ pent./harm.)",
     el: "Παίξε κλίμακες • Εκτεταμένα (+ πεντ./αρμ.)"
@@ -2096,6 +2243,7 @@ registerColocatedPhrases({
     tr: "Tüm kilise modları ile pentatonik, armonik ve melodik minörü baştan sona çal",
     ar: "جميع الأنماط بالإضافة إلى الخماسي والصغير التوافقي واللحني كاملة",
     sv: "Spela alla kyrkotonarter plus pentatonik samt harmonisk och melodisk moll",
+    da: "Spil alle kirketonearter samt pentatonik, harmonisk & melodisk mol",
     no: "Spill alle kirketonearter samt pentatonikk, harmonisk & melodisk moll",
     nl: "Speel alle kerktoonladders plus pentatonisch, harmonisch & melodisch mineur",
     el: "Όλοι οι τρόποι και επιπλέον πεντατονική, αρμονική και μελωδική ελάσσονα"
@@ -2111,6 +2259,7 @@ registerColocatedPhrases({
     ar: "تحقق من الإجابة",
     nl: "Antwoord controleren",
     sv: "Kontrollera svaret",
+    da: "Tjek svar",
     no: "Sjekk svar",
     el: "Έλεγχος απάντησης"
   },
@@ -2125,6 +2274,7 @@ registerColocatedPhrases({
     ar: "النغمات المختارة {n}/{total}",
     nl: "GEKOZEN NOTEN {n}/{total}",
     sv: "VALDA TONER {n}/{total}",
+    da: "VALGTE TONER {n}/{total}",
     no: "VALGTE TONER {n}/{total}",
     el: "ΕΠΙΛΕΓΜΕΝΕΣ ΝΟΤΕΣ {n}/{total}"
   },
@@ -2139,6 +2289,7 @@ registerColocatedPhrases({
     ar: "اضغط «تحقق من الإجابة» عندما يصبح الكورد جاهزًا.",
     nl: "Tik op “Antwoord controleren” zodra je akkoord klaarstaat.",
     sv: "Tryck på ”Kontrollera svaret” när ackordet är klart.",
+    da: "Tryk på »Tjek svar« så snart akkorden din er klar.",
     no: "Trykk på «Sjekk svar» så snart akkorden din er klar.",
     el: "Πάτησε «Έλεγχος απάντησης» όταν είναι έτοιμη η συγχορδία σου."
   },
@@ -2153,6 +2304,7 @@ registerColocatedPhrases({
     ar: "النغمات المضغوطة {n}/{total}",
     nl: "INGEDRUKTE NOTEN {n}/{total}",
     sv: "NEDTRYCKTA TONER {n}/{total}",
+    da: "HOLDTE TONER {n}/{total}",
     no: "HOLDTE TONER {n}/{total}",
     el: "ΝΟΤΕΣ ΠΟΥ ΚΡΑΤΑΣ {n}/{total}"
   },
@@ -2167,6 +2319,7 @@ registerColocatedPhrases({
     ar: "الهدف",
     nl: "Doel",
     sv: "Mål",
+    da: "Mål",
     no: "Mål",
     el: "Στόχος"
   },
@@ -2181,6 +2334,7 @@ registerColocatedPhrases({
     ar: "واصل عزف السلم حتى النهاية!",
     nl: "Speel de rest van de toonladder gewoon verder tot het einde!",
     sv: "Spela resten av skalan ända till slutet!",
+    da: "Fortsæt kun at spille skalaen helt til slutningen!",
     no: "Fortsett bare å spille skalaen helt til slutten!",
     el: "Παίξε την υπόλοιπη κλίμακα ως το τέλος!"
   },
@@ -2195,6 +2349,7 @@ registerColocatedPhrases({
     ar: "نغمة صحيحة ولكن {dir}",
     nl: "Juiste toon, maar {dir}",
     sv: "Rätt ton, men {dir}",
+    da: "Rigtigt tone, men {dir}",
     no: "Riktig tone, men {dir}",
     el: "Σωστή νότα, αλλά {dir}"
   },
@@ -2209,6 +2364,7 @@ registerColocatedPhrases({
     ar: "كان يجب أن تكون نغمة الباص {bass}",
     nl: "Bastoon moest {bass} zijn",
     sv: "Bastonen skulle vara {bass}",
+    da: "Bastonen måtte være {bass}",
     no: "Basstonen måtte være {bass}",
     el: "Η νότα του μπάσου έπρεπε να είναι {bass}"
   },
@@ -2223,6 +2379,7 @@ registerColocatedPhrases({
     ar: "النغمات",
     nl: "Tonen",
     sv: "Toner",
+    da: "Toner",
     no: "Toner",
     el: "Νότες"
   },
@@ -2237,6 +2394,7 @@ registerColocatedPhrases({
     ar: "النغمة {n}: {got} بدلًا من {exp}",
     nl: "Toon {n}: {got} i.p.v. {exp}",
     sv: "Ton {n}: {got} i stället för {exp}",
+    da: "Tone {n}: {got} i stedet for {exp}",
     no: "Tone {n}: {got} i stedet for {exp}",
     el: "Νότα {n}: {got} αντί για {exp}"
   },
@@ -2251,6 +2409,7 @@ registerColocatedPhrases({
     ar: "تم تسجيل السلم",
     nl: "TOONLADDER VASTGELEGD",
     sv: "SKALAN REGISTRERAD",
+    da: "SKALA REGISTRERET",
     no: "SKALA REGISTRERT",
     el: "Η ΚΛΙΜΑΚΑ ΚΑΤΑΓΡΑΦΗΚΕ"
   },
@@ -2265,6 +2424,7 @@ registerColocatedPhrases({
     ar: "{ok}/{tot} نغمات صحيحة",
     nl: "{ok}/{tot} TONEN GOED",
     sv: "{ok}/{tot} TONER RÄTT",
+    da: "{ok}/{tot} TONER RIGTIGE",
     no: "{ok}/{tot} TONER RIKTIGE",
     el: "{ok}/{tot} ΝΟΤΕΣ ΣΩΣΤΕΣ"
   },
@@ -2279,6 +2439,7 @@ registerColocatedPhrases({
     ar: "عزفك:",
     nl: "Jouw spel:",
     sv: "Så spelade du:",
+    da: "Dit spil:",
     no: "Ditt spill:",
     el: "Το παίξιμό σου:"
   },
@@ -2293,6 +2454,7 @@ registerColocatedPhrases({
     ar: "عزفي",
     nl: "Mijn spel",
     sv: "Mitt spel",
+    da: "Mit spil",
     no: "Mitt spill",
     el: "Το παίξιμό μου"
   },
@@ -2307,6 +2469,7 @@ registerColocatedPhrases({
     ar: "مدرّج البيانو المزدوج بالمفتاحين معًا: من النغمات المفردة إلى الثنائيات بكلتا اليدين والكوردات الموزّعة على اليدين.",
     nl: "Pianosysteem met beide sleutels tegelijk: van losse noten via tweehandige tweeklanken tot akkoorden verdeeld over beide handen.",
     sv: "Pianosystem med båda klaverna samtidigt: från enskilda noter till tvåhandsklanger och ackord fördelade på båda händerna.",
+    da: "Pianosystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
     no: "Pianosystem med begge nøklene samtidig: fra enkeltoner via tohendige toklanger til akkorder fordelt på begge hender.",
     el: "Διπλό πεντάγραμμο πιάνου με τα δύο κλειδιά μαζί: από μεμονωμένες νότες ως διφωνίες με δύο χέρια και συγχορδίες μοιρασμένες στα δύο χέρια."
   },
@@ -2321,6 +2484,7 @@ registerColocatedPhrases({
     ar: "المستوى 1: نغمات مفردة (طبيعية)",
     nl: "Niveau 1: Losse noten (stamtonen)",
     sv: "Nivå 1: Enskilda noter (stamtoner)",
+    da: "Niveau 1: Enkeltoner (stamtoner)",
     no: "Nivå 1: Enkeltoner (stamtoner)",
     el: "Επίπεδο 1: Μεμονωμένες νότες (φυσικές)"
   },
@@ -2335,6 +2499,7 @@ registerColocatedPhrases({
     ar: "مفتاح صول وفا بالتناوب على الخطوط الخمسة",
     nl: "Viool- & bassleutel afwisselend op de 5-lijnige notenbalk",
     sv: "G- och basklav växelvis på de 5 linjerna",
+    da: "Violin- & F-nøgle vekselvis i 5-linjerssystemet",
     no: "Fiolin- & bassnøkkel vekselvis i 5-linjerssystemet",
     el: "Κλειδί του σολ και του φα εναλλάξ, στις 5 γραμμές"
   },
@@ -2349,6 +2514,7 @@ registerColocatedPhrases({
     ar: "المستوى 2: نغمات مفردة موسّعة",
     nl: "Niveau 2: Losse noten uitgebreid",
     sv: "Nivå 2: Enskilda noter, utökat",
+    da: "Niveau 2: Enkeltoner udvidet",
     no: "Nivå 2: Enkeltoner utvidet",
     el: "Επίπεδο 2: Μεμονωμένες νότες, εκτεταμένα"
   },
@@ -2363,6 +2529,7 @@ registerColocatedPhrases({
     ar: "المفتاحان مع خطَّين إضافيين وعلامات التحويل",
     nl: "Beide sleutels met ±2 hulplijntjes & toevallige voortekens",
     sv: "Båda klaverna med ±2 hjälplinjer och förtecken",
+    da: "Begge nøgler med ±2 hjælpelinjer & tilfældige fortegn",
     no: "Begge nøkler med ±2 hjelpelinjer & tilfeldige fortegn",
     el: "Και τα δύο κλειδιά με ±2 βοηθητικές και αλλοιώσεις"
   },
@@ -2377,6 +2544,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: ثنائيات بكلتا اليدين",
     nl: "Niveau 3: Tweehandige tweeklanken",
     sv: "Nivå 3: Tvåklanger med två händer",
+    da: "Niveau 3: Tohånds toklange",
     no: "Nivå 3: Tohendige toklanger",
     el: "Επίπεδο 3: Διφωνίες με δύο χέρια"
   },
@@ -2391,6 +2559,7 @@ registerColocatedPhrases({
     ar: "نغمة واحدة باليسار (باص) وأخرى باليمين (صول) معًا",
     nl: "Steeds 1 noot links (bas) en rechts (viool) tegelijk",
     sv: "1 ton i basen (VH) och 1 i diskanten (HH) samtidigt",
+    da: "1 node venstre (bas) og 1 højre (violin) samtidig",
     no: "1 note venstre (bass) og 1 høyre (fiolin) samtidig",
     el: "1 νότα στο μπάσο (αριστερό) και 1 στο κλειδί του σολ (δεξί) μαζί"
   },
@@ -2405,6 +2574,7 @@ registerColocatedPhrases({
     ar: "المستوى 4: كوردات في المدرّج المزدوج",
     nl: "Niveau 4: Akkoorden in dubbele notenbalk",
     sv: "Nivå 4: Ackord i dubbelsystem",
+    da: "Niveau 4: Akkorder i dobbeltsystem",
     no: "Nivå 4: Akkorder i dobbeltsystem",
     el: "Επίπεδο 4: Συγχορδίες στο διπλό πεντάγραμμο"
   },
@@ -2419,6 +2589,7 @@ registerColocatedPhrases({
     ar: "3–4 نغمات: باص باليسار + ثلاثي/توزيع على كلتا اليدين",
     nl: "3–4 tonen: bastoon links + drieklank/ligging over beide handen",
     sv: "3–4 toner: baston till vänster + treklang/voicing över båda händerna",
+    da: "3–4 toner: bastone venstre + treklang/voicing over begge hænder",
     no: "3–4 toner: basstone venstre + treklang/voicing over begge hender",
     el: "3–4 νότες: μπάσο αριστερά + τρίφωνη ή voicing στα δύο χέρια"
   },
@@ -2433,6 +2604,7 @@ registerColocatedPhrases({
     ar: "المستوى 5: إتقان القراءة الوهلية",
     nl: "Niveau 5: Meesterniveau bladlezen",
     sv: "Nivå 5: Mästarnivå i notläsning",
+    da: "Niveau 5: Mestertrin bladspil",
     no: "Nivå 5: Mestertrinn bladspill",
     el: "Επίπεδο 5: Μαεστρία στην πρώτη ανάγνωση"
   },
@@ -2447,6 +2619,7 @@ registerColocatedPhrases({
     ar: "مزيج من الثنائيات والثلاثيات والكوردات السباعية في المدرّجين",
     nl: "Gemengde tweeklanken, drieklanken & septiemakkoorden in beide balken",
     sv: "Blandade tvåklanger, treklanger och septimavoicingar över båda systemen",
+    da: "Blandede toklange, treklange & septimakkorder i begge systemer",
     no: "Blandede toklanger, treklanger & septimakkorder i begge systemer",
     el: "Ανάμεικτες διφωνίες, τρίφωνες και voicings με εβδόμη στα δύο πεντάγραμμα"
   },
@@ -2461,6 +2634,7 @@ registerColocatedPhrases({
     ar: "اعزف المدرّجين على اليسار على الكيبورد:",
     nl: "Speel beide balken links op je keyboard:",
     sv: "Spela båda systemen till vänster på ditt keyboard:",
+    da: "Tag begge systemer til venstre på dit keyboard:",
     no: "Ta begge systemene til venstre på keyboardet ditt:",
     el: "Παίξε στο keyboard σου και τα δύο πεντάγραμμα που βλέπεις αριστερά:"
   },
@@ -2475,6 +2649,7 @@ registerColocatedPhrases({
     ar: "اضغط جميع النغمات على اليسار على لوحة المفاتيح:",
     nl: "Tik alle linker noten aan op het klavier:",
     sv: "Tryck på alla toner till vänster på klaviaturen:",
+    da: "Tryk på alle toner til venstre på klaviaturet:",
     no: "Trykk på alle tonene til venstre på klaviaturet:",
     el: "Πάτησε στα πλήκτρα όλες τις νότες που βλέπεις αριστερά:"
   },
@@ -2489,6 +2664,7 @@ registerColocatedPhrases({
     ar: "نغمات مفردة • 5 خطوط",
     nl: "Losse noten • 5 lijnen",
     sv: "Enskilda noter • 5 linjer",
+    da: "Enkeltnoter • 5 linjer",
     no: "Enkeltnoter • 5 linjer",
     el: "Μεμονωμένες νότες • 5 γραμμές"
   },
@@ -2503,6 +2679,7 @@ registerColocatedPhrases({
     ar: "نغمات مفردة • ±2 خط + ♯/♭",
     nl: "Losse noten • ±2 hulpl. + ♯/♭",
     sv: "Enskilda noter • ±2 hjälpl. + ♯/♭",
+    da: "Enkeltnoter • ±2 hjælpel. + ♯/♭",
     no: "Enkeltnoter • ±2 hjelpel. + ♯/♭",
     el: "Μεμονωμένες νότες • ±2 βοηθ. + ♯/♭"
   },
@@ -2517,6 +2694,7 @@ registerColocatedPhrases({
     ar: "يدان • ثنائيات",
     nl: "Twee handen • Tweeklanken",
     sv: "Två händer • Tvåklanger",
+    da: "To hænder • Toklange",
     no: "To hender • Toklanger",
     el: "Δύο χέρια • Διφωνίες"
   },
@@ -2531,6 +2709,7 @@ registerColocatedPhrases({
     ar: "كوردات • كلتا اليدين",
     nl: "Akkoorden • Beide handen",
     sv: "Ackord • Båda händerna",
+    da: "Akkorder • Begge hænder",
     no: "Akkorder • Begge hender",
     el: "Συγχορδίες • Και τα δύο χέρια"
   },
@@ -2545,6 +2724,7 @@ registerColocatedPhrases({
     ar: "إتقان القراءة",
     nl: "Meester in bladlezen",
     sv: "Mästarnivå i notläsning",
+    da: "Mesterniveau bladlæsning",
     no: "Mesternivå bladlesing",
     el: "Μαεστρία στην πρώτη ανάγνωση"
   },
@@ -2559,6 +2739,7 @@ registerColocatedPhrases({
     ar: "يدان (صول + باص)",
     nl: "2 handen (Viool + Bas)",
     sv: "2 händer (diskant + bas)",
+    da: "2 hænder (G- + F-nøgle)",
     no: "2 hender (G- + F-nøkkel)",
     el: "2 χέρια (σολ + φα)"
   },
@@ -2573,6 +2754,7 @@ registerColocatedPhrases({
     ar: "إظهار لوحة المفاتيح",
     nl: "Klavier tonen",
     sv: "Visa klaviaturen",
+    da: "Vis klaviatur",
     no: "Vis klaviatur",
     el: "Εμφάνιση πλήκτρων"
   },
@@ -2587,6 +2769,7 @@ registerColocatedPhrases({
     ar: "إخفاء لوحة المفاتيح",
     nl: "Klavier verbergen",
     sv: "Dölj klaviaturen",
+    da: "Skjul klaviatur",
     no: "Skjul klaviatur",
     el: "Απόκρυψη πλήκτρων"
   },
@@ -2601,6 +2784,7 @@ registerColocatedPhrases({
     ar: "عزف متقن!",
     nl: "ZUIVER GESPEELD!",
     sv: "RENT SPELAT!",
+    da: "RENT SPILLET!",
     no: "RENT SPILT!",
     el: "ΚΑΘΑΡΟ ΠΑΙΞΙΜΟ!"
   },
@@ -2615,6 +2799,7 @@ registerColocatedPhrases({
     ar: "اضغط معًا على جميع النغمات في كلا المدرّجين!",
     nl: "Houd alle noten in beide notenbalken tegelijk ingedrukt!",
     sv: "Håll ner alla toner i båda systemen samtidigt!",
+    da: "Hold alle toner i begge nodesystemer nede samtidig!",
     no: "Hold alle tonene i begge notesystemene nede samtidig!",
     el: "Κράτα μαζί όλες τις νότες και στα δύο πεντάγραμμα!"
   },
@@ -2629,6 +2814,7 @@ registerColocatedPhrases({
     ar: "كيبورد",
     nl: "Keyboard",
     sv: "Keyboard",
+    da: "Keyboard",
     no: "Keyboard",
     el: "Keyboard"
   },
@@ -2643,6 +2829,7 @@ registerColocatedPhrases({
     ar: "تم رفض إذن البلوتوث – اسمح لتطبيق Lauscher باستخدام البلوتوث في إعدادات النظام.",
     nl: "Bluetooth-toestemming geweigerd – sta Bluetooth voor Lauscher toe in de systeeminstellingen.",
     sv: "Bluetooth-behörighet nekad – tillåt Bluetooth för Lauscher i systeminställningarna.",
+    da: "Bluetooth-tilladelse slået fra – tillad Bluetooth for Lauscher i systemindstillingerne.",
     no: "Bluetooth-tillatelse avslått – tillat Bluetooth for Lauscher i systeminnstillingene.",
     el: "Δεν επιτράπηκε η πρόσβαση στο Bluetooth. Επίτρεψε το Bluetooth για τον Lauscher στις ρυθμίσεις του συστήματος."
   },
@@ -2657,6 +2844,7 @@ registerColocatedPhrases({
     ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher (Android/iOS).",
     nl: "Je huidige browser ondersteunt geen Web MIDI (bijv. Safari/iOS). Gebruik Chrome, Edge of Firefox op de computer of de Lauscher-app (Android/iOS).",
     sv: "Din webbläsare stöder inte Web MIDI (t.ex. Safari/iOS). Använd Chrome, Edge eller Firefox på datorn, eller Lauscher-appen (Android/iOS).",
+    da: "Den nuværende browser din støtter ikke Web MIDI (f.eks. Safari/iOS). Brug Chrome, Edge eller Firefox på datamaskinen eller Lauscher-appen (Android/iOS).",
     no: "Den nåværende nettleseren din støtter ikke Web MIDI (f.eks. Safari/iOS). Bruk Chrome, Edge eller Firefox på datamaskinen eller Lauscher-appen (Android/iOS).",
     el: "Το πρόγραμμα περιήγησής σου δεν υποστηρίζει Web MIDI (π.χ. Safari/iOS). Χρησιμοποίησε Chrome, Edge ή Firefox σε υπολογιστή ή την εφαρμογή Lauscher (Android/iOS)."
   },
@@ -2671,6 +2859,7 @@ registerColocatedPhrases({
     ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث أو من خلال إعداد صوت MIDI.",
     nl: "Wachten op je keyboard … Zet het aan en verbind het via USB-kabel, Bluetooth of Audio-MIDI-configuratie.",
     sv: "Väntar på ditt keyboard … Slå på det och anslut det med USB-kabel, Bluetooth eller via Audio MIDI-konfiguration.",
+    da: "Venter på dit keyboard … Slå det på og forbind det til med USB-kabel, Bluetooth eller via Lyd- og MIDI-opsætning.",
     no: "Venter på keyboardet ditt … Slå det på og koble det til med USB-kabel, Bluetooth eller via Lyd- og MIDI-oppsett.",
     el: "Αναμονή για το keyboard σου… Άνοιξέ το και σύνδεσέ το με καλώδιο USB, Bluetooth ή μέσω του Audio MIDI Setup."
   },
@@ -2685,6 +2874,7 @@ registerColocatedPhrases({
     ar: "ملاحظة لـ Firefox: يجعل Firefox استخدام Web MIDI معقّدًا (يتطلب إضافة إذن خاصة، ويحظر الملفات المحلية، وغالبًا لا يكتشف لوحات المفاتيح الموصولة بعد التشغيل). لتجربة MIDI سلسة على الكمبيوتر ننصح بـ Chrome أو Edge أو Brave، أو تطبيق Lauscher.",
     nl: "Opmerking voor Firefox: Firefox maakt Web MIDI helaas omslachtig (vereist een aparte toestemmings-add-on, geen MIDI in lokale bestanden en vaak geen plug & play na het opstarten). Voor probleemloze MIDI op de computer raden we Chrome, Edge of Brave aan – of de Lauscher-app.",
     sv: "Info för Firefox: Firefox gör Web MIDI krångligt (kräver ett behörighetstillägg, blockerar lokala filer och missar ofta keyboard som ansluts efter start). För smidig MIDI på datorn rekommenderar vi Chrome, Edge eller Brave – eller Lauscher-appen.",
+    da: "Bemærkning for Firefox: Firefox gør desværre Web MIDI besværlig (eget tilladelsestilføjelse, ingen MIDI i lokale filer, ofte ingen plug-and-play efter browserstart). For problemfri MIDI på datamaskinen anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     no: "Merknad for Firefox: Firefox gjør dessverre Web MIDI tungvint (eget tillatelsestillegg, ingen MIDI i lokale filer, ofte ingen plug-and-play etter nettleserstart). For problemfri MIDI på datamaskinen anbefaler vi Chrome, Edge eller Brave – eller Lauscher-appen.",
     el: "Σημείωση για τον Firefox: το Web MIDI είναι εκεί δύσχρηστο (θέλει πρόσθετο με άδεια ιστοτόπου, μπλοκάρει τοπικά αρχεία και συχνά δεν βλέπει keyboard που συνδέθηκαν μετά την εκκίνηση). Για εύκολο MIDI σε υπολογιστή προτείνουμε Chrome, Edge ή Brave, ή την εφαρμογή Lauscher."
   },
@@ -2698,6 +2888,7 @@ registerColocatedPhrases({
     tr: "Artık",
     ar: "زائد",
     sv: "Överstigande",
+    da: "Forstørret",
     no: "Forstørret",
     nl: "Overmatig",
     el: "Αυξημένη"

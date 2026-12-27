@@ -12,6 +12,7 @@ registerArticle({
     "es": "La escala que nunca termina",
     "it": "La scala che non finisce mai",
     "nl": "De toonladder die nooit ophoudt",
+    "da": "Skalaen som aldrig tager slut",
     "no": "Skalaen som aldri tar slutt",
     "pl": "Skala, która nigdy się nie kończy",
     "tr": "Hiç bitmeyen gam",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Escucha la escala de Shepard y descubre cómo tres voces forman una escalera sin fin.",
     "it": "Ascolta la scala di Shepard e scopri come tre voci creano una scala senza fine.",
     "nl": "Luister naar de Shepardtoonladder en ontdek hoe drie stemmen een eindeloze trap vormen.",
+    "da": "Hør Shepard-skalaen og opdag hvordan tre stemmer danner en endeløs trappe.",
     "no": "Hør Shepard-skalaen og oppdag hvordan tre stemmer danner en endeløs trapp.",
     "pl": "Posłuchaj skali Sheparda i odkryj, jak trzy głosy tworzą schody bez końca.",
     "tr": "Shepard gamını dinle ve üç sesin nasıl sonsuz bir merdiven oluşturduğunu keşfet.",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Ilusión auditiva",
     "it": "Illusione sonora",
     "nl": "Gehoorillusie",
+    "da": "Lydillusion",
     "no": "Lydillusjon",
     "pl": "Złudzenie słuchowe",
     "tr": "İşitsel yanılsama",
@@ -329,6 +332,52 @@ registerArticle({
         <h3>De volgende keer dat je muziek luistert</h3>
         <p>Let bij een lange stijgende lijn voor een refrein eens op de bas. Gaat die met de melodie mee omhoog, blijft hij op één toon of begint hij onderweg weer lager? Luister twee keer naar het fragment en volg telkens een andere stem.</p>
         <p>In de frequentietraining kun je met losse sinustonen oefenen om lage, middelhoge en hoge tonen te onderscheiden.</p>
+      </div>`,
+    da: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Lytteforsøg</span>
+        <h2>Hvor højt går skalaen?</h2>
+        <p class="article-lead">Lauschebär har bygd en trappe af toner. Luk øjnene og flyt hånden lidt for hvert trin. Hvor er hånden når den sidste tone dør ud?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Lydtrappen</span><span class="demo-action">Afspil</span></button>
+        <p>Hvor meget højere høres den sidste tone ud end den første? Prøv at anslå afstanden. Et lille trin, en oktav eller måske flere?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Kun starten og slutningen</span><span class="demo-action">Afspil</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Hvor langt kom du?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Du er tilbage der du startet. Efter tolv halvtoner hører du præcis samme klang som i starten. I dette eksemplet gik du tre runder. Hvis hånden di nu er højt i været, har illusionen virket.</p>
+          </div>
+        </details>
+
+        <h3>Hvem tager over?</h3>
+        <p>Se for dig tre personer som synger samme melodi. Den første synger dybt, den anden en oktav højere og den tredje enda en oktav over. Alle tre går opad sammen, en halvtone om gangen.</p>
+        <p>Den højeste stemme bliver stadig svagere. Samtidig hører du en svag stemme nedenfra stadig tydeligere. Sådan kan du følge stigningen selv om klangen som helhed holder sig i samme register. Denne illusionen kaldes <strong>Shepard-skalaen</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Lyt til de tre lagene</h3>
+          <p>Lauschebär bruger rene sinustoner. Hver søjle står for én klang i runden. Højden viser hvor stærkt dette laget er i mixet. Begynd øverst.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Øverst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Afspil</span></button>
+          <p>Tonerne stiger og forsvinder næsten uden at du mærker det. Når slutter du at høre dem?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Nederst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Afspil</span></button>
+          <p>Her begynder det i stilhed. Hører du hvordan de dybe toner gradvis træder frem?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Midten</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Afspil</span></button>
+          <p>Denne stemme er stærkest halvvejs. Den binder sammen de to andre.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Én runde sammen</span><span class="demo-action">Afspil</span></button>
+          <p>Til sidst har den nederste stemme samme tonehøjde og styrke som den midterste havde i starten. Den midterste har taget pladsen til den øverste. Nu kan næste runde begynde.</p>
+        </div>
+
+        <h3>Går det an at gå ned også?</h3>
+        <p>Gå den anden vejen i trappen. I hvilken ende må en stemme nu blive svagere for at vi skal kunne fortsette nedad?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Ned trappen</span><span class="demo-action">Afspil</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tjek retningen</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Denne gang forsvinder den nederste stemme. En ny kommer ind øverst. Hvis du hører skiftet, kan du prøve at lytte kun til afstanden mellem to påfølgende klange næste gang.</p>
+          </div>
+        </details>
+
+        <h3>Næste gang du hører på musik</h3>
+        <p>Lyt til bassen næste gang du hører en lang stigning før et omkvæd. Går den op med melodien, holder den samme tone, eller begynder den igen længere nede undervejs? Hør partiet to gange og følg en ny stemme andre gang.</p>
+        <p>I frekvenstræningen kan du øve med enkeltstående sinustoner på at skille mellem dybe, mellemlyse og lyse toner.</p>
       </div>`,
     no: `
       <div class="article-body shepard">

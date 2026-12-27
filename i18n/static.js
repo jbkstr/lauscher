@@ -17,6 +17,7 @@ registerColocatedStatic({
     ar: "Lauscher • استمع بتركيز أكبر.",
     nl: "Lauscher • Luister iets aandachtiger.",
     sv: "Lauscher • Lyssna lite noggrannare.",
+    da: "Lauscher • Lyt lidt nærmere.",
     no: "Lauscher • Lytt litt nøyere.",
     el: "Lauscher • Άκου λίγο πιο προσεκτικά."
   },
@@ -33,6 +34,7 @@ registerColocatedStatic({
     ar: "استمع بتركيز أكبر.",
     nl: "Luister iets aandachtiger.",
     sv: "Lyssna lite noggrannare.",
+    da: "Lyt lidt nærmere.",
     no: "Lytt litt nøyere.",
     el: "Άκου λίγο πιο προσεκτικά."
   },
@@ -49,6 +51,7 @@ registerColocatedStatic({
     ar: "الخطوة {n} من {total}",
     nl: "Stap {n} van {total}",
     sv: "Steg {n} av {total}",
+    da: "Trin {n} af {total}",
     no: "Steg {n} av {total}",
     el: "Βήμα {n} από {total}"
   },
@@ -65,6 +68,7 @@ registerColocatedStatic({
     ar: "→ رجوع",
     nl: "← Terug",
     sv: "←\u00a0Tillbaka",
+    da: "← Tilbage",
     no: "← Tilbake",
     el: "←\u00a0Πίσω"
   },
@@ -81,6 +85,7 @@ registerColocatedStatic({
     ar: "التالي ←",
     nl: "Volgende →",
     sv: "Nästa\u00a0→",
+    da: "Næste →",
     no: "Neste →",
     el: "Επόμενο\u00a0→"
   },
@@ -97,6 +102,7 @@ registerColocatedStatic({
     ar: "تشغيل التمرين التالي تلقائيًا؟",
     nl: "Doorgaan na goed antwoord?",
     sv: "Vidare efter rätt svar?",
+    da: "Fortsæt efter et rigtigt svar?",
     no: "Videre etter riktig løsning?",
     el: "Αυτόματα στην επόμενη ερώτηση;"
   },
@@ -113,6 +119,7 @@ registerColocatedStatic({
     ar: "اختر ما إذا كان التمرين التالي سيبدأ تلقائيًا فور الإجابة الصحيحة.",
     nl: "Bepaal of de volgende opdracht automatisch wordt afgespeeld na een goed antwoord.",
     sv: "Välj om nästa uppgift ska spelas automatiskt efter ett rätt svar.",
+    da: "Vælg, om den næste opgave skal begynde automatisk, når du svarer rigtigt.",
     no: "Velg om neste oppgave skal spilles av automatisk etter et riktig svar.",
     el: "Διάλεξε αν η επόμενη άσκηση θα παίζει αυτόματα μετά από σωστή απάντηση."
   },
@@ -129,6 +136,7 @@ registerColocatedStatic({
     ar: "تشغيل تلقائي للتالي (موصى به)",
     nl: "Automatisch doorspelen (Aanbevolen)",
     sv: "Fortsätt automatiskt (rekommenderas)",
+    da: "Afspil næste opgave automatisk (anbefalet)",
     no: "Spill av neste automatisk (anbefalt)",
     el: "Αυτόματα στο επόμενο (προτείνεται)"
   },
@@ -145,6 +153,7 @@ registerColocatedStatic({
     ar: "يبدأ التمرين التالي فورًا بعد الحل الصحيح لتجربة تدرّب سلسة ومتواصلة.",
     nl: "Start na een goed antwoord meteen de volgende opdracht voor een vloeiend oefentempo.",
     sv: "Startar nästa uppgift direkt efter lösningen så att övningen flyter på.",
+    da: "Du hører den næste opgave, så snart du har svaret rigtigt.",
     no: "Starter neste oppgave umiddelbart etter et riktig svar for jevn flyt.",
     el: "Μετά τη λύση ξεκινά αμέσως η επόμενη ερώτηση, για άνετη εξάσκηση χωρίς διακοπές."
   },
@@ -161,6 +170,7 @@ registerColocatedStatic({
     ar: "تشغيل يدوي",
     nl: "Handmatig afspelen",
     sv: "Spela manuellt",
+    da: "Manuel afspilning",
     no: "Manuell avspilling",
     el: "Χειροκίνητη αναπαραγωγή"
   },
@@ -177,6 +187,7 @@ registerColocatedStatic({
     ar: "ينتظر بعد كل حل حتى تضغط بنفسك على زر التشغيل للتمرين التالي.",
     nl: "Wacht na elke oplossing tot je zelf bewust de volgende oefening afspeelt.",
     sv: "Väntar efter varje lösning tills du själv trycker på Spela för nästa uppgift.",
+    da: "Du bestemmer selv, hvornår den næste opgave begynder.",
     no: "Venter etter hver løsning til du selv spiller av neste tone.",
     el: "Μετά από κάθε λύση περιμένει, μέχρι να πατήσεις εσύ αναπαραγωγή για την επόμενη άσκηση."
   },
@@ -193,6 +204,7 @@ registerColocatedStatic({
     ar: "ملفك الموسيقي",
     nl: "Jouw muzikantenprofiel",
     sv: "Din musikerprofil",
+    da: "Din musikerprofil",
     no: "Din musikerprofil",
     el: "Το μουσικό σου προφίλ"
   },
@@ -209,6 +221,7 @@ registerColocatedStatic({
     ar: "بأي اسم تودّ أن يرحّب بك Lauscher، وما الآلات التي تعزفها؟",
     nl: "Hoe mag Lauscher je begroeten en welke instrumenten bespeel je?",
     sv: "Vad ska Lauscher kalla dig, och vilka instrument spelar du?",
+    da: "Hvad skal Lauscher kalde dig, og hvilke instrumenter spiller du?",
     no: "Hva kan Lauscher hilse deg som, og hvilke instrumenter spiller du?",
     el: "Πώς να σε χαιρετά ο Lauscher και ποια όργανα παίζεις;"
   },
@@ -225,6 +238,7 @@ registerColocatedStatic({
     ar: "هل استخدمت Lauscher من قبل؟",
     nl: "Al eerder met Lauscher geoefend?",
     sv: "Har du använt Lauscher förut?",
+    da: "Har du øvet med Lauscher før?",
     no: "Har du øvd med Lauscher før?",
     el: "Έχεις χρησιμοποιήσει ξανά τον Lauscher;"
   },
@@ -241,6 +255,7 @@ registerColocatedStatic({
     ar: "حمّل نسختك الاحتياطية – يعود اسمك وتقدّمك والاختبارات والإنجازات فورًا.",
     nl: "Laad je back-up – je naam, oefenvoortgang, examens en mijlpalen staan meteen weer klaar.",
     sv: "Läs in din säkerhetskopia, så är ditt namn, dina framsteg, prov och milstolpar tillbaka direkt.",
+    da: "Indlæs din sikkerhedskopi for at få dit navn, dine fremskridt, prøver og milepæle tilbage.",
     no: "Last inn sikkerhetskopien din – navn, øvingsstatus, prøver og milepæler er tilbake med én gang.",
     el: "Φόρτωσε το αντίγραφό σου – όνομα, πρόοδος, εξετάσεις και ορόσημα επιστρέφουν αμέσως."
   },
@@ -257,6 +272,7 @@ registerColocatedStatic({
     ar: "تحميل النسخة",
     nl: "Back-up laden",
     sv: "Läs in säkerhetskopia",
+    da: "Indlæs sikkerhedskopi",
     no: "Last inn sikkerhetskopi",
     el: "Φόρτωση αντιγράφου"
   },
@@ -273,6 +289,7 @@ registerColocatedStatic({
     ar: "كيف تودّ أن تبدأ؟",
     nl: "Hoe wil je beginnen?",
     sv: "Hur vill du börja?",
+    da: "Hvordan vil du begynde?",
     no: "Hvordan vil du begynne?",
     el: "Πώς θέλεις να ξεκινήσεις;"
   },
@@ -289,6 +306,7 @@ registerColocatedStatic({
     ar: "هذه الخطوة اختيارية. يمكنك تغيير اختيارك لاحقًا.",
     nl: "Deze keuze is optioneel. Je kunt dit later wijzigen.",
     sv: "Det här är valfritt. Du kan ändra det senare.",
+    da: "Du vælger selv og kan altid ændre dit valg.",
     no: "Valget er frivillig. Du kan endre det senere.",
     el: "Είναι προαιρετικό. Μπορείς να το αλλάξεις αργότερα."
   },
@@ -305,6 +323,7 @@ registerColocatedStatic({
     ar: "ما زلت في البداية",
     nl: "Ik begin net",
     sv: "Jag har precis börjat",
+    da: "Jeg er lige begyndt",
     no: "Jeg har nettopp begynt",
     el: "Μόλις ξεκινώ"
   },
@@ -321,6 +340,7 @@ registerColocatedStatic({
     ar: "جولة قصيرة للمبتدئين ومسارات تعلّم سهلة",
     nl: "Korte Beginnerstour en makkelijke leerpaden",
     sv: "En kort nybörjartur och lätta lärstigar",
+    da: "En kort introduktion og enkle læringsforløb",
     no: "Kort nybegynner-omvisning og enkle læringsstier",
     el: "Μια σύντομη περιήγηση για αρχάριους και εύκολα μονοπάτια μάθησης"
   },
@@ -337,6 +357,7 @@ registerColocatedStatic({
     ar: "أعرف ما أريد التدرّب عليه",
     nl: "Ik weet wat ik wil oefenen",
     sv: "Jag vet vad jag vill öva på",
+    da: "Jeg ved, hvad jeg vil øve",
     no: "Jeg vet hva jeg vil øve på",
     el: "Ξέρω τι θέλω να εξασκήσω"
   },
@@ -353,6 +374,7 @@ registerColocatedStatic({
     ar: "تركيزك الخاص ومسارات تعلّم مناسبة",
     nl: "Eigen focus en bijpassende leerpaden",
     sv: "Eget fokus och passande lärstigar",
+    da: "Vælg dit fokus, og find et læringsforløb, der passer til dig",
     no: "Eget fokus og passende læringsstier",
     el: "Η δική σου εστίαση και μονοπάτια μάθησης που ταιριάζουν"
   },
@@ -369,6 +391,7 @@ registerColocatedStatic({
     ar: "تركيزك التعليمي",
     nl: "Jouw leerfocus",
     sv: "Ditt fokusområde",
+    da: "Dit fokus",
     no: "Ditt læringsfokus",
     el: "Η εστίασή σου"
   },
@@ -385,6 +408,7 @@ registerColocatedStatic({
     ar: "ما الذي تودّ التركيز عليه أولًا؟",
     nl: "Waar wil je je eerst op richten?",
     sv: "Vad vill du fokusera på först?",
+    da: "Hvad vil du koncentrere dig om først?",
     no: "Hva vil du konsentrere deg om først?",
     el: "Σε τι θέλεις να δώσεις πρώτα προτεραιότητα;"
   },
@@ -401,6 +425,7 @@ registerColocatedStatic({
     ar: "هدف محدّد؟ (اختياري)",
     nl: "Een specifiek doel? (optioneel)",
     sv: "Ett konkret mål? (valfritt)",
+    da: "Et konkret mål? (valgfrit)",
     no: "Et konkret mål? (valgfritt)",
     el: "Συγκεκριμένος στόχος; (προαιρετικά)"
   },
@@ -417,6 +442,7 @@ registerColocatedStatic({
     ar: "يقودك مسار التعلّم إلى هناك على مراحل. ستجده لاحقًا في الصفحة الرئيسية ويمكنك تغييره في أي وقت.",
     nl: "Een leerpad leidt je in etappes naar je doel. Je vindt het later op de Startpagina en kunt altijd wisselen.",
     sv: "En lärstig tar dig dit i etapper. Du hittar den på startsidan sedan och kan byta när som helst.",
+    da: "Et læringsforløb fører dig frem mod dit mål, trin for trin. Du finder det på forsiden og kan altid skifte til et andet.",
     no: "En læringssti leder deg dit i etapper. Du finner den senere på startsiden og kan bytte når som helst.",
     el: "Ένα μονοπάτι μάθησης σε οδηγεί εκεί σταδιακά. Θα το βρεις αργότερα στην αρχική και μπορείς να το αλλάξεις όποτε θέλεις."
   },
@@ -433,6 +459,7 @@ registerColocatedStatic({
     ar: "تخطّي الجولة",
     nl: "Tour overslaan",
     sv: "Hoppa över turen",
+    da: "Spring introduktionen over",
     no: "Hopp over omvisningen",
     el: "Παράλειψη περιήγησης"
   },
@@ -449,6 +476,7 @@ registerColocatedStatic({
     ar: "جولة المبتدئين • 1 / 3",
     nl: "Beginnerstour • 1 / 3",
     sv: "Nybörjartur • 1 / 3",
+    da: "Introduktion • 1 / 3",
     no: "Nybegynner-omvisning • 1 / 3",
     el: "Περιήγηση για αρχάριους • 1 / 3"
   },
@@ -465,6 +493,7 @@ registerColocatedStatic({
     ar: "لبِنات الموسيقى الأساسية — بشرح مبسّط",
     nl: "De bouwstenen van muziek – eenvoudig uitgelegd",
     sv: "Musikens byggstenar – enkelt förklarade",
+    da: "Musikkens byggesten",
     no: "Musikkens byggesteiner – enkelt forklart",
     el: "Τα δομικά στοιχεία της μουσικής, απλά"
   },
@@ -481,6 +510,7 @@ registerColocatedStatic({
     ar: "المصطلحات التي يراها الموسيقيون بديهية تختصر في أربع أفكار بسيطة:",
     nl: "Wat voor muzikanten vanzelfsprekend klinkt, bestaat uit vier eenvoudige basisideeën:",
     sv: "Begrepp som musiker tar för givna bygger på fyra enkla idéer:",
+    da: "Når du lytter til musik, kan du begynde med at lægge mærke til fire ting.",
     no: "Det som virker selvfølgelig for musikere, består av fire enkle grunnideer:",
     el: "Όροι που οι μουσικοί θεωρούν αυτονόητους βασίζονται σε τέσσερις απλές ιδέες:"
   },
@@ -497,6 +527,7 @@ registerColocatedStatic({
     ar: "المسافات الموسيقية (الأبعاد بين النغمات)",
     nl: "Intervallen (Toonafstanden)",
     sv: "Intervall (avstånd mellan toner)",
+    da: "Intervaller (toneafstande)",
     no: "Intervaller (toneavstander)",
     el: "Διαστήματα (αποστάσεις ανάμεσα σε νότες)"
   },
@@ -513,6 +544,7 @@ registerColocatedStatic({
     ar: "المسافة هي ببساطة البُعد بين نغمتين — مثل درجتين على سلّم. النغمات المتقاربة تبدو كخطوة صغيرة، والمتباعدة كقفزة واسعة. وكل لحن يُبنى من هذه الخطوات والقفزات.",
     nl: "Een interval is simpelweg de afstand tussen twee tonen — zoals treden van een trap. Liggen ze dicht bij elkaar, dan klinkt het als een kleine stap; liggen ze ver uit elkaar, als een grote sprong. Uit zulke stappen en sprongen ontstaat elke melodie.",
     sv: "Ett intervall är helt enkelt avståndet mellan två toner – som trappsteg. Toner nära varandra låter som ett litet steg, toner långt ifrån varandra som ett stort språng. Alla melodier byggs av sådana steg och språng.",
+    da: "Et interval er afstanden mellem to toner. Syng den første tone, og lyt til den næste. Er den tæt på, som et lille skridt, eller skal du tage et stort spring?",
     no: "Et intervall er rett og slett avstanden mellom to toner – som trinn i en trapp. Ligger de nær hverandre, høres det ut som et lite steg; ligger de langt fra hverandre, som et stort sprang. Alle melodier bygges av slike steg og sprang.",
     el: "Διάστημα είναι απλώς η απόσταση ανάμεσα σε δύο νότες, όπως τα σκαλοπάτια μιας σκάλας. Οι κοντινές νότες ακούγονται σαν μικρό βήμα, οι μακρινές σαν μεγάλο πήδημα. Κάθε μελωδία χτίζεται από τέτοια βήματα και πηδήματα."
   },
@@ -529,6 +561,7 @@ registerColocatedStatic({
     ar: "التآلفات (نغمات تُعزف معًا)",
     nl: "Akkoorden (Samenklanken)",
     sv: "Ackord (samklanger)",
+    da: "Akkorder (samklange)",
     no: "Akkorder (samklanger)",
     el: "Συγχορδίες (νότες που ηχούν μαζί)"
   },
@@ -545,6 +578,7 @@ registerColocatedStatic({
     ar: "عندما ترنّ ثلاث نغمات أو أكثر في الوقت نفسه، تشكّل تآلفًا. وأهم لونين هما الكبير (مشرق ومفتوح غالبًا) والصغير (ناعم ودافئ وتأمّلي غالبًا).",
     nl: "Wanneer drie of meer tonen tegelijk klinken, noem je dat een akkoord. De twee belangrijkste klankkleuren zijn majeur (klinkt vaak helder, open, stralend) en mineur (klinkt vaak zacht, peinzend, warm).",
     sv: "När tre eller fler toner klingar samtidigt bildar de ett ackord. De två viktigaste färgerna är dur (ofta ljus, öppen, solig) och moll (ofta mjuk, eftertänksam, varm).",
+    da: "Når flere toner klinger sammen, kan de danne en akkord. Lyt til en durtreklang og en moltreklang med samme grundtone. Kun den midterste tone flytter sig, men hele klangen ændrer sig.",
     no: "Når tre eller flere toner klinger samtidig, kalles det en akkord. De to viktigste klangfargene er dur (virker ofte lys, åpen, strålende) og moll (virker ofte myk, ettertenksom, varm).",
     el: "Όταν τρεις ή περισσότερες νότες ηχούν ταυτόχρονα, σχηματίζουν μια συγχορδία. Τα δύο σημαντικότερα χρώματα είναι η μείζονα (συχνά φωτεινή, ανοιχτή, ηλιόλουστη) και η ελάσσονα (συχνά απαλή, στοχαστική, ζεστή)."
   },
@@ -561,6 +595,7 @@ registerColocatedStatic({
     ar: "القفلات الموسيقية (إشارات الهارموني)",
     nl: "Cadensen (Harmonische wegwijzers)",
     sv: "Kadenser (harmoniska vägvisare)",
+    da: "Kadencer (musikalske afslutninger)",
     no: "Kadenser (harmoniske veivisere)",
     el: "Πτώσεις (αρμονικοί δείκτες πορείας)"
   },
@@ -577,6 +612,7 @@ registerColocatedStatic({
     ar: "القفلة هي تتابع قصير من التآلفات — مثل علامات الترقيم في القصة. بعض التآلفات تبني التوتر (كعلامة الاستفهام)، وأخرى تحلّ بهدوء عائدةً إلى درجة القرار (كالنقطة في نهاية الجملة).",
     nl: "Een cadens is een korte reeks akkoorden — zoals leestekens in een verhaal. Sommige akkoorden bouwen spanning op (zoals een vraagteken), andere brengen je weer rustig thuis naar de grondtoon (zoals een punt aan het eind van een zin).",
     sv: "En kadens är en kort följd av ackord – som skiljetecken i en berättelse. Vissa ackord bygger upp spänning (som ett frågetecken), andra löser upp sig lugnt hem till tonikan (som en punkt i slutet av meningen).",
+    da: "En kadence er en række akkorder, der kan få en frase til at lyde afsluttet eller åben. Lyt til den sidste akkord. Føles den som et punktum, eller venter du på mere?",
     no: "En kadens er en kort rekke av akkorder – som tegnsetting i en fortelling. Noen akkorder bygger opp spenning (som et spørsmålstegn), mens andre leder rolig hjem igjen til grunntonen (som et punktum på slutten av en setning).",
     el: "Πτώση είναι μια σύντομη σειρά συγχορδιών, σαν τα σημεία στίξης σε μια ιστορία. Μερικές συγχορδίες δημιουργούν ένταση (σαν ερωτηματικό), άλλες επιστρέφουν ήρεμα στην τονική (σαν τελεία στο τέλος μιας πρότασης)."
   },
@@ -593,6 +629,7 @@ registerColocatedStatic({
     ar: "السلالم والصولفيج والإيقاع",
     nl: "Toonladders, solfège & ritme",
     sv: "Skalor, solfège och rytm",
+    da: "Skalaer, solfège og rytme",
     no: "Skalaer, solfège og rytme",
     el: "Κλίμακες, σολφέζ και ρυθμός"
   },
@@ -609,6 +646,7 @@ registerColocatedStatic({
     ar: "السلم هو مجموعة النغمات التي تستخدمها المقطوعة. والصولفيج (Do–Re–Mi) يمنح كل درجة اسمًا مألوفًا في أذنك، بينما يمنح الإيقاع النبض الثابت الذي تتفاعل معه.",
     nl: "Een toonladder is de voorraad noten die een lied gebruikt. Met solfège (Do–Re–Mi) krijgt elke trap een vertrouwde roepnaam in je oor, en het ritme geeft de muziek haar puls waarop je vanzelf meetikt.",
     sv: "En skala är det tonförråd som en låt använder. Solfège (Do–Re–Mi) ger varje skalsteg ett välbekant namn i örat, och rytmen ger den stadiga puls som du stampar takten till.",
+    da: "En skala er en række toner i en bestemt rækkefølge. Med solfège synger du trinnene på stavelser som Do, Re og Mi. Prøv at holde pulsen med foden, mens du synger en rytme med korte og lange toner.",
     no: "En skala er toneforrådet til en sang. Med solfège (Do–Re–Mi) får hvert skalatrinn et fast kallenavn i øret, og rytmen gir musikken sin puls som man automatisk vipper med foten til.",
     el: "Κλίμακα είναι το απόθεμα από νότες που χρησιμοποιεί ένα τραγούδι. Το σολφέζ (Do–Re–Mi) δίνει σε κάθε βαθμίδα ένα οικείο όνομα στο αυτί σου, ενώ ο ρυθμός δίνει τον σταθερό παλμό που χτυπάς με το πόδι."
   },
@@ -625,6 +663,7 @@ registerColocatedStatic({
     ar: "جولة المبتدئين • 2 / 3",
     nl: "Beginnerstour • 2 / 3",
     sv: "Nybörjartur • 2 / 3",
+    da: "Introduktion • 2 / 3",
     no: "Nybegynner-omvisning • 2 / 3",
     el: "Περιήγηση για αρχάριους • 2 / 3"
   },
@@ -641,6 +680,7 @@ registerColocatedStatic({
     ar: "بماذا يُنصح أن تبدأ التدرّب؟",
     nl: "Wat is handig om als eerste te oefenen?",
     sv: "Vad är bra att öva först?",
+    da: "Hvad skal jeg øve først?",
     no: "Hva er lurt å øve på først?",
     el: "Τι έχει νόημα να εξασκήσεις πρώτα;"
   },
@@ -657,6 +697,7 @@ registerColocatedStatic({
     ar: "لا داعي لتجربة كل شيء دفعة واحدة. هذه الخطوات الثلاث الهادئة مثالية للبداية:",
     nl: "Je hoeft niet alles tegelijk uit te proberen. Met deze 3 rustige stappen maak je een ontspannen start:",
     sv: "Du behöver inte prova allt på en gång. De här 3 lugna stegen är en bra början:",
+    da: "Prøv disse tre trin i dit eget tempo.",
     no: "Du trenger ikke prøve alt på én gang. Med disse 3 stegene kommer du rolig i gang:",
     el: "Δεν χρειάζεται να τα δοκιμάσεις όλα μαζί. Αυτά τα 3 ήπια βήματα είναι η ιδανική αρχή:"
   },
@@ -673,6 +714,7 @@ registerColocatedStatic({
     ar: "1. المسافات (المستوى 1) و«استماع فقط»",
     nl: "1. Intervallen (Niveau 1) & ‘Alleen luisteren’",
     sv: "1. Intervall (nivå 1) och ”Bara lyssna”",
+    da: "1. Intervaller (niveau 1) og »Lyt kun«",
     no: "1. Intervaller (nivå 1) og «Bare lytt»",
     el: "1. Διαστήματα (Επίπεδο 1) και «Μόνο ακρόαση»"
   },
@@ -689,6 +731,7 @@ registerColocatedStatic({
     ar: "ابدأ بـ «المسافات • المستوى 1 (مبتدئ)»، حيث توجد مسافات قليلة وواضحة التمييز. نصيحة: فعّل أولًا «استماع فقط» فوق الإجابات لتتشبّع بالأصوات دون ضغط الأسئلة.",
     nl: "Begin met ‘Intervallen • Niveau 1 (Beginner)’. Daar zitten maar een paar goed te onderscheiden toonafstanden in. Tip: zet boven de antwoorden gerust eerst ‘Alleen luisteren’ aan om zonder toetsdruk naar de klanken te luisteren.",
     sv: "Börja med ”Intervall • Nivå 1 (Nybörjare)”, som bara använder några få tydliga tonavstånd. Tips: Slå först på ”Bara lyssna” ovanför svaren, så kan du ta in klangerna utan frågepress.",
+    da: "Begynd med »Intervaller« på niveau 1. Slå »Lyt kun« til, så du kan høre intervallerne uden at skulle svare. Prøv at nynne begge toner, og læg mærke til afstanden mellem dem.",
     no: "Start med «Intervaller • Nivå 1 (nybegynner)». Der finnes det bare noen få toneavstander som er lette å skille fra hverandre. Tips: Slå gjerne på «Bare lytt» over svarene først, så du kan ta inn klangene uten quiz-press.",
     el: "Ξεκίνα με «Διαστήματα • Επίπεδο 1 (Αρχάριοι)», που έχει λίγες, ευδιάκριτες αποστάσεις. Συμβουλή: ενεργοποίησε πρώτα τη «Μόνο ακρόαση» πάνω από τις απαντήσεις, για να απορροφήσεις τους ήχους χωρίς πίεση."
   },
@@ -705,6 +748,7 @@ registerColocatedStatic({
     ar: "2. التآلفات (الكبير مقابل الصغير) ونبض الإيقاع",
     nl: "2. Akkoorden (Majeur vs. mineur) & Ritmepuls",
     sv: "2. Ackord (dur eller moll) och rytmpuls",
+    da: "2. Dur, mol og puls",
     no: "2. Akkorder (dur vs. moll) og rytmepuls",
     el: "2. Συγχορδίες (μείζονα ή ελάσσονα) και ρυθμικός παλμός"
   },
@@ -721,6 +765,7 @@ registerColocatedStatic({
     ar: "في «المستوى التمهيدي: كبير أم صغير» ضمن التآلفات، اعتمد على إحساسك فقط: هل يبدو الصوت مشرقًا (كبير) أم ناعمًا وتأمّليًا (صغير)؟ وفي «الإيقاع» يمكنك أيضًا تقليد موازير بسيطة على لوحة النقر.",
     nl: "Bij het instapniveau ‘Majeur of mineur’ van de akkoorden telt alleen je onderbuikgevoel: klinkt het eerder helder (majeur) of zacht en peinzend (mineur)? Onder ‘Ritme’ kun je bovendien eenvoudige maten nakloppen op de tap-pad.",
     sv: "På ackordens startnivå ”Dur eller moll” kan du lita på magkänslan: låter det ljust (dur) eller mjukt och eftertänksamt (moll)? Under ”Rytm” kan du också trycka enkla takter på tryckplattan.",
+    da: "Prøv »Dur eller mol« under »Akkorder«. Lyt efter tertsen. I mol ligger den en halvtone lavere end i dur. Under »Rytme« kan du holde pulsen med foden og trykke rytmen på skærmen.",
     no: "I nybegynnernivået «Dur eller moll» under akkorder er det bare magefølelsen som teller: høres den lys (dur) eller myk og ettertenksom (moll) ut? Under «Rytme» kan du dessuten klappe enkle takter etter på tap-paden.",
     el: "Στο αρχικό επίπεδο συγχορδιών «Μείζονα ή ελάσσονα» εμπιστεύσου το ένστικτό σου: ακούγεται φωτεινή (μείζονα) ή απαλή και στοχαστική (ελάσσονα); Στον «Ρυθμό» μπορείς επίσης να χτυπήσεις απλά μέτρα στην επιφάνεια αφής."
   },
@@ -737,6 +782,7 @@ registerColocatedStatic({
     ar: "3. ألحان قصيرة (Do – Fa) و«المعرفة»",
     nl: "3. Korte melodieën (Do – Fa) & ‘Kennis’",
     sv: "3. Korta melodier (Do – Fa) och ”Kunskap”",
+    da: "3. Korte melodier (Do – Fa) og »Viden«",
     no: "3. Korte melodier (Do – Fa) og «Kunnskap»",
     el: "3. Σύντομες μελωδίες (Do – Fa) και «Γνώσεις»"
   },
@@ -753,6 +799,7 @@ registerColocatedStatic({
     ar: "في «الألحان»، يتيح لك «المستوى 1: Do – Fa» إعادة بناء جمل قصيرة من 4 نغمات فقط. ومتى ما صادفك مصطلح جديد، اضغط على أيقونة الكتاب («المعرفة») في الشريط السفلي — فهناك كل شيء مشروح مع أمثلة صوتية تفاعلية.",
     nl: "Onder ‘Melodieën’ bouw je op ‘Niveau 1: Do – Fa’ korte melodieën na van slechts 4 tonen. En wanneer een begrip nieuw voor je is, tik je onderaan in de balk op het boekicoon (‘Kennis’) — daar wordt alles uitgelegd met klinkende voorbeelden om aan te tikken.",
     sv: "Under ”Melodier” bygger du på ”Nivå 1: Do – Fa” korta fraser med bara 4 toner. När ett begrepp känns främmande trycker du på bokikonen (”Kunskap”) längst ner för interaktiva förklaringar med ljud.",
+    da: "Vælg niveau 1 under »Melodier«. Her bruger du kun fire toner, Do, Re, Mi og Fa. Syng melodien for dig selv, før du svarer. Tryk på bogikonet »Viden« for at finde forklaringer og lydeksempler.",
     no: "Under «Melodier» bygger du opp korte tonefølger av bare 4 toner på «Nivå 1: Do – Fa». Og når et begrep virker ukjent, trykker du på bokikonet nederst («Kunnskap») – der er alt forklart med lydeksempler du kan trykke på.",
     el: "Στις «Μελωδίες», το «Επίπεδο 1: Do – Fa» σου ζητά να ξαναχτίσεις σύντομες φράσεις με μόνο 4 νότες. Όταν ένας όρος σού είναι άγνωστος, πάτησε το εικονίδιο με το βιβλίο («Γνώσεις») στην κάτω γραμμή για διαδραστικές εξηγήσεις με ήχο."
   },
@@ -769,6 +816,7 @@ registerColocatedStatic({
     ar: "اختيار نقطة البداية الموصى بها (المسافات • المستوى 1)",
     nl: "Aanbevolen startpunt (Intervallen • Niveau 1) selecteren",
     sv: "Välj rekommenderad start (Intervall • Nivå 1)",
+    da: "Vælg det anbefalede udgangspunkt (Intervaller • Niveau 1)",
     no: "Velg anbefalt startpunkt (Intervaller • Nivå 1)",
     el: "Επιλογή προτεινόμενης αρχής (Διαστήματα • Επίπεδο 1)"
   },
@@ -785,6 +833,7 @@ registerColocatedStatic({
     ar: "✓ تم اختيار نقطة البداية الموصى بها (المسافات • المستوى 1)",
     nl: "✓ Aanbevolen startpunt (Intervallen • Niveau 1) geselecteerd",
     sv: "✓ Rekommenderad start (Intervall • Nivå 1) vald",
+    da: "✓ Intervaller • Niveau 1 er valgt",
     no: "✓ Anbefalt startpunkt (Intervaller • Nivå 1) valgt",
     el: "✓ Επιλέχθηκε η προτεινόμενη αρχή (Διαστήματα • Επίπεδο 1)"
   },
@@ -801,6 +850,7 @@ registerColocatedStatic({
     ar: "جولة المبتدئين • 3 / 3",
     nl: "Beginnerstour • 3 / 3",
     sv: "Nybörjartur • 3 / 3",
+    da: "Introduktion • 3 / 3",
     no: "Nybegynner-omvisning • 3 / 3",
     el: "Περιήγηση για αρχάριους • 3 / 3"
   },
@@ -817,6 +867,7 @@ registerColocatedStatic({
     ar: "لا تشعر بالارتباك في البداية!",
     nl: "Laat je in het begin niet overdonderen!",
     sv: "Låt dig inte överväldigas i början!",
+    da: "Tag én ting ad gangen",
     no: "Ikke la deg overvelde i starten!",
     el: "Μην αγχώνεσαι στην αρχή!"
   },
@@ -833,6 +884,7 @@ registerColocatedStatic({
     ar: "كلمة تشجيع صادقة قبل أن تسمع أول نغمة:",
     nl: "Een eerlijke tip voordat je je eerste noot afspeelt:",
     sv: "Några uppmuntrande ord innan du spelar din första ton:",
+    da: "Et par råd, før du spiller din første tone",
     no: "Et ærlig ord med oppmuntring før du spiller din første tone:",
     el: "Μια ειλικρινής ενθάρρυνση πριν παίξεις την πρώτη σου νότα:"
   },
@@ -849,6 +901,7 @@ registerColocatedStatic({
     ar: "من الطبيعي تمامًا أن تشعر بكثرة المعلومات في البداية",
     nl: "Het is heel normaal om je in het begin overweldigd te voelen",
     sv: "Det är helt normalt att känna sig överväldigad i början",
+    da: "Det er helt normalt, at der er meget nyt",
     no: "Det er helt normalt å føle seg overveldet i starten",
     el: "Είναι απολύτως φυσιολογικό να σου φαίνονται πολλά στην αρχή"
   },
@@ -865,6 +918,7 @@ registerColocatedStatic({
     ar: "مصطلحات مثل «خامسة» أو «قفلة موسيقية» أو «صولفيج» أو «مفتاح» قد تبدو كسيل كبير من المعلومات في اليوم الأول. إذا شعرت بالارتباك أو أخطأت كثيرًا في البداية، فهذا طبيعي جدًا — ولا يعني أبدًا أنك «غير موسيقي»!",
     nl: "Termen als ‘kwint’, ‘cadens’, ‘solfège’ of ‘muzieksleutel’ kunnen in het begin overweldigend overkomen. Als het eerst veel lijkt of als je vaak misgokt, is dat heel normaal — en het betekent nooit dat je ‘onmuzikaal’ bent!",
     sv: "Ord som ”kvint”, ”kadens”, ”solfège” eller ”klav” kan kännas som en jättevåg av information den första dagen. Om det känns mycket i början eller om du svarar fel ofta är det helt normalt – och det betyder aldrig att du är ”omusikalisk”!",
+    da: "Kvint, kadence, solfège og nøgler kan vente. Start med at høre forskel på to toner. Hvis du er i tvivl, kan du lytte igen, før du svarer.",
     no: "Begreper som «kvint», «kadens», «solfège» eller «notenøkkel» kan føles som en stor flom av informasjon i starten. Hvis du føler deg overveldet eller svarer feil ofte i begynnelsen, er det helt normalt – og betyr aldri at du er «umusikalsk»!",
     el: "Όροι όπως «πέμπτη», «πτώση», «σολφέζ» ή «κλειδί» μπορεί την πρώτη μέρα να μοιάζουν με τεράστιο κύμα πληροφοριών. Αν στην αρχή σου φαίνονται πολλά ή κάνεις πολλά λάθη, είναι απολύτως φυσιολογικό και δεν σημαίνει ποτέ ότι «δεν έχεις αυτί»!"
   },
@@ -881,6 +935,7 @@ registerColocatedStatic({
     ar: "السرّ هو الاستمرار بهدوء وفق وتيرتك الخاصة",
     nl: "Het geheim is simpelweg ontspannen op je eigen tempo doorgaan",
     sv: "Hemligheten är att hålla i det i din egen takt",
+    da: "Øv i dit eget tempo",
     no: "Hemmeligheten er å holde det gående i ditt eget tempo",
     el: "Το μυστικό είναι να συνεχίζεις με τον δικό σου ρυθμό"
   },
@@ -897,6 +952,7 @@ registerColocatedStatic({
     ar: "الأذن الموسيقية تنمو تمامًا مثل تعلّم لغة جديدة — عبر عادات صغيرة ومنتظمة. حتى 5 دقائق هادئة كل بضعة أيام تكفي. لا يوجد ضغط نقاط في Lauscher: كل إجابة خاطئة هي ببساطة مقارنة سمعية مجانية لأذنك.",
     nl: "Je muzikale gehoor groeit net als een taal door kleine, regelmatige gewoontes. Al 5 rustige minuten om de paar dagen zijn genoeg. In Lauscher is er geen puntendruk: elke foute gok is gewoon een gratis luistervergelijking voor je oor.",
     sv: "Ditt gehör växer precis som när du lär dig ett språk: med små, regelbundna steg. Redan 5 lugna minuter med några dagars mellanrum räcker. I Lauscher finns ingen poängpress. Varje fel svar är bara en gratis lyssningsjämförelse för ditt öra.",
+    da: "Dit gehør udvikler sig, når du lytter lidt ad gangen og vender tilbage til øvelserne. Fem minutter med et par dages mellemrum er en fin start. Du behøver ikke jagte point.",
     no: "Musikalsk gehør vokser som et språk gjennom små, jevne vaner. Selv 5 rolige minutter med noen dagers mellomrom er nok. I Lauscher er det null poengpress: hvert feilsvar er bare en gratis sammenligning for øret ditt.",
     el: "Το μουσικό αυτί αναπτύσσεται όπως μια ξένη γλώσσα: με μικρές, σταθερές συνήθειες. Αρκούν και 5 ήρεμα λεπτά κάθε λίγες μέρες. Στον Lauscher δεν υπάρχει πίεση για βαθμούς: κάθε λάθος είναι απλώς μια δωρεάν σύγκριση για το αυτί σου."
   },
@@ -913,6 +969,7 @@ registerColocatedStatic({
     ar: "خذ وقتك واستفد من أدوات المساعدة السمعية",
     nl: "Neem de tijd & gebruik alle luisterhulpen",
     sv: "Ta god tid på dig och använd hjälpmedlen",
+    da: "Brug lyttehjælpen, og hold pauser",
     no: "Ta deg god tid og bruk lyttehjelpen",
     el: "Πάρε τον χρόνο σου και χρησιμοποίησε τα βοηθήματα ακρόασης"
   },
@@ -929,6 +986,7 @@ registerColocatedStatic({
     ar: "أعد سماع «نغمة البداية» متى شئت، وبعد كل إجابة خاطئة قارن اختيارك بالحل. خذ استراحة متى شعرت بالتعب، وواصل بفضول — وسرعان ما ستندهش مما باتت أذنك تميّزه تلقائيًا!",
     nl: "Luister gerust nog eens naar de ‘Begintoon’ wanneer je wilt en vergelijk na een foute gok je keuze met de oplossing. Neem een pauze zodra je hoofd vol zit en blijf nieuwsgierig doorgaan — voor je het weet sta je versteld van wat je oor ineens vanzelf herkent!",
     sv: "Lyssna på starttonen så ofta du vill och jämför ditt val med lösningen efter ett fel svar. Ta en paus när huvudet känns fullt och fortsätt av nyfikenhet. Snart märker du hur mycket örat plötsligt känner igen av sig självt!",
+    da: "Lyt til udgangstonen igen, når du har brug for det. Hvis du svarer forkert, så sammenlign dit svar med løsningen. Hvor hører du forskellen? Hold en pause, når du bliver træt.",
     no: "Lytt til «utgangstonen» igjen når du vil, og sammenlign valget ditt med løsningen etter et feilsvar. Ta en pause når hodet føles fullt, og fortsett med nysgjerrighet – snart vil du bli overrasket over hva øret ditt plutselig kjenner igjen helt av seg selv!",
     el: "Άκου ξανά την «Αρχική νότα» όσες φορές θέλεις και μετά από λάθος σύγκρινε την επιλογή σου με τη λύση. Κάνε διάλειμμα όταν το κεφάλι σου γεμίσει και συνέχισε με περιέργεια. Σύντομα θα εκπλαγείς με όσα αναγνωρίζει ξαφνικά το αυτί σου!"
   },
@@ -945,6 +1003,7 @@ registerColocatedStatic({
     ar: "جديد تمامًا في الموسيقى؟ ابدأ جولة المبتدئين",
     nl: "Helemaal nieuw in de muziek? Start de Beginnerstour",
     sv: "Helt ny i musiken? Starta nybörjarturen",
+    da: "Helt ny i musik? Start introduktionen",
     no: "Helt ny i musikk? Start nybegynner-omvisningen",
     el: "Νέα αρχή στη μουσική; Ξεκίνα την περιήγηση"
   },
@@ -961,6 +1020,7 @@ registerColocatedStatic({
     ar: "مرحبًا! أهلًا بك في Lauscher.",
     nl: "Hallo! Leuk dat je er bent.",
     sv: "Hej! Vad kul att du är här.",
+    da: "Hej! Hvor er det godt at se dig.",
     no: "Hei! Så hyggelig at du er her.",
     el: "Γεια σου! Χαίρομαι που είσαι εδώ."
   },
@@ -977,6 +1037,7 @@ registerColocatedStatic({
     ar: "مرحبًا يا {name}! أهلًا بك في Lauscher.",
     nl: "Hallo, {name}! Leuk dat je er bent.",
     sv: "Hej, {name}! Vad kul att du är här.",
+    da: "Hej, {name}! Hvor er det godt at se dig.",
     no: "Hei, {name}! Så hyggelig at du er her.",
     el: "Γεια σου, {name}! Καλώς ήρθες στον Lauscher."
   },
@@ -993,6 +1054,7 @@ registerColocatedStatic({
     ar: "أنا Lauscher، ومتحمّس لاستكشاف تدريب الأذن وقراءة النوتة ونظريات الموسيقى معك. خذ وقتك واستمتع بالتعلّم!",
     nl: "Ik ben Lauscher en kijk ernaar uit om samen met jou te luisteren, noten te ontdekken en muziek te begrijpen. Veel plezier en succes met leren!",
     sv: "Jag heter Lauschebär och ser fram emot att upptäcka gehörsträning, notläsning och musikteori tillsammans med dig. Ta den tid du behöver och ha riktigt kul!",
+    da: "Jeg hedder Lauscher. Sammen skal vi lytte, læse noder og finde ud af, hvordan musikken hænger sammen. Tag dig god tid, og hav det sjovt!",
     no: "Jeg heter Lauscher og gleder meg til å øve hørelære, oppdage noter og forstå musikk sammen med deg. Ta deg god tid og ha det gøy med læringen!",
     el: "Είμαι ο Lauscher και χαίρομαι που θα ανακαλύψουμε μαζί την ακοή, τις νότες και τη θεωρία της μουσικής. Πάρε τον χρόνο σου και καλή διασκέδαση!"
   },
@@ -1009,6 +1071,7 @@ registerColocatedStatic({
     ar: "هيا نبدأ ←",
     nl: "Aan de slag →",
     sv: "Nu kör vi\u00a0→",
+    da: "Kom i gang →",
     no: "Kom i gang →",
     el: "Ξεκινάμε\u00a0→"
   },
@@ -1025,6 +1088,7 @@ registerColocatedStatic({
     ar: "جارٍ نقلك إلى الشاشة الرئيسية…",
     nl: "Je wordt zo naar de Startpagina doorgestuurd …",
     sv: "Vi går till startsidan…",
+    da: "Tager dig videre til forsiden …",
     no: "Tar deg videre til startsiden …",
     el: "Σε πάω στην αρχική…"
   },
@@ -1041,6 +1105,7 @@ registerColocatedStatic({
     ar: "الانتقال إلى المحتوى",
     nl: "Naar de inhoud",
     sv: "Till innehållet",
+    da: "Hop til indhold",
     no: "Hopp til innhold",
     el: "Μετάβαση στο περιεχόμενο"
   },
@@ -1057,6 +1122,7 @@ registerColocatedStatic({
     ar: "رجوع",
     nl: "Terug",
     sv: "Tillbaka",
+    da: "Tilbage",
     no: "Tilbake",
     el: "Πίσω"
   },
@@ -1073,6 +1139,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت الرئيسي",
     nl: "Mastervolume",
     sv: "Huvudvolym",
+    da: "Hovedlydstyrke",
     no: "Hovedvolum",
     el: "Γενική ένταση"
   },
@@ -1089,6 +1156,7 @@ registerColocatedStatic({
     ar: "كتم الصوت",
     nl: "Geluid dempen",
     sv: "Stäng av ljudet",
+    da: "Dæmp lyd",
     no: "Demp lyd",
     el: "Σίγαση ήχου"
   },
@@ -1105,6 +1173,7 @@ registerColocatedStatic({
     ar: "تشغيل الصوت",
     nl: "Geluid aanzetten",
     sv: "Slå på ljudet",
+    da: "Slå lyden til",
     no: "Slå på lyd",
     el: "Ενεργοποίηση ήχου"
   },
@@ -1121,6 +1190,7 @@ registerColocatedStatic({
     ar: "معلومات ومساعدة وقانوني",
     nl: "Info, hulp & juridisch",
     sv: "Info, hjälp och juridiskt",
+    da: "Info, hjælp og juridisk",
     no: "Info, hjelp og juridisk",
     el: "Πληροφορίες, βοήθεια και νομικά"
   },
@@ -1137,6 +1207,7 @@ registerColocatedStatic({
     ar: "معلومات ومساعدة وقانوني",
     nl: "Info, hulp & juridisch",
     sv: "Info, hjälp och juridiskt",
+    da: "Info, hjælp og juridisk",
     no: "Info, hjelp og juridisk",
     el: "Πληροφορίες, βοήθεια και νομικά"
   },
@@ -1153,6 +1224,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت",
     nl: "Volume",
     sv: "Volym",
+    da: "Lydstyrke",
     no: "Volum",
     el: "Ένταση"
   },
@@ -1169,6 +1241,7 @@ registerColocatedStatic({
     ar: "الإعدادات والصوت والمظهر",
     nl: "Instellingen, volume & thema",
     sv: "Inställningar, volym och tema",
+    da: "Indstillinger, lydstyrke og tema",
     no: "Innstillinger, volum og tema",
     el: "Ρυθμίσεις, ένταση και θέμα"
   },
@@ -1185,6 +1258,7 @@ registerColocatedStatic({
     ar: "الإعدادات",
     nl: "Instellingen",
     sv: "Inställningar",
+    da: "Indstillinger",
     no: "Innstillinger",
     el: "Ρυθμίσεις"
   },
@@ -1201,6 +1275,7 @@ registerColocatedStatic({
     ar: "مفعّل",
     nl: "Aan",
     sv: "På",
+    da: "Til",
     no: "På",
     el: "Ναι"
   },
@@ -1217,6 +1292,7 @@ registerColocatedStatic({
     ar: "مكتوم",
     nl: "Gedempt",
     sv: "Tyst",
+    da: "Dæmpet",
     no: "Dempet",
     el: "Σε σίγαση"
   },
@@ -1233,6 +1309,7 @@ registerColocatedStatic({
     ar: "اضغط لنصيحة جديدة",
     nl: "Tik voor een nieuwe gedachte",
     sv: "Tryck för en ny tanke",
+    da: "Tryk for en ny tanke",
     no: "Trykk for en ny tanke",
     el: "Πάτησε για μια νέα σκέψη"
   },
@@ -1249,6 +1326,7 @@ registerColocatedStatic({
     ar: "فكرة جديدة",
     nl: "Nieuwe gedachte",
     sv: "Ny tanke",
+    da: "Ny tanke",
     no: "Ny tanke",
     el: "Νέα σκέψη"
   },
@@ -1265,6 +1343,7 @@ registerColocatedStatic({
     ar: "▶ متابعة التدرّب",
     nl: "▶ Verder oefenen",
     sv: "▶\u00a0Fortsätt öva",
+    da: "▶ Fortsæt med at øve",
     no: "▶ Fortsett å øve",
     el: "▶\u00a0Συνέχεια"
   },
@@ -1281,6 +1360,7 @@ registerColocatedStatic({
     ar: "آخر تمرين",
     nl: "Verder met",
     sv: "Fortsätt med",
+    da: "Fortsæt med",
     no: "Fortsett med",
     el: "Συνέχισε με"
   },
@@ -1297,6 +1377,7 @@ registerColocatedStatic({
     ar: "نقطة انطلاقك",
     nl: "Jouw eerste stap",
     sv: "Din start",
+    da: "Din start",
     no: "Din start",
     el: "Το πρώτο σου βήμα"
   },
@@ -1313,6 +1394,7 @@ registerColocatedStatic({
     ar: "▶ ابدأ",
     nl: "▶ Aan de slag",
     sv: "▶\u00a0Kom igång",
+    da: "▶ Sæt i gang",
     no: "▶ Sett i gang",
     el: "▶\u00a0Πάμε"
   },
@@ -1329,6 +1411,7 @@ registerColocatedStatic({
     ar: "▶ ابدأ من هنا",
     nl: "▶ Begin hier",
     sv: "▶\u00a0Börja här",
+    da: "▶ Begynd her",
     no: "▶ Begynn her",
     el: "▶\u00a0Ξεκίνα εδώ"
   },
@@ -1345,6 +1428,7 @@ registerColocatedStatic({
     ar: "خلطة جديدة",
     nl: "Nieuwe mix",
     sv: "Ny mix",
+    da: "Nyt mix",
     no: "Ny miks",
     el: "Νέο μιξ"
   },
@@ -1361,6 +1445,7 @@ registerColocatedStatic({
     ar: "ادمج عدة تمارين في سلسلة تدريب واحدة",
     nl: "Meerdere oefeningen combineren tot een oefenreeks",
     sv: "Koppla ihop flera övningar till en övningskedja",
+    da: "Sæt flere øvelser sammen i en række",
     no: "Koble sammen flere øvelser til en øvelsesrekke",
     el: "Συνδύασε πολλές ασκήσεις σε μια σειρά εξάσκησης"
   },
@@ -1377,6 +1462,7 @@ registerColocatedStatic({
     ar: "خلطات التدريب",
     nl: "Oefenmixen",
     sv: "Övningsmixar",
+    da: "Øvningsmixer",
     no: "Øvingsmikser",
     el: "Μιξ εξάσκησης"
   },
@@ -1393,6 +1479,7 @@ registerColocatedStatic({
     ar: "التمارين المحفوظة",
     nl: "Bewaarde oefeningen",
     sv: "Sparade övningar",
+    da: "Gemte øvelser",
     no: "Lagrede øvelser",
     el: "Αποθηκευμένες ασκήσεις"
   },
@@ -1409,6 +1496,7 @@ registerColocatedStatic({
     ar: "سلسلة التمارين",
     nl: "Oefenreeks",
     sv: "Övningskedja",
+    da: "Øvelsesrække",
     no: "Øvelsesrekke",
     el: "Σειρά ασκήσεων"
   },
@@ -1425,6 +1513,7 @@ registerColocatedStatic({
     ar: "أضف من تمارينك المحفوظة",
     nl: "Toevoegen uit je bewaarde oefeningen",
     sv: "Lägg till från dina sparade övningar",
+    da: "Tilføj fra gemte øvelser",
     no: "Legg til fra lagrede øvelser",
     el: "Προσθήκη από τις αποθηκευμένες ασκήσεις"
   },
@@ -1441,6 +1530,7 @@ registerColocatedStatic({
     ar: "لا توجد تمارين محفوظة بعد. اضغط على أيقونة المشاركة أعلى يسار أي تمرين واختر «حفظ التمرين».",
     nl: "Nog geen oefeningen bewaard. Tik in een oefening rechtsboven op het deelpictogram en kies “Oefening bewaren”.",
     sv: "Inga sparade övningar än. Tryck på delningsikonen högst upp till höger i en övning och välj ”Spara övning”.",
+    da: "Ingen gemte øvelser endnu. Tryk på dele-symbolet øverst til højre i en øvelse og vælg »Gem øvelse«.",
     no: "Ingen lagrede øvelser ennå. Trykk på dele-symbolet øverst til høyre i en øvelse og velg «Lagre øvelse».",
     el: "Δεν υπάρχουν ακόμη αποθηκευμένες ασκήσεις. Πάτησε το εικονίδιο κοινοποίησης πάνω δεξιά σε μια άσκηση και διάλεξε «Αποθήκευση άσκησης»."
   },
@@ -1457,6 +1547,7 @@ registerColocatedStatic({
     ar: "اختر تمرينًا مباشرة من الدليل",
     nl: "Kies een oefening direct uit de catalogus",
     sv: "Välj en övning direkt ur katalogen",
+    da: "Vælg øvelse direkte fra kataloget",
     no: "Velg øvelse direkte fra katalogen",
     el: "Επιλογή άσκησης απευθείας από τον κατάλογο"
   },
@@ -1473,6 +1564,7 @@ registerColocatedStatic({
     ar: "+ إضافة إلى السلسلة",
     nl: "+ Toevoegen aan reeks",
     sv: "+ Lägg till i kedjan",
+    da: "+ Tilføj i rækken",
     no: "+ Legg til i rekken",
     el: "+ Προσθήκη στη σειρά"
   },
@@ -1489,6 +1581,7 @@ registerColocatedStatic({
     ar: "حفظ وبدء",
     nl: "Opslaan & starten",
     sv: "Spara och starta",
+    da: "Gem og start",
     no: "Lagre og start",
     el: "Αποθήκευση και έναρξη"
   },
@@ -1505,6 +1598,7 @@ registerColocatedStatic({
     ar: "حذف السمة",
     nl: "Thema verwijderen",
     sv: "Radera tema",
+    da: "Slet tema",
     no: "Slett tema",
     el: "Διαγραφή θέματος"
   },
@@ -1521,6 +1615,7 @@ registerColocatedStatic({
     ar: "إظهار البدء السريع في الشاشة الرئيسية",
     nl: "Snelstart op de startpagina tonen",
     sv: "Visa snabbstart på startsidan",
+    da: "Vis hurtigstart på forsiden",
     no: "Vis hurtigstart på startsiden",
     el: "Εμφάνιση γρήγορης έναρξης στην αρχική"
   },
@@ -1537,6 +1632,7 @@ registerColocatedStatic({
     ar: "بدء سريع",
     nl: "Snelstart",
     sv: "Snabbstart",
+    da: "Hurtigstart",
     no: "Hurtigstart",
     el: "Γρήγορη έναρξη"
   },
@@ -1553,6 +1649,7 @@ registerColocatedStatic({
     ar: "مصدر البدء السريع",
     nl: "Snelstartbron",
     sv: "Källa för snabbstart",
+    da: "Hurtigstart-kilde",
     no: "Hurtigstart-kilde",
     el: "Πηγή γρήγορης έναρξης"
   },
@@ -1569,6 +1666,7 @@ registerColocatedStatic({
     ar: "تلقائي",
     nl: "Automatisch",
     sv: "Automatiskt",
+    da: "Automatisk",
     no: "Automatisk",
     el: "Αυτόματα"
   },
@@ -1585,6 +1683,7 @@ registerColocatedStatic({
     ar: "خَلطاتي",
     nl: "Eigen mixen",
     sv: "Egna mixar",
+    da: "Egne mix",
     no: "Egne mikser",
     el: "Δικά σου μιξ"
   },
@@ -1601,6 +1700,7 @@ registerColocatedStatic({
     ar: "ابدأ تمرينًا عشوائيًا",
     nl: "Willekeurige oefening starten",
     sv: "Starta en slumpad övning",
+    da: "Start en tilfældig øvelse",
     no: "Start en tilfeldig øvelse",
     el: "Έναρξη τυχαίας άσκησης"
   },
@@ -1617,6 +1717,7 @@ registerColocatedStatic({
     ar: "عشوائي",
     nl: "Willekeurig",
     sv: "Slump",
+    da: "Tilfældig",
     no: "Tilfeldig",
     el: "Τυχαία"
   },
@@ -1633,6 +1734,7 @@ registerColocatedStatic({
     ar: "تدريب الأذن والموسيقى",
     nl: "Gehoortraining & muziek",
     sv: "Gehörsträning och musik",
+    da: "Hørelære og musik",
     no: "Hørelære og musikk",
     el: "Εξάσκηση της ακοής και μουσική"
   },
@@ -1649,6 +1751,7 @@ registerColocatedStatic({
     ar: "مجال تركيزك",
     nl: "Jouw focus",
     sv: "Ditt fokus",
+    da: "Dit fokus",
     no: "Ditt fokus",
     el: "Η εστίασή σου"
   },
@@ -1665,6 +1768,7 @@ registerColocatedStatic({
     ar: "الاستوديو والمكساج",
     nl: "Studio & mixen",
     sv: "Studio och mixning",
+    da: "Studio og mixning",
     no: "Studio og miksing",
     el: "Στούντιο και μίξη"
   },
@@ -1681,6 +1785,7 @@ registerColocatedStatic({
     ar: "المسافات الموسيقية",
     nl: "Intervallen",
     sv: "Intervall",
+    da: "Intervaller",
     no: "Intervaller",
     el: "Διαστήματα"
   },
@@ -1697,6 +1802,7 @@ registerColocatedStatic({
     ar: "صاعدة وهابطة وهارمونية",
     nl: "Stijgend, dalend & harmonisch",
     sv: "Uppåt, nedåt och harmoniskt",
+    da: "Opad, nedad og harmonisk",
     no: "Oppover, nedover og harmonisk",
     el: "Πάνω, κάτω και αρμονικά"
   },
@@ -1713,6 +1819,7 @@ registerColocatedStatic({
     ar: "التآلفات",
     nl: "Akkoorden",
     sv: "Ackord",
+    da: "Akkorder",
     no: "Akkorder",
     el: "Συγχορδίες"
   },
@@ -1729,6 +1836,7 @@ registerColocatedStatic({
     ar: "أربيجيو وتآلفات وانقلابات",
     nl: "Arpeggio's, blokakkoorden, omkeringen",
     sv: "Arpeggion, hela ackord, omvändningar",
+    da: "Arpeggioer, samklange, omvendinger",
     no: "Arpeggioer, samklanger, omvendinger",
     el: "Αρπισμοί, συνηχήσεις, αναστροφές"
   },
@@ -1745,6 +1853,7 @@ registerColocatedStatic({
     ar: "أربيجيو وتآلفات",
     nl: "Arpeggio's & blokakkoorden",
     sv: "Arpeggion och hela ackord",
+    da: "Arpeggioer og samklange",
     no: "Arpeggioer og samklanger",
     el: "Αρπισμοί και ταυτόχρονες συγχορδίες"
   },
@@ -1761,6 +1870,7 @@ registerColocatedStatic({
     ar: "القفلات الموسيقية",
     nl: "Cadensen",
     sv: "Kadenser",
+    da: "Kadencer",
     no: "Kadenser",
     el: "Πτώσεις"
   },
@@ -1777,6 +1887,7 @@ registerColocatedStatic({
     ar: "تتابعات التآلفات في سياقها",
     nl: "Akkoordprogressies in context",
     sv: "Ackordföljder i sammanhang",
+    da: "Akkordfølger i sammenhæng",
     no: "Akkordrekker i sammenheng",
     el: "Διαδοχές συγχορδιών σε πλαίσιο"
   },
@@ -1793,6 +1904,7 @@ registerColocatedStatic({
     ar: "الصولفيج",
     nl: "Solfège",
     sv: "Solfège",
+    da: "Solfège",
     no: "Solfège",
     el: "Σολφέζ"
   },
@@ -1809,6 +1921,7 @@ registerColocatedStatic({
     ar: "درجات Do–Re–Mi في المقام",
     nl: "Do, Re, Mi in een toonsoort",
     sv: "Do, re, mi i en tonart",
+    da: "Do, Re, Mi i en toneart",
     no: "Do, Re, Mi i en toneart",
     el: "Do, Re, Mi μέσα σε μια τονικότητα"
   },
@@ -1825,6 +1938,7 @@ registerColocatedStatic({
     ar: "السلالم والأنماط",
     nl: "Toonladders & modi",
     sv: "Skalor och modus",
+    da: "Skalaer og kirketonearter",
     no: "Skalaer og modi",
     el: "Κλίμακες και τρόποι"
   },
@@ -1841,6 +1955,7 @@ registerColocatedStatic({
     ar: "الأنماط الكنسية ونغماتها المميّزة",
     nl: "Kerktoonladders & karaktertonen",
     sv: "Kyrkotonarter och karaktärstoner",
+    da: "Kirketonearter og karaktertoner",
     no: "Kirketonearter og karaktertoner",
     el: "Τρόποι και χαρακτηριστικές νότες"
   },
@@ -1857,6 +1972,7 @@ registerColocatedStatic({
     ar: "الألحان",
     nl: "Melodieën",
     sv: "Melodier",
+    da: "Melodier",
     no: "Melodier",
     el: "Μελωδίες"
   },
@@ -1873,6 +1989,7 @@ registerColocatedStatic({
     ar: "ألحان قصيرة عن طريق السمع",
     nl: "Korte melodieën op gehoor",
     sv: "Korta melodier på gehör",
+    da: "Korte melodier på gehør",
     no: "Korte melodier på gehør",
     el: "Σύντομες μελωδίες με το αυτί"
   },
@@ -1889,6 +2006,7 @@ registerColocatedStatic({
     ar: "الإيقاع",
     nl: "Ritme",
     sv: "Rytm",
+    da: "Rytme",
     no: "Rytme",
     el: "Ρυθμός"
   },
@@ -1905,6 +2023,7 @@ registerColocatedStatic({
     ar: "الوزن والنبض وقيم النوتات",
     nl: "Maat, puls & nootwaarden",
     sv: "Takt, puls och notvärden",
+    da: "Takt, puls og nodeværdier",
     no: "Takt, puls og noteverdier",
     el: "Μέτρο, παλμός και αξίες"
   },
@@ -1921,6 +2040,7 @@ registerColocatedStatic({
     ar: "التدوين الموسيقي",
     nl: "Notatie",
     sv: "Notation",
+    da: "Notation",
     no: "Notasjon",
     el: "Σημειογραφία"
   },
@@ -1937,6 +2057,7 @@ registerColocatedStatic({
     ar: "قراءة النوتات والإملاء والتابلاتشر",
     nl: "Noten lezen, dictees & tabulatuur",
     sv: "Notläsning, diktat och tabulatur",
+    da: "Nodelæsning, diktat og tabulatur",
     no: "Notelesing, diktat og tabulatur",
     el: "Ανάγνωση, υπαγόρευση, ταμπλατούρα"
   },
@@ -1953,6 +2074,7 @@ registerColocatedStatic({
     ar: "مفتاحا صول وفا",
     nl: "Viool- & bassleutel",
     sv: "G-klav och basklav",
+    da: "G- og F-nøgle",
     no: "Fiolin- og bassnøkkel",
     el: "Κλειδί του σολ και του φα"
   },
@@ -1969,6 +2091,7 @@ registerColocatedStatic({
     ar: "الإنتاج الصوتي",
     nl: "Productie",
     sv: "Produktion",
+    da: "Produktion",
     no: "Produksjon",
     el: "Παραγωγή"
   },
@@ -1985,6 +2108,7 @@ registerColocatedStatic({
     ar: "تمييز الترددات وتعزيزات EQ والمجال الستيريو (البانوراما)",
     nl: "Frequenties, EQ in ruis & stereobeeld (panning) eruit horen",
     sv: "Hör frekvenser, EQ-höjningar och panorering i stereobilden",
+    da: "Lyt efter frekvenser, EQ i rosa støj og stereobillede (panorama)",
     no: "Hør ut frekvenser, EQ i rosa støy og stereobilde (panorama)",
     el: "Συχνότητες, ενισχύσεις EQ και πανόραμα στον χώρο"
   },
@@ -2001,6 +2125,7 @@ registerColocatedStatic({
     ar: "الصوت والكورال",
     nl: "Stem & koor",
     sv: "Röst och kör",
+    da: "Stemme og kor",
     no: "Stemme og kor",
     el: "Φωνή και χορωδία"
   },
@@ -2017,6 +2142,7 @@ registerColocatedStatic({
     ar: "الغناء",
     nl: "Zingen",
     sv: "Sång",
+    da: "Sang",
     no: "Sang",
     el: "Τραγούδι"
   },
@@ -2033,6 +2159,7 @@ registerColocatedStatic({
     ar: "التنفّس، تمارين الإحماء الصوتي، السلالم وتجانس الكورال",
     nl: "Adem, sirenes, inzingen, toonladders & koorklank",
     sv: "Andning, sirener, uppsjungning, skalor och körklang",
+    da: "Pust, sirener, opvarmning, skalaer og korklang",
     no: "Pust, sirener, oppvarming, skalaer og korklang",
     el: "Αναπνοή, σειρήνες, ζέσταμα, κλίμακες και χορωδιακό ηχόχρωμα"
   },
@@ -2049,6 +2176,7 @@ registerColocatedStatic({
     ar: "المترونوم",
     nl: "Metronoom",
     sv: "Metronom",
+    da: "Metronom",
     no: "Metronom",
     el: "Μετρονόμος"
   },
@@ -2065,6 +2193,7 @@ registerColocatedStatic({
     ar: "نقر السرعة، نبضات مخصّصة، تقسيمات وملفات محفوظة",
     nl: "Tap-tempo, maatsoorten, onderverdelingen & profielen",
     sv: "Tap tempo, egna slag, underdelningar och profiler",
+    da: "Tryk tempoet, slag, underdelinger og profiler",
     no: "Tap-tempo, slag, underdelinger og profiler",
     el: "Tap tempo, δικά σου μέτρα, υποδιαιρέσεις και προφίλ"
   },
@@ -2081,6 +2210,7 @@ registerColocatedStatic({
     ar: "الموالِف",
     nl: "Tuner",
     sv: "Stämapparat",
+    da: "Tuner",
     no: "Stemmeapparat",
     el: "Κουρδιστήρι"
   },
@@ -2097,6 +2227,7 @@ registerColocatedStatic({
     ar: "موالِف كروماتي وكشف مباشر لطبقة الصوت عبر الميكروفون",
     nl: "Stemapparaat & nauwkeurige toonhoogteweergave via microfoon",
     sv: "Kromatisk stämapparat och direkt tonhöjdsavkänning via mikrofon",
+    da: "Tuner og præcis tonehøjdevisning via mikrofon",
     no: "Stemmeapparat og presis tonehøydevisning via mikrofon",
     el: "Χρωματικό κουρδιστήρι και ζωντανή αναγνώριση ύψους από το μικρόφωνο"
   },
@@ -2113,6 +2244,7 @@ registerColocatedStatic({
     ar: "العزف الحر",
     nl: "Vrij spelen",
     sv: "Fritt spel",
+    da: "Frit spil",
     no: "Fritt spill",
     el: "Ελεύθερο παίξιμο"
   },
@@ -2129,6 +2261,7 @@ registerColocatedStatic({
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات بجميع آلات المازج",
     nl: "Vrij klavier & akkoordpads met alle mixerklanken",
     sv: "Fri klaviatur och ackordplattor med alla mixerinstrument",
+    da: "Frit klaviatur og akkordflader med alle mixerlyde",
     no: "Fritt klaviatur og akkordflater med alle mikserlyder",
     el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών με όλα τα όργανα του μίκτη"
   },
@@ -2145,6 +2278,7 @@ registerColocatedStatic({
     ar: "رقبة الجيتار",
     nl: "Toets",
     sv: "Greppbräda",
+    da: "Gribebræt",
     no: "Gripebrett",
     el: "Ταστιέρα"
   },
@@ -2161,6 +2295,7 @@ registerColocatedStatic({
     ar: "التآلفات والبحث العكسي والسلالم، وأيضًا على شكل تابلاتشر",
     nl: "Gitaarakkoorden, omgekeerd zoeken & toonladders, ook als tab",
     sv: "Gitarrackord, omvänd ackordsökning och skalor, även som tabb",
+    da: "Guitarakkorder, omvendt akkordsøgning og skalaer, også som tab",
     no: "Gitarakkorder, omvendt akkordsøk og skalaer, også som tab",
     el: "Συγχορδίες κιθάρας, αντίστροφη αναζήτηση και κλίμακες, και σε ταμπλατούρα"
   },
@@ -2177,6 +2312,7 @@ registerColocatedStatic({
     ar: "دائرة الخامسات",
     nl: "Kwintencirkel",
     sv: "Kvintcirkeln",
+    da: "Kvintcirklen",
     no: "Kvintsirkel",
     el: "Κύκλος των πεμπτών"
   },
@@ -2193,6 +2329,7 @@ registerColocatedStatic({
     ar: "عجلة المقامات التفاعلية، التآلفات، دليل المقام والانتقال",
     nl: "Interactief toonsoortwiel, akkoorden, voortekens & modulatie",
     sv: "Interaktivt tonartshjul, ackord, förtecken och modulation",
+    da: "Interaktivt toneartshjul, akkorder, fortegn og modulation",
     no: "Interaktivt toneartshjul, akkorder, fortegn og modulasjon",
     el: "Διαδραστικός τροχός τονικοτήτων, συγχορδίες, οπλισμοί και μετατροπία"
   },
@@ -2209,6 +2346,7 @@ registerColocatedStatic({
     ar: "مترجم الكابو",
     nl: "Capo-omzetter",
     sv: "Capoöversättare",
+    da: "Capoberegner",
     no: "Kapo-oversetter",
     el: "Μεταφραστής καποτάστου"
   },
@@ -2225,6 +2363,7 @@ registerColocatedStatic({
     ar: "تحويل فوري للمقام المسموع وموضع الكابو وأشكال التآلفات",
     nl: "Klinkende toonsoort, capopositie & akkoordgrepen direct omrekenen",
     sv: "Räkna direkt om mellan klingande tonart, capoband och ackordgrepp",
+    da: "Beregn klingende toneart, bånd og greb med capo",
     no: "Regn ut klingende toneart, kapobånd og grepformer direkte",
     el: "Άμεση μετατροπή τονικότητας, καποτάστου και σχημάτων συγχορδιών"
   },
@@ -2241,6 +2380,7 @@ registerColocatedStatic({
     ar: "البوردون والنغمة المرجعية",
     nl: "Bourdon & Stemtoon",
     sv: "Bordun och stämton",
+    da: "Bordun og stemmetone",
     no: "Bordun og stemmetone",
     el: "Ισοκράτης και τόνος αναφοράς"
   },
@@ -2257,6 +2397,7 @@ registerColocatedStatic({
     ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف",
     nl: "Aanhoudende grondtoon, reine kwint & A4-stemtoon om te oefenen",
     sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
+    da: "Vedvarende grundtone, ren kvint og kammertone til øvning",
     no: "Vedvarende grunntone, ren kvint og kammertone til øving",
     el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση"
   },
@@ -2273,6 +2414,7 @@ registerColocatedStatic({
     ar: "الآلات المحوِّلة للمقام",
     nl: "Transponerende instrumenten",
     sv: "Transponerande instrument",
+    da: "Transponerende instrumenter",
     no: "Transponerende instrumenter",
     el: "Μεταφερόμενα όργανα"
   },
@@ -2289,6 +2431,7 @@ registerColocatedStatic({
     ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol",
     nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
     sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
+    da: "Klingende og noteret toneart for B-, Es-, F-, A- og G-instrumenter",
     no: "Klingende og notert toneart for B-, Ess-, F-, A- og G-instrumenter",
     el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ"
   },
@@ -2305,6 +2448,7 @@ registerColocatedStatic({
     ar: "مرجع البيانو",
     nl: "Klavier",
     sv: "Klaviatur",
+    da: "Klaviatur",
     no: "Klaviatur",
     el: "Πλήκτρα πιάνου"
   },
@@ -2321,6 +2465,7 @@ registerColocatedStatic({
     ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
     nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
     sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
+    da: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøgning",
     no: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøk",
     el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση"
   },
@@ -2337,6 +2482,7 @@ registerColocatedStatic({
     ar: "التمرين والضبط",
     nl: "Oefenen & Stemmen",
     sv: "Öva och stämma",
+    da: "Øvning og stemning",
     no: "Øving og stemming",
     el: "Εξάσκηση και κούρδισμα"
   },
@@ -2353,6 +2499,7 @@ registerColocatedStatic({
     ar: "الآلات",
     nl: "Instrumenten",
     sv: "Instrument",
+    da: "Instrumenter",
     no: "Instrumenter",
     el: "Όργανα"
   },
@@ -2369,6 +2516,7 @@ registerColocatedStatic({
     ar: "النظرية والتحويل",
     nl: "Theorie & Omrekenen",
     sv: "Teori och omräkning",
+    da: "Teori og omregning",
     no: "Teori og omregning",
     el: "Θεωρία και μετατροπείς"
   },
@@ -2385,6 +2533,7 @@ registerColocatedStatic({
     ar: "جاهز",
     nl: "Klaar",
     sv: "Redo",
+    da: "Klar",
     no: "Klar",
     el: "Έτοιμο"
   },
@@ -2401,6 +2550,7 @@ registerColocatedStatic({
     ar: "قيد التشغيل",
     nl: "Speelt",
     sv: "Klingar",
+    da: "Klinger",
     no: "Klinger",
     el: "Ηχεί"
   },
@@ -2417,6 +2567,7 @@ registerColocatedStatic({
     ar: "▶ تشغيل البوردون",
     nl: "▶ Bourdon starten",
     sv: "▶\u00a0Starta bordun",
+    da: "▶ Start bordun",
     no: "▶ Start bordun",
     el: "▶\u00a0Έναρξη ισοκράτη"
   },
@@ -2433,6 +2584,7 @@ registerColocatedStatic({
     ar: "■ إيقاف البوردون",
     nl: "■ Bourdon stoppen",
     sv: "■ Stoppa bordun",
+    da: "■ Stop bordun",
     no: "■ Stopp bordun",
     el: "■ Διακοπή ισοκράτη"
   },
@@ -2449,6 +2601,7 @@ registerColocatedStatic({
     ar: "توزيع النغمات",
     nl: "Ligging",
     sv: "Skiktning",
+    da: "Voicing",
     no: "Voicing",
     el: "Διάταξη"
   },
@@ -2465,6 +2618,7 @@ registerColocatedStatic({
     ar: "القرار",
     nl: "Grondtoon",
     sv: "Grundton",
+    da: "Grundtone",
     no: "Grunntone",
     el: "Θεμέλιος"
   },
@@ -2481,6 +2635,7 @@ registerColocatedStatic({
     ar: "خامسة نقية",
     nl: "Reine kwint",
     sv: "Ren kvint",
+    da: "Ren kvint",
     no: "Ren kvint",
     el: "Καθαρή πέμπτη"
   },
@@ -2497,6 +2652,7 @@ registerColocatedStatic({
     ar: "أوكتاف",
     nl: "Octaaf",
     sv: "Oktav",
+    da: "Oktav",
     no: "Oktav",
     el: "Οκτάβα"
   },
@@ -2513,6 +2669,7 @@ registerColocatedStatic({
     ar: "كامل",
     nl: "Vol",
     sv: "Fyllig",
+    da: "Fuld",
     no: "Full",
     el: "Πλήρης"
   },
@@ -2529,6 +2686,7 @@ registerColocatedStatic({
     ar: "لون الصوت",
     nl: "Klankkleur",
     sv: "Klangfärg",
+    da: "Klangfarve",
     no: "Klangfarge",
     el: "Ηχόχρωμα"
   },
@@ -2545,6 +2703,7 @@ registerColocatedStatic({
     ar: "وتريات",
     nl: "Strijkers",
     sv: "Stråkar",
+    da: "Strygere",
     no: "Strykere",
     el: "Έγχορδα"
   },
@@ -2561,6 +2720,7 @@ registerColocatedStatic({
     ar: "تانبورا",
     nl: "Tanpura",
     sv: "Tanpura",
+    da: "Tanpura",
     no: "Tanpura",
     el: "Ταμπούρα Ινδίας"
   },
@@ -2577,6 +2737,7 @@ registerColocatedStatic({
     ar: "أورغن",
     nl: "Orgel",
     sv: "Orgel",
+    da: "Orgel",
     no: "Orgel",
     el: "Όργανο"
   },
@@ -2593,6 +2754,7 @@ registerColocatedStatic({
     ar: "جيبية",
     nl: "Sinus",
     sv: "Sinus",
+    da: "Sinus",
     no: "Sinus",
     el: "Ημίτονο"
   },
@@ -2609,6 +2771,7 @@ registerColocatedStatic({
     ar: "النغمات المستهدفة فوقه",
     nl: "Doeltonen erboven",
     sv: "Måltoner ovanför",
+    da: "Måltoner over",
     no: "Måltoner over",
     el: "Νότες-στόχοι από πάνω"
   },
@@ -2625,6 +2788,7 @@ registerColocatedStatic({
     ar: "اضغط على مسافة، استمع إليها فوق البوردون، ثم غنِّها أو اعزفها.",
     nl: "Tik op een interval, hoor het boven de bourdon en zing of speel het na.",
     sv: "Tryck på ett intervall, hör det över bordunen och sjung eller spela det sedan själv.",
+    da: "Tryk på et interval, hør det over bordunen, og syng eller spil det efter.",
     no: "Trykk på et intervall, hør det over bordunen, og syng eller spill det etter.",
     el: "Πάτησε ένα διάστημα, άκουσέ το πάνω από τον ισοκράτη και μετά τραγούδησέ το ή παίξ’ το."
   },
@@ -2641,6 +2805,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت",
     nl: "Volume",
     sv: "Volym",
+    da: "Lydstyrke",
     no: "Volum",
     el: "Ένταση"
   },
@@ -2657,6 +2822,7 @@ registerColocatedStatic({
     ar: "طبقة الضبط",
     nl: "Kamertoon",
     sv: "Kammarton",
+    da: "Kammertone",
     no: "Kammertone",
     el: "Τόνος αναφοράς"
   },
@@ -2673,6 +2839,7 @@ registerColocatedStatic({
     ar: "طبقة الضبط −1 هرتز",
     nl: "Kamertoon −1 Hz",
     sv: "Kammarton −1\u00a0Hz",
+    da: "Kammertone −1 Hz",
     no: "Kammertone −1 Hz",
     el: "Τόνος αναφοράς −1\u00a0Hz"
   },
@@ -2689,6 +2856,7 @@ registerColocatedStatic({
     ar: "طبقة الضبط +1 هرتز",
     nl: "Kamertoon +1 Hz",
     sv: "Kammarton +1\u00a0Hz",
+    da: "Kammertone +1 Hz",
     no: "Kammertone +1 Hz",
     el: "Τόνος αναφοράς +1\u00a0Hz"
   },
@@ -2705,6 +2873,7 @@ registerColocatedStatic({
     ar: "تنطبق طبقة الضبط على المُدوزِن أيضاً.",
     nl: "De kamertoon geldt ook voor het stemapparaat.",
     sv: "Kammartonen gäller även för stämapparaten.",
+    da: "Kammertonen gælder også for tuneren.",
     no: "Kammertonen gjelder også for stemmeapparatet.",
     el: "Ο τόνος αναφοράς ισχύει και για το κουρδιστήρι."
   },
@@ -2721,6 +2890,7 @@ registerColocatedStatic({
     ar: "التنغيم ←",
     nl: "Intonatie →",
     sv: "Intonation\u00a0→",
+    da: "Intonation →",
     no: "Intonasjon →",
     el: "Τονική ακρίβεια\u00a0→"
   },
@@ -2737,6 +2907,7 @@ registerColocatedStatic({
     ar: "أقسام لوحة المفاتيح",
     nl: "Klavierbereiken",
     sv: "Pianots delar",
+    da: "Klaviatur-områder",
     no: "Klaviatur-områder",
     el: "Ενότητες πλήκτρων"
   },
@@ -2753,6 +2924,7 @@ registerColocatedStatic({
     ar: "اضغط على المفاتيح للاستماع.",
     nl: "Tik toetsen aan om te luisteren.",
     sv: "Tryck på tangenter för att lyssna.",
+    da: "Tryk på tangenter for at lytte.",
     no: "Trykk på tangenter for å lytte.",
     el: "Πάτησε πλήκτρα για να τα ακούσεις."
   },
@@ -2769,6 +2941,7 @@ registerColocatedStatic({
     ar: "اضغط على المفاتيح لإضافتها – واضغط مجدداً لإزالتها.",
     nl: "Tik toetsen aan – nogmaals tikken verwijdert ze.",
     sv: "Tryck på tangenter för att lägga till dem, tryck igen för att ta bort.",
+    da: "Tryk på tangenter – tryk igen for at fjerne dem.",
     no: "Trykk på tangenter – trykk igjen for å fjerne dem.",
     el: "Πάτησε πλήκτρα για να τα προσθέσεις, πάτησε ξανά για να τα αφαιρέσεις."
   },
@@ -2785,6 +2958,7 @@ registerColocatedStatic({
     ar: "اضغط على المفاتيح",
     nl: "Tik toetsen aan",
     sv: "Tryck på tangenter",
+    da: "Tryk på tangenter",
     no: "Trykk på tangenter",
     el: "Πάτησε πλήκτρα για αναγνώριση"
   },
@@ -2801,6 +2975,7 @@ registerColocatedStatic({
     ar: "اختر نغمات على لوحة المفاتيح – سيظهر التآلف المُتعرَّف عليه هنا مباشرة.",
     nl: "Kies tonen op het klavier – hier verschijnt live het herkende akkoord.",
     sv: "Välj toner på klaviaturen – det igenkända ackordet visas här direkt.",
+    da: "Vælg toner på klaviaturet – her vises den genkendte akkord direkte.",
     no: "Velg toner på klaviaturet – her vises den gjenkjente akkorden direkte.",
     el: "Διάλεξε νότες στα πλήκτρα. Η συγχορδία που αναγνωρίζεται εμφανίζεται εδώ αμέσως."
   },
@@ -2817,6 +2992,7 @@ registerColocatedStatic({
     ar: "فكّ رموز تآلفاتك الخاصة",
     nl: "Eigen akkoorden ontcijferen",
     sv: "Tolka egna ackord",
+    da: "Tolk egne akkorder",
     no: "Tolk egne akkorder",
     el: "Αποκωδικοποίησε δικές σου συγχορδίες"
   },
@@ -2833,6 +3009,7 @@ registerColocatedStatic({
     ar: "اعزف حتى 7 نغمات على لوحة المفاتيح – يظهر التآلف والانقلاب ونغمة الباص في الأعلى مباشرة. اضغط مجدداً لإزالة نغمة.",
     nl: "Speel tot 7 tonen op het klavier – akkoord, omkering en bastoon verschijnen bovenaan live. Nogmaals tikken verwijdert een toon.",
     sv: "Spela upp till 7 toner på klaviaturen – ackord, omvändning och baston visas direkt ovanför. Tryck igen för att ta bort en ton.",
+    da: "Tag indtil 7 toner på klaviaturet – akkord, omvending og bastone vises direkte øverst. Tryk igen for at fjerne en tone.",
     no: "Ta inntil 7 toner på klaviaturet – akkord, omvending og basstone vises direkte øverst. Trykk igjen for å fjerne en tone.",
     el: "Παίξε έως 7 νότες στα πλήκτρα. Συγχορδία, αναστροφή και νότα μπάσου εμφανίζονται αμέσως από πάνω. Πάτησε ξανά για να αφαιρέσεις μια νότα."
   },
@@ -2849,6 +3026,7 @@ registerColocatedStatic({
     ar: "افتح في تبويب التآلفات:",
     nl: "Openen in tabblad Akkoorden:",
     sv: "Öppna i ackordfliken:",
+    da: "Åbn i Akkord-fanen:",
     no: "Åpne i Akkord-fanen:",
     el: "Άνοιγμα στην καρτέλα συγχορδιών:"
   },
@@ -2865,6 +3043,7 @@ registerColocatedStatic({
     ar: "اليد اليمنى",
     nl: "Rechterhand",
     sv: "Höger hand",
+    da: "Højre hånd",
     no: "Høyre hånd",
     el: "Δεξί χέρι"
   },
@@ -2881,6 +3060,7 @@ registerColocatedStatic({
     ar: "نظام أرقام ناشفيل",
     nl: "Nashville-cijfersysteem",
     sv: "Nashvillesystemet",
+    da: "Nashville-talsystemet",
     no: "Nashville-tallsystemet",
     el: "Nashville Number System"
   },
@@ -2897,6 +3077,7 @@ registerColocatedStatic({
     ar: "مخطط المقام ومصفوفة الـ 12 مقامًا",
     nl: "Toonsoortdiagram & 12-toonsoortenmatrix",
     sv: "Tonartsdiagram och matris med 12 tonarter",
+    da: "Toneartsdiagram og 12-toneartsmatrise",
     no: "Toneartsdiagram og 12-toneartsmatrise",
     el: "Διάγραμμα τονικότητας και πίνακας 12 τονικοτήτων"
   },
@@ -2913,6 +3094,7 @@ registerColocatedStatic({
     ar: "قريبًا",
     nl: "Binnenkort",
     sv: "Snart",
+    da: "Snart",
     no: "Snart",
     el: "Σύντομα"
   },
@@ -2929,6 +3111,7 @@ registerColocatedStatic({
     ar: "يتوفّر قريبًا",
     nl: "Binnenkort beschikbaar",
     sv: "Kommer snart",
+    da: "Kommer snart",
     no: "Kommer snart",
     el: "Διαθέσιμο σύντομα"
   },
@@ -2945,6 +3128,7 @@ registerColocatedStatic({
     ar: "الموالِف الكروماتي",
     nl: "Chromatisch stemapparaat",
     sv: "Kromatisk stämapparat",
+    da: "Kromatisk tuner",
     no: "Kromatisk stemmeapparat",
     el: "Χρωματικό κουρδιστήρι"
   },
@@ -2961,6 +3145,7 @@ registerColocatedStatic({
     ar: "كشف مباشر لطبقة الصوت ونغمة مرجعية للدوزنة عبر ميكروفون جهازك.",
     nl: "Live toonhoogteherkenning en stemtoonreferentie rechtstreeks via de microfoon van je apparaat.",
     sv: "Direkt tonhöjdsavkänning och stämton via enhetens mikrofon.",
+    da: "Realtids tonehøjdegenkending og kammertone-reference direkte via mikrofonen på din enhed.",
     no: "Sanntids tonehøydegjenkjenning og kammertone-referanse direkte via mikrofonen på enheten din.",
     el: "Ζωντανή αναγνώριση ύψους και αναφορά κουρδίσματος απευθείας από το μικρόφωνο της συσκευής."
   },
@@ -2977,6 +3162,7 @@ registerColocatedStatic({
     ar: "تلقائي",
     nl: "Automatisch",
     sv: "Automatiskt",
+    da: "Automatisk",
     no: "Automatisk",
     el: "Αυτόματα"
   },
@@ -2993,6 +3179,7 @@ registerColocatedStatic({
     ar: "نغمة مفردة",
     nl: "Enkele noot",
     sv: "Enskild ton",
+    da: "Enkelttone",
     no: "Enkelttone",
     el: "Μεμονωμένη νότα"
   },
@@ -3009,6 +3196,7 @@ registerColocatedStatic({
     ar: "وضع الكشف",
     nl: "Detectie",
     sv: "Avkänning",
+    da: "Genkending",
     no: "Gjenkjenning",
     el: "Αναγνώριση"
   },
@@ -3025,6 +3213,7 @@ registerColocatedStatic({
     ar: "نغمة مرجعية",
     nl: "Referentietoon",
     sv: "Referenston",
+    da: "Referencetone",
     no: "Referansetone",
     el: "Νότα αναφοράς"
   },
@@ -3041,6 +3230,7 @@ registerColocatedStatic({
     ar: "تردد الدوزنة",
     nl: "Stemtoon",
     sv: "Kammarton",
+    da: "Kammertone",
     no: "Kammertone",
     el: "Τόνος αναφοράς"
   },
@@ -3057,6 +3247,7 @@ registerColocatedStatic({
     ar: "خفض تردد الدوزنة",
     nl: "Stemtoon lager",
     sv: "Lägre kammarton",
+    da: "Sænk kammertonen",
     no: "Senk kammertonen",
     el: "Χαμήλωμα τόνου αναφοράς"
   },
@@ -3073,6 +3264,7 @@ registerColocatedStatic({
     ar: "رفع تردد الدوزنة",
     nl: "Stemtoon hoger",
     sv: "Högre kammarton",
+    da: "Hev kammertonen",
     no: "Hev kammertonen",
     el: "Ανέβασμα τόνου αναφοράς"
   },
@@ -3089,6 +3281,7 @@ registerColocatedStatic({
     ar: "نصف درجة للأسفل",
     nl: "Halve toon lager",
     sv: "Halvton ner",
+    da: "Halvtone ned",
     no: "Halvtone ned",
     el: "Ένα ημιτόνιο κάτω"
   },
@@ -3105,6 +3298,7 @@ registerColocatedStatic({
     ar: "نصف درجة للأعلى",
     nl: "Halve toon hoger",
     sv: "Halvton upp",
+    da: "Halvtone op",
     no: "Halvtone opp",
     el: "Ένα ημιτόνιο πάνω"
   },
@@ -3121,6 +3315,7 @@ registerColocatedStatic({
     ar: "طيف الترددات المباشر",
     nl: "Live frequentiespectrum",
     sv: "Frekvensspektrum i realtid",
+    da: "Realtids frekvensspektrum",
     no: "Sanntids frekvensspektrum",
     el: "Ζωντανό φάσμα συχνοτήτων"
   },
@@ -3137,6 +3332,7 @@ registerColocatedStatic({
     ar: "العرض",
     nl: "Weergave",
     sv: "Visning",
+    da: "Visning",
     no: "Visning",
     el: "Ένδειξη"
   },
@@ -3153,6 +3349,7 @@ registerColocatedStatic({
     ar: "مؤشّر",
     nl: "Wijzer",
     sv: "Visare",
+    da: "Viser",
     no: "Viser",
     el: "Βελόνα"
   },
@@ -3169,6 +3366,7 @@ registerColocatedStatic({
     ar: "ستروب",
     nl: "Strobe",
     sv: "Strob",
+    da: "Strobe",
     no: "Strobe",
     el: "Στροβοσκόπιο"
   },
@@ -3185,6 +3383,7 @@ registerColocatedStatic({
     ar: "عرض الستروب",
     nl: "Strobeweergave",
     sv: "Strobvisning",
+    da: "Strobe-visning",
     no: "Strobe-visning",
     el: "Στροβοσκοπική ένδειξη"
   },
@@ -3201,6 +3400,7 @@ registerColocatedStatic({
     ar: "العزف الحر",
     nl: "Vrij spelen",
     sv: "Fritt spel",
+    da: "Frit spil",
     no: "Fritt spill",
     el: "Ελεύθερο παίξιμο"
   },
@@ -3217,6 +3417,7 @@ registerColocatedStatic({
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات للارتجال واستكشاف الأصوات والعزف بآلات المازج.",
     nl: "Vrij klavier en akkoordpads om uit te proberen, te improviseren en mee te spelen met je mixer-instrumenten.",
     sv: "Fri klaviatur och ackordplattor för att improvisera, utforska klanger och spela till dina mixerinstrument.",
+    da: "Frit klaviatur og akkordflader for at prøve ud, improvisere og spille efter med mixerinstrumenterne dine.",
     no: "Fritt klaviatur og akkordflater for å prøve ut, improvisere og spille etter med mikserinstrumentene dine.",
     el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών για δοκιμές, αυτοσχεδιασμό και παίξιμο με τα όργανα του μίκτη σου."
   },
@@ -3233,6 +3434,7 @@ registerColocatedStatic({
     ar: "→ العودة إلى الأدوات",
     nl: "← Terug naar Hulpmiddelen",
     sv: "←\u00a0Tillbaka till Verktyg",
+    da: "← Tilbage til Værktøjer",
     no: "← Tilbake til Verktøy",
     el: "←\u00a0Πίσω στα εργαλεία"
   },
@@ -3249,6 +3451,7 @@ registerColocatedStatic({
     ar: "▶ تآلف",
     nl: "▶ Akkoord",
     sv: "▶\u00a0Ackord",
+    da: "▶ Akkord",
     no: "▶ Akkord",
     el: "▶\u00a0Συγχορδία"
   },
@@ -3265,6 +3468,7 @@ registerColocatedStatic({
     ar: "↗ أربيجيو",
     nl: "↗ Arpeggio",
     sv: "↗ Arpeggio",
+    da: "↗ Arpeggio",
     no: "↗ Arpeggio",
     el: "↗ Αρπισμός"
   },
@@ -3281,6 +3485,7 @@ registerColocatedStatic({
     ar: "✕ مسح",
     nl: "✕ Wissen",
     sv: "✕ Rensa",
+    da: "✕ Tøm",
     no: "✕ Tøm",
     el: "✕ Καθαρισμός"
   },
@@ -3297,6 +3502,7 @@ registerColocatedStatic({
     ar: "وضع العزف",
     nl: "Speelmodus",
     sv: "Spelläge",
+    da: "Spillemodus",
     no: "Spillemodus",
     el: "Τρόπος παιξίματος"
   },
@@ -3313,6 +3519,7 @@ registerColocatedStatic({
     ar: "حر",
     nl: "Vrij",
     sv: "Fritt",
+    da: "Fri",
     no: "Fri",
     el: "Ελεύθερα"
   },
@@ -3329,6 +3536,7 @@ registerColocatedStatic({
     ar: "بناء تآلف",
     nl: "Akkoord bouwen",
     sv: "Bygg ackord",
+    da: "Byg akkord",
     no: "Bygg akkord",
     el: "Χτίσε συγχορδία"
   },
@@ -3345,6 +3553,7 @@ registerColocatedStatic({
     ar: "أوكتاف للأسفل",
     nl: "Octaaf lager",
     sv: "En oktav ner",
+    da: "Oktav lavere",
     no: "Oktav lavere",
     el: "Μία οκτάβα κάτω"
   },
@@ -3361,6 +3570,7 @@ registerColocatedStatic({
     ar: "أوكتاف للأعلى",
     nl: "Octaaf hoger",
     sv: "En oktav upp",
+    da: "Oktav højere",
     no: "Oktav høyere",
     el: "Μία οκτάβα πάνω"
   },
@@ -3377,6 +3587,7 @@ registerColocatedStatic({
     ar: "النغمات",
     nl: "Noten",
     sv: "Noter",
+    da: "Noder",
     no: "Noter",
     el: "Νότες"
   },
@@ -3393,6 +3604,7 @@ registerColocatedStatic({
     ar: "6 آلات في المازج",
     nl: "6 mixer-instrumenten",
     sv: "6 mixerinstrument",
+    da: "6 mixer-instrumenter",
     no: "6 mikser-instrumenter",
     el: "6 όργανα μίκτη"
   },
@@ -3409,6 +3621,7 @@ registerColocatedStatic({
     ar: "اضغط لدمج الآلات أو التبديل بينها — يُسمع التغيير فورًا",
     nl: "Tik om te combineren of te wisselen — je hoort het direct",
     sv: "Tryck för att lägga till eller byta – hörs direkt",
+    da: "Tryk for at slå på eller blande – lyden gælder med det samme",
     no: "Trykk for å slå på eller blande – lyden gjelder med én gang",
     el: "Πάτησε για συνδυασμό ή αλλαγή, ακούγεται αμέσως"
   },
@@ -3425,6 +3638,7 @@ registerColocatedStatic({
     ar: "المزج والصدى",
     nl: "Faders & galm",
     sv: "Reglage och reverb",
+    da: "Greb og klang",
     no: "Spaker og klang",
     el: "Ρυθμιστικά και αντήχηση"
   },
@@ -3441,6 +3655,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد",
     nl: "Solopiano",
     sv: "Solopiano",
+    da: "Solo piano",
     no: "Solo piano",
     el: "Σόλο πιάνο"
   },
@@ -3457,6 +3672,7 @@ registerColocatedStatic({
     ar: "ثنائي",
     nl: "Duo",
     sv: "Duo",
+    da: "Duo",
     no: "Duo",
     el: "Ντουέτο"
   },
@@ -3473,6 +3689,7 @@ registerColocatedStatic({
     ar: "فرقة صغيرة",
     nl: "Ensemble",
     sv: "Ensemble",
+    da: "Ensemble",
     no: "Ensemble",
     el: "Σύνολο"
   },
@@ -3489,6 +3706,7 @@ registerColocatedStatic({
     ar: "أوركسترا",
     nl: "Orkest",
     sv: "Orkester",
+    da: "Orkester",
     no: "Orkester",
     el: "Ορχήστρα"
   },
@@ -3505,6 +3723,7 @@ registerColocatedStatic({
     ar: "لوحات التآلفات والأفكار",
     nl: "Akkoordpads & impulsen",
     sv: "Ackordplattor och idéer",
+    da: "Akkordflader og impulser",
     no: "Akkordflater og impulser",
     el: "Επιφάνειες συγχορδιών και ιδέες"
   },
@@ -3521,6 +3740,7 @@ registerColocatedStatic({
     ar: "اضغط على تآلف ثم عدّل المفاتيح الفردية أعلاه",
     nl: "Tik op een akkoord en pas hierboven losse toetsen aan",
     sv: "Tryck på ett ackord och ändra sedan enskilda tangenter ovanför",
+    da: "Tryk på en akkord og skift enkelttangenter over",
     no: "Trykk på en akkord og endre enkelttangenter over",
     el: "Πάτησε μια συγχορδία και μετά άλλαξε μεμονωμένα πλήκτρα από πάνω"
   },
@@ -3537,6 +3757,7 @@ registerColocatedStatic({
     ar: "انتقل مباشرة إلى التدرّب:",
     nl: "Direct verder oefenen:",
     sv: "Öva vidare direkt:",
+    da: "Øv videre med det samme:",
     no: "Øv videre med én gang:",
     el: "Συνέχισε με εξάσκηση:"
   },
@@ -3553,6 +3774,7 @@ registerColocatedStatic({
     ar: "التآلفات ←",
     nl: "Akkoorden →",
     sv: "Ackord\u00a0→",
+    da: "Akkorder →",
     no: "Akkorder →",
     el: "Συγχορδίες\u00a0→"
   },
@@ -3569,6 +3791,7 @@ registerColocatedStatic({
     ar: "المسافات ←",
     nl: "Intervallen →",
     sv: "Intervall\u00a0→",
+    da: "Intervaller →",
     no: "Intervaller →",
     el: "Διαστήματα\u00a0→"
   },
@@ -3585,6 +3808,7 @@ registerColocatedStatic({
     ar: "القفلات ←",
     nl: "Cadensen →",
     sv: "Kadenser\u00a0→",
+    da: "Kadencer →",
     no: "Kadenser →",
     el: "Πτώσεις\u00a0→"
   },
@@ -3601,6 +3825,7 @@ registerColocatedStatic({
     ar: "أقسام رقبة الجيتار",
     nl: "Toetsgebieden",
     sv: "Greppbrädans delar",
+    da: "Gribebræt-områder",
     no: "Gripebrett-områder",
     el: "Ενότητες ταστιέρας"
   },
@@ -3617,6 +3842,7 @@ registerColocatedStatic({
     ar: "التآلفات",
     nl: "Akkoorden",
     sv: "Ackord",
+    da: "Akkorder",
     no: "Akkorder",
     el: "Συγχορδίες"
   },
@@ -3633,6 +3859,7 @@ registerColocatedStatic({
     ar: "اكتشاف التآلف",
     nl: "Akkoord vinden",
     sv: "Hitta ackord",
+    da: "Find akkord",
     no: "Finn akkord",
     el: "Εύρεση συγχορδίας"
   },
@@ -3649,6 +3876,7 @@ registerColocatedStatic({
     ar: "السلالم",
     nl: "Toonladders",
     sv: "Skalor",
+    da: "Skalaer",
     no: "Skalaer",
     el: "Κλίμακες"
   },
@@ -3665,6 +3893,7 @@ registerColocatedStatic({
     ar: "معدّل",
     nl: "Aangepast",
     sv: "Ändrat",
+    da: "Ændret",
     no: "Endret",
     el: "Τροποποιημένη"
   },
@@ -3681,6 +3910,7 @@ registerColocatedStatic({
     ar: "▶ ضرب الأوتار",
     nl: "▶ Aanslaan",
     sv: "▶\u00a0Slå an",
+    da: "▶ Slå an",
     no: "▶ Slå an",
     el: "▶\u00a0Χτύπημα"
   },
@@ -3697,6 +3927,7 @@ registerColocatedStatic({
     ar: "↗ نبر متتابع",
     nl: "↗ Tokkelen",
     sv: "↗ Knäpp",
+    da: "↗ Pluk",
     no: "↗ Plukk",
     el: "↗ Τσίμπημα"
   },
@@ -3713,6 +3944,7 @@ registerColocatedStatic({
     ar: "تابلاتشر",
     nl: "Als tab",
     sv: "Som tabb",
+    da: "Som tab",
     no: "Som tab",
     el: "Ως ταμπλατούρα"
   },
@@ -3729,6 +3961,7 @@ registerColocatedStatic({
     ar: "الوضعية السابقة",
     nl: "Vorige positie",
     sv: "Föregående läge",
+    da: "Forrige position",
     no: "Forrige posisjon",
     el: "Προηγούμενη θέση"
   },
@@ -3745,6 +3978,7 @@ registerColocatedStatic({
     ar: "الوضعية التالية",
     nl: "Volgende positie",
     sv: "Nästa läge",
+    da: "Næste position",
     no: "Neste posisjon",
     el: "Επόμενη θέση"
   },
@@ -3761,6 +3995,7 @@ registerColocatedStatic({
     ar: "◯ كلها مطلقة",
     nl: "◯ Alle open",
     sv: "◯ Alla lösa",
+    da: "◯ Alle løse",
     no: "◯ Alle åpne",
     el: "◯ Όλες ανοιχτές"
   },
@@ -3777,6 +4012,7 @@ registerColocatedStatic({
     ar: "✕ مسح",
     nl: "✕ Wissen",
     sv: "✕ Rensa",
+    da: "✕ Tøm",
     no: "✕ Tøm",
     el: "✕ Καθαρισμός"
   },
@@ -3793,6 +4029,7 @@ registerColocatedStatic({
     ar: "← جميع الوضعيات",
     nl: "→ Alle posities",
     sv: "→\u00a0Alla lägen",
+    da: "→ Alle positioner",
     no: "→ Alle posisjoner",
     el: "→\u00a0Όλες οι θέσεις"
   },
@@ -3809,6 +4046,7 @@ registerColocatedStatic({
     ar: "تسميات النغمات",
     nl: "Nootlabels",
     sv: "Etiketter",
+    da: "Markering",
     no: "Merking",
     el: "Ετικέτες"
   },
@@ -3825,6 +4063,7 @@ registerColocatedStatic({
     ar: "النغمات",
     nl: "Noten",
     sv: "Noter",
+    da: "Noder",
     no: "Noter",
     el: "Νότες"
   },
@@ -3841,6 +4080,7 @@ registerColocatedStatic({
     ar: "الدرجات",
     nl: "Trappen",
     sv: "Steg",
+    da: "Trin",
     no: "Trinn",
     el: "Βαθμίδες"
   },
@@ -3857,6 +4097,7 @@ registerColocatedStatic({
     ar: "الأصابع",
     nl: "Vingers",
     sv: "Fingrar",
+    da: "Fingre",
     no: "Fingre",
     el: "Δάχτυλα"
   },
@@ -3873,6 +4114,7 @@ registerColocatedStatic({
     ar: "النغمة الأساسية",
     nl: "Grondtoon",
     sv: "Grundton",
+    da: "Grundtone",
     no: "Grunntone",
     el: "Θεμέλιος"
   },
@@ -3889,6 +4131,7 @@ registerColocatedStatic({
     ar: "الدوزنة",
     nl: "Stemming",
     sv: "Stämning",
+    da: "Stemning",
     no: "Stemming",
     el: "Κούρδισμα"
   },
@@ -3905,6 +4148,7 @@ registerColocatedStatic({
     ar: "نوع / صفة التآلف",
     nl: "Akkoordtype / Kwaliteit",
     sv: "Ackordtyp / kvalitet",
+    da: "Akkordtype / kvalitet",
     no: "Akkordtype / kvalitet",
     el: "Είδος συγχορδίας"
   },
@@ -3921,6 +4165,7 @@ registerColocatedStatic({
     ar: "نغمة الباص (انقلاب / تآلف مائل)",
     nl: "Basnoot (Omkering / Slash-akkoord)",
     sv: "Baston (omvändning / slashackord)",
+    da: "Bastone (omvending / slash-akkord)",
     no: "Basstone (omvending / slash-akkord)",
     el: "Νότα μπάσου (αναστροφή / slash chord)"
   },
@@ -3937,6 +4182,7 @@ registerColocatedStatic({
     ar: "فكّ شيفرة أي قبضة",
     nl: "Eigen grepen ontcijferen",
     sv: "Tolka egna grepp",
+    da: "Tolk egne greb",
     no: "Tolk egne grep",
     el: "Αποκωδικοποίησε δικές σου δακτυλοθεσίες"
   },
@@ -3953,6 +4199,7 @@ registerColocatedStatic({
     ar: "اضغط على الدساتين في الرقبة — وعند الأنف يسارًا بدّل بين الوتر المطلق (◯) والمكتوم (✕).",
     nl: "Tik op frets op de toets — links bij de kam wissel je tussen losse snaar (◯) en gedempt (✕).",
     sv: "Tryck på banden på halsen. Vid sadeln till vänster växlar du strängar mellan lös\u00a0(◯) och dämpad\u00a0(✕).",
+    da: "Tryk på bånd på gribebrættet – til venstre ved sadlen skifter du mellem løs streng (◯) og dæmpet (✕).",
     no: "Trykk på bånd på gripebrettet – til venstre ved sadelen bytter du mellom løs streng (◯) og dempet (✕).",
     el: "Πάτησε τάστα στο μανίκι. Αριστερά, στον ζυγό, αλλάζεις τις χορδές σε ανοιχτές\u00a0(◯) ή βουβές\u00a0(✕)."
   },
@@ -3969,6 +4216,7 @@ registerColocatedStatic({
     ar: "الأساس (1)",
     nl: "Grondtoon (1)",
     sv: "Grundton (1)",
+    da: "Grundtone (1)",
     no: "Grunntone (1)",
     el: "Θεμέλιος (1)"
   },
@@ -3985,6 +4233,7 @@ registerColocatedStatic({
     ar: "نغمة التآلف",
     nl: "Akkoordtoon",
     sv: "Ackordton",
+    da: "Akkordtone",
     no: "Akkordtone",
     el: "Νότα συγχορδίας"
   },
@@ -4001,6 +4250,7 @@ registerColocatedStatic({
     ar: "وتر مطلق (0)",
     nl: "Losse snaar (0)",
     sv: "Lös sträng (0)",
+    da: "Løs streng (0)",
     no: "Løs streng (0)",
     el: "Ανοιχτή χορδή (0)"
   },
@@ -4017,6 +4267,7 @@ registerColocatedStatic({
     ar: "نغمة مميّزة / بلو نوت",
     nl: "Karaktertoon / Blue note",
     sv: "Karaktärston / blue note",
+    da: "Karaktertone / blue note",
     no: "Karaktertone / Blue Note",
     el: "Χαρακτηριστική νότα / blue note"
   },
@@ -4033,6 +4284,7 @@ registerColocatedStatic({
     ar: "نغمة السلم",
     nl: "Toonladdertoon",
     sv: "Skalton",
+    da: "Skalatone",
     no: "Skalatone",
     el: "Νότα κλίμακας"
   },
@@ -4049,6 +4301,7 @@ registerColocatedStatic({
     ar: "أساس السلم",
     nl: "Grondtoon van toonladder",
     sv: "Skalans grundton",
+    da: "Skalaens grundtone",
     no: "Skalaens grunntone",
     el: "Τονική της κλίμακας"
   },
@@ -4065,6 +4318,7 @@ registerColocatedStatic({
     ar: "السلم / النمط",
     nl: "Toonladder / Modus",
     sv: "Skala / modus",
+    da: "Skala / kirketoneart",
     no: "Skala / modus",
     el: "Κλίμακα / τρόπος"
   },
@@ -4081,6 +4335,7 @@ registerColocatedStatic({
     ar: "وضعية الرقبة (مربعات CAGED)",
     nl: "Toetspositie (CAGED-boxen)",
     sv: "Läge på greppbrädan (CAGED-boxar)",
+    da: "Gribebræt-position (CAGED-bokser)",
     no: "Gripebrett-posisjon (CAGED-bokser)",
     el: "Θέση στην ταστιέρα (κουτιά CAGED)"
   },
@@ -4097,6 +4352,7 @@ registerColocatedStatic({
     ar: "وضع الأصابع ←",
     nl: "Grepen plaatsen →",
     sv: "Sätt greppen\u00a0→",
+    da: "Find grebene →",
     no: "Finn grepene →",
     el: "Βρες τα τάστα\u00a0→"
   },
@@ -4113,6 +4369,7 @@ registerColocatedStatic({
     ar: "التابلاتشر ←",
     nl: "Tabulatuur →",
     sv: "Tabulatur\u00a0→",
+    da: "Tabulatur →",
     no: "Tabulatur →",
     el: "Ταμπλατούρα\u00a0→"
   },
@@ -4129,6 +4386,7 @@ registerColocatedStatic({
     ar: "السلالم والأنماط ←",
     nl: "Toonladders & modi →",
     sv: "Skalor och modus\u00a0→",
+    da: "Skalaer og kirketonearter →",
     no: "Skalaer og modi →",
     el: "Κλίμακες και τρόποι\u00a0→"
   },
@@ -4145,6 +4403,7 @@ registerColocatedStatic({
     ar: "أقسام المعرفة",
     nl: "Kennisgebieden",
     sv: "Kunskapsområden",
+    da: "Vidensområder",
     no: "Kunnskapsområder",
     el: "Ενότητες γνώσεων"
   },
@@ -4161,6 +4420,7 @@ registerColocatedStatic({
     ar: "النظريات",
     nl: "Theorie",
     sv: "Teori",
+    da: "Teori",
     no: "Teori",
     el: "Θεωρία"
   },
@@ -4177,6 +4437,7 @@ registerColocatedStatic({
     ar: "المقالات",
     nl: "Artikelen",
     sv: "Artiklar",
+    da: "Artikler",
     no: "Artikler",
     el: "Άρθρα"
   },
@@ -4193,6 +4454,7 @@ registerColocatedStatic({
     ar: "الآلات",
     nl: "Instrumenten",
     sv: "Instrument",
+    da: "Instrumenter",
     no: "Instrumenter",
     el: "Όργανα"
   },
@@ -4209,6 +4471,7 @@ registerColocatedStatic({
     ar: "المراجع النظرية",
     nl: "Naslagwerken",
     sv: "Referensmaterial",
+    da: "Referencemateriale",
     no: "Referansemateriale",
     el: "Υλικό αναφοράς"
   },
@@ -4225,6 +4488,7 @@ registerColocatedStatic({
     ar: "النغمات والمقامات",
     nl: "Tonen & toonsoorten",
     sv: "Toner och tonarter",
+    da: "Toner og tonearter",
     no: "Toner og tonearter",
     el: "Νότες και τονικότητες"
   },
@@ -4241,6 +4505,7 @@ registerColocatedStatic({
     ar: "الهارموني واللحن",
     nl: "Harmonie & melodie",
     sv: "Harmoni och melodi",
+    da: "Harmoni og melodi",
     no: "Harmoni og melodi",
     el: "Αρμονία και μελωδία"
   },
@@ -4257,6 +4522,7 @@ registerColocatedStatic({
     ar: "الإيقاع والتدوين",
     nl: "Ritme & notatie",
     sv: "Rytm och noter",
+    da: "Rytme og noder",
     no: "Rytme og noter",
     el: "Ρυθμός και σημειογραφία"
   },
@@ -4273,6 +4539,7 @@ registerColocatedStatic({
     ar: "الصوت والممارسة",
     nl: "Stem & praktijk",
     sv: "Röst och praktik",
+    da: "Stemme og praksis",
     no: "Stemme og praksis",
     el: "Φωνή και πράξη"
   },
@@ -4289,6 +4556,7 @@ registerColocatedStatic({
     ar: "الصوت والإنتاج",
     nl: "Klank & productie",
     sv: "Klang och produktion",
+    da: "Lyd og produktion",
     no: "Lyd og produksjon",
     el: "Ήχος και παραγωγή"
   },
@@ -4305,6 +4573,7 @@ registerColocatedStatic({
     ar: "عائلات الآلات",
     nl: "Instrumentenfamilies",
     sv: "Instrumentfamiljer",
+    da: "Instrumentfamilier",
     no: "Instrumentfamilier",
     el: "Οικογένειες οργάνων"
   },
@@ -4321,6 +4590,7 @@ registerColocatedStatic({
     ar: "الإلكترونيات والفرق",
     nl: "Elektronica & ensembles",
     sv: "Elektronik och ensembler",
+    da: "Elektronik og ensembler",
     no: "Elektronikk og ensembler",
     el: "Ηλεκτρονικά και σύνολα"
   },
@@ -4337,6 +4607,7 @@ registerColocatedStatic({
     ar: "المسافات الموسيقية",
     nl: "Intervallen",
     sv: "Intervall",
+    da: "Intervaller",
     no: "Intervaller",
     el: "Διαστήματα"
   },
@@ -4353,6 +4624,7 @@ registerColocatedStatic({
     ar: "الطابع، أمثلة الأغاني ونسب الترددات",
     nl: "Sfeer, liedjes & frequenties",
     sv: "Karaktär, låtar och frekvensförhållanden",
+    da: "Stemninger, sanger og frekvensforhold",
     no: "Stemninger, sanger og frekvensforhold",
     el: "Χαρακτήρας, τραγούδια και λόγοι συχνοτήτων"
   },
@@ -4369,6 +4641,7 @@ registerColocatedStatic({
     ar: "التآلفات",
     nl: "Akkoorden",
     sv: "Ackord",
+    da: "Akkorder",
     no: "Akkorder",
     el: "Συγχορδίες"
   },
@@ -4385,6 +4658,7 @@ registerColocatedStatic({
     ar: "البنية، الأنواع، الانقلابات والرموز",
     nl: "Opbouw, typen, omkeringen & symbolen",
     sv: "Uppbyggnad, typer, omvändningar och symboler",
+    da: "Opbygning, typer, omvendinger og symboler",
     no: "Oppbygning, typer, omvendinger og symboler",
     el: "Δομή, είδη, αναστροφές και σύμβολα"
   },
@@ -4401,6 +4675,7 @@ registerColocatedStatic({
     ar: "ابحث في المعرفة (مثل ترايتون، m7♭5، EQ، فيرماتا) …",
     nl: "Kennis doorzoeken (bijv. tritonus, m7♭5, EQ, fermate) …",
     sv: "Sök kunskap (t.ex. tritonus, m7♭5, EQ, fermat)\u00a0…",
+    da: "Søg i viden (f.eks. tritonus, m7♭5, EQ, fermat) …",
     no: "Søk i kunnskap (f.eks. tritonus, m7♭5, EQ, fermate) …",
     el: "Αναζήτηση (π.χ. τρίτονο, m7♭5, EQ, κορώνα)\u00a0…"
   },
@@ -4417,6 +4692,7 @@ registerColocatedStatic({
     ar: "البحث في قسم المعرفة",
     nl: "Kennisgebied doorzoeken",
     sv: "Sök i kunskapsdelen",
+    da: "Søg i vidensdelen",
     no: "Søk i kunnskapsdelen",
     el: "Αναζήτηση στις γνώσεις"
   },
@@ -4433,6 +4709,7 @@ registerColocatedStatic({
     ar: "مسح البحث",
     nl: "Zoekopdracht wissen",
     sv: "Rensa sökningen",
+    da: "Ryd søgning",
     no: "Tøm søk",
     el: "Καθαρισμός αναζήτησης"
   },
@@ -4449,6 +4726,7 @@ registerColocatedStatic({
     ar: "اللحن والصيغة",
     nl: "Melodie & songvorm",
     sv: "Melodi och låtform",
+    da: "Melodi og sangform",
     no: "Melodi og låtform",
     el: "Μελωδία και μορφή τραγουδιού"
   },
@@ -4465,6 +4743,7 @@ registerColocatedStatic({
     ar: "الزخرفة اللحنية، الجمل، السؤال والجواب وبنية الأغنية",
     nl: "Motief, frasering, vraag–antwoord & opbouw",
     sv: "Motiv, frasering, fråga–svar och uppbyggnad",
+    da: "Motiv, frasering, spørgsmål–svar og opbygning",
     no: "Motiv, frasering, spørsmål–svar og oppbygning",
     el: "Μοτίβα, φράσεις, ερώτηση–απάντηση και δομή τραγουδιού"
   },
@@ -4481,6 +4760,7 @@ registerColocatedStatic({
     ar: "الكونترابنط",
     nl: "Contrapunt",
     sv: "Kontrapunkt",
+    da: "Kontrapunkt",
     no: "Kontrapunkt",
     el: "Αντίστιξη"
   },
@@ -4497,6 +4777,7 @@ registerColocatedStatic({
     ar: "قيادة الأصوات، الحركة العكسية، الأنواع والكانون",
     nl: "Stemvoering, tegenbeweging, soorten & canon",
     sv: "Stämföring, motrörelse, arter och kanon",
+    da: "Stemmeføring, modbevægelse, arter og kanon",
     no: "Stemmeføring, motbevegelse, arter og kanon",
     el: "Κίνηση των φωνών, αντίθετη κίνηση, είδη και κανόνας"
   },
@@ -4513,6 +4794,7 @@ registerColocatedStatic({
     ar: "القفلات الموسيقية",
     nl: "Cadensen",
     sv: "Kadenser",
+    da: "Kadencer",
     no: "Kadenser",
     el: "Πτώσεις"
   },
@@ -4529,6 +4811,7 @@ registerColocatedStatic({
     ar: "التتابعات الهارمونية وصيغ الأغاني الشهيرة",
     nl: "Harmonieën & popformules",
     sv: "Harmonier och popformler",
+    da: "Harmonier og pop-formler",
     no: "Harmonier og pop-formler",
     el: "Διαδοχές συγχορδιών και συνταγές επιτυχίας"
   },
@@ -4545,6 +4828,7 @@ registerColocatedStatic({
     ar: "الفيزياء والصوت",
     nl: "Fysica & klank",
     sv: "Fysik och klang",
+    da: "Fysik og klang",
     no: "Fysikk og klang",
     el: "Ήχος και φυσική"
   },
@@ -4561,6 +4845,7 @@ registerColocatedStatic({
     ar: "مختبر الموجات، التوافقيات والدوزنة",
     nl: "Golvenlab, boventonen & stemming",
     sv: "Våglabb och övertoner",
+    da: "Bølgelaboratorium og overtoner",
     no: "Bølgelaboratorium og overtoner",
     el: "Εργαστήριο κυμάτων, αρμονικοί και κούρδισμα"
   },
@@ -4577,6 +4862,7 @@ registerColocatedStatic({
     ar: "الصولفيج ودرجات السلم",
     nl: "Solfège & trappen",
     sv: "Solfège och skalsteg",
+    da: "Solfège og trin",
     no: "Solfège og trinn",
     el: "Σολφέζ και βαθμίδες"
   },
@@ -4593,6 +4879,7 @@ registerColocatedStatic({
     ar: "الدرجات السبع في الكبير والصغير",
     nl: "Karakter van de 7 trappen in majeur & mineur",
     sv: "De 7 skalstegens karaktär i dur och moll",
+    da: "Karakteren til de 7 skalatrinene i dur og mol",
     no: "Karakteren til de 7 skalatrinnene i dur og moll",
     el: "Οι 7 βαθμίδες σε μείζονα και ελάσσονα"
   },
@@ -4609,6 +4896,7 @@ registerColocatedStatic({
     ar: "الإيقاع والوزن",
     nl: "Ritme & maatsoorten",
     sv: "Rytm och takter",
+    da: "Rytme og takter",
     no: "Rytme og takter",
     el: "Ρυθμός και μέτρα"
   },
@@ -4625,6 +4913,7 @@ registerColocatedStatic({
     ar: "النبض، التقسيمات والجروف",
     nl: "Puls, nootwaarden & grooves",
     sv: "Puls, notvärden och groove",
+    da: "Puls, nodeværdier og grooves",
     no: "Puls, noteverdier og grooves",
     el: "Παλμός, υποδιαιρέσεις και γκρουβ"
   },
@@ -4641,6 +4930,7 @@ registerColocatedStatic({
     ar: "الصوت والغناء",
     nl: "Zang & stem",
     sv: "Sång och röst",
+    da: "Sang og stemme",
     no: "Sang og stemme",
     el: "Φωνή και τραγούδι"
   },
@@ -4657,6 +4947,7 @@ registerColocatedStatic({
     ar: "التشريح الصوتي، الطبقات وتوزيع الكورال SATB",
     nl: "Anatomie, registers & koorzetting",
     sv: "Anatomi, register och körsats",
+    da: "Anatomi, registre og korsats",
     no: "Anatomi, registre og korsats",
     el: "Ανατομία, φωνητικές περιοχές και χορωδία SATB"
   },
@@ -4673,6 +4964,7 @@ registerColocatedStatic({
     ar: "التنغيم",
     nl: "Intonatie",
     sv: "Intonation",
+    da: "Intonation",
     no: "Intonasjon",
     el: "Τονική ακρίβεια"
   },
@@ -4689,6 +4981,7 @@ registerColocatedStatic({
     ar: "السنت، النبضات، الضبط الخالص والعزف الجماعي",
     nl: "Cent, zwevingen, reine stemming & samenspel",
     sv: "Cent, svävningar, ren stämning och ensembler",
+    da: "Cent, svævninger, ren stemning og sammenspil",
     no: "Cent, svevninger, ren stemming og samspill",
     el: "Σεντς, διακροτήματα, φυσικό κούρδισμα και σύνολα"
   },
@@ -4705,6 +4998,7 @@ registerColocatedStatic({
     ar: "الأنماط والسلالم",
     nl: "Modi & toonladders",
     sv: "Modus och skalor",
+    da: "Kirketonearter og skalaer",
     no: "Modi og skalaer",
     el: "Τρόποι και κλίμακες"
   },
@@ -4721,6 +5015,7 @@ registerColocatedStatic({
     ar: "الأنماط الكنسية، النغمات الملوّنة والوظيفة",
     nl: "Kerktoonladders, klankkleur & functie",
     sv: "Kyrkotonarter, klangfärg och funktion",
+    da: "Kirketonearter, klangfarve og funktion",
     no: "Kirketonearter, klangfarge og funksjon",
     el: "Τρόποι, χαρακτηριστικές νότες και λειτουργία"
   },
@@ -4737,6 +5032,7 @@ registerColocatedStatic({
     ar: "المقامات وأدلّتها",
     nl: "Toonsoorten & voortekens",
     sv: "Tonarter och förtecken",
+    da: "Tonearter og fortegn",
     no: "Tonearter og fortegn",
     el: "Τονικότητες και οπλισμοί"
   },
@@ -4753,6 +5049,7 @@ registerColocatedStatic({
     ar: "12 مقامًا، علامات التحويل وأنواع السلم الصغير",
     nl: "12 toonsoorten, voortekens & mineurvarianten",
     sv: "12 tonarter, förtecken och mollvarianter",
+    da: "12 tonearter, fortegn og mol-varianter",
     no: "12 tonearter, fortegn og moll-varianter",
     el: "12 τονικότητες, οπλισμοί και μορφές ελάσσονας"
   },
@@ -4769,6 +5066,7 @@ registerColocatedStatic({
     ar: "دائرة الخامسات",
     nl: "Kwintencirkel",
     sv: "Kvintcirkeln",
+    da: "Kvintcirklen",
     no: "Kvintsirkel",
     el: "Κύκλος των πεμπτών"
   },
@@ -4785,6 +5083,7 @@ registerColocatedStatic({
     ar: "الفكرة الأساسية، منطق القراءة، الفوائد والتطبيق",
     nl: "Basisidee, leeslogica, nut & praktijk",
     sv: "Grundidé, läsanvisning, nytta och praktik",
+    da: "Grundidé, læselogik, nytte og praksis",
     no: "Grunnidé, leselogikk, nytte og praksis",
     el: "Βασική ιδέα, λογική ανάγνωσης, οφέλη και εξάσκηση"
   },
@@ -4801,6 +5100,7 @@ registerColocatedStatic({
     ar: "الغناء والعزف معًا",
     nl: "Zingen & spelen",
     sv: "Sjunga och spela",
+    da: "Syng og spil",
     no: "Synge og spille",
     el: "Τραγούδι και παίξιμο"
   },
@@ -4817,6 +5117,7 @@ registerColocatedStatic({
     ar: "التناسق الحركي، الانسيابية وتمارين عملية",
     nl: "Coördinatie, groove & praktijkoefeningen",
     sv: "Koordination, groove och praktiska övningar",
+    da: "Koordination, groove og praktiske øvelser",
     no: "Koordinasjon, groove og praktiske øvelser",
     el: "Συντονισμός, ροή και πρακτικές ασκήσεις"
   },
@@ -4833,6 +5134,7 @@ registerColocatedStatic({
     ar: "التدوين والمفاتيح",
     nl: "Notenschrift & sleutels",
     sv: "Notskrift och klaver",
+    da: "Nodeskrift og nøgler",
     no: "Noteskrift og nøkler",
     el: "Σημειογραφία και κλειδιά"
   },
@@ -4849,6 +5151,7 @@ registerColocatedStatic({
     ar: "مفاتيح صول وفا وألتو، الخطوط الإضافية وعلامات التحويل",
     nl: "Viool-, bas- & altsleutel, hulplijntjes & voortekens",
     sv: "G-klav, basklav och altklav, hjälplinjer och förtecken",
+    da: "G-, F- og altnøgle, hjælpelinjer og fortegn",
     no: "Fiolin-, bass- og altnøkkel, hjelpelinjer og fortegn",
     el: "Κλειδί του σολ, του φα και του ντο, βοηθητικές γραμμές και αλλοιώσεις"
   },
@@ -4865,6 +5168,7 @@ registerColocatedStatic({
     ar: "علامات التعبير والرموز",
     nl: "Voordrachtstekens & symbolen",
     sv: "Föredragsbeteckningar och symboler",
+    da: "Foredragstegn og symboler",
     no: "Foredragstegn og symboler",
     el: "Ενδείξεις έκφρασης και σύμβολα"
   },
@@ -4881,6 +5185,7 @@ registerColocatedStatic({
     ar: "الديناميكية، السرعة، الأداء، الكودا وخرائط التكرار",
     nl: "Dynamiek, tempo, articulatie, Coda & verloop",
     sv: "Dynamik, tempo, artikulation, coda och ordningsföljd",
+    da: "Dynamik, tempo, artikulation, coda og forløb",
     no: "Dynamikk, tempo, artikulasjon, coda og forløp",
     el: "Δυναμική, τέμπο, άρθρωση, coda και πορεία του κομματιού"
   },
@@ -4897,6 +5202,7 @@ registerColocatedStatic({
     ar: "تابلاتشر",
     nl: "Tabulatuur",
     sv: "Tabulatur",
+    da: "Tabulatur",
     no: "Tabulatur",
     el: "Ταμπλατούρα"
   },
@@ -4913,6 +5219,7 @@ registerColocatedStatic({
     ar: "قراءة التابلاتشر: خطوط وأرقام وإيقاع وعلامات",
     nl: "Tabs lezen: lijnen, cijfers, ritme & speeltekens",
     sv: "Läsa tabbar: linjer, siffror, rytm och speltecken",
+    da: "Læs tabulatur: linjer, tal, rytme og spilletegn",
     no: "Lese tabs: linjer, tall, rytme og spilletegn",
     el: "Ανάγνωση ταμπλατούρας: γραμμές, αριθμοί, ρυθμός και σύμβολα"
   },
@@ -4929,6 +5236,7 @@ registerColocatedStatic({
     ar: "الإنتاج والمكساج",
     nl: "Productie & mixing",
     sv: "Produktion och mixning",
+    da: "Produktion og mixning",
     no: "Produksjon og miksing",
     el: "Παραγωγή και μίξη"
   },
@@ -4945,6 +5253,7 @@ registerColocatedStatic({
     ar: "الترددات، المعادل، الستيريو، الصدى والديناميكية",
     nl: "Frequenties, EQ, stereobeeld, galm & dynamiek",
     sv: "Frekvenser, EQ, stereobild, reverb och dynamik",
+    da: "Frekvenser, EQ, stereobillede, rumklang og dynamik",
     no: "Frekvenser, EQ, stereobilde, romklang og dynamikk",
     el: "Συχνότητες, EQ, στερεοφωνική εικόνα, αντήχηση και δυναμική"
   },
@@ -4961,6 +5270,7 @@ registerColocatedStatic({
     ar: "التوزيع الموسيقي",
     nl: "Arrangeren",
     sv: "Arrangering",
+    da: "Arrangering",
     no: "Arrangering",
     el: "Ενορχήστρωση"
   },
@@ -4977,6 +5287,7 @@ registerColocatedStatic({
     ar: "توزيع الأصوات، قوس البناء، الطبقات والآلات",
     nl: "Stemverdeling, spanningsboog & klankkleuren",
     sv: "Stämläggning, dramaturgi, lager och instrumentering",
+    da: "Stemmefordeling, spændingskurve og klangfarver",
     no: "Stemmefordeling, spenningskurve og klangfarger",
     el: "Voicings, καμπύλη μορφής, στρώματα και επιλογή οργάνων"
   },
@@ -4993,6 +5304,7 @@ registerColocatedStatic({
     ar: "مقالات واكتشافات",
     nl: "Artikelen & inzichten",
     sv: "Artiklar och upptäckter",
+    da: "Artikler og opdagelser",
     no: "Artikler og oppdagelser",
     el: "Άρθρα και ανακαλύψεις"
   },
@@ -5009,6 +5321,7 @@ registerColocatedStatic({
     ar: "مقالات معمّقة حول التاريخ وعلم النفس الموسيقي وعلم الأعصاب والارتجال — مع أمثلة صوتية مدمجة.",
     nl: "Verdiepende achtergronden over geschiedenis, muziekpsychologie, het brein en improvisatie – met directe luistervoorbeelden.",
     sv: "Fördjupande texter om historia, musikpsykologi, hjärnforskning och improvisation – med inbyggda ljudexempel.",
+    da: "Uddybende baggrund om historie, musikpsykologi, hjerne og improvisation – med direkte lydeksempler.",
     no: "Utdypende bakgrunn om historie, musikkpsykologi, hjerne og improvisasjon – med direkte lydeksempler.",
     el: "Εκτενή κείμενα για ιστορία, μουσική ψυχολογία, νευροεπιστήμη και αυτοσχεδιασμό, με ενσωματωμένα ηχητικά παραδείγματα."
   },
@@ -5025,6 +5338,7 @@ registerColocatedStatic({
     ar: "عائلات الآلات والصوت الحديث",
     nl: "Instrumentenfamilies & moderne klanken",
     sv: "Instrumentfamiljer och moderna klanger",
+    da: "Instrumentfamilier og moderne klange",
     no: "Instrumentfamilier og moderne klanger",
     el: "Οικογένειες οργάνων και σύγχρονος ήχος"
   },
@@ -5041,6 +5355,7 @@ registerColocatedStatic({
     ar: "اكتشف كيف تُنتج الآلات الصوت، ونطاقاتها وأساليب عزفها وطوابعها — من الكمان إلى السنثسايزر.",
     nl: "Ontdek hoe instrumenten fysisch klingen en welke toonbereiken en speelwijzen ze kenmerken – van viool tot synthesizer.",
     sv: "Upptäck hur instrument bildar ljud, deras omfång, spelsätt och klangfärger – från violin till synt.",
+    da: "Opdag hvordan instrumenter klinger fysisk, og hvilke toneomfang og spillemåder som præger dem – fra violin til synthesizer.",
     no: "Oppdag hvordan instrumenter klinger fysisk, og hvilke toneomfang og spillemåter som preger dem – fra fiolin til synthesizer.",
     el: "Ανακάλυψε πώς παράγουν ήχο τα όργανα, τις εκτάσεις, τους τρόπους παιξίματος και τα ηχοχρώματά τους, από το βιολί ως το συνθεσάιζερ."
   },
@@ -5057,6 +5372,7 @@ registerColocatedStatic({
     ar: "الوتريات القوسية",
     nl: "Strijkinstrumenten",
     sv: "Stråkinstrument",
+    da: "Strygeinstrumenter",
     no: "Strykeinstrumenter",
     el: "Έγχορδα με δοξάρι"
   },
@@ -5073,6 +5389,7 @@ registerColocatedStatic({
     ar: "الكمان، الفيولا، التشيلو والكونترباص",
     nl: "Viool, altviool, cello & contrabas",
     sv: "Violin, viola, cello och kontrabas",
+    da: "Violin, bratsch, cello og kontrabas",
     no: "Fiolin, bratsj, cello og kontrabass",
     el: "Βιολί, βιόλα, τσέλο και κοντραμπάσο"
   },
@@ -5089,6 +5406,7 @@ registerColocatedStatic({
     ar: "آلات النفخ الخشبية",
     nl: "Houtblaasinstrumenten",
     sv: "Träblåsinstrument",
+    da: "Treblæseinstrumenter",
     no: "Treblåseinstrumenter",
     el: "Ξύλινα πνευστά"
   },
@@ -5105,6 +5423,7 @@ registerColocatedStatic({
     ar: "الفلوت، الأوبوا، الكلارينيت، الفاجوت والساكسفون",
     nl: "Fluit, hobo, klarinet, fagot & saxofoon",
     sv: "Flöjt, oboe, klarinett, fagott och saxofon",
+    da: "Fløjte, obo, klarinet, fagot og saxofon",
     no: "Fløyte, obo, klarinett, fagott og saksofon",
     el: "Φλάουτο, όμποε, κλαρινέτο, φαγκότο και σαξόφωνο"
   },
@@ -5121,6 +5440,7 @@ registerColocatedStatic({
     ar: "آلات النفخ النحاسية",
     nl: "Koperblaasinstrumenten",
     sv: "Bleckblåsinstrument",
+    da: "Messingblæseinstrumenter",
     no: "Messingblåseinstrumenter",
     el: "Χάλκινα πνευστά"
   },
@@ -5137,6 +5457,7 @@ registerColocatedStatic({
     ar: "الترومبيت، الهورن الفرنسي، الترومبون والتيوبا",
     nl: "Trompet, hoorn, trombone & tuba",
     sv: "Trumpet, valthorn, trombon och tuba",
+    da: "Trompet, horn, trombone og tuba",
     no: "Trompet, horn, trombone og tuba",
     el: "Τρομπέτα, κόρνο, τρομπόνι και τούμπα"
   },
@@ -5153,6 +5474,7 @@ registerColocatedStatic({
     ar: "الآلات ذات المفاتيح",
     nl: "Toetsinstrumenten",
     sv: "Klaverinstrument",
+    da: "Tangentinstrumenter",
     no: "Tangentinstrumenter",
     el: "Πληκτροφόρα"
   },
@@ -5169,6 +5491,7 @@ registerColocatedStatic({
     ar: "البيانو، الهاربسيكورد، الأورغن والبيانو الكهربائي",
     nl: "Piano, klavecimbel, orgel & e-piano",
     sv: "Piano, cembalo, orgel och elpiano",
+    da: "Piano, cembalo, orgel og elpiano",
     no: "Piano, cembalo, orgel og elpiano",
     el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο και ηλεκτρικό πιάνο"
   },
@@ -5185,6 +5508,7 @@ registerColocatedStatic({
     ar: "الوتريات المنبورة والجيتار",
     nl: "Tokkelinstrumenten & gitaren",
     sv: "Knäppinstrument och gitarrer",
+    da: "Guitar og klimpreinstrumenter",
     no: "Gitar og klimpreinstrumenter",
     el: "Νυκτά και κιθάρες"
   },
@@ -5201,6 +5525,7 @@ registerColocatedStatic({
     ar: "الجيتار الأكوستيك والكهربائي، الباص والقيثارة",
     nl: "Akoestische & elektrische gitaar, basgitaar & harp",
     sv: "Akustisk gitarr, elgitarr, elbas och harpa",
+    da: "Akustisk guitar, elguitar, elbas og harpe",
     no: "Akustisk gitar, elgitar, elbass og harpe",
     el: "Ακουστική και ηλεκτρική κιθάρα, μπάσο και άρπα"
   },
@@ -5217,6 +5542,7 @@ registerColocatedStatic({
     ar: "الآلات الإيقاعية والطبول",
     nl: "Slagwerk & drums",
     sv: "Rytminstrument",
+    da: "Rytmeinstrumenter",
     no: "Rytmeinstrumenter",
     el: "Κρουστά και ντραμς"
   },
@@ -5233,6 +5559,7 @@ registerColocatedStatic({
     ar: "طقم الدرامز، الإيقاعات اليدوية وأدوار الجروف",
     nl: "Drumstel, percussie & rollen",
     sv: "Trumset, slagverk och roller",
+    da: "Trommesæt, percussion og roller",
     no: "Trommesett, perkusjon og roller",
     el: "Ντραμς, κρουστά χειρός και ρόλοι στο γκρουβ"
   },
@@ -5249,6 +5576,7 @@ registerColocatedStatic({
     ar: "الآلات الإلكترونية والاستوديو",
     nl: "Elektronisch & studio",
     sv: "Modernt och elektroniskt",
+    da: "Moderne og elektronik",
     no: "Moderne og elektronikk",
     el: "Ηλεκτρονικά και στούντιο"
   },
@@ -5265,6 +5593,7 @@ registerColocatedStatic({
     ar: "السنثسايزر، السامبلر، آلات الإيقاع وبرامج DAW",
     nl: "Synthesizers, samplers, drumcomputers & DAW",
     sv: "Synt, sampler, trummaskin och DAW",
+    da: "Synthesizer, sampler, trommemaskine og DAW",
     no: "Synthesizer, sampler, trommemaskin og DAW",
     el: "Συνθεσάιζερ, σάμπλερ, drum machines και DAW"
   },
@@ -5281,6 +5610,7 @@ registerColocatedStatic({
     ar: "الأوركسترا والفرق الموسيقية",
     nl: "Orkesten & bands",
     sv: "Orkestrar och band",
+    da: "Orkester og band",
     no: "Orkester og band",
     el: "Ορχήστρες και μπάντες"
   },
@@ -5297,6 +5627,7 @@ registerColocatedStatic({
     ar: "التشكيلات، الأدوار الصوتية وتوزيع الترددات",
     nl: "Bezetting, klankrollen & frequentieruimte",
     sv: "Besättningar, klangroller och frekvensutrymme",
+    da: "Besetninger, klangroller og frekvensrum",
     no: "Besetninger, klangroller og frekvensrom",
     el: "Σύνθεση συνόλου, ρόλοι και χώρος συχνοτήτων"
   },
@@ -5313,6 +5644,7 @@ registerColocatedStatic({
     ar: "بلا نقاط",
     nl: "Geen scores",
     sv: "Inga poäng",
+    da: "Ingen pointtal",
     no: "Ingen poengsum",
     el: "Χωρίς βαθμολογία"
   },
@@ -5329,6 +5661,7 @@ registerColocatedStatic({
     ar: "تعديل الملف الشخصي",
     nl: "Profiel bewerken",
     sv: "Redigera profil",
+    da: "Rediger profil",
     no: "Rediger profil",
     el: "Επεξεργασία προφίλ"
   },
@@ -5345,6 +5678,7 @@ registerColocatedStatic({
     ar: "ملفك الموسيقي",
     nl: "Je muzikantenprofiel",
     sv: "Din musikerprofil",
+    da: "Din musikerprofil",
     no: "Din musikerprofil",
     el: "Το μουσικό σου προφίλ"
   },
@@ -5361,6 +5695,7 @@ registerColocatedStatic({
     ar: "تفضيلات شخصية وروتين تدرّب هادئ — دون أي ضغط للأداء.",
     nl: "Persoonlijke voorkeuren & ontspannen routines — helemaal zonder prestatiedruk.",
     sv: "Personliga inställningar och lugna övningsrutiner – helt utan prestationspress.",
+    da: "Personlige præferencer og rolige rutiner – helt uden fremdriftspres.",
     no: "Personlige preferanser og rolige rutiner – helt uten fremdriftspress.",
     el: "Προσωπικές προτιμήσεις και ήρεμες συνήθειες εξάσκησης, χωρίς καμία πίεση επίδοσης."
   },
@@ -5377,6 +5712,7 @@ registerColocatedStatic({
     ar: "اسم العرض للترحيب",
     nl: "Roepnaam voor de begroeting",
     sv: "Namn för hälsningen",
+    da: "Navn til hilsen",
     no: "Navn til hilsen",
     el: "Όνομα για τον χαιρετισμό"
   },
@@ -5393,6 +5729,7 @@ registerColocatedStatic({
     ar: "مثلًا: اسمك (اختياري)",
     nl: "bijv. Je naam (optioneel)",
     sv: "t.ex. ditt namn (valfritt)",
+    da: "f.eks. Dit navn (valgfrit)",
     no: "f.eks. Ditt navn (valgfritt)",
     el: "π.χ. το όνομά σου (προαιρετικά)"
   },
@@ -5409,6 +5746,7 @@ registerColocatedStatic({
     ar: "دورك",
     nl: "Je rol",
     sv: "Din roll",
+    da: "Din rolle",
     no: "Din rolle",
     el: "Ο ρόλος σου"
   },
@@ -5425,6 +5763,7 @@ registerColocatedStatic({
     ar: "آلاتك الموسيقية",
     nl: "Jouw instrumenten",
     sv: "Dina instrument",
+    da: "Dine instrumenter",
     no: "Dine instrumenter",
     el: "Τα όργανά σου"
   },
@@ -5441,6 +5780,7 @@ registerColocatedStatic({
     ar: "مجالات التركيز في التدرّب",
     nl: "Focusgebieden",
     sv: "Fokusområden i övningen",
+    da: "Øvningsområder",
     no: "Øvingsområder",
     el: "Τομείς εξάσκησης"
   },
@@ -5457,6 +5797,7 @@ registerColocatedStatic({
     ar: "البدء السريع والخلطات",
     nl: "Snelstart & Mixen",
     sv: "Snabbstart och mixar",
+    da: "Hurtigstart og mixer",
     no: "Hurtigstart og mikser",
     el: "Γρήγορη έναρξη και μιξ"
   },
@@ -5473,6 +5814,7 @@ registerColocatedStatic({
     ar: "إعداداتك المفضّلة — ابدأها في أي وقت بلمسة واحدة.",
     nl: "Persoonlijke favoriete instellingen – direct te starten, helemaal zonder beoordeling.",
     sv: "Dina favoritkombinationer – starta när som helst med ett tryck.",
+    da: "Personlige favoritopsætning – klare til at startes med ét tryk, helt uden vurdering.",
     no: "Personlige favorittoppsett – klare til å startes med ett trykk, helt uten vurdering.",
     el: "Οι αγαπημένες σου ρυθμίσεις, έτοιμες με ένα πάτημα."
   },
@@ -5489,6 +5831,7 @@ registerColocatedStatic({
     ar: "+ إنشاء خلطة جديدة",
     nl: "+ Nieuwe mix maken",
     sv: "+ Skapa ny mix",
+    da: "+ Lag ny mix",
     no: "+ Lag ny miks",
     el: "+ Δημιουργία νέου μιξ"
   },
@@ -5505,6 +5848,7 @@ registerColocatedStatic({
     ar: "حفظ التمرين الحالي",
     nl: "Huidige oefening bewaren",
     sv: "Spara aktuell övning",
+    da: "Gem denne øvelse",
     no: "Lagre gjeldende øvelse",
     el: "Αποθήκευση τρέχουσας άσκησης"
   },
@@ -5521,6 +5865,7 @@ registerColocatedStatic({
     ar: "اسم الخلطة",
     nl: "Naam van de mix",
     sv: "Mixens namn",
+    da: "Navn på mixet",
     no: "Navn på miksen",
     el: "Όνομα μιξ"
   },
@@ -5537,6 +5882,7 @@ registerColocatedStatic({
     ar: "مثلًا: روتين المساء",
     nl: "bijv. Avondroutine",
     sv: "t.ex. Kvällsrutin",
+    da: "f.eks. Aftenrutine",
     no: "f.eks. Kveldsrutine",
     el: "π.χ. Βραδινή ρουτίνα"
   },
@@ -5553,6 +5899,7 @@ registerColocatedStatic({
     ar: "تمرين",
     nl: "Oefening",
     sv: "Övning",
+    da: "Øvelse",
     no: "Øvelse",
     el: "Άσκηση"
   },
@@ -5569,6 +5916,7 @@ registerColocatedStatic({
     ar: "المستوى / النطاق",
     nl: "Niveau / Bereik",
     sv: "Nivå / omfång",
+    da: "Niveau / omfang",
     no: "Nivå / omfang",
     el: "Επίπεδο / Έκταση"
   },
@@ -5585,6 +5933,7 @@ registerColocatedStatic({
     ar: "سرعة الإيقاع",
     nl: "Tempo",
     sv: "Tempo",
+    da: "Tempo",
     no: "Tempo",
     el: "Τέμπο"
   },
@@ -5601,6 +5950,7 @@ registerColocatedStatic({
     ar: "السرعة الافتراضية",
     nl: "Standaardtempo",
     sv: "Standardtempo",
+    da: "Standardtempo",
     no: "Standardtempo",
     el: "Τυπικό τέμπο"
   },
@@ -5617,6 +5967,7 @@ registerColocatedStatic({
     ar: "70 BPM (هادئ)",
     nl: "70 BPM (Rustig)",
     sv: "70\u00a0BPM (lugnt)",
+    da: "70 BPM (Rolig)",
     no: "70 BPM (Rolig)",
     el: "70\u00a0BPM (ήρεμα)"
   },
@@ -5633,6 +5984,7 @@ registerColocatedStatic({
     ar: "85 BPM (مريح)",
     nl: "85 BPM (Ontspannen)",
     sv: "85\u00a0BPM (avspänt)",
+    da: "85 BPM (Afslappet)",
     no: "85 BPM (Avslappet)",
     el: "85\u00a0BPM (χαλαρά)"
   },
@@ -5649,6 +6001,7 @@ registerColocatedStatic({
     ar: "95 BPM (معتدل)",
     nl: "95 BPM (Gemiddeld)",
     sv: "95\u00a0BPM (medel)",
+    da: "95 BPM (Middel)",
     no: "95 BPM (Middels)",
     el: "95\u00a0BPM (μέτρια)"
   },
@@ -5665,6 +6018,7 @@ registerColocatedStatic({
     ar: "110 BPM (نشيط)",
     nl: "110 BPM (Vlot)",
     sv: "110\u00a0BPM (raskt)",
+    da: "110 BPM (Livlig)",
     no: "110 BPM (Livlig)",
     el: "110\u00a0BPM (ζωηρά)"
   },
@@ -5681,6 +6035,7 @@ registerColocatedStatic({
     ar: "125 BPM (سريع)",
     nl: "125 BPM (Energiek)",
     sv: "125\u00a0BPM (sportigt)",
+    da: "125 BPM (Frisk)",
     no: "125 BPM (Frisk)",
     el: "125\u00a0BPM (γρήγορα)"
   },
@@ -5697,6 +6052,7 @@ registerColocatedStatic({
     ar: "حفظ الخلطة",
     nl: "Mix opslaan",
     sv: "Spara mix",
+    da: "Gem mix",
     no: "Lagre miks",
     el: "Αποθήκευση μιξ"
   },
@@ -5713,6 +6069,7 @@ registerColocatedStatic({
     ar: "إلغاء",
     nl: "Annuleren",
     sv: "Avbryt",
+    da: "Annuller",
     no: "Avbryt",
     el: "Ακύρωση"
   },
@@ -5729,6 +6086,7 @@ registerColocatedStatic({
     ar: "التدوين الموسيقي",
     nl: "Muzikale notatie",
     sv: "Musikaliskt skrivsätt",
+    da: "Musikalsk skrivemåde",
     no: "Musikalsk skrivemåte",
     el: "Μουσική γραφή"
   },
@@ -5745,6 +6103,7 @@ registerColocatedStatic({
     ar: "أسماء النغمات والتسميات في تمارينك.",
     nl: "Nootnamen en labels die in je oefeningen worden gebruikt.",
     sv: "Notnamn och beteckningar som används i dina övningar.",
+    da: "Vælg, hvordan tonenavnene skal vises i dine øvelser.",
     no: "Tonenavn og merking som brukes i øvelsene dine.",
     el: "Ονόματα νοτών και ετικέτες στις ασκήσεις σου."
   },
@@ -5761,6 +6120,7 @@ registerColocatedStatic({
     ar: "تسمية النغمات",
     nl: "Nootbenaming",
     sv: "Tonnamn",
+    da: "Tonenavne",
     no: "Tonenavn",
     el: "Ονομασία των φθόγγων"
   },
@@ -5777,6 +6137,7 @@ registerColocatedStatic({
     ar: "الألمانية (H / B / Cis)",
     nl: "Duits (H / B / Cis)",
     sv: "Traditionell (H / B / Ciss)",
+    da: "Dansk (H / B / Cis)",
     no: "Norsk (H / B / Ciss)",
     el: "Γερμανική (H / B / Cis)"
   },
@@ -5793,6 +6154,7 @@ registerColocatedStatic({
     ar: "الدولية (B / Bb / C#)",
     nl: "Internationaal (B / Bb / C#)",
     sv: "Internationell (B / Bb / C#)",
+    da: "International (B / Bb / C#)",
     no: "Internasjonal (B / Bb / C#)",
     el: "Διεθνής (B / Bb / C#)"
   },
@@ -5809,6 +6171,7 @@ registerColocatedStatic({
     ar: "اختصارات المسافات",
     nl: "Intervalnaamgeving",
     sv: "Intervallnamn",
+    da: "Intervalnavn",
     no: "Intervallnavn",
     el: "Ονομασία διαστημάτων"
   },
@@ -5825,6 +6188,7 @@ registerColocatedStatic({
     ar: "الألمانية (P / G / k)",
     nl: "Duits (P / G / k)",
     sv: "Tysk (P / G / k)",
+    da: "Tysk (P / G / k)",
     no: "Tysk (P / G / k)",
     el: "Γερμανική (P / G / k)"
   },
@@ -5841,6 +6205,7 @@ registerColocatedStatic({
     ar: "الدولية (P / M / m)",
     nl: "Internationaal (P / M / m)",
     sv: "Internationell (P / M / m)",
+    da: "International (P / M / m)",
     no: "Internasjonal (P / M / m)",
     el: "Διεθνής (P / M / m)"
   },
@@ -5857,6 +6222,7 @@ registerColocatedStatic({
     ar: "تسميات لوحة المفاتيح (الصولفيج والألحان)",
     nl: "Klavierlabels (solfège & melodie)",
     sv: "Etiketter på klaviaturen (solfège och melodi)",
+    da: "Klaviatur-markering (solfège og melodi)",
     no: "Klaviatur-merking (solfège og melodi)",
     el: "Ετικέτες πλήκτρων (σολφέζ και μελωδίες)"
   },
@@ -5873,6 +6239,7 @@ registerColocatedStatic({
     ar: "المقاطع (Do – Ti)",
     nl: "Lettergrepen (Do – Ti)",
     sv: "Stavelser (Do – Ti)",
+    da: "Stavelser (Do – Ti)",
     no: "Stavelser (Do – Ti)",
     el: "Συλλαβές (Do – Ti)"
   },
@@ -5889,6 +6256,7 @@ registerColocatedStatic({
     ar: "درجات السلم (1 – 7)",
     nl: "Toontrappen (1 – 7)",
     sv: "Skalsteg (1 – 7)",
+    da: "Skalatrin (1 – 7)",
     no: "Skalatrinn (1 – 7)",
     el: "Αριθμοί βαθμίδων (1 – 7)"
   },
@@ -5905,6 +6273,7 @@ registerColocatedStatic({
     ar: "تسمية التآلفات (القفلات)",
     nl: "Akkoordaanduiding (Cadensen)",
     sv: "Ackordbeteckning (kadenser)",
+    da: "Akkordbetegnelse (kadencer)",
     no: "Akkordbetegnelse (kadenser)",
     el: "Ετικέτες συγχορδιών (πτώσεις)"
   },
@@ -5921,6 +6290,7 @@ registerColocatedStatic({
     ar: "الدرجات (I – IV – V)",
     nl: "Trappen (I – IV – V)",
     sv: "Steg (I – IV – V)",
+    da: "Trin (I – IV – V)",
     no: "Trinn (I – IV – V)",
     el: "Βαθμίδες (I – IV – V)"
   },
@@ -5937,6 +6307,7 @@ registerColocatedStatic({
     ar: "الوظائف (T – S – D)",
     nl: "Functies (T – S – D)",
     sv: "Funktioner (T – S – D)",
+    da: "Funktioner (T – S – D)",
     no: "Funksjoner (T – S – D)",
     el: "Λειτουργίες (T – S – D)"
   },
@@ -5953,6 +6324,7 @@ registerColocatedStatic({
     ar: "محلي وخاص",
     nl: "Lokaal & Privé",
     sv: "Lokalt och privat",
+    da: "Lokalt og privat",
     no: "Lokalt og privat",
     el: "Τοπικά και ιδιωτικά"
   },
@@ -5969,6 +6341,7 @@ registerColocatedStatic({
     ar: "معلومات حول محلي وخاص",
     nl: "Info over Lokaal & Privé",
     sv: "Info om lokalt och privat",
+    da: "Info om Lokalt og privat",
     no: "Info om Lokalt og privat",
     el: "Πληροφορίες για «Τοπικά και ιδιωτικά»"
   },
@@ -5985,6 +6358,7 @@ registerColocatedStatic({
     ar: "محلي بنسبة 100% على جهازك",
     nl: "100 % lokaal op je apparaat",
     sv: "100\u00a0% lokalt på din enhet",
+    da: "100 % lokalt på din enhed",
     no: "100 % lokalt på enheten din",
     el: "100\u00a0% τοπικά στη συσκευή σου"
   },
@@ -6001,6 +6375,7 @@ registerColocatedStatic({
     ar: "بلا حساب وبلا خادم خاص وبلا تتبّع — يحفظ Lauscher ملفك الشخصي وتقدمك وإعداداتك محليًا على جهازك (باستثناء النسخ الاحتياطية للجهاز أو النسخ التي تشاركها). يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا كملف صوتي.",
     nl: "Geen account, geen eigen server, geen tracking — Lauscher slaat je profiel, oefenvoortgang en instellingen lokaal op je apparaat op (apparaatback-ups of eigen back-ups uitgezonderd). Microfooninvoer wordt alleen live geanalyseerd en nooit als audio opgeslagen.",
     sv: "Inget konto, ingen egen server, ingen spårning. Lauscher sparar din profil, dina framsteg och dina inställningar lokalt på enheten (undantaget enhetens säkerhetskopior eller kopior du själv delar). Mikrofonen analyseras bara direkt och sparas aldrig som ljud.",
+    da: "Ingen konto, ingen egen server, ingen sporing – Lauscher gemmer profil, øvestatus og indstillinger lokalt på din enhed (bortset fra enhedens sikkerhedskopier eller egne eksporter). Mikrofoninput analyseres kun direkte og gemmes aldrig som lyd.",
     no: "Ingen konto, ingen egen server, ingen sporing – Lauscher lagrer profil, øvingsstatus og innstillinger lokalt på enheten din (bortsett fra enhetens sikkerhetskopier eller egne eksporter). Mikrofoninndata analyseres bare direkte og lagres aldri som lyd.",
     el: "Χωρίς λογαριασμό, χωρίς δικό μας διακομιστή, χωρίς παρακολούθηση. Ο Lauscher αποθηκεύει το προφίλ, την πρόοδο και τις ρυθμίσεις σου τοπικά στη συσκευή (εξαιρούνται αντίγραφα της συσκευής ή όσα μοιράζεσαι εσύ). Το μικρόφωνο αναλύεται μόνο ζωντανά και ποτέ δεν αποθηκεύεται ως ήχος."
   },
@@ -6017,6 +6392,7 @@ registerColocatedStatic({
     ar: "ماذا يشمل «نسخ احتياطي للملف»",
     nl: "Wat “Profiel back-uppen” bevat",
     sv: "Vad ”Säkerhetskopiera profil” innehåller",
+    da: "Hvad »Sikkerhedskopier profil« indeholder",
     no: "Hva «Sikkerhetskopier profil» inneholder",
     el: "Τι περιλαμβάνει το «Αντίγραφο προφίλ»"
   },
@@ -6033,6 +6409,7 @@ registerColocatedStatic({
     ar: "ملف نسخ احتياطي غير مشفّر (.json) للانتقال إلى جهاز آخر: الاسم والآلات، وتقدم التمارين، وسجل الاختبارات، والإنجازات، وأي إحصاءات تمرين محفوظة، والتوليفات الخاصة، والسمات المخصّصة، والتذكيرات، وإعدادات العرض (من دون رمز PIN للوالدين).",
     nl: "Een onversleuteld back-upbestand (.json) voor als je van apparaat wisselt: naam & instrumenten, oefenvoortgang, examengeschiedenis, mijlpalen, opgeslagen oefenstatistieken, eigen mixen, eigen thema's, herinneringen en weergave-instellingen (zonder ouder-pincode).",
     sv: "En okrypterad säkerhetskopia (.json) för byte av enhet: namn och instrument, framsteg, provhistorik, milstolpar, eventuell sparad övningsstatistik, egna mixar, egna teman, påminnelser och visningsinställningar (utan föräldra-PIN).",
+    da: "En ukrypteret sikkerhedskopifil (.json) for skift af enhed: navn og instrumenter, øvestatus, prøvehistorik, milepæle, eventuel gemt øvestatistik, egne mix, egne temaer, påmindelser og visningsindstillinger (uden forældre-PIN).",
     no: "En ukryptert sikkerhetskopifil (.json) for enhetsbytte: navn og instrumenter, øvingsstatus, prøvehistorikk, milepæler, eventuell lagret øvingsstatistikk, egne mikser, egne temaer, påminnelser og visningsinnstillinger (uten foreldre-PIN).",
     el: "Ένα μη κρυπτογραφημένο αρχείο (.json) για αλλαγή συσκευής: όνομα και όργανα, πρόοδος, ιστορικό εξετάσεων, ορόσημα, τυχόν στατιστικά εξάσκησης, δικά σου μιξ και θέματα, υπενθυμίσεις και ρυθμίσεις εμφάνισης (χωρίς το γονικό PIN)."
   },
@@ -6049,6 +6426,7 @@ registerColocatedStatic({
     ar: "الانتقال إلى جهاز جديد والاستعادة",
     nl: "Apparaat wisselen & herstellen",
     sv: "Byta enhet och återställa",
+    da: "Skift af enhed og gendannelse",
     no: "Enhetsbytte og gjenoppretting",
     el: "Αλλαγή συσκευής και επαναφορά"
   },
@@ -6065,6 +6443,7 @@ registerColocatedStatic({
     ar: "افتح Lauscher على جهازك الجديد واضغط على «استعادة ملف» — فيعود ملفك الشخصي وتقدمك في التعلم فورًا. وتبقى إحصاءات التمرين متوقفة هناك حتى تقوم بتفعيلها. يمكنك نقل الملف مباشرة عبر «مشاركة».",
     nl: "Open Lauscher op het nieuwe apparaat en tik op “Profiel laden” — je profiel en leervoortgang zijn meteen weer terug. Oefenstatistieken blijven daar uitgeschakeld totdat je ze aanzet. Je kunt het bestand direct via “Delen” overzetten.",
     sv: "Öppna Lauscher på din nya enhet och tryck på ”Läs in profil”, så är din profil och dina framsteg tillbaka direkt. Övningsstatistiken är avstängd där tills du slår på den. Du kan föra över filen direkt via ”Dela”.",
+    da: "Åbn Lauscher på den nye enhed og tryk på »Indlæs profil« – så er profilen og læringsstatus tilbage med det samme. Øvestatistikken forbliver slået fra der til du slår den til. Du kan overføre filen direkte via »Del«.",
     no: "Åpne Lauscher på den nye enheten og trykk på «Last inn profil» – så er profilen og læringsstatusen tilbake med én gang. Øvingsstatistikken forblir slått av der til du slår den på. Du kan overføre filen direkte via «Del».",
     el: "Άνοιξε τον Lauscher στη νέα συσκευή και πάτησε «Φόρτωση προφίλ». Το προφίλ και η πρόοδός σου επιστρέφουν αμέσως. Τα στατιστικά εξάσκησης μένουν εκεί κλειστά, μέχρι να τα ενεργοποιήσεις. Μπορείς να μεταφέρεις το αρχείο απευθείας με «Κοινοποίηση»."
   },
@@ -6081,6 +6460,7 @@ registerColocatedStatic({
     ar: "متى يُنصح بأخذ نسخة احتياطية",
     nl: "Wanneer een back-up vooral handig is",
     sv: "När en säkerhetskopia lönar sig",
+    da: "Når en sikkerhedskopi er ekstra nyttig",
     no: "Når en sikkerhetskopi er ekstra nyttig",
     el: "Πότε αξίζει ένα αντίγραφο"
   },
@@ -6097,6 +6477,7 @@ registerColocatedStatic({
     ar: "قبل تغيير الجهاز أو إعادة تثبيت التطبيق أو مسح بيانات المتصفح. وفي Safari على الجوال يُنصح بأخذ نسخة من حين لآخر لأن iOS قد يحذف بيانات المواقع التي لم تُفتح لمدة 7 أيام.",
     nl: "Voordat je van apparaat wisselt, de app opnieuw installeert of browsergegevens wist. In mobiele Safari is af en toe een back-up aan te raden, omdat iOS ongebruikte websitegegevens na 7 dagen kan wissen.",
     sv: "Innan du byter enhet, installerar om appen eller rensar webbläsardata. I Safari på mobilen rekommenderas en säkerhetskopia då och då, eftersom iOS kan radera oanvända webbplatsdata efter 7\u00a0dagar.",
+    da: "Før et skift af enhed, ny installation eller sletning af browserdata. I mobil-Safari anbefales en sikkerhedskopi af og til, siden iOS kan slette ubrugte webstedsdata efter 7 dage.",
     no: "Før et enhetsbytte, ny installasjon eller sletting av nettleserdata. I mobil-Safari anbefales en sikkerhetskopi av og til, siden iOS kan slette ubrukte nettsteddata etter 7 dager.",
     el: "Πριν από αλλαγή συσκευής, επανεγκατάσταση της εφαρμογής ή διαγραφή δεδομένων του προγράμματος περιήγησης. Στο Safari για κινητά συνιστάται ένα αντίγραφο κάπου κάπου, γιατί το iOS μπορεί να σβήσει αχρησιμοποίητα δεδομένα ιστοτόπων μετά από 7\u00a0ημέρες."
   },
@@ -6113,6 +6494,7 @@ registerColocatedStatic({
     ar: "فهمت",
     nl: "Begrepen",
     sv: "Okej",
+    da: "Forstået",
     no: "Forstått",
     el: "Κατάλαβα"
   },
@@ -6129,6 +6511,7 @@ registerColocatedStatic({
     ar: "ملاحظة لـ Safari: يحذف iOS البيانات المحلية للمواقع التي لم تُفتح منذ 7 أيام. احفظ نسخة من ملفك الشخصي من حين لآخر. كتطبيق على الشاشة الرئيسية («مشاركة ← إضافة إلى الشاشة الرئيسية») تبقى البيانات محفوظة، لكنه يبدأ بتخزين خاص به، لذا احفظ ملفك الشخصي أولًا ثم حمّله هناك.",
     nl: "Tip voor Safari: iOS verwijdert lokale gegevens van websites die 7 dagen niet zijn geopend. Maak af en toe een back-up van je profiel. Als app op je beginscherm (“Delen → Zet op beginscherm”) blijven de gegevens bewaard – maar die start met eigen opslag, dus maak eerst een back-up van je profiel en laad die daar.",
     sv: "Info för Safari: iOS raderar lokala data för webbplatser som inte har öppnats på 7 dagar. Säkerhetskopiera din profil då och då. Som app på hemskärmen (”Dela → Lägg till på hemskärmen”) finns dina data kvar, men den börjar med ett eget lagringsutrymme. Säkerhetskopiera därför profilen först och läs in den där.",
+    da: "Tip for Safari: iOS sletter lokale data for websider som ikke har været åbnet på 7 dage. Tag sikkerhedskopi af profilen af og til. Som app på hjemmeskærmen (»Del → Tilføj på hjemmeskærm«) beholdes dataene – men den starter med egen lagring, så sikkerhedskopier profilen først og last den ind der.",
     no: "Tips for Safari: iOS sletter lokale data for nettsider som ikke har vært åpnet på 7 dager. Ta sikkerhetskopi av profilen av og til. Som app på Hjem-skjermen («Del → Legg til på Hjem-skjerm») beholdes dataene – men den starter med egen lagring, så sikkerhetskopier profilen først og last den inn der.",
     el: "Σημείωση για το Safari: το iOS διαγράφει τοπικά δεδομένα ιστοτόπων που δεν άνοιξαν για 7 ημέρες. Κράτα κάπου κάπου αντίγραφο του προφίλ σου. Ως εφαρμογή στην οθόνη Αφετηρίας («Κοινή χρήση → Προσθήκη στην οθόνη Αφετηρίας») τα δεδομένα διατηρούνται, αλλά ξεκινά με δικό της χώρο αποθήκευσης. Γι’ αυτό φτιάξε πρώτα αντίγραφο και φόρτωσέ το εκεί."
   },
@@ -6145,6 +6528,7 @@ registerColocatedStatic({
     ar: "النسخ الاحتياطي وإعادة ضبط الملف الشخصي",
     nl: "Back-up & profiel resetten",
     sv: "Säkerhetskopiering och återställning av profil",
+    da: "Sikkerhedskopi og nulstil profil",
     no: "Sikkerhetskopi og tilbakestill profil",
     el: "Αντίγραφο και επαναφορά προφίλ"
   },
@@ -6161,6 +6545,7 @@ registerColocatedStatic({
     ar: "لا خوادم ولا تتبّع — تبقى تفضيلاتك وسجلّ اختباراتك محليًا ويمكن حفظها في ملف.",
     nl: "Geen server, geen tracking – je voorkeuren en examens blijven lokaal en je kunt ze als bestand opslaan.",
     sv: "Ingen server, ingen spårning. Dina inställningar och din provhistorik stannar lokalt och kan sparas som en fil.",
+    da: "Ingen server, ingen sporing – indstillingerne og dine prøver forbliver lokale og kan gemmes som en fil.",
     no: "Ingen server, ingen sporing – innstillingene og prøvene dine forblir lokale og kan lagres som en fil.",
     el: "Χωρίς διακομιστή και παρακολούθηση. Προτιμήσεις και ιστορικό εξετάσεων μένουν τοπικά και αποθηκεύονται ως αρχείο."
   },
@@ -6177,6 +6562,7 @@ registerColocatedStatic({
     ar: "نسخ احتياطي للملف",
     nl: "Profiel back-uppen",
     sv: "Säkerhetskopiera profil",
+    da: "Sikkerhedskopier profil",
     no: "Sikkerhetskopier profil",
     el: "Αντίγραφο προφίλ"
   },
@@ -6193,6 +6579,7 @@ registerColocatedStatic({
     ar: "«نسخ احتياطي للملف» يحفظ كل ما تحتاجه لتغيير الجهاز في ملف واحد: الملف الشخصي وتقدم التمارين وسجل الاختبارات والإنجازات وإعدادات العرض.",
     nl: "“Profiel back-uppen” slaat alles voor een apparaatwissel op in één bestand: profiel, oefenvoortgang, examengeschiedenis, mijlpalen en weergave.",
     sv: "”Säkerhetskopiera profil” sparar allt du behöver för att byta enhet i en fil: profil, framsteg, provhistorik, milstolpar och visningsinställningar.",
+    da: "»Sikkerhedskopier profil« gemmer alt for et skift af enhed i én fil: profil, øvestatus, prøvehistorik, milepæle og visningsindstillinger.",
     no: "«Sikkerhetskopier profil» lagrer alt for et enhetsbytte i én fil: profil, øvingsstatus, prøvehistorikk, milepæler og visningsinnstillinger.",
     el: "Το «Αντίγραφο προφίλ» αποθηκεύει σε ένα αρχείο όλα όσα χρειάζεσαι για αλλαγή συσκευής: προφίλ, πρόοδο, ιστορικό εξετάσεων, ορόσημα και ρυθμίσεις εμφάνισης."
   },
@@ -6209,6 +6596,7 @@ registerColocatedStatic({
     ar: "كيف ترغب في حفظ نسخة احتياطية من ملفك؟",
     nl: "Hoe wil je je profiel back-uppen?",
     sv: "Hur vill du säkerhetskopiera din profil?",
+    da: "Hvordan vil du sikkerhedskopiere din profil?",
     no: "Hvordan vil du sikkerhetskopiere profilen din?",
     el: "Πώς θέλεις να κρατήσεις αντίγραφο του προφίλ σου;"
   },
@@ -6225,6 +6613,7 @@ registerColocatedStatic({
     ar: "حفظ على الجهاز",
     nl: "Opslaan op apparaat",
     sv: "Spara på enheten",
+    da: "Gem på enhed",
     no: "Lagre på enhet",
     el: "Αποθήκευση στη συσκευή"
   },
@@ -6241,6 +6630,7 @@ registerColocatedStatic({
     ar: "مشاركة …",
     nl: "Delen …",
     sv: "Dela\u00a0…",
+    da: "Del …",
     no: "Del …",
     el: "Κοινοποίηση\u00a0…"
   },
@@ -6257,6 +6647,7 @@ registerColocatedStatic({
     ar: "استيراد ملف",
     nl: "Profiel laden",
     sv: "Läs in profil",
+    da: "Indlæs profil",
     no: "Last inn profil",
     el: "Φόρτωση προφίλ"
   },
@@ -6273,6 +6664,7 @@ registerColocatedStatic({
     ar: "تحميل الملف الشخصي؟",
     nl: "Profiel laden?",
     sv: "Läsa in profilen?",
+    da: "Indlæs profil?",
     no: "Laste inn profil?",
     el: "Φόρτωση προφίλ;"
   },
@@ -6289,6 +6681,7 @@ registerColocatedStatic({
     ar: "يستعيد Lauscher هذه النسخة مع تقدّم التمرين والاختبارات والإنجازات – دون الحاجة إلى إعداد.",
     nl: "Lauscher neemt deze back-up over met je oefenvoortgang, examens en mijlpalen – instellen is niet nodig.",
     sv: "Lauscher tar över säkerhetskopian med dina framsteg, prov och milstolpar – ingen konfigurering behövs.",
+    da: "Lauscher indlæser dine fremskridt, prøver og milepæle fra sikkerhedskopien og springer opsætningen over.",
     no: "Lauscher tar i bruk denne sikkerhetskopien med øvingsstatus, prøver og milepæler – oppsettet hoppes over.",
     el: "Ο Lauscher παίρνει από αυτό το αντίγραφο την πρόοδο, τις εξετάσεις και τα ορόσημά σου. Δεν χρειάζεται ρύθμιση."
   },
@@ -6305,6 +6698,7 @@ registerColocatedStatic({
     ar: "ستحلّ النسخة الاحتياطية محلّ ملفك الحالي على هذا الجهاز – مع تقدّم التمرين والاختبارات والإنجازات.",
     nl: "De back-up vervangt je huidige profiel op dit apparaat – inclusief oefenvoortgang, examens en mijlpalen.",
     sv: "Säkerhetskopian ersätter din nuvarande profil på den här enheten – inklusive framsteg, prov och milstolpar.",
+    da: "Sikkerhedskopien erstatter din nuværende profil på denne enhed – med øvestatus, prøver og milepæle.",
     no: "Sikkerhetskopien erstatter den nåværende profilen din på denne enheten – med øvingsstatus, prøver og milepæler.",
     el: "Το αντίγραφο αντικαθιστά το τωρινό προφίλ σε αυτή τη συσκευή, μαζί με πρόοδο, εξετάσεις και ορόσημα."
   },
@@ -6321,6 +6715,7 @@ registerColocatedStatic({
     ar: "تاريخ الحفظ",
     nl: "Opgeslagen op",
     sv: "Sparad den",
+    da: "Gemt",
     no: "Lagret",
     el: "Ημερομηνία"
   },
@@ -6337,6 +6732,7 @@ registerColocatedStatic({
     ar: "الاختبارات",
     nl: "Examens",
     sv: "Prov",
+    da: "Prøver",
     no: "Prøver",
     el: "Εξετάσεις"
   },
@@ -6353,6 +6749,7 @@ registerColocatedStatic({
     ar: "الإنجازات",
     nl: "Mijlpalen",
     sv: "Milstolpar",
+    da: "Milepæle",
     no: "Milepæler",
     el: "Ορόσημα"
   },
@@ -6369,6 +6766,7 @@ registerColocatedStatic({
     ar: "هذه النسخة الاحتياطية من إصدار أحدث من Lauscher. ما لا يعرفه هذا الإصدار بعد لن يُنقل.",
     nl: "Deze back-up komt uit een nieuwere versie van Lauscher. Wat deze versie nog niet kent, wordt overgeslagen.",
     sv: "Säkerhetskopian kommer från en nyare version av Lauscher. Det som den här versionen inte känner till hoppas över.",
+    da: "Denne sikkerhedskopi kommer fra en nyere version af Lauscher. Det som denne version ikke kender til endnu, bliver ikke taget med.",
     no: "Denne sikkerhetskopien kommer fra en nyere versjon av Lauscher. Det som denne versjonen ikke kjenner til ennå, blir ikke tatt med.",
     el: "Το αντίγραφο προέρχεται από νεότερη έκδοση του Lauscher. Ό,τι δεν γνωρίζει ακόμη αυτή η έκδοση θα παραλειφθεί."
   },
@@ -6385,6 +6783,7 @@ registerColocatedStatic({
     ar: "نصيحة: احفظ ملفك الحالي أولاً إن أردت الاحتفاظ به.",
     nl: "Tip: Maak eerst een back-up van je huidige profiel als je het wilt bewaren.",
     sv: "Tips: Säkerhetskopiera din nuvarande profil först om du vill behålla den.",
+    da: "Tip: Sikkerhedskopier din nuværende profil først hvis du vil beholde den.",
     no: "Tips: Sikkerhetskopier din nåværende profil først hvis du vil beholde den.",
     el: "Συμβουλή: αν θέλεις να κρατήσεις το τωρινό προφίλ, φτιάξε πρώτα αντίγραφό του."
   },
@@ -6401,6 +6800,7 @@ registerColocatedStatic({
     ar: "إلغاء",
     nl: "Annuleren",
     sv: "Avbryt",
+    da: "Annuller",
     no: "Avbryt",
     el: "Ακύρωση"
   },
@@ -6417,6 +6817,7 @@ registerColocatedStatic({
     ar: "تحميل واستبدال",
     nl: "Laden & vervangen",
     sv: "Läs in och ersätt",
+    da: "Indlæs og erstat",
     no: "Last inn og erstatt",
     el: "Αντικατάσταση"
   },
@@ -6433,6 +6834,7 @@ registerColocatedStatic({
     ar: "إعادة ضبط الملف الشخصي",
     nl: "Profiel resetten",
     sv: "Återställ profil",
+    da: "Nulstil profil",
     no: "Tilbakestill profil",
     el: "Επαναφορά προφίλ"
   },
@@ -6449,6 +6851,7 @@ registerColocatedStatic({
     ar: "إعادة ضبط التطبيق",
     nl: "App-reset",
     sv: "Återställning av appen",
+    da: "Nulstil app",
     no: "Tilbakestill app",
     el: "Επαναφορά εφαρμογής"
   },
@@ -6465,6 +6868,7 @@ registerColocatedStatic({
     ar: "سجلّ الاختبارات",
     nl: "Examengeschiedenis",
     sv: "Provhistorik",
+    da: "Prøvehistorik",
     no: "Prøvehistorikk",
     el: "Ιστορικό εξετάσεων"
   },
@@ -6481,6 +6885,7 @@ registerColocatedStatic({
     ar: "اختبارات الفئات المكتملة وأفضل نتائجك (محفوظة محليًا على جهازك).",
     nl: "Je voltooide categorie-examens en persoonlijke records (lokaal op je apparaat).",
     sv: "Dina genomförda kategoriprov och personliga rekord (sparas lokalt på din enhet).",
+    da: "Dine fuldførte kategoriprøver og bedste resultater (gemt lokalt på din enhed).",
     no: "Dine fullførte kategoriprøver og beste resultater (lagret lokalt på enheten din).",
     el: "Οι ολοκληρωμένες εξετάσεις και τα καλύτερά σου αποτελέσματα (αποθηκευμένα τοπικά στη συσκευή)."
   },
@@ -6497,6 +6902,7 @@ registerColocatedStatic({
     ar: "الإنجازات",
     nl: "Mijlpalen",
     sv: "Milstolpar",
+    da: "Milepæle",
     no: "Milepæler",
     el: "Ορόσημα"
   },
@@ -6513,6 +6919,7 @@ registerColocatedStatic({
     ar: "تذكارات موسيقية لطيفة — محلية 100%، بلا ضغط، ويمكن إخفاؤها في أي وقت.",
     nl: "Kleine muzikale herinneringen – 100% lokaal, zonder druk en altijd uit te schakelen.",
     sv: "Fina musikaliska minnen. Helt lokalt, utan press och kan stängas av när som helst.",
+    da: "Små musikalske minder – 100 % lokalt, uden pres og altid mulig at slå fra.",
     no: "Små musikalske minner – 100 % lokalt, uten press og alltid mulig å slå av.",
     el: "Μικρές μουσικές αναμνήσεις, 100 % τοπικά, χωρίς πίεση, και κρύβονται όποτε θέλεις."
   },
@@ -6529,6 +6936,7 @@ registerColocatedStatic({
     ar: "إظهار الإنجازات",
     nl: "Mijlpalen tonen",
     sv: "Visa milstolpar",
+    da: "Vis milepæle",
     no: "Vis milepæler",
     el: "Εμφάνιση οροσήμων"
   },
@@ -6545,6 +6953,7 @@ registerColocatedStatic({
     ar: "مسح السجلّ",
     nl: "Geschiedenis wissen",
     sv: "Radera historik",
+    da: "Slet historik",
     no: "Slett historikk",
     el: "Διαγραφή ιστορικού"
   },
@@ -6561,6 +6970,7 @@ registerColocatedStatic({
     ar: "حذف سجلّ الاختبارات؟",
     nl: "Examengeschiedenis echt verwijderen?",
     sv: "Vill du radera provhistoriken?",
+    da: "Vil du virkelig slette prøvehistorikken?",
     no: "Vil du virkelig slette prøvehistorikken?",
     el: "Διαγραφή ιστορικού εξετάσεων;"
   },
@@ -6577,6 +6987,7 @@ registerColocatedStatic({
     ar: "سيتم حذف جميع نتائج الاختبارات المحفوظة وأفضل الأرقام نهائيًا.",
     nl: "Alle opgeslagen examenresultaten en persoonlijke records worden definitief verwijderd.",
     sv: "Alla sparade provresultat och personliga rekord tas bort permanent.",
+    da: "Alle gemte prøveresultater og personlige rekorder fjernes permanent.",
     no: "Alle lagrede prøveresultater og personlige rekorder fjernes permanent.",
     el: "Όλα τα αποθηκευμένα αποτελέσματα και τα καλύτερά σου θα διαγραφούν οριστικά."
   },
@@ -6593,6 +7004,7 @@ registerColocatedStatic({
     ar: "حذف نهائي",
     nl: "Definitief verwijderen",
     sv: "Radera permanent",
+    da: "Slet permanent",
     no: "Slett permanent",
     el: "Οριστική διαγραφή"
   },
@@ -6609,6 +7021,7 @@ registerColocatedStatic({
     ar: "إلغاء",
     nl: "Annuleren",
     sv: "Avbryt",
+    da: "Annuller",
     no: "Avbryt",
     el: "Ακύρωση"
   },
@@ -6625,6 +7038,7 @@ registerColocatedStatic({
     ar: "اختر وضع المقام",
     nl: "Toonsoortmodus kiezen",
     sv: "Välj tonartsläge",
+    da: "Vælg toneartmodus",
     no: "Velg toneartmodus",
     el: "Επιλογή τρόπου τονικότητας"
   },
@@ -6641,6 +7055,7 @@ registerColocatedStatic({
     ar: "اختر دليل المقام لقراءة النوتة",
     nl: "Toonsoort & vaste voortekens voor notenlezen kiezen",
     sv: "Välj tonart för notläsning",
+    da: "Vælg toneart og faste fortegn for nodelæsning",
     no: "Velg toneart og faste fortegn for notelesing",
     el: "Επιλογή οπλισμού για ανάγνωση νοτών"
   },
@@ -6657,6 +7072,7 @@ registerColocatedStatic({
     ar: "اختر السرعة لوضع الاستماع فقط",
     nl: "Tempo voor de alleen-luisteren-modus kiezen",
     sv: "Välj tempo för Bara lyssna",
+    da: "Vælg tempo for »Lyt kun«",
     no: "Velg tempo for Bare lytt-modus",
     el: "Επιλογή ταχύτητας για τη «Μόνο ακρόαση»"
   },
@@ -6673,6 +7089,7 @@ registerColocatedStatic({
     ar: "بطيء",
     nl: "Langzaam",
     sv: "Långsamt",
+    da: "Langsomt",
     no: "Sakte",
     el: "Αργά"
   },
@@ -6689,6 +7106,7 @@ registerColocatedStatic({
     ar: "سريع",
     nl: "Snel",
     sv: "Snabbt",
+    da: "Hurtigt",
     no: "Raskt",
     el: "Γρήγορα"
   },
@@ -6705,6 +7123,7 @@ registerColocatedStatic({
     ar: "السرعة من بطيء إلى سريع",
     nl: "Tempo van langzaam naar snel",
     sv: "Tempo från långsamt till snabbt",
+    da: "Tempo fra langsomt til hurtigt",
     no: "Tempo fra sakte til raskt",
     el: "Ταχύτητα από αργά έως γρήγορα"
   },
@@ -6721,6 +7140,7 @@ registerColocatedStatic({
     ar: "اختر الوزن الإيقاعي",
     nl: "Maatsoort kiezen",
     sv: "Välj taktart",
+    da: "Vælg taktart",
     no: "Velg taktart",
     el: "Επιλογή ένδειξης μέτρου"
   },
@@ -6737,6 +7157,7 @@ registerColocatedStatic({
     ar: "تبديل نبض الإيقاع أثناء اللحن",
     nl: "Maatpuls tijdens de melodie in-/uitschakelen",
     sv: "Slå på eller av taktpuls under melodin",
+    da: "Slå taktpuls under melodien til eller fra",
     no: "Slå taktpuls under melodien av/på",
     el: "Παλμός κατά τη μελωδία: ναι ή όχι"
   },
@@ -6753,6 +7174,7 @@ registerColocatedStatic({
     ar: "فتح شريط سرعة الإيقاع",
     nl: "Temposchuifregelaar openen",
     sv: "Öppna temporeglaget",
+    da: "Åbn temporegulator",
     no: "Åpne temporegulator",
     el: "Άνοιγμα ρυθμιστικού τέμπο"
   },
@@ -6769,6 +7191,7 @@ registerColocatedStatic({
     ar: "السرعة:",
     nl: "Tempo:",
     sv: "Tempo:",
+    da: "Tempo:",
     no: "Tempo:",
     el: "Τέμπο:"
   },
@@ -6785,6 +7208,7 @@ registerColocatedStatic({
     ar: "عشوائي",
     nl: "Willekeurig",
     sv: "Slump",
+    da: "Tilfældig",
     no: "Tilfeldig",
     el: "Τυχαία"
   },
@@ -6801,6 +7225,7 @@ registerColocatedStatic({
     ar: "المقام:",
     nl: "Toonsoort:",
     sv: "Tonart:",
+    da: "Toneart:",
     no: "Toneart:",
     el: "Τονικότητα:"
   },
@@ -6817,6 +7242,7 @@ registerColocatedStatic({
     ar: "ثابت على C",
     nl: "Vast op C",
     sv: "Fast på C",
+    da: "Fast på C",
     no: "Fast på C",
     el: "Σταθερά σε Ντο"
   },
@@ -6833,6 +7259,7 @@ registerColocatedStatic({
     ar: "مقامات سهلة (G, F, D, Bb)",
     nl: "Makkelijke (G, F, D, Bes)",
     sv: "Lätta (G, F, D, Bess)",
+    da: "Lette (G, F, D, B)",
     no: "Lette (G, F, D, B)",
     el: "Εύκολες (Σολ, Φα, Ρε, Σι♭)"
   },
@@ -6849,6 +7276,7 @@ registerColocatedStatic({
     ar: "جميع الـ 12 (عشوائي)",
     nl: "Alle 12 (Willekeurig)",
     sv: "Alla 12 (slump)",
+    da: "Alle 12 (tilfældig)",
     no: "Alle 12 (tilfeldig)",
     el: "Και οι 12 (τυχαία)"
   },
@@ -6865,6 +7293,7 @@ registerColocatedStatic({
     ar: "الوزن:",
     nl: "Maatsoort:",
     sv: "Taktart:",
+    da: "Taktart:",
     no: "Taktart:",
     el: "Μέτρο:"
   },
@@ -6881,6 +7310,7 @@ registerColocatedStatic({
     ar: "3/4 فالس",
     nl: "3/4 Wals",
     sv: "3/4 vals",
+    da: "3/4 vals",
     no: "3/4 vals",
     el: "3/4 βαλς"
   },
@@ -6897,6 +7327,7 @@ registerColocatedStatic({
     ar: "اختيارك",
     nl: "Jouw keuze",
     sv: "Ditt val",
+    da: "Dit valg",
     no: "Ditt valg",
     el: "Η επιλογή σου"
   },
@@ -6913,6 +7344,7 @@ registerColocatedStatic({
     ar: "المطلوب",
     nl: "Gezocht",
     sv: "Rätt svar",
+    da: "Facit",
     no: "Fasit",
     el: "Ζητείται"
   },
@@ -6929,6 +7361,7 @@ registerColocatedStatic({
     ar: "الباص / الأساس",
     nl: "Grondtoon",
     sv: "Grundton",
+    da: "Grundtone",
     no: "Grunntone",
     el: "Θεμέλιος"
   },
@@ -6945,6 +7378,7 @@ registerColocatedStatic({
     ar: "المقام الحالي (اضغط لسماع تآلف القرار)",
     nl: "Huidige toonsoort (tik voor tonica-akkoord)",
     sv: "Aktuell tonart (tryck för tonikaackord)",
+    da: "Aktuelle toneart (tryk for tonikaakkord)",
     no: "Gjeldende toneart (trykk for tonikaakkord)",
     el: "Τρέχουσα τονικότητα (πάτησε για τη συγχορδία της τονικής)"
   },
@@ -6961,6 +7395,7 @@ registerColocatedStatic({
     ar: "عزف درجة القرار / الأساس",
     nl: "Tonica afspelen",
     sv: "Spela tonikan",
+    da: "Spil an tonika",
     no: "Spill an tonika",
     el: "Παίξε την τονική"
   },
@@ -6977,6 +7412,7 @@ registerColocatedStatic({
     ar: "القرار (I)",
     nl: "Tonica (I)",
     sv: "Tonika (I)",
+    da: "Tonika (I)",
     no: "Tonika (I)",
     el: "Τονική (I)"
   },
@@ -6993,6 +7429,7 @@ registerColocatedStatic({
     ar: "إعادة تشغيل النغمة المطلوبة",
     nl: "Huidige doeltoon opnieuw afspelen",
     sv: "Spela den efterfrågade tonen igen",
+    da: "Spil den forespurte tone igen",
     no: "Spill den forespurte tonen på nytt",
     el: "Άκου ξανά τη νότα-στόχο"
   },
@@ -7009,6 +7446,7 @@ registerColocatedStatic({
     ar: "إعادة النغمة",
     nl: "Toon opnieuw",
     sv: "Tonen igen",
+    da: "Tone igen",
     no: "Tone på nytt",
     el: "Η νότα ξανά"
   },
@@ -7025,6 +7463,7 @@ registerColocatedStatic({
     ar: "وسادة الأساس المستمرّة",
     nl: "Grondtoon-pad",
     sv: "Grundtonsmatta",
+    da: "Grundtone-flade",
     no: "Grunntone-flate",
     el: "Χαλί θεμέλιου"
   },
@@ -7041,6 +7480,7 @@ registerColocatedStatic({
     ar: "مستوى صوت وسادة الأساس",
     nl: "Volume grondtoon-pad",
     sv: "Volym för grundtonsmattan",
+    da: "Lydstyrke for grundtone-flade",
     no: "Volum for grunntone-flate",
     el: "Ένταση για το χαλί θεμέλιου"
   },
@@ -7057,6 +7497,7 @@ registerColocatedStatic({
     ar: "المسافة",
     nl: "Interval",
     sv: "Intervall",
+    da: "Interval",
     no: "Intervall",
     el: "Διάστημα"
   },
@@ -7073,6 +7514,7 @@ registerColocatedStatic({
     ar: "مستوى صوت المسافة",
     nl: "Volume interval",
     sv: "Volym för intervallet",
+    da: "Lydstyrke for intervallet",
     no: "Volum for intervallet",
     el: "Ένταση διαστήματος"
   },
@@ -7089,6 +7531,7 @@ registerColocatedStatic({
     ar: "صوت النغمة: مفعّل",
     nl: "Nootgeluid: Aan",
     sv: "Notljud: på",
+    da: "Nodelyd: Til",
     no: "Notelyd: På",
     el: "Ήχος νοτών: Ναι"
   },
@@ -7105,6 +7548,7 @@ registerColocatedStatic({
     ar: "تبديل تشغيل صوت النغمة الصحيحة (إيقاف = الانتقال بصمت للنغمة التالية)",
     nl: "Afspelen van de juiste noot aan-/uitzetten (Uit = stil door naar de volgende noot)",
     sv: "Slå på eller av ljudet för rätt ton (av = tyst vidare till nästa not)",
+    da: "Slå afspilning af den rigtige node til eller fra (Fra = stille til næste node)",
     no: "Slå avspilling av riktig note av/på (Av = stille til neste note)",
     el: "Εναλλαγή του ήχου της σωστής νότας (Όχι = αθόρυβα στην επόμενη νότα)"
   },
@@ -7121,6 +7565,7 @@ registerColocatedStatic({
     ar: "استماع فقط",
     nl: "Alleen luisteren",
     sv: "Bara lyssna",
+    da: "Lyt kun",
     no: "Bare lytt",
     el: "Μόνο ακρόαση"
   },
@@ -7137,6 +7582,7 @@ registerColocatedStatic({
     ar: "تبديل وضع الاستماع فقط",
     nl: "Alleen-luisteren-modus in-/uitschakelen",
     sv: "Slå på eller av Bara lyssna",
+    da: "Slå »Lyt kun« til eller fra",
     no: "Slå Bare lytt-modus av/på",
     el: "Εναλλαγή της λειτουργίας «Μόνο ακρόαση»"
   },
@@ -7153,6 +7599,7 @@ registerColocatedStatic({
     ar: "وضع الاستماع فقط",
     nl: "Alleen-luisteren-modus",
     sv: "Läget Bara lyssna",
+    da: "Lyt kun",
     no: "Bare lytt-modus",
     el: "Λειτουργία «Μόνο ακρόαση»"
   },
@@ -7169,6 +7616,7 @@ registerColocatedStatic({
     ar: "تبديل التكرار المستمر",
     nl: "Herhalen in-/uitschakelen",
     sv: "Slå på eller av slinga",
+    da: "Slå løkke til eller fra",
     no: "Slå sløyfe av/på",
     el: "Εναλλαγή συνεχούς επανάληψης"
   },
@@ -7185,6 +7633,7 @@ registerColocatedStatic({
     ar: "تكرار مستمر",
     nl: "Herhalen",
     sv: "Slinga",
+    da: "Gentag i løkke",
     no: "Gjenta i sløyfe",
     el: "Συνεχής επανάληψη"
   },
@@ -7201,6 +7650,7 @@ registerColocatedStatic({
     ar: "▶ تشغيل",
     nl: "▶ Afspelen",
     sv: "▶\u00a0Spela",
+    da: "▶ Afspil",
     no: "▶ Spill av",
     el: "▶\u00a0Αναπαραγωγή"
   },
@@ -7217,6 +7667,7 @@ registerColocatedStatic({
     ar: "التمرين التالي",
     nl: "Volgende opgave",
     sv: "Nästa uppgift",
+    da: "Næste opgave",
     no: "Neste oppgave",
     el: "Επόμενη άσκηση"
   },
@@ -7233,6 +7684,7 @@ registerColocatedStatic({
     ar: "تخطّي",
     nl: "Overslaan",
     sv: "Hoppa över",
+    da: "Spring over",
     no: "Hopp over",
     el: "Παράλειψη"
   },
@@ -7249,6 +7701,7 @@ registerColocatedStatic({
     ar: "إلغاء",
     nl: "Annuleren",
     sv: "Avbryt",
+    da: "Annuller",
     no: "Avbryt",
     el: "Ακύρωση"
   },
@@ -7265,6 +7718,7 @@ registerColocatedStatic({
     ar: "إنهاء الاختبار؟",
     nl: "Toets echt afbreken?",
     sv: "Vill du avbryta provet?",
+    da: "Vil du virkelig afbryde prøven?",
     no: "Vil du virkelig avbryte prøven?",
     el: "Διακοπή εξέτασης;"
   },
@@ -7281,6 +7735,7 @@ registerColocatedStatic({
     ar: "لن يُحفظ تقدّمك في هذا الاختبار داخل السجلّ.",
     nl: "Je huidige toetsvoortgang wordt niet opgeslagen in de geschiedenis.",
     sv: "Ditt pågående prov sparas inte i historiken.",
+    da: "Den insisterende prøven gemmes ikke i historikken.",
     no: "Den pågående prøven lagres ikke i historikken.",
     el: "Η τωρινή πρόοδος στην εξέταση δεν θα αποθηκευτεί στο ιστορικό."
   },
@@ -7297,6 +7752,7 @@ registerColocatedStatic({
     ar: "مواصلة الاختبار",
     nl: "Doorgaan",
     sv: "Fortsätt provet",
+    da: "Fortsæt prøven",
     no: "Fortsett prøven",
     el: "Συνέχεια εξέτασης"
   },
@@ -7313,6 +7769,7 @@ registerColocatedStatic({
     ar: "إنهاء الاختبار",
     nl: "Toets beëindigen",
     sv: "Avsluta provet",
+    da: "Afslut prøve",
     no: "Avslutt prøve",
     el: "Τέλος εξέτασης"
   },
@@ -7329,6 +7786,7 @@ registerColocatedStatic({
     ar: "إحماء صوتي 5 دقائق",
     nl: "5 minuten inzingen",
     sv: "5 minuters uppsjungning",
+    da: "5-minutters opvarmning",
     no: "5-minutters oppvarming",
     el: "Ζέσταμα φωνής 5 λεπτών"
   },
@@ -7345,6 +7803,7 @@ registerColocatedStatic({
     ar: "اختر النطاق الصوتي",
     nl: "Stembereik kiezen",
     sv: "Välj röstomfång",
+    da: "Vælg stemmeomfang",
     no: "Velg stemmeomfang",
     el: "Επιλογή φωνητικής έκτασης"
   },
@@ -7361,6 +7820,7 @@ registerColocatedStatic({
     ar: "اختر صوت المرافقة",
     nl: "Begeleidingsklank kiezen",
     sv: "Välj kompljud",
+    da: "Vælg akkompagnementslyd",
     no: "Velg akkompagnementslyd",
     el: "Επιλογή ήχου συνοδείας"
   },
@@ -7377,6 +7837,7 @@ registerColocatedStatic({
     ar: "النطاق:",
     nl: "Stembereik:",
     sv: "Omfång:",
+    da: "Toneomfang:",
     no: "Toneomfang:",
     el: "Έκταση:"
   },
@@ -7393,6 +7854,7 @@ registerColocatedStatic({
     ar: "وسط الكورال",
     nl: "Koor-midden",
     sv: "Körens mellanläge",
+    da: "Kor-midt",
     no: "Kor-midt",
     el: "Μέση χορωδίας"
   },
@@ -7409,6 +7871,7 @@ registerColocatedStatic({
     ar: "سوبرانو",
     nl: "Sopraan",
     sv: "Sopran",
+    da: "Sopran",
     no: "Sopran",
     el: "Σοπράνο"
   },
@@ -7425,6 +7888,7 @@ registerColocatedStatic({
     ar: "ألتو",
     nl: "Alt",
     sv: "Alt",
+    da: "Alt",
     no: "Alt",
     el: "Άλτο"
   },
@@ -7441,6 +7905,7 @@ registerColocatedStatic({
     ar: "تينور",
     nl: "Tenor",
     sv: "Tenor",
+    da: "Tenor",
     no: "Tenor",
     el: "Τενόρος"
   },
@@ -7457,6 +7922,7 @@ registerColocatedStatic({
     ar: "باص",
     nl: "Bas",
     sv: "Bas",
+    da: "Bas",
     no: "Bass",
     el: "Μπάσο"
   },
@@ -7473,6 +7939,7 @@ registerColocatedStatic({
     ar: "الصوت:",
     nl: "Klank:",
     sv: "Klang:",
+    da: "Lyd:",
     no: "Lyd:",
     el: "Ήχος:"
   },
@@ -7489,6 +7956,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
+    da: "Piano",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -7505,6 +7973,7 @@ registerColocatedStatic({
     ar: "بيانو + صوت",
     nl: "Piano + stem",
     sv: "Piano + röst",
+    da: "Piano + stemme",
     no: "Piano + stemme",
     el: "Πιάνο + φωνή"
   },
@@ -7521,6 +7990,7 @@ registerColocatedStatic({
     ar: "صوت",
     nl: "Stem",
     sv: "Röst",
+    da: "Stemme",
     no: "Stemme",
     el: "Φωνή"
   },
@@ -7537,6 +8007,7 @@ registerColocatedStatic({
     ar: "خفض نصف درجة",
     nl: "Een halve toon lager transponeren",
     sv: "Gå en halvton ner",
+    da: "Transponér én halvtone ned",
     no: "Transponer én halvtone ned",
     el: "Μεταφορά ένα ημιτόνιο κάτω"
   },
@@ -7553,6 +8024,7 @@ registerColocatedStatic({
     ar: "−1 نصف درجة",
     nl: "−1 halve toon",
     sv: "−1 halvton",
+    da: "−1 halvtone",
     no: "−1 halvtone",
     el: "−1 ημιτόνιο"
   },
@@ -7569,6 +8041,7 @@ registerColocatedStatic({
     ar: "إعادة النمط الحالي",
     nl: "Huidig patroon herhalen",
     sv: "Upprepa aktuellt mönster",
+    da: "Gentag aktuelle mønster",
     no: "Gjenta gjeldende mønster",
     el: "Επανάληψη τρέχοντος μοτίβου"
   },
@@ -7585,6 +8058,7 @@ registerColocatedStatic({
     ar: "إعادة",
     nl: "Opnieuw",
     sv: "Igen",
+    da: "En gang til",
     no: "En gang til",
     el: "Ξανά"
   },
@@ -7601,6 +8075,7 @@ registerColocatedStatic({
     ar: "رفع نصف درجة",
     nl: "Een halve toon hoger transponeren",
     sv: "Gå en halvton upp",
+    da: "Transponér én halvtone op",
     no: "Transponer én halvtone opp",
     el: "Μεταφορά ένα ημιτόνιο πάνω"
   },
@@ -7617,6 +8092,7 @@ registerColocatedStatic({
     ar: "+1 نصف درجة",
     nl: "+1 halve toon",
     sv: "+1 halvton",
+    da: "+1 halvtone",
     no: "+1 halvtone",
     el: "+1 ημιτόνιο"
   },
@@ -7633,6 +8109,7 @@ registerColocatedStatic({
     ar: "التمرين السابق",
     nl: "Vorige oefening",
     sv: "Föregående övning",
+    da: "Forrige øvelse",
     no: "Forrige øvelse",
     el: "Προηγούμενη άσκηση"
   },
@@ -7649,6 +8126,7 @@ registerColocatedStatic({
     ar: "▶ ابدأ الغناء",
     nl: "▶ Zingen starten",
     sv: "▶\u00a0Börja sjunga",
+    da: "▶ Begynd at synge",
     no: "▶ Begynn å synge",
     el: "▶\u00a0Έναρξη τραγουδιού"
   },
@@ -7665,6 +8143,7 @@ registerColocatedStatic({
     ar: "التمرين التالي",
     nl: "Volgende oefening",
     sv: "Nästa övning",
+    da: "Næste øvelse",
     no: "Neste øvelse",
     el: "Επόμενη άσκηση"
   },
@@ -7681,6 +8160,7 @@ registerColocatedStatic({
     ar: "التنقّل الرئيسي",
     nl: "Hoofdnavigatie",
     sv: "Huvudnavigering",
+    da: "Hovednavigation",
     no: "Hovednavigasjon",
     el: "Κύρια πλοήγηση"
   },
@@ -7697,6 +8177,7 @@ registerColocatedStatic({
     ar: "الرئيسية",
     nl: "Startpagina",
     sv: "Startsidan",
+    da: "Forside",
     no: "Startside",
     el: "Αρχική"
   },
@@ -7713,6 +8194,7 @@ registerColocatedStatic({
     ar: "الأدوات",
     nl: "Hulpmiddelen",
     sv: "Verktyg",
+    da: "Værktøjer",
     no: "Verktøy",
     el: "Εργαλεία"
   },
@@ -7729,6 +8211,7 @@ registerColocatedStatic({
     ar: "المعرفة",
     nl: "Kennis",
     sv: "Kunskap",
+    da: "Viden",
     no: "Kunnskap",
     el: "Γνώσεις"
   },
@@ -7745,6 +8228,7 @@ registerColocatedStatic({
     ar: "حسابي",
     nl: "Mijn account",
     sv: "Mitt konto",
+    da: "Min konto",
     no: "Min konto",
     el: "Ο λογαριασμός μου"
   },
@@ -7761,6 +8245,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت",
     nl: "Volume",
     sv: "Volym",
+    da: "Lydstyrke",
     no: "Volum",
     el: "Ένταση"
   },
@@ -7777,6 +8262,7 @@ registerColocatedStatic({
     ar: "اختر قسم المازج",
     nl: "Mixeronderdeel kiezen",
     sv: "Välj mixerdel",
+    da: "Vælg mixerområde",
     no: "Velg mikserområde",
     el: "Επιλογή ενότητας μίκτη"
   },
@@ -7793,6 +8279,7 @@ registerColocatedStatic({
     ar: "مستويات الصوت",
     nl: "Volumes",
     sv: "Volymer",
+    da: "Lydstyrke",
     no: "Volum",
     el: "Εντάσεις"
   },
@@ -7809,6 +8296,7 @@ registerColocatedStatic({
     ar: "الصوت والصدى",
     nl: "Klank & galm",
     sv: "Klang och reverb",
+    da: "Klang og rumklang",
     no: "Klang og romklang",
     el: "Ήχος και αντήχηση"
   },
@@ -7825,6 +8313,7 @@ registerColocatedStatic({
     ar: "نبرة البيانو",
     nl: "Pianoklank",
     sv: "Pianoklang",
+    da: "Pianoklang",
     no: "Pianoklang",
     el: "Ήχος πιάνου"
   },
@@ -7841,6 +8330,7 @@ registerColocatedStatic({
     ar: "واضح",
     nl: "Focus",
     sv: "Fokus",
+    da: "Fokus",
     no: "Fokus",
     el: "Καθαρός"
   },
@@ -7857,6 +8347,7 @@ registerColocatedStatic({
     ar: "دافئ",
     nl: "Warm",
     sv: "Varm",
+    da: "Varm",
     no: "Varm",
     el: "Ζεστός"
   },
@@ -7873,6 +8364,7 @@ registerColocatedStatic({
     ar: "بداية واضحة وتلاشٍ سريع يساعدانك على تمييز كل نغمة.",
     nl: "Heldere aanslag en korte uitklank. Zo hoor je afzonderlijke tonen makkelijker apart.",
     sv: "Tydligt anslag och kort utklang gör det lättare att höra enskilda toner.",
+    da: "Tydelig anslag og kort udklang. Sådan hører du enkelttoner lettere.",
     no: "Tydelig anslag og kort utklinging. Slik hører du enkelttoner lettere.",
     el: "Καθαρή κρούση και σύντομο σβήσιμο. Έτσι ξεχωρίζεις πιο εύκολα μεμονωμένες νότες."
   },
@@ -7889,6 +8381,7 @@ registerColocatedStatic({
     ar: "نبرة متوازنة مع فاصل زمني طفيف بين نغمات التآلف.",
     nl: "Evenwichtige klank met een lichte spreiding tussen de tonen in een akkoord.",
     sv: "Balanserad klang där ackordets toner sprids lätt.",
+    da: "Afbalanceret klang med let spredte anslag i akkorden.",
     no: "Balansert klang med lett spredde anslag i akkorden.",
     el: "Ισορροπημένος ήχος με μικρή χρονική απόσταση ανάμεσα στις νότες μιας συγχορδίας."
   },
@@ -7905,6 +8398,7 @@ registerColocatedStatic({
     ar: "طبقات عليا ناعمة وتلاشٍ أطول لمرافقة هادئة.",
     nl: "Zachte hoge tonen en een langere uitklank voor rustige begeleiding.",
     sv: "Mjuk diskant och längre utklang för lugnt ackompanjemang.",
+    da: "Blød diskant og længere udklang for rolig akkompagnement.",
     no: "Myk diskant og lengre utklinging for rolig akkompagnement.",
     el: "Απαλά πρίμα και πιο μακρύ σβήσιμο για ήρεμη συνοδεία."
   },
@@ -7921,6 +8415,7 @@ registerColocatedStatic({
     ar: "تبقى نبرة البيانو السابقة عند تغيير القاعة.",
     nl: "Je gekozen pianoklank blijft behouden, ook als je van ruimte wisselt.",
     sv: "Din tidigare pianoklang är oförändrad när du byter rum.",
+    da: "Den tidligere pianoklangen din beholdes også når du skifter rum.",
     no: "Den tidligere pianoklangen din beholdes også når du bytter rom.",
     el: "Ο προηγούμενος ήχος πιάνου μένει ίδιος, όταν αλλάζεις χώρο."
   },
@@ -7937,6 +8432,7 @@ registerColocatedStatic({
     ar: "الآلات",
     nl: "Instrumenten",
     sv: "Instrument",
+    da: "Instrumenter",
     no: "Instrumenter",
     el: "Όργανα"
   },
@@ -7953,6 +8449,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
+    da: "Piano",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -7969,6 +8466,7 @@ registerColocatedStatic({
     ar: "جيتار",
     nl: "Gitaar",
     sv: "Gitarr",
+    da: "Guitar",
     no: "Gitar",
     el: "Κιθάρα"
   },
@@ -7985,6 +8483,7 @@ registerColocatedStatic({
     ar: "وتريات",
     nl: "Strijkers",
     sv: "Stråkar",
+    da: "Strygere",
     no: "Strykere",
     el: "Έγχορδα"
   },
@@ -8001,6 +8500,7 @@ registerColocatedStatic({
     ar: "نفخيات",
     nl: "Blazers",
     sv: "Blås",
+    da: "Blæsere",
     no: "Blåsere",
     el: "Πνευστά"
   },
@@ -8017,6 +8517,7 @@ registerColocatedStatic({
     ar: "صوت",
     nl: "Stem",
     sv: "Röst",
+    da: "Stemme",
     no: "Stemme",
     el: "Φωνή"
   },
@@ -8033,6 +8534,7 @@ registerColocatedStatic({
     ar: "باص",
     nl: "Bas",
     sv: "Bas",
+    da: "Bas",
     no: "Bass",
     el: "Μπάσο"
   },
@@ -8049,6 +8551,7 @@ registerColocatedStatic({
     ar: "إعدادات المزج المسبقة",
     nl: "Mix-presets",
     sv: "Mixförval",
+    da: "Mix-forhåndsvalg",
     no: "Miks-forhåndsvalg",
     el: "Έτοιμα μιξ"
   },
@@ -8065,6 +8568,7 @@ registerColocatedStatic({
     ar: "ثنائي (بيانو وجيتار)",
     nl: "Duo (Piano & Gitaar)",
     sv: "Duo (piano och gitarr)",
+    da: "Duo (piano og guitar)",
     no: "Duo (piano og gitar)",
     el: "Ντουέτο (πιάνο και κιθάρα)"
   },
@@ -8081,6 +8585,7 @@ registerColocatedStatic({
     ar: "فرقة صغيرة",
     nl: "Ensemble",
     sv: "Ensemble",
+    da: "Ensemble",
     no: "Ensemble",
     el: "Σύνολο"
   },
@@ -8097,6 +8602,7 @@ registerColocatedStatic({
     ar: "أوركسترا (وتريات ونفخيات)",
     nl: "Orkest (Strijkers & Blazers)",
     sv: "Orkester (stråkar och blås)",
+    da: "Orkester (strygere og blæsere)",
     no: "Orkester (strykere og blåsere)",
     el: "Ορχήστρα (έγχορδα και πνευστά)"
   },
@@ -8113,6 +8619,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد (افتراضي)",
     nl: "Solo piano (standaard)",
     sv: "Solopiano (standard)",
+    da: "Solo piano (standard)",
     no: "Solo piano (standard)",
     el: "Σόλο πιάνο (τυπικό)"
   },
@@ -8129,6 +8636,7 @@ registerColocatedStatic({
     ar: "مخصّص",
     nl: "Aangepast",
     sv: "Anpassad",
+    da: "Egendefineret",
     no: "Egendefinert",
     el: "Προσαρμοσμένο"
   },
@@ -8145,6 +8653,7 @@ registerColocatedStatic({
     ar: "التعديلات اليدوية تنتقل تلقائيًا إلى «مخصّص».",
     nl: "Handmatige aanpassingen aan de schuifregelaars worden automatisch overgenomen als 'Aangepast'.",
     sv: "Om du flyttar reglagen själv växlar läget automatiskt till Anpassad.",
+    da: "Manuelle ændringer på håndtagene skifter automatisk til Egendefineret.",
     no: "Manuelle endringer på spakene bytter automatisk til Egendefinert.",
     el: "Αν αλλάξεις τα ρυθμιστικά, επιλέγεται αυτόματα το «Προσαρμοσμένο»."
   },
@@ -8161,6 +8670,7 @@ registerColocatedStatic({
     ar: "إعدادات التطبيق",
     nl: "App-instellingen",
     sv: "Appinställningar",
+    da: "Appindstillinger",
     no: "Appinnstillinger",
     el: "Ρυθμίσεις εφαρμογής"
   },
@@ -8177,6 +8687,7 @@ registerColocatedStatic({
     ar: "التدريب",
     nl: "Oefenen",
     sv: "Övningar",
+    da: "Øvelser",
     no: "Øvelser",
     el: "Ασκήσεις"
   },
@@ -8193,6 +8704,7 @@ registerColocatedStatic({
     ar: "اللغة والتدوين",
     nl: "Taal & notatie",
     sv: "Språk och skrivsätt",
+    da: "Sprog og skrivemåde",
     no: "Språk og skrivemåte",
     el: "Γλώσσα και μουσική γραφή"
   },
@@ -8209,6 +8721,7 @@ registerColocatedStatic({
     ar: "المظهر والسمات",
     nl: "Uiterlijk & thema's",
     sv: "Utseende och färgschema",
+    da: "Udseende og farvetema",
     no: "Utseende og fargetema",
     el: "Εμφάνιση και θέματα"
   },
@@ -8225,6 +8738,7 @@ registerColocatedStatic({
     ar: "سرعة الإيقاع الافتراضية",
     nl: "Standaardtempo",
     sv: "Standardtempo",
+    da: "Standardtempo",
     no: "Standardtempo",
     el: "Τυπικό τέμπο"
   },
@@ -8241,6 +8755,7 @@ registerColocatedStatic({
     ar: "تُطبَّق عند فتح أي تمرين حتى تغيّر السرعة يدويًا داخل التمرين.",
     nl: "Wordt overgenomen bij het starten van een oefening, totdat je het tempo in de oefening handmatig aanpast.",
     sv: "Gäller när du öppnar en övning, tills du ändrar tempot i själva övningen.",
+    da: "Bruges når du åbner en øvelse, helt til du ændrer tempoet i selve øvelsen.",
     no: "Brukes når du åpner en øvelse, helt til du endrer tempoet i selve øvelsen.",
     el: "Ισχύει όταν ανοίγεις μια άσκηση, μέχρι να αλλάξεις το τέμπο μέσα της."
   },
@@ -8257,6 +8772,7 @@ registerColocatedStatic({
     ar: "صوت الغرفة والصدى",
     nl: "Ruimteklank & galm",
     sv: "Rumsklang och reverb",
+    da: "Rumklang og klangbillede",
     no: "Romklang og klangbilde",
     el: "Ήχος χώρου και αντήχηση"
   },
@@ -8273,6 +8789,7 @@ registerColocatedStatic({
     ar: "اختر طابع الصوت المكاني واضبط الصدى لكل آلة.",
     nl: "Kies de ruimteklank en pas de galm per instrument aan.",
     sv: "Välj ett rum och justera reverb per instrument.",
+    da: "Vælg rumklang og tilpas klangen for hvert instrument.",
     no: "Velg romklang og tilpass klangen for hvert instrument.",
     el: "Διάλεξε ήχο χώρου και ρύθμισε την αντήχηση για κάθε όργανο."
   },
@@ -8289,6 +8806,7 @@ registerColocatedStatic({
     ar: "طابع الغرفة",
     nl: "Ruimteklank",
     sv: "Rummets karaktär",
+    da: "Rumkarakter",
     no: "Romkarakter",
     el: "Χαρακτήρας χώρου"
   },
@@ -8305,6 +8823,7 @@ registerColocatedStatic({
     ar: "جاف",
     nl: "Droog",
     sv: "Torr",
+    da: "Tør",
     no: "Tørr",
     el: "Στεγνός"
   },
@@ -8321,6 +8840,7 @@ registerColocatedStatic({
     ar: "طبيعي",
     nl: "Natuurlijk",
     sv: "Naturlig",
+    da: "Naturlig",
     no: "Naturlig",
     el: "Φυσικός"
   },
@@ -8337,6 +8857,7 @@ registerColocatedStatic({
     ar: "قاعة",
     nl: "Concertzaal",
     sv: "Konsertsal",
+    da: "Koncertsal",
     no: "Konsertsal",
     el: "Αίθουσα συναυλιών"
   },
@@ -8353,6 +8874,7 @@ registerColocatedStatic({
     ar: "الصدى لكل آلة",
     nl: "Galm per instrument",
     sv: "Reverb per instrument",
+    da: "Rumklang per instrument",
     no: "Romklang per instrument",
     el: "Αντήχηση ανά όργανο"
   },
@@ -8369,6 +8891,7 @@ registerColocatedStatic({
     ar: "اختر الآلة لضبط الصدى",
     nl: "Instrument voor galminstelling",
     sv: "Instrument för reverbinställning",
+    da: "Instrument for rumklang-indstilling",
     no: "Instrument for romklang-innstilling",
     el: "Όργανο για ρύθμιση αντήχησης"
   },
@@ -8385,6 +8908,7 @@ registerColocatedStatic({
     ar: "الصدى",
     nl: "Ruimtegalm",
     sv: "Reverb",
+    da: "Rumklang",
     no: "Romklang",
     el: "Αντήχηση"
   },
@@ -8401,6 +8925,7 @@ registerColocatedStatic({
     ar: "صدى الغرفة للآلة",
     nl: "Instrument-ruimtegalm",
     sv: "Rumsklang för instrument",
+    da: "Rumklang for instrument",
     no: "Romklang for instrument",
     el: "Αντήχηση οργάνου"
   },
@@ -8417,6 +8942,7 @@ registerColocatedStatic({
     ar: "▶ معاينة الصوت",
     nl: "▶ Geluid testen",
     sv: "▶\u00a0Testa klangen",
+    da: "▶ Test klangen",
     no: "▶ Test klangen",
     el: "▶\u00a0Δοκιμή ήχου"
   },
@@ -8433,6 +8959,7 @@ registerColocatedStatic({
     ar: "تشغيل التمرين التالي تلقائيًا",
     nl: "Volgende opgave automatisch afspelen",
     sv: "Spela nästa uppgift automatiskt",
+    da: "Afspil næste opgave automatisk",
     no: "Spill av neste oppgave automatisk",
     el: "Αυτόματα στην επόμενη ερώτηση"
   },
@@ -8449,6 +8976,7 @@ registerColocatedStatic({
     ar: "يشغّل التمرين التالي تلقائيًا بعد كل إجابة صحيحة.",
     nl: "Speelt na een goed antwoord automatisch de volgende opgave af.",
     sv: "Spelar nästa uppgift automatiskt efter ett rätt svar.",
+    da: "Spiller automatisk af næste opgave efter et rigtigt svar.",
     no: "Spiller automatisk av neste oppgave etter et riktig svar.",
     el: "Παίζει αυτόματα την επόμενη ερώτηση μετά από σωστή απάντηση."
   },
@@ -8465,6 +8993,7 @@ registerColocatedStatic({
     ar: "صوت عند الإجابة الصحيحة",
     nl: "Geluid bij juist antwoord",
     sv: "Ljud vid rätt svar",
+    da: "Lyd ved rigtigt svar",
     no: "Lyd ved riktig svar",
     el: "Ήχος στη σωστή απάντηση"
   },
@@ -8481,6 +9010,7 @@ registerColocatedStatic({
     ar: "يستمر رنين المسافات والقفلات والأنماط والألحان والإيقاعات لحظة قصيرة، وعند قراءة النوتة تُسمع النغمة.",
     nl: "Intervallen, cadensen, modi, melodieën en ritmes klinken kort na; bij noten lezen hoor je de noot.",
     sv: "Intervall, kadenser, modus, melodier och rytmer klingar ut en stund. Vid notläsning hör du tonen.",
+    da: "Intervaller, kadencer, kirketonearter, melodier og rytmer klinger kort efter; ved nodelæsning hører du tonen.",
     no: "Intervaller, kadenser, modi, melodier og rytmer klinger kort etter; ved notelesing hører du tonen.",
     el: "Διαστήματα, πτώσεις, τρόποι, μελωδίες και ρυθμοί ηχούν λίγο ακόμη. Στην ανάγνωση νοτών ακούς τη νότα."
   },
@@ -8497,6 +9027,7 @@ registerColocatedStatic({
     ar: "اختصارات لوحة المفاتيح",
     nl: "Sneltoetsen",
     sv: "Kortkommandon",
+    da: "Tastaturgenveje",
     no: "Tastatursnarveier",
     el: "Συντομεύσεις πληκτρολογίου"
   },
@@ -8513,6 +9044,7 @@ registerColocatedStatic({
     ar: "تعزف الحروف والأرقام المفردة نغمات أو تختار الإجابات.",
     nl: "Losse letters en cijfers spelen tonen of kiezen antwoorden.",
     sv: "Enstaka bokstäver och siffror spelar toner eller väljer svar.",
+    da: "Enkeltbogstaver og cifre spiller toner eller vælger svar.",
     no: "Enkeltbokstaver og sifre spiller toner eller velger svar.",
     el: "Μεμονωμένα γράμματα και ψηφία παίζουν νότες ή επιλέγουν απαντήσεις."
   },
@@ -8529,6 +9061,7 @@ registerColocatedStatic({
     ar: "الاهتزاز أثناء التمرين",
     nl: "Trillen tijdens oefenen",
     sv: "Vibration vid övning",
+    da: "Vibration under øvning",
     no: "Vibrasjon under øving",
     el: "Δόνηση στην εξάσκηση"
   },
@@ -8545,6 +9078,7 @@ registerColocatedStatic({
     ar: "اهتزاز واحد للإجابة الصحيحة واهتزازان للإجابة الخاطئة. لا اهتزاز عند استخدام إدخال MIDI.",
     nl: "Eén puls bij een juist antwoord, twee bij een fout antwoord. Geen trilling bij MIDI-invoer.",
     sv: "En puls för rätt svar, två för fel. Ingen vibration vid MIDI-inmatning.",
+    da: "Ét støt ved rigtigt svar, to ved galt. Ingen vibration ved MIDI-inddata.",
     no: "Ett støt ved riktig svar, to ved galt. Ingen vibrasjon ved MIDI-inndata.",
     el: "Μία δόνηση για σωστό, δύο για λάθος. Χωρίς δόνηση με είσοδο MIDI."
   },
@@ -8561,6 +9095,7 @@ registerColocatedStatic({
     ar: "تشغيل التمرين التالي تلقائيًا",
     nl: "Volgende opgave automatisch afspelen",
     sv: "Spela nästa uppgift automatiskt",
+    da: "Afspil næste opgave automatisk",
     no: "Spill av neste oppgave automatisk",
     el: "Αυτόματα στην επόμενη ερώτηση"
   },
@@ -8577,6 +9112,7 @@ registerColocatedStatic({
     ar: "الإيقاع: تأخّر النقرات",
     nl: "Ritme: tikvertraging",
     sv: "Rytm: tryckfördröjning",
+    da: "Rytme: trykforsinkelse",
     no: "Rytme: trykkforsinkelse",
     el: "Ρυθμός: καθυστέρηση χτυπήματος"
   },
@@ -8593,6 +9129,7 @@ registerColocatedStatic({
     ar: "يعوّض تأخر سماعات البلوتوث عند النقر على الإيقاع.",
     nl: "Compenseert geluidsvertraging van Bluetooth-koptelefoons bij het natikken.",
     sv: "Kompenserar fördröjningen i Bluetooth-hörlurar när du trycker rytmer.",
+    da: "Udjævner forsinket lyd i Bluetooth-hovedtelefoner når du klapper eller trykker rytmer.",
     no: "Utjevner forsinket lyd i Bluetooth-hodetelefoner når du klapper eller trykker rytmer.",
     el: "Αντισταθμίζει την καθυστέρηση ακουστικών Bluetooth, όταν χτυπάς ρυθμούς."
   },
@@ -8609,6 +9146,7 @@ registerColocatedStatic({
     ar: "قياس التأخّر",
     nl: "Vertraging meten",
     sv: "Mät fördröjningen",
+    da: "Mål forsinkelse",
     no: "Mål forsinkelse",
     el: "Μέτρηση καθυστέρησης"
   },
@@ -8625,6 +9163,7 @@ registerColocatedStatic({
     ar: "إعادة الضبط",
     nl: "Resetten",
     sv: "Återställ",
+    da: "Nulstil",
     no: "Tilbakestill",
     el: "Επαναφορά"
   },
@@ -8641,6 +9180,7 @@ registerColocatedStatic({
     ar: "انقر هنا مع الإيقاع",
     nl: "Tik hier in de maat",
     sv: "Tryck här i takt",
+    da: "Tryk her i takt",
     no: "Trykk her i takt",
     el: "Χτύπα εδώ στον παλμό"
   },
@@ -8657,6 +9197,7 @@ registerColocatedStatic({
     ar: "الغناء المصاحب",
     nl: "Meezingen",
     sv: "Sjung med",
+    da: "Syng med",
     no: "Syng med",
     el: "Τραγούδα μαζί"
   },
@@ -8673,6 +9214,7 @@ registerColocatedStatic({
     ar: "يذكّرك بالغناء أو الدندنة أثناء التدريب.",
     nl: "Herinnert je er tijdens het oefenen aan om mee te zingen en te neuriën.",
     sv: "Påminner dig om att sjunga eller nynna med när du övar.",
+    da: "Minder dig på at synge eller nynne med mens du øver.",
     no: "Minner deg på å synge eller nynne med mens du øver.",
     el: "Σου θυμίζει να τραγουδάς ή να σιγομουρμουρίζεις στην εξάσκηση."
   },
@@ -8689,6 +9231,7 @@ registerColocatedStatic({
     ar: "نصائح الغناء المصاحب",
     nl: "Meezingtips",
     sv: "Tips om att sjunga med",
+    da: "Tip til at synge med",
     no: "Tips til å synge med",
     el: "Συμβουλές για τραγούδι"
   },
@@ -8705,6 +9248,7 @@ registerColocatedStatic({
     ar: "وقفة للدندنة بعد التشغيل (3 ثوانٍ)",
     nl: "Neuriepauze na het afspelen (3 sec.)",
     sv: "Nynnpaus efter uppspelningen (3 sek.)",
+    da: "Nynnepause efter afspilning (3 sek.)",
     no: "Nynnepause etter avspilling (3 sek.)",
     el: "Παύση για μουρμούρισμα μετά την αναπαραγωγή (3 δευτ.)"
   },
@@ -8721,6 +9265,7 @@ registerColocatedStatic({
     ar: "مفعّل",
     nl: "Aan",
     sv: "På",
+    da: "Til",
     no: "På",
     el: "Ναι"
   },
@@ -8737,6 +9282,7 @@ registerColocatedStatic({
     ar: "متوقف",
     nl: "Uit",
     sv: "Av",
+    da: "Fra",
     no: "Av",
     el: "Όχι"
   },
@@ -8753,6 +9299,7 @@ registerColocatedStatic({
     ar: "تذكير باستراحة التدرّب",
     nl: "Pauzeherinnering bij oefeningen",
     sv: "Pauspåminnelse i övningar",
+    da: "Pausepåmindelse i øvelser",
     no: "Pausepåminnelse i øvelser",
     el: "Υπενθύμιση διαλείμματος στις ασκήσεις"
   },
@@ -8769,6 +9316,7 @@ registerColocatedStatic({
     ar: "يذكّرك بأخذ استراحة بعد المدة المختارة.",
     nl: "Herinnert je tijdens het oefenen na de gekozen tijd aan een pauze.",
     sv: "Påminner dig om att ta en paus efter vald övningstid.",
+    da: "Minder dig på at tage en pause efter valgt øvetid.",
     no: "Minner deg på å ta en pause etter valgt øvetid.",
     el: "Σου θυμίζει να κάνεις διάλειμμα μετά τον χρόνο που διάλεξες."
   },
@@ -8785,6 +9333,7 @@ registerColocatedStatic({
     ar: "تذكير باستراحة التدرّب",
     nl: "Pauzeherinnering bij oefeningen",
     sv: "Pauspåminnelse i övningar",
+    da: "Pausepåmindelse i øvelser",
     no: "Pausepåminnelse i øvelser",
     el: "Υπενθύμιση διαλείμματος"
   },
@@ -8801,6 +9350,7 @@ registerColocatedStatic({
     ar: "التذكير بعد",
     nl: "Herinneren na",
     sv: "Påminn efter",
+    da: "Påmindelse efter",
     no: "Påminnelse etter",
     el: "Υπενθύμιση μετά από"
   },
@@ -8817,6 +9367,7 @@ registerColocatedStatic({
     ar: "مدة التذكير بالاستراحة بالدقائق",
     nl: "Pauzeherinnering na minuten",
     sv: "Pauspåminnelse efter antal minuter",
+    da: "Pausepåmindelse i minutter",
     no: "Pausepåminnelse i minutter",
     el: "Υπενθύμιση διαλείμματος σε λεπτά"
   },
@@ -8833,6 +9384,7 @@ registerColocatedStatic({
     ar: "استراحة تدرّب قصيرة",
     nl: "Korte oefenpauze",
     sv: "Kort övningspaus",
+    da: "Kort øvningspause",
     no: "Kort øvingspause",
     el: "Μικρό διάλειμμα"
   },
@@ -8849,6 +9401,7 @@ registerColocatedStatic({
     ar: "حان وقت استراحة قصيرة",
     nl: "Tijd voor een korte pauze",
     sv: "Dags för en kort paus",
+    da: "Tid for en kort pause",
     no: "Tid for en kort pause",
     el: "Ώρα για ένα μικρό διάλειμμα"
   },
@@ -8865,6 +9418,7 @@ registerColocatedStatic({
     ar: "أخذ استراحة",
     nl: "Neem een pauze",
     sv: "Ta en paus",
+    da: "Tag en pause",
     no: "Ta en pause",
     el: "Κάνε διάλειμμα"
   },
@@ -8881,6 +9435,7 @@ registerColocatedStatic({
     ar: "مواصلة التدرّب",
     nl: "Verder oefenen",
     sv: "Fortsätt öva",
+    da: "Fortsæt med at øve",
     no: "Fortsett å øve",
     el: "Συνέχεια εξάσκησης"
   },
@@ -8897,6 +9452,7 @@ registerColocatedStatic({
     ar: "إيقاف التذكير",
     nl: "Herinnering uitschakelen",
     sv: "Stäng av påminnelsen",
+    da: "Slå fra påmindelse",
     no: "Slå av påminnelse",
     el: "Απενεργοποίηση υπενθύμισης"
   },
@@ -8913,6 +9469,7 @@ registerColocatedStatic({
     ar: "الخلطات السريعة (الرئيسية)",
     nl: "Snelmixen (Startpagina)",
     sv: "Snabbmixar (startsidan)",
+    da: "Hurtigmixer (Forside)",
     no: "Hurtigmikser (Startside)",
     el: "Γρήγορα μιξ (αρχική)"
   },
@@ -8929,6 +9486,7 @@ registerColocatedStatic({
     ar: "أدِر اختصارات التدريب المفضلة لديك على الشاشة الرئيسية.",
     nl: "Beheer je oefenfavorieten voor de startpagina.",
     sv: "Hantera dina favoritgenvägar till övningar på startsidan.",
+    da: "Administrer øvningsfavoriterne dine for forsiden.",
     no: "Administrer øvingsfavorittene dine for startsiden.",
     el: "Διαχειρίσου τις αγαπημένες συντομεύσεις εξάσκησης για την αρχική."
   },
@@ -8945,6 +9503,7 @@ registerColocatedStatic({
     ar: "تخصيص الخلطات السريعة ←",
     nl: "Snelmixen aanpassen →",
     sv: "Anpassa snabbmixar\u00a0→",
+    da: "Tilpas hurtigmixer →",
     no: "Tilpass hurtigmikser →",
     el: "Προσαρμογή γρήγορων μιξ\u00a0→"
   },
@@ -8961,6 +9520,7 @@ registerColocatedStatic({
     ar: "لغة التطبيق",
     nl: "Apptaal",
     sv: "Appens språk",
+    da: "Appsprog",
     no: "Appspråk",
     el: "Γλώσσα εφαρμογής"
   },
@@ -8977,6 +9537,7 @@ registerColocatedStatic({
     ar: "غيّر لغة التطبيق فورًا.",
     nl: "Taal van de app direct wijzigen.",
     sv: "Byt språk i appen direkt.",
+    da: "Skift sprog i appen umiddelbart.",
     no: "Bytt språk i appen umiddelbart.",
     el: "Αλλάζει αμέσως τη γλώσσα της εφαρμογής."
   },
@@ -8993,6 +9554,7 @@ registerColocatedStatic({
     ar: "اختر لغة التطبيق",
     nl: "Apptaal kiezen",
     sv: "Välj språk för appen",
+    da: "Vælg appsprog",
     no: "Velg appspråk",
     el: "Επιλογή γλώσσας εφαρμογής"
   },
@@ -9009,6 +9571,7 @@ registerColocatedStatic({
     ar: "Deutsch",
     nl: "Deutsch",
     sv: "Deutsch",
+    da: "Deutsch",
     no: "Deutsch",
     el: "Deutsch"
   },
@@ -9025,6 +9588,7 @@ registerColocatedStatic({
     ar: "English",
     nl: "English",
     sv: "English",
+    da: "English",
     no: "English",
     el: "English"
   },
@@ -9041,6 +9605,7 @@ registerColocatedStatic({
     ar: "Français",
     nl: "Français",
     sv: "Français",
+    da: "Français",
     no: "Français",
     el: "Français"
   },
@@ -9057,6 +9622,7 @@ registerColocatedStatic({
     ar: "قريبًا",
     nl: "binnenkort",
     sv: "kommer snart",
+    da: "kommer snart",
     no: "kommer snart",
     el: "σύντομα"
   },
@@ -9073,6 +9639,7 @@ registerColocatedStatic({
     ar: "المظهر",
     nl: "Weergave",
     sv: "Utseende",
+    da: "Udseende",
     no: "Utseende",
     el: "Εμφάνιση"
   },
@@ -9089,6 +9656,7 @@ registerColocatedStatic({
     ar: "المظهر",
     nl: "Weergave",
     sv: "Utseende",
+    da: "Udseende",
     no: "Utseende",
     el: "Εμφάνιση"
   },
@@ -9105,6 +9673,7 @@ registerColocatedStatic({
     ar: "فاتح، داكن، أو مطابق لجهازك.",
     nl: "Licht, donker of zoals op je apparaat.",
     sv: "Ljust, mörkt eller som på din enhet.",
+    da: "Lys, mørk eller som på din enhed.",
     no: "Lys, mørk eller som på enheten din.",
     el: "Φωτεινή, σκοτεινή ή όπως η συσκευή σου."
   },
@@ -9121,6 +9690,7 @@ registerColocatedStatic({
     ar: "ملصق Lauscher في التمارين",
     nl: "Lauschebär-sticker bij oefeningen",
     sv: "Lauschebär-klistermärke i övningar",
+    da: "Lauschebär-klistermærke i øvelser",
     no: "Lauschebär-klistremerke i øvelser",
     el: "Αυτοκόλλητο του Lauscher στις ασκήσεις"
   },
@@ -9137,6 +9707,7 @@ registerColocatedStatic({
     ar: "يعرض الراكون كملصق صغير على منصة التمرين. عند الإيقاف تبقى المنصة بسيطة.",
     nl: "Toont Lauschebär als kleine sticker op het oefenpodium. Uitgeschakeld blijft het podium helemaal rustig.",
     sv: "Visar tvättbjörnen som ett litet klistermärke på övningsscenen. Avstängt är scenen tom.",
+    da: "Viser Lauschebär som et lille klistermærke på øvningsscenen. Slået af forbliver scenen helt enkel.",
     no: "Viser Lauschebär som et lite klistremerke på øvingsscenen. Slått av forblir scenen helt enkel.",
     el: "Δείχνει το ρακούν ως μικρό αυτοκόλλητο στη σκηνή της άσκησης. Αν το κλείσεις, η σκηνή μένει λιτή."
   },
@@ -9153,6 +9724,7 @@ registerColocatedStatic({
     ar: "إظهار ملصق Lauscher على منصة التمرين",
     nl: "Lauschebär-sticker op het oefenpodium tonen",
     sv: "Visa Lauschebär-klistermärket på övningsscenen",
+    da: "Vis Lauschebär-klistermærke på øvningsscenen",
     no: "Vis Lauschebär-klistremerke på øvingsscenen",
     el: "Εμφάνιση του αυτοκόλλητου στη σκηνή της άσκησης"
   },
@@ -9169,6 +9741,7 @@ registerColocatedStatic({
     ar: "فاتح",
     nl: "Licht",
     sv: "Ljust",
+    da: "Lys",
     no: "Lys",
     el: "Φωτεινή"
   },
@@ -9185,6 +9758,7 @@ registerColocatedStatic({
     ar: "داكن",
     nl: "Donker",
     sv: "Mörkt",
+    da: "Mørk",
     no: "Mørk",
     el: "Σκοτεινή"
   },
@@ -9201,6 +9775,7 @@ registerColocatedStatic({
     ar: "النظام",
     nl: "Systeem",
     sv: "System",
+    da: "System",
     no: "System",
     el: "Σύστημα"
   },
@@ -9217,6 +9792,7 @@ registerColocatedStatic({
     ar: "لوحة الألوان / السمات",
     nl: "Kleurenschema / Thema's",
     sv: "Färgschema / teman",
+    da: "Farveopsætning / Temaer",
     no: "Fargeoppsett / Temaer",
     el: "Χρώματα / Θέματα"
   },
@@ -9233,6 +9809,7 @@ registerColocatedStatic({
     ar: "لوحات ألوان للوضع الفاتح والداكن.",
     nl: "Kleurenpaletten voor lichte en donkere modus.",
     sv: "Färger för ljust och mörkt läge.",
+    da: "Farver for lyst og mørkt tema.",
     no: "Farger for lys og mørk modus.",
     el: "Χρωματικές παλέτες για φωτεινή και σκοτεινή εμφάνιση."
   },
@@ -9249,6 +9826,7 @@ registerColocatedStatic({
     ar: "فولك",
     nl: "Folk",
     sv: "Folk",
+    da: "Folk",
     no: "Folk",
     el: "Folk"
   },
@@ -9265,6 +9843,7 @@ registerColocatedStatic({
     ar: "كلاسيكي",
     nl: "Klassiek",
     sv: "Klassiskt",
+    da: "Klassisk",
     no: "Klassisk",
     el: "Κλασική"
   },
@@ -9281,6 +9860,7 @@ registerColocatedStatic({
     ar: "جاز",
     nl: "Jazz",
     sv: "Jazz",
+    da: "Jazz",
     no: "Jazz",
     el: "Τζαζ"
   },
@@ -9297,6 +9877,7 @@ registerColocatedStatic({
     ar: "أمبينت",
     nl: "Ambient",
     sv: "Ambient",
+    da: "Ambient",
     no: "Ambient",
     el: "Ambient"
   },
@@ -9313,6 +9894,7 @@ registerColocatedStatic({
     ar: "ميتال",
     nl: "Metal",
     sv: "Metal",
+    da: "Metal",
     no: "Metal",
     el: "Metal"
   },
@@ -9329,6 +9911,7 @@ registerColocatedStatic({
     ar: "قاعة حفلات",
     nl: "Concertzaal",
     sv: "Konsertsal",
+    da: "Koncertsal",
     no: "Konsertsal",
     el: "Αίθουσα συναυλιών"
   },
@@ -9345,6 +9928,7 @@ registerColocatedStatic({
     ar: "جاز منتصف الليل",
     nl: "Middernacht-jazz",
     sv: "Midnattsjazz",
+    da: "Midnats-jazz",
     no: "Midnatts-jazz",
     el: "Τζαζ τα μεσάνυχτα"
   },
@@ -9361,6 +9945,7 @@ registerColocatedStatic({
     ar: "الاستوديو التناظري",
     nl: "Analoge studio",
     sv: "Analog studio",
+    da: "Analog-studio",
     no: "Analog-studio",
     el: "Αναλογικό στούντιο"
   },
@@ -9377,6 +9962,7 @@ registerColocatedStatic({
     ar: "كون الصوت",
     nl: "Klankkosmos",
     sv: "Klangkosmos",
+    da: "Klangkosmos",
     no: "Klangkosmos",
     el: "Κόσμος των ήχων"
   },
@@ -9393,6 +9979,7 @@ registerColocatedStatic({
     ar: "نشط",
     nl: "Actief",
     sv: "Aktivt",
+    da: "Aktiv",
     no: "Aktiv",
     el: "Ενεργό"
   },
@@ -9409,6 +9996,7 @@ registerColocatedStatic({
     ar: "اختيار",
     nl: "Selecteren",
     sv: "Välj",
+    da: "Vælg",
     no: "Velg",
     el: "Επιλογή"
   },
@@ -9425,6 +10013,7 @@ registerColocatedStatic({
     ar: "تصميم سمة مخصّصة في حسابي ←",
     nl: "Eigen thema ontwerpen in Account →",
     sv: "Skapa eget tema i kontot\u00a0→",
+    da: "Lag eget tema i kontoen →",
     no: "Lag eget tema i kontoen →",
     el: "Δημιουργία δικού σου θέματος στον λογαριασμό\u00a0→"
   },
@@ -9441,6 +10030,7 @@ registerColocatedStatic({
     ar: "مصمّم الألوان",
     nl: "Kleurenstudio",
     sv: "Färgstudio",
+    da: "Farvedesigner",
     no: "Fargedesigner",
     el: "Σχεδιαστής χρωμάτων"
   },
@@ -9457,6 +10047,7 @@ registerColocatedStatic({
     ar: "اختر سمة ←",
     nl: "Thema kiezen →",
     sv: "Välj tema\u00a0→",
+    da: "Vælg tema →",
     no: "Velg tema →",
     el: "Επιλογή θέματος\u00a0→"
   },
@@ -9473,6 +10064,7 @@ registerColocatedStatic({
     ar: "صمّم ما يصل إلى 3 سمات خاصة بك عبر منتقي الألوان R/G/B/A. تختارها – مثل كل السمات – من إعدادات التطبيق ضمن «المظهر والسمات».",
     nl: "Ontwerp tot 3 eigen kleurenthema's met de R/G/B/A-kleurenkiezer. Je kiest ze – net als elk thema – in de app-instellingen onder “Uiterlijk & thema”.",
     sv: "Skapa upp till 3 egna teman med färgväljaren R/G/B/A. Du väljer dem som alla andra teman i appinställningarna under ”Utseende och färgschema”.",
+    da: "Lag op til 3 egne farvetemaer med R/G/B/A-farvevælger. Du vælger dem – som alle temaer – i appindstillingerne under »Udseende og farvetema«.",
     no: "Lag opptil 3 egne fargetemaer med R/G/B/A-fargevelger. Du velger dem – som alle temaer – i appinnstillingene under «Utseende og fargetema».",
     el: "Φτιάξε έως 3 δικά σου θέματα με τον επιλογέα χρωμάτων R/G/B/A. Τα επιλέγεις, όπως κάθε θέμα, στις ρυθμίσεις της εφαρμογής στο «Εμφάνιση και θέματα»."
   },
@@ -9489,6 +10081,7 @@ registerColocatedStatic({
     ar: "خانات السمات المخصّصة (3)",
     nl: "Je 3 eigen themaplekken",
     sv: "Dina 3 egna temaplatser",
+    da: "Dine 3 egne temaplacer",
     no: "Dine 3 egne temaplasser",
     el: "Οι 3 θέσεις για δικά σου θέματα"
   },
@@ -9505,6 +10098,7 @@ registerColocatedStatic({
     ar: "إنشاء سمة مخصّصة",
     nl: "Eigen thema maken",
     sv: "Skapa eget tema",
+    da: "Lag eget tema",
     no: "Lag eget tema",
     el: "Δημιουργία δικού σου θέματος"
   },
@@ -9521,6 +10115,7 @@ registerColocatedStatic({
     ar: "خانة الحفظ (1–3)",
     nl: "Opslagplek (1–3)",
     sv: "Plats (1–3)",
+    da: "Lagringsplads (1–3)",
     no: "Lagringsplass (1–3)",
     el: "Θέση αποθήκευσης (1–3)"
   },
@@ -9537,6 +10132,7 @@ registerColocatedStatic({
     ar: "اسم السمة",
     nl: "Themanaam",
     sv: "Temats namn",
+    da: "Navn på temaet",
     no: "Navn på temaet",
     el: "Όνομα θέματος"
   },
@@ -9553,6 +10149,7 @@ registerColocatedStatic({
     ar: "مثلًا: دفء الاستوديو",
     nl: "bijv. Studio Warm",
     sv: "t.ex. Studio varm",
+    da: "f.eks. Studio Warm",
     no: "f.eks. Studio Warm",
     el: "π.χ. Ζεστό στούντιο"
   },
@@ -9569,6 +10166,7 @@ registerColocatedStatic({
     ar: "القالب الأساسي",
     nl: "Basissjabloon",
     sv: "Grundmall",
+    da: "Grundmal",
     no: "Grunnmal",
     el: "Βασικό πρότυπο"
   },
@@ -9585,6 +10183,7 @@ registerColocatedStatic({
     ar: "تحميل",
     nl: "Laden",
     sv: "Läs in",
+    da: "Indlæs",
     no: "Last inn",
     el: "Φόρτωση"
   },
@@ -9601,6 +10200,7 @@ registerColocatedStatic({
     ar: "تخصيص الألوان (اضغط لفتح / إغلاق المنتقي)",
     nl: "Kleuren aanpassen (tikken opent / sluit kleurenkiezer)",
     sv: "Anpassa färger (tryck för att öppna / stänga väljaren)",
+    da: "Tilpas farver (tryk for at åbne / lukke farvevælger)",
     no: "Tilpass farger (trykk for å åpne / lukke fargevelger)",
     el: "Προσαρμογή χρωμάτων (πάτησε για άνοιγμα / κλείσιμο επιλογέα)"
   },
@@ -9617,6 +10217,7 @@ registerColocatedStatic({
     ar: "ضبط اللون بمنتقي RGBA",
     nl: "Kleur aanpassen met kleurenkiezer (R, G, B, A)",
     sv: "Justera färg med färgväljaren (R, G, B, A)",
+    da: "Tilpas farve med farvevælger (R, G, B, A)",
     no: "Tilpass farge med fargevelger (R, G, B, A)",
     el: "Προσαρμογή χρώματος με επιλογέα RGBA"
   },
@@ -9633,6 +10234,7 @@ registerColocatedStatic({
     ar: "فتح منتقي ألوان النظام",
     nl: "Systeemkleurenkiezer openen",
     sv: "Öppna systemets färgväljare",
+    da: "Åbn systemets farvevælger",
     no: "Åpne systemets fargevelger",
     el: "Άνοιγμα επιλογέα χρωμάτων συστήματος"
   },
@@ -9649,6 +10251,7 @@ registerColocatedStatic({
     ar: "التشبع والسطوع",
     nl: "Verzadiging en helderheid",
     sv: "Mättnad och ljusstyrka",
+    da: "Mætning og lysstyrke",
     no: "Metning og lysstyrke",
     el: "Κορεσμός και φωτεινότητα"
   },
@@ -9665,6 +10268,7 @@ registerColocatedStatic({
     ar: "درجة اللون",
     nl: "Kleurtoon",
     sv: "Färgton",
+    da: "Farvetone",
     no: "Fargetone",
     el: "Απόχρωση"
   },
@@ -9681,6 +10285,7 @@ registerColocatedStatic({
     ar: "الأحمر (R)",
     nl: "Rood (R)",
     sv: "Rött (R)",
+    da: "Rød (R)",
     no: "Rød (R)",
     el: "Κόκκινο (R)"
   },
@@ -9697,6 +10302,7 @@ registerColocatedStatic({
     ar: "قيمة الأحمر (R)",
     nl: "Roodwaarde (R)",
     sv: "Rödvärde (R)",
+    da: "Rødværdi (R)",
     no: "Rødverdi (R)",
     el: "Τιμή κόκκινου (R)"
   },
@@ -9713,6 +10319,7 @@ registerColocatedStatic({
     ar: "الأخضر (G)",
     nl: "Groen (G)",
     sv: "Grönt (G)",
+    da: "Grøn (G)",
     no: "Grønn (G)",
     el: "Πράσινο (G)"
   },
@@ -9729,6 +10336,7 @@ registerColocatedStatic({
     ar: "قيمة الأخضر (G)",
     nl: "Groenwaarde (G)",
     sv: "Grönvärde (G)",
+    da: "Grøn værdi (G)",
     no: "Grønnverdi (G)",
     el: "Τιμή πράσινου (G)"
   },
@@ -9745,6 +10353,7 @@ registerColocatedStatic({
     ar: "الأزرق (B)",
     nl: "Blauw (B)",
     sv: "Blått (B)",
+    da: "Blå (B)",
     no: "Blå (B)",
     el: "Μπλε (B)"
   },
@@ -9761,6 +10370,7 @@ registerColocatedStatic({
     ar: "قيمة الأزرق (B)",
     nl: "Blauwwaarde (B)",
     sv: "Blåvärde (B)",
+    da: "Blå værdi (B)",
     no: "Blåverdi (B)",
     el: "Τιμή μπλε (B)"
   },
@@ -9777,6 +10387,7 @@ registerColocatedStatic({
     ar: "العتامة (A)",
     nl: "Dekking (A)",
     sv: "Täckning (A)",
+    da: "Dækevne (A)",
     no: "Dekkevne (A)",
     el: "Αδιαφάνεια (A)"
   },
@@ -9793,6 +10404,7 @@ registerColocatedStatic({
     ar: "قيمة العتامة (A)",
     nl: "Dekkingswaarde (A)",
     sv: "Täckningsvärde (A)",
+    da: "Dækevneværdi (A)",
     no: "Dekkevneverdi (A)",
     el: "Τιμή αδιαφάνειας (A)"
   },
@@ -9809,6 +10421,7 @@ registerColocatedStatic({
     ar: "معاينة فورية في التطبيق",
     nl: "Live bekijken in de app",
     sv: "Förhandsvisa direkt i appen",
+    da: "Forhåndsvis direkte i appen",
     no: "Forhåndsvis direkte i appen",
     el: "Ζωντανή προεπισκόπηση στην εφαρμογή"
   },
@@ -9825,6 +10438,7 @@ registerColocatedStatic({
     ar: "حفظ وتفعيل السمة",
     nl: "Thema opslaan & activeren",
     sv: "Spara och aktivera tema",
+    da: "Gem og aktiver tema",
     no: "Lagre og aktiver tema",
     el: "Αποθήκευση και ενεργοποίηση θέματος"
   },
@@ -9841,6 +10455,7 @@ registerColocatedStatic({
     ar: "إغلاق",
     nl: "Sluiten",
     sv: "Stäng",
+    da: "Luk",
     no: "Lukk",
     el: "Κλείσιμο"
   },
@@ -9857,6 +10472,7 @@ registerColocatedStatic({
     ar: "فولك • فاتح",
     nl: "Folk • Licht",
     sv: "Folk • Ljust",
+    da: "Folk • Lys",
     no: "Folk • Lys",
     el: "Folk • Φωτεινό"
   },
@@ -9873,6 +10489,7 @@ registerColocatedStatic({
     ar: "فولك • داكن",
     nl: "Folk • Donker",
     sv: "Folk • Mörkt",
+    da: "Folk • Mørk",
     no: "Folk • Mørk",
     el: "Folk • Σκοτεινό"
   },
@@ -9889,6 +10506,7 @@ registerColocatedStatic({
     ar: "كلاسيكي • فاتح",
     nl: "Klassiek • Licht",
     sv: "Klassiskt • Ljust",
+    da: "Klassisk • Lys",
     no: "Klassisk • Lys",
     el: "Κλασική • Φωτεινό"
   },
@@ -9905,6 +10523,7 @@ registerColocatedStatic({
     ar: "كلاسيكي • داكن",
     nl: "Klassiek • Donker",
     sv: "Klassiskt • Mörkt",
+    da: "Klassisk • Mørk",
     no: "Klassisk • Mørk",
     el: "Κλασική • Σκοτεινό"
   },
@@ -9921,6 +10540,7 @@ registerColocatedStatic({
     ar: "جاز • فاتح",
     nl: "Jazz • Licht",
     sv: "Jazz • Ljust",
+    da: "Jazz • Lys",
     no: "Jazz • Lys",
     el: "Τζαζ • Φωτεινό"
   },
@@ -9937,6 +10557,7 @@ registerColocatedStatic({
     ar: "جاز • داكن",
     nl: "Jazz • Donker",
     sv: "Jazz • Mörkt",
+    da: "Jazz • Mørk",
     no: "Jazz • Mørk",
     el: "Τζαζ • Σκοτεινό"
   },
@@ -9953,6 +10574,7 @@ registerColocatedStatic({
     ar: "أمبينت • فاتح",
     nl: "Ambient • Licht",
     sv: "Ambient • Ljust",
+    da: "Ambient • Lys",
     no: "Ambient • Lys",
     el: "Ambient • Φωτεινό"
   },
@@ -9969,6 +10591,7 @@ registerColocatedStatic({
     ar: "أمبينت • داكن",
     nl: "Ambient • Donker",
     sv: "Ambient • Mörkt",
+    da: "Ambient • Mørk",
     no: "Ambient • Mørk",
     el: "Ambient • Σκοτεινό"
   },
@@ -9985,6 +10608,7 @@ registerColocatedStatic({
     ar: "ميتال • داكن",
     nl: "Metal • Donker",
     sv: "Metal • Mörkt",
+    da: "Metal • Mørk",
     no: "Metal • Mørk",
     el: "Metal • Σκοτεινό"
   },
@@ -10001,6 +10625,7 @@ registerColocatedStatic({
     ar: "اضغط لإدخال قيمة BPM دقيقة",
     nl: "Tik om exacte BPM in te voeren",
     sv: "Tryck för att ange exakt BPM",
+    da: "Tryk for at skrive ind præcis BPM",
     no: "Trykk for å skrive inn nøyaktig BPM",
     el: "Πάτησε για ακριβή τιμή BPM"
   },
@@ -10017,6 +10642,7 @@ registerColocatedStatic({
     ar: "إدخال قيمة BPM دقيقة",
     nl: "Exacte BPM invoeren",
     sv: "Ange exakt BPM",
+    da: "Skriv ind præcis BPM",
     no: "Skriv inn nøyaktig BPM",
     el: "Εισαγωγή ακριβούς BPM"
   },
@@ -10033,6 +10659,7 @@ registerColocatedStatic({
     ar: "إدخال قيمة BPM دقيقة (30–240)",
     nl: "Exacte BPM invoeren (30–240)",
     sv: "Ange exakt BPM (30–240)",
+    da: "Skriv ind præcis BPM (30–240)",
     no: "Skriv inn nøyaktig BPM (30–240)",
     el: "Εισαγωγή ακριβούς BPM (30–240)"
   },
@@ -10049,6 +10676,7 @@ registerColocatedStatic({
     ar: "انقر لتحديد السرعة مباشرة (Tap Tempo)",
     nl: "Tik voor live tempo (taptempo)",
     sv: "Tryck för livetempo (tap tempo)",
+    da: "Tryk for live-tempo (Tryk tempoet)",
     no: "Trykk for live-tempo (Tap-tempo)",
     el: "Χτύπα για ζωντανό τέμπο (tap tempo)"
   },
@@ -10065,6 +10693,7 @@ registerColocatedStatic({
     ar: "نقر",
     nl: "TAP",
     sv: "TAP",
+    da: "TRYK",
     no: "TAP",
     el: "TAP"
   },
@@ -10081,6 +10710,7 @@ registerColocatedStatic({
     ar: "انقر للسرعة",
     nl: "Tempo tikken",
     sv: "Tryck in tempot",
+    da: "Tryk tempo",
     no: "Trykk tempo",
     el: "Χτύπα το τέμπο"
   },
@@ -10097,6 +10727,7 @@ registerColocatedStatic({
     ar: "السرعة بوحدة BPM",
     nl: "Tempo in BPM",
     sv: "Tempo i BPM",
+    da: "Tempo i BPM",
     no: "Tempo i BPM",
     el: "Τέμπο σε BPM"
   },
@@ -10113,6 +10744,7 @@ registerColocatedStatic({
     ar: "▶ تشغيل المترونوم",
     nl: "▶ Metronoom starten",
     sv: "▶\u00a0Starta metronomen",
+    da: "▶ Start metronom",
     no: "▶ Start metronom",
     el: "▶\u00a0Έναρξη μετρονόμου"
   },
@@ -10129,6 +10761,7 @@ registerColocatedStatic({
     ar: "النبضات والنبر",
     nl: "Tellen & accenten",
     sv: "Taktslag och betoning",
+    da: "Taktslag og betoning",
     no: "Taktslag og betoning",
     el: "Χτύποι και τονισμοί"
   },
@@ -10145,6 +10778,7 @@ registerColocatedStatic({
     ar: "إزالة نبضة",
     nl: "Tel verwijderen",
     sv: "Ta bort taktslag",
+    da: "Fjern taktslag",
     no: "Fjern taktslag",
     el: "Αφαίρεση χτύπου"
   },
@@ -10161,6 +10795,7 @@ registerColocatedStatic({
     ar: "إضافة نبضة",
     nl: "Tel toevoegen",
     sv: "Lägg till taktslag",
+    da: "Tilføj taktslag",
     no: "Legg til taktslag",
     el: "Προσθήκη χτύπου"
   },
@@ -10177,6 +10812,7 @@ registerColocatedStatic({
     ar: "قوالب الأوزان",
     nl: "Maatsoort-presets",
     sv: "Taktmallar",
+    da: "Taktmaler",
     no: "Taktmaler",
     el: "Έτοιμα μέτρα"
   },
@@ -10193,6 +10829,7 @@ registerColocatedStatic({
     ar: "النبضات",
     nl: "Tellen",
     sv: "Taktslag",
+    da: "Taktslag",
     no: "Taktslag",
     el: "Χτύποι"
   },
@@ -10209,6 +10846,7 @@ registerColocatedStatic({
     ar: "نبر",
     nl: "Accent",
     sv: "Accent",
+    da: "Accent",
     no: "Aksent",
     el: "Τονισμός"
   },
@@ -10225,6 +10863,7 @@ registerColocatedStatic({
     ar: "عادي",
     nl: "Normaal",
     sv: "Normal",
+    da: "Normal",
     no: "Normal",
     el: "Κανονικό"
   },
@@ -10241,6 +10880,7 @@ registerColocatedStatic({
     ar: "صامت",
     nl: "Gedempt",
     sv: "Tyst",
+    da: "Stille",
     no: "Stille",
     el: "Σίγαση"
   },
@@ -10257,6 +10897,7 @@ registerColocatedStatic({
     ar: "التقسيم:",
     nl: "Onderverdeling:",
     sv: "Underdelning:",
+    da: "Underdeling:",
     no: "Underdeling:",
     el: "Υποδιαίρεση:"
   },
@@ -10273,6 +10914,7 @@ registerColocatedStatic({
     ar: "1×",
     nl: "1×",
     sv: "1×",
+    da: "1×",
     no: "1×",
     el: "1×"
   },
@@ -10289,6 +10931,7 @@ registerColocatedStatic({
     ar: "2×",
     nl: "2×",
     sv: "2×",
+    da: "2×",
     no: "2×",
     el: "2×"
   },
@@ -10305,6 +10948,7 @@ registerColocatedStatic({
     ar: "3×",
     nl: "3×",
     sv: "3×",
+    da: "3×",
     no: "3×",
     el: "3×"
   },
@@ -10321,6 +10965,7 @@ registerColocatedStatic({
     ar: "4×",
     nl: "4×",
     sv: "4×",
+    da: "4×",
     no: "4×",
     el: "4×"
   },
@@ -10337,6 +10982,7 @@ registerColocatedStatic({
     ar: "شفل",
     nl: "Shuffle",
     sv: "Shuffle",
+    da: "Shuffle",
     no: "Shuffle",
     el: "Shuffle"
   },
@@ -10353,6 +10999,7 @@ registerColocatedStatic({
     ar: "شفل: ذوات سن بإحساس ثلاثي (طويل – قصير)",
     nl: "Shuffle: achtste noten met triolengevoel (lang – kort)",
     sv: "Shuffle: åttondelar med triolkänsla (lång – kort)",
+    da: "Shuffle: ottendedele med triolfølelse (lang – kort)",
     no: "Shuffle: åttendedeler med triolfølelse (lang – kort)",
     el: "Shuffle: όγδοα με αίσθηση τρίηχου (μακρύ – κοντό)"
   },
@@ -10369,6 +11016,7 @@ registerColocatedStatic({
     ar: "ملفات المترونوم",
     nl: "Metronoomprofielen",
     sv: "Metronomprofiler",
+    da: "Metronomprofiler",
     no: "Metronomprofiler",
     el: "Προφίλ μετρονόμου"
   },
@@ -10385,6 +11033,7 @@ registerColocatedStatic({
     ar: "اسم الملف (مثلًا 7/8 Funk · 116 BPM)",
     nl: "Profielnaam (bijv. 7/8 Funk · 116 BPM)",
     sv: "Profilnamn (t.ex. 7/8 funk · 116\u00a0BPM)",
+    da: "Profilnavn (f.eks. 7/8 Funk · 116 BPM)",
     no: "Profilnavn (f.eks. 7/8 Funk · 116 BPM)",
     el: "Όνομα προφίλ (π.χ. 7/8 Funk · 116\u00a0BPM)"
   },
@@ -10401,6 +11050,7 @@ registerColocatedStatic({
     ar: "اسم ملف المترونوم",
     nl: "Naam metronoomprofiel",
     sv: "Namn på metronomprofil",
+    da: "Navn på metronomprofil",
     no: "Navn på metronomprofil",
     el: "Όνομα προφίλ μετρονόμου"
   },
@@ -10417,6 +11067,7 @@ registerColocatedStatic({
     ar: "حفظ",
     nl: "Opslaan",
     sv: "Spara",
+    da: "Gem",
     no: "Lagre",
     el: "Αποθήκευση"
   },
@@ -10433,6 +11084,7 @@ registerColocatedStatic({
     ar: "أصوات النقرة",
     nl: "Klikgeluiden",
     sv: "Klickljud",
+    da: "Klikkelyder",
     no: "Klikkelyder",
     el: "Ήχοι κλικ"
   },
@@ -10449,6 +11101,7 @@ registerColocatedStatic({
     ar: "اختر من بين أصوات النقرات والإيقاعات المختلفة للمترونوم.",
     nl: "Kies uit verschillende klik- en percussiegeluiden voor je metronoom.",
     sv: "Välj mellan olika klick- och slagverksljud för metronomen.",
+    da: "Vælg mellem forskellige klik- og percussionslyder til metronomen.",
     no: "Velg mellom ulike klikk- og perkusjonslyder til metronomen.",
     el: "Διάλεξε ανάμεσα σε διάφορους ήχους κλικ και κρουστών για τον μετρονόμο σου."
   },
@@ -10465,6 +11118,7 @@ registerColocatedStatic({
     ar: "نقرة قياسية",
     nl: "Standaardklik",
     sv: "Standardklick",
+    da: "Standard klik",
     no: "Standard klikk",
     el: "Τυπικό κλικ"
   },
@@ -10481,6 +11135,7 @@ registerColocatedStatic({
     ar: "وود بلوك",
     nl: "Woodblock",
     sv: "Woodblock",
+    da: "Woodblock",
     no: "Woodblock",
     el: "Woodblock"
   },
@@ -10497,6 +11152,7 @@ registerColocatedStatic({
     ar: "كاو بيل",
     nl: "Cowbell",
     sv: "Koskälla",
+    da: "Cowbell",
     no: "Cowbell",
     el: "Cowbell"
   },
@@ -10513,6 +11169,7 @@ registerColocatedStatic({
     ar: "ريم شوت",
     nl: "Rimshot",
     sv: "Rimshot",
+    da: "Rimshot",
     no: "Rimshot",
     el: "Rimshot"
   },
@@ -10529,6 +11186,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت",
     nl: "Volume",
     sv: "Volym",
+    da: "Lydstyrke",
     no: "Volum",
     el: "Ένταση"
   },
@@ -10545,6 +11203,7 @@ registerColocatedStatic({
     ar: "الصوت الرئيسي",
     nl: "Hoofdvolume",
     sv: "Total volym",
+    da: "Hovedlydstyrke",
     no: "Hovedvolum",
     el: "Συνολική ένταση"
   },
@@ -10561,6 +11220,7 @@ registerColocatedStatic({
     ar: "ضبط الصوت الرئيسي للمترونوم",
     nl: "Hoofdvolume van de metronoom aanpassen",
     sv: "Justera metronomens totala volym",
+    da: "Juster metronomens hovedlydstyrke",
     no: "Juster metronomens hovedvolum",
     el: "Ρύθμιση συνολικής έντασης μετρονόμου"
   },
@@ -10577,6 +11237,7 @@ registerColocatedStatic({
     ar: "النبضات المنبورة",
     nl: "Accenten",
     sv: "Accenter",
+    da: "Accenter",
     no: "Aksenter",
     el: "Τονισμοί"
   },
@@ -10593,6 +11254,7 @@ registerColocatedStatic({
     ar: "ضبط صوت النبضات المنبورة",
     nl: "Volume van geaccentueerde tellen aanpassen",
     sv: "Justera volymen för betonade slag",
+    da: "Juster lydstyrken for betonede taktslag",
     no: "Juster volumet for betonte taktslag",
     el: "Ρύθμιση έντασης τονισμένων χτύπων"
   },
@@ -10609,6 +11271,7 @@ registerColocatedStatic({
     ar: "النبضات العادية",
     nl: "Normale tellen",
     sv: "Vanliga slag",
+    da: "Almindelige taktslag",
     no: "Vanlige taktslag",
     el: "Κανονικοί χτύποι"
   },
@@ -10625,6 +11288,7 @@ registerColocatedStatic({
     ar: "ضبط صوت النبضات العادية",
     nl: "Volume van de normale tellen aanpassen",
     sv: "Justera volymen för vanliga slag",
+    da: "Juster lydstyrken for almindelige taktslag",
     no: "Juster volumet for vanlige taktslag",
     el: "Ρύθμιση έντασης κανονικών χτύπων"
   },
@@ -10641,6 +11305,7 @@ registerColocatedStatic({
     ar: "إعادة ضبط التطبيق",
     nl: "App resetten",
     sv: "Återställ appen",
+    da: "Nulstil appen",
     no: "Tilbakestill appen",
     el: "Επαναφορά εφαρμογής"
   },
@@ -10657,6 +11322,7 @@ registerColocatedStatic({
     ar: "يحذف جميع البيانات على هذا الجهاز ويبدأ من جديد.",
     nl: "Wist alle gegevens op dit apparaat en start opnieuw.",
     sv: "Raderar alla data på den här enheten och börjar om.",
+    da: "Sletter alle data på denne enhed og starter igen.",
     no: "Sletter alle data på denne enheten og starter på nytt.",
     el: "Διαγράφει όλα τα δεδομένα σε αυτή τη συσκευή και ξεκινά από την αρχή."
   },
@@ -10673,6 +11339,7 @@ registerColocatedStatic({
     ar: "حول التطبيق",
     nl: "Over de app",
     sv: "Om appen",
+    da: "Om appen",
     no: "Om appen",
     el: "Για την εφαρμογή"
   },
@@ -10689,6 +11356,7 @@ registerColocatedStatic({
     ar: "حول Lauscher ←",
     nl: "Over Lauscher →",
     sv: "Om Lauscher\u00a0→",
+    da: "Om Lauscher →",
     no: "Om Lauscher →",
     el: "Για τον Lauscher\u00a0→"
   },
@@ -10705,6 +11373,7 @@ registerColocatedStatic({
     ar: "حول Lauscher",
     nl: "Over Lauscher",
     sv: "Om Lauscher",
+    da: "Om Lauscher",
     no: "Om Lauscher",
     el: "Για τον Lauscher"
   },
@@ -10721,6 +11390,7 @@ registerColocatedStatic({
     ar: "الإصدار",
     nl: "Versie",
     sv: "Version",
+    da: "Version",
     no: "Versjon",
     el: "Έκδοση"
   },
@@ -10737,6 +11407,7 @@ registerColocatedStatic({
     ar: "Lauscher هو رفيقك الهادئ لتدريب الأذن الموسيقية ونظريات الموسيقى: الفواصل والأكوردات والسلالم والإيقاع وقراءة النوتة والغناء والاستماع الاستوديوي — مع اختبارات وقسم للمعرفة وأدوات مثل الموالف والمترونوم ودائرة الخامسات. بلا إعلانات ولا حساب ولا تتبّع، ويعمل محليًا بالكامل على جهازك.",
     nl: "Lauscher is jouw rustige metgezel voor gehoortraining en muziektheorie: intervallen, akkoorden, toonladders, ritme, noten lezen, zingen en studio-luisteren – met examens, kennisbank en hulpmiddelen zoals een stemapparaat, metronoom en kwintencirkel. Zonder reclame, account of tracking – alles draait lokaal op jouw apparaat.",
     sv: "Lauscher är ditt lugna sällskap för gehörsträning och musikteori: intervall, ackord, skalor, rytm, notläsning, sång och studiolyssning – med prov, en kunskapsdel och verktyg som stämapparat, metronom och kvintcirkel. Ingen reklam, inget konto, ingen spårning – allt körs lokalt på din enhet.",
+    da: "Lauscher er din rolige følgesvend for hørelære og musikteori: intervaller, akkorder, skalaer, rytme, nodelæsning, sang og studielyd – med prøver, vidensdel og værktøjer som tuner, metronom og kvintcirkel. Uden reklame, konto eller sporing, helt lokalt på din enhed.",
     no: "Lauscher er din rolige følgesvenn for hørelære og musikkteori: intervaller, akkorder, skalaer, rytme, notelesing, sang og studiolyd – med prøver, kunnskapsdel og verktøy som stemmeapparat, metronom og kvintsirkel. Uten reklame, konto eller sporing, helt lokalt på enheten din.",
     el: "Ο Lauscher είναι ο ήρεμος σύντροφός σου για την ακοή και τη θεωρία της μουσικής: διαστήματα, συγχορδίες, κλίμακες, ρυθμός, νότες, τραγούδι και ακρόαση στούντιο, με εξετάσεις, γνώσεις και εργαλεία όπως κουρδιστήρι, μετρονόμος και κύκλος των πεμπτών. Χωρίς διαφημίσεις, χωρίς λογαριασμό, χωρίς παρακολούθηση. Όλα τρέχουν τοπικά στη συσκευή σου."
   },
@@ -10753,6 +11424,7 @@ registerColocatedStatic({
     ar: "التواصل والشؤون القانونية",
     nl: "Contact & juridisch",
     sv: "Kontakt och juridiskt",
+    da: "Kontakt og juridisk",
     no: "Kontakt og juridisk",
     el: "Επικοινωνία και νομικά"
   },
@@ -10769,6 +11441,7 @@ registerColocatedStatic({
     ar: "مراسلة المطوّر / التواصل",
     nl: "Bericht aan de ontwikkelaar / Contact",
     sv: "Meddelande till utvecklaren / kontakt",
+    da: "Melding til udvikleren / Kontakt",
     no: "Melding til utvikleren / Kontakt",
     el: "Μήνυμα στον δημιουργό / Επικοινωνία"
   },
@@ -10785,6 +11458,7 @@ registerColocatedStatic({
     ar: "تقييم التطبيق",
     nl: "Beoordeel de app",
     sv: "Betygsätt appen",
+    da: "Vurder appen",
     no: "Vurder appen",
     el: "Αξιολόγηση εφαρμογής"
   },
@@ -10801,6 +11475,7 @@ registerColocatedStatic({
     ar: "مشاركة Lauscher",
     nl: "Deel Lauscher",
     sv: "Dela Lauscher",
+    da: "Del Lauscher",
     no: "Del Lauscher",
     el: "Μοιράσου τον Lauscher"
   },
@@ -10817,6 +11492,7 @@ registerColocatedStatic({
     ar: "نسخة الويب",
     nl: "Webversie",
     sv: "Webbversion",
+    da: "Netversion",
     no: "Nettversjon",
     el: "Έκδοση web"
   },
@@ -10833,6 +11509,7 @@ registerColocatedStatic({
     ar: "الحصول على التطبيق",
     nl: "Download de app",
     sv: "Skaffa appen",
+    da: "Last ned appen",
     no: "Last ned appen",
     el: "Απόκτησε την εφαρμογή"
   },
@@ -10849,6 +11526,7 @@ registerColocatedStatic({
     ar: "دعم Lauscher",
     nl: "Steun Lauscher",
     sv: "Stöd Lauscher",
+    da: "Støt Lauscher",
     no: "Støtt Lauscher",
     el: "Υποστήριξε τον Lauscher"
   },
@@ -10865,6 +11543,7 @@ registerColocatedStatic({
     ar: "معلومات قانونية",
     nl: "Juridisch",
     sv: "Juridiskt",
+    da: "Juridisk",
     no: "Juridisk",
     el: "Νομικά"
   },
@@ -10881,6 +11560,7 @@ registerColocatedStatic({
     ar: "التواصل والمشاركة",
     nl: "Contact & delen",
     sv: "Kontakt och dela",
+    da: "Kontakt og deling",
     no: "Kontakt og deling",
     el: "Επικοινωνία και κοινοποίηση"
   },
@@ -10897,6 +11577,7 @@ registerColocatedStatic({
     ar: "بيانات قانونية",
     nl: "Colofon",
     sv: "Utgivaruppgifter",
+    da: "Kolofon",
     no: "Kolofon",
     el: "Στοιχεία εκδότη"
   },
@@ -10913,6 +11594,7 @@ registerColocatedStatic({
     ar: "سياسة الخصوصية",
     nl: "Privacybeleid",
     sv: "Integritetspolicy",
+    da: "Databeskyttelse",
     no: "Personvern",
     el: "Απόρρητο"
   },
@@ -10929,6 +11611,7 @@ registerColocatedStatic({
     ar: "شروط الاستخدام",
     nl: "Gebruiksvoorwaarden",
     sv: "Användarvillkor",
+    da: "Brugsvilkår",
     no: "Bruksvilkår",
     el: "Όροι χρήσης"
   },
@@ -10945,6 +11628,7 @@ registerColocatedStatic({
     ar: "التراخيص",
     nl: "Licenties",
     sv: "Licenser",
+    da: "Licenser",
     no: "Lisenser",
     el: "Άδειες"
   },
@@ -10961,6 +11645,7 @@ registerColocatedStatic({
     ar: "سيتم ربط هذا القسم في إصدار قادم.",
     nl: "Dit onderdeel wordt in een latere versie gekoppeld.",
     sv: "Den här delen kopplas in i en kommande version.",
+    da: "Dette område bliver koblet til i en senere version.",
     no: "Dette området blir koblet til i en senere versjon.",
     el: "Αυτή η ενότητα θα συνδεθεί σε μελλοντική έκδοση."
   },
@@ -10977,6 +11662,7 @@ registerColocatedStatic({
     ar: "مساعدة",
     nl: "Help",
     sv: "Hjälp",
+    da: "Hjælp",
     no: "Hjelp",
     el: "Βοήθεια"
   },
@@ -10993,6 +11679,7 @@ registerColocatedStatic({
     ar: "شرح مبسّط لطريقة استخدام التطبيق",
     nl: "Gebruik van de app eenvoudig uitgelegd",
     sv: "Så använder du appen, enkelt förklarat",
+    da: "Brugen af appen enkelt forklaret",
     no: "Bruken av appen enkelt forklart",
     el: "Η χρήση της εφαρμογής με απλά λόγια"
   },
@@ -11009,6 +11696,7 @@ registerColocatedStatic({
     ar: "مساعدة",
     nl: "Help",
     sv: "Hjälp",
+    da: "Hjælp",
     no: "Hjelp",
     el: "Βοήθεια"
   },
@@ -11025,6 +11713,7 @@ registerColocatedStatic({
     ar: "صُمّم Lauscher لتتمكن من البدء فوراً دون خبرة سابقة. إليك الأساسيات في نظرة واحدة.",
     nl: "Lauscher is zo opgebouwd dat je zonder voorkennis meteen aan de slag kunt. Hier vind je de basis in één oogopslag.",
     sv: "Lauscher är gjord så att du kan komma igång direkt utan förkunskaper. Här är det viktigaste i korthet.",
+    da: "Lauscher er bygget op så du kan sette i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
     no: "Lauscher er bygget opp slik at du kan sette i gang med én gang uten forkunnskaper. Her finner du det viktigste på ett sted.",
     el: "Ο Lauscher είναι φτιαγμένος ώστε να ξεκινάς αμέσως, χωρίς προηγούμενες γνώσεις. Εδώ είναι τα βασικά με μια ματιά."
   },
@@ -11041,6 +11730,7 @@ registerColocatedStatic({
     ar: "الأقسام الأربعة في الأسفل",
     nl: "De vier tabbladen onderaan",
     sv: "De fyra flikarna längst ner",
+    da: "De fire fanene nederst",
     no: "De fire fanene nederst",
     el: "Οι τέσσερις ενότητες κάτω"
   },
@@ -11057,6 +11747,7 @@ registerColocatedStatic({
     ar: "جميع فئات التمارين، بالإضافة إلى متابعة التدرّب وجولة اليوم ومسارات التعلّم.",
     nl: "Alle oefencategorieën en Verder oefenen, Dagronde en Leerpaden.",
     sv: "Alla övningskategorier samt Fortsätt, Dagens runda och Lärstigar.",
+    da: "Alle øvelseskategorier samt Fortsæt, Dagens runde og læringsforløb.",
     no: "Alle øvelseskategorier samt Fortsett, Dagens runde og læringsstier.",
     el: "Όλες οι κατηγορίες ασκήσεων, μαζί με «Συνέχεια», «Γύρος της ημέρας» και «Μονοπάτια μάθησης»."
   },
@@ -11073,6 +11764,7 @@ registerColocatedStatic({
     ar: "المترونوم والموالف والنغمة الممتدة ودليل لوحة المفاتيح ولوحة الفريت ودائرة الخامسات وغيرها.",
     nl: "Metronoom, stemapparaat, bourdon, klavier, toets, kwintencirkel en meer.",
     sv: "Metronom, stämapparat, bordun, pianoguide, greppbräda, kvintcirkel och mer.",
+    da: "Metronom, tuner (tuner), bordun, klaviatur, gribebræt, kvintcirkel og mere.",
     no: "Metronom, stemmeapparat (tuner), bordun, klaviatur, gripebrett, kvintsirkel og mer.",
     el: "Μετρονόμος, κουρδιστήρι, ισοκράτης, πλήκτρα πιάνου, ταστιέρα, κύκλος των πεμπτών και άλλα."
   },
@@ -11089,6 +11781,7 @@ registerColocatedStatic({
     ar: "نظريات الموسيقى والمقالات والآلات مع أمثلة صوتية تفاعلية — مع شريط بحث في الأعلى.",
     nl: "Muziektheorie, artikelen en instrumenten met geluidsvoorbeelden om op te tikken – plus zoeken bovenaan.",
     sv: "Musikteori, artiklar och instrument med ljudexempel att trycka på – och sökning högst upp.",
+    da: "Musikteori, artikler og instrumenter med lydeksempler at trykke på – plus søg øverst.",
     no: "Musikkteori, artikler og instrumenter med lydeksempler å trykke på – pluss søk øverst.",
     el: "Θεωρία της μουσικής, άρθρα και όργανα με ηχητικά παραδείγματα που παίζουν με ένα πάτημα, και αναζήτηση στην κορυφή."
   },
@@ -11105,6 +11798,7 @@ registerColocatedStatic({
     ar: "تقويم التمرّن والهدف الأسبوعي وأفضل نتائج الاختبارات والإنجازات والتوليفات الخاصة ونسخ الملف الاحتياطي.",
     nl: "Oefenkalender, weekdoel, hoogste examenscores, mijlpalen, eigen mixen en profielback-up.",
     sv: "Övningskalender, veckomål, bästa provresultat, milstolpar, egna mixar och säkerhetskopia av profilen.",
+    da: "Øvningskalender, ugemål, prøveresultater, milepæle, egne mix og sikkerhedskopi af profilen.",
     no: "Øvingskalender, ukesmål, prøveresultater, milepæler, egne mikser og sikkerhetskopi av profilen.",
     el: "Ημερολόγιο εξάσκησης, εβδομαδιαίος στόχος, καλύτερα αποτελέσματα εξετάσεων, ορόσημα, δικά σου μιξ και αντίγραφο προφίλ."
   },
@@ -11121,6 +11815,7 @@ registerColocatedStatic({
     ar: "كيف يعمل التمرين",
     nl: "Zo werkt een oefening",
     sv: "Så fungerar en övning",
+    da: "Sådan fungerer en øvelse",
     no: "Slik fungerer en øvelse",
     el: "Πώς λειτουργεί μια άσκηση"
   },
@@ -11137,6 +11832,7 @@ registerColocatedStatic({
     ar: "اختر فئة من الرئيسية، ثم نوع التمرين والمستوى — المستوى\u00a01 يبدأ دائماً بسهولة.",
     nl: "Kies op de Startpagina een categorie, dan een oefentype en een niveau – niveau 1 begint altijd rustig.",
     sv: "Välj en kategori på startsidan, sedan övningstyp och nivå. Nivå\u00a01 börjar alltid lugnt.",
+    da: "Vælg en kategori på forsiden, derefter en opgavetype og et niveau – niveau 1 begynder altid rolig.",
     no: "Velg en kategori på startsiden, deretter en oppgavetype og et nivå – nivå 1 begynner alltid rolig.",
     el: "Διάλεξε στην αρχική μια κατηγορία, μετά είδος άσκησης και επίπεδο. Το επίπεδο\u00a01 ξεκινά πάντα απλά."
   },
@@ -11153,6 +11849,7 @@ registerColocatedStatic({
     ar: "تحكّم بالصوت من الأسفل: «تشغيل» يعيد السؤال، ورمز التكرار يعزفه باستمرار، والسهم ينتقل إلى السؤال التالي.",
     nl: "Onderaan bedien je het afspelen: “Afspelen” herhaalt de opdracht, het herhaalicoon speelt deze doorlopend af en de pijl rechts gaat door naar de volgende.",
     sv: "Styr uppspelningen längst ner: ”Spela” upprepar uppgiften, slingikonen spelar den om och om igen och pilen till höger hoppar till nästa uppgift.",
+    da: "Nederst styrer du lyden: »Afspil« gentager opgaven, løkke-symbolet spiller den fortløbende, og pilen til højre hopper videre til næste opgave.",
     no: "Nederst styrer du lyden: «Spill av» gjentar oppgaven, sløyfe-symbolet spiller den fortløpende, og pilen til høyre hopper videre til neste oppgave.",
     el: "Κάτω ελέγχεις την αναπαραγωγή: το «Άκου» επαναλαμβάνει την άσκηση, το εικονίδιο επανάληψης την παίζει συνεχώς και το βέλος δεξιά πηγαίνει στην επόμενη."
   },
@@ -11169,6 +11866,7 @@ registerColocatedStatic({
     ar: "من الأزرار الصغيرة في الأعلى يمكنك ضبط السرعة أو الآلة أو المساعدات أو وضع «استماع فقط».",
     nl: "Via de kleine knoppen bovenaan pas je tempo, instrument, leerhulpmiddelen of de modus “Alleen luisteren” aan.",
     sv: "Med de små knapparna högst upp ställer du in tempo, instrument, hjälpmedel eller läget ”Bara lyssna”.",
+    da: "Via de små knapper øverst tilpasser du tempo, instrument, læringshjælp eller »Lyt kun«.",
     no: "Via de små knappene øverst tilpasser du tempo, instrument, læringshjelp eller modusen «Bare lytt».",
     el: "Με τα μικρά κουμπιά επάνω προσαρμόζεις τέμπο, όργανο και βοηθήματα ή ανοίγεις τη «Μόνο ακρόαση»."
   },
@@ -11185,6 +11883,7 @@ registerColocatedStatic({
     ar: "جديد على تمرين معيّن؟ اضغط «عرض توضيحي» في الأعلى لجولة إرشادية قصيرة بأمثلة صوتية.",
     nl: "Nieuw bij een oefening? Tik bovenaan op “Demo” voor een korte demonstratie met geluidsvoorbeelden.",
     sv: "Ny övning? Tryck på ”Demo” högst upp för en kort genomgång med ljudexempel.",
+    da: "Ny i en øvelse? Tryk på »Demo« øverst for en kort gennemgang med lydeksempler.",
     no: "Ny i en øvelse? Trykk på «Demo» øverst for en kort gjennomgang med lydeksempler.",
     el: "Πρώτη φορά σε μια άσκηση; Πάτησε επάνω «Demo» για μια σύντομη επίδειξη με ηχητικά παραδείγματα."
   },
@@ -11201,6 +11900,7 @@ registerColocatedStatic({
     ar: "تدرّب بلا ضغط نقاط",
     nl: "Oefenen zonder puntendruk",
     sv: "Öva utan poängpress",
+    da: "Øv uden pointpres",
     no: "Øv uten poengpress",
     el: "Εξάσκηση χωρίς πίεση για βαθμούς"
   },
@@ -11217,6 +11917,7 @@ registerColocatedStatic({
     ar: "أخطأت التخمين؟ لا بأس — قارن إجابتك بالحل الصحيح صوتياً على الفور، واضغط «لماذا؟» لقراءة شرح موجز.",
     nl: "Niet goed geraden? Geen probleem – vergelijk jouw antwoord en de juiste oplossing meteen op gehoor en tik op “Waarom?” voor een korte uitleg.",
     sv: "Gissade du fel? Ingen fara – jämför ditt svar och lösningen direkt i ljud och tryck på ”Varför?” för en kort förklaring.",
+    da: "Tippet du fejl? Ikke noget problem – du kan sammenligne dit svar og rigtigt løsning i lyd med det samme, og trykke på »Hvorfor?« for en kort forklaring.",
     no: "Tippet du feil? Ikke noe problem – du kan sammenligne svaret ditt og riktig løsning i lyd med én gang, og trykke på «Hvorfor?» for en kort forklaring.",
     el: "Έκανες λάθος; Κανένα πρόβλημα. Σύγκρινε αμέσως με το αυτί την απάντησή σου και τη λύση και πάτησε «Γιατί;» για μια σύντομη εξήγηση."
   },
@@ -11233,6 +11934,7 @@ registerColocatedStatic({
     ar: "تجمع جولة اليوم في الرئيسية تمارين مناسبة تلقائياً، ولدى كل فئة اختبارها الخاص دون مؤقّت متى أردت قياس مستواك.",
     nl: "De Dagronde op de Startpagina mengt automatisch passende opdrachten; voor een korte check heeft elke categorie een eigen examen zonder timer.",
     sv: "Dagens runda på startsidan blandar automatiskt passande uppgifter. När du vill stämma av hur det går har varje kategori ett eget prov utan tidspress.",
+    da: "Dagens runde på forsiden blander automatisk passende opgaver; ønsker du en hurtig tjek, har hver kategori sin egen prøve uden tidsbegrænsning.",
     no: "Dagens runde på startsiden blander automatisk passende oppgaver; ønsker du en rask sjekk, har hver kategori sin egen prøve uten tidsbegrensning.",
     el: "Ο Γύρος της ημέρας στην αρχική συνδυάζει αυτόματα ασκήσεις που σου ταιριάζουν. Όποτε θέλεις να δεις πού βρίσκεσαι, κάθε κατηγορία έχει τη δική της εξέταση χωρίς χρονόμετρο."
   },
@@ -11249,6 +11951,7 @@ registerColocatedStatic({
     ar: "في الشريط العلوي",
     nl: "Bovenaan in de balk",
     sv: "Högst upp i listen",
+    da: "Øverst i linjen",
     no: "Øverst i linjen",
     el: "Στην επάνω γραμμή"
   },
@@ -11265,6 +11968,7 @@ registerColocatedStatic({
     ar: "المساعدة والتواصل والبيانات القانونية والخصوصية متاحة دائماً بلمسة واحدة.",
     nl: "Help, contact, colofon & privacybeleid altijd met één tik bereikbaar.",
     sv: "Hjälp, kontakt, utgivaruppgifter och integritetspolicy är alltid ett tryck bort.",
+    da: "Hjælp, kontakt, kolofon og databeskyttelse altid ét tryk væk.",
     no: "Hjelp, kontakt, kolofon og personvern alltid ett trykk unna.",
     el: "Βοήθεια, επικοινωνία, στοιχεία εκδότη και απόρρητο, πάντα με ένα πάτημα."
   },
@@ -11281,6 +11985,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت العام وكتم الصوت ومزج الآلات والصدى.",
     nl: "Hoofdvolume, dempen, instrumentmix en ruimtelijke galm.",
     sv: "Huvudvolym, ljud av, instrumentmix och rumsklang.",
+    da: "Hovedlydstyrke, dæmpning, instrumentmix og rumklang.",
     no: "Hovedvolum, demping, instrumentmiks og romklang.",
     el: "Γενική ένταση, σίγαση, μίξη οργάνων και αντήχηση χώρου."
   },
@@ -11297,6 +12002,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت ومزج الآلات، اللغة (10\u00a0لغات)، السمة والوضع الفاتح/الداكن، وضع الاستكشاف للأطفال والمبتدئين، عرض السرعة ولوحة MIDI.",
     nl: "Volume & instrumentmix, taal (10 talen), kleurenthema & licht/donker, Ontdekkermodus voor kinderen en beginners, tempoweergave en MIDI-keyboard.",
     sv: "Volym och instrumentmix, språk (11\u00a0språk), färgtema och ljust/mörkt läge, upptäckarläge för barn och nybörjare, tempovisning och MIDI-keyboard.",
+    da: "Lydstyrke og instrumentmix, sprog, farvetema og lyst eller mørkt tema, »Gå på opdagelse« for børn og begyndere, tempovisning og MIDI-keyboard.",
     no: "Volum og instrumentmiks, språk (10 språk), fargetema og lys/mørk modus, Utforsker-modus for barn og nybegynnere, tempovisning og MIDI-keyboard.",
     el: "Ένταση και μίξη οργάνων, γλώσσα, χρώματα και φωτεινή ή σκοτεινή εμφάνιση, Λειτουργία εξερεύνησης για παιδιά και αρχάριους, ένδειξη τέμπο και πλήκτρα MIDI."
   },
@@ -11313,6 +12019,7 @@ registerColocatedStatic({
     ar: "مستوى الصوت والصوت",
     nl: "Volume & klank",
     sv: "Volym och klang",
+    da: "Lydstyrke og klang",
     no: "Lydstyrke og klang",
     el: "Ένταση και ήχος"
   },
@@ -11329,6 +12036,7 @@ registerColocatedStatic({
     ar: "مزج الآلات والصدى",
     nl: "Instrumentmix & galm",
     sv: "Instrumentmix och\u00a0reverb",
+    da: "Instrumentmix og klang",
     no: "Instrumentmiks og klang",
     el: "Μίξη οργάνων και\u00a0αντήχηση"
   },
@@ -11345,6 +12053,7 @@ registerColocatedStatic({
     ar: "الآلات، نغمة البيانو وصدى الغرفة",
     nl: "Instrumenten, pianoklank & ruimtegalm",
     sv: "Instrument, pianoklang och\u00a0rumsklang",
+    da: "Instrumenter, pianoklang og rumklang",
     no: "Instrumenter, pianoklang og romklang",
     el: "Όργανα, ήχος πιάνου και\u00a0αντήχηση χώρου"
   },
@@ -11361,6 +12070,7 @@ registerColocatedStatic({
     ar: "خصوصية، دون إنترنت ونسخ احتياطي",
     nl: "Privé, offline & profielback-up",
     sv: "Privat, offline och spara profilen",
+    da: "Privat, offline og sikkerhedskopi af profil",
     no: "Privat, offline og sikkerhetskopi av profil",
     el: "Ιδιωτικά, εκτός σύνδεσης και αντίγραφο προφίλ"
   },
@@ -11377,6 +12087,7 @@ registerColocatedStatic({
     ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
     nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
     sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
+    da: "Lauscher behøver ingen login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
     no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
     el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή."
   },
@@ -11393,6 +12104,7 @@ registerColocatedStatic({
     ar: "نصيحة للممارسة اليومية",
     nl: "Tip voor elke dag",
     sv: "Tips för vardagen",
+    da: "Tip til hverdagen",
     no: "Tips til hverdagen",
     el: "Συμβουλή για την καθημερινότητα"
   },
@@ -11409,6 +12121,7 @@ registerColocatedStatic({
     ar: "حتى 5–10\u00a0دقائق هادئة بضع مرات في الأسبوع تصقل أذنك بشكل ملحوظ. استخدم Lauscher رفيقاً بجانب آلتك أو دروسك.",
     nl: "Al 5–10 minuten in alle rust een paar keer per week scherpen je gehoor merkbaar aan. Gebruik Lauscher als metgezel naast je instrument of muziekles.",
     sv: "Redan 5–10\u00a0lugna minuter några gånger i veckan skärper gehöret märkbart. Använd Lauscher som komplement till ditt instrument eller dina lektioner.",
+    da: "Kun 5–10 minutter i ro og fred et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
     no: "Bare 5–10 minutter i ro og fred et par ganger i uken skjerper øret merkbart. Bruk Lauscher som følge ved siden av instrumentet eller undervisningen.",
     el: "Ακόμη και 5–10\u00a0ήρεμα λεπτά λίγες φορές την εβδομάδα ακονίζουν αισθητά την ακοή σου. Ο Lauscher είναι ένας σύντροφος δίπλα στο όργανο ή στα μαθήματά σου."
   },
@@ -11425,6 +12138,7 @@ registerColocatedStatic({
     ar: "عرض توضيحي",
     nl: "Demo",
     sv: "Demo",
+    da: "Demo",
     no: "Demo",
     el: "Demo"
   },
@@ -11441,6 +12155,7 @@ registerColocatedStatic({
     ar: "مشاهدة مثال توضيحي سريع",
     nl: "Oefening een keer laten voordoen",
     sv: "Se övningen visas en gång",
+    da: "Få øvelsen vist én gang",
     no: "Få øvelsen vist én gang",
     el: "Δες μια σύντομη επίδειξη της άσκησης"
   },
@@ -11457,6 +12172,7 @@ registerColocatedStatic({
     ar: "عرض توضيحي: عرض مثال توضيحي للتمرين مرة واحدة",
     nl: "Demo: Oefening een keer voordoen",
     sv: "Demo: visa övningen en gång",
+    da: "Demo: vis øvelsen én gang",
     no: "Demo: vis øvelsen én gang",
     el: "Demo: επίδειξη της άσκησης μία φορά"
   },
@@ -11473,6 +12189,7 @@ registerColocatedStatic({
     ar: "شروحات التمارين (عرض توضيحي)",
     nl: "Oefentutorials (Voordoen)",
     sv: "Övningsintroduktioner (visa hur)",
+    da: "Øvningsvejledninger (vis først)",
     no: "Øvingsveiledninger (vis først)",
     el: "Οδηγοί ασκήσεων (επίδειξη)"
   },
@@ -11489,6 +12206,7 @@ registerColocatedStatic({
     ar: "يعرض جولة مثال قصيرة أولًا عند تجربة تمرين جديد.",
     nl: "Toont bij nieuwe oefeningen eerst een korte voorbeeldronde.",
     sv: "Visar en kort exempelrunda innan du provar en ny övning.",
+    da: "Viser først en kort eksempelrunde når du prøver en ny øvelse.",
     no: "Viser først en kort eksempelrunde når du prøver en ny øvelse.",
     el: "Δείχνει πρώτα έναν σύντομο γύρο-παράδειγμα, όταν δοκιμάζεις μια νέα άσκηση."
   },
@@ -11505,6 +12223,7 @@ registerColocatedStatic({
     ar: "إظهار شروحات التمارين تلقائيًا",
     nl: "Oefentutorials automatisch tonen",
     sv: "Visa övningsintroduktioner automatiskt",
+    da: "Vis øvningsvejledninger automatisk",
     no: "Vis øvingsveiledninger automatisk",
     el: "Αυτόματη εμφάνιση οδηγών ασκήσεων"
   },
@@ -11521,6 +12240,7 @@ registerColocatedStatic({
     ar: "إعادة عرض جميع الشروحات",
     nl: "Alle introducties opnieuw tonen",
     sv: "Visa alla introduktioner igen",
+    da: "Vis alle introduktioner igen",
     no: "Vis alle introduksjoner på nytt",
     el: "Εμφάνιση όλων των οδηγών ξανά"
   },
@@ -11537,6 +12257,7 @@ registerColocatedStatic({
     ar: "الكيبورد والبيانو الرقمي (USB وبلوتوث)",
     nl: "Keyboard & digitale piano (USB & Bluetooth)",
     sv: "Keyboard och digitalpiano (USB och Bluetooth)",
+    da: "Keyboard og digitalpiano (USB og Bluetooth)",
     no: "Keyboard og digitalpiano (USB og Bluetooth)",
     el: "Keyboard και ψηφιακό πιάνο (USB και Bluetooth)"
   },
@@ -11553,6 +12274,7 @@ registerColocatedStatic({
     ar: "وصّل البيانو الرقمي أو لوحة المفاتيح للعزف مباشرة داخل التمارين.",
     nl: "Verbind je digitale piano of keyboard om direct in de oefeningen mee te spelen.",
     sv: "Anslut ditt digitalpiano eller keyboard för att spela direkt i övningarna.",
+    da: "Forbind til el-pianoet eller dit keyboard for at spille med direkte i øvelserne.",
     no: "Koble til el-pianoet eller keyboardet ditt for å spille med direkte i øvelsene.",
     el: "Σύνδεσε το ψηφιακό πιάνο ή το keyboard σου για να παίζεις απευθείας στις ασκήσεις."
   },
@@ -11569,6 +12291,7 @@ registerColocatedStatic({
     ar: "توصيل الكيبورد",
     nl: "Keyboard verbinden",
     sv: "Anslut keyboard",
+    da: "Forbind til keyboard",
     no: "Koble til keyboard",
     el: "Σύνδεση keyboard"
   },
@@ -11585,6 +12308,7 @@ registerColocatedStatic({
     ar: "الكيبورد الخاص بك",
     nl: "Jouw keyboard",
     sv: "Ditt keyboard",
+    da: "Dit keyboard",
     no: "Ditt keyboard",
     el: "Το keyboard σου"
   },
@@ -11601,6 +12325,7 @@ registerColocatedStatic({
     ar: "وصّل الكيبورد الآن",
     nl: "Keyboard nu verbinden",
     sv: "Anslut keyboard nu",
+    da: "Forbind til keyboard nu",
     no: "Koble til keyboard nå",
     el: "Σύνδεση keyboard τώρα"
   },
@@ -11617,6 +12342,7 @@ registerColocatedStatic({
     ar: "إعادة البحث عن الأجهزة",
     nl: "Apparaten opnieuw zoeken",
     sv: "Sök efter enheter igen",
+    da: "Søg efter enheder igen",
     no: "Søk etter enheter på nytt",
     el: "Νέα αναζήτηση συσκευών"
   },
@@ -11633,6 +12359,7 @@ registerColocatedStatic({
     ar: "البحث عن كيبورد عبر بلوتوث",
     nl: "Keyboard via Bluetooth zoeken",
     sv: "Sök keyboard via Bluetooth",
+    da: "Søg efter keyboard via Bluetooth",
     no: "Søk etter keyboard via Bluetooth",
     el: "Αναζήτηση keyboard μέσω Bluetooth"
   },
@@ -11649,6 +12376,7 @@ registerColocatedStatic({
     ar: "صوت التطبيق عند العزف على الكيبورد",
     nl: "App-geluid tijdens spelen op je keyboard",
     sv: "Appljud när du spelar på ditt keyboard",
+    da: "App-lyd når du spiller på keyboardet",
     no: "App-lyd når du spiller på keyboardet",
     el: "Ήχος εφαρμογής όταν παίζεις στο keyboard"
   },
@@ -11665,6 +12393,7 @@ registerColocatedStatic({
     ar: "صوت التطبيق عند العزف على الكيبورد",
     nl: "App-geluid tijdens spelen op je keyboard",
     sv: "Appljud när du spelar på ditt keyboard",
+    da: "App-lyd når du spiller på keyboardet",
     no: "App-lyd når du spiller på keyboardet",
     el: "Ήχος εφαρμογής όταν παίζεις στο keyboard"
   },
@@ -11681,6 +12410,7 @@ registerColocatedStatic({
     ar: "أوقِفه إذا كنت تفضّل سماع صوت آلتك نفسها.",
     nl: "Zet uit als je liever het eigen geluid van je instrument hoort.",
     sv: "Stäng av om du hellre hör ditt instruments eget ljud.",
+    da: "Slå fra hvis du heller vil høre instrumentets egen klang.",
     no: "Slå av hvis du heller vil høre instrumentets egen klang.",
     el: "Κλείσε το, αν προτιμάς να ακούς τον ήχο του δικού σου οργάνου."
   },
@@ -11697,6 +12427,7 @@ registerColocatedStatic({
     ar: "كتم الصوت المدمج للآلة",
     nl: "Eigen geluid van instrument dempen",
     sv: "Tysta instrumentets eget ljud",
+    da: "Dæmp instrumentets indebygde lyd",
     no: "Demp instrumentets innebygde lyd",
     el: "Σίγαση του ήχου του οργάνου"
   },
@@ -11713,6 +12444,7 @@ registerColocatedStatic({
     ar: "كتم الصوت الداخلي للكيبورد",
     nl: "Eigen geluid van keyboard dempen",
     sv: "Tysta keyboardets eget ljud",
+    da: "Dæmp keyboardets egenlyd",
     no: "Demp keyboardets egenlyd",
     el: "Σίγαση εσωτερικού ήχου του keyboard"
   },
@@ -11729,6 +12461,7 @@ registerColocatedStatic({
     ar: "يمنع تداخل الصوت المزدوج أثناء العزف. إذا استمرت الآلة بإصدار الصوت، اخفض صوتها فقط.",
     nl: "Voorkomt dubbel geluid tijdens het spelen. Klinkt je instrument toch mee, draai dan het volume omlaag.",
     sv: "Förhindrar dubbelt ljud när du spelar. Om instrumentet ändå låter kan du helt enkelt sänka dess volym.",
+    da: "Forhindrer dobbelt lyd når du spiller. Høres instrumentet alligevel, skruer du kun ned lydstyrken på det.",
     no: "Forhindrer dobbel lyd når du spiller. Høres instrumentet likevel, skrur du bare ned volumet på det.",
     el: "Αποτρέπει τον διπλό ήχο όταν παίζεις. Αν το όργανό σου ακούγεται ακόμη, χαμήλωσε απλώς την έντασή του."
   },
@@ -11745,6 +12478,7 @@ registerColocatedStatic({
     ar: "إذا بقيت آلتك صامتة لاحقًا، أطفئها ثم أعد تشغيلها.",
     nl: "Blijft je instrument later stil, zet het dan even uit en weer aan.",
     sv: "Om instrumentet senare förblir tyst kan du stänga av det och slå på det igen.",
+    da: "Hvis instrumentet forbliver stille senere, slår du det kort af og på igen.",
     no: "Hvis instrumentet forblir stille senere, slår du det kort av og på igjen.",
     el: "Αν αργότερα το όργανό σου μένει βουβό, κλείσ’ το και άνοιξέ το ξανά."
   },
@@ -11761,6 +12495,7 @@ registerColocatedStatic({
     ar: "قراءة النوتة: اشتراط الأوكتاف الدقيق",
     nl: "Noten lezen: exact octaaf vereisen",
     sv: "Notläsning: kräv exakt oktav",
+    da: "Nodelæsning: kræv eksakt oktav",
     no: "Notelesing: krev eksakt oktav",
     el: "Ανάγνωση νοτών: απαιτείται ακριβής οκτάβα"
   },
@@ -11777,6 +12512,7 @@ registerColocatedStatic({
     ar: "الأوكتاف الدقيق في قراءة النوتة",
     nl: "Noten lezen exact octaaf",
     sv: "Notläsning: exakt oktav",
+    da: "Eksakt oktav ved nodelæsning",
     no: "Eksakt oktav ved notelesing",
     el: "Ανάγνωση νοτών, ακριβής οκτάβα"
   },
@@ -11793,6 +12529,7 @@ registerColocatedStatic({
     ar: "يتحقق من الأوكتاف الدقيق عند قراءة النوتة (أوقِفه مع لوحات المفاتيح الصغيرة).",
     nl: "Controleert bij noten lezen het exacte octaaf (zet uit bij kleine keyboards).",
     sv: "Kontrollerar rätt oktav vid notläsning (stäng av för små keyboard).",
+    da: "Tjekker præcis oktav ved nodelæsning (slå af for små keyboard).",
     no: "Sjekker nøyaktig oktav ved notelesing (slå av for små keyboard).",
     el: "Ελέγχει την ακριβή οκτάβα στην ανάγνωση νοτών (κλείσ’ το για μικρά keyboard)."
   },
@@ -11809,6 +12546,7 @@ registerColocatedStatic({
     ar: "التدريب والمساعدات",
     nl: "Oefeningen & leerhulpen",
     sv: "Övningar och hjälpmedel",
+    da: "Øvelser og læringshjælp",
     no: "Øvelser og læringshjelp",
     el: "Ασκήσεις και βοηθήματα"
   },
@@ -11825,6 +12563,7 @@ registerColocatedStatic({
     ar: "الاستراحات",
     nl: "Pauzes",
     sv: "Pauser",
+    da: "Pauser",
     no: "Pauser",
     el: "Διαλείμματα"
   },
@@ -11841,6 +12580,7 @@ registerColocatedStatic({
     ar: "الأجهزة والتوقيت",
     nl: "Apparaten & timing",
     sv: "Enheter och timing",
+    da: "Enheder og timing",
     no: "Enheter og timing",
     el: "Συσκευές και συγχρονισμός"
   },
@@ -11857,6 +12597,7 @@ registerColocatedStatic({
     ar: "التطبيق والبيانات",
     nl: "App & gegevens",
     sv: "App och data",
+    da: "App og data",
     no: "App og data",
     el: "Εφαρμογή και δεδομένα"
   },
@@ -11873,6 +12614,7 @@ registerColocatedStatic({
     ar: "للأطفال والمبتدئين · اختبارات قصيرة",
     nl: "Kinderen & beginners · korte toetsen",
     sv: "Barn och nybörjare · korta prov",
+    da: "Barn og begyndere · korte prøver",
     no: "Barn og nybegynnere · korte prøver",
     el: "Παιδιά και αρχάριοι · σύντομες εξετάσεις"
   },
@@ -11889,6 +12631,7 @@ registerColocatedStatic({
     ar: "رمز الوالدين",
     nl: "Ouder-pincode",
     sv: "Föräldra-PIN",
+    da: "Forældre-PIN",
     no: "Foreldre-PIN",
     el: "Γονικό PIN"
   },
@@ -11905,6 +12648,7 @@ registerColocatedStatic({
     ar: "يحمي وضع المستكشف وإعادة الضبط",
     nl: "Beschermt ontdekmodus & reset",
     sv: "Skyddar upptäckarläge och återställning",
+    da: "Beskytter gå på opdagelse og nulstilling",
     no: "Beskytter utforskermodus og tilbakestilling",
     el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά"
   },
@@ -11921,6 +12665,7 @@ registerColocatedStatic({
     ar: "شروحات التمارين",
     nl: "Oefentutorials",
     sv: "Övningsintroduktioner",
+    da: "Øvningsvejledninger",
     no: "Øvingsveiledninger",
     el: "Οδηγοί ασκήσεων"
   },
@@ -11937,6 +12682,7 @@ registerColocatedStatic({
     ar: "مهلة للهمهمة (3 ثوانٍ)",
     nl: "Neuriepauze (3 sec.)",
     sv: "Nynnpaus (3 sek.)",
+    da: "Nynnepause (3 sek.)",
     no: "Nynnepause (3 sek.)",
     el: "Παύση για μουρμούρισμα (3 δευτ.)"
   },
@@ -11953,6 +12699,7 @@ registerColocatedStatic({
     ar: "توقف قصير بعد التشغيل",
     nl: "Korte pauze na het afspelen",
     sv: "Kort paus efter uppspelningen",
+    da: "Kort pause efter afspilning",
     no: "Kort pause etter avspilling",
     el: "Σύντομη παύση μετά την αναπαραγωγή"
   },
@@ -11969,6 +12716,7 @@ registerColocatedStatic({
     ar: "الانتقال التلقائي",
     nl: "Automatisch door",
     sv: "Vidare automatiskt",
+    da: "Automatisk videre",
     no: "Automatisk videre",
     el: "Αυτόματα στο επόμενο"
   },
@@ -11985,6 +12733,7 @@ registerColocatedStatic({
     ar: "سرعة الإيقاع بوحدة BPM",
     nl: "Tempo in BPM",
     sv: "Tempo i BPM",
+    da: "Tempo i BPM",
     no: "Tempo i BPM",
     el: "Τέμπο σε BPM"
   },
@@ -12001,6 +12750,7 @@ registerColocatedStatic({
     ar: "عند الإيقاف: ببساطة من بطيء إلى سريع",
     nl: "Uit: gewoon van langzaam naar snel",
     sv: "Av: helt enkelt från långsamt till snabbt",
+    da: "Af: kun fra langsomt til hurtigt",
     no: "Av: bare fra sakte til raskt",
     el: "Όχι: απλώς από αργά έως γρήγορα"
   },
@@ -12017,6 +12767,7 @@ registerColocatedStatic({
     ar: "ألوان صوتية وإشارات ونقاط إيقاع",
     nl: "Klankkleuren, wegwijzers & telpunten",
     sv: "Klangfärger, vägvisare och taktpunkter",
+    da: "Klangfarver, vejvisere og taktpunkter",
     no: "Klangfarger, veivisere og taktpunkter",
     el: "Χρώματα φθόγγων, δείκτες και κουκκίδες χτύπων"
   },
@@ -12033,6 +12784,7 @@ registerColocatedStatic({
     ar: "الأزواج الصعبة والسلسلة والتقدم",
     nl: "Lastige paren, reeks & voortgang op tegels",
     sv: "Kluriga par, svit och status på plattorna",
+    da: "Vanskelige par, serie og status på fliser",
     no: "Vanskelige par, serie og status på fliser",
     el: "Δύσκολα ζευγάρια, σερί και πρόοδος στα πλακίδια"
   },
@@ -12049,6 +12801,7 @@ registerColocatedStatic({
     ar: "الأوصاف في صفحات الاختيار",
     nl: "Beschrijvingen op keuzepagina's",
     sv: "Beskrivningar på urvalssidor",
+    da: "Beskrivelser på valgsider",
     no: "Beskrivelser på valgsider",
     el: "Περιγραφές στις σελίδες επιλογής"
   },
@@ -12065,6 +12818,7 @@ registerColocatedStatic({
     ar: "إظهار الشروحات مباشرة في قوائم التمارين والمستويات والمعرفة",
     nl: "Uitleg bij oefeningen, niveaus & kennis direct tonen",
     sv: "Visa förklaringar i listor över övningar, nivåer och kunskap",
+    da: "Vis forklaringer direkte i øvelses-, niveau- og vidensoversigter",
     no: "Vis forklaringer direkte i øvelses-, nivå- og kunnskapsoversikter",
     el: "Εξηγήσεις στις λίστες ασκήσεων, επιπέδων και γνώσεων"
   },
@@ -12081,6 +12835,7 @@ registerColocatedStatic({
     ar: "التفاصيل",
     nl: "Details",
     sv: "Detaljer",
+    da: "Detaljer",
     no: "Detaljer",
     el: "Λεπτομέρειες"
   },
@@ -12097,6 +12852,7 @@ registerColocatedStatic({
     ar: "أنواع التمارين",
     nl: "Oefentypen",
     sv: "Övningstyper",
+    da: "Opgavetyper",
     no: "Oppgavetyper",
     el: "Είδη ασκήσεων"
   },
@@ -12113,6 +12869,7 @@ registerColocatedStatic({
     ar: "إظهار أو إخفاء الأوصاف في صفحات الاختيار",
     nl: "Beschrijvingen op keuzepagina's tonen of verbergen",
     sv: "Visa eller dölj beskrivningar på urvalssidorna",
+    da: "Vis eller skjul beskrivelser på valgsider",
     no: "Vis eller skjul beskrivelser på valgsider",
     el: "Εμφάνιση ή απόκρυψη περιγραφών στις σελίδες επιλογής"
   },
@@ -12129,6 +12886,7 @@ registerColocatedStatic({
     ar: "إدارة التقدّم",
     nl: "Voortgang beheren",
     sv: "Hantera framsteg",
+    da: "Administrer fremgang",
     no: "Administrer fremgang",
     el: "Διαχείριση προόδου"
   },
@@ -12145,6 +12903,7 @@ registerColocatedStatic({
     ar: "إعادة ضبط التقدّم",
     nl: "Voortgang resetten",
     sv: "Återställ framsteg",
+    da: "Nulstil fremgang",
     no: "Tilbakestill fremgang",
     el: "Μηδενισμός προόδου"
   },
@@ -12161,6 +12920,7 @@ registerColocatedStatic({
     ar: "أي مستويات؟",
     nl: "Welke niveaus?",
     sv: "Vilka nivåer?",
+    da: "Hvilke niveauer?",
     no: "Hvilke nivåer?",
     el: "Ποια επίπεδα;"
   },
@@ -12177,6 +12937,7 @@ registerColocatedStatic({
     ar: "مستوى واحد",
     nl: "Enkel niveau",
     sv: "Enskild nivå",
+    da: "Enkelt niveau",
     no: "Enkelt nivå",
     el: "Ένα επίπεδο"
   },
@@ -12193,6 +12954,7 @@ registerColocatedStatic({
     ar: "اختر مستوى تم التمرّن عليه",
     nl: "Geoefend niveau kiezen",
     sv: "Välj en övad nivå",
+    da: "Vælg øvet niveau",
     no: "Velg øvd nivå",
     el: "Επιλογή επιπέδου που εξασκήθηκε"
   },
@@ -12209,6 +12971,7 @@ registerColocatedStatic({
     ar: "يبقى وقت التمرين والتقويم والإنجازات دون تغيير.",
     nl: "Oefentijd, kalender en mijlpalen blijven behouden.",
     sv: "Övningstid, kalender och milstolpar ändras inte.",
+    da: "Øvetid, kalender og milepæle beholdes.",
     no: "Øvingstid, kalender og milepæler beholdes.",
     el: "Ο χρόνος εξάσκησης, το ημερολόγιο και τα ορόσημα δεν αλλάζουν."
   },
@@ -12225,6 +12988,7 @@ registerColocatedStatic({
     ar: "أنصاف نغمات أو مفاتيح أو خانات",
     nl: "Halve tonen, pianotoetsen of frets",
     sv: "Halvtoner, pianotangenter eller band",
+    da: "Halvtoner, pianotangenter eller bånd",
     no: "Halvtoner, pianotangenter eller bånd",
     el: "Ημιτόνια, πλήκτρα πιάνου ή τάστα"
   },
@@ -12241,6 +13005,7 @@ registerColocatedStatic({
     ar: "تذكير بالاستراحة",
     nl: "Pauzeherinnering",
     sv: "Pauspåminnelse",
+    da: "Pausepåmindelse",
     no: "Pausepåminnelse",
     el: "Υπενθύμιση διαλείμματος"
   },
@@ -12257,6 +13022,7 @@ registerColocatedStatic({
     ar: "تأخير النقر",
     nl: "Tikvertraging",
     sv: "Tryckfördröjning",
+    da: "Trykforsinkelse",
     no: "Trykkforsinkelse",
     el: "Καθυστέρηση χτυπήματος"
   },
@@ -12273,6 +13039,7 @@ registerColocatedStatic({
     ar: "يعوّض تأخير سماعات البلوتوث",
     nl: "Compensatie voor Bluetooth-koptelefoons",
     sv: "Kompenserar för Bluetooth-hörlurar",
+    da: "Kompenserer for Bluetooth-hovedtelefoner",
     no: "Kompenserer for Bluetooth-hodetelefoner",
     el: "Αντιστάθμιση για ακουστικά Bluetooth"
   },
@@ -12289,6 +13056,7 @@ registerColocatedStatic({
     ar: "لوحة المفاتيح والبيانو الرقمي",
     nl: "Keyboard & digitale piano",
     sv: "Keyboard och digitalpiano",
+    da: "Keyboard og el-piano",
     no: "Keyboard og el-piano",
     el: "Keyboard και ηλεκτρικό πιάνο"
   },
@@ -12305,6 +13073,7 @@ registerColocatedStatic({
     ar: "USB وبلوتوث (MIDI)",
     nl: "USB & Bluetooth (MIDI)",
     sv: "USB och Bluetooth (MIDI)",
+    da: "USB og Bluetooth (MIDI)",
     no: "USB og Bluetooth (MIDI)",
     el: "USB και Bluetooth (MIDI)"
   },
@@ -12321,6 +13090,7 @@ registerColocatedStatic({
     ar: "تفعيل MIDI",
     nl: "MIDI inschakelen",
     sv: "Aktivera MIDI",
+    da: "Aktiver MIDI",
     no: "Aktiver MIDI",
     el: "Ενεργοποίηση MIDI"
   },
@@ -12337,6 +13107,7 @@ registerColocatedStatic({
     ar: "اللغة",
     nl: "Taal",
     sv: "Språk",
+    da: "Sprog",
     no: "Språk",
     el: "Γλώσσα"
   },
@@ -12353,6 +13124,7 @@ registerColocatedStatic({
     ar: "ملصق لاوشيبر",
     nl: "Lauschebär-sticker",
     sv: "Lauschebär-klistermärke",
+    da: "Lauschebär-klistermærke",
     no: "Lauschebär-klistremerke",
     el: "Αυτοκόλλητο του ρακούν"
   },
@@ -12369,6 +13141,7 @@ registerColocatedStatic({
     ar: "يظهر كملصق على منصة التدريب",
     nl: "Als sticker op het oefenpodium",
     sv: "Som klistermärke på övningsscenen",
+    da: "Som klistermærke på øvningsscenen",
     no: "Som klistremerke på øvingsscenen",
     el: "Ως αυτοκόλλητο στη σκηνή της άσκησης"
   },
@@ -12385,6 +13158,7 @@ registerColocatedStatic({
     ar: "تقليل الشفافية",
     nl: "Transparantie verminderen",
     sv: "Minska genomskinlighet",
+    da: "Reducer gennemsigtighed",
     no: "Reduser gjennomsiktighet",
     el: "Λιγότερη διαφάνεια"
   },
@@ -12401,6 +13175,7 @@ registerColocatedStatic({
     ar: "شريط سفلي معتم بدلًا من الزجاجي",
     nl: "Dekkende onderste balk in plaats van glas",
     sv: "Täckande list längst ner i stället för glas",
+    da: "Tæt bundlinje i stedet for glas",
     no: "Tett bunnlinje i stedet for glass",
     el: "Συμπαγής κάτω γραμμή αντί για γυαλί"
   },
@@ -12417,6 +13192,7 @@ registerColocatedStatic({
     ar: "سمة الألوان",
     nl: "Kleurthema",
     sv: "Färgschema",
+    da: "Farvetema",
     no: "Fargetema",
     el: "Χρώματα"
   },
@@ -12433,6 +13209,7 @@ registerColocatedStatic({
     ar: "صمّم في الحساب",
     nl: "Ontwerpen in Account",
     sv: "Skapa i kontot",
+    da: "Lag i kontoen",
     no: "Lag i kontoen",
     el: "Σχεδίαση στον λογαριασμό"
   },
@@ -12449,6 +13226,7 @@ registerColocatedStatic({
     ar: "سمات إضافية",
     nl: "Bonusthema's",
     sv: "Bonusteman",
+    da: "Bonus-temaer",
     no: "Bonus-temaer",
     el: "Πρόσθετα θέματα"
   },
@@ -12465,6 +13243,7 @@ registerColocatedStatic({
     ar: "الإنجازات",
     nl: "Mijlpalen",
     sv: "Milstolpar",
+    da: "Milepæle",
     no: "Milepæler",
     el: "Ορόσημα"
   },
@@ -12481,6 +13260,7 @@ registerColocatedStatic({
     ar: "سمات لعمى الألوان",
     nl: "Thema's voor kleurenblindheid",
     sv: "Teman för färgseende",
+    da: "Temaer for farvesvaghed",
     no: "Temaer for fargesvakhet",
     el: "Θέματα για διαταραχές έγχρωμης όρασης"
   },
@@ -12497,6 +13277,7 @@ registerColocatedStatic({
     ar: "للأحمر أو الأخضر أو الأزرق أو من دون ألوان تمامًا",
     nl: "Voor rood, groen, blauw of helemaal zonder kleur",
     sv: "För rött, grönt, blått eller helt utan färger",
+    da: "For rød, grøn, blå eller helt uden farver",
     no: "For rød, grønn, blå eller helt uten farger",
     el: "Για κόκκινο, πράσινο, μπλε ή καθόλου χρώμα"
   },
@@ -12513,6 +13294,7 @@ registerColocatedStatic({
     ar: "تميّز كل سمة بين الصحيح والخطأ باللون والسطوع معًا. وتحصل الأخطاء أيضًا على إطار متقطع.",
     nl: "Elk thema scheidt goed en fout via kleur én helderheid. Fouten krijgen bovendien een stippellijn.",
     sv: "Varje tema skiljer rätt från fel med både färg och ljushet. Fel får dessutom en streckad kant.",
+    da: "Hvert tema skiller rigtigt og galt med både farve og lysstyrke. Fejl får i tillæg en stiplet kant.",
     no: "Hvert tema skiller riktig og galt med både farge og lysstyrke. Feil får i tillegg en stiplet kant.",
     el: "Κάθε θέμα ξεχωρίζει το σωστό από το λάθος και με το χρώμα και με τη φωτεινότητα. Τα λάθη έχουν επιπλέον διακεκομμένο περίγραμμα."
   },
@@ -12529,6 +13311,7 @@ registerColocatedStatic({
     ar: "ضعف رؤية الأحمر",
     nl: "Roodzwakte",
     sv: "Rödsvaghet",
+    da: "Rød-svaghed",
     no: "Rød-svakhet",
     el: "Αδυναμία στο κόκκινο"
   },
@@ -12545,6 +13328,7 @@ registerColocatedStatic({
     ar: "يبدو الأحمر داكنًا وقريبًا من الأخضر (بروتانومالي، بروتانوبيا)",
     nl: "Rood oogt donker en bijna als groen (protanomalie, protanopie)",
     sv: "Rött ser mörkt ut och liknar grönt (protanomali, protanopi)",
+    da: "Rødt ser mørkt ud og næsten som grønt (protanomali, protanopi)",
     no: "Rødt ser mørkt ut og nesten som grønt (protanomali, protanopi)",
     el: "Το κόκκινο φαίνεται σκούρο και μοιάζει με πράσινο (πρωτανωμαλία, πρωτανωπία)"
   },
@@ -12561,6 +13345,7 @@ registerColocatedStatic({
     ar: "ضعف رؤية الأخضر",
     nl: "Groenzwakte",
     sv: "Grönsvaghet",
+    da: "Grøn-svaghed",
     no: "Grønn-svakhet",
     el: "Αδυναμία στο πράσινο"
   },
@@ -12577,6 +13362,7 @@ registerColocatedStatic({
     ar: "يختلط الأخضر بالأحمر، وهو النوع الأكثر شيوعًا (ديوترانومالي، ديوترانوبيا)",
     nl: "Groen en rood lopen in elkaar over, de meest voorkomende vorm (deuteranomalie, deuteranopie)",
     sv: "Grönt och rött flyter ihop, den vanligaste formen (deuteranomali, deuteranopi)",
+    da: "Grønt og rødt glider over i hinanden, den almindeligste form (deuteranomali, deuteranopi)",
     no: "Grønt og rødt glir over i hverandre, den vanligste formen (deuteranomali, deuteranopi)",
     el: "Το πράσινο και το κόκκινο μπερδεύονται, η συχνότερη μορφή (δευτερανωμαλία, δευτερανωπία)"
   },
@@ -12593,6 +13379,7 @@ registerColocatedStatic({
     ar: "ضعف رؤية الأزرق",
     nl: "Blauwzwakte",
     sv: "Blåsvaghet",
+    da: "Blå-svaghed",
     no: "Blå-svakhet",
     el: "Αδυναμία στο μπλε"
   },
@@ -12609,6 +13396,7 @@ registerColocatedStatic({
     ar: "يشبه الأزرق الأخضر والأصفر الوردي، وغالبًا مع التقدم في العمر فقط (تريتانومالي، تريتانوبيا)",
     nl: "Blauw oogt als groen en geel als roze, vaak pas op latere leeftijd (tritanomalie, tritanopie)",
     sv: "Blått liknar grönt och gult liknar rosa, ofta först senare i livet (tritanomali, tritanopi)",
+    da: "Blåt ser ud som grønt og gult som rosa, ofte først senere i livet (tritanomali, tritanopi)",
     no: "Blått ser ut som grønt og gult som rosa, ofte først senere i livet (tritanomali, tritanopi)",
     el: "Το μπλε μοιάζει με πράσινο και το κίτρινο με ροζ, συχνά μόνο σε μεγαλύτερη ηλικία (τριτανωμαλία, τριτανωπία)"
   },
@@ -12625,6 +13413,7 @@ registerColocatedStatic({
     ar: "بلا ألوان",
     nl: "Zonder kleuren",
     sv: "Utan färger",
+    da: "Uden farver",
     no: "Uten farger",
     el: "Χωρίς χρώματα"
   },
@@ -12641,6 +13430,7 @@ registerColocatedStatic({
     ar: "درجات الرمادي فقط مع وهج أقل (عمى الألوان الكلي)",
     nl: "Alleen grijstinten en weinig schittering (achromatopsie)",
     sv: "Gråtoner med lite bländning (akromatopsi)",
+    da: "Kun gråtoner og lidt genskin (akromatopsi)",
     no: "Bare gråtoner og lite gjenskinn (akromatopsi)",
     el: "Αποχρώσεις του γκρι με λίγη αντανάκλαση (αχρωματοψία)"
   },
@@ -12657,6 +13447,7 @@ registerColocatedStatic({
     ar: "هكذا يبدو الآن",
     nl: "Zo ziet het er nu uit",
     sv: "Så ser det ut just nu",
+    da: "Sådan ser det ud præcis nu",
     no: "Slik ser det ut akkurat nå",
     el: "Έτσι φαίνεται τώρα"
   },
@@ -12673,6 +13464,7 @@ registerColocatedStatic({
     ar: "صحيح",
     nl: "Goed",
     sv: "Rätt",
+    da: "Rigtigt",
     no: "Riktig",
     el: "Σωστό"
   },
@@ -12689,6 +13481,7 @@ registerColocatedStatic({
     ar: "خطأ",
     nl: "Fout",
     sv: "Fel",
+    da: "Galt",
     no: "Galt",
     el: "Λάθος"
   },
@@ -12705,6 +13498,7 @@ registerColocatedStatic({
     ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة.",
     nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt.",
     sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt.",
+    da: "Usikker på hvad som passer? Tryk på alle og vælg det temaet der du lettest skiller de to felter.",
     no: "Usikker på hva som passer? Trykk på alle og velg det temaet der du lettest skiller de to feltene.",
     el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια."
   },
@@ -12721,6 +13515,7 @@ registerColocatedStatic({
     ar: "يعمل الوضعان الفاتح والداكن كالمعتاد. لاختيار سمة أخرى، ارجع إلى الصفحة السابقة.",
     nl: "Licht en donker werken zoals gewoonlijk. Een ander kleurenschema kies je in het overzicht.",
     sv: "Ljust och mörkt fungerar som vanligt. För ett annat färgschema går du tillbaka till översikten.",
+    da: "Lys og mørk fungerer som almindelig. Du vælger et andet farveopsætning i oversikten.",
     no: "Lys og mørk fungerer som vanlig. Du velger et annet fargeoppsett i oversikten.",
     el: "Η φωτεινή και η σκοτεινή εμφάνιση λειτουργούν όπως πάντα. Για άλλα χρώματα, γύρισε στην επισκόπηση."
   },
@@ -12737,6 +13532,7 @@ registerColocatedStatic({
     ar: "سماتك الخاصة",
     nl: "Eigen thema's",
     sv: "Egna teman",
+    da: "Egne temaer",
     no: "Egne temaer",
     el: "Δικά σου θέματα"
   },
@@ -12753,6 +13549,7 @@ registerColocatedStatic({
     ar: "إدارة خلطات التدريب",
     nl: "Oefenmixen beheren",
     sv: "Hantera övningsmixar",
+    da: "Administrer øvningsmixer",
     no: "Administrer øvingsmikser",
     el: "Διαχείριση μιξ εξάσκησης"
   },
@@ -12769,6 +13566,7 @@ registerColocatedStatic({
     ar: "مفضلات البدء السريع في الحساب",
     nl: "Snelstartfavorieten in account",
     sv: "Snabbstartsfavoriter i kontot",
+    da: "Hurtigstart-favoritter i kontoen",
     no: "Hurtigstart-favoritter i kontoen",
     el: "Αγαπημένα γρήγορης έναρξης στον λογαριασμό"
   },
@@ -12785,6 +13583,7 @@ registerColocatedStatic({
     ar: "حول لاوشر",
     nl: "Over Lauscher",
     sv: "Om Lauscher",
+    da: "Om Lauscher",
     no: "Om Lauscher",
     el: "Για τον Lauscher"
   },
@@ -12801,6 +13600,7 @@ registerColocatedStatic({
     ar: "تبقى جميع الإعدادات محلية على هذا الجهاز.",
     nl: "Alle instellingen blijven lokaal op dit apparaat.",
     sv: "Alla inställningar stannar lokalt på den här enheten.",
+    da: "Alle indstillinger gemmes lokalt på denne enhed.",
     no: "Alle innstillinger lagres lokalt på denne enheten.",
     el: "Όλες οι ρυθμίσεις μένουν τοπικά σε αυτή τη συσκευή."
   },
@@ -12817,6 +13617,7 @@ registerColocatedStatic({
     ar: "رجوع",
     nl: "Terug",
     sv: "Tillbaka",
+    da: "Tilbage",
     no: "Tilbake",
     el: "Πίσω"
   },
@@ -12833,6 +13634,7 @@ registerColocatedStatic({
     ar: "لماذا يبدو الصوت هكذا؟",
     nl: "Waarom klinkt dit zo?",
     sv: "Varför låter det så?",
+    da: "Hvorfor høres det sådan ud?",
     no: "Hvorfor høres det slik ut?",
     el: "Γιατί ακούγεται έτσι;"
   },
@@ -12849,6 +13651,7 @@ registerColocatedStatic({
     ar: "لماذا؟ (مع الإجابة)",
     nl: "Waarom? (met antwoord)",
     sv: "Varför? (med lösning)",
+    da: "Hvorfor? (med løsning)",
     no: "Hvorfor? (med løsning)",
     el: "Γιατί; (με λύση)"
   },
@@ -12865,6 +13668,7 @@ registerColocatedStatic({
     ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:",
     nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:",
     sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:",
+    da: "Facit og dit valg side om side. Lyt til begge i ro og mak:",
     no: "Fasit og ditt valg side om side. Lytt til begge i ro og mak:",
     el: "Στόχος και επιλογή σου, δίπλα δίπλα. Πάρε τον χρόνο σου και άκου και τα δύο:"
   },
@@ -12881,6 +13685,7 @@ registerColocatedStatic({
     ar: "تابع التمرين",
     nl: "Verder oefenen",
     sv: "Fortsätt öva",
+    da: "Fortsæt med at øve",
     no: "Fortsett å øve",
     el: "Συνέχεια εξάσκησης"
   },
@@ -12897,6 +13702,7 @@ registerColocatedStatic({
     ar: "إغلاق",
     nl: "Sluiten",
     sv: "Stäng",
+    da: "Luk",
     no: "Lukk",
     el: "Κλείσιμο"
   },
@@ -12913,6 +13719,7 @@ registerColocatedStatic({
     ar: "مشاركة كواجب منزلي (رابط ورمز QR)",
     nl: "Delen als huiswerk (link & QR-code)",
     sv: "Dela som läxa (länk och QR-kod)",
+    da: "Del som lektie (link og QR-kode)",
     no: "Del som lekse (lenke og QR-kode)",
     el: "Κοινοποίηση ως εργασία (σύνδεσμος και κωδικός QR)"
   },
@@ -12929,6 +13736,7 @@ registerColocatedStatic({
     ar: "مشاركة التمرين (رابط ورمز QR)",
     nl: "Oefening delen (link & QR-code)",
     sv: "Dela övning (länk och QR-kod)",
+    da: "Del øvelse (link og QR-kode)",
     no: "Del øvelse (lenke og QR-kode)",
     el: "Κοινοποίηση άσκησης (σύνδεσμος και κωδικός QR)"
   },
@@ -12945,6 +13753,7 @@ registerColocatedStatic({
     ar: "مشاركة كواجب منزلي",
     nl: "Delen als huiswerk",
     sv: "Dela som läxa",
+    da: "Del som lektie",
     no: "Del som lekse",
     el: "Κοινοποίηση ως εργασία"
   },
@@ -12961,6 +13770,7 @@ registerColocatedStatic({
     ar: "مشاركة التمرين",
     nl: "Oefening delen",
     sv: "Dela övning",
+    da: "Del øvelse",
     no: "Del øvelse",
     el: "Κοινοποίηση άσκησης"
   },
@@ -12977,6 +13787,7 @@ registerColocatedStatic({
     ar: "مشاركة الواجب",
     nl: "Huiswerk delen",
     sv: "Dela läxa",
+    da: "Del lektie",
     no: "Del lekse",
     el: "Κοινοποίηση εργασίας"
   },
@@ -12993,6 +13804,7 @@ registerColocatedStatic({
     ar: "مشاركة التمرين",
     nl: "Oefening delen",
     sv: "Dela övning",
+    da: "Del øvelse",
     no: "Del øvelse",
     el: "Κοινοποίηση άσκησης"
   },
@@ -13009,6 +13821,7 @@ registerColocatedStatic({
     ar: "معلومات حول المشاركة والحفظ",
     nl: "Info over delen en opslaan",
     sv: "Info om att dela och spara",
+    da: "Info om deling og lagring",
     no: "Info om deling og lagring",
     el: "Πληροφορίες για κοινοποίηση και αποθήκευση"
   },
@@ -13025,6 +13838,7 @@ registerColocatedStatic({
     ar: "المشاركة (الرابط ورمز QR): دع الطالب يمسح رمز QR أو أرسل الرابط — يفتح هذا التمرين بالضبط بجميع الإعدادات الحالية، دون حساب أو خادم.",
     nl: "Delen (link & QR-code): laat je leerling de QR-code scannen of stuur de link – die opent precies deze oefening met de huidige instellingen, helemaal zonder account of server.",
     sv: "Dela (länk och QR-kod): Låt din elev skanna QR-koden eller skicka länken. Den öppnar just den här övningen med alla aktuella inställningar, utan konto eller server.",
+    da: "Del (link og QR-kode): La eleven din skanne QR-koden eller send linket – den åbner præcis denne øvelse med aktuelle indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): La eleven din skanne QR-koden eller send lenken – den åpner nøyaktig denne øvelsen med gjeldende innstillinger, helt uten konto eller server.",
     el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): ζήτησε να σαρωθεί ο κωδικός QR ή στείλε τον σύνδεσμο. Ανοίγει ακριβώς αυτή την άσκηση με όλες τις τωρινές ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
   },
@@ -13041,6 +13855,7 @@ registerColocatedStatic({
     ar: "المشاركة (الرابط ورمز QR): يمكن للآخرين مسح رمز QR أو فتح الرابط المباشر — سيبدأ التمرين بهذه الإعدادات نفسها تمامًا، دون حساب أو خادم.",
     nl: "Delen (link & QR-code): anderen kunnen de QR-code scannen of je directe link openen – de oefening start dan met precies deze instellingen, helemaal zonder account of server.",
     sv: "Dela (länk och QR-kod): Andra kan skanna QR-koden eller öppna din direktlänk. Övningen startar med exakt de här inställningarna, utan konto eller server.",
+    da: "Del (link og QR-kode): Andre kan skanne QR-koden eller åbn det direkte link din – øvelsen starter da med præcis disse indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): Andre kan skanne QR-koden eller åpne direktelenken din – øvelsen starter da med nøyaktig disse innstillingene, helt uten konto eller server.",
     el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): άλλοι μπορούν να σαρώσουν τον κωδικό QR ή να ανοίξουν τον άμεσο σύνδεσμο. Η άσκηση ξεκινά ακριβώς με αυτές τις ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
   },
@@ -13057,6 +13872,7 @@ registerColocatedStatic({
     ar: "حفظ التمرين (محليًا على جهازك): يحفظ هذا التمرين بالضبط على جهازك. في الحساب ← البدء السريع والخلطات يمكنك تشغيله بمفرده أو دمجه مع تمارين أخرى في سلسلة تدريب خاصة بك.",
     nl: "Oefening opslaan (lokaal bewaren): bewaart precies deze oefening op je apparaat. Onder Account → Snelstart & mixen kun je hem altijd los starten of met andere opgeslagen oefeningen combineren tot een eigen oefenreeks.",
     sv: "Spara övning (sparas lokalt): Sparar just den här övningen på din enhet. Under Konto → Snabbstart och mixar kan du starta den separat när som helst eller kombinera den med andra sparade övningar till en egen övningskedja.",
+    da: "Gem øvelse (gemmes lokalt): Gemr præcis denne øvelse på din enhed. Under Min konto → Hurtigstart og mixer kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øverække.",
     no: "Lagre øvelse (lagres lokalt): Lagrer akkurat denne øvelsen på enheten din. Under Min konto → Hurtigstart og mikser kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øvingsrekke.",
     el: "Αποθήκευση άσκησης (τοπικά): αποθηκεύει ακριβώς αυτή την άσκηση στη συσκευή σου. Στον λογαριασμό → «Γρήγορη έναρξη και μιξ» μπορείς να την ξεκινήσεις όποτε θέλεις ή να τη συνδυάσεις με άλλες αποθηκευμένες ασκήσεις σε μια δική σου σειρά εξάσκησης."
   },
@@ -13073,6 +13889,7 @@ registerColocatedStatic({
     ar: "حفظ التمرين",
     nl: "Oefening opslaan",
     sv: "Spara övning",
+    da: "Gem øvelse",
     no: "Lagre øvelse",
     el: "Αποθήκευση άσκησης"
   },
@@ -13089,6 +13906,7 @@ registerColocatedStatic({
     ar: "الرابط المباشر",
     nl: "Directe link",
     sv: "Direktlänk",
+    da: "Direkte link",
     no: "Direktelenke",
     el: "Άμεσος σύνδεσμος"
   },
@@ -13105,6 +13923,7 @@ registerColocatedStatic({
     ar: "نسخ الرابط",
     nl: "Link kopiëren",
     sv: "Kopiera länk",
+    da: "Kopier link",
     no: "Kopier lenke",
     el: "Αντιγραφή συνδέσμου"
   },
@@ -13121,6 +13940,7 @@ registerColocatedStatic({
     ar: "مشاركة …",
     nl: "Delen …",
     sv: "Dela\u00a0…",
+    da: "Del …",
     no: "Del …",
     el: "Κοινοποίηση\u00a0…"
   },
@@ -13137,6 +13957,7 @@ registerColocatedStatic({
     ar: "واجبك المنزلي",
     nl: "Jouw huiswerk",
     sv: "Din läxa",
+    da: "Lektien din",
     no: "Leksen din",
     el: "Η εργασία σου"
   },
@@ -13153,6 +13974,7 @@ registerColocatedStatic({
     ar: "تمرين مشترك",
     nl: "Gedeelde oefening",
     sv: "Delad övning",
+    da: "Delt øvelse",
     no: "Delt øvelse",
     el: "Κοινοποιημένη άσκηση"
   },
@@ -13169,6 +13991,7 @@ registerColocatedStatic({
     ar: "▶ ابدأ الآن",
     nl: "▶ Begin met oefenen",
     sv: "▶\u00a0Kom igång",
+    da: "▶ Sæt i gang",
     no: "▶ Sett i gang",
     el: "▶\u00a0Ξεκινάμε"
   },
@@ -13185,6 +14008,7 @@ registerColocatedStatic({
     ar: "حفظ كمزيج تدريب",
     nl: "Opslaan als oefenmix",
     sv: "Spara som övningsmix",
+    da: "Gem som øvningsmix",
     no: "Lagre som øvingsmiks",
     el: "Αποθήκευση ως μιξ εξάσκησης"
   },
@@ -13201,6 +14025,7 @@ registerColocatedStatic({
     ar: "لاحقًا",
     nl: "Later",
     sv: "Senare",
+    da: "Senere",
     no: "Senere",
     el: "Αργότερα"
   },
@@ -13211,6 +14036,7 @@ registerColocatedStatic({
     es: "Compartir ajustes",
     it: "Condividi impostazioni",
     nl: "Instellingen delen",
+    da: "Del indstillinger",
     no: "Del innstillinger",
     pl: "Udostępnij ustawienia",
     uk: "Поділитися налаштуваннями",
@@ -13227,6 +14053,7 @@ registerColocatedStatic({
     es: "Con código QR o enlace, p. ej. para alumnos o padres",
     it: "Con codice QR o link, ad es. per allievi o genitori",
     nl: "Via QR-code of link, bijv. voor leerlingen of ouders",
+    da: "Med QR-kode eller link, f.eks. til elever eller forældre",
     no: "Med QR-kode eller lenke, f.eks. til elever eller foreldre",
     pl: "Kodem QR lub linkiem, np. dla uczniów lub rodziców",
     uk: "QR-кодом або посиланням, напр. для учнів чи батьків",
@@ -13243,6 +14070,7 @@ registerColocatedStatic({
     es: "Elige cómo debe estar configurado Lauscher para la otra persona. Tu propia app se queda como está.",
     it: "Scegli come deve essere impostato Lauscher per l’altra persona. La tua app resta com’è.",
     nl: "Kies hoe Lauscher bij de ander ingesteld moet zijn. Je eigen app blijft zoals hij is.",
+    da: "Vælg hvordan Lauscher skal være indstillet ind hos den anden personen. Din egen app forbliver som den er.",
     no: "Velg hvordan Lauscher skal være stilt inn hos den andre personen. Din egen app forblir som den er.",
     pl: "Wybierz, jak Lauscher ma być ustawiony u drugiej osoby. Twoja aplikacja pozostanie bez zmian.",
     uk: "Вибери, як має бути налаштований Lauscher в іншої людини. Твій застосунок залишиться без змін.",
@@ -13259,6 +14087,7 @@ registerColocatedStatic({
     es: "Título (opcional)",
     it: "Titolo (facoltativo)",
     nl: "Titel (optioneel)",
+    da: "Titel (valgfrit)",
     no: "Tittel (valgfritt)",
     pl: "Tytuł (opcjonalnie)",
     uk: "Назва (необов’язково)",
@@ -13275,6 +14104,7 @@ registerColocatedStatic({
     es: "p. ej., Para empezar",
     it: "ad es. Per iniziare",
     nl: "bijv. Voor het begin",
+    da: "f.eks. For begyndere",
     no: "f.eks. For nybegynnere",
     pl: "np. Na początek",
     uk: "напр. Для початку",
@@ -13291,6 +14121,7 @@ registerColocatedStatic({
     es: "El título forma parte del enlace. No incluyas datos personales.",
     it: "Il titolo fa parte del link. Non inserire dati personali.",
     nl: "De titel staat in de link. Zet er geen persoonlijke gegevens in.",
+    da: "Titlen er en del af linket. Ikke skriv personlige oplysninger i den.",
     no: "Tittelen er en del av lenken. Ikke skriv personlige opplysninger i den.",
     pl: "Tytuł jest częścią linku. Nie wpisuj w nim danych osobowych.",
     uk: "Назва є частиною посилання. Не вказуй у ній особистих даних.",
@@ -13307,6 +14138,7 @@ registerColocatedStatic({
     es: "Mostrar código QR y enlace",
     it: "Mostra codice QR e link",
     nl: "QR-code & link tonen",
+    da: "Vis QR-kode og link",
     no: "Vis QR-kode og lenke",
     pl: "Pokaż kod QR i link",
     uk: "Показати QR-код і посилання",
@@ -13323,6 +14155,7 @@ registerColocatedStatic({
     es: "Volver a mis ajustes",
     it: "Torna alle mie impostazioni",
     nl: "Terug naar mijn instellingen",
+    da: "Tilbage til mine indstillinger",
     no: "Tilbake til mine innstillinger",
     pl: "Wróć do moich ustawień",
     uk: "Повернути мої налаштування",
@@ -13339,6 +14172,7 @@ registerColocatedStatic({
     es: "Pegar enlace",
     it: "Incolla link",
     nl: "Link plakken",
+    da: "Lim ind link",
     no: "Lim inn lenke",
     pl: "Wklej link",
     uk: "Вставити посилання",
@@ -13355,6 +14189,7 @@ registerColocatedStatic({
     es: "Abrir ajustes compartidos o una tarea",
     it: "Apri impostazioni condivise o un compito",
     nl: "Gedeelde instellingen of huiswerk openen",
+    da: "Åbn delte indstillinger eller lektier",
     no: "Åpne delte innstillinger eller lekser",
     pl: "Otwórz udostępnione ustawienia lub zadanie domowe",
     uk: "Відкрити надіслані налаштування чи домашнє завдання",
@@ -13371,6 +14206,7 @@ registerColocatedStatic({
     es: "¿Te han enviado un enlace de Lauscher? Cópialo y pégalo aquí. Funciona con ajustes compartidos, tareas y rutas de aprendizaje.",
     it: "Hai ricevuto un link di Lauscher? Copialo e incollalo qui. Funziona con impostazioni condivise, compiti e percorsi.",
     nl: "Heb je een Lauscher-link gekregen? Kopieer hem en plak hem hier. Dat werkt met gedeelde instellingen, huiswerk en leerpaden.",
+    da: "Har du fået en Lauscher-link? Kopier den og lim den ind her. Det fungerer med delte indstillinger, lektier og læringsforløb.",
     no: "Har du fått en Lauscher-lenke? Kopier den og lim den inn her. Det fungerer med delte innstillinger, lekser og læringsstier.",
     pl: "Masz link Lauschera? Skopiuj go i wklej tutaj. Działa to z udostępnionymi ustawieniami, zadaniami domowymi i ścieżkami nauki.",
     uk: "Маєш посилання Lauscher? Скопіюй його і встав сюди. Це працює з надісланими налаштуваннями, домашніми завданнями й навчальними шляхами.",
@@ -13387,6 +14223,7 @@ registerColocatedStatic({
     es: "Enlace",
     it: "Link",
     nl: "Link",
+    da: "Link",
     no: "Lenke",
     pl: "Link",
     uk: "Посилання",
@@ -13403,6 +14240,7 @@ registerColocatedStatic({
     es: "Abrir enlace",
     it: "Apri link",
     nl: "Link openen",
+    da: "Åbn link",
     no: "Åpne lenke",
     pl: "Otwórz link",
     uk: "Відкрити посилання",
@@ -13419,6 +14257,7 @@ registerColocatedStatic({
     es: "Ajustes compartidos",
     it: "Impostazioni condivise",
     nl: "Gedeelde instellingen",
+    da: "Delte indstillinger",
     no: "Delte innstillinger",
     pl: "Udostępnione ustawienia",
     uk: "Надіслані налаштування",
@@ -13435,6 +14274,7 @@ registerColocatedStatic({
     es: "Tu nombre, tu progreso y tus resultados se quedan como están.",
     it: "Il tuo nome, i tuoi progressi e i tuoi risultati restano come sono.",
     nl: "Je naam, voortgang en resultaten blijven zoals ze zijn.",
+    da: "Navnet dit, fremgangen og dine resultater forbliver som de er.",
     no: "Navnet ditt, fremgangen og resultatene dine forblir som de er.",
     pl: "Twoje imię, postępy i wyniki pozostaną bez zmian.",
     uk: "Твоє ім’я, прогрес і результати залишаться без змін.",
@@ -13451,6 +14291,7 @@ registerColocatedStatic({
     es: "Aplicar",
     it: "Applica",
     nl: "Toepassen",
+    da: "Brug",
     no: "Bruk",
     pl: "Zastosuj",
     uk: "Застосувати",
@@ -13467,6 +14308,7 @@ registerColocatedStatic({
     es: "¿Tienes Lauscher instalado como app? Entonces copia el enlace y pégalo allí: Ajustes → «Pegar enlace».",
     it: "Hai installato Lauscher come app? Allora copia il link e incollalo lì: Impostazioni → «Incolla link».",
     nl: "Heb je Lauscher als app geïnstalleerd? Kopieer dan de link en plak hem daar: Instellingen → ‘Link plakken’.",
+    da: "Har du installeret Lauscher som app? Kopier linket og lim den ind der: Indstillinger → »Lim ind link«.",
     no: "Har du installert Lauscher som app? Kopier lenken og lim den inn der: Innstillinger → «Lim inn lenke».",
     pl: "Masz Lauschera zainstalowanego jako aplikację? Skopiuj link i wklej go tam: Ustawienia → „Wklej link”.",
     uk: "Lauscher установлено як застосунок? Тоді скопіюй посилання і встав його там: Налаштування → «Вставити посилання».",
@@ -13483,6 +14325,7 @@ registerColocatedStatic({
     es: "Configurado para ti",
     it: "Impostato per te",
     nl: "Voor jou ingesteld",
+    da: "Indstillet ind for dig",
     no: "Stilt inn for deg",
     pl: "Ustawione dla ciebie",
     uk: "Налаштовано для тебе",
@@ -13499,6 +14342,7 @@ registerColocatedStatic({
     es: "Alguien te ha enviado ajustes adecuados para Lauscher. Puedes cambiarlo todo más tarde.",
     it: "Qualcuno ti ha inviato impostazioni adatte per Lauscher. Potrai cambiare tutto in seguito.",
     nl: "Iemand heeft je passende instellingen voor Lauscher gestuurd. Je kunt later alles wijzigen.",
+    da: "Nogle har sendt dig indstillinger som passer for dig. Du kan skifte alt senere.",
     no: "Noen har sendt deg innstillinger som passer for deg. Du kan endre alt senere.",
     pl: "Ktoś przysłał ci odpowiednie ustawienia Lauschera. Później możesz wszystko zmienić.",
     uk: "Хтось надіслав тобі відповідні налаштування для Lauscher. Пізніше ти зможеш усе змінити.",
@@ -13515,6 +14359,7 @@ registerColocatedStatic({
     es: "Configurarlo yo",
     it: "Imposto da me",
     nl: "Zelf instellen",
+    da: "Still ind selv",
     no: "Still inn selv",
     pl: "Ustawię samodzielnie",
     uk: "Налаштую самостійно",
@@ -13531,6 +14376,7 @@ registerColocatedStatic({
     es: "¿Te han enviado un enlace con ajustes?",
     it: "Hai ricevuto un link con impostazioni?",
     nl: "Link met instellingen gekregen?",
+    da: "Har du fået en link med indstillinger?",
     no: "Har du fått en lenke med innstillinger?",
     pl: "Masz link z ustawieniami?",
     uk: "Маєш посилання з налаштуваннями?",
@@ -13553,6 +14399,7 @@ registerColocatedStatic({
     ar: "وضع الاستكشاف",
     nl: "Ontdekkersmodus",
     sv: "Upptäckarläge",
+    da: "Gå på opdagelse",
     no: "Utforsker-modus",
     el: "Λειτουργία εξερεύνησης"
   },
@@ -13569,6 +14416,7 @@ registerColocatedStatic({
     ar: "إدارة وضع الاستكشاف في الإعدادات",
     nl: "Ontdekkersmodus beheren in Instellingen",
     sv: "Hantera upptäckarläget i inställningarna",
+    da: "Administrer »Gå på opdagelse« i indstillingerne",
     no: "Administrer Utforsker-modus i innstillingene",
     el: "Διαχείριση της Λειτουργίας εξερεύνησης στις ρυθμίσεις"
   },
@@ -13585,6 +14433,7 @@ registerColocatedStatic({
     ar: "للأطفال والمبتدئين في الموسيقى",
     nl: "Voor kinderen & muziekbeginners",
     sv: "För barn och nybörjare i musik",
+    da: "For børn og begyndere i musik",
     no: "For barn og nybegynnere i musikk",
     el: "Για παιδιά και αρχάριους στη μουσική"
   },
@@ -13601,6 +14450,7 @@ registerColocatedStatic({
     ar: "يعرض التمارين الأساسية والاختبارات السهلة فقط. يمكنك تعيين رمز PIN للأهل لاحقًا في الإعدادات.",
     nl: "Toont alleen de belangrijkste oefeningen en makkelijke toetsen. Je kunt later altijd een ouderpincode instellen in Instellingen.",
     sv: "Visar bara grundövningarna och lugna prov. Du kan när som helst skapa en föräldra-PIN i inställningarna.",
+    da: "Viser kun de vigtigste øvelser og enkle prøver. Du kan angiv en forældre-PIN senere i indstillingerne.",
     no: "Viser bare de viktigste øvelsene og enkle prøver. Du kan angi en foreldre-PIN senere i innstillingene.",
     el: "Δείχνει μόνο τις βασικές ασκήσεις και ήπιες εξετάσεις. Μπορείς να ορίσεις γονικό PIN όποτε θέλεις στις ρυθμίσεις."
   },
@@ -13617,6 +14467,7 @@ registerColocatedStatic({
     ar: "كل المحتوى",
     nl: "Alle inhoud",
     sv: "Allt innehåll",
+    da: "Alt indhold",
     no: "Alt innhold",
     el: "Όλο το περιεχόμενο"
   },
@@ -13633,6 +14484,7 @@ registerColocatedStatic({
     ar: "وضع الاستكشاف",
     nl: "Ontdekkersmodus",
     sv: "Upptäckarläge",
+    da: "Gå på opdagelse",
     no: "Utforsker-modus",
     el: "Εξερεύνηση"
   },
@@ -13649,6 +14501,7 @@ registerColocatedStatic({
     ar: "وضع الاستكشاف (الأطفال والمبتدئون)",
     nl: "Ontdekkersmodus (Kinderen & beginners)",
     sv: "Upptäckarläge (barn och nybörjare)",
+    da: "»Gå på opdagelse« (børn og begyndere)",
     no: "Utforsker-modus (barn og nybegynnere)",
     el: "Λειτουργία εξερεύνησης (παιδιά και αρχάριοι)"
   },
@@ -13665,6 +14518,7 @@ registerColocatedStatic({
     ar: "يعرض التمارين الأساسية واختبارات قصيرة من 10 أسئلة فقط. روابط الواجبات تعمل دائمًا.",
     nl: "Toont alleen de belangrijkste oefeningen en korte toetsen van 10 vragen. Huiswerklinks werken altijd.",
     sv: "Visar bara grundövningarna och korta prov med 10 frågor. Läxlänkar fungerar alltid.",
+    da: "Viser kun de vigtigste øvelser og korte prøver med 10 spørgsmål. Lektie-links fungerer altid.",
     no: "Viser bare de viktigste øvelsene og korte prøver med 10 spørsmål. Lekse-lenker fungerer alltid.",
     el: "Δείχνει μόνο τις βασικές ασκήσεις και σύντομες εξετάσεις με 10 ερωτήσεις. Οι σύνδεσμοι εργασιών λειτουργούν πάντα."
   },
@@ -13681,6 +14535,7 @@ registerColocatedStatic({
     ar: "يحمي وضع الاستكشاف وإعادة الضبط برمز PIN من 4 أرقام.",
     nl: "Beschermt de ontdekkersmodus en het resetten van de app met een 4-cijferige pincode.",
     sv: "Skyddar upptäckarläget och återställning av appen med en 4-siffrig PIN-kod.",
+    da: "Beskytter »Gå på opdagelse« og nulstilling med en 4-cifret PIN.",
     no: "Beskytter Utforsker-modus og tilbakestilling med en 4-sifret PIN.",
     el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά της εφαρμογής με τετραψήφιο PIN."
   },
@@ -13697,6 +14552,7 @@ registerColocatedStatic({
     ar: "تعيين رمز PIN للأهل",
     nl: "Ouderpincode instellen",
     sv: "Skapa föräldra-PIN",
+    da: "Angiv forældre-PIN",
     no: "Angi foreldre-PIN",
     el: "Ορισμός γονικού PIN"
   },
@@ -13713,6 +14569,7 @@ registerColocatedStatic({
     ar: "إزالة الرمز",
     nl: "Pincode verwijderen",
     sv: "Ta bort PIN-koden",
+    da: "Fjern PIN",
     no: "Fjern PIN",
     el: "Αφαίρεση PIN"
   },
@@ -13729,6 +14586,7 @@ registerColocatedStatic({
     ar: "أدخل رمز PIN للأهل",
     nl: "Ouderpincode invoeren",
     sv: "Ange föräldra-PIN",
+    da: "Skriv ind forældre-PIN",
     no: "Skriv inn foreldre-PIN",
     el: "Εισαγωγή γονικού PIN"
   },
@@ -13745,6 +14603,7 @@ registerColocatedStatic({
     ar: "رمز PIN من 4 أرقام",
     nl: "4-cijferige pincode",
     sv: "4-siffrig PIN-kod",
+    da: "4-cifret PIN",
     no: "4-sifret PIN",
     el: "Τετραψήφιο PIN"
   },
@@ -13761,6 +14620,7 @@ registerColocatedStatic({
     ar: "أعد إدخال الرمز",
     nl: "Pincode herhalen",
     sv: "Upprepa PIN-koden",
+    da: "Gentag PIN",
     no: "Gjenta PIN",
     el: "Επανάληψη PIN"
   },
@@ -13777,6 +14637,7 @@ registerColocatedStatic({
     ar: "يرجى تدوين هذا الرمز — بما أن Lauscher يعمل بدون حساب أو خادم، فلا توجد استعادة للرمز عبر البريد الإلكتروني.",
     nl: "Schrijf deze pincode op — omdat Lauscher zonder account of server werkt, kun je je pincode niet via e-mail herstellen.",
     sv: "Skriv gärna upp PIN-koden. Lauscher fungerar utan konto och server, så den kan inte återställas via e-post.",
+    da: "Skriv ned denne PIN-en – siden Lauscher kører uden konto og server, findes det ingen »Glemt PIN« på e-post.",
     no: "Skriv ned denne PIN-en – siden Lauscher kjører uten konto og server, finnes det ingen «Glemt PIN» på e-post.",
     el: "Σημείωσε κάπου αυτό το PIN. Ο Lauscher λειτουργεί χωρίς λογαριασμό και διακομιστή, γι’ αυτό δεν υπάρχει ανάκτηση με email."
   },
@@ -13793,6 +14654,7 @@ registerColocatedStatic({
     ar: "إلغاء",
     nl: "Annuleren",
     sv: "Avbryt",
+    da: "Annuller",
     no: "Avbryt",
     el: "Ακύρωση"
   },
@@ -13809,6 +14671,7 @@ registerColocatedStatic({
     ar: "فتح القفل",
     nl: "Ontgrendelen",
     sv: "Lås upp",
+    da: "Lås op",
     no: "Lås opp",
     el: "Ξεκλείδωμα"
   },
@@ -13825,6 +14688,7 @@ registerColocatedStatic({
     ar: "مساعدة المسافة (أنصاف نغمات أو مفاتيح البيانو أو عتبات الجيتار)",
     nl: "Afstandshulp (halve tonen, pianotoetsen of gitaarfrets)",
     sv: "Avståndshjälp (halvtoner, pianotangenter eller gitarrband)",
+    da: "Afstandshjælp (halvtoner, pianotangenter eller guitarbånd)",
     no: "Avstandshjelp (halvtoner, pianotangenter eller gitarbånd)",
     el: "Βοήθημα απόστασης (ημιτόνια, πλήκτρα πιάνου ή τάστα κιθάρας)"
   },
@@ -13841,6 +14705,7 @@ registerColocatedStatic({
     ar: "مساعدة المسافة:",
     nl: "Afstandshulp:",
     sv: "Avståndshjälp:",
+    da: "Afstandshjælp:",
     no: "Avstandshjelp:",
     el: "Βοήθημα απόστασης:"
   },
@@ -13857,6 +14722,7 @@ registerColocatedStatic({
     ar: "مساعدة مسافة الأبعاد",
     nl: "Interval-afstandshulp",
     sv: "Avståndshjälp för intervall",
+    da: "Afstandshjælp for intervaller",
     no: "Avstandshjelp for intervaller",
     el: "Βοήθημα απόστασης για διαστήματα"
   },
@@ -13873,6 +14739,7 @@ registerColocatedStatic({
     ar: "يعرض الخطوات وعرضًا مصغرًا للمبتدئين والأطفال (مفعّل تلقائيًا في وضع المستكشف).",
     nl: "Toont stappen en een mini-weergave voor beginners en kinderen (automatisch actief in de Ontdekkermodus).",
     sv: "Visar steg och en liten bild för nybörjare och barn (automatiskt aktivt i upptäckarläget).",
+    da: "Viser trin og en minivisning for begyndere og barn (automatisk på i »Gå på opdagelse«).",
     no: "Viser trinn og en minivisning for nybegynnere og barn (automatisk på i utforskermodus).",
     el: "Δείχνει βήματα και ένα μικρό σχήμα για αρχάριους και παιδιά (ενεργό αυτόματα στη Λειτουργία εξερεύνησης)."
   },
@@ -13889,6 +14756,7 @@ registerColocatedStatic({
     ar: "إيقاف",
     nl: "Uit",
     sv: "Av",
+    da: "Fra",
     no: "Av",
     el: "Όχι"
   },
@@ -13905,6 +14773,7 @@ registerColocatedStatic({
     ar: "أنصاف نغمات",
     nl: "Halve tonen",
     sv: "Halvtoner",
+    da: "Halvtoner",
     no: "Halvtoner",
     el: "Ημιτόνια"
   },
@@ -13921,6 +14790,7 @@ registerColocatedStatic({
     ar: "مفاتيح البيانو",
     nl: "Pianotoetsen",
     sv: "Pianotangenter",
+    da: "Pianotangenter",
     no: "Pianotangenter",
     el: "Πλήκτρα πιάνου"
   },
@@ -13937,6 +14807,7 @@ registerColocatedStatic({
     ar: "عتبات الجيتار",
     nl: "Gitaarfrets",
     sv: "Gitarrband",
+    da: "Guitarbånd",
     no: "Gitarbånd",
     el: "Τάστα κιθάρας"
   },
@@ -13953,6 +14824,7 @@ registerColocatedStatic({
     ar: "تفعيل أو إيقاف المساعدات التعليمية (الطابع، نقاط الإيقاع، لوحة مفاتيح مصغّرة)",
     nl: "Leerhulpen in- of uitschakelen (sfeerhints, telstippen, miniklavier)",
     sv: "Slå på eller av hjälpmedel (stämningstips, taktpunkter, miniklaviatur)",
+    da: "Slå læringshjælp af eller på (stemning, taktpuls, miniklaviatur)",
     no: "Slå læringshjelp av eller på (stemning, taktpuls, miniklaviatur)",
     el: "Εναλλαγή βοηθημάτων (διάθεση, κουκκίδες χτύπων, μικρά πλήκτρα)"
   },
@@ -13969,6 +14841,7 @@ registerColocatedStatic({
     ar: "مساعدات التعلم في التمارين",
     nl: "Leerhulpen in oefeningen",
     sv: "Hjälpmedel i övningar",
+    da: "Læringshjælp i øvelser",
     no: "Læringshjelp i øvelser",
     el: "Βοηθήματα στις ασκήσεις"
   },
@@ -13985,6 +14858,7 @@ registerColocatedStatic({
     ar: "يعرض طابع التآلفات والقفلات، ونقاط الإيقاع للأوزان، وتلميحات الاتجاه في الصولفيج (مفعّل تلقائيًا في وضع المستكشف).",
     nl: "Toont klankkleuren bij akkoorden en cadensen, telpunten bij maatsoorten en richtingsaanwijzingen bij solfège (automatisch actief in de Ontdekkermodus).",
     sv: "Visar stämningstips för ackord och kadenser, pulspunkter för taktarter och riktningstips i solfège (automatiskt aktivt i upptäckarläget).",
+    da: "Viser klangfarver ved akkorder og kadencer, taktpunkter ved taktarter og retningshint ved solfège (automatisk på i »Gå på opdagelse«).",
     no: "Viser klangfarger ved akkorder og kadenser, taktpunkter ved taktarter og retningshint ved solfège (automatisk på i utforskermodus).",
     el: "Δείχνει υποδείξεις διάθεσης για συγχορδίες και πτώσεις, κουκκίδες χτύπων για μέτρα και υποδείξεις κατεύθυνσης στο σολφέζ (ενεργά αυτόματα στη Λειτουργία εξερεύνησης)."
   },
@@ -14001,6 +14875,7 @@ registerColocatedStatic({
     ar: "تلميحات التقدّم",
     nl: "Voortgangshints",
     sv: "Framstegstips",
+    da: "Fremgangshint",
     no: "Fremgangshint",
     el: "Υποδείξεις προόδου"
   },
@@ -14017,6 +14892,7 @@ registerColocatedStatic({
     ar: "يعرض ما تخلط بينه أكثر هذه الأيام ويضع علامة على تقدّمك في بطاقات التمارين.",
     nl: "Toont wat je momenteel vaker door elkaar haalt en markeert je voortgang op de oefentegels.",
     sv: "Visar vad du blandar ihop oftare just nu och markerar din status på övningsplattorna.",
+    da: "Viser hvad du for tiden forveksler oftere, og markerer status din på øvningsfliserne.",
     no: "Viser hva du for tiden forveksler oftere, og markerer statusen din på øvingsflisene.",
     el: "Δείχνει τι μπερδεύεις συχνότερα αυτό τον καιρό και σημειώνει την πρόοδό σου στα πλακίδια των ασκήσεων."
   },
@@ -14034,6 +14910,7 @@ registerColocatedStatic({
     ar: "مسار التعلّم",
     nl: "Leerpad",
     sv: "Lärstig",
+    da: "Læringsforløb",
     no: "Læringssti",
     el: "Μονοπάτι μάθησης"
   },
@@ -14050,6 +14927,7 @@ registerColocatedStatic({
     ar: "نظرة على تمرّنك",
     nl: "Je oefenoverzicht",
     sv: "Din övningsöversikt",
+    da: "Din øvningsoversigt",
     no: "Din øvingsoversikt",
     el: "Η εξάσκησή σου με μια ματιά"
   },
@@ -14066,6 +14944,7 @@ registerColocatedStatic({
     ar: "انقر على يوم للتفاصيل",
     nl: "Tik op een dag voor details",
     sv: "Tryck på en dag för detaljer",
+    da: "Tryk på en dag for detaljer",
     no: "Trykk på en dag for detaljer",
     el: "Πάτησε μια μέρα για λεπτομέρειες"
   },
@@ -14082,6 +14961,7 @@ registerColocatedStatic({
     ar: "أيام تمرّنك – محفوظة على جهازك فقط، دون ضغط السلاسل.",
     nl: "Je oefendagen – lokaal op je apparaat, zonder reeksdruk.",
     sv: "Dina övningsdagar – sparas lokalt på din enhet, utan krav på obrutna sviter.",
+    da: "Øvedagene dine – gemt lokalt på din enhed, uden seriepres.",
     no: "Øvingsdagene dine – lagret lokalt på enheten din, uten seriepress.",
     el: "Οι μέρες εξάσκησής σου, αποθηκευμένες τοπικά στη συσκευή, χωρίς πίεση για σερί."
   },
@@ -14098,6 +14978,7 @@ registerColocatedStatic({
     ar: "صعب حاليًا",
     nl: "Nu even lastig",
     sv: "Klurigt just nu",
+    da: "Svært præcis nu",
     no: "Vanskelig akkurat nå",
     el: "Δύσκολα αυτό τον καιρό"
   },
@@ -14114,6 +14995,7 @@ registerColocatedStatic({
     ar: "تخلط بين هذه الأزواج أكثر هذه الأيام. مقارنة قصيرة من 8 أسئلة تساعدك.",
     nl: "Deze paren haal je momenteel vaker door elkaar. Een korte vergelijking met 8 opgaven helpt.",
     sv: "De här paren blandar du ihop oftare just nu. En kort jämförelse med 8 uppgifter hjälper.",
+    da: "Disse parrene forveksler du lidt oftere nu. En kort sammenligning med 8 opgaver hjælper.",
     no: "Disse parene forveksler du litt oftere nå. En kort sammenligning med 8 oppgaver hjelper.",
     el: "Αυτά τα ζευγάρια τα μπερδεύεις συχνότερα αυτό τον καιρό. Βοηθά μια σύντομη σύγκριση με 8 ασκήσεις."
   },
@@ -14130,6 +15012,7 @@ registerColocatedStatic({
     ar: "تشغيل",
     nl: "Aan",
     sv: "På",
+    da: "Til",
     no: "På",
     el: "Ναι"
   },
@@ -14146,6 +15029,7 @@ registerColocatedStatic({
     ar: "مسارات التعلّم",
     nl: "Leerpaden",
     sv: "Lärstigar",
+    da: "Læringsforløb",
     no: "Læringsstier",
     el: "Μονοπάτια μάθησης"
   },
@@ -14162,6 +15046,7 @@ registerColocatedStatic({
     ar: "اختر هدفًا",
     nl: "Kies een doel",
     sv: "Välj ett mål",
+    da: "Vælg et mål",
     no: "Velg et mål",
     el: "Επιλογή στόχου"
   },
@@ -14178,6 +15063,7 @@ registerColocatedStatic({
     ar: "طرق موجَّهة على مراحل – مثل «جاهز للكورال» أو «أغانٍ بالسمع»",
     nl: "Begeleide routes in etappes – bijv. Klaar voor het koor of Nummers op gehoor",
     sv: "Vägledda etapper, till exempel Redo för kören eller Låtar på gehör",
+    da: "Guidede løb i etaper – f.eks. Klar for kor eller Lyder på gehør",
     no: "Veiledede løp i etapper – f.eks. Klar for kor eller Låter på gehør",
     el: "Καθοδηγούμενες διαδρομές σε στάδια, π.χ. για χορωδία ή τραγούδια με το αυτί"
   },
@@ -14194,6 +15080,7 @@ registerColocatedStatic({
     ar: "طريق موجَّه على مراحل: السنة الأولى مع الآلة",
     nl: "Een begeleide route in etappes: Eerste jaar op een instrument",
     sv: "En vägledd rutt i etapper: Första året på instrumentet",
+    da: "Et guidet løb i etaper: Første år med instrument",
     no: "Et veiledet løp i etapper: Første år med instrument",
     el: "Μια καθοδηγούμενη διαδρομή σε στάδια: Πρώτος χρόνος με το όργανο"
   },
@@ -14210,6 +15097,7 @@ registerColocatedStatic({
     ar: "جولة اليوم",
     nl: "Dagronde",
     sv: "Dagens runda",
+    da: "Dagens runde",
     no: "Dagens runde",
     el: "Γύρος της ημέρας"
   },
@@ -14226,6 +15114,7 @@ registerColocatedStatic({
     ar: "ابدأ",
     nl: "Starten",
     sv: "Starta",
+    da: "Start",
     no: "Start",
     el: "Έναρξη"
   },
@@ -14242,6 +15131,7 @@ registerColocatedStatic({
     ar: "جولتك اليومية",
     nl: "Jouw dagronde",
     sv: "Dagens runda",
+    da: "Dagens runde",
     no: "Dagens runde",
     el: "Ο Γύρος της ημέρας σου"
   },
@@ -14258,6 +15148,7 @@ registerColocatedStatic({
     ar: "أجزاء قصيرة تناسب مستواك. بعد كل إجابة صحيحة تنتقل تلقائيًا.",
     nl: "Korte onderdelen die passen bij jouw niveau. Na elk goed antwoord gaat het automatisch verder.",
     sv: "Korta delar som passar din nivå. Efter varje rätt svar går det vidare automatiskt.",
+    da: "Korte deler som passer dit niveau. Efter hvert rigtigt svar går det automatisk videre.",
     no: "Korte deler som passer ditt nivå. Etter hvert riktig svar går det automatisk videre.",
     el: "Σύντομα μέρη που ταιριάζουν στο επίπεδό σου. Μετά από κάθε σωστή απάντηση συνεχίζει αυτόματα."
   },
@@ -14274,6 +15165,7 @@ registerColocatedStatic({
     ar: "المدة",
     nl: "Lengte",
     sv: "Längd",
+    da: "Længde",
     no: "Lengde",
     el: "Διάρκεια"
   },
@@ -14290,6 +15182,7 @@ registerColocatedStatic({
     ar: "قصيرة",
     nl: "Kort",
     sv: "Kort",
+    da: "Kort",
     no: "Kort",
     el: "Σύντομος"
   },
@@ -14306,6 +15199,7 @@ registerColocatedStatic({
     ar: "عادية",
     nl: "Normaal",
     sv: "Normal",
+    da: "Normal",
     no: "Normal",
     el: "Κανονικό"
   },
@@ -14322,6 +15216,7 @@ registerColocatedStatic({
     ar: "طويلة",
     nl: "Lang",
     sv: "Lång",
+    da: "Lang",
     no: "Lang",
     el: "Μεγάλος"
   },
@@ -14338,6 +15233,7 @@ registerColocatedStatic({
     ar: "▶ ابدأ الجولة",
     nl: "▶ Ronde starten",
     sv: "▶\u00a0Starta rundan",
+    da: "▶ Start runde",
     no: "▶ Start runde",
     el: "▶\u00a0Έναρξη γύρου"
   },
@@ -14354,6 +15250,7 @@ registerColocatedStatic({
     ar: "أسبوعك",
     nl: "Jouw week",
     sv: "Din vecka",
+    da: "Ugen din",
     no: "Uken din",
     el: "Η εβδομάδα σου"
   },
@@ -14370,6 +15267,7 @@ registerColocatedStatic({
     ar: "انتهيت لليوم",
     nl: "Klaar voor vandaag",
     sv: "Klar för i dag",
+    da: "Færdig for i dag",
     no: "Ferdig for i dag",
     el: "Τέλος για σήμερα"
   },
@@ -14386,6 +15284,7 @@ registerColocatedStatic({
     ar: "جولة أخرى",
     nl: "Nog een ronde",
     sv: "En runda till",
+    da: "En runde til",
     no: "En runde til",
     el: "Άλλος ένας γύρος"
   },
@@ -14402,6 +15301,7 @@ registerColocatedStatic({
     ar: "الهدف الأسبوعي",
     nl: "Weekdoel",
     sv: "Veckomål",
+    da: "Ugemål",
     no: "Ukemål",
     el: "Εβδομαδιαίος στόχος"
   },
@@ -14418,6 +15318,7 @@ registerColocatedStatic({
     ar: "اختياري: كم يومًا في الأسبوع ترغب في التمرّن؟ أيام الراحة مرحّب بها دائمًا.",
     nl: "Optioneel: hoe vaak wil je per week oefenen? Rustdagen zijn helemaal prima.",
     sv: "Valfritt: hur många dagar i veckan vill du öva? Vilodagar är alltid okej.",
+    da: "Valgfrit: hvor mange dage i ugen vil du øve? Hviledage er helt i orden.",
     no: "Valgfritt: hvor mange dager i uken vil du øve? Hviledager er helt i orden.",
     el: "Προαιρετικά: πόσες μέρες την εβδομάδα θέλεις να εξασκείσαι; Οι μέρες ξεκούρασης είναι πάντα εντάξει."
   },
@@ -14434,6 +15335,7 @@ registerColocatedStatic({
     ar: "الهدف الأسبوعي بعدد الأيام في الأسبوع",
     nl: "Weekdoel in dagen per week",
     sv: "Veckomål i dagar per vecka",
+    da: "Ugemål i dage per uge",
     no: "Ukemål i dager per uke",
     el: "Εβδομαδιαίος στόχος σε μέρες ανά εβδομάδα"
   },
@@ -14450,6 +15352,7 @@ registerColocatedStatic({
     ar: "تذكير بالتمرّن",
     nl: "Oefenherinnering",
     sv: "Övningspåminnelse",
+    da: "Øvningspåmindelse",
     no: "Øvingspåminnelse",
     el: "Υπενθύμιση εξάσκησης"
   },
@@ -14466,6 +15369,7 @@ registerColocatedStatic({
     ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت.",
     nl: "Een vriendelijke herinnering direct op je apparaat – 100 % lokaal, zonder cloud en altijd uit te schakelen.",
     sv: "En vänlig påminnelse direkt på din enhet. Helt lokalt, utan moln, och lätt att stänga av när som helst.",
+    da: "En venlig påmindelse direkte på din enhed – 100 % lokal, uden sky og enkel at slå af når som helst.",
     no: "En vennlig påminnelse direkte på enheten din – 100 % lokal, uten sky og enkel å slå av når som helst.",
     el: "Μια διακριτική υπενθύμιση απευθείας από τη συσκευή σου, 100 % τοπικά, χωρίς cloud, και κλείνει εύκολα όποτε θέλεις."
   },
@@ -14482,6 +15386,7 @@ registerColocatedStatic({
     ar: "تشغيل أو إيقاف التذكير المحلي بالتمرّن",
     nl: "Lokale oefenherinnering aan- of uitzetten",
     sv: "Slå på eller av lokal övningspåminnelse",
+    da: "Slå lokal øvningspåmindelse af eller på",
     no: "Slå lokal øvingspåminnelse av eller på",
     el: "Εναλλαγή τοπικής υπενθύμισης εξάσκησης"
   },
@@ -14498,6 +15403,7 @@ registerColocatedStatic({
     ar: "أيام الأسبوع",
     nl: "Weekdagen",
     sv: "Veckodagar",
+    da: "Ugedage",
     no: "Ukedager",
     el: "Μέρες της εβδομάδας"
   },
@@ -14514,6 +15420,7 @@ registerColocatedStatic({
     ar: "الوقت",
     nl: "Tijdstip",
     sv: "Klockslag",
+    da: "Tidspunkt",
     no: "Tidspunkt",
     el: "Ώρα"
   },
@@ -14530,6 +15437,7 @@ registerColocatedStatic({
     ar: "يصبح الأمر عادة بأسهل صورة إذا اخترت وقتًا ثابتًا، مثل ما بعد الفطور أو قبل العزف على آلتك.",
     nl: "Het wordt het makkelijkst een gewoonte als je een vast moment kiest, bijvoorbeeld na het ontbijt of voordat je gaat spelen.",
     sv: "Det blir lättast en vana om du kopplar det till något fast, till exempel efter frukosten eller innan du spelar ditt instrument.",
+    da: "Det bliver lettest en vane hvis du knytter det til noget fast, for eksempel efter frokost eller før du spiller på instrumentet.",
     no: "Det blir lettest en vane hvis du knytter det til noe fast, for eksempel etter frokost eller før du spiller på instrumentet.",
     el: "Γίνεται πιο εύκολα συνήθεια όταν τη συνδέεις με κάτι σταθερό, όπως μετά το πρωινό ή πριν παίξεις το όργανό σου."
   },
@@ -14546,6 +15454,7 @@ registerColocatedStatic({
     ar: "إذا تمرّنت في ذلك اليوم فلن يصلك تذكير. وإذا لم تفتح Lauscher لفترة، تقلّ التذكيرات ثم تتوقف بعد ستة أسابيع.",
     nl: "Heb je die dag al geoefend, dan krijg je geen herinnering. Open je Lauscher langere tijd niet, dan komen ze minder vaak en stoppen ze na zes weken.",
     sv: "Har du redan övat den dagen kommer ingen påminnelse. Om du inte öppnar Lauscher på ett tag kommer de mer sällan och upphör efter sex veckor.",
+    da: "Hvis du allerede har øvet den dagen, kommer det ingen påmindelse. Åbner du ikke Lauscher på en stund, bliver de sjældnere og stopper efter seks uger.",
     no: "Hvis du allerede har øvd den dagen, kommer det ingen påminnelse. Åpner du ikke Lauscher på en stund, blir de sjeldnere og stopper etter seks uker.",
     el: "Αν έχεις ήδη εξασκηθεί εκείνη τη μέρα, δεν έρχεται υπενθύμιση. Αν δεν ανοίξεις τον Lauscher για καιρό, οι υπενθυμίσεις αραιώνουν και σταματούν μετά από έξι εβδομάδες."
   },
@@ -14562,6 +15471,7 @@ registerColocatedStatic({
     ar: "إنقاص الساعة",
     nl: "Uur verlagen",
     sv: "Minska timmen",
+    da: "Reducer time",
     no: "Reduser time",
     el: "Μείωση ώρας"
   },
@@ -14578,6 +15488,7 @@ registerColocatedStatic({
     ar: "زيادة الساعة",
     nl: "Uur verhogen",
     sv: "Öka timmen",
+    da: "Øg time",
     no: "Øk time",
     el: "Αύξηση ώρας"
   },
@@ -14594,6 +15505,7 @@ registerColocatedStatic({
     ar: "إنقاص الدقائق",
     nl: "Minuten verlagen",
     sv: "Minska minuterna",
+    da: "Reducer minutter",
     no: "Reduser minutter",
     el: "Μείωση λεπτών"
   },
@@ -14610,6 +15522,7 @@ registerColocatedStatic({
     ar: "زيادة الدقائق",
     nl: "Minuten verhogen",
     sv: "Öka minuterna",
+    da: "Øg minutter",
     no: "Øk minutter",
     el: "Αύξηση λεπτών"
   },
@@ -14626,6 +15539,7 @@ registerColocatedStatic({
     ar: "تذكير لجولتك اليومية؟",
     nl: "Herinnering voor je dagronde?",
     sv: "Påminnelse om dagens runda?",
+    da: "Påmindelse om dagens runde?",
     no: "Påminnelse om dagens runde?",
     el: "Υπενθύμιση για τον Γύρο της ημέρας;"
   },
@@ -14642,6 +15556,7 @@ registerColocatedStatic({
     ar: "إن رغبت، يمكن لـ Lauscher إرسال تذكير لطيف في الأيام التي تختارها — محلي 100% على جهازك ويمكن إيقافه في أي وقت.",
     nl: "Als je wilt, stuurt Lauscher je op je gekozen dagen een vriendelijke herinnering — 100 % lokaal op je apparaat en altijd uit te schakelen.",
     sv: "Om du vill kan Lauscher skicka en vänlig påminnelse på valda dagar. Helt lokalt på din enhet och lätt att stänga av när som helst.",
+    da: "Hvis du vil, kan Lauscher sende en venlig påmindelse på dagene du ønsker – 100 % lokalt på din enhed og altid mulig at slå fra.",
     no: "Hvis du vil, kan Lauscher sende en vennlig påminnelse på dagene du ønsker – 100 % lokalt på enheten din og alltid mulig å slå av.",
     el: "Αν θέλεις, ο Lauscher μπορεί να στέλνει μια διακριτική υπενθύμιση τις μέρες που διαλέγεις, 100 % τοπικά στη συσκευή σου, και κλείνει εύκολα όποτε θέλεις."
   },
@@ -14658,6 +15573,7 @@ registerColocatedStatic({
     ar: "أفضّل بدون",
     nl: "Liever niet",
     sv: "Nej tack",
+    da: "Helst uden",
     no: "Helst uten",
     el: "Όχι, ευχαριστώ"
   },
@@ -14674,6 +15590,7 @@ registerColocatedStatic({
     ar: "نعم، ذكّرني",
     nl: "Ja, herinner me",
     sv: "Ja, påminn mig",
+    da: "Ja, min mig på det",
     no: "Ja, minn meg på det",
     el: "Ναι, θύμισέ μου"
   },
@@ -14690,6 +15607,7 @@ registerColocatedStatic({
     ar: "إحصاءات تمرّنك",
     nl: "Je oefenstatistieken",
     sv: "Din övningsstatistik",
+    da: "Din øvestatistik",
     no: "Din øvingsstatistikk",
     el: "Τα στατιστικά εξάσκησής σου"
   },
@@ -14706,6 +15624,7 @@ registerColocatedStatic({
     ar: "هل تريد أن ترى في أي أيام تمرّنت وكم من الوقت؟ يمكن لـ Lauscher أن يحفظ لذلك إحصاءات تمرّنك على هذا الجهاز.",
     nl: "Wil je zien op welke dagen en hoe lang je hebt geoefend? Lauscher kan daarvoor je oefenstatistieken op dit apparaat opslaan.",
     sv: "Vill du se vilka dagar och hur länge du har övat? Då kan Lauscher spara din övningsstatistik på den här enheten.",
+    da: "Vil du se hvilke dage og hvor længe du har øvet? Lauscher kan gemme øvedin statistik på denne enhed.",
     no: "Vil du se hvilke dager og hvor lenge du har øvd? Lauscher kan lagre øvingsstatistikken din på denne enheten.",
     el: "Θέλεις να βλέπεις ποιες μέρες και πόση ώρα εξασκήθηκες; Για αυτό ο Lauscher μπορεί να αποθηκεύει τα στατιστικά εξάσκησής σου σε αυτή τη συσκευή."
   },
@@ -14722,6 +15641,7 @@ registerColocatedStatic({
     ar: "من دون إحصاءات",
     nl: "Zonder statistieken",
     sv: "Utan statistik",
+    da: "Uden statistik",
     no: "Uten statistikk",
     el: "Χωρίς στατιστικά"
   },
@@ -14738,6 +15658,7 @@ registerColocatedStatic({
     ar: "مع إحصاءات",
     nl: "Met statistieken",
     sv: "Med statistik",
+    da: "Med statistik",
     no: "Med statistikk",
     el: "Με στατιστικά"
   },
@@ -14754,6 +15675,7 @@ registerColocatedStatic({
     ar: "يبقى تقدّمك في التعلّم محفوظًا حتى من دون هذه الإحصاءات. يمكنك تغيير قرارك في أي وقت من الإعدادات.",
     nl: "Je leervoortgang blijft ook zonder deze statistieken bewaard. Je kunt je keuze op elk moment in de instellingen wijzigen.",
     sv: "Dina framsteg sparas även utan den här statistiken. Du kan ändra ditt beslut i inställningarna när som helst.",
+    da: "Læringsdine fremskridt beholdes også uden denne statistikken. Du kan skifte valget når som helst i indstillingerne.",
     no: "Læringsfremgangen din beholdes også uten denne statistikken. Du kan endre valget når som helst i innstillingene.",
     el: "Η πρόοδός σου διατηρείται και χωρίς αυτά τα στατιστικά. Μπορείς να αλλάξεις την απόφασή σου όποτε θέλεις στις ρυθμίσεις."
   },
@@ -14770,6 +15692,7 @@ registerColocatedStatic({
     ar: "إحصاءات التمرّن: القرار لك",
     nl: "Oefenstatistieken: jij beslist",
     sv: "Övningsstatistik: du bestämmer",
+    da: "Øvestatistik: du bestemmer",
     no: "Øvingsstatistikk: du bestemmer",
     el: "Στατιστικά εξάσκησης: εσύ αποφασίζεις"
   },
@@ -14786,6 +15709,7 @@ registerColocatedStatic({
     ar: "لم يعد Lauscher يحفظ أيام التمرّن ووقت التمرين إلا إذا أردت ذلك. إحصاءات التمرّن متوقفة حاليًا. يبقى تقدّمك في التعلّم محفوظًا في كل الأحوال، ويمكنك تغيير اختيارك في أي وقت من الإعدادات.",
     nl: "Lauscher bewaart oefendagen en oefentijd voortaan alleen nog als jij dat wilt. De oefenstatistieken staan nu uit. Je leervoortgang blijft hoe dan ook behouden en je kunt je keuze op elk moment in de instellingen aanpassen.",
     sv: "Lauscher sparar nu övningsdagar och övningstid bara om du vill det. Övningsstatistiken är just nu avstängd. Dina framsteg sparas oavsett, och du kan ändra ditt val i inställningarna när som helst.",
+    da: "Lauscher gemmer nu øvedage og øvetid kun hvis du ønsker det. Foreløbig er øvestatistikken slået fra. Læringsdine fremskridt beholdes uanset, og du kan når som helst skift dit valg i indstillingerne.",
     no: "Lauscher lagrer nå øvingsdager og øvingstid bare hvis du ønsker det. Foreløpig er øvingsstatistikken slått av. Læringsfremgangen din beholdes uansett, og du kan når som helst endre valget ditt i innstillingene.",
     el: "Ο Lauscher αποθηκεύει πλέον μέρες και χρόνο εξάσκησης μόνο αν το θέλεις. Αυτή τη στιγμή τα στατιστικά εξάσκησης είναι κλειστά. Η πρόοδός σου διατηρείται έτσι κι αλλιώς και μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις στις ρυθμίσεις."
   },
@@ -14802,6 +15726,7 @@ registerColocatedStatic({
     ar: "تبقى إحصاءاتك السابقة محفوظة إلى أن تحذفها في الإعدادات.",
     nl: "Je eerdere statistieken blijven bewaard totdat je ze in de instellingen verwijdert.",
     sv: "Din tidigare statistik finns kvar tills du raderar den i inställningarna.",
+    da: "Den tidligere din statistik forbliver gemt til du sletter den i indstillingerne.",
     no: "Den tidligere statistikken din forblir lagret til du sletter den i innstillingene.",
     el: "Τα παλιότερα στατιστικά σου μένουν αποθηκευμένα, μέχρι να τα διαγράψεις στις ρυθμίσεις."
   },
@@ -14818,6 +15743,7 @@ registerColocatedStatic({
     ar: "إبقاؤها متوقفة",
     nl: "Uitgeschakeld laten",
     sv: "Låt den vara av",
+    da: "La være slået fra",
     no: "La være avslått",
     el: "Να μείνουν κλειστά"
   },
@@ -14834,6 +15760,7 @@ registerColocatedStatic({
     ar: "تفعيل",
     nl: "Inschakelen",
     sv: "Slå på",
+    da: "Slå på",
     no: "Slå på",
     el: "Ενεργοποίηση"
   },
@@ -14850,6 +15777,7 @@ registerColocatedStatic({
     ar: "إحصاءات التمرّن متوقفة",
     nl: "Oefenstatistieken zijn uitgeschakeld",
     sv: "Övningsstatistiken är avstängd",
+    da: "Øvestatistik er slået fra",
     no: "Øvingsstatistikk er slått av",
     el: "Τα στατιστικά εξάσκησης είναι κλειστά"
   },
@@ -14866,6 +15794,7 @@ registerColocatedStatic({
     ar: "يُحفظ تقدّمك في التعلّم رغم ذلك. يمكنك تغيير هذا في الإعدادات.",
     nl: "Je leervoortgang wordt toch opgeslagen. Je kunt dit wijzigen in de instellingen.",
     sv: "Dina framsteg sparas ändå. Du kan ändra det i inställningarna.",
+    da: "Læringsdine fremskridt gemmes alligevel. Du kan skifte dette i indstillingerne.",
     no: "Læringsfremgangen din lagres likevel. Du kan endre dette i innstillingene.",
     el: "Η πρόοδός σου συνεχίζει να αποθηκεύεται. Μπορείς να το αλλάξεις στις ρυθμίσεις."
   },
@@ -14882,6 +15811,7 @@ registerColocatedStatic({
     ar: "حفظ إحصاءات التمرّن",
     nl: "Oefenstatistieken opslaan",
     sv: "Spara övningsstatistik",
+    da: "Gem øvestatistik",
     no: "Lagre øvingsstatistikk",
     el: "Αποθήκευση στατιστικών εξάσκησης"
   },
@@ -14898,6 +15828,7 @@ registerColocatedStatic({
     ar: "حذف الإحصاءات المحفوظة",
     nl: "Opgeslagen statistieken wissen",
     sv: "Radera sparad statistik",
+    da: "Slet gemt statistik",
     no: "Slett lagret statistikk",
     el: "Διαγραφή παλιότερων στατιστικών"
   },
@@ -14914,6 +15845,7 @@ registerColocatedStatic({
     ar: "يبقى تقدّم التعلّم والاختبارات والإنجازات محفوظًا.",
     nl: "Leervoortgang, toetsen en mijlpalen blijven behouden.",
     sv: "Framsteg, prov och milstolpar finns kvar.",
+    da: "Læringsfremgang, prøver og milepæle beholdes.",
     no: "Læringsfremgang, prøver og milepæler beholdes.",
     el: "Η πρόοδος, οι εξετάσεις και τα ορόσημα διατηρούνται."
   },
@@ -14930,6 +15862,7 @@ registerColocatedStatic({
     ar: "تحميل إحصاءات التمرّن أيضًا",
     nl: "Oefenstatistieken ook laden",
     sv: "Läs även in övningsstatistiken",
+    da: "Last også ind øvestatistik",
     no: "Last også inn øvingsstatistikk",
     el: "Φόρτωση και των στατιστικών εξάσκησης"
   },
@@ -14946,6 +15879,7 @@ registerColocatedStatic({
     ar: "تتضمن النسخة الاحتياطية أيام التمرّن وأوقاته. يحمّلها هذا المفتاح أيضًا. ومع ذلك لا يحفظ Lauscher أيام تمرّن جديدة إلا عند تفعيل الإحصاءات في الإعدادات.",
     nl: "De back-up bevat oefendagen en oefentijden. Met de schakelaar laad je die ook mee. Nieuwe oefendagen slaat Lauscher toch pas op zodra je de statistieken in de instellingen inschakelt.",
     sv: "Säkerhetskopian innehåller övningsdagar och övningstider. Med reglaget läses de också in. Lauscher sparar nya övningsdagar först när du slår på statistiken i inställningarna.",
+    da: "Sikkerhedskopien indeholder øvedage og øvningstider. Med kontakten laster du dem ind samtidig. Lauscher gemmer alligevel nye øvedage først når du slår på statistikken i indstillingerne.",
     no: "Sikkerhetskopien inneholder øvingsdager og øvingstider. Med bryteren laster du dem inn samtidig. Lauscher lagrer likevel nye øvingsdager først når du slår på statistikken i innstillingene.",
     el: "Το αντίγραφο περιέχει μέρες και χρόνους εξάσκησης. Με τον διακόπτη φορτώνονται κι αυτά. Νέες μέρες εξάσκησης αποθηκεύονται μόνο αφού ενεργοποιήσεις τα στατιστικά στις ρυθμίσεις."
   }

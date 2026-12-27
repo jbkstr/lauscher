@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "es": "Instrucciones • Tablatura",
     "it": "Istruzioni • Tablatura",
     "nl": "Handleiding • Tabulatuur",
+    "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
     "tr": "Rehber • Tablatür",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "es": "Cómo funciona «Leer tablaturas»",
     "it": "Come funziona «Leggere le tablature»",
     "nl": "Zo werkt “Tabs lezen”",
+    "da": "Sådan fungerer »Læs tabulatur«",
     "no": "Slik fungerer «Lese tabs»",
     "pl": "Jak działa „Czytanie tabulatury”",
     "tr": "“Tab okuma” nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "es": "Una tablatura te muestra dónde poner los dedos. Aquí aprendes a nombrar la cuerda y la nota.",
     "it": "Una tablatura ti mostra dove mettere le dita. Qui impari a dire il nome della corda e della nota.",
     "nl": "Een tab laat je zien waar je moet spelen. Hier leer je de snaar en de noot te benoemen.",
+    "da": "En tab viser dig hvor du skal tage greb. Her lærer du at navngiv streng og tone.",
     "no": "En tab viser deg hvor du skal ta grep. Her lærer du å navngi streng og tone.",
     "pl": "Tabulatura pokazuje, gdzie położyć palce. Tutaj uczysz się nazywać strunę i dźwięk.",
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
@@ -194,6 +197,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Oefenen zonder geluid</h4>
         <p>Met <strong>Nootgeluid: Aan/Uit</strong> boven de antwoorden zet je het geluid na elk antwoord uit. <strong>Alleen luisteren</strong> speelt de cijfers achter elkaar voor en geeft je het antwoord.</p>
+      </div>
+    `,
+    da: `
+      <h3>Sådan går en runde</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Se på det første tal:</strong> Spørgsmålet gælder altid det første, kraftige tallet. De svage tal bag kommer bagefter.</li>
+        <li><strong>2. Svare:</strong> På niveau 1 trykker du på strengen, fra niveau 2 på tonen i klaviaturet. Oktaven spiller ingen rolle.</li>
+        <li><strong>3. Lytte:</strong> Efter rigtigt svar klinger tonen, og rækken flytter videre. Med <strong>Hør tone</strong> hører du den allerede på forhånd.</li>
+        <li><strong>4. Fejl:</strong> Scenen viser dig hvordan du tæller frem til løsningen. Det samme steder kommerbage senere.</li>
+      </ul>
+
+      <h3>De fire niveauer</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse e-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse G-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
+        <li><strong>Niveau 2, toner op til 3. bånd:</strong> Tæl opad fra den løse streng, hvert bånd er én halvtone.</li>
+        <li><strong>Niveau 3, første position med ♯ og ♭:</strong> Nu kommer alle toner op til 4. bånd med.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den næste lysere løse strengen, på G-strengen allerede det 4. båndet. I 12. bånd starter navnet på strengen igen.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den næste lysere løse strengen. I 12. bånd starter navnet på strengen igen.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Øve uden lyd</h4>
+        <p>Med <strong>Nodelyd: På/Af</strong> over svarene slår du af tonen efter svaret. <strong>Lyt kun</strong> spiller tallene efter hinanden og fortæller dig løsningen.</p>
       </div>
     `,
     no: `
