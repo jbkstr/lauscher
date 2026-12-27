@@ -8,14 +8,12 @@
     <color name="lauscher_widget_ink_muted">#66697E</color>
     <color name="lauscher_widget_btn_primary_bg">#3D405B</color>
     <color name="lauscher_widget_btn_primary_fg">#FFFFFF</color>
+    <color name="lauscher_widget_sage">#B8E0C8</color>
     <color name="lauscher_widget_sage_soft">#E5F4EB</color>
     <color name="lauscher_widget_sage_strong">#2A6648</color>
+    <color name="lauscher_widget_on_strong_accent">#FFFFFF</color>
+    <color name="lauscher_widget_status_ok_text">#087B4E</color>
     <color name="lauscher_widget_lilac_soft">#F2EEFF</color>
     <color name="lauscher_widget_lilac_strong">#4A3B8C</color>
-    <color name="lauscher_widget_peach_soft">#FFF0E5</color>
     <color name="lauscher_widget_peach_strong">#9C4A1A</color>
-    <color name="lauscher_widget_cal_lvl1">#D6ECDF</color>
-    <color name="lauscher_widget_cal_lvl2">#92CFAF</color>
-    <color name="lauscher_widget_cal_lvl3">#2A6648</color>
-    <color name="lauscher_widget_exam_dot">#9C4A1A</color>
 </resources>

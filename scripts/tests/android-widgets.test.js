@@ -24,7 +24,7 @@ module.exports = (t) => {
     assert.strictEqual(sb.normalizeAndroidWidgetColor("ungueltig", "#123456"), "#123456");
   });
 
-  t.test("Theme-Paletten: gültige Hex-Farben für alle eingebauten Themes, System-Modus & Dunkel-Themes", { tier: "fast" }, (ctx) => {
+  t.test("Theme-Paletten: gültige Hex-Farben für alle eingebauten Themes, unabhängig vom App-Modus", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const themesToCheck = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "mitternacht", "klangkosmos"];
     for (const themeId of themesToCheck) {
@@ -33,14 +33,40 @@ module.exports = (t) => {
       const snap = sb.buildAndroidWidgetSnapshot(new Date(2026, 11, 26, 14, 0));
       assert.strictEqual(snap.schema, 1);
       assert.strictEqual(snap.theme, themeId);
-      const isDarkOnly = themeId === "metal" || themeId === "mitternacht" || themeId === "klangkosmos";
-      assert.strictEqual(snap.appearancePref, isDarkOnly ? "dark" : "system");
+      // Hell/Dunkel entscheidet allein das Gerät: Die Einstellung der App darf nichts am Snapshot ändern
+      assert.ok(!("appearancePref" in snap) && !("effectiveAppearance" in snap));
+      state.settings.appearance = "dark";
+      assert.strictEqual(JSON.stringify(sb.buildAndroidWidgetSnapshot(new Date(2026, 11, 26, 14, 0))), JSON.stringify(snap));
       for (const palName of ["paletteLight", "paletteDark"]) {
         const pal = snap[palName];
         assert.ok(pal && typeof pal === "object", `${themeId}.${palName} fehlt`);
         for (const [k, v] of Object.entries(pal)) {
           assert.match(String(v), HEX_COLOR_RE, `${themeId}.${palName}.${k} kein gültiges Android-Hex: ${v}`);
         }
+      }
+    }
+  });
+
+  t.test("Theme-Farben kommen für Hell und Dunkel aus den Stylesheets, Gegenstücke bleiben lesbar", { tier: "fast" }, () => {
+    assert.strictEqual(sb.matchWidgetRootSelector(":root", "metal", "dark"), 1);
+    assert.strictEqual(sb.matchWidgetRootSelector(':root[data-theme="metal"][data-appearance="dark"]', "metal", "dark"), 3);
+    assert.strictEqual(sb.matchWidgetRootSelector(':root[data-theme^="cvd-"]', "cvd-protan", "light"), 2);
+    assert.strictEqual(sb.matchWidgetRootSelector(':root[data-theme="metal"]', "ambient", "dark"), -1);
+    assert.strictEqual(sb.matchWidgetRootSelector(':root[data-theme="metal"] .card', "metal", "dark"), -1);
+
+    const tokens = { "--surface-white": "#101010", "--surface-card": "var(--surface-white)", "--sage": "var(--fehlt, #123456)", "--border-soft": "rgba(1, 2, 3, 0.5)" };
+    const palette = sb.buildWidgetPaletteFromTokens(tokens, true);
+    assert.strictEqual(palette.surfaceCard, "#101010");
+    assert.strictEqual(palette.sage, "#123456");
+    assert.strictEqual(palette.borderSoft, "#80010203");
+    assert.match(palette.inkPrimary, HEX_COLOR_RE, "Fehlende Variablen fallen auf die Waldlichtung zurück");
+    const glass = sb.buildWidgetPaletteFromTokens({ "--bg-base": "#000000", "--surface-card": "rgba(255, 255, 255, 0.5)" }, true);
+    assert.strictEqual(glass.surfaceCard, "#808080", "Durchscheinende Karten werden deckend");
+
+    for (const dark of [true, false]) {
+      const derived = sb.deriveWidgetCounterpartPalette(sb.buildWidgetPaletteFromTokens({}, !dark), dark);
+      for (const [ink, ground] of [["sageStrong", "sageSoft"], ["lilacStrong", "lilacSoft"], ["peachStrong", "peachSoft"], ["inkPrimary", "sage"], ["btnPrimaryFg", "btnPrimaryBg"]]) {
+        assert.ok(sb.contrastRatio(derived[ink], derived[ground]) >= 4.5, `Gegenstück ${dark ? "dunkel" : "hell"}: ${ink} auf ${ground}`);
       }
     }
   });
@@ -98,7 +124,7 @@ module.exports = (t) => {
     assert.strictEqual(rtlSnap.dir, "rtl");
   });
 
-  t.test("Übe-Übersicht respektiert freiwillige Übungsstatistik (aus vs. an) und liefert 28-Tage-Raster", { tier: "standard" }, (ctx) => {
+  t.test("Übe-Übersicht respektiert freiwillige Übungsstatistik (aus vs. an) und liefert Tage & Monate für den Kalender", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     const now = new Date(2026, 11, 26, 12, 0); // Samstag, 26.12.2026
     ctx.clock.set(now.getTime());
@@ -115,7 +141,8 @@ module.exports = (t) => {
     assert.strictEqual(offSnap.overview.statsEnabled, false);
     assert.strictEqual(offSnap.overview.showCalendar, false);
     assert.strictEqual(offSnap.overview.weeklyGoal, 0);
-    assert.deepStrictEqual([...offSnap.overview.recentDays], []);
+    assert.deepStrictEqual(Object.keys(offSnap.overview.days), []);
+    assert.deepStrictEqual(Object.keys(offSnap.overview.months), []);
     assert.ok(offSnap.overview.noStatsTitle.length > 0);
     assert.strictEqual(offSnap.overview.target, "space:overview");
 
@@ -132,19 +159,21 @@ module.exports = (t) => {
     assert.strictEqual(onSnap.overview.statsEnabled, true);
     assert.strictEqual(onSnap.overview.showCalendar, true);
     assert.strictEqual(onSnap.overview.weeklyGoal, 3);
-    assert.strictEqual(onSnap.overview.weekPracticedCount, 2);
-    assert.strictEqual(onSnap.overview.weekDayPracticed.length, 7);
     assert.strictEqual(onSnap.overview.weekWeekdayLabels.length, 7);
-    assert.strictEqual(onSnap.overview.recentDays.length, 28);
+    assert.deepStrictEqual(Object.keys(onSnap.overview.days), [day1, day2]);
+    assert.deepStrictEqual(Object.keys(onSnap.overview.months), ["2026-12", "2027-01", "2027-02"]);
+    assert.ok(onSnap.overview.months["2026-12"].title.includes("2026"));
+    assert.ok(onSnap.overview.months["2026-12"].summary.includes("20"), "Aufgaben des Monats fehlen");
+    assert.ok(onSnap.overview.months["2027-01"].summary.includes("0"));
+    assert.ok(onSnap.overview.weekGoalShort.includes("2/3") && onSnap.overview.weekGoalEmptyShort.includes("0/3"));
     assert.strictEqual(onSnap.overview.weekStartDay, "2026-12-21");
     assert.strictEqual(onSnap.overview.weekEndDay, "2026-12-27");
     assert.ok(onSnap.overview.weekGoalLabel.includes("2") && onSnap.overview.weekGoalLabel.includes("3"));
     assert.ok(onSnap.overview.weekGoalEmptyLabel.includes("0") && onSnap.overview.weekGoalEmptyLabel.includes("3"));
 
-    const todayCell = onSnap.overview.recentDays.find(c => c.day === todayKey);
-    assert.ok(todayCell, "Heutiger Tag muss im 28-Tage-Raster liegen");
-    assert.ok(todayCell.lvl >= 1 && todayCell.lvl <= 3, "Heutiger Tag muss Aktivitätsstufe 1–3 haben");
-    assert.strictEqual(todayCell.exam, true, "Prüfungstag muss markiert sein");
+    const [todayLevel, todayExam] = onSnap.overview.days[todayKey];
+    assert.ok(todayLevel >= 1 && todayLevel <= 3, "Heutiger Tag muss Aktivitätsstufe 1–3 haben");
+    assert.strictEqual(todayExam, 1, "Prüfungstag muss markiert sein");
 
     // Statistik wieder AUS, aber Altdaten behalten → Kalender bleibt sichtbar, Wochenziel pausiert
     sb.localStorage.setItem("lauschebaer_practice_stats_v1", "off");
@@ -152,7 +181,7 @@ module.exports = (t) => {
     assert.strictEqual(legacySnap.overview.statsEnabled, false);
     assert.strictEqual(legacySnap.overview.showCalendar, true);
     assert.strictEqual(legacySnap.overview.weeklyGoal, 0);
-    assert.strictEqual(legacySnap.overview.recentDays.length, 28);
+    assert.strictEqual(Object.keys(legacySnap.overview.days).length, 2);
   });
 
   t.test("Fortschrittshinweise aus: blendet Gerade knifflig und Wochenziel in Tagesrunde aus", { practiceStats: true, tier: "fast" }, (ctx) => {
@@ -324,20 +353,15 @@ module.exports = (t) => {
     const syncSrc = fs.readFileSync(path.join(root, "scripts", "sync-android.sh"), "utf8");
 
     const rendererSrc = fs.readFileSync(path.join(widgetsDir, "WidgetRenderer.java"), "utf8");
-    for (const fn of [
-      "renderContinueWidget(",
-      "renderDailyRoundWidget(",
-      "renderPathWidget(",
-      "renderHomeWidget(",
-      "renderOverviewWidget(",
-      "createTargetPendingIntent(",
-      "createProgressBarBitmap(",
-      "createWeeklyStripBitmap(",
-      "createCalendarGridBitmap(",
-      "handleDateChangeBroadcast("
-    ]) {
+    const painterSrc = fs.readFileSync(path.join(widgetsDir, "WidgetPainter.java"), "utf8");
+    for (const fn of ["buildContinue(", "buildDailyRound(", "buildPath(", "buildHome(", "buildOverview(", "createTargetPendingIntent(", "handleDateChangeBroadcast("]) {
       assert.ok(rendererSrc.includes(fn), `WidgetRenderer.java fehlt ${fn}`);
     }
+    // Hell und Dunkel müssen beide mitreisen, sonst bleibt das Widget nach dem Umschalten des Geräts falsch gefärbt
+    assert.match(rendererSrc, /setColorStateList\([^;]*light\.surfaceCard[^;]*dark\.surfaceCard/);
+    assert.match(rendererSrc, /setIcon\([\s\S]{0,200}paint\(light[\s\S]{0,120}paint\(dark/);
+    // DATE_CHANGED kommt seit Android 8 nicht mehr an, der Tageswechsel braucht den Wecker
+    assert.ok(rendererSrc.includes("scheduleNewDayUpdate(context)"));
 
     const providers = [
       { cls: "LauscherHomeWidgetProvider", xml: "widget_info_home", label: "lauscher_widget_home_label" },
@@ -405,7 +429,7 @@ module.exports = (t) => {
         }
       }
     }
-    assert.ok(xmlFiles.length >= 43, `Erwartet >= 43 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
+    assert.ok(xmlFiles.length >= 40, `Erwartet >= 40 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
 
     for (const f of xmlFiles) {
       assert.ok(f.content.startsWith("<?xml version=\"1.0\" encoding=\"utf-8\"?>"), `${f.sub}/${f.name} fehlt XML-Kopf`);
@@ -427,8 +451,20 @@ module.exports = (t) => {
       }
     }
 
+    // Randlos & saubere Ecken: Form am Wurzelelement, kein Außenabstand und kein Rahmen
+    for (const name of ["widget_card.xml", "widget_home.xml"]) {
+      const rootTag = /<FrameLayout[\s\S]*?>/.exec(xmlFiles.find(f => f.sub === "layout" && f.name === name).content)[0];
+      assert.ok(rootTag.includes('android:id="@android:id/background"'), `${name}: Wurzel ohne @android:id/background`);
+      assert.ok(rootTag.includes('android:clipToOutline="true"'), `${name}: Wurzel ohne clipToOutline`);
+      assert.ok(!/android:padding|android:layout_margin/.test(rootTag), `${name}: Abstand am Rand lässt den Hintergrund durchscheinen`);
+    }
+    const fonts = new Set(fs.readdirSync(path.join(resDir, "font")).map(f => f.replace(/\.ttf$/, "")));
+    for (const m of painterSrc.matchAll(/\bR\.(font|drawable)\.([a-zA-Z0-9_]+)/g)) {
+      assert.ok((m[1] === "font" ? fonts : drawables).has(m[2]), `WidgetPainter.java: unbekanntes R.${m[1]}.${m[2]}`);
+    }
+
     // Alle R.id.*, R.layout.*, R.color.*, R.string.* in WidgetRenderer.java gegen echte XML-Ressourcen prüfen
-    for (const m of rendererSrc.matchAll(/\bR\.(id|layout|color|string)\.([a-zA-Z0-9_]+)/g)) {
+    for (const m of rendererSrc.matchAll(/(?<!android\.)\bR\.(id|layout|color|string)\.([a-zA-Z0-9_]+)/g)) {
       const [, kind, ref] = m;
       if (kind === "id") assert.ok(layoutIds.has(ref), `WidgetRenderer.java: unbekannte R.id.${ref}`);
       if (kind === "layout") assert.ok(layouts.has(ref), `WidgetRenderer.java: unbekanntes R.layout.${ref}`);

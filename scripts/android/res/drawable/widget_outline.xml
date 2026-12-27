@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Unsichtbar, gibt nur die Form vor: Daran schneiden Widget (clipToOutline) und Launcher ihre Ecken ab -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@android:color/transparent" />
-    <stroke android:width="1dp" android:color="#FFFFFFFF" />
-    <corners android:radius="16dp" />
+    <corners android:radius="@dimen/lauscher_widget_radius" />
 </shape>

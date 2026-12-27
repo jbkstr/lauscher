@@ -13,13 +13,13 @@ public class LauscherDailyRoundWidgetProvider extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         if (appWidgetIds == null) return;
         for (int appWidgetId : appWidgetIds) {
-            WidgetRenderer.renderDailyRoundWidget(context, appWidgetManager, appWidgetId);
+            WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherDailyRoundWidgetProvider.class);
         }
     }
 
     @Override
     public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
-        WidgetRenderer.renderDailyRoundWidget(context, appWidgetManager, appWidgetId);
+        WidgetRenderer.renderWidget(context, appWidgetManager, appWidgetId, LauscherDailyRoundWidgetProvider.class);
     }
 
     @Override

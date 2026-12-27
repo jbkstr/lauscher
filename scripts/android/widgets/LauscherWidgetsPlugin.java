@@ -1,6 +1,8 @@
 package de.jbkstr.lauscher;
 
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.os.Build;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -45,6 +47,15 @@ public class LauscherWidgetsPlugin extends Plugin {
             }
         }
         super.handleOnDestroy();
+    }
+
+    /** Hell/Dunkel des Geräts gewechselt: Vor Android 12 kann der Launcher nicht selbst umschalten, also neu zeichnen. */
+    @Override
+    protected void handleOnConfigurationChanged(Configuration newConfig) {
+        super.handleOnConfigurationChanged(newConfig);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            WidgetSnapshotStore.notifyAllWidgetsUpdated(getContext());
+        }
     }
 
     /** Validiert ein Widget-Ziel aus einem Intent, bevor es an die WebView weitergereicht wird. */

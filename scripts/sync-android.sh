@@ -650,8 +650,11 @@ EOF
   fi
 fi
 
-# Widget-Ressourcen (Layouts, XML, Drawables, Strings) ins Android-Projekt übernehmen, falls vorhanden
+# Widget-Ressourcen (Layouts, XML, Drawables, Schriften, Strings) ins Android-Projekt übernehmen, falls vorhanden
 if [ -d "$WIDGETS_RES_DIR" ] && [ -d "$TARGET_DIR/android/app/src/main/res" ]; then
+  # Umbenannte oder gelöschte Widget-Dateien nicht im Android-Projekt zurücklassen (alte Layouts verweisen auf entfernte Farben)
+  ANDROID_RES_DIR="$TARGET_DIR/android/app/src/main/res"
+  rm -f "$ANDROID_RES_DIR"/layout/widget_*.xml "$ANDROID_RES_DIR"/drawable/widget_*.xml "$ANDROID_RES_DIR"/drawable/ic_widget_*.xml "$ANDROID_RES_DIR"/xml/widget_info_*.xml
   for RES_SUB in "$WIDGETS_RES_DIR"/*; do
     [ -d "$RES_SUB" ] || continue
     DEST_SUB="$TARGET_DIR/android/app/src/main/res/$(basename "$RES_SUB")"
