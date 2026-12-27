@@ -29,7 +29,7 @@ const SUITES = {
   },
   "guards-knowledge": {
     title: "Wissens-, Katalog- & Verweis-Integrität",
-    files: [...KNOWLEDGE_FILES, "js/learning-paths.js", "js/knowledge-bridge.js", "js/knowledge-ui.js", "js/catalogs.js"]
+    files: [...KNOWLEDGE_FILES, "js/learning-paths.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/knowledge-ui.js", "js/catalogs.js"]
   },
   "guards-architecture": {
     title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
@@ -111,7 +111,7 @@ const SUITES = {
   },
   "jazz-phrases": {
     title: "Jazzphrasen – Swing-Zeitachse, Vorlagen, Eingabe und Integration",
-    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/jazz-phrases.js", "js/voice-dictation.js", "js/voice-listening.js", "js/notation-melody-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/knowledge-bridge.js", "audio.js"]
+    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/jazz-phrases.js", "js/voice-dictation.js", "js/voice-listening.js", "js/notation-melody-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/knowledge-bridge.js", "js/why-sound.js", "audio.js"]
   },
   "jazz-voicings": {
     title: "Jazz-Voicings, Akkordtöne und Hörvergleich",
@@ -131,7 +131,7 @@ const SUITES = {
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "note-names": {
     title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
@@ -139,7 +139,7 @@ const SUITES = {
   },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
   },
   "exam": {
     title: "Prüfungsmodus",
@@ -234,7 +234,7 @@ const SUITES = {
   },
   "knowledge": {
     title: "Wissen, Artikel & Instrumente",
-    files: [...KNOWLEDGE_FILES, "js/knowledge-ui.js", "js/knowledge-bridge.js"]
+    files: [...KNOWLEDGE_FILES, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "i18n": {
     title: "Sprachpakete & Lazy-Loader",

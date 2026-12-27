@@ -1,4 +1,4 @@
-// Lauscher • Wissen – articles/25-major-mood
+// Lauscher • Wissen – articles/26-major-mood
 "use strict";
 
 registerArticle({

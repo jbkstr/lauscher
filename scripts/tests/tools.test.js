@@ -219,12 +219,30 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
 
-  t.test("„Warum?“-Karten: für jede mögliche falsche Antwort aller Intervall-, Akkord-, Modus- & Kadenz-Aufgaben vollständig (de & en)", { tier: "standard" }, (ctx) => {
+  t.test("„Warum?“-Karten: für jede mögliche falsche Antwort aller Übungen mit „Warum?“ vollständig (de & en), Hörbeispiele spielen", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     ctx.useFakeTimers();
     ctx.dom();
     sb.renderUI = () => {};
     const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const engine = getLex("audioEngine");
+    const played = [];
+    for (const name of ["playStep", "playRhythmSequence", "playProductionTone", "playProductionNoiseEQ", "playSoundstageMix"]) {
+      engine[name] = (...args) => { played.push([name, ...args]); };
+    }
+    engine.registerTimer = (fn) => { fn(); };
+    // Übungen ohne Hörpaar-Karte melden gesuchte und gewählte Antwort selbst
+    const getPairs = (ex) => {
+      if (ex.type === "solfege") return sb.getSolfegeScaleSteps(ex.tonality, ex.scale).map(s => ({ targetKey: ex.targetItem.key, chosenKey: s.key }));
+      if (ex.type === "rhythm-dictation") return ex.rhythmSlots.flatMap((slot, index) => ex.choices.map(c => ({ targetKey: slot.cellKey, chosenKey: c.key ?? c, index })));
+      if (ex.type === "prod-soundstage") {
+        if (ex.level === 3) return [-100, -45, -12, 0, 12, 45, 100].map(pct => ({ targetKey: String(ex.targetItem.pct), chosenKey: String(pct) }));
+        const zones = sb.getSoundstageZonesForLevel(ex.level);
+        const tracks = ex.level === 4 ? ex.targetTracks : [{ zoneKey: ex.targetItem.key }];
+        return tracks.flatMap(t => zones.map(z => ({ targetKey: t.zoneKey, chosenKey: z.key, trackId: t.id })));
+      }
+      return null;
+    };
     const problems = [];
     let cards = 0;
     const kinds = new Set();
@@ -241,21 +259,32 @@ module.exports = (t) => {
             try { sb.generateExercise(); } catch (err) { problems.push(`${mode} L${level}: ${err.message}`); continue; }
             const ex = state.currentExercise;
             const kind = sb.getWhySoundKind(ex);
-            if (!kind || !ex.targetItem || !Array.isArray(ex.choices)) continue;
-            kinds.add(kind);
-            const target = sb.buildWhySoundCard(kind, ex.targetItem.key, ex);
-            for (const choice of ex.choices) {
-              const chosenKey = choice && (choice.key ?? choice);
-              if (chosenKey === ex.targetItem.key) continue;
-              const chosen = sb.buildWhySoundCard(kind, chosenKey, ex);
-              for (const [role, card] of [["gesucht", target], ["gewählt", chosen]]) {
-                const lbl = `${lang} ${mode} L${level} ${role} ${role === "gesucht" ? ex.targetItem.key : chosenKey}`;
+            const pairs = kind && getPairs(ex);
+            if (!kind || !ex.targetItem || (!pairs && !Array.isArray(ex.choices))) continue;
+            for (const choice of pairs || ex.choices) {
+              if (pairs) ex.whySoundPick = choice;
+              else state.wrongAnswerData = { chosen: { key: choice && (choice.key ?? choice) } };
+              const pick = sb.getWhySoundPick(ex);
+              if (!pick) continue;
+              kinds.add(pick.kind);
+              for (const [role, key] of [["gesucht", pick.targetKey], ["gewählt", pick.chosenKey]]) {
+                const lbl = `${lang} ${mode} L${level} ${role} ${key}`;
+                const card = sb.buildWhySoundCard(pick.kind, key, ex);
                 if (!card) { problems.push(`${lbl}: keine Karte`); continue; }
                 if (!String(card.title || "").trim()) problems.push(`${lbl}: ohne Titel`);
                 const html = `<div>${card.title}${card.body}${card.play || ""}</div>`;
                 const markup = checkMarkup(html, lbl);
                 if (markup.length) problems.push(...markup);
-                if (kind === "interval" && !Number.isFinite(card.semitones)) problems.push(`${lbl}: Halbtöne ${card.semitones}`);
+                if (pick.kind === "interval" && !Number.isFinite(card.semitones)) problems.push(`${lbl}: Halbtöne ${card.semitones}`);
+                if (!card.hasExample) continue;
+                if (!/why-sound-count|why-sound-char">[^<]{20}/.test(card.body.replace(/<\/?strong>/g, ""))) problems.push(`${lbl}: ohne Erklärung`);
+                played.length = 0;
+                sb.playWhySoundExample(pick.kind, ex, key);
+                if (!played.length || /NaN|undefined/.test(JSON.stringify(played, (_, v) => Number.isNaN(v) ? "NaN" : v))) problems.push(`${lbl}: Hörbeispiel ${JSON.stringify(played).slice(0, 120)}`);
+              }
+              if (pick.kind !== "interval" && !["chord", "mode", "cadence", "cadence-ending"].includes(pick.kind)) {
+                const diff = sb.getWhySoundDiffText(pick.kind, ex, pick.targetKey, pick.chosenKey);
+                if (!diff || /NaN|undefined|\{/.test(diff)) problems.push(`${lang} ${mode} L${level} ${pick.targetKey}/${pick.chosenKey}: Unterschied „${diff}“`);
               }
               cards++;
             }
@@ -263,9 +292,49 @@ module.exports = (t) => {
         }
       }
     }
-    assert.deepStrictEqual([...kinds].sort(), ["cadence", "cadence-ending", "chord", "interval", "mode"], "alle fünf „Warum?“-Arten erreicht");
+    assert.deepStrictEqual([...kinds].sort(), [
+      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege"
+    ], "alle „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));
+  });
+
+  t.test("„Warum?“-Hörbeispiele: Klang, Lage und Phrasierung wie in der Übung, neue Aufgabe ohne alten Fehler", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.useFakeTimers();
+    ctx.dom();
+    sb.renderUI = () => {};
+    const engine = getLex("audioEngine");
+    const steps = [];
+    engine.playStep = (notes, dur, bass, mode, opts) => { steps.push({ notes: [...notes], dur, mode, opts }); };
+    engine.registerTimer = (fn) => { fn(); };
+
+    // Umkehrung: exakt die Noten der Aufgabe, ohne eigene Lautstärke (sonst entfällt die Phrasierung)
+    state.settings.mode = "chord-inversions";
+    sb.generateExercise();
+    let ex = state.currentExercise;
+    sb.playWhySoundExample("inversion", ex, ex.targetItem.key);
+    assert.equal(JSON.stringify(steps[0].notes), JSON.stringify([...ex.targetItem.notes]));
+    assert.ok(sb.planStepPhrasing(steps[0].mode, steps[0].dur, steps[0].opts || {}), "Akkord ist phrasiert");
+
+    // Solfège: Tonika, danach die Stufe in der gehörten Lage
+    state.settings.mode = "solfege";
+    sb.generateExercise();
+    ex = state.currentExercise;
+    steps.length = 0;
+    sb.playWhySoundExample("solfege", ex, ex.targetItem.key);
+    assert.ok(steps[0].notes.length >= 3 && sb.planStepPhrasing(steps[0].mode, steps[0].dur, steps[0].opts || {}), "Tonika ist phrasiert");
+    assert.equal(steps[1].notes[0], ex.targetItem.noteName);
+    assert.equal(sb.noteToMidi ? sb.noteToMidi(steps[1].notes[0]) : ex.targetItem.playedMidi, ex.targetItem.playedMidi);
+
+    const other = sb.getSolfegeScaleSteps(ex.tonality, ex.scale).find(s => s.key !== ex.targetItem.key && s.syllable !== ex.targetItem.syllable);
+    sb.noteWhySoundPick(ex, { targetKey: ex.targetItem.key, chosenKey: other.key });
+    assert.equal(sb.canShowWhySound(ex), true);
+    sb.clearTransientExerciseWrongMarks();
+    assert.equal(sb.canShowWhySound(ex), false, "Nochmal hören räumt den Fehler weg");
+    sb.noteWhySoundPick(ex, { targetKey: ex.targetItem.key, chosenKey: other.key });
+    sb.generateExercise();
+    assert.equal(sb.canShowWhySound(state.currentExercise), false);
   });
 
   t.test("SVG-Renderer wohlgeformt (keine NaN/undefined, Tags geschlossen): Notensystem & Doppelsystem aller Notenlese-Stufen, Rhythmus, Symbole, Flussdiagramme, Mini-Klaviatur/-Griffbrett, Rhythmus-Rad, Icons, QR",

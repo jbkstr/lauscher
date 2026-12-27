@@ -6,6 +6,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
+
+**Fixed**
+- In the "Why? (with answer)" window, long labels on the button that leads to Knowledge now wrap onto two lines instead of running past its edge, for example in Norwegian, Swedish and Ukrainian. In Ukrainian, the arrow in "Neutral → Boosted" no longer sits on a line of its own, and a sentence about half cadences in Dutch now breaks in the right place.
+
+## 0.64.0-beta (Build 83) – 2026-12-26
+
+**Added**
 - You can now share app settings by QR code or link, for example as a teacher for parents and children. Under Settings, "App & data", "Share settings" lets you put together Explorer Mode, instruments, focus, learning path, daily round, learning aids, note names and the break reminder. Your own app stays as it is. The other person sees what will change, decides, and can undo it. If a parent PIN is active, Lauscher asks for it first. On the very first start, the shared settings replace the questions about profile and starting point.
 - "Paste link" in the settings opens shared settings, homework and learning paths directly in the installed app, because scanned links open in the browser.
 - Norwegian (`no`, Norsk / Bokmål) is now available as the 13th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section.
@@ -13,8 +20,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Swedish (`sv`, Svenska) is now available as the 12th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Note names follow current Swedish teaching (B and B♭, in Knowledge texts B and Bess); the traditional H and B with Swedish forms such as Fiss and Ess can be selected in the settings.
 - Greek (`el`, Ελληνικά) is now available as the 14th app language, including all UI texts, exercises, tools, milestones, quotes, and the complete Knowledge section. Keys are named Ντο μείζονα or Λα ελάσσονα, chord symbols keep their letters (C, Am), and the memory phrases for lines, spaces and strings are written for Greek note names. The app font now includes Greek letters.
 - New article "Piano: from chord sheet to song" under "Knowledge" for everyone who knows the chords but doesn't sound like the song yet. The same four chords grow layer by layer: bass line, open-sounding chords, a groove shared by both hands, early chord changes, fills, verse and chorus, plus four typical song types. Every example has a small keyboard and a beat chart that follow along while you listen.
+- New article "Why Do We Get Earworms?" under "Knowledge" explaining how repetition, musical expectation, and the inner listening loop keep melodies spinning in your head, with listening comparisons for catchy hooks vs. meandering lines and open vs. resolved endings, plus practical tips for ear training and letting stuck tunes go.
 
 **Improved**
+- "Why? (with answer)" now also explains inversions, meters, grooves, rhythm dictation, frequencies, stereo placement and solfège. After a wrong answer, it shows what you heard and what you picked side by side, says in one sentence what to listen for, and plays both with the same sounds as the exercise. In "Type + Position" it also helps when only the position was wrong.
 - Interval exercises and listening examples now balance the two notes using the actual instrument recordings. Sustained notes swell and taper, and the same interval keeps its phrasing when replayed. Chords, arpeggios, scales, cadences and Knowledge examples now use instrument-specific phrasing. Dictations keep their written timing, with softer accents to avoid sudden jumps in volume.
 - Correct answers in the melody and rhythm exercises now ring on as well. A solved melody is played once more in full with a quiet piano accompaniment, and if it ends on an open note it takes one last step home. A solved rhythm returns as a short groove with piano and percussion, using exactly the pattern you recognised or tapped, while the matching tiles light up. This also covers Hear Errors, phrase features, meters, grooves, and Pulse and Echo. The next task waits until the music has faded; tap the stage to move on at once. It follows the "Sound after correct answer" setting and stays out of exams and Listen Only.
 - On the Home screen the raccoon sits on the left edge of the practice card, facing a speech bubble above a curved line of notes. The layout mirrors for right-to-left languages. Short listening and practice tips follow the exercise shown. Tap the raccoon or the circular arrow at the bottom of the bubble for another thought. The app no longer inserts names or schedules recurring reminders about lessons.

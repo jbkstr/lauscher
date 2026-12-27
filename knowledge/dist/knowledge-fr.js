@@ -3134,6 +3134,90 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Article : Le phénomène des 4 accords →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Pourquoi a-t-on un air coincé dans la tête ?","subtitle":"Comment répétition, attente et mémoire musicale font tourner une mélodie en boucle","tag":"Écoute & Mémoire","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Écoute &amp; Mémoire</span>
+        <h2>Une boucle sans fin que ton cerveau construit tout seul</h2>
+        <p class="article-lead">
+          Tu entends au passage quelques mesures d’une chanson – et des heures plus tard, cette même phrase tourne encore dans ta tête. En psychologie de la musique, on appelle cela l’<strong>imagerie musicale involontaire</strong>, et au quotidien un <strong>ver d’oreille</strong>. Si une mélodie s’accroche ainsi, ce n’est pas un défaut : c’est le jeu combiné de la <strong>répétition</strong>, de l’<strong>attente</strong> et de la <strong>mémoire musicale</strong>.
+        </p>
+
+        <h3>1. La répétition : pourquoi ton cerveau aime les motifs</h3>
+        <p>
+          Un air qui reste en tête n’est presque jamais une chanson entière, mais un extrait compact – souvent un refrain ou un court motif de deux à quatre mesures. Ton cerveau saisit facilement ces petits blocs et les rejoue sans effort :
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Un contour court et chantant :</strong> les mélodies accrocheuses avancent surtout par petits degrés faciles à chanter (secondes et tierces). Ton oreille suit la ligne aussi naturellement qu’une phrase parlée.</li>
+          <li><strong>Un seul crochet marquant :</strong> trop lisse devient vite fade, trop heurté reste difficile à retenir. Une mélodie marque l’esprit lorsqu’une ligne calme par degrés conjoints s’accompagne d’<em>un</em> saut expressif ou d’un petit décalage rythmique.</li>
+          <li><strong>La répétition avec un léger détour :</strong> quand le même motif revient aussitôt – un peu déplacé ou avec une note d’arrivée différente –, il paraît familier tout en gardant de l’élan.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Écoute et compare : qu’est-ce qui reste le mieux ?</h4>
+          <p>Les deux exemples partagent la même tonalité et le même tempo. Le premier repose sur un motif répété avec un crochet ascendant net ; le second erre par grands sauts sans répétition :</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Boucle accrocheuse (motif + crochet)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contraste : sans répétition</button>
+          </div>
+        </div>
+
+        <h3>2. L’attente : l’attrait d’une boucle ouverte</h3>
+        <p>
+          Ton cerveau n’écoute jamais la musique de manière passive : il devine sans cesse l’étape suivante. Il anticipe la prochaine pulsation, le prochain degré et surtout la détente harmonique vers la note de repos (la <strong>tonique</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>L’inachevé reste actif :</strong> quand une phrase familière s’arrête sur un degré tendu – comme la dominante ou la note sensible –, ton oreille remarque l’absence de repos. Un peu comme l’<strong>effet Zeigarnik</strong> pour les tâches inachevées, le cerveau garde plus longtemps en mémoire une idée musicale ouverte qu’une phrase bien close.</li>
+          <li><strong>Conçue pour repartir au début :</strong> beaucoup de refrains pop et de boucles de 4 accords ne s’installent jamais durablement sur une tonique finale. Les derniers temps et les notes d’anacrouse relancent directement la première mesure : une boucle prête à tourner sans fin.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Sens l’élan : ouvert ou résolu ?</h4>
+          <p>Écoute d’abord la version ouverte : elle s’arrête sur la note sensible <strong>Si</strong> au-dessus de la dominante, si bien que ton esprit complète presque seul le <strong>Do</strong> manquant. Écoute ensuite la même phrase qui se pose calmement :</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Fin ouverte (pousse vers la suite)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Fin fermée (arrive au repos)</button>
+          </div>
+        </div>
+
+        <h3>3. La mémoire musicale : la boucle d’écoute intérieure</h3>
+        <p>
+          Si tu arrives à entendre un air dans ta tête sans haut-parleur, c’est grâce à la <strong>boucle phonologique</strong> de ta mémoire de travail. C’est le même court bloc-notes mental qui te sert à retenir un numéro de téléphone en le répétant en silence – appliqué ici aux hauteurs, aux timbres et au rythme.
+        </p>
+        <p>
+          Écoute et mouvement y sont liés : chanter silencieusement dans sa tête active aussi les zones motrices de la voix, du souffle et de la pulsation. Une fois qu’une mélodie est bien ancrée dans la mémoire à long terme, elle refait surface dès que ton attention tourne au ralenti – en te brossant les dents, en marchant, sous la douche ou juste avant de dormir.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Déclencheurs courants du quotidien</h5>
+            <p>Un mot isolé tiré des paroles, un rythme proche comme des pas ou un clignotant, un lieu familier ou simplement une routine calme quand ton esprit vagabonde.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ton atout pour la formation de l’oreille</h5>
+            <p>Cette même boucle intérieure rend possible l’<strong>audiation</strong> – entendre intérieurement des intervalles, des degrés et des mélodies. Avoir un air en tête montre déjà une mémoire musicale très éveillée.</p>
+          </div>
+        </div>
+
+        <h3>4. Tirer parti d’un air en tête – et le laisser partir</h3>
+        <p>
+          Au lieu de lutter contre une mélodie tenace, utilise-la comme un petit exercice d’écoute : quel intervalle crée le crochet ? La phrase reste-t-elle suspendue ou retombe-t-elle calmement sur la tonique ? Ce simple passage à une écoute curieuse suffit souvent à dénouer la boucle.
+        </p>
+        <p>
+          Si l’air refuse malgré tout de partir, quatre moyens simples aident souvent :
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>L’écouter jusqu’à une vraie fin :</strong> donne à ton cerveau la résolution qu’il attend. Entendre la chanson se conclure proprement referme souvent l’attente ouverte.</li>
+          <li><strong>Confier une autre tâche à la mémoire de travail :</strong> un petit jeu de mots, lire à voix haute ou un peu de calcul mental occupent la même boucle intérieure et chassent doucement la mélodie.</li>
+          <li><strong>Jouer une courte mélodie bien résolue :</strong> un motif simple qui conclut sur une cadence nette remplace facilement l’extrait coincé.</li>
+          <li><strong>Ne pas forcer pour l’oublier :</strong> essayer à tout prix de ne <em>pas</em> penser à une chanson oblige ton esprit à vérifier sans cesse si elle est encore là – ce qui relance la boucle à chaque fois.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Vers la référence Mélodie →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Article : Magnétisme musical →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Article : Pourquoi mes erreurs reviennent-elles ? →</button>
+        </div>
+      </div>
     `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Pourquoi le majeur sonne-t-il parfois triste ?","subtitle":"Quatre accords, trois versions. Comment le tempo et la mélodie changent-ils l’ambiance ?","tag":"Majeur et émotions","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Expérience d’écoute</span>

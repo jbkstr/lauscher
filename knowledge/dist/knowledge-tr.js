@@ -3134,6 +3134,90 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Makale: 4 akor fenomeni →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Bir melodi neden aklımıza takılır?","subtitle":"Tekrar, beklenti ve müzikal hafızanın bir melodiyi zihinde nasıl döndürdüğü","tag":"Dinleme ve hafıza","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Dinleme ve hafıza</span>
+        <h2>Beyninin kendi kendine kurduğu sonsuz döngü</h2>
+        <p class="article-lead">
+          Yoldan geçerken bir şarkının yalnızca birkaç ölçüsünü duyarsın – saatler sonra bile o satır hâlâ zihninde dönüp durur. Müzik psikolojisinde buna <strong>istemsiz müzikal imgeleme</strong>, günlük dilde ise <strong>dilime dolanan melodi</strong> denir. Bir melodinin bu kadar inatçı kalması bir hata değil; <strong>tekrar</strong>, <strong>beklenti</strong> ve <strong>müzikal hafızanın</strong> birlikte çalışmasının sonucudur.
+        </p>
+
+        <h3>1. Tekrar: Beynin kalıpları neden sever?</h3>
+        <p>
+          Aklına takılan şey neredeyse hiçbir zaman bütün bir şarkı değildir; genellikle iki ila dört ölçülük kısa bir nakarat ya da küçük bir motiftir. Bu boyuttaki parçalar çalışma belleğine kolayca sığar ve zahmetsizce tekrarlanır:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kısa ve söylenmesi kolay hat:</strong> Akılda kalan melodiler çoğunlukla küçük, rahatça mırıldanılabilen adımlarla (ikililer ve üçlülerle) ilerler. Kulağın bu çizgiyi konuşma cümlesi gibi kolayca takip eder.</li>
+          <li><strong>Tek bir çarpıcı kanca:</strong> Fazla düz bir çizgi çabuk sıkar, fazla sıçramalı bir çizgi ise zor hatırlanır. Sakin adım adım giden bir hatta <em>tek</em> belirgin bir sıçrama ya da küçük bir ritmik kayma eklendiğinde melodi hemen iz bırakır.</li>
+          <li><strong>Küçük bir dönüşle tekrar:</strong> Aynı motif hemen ardından biraz kaydırılarak ya da farklı bir hedef seste biterek döndüğünde hem tanıdık hem de canlı duyulur.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Dinle ve karşılaştır: Hangisi daha kolay akılda kalır?</h4>
+          <p>İki örnek de aynı tonda ve aynı tempodadır. İlki tekrarlanan bir motif ve net bir yukarı sıçrama üzerine kuruludur; ikincisi tekrarsız geniş sıçramalarla dolaşır:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Akılda kalan döngü (motif + kanca)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Karşıtlık: tekrarsız çizgi</button>
+          </div>
+        </div>
+
+        <h3>2. Beklenti: Açık kalan döngünün çekimi</h3>
+        <p>
+          Beynin müziği hiçbir zaman yalnızca pasif biçimde dinlemez; sürekli bir adım sonrasını tahmin eder. Sıradaki nabzı, bir sonraki dereceyi ve özellikle kök sese (<strong>toniğe</strong>) doğru armonik çözülmeyi bekler.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Yarım kalan şey daha canlı kalır:</strong> Tanıdık bir cümle gerilimli bir derecede – örneğin dominant ya da yeden seste – durduğunda kulağın eksik kalan durağı hemen hisseder. Yarım bırakılan işlerdeki <strong>Zeigarnik etkisine</strong> benzer biçimde beyin, açık kalan müzikal düşünceleri kapanmış olanlardan daha uzun süre canlı tutar.</li>
+          <li><strong>Başa dönmek için kurulmuştur:</strong> Pek çok pop nakaratı ve 4 akorlu döngü sonda huzurlu bir tonikte durmaz; armonik ve ritmik olarak doğrudan ilk ölçüye geri iter. Bitiş, başlangıcı hazırlar.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Çekimi hisset: Açık mı, çözülmüş mü?</h4>
+          <p>Önce açık sürümü dinle: Dominant üzerindeki yeden ses <strong>Si</strong>’de durur ve zihnin eksik kalan <strong>Do</strong> sesini neredeyse kendiliğinden tamamlar. Ardından aynı cümlenin sakin bitişini dinle:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Açık bitiş (ileri çeker)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Kapalı bitiş (dinlenir)</button>
+          </div>
+        </div>
+
+        <h3>3. Müzikal hafıza: İçsel dinleme döngüsü</h3>
+        <p>
+          Hoparlör olmadan bir melodiyi zihninde duyabilmeni sağlayan şey çalışma belleğindeki <strong>fonolojik döngüdür</strong>. Bir telefon numarasını içinden sessizce tekrar ederek aklında tuttuğun kısa bellek alanı, burada ses yüksekliklerini, tınıyı ve ritmi taşır.
+        </p>
+        <p>
+          Dinleme ve hareket bu döngüde iç içe çalışır: Sadece içinden mırıldanırken bile ses, nefes ve nabızla ilgili motor alanlar harekete geçer. Bir melodi uzun süreli belleğe yerleştikten sonra, dikkatin boş kaldığı anlarda kolayca yüzeye çıkar – diş fırçalarken, yürürken, duşta ya da uykuya dalarken.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Günlük tetikleyiciler</h5>
+            <p>Şarkı sözünden tek bir kelime, adım ya da sinyal sesi gibi benzer bir ritim, tanıdık bir mekân ya da zihnin serbest kaldığı sakin bir rutin.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Kulak eğitimindeki avantajın</h5>
+            <p>Aynı içsel döngü <strong>iç işitme (audiation)</strong> becerisini mümkün kılar: aralıkları, dereceleri ve melodileri zihninde önceden duymak. Melodilerin aklına takılması, müzikal hafızanın şimdiden çok uyanık olduğunu gösterir.</p>
+          </div>
+        </div>
+
+        <h3>4. Takılan melodiyi kullanmak – ve bırakmak</h3>
+        <p>
+          İnatçı bir melodiye kızmak yerine onu kısa bir dinleme alıştırmasına dönüştürebilirsin: Kancayı hangi aralık oluşturuyor? Cümle havada mı kalıyor, yoksa sakin bir biçimde toniğe mi iniyor? Çoğu zaman yalnızca bu meraklı dinleme bile döngüyü çözer.
+        </p>
+        <p>
+          Melodi yine de zihninden gitmiyorsa dört basit yol genellikle işe yarar:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gerçek bir sona kadar dinle:</strong> Beynine aradığı çözülmeyi ver. Şarkının net biçimde bittiğini duymak çoğu zaman açık beklentiyi kapatır.</li>
+          <li><strong>Çalışma belleğine başka iş ver:</strong> Kısa bir kelime bulmacası, sesli okumak ya da basit zihinden hesaplar aynı iç döngüyü kullanır ve melodiyi usulca kenara iter.</li>
+          <li><strong>Kısa ve net biten başka bir melodi çal:</strong> Açık bir kadansla kapanan sade bir motif, takılı kalan parçanın yerini alabilir.</li>
+          <li><strong>Zorla kovmaya çalışma:</strong> Bir şarkıyı <em>düşünmemeye</em> zorlandığında hâlâ orada mı diye sürekli kontrol edersin – ve döngüyü her seferinde yeniden başlatırsın.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Melodi rehberine →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Makale: Müzikal mıknatıs →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Makale: Hatalarım neden geri geliyor? →</button>
+        </div>
+      </div>
     `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Majör bazen neden hüzünlü gelir?","subtitle":"Dört akor, üç yorum. Tempo ve melodi müziğin havasını nasıl değiştirir?","tag":"Majör ve duygular","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Dinleme deneyi</span>

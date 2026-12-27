@@ -2368,6 +2368,22 @@
 #viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool.btn-why-sound {
   white-space: normal;
 }
+/* Mit „Warum?“ daneben bekommt die eigene Wahl jeden freien Pixel, sonst bricht „Marsch“ mitten im Wort */
+#viewExercise.fit-3.fit-4 #feedbackContainer:has(.btn-why-sound:not(.hidden)) .feedback-tools .btn-tool {
+  max-width: 4.3rem;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer:has(.btn-why-sound:not(.hidden)) .feedback-pair-btn {
+  gap: 0.2rem;
+  padding-inline: 0.24rem;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer:has(.btn-why-sound:not(.hidden)) .feedback-pair-btn.is-target {
+  flex: 0 0 auto;
+}
+@media (orientation: landscape) and (max-width: 600px) {
+  #viewExercise.fit-3.fit-4 #feedbackContainer:has(.btn-why-sound:not(.hidden)) .has-ref-twin {
+    display: none;
+  }
+}
 
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
 #viewExercise.fit-overflow {

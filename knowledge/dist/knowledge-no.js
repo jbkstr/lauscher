@@ -3223,6 +3223,90 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikkel: 4-akkordsfenomenet →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"Hvorfor får vi en øreorm?","subtitle":"Hvordan gjentakelse, forventning og musikalsk minne får en melodi til å gå i ring i hodet","tag":"Lytting og hukommelse","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Lytting og hukommelse</span>
+        <h2>En evig løkke som hjernen din bygger selv</h2>
+        <p class="article-lead">
+          Du hører noen få takter av en låt i forbifarten – og timer senere går akkurat den linjen fortsatt i ring i hodet ditt. Innen musikkpsykologi kalles dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen rett og slett en <strong>øreorm</strong>. At en melodi fester seg så godt, er ingen feil i systemet, men samspillet mellom <strong>gjentakelse</strong>, <strong>forventning</strong> og <strong>musikalsk minne</strong>.
+        </p>
+
+        <h3>1. Gjentakelse: hvorfor hjernen elsker mønstre</h3>
+        <p>
+          En øreorm er nesten aldri en hel sang, men et kompakt utdrag – som regel et refreng eller et kort motiv på to til fire takter. Slike små byggeklosser får lett plass i arbeidsminnet og kan spilles av om og om igjen:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kort, sangbar kontur:</strong> typiske øreormer beveger seg mest i små, lette trinn (sekunder og terser). Øret følger linjen like uanstrengt som en talt setning.</li>
+          <li><strong>Én tydelig krok:</strong> blir det for glatt, mister vi interessen; blir det for hoppete, er det vanskelig å huske. En melodi setter seg best når en rolig trinnvis linje har <em>ett</em> tydelig sprang eller en liten rytmisk forskyvning.</li>
+          <li><strong>Gjentakelse med en liten vri:</strong> når det samme motivet kommer tilbake med en gang – litt forskjøvet eller med en ny sluttone –, føles det både kjent og spennende.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Lytt og sammenlign: hva fester seg lettest?</h4>
+          <p>Begge eksemplene bruker samme toneart og samme tempo. Det første bygger på et gjentatt motiv med ett tydelig sprang oppover; det andre vandrer gjennom store sprang uten gjentakelse:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Fengende løkke (motiv + krok)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontrast: uten gjentakelse</button>
+          </div>
+        </div>
+
+        <h3>2. Forventning: dragsuget i en åpen løkke</h3>
+        <p>
+          Hjernen lytter aldri bare passivt til musikk – den gjetter hele tiden ett steg fremover. Den venter på neste pulsslag, neste skalatrinn og ikke minst den harmoniske oppløsningen tilbake til grunntonen (<strong>tonika</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Det ufullstendige blir hengende igjen:</strong> stanser en kjent frase på et spent trinn – som dominant eller ledetone –, savner øret hvilepunktet. I slekt med <strong>Zeigarnik-effekten</strong> for uferdige oppgaver holder hjernen åpne musikalske tanker mer våkne enn de som er ryddig avsluttet.</li>
+          <li><strong>Bygget for å rulle videre:</strong> mange poprefreng og 4-akkordsløkker lander aldri helt til ro på en slutt-tonika, men leder harmonisk og rytmisk rett tilbake til første takt. Slutten forbereder starten – en ferdig evighetsløkke.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Kjenn draget: åpen eller ferdig?</h4>
+          <p>Lytt først til den åpne versjonen: den stopper på ledetonen <strong>H</strong> over dominanten, slik at hodet ditt nesten legger til den manglende <strong>C</strong>-en selv. Lytt deretter til den samme frasen med en rolig avslutning:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Åpen slutt (drar videre)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lukket slutt (kommer til ro)</button>
+          </div>
+        </div>
+
+        <h3>3. Musikalsk minne: den indre lytteløkken</h3>
+        <p>
+          Grunnen til at du kan høre en melodi i hodet uten høyttalere, er den <strong>fonologiske løkken</strong> i arbeidsminnet. Det er den samme korte huskelappen du bruker for å huske et telefonnummer ved å gjenta det inni deg – bare for tonehøyder, klangfarger og rytmer.
+        </p>
+        <p>
+          Her samarbeider lytting og bevegelse tett: selv stille nynning i tankene vekker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt lagret i langtidsminnet, dukker den lett opp når oppmerksomheten går på tomgang – mens du pusser tenner, går tur, dusjer eller skal sove.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Vanlige utløsere i hverdagen</h5>
+            <p>Et enkelt ord fra sangteksten, en lignende rytme som fottrinn eller blinklys, et kjent sted eller rett og slett rolige rutiner uten mye tankearbeid.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Din fordel i hørelæren</h5>
+            <p>Nettopp denne indre lytteløkken gjør <strong>audiasjon</strong> mulig – å høre intervaller, trinn og melodier inni deg. Får du øreormer, har du allerede et veldig våkent musikalsk minne.</p>
+          </div>
+        </div>
+
+        <h3>4. Bruk øreormen – og bli kvitt den igjen</h3>
+        <p>
+          I stedet for å irritere deg over en sta melodi kan du gjøre den til en liten lytteøvelse: hvilket sprang danner kroken? Ender frasen åpent, eller faller den rolig ned til tonika? Ofte er det nok å lytte nysgjerrig for å løse opp løkken.
+        </p>
+        <p>
+          Hvis melodien likevel ikke vil slippe taket, hjelper gjerne fire enkle grep:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hør sangen helt til en ekte slutt:</strong> gi hjernen oppløsningen den venter på. Når låten avsluttes ordentlig, faller ofte den åpne forventningen til ro.</li>
+          <li><strong>Gi arbeidsminnet en annen oppgave:</strong> en kort ordgåte, høytlesning eller litt hoderegning bruker den samme indre løkken og dytter melodien til side.</li>
+          <li><strong>Spill en kort, avrundet melodi:</strong> et enkelt motiv med en tydelig sluttkadens kan overskrive det fastlåste klippet.</li>
+          <li><strong>Ikke tving den bort:</strong> prøver du hardt å <em>ikke</em> tenke på sangen, sjekker du hele tiden om den fortsatt er der – og starter løkken på nytt.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Til melodiguiden →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikkel: Magnetisme i øret →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkel: Hvorfor dukker feilene mine opp igjen? →</button>
+        </div>
+      </div>
     `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"Hvorfor kan dur høres trist ut?","subtitle":"Fire akkorder, tre versjoner. Hva gjør tempo og melodi med stemningen?","tag":"Dur og følelser","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Lytteforsøk</span>

@@ -3134,6 +3134,90 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artículo: El fenómeno de los 4 acordes →</button>
         </div>
       </div>
+    `},{"id":"art-earworms","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><polyline points=\"18.4 2.6 18.4 5.6 15.4 5.6\"/><circle cx=\"10.2\" cy=\"14.8\" r=\"2\"/><path d=\"M12.2 14.8V8.4l3.6 1.2\"/></svg>","badgeClass":"badge-lilac","title":"¿Por qué se nos queda pegada una canción?","subtitle":"Cómo la repetición, la expectativa y la memoria musical mantienen una melodía en bucle","tag":"Escucha y memoria","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Escucha y memoria</span>
+        <h2>Un bucle infinito que tu cerebro construye solo</h2>
+        <p class="article-lead">
+          Escuchas de paso unos pocos compases de una canción y, horas después, esa misma frase sigue girando en tu cabeza. En psicología de la música se llama <strong>imaginería musical involuntaria</strong> y en el día a día hablamos de una <strong>canción pegadiza</strong>. Que una melodía insista así no es un fallo: es el trabajo conjunto de la <strong>repetición</strong>, la <strong>expectativa</strong> y la <strong>memoria musical</strong>.
+        </p>
+
+        <h3>1. Repetición: por qué a tu cerebro le encantan los patrones</h3>
+        <p>
+          Casi nunca se te queda pegada una canción entera, sino un fragmento breve: un estribillo o un motivo de dos a cuatro compases. Bloques así caben cómodamente en la memoria de trabajo y se reproducen sin esfuerzo:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Contorno corto y fácil de cantar:</strong> las melodías pegadizas se mueven sobre todo por grados conjuntos (segundas y terceras). Tu oído sigue la línea con la naturalidad de una frase hablada.</li>
+          <li><strong>Un único gancho llamativo:</strong> lo demasiado plano aburre pronto; lo demasiado anguloso cuesta recordarlo. Una melodía se graba mejor cuando combina una línea tranquila por pasos con <em>un</em> salto claro o un pequeño giro rítmico.</li>
+          <li><strong>Repetición con un ligero cambio:</strong> cuando el mismo motivo vuelve enseguida – un poco desplazado o terminando en otra nota –, resulta familiar al instante sin perder frescura.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Escucha y compara: ¿cuál se queda antes?</h4>
+          <p>Los dos ejemplos tienen la misma tonalidad y el mismo tempo. El primero se apoya en un motivo repetido con un salto ascendente claro; el segundo vaga por saltos amplios sin repetición:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Bucle pegadizo (motivo + gancho)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contraste: sin repetición</button>
+          </div>
+        </div>
+
+        <h3>2. Expectativa: la fuerza de un bucle abierto</h3>
+        <p>
+          Tu cerebro nunca escucha música de forma pasiva: siempre intenta adivinar el siguiente paso. Espera el próximo pulso, el siguiente grado de la escala y, sobre todo, la resolución armónica hacia la nota de reposo (la <strong>tónica</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Lo inacabado sigue activo:</strong> si una frase conocida se detiene en un grado tenso – como la dominante o la sensible –, el oído nota que falta el punto de llegada. De forma parecida al <strong>efecto Zeigarnik</strong> en tareas pendientes, el cerebro mantiene más presentes las ideas musicales abiertas que las cerradas.</li>
+          <li><strong>Pensado para volver al principio:</strong> muchos estribillos pop y bucles de 4 acordes nunca reposan del todo en una tónica final. En lugar de cerrar, el último compás empuja directamente hacia el primero y crea un bucle continuo.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Siente el tirón: ¿abierto o resuelto?</h4>
+          <p>Escucha primero la versión abierta: se detiene en la sensible <strong>Si</strong> sobre la dominante, de modo que tu cabeza casi añade sola el <strong>Do</strong> que falta. Luego escucha la misma frase llegar con calma:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Final abierto (pide continuar)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Final cerrado (llega al reposo)</button>
+          </div>
+        </div>
+
+        <h3>3. Memoria musical: el bucle de escucha interior</h3>
+        <p>
+          Que puedas oír una melodía en tu cabeza sin altavoces se debe al <strong>bucle fonológico</strong> de la memoria de trabajo. Es el mismo cuaderno mental con el que retienes un número de teléfono repitiéndolo en silencio, solo que aquí guarda alturas, timbres y ritmos.
+        </p>
+        <p>
+          Escucha y movimiento van de la mano: incluso cantar en silencio activa zonas motoras de la voz, la respiración y el pulso. Cuando una melodía está bien grabada en la memoria a largo plazo, reaparece justo cuando tu atención queda libre: al lavarte los dientes, pasear, ducharte o antes de dormir.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Detonantes habituales del día a día</h5>
+            <p>Una palabra suelta de la letra, un ritmo parecido como unos pasos o un intermitente, un lugar conocido o simplemente una rutina tranquila con la mente en reposo.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tu ventaja en el entrenamiento auditivo</h5>
+            <p>Ese mismo bucle interior hace posible la <strong>audiación</strong>: oír por dentro intervalos, grados y melodías. Que una canción se te quede pegada demuestra que tu memoria musical ya está muy despierta.</p>
+          </div>
+        </div>
+
+        <h3>4. Aprovechar una melodía pegadiza – y dejarla marchar</h3>
+        <p>
+          En vez de pelearte con una melodía insistente, úsala como un breve ejercicio de escucha: ¿qué salto forma el gancho? ¿La frase queda en el aire o descansa en la tónica? A menudo basta ese cambio hacia una escucha curiosa para deshacer el bucle.
+        </p>
+        <p>
+          Si aun así la canción no se va, suelen funcionar cuatro recursos sencillos:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Escucharla hasta un final real:</strong> dale a tu cerebro la resolución que busca. Oír el cierre completo de la canción suele apagar la expectativa abierta.</li>
+          <li><strong>Dar otra tarea a la memoria de trabajo:</strong> un pequeño pasatiempo de palabras, leer en voz alta o hacer algo de cálculo mental ocupan el mismo bucle interior y desplazan la melodía.</li>
+          <li><strong>Poner otra melodía breve y resuelta:</strong> un motivo sencillo con una cadencia final clara puede sustituir el fragmento atascado.</li>
+          <li><strong>No intentar expulsarla a la fuerza:</strong> obligarte a <em>no</em> pensar en una canción te hace comprobar una y otra vez si sigue ahí, y así vuelves a encenderla.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">A la referencia de melodía →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artículo: Magnetismo musical →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artículo: ¿Por qué vuelven mis errores? →</button>
+        </div>
+      </div>
     `},{"id":"art-major-mood","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-chords",{size:24}):"","badgeClass":"badge-lilac","title":"¿Por qué a veces suena triste el modo mayor?","subtitle":"Cuatro acordes, tres versiones. ¿Cómo influyen el tempo y la melodía en lo que sientes?","tag":"Modo mayor y emociones","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Experimento de escucha</span>

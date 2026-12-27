@@ -71,6 +71,8 @@ function syncExerciseLandscapeDock(view) {
       el => el !== mascot && !el.classList.contains("hidden")
     );
     if (btns.length === 0) return false;
+    // „Warum?“ neben zwei weiteren Knöpfen: Der Platz gehört dem Text, gemessen wäre er nur geschrumpft
+    if (btns.length > 2 && btns.some(el => el.id === "whySoundRefBtn")) return false;
     if (btns.length === 1) return rowW >= 180;
     const gapPx = 6;
     const btnSum = btns.reduce((acc, el) => acc + (el.offsetWidth || 0), 0) + gapPx * (btns.length - 1);
