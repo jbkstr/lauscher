@@ -3538,50 +3538,50 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Al prossimo ascolto</h3>
         <p>Quando senti una lunga salita prima di un ritornello, fai attenzione al basso. Sale con la melodia, resta su una nota o a un certo punto riparte più in basso? Ascolta il passaggio due volte seguendo ogni volta una voce diversa.</p>
         <p>Nell’allenamento sulle frequenze puoi esercitarti a distinguere i registri grave, medio e acuto con singoli suoni sinusoidali.</p>
-      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Perché sento la nota ma non riesco a intonarla?","subtitle":"Tieni a mente una nota e canticchiala senza microfono","tag":"Intonare le note","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you still hear the note when it goes quiet?</h2>
-        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <span class="k-card-tag tag-sage">Prova d’ascolto</span>
+        <h2>Senti ancora la nota quando torna il silenzio?</h2>
+        <p class="article-lead">Scegli una nota che riesci a canticchiare senza sforzo. Lascia che il suono si spenga. Ripeti la nota nella mente e solo allora cantala a bocca chiusa, facendo «mmm». Per questa prova non serve il microfono.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
-          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
-          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Nota grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Nota media</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Nota acuta</button>
         </div>
-        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+        <p>Continua a canticchiare e tocca di nuovo lo stesso pulsante. La tua voce è sopra la nota, sotto o proprio alla stessa altezza? Se hai dubbi, fai scivolare la voce un po’ verso l’alto. Se la distanza aumenta, prova a scendere.</p>
 
         <div class="article-highlight-box">
-          <h3>Is the second note higher or lower?</h3>
-          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <h3>La seconda nota è più acuta o più grave?</h3>
+          <p>Ascolta le due coppie di note e decidi per ciascuna se si sale o si scende. Per ora limitati ad ascoltare. Poi riascolta ogni coppia e canticchia solo la seconda nota.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
-            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Coppia A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Coppia B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Dove arrivano le due coppie di note?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
-              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+              <p>Nella coppia <strong>A</strong> si sale, nella coppia <strong>B</strong> si scende. Entrambe arrivano sulla stessa nota. Continua a canticchiare la seconda nota di A mentre ascolti B. La prima nota di B è più acuta della tua voce. Se hai mantenuto l’altezza, la seconda coincide con la tua voce.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Riascolta la nota di riferimento</button>
             </div>
           </details>
         </div>
 
-        <h3>Why can you hear it before you can sing it?</h3>
-        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
-        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+        <h3>Perché l’orecchio ci riesce prima della voce?</h3>
+        <p>Per dire «più acuta» basta <strong>confrontare</strong> due note. Per cantarne una devi anche <strong>immaginarne</strong> l’altezza nel silenzio. Poi la voce deve <strong>attaccare</strong> proprio a quell’altezza fin dal primo «mmm». Puoi sentire subito che hai iniziato troppo in basso e avere comunque bisogno di un istante per trovare la nota.</p>
+        <p>Riprova. Stavolta comincia a canticchiare mentre la nota risuona ancora. Fermati un attimo e riparti nel silenzio. Quando ti viene facile, aspetta un respiro in più prima di ricominciare.</p>
 
-        <h3>A little sharp or a whole octave up?</h3>
-        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <h3>Un po’ più in alto o un’ottava sopra?</h3>
+        <p>Entrambi gli esempi iniziano con la nota grave di prima. Di quanto dovresti salire con la voce in ciascun caso?</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
-          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Piccola distanza</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Un’ottava</button>
         </div>
-        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
-        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+        <p>Nel primo esempio la seconda nota è più alta di meno di un semitono. Basta una piccola correzione. Nel secondo senti due <strong>Re</strong>. Il Re acuto vibra a velocità doppia. Le due note si fondono così bene che potresti cantare un’ottava sopra senza accorgertene subito.</p>
+        <p>Se il Re grave è troppo basso per te, prendi come riferimento il Re acuto. Ora che la voce è in una zona comoda, ascolta se devi salire o scendere ancora un po’.</p>
 
-        <h3>Coming in on the chorus</h3>
-        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
-        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
+        <h3>Il tuo attacco nel ritornello</h3>
+        <p>Ascolta l’inizio di un ritornello che conosci bene e metti in pausa subito dopo la prima nota. Torna indietro di qualche secondo. Canticchia piano la nota prima che entri la voce. Su che nota arrivi se riprovi cantando subito la prima parola?</p>
+        <p>Se vuoi un riscontro tramite il microfono, prova «<strong>Cantare i gradi</strong>».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

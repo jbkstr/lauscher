@@ -3530,50 +3530,50 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Коли знову слухатимеш музику</h3>
         <p>Коли почуєш довгий підйом перед приспівом, зверни увагу на бас. Він піднімається разом із мелодією, тримає одну ноту чи в якийсь момент знову починає нижче? Послухай уривок двічі й щоразу стеж за іншим голосом.</p>
         <p>У вправі на розпізнавання частот можна вчитися розрізняти низький, середній і високий регістри за окремими синусоїдальними тонами.</p>
-      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Чому я чую ноту, але не влучаю в неї, коли співаю?","subtitle":"Запам’ятай звук і наспівай його без мікрофона","tag":"Як влучити в ноту","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you still hear the note when it goes quiet?</h2>
-        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <span class="k-card-tag tag-sage">Слуховий дослід</span>
+        <h2>Чи чуєш ти ноту, коли навколо вже тихо?</h2>
+        <p class="article-lead">Вибери ноту, яку тобі зручно наспівувати. Дай звуку стихнути. Ще раз подумки відтвори його й лише тоді проспівай на «м-м-м». Для цього досліду мікрофон не потрібен.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
-          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
-          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Низька нота</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Середня нота</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Висока нота</button>
         </div>
-        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+        <p>Продовжуй наспівувати й натисни ту саму кнопку ще раз. Твій голос звучить вище, нижче чи на тій самій висоті? Якщо вагаєшся, плавно поведи голос трохи вгору. Якщо відстань зростає, спробуй опуститися нижче.</p>
 
         <div class="article-highlight-box">
-          <h3>Is the second note higher or lower?</h3>
-          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <h3>Друга нота вища чи нижча?</h3>
+          <p>Послухай обидві пари нот і визнач, куди рухається звук у кожній з них — угору чи вниз. Поки що тільки слухай. Потім увімкни кожну пару ще раз і наспівай лише другу ноту.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
-            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Пара A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Пара B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>На якій ноті закінчується кожна пара?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
-              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+              <p>У парі <strong>A</strong> звук іде вгору, а в парі <strong>B</strong> — униз. Обидві пари закінчуються на тій самій ноті. Продовжуй тягнути другу ноту пари A й увімкни пару B. Перша нота пари B прозвучить вище за твій голос. Якщо ти втримаєш висоту, друга збігатиметься з твоїм голосом.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Порівняй із цільовою нотою</button>
             </div>
           </details>
         </div>
 
-        <h3>Why can you hear it before you can sing it?</h3>
-        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
-        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+        <h3>Чому почути ноту легше, ніж проспівати її?</h3>
+        <p>Щоб сказати «вище», достатньо <strong>порівняти</strong> дві ноти. Щоб повторити ноту голосом, треба ще й <strong>уявити</strong> її висоту в тиші. А тоді голос має <strong>вступити</strong> саме на цій висоті з першого ж «м-м-м». Ти можеш одразу почути, що починаєш занизько, і все одно потребувати трохи часу, щоб влучити в ноту.</p>
+        <p>Спробуй ще раз. Цього разу почни підспівувати, поки нота ще звучить. На мить зупинись і знову вступи в тиші. Коли це вдаватиметься легко, перед наступним вступом зроби ще один вдих.</p>
 
-        <h3>A little sharp or a whole octave up?</h3>
-        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <h3>Трохи зависоко чи на цілу октаву вище?</h3>
+        <p>Обидва приклади починаються з тієї самої низької ноти, що й на початку досліду. На скільки потрібно підняти голос у кожному з них?</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
-          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Мала різниця</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Одна октава</button>
         </div>
-        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
-        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+        <p>У першому прикладі друга нота вища менш ніж на півтон. Досить трохи скоригувати висоту. У другому ти двічі чуєш <strong>Ре</strong>. Високе Ре коливається вдвічі швидше. Ці звуки так добре поєднуються, що можна підспівувати на цілу октаву вище й не одразу це помітити.</p>
+        <p>Якщо низьке Ре для тебе занизьке, спробуй влучити у високе Ре. Тепер у зручному для голосу регістрі прислухайся, чи потрібно ще трохи підняти або опустити голос.</p>
 
-        <h3>Coming in on the chorus</h3>
-        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
-        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
+        <h3>Твій вступ у приспіві</h3>
+        <p>Увімкни початок знайомого приспіву й постав запис на паузу одразу після першої ноти. Повернися на кілька секунд назад. Тихенько наспівай ноту, перш ніж почуєш спів. На яку ноту ти потрапиш, якщо спробуєш ще раз і відразу заспіваєш перше слово?</p>
+        <p>Якщо хочеш отримати відгук за допомогою мікрофона, спробуй вправу «<strong>Влучай у ступені</strong>».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};
 const PHYSICS_OVERTONES_UK = [{"num":1,"note":"C2","ratio":"1× · Основа","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Октава","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Квінта","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2-га окт.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Вел. терц.","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Квінта","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Нат. 7","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3-тя окт.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Вел. сек.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Вел. терц.","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Альп. фа","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Квінта","freq":784.92,"special":false}];

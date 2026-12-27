@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex · `codex/ton-beim-singen` · „Warum höre ich den Ton, treffe ihn aber beim Singen nicht?“ auf DE und EN mit Hörversuchen ohne Mikrofon und Anschluss an „Stufen treffen“. Projekt-, Browser- und A11y-Prüfung sowie nativer Sync erledigt. Offen sind die Entscheidungen zu zwölf weiteren Sprachen und PR.
+- Codex · `codex/ton-beim-singen` · „Warum höre ich den Ton, treffe ihn aber beim Singen nicht?“ mit Hörversuchen ohne Mikrofon und Anschluss an „Stufen treffen“ in allen 14 Sprachen. Projekt-, Layout- und A11y-Prüfung sowie nativer Sync erledigt. PR folgt.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -3566,50 +3566,50 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Την επόμενη φορά που θα ακούσεις μουσική</h3>
         <p>Όταν ακούσεις μια μεγάλη άνοδο πριν από το ρεφρέν, πρόσεξε το μπάσο. Ανεβαίνει μαζί με τη μελωδία, κρατά την ίδια νότα ή κάποια στιγμή ξεκινά πάλι πιο χαμηλά; Άκου το απόσπασμα δύο φορές και ακολούθησε διαφορετική φωνή κάθε φορά.</p>
         <p>Στην εξάσκηση με τις συχνότητες μπορείς να μάθεις να ξεχωρίζεις τη χαμηλή, τη μεσαία και την ψηλή περιοχή ακούγοντας μεμονωμένους ημιτονοειδείς ήχους.</p>
-      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;","subtitle":"Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο","tag":"Πώς να πετύχεις τη νότα","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Can you still hear the note when it goes quiet?</h2>
-        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <span class="k-card-tag tag-sage">Πείραμα ακρόασης</span>
+        <h2>Ακούς ακόμα τη νότα όταν πέφτει σιωπή;</h2>
+        <p class="article-lead">Διάλεξε μια νότα που μπορείς να σιγοτραγουδήσεις άνετα. Άφησε τον ήχο να σβήσει. Άκουσε τη νότα άλλη μια φορά με το μυαλό σου και μετά τραγούδησέ τη με κλειστό στόμα, κάνοντας «μμμ». Για αυτό το πείραμα δεν χρειάζεσαι μικρόφωνο.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
-          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
-          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Χαμηλή νότα</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Μεσαία νότα</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Ψηλή νότα</button>
         </div>
-        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+        <p>Συνέχισε να σιγοτραγουδάς και πάτησε ξανά το ίδιο κουμπί. Είναι η φωνή σου πιο ψηλά, πιο χαμηλά ή ακριβώς στο ίδιο ύψος με τη νότα; Αν έχεις αμφιβολία, ανέβασε απαλά τη φωνή σου λίγο πιο ψηλά. Αν η απόσταση μεγαλώνει, δοκίμασε να κατέβεις.</p>
 
         <div class="article-highlight-box">
-          <h3>Is the second note higher or lower?</h3>
-          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <h3>Η δεύτερη νότα είναι πιο ψηλή ή πιο χαμηλή;</h3>
+          <p>Άκουσε και τα δύο ζευγάρια και αποφάσισε για το καθένα αν οι νότες ανεβαίνουν ή κατεβαίνουν. Προς το παρόν μόνο άκου. Μετά βάλε ξανά κάθε ζευγάρι και σιγοτραγούδησε μόνο τη δεύτερη νότα.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
-            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Ζευγάρι Α</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Ζευγάρι Β</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Πού καταλήγουν τα δύο ζευγάρια;</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
-              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+              <p>Στο ζευγάρι <strong>Α</strong> οι νότες ανεβαίνουν, ενώ στο <strong>Β</strong> κατεβαίνουν. Και τα δύο καταλήγουν στην ίδια νότα. Κράτησε με τη φωνή σου τη δεύτερη νότα του Α ενώ ακούς το Β. Η πρώτη νότα του Β ακούγεται πιο ψηλά από τη φωνή σου. Αν έχεις κρατήσει σταθερό το ύψος, η δεύτερη συμπίπτει με τη φωνή σου.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Σύγκρινε με τη νότα που ψάχνεις</button>
             </div>
           </details>
         </div>
 
-        <h3>Why can you hear it before you can sing it?</h3>
-        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
-        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+        <h3>Γιατί είναι πιο εύκολο να ακούσεις τη νότα παρά να την τραγουδήσεις;</h3>
+        <p>Για να πεις «πιο ψηλά» αρκεί να <strong>συγκρίνεις</strong> δύο νότες. Για να τραγουδήσεις μια νότα που άκουσες, χρειάζεται και να <strong>φανταστείς</strong> το ύψος της μέσα στη σιωπή. Ύστερα η φωνή σου πρέπει να <strong>ξεκινήσει</strong> ακριβώς σε αυτό το ύψος από το πρώτο «μμμ». Μπορεί να ακούς αμέσως ότι ξεκίνησες πολύ χαμηλά και πάλι να χρειάζεσαι λίγο χρόνο για να πετύχεις τη νότα.</p>
+        <p>Δοκίμασε ξανά. Αυτή τη φορά σιγοτραγούδησε όσο ακούγεται ακόμα η νότα. Σταμάτησε για λίγο και ξεκίνα πάλι μέσα στη σιωπή. Όταν αυτό σου φαίνεται εύκολο, περίμενε άλλη μια ανάσα πριν ξεκινήσεις.</p>
 
-        <h3>A little sharp or a whole octave up?</h3>
-        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <h3>Λίγο πιο ψηλά ή μια ολόκληρη οκτάβα πάνω;</h3>
+        <p>Και τα δύο παραδείγματα αρχίζουν με τη χαμηλή νότα που άκουσες στην αρχή. Πόσο θα χρειαζόταν να ανέβεις με τη φωνή σου σε κάθε περίπτωση;</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
-          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Μικρή διαφορά</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Μία οκτάβα</button>
         </div>
-        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
-        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+        <p>Στο πρώτο παράδειγμα η δεύτερη νότα είναι λίγο πιο ψηλή. Η διαφορά είναι μικρότερη από ένα ημιτόνιο. Αρκεί μια μικρή διόρθωση. Στο δεύτερο ακούς δύο φορές τη νότα <strong>Ρε</strong>. Στο ψηλό Ρε η συχνότητα της δόνησης είναι διπλάσια. Οι δύο νότες ταιριάζουν τόσο καλά που μπορεί να τραγουδάς μια ολόκληρη οκτάβα πιο ψηλά χωρίς να το καταλάβεις αμέσως.</p>
+        <p>Αν το χαμηλό Ρε είναι πολύ χαμηλό για σένα, δοκίμασε να πετύχεις το ψηλό Ρε. Τώρα που η φωνή σου κινείται σε άνετη περιοχή, άκου αν χρειάζεται να ανέβεις ή να κατέβεις λίγο ακόμα.</p>
 
-        <h3>Coming in on the chorus</h3>
-        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
-        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
+        <h3>Η είσοδός σου στο ρεφρέν</h3>
+        <p>Βάλε να παίξει η αρχή ενός γνωστού σου ρεφρέν και πάτησε παύση αμέσως μετά την πρώτη νότα. Γύρισε λίγα δευτερόλεπτα πίσω. Σιγοτραγούδησε τη νότα πριν μπει η φωνή. Σε ποια νότα πέφτεις αν δοκιμάσεις ξανά τραγουδώντας κατευθείαν την πρώτη λέξη;</p>
+        <p>Αν θέλεις να ελέγξεις με το μικρόφωνο πόσο κοντά έφτασες στη νότα, δοκίμασε την άσκηση «<strong>Τραγούδησε βαθμίδες</strong>».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};
 const PHYSICS_OVERTONES_EL = [{"num":1,"note":"Ντο2","ratio":"1× · Θεμέλιος","freq":65.41,"special":false},{"num":2,"note":"Ντο3","ratio":"2× · Οκτάβα","freq":130.82,"special":false},{"num":3,"note":"Σολ3","ratio":"3× · Πέμπτη","freq":196.23,"special":false},{"num":4,"note":"Ντο4","ratio":"4× · 2η οκτ.","freq":261.64,"special":false},{"num":5,"note":"Μι4","ratio":"5× · Μεγ. τρίτη","freq":327.05,"special":false},{"num":6,"note":"Σολ4","ratio":"6× · Πέμπτη","freq":392.46,"special":false},{"num":7,"note":"~Σι♭4*","ratio":"7× · Φυσ. 7η","freq":457.87,"special":true},{"num":8,"note":"Ντο5","ratio":"8× · 3η οκτ.","freq":523.28,"special":false},{"num":9,"note":"Ρε5","ratio":"9× · Δευτέρα","freq":588.69,"special":false},{"num":10,"note":"Μι5","ratio":"10× · Μεγ. τρίτη","freq":654.1,"special":false},{"num":11,"note":"~Φα5/Φα♯*","ratio":"11× · Alphorn-Fa","freq":719.51,"special":true},{"num":12,"note":"Σολ5","ratio":"12× · Πέμπτη","freq":784.92,"special":false}];
