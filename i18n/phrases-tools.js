@@ -4272,7 +4272,7 @@ registerColocatedPhrases({
     da: "Accentueret",
     no: "Aksentuert",
     el: "Με τονισμό",
-    fi: "Korostettu"
+    fi: "Aksentti"
   },
   "Stumm geschaltet": {
     fr: "Rendu muet",

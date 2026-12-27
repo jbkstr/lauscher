@@ -10398,7 +10398,7 @@ registerColocatedPhrases({
     da: "Hør bordun",
     no: "Hør strykerflate",
     el: "Άκου το χαλί",
-    fi: "Kuuntele perussävelmatto"
+    fi: "Kuuntele matto"
   },
   "Streicher-Fläche hält den Grundton – gleich folgt das Klavier…": {
     fr: "La nappe de cordes tient la fondamentale – le piano arrive…",
@@ -39267,7 +39267,7 @@ registerColocatedPhrases({
     da: "Ikke {answer}",
     no: "Ikke {answer}",
     el: "Δεν είναι {answer}",
-    fi: "Ei ole {answer}"
+    fi: "{answer} ei ole oikein"
   },
   "Noch nicht: {answer}": {
     fr: "Pas tout à fait : {answer}",
@@ -42883,7 +42883,7 @@ registerColocatedPhrases({
     ar: "أخفض بكثير",
     sv: "Mycket svagare",
     el: "Πολύ πιο χαμηλά",
-    fi: "Paljon hiljaisempi"
+    fi: "Paljon hiljempaa"
   },
   "Hauch leiser": {
     fr: "Un peu plus faible",
@@ -42899,7 +42899,7 @@ registerColocatedPhrases({
     ar: "أخفض قليلًا",
     sv: "Aningen svagare",
     el: "Ελαφρώς πιο χαμηλά",
-    fi: "Hieman hiljaisempi"
+    fi: "Hieman hiljempaa"
   },
   "Viel lauter": {
     fr: "Bien plus fort",
@@ -42915,7 +42915,7 @@ registerColocatedPhrases({
     ar: "أعلى بكثير",
     sv: "Mycket starkare",
     el: "Πολύ πιο δυνατά",
-    fi: "Paljon kovempi"
+    fi: "Paljon kovempaa"
   },
   "Hauch lauter": {
     fr: "Un peu plus fort",
@@ -42931,7 +42931,7 @@ registerColocatedPhrases({
     ar: "أعلى قليلًا",
     sv: "Aningen starkare",
     el: "Ελαφρώς πιο δυνατά",
-    fi: "Hieman kovempi"
+    fi: "Hieman kovempaa"
   },
   "Fader auf Referenz-Balance abgeglichen": {
     fr: "Faders alignés sur la balance de référence",

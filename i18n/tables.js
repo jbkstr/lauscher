@@ -2612,7 +2612,7 @@ registerColocatedTables({
       ar: { label: "القفلة الخادعة", short: "خادعة" },
       sv: { label: "Bedräglig kadens", short: "Bedräglig" },
       el: { label: "Απατηλή πτώση", short: "Απατηλή" },
-      fi: { label: "Harhalopuke", short: "Harha­lopuke" }
+      fi: { label: "Harhalopuke", short: "Harhalopuke" }
     },
     "plagal": {
       en: { label: "Plagal cadence", short: "Plagal" },
