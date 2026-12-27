@@ -1159,7 +1159,7 @@ class AudioEngine {
     this.instrumentReverbMix = { ...STEM_REVERB_BY_CHAR.natural, piano: this.pianoReverbMix };
     this.dronePadGainScale = 0.50;
     this.droneToneGainScale = 1.00;
-    this.masterLevel = 0.67;
+    this.masterLevel = 0.85;
     this.masterMuted = false;
 
     this.stemLevels = { piano: 0.90, guitar: 0, strings: 0, brass: 0, voice: 0, bass: 0 };
@@ -1417,7 +1417,7 @@ class AudioEngine {
     smoothSetAudioParam(this.pianoReverbReturn.gain, target, this.rawCtx, 0.06);
   }
 
-  buildAudioGraphSync(initialMaster = 0.67, initialMuted = false, initialMixer = null) {
+  buildAudioGraphSync(initialMaster = 0.85, initialMuted = false, initialMixer = null) {
     if (this.graphBuilt) return true;
 
     const rawCtx = this.ensurePlaybackContext();
@@ -1444,7 +1444,7 @@ class AudioEngine {
     this.masterLimiter.release.value = 0.18;
     this.masterLimiter.connect(this.limiterTrim);
 
-    this.masterLevel = Number.isFinite(initialMaster) ? initialMaster : 0.67;
+    this.masterLevel = Number.isFinite(initialMaster) ? initialMaster : 0.85;
     this.masterMuted = Boolean(initialMuted);
     this.masterGain = rawCtx.createGain();
     this.masterGain.gain.value = this.masterMuted ? 0 : this.masterLevel * 0.48;
@@ -1612,7 +1612,7 @@ class AudioEngine {
     return true;
   }
 
-  async prepareAudioGraph(initialMaster = 0.67, initialMuted = false, initialMixer = null) {
+  async prepareAudioGraph(initialMaster = 0.85, initialMuted = false, initialMixer = null) {
     if (this.preparePromise) return this.preparePromise;
 
     const levels = initialMixer || {
@@ -1650,11 +1650,11 @@ class AudioEngine {
   /**
    * Startet Audiopuffer-Vorladen direkt beim App-Start ohne auf den ersten Klick zu warten.
    */
-  preload(initialMaster = 0.67, initialMuted = false, initialMixer = null) {
+  preload(initialMaster = 0.85, initialMuted = false, initialMixer = null) {
     return this.prepareAudioGraph(initialMaster, initialMuted, initialMixer).catch(() => false);
   }
 
-  async init(initialMaster = 0.67, initialMuted = false, initialMixer = null) {
+  async init(initialMaster = 0.85, initialMuted = false, initialMixer = null) {
     // 1. User-Geste & iOS-AudioSession synchron vor jedem await erfassen
     const rawCtx = this.unlockAudioSessionSync();
 

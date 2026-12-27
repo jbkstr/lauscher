@@ -114,7 +114,7 @@ class AppState {
     };
 
     this.master = {
-      volume: 0.67,
+      volume: typeof loadMasterVolume === "function" ? loadMasterVolume() : 0.85,
       muted: false
     };
 

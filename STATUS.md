@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- **Standardlautstärke 85 % bei Frischinstallation & Persistenz** (Zweig `default_volume_fresh_install`, Gemini): Standardlautstärke für frische Installationen auf 85 % gesetzt, Master-Lautstärke lokal (und im nativen Speicher-Spiegel) gespeichert, Bestands-Updates ohne gespeicherten Wert behalten 67 %, App-Reset und `legal.js` (DE/EN) angepasst, Logik-Tests ergänzt. Offen: Rückmeldung/PR-Freigabe durch Nutzer und optionaler Native-Sync.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
