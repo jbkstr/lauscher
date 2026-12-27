@@ -18,8 +18,8 @@
 
 ## Gerade in Arbeit
 
-- **Studio-Übungen auf Band-Loops** (Zweig `studio_exercises_soundstage`, Gemini): Alle 5 Etappen umgesetzt (`prod-eq-mix`, `prod-balance` inkl. 2-Spur-Fader, `prod-reverb`, `prod-comp`, Prüfungen `prod_l5`/`prod_l6`, Meilenstein `studio-mix-console`, Ratgeber `07-production.js`, Tests & A11y).
-  - Offen: Hörprobe #4 (`prod-comp` + Prüfungen), Entscheidung zur Batch-Übersetzung der übrigen 12 Sprachen und Nutzer-Freigabe für PR/Merge.
+- **Studio-Übungen auf Band-Loops** (Zweig `studio_exercises_soundstage`, Gemini): Alle 5 Etappen komplett umgesetzt, kalibriert (Hall & 0-dB-LUFS-Kompression) und in allen 14 Sprachen übersetzt (`prod-eq-mix`, `prod-balance`, `prod-reverb`, `prod-comp`, Prüfungen `prod_l5`/`prod_l6`, Meilenstein `studio-mix-console`, Ratgeber `07-production.js`, Tests & A11y).
+  - Offen: abschließende Nutzer-Freigabe für Pull Request und Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
