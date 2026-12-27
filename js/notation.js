@@ -2905,6 +2905,17 @@ function getChoiceItem(exType, choiceKey) {
       label: sub && sub !== short ? `${short} (${sub})` : short
     };
   }
+  if (exType === "prod-comp" && typeof getProdCompChoiceShort === "function") {
+    const lvl = state?.currentExercise?.level || 2;
+    const short = getProdCompChoiceShort(choiceKey, lvl);
+    const sub = typeof getProdCompChoiceSub === "function" ? getProdCompChoiceSub(choiceKey, lvl) : "";
+    return {
+      key: String(choiceKey),
+      symbol: short,
+      short: sub || short,
+      label: sub && sub !== short ? `${short} (${sub})` : short
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }

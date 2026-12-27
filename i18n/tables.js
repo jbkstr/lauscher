@@ -915,6 +915,21 @@ registerColocatedTables({
       sv: "Reverbdjup & rum",
       el: "Βάθος αντήχησης και χώρος"
     },
+    "prod-comp": {
+      en: "Compression & Dynamics",
+      fr: "Compression & dynamique",
+      es: "Compresión y dinámica",
+      it: "Compressione e dinamica",
+      nl: "Compressie & dynamiek",
+      no: "Kompresjon & dynamikk",
+      pl: "Kompresja i dynamika",
+      uk: "Компресія та динаміка",
+      ur: "کمپریشن اور ڈائنامکس",
+      tr: "Kompresyon ve Dinamik",
+      ar: "الضغط والديناميكية",
+      sv: "Komprimering & dynamik",
+      el: "Συμπίεση και δυναμική"
+    },
     "modes-scale": {
       en: "Modes • Scale Recognition",
       fr: "Modes • Reconnaître la gamme",

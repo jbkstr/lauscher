@@ -347,6 +347,13 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => stats.soundstagePerfectMultiDone ? 1 : 0
   },
   {
+    id: "studio-mix-console",
+    group: "music",
+    icon: "sliders",
+    target: 2,
+    getValue: (_stats, levels) => countMasteredModes(levels, ["prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"])
+  },
+  {
     id: "peak-challenge",
     group: "music",
     icon: "mountain",

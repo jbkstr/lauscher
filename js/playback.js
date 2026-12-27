@@ -3604,6 +3604,7 @@ async function playSequence(options = {}) {
 }
 
 function stopPlayback(options = {}) {
+  if (typeof stopStudioCompGrMeterLoop === "function") stopStudioCompGrMeterLoop();
   if (state.currentExercise?.pulseSession) cancelAuralPulse(state.currentExercise);
   _playRequestGen += 1;
   state.isPlaying = false;

@@ -300,6 +300,23 @@
       stroke: CanvasText !important;
     }
 
+    /* Studio-Kompression im Hochkontrast */
+    .studio-comp-svg .st-comp-box,
+    .studio-comp-svg .st-comp-gr-track {
+      fill: Canvas !important;
+      stroke: CanvasText !important;
+    }
+    .studio-comp-svg .st-comp-unity,
+    .studio-comp-svg .st-comp-thresh-line,
+    .studio-comp-svg .st-comp-curve {
+      stroke: CanvasText !important;
+    }
+    .studio-comp-svg .st-comp-dot,
+    .studio-comp-svg .st-comp-gr-fill {
+      fill: Highlight !important;
+      stroke: CanvasText !important;
+    }
+
     /* --- 3. Zustände --- */
     :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,

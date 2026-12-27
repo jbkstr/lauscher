@@ -18,9 +18,8 @@
 
 ## Gerade in Arbeit
 
-- **Studio-Übungen auf Band-Loops** (Zweig `studio_exercises_soundstage`, Gemini): 5-Etappen-Plan (`prod-eq-mix`, `prod-balance` inkl. 2-Spur-Fader, `prod-reverb`, `prod-comp`, eigene Prüfungen; Lernpfad später).
-  - Fertig: Etappe 1–4 (DSP-Engine + `js/studio-shared.js`, `prod-eq-mix`, `prod-balance` inkl. Fader-Abstand-Feinschliff, `prod-reverb` mit Tiefenstaffelung, Raumgröße & 3-Spur-Tiefen-Bühne).
-  - Fehlt: Etappe 5 (`prod-comp`, Prüfungen `prod_l5`/`prod_l6`, Produktions-Guide & Meilenstein, Abschluss-A11y).
+- **Studio-Übungen auf Band-Loops** (Zweig `studio_exercises_soundstage`, Gemini): Alle 5 Etappen umgesetzt (`prod-eq-mix`, `prod-balance` inkl. 2-Spur-Fader, `prod-reverb`, `prod-comp`, Prüfungen `prod_l5`/`prod_l6`, Meilenstein `studio-mix-console`, Ratgeber `07-production.js`, Tests & A11y).
+  - Offen: Hörprobe #4 (`prod-comp` + Prüfungen), Entscheidung zur Batch-Übersetzung der übrigen 12 Sprachen und Nutzer-Freigabe für PR/Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

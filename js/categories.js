@@ -1515,7 +1515,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "aural-pulse": "type-tap",
     "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
   },
-  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders", "prod-reverb": "type-reverb" },
+  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo", "prod-eq-mix": "type-eq", "prod-balance": "type-faders", "prod-reverb": "type-reverb", "prod-comp": "type-comp" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
     "notation-treble": "type-clef-treble", "notation-bass": "type-clef-bass",
@@ -3887,6 +3887,37 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
           <span class="node-sub">${tr("3 Instrumente nach Tiefe staffeln", "Arrange 3 instruments by depth")}</span>
         </button>
       `
+    },
+    {
+      id: "prod-comp",
+      group: tr("Im Band-Mix", "In the Band Mix"),
+      title: tr("Kompression & Dynamik", "Compression & Dynamics"),
+      plainTitle: tr("Kompression & Dynamik", "Compression & Dynamics"),
+      desc: tr("Höre Dynamik ohne Lautheits-Trick: Verdichtung, Stärke, Attack-Zeit und Kompressor-Charakter im Band-Mix", "Hear dynamics without loudness tricks: compression, amount, attack time, and compressor character in the band mix"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false,
+      cardsHtml: `
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="1">
+          <div class="node-circle circle-lilac node-circle-compact">A / B</div>
+          <span class="node-title">${tr("Stufe 1: A oder B?", "Level 1: A or B?")}</span>
+          <span class="node-sub">${tr("Welcher Band-Mix ist komprimiert?", "Which band mix is compressed?")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="2">
+          <div class="node-circle circle-lilac node-circle-compact">Ratio</div>
+          <span class="node-title">${tr("Stufe 2: Stärke", "Level 2: Amount")}</span>
+          <span class="node-sub">${tr("Aus · Deutlich · Stark verdichtet", "Off · Clear · Heavily compressed")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="3">
+          <div class="node-circle circle-lilac node-circle-compact">Attack</div>
+          <span class="node-title">${tr("Stufe 3: Attack-Zeit", "Level 3: Attack Time")}</span>
+          <span class="node-sub">${tr("Schnell (weich) vs. Langsam (knackig)", "Fast (soft) vs. Slow (snappy)")}</span>
+        </button>
+        <button class="subpage-node-btn" data-launch-prod="prod-comp" data-prod-lvl="4">
+          <div class="node-circle circle-lilac node-circle-compact">Style</div>
+          <span class="node-title">${tr("Stufe 4: Charakter", "Level 4: Character")}</span>
+          <span class="node-sub">${tr("Punchy · Weich · Pumpend unterscheiden", "Distinguish Punchy · Smooth · Pumping")}</span>
+        </button>
+      `
     }
   ];
 
@@ -4671,6 +4702,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("production", "prod-eq-mix", "prod-eq-mix", [1, 2, 3, 4]);
   pushLevels("production", "prod-balance", "prod-balance", [1, 2, 3, 4]);
   pushLevels("production", "prod-reverb", "prod-reverb", [1, 2, 3, 4]);
+  pushLevels("production", "prod-comp", "prod-comp", [1, 2, 3, 4]);
 
   return seqs;
 }

@@ -474,6 +474,13 @@ module.exports = (t) => {
         async wrong() { sb.handleProdReverbChoiceAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
+    if (type === "prod-comp") {
+      return {
+        name: `${type}/dynamik`,
+        async correct() { sb.handleProdCompAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleProdCompAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
     if (ex.isTabKeyboard) {
       return {
         name: "tab/klaviatur",

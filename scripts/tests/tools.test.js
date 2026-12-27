@@ -299,7 +299,7 @@ module.exports = (t) => {
       }
     }
     assert.deepStrictEqual([...kinds].sort(), [
-      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-balance", "studio-eq", "studio-reverb"
+      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-balance", "studio-comp", "studio-eq", "studio-reverb"
     ], "alle „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));

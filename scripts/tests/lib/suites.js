@@ -171,7 +171,7 @@ const SUITES = {
   },
   "studio-mix": {
     title: "Studio-Übungen auf Band-Loops (DSP & Kern)",
-    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/soundstage.js", "audio.js"]
+    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js"]
   },
   "intonation": {
     title: "Intonations-Trainer",

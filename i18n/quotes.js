@@ -580,7 +580,7 @@ registerColocatedQuotes({
   },
   "hero.studio-mix": {
     badge: "hero.listen",
-    modes: ["prod-eq-mix", "prod-balance", "prod-reverb"],
+    modes: ["prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"],
     de: "Schalte kurz auf Neutral um. Was verändert sich im Klang der Band?",
     en: "Switch to Neutral for a moment. What changes in the band’s sound?",
     fr: "Passe un instant en Neutre. Qu’est-ce qui change dans le son du groupe ?",

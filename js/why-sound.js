@@ -427,6 +427,48 @@ function buildWhySoundStudioReverbCard(key, ex) {
   };
 }
 
+function getStudioCompWhyText(key, level, ex) {
+  if (Number(level) === 1) {
+    const isTarget = key === ex?.targetItem?.key;
+    return isTarget
+      ? tr("In diesem Mix greift der Kompressor deutlich zu: Kick und Snare werden eingefangen, während leise Shaker und Ausklänge spürbar dichter nach vorn rücken.", "In this mix the compressor clamps down clearly: kick and snare peaks are tamed while quiet shakers and tails step noticeably forward.")
+      : tr("Dieser Mix läuft komplett offen ohne Kompressor: Die Spitzen bleiben frei und spitz, die leisen Stellen zwischen den Schlägen bleiben zurückhaltend.", "This mix runs completely open without compression: peaks stay free and sharp while quiet details between hits stay tucked back.");
+  }
+  switch (key) {
+    case "off":
+      return tr("Ohne Kompression (1:1) bleiben volle Lautstärkespitzen erhalten – Kick und Snare stechen deutlich über den Rest hinaus.", "Without compression (1:1), full volume peaks stay intact — kick and snare stand out sharply above the rest.");
+    case "medium":
+      return tr("Mittlere Kompression (~6\u00A0dB GR) schweißt die Band hörbar zusammen, ohne die Schläge komplett plattzudrücken.", "Clear compression (~6\u00A0dB GR) glues the band together audibly without completely squashing the hits.");
+    case "heavy":
+      return tr("Starke Kompression (~15\u00A0dB GR) bügelt Spitzen fast vollständig glatt und holt leise Ausklänge laut nach vorn.", "Heavy compression (~15\u00A0dB GR) flattens peaks almost completely and brings quiet tails loudly forward.");
+    case "fast":
+      return tr("Schneller Attack (1\u00A0ms) greift sofort auf dem ersten Einschlag zu – die Snare wirkt weicher und runder, der Knack verschwindet.", "Fast attack (1\u00A0ms) grabs the very first hit immediately — the snare feels softer and rounder, losing its sharp snap.");
+    case "slow":
+      return tr("Langsamer Attack (75\u00A0ms) lässt den ersten Einschlag voll durch, bevor der Kompressor den Ausklang bremst – dadurch knallt es deutlich knackiger.", "Slow attack (75\u00A0ms) lets the initial hit punch through untouched before clamping the tail — making it sound noticeably snappier.");
+    case "punchy":
+      return tr("Punchy (70\u00A0ms Attack): Der erste Schlag knallt spitz durch, danach verdichtet der Kompressor den Groove straff.", "Punchy (70\u00A0ms attack): the initial transient snaps through sharply, then the compressor tightens the groove behind it.");
+    case "smooth":
+      return tr("Weich & ruhig (2\u00A0ms Attack, 420\u00A0ms Release): Der Kompressor fängt Spitzen sofort ab und hält den Pegel sanft und gleichmäßig unten.", "Smooth & steady (2\u00A0ms attack, 420\u00A0ms release): the compressor catches peaks immediately and holds the level down evenly without pumping.");
+    case "pumping":
+      return tr("Pumpend (sehr kurzer Release 45\u00A0ms): Nach jedem Kick- oder Snare-Schlag schnellt der Pegel sofort hoch, sodass der ganze Mix hörbar atmet.", "Pumping (very fast 45\u00A0ms release): right after every kick or snare hit, the level rebounds sharply so the whole mix audibly breathes.");
+    default:
+      return tr("Achte auf den Anschlag von Kick und Snare sowie die leisen Stellen zwischen den Schlägen.", "Listen to the kick and snare attacks as well as the quiet spaces between hits.");
+  }
+}
+
+function buildWhySoundStudioCompCard(key, ex) {
+  if (typeof getProdCompChoiceShort !== "function") return null;
+  const lvl = ex?.level || 2;
+  const short = getProdCompChoiceShort(key, lvl);
+  const sub = typeof getProdCompChoiceSub === "function" ? getProdCompChoiceSub(key, lvl) : "";
+  const title = sub && lvl > 1 ? `${short}\u00A0·\u00A0${sub}` : short;
+  return {
+    title: escapeHtml(title),
+    body: renderWhySoundText(getStudioCompWhyText(key, lvl, ex)),
+    hasExample: true
+  };
+}
+
 // ---------- Solfège ----------
 
 function getWhySoundSolfegeStep(key, ex) {
@@ -557,6 +599,23 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
       ? tr("Das Ziel steht weiter hinten im Raum (mehr Hall) als deine Wahl.", "The target sits further back in the room (more reverb) than your pick.")
       : tr("Das Ziel steht weiter vorn (trockener) als deine Wahl.", "The target sits closer up front (drier) than your pick.");
   }
+  if (kind === "studio-comp" && typeof getProdCompPresetForChoice === "function") {
+    const lvl = ex?.level || 2;
+    if (lvl === 1) {
+      return tr("Nur einer der beiden Mixe ist verdichtet – hör auf den dichteren Groove und die vorgeholten leisen Details.", "Only one of the two mixes is compressed — listen for the tighter groove and louder quiet details.");
+    }
+    if (lvl === 3) {
+      return tr("Achte direkt auf den ersten Snare-Anschlag: schneller Attack macht ihn weich, langsamer Attack lässt ihn spitz durchknallen.", "Focus right on the initial snare hit: fast attack softens it, while slow attack lets its sharp snap punch through.");
+    }
+    if (lvl === 4) {
+      return tr("Vergleiche den Snare-Knack und die Pausen zwischen den Schlägen: Punchy knallt, Weich bleibt ruhig, Pumpend atmet hoch.", "Compare snare snap and the gaps between hits: Punchy snaps, Smooth stays steady, Pumping breathes up.");
+    }
+    const tGr = Math.abs(getProdCompPresetForChoice(targetKey, lvl)?.nominalGrDb || 0);
+    const cGr = Math.abs(getProdCompPresetForChoice(chosenKey, lvl)?.nominalGrDb || 0);
+    return tGr > cGr
+      ? tr("Im Ziel greift der Kompressor spürbar stärker zu und macht den Mix dichter als deine Wahl.", "In the target, the compressor clamps down noticeably harder and makes the mix denser than your pick.")
+      : tr("Im Ziel arbeitet der Kompressor offener und lockerer als bei deiner Wahl.", "In the target, the compressor leaves the mix more open and relaxed than your pick.");
+  }
   if (kind === "solfege") {
     const target = getWhySoundSolfegeStep(targetKey, ex);
     const chosen = getWhySoundSolfegeStep(chosenKey, ex);
@@ -645,6 +704,15 @@ function playWhySoundExample(kind, ex, key) {
     audioEngine.playStudioMix(ex.arrangement, {
       ...buildProdReverbMixOptions(ex, { [trackId]: key }),
       soloTrackId: trackId,
+      bypassed: false
+    });
+  } else if (kind === "studio-comp" && ex?.arrangement && typeof buildProdCompMixOptions === "function") {
+    const lvl = ex.level || 2;
+    const preset = lvl === 1
+      ? (key === ex.targetItem?.key ? STUDIO_COMP_PRESETS.ab_comp : STUDIO_COMP_PRESETS.off)
+      : getProdCompPresetForChoice(key, lvl);
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdCompMixOptions(ex, preset),
       bypassed: false
     });
   } else if (kind === "solfege") {

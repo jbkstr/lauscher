@@ -326,6 +326,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "prod-comp": Object.freeze({
+    label: "Kompression & Dynamik", category: "production", kind: "mix",
+    levelSettingKey: "prodCompDifficulty", practiceNodeLevelKey: "prodCompDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "modes-scale": Object.freeze({
     label: "Modi • Tonleitern erkennen", category: "modes", kind: "mix",
     levelSettingKey: "modesScaleDifficulty", practiceNodeLevelKey: "modesScaleDifficulty",
@@ -1713,6 +1719,28 @@ const EXAM_CATEGORY_LEVELS = {
         },
         modes: ["prod-soundstage"],
         apply: { prodSoundstageDifficulty: 2 }
+      },
+      {
+        id: "prod_l5",
+        levelNumber: 5,
+        title: { de: "Stufe 5 • Studio-Mix: EQ & Balance", en: "Level 5 • Studio Mix: EQ & Balance" },
+        desc: {
+          de: "EQ-Boost/Cut und Lautstärke-Balance direkt im Band-Mix hören",
+          en: "Hear EQ boost/cut and volume balance directly inside the band mix"
+        },
+        modes: ["prod-eq-mix", "prod-balance"],
+        apply: { prodEqMixDifficulty: 2, prodBalanceDifficulty: 2 }
+      },
+      {
+        id: "prod_l6",
+        levelNumber: 6,
+        title: { de: "Stufe 6 • Mixing-Praxis: Raum & Dynamik", en: "Level 6 • Mixing Practice: Space & Dynamics" },
+        desc: {
+          de: "Raumgrößen, Hallfahnen und Kompressions-Stärke im Band-Mix erkennen",
+          en: "Recognize room sizes, reverb tails, and compression amount in the band mix"
+        },
+        modes: ["prod-reverb", "prod-comp"],
+        apply: { prodReverbDifficulty: 3, prodCompDifficulty: 2 }
       }
     ]
   },
@@ -2545,7 +2573,7 @@ function migrateUserProfileSchema(raw, options = {}) {
   }
   if (version < 27) {
     if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
-      out.practice = { prodEqMixDifficulty: 1, prodBalanceDifficulty: 1, prodReverbDifficulty: 1, ...out.practice };
+      out.practice = { prodEqMixDifficulty: 1, prodBalanceDifficulty: 1, prodReverbDifficulty: 1, prodCompDifficulty: 1, ...out.practice };
     }
     version = 27;
   }

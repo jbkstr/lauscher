@@ -1708,6 +1708,64 @@
   stroke-width: 1.8;
 }
 
+/* Studio-Band-Übungen: Kompression & Dynamik (Transferkurve & GR-Meter) */
+.studio-comp-svg .st-comp-box {
+  fill: var(--surface-warm);
+  fill: color-mix(in srgb, var(--lilac-soft) 28%, transparent);
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+
+.studio-comp-svg .st-comp-unity {
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.studio-comp-svg .st-comp-thresh-line {
+  stroke: var(--lilac-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.studio-comp-svg .st-comp-curve.is-active {
+  stroke: var(--peach-strong);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.studio-comp-svg .st-comp-curve.is-off {
+  stroke: var(--sage-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.studio-comp-svg .st-comp-dot {
+  fill: var(--peach-strong);
+  stroke: var(--surface-white);
+  stroke-width: 1.8;
+}
+
+.studio-comp-svg .st-comp-gr-track {
+  fill: var(--surface-warm);
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+
+.studio-comp-svg .st-comp-gr-fill {
+  fill: var(--peach-strong);
+}
+
+#viewExercise .studio-comp-ab-bar {
+  margin-bottom: 0.42rem;
+}
+
+#viewExercise.fit-2 .studio-comp-ab-bar,
+#viewExercise.fit-3 .studio-comp-ab-bar {
+  margin-bottom: 0.28rem;
+}
+
 /* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:

@@ -549,6 +549,12 @@ class AppState {
       const lbl = typeof getProdReverbLevelLabel === "function" ? getProdReverbLevelLabel(lvl) : "";
       return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
     }
+    if (this.settings.mode === "prod-comp") {
+      const lvl = this.settings.prodCompDifficulty || 1;
+      const prefix = includeCategory ? tr("Produktion: Kompression & Dynamik", "Production: Compression & Dynamics") : tr("Kompression & Dynamik", "Compression & Dynamics");
+      const lbl = typeof getProdCompLevelLabel === "function" ? getProdCompLevelLabel(lvl) : "";
+      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+    }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Tonleitern", "Modes: Scales") : tr("Tonleitern", "Scales");

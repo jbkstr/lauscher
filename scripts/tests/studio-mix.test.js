@@ -522,4 +522,89 @@ module.exports = (t) => {
       sb.document.getElementById = prevGetById;
     }
   });
+
+  t.test("prod-comp: alle 4 Stufen, A/B-Umschaltung, Kennlinien- & GR-SVG, Warum?, Tutorial und Prüfungs-Replay (prod_l5/prod_l6)", { tier: "fast" }, () => {
+    const appState = getLex("state");
+    const prevMode = appState.settings.mode;
+    const prevLvl = appState.settings.prodCompDifficulty;
+    const prevEx = appState.currentExercise;
+    const prevExam = appState.exam;
+    const prevView = appState.currentView;
+    const prevGetById = sb.document.getElementById;
+
+    try {
+      appState.exam = { active: false };
+      appState.currentView = "exercise";
+      appState.settings.mode = "prod-comp";
+      sb.document.getElementById = () => null;
+
+      for (const lvl of [1, 2, 3, 4]) {
+        appState.setProdLevel("prod-comp", lvl);
+        sb.generateProdCompExercise();
+        const ex = appState.currentExercise;
+        assert.equal(ex.type, "prod-comp");
+        assert.equal(ex.level, lvl);
+        assert.ok(ex.arrangement && ex.arrangement.tracks.length >= 5);
+        assert.ok(ex.choices.includes(ex.targetItem.key), `Ziel ${ex.targetItem.key} in choices (Stufe ${lvl})`);
+
+        if (lvl === 1) {
+          assert.deepStrictEqual([...ex.choices], ["A", "B"]);
+          assert.equal(ex.abListeningSlot, "A");
+          assert.equal(ex.studioBypassed, ex.targetItem.key !== "A");
+          sb.switchProdCompAbSlot(ex, "B");
+          assert.equal(ex.abListeningSlot, "B");
+          assert.equal(ex.studioBypassed, ex.targetItem.key !== "B");
+        }
+        if (lvl === 2) assert.deepStrictEqual([...ex.choices], ["off", "medium", "heavy"]);
+        if (lvl === 3) {
+          assert.deepStrictEqual([...ex.choices], ["off", "fast", "slow"]);
+          assert.ok(getLex("STUDIO_COMP_TRANSIENT_STYLES").includes(ex.styleId), "Stufe 3 nutzt transientenreiche Stile");
+        }
+        if (lvl === 4) assert.deepStrictEqual([...ex.choices], ["punchy", "smooth", "pumping"]);
+
+        const svgBefore = sb.buildProdCompVisualSVG(ex);
+        assert.ok(svgBefore.includes("studio-comp-svg"), `Comp-SVG Stufe ${lvl}`);
+        ex.solved = true;
+        const svgSolved = sb.buildProdCompVisualSVG(ex);
+        assert.ok(svgSolved.includes("studioCompGrBar"));
+        ex.solved = false;
+        assert.equal(sb.getTutorialGroupId(ex), "studio-comp");
+      }
+
+      // Warum-Karte & Prüfungs-Presets prod_l5 / prod_l6
+      appState.setProdLevel("prod-comp", 2);
+      sb.generateProdCompExercise();
+      const ex2 = appState.currentExercise;
+      assert.equal(sb.getWhySoundKind(ex2), "studio-comp");
+      const card = sb.buildWhySoundCard("studio-comp", "heavy", ex2);
+      assert.ok(card && card.hasExample === true && card.title.length > 0);
+
+      const prodPresets = getLex("EXAM_CATEGORY_LEVELS").production.presets;
+      const l5 = prodPresets.find(p => p.id === "prod_l5");
+      const l6 = prodPresets.find(p => p.id === "prod_l6");
+      assert.ok(l5 && l5.modes.includes("prod-eq-mix") && l5.modes.includes("prod-balance"), "prod_l5 vorhanden");
+      assert.ok(l6 && l6.modes.includes("prod-reverb") && l6.modes.includes("prod-comp"), "prod_l6 vorhanden");
+
+      // Exam-Snapshot + Replay für prod-comp
+      const snap = sb.buildExamChoiceSnapshot(ex2, "off", ex2.targetItem.key);
+      assert.equal(snap.type, "prod-comp");
+      const engine = getLex("audioEngine");
+      const origPlay = engine.playStudioMix;
+      const calls = [];
+      engine.playStudioMix = (arr, opts) => { calls.push({ arr, opts }); return 2400; };
+      try {
+        const ms = sb.playSingleExamReviewSnapshot(snap, "target");
+        assert.ok(ms > 0 && calls.length === 1, "Exam-Replay spielt Studio-Mix ab");
+      } finally {
+        engine.playStudioMix = origPlay;
+      }
+    } finally {
+      appState.settings.mode = prevMode;
+      appState.settings.prodCompDifficulty = prevLvl;
+      appState.currentExercise = prevEx;
+      appState.exam = prevExam;
+      appState.currentView = prevView;
+      sb.document.getElementById = prevGetById;
+    }
+  });
 };
