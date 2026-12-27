@@ -3407,59 +3407,59 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>A w następnej piosence?</h3>
         <p>Najpierw wystukuj puls bez liczenia. Posłuchaj, kiedy powtarza się figura basu lub zmienia się akord. Spróbuj tam powiedzieć „raz” i licz dalej przez kilka taktów. Czy za kolejnym razem też pasuje? Jeśli słyszysz tylko równy puls, może pasować kilka sposobów liczenia. Poczekaj, aż dołączy kolejny głos.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Jak rozpoznać tonację ze słuchu?","subtitle":"Zanuć pierwszy stopień gamy i odróżnij dur od moll","tag":"Rozpoznawanie tonacji","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Próba słuchowa</span>
+        <h2>Jak zakończysz melodię?</h2>
+        <p class="article-lead">Flet i fortepian milkną tuż przed końcem. W tej ciszy zanuć dźwięk, na którym utwór mógłby się według ciebie skończyć. Za chwilę poznasz jego nazwę.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Porównaj swój dźwięk</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia bez zakończenia</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Nuć dalej i zagraj kolejno te dźwięki. Który pasuje do twojego? Oktawa wyżej lub niżej też się liczy.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
             <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
             <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Który dźwięk daje poczucie spoczynku?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Flet zatrzymuje się na E. Nadal nucisz E? Spróbuj zejść o cały ton do <strong>D</strong>. Posłuchaj, jak znika napięcie w partii fortepianu. D to <strong>pierwszy stopień</strong> tej tonacji, jej punkt odniesienia.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sprawdź z zakończeniem</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Dur czy moll?</h3>
+        <p>W obu zakończeniach nuć ten sam dźwięk. Flet za każdym razem dochodzi do D. Zwróć uwagę na najwyższy dźwięk fortepianu w ostatnim akordzie.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-moll</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Już na początku słychać Fis. W zakończeniu w <strong>D-dur</strong> ten dźwięk powraca. W drugim zakończeniu tylko Fis obniża się o półton do F. Tercja wielka nad D staje się tercją małą. Ostatni akord zmienia barwę, a ty wciąż nucisz ten sam dźwięk.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Jeszcze raz bez podpowiedzi</h3>
+          <p>Flet zaczyna od E. Na jakim dźwięku chcesz zakończyć melodię? Zanuć go i znajdź na instrumencie. Posłuchaj jeszcze raz pierwszego akordu fortepianu. Jest durowy czy molowy?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Druga melodia</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Pokaż tonację</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Od ostatniego dźwięku fletu, Gis, przejdź o półton w górę do <strong>A</strong>. Fortepian wraca do pierwszego akordu. A, C i E tworzą akord <strong>a-moll</strong>. Żeby uzyskać A-dur, wystarczy podwyższyć C do Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Zanuć A z fletem</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Spróbuj z piosenką</h3>
+        <p>Zatrzymaj nagranie tuż przed końcem jednej z fraz refrenu. Zanuć dźwięk, którym chcesz ją zakończyć. Odszukaj go na fortepianie, klawisz po klawiszu. Nie potrzebujesz słuchu absolutnego. Zbuduj na tym dźwięku trójdźwięk durowy i molowy. Porównaj oba z miejscem, w którym napięcie w refrenie ustępuje.</p>
+        <p>Spróbuj w innym miejscu. Melodia może się też kończyć na tercji lub kwincie akordu tonicznego. Nawet lista wszystkich dźwięków nie zawsze wystarcza. Gamy C-dur i a-moll naturalna mają te same siedem dźwięków. Do którego ciągle chcesz wracać, do C czy do A?</p>
+        <p>Pasują oba? Niektóre zapętlone ciągi akordów pozostawiają tę kwestię otwartą. Jeśli w zwrotce inny dźwięk daje poczucie spoczynku niż w refrenie, być może zmieniła się tonacja.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

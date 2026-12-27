@@ -3395,59 +3395,59 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>А в наступній пісні?</h3>
         <p>Спершу відбивай пульс без лічби. Прислухайся, де повторюється басова фігура чи змінюється акорд. Спробуй сказати там «раз» і порахуй ще кілька тактів. Чи збігається наступного разу? Якщо чути тільки рівномірний пульс, може підійти кілька способів лічби. Зачекай, доки долучиться ще один голос.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Як визначити тональність на слух?","subtitle":"Наспівай тоніку й розрізни мажор і мінор","tag":"Визначення тональності","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Як тобі хочеться завершити мелодію?</h2>
+        <p class="article-lead">Флейта й фортепіано замовкають перед самим кінцем. У тиші наспівай звук, на якому тобі хочеться завершити твір. За мить ти дізнаєшся його назву.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Порівняй свій звук</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Мелодія без закінчення</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Продовжуй наспівувати й зіграй ці ноти по черзі. Яка збігається з твоєю? На октаву вище чи нижче теж підходить.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ До</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ре</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Мі</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Який звук дає відчуття спокою?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Флейта зупиняється на Мі. Ти й далі співаєш Мі? Спробуй спуститися на цілий тон до <strong>Ре</strong>. Послухай, як зникає напруження в партії фортепіано. Ре тут є <strong>тонікою</strong>, головним звуком тональності.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Перевірити із закінченням</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Мажор чи мінор?</h3>
+        <p>В обох варіантах наспівуй ту саму тоніку. Флейта щоразу завершує мелодію на Ре. Прислухайся до найвищого звука фортепіано в останньому акорді.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ре мажор</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ре мінор</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>На початку вже звучить Фа♯. У закінченні в <strong>Ре мажорі</strong> цей звук повертається. У другому варіанті лише Фа♯ опускається на півтон до Фа. Велика терція від Ре стає малою. Барва останнього акорду змінюється, а ти наспівуєш той самий звук.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Ще раз без підказок</h3>
+          <p>Флейта починає з Мі. На якій ноті хочеться закінчити? Наспівай її та знайди на інструменті. Ще раз послухай перший акорд фортепіано. Він мажорний чи мінорний?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Друга мелодія</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Показати тональність</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Від останньої ноти флейти Соль♯ піднімися на півтон до <strong>Ля</strong>. Фортепіано повертається до першого акорду. Ля, До й Мі утворюють тризвук <strong>Ля мінор</strong>. Щоб отримати Ля мажор, треба підвищити До до До♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Наспівуй Ля разом із флейтою</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Спробуй на прикладі пісні</h3>
+        <p>Зупини запис перед кінцем одного з рядків приспіву. Наспівай звук, яким хочеш завершити рядок. Знайди його на фортепіано, перебираючи клавішу за клавішею. Абсолютний слух для цього не потрібен. Побудуй від цього звука мажорний і мінорний тризвуки. Порівняй їх із тим місцем приспіву, де спадає напруження.</p>
+        <p>Спробуй в іншому місці. Мелодія може закінчитися й на терції або квінті тонічного тризвуку. Навіть усі ноти разом не завжди дають відповідь. До мажор і натуральний Ля мінор мають ті самі сім звуків. До якого з них постійно хочеться повертатися, до До чи до Ля?</p>
+        <p>Підходять обидва? Деякі послідовності акордів, що повторюються по колу, залишають це питання відкритим. А якщо в куплеті відчуття спокою дає інший звук, ніж у приспіві, можливо, змінилася тональність.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};
 const PHYSICS_OVERTONES_UK = [{"num":1,"note":"C2","ratio":"1× · Основа","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Октава","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Квінта","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2-га окт.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Вел. терц.","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Квінта","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Нат. 7","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3-тя окт.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Вел. сек.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Вел. терц.","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Альп. фа","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Квінта","freq":784.92,"special":false}];

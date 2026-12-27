@@ -3492,59 +3492,59 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>En bij je volgende liedje?</h3>
         <p>Tik eerst mee zonder te tellen. Luister waar een baspatroon opnieuw begint of een akkoord wisselt. Probeer daar je één te zetten en tel een paar maten door. Klopt het de volgende ronde nog? Hoor je alleen een regelmatige puls, dan kunnen meerdere tellingen passen. Wacht tot er een andere partij bijkomt.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Hoe vind je de toonsoort op het gehoor?","subtitle":"Neurie de grondtoon en hoor het verschil tussen majeur en mineur","tag":"De toonsoort vinden","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Hoe zou jij de melodie afmaken?</h2>
+        <p class="article-lead">De fluit en de piano stoppen vlak voor het einde. Neurie in de stilte de toon waarop je het stuk zou laten eindigen. Straks kun je die toon een naam geven.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Vergelijk je toon</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodie zonder slot</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Blijf neuriën en speel deze tonen één voor één. Welke komt overeen met die van jou? Een octaaf hoger of lager telt ook.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
             <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
             <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Welke toon geeft rust?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>De fluit stopt op de E. Heb je die E aangehouden? Probeer eens een hele toon te zakken naar de <strong>D</strong>. Luister hoe de spanning in de pianopartij verdwijnt. De D is hier de <strong>grondtoon</strong> van de toonsoort.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Controleer met het slot</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Majeur of mineur?</h3>
+        <p>Neurie bij beide versies dezelfde grondtoon. De fluit eindigt beide keren op de D. Let op de hoogste pianotoon in het slotakkoord.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D majeur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D mineur</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Meteen aan het begin hoor je een Fis. In het slot in <strong>D majeur</strong> komt die terug. In het tweede slot zakt alleen de Fis een halve toon naar de F. De grote terts boven de D wordt een kleine terts. Het slotakkoord verandert van kleur terwijl jij dezelfde toon blijft neuriën.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Nu zonder hints</h3>
+          <p>De fluit begint op de E. Waar wil je uitkomen? Neurie je slottoon en zoek hem op een instrument. Luister nog eens naar het eerste pianoakkoord. Klinkt het als majeur of mineur?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Tweede melodie</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Bekijk de toonsoort</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Ga vanaf de laatste fluittoon, de Gis, een halve toon omhoog naar de <strong>A</strong>. De piano keert terug naar het eerste akkoord. A, C en E vormen samen <strong>A mineur</strong>. Voor A majeur zou je de C moeten verhogen naar Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Neurie de A mee</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Probeer het met een liedje</h3>
+        <p>Pauzeer vlak voor het einde van een regel van het refrein. Neurie de toon waarop jij die regel zou afsluiten. Zoek hem toets voor toets op een piano. Daar heb je geen absoluut gehoor voor nodig. Speel op die grondtoon een majeur- en een mineurdrieklank en vergelijk ze met het punt waar het refrein tot rust komt.</p>
+        <p>Probeer het op een andere plek. Een melodie kan ook eindigen op de terts of de kwint. Zelfs als je alle tonen kent, kun je nog twijfelen. C majeur en natuurlijk A mineur hebben dezelfde zeven tonen. Waar wil je steeds naar terug, naar de C of naar de A?</p>
+        <p>Kan het allebei? Sommige akkoorden die zich steeds herhalen laten dat in het midden. En als je in het couplet op een andere toon tot rust komt dan in het refrein, kan de toonsoort veranderd zijn.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

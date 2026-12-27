@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/tonart-heraushoeren` · „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen auf Deutsch und Englisch umgesetzt. Weitere Sprachen nach Rücksprache.
+- `codex/tonart-heraushoeren` · „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen in allen 14 Sprachen umgesetzt. Pull Request und Merge offen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -3389,59 +3389,59 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>اگلی بار گانا سنتے ہوئے</h3>
         <p>پہلے گنتی کے بغیر پاؤں سے تال دیجیے۔ سنیے کہ بیس کا انداز کہاں دہرایا جاتا ہے یا کورڈ کہاں بدلتا ہے۔ وہاں «ایک» کہہ کر چند بار تک گنتی جاری رکھیے۔ کیا اگلی بار بھی گنتی میل کھاتی ہے؟ اگر صرف باقاعدہ نبض سنائی دے تو گنتی کے کئی طریقے مناسب ہو سکتے ہیں۔ کسی اور آواز کے شامل ہونے کا انتظار کیجیے۔</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"سن کر کلید کیسے پہچانیں؟","subtitle":"بنیادی سُر گنگنائیں اور میجر اور مائنر میں فرق سنیں","tag":"کلید کی پہچان","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>آپ دھن کیسے ختم کریں گے؟</h2>
+        <p class="article-lead">بانسری اور پیانو اختتام سے ذرا پہلے رک جاتے ہیں۔ اس خاموشی میں وہ سُر گنگنائیں جس پر آپ دھن ختم کرنا چاہیں گے۔ تھوڑی دیر میں آپ اس کا نام بھی جان لیں گے۔</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>اپنے سُر سے ملائیں</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ آخری سُر کے بغیر دھن</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>گنگناتے رہیں اور یہ سُر ایک ایک کر کے بجائیں۔ کون سا سُر آپ کے سُر سے ملتا ہے؟ اگر آپ ایک آکٹیو اوپر یا نیچے گا رہے ہیں تو بھی ٹھیک ہے۔</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ ⁦C⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ ⁦D⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ ⁦E⁩</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>کس سُر پر ٹھہراؤ محسوس ہوتا ہے؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>بانسری ⁦E⁩ پر رک جاتی ہے۔ کیا آپ بھی ⁦E⁩ گنگناتے رہے؟ اب ایک پورا سُر نیچے آ کر <strong>⁦D⁩</strong> پر ٹھہرنے کی کوشش کریں۔ سنیں کہ پیانو کی آواز میں تناؤ کیسے ختم ہوتا ہے۔ یہاں ⁦D⁩ اس کلید کا <strong>بنیادی سُر</strong> ہے جسے ٹانک کہتے ہیں۔</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ اختتام سن کر جانچیں</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>میجر یا مائنر؟</h3>
+        <p>دونوں اختتام کے ساتھ ایک ہی بنیادی سُر گنگنائیں۔ بانسری دونوں بار ⁦D⁩ پر آ کر رکتی ہے۔ آخری کورڈ میں پیانو کے سب سے اونچے سُر پر دھیان دیں۔</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ ⁦D⁩ میجر</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ ⁦D⁩ مائنر</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>شروع ہی میں آپ کو ⁦F♯⁩ سنائی دیتا ہے۔ <strong>⁦D⁩ میجر</strong> پر اختتام میں یہی سُر واپس آتا ہے۔ دوسرے اختتام میں صرف ⁦F♯⁩ ایک سیمی ٹون نیچے آ کر ⁦F⁩ بن جاتا ہے۔ یوں ⁦D⁩ سے اوپر کا میجر تھرڈ مائنر تھرڈ بن جاتا ہے۔ آخری کورڈ کا رنگ بدل جاتا ہے جبکہ آپ وہی سُر گنگناتے رہتے ہیں۔</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>اب بغیر اشارے کے آزمائیں</h3>
+          <p>بانسری ⁦E⁩ سے شروع ہوتی ہے۔ آپ کس سُر پر رکنا چاہیں گے؟ وہ سُر گنگنائیں اور کسی ساز پر تلاش کریں۔ پیانو کا پہلا کورڈ دوبارہ سنیں۔ یہ میجر لگتا ہے یا مائنر؟</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ دوسری دھن</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>کلید دیکھیں</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>بانسری کے آخری سُر ⁦G♯⁩ سے ایک سیمی ٹون اوپر <strong>⁦A⁩</strong> پر جائیں۔ پیانو پہلے کورڈ پر واپس آتا ہے۔ ⁦A⁩، ⁦C⁩ اور ⁦E⁩ مل کر <strong>⁦A⁩ مائنر</strong> بناتے ہیں۔ ⁦A⁩ میجر کے لیے ⁦C⁩ کو بڑھا کر ⁦C♯⁩ کرنا ہو گا۔</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ ساتھ ساتھ ⁦A⁩ گنگنائیں</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>کسی گانے پر آزمائیں</h3>
+        <p>کورس کی کسی سطر کے اختتام سے ذرا پہلے گانا روک دیں۔ وہ سُر گنگنائیں جس پر آپ سطر ختم کرنا چاہیں گے۔ پیانو کی ایک ایک کنجی بجا کر وہ سُر تلاش کریں۔ اس کے لیے مطلق سماعت کی ضرورت نہیں۔ اسی بنیادی سُر پر ایک میجر اور ایک مائنر ٹرائڈ بجائیں۔ دونوں کا الگ الگ موازنہ اس جگہ سے کریں جہاں کورس کی دھن میں ٹھہراؤ آتا ہے۔</p>
+        <p>گانے میں کسی اور جگہ بھی آزمائیں۔ دھن تیسرے یا پانچویں درجے پر بھی ختم ہو سکتی ہے۔ کبھی سب سُر معلوم ہوں تب بھی فیصلہ مشکل ہوتا ہے۔ ⁦C⁩ میجر اور ⁦A⁩ نیچرل مائنر کے ساتوں سُر ایک ہی ہیں۔ آپ بار بار کس سُر پر لوٹنا چاہتے ہیں، ⁦C⁩ یا ⁦A⁩؟</p>
+        <p>کیا دونوں ٹھیک لگتے ہیں؟ کورڈز کی کچھ ترتیبیں بار بار دہرائی جائیں تو بھی جواب واضح نہیں ہوتا۔ اگر انترے اور کورس میں الگ الگ سُروں پر ٹھہراؤ محسوس ہو تو ممکن ہے کہ کلید بدل گئی ہو۔</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];

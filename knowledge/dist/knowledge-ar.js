@@ -3457,59 +3457,59 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>وماذا عن أغنيتك التالية؟</h3>
         <p>واكب الإيقاع أولًا من دون عدّ. أصغِ إلى اللحظة التي تتكرّر فيها جملة الباص أو يتغيّر فيها التآلف. جرّب أن تقول «واحد» هناك وواصل العدّ لبضع موازير. هل ينسجم العدّ مع التكرار التالي؟ إذا لم تسمع سوى نبض منتظم فقد تناسبه عدّة طرق للعدّ. انتظر حتى ينضمّ صوت آخر.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"كيف تحدّد المقام بالسمع؟","subtitle":"دندن درجة القرار وميّز بين السلّم الكبير والصغير","tag":"تحديد المقام","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>كيف تنهي اللحن؟</h2>
+        <p class="article-lead">يتوقف الفلوت والبيانو قبل النهاية بقليل. دندن في الصمت النغمة التي تحب أن تنتهي بها المقطوعة. ستعرف اسمها بعد قليل.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>قارن نغمتك</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ اللحن من دون خاتمة</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>واصل الدندنة واعزف هذه النغمات واحدة تلو الأخرى. أيّها يطابق نغمتك؟ لا بأس إن كنت تغنّي أعلى أو أخفض بأوكتاف.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ ⁦C⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ ⁦D⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ ⁦E⁩</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>عند أي نغمة تشعر بالاستقرار؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>يتوقف الفلوت عند ⁦E⁩. هل واصلت دندنة ⁦E⁩؟ جرّب أن تهبط بُعدًا كاملًا إلى <strong>⁦D⁩</strong>. استمع كيف يزول التوتر في عزف البيانو. هنا تكون ⁦D⁩ هي <strong>درجة القرار</strong> التي يدور حولها اللحن.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ تحقّق بسماع الخاتمة</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>سلّم كبير أم صغير؟</h3>
+        <p>دندن درجة القرار نفسها مع الخاتمتين. يصل الفلوت إلى ⁦D⁩ في المرتين. ركّز على أحدّ نغمة يعزفها البيانو في التآلف الأخير.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ ⁦D⁩ الكبير</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ ⁦D⁩ الصغير</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>تسمع ⁦F♯⁩ منذ البداية وتعود هذه النغمة في خاتمة <strong>⁦D⁩ الكبير</strong>. في الخاتمة الثانية تهبط ⁦F♯⁩ وحدها نصف بُعد لتصبح ⁦F⁩. هكذا تتحول الثالثة الكبيرة فوق ⁦D⁩ إلى ثالثة صغيرة. يتغيّر لون التآلف الأخير وأنت تدندن النغمة نفسها.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>جرّب مرة أخرى من دون تلميحات</h3>
+          <p>يبدأ الفلوت بنغمة ⁦E⁩. إلى أي نغمة تريد أن تصل؟ دندن نغمة الختام وابحث عنها على آلة موسيقية. استمع مجددًا إلى أول تآلف يعزفه البيانو. هل يبدو لك كبيرًا أم صغيرًا؟</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ اللحن الثاني</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>اكشف المقام</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>من آخر نغمة سمعتها على الفلوت، وهي ⁦G♯⁩، اصعد نصف بُعد إلى <strong>⁦A⁩</strong>. يعود البيانو إلى التآلف الأول. تكوّن النغمات ⁦A⁩ و⁦C⁩ و⁦E⁩ تآلف <strong>⁦A⁩ الصغير</strong>. للحصول على تآلف ⁦A⁩ الكبير ارفع ⁦C⁩ إلى ⁦C♯⁩.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ دندن نغمة ⁦A⁩ مع الفلوت</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>جرّب مع أغنية</h3>
+        <p>أوقف الأغنية قبل نهاية إحدى جمل اللازمة بقليل. دندن النغمة التي تودّ أن تختم بها الجملة. ابحث عنها على البيانو مفتاحًا تلو الآخر. لا تحتاج إلى سمع مطلق لهذا. اعزف على هذه النغمة تآلفًا ثلاثيًا كبيرًا وآخر صغيرًا وقارن كلًّا منهما بالموضع الذي يستقر فيه لحن اللازمة.</p>
+        <p>جرّب في موضع آخر. قد ينتهي اللحن على الدرجة الثالثة أو الخامسة أيضًا. حتى لو عرفت جميع النغمات فقد يبقى لديك بعض الشك. يشترك سلّم ⁦C⁩ الكبير وسلّم ⁦A⁩ الصغير الطبيعي في النغمات السبع نفسها. إلى أيّهما تميل إلى العودة كل مرة، ⁦C⁩ أم ⁦A⁩؟</p>
+        <p>هل يبدو الخياران ممكنين؟ بعض تتابعات التآلفات المتكرّرة تترك السؤال مفتوحًا. وإذا شعرت بالاستقرار عند نغمة مختلفة في المقطع عمّا في اللازمة، فربما تغيّر المقام.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];

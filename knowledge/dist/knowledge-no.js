@@ -3492,59 +3492,59 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Hva med neste sang?</h3>
         <p>Følg pulsen med foten uten å telle først. Lytt etter når et bassmønster begynner på nytt eller en akkord skifter. Prøv å legge eneren der og tell videre i noen takter. Passer det neste gang også? Hvis du bare hører en jevn puls, kan flere måter å telle på passe. Vent til en ny stemme kommer inn.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Hvordan finner du tonearten på gehør?","subtitle":"Nynn grunntonen og hør forskjell på dur og moll","tag":"Finn tonearten","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hvordan ville du avsluttet melodien?</h2>
+        <p class="article-lead">Fløyta og pianoet stopper like før slutten. Nynn den tonen du synes stykket kan slutte på. Snart kan du sette navn på den.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Sammenlign tonen din</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi uten slutt</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Fortsett å nynne og spill én tone om gangen. Hvilken stemmer med din? En oktav høyere eller lavere teller også.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
             <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
             <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Hvilken tone gir ro?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Fløyta stopper på E. Nynnet du videre på E? Prøv å gå en heltone ned til <strong>D</strong>. Hør hvordan spenningen i pianostemmen løser seg opp. D er <strong>grunntonen</strong> i denne tonearten.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sjekk med slutten</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Dur eller moll?</h3>
+        <p>Nynn den samme grunntonen til begge avslutningene. Fløyta lander på D begge gangene. Lytt etter den høyeste pianotonen i den siste akkorden.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D-moll</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Du hører Fiss helt i starten. I avslutningen i <strong>D-dur</strong> kommer den tilbake. I den andre avslutningen går bare Fiss en halvtone ned til F. Den store tersen over D blir en liten ters. Sluttakkorden skifter farge mens du nynner den samme tonen.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Prøv igjen uten hint</h3>
+          <p>Fløyta begynner på E. Hvor vil du lande? Nynn slutttonen din og finn den på et instrument. Lytt til den første pianoakkorden igjen. Høres den ut som dur eller moll?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andre melodi</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Vis tonearten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Fra Giss, den siste tonen i fløyta, går du en halvtone opp til <strong>A</strong>. Pianoet vender tilbake til den første akkorden. A, C og E gir <strong>A-moll</strong>. For å få A-dur må du heve C til Ciss.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Nynn med på A</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Prøv med en sang</h3>
+        <p>Sett sangen på pause like før slutten av en linje i refrenget. Nynn tonen du ville avsluttet linjen på. Finn den på pianoet, tangent for tangent. Du trenger ikke absolutt gehør. Spill en durtreklang og en molltreklang med denne grunntonen. Sammenlign dem med stedet der refrenget faller til ro.</p>
+        <p>Prøv et annet sted i sangen. En melodi kan også slutte på tersen eller kvinten. Selv om du kjenner alle tonene, kan du fortsatt være i tvil. C-dur og naturlig A-moll har de samme sju tonene. Hvilken tone vil du stadig tilbake til, C eller A?</p>
+        <p>Passer begge? Noen akkordrekker som går i sløyfe, gir ikke noe klart svar. Og hvis du finner ro på en annen tone i verset enn i refrenget, kan tonearten ha skiftet.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

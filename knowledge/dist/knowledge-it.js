@@ -3403,59 +3403,59 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>E nella prossima canzone?</h3>
         <p>Prima batti il piede senza contare. Ascolta quando ricomincia una figura del basso o cambia un accordo. Prova a mettere lì il tuo uno e continua a contare per qualche battuta. Funziona anche al giro successivo? Se senti solo una pulsazione regolare, possono funzionare più modi di contare. Aspetta che entri un’altra voce.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Come riconoscere la tonalità a orecchio?","subtitle":"Canticchia la tonica e distingui il maggiore dal minore","tag":"Riconoscere la tonalità","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Prova d’ascolto</span>
+        <h2>Come finiresti la melodia?</h2>
+        <p class="article-lead">Flauto e pianoforte si fermano poco prima della fine. Nel silenzio canticchia la nota su cui concluderesti il brano. Tra poco potrai darle un nome.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Confronta la tua nota</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia senza finale</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Continua a canticchiare e suona queste note una alla volta. Quale coincide con la tua? Va bene anche un’ottava sopra o sotto.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Re</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Quale nota dà un senso di riposo?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Il flauto si ferma sul Mi. Hai continuato a cantare quel Mi? Prova a scendere di un tono intero fino al <strong>Re</strong>. Ascolta come si scioglie la tensione al pianoforte. Il Re è la <strong>tonica</strong>, il centro di questa tonalità.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Verifica con il finale</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Maggiore o minore?</h3>
+        <p>Canticchia la stessa tonica sui due finali. Il flauto arriva sempre al Re. Fai attenzione alla nota più acuta del pianoforte nell’ultimo accordo.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Re maggiore</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Re minore</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Il Fa♯ che senti all’inizio ritorna nel finale in <strong>Re maggiore</strong>. Nel secondo finale cambia solo il Fa♯, che scende di un semitono fino al Fa. La terza maggiore sopra il Re diventa minore. L’accordo finale cambia colore mentre tu continui a cantare la stessa nota.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Ora senza suggerimenti</h3>
+          <p>Il flauto parte dal Mi. Dove vorresti arrivare? Canticchia l’ultima nota e cercala su uno strumento. Riascolta il primo accordo del pianoforte. Ti sembra maggiore o minore?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Seconda melodia</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Scopri la tonalità</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Dall’ultimo Sol♯ del flauto sali di un semitono fino al <strong>La</strong>. Il pianoforte torna al primo accordo. La, Do e Mi formano l’accordo di <strong>La minore</strong>. Per ottenere La maggiore dovresti alzare il Do a Do♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Canticchia il La</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Prova con una canzone</h3>
+        <p>Metti in pausa poco prima che finisca una frase del ritornello. Canticchia la nota su cui la concluderesti. Cercala sul pianoforte, tasto dopo tasto. Non serve l’orecchio assoluto. Su quella nota costruisci una triade maggiore e una minore e confrontale con il punto in cui il ritornello trova riposo.</p>
+        <p>Prova in un altro punto. Una melodia può finire anche sulla terza o sulla quinta. A volte nemmeno conoscere tutte le note basta. Do maggiore e La minore naturale hanno le stesse sette note. A quale ti viene da tornare ogni volta, al Do o al La?</p>
+        <p>Ti convincono entrambe? Alcuni giri di accordi lasciano la questione aperta. E se nella strofa senti il riposo su una nota diversa rispetto al ritornello, la tonalità potrebbe essere cambiata.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

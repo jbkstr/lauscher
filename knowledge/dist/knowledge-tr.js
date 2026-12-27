@@ -3403,59 +3403,59 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Sıradaki şarkıda dene</h3>
         <p>Önce saymadan tempo tut. Bas kalıbının yeniden başladığı ya da akorun değiştiği yeri dinle. Orada “bir” demeyi dene ve birkaç ölçü daha say. Sonraki turda da uyuyor mu? Yalnızca düzenli bir nabız duyuyorsan birkaç farklı sayma biçimi uyabilir. Başka bir sesin katılmasını bekle.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Bir parçanın tonu kulaktan nasıl bulunur?","subtitle":"Tonik sesi mırıldan ve majörle minörü ayırt et","tag":"Tonu bulma","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Melodiyi nasıl bitirirdin?</h2>
+        <p class="article-lead">Flüt ve piyano tam sona gelmeden susuyor. Sessizlikte, parçayı bitirmek istediğin sesi mırıldan. Birazdan bu sesin adını bulabilirsin.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Sesini karşılaştır</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Sonu eksik melodi</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Mırıldanmaya devam et ve bu notaları tek tek çal. Hangisi söylediğin sesle aynı? Bir oktav yukarıdan ya da aşağıdan söylemen de olur.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Re</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Hangi seste rahatlıyorsun?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Flüt Mi’de duruyor. Sen de Mi’yi uzattın mı? Bir tam ses aşağı inip <strong>Re</strong> sesine ulaşmayı dene. Piyanodaki gerilimin nasıl çözüldüğünü dinle. Burada Re, parçanın <strong>tonik</strong> sesi.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sonunu dinleyip kontrol et</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Majör mü, minör mü?</h3>
+        <p>İki bitişte de aynı tonik sesi mırıldan. Flüt her iki seferde de Re’de bitiriyor. Son akorda piyanonun çaldığı en ince sese dikkat et.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Re majör</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Re minör</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Başta duyduğun Fa♯, <strong>Re majör</strong> bitişte geri geliyor. İkinci bitişte yalnızca Fa♯ yarım ton aşağı inerek Fa oluyor. Re’nin üzerindeki büyük üçlü küçük üçlüye dönüşüyor. Sen aynı sesi mırıldanırken son akorun rengi değişiyor.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Şimdi ipucu olmadan dene</h3>
+          <p>Flüt Mi ile başlıyor. Hangi seste bitirmek istiyorsun? O sesi mırıldan ve bir çalgıda bul. Piyanonun ilk akorunu tekrar dinle. Kulağına majör mü geliyor, minör mü?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ İkinci melodi</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Tonu göster</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Flütün son sesi Sol♯ sesinden yarım ton yukarı çıkıp <strong>La</strong> sesine ulaş. Piyano ilk akora dönüyor. La, Do ve Mi sesleri <strong>La minör</strong> akorunu oluşturuyor. La majör için Do’yu Do♯ sesine yükseltmen gerekir.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ La sesini birlikte mırıldan</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Bir şarkıyla dene</h3>
+        <p>Nakaratta bir dize bitmeden hemen önce şarkıyı durdur. Dizeyi bitirmek istediğin sesi mırıldan. Piyanoda tuşları tek tek deneyerek bu sesi bul. Bunun için mutlak kulağa ihtiyacın yok. Bu ses üzerine bir majör, bir de minör üçlü akor kur. İkisini de nakaratta gerilimin çözüldüğü yerle karşılaştır.</p>
+        <p>Şarkının başka bir yerinde de dene. Melodi tonik akorun üçlüsünde ya da beşlisinde de bitebilir. Bazen bütün notaları bilmek bile yetmez. Do majör ve doğal La minör aynı yedi sesi kullanır. Sürekli hangisine dönmek istiyorsun, Do’ya mı, La’ya mı?</p>
+        <p>İkisi de uyuyor mu? Bazı akor döngüleri bu soruyu açık bırakır. Kıtada ve nakaratta farklı seslerde rahatlıyorsan parçanın tonu değişmiş olabilir.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];

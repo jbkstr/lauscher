@@ -3431,59 +3431,59 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Και στο επόμενο τραγούδι;</h3>
         <p>Κράτα πρώτα τον ρυθμό χωρίς να μετράς. Άκου πού ξαναρχίζει ένα μοτίβο του μπάσου ή αλλάζει μια συγχορδία. Δοκίμασε να βάλεις εκεί το ένα και μέτρα μερικά μέτρα ακόμα. Ταιριάζει και την επόμενη φορά; Αν ακούς μόνο έναν σταθερό παλμό, μπορεί να ταιριάζουν πολλοί τρόποι μέτρησης. Περίμενε να μπει άλλη μια φωνή.</p>
       </div>
-    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"How do you find the key by ear?","subtitle":"Hum the home note and tell major from minor","tag":"Finding the key","render":() => `
+    `},{"id":"art-finding-key","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-sage","title":"Πώς βρίσκεις την τονικότητα με το αυτί;","subtitle":"Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα","tag":"Βρες την τονικότητα","render":() => `
       <div class="article-body finding-key">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>How would you finish the tune?</h2>
-        <p class="article-lead">The flute and piano stop just before the ending. Hum the note that would bring the tune to a satisfying end. You can put a name to it in a moment.</p>
+        <span class="k-card-tag tag-sage">Δοκιμή ακρόασης</span>
+        <h2>Πώς θα τελείωνες τη μελωδία;</h2>
+        <p class="article-lead">Το φλάουτο και το πιάνο σταματούν λίγο πριν από το τέλος. Μέσα στη σιωπή σιγοτραγούδησε τη νότα στην οποία θα ήθελες να τελειώσει το κομμάτι. Σε λίγο θα βρεις το όνομά της.</p>
 
         <div class="article-highlight-box">
-          <h3>Match your note</h3>
+          <h3>Σύγκρινε τη νότα σου</h3>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Tune without the ending</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Μελωδία χωρίς τέλος</button>
           </div>
-          <p>Keep humming and play these notes one at a time. Which one matches yours? An octave higher or lower counts too.</p>
+          <p>Συνέχισε να σιγοτραγουδάς και παίξε τις νότες μία μία. Ποια ταιριάζει με τη δική σου; Μια οκτάβα πάνω ή κάτω μετράει κι αυτή.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
-            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
-            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ρε</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Μι</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Which note feels like home?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Ποια νότα δίνει αίσθηση ηρεμίας;</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>The flute stops on E. Did you keep humming that E? Try coming down a whole tone to <strong>D</strong>. Listen to the tension in the piano part release as you land. D is the <strong>tonic</strong>, the home note of this key.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Check the ending</button>
+              <p>Το φλάουτο σταματά στο Μι. Συνέχισες να τραγουδάς το Μι; Δοκίμασε να κατέβεις έναν ολόκληρο τόνο μέχρι το <strong>Ρε</strong>. Άκου πώς λύνεται η ένταση στο πιάνο. Εδώ το Ρε είναι η <strong>τονική</strong>, το κέντρο της τονικότητας.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Άκου το τέλος για έλεγχο</button>
             </div>
           </details>
         </div>
 
-        <h3>Major or minor?</h3>
-        <p>Hum the same home note over both endings. The flute lands on D both times. Listen for the highest piano note in the final chord.</p>
+        <h3>Μείζονα ή ελάσσονα;</h3>
+        <p>Σιγοτραγούδησε την ίδια τονική και στις δύο καταλήξεις. Το φλάουτο καταλήγει και τις δύο φορές στο Ρε. Πρόσεξε την ψηλότερη νότα του πιάνου στην τελευταία συγχορδία.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D major</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D minor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ρε μείζονα</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ρε ελάσσονα</button>
         </div>
-        <p>You hear F♯ right at the start. The <strong>D major</strong> ending brings it back. In the second ending, just that F♯ drops a semitone to F. The major third above D becomes a minor third. The color of the final chord changes while the note you hum stays the same.</p>
+        <p>Το Φα♯ που ακούς στην αρχή επιστρέφει στην κατάληξη σε <strong>Ρε μείζονα</strong>. Στη δεύτερη κατάληξη μόνο το Φα♯ κατεβαίνει ένα ημιτόνιο και γίνεται Φα. Η μεγάλη τρίτη πάνω από το Ρε γίνεται μικρή. Η τελευταία συγχορδία αλλάζει χρώμα ενώ εσύ τραγουδάς την ίδια νότα.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it again without hints</h3>
-          <p>The flute starts on E. Where do you want to land at the end? Hum your final note and find it on an instrument. Listen again to the first piano chord. Does it sound major or minor?</p>
+          <h3>Πάλι από την αρχή χωρίς βοήθεια</h3>
+          <p>Το φλάουτο αρχίζει από το Μι. Πού θέλεις να καταλήξεις; Σιγοτραγούδησε την τελευταία νότα και βρες τη σε ένα όργανο. Άκου ξανά την πρώτη συγχορδία του πιάνου. Σου ακούγεται μείζονα ή ελάσσονα;</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Second tune</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Δεύτερη μελωδία</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Reveal the key</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Δες την τονικότητα</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>From G♯, the last note you heard on the flute, go up a semitone to <strong>A</strong>. The piano returns to its opening chord. A, C and E make <strong>A minor</strong>. For A major you’d raise C to C♯.</p>
-              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hum along on A</button>
+              <p>Από το Σολ♯, την τελευταία νότα του φλάουτου, ανέβα ένα ημιτόνιο στο <strong>Λα</strong>. Το πιάνο επιστρέφει στην πρώτη συγχορδία. Το Λα, το Ντο και το Μι σχηματίζουν τη συγχορδία της <strong>Λα ελάσσονας</strong>. Για τη Λα μείζονα θα έπρεπε να ανεβάσεις το Ντο σε Ντο♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Σιγοτραγούδησε το Λα</button>
             </div>
           </details>
         </div>
 
-        <h3>Try it with a song</h3>
-        <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
-        <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
-        <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+        <h3>Δοκίμασέ το με ένα τραγούδι</h3>
+        <p>Πάτησε παύση λίγο πριν τελειώσει ένας στίχος του ρεφρέν. Σιγοτραγούδησε τη νότα με την οποία θα έκλεινες τον στίχο. Ψάξε τη στο πιάνο πλήκτρο πλήκτρο. Δεν χρειάζεται να έχεις απόλυτη ακοή. Παίξε πάνω σε αυτή τη νότα μια μείζονα και μια ελάσσονα τρίφωνη συγχορδία. Σύγκρινέ τες με το σημείο όπου ηρεμεί το ρεφρέν.</p>
+        <p>Δοκίμασε και σε άλλο σημείο. Μια μελωδία μπορεί να τελειώνει και στην τρίτη ή την πέμπτη της τονικής συγχορδίας. Ακόμη κι αν ξέρεις όλες τις νότες, μπορεί να έχεις αμφιβολίες. Η Ντο μείζονα και η φυσική Λα ελάσσονα έχουν τις ίδιες επτά νότες. Σε ποια θέλεις να επιστρέφεις κάθε φορά, στο Ντο ή στο Λα;</p>
+        <p>Ταιριάζουν και οι δύο; Κάποιες ακολουθίες συγχορδιών που επαναλαμβάνονται αφήνουν το ερώτημα ανοιχτό. Αν στο κουπλέ βρίσκεις ηρεμία σε άλλη νότα από ό,τι στο ρεφρέν, ίσως έχει αλλάξει η τονικότητα.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};
 const PHYSICS_OVERTONES_EL = [{"num":1,"note":"Ντο2","ratio":"1× · Θεμέλιος","freq":65.41,"special":false},{"num":2,"note":"Ντο3","ratio":"2× · Οκτάβα","freq":130.82,"special":false},{"num":3,"note":"Σολ3","ratio":"3× · Πέμπτη","freq":196.23,"special":false},{"num":4,"note":"Ντο4","ratio":"4× · 2η οκτ.","freq":261.64,"special":false},{"num":5,"note":"Μι4","ratio":"5× · Μεγ. τρίτη","freq":327.05,"special":false},{"num":6,"note":"Σολ4","ratio":"6× · Πέμπτη","freq":392.46,"special":false},{"num":7,"note":"~Σι♭4*","ratio":"7× · Φυσ. 7η","freq":457.87,"special":true},{"num":8,"note":"Ντο5","ratio":"8× · 3η οκτ.","freq":523.28,"special":false},{"num":9,"note":"Ρε5","ratio":"9× · Δευτέρα","freq":588.69,"special":false},{"num":10,"note":"Μι5","ratio":"10× · Μεγ. τρίτη","freq":654.1,"special":false},{"num":11,"note":"~Φα5/Φα♯*","ratio":"11× · Alphorn-Fa","freq":719.51,"special":true},{"num":12,"note":"Σολ5","ratio":"12× · Πέμπτη","freq":784.92,"special":false}];

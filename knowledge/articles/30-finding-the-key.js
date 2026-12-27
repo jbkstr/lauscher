@@ -7,15 +7,51 @@ registerArticle({
   badgeClass: "badge-sage",
   title: text({
     "de": "Wie hört man die Tonart heraus?",
-    "en": "How do you find the key by ear?"
+    "en": "How do you find the key by ear?",
+    "fr": "Comment trouver la tonalité à l’oreille ?",
+    "es": "¿Cómo se reconoce la tonalidad de oído?",
+    "it": "Come riconoscere la tonalità a orecchio?",
+    "nl": "Hoe vind je de toonsoort op het gehoor?",
+    "no": "Hvordan finner du tonearten på gehør?",
+    "pl": "Jak rozpoznać tonację ze słuchu?",
+    "tr": "Bir parçanın tonu kulaktan nasıl bulunur?",
+    "uk": "Як визначити тональність на слух?",
+    "ur": "سن کر کلید کیسے پہچانیں؟",
+    "ar": "كيف تحدّد المقام بالسمع؟",
+    "sv": "Hur hittar du tonarten på gehör?",
+    "el": "Πώς βρίσκεις την τονικότητα με το αυτί;"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
-    "en": "Hum the home note and tell major from minor"
+    "en": "Hum the home note and tell major from minor",
+    "fr": "Fredonne la tonique et distingue le majeur du mineur",
+    "es": "Tararea la tónica y distingue entre mayor y menor",
+    "it": "Canticchia la tonica e distingui il maggiore dal minore",
+    "nl": "Neurie de grondtoon en hoor het verschil tussen majeur en mineur",
+    "no": "Nynn grunntonen og hør forskjell på dur og moll",
+    "pl": "Zanuć pierwszy stopień gamy i odróżnij dur od moll",
+    "tr": "Tonik sesi mırıldan ve majörle minörü ayırt et",
+    "uk": "Наспівай тоніку й розрізни мажор і мінор",
+    "ur": "بنیادی سُر گنگنائیں اور میجر اور مائنر میں فرق سنیں",
+    "ar": "دندن درجة القرار وميّز بين السلّم الكبير والصغير",
+    "sv": "Nynna grundtonen och hör skillnad på dur och moll",
+    "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα"
   }),
   tag: text({
     "de": "Tonart hören",
-    "en": "Finding the key"
+    "en": "Finding the key",
+    "fr": "Trouver la tonalité",
+    "es": "Reconocer la tonalidad",
+    "it": "Riconoscere la tonalità",
+    "nl": "De toonsoort vinden",
+    "no": "Finn tonearten",
+    "pl": "Rozpoznawanie tonacji",
+    "tr": "Tonu bulma",
+    "uk": "Визначення тональності",
+    "ur": "کلید کی پہچان",
+    "ar": "تحديد المقام",
+    "sv": "Hitta tonarten",
+    "el": "Βρες την τονικότητα"
   }),
   render: articleBody(html({
     de: `
@@ -125,6 +161,654 @@ registerArticle({
         <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
         <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
         <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+      </div>`,
+    fr: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Comment finirais-tu la mélodie ?</h2>
+        <p class="article-lead">La flûte et le piano s’arrêtent juste avant la fin. Dans le silence, fredonne la note sur laquelle tu aimerais terminer. Tu pourras lui donner un nom dans un instant.</p>
+
+        <div class="article-highlight-box">
+          <h3>Compare ta note</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Mélodie sans la fin</button>
+          </div>
+          <p>Continue de fredonner et joue ces notes une à une. Laquelle correspond à la tienne ? Une octave plus haut ou plus bas, ça marche aussi.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ré</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Quelle note donne une impression de repos ?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>La flûte s’arrête sur Mi. Tu as prolongé ce Mi ? Essaie de descendre d’un ton entier jusqu’au <strong>Ré</strong>. Écoute la tension se relâcher au piano. Ré est la <strong>tonique</strong>, la note autour de laquelle s’organise la tonalité.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Vérifier avec la fin</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Majeur ou mineur ?</h3>
+        <p>Fredonne la même tonique sur les deux fins. La flûte arrive chaque fois sur Ré. Écoute la note la plus aiguë du piano dans le dernier accord.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ré majeur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ré mineur</button>
+        </div>
+        <p>Tu entends un Fa♯ dès le début. La fin en <strong>Ré majeur</strong> le reprend. Dans la seconde fin, seul ce Fa♯ descend d’un demi-ton pour devenir Fa. La tierce majeure au-dessus de Ré devient mineure. L’accord final change de couleur et tu fredonnes toujours la même note.</p>
+
+        <div class="article-highlight-box">
+          <h3>À toi, sans indice</h3>
+          <p>La flûte commence sur Mi. Où as-tu envie de finir ? Fredonne ta dernière note et retrouve-la sur un instrument. Réécoute le premier accord du piano. Est-il majeur ou mineur ?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Deuxième mélodie</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Découvrir la tonalité</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Du Sol♯ de la flûte, monte d’un demi-ton jusqu’au <strong>La</strong>. Le piano revient à son premier accord. La, Do et Mi forment un accord de <strong>La mineur</strong>. Pour obtenir La majeur, il faudrait remplacer Do par Do♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Fredonner le La</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Essaie avec une chanson</h3>
+        <p>Fais une pause juste avant la fin d’une phrase du refrain. Fredonne la note qui la terminerait pour toi. Cherche-la au piano, touche par touche. Pas besoin d’avoir l’oreille absolue. Sur cette note, joue une triade majeure puis une triade mineure. Compare-les au passage où le refrain se pose.</p>
+        <p>Essaie à un autre endroit. Une mélodie peut aussi finir sur la tierce ou la quinte. Même la liste de toutes les notes ne suffit pas toujours. Do majeur et La mineur naturel ont les sept mêmes notes. Vers laquelle as-tu envie de revenir, Do ou La ?</p>
+        <p>Les deux te semblent possibles ? Certaines boucles d’accords laissent planer le doute. Et si la note de repos change entre le couplet et le refrain, la tonalité a peut-être changé.</p>
+      </div>`,
+    es: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Prueba de oído</span>
+        <h2>¿Cómo terminarías la melodía?</h2>
+        <p class="article-lead">La flauta y el piano se detienen justo antes del final. En ese silencio, tararea la nota con la que cerrarías la melodía. Enseguida podrás ponerle nombre.</p>
+
+        <div class="article-highlight-box">
+          <h3>Compara tu nota</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodía sin el final</button>
+          </div>
+          <p>Sigue tarareando y toca estas notas una a una. ¿Cuál coincide con la tuya? También vale si cantas una octava más arriba o más abajo.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Re</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>¿En qué nota descansa la melodía?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>La flauta se queda en Mi. ¿Has seguido tarareando ese Mi? Prueba a bajar un tono entero hasta <strong>Re</strong>. Escucha cómo se disipa la tensión en el piano. Re es la <strong>tónica</strong>, el centro de esta tonalidad.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Comprobar con el final</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>¿Mayor o menor?</h3>
+        <p>Tararea la misma tónica en los dos finales. La flauta acaba en Re en ambos. Fíjate en la nota más aguda del piano en el último acorde.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Re mayor</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Re menor</button>
+        </div>
+        <p>Ya al principio suena un Fa♯. El final en <strong>Re mayor</strong> lo recupera. En el segundo final solo cambia ese Fa♯, que baja un semitono hasta Fa. La tercera mayor sobre Re se convierte en menor. El acorde final cambia de color mientras tú sigues tarareando la misma nota.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ahora sin pistas</h3>
+          <p>La flauta empieza en Mi. ¿A qué nota te pide el oído llegar? Tararéala y búscala en un instrumento. Vuelve a escuchar el primer acorde del piano. ¿Te suena a mayor o a menor?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Segunda melodía</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Ver la tonalidad</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Desde el último Sol♯ de la flauta, sube un semitono hasta <strong>La</strong>. El piano vuelve al primer acorde. La, Do y Mi forman un acorde de <strong>La menor</strong>. Para obtener La mayor tendrías que subir el Do a Do♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Tararear el La</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Pruébalo con una canción</h3>
+        <p>Haz una pausa justo antes de que termine una frase del estribillo. Tararea la nota con la que la cerrarías. Búscala en el piano tecla por tecla. No hace falta tener oído absoluto. Toca una tríada mayor y otra menor sobre esa nota y compáralas con el momento en que el estribillo llega a un punto de reposo.</p>
+        <p>Prueba en otro pasaje. Una melodía también puede terminar en la tercera o en la quinta. Incluso con todas las notas puedes tener dudas. Do mayor y La menor natural comparten las mismas siete notas. ¿A cuál te apetece volver una y otra vez, a Do o a La?</p>
+        <p>¿Te encajan las dos? Algunas secuencias de acordes en bucle dejan la cuestión abierta. Y si en la estrofa sientes el reposo en otra nota que en el estribillo, puede que haya cambiado la tonalidad.</p>
+      </div>`,
+    it: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Prova d’ascolto</span>
+        <h2>Come finiresti la melodia?</h2>
+        <p class="article-lead">Flauto e pianoforte si fermano poco prima della fine. Nel silenzio canticchia la nota su cui concluderesti il brano. Tra poco potrai darle un nome.</p>
+
+        <div class="article-highlight-box">
+          <h3>Confronta la tua nota</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia senza finale</button>
+          </div>
+          <p>Continua a canticchiare e suona queste note una alla volta. Quale coincide con la tua? Va bene anche un’ottava sopra o sotto.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Re</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Quale nota dà un senso di riposo?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Il flauto si ferma sul Mi. Hai continuato a cantare quel Mi? Prova a scendere di un tono intero fino al <strong>Re</strong>. Ascolta come si scioglie la tensione al pianoforte. Il Re è la <strong>tonica</strong>, il centro di questa tonalità.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Verifica con il finale</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Maggiore o minore?</h3>
+        <p>Canticchia la stessa tonica sui due finali. Il flauto arriva sempre al Re. Fai attenzione alla nota più acuta del pianoforte nell’ultimo accordo.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Re maggiore</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Re minore</button>
+        </div>
+        <p>Il Fa♯ che senti all’inizio ritorna nel finale in <strong>Re maggiore</strong>. Nel secondo finale cambia solo il Fa♯, che scende di un semitono fino al Fa. La terza maggiore sopra il Re diventa minore. L’accordo finale cambia colore mentre tu continui a cantare la stessa nota.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ora senza suggerimenti</h3>
+          <p>Il flauto parte dal Mi. Dove vorresti arrivare? Canticchia l’ultima nota e cercala su uno strumento. Riascolta il primo accordo del pianoforte. Ti sembra maggiore o minore?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Seconda melodia</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Scopri la tonalità</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Dall’ultimo Sol♯ del flauto sali di un semitono fino al <strong>La</strong>. Il pianoforte torna al primo accordo. La, Do e Mi formano l’accordo di <strong>La minore</strong>. Per ottenere La maggiore dovresti alzare il Do a Do♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Canticchia il La</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Prova con una canzone</h3>
+        <p>Metti in pausa poco prima che finisca una frase del ritornello. Canticchia la nota su cui la concluderesti. Cercala sul pianoforte, tasto dopo tasto. Non serve l’orecchio assoluto. Su quella nota costruisci una triade maggiore e una minore e confrontale con il punto in cui il ritornello trova riposo.</p>
+        <p>Prova in un altro punto. Una melodia può finire anche sulla terza o sulla quinta. A volte nemmeno conoscere tutte le note basta. Do maggiore e La minore naturale hanno le stesse sette note. A quale ti viene da tornare ogni volta, al Do o al La?</p>
+        <p>Ti convincono entrambe? Alcuni giri di accordi lasciano la questione aperta. E se nella strofa senti il riposo su una nota diversa rispetto al ritornello, la tonalità potrebbe essere cambiata.</p>
+      </div>`,
+    nl: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Hoe zou jij de melodie afmaken?</h2>
+        <p class="article-lead">De fluit en de piano stoppen vlak voor het einde. Neurie in de stilte de toon waarop je het stuk zou laten eindigen. Straks kun je die toon een naam geven.</p>
+
+        <div class="article-highlight-box">
+          <h3>Vergelijk je toon</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodie zonder slot</button>
+          </div>
+          <p>Blijf neuriën en speel deze tonen één voor één. Welke komt overeen met die van jou? Een octaaf hoger of lager telt ook.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Welke toon geeft rust?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>De fluit stopt op de E. Heb je die E aangehouden? Probeer eens een hele toon te zakken naar de <strong>D</strong>. Luister hoe de spanning in de pianopartij verdwijnt. De D is hier de <strong>grondtoon</strong> van de toonsoort.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Controleer met het slot</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Majeur of mineur?</h3>
+        <p>Neurie bij beide versies dezelfde grondtoon. De fluit eindigt beide keren op de D. Let op de hoogste pianotoon in het slotakkoord.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D majeur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D mineur</button>
+        </div>
+        <p>Meteen aan het begin hoor je een Fis. In het slot in <strong>D majeur</strong> komt die terug. In het tweede slot zakt alleen de Fis een halve toon naar de F. De grote terts boven de D wordt een kleine terts. Het slotakkoord verandert van kleur terwijl jij dezelfde toon blijft neuriën.</p>
+
+        <div class="article-highlight-box">
+          <h3>Nu zonder hints</h3>
+          <p>De fluit begint op de E. Waar wil je uitkomen? Neurie je slottoon en zoek hem op een instrument. Luister nog eens naar het eerste pianoakkoord. Klinkt het als majeur of mineur?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Tweede melodie</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Bekijk de toonsoort</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Ga vanaf de laatste fluittoon, de Gis, een halve toon omhoog naar de <strong>A</strong>. De piano keert terug naar het eerste akkoord. A, C en E vormen samen <strong>A mineur</strong>. Voor A majeur zou je de C moeten verhogen naar Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Neurie de A mee</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Probeer het met een liedje</h3>
+        <p>Pauzeer vlak voor het einde van een regel van het refrein. Neurie de toon waarop jij die regel zou afsluiten. Zoek hem toets voor toets op een piano. Daar heb je geen absoluut gehoor voor nodig. Speel op die grondtoon een majeur- en een mineurdrieklank en vergelijk ze met het punt waar het refrein tot rust komt.</p>
+        <p>Probeer het op een andere plek. Een melodie kan ook eindigen op de terts of de kwint. Zelfs als je alle tonen kent, kun je nog twijfelen. C majeur en natuurlijk A mineur hebben dezelfde zeven tonen. Waar wil je steeds naar terug, naar de C of naar de A?</p>
+        <p>Kan het allebei? Sommige akkoorden die zich steeds herhalen laten dat in het midden. En als je in het couplet op een andere toon tot rust komt dan in het refrein, kan de toonsoort veranderd zijn.</p>
+      </div>`,
+    no: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hvordan ville du avsluttet melodien?</h2>
+        <p class="article-lead">Fløyta og pianoet stopper like før slutten. Nynn den tonen du synes stykket kan slutte på. Snart kan du sette navn på den.</p>
+
+        <div class="article-highlight-box">
+          <h3>Sammenlign tonen din</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi uten slutt</button>
+          </div>
+          <p>Fortsett å nynne og spill én tone om gangen. Hvilken stemmer med din? En oktav høyere eller lavere teller også.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Hvilken tone gir ro?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Fløyta stopper på E. Nynnet du videre på E? Prøv å gå en heltone ned til <strong>D</strong>. Hør hvordan spenningen i pianostemmen løser seg opp. D er <strong>grunntonen</strong> i denne tonearten.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sjekk med slutten</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dur eller moll?</h3>
+        <p>Nynn den samme grunntonen til begge avslutningene. Fløyta lander på D begge gangene. Lytt etter den høyeste pianotonen i den siste akkorden.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D-moll</button>
+        </div>
+        <p>Du hører Fiss helt i starten. I avslutningen i <strong>D-dur</strong> kommer den tilbake. I den andre avslutningen går bare Fiss en halvtone ned til F. Den store tersen over D blir en liten ters. Sluttakkorden skifter farge mens du nynner den samme tonen.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prøv igjen uten hint</h3>
+          <p>Fløyta begynner på E. Hvor vil du lande? Nynn slutttonen din og finn den på et instrument. Lytt til den første pianoakkorden igjen. Høres den ut som dur eller moll?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andre melodi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Vis tonearten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Fra Giss, den siste tonen i fløyta, går du en halvtone opp til <strong>A</strong>. Pianoet vender tilbake til den første akkorden. A, C og E gir <strong>A-moll</strong>. For å få A-dur må du heve C til Ciss.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Nynn med på A</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Prøv med en sang</h3>
+        <p>Sett sangen på pause like før slutten av en linje i refrenget. Nynn tonen du ville avsluttet linjen på. Finn den på pianoet, tangent for tangent. Du trenger ikke absolutt gehør. Spill en durtreklang og en molltreklang med denne grunntonen. Sammenlign dem med stedet der refrenget faller til ro.</p>
+        <p>Prøv et annet sted i sangen. En melodi kan også slutte på tersen eller kvinten. Selv om du kjenner alle tonene, kan du fortsatt være i tvil. C-dur og naturlig A-moll har de samme sju tonene. Hvilken tone vil du stadig tilbake til, C eller A?</p>
+        <p>Passer begge? Noen akkordrekker som går i sløyfe, gir ikke noe klart svar. Og hvis du finner ro på en annen tone i verset enn i refrenget, kan tonearten ha skiftet.</p>
+      </div>`,
+    pl: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Próba słuchowa</span>
+        <h2>Jak zakończysz melodię?</h2>
+        <p class="article-lead">Flet i fortepian milkną tuż przed końcem. W tej ciszy zanuć dźwięk, na którym utwór mógłby się według ciebie skończyć. Za chwilę poznasz jego nazwę.</p>
+
+        <div class="article-highlight-box">
+          <h3>Porównaj swój dźwięk</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia bez zakończenia</button>
+          </div>
+          <p>Nuć dalej i zagraj kolejno te dźwięki. Który pasuje do twojego? Oktawa wyżej lub niżej też się liczy.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Który dźwięk daje poczucie spoczynku?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Flet zatrzymuje się na E. Nadal nucisz E? Spróbuj zejść o cały ton do <strong>D</strong>. Posłuchaj, jak znika napięcie w partii fortepianu. D to <strong>pierwszy stopień</strong> tej tonacji, jej punkt odniesienia.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sprawdź z zakończeniem</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dur czy moll?</h3>
+        <p>W obu zakończeniach nuć ten sam dźwięk. Flet za każdym razem dochodzi do D. Zwróć uwagę na najwyższy dźwięk fortepianu w ostatnim akordzie.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-moll</button>
+        </div>
+        <p>Już na początku słychać Fis. W zakończeniu w <strong>D-dur</strong> ten dźwięk powraca. W drugim zakończeniu tylko Fis obniża się o półton do F. Tercja wielka nad D staje się tercją małą. Ostatni akord zmienia barwę, a ty wciąż nucisz ten sam dźwięk.</p>
+
+        <div class="article-highlight-box">
+          <h3>Jeszcze raz bez podpowiedzi</h3>
+          <p>Flet zaczyna od E. Na jakim dźwięku chcesz zakończyć melodię? Zanuć go i znajdź na instrumencie. Posłuchaj jeszcze raz pierwszego akordu fortepianu. Jest durowy czy molowy?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Druga melodia</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Pokaż tonację</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Od ostatniego dźwięku fletu, Gis, przejdź o półton w górę do <strong>A</strong>. Fortepian wraca do pierwszego akordu. A, C i E tworzą akord <strong>a-moll</strong>. Żeby uzyskać A-dur, wystarczy podwyższyć C do Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Zanuć A z fletem</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Spróbuj z piosenką</h3>
+        <p>Zatrzymaj nagranie tuż przed końcem jednej z fraz refrenu. Zanuć dźwięk, którym chcesz ją zakończyć. Odszukaj go na fortepianie, klawisz po klawiszu. Nie potrzebujesz słuchu absolutnego. Zbuduj na tym dźwięku trójdźwięk durowy i molowy. Porównaj oba z miejscem, w którym napięcie w refrenie ustępuje.</p>
+        <p>Spróbuj w innym miejscu. Melodia może się też kończyć na tercji lub kwincie akordu tonicznego. Nawet lista wszystkich dźwięków nie zawsze wystarcza. Gamy C-dur i a-moll naturalna mają te same siedem dźwięków. Do którego ciągle chcesz wracać, do C czy do A?</p>
+        <p>Pasują oba? Niektóre zapętlone ciągi akordów pozostawiają tę kwestię otwartą. Jeśli w zwrotce inny dźwięk daje poczucie spoczynku niż w refrenie, być może zmieniła się tonacja.</p>
+      </div>`,
+    tr: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Melodiyi nasıl bitirirdin?</h2>
+        <p class="article-lead">Flüt ve piyano tam sona gelmeden susuyor. Sessizlikte, parçayı bitirmek istediğin sesi mırıldan. Birazdan bu sesin adını bulabilirsin.</p>
+
+        <div class="article-highlight-box">
+          <h3>Sesini karşılaştır</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Sonu eksik melodi</button>
+          </div>
+          <p>Mırıldanmaya devam et ve bu notaları tek tek çal. Hangisi söylediğin sesle aynı? Bir oktav yukarıdan ya da aşağıdan söylemen de olur.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Re</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Hangi seste rahatlıyorsun?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Flüt Mi’de duruyor. Sen de Mi’yi uzattın mı? Bir tam ses aşağı inip <strong>Re</strong> sesine ulaşmayı dene. Piyanodaki gerilimin nasıl çözüldüğünü dinle. Burada Re, parçanın <strong>tonik</strong> sesi.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Sonunu dinleyip kontrol et</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Majör mü, minör mü?</h3>
+        <p>İki bitişte de aynı tonik sesi mırıldan. Flüt her iki seferde de Re’de bitiriyor. Son akorda piyanonun çaldığı en ince sese dikkat et.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Re majör</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Re minör</button>
+        </div>
+        <p>Başta duyduğun Fa♯, <strong>Re majör</strong> bitişte geri geliyor. İkinci bitişte yalnızca Fa♯ yarım ton aşağı inerek Fa oluyor. Re’nin üzerindeki büyük üçlü küçük üçlüye dönüşüyor. Sen aynı sesi mırıldanırken son akorun rengi değişiyor.</p>
+
+        <div class="article-highlight-box">
+          <h3>Şimdi ipucu olmadan dene</h3>
+          <p>Flüt Mi ile başlıyor. Hangi seste bitirmek istiyorsun? O sesi mırıldan ve bir çalgıda bul. Piyanonun ilk akorunu tekrar dinle. Kulağına majör mü geliyor, minör mü?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ İkinci melodi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Tonu göster</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Flütün son sesi Sol♯ sesinden yarım ton yukarı çıkıp <strong>La</strong> sesine ulaş. Piyano ilk akora dönüyor. La, Do ve Mi sesleri <strong>La minör</strong> akorunu oluşturuyor. La majör için Do’yu Do♯ sesine yükseltmen gerekir.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ La sesini birlikte mırıldan</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Bir şarkıyla dene</h3>
+        <p>Nakaratta bir dize bitmeden hemen önce şarkıyı durdur. Dizeyi bitirmek istediğin sesi mırıldan. Piyanoda tuşları tek tek deneyerek bu sesi bul. Bunun için mutlak kulağa ihtiyacın yok. Bu ses üzerine bir majör, bir de minör üçlü akor kur. İkisini de nakaratta gerilimin çözüldüğü yerle karşılaştır.</p>
+        <p>Şarkının başka bir yerinde de dene. Melodi tonik akorun üçlüsünde ya da beşlisinde de bitebilir. Bazen bütün notaları bilmek bile yetmez. Do majör ve doğal La minör aynı yedi sesi kullanır. Sürekli hangisine dönmek istiyorsun, Do’ya mı, La’ya mı?</p>
+        <p>İkisi de uyuyor mu? Bazı akor döngüleri bu soruyu açık bırakır. Kıtada ve nakaratta farklı seslerde rahatlıyorsan parçanın tonu değişmiş olabilir.</p>
+      </div>`,
+    uk: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Як тобі хочеться завершити мелодію?</h2>
+        <p class="article-lead">Флейта й фортепіано замовкають перед самим кінцем. У тиші наспівай звук, на якому тобі хочеться завершити твір. За мить ти дізнаєшся його назву.</p>
+
+        <div class="article-highlight-box">
+          <h3>Порівняй свій звук</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Мелодія без закінчення</button>
+          </div>
+          <p>Продовжуй наспівувати й зіграй ці ноти по черзі. Яка збігається з твоєю? На октаву вище чи нижче теж підходить.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ До</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ре</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Мі</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Який звук дає відчуття спокою?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Флейта зупиняється на Мі. Ти й далі співаєш Мі? Спробуй спуститися на цілий тон до <strong>Ре</strong>. Послухай, як зникає напруження в партії фортепіано. Ре тут є <strong>тонікою</strong>, головним звуком тональності.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Перевірити із закінченням</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Мажор чи мінор?</h3>
+        <p>В обох варіантах наспівуй ту саму тоніку. Флейта щоразу завершує мелодію на Ре. Прислухайся до найвищого звука фортепіано в останньому акорді.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ре мажор</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ре мінор</button>
+        </div>
+        <p>На початку вже звучить Фа♯. У закінченні в <strong>Ре мажорі</strong> цей звук повертається. У другому варіанті лише Фа♯ опускається на півтон до Фа. Велика терція від Ре стає малою. Барва останнього акорду змінюється, а ти наспівуєш той самий звук.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ще раз без підказок</h3>
+          <p>Флейта починає з Мі. На якій ноті хочеться закінчити? Наспівай її та знайди на інструменті. Ще раз послухай перший акорд фортепіано. Він мажорний чи мінорний?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Друга мелодія</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Показати тональність</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Від останньої ноти флейти Соль♯ піднімися на півтон до <strong>Ля</strong>. Фортепіано повертається до першого акорду. Ля, До й Мі утворюють тризвук <strong>Ля мінор</strong>. Щоб отримати Ля мажор, треба підвищити До до До♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Наспівуй Ля разом із флейтою</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Спробуй на прикладі пісні</h3>
+        <p>Зупини запис перед кінцем одного з рядків приспіву. Наспівай звук, яким хочеш завершити рядок. Знайди його на фортепіано, перебираючи клавішу за клавішею. Абсолютний слух для цього не потрібен. Побудуй від цього звука мажорний і мінорний тризвуки. Порівняй їх із тим місцем приспіву, де спадає напруження.</p>
+        <p>Спробуй в іншому місці. Мелодія може закінчитися й на терції або квінті тонічного тризвуку. Навіть усі ноти разом не завжди дають відповідь. До мажор і натуральний Ля мінор мають ті самі сім звуків. До якого з них постійно хочеться повертатися, до До чи до Ля?</p>
+        <p>Підходять обидва? Деякі послідовності акордів, що повторюються по колу, залишають це питання відкритим. А якщо в куплеті відчуття спокою дає інший звук, ніж у приспіві, можливо, змінилася тональність.</p>
+      </div>`,
+    ur: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>آپ دھن کیسے ختم کریں گے؟</h2>
+        <p class="article-lead">بانسری اور پیانو اختتام سے ذرا پہلے رک جاتے ہیں۔ اس خاموشی میں وہ سُر گنگنائیں جس پر آپ دھن ختم کرنا چاہیں گے۔ تھوڑی دیر میں آپ اس کا نام بھی جان لیں گے۔</p>
+
+        <div class="article-highlight-box">
+          <h3>اپنے سُر سے ملائیں</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ آخری سُر کے بغیر دھن</button>
+          </div>
+          <p>گنگناتے رہیں اور یہ سُر ایک ایک کر کے بجائیں۔ کون سا سُر آپ کے سُر سے ملتا ہے؟ اگر آپ ایک آکٹیو اوپر یا نیچے گا رہے ہیں تو بھی ٹھیک ہے۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ ⁦C⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ ⁦D⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ ⁦E⁩</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>کس سُر پر ٹھہراؤ محسوس ہوتا ہے؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>بانسری ⁦E⁩ پر رک جاتی ہے۔ کیا آپ بھی ⁦E⁩ گنگناتے رہے؟ اب ایک پورا سُر نیچے آ کر <strong>⁦D⁩</strong> پر ٹھہرنے کی کوشش کریں۔ سنیں کہ پیانو کی آواز میں تناؤ کیسے ختم ہوتا ہے۔ یہاں ⁦D⁩ اس کلید کا <strong>بنیادی سُر</strong> ہے جسے ٹانک کہتے ہیں۔</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ اختتام سن کر جانچیں</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>میجر یا مائنر؟</h3>
+        <p>دونوں اختتام کے ساتھ ایک ہی بنیادی سُر گنگنائیں۔ بانسری دونوں بار ⁦D⁩ پر آ کر رکتی ہے۔ آخری کورڈ میں پیانو کے سب سے اونچے سُر پر دھیان دیں۔</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ ⁦D⁩ میجر</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ ⁦D⁩ مائنر</button>
+        </div>
+        <p>شروع ہی میں آپ کو ⁦F♯⁩ سنائی دیتا ہے۔ <strong>⁦D⁩ میجر</strong> پر اختتام میں یہی سُر واپس آتا ہے۔ دوسرے اختتام میں صرف ⁦F♯⁩ ایک سیمی ٹون نیچے آ کر ⁦F⁩ بن جاتا ہے۔ یوں ⁦D⁩ سے اوپر کا میجر تھرڈ مائنر تھرڈ بن جاتا ہے۔ آخری کورڈ کا رنگ بدل جاتا ہے جبکہ آپ وہی سُر گنگناتے رہتے ہیں۔</p>
+
+        <div class="article-highlight-box">
+          <h3>اب بغیر اشارے کے آزمائیں</h3>
+          <p>بانسری ⁦E⁩ سے شروع ہوتی ہے۔ آپ کس سُر پر رکنا چاہیں گے؟ وہ سُر گنگنائیں اور کسی ساز پر تلاش کریں۔ پیانو کا پہلا کورڈ دوبارہ سنیں۔ یہ میجر لگتا ہے یا مائنر؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ دوسری دھن</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>کلید دیکھیں</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>بانسری کے آخری سُر ⁦G♯⁩ سے ایک سیمی ٹون اوپر <strong>⁦A⁩</strong> پر جائیں۔ پیانو پہلے کورڈ پر واپس آتا ہے۔ ⁦A⁩، ⁦C⁩ اور ⁦E⁩ مل کر <strong>⁦A⁩ مائنر</strong> بناتے ہیں۔ ⁦A⁩ میجر کے لیے ⁦C⁩ کو بڑھا کر ⁦C♯⁩ کرنا ہو گا۔</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ ساتھ ساتھ ⁦A⁩ گنگنائیں</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>کسی گانے پر آزمائیں</h3>
+        <p>کورس کی کسی سطر کے اختتام سے ذرا پہلے گانا روک دیں۔ وہ سُر گنگنائیں جس پر آپ سطر ختم کرنا چاہیں گے۔ پیانو کی ایک ایک کنجی بجا کر وہ سُر تلاش کریں۔ اس کے لیے مطلق سماعت کی ضرورت نہیں۔ اسی بنیادی سُر پر ایک میجر اور ایک مائنر ٹرائڈ بجائیں۔ دونوں کا الگ الگ موازنہ اس جگہ سے کریں جہاں کورس کی دھن میں ٹھہراؤ آتا ہے۔</p>
+        <p>گانے میں کسی اور جگہ بھی آزمائیں۔ دھن تیسرے یا پانچویں درجے پر بھی ختم ہو سکتی ہے۔ کبھی سب سُر معلوم ہوں تب بھی فیصلہ مشکل ہوتا ہے۔ ⁦C⁩ میجر اور ⁦A⁩ نیچرل مائنر کے ساتوں سُر ایک ہی ہیں۔ آپ بار بار کس سُر پر لوٹنا چاہتے ہیں، ⁦C⁩ یا ⁦A⁩؟</p>
+        <p>کیا دونوں ٹھیک لگتے ہیں؟ کورڈز کی کچھ ترتیبیں بار بار دہرائی جائیں تو بھی جواب واضح نہیں ہوتا۔ اگر انترے اور کورس میں الگ الگ سُروں پر ٹھہراؤ محسوس ہو تو ممکن ہے کہ کلید بدل گئی ہو۔</p>
+      </div>`,
+    ar: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>كيف تنهي اللحن؟</h2>
+        <p class="article-lead">يتوقف الفلوت والبيانو قبل النهاية بقليل. دندن في الصمت النغمة التي تحب أن تنتهي بها المقطوعة. ستعرف اسمها بعد قليل.</p>
+
+        <div class="article-highlight-box">
+          <h3>قارن نغمتك</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ اللحن من دون خاتمة</button>
+          </div>
+          <p>واصل الدندنة واعزف هذه النغمات واحدة تلو الأخرى. أيّها يطابق نغمتك؟ لا بأس إن كنت تغنّي أعلى أو أخفض بأوكتاف.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ ⁦C⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ ⁦D⁩</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ ⁦E⁩</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>عند أي نغمة تشعر بالاستقرار؟</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>يتوقف الفلوت عند ⁦E⁩. هل واصلت دندنة ⁦E⁩؟ جرّب أن تهبط بُعدًا كاملًا إلى <strong>⁦D⁩</strong>. استمع كيف يزول التوتر في عزف البيانو. هنا تكون ⁦D⁩ هي <strong>درجة القرار</strong> التي يدور حولها اللحن.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ تحقّق بسماع الخاتمة</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>سلّم كبير أم صغير؟</h3>
+        <p>دندن درجة القرار نفسها مع الخاتمتين. يصل الفلوت إلى ⁦D⁩ في المرتين. ركّز على أحدّ نغمة يعزفها البيانو في التآلف الأخير.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ ⁦D⁩ الكبير</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ ⁦D⁩ الصغير</button>
+        </div>
+        <p>تسمع ⁦F♯⁩ منذ البداية وتعود هذه النغمة في خاتمة <strong>⁦D⁩ الكبير</strong>. في الخاتمة الثانية تهبط ⁦F♯⁩ وحدها نصف بُعد لتصبح ⁦F⁩. هكذا تتحول الثالثة الكبيرة فوق ⁦D⁩ إلى ثالثة صغيرة. يتغيّر لون التآلف الأخير وأنت تدندن النغمة نفسها.</p>
+
+        <div class="article-highlight-box">
+          <h3>جرّب مرة أخرى من دون تلميحات</h3>
+          <p>يبدأ الفلوت بنغمة ⁦E⁩. إلى أي نغمة تريد أن تصل؟ دندن نغمة الختام وابحث عنها على آلة موسيقية. استمع مجددًا إلى أول تآلف يعزفه البيانو. هل يبدو لك كبيرًا أم صغيرًا؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ اللحن الثاني</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>اكشف المقام</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>من آخر نغمة سمعتها على الفلوت، وهي ⁦G♯⁩، اصعد نصف بُعد إلى <strong>⁦A⁩</strong>. يعود البيانو إلى التآلف الأول. تكوّن النغمات ⁦A⁩ و⁦C⁩ و⁦E⁩ تآلف <strong>⁦A⁩ الصغير</strong>. للحصول على تآلف ⁦A⁩ الكبير ارفع ⁦C⁩ إلى ⁦C♯⁩.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ دندن نغمة ⁦A⁩ مع الفلوت</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>جرّب مع أغنية</h3>
+        <p>أوقف الأغنية قبل نهاية إحدى جمل اللازمة بقليل. دندن النغمة التي تودّ أن تختم بها الجملة. ابحث عنها على البيانو مفتاحًا تلو الآخر. لا تحتاج إلى سمع مطلق لهذا. اعزف على هذه النغمة تآلفًا ثلاثيًا كبيرًا وآخر صغيرًا وقارن كلًّا منهما بالموضع الذي يستقر فيه لحن اللازمة.</p>
+        <p>جرّب في موضع آخر. قد ينتهي اللحن على الدرجة الثالثة أو الخامسة أيضًا. حتى لو عرفت جميع النغمات فقد يبقى لديك بعض الشك. يشترك سلّم ⁦C⁩ الكبير وسلّم ⁦A⁩ الصغير الطبيعي في النغمات السبع نفسها. إلى أيّهما تميل إلى العودة كل مرة، ⁦C⁩ أم ⁦A⁩؟</p>
+        <p>هل يبدو الخياران ممكنين؟ بعض تتابعات التآلفات المتكرّرة تترك السؤال مفتوحًا. وإذا شعرت بالاستقرار عند نغمة مختلفة في المقطع عمّا في اللازمة، فربما تغيّر المقام.</p>
+      </div>`,
+    sv: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Lyssningsövning</span>
+        <h2>Hur skulle du avsluta melodin?</h2>
+        <p class="article-lead">Flöjten och pianot tystnar strax före slutet. Nynna den ton som du vill att stycket ska sluta på. Snart kan du sätta namn på den.</p>
+
+        <div class="article-highlight-box">
+          <h3>Jämför din ton</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi utan slut</button>
+          </div>
+          <p>Fortsätt nynna och spela en ton i taget. Vilken stämmer med din? En oktav högre eller lägre går lika bra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>På vilken ton hittar du vila?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Flöjten stannar på E. Fortsatte du nynna på E? Prova att gå ner en helton till <strong>D</strong>. Hör hur spänningen i pianostämman släpper. D är <strong>grundtonen</strong> i den här tonarten.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Kontrollera med slutet</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dur eller moll?</h3>
+        <p>Nynna samma grundton till båda sluten. Flöjten landar på D båda gångerna. Lyssna efter den högsta pianotonen i sista ackordet.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ D-moll</button>
+        </div>
+        <p>Du hör ett Fiss redan i början. I slutet i <strong>D-dur</strong> kommer det tillbaka. I det andra slutet är det bara Fiss som sänks en halvton till F. Den stora tersen över D blir en liten ters. Slutackordet skiftar färg medan du nynnar samma ton.</p>
+
+        <div class="article-highlight-box">
+          <h3>Försök igen utan ledtrådar</h3>
+          <p>Flöjten börjar på E. Var vill du landa? Nynna din slutton och leta upp den på ett instrument. Lyssna på det första pianoackordet igen. Låter det som dur eller moll?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andra melodin</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Visa tonarten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Från flöjtens sista ton Giss går du upp en halvton till <strong>A</strong>. Pianot återvänder till första ackordet. A, C och E bildar <strong>A-moll</strong>. För att få A-dur behöver du höja C till Ciss.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Nynna med på A</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Prova med en låt</h3>
+        <p>Pausa strax innan en rad i refrängen tar slut. Nynna den ton du skulle avsluta raden på. Leta upp den på pianot, tangent för tangent. Du behöver inget absolut gehör. Spela en durtreklang och en molltreklang med den grundtonen och jämför dem med stället där refrängen kommer till ro.</p>
+        <p>Prova på ett annat ställe i låten. En melodi kan också sluta på tersen eller kvinten. Till och med om du känner till alla toner kan du vara osäker. C-dur och naturlig A-moll har samma sju toner. Vilken vill du hela tiden tillbaka till, C eller A?</p>
+        <p>Fungerar båda? Vissa ackordföljder som går runt ger inget entydigt svar. Och om melodin vilar på en annan ton i versen än i refrängen kan tonarten ha ändrats.</p>
+      </div>`,
+    el: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Δοκιμή ακρόασης</span>
+        <h2>Πώς θα τελείωνες τη μελωδία;</h2>
+        <p class="article-lead">Το φλάουτο και το πιάνο σταματούν λίγο πριν από το τέλος. Μέσα στη σιωπή σιγοτραγούδησε τη νότα στην οποία θα ήθελες να τελειώσει το κομμάτι. Σε λίγο θα βρεις το όνομά της.</p>
+
+        <div class="article-highlight-box">
+          <h3>Σύγκρινε τη νότα σου</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Μελωδία χωρίς τέλος</button>
+          </div>
+          <p>Συνέχισε να σιγοτραγουδάς και παίξε τις νότες μία μία. Ποια ταιριάζει με τη δική σου; Μια οκτάβα πάνω ή κάτω μετράει κι αυτή.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Ντο</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ρε</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Μι</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Ποια νότα δίνει αίσθηση ηρεμίας;</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Το φλάουτο σταματά στο Μι. Συνέχισες να τραγουδάς το Μι; Δοκίμασε να κατέβεις έναν ολόκληρο τόνο μέχρι το <strong>Ρε</strong>. Άκου πώς λύνεται η ένταση στο πιάνο. Εδώ το Ρε είναι η <strong>τονική</strong>, το κέντρο της τονικότητας.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Άκου το τέλος για έλεγχο</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Μείζονα ή ελάσσονα;</h3>
+        <p>Σιγοτραγούδησε την ίδια τονική και στις δύο καταλήξεις. Το φλάουτο καταλήγει και τις δύο φορές στο Ρε. Πρόσεξε την ψηλότερη νότα του πιάνου στην τελευταία συγχορδία.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ρε μείζονα</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ρε ελάσσονα</button>
+        </div>
+        <p>Το Φα♯ που ακούς στην αρχή επιστρέφει στην κατάληξη σε <strong>Ρε μείζονα</strong>. Στη δεύτερη κατάληξη μόνο το Φα♯ κατεβαίνει ένα ημιτόνιο και γίνεται Φα. Η μεγάλη τρίτη πάνω από το Ρε γίνεται μικρή. Η τελευταία συγχορδία αλλάζει χρώμα ενώ εσύ τραγουδάς την ίδια νότα.</p>
+
+        <div class="article-highlight-box">
+          <h3>Πάλι από την αρχή χωρίς βοήθεια</h3>
+          <p>Το φλάουτο αρχίζει από το Μι. Πού θέλεις να καταλήξεις; Σιγοτραγούδησε την τελευταία νότα και βρες τη σε ένα όργανο. Άκου ξανά την πρώτη συγχορδία του πιάνου. Σου ακούγεται μείζονα ή ελάσσονα;</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Δεύτερη μελωδία</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Δες την τονικότητα</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Από το Σολ♯, την τελευταία νότα του φλάουτου, ανέβα ένα ημιτόνιο στο <strong>Λα</strong>. Το πιάνο επιστρέφει στην πρώτη συγχορδία. Το Λα, το Ντο και το Μι σχηματίζουν τη συγχορδία της <strong>Λα ελάσσονας</strong>. Για τη Λα μείζονα θα έπρεπε να ανεβάσεις το Ντο σε Ντο♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Σιγοτραγούδησε το Λα</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Δοκίμασέ το με ένα τραγούδι</h3>
+        <p>Πάτησε παύση λίγο πριν τελειώσει ένας στίχος του ρεφρέν. Σιγοτραγούδησε τη νότα με την οποία θα έκλεινες τον στίχο. Ψάξε τη στο πιάνο πλήκτρο πλήκτρο. Δεν χρειάζεται να έχεις απόλυτη ακοή. Παίξε πάνω σε αυτή τη νότα μια μείζονα και μια ελάσσονα τρίφωνη συγχορδία. Σύγκρινέ τες με το σημείο όπου ηρεμεί το ρεφρέν.</p>
+        <p>Δοκίμασε και σε άλλο σημείο. Μια μελωδία μπορεί να τελειώνει και στην τρίτη ή την πέμπτη της τονικής συγχορδίας. Ακόμη κι αν ξέρεις όλες τις νότες, μπορεί να έχεις αμφιβολίες. Η Ντο μείζονα και η φυσική Λα ελάσσονα έχουν τις ίδιες επτά νότες. Σε ποια θέλεις να επιστρέφεις κάθε φορά, στο Ντο ή στο Λα;</p>
+        <p>Ταιριάζουν και οι δύο; Κάποιες ακολουθίες συγχορδιών που επαναλαμβάνονται αφήνουν το ερώτημα ανοιχτό. Αν στο κουπλέ βρίσκεις ηρεμία σε άλλη νότα από ό,τι στο ρεφρέν, ίσως έχει αλλάξει η τονικότητα.</p>
       </div>`
   }))
 });
