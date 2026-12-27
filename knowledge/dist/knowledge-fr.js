@@ -3358,50 +3358,50 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>À la prochaine chanson</h3>
         <p>Repère une note tenue dans le refrain. Reviens quelques secondes en arrière. Chante juste la note qui précède, puis la note tenue. Reprends ces deux notes sur « la », sans les paroles. Tu viens de créer ton propre exercice d’intervalles.</p>
       </div>
-    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Where’s beat one?","subtitle":"Jump into a groove mid-bar and find the downbeat.","tag":"Pulse & meter","render":() => `
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Où est le premier temps ?","subtitle":"Prends le groove en cours de route et repère le début de la mesure.","tag":"Pulsation et mesure","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Your foot is tapping. When do you say “one”?</h2>
-        <p class="article-lead">You turn on the radio. The band is already playing, and within seconds you’re tapping along. Now try saying “one” at just the right moment. What tells you when a new bar begins?</p>
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Ton pied bat déjà la mesure. Quand dis-tu « un » ?</h2>
+        <p class="article-lead">Tu allumes la radio. Le groupe joue déjà et en quelques secondes, ton pied suit le rythme. Essaie de dire « un » au bon moment. À quoi reconnais-tu le début d’une nouvelle mesure ?</p>
         <div class="article-highlight-box">
-          <h3>Jump in mid-bar</h3>
-          <p>Tap your foot to the bright, steady hits of the hi-hat. Keep your foot going and tap your hand only where you think beat one falls. Your hand should tap once for every four foot taps.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Play</span></button>
-          <p>Does the clip start on beat one, two, three or four? Listen again if you like before checking your answer.</p>
+          <h3>En plein milieu de la mesure</h3>
+          <p>Tape du pied sur les coups clairs et réguliers du charleston. Garde ce mouvement et tape de la main uniquement là où tu situes le premier temps. Pour quatre coups de pied, ta main tape une fois.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Écouter</span></button>
+          <p>L’extrait commence-t-il sur le premier, le deuxième, le troisième ou le quatrième temps ? Réécoute si tu veux avant de vérifier.</p>
         </div>
 
-        <h3>What each instrument tells you</h3>
-        <p>The <strong>hi-hat</strong> gives you the pulse here. The hits are evenly spaced. In <strong>4/4 time</strong> you group those beats into fours. The first beat of each group is the downbeat, or beat one.</p>
-        <p>The <strong>snare</strong> sounds like a sharp handclap. In this groove it lands on beats two and four. Say “two” and “four” in turn with each clap. Swap them around and they still fit the snare.</p>
-        <p>Now listen to the low <strong>kick drum</strong>. It alternates between a single hit and two hits close together. Which one lines up with the piano?</p>
+        <h3>Les indices que donne chaque instrument</h3>
+        <p>Ici, le <strong>charleston</strong> te donne la pulsation. Les coups sont régulièrement espacés. Dans une <strong>mesure à 4/4</strong>, tu regroupes les temps par quatre. Le premier de chaque groupe est le « un ».</p>
+        <p>La <strong>caisse claire</strong> sonne comme un claquement de mains bien net. Dans ce groove, elle marque les temps deux et quatre. Dis « deux » et « quatre » en alternance sur chaque coup. Même en les inversant, tu tombes toujours sur la caisse claire.</p>
+        <p>Écoute maintenant le son grave de la <strong>grosse caisse</strong>. Elle alterne un coup isolé et deux coups rapprochés. Que joue-t-elle au moment où le piano entre ?</p>
 
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove A and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Vérifie le groove A et compte</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You come in on <strong>beat two</strong>. Count “two – three and – four – <strong>one</strong>.” The second low hit lands on “and.” Keep your foot steady. It’s only on your fourth foot tap that you hear the piano join the single kick.</p>
-            <p>A bright wooden click now marks each downbeat. The numbers show where you are in the bar.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Count groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Tu arrives sur le <strong>deuxième temps</strong>. Compte « deux – trois et – quatre – <strong>un</strong> ». Le deuxième coup grave tombe sur le « et ». Garde le pied régulier. C’est au quatrième battement du pied que tu entends le piano et le coup isolé de grosse caisse ensemble.</p>
+            <p>Un son de bois clair marque maintenant chaque premier temps. Les chiffres indiquent où tu en es dans la mesure.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Compter le groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Écouter</span></button>
           </div>
         </details>
 
-        <h3>Does beat one have to be the loudest?</h3>
-        <p>No. Beat one is a position in the bar. A band can play softly there or even leave a rest. Count “one, two, three, four” out loud. Next time, think “one” silently and come back in on “two.” Your foot keeps the place of the missing beat.</p>
+        <h3>Le premier temps est-il forcément le plus fort ?</h3>
+        <p>Non. Le premier temps est une place dans la mesure. Le groupe peut y jouer doucement ou même laisser un silence. Compte « un, deux, trois, quatre » à voix haute. Au tour suivant, pense le « un » en silence et reprends à voix haute sur « deux ». Ton pied garde la place du « un ».</p>
 
         <div class="article-highlight-box">
-          <h3>Try it without a kick on beat one</h3>
-          <p>The second clip starts in a different place. The kick drum now plays only the double hit. Tap your hand on beat one again. Which beat does the clip start on?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Play</span></button>
+          <h3>Essaie sans grosse caisse sur le premier temps</h3>
+          <p>Le deuxième extrait commence ailleurs dans la mesure. La grosse caisse ne joue plus que les deux coups rapprochés. Tape de nouveau de la main sur le premier temps. Sur quel temps commence l’extrait ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Écouter</span></button>
         </div>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove B and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Vérifie le groove B et compte</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The double hit gives away <strong>beat three</strong>. Count “three and – four – <strong>one</strong>.” The piano comes in on your third foot tap. That’s the start of the new bar, even though the kick is silent.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Count groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Le double coup te révèle le <strong>troisième temps</strong>. Compte « trois et – quatre – <strong>un</strong> ». Le piano entre dès le troisième battement du pied. La nouvelle mesure commence là, même si la grosse caisse se tait.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Compter le groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Écouter</span></button>
           </div>
         </details>
 
-        <h3>Try it with your next song</h3>
-        <p>Tap along without counting at first. Listen for a bass pattern starting over or a chord change. Try counting from one there and keep going for a few bars. Does it still fit the next time around? If all you hear is a steady pulse, several ways of counting may fit. Wait for another part to come in.</p>
+        <h3>Et dans la prochaine chanson ?</h3>
+        <p>Tape d’abord du pied sans compter. Repère le retour d’un motif de basse ou un changement d’accord. Essaie de placer ton « un » à cet endroit et continue à compter quelques mesures. Est-ce que ça tombe encore juste au tour suivant ? Si tu n’entends qu’une pulsation régulière, plusieurs façons de compter sont possibles. Attends qu’un autre instrument entre.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};

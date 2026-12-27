@@ -3350,50 +3350,50 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Коли слухатимеш наступну пісню</h3>
         <p>Знайди довгу ноту в приспіві. Відмотай запис на кілька секунд назад. Заспівай лише ноту перед довгою, а потім саму довгу ноту. Повтори ці дві ноти без слів на склад «ла». Ось і твоя власна вправа на інтервали з пісні.</p>
       </div>
-    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Where’s beat one?","subtitle":"Jump into a groove mid-bar and find the downbeat.","tag":"Pulse & meter","render":() => `
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Де «раз»?","subtitle":"Долучися посеред груву й знайди початок такту.","tag":"Пульс і такт","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Your foot is tapping. When do you say “one”?</h2>
-        <p class="article-lead">You turn on the radio. The band is already playing, and within seconds you’re tapping along. Now try saying “one” at just the right moment. What tells you when a new bar begins?</p>
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Нога вже відбиває пульс. А коли сказати «раз»?</h2>
+        <p class="article-lead">Вмикаєш радіо. Гурт уже грає, і за кілька секунд ти відбиваєш ритм ногою. Спробуй сказати «раз» саме вчасно. Що підказує тобі, де починається новий такт?</p>
         <div class="article-highlight-box">
-          <h3>Jump in mid-bar</h3>
-          <p>Tap your foot to the bright, steady hits of the hi-hat. Keep your foot going and tap your hand only where you think beat one falls. Your hand should tap once for every four foot taps.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Play</span></button>
-          <p>Does the clip start on beat one, two, three or four? Listen again if you like before checking your answer.</p>
+          <h3>Почни посеред такту</h3>
+          <p>Відбивай ногою дзвінкі рівномірні удари хай-хета. Продовжуй рухати ногою, а рукою стукай лише там, де, на твою думку, припадає «раз». На чотири удари ногою припадає один удар рукою.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Грув A</span><span class="demo-action">Грати</span></button>
+          <p>Уривок починається на раз, два, три чи чотири? Можеш послухати ще раз, перш ніж перевіряти.</p>
         </div>
 
-        <h3>What each instrument tells you</h3>
-        <p>The <strong>hi-hat</strong> gives you the pulse here. The hits are evenly spaced. In <strong>4/4 time</strong> you group those beats into fours. The first beat of each group is the downbeat, or beat one.</p>
-        <p>The <strong>snare</strong> sounds like a sharp handclap. In this groove it lands on beats two and four. Say “two” and “four” in turn with each clap. Swap them around and they still fit the snare.</p>
-        <p>Now listen to the low <strong>kick drum</strong>. It alternates between a single hit and two hits close together. Which one lines up with the piano?</p>
+        <h3>Що підказує кожен інструмент</h3>
+        <p>Тут <strong>хай-хет</strong> задає пульс. Удари звучать через рівні проміжки часу. У <strong>розмірі 4/4</strong> ти групуєш долі по чотири. Перша доля кожної групи — це «раз».</p>
+        <p>Звук <strong>малого барабана</strong> нагадує гучний плескіт у долоні. У цьому груві він звучить на два й чотири. На кожен удар кажи по черзі «два» й «чотири». Навіть якщо поміняєш їх місцями, вони й далі збігатимуться з ударами малого барабана.</p>
+        <p>Тепер послухай низький звук <strong>басового барабана</strong>. Поодинокий удар чергується з двома швидкими ударами поспіль. Що збігається зі вступом фортепіано?</p>
 
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove A and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Перевір грув A й рахуй разом</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You come in on <strong>beat two</strong>. Count “two – three and – four – <strong>one</strong>.” The second low hit lands on “and.” Keep your foot steady. It’s only on your fourth foot tap that you hear the piano join the single kick.</p>
-            <p>A bright wooden click now marks each downbeat. The numbers show where you are in the bar.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Count groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Ти починаєш із <strong>другої долі</strong>. Рахуй «два – три і – чотири – <strong>раз</strong>». Другий низький удар припадає на «і». Ногою тримай той самий темп. Лише на четвертий удар ногою ти почуєш фортепіано разом з одиночним ударом басового барабана.</p>
+            <p>Тепер кожну першу долю позначає дзвінкий стукіт дерев’яного бруска. Цифри показують, де ти в такті.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Рахуй із грувом A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Грати</span></button>
           </div>
         </details>
 
-        <h3>Does beat one have to be the loudest?</h3>
-        <p>No. Beat one is a position in the bar. A band can play softly there or even leave a rest. Count “one, two, three, four” out loud. Next time, think “one” silently and come back in on “two.” Your foot keeps the place of the missing beat.</p>
+        <h3>Чи обов’язково «раз» звучить найгучніше?</h3>
+        <p>Ні. «Раз» — це місце в такті. Гурт може грати там тихо або й зробити паузу. Порахуй уголос «раз, два, три, чотири». Наступного разу скажи «раз» подумки й продовж уголос із «два». Нога позначить місце пропущеної долі.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it without a kick on beat one</h3>
-          <p>The second clip starts in a different place. The kick drum now plays only the double hit. Tap your hand on beat one again. Which beat does the clip start on?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Play</span></button>
+          <h3>Спробуй без басового барабана на «раз»</h3>
+          <p>Другий уривок починається в іншому місці. Басовий барабан тепер грає тільки подвійний удар. Знову стукай рукою на «раз». З якої долі починається запис?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Грув B</span><span class="demo-action">Грати</span></button>
         </div>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove B and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Перевір грув B й рахуй разом</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The double hit gives away <strong>beat three</strong>. Count “three and – four – <strong>one</strong>.” The piano comes in on your third foot tap. That’s the start of the new bar, even though the kick is silent.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Count groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Подвійний удар видає <strong>третю долю</strong>. Рахуй «три і – чотири – <strong>раз</strong>». Фортепіано вступає вже на третій удар ногою. Саме тут починається новий такт, хоча басовий барабан мовчить.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Рахуй із грувом B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Грати</span></button>
           </div>
         </details>
 
-        <h3>Try it with your next song</h3>
-        <p>Tap along without counting at first. Listen for a bass pattern starting over or a chord change. Try counting from one there and keep going for a few bars. Does it still fit the next time around? If all you hear is a steady pulse, several ways of counting may fit. Wait for another part to come in.</p>
+        <h3>А в наступній пісні?</h3>
+        <p>Спершу відбивай пульс без лічби. Прислухайся, де повторюється басова фігура чи змінюється акорд. Спробуй сказати там «раз» і порахуй ще кілька тактів. Чи збігається наступного разу? Якщо чути тільки рівномірний пульс, може підійти кілька способів лічби. Зачекай, доки долучиться ще один голос.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};

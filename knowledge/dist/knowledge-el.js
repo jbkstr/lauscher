@@ -3386,50 +3386,50 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Στο επόμενο τραγούδι</h3>
         <p>Βρες μια νότα που κρατάει στο ρεφρέν. Γύρνα λίγα δευτερόλεπτα πίσω. Τραγούδησε μόνο την προηγούμενη νότα και μετά τη νότα που κρατάει. Επανάλαβε τις δύο νότες στη συλλαβή «λα», χωρίς τα λόγια. Μόλις έφτιαξες τη δική σου άσκηση διαστημάτων.</p>
       </div>
-    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Where’s beat one?","subtitle":"Jump into a groove mid-bar and find the downbeat.","tag":"Pulse & meter","render":() => `
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Πού είναι το ένα;","subtitle":"Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου.","tag":"Παλμός και μέτρο","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Your foot is tapping. When do you say “one”?</h2>
-        <p class="article-lead">You turn on the radio. The band is already playing, and within seconds you’re tapping along. Now try saying “one” at just the right moment. What tells you when a new bar begins?</p>
+        <span class="k-card-tag tag-sage">Πείραμα ακρόασης</span>
+        <h2>Το πόδι σου χτυπά ήδη ρυθμικά. Πότε λες «ένα»;</h2>
+        <p class="article-lead">Ανοίγεις το ραδιόφωνο. Η μπάντα παίζει ήδη και σε λίγα δευτερόλεπτα κρατάς τον ρυθμό με το πόδι. Δοκίμασε τώρα να πεις «ένα» την κατάλληλη στιγμή. Πώς καταλαβαίνεις πότε αρχίζει ένα νέο μέτρο;</p>
         <div class="article-highlight-box">
-          <h3>Jump in mid-bar</h3>
-          <p>Tap your foot to the bright, steady hits of the hi-hat. Keep your foot going and tap your hand only where you think beat one falls. Your hand should tap once for every four foot taps.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Play</span></button>
-          <p>Does the clip start on beat one, two, three or four? Listen again if you like before checking your answer.</p>
+          <h3>Μπες στη μέση του μέτρου</h3>
+          <p>Ακολούθησε με το πόδι τα σταθερά, ψιλά χτυπήματα του χάι-χατ. Συνέχισε με το πόδι και χτύπα το χέρι μόνο εκεί που νομίζεις ότι πέφτει το ένα. Σε κάθε τέσσερα χτυπήματα του ποδιού αντιστοιχεί ένα του χεριού.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Γκρουβ A</span><span class="demo-action">Αναπαραγωγή</span></button>
+          <p>Το απόσπασμα αρχίζει στο ένα, στο δύο, στο τρία ή στο τέσσερα; Αν θέλεις, άκου ξανά πριν δεις την απάντηση.</p>
         </div>
 
-        <h3>What each instrument tells you</h3>
-        <p>The <strong>hi-hat</strong> gives you the pulse here. The hits are evenly spaced. In <strong>4/4 time</strong> you group those beats into fours. The first beat of each group is the downbeat, or beat one.</p>
-        <p>The <strong>snare</strong> sounds like a sharp handclap. In this groove it lands on beats two and four. Say “two” and “four” in turn with each clap. Swap them around and they still fit the snare.</p>
-        <p>Now listen to the low <strong>kick drum</strong>. It alternates between a single hit and two hits close together. Which one lines up with the piano?</p>
+        <h3>Τι σου δείχνει κάθε όργανο</h3>
+        <p>Εδώ το <strong>χάι-χατ</strong> δίνει τον παλμό. Τα χτυπήματα απέχουν το ίδιο μεταξύ τους. Στο <strong>μέτρο 4/4</strong> μετράς τους χτύπους σε ομάδες των τεσσάρων. Ο πρώτος χτύπος κάθε ομάδας είναι το ένα.</p>
+        <p>Το <strong>ταμπούρο</strong> ακούγεται σαν δυνατό παλαμάκι. Σε αυτό το γκρουβ πέφτει στο δύο και στο τέσσερα. Σε κάθε παλαμάκι λέγε εναλλάξ «δύο» και «τέσσερα». Ακόμα κι αν τα αντιστρέψεις, πάλι ταιριάζουν με το ταμπούρο.</p>
+        <p>Άκου τώρα τον βαθύ ήχο της <strong>κάσας</strong>. Ακούς εναλλάξ ένα μονό χτύπημα και δύο κοντινά χτυπήματα. Ποιο συμπίπτει με το πιάνο;</p>
 
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove A and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Έλεγξε το γκρουβ A και μέτρα μαζί</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You come in on <strong>beat two</strong>. Count “two – three and – four – <strong>one</strong>.” The second low hit lands on “and.” Keep your foot steady. It’s only on your fourth foot tap that you hear the piano join the single kick.</p>
-            <p>A bright wooden click now marks each downbeat. The numbers show where you are in the bar.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Count groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Μπαίνεις στον <strong>δεύτερο χτύπο</strong>. Μέτρα «δύο – τρία και – τέσσερα – <strong>ένα</strong>». Το δεύτερο βαθύ χτύπημα πέφτει στο «και». Κράτα σταθερό τέμπο με το πόδι. Μόνο στο τέταρτο χτύπημα του ποδιού ακούς το πιάνο μαζί με το μονό χτύπημα της κάσας.</p>
+            <p>Τώρα ένας καθαρός ξύλινος ήχος σημαδεύει κάθε «ένα». Οι αριθμοί δείχνουν πού βρίσκεσαι στο μέτρο.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Μέτρα με το γκρουβ A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Αναπαραγωγή</span></button>
           </div>
         </details>
 
-        <h3>Does beat one have to be the loudest?</h3>
-        <p>No. Beat one is a position in the bar. A band can play softly there or even leave a rest. Count “one, two, three, four” out loud. Next time, think “one” silently and come back in on “two.” Your foot keeps the place of the missing beat.</p>
+        <h3>Πρέπει το ένα να ακούγεται πιο δυνατά;</h3>
+        <p>Όχι. Το ένα είναι μια θέση στο μέτρο. Η μπάντα μπορεί εκεί να παίξει σιγά ή να αφήσει παύση. Μέτρα δυνατά «ένα, δύο, τρία, τέσσερα». Την επόμενη φορά πες το «ένα» από μέσα σου και συνέχισε δυνατά από το «δύο». Το πόδι σου κρατά τη θέση του ενός.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it without a kick on beat one</h3>
-          <p>The second clip starts in a different place. The kick drum now plays only the double hit. Tap your hand on beat one again. Which beat does the clip start on?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Play</span></button>
+          <h3>Δοκίμασε χωρίς κάσα στο ένα</h3>
+          <p>Το δεύτερο απόσπασμα αρχίζει σε άλλο σημείο. Η κάσα παίζει μόνο το διπλό χτύπημα. Χτύπα πάλι το χέρι στο ένα. Σε ποιον χτύπο αρχίζει η ηχογράφηση;</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Γκρουβ B</span><span class="demo-action">Αναπαραγωγή</span></button>
         </div>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove B and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Έλεγξε το γκρουβ B και μέτρα μαζί</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The double hit gives away <strong>beat three</strong>. Count “three and – four – <strong>one</strong>.” The piano comes in on your third foot tap. That’s the start of the new bar, even though the kick is silent.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Count groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Το διπλό χτύπημα προδίδει τον <strong>τρίτο χτύπο</strong>. Μέτρα «τρία και – τέσσερα – <strong>ένα</strong>». Το πιάνο μπαίνει ήδη στο τρίτο χτύπημα του ποδιού. Εκεί αρχίζει το νέο μέτρο, παρόλο που η κάσα σιωπά.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Μέτρα με το γκρουβ B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Αναπαραγωγή</span></button>
           </div>
         </details>
 
-        <h3>Try it with your next song</h3>
-        <p>Tap along without counting at first. Listen for a bass pattern starting over or a chord change. Try counting from one there and keep going for a few bars. Does it still fit the next time around? If all you hear is a steady pulse, several ways of counting may fit. Wait for another part to come in.</p>
+        <h3>Και στο επόμενο τραγούδι;</h3>
+        <p>Κράτα πρώτα τον ρυθμό χωρίς να μετράς. Άκου πού ξαναρχίζει ένα μοτίβο του μπάσου ή αλλάζει μια συγχορδία. Δοκίμασε να βάλεις εκεί το ένα και μέτρα μερικά μέτρα ακόμα. Ταιριάζει και την επόμενη φορά; Αν ακούς μόνο έναν σταθερό παλμό, μπορεί να ταιριάζουν πολλοί τρόποι μέτρησης. Περίμενε να μπει άλλη μια φωνή.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_EL = {"2,1":"<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.","3,2":"<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.","4,3":"<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.","5,4":"<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.","6,5":"<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.","5,3":"<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.","45,32":"<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!","16,15":"<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."};

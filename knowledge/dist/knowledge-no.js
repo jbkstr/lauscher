@@ -3447,50 +3447,50 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Neste gang du hører en sang</h3>
         <p>Finn en lang tone i refrenget. Spol noen sekunder tilbake. Syng bare tonen rett før og så den lange tonen. Gjenta de to tonene på «la» uten teksten. Nå har du laget din egen intervalløvelse av sangen.</p>
       </div>
-    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Where’s beat one?","subtitle":"Jump into a groove mid-bar and find the downbeat.","tag":"Pulse & meter","render":() => `
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Hvor er eneren?","subtitle":"Kom inn midt i grooven og finn starten på takten.","tag":"Puls og takt","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Your foot is tapping. When do you say “one”?</h2>
-        <p class="article-lead">You turn on the radio. The band is already playing, and within seconds you’re tapping along. Now try saying “one” at just the right moment. What tells you when a new bar begins?</p>
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Foten går allerede i takt. Når sier du «én»?</h2>
+        <p class="article-lead">Du slår på radioen. Bandet er i full gang, og etter noen sekunder tramper du takten. Prøv å si «én» på riktig tidspunkt. Hva forteller deg at en ny takt begynner?</p>
         <div class="article-highlight-box">
-          <h3>Jump in mid-bar</h3>
-          <p>Tap your foot to the bright, steady hits of the hi-hat. Keep your foot going and tap your hand only where you think beat one falls. Your hand should tap once for every four foot taps.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Play</span></button>
-          <p>Does the clip start on beat one, two, three or four? Listen again if you like before checking your answer.</p>
+          <h3>Start midt i takten</h3>
+          <p>Følg de lyse, jevne slagene på hi-haten med foten. Hold foten i gang og klapp med hånden bare der du tror eneren er. For hvert fjerde slag med foten slår du én gang med hånden.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Spill av</span></button>
+          <p>Begynner klippet på første, andre, tredje eller fjerde slag? Lytt gjerne en gang til før du sjekker.</p>
         </div>
 
-        <h3>What each instrument tells you</h3>
-        <p>The <strong>hi-hat</strong> gives you the pulse here. The hits are evenly spaced. In <strong>4/4 time</strong> you group those beats into fours. The first beat of each group is the downbeat, or beat one.</p>
-        <p>The <strong>snare</strong> sounds like a sharp handclap. In this groove it lands on beats two and four. Say “two” and “four” in turn with each clap. Swap them around and they still fit the snare.</p>
-        <p>Now listen to the low <strong>kick drum</strong>. It alternates between a single hit and two hits close together. Which one lines up with the piano?</p>
+        <h3>Hva instrumentene forteller deg</h3>
+        <p>Her gir <strong>hi-haten</strong> deg pulsen. Det er like lang tid mellom slagene. I <strong>4/4-takt</strong> samler du fire og fire slag. Første slag i hver gruppe er eneren.</p>
+        <p>Lyden av <strong>skarptrommen</strong> ligner et kraftig håndklapp. I denne grooven kommer den på to og fire. Si «to» og «fire» annenhver gang du hører klappet. Bytter du om på dem, passer det fortsatt med skarptrommen.</p>
+        <p>Lytt nå til den dype <strong>stortrommen</strong>. Den veksler mellom et enkelt slag og to slag tett etter hverandre. Hva faller sammen med pianoet?</p>
 
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove A and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Sjekk groove A og tell med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You come in on <strong>beat two</strong>. Count “two – three and – four – <strong>one</strong>.” The second low hit lands on “and.” Keep your foot steady. It’s only on your fourth foot tap that you hear the piano join the single kick.</p>
-            <p>A bright wooden click now marks each downbeat. The numbers show where you are in the bar.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Count groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Du kommer inn på <strong>andre slag</strong>. Tell «to – tre og – fire – <strong>én</strong>». Det andre dype slaget kommer på «og». Hold samme tempo med foten. Først på det fjerde slaget med foten hører du pianoet sammen med enkeltslaget på stortrommen.</p>
+            <p>Nå markerer et lyst slag på en treblokk hver ener. Tallene viser hvor du er i takten.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Tell med i groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spill av</span></button>
           </div>
         </details>
 
-        <h3>Does beat one have to be the loudest?</h3>
-        <p>No. Beat one is a position in the bar. A band can play softly there or even leave a rest. Count “one, two, three, four” out loud. Next time, think “one” silently and come back in on “two.” Your foot keeps the place of the missing beat.</p>
+        <h3>Må eneren være det sterkeste slaget?</h3>
+        <p>Nei. Eneren er en plass i takten. Bandet kan spille svakt der eller til og med ta en pause. Tell «én, to, tre, fire» høyt. Neste gang tenker du «én» inni deg og begynner å telle høyt igjen på «to». Foten holder av plassen til eneren.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it without a kick on beat one</h3>
-          <p>The second clip starts in a different place. The kick drum now plays only the double hit. Tap your hand on beat one again. Which beat does the clip start on?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Play</span></button>
+          <h3>Prøv uten stortromme på eneren</h3>
+          <p>Det andre klippet begynner et annet sted. Stortrommen spiller bare dobbeltslaget. Slå igjen med hånden på eneren. Hvilket slag starter klippet på?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Spill av</span></button>
         </div>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove B and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Sjekk groove B og tell med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The double hit gives away <strong>beat three</strong>. Count “three and – four – <strong>one</strong>.” The piano comes in on your third foot tap. That’s the start of the new bar, even though the kick is silent.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Count groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Dobbeltslaget avslører <strong>tredje slag</strong>. Tell «tre og – fire – <strong>én</strong>». Pianoet kommer inn allerede på det tredje slaget med foten. Der begynner den nye takten selv om stortrommen er stille.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Tell med i groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spill av</span></button>
           </div>
         </details>
 
-        <h3>Try it with your next song</h3>
-        <p>Tap along without counting at first. Listen for a bass pattern starting over or a chord change. Try counting from one there and keep going for a few bars. Does it still fit the next time around? If all you hear is a steady pulse, several ways of counting may fit. Wait for another part to come in.</p>
+        <h3>Hva med neste sang?</h3>
+        <p>Følg pulsen med foten uten å telle først. Lytt etter når et bassmønster begynner på nytt eller en akkord skifter. Prøv å legge eneren der og tell videre i noen takter. Passer det neste gang også? Hvis du bare hører en jevn puls, kan flere måter å telle på passe. Vent til en ny stemme kommer inn.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};

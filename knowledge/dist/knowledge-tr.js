@@ -3358,50 +3358,50 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bir sonraki şarkıda dene</h3>
         <p>Nakaratta uzun bir nota bul. Birkaç saniye geri sar. Sadece uzun notanın hemen öncesindeki notayı ve ardından uzun notayı söyle. Sözleri bırakıp iki notayı “la” hecesiyle tekrarla. Böylece şarkıdan kendi aralık alıştırmanı oluşturdun.</p>
       </div>
-    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Where’s beat one?","subtitle":"Jump into a groove mid-bar and find the downbeat.","tag":"Pulse & meter","render":() => `
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Bir nerede?","subtitle":"Groove’a ortasından katıl ve ölçünün başını bul.","tag":"Nabız ve ölçü","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Your foot is tapping. When do you say “one”?</h2>
-        <p class="article-lead">You turn on the radio. The band is already playing, and within seconds you’re tapping along. Now try saying “one” at just the right moment. What tells you when a new bar begins?</p>
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Ayağın tempoyu tutuyor. Peki ne zaman “bir” dersin?</h2>
+        <p class="article-lead">Radyoyu açıyorsun. Grup çoktan çalmaya başlamış, birkaç saniye içinde sen de ayağınla tempo tutuyorsun. Şimdi tam zamanında “bir” demeyi dene. Yeni bir ölçünün başladığını nereden anlıyorsun?</p>
         <div class="article-highlight-box">
-          <h3>Jump in mid-bar</h3>
-          <p>Tap your foot to the bright, steady hits of the hi-hat. Keep your foot going and tap your hand only where you think beat one falls. Your hand should tap once for every four foot taps.</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Play</span></button>
-          <p>Does the clip start on beat one, two, three or four? Listen again if you like before checking your answer.</p>
+          <h3>Ölçünün ortasından başla</h3>
+          <p>Hi-hat’in ince ve düzenli vuruşlarına ayağınla eşlik et. Ayağınla devam ederken elinle yalnızca “bir” olduğunu düşündüğün yerde vur. Ayağınla her dört vuruşta elinle bir kez vur.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Çal</span></button>
+          <p>Kayıt birinci, ikinci, üçüncü yoksa dördüncü vuruşta mı başlıyor? Cevaba bakmadan önce istersen bir kez daha dinle.</p>
         </div>
 
-        <h3>What each instrument tells you</h3>
-        <p>The <strong>hi-hat</strong> gives you the pulse here. The hits are evenly spaced. In <strong>4/4 time</strong> you group those beats into fours. The first beat of each group is the downbeat, or beat one.</p>
-        <p>The <strong>snare</strong> sounds like a sharp handclap. In this groove it lands on beats two and four. Say “two” and “four” in turn with each clap. Swap them around and they still fit the snare.</p>
-        <p>Now listen to the low <strong>kick drum</strong>. It alternates between a single hit and two hits close together. Which one lines up with the piano?</p>
+        <h3>Çalgıların verdiği ipuçları</h3>
+        <p>Burada <strong>hi-hat</strong> sana nabzı veriyor. Vuruşların arası eşit. <strong>4/4’lük ölçüde</strong> vuruşları dörderli gruplarsın. Her grubun ilk vuruşu “bir”dir.</p>
+        <p>Duyduğun <strong>trampet</strong> sesi güçlü bir el çırpmasına benziyor. Bu groove’da trampet iki ve dörtte çalıyor. Her el çırpışında sırayla “iki” ve “dört” de. Yerlerini değiştirsen bile trampete uyar.</p>
+        <p>Şimdi <strong>bas davulun</strong> pes sesini dinle. Bir tek vuruş, ardından birbirine yakın iki vuruş duyuyorsun. Hangisi piyanoyla aynı anda geliyor?</p>
 
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove A and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Groove A’yı kontrol et ve say</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>You come in on <strong>beat two</strong>. Count “two – three and – four – <strong>one</strong>.” The second low hit lands on “and.” Keep your foot steady. It’s only on your fourth foot tap that you hear the piano join the single kick.</p>
-            <p>A bright wooden click now marks each downbeat. The numbers show where you are in the bar.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Count groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Kayda <strong>ikinci vuruşta</strong> katılıyorsun. “İki – üç ve – dört – <strong>bir</strong>” diye say. İkinci pes vuruş “ve”ye denk geliyor. Ayağınla aynı tempoyu koru. Piyanoyu bas davulun tek vuruşuyla birlikte ilk kez ayağının dördüncü vuruşunda duyarsın.</p>
+            <p>Şimdi her “bir”de ince bir tahta sesi duyacaksın. Sayılar ölçünün neresinde olduğunu gösteriyor.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Groove A ile say</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Çal</span></button>
           </div>
         </details>
 
-        <h3>Does beat one have to be the loudest?</h3>
-        <p>No. Beat one is a position in the bar. A band can play softly there or even leave a rest. Count “one, two, three, four” out loud. Next time, think “one” silently and come back in on “two.” Your foot keeps the place of the missing beat.</p>
+        <h3>İlk vuruş en gür ses olmak zorunda mı?</h3>
+        <p>Hayır. “Bir” ölçüde bir yeri belirtir. Grup orada hafifçe çalabilir, hatta susabilir. Yüksek sesle “bir, iki, üç, dört” diye say. İkinci turda “bir”i içinden söyle, “iki”de yeniden sesli saymaya başla. Ayağın “bir”in yerini tutar.</p>
 
         <div class="article-highlight-box">
-          <h3>Try it without a kick on beat one</h3>
-          <p>The second clip starts in a different place. The kick drum now plays only the double hit. Tap your hand on beat one again. Which beat does the clip start on?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Play</span></button>
+          <h3>İlk vuruşta bas davul olmadan dene</h3>
+          <p>İkinci kayıt başka bir yerden başlıyor. Bas davul artık sadece çift vuruşu çalıyor. Yine “bir”de elinle vur. Kayıt kaçıncı vuruşta başlıyor?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Çal</span></button>
         </div>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Check groove B and count along</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Groove B’yi kontrol et ve say</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The double hit gives away <strong>beat three</strong>. Count “three and – four – <strong>one</strong>.” The piano comes in on your third foot tap. That’s the start of the new bar, even though the kick is silent.</p>
-            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Count groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Play</span></button>
+            <p>Çift vuruş <strong>üçüncü vuruşu</strong> ele veriyor. “Üç ve – dört – <strong>bir</strong>” diye say. Piyano ayağının üçüncü vuruşunda giriyor. Bas davul sussa da yeni ölçü orada başlıyor.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Groove B ile say</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Çal</span></button>
           </div>
         </details>
 
-        <h3>Try it with your next song</h3>
-        <p>Tap along without counting at first. Listen for a bass pattern starting over or a chord change. Try counting from one there and keep going for a few bars. Does it still fit the next time around? If all you hear is a steady pulse, several ways of counting may fit. Wait for another part to come in.</p>
+        <h3>Sıradaki şarkıda dene</h3>
+        <p>Önce saymadan tempo tut. Bas kalıbının yeniden başladığı ya da akorun değiştiği yeri dinle. Orada “bir” demeyi dene ve birkaç ölçü daha say. Sonraki turda da uyuyor mu? Yalnızca düzenli bir nabız duyuyorsan birkaç farklı sayma biçimi uyabilir. Başka bir sesin katılmasını bekle.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};

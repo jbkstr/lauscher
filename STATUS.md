@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/wo-ist-die-eins` · „Wo ist die Eins?“ mit zwei Grooves, Zählhilfe und Einstieg ins Taktarttraining auf DE und EN umgesetzt. Weitere Sprachen nach Rücksprache.
+- `codex/wo-ist-die-eins` · „Wo ist die Eins?“ mit zwei Grooves, Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen umgesetzt. Pull Request nach Rücksprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
