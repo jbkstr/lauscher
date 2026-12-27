@@ -2090,10 +2090,10 @@ registerRenderers("physics", {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Hertz (Hz) = rychlost kmitání</strong> <span><code>65 Hz</code> (hluboké <code>C2</code>) kmitne 65krát za sekundu – v prostoru je to vlna opravdu dlouhá <strong>5,24 metru</strong>! <code>440 Hz</code> (<code>A4</code>) měří už jen <strong>78 cm</strong>.</span>
+          <strong>Hertz (Hz) = rychlost kmitání</strong> <span><code>65 Hz</code> (hluboké <code>C2</code>) kmitne 65krát za sekundu – v prostoru je to vlna opravdu dlouhá <strong>5,24 metru</strong>! <code>440 Hz</code> (<code>A4</code>) měří už jen <strong>78 cm</strong>.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Oktáva = dvojnásobná rychlost</strong> <span>Naše ucho myslí v poměrech: <code>220 → 440 Hz</code> (+220 Hz) a <code>440 → 880 Hz</code> (+440 Hz) zní jako přesně stejný skok – obojí je 2:1!</span>
+          <strong>Oktáva = dvojnásobná rychlost</strong> <span>Naše ucho myslí v poměrech: <code>220 → 440 Hz</code> (+220 Hz) a <code>440 → 880 Hz</code> (+440 Hz) zní jako přesně stejný skok – obojí je 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Amplituda = hlasitost</strong> <span>To, jak silně se vlna vychýlí (měří se v decibelech, dB), dělá tón hlasitějším nebo tišším. Rychlosti (výšky tónu) se to netýká.</span>
@@ -2104,9 +2104,9 @@ registerRenderers("physics", {
       </div>
 
       <div class="k-meta-box">
-        <strong>Hned si poslechni – oktávový skok a různé tvary vlny na C4 (261,6 Hz):</strong>
+        <strong>Hned si poslechni – oktávový skok a různé tvary vlny na C4 (261,6 Hz):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Čistá sinusovka</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trojúhelník (měkčí)</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Pila (kousavá)</button>
@@ -2116,7 +2116,7 @@ registerRenderers("physics", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">2. Frekvenční spektrum</span> <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-card-tag tag-peach">2. Frekvenční spektrum</span> <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Zvukový otisk prstu: co všechno je v jednom tónu?</h4>
       <p>
@@ -2154,16 +2154,16 @@ registerRenderers("physics", {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Subbasy a basy (20 – 250 Hz)</strong> <span>Kopák, baskytara a základ. Tyto dlouhé vlny často ucítíš nejdřív v žaludku.</span>
+          <strong>Subbasy a basy (20 – 250 Hz)</strong> <span>Kopák, baskytara a základ. Tyto dlouhé vlny často ucítíš nejdřív v žaludku.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Středy a teplo (250 Hz – 2 kHz)</strong> <span>Tady žije zpěv, tělo klavíru a kytarové akordy. Příliš mnoho zní rychle „jako z hrnce“.</span>
+          <strong>Středy a teplo (250 Hz – 2 kHz)</strong> <span>Tady žije zpěv, tělo klavíru a kytarové akordy. Příliš mnoho zní rychle „jako z hrnce“.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Prezence a ostrost (2 – 6 kHz)</strong> <span>Souhlásky jako „T“ a „K“, cvaknutí trsátka a jasnost. Naše ucho je tu obzvlášť citlivé.</span>
+          <strong>Prezence a ostrost (2 – 6 kHz)</strong> <span>Souhlásky jako „T“ a „K“, cvaknutí trsátka a jasnost. Naše ucho je tu obzvlášť citlivé.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Vzduch a lesk (6 – 20 kHz)</strong> <span>Třpyt činelů, jemný dech a hedvábný prostor až po hranici lidského sluchu.</span>
+          <strong>Vzduch a lesk (6 – 20 kHz)</strong> <span>Třpyt činelů, jemný dech a hedvábný prostor až po hranici lidského sluchu.</span>
         </div>
       </div>
     </article>
@@ -2204,7 +2204,7 @@ registerRenderers("physics", {
         Když brnkneš na strunu upevněnou vlevo i vpravo, zůstanou její konce v klidu. Proto kmitá současně jako celek, po polovinách (dvakrát rychleji), po třetinách (třikrát rychleji), po čtvrtinách… V každém jednotlivém tónu tak od přírody vzniká celý žebřík skrytých harmonických tónů!
       </p>
       <p>
-        Klepni na dlaždice! Obzvlášť zajímavé jsou fialově označené tóny <strong>7</strong> a <strong>11</strong> („alpské fa“): leží <em>mezi</em> dvěma klávesami klavíru (7 asi 31 centů pod b) – čistá, nefalšovaná příroda.
+        Klepni na dlaždice! Obzvlášť zajímavé jsou fialově označené tóny <strong>7</strong> a <strong>11</strong> („alpské fa“): leží <em>mezi</em> dvěma klávesami klavíru (7 asi 31 centů pod b) – čistá, nefalšovaná příroda.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_CS.map(ot => `
@@ -2234,10 +2234,10 @@ registerRenderers("physics", {
         Když dvě struny znějí skoro stejně vysoko, jejich hřebeny se chvíli potkávají (dvojnásobně hlasitě) a hned potom jdou přesně proti sobě (na chvíli ticho). Tomuto slyšitelnému vlnění („vau-vau-vau“) se říká <strong>rázy</strong>. Kolikrát za sekundu pulsují, prozradí přesně <strong>rozdíl v hertzech</strong>! Když jsou obě struny dokonale naladěné, vlnění se úplně uklidní.
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · dokonalý klid)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2× za s)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · rychlé chvění)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · drsné tření)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · dokonalý klid)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2× za s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · rychlé chvění)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · drsné tření)</button>
       </div>
     </article>
 
@@ -2250,7 +2250,7 @@ registerRenderers("physics", {
         Zvláštní rozmar fyziky: když navrstvíš 12 čistých kvint (3:2), skončíš o kousek moc vysoko – asi o <strong>23,5 centu</strong> výš než 7 přesných oktáv! Kdyby ladič naladil C dur úplně čistě, vzdálené tóniny jako Fis dur by zněly příšerně falešně.
       </p>
       <p>
-        Chytrý kompromis naší moderní hudby se jmenuje <strong>rovnoměrně temperované ladění</strong>: oktáva se prostě rozdělí na 12 přesně stejných krůčků. Každá píseň teď sice funguje v každé tónině – naše velká tercie (C–E) je ale na každém klavíru asi o <strong>14 centů výš</strong> než čistá přirozená tercie. Poslechni si rozdíl mezi teoretickým čistým laděním a skutečnou nahrávkou klavíru:
+        Chytrý kompromis naší moderní hudby se jmenuje <strong>rovnoměrně temperované ladění</strong>: oktáva se prostě rozdělí na 12 přesně stejných krůčků. Každá píseň teď sice funguje v každé tónině – naše velká tercie (C–E) je ale na každém klavíru asi o <strong>14 centů výš</strong> než čistá přirozená tercie. Poslechni si rozdíl mezi teoretickým čistým laděním a skutečnou nahrávkou klavíru:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -2260,7 +2260,7 @@ registerRenderers("physics", {
           <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Čistý kvintakord C dur</button>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Klavír / temperovaně (+14 ct)</h5>
+          <h5>Klavír / temperovaně (+14 ct)</h5>
           <p>Skutečné studiové nahrávky klavíru: lehké chvění – zato se dá hrát ve všech 12 tóninách:</p>
           <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Klavírní tercie (nahrávka C4 + E4)</button>
           <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Klavír C dur (nahrávka)</button>

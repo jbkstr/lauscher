@@ -1193,8 +1193,8 @@ registerArticle({
           <div class="k-compare-box is-peach">
             <h5>Těsné a drsné (hluboký rejstřík)</h5>
             <p>Dva tóny se ve vnitřním uchu tlačí do stejného kritického pásma:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ V. tercie v basu (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ M. sekunda v basu (C2+Des2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ V. tercie v base (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ M. sekunda v base (C2+Des2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Jasné a oddělené (střed / široko)</h5>

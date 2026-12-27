@@ -328,7 +328,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <div class="article-highlight-box">
         <h4>Pomůcky, zpěv, zápis a zkouška</h4>
-        <p>Nahoře tě <strong>Zpívat s sebou</strong> (volitelně s pauzou na broukání) zve k dozpívání zpátky na Do; vpravo vedle upravíš <strong>tempo (BPM)</strong>. Nad klaviaturou je <strong>tlačítko tóniny</strong> (zahraje durový nebo mollový akord tóniky), <strong>Tónika (Do)</strong> a <strong>Tón znovu</strong>. Dole opakuje <strong>tlačítko Smyčka</strong> cílový tón každé 3 sekundy, <strong>Jen poslech</strong> úlohu automaticky vyřeší i s rozvodem. Mezi <strong>slabikami</strong> a <strong>čísly stupňů</strong> (<code>1–7</code>, případně <code>♭3, ♭6, ♭7</code>) a také <strong>Automaticky dál</strong> přepínáš v <strong>nastavení aplikace</strong> – a <strong>zkouška kategorie</strong> prověří dur, moll, poloviny, střídání dur a moll i tvou vlastní tóninu.</p>
+        <p>Nahoře tě <strong>Zpívat si k tomu</strong> (volitelně s pauzou na broukání) zve k dozpívání zpátky na Do; vpravo vedle upravíš <strong>tempo (BPM)</strong>. Nad klaviaturou je <strong>tlačítko tóniny</strong> (zahraje durový nebo mollový akord tóniky), <strong>Tónika (Do)</strong> a <strong>Tón znovu</strong>. Dole opakuje <strong>tlačítko Smyčka</strong> cílový tón každé 3 sekundy, <strong>Jen poslech</strong> úlohu automaticky vyřeší i s rozvodem. Mezi <strong>slabikami</strong> a <strong>čísly stupňů</strong> (<code>1–7</code>, případně <code>♭3, ♭6, ♭7</code>) a také <strong>Automaticky dál</strong> přepínáš v <strong>nastavení aplikace</strong> – a <strong>zkouška kategorie</strong> prověří dur, moll, poloviny, střídání dur a moll i tvou vlastní tóninu.</p>
       </div>
     `,
     tr: `

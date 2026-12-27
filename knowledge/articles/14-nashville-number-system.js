@@ -1360,7 +1360,7 @@ registerArticle({
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>1/3 (C/E) — První obrat s tercií v basu</strong> <span>Spojuje <strong>1 → 1/3 → 4</strong> (C → C/E → F) nádherně plynulou basovou linkou (C → E → F).</span>
+              <strong>1/3 (C/E) — První obrat s tercií v base</strong> <span>Spojuje <strong>1 → 1/3 → 4</strong> (C → C/E → F) nádherně plynulou basovou linkou (C → E → F).</span>
             </div>
           </div>
           <div class="song-cheat-row">

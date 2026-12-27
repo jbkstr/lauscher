@@ -255,7 +255,7 @@ registerArticle({
     cs: `
       <div class="article-body">
         <h2>Jeden akord, dvě úpravy</h2>
-        <p class="article-lead">Voicing je rozložení akordických tónů do hlasů. Poslechni si dvakrát C7. Základní tón C zůstává v basu. Který tón se přesune nahoru?</p>
+        <p class="article-lead">Voicing je rozložení akordických tónů do hlasů. Poslechni si dvakrát C7. Základní tón C zůstává v base. Který tón se přesune nahoru?</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 úzce</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 široce</button>

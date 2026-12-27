@@ -786,10 +786,10 @@ registerArticle({
         </div>
 
         <h3>Řešení: všechny půltóny stejně velké</h3>
-        <p><strong>Rovnoměrně temperované ladění</strong> rozdělí koma spravedlivě mezi všech dvanáct kvint. Každý půltón je přesně stejně velký (100 centů). Důsledky:</p>
+        <p><strong>Rovnoměrně temperované ladění</strong> rozdělí koma spravedlivě mezi všech dvanáct kvint. Každý půltón je přesně stejně velký (100 centů). Důsledky:</p>
         <ul class="article-steps-list">
-          <li><strong>Kvinty:</strong> jen asi o 2 centy menší – prakticky čisté. Uslyšíš nanejvýš pomalé rázy.</li>
-          <li><strong>Velké tercie:</strong> asi o 14 centů větší. Při pozorném poslechu si všimneš rychlého chvění ve zvuku.</li>
+          <li><strong>Kvinty:</strong> jen asi o 2 centy menší – prakticky čisté. Uslyšíš nanejvýš pomalé rázy.</li>
+          <li><strong>Velké tercie:</strong> asi o 14 centů větší. Při pozorném poslechu si všimneš rychlého chvění ve zvuku.</li>
           <li><strong>Zato:</strong> každá tónina zní stejně dobře a modulovat nebo transponovat se dá bez omezení.</li>
         </ul>
         <div class="article-highlight-box">
@@ -824,8 +824,8 @@ registerArticle({
         <h3>Co s tím má společného ladička</h3>
         <ul class="article-steps-list">
           <li><strong>Rovnoměrně temperované:</strong> standardní nastavení. Každá struna se ladí na svou temperovanou výšku.</li>
-          <li><strong>Sweetened (kytara, v části „Intonace“):</strong> Pražce jsou rozmístěné rovnoměrně temperovaně, ale při hmatání napětí strun a tlak prstů mnoho tónů lehce zvýší. Ladění Sweetened proto ladí většinu strun o 0,5 až něco přes 2 centy níž, struna H zůstává vztažným bodem. Otevřené akordy v první poloze tak znějí kulatěji.</li>
-          <li><strong>Railsback (klavír, v části „Roztažení“):</strong> Klavírní struny jsou tuhé a jejich vyšší harmonické tóny leží trochu moc vysoko. Při ladění klavíru se proto oktávy roztahují: basy níž, diskant výš – na okrajích až o 30 centů. Křivka se jmenuje po fyzikovi O. L. Railsbackovi.</li>
+          <li><strong>Sweetened (kytara, v části „Intonace“):</strong> Pražce jsou rozmístěné rovnoměrně temperovaně, ale při hmatání napětí strun a tlak prstů mnoho tónů lehce zvýší. Ladění Sweetened proto ladí většinu strun o 0,5 až něco přes 2 centy níž, struna H zůstává vztažným bodem. Otevřené akordy v první poloze tak znějí kulatěji.</li>
+          <li><strong>Railsback (klavír, v části „Roztažení“):</strong> Klavírní struny jsou tuhé a jejich vyšší harmonické tóny leží trochu moc vysoko. Při ladění klavíru se proto oktávy roztahují: basy níž, diskant výš – na okrajích až o 30 centů. Křivka se jmenuje po fyzikovi O. L. Railsbackovi.</li>
           <li><strong>Komorní a:</strong> 440 Hz pro tón a¹ je mezinárodní standard. Mnoho orchestrů ladí o něco výš, na 442 nebo 443 Hz, barokní soubory často níž, na 415 Hz. V ladičce nastavíš hodnotu ovladačem A.</li>
         </ul>
         <div class="k-btn-row">

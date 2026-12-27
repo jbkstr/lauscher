@@ -1034,7 +1034,7 @@ registerArticle({
 
         <h3>Zní to opravdu vždycky stejně?</h3>
         <p>
-          Na klavíru a klávesách ano, protože rovnoměrně temperované ladění má všechny půltóny stejně velké. V čistém ladění ne: když od C postavíš dvě čisté velké tercie nahoru, dojdeš na Gis. As leží čistou velkou tercii pod horním C a je asi o 41 centů výš, tedy skoro o polovinu půltónu.
+          Na klavíru a klávesách ano, protože rovnoměrně temperované ladění má všechny půltóny stejně velké. V čistém ladění ne: když od C postavíš dvě čisté velké tercie nahoru, dojdeš na Gis. As leží čistou velkou tercii pod horním C a je asi o 41 centů výš, tedy skoro o polovinu půltónu.
         </p>
         <div class="article-highlight-box">
           <h4>Zkouška sluchu: čisté Gis vs. čisté As</h4>

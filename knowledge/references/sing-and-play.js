@@ -1166,7 +1166,7 @@ registerRenderers("singAndPlay", {
           <strong>4. Radikálně zjednodušit doprovod a stavět jednotaktové smyčky:</strong> Hraj nejdřív jen <strong>jediný akord na 1. dobu</strong> a celou frázi nad ním zazpívej. Teprve když to jde bez námahy, přidej 3. dobu a později celý vzorec úderů nebo vybrnkávání – vždy jen ve smyčce 1–2 taktů!
         </li>
         <li>
-          <strong>5. Zpomaleně (60 %) a „ghost singing“:</strong> Zpomal tempo. U obtížných pěveckých nástupů si jeden průchod melodii jen tiše představuj, v dalším ji tiše broukej a potom nad doprovodem volně zpívej.
+          <strong>5. Zpomaleně (60 %) a „ghost singing“:</strong> Zpomal tempo. U obtížných pěveckých nástupů si jeden průchod melodii jen tiše představuj, v dalším ji tiše broukej a potom nad doprovodem volně zpívej.
         </li>
       </ul>
     </article>
@@ -1193,7 +1193,7 @@ registerRenderers("singAndPlay", {
           <strong>Cvičení 4 – Předražené nástupy a offbeat (past „4 a“):</strong> V popu a soulu nastupuje hlas často o půl doby <em>před</em> jedničkou (na <code>4 a</code>), zatímco kytara nebo klavír mění akord přesně na 1. Vyťukávej rovné čtvrťové doby a cíleně mluv nebo zpívej jen fráze, které začínají na „a“.
         </li>
         <li>
-          <strong>Cvičení 5 – Putující bas vs. držený zpívaný tón:</strong> Hraj v basu klidný sled (např. <code>C – F – G – C</code>), zatímco hlas po celou dobu pevně drží tentýž opěrný tón (<code>G</code>) – nad F se krátce tře jako nona a právě toto napětí je potřeba vydržet – nebo naopak drž jediný akord a zpívej k němu tóny stupnice nahoru a dolů.
+          <strong>Cvičení 5 – Putující bas vs. držený zpívaný tón:</strong> Hraj v base klidný sled (např. <code>C – F – G – C</code>), zatímco hlas po celou dobu pevně drží tentýž opěrný tón (<code>G</code>) – nad F se krátce tře jako nona a právě toto napětí je potřeba vydržet – nebo naopak drž jediný akord a zpívej k němu tóny stupnice nahoru a dolů.
         </li>
         <li>
           <strong>Cvičení 6 – 20sekundová nahrávka telefonem:</strong> Nahraj si telefonem přesně jednu krátkou smyčku. Při poslechu hned odhalíš místa, kde se potají ztratí doba nebo se posune nástup.

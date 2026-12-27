@@ -616,7 +616,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <div class="article-highlight-box">
         <h4>Zpívání, porovnávání a zkouška</h4>
-        <p>Štítek <strong>Zpívat s sebou</strong> nahoře (volitelně s pauzou na broukání) pomůže tvému hlasu vzdálenost procítit. Dole zahraje <strong>Výchozí tón</strong> kdykoli počáteční tón; po omylu zahrají <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba intervaly přesně od tohoto výchozího tónu a stejným směrem. <strong>Smyčka</strong> opakuje úlohu donekonečna (<strong>Automaticky dál</strong> v nastavení přejde po správné odpovědi rovnou na další), s <strong>Jen poslech</strong> běží kolo samo i s řešením – a <strong>zkouška kategorie</strong> existuje pro dur, moll, obojí dohromady, chromaticky, podle rozsahu i pro tvou volnou tóninu.</p>
+        <p>Štítek <strong>Zpívat si k tomu</strong> nahoře (volitelně s pauzou na broukání) pomůže tvému hlasu vzdálenost procítit. Dole zahraje <strong>Výchozí tón</strong> kdykoli počáteční tón; po omylu zahrají <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba intervaly přesně od tohoto výchozího tónu a stejným směrem. <strong>Smyčka</strong> opakuje úlohu donekonečna (<strong>Automaticky dál</strong> v nastavení přejde po správné odpovědi rovnou na další), s <strong>Jen poslech</strong> běží kolo samo i s řešením – a <strong>zkouška kategorie</strong> existuje pro dur, moll, obojí dohromady, chromaticky, podle rozsahu i pro tvou volnou tóninu.</p>
       </div>
     `,
     tr: `

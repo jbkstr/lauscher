@@ -660,19 +660,19 @@ registerArticle({
     cs: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Slyšet frekvence</span>
-        <h2>Mapa od 20 Hz do 20 kHz</h2>
+        <h2>Mapa od 20 Hz do 20 kHz</h2>
         <p class="article-lead">
-          Ve studiu skoro nikdo neřekne: „Prosím o 3 dB víc na 2,5 kHz.“ Místo toho se říká: „Kytara potřebuje víc hrany“, „Mix je blátivý“ nebo „Dej hlasu trochu vzduchu“. Za těmito obrazy se skrývají docela přesná frekvenční pásma. Kdo je zná, hned rozumí tipům k mixování – a při tréninku produkce rychleji přiřadí pásma.
+          Ve studiu skoro nikdo neřekne: „Prosím o 3 dB víc na 2,5 kHz.“ Místo toho se říká: „Kytara potřebuje víc hrany“, „Mix je blátivý“ nebo „Dej hlasu trochu vzduchu“. Za těmito obrazy se skrývají docela přesná frekvenční pásma. Kdo je zná, hned rozumí tipům k mixování – a při tréninku produkce rychleji přiřadí pásma.
         </p>
 
         <p>
-          Naše ucho slyší přibližně od 20 Hz do 20 kHz, horní hranice s věkem klesá. Protože výšky tónů nevnímáme lineárně, ale v poměrech, je každé zdvojnásobení frekvence jedna oktáva: 63 → 125 → 250 → 500 Hz jsou pro tvé ucho stejně velké kroky, i když čísla skáčou čím dál víc.
+          Naše ucho slyší přibližně od 20 Hz do 20 kHz, horní hranice s věkem klesá. Protože výšky tónů nevnímáme lineárně, ale v poměrech, je každé zdvojnásobení frekvence jedna oktáva: 63 → 125 → 250 → 500 Hz jsou pro tvé ucho stejně velké kroky, i když čísla skáčou čím dál víc.
         </p>
 
         <div class="article-highlight-box">
           <h4>Zkouška sluchu: jednou napříč spektrem</h4>
-          <p>Sinusový tón putuje po oktávách od 63 Hz do 12 kHz. Pro úplně nejhlubší a nejvyšší tóny potřebuješ dobrá sluchátka – reproduktory telefonu krajní pásma skoro nepřehrají. Začni prosím potichu!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Cesta sinusového tónu 63 Hz → 12 kHz</button>
+          <p>Sinusový tón putuje po oktávách od 63 Hz do 12 kHz. Pro úplně nejhlubší a nejvyšší tóny potřebuješ dobrá sluchátka – reproduktory telefonu krajní pásma skoro nepřehrají. Začni prosím potichu!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Cesta sinusového tónu 63 Hz → 12 kHz</button>
         </div>
 
         <h3>Pásma a jejich přezdívky</h3>
@@ -701,7 +701,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Výšky: lesk a vzduch</h5>
-            <p>Kolem 6–8 kHz sídlí sykavky a činely (příliš mnoho: ostré a syčivé), nad nimi brilance a „vzduch“, díky kterému zní mix otevřeně a kvalitně.</p>
+            <p>Kolem 6–8 kHz sídlí sykavky a činely (příliš mnoho: ostré a syčivé), nad nimi brilance a „vzduch“, díky kterému zní mix otevřeně a kvalitně.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>

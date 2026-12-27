@@ -1083,7 +1083,7 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "da": "▶ 2. art (2 : 1 med gennemgangstoner)",
     "no": "▶ 2. art (2 : 1 med gjennomgangstoner)",
     "pl": "▶ 2. gatunek (2 : 1 z dźwiękami przejściowymi)",
-    "cs": "▶ 2. druh (2 : 1 s průchodnými tóny)",
+    "cs": "▶ 2. druh (2 : 1 s průchodnými tóny)",
     "tr": "▶ 2. Tür (geçit sesleriyle 2 : 1)",
     "uk": "▶ 2-й вид (2 : 1 із прохідними звуками)",
     "ur": "▶ دوسری قسم (عبوری سُروں کے ساتھ 2 : 1)",

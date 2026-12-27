@@ -1510,7 +1510,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Západní řešení (od 19. století → dodnes)</h5>
-            <p>Po staletích <em>dobře temperovaných ladění</em> (jako u Bacha, kde si každá tónina ještě nechávala vlastní zabarvení) se prosadilo <strong>rovnoměrně temperované dvanáctitónové ladění (12-TET)</strong>: všech 12 půltónů má matematicky přesně <code>100 centů</code>. Ucho za to platí malou cenu: každá velká tercie je asi o <strong>+14 centů</strong> moc vysoko a každá kvinta o <strong>−2 centy</strong> moc úzká – odměnou se ale dá volně modulovat mezi všemi 12 tóninami a vrstvit celé orchestry vícehlasně (<em>vertikálně</em>).</p>
+            <p>Po staletích <em>dobře temperovaných ladění</em> (jako u Bacha, kde si každá tónina ještě nechávala vlastní zabarvení) se prosadilo <strong>rovnoměrně temperované dvanáctitónové ladění (12-TET)</strong>: všech 12 půltónů má matematicky přesně <code>100 centů</code>. Ucho za to platí malou cenu: každá velká tercie je asi o <strong>+14 centů</strong> moc vysoko a každá kvinta o <strong>−2 centy</strong> moc úzká – odměnou se ale dá volně modulovat mezi všemi 12 tóninami a vrstvit celé orchestry vícehlasně (<em>vertikálně</em>).</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Cesta mnoha světových kultur</h5>
@@ -1529,18 +1529,18 @@ registerArticle({
 
         <h3>2. Co vlastně znamená „mikrotonalita“? (centy a komata)</h3>
         <p>
-          Aby se daly výšky mimo náš klavírní rastr přesně měřit, dělí akustika každou oktávu na přesně <strong>1 200 centů</strong>. Každý západní půltón odpovídá přesně <code>100 centům</code> – mezi nimi ale leží obrovský vesmír:
+          Aby se daly výšky mimo náš klavírní rastr přesně měřit, dělí akustika každou oktávu na přesně <strong>1 200 centů</strong>. Každý západní půltón odpovídá přesně <code>100 centům</code> – mezi nimi ale leží obrovský vesmír:
         </p>
 
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>Co ucho ještě rozliší</strong> V dobré poslechové poloze poznají trénované uši už rozdíly od <strong>3 do 6 centů</strong> – hlavně u držených tónů díky jemným rázům nebo proměnám barvy.
+            <strong>Co ucho ještě rozliší</strong> V dobré poslechové poloze poznají trénované uši už rozdíly od <strong>3 do 6 centů</strong> – hlavně u držených tónů díky jemným rázům nebo proměnám barvy.
           </div>
           <div class="physics-fact-item">
-            <strong>Čtvrttón a tříčtvrtětón</strong> Skutečný <strong>čtvrttón</strong> má <code>50 centů</code>, neutrální <strong>tříčtvrtětón</strong> <code>150 centů</code> – ten nezní ani jako dur, ani jako moll, ale jako úplně svébytný svět.
+            <strong>Čtvrttón a tříčtvrtětón</strong> Skutečný <strong>čtvrttón</strong> má <code>50 centů</code>, neutrální <strong>tříčtvrtětón</strong> <code>150 centů</code> – ten nezní ani jako dur, ani jako moll, ale jako úplně svébytný svět.
           </div>
           <div class="physics-fact-item">
-            <strong>Koma (asi 22–24 centů)</strong> V turecké teorii makamu se celý tón dělí na <strong>9 Holderových komat</strong> (po ~22,6 centu) – vzniká tak jemný rastr <strong>53 stupňů v oktávě</strong>!
+            <strong>Koma (asi 22–24 centů)</strong> V turecké teorii makamu se celý tón dělí na <strong>9 Holderových komat</strong> (po ~22,6 centu) – vzniká tak jemný rastr <strong>53 stupňů v oktávě</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>Tón jako pohyb, ne bod</strong> V mnoha kulturách není tón nehybným bodem na klávese, ale živou křivkou z náběhu, vibrata a doznívání kolem cílového středu.
@@ -1552,16 +1552,16 @@ registerArticle({
           Od Atlantiku přes Káhiru, Bagdád a Teherán až po Istanbul nebije srdce umělé hudby v akordových postupech, ale v jemně vyladěných melodických cestách: <strong>maqamat</strong> (arabsky), <strong>makamlar</strong> (turecky) nebo <strong>dastgáh-há</strong> (persky, se čtvrttónovými značkami <em>koron</em> a <em>sori</em>). Místo celé sedmitónové stupnice jako pouhé suroviny se tu přemýšlí v malých buňkách o 3 až 5 tónech zvaných <strong>jins</strong> (mn. č. <em>ajnas</em>). Maqam je současně stupnice, upřednostňovaný směr frázování (<em>sayr</em> – kde melodie začíná, kde odpočívá, kam se rozvádí?) i citový stav duše.
         </p>
         <p>
-          Nejslavnějším poznávacím znamením tohoto světa jsou <strong>neutrální intervaly</strong> – třeba <em>neutrální tercie</em> kolem <strong>350 centů</strong> (přesně uprostřed mezi západní malou tercií s 300 centy a velkou tercií se 400 centy!). Na západním klavíru tento tón prostě neexistuje; na bezpražcových strunných nástrojích, jako je <em>úd</em>, nebo na podélné flétně <em>ney</em> tvoří naopak zářivý a zároveň měkký střed celých epoch.
+          Nejslavnějším poznávacím znamením tohoto světa jsou <strong>neutrální intervaly</strong> – třeba <em>neutrální tercie</em> kolem <strong>350 centů</strong> (přesně uprostřed mezi západní malou tercií s 300 centy a velkou tercií se 400 centy!). Na západním klavíru tento tón prostě neexistuje; na bezpražcových strunných nástrojích, jako je <em>úd</em>, nebo na podélné flétně <em>ney</em> tvoří naopak zářivý a zároveň měkký střed celých epoch.
         </p>
 
         <div class="article-highlight-box">
           <h4>Mikrotónový experiment: tři tercie v přímém srovnání (maqam Rast a Bayati)</h4>
-          <p>Poslechni si tentýž základní tón se západní velkou tercií (<code>400 ct</code>), arabskou neutrální tercií (<code>350 ct</code>) a západní malou tercií (<code>300 ct</code>) – potom skutečný obrat v <strong>maqamu Rast</strong> (s neutrálním 3. a 7. stupněm) a charakteristické čtvrttónové kývání <strong>maqamu Bayati</strong>:</p>
+          <p>Poslechni si tentýž základní tón se západní velkou tercií (<code>400 ct</code>), arabskou neutrální tercií (<code>350 ct</code>) a západní malou tercií (<code>300 ct</code>) – potom skutečný obrat v <strong>maqamu Rast</strong> (s neutrálním 3. a 7. stupněm) a charakteristické čtvrttónové kývání <strong>maqamu Bayati</strong>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Velká vs. neutrální vs. malá tercie</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 a 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (krok 150 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 a 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (krok 150 ct)</button>
           </div>
         </div>
 
@@ -1570,7 +1570,7 @@ registerArticle({
           V klasické hindustánské hudbě – hluboce zakořeněné v celé severní Indii a Pákistánu (třeba ve zpěvu <em>khyal</em>, v duchovním <em>qawwali</em> nebo ve hře na sitár, sarangi a bansuri) – spočívá všechno na jediném, nepřetržitě znějícím zvukovém koberci: na bordunu <strong>tanpury</strong> bohatém na vyšší harmonické tóny (většinou základní tón <code>Sa</code> a kvinta <code>Pa</code>). Protože harmonie stále nemění základní tón, nikdo nepotřebuje temperované kompromisní tóny.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 šruti (jemné odstupňování):</strong> I když <em>rága</em> používá většinou 5, 6 nebo 7 hlavních stupňů (<em>svara</em>), vybírá systém z <strong>22 jemných mikrotónových poloh (šruti)</strong> v oktávě. Hluboko snížené <code>Ati-Komal Re</code> v ráze Bhairav leží asi 90 centů nad základním tónem <code>Sa</code>, tedy ještě o něco blíž než západní malá sekunda (100 centů) – a právě tím vzniká jeho slavnostní tíže úsvitu.</li>
+          <li><strong>22 šruti (jemné odstupňování):</strong> I když <em>rága</em> používá většinou 5, 6 nebo 7 hlavních stupňů (<em>svara</em>), vybírá systém z <strong>22 jemných mikrotónových poloh (šruti)</strong> v oktávě. Hluboko snížené <code>Ati-Komal Re</code> v ráze Bhairav leží asi 90 centů nad základním tónem <code>Sa</code>, tedy ještě o něco blíž než západní malá sekunda (100 centů) – a právě tím vzniká jeho slavnostní tíže úsvitu.</li>
           <li><strong>Prostor mezi notami (meend, andolan a gamak):</strong> Na sitáru nebo ve zpěvu působí rovný, nehybný tón skoro nahý. Skutečná krása spočívá v <em>meendu</em> (hladké tažení od jednoho tónu ke druhému), <em>andolanu</em> (pomalé jemné kroužení kolem mikrotónu) a <em>gamaku</em> (silné ozdobné oblouky). Tónem není jednotlivý bod – příběh vypráví klenutý most mezi nimi.</li>
           <li><strong>Rága a denní doba:</strong> Rága je hudební osobnost s cestou vzhůru (<em>aroha</em>) a dolů (<em>avaroha</em>), hlavním tónem (<em>vadi</em>) a vlastní denní dobou (ranní rágy jako <em>Bhairav</em> vs. noční rágy jako <em>Darbari Kanada</em>).</li>
           <li><strong>Tála (cyklický čas):</strong> Místo pochodu v rovných taktech krouží rytmus <em>tably</em> v uzavřených cyklech, např. o 16 dobách (<em>teental</em>), 10 dobách (<em>jhaptal</em>) nebo 7 dobách (<em>rupak</em>), a pokaždé se vrací ke zlaté „jedničce“ – <strong>sam</strong>.</li>
@@ -1592,7 +1592,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Sléndro: 5 skoro stejně velkých kroků</h5>
-            <p>Nedělí oktávu na 12 půltónů, ale zhruba na <strong>5 podobně velkých vzdáleností</strong> kolem <code>240 centů</code>. Fascinující je, že v ideálním ladění sléndro neexistuje přesná západní velká tercie ani klasická čistá kvinta nebo kvarta – ucho západní akordová očekávání prostě pustí!</p>
+            <p>Nedělí oktávu na 12 půltónů, ale zhruba na <strong>5 podobně velkých vzdáleností</strong> kolem <code>240 centů</code>. Fascinující je, že v ideálním ladění sléndro neexistuje přesná západní velká tercie ani klasická čistá kvinta nebo kvarta – ucho západní akordová očekávání prostě pustí!</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog a ombak („mořská vlna“)</h5>
@@ -1601,7 +1601,7 @@ registerArticle({
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Řada sléndro (rovnoměrně po ~240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Řada sléndro (rovnoměrně po ~240 ct)</button>
           <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balijské třpytivé ombak (~7 Hz)</button>
         </div>
 
@@ -1620,7 +1620,7 @@ registerArticle({
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>1. Tónový materiál a ladění</strong> <span>Západ: 12 pevných stupňů po 100 centech (12-TET). Ve světě: pětitónové sléndro (~240 ct), 22 šruti, makam s 53 komaty nebo klouzavá tónová centra.</span>
+              <strong>1. Tónový materiál a ladění</strong> <span>Západ: 12 pevných stupňů po 100 centech (12-TET). Ve světě: pětitónové sléndro (~240 ct), 22 šruti, makam s 53 komaty nebo klouzavá tónová centra.</span>
             </div>
           </div>
           <div class="song-cheat-row">

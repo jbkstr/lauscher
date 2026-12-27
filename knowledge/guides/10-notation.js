@@ -470,7 +470,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <h3>Číst noty</h3>
       <ul class="article-steps-list">
         <li><strong>Jednotlivé noty:</strong> V <strong>houslovém</strong>, <strong>basovém</strong>, <strong>altovém</strong> a <strong>tenorovém klíči</strong>, ve <strong>všech klíčích dohromady</strong> (mění se každé 3 noty s malým upozorněním na klíč) i v dvouřádkové <strong>klavírní osnově</strong> (houslový a basový klíč společně) svítí vlevo aktuální cílová nota. Klepneš na ni dole na klaviatuře – po správné odpovědi se řada plynule posune.</li>
-        <li><strong>Čtení akordů:</strong> Kvintakordy a septakordy zapsané nad sebou se objeví přímo v osnově. Místo jednotlivých kláves dole vybíráš z <strong>dlaždic s akordovými značkami</strong> (např. <code>E, Em, E7, Esus4</code>): úroveň 1 v houslovém klíči, úroveň 2 v basovém klíči, úroveň 3 s obraty v obou klíčích a úroveň 4 se všemi druhy a septakordy.</li>
+        <li><strong>Čtení akordů:</strong> Kvintakordy a septakordy zapsané nad sebou se objeví přímo v osnově. Místo jednotlivých kláves dole vybíráš z <strong>dlaždic s akordovými značkami</strong> (např. <code>E, Em, E7, Esus4</code>): úroveň 1 v houslovém klíči, úroveň 2 v basovém klíči, úroveň 3 s obraty v obou klíčích a úroveň 4 se všemi druhy a septakordy.</li>
         <li><strong>Čtení intervalů:</strong> Melodicky stojí noty vedle sebe, harmonicky nad sebou. Počítej i obě krajní noty. Od úrovně 3 rozhoduje i druh intervalu. V náhodném režimu se tónina mění po osmi dvojicích not.</li>
         <li><strong>Čtení z listu v tóninách:</strong> Čti celé fráze s předznamenáním na začátku osnovy.</li>
         <li><strong>Zpěv z listu:</strong> Uslyšíš počáteční tón a noty zpíváš vlastním tempem. Mikrofon kontroluje výšky tónů.</li>
@@ -502,7 +502,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <h3>Úrovně obtížnosti a předznamenání</h3>
       <ul class="article-steps-list">
-        <li><strong>Jednotlivé noty:</strong> Úroveň 1 (5 linek a 4 mezery), úroveň 2 (<code>±2 pomocné linky</code>), úroveň 3 (<code>±3 pomocné linky</code>) a úroveň 4 s posuvkami (<code>♯</code>/<code>♭</code>) nebo s <strong>odrážkami (<code>♮</code>)</strong>, když je nastavená tónina – v českém (<code>H / B / Fis</code>) nebo mezinárodním zápisu (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Jednotlivé noty:</strong> Úroveň 1 (5 linek a 4 mezery), úroveň 2 (<code>±2 pomocné linky</code>), úroveň 3 (<code>±3 pomocné linky</code>) a úroveň 4 s posuvkami (<code>♯</code>/<code>♭</code>) nebo s <strong>odrážkami (<code>♮</code>)</strong>, když je nastavená tónina – v českém (<code>H / B / Fis</code>) nebo mezinárodním zápisu (<code>B / B♭ / F♯</code>).</li>
         <li><strong>Předznamenání (1–6 ♯/♭):</strong> Nahoře na stránce výběru nebo přímo ve cvičení tlačítkem <strong>Tónina</strong> v hlavičce úlohy zvolíš jednotlivé tóniny nebo střídající se skupiny (lehké, střední, všech 12). Předznamenání je na začátku osnovy jako ve skutečných notách.</li>
       </ul>
 

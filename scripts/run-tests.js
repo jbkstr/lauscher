@@ -273,6 +273,38 @@ runTest("Suomi: H/B, einfache Endungen, Tonarten und Intervallkürzel p/s", () =
   }
 });
 
+runTest("Čeština: H/B, Tonarten, Intervallkürzel č/v/m und Zahlformen", () => {
+  const { language } = appState.settings;
+  const { intervalNotation } = appState.profile;
+  try {
+    appState.settings.language = "cs";
+    appState.profile.intervalNotation = "de";
+    assert.equal(sb.getLanguageConfig().defaultNotation, "de");
+    assert.equal(sb.midiToGermanNote(71, false), "H4");
+    assert.equal(sb.midiToGermanNote(70, true), "B4");
+    assert.equal(sb.midiToGermanNote(66, false), "Fis4");
+    assert.equal(sb.midiToGermanNote(63, true), "Es4");
+    assert.equal(sb.getKeyDisplayName("Bb"), "B dur");
+    assert.equal(sb.getKeyDisplayName("B"), "H dur");
+    assert.equal(sb.getKeyDisplayName("F#", "minor"), "fis moll");
+    assert.equal(sb.getKeyDisplayName("A", "minor"), "a moll");
+    assert.equal(sb.getLocalizedIntervalDef("m3").label, "Malá tercie");
+    assert.equal(sb.getLocalizedIntervalDef("M3").label, "Velká tercie");
+    for (const [key, symbol] of [["P1", "č1"], ["m2", "m2"], ["M3", "v3"], ["P5", "č5"], ["A4", "zv4"], ["d5", "zm5"]]) {
+      assert.equal(sb.formatIntervalSymbol(key), symbol);
+    }
+    appState.profile.intervalNotation = "intl";
+    assert.equal(sb.formatIntervalSymbol("M3"), "M3");
+    // Anders als im Polnischen bleibt es auch bei 22 und 104 bei der dritten Form
+    for (const [n, form] of [[1, "a"], [2, "b"], [4, "b"], [5, "c"], [12, "c"], [21, "c"], [22, "c"], [104, "c"], [0, "c"]]) {
+      assert.equal(sb.pickPluralForm(n, ["a", "b", "c"]), form, String(n));
+    }
+  } finally {
+    appState.settings.language = language;
+    appState.profile.intervalNotation = intervalNotation;
+  }
+});
+
 runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrungen", () => {
   assert.equal(sb.midiToNote(60), "C4");
   assert.equal(sb.midiToNote(69), "A4");

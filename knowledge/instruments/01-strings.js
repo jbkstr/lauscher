@@ -607,7 +607,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         "da": "Klinger præcis én oktav dybere end bratschen og ligger meget nær det menneskelige stemmeomfanget. I bassen leverer den klangfuld fylde, mens den på den øverste A-strengen synger lidenskabelige solomelodier med næsten tenor- og barytonpræg.",
         "no": "Klinger nøyaktig én oktav dypere enn bratsjen og ligger svært nær det menneskelige stemmeomfanget. I bassen leverer den klangfull fylde, mens den på den øverste A-strengen synger lidenskapelige solomelodier med nesten tenor- og barytonpreg.",
         "pl": "O całą oktawę niższa od altówki i zadziwiająco bliska skali ludzkiego głosu. Dolne struny niosą głębokie ciepło, a struna A śpiewa przejmujące solówki w rejestrze tenorowym i barytonowym.",
-        "cs": "Zní přesně o oktávu níž než viola a má velmi blízko k rozsahu lidského hlasu. V basu dodává sonorní plnost, na nejvyšší struně A zpívá vášnivé sólové melodie skoro jako tenor nebo baryton.",
+        "cs": "Zní přesně o oktávu níž než viola a má velmi blízko k rozsahu lidského hlasu. V base dodává sonorní plnost, na nejvyšší struně A zpívá vášnivé sólové melodie skoro jako tenor nebo baryton.",
         "tr": "Viyoladan tam bir oktav pes ve insan sesine olağanüstü yakındır. Pes telleri sıcak bir temel sunarken, La teli baritondan tenora uzanan yoğun sololar söyler.",
         "uk": "На цілу октаву нижча за альт і дивовижно близька до діапазону людського голосу. Нижні струни дають глибоке тепло, а верхня струна Ля співає проникливі тенорові й баритональні соло.",
         "ur": "وائولا سے پورا ایک آکٹیو نیچے اور انسانی آواز کے بے حد قریب۔ نچلے تار گہرا سہارا دیتے ہیں جبکہ اوپر والا A تار دل چھونے والی سولو دھنیں گاتا ہے۔",

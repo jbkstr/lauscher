@@ -1500,19 +1500,19 @@ registerArticle({
               <strong>Malá sekunda (1 půltón) a velká sekunda (2 půltóny)</strong>
               <span>• <strong>Malá sekunda:</strong> <em>Čelisti</em> nahoru / <em>Pro Elišku</em> dolů.<br>• <strong>Velká sekunda:</strong> <em>Kočka leze dírou</em> (tón 1→2) nebo <em>Hodně štěstí, zdraví</em> (po opakovaném tónu).</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ m. 2</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Malá tercie (3 půltóny) a velká tercie (4 půltóny)</strong>
               <span>• <strong>Malá tercie:</strong> <em>Greensleeves</em> nahoru / <em>Skákal pes</em> nebo volání kukačky dolů.<br>• <strong>Velká tercie:</strong> <em>Ovčáci, čtveráci</em> nebo <em>Oh When the Saints</em> (nahoru), <em>Summertime</em> (dolů).</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ v. 3</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ v3</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Čistá kvarta (5 půltónů) a tritón (6 půltónů)</strong>
-              <span>• <strong>Kvarta:</strong> Wagnerův <em>Svatební pochod</em> nebo <em>Chodíme, chodíme</em>.<br>• <strong>Tritón (zv. 4 / zm. 5):</strong> <em>Simpsonovi („The Simp-sons“)</em> nebo <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Kvarta:</strong> Wagnerův <em>Svatební pochod</em> nebo <em>Chodíme, chodíme</em>.<br>• <strong>Tritón (zv4 / zm5):</strong> <em>Simpsonovi („The Simp-sons“)</em> nebo <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Tritón</button>
           </div>

@@ -564,7 +564,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       </ul>
 
       <h3>Stupně, nebo funkce?</h3>
-      <p>Nad výběrem úrovní (nebo v nastavení v části „Označení akordů“) přepínáš mezi římskými stupni (<code>I – IV – V</code>) a funkčními značkami (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, v moll <code>t – s – D</code>). Číslo dole udává basový tón (<code>T₃</code> = tercie v basu). Tvůj postup přitom zůstává stejný.</p>
+      <p>Nad výběrem úrovní (nebo v nastavení v části „Označení akordů“) přepínáš mezi římskými stupni (<code>I – IV – V</code>) a funkčními značkami (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, v moll <code>t – s – D</code>). Číslo dole udává basový tón (<code>T₃</code> = tercie v base). Tvůj postup přitom zůstává stejný.</p>
 
       <div class="article-highlight-box">
         <h4>Ovládání, Jen poslech a zkouška</h4>

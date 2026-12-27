@@ -2023,11 +2023,11 @@ registerRenderers("notation", {
       </div>
       <p><strong>Všechny oktávy klaviatury přehledně:</strong></p>
       <ul class="k-physics-list">
-        <li><strong>Subkontra oktáva</strong> <code>C₂ – H₂</code> (mezinárodně <code>C0 – B0</code>): jen tři nejhlubší klávesy klavíru od <code>A₂</code> (27,5 Hz).</li>
-        <li><strong>Kontra oktáva</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): nejhlubší basové tóny, např. <code>E₁</code> kontrabasu a baskytary (41 Hz).</li>
+        <li><strong>Subkontra oktáva</strong> <code>C₂ – H₂</code> (mezinárodně <code>C0 – B0</code>): jen tři nejhlubší klávesy klavíru od <code>A₂</code> (27,5 Hz).</li>
+        <li><strong>Kontra oktáva</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): nejhlubší basové tóny, např. <code>E₁</code> kontrabasu a baskytary (41 Hz).</li>
         <li><strong>Velká oktáva</strong> <code>C – H</code> (<code>C2 – B2</code>): např. hluboká struna C violoncella a hluboké <code>E</code> kytary.</li>
         <li><strong>Malá oktáva</strong> <code>c – h</code> (<code>C3 – B3</code>): hlavní oblast mužských hlasů; nejhlubší tón houslí je <code>g</code>.</li>
-        <li><strong>Jednočárkovaná oktáva</strong> <code>c' – h'</code> (<code>C4 – B4</code>): střední C a komorní <code>a'</code> = 440 Hz.</li>
+        <li><strong>Jednočárkovaná oktáva</strong> <code>c' – h'</code> (<code>C4 – B4</code>): střední C a komorní <code>a'</code> = 440 Hz.</li>
         <li><strong>Dvoučárkovaná oktáva</strong> <code>c'' – h''</code> (<code>C5 – B5</code>): vysoké ženské hlasy, flétna a housle.</li>
         <li><strong>Tříčárkovaná oktáva</strong> <code>c''' – h'''</code> (<code>C6 – B6</code>): pikola a nejvyšší tóny sopránu – Královna noci zpívá až po <code>f'''</code>.</li>
         <li><strong>Čtyřčárkovaná oktáva</strong> <code>c'''' – h''''</code> (<code>C7 – B7</code>), nad ní už jen <code>c'''''</code> (<code>C8</code>) jako nejvyšší klávesa klavíru.</li>

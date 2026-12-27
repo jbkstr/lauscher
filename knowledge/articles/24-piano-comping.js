@@ -1622,7 +1622,7 @@ registerArticle({
         <p>V popových písních uslyšíš holý kvintakord méně často, než by se podle zápisu zdálo. Rozdíl dělají tři věci:</p>
         <ul class="article-steps-list">
           <li><strong>Jeden tón zůstává ležet.</strong> G se tu hodí ke všem čtyřem akordům. Z Am se tím stane Am7 a F zní bez své tercie A otevřeně a široce (Fsus2).</li>
-          <li><strong>Zdvojené tóny odpadnou.</strong> Když už je H v basu, vpravo ho znovu nepotřebuješ.</li>
+          <li><strong>Zdvojené tóny odpadnou.</strong> Když už je H v base, vpravo ho znovu nepotřebuješ.</li>
           <li><strong>Nejvíc se počítá nejvyšší tón.</strong> Slyšíme ho jako malou melodii, tady C, D, C, C. Když se tře se zpěvem, najdi jinou polohu.</li>
         </ul>
         <div class="article-highlight-box comping-example">

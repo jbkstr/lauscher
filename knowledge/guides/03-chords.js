@@ -51,7 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "da": "Træn akkordfarver både brudt som arpeggio (opad og nedad) og som fuld samklang – og lær målrettet at høre hvilken akkordtone som ligger nederst i bassen.",
     "no": "Tren akkordfarger både brutt som arpeggio (oppover og nedover) og som full samklang – og lær målrettet å høre hvilken akkordtone som ligger nederst i bassen.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
-    "cs": "Trénuj barvy akordů jak rozložené v arpeggiu (nahoru i dolů), tak v plném souzvuku – a uč se cíleně slyšet, který akordický tón leží úplně dole v basu.",
+    "cs": "Trénuj barvy akordů jak rozložené v arpeggiu (nahoru i dolů), tak v plném souzvuku – a uč se cíleně slyšet, který akordický tón leží úplně dole v base.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
     "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کورڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
@@ -672,7 +672,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-sage">
           <h5>Obraty akordů</h5>
-          <p>Poznej, který akordický tón leží úplně dole v basu: <code>Bas: 1</code> (základní tvar), <code>Bas: 3</code> (1. obrat), <code>Bas: 5</code> (2. obrat) nebo <code>Bas: 7</code> (3. obrat). Basový tón přitom zůstává vždy ve střední poloze, aby rozhodovala barva, a ne absolutní výška.</p>
+          <p>Poznej, který akordický tón leží úplně dole v base: <code>Bas: 1</code> (základní tvar), <code>Bas: 3</code> (1. obrat), <code>Bas: 5</code> (2. obrat) nebo <code>Bas: 7</code> (3. obrat). Basový tón přitom zůstává vždy ve střední poloze, aby rozhodovala barva, a ne absolutní výška.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Druh akordu + obrat</h5>
@@ -702,7 +702,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <ul class="article-steps-list">
         <li><strong>Úroveň 1 – Durový kvintakord (3):</strong> Základní tvar (<code>Bas: 1</code>), sextakord / 1. obrat (<code>Bas: 3</code>) a kvartsextakord / 2. obrat (<code>Bas: 5</code>).</li>
         <li><strong>Úroveň 2 – Dur a moll (3):</strong> Všechny tři tvary se světlými durovými i měkkými mollovými kvintakordy.</li>
-        <li><strong>Úroveň 3 – Septakordy (4):</strong> Čtyřhlasé septakordy (<code>7</code>, <code>maj7</code>, <code>m7</code>) včetně 3. obratu se septimou v basu (<code>Bas: 7</code>).</li>
+        <li><strong>Úroveň 3 – Septakordy (4):</strong> Čtyřhlasé septakordy (<code>7</code>, <code>maj7</code>, <code>m7</code>) včetně 3. obratu se septimou v base (<code>Bas: 7</code>).</li>
         <li><strong>Úroveň 4 – Dur, moll a zmenšený (3):</strong> Teď i zmenšený kvintakord. Zvětšený schválně chybí: jeho obraty znějí jako jiné zvětšené kvintakordy v základním tvaru.</li>
         <li><strong>Úroveň 5 – Čtyřhlasně, úzká harmonie:</strong> Bas a tři horní hlasy v rámci jedné oktávy; zdvojuje se basový tón.</li>
         <li><strong>Úroveň 6 – Čtyřhlasně, široká harmonie:</strong> Horní hlasy jsou rozložené přes víc než oktávu – jako ve sborové sazbě.</li>

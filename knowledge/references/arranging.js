@@ -1414,12 +1414,12 @@ registerRenderers("arranging", {
         Nejčastější začátečnická chyba při aranžování: klavír, kytara i smyčce hrají současně plné akordy v přesně stejné střední oktávě (<code>C3–C4</code>). Vyšší harmonické tóny se překrývají a zakrývají hlas.
       </p>
       <ul class="k-physics-list">
-        <li><strong>Pravidlo harmonických tónů (dole široce, nahoře těsně):</strong> V hlubokém rejstříku pod <code>C3</code> padají blízké tóny pro naše ucho do téže frekvenční skupiny (kritická šířka pásma). Těsné tercie nebo sekundy v basu proto hned znějí kalně a duní (<em>low interval limit</em>). Do sklepa tedy patří jen <strong>základní tóny, oktávy a kvinty</strong> – zatímco tercie, septimy a tenze (<code>9, 11, 13</code>) září ve střední poloze a ve výškách!</li>
+        <li><strong>Pravidlo harmonických tónů (dole široce, nahoře těsně):</strong> V hlubokém rejstříku pod <code>C3</code> padají blízké tóny pro naše ucho do téže frekvenční skupiny (kritická šířka pásma). Těsné tercie nebo sekundy v base proto hned znějí kalně a duní (<em>low interval limit</em>). Do sklepa tedy patří jen <strong>základní tóny, oktávy a kvinty</strong> – zatímco tercie, septimy a tenze (<code>9, 11, 13</code>) září ve střední poloze a ve výškách!</li>
         <li><strong>Úzká harmonie (close voicing) vs. široká harmonie (open / drop 2 voicing):</strong> Když u septakordu v úzké harmonii posuneš druhý nejvyšší tón o oktávu níž (<em>drop 2</em>), akord se hned otevře do šířky a zní teple a průzračně pro dechovou, smyčcovou nebo sborovou sazbu.</li>
         <li><strong>Rytmická dělba práce:</strong> Když dva nástroje hrají v podobném rejstříku, měly by se rytmicky doplňovat – např. smyčcová plocha drží klidné celé noty, zatímco akustická kytara přidává krátké šestnáctinové akcenty.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Blátivě: těsné tercie hluboko v basu</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Blátivě: těsné tercie hluboko v base</button>
         <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Křišťálově: otevřený studiový voicing (dole široce, nahoře barevně)</button>
       </div>
     </article>

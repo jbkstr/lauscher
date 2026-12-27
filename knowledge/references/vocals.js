@@ -1183,7 +1183,7 @@ registerRenderers("vocals", {
           <strong>3. Rezonátor (hlasový trakt a formanty)</strong> Hltan, ústní a nosní dutina tento surový signál filtrují. Jazykem, čelistí, rty a měkkým patrem posouváme <em>formanty</em> (rezonanční vrcholy): tak rozlišujeme temné „U“ od světlého „I“.
         </div>
         <div class="physics-fact-item">
-          <strong>4. Pěvecký formant (~3 000 Hz)</strong> Rozšířením dolní části hltanu soustřeďují školené klasické hlasy energii kolem 2,8–3,2 kHz. Protože orchestr je v tomto pásmu tišší, pronikne sólový operní hlas přes 80 nástrojů úplně bez zesílení!
+          <strong>4. Pěvecký formant (~3 000 Hz)</strong> Rozšířením dolní části hltanu soustřeďují školené klasické hlasy energii kolem 2,8–3,2 kHz. Protože orchestr je v tomto pásmu tišší, pronikne sólový operní hlas přes 80 nástrojů úplně bez zesílení!
         </div>
       </div>
 
@@ -1213,7 +1213,7 @@ registerRenderers("vocals", {
           <strong>Belting (pop, muzikál, gospel)</strong> Převaha hrudního hlasu prodloužená do vyšší polohy se silnou oporou trupu a přizpůsobenými samohláskami – hlasitě, přímo a s plnou prezencí – většinou asi po d²–f² (ženy), respektive a¹–c² (muži).
         </div>
         <div class="physics-fact-item">
-          <strong>Vibrato</strong> Přirozené pravidelné kolísání frekvence a hlasitosti asi 5–7 Hz při uvolněném hrdle. Dodává dlouhým tónům teplo a pomáhá hlasu vyniknout v souboru.
+          <strong>Vibrato</strong> Přirozené pravidelné kolísání frekvence a hlasitosti asi 5–7 Hz při uvolněném hrdle. Dodává dlouhým tónům teplo a pomáhá hlasu vyniknout v souboru.
         </div>
         <div class="physics-fact-item">
           <strong>Scat a alikvotní zpěv</strong> <em>Scat</em> (jazz) napodobuje sóla dechů rytmickými slabikami („shoo-be-doo“). Při <em>alikvotním zpěvu</em> tvaruje ústní dutina nad hlubokým základním tónem tak úzké rezonance, že jsou vyšší harmonické tóny slyšet jako druhá, hvízdavá melodie!
@@ -1262,7 +1262,7 @@ registerRenderers("vocals", {
         <span class="k-card-tag tag-lilac">Intonace a poslech</span> <span class="k-ratio-chip">Čisté ladění</span>
       </div>
       <h4>Proč sbor a cappella zní čistěji než klavír</h4>
-      <p>Klavír je naladěný <strong>rovnoměrně temperovaně</strong>: jeho velké tercie znějí asi o 14 centů (asi o sedminu půltónu) výš, aby se dalo hrát ve všech dvanácti tóninách. Zpěvačky a zpěváci ale nejsou vázáni na pevné klávesy.</p>
+      <p>Klavír je naladěný <strong>rovnoměrně temperovaně</strong>: jeho velké tercie znějí asi o 14 centů (asi o sedminu půltónu) výš, aby se dalo hrát ve všech dvanácti tóninách. Zpěvačky a zpěváci ale nejsou vázáni na pevné klávesy.</p>
       <p>Když sbor zpívá bez nástrojů, hlasy se automaticky přizpůsobí fyzikálně <strong>čistým poměrům frekvencí</strong> (oktáva 2:1, kvinta 3:2, velká tercie 5:4). Jakmile se tercie zazpívá opravdu čistě a bez rázů, společné harmonické tóny se zesílí – sbor najednou zní klidněji, plněji a zářivěji.</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stavba hlasů (bas → soprán)</button>
