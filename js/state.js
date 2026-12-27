@@ -370,18 +370,23 @@ class AppState {
   }
 
   setProdLevel(subMode, level) {
-    const maxLvl = subMode === "prod-soundstage" ? 4 : 3;
+    const isBandProd = typeof isBandProductionMode === "function"
+      ? isBandProductionMode(subMode)
+      : subMode === "prod-soundstage";
+    const maxLvl = isBandProd ? 4 : 3;
     const lvl = Math.max(1, Math.min(maxLvl, parseInt(level, 10) || 1));
     this.settings.mode = subMode;
-    if (subMode === "prod-tone") this.settings.prodToneDifficulty = lvl;
+    const settingKey = typeof getExerciseModeLevelSettingKey === "function"
+      ? getExerciseModeLevelSettingKey(subMode)
+      : null;
+    if (settingKey) this.settings[settingKey] = lvl;
+    else if (subMode === "prod-tone") this.settings.prodToneDifficulty = lvl;
     else if (subMode === "prod-eq-noise") this.settings.prodEqNoiseDifficulty = lvl;
-    else if (subMode === "prod-soundstage") {
-      this.settings.prodSoundstageDifficulty = lvl;
-      if (!this.exam?.active && !this.listenOnly?.active) {
-        this.settings.loop = true;
-        if (typeof document !== "undefined") {
-          document.getElementById("loopToggleBtn")?.classList.add("btn-active");
-        }
+    else if (subMode === "prod-soundstage") this.settings.prodSoundstageDifficulty = lvl;
+    if (isBandProd && !this.exam?.active && !this.listenOnly?.active) {
+      this.settings.loop = true;
+      if (typeof document !== "undefined") {
+        document.getElementById("loopToggleBtn")?.classList.add("btn-active");
       }
     }
     this.updateHeaderSubtext();
@@ -525,6 +530,12 @@ class AppState {
       const lvl = this.settings.prodSoundstageDifficulty || 1;
       const prefix = includeCategory ? tr("Stereobild & Panorama", "Soundstage & Panorama") : tr("Stereobild & Panorama", "Soundstage & Panorama");
       return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("5 Zonen", "5 Zones")})`;
+    }
+    if (this.settings.mode === "prod-eq-mix") {
+      const lvl = this.settings.prodEqMixDifficulty || 1;
+      const prefix = includeCategory ? tr("Produktion: EQ im Band-Mix", "Production: EQ in Band Mix") : tr("EQ im Band-Mix", "EQ in Band Mix");
+      const lbl = typeof getProdEqMixLevelLabel === "function" ? getProdEqMixLevelLabel(lvl) : "";
+      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
     }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;

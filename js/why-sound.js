@@ -335,6 +335,25 @@ function buildWhySoundPanCard(key, ex) {
   };
 }
 
+function buildWhySoundStudioEqCard(key, ex) {
+  const parsed = typeof parseStudioEqChoiceKey === "function" ? parseStudioEqChoiceKey(key) : { direction: "boost", bandKey: key };
+  const def = getLocalizedProdFreq(parsed.bandKey);
+  if (!def) return null;
+  const bands = pickLocalizedKnowledgeData("productionReferenceCopy")?.bands;
+  const band = Array.isArray(bands) ? bands.find(b => b.hz === def.freqHz) : null;
+  const dirText = parsed.direction === "cut"
+    ? tr("Absenkung (− Cut): Dieser Bereich tritt zurück und wirkt schlanker oder hohler.", "Cut (− Cut): This range steps back and sounds thinner or more scooped.")
+    : tr("Anhebung (+ Boost): Dieser Bereich tritt nach vorn und prägt die Klangfarbe.", "Boost (+ Boost): This range steps forward and colors the sound.");
+  const dirTag = parsed.direction === "cut" ? "− Cut" : "+ Boost";
+  const body = (band?.desc ? `<p class="why-sound-char">${band.desc}</p>` : renderWhySoundText(getFrequencyWhyText(parsed.bandKey)))
+    + (ex?.allowCut ? `<p class="why-sound-meta">${escapeHtml(dirText)}</p>` : "");
+  return {
+    title: `<span dir="ltr">${escapeHtml(def.symbol)}</span> · ${escapeHtml(ex?.allowCut ? dirTag : def.short)}`,
+    body,
+    hasExample: true
+  };
+}
+
 // ---------- Solfège ----------
 
 function getWhySoundSolfegeStep(key, ex) {
@@ -430,6 +449,18 @@ function getWhySoundDiffText(kind, ex, targetKey, chosenKey) {
       ? tr("Das Instrument sitzt weiter rechts als deine Wahl.", "The instrument sits further right than your pick.")
       : tr("Das Instrument sitzt weiter links als deine Wahl.", "The instrument sits further left than your pick.");
   }
+  if (kind === "studio-eq" && typeof parseStudioEqChoiceKey === "function") {
+    const tParsed = parseStudioEqChoiceKey(targetKey);
+    const cParsed = parseStudioEqChoiceKey(chosenKey);
+    if (tParsed.bandKey === cParsed.bandKey && tParsed.direction !== cParsed.direction) {
+      return tParsed.direction === "cut"
+        ? tr("Dasselbe Band – hier wurde aber abgesenkt (− Cut), nicht angehoben.", "Same band — but here it was cut (− Cut), not boosted.")
+        : tr("Dasselbe Band – hier wurde aber angehoben (+ Boost), nicht abgesenkt.", "Same band — but here it was boosted (+ Boost), not cut.");
+    }
+    const target = getLocalizedProdFreq(tParsed.bandKey);
+    const chosen = getLocalizedProdFreq(cParsed.bandKey);
+    return target && chosen ? getWhySoundFrequencyDiff(target.freqHz, chosen.freqHz) : "";
+  }
   if (kind === "solfege") {
     const target = getWhySoundSolfegeStep(targetKey, ex);
     const chosen = getWhySoundSolfegeStep(chosenKey, ex);
@@ -491,6 +522,21 @@ function playWhySoundExample(kind, ex, key) {
     const pan = getWhySoundPanPct(key, ex) / 100;
     const tracks = ex.arrangement.tracks.map(track => track.id === trackId ? { ...track, pan } : track);
     audioEngine.playSoundstageMix({ ...ex.arrangement, tracks }, { soloTrackId: trackId });
+  } else if (kind === "studio-eq" && ex?.arrangement && typeof buildProdEqMixOptions === "function") {
+    const parsed = typeof parseStudioEqChoiceKey === "function" ? parseStudioEqChoiceKey(key) : { direction: "boost", bandKey: key };
+    const def = getLocalizedProdFreq(parsed.bandKey);
+    const cfg = (typeof STUDIO_EQ_MIX_LEVELS !== "undefined" && STUDIO_EQ_MIX_LEVELS[ex.level]) || { boostDb: 8, cutDb: -8, q: 1.6 };
+    const gainDb = parsed.direction === "cut" ? (cfg.cutDb || -8) : cfg.boostDb;
+    const eqParams = {
+      freqHz: def?.freqHz || ex.freqHz || 1000,
+      q: ex.q || cfg.q || 1.6,
+      gainDb,
+      makeupGain: computeStudioEqMakeupGain(gainDb, ex.q || cfg.q || 1.6)
+    };
+    audioEngine.playStudioMix(ex.arrangement, {
+      ...buildProdEqMixOptions(ex, eqParams),
+      bypassed: false
+    });
   } else if (kind === "solfege") {
     playWhySoundSolfege(key, ex);
   }

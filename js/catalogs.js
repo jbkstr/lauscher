@@ -308,6 +308,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "prod-eq-mix": Object.freeze({
+    label: "EQ im Band-Mix (Boost & Cut)", category: "production", kind: "mix",
+    levelSettingKey: "prodEqMixDifficulty", practiceNodeLevelKey: "prodEqMixDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "modes-scale": Object.freeze({
     label: "Modi • Tonleitern erkennen", category: "modes", kind: "mix",
     levelSettingKey: "modesScaleDifficulty", practiceNodeLevelKey: "modesScaleDifficulty",
@@ -2313,8 +2319,8 @@ function sanitizeDroneMix(raw) {
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
 // 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“,
 // 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“,
-// 26 = eigene Stufe für „Tab-Diktat“.
-const PROFILE_SCHEMA_VERSION = 26;
+// 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops.
+const PROFILE_SCHEMA_VERSION = 27;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2524,6 +2530,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { tabDictationLevel: 1, ...out.practice };
     }
     version = 26;
+  }
+  if (version < 27) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { prodEqMixDifficulty: 1, ...out.practice };
+    }
+    version = 27;
   }
   out.schemaVersion = version;
   return out;

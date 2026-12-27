@@ -1292,6 +1292,170 @@
   box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
 }
 
+/* Studio-Band-Übungen: EQ-Kurven-Bühne & Boost/Cut-Steuerung */
+.studio-eq-svg .st-eq-grid-v {
+  stroke: var(--border-soft);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 3;
+}
+
+.studio-eq-svg .st-eq-grid-v.is-choice {
+  stroke: var(--border-strong);
+  stroke-dasharray: 2 2;
+}
+
+.studio-eq-svg .st-eq-grid-h {
+  stroke: var(--border-soft);
+  stroke-width: 0.9;
+}
+
+.studio-eq-svg .st-eq-zero-line {
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+}
+
+.studio-eq-svg .st-eq-pill-bg {
+  fill: var(--surface-white);
+  stroke: var(--sage-strong);
+  stroke-width: 1.6;
+}
+
+.studio-eq-svg .st-eq-mystery.is-neutral .st-eq-pill-bg {
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 3;
+}
+
+.studio-eq-svg .st-eq-pill-txt {
+  fill: var(--raccoon-dark);
+}
+
+.studio-eq-svg .st-eq-fill.is-boost {
+  fill: var(--sage-soft);
+  fill: color-mix(in srgb, var(--sage-strong) 22%, transparent);
+}
+
+.studio-eq-svg .st-eq-fill.is-cut {
+  fill: var(--peach-soft);
+  fill: color-mix(in srgb, var(--peach-strong) 22%, transparent);
+}
+
+.studio-eq-svg .st-eq-curve {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.studio-eq-svg .st-eq-curve.is-boost,
+.studio-eq-svg .st-eq-stem.is-boost {
+  stroke: var(--sage-strong);
+}
+
+.studio-eq-svg .st-eq-curve.is-cut,
+.studio-eq-svg .st-eq-stem.is-cut {
+  stroke: var(--peach-strong);
+}
+
+.studio-eq-svg .st-eq-stem {
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+
+.studio-eq-svg .st-eq-dot.is-boost {
+  fill: var(--sage-strong);
+  stroke: var(--surface-white);
+  stroke-width: 2;
+}
+
+.studio-eq-svg .st-eq-dot.is-cut {
+  fill: var(--peach-strong);
+  stroke: var(--surface-white);
+  stroke-width: 2;
+}
+
+.studio-eq-svg .st-eq-wrong-curve {
+  stroke: var(--status-warn);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+
+#viewExercise .studio-eq-dir-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.44rem;
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+
+#viewExercise .studio-eq-dir-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  min-height: 44px;
+  padding: 0.42rem 0.65rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-sign {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#viewExercise .studio-eq-dir-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+}
+
+#viewExercise .studio-eq-dir-btn.is-boost.active,
+#viewExercise .studio-eq-dir-btn.btn-correct {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  border-color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1px var(--sage-strong), var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-btn.is-cut.active {
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  border-color: var(--peach-strong);
+  box-shadow: inset 0 0 0 1px var(--peach-strong), var(--shadow-card);
+}
+
+#viewExercise .studio-eq-dir-btn.btn-wrong {
+  background: var(--peach-soft);
+  border-color: var(--status-err);
+}
+
+#viewExercise .studio-eq-dir-btn.active .studio-eq-dir-sub,
+#viewExercise .studio-eq-dir-btn.btn-correct .studio-eq-dir-sub {
+  color: var(--raccoon-dark);
+}
+
+#viewExercise.fit-2 .studio-eq-dir-btn,
+#viewExercise.fit-3 .studio-eq-dir-btn {
+  min-height: 38px;
+  padding: 0.28rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+#viewExercise.fit-3 .studio-eq-dir-sub {
+  display: none;
+}
+
+@media (hover: hover) {
+  #viewExercise .studio-eq-dir-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
+}
+
 /* ---------- 8. SCHWEBENDE GLAS-KAPSEL UNTEN (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
    Liegt außerhalb von .views-stage und bleibt beim Ansichtswechsel stehen. Menü und Übungen zeigen dieselbe Kapsel
    (gleiche Lage, Größe und Fläche), nur ihr Inhalt blendet um. Die Ansichten reichen bis zum unteren Bildschirmrand:

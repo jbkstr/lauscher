@@ -251,6 +251,20 @@
       outline-offset: 1px !important;
     }
 
+    /* Studio-EQ-Kurve im Hochkontrast */
+    .studio-eq-svg .st-eq-curve,
+    .studio-eq-svg .st-eq-stem,
+    .studio-eq-svg .st-eq-zero-line {
+      stroke: CanvasText !important;
+    }
+    .studio-eq-svg .st-eq-dot {
+      fill: Highlight !important;
+      stroke: CanvasText !important;
+    }
+    .studio-eq-svg .st-eq-fill {
+      fill: none !important;
+    }
+
     /* --- 3. Zustände --- */
     :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,

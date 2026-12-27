@@ -2869,6 +2869,20 @@ function getChoiceItem(exType, choiceKey) {
       label: typeof formatSoundstagePanLabel === "function" ? formatSoundstagePanLabel(z.pct) : z.short
     };
   }
+  if (exType === "prod-eq-mix" && typeof parseStudioEqChoiceKey === "function") {
+    const parsed = parseStudioEqChoiceKey(choiceKey);
+    const def = getLocalizedProdFreq(parsed.bandKey) || { symbol: `${parsed.bandKey}\u00A0Hz`, short: "" };
+    const hasDir = String(choiceKey || "").includes(":");
+    const dirShort = hasDir && typeof getStudioEqDirectionLabel === "function"
+      ? getStudioEqDirectionLabel(parsed.direction, true)
+      : def.short;
+    return {
+      key: String(choiceKey),
+      symbol: def.symbol,
+      short: dirShort,
+      label: hasDir ? `${def.symbol} · ${dirShort}` : `${def.symbol} · ${def.short}`
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }

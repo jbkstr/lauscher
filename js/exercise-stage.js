@@ -906,7 +906,7 @@ function setCentralStageMode(stageStateClass) {
     stage.className = `central-stage ${stageStateClass} is-sing-match`;
   } else if (isMidiPlayMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-midi-play`;
-  } else if (exType === "prod-soundstage") {
+  } else if (exType === "prod-soundstage" || (typeof isStudioBandMode === "function" && isStudioBandMode(exType))) {
     stage.className = `central-stage ${stageStateClass} is-soundstage`;
   } else {
     const isKeyboardLayout = exType === "solfege" || exType === "melody";
@@ -1005,6 +1005,12 @@ function resetCentralStage() {
   if (mode === "prod-soundstage" && typeof updateSoundstageStageHeader === "function") {
     updateSoundstageStageHeader(ex, ex.solved ? "solved" : "idle");
     if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+    renderStageStreakUI();
+    return;
+  }
+  if (typeof isStudioBandMode === "function" && isStudioBandMode(mode)) {
+    const renderStageFn = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(mode, "render") : null;
+    if (typeof renderStageFn === "function") renderStageFn({ ex, phase: ex.solved ? "solved" : "idle" });
     renderStageStreakUI();
     return;
   }
@@ -1191,6 +1197,12 @@ function showAwaitingAnswerStage(ex = state.currentExercise) {
     setCentralStageMode("stage-awaiting");
     updateSoundstageStageHeader(ex, "awaiting");
     if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+    return;
+  }
+  if (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type)) {
+    setCentralStageMode("stage-awaiting");
+    const renderStageFn = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "render") : null;
+    if (typeof renderStageFn === "function") renderStageFn({ ex, phase: "awaiting" });
     return;
   }
 

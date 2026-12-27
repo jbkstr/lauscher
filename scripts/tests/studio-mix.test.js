@@ -255,4 +255,100 @@ module.exports = (t) => {
       appState.settings.language = prevLang;
     }
   });
+
+  t.test("prod-eq-mix: Generator über alle 4 Stufen, EQ-SVG, Teil-Feedback, Warum-Karte & Tutorial", { tier: "standard" }, () => {
+    const prevMode = appState.settings.mode;
+    const prevLvl = appState.settings.prodEqMixDifficulty;
+    const prevEx = appState.currentExercise;
+    const prevExam = appState.exam;
+    const prevView = appState.currentView;
+    const prevGetById = sb.document.getElementById;
+    const stubs = {
+      centralStageCard: t.createStubElement(),
+      stageSubtext: t.createStubElement(),
+      stageMainText: t.createStubElement(),
+      stageFunctionText: t.createStubElement(),
+      stageBurstLayer: t.createStubElement(),
+      stageSoundstageVisual: t.createStubElement(),
+      feedbackContainer: t.createStubElement(),
+      soundstageControlWrap: t.createStubElement(),
+      tonicRefBtn: t.createStubElement(),
+      tonicRefLabel: t.createStubElement()
+    };
+    sb.document.getElementById = (id) => stubs[id] || prevGetById.call(sb.document, id);
+    try {
+      appState.exam = { active: false };
+      appState.currentView = "exercise";
+
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        appState.setProdLevel("prod-eq-mix", lvl);
+        sb.generateProdEqMixExercise();
+        const ex = appState.currentExercise;
+        assert.equal(ex.type, "prod-eq-mix");
+        assert.equal(ex.level, lvl);
+        assert.ok(ex.arrangement && ex.arrangement.tracks.length >= 5, `Stufe ${lvl}: Band-Arrangement vorhanden`);
+        assert.ok(ex.bandChoices.includes(ex.bandKey), `Stufe ${lvl}: Zielband in Bandauswahl`);
+        assert.ok(ex.choices.includes(ex.targetItem.key), `Stufe ${lvl}: Ziel-Schlüssel in choices`);
+        assert.ok(ex.makeupGain >= 0.76 && ex.makeupGain <= 1.18, `Stufe ${lvl}: EQ-Makeup im Bereich`);
+
+        if (lvl === 1) {
+          assert.equal(ex.allowCut, false);
+          assert.equal(ex.direction, "boost");
+          assert.equal(ex.bandChoices.length, 5);
+          assert.equal(ex.choices.length, 5);
+          assert.ok(ex.gainDb > 0);
+        }
+        if (lvl === 2) {
+          assert.equal(ex.allowCut, true);
+          assert.equal(ex.bandChoices.length, 5);
+          assert.equal(ex.choices.length, 10);
+        }
+        if (lvl === 3) {
+          assert.equal(ex.allowCut, true);
+          assert.equal(ex.bandChoices.length, 7);
+          assert.equal(ex.choices.length, 14);
+        }
+        if (lvl === 4) {
+          assert.equal(ex.eqScope, "track");
+          const instBands = getLex("STUDIO_INST_EQ_BANDS");
+          assert.ok(ex.targetInstrumentId && instBands[ex.targetInstrumentId].includes(ex.bandKey));
+        }
+
+        const svgBefore = sb.buildProdEqMixVisualSVG(ex);
+        assert.ok(svgBefore.includes("studio-eq-svg") && svgBefore.includes("st-eq-mystery"), `SVG vor Lösung Stufe ${lvl}`);
+        ex.solved = true;
+        const svgSolved = sb.buildProdEqMixVisualSVG(ex);
+        assert.ok(svgSolved.includes("st-eq-curve") && svgSolved.includes("st-eq-dot"), `SVG nach Lösung Stufe ${lvl}`);
+        ex.solved = false;
+
+        assert.equal(sb.getTutorialGroupId(ex), "studio-eq");
+      }
+
+      // Teil-Feedback in Stufe 2: Band richtig, Richtung falsch → Band bleibt gesichert
+      appState.setProdLevel("prod-eq-mix", 2);
+      sb.generateProdEqMixExercise();
+      const ex2 = appState.currentExercise;
+      const wrongDir = ex2.direction === "cut" ? "boost" : "cut";
+      sb.evaluateProdEqMixPick(ex2, wrongDir, ex2.bandKey, null);
+      assert.equal(ex2.solved, undefined, "Bei falscher Richtung noch nicht gelöst");
+      assert.equal(ex2.lockedBandKey, ex2.bandKey, "Richtiges Band bleibt gesichert");
+      assert.equal(ex2.wrongDirection, wrongDir);
+
+      // Warum-Karten für studio-eq funktionieren und enthalten Hörbeispiel-Flag
+      assert.equal(sb.getWhySoundKind(ex2), "studio-eq");
+      const whyCard = sb.buildWhySoundCard("studio-eq", ex2.targetItem.key, ex2);
+      assert.ok(whyCard && whyCard.hasExample === true && whyCard.title.includes(sb.getLocalizedProdFreq(ex2.bandKey).symbol));
+
+      // Danach richtige Richtung wählen → gelöst!
+      sb.handleProdEqMixDirectionPick(ex2.direction, null);
+      assert.equal(ex2.solved, true, "Nach Korrektur der Richtung gelöst");
+    } finally {
+      appState.settings.mode = prevMode;
+      appState.settings.prodEqMixDifficulty = prevLvl;
+      appState.currentExercise = prevEx;
+      appState.exam = prevExam;
+      appState.currentView = prevView;
+      sb.document.getElementById = prevGetById;
+    }
+  });
 };

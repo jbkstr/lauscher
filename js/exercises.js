@@ -1368,7 +1368,9 @@ function buildExerciseRenderFlags(ex) {
   const isProdTone = ex.type === "prod-tone";
   const isProdEqNoise = ex.type === "prod-eq-noise";
   const isProdSoundstage = ex.type === "prod-soundstage";
-  const isProd = isProdTone || isProdEqNoise || isProdSoundstage;
+  const isStudioBand = typeof isStudioBandMode === "function" && isStudioBandMode(ex.type);
+  const isBandProd = isProdSoundstage || isStudioBand;
+  const isProd = isProdTone || isProdEqNoise || isBandProd;
   const isIntonation = ex.type === "intonation";
   const isModes = ex.type.startsWith("modes-");
   const isCadence = isCadenceExerciseType(ex.type);
@@ -1380,7 +1382,7 @@ function buildExerciseRenderFlags(ex) {
   return {
     isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
     isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
-    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isProdTone, isProdEqNoise, isProdSoundstage, isStudioBand, isBandProd, isProd, isIntonation, isModes,
     isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
   };
 }
@@ -1389,10 +1391,10 @@ function syncExerciseModuleHeaderControls(ex, flags) {
   const {
     isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
     isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
-    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
+    isProdTone, isProdEqNoise, isProdSoundstage, isStudioBand, isBandProd, isProd, isIntonation, isModes,
     isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
   } = flags;
-  if (isProdSoundstage && !state.exam?.active && !state.listenOnly?.active && state._lastAutoLoopMode !== "prod-soundstage") {
+  if (isBandProd && !state.exam?.active && !state.listenOnly?.active && state._lastAutoLoopMode !== ex.type) {
     state.settings.loop = true;
     document.getElementById("loopToggleBtn")?.classList.add("btn-active");
   }
@@ -1402,13 +1404,13 @@ function syncExerciseModuleHeaderControls(ex, flags) {
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-melody", isMelody || isRhythmDict || isRhythmTap);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-notation", isNotation);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-notation-symbols", isNotationSymbols);
-  document.getElementById("exerciseModuleCard")?.classList.toggle("is-soundstage", isProdSoundstage);
+  document.getElementById("exerciseModuleCard")?.classList.toggle("is-soundstage", isBandProd);
   document.getElementById("centralStageCard")?.classList.toggle("is-solfege", isSolfege || isMelody);
   document.getElementById("centralStageCard")?.classList.toggle("is-melody", isMelody);
   document.getElementById("centralStageCard")?.classList.toggle("is-notation", isNotation);
   document.getElementById("centralStageCard")?.classList.toggle("is-notation-symbols", isNotationSymbols);
   document.getElementById("centralStageCard")?.classList.toggle("is-rhythm-tap", isRhythmTap);
-  document.getElementById("centralStageCard")?.classList.toggle("is-soundstage", isProdSoundstage);
+  document.getElementById("centralStageCard")?.classList.toggle("is-soundstage", isBandProd);
 
   // Im oberen Aufgabenmodul eingebettete Steuerungs-Buttons aktualisieren:
   // - Kadenzmodus: Tonart (Salbei) + Taktart (Pfirsich) + Tempo (Lila)
@@ -2388,7 +2390,7 @@ function renderExerciseAnswerSection(ex, flags) {
   }
   document.getElementById("singPadWrap")?.classList.toggle("hidden", !isSingMatch);
   document.getElementById("midiPlayPadWrap")?.classList.toggle("hidden", !isMidiPlay);
-  if (!isProdSoundstage) {
+  if (!isProdSoundstage && !(typeof isStudioBandMode === "function" && isStudioBandMode(ex.type))) {
     const ssCtrl = document.getElementById("soundstageControlWrap");
     if (ssCtrl) { ssCtrl.classList.add("hidden"); ssCtrl.innerHTML = ""; }
     const ssVis = document.getElementById("stageSoundstageVisual");
@@ -2399,6 +2401,9 @@ function renderExerciseAnswerSection(ex, flags) {
   if (isProdSoundstage) {
     if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, ex.solved ? "solved" : "idle");
     if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+  } else if (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type)) {
+    const renderStageFn = getExerciseModeHandler(ex.type, "render");
+    if (typeof renderStageFn === "function") renderStageFn({ ex, phase: ex.solved ? "solved" : "idle" });
   }
   if (typeof renderStageIntervalVisual === "function") {
     renderStageIntervalVisual(ex, { mode: "anchor" });

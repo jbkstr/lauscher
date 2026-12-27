@@ -2096,6 +2096,26 @@ function revealListenOnlyAnswer(token) {
     return;
   }
 
+  if (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type)) {
+    ex.solved = true;
+    ex.studioBypassed = false;
+    ex.studioCompareMode = "mix";
+    const renderStageFn = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "render") : null;
+    const renderAnswerFn = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "renderAnswer") : null;
+    if (typeof renderStageFn === "function") renderStageFn({ ex, phase: "solved" });
+    if (typeof renderAnswerFn === "function") renderAnswerFn({ ex });
+    setCentralStageMode("stage-playing");
+    updateStageMascot("happy");
+    if (state.listenOnly?.active && state.listenOnly.token === token) {
+      scheduleListenOnlyStep(() => {
+        if (!state.listenOnly?.active || state.listenOnly.token !== token) return;
+        generateExercise();
+        startListenOnlyCycle();
+      }, 2100, token);
+    }
+    return;
+  }
+
   const targetKey = ex.targetItem?.key;
   const targetBtn = Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn"))
     .find(el => el.dataset.choice === targetKey) || null;

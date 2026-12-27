@@ -870,6 +870,21 @@ registerColocatedTables({
       sv: "Stereobild och panorama",
       el: "Ηχητικός χώρος και πανόραμα"
     },
+    "prod-eq-mix": {
+      en: "EQ in Band Mix (Boost & Cut)",
+      fr: "EQ dans le mix (Boost & Cut)",
+      es: "EQ en mezcla de banda (Boost y Cut)",
+      it: "EQ nel mix di band (Boost e Cut)",
+      nl: "EQ in de bandmix (Boost & Cut)",
+      no: "EQ i bandmiks (Boost & Cut)",
+      pl: "EQ w miksie zespołu (Boost i Cut)",
+      uk: "EQ у міксі гурту (Boost і Cut)",
+      ur: "بینڈ مکس میں EQ (بوسٹ اور کٹ)",
+      tr: "Grup Miksinde EQ (Boost ve Cut)",
+      ar: "EQ في ميكس الفرقة (Boost و Cut)",
+      sv: "EQ i bandmix (Boost & Cut)",
+      el: "EQ στη μίξη μπάντας (Boost & Cut)"
+    },
     "modes-scale": {
       en: "Modes • Scale Recognition",
       fr: "Modes • Reconnaître la gamme",

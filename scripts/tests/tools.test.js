@@ -227,7 +227,7 @@ module.exports = (t) => {
     const registry = getLex("EXERCISE_MODE_REGISTRY");
     const engine = getLex("audioEngine");
     const played = [];
-    for (const name of ["playStep", "playRhythmSequence", "playProductionTone", "playProductionNoiseEQ", "playSoundstageMix"]) {
+    for (const name of ["playStep", "playRhythmSequence", "playProductionTone", "playProductionNoiseEQ", "playSoundstageMix", "playStudioMix"]) {
       engine[name] = (...args) => { played.push([name, ...args]); };
     }
     engine.registerTimer = (fn) => { fn(); };
@@ -293,7 +293,7 @@ module.exports = (t) => {
       }
     }
     assert.deepStrictEqual([...kinds].sort(), [
-      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege"
+      "cadence", "cadence-ending", "cell", "chord", "frequency", "groove", "interval", "inversion", "meter", "mode", "pan", "solfege", "studio-eq"
     ], "alle „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));

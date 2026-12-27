@@ -1003,6 +1003,9 @@ function getTutorialTargetDisplayLabel(ex, groupId) {
       ? formatSoundstagePanLabel(ex.targetItem?.pct || 0)
       : (ex.targetItem?.short || "");
   }
+  if (groupId === "studio-eq" || groupId === "studio-balance" || groupId === "studio-reverb" || groupId === "studio-comp") {
+    return ex.targetItem?.displayMain || ex.targetItem?.symbol || ex.targetItem?.short || "";
+  }
   if (groupId === "solfege") {
     return getSolfegeDisplayLabel(ex.targetItem?.syllable || "Do");
   }
@@ -1605,6 +1608,9 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
   });
 
   // Solfège: Taste grün markieren + nach kurzem Lesemoment die Auflösung zu Do spielen
+  if (groupId === "studio-eq" || groupId === "studio-balance" || groupId === "studio-reverb" || groupId === "studio-comp") {
+    return ex.targetItem?.displayMain || ex.targetItem?.symbol || ex.targetItem?.short || "";
+  }
   if (groupId === "solfege") {
     const target = ex.targetItem;
     const keyBtn = document.getElementById(`solfegeKey_${target?.midi}`)
@@ -2148,6 +2154,11 @@ function enterGuidedActPhase(ex, recipe) {
     return;
   }
 
+  if (recipe.guided.mode === "studio-control") {
+    setupGuidedStudioControlAct(ex, recipe);
+    return;
+  }
+
   if (recipe.guided.mode === "sing-demo") {
     setupGuidedSingDemoAct(ex, recipe);
     return;
@@ -2585,6 +2596,54 @@ function setupGuidedSoundstageAct(ex, recipe) {
     };
     wrap.addEventListener("click", onSsClick, true);
     _exTutorial.captureCleanup = () => wrap.removeEventListener("click", onSsClick, true);
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function setupGuidedStudioControlAct(ex, recipe) {
+  const wrap = document.getElementById("soundstageControlWrap");
+  let targetEl = null;
+
+  if (wrap) {
+    if (typeof recipe.guided.prepareGuidedTarget === "function") {
+      targetEl = recipe.guided.prepareGuidedTarget(ex, wrap) || null;
+    }
+    wrap.querySelectorAll("button").forEach(btn => {
+      if (btn === targetEl) {
+        markTutorialTargetEl(btn, ["tutorial-choice-target"]);
+      } else if (!btn.closest("[data-studio-compare]")) {
+        btn.classList.add("tutorial-choice-dimmed");
+      }
+    });
+
+    const onStudioClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clicked = e.target?.closest?.("button");
+      if (clicked && clicked === targetEl) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        detachTutorialCaptureListeners();
+        _exTutorial.phase = "guided-done";
+        document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+        ex.solved = true;
+        const renderStageFn = typeof getExerciseModeHandler === "function" ? getExerciseModeHandler(ex.type, "render") : null;
+        if (typeof renderStageFn === "function") renderStageFn({ ex, phase: "solved" });
+        if (targetEl) {
+          targetEl.classList.remove("tutorial-target-pulse");
+          targetEl.classList.add("btn-correct");
+        }
+        if (typeof triggerCelebrationFeedback === "function" && targetEl) {
+          triggerCelebrationFeedback(targetEl, { isMilestone: false });
+        }
+        try { recipe.guided.playConfirmation?.(ex); } catch (_) {}
+        markTutorialGroupSeen(recipe.groupId);
+        renderGuidedStageCoach(ex, recipe);
+      }
+    };
+    wrap.addEventListener("click", onStudioClick, true);
+    _exTutorial.captureCleanup = () => wrap.removeEventListener("click", onStudioClick, true);
   }
   renderGuidedStageCoach(ex, recipe);
 }
