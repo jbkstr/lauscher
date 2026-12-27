@@ -7,7 +7,7 @@
 //  • Hörknöpfe in Wissenstexten (data-notes, data-play-freqs …) enthalten gültige Töne/Frequenzen
 "use strict";
 
-const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi"];
+const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt"];
 
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;

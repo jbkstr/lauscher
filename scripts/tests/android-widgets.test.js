@@ -397,7 +397,7 @@ module.exports = (t) => {
 
     assert.deepStrictEqual([...nightColorNames].sort(), [...colorNames].sort(), "values-night/widget_colors.xml weicht von values/ ab");
 
-    // Alle 16 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
+    // Alle 17 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
     const expectedLocaleDirs = [
       "values", "values-de", "values-en", "values-fr", "values-es", "values-it",
       "values-nl", "values-nb", "values-no", "values-pl", "values-tr", "values-uk",
