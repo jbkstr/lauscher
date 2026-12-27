@@ -52,6 +52,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-gravity": "solfege",
   "art-functional": "solfege",
   "art-finding-key": "solfege",
+  "art-matching-pitch": { category: "solfege", sectionId: "sing-degree" },
   "art-physics-waves": "interval",
   "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
   "art-shepard": { category: "production", sectionId: "prod-tone" },
@@ -511,6 +512,7 @@ function resolveTrainEarTarget(target) {
 }
 
 function getTrainEarTargetLabel(categoryKey, sectionId = null) {
+  if (sectionId === "sing-degree") return getSingMatchModeTitle(sectionId);
   if (sectionId === "jazz-voicings" || sectionId === "jazz-progressions" || sectionId === "jazz-phrases") return getLocalizedMixModeLabel(sectionId);
   if (sectionId === "tab-read") return tr("Tabulatur", "Tablature");
   if (sectionId === "intonation") {

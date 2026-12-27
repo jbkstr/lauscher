@@ -3627,6 +3627,50 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Neste gang du hører på musikk</h3>
         <p>Lytt til bassen neste gang du hører en lang stigning før et refreng. Går den opp med melodien, holder den samme tone, eller begynner den på nytt lenger nede underveis? Hør partiet to ganger og følg en ny stemme andre gang.</p>
         <p>I frekvenstreningen kan du øve med enkeltstående sinustoner på å skille mellom dype, mellomlyse og lyse toner.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Hvorfor hører jeg tonen, men bommer når jeg synger?","subtitle":"Hold på en tone i hodet og nynn den etterpå uten mikrofon","tag":"Treff tonen","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hører du fortsatt tonen når det blir stille?</h2>
+        <p class="article-lead">Velg en tone som er behagelig å nynne. La den klinge ut. Spill den en gang til i hodet før du nynner den på «mmm». Du trenger ingen mikrofon til dette forsøket.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Lav tone</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Midterste tone</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Høy tone</button>
+        </div>
+        <p>Fortsett å nynne og trykk på den samme knappen en gang til. Ligger stemmen din over tonen, under den eller akkurat på den? Hvis du er usikker, kan du la stemmen gli litt oppover. Blir avstanden større, prøver du nedover.</p>
+
+        <div class="article-highlight-box">
+          <h3>Er den andre tonen høyere eller lavere?</h3>
+          <p>Lytt til begge toneparene og avgjør om det går opp eller ned i hvert par. Bare lytt i første omgang. Spill så hvert par på nytt og nynn bare den andre tonen.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Hvor ender de to toneparene?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>I par <strong>A</strong> går det oppover, og i par <strong>B</strong> går det nedover. Begge ender på samme tone. Fortsett å nynne den andre tonen i A mens du spiller av B. Den første tonen i B ligger over stemmen din. Har du holdt tonehøyden, treffer den andre tonen stemmen din akkurat.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Sammenlign med måltonen</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Hvorfor får du til å høre tonen før du klarer å synge den?</h3>
+        <p>For å si «høyere» trenger du bare å <strong>sammenligne</strong> to toner. For å synge en tone du har hørt, må du også kunne <strong>forestille deg</strong> tonehøyden når det er stille. Så må stemmen <strong>sette inn</strong> i akkurat den høyden fra første «mmm». Du kan høre med en gang at du startet for lavt, og likevel trenge litt tid til å finne tonen.</p>
+        <p>Prøv igjen. Denne gangen nynner du med mens tonen fortsatt klinger. Ta en kort pause og sett inn igjen når det er stille. Når det går lett, kan du vente et ekstra åndedrag før du begynner.</p>
+
+        <h3>Litt for høyt eller en hel oktav opp?</h3>
+        <p>Begge eksemplene begynner med den lave tonen fra i sted. Hvor langt opp må du med stemmen i hvert eksempel?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Liten avstand</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ En oktav</button>
+        </div>
+        <p>I det første eksempelet ligger den andre tonen mindre enn en halvtone høyere. Det holder med en liten justering. I det andre hører du tonen <strong>D</strong> to ganger. Den høye D-en svinger dobbelt så fort. Tonene klinger så godt sammen at du kan synge med en hel oktav høyere uten å merke det med en gang.</p>
+        <p>Er den lave D-en for lav for deg, kan du bruke den høye D-en som måltone. Nå kan du lytte etter om du må litt opp eller ned, i et leie som er behagelig for stemmen.</p>
+
+        <h3>Når du kommer inn i refrenget</h3>
+        <p>Spill starten av et refreng du kjenner godt, og sett på pause rett etter første tone. Spol noen sekunder tilbake. Nynn tonen svakt før sangstemmen kommer inn. Hvor havner du hvis du prøver igjen og synger det første ordet med en gang?</p>
+        <p>Vil du ha tilbakemelding via mikrofonen, kan du prøve «<strong>Syng trinn</strong>».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

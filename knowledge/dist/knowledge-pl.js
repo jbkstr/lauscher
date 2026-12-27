@@ -3542,6 +3542,50 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Przy kolejnym słuchaniu muzyki</h3>
         <p>Gdy usłyszysz długi pochód w górę przed refrenem, zwróć uwagę na bas. Czy wznosi się razem z melodią, trzyma jeden dźwięk, a może w pewnym momencie zaczyna od nowa niżej? Posłuchaj fragmentu dwa razy, za każdym razem śledząc inny głos.</p>
         <p>W treningu częstotliwości możesz ćwiczyć rozróżnianie niskiego, średniego i wysokiego rejestru na pojedynczych tonach sinusoidalnych.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Dlaczego słyszę dźwięk, ale nie trafiam w niego głosem?","subtitle":"Zapamiętaj dźwięk i zanuć go bez mikrofonu","tag":"Trafianie w dźwięk","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Próba słuchowa</span>
+        <h2>Czy nadal słyszysz dźwięk, gdy zapada cisza?</h2>
+        <p class="article-lead">Wybierz dźwięk, który możesz swobodnie zanucić. Pozwól mu wybrzmieć. Odtwórz go jeszcze raz w myślach i dopiero wtedy zanuć na „mmm”. Do tej próby nie potrzebujesz mikrofonu.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Niski dźwięk</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Środkowy dźwięk</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Wysoki dźwięk</button>
+        </div>
+        <p>Nuć dalej i ponownie dotknij tego samego przycisku. Czy twój głos brzmi wyżej, niżej czy dokładnie na tej samej wysokości? Jeśli trudno ci to ocenić, przesuń głos odrobinę w górę. Jeśli różnica się zwiększy, spróbuj zejść niżej.</p>
+
+        <div class="article-highlight-box">
+          <h3>Czy drugi dźwięk jest wyższy czy niższy?</h3>
+          <p>Posłuchaj obu par dźwięków. Przy każdej zdecyduj, czy dźwięki idą w górę, czy w dół. Na razie tylko słuchaj. Potem odtwórz każdą parę ponownie i zanuć tylko drugi dźwięk.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Para A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Para B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Na jakim dźwięku kończy się każda para?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>W parze <strong>A</strong> dźwięki idą w górę, a w parze <strong>B</strong> w dół. Obie kończą się na tym samym dźwięku. Nuć dalej drugi dźwięk z pary A i włącz parę B. Pierwszy dźwięk z pary B zabrzmi wyżej od twojego głosu. Jeśli utrzymasz wysokość, drugi zabrzmi równo z twoim głosem.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Porównaj z dźwiękiem docelowym</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dlaczego łatwiej usłyszeć dźwięk niż go zaśpiewać?</h3>
+        <p>Żeby powiedzieć „wyżej”, wystarczy <strong>porównać</strong> dwa dźwięki. Żeby zaśpiewać usłyszany dźwięk, trzeba też <strong>wyobrazić sobie</strong> jego wysokość w ciszy. A głos musi <strong>zacząć</strong> dokładnie na tej wysokości już od pierwszego „mmm”. Możesz od razu usłyszeć, że zaczynasz za nisko, a mimo to potrzebować chwili, żeby trafić w dźwięk.</p>
+        <p>Spróbuj jeszcze raz. Tym razem zacznij nucić, gdy dźwięk jeszcze brzmi. Przerwij na chwilę i zacznij ponownie w ciszy. Gdy pójdzie ci łatwo, przed kolejnym wejściem odczekaj jeszcze jeden oddech.</p>
+
+        <h3>Odrobinę za wysoko czy o całą oktawę wyżej?</h3>
+        <p>Oba przykłady zaczynają się od niskiego dźwięku z początku próby. Jak wysoko trzeba za każdym razem przesunąć głos w górę?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Mała różnica</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Jedna oktawa</button>
+        </div>
+        <p>W pierwszym przykładzie drugi dźwięk jest wyższy o mniej niż półton. Wystarczy niewielka korekta. W drugim dwa razy słyszysz <strong>D</strong>. Wysokie D drga dwa razy szybciej. Te dźwięki tak dobrze ze sobą współbrzmią, że możesz śpiewać o całą oktawę wyżej i z początku tego nie zauważyć.</p>
+        <p>Jeśli niskie D jest dla ciebie za niskie, spróbuj trafić w wysokie D. Teraz, w wygodnym dla siebie rejestrze, posłuchaj, czy trzeba jeszcze trochę podnieść lub obniżyć głos.</p>
+
+        <h3>Twoje wejście w refrenie</h3>
+        <p>Włącz początek dobrze znanego refrenu i zatrzymaj odtwarzanie zaraz po pierwszym dźwięku. Cofnij nagranie o kilka sekund. Zanuć cicho ten dźwięk, zanim usłyszysz śpiew. W jaki dźwięk trafisz, jeśli spróbujesz jeszcze raz i od razu zaśpiewasz pierwsze słowo?</p>
+        <p>Jeśli chcesz sprawdzić swój śpiew za pomocą mikrofonu, wypróbuj ćwiczenie „<strong>Trafiaj stopnie</strong>”.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

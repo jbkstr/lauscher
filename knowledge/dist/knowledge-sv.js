@@ -3586,6 +3586,50 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Nästa gång du lyssnar på musik</h3>
         <p>Lyssna på basen nästa gång du hör en lång stigning före en refräng. Går den upp med melodin, ligger den kvar på en ton eller börjar den om längre ner på vägen? Lyssna på avsnittet två gånger och följ en ny stämma andra gången.</p>
         <p>I frekvensträningen kan du öva på att skilja mellan lågt, mellanliggande och högt register med hjälp av enskilda sinustoner.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Varför hör jag tonen men missar den när jag sjunger?","subtitle":"Håll kvar en ton i huvudet och nynna den utan mikrofon","tag":"Träffa tonen","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lyssningsförsök</span>
+        <h2>Hör du fortfarande tonen när det blir tyst?</h2>
+        <p class="article-lead">Välj en ton som känns bekväm att nynna. Låt den klinga ut. Spela upp den en gång till i huvudet och nynna den först därefter på ”mmm”. Du behöver ingen mikrofon för det här försöket.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Låg ton</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Mellanton</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Hög ton</button>
+        </div>
+        <p>Fortsätt nynna och tryck på samma knapp igen. Ligger din röst över tonen, under den eller mitt i prick? Om du är osäker kan du låta rösten glida lite uppåt. Blir avståndet större, prova att glida nedåt.</p>
+
+        <div class="article-highlight-box">
+          <h3>Är den andra tonen högre eller lägre?</h3>
+          <p>Lyssna på båda tonparen och avgör för varje par om det går uppåt eller nedåt. Börja med att bara lyssna. Spela sedan varje par igen och nynna bara den andra tonen.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonpar A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonpar B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Var landar de två tonparen?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>I par <strong>A</strong> går det uppåt och i par <strong>B</strong> går det nedåt. Båda landar på samma ton. Fortsätt nynna den andra tonen i A medan du spelar upp B. Den första tonen i B ligger över din röst. Om du har hållit kvar tonhöjden möts din röst och den andra tonen.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Jämför med måltonen</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Varför kan du höra tonen innan du kan sjunga den?</h3>
+        <p>För att säga ”högre” behöver du bara <strong>jämföra</strong> två toner. För att sjunga en ton du har hört behöver du också kunna <strong>föreställa dig</strong> tonhöjden när det är tyst. Sedan ska rösten <strong>börja</strong> på precis den höjden redan från första ”mmm”. Du kan höra direkt att du började för lågt och ändå behöva en stund för att hitta tonen.</p>
+        <p>Prova igen. Nynna den här gången med medan tonen fortfarande klingar. Gör en kort paus och börja om när det är tyst. När det går lätt kan du vänta ett andetag till innan du börjar.</p>
+
+        <h3>Lite för högt eller en hel oktav upp?</h3>
+        <p>Båda exemplen börjar med den låga tonen från förut. Hur långt upp behöver du gå med rösten i varje exempel?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Litet avstånd</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ En oktav</button>
+        </div>
+        <p>I det första exemplet ligger den andra tonen mindre än en halvton högre. Det räcker med en liten justering. I det andra hör du två <strong>D</strong>. Det höga D:et svänger dubbelt så snabbt. Tonerna smälter ihop så väl att du kan sjunga med en hel oktav högre utan att märka det direkt.</p>
+        <p>Om det låga D:et är för lågt för dig kan du välja det höga D:et som målton. Nu kan du lyssna efter om du behöver gå lite uppåt eller nedåt i ett läge som känns bekvämt för rösten.</p>
+
+        <h3>När du börjar sjunga i refrängen</h3>
+        <p>Spela början av en refräng du känner väl och pausa direkt efter första tonen. Spola tillbaka några sekunder. Nynna tonen svagt innan sången börjar. Var hamnar du om du försöker igen och sjunger första ordet direkt?</p>
+        <p>Vill du ha återkoppling via mikrofonen kan du prova ”<strong>Träffa skalsteg</strong>”.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];

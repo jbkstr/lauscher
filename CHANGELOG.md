@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Four new studio ear-training exercises built directly on the multi-track band grooves in Production & Mixing: **EQ in Band Mix (Boost & Cut)**, **Volume Balance** (including live 1-track and 2-track fader matching), **Reverb Depth & Space** (depth layers, room sizes, and 3-instrument depth stage), and **Compression & Dynamics** (A/B detection, amount, attack time, and dynamics character with transfer curve and gain-reduction meter), plus two new Production exam levels (**Level 5: EQ & Balance**, **Level 6: Space & Dynamics**) and the **Mixing Desk Ear** milestone.
+- “Why can I hear the note but miss it when I sing?” lets you hum back a note, compare two pairs that end on the same pitch and hear the difference between a slight pitch change and an octave, all without a microphone.
 - Eight musical motifs on the home screen with a gentle ripple when you ask Lauschebär for a new thought. With practice statistics and progress hints enabled, the staff starts with one note and gains another after 1, 5 and 15 minutes of active practice each day. Reduced motion keeps the staff still.
 - “The scale that never ends” lets you hear a Shepard scale in both directions, isolate its three layers and compare the first and last sounds.
 - “Why do I only hear the melody?” lets you follow the bass, drums and piano from a solo into the same full band mix.

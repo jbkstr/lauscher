@@ -5,6 +5,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-why-ear-training",
   "art-functional",
   "art-finding-key",
+  "art-matching-pitch",
   "art-review-mistakes",
   "art-earworms",
   "art-talking-about-music",

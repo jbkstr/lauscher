@@ -3538,6 +3538,50 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>À ta prochaine écoute</h3>
         <p>La prochaine fois que tu entends une longue montée avant un refrain, écoute la basse. Monte-t-elle avec la mélodie, reste-t-elle sur une note ou repart-elle plus bas en cours de route ? Écoute deux fois le passage en suivant une voix différente à chaque fois.</p>
         <p>Dans l’entraînement aux fréquences, des sons sinusoïdaux isolés t’aident à distinguer le grave, le médium et l’aigu.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Pourquoi j’entends la note mais je n’arrive pas à la chanter juste ?","subtitle":"Garde une note en tête et fredonne-la sans micro","tag":"Chanter juste","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Entends-tu encore la note quand le silence revient ?</h2>
+        <p class="article-lead">Choisis une note que tu peux fredonner sans effort. Laisse le son s’éteindre. Rejoue la note dans ta tête, puis fredonne-la sur « mmm ». Pas besoin de micro pour cette expérience.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Note grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Note médium</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Note aiguë</button>
+        </div>
+        <p>Continue à fredonner et appuie de nouveau sur le même bouton. Ta voix est-elle au-dessus de la note, en dessous ou juste dessus ? Si tu hésites, fais glisser ta voix un peu vers le haut. Si l’écart se creuse, essaie de descendre.</p>
+
+        <div class="article-highlight-box">
+          <h3>La deuxième note est-elle plus aiguë ou plus grave ?</h3>
+          <p>Écoute les deux paires de notes. Pour chacune, demande-toi si ça monte ou si ça descend. Écoute ensuite chaque paire à nouveau et fredonne seulement la deuxième note.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Paire A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Paire B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Où arrivent les deux paires de notes ?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Dans la paire <strong>A</strong>, ça monte. Dans la paire <strong>B</strong>, ça descend. Les deux arrivent sur la même note. Continue à fredonner la deuxième note de A pendant que tu écoutes B. La première note de B est plus aiguë que ta voix. Si tu as gardé la même hauteur, la seconde rejoint ta voix.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Réécouter la note à chanter</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Pourquoi l’oreille y arrive-t-elle avant la voix ?</h3>
+        <p>Pour dire « plus aigu », il suffit de <strong>comparer</strong> deux notes. Pour en chanter une, il faut aussi <strong>imaginer</strong> sa hauteur dans le silence. Ta voix doit ensuite <strong>démarrer</strong> à cette hauteur dès le premier « mmm ». Tu peux entendre tout de suite que tu as commencé trop bas et avoir besoin d’un instant pour trouver la note.</p>
+        <p>Réessaie. Cette fois, fredonne en même temps que la note. Arrête-toi un instant, puis reprends dans le silence. Quand tu y arrives facilement, laisse passer une respiration de plus avant de reprendre.</p>
+
+        <h3>Un peu trop haut ou une octave au-dessus ?</h3>
+        <p>Les deux exemples commencent sur la note grave de tout à l’heure. De combien faudrait-il monter la voix dans chaque cas ?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Petit écart</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Une octave</button>
+        </div>
+        <p>Dans le premier exemple, la deuxième note est plus aiguë de moins d’un demi-ton. Une petite correction suffit. Dans le second, tu entends deux <strong>Ré</strong>. Le Ré aigu vibre deux fois plus vite. Les deux notes se marient si bien que tu peux chanter une octave au-dessus sans t’en rendre compte tout de suite.</p>
+        <p>Si le Ré grave est trop bas pour toi, prends le Ré aigu comme modèle. Dans cette zone confortable pour ta voix, écoute si tu dois encore monter ou descendre un peu.</p>
+
+        <h3>Ton entrée sur le refrain</h3>
+        <p>Écoute le début d’un refrain que tu connais bien et mets sur pause juste après la première note. Reviens quelques secondes en arrière. Fredonne doucement la note avant l’entrée de la voix. Sur quelle note arrives-tu si tu recommences en chantant directement le premier mot ?</p>
+        <p>Pour avoir un retour avec le micro, essaie l’exercice « <strong>Chanter les degrés</strong> ».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

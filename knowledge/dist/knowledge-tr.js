@@ -3538,6 +3538,50 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bir dahaki sefere müzik dinlerken</h3>
         <p>Nakarattan önce uzun bir yükseliş duyduğunda basa dikkat et. Bas melodiyle birlikte mi yükseliyor, aynı notada mı kalıyor, yoksa bir noktada daha pesten mi başlıyor? O bölümü iki kez dinle ve her seferinde farklı bir sesi takip et.</p>
         <p>Frekans alıştırmasında tek tek sinüs tonlarını dinleyerek pes, orta ve tiz ses bölgelerini ayırt etme pratiği yapabilirsin.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Notayı duyuyorum da söylerken neden tutturamıyorum?","subtitle":"Bir sesi aklında tut ve mikrofona gerek kalmadan mırıldan","tag":"Sesi tutturmak","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Ortalık sessizleşince sesi hâlâ duyabiliyor musun?</h2>
+        <p class="article-lead">Rahatça mırıldanabileceğin bir ses seç. Sesin tamamen sönmesini bekle. Önce içinden bir kez daha duy, sonra “mmm” diye mırıldan. Bu deney için mikrofona ihtiyacın yok.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Pes ses</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Ortadaki ses</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Tiz ses</button>
+        </div>
+        <p>Mırıldanmaya devam ederken aynı düğmeye bir daha dokun. Sesin duyduğun sesten daha mı tiz, daha mı pes, yoksa tam aynı yükseklikte mi? Emin değilsen sesini hafifçe tize doğru kaydır. Aradaki fark büyürse bu kez pese doğru kaydırmayı dene.</p>
+
+        <div class="article-highlight-box">
+          <h3>İkinci ses daha mı tiz, daha mı pes?</h3>
+          <p>İki ses çiftini de dinle. Her birinde sesin tize mi yoksa pese mi gittiğine karar ver. Şimdilik sadece dinle. Sonra her çifti yeniden çal ve yalnızca ikinci sesi mırıldan.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ A çifti</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ B çifti</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>İki çift hangi seste bitiyor?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>A</strong> çiftinde ses tize, <strong>B</strong> çiftinde ise pese gidiyor. İkisi de aynı seste bitiyor. A’nın ikinci sesini mırıldanmayı sürdürürken B’yi çal. B’nin ilk sesi seninkinden daha tiz. Sesinin yüksekliğini koruduysan ikinci ses seninkiyle örtüşür.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Hedef sesle karşılaştır</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Neden bir sesi duymak onu söylemekten daha kolay?</h3>
+        <p>“Daha tiz” demek için iki sesi <strong>karşılaştırman</strong> yeterli. Duyduğun sesi söylemek için sessizlikte o sesin yüksekliğini zihninde <strong>canlandırman</strong> da gerekiyor. Sonra daha ilk “mmm” derken tam o yükseklikten <strong>başlamalısın</strong>. Fazla pesten başladığını hemen fark etsen bile sesi tutturman biraz zaman alabilir.</p>
+        <p>Bir daha dene. Bu kez ses hâlâ çalarken ona mırıldanarak eşlik et. Kısa bir ara verip sessizlikte yeniden başla. Bunu rahatça yapabildiğinde başlamadan önce bir nefes daha bekle.</p>
+
+        <h3>Biraz mı tiz, bir oktav mı yukarıda?</h3>
+        <p>İki örnek de baştaki pes sesle başlıyor. Her birinde sesini ne kadar tize kaydırman gerekir?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Küçük fark</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Bir oktav</button>
+        </div>
+        <p>İlk örnekte ikinci ses biraz daha tiz. Aradaki fark yarım tondan az. Küçük bir düzeltme yeterli. İkinci örnekte iki kez <strong>Re</strong> duyuyorsun. Tiz Re iki kat hızlı titreşiyor. İki ses birbirine o kadar uyumlu geliyor ki farkına bile varmadan bir oktav yukarıdan eşlik edebilirsin.</p>
+        <p>Pes Re sana fazla pes geliyorsa hedef olarak tiz Re’yi seç. Böylece sesinin rahat ettiği bir bölgede biraz daha tize mi yoksa pese mi gitmen gerektiğini duyabilirsin.</p>
+
+        <h3>Nakarata girerken</h3>
+        <p>İyi bildiğin bir nakaratın başını çal ve ilk notadan hemen sonra durdur. Birkaç saniye geri sar. Şarkıcı söze girmeden önce o notayı hafifçe mırıldan. Bir daha deneyip bu kez doğrudan ilk kelimeyi söylediğinde hangi sesten başlıyorsun?</p>
+        <p>Mikrofonla geri bildirim almak istersen “<strong>Dereceleri tuttur</strong>” alıştırmasını dene.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];
