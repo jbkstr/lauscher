@@ -20,7 +20,8 @@ registerArticle({
     "ur": "ہم موسیقی کے بارے میں بات کیسے کریں؟",
     "ar": "كيف نتحدث عن الموسيقى؟",
     sv: "Hur pratar man om musik?",
-    el: "Πώς μιλάμε για τη μουσική;"
+    el: "Πώς μιλάμε για τη μουσική;",
+    fi: "Miten musiikista puhutaan?"
   }),
   subtitle: text({
     "de": "Empfindungen, Bilder & Wahrnehmung einfach teilen – ganz ohne Fachsprache",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "بغیر تھیوری کے بھی احساسات، منظر اور تاثرات صاف لفظوں میں بانٹنا",
     "ar": "مشاركة المشاعر والصور والانطباعات ببساطة — دون الحاجة لأي نظرية موسيقية",
     sv: "Beskriv känslor, bilder och intryck med enkla ord, helt utan musikteori",
-    el: "Μοιράσου συναισθήματα, εικόνες και εντυπώσεις απλά, χωρίς καθόλου θεωρία"
+    el: "Μοιράσου συναισθήματα, εικόνες και εντυπώσεις απλά, χωρίς καθόλου θεωρία",
+    fi: "Tunteiden, mielikuvien ja vaikutelmien kuvailua yksinkertaisesti – musiikin teoriaa ei tarvita"
   }),
   tag: text({
     "de": "Kommunikation & Hören",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سماعت اور گفتگو",
     "ar": "الاستماع والحوار",
     sv: "Prata & lyssna",
-    el: "Ακρόαση και συζήτηση"
+    el: "Ακρόαση και συζήτηση",
+    fi: "Kuuntelu ja keskustelu"
   }),
   render: articleBody(html({
     de: `
@@ -2603,6 +2606,176 @@ registerArticle({
             <li><strong>Χώρος:</strong> Στενό και κοντινό ή πλατύ, ανοιχτό και αέρινο;</li>
             <li><strong>Κίνηση:</strong> Σπρώχνει μπροστά, λικνίζεται, σκοντάφτει ή αιωρείται ακίνητο;</li>
             <li><strong>Σημείο ανατροπής:</strong> Ποια στιγμή αλλάζει την αίσθηση του κομματιού;</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Havainto ja ilmaisu</span>
+        <h2>Musiikista puhuminen ilman nuotteja, sointuja ja ammattisanastoa</h2>
+        <p class="article-lead">
+          Musiikki liikuttaa sinua, saa sinut levottomaksi tai maalaa mieleesi elävän kuvan – mutta heti kun joku kysyy <em>”No, mitä pidit?”</em>, suusta tulee vain avuton <em>”Ihan kiva”</em> tai <em>”Ei oikein mun juttu.”</em> Miksi musiikin kokemusta on niin vaikea pukea sanoiksi – ja miten se helpottuu?
+        </p>
+
+        <p>
+          Moni arastelee, koska luulee tarvitsevansa sävelnimiä, teorian termejä tai soitintietoa päästäkseen mukaan keskusteluun. Et tarvitse niitä. Juttelitpa ystävien kanssa, soittotunnilla tai kuoroharjoituksessa, hyvä keskustelu tarvitsee harvoin teknistä <strong>miksi</strong>-kysymystä. Tärkeää on <strong>mitä</strong>: Mitä korviisi osuu? Mitä kehossasi tapahtuu? Miten sointi kehittyy alusta loppuun?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Hyvä muistaa:</strong> Myös kokeneet kapellimestarit, elokuvasäveltäjät, studioiden äänitarkkailijat ja kuoronjohtajat käyttävät joka päivä <em>aistillisia mielikuvia ja kehollisia vertauksia</em>. Lause <em>”Alku tuntuu sankalta sumulta, ja sitten puolivälissä ikkuna avautuu yhtäkkiä”</em> kertoo paljon enemmän kuin kuivat tekniset termit.
+        </div>
+
+        <h3>1. Kultainen käänne: arvostelusta havaintoon</h3>
+        <p>
+          Yleistuomiot, kuten <em>”tylsä”</em>, <em>”outo”</em> tai <em>”mahtava”</em>, katkaisevat keskustelun, koska ne eivät kerro toiselle, mitä sinulle oikeasti välittyi. <strong>Havainnon</strong> jakaminen taas avaa oven. Tämä yksinkertainen kolmen askeleen silta toimii missä tahansa:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Missä kohdassa kappaletta?</strong> Ankkuroi hetki aikaan: <em>”Heti alussa”</em>, <em>”Kun se keskellä kasvaa”</em>, <em>”Juuri ennen loppua”</em> tai <em>”Siinä yhtäkkisessä pudotuksessa.”</em></li>
+          <li><strong>Mitä minulle tapahtuu siinä?</strong> Puhu lempeästi omasta kokemuksestasi: <em>”Minusta se tuntuu…”</em>, <em>”Korvani huomaa…”</em>, <em>”Juuri siinä tunnen vedon…”</em></li>
+          <li><strong>Mikä arkinen kuva sopii?</strong> Lainaa tavallisia sanoja tilasta, valosta, kosketuksesta tai liikkeestä: <em>”ahdas”</em>, <em>”lämmin”</em>, <em>”kiireinen”</em>, <em>”kuin saisi vihdoin hengittää ulos.”</em></li>
+        </ul>
+
+        <h3>2. Kuuntelun kuusi arkista ulottuvuutta</h3>
+        <p>
+          Et tarvitse paksua sanastoa. Melkein kaikki, mitä kuunnellessasi koet, mahtuu kuuteen aistialueeseen, jotka jokainen ymmärtää vaistomaisesti:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Tunnelma ja tunteen sävy</h5>
+            <p>Katso hieman pidemmälle kuin ”iloinen vai surullinen”: tuntuuko se <em>lohduttavalta, kaihoisalta, kaipaavalta, ylpeältä, leikkisältä, levottomalta, hauraalta, juhlavalta, ironiselta, vakaalta, sovittelevalta</em> vai <em>haikealta</em>? Myös sekoittuneiden tunteiden nimeäminen auttaa: <em>”Pinnalta valoisa, mutta alla väsynyt.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Tila, läheisyys ja tiheys</h5>
+            <p>Kuinka täysi tai läheinen hetki on? Hyödyllisiä vastakohtia: <em>ahdas, täyteen pakattu, raskas, tungoksinen, tiheä</em> ja <em>avara, ilmava, läpikuultava, niukka, hento</em> – tai <em>kuiskauksen lähellä korvaasi</em> ja <em>kaukainen, suuressa salissa kaikuva</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Väri, lämpötila ja pinta</h5>
+            <p>Kuvittele, että kosketat ääntä tai näet sen: onko se <em>lämmin, kultainen, samettinen, matta, maanläheinen, savuinen, pehmeä</em> – vai <em>viileä, lasimainen, hopeinen, kirkas, häikäisevä, terävä, rakeinen, hauras, metallinen</em>? Myös paino auttaa: <em>vakaa kuin kivi</em> tai <em>höyhenenkevyt</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Liike, energia ja veto</h5>
+            <p>Huomaa, miten kehosi haluaa vastata: <em>eteenpäin syöksyvä, pomppiva, laahaava, kompasteleva, keinuva, kiertävä, hengästynyt, rento, epäröivä</em>. Kysy: <em>Työntääkö se minua eteenpäin, keinuttaako se lempeästi vai pysäyttääkö se ajan kokonaan?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Kaari, jännite ja hengitys</h5>
+            <p>Musiikki kertoo pienen tarinan: <em>vauhdin kerääminen, odotus, käännekohta, yhtäkkinen vapautus, vetäytyminen, jälkikaiku, vastaamaton kysymys, kotiinpaluu</em>. Lauseet <em>”siinä pidätän hengitystäni”</em> ja <em>”paino putoaa hartioilta”</em> ymmärretään aina.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Miten äänet toimivat yhdessä</h5>
+            <p>Vaikka et tuntisi soittimien nimiä, voit kuvata tehtäviä: <em>”Yksi ääni astuu esiin puhumaan, muut muodostavat pehmeän tyynyn”</em>, <em>”kuin heiteltäisiin palloa edestakaisin”</em>, <em>”liikkuvat yhtenä möhkäleenä”</em> tai <em>”puhuvat toistensa ohi.”</em></p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: kuule vastakkaiset sanat suoraan</h4>
+          <p>Unohda teoria kymmeneksi sekunniksi – huomaa vain, mikä <strong>arkinen tuntemus</strong> kustakin parista tulee mieleesi:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Ahdas ja täysi</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Avara ja ilmava</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Lämmin ja pehmustettu</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Kirkas ja terävä</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Eteenpäin syöksyvä</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Leijuva ja tyyni</button>
+          </div>
+        </div>
+
+        <h3>3. Mikä vie keskustelua eteenpäin – ja mikä pysäyttää sen</h3>
+        <p>
+          Tietyt tavat jarruttavat musiikista puhumista huomaamatta tai aiheuttavat väärinkäsityksiä – etenkin kun kuuntelijoiden taustat ovat erilaiset.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Hyödytöntä ja pysäyttävää</h5>
+            <p><strong>Tyhjät arvosanat:</strong> ”Hyvä / huono / halpa / ammattimainen / epämusikaalinen.” Ne antavat tuomion, mutta toinen jää arvaamaan, mitä oikeasti kuulit.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Selkeää ja kutsuvaa</h5>
+            <p><strong>Kuvaile muutosta:</strong> ”Lempeä alku vei minut heti mukanaan, mutta puolivälissä se alkoi tuntua minusta hieman kiireiseltä ja kovalta.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Arvailuun perustuvat muotisanat</h5>
+            <p>Sanat ”väärin”, ”atonaalinen”, ”säröytyy” tai ”liian dynaaminen”, kun oikeasti tarkoitat ”se hankaa pahasti”, ”se tuntuu liian kovalta” tai ”siitä puuttuu lämpöä” – ammattilaisille noilla termeillä on usein tarkka tekninen merkitys.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Aidot arkiset mielikuvat</h5>
+            <p>Pysy luonnollisena: ”En tiedä hienoa sanaa, mutta juuri siinä tuntuu kuin kaksi reunaa hankaisi toisiaan vasten ja sitten kaikki pehmenisi taas.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Henkilökohtaiset hyökkäykset ja stereotypiat</h5>
+            <p>”Ei yhtään tunnetta” tai ”Kuulostaa hissimusiikilta / pelkältä kaupalliselta höttöltä.” Ihmisten tai tyylilajien leimaaminen sammuttaa uteliaisuuden heti.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Nimeä pinta ja vastakohta</h5>
+            <p>”Minulle tämä kohta virtaa niin sulavasti ja tasaisesti, että kaipaan yhtä pientä yllätystä tai rosoista reunaa, johon tarttua.”</p>
+          </div>
+        </div>
+
+        <h3>4. Lausekääntäjä: epämääräisestä eläväksi ja selkeäksi</h3>
+        <p>
+          Usein tarvitaan vain yksi konkreettinen kuva, ja epämääräinen aavistus muuttuu sellaiseksi, jonka kaikki ymmärtävät heti:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Kuulostaa jotenkin oudolta / väärältä.”</strong>
+              <span>Kokeile: ”Jokin hankaa minusta siinä epämukavasti – levotonta, melkein kuin menettäisi hetkeksi tasapainon.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Supertylsää.”</strong>
+              <span>Kokeile: ”Se pysyy pitkään täsmälleen samassa tunnehuoneessa; odotan koko ajan kipinää tai muutosta.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Aivan mahtavaa!”</strong>
+              <span>Kokeile: ”Tuo siirtymä avautuu niin avaraksi, että tuntuu kuin astuisi vihdoin raittiiseen ilmaan.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Se on jotenkin liian nopea.”</strong>
+              <span>Kokeile: ”Minusta asiat kasautuvat siinä toistensa päälle – se tuntuu hätäiseltä, vaikka tempo pysyy tasaisena.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Liian kovaa / ärsyttävää!”</strong>
+              <span>Kokeile: ”Voimakkaammassa kohdassa kaikki ahtautuu yhteen ja tuntuu korvissani kirkkaalta ja pistävältä.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Älä sano: ”Pelkkää surullista musiikkia.”</strong>
+              <span>Kokeile: ”Ei traagista – ennemminkin hiljaista, mietteliästä ja pehmeästi lohduttavaa, kuin hämärän laskeutuminen.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Arjen vinkkejä eri tilanteisiin</h3>
+        <ul class="article-steps-list">
+          <li><strong>Konsertin jälkeen tai ystävien kanssa kuunnellessa:</strong> Vaihda <em>”Piditkö siitä?”</em> lämpimämpiin kysymyksiin: <em>”Mikä hetki jäi mieleesi?”</em>, <em>”Mikä sää tai elokuvan kohtaus sopisi tähän?”</em> tai <em>”Missä kohdassa se vei mukanaan – ja missä ajatuksesi lähtivät harhailemaan?”</em></li>
+          <li><strong>Kuorossa, bändissä tai tunnilla:</strong> Kerro ensin, mikä jo toimii, ennen kuin pyydät muutosta (<em>”Alku kuulostaa ihanan hiljaiselta ja läheiseltä – kertauksessa toivoisin vielä enemmän hehkua ja nostetta”</em>). Ja oppilaana voit aina sanoa <em>”Tuo kohta tuntuu minusta kireältä / raskaalta / kiireiseltä”</em> – hyvä opettaja osaa muuttaa tällaisen aistivihjeen suoraan avuksi.</li>
+          <li><strong>Kun kaksi kuuntelijaa kuulee aivan eri asioita:</strong> Siinä, missä sinä tunnet <em>rauhan</em>, toinen voi kuulla <em>yksinäisyyden</em>. Omat muistot, mieliala ja tausta kuuntelevat aina korvien mukana – juuri näiden vilpittömien vaikutelmien vertailu tekee musiikista puhumisesta rikasta.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Taskulunttilappu (4 helppoa kysymystä mihin tahansa)</h4>
+          <p>Kun sanat loppuvat, valitse vain <strong>yksi</strong> näistä neljästä näkökulmasta:</p>
+          <ul class="article-steps-list">
+            <li><strong>Väri ja tunnelma:</strong> Lämmin, pehmeä ja tumma – vai kirkas, viileä ja terävä?</li>
+            <li><strong>Tila:</strong> Ahdas ja aivan lähellä – vai avara, avoin ja ilmava?</li>
+            <li><strong>Liike:</strong> Eteenpäin työntyvä, keinuva, kompasteleva – vai paikallaan leijuva?</li>
+            <li><strong>Käännekohta:</strong> Mikä yksittäinen hetki muuttaa kappaleen tunnelman?</li>
           </ul>
         </div>
       </div>

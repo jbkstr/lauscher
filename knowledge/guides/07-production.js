@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ur": "طریقہ کار • پروڈکشن اور مکسنگ",
     "ar": "كيف يعمل • الإنتاج والمكساج",
     sv: "Guide • Produktion & mixning",
-    el: "Οδηγός • Παραγωγή και μίξη"
+    el: "Οδηγός • Παραγωγή και μίξη",
+    fi: "Näin se toimii: Tuotanto ja miksaus"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ur": "پروڈکشن اور مکسنگ کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الإنتاج والمكساج",
     sv: "Så fungerar produktions- & mixträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη"
+    el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη",
+    fi: "Näin tuotanto- ja miksausharjoitus toimii"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ur": "بنیادی باتوں سے سیدھا بینڈ مکس تک اپنے اسٹوڈیو کانوں کو تربیت دیں: خالص سائن ویوز اور پنک نوائز EQ کے ساتھ حقیقی ملٹی ٹریک گرووز پر ساؤنڈ اسٹیج پینوراما، EQ بوسٹ/کٹ، والیوم بیلنس، ریورب کی گہرائی اور کمپریشن۔",
     "ar": "درّب أذن الاستوديو لديك من الأساسيات وصولًا إلى مزيج الفرقة: موجات جيبية نقية ومعادل EQ في الضوضاء الوردية، إلى جانب توزيع البانوراما والمجال الستيريو، وتعزيز/خفض الـ EQ، وتوازن الصوت، وعمق الصدى، والضغط على إيقاعات حقيقية متعددة المسارات.",
     sv: "Träna ditt studioöra från grunderna rakt in i bandmixen: rena sinustoner och rosa brus-EQ samt stereobild, EQ-boost/cut, volymbalans, reverbdjup och kompression på riktiga flerspårsgrooves.",
-    el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove."
+    el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove.",
+    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio."
   }),
   sections: html({
     de: `
@@ -308,6 +311,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Ακουστικά, προστασία ακοής &amp; εξέταση</h4>
         <p>Για τη <strong>Στερεοφωνική εικόνα &amp; πανόραμα</strong> συνιστώνται κλειστά ή ανοιχτά <strong>ακουστικά</strong> (ή ισορροπημένα μόνιτορ στούντιο)· οι ασκήσεις μίξης μπάντας είναι επιπλέον βαθμονομημένες έτσι που οι διαφορές να ακούγονται καθαρά και σε κινητές συσκευές. Ένας ενσωματωμένος περιοριστής ασφαλείας στα -14 dBFS, αντιστάθμιση ισοακουστότητας γύρω στα 2–4 kHz και ομαλά σβησίματα προλαμβάνουν την κόπωση. Μετά από λάθη βοηθούν το <strong>Γιατί; (με λύση)</strong>, η ζωντανή σύγκριση <strong>Ουδέτερο</strong> καθώς και στη στερεοφωνική εικόνα μια διακριτική <strong>ενίσχυση εστίασης</strong> στο ζητούμενο όργανο. Όταν νιώσεις έτοιμος, δοκίμασε τις δυνάμεις σου στην <strong>Εξέταση κατηγορίας</strong> – μέχρι και τις εξετάσεις μίξης στούντιο στο <strong>Επίπεδο 5 (EQ &amp; Ισορροπία)</strong> και στο <strong>Επίπεδο 6 (Χώρος &amp; Δυναμική)</strong>.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Harjoitukset</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taajuuksien tunnistus (siniääni):</strong> Kuulet tasaiseksi säädetyn siniäänen syvästä bassosta (<code>63 Hz</code>) ilmavaan diskanttiin (<code>12 kHz</code>): <strong>5 pääkaistaa</strong>, <strong>8 oktaavikaistaa</strong> tai <strong>12 kaistaa</strong>. Napauta <strong>”Vert.: 1 kHz”</strong> milloin tahansa, kun haluat kalibroida korvasi uudelleen.</li>
+        <li><strong>EQ-korostus vaaleanpunaisessa kohinassa:</strong> <strong>Vapaassa harjoittelussa</strong> kohina alkaa heti niin, että <strong>EQ-korostus on päällä</strong> (taso 1: leveä EQ <code>+10 dB / Q 1,6</code>, taso 2: oktaavi-EQ <code>+8,5 dB / Q 2,6</code>, taso 3: kirurginen <code>+7 dB / Q 4,2</code>). Voit milloin tahansa vaihtaa pehmeästi korostetun ja käsittelemättömän äänen välillä ylemmästä <strong>Neutraali</strong>-kortista tai painikkeesta <strong>”Kuuntele neutraali”</strong>. <strong>Vain kuuntelu -tilassa</strong> sovellus soittaa ensin neutraalia kohinaa, vaihtaa sitten pidempään <em>EQ-korostukseen</em> ja näyttää lopuksi kaistan itsestään.</li>
+        <li><strong>Äänikuva ja panorointi:</strong> Kuuntele lyhyitä moniraitaisia bändigrooveja (<em>Soul-Funk, Acoustic Pop, Jazz Bossa, Chamber Pop</em>) ja paikanna haettu soitin vasemmalta oikealle: <strong>tasolla 1</strong> on <strong>5 vyöhykettä</strong> (<code>V 100 %</code>–<code>O 100 %</code>), <strong>tasolla 2</strong> <strong>7 tarkempaa paikkaa</strong>, <strong>tasolla 3</strong> <strong>portaaton panorointiliukusäädin</strong> (sallittu ero <code>±15 %</code>), ja <strong>tasolla 4</strong> sijoitat <strong>3 soitinta yhtä aikaa</strong> näyttämölle. <strong>Jatkuva toisto</strong> kytkeytyy päälle itsestään, <strong>”V/O-testi”</strong> tarkistaa, että kuulokkeet ovat oikein päin, ja ratkaisun jälkeen voit tutkia miksiä <strong>puolikaaren muotoisella näyttämöllä</strong> sekä painikkeilla <strong>”Koko miksi” / ”Soolo”</strong>.</li>
+        <li><strong>EQ bändimiksissä (korostus ja leikkaus):</strong> Tunnista parametrisen EQ:n muutoksia suoraan koko bändin tai yksittäisen raidan soinnista – <strong>5 pääkaistasta (+korostus)</strong> <strong>korostukseen ja leikkaukseen</strong>, <strong>7 kaistaan</strong> ja <strong>yhteen raitaan miksissä</strong> (suora A/B-vaihto <strong>neutraaliin</strong> ja soolovertailu ratkaisun jälkeen).</li>
+        <li><strong>Voimakkuuksien tasapaino:</strong> Arvioi haetun soittimen voimakkuuseroja <strong>5 tai 7 dB-alueella</strong>, tai säädä <strong>tasoilla 3 ja 4</strong> <strong>yhtä tai kahta liukusäädintä</strong>, kunnes raita vastaa tasapainoista vertailumiksiä (sallittu ero <code>±1,5 dB</code>).</li>
+        <li><strong>Kaiun syvyys ja tila:</strong> Kuule miksin kolmas ulottuvuus – kuinka lähellä tai kaukana soitin on (<strong>3 tai 4 syvyystasoa</strong>), erota <strong>huonekoot</strong> (<em>Kuiva · Pieni huone · Levykaiku · Konserttisali</em>) ja sijoita <strong>tasolla 4</strong> <strong>3 soitinta</strong> edestä taakse.</li>
+        <li><strong>Kompressio ja dynamiikka:</strong> Harjoittele dynamiikan kuulemista ilman voimakkuuden harhautuksia (tason automaattinen kompensointi on päällä): löydä kompressoitu miksi <strong>A/B-vertailussa</strong>, erota <strong>kompression määrä</strong>, <strong>attack-aika</strong> (<em>nopea / pehmeä</em> tai <em>hidas / napakka</em>) ja <strong>dynamiikan luonne</strong> (<em>Iskevä · Tasainen · Pumppaava</em>) – ratkaisun jälkeen näet siirtokäyrän ja elävän vaimennusmittarin.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Kuulokkeet, kuulon suojelu ja koe</h4>
+        <p>Käytä <strong>kuulokkeita</strong> (tai tasapainoisia stereokaiuttimia) harjoituksessa <strong>Äänikuva ja panorointi</strong>; bändimiksiharjoitukset on säädetty niin, että erot kuulee myös puhelimen kaiuttimesta ja tavallisista kuulokkeista. Korviasi suojaavat sisäänrakennettu −14 dBFS:n rajoitin, kuulokäyrän mukainen kompensointi noin 2–4 kilohertsin kohdalla ja pehmeät häivytykset. Virheen jälkeen auttavat <strong>Miksi? (ja ratkaisu)</strong>, suora vertailu <strong>neutraaliin</strong> ja äänikuvassa halutessasi haetun soittimen kevyt <strong>korostus</strong>. Kun olosi on varma, testaa itsesi <strong>kategoriakokeessa</strong> – mukana ovat myös studiomiksauksen kokeet <strong>tasolla 5 (EQ ja tasapaino)</strong> ja <strong>tasolla 6 (tila ja dynamiikka)</strong>.</p>
       </div>
     `
   })

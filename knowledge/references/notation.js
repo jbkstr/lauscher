@@ -3230,5 +3230,219 @@ registerRenderers("notation", {
       </div>
     </article>
   `;
+},
+  fi: function renderNotationReferenceHTML_FI() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Viisiviivainen nuottiviivasto</span>
+        <span class="k-ratio-chip">Viivat ja välit</span>
+      </div>
+      <h4>Miten sävelkorkeus ja aika merkitään paperille</h4>
+      <p>
+        Nuottikirjoitus toimii kuin musiikillinen koordinaatisto: <strong>pystysuunta</strong> kertoo sävelkorkeuden (ylempänä = suurempi taajuus, alempana = matalampi sävel), <strong>vaakasuunta</strong> kulkee ajassa vasemmalta oikealle.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Laske aina alhaalta ylös:</strong> Viivastossa on <strong>5 viivaa</strong> (1. viiva alimpana, 5. ylimpänä) ja niiden välissä <strong>4 väliä</strong>.</li>
+        <li><strong>Vuorotellen viiva – väli – viiva:</strong> Kun siirryt viivalta heti seuraavaan väliin, kuljet täsmälleen <strong>yhden kantasävelen</strong> ylös tai alas (<code>C → D → E → F → G → A → H</code>).</li>
+        <li><strong>Miksi avaimia tarvitaan:</strong> Pelkkä viisi viivaa ei kerro sävelten nimiä – <strong>avain</strong> kiinnittää yhden sävelen tietylle viivalle, ja kaikki muut asettuvat paikoilleen sen mukaan.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Sävelnimet ja oktaavialat</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>Mikä C? Oktaavinumerot, keski-C ja c'</h4>
+      <p>
+        Seitsemän sävelnimeä <code>C D E F G A H</code> toistuvat koko koskettimiston läpi. Pelkkä kirjain kertoo siksi vain, <em>mitä</em> kosketinta kuviossa tarkoitetaan – ei, <em>missä</em> se on. Oktaavialan kanssa tarkoitetaan täsmälleen yhtä kosketinta: <code>C4</code> ei ole mikä tahansa C, vaan keski-C.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Jokainen oktaaviala alkaa C:stä:</strong> Oktaavinumero on voimassa <code>C</code>:stä <code>H</code>:hon ja vaihtuu vasta seuraavassa C:ssä. Siksi <code>H3</code> on heti <code>C4</code>:n <em>alapuolella</em>, ei sen yläpuolella.</li>
+        <li><strong>Kansainvälinen merkintä:</strong> Keski-C on <code>C4</code> ja viritysääni A on <code>A4</code> = 440 Hz. Oktaavia ylempänä on <code>C5</code>, oktaavia alempana <code>C3</code>. Piano ulottuu <code>A0</code>:sta <code>C8</code>:aan.</li>
+        <li><strong>Perinteinen merkintä (myös Suomessa, Helmholtzin mukaan):</strong> Isot ja pienet kirjaimet sekä viivat. <code>C</code> (suuri oktaavi) = C2, <code>c</code> (pieni oktaavi) = C3, <code>c'</code> (yksiviivainen oktaavi) = C4, <code>c''</code> (kaksiviivainen) = C5, <code>c'''</code> (kolmiviivainen) = C6. Suuren oktaavin alapuolella ovat <code>C₁</code> (kontraoktaavi, = C1) ja <code>C₂</code> (subkontraoktaavi, = C0).</li>
+        <li><strong>Miksi isoja ja pieniä kirjaimia?</strong> Nimet ovat peräisin vanhasta saksalaisesta urkutabulatuurista: matalat sävelet kirjoitettiin isoilla kirjaimilla, korkeammat pienillä, ja jokainen seuraava oktaavi sai viivan kirjaimen päälle – siitä ”yksiviivainen”, ”kaksiviivainen” ja niin edelleen. Muistisääntö pienille kirjaimille: viivojen määrä + 3 = oktaavinumero.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>F-avain: C2, C3, C4</h5>
+          <p>Kolme C:tä oktaavin välein: <code>C2</code> 2. apuviivalla alhaalla, <code>C3</code> 2. välissä ja <code>C4</code> 1. apuviivalla ylhäällä.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>G-avain: C4, C5, C6</h5>
+          <p>G-avain jatkaa siitä: <code>C4</code> 1. apuviivalla alhaalla, <code>C5</code> 3. välissä ja <code>C6</code> 2. apuviivalla ylhäällä.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Pianon kaikki oktaavialat yhdellä silmäyksellä:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Oktaavi 0</strong> (subkontraoktaavi, <code>C₂ – H₂</code>): vain pianon kolme matalinta kosketinta, <code>A0</code>:sta alkaen (27,5 Hz).</li>
+        <li><strong>Oktaavi 1</strong> (kontraoktaavi, <code>C₁ – H₁</code>): syvimmät bassosävelet, esim. kontrabasson ja bassokitaran matala <code>E1</code> (41 Hz).</li>
+        <li><strong>Oktaavi 2</strong> (suuri oktaavi, <code>C – H</code>): esim. sellon C-kieli ja kitaran matala <code>E2</code>.</li>
+        <li><strong>Oktaavi 3</strong> (pieni oktaavi, <code>c – h</code>): miesäänten ydinalue; viulun matalin sävel on <code>G3</code>.</li>
+        <li><strong>Oktaavi 4</strong> (yksiviivainen oktaavi, <code>c' – h'</code>): keski-C ja viritysääni <code>A4</code> = 440 Hz.</li>
+        <li><strong>Oktaavi 5</strong> (kaksiviivainen oktaavi, <code>c'' – h''</code>): korkeat naisäänet, huilu ja viulu.</li>
+        <li><strong>Oktaavi 6</strong> (kolmiviivainen oktaavi, <code>c''' – h'''</code>): pikkolo ja sopraanon huippusävelet – Yön kuningatar laulaa <code>F6</code>:een asti.</li>
+        <li><strong>Oktaavi 7</strong> (neliviivainen oktaavi, <code>c'''' – h''''</code>), ja sen jälkeen enää <code>C8</code>, pianon korkein kosketin.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Tässä sovelluksessa:</strong> Nuottien alla olevat nimet noudattavat asetusten kohtaa ”Sävelnimet”: ”Suomalainen” näyttää <code>c'</code>, <code>fis''</code>, <code>H</code>; ”Kansainvälinen” näyttää <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Tarkkana koskettimistojen ja musiikkiohjelmien kanssa:</strong> Jotkin ohjelmat ja soittimet (esim. Ableton Live tai Yamahan koskettimistot) kutsuvat keski-C:tä nimellä <code>C3</code> eikä <code>C4</code>. MIDI-numero on yksiselitteinen: keski-C on aina nuotti 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Kolme pääavainta (ja erikoisavaimet)</span>
+        <span class="k-ratio-chip">G-avain • F-avain • Alttoavain</span>
+      </div>
+      <h4>Kolme ikkunaa samaan koskettimistoon</h4>
+      <p>
+        Hohtava oranssi viiva korostaa jokaisen avaimen <strong>kiintopistesävelen</strong>. Paina yksi maamerkki mieleesi, niin luet kaikki muut viivat ja välit nopeasti.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>G-avain (diskanttiavain)</h5>
+          <p>Sisempi kierre kiertyy suoraan <strong>alhaalta 2. viivan = G4</strong> ympärille. Käytössä lauluäänillä (sopraano ja altto), viululla, huilulla, trumpetilla, kitaralla ja pianon oikealla kädellä.</p>
+          <p><strong>Muistilauseet (alhaalta ylös):</strong> viivat <em>E4 – G4 – H4 – D5 – F5</em> (”Eilen Gorilla Harjoitteli Didgeridoolla Fuugaa”); välit <em>F4 – A4 – C5 – E5</em> (”Flamingo Antoi Cecilialle Eväät”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Kuuntele kiintopiste G4</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>F-avain (bassoavain)</h5>
+          <p>Kaksi pistettä ovat <strong>alhaalta 4. viivan = F3</strong> molemmin puolin. Käytössä pianon vasemmalla kädellä, sellolla, kontrabassolla, bassokitaralla, pasuunalla, fagotilla ja matalilla lauluäänillä.</p>
+          <p><strong>Muistilauseet (alhaalta ylös):</strong> viivat <em>G2 – H2 – D3 – F3 – A3</em> (”Gorilla Halaa Delfiiniä, Flamingo Auttaa”); välit <em>A2 – C3 – E3 – G3</em> (”Anna Cecilialle Eväät, Gorilla!”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Kuuntele kiintopiste F3</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Alttoavain (C-avain)</h5>
+          <p>Keskikohta osoittaa suoraan <strong>3. viivaan (aivan keskellä) = keski-C (C4)</strong>. Alttoviulun tavallinen avain, jota käytetään myös vanhoissa laulu- ja yhtyepartituureissa.</p>
+          <p><strong>Symmetrian niksi:</strong> Koska <code>C4</code> on täsmälleen keskellä, ylöspäin tulevat <em>E4</em> (4. viiva) ja <em>G4</em> (5. viiva) ja alaspäin <em>A3</em> (2. viiva) ja <em>F3</em> (1. viiva).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Kuuntele kiintopiste C4</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Sama keski-C (C4) yhdistää kaikki kolme avainta:</strong> <strong>G-avaimella</strong> C4 on 1. apuviivalla <em>alhaalla</em>, <strong>alttoavaimella</strong> aivan <em>keskellä (3. viiva)</em> ja <strong>F-avaimella</strong> 1. apuviivalla <em>ylhäällä</em>!</div>
+        <div><strong>Erikoisavaimia:</strong> <strong>Tenoriavain</strong> siirtää saman C-avaimen 4. viivalle sellon, fagotin ja pasuunan korkeita kohtia varten, ja oktaaviavaimet (G-avain, jonka ala- tai yläpuolella on pieni 8) siirtävät kitaran tai pikkolon tasan oktaavilla ilman apuviivojen tungosta.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Luku kolmelle apuviivalle asti</span>
+        <span class="k-ratio-chip">±3 apuviivaa</span>
+      </div>
+      <h4>Viivaston ylä- ja alapuolelle ilman hidasta laskemista</h4>
+      <p>
+        Kun nuotit nousevat 5. viivan yläpuolelle tai laskevat 1. viivan alapuolelle, lyhyet vaakaviivat eli <strong>apuviivat</strong> jatkavat viivastoa juuri näiden nuottien kohdalla. Harjoitus kattaa enintään <strong>3 apuviivaa kumpaankin suuntaan</strong> – alueen, jota tarvitset oikeissa orkesteri-, bändi- ja pianonuoteissa.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>G-avain: ±3 apuviivaa</h5>
+          <p>Vasemmalla: 3., 2. ja 1. apuviiva alhaalla (<code>F3 – A3 – C4</code>); keskellä: 3. viiva <code>H4</code>; oikealla: 1., 2. ja 3. apuviiva ylhäällä (<code>A5 – C6 – E6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>F-avain: matala laajennus ja korkeat kohdat</h5>
+          <p>Viivaston alapuolella 3 apuviivaa ulottuvat <code>E2 – C2</code>:n kautta matalaan <code>A1</code>:een; yläpuolella keski-C:stä (<code>C4</code>) <code>E4</code>:ään ja <code>G4</code>:ään.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Opettele 2 ”poijua” viivaston ulkopuolelta:</strong> Älä laske jokaista viivaa alusta, vaan paina mieleesi 1. ja 2. apuviiva (esim. <code>C4</code> ja <code>A3</code> G-avaimen alapuolella; <code>A5</code> ja <code>C6</code> yläpuolella) ja lue niistä viereiset askeleet ylös tai alas.</li>
+        <li><strong>Huomaa hypyt viivalta viivalle ja välistä väliin:</strong> Hyppy apuviivalta suoraan seuraavalle on aina <strong>terssi</strong> (aivan kuten kolmisoinnuissa!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Etumerkit ja merkintätavat</span>
+        <span class="k-ratio-chip">♯ • ♭ • H ja B</span>
+      </div>
+      <h4>Mustat koskettimet, enharmonia sekä suomalaiset ja kansainväliset nimet</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ Fis4 / Ges4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B4 (B♭4)</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Ylennysmerkki (<code>♯</code>):</strong> Nostaa säveltä <strong>1 puolisävelaskelen</strong> (yksi kosketin oikealle). <code>F</code>:stä tulee <code>Fis</code>.</li>
+            <li><strong>Alennusmerkki (<code>♭</code>):</strong> Laskee säveltä <strong>1 puolisävelaskelen</strong> (yksi kosketin vasemmalle). <code>G</code>:stä tulee <code>Ges</code>.</li>
+            <li><strong>Enharmoninen vastaavuus:</strong> Pianossa <code>Fis</code> ja <code>Ges</code> ovat täsmälleen sama kosketin – kirjoitustapa kertoo, mihin suuntaan harmonia purkautuu.</li>
+            <li><strong>Vinkki sävelnimiin:</strong> Suomessa valkoisen koskettimen sävel on <strong>H</strong> ja puolisävelaskelen matalampi sen vieressä <strong>B</strong>. Kansainvälisesti samat sävelet ovat B ja B♭! Voit vaihtaa merkintätapaa milloin tahansa <em>asetuksissa</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Etumerkinnät ja nuotinluku</span>
+        <span class="k-ratio-chip">Yhteiset ♯/♭ + ♮</span>
+      </div>
+      <h4>Kun etumerkit koskevat koko viivastoa</h4>
+      <p>
+        Etumerkkiä <code>♯</code> tai <code>♭</code> ei paineta joka tahtiin, vaan etumerkintä on heti <strong>avaimen vieressä</strong> ja muuttaa samannimiset sävelet itsestään <strong>kaikissa oktaaveissa</strong>, ellei palautusmerkki (<code>♮</code>) kumoa sitä.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Ylennysmerkkisävellajit (järjestys: Fis – Cis – Gis – Dis – Ais – Eis)</h5>
+          <p><strong>D-duurissa (2♯)</strong> jokainen kirjoitettu <code>F</code> soitetaan <code>Fis</code>:nä ja jokainen <code>C</code> <code>Cis</code>:nä – vasta kolmannen nuotin edessä oleva <code>♮</code> palauttaa valkoisen <code>F</code>:n.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Alennusmerkkisävellajit (järjestys: B – Es – As – Des – Ges – Ces)</h5>
+          <p><strong>Es-duurissa (3♭)</strong> <code>B</code>, <code>Es</code> ja <code>As</code> ovat voimassa heti alusta ja koskevat jokaista vastaavaa viivaa ja väliä, kunnes palautusmerkki (<code>♮</code>) kumoaa ne.</p>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

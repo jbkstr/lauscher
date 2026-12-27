@@ -20,7 +20,8 @@ registerArticle({
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
     "ar": "الأذن النسبية مقابل الأذن المطلقة",
     sv: "Relativt eller absolut gehör",
-    el: "Σχετική και απόλυτη ακοή"
+    el: "Σχετική και απόλυτη ακοή",
+    fi: "Suhteellinen vai absoluuttinen sävelkorva"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
     "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم",
     sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller",
-    el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών"
+    el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών",
+    fi: "Miksi sointujen tehtävien kuuleminen on arjessa hyödyllisempää kuin pelkkien sävelten nimeäminen"
   }),
   tag: text({
     "de": "Methode",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "طریقہ کار",
     "ar": "المنهجية",
     sv: "Metod",
-    el: "Μέθοδος"
+    el: "Μέθοδος",
+    fi: "Menetelmä"
   }),
   render: articleBody(html({
     de: `
@@ -459,6 +462,33 @@ registerArticle({
 
         <p>
           Γι’ αυτό ο Lauscher χτίζει τη <strong>λειτουργική (σχετική) ακοή</strong>: μόλις το αυτί σου αναγνωρίζει ποιον <em>ρόλο</em> παίζει μια νότα ή μια συγχορδία μέσα στην τονικότητα, το μεταφέρεις αμέσως και στις 12 τονικότητες!
+        </p>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kuuntelun ajatus</span>
+        <h2>Miksi suhteet ovat tärkeämpiä kuin pelkät taajuudet</h2>
+        <p class="article-lead">
+          Usein ajatellaan, että ”hyvä korva” kuulee kahvikupin kilahduksen ja huudahtaa ”Fis!” (niin sanottu <em>absoluuttinen sävelkorva</em>). Todellisessa musiikissa tunne syntyy kuitenkin harmonisesta tehtävästä.
+        </p>
+
+        <h3>Yksittäisellä sävelellä ei ole tunnetta</h3>
+        <p>
+          Täsmälleen sama sävel <strong>E</strong> kuulostaa <strong>C-duurissa</strong> lämpimältä, kirkkaalta ja levolliselta (koska se on siinä rauhallinen suuri terssi, <em>Mi</em>). Soita sama <strong>E</strong> <strong>F-duurissa</strong>, niin se yhtäkkiä kaipaa kiihkeästi ylöspäin (koska se on nyt johtosävel, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ahaa-koe: täsmälleen sama E4 kahdessa tehtävässä</h4>
+          <p>Kuuntele täsmälleen sama sävel <strong>E4</strong> kahdesti – ensin C-duurisoinnun jälkeen (rauhassa perillä) ja sitten F-duurisoinnun jälkeen (levottomasti nojaten):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 C-duurissa (rauhallinen Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 F-duurissa (kiirehtivä Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Siksi Lauscher rakentaa <strong>funktionaalista (suhteellista) kuuntelua</strong>: kun korvasi tunnistaa, mikä <em>tehtävä</em> sävelellä tai soinnulla on sävellajissa, voit siirtää taidon heti kaikkiin 12 sävellajiin!
         </p>
       </div>
     `

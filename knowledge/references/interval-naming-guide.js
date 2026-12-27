@@ -522,5 +522,37 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  fi: function getIntervalNamingGuideHTML_FI() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Käytössä: P / s / p" : "Käytössä: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Nimet ja merkit</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Miten intervallimerkit toimivat (kirjain + numero)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Jokainen intervallimerkki kertoo kahdella merkillä kaksi asiaa: <strong>numero</strong> laskee asteikon sävelnimet, ja <strong>edessä oleva kirjain</strong> määrää tarkan koon puolisävelaskelina.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Numero (<code>1</code>–<code>9</code>) laskee asteikon askelia:</strong> <code>1</code> = priimi (sama sävel), <code>2</code> = sekunti, <code>3</code> = terssi, <code>4</code> = kvartti, <code>5</code> = kvintti, <code>6</code> = seksti, <code>7</code> = septimi, <code>8</code> = oktaavi ja <code>9</code> = nooni.</li>
+          <li><strong>2. Puhtaat intervallit (iso <code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> ja <code>P8</code> esiintyvät vain yhdessä puhtaassa muodossa – avoimia, vakaita taajuussuhteita, jotka eivät jakaudu suuriin ja pieniin.</li>
+          <li><strong>3. Suuret ja pienet parit (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Näistä viidestä on kaksi sävyä, joiden ero on <strong>1 puolisävelaskel</strong>:<br> – <strong>Suomalainen (<code>P / s / p</code>):</strong> <strong><code>s</code></strong> = <em>suuri</em>, pieni <strong><code>p</code></strong> = <em>pieni</em> (esim. <code>s3</code> ja <code>p3</code>). Iso <code>P</code> tarkoittaa puhdasta, pieni <code>p</code> pientä.<br> – <strong>Kansainvälinen (<code>P / M / m</code>):</strong> iso <strong><code>M</code></strong> (<em>major</em>) tarkoittaa laajempaa, kirkkaampaa intervallia, ja pieni <strong><code>m</code></strong> (<em>minor</em>) on 1 puolisävelaskelen suppeampi (esim. <code>M3</code> ja <code>m3</code>). Tässä kirjaimen koko ratkaisee kaiken!</li>
+          <li><strong>4. Tritonus (<code>TT</code>):</strong> Jakaa oktaavin tarkasti kahtia <strong>6 puolisävelaskelen</strong> kohdalta, <code>P4</code>:n ja <code>P5</code>:n puolivälistä (ylinouseva kvartti / vähennetty kvintti).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Käytössä olevat merkit:</strong> sekunnit: <code>${sym("m2")}</code> (1 ps) ja <code>${sym("M2")}</code> (2 ps) · terssit: <code>${sym("m3")}</code> (3 ps) ja <code>${sym("M3")}</code> (4 ps)</div>
+          <div><strong>Muokkaa:</strong> Valitse milloin tahansa <strong>suomalainen (P / s / p)</strong> tai <strong>kansainvälinen (P / M / m)</strong> merkintä kohdassa <strong>Asetukset → Musiikin merkintätavat → Intervallien merkintä</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

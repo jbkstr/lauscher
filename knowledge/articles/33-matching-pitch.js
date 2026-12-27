@@ -20,7 +20,8 @@ registerArticle({
     "ur": "سُر سنائی تو دیتا ہے مگر گاتے وقت میرا سُر کیوں نہیں ملتا؟",
     "ar": "لماذا أسمع النغمة ولا أصيبها حين أغنّي؟",
     "sv": "Varför hör jag tonen men missar den när jag sjunger?",
-    "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;"
+    "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;",
+    fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?"
   }),
   subtitle: text({
     "de": "Einen Ton im Kopf behalten und nachsummen, ganz ohne Mikrofon",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "سُر کو ذہن میں رکھیں اور مائیکروفون کے بغیر گنگنائیں",
     "ar": "احتفظ بنغمة في ذهنك ثم دندنها من دون ميكروفون",
     "sv": "Håll kvar en ton i huvudet och nynna den utan mikrofon",
-    "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο"
+    "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο",
+    fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia"
   }),
   tag: text({
     "de": "Töne treffen",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سُر ملانا",
     "ar": "إصابة النغمة",
     "sv": "Träffa tonen",
-    "el": "Πώς να πετύχεις τη νότα"
+    "el": "Πώς να πετύχεις τη νότα",
+    fi: "Säveleen osuminen"
   }),
   render: articleBody(html({
     de: `
@@ -731,6 +734,51 @@ registerArticle({
         <h3>Η είσοδός σου στο ρεφρέν</h3>
         <p>Βάλε να παίξει η αρχή ενός γνωστού σου ρεφρέν και πάτησε παύση αμέσως μετά την πρώτη νότα. Γύρισε λίγα δευτερόλεπτα πίσω. Σιγοτραγούδησε τη νότα πριν μπει η φωνή. Σε ποια νότα πέφτεις αν δοκιμάσεις ξανά τραγουδώντας κατευθείαν την πρώτη λέξη;</p>
         <p>Αν θέλεις να ελέγξεις με το μικρόφωνο πόσο κοντά έφτασες στη νότα, δοκίμασε την άσκηση «<strong>Τραγούδησε βαθμίδες</strong>».</p>
+      </div>`,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Kuuletko sävelen vielä, kun se on hiljaa?</h2>
+        <p class="article-lead">Valitse sävel, jota on mukava hyräillä. Anna sen vaimeta. Soita se vielä kerran mielessäsi ja hyräile sitten ”mmm”. Mikrofonia et tarvitse tähän kokeeseen.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Matala sävel</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Keskimmäinen sävel</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Korkea sävel</button>
+        </div>
+        <p>Hyräile edelleen ja napauta samaa painiketta uudelleen. Onko äänesi sävelen ylä- vai alapuolella vai täsmälleen kohdalla? Jos et ole varma, liu’u hyräillen hieman ylöspäin. Jos etäisyys kasvaa, kokeile alaspäin.</p>
+
+        <div class="article-highlight-box">
+          <h3>Onko toinen sävel korkeampi vai matalampi?</h3>
+          <p>Kuuntele molemmat sävelparit ja päätä, mihin suuntaan kumpikin menee. Kuuntele nyt vain. Soita parit sitten uudelleen ja hyräile perässä vain toinen sävel.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Sävelpari A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Sävelpari B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Mihin parit päätyvät?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Pari <strong>A</strong> menee ylös, pari <strong>B</strong> alas. Molemmat päätyvät samaan säveleen. Hyräile A:n toista säveltä samalla, kun soitat B:n. Ensimmäinen sävel on silloin äänesi yläpuolella. Jos olet pysynyt korkeudella, toinen osuu siihen.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Tarkista kohdesävel</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Miksi kuulet sen ennen kuin osaat laulaa sen?</h3>
+        <p>Vastaukseen ”korkeampi” riittää, että <strong>vertaat</strong> säveliä. Perässä laulamiseen sinun täytyy lisäksi <strong>kuvitella</strong> sävelkorkeus hiljaisuudessa. Sitten äänesi pitää <strong>aloittaa</strong> suoraan siitä, heti ensimmäisestä ”mmm”:stä. Voit kuulla heti, että aloitit liian matalalta, ja silti sävelen löytäminen vie vielä hetken.</p>
+        <p>Kokeile uudelleen. Hyräile tällä kertaa jo silloin, kun sävelesi vielä soi. Lopeta hyräily hetkeksi ja jatka sitten hiljaisuudessa. Kun se tuntuu helpolta, odota yksi hengenveto pidempään ennen kuin aloitat.</p>
+
+        <h3>Vähän ylävireessä vai kokonainen oktaavi?</h3>
+        <p>Molemmat esimerkit alkavat äskeisestä matalasta sävelestä. Kuinka paljon sinun pitäisi kummassakin siirtää ääntäsi ylöspäin?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Pieni ero</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Oktaavi</button>
+        </div>
+        <p>Ensimmäisessä esimerkissä toinen sävel on alle puolisävelaskelen korkeampi. Pieni korjaus riittää. Toisessa molemmat sävelet ovat <strong>D</strong>. Korkeampi D värähtelee kaksi kertaa niin nopeasti. Sävelet sulautuvat niin hyvin yhteen, että saatat aluksi laulaa huomaamattasi koko oktaavin korkeammalta.</p>
+        <p>Jos matala D on sinulle liian matala, valitse tavoitteeksi korkea D. Nyt voit kuunnella pieniä korjauksia ylös tai alas alueella, joka tuntuu mukavalta.</p>
+
+        <h3>Mukaan kertosäkeeseen</h3>
+        <p>Soita tutun kertosäkeen alku ja pysäytä heti ensimmäisen sävelen jälkeen. Palaa muutama sekunti taaksepäin. Hyräile sävel hiljaa ennen kuin laulu alkaa. Mihin osut, kun yrität uudelleen ja laulat ensimmäisen sanan suoraan?</p>
+        <p>Jos haluat palautetta mikrofonin kautta, kokeile harjoitusta <strong>Laula sävelasteita</strong>.</p>
       </div>`
   }))
 });

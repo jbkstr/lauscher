@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ur": "طریقہ کار • کورڈز",
     "ar": "كيف يعمل • التآلفات",
     sv: "Guide • Ackord",
-    el: "Οδηγός • Συγχορδίες"
+    el: "Οδηγός • Συγχορδίες",
+    fi: "Näin se toimii: Soinnut"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ur": "کورڈز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب التآلفات",
     sv: "Så fungerar ackordträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες"
+    el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες",
+    fi: "Näin sointuharjoitus toimii"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کورڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
     "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس.",
     sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen.",
-    el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο."
+    el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο.",
+    fi: "Opit tunnistamaan sointutyypit heti, soivatpa ne sävel kerrallaan (murtosointuna ylös tai alas) tai yhtä aikaa – ja kuulemaan, mikä soinnun sävel on bassossa."
   }),
   sections: html({
     de: `
@@ -1043,6 +1046,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Συμβουλές εξάσκησης</h4>
         <p>Η <strong>Θεμέλιος</strong> παίζει ξανά τη θεμέλιο όποτε θέλεις. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τις δύο συγχορδίες πάνω στην ίδια θεμέλιο. Στις αναστροφές το <strong>Άκου τη νότα του μπάσου</strong> ξεχωρίζει καθαρά την πιο χαμηλή φωνή. Υπάρχουν επίσης η <strong>Συνεχής επανάληψη</strong>, το <strong>Μόνο ακρόαση</strong> και η <strong>εξέταση κατηγορίας</strong>.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Harjoitukset</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Murtosointu (nouseva ↗)</h5>
+          <p>Sointusävelet soivat yksitellen alhaalta ylös, joten kuulet jokaisen terssin, kvintin ja septimin selvästi – ratkaisun jälkeen sovellus yhdistää ne kokonaiseksi soinnuksi.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Murtosointu (laskeva ↘)</h5>
+          <p>Sointu puretaan ylhäältä alas. Auttaa irti totutusta kuuntelusuunnasta – vastauksen jälkeen kaikki sävelet soivat yhtä aikaa ja kuulet kokonaisen soinnun.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Soinnut (yhtä aikaa)</h5>
+          <p>Kolmesta viiteen säveltä soi yhtä aikaa yhtenä värinä. Kuuntele yleistä kirkkautta tai jännitettä – ratkaisun jälkeen kortti näyttää sointusävelet nousevana murtosointuna (esim. <code>C4 · E4 · G4 · H4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Sointujen käännökset</h5>
+          <p>Tunnista, mikä sointusävel on alimpana bassossa: <code>Basso: 1</code> (perusmuoto), <code>Basso: 3</code> (1. käännös), <code>Basso: 5</code> (2. käännös) tai <code>Basso: 7</code> (3. käännös). Bassosävel pysyy keskirekisterissä, joten arvioit soinnun jännitettä etkä korkeutta.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Sointutyyppi + käännös</h5>
+          <p>Nimeä molemmat: napauta sointutyyppiä ja käännöstä missä järjestyksessä tahansa – vastaus tarkistetaan heti, kun molemmat on valittu. Mahdottomat yhdistelmät, kuten kolmisoinnun 3. käännös, on lukittu; virheen jälkeen oikea osa jää valituksi.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazzhajotukset</h5>
+          <p>Kuuntele vaihtelevista hajotuksista terssejä, septimejä ja lisäsäveliä ja nimeä sointutyyppi.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Soita sointuja</h5>
+          <p>Soita näytetty sointu omalla koskettimistollasi tai näytön koskettimilla, myöhemmin myös käännöksinä ja septimisointuina.</p>
+        </div>
+      </div>
+
+      <h3>Sointutyyppien vaikeustasot</h3>
+      <ul class="article-steps-list">
+        <li><strong>Aloitustaso – Duuri vai molli:</strong> Vain nämä kaksi väriä, kirkas tai pehmeä. Sopii ennen kuin vähennetty ja ylinouseva tulevat mukaan.</li>
+        <li><strong>Taso 1 – Peruskolmisoinnut:</strong> Neljä peruskolmisointua: duuri (<code>maj</code>), molli (<code>m</code>), vähennetty (<code>dim</code>) ja ylinouseva (<code>aug</code>).</li>
+        <li><strong>Taso 2 – Septimi ja sus:</strong> Lisää kvarttipidätyksen (<code>sus4</code>), dominanttiseptimisoinnun (<code>7</code>), suurseptimisoinnun (<code>maj7</code>) ja mollin, jossa on pieni septimi (<code>m7</code>).</li>
+        <li><strong>Taso 3 – Lisää septimisointuja:</strong> Mukaan tulevat <code>sus2</code>, puolivähennetty (<code>m7♭5</code>), vähennetty septimisointu (<code>°7</code>) ja molli, jossa on suuri septimi (<code>m(maj7)</code>).</li>
+        <li><strong>Taso 4 – Jazz ja lisäsävelet:</strong> Kaikki 15 sointuväriä, mukana täyteläiset jazzsoinnut kuten <code>maj9</code>, <code>7♭9</code> ja <code>7♯9</code>.</li>
+        <li><strong>Taso 5 – Neliääninen kuten kokeissa:</strong> Duuri, molli, ylinouseva, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> sekä duuri ja molli lisätyllä sekstillä (<code>6</code>, <code>m6</code>) – perusmuoto, neliääninen ahdas asettelu välillä G3–C6.</li>
+      </ul>
+
+      <h3>Käännösten vaikeustasot</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1 – Duurikolmisointu (3):</strong> Perusmuoto (<code>Basso: 1</code>), 1. käännös (<code>Basso: 3</code>) ja 2. käännös (<code>Basso: 5</code>).</li>
+        <li><strong>Taso 2 – Duuri ja molli (3):</strong> Kaikki kolme kolmisoinnun asemaa sekaisin kirkkaina duurisointuina ja lämpiminä mollisointuina.</li>
+        <li><strong>Taso 3 – Septimisoinnut (4):</strong> Nelisävelisiä septimisointuja (<code>7</code>, <code>maj7</code>, <code>m7</code>), mukana 3. käännös, jossa septimi on bassossa (<code>Basso: 7</code>).</li>
+        <li><strong>Taso 4 – Duuri, molli ja vähennetty (3):</strong> Nyt mukana on myös vähennetty kolmisointu. Ylinouseva puuttuu tarkoituksella: sen käännökset kuulostavat muiden ylinousevien kolmisointujen perusmuodoilta.</li>
+        <li><strong>Taso 5 – Neliääninen, ahdas asettelu:</strong> Basso ja kolme ylä-ääntä oktaavin sisällä; bassosävel on kahdennettu.</li>
+        <li><strong>Taso 6 – Neliääninen, hajallinen asettelu:</strong> Ylä-äänet levittäytyvät oktaavia laajemmalle – kuten kuorosatsissa.</li>
+      </ul>
+
+      <h3>Tehtävän ”Sointutyyppi + käännös” vaikeustasot</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1 – Kolmisoinnut:</strong> Duuri, molli ja vähennetty perusmuodossa, 1. tai 2. käännöksenä.</li>
+        <li><strong>Taso 2 – Neliääniset kolmisoinnut:</strong> Samat soinnut ahtaassa ja hajallisessa asettelussa.</li>
+        <li><strong>Taso 3 – Septimisoinnut:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> ja <code>ø7</code>, mukana 3. käännös.</li>
+        <li><strong>Taso 4 – Kolmi- ja septimisoinnut:</strong> Kaikki seitsemän sointutyyppiä sekaisin, ahtaassa ja hajallisessa asettelussa.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Harjoitteluvinkkejä</h4>
+        <p><strong>Perussävel</strong> soittaa soinnun pohjasävelen uudelleen milloin tahansa; virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat soinnut täsmälleen samalta pohjasäveleltä, ja käännöksissä <strong>Kuuntele bassosävel</strong> soittaa alimman äänen yksinään. Käytössäsi ovat myös <strong>Jatkuva toisto</strong>, <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</p>
       </div>
     `
   })

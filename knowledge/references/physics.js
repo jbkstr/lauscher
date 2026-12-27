@@ -3426,5 +3426,232 @@ registerRenderers("physics", {
       </div>
     </article>
   `;
+},
+  fi: function renderPhysicsReferenceHTML_FI() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Miten ääni ja sävelet syntyvät</span>
+        <span class="k-ratio-chip">noin 343 m/s</span>
+      </div>
+      <h4>Värähtelevästä ilmasta siniaalloksi</h4>
+      <p>
+        Kun näppäät kitaran kieltä tai hyräilet, jokin liikkuu nopeasti edestakaisin. Pienet värähdykset tönivät ilman hiukkasia – ja paineaalto kulkee huoneen läpi noin <strong>343 metriä sekunnissa</strong>. Kun aalto osuu korvaasi, tärykalvo värähtelee täsmälleen samassa rytmissä ja aivosi tekevät siitä musiikkia.
+      </p>
+      <p>
+        Kuvittele keinu, joka liikkuu pehmeästi edestakaisin nykimättä: kun piirrät tämän tasaisen liikkeen ajan mukaan, saat <strong>siniaallon</strong> (<em>sinikäyrän</em>). Se on luonnon puhtain rakennuspalikka – vain <strong>yksi ainoa taajuus</strong> ilman mitään lisää. Oikeat soittimet värähtelevät monimutkaisemmin, koska niissä yhdistyy monta aaltoa yhtä aikaa.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Puhdas siniaalto (1 taajuus)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Tasainen S-käyrä ilman kulmia – kuulostaa puhtaalta ja neutraalilta, kuin äänirauta tai hiljainen vihellys.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Todellinen sävel (perusääni + yläsävelet)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Monta siniaaltoa päällekkäin. Juuri huiput ja laaksot antavat jokaiselle soittimelle sen oman äänen.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertsi (Hz) = nopeus</strong>
+          <span><code>65 Hz</code> (matala <code>C2</code>) värähtelee 65 kertaa sekunnissa – ilmassa <strong>5,24 metrin</strong> aalto! <code>440 Hz</code> (<code>A4</code>) on enää vain <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktaavi = kaksinkertainen nopeus</strong>
+          <span>Korvasi seuraa suhteita eikä hertsejä: hyppy <code>220 → 440 Hz</code> (+220 Hz) ja hyppy <code>440 → 880 Hz</code> (+440 Hz) tuntuvat täsmälleen yhtä suurilta – 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitudi = voimakkuus</strong>
+          <span>Se, kuinka voimakkaasti aalto heilahtelee (desibelit, dB), määrää äänen voimakkuuden mutta ei muuta sävelkorkeutta lainkaan.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Aallon muoto = sointiväri</strong>
+          <span>Pyöreä aalto = pehmeä ja huilumainen. Sahalaitainen aalto = terävä ja kirkas kuin trumpetti tai säröllä soiva kitara.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Kuuntele – oktaavihyppyjä ja aaltomuotoja sävelellä C4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Puhdas siniaalto</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Kolmioaalto (pehmeämpi)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sahalaita-aalto (terävä)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Taajuusspektri</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Soinnin sormenjälki: mitä sävelen sisällä oikeastaan on?</h4>
+      <p>
+        Kun piano ja kitara soittavat täsmälleen saman <code>C4</code>:n, erotat ne silmänräpäyksessä – vaikka sävelkorkeus on sama! Salaisuus on niiden <strong>taajuusspektri</strong>: jokainen todellinen sävel on joukko siniaaltoja, jotka soivat yhtä aikaa.
+      </p>
+      <p>
+        Ajattele spektriä (kuin musiikkisovelluksen taajuuspylväitä) äänen röntgenkuvana: vasemmassa reunassa on perusääni (<code>1×</code>), ja siitä oikealle ovat sen nopeammat yläsävelet (<code>2×</code>–<code>10×</code>). Valitse alta sointi, niin näet ja kuulet sen reseptin:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Puhdas siniääni:</strong> Vain yksi yksinäinen pylväs kohdassa 1× – ei yhtään yläsäveltä. Kuulostaa erittäin puhtaalta, melkein steriililtä, ilman korkeampien taajuuksien väriä.">▶ Siniaalto (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Vahva perusääni ja pyöreitä matalia yläsäveliä, jotka vaimenevat ylöspäin tasaisesti – siitä tulee pianon täysi, lämmin runko.">▶ Pianosample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Kitara (sample):</strong> Näppäillyissä kielissä on selvästi enemmän energiaa keski- ja yläpylväissä – siellä asuvat kirkas napsahdus ja näppäyksen aluke.">▶ Kitarasample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Jouset (sample):</strong> Jousi pitää myös korkeat yläsävelet (6×–10×) jatkuvasti liikkeessä – siitä syntyy silkkinen hohto, joka kuuluu vaivatta läpi miksin.">▶ Jousisample (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Puhdas siniääni:</strong> Vain yksi yksinäinen pylväs kohdassa 1× – ei yhtään yläsäveltä. Kuulostaa erittäin puhtaalta, melkein steriililtä, ilman korkeampien taajuuksien väriä.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Alabasso ja basso (20 – 250 Hz)</strong>
+          <span>Basarit, bassolinjat, matala perusta. Pitkiä aaltoja, jotka tunnet usein rinnassasi ennen kuin ehdit eritellä niitä.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Keskialue ja lämpö (250 Hz – 2 kHz)</strong>
+          <span>Laulu, pianon runko, kitarasoinnut. Tämä alue tuo täyteläisyyttä – liika kuulostaa laatikkomaiselta.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Preesens ja terä (2 – 6 kHz)</strong>
+          <span>Konsonantit (”T”, ”K”), plektran naksahdukset, virvelin napsahdus. Ihmiskorva on juuri tässä erityisen herkkä.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Ilma ja hohto (6 – 20 kHz)</strong>
+          <span>Symbaalien sihinä, laulun hengitys, hieno yläkimallus ihmisen kuulon ylärajaan asti.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Vuorovaikutteinen aaltolaboratorio</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Pysäytä aalto</button>
+      </div>
+      <h4>Katso, miten kaksi aaltoa yhdistyy</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Katkoviivat merkitsevät <strong>perussävelen (vihreä) yhtä kokonaista jaksoa</strong>. Sen alla on <strong>2. sävel (oranssi)</strong> – ja alimpana 3. raita piirtää niiden <strong>yhteisen aallon</strong> juuri sellaisena kuin se osuu tärykalvoosi.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_FI["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Oktaavi (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Kvintti (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Kvartti (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">S. terssi (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">P. terssi (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">S. seksti (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">P. sekunti (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Luonnon oma asteikko</span>
+        <span class="k-ratio-chip">1×–12× perusääni</span>
+      </div>
+      <h4>Seisovat aallot ja yläsävelsarja (1.–12. osasävel)</h4>
+      <p>
+        Kun kitaran kieli on kiinni molemmista päistä ja näppäät sitä, päiden on pysyttävä paikallaan. Siksi kieli värähtelee yhtenä kokonaisena kaarena JA jakautuu samalla puolikkaisiin (2× nopeammin), kolmasosiin (3× nopeammin), neljäsosiin (4×)… Yksi ainoa sävel kätkee siis sisäänsä kokonaiset yläsävelten tikapuut!
+      </p>
+      <p>
+        Napauta alla olevia ruutuja! Huomaa violetilla korostetut sävelet <strong>7</strong> ja <strong>11</strong> (kuuluisa ”alppitorven fa”): ne osuvat <em>pianon koskettimien väliin</em> – raakoja luonnonsäveliä.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_FI.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Osasävel nro ${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Miksi duuri tuntuu niin tukevalta:</strong> Osasävelet <strong>4 : 5 : 6</strong> muodostavat itsestään kirkkaan duurisoinnun jo sarjan alkupäässä. Puhdas mollisointu on piilossa paljon korkeammalla, kohdassa <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_FI.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Koko sarja (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Duurin ydin (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Mollin ydin (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akustinen huojunta</span>
+        <span class="k-ratio-chip">Ero hertseinä = sykäystä sekunnissa</span>
+      </div>
+      <h4>Huojuvat aallot: kielten viritys korvakuulolta</h4>
+      <p>
+        Soita kaksi lähes samaan korkeuteen viritettyä kieltä, niin aaltojen huiput osuvat hetkeksi päällekkäin (kaksi kertaa voimakkaammin) ja kumoavat sitten toisensa (hetken hiljempaa). Tätä hidasta ”vau-vau-vau”-sykintää kutsutaan <strong>huojunnaksi</strong>. Sykäysten määrä sekunnissa on täsmälleen sävelten <strong>ero hertseinä</strong> – kun kielet ovat vireessä, huojunta katoaa!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · täysin tasainen)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 sykäystä/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · nopea väreily)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · karhea kitka)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Viritysjärjestelmät ja pianon kompromissi</span>
+        <span class="k-ratio-chip">+23,5 sentin ero</span>
+      </div>
+      <h4>Miksi mikään piano maailmassa ei ole ”täysin puhdas”</h4>
+      <p>
+        Matematiikan omituisuus: kun pinoat 12 laskennallisesti puhdasta kvinttiä (3:2), menet noin <strong>23,5 senttiä</strong> yli 7 puhtaan oktaavin! Jos piano viritetään täysin puhtaaksi C-duurissa, kaukaiset sävellajit kuten Fis-duuri kuulostavat pahasti epävireisiltä.
+      </p>
+      <p>
+        Nykymusiikin nerokas ratkaisu on <strong>tasavireinen viritys</strong>: oktaavi jaetaan 12 täysin yhtä suureen askeleeseen. Jokainen kappale toimii nyt missä sävellajissa tahansa – mutta pianon suuri terssi (C–E) on <strong>14 senttiä suurempi</strong> kuin luonnonpuhdas. Vertaa laskennallista puhdasta viritystä todellisiin studiopianon sampleihin:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Puhdas viritys (5:4)</h5>
+          <p>Ei lainkaan huojuntaa – sulautuu pehmeästi yhteen, mutta ei toimi puhtaasti kaikissa sävellajeissa:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Puhdas terssi (5:4 · tasainen)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Puhdas C-duurikolmisointu</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / tasavireinen (+14 ct)</h5>
+          <p>Todellisia studiopianon sampleja: kevyttä väreilyä – soi hyvin kaikissa 12 sävellajissa:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Pianon terssi (sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Pianon C-duuri (sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

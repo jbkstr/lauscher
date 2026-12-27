@@ -20,7 +20,8 @@ registerArticle({
     "ur": "مجھے ہمیشہ صرف دھن ہی کیوں سنائی دیتی ہے؟",
     "ar": "لماذا لا أسمع دائمًا إلا اللحن؟",
     "sv": "Varför hör jag alltid bara melodin?",
-    "el": "Γιατί ακούω πάντα μόνο τη μελωδία;"
+    "el": "Γιατί ακούω πάντα μόνο τη μελωδία;",
+    fi: "Miksi kuulen vain melodian?"
   }),
   subtitle: text({
     "de": "Finde Bass, Schlagzeug und Klavier im Klang der ganzen Band wieder.",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "جب پورا بینڈ بجے تو بیس، ڈرم اور پیانو کی آوازیں الگ الگ پہچانیں۔",
     "ar": "ميّز صوت الباص والطبول والبيانو حين تعزف الفرقة كلها.",
     "sv": "Hitta bas, trummor och piano när hela bandet spelar.",
-    "el": "Ξεχώρισε το μπάσο, τα ντραμς και το πιάνο όταν παίζει όλο το συγκρότημα."
+    "el": "Ξεχώρισε το μπάσο, τα ντραμς και το πιάνο όταν παίζει όλο το συγκρότημα.",
+    fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa."
   }),
   tag: text({
     "de": "Gezielt hinhören",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "توجہ سے سننا",
     "ar": "الاستماع المركّز",
     "sv": "Riktat lyssnande",
-    "el": "Εστιασμένη ακρόαση"
+    "el": "Εστιασμένη ακρόαση",
+    fi: "Kohdennettu kuuntelu"
   }),
   render: articleBody(html({
     de: `
@@ -626,6 +629,44 @@ registerArticle({
         <h3>Δοκίμασε με το αγαπημένο σου τραγούδι</h3>
         <p>Διάλεξε ένα ρεφρέν που μπορείς να τραγουδήσεις. Την πρώτη φορά χτύπα μόνο τον ρυθμό του μπάσου. Τη δεύτερη τραγούδησε κι εσύ. Τι κάνει το μπάσο όσο κρατάς μια μεγάλη νότα;</p>
         <p>Η κατεύθυνση του ήχου σε βοηθά επίσης να εντοπίσεις ένα όργανο. Στην άσκηση «<strong>Ηχητικός χώρος και πανόραμα</strong>» φόρεσε ακουστικά και βρες πού ακούγεται ανάμεσα στο αριστερό και το δεξί άκρο.</p>
+      </div>`,
+    fi: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Mitä hyräilet perässä?</h2>
+        <p class="article-lead">Anna bändin soittaa kerran. Kun se hiljenee, hyräile tai taputa ensimmäinen asia, joka jäi korvaasi.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Koko bändi</span><span class="demo-action">Soita</span></button>
+        <p>Olivatko ne neljä korkeaa säveltä, jotka laskivat joka kerta? Silloin seurasit jousia. Ehkä korvaasi tarttuivat sen sijaan pianon nopeat sävelet tai basarin kumahdus.</p>
+
+        <h3>Yksi ääni monen joukossa</h3>
+        <p>Kuvittele istuvasi täydessä pöydässä ystävien kanssa. Kaikki puhuvat yhtä aikaa. Sitten kuulet nimesi, ja yhtäkkiä pystyt seuraamaan keskustelua pöydän toisessa päässä.</p>
+        <p>Myös musiikissa voit siirtää huomiotasi. Kun sävelillä on sama sointiväri ja ne pysyvät samalla korkeudella tai liikkuvat pienin askelin, ne on helppo kuulla yhtenä linjana. Kun alat laulaa mielessäsi mukana, pysyt yleensä siinä.</p>
+        <p>Miten siis löydät basson? Anna korvallesi jotain tunnistettavaa. Lauschebär pyytää muuta bändiä pitämään hetken taukoa.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ensin yksin, sitten yhdessä</h3>
+          <p>Valitse soitin. Kahden tahdin jälkeen se alkaa alusta ja muut tulevat mukaan. Pysy omassa äänessäsi. Kuulokkeilla basson voi kuulla paremmin kuin puhelimen kaiuttimesta.</p>
+          <p><strong>Basso</strong> · Hyräile mukana neljää matalaa säveltä. Mihin suuntaan viimeinen sävel hyppää?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Basso, sitten bändi</span><span class="demo-action">Soita</span></button>
+          <p><strong>Rummut</strong> · Taputa polvea matalalla kumahduksella ja lyö kädet yhteen kirkkaammalla lyönnillä. Pystytkö jatkamaan vuorottelua, kun bändi tulee mukaan?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Rummut, sitten bändi</span><span class="demo-action">Soita</span></button>
+          <p><strong>Piano</strong> · Kävelytä sormiasi pöydällä neljän ensimmäisen sävelen tahdissa. Kuuletko, miten seuraava ryhmä alkaa taas matalammalta?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, sitten bändi</span><span class="demo-action">Soita</span></button>
+        </div>
+
+        <h3>Nyt ilman etumatkaa</h3>
+        <p>Tässä on sama miksaus kuin alussa. Seuraa bassoa koko ajan. Liikkuvatko basso ja jouset viimeisellä sävelellään samaan suuntaan?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Kuuntele bändi uudelleen</span><span class="demo-action">Soita</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Vertaa kahta viimeistä säveltä</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Basso hyppää <strong>ylös</strong>. Hetkeä myöhemmin jouset ottavat vielä askelen <strong>alas</strong>. Soita katkelma kahdesti ja piirrä liikkeet kädelläsi ilmaan, yksi kerrallaan.</p>
+          </div>
+        </details>
+
+        <h3>Kokeile lempikappaleellasi</h3>
+        <p>Valitse kertosäe, jonka osaat laulaa mukana. Kuuntele kerran ja taputa vain basson rytmi. Laula toisella kerralla mukana. Missä basso tekee jotain kiinnostavaa sillä aikaa, kun pidät pitkää säveltä?</p>
+        <p>Myös suunta voi auttaa erottamaan soittimen. Harjoituksessa <strong>Äänikuva ja panorointi</strong> kuuntelet kuulokkeilla, missä kohdassa vasemman ja oikean välissä soitin on.</p>
       </div>`
   }))
 });

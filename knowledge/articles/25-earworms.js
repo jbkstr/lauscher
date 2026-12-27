@@ -20,7 +20,8 @@ registerArticle({
     "ur": "کوئی دھن ہمارے ذہن میں کیوں اٹک جاتی ہے؟",
     "ar": "لماذا يعلق لحن في أذهاننا؟",
     "sv": "Varför får vi en öronmask?",
-    "el": "Γιατί μας κολλάει μια μελωδία;"
+    "el": "Γιατί μας κολλάει μια μελωδία;",
+    fi: "Miksi saamme korvamatoja?"
   }),
   subtitle: text({
     "de": "Wie Wiederholung, Erwartung und musikalisches Gedächtnis Melodien im Kopf kreisen lassen",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "تکرار، توقع اور موسیقی کی یادداشت کسی دھن کو ذہن میں کیسے گھماتی رہتی ہیں",
     "ar": "كيف تجعل الإعادة والتوقّع والذاكرة الموسيقية لحنًا يدور في ذهنك بلا توقّف",
     "sv": "Hur upprepning, förväntan och musikaliskt minne får en melodi att snurra i huvudet",
-    "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό"
+    "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό",
+    fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi"
   }),
   tag: text({
     "de": "Hören & Gedächtnis",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سننا اور یادداشت",
     "ar": "الاستماع والذاكرة",
     "sv": "Lyssning & minne",
-    "el": "Ακρόαση και μνήμη"
+    "el": "Ακρόαση και μνήμη",
+    fi: "Kuuntelu ja muisti"
   }),
   render: articleBody(html({
     de: `
@@ -1329,6 +1332,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Στον οδηγό μελωδίας →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Άρθρο: Μουσικός μαγνητισμός →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Άρθρο: Γιατί επιστρέφουν τα λάθη μου; →</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kuuntelu ja muisti</span>
+        <h2>Luuppi, jonka aivosi rakentavat ihan itse</h2>
+        <p class="article-lead">
+          Kuulet ohimennen muutaman tahdin jostakin kappaleesta – ja tuntien päästä juuri se säe pyörii yhä päässäsi. Musiikkipsykologit kutsuvat tätä <strong>tahattomaksi musiikilliseksi mielikuvaksi</strong>, arjessa se on <strong>korvamato</strong>. Kun melodia jää näin kiinni, se ei ole häiriö vaan seurausta siitä, että <strong>toisto</strong>, <strong>odotus</strong> ja <strong>musiikillinen muisti</strong> toimivat tiiviisti yhdessä.
+        </p>
+
+        <h3>1. Toisto: miksi aivosi rakastavat kuvioita</h3>
+        <p>
+          Korvamato on tuskin koskaan koko kappale. Yleensä se on tiivis pätkä – kertosäkeen koukku tai lyhyt, kahden tai neljän tahdin aihe. Sen kokoiset palat mahtuvat hyvin työmuistiin ja soivat uudelleen vaivatta:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Lyhyt, laulettava linja:</strong> Tarttuvat melodiat kulkevat enimmäkseen pienin, helposti laulettavin askelin (sekunnein ja terssein). Korvasi seuraa linjaa yhtä luontevasti kuin puhuttua lausetta.</li>
+          <li><strong>Yksi mieleen jäävä koukku:</strong> Liian sileä tuntuu ennalta arvattavalta, liian hyppivää on vaikea pitää mielessä. Melodia tarttuu parhaiten, kun rauhallinen asteittainen linja yhdistyy <em>yhteen</em> tunnusomaiseen hyppyyn tai rytmiseen käänteeseen.</li>
+          <li><strong>Toisto pienellä käänteellä:</strong> Kun sama aihe palaa heti – hieman siirrettynä tai uuteen säveleen päättyen – se tuntuu tutulta ja pysyy silti kiinnostavana.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntele ja vertaa: kumpi jää helpommin mieleen?</h4>
+          <p>Molemmissa esimerkeissä on sama sävellaji ja tempo. Ensimmäinen rakentuu toistuvalle aiheelle, jossa on yksi selvä koukku ylöspäin; toinen harhailee suurin hypyin ilman toistoa:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Tarttuva luuppi (aihe + koukku)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Vertailuksi: ilman toistoa</button>
+          </div>
+        </div>
+
+        <h3>2. Odotus: avoimen luupin veto</h3>
+        <p>
+          Aivosi eivät koskaan kuuntele musiikkia passiivisesti – ne ennustavat aina askelen eteenpäin. Ne odottavat seuraavaa iskua, seuraavaa sävelastetta ja ennen kaikkea harmonista purkausta takaisin kotisävelelle (<strong>toonikalle</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Keskeneräiset ajatukset pysyvät vireillä:</strong> Kun tuttu fraasi pysähtyy jännitteiselle asteelle – kuten dominantille tai johtosävelelle – korvasi huomaa puuttuvan laskeutumisen. Samoin kuin keskeneräisissä tehtävissä (<strong>Zeigarnik-ilmiö</strong>), aivot pitävät avoimia musiikillisia ajatuksia lähempänä pintaa kuin siististi loppuun vietyjä.</li>
+          <li><strong>Tehty palaamaan alkuun:</strong> Monet popkertosäkeet ja neljän soinnun luupit eivät koskaan asetu lopulliselle, lepäävälle toonikalle. Sen sijaan viimeinen sointu ja kohotahdin sävelet nojaavat suoraan takaisin ensimmäiseen tahtiin – tarkoituksellinen päättymätön luuppi.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Tunne veto: avoin vai levossa?</h4>
+          <p>Kuuntele ensin avoin versio: se pysähtyy johtosäveleen <strong>H</strong> dominantin päällä, ja mielesi melkein täydentää puuttuvan <strong>C:n</strong> itsestään. Kuuntele sitten, miten sama fraasi päätyy rauhassa lepoon:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Avoin loppu (vetää eteenpäin)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Suljettu loppu (tulee lepoon)</button>
+          </div>
+        </div>
+
+        <h3>3. Musiikillinen muisti: sisäinen kuuntelun kehä</h3>
+        <p>
+          Kuulet melodian päässäsi ilman kaiuttimia <strong>fonologisen kehän</strong> ansiosta, joka on osa työmuistia. Se on sama lyhyt muistilappu, jolla pidät puhelinnumeron mielessä toistamalla sitä hiljaa – tällä kertaa se vain tallentaa sävelkorkeutta, sointiväriä ja rytmiä.
+        </p>
+        <p>
+          Kuuntelu ja liike kytkeytyvät siinä tiiviisti toisiinsa: jo hiljainen laulaminen mielessä aktivoi äänen, hengityksen ja sykkeen liikealueita. Kun melodia on hioutunut syvälle pitkäkestoiseen muistiin, se nousee pintaan etenkin silloin, kun huomiosi on kevyesti varattu – hampaita pestessä, kävelyllä, suihkussa tai nukahtaessa.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Arjen tavallisia laukaisijoita</h5>
+            <p>Yksittäinen sana sanoituksesta, sopiva rytmi kuten askeleet tai vilkku, tuttu paikka tai hiljainen rutiini, kun mieli käy tyhjäkäynnillä.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Miksi tästä on apua sävelkorvalle</h5>
+            <p>Juuri sama sisäinen kuuntelun kehä kannattelee <strong>audiaatiota</strong> eli sisäistä kuulemista: intervallien, sävelasteiden ja melodioiden kuulemista hiljaa mielessä. Jos saat korvamatoja, musiikillinen muistisi on jo täysin hereillä.</p>
+          </div>
+        </div>
+
+        <h3>4. Korvamadosta harjoitukseksi – ja irti siitä</h3>
+        <p>
+          Älä taistele sitkeää melodiaa vastaan, vaan tee siitä nopea kuunteluharjoitus: mikä hyppy luo koukun? Jääkö fraasi leijumaan, vai asettuuko se rauhassa toonikalle? Usein jo siirtyminen uteliaaseen kuunteluun riittää avaamaan kehän.
+        </p>
+        <p>
+          Kun melodia ei silti suostu lähtemään, neljä yksinkertaista keinoa auttaa yleensä:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kuuntele kappale oikeaan loppuun asti:</strong> Anna aivoillesi purkaus, jota ne yhä tavoittelevat. Kun kuulet kappaleen päättyvän selvästi, avoin odotus usein sulkeutuu.</li>
+          <li><strong>Anna työmuistille muuta tekemistä:</strong> Nopea sanapeli, ääneen lukeminen tai pieni päässälasku käyttää samaa sisäistä kehää ja työntää melodian lempeästi syrjään.</li>
+          <li><strong>Soita sen tilalle lyhyt, purkautuva melodia:</strong> Yksinkertainen melodia, jossa on selvä lopuke, voi korvata juuttuneen pätkän työmuistissa.</li>
+          <li><strong>Älä yritä pakottaa sitä pois:</strong> Kun yrität kovasti <em>olla ajattelematta</em> melodiaa, tarkistat koko ajan, onko se vielä siellä – ja käynnistät kehän joka kerta uudelleen.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Siirry melodian tietosivulle →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikkeli: Musiikillinen magnetismi →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkeli: Miksi virheeni palaavat yhä uudelleen? →</button>
         </div>
       </div>
     `

@@ -17,7 +17,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔",
     "ar": "<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.",
     sv: "<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.",
-    el: "<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα."
+    el: "<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.",
+    fi: "<strong>Oktaavi (2 : 1):</strong> Kahteen pitkään vihreään perusaaltoon mahtuu täsmälleen <strong>4 puolet lyhyempää oranssia aaltoa</strong>. 3. raidalla yhdistetty muoto toistuu samanlaisena jokaisen katkoviivan kohdalla – siksi oktaavi sulautuu lähes yhdeksi säveleksi."
   }),
   "3,2": text({
     "de": "<strong>Reine Quinte (3 : 2):</strong> Während der Grundton 2 lange grüne Wellen macht, schafft der höhere Ton exakt <strong>3 orange Wellen</strong>. Am Start und nach jedem 2er-Block treffen sie sauber zusammen – stabil, offen und voller Power.",
@@ -34,7 +35,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔",
     "ar": "<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.",
     sv: "<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.",
-    el: "<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη."
+    el: "<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.",
+    fi: "<strong>Puhdas kvintti (3 : 2):</strong> Kun perussävel tekee 2 pitkää vihreää aaltoa, ylempi sävel piirtää täsmälleen <strong>3 oranssia aaltoa</strong>. Ne lukittuvat taas yhteen joka 2. aallolla – vakaata, avointa ja voimakasta."
   }),
   "4,3": text({
     "de": "<strong>Reine Quarte (4 : 3):</strong> 3 grüne Wellen treffen genau auf 4 orange Wellen. Danach läuft das ganze Muster komplett synchron wieder von vorn.",
@@ -51,7 +53,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔",
     "ar": "<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.",
     sv: "<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.",
-    el: "<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή."
+    el: "<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.",
+    fi: "<strong>Puhdas kvartti (4 : 3):</strong> 3 vihreää aaltoa vastaa tarkasti 4 oranssia, sitten koko kuvio alkaa taas samassa tahdissa."
   }),
   "5,4": text({
     "de": "<strong>Große Terz (5 : 4):</strong> 4 grüne auf 5 orange Wellen. In Spur 3 entsteht eine weiche, runde Mischwelle – genau das ist der warme Sound unserer Dur-Akkorde.",
@@ -68,7 +71,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔",
     "ar": "<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.",
     sv: "<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.",
-    el: "<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες."
+    el: "<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.",
+    fi: "<strong>Suuri terssi (5 : 4):</strong> 4 vihreää aaltoa kohtaa 5 oranssia. 3. raita piirtää sulavan, vyöryvän aallon – duurisointujen lämpimän äänen."
   }),
   "6,5": text({
     "de": "<strong>Kleine Terz (6 : 5):</strong> 5 grüne auf 6 orange Wellen: etwas dichter gepackt als die große Terz – genau diese feine Wellenbewegung gibt Moll seine gefühlvolle Farbe.",
@@ -85,7 +89,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔",
     "ar": "<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.",
     sv: "<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.",
-    el: "<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της."
+    el: "<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.",
+    fi: "<strong>Pieni terssi (6 : 5):</strong> 5 vihreää aaltoa ja 6 oranssia – hieman tiiviimpi limitys kuin suuressa terssissä, ja siitä molli saa sielukkaan värinsä."
   }),
   "5,3": text({
     "de": "<strong>Große Sexte (5 : 3):</strong> Verhältnis 1,67 : 1 – die Umkehrung der kleinen Terz. Klingt weit, gesanglich und angenehm aufgeräumt.",
@@ -102,7 +107,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔",
     "ar": "<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.",
     sv: "<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.",
-    el: "<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη."
+    el: "<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.",
+    fi: "<strong>Suuri seksti (5 : 3):</strong> Suhde 1,67 : 1 – pienen terssin käännös. Avara, laulava ja levollinen."
   }),
   "45,32": text({
     "de": "<strong>Tritonus (45 : 32):</strong> Die orangen Wellenberge passen fast nirgends ins Raster der grünen Welle – schau auf Spur 3: eine zackige, unruhig kippende Welle voller Spannung.",
@@ -119,7 +125,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!",
     "ar": "<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!",
     sv: "<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!",
-    el: "<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!"
+    el: "<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!",
+    fi: "<strong>Tritonus (45 : 32):</strong> Oranssin aallon huiput eivät suostu osumaan vihreään rytmiin – katso, miten 3. raidasta tulee piikikäs ja levoton!"
   }),
   "16,15": text({
     "de": "<strong>Kleine Sekunde (16 : 15):</strong> Beide Wellen sind fast gleich schnell, driften aber Stück für Stück auseinander – das erzeugt die dicken und dünnen „Bäuche“ in Spur 3 (Schwebung).",
@@ -136,6 +143,7 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     "ur": "<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔",
     "ar": "<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي).",
     sv: "<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning).",
-    el: "<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα)."
+    el: "<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα).",
+    fi: "<strong>Pieni sekunti (16 : 15):</strong> Molemmat aallot liikkuvat lähes samalla nopeudella ja ajautuvat hitaasti samaan ja eri tahtiin – 3. raidalla näet siitä syntyvän sykkivän paksunemisen ja ohenemisen (huojunta)."
   })
 });

@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ur": "طریقہ کار • ردھم",
     "ar": "كيف يعمل • الإيقاع",
     sv: "Guide • Rytm",
-    el: "Οδηγός • Ρυθμός"
+    el: "Οδηγός • Ρυθμός",
+    fi: "Näin se toimii: Rytmi"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ur": "ردھم کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الإيقاع",
     sv: "Så fungerar rytmträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό"
+    el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό",
+    fi: "Näin rytmiharjoitus toimii"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
     "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
     sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
-    el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις."
+    el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
+    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa."
   }),
   sections: html({
     de: `
@@ -308,6 +311,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Συμβουλές εξάσκησης και εξέταση κατηγορίας</h4>
         <p>Ξεκίνα το <strong>Χτύπημα ρυθμού</strong> με το <strong>Κλικ: Ναι</strong> γύρω στα 80–95 BPM και βάλε αν θέλεις κάτω αριστερά το <strong>Αυτόματα επόμενο</strong>. Όταν ο εσωτερικός σου παλμός σταθεροποιηθεί, δοκίμασε το <strong>Στα τυφλά</strong>, το <strong>Χτύπημα ρυθμού από τις νότες χωρίς μετρονόμο</strong>, το <strong>Μόνο ακρόαση</strong> ή την <strong>εξέταση κατηγορίας</strong>.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Harjoitukset yhdellä silmäyksellä</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tahtilaji ja metri:</strong> Kuuntele kaksi tahtia lyömäsoittimia (isku <code>1</code> on painotettu) ja erota <code>4/4</code> ja <code>3/4</code> (taso 1), <code>2/4</code> ja <code>6/8</code> (taso 2) sekä epäsymmetriset tahtilajit <code>5/4</code> ja <code>7/8</code> (taso 3). <strong>Neljäsosasykettä</strong> voit käyttää milloin tahansa neutraalina kiintopisteenä.</li>
+        <li><strong>Rytmidiktaatti:</strong> Yhden tahdin sisäänlaskun jälkeen rytmi soi clavesilla. Tasolle 4 asti ratkaiset yhden kuvion isku kerrallaan – neljäsosista, kahdeksasosista ja tauoista iskujen välien ja triolien kautta kuudestoistaosiin ja synkooppeihin. Tasosta 5 alkaen kuulet useita tahteja ja valitset jokaiseen sopivan nuottikuvan. Apunasi ovat <strong>Metronomi (1–4)</strong>, <strong>Isku uudelleen</strong> tai <strong>Tahti uudelleen</strong> ja <strong>Siirry eteenpäin automaattisesti</strong>.</li>
+        <li><strong>Syke ja kaiku:</strong> Taputa sykkeen mukana, kunnes kaikki ruudut ovat täynnä. Myöhemmin tunnistat myös tahtilajin tai taputat kaksi tahtia kaikuna.</li>
+        <li><strong>Rytmin taputus:</strong> Lauscher laskee sisään ja soittaa kuvion, sitten taputat sen perässä <strong>taputusalustalla</strong> (tai <code>välilyönnillä</code>). <strong>Klikki: päällä/pois</strong> ja <strong>Soita kuvio</strong> auttavat sinua; tasolla 4 (<em>Sokkolento</em>) klikki vaikenee vuorollasi.</li>
+        <li><strong>Taputus nuoteista:</strong> Tässä et kuule mallia. Lue rytmi suoraan nuottiviivastolta ja taputa se metronomin mukana 1 tahdin sisäänlaskun jälkeen (taso 4: <em>Ilman metronomia</em>).</li>
+        <li><strong>Aikajana:</strong> Taputuksen jälkeen näet jokaisesta iskusta, oliko se <code>tarkka</code>, <code>lähellä</code>, <code>ohi</code> vai <code>ylimääräinen</code>.</li>
+        <li><strong>Groove, korostukset ja mikroajoitus:</strong> Tasolla 1 tunnistat <em>groovetyylejä</em> (marssi, backbeat, synkooppi, swing, 3 vastaan 2), tasolla 2 löydät <em>lehmänkellon korostuksen</em> (<code>1</code>–<code>4 ja</code>), tasolla 3 harjoittelet <em>mikroajoitusta (±55 ms)</em> ja tasolla 4 <em>ammattilaisen ajoitusta (±28 ms)</em> (edellä, tarkalleen iskulla vai hieman jäljessä).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Harjoitteluvinkkejä ja kategoriakoe</h4>
+        <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
       </div>
     `
   })

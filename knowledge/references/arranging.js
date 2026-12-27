@@ -2162,5 +2162,162 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  fi: function renderArrangingReferenceHTML_FI() {
+  return `
+    <!-- 1. What Is Arranging? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Mitä sovittaminen on?</span>
+        <span class="k-ratio-chip">Luonnos → koko partituuri</span>
+      </div>
+      <h4>Taito tehdä musiikillisesta ideasta elävä sointimaisema</h4>
+      <p>
+        Jos <strong>sävellys</strong> on kappaleen rakennuspiirustus (ydinmelodia, perussoinnut ja sanat), <strong>sovitus</strong> on koko arkkitehtuuri, valaistus, värimaailma ja ohjaus: <em>Kuka soittaa mitä, milloin, missä oktaavissa, millä rytmillä, dynamiikalla ja sointivärillä?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soitinnus ja sointiväri</strong> Mitkä soittimet tai lauluäänet kantavat päämelodiaa, bassolinjaa, harmoniamattoa ja rytmistä sykettä – ja miten niiden sointivärit sulautuvat.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Muoto ja draaman kaari</strong> Tunteiden matka intiimistä introsta säkeistöjen ja esikertosäkeiden kautta huippukohtaan, väliosaan ja outroon.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Rekisteri ja hajotus</strong> Sävelten jakaminen matalaan bassoon, lämpimään keskialueeseen ja hohtavaan diskanttiin, jotta jokaisella soittimella on tilaa hengittää eikä sointi puuroudu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tekstuuri, vuoropuhelu ja tila</strong> Milloin kaikki soittavat yhdessä (<em>tutti</em>), milloin yksi soitin vastaa laulun tauoissa ja milloin hiljaisuus nostaa ihon kananlihalle.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Purpose & Applications -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Tarkoitus ja käyttö</span>
+        <span class="k-ratio-chip">Miksi sovitamme</span>
+      </div>
+      <h4>Mihin sovittamista tarvitaan – ja miksi se on niin tärkeää?</h4>
+      <p>
+        Täsmälleen sama kappale samoilla neljällä soinnulla voi kuulostaa <strong>intiimiltä pianoballadilta</strong>, <strong>eteenpäin rynnivältä funkgroovelta</strong>, <strong>neliääniseltä a cappella -kuoroteokselta</strong> tai <strong>eeppiseltä elokuvaorkesterilta</strong>. Sovitus ratkaisee tyylilajin, tunteen painon ja selkeyden:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Kuulijan huomion ohjaaminen:</strong> Ihmisen korva pystyy seuraamaan tietoisesti enintään <strong>2–3 musiikillista ainesta yhtä aikaa</strong>. Hyvä sovitus tekee keskialueelle tilaa päälaululle tai soolomelodialle eikä hautaa sitä kilpailevien raitojen alle.
+        </li>
+        <li>
+          <strong>2. Tunteen ja tyylin tulkinta:</strong> Pitkät jousimatot luovat lämpöä ja avaruutta, tiukat vaskiosumat energiaa ja yksinäinen näppäilty kitara läheisyyttä ja haavoittuvuutta.
+        </li>
+        <li>
+          <strong>3. Korvan väsymisen ehkäisy (kerrosten periaate):</strong> Jos kaikki soittimet soittavat tauotta ensimmäisestä tahdista alkaen, kuulija lakkaa kuuntelemasta 30 sekunnin jälkeen. Kun kerroksia lisätään ja riisutaan osa kerrallaan, jokainen kertosäe ja säkeistö tuntuu tuoreelta.
+        </li>
+        <li>
+          <strong>4. Musiikin sovittaminen oikeille kokoonpanoille:</strong> Kirjoitatpa koulubändille, jousikvartetille, SATB-kuorolle, big bandille tai soolopianolle, sovitus räätälöi kappaleen juuri käytettävissä oleville soittimille, äänialoille ja soittajille.
+        </li>
+        <li>
+          <strong>5. Siirtymät ja ”musiikillinen liima”:</strong> Kohotahdit, rumpufillit, basson kulut, crescendot ja äkilliset pysähdykset (<em>breakit</em>) yhdistävät osat niin, että jokainen siirtymä tuntuu väistämättömältä.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. The 4 Musical Layers -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Neljän kerroksen malli</span>
+        <span class="k-ratio-chip">Musiikilliset roolit</span>
+      </div>
+      <h4>4 olennaista roolia lähes jokaisessa sovituksessa</h4>
+      <p>
+        Niin poptuotannoissa, jazzyhtyeissä kuin orkesteripartituureissakin selkeä sovitus jakaa soittimet <strong>neljään rooliin</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Pääääni / keskipiste (etuala):</strong> Päälaulu tai soolosoitin, joka kantaa päämelodiaa ja tarinaa. Kaikki muu tukee tätä linjaa.</li>
+        <li><strong>2. Perusta (basso ja groove):</strong> Basso (sähköbasso, kontrabasso, tuuba, pianon vasen käsi) ja rummut tai lyömäsoittimet lukittuvat yhteen ja ankkuroivat harmonian pohjasävelen ja rytmin.</li>
+        <li><strong>3. Harmoniamatto ja komppi (keskiala):</strong> Jouset, kuoromatot, urku- tai syntikkamatot tai rytmiset kitara- ja pianosoinnut tuovat harmonista väriä ja lämpöä.</li>
+        <li><strong>4. Vastamelodia, fillit ja ”korvakarkit”:</strong> Lyhyitä melodisia vastauksia, vastalinjoja tai korkeaa kimallusta juuri niissä aukoissa, joissa päämelodia hengittää.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Paljas luonnos (vain melodia ja pohjasävel)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Täysi neljän kerroksen sovitus (groove + matto + filli)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicings & Frequency Separation -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Rekisteri ja hajotukset</span>
+        <span class="k-ratio-chip">Selkeyttä vai puuroa</span>
+      </div>
+      <h4>Miksi jotkut sovitukset kuulostavat kristallinkirkkailta – ja toiset puuroisilta</h4>
+      <p>
+        Yleisin sovitusvirhe on, että piano, kitara ja jouset soittavat tiheitä sointuja täsmälleen samassa keskioktaavissa (<code>C3–C4</code>), peittävät toisensa ja ahdistavat päälaulua.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Yläsävelsarjan sääntö (alhaalla väljää, ylhäällä tiheää):</strong> <code>C3</code>:n alapuolella lähekkäiset sävelet osuvat kuulomme samalle kriittiselle kaistalle. Tiheät terssit tai sekunnit bassossa kuulostavat mutaisilta ja jyriseviltä (<em>low interval limit</em>). Ankkuroi matala rekisteri <strong>pohjasäveliin, oktaaveihin ja kvintteihin</strong> ja sijoita terssit, septimit ja lisäsävelet (<code>9, 11, 13</code>) keski- ja ylärekisteriin!</li>
+        <li><strong>Ahdas asettelu ja avoin / drop 2 -hajotus:</strong> Kun ahtaan neliäänisen soinnun toiseksi ylin sävel lasketaan oktaavia alemmas (<em>drop 2</em>), jousille, puhaltimille tai kuorolle avautuu heti täyteläinen, leveä, elokuvallinen sointi.</li>
+        <li><strong>Toisiaan täydentävät rytmit:</strong> Jos kaksi soitinta soi samanlaisessa rekisterissä, anna niille erilaiset rytmit – esimerkiksi pitkät kokonuottimatot jousille ja napakat kuudestoistaosakompit akustiselle kitaralle.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Puuroista: tiheitä terssejä bassossa</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Selkeää: avoin studiohajotus (alhaalla väljä, ylhäällä värikäs)</button>
+      </div>
+    </article>
+
+    <!-- 5. Tension Over Time: Call & Response, Counterpoint & Drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Dynamiikka ja vuoropuhelu</span>
+        <span class="k-ratio-chip">Kutsu ja vastaus • Drop</span>
+      </div>
+      <h4>Miten 4 minuutin kappale pysyy kiinnostavana alusta loppuun</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Kutsu ja vastaus:</strong> Kun päälaulu päättää fraasin ja on kaksi iskua hiljaa, puhallinriffi, kitara-aihe tai pianofilli vastaa juuri siinä avoimessa tilassa – säestyksestä tulee keskustelu.
+        </li>
+        <li>
+          <strong>Vastaliike ja vastamelodia:</strong> Vahva vastamelodia liikkuu päämelodialle <em>vastakkaiseen suuntaan</em> (nousee, kun melodia laskee) tai liikkuu, kun melodia pitää pitkää säveltä.
+        </li>
+        <li>
+          <strong>Voimaa vähentämällä (”drop”):</strong> Suurin tunnevaikutus ei usein synny viidestä lisäraidasta, vaan siitä, että lähes kaikki <strong>riisutaan yhtäkkiä pois</strong> (tahdin ajan jäljellä on vain laulu ja basso tai basari), ennen kuin koko kokoonpano palaa.
+        </li>
+        <li>
+          <strong>Kertosäkeen laajennus oktaavein:</strong> Kun melodia kahdennetaan oktaavia korkeammalle ja basso laskee oktaavia alemmas, sointi avautuu sekä ylös että alas.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Kutsu ja vastaus (melodia kutsuu, säestys vastaa)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Vastaliike (äänet avautuvat ulospäin)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonization & 5-Point Checklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Reharmonisointi ja muistilista</span>
+        <span class="k-ratio-chip">Uusi valo samoille sävelille</span>
+      </div>
+      <h4>Tunteen merkitys muuttuu, vaikka yksikään melodian sävel ei muutu</h4>
+      <p>
+        Yksi sovittamisen ilmeikkäimmistä keinoista on <strong>reharmonisointi</strong>: melodia pysyy täysin samana, mutta soinnut sen alla vaihtuvat – esimerkiksi tavallisen <code>C-duurin (I)</code> tilalle tulee lämmin <code>Fmaj7 (IVmaj7)</code>, karvaan suloinen <code>Fm6 (iv6)</code> tai täyteläinen <code>Am9 (vi9)</code>.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodia (E–D–C) pelkkien kolmisointujen päällä (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Täsmälleen sama melodia elokuvallisesti reharmonisoituna</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>5 kysymyksen muistilista omiin sovituksiin:</strong></div>
+        <div>1. <strong>Kuka on juuri nyt valokeilassa?</strong> Vain yhden aineksen pitäisi vaatia päähuomio kerrallaan.</div>
+        <div>2. <strong>Missä ovat hengityspaikat?</strong> Sijoita fillit ja vastalinjat päämelodian taukoihin.</div>
+        <div>3. <strong>Onko bassoalue puhdas?</strong> Vältä tiheitä terssejä <code>C3</code>:n alapuolella – ankkuroi basso pohjasäveliin, kvintteihin ja oktaaveihin.</div>
+        <div>4. <strong>Kuuleeko säkeistön ja kertosäkeen eron heti?</strong> Luo kontrastia rekisterin leveydellä, rytmin tiheydellä ja soitinten määrällä.</div>
+        <div>5. <strong>Mykistystesti:</strong> Mykistä yksi raita hetkeksi. Jos kappale ei jää kaipaamaan sitä, anna raidalle selvä rooli tai jätä se rohkeasti pois!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Siirry yhtyeisiin ja orkestereihin →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Siirry kadensseihin ja harmoniaan →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Siirry akustiikkaan ja yläsäveliin →</button>
+      </div>
+    </article>
+  `;
 }
 });

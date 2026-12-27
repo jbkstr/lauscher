@@ -20,7 +20,8 @@ registerArticle({
     "ur": "مِڈز، تیزی اور ہوا",
     "ar": "القلب والحدّة والهواء",
     sv: "Kropp, kant & luft",
-    el: "Σώμα, κόψη και αέρας"
+    el: "Σώμα, κόψη και αέρας",
+    fi: "Vatsa, reuna ja ilma"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "ساؤنڈ انجینئر فریکوئنسیوں کے بارے میں کیسے بات کرتے ہیں – اور پروڈکشن مشقوں کے بینڈز کا کیا مطلب ہے",
     "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
     sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna",
-    el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής"
+    el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής",
+    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "پروڈکشن اور مکس",
     "ar": "الإنتاج والمزج",
     sv: "Produktion och mixning",
-    el: "Παραγωγή και μίξη"
+    el: "Παραγωγή και μίξη",
+    fi: "Tuotanto ja miksaus"
   }),
   render: variants({
     de: () => `
@@ -1044,6 +1047,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Στην αναφορά για την παραγωγή →</button>
+        </div>
+      </div>
+    `,
+    fi: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Taajuuksien kuuleminen</span>
+        <h2>Kartta 20 hertsistä 20 kilohertsiin</h2>
+        <p class="article-lead">
+          Studiossa tuskin kukaan sanoo: ”Lisää 3 dB kohtaan 2,5 kHz, kiitos.” Sen sijaan kuulet: ”Kitara kaipaa lisää terää”, ”Miksaus on mutainen” tai ”Anna laululle vähän ilmaa”. Kuvien takana on varsin tarkkoja taajuusalueita. Kun tunnet ne, ymmärrät miksausvinkit heti – ja löydät alueet nopeammin tuotantoharjoituksissa.
+        </p>
+
+        <p>
+          Korvamme kuulevat suunnilleen 20 hertsistä 20 kilohertsiin, ja yläraja laskee iän myötä. Koska koemme sävelkorkeuden suhteina emmekä tasavälein, jokainen taajuuden kaksinkertaistus on yksi oktaavi: 63 → 125 → 250 → 500 Hz ovat korvalle yhtä suuria askelia, vaikka luvut hyppäävät yhä kauemmas.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: kerran koko taajuusalueen läpi</h4>
+          <p>Siniääni nousee oktaaveittain 63 hertsistä 12 kilohertsiin. Aivan alimpaan ja ylimpään tarvitset hyvät kuulokkeet – puhelimen kaiutin toistaa ääripäitä tuskin lainkaan. Aloita hiljaa!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Siniääni 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Taajuusalueet ja niiden lempinimet</h3>
+        <p>Jokainen painike soittaa vaaleanpunaista kohinaa, ensin sellaisenaan ja sitten voimakkaalla korostuksella kyseisellä alueella – aivan kuten EQ-harjoituksessa. Huomaa, mikä muuttuu, ja keksi sille oma sana.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Bassot: perusta ja potku</h5>
+            <p>Täällä asuvat basari, basso ja matalien soittimien perusäänet. Syvimmän basson tunnet enemmän kehossa kuin kuulet. Liikaa: kumiseva, jyrisevä. Liian vähän: ohut ja voimaton.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Alakeskialue: lämpöä tai mutaa</h5>
+            <p>Lähes jokaisella soittimella on täällä energiaa, joten alue täyttyy nopeasti. Vähän kuulostaa lämpimältä ja täyteläiseltä, liika mutaiselta tai laatikkomaiselta. Tätä aluetta miksauksissa leikataan useimmin.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Keskialue: runko ja ydin</h5>
+            <p>Kitaran, pianon ja lauluäänen keskus. Liika kuulostaa nenäiseltä, peltiseltä tai puhelimelta, liian vähän ontolta. Tässä ratkeaa, pysyykö soitin tunnistettavana.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Preesens: terää ja selkeyttä</h5>
+            <p>Tällä alueella korvamme ovat herkimmillään. Pieni korostus tuo laulun ja kitaran eteen ja selkeyttää konsonantteja. Liika muuttuu nopeasti kovaksi, hyökkääväksi ja väsyttäväksi.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Diskantti: kimallusta ja ilmaa</h5>
+            <p>Noin 6–8 kilohertsin kohdalla ovat s-äänteet ja symbaalit (liikaa: terävä ja sihisevä), sen yläpuolella kimallus ja ”ilma”, joka saa miksauksen kuulostamaan avoimelta ja arvokkaalta.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Miksi sanoja eikä lukuja?</h3>
+        <p>
+          Luvut ovat tarkkoja, sanat kuvaavat, mitä kuulet. Ja jokainen taajuusluku on oikeastaan alue: leveä EQ (kuten EQ-harjoituksen tasolla 1) vaikuttaa lähes oktaavin alueella, kirurginen EQ (taso 3) vain kapealla kaistalla. Sana kuten ”terä” tarkoittaa siis lähialuetta, ei täsmällistä pistettä.
+        </p>
+        <div class="k-song-ref">
+          <strong>Ammattilaisen niksi ”korosta ja pyyhkäise”:</strong> Äänittäjät korostavat kapeaa kaistaa voimakkaasti ja liu’uttavat sitä hitaasti taajuusalueen läpi, kunnes ongelma hyppää esiin. Juuri siitä kohdasta he leikkaavat. EQ-harjoitus kehittää tällaista kuuntelua.
+        </div>
+
+        <h3>Suojele korviasi</h3>
+        <p>
+          Taajuuksia harjoitellaan parhaiten hiljaisella voimakkuudella. Kovalla bassot ja diskantti tuntuvat voimakkaammilta kuin ovat, ja korvat väsyvät nopeasti. Säädä voimakkuus niin, että voisit vielä keskustella normaalisti, ja pidä tauko 20–30 minuutin välein.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Siirry tuotannon tietosivulle →</button>
         </div>
       </div>
     `

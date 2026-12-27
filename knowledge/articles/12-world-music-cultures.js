@@ -20,7 +20,8 @@ registerArticle({
     "ur": "دنیا کے موسیقی نظام: 12 سُر، مائیکروٹونلٹی اور ثقافت",
     "ar": "الأنظمة الموسيقية في العالم: 12 نغمة، الميكروتونالية والثقافة",
     sv: "Världens musiksystem: 12 toner, mikrotonalitet & kultur",
-    el: "Μουσικά συστήματα του κόσμου: 12 νότες, μικροτονικότητα και πολιτισμός"
+    el: "Μουσικά συστήματα του κόσμου: 12 νότες, μικροτονικότητα και πολιτισμός",
+    fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "مغربی پیانو انسانیت کی بے شمار صوتی کائناتوں میں سے صرف ایک ہے",
     "ar": "لماذا يُعدّ البيانو الغربي مجرد واحد من عوالم الإنسان الصوتية",
     sv: "Varför det västerländska pianot bara är ett av mänsklighetens klanguniversum",
-    el: "Γιατί το δυτικό πιάνο είναι μόνο ένας από τους ηχητικούς κόσμους της ανθρωπότητας"
+    el: "Γιατί το δυτικό πιάνο είναι μόνο ένας από τους ηχητικούς κόσμους της ανθρωπότητας",
+    fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "عالمی موسیقی اور صوتیات",
     "ar": "موسيقى العالم والصوتيات",
     sv: "Världsmusik & akustik",
-    el: "Μουσικές του κόσμου και ακουστική"
+    el: "Μουσικές του κόσμου και ακουστική",
+    fi: "Maailmanmusiikki ja akustiikka"
   }),
   render: articleBody(html({
     de: `
@@ -2431,6 +2434,161 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>Τι κερδίζει το αυτί σου από όλα αυτά;</strong> Κάθε παράδοση γυμνάζει μια άλλη μουσική υπερδύναμη: η δυτική αρμονία ακονίζει την ακοή για λειτουργίες συγχορδιών και μετατροπίες. Το μακάμ και το ράγκα ρυθμίζουν το <strong>μικροτονικό σου ραντάρ</strong> και την τονική ακρίβεια σε φωνή και έγχορδα. Το γκάμελαν και η αφρικανική πολυρυθμία σπάνε το άκαμπτο μέτρημα και στεριώνουν το γκρουβ σε όλο το σώμα. Κάθε φορά που εξασκείς διαστήματα στον Lauscher, ακούς <em>σχέσεις και όχι άκαμπτες ετικέτες</em>. Αυτή η περιέργεια ανοίγει κάθε μουσικό πολιτισμό της γης.
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kulttuurit, viritys ja mikrotonaalisuus</span>
+        <h2>12 sävelen ruudukko on keksintö – ei luonnonlaki</h2>
+        <p class="article-lead">
+          Jos olet kasvanut pianon, kitaran tai länsimaisen popin parissa, oktaavin 12 kiinteää puolisävelaskelta voivat tuntua kaiken musiikin luonnolliselta rakenteelta. Maailmalta löytyy kuitenkin paljon rikkaampi kuva: perinteitä, jotka jakavat oktaavin 22 tai 53 hienoon askeleeseen, taivuttavat säveliä pianon koskettimien väleihin, virittävät orkesterin soitinparit tarkoituksella huojuviksi tai kertovat tunnin mittaisia tarinoita ilman yhtäkään länsimaista sointukulkua.
+        </p>
+
+        <h3>1. Länsimainen kompromissi: miksi piano viritettiin hieman ”epävireeseen”</h3>
+        <p>
+          Fysiikassa puhtaimmat intervallit värähtelevät yksinkertaisina kokonaislukusuhteina (<em>puhdas viritys</em>): puhdas kvintti on <code>3:2</code> ( 701,96 senttiä) ja puhdas suuri terssi <code>5:4</code> (386,31 senttiä). Kun pinoat kaksitoista puhdasta kvinttiä päällekkäin, et kuitenkaan osu tarkasti seitsemää oktaavia ylemmäs – menet yli noin <strong>23,5 senttiä</strong> (<em>pythagoralainen komma</em>). Jos soittimessa on kiinteät koskettimet ja yksi sävellaji viritetään kristallinpuhtaaksi, kaukaiset sävellajit kuulostavat pahasti epävireisiltä.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Länsimainen valinta (1800-luku → nykyaika)</h5>
+            <p>Vuosisatoja käytettiin epätasaisia <em>hyvin temperoituja</em> virityksiä (kuten Bachilla, jolla jokainen sävellaji säilytti oman luonteensa). Sitten länsimaissa vakiintui <strong>12-säveltasavireisyys (12-TET)</strong>: jokainen puolisävelaskel on matemaattisesti tasan <code>100 senttiä</code>. Korva maksaa siitä pienen akustisen hinnan – jokainen suuri terssi on noin <strong>+14 senttiä</strong> liian suuri ja jokainen kvintti <strong>−2 senttiä</strong> liian pieni – ja saa vastineeksi rajattoman modulaation kaikkiin 12 sävellajiin ja mahtavan moniäänisen harmonian (<em>pystysuora</em> rakenne).</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Monien maailman perinteiden tie</h5>
+            <p>Musiikissa, jonka ytimessä on taidokas melodinen kerronta (<em>vaakasuora</em> rakenne) pitkän vertailusävelen (<em>bordunan</em>) päällä, sointuja ei tarvitse koskaan kuljettaa kaikkien 12 sävellajin läpi. Kun tasakokoisista puolisävelaskelista luovutaan, yläsävelet säilyvät soivan puhtaina, länsimaisten sävelten väliin avautuu ilmeikkäitä mikrosävyjä ja syntyy laajoja sävelmaailmoja (<em>maqamat</em>, <em>ragat</em>, <em>dastgāh</em>).</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntelulaboratorio: luonnonpuhdas kolmisointu ja länsimainen tasavireinen piano</h4>
+          <p>Kuuntele ensin akustisesti puhdas duurikolmisointu (<code>4:5:6</code> – kvintti <code>3:2</code>, suuri terssi <code>5:4</code>) ja heti perään sama C-duurisointu tasavireisenä (12-TET). Huomaa tasavireisen suuren terssin hieno väreily!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Puhdas kolmisointu (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Tasavireinen 12-TET</button>
+          </div>
+        </div>
+
+        <h3>2. Mitä ”mikrotonaalisuus” oikeastaan tarkoittaa? (sentit ja kommat)</h3>
+        <p>
+          Jotta sävelkorkeutta voidaan mitata länsimaisen koskettimiston ulkopuolella, akustiikassa oktaavi jaetaan täsmälleen <strong>1 200 senttiin</strong>. Pianon jokainen puolisävelaskel on <code>100 senttiä</code> – mutta näiden merkkien välissä on valtava ilmaisun maailma:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>Mitä ihmiskorva erottaa</strong> Keskialueella harjaantunut kuulija huomaa luotettavasti jo <strong>3–6 sentin</strong> eron – etenkin pitkän bordunan päällä, hienon huojunnan tai värin muutoksen ansiosta.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Neljäsosasävelaskeleet ja neutraalit askeleet</strong> Todellinen <strong>neljäsosasävelaskel</strong> on <code>50 senttiä</code>, ja neutraali <strong>kolmen neljäsosan askel</strong> on <code>150 senttiä</code>. Niistä syntyy melodioita, jotka eivät kuulosta duurin kirkkailta eivätkä mollin surullisilta vaan syvästi tasapainoisilta.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Komma ( 22–24 senttiä)</strong> Turkkilaisen makamin teoriassa kokosävelaskel jaetaan <strong>9 Holderin kommaan</strong> (kukin  22,6 senttiä) – siitä syntyy erittäin hieno <strong>53 sävelen ruudukko oktaavia kohti</strong>!
+          </div>
+          <div class="physics-fact-item">
+            <strong>Sävel liikkeenä, ei pisteenä</strong> Suuressa osassa maailmaa sävel ei ole paikallaan pysyvä koskettimen painallus, vaan elävä ele: liukuja, vibratoa ja vetoa sävelkeskuksen ympärillä.
+          </div>
+        </div>
+
+        <h3>3. Arabialaiset, persialaiset ja turkkilaiset perinteet: maqam, makam ja dastgāh</h3>
+        <p>
+          Marokosta Kairon, Bagdadin ja Teheranin kautta Istanbuliin klassinen taidemusiikki ei elä sointukuluista, vaan syvästi ilmeikkäistä melodisista poluista: <strong>maqamat</strong> (arabialainen), <strong>makamlar</strong> (turkkilainen) ja <strong>dastgāh-hā</strong> (persialainen, jossa on mikrotonaalisia merkkejä kuten <em>koron</em> ja <em>sori</em>). Seitsemän sävelen asteikko ei ole valmista raaka-ainetta, vaan muusikot säveltävät 3–5 sävelen rakennuspaloilla, joiden nimi on <strong>jins</strong> (mon. <em>ajnas</em>). Maqam määrää yhtä aikaa virityksen vivahteet, melodian suosiman kulun (<em>sayr</em> – missä fraasi alkaa, kääntyy ja purkautuu) ja tunteen luonteen.
+        </p>
+        <p>
+          Sen tunnetuin sointi on <strong>neutraali intervalli</strong> – etenkin <em>neutraali terssi</em>, noin <strong>350 senttiä</strong> (300 sentin pienen terssin ja 400 sentin suuren terssin puolivälissä!). Länsimaisessa pianossa tätä säveltä ei ole; nauhattomalla <em>udilla</em> tai <em>ney</em>-huilulla se säteilee valoisaa, haikeaa lämpöä, joka on ollut ohjelmiston ytimessä vuosisatoja.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Mikrotonaalinen laboratorio: kolme terssiä rinnakkain (maqam Rast ja Bayati)</h4>
+          <p>Vertaa saman perussävelen päällä länsimaista suurta terssiä (<code>400 ct</code>), arabialaista neutraalia terssiä (<code>350 ct</code>) ja länsimaista pientä terssiä (<code>300 ct</code>) – ja tutustu sitten <strong>maqam Rastiin</strong> (neutraali 3. ja 7. aste) ja <strong>maqam Bayatin</strong> tunnusomaiseen neljäsosasävelaskeleen käänteeseen:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Suuri, neutraali ja pieni terssi</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 ja 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (150 ct:n käänne)</button>
+          </div>
+        </div>
+
+        <h3>4. Etelä-Aasia (Pakistan ja Intia): raga, 22 shrutia, tanpura ja tala</h3>
+        <p>
+          Pohjois-Intian ja Pakistanin klassisissa perinteissä – <em>khyal</em>-laulusta hengelliseen <em>qawwaliin</em>, sitariin, sarangiin ja bansuriin – koko musiikki lepää yhden katkeamattoman, yläsävelistä rikkaan vertailuäänen päällä: se on <strong>tanpuran</strong> hohtava borduna (yleensä perussävel <code>Sa</code> ja kvintti <code>Pa</code>). Koska harmonia ei koskaan hyppää pohjasävelestä toiseen, tasavireisen virityksen kompromisseja ei tarvita.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22 shrutia (mikrotonaaliset kiintopisteet):</strong> <em>Ragassa</em> on 5, 6 tai 7 pääsäveltä (<em>svara</em>), mutta intonaatio ammentaa oktaavin <strong>22 hienosta mikrotonaalisesta paikasta (shruti)</strong>. Esimerkiksi Raga Bhairavin hyvin matala <code>Ati-Komal Re</code> on noin 90 senttiä perussävelen <code>Sa</code> yläpuolella – hieman lähempänä kuin pianon pieni sekunti (100 senttiä) – ja siitä syntyy ragan juhlava, aamuhämärän vakavuus.</li>
+          <li><strong>Sävelten välinen elävä tila (meend, andolan ja gamak):</strong> Sitarilla tai laulettuna jäykkä, koristelematon sävel tuntuu usein paljaalta. Todellinen taito asuu <em>meendissä</em> (saumattomat liu’ut sävelestä toiseen), <em>andolanissa</em> (hidas, meditatiivinen keinunta mikrosävelen ympärillä) ja <em>gamakissa</em> (voimakkaat koristekaaret). Musiikki elää sävelten välisissä silloissa yhtä paljon kuin itse sävelissä.</li>
+          <li><strong>Raga ja vuorokaudenaika:</strong> Raga on kokonainen melodinen persoona: sillä on omat sääntönsä nousulle (<em>aroha</em>) ja laskulle (<em>avaroha</em>), tärkein leposävel (<em>vadi</em>) ja jopa oma vuorokaudenaikansa (aamuragat kuten <em>Bhairav</em>, keskiyön ragat kuten <em>Darbari Kanada</em>).</li>
+          <li><strong>Tala (kiertävä aika):</strong> Rytmi ei marssi tahtiviivoja pitkin, vaan kiertää <em>tablalla</em> suljettuina jaksoina – esimerkiksi 16 iskua (<em>teental</em>), 10 iskua (<em>jhaptal</em>) tai 7 iskua (<em>rupak</em>) – ja palaa aina kotiin ykköselle, magneettiselle <strong>samille</strong>.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntelulaboratorio: Raga Bhairav tanpuran bordunan päällä (Sa–Pa)</h4>
+          <p>Kuuntele tarkasti erityisen matalaa toista astetta (<code>Ati-Komal Re</code>) ja alennettua kuudetta astetta (<code>Komal Dha</code>), kun linja laskeutuu takaisin <code>Sa</code>:han:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (tanpura + 22 shrutin intonaatio)</button>
+          </div>
+        </div>
+
+        <h3>5. Indonesia (Jaava ja Bali): gamelan, sléndro, pélog ja meren aallot</h3>
+        <p>
+          Harva perinne haastaa länsimaisia oletuksia yhtä rohkeasti kuin Jaavan ja Balin pronssiset <strong>gamelan</strong>-orkesterit. Yhteistä viritystaajuutta kuten <code>A = 440 Hz</code> ei ole: <strong>jokaisella merkittävällä gamelan-orkesterilla on oma, tarkoin varjeltu virityksensä!</strong> Kaksi eri orkesteria ei yleensä voi edes soittaa yhdessä – jokainen vaalii omaa elävää sointiaan.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Sléndro: viisi lähes yhtä suurta askelta</h5>
+            <p>Jakaa oktaavin ei 12 osaan, vaan noin <strong>5 suureen askeleeseen</strong>, joista kukin on keskimäärin noin <code>240 senttiä</code>. Ihanteellisessa sléndro-asteikossa ei ole tavallista länsimaista suurta terssiä eikä puhdasta kvinttiä tai kvarttia – se opettaa korvan päästämään irti länsimaisista kolmisointutottumuksista.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pélog ja ombak (väreilevä ”aalto”)</h5>
+            <p><strong>Pélogissa</strong> on 7 epätasaisin välein olevaa säveltä (pieniä askeleita ja suuria hyppyjä), joista valitaan viisisävelisiä moodeja. Balilaisessa gamelanissa pronssiset metallofonit viritetään pareittain: <em>pengumbang</em> (hieman matalampi) ja sen kaksonen <em>pengisep</em> ( <strong>5–8 Hz korkeampi</strong>). Yhdessä soitettuina niistä syntyy <strong>ombak</strong> (”meren aalto”) – tarkoituksellinen akustinen sykintä, jossa pientä vire-eroa arvostetaan yhteissoinnin sieluna.</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko ( 240 ct, tasavälinen)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta ( 7 Hz)</button>
+        </div>
+
+        <h3>6. Saharan eteläpuolinen Afrikka ja Itä-Aasia: polyrytmi, blue notet ja hiljaisuuden taito</h3>
+        <ul class="article-steps-list">
+          <li><strong>Saharan eteläpuolinen Afrikka – lomittuvia jaksoja ja aikalinjoja:</strong> Siinä missä eurooppalaiset sinfoniat kutovat pystysuoria sointuja, Länsi- ja Keski-Afrikan perinteiset yhtyeet rakentavat hengästyttäviä rytmien verkkoja. Soittajat lomittavat erilaisia sykkeitä yhtä aikaa (<strong>3 vastaan 4</strong> tai <strong>3 vastaan 2</strong> – aito <em>polyrytmi</em>), ja ankkurina on epäsymmetrinen rautakellon kuvio eli <strong>aikalinja (bell timeline)</strong> (kuten klassinen 12/8-kuvio <code>x . x . x x . x . x . x</code>). Mikään ääni ei hallitse yksin, vaan elävä groove syntyy yhteisestä lomittumisesta sekä <em>kutsusta ja vastauksesta</em>.</li>
+          <li><strong>Miten Länsi-Afrikka muutti bluesin, jazzin ja popin (blue notet!):</strong> Kun orjuutetut afrikkalaiset muusikot kohtasivat Pohjois-Amerikassa länsimaisia kitaroita, pianoja ja vaskisoittimia, heidän laulunsa liukuvasti madalletut terssit, kvintit ja septimit eivät mahtuneet tasavireisten nauhojen ja koskettimien jäykkään ruudukkoon. Tästä kulttuurien kohtaamisesta syntyivät mikrotonaaliset <strong>blue notet</strong> – ilmaisun syke nykyisen bluesin, gospelin, jazzin, soulin ja rockin takana.</li>
+          <li><strong>Itä-Aasia – sointiväri, sormien vivahteet ja ”ma”:</strong> Kiinan klassinen musiikki (<em>guqin</em>-sitra, jossa on yli 100 kosketus- ja liukutekniikkaa) ja Japanin musiikki (<em>shakuhachi</em>-bambuhuilu) rakentuvat usein pentatonisille kiintopisteille. Valtava määrä vivahteita syntyy sävelten taivutuksista, hengityksen äänistä ja <strong>man (間)</strong> estetiikasta – sävelten <em>välisestä</em> latautuneesta hiljaisuudesta, jolla on yhtä paljon ilmaisuvoimaa kuin itse äänellä.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8-aikalinja + polyrytmi 4 vastaan 3</button>
+        </div>
+
+        <h3>7. Neljä akselia kulttuurien välillä – ja mitä korvasi niistä saa</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. Sävelvarasto ja viritys</strong>
+              <span>Länsi: 12 kiinteää 100 sentin askelta (12-TET). Maailma: 5-sävelinen sléndro ( 240 ct), 22 shrutia, 53 komman makam tai laulun liikkuvat sävelkeskukset.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. Pystysuora vai vaakasuora rakenne</strong>
+              <span>Länsimainen harmonia liikkuu pinottuina sointuina. Maqam ja raga kutovat hienoja mikrotonaalisia linjoja katkeamattoman kiintosävelen päälle.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. Sointi-ihanne</strong>
+              <span>Puhdas harmoninen sulautuminen – tai Balin <em>ombakin</em> väreilevä huojunta, sitarin surisevan tallan (<em>jawari</em>) yläsävelet tai bambuhuilun hengittävä sointi.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. Musiikillisen ajan taju</strong>
+              <span>Suoraan eteenevät 3/4- ja 4/4-tahdit – tai kiertävät <em>tala</em>-jaksot, epäsymmetriset 12/8-aikalinjat tai avara, mietiskelevä hiljaisuus (<em>ma</em>).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>Mitä korvasi saa tästä?</strong> Jokainen perinne harjoittaa omaa musiikillista supervoimaansa: länsimainen harmonia terävöittää sointujen tehtävien ja modulaation kuulemista; maqam ja raga herkistävät <strong>mikrotonaalisen tutkasi</strong> sekä laulun ja jousisoittimien intonaation; gamelan ja afrikkalainen polyrytmi irrottavat jäykästä tahtien laskemisesta ja ankkuroivat grooven koko kehoon. Aina kun harjoittelet intervalleja Lauscherissa, kuuntelet <em>suhteita etkä jäykkiä nimiä</em> – ja juuri tämä uteliaisuus avaa jokaisen musiikkikulttuurin maailmassa.
         </div>
       </div>
     `

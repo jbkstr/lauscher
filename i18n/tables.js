@@ -19,7 +19,8 @@ registerColocatedTables({
       tr: { label: "Kendi kendine öğrenen", hint: "Kendi başıma çalışıyorum" },
       ar: { label: "متعلّم ذاتي", hint: "أتدرّب بمفردي" },
       sv: { label: "Självlärd", hint: "Jag övar på egen hand" },
-      el: { label: "Μόνος ή μόνη", hint: "Εξασκούμαι χωρίς δάσκαλο" }
+      el: { label: "Μόνος ή μόνη", hint: "Εξασκούμαι χωρίς δάσκαλο" },
+      fi: { label: "Itseoppija", hint: "Harjoittelen omin päin" }
     },
     "student": {
       en: { label: "Student", hint: "I take lessons or study music" },
@@ -35,7 +36,8 @@ registerColocatedTables({
       tr: { label: "Öğrenci", hint: "Ders alıyorum veya müzik okuyorum" },
       ar: { label: "طالب", hint: "أتلقى دروسًا أو أدرس الموسيقى" },
       sv: { label: "Elev / student", hint: "Jag tar lektioner eller studerar musik" },
-      el: { label: "Μαθητής ή μαθήτρια", hint: "Κάνω μαθήματα ή σπουδάζω μουσική" }
+      el: { label: "Μαθητής ή μαθήτρια", hint: "Κάνω μαθήματα ή σπουδάζω μουσική" },
+      fi: { label: "Oppilas", hint: "Käyn soittotunneilla tai opiskelen musiikkia" }
     },
     "teacher": {
       en: { label: "Teacher", hint: "I teach and assign exercises" },
@@ -51,7 +53,8 @@ registerColocatedTables({
       tr: { label: "Öğretmen", hint: "Ders veriyorum ve ödev paylaşıyorum" },
       ar: { label: "معلّم", hint: "أُدرّس وأشارك الواجبات" },
       sv: { label: "Lärare", hint: "Jag undervisar och ger övningar" },
-      el: { label: "Διδασκαλία", hint: "Διδάσκω και αναθέτω ασκήσεις" }
+      el: { label: "Διδασκαλία", hint: "Διδάσκω και αναθέτω ασκήσεις" },
+      fi: { label: "Opettaja", hint: "Opetan ja annan tehtäviä" }
     },
     "parent": {
       en: { label: "Parent / Family", hint: "I support a child’s practice" },
@@ -67,7 +70,8 @@ registerColocatedTables({
       tr: { label: "Veli / Aile", hint: "Çocuğumun çalışmasına eşlik ediyorum" },
       ar: { label: "وليّ أمر / عائلة", hint: "أرافق طفلي أثناء التدريب" },
       sv: { label: "Förälder / familj", hint: "Jag stöttar ett barn som övar" },
-      el: { label: "Γονείς / Οικογένεια", hint: "Στηρίζω ένα παιδί στην εξάσκηση" }
+      el: { label: "Γονείς / Οικογένεια", hint: "Στηρίζω ένα παιδί στην εξάσκηση" },
+      fi: { label: "Vanhempi / perhe", hint: "Tuen lapsen harjoittelua" }
     },
     "ensemble": {
       en: { label: "Band / Choir", hint: "I make music together with others" },
@@ -83,7 +87,8 @@ registerColocatedTables({
       tr: { label: "Grup / Koro", hint: "Başkalarıyla birlikte müzik yapıyorum" },
       ar: { label: "فرقة / جوقة", hint: "أعزف أو أغنّي مع الآخرين" },
       sv: { label: "Band / kör", hint: "Jag musicerar tillsammans med andra" },
-      el: { label: "Μπάντα / Χορωδία", hint: "Κάνω μουσική μαζί με άλλους" }
+      el: { label: "Μπάντα / Χορωδία", hint: "Κάνω μουσική μαζί με άλλους" },
+      fi: { label: "Bändi / kuoro", hint: "Musisoin yhdessä muiden kanssa" }
     }
   },
   profileInstruments: {
@@ -101,7 +106,8 @@ registerColocatedTables({
       tr: "Piyano",
       ar: "البيانو",
       sv: "Piano",
-      el: "Πιάνο"
+      el: "Πιάνο",
+      fi: "Piano"
     },
     "Gitarre": {
       en: "Guitar",
@@ -117,7 +123,8 @@ registerColocatedTables({
       tr: "Gitar",
       ar: "الجيتار",
       sv: "Gitarr",
-      el: "Κιθάρα"
+      el: "Κιθάρα",
+      fi: "Kitara"
     },
     "Gesang": {
       en: "Vocals",
@@ -133,7 +140,8 @@ registerColocatedTables({
       tr: "Vokal / Şan",
       ar: "الغناء",
       sv: "Sång",
-      el: "Φωνή"
+      el: "Φωνή",
+      fi: "Laulu"
     },
     "Bass": {
       en: "Bass",
@@ -149,7 +157,8 @@ registerColocatedTables({
       tr: "Bas",
       ar: "الباص",
       sv: "Bas",
-      el: "Μπάσο"
+      el: "Μπάσο",
+      fi: "Basso"
     },
     "Percussion": {
       en: "Percussion",
@@ -165,7 +174,8 @@ registerColocatedTables({
       tr: "Perküsyon / Davul",
       ar: "الإيقاع",
       sv: "Slagverk",
-      el: "Κρουστά"
+      el: "Κρουστά",
+      fi: "Lyömäsoittimet"
     },
     "Streicher": {
       en: "Strings",
@@ -181,7 +191,8 @@ registerColocatedTables({
       tr: "Yaylılar",
       ar: "الوتريات",
       sv: "Stråkar",
-      el: "Έγχορδα"
+      el: "Έγχορδα",
+      fi: "Jouset"
     },
     "Bläser": {
       en: "Horns & Winds",
@@ -197,7 +208,8 @@ registerColocatedTables({
       tr: "Üflemeliler",
       ar: "الآلات النفخية",
       sv: "Blåsinstrument",
-      el: "Πνευστά"
+      el: "Πνευστά",
+      fi: "Puhaltimet"
     },
     "Produktion": {
       en: "Production",
@@ -213,7 +225,8 @@ registerColocatedTables({
       tr: "Prodüksiyon",
       ar: "الإنتاج الصوتي",
       sv: "Produktion",
-      el: "Παραγωγή"
+      el: "Παραγωγή",
+      fi: "Tuotanto"
     }
   },
   profileFocus: {
@@ -231,7 +244,8 @@ registerColocatedTables({
       tr: { label: "Çok Yönlü", hint: "Tüm becerilerde dengeli karışım" },
       ar: { label: "شامل", hint: "مزيج متوازن لجميع المهارات" },
       sv: { label: "Allround", hint: "Balanserad mix av alla områden" },
-      el: { label: "Απ’ όλα", hint: "Ισορροπημένο μιξ από όλες τις δεξιότητες" }
+      el: { label: "Απ’ όλα", hint: "Ισορροπημένο μιξ από όλες τις δεξιότητες" },
+      fi: { label: "Monipuolinen", hint: "Tasapainoinen sekoitus kaikkia taitoja" }
     },
     "harmony": {
       en: { label: "Chords & Harmony", hint: "Sharpen cadences & chord colors" },
@@ -247,7 +261,8 @@ registerColocatedTables({
       tr: { label: "Akor ve Armoni", hint: "Kadansları ve akor renklerini keskinleştir" },
       ar: { label: "التآلفات والهارموني", hint: "صقل القفلات الموسيقية وألوان التآلفات" },
       sv: { label: "Ackord och harmoni", hint: "Skärp kadenser och ackordfärger" },
-      el: { label: "Συγχορδίες και αρμονία", hint: "Πτώσεις και χρώματα συγχορδιών" }
+      el: { label: "Συγχορδίες και αρμονία", hint: "Πτώσεις και χρώματα συγχορδιών" },
+      fi: { label: "Soinnut ja harmonia", hint: "Terävöitä korvaasi kadensseille ja sointuväreille" }
     },
     "melody": {
       en: { label: "Melody & Solfège", hint: "Practice scale degrees & melodic lines" },
@@ -263,7 +278,8 @@ registerColocatedTables({
       tr: { label: "Melodi ve Solfej", hint: "Gam derecelerini ve ezgi hatlarını çalış" },
       ar: { label: "اللحن والصولفيج", hint: "التدرّب على درجات السلم والخطوط اللحنية" },
       sv: { label: "Melodi och solfège", hint: "Öva skalsteg och melodilinjer" },
-      el: { label: "Μελωδία και σολφέζ", hint: "Βαθμίδες της κλίμακας και μελωδικές γραμμές" }
+      el: { label: "Μελωδία και σολφέζ", hint: "Βαθμίδες της κλίμακας και μελωδικές γραμμές" },
+      fi: { label: "Melodia ja solmisaatio", hint: "Harjoittele asteikon asteita ja melodialinjoja" }
     },
     "rhythm": {
       en: { label: "Rhythm & Groove", hint: "Meter, tapping & micro-timing" },
@@ -279,7 +295,8 @@ registerColocatedTables({
       tr: { label: "Ritim ve Groove", hint: "Ölçü birimi, tempo tutma ve mikro zamanlama" },
       ar: { label: "الإيقاع والجروف", hint: "الوزن الإيقاعي، النقر والتوقيت الدقيق" },
       sv: { label: "Rytm och groove", hint: "Taktart, tryckrytm och mikrotiming" },
-      el: { label: "Ρυθμός και γκρουβ", hint: "Μέτρο, χτύπημα και micro-timing" }
+      el: { label: "Ρυθμός και γκρουβ", hint: "Μέτρο, χτύπημα και micro-timing" },
+      fi: { label: "Rytmi ja groove", hint: "Tahtilajit, taputus ja mikroajoitus" }
     },
     "notation": {
       en: { label: "Notation & Reading", hint: "Treble, Bass, Alto clefs & ledger lines" },
@@ -295,7 +312,8 @@ registerColocatedTables({
       tr: { label: "Nota ve Okuma", hint: "Sol, Fa, Alto anahtarları ve ek çizgiler" },
       ar: { label: "التدوين وقراءة النوتة", hint: "مفتاح صول وفا وألتو والخطوط الإضافية" },
       sv: { label: "Notation och läsning", hint: "G-, bas- och altklav samt hjälplinjer" },
-      el: { label: "Σημειογραφία και ανάγνωση", hint: "Κλειδί του σολ, του φα, του ντο και βοηθητικές γραμμές" }
+      el: { label: "Σημειογραφία και ανάγνωση", hint: "Κλειδί του σολ, του φα, του ντο και βοηθητικές γραμμές" },
+      fi: { label: "Nuotit ja nuotinluku", hint: "G-, F- ja alttoavain sekä apuviivat" }
     },
     "production": {
       en: { label: "Production & Mixing", hint: "Frequencies & EQ in pink noise" },
@@ -311,7 +329,8 @@ registerColocatedTables({
       tr: { label: "Prodüksiyon ve Miks", hint: "Frekanslar ve pembe gürültüde EQ" },
       ar: { label: "الإنتاج والمكساج", hint: "الترددات وموازن الصوت EQ في الضوضاء الوردية" },
       sv: { label: "Produktion och mixning", hint: "Frekvenser och EQ i rosa brus" },
-      el: { label: "Παραγωγή και μίξη", hint: "Συχνότητες και EQ σε ροζ θόρυβο" }
+      el: { label: "Παραγωγή και μίξη", hint: "Συχνότητες και EQ σε ροζ θόρυβο" },
+      fi: { label: "Tuotanto ja miksaus", hint: "Taajuudet ja EQ vaaleanpunaisessa kohinassa" }
     },
     "modes": {
       en: { label: "Scales & Modes", hint: "Church modes & characteristic notes" },
@@ -327,7 +346,8 @@ registerColocatedTables({
       tr: { label: "Gamlar ve Modlar", hint: "Kilise modları ve karakteristik sesler" },
       ar: { label: "السلالم والأنماط", hint: "الأنماط الكنسية والنغمات المميّزة" },
       sv: { label: "Skalor och modus", hint: "Kyrkotonarter och karaktärstoner" },
-      el: { label: "Κλίμακες και τρόποι", hint: "Εκκλησιαστικοί τρόποι και χαρακτηριστικές νότες" }
+      el: { label: "Κλίμακες και τρόποι", hint: "Εκκλησιαστικοί τρόποι και χαρακτηριστικές νότες" },
+      fi: { label: "Asteikot ja moodit", hint: "Kirkkosävellajit ja tunnussävelet" }
     }
   },
   mixModes: {
@@ -345,7 +365,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • ڈکٹیشن",
       ar: "تابلاتشر • إملاء",
       sv: "Tabulatur • Tabbdiktat",
-      el: "Ταμπλατούρα • Υπαγόρευση σε ταμπλατούρα"
+      el: "Ταμπλατούρα • Υπαγόρευση σε ταμπλατούρα",
+      fi: "Tabulatuuri • Tabulatuuridiktaatti"
     },
     "tab-place": {
       en: "Tablature • Find the frets",
@@ -361,7 +382,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • انگلیاں رکھنا",
       ar: "تابلاتشر • وضع الأصابع",
       sv: "Tabulatur • Sätt greppen",
-      el: "Ταμπλατούρα • Βρες τα τάστα"
+      el: "Ταμπλατούρα • Βρες τα τάστα",
+      fi: "Tabulatuuri • Etsi otteet"
     },
     "tab-chords": {
       en: "Tablature • Chords in tabs",
@@ -377,7 +399,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • ٹیب میں کورڈز",
       ar: "تابلاتشر • التآلفات في التابلاتشر",
       sv: "Tabulatur • Ackord i tabbar",
-      el: "Ταμπλατούρα • Συγχορδίες σε ταμπλατούρα"
+      el: "Ταμπλατούρα • Συγχορδίες σε ταμπλατούρα",
+      fi: "Tabulatuuri • Soinnut tabulatuurina"
     },
     "tab-symbols": {
       en: "Tablature • Playing Symbols",
@@ -393,7 +416,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • بجانے کی علامتیں",
       ar: "تابلاتشر • علامات العزف",
       sv: "Tabulatur • Speltecken",
-      el: "Ταμπλατούρα • Σύμβολα παιξίματος"
+      el: "Ταμπλατούρα • Σύμβολα παιξίματος",
+      fi: "Tabulatuuri • Soittomerkit"
     },
     "tab-ear": {
       en: "Tablature • Tab by ear",
@@ -409,7 +433,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • سُن کر ٹیب",
       ar: "تابلاتشر • التابلاتشر بالسمع",
       sv: "Tabulatur • Tabb på gehör",
-      el: "Ταμπλατούρα • Ταμπλατούρα με το αυτί"
+      el: "Ταμπλατούρα • Ταμπλατούρα με το αυτί",
+      fi: "Tabulatuuri • Tabulatuuri korvakuulolta"
     },
     "tab-read": {
       en: "Tablature • Reading tabs",
@@ -425,7 +450,8 @@ registerColocatedTables({
       ur: "ٹیبلیچر • ٹیب پڑھنا",
       ar: "تابلاتشر • قراءة التابلاتشر",
       sv: "Tabulatur • Läsa tabbar",
-      el: "Ταμπλατούρα • Ανάγνωση ταμπλατούρας"
+      el: "Ταμπλατούρα • Ανάγνωση ταμπλατούρας",
+      fi: "Tabulatuuri • Tabulatuurin luku"
     },
     "jazz-voicings": {
       en: "Jazz voicings",
@@ -441,7 +467,8 @@ registerColocatedTables({
       ur: "جاز وائسنگز",
       ar: "توزيعات الجاز",
       sv: "Jazzvoicings",
-      el: "Voicings της τζαζ"
+      el: "Voicings της τζαζ",
+      fi: "Jazzhajotukset"
     },
     "jazz-progressions": {
       en: "Jazz progressions",
@@ -457,7 +484,8 @@ registerColocatedTables({
       ur: "جاز پروگریشنز",
       ar: "تتابعات الجاز",
       sv: "Jazzkadenser",
-      el: "Διαδοχές της τζαζ"
+      el: "Διαδοχές της τζαζ",
+      fi: "Jazzin sointukulut"
     },
     "aural-pulse": {
       en: "Pulse and echo",
@@ -473,7 +501,8 @@ registerColocatedTables({
       tr: "Nabız ve yankı",
       ar: "النبض والصدى",
       sv: "Puls och eko",
-      el: "Παλμός και ηχώ"
+      el: "Παλμός και ηχώ",
+      fi: "Syke ja kaiku"
     },
     "aural-features": {
       en: "Two listening questions",
@@ -489,7 +518,8 @@ registerColocatedTables({
       tr: "İki dinleme sorusu",
       ar: "سؤالان عن المسموع",
       sv: "Två lyssningsfrågor",
-      el: "Δύο ερωτήσεις ακρόασης"
+      el: "Δύο ερωτήσεις ακρόασης",
+      fi: "Kaksi kuuntelukysymystä"
     },
     "aural-cadence": {
       en: "Endings and chords",
@@ -505,7 +535,8 @@ registerColocatedTables({
       tr: "Kadanslar ve akorlar",
       ar: "القفلات والتآلفات",
       sv: "Slut och ackord",
-      el: "Καταλήξεις και συγχορδίες"
+      el: "Καταλήξεις και συγχορδίες",
+      fi: "Lopukkeet ja soinnut"
     },
     "jazz-phrases": {
       en: "Jazz phrases",
@@ -521,7 +552,8 @@ registerColocatedTables({
       ur: "جاز فقرے",
       ar: "عبارات الجاز",
       sv: "Jazzfraser",
-      el: "Φράσεις της τζαζ"
+      el: "Φράσεις της τζαζ",
+      fi: "Jazzfraasit"
     },
     "modulation": {
       en: "Identify the modulation",
@@ -537,11 +569,12 @@ registerColocatedTables({
       ur: "سُر کی تبدیلی پہچانیں",
       ar: "تعرّف على الانتقال المقامي",
       sv: "Känn igen modulation",
-      el: "Αναγνώριση μετατροπίας"
+      el: "Αναγνώριση μετατροπίας",
+      fi: "Tunnista modulaatio"
     },
-    "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", nl: "Ontdek de verandering", da: "Find ændringen", no: "Finn endringen", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير", sv: "Hitta ändringen", el: "Βρες την αλλαγή" },
-    "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", nl: "Muzikale kenmerken", da: "Musikalske træk", no: "Musikalske trekk", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية", sv: "Musikaliska drag", el: "Μουσικά χαρακτηριστικά" },
-    "voice-listening": { en: "Hear voices", fr: "Repérer une voix", es: "Escuchar voces", it: "Riconosci le voci", nl: "Stemmen horen", da: "Hør stemmerne", no: "Hør stemmene", pl: "Wyłap głos", tr: "Sesleri ayırt et", uk: "Вирізняй голоси", ur: "آوازیں پہچانیں", ar: "تمييز الأصوات", sv: "Höra stämmor", el: "Άκου τις φωνές" },
+    "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", nl: "Ontdek de verandering", da: "Find ændringen", no: "Finn endringen", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير", sv: "Hitta ändringen", el: "Βρες την αλλαγή", fi: "Huomaa muutos" },
+    "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", nl: "Muzikale kenmerken", da: "Musikalske træk", no: "Musikalske trekk", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية", sv: "Musikaliska drag", el: "Μουσικά χαρακτηριστικά", fi: "Musiikin piirteet" },
+    "voice-listening": { en: "Hear voices", fr: "Repérer une voix", es: "Escuchar voces", it: "Riconosci le voci", nl: "Stemmen horen", da: "Hør stemmerne", no: "Hør stemmene", pl: "Wyłap głos", tr: "Sesleri ayırt et", uk: "Вирізняй голоси", ur: "آوازیں پہچانیں", ar: "تمييز الأصوات", sv: "Höra stämmor", el: "Άκου τις φωνές", fi: "Kuule stemmat" },
 
     "cadence": {
       en: "Cadences",
@@ -557,7 +590,8 @@ registerColocatedTables({
       tr: "Kadanslar",
       ar: "القفلات الموسيقية",
       sv: "Kadenser",
-      el: "Πτώσεις"
+      el: "Πτώσεις",
+      fi: "Kadenssit"
     },
     "cadence-minor": {
       en: "Cadences (Minor)",
@@ -573,7 +607,8 @@ registerColocatedTables({
       tr: "Kadanslar (Minör)",
       ar: "القفلات الموسيقية (الصغير)",
       sv: "Kadenser (moll)",
-      el: "Πτώσεις (ελάσσονα)"
+      el: "Πτώσεις (ελάσσονα)",
+      fi: "Kadenssit (molli)"
     },
     "cadence-endings": {
       en: "Cadence Endings",
@@ -589,7 +624,8 @@ registerColocatedTables({
       tr: "Kadans türleri",
       ar: "أنواع القفلات",
       sv: "Slutfall",
-      el: "Είδη πτώσεων"
+      el: "Είδη πτώσεων",
+      fi: "Lopukkeet"
     },
     "cadence-endings-minor": {
       en: "Cadence Endings (Minor)",
@@ -605,7 +641,8 @@ registerColocatedTables({
       tr: "Kadans türleri (minör)",
       ar: "أنواع القفلات (الصغير)",
       sv: "Slutfall (moll)",
-      el: "Είδη πτώσεων (ελάσσονα)"
+      el: "Είδη πτώσεων (ελάσσονα)",
+      fi: "Lopukkeet (molli)"
     },
     "cadence-dictation": {
       en: "Chord Progression Dictation",
@@ -621,7 +658,8 @@ registerColocatedTables({
       tr: "Akor Dizisi Diktesi",
       ar: "إملاء تتابعات الكوردات",
       sv: "Ackordföljdsdiktat",
-      el: "Υπαγόρευση συγχορδιών"
+      el: "Υπαγόρευση συγχορδιών",
+      fi: "Sointudiktaatti"
     },
     "interval-melodic": {
       en: "Intervals (Ascending)",
@@ -637,7 +675,8 @@ registerColocatedTables({
       tr: "Aralıklar (Çıkıcı)",
       ar: "المسافات (صاعدة)",
       sv: "Intervall (uppåt)",
-      el: "Διαστήματα (ανιόντα)"
+      el: "Διαστήματα (ανιόντα)",
+      fi: "Intervallit (nouseva)"
     },
     "interval-melodic-down": {
       en: "Intervals (Descending)",
@@ -653,7 +692,8 @@ registerColocatedTables({
       tr: "Aralıklar (İnici)",
       ar: "المسافات (هابطة)",
       sv: "Intervall (nedåt)",
-      el: "Διαστήματα (κατιόντα)"
+      el: "Διαστήματα (κατιόντα)",
+      fi: "Intervallit (laskeva)"
     },
     "interval-harmonic": {
       en: "Intervals (Harmonic)",
@@ -669,7 +709,8 @@ registerColocatedTables({
       tr: "Aralıklar (Armonik)",
       ar: "المسافات (هارمونية)",
       sv: "Intervall (harmoniskt)",
-      el: "Διαστήματα (αρμονικά)"
+      el: "Διαστήματα (αρμονικά)",
+      fi: "Intervallit (harmoninen)"
     },
     "interval-drone": {
       en: "Intervals (Root Pad)",
@@ -685,7 +726,8 @@ registerColocatedTables({
       tr: "Aralıklar (Kök Ses Pedi)",
       ar: "المسافات (فوق نغمة قرار)",
       sv: "Intervall (grundtonsmatta)",
-      el: "Διαστήματα (χαλί θεμέλιου)"
+      el: "Διαστήματα (χαλί θεμέλιου)",
+      fi: "Intervallit (perussävelmatto)"
     },
     "chord-arp-up": {
       en: "Chords (Arpeggio ↗)",
@@ -701,7 +743,8 @@ registerColocatedTables({
       tr: "Akorlar (Arpej ↗)",
       ar: "التآلفات (أربيجيو ↗)",
       sv: "Ackord (arpeggio ↗)",
-      el: "Συγχορδίες (αρπισμός ↗)"
+      el: "Συγχορδίες (αρπισμός ↗)",
+      fi: "Soinnut (murtosointu ↗)"
     },
     "chord-arp-down": {
       en: "Chords (Arpeggio ↘)",
@@ -717,7 +760,8 @@ registerColocatedTables({
       tr: "Akorlar (Arpej ↘)",
       ar: "التآلفات (أربيجيو ↘)",
       sv: "Ackord (arpeggio ↘)",
-      el: "Συγχορδίες (αρπισμός ↘)"
+      el: "Συγχορδίες (αρπισμός ↘)",
+      fi: "Soinnut (murtosointu ↘)"
     },
     "interval-chords": {
       en: "Chords (Simultaneous)",
@@ -733,7 +777,8 @@ registerColocatedTables({
       tr: "Akorlar (Eş Zamanlı)",
       ar: "التآلفات (متزامنة)",
       sv: "Ackord (samtidigt)",
-      el: "Συγχορδίες (ταυτόχρονες)"
+      el: "Συγχορδίες (ταυτόχρονες)",
+      fi: "Soinnut (yhtä aikaa)"
     },
     "chord-inversions": {
       en: "Chord Inversions",
@@ -749,7 +794,8 @@ registerColocatedTables({
       tr: "Akor Çevrimleri",
       ar: "انقلابات التآلفات",
       sv: "Ackordomvändningar",
-      el: "Αναστροφές συγχορδιών"
+      el: "Αναστροφές συγχορδιών",
+      fi: "Sointujen käännökset"
     },
     "chord-type-inversion": {
       en: "Chord Quality + Inversion",
@@ -765,7 +811,8 @@ registerColocatedTables({
       tr: "Akor türü + çevrim",
       ar: "نوع التآلف + الانقلاب",
       sv: "Ackordtyp + omvändning",
-      el: "Είδος συγχορδίας + αναστροφή"
+      el: "Είδος συγχορδίας + αναστροφή",
+      fi: "Sointutyyppi + käännös"
     },
     "solfege": {
       en: "Solfège",
@@ -781,7 +828,8 @@ registerColocatedTables({
       tr: "Solfej",
       ar: "الصولفيج",
       sv: "Solfège",
-      el: "Σολφέζ"
+      el: "Σολφέζ",
+      fi: "Solmisaatio"
     },
     "melody": {
       en: "Melody Phrases",
@@ -797,7 +845,8 @@ registerColocatedTables({
       tr: "Melodi Cümleleri",
       ar: "الجمل اللحنية",
       sv: "Melodifraser",
-      el: "Μελωδικές φράσεις"
+      el: "Μελωδικές φράσεις",
+      fi: "Melodiafraasit"
     },
     "rhythm-meter": {
       en: "Rhythm • Time Signature",
@@ -813,7 +862,8 @@ registerColocatedTables({
       tr: "Ritim • Ölçü Birimi",
       ar: "الإيقاع • الوزن الإيقاعي",
       sv: "Rytm • Taktart",
-      el: "Ρυθμός • Ένδειξη μέτρου"
+      el: "Ρυθμός • Ένδειξη μέτρου",
+      fi: "Rytmi • Tahtilaji"
     },
     "rhythm-dictation": {
       en: "Rhythm • Dictation",
@@ -829,7 +879,8 @@ registerColocatedTables({
       tr: "Ritim • Dikte",
       ar: "الإيقاع • الإملاء الإيقاعي",
       sv: "Rytm • Diktat",
-      el: "Ρυθμός • Υπαγόρευση"
+      el: "Ρυθμός • Υπαγόρευση",
+      fi: "Rytmi • Diktaatti"
     },
     "rhythm-tap": {
       en: "Rhythm • Rhythm Tap",
@@ -845,7 +896,8 @@ registerColocatedTables({
       tr: "Ritim • Ritim Tekrarı",
       ar: "الإيقاع • النقر الإيقاعي",
       sv: "Rytm • Tryck efter",
-      el: "Ρυθμός • Χτύπημα ρυθμού"
+      el: "Ρυθμός • Χτύπημα ρυθμού",
+      fi: "Rytmi • Rytmin taputus"
     },
     "rhythm-groove": {
       en: "Rhythm • Groove & Feel",
@@ -861,7 +913,8 @@ registerColocatedTables({
       tr: "Ritim • Groove ve His",
       ar: "الإيقاع • الجروف والإحساس",
       sv: "Rytm • Groove och känsla",
-      el: "Ρυθμός • Γκρουβ και αίσθηση"
+      el: "Ρυθμός • Γκρουβ και αίσθηση",
+      fi: "Rytmi • Groove ja feel"
     },
     "prod-tone": {
       en: "Production • Frequencies",
@@ -877,7 +930,8 @@ registerColocatedTables({
       tr: "Prodüksiyon • Frekanslar",
       ar: "الإنتاج • الترددات",
       sv: "Produktion • Frekvenser",
-      el: "Παραγωγή • Συχνότητες"
+      el: "Παραγωγή • Συχνότητες",
+      fi: "Tuotanto • Taajuudet"
     },
     "intonation": {
       en: "Intonation (sharp / flat)",
@@ -893,7 +947,8 @@ registerColocatedTables({
       tr: "Entonasyon (tiz / pes)",
       ar: "دقة التنغيم (مرتفع / منخفض)",
       sv: "Intonation (för högt / för lågt)",
-      el: "Τονική ακρίβεια (ψηλά / χαμηλά)"
+      el: "Τονική ακρίβεια (ψηλά / χαμηλά)",
+      fi: "Intonaatio (ylä- / alavireinen)"
     },
     "prod-eq-noise": {
       en: "Production • Pink Noise EQ",
@@ -909,7 +964,8 @@ registerColocatedTables({
       tr: "Prodüksiyon • Pembe Gürültü EQ",
       ar: "الإنتاج • موازن الضوضاء الوردية EQ",
       sv: "Produktion • EQ i brus",
-      el: "Παραγωγή • EQ σε ροζ θόρυβο"
+      el: "Παραγωγή • EQ σε ροζ θόρυβο",
+      fi: "Tuotanto • Kohinan EQ"
     },
     "prod-soundstage": {
       en: "Soundstage & Panorama",
@@ -925,7 +981,8 @@ registerColocatedTables({
       tr: "Ses Sahnesi ve Panorama",
       ar: "المجال الستيريو والبانوراما",
       sv: "Stereobild och panorama",
-      el: "Ηχητικός χώρος και πανόραμα"
+      el: "Ηχητικός χώρος και πανόραμα",
+      fi: "Äänikuva ja panorointi"
     },
     "prod-eq-mix": {
       en: "EQ in Band Mix (Boost & Cut)",
@@ -941,7 +998,8 @@ registerColocatedTables({
       tr: "Grup Miksinde EQ (Boost ve Cut)",
       ar: "EQ في ميكس الفرقة (Boost و Cut)",
       sv: "EQ i bandmix (Boost & Cut)",
-      el: "EQ στη μίξη μπάντας (Boost & Cut)"
+      el: "EQ στη μίξη μπάντας (Boost & Cut)",
+      fi: "EQ bändimiksissä (korostus ja leikkaus)"
     },
     "prod-balance": {
       en: "Volume Balance",
@@ -957,7 +1015,8 @@ registerColocatedTables({
       tr: "Ses Dengesi",
       ar: "توازن مستوى الصوت",
       sv: "Volymbalans",
-      el: "Ισορροπία έντασης"
+      el: "Ισορροπία έντασης",
+      fi: "Voimakkuuksien tasapaino"
     },
     "prod-reverb": {
       en: "Reverb Depth & Space",
@@ -973,7 +1032,8 @@ registerColocatedTables({
       tr: "Reverb Derinliği ve Mekan",
       ar: "عمق الصدى والمجال",
       sv: "Reverbdjup & rum",
-      el: "Βάθος αντήχησης και χώρος"
+      el: "Βάθος αντήχησης και χώρος",
+      fi: "Kaiun syvyys ja tila"
     },
     "prod-comp": {
       en: "Compression & Dynamics",
@@ -989,7 +1049,8 @@ registerColocatedTables({
       tr: "Kompresyon ve Dinamik",
       ar: "الضغط والديناميكية",
       sv: "Komprimering & dynamik",
-      el: "Συμπίεση και δυναμική"
+      el: "Συμπίεση και δυναμική",
+      fi: "Kompressio ja dynamiikka"
     },
     "modes-scale": {
       en: "Modes • Scale Recognition",
@@ -1005,7 +1066,8 @@ registerColocatedTables({
       tr: "Modlar • Gam Tanıma",
       ar: "الأنماط • التعرّف على السلم",
       sv: "Modus • Känn igen skalan",
-      el: "Τρόποι • Αναγνώριση κλίμακας"
+      el: "Τρόποι • Αναγνώριση κλίμακας",
+      fi: "Moodit • Asteikon tunnistus"
     },
     "modes-char": {
       en: "Modes • Characteristic Note",
@@ -1021,7 +1083,8 @@ registerColocatedTables({
       tr: "Modlar • Karakteristik Ses",
       ar: "الأنماط • النغمة المميّزة",
       sv: "Modus • Karaktärston",
-      el: "Τρόποι • Χαρακτηριστική νότα"
+      el: "Τρόποι • Χαρακτηριστική νότα",
+      fi: "Moodit • Tunnussävel"
     },
     "modes-cadence": {
       en: "Modes • Modal Chord Loops",
@@ -1037,7 +1100,8 @@ registerColocatedTables({
       tr: "Modlar • Modal Akor Döngüleri",
       ar: "الأنماط • دورات التآلفات النمطية",
       sv: "Modus • Modala ackordslingor",
-      el: "Τρόποι • Τροπικές λούπες συγχορδιών"
+      el: "Τρόποι • Τροπικές λούπες συγχορδιών",
+      fi: "Moodit • Modaaliset sointuluupit"
     },
     "notation-treble": {
       en: "Notation • Treble Clef",
@@ -1053,7 +1117,8 @@ registerColocatedTables({
       tr: "Nota • Sol Anahtarı",
       ar: "التدوين • مفتاح صول",
       sv: "Notation • G-klav",
-      el: "Σημειογραφία • Κλειδί του σολ"
+      el: "Σημειογραφία • Κλειδί του σολ",
+      fi: "Nuotit • G-avain"
     },
     "notation-bass": {
       en: "Notation • Bass Clef",
@@ -1069,7 +1134,8 @@ registerColocatedTables({
       tr: "Nota • Fa Anahtarı",
       ar: "التدوين • مفتاح فا",
       sv: "Notation • Basklav",
-      el: "Σημειογραφία • Κλειδί του φα"
+      el: "Σημειογραφία • Κλειδί του φα",
+      fi: "Nuotit • F-avain"
     },
     "notation-alto": {
       en: "Notation • Alto Clef",
@@ -1085,7 +1151,8 @@ registerColocatedTables({
       tr: "Nota • Alto Anahtarı",
       ar: "التدوين • مفتاح ألتو",
       sv: "Notation • Altklav",
-      el: "Σημειογραφία • Κλειδί του ντο (άλτο)"
+      el: "Σημειογραφία • Κλειδί του ντο (άλτο)",
+      fi: "Nuotit • Alttoavain"
     },
     "notation-tenor": {
       en: "Notation • Tenor Clef",
@@ -1101,7 +1168,8 @@ registerColocatedTables({
       ur: "نوٹیشن • ٹینر کلیف",
       ar: "التدوين • مفتاح التينور",
       sv: "Notation • Tenorklav",
-      el: "Σημειογραφία • Κλειδί του ντο (τενόρου)"
+      el: "Σημειογραφία • Κλειδί του ντο (τενόρου)",
+      fi: "Nuotit • Tenoriavain"
     },
     "notation-key-id": {
       en: "Notation • Identify the key",
@@ -1117,7 +1185,8 @@ registerColocatedTables({
       ur: "نوٹیشن • کی پہچانیں",
       ar: "التدوين • تحديد السلم",
       sv: "Notation • Känn igen tonarten",
-      el: "Σημειογραφία • Αναγνώριση τονικότητας"
+      el: "Σημειογραφία • Αναγνώριση τονικότητας",
+      fi: "Nuotit • Tunnista sävellaji"
     },
     "notation-scales": {
       en: "Notation • Identify the scale",
@@ -1133,7 +1202,8 @@ registerColocatedTables({
       ur: "نوٹیشن • اسکیل پہچانیں",
       ar: "التدوين • تمييز السلم",
       sv: "Notation • Känn igen skalan",
-      el: "Σημειογραφία • Αναγνώριση κλίμακας"
+      el: "Σημειογραφία • Αναγνώριση κλίμακας",
+      fi: "Nuotit • Tunnista asteikko"
     },
     "notation-meter": {
       en: "Notation • Read the meter",
@@ -1149,7 +1219,8 @@ registerColocatedTables({
       ur: "نوٹیشن • میزان پڑھیں",
       ar: "التدوين • قراءة الميزان",
       sv: "Notation • Läs taktarten",
-      el: "Σημειογραφία • Ανάγνωση μέτρου"
+      el: "Σημειογραφία • Ανάγνωση μέτρου",
+      fi: "Nuotit • Lue tahtilaji"
     },
     "notation-mixed": {
       en: "Notation • Clef Mix",
@@ -1165,7 +1236,8 @@ registerColocatedTables({
       tr: "Nota • Anahtar Karışımı",
       ar: "التدوين • مزيج المفاتيح",
       sv: "Notation • Klavmix",
-      el: "Σημειογραφία • Ανάμεικτα κλειδιά"
+      el: "Σημειογραφία • Ανάμεικτα κλειδιά",
+      fi: "Nuotit • Avaimet sekaisin"
     },
     "notation-grand": {
       en: "Notation • Grand Staff",
@@ -1181,7 +1253,8 @@ registerColocatedTables({
       tr: "Nota • Piyano Portesi",
       ar: "التدوين • المدرج المزدوج",
       sv: "Notation • Dubbelsystem",
-      el: "Σημειογραφία • Διπλό πεντάγραμμο"
+      el: "Σημειογραφία • Διπλό πεντάγραμμο",
+      fi: "Nuotit • Kaksoisviivasto"
     },
     "notation-interval-melodic": {
       en: "Reading intervals • Melodic",
@@ -1197,7 +1270,8 @@ registerColocatedTables({
       ur: "وقفے پڑھیں • سریلا",
       ar: "قراءة المسافات • لحني",
       sv: "Läsa intervall • Melodiskt",
-      el: "Ανάγνωση διαστημάτων • Μελωδικά"
+      el: "Ανάγνωση διαστημάτων • Μελωδικά",
+      fi: "Intervallien luku • Melodinen"
     },
     "notation-interval-harmonic": {
       en: "Reading intervals • Harmonic",
@@ -1213,7 +1287,8 @@ registerColocatedTables({
       ur: "وقفے پڑھیں • ہم آہنگ",
       ar: "قراءة المسافات • هارموني",
       sv: "Läsa intervall • Harmoniskt",
-      el: "Ανάγνωση διαστημάτων • Αρμονικά"
+      el: "Ανάγνωση διαστημάτων • Αρμονικά",
+      fi: "Intervallien luku • Harmoninen"
     },
     "notation-interval-mixed": {
       en: "Reading intervals • Mixed",
@@ -1229,7 +1304,8 @@ registerColocatedTables({
       ur: "وقفے پڑھیں • مخلوط",
       ar: "قراءة المسافات • مختلط",
       sv: "Läsa intervall • Blandat",
-      el: "Ανάγνωση διαστημάτων • Ανάμεικτα"
+      el: "Ανάγνωση διαστημάτων • Ανάμεικτα",
+      fi: "Intervallien luku • Sekaisin"
     },
     "notation-build-melodic": {
       en: "Writing intervals • Melodic",
@@ -1245,7 +1321,8 @@ registerColocatedTables({
       ur: "وقفے بنائیں • سریلا",
       ar: "كتابة المسافات • لحني",
       sv: "Notera intervall • Melodiskt",
-      el: "Γραφή διαστημάτων • Μελωδικά"
+      el: "Γραφή διαστημάτων • Μελωδικά",
+      fi: "Intervallien kirjoitus • Melodinen"
     },
     "notation-build-harmonic": {
       en: "Writing intervals • Harmonic",
@@ -1261,7 +1338,8 @@ registerColocatedTables({
       ur: "وقفے بنائیں • ہم آہنگ",
       ar: "كتابة المسافات • هارموني",
       sv: "Notera intervall • Harmoniskt",
-      el: "Γραφή διαστημάτων • Αρμονικά"
+      el: "Γραφή διαστημάτων • Αρμονικά",
+      fi: "Intervallien kirjoitus • Harmoninen"
     },
     "notation-build-mixed": {
       en: "Writing intervals • Mixed",
@@ -1277,7 +1355,8 @@ registerColocatedTables({
       ur: "وقفے بنائیں • مخلوط",
       ar: "كتابة المسافات • مختلط",
       sv: "Notera intervall • Blandat",
-      el: "Γραφή διαστημάτων • Ανάμεικτα"
+      el: "Γραφή διαστημάτων • Ανάμεικτα",
+      fi: "Intervallien kirjoitus • Sekaisin"
     },
     "notation-melody-entry": {
       en: "Melody gaps",
@@ -1293,7 +1372,8 @@ registerColocatedTables({
       ur: "دھن کے خلا",
       ar: "فراغات اللحن",
       sv: "Melodiluckor",
-      el: "Κενά στη μελωδία"
+      el: "Κενά στη μελωδία",
+      fi: "Melodian aukot"
     },
     "notation-rhythm-entry": {
       en: "Rhythm notation",
@@ -1309,7 +1389,8 @@ registerColocatedTables({
       ur: "تال کی تحریر",
       ar: "تدوين الإيقاع",
       sv: "Notera rytm",
-      el: "Γραφή ρυθμού"
+      el: "Γραφή ρυθμού",
+      fi: "Rytmin nuotinnus"
     },
     "notation-melody-dictation": {
       en: "Free melody dictation",
@@ -1325,7 +1406,8 @@ registerColocatedTables({
       ur: "آزاد دھن کا املا",
       ar: "إملاء لحني حر",
       sv: "Fritt melodidiktat",
-      el: "Ελεύθερη μελωδική υπαγόρευση"
+      el: "Ελεύθερη μελωδική υπαγόρευση",
+      fi: "Vapaa melodiadiktaatti"
     },
     "notation-two-voice": {
       en: "Two-voice dictation",
@@ -1341,7 +1423,8 @@ registerColocatedTables({
       ur: "دو آوازوں کا املا",
       ar: "إملاء بصوتين",
       sv: "Tvåstämmigt diktat",
-      el: "Δίφωνη υπαγόρευση"
+      el: "Δίφωνη υπαγόρευση",
+      fi: "Kaksiääninen diktaatti"
     },
     "notation-chord-build": {
       en: "Writing chords",
@@ -1357,7 +1440,8 @@ registerColocatedTables({
       ur: "کورڈ بنائیں",
       ar: "كتابة التآلفات",
       sv: "Notera ackord",
-      el: "Γραφή συγχορδιών"
+      el: "Γραφή συγχορδιών",
+      fi: "Sointujen kirjoitus"
     },
     "notation-chords": {
       en: "Notation • Chord Reading",
@@ -1373,7 +1457,8 @@ registerColocatedTables({
       tr: "Nota • Akor Okuma",
       ar: "التدوين • قراءة التآلفات",
       sv: "Notation • Läsa ackord",
-      el: "Σημειογραφία • Ανάγνωση συγχορδιών"
+      el: "Σημειογραφία • Ανάγνωση συγχορδιών",
+      fi: "Nuotit • Sointujen luku"
     },
     "notation-symbols": {
       en: "Notation • Symbols & Markings",
@@ -1389,7 +1474,8 @@ registerColocatedTables({
       tr: "Nota • Semboller ve İşaretler",
       ar: "التدوين • الرموز والعلامات",
       sv: "Notation • Symboler",
-      el: "Σημειογραφία • Σύμβολα και ενδείξεις"
+      el: "Σημειογραφία • Σύμβολα και ενδείξεις",
+      fi: "Nuotit • Merkit ja termit"
     }
   },
   defaultMixTitles: {
@@ -1408,7 +1494,8 @@ registerColocatedTables({
       tr: "Sabah Isınması",
       ar: "إحماء الصباح",
       sv: "Morgonuppvärmning",
-      el: "Πρωινό ζέσταμα"
+      el: "Πρωινό ζέσταμα",
+      fi: "Aamulämmittely"
     },
     "mix_intervals": {
       de: "Intervall-Fokus",
@@ -1425,7 +1512,8 @@ registerColocatedTables({
       tr: "Aralık Hız Turu",
       ar: "سباق المسافات",
       sv: "Intervallfokus",
-      el: "Σπριντ διαστημάτων"
+      el: "Σπριντ διαστημάτων",
+      fi: "Intervallikiri"
     },
     "mix_groove": {
       de: "Timing & Blindflug",
@@ -1442,7 +1530,8 @@ registerColocatedTables({
       tr: "Zamanlama ve Kör Mod",
       ar: "التوقيت والنقر الأعمى",
       sv: "Timing och i blindo",
-      el: "Συγχρονισμός και χτύπημα στα τυφλά"
+      el: "Συγχρονισμός και χτύπημα στα τυφλά",
+      fi: "Ajoitus ja sokkolento"
     }
   },
   keyNames: {
@@ -1460,7 +1549,8 @@ registerColocatedTables({
       tr: "Do Majör",
       ar: "C كبير",
       sv: "C-dur",
-      el: "Ντο μείζονα"
+      el: "Ντο μείζονα",
+      fi: "C-duuri"
     },
     "G": {
       en: "G Major",
@@ -1476,7 +1566,8 @@ registerColocatedTables({
       tr: "Sol Majör",
       ar: "G كبير",
       sv: "G-dur",
-      el: "Σολ μείζονα"
+      el: "Σολ μείζονα",
+      fi: "G-duuri"
     },
     "D": {
       en: "D Major",
@@ -1492,7 +1583,8 @@ registerColocatedTables({
       tr: "Re Majör",
       ar: "D كبير",
       sv: "D-dur",
-      el: "Ρε μείζονα"
+      el: "Ρε μείζονα",
+      fi: "D-duuri"
     },
     "F": {
       en: "F Major",
@@ -1508,7 +1600,8 @@ registerColocatedTables({
       tr: "Fa Majör",
       ar: "F كبير",
       sv: "F-dur",
-      el: "Φα μείζονα"
+      el: "Φα μείζονα",
+      fi: "F-duuri"
     },
     "Bb": {
       en: "Bb Major",
@@ -1524,7 +1617,8 @@ registerColocatedTables({
       tr: "Si♭ Majör",
       ar: "B♭ كبير",
       sv: "Bess-dur",
-      el: "Σι♭ μείζονα"
+      el: "Σι♭ μείζονα",
+      fi: "B-duuri"
     },
     "Eb": {
       en: "Eb Major",
@@ -1540,7 +1634,8 @@ registerColocatedTables({
       tr: "Mi♭ Majör",
       ar: "E♭ كبير",
       sv: "Ess-dur",
-      el: "Μι♭ μείζονα"
+      el: "Μι♭ μείζονα",
+      fi: "Es-duuri"
     },
     "Ab": {
       en: "Ab Major",
@@ -1556,7 +1651,8 @@ registerColocatedTables({
       tr: "La♭ Majör",
       ar: "A♭ كبير",
       sv: "Ass-dur",
-      el: "Λα♭ μείζονα"
+      el: "Λα♭ μείζονα",
+      fi: "As-duuri"
     },
     "A": {
       en: "A Major",
@@ -1572,7 +1668,8 @@ registerColocatedTables({
       tr: "La Majör",
       ar: "A كبير",
       sv: "A-dur",
-      el: "Λα μείζονα"
+      el: "Λα μείζονα",
+      fi: "A-duuri"
     },
     "E": {
       en: "E Major",
@@ -1588,7 +1685,8 @@ registerColocatedTables({
       tr: "Mi Majör",
       ar: "E كبير",
       sv: "E-dur",
-      el: "Μι μείζονα"
+      el: "Μι μείζονα",
+      fi: "E-duuri"
     },
     "B": {
       en: "B Major",
@@ -1604,7 +1702,8 @@ registerColocatedTables({
       tr: "Si Majör",
       ar: "B كبير",
       sv: "B-dur",
-      el: "Σι μείζονα"
+      el: "Σι μείζονα",
+      fi: "H-duuri"
     },
     "F#": {
       en: "F# Major",
@@ -1620,7 +1719,8 @@ registerColocatedTables({
       tr: "Fa♯ Majör",
       ar: "F♯ كبير",
       sv: "Fiss-dur",
-      el: "Φα♯ μείζονα"
+      el: "Φα♯ μείζονα",
+      fi: "Fis-duuri"
     },
     "Db": {
       en: "Db Major",
@@ -1636,7 +1736,8 @@ registerColocatedTables({
       tr: "Re♭ Majör",
       ar: "D♭ كبير",
       sv: "Dess-dur",
-      el: "Ρε♭ μείζονα"
+      el: "Ρε♭ μείζονα",
+      fi: "Des-duuri"
     }
   },
   minorKeyNames: {
@@ -1654,7 +1755,8 @@ registerColocatedTables({
       ur: "D♯ مائنر",
       ar: "D♯ صغير",
       sv: "diss-moll",
-      el: "Ρε♯ ελάσσονα"
+      el: "Ρε♯ ελάσσονα",
+      fi: "dis-molli"
     },
     "C": {
       en: "C minor",
@@ -1670,7 +1772,8 @@ registerColocatedTables({
       tr: "Do Minör",
       ar: "C صغير",
       sv: "c-moll",
-      el: "Ντο ελάσσονα"
+      el: "Ντο ελάσσονα",
+      fi: "c-molli"
     },
     "G": {
       en: "G minor",
@@ -1686,7 +1789,8 @@ registerColocatedTables({
       tr: "Sol Minör",
       ar: "G صغير",
       sv: "g-moll",
-      el: "Σολ ελάσσονα"
+      el: "Σολ ελάσσονα",
+      fi: "g-molli"
     },
     "D": {
       en: "D minor",
@@ -1702,7 +1806,8 @@ registerColocatedTables({
       tr: "Re Minör",
       ar: "D صغير",
       sv: "d-moll",
-      el: "Ρε ελάσσονα"
+      el: "Ρε ελάσσονα",
+      fi: "d-molli"
     },
     "F": {
       en: "F minor",
@@ -1718,7 +1823,8 @@ registerColocatedTables({
       tr: "Fa Minör",
       ar: "F صغير",
       sv: "f-moll",
-      el: "Φα ελάσσονα"
+      el: "Φα ελάσσονα",
+      fi: "f-molli"
     },
     "Bb": {
       en: "Bb minor",
@@ -1734,7 +1840,8 @@ registerColocatedTables({
       tr: "Si♭ Minör",
       ar: "B♭ صغير",
       sv: "bess-moll",
-      el: "Σι♭ ελάσσονα"
+      el: "Σι♭ ελάσσονα",
+      fi: "b-molli"
     },
     "Eb": {
       en: "Eb minor",
@@ -1750,7 +1857,8 @@ registerColocatedTables({
       tr: "Mi♭ Minör",
       ar: "E♭ صغير",
       sv: "ess-moll",
-      el: "Μι♭ ελάσσονα"
+      el: "Μι♭ ελάσσονα",
+      fi: "es-molli"
     },
     "Ab": {
       en: "G# minor",
@@ -1766,7 +1874,8 @@ registerColocatedTables({
       tr: "Sol♯ Minör",
       ar: "G♯ صغير",
       sv: "giss-moll",
-      el: "Σολ♯ ελάσσονα"
+      el: "Σολ♯ ελάσσονα",
+      fi: "gis-molli"
     },
     "A": {
       en: "A minor",
@@ -1782,7 +1891,8 @@ registerColocatedTables({
       tr: "La Minör",
       ar: "A صغير",
       sv: "a-moll",
-      el: "Λα ελάσσονα"
+      el: "Λα ελάσσονα",
+      fi: "a-molli"
     },
     "E": {
       en: "E minor",
@@ -1798,7 +1908,8 @@ registerColocatedTables({
       tr: "Mi Minör",
       ar: "E صغير",
       sv: "e-moll",
-      el: "Μι ελάσσονα"
+      el: "Μι ελάσσονα",
+      fi: "e-molli"
     },
     "B": {
       en: "B minor",
@@ -1814,7 +1925,8 @@ registerColocatedTables({
       tr: "Si Minör",
       ar: "B صغير",
       sv: "b-moll",
-      el: "Σι ελάσσονα"
+      el: "Σι ελάσσονα",
+      fi: "h-molli"
     },
     "F#": {
       en: "F# minor",
@@ -1830,7 +1942,8 @@ registerColocatedTables({
       tr: "Fa♯ Minör",
       ar: "F♯ صغير",
       sv: "fiss-moll",
-      el: "Φα♯ ελάσσονα"
+      el: "Φα♯ ελάσσονα",
+      fi: "fis-molli"
     },
     "Db": {
       en: "C# minor",
@@ -1846,7 +1959,8 @@ registerColocatedTables({
       tr: "Do♯ Minör",
       ar: "C♯ صغير",
       sv: "ciss-moll",
-      el: "Ντο♯ ελάσσονα"
+      el: "Ντο♯ ελάσσονα",
+      fi: "cis-molli"
     }
   },
   degrees: {
@@ -1864,7 +1978,8 @@ registerColocatedTables({
       tr: { label: "Tonik", short: "Tonik" },
       ar: { label: "درجة القرار (التونيك)", short: "قرار" },
       sv: { label: "Tonika", short: "Tonika" },
-      el: { label: "Τονική", short: "Τονική" }
+      el: { label: "Τονική", short: "Τονική" },
+      fi: { label: "Toonika", short: "Toonika" }
     },
     "I7": {
       en: { label: "Tonic Dom. 7th", short: "I7" },
@@ -1880,7 +1995,8 @@ registerColocatedTables({
       tr: { label: "Tonik Dominant 7'li", short: "I7" },
       ar: { label: "سباعي القرار المسيطر", short: "I7" },
       sv: { label: "Tonika med liten septima", short: "I7" },
-      el: { label: "Τονική με μικρή εβδόμη", short: "I7" }
+      el: { label: "Τονική με μικρή εβδόμη", short: "I7" },
+      fi: { label: "Toonika ja pieni septimi", short: "I7" }
     },
     "Imaj7": {
       en: { label: "Tonic Major 7th", short: "Imaj7" },
@@ -1896,7 +2012,8 @@ registerColocatedTables({
       tr: { label: "Tonik Majör 7'li", short: "Imaj7" },
       ar: { label: "سباعي القرار الكبير", short: "Imaj7" },
       sv: { label: "Tonika med stor septima", short: "Imaj7" },
-      el: { label: "Τονική με μεγάλη εβδόμη", short: "Imaj7" }
+      el: { label: "Τονική με μεγάλη εβδόμη", short: "Imaj7" },
+      fi: { label: "Toonika ja suuri septimi", short: "Imaj7" }
     },
     "ii": {
       en: { label: "Supertonic (minor)" },
@@ -1912,7 +2029,8 @@ registerColocatedTables({
       tr: { label: "Üst Tonik (Minör)" },
       ar: { label: "الدرجة الثانية (صغير)" },
       sv: { label: "Subdominantparallell (ii)" },
-      el: { label: "Επιτονική (ελάσσονα)" }
+      el: { label: "Επιτονική (ελάσσονα)" },
+      fi: { label: "II aste (molli)" }
     },
     "iii": {
       en: { label: "Mediant (minor)" },
@@ -1928,7 +2046,8 @@ registerColocatedTables({
       tr: { label: "Mediyant (Minör)" },
       ar: { label: "الدرجة الثالثة (صغير)" },
       sv: { label: "Dominantparallell (iii)" },
-      el: { label: "Μέση (ελάσσονα)" }
+      el: { label: "Μέση (ελάσσονα)" },
+      fi: { label: "III aste (molli)" }
     },
     "III7": {
       en: { label: "Secondary Dom. III7", short: "III7" },
@@ -1944,7 +2063,8 @@ registerColocatedTables({
       tr: { label: "İkincil Dominant III7", short: "III7" },
       ar: { label: "المسيطر الثانوي III7", short: "III7" },
       sv: { label: "Mellandominant III7", short: "III7" },
-      el: { label: "Παρενθετική δεσπόζουσα III7", short: "III7" }
+      el: { label: "Παρενθετική δεσπόζουσα III7", short: "III7" },
+      fi: { label: "Välidominantti III7", short: "III7" }
     },
     "IV": {
       en: { label: "Subdominant", short: "Subdom." },
@@ -1960,7 +2080,8 @@ registerColocatedTables({
       tr: { label: "Subdominant", short: "Subdom." },
       ar: { label: "تحت المسيطر", short: "تحت المسيطر" },
       sv: { label: "Subdominant", short: "Subdom." },
-      el: { label: "Υποδεσπόζουσα", short: "Υποδεσπ." }
+      el: { label: "Υποδεσπόζουσα", short: "Υποδεσπ." },
+      fi: { label: "Subdominantti", short: "Subdom." }
     },
     "IV7": {
       en: { label: "Subdominant Dom. 7", short: "IV7" },
@@ -1976,7 +2097,8 @@ registerColocatedTables({
       tr: { label: "Subdominant Dom. 7'li", short: "IV7" },
       ar: { label: "سباعي تحت المسيطر", short: "IV7" },
       sv: { label: "Subdominant med liten septima", short: "IV7" },
-      el: { label: "Υποδεσπόζουσα με μικρή εβδόμη", short: "IV7" }
+      el: { label: "Υποδεσπόζουσα με μικρή εβδόμη", short: "IV7" },
+      fi: { label: "Subdominantti ja pieni septimi", short: "IV7" }
     },
     "iv": {
       en: { label: "Minor Subdominant" },
@@ -1992,7 +2114,8 @@ registerColocatedTables({
       tr: { label: "Minör Subdominant" },
       ar: { label: "تحت المسيطر الصغير" },
       sv: { label: "Mollsubdominant" },
-      el: { label: "Ελάσσονα υποδεσπόζουσα" }
+      el: { label: "Ελάσσονα υποδεσπόζουσα" },
+      fi: { label: "Mollisubdominantti" }
     },
     "V": {
       en: { label: "Dominant", short: "Dominant" },
@@ -2008,7 +2131,8 @@ registerColocatedTables({
       tr: { label: "Dominant", short: "Dominant" },
       ar: { label: "المسيطر (الدومينانت)", short: "المسيطر" },
       sv: { label: "Dominant", short: "Dominant" },
-      el: { label: "Δεσπόζουσα", short: "Δεσπόζουσα" }
+      el: { label: "Δεσπόζουσα", short: "Δεσπόζουσα" },
+      fi: { label: "Dominantti", short: "Dominantti" }
     },
     "V7": {
       en: { label: "Dominant 7th", short: "Dom. 7" },
@@ -2024,7 +2148,8 @@ registerColocatedTables({
       tr: { label: "Dominant 7'li", short: "Dom. 7" },
       ar: { label: "المسيطر السباعي", short: "مسيطر 7" },
       sv: { label: "Dominantseptima", short: "Dom. 7" },
-      el: { label: "Δεσπόζουσα με εβδόμη", short: "Δεσπ. 7" }
+      el: { label: "Δεσπόζουσα με εβδόμη", short: "Δεσπ. 7" },
+      fi: { label: "Dominanttiseptimi", short: "Dom. 7" }
     },
     "Vsus4": {
       en: { label: "Dominant Sus4", short: "Vsus4" },
@@ -2040,7 +2165,8 @@ registerColocatedTables({
       tr: { label: "Dominant Sus4", short: "Vsus4" },
       ar: { label: "المسيطر المعلّق Vsus4", short: "Vsus4" },
       sv: { label: "Dominant med sus4", short: "Vsus4" },
-      el: { label: "Δεσπόζουσα sus4", short: "Vsus4" }
+      el: { label: "Δεσπόζουσα sus4", short: "Vsus4" },
+      fi: { label: "Dominantti sus4", short: "Vsus4" }
     },
     "vi": {
       en: { label: "Relative Minor (vi)" },
@@ -2056,7 +2182,8 @@ registerColocatedTables({
       tr: { label: "İlgili Minör (vi)" },
       ar: { label: "الصغير النسبي (vi)" },
       sv: { label: "Tonikaparallell (vi)" },
-      el: { label: "Σχετική ελάσσονα (vi)" }
+      el: { label: "Σχετική ελάσσονα (vi)" },
+      fi: { label: "Rinnakkaismolli (vi)" }
     },
     "bVI": {
       en: { label: "Modal Borrowed ♭VI", short: "♭VI" },
@@ -2072,7 +2199,8 @@ registerColocatedTables({
       tr: { label: "Modal Ödünç ♭VI", short: "♭VI" },
       ar: { label: "مستعار نمطي ⁦♭VI⁩", short: "⁦♭VI⁩" },
       sv: { label: "Lånat ♭VI", short: "♭VI" },
-      el: { label: "Δανεική ♭VI", short: "♭VI" }
+      el: { label: "Δανεική ♭VI", short: "♭VI" },
+      fi: { label: "Modaalilaina ♭VI", short: "♭VI" }
     },
     "bVII": {
       en: { label: "Subtonic ♭VII", short: "♭VII" },
@@ -2088,7 +2216,8 @@ registerColocatedTables({
       tr: { label: "Alt Tonik ♭VII", short: "♭VII" },
       ar: { label: "تحت القرار ⁦♭VII⁩", short: "⁦♭VII⁩" },
       sv: { label: "Lånat ♭VII", short: "♭VII" },
-      el: { label: "Υποτονική ♭VII", short: "♭VII" }
+      el: { label: "Υποτονική ♭VII", short: "♭VII" },
+      fi: { label: "Alennettu VII aste ♭VII", short: "♭VII" }
     },
     "V/V": {
       en: { label: "Secondary Dominant" },
@@ -2104,7 +2233,8 @@ registerColocatedTables({
       tr: { label: "İkincil Dominant" },
       ar: { label: "المسيطر الثانوي" },
       sv: { label: "Växeldominant (V/V)" },
-      el: { label: "Παρενθετική δεσπόζουσα" }
+      el: { label: "Παρενθετική δεσπόζουσα" },
+      fi: { label: "Välidominantti (V/V)" }
     },
     "bII7": {
       en: { label: "Tritone Substitution" },
@@ -2120,7 +2250,8 @@ registerColocatedTables({
       tr: { label: "Triton İkamesi" },
       ar: { label: "استبدال الترايتون" },
       sv: { label: "Tritonussubstitut" },
-      el: { label: "Αντικατάσταση τριτόνου" }
+      el: { label: "Αντικατάσταση τριτόνου" },
+      fi: { label: "Tritonuskorvaus" }
     },
     "i": {
       en: { label: "Minor Tonic", short: "Tonic" },
@@ -2136,7 +2267,8 @@ registerColocatedTables({
       tr: { label: "Minör Tonik", short: "Tonik" },
       ar: { label: "قرار صغير", short: "قرار" },
       sv: { label: "Molltonika", short: "Tonika" },
-      el: { label: "Ελάσσονα τονική", short: "Τονική" }
+      el: { label: "Ελάσσονα τονική", short: "Τονική" },
+      fi: { label: "Mollitoonika", short: "Toonika" }
     },
     "iio": {
       en: { label: "Diminished ii" },
@@ -2152,7 +2284,8 @@ registerColocatedTables({
       tr: { label: "Eksik ii" },
       ar: { label: "الثانية الناقصة ii°" },
       sv: { label: "Förminskat ii°" },
-      el: { label: "Ελαττωμένη ii" }
+      el: { label: "Ελαττωμένη ii" },
+      fi: { label: "Vähennetty ii" }
     },
     "ii7b5": {
       en: { label: "Half-Diminished ii" },
@@ -2168,7 +2301,8 @@ registerColocatedTables({
       tr: { label: "Yarı Eksik ii" },
       ar: { label: "الثانية نصف الناقصة iiø7" },
       sv: { label: "Halvförminskat iiø" },
-      el: { label: "Ημιελαττωμένη ii" }
+      el: { label: "Ημιελαττωμένη ii" },
+      fi: { label: "Puolivähennetty ii" }
     },
     "III": {
       en: { label: "Relative Major" },
@@ -2184,7 +2318,8 @@ registerColocatedTables({
       tr: { label: "İlgili Majör" },
       ar: { label: "الكبير النسبي" },
       sv: { label: "Durparallell (III)" },
-      el: { label: "Σχετική μείζονα" }
+      el: { label: "Σχετική μείζονα" },
+      fi: { label: "Rinnakkaisduuri" }
     },
     "v": {
       en: { label: "Minor Dominant" },
@@ -2200,7 +2335,8 @@ registerColocatedTables({
       tr: { label: "Minör Dominant" },
       ar: { label: "المسيطر الصغير" },
       sv: { label: "Molldominant" },
-      el: { label: "Ελάσσονα δεσπόζουσα" }
+      el: { label: "Ελάσσονα δεσπόζουσα" },
+      fi: { label: "Mollidominantti" }
     },
     "VI": {
       en: { label: "Submediant VI (Major)" },
@@ -2216,7 +2352,8 @@ registerColocatedTables({
       tr: { label: "Alt Mediyant VI (Majör)" },
       ar: { label: "الدرجة السادسة VI (كبير)" },
       sv: { label: "Sjätte steget VI (dur)" },
-      el: { label: "Επιδεσπόζουσα VI (μείζονα)" }
+      el: { label: "Επιδεσπόζουσα VI (μείζονα)" },
+      fi: { label: "VI aste (duuri)" }
     },
     "VII": {
       en: { label: "Subtonic VII (Major)" },
@@ -2232,7 +2369,8 @@ registerColocatedTables({
       tr: { label: "Alt Tonik VII (Majör)" },
       ar: { label: "تحت القرار VII (كبير)" },
       sv: { label: "Sjunde steget VII (dur)" },
-      el: { label: "Υποτονική VII (μείζονα)" }
+      el: { label: "Υποτονική VII (μείζονα)" },
+      fi: { label: "VII aste (duuri)" }
     },
     "N6": {
       en: { label: "Neapolitan (♭II⁶)" },
@@ -2248,7 +2386,8 @@ registerColocatedTables({
       tr: { label: "Napoliten (♭II⁶)" },
       ar: { label: "التآلف النابولي (♭II⁶)" },
       sv: { label: "Neapolitanskt (♭II⁶)" },
-      el: { label: "Ναπολιτάνικη (♭II⁶)" }
+      el: { label: "Ναπολιτάνικη (♭II⁶)" },
+      fi: { label: "Napolilainen sointu (♭II⁶)" }
     },
     // B6: Kadenz-Umkehrungen
     "I6": {
@@ -2265,7 +2404,8 @@ registerColocatedTables({
       tr: { label: "Tonik birinci çevrim", short: "Basta üçlü" },
       ar: { label: "القرار في الانقلاب الأول", short: "الثالثة في الباص" },
       sv: { label: "Tonika, 1:a omvändningen", short: "Ters i basen" },
-      el: { label: "Τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" }
+      el: { label: "Τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" },
+      fi: { label: "Toonika, 1. käännös", short: "Terssi bassossa" }
     },
     "I64": {
       en: { label: "Cadential six-four", short: "Fifth in bass" },
@@ -2281,7 +2421,8 @@ registerColocatedTables({
       tr: { label: "Kadans altı-dörtlüsü", short: "Basta beşli" },
       ar: { label: "السادسة والرابعة القفلية", short: "الخامسة في الباص" },
       sv: { label: "Kvartsextförhållning", short: "Kvint i basen" },
-      el: { label: "Πτωτική 6/4", short: "Μπάσο: 5η" }
+      el: { label: "Πτωτική 6/4", short: "Μπάσο: 5η" },
+      fi: { label: "Kadensoiva kvarttisekstisointu", short: "Kvintti bassossa" }
     },
     "ii6": {
       en: { label: "Supertonic first inversion" },
@@ -2297,7 +2438,8 @@ registerColocatedTables({
       tr: { label: "Üst tonik birinci çevrim" },
       ar: { label: "الدرجة الثانية في الانقلاب الأول" },
       sv: { label: "Andra steget, 1:a omvändningen" },
-      el: { label: "Επιτονική σε πρώτη αναστροφή" }
+      el: { label: "Επιτονική σε πρώτη αναστροφή" },
+      fi: { label: "II aste, 1. käännös" }
     },
     "ii65": {
       en: { label: "Subdominant with added sixth" },
@@ -2313,7 +2455,8 @@ registerColocatedTables({
       tr: { label: "Eklenmiş altılılı subdominant" },
       ar: { label: "تحت المسيطر مع السادسة المضافة" },
       sv: { label: "Subdominant med tillagd sext" },
-      el: { label: "Υποδεσπόζουσα με πρόσθετη έκτη" }
+      el: { label: "Υποδεσπόζουσα με πρόσθετη έκτη" },
+      fi: { label: "Subdominantti ja lisätty seksti" }
     },
     "V6": {
       en: { label: "Dominant first inversion", short: "Leading tone in bass" },
@@ -2329,7 +2472,8 @@ registerColocatedTables({
       tr: { label: "Dominant birinci çevrim", short: "Basta yeden" },
       ar: { label: "المسيطر في الانقلاب الأول", short: "الحساسة في الباص" },
       sv: { label: "Dominant, 1:a omvändningen", short: "Ledton i basen" },
-      el: { label: "Δεσπόζουσα σε πρώτη αναστροφή", short: "Προσαγ. κάτω" }
+      el: { label: "Δεσπόζουσα σε πρώτη αναστροφή", short: "Προσαγ. κάτω" },
+      fi: { label: "Dominantti, 1. käännös", short: "Johtosävel bassossa" }
     },
     "V65": {
       en: { label: "Dominant seventh, first inversion" },
@@ -2345,7 +2489,8 @@ registerColocatedTables({
       tr: { label: "Dominant yedili, 1. çevrim" },
       ar: { label: "سباعي المسيطر، الانقلاب الأول" },
       sv: { label: "Dominantseptima, 1:a omvändningen" },
-      el: { label: "Δεσπόζουσα με εβδόμη, πρώτη αναστροφή" }
+      el: { label: "Δεσπόζουσα με εβδόμη, πρώτη αναστροφή" },
+      fi: { label: "Dominanttiseptimi, 1. käännös" }
     },
     "i6": {
       en: { label: "Minor tonic first inversion", short: "Third in bass" },
@@ -2361,7 +2506,8 @@ registerColocatedTables({
       tr: { label: "Minör tonik 1. çevrim", short: "Basta üçlü" },
       ar: { label: "القرار الصغير في الانقلاب الأول", short: "الثالثة في الباص" },
       sv: { label: "Molltonika, 1:a omvändningen", short: "Ters i basen" },
-      el: { label: "Ελάσσονα τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" }
+      el: { label: "Ελάσσονα τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" },
+      fi: { label: "Mollitoonika, 1. käännös", short: "Terssi bassossa" }
     },
     "i64": {
       en: { label: "Cadential six-four (minor)", short: "Fifth in bass" },
@@ -2377,7 +2523,8 @@ registerColocatedTables({
       tr: { label: "Kadans altı-dörtlüsü (minör)", short: "Basta beşli" },
       ar: { label: "السادسة والرابعة القفلية (صغير)", short: "الخامسة في الباص" },
       sv: { label: "Kvartsextförhållning (moll)", short: "Kvint i basen" },
-      el: { label: "Πτωτική 6/4 (ελάσσονα)", short: "Μπάσο: 5η" }
+      el: { label: "Πτωτική 6/4 (ελάσσονα)", short: "Μπάσο: 5η" },
+      fi: { label: "Kadensoiva kvarttisekstisointu (molli)", short: "Kvintti bassossa" }
     },
     "iio6": {
       en: { label: "Diminished supertonic, first inversion" },
@@ -2393,7 +2540,8 @@ registerColocatedTables({
       tr: { label: "Eksik üst tonik, 1. çevrim" },
       ar: { label: "الدرجة الثانية الناقصة، الانقلاب الأول" },
       sv: { label: "Förminskat andra steg, 1:a omvändningen" },
-      el: { label: "Ελαττωμένη επιτονική, πρώτη αναστροφή" }
+      el: { label: "Ελαττωμένη επιτονική, πρώτη αναστροφή" },
+      fi: { label: "Vähennetty II aste, 1. käännös" }
     },
     "ii7b5_65": {
       en: { label: "Half-diminished seventh, first inversion" },
@@ -2409,7 +2557,8 @@ registerColocatedTables({
       tr: { label: "Yarım eksik yedili, 1. çevrim" },
       ar: { label: "السباعي نصف الناقص، الانقلاب الأول" },
       sv: { label: "Halvförminskat septimackord, 1:a omvändningen" },
-      el: { label: "Ημιελαττωμένη με εβδόμη, πρώτη αναστροφή" }
+      el: { label: "Ημιελαττωμένη με εβδόμη, πρώτη αναστροφή" },
+      fi: { label: "Puolivähennetty septimisointu, 1. käännös" }
     }
   },
   // B6: Schlussarten (label = ausführlicher Name, short = Kachel-Name)
@@ -2428,7 +2577,8 @@ registerColocatedTables({
       tr: { label: "Tam (otantik) kadans", short: "Tam kadans" },
       ar: { label: "القفلة التامة", short: "تامة" },
       sv: { label: "Helkadens", short: "Helkadens" },
-      el: { label: "Τέλεια πτώση", short: "Τέλεια" }
+      el: { label: "Τέλεια πτώση", short: "Τέλεια" },
+      fi: { label: "Kokolopuke", short: "Kokolopuke" }
     },
     "half": {
       en: { label: "Half cadence", short: "Half" },
@@ -2444,7 +2594,8 @@ registerColocatedTables({
       tr: { label: "Yarım kadans", short: "Yarım kadans" },
       ar: { label: "نصف القفلة", short: "نصف قفلة" },
       sv: { label: "Halvkadens", short: "Halvkadens" },
-      el: { label: "Μισή πτώση", short: "Μισή" }
+      el: { label: "Μισή πτώση", short: "Μισή" },
+      fi: { label: "Puolilopuke", short: "Puolilopuke" }
     },
     "deceptive": {
       en: { label: "Deceptive cadence", short: "Deceptive" },
@@ -2460,7 +2611,8 @@ registerColocatedTables({
       tr: { label: "Aldatıcı kadans", short: "Aldatıcı" },
       ar: { label: "القفلة الخادعة", short: "خادعة" },
       sv: { label: "Bedräglig kadens", short: "Bedräglig" },
-      el: { label: "Απατηλή πτώση", short: "Απατηλή" }
+      el: { label: "Απατηλή πτώση", short: "Απατηλή" },
+      fi: { label: "Harhalopuke", short: "Harhalopuke" }
     },
     "plagal": {
       en: { label: "Plagal cadence", short: "Plagal" },
@@ -2476,7 +2628,8 @@ registerColocatedTables({
       tr: { label: "Plagal kadans", short: "Plagal" },
       ar: { label: "القفلة البلاغالية (الكنسية)", short: "بلاغالية" },
       sv: { label: "Plagal kadens", short: "Plagal" },
-      el: { label: "Πλάγια πτώση", short: "Πλάγια" }
+      el: { label: "Πλάγια πτώση", short: "Πλάγια" },
+      fi: { label: "Plagaalinen lopuke", short: "Plagaalinen" }
     }
   },
   intervals: {
@@ -2494,7 +2647,8 @@ registerColocatedTables({
       tr: { label: "Tam Birli (Ünison)", short: "Ünison" },
       ar: { label: "تطابق تام", short: "تطابق" },
       sv: { label: "Ren prim", short: "Prim" },
-      el: { label: "Καθαρή ταυτοφωνία", short: "Ταυτοφωνία" }
+      el: { label: "Καθαρή ταυτοφωνία", short: "Ταυτοφωνία" },
+      fi: { label: "Puhdas priimi", short: "Priimi" }
     },
     "m2": {
       en: { label: "Minor 2nd", short: "min 2nd" },
@@ -2510,7 +2664,8 @@ registerColocatedTables({
       tr: { label: "Küçük İkili", short: "küç. 2'li" },
       ar: { label: "ثانية صغيرة", short: "ثانية ص" },
       sv: { label: "Liten sekund", short: "Liten sek." },
-      el: { label: "Μικρή δευτέρα", short: "μικρή 2α" }
+      el: { label: "Μικρή δευτέρα", short: "μικρή 2α" },
+      fi: { label: "Pieni sekunti", short: "p. sekunti" }
     },
     "M2": {
       en: { label: "Major 2nd", short: "Maj 2nd" },
@@ -2526,7 +2681,8 @@ registerColocatedTables({
       tr: { label: "Büyük İkili", short: "Büy. 2'li" },
       ar: { label: "ثانية كبيرة", short: "ثانية ك" },
       sv: { label: "Stor sekund", short: "Stor sek." },
-      el: { label: "Μεγάλη δευτέρα", short: "μεγάλη 2α" }
+      el: { label: "Μεγάλη δευτέρα", short: "μεγάλη 2α" },
+      fi: { label: "Suuri sekunti", short: "s. sekunti" }
     },
     "m3": {
       en: { label: "Minor 3rd", short: "min 3rd" },
@@ -2542,7 +2698,8 @@ registerColocatedTables({
       tr: { label: "Küçük Üçlü", short: "küç. 3'lü" },
       ar: { label: "ثالثة صغيرة", short: "ثالثة ص" },
       sv: { label: "Liten ters", short: "Liten ters" },
-      el: { label: "Μικρή τρίτη", short: "μικρή 3η" }
+      el: { label: "Μικρή τρίτη", short: "μικρή 3η" },
+      fi: { label: "Pieni terssi", short: "p. terssi" }
     },
     "M3": {
       en: { label: "Major 3rd", short: "Maj 3rd" },
@@ -2558,7 +2715,8 @@ registerColocatedTables({
       tr: { label: "Büyük Üçlü", short: "Büy. 3'lü" },
       ar: { label: "ثالثة كبيرة", short: "ثالثة ك" },
       sv: { label: "Stor ters", short: "Stor ters" },
-      el: { label: "Μεγάλη τρίτη", short: "μεγάλη 3η" }
+      el: { label: "Μεγάλη τρίτη", short: "μεγάλη 3η" },
+      fi: { label: "Suuri terssi", short: "s. terssi" }
     },
     "P4": {
       en: { label: "Perfect 4th", short: "Perf. 4th" },
@@ -2574,7 +2732,8 @@ registerColocatedTables({
       tr: { label: "Tam Dörtlü", short: "Tam 4'lü" },
       ar: { label: "رابعة تامة", short: "رابعة ت" },
       sv: { label: "Ren kvart", short: "Kvart" },
-      el: { label: "Καθαρή τετάρτη", short: "καθαρή 4η" }
+      el: { label: "Καθαρή τετάρτη", short: "καθαρή 4η" },
+      fi: { label: "Puhdas kvartti", short: "Kvartti" }
     },
     "TT": {
       en: { label: "Tritone", short: "Tritone" },
@@ -2590,7 +2749,8 @@ registerColocatedTables({
       tr: { label: "Triton", short: "Triton" },
       ar: { label: "ترايتون", short: "ترايتون" },
       sv: { label: "Tritonus", short: "Tritonus" },
-      el: { label: "Τρίτονο", short: "Τρίτονο" }
+      el: { label: "Τρίτονο", short: "Τρίτονο" },
+      fi: { label: "Tritonus", short: "Tritonus" }
     },
     "P5": {
       en: { label: "Perfect 5th", short: "Perf. 5th" },
@@ -2606,7 +2766,8 @@ registerColocatedTables({
       tr: { label: "Tam Beşli", short: "Tam 5'li" },
       ar: { label: "خامسة تامة", short: "خامسة ت" },
       sv: { label: "Ren kvint", short: "Kvint" },
-      el: { label: "Καθαρή πέμπτη", short: "καθαρή 5η" }
+      el: { label: "Καθαρή πέμπτη", short: "καθαρή 5η" },
+      fi: { label: "Puhdas kvintti", short: "Kvintti" }
     },
     "m6": {
       en: { label: "Minor 6th", short: "min 6th" },
@@ -2622,7 +2783,8 @@ registerColocatedTables({
       tr: { label: "Küçük Altılı", short: "küç. 6'lı" },
       ar: { label: "سادسة صغيرة", short: "سادسة ص" },
       sv: { label: "Liten sext", short: "Liten sext" },
-      el: { label: "Μικρή έκτη", short: "μικρή 6η" }
+      el: { label: "Μικρή έκτη", short: "μικρή 6η" },
+      fi: { label: "Pieni seksti", short: "p. seksti" }
     },
     "M6": {
       en: { label: "Major 6th", short: "Maj 6th" },
@@ -2638,7 +2800,8 @@ registerColocatedTables({
       tr: { label: "Büyük Altılı", short: "Büy. 6'lı" },
       ar: { label: "سادسة كبيرة", short: "سادسة ك" },
       sv: { label: "Stor sext", short: "Stor sext" },
-      el: { label: "Μεγάλη έκτη", short: "μεγάλη 6η" }
+      el: { label: "Μεγάλη έκτη", short: "μεγάλη 6η" },
+      fi: { label: "Suuri seksti", short: "s. seksti" }
     },
     "m7": {
       en: { label: "Minor 7th", short: "min 7th" },
@@ -2654,7 +2817,8 @@ registerColocatedTables({
       tr: { label: "Küçük Yedili", short: "küç. 7'li" },
       ar: { label: "سابعة صغيرة", short: "سابعة ص" },
       sv: { label: "Liten septima", short: "Liten sept." },
-      el: { label: "Μικρή εβδόμη", short: "μικρή 7η" }
+      el: { label: "Μικρή εβδόμη", short: "μικρή 7η" },
+      fi: { label: "Pieni septimi", short: "p. septimi" }
     },
     "M7": {
       en: { label: "Major 7th", short: "Maj 7th" },
@@ -2670,7 +2834,8 @@ registerColocatedTables({
       tr: { label: "Büyük Yedili", short: "Büy. 7'li" },
       ar: { label: "سابعة كبيرة", short: "سابعة ك" },
       sv: { label: "Stor septima", short: "Stor sept." },
-      el: { label: "Μεγάλη εβδόμη", short: "μεγάλη 7η" }
+      el: { label: "Μεγάλη εβδόμη", short: "μεγάλη 7η" },
+      fi: { label: "Suuri septimi", short: "s. septimi" }
     },
     "P8": {
       en: { label: "Perfect Octave", short: "Octave" },
@@ -2686,7 +2851,8 @@ registerColocatedTables({
       tr: { label: "Tam Oktav", short: "Oktav" },
       ar: { label: "أوكتاف تام", short: "أوكتاف" },
       sv: { label: "Ren oktav", short: "Oktav" },
-      el: { label: "Καθαρή οκτάβα", short: "Οκτάβα" }
+      el: { label: "Καθαρή οκτάβα", short: "Οκτάβα" },
+      fi: { label: "Puhdas oktaavi", short: "Oktaavi" }
     },
     "m9": {
       en: { label: "Minor 9th", short: "min 9th" },
@@ -2702,7 +2868,8 @@ registerColocatedTables({
       tr: { label: "Küçük Dokuzlu", short: "küç. 9'lu" },
       ar: { label: "تاسعة صغيرة", short: "تاسعة ص" },
       sv: { label: "Liten nona", short: "Liten nona" },
-      el: { label: "Μικρή ενάτη", short: "μικρή 9η" }
+      el: { label: "Μικρή ενάτη", short: "μικρή 9η" },
+      fi: { label: "Pieni nooni", short: "p. nooni" }
     },
     "M9": {
       en: { label: "Major 9th", short: "Maj 9th" },
@@ -2718,7 +2885,8 @@ registerColocatedTables({
       tr: { label: "Büyük Dokuzlu", short: "Büy. 9'lu" },
       ar: { label: "تاسعة كبيرة", short: "تاسعة ك" },
       sv: { label: "Stor nona", short: "Stor nona" },
-      el: { label: "Μεγάλη ενάτη", short: "μεγάλη 9η" }
+      el: { label: "Μεγάλη ενάτη", short: "μεγάλη 9η" },
+      fi: { label: "Suuri nooni", short: "s. nooni" }
     },
     "m10": {
       en: { label: "Minor 10th", short: "min 10th" },
@@ -2734,7 +2902,8 @@ registerColocatedTables({
       tr: { label: "Küçük Onlu", short: "küç. 10'lu" },
       ar: { label: "عاشرة صغيرة", short: "عاشرة ص" },
       sv: { label: "Liten decima", short: "Liten dec." },
-      el: { label: "Μικρή δεκάτη", short: "μικρή 10η" }
+      el: { label: "Μικρή δεκάτη", short: "μικρή 10η" },
+      fi: { label: "Pieni desimi", short: "p. desimi" }
     },
     "M10": {
       en: { label: "Major 10th", short: "Maj 10th" },
@@ -2750,7 +2919,8 @@ registerColocatedTables({
       tr: { label: "Büyük Onlu", short: "Büy. 10'lu" },
       ar: { label: "عاشرة كبيرة", short: "عاشرة ك" },
       sv: { label: "Stor decima", short: "Stor dec." },
-      el: { label: "Μεγάλη δεκάτη", short: "μεγάλη 10η" }
+      el: { label: "Μεγάλη δεκάτη", short: "μεγάλη 10η" },
+      fi: { label: "Suuri desimi", short: "s. desimi" }
     }
   },
   chords: {
@@ -2768,7 +2938,8 @@ registerColocatedTables({
       tr: { symbol: "7", label: "Dominant 7'li (1–3–5–♭7)", short: "Dom. 7" },
       ar: { symbol: "7", label: "سباعي مسيطر (1–3–5–♭7)", short: "مسيطر 7" },
       sv: { symbol: "7", label: "Dominantseptima (1–3–5–♭7)", short: "Dom. 7" },
-      el: { symbol: "7", label: "Δεσπόζουσα με εβδόμη (1–3–5–♭7)", short: "Δεσπ. 7" }
+      el: { symbol: "7", label: "Δεσπόζουσα με εβδόμη (1–3–5–♭7)", short: "Δεσπ. 7" },
+      fi: { symbol: "7", label: "Dominanttiseptimisointu (1–3–5–♭7)", short: "Dom. 7" }
     },
     "maj": {
       en: { symbol: "maj", label: "Major Triad (1–3–5)", short: "Major" },
@@ -2784,7 +2955,8 @@ registerColocatedTables({
       tr: { symbol: "maj", label: "Majör Üçlü Akor (1–3–5)", short: "Majör" },
       ar: { symbol: "maj", label: "تآلف ثلاثي كبير (1–3–5)", short: "كبير" },
       sv: { symbol: "maj", label: "Durtreklang (1–3–5)", short: "Dur" },
-      el: { symbol: "maj", label: "Μείζονα τρίφωνη (1–3–5)", short: "Μείζονα" }
+      el: { symbol: "maj", label: "Μείζονα τρίφωνη (1–3–5)", short: "Μείζονα" },
+      fi: { symbol: "maj", label: "Duurikolmisointu (1–3–5)", short: "Duuri" }
     },
     "min": {
       en: { symbol: "m", label: "Minor Triad (1–♭3–5)", short: "Minor" },
@@ -2800,7 +2972,8 @@ registerColocatedTables({
       tr: { symbol: "m", label: "Minör Üçlü Akor (1–♭3–5)", short: "Minör" },
       ar: { symbol: "m", label: "تآلف ثلاثي صغير (1–♭3–5)", short: "صغير" },
       sv: { symbol: "m", label: "Molltreklang (1–♭3–5)", short: "Moll" },
-      el: { symbol: "m", label: "Ελάσσονα τρίφωνη (1–♭3–5)", short: "Ελάσσονα" }
+      el: { symbol: "m", label: "Ελάσσονα τρίφωνη (1–♭3–5)", short: "Ελάσσονα" },
+      fi: { symbol: "m", label: "Mollikolmisointu (1–♭3–5)", short: "Molli" }
     },
     "dim": {
       en: { symbol: "dim", label: "Diminished Triad (1–♭3–♭5)", short: "Diminished" },
@@ -2816,7 +2989,8 @@ registerColocatedTables({
       tr: { symbol: "dim", label: "Eksik Üçlü Akor (1–♭3–♭5)", short: "Eksik" },
       ar: { symbol: "dim", label: "تآلف ثلاثي ناقص (1–♭3–♭5)", short: "ناقص" },
       sv: { symbol: "dim", label: "Förminskad treklang (1–♭3–♭5)", short: "Förminskat" },
-      el: { symbol: "dim", label: "Ελαττωμένη τρίφωνη (1–♭3–♭5)", short: "Ελαττωμένη" }
+      el: { symbol: "dim", label: "Ελαττωμένη τρίφωνη (1–♭3–♭5)", short: "Ελαττωμένη" },
+      fi: { symbol: "dim", label: "Vähennetty kolmisointu (1–♭3–♭5)", short: "Vähennetty" }
     },
     "aug": {
       en: { symbol: "aug", label: "Augmented Triad (1–3–♯5)", short: "Augmented" },
@@ -2832,7 +3006,8 @@ registerColocatedTables({
       tr: { symbol: "aug", label: "Artık Üçlü Akor (1–3–♯5)", short: "Artık" },
       ar: { symbol: "aug", label: "تآلف ثلاثي زائد (1–3–♯5)", short: "زائد" },
       sv: { symbol: "aug", label: "Överstigande treklang (1–3–♯5)", short: "Överstigande" },
-      el: { symbol: "aug", label: "Αυξημένη τρίφωνη (1–3–♯5)", short: "Αυξημένη" }
+      el: { symbol: "aug", label: "Αυξημένη τρίφωνη (1–3–♯5)", short: "Αυξημένη" },
+      fi: { symbol: "aug", label: "Ylinouseva kolmisointu (1–3–♯5)", short: "Ylinouseva" }
     },
     "sus4": {
       en: { symbol: "sus4", label: "Suspended 4th (1–4–5)", short: "Sus 4" },
@@ -2848,7 +3023,8 @@ registerColocatedTables({
       tr: { symbol: "sus4", label: "Askılı Dörtlü (1–4–5)", short: "Sus 4" },
       ar: { symbol: "sus4", label: "معلّق رابعة (1–4–5)", short: "Sus 4" },
       sv: { symbol: "sus4", label: "Kvartförhållning (1–4–5)", short: "Sus 4" },
-      el: { symbol: "sus4", label: "Με καθυστέρηση τετάρτης (1–4–5)", short: "Sus 4" }
+      el: { symbol: "sus4", label: "Με καθυστέρηση τετάρτης (1–4–5)", short: "Sus 4" },
+      fi: { symbol: "sus4", label: "Sus4-sointu (1–4–5)", short: "Sus 4" }
     },
     "maj7": {
       en: { symbol: "maj7", label: "Major 7th (1–3–5–7)", short: "Major 7" },
@@ -2864,7 +3040,8 @@ registerColocatedTables({
       tr: { symbol: "maj7", label: "Majör 7'li (1–3–5–7)", short: "Majör 7" },
       ar: { symbol: "maj7", label: "سباعي كبير (1–3–5–7)", short: "كبير 7" },
       sv: { symbol: "maj7", label: "Stort septimackord (1–3–5–7)", short: "Maj 7" },
-      el: { symbol: "maj7", label: "Με μεγάλη εβδόμη (1–3–5–7)", short: "Maj7" }
+      el: { symbol: "maj7", label: "Με μεγάλη εβδόμη (1–3–5–7)", short: "Maj7" },
+      fi: { symbol: "maj7", label: "Suurseptimisointu (1–3–5–7)", short: "Maj 7" }
     },
     "m7": {
       en: { symbol: "m7", label: "Minor 7th (1–♭3–5–♭7)", short: "Minor 7" },
@@ -2880,7 +3057,8 @@ registerColocatedTables({
       tr: { symbol: "m7", label: "Minör 7'li (1–♭3–5–♭7)", short: "Minör 7" },
       ar: { symbol: "m7", label: "سباعي صغير (1–♭3–5–♭7)", short: "صغير 7" },
       sv: { symbol: "m7", label: "Mollseptimackord (1–♭3–5–♭7)", short: "Moll 7" },
-      el: { symbol: "m7", label: "Ελάσσονα με εβδόμη (1–♭3–5–♭7)", short: "m7" }
+      el: { symbol: "m7", label: "Ελάσσονα με εβδόμη (1–♭3–5–♭7)", short: "m7" },
+      fi: { symbol: "m7", label: "Molliseptimisointu (1–♭3–5–♭7)", short: "Molli 7" }
     },
     "sus2": {
       en: { symbol: "sus2", label: "Suspended 2nd (1–2–5)", short: "Sus 2" },
@@ -2896,7 +3074,8 @@ registerColocatedTables({
       tr: { symbol: "sus2", label: "Askılı İkili (1–2–5)", short: "Sus 2" },
       ar: { symbol: "sus2", label: "معلّق ثانية (1–2–5)", short: "Sus 2" },
       sv: { symbol: "sus2", label: "Sekundförhållning (1–2–5)", short: "Sus 2" },
-      el: { symbol: "sus2", label: "Με καθυστέρηση δευτέρας (1–2–5)", short: "Sus 2" }
+      el: { symbol: "sus2", label: "Με καθυστέρηση δευτέρας (1–2–5)", short: "Sus 2" },
+      fi: { symbol: "sus2", label: "Sus2-sointu (1–2–5)", short: "Sus 2" }
     },
     "m7b5": {
       en: { symbol: "m7♭5", label: "Half-Diminished (1–♭3–♭5–♭7)", short: "Half-Dim" },
@@ -2912,7 +3091,8 @@ registerColocatedTables({
       tr: { symbol: "m7♭5", label: "Yarı Eksik 7'li (1–♭3–♭5–♭7)", short: "Yarı Eksik" },
       ar: { symbol: "m7♭5", label: "نصف ناقص (1–♭3–♭5–♭7)", short: "نصف ناقص" },
       sv: { symbol: "m7♭5", label: "Halvförminskat (1–♭3–♭5–♭7)", short: "Halvförm." },
-      el: { symbol: "m7♭5", label: "Ημιελαττωμένη (1–♭3–♭5–♭7)", short: "Ημιελατ." }
+      el: { symbol: "m7♭5", label: "Ημιελαττωμένη (1–♭3–♭5–♭7)", short: "Ημιελατ." },
+      fi: { symbol: "m7♭5", label: "Puolivähennetty septimisointu (1–♭3–♭5–♭7)", short: "Puolivähennetty" }
     },
     "dim7": {
       en: { symbol: "°7", label: "Diminished 7th (1–♭3–♭5–♭♭7)", short: "Dim 7" },
@@ -2928,7 +3108,8 @@ registerColocatedTables({
       tr: { symbol: "°7", label: "Eksik 7'li (1–♭3–♭5–♭♭7)", short: "Eksik 7" },
       ar: { symbol: "°7", label: "سباعي ناقص (1–♭3–♭5–♭♭7)", short: "ناقص 7" },
       sv: { symbol: "°7", label: "Förminskat septimackord (1–♭3–♭5–♭♭7)", short: "Förm. 7" },
-      el: { symbol: "°7", label: "Ελαττωμένη με εβδόμη (1–♭3–♭5–♭♭7)", short: "Dim7" }
+      el: { symbol: "°7", label: "Ελαττωμένη με εβδόμη (1–♭3–♭5–♭♭7)", short: "Dim7" },
+      fi: { symbol: "°7", label: "Vähennetty septimisointu (1–♭3–♭5–♭♭7)", short: "Dim 7" }
     },
     "mMaj7": {
       en: { symbol: "m(maj7)", label: "Minor Major 7th (1–♭3–5–7)", short: "Min-Maj7" },
@@ -2944,7 +3125,8 @@ registerColocatedTables({
       tr: { symbol: "m(maj7)", label: "Minör-Majör 7'li (1–♭3–5–7)", short: "Min-Maj7" },
       ar: { symbol: "m(maj7)", label: "صغير سباعي كبير (1–♭3–5–7)", short: "صغير-كبير7" },
       sv: { symbol: "m(maj7)", label: "Moll med stor septima (1–♭3–5–7)", short: "Moll-maj7" },
-      el: { symbol: "m(maj7)", label: "Ελάσσονα με μεγάλη εβδόμη (1–♭3–5–7)", short: "m(maj7)" }
+      el: { symbol: "m(maj7)", label: "Ελάσσονα με μεγάλη εβδόμη (1–♭3–5–7)", short: "m(maj7)" },
+      fi: { symbol: "m(maj7)", label: "Molli ja suuri septimi (1–♭3–5–7)", short: "Molli maj7" }
     },
     "maj9": {
       en: { symbol: "maj9", label: "Major 9th (1–3–5–7–9)", short: "Major 9" },
@@ -2960,7 +3142,8 @@ registerColocatedTables({
       tr: { symbol: "maj9", label: "Majör 9'lu (1–3–5–7–9)", short: "Majör 9" },
       ar: { symbol: "maj9", label: "تاسعي كبير (1–3–5–7–9)", short: "كبير 9" },
       sv: { symbol: "maj9", label: "Dur med stor nona (1–3–5–7–9)", short: "Maj 9" },
-      el: { symbol: "maj9", label: "Μείζονα με ενάτη (1–3–5–7–9)", short: "Maj9" }
+      el: { symbol: "maj9", label: "Μείζονα με ενάτη (1–3–5–7–9)", short: "Maj9" },
+      fi: { symbol: "maj9", label: "Suurnoonisointu (1–3–5–7–9)", short: "Maj 9" }
     },
     "7b9": {
       en: { symbol: "7♭9", label: "Dominant 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
@@ -2976,7 +3159,8 @@ registerColocatedTables({
       tr: { symbol: "7♭9", label: "Dominant 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
       ar: { symbol: "7♭9", label: "مسيطر 7♭9 (1–3–5–♭7–♭9)", short: "مسيطر 7♭9" },
       sv: { symbol: "7♭9", label: "Dominant 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
-      el: { symbol: "7♭9", label: "Δεσπόζουσα 7♭9 (1–3–5–♭7–♭9)", short: "Δεσπ. 7♭9" }
+      el: { symbol: "7♭9", label: "Δεσπόζουσα 7♭9 (1–3–5–♭7–♭9)", short: "Δεσπ. 7♭9" },
+      fi: { symbol: "7♭9", label: "Dominantti 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" }
     },
     "7s9": {
       en: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
@@ -2992,7 +3176,8 @@ registerColocatedTables({
       tr: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
       ar: { symbol: "7♯9", label: "مسيطر 7♯9 (1–3–5–♭7–♯9)", short: "مسيطر 7♯9" },
       sv: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
-      el: { symbol: "7♯9", label: "Δεσπόζουσα 7♯9 (1–3–5–♭7–♯9)", short: "Δεσπ. 7♯9" }
+      el: { symbol: "7♯9", label: "Δεσπόζουσα 7♯9 (1–3–5–♭7–♯9)", short: "Δεσπ. 7♯9" },
+      fi: { symbol: "7♯9", label: "Dominantti 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" }
     },
     "6": {
       en: { symbol: "6", label: "Major with Major 6th (1–3–5–6)", short: "Major 6" },
@@ -3008,7 +3193,8 @@ registerColocatedTables({
       tr: { symbol: "6", label: "Büyük altılılı majör (1–3–5–6)", short: "Majör 6" },
       ar: { symbol: "6", label: "كبير مع سادسة كبيرة (1–3–5–6)", short: "كبير 6" },
       sv: { symbol: "6", label: "Dur med stor sext (1–3–5–6)", short: "Dur 6" },
-      el: { symbol: "6", label: "Μείζονα με μεγάλη έκτη (1–3–5–6)", short: "Μείζονα 6" }
+      el: { symbol: "6", label: "Μείζονα με μεγάλη έκτη (1–3–5–6)", short: "Μείζονα 6" },
+      fi: { symbol: "6", label: "Duuri ja suuri seksti (1–3–5–6)", short: "Duuri 6" }
     },
     "m6": {
       en: { symbol: "m6", label: "Minor with Major 6th (1–♭3–5–6)", short: "Minor 6" },
@@ -3024,7 +3210,8 @@ registerColocatedTables({
       tr: { symbol: "m6", label: "Büyük altılılı minör (1–♭3–5–6)", short: "Minör 6" },
       ar: { symbol: "m6", label: "صغير مع سادسة كبيرة (1–♭3–5–6)", short: "صغير 6" },
       sv: { symbol: "m6", label: "Moll med stor sext (1–♭3–5–6)", short: "Moll 6" },
-      el: { symbol: "m6", label: "Ελάσσονα με μεγάλη έκτη (1–♭3–5–6)", short: "Ελάσσονα 6" }
+      el: { symbol: "m6", label: "Ελάσσονα με μεγάλη έκτη (1–♭3–5–6)", short: "Ελάσσονα 6" },
+      fi: { symbol: "m6", label: "Molli ja suuri seksti (1–♭3–5–6)", short: "Molli 6" }
     }
   },
   chordInversions: {
@@ -3042,7 +3229,8 @@ registerColocatedTables({
       tr: { symbol: "Bas: 1", label: "Kök Durum (Bas: Kök Ses)", short: "Kök Durum" },
       ar: { symbol: "Bass: 1", label: "الوضع الأساسي (الباص: النغمة الأساسية)", short: "الوضع الأساسي" },
       sv: { symbol: "Bas: 1", label: "Grundläge (bas: grundton)", short: "Grundläge" },
-      el: { symbol: "Μπάσο: 1", label: "Ευθεία κατάσταση (μπάσο: θεμέλιος)", short: "Ευθεία κατάσταση" }
+      el: { symbol: "Μπάσο: 1", label: "Ευθεία κατάσταση (μπάσο: θεμέλιος)", short: "Ευθεία κατάσταση" },
+      fi: { symbol: "Basso: 1", label: "Perusmuoto (basso: pohjasävel)", short: "Perusmuoto" }
     },
     "inv1": {
       en: { symbol: "Bass: 3", label: "1st Inversion (Bass: 3rd)", short: "1st Inversion" },
@@ -3058,7 +3246,8 @@ registerColocatedTables({
       tr: { symbol: "Bas: 3", label: "1. Çevrim (Bas: 3'lü)", short: "1. Çevrim" },
       ar: { symbol: "Bass: 3", label: "الانقلاب الأول (الباص: الثالثة)", short: "الانقلاب 1" },
       sv: { symbol: "Bas: 3", label: "1:a omvändningen (bas: ters)", short: "1:a omvändningen" },
-      el: { symbol: "Μπάσο: 3", label: "1η αναστροφή (μπάσο: τρίτη)", short: "1η αναστροφή" }
+      el: { symbol: "Μπάσο: 3", label: "1η αναστροφή (μπάσο: τρίτη)", short: "1η αναστροφή" },
+      fi: { symbol: "Basso: 3", label: "1. käännös (basso: terssi)", short: "1. käännös" }
     },
     "inv2": {
       en: { symbol: "Bass: 5", label: "2nd Inversion (Bass: 5th)", short: "2nd Inversion" },
@@ -3074,7 +3263,8 @@ registerColocatedTables({
       tr: { symbol: "Bas: 5", label: "2. Çevrim (Bas: 5'li)", short: "2. Çevrim" },
       ar: { symbol: "Bass: 5", label: "الانقلاب الثاني (الباص: الخامسة)", short: "الانقلاب 2" },
       sv: { symbol: "Bas: 5", label: "2:a omvändningen (bas: kvint)", short: "2:a omvändningen" },
-      el: { symbol: "Μπάσο: 5", label: "2η αναστροφή (μπάσο: πέμπτη)", short: "2η αναστροφή" }
+      el: { symbol: "Μπάσο: 5", label: "2η αναστροφή (μπάσο: πέμπτη)", short: "2η αναστροφή" },
+      fi: { symbol: "Basso: 5", label: "2. käännös (basso: kvintti)", short: "2. käännös" }
     },
     "inv3": {
       en: { symbol: "Bass: 7", label: "3rd Inversion (Bass: 7th)", short: "3rd Inversion" },
@@ -3090,7 +3280,8 @@ registerColocatedTables({
       tr: { symbol: "Bas: 7", label: "3. Çevrim (Bas: 7'li)", short: "3. Çevrim" },
       ar: { symbol: "Bass: 7", label: "الانقلاب الثالث (الباص: السابعة)", short: "الانقلاب 3" },
       sv: { symbol: "Bas: 7", label: "3:e omvändningen (bas: septima)", short: "3:e omvändningen" },
-      el: { symbol: "Μπάσο: 7", label: "3η αναστροφή (μπάσο: εβδόμη)", short: "3η αναστροφή" }
+      el: { symbol: "Μπάσο: 7", label: "3η αναστροφή (μπάσο: εβδόμη)", short: "3η αναστροφή" },
+      fi: { symbol: "Basso: 7", label: "3. käännös (basso: septimi)", short: "3. käännös" }
     }
   },
   solfegeStepsLabel: {
@@ -3108,7 +3299,8 @@ registerColocatedTables({
       tr: "Kök Ses (Do)",
       ar: "النغمة الأساسية (Do)",
       sv: "Grundton (Do)",
-      el: "Θεμέλιος (Do)"
+      el: "Θεμέλιος (Do)",
+      fi: "Perussävel (Do)"
     },
     "Re": {
       en: "2nd Degree (Re → Do)",
@@ -3124,7 +3316,8 @@ registerColocatedTables({
       tr: "2. Derece (Re → Do)",
       ar: "الدرجة الثانية (Re → Do)",
       sv: "2:a steget (Re → Do)",
-      el: "2η βαθμίδα (Re → Do)"
+      el: "2η βαθμίδα (Re → Do)",
+      fi: "2. aste (Re → Do)"
     },
     "Mi": {
       en: "3rd Degree (Mi → Do)",
@@ -3140,7 +3333,8 @@ registerColocatedTables({
       tr: "3. Derece (Mi → Do)",
       ar: "الدرجة الثالثة (Mi → Do)",
       sv: "3:e steget (Mi → Do)",
-      el: "3η βαθμίδα (Mi → Do)"
+      el: "3η βαθμίδα (Mi → Do)",
+      fi: "3. aste (Mi → Do)"
     },
     "Me": {
       en: "Minor 3rd (Me → Do)",
@@ -3156,7 +3350,8 @@ registerColocatedTables({
       tr: "Küçük Üçlü (Me → Do)",
       ar: "الثالثة الصغيرة (Me → Do)",
       sv: "Liten ters (Me → Do)",
-      el: "Μικρή τρίτη (Me → Do)"
+      el: "Μικρή τρίτη (Me → Do)",
+      fi: "Pieni terssi (Me → Do)"
     },
     "Fa": {
       en: "4th Degree (Fa → Do)",
@@ -3172,7 +3367,8 @@ registerColocatedTables({
       tr: "4. Derece (Fa → Do)",
       ar: "الدرجة الرابعة (Fa → Do)",
       sv: "4:e steget (Fa → Do)",
-      el: "4η βαθμίδα (Fa → Do)"
+      el: "4η βαθμίδα (Fa → Do)",
+      fi: "4. aste (Fa → Do)"
     },
     "Sol": {
       en: "5th Degree (Sol → Do)",
@@ -3188,7 +3384,8 @@ registerColocatedTables({
       tr: "5. Derece (Sol → Do)",
       ar: "الدرجة الخامسة (Sol → Do)",
       sv: "5:e steget (Sol → Do)",
-      el: "5η βαθμίδα (Sol → Do)"
+      el: "5η βαθμίδα (Sol → Do)",
+      fi: "5. aste (Sol → Do)"
     },
     "La": {
       en: "6th Degree (La → Do)",
@@ -3204,7 +3401,8 @@ registerColocatedTables({
       tr: "6. Derece (La → Do)",
       ar: "الدرجة السادسة (La → Do)",
       sv: "6:e steget (La → Do)",
-      el: "6η βαθμίδα (La → Do)"
+      el: "6η βαθμίδα (La → Do)",
+      fi: "6. aste (La → Do)"
     },
     "Le": {
       en: "Minor 6th (Le → Do)",
@@ -3220,7 +3418,8 @@ registerColocatedTables({
       tr: "Küçük Altılı (Le → Do)",
       ar: "السادسة الصغيرة (Le → Do)",
       sv: "Liten sext (Le → Do)",
-      el: "Μικρή έκτη (Le → Do)"
+      el: "Μικρή έκτη (Le → Do)",
+      fi: "Pieni seksti (Le → Do)"
     },
     "Ti": {
       en: "Leading Tone (Ti → Do)",
@@ -3236,7 +3435,8 @@ registerColocatedTables({
       tr: "Yeden Ses (Ti → Do)",
       ar: "النغمة الحسّاسة (Ti → Do)",
       sv: "Ledton (Ti → Do)",
-      el: "Προσαγωγέας (Ti → Do)"
+      el: "Προσαγωγέας (Ti → Do)",
+      fi: "Johtosävel (Ti → Do)"
     },
     "Te": {
       en: "Minor 7th (Te → Do)",
@@ -3252,7 +3452,8 @@ registerColocatedTables({
       tr: "Küçük Yedili (Te → Do)",
       ar: "السابعة الصغيرة (Te → Do)",
       sv: "Liten septima (Te → Do)",
-      el: "Μικρή εβδόμη (Te → Do)"
+      el: "Μικρή εβδόμη (Te → Do)",
+      fi: "Pieni septimi (Te → Do)"
     },
     "Do_high": {
       en: "Upper Tonic (Do)",
@@ -3268,7 +3469,8 @@ registerColocatedTables({
       tr: "Üst Tonik (Do)",
       ar: "القرار العلوي (Do)",
       sv: "Övre grundton (Do)",
-      el: "Πάνω τονική (Do)"
+      el: "Πάνω τονική (Do)",
+      fi: "Ylempi perussävel (Do)"
     }
   },
   melodyRanges: {
@@ -3286,7 +3488,8 @@ registerColocatedTables({
       tr: { label: "Do–Fa", badge: "Do–Fa" },
       ar: { label: "Do–Fa", badge: "Do–Fa" },
       sv: { label: "Do–Fa", badge: "Do–Fa" },
-      el: { label: "Do–Fa", badge: "Do–Fa" }
+      el: { label: "Do–Fa", badge: "Do–Fa" },
+      fi: { label: "Do–Fa", badge: "Do–Fa" }
     },
     "sol-do": {
       en: { label: "Sol–Do", badge: "Sol–Do" },
@@ -3302,7 +3505,8 @@ registerColocatedTables({
       tr: { label: "Sol–Do", badge: "Sol–Do" },
       ar: { label: "Sol–Do", badge: "Sol–Do" },
       sv: { label: "Sol–Do", badge: "Sol–Do" },
-      el: { label: "Sol–Do", badge: "Sol–Do" }
+      el: { label: "Sol–Do", badge: "Sol–Do" },
+      fi: { label: "Sol–Do", badge: "Sol–Do" }
     },
     "full": {
       en: { label: "Full Key", badge: "Do–Do" },
@@ -3318,7 +3522,8 @@ registerColocatedTables({
       tr: { label: "Tam Tonalite", badge: "Do–Do" },
       ar: { label: "السلم الكامل", badge: "Do–Do" },
       sv: { label: "Hela tonarten", badge: "Do–Do" },
-      el: { label: "Όλη η τονικότητα", badge: "Do–Do" }
+      el: { label: "Όλη η τονικότητα", badge: "Do–Do" },
+      fi: { label: "Koko sävellaji", badge: "Do–Do" }
     }
   },
   rhythmMeters: {
@@ -3336,7 +3541,8 @@ registerColocatedTables({
       tr: { short: "4/4 Standart", label: "4/4 Ölçü (4 Dörtlük)" },
       ar: { short: "4/4 شائع", label: "وزن 4/4 (4 نبضات سوداء)" },
       sv: { short: "Vanlig 4/4", label: "4/4-takt (4 fjärdedelar)" },
-      el: { short: "Κοινό 4/4", label: "Μέτρο 4/4 (4 τέταρτα)" }
+      el: { short: "Κοινό 4/4", label: "Μέτρο 4/4 (4 τέταρτα)" },
+      fi: { short: "Tavallinen 4/4", label: "4/4-tahti (4 neljäsosaa)" }
     },
     "3/4": {
       en: { short: "3/4 Waltz", label: "3/4 Time (Waltz)" },
@@ -3352,7 +3558,8 @@ registerColocatedTables({
       tr: { short: "3/4 Vals", label: "3/4 Ölçü (Vals)" },
       ar: { short: "3/4 فالس", label: "وزن 3/4 (فالس)" },
       sv: { short: "3/4-vals", label: "3/4-takt (vals)" },
-      el: { short: "3/4 βαλς", label: "Μέτρο 3/4 (βαλς)" }
+      el: { short: "3/4 βαλς", label: "Μέτρο 3/4 (βαλς)" },
+      fi: { short: "3/4 Valssi", label: "3/4-tahti (valssi)" }
     },
     "2/4": {
       en: { short: "2/4 March", label: "2/4 Time (March)" },
@@ -3368,7 +3575,8 @@ registerColocatedTables({
       tr: { short: "2/4 Marş", label: "2/4 Ölçü (Marş)" },
       ar: { short: "2/4 مارش", label: "وزن 2/4 (مارش)" },
       sv: { short: "2/4-marsch", label: "2/4-takt (marsch)" },
-      el: { short: "2/4 εμβατήριο", label: "Μέτρο 2/4 (εμβατήριο)" }
+      el: { short: "2/4 εμβατήριο", label: "Μέτρο 2/4 (εμβατήριο)" },
+      fi: { short: "2/4 Marssi", label: "2/4-tahti (marssi)" }
     },
     "6/8": {
       en: { short: "6/8 Swinging", label: "6/8 Time (Compound 2×3)" },
@@ -3384,7 +3592,8 @@ registerColocatedTables({
       tr: { short: "6/8 Sallantılı", label: "6/8 Ölçü (Bileşik 2×3)" },
       ar: { short: "6/8 متأرجح", label: "وزن 6/8 (مركّب 2×3)" },
       sv: { short: "6/8 gungande", label: "6/8-takt (sammansatt 2×3)" },
-      el: { short: "6/8 με λίκνισμα", label: "Μέτρο 6/8 (σύνθετο 2×3)" }
+      el: { short: "6/8 με λίκνισμα", label: "Μέτρο 6/8 (σύνθετο 2×3)" },
+      fi: { short: "6/8 Keinuva", label: "6/8-tahti (yhdistetty 2×3)" }
     },
     "5/4": {
       en: { short: "Odd 3 + 2", label: "5/4 Time (Odd Meter 3+2)" },
@@ -3400,7 +3609,8 @@ registerColocatedTables({
       tr: { short: "Aksak 3 + 2", label: "5/4 Ölçü (Aksak 3+2)" },
       ar: { short: "فردي 3 + 2", label: "وزن 5/4 (وزن فردي 3+2)" },
       sv: { short: "Udda 3 + 2", label: "5/4-takt (udda 3+2)" },
-      el: { short: "Ασύμμετρο 3 + 2", label: "Μέτρο 5/4 (ασύμμετρο 3+2)" }
+      el: { short: "Ασύμμετρο 3 + 2", label: "Μέτρο 5/4 (ασύμμετρο 3+2)" },
+      fi: { short: "Vaihtojakoinen 3 + 2", label: "5/4-tahti (vaihtojakoinen 3+2)" }
     },
     "7/8": {
       en: { short: "Odd 2+2+3", label: "7/8 Time (Odd Meter 7/8)" },
@@ -3416,7 +3626,8 @@ registerColocatedTables({
       tr: { short: "Aksak 2+2+3", label: "7/8 Ölçü (Aksak 7/8)" },
       ar: { short: "فردي 2+2+3", label: "وزن 7/8 (وزن فردي 7/8)" },
       sv: { short: "Udda 2+2+3", label: "7/8-takt (udda 7/8)" },
-      el: { short: "Ασύμμετρο 2+2+3", label: "Μέτρο 7/8 (ασύμμετρο 7/8)" }
+      el: { short: "Ασύμμετρο 2+2+3", label: "Μέτρο 7/8 (ασύμμετρο 7/8)" },
+      fi: { short: "Vaihtojakoinen 2+2+3", label: "7/8-tahti (vaihtojakoinen 7/8)" }
     }
   },
   rhythmCells: {
@@ -3434,7 +3645,8 @@ registerColocatedTables({
       tr: { symbol: "♩", short: "Dörtlük", label: "Dörtlük Nota (1 vuruş)" },
       ar: { symbol: "♩", short: "سوداء", label: "نغمة سوداء (نبضة واحدة)" },
       sv: { symbol: "♩", short: "Fjärdedel", label: "Fjärdedelsnot (1 slag)" },
-      el: { symbol: "♩", short: "Τέταρτο", label: "Τέταρτο (1 χτύπος)" }
+      el: { symbol: "♩", short: "Τέταρτο", label: "Τέταρτο (1 χτύπος)" },
+      fi: { symbol: "♩", short: "Neljäsosa", label: "Neljäsosanuotti (1 isku)" }
     },
     "eighth2": {
       en: { symbol: "♫", short: "2 Eighths", label: "Eighth-Note Pair (1-and)" },
@@ -3450,7 +3662,8 @@ registerColocatedTables({
       tr: { symbol: "♫", short: "2 Sekizlik", label: "İki Sekizlik Nota (1-ve)" },
       ar: { symbol: "♫", short: "ذاتا سن", label: "زوج ذات سن (1-و)" },
       sv: { symbol: "♫", short: "2 åttondelar", label: "Åttondelspar (1-och)" },
-      el: { symbol: "♫", short: "2 όγδοα", label: "Ζευγάρι ογδόων (1-και)" }
+      el: { symbol: "♫", short: "2 όγδοα", label: "Ζευγάρι ογδόων (1-και)" },
+      fi: { symbol: "♫", short: "2 kahdeksasosaa", label: "Kahdeksasosapari (1 ja)" }
     },
     "rest": {
       en: { symbol: "Rest", short: "Rest", label: "Quarter Rest (Silence)" },
@@ -3466,7 +3679,8 @@ registerColocatedTables({
       tr: { symbol: "Es", short: "Es", label: "Dörtlük Es (Sessizlik)" },
       ar: { symbol: "سكتة", short: "سكتة", label: "سكتة سوداء (صمت)" },
       sv: { symbol: "Paus", short: "Paus", label: "Fjärdedelspaus (tystnad)" },
-      el: { symbol: "Παύση", short: "Παύση", label: "Παύση τετάρτου (σιωπή)" }
+      el: { symbol: "Παύση", short: "Παύση", label: "Παύση τετάρτου (σιωπή)" },
+      fi: { symbol: "Tauko", short: "Tauko", label: "Neljäsosatauko (hiljaisuus)" }
     },
     "offbeat": {
       en: { symbol: "and", short: "Offbeat", label: "Eighth Rest + Eighth Note (“and”)" },
@@ -3482,7 +3696,8 @@ registerColocatedTables({
       tr: { symbol: "ve", short: "Offbeat", label: "Sekizlik Es + Sekizlik Nota («ve»)" },
       ar: { symbol: "و", short: "خارج النبضة", label: "سكتة ذات سن + ذات سن («و»)" },
       sv: { symbol: "och", short: "Offbeat", label: "Åttondelspaus + åttondel (”och”)" },
-      el: { symbol: "και", short: "Off-beat", label: "Παύση ογδόου + όγδοο («και»)" }
+      el: { symbol: "και", short: "Off-beat", label: "Παύση ογδόου + όγδοο («και»)" },
+      fi: { symbol: "ja", short: "Takapotku", label: "Kahdeksasosatauko + kahdeksasosa (”ja”)" }
     },
     "triplet": {
       en: { symbol: "3×♪", short: "Triplet", label: "Eighth-Note Triplet (3 equal)" },
@@ -3498,7 +3713,8 @@ registerColocatedTables({
       tr: { symbol: "3×♪", short: "Üçleme", label: "Sekizlik Üçleme (3 eşit)" },
       ar: { symbol: "3×♪", short: "ثلاثية", label: "ثلاثية ذات سن (3 متساوية)" },
       sv: { symbol: "3×♪", short: "Triol", label: "Åttondelstriol (3 lika)" },
-      el: { symbol: "3×♪", short: "Τρίηχο", label: "Τρίηχο ογδόων (3 ίσα)" }
+      el: { symbol: "3×♪", short: "Τρίηχο", label: "Τρίηχο ογδόων (3 ίσα)" },
+      fi: { symbol: "3×♪", short: "Trioli", label: "Kahdeksasosatrioli (3 yhtä pitkää)" }
     },
     "eighths16": {
       en: { symbol: "♪♬", short: "8th + two 16s", label: "Eighth + Two 16ths" },
@@ -3514,7 +3730,8 @@ registerColocatedTables({
       tr: { symbol: "♪♬", short: "8'lik + iki 16'lık", label: "Bir Sekizlik + İki Onaltılık" },
       ar: { symbol: "♪♬", short: "ذات سن + سِنَّين", label: "ذات سن + ذاتا سِنَّين" },
       sv: { symbol: "♪♬", short: "8-del + två 16-delar", label: "Åttondel + två sextondelar" },
-      el: { symbol: "♪♬", short: "Όγδοο + δύο 16α", label: "Όγδοο + δύο δέκατα έκτα" }
+      el: { symbol: "♪♬", short: "Όγδοο + δύο 16α", label: "Όγδοο + δύο δέκατα έκτα" },
+      fi: { symbol: "♪♬", short: "8-osa + kaksi 16-osaa", label: "Kahdeksasosa + kaksi kuudestoistaosaa" }
     },
     "sixteenths8": {
       en: { symbol: "♬♪", short: "Two 16s + 8th", label: "Two 16ths + Eighth" },
@@ -3530,7 +3747,8 @@ registerColocatedTables({
       tr: { symbol: "♬♪", short: "İki 16'lık + 8'lik", label: "İki Onaltılık + Bir Sekizlik" },
       ar: { symbol: "♬♪", short: "سِنَّين + ذات سن", label: "ذاتا سِنَّين + ذات سن" },
       sv: { symbol: "♬♪", short: "Två 16-delar + 8-del", label: "Två sextondelar + åttondel" },
-      el: { symbol: "♬♪", short: "Δύο 16α + όγδοο", label: "Δύο δέκατα έκτα + όγδοο" }
+      el: { symbol: "♬♪", short: "Δύο 16α + όγδοο", label: "Δύο δέκατα έκτα + όγδοο" },
+      fi: { symbol: "♬♪", short: "Kaksi 16-osaa + 8-osa", label: "Kaksi kuudestoistaosaa + kahdeksasosa" }
     },
     "sixteenth4": {
       en: { symbol: "♬", short: "4× 16ths", label: "Four 16th Notes" },
@@ -3546,7 +3764,8 @@ registerColocatedTables({
       tr: { symbol: "♬", short: "4× 16'lık", label: "Dört Onaltılık Nota" },
       ar: { symbol: "♬", short: "4× ذات سِنَّين", label: "أربع نغمات ذات سِنَّين" },
       sv: { symbol: "♬", short: "4× 16-delar", label: "Fyra sextondelar" },
-      el: { symbol: "♬", short: "4× 16α", label: "Τέσσερα δέκατα έκτα" }
+      el: { symbol: "♬", short: "4× 16α", label: "Τέσσερα δέκατα έκτα" },
+      fi: { symbol: "♬", short: "4× 16-osa", label: "Neljä kuudestoistaosaa" }
     },
     "dotEighth16": {
       en: { symbol: "♩.♬", short: "Long–Short", label: "Dotted Eighth + 16th" },
@@ -3562,7 +3781,8 @@ registerColocatedTables({
       tr: { symbol: "♩.♬", short: "Uzun–Kısa", label: "Noktalı Sekizlik + Onaltılık" },
       ar: { symbol: "♩.♬", short: "طويل–قصير", label: "ذات سن منقوطة + ذات سِنَّين" },
       sv: { symbol: "♩.♬", short: "Lång–kort", label: "Punkterad åttondel + sextondel" },
-      el: { symbol: "♩.♬", short: "Μακρύ–κοντό", label: "Παρεστιγμένο όγδοο + 16ο" }
+      el: { symbol: "♩.♬", short: "Μακρύ–κοντό", label: "Παρεστιγμένο όγδοο + 16ο" },
+      fi: { symbol: "♩.♬", short: "Pitkä–lyhyt", label: "Pisteellinen kahdeksasosa + kuudestoistaosa" }
     },
     "sixteenDotEighth": {
       en: { symbol: "♬♩.", short: "Short–Long", label: "16th + Dotted Eighth" },
@@ -3578,7 +3798,8 @@ registerColocatedTables({
       tr: { symbol: "♬♩.", short: "Kısa–Uzun", label: "Onaltılık + Noktalı Sekizlik" },
       ar: { symbol: "♬♩.", short: "قصير–طويل", label: "ذات سِنَّين + ذات سن منقوطة" },
       sv: { symbol: "♬♩.", short: "Kort–lång", label: "Sextondel + punkterad åttondel" },
-      el: { symbol: "♬♩.", short: "Κοντό–μακρύ", label: "16ο + παρεστιγμένο όγδοο" }
+      el: { symbol: "♬♩.", short: "Κοντό–μακρύ", label: "16ο + παρεστιγμένο όγδοο" },
+      fi: { symbol: "♬♩.", short: "Lyhyt–pitkä", label: "Kuudestoistaosa + pisteellinen kahdeksasosa" }
     },
     "sync16": {
       en: { symbol: "Sync.", short: "16th Sync.", label: "16th Rest + 16th Syncopation" },
@@ -3594,7 +3815,8 @@ registerColocatedTables({
       tr: { symbol: "Senk.", short: "16'lık Senkop", label: "Onaltılık Es + Onaltılık Senkop" },
       ar: { symbol: "سنكوب", short: "سنكوب 16", label: "سكتة ذات سِنَّين + سنكوب" },
       sv: { symbol: "Synk.", short: "16-delssynkop", label: "Sextondelspaus + sextondelssynkop" },
-      el: { symbol: "Συγκ.", short: "Συγκοπή 16ων", label: "Παύση 16ου + συγκοπή 16ων" }
+      el: { symbol: "Συγκ.", short: "Συγκοπή 16ων", label: "Παύση 16ου + συγκοπή 16ων" },
+      fi: { symbol: "Synk.", short: "16-osasynkooppi", label: "Kuudestoistaosatauko + kuudestoistaosasynkooppi" }
     }
   },
   rhythmTapLevels: {
@@ -3612,7 +3834,8 @@ registerColocatedTables({
       tr: "Nabız Çapası",
       ar: "مرساة النبض",
       sv: "Pulsankare",
-      el: "Σταθερός παλμός"
+      el: "Σταθερός παλμός",
+      fi: "Sykkeen ankkuri"
     },
     "2": {
       en: "Eighths & 3/4",
@@ -3628,7 +3851,8 @@ registerColocatedTables({
       tr: "Sekizlikler ve 3/4",
       ar: "ذوات السن و3/4",
       sv: "Åttondelar och 3/4",
-      el: "Όγδοα και 3/4"
+      el: "Όγδοα και 3/4",
+      fi: "Kahdeksasosat ja 3/4"
     },
     "3": {
       en: "Syncopation & Triplets",
@@ -3644,7 +3868,8 @@ registerColocatedTables({
       tr: "Senkop ve Üçlemeler",
       ar: "السنكوب والثلاثيات",
       sv: "Synkoper och trioler",
-      el: "Συγκοπές και τρίηχα"
+      el: "Συγκοπές και τρίηχα",
+      fi: "Synkoopit ja triolit"
     },
     "4": {
       en: "Blind Mode",
@@ -3660,7 +3885,8 @@ registerColocatedTables({
       tr: "Kör Mod",
       ar: "الوضع الأعمى",
       sv: "I blindo",
-      el: "Στα τυφλά"
+      el: "Στα τυφλά",
+      fi: "Sokkolento"
     }
   },
   rhythmGrooves: {
@@ -3678,7 +3904,8 @@ registerColocatedTables({
       tr: { roman: "Marş", short: "Vurgu 1 ve 3", label: "Marş (Trampet 1 ve 3'te)" },
       ar: { roman: "مارش", short: "نبر 1 و3", label: "مارش (السنير على 1 و3)" },
       sv: { roman: "Marsch", short: "Accent på 1 och 3", label: "Marsch (virvel på 1 och 3)" },
-      el: { roman: "Εμβατήριο", short: "Τονισμός 1 και 3", label: "Εμβατήριο (snare στο 1 και 3)" }
+      el: { roman: "Εμβατήριο", short: "Τονισμός 1 και 3", label: "Εμβατήριο (snare στο 1 και 3)" },
+      fi: { roman: "Marssi", short: "Paino iskuilla 1 ja 3", label: "Marssi (virveli iskuilla 1 ja 3)" }
     },
     "backbeat": {
       en: { roman: "Backbeat", short: "Pop/Rock 2 & 4", label: "Backbeat (Snare on 2 & 4)" },
@@ -3694,7 +3921,8 @@ registerColocatedTables({
       tr: { roman: "Backbeat", short: "Pop/Rock 2 ve 4", label: "Backbeat (Trampet 2 ve 4'te)" },
       ar: { roman: "باك بيت", short: "بوب/روك 2 و4", label: "باك بيت (السنير على 2 و4)" },
       sv: { roman: "Backbeat", short: "Pop/rock 2 och 4", label: "Backbeat (virvel på 2 och 4)" },
-      el: { roman: "Backbeat", short: "Pop/rock 2 και 4", label: "Backbeat (snare στο 2 και 4)" }
+      el: { roman: "Backbeat", short: "Pop/rock 2 και 4", label: "Backbeat (snare στο 2 και 4)" },
+      fi: { roman: "Backbeat", short: "Pop/rock 2 ja 4", label: "Backbeat (virveli iskuilla 2 ja 4)" }
     },
     "syncopation": {
       en: { roman: "Syncop.", short: "Upbeat “and”", label: "Syncopated Groove (Offbeats)" },
@@ -3710,7 +3938,8 @@ registerColocatedTables({
       tr: { roman: "Senkop", short: "Ara vuruş «ve»", label: "Senkoplu Groove (Offbeat'ler)" },
       ar: { roman: "سنكوب", short: "نبضة «و»", label: "جروف مسنكوب (خارج النبضة)" },
       sv: { roman: "Synkop.", short: "Mellanslag ”och”", label: "Synkoperad groove (offbeats)" },
-      el: { roman: "Συγκοπή", short: "Στο «και»", label: "Γκρουβ με συγκοπές (off-beat)" }
+      el: { roman: "Συγκοπή", short: "Στο «και»", label: "Γκρουβ με συγκοπές (off-beat)" },
+      fi: { roman: "Synkop.", short: "Takapotku ”ja”", label: "Synkopoitu groove (iskujen välit)" }
     },
     "swing": {
       en: { roman: "Swing", short: "Triplet Bounce", label: "Swing / Shuffle (Triplet feel)" },
@@ -3726,7 +3955,8 @@ registerColocatedTables({
       tr: { roman: "Swing", short: "Üçleme Hissi", label: "Swing / Shuffle (Üçleme hissi)" },
       ar: { roman: "سوينج", short: "أرجحة ثلاثية", label: "سوينج / شفل (إحساس ثلاثي)" },
       sv: { roman: "Swing", short: "Triolkänsla", label: "Swing / shuffle (triolkänsla)" },
-      el: { roman: "Swing", short: "Αναπήδηση τρίηχου", label: "Swing / shuffle (αίσθηση τρίηχου)" }
+      el: { roman: "Swing", short: "Αναπήδηση τρίηχου", label: "Swing / shuffle (αίσθηση τρίηχου)" },
+      fi: { roman: "Swing", short: "Triolipohjainen keinunta", label: "Swing / shuffle (triolipohjainen)" }
     },
     "poly32": {
       en: { roman: "3 vs 2", short: "Polyrhythm", label: "Polyrhythm (3 against 2)" },
@@ -3742,7 +3972,8 @@ registerColocatedTables({
       tr: { roman: "3'e 2", short: "Poliritim", label: "Poliritim (2'ye karşı 3)" },
       ar: { roman: "3 ضد 2", short: "تعدد إيقاعي", label: "تعدد إيقاعي (3 ضد 2)" },
       sv: { roman: "3 mot 2", short: "Polyrytm", label: "Polyrytm (3 mot 2)" },
-      el: { roman: "3 με 2", short: "Πολυρυθμός", label: "Πολυρυθμός (3 εναντίον 2)" }
+      el: { roman: "3 με 2", short: "Πολυρυθμός", label: "Πολυρυθμός (3 εναντίον 2)" },
+      fi: { roman: "3 vastaan 2", short: "Polyrytmi", label: "Polyrytmi (3 vastaan 2)" }
     }
   },
   rhythmOffbeats: {
@@ -3760,7 +3991,8 @@ registerColocatedTables({
       tr: { roman: "1", short: "Vuruş 1", label: "1. Vuruş (Ana vuruş)" },
       ar: { roman: "1", short: "على النبضة 1", label: "النبضة 1 (على النبضة)" },
       sv: { roman: "1", short: "Slag 1", label: "Slag 1 (på slaget)" },
-      el: { roman: "1", short: "On-beat 1", label: "Χτύπος 1 (on-beat)" }
+      el: { roman: "1", short: "On-beat 1", label: "Χτύπος 1 (on-beat)" },
+      fi: { roman: "1", short: "Isku 1", label: "Isku 1 (iskulla)" }
     },
     "2": {
       en: { roman: "2", short: "Onbeat 2", label: "Beat 2 (Onbeat)" },
@@ -3776,7 +4008,8 @@ registerColocatedTables({
       tr: { roman: "2", short: "Vuruş 2", label: "2. Vuruş (Ana vuruş)" },
       ar: { roman: "2", short: "على النبضة 2", label: "النبضة 2 (على النبضة)" },
       sv: { roman: "2", short: "Slag 2", label: "Slag 2 (på slaget)" },
-      el: { roman: "2", short: "On-beat 2", label: "Χτύπος 2 (on-beat)" }
+      el: { roman: "2", short: "On-beat 2", label: "Χτύπος 2 (on-beat)" },
+      fi: { roman: "2", short: "Isku 2", label: "Isku 2 (iskulla)" }
     },
     "3": {
       en: { roman: "3", short: "Onbeat 3", label: "Beat 3 (Onbeat)" },
@@ -3792,7 +4025,8 @@ registerColocatedTables({
       tr: { roman: "3", short: "Vuruş 3", label: "3. Vuruş (Ana vuruş)" },
       ar: { roman: "3", short: "على النبضة 3", label: "النبضة 3 (على النبضة)" },
       sv: { roman: "3", short: "Slag 3", label: "Slag 3 (på slaget)" },
-      el: { roman: "3", short: "On-beat 3", label: "Χτύπος 3 (on-beat)" }
+      el: { roman: "3", short: "On-beat 3", label: "Χτύπος 3 (on-beat)" },
+      fi: { roman: "3", short: "Isku 3", label: "Isku 3 (iskulla)" }
     },
     "4": {
       en: { roman: "4", short: "Onbeat 4", label: "Beat 4 (Onbeat)" },
@@ -3808,7 +4042,8 @@ registerColocatedTables({
       tr: { roman: "4", short: "Vuruş 4", label: "4. Vuruş (Ana vuruş)" },
       ar: { roman: "4", short: "على النبضة 4", label: "النبضة 4 (على النبضة)" },
       sv: { roman: "4", short: "Slag 4", label: "Slag 4 (på slaget)" },
-      el: { roman: "4", short: "On-beat 4", label: "Χτύπος 4 (on-beat)" }
+      el: { roman: "4", short: "On-beat 4", label: "Χτύπος 4 (on-beat)" },
+      fi: { roman: "4", short: "Isku 4", label: "Isku 4 (iskulla)" }
     },
     "1+": {
       en: { roman: "1-and", short: "Offbeat", label: "1-and (Offbeat)" },
@@ -3824,7 +4059,8 @@ registerColocatedTables({
       tr: { roman: "1-ve", short: "Offbeat", label: "1-ve (Ara vuruş)" },
       ar: { roman: "1-و", short: "خارج النبضة", label: "1-و (خارج النبضة)" },
       sv: { roman: "1-och", short: "Offbeat", label: "1-och (offbeat)" },
-      el: { roman: "1-και", short: "Off-beat", label: "1-και (off-beat)" }
+      el: { roman: "1-και", short: "Off-beat", label: "1-και (off-beat)" },
+      fi: { roman: "1 ja", short: "Takapotku", label: "1 ja (iskun välissä)" }
     },
     "2+": {
       en: { roman: "2-and", short: "Offbeat", label: "2-and (Offbeat)" },
@@ -3840,7 +4076,8 @@ registerColocatedTables({
       tr: { roman: "2-ve", short: "Offbeat", label: "2-ve (Ara vuruş)" },
       ar: { roman: "2-و", short: "خارج النبضة", label: "2-و (خارج النبضة)" },
       sv: { roman: "2-och", short: "Offbeat", label: "2-och (offbeat)" },
-      el: { roman: "2-και", short: "Off-beat", label: "2-και (off-beat)" }
+      el: { roman: "2-και", short: "Off-beat", label: "2-και (off-beat)" },
+      fi: { roman: "2 ja", short: "Takapotku", label: "2 ja (iskun välissä)" }
     },
     "3+": {
       en: { roman: "3-and", short: "Offbeat", label: "3-and (Offbeat)" },
@@ -3856,7 +4093,8 @@ registerColocatedTables({
       tr: { roman: "3-ve", short: "Offbeat", label: "3-ve (Ara vuruş)" },
       ar: { roman: "3-و", short: "خارج النبضة", label: "3-و (خارج النبضة)" },
       sv: { roman: "3-och", short: "Offbeat", label: "3-och (offbeat)" },
-      el: { roman: "3-και", short: "Off-beat", label: "3-και (off-beat)" }
+      el: { roman: "3-και", short: "Off-beat", label: "3-και (off-beat)" },
+      fi: { roman: "3 ja", short: "Takapotku", label: "3 ja (iskun välissä)" }
     },
     "4+": {
       en: { roman: "4-and", short: "Offbeat", label: "4-and (Offbeat)" },
@@ -3872,7 +4110,8 @@ registerColocatedTables({
       tr: { roman: "4-ve", short: "Offbeat", label: "4-ve (Ara vuruş)" },
       ar: { roman: "4-و", short: "خارج النبضة", label: "4-و (خارج النبضة)" },
       sv: { roman: "4-och", short: "Offbeat", label: "4-och (offbeat)" },
-      el: { roman: "4-και", short: "Off-beat", label: "4-και (off-beat)" }
+      el: { roman: "4-και", short: "Off-beat", label: "4-και (off-beat)" },
+      fi: { roman: "4 ja", short: "Takapotku", label: "4 ja (iskun välissä)" }
     }
   },
   rhythmMicro: {
@@ -3890,7 +4129,8 @@ registerColocatedTables({
       tr: { roman: "↖ Erken", short: "Önde (İtici)", label: "Erken (vuruşun önünde, aceleci)" },
       ar: { roman: "↖ مبكّر", short: "مندفع للأمام", label: "مبكّر (متقدّم قليلًا على النبضة)" },
       sv: { roman: "↖ Tidigt", short: "Drivande", label: "Tidigt (driver före slaget)" },
-      el: { roman: "↖ Νωρίς", short: "Σπρώχνει", label: "Νωρίς (σπρώχνει μπροστά από τον χτύπο)" }
+      el: { roman: "↖ Νωρίς", short: "Σπρώχνει", label: "Νωρίς (σπρώχνει μπροστά από τον χτύπο)" },
+      fi: { roman: "↖ Edellä", short: "Eteenpäin nojaava", label: "Edellä (nojaa iskun etupuolelle)" }
     },
     "pocket": {
       en: { roman: "◎ Pocket", short: "In the Pocket", label: "Dead on the Beat (“In the Pocket”)" },
@@ -3906,7 +4146,8 @@ registerColocatedTables({
       tr: { roman: "◎ Pocket", short: "Tam Üstünde", label: "Tam Vuruşta («In the Pocket»)" },
       ar: { roman: "◎ في الصميم", short: "على النبضة تمامًا", label: "على النبضة تمامًا («In the Pocket»)" },
       sv: { roman: "◎ Pocket", short: "I pocket", label: "Exakt på slaget (”i pocket”)" },
-      el: { roman: "◎ Pocket", short: "In the pocket", label: "Ακριβώς στον χτύπο («in the pocket»)" }
+      el: { roman: "◎ Pocket", short: "In the pocket", label: "Ακριβώς στον χτύπο («in the pocket»)" },
+      fi: { roman: "◎ Pocket", short: "Tarkalleen iskulla", label: "Tarkalleen iskulla (”in the pocket”)" }
     },
     "late": {
       en: { roman: "↘ Late", short: "Laid-back", label: "Late (laid-back behind the beat)" },
@@ -3922,7 +4163,8 @@ registerColocatedTables({
       tr: { roman: "↘ Geç", short: "Geride (Rahat)", label: "Geç (vuruşun gerisinde, rahat)" },
       ar: { roman: "↘ متأخّر", short: "مسترخٍ خلف النبضة", label: "متأخّر (مسترخٍ خلف النبضة)" },
       sv: { roman: "↘ Sent", short: "Bakåtlutat", label: "Sent (bakåtlutat, laid back)" },
-      el: { roman: "↘ Αργά", short: "Laid-back", label: "Αργά (laid-back, πίσω από τον χτύπο)" }
+      el: { roman: "↘ Αργά", short: "Laid-back", label: "Αργά (laid-back, πίσω από τον χτύπο)" },
+      fi: { roman: "↘ Jäljessä", short: "Laid-back", label: "Jäljessä (laid-back, iskun takapuolella)" }
     }
   },
   prodFreqs: {
@@ -3940,7 +4182,8 @@ registerColocatedTables({
       tr: { symbol: "63 Hz", roman: "63 Hz", short: "Sub-Bas", label: "63 Hz – Sub-Bas ve Kick Dolgunluğu" },
       ar: { symbol: "63 Hz", roman: "63 Hz", short: "سب-باص", label: "63 Hz – سب-باص وعمق الكيك" },
       sv: { symbol: "63 Hz", roman: "63 Hz", short: "Subbas", label: "63 Hz – Subbas och kicktryck" },
-      el: { symbol: "63 Hz", roman: "63 Hz", short: "Υπομπάσα", label: "63 Hz – Υπομπάσα και βάρος του kick" }
+      el: { symbol: "63 Hz", roman: "63 Hz", short: "Υπομπάσα", label: "63 Hz – Υπομπάσα και βάρος του kick" },
+      fi: { symbol: "63 Hz", roman: "63 Hz", short: "Alabasso", label: "63 Hz – alabasso ja basarin tömähdys" }
     },
     "125": {
       en: { symbol: "125 Hz", roman: "125 Hz", short: "Bass", label: "125 Hz – Bass Punch & Warmth" },
@@ -3956,7 +4199,8 @@ registerColocatedTables({
       tr: { symbol: "125 Hz", roman: "125 Hz", short: "Bas", label: "125 Hz – Bas Gücü ve Sıcaklık" },
       ar: { symbol: "125 Hz", roman: "125 Hz", short: "باص", label: "125 Hz – قوة الباص والدفء" },
       sv: { symbol: "125 Hz", roman: "125 Hz", short: "Bas", label: "125 Hz – Bastryck och värme" },
-      el: { symbol: "125 Hz", roman: "125 Hz", short: "Μπάσα", label: "125 Hz – Δύναμη και ζεστασιά στα μπάσα" }
+      el: { symbol: "125 Hz", roman: "125 Hz", short: "Μπάσα", label: "125 Hz – Δύναμη και ζεστασιά στα μπάσα" },
+      fi: { symbol: "125 Hz", roman: "125 Hz", short: "Basso", label: "125 Hz – basson isku ja lämpö" }
     },
     "250": {
       en: { symbol: "250 Hz", roman: "250 Hz", short: "Low-Mids", label: "250 Hz – Low-Mids (“Mud” Zone)" },
@@ -3972,7 +4216,8 @@ registerColocatedTables({
       tr: { symbol: "250 Hz", roman: "250 Hz", short: "Alt Orta", label: "250 Hz – Alt Ortalar (Bulanıklık Bölgesi)" },
       ar: { symbol: "250 Hz", roman: "250 Hz", short: "متوسط منخفض", label: "250 Hz – المتوسط المنخفض (منطقة «العكارة»)" },
       sv: { symbol: "250 Hz", roman: "250 Hz", short: "Lågmellan", label: "250 Hz – Lågt mellanregister (”grumligt”)" },
-      el: { symbol: "250 Hz", roman: "250 Hz", short: "Χαμηλές μεσαίες", label: "250 Hz – Χαμηλές μεσαίες (ζώνη «λάσπης»)" }
+      el: { symbol: "250 Hz", roman: "250 Hz", short: "Χαμηλές μεσαίες", label: "250 Hz – Χαμηλές μεσαίες (ζώνη «λάσπης»)" },
+      fi: { symbol: "250 Hz", roman: "250 Hz", short: "Alakeskiäänet", label: "250 Hz – alakeskiäänet (”mutainen” alue)" }
     },
     "500": {
       en: { symbol: "500 Hz", roman: "500 Hz", short: "Boxiness", label: "500 Hz – Lower Mids (“Boxy”)" },
@@ -3998,7 +4243,8 @@ registerColocatedTables({
       tr: { symbol: "500 Hz", roman: "500 Hz", short: "Kutu Tınısı", label: "500 Hz – Alt-Orta Frekanslar («Boxy»)" },
       ar: { symbol: "500 Hz", roman: "500 Hz", short: "صندوقي", label: "500 Hz – المتوسط السفلي («صندوقي»)" },
       sv: { symbol: "500 Hz", roman: "500 Hz", short: "Burkigt", label: "500 Hz – Undre mellanregister (”burkigt”)" },
-      el: { symbol: "500 Hz", roman: "500 Hz", short: "Ήχος κουτιού", label: "500 Hz – Κάτω μεσαίες («σαν κουτί»)" }
+      el: { symbol: "500 Hz", roman: "500 Hz", short: "Ήχος κουτιού", label: "500 Hz – Κάτω μεσαίες («σαν κουτί»)" },
+      fi: { symbol: "500 Hz", roman: "500 Hz", short: "Laatikkomaisuus", label: "500 Hz – alemmat keskiäänet (”laatikkomainen”)" }
     },
     "800": {
       en: { symbol: "800 Hz", roman: "800 Hz", short: "Core Mids", label: "800 Hz – Nasal Mids & Wood" },
@@ -4014,7 +4260,8 @@ registerColocatedTables({
       tr: { symbol: "800 Hz", roman: "800 Hz", short: "Orta Gövde", label: "800 Hz – Genizsi Ortalar ve Ahşap Tınısı" },
       ar: { symbol: "800 Hz", roman: "800 Hz", short: "قلب المتوسط", label: "800 Hz – متوسط أنفي وخشبي" },
       sv: { symbol: "800 Hz", roman: "800 Hz", short: "Kärnmellan", label: "800 Hz – Nasalt mellanregister och trä" },
-      el: { symbol: "800 Hz", roman: "800 Hz", short: "Κεντρικές μεσαίες", label: "800 Hz – Ένρινες μεσαίες και ξύλο" }
+      el: { symbol: "800 Hz", roman: "800 Hz", short: "Κεντρικές μεσαίες", label: "800 Hz – Ένρινες μεσαίες και ξύλο" },
+      fi: { symbol: "800 Hz", roman: "800 Hz", short: "Ydinkeskialue", label: "800 Hz – nasaalit keskiäänet ja puumaisuus" }
     },
     "1000": {
       en: { symbol: "1 kHz", roman: "1 kHz", short: "Core", label: "1 kHz – Center Midrange" },
@@ -4030,7 +4277,8 @@ registerColocatedTables({
       tr: { symbol: "1 kHz", roman: "1 kHz", short: "Merkez", label: "1 kHz – Merkez Orta Frekans" },
       ar: { symbol: "1 kHz", roman: "1 kHz", short: "المركز", label: "1 kHz – منتصف النطاق المتوسط" },
       sv: { symbol: "1 kHz", roman: "1 kHz", short: "Kärna", label: "1 kHz – Mitten av mellanregistret" },
-      el: { symbol: "1 kHz", roman: "1 kHz", short: "Κέντρο", label: "1 kHz – Κέντρο των μεσαίων" }
+      el: { symbol: "1 kHz", roman: "1 kHz", short: "Κέντρο", label: "1 kHz – Κέντρο των μεσαίων" },
+      fi: { symbol: "1 kHz", roman: "1 kHz", short: "Ydin", label: "1 kHz – keskialueen ydin" }
     },
     "1600": {
       en: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "Attack", label: "1.6 kHz – Upper-Mid Attack" },
@@ -4046,7 +4294,8 @@ registerColocatedTables({
       tr: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Atak", label: "1,6 kHz – Üst-Orta Atak" },
       ar: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "هجوم الصوت", label: "1.6 kHz – هجوم المتوسط العلوي" },
       sv: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack", label: "1,6 kHz – Attack i övre mellanregistret" },
-      el: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ατάκα", label: "1,6 kHz – Ατάκα στις πάνω μεσαίες" }
+      el: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ατάκα", label: "1,6 kHz – Ατάκα στις πάνω μεσαίες" },
+      fi: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Aluke", label: "1,6 kHz – yläkeskiäänten aluke" }
     },
     "2000": {
       en: { symbol: "2 kHz", roman: "2 kHz", short: "Presence", label: "2 kHz – Vocal Focus & Presence" },
@@ -4062,7 +4311,8 @@ registerColocatedTables({
       tr: { symbol: "2 kHz", roman: "2 kHz", short: "Varlık", label: "2 kHz – Vokal Odağı ve Varlık" },
       ar: { symbol: "2 kHz", roman: "2 kHz", short: "الحضور", label: "2 kHz – وضوح الغناء والحضور" },
       sv: { symbol: "2 kHz", roman: "2 kHz", short: "Närvaro", label: "2 kHz – Röstfokus och närvaro" },
-      el: { symbol: "2 kHz", roman: "2 kHz", short: "Παρουσία", label: "2 kHz – Εστίαση και παρουσία φωνής" }
+      el: { symbol: "2 kHz", roman: "2 kHz", short: "Παρουσία", label: "2 kHz – Εστίαση και παρουσία φωνής" },
+      fi: { symbol: "2 kHz", roman: "2 kHz", short: "Läsnäolo", label: "2 kHz – laulun selkeys ja läsnäolo" }
     },
     "2500": {
       en: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "Edge", label: "2.5 kHz – Bite & Cut-Through" },
@@ -4078,7 +4328,8 @@ registerColocatedTables({
       tr: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Keskinlik", label: "2,5 kHz – Isırıcılık ve Öne Çıkma" },
       ar: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "الحدّة", label: "2.5 kHz – الحدّة والاختراق في المكس" },
       sv: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Bett", label: "2,5 kHz – Bett och genomslag" },
-      el: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Αιχμή", label: "2,5 kHz – Αιχμή και διαπεραστικότητα" }
+      el: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Αιχμή", label: "2,5 kHz – Αιχμή και διαπεραστικότητα" },
+      fi: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Terävyys", label: "2,5 kHz – purevuus ja erottuvuus" }
     },
     "4000": {
       en: { symbol: "4 kHz", roman: "4 kHz", short: "Direct", label: "4 kHz – Definition & Consonants" },
@@ -4094,7 +4345,8 @@ registerColocatedTables({
       tr: { symbol: "4 kHz", roman: "4 kHz", short: "Netlik", label: "4 kHz – Tanımlılık ve Ünsüzler" },
       ar: { symbol: "4 kHz", roman: "4 kHz", short: "التفاصيل", label: "4 kHz – الدقّة والحروف الساكنة" },
       sv: { symbol: "4 kHz", roman: "4 kHz", short: "Direkt", label: "4 kHz – Tydlighet och konsonanter" },
-      el: { symbol: "4 kHz", roman: "4 kHz", short: "Αμεσότητα", label: "4 kHz – Ευκρίνεια και σύμφωνα" }
+      el: { symbol: "4 kHz", roman: "4 kHz", short: "Αμεσότητα", label: "4 kHz – Ευκρίνεια και σύμφωνα" },
+      fi: { symbol: "4 kHz", roman: "4 kHz", short: "Suoruus", label: "4 kHz – selkeys ja konsonantit" }
     },
     "6300": {
       en: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "Sibilance", label: "6.3 kHz – Sibilance & Crispness" },
@@ -4110,7 +4362,8 @@ registerColocatedTables({
       tr: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Islık (S)", label: "6,3 kHz – Islıklı S Sesleri ve Gevreklik" },
       ar: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "الصفير", label: "6.3 kHz – الصفير (Sibilance) والنقاء" },
       sv: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-ljud", label: "6,3 kHz – S-ljud och skärpa" },
-      el: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Συριστικά", label: "6,3 kHz – Συριστικά και τραγανότητα" }
+      el: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Συριστικά", label: "6,3 kHz – Συριστικά και τραγανότητα" },
+      fi: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-äänteet", label: "6,3 kHz – s-äänteet ja raikkaus" }
     },
     "8000": {
       en: { symbol: "8 kHz", roman: "8 kHz", short: "Sparkle", label: "8 kHz – High-End Sparkle & Sheen" },
@@ -4126,7 +4379,8 @@ registerColocatedTables({
       tr: { symbol: "8 kHz", roman: "8 kHz", short: "Parıltı", label: "8 kHz – Tiz Parıltı ve Parlaklık" },
       ar: { symbol: "8 kHz", roman: "8 kHz", short: "البريق", label: "8 kHz – بريق الترددات العالية ولمعانها" },
       sv: { symbol: "8 kHz", roman: "8 kHz", short: "Glans", label: "8 kHz – Diskantglans och skimmer" },
-      el: { symbol: "8 kHz", roman: "8 kHz", short: "Λάμψη", label: "8 kHz – Λάμψη στις υψηλές" }
+      el: { symbol: "8 kHz", roman: "8 kHz", short: "Λάμψη", label: "8 kHz – Λάμψη στις υψηλές" },
+      fi: { symbol: "8 kHz", roman: "8 kHz", short: "Kimallus", label: "8 kHz – diskantin kimallus ja kiilto" }
     },
     "12000": {
       en: { symbol: "12 kHz", roman: "12 kHz", short: "Air", label: "12 kHz – Super-Highs & “Air” Band" },
@@ -4142,7 +4396,8 @@ registerColocatedTables({
       tr: { symbol: "12 kHz", roman: "12 kHz", short: "Hava", label: "12 kHz – Üst Tizler ve «Hava» Bandı" },
       ar: { symbol: "12 kHz", roman: "12 kHz", short: "الهواء (Air)", label: "12 kHz – الترددات الفائقة ونطاق «Air»" },
       sv: { symbol: "12 kHz", roman: "12 kHz", short: "Luft", label: "12 kHz – Högsta diskanten och ”luft”" },
-      el: { symbol: "12 kHz", roman: "12 kHz", short: "Αέρας", label: "12 kHz – Πολύ υψηλές και «αέρας»" }
+      el: { symbol: "12 kHz", roman: "12 kHz", short: "Αέρας", label: "12 kHz – Πολύ υψηλές και «αέρας»" },
+      fi: { symbol: "12 kHz", roman: "12 kHz", short: "Ilma", label: "12 kHz – ylin diskantti ja ”ilma”" }
     }
   },
   prodLevelLabels: {
@@ -4160,7 +4415,8 @@ registerColocatedTables({
       tr: { "1": "5 Bant (Temel)", "2": "8 Oktav Bandı", "3": "12 Bant" },
       ar: { "1": "5 نطاقات (أساسي)", "2": "8 نطاقات أوكتاف", "3": "12 نطاقًا" },
       sv: { "1": "5 band (bas)", "2": "8 oktavband", "3": "12 band" },
-      el: { "1": "5 ζώνες (βασικές)", "2": "8 ζώνες οκτάβας", "3": "12 ζώνες" }
+      el: { "1": "5 ζώνες (βασικές)", "2": "8 ζώνες οκτάβας", "3": "12 ζώνες" },
+      fi: { "1": "5 kaistaa (perus)", "2": "8 oktaavikaistaa", "3": "12 kaistaa" }
     },
     "eq": {
       en: { "1": "Wide EQ", "2": "Octave EQ", "3": "Surgical" },
@@ -4176,7 +4432,8 @@ registerColocatedTables({
       tr: { "1": "Geniş EQ", "2": "Oktav EQ", "3": "Cerrahi EQ" },
       ar: { "1": "EQ عريض", "2": "EQ أوكتاف", "3": "دقيق جدًا" },
       sv: { "1": "Bred EQ", "2": "Oktav-EQ", "3": "Kirurgisk" },
-      el: { "1": "Πλατύ EQ", "2": "EQ οκτάβας", "3": "Χειρουργικό" }
+      el: { "1": "Πλατύ EQ", "2": "EQ οκτάβας", "3": "Χειρουργικό" },
+      fi: { "1": "Leveä EQ", "2": "Oktaavi-EQ", "3": "Kirurginen" }
     }
   },
   modes: {
@@ -4194,7 +4451,8 @@ registerColocatedTables({
       tr: { roman: "İyonik", short: "Majör (1 2 3 4 5 6 7)", label: "İyonik (Majör Gam)" },
       ar: { roman: "أيوني", short: "كبير (1 2 3 4 5 6 7)", label: "أيوني (السلم الكبير)" },
       sv: { roman: "Jonisk", short: "Dur (1 2 3 4 5 6 7)", label: "Jonisk (durskala)" },
-      el: { roman: "Ιωνικός", short: "Μείζονα (1 2 3 4 5 6 7)", label: "Ιωνικός (μείζονα κλίμακα)" }
+      el: { roman: "Ιωνικός", short: "Μείζονα (1 2 3 4 5 6 7)", label: "Ιωνικός (μείζονα κλίμακα)" },
+      fi: { roman: "Jooninen", short: "Duuri (1 2 3 4 5 6 7)", label: "Jooninen (duuriasteikko)" }
     },
     "dorian": {
       en: { roman: "Dorian", short: "Minor w/ ♮6", label: "Dorian (1 2 ♭3 4 5 6 ♭7)" },
@@ -4210,7 +4468,8 @@ registerColocatedTables({
       tr: { roman: "Doryen", short: "♮6'lı Minör", label: "Doryen (1 2 ♭3 4 5 6 ♭7)" },
       ar: { roman: "دوري", short: "صغير مع ⁦♮6⁩", label: "دوري (⁦1 2 ♭3 4 5 6 ♭7⁩)" },
       sv: { roman: "Dorisk", short: "Moll med ♮6", label: "Dorisk (1 2 ♭3 4 5 6 ♭7)" },
-      el: { roman: "Δώριος", short: "Ελάσσονα με ♮6", label: "Δώριος (1 2 ♭3 4 5 6 ♭7)" }
+      el: { roman: "Δώριος", short: "Ελάσσονα με ♮6", label: "Δώριος (1 2 ♭3 4 5 6 ♭7)" },
+      fi: { roman: "Doorinen", short: "Molli, jossa ♮6", label: "Doorinen (1 2 ♭3 4 5 6 ♭7)" }
     },
     "phrygian": {
       en: { roman: "Phrygian", short: "Minor w/ ♭2", label: "Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
@@ -4226,7 +4485,8 @@ registerColocatedTables({
       tr: { roman: "Frigyen", short: "♭2'li Minör", label: "Frigyen (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       ar: { roman: "فريجي", short: "صغير مع ⁦♭2⁩", label: "فريجي (⁦1 ♭2 ♭3 4 5 ♭6 ♭7⁩)" },
       sv: { roman: "Frygisk", short: "Moll med ♭2", label: "Frygisk (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
-      el: { roman: "Φρύγιος", short: "Ελάσσονα με ♭2", label: "Φρύγιος (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
+      el: { roman: "Φρύγιος", short: "Ελάσσονα με ♭2", label: "Φρύγιος (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
+      fi: { roman: "Fryyginen", short: "Molli, jossa ♭2", label: "Fryyginen (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
     },
     "lydian": {
       en: { roman: "Lydian", short: "Major w/ ♯4", label: "Lydian (1 2 3 ♯4 5 6 7)" },
@@ -4242,7 +4502,8 @@ registerColocatedTables({
       tr: { roman: "Lidyen", short: "♯4'lü Majör", label: "Lidyen (1 2 3 ♯4 5 6 7)" },
       ar: { roman: "ليدي", short: "كبير مع ⁦♯4⁩", label: "ليدي (⁦1 2 3 ♯4 5 6 7⁩)" },
       sv: { roman: "Lydisk", short: "Dur med ♯4", label: "Lydisk (1 2 3 ♯4 5 6 7)" },
-      el: { roman: "Λύδιος", short: "Μείζονα με ♯4", label: "Λύδιος (1 2 3 ♯4 5 6 7)" }
+      el: { roman: "Λύδιος", short: "Μείζονα με ♯4", label: "Λύδιος (1 2 3 ♯4 5 6 7)" },
+      fi: { roman: "Lyydinen", short: "Duuri, jossa ♯4", label: "Lyydinen (1 2 3 ♯4 5 6 7)" }
     },
     "mixolydian": {
       en: { roman: "Mixolydian", short: "Major w/ ♭7", label: "Mixolydian (1 2 3 4 5 6 ♭7)" },
@@ -4258,7 +4519,8 @@ registerColocatedTables({
       tr: { roman: "Miksolidyen", short: "♭7'li Majör", label: "Miksolidyen (1 2 3 4 5 6 ♭7)" },
       ar: { roman: "ميكسوليدي", short: "كبير مع ⁦♭7⁩", label: "ميكسوليدي (⁦1 2 3 4 5 6 ♭7⁩)" },
       sv: { roman: "Mixolydisk", short: "Dur med ♭7", label: "Mixolydisk (1 2 3 4 5 6 ♭7)" },
-      el: { roman: "Μιξολύδιος", short: "Μείζονα με ♭7", label: "Μιξολύδιος (1 2 3 4 5 6 ♭7)" }
+      el: { roman: "Μιξολύδιος", short: "Μείζονα με ♭7", label: "Μιξολύδιος (1 2 3 4 5 6 ♭7)" },
+      fi: { roman: "Miksolyydinen", short: "Duuri, jossa ♭7", label: "Miksolyydinen (1 2 3 4 5 6 ♭7)" }
     },
     "aeolian": {
       en: { roman: "Aeolian", short: "Natural Minor (♭6, ♭7)", label: "Aeolian (1 2 ♭3 4 5 ♭6 ♭7)" },
@@ -4274,7 +4536,8 @@ registerColocatedTables({
       tr: { roman: "Eolyen", short: "Doğal Minör (♭6, ♭7)", label: "Eolyen (1 2 ♭3 4 5 ♭6 ♭7)" },
       ar: { roman: "إيولي", short: "صغير طبيعي (⁦♭6⁩, ⁦♭7⁩)", label: "إيولي (⁦1 2 ♭3 4 5 ♭6 ♭7⁩)" },
       sv: { roman: "Eolisk", short: "Naturlig moll (♭6, ♭7)", label: "Eolisk (1 2 ♭3 4 5 ♭6 ♭7)" },
-      el: { roman: "Αιολικός", short: "Φυσική ελάσσονα (♭6, ♭7)", label: "Αιολικός (1 2 ♭3 4 5 ♭6 ♭7)" }
+      el: { roman: "Αιολικός", short: "Φυσική ελάσσονα (♭6, ♭7)", label: "Αιολικός (1 2 ♭3 4 5 ♭6 ♭7)" },
+      fi: { roman: "Aiolinen", short: "Luonnollinen molli (♭6, ♭7)", label: "Aiolinen (1 2 ♭3 4 5 ♭6 ♭7)" }
     },
     "locrian": {
       en: { roman: "Locrian", short: "Minor w/ ♭2 & ♭5", label: "Locrian (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
@@ -4290,7 +4553,8 @@ registerColocatedTables({
       tr: { roman: "Lokriyen", short: "♭2 ve ♭5'li Minör", label: "Lokriyen (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       ar: { roman: "لوكري", short: "صغير مع ⁦♭2⁩ و⁦♭5⁩", label: "لوكري (⁦1 ♭2 ♭3 4 ♭5 ♭6 ♭7⁩)" },
       sv: { roman: "Lokrisk", short: "Moll med ♭2 och ♭5", label: "Lokrisk (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
-      el: { roman: "Λόκριος", short: "Ελάσσονα με ♭2 και ♭5", label: "Λόκριος (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
+      el: { roman: "Λόκριος", short: "Ελάσσονα με ♭2 και ♭5", label: "Λόκριος (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
+      fi: { roman: "Lokrinen", short: "Molli, jossa ♭2 ja ♭5", label: "Lokrinen (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
     },
     "harm_minor": {
       en: { roman: "Harm. Minor", short: "Minor w/ ♯7", label: "Harmonic Minor (♭6 & leading 7)" },
@@ -4306,7 +4570,8 @@ registerColocatedTables({
       tr: { roman: "Arm. Minör", short: "♯7'li Minör", label: "Armonik Minör (♭6 ve yeden 7)" },
       ar: { roman: "صغير هارموني", short: "صغير مع ⁦♯7⁩", label: "صغير هارموني (⁦♭6⁩ و7 حسّاسة)" },
       sv: { roman: "Harm. moll", short: "Moll med ♯7", label: "Harmonisk moll (♭6 och ledton 7)" },
-      el: { roman: "Αρμ. ελάσσονα", short: "Ελάσσονα με ♮7", label: "Αρμονική ελάσσονα (♭6 και προσαγωγέας 7)" }
+      el: { roman: "Αρμ. ελάσσονα", short: "Ελάσσονα με ♮7", label: "Αρμονική ελάσσονα (♭6 και προσαγωγέας 7)" },
+      fi: { roman: "Harm. molli", short: "Molli, jossa ♯7", label: "Harmoninen molli (♭6 ja johtosävel 7)" }
     }
   },
   modeLevelLabels: {
@@ -4324,7 +4589,8 @@ registerColocatedTables({
       tr: { "1": "4 Temel Mod", "2": "7 Modun Tümü (Do)", "3": "Tümü + Değişen Kök Ses" },
       ar: { "1": "4 أنماط أساسية", "2": "جميع الأنماط الـ 7 (C)", "3": "الـ 7 كلها + تغيير الأساس" },
       sv: { "1": "4 grundmodus", "2": "Alla 7 modus (C)", "3": "Alla 7 + växlande grundton" },
-      el: { "1": "4 βασικοί τρόποι", "2": "Και οι 7 τρόποι (Ντο)", "3": "Και οι 7 + εναλλαγή θεμέλιου" }
+      el: { "1": "4 βασικοί τρόποι", "2": "Και οι 7 τρόποι (Ντο)", "3": "Και οι 7 + εναλλαγή θεμέλιου" },
+      fi: { "1": "4 perusmoodia", "2": "Kaikki 7 moodia (C)", "3": "Kaikki 7 + vaihtuva perussävel" }
     },
     "char": {
       en: { "1": "Major Modes", "2": "Minor Modes", "3": "All + Harm. Minor" },
@@ -4340,7 +4606,8 @@ registerColocatedTables({
       tr: { "1": "Majör Modlar", "2": "Minör Modlar", "3": "Tümü + Arm. Minör" },
       ar: { "1": "الأنماط الكبيرة", "2": "الأنماط الصغيرة", "3": "الكل + الصغير الهارموني" },
       sv: { "1": "Durmodus", "2": "Mollmodus", "3": "Alla + harm. moll" },
-      el: { "1": "Μείζονες τρόποι", "2": "Ελάσσονες τρόποι", "3": "Όλοι + αρμ. ελάσσονα" }
+      el: { "1": "Μείζονες τρόποι", "2": "Ελάσσονες τρόποι", "3": "Όλοι + αρμ. ελάσσονα" },
+      fi: { "1": "Duurimoodit", "2": "Mollimoodit", "3": "Kaikki + harm. molli" }
     },
     "cadence": {
       en: { "1": "4 Standard Chord Loops", "2": "All 6 Modal Chord Loops" },
@@ -4356,7 +4623,8 @@ registerColocatedTables({
       tr: { "1": "4 Standart Akor Döngüsü", "2": "6 Modal Akor Döngüsünün Tümü" },
       ar: { "1": "4 دورات تآلفات قياسية", "2": "جميع الدورات النمطية الـ 6" },
       sv: { "1": "4 vanliga ackordslingor", "2": "Alla 6 modala ackordslingor" },
-      el: { "1": "4 τυπικές λούπες συγχορδιών", "2": "Και οι 6 τροπικές λούπες συγχορδιών" }
+      el: { "1": "4 τυπικές λούπες συγχορδιών", "2": "Και οι 6 τροπικές λούπες συγχορδιών" },
+      fi: { "1": "4 tavallista sointuluuppia", "2": "Kaikki 6 modaalista sointuluuppia" }
     }
   }
 });

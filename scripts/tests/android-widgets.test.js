@@ -397,11 +397,11 @@ module.exports = (t) => {
 
     assert.deepStrictEqual([...nightColorNames].sort(), [...colorNames].sort(), "values-night/widget_colors.xml weicht von values/ ab");
 
-    // Alle 15 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
+    // Alle 16 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
     const expectedLocaleDirs = [
       "values", "values-de", "values-en", "values-fr", "values-es", "values-it",
       "values-nl", "values-nb", "values-no", "values-pl", "values-tr", "values-uk",
-      "values-ur", "values-ar", "values-sv", "values-da", "values-el"
+      "values-ur", "values-ar", "values-sv", "values-da", "values-el", "values-fi"
     ];
     for (const dir of expectedLocaleDirs) {
       const strPath = path.join(resDir, dir, "widget_strings.xml");
@@ -478,7 +478,7 @@ module.exports = (t) => {
     assert.ok(configSrc.includes("background.addState(states[1], rounded(Color.TRANSPARENT"), "Ohne Form für nicht gewählte Felder verschwinden deren Bezeichnungen auf dem Gerät");
     assert.ok(rendererSrc.includes('"setImageAlpha", look.backgroundAlpha()'), "Deckkraft muss bei jedem Zeichnen gesetzt werden");
     // Wortlaut wie in den Einstellungen der App
-    for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-da", "da"], ["values-ar", "ar"]]) {
+    for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-da", "da"], ["values-fi", "fi"], ["values-ar", "ar"]]) {
       const xml = fs.readFileSync(path.join(resDir, dir, "widget_strings.xml"), "utf8");
       for (const [key, i18nKey] of [["hint", "settings.appearanceHint"], ["system", "settings.appearanceSystem"], ["light", "settings.appearanceLight"], ["dark", "settings.appearanceDark"]]) {
         const value = new RegExp(`name="lauscher_widget_look_${key}">([^<]*)<`).exec(xml)[1];

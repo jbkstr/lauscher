@@ -1871,5 +1871,129 @@ registerRenderers("rhythm", {
       </div>
     </article>
   `;
+},
+  fi: function renderRhythmReferenceHTML_FI() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Syke ja tahtilajit</span>
+        <span class="k-ratio-chip">Metri</span>
+      </div>
+      <h4>Mikä pitää kappaleen ajassa koossa</h4>
+      <p>
+        Lähes kaikki musiikki hengittää tasaisen sydämenlyönnin tahdissa: se on <strong>perussyke</strong>. Sykkeen nopeus ilmoitetaan yksikössä <strong>BPM</strong> (<em>beats per minute</em>, iskua minuutissa). <strong>Tahtilaji</strong> ryhmittelee iskut toistuviksi tahdeiksi – selvimmin sen tuntee painotetusta <strong>ykkösestä (isku 1)</strong>.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4-tahtilaji</strong>
+          <span>Neljä neljäsosaiskua tahdissa (<strong>1</strong>–2–3–4). Lähes kaiken popin, rockin, hiphopin ja funkin selkäranka.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4-tahtilaji (valssi)</strong>
+          <span>Kolme neljäsosaiskua tahdissa (<strong>1</strong>–2–3). Pyörivä ja kiertävä (<em>Tonava kaunoinen</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8-tahtilaji (kaksi kolmijakoista iskua)</strong>
+          <span>Kuusi kahdeksasosaa kahtena keinuvana kolmen ryhmänä (<strong>1</strong>-2-3-<strong>4</strong>-5-6): suurten balladien tunnusomainen fiilis (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4-tahtilaji (epäsymmetrinen)</strong>
+          <span>Epäsymmetrinen ryhmitys 3 + 2 (tai 2 + 3), tuttu Dave Brubeckin jazzklassikosta <em>Take Five</em> ja elokuvasarjan <em>Mission: Impossible</em> tunnusmusiikista.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 perusmuoto</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 valssi</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 keinuva</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 epäsymmetrinen (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Aika-arvot ja iskun jakaminen</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Miten yksi sydämenlyönti jaetaan</h4>
+      <p>
+        Basari ankkuroi tasaisen perussykkeen, ja soittajat jakavat jokaisen iskun pienempiin osiin (<strong>alajako</strong>). Nuotin perässä oleva <strong>piste</strong> pidentää nuottia puolella sen omasta kestosta – siitä syntyvät tunnusomaiset pitkä–lyhyt-hypyt.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Koko- ja puolinuotit:</strong> Leveitä, pitkiä säveliä, 4 ja 2 iskun mittaisia.</li>
+        <li><strong>Neljäsosanuotit:</strong> Täsmälleen jokaisella perussykkeen iskulla (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Kahdeksasosanuotit:</strong> 2 tasaista ääntä iskua kohti (<em>1-ja – 2-ja</em>).</li>
+        <li><strong>Triolit:</strong> 3 yhtä pitkää säveltä tasaisesti yhdellä iskulla (<em>tri-o-li – tri-o-li</em>).</li>
+        <li><strong>Kuudestoistaosanuotit:</strong> 4 nopeaa ääntä iskua kohti (<em>1-e-ja-e</em>) – funkgrooven ja trapin hi-hatin moottori.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Neljäsosat (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Kahdeksasosat (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Triolit (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Kuudestoistaosat (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Rytmipyörä</span>
+        <span class="k-ratio-chip">9 kuviota · 1 isku</span>
+      </div>
+      <h4>Kuuntele jokainen jako saman tasaisen sykkeen päällä</h4>
+      <p>
+        Keskellä kulkee tasainen neljäsosasyke. Napauta mitä tahansa ulkokehän kuviota, niin se vaihtuu saumattomasti seuraavalla iskulla – tai kytke päälle <strong>automaattinen kierros</strong> myötäpäivään.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove, backbeat ja swing</span>
+        <span class="k-ratio-chip">Iskulla vai iskujen välissä</span>
+      </div>
+      <h4>Miksi sama 4/4-tahti voi kuulostaa aivan erilaiselta</h4>
+      <p>
+        Marssiiko rytmi jäykästi vai alkaako pää heti nyökkiä mukana? Sen ratkaisee, mihin painot osuvat:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Marssi ja backbeat (2 ja 4)</h5>
+          <p>Paino iskuilla <strong>1 ja 3</strong> kuulostaa puhallinmarssilta. Kun virveli siirtyy iskuille <strong>2 ja 4</strong> (<em>backbeat</em>), syntyy moderni pop, rock ja soul!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marssi (1 ja 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 ja 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Synkooppi ja swing / shuffle</h5>
+          <p><strong>Synkooppi</strong> siirtää painon iskujen väliin (”ja”-kohtaan). <strong>Swingissä</strong> kahdeksasosat keinuvat epätasaisesti (noin 2:1 kuin triolissa eikä suoraan 1:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Synkopoitu groove</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingfiilis</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Polyrytmi ja muistilaulut</span>
+        <span class="k-ratio-chip">3 vastaan 2</span>
+      </div>
+      <h4>Kaksi kelloa yhtä aikaa ja tuttuja kappaleita</h4>
+      <p>
+        <strong>Polyrytmissä</strong> kaksi erilaista sykettä kulkee päällekkäin – tunnetuin on <strong>3 vastaan 2</strong> (puublokki jakaa tahdin kolmeen, kun basari lyö samassa ajassa 2 tasaista lyöntiä). Muistatko akustiikan osion? Täsmälleen sama suhde <code>3:2</code> on sävelkorkeutena puhdas kvintti!
+      </p>
+      <div class="k-meta-box">
+        <strong>Yhdistä tahtilajit unohtumattomiin kappaleisiin:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4-tahtilaji:</strong> ”We Will Rock You” (Queen) • ”Billie Jean” (Michael Jackson)</li>
+          <li><strong>3/4-tahtilaji:</strong> ”Piano Man” (Billy Joel) • Klassinen wieniläisvalssi</li>
+          <li><strong>6/8-tahtilaji:</strong> ”Nothing Else Matters” (Metallica) • ”We Are the Champions” (Queen)</li>
+          <li><strong>5/4-tahtilaji:</strong> ”Take Five” (Dave Brubeck) • ”Mission: Impossible”</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Kuuntele polyrytmi ”3 vastaan 2”</button>
+      </div>
+    </article>
+  `;
 }
 });

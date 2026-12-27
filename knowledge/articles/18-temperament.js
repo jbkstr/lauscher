@@ -20,7 +20,8 @@ registerArticle({
     "ur": "پیانو جان بوجھ کر بے سُرا کیوں ہے؟",
     "ar": "لماذا البيانو غير مضبوط عن قصد؟",
     sv: "Varför är pianot ostämt med flit?",
-    el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;"
+    el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;",
+    fi: "Miksi piano on tarkoituksella epävireessä?"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "خالص اور مساوی ٹیمپرامنٹ، فیثاغورثی کوما اور ٹیونر میں «Sweetened» کا مطلب",
     "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف",
     sv: "Ren och liksvävande stämning, det pythagoreiska kommat och vad ”Sweetened” betyder i stämapparaten",
-    el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι"
+    el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι",
+    fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "ٹیوننگ اور صوتیات",
     "ar": "الضبط والصوتيات",
     sv: "Stämning & akustik",
-    el: "Κούρδισμα και ακουστική"
+    el: "Κούρδισμα και ακουστική",
+    fi: "Viritys ja akustiikka"
   }),
   render: articleBody(html({
     de: `
@@ -1209,6 +1212,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Άνοιγμα κουρδιστηριού →</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Viritys ja akustiikka</span>
+        <h2>Kompromissi, jonka kuulet joka päivä</h2>
+        <p class="article-lead">
+          Tarkkaan ottaen vastaviritetty piano on hieman epävireessä lähes jokaisessa intervallissa – ja täysin tarkoituksella. Vain niin samalla koskettimistolla voi soittaa kaikissa 24 duuri- ja mollisävellajissa. Taustalla on laskuongelma, joka on askarruttanut muusikoita yli 2 000 vuotta.
+        </p>
+
+        <h3>Puhtaat intervallit: yksinkertaiset lukusuhteet</h3>
+        <p>
+          Kun kaksi säveltä kuulostaa yhdessä erityisen levolliselta, niiden taajuudet muodostavat yksinkertaisen suhteen: oktaavi <strong>2 : 1</strong>, kvintti <strong>3 : 2</strong>, suuri terssi <strong>5 : 4</strong>. Silloin yläsävelet osuvat tarkasti päällekkäin eikä mikään huoju.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Siirry aiheeseen ”Konsonanssi ja dissonanssi” →</button>
+        </div>
+
+        <h3>Ongelma: kaksitoista kvinttiä ei mene tasan</h3>
+        <p>
+          Pinoa kaksitoista puhdasta kvinttiä (C – G – D – A – E – …), niin palaat C:hen seitsemän oktaavia ylemmäs. Teoriassa. Todellisuudessa kvinttitorni on aavistuksen liian korkea: (3/2)¹² on noin 129,75, mutta seitsemän oktaavia on tasan 2⁷ = 128. Tätä noin 23,5 sentin eroa – lähes neljäsosaa puolisävelaskelesta – kutsutaan nimellä <strong>pythagoralainen komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: komma</h4>
+          <p>Ensin tavallinen C, sitten kaksi yhtä aikaa: kahdentoista puhtaan kvintin päässä oleva C (tuotuna takaisin lähtöoktaaviin) ja alkuperäinen. Huojunta on se ero, jonka täytyy kadota järjestelmään jonnekin.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Alkuperäinen C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvinttien C + alkuperäinen C</button>
+          </div>
+        </div>
+
+        <h3>Ratkaisu: kaikki puolisävelaskeleet yhtä suuria</h3>
+        <p><strong>Tasavireinen viritys</strong> jakaa komman tasan kaikille kahdelletoista kvintille. Jokainen puolisävelaskel on täsmälleen yhtä suuri (100 senttiä). Seuraukset:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvintit:</strong> vajaat 2 senttiä liian pieniä – käytännössä puhtaita. Kuulet korkeintaan hitaan huojunnan.</li>
+          <li><strong>Suuret terssit:</strong> noin 14 senttiä liian suuria. Kun kuuntelet tarkasti, huomaat soinnissa nopean väreilyn.</li>
+          <li><strong>Vastineeksi:</strong> jokainen sävellaji kuulostaa yhtä hyvältä, ja moduloida ja transponoida voi rajattomasti.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: puhdas ja tasavireinen</h4>
+          <p>Kiinnitä huomiota tasavireisen terssin nopeaan väreilyyn – puhtaassa terssissä sointi seisoo paikallaan. Kvinteissä ero on paljon pienempi.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Puhdas suuri terssi (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tasavireinen suuri terssi</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Puhdas kvintti (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Tasavireinen kvintti</button>
+          </div>
+        </div>
+
+        <h3>Katsaus historiaan</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoralainen (keskiaika)</h5>
+            <p>Puhtaat kvintit mutta hyvin suuret terssit – sopi musiikkiin, joka rakentui lähinnä kvinteistä ja oktaaveista.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Keskisävelviritys (renessanssi ja varhaisbarokki)</h5>
+            <p>Puhtaat suuret terssit mutta käyttökelvoton ”susikvintti”. Kaukaiset sävellajit kuulostivat kirpeiltä, ja niitä vältettiin.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Hyvin temperoitu ja tasavireinen</h5>
+            <p>Bachin <em>Das Wohltemperierte Klavier</em> (1722) osoitti, että kaikissa 24 sävellajissa voi soittaa – vielä pienin värieroin. Täysin tasavireinen viritys yleistyi 1800-luvulla ja on nykyään vakiintunut käytäntö.</p>
+          </div>
+        </div>
+
+        <h3>Miten tämä liittyy viritysmittariin</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tasavireinen:</strong> oletusasetus. Jokainen kieli viritetään tasavireiseen korkeuteensa.</li>
+          <li><strong>Sweetened (kitara, kohdassa ”Intonaatio”):</strong> Nauhat on sijoitettu tasavireistä viritystä varten, mutta kun painat kieltä, sen kireys ja sormen paino nostavat monia säveliä hieman. Siksi Sweetened-viritys laskee useimpia kieliä 0,5 sentistä vähän yli 2 senttiin, ja H-kieli on vertailukohta. Ensimmäisen aseman avoimet soinnut kuulostavat sen ansiosta pyöreämmiltä.</li>
+          <li><strong>Railsback (piano, kohdassa ”Venytys”):</strong> Pianon kielet ovat jäykkiä, joten niiden yläsävelet ovat hieman liian korkeita. Siksi pianonvirittäjät venyttävät oktaaveja: bassoa alemmas, diskanttia ylemmäs – ääripäissä jopa 30 senttiä. Käyrä on saanut nimensä fyysikko O. L. Railsbackilta.</li>
+          <li><strong>Viritystaajuus:</strong> A = 440 Hz on kansainvälinen standardi. Monet orkesterit virittävät hieman korkeammalle, 442 tai 443 hertsiin, barokkiyhtyeet usein matalammalle, 415 hertsiin. Viritysmittarissa arvo valitaan A-säätimellä.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Avaa viritysmittari →</button>
         </div>
       </div>
     `
