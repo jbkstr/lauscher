@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Cómo se reconoce la tonalidad de oído?",
     "it": "Come riconoscere la tonalità a orecchio?",
     "nl": "Hoe vind je de toonsoort op het gehoor?",
+    "da": "Hvordan finder du tonearten på gehør?",
     "no": "Hvordan finner du tonearten på gehør?",
     "pl": "Jak rozpoznać tonację ze słuchu?",
     "tr": "Bir parçanın tonu kulaktan nasıl bulunur?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Tararea la tónica y distingue entre mayor y menor",
     "it": "Canticchia la tonica e distingui il maggiore dal minore",
     "nl": "Neurie de grondtoon en hoor het verschil tussen majeur en mineur",
+    "da": "Nyn grundtonen og hør forskel på dur og mol",
     "no": "Nynn grunntonen og hør forskjell på dur og moll",
     "pl": "Zanuć pierwszy stopień gamy i odróżnij dur od moll",
     "tr": "Tonik sesi mırıldan ve majörle minörü ayırt et",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Reconocer la tonalidad",
     "it": "Riconoscere la tonalità",
     "nl": "De toonsoort vinden",
+    "da": "Find tonearten",
     "no": "Finn tonearten",
     "pl": "Rozpoznawanie tonacji",
     "tr": "Tonu bulma",
@@ -377,6 +380,60 @@ registerArticle({
         <p>Pauzeer vlak voor het einde van een regel van het refrein. Neurie de toon waarop jij die regel zou afsluiten. Zoek hem toets voor toets op een piano. Daar heb je geen absoluut gehoor voor nodig. Speel op die grondtoon een majeur- en een mineurdrieklank en vergelijk ze met het punt waar het refrein tot rust komt.</p>
         <p>Probeer het op een andere plek. Een melodie kan ook eindigen op de terts of de kwint. Zelfs als je alle tonen kent, kun je nog twijfelen. C majeur en natuurlijk A mineur hebben dezelfde zeven tonen. Waar wil je steeds naar terug, naar de C of naar de A?</p>
         <p>Kan het allebei? Sommige akkoorden die zich steeds herhalen laten dat in het midden. En als je in het couplet op een andere toon tot rust komt dan in het refrein, kan de toonsoort veranderd zijn.</p>
+      </div>`,
+    da: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Lytteforsøg</span>
+        <h2>Hvordan ville du afsluttet melodien?</h2>
+        <p class="article-lead">Fløjten og pianoet stopper lige før slutningen. Nyn den tone du synes stykket kan slutte på. Snart kan du sette navn på den.</p>
+
+        <div class="article-highlight-box">
+          <h3>Sammenlign din tone</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi uden slut</button>
+          </div>
+          <p>Fortsæt at nynne og spil én tone om gangen. Hvilken stemmer med din? En oktav højere eller lavere tæller også.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Hvilken tone giver ro?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Fløjten stopper på E. Nynnet du videre på E? Prøv at gå en heltone ned til <strong>D</strong>. Hør hvordan spændingen i pianostemmen løser sig op. D er <strong>grundtonen</strong> i denne toneart.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Tjek med slutningen</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dur eller mol?</h3>
+        <p>Nyn den samme grundtone til begge afslutninger. Fløjten lander på D begge gangene. Lyt efter den højeste pianotone i den sidste akkord.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ d-dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-mol</button>
+        </div>
+        <p>Du hører Fis helt i starten. I afslutningen i <strong>d-dur</strong> kommer den tilbage. I den anden afslutningen går kun Fis en halvtone ned til F. Den store terts over D bliver en lille terts. Slutakkorden skifter farve mens du nynner den samme tone.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prøv igen uden hint</h3>
+          <p>Fløjten begynder på E. Hvor vil du lande? Nyn din sluttone og find den på et instrument. Lyt til den første pianoakkord igen. Høres den ud som dur eller mol?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andre melodi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Vis tonearten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Fra Gis, den sidste tone i fløjten, går du en halvtone op til <strong>A</strong>. Pianoet vender tilbage til den første akkord. A, C og E giver <strong>a-mol</strong>. For at få a-dur må du hæve C til Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Nyn med på A</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Prøv med en sang</h3>
+        <p>Sæt sangen på pause lige før slutningen af en linje i omkvædet. Nyn tonen du ville afsluttet linjen på. Find den på pianoet, tangent for tangent. Du behøver ikke absolut gehør. Spil en durtreklang og en moltreklang med denne grundtone. Sammenlign dem med stedet der omkvædet falder til ro.</p>
+        <p>Prøv et andet sted i sangen. En melodi kan også slutte på tertsen eller kvinten. Selv om du kender alle toner, kan du stadig være i tvivl. c-dur og naturlig a-mol har de samme syv toner. Hvilken tone vil du stadig tilbage til, C eller A?</p>
+        <p>Passer begge? Nogle akkordfølger som går i løkke, giver ikke noget klart svar. Og hvis du finder ro på en anden tone i verset end i omkvædet, kan tonearten ha skiftet.</p>
       </div>`,
     no: `
       <div class="article-body finding-key">

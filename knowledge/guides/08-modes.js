@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "es": "Instrucciones • Escalas & modos",
     "it": "Istruzioni • Scale & modi",
     "nl": "Hoe het werkt • Toonladders & modi",
+    "da": "Vejledning • Skalaer og kirketonearter",
     "no": "Veiledning • Skalaer og modi",
     "pl": "Instrukcja • Skale i tryby",
     "tr": "Rehber • Diziler & Modlar",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "es": "Cómo funciona el entrenamiento de escalas & modos",
     "it": "Come funziona l’allenamento su scale & modi",
     "nl": "Zo werkt de training voor toonladders & modi",
+    "da": "Sådan fungerer træningen for skalaer og kirketonearter",
     "no": "Slik fungerer treningen for skalaer og modi",
     "pl": "Jak działa trening skal i trybów",
     "tr": "Dizi & mod çalışması nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "es": "Olvida la memorización abstracta: escucha cada modo con todo su color musical, sobre una misma fundamental o transpuesto a otras tonalidades, con un colchón de cuerdas en la fundamental que puedes activar.",
     "it": "Dimentica la memorizzazione astratta: ascolta ogni modo in tutto il suo colore musicale — sulla stessa fondamentale o trasposto in altre tonalità — con un tappeto d’archi sulla fondamentale attivabile a piacere.",
     "nl": "Sla het droge stampen van grepen op de toets over: hoor elke kerktoonladder in levendige muzikale kleur — verankerd op één grondtoon of getransponeerd naar andere toonsoorten, optioneel met een aangehouden strijkersklank op de grondtoon eronder.",
+    "da": "I stedet for tørre intervaltabeller hører du hver kirketoneart i sin ægte klangfarve – over samme grundtone eller transponeret, valgfrit med indkoblingsbar grundtone-strygerklang.",
     "no": "I stedet for tørre intervalltabeller hører du hver kirketoneart i sin ekte klangfarge – over samme grunntone eller transponert, valgfritt med innkoblingsbar grunntone-strykerflate.",
     "pl": "Zapomnij o mechanicznym wkuwaniu schematów: usłysz każdą skalę modalną po jej żywej barwie — od jednego wspólnego dźwięku bazowego lub w transpozycjach, z opcją stałej smyczkowej plamy podstawy.",
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
@@ -134,6 +137,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Grondtoonklank, ankerkwint &amp; vergelijken</h4>
         <p>Denk parallel, niet relatief: vergelijk modi vanaf <strong>dezelfde grondtoon</strong> (bijv. <strong>C-ionisch</strong> vs. <strong>C-mixolydisch</strong>). Schakel bovenaan <strong>“Grondtoonklank: Aan/Uit”</strong> in om onder elke opdracht een warme strijkersklank te laten doorklinken; tik op elk moment op <strong>“Ankerkwint”</strong> (of de linker kaart), en gebruik na een fout <strong>Jouw keuze</strong> en <strong>Gezocht</strong> om beide modi over precies die grondtoon te horen. <strong>Loop</strong>, <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong> staan ook klaar.</p>
+      </div>
+    `,
+    da: `
+      <h3>Øvelserne i oversigt</h3>
+      <ul class="article-steps-list">
+        <li><strong>Genkend kirketoneart / skala:</strong> Efter den neutrale <strong>ankerkvinten</strong> (grundtone + kvint uden terts) klinger den 8-toners skalaen opad: Niveau 1 prøver de 4 grundmodier (<code>Jonisk, Æolisk, Dorisk, Mixolydisk</code>), niveau 2 alle de 7 kirketonearter i <code>C</code> og niveau 3 alle 7 med vekslende grundtone.</li>
+        <li><strong>Karaktertone og klangfarve:</strong> Efter ankerkvinten fokuserer en kort vending på karaktertonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledetonen <code>♯7</code> i <strong>harmonisk mol</strong>) – delt ind i niveau 1 (dur-kirketonearter), niveau 2 (mol-kirketonearter) og niveau 3 (alle 7 + harmonisk mol på frie grundtoner).</li>
+        <li><strong>Modale kadencer og akkordpendler:</strong> Totakters pendelakkorder (f.eks. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk) først over 4 standard akkordpendler i <code>C</code> (niveau 1) og derefter som alle 6 modale akkordpendler transponeret (niveau 2). En akkordpendel er to akkorder som veksler om og om igen, så farven til modus bliver hørbar.</li>
+        <li><strong>Spil skalaer og kirketonearter:</strong> Spil den viste skala trin for trin opad, på dit keyboard eller på skærmklaviaturet. Efter dur og mol kommer kirketonearterne, derefter harmonisk og melodisk mol og pentatonik.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Bordun, ankerkvint og sammenligning</h4>
+        <p>Sammenlign kirketonearter i starten parallelt fra <strong>samme grundtone</strong> (f.eks. <strong>C-jonisk</strong> mod <strong>C-mixolydisk</strong>). Med knappen <strong>»Bordun: På/Af«</strong> lægger du en gennemgående strygerklang under hver opgave; et tryk på <strong>»Ankerkvint«</strong> (eller det venstre kort) henter frem den neutrale kvintrammen, og efter en fejl hører du med <strong>Dit valg</strong> og <strong>Facit</strong> begge kirketonearter over den samme grundtone. Også <strong>Løkke</strong>, <strong>Lyt kun</strong> og <strong>kategoriprøven</strong> står klare.</p>
       </div>
     `,
     no: `

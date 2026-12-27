@@ -1701,13 +1701,13 @@ function syncMidiSettingsUI(options = {}) {
     const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
     if (connected) {
       midiRowVal.textContent = tr("Verbunden", "Connected", {
-        fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", no: "Tilkoblet", pl: "Połączono",
+        fr: "Connecté", es: "Conectado", it: "Connesso", nl: "Verbonden", da: "Tilsluttet", no: "Tilkoblet", pl: "Połączono",
         tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل", sv: "Ansluten", el: "Συνδέθηκε"
       });
     } else if (_midi.prefs.enabled) {
       midiRowVal.textContent = unsupported
         ? tr("Nicht verfügbar", "Unavailable", {
-          fr: "Indisponible", es: "No disponible", it: "Non disponibile", nl: "Niet beschikbaar", no: "Ikke tilgjengelig", pl: "Niedostępne",
+          fr: "Indisponible", es: "No disponible", it: "Non disponibile", nl: "Niet beschikbaar", da: "Ikke tilgængelig", no: "Ikke tilgjengelig", pl: "Niedostępne",
           tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر", sv: "Inte tillgänglig", el: "Μη διαθέσιμο"
         })
         : tr("Bereit", "Ready");

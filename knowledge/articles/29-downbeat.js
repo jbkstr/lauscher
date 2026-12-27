@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Dónde está el uno?",
     "it": "Dov’è l’uno?",
     "nl": "Waar is de één?",
+    "da": "Hvor er eneren?",
     "no": "Hvor er eneren?",
     "pl": "Gdzie jest „raz”?",
     "tr": "Bir nerede?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Entra en mitad del groove y encuentra el inicio del compás.",
     "it": "Entra nel groove già avviato e trova l’inizio della battuta.",
     "nl": "Val midden in de groove en vind het begin van de maat.",
+    "da": "Kom ind midt i groovet og find starten på takten.",
     "no": "Kom inn midt i grooven og finn starten på takten.",
     "pl": "Dołącz w środku groove’u i znajdź początek taktu.",
     "tr": "Groove’a ortasından katıl ve ölçünün başını bul.",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Pulso y compás",
     "it": "Pulsazione e battuta",
     "nl": "Puls en maat",
+    "da": "Puls og takt",
     "no": "Puls og takt",
     "pl": "Puls i takt",
     "tr": "Nabız ve ölçü",
@@ -328,6 +331,52 @@ registerArticle({
 
         <h3>En bij je volgende liedje?</h3>
         <p>Tik eerst mee zonder te tellen. Luister waar een baspatroon opnieuw begint of een akkoord wisselt. Probeer daar je één te zetten en tel een paar maten door. Klopt het de volgende ronde nog? Hoor je alleen een regelmatige puls, dan kunnen meerdere tellingen passen. Wacht tot er een andere partij bijkomt.</p>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lytteforsøg</span>
+        <h2>Foden går allerede i takt. Når siger du »én«?</h2>
+        <p class="article-lead">Du slår i trækioen. Bandet er i fuld gang, og efter nogle sekunder tramper du takten. Prøv at si »én« på rigtigt tidspunkt. Hvad fortæller dig at en ny takt begynder?</p>
+        <div class="article-highlight-box">
+          <h3>Start midt i takten</h3>
+          <p>Følg de lyse, jævne slagene på hi-haten med foden. Hold foden i gang og klap med hånden kun der du tror eneren er. For hvert fjerde slag med foden slår du én gang med hånden.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Afspil</span></button>
+          <p>Begynder klippet på første, andre, tredje eller fjerde slag? Lyt gerne en gang til før du tjekker.</p>
+        </div>
+
+        <h3>Hvad instrumenterne fortæller dig</h3>
+        <p>Her giver <strong>hi-haten</strong> dig pulsen. Det er lige lang tid mellem slagene. I <strong>4/4-takt</strong> samler du fire og fire slag. Første slag i hver gruppe er eneren.</p>
+        <p>Lyden af <strong>lilletrommen</strong> ligner et kraftig håndklap. I dette groove kommer den på to og fire. Sig »to« og »fire« hver anden gang du hører klappet. Skifter du om på dem, passer det stadig med lilletrommen.</p>
+        <p>Lyt nu til den dybe <strong>stortrommen</strong>. Den veksler mellem et enkelt slag og to slag tæt efter hinanden. Hvad falder sammen med pianoet?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tjek groove A og tæl med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Du kommer ind på <strong>andre slag</strong>. Tæl »to – tre og – fire – <strong>én</strong>«. Det andet dybe slag kommer på »og«. Hold samme tempo med foden. Først på det fjerde slag med foden hører du pianoet sammen med enkeltslaget på stortrommen.</p>
+            <p>Nu markerer et lyst slag på en træblok hver ener. Tallene viser hvor du er i takten.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Tæl med i groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspil</span></button>
+          </div>
+        </details>
+
+        <h3>Må eneren være det stærkeste slag?</h3>
+        <p>Nej. Eneren er en plads i takten. Bandet kan spille svagt der eller til og med tag en pause. Tæl »én, to, tre, fire« højt. Næste gang tænker du »én« inde i dig og begynder at tælle højt igen på »to«. Foden holder af pladsen til eneren.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prøv uden stortromme på eneren</h3>
+          <p>Det andet klip begynder et andet sted. Stortrommen spiller kun dobbeltslaget. Slå igen med hånden på eneren. Hvilket slag starter klippet på?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Afspil</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tjek groove B og tæl med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Dobbeltslaget afslører <strong>tredje slag</strong>. Tæl »tre og – fire – <strong>én</strong>«. Pianoet kommer ind allerede på det tredje slag med foden. Der begynder den nye takt selv om stortrommen er stille.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Tæl med i groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspil</span></button>
+          </div>
+        </details>
+
+        <h3>Hvad med næste sang?</h3>
+        <p>Følg pulsen med foden uden at tælle først. Lyt efter når et basmønster begynder igen eller en akkord skifter. Prøv at lægge eneren der og tæl videre i nogle takter. Passer det næste gang også? Hvis du kun hører en jævn puls, kan flere måder at tælle på passe. Vent til en ny stemme kommer ind.</p>
       </div>
     `,
     no: `

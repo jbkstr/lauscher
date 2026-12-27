@@ -12,6 +12,7 @@ registerArticle({
     "es": "Medios, mordiente y aire",
     "it": "Medi, mordente e aria",
     "nl": "Body, rand & lucht",
+    "da": "Fylde, kant og luft",
     "no": "Fylde, kant og luft",
     "pl": "Środek, ostrość i powietrze",
     "tr": "Gövde, keskinlik ve hava",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Cómo hablan los técnicos de sonido de las frecuencias – y qué significan las bandas de los ejercicios de producción",
     "it": "Come i fonici parlano di frequenze – e cosa significano le bande negli esercizi di produzione",
     "nl": "Hoe geluidstechnici over frequenties praten – en wat de frequentiebanden in de productie-oefeningen betekenen",
+    "da": "Hvordan lydteknikere snakker om frekvenser – og hvad båndene i produktionsøvelserne betyder",
     "no": "Hvordan lydteknikere snakker om frekvenser – og hva båndene i produksjonsøvelsene betyr",
     "pl": "Jak realizatorzy dźwięku mówią o częstotliwościach – i co oznaczają pasma w ćwiczeniach z produkcji",
     "tr": "Ses mühendisleri frekanslar hakkında nasıl konuşur – ve prodüksiyon alıştırmalarındaki bantlar ne anlama gelir",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Producción y mezcla",
     "it": "Produzione e mixaggio",
     "nl": "Productie & Mixing",
+    "da": "Produktion & mixning",
     "no": "Produksjon & miksing",
     "pl": "Produkcja i miks",
     "tr": "Prodüksiyon ve miks",
@@ -249,6 +252,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Naar het naslagwerk Productie →</button>
+        </div>
+      </div>
+    `,
+    da: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Høre frekvenser</span>
+        <h2>Et kart fra 20 Hz til 20 kHz</h2>
+        <p class="article-lead">
+          I studio siger næsten ingen: »Tilføj 3 dB ved 2,5 kHz, er du venlig.« I stedet hører du: »Guitaren behøver mere bid«, »Mixet er mudret« eller »Giv vokalen lidt luft«. Bag disse billeder ligger ganske præcise frekvensområder. Når du først kender dem, bliver mixetips straks forståelige – og du placerer båndene hurtigere i produktionsøvelserne.
+        </p>
+
+        <p>
+          Ørerne vores hører groft sæt fra 20 Hz til 20 kHz, og den øvre grænse synker med alderen. Fordi vi opfatter tonehøjde i forhold og ikke lineært, er hver dobling af frekvensen én oktav: 63 → 125 → 250 → 500 Hz er lige store trin for øret, selv om tallene gør stadig større hop.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Lyttetjek: én tur lige gennem spekteret</h4>
+          <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusglidning 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Båndene og kælenavnene deres</h3>
+        <p>Hver knap spiller rosa støj, først neutral og derefter med en tydelig forhøjelse i det båndet – præcis som i EQ-øvelsen. Læg mærke til hvad som ændrer sig og lag dit eget ord for det.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Bas: fundament &amp; tryk</h5>
+            <p>Her bor stortrommen, bassen og grundtonerne til dybe instrumenter. Subbas føles mere i kroppen end den høres. For meget: buldrende, rumlende. For lidt: tyndt og slapt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Lav mellemtone: varme eller grums</h5>
+            <p>Næsten alle instrumenter har energi her, så området hober sig hurtigt op. Lidt lyder varmt og fyldig, for meget lyder mudret eller boksagtig. Her dæmpes det oftest i en mix.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Mellemtone: krop &amp; kerne</h5>
+            <p>Hjertet i guitar, piano og stemme. For meget lyder nasalt, blikkagtig eller som en telefon; for lidt lyder hult. Dette afgør om et instrument forbliver genkendelig.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Præsens: bid &amp; tydelighed</h5>
+            <p>Her er ørerne vores aller mest følsomme. En lille forhøjelse løfter vokal og guitar frem og gør konsonanter klare. For meget bliver fort skarpt, aggressivt og trættende.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Diskant: glans &amp; luft</h5>
+            <p>Rundt 6–8 kHz ligger S-lyder og bækkener (for meget: skarpt og hvislende), og over det ligger glansen og »luften« som gør at en mix lyder åben og rik.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Hvorfor ord i stedet for tal?</h3>
+        <p>
+          Tal er præcise, ord beskriver hvad du hører. Og hvert frekvenstal er egentlig et område: en bred EQ (som på niveau 1 i EQ-øvelsen) virker over næsten én oktav, mens en kirurgisk EQ (niveau 3) kun rammer en smal stribe. Et ord som »bid« peger altså på et område, ikke ét eksakt punkt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Eksperttip »boost &amp; sweep«:</strong> Lydteknikere hæver et smalt bånd kraftig og stryger det langsomt gennem spekteret til problemet stikker sig ud. Præcis der dæmper de det. EQ-øvelsen træner denne måden at lytte på.
+        </div>
+
+        <h3>Tag vare på ørerne</h3>
+        <p>
+          Frekvenstræning fungerer bedst på lavt lydstyrke. Når det er højt, virker bas og diskant stærkere end de er, og ørerne bliver fort trætte. Sæt lydstyrken så du stadig kan føre en almindelig samtale ved siden af, og tag en kort pause efter 20–30 minutter.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Til opslagsværket Produktion →</button>
         </div>
       </div>
     `,

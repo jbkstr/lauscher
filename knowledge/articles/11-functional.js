@@ -12,6 +12,7 @@ registerArticle({
     "es": "Oído relativo vs. oído absoluto",
     "it": "Orecchio relativo vs. orecchio assoluto",
     "nl": "Relatief vs. absoluut gehoor",
+    "da": "Relativt vs. absolut gehør",
     "no": "Relativt vs. absolutt gehør",
     "pl": "Słuch relatywny kontra absolutny",
     "tr": "Göreceli kulak vs. mutlak kulak",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Por qué oír las funciones armónicas supera a nombrar simplemente las notas",
     "it": "Perché sentire le funzioni armoniche vale più che dare un nome alle singole note",
     "nl": "Waarom het horen van harmonische functies het altijd wint van losse noten benoemen",
+    "da": "Hvorfor funktionel høring er meget mere musikalsk end ren tonegæt",
     "no": "Hvorfor funksjonell høring er mye mer musikalsk enn ren tonegjetting",
     "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Método",
     "it": "Metodo",
     "nl": "Methode",
+    "da": "Metode",
     "no": "Metode",
     "pl": "Metoda",
     "tr": "Yöntem",
@@ -213,6 +216,33 @@ registerArticle({
 
         <p>
           Daarom bouwt Lauscher aan <strong>functioneel (relatief) luisteren</strong>: zodra je oor herkent welke <em>rol</em> een toon of akkoord in een toonsoort speelt, kun je dat gevoel meteen overbrengen naar alle 12 toonsoorten!
+        </p>
+      </div>
+    `,
+    da: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Baggrund og didaktik</span>
+        <h2>Hvorfor sammenhænge betyder mere end rene frekvenser</h2>
+        <p class="article-lead">
+          Mange tror at et »godt gehør« betyder at man kan høre klirringen fra en kaffekop og straks råbe: »Det var en fis!« (såkalt <em>absolut gehør</em>). I virkeligheden fungerer musik helt anderledes.
+        </p>
+
+        <h3>Én tone alene har ingen følelse</h3>
+        <p>
+          Den samme tone <strong>E</strong> klinger varmt, strålende og afslappet i <strong>c-dur</strong> (fordi den der er den store terts, <em>Mi</em>). Spiller du derimod præcis den samme tone <strong>E</strong> i <strong>f-dur</strong>, bliver den pludselig fuld af spænding og dragning opad (fordi den der er ledetonen, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-eksperimentet: Præcis samme E4 i to roller</h4>
+          <p>Hør præcis den samme måltone <strong>E4</strong> to gange – først efter en C-durakkord (ro og hvile) og derefter efter en F-durakkord (spænding):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 i c-dur (afslappet Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 i f-dur (spændt Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Lige derfor træner Lauscher op det <strong>funktionele (relative) gehøret</strong>: Når dit øre lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheden, kan du tage med dig denne færdigheden lige over i alle 12 tonearter!
         </p>
       </div>
     `,

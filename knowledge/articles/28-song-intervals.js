@@ -12,6 +12,7 @@ registerArticle({
     "es": "¿Por qué no reconozco los intervalos en las canciones?",
     "it": "Perché non riconosco gli intervalli nelle canzoni?",
     "nl": "Waarom herken ik intervallen niet terug in liedjes?",
+    "da": "Hvorfor kender jeg ikke igen intervaller i sanger?",
     "no": "Hvorfor kjenner jeg ikke igjen intervaller i sanger?",
     "pl": "Dlaczego nie rozpoznaję interwałów w piosenkach?",
     "tr": "Şarkılarda aralıkları neden tanıyamıyorum?",
@@ -28,6 +29,7 @@ registerArticle({
     "es": "Encuentra una tercera mayor en una melodía y canta la nota que falta.",
     "it": "Trova una terza maggiore in una melodia e canta la nota mancante.",
     "nl": "Zoek een grote terts in een melodie en zing de ontbrekende toon.",
+    "da": "Find en stor terts i en melodi og syng tonen som mangler.",
     "no": "Finn en stor ters i en melodi og syng tonen som mangler.",
     "pl": "Znajdź w melodii tercję wielką i zaśpiewaj brakujący dźwięk.",
     "tr": "Melodideki büyük üçlüyü bul ve eksik notayı söyle.",
@@ -44,6 +46,7 @@ registerArticle({
     "es": "Intervalos en canciones",
     "it": "Intervalli nelle canzoni",
     "nl": "Intervallen in liedjes",
+    "da": "Intervaller i sanger",
     "no": "Intervaller i sanger",
     "pl": "Interwały w piosenkach",
     "tr": "Şarkılarda aralıklar",
@@ -412,6 +415,66 @@ registerArticle({
 
         <h3>Bij het volgende liedje</h3>
         <p>Zoek een lange toon in het refrein. Spoel een paar seconden terug. Zing alleen de toon vlak ervoor en dan de lange toon. Herhaal die twee tonen op ‘la’, zonder de tekst. Zo heb je van het liedje je eigen intervaloefening gemaakt.</p>
+      </div>
+    `,
+    da: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Lytteforsøg</span>
+        <h2>Hvor er springet?</h2>
+        <p class="article-lead">To toner, et øjeblik til at tænke, og du ved svaret. I en sang er melodien allerede tre toner videre mens du endnu tænker. Prøv nogle måder at finde igen stedet på.</p>
+
+        <div class="article-highlight-box">
+          <h3>Først alene, så midt i melodien</h3>
+          <p>Lyt til de to fløjtetoner og nyn dem bagefter. Fra C op til E er det fire halvtoner, en <strong>stor terts</strong>. Spil nu melodien med piano. Løft en finger når du hører fløjten gøre det samme spring.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Kun C og E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Fløjte med piano</button>
+          </div>
+        </div>
+
+        <h3>Hvorfor er det vanskeligere?</h3>
+        <p>I øvelsen ved du allerede hvilke to toner du skal sammenligne. I en sang må du først <strong>følge én stemme</strong> og <strong>vælge to toner som kommer lige efter hinanden</strong> i den stemme. Hvis du går fra en dyb pianotone til fløjten, hører du et helt andet interval.</p>
+        <p>Rytmen spiller også ind. I starten havde du tid til at nynne C-en. I melodien kommer E-en kun et kvart sekund efter C-en. Den lange E-en er meget lettere at lægge mærke til. Begynd der.</p>
+
+        <div class="article-highlight-box">
+          <h3>Gå én tone tilbage fra den lange tone</h3>
+          <p>Lyt til fløjten uden piano. Syng med på den lange E-en i midten. Lyt igen og tag med den korte tone lige før.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Fløjte alene</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>Fløjten spiller E – D – <strong>C – E</strong> – F – D – C. Den tredje og fjerde tonen danner den store terts du leder efter.</p>
+        </div>
+
+        <h3>Hører du allerede næste tone?</h3>
+        <p>Nu stopper fløjten efter C-en. Se for dig hvordan næste tone klinger, og syng den på »la«. Spil så hele frasen og syng med fløjten mens pianoet spiller til.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Til og med C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Tjek med piano</button>
+        </div>
+
+        <h3>Hvordan kan en kendt sang hjælpe?</h3>
+        <p>Starten på en kendt sang kan hjælpe dig at sette navn på en terts. Men måske kender du kun igen springet når rytmen og de næste toner også stemmer med sangen. Syng kun de to første toner. Stop efter den andre. Syng dem hurtigt, så langsomt og til slut fra en anden udgangstone.</p>
+
+        <div class="article-highlight-box">
+          <h3>Lyttetest med ny udgangstone</h3>
+          <p>Begge melodier begynder med G og F. Lyt til springet fra <strong>andre til tredje tone</strong>. I hvilken melodi går fløjten en stor terts op fra F?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodi A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodi B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Svar på lyttetesten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodi B.</strong> Fra F til A er det fire halvtoner, præcis som fra C til E. I melodi A går fløjten fra F til As, kun tre halvtoner op. Det er en lille terts. Syng med på F-en i begge eksempler og læg mærke til hvor langt op du må bagefter.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Næste gang du hører en sang</h3>
+        <p>Find en lang tone i omkvædet. Spol nogle sekunder tilbage. Syng kun tonen lige før og så den lange tone. Gentag de to toner på »la« uden teksten. Nu har du laget din egen intervaløvelse af sangen.</p>
       </div>
     `,
     no: `

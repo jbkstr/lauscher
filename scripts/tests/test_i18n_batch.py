@@ -34,7 +34,7 @@ const nested = `tr("raw", "raw") ${({
 tr(`static`, `static`);
 tr(`dynamic ${tr("F", "F")}`, "dynamic");
 tr("inline", "inline", {fr: `${`${1}`} )`, es: "", it: "", pl: "",
-    tr: "", uk: "", ur: "", ar: "", nl: "", no: "", sv: "", el: ""});
+    tr: "", uk: "", ur: "", ar: "", nl: "", da: "", no: "", sv: "", el: ""});
 tr("G", "G");
 ''', encoding="utf-8")
         payload = json.loads(self.command("extract"))
@@ -75,8 +75,8 @@ const ACHIEVEMENTS_I18N = { badge: {
 ''', encoding="utf-8")
         status = self.command("status", "--file", "i18n/achievements.js")
         self.assertIn("i18n/achievements.js: 2", status)
-        self.assertIn("badge.title: es, it, nl, no, pl, uk, ur, tr, ar, sv", status)
-        self.assertIn("badge.desc: en, fr, es, it, nl, no, pl, uk, ur, tr, ar, sv", status)
+        self.assertIn("badge.title: es, it, nl, da, no, pl, uk, ur, tr, ar, sv, el", status)
+        self.assertIn("badge.desc: en, fr, es, it, nl, da, no, pl, uk, ur, tr, ar, sv, el", status)
         self.assertNotIn("vollständig", status)
         self.assertNotIn("badge.title", self.command("status", "--file", "app.js"))
 

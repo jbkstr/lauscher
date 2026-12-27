@@ -776,13 +776,14 @@ class AppState {
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
-        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", no: "Klaviatur", pl: "Klawiatura",
+        fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura",
         tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
         es: "Acordes de piano, inversiones, escalas y buscador inverso",
         it: "Accordi al piano, rivolti, scale e ricerca inversa", nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
+        da: "Pianoakkorder, omvendinger, skalaer & omvendt søg",
         no: "Pianoakkorder, omvendinger, skalaer & omvendt søk",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
@@ -800,7 +801,7 @@ class AppState {
       el.textContent = tr("Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen", "Convert sounding key, capo fret & chord shapes instantly");
     } else if (this.currentView === "drone") {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
-        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", no: "Bordun & referansetone",
+        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", da: "Bordun & referencetone", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
         ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς"
       });
@@ -808,6 +809,7 @@ class AppState {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
         es: "Tónica continua, quinta justa y afinación La4 para practicar",
         it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti", nl: "Doorlopende grondtoon, reine kwint & kamertoon om te oefenen",
+        da: "Vedvarende grundtone, ren kvint & kammertone A4 til øvning",
         no: "Vedvarende grunntone, ren kvint & kammertone A4 til øving",
         pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
         tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
@@ -819,7 +821,7 @@ class AppState {
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
-        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", no: "Transponerende instrumenter",
+        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", da: "Transponerende instrumenter", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
         ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα"
       });
@@ -827,6 +829,7 @@ class AppState {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
         it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
+        da: "Klingende & noteret toneart for B-, Es-, F-, A- & G-instrumenter",
         no: "Klingende & notert toneart for B-, Ess-, F-, A- & G-instrumenter",
         pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",

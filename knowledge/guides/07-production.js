@@ -10,6 +10,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Instrucciones • Producción & mezcla",
     "it": "Istruzioni • Produzione & mix",
     "nl": "Handleiding • Productie & Mixing",
+    "da": "Vejledning • Produktion og mixning",
     "no": "Veiledning • Produksjon og miksing",
     "pl": "Instrukcja • Produkcja i miks",
     "tr": "Rehber • Prodüksiyon & Miks",
@@ -26,6 +27,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Cómo funciona el entrenamiento de producción & mezcla",
     "it": "Come funziona l’allenamento di produzione & mix",
     "nl": "Zo werkt de productie- & mixingtraining",
+    "da": "Sådan fungerer produktions- og mixetræningen",
     "no": "Slik fungerer produksjons- og miksetreningen",
     "pl": "Jak działa trening produkcji i miksu",
     "tr": "Prodüksiyon & Miks çalışması nasıl işler?",
@@ -42,6 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "es": "Entrena tu oído de estudio desde los fundamentos hasta la mezcla de banda: ondas senoidales aisladas y EQ en ruido rosa, además de panorama estéreo, boost/cut de EQ, balance de volumen, profundidad de reverb y compresión sobre grooves multipista reales.",
     "it": "Allena il tuo orecchio da studio dalle basi fino al mix della band: sinusoidi pure ed EQ su rumore rosa, oltre a immagine stereo, boost/cut di EQ, bilanciamento del volume, profondità di riverbero e compressione su veri groove multitraccia.",
     "nl": "Train je studiogehoor van de basis tot in de bandmix: zuivere sinustonen en roze-ruis-EQ, plus stereobeeld, EQ-boost/cut, volumebalans, galmdiepte en compressie op echte meersporengrooves.",
+    "da": "Træn studioøret fra grunden af og helt ind i bandmixet: rene sinustoner og rosa støj-EQ samt stereobillede, EQ-boost/cut, lydstyrkebalance, klangdybde og kompression på ægte flerspors-grooves.",
     "no": "Tren studioøret fra grunnen av og helt inn i bandmiksen: rene sinustoner og rosa støy-EQ samt stereobilde, EQ-boost/cut, lydstyrkebalanse, klangdybde og kompresjon på ekte flerspors-groover.",
     "pl": "Trenuj słuch studyjny od podstaw aż po miks zespołu: czyste sinusoidy i EQ w szumie różowym, a także scenę stereo, Boost/Cut EQ, balans głośności, głębię pogłosu oraz kompresję na prawdziwych wielościeżkowych groovach.",
     "tr": "Stüdyo kulağını temellerden doğrudan grup miksine kadar eğit: yalın sinüs tonları ve pembe gürültü EQ'sunun yanı sıra gerçek çok kanallı groove'larda ses sahnesi panoraması, EQ Boost/Cut, ses seviyesi dengesi, yankı derinliği ve kompresyon.",
@@ -152,6 +155,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Koptelefoon, gehoorbescherming &amp; examen</h4>
         <p>Voor <strong>Stereobeeld &amp; panorama</strong> zijn een gesloten of open <strong>koptelefoon</strong> (of netjes uitgelijnde studiomonitoren) aanbevolen; de bandmix-oefeningen zijn bovendien zo gekalibreerd dat ze ook onderweg op mobiele apparaten duidelijk hoorbaar blijven. Een -14 dBFS beschermingslimiter, luidheidscompensatie rond 2–4 kHz en zachte fades voorkomen vermoeiende pieken. Na fouten helpen <strong>Waarom? (met antwoord)</strong>, directe <strong>Neutraal-vergelijking</strong> en in het stereobeeld een zachte <strong>focusversterking</strong> van het gezochte instrument. Zodra je zeker bent, test je jezelf in het <strong>Categorie-examen</strong> – tot aan de studiomix-examens <strong>Niveau 5 (EQ &amp; balans)</strong> en <strong>Niveau 6 (Ruimte &amp; dynamiek)</strong>.</p>
+      </div>
+    `,
+    da: `
+      <h3>Øvelserne</h3>
+      <ul class="article-steps-list">
+        <li><strong>Genkende frekvenser (sinustone):</strong> Hør en niveautilpasset sinustone mellem subbas (<code>63 Hz</code>) og luftig diskant (<code>12 kHz</code>) over <strong>5 bånd</strong>, <strong>8 oktavbånd</strong> eller <strong>12 bånd</strong> og placer den rigtige. Med <strong>»Ref: 1 kHz«</strong> kalibrerer du øret igen når som helst.</li>
+        <li><strong>EQ-boost i rosa støj:</strong> I <strong>fri træning</strong> starter den rosa støjen straks kontinuerlig med den aktiverede mål-EQ-en (Niveau 1: Bred EQ <code>+10 dB / Q 1,6</code>, Niveau 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, Niveau 3: Kirurgisk <code>+7 dB / Q 4,2</code>). Via det øverste kort <strong>Neutral</strong> eller knappen <strong>»Hør neutral«</strong> skifter du når som helst blødt til ubehandlet støj. I kirketonearten <strong>Lyt kun</strong> spiller appen først kort <em>neutral støj</em>, derefter længere <em>EQ-boosten</em> og viser automatisk båndet efter en kort tænkepause.</li>
+        <li><strong>Stereobillede &amp; panorama:</strong> Hør korte flerspors bandarrangementer (f.eks. <em>Soul-Funk, Akustisk Pop, Jazz-Bossa, Chamber-Pop</em>) og find hvor målinstrumentet står fra venstre til højre: <strong>Niveau 1</strong> spørg om <strong>5 soner</strong> (<code>L 100 %</code> til <code>R 100 %</code>), <strong>Niveau 2</strong> finjusterer til <strong>7 nuancer</strong>, <strong>Niveau 3</strong> bruger en <strong>trinløs skyder</strong> (<code>±15 %</code> tolerance) og <strong>Niveau 4</strong> lader dig placere <strong>3 instrumenter samtidig</strong> på scenen. <strong>Kontinuerlig løkke (loop)</strong> er aktiv automatisk; med <strong>»L / R-test«</strong> tjekker du hovedtelefonsiderne, og efter løsningen viser <strong>halvcirkelscenen</strong> samt <strong>»Fuldt mix« / »Solo«</strong> hele mixet.</li>
+        <li><strong>EQ i bandmix (Boost &amp; Cut):</strong> Hør parametriske EQ-indgreb lige på hele bandmixet eller på et enkeltspor – fra <strong>5 hovedbånd (+Boost)</strong> via <strong>Boost &amp; Cut</strong> og <strong>7 bånd</strong> til <strong>Enkeltspor i mix</strong> (med direkte A/B-skifter mod <strong>Neutral</strong> og solo-sammenligning efter løsningen).</li>
+        <li><strong>Lydstyrkebalance:</strong> Vurder niveauafvigelse for et instrument i <strong>5 eller 7 dB-soner</strong>, eller træk på <strong>niveau 3 og 4</strong> ét eller to instrumenter med <strong>live-fadere</strong> præcis ind i den afbalancerede referencemixen (<code>±1,5 dB</code> tolerance).</li>
+        <li><strong>Klangdybde &amp; rum:</strong> Hør den tredje dimension i mixet – hvor nær eller dybt et instrument står i rummet (<strong>3 eller 4 dybdelag</strong>), skeln mellem <strong>rumstørrelser</strong> (<em>Tør · Lidt rum · Plate · Stor sal</em>) og placer på <strong>niveau 4</strong> <strong>3 instrumenter</strong> fra foran til bag i rummet.</li>
+        <li><strong>Kompression &amp; dynamik:</strong> Træn dynamiklytning uden lydstyrketrick (med automatisk niveauudjævnning): genkend den komprimerede mix i <strong>A/B-sammenligning</strong>, skeln mellem <strong>kompressionsgrad</strong>, <strong>attack-tid</strong> (<em>Hurtig / blød</em> vs. <em>Langsom / snert</em>) og <strong>dynamikarakter</strong> (<em>Punchy · Blød · Pumpende</em>) – efter løsningen med overføringskurve og live gain-reduction-måler.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hovedtelefoner, høreværn &amp; prøve</h4>
+        <p>Til <strong>Stereobillede &amp; panorama</strong> anbefales lukkede eller åbn <strong>hovedtelefoner</strong> (eller præcis opstillede studiomonitorer); bandmixøvelserne er i tillæg kalibreret så forskelerne høres tydelig også på farten med mobilenheder. En indebygd -14 dBFS beskyttelseslimiter, niveauudjævnning rundt 2–4 kHz og bløde overganger hindrer trettende topper. Efter fejl svar hjælper <strong>Hvorfor? (med løsning)</strong>, direkte <strong>Neutral</strong>-sammenligning samt i stereobilledet et skånsomt <strong>fokusløft</strong> på målinstrumentet. Når du føler dig tryg, kan du teste dig i <strong>Kategoriprøven</strong> – helt op til studiomixprøverne på <strong>Niveau 5 (EQ &amp; balance)</strong> og <strong>Niveau 6 (Rum &amp; dynamik)</strong>.</p>
       </div>
     `,
     no: `

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Fortsæt med at øve</string>
+    <string name="lauscher_widget_continue_desc">Gå direkte til din seneste øvelse eller næste trin.</string>
+    <string name="lauscher_widget_continue_kicker_default">Fortsæt med</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Fortsæt med at øve</string>
+
+    <string name="lauscher_widget_daily_round_label">Dagens runde</string>
+    <string name="lauscher_widget_daily_round_desc">Start din guidede runde med opvarmning, finpudsning og noget nyt.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Opvarmning, finpudsning &amp; nyt</string>
+
+    <string name="lauscher_widget_path_label">Læringsforløb</string>
+    <string name="lauscher_widget_path_desc">Se dine fremskridt, og åbn dit aktive læringsforløb.</string>
+    <string name="lauscher_widget_path_title_default">Vælg læringsforløb</string>
+    <string name="lauscher_widget_path_sub_default">Guidede forløb i etaper frem mod et mål.</string>
+
+    <string name="lauscher_widget_home_label">Forside</string>
+    <string name="lauscher_widget_home_desc">Fortsæt med at øve, se dit læringsforløb, tag dagens runde, eller øv det, der er svært lige nu.</string>
+    <string name="lauscher_widget_tricky_context_default">Svært lige nu</string>
+    <string name="lauscher_widget_tricky_action_default">Sammenlign</string>
+
+    <string name="lauscher_widget_overview_label">Øveoversigt</string>
+    <string name="lauscher_widget_overview_desc">Få et overblik over dit ugemål og dine seneste øvedage.</string>
+    <string name="lauscher_widget_overview_title_default">Din øveoversigt</string>
+    <string name="lauscher_widget_overview_sub_default">Tryk for at åbne din oversigt i Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Udseende</string>
+    <string name="lauscher_widget_look_hint">Lys, mørk eller som på din enhed.</string>
+    <string name="lauscher_widget_look_system">System</string>
+    <string name="lauscher_widget_look_light">Lys</string>
+    <string name="lauscher_widget_look_dark">Mørk</string>
+    <string name="lauscher_widget_look_opacity">Dækkeevne</string>
+    <string name="lauscher_widget_look_save">Gem</string>
+    <string name="lauscher_widget_look_cancel">Annuller</string>
+</resources>
