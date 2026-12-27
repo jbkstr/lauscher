@@ -42,10 +42,10 @@ const STUDIO_COMP_TRANSIENT_STYLES = Object.freeze(["soul-funk", "acoustic-pop",
 
 /** Eingangs-Normierung je Stil vor dem Studio-Kompressor für gleichmäßiges Ansprechen. */
 const STUDIO_STYLE_PRECOMP_GAIN = Object.freeze({
-  "soul-funk":    1.00,
-  "acoustic-pop": 1.06,
-  "jazz-bossa":   1.10,
-  "chamber-pop":  1.16
+  "soul-funk":    1.05,
+  "acoustic-pop": 0.96,
+  "jazz-bossa":   1.09,
+  "chamber-pop":  1.15
 });
 
 /**

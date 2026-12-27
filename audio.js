@@ -5240,7 +5240,7 @@ class AudioEngine {
     if (options.masterComp && typeof rawCtx.createDynamicsCompressor === "function") {
       const cfg = options.masterComp;
       const preGainVal = Number.isFinite(cfg.preGain) ? Math.max(0.25, Math.min(4.0, cfg.preGain)) : 1.0;
-      const netMakeup = Number.isFinite(cfg.makeupGain) ? Math.max(0.4, Math.min(3.5, cfg.makeupGain)) : 1.0;
+      const netMakeup = Number.isFinite(cfg.makeupGain) ? Math.max(0.15, Math.min(3.5, cfg.makeupGain)) : 1.0;
 
       const cleanBranchGain = trackNode(rawCtx.createGain());
       cleanBranchGain.gain.value = bypassed ? 1 : 0;

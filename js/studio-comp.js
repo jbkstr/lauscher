@@ -23,46 +23,46 @@ const STUDIO_COMP_PRESETS = Object.freeze({
   ab_comp: Object.freeze({
     key: "ab_comp",
     active: true,
-    threshold: -28,
-    knee: 4,
-    ratio: 10,
-    attack: 0.004,
-    release: 0.085,
-    makeupGain: 1.95,
-    nominalGrDb: -11
+    threshold: -30,
+    knee: 3,
+    ratio: 12,
+    attack: 0.003,
+    release: 0.08,
+    makeupGain: 0.79,
+    nominalGrDb: -12
   }),
   medium: Object.freeze({
     key: "medium",
     active: true,
-    threshold: -22,
+    threshold: -23,
     knee: 8,
     ratio: 4.5,
-    attack: 0.015,
+    attack: 0.014,
     release: 0.14,
-    makeupGain: 1.48,
+    makeupGain: 0.62,
     nominalGrDb: -6
   }),
   heavy: Object.freeze({
     key: "heavy",
     active: true,
-    threshold: -34,
-    knee: 2,
-    ratio: 16,
-    attack: 0.002,
-    release: 0.065,
-    makeupGain: 2.35,
-    nominalGrDb: -15
+    threshold: -38,
+    knee: 1,
+    ratio: 18,
+    attack: 0.001,
+    release: 0.06,
+    makeupGain: 1.11,
+    nominalGrDb: -16
   }),
   fast: Object.freeze({
     key: "fast",
     active: true,
-    threshold: -30,
+    threshold: -32,
     knee: 2,
-    ratio: 12,
+    ratio: 14,
     attack: 0.001,
-    release: 0.14,
-    makeupGain: 2.05,
-    nominalGrDb: -11
+    release: 0.15,
+    makeupGain: 0.97,
+    nominalGrDb: -12
   }),
   slow: Object.freeze({
     key: "slow",
@@ -70,9 +70,9 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     threshold: -30,
     knee: 2,
     ratio: 12,
-    attack: 0.075,
+    attack: 0.055,
     release: 0.09,
-    makeupGain: 1.85,
+    makeupGain: 0.59,
     nominalGrDb: -9
   }),
   punchy: Object.freeze({
@@ -81,32 +81,32 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     threshold: -29,
     knee: 3,
     ratio: 10,
-    attack: 0.070,
+    attack: 0.050,
     release: 0.085,
-    makeupGain: 1.80,
+    makeupGain: 0.58,
     nominalGrDb: -9
   }),
   smooth: Object.freeze({
     key: "smooth",
     active: true,
-    threshold: -30,
+    threshold: -31,
     knee: 12,
     ratio: 8,
     attack: 0.002,
-    release: 0.42,
-    makeupGain: 1.95,
+    release: 0.48,
+    makeupGain: 0.88,
     nominalGrDb: -10
   }),
   pumping: Object.freeze({
     key: "pumping",
     active: true,
-    threshold: -35,
+    threshold: -38,
     knee: 1,
-    ratio: 18,
-    attack: 0.003,
-    release: 0.045,
-    makeupGain: 2.40,
-    nominalGrDb: -15
+    ratio: 20,
+    attack: 0.002,
+    release: 0.038,
+    makeupGain: 1.00,
+    nominalGrDb: -16
   })
 });
 
@@ -162,10 +162,10 @@ function getProdCompChoiceSub(key, level = 2) {
     case "medium":  return tr("~6\u00A0dB · dicht", "~6\u00A0dB · glued");
     case "heavy":   return tr("~15\u00A0dB · platt", "~15\u00A0dB · squashed");
     case "fast":    return tr("1\u00A0ms · weich", "1\u00A0ms · soft");
-    case "slow":    return tr("75\u00A0ms · knackig", "75\u00A0ms · snappy");
-    case "punchy":  return tr("70\u00A0ms · Knack", "70\u00A0ms · snap");
+    case "slow":    return tr("55\u00A0ms · knackig", "55\u00A0ms · snappy");
+    case "punchy":  return tr("50\u00A0ms · Knack", "50\u00A0ms · snap");
     case "smooth":  return tr("2\u00A0ms · ruhig", "2\u00A0ms · steady");
-    case "pumping": return tr("45\u00A0ms · atmet", "45\u00A0ms · breathes");
+    case "pumping": return tr("38\u00A0ms · atmet", "38\u00A0ms · breathes");
     default:        return "";
   }
 }

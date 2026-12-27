@@ -444,13 +444,13 @@ function getStudioCompWhyText(key, level, ex) {
     case "fast":
       return tr("Schneller Attack (1\u00A0ms) greift sofort auf dem ersten Einschlag zu – die Snare wirkt weicher und runder, der Knack verschwindet.", "Fast attack (1\u00A0ms) grabs the very first hit immediately — the snare feels softer and rounder, losing its sharp snap.");
     case "slow":
-      return tr("Langsamer Attack (75\u00A0ms) lässt den ersten Einschlag voll durch, bevor der Kompressor den Ausklang bremst – dadurch knallt es deutlich knackiger.", "Slow attack (75\u00A0ms) lets the initial hit punch through untouched before clamping the tail — making it sound noticeably snappier.");
+      return tr("Langsamer Attack (55\u00A0ms) lässt den ersten Einschlag voll durch, bevor der Kompressor den Ausklang bremst – dadurch knallt es deutlich knackiger.", "Slow attack (55\u00A0ms) lets the initial hit punch through untouched before clamping the tail — making it sound noticeably snappier.");
     case "punchy":
-      return tr("Punchy (70\u00A0ms Attack): Der erste Schlag knallt spitz durch, danach verdichtet der Kompressor den Groove straff.", "Punchy (70\u00A0ms attack): the initial transient snaps through sharply, then the compressor tightens the groove behind it.");
+      return tr("Punchy (50\u00A0ms Attack): Der erste Schlag knallt spitz durch, danach verdichtet der Kompressor den Groove straff.", "Punchy (50\u00A0ms attack): the initial transient snaps through sharply, then the compressor tightens the groove behind it.");
     case "smooth":
-      return tr("Weich & ruhig (2\u00A0ms Attack, 420\u00A0ms Release): Der Kompressor fängt Spitzen sofort ab und hält den Pegel sanft und gleichmäßig unten.", "Smooth & steady (2\u00A0ms attack, 420\u00A0ms release): the compressor catches peaks immediately and holds the level down evenly without pumping.");
+      return tr("Weich & ruhig (2\u00A0ms Attack, 480\u00A0ms Release): Der Kompressor fängt Spitzen sofort ab und hält den Pegel sanft und gleichmäßig unten.", "Smooth & steady (2\u00A0ms attack, 480\u00A0ms release): the compressor catches peaks immediately and holds the level down evenly without pumping.");
     case "pumping":
-      return tr("Pumpend (sehr kurzer Release 45\u00A0ms): Nach jedem Kick- oder Snare-Schlag schnellt der Pegel sofort hoch, sodass der ganze Mix hörbar atmet.", "Pumping (very fast 45\u00A0ms release): right after every kick or snare hit, the level rebounds sharply so the whole mix audibly breathes.");
+      return tr("Pumpend (sehr kurzer Release 38\u00A0ms): Nach jedem Kick- oder Snare-Schlag schnellt der Pegel sofort hoch, sodass der ganze Mix hörbar atmet.", "Pumping (very fast 38\u00A0ms release): right after every kick or snare hit, the level rebounds sharply so the whole mix audibly breathes.");
     default:
       return tr("Achte auf den Anschlag von Kick und Snare sowie die leisen Stellen zwischen den Schlägen.", "Listen to the kick and snare attacks as well as the quiet spaces between hits.");
   }
