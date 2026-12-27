@@ -80,6 +80,39 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
+  t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame"] }, ctx => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const path = () => dom.el("heroStaffCurve").getAttribute("d");
+      let step;
+      sb.requestAnimationFrame = fn => { step = fn; return 42; };
+      sb.window.matchMedia = () => ({ matches: false });
+      sb.renderHomeStaff();
+      const initial = path();
+      assert.ok(initial.startsWith("M0 "));
+      sb.renderHomeStaff();
+      assert.equal(path(), initial);
+      assert.equal(step, undefined);
+      sb.renderHomeStaff(true);
+      step(sb.performance.now() + 900);
+      const middle = path();
+      assert.notEqual(middle, initial);
+      step(sb.performance.now() + 2000);
+      assert.notEqual(path(), middle);
+      assert.notEqual(path(), initial);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      const last = path();
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.document.documentElement.dir = "rtl";
+      sb.renderHomeStaff(true);
+      assert.notEqual(path(), last);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
+    });
+
   t.test("Barrierefreiheit: Ansagen ziehen in den offenen Dialog um, Toast und Ergebnis verdrängen sich nicht",
     { tier: "fast", lex: ["_appToastFadeTimer", "_appToastHideTimer"] }, (ctx) => {
       // .app-shell ist bei offenem Dialog inert: Beide Bereiche müssen direkt im body stehen

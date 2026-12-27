@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- Codex · `codex/home-notenwellen` · Acht Startseitenmotive und eine kurze Welle beim Spruchwechsel eingebaut. Offen sind die Notenzahl nach aktiver Übezeit, Tests und Geräte-Sync.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

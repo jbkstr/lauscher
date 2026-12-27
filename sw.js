@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-7f4cbd564c57";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-5145d52ae773";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -57,6 +57,7 @@ const PRECACHE_URLS = [
   "./js/tempo-display.js",
   "./js/notation-terms.js",
   "./js/navigation.js",
+  "./js/home-staff.js",
   "./js/a11y-focus.js",
   "./js/knowledge-ui.js",
   "./js/rhythm-wheel.js",
@@ -160,14 +161,14 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=e83ab3e6cf09",
+  "./index.html": "./index.html?h=ddead6b58f03",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
   "./terms.html": "./terms.html?h=db038c85757f",
   "./licenses.html": "./licenses.html?h=564777bd7874",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=7eba7cd3598f",
-  "./css/base-nav-views.css": "./css/base-nav-views.css?h=5a6f7b4382c9",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=6776765d746e",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=4129220cc035",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=59e8958884aa",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=819ca1ab4c7f",
@@ -206,7 +207,8 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=104a76a92e22",
   "./js/tempo-display.js": "./js/tempo-display.js?h=62fdd90971b0",
   "./js/notation-terms.js": "./js/notation-terms.js?h=2031b53d3887",
-  "./js/navigation.js": "./js/navigation.js?h=206e7abc3391",
+  "./js/navigation.js": "./js/navigation.js?h=73a2e3024a85",
+  "./js/home-staff.js": "./js/home-staff.js?h=edd7da77d1da",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=72413ca1a8aa",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=2243c40bd60f",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=562ad959a96b",

@@ -661,7 +661,8 @@ main:focus,
   transform: scaleX(-1);
 }
 
-:root:not([dir="rtl"]) .hero-staff > g[stroke] {
+/* Die Welle beginnt immer beim Bären. Die Notenhälse bleiben rechts. */
+[dir="rtl"] .hero-staff {
   transform-origin: center;
   transform: scaleX(-1);
 }

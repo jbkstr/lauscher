@@ -2650,6 +2650,7 @@ function renderHeroQuote(mode, firstStart, advance = false) {
   const index = state.currentQuoteIndex;
   const item = getLocalizedQuote(index);
   if (!item) return;
+  renderHomeStaff(advance && previous !== index);
   const badgeEl = document.getElementById("quoteCategoryBadge");
   const textEl = document.getElementById("heroQuoteText");
   if (badgeEl) badgeEl.textContent = item.cat;
