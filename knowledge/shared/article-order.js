@@ -9,6 +9,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-talking-about-music",
   "art-song-tricks",
   "art-song-intervals",
+  "art-downbeat",
   "art-mnemonics",
   "art-check-tabs",
   "art-musical-form",

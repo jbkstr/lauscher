@@ -392,6 +392,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-earworms",
       "art-song-tricks",
       "art-song-intervals",
+      "art-downbeat",
       "art-mnemonics",
       "art-check-tabs"
     ],
@@ -1948,16 +1949,44 @@ function buildSongIntervalSteps(variant) {
     ["G4", 1470, 190], ["F4", 1680, 800]].map(flute);
 }
 
-function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FORM_PART_EIGHTH_MS) {
+// Vier Einsen pro Hörversuch. Der Einstieg verschiebt nur den Ausschnitt, nicht den Takt.
+function buildDownbeatDemo(secondGroove, counted) {
+  const beatMs = 600;
+  const offset = secondGroove ? 2 : 1;
+  const beats = 4 * 4 - offset + 1;
+  const drums = [];
+  const piano = [];
+  for (let i = 0; i < beats; i++) {
+    const ms = i * beatMs;
+    const beat = (i + offset) % 4 + 1;
+    drums.push([ms, "hat", 0.46]);
+    if (beat === 1) {
+      piano.push({ ms, instrument: "piano", notes: ["C3", "G3", "E4"], dur: 0.55, gain: 0.85 });
+      if (!secondGroove) drums.push([ms, "kick", 0.88]);
+      if (counted) drums.push([ms, "wood_accent", 0.95]);
+    } else if (beat === 3) {
+      drums.push([ms, "kick", 0.8], [ms + beatMs / 2, "kick", 0.62]);
+    } else {
+      drums.push([ms, "snare", 0.77]);
+    }
+  }
+  return { drums, piano, beatMs, offset, durationMs: beats * beatMs };
+}
+
+function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FORM_PART_EIGHTH_MS, loopOffset = null) {
   const chips = btn.querySelectorAll(".form-part");
+  const disclosure = btn.closest("details");
   const action = btn.querySelector(".demo-action");
   action.textContent = tr("Stopp", "Stop");
   btn.classList.add("is-playing");
   let last = -1;
   function update() {
     if (!btn.isConnected) return;
+    if (disclosure && !disclosure.open && currentId === audioEngine.playbackId) audioEngine.stopPlayback();
     const elapsedMs = (getAudibleAudioClockSec() - baseAt) * 1000;
-    const index = Math.floor(elapsedMs / partMs);
+    const part = Math.floor(elapsedMs / partMs);
+    const index = loopOffset !== null && chips.length && part >= 0
+      ? (part + loopOffset) % chips.length : part;
     if (currentId !== audioEngine.playbackId || elapsedMs >= durationMs) {
       chips[last]?.classList.remove("is-current");
       btn.classList.remove("is-playing");
@@ -2335,6 +2364,11 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
+      } else if (kind === "downbeat-a" || kind === "downbeat-b") {
+        const demo = buildDownbeatDemo(kind === "downbeat-b", btn.hasAttribute("data-counted"));
+        audioEngine.playRhythmSequence(demo.drums, baseAt);
+        playSteps(demo.piano);
+        followKnowledgeDemo(btn, currentId, baseAt, demo.durationMs, demo.beatMs, demo.offset);
       } else if (kind.startsWith("song-interval-")) {
         playSteps(buildSongIntervalSteps(kind.slice("song-interval-".length)));
       } else if (kind === "stepwise") {
