@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 27.12.2026 | Claude 1 | Finnisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Kürzeln p3/s3 und eigenen Merksprüchen. Alle Ansichten und Übungen auf Finnisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | folgt |
+| 27.12.2026 | Claude 1 | Finnisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Kürzeln p3/s3 und eigenen Merksprüchen. Alle Ansichten und Übungen auf Finnisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [153](https://github.com/jbkstr/lauscher/pull/153) |
 | 27.12.2026 | Codex | Dänisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Hörbeispielen und Merksprüchen. Dänisches Fachlektorat und Gerätetests stehen aus. | [152](https://github.com/jbkstr/lauscher/pull/152) |
 | 27.12.2026 | Claude 1 | Datenschutzerklärung ohne den Hinweis zur alten APK 0.59.0-beta (Build 78), DE und EN | [151](https://github.com/jbkstr/lauscher/pull/151) |
 | 27.12.2026 | Gemini | Vier Studio-Übungen auf Band-Loops (EQ im Band-Mix, Lautstärke-Balance inkl. 2-Spur-Fader, Halltiefe & Raum, Kompression & Dynamik mit 0-dB-LUFS-Abgleich), Produktions-Prüfungen Stufe 5–6, Meilenstein „Mischpult-Gehör“ und Ratgeber in allen 14 Sprachen | [148](https://github.com/jbkstr/lauscher/pull/148) |
@@ -19,8 +19,6 @@
 ## Gerade in Arbeit
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
-
-- Claude 1 · `claude/project-thread-lbtddy` · Finnisch: fertig übersetzt und geprüft, wartet auf Ja zum Pull Request.
 
 ## Offen am Mac
 
