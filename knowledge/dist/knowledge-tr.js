@@ -3456,43 +3456,43 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Nakaratta bir dize bitmeden hemen önce şarkıyı durdur. Dizeyi bitirmek istediğin sesi mırıldan. Piyanoda tuşları tek tek deneyerek bu sesi bul. Bunun için mutlak kulağa ihtiyacın yok. Bu ses üzerine bir majör, bir de minör üçlü akor kur. İkisini de nakaratta gerilimin çözüldüğü yerle karşılaştır.</p>
         <p>Şarkının başka bir yerinde de dene. Melodi tonik akorun üçlüsünde ya da beşlisinde de bitebilir. Bazen bütün notaları bilmek bile yetmez. Do majör ve doğal La minör aynı yedi sesi kullanır. Sürekli hangisine dönmek istiyorsun, Do’ya mı, La’ya mı?</p>
         <p>İkisi de uyuyor mu? Bazı akor döngüleri bu soruyu açık bırakır. Kıtada ve nakaratta farklı seslerde rahatlıyorsan parçanın tonu değişmiş olabilir.</p>
-      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Neden hep sadece melodiyi duyuyorum?","subtitle":"Tüm grup çalarken bası, davulu ve piyanoyu ayırt et.","tag":"Odaklanarak dinleme","render":() => `
       <div class="article-body hearing-the-band">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>What will you hum back?</h2>
-        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
-        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Aklında ne kalacak?</h2>
+        <p class="article-lead">Grubu bir kez dinle. Ses kesilince aklında kalan ilk şeyi mırıldan ya da ritmini parmaklarınla vur.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Tüm grup</span><span class="demo-action">Çal</span></button>
+        <p>Giderek pesleşen dört ince ses mi duydun? Öyleyse yaylıları takip ettin. Belki de piyanonun hızlı notaları ya da bas davulun gümbürtüsü dikkatini çekti.</p>
 
-        <h3>One voice among many</h3>
-        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
-        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
-        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+        <h3>Birçok ses arasından biri</h3>
+        <p>Arkadaşlarınla kalabalık bir masada oturduğunu düşün. Herkes aynı anda konuşuyor. Birden adını duyuyorsun ve masanın öbür ucundaki konuşmayı takip etmeye başlıyorsun.</p>
+        <p>Müzik dinlerken de dikkatini yönlendirebilirsin. Tınıları birbirine benzeyen ve aynı perdede kalan ya da küçük adımlarla ilerleyen sesleri tek bir çizgi olarak algılamak kolaydır. İçinden eşlik etmeye başlayınca genellikle o çizgiyi takip etmeyi sürdürürsün.</p>
+        <p>Peki bası nasıl bulacaksın? Kulağına tanıyabileceği bir ipucu ver. Lauschebär grubun geri kalanından biraz ara vermesini istiyor.</p>
 
         <div class="article-highlight-box">
-          <h3>First solo, then together</h3>
-          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
-          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+          <h3>Önce tek başına, sonra birlikte</h3>
+          <p>Bir çalgı seç. İki ölçü sonra başa dönecek ve diğerleri de ona katılacak. Seçtiğin çalgıyı takip etmeye devam et. Bası kulaklıkla duymak çoğu zaman telefonun hoparlöründen duymaktan daha kolaydır.</p>
+          <p><strong>Bas</strong> · Dört pes sesi mırıldan. Son ses hangi yöne sıçrıyor?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Önce bas, sonra grup</span><span class="demo-action">Çal</span></button>
+          <p><strong>Davul</strong> · Derin sesi duyunca dizine vur, daha parlak sesi duyunca ellerini çırp. Grup katılınca da sırayı koruyabiliyor musun?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Önce davul, sonra grup</span><span class="demo-action">Çal</span></button>
+          <p><strong>Piyano</strong> · İlk dört notayla birlikte parmaklarını masada yürüt. Sonraki nota grubunun yine daha pesten başladığını duyuyor musun?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Önce piyano, sonra grup</span><span class="demo-action">Çal</span></button>
         </div>
 
-        <h3>Now without a head start</h3>
-        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <h3>Şimdi doğrudan grupla</h3>
+        <p>Başta dinlediğin miksin aynısı. Bası sonuna kadar takip et. Son notaya geçerken bas ve yaylılar aynı yöne mi gidiyor?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Grubu tekrar dinle</span><span class="demo-action">Çal</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Son iki notayı karşılaştır</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+            <p>Bas <strong>yukarı</strong> sıçrıyor. Hemen ardından yaylılar <strong>aşağı</strong> doğru bir adım daha atıyor. Bu bölümü iki kez dinle. Elinle havada önce bir hareketi, sonra diğerini çiz.</p>
           </div>
         </details>
 
-        <h3>Try it with your favorite song</h3>
-        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
-        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
+        <h3>En sevdiğin şarkıyla dene</h3>
+        <p>Eşlik edebildiğin bir nakarat seç. İlk dinleyişte sadece basın ritmini vur. İkinci seferde sen de söyle. Sen uzun bir sesi tutarken bas ne yapıyor?</p>
+        <p>Sesin geldiği yön de çalgıyı bulmana yardımcı olur. <strong>Ses Sahnesi ve Panorama</strong> alıştırmasında kulaklıkla dinleyerek çalgının soldan sağa nerede olduğunu bul.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];

@@ -3504,43 +3504,43 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Pausa strax innan en rad i refrängen tar slut. Nynna den ton du skulle avsluta raden på. Leta upp den på pianot, tangent för tangent. Du behöver inget absolut gehör. Spela en durtreklang och en molltreklang med den grundtonen och jämför dem med stället där refrängen kommer till ro.</p>
         <p>Prova på ett annat ställe i låten. En melodi kan också sluta på tersen eller kvinten. Till och med om du känner till alla toner kan du vara osäker. C-dur och naturlig A-moll har samma sju toner. Vilken vill du hela tiden tillbaka till, C eller A?</p>
         <p>Fungerar båda? Vissa ackordföljder som går runt ger inget entydigt svar. Och om melodin vilar på en annan ton i versen än i refrängen kan tonarten ha ändrats.</p>
-      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Varför hör jag alltid bara melodin?","subtitle":"Hitta bas, trummor och piano när hela bandet spelar.","tag":"Riktat lyssnande","render":() => `
       <div class="article-body hearing-the-band">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>What will you hum back?</h2>
-        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
-        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Vad kommer du att nynna?</h2>
+        <p class="article-lead">Lyssna på bandet en gång. När det blir tyst kan du nynna eller knacka det första som fastnade.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hela bandet</span><span class="demo-action">Spela</span></button>
+        <p>Var det fyra ljusa toner som blev allt lägre? Då följde du stråkarna. Kanske fastnade du i stället för de snabba pianotonerna eller dunket från bastrumman.</p>
 
-        <h3>One voice among many</h3>
-        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
-        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
-        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+        <h3>En röst bland många</h3>
+        <p>Tänk dig att du sitter med vänner vid ett fullsatt bord. Alla pratar i munnen på varandra. Så hör du ditt namn och kan plötsligt följa samtalet i andra änden av bordet.</p>
+        <p>Du kan styra din uppmärksamhet även när du lyssnar på musik. Toner med liknande klangfärg som ligger kvar på samma tonhöjd eller rör sig i små steg hör du lätt som en sammanhängande linje. När du sjunger med tyst för dig själv brukar du fortsätta följa den.</p>
+        <p>Hur hittar du basen? Ge örat något att känna igen. Lauschebär ber resten av bandet att ta en kort paus.</p>
 
         <div class="article-highlight-box">
-          <h3>First solo, then together</h3>
-          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
-          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+          <h3>Först ensam, sedan tillsammans</h3>
+          <p>Välj ett instrument. Efter två takter börjar det om och de andra spelar med. Fortsätt följa ditt instrument. Med hörlurar hör du ofta basen bättre än genom mobilens högtalare.</p>
+          <p><strong>Bas</strong> · Nynna med i de fyra låga tonerna. Åt vilket håll hoppar den sista tonen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, sedan band</span><span class="demo-action">Spela</span></button>
+          <p><strong>Trummor</strong> · Klappa på knät vid det djupa dunket och i händerna vid det ljusare slaget. Kan du fortsätta växla när bandet kommer in?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trummor, sedan band</span><span class="demo-action">Spela</span></button>
+          <p><strong>Piano</strong> · Låt fingrarna gå över bordet i takt med de fyra första tonerna. Hör du hur nästa grupp börjar längre ner igen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, sedan band</span><span class="demo-action">Spela</span></button>
         </div>
 
-        <h3>Now without a head start</h3>
-        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <h3>Nu utan försprång</h3>
+        <p>Här är samma mix som i början. Följ basen ända till slutet. Går basen och stråkarna åt samma håll på sista tonen?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hör bandet igen</span><span class="demo-action">Spela</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Jämför de två sista tonerna</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+            <p>Basen hoppar <strong>uppåt</strong>. Strax efter tar stråkarna ännu ett steg <strong>nedåt</strong>. Spela upp avsnittet två gånger och rita först den ena rörelsen i luften med handen och sedan den andra.</p>
           </div>
         </details>
 
-        <h3>Try it with your favorite song</h3>
-        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
-        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
+        <h3>Prova med din favoritlåt</h3>
+        <p>Välj en refräng du kan sjunga med i. Lyssna en gång och knacka bara basens rytm. Sjung med andra gången. Vad gör basen medan du håller ut en lång ton?</p>
+        <p>Ljudets riktning kan också hjälpa dig att hitta ett instrument. I <strong>Stereobild och panorama</strong> hör du med hörlurar var det ligger mellan vänster och höger.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];

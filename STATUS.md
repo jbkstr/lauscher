@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Codex · `codex/melodie-band` · „Warum höre ich immer nur die Melodie?“ in DE/EN mit Bandvergleich und Einstieg ins Panoramatraining. Projektcheck, Browser, A11y und Sync erledigt. Offen sind die Entscheidung zu 12 Sprachen und der Hörtest auf Geräten.
+Codex · `codex/melodie-band` · „Warum höre ich immer nur die Melodie?“ in allen 14 Sprachen mit Bandvergleich und Einstieg ins Panoramatraining. Offen ist der Hörtest auf Geräten.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

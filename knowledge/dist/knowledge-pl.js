@@ -3460,43 +3460,43 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Zatrzymaj nagranie tuż przed końcem jednej z fraz refrenu. Zanuć dźwięk, którym chcesz ją zakończyć. Odszukaj go na fortepianie, klawisz po klawiszu. Nie potrzebujesz słuchu absolutnego. Zbuduj na tym dźwięku trójdźwięk durowy i molowy. Porównaj oba z miejscem, w którym napięcie w refrenie ustępuje.</p>
         <p>Spróbuj w innym miejscu. Melodia może się też kończyć na tercji lub kwincie akordu tonicznego. Nawet lista wszystkich dźwięków nie zawsze wystarcza. Gamy C-dur i a-moll naturalna mają te same siedem dźwięków. Do którego ciągle chcesz wracać, do C czy do A?</p>
         <p>Pasują oba? Niektóre zapętlone ciągi akordów pozostawiają tę kwestię otwartą. Jeśli w zwrotce inny dźwięk daje poczucie spoczynku niż w refrenie, być może zmieniła się tonacja.</p>
-      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Dlaczego zawsze słyszę tylko melodię?","subtitle":"Wyłów bas, perkusję i fortepian z brzmienia całego zespołu.","tag":"Słuchanie selektywne","render":() => `
       <div class="article-body hearing-the-band">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>What will you hum back?</h2>
-        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
-        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Co teraz zanucisz?</h2>
+        <p class="article-lead">Posłuchaj zespołu jeden raz. Gdy zapadnie cisza, zanuć lub wystukaj to, co od razu wpadło ci w ucho.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Cały zespół</span><span class="demo-action">Odtwórz</span></button>
+        <p>Cztery wysokie dźwięki, każdy coraz niższy? To były smyczki. Może twoją uwagę przyciągnęły szybkie dźwięki fortepianu albo dudnienie wielkiego bębna.</p>
 
-        <h3>One voice among many</h3>
-        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
-        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
-        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+        <h3>Jeden głos wśród wielu</h3>
+        <p>Wyobraź sobie spotkanie z przyjaciółmi przy dużym stole. Wszyscy mówią naraz. Nagle słyszysz swoje imię i udaje ci się śledzić rozmowę na drugim końcu stołu.</p>
+        <p>Słuchając muzyki, też możesz kierować swoją uwagą. Dźwięki o podobnej barwie, które pozostają na tej samej wysokości albo poruszają się małymi krokami, łatwo łączysz w jedną linię. Gdy zaczniesz ją nucić w myślach, zwykle dalej za nią podążasz.</p>
+        <p>Jak wyłowić bas? Daj uszom coś, co później rozpoznają. Lauschebär prosi resztę zespołu o chwilę przerwy.</p>
 
         <div class="article-highlight-box">
-          <h3>First solo, then together</h3>
-          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
-          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+          <h3>Najpierw solo, potem razem</h3>
+          <p>Wybierz instrument. Po dwóch taktach zacznie grać od początku, a reszta dołączy. Nadal słuchaj wybranego instrumentu. Bas często słychać lepiej w słuchawkach niż przez głośnik telefonu.</p>
+          <p><strong>Bas</strong> · Zanuć cztery niskie dźwięki. W którą stronę skacze ostatni?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, potem zespół</span><span class="demo-action">Odtwórz</span></button>
+          <p><strong>Perkusja</strong> · Przy niskim uderzeniu klepnij się w kolano, a przy jaśniejszym klaśnij. Czy potrafisz robić to na zmianę, gdy dołącza zespół?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Perkusja, potem zespół</span><span class="demo-action">Odtwórz</span></button>
+          <p><strong>Fortepian</strong> · Przejdź palcami po stole w rytmie pierwszych czterech dźwięków. Słyszysz, jak kolejna grupa znów zaczyna się niżej?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Fortepian, potem zespół</span><span class="demo-action">Odtwórz</span></button>
         </div>
 
-        <h3>Now without a head start</h3>
-        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <h3>Teraz bez solówki na początek</h3>
+        <p>To ten sam miks co na początku. Śledź bas do końca. Czy przy ostatnim dźwięku bas i smyczki poruszają się w tym samym kierunku?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Jeszcze raz cały zespół</span><span class="demo-action">Odtwórz</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Porównaj dwa ostatnie dźwięki</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+            <p>Bas skacze <strong>w górę</strong>. Chwilę później smyczki robią jeszcze jeden krok <strong>w dół</strong>. Odtwórz fragment dwa razy i narysuj dłonią w powietrzu najpierw jeden ruch, potem drugi.</p>
           </div>
         </details>
 
-        <h3>Try it with your favorite song</h3>
-        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
-        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
+        <h3>Spróbuj z ulubioną piosenką</h3>
+        <p>Wybierz refren, który umiesz zaśpiewać. Za pierwszym razem wystukaj tylko rytm basu. Za drugim zaśpiewaj. Co robi bas, kiedy trzymasz długi dźwięk?</p>
+        <p>Kierunek, z którego dochodzi dźwięk, też pomaga odnaleźć instrument. W ćwiczeniu <strong>Scena stereo i Panorama</strong> załóż słuchawki i określ, gdzie między lewą a prawą stroną go słyszysz.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

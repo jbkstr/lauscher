@@ -3448,43 +3448,43 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Зупини запис перед кінцем одного з рядків приспіву. Наспівай звук, яким хочеш завершити рядок. Знайди його на фортепіано, перебираючи клавішу за клавішею. Абсолютний слух для цього не потрібен. Побудуй від цього звука мажорний і мінорний тризвуки. Порівняй їх із тим місцем приспіву, де спадає напруження.</p>
         <p>Спробуй в іншому місці. Мелодія може закінчитися й на терції або квінті тонічного тризвуку. Навіть усі ноти разом не завжди дають відповідь. До мажор і натуральний Ля мінор мають ті самі сім звуків. До якого з них постійно хочеться повертатися, до До чи до Ля?</p>
         <p>Підходять обидва? Деякі послідовності акордів, що повторюються по колу, залишають це питання відкритим. А якщо в куплеті відчуття спокою дає інший звук, ніж у приспіві, можливо, змінилася тональність.</p>
-      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Чому я завжди чую лише мелодію?","subtitle":"Розрізни бас, ударні й фортепіано, коли грає весь гурт.","tag":"Вибіркове слухання","render":() => `
       <div class="article-body hearing-the-band">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>What will you hum back?</h2>
-        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
-        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Що ти наспіваєш?</h2>
+        <p class="article-lead">Послухай гурт один раз. Коли западе тиша, наспівай або вистукай перше, що запам’яталося.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Весь гурт</span><span class="demo-action">Грати</span></button>
+        <p>Чотири високі звуки, кожен нижчий за попередній? Тоді ти стежиш за струнними. А може, твою увагу привернули швидкі ноти фортепіано чи гупання великого барабана.</p>
 
-        <h3>One voice among many</h3>
-        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
-        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
-        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+        <h3>Один голос серед багатьох</h3>
+        <p>Уяви, що ти сидиш із друзями за великим столом. Усі говорять одночасно. Раптом ти чуєш своє ім’я й уже можеш стежити за розмовою на іншому кінці столу.</p>
+        <p>Коли слухаєш музику, теж можна спрямовувати увагу. Звуки зі схожим тембром, які лишаються на одній висоті або рухаються малими кроками, легко сприйняти як одну лінію. Коли подумки підспівуєш, то зазвичай і далі стежиш за цією лінією.</p>
+        <p>Як же почути бас? Дай вуху щось знайоме, що можна буде впізнати. Lauschebär попросить решту гурту трохи перепочити.</p>
 
         <div class="article-highlight-box">
-          <h3>First solo, then together</h3>
-          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
-          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
-          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+          <h3>Спочатку соло, потім разом</h3>
+          <p>Вибери інструмент. За два такти він почне спочатку, а інші приєднаються. Стеж далі за своїм інструментом. У навушниках бас часто чути краще, ніж через динамік телефона.</p>
+          <p><strong>Бас</strong> · Наспівай чотири низькі звуки. Куди стрибає останній?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Бас, потім гурт</span><span class="demo-action">Грати</span></button>
+          <p><strong>Ударні</strong> · На глухий удар плесни по коліну, а на дзвінкіший — у долоні. Чи вдається чергувати їх, коли долучається гурт?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Ударні, потім гурт</span><span class="demo-action">Грати</span></button>
+          <p><strong>Фортепіано</strong> · Пройдися пальцями по столу в ритмі перших чотирьох нот. Чуєш, як наступна група знову починається нижче?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Фортепіано, потім гурт</span><span class="demo-action">Грати</span></button>
         </div>
 
-        <h3>Now without a head start</h3>
-        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
-        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <h3>А тепер одразу з гуртом</h3>
+        <p>Звучить той самий мікс, що й на початку. Стеж за басом до кінця. Чи рухаються бас і струнні в одному напрямку, коли переходять до останньої ноти?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Ще раз увесь гурт</span><span class="demo-action">Грати</span></button>
         <details class="knowledge-card k-accordion">
-          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <summary class="k-accordion-summary"><strong>Порівняй дві останні ноти</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+            <p>Бас стрибає <strong>вгору</strong>. За мить струнні роблять іще один крок <strong>униз</strong>. Прослухай уривок двічі й намалюй рукою в повітрі спочатку один рух, потім інший.</p>
           </div>
         </details>
 
-        <h3>Try it with your favorite song</h3>
-        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
-        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
+        <h3>Спробуй з улюбленою піснею</h3>
+        <p>Вибери приспів, який можеш підспівувати. Першого разу вистукай лише ритм баса. Другого разу підспівуй. Що робить бас, поки ти тягнеш довгу ноту?</p>
+        <p>Напрямок звуку теж допомагає знайти інструмент. У вправі «<strong>Стереопанорама</strong>» у навушниках визнач, де між лівим і правим краєм панорами він звучить.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};
 const PHYSICS_OVERTONES_UK = [{"num":1,"note":"C2","ratio":"1× · Основа","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Октава","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Квінта","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2-га окт.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Вел. терц.","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Квінта","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Нат. 7","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3-тя окт.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Вел. сек.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Вел. терц.","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Альп. фа","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Квінта","freq":784.92,"special":false}];
