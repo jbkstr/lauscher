@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Account 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
 | 27.12.2026 | Account 1 | Test zur Shepard-Tonleiter verträgt winzige Rundungsunterschiede zwischen Node-Versionen, App unverändert | [143](https://github.com/jbkstr/lauscher/pull/143) |
 | 27.12.2026 | Account 1 | `Start-Lauscher.command` und `Start-Android-Studio.command` gibt es nur noch lokal am Haupt-Mac, Sicherung in `docs/lokale-starter/` | [142](https://github.com/jbkstr/lauscher/pull/142) |
 | 27.12.2026 | Codex | „Die Tonleiter, die niemals endet“ mit Shepard-Tonleiter in beiden Richtungen, drei einzeln hörbaren Oktavlagen und Pegelbalken in allen 14 Sprachen | [141](https://github.com/jbkstr/lauscher/pull/141) |
 | 27.12.2026 | Gemini | Master-Lautstärke bei Frischinstallation auf 85 % gesetzt und lokal (inkl. nativem Speicher-Spiegel) gespeichert; Bestands-Updates ohne gespeicherten Wert behalten 67 % | [140](https://github.com/jbkstr/lauscher/pull/140) |
-| 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 
 ## Gerade in Arbeit
 
@@ -32,6 +32,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern
 - [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
+- [ ] iPhone und Android: Melodiediktat Stufe 5 mit Haltebogen über den Taktstrich anhören, ganz und mit „Takt nochmal“. Dabei Größe des Notenbilds und Tippen in der zweiten Zeile ansehen.
 
 ## Offene Punkte
 
@@ -51,7 +52,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 ## Fahrplan und Ideen
 
 - **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
-- **Größere Ideen:** Studio-Übungen auf den Band-Loops, Haltebögen über den Taktstrich als Aufgaben im Melodiediktat, eigenes Instrument per Mikrofon als Antwort.
+- **Größere Ideen:** Studio-Übungen auf den Band-Loops, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell
 
