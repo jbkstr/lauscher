@@ -3456,6 +3456,43 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Metti in pausa poco prima che finisca una frase del ritornello. Canticchia la nota su cui la concluderesti. Cercala sul pianoforte, tasto dopo tasto. Non serve l’orecchio assoluto. Su quella nota costruisci una triade maggiore e una minore e confrontale con il punto in cui il ritornello trova riposo.</p>
         <p>Prova in un altro punto. Una melodia può finire anche sulla terza o sulla quinta. A volte nemmeno conoscere tutte le note basta. Do maggiore e La minore naturale hanno le stesse sette note. A quale ti viene da tornare ogni volta, al Do o al La?</p>
         <p>Ti convincono entrambe? Alcuni giri di accordi lasciano la questione aperta. E se nella strofa senti il riposo su una nota diversa rispetto al ritornello, la tonalità potrebbe essere cambiata.</p>
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Perché sento sempre e solo la melodia?","subtitle":"Ritrova il basso, la batteria e il pianoforte quando suona tutta la band.","tag":"Ascolto mirato","render":() => `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Che cosa canticchierai?</h2>
+        <p class="article-lead">Ascolta la band una volta. Quando torna il silenzio, canticchia o batti con le dita la prima cosa che ti è rimasta in testa.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Tutta la band</span><span class="demo-action">Riproduci</span></button>
+        <p>Erano quattro note acute che scendevano sempre più in basso? Hai seguito gli archi. Forse ti hanno colpito le note veloci del pianoforte o i colpi profondi della grancassa.</p>
+
+        <h3>Una voce fra tante</h3>
+        <p>Immagina una lunga tavolata di amici. Tutti parlano insieme. A un tratto senti il tuo nome e riesci a seguire la conversazione all’altro capo del tavolo.</p>
+        <p>Anche nella musica puoi dirigere la tua attenzione. Suoni di timbro simile che restano alla stessa altezza o si muovono a piccoli passi si legano facilmente in un’unica linea all’orecchio. Quando inizi a cantarla dentro di te, tendi a seguirla.</p>
+        <p>Come trovi il basso? Dai al tuo orecchio qualcosa da riconoscere. Lauschebär chiede agli altri di fermarsi un attimo.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prima da soli, poi insieme</h3>
+          <p>Scegli uno strumento. Dopo due battute ricomincia da capo e si uniscono gli altri. Continua a seguirlo. Spesso il basso si sente meglio in cuffia che dall’altoparlante del telefono.</p>
+          <p><strong>Basso</strong> · Canticchia le quattro note gravi. In che direzione salta l’ultima?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Basso, poi band</span><span class="demo-action">Riproduci</span></button>
+          <p><strong>Batteria</strong> · Batti sul ginocchio sul colpo grave e batti le mani su quello più chiaro. Riesci ad alternarli anche quando entra la band?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Batteria, poi band</span><span class="demo-action">Riproduci</span></button>
+          <p><strong>Pianoforte</strong> · Fai camminare le dita sul tavolo seguendo le prime quattro note. Senti come il gruppo successivo riparte più in basso?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Pianoforte, poi band</span><span class="demo-action">Riproduci</span></button>
+        </div>
+
+        <h3>Ora senza il solo iniziale</h3>
+        <p>Ecco lo stesso mix dell’inizio. Segui il basso fino alla fine. Il basso e gli archi vanno nella stessa direzione sull’ultima nota?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Ancora la band</span><span class="demo-action">Riproduci</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Confronta le ultime due note</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Il basso salta <strong>verso l’alto</strong>. Poco dopo gli archi fanno un altro passo <strong>verso il basso</strong>. Ascolta il brano due volte e disegna in aria con la mano prima un movimento e poi l’altro.</p>
+          </div>
+        </details>
+
+        <h3>Prova con la tua canzone preferita</h3>
+        <p>Scegli un ritornello che sai cantare. Al primo ascolto batti solo il ritmo del basso. Al secondo canta anche tu. Che cosa fa il basso mentre tieni una nota lunga?</p>
+        <p>Anche la direzione del suono ti aiuta a ritrovare uno strumento. In <strong>Immagine stereo e Panorama</strong>, usa le cuffie per capire dove si trova tra sinistra e destra.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

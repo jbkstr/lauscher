@@ -3456,6 +3456,43 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Fais une pause juste avant la fin d’une phrase du refrain. Fredonne la note qui la terminerait pour toi. Cherche-la au piano, touche par touche. Pas besoin d’avoir l’oreille absolue. Sur cette note, joue une triade majeure puis une triade mineure. Compare-les au passage où le refrain se pose.</p>
         <p>Essaie à un autre endroit. Une mélodie peut aussi finir sur la tierce ou la quinte. Même la liste de toutes les notes ne suffit pas toujours. Do majeur et La mineur naturel ont les sept mêmes notes. Vers laquelle as-tu envie de revenir, Do ou La ?</p>
         <p>Les deux te semblent possibles ? Certaines boucles d’accords laissent planer le doute. Et si la note de repos change entre le couplet et le refrain, la tonalité a peut-être changé.</p>
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Pourquoi je n’entends que la mélodie ?","subtitle":"Retrouve la basse, la batterie et le piano quand tout le groupe joue.","tag":"Suivre une voix","render":() => `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Qu’est-ce que tu vas fredonner ?</h2>
+        <p class="article-lead">Écoute le groupe une fois. Dès que le silence revient, fredonne ou tape la première chose qui te reste en tête.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Tout le groupe</span><span class="demo-action">Écouter</span></button>
+        <p>Quatre notes aiguës qui descendent ? Tu as suivi les cordes. Peut-être que les notes rapides du piano ou les coups sourds de la grosse caisse ont capté ton attention.</p>
+
+        <h3>Une voix parmi les autres</h3>
+        <p>Imagine un repas entre amis autour d’une grande table. Tout le monde parle en même temps. Tu entends ton prénom et soudain tu arrives à suivre la conversation à l’autre bout de la table.</p>
+        <p>En musique aussi, tu peux diriger ton attention. Des sons de timbre proche, à la même hauteur ou séparés par de petits intervalles, forment facilement une ligne à ton oreille. Dès que tu la chantes dans ta tête, tu as tendance à la suivre.</p>
+        <p>Comment repérer la basse ? Donne à ton oreille un point de repère. Lauschebär propose aux autres de faire une petite pause.</p>
+
+        <div class="article-highlight-box">
+          <h3>D’abord en solo, puis ensemble</h3>
+          <p>Choisis un instrument. Après deux mesures, il reprend depuis le début et les autres le rejoignent. Continue à le suivre. On entend souvent mieux la basse au casque que sur le haut-parleur du téléphone.</p>
+          <p><strong>Basse</strong> · Fredonne les quatre notes graves. Dans quel sens saute la dernière ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Basse, puis groupe</span><span class="demo-action">Écouter</span></button>
+          <p><strong>Batterie</strong> · Tape sur ton genou au son grave et dans tes mains au son plus clair. Peux-tu garder cette alternance avec le groupe ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Batterie, puis groupe</span><span class="demo-action">Écouter</span></button>
+          <p><strong>Piano</strong> · Fais marcher tes doigts sur la table au fil des quatre premières notes. Tu entends le groupe de notes suivant repartir plus bas ?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, puis groupe</span><span class="demo-action">Écouter</span></button>
+        </div>
+
+        <h3>À toi sans le solo</h3>
+        <p>Voici le même extrait qu’au début. Suis la basse jusqu’au bout. Sur la dernière note, la basse et les cordes vont-elles dans le même sens ?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Réécouter le groupe</span><span class="demo-action">Écouter</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Comparer les deux dernières notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>La basse fait un saut <strong>vers l’aigu</strong>. Juste après, les cordes font encore un pas <strong>vers le grave</strong>. Écoute deux fois et trace chaque mouvement dans l’air avec la main, l’un après l’autre.</p>
+          </div>
+        </details>
+
+        <h3>Avec ta chanson préférée</h3>
+        <p>Choisis un refrain que tu sais chanter. À la première écoute, tape seulement le rythme de la basse. À la deuxième, chante. Que fait la basse pendant que tu tiens une longue note ?</p>
+        <p>La direction du son aussi peut t’aider à retrouver un instrument. Dans <strong>Image stéréo &amp; Panorama</strong>, mets un casque et repère sa position entre la gauche et la droite.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];
