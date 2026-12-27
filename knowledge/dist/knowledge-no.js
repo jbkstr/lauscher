@@ -3545,6 +3545,43 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Sett sangen på pause like før slutten av en linje i refrenget. Nynn tonen du ville avsluttet linjen på. Finn den på pianoet, tangent for tangent. Du trenger ikke absolutt gehør. Spill en durtreklang og en molltreklang med denne grunntonen. Sammenlign dem med stedet der refrenget faller til ro.</p>
         <p>Prøv et annet sted i sangen. En melodi kan også slutte på tersen eller kvinten. Selv om du kjenner alle tonene, kan du fortsatt være i tvil. C-dur og naturlig A-moll har de samme sju tonene. Hvilken tone vil du stadig tilbake til, C eller A?</p>
         <p>Passer begge? Noen akkordrekker som går i sløyfe, gir ikke noe klart svar. Og hvis du finner ro på en annen tone i verset enn i refrenget, kan tonearten ha skiftet.</p>
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Hvorfor hører jeg alltid bare melodien?","subtitle":"Finn igjen bass, trommer og piano når hele bandet spiller.","tag":"Målrettet lytting","render":() => `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hva nynner du etterpå?</h2>
+        <p class="article-lead">Hør på bandet én gang. Når det blir stille, nynner eller banker du det første du husker.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hele bandet</span><span class="demo-action">Spill av</span></button>
+        <p>Var det fire lyse toner som ble stadig dypere? Da fulgte du strykerne. Kanskje du heller la merke til de raske pianotonene eller dunkene fra stortromma.</p>
+
+        <h3>Én stemme blant mange</h3>
+        <p>Tenk deg at du sitter sammen med venner rundt et fullt bord. Alle snakker i munnen på hverandre. Så hører du navnet ditt og kan plutselig følge samtalen i den andre enden av bordet.</p>
+        <p>Du kan styre oppmerksomheten når du lytter til musikk også. Toner med lik klangfarge som holder samme tonehøyde eller beveger seg i små trinn, hører du lett som én sammenhengende linje. Når du synger med inni deg, fortsetter du gjerne å følge den.</p>
+        <p>Hvordan finner du bassen? Gi øret noe å kjenne igjen. Lauschebär ber resten av bandet ta en liten pause.</p>
+
+        <div class="article-highlight-box">
+          <h3>Først alene, så sammen</h3>
+          <p>Velg et instrument. Etter to takter begynner det på nytt, og de andre spiller med. Fortsett å følge instrumentet ditt. Du hører ofte bassen bedre med hodetelefoner enn gjennom mobilhøyttaleren.</p>
+          <p><strong>Bass</strong> · Nynn med på de fire dype tonene. Hvilken vei hopper den siste tonen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, så band</span><span class="demo-action">Spill av</span></button>
+          <p><strong>Trommer</strong> · Klapp på kneet ved det dype dunket og i hendene ved det lysere slaget. Klarer du å veksle også når bandet blir med?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Spill av</span></button>
+          <p><strong>Piano</strong> · La fingrene gå over bordet i takt med de fire første tonene. Hører du at neste gruppe starter dypere igjen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Spill av</span></button>
+        </div>
+
+        <h3>Nå uten forsprang</h3>
+        <p>Her er samme miks som i starten. Følg bassen helt til slutt. Går bassen og strykerne i samme retning på den siste tonen?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hør bandet igjen</span><span class="demo-action">Spill av</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sammenlign de to siste tonene</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Bassen hopper <strong>opp</strong>. Like etter går strykerne enda et trinn <strong>ned</strong>. Spill av utdraget to ganger og tegn først den ene bevegelsen i lufta med hånda, så den andre.</p>
+          </div>
+        </details>
+
+        <h3>Prøv med favorittsangen din</h3>
+        <p>Velg et refreng du kan synge med på. Lytt én gang og bank bare rytmen til bassen. Syng med den andre gangen. Hva gjør bassen mens du holder en lang tone?</p>
+        <p>Retningen på lyden kan også hjelpe deg å finne igjen et instrument. I <strong>Stereobilde &amp; panorama</strong> hører du med hodetelefoner hvor det ligger mellom venstre og høyre.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

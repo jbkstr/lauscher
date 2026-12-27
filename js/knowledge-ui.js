@@ -393,6 +393,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-earworms",
       "art-song-tricks",
       "art-song-intervals",
+      "art-hearing-the-band",
       "art-downbeat",
       "art-mnemonics",
       "art-check-tabs"
@@ -2347,6 +2348,11 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
   });
 
   // Melodie- und Phrasierungsbeispiele sowie die Hörminiaturen der Wissensartikel
+  rootEl.querySelectorAll(".hearing-the-band").forEach(article => {
+    article.addEventListener("keydown", event => {
+      if (event.repeat && event.key === "Enter") event.preventDefault();
+    });
+  });
   rootEl.querySelectorAll("[data-play-melody-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
@@ -2386,6 +2392,20 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
+      } else if (kind.startsWith("band-")) {
+        const solo = kind.slice("band-".length);
+        const band = buildSoundstageArrangement("chamber-pop");
+        // Zwei Takte voranstellen. Dieselben Busse und Pegel bleiben im ganzen Beispiel erhalten.
+        const beats = 8;
+        if (solo !== "mix") {
+          for (const track of band.tracks) {
+            const repeat = track.events.map(event => ({ ...event, beat: event.beat + beats }));
+            track.events = track.id === solo ? track.events.concat(repeat) : repeat;
+          }
+          band.durationSec += beats * 60 / band.bpm;
+        }
+        const duration = audioEngine.playSoundstageMix(band);
+        if (duration) followKnowledgeDemo(btn, currentId, baseAt, duration, beats * 60000 / band.bpm);
       } else if (kind.startsWith("finding-key-")) {
         playSteps(buildFindingKeySteps(kind.slice("finding-key-".length)));
       } else if (kind === "downbeat-a" || kind === "downbeat-b") {

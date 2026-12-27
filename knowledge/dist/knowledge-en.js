@@ -3545,6 +3545,43 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
         <p>Pause just before the end of a line in the chorus. Hum the note you’d end the line on. Find it on a piano, one key at a time. You don’t need perfect pitch for this. Build a major and a minor triad on that note and compare each with the point where the chorus comes to rest.</p>
         <p>Try a second spot in the song. A melody can also end on the third or fifth. Even a list of all the notes can leave you guessing. C major and A natural minor share the same seven notes. What matters is whether you keep wanting to come back to C or to A.</p>
         <p>Do both seem possible? Some chord loops leave the question open. And if a different note feels like home in the verse and the chorus, the key may have changed.</p>
+      </div>`},{"id":"art-hearing-the-band","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why do I only hear the melody?","subtitle":"Pick out the bass, drums and piano when the whole band plays.","tag":"Focused listening","render":() => `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>What will you hum back?</h2>
+        <p class="article-lead">Let the band play once. When it goes quiet, hum or tap the first thing that stuck in your ear.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>The whole band</span><span class="demo-action">Play</span></button>
+        <p>Was it four high notes getting lower each time? You were following the strings. Maybe the quick piano notes or the thump of the kick drum caught your ear instead.</p>
+
+        <h3>One voice among many</h3>
+        <p>Imagine sitting at a crowded table with friends. Everyone is talking at once. Then you hear your name and suddenly you can follow the conversation at the far end.</p>
+        <p>You can shift your attention in music too. When notes share a tone color and stay at the same pitch or move in small steps, it’s easy to hear them as a single line. Once you start singing along in your head, you tend to stick with it.</p>
+        <p>So how do you find the bass? Give your ear something it can recognize. Lauschebär will ask the rest of the band to sit out for a moment.</p>
+
+        <div class="article-highlight-box">
+          <h3>First solo, then together</h3>
+          <p>Choose an instrument. After two bars it starts over and the others join in. Stick with your part. Headphones can make the bass easier to hear than a phone speaker.</p>
+          <p><strong>Bass</strong> · Hum along with the four low notes. Which way does the last note leap?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bass, then band</span><span class="demo-action">Play</span></button>
+          <p><strong>Drums</strong> · Tap your knee on the low thump and clap on the brighter stroke. Can you keep alternating when the band joins in?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Drums, then band</span><span class="demo-action">Play</span></button>
+          <p><strong>Piano</strong> · Walk your fingers across the table with the first four notes. Can you hear the next group start lower again?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, then band</span><span class="demo-action">Play</span></button>
+        </div>
+
+        <h3>Now without a head start</h3>
+        <p>Here’s the same mix you heard at the start. Follow the bass all the way through. Do the bass and strings move in the same direction on their last note?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hear the band again</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Compare the last two notes</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>The bass leaps <strong>up</strong>. A moment later the strings take another step <strong>down</strong>. Play the clip twice and trace each movement in the air with your hand, one at a time.</p>
+          </div>
+        </details>
+
+        <h3>Try it with your favorite song</h3>
+        <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
+        <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EN = {"2,1":"<strong>Octave (2 : 1):</strong> Two long green root waves fit exactly <strong>4 half-length orange waves</strong>. In Track 3, the combined shape repeats identically at every dashed vertical mark — that’s why octaves almost fuse into one note.","3,2":"<strong>Perfect 5th (3 : 2):</strong> While the root completes 2 long green waves, the upper tone draws exactly <strong>3 orange waves</strong>. They lock cleanly together again every 2 cycles — steady, open, and full of power.","4,3":"<strong>Perfect 4th (4 : 3):</strong> 3 green cycles line up neatly with 4 orange cycles, then the whole pattern restarts in sync.","5,4":"<strong>Major 3rd (5 : 4):</strong> 4 green cycles meet 5 orange cycles. Track 3 draws a smooth, rolling wave — the warm sound behind major chords.","6,5":"<strong>Minor 3rd (6 : 5):</strong> 5 green cycles against 6 orange cycles — slightly tighter overlap than the Major 3rd, giving minor harmony its soulful color.","5,3":"<strong>Major 6th (5 : 3):</strong> Ratio 1.67 : 1 — the inversion of the Minor 3rd. Wide, singing, and nicely settled.","45,32":"<strong>Tritone (45 : 32):</strong> The orange wave crests refuse to line up cleanly with the green grid — watch Track 3 turn spiky and restless with tension!","16,15":"<strong>Minor 2nd (16 : 15):</strong> Both waves move at nearly the same speed, drifting slowly in and out of sync — creating those pulsing thick-and-thin swells in Track 3 (beating)."};
 const PHYSICS_OVERTONES_EN = [{"num":1,"note":"C2","ratio":"1× · Root","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Perf. 5th","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd Oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Maj 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Perf. 5th","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Nat. 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd Oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Maj 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Maj 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Alphorn Fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Perf. 5th","freq":784.92,"special":false}];

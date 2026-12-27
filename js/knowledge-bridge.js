@@ -56,6 +56,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-missing-fundamental": { category: "production", sectionId: "prod-tone" },
   "art-song-tricks": "interval",
   "art-song-intervals": { category: "interval", sectionId: "interval-melodic" },
+  "art-hearing-the-band": { category: "production", sectionId: "prod-soundstage" },
   "art-downbeat": { category: "rhythm", sectionId: "rhythm-meter" },
   "art-temperament": "interval",
   "art-modes-colors": "modes",

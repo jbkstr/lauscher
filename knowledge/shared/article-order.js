@@ -10,6 +10,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-talking-about-music",
   "art-song-tricks",
   "art-song-intervals",
+  "art-hearing-the-band",
   "art-downbeat",
   "art-mnemonics",
   "art-check-tabs",

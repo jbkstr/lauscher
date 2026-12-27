@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 | 27.12.2026 | Codex | „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen, Dur-Moll-Vergleich und Solfège-Einstieg in allen 14 Sprachen | [138](https://github.com/jbkstr/lauscher/pull/138) |
 | 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136), [137](https://github.com/jbkstr/lauscher/pull/137) |
 | 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
 | 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
-| 27.12.2026 | Codex | „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Flöte und Klavier, Melodiegrafik, Mitsingen und Hörtest in allen 14 Sprachen | [133](https://github.com/jbkstr/lauscher/pull/133) |
 
 ## Gerade in Arbeit
 
@@ -22,6 +22,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
 - [ ] Android: alle 5 Homescreen-Widgets testen, davor Sync (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
 - [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync
 - [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
