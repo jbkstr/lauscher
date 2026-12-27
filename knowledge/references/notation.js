@@ -1938,6 +1938,223 @@ registerRenderers("notation", {
     </article>
   `;
 },
+  cs: function renderNotationReferenceHTML_CS() {
+
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <!-- 1. Aufbau des 5-Linien-Systems -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Pětilinková osnova</span> <span class="k-ratio-chip">Linky a mezery</span>
+      </div>
+      <h4>Jak se hudba zviditelní na papíře</h4>
+      <p>
+        Notový zápis funguje jako soustava souřadnic: <strong>svislá osa</strong> určuje výšku tónu (výš na papíře = vyšší tón, níž = hlubší tón), <strong>vodorovná osa</strong> se čte jako text zleva doprava v čase.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Vždy počítej odspodu nahoru:</strong> Běžná notová osnova má <strong>5 linek</strong> (1 = nejspodnější až 5 = nejvyšší) a mezi nimi <strong>4 mezery</strong>.</li>
+        <li><strong>Střídavě linka – mezera – linka:</strong> Každý krok z mezery na další linku (nebo naopak) postoupí přesně o <strong>jeden základní tón</strong> hudební abecedy (<code>C → D → E → F → G → A → H</code>, mezinárodně B).</li>
+        <li><strong>Proč je potřeba klíč:</strong> Bez notového klíče jsou linky a mezery bezejmenné – teprve klíč ukotví <em>jeden pevný vztažný bod</em> na určité lince.</li>
+      </ul>
+    </article>
+
+    <!-- 2. Notennamen & Oktaven -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Názvy not a oktávy</span> <span class="k-ratio-chip" dir="ltr">C • c • c' • c''</span>
+      </div>
+      <h4>Které C se myslí? Velké, malé a „čárkované“</h4>
+      <p>
+        Sedm základních tónů <code>C D E F G A H</code> se opakuje po celé klaviatuře. <strong>Název tónu</strong> „C“ proto říká jen to, <em>která</em> klávesa ve vzorci se myslí – ne, <em>kde</em> leží. Teprve <strong>název s určením oktávy</strong> stanoví přesně jednu klávesu: <code>c'</code> není jen tak nějaké C, ale střední C klaviatury.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Oktáva začíná vždy u C:</strong> Každá oktáva sahá od <code>C</code> po <code>H</code>. Zápis se mění teprve u dalšího C – <code>h</code> proto leží hned <em>pod</em> <code>c'</code>, ne nad ním.</li>
+        <li><strong>Velké = hluboko, malé = výš:</strong> <strong>Velká oktáva</strong> se tak jmenuje proto, že se její tóny píšou velkými písmeny (<code>C D E … H</code>). Oktáva nad ní se píše malými písmeny (<code>c d e … h</code>) – to je <strong>malá oktáva</strong>.</li>
+        <li><strong>„Čárkované“ znamená: počítej čárky.</strong> Od středního C dostane každá vyšší oktáva o jednu čárku víc: <code>c'</code> = <em>jednočárkované c</em>, <code>c''</code> = <em>dvoučárkované c</em>, <code>c'''</code> = <em>tříčárkované c</em>. Místo čárek se píšou i horní indexy (<code>c¹</code>, <code>c²</code>, <code>c³</code>). Názvy pocházejí ze staré německé varhanní tabulatury, ve které se nad písmena opravdu kreslily čárky.</li>
+        <li><strong>Pod velkou oktávou:</strong> Směrem dolů následuje <strong>kontra oktáva</strong> (<code>C₁</code>, píše se i <code>,C</code>) a <strong>subkontra oktáva</strong> (<code>C₂</code>). Tam leží nejhlubší tóny klavíru, kontrabasu a varhan.</li>
+        <li><strong>Takhle se to čte:</strong> <code>g'</code> = „jednočárkované g“, <code>fis''</code> = „dvoučárkované fis“, <code>a</code> = „malé a“, <code>H</code> = „velké H“, <code>E₁</code> = „kontra E“.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Basový klíč: velké C, malé c, c'</h5>
+          <p>Tři C v odstupu oktávy: <code>C</code> na 2. pomocné lince dole, <code>c</code> ve 2. mezeře a <code>c'</code> na 1. pomocné lince nahoře.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ c</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Houslový klíč: c', c'', c'''</h5>
+          <p>V houslovém klíči to pokračuje: <code>c'</code> na 1. pomocné lince dole, <code>c''</code> ve 3. mezeře a <code>c'''</code> na 2. pomocné lince nahoře.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ c''</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ c'''</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Všechny oktávy klaviatury přehledně:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Subkontra oktáva</strong> <code>C₂ – H₂</code> (mezinárodně <code>C0 – B0</code>): jen tři nejhlubší klávesy klavíru od <code>A₂</code> (27,5 Hz).</li>
+        <li><strong>Kontra oktáva</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): nejhlubší basové tóny, např. <code>E₁</code> kontrabasu a baskytary (41 Hz).</li>
+        <li><strong>Velká oktáva</strong> <code>C – H</code> (<code>C2 – B2</code>): např. hluboká struna C violoncella a hluboké <code>E</code> kytary.</li>
+        <li><strong>Malá oktáva</strong> <code>c – h</code> (<code>C3 – B3</code>): hlavní oblast mužských hlasů; nejhlubší tón houslí je <code>g</code>.</li>
+        <li><strong>Jednočárkovaná oktáva</strong> <code>c' – h'</code> (<code>C4 – B4</code>): střední C a komorní <code>a'</code> = 440 Hz.</li>
+        <li><strong>Dvoučárkovaná oktáva</strong> <code>c'' – h''</code> (<code>C5 – B5</code>): vysoké ženské hlasy, flétna a housle.</li>
+        <li><strong>Tříčárkovaná oktáva</strong> <code>c''' – h'''</code> (<code>C6 – B6</code>): pikola a nejvyšší tóny sopránu – Královna noci zpívá až po <code>f'''</code>.</li>
+        <li><strong>Čtyřčárkovaná oktáva</strong> <code>c'''' – h''''</code> (<code>C7 – B7</code>), nad ní už jen <code>c'''''</code> (<code>C8</code>) jako nejvyšší klávesa klavíru.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Dva zápisy, tentýž tón:</strong> V Česku jsou obvyklá velká a malá písmena s čárkami (Helmholtzův zápis). Mezinárodně se oktávy místo toho počítají čísly, která se také mění u C: <code>C = C2</code>, <code>c = C3</code>, <code>c' = C4</code>, <code>c'' = C5</code>. Pravidlo pro malá písmena: počet čárek + 3 = číslo oktávy.</div>
+        <div><strong>V této aplikaci:</strong> Popisky pod notami se řídí volbou „Názvy tónů“ v nastavení aplikace: u volby „České“ <code>c'</code>, <code>fis''</code>, <code>H</code>, u volby „Mezinárodní“ <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Pozor u keyboardů a DAW:</strong> Některé programy a nástroje (např. Ableton Live nebo keyboardy Yamaha) neříkají střednímu C <code>C4</code>, ale <code>C3</code>. Jednoznačné je číslo MIDI: střední C je vždy nota 60.</div>
+      </div>
+    </article>
+
+    <!-- 3. Die 3 wichtigsten Notenschlüssel (+ Spezialfälle) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Přehled notových klíčů</span> <span class="k-ratio-chip">Houslový • basový • altový</span>
+      </div>
+      <h4>Tři pohledy na tutéž klaviaturu</h4>
+      <p>
+        Oranžově vyznačená linka vždy ukazuje <strong>opěrný tón</strong> klíče. Z tohoto jediného známého tónu se dá během okamžiku odvodit každá další linka.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Houslový klíč (klíč G)</h5>
+          <p>Spirála obepíná <strong>2. linku odspodu = g' (G4)</strong>. Běžný pro melodické nástroje (housle, flétna, trubka), zpěv (soprán/alt) a pravou ruku klavíru.</p>
+          <p><strong>Pomůcka pro linky (odspodu nahoru):</strong> <em>e' – g' – h' – d'' – f''</em> („Eva Griluje Houby, Dana Fazole“); mezery: <em>f' – a' – c'' – e''</em> („Fenka Andulka Cupitá Elegantně“).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Poslechnout opěrné g' (G4)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Basový klíč (klíč F)</h5>
+          <p>Obě tečky ohraničují <strong>4. linku odspodu = malé f (F3)</strong>. Běžný pro levou ruku klavíru, violoncello, kontrabas, baskytaru, pozoun, fagot a hluboké mužské hlasy.</p>
+          <p><strong>Pomůcka pro linky (odspodu nahoru):</strong> <em>G – H – d – f – a</em> („Gustav Hledá Dva Fialové Autobusy“); mezery: <em>A – c – e – g</em> („Adam Cinká Elegantním Gongem“).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Poslechnout opěrné f (F3)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altový klíč (klíč C)</h5>
+          <p>Střed značky ukazuje přesně na <strong>3. (prostřední) linku = jednočárkované c' (C4 / střední C)</strong>. Hlavní klíč violy a starších sborových sazeb.</p>
+          <p><strong>Trik se souměrností:</strong> Protože střední <code>C4</code> sedí přesně uprostřed, leží <em>c'</em> na 3. lince, <em>e'</em> na 4. lince, <em>g'</em> na 5. lince a směrem dolů <em>a</em> na 2. lince a <em>f</em> na 1. lince.</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Poslechnout opěrné c' (C4)</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Totéž střední C (C4) spojuje všechny tři osnovy:</strong> V <strong>houslovém klíči</strong> leží c' na 1. pomocné lince <em>dole</em>, v <strong>altovém klíči</strong> přesně <em>uprostřed (3. linka)</em> a v <strong>basovém klíči</strong> na 1. pomocné lince <em>nahoře</em>!</div>
+        <div><strong>Další zvláštní klíče (výhled):</strong> <strong>Tenorový klíč</strong> posouvá tentýž klíč C o linku výš na 4. linku (často pro vysoká místa violoncella, fagotu nebo pozounu). Oktávové klíče (houslový klíč s malou 8 pod sebou nebo nad sebou) pohodlně posunou kytaru nebo pikolu o celou oktávu bez zmatku pomocných linek.</div>
+      </div>
+    </article>
+
+    <!-- 4. Bis zu 3 Hilfslinien oben & unten -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Jisté čtení pomocných linek</span> <span class="k-ratio-chip">Až ±3 pomocné linky</span>
+      </div>
+      <h4>Ven z klece 5 linek – bez počítání</h4>
+      <p>
+        Když tóny leží nad 5. linkou nebo pod 1. linkou, osnova se jen pro danou notu prodlouží krátkými <strong>pomocnými linkami</strong>. V této aplikaci trénuješ až <strong>3 pomocné linky oběma směry</strong> – přesně ten rozsah, který se v kapelních, orchestrálních a klavírních notách vyskytuje denně.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Houslový klíč: 3 pomocné linky dole i nahoře</h5>
+          <p>Obrázek ukazuje vlevo 3., 2. a 1. pomocnou linku dole (<code>f – a – c'</code>), uprostřed prostřední linku <code>h'</code> a vpravo 1., 2. a 3. pomocnou linku nahoře (<code>a'' – c''' – e'''</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Basový klíč: hluboké rejstříky a vysoké polohy</h5>
+          <p>Směrem dolů sahají 3 pomocné linky přes <code>E – C</code> až ke kontra A (<code>A₁</code> = <code>A1</code>), směrem nahoru přes střední <code>c'</code> až k <code>e'</code> a <code>g'</code> pro melodickou hru violoncella nebo levé ruky.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Orientační bod místo počítání:</strong> Zapamatuj si v každém směru dvě pevné „bóje“ – v houslovém klíči např. dole <code>c'</code> (1. linka) a <code>a</code> (2. linka) a nahoře <code>a''</code> (1. linka) a <code>c'''</code> (2. linka). Každý tón hned nad nimi nebo pod nimi přečteš jako sousední krok.</li>
+        <li><strong>Poznávej vzorce linek a mezer:</strong> Z <em>linky na linku</em> nebo z <em>mezery do mezery</em> je to vždy tercie (jako v kvintakordu!), z linky do mezery sekunda. Ušetří ti to aspoň polovinu přemýšlení.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Vorzeichen & Schreibweisen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Posuvky a zápis</span> <span class="k-ratio-chip">♯ • ♭ • H vs. B</span>
+      </div>
+      <h4>Černé klávesy, enharmonika a past H/B</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / Fis</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4 / B</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Křížek (<code>♯</code>):</strong> Zvyšuje základní tón přesně o <strong>1 půltón</strong> (o jednu klávesu doprava). Z <code>F</code> se stane <code>Fis</code> / <code>F♯</code>.</li>
+            <li><strong>Béčko (<code>♭</code>):</strong> Snižuje základní tón přesně o <strong>1 půltón</strong> (o jednu klávesu doleva). Z <code>G</code> se stane <code>Ges</code> / <code>G♭</code>.</li>
+            <li><strong>Enharmonická záměna:</strong> Na klaviatuře sdílejí např. <code>Fis (F♯)</code> a <code>Ges (G♭)</code> přesně tutéž černou klávesu – v notách ale podle tóniny uvidíš různé stupně!</li>
+            <li><strong>Pozor, česky vs. mezinárodně:</strong> Česky se bílá klávesa pod C jmenuje <strong>H</strong> a snížená černá klávesa <strong>B</strong>. Mezinárodně (např. anglicky) se bílá klávesa jmenuje <strong>B</strong> a černá <strong>B♭</strong> – ve francouzštině, italštině nebo španělštině naopak <strong>si</strong> a <strong>si♭</strong>. Kdykoli to můžeš přepnout v <em>nastavení aplikace</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Generalvorzeichen & Tonarten vom Blatt -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Tóniny a předznamenání</span> <span class="k-ratio-chip">Zpěv a hra z listu s ♮</span>
+      </div>
+      <h4>Když posuvky platí pro celou skladbu</h4>
+      <p>
+        Místo aby se <code>♯</code> nebo <code>♭</code> tisklo před každou jednotlivou notu, stojí stálé posuvky tóniny hned <strong>na začátku vedle notového klíče</strong>. Mění daný tón ve <strong>všech oktávách</strong>, dokud nezasáhne odrážka (<code>♮</code>).
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Křížkové tóniny (pořadí: Fis – Cis – Gis – Dis – Ais – Eis)</h5>
+          <p>V <strong>D dur (2♯)</strong> se z každého <code>F</code> stane <code>Fis</code> a z každého <code>C</code> <code>Cis</code> – teprve <code>♮</code> před poslední notou udělá z <code>F</code> zase bílou klávesu!</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Béčkové tóniny (pořadí: B – Es – As – Des – Ges – Ces)</h5>
+          <p>V <strong>Es dur (3♭)</strong> stojí <code>B</code>, <code>Es</code> a <code>As</code> na začátku osnovy a automaticky promění každou odpovídající notu – dokud je nezruší <code>♮</code> (jako před poslední notou: a místo as).</p>
+        </div>
+      </div>
+    </article>
+  `;
+},
   tr: function renderNotationReferenceHTML_TR() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
   const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";

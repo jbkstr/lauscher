@@ -1389,6 +1389,150 @@ registerRenderers("keys", {
     </article>
   `;
 },
+  cs: function renderKeysReferenceHTML_CS(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_CS
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_CS.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_CS.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Základ</span> <span class="k-ratio-chip">Tonalita a předznamenání</span>
+      </div>
+      <h4>Stupnice vs. tónina: co tvoří tóninu?</h4>
+      <p>
+        <strong>Stupnice</strong> je prosté seřazení tónů podle výšky (např. C–D–E–F–G–A–H–C). <strong>Tónina</strong> naproti tomu popisuje celou <em>síť hudebních vztahů</em> kolem jednoho centra: určuje, který tón je náš bod klidu (<strong>základní tón / tónika</strong>), jestli je tónorod <strong>dur</strong> (velká tercie, světlý a otevřený), nebo <strong>moll</strong> (malá tercie, vážný a hluboký), a které tóny <strong>předznamenání</strong> trvale zvyšuje (♯) nebo snižuje (♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Proč vůbec potřebujeme předznamenání?</strong> Každá durová stupnice vyžaduje přesně stejné vzdálenosti: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (půltóny mezi 3–4 a 7–8). Když místo od C začneme od <code>G</code>, leží 7. tón <code>F</code> o půltón příliš nízko – skutečný citlivý tón vytvoří teprve <code>Fis (♯)</code>.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Předznamenání vs. posuvka v taktu</strong> <strong>Předznamenání</strong> stojí hned za notovým klíčem a platí pro celou skladbu (určuje tedy tóninu). Jednotlivá <strong>posuvka</strong> uvnitř taktu platí jen pro daný tón v téže oktávě a jen do nejbližší taktové čáry.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Podívej se a poslechni si:</strong> Objev interaktivní kvintový kruh s akordy a modulacemi.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Na kvintový kruh →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logika kvintového kruhu</span> <span class="k-ratio-chip">3:2 → 12 center</span>
+      </div>
+      <h4>Proč se všech 12 tónin řadí do kruhu</h4>
+      <p>
+        Po oktávě (2:1) je <strong>čistá kvinta (3:2)</strong> nejsilnější akustické příbuzenství. Když vrstvíš další a další kvinty (<code>C → G → D → A → E → H → Fis</code>), jdeš po kvintovém kruhu <strong>ve směru hodinových ručiček</strong> – při každém kroku přibude jediný <strong>křížek (♯)</strong>. Když jdeš zpátky po kvartách (<code>C → F → B → Es → As → Des → Ges</code>), při každém kroku přibude nové <strong>béčko (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Doprava: křížkové tóniny (♯)</h5>
+          <p><strong>Pomůcka pro dur:</strong> <em>„Gustav Dnes Asi Elegantně Hraje Fis“</em> (G, D, A, E, H, Fis).<br><strong>Pořadí ♯:</strong> <code>fis – cis – gis – dis – ais – eis</code> (vždy o kvintu výš; nejnovější ♯ je vždy 7. stupeň, tedy citlivý tón!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Doleva: béčkové tóniny (♭)</h5>
+          <p><strong>Pomůcka pro dur:</strong> <em>„František Brouká Es, As, Des i Ges“</em> (F, B, Es, As, Des, Ges).<br><strong>Pořadí ♭:</strong> <code>b – es – as – des – ges – ces</code>. Trik: <strong>předposlední ♭</strong> přímo prozradí základní tón durové tóniny!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pythagorejské koma a enharmonika:</strong> 12 čistých přirozených kvint (3:2) je nepatrně výš než 7 oktáv (asi o 23,46 centu – <em>pythagorejské koma</em>). Teprve naše dnešní <strong>rovnoměrně temperované ladění</strong> rozdělí tuto drobnou chybu na všech 12 půltónů, takže <code>Fis dur</code> (6♯) a <code>Ges dur</code> (6♭) připadají na přesně stejné klávesy a znějí stejně.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Kompletní atlas tónin</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrovat tóniny podle předznamenání">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Všech 12 center</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / a (bez posuvek)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Křížky (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Béčka (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} a paralelní ${k.minorName}</h4>
+          <p><strong>Předznamenání:</strong> ${k.accidentalList}</p>
+          <p><strong>Akordy tóniny:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadence ${k.majorName.split(" (")[0]}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ Kadence ${k.minorName.split(" (")[0]}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Tři podoby moll</span> <span class="k-ratio-chip">Proč má moll 3 stupnice</span>
+      </div>
+      <h4>Přirozená, harmonická a melodická moll (na příkladu a moll)</h4>
+      <p>
+        Zatímco dur má vždy jedinou podobu, evropská hudba pracuje v moll hned se třemi. Důvodem je, že v přirozené moll chybí půltónový citlivý tón mezi 7. a 8. stupněm (<code>G → A</code> je celý tón a táhne slaběji než <code>Gis → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Přirozená moll (aiolská):</strong> Drží se přesně předznamenání paralelní durové tóniny (<code>a-h-c-d-e-f-g-a</code>). Měkká, starobylá, jako z lidové písně.</li>
+        <li><strong>Harmonická moll:</strong> Zvyšuje 7. stupeň (<code>g → gis</code>), aby na V. stupni vznikla skutečná <strong>durová dominanta (E7)</strong>. Mezi <code>f</code> a <code>gis</code> vznikne typicky dramatický krok o jeden a půl tónu.</li>
+        <li><strong>Melodická moll:</strong> Vyhlazuje tento skok pro pružné pěvecké a basové linky tím, že směrem nahoru zvyšuje i 6. stupeň (<code>f → fis, g → gis</code>); dolů se v klasice většinou vrací přirozená podoba. V jazzu zůstává zvýšená podoba v obou směrech.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Přirozená a moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmonická a moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodická a moll</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Příbuznosti a modulace</span> <span class="k-ratio-chip">Změna tóniny</span>
+      </div>
+      <h4>Jak spolu tóniny souvisejí a jak do sebe přecházejí</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Paralelní tónina (o 3 půltóny níž)</strong> Sdílí přesně stejnou zásobu tónů i předznamenání: <code>C dur ↔ a moll</code>, <code>G dur ↔ e moll</code>. Přechod se často podaří úplně nepozorovaně, stačí přesunout těžiště.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Stejnojmenná tónina (stejný základní tón)</strong> Zůstává ve stejném centru, ale střídá dur a moll: <code>C dur ↔ c moll</code> (rozdíl: 3 posuvky!). Silná změna citové barvy (prosvětlení jako u „pikardské tercie“, nebo zakalení).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kvintová příbuznost (sousedé v kruhu)</strong> Tóniny hned vlevo nebo vpravo v kruhu (<code>C dur ↔ G dur</code> nebo <code>F dur</code>) se liší jediným tónem. Přes společné akordy (např. <code>Am</code>) se daří plynulé modulace změnou jejich významu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Terciová příbuznost a přímý posun</strong> Skoky o tercii (např. <code>C dur → As dur</code> nebo <code>E dur</code>) vymění mnoho posuvek najednou a vytvoří filmové kouzlo. Přímý <em>posun</em> o půltón nebo celý tón na konci písně skokem zvýší energii.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Stejnojmenné C ↔ c</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Terciově C → As → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transponující nástroje a zvuk</span> <span class="k-ratio-chip">Praxe v souboru</span>
+      </div>
+      <h4>Proč dechy čtou jiné tóniny než klavír</h4>
+      <p>
+        Zatímco klavír, housle nebo příčná flétna se zapisují <strong>in C (jak znějí)</strong>, mnoho dechových nástrojů čte transponovaně, aby tentýž hmat zůstal na různě velkých nástrojích tímtéž zapsaným tónem:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Nástroje in B (trubka, klarinet, tenorsaxofon):</strong> Zapsané <code>C</code> zní jako <code>B (Bb)</code> – u trubky a klarinetu o velkou sekundu níž, u tenorsaxofonu navíc o oktávu níž (velká nona). Když orchestr zní v <code>B dur (2♭)</code>, čte trumpetista pohodlně v <code>C dur (bez posuvek)</code>!</li>
+        <li><strong>Nástroje in Es (altsaxofon, barytonsaxofon):</strong> Zapsané <code>C</code> zní jako <code>Es (Eb)</code> (u altsaxofonu o velkou sextu níž, u barytonsaxofonu navíc o oktávu níž). Pro znějící <code>Es dur (3♭)</code> čte altsaxofon pohodlné <code>C dur</code>.</li>
+        <li><strong>Nástroje in F (lesní roh, anglický roh):</strong> Zapsané <code>C</code> zní jako <code>F</code>, tedy o čistou kvintu níž, než je zapsáno.</li>
+      </ul>
+      <p class="k-tip"><strong>Charakter tónin:</strong> Před moderním rovnoměrně temperovaným laděním zněla každá tónina díky lehce nestejným terciím a kvintám znatelně jinak (<em>Des dur sametově měkce</em>, <em>D dur zářivě</em>). Dnes je všech 12 tónin početně úplně stejných – jejich zvláštní charakter ale dál utvářejí <strong>polohy hlasů a nástrojů</strong> (prázdné struny, rezonance a zažité voicingy).</p>
+    </article>
+  `;
+},
   tr: function renderKeysReferenceHTML_TR(circleFilter = "all") {
   const list = KEYS_CIRCLE_DATA_TR.filter(k => circleFilter === "all" || k.group === circleFilter);
 

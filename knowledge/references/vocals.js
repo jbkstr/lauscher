@@ -1163,6 +1163,115 @@ registerRenderers("vocals", {
     </article>
   `;
 },
+  cs: function renderVocalsReferenceHTML_CS() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Lidský hlas</span> <span class="k-ratio-chip">První nástroj</span>
+      </div>
+      <h4>Jak funguje lidský hlas?</h4>
+      <p>Hlas spojuje v jediném těle tři mechanicko-akustické systémy. Na rozdíl od kytary nebo flétny je „tělo nástroje“ pružné: během milisekund umíme současně měnit výšku tónu, hlasitost, obsah vyšších harmonických tónů i hlásky (samohlásky a souhlásky).</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Motor (dech a opora)</strong> Při nádechu klesá kopule <em>bránice</em> a vytváří místo v plicích. Při zpěvu břišní a mezižeberní svaly dávkují <em>subglotický tlak vzduchu</em> („dechová opora“), místo aby se svíralo hrdlo.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Zdroj tónu (hrtan a hlasová štěrbina)</strong> V hrtanu se napínají dvě <em>hlasivky</em>. Tlak vzduchu zdola je rozevře, jejich pružnost a <em>Bernoulliho efekt</em> je zase zavřou (100–1000× za sekundu). Vzniká surový signál bohatý na vyšší harmonické tóny.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Rezonátor (hlasový trakt a formanty)</strong> Hltan, ústní a nosní dutina tento surový signál filtrují. Jazykem, čelistí, rty a měkkým patrem posouváme <em>formanty</em> (rezonanční vrcholy): tak rozlišujeme temné „U“ od světlého „I“.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Pěvecký formant (~3 000 Hz)</strong> Rozšířením dolní části hltanu soustřeďují školené klasické hlasy energii kolem 2,8–3,2 kHz. Protože orchestr je v tomto pásmu tišší, pronikne sólový operní hlas přes 80 nástrojů úplně bez zesílení!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Poslechnout zvuk samohlásky jako akord</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Rejstříky a techniky</span> <span class="k-ratio-chip">Barvy zvuku</span>
+      </div>
+      <h4>Hlasové rejstříky a pěvecké techniky</h4>
+      <p>Podle toho, které svaly hlasivky jak silně napínají a jestli kmitá celá jejich hmota, nebo jen jemné okraje sliznice, se charakter hlasu zásadně mění:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Hrudní hlas (modální rejstřík, M1)</strong> Naplno kmitá celá hmota hlasivek. Výsledek: teplý, uzemněný zvuk bohatý na vyšší harmonické tóny – náš běžný mluvní hlas a základ síly v hlubokých a středních polohách.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Hlavový hlas a falzet (M2)</strong> Hlasivky se prodlouží a ztenčí; kmitají hlavně jejich jemné okraje. Zní to lehčeji, vznášivěji a podobně flétně (u mužů oddělený jako <em>falzet</em>, u žen plynulý jako lyrický hlavový hlas).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Smíšený hlas (mix / voix mixte)</strong> Překlenuje <em>passaggio</em> (přechod mezi hrudním a hlavovým rejstříkem). Díky vyváženému svalovému napětí zní přechod celou dobu stabilně, bez náhlého přeskočení.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, muzikál, gospel)</strong> Převaha hrudního hlasu prodloužená do vyšší polohy se silnou oporou trupu a přizpůsobenými samohláskami – hlasitě, přímo a s plnou prezencí – většinou asi po d²–f² (ženy), respektive a¹–c² (muži).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> Přirozené pravidelné kolísání frekvence a hlasitosti asi 5–7 Hz při uvolněném hrdle. Dodává dlouhým tónům teplo a pomáhá hlasu vyniknout v souboru.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat a alikvotní zpěv</strong> <em>Scat</em> (jazz) napodobuje sóla dechů rytmickými slabikami („shoo-be-doo“). Při <em>alikvotním zpěvu</em> tvaruje ústní dutina nad hlubokým základním tónem tak úzké rezonance, že jsou vyšší harmonické tóny slyšet jako druhá, hvízdavá melodie!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Sborová sazba (SATB)</span> <span class="k-ratio-chip">Hlasové obory a stavba</span>
+      </div>
+      <h4>Jak se dělí sbor: SATB a hlasové polohy</h4>
+      <p>Standard pro smíšené sbory na celém světě se jmenuje <strong>SATB</strong> – podle čtyř hlavních hlasů shora dolů. Ve větších sborech se každá z těchto čtyř skupin často ještě dělí na I (výš/světleji) a II (níž/temněji), osmihlasně: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprán (S) • rozsah asi c¹–c³</strong> Nejvyšší ženský nebo chlapecký hlas. Většinou nese hlavní melodii, vede horní hlasy a dodává akordu záři a lesk.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • rozsah asi f–e²</strong> Hluboký ženský hlas (nebo hluboká chlapecká či kontratenorová poloha). Dodává harmonické srdce (tercie, septimy, průtahy plné tření) a zahušťuje zvuk pod sopránem.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • rozsah asi c–a¹</strong> Vysoký mužský hlas (zní o oktávu níž, než bývá zapsán v houslovém klíči!). Spojuje mužské a ženské rejstříky, zpívá lyrické protimelodie nebo zářivé nejvyšší tóny.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • rozsah asi E–e¹</strong> Nejhlubší mužský hlas a akustický základ sboru. Bas udává harmonický základní tón – když intonuje čistě, zapadnou nad ním na místo všechny ostatní hlasy.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprán, baryton a kontratenor</strong> Tři důležité obory mezi nimi: <em>mezzosoprán</em> (a–a², teplý mezi sopránem a altem), <em>baryton</em> (G–g¹, nejčastější mužský hlas mezi tenorem a basem) a <em>kontratenor</em> (mužská altová poloha díky školenému falzetu).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Další druhy sborů</strong> <em>Ženský sbor (SSAA)</em> a <em>mužský sbor (TTBB / barbershop)</em> používají užší polohy s obzvlášť hustým splýváním harmonických tónů. V moderním <em>popu a cappella</em> nahrazuje bicí hlas vokálních perkusí (beatbox).
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Poloha sopránu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Poloha altu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Poloha tenoru</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Základ basu</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonace a poslech</span> <span class="k-ratio-chip">Čisté ladění</span>
+      </div>
+      <h4>Proč sbor a cappella zní čistěji než klavír</h4>
+      <p>Klavír je naladěný <strong>rovnoměrně temperovaně</strong>: jeho velké tercie znějí asi o 14 centů (asi o sedminu půltónu) výš, aby se dalo hrát ve všech dvanácti tóninách. Zpěvačky a zpěváci ale nejsou vázáni na pevné klávesy.</p>
+      <p>Když sbor zpívá bez nástrojů, hlasy se automaticky přizpůsobí fyzikálně <strong>čistým poměrům frekvencí</strong> (oktáva 2:1, kvinta 3:2, velká tercie 5:4). Jakmile se tercie zazpívá opravdu čistě a bez rázů, společné harmonické tóny se zesílí – sbor najednou zní klidněji, plněji a zářivěji.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stavba hlasů (bas → soprán)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Plný zvuk sboru SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Otevřít část „Zpěv“</button>
+      </div>
+    </article>
+  `;
+},
   tr: function renderVocalsReferenceHTML_TR() {
   return `
     <article class="knowledge-card">

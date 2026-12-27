@@ -216,6 +216,23 @@ registerArticle({
       tip: "Porównaj barok i minimalizm. W obu przykładach słyszysz powtórzenia. Czy motyw zmienia wysokość, czy staje się dłuższy? Najpierw opisz, co słyszysz, a potem spróbuj określić epokę.",
       world: "Systemy muzyczne świata"
     }),
+    cs: () => renderMusicHistoryArticle({
+      heading: "Kolik hlasů slyšíš?",
+      lead: "Poslechni si první dvě ukázky hned po sobě. Melodie zůstává stejná. Co se změní, jakmile nastoupí druhý hlas?",
+      examples: "Letopočty ti dávají hrubou orientaci v západní umělecké hudbě. Styly se překrývají. Tlačítka přehrávají krátké ukázky napsané přímo pro tento článek. Uvedená díla pak můžeš objevovat na vlastní pěst.",
+      since: "od roku 1945",
+      listen: "Tip k poslechu",
+      medieval: ["Středověk", "Hildegarda z Bingenu skládala v klášteře zpěvy pro bohoslužbu. I když tutéž melodii zpívá mnoho lidí, slyšíš jen jeden hlas. Říká se tomu jednohlas. Ve středověku se rozvíjel i vícehlas.", "Jedna melodie"],
+      renaissance: ["Renesance", "Notový tisk pomáhal šířit hudbu na velké vzdálenosti. V motetech Josquina des Prez přebírá jeden hlas melodii druhého. Poslechni si v ukázce, jak hlubší hlas napodobuje začátek vyššího. Tomu se říká imitace.", "Dva hlasy"],
+      baroque: ["Baroko", "V Benátkách vznikly první veřejné operní domy. Od Vivaldiho po Bacha tvořil základ často generálbas. Nad basovou linkou hrálo akordy třeba cembalo nebo loutna. Tady tatáž malá figura putuje nad basem po stupních dolů. To je sekvence.", "Sekvence"],
+      classical: ["Vídeňský klasicismus", "Haydn, Mozart a Beethoven utvářeli vídeňský koncertní život. Všímej si doprovodu z rozložených akordů. Melodie nad ním začíná dvakrát stejně. Který závěr zní jako otázka a který jako odpověď?", "Otázka a odpověď"],
+      romantic: ["Romantismus", "V salonech a koncertních sálech klavír rozezpíval melodie. Clara Schumannová a Fryderyk Chopin sami vystupovali jako klavíristé. Sleduj horní hlas. Klesá po půltónech, než se na konci zase zvedne.", "Chromatická linka"],
+      modern: ["Raná moderna", "V Paříži skladatelé experimentovali s barvami zvuku a rytmem. Ve Stravinského baletu „Svěcení jara“ překvapují akcenty. Napočítej tu osm rovnoměrných dob. Důrazy je dělí na dvě skupiny po třech a jednu po dvou.", "Akcenty 3 + 3 + 2"],
+      contemporary: ["Od poválečné doby po dnešek", "Elektronická hudba, minimalismus a mnoho dalších stylů existuje vedle sebe. Steve Reich pracuje s opakovanými vzorci. Caroline Shaw spojuje v „Partitě pro 8 hlasů“ zpěv, řeč a šepot. Tady při každém opakování přibude jeden tón.", "Rostoucí vzorec"],
+      tipTitle: "Jeden znak stačí málokdy",
+      tip: "Porovnej baroko a minimalismus. V obou ukázkách slyšíš opakování. Přesune se figura do jiné výšky, nebo se prodlouží? Nejdřív popiš, co slyšíš, a teprve potom to zařaď do období.",
+      world: "Hudební systémy světa"
+    }),
     tr: () => renderMusicHistoryArticle({
       heading: "Kaç ses duyuyorsun?",
       lead: "İlk iki örneği art arda dinle. Ezgi aynı kalıyor. İkinci bir ses katılınca ne değişiyor?",

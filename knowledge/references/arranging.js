@@ -1328,6 +1328,157 @@ registerRenderers("arranging", {
     </article>
   `;
 },
+  cs: function renderArrangingReferenceHTML_CS() {
+  return `
+    <!-- 1. What Is Arranging? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Co je aranžování?</span> <span class="k-ratio-chip">Od náčrtu k celku</span>
+      </div>
+      <h4>Umění postavit z nápadu plnokrevný zvukový zážitek</h4>
+      <p>
+        Když je <strong>kompozice</strong> půdorys písně (tedy melodie, základní akordy a text na jednoduchém listu papíru), je <strong>aranžmá</strong> celá architektura, uspořádání prostoru, osvětlení a barvy: <em>Kdo hraje kdy a co, ve které oktávě, s jakým rytmem, dynamikou a barvou zvuku?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Obsazení a instrumentace</strong> Které nástroje nebo hlasy převezmou melodii, bas, harmonickou výplň a rytmus – a jak se jejich barvy zvuku (témbry) kombinují?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Forma a oblouk napětí</strong> Jak skladba roste od intimního úvodu přes sloku a pre-chorus až k velkému refrénu, bridgi a závěru?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Rejstřík a voicing</strong> Jak rozložit tóny od hlubokého basu po třpytivé výšky přes celé frekvenční spektrum, aby měl každý nástroj kde dýchat?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Dialog, textura a pauzy</strong> Kdy hrají všichni společně (<em>tutti</em>), kdy v pauzách zpěvu odpovídá jediný nástroj a kdy vyvolá husí kůži ticho?
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Purpose & Applications -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Účel a využití</span> <span class="k-ratio-chip">Proč se aranžuje</span>
+      </div>
+      <h4>K čemu aranžmá slouží – a kde se v hudbě používá?</h4>
+      <p>
+        Tatáž píseň s přesně stejnými čtyřmi akordy může zaznít jako <strong>křehká klavírní balada</strong>, <strong>ženoucí se funk</strong>, <strong>čtyřhlasá sborová úprava a cappella</strong> nebo jako <strong>epický filmový orchestr</strong>. O stylu, emoci a účinku rozhoduje teprve aranžmá:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Vést pozornost a udělat místo hlavnímu sdělení:</strong> Lidský sluch dokáže vědomě sledovat nanejvýš <strong>2 až 3 hudební vrstvy současně</strong>. Dobré aranžmá uvolní hlavní melodii (nebo zpěvu) místo uprostřed, místo aby ji pohřbilo pod deseti soupeřícími stopami.
+        </li>
+        <li>
+          <strong>2. Přeložit emoce a charakter žánru:</strong> Teplé smyčcové plochy vytvářejí šíři a touhu, krátké vstupy dechů (<em>brass stabs</em>) dodají úder, vybrnkávaná akustická kytara intimní blízkost.
+        </li>
+        <li>
+          <strong>3. Předejít únavě sluchu („princip cibule“):</strong> Kdyby všechny nástroje hrály nepřetržitě od první sekundy do konce, ucho by mělo po 30 sekundách dost. Aranžovat znamená cíleně vrstvy přidávat a zase ubírat, aby druhá sloka nebo poslední refrén mohly ještě překvapit.
+        </li>
+        <li>
+          <strong>4. Ušít hudbu na míru konkrétnímu obsazení:</strong> Ať je to školní kapela, smyčcový kvartet, sbor (SATB), big band, orchestr nebo sólová kytara – při aranžování se píseň přenese přesně na dostupné nástroje, jejich rozsahy a silné stránky spoluhráčů.
+        </li>
+        <li>
+          <strong>5. Utvářet přechody a hudební „lepidlo“:</strong> Předtaktí, bicí přechody, stoupající bas, gradace (<em>crescendo / swells</em>) nebo náhlá zastavení (<em>breaky</em>) spojují sloku a refrén tak organicky, že každá změna působí nevyhnutelně.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. The 4 Musical Layers -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Model 4 vrstev</span> <span class="k-ratio-chip">Rozdělení rolí</span>
+      </div>
+      <h4>4 stavební kameny každého průzračného aranžmá</h4>
+      <p>
+        Ať je to popová produkce, jazzové combo nebo symfonický orchestr – skoro každé povedené aranžmá rozděluje nástroje do <strong>čtyř jasně oddělených oblastí</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Lead / hlavní linka (popředí):</strong> Zpěv nebo sólový nástroj. Nese melodii a citové vedení. Všechno ostatní slouží této lince.</li>
+        <li><strong>2. Základ (bas a groove):</strong> Bas (baskytara, kontrabas, tuba, levá ruka klavíru) a bicí/perkuse splývají v rytmickou a harmonickou půdu. Bas přitom svým nejhlubším tónem určuje, jak vnímáme celý akord nad ním!</li>
+        <li><strong>3. Harmonická výplň (pad a comping):</strong> Držené smyčce, sbory, varhany a syntezátorové plochy nebo rytmický doprovod kytary či klavíru vyplňují harmonickým teplem střední polohu.</li>
+        <li><strong>4. Protimelodie, ozdoby a „ear candy“ (vyhrávky a kontrapunkt):</strong> Malé melodické odpovědi, vysoké lesklé body nebo krátké vstupy – skoro vždy přesně tam, kde se hlavní melodie právě nadechuje.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Holý náčrt (jen melodie a základní tón)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Hotové aranžmá (groove + bas + výplň + vyhrávka)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicings & Frequency Separation -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Rejstříky a voicingy</span> <span class="k-ratio-chip">Jasno místo bláta</span>
+      </div>
+      <h4>Proč některá aranžmá znějí křišťálově čistě – a jiná „blátivě“</h4>
+      <p>
+        Nejčastější začátečnická chyba při aranžování: klavír, kytara i smyčce hrají současně plné akordy v přesně stejné střední oktávě (<code>C3–C4</code>). Vyšší harmonické tóny se překrývají a zakrývají hlas.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Pravidlo harmonických tónů (dole široce, nahoře těsně):</strong> V hlubokém rejstříku pod <code>C3</code> padají blízké tóny pro naše ucho do téže frekvenční skupiny (kritická šířka pásma). Těsné tercie nebo sekundy v basu proto hned znějí kalně a duní (<em>low interval limit</em>). Do sklepa tedy patří jen <strong>základní tóny, oktávy a kvinty</strong> – zatímco tercie, septimy a tenze (<code>9, 11, 13</code>) září ve střední poloze a ve výškách!</li>
+        <li><strong>Úzká harmonie (close voicing) vs. široká harmonie (open / drop 2 voicing):</strong> Když u septakordu v úzké harmonii posuneš druhý nejvyšší tón o oktávu níž (<em>drop 2</em>), akord se hned otevře do šířky a zní teple a průzračně pro dechovou, smyčcovou nebo sborovou sazbu.</li>
+        <li><strong>Rytmická dělba práce:</strong> Když dva nástroje hrají v podobném rejstříku, měly by se rytmicky doplňovat – např. smyčcová plocha drží klidné celé noty, zatímco akustická kytara přidává krátké šestnáctinové akcenty.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Blátivě: těsné tercie hluboko v basu</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Křišťálově: otevřený studiový voicing (dole široce, nahoře barevně)</button>
+      </div>
+    </article>
+
+    <!-- 5. Tension Over Time: Call & Response, Counterpoint & Drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Napětí a dialog</span> <span class="k-ratio-chip">Call &amp; response • drop</span>
+      </div>
+      <h4>Jak udržet píseň živou po dobu 3–4 minut</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Call &amp; response (otázka a odpověď):</strong> Když má zpěv na konci řádku dvě doby pauzu, odpoví přesně v této mezeře malý motiv dechů, kytary nebo klavíru. Nástroje nehrají proti sobě, ale vedou rozhovor.
+        </li>
+        <li>
+          <strong>Protisměrné vedení hlasů (kontrapunkt / protimelodie):</strong> Dobrý vedlejší hlas neběží tvrdošíjně paralelně s hlavní melodií, ale pohybuje se <em>opačně</em> (když melodie stoupá, protihlas klesá) nebo drží klidné tóny, zatímco melodie skáče.
+        </li>
+        <li>
+          <strong>Síla vynechání (princip „dropu“):</strong> Nejúčinnější okamžik aranžmá často nevznikne <em>větším</em> počtem nástrojů, ale náhlým <strong>prořídnutím</strong> – třeba když na začátku druhé sloky nebo před posledním refrénem zůstanou najednou jen bas a zpěv, než kapela znovu naplno nastoupí.
+        </li>
+        <li>
+          <strong>Otevření rejstříku v refrénu:</strong> Když jde bas v refrénu o oktávu níž a současně přibude vysoký hlas v oktávě nebo jasné činely, zvukový obraz se rozšíří jako panorama.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; response (melodie volá, doprovod odpovídá)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Protisměrný kontrapunkt (hlasy se otevírají)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonization & 5-Point Checklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Reharmonizace a kontrola v praxi</span> <span class="k-ratio-chip">Nové světlo na stejných tónech</span>
+      </div>
+      <h4>Tatáž melodie v úplně novém harmonickém hávu</h4>
+      <p>
+        Jedním z nejmocnějších nástrojů aranžování je <strong>reharmonizace</strong>: melodie zůstává tón po tónu stejná, ale vymění se akordy pod ní – např. místo prostého <code>C dur (I)</code> zazní teplý <code>Fmaj7 (IVmaj7)</code>, teskný <code>Fm6 (iv6)</code> nebo <code>Am9 (vi9)</code>. Tatáž melodie hned vypráví jiný citový příběh.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodie (E–D–C) nad prostým dur (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Přesně stejná melodie filmově reharmonizovaná</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>Kontrolní seznam 5 otázek pro každé vlastní aranžmá:</strong></div>
+        <div>1. <strong>Kdo má právě slovo?</strong> V plném světle by měl v každém okamžiku stát nanejvýš <em>jeden</em> prvek.</div>
+        <div>2. <strong>Kde jsou místa na nádech?</strong> Vyhrávky a protimelodie umisťuj cíleně do pauz hlavní melodie.</div>
+        <div>3. <strong>Je oblast hlubokých tónů čistá?</strong> Pod <code>C3</code> nevrstvi těsné tercie – tam vládnou základní tón, kvinta a oktáva.</div>
+        <div>4. <strong>Je hned slyšet rozdíl mezi slokou a refrénem?</strong> Využij kontrasty ve výšce rejstříku, rytmu a počtu nástrojů.</div>
+        <div>5. <strong>Zkouška ztlumením (mute test):</strong> Zkus jednu stopu ztlumit. Když písni nic nechybí, byla to jen vycpávka – dej jí jasný úkol, nebo ji odvážně vynech!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Na orchestr a kapely →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Na kadence a harmonii →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Na fyziku a harmonické tóny →</button>
+      </div>
+    </article>
+  `;
+},
   tr: function renderArrangingReferenceHTML_TR() {
   return `
     <article class="knowledge-card">

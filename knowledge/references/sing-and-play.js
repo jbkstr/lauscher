@@ -1118,6 +1118,118 @@ registerRenderers("singAndPlay", {
     </article>
   `;
 },
+  cs: function renderSingAndPlayReferenceHTML_CS() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Princip koordinace</span> <span class="k-ratio-chip">Autopilot a pozornost</span>
+      </div>
+      <h4>Proč současný zpěv a hra zpočátku klopýtají</h4>
+      <p>
+        Jakmile hraješ a zpíváš, dělí se o tentýž takt dva úplně různé systémy: <strong>ruce</strong> (jemná motorika, změny hmatů, úhoz) a <strong>hlas</strong> (dech, výška tónu, text). Naše pracovní paměť ale neumí vědomě řídit dva <em>nové</em> postupy současně.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Aspoň jeden systém na autopilota</strong> Vždy, když se oba party „perou“, mozek ještě aktivně přemýšlí o obou. Řešení: nejdřív si doprovod (nebo nejdřív zpěv) osvoj natolik, že poběží sám jako chůze po schodech.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Oddělit rytmus od výšky tónu</strong> Většina výpadků je rytmická, nejde o falešné tóny! Jakmile slabika leží mezi dvěma údery, ruka se zasekne – ledaže si timing propojíš zvlášť.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Nejdřív broukat na „la“ nebo „du“</strong> Text písně zabere mozku obrovskou část řečové kapacity. Když si úsek nejdřív zabroukáš na jedinou slabiku, zůstane plná pozornost pro intonaci a groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Společný puls v těle</strong> Jemně se pohupující noha nebo vnitřní metronom slouží jako společný dirigent – hlas se neřídí rukou ani ruka hlasem, <em>oba</em> se řídí pulsem.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Účinné cvičení v 5 krocích</span> <span class="k-ratio-chip">Metoda pro praxi</span>
+      </div>
+      <h4>Osvědčená metoda 5 kroků pro každou píseň</h4>
+      <p>
+        Místo opakování celé písně od začátku a klopýtání pokaždé na stejném místě rozlož souhru krátce do pěti jasných stupňů:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Zkouška rozhovorem (zautomatizovat ruku):</strong> Hraj jen doprovodný vzorec 1–2 minuty v kuse, až přitom dokážeš v klidu počítat do 20 nebo vést krátký rozhovor. Když se ruka při mluvení zadrhne, potřebuje nástroj sám ještě 5 minut klidu.
+        </li>
+        <li>
+          <strong>2. Rytmus mluvit místo zpívat:</strong> Hraj své akordy a <strong>mluv k tomu text v přesném rytmu</strong> v pohodlné výšce řeči. Bez zátěže melodie hned ucítíš, které slabiky leží na dobách a které mezi nimi.
+        </li>
+        <li>
+          <strong>3. Vyznačit opěrné body („slabika potká dobu“):</strong> Napiš si nebo si v duchu urči jasné styčné body: <em>„Na ‚noc‘ hmátnu basový tón“</em> nebo <em>„Slabika ‚den‘ přijde přesně na úder nahoru mezi 2 a 3“</em>. Mozek se učí podle přesných míst setkání!
+        </li>
+        <li>
+          <strong>4. Radikálně zjednodušit doprovod a stavět jednotaktové smyčky:</strong> Hraj nejdřív jen <strong>jediný akord na 1. dobu</strong> a celou frázi nad ním zazpívej. Teprve když to jde bez námahy, přidej 3. dobu a později celý vzorec úderů nebo vybrnkávání – vždy jen ve smyčce 1–2 taktů!
+        </li>
+        <li>
+          <strong>5. Zpomaleně (60 %) a „ghost singing“:</strong> Zpomal tempo. U obtížných pěveckých nástupů si jeden průchod melodii jen tiše představuj, v dalším ji tiše broukej a potom nad doprovodem volně zpívej.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Konkrétní cvičení pro každý den</span> <span class="k-ratio-chip">Hned k vyzkoušení</span>
+      </div>
+      <h4>6 cílených cvičení na koordinaci a nezávislost</h4>
+      <p>
+        Už 5 až 8 minut s jedním nebo dvěma z těchto cvičení před vlastní písní účinkuje citelně rychleji než tupé opakování:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Cvičení 1 – Zkouška mluvením a počítáním:</strong> Hraj jednoduchou kadenci (<code>I – V – vi – IV</code>) v rovnoměrném vzorci úderů nebo na klavír a čti přitom nahlas pár řádků nebo počítej pozpátku od 20 do 1. Cíl: groove se nesmí ani o milimetr zachvět.
+        </li>
+        <li>
+          <strong>Cvičení 2 – Opora jednoho akordu:</strong> Zahraj každý akord přesně jednou na 1. dobu (jako celou notu) a zpívej svou sloku volně nad doznívajícím zvukem. Dá ti to prostor pro výraz, dech a přesné změny akordů bez časového tlaku.
+        </li>
+        <li>
+          <strong>Cvičení 3 – Držený základní tón (trénink s bordunem):</strong> Drž na nástroji jen otevřený základní tón s kvintou (<code>C3 + G3</code>) a zpívej nad ním malou melodii nebo intervaly. Dokonalé pro jistotu hlasu bez rozptylování změnami hmatů.
+        </li>
+        <li>
+          <strong>Cvičení 4 – Předražené nástupy a offbeat (past „4 a“):</strong> V popu a soulu nastupuje hlas často o půl doby <em>před</em> jedničkou (na <code>4 a</code>), zatímco kytara nebo klavír mění akord přesně na 1. Vyťukávej rovné čtvrťové doby a cíleně mluv nebo zpívej jen fráze, které začínají na „a“.
+        </li>
+        <li>
+          <strong>Cvičení 5 – Putující bas vs. držený zpívaný tón:</strong> Hraj v basu klidný sled (např. <code>C – F – G – C</code>), zatímco hlas po celou dobu pevně drží tentýž opěrný tón (<code>G</code>) – nad F se krátce tře jako nona a právě toto napětí je potřeba vydržet – nebo naopak drž jediný akord a zpívej k němu tóny stupnice nahoru a dolů.
+        </li>
+        <li>
+          <strong>Cvičení 6 – 20sekundová nahrávka telefonem:</strong> Nahraj si telefonem přesně jednu krátkou smyčku. Při poslechu hned odhalíš místa, kde se potají ztratí doba nebo se posune nástup.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Cvičení 1: kadence k mluvení</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Cvičení 3: bordun + melodie</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Cvičení 4: puls vs. předražení</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Cvičení 5: bas putuje, tón zůstává</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Tipy a nástrahy podle nástroje</span> <span class="k-ratio-chip">Kytara, klavír a hlas</span>
+      </div>
+      <h4>Na čem u jednotlivých nástrojů nejvíc záleží</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Kytara: zákon kyvadla</strong> Tvoje hrající ruka je mechanické kyvadlo (<em>dolů – nahoru – dolů – nahoru</em>): i v pauzách zpěvu nebo při synkopách se předloktí rovnoměrně kýve v mřížce dál – struny jen cíleně vynecháš, ale pohyb nezastavíš.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Klavír: stavět po vrstvách</strong> Začni jen <em>levou rukou (základní tón na 1) + zpěvem</em>. Potom přidej klidné kvintakordy pravé ruky na 1 a 3. Složité osminové groovy nebo protimelodie přijdou až úplně nakonec.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Zvolit správnou tóninu</strong> Když musíš bojovat o vysoké tóny, koordinace rukou se hned rozpadne. Nikdy se neboj <strong>kapodastru</strong> nebo transpozice o ±2 půltóny, aby hlas zněl uvolněně.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Pevně zakomponovat nádechy</strong> Často se neklopýtá v taktu <em>uvnitř</em> řádku, ale před nástupem dalšího. Naplánuj si před refrénem vědomou čtvrťovou pauzu na nádech, zatímco nástroj jistě pokračuje.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Tip Lauscheru na mezičas:</strong> V částech <strong>Solmizace</strong> nebo <strong>Melodie</strong> si hledaný tón vždy nejdřív nahlas zazpívej a teprve potom klepni – ucho, hlas a hmat se tak propojí přímo při každodenním cvičení.</p>
+    </article>
+  `;
+},
   tr: function renderSingAndPlayReferenceHTML_TR() {
   return `
     <article class="knowledge-card">

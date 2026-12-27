@@ -579,6 +579,28 @@ registerArticle({
       tip: "Wybierz ulubioną piosenkę. Za pierwszym razem zaznacz pauzy i wyraźne zakończenia. Za drugim sprawdź, czy po każdym z tych miejsc zaczyna się coś nowego, i zapisz kolejne litery. Jeśli w następnej zwrotce zmienia się tylko tekst, zostaw tę samą literę.",
       more: "Melodia i forma piosenki"
     }),
+    cs: () => renderMusicalFormArticle({
+      heading: "Kdy se vrátí začátek?",
+      lead: "Forma skladby popisuje, jak spolu její části souvisejí. Broukej si začátek a potom poslouchej tři věci. Kde poznáváš opakování? Co se změnilo? Kde slyšíš zřetelný kontrast?",
+      periodTitle: "Od motivu k periodě",
+      period: "Motiv je krátký, výrazný nápad. Několik motivů může tvořit frázi, kterou zazpíváš na jeden nádech. Poslouchej tady první tři tóny. Otevírají obě poloviny periody. Předvětí zůstane otevřené jako otázka, závětí odpoví zřetelnějším závěrem.",
+      periodPlay: "▶ Poslechnout otázku a odpověď",
+      letters: "Větší části označujeme písmeny. První se jmenuje A. Když se vrátí beze změny, píšeme znovu A. Obměna se označuje A′, nová část B. V následujících miniaturách trvá každá část dva takty.",
+      binary: ["Dvoudílná písňová forma", "A stoupá ve dvou skocích a vrací se k výchozímu tónu. B nastoupí vysoko a klesá ve třech delších tónech. Skladba tu končí už dílem B."],
+      ternary: ["Třídílná písňová forma", "Slyšíš stejný začátek. Na konci B si zabroukej první tóny A. Tentokrát se celý první díl vrátí a zarámuje střed."],
+      rondo: ["Rondo", "A se stále vrací jako refrén. Mezi návraty stojí různé mezidíly, kterým se říká kuplety. Poznáš C podle toho, že tentýž hluboký tón třikrát krátce zazní?"],
+      variations: ["Téma s variacemi", "Téma A zůstává v každé variaci rozpoznatelné. V A′ se mění jen rytmus. V A″ spojují skoky melodie další tóny. Všímej si prvního a posledního tónu."],
+      sonataTitle: "Sonátová forma",
+      sonata: "Sonáta může mít několik vět. Sonátová forma popisuje stavbu jediné věty. Při poslechu si všímej, ve které tónině se známé téma vrátí.",
+      stages: [
+        ["Expozice", "Hlavní téma začíná třeba v C dur. Mezivěta vede k vedlejšímu tématu, tady v G dur."],
+        ["Provedení", "Krátký motiv putuje různými tóninami. Možná ho poznáš už jen podle rytmu."],
+        ["Repríza", "Hlavní téma se vrací. Také vedlejší téma teď zazní v základní tónině C dur. Větu může zakončit kóda."]
+      ],
+      tipTitle: "Tvůj poslechový plán",
+      tip: "Zapiš formu své oblíbené skladby jako řadu písmen. Při prvním poslechu si vyznač hranice podle pauz nebo zřetelných závěrů. Při druhém ověř, jestli po každé hranici začíná něco nového. Když hudba zůstane stejná a změní se jen text sloky, zůstává stejné i písmeno.",
+      more: "Melodie a forma písně"
+    }),
     tr: () => renderMusicalFormArticle({
       heading: "Başlangıç ne zaman geri dönüyor?",
       lead: "Bir parçanın biçimi, bölmelerinin nasıl bir araya geldiğini gösterir. Başlangıcı mırıldan, sonra tekrarlara, çeşitlemelere ve karşıtlıklara kulak ver. Neler aynı kalıyor? Neler değişiyor? Nerede yeni bir ezgi duyuyorsun?",

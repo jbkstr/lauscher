@@ -657,6 +657,72 @@ registerArticle({
         </div>
       </div>
     `,
+    cs: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Slyšet frekvence</span>
+        <h2>Mapa od 20 Hz do 20 kHz</h2>
+        <p class="article-lead">
+          Ve studiu skoro nikdo neřekne: „Prosím o 3 dB víc na 2,5 kHz.“ Místo toho se říká: „Kytara potřebuje víc hrany“, „Mix je blátivý“ nebo „Dej hlasu trochu vzduchu“. Za těmito obrazy se skrývají docela přesná frekvenční pásma. Kdo je zná, hned rozumí tipům k mixování – a při tréninku produkce rychleji přiřadí pásma.
+        </p>
+
+        <p>
+          Naše ucho slyší přibližně od 20 Hz do 20 kHz, horní hranice s věkem klesá. Protože výšky tónů nevnímáme lineárně, ale v poměrech, je každé zdvojnásobení frekvence jedna oktáva: 63 → 125 → 250 → 500 Hz jsou pro tvé ucho stejně velké kroky, i když čísla skáčou čím dál víc.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: jednou napříč spektrem</h4>
+          <p>Sinusový tón putuje po oktávách od 63 Hz do 12 kHz. Pro úplně nejhlubší a nejvyšší tóny potřebuješ dobrá sluchátka – reproduktory telefonu krajní pásma skoro nepřehrají. Začni prosím potichu!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Cesta sinusového tónu 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Pásma a jejich přezdívky</h3>
+        <p>Každé tlačítko přehraje růžový šum nejdřív neutrálně a potom se silným zesílením v daném pásmu – přesně jako v tréninku EQ. Všímej si, co se mění, a najdi pro to vlastní slovo.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Hloubky: základ a tlak</h5>
+            <p>Tady sídlí kopák, basa a základní tóny hlubokých nástrojů. Subbasy spíš ucítíš v těle, než uslyšíš. Příliš mnoho: dunivé, hučivé. Příliš málo: tenké a bez síly.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Nižší středy: teplo, nebo bláto</h5>
+            <p>Skoro všechny nástroje tu mají energii, a proto se tato oblast rychle hromadí. Trochu zní teple a plně, příliš mnoho blátivě nebo jako z krabice. V mixu se tu ubírá nejčastěji.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Středy: tělo a jádro</h5>
+            <p>Střed kytary, klavíru a hlasu. Příliš mnoho zní nosově, plechově nebo jako z telefonu, příliš málo dutě. Tady se rozhoduje, jestli nástroj zůstane rozpoznatelný.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Prezence: hrana a srozumitelnost</h5>
+            <p>Tady je naše ucho nejcitlivější. Trocha zesílení posune hlas a kytaru dopředu a zřetelní souhlásky. Příliš mnoho je rychle tvrdé, agresivní a únavné.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Výšky: lesk a vzduch</h5>
+            <p>Kolem 6–8 kHz sídlí sykavky a činely (příliš mnoho: ostré a syčivé), nad nimi brilance a „vzduch“, díky kterému zní mix otevřeně a kvalitně.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Proč slova místo čísel?</h3>
+        <p>
+          Čísla jsou přesná, slova popisují, co slyšíš. Každý údaj o frekvenci je navíc ve skutečnosti pásmo: široký EQ (jako na úrovni 1 tréninku EQ) působí skoro přes oktávu, chirurgický EQ (úroveň 3) jen na úzký proužek. Slovo jako „hrana“ proto znamená oblast, ne přesný bod.
+        </p>
+        <div class="k-song-ref">
+          <strong>Profesionální trik „boost &amp; sweep“:</strong> Zvukaři výrazně zesílí úzké pásmo a pomalu s ním projíždějí spektrem, dokud rušivý zvuk nezesílí. Přesně tam potom uberou. Trénink EQ učí právě tomuto slyšení.
+        </div>
+
+        <h3>Chraň si uši</h3>
+        <p>
+          Trénink frekvencí jde nejlépe potichu. Při velké hlasitosti působí basy a výšky hlasitěji, než jsou, a ucho se rychle unaví. Nastav hlasitost tak, aby se při ní dalo normálně mluvit, a po 20–30 minutách si dej přestávku.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Na přehled produkce →</button>
+        </div>
+      </div>
+    `,
     tr: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Frekansları duymak</span>
