@@ -381,6 +381,27 @@ module.exports = t => {
     assert.ok(calls.length > 1, "nächste Aufgabe spielt sich vor");
   });
 
+  t.test("Abwärts: Hörpaar spielt den gewählten Slide und den gesuchten Pull-off auf derselben Saite", ctx => {
+    const { state, timers } = setup(ctx, 3);
+    const calls = listen(state);
+    const ex = state.currentExercise = sb.buildTabSymbolsEarExercise("pull", { s: 3, f: 7 });
+    sb.renderUI();
+    sb.handleAnswer("slideDown", null);
+    assert.equal(ex.lastWrongKey, "slideDown");
+    assert.equal(text("stageFunctionText"), earOptions().slideDown.clue());
+    assert.ok(!text("stageMainText").includes(earOptions().pull.name()));
+    assert.ok(state.profile.reviewWeights["tab-symbols:ear"].pull);
+    for (const second of [false, true]) {
+      sb.playTabSymbolsButton(ex, second);
+      timers.advance(3000);
+    }
+    assert.deepEqual(calls.map(call => call.notes[0]), ["D4", "D4"]);
+    assert.deepEqual(calls.map(call => call.env.pitch.some(([, step]) => step === -1)), [true, false]);
+    sb.handleAnswer("pull", null);
+    assert.equal(ex.isSolved, true);
+    assert.equal(text("stageMainText"), earOptions().pull.name());
+  });
+
   t.test("Stufe 3: Fehler bleiben von Stufe 1 und 2 getrennt, alle elf Varianten kommen vor, keine zweimal hintereinander", ctx => {
     const { state } = setup(ctx, 3);
     const seen = new Set();

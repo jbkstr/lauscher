@@ -89,8 +89,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Stufe 3: Nach Gehör</h3>
       <ul class="article-steps-list">
-        <li><strong>Hören:</strong> Diesmal hörst du die Spielweise und suchst das passende Zeichen. Alle vier Antworten beginnen auf demselben Bund.</li>
-        <li><strong>Zwei Töne:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Hören:</strong> Alle Antworten beginnen auf demselben Bund. Hör genau hin und wähle das passende Zeichen.</li>
+        <li><strong>Aufwärts:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Abwärts:</strong> Hörst du ein zweites Zupfen? Dann sind es zwei Anschläge. Beim Pull-off springt der Ton direkt nach unten. Beim Slide hörst du kurz den Bund dazwischen.</li>
         <li><strong>Ein Ton:</strong> Bleibt er stehen, bebt er, oder steigt er um einen oder zwei Bünde?</li>
         <li><strong>Vergleichen:</strong> Nach einem Fehler spielst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Klänge ab.</li>
       </ul>
@@ -137,8 +138,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Level 3: By ear</h3>
       <ul class="article-steps-list">
-        <li><strong>Listen:</strong> This time you hear the technique and look for the matching sign. All four answers start on the same fret.</li>
-        <li><strong>Two notes:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>Listen:</strong> All answers start on the same fret. Listen closely and choose the matching symbol.</li>
+        <li><strong>Going up:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>Going down:</strong> Do you hear a second pluck? Then both notes are plucked. With a pull-off, the pitch drops straight down. With a slide, you briefly hear the fret in between.</li>
         <li><strong>One note:</strong> Does it stay, does it waver, or does it rise by one fret or two?</li>
         <li><strong>Compare:</strong> After a mistake, <strong>Your pick</strong> and <strong>Target</strong> play both sounds.</li>
       </ul>
