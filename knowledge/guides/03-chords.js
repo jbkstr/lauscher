@@ -1152,12 +1152,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <h3>コードの種類の難しさ</h3>
       <ul class="article-steps-list">
-        <li><strong>はじめのレベル – メジャーかマイナーか：</strong>色合いは、明るいかやわらかいかの2つだけ。ディミニッシュとオーグメントが加わる前の準備にぴったりです。</li>
-        <li><strong>レベル1 – 基本の三和音：</strong>4つの基本。メジャー（<code>maj</code>）、マイナー（<code>m</code>）、ディミニッシュ（<code>dim</code>）、オーグメント（<code>aug</code>）です。</li>
+        <li><strong>はじめのレベル – メジャーかマイナーか：</strong>色合いは、明るいかやわらかいかの2つだけ。ディミニッシュとオーギュメントが加わる前の準備にぴったりです。</li>
+        <li><strong>レベル1 – 基本の三和音：</strong>4つの基本。メジャー（<code>maj</code>）、マイナー（<code>m</code>）、ディミニッシュ（<code>dim</code>）、オーギュメント（<code>aug</code>）です。</li>
         <li><strong>レベル2 – 7thとsus：</strong>サスフォー（<code>sus4</code>）、セブンス（<code>7</code>）、メジャーセブンス（<code>maj7</code>）、マイナーセブンス（<code>m7</code>）が加わります。</li>
         <li><strong>レベル3 – 7thの拡張：</strong><code>sus2</code>、ハーフディミニッシュ（<code>m7♭5</code>）、ディミニッシュセブンス（<code>°7</code>）、マイナーメジャーセブンス（<code>m(maj7)</code>）が加わります。</li>
         <li><strong>レベル4 – ジャズとテンション：</strong><code>maj9</code>、<code>7♭9</code>、<code>7♯9</code>のような豊かなジャズの響きまで、15種類すべてです。</li>
-        <li><strong>レベル5 – 試験形式の四声体：</strong>メジャー、マイナー、オーグメント、<code>7</code>、<code>maj7</code>、<code>m7</code>、<code>°7</code>と、長6度を加えたメジャーとマイナー（<code>6</code>、<code>m6</code>）。基本形、G3〜C6の四声体の密集配置です。</li>
+        <li><strong>レベル5 – 試験形式の四声体：</strong>メジャー、マイナー、オーギュメント、<code>7</code>、<code>maj7</code>、<code>m7</code>、<code>°7</code>と、長6度を加えたメジャーとマイナー（<code>6</code>、<code>m6</code>）。基本形、G3〜C6の四声体の密集配置です。</li>
       </ul>
 
       <h3>転回形の難しさ</h3>
@@ -1165,7 +1165,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>レベル1 – 長三和音（3種類）：</strong>基本形（<code>バス：1</code>）、第1転回形（<code>バス：3</code>）、第2転回形（<code>バス：5</code>）。</li>
         <li><strong>レベル2 – メジャーとマイナー（3種類）：</strong>明るいメジャーと温かいマイナーを混ぜて、三和音の3つの形すべて。</li>
         <li><strong>レベル3 – 七の和音（4種類）：</strong>4つの音のコード（<code>7</code>、<code>maj7</code>、<code>m7</code>）。第7音がバスになる第3転回形も出てきます（<code>バス：7</code>）。</li>
-        <li><strong>レベル4 – メジャー、マイナー、ディミニッシュ（3種類）：</strong>減三和音も加わります。オーグメントはあえて除いています。転回しても、別のオーグメントの基本形に聞こえるからです。</li>
+        <li><strong>レベル4 – メジャー、マイナー、ディミニッシュ（3種類）：</strong>減三和音も加わります。オーギュメントはあえて除いています。転回しても、別のオーギュメントの基本形に聞こえるからです。</li>
         <li><strong>レベル5 – 四声体の密集配置：</strong>バスと、1オクターブ以内の上3声。バス音は重ねられています。</li>
         <li><strong>レベル6 – 四声体の開離配置：</strong>上の3声が、合唱曲のように1オクターブより広く離れます。</li>
       </ul>

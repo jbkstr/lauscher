@@ -1700,7 +1700,7 @@ registerColocatedPhrases({
     no: "Beste resultat: {pct} %",
     el: "Καλύτερο: {pct} %",
     fi: "Paras: {pct} %",
-    ja: "最高：{pct} %"
+    ja: "最高：{pct}%"
   },
   "Charakterton (Modi)": {
     fr: "Note caractéristique (Modes)",
@@ -6487,7 +6487,7 @@ registerColocatedPhrases({
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
     fi: "Pentatoninen molli",
-    ja: "マイナーペンタトニック"
+    ja: "マイナー\u200Bペンタトニック"
   },
   "Dur-Pentatonik": {
     fr: "Pentatonique majeure",
@@ -6504,7 +6504,7 @@ registerColocatedPhrases({
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
     fi: "Pentatoninen duuri",
-    ja: "メジャーペンタトニック"
+    ja: "メジャー\u200Bペンタトニック"
   },
   "Moll-Blues": {
     fr: "Blues mineur",

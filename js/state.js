@@ -434,6 +434,10 @@ class AppState {
   }
 
   getModeSummaryText(includeCategory = true) {
+    return joinJapaneseText(this.buildModeSummaryText(includeCategory));
+  }
+
+  buildModeSummaryText(includeCategory) {
     const lvlWord = tr("Stufe", "Level");
     if (isCadenceEndingMode(this.settings.mode)) {
       const minorTag = isMinorCadenceEndingMode(this.settings.mode) ? ` • ${tr("Moll", "Minor")}` : "";
@@ -1770,7 +1774,7 @@ function getSolfegeLevelSummaryLabel(level = state?.settings?.solfegeDifficulty 
     15: `${minorWord} 7 (${tr("Tonartwechsel, 1 Oktave", "Changing Keys, 1 Octave")})`,
     16: `${minorWord} 8 (${tr("Tonartwechsel, mehrere Okt.", "Changing Keys, Multi-Oct.")})`
   };
-  return labels[lvl] || labels[3];
+  return joinJapaneseText(labels[lvl] || labels[3]);
 }
 
 function getWhiteNoteLabel(pc) {

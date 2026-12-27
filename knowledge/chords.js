@@ -409,7 +409,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       sv: "Överstigande treklang (C+ / Caug)",
       el: "Αυξημένη τρίφωνη (C+ / Caug)",
       fi: "Ylinouseva kolmisointu (C+ / Caug)",
-      ja: "オーグメントコード（C+ / Caug）"
+      ja: "オーギュメントコード（C+ / Caug）"
     }),
     notesC: text({
       "de": "C · E · Gis",
@@ -1930,7 +1930,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       sv: "Gåtfull, filmisk, spänd och noir-aktig. I de tre översta tonerna (Ess–G–B) gömmer sig en överstigande treklang!",
       el: "Μυστηριώδης, κινηματογραφική, τεταμένη, σαν φιλμ νουάρ. Στις τρεις πάνω νότες της (μι♭–σολ–σι) κρύβεται μια αυξημένη τρίφωνη!",
       fi: "Salaperäinen, elokuvallinen, jännittynyt ja film noir -henkinen. Kolmessa ylimmässä sävelessä (Es–G–H) piilee ylinouseva kolmisointu!",
-      ja: "神秘的で、映画的で、張りつめた、フィルム・ノワール風の響きです。上の3つの音（E♭–G–B）には、オーグメントコードが隠れています！"
+      ja: "神秘的で、映画的で、張りつめた、フィルム・ノワール風の響きです。上の3つの音（E♭–G–B）には、オーギュメントコードが隠れています！"
     }),
     usage: text({
       "de": "Der berühmte „James-Bond“- und Film-Noir-Schlussakkord sowie charakteristischer Klang chromatischer Moll-Linien („Stairway to Heaven“, „My Funny Valentine“).",

@@ -548,7 +548,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
       nextCard.setAttribute("role", "button");
       nextCard.setAttribute("tabindex", "0");
       const nextLbl = nextCard.querySelector(".bar-label");
-      if (nextLbl) nextLbl.textContent = tr("Gesucht", "Target");
+      if (nextLbl) nextLbl.textContent = tr("Gesucht", "Target", { ja: "今ここ" });
     }
 
     updateRhythmDictationPrompt(ex);

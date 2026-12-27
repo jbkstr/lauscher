@@ -2264,7 +2264,7 @@ function buildModesExercise(exType, level, levelCfg) {
     : (exType === "modes-cadence" ? "cadence" : "scale");
   const kindLabel = modeKind === "char"
     ? tr("Charakterton", "Color Tone")
-    : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop") : tr("Tonleiter", "Scale"));
+    : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ" }) : tr("Tonleiter", "Scale"));
 
   state.currentExercise = {
     type: exType,
@@ -3868,7 +3868,7 @@ function refreshExerciseLocalization(ex) {
     const modeKind = ex.modeKind || (ex.type === "modes-char" ? "char" : (ex.type === "modes-cadence" ? "cadence" : "scale"));
     const kindLabel = modeKind === "char"
       ? tr("Charakterton", "Color Tone")
-      : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop") : tr("Tonleiter", "Scale"));
+      : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ" }) : tr("Tonleiter", "Scale"));
     ex.levelLabel = getLocalizedModeLevelLabel(modeKind, ex.level);
     ex.keyName = `${tr("Grundton", "Root")} ${ex.rootLabel}`;
     Object.assign(ex.targetItem, def, { displayMain: def.roman });

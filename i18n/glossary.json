@@ -920,7 +920,7 @@
         "el": "Ουδέτερο",
         "da": "Neutral",
         "fi": "Neutraali",
-        "ja": "ニュートラル"
+        "ja": "原音"
       }
     },
     "ui.share_settings": {
@@ -1067,7 +1067,7 @@
         "el": "Αρχική νότα",
         "da": "Starttone",
         "fi": "Aloitussävel",
-        "ja": "開始音"
+        "ja": "最初の音"
       },
       "sharedWith": {
         "en": ["music.starting_note_interval"],
@@ -1078,6 +1078,7 @@
         "tr": ["music.starting_note_interval"],
         "ur": ["music.starting_note_interval"],
         "ar": ["music.starting_note_interval"],
+        "ja": ["music.starting_note_interval"],
         "el": ["music.starting_note_interval"]
       }
     },
@@ -2402,7 +2403,7 @@
         "ar": ["تسمية النغمات"],
         "el": ["ονομασία των φθόγγων"],
         "fi": ["sävelnimet", "sävelten nimet"],
-        "ja": ["五線譜", "譜表"]
+        "ja": ["五線譜", "譜表", "音名"]
       },
       "exceptions": {
         "de": "In den Einstellungen steht „Notensystem“ für die Schreibweise der Tonnamen, daher die abweichenden Übersetzungen dort."
@@ -3290,7 +3291,7 @@
         "ur": ["ڈومیننٹ سیونتھ"],
         "el": ["συγχορδία εβδόμης της δεσπόζουσας"],
         "fi": ["dominanttiseptimi"],
-        "ja": ["ドミナントセブンス"]
+        "ja": ["ドミナントセブンス", "セブンス"]
       }
     },
     "music.power_chord": {

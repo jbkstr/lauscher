@@ -158,7 +158,7 @@ function getLevelDisplayForMix(mode, level) {
       12: tr("Bis zur Oktave", "Up to the octave"),
       13: tr("Bis zur Oktave mit Tritonus", "Up to the octave with tritone")
     };
-    if (intMixLabels[intLvl]) return intMixLabels[intLvl];
+    if (intMixLabels[intLvl]) return joinJapaneseText(intMixLabels[intLvl]);
   }
   return tf("Stufe {lvl}", "Level {lvl}", { lvl: level });
 }

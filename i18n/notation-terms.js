@@ -3559,7 +3559,7 @@ const NOTATION_TERMS_I18N = {
       sv: "con = med, senza = utan.",
       el: "con = με, senza = χωρίς.",
       fi: "con = kanssa, senza = ilman.",
-      ja: "con＝～を付けて、senza＝～なしで。"
+      ja: "con＝〜を付けて、senza＝〜なしで。"
     }
   },
   "tutti-solo": {

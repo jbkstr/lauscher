@@ -856,7 +856,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     sv: "Med <strong>panorering</strong> placerar vi instrument steglöst från längst till vänster (<code>V 100%</code>) via mitten (<code>C 0%</code>) till längst till höger (<code>H 100%</code>). Lyssna i hörlurar eller stereohögtalare:",
     el: "Με το <strong>πανόραμα</strong> τοποθετούμε τα όργανα από τέρμα αριστερά (<code>L 100%</code>) μέσω του κέντρου (<code>C 0%</code>) ως τέρμα δεξιά (<code>R 100%</code>). Άκου με ακουστικά ή στερεοφωνικά ηχεία για να νιώσεις το άπλωμα:",
     fi: "<strong>Panoroinnilla</strong> soittimet sijoitetaan mihin tahansa äärivasemmalta (<code>V 100 %</code>) keskeltä (<code>K 0 %</code>) äärioikealle (<code>O 100 %</code>). Kuuntele kuulokkeilla tai stereokaiuttimilla, niin kuulet levityksen:",
-    ja: "<strong>パンニング</strong>では、楽器を左端（<code>L 100 %</code>）から中央（<code>C 0 %</code>）、右端（<code>R 100 %</code>）まで、自由な位置に置けます。ヘッドホンかステレオスピーカーで、広がりを聴いてみましょう："
+    ja: "<strong>パンニング</strong>では、楽器を左端（<code>L 100%</code>）から中央（<code>C 0%</code>）、右端（<code>R 100%</code>）まで、自由な位置に置けます。ヘッドホンかステレオスピーカーで、広がりを聴いてみましょう："
   }),
   sec3LeftTitle: text({
     "de": "Was in die Mitte (Center) gehört",

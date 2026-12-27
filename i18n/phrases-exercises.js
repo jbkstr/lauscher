@@ -5620,7 +5620,7 @@ registerColocatedPhrases({
     no: "Kadens",
     el: "Πτώση",
     fi: "Kadenssi",
-    ja: "コードループ"
+    ja: "カデンツ"
   },
   "Kadenz (Takt 1–4)": {
     fr: "Cadence (Mesures 1–4)",
@@ -20709,7 +20709,7 @@ registerColocatedPhrases({
     uk: "Помічай напругу: гострі чи напружені акорди зазвичай зменшені або збільшені.", ur: "تناؤ پر دھیان دیں: تیز یا کھنچاؤ والے کورڈ اکثر ڈمنشڈ یا آگمینٹڈ ہوتے ہیں۔", tr: "Gerilime dikkat et: keskin veya gergin akorlar genelde eksik ya da artık olur.", ar: "انتبه للتوتر: التآلفات الحادة أو المشدودة غالبًا ما تكون ناقصة أو زائدة.",
     nl: "Let op spanning: schurende of scherpe akkoorden zijn meestal verminderd of overmatig.", sv: "Hör spänningen: vassa eller spända ackord är oftast förminskade eller överstigande.",
     da: "Se efter spænding: skurrende eller skarpe akkorder er som regel formindskede eller forstørrede.",
-    no: "Se etter spenning: gnissende eller skarpe akkorder er som regel forminskede eller forstørrede.", el: "Βρες την ένταση: οι αιχμηρές ή τεταμένες συγχορδίες είναι συνήθως ελαττωμένες ή αυξημένες.", fi: "Huomaa jännite: terävät tai kireät soinnut ovat yleensä vähennettyjä tai ylinousevia.", ja: "緊張を聴き取りましょう。鋭い響きや張りつめたコードは、たいていディミニッシュかオーグメントです。"
+    no: "Se etter spenning: gnissende eller skarpe akkorder er som regel forminskede eller forstørrede.", el: "Βρες την ένταση: οι αιχμηρές ή τεταμένες συγχορδίες είναι συνήθως ελαττωμένες ή αυξημένες.", fi: "Huomaa jännite: terävät tai kireät soinnut ovat yleensä vähennettyjä tai ylinousevia.", ja: "緊張を聴き取りましょう。鋭い響きや張りつめたコードは、たいていディミニッシュかオーギュメントです。"
   },
   "Hör genau auf den tiefsten Ton – ruht der Akkord unten oder schwebt er?": {
     fr: "Écoute bien la note la plus grave – l’accord est-il posé ou flottant ?", es: "Escucha la nota más grave: ¿el acorde reposa firme o flota?", it: "Ascolta bene il basso: l’accordo appoggia saldo o resta sospeso?", pl: "Wsłuchaj się w najniższy dźwięk – akord stoi pewnie czy unosi się?",
@@ -22228,7 +22228,7 @@ registerColocatedPhrases({
     uk: "Замість окремих нот ти чуєш рух: мелодія піднімається, тримається на місці чи опускається?", ur: "الگ الگ سُروں کے بجائے ایک چھوٹی سی حرکت سنیں: کیا دھن اوپر جا رہی ہے، وہیں رکی ہے یا نیچے آ رہی ہے؟", tr: "Tek tek ayrı notalar yerine küçük bir hareket duyarsın: melodi yükseliyor mu, sabit mi kalıyor, yoksa iniyor mu?", ar: "بدلًا من نغمات معزولة، اسمع حركة صغيرة: هل يصعد اللحن أم يثبت أم يعود للهبوط؟",
     nl: "In plaats van losse tonen hoor je een kleine beweging: gaat de melodie omhoog, blijft ze liggen of daalt ze weer?", sv: "Hör en liten kurva i stället för enskilda toner: stiger melodin, står den still eller faller den tillbaka?",
     da: "I stedet for enkeltstående toner hører du en lille bevægelse: Går melodien op, bliver den liggende eller falder den ned igen?",
-    no: "I stedet for enkeltstående toner hører du en liten bevegelse: Går melodien opp, blir den liggende eller faller den ned igjen?", el: "Αντί για μεμονωμένες νότες, άκου ένα μικρό σχήμα: η μελωδία ανεβαίνει, μένει στην ίδια νότα ή ξαναπέφτει;", fi: "Älä kuuntele yksittäisiä säveliä vaan pientä kaarta: nouseeko melodia, pysyykö se paikallaan vai laskeeko se takaisin?", ja: "音をばらばらに聴くのではなく、小さな形として聴きましょう。上がりますか、とどまりますか、それとも下がりますか？"
+    no: "I stedet for enkeltstående toner hører du en liten bevegelse: Går melodien opp, blir den liggende eller faller den ned igjen?", el: "Αντί για μεμονωμένες νότες, άκου ένα μικρό σχήμα: η μελωδία ανεβαίνει, μένει στην ίδια νότα ή ξαναπέφτει;", fi: "Älä kuuntele yksittäisiä säveliä vaan pientä kaarta: nouseeko melodia, pysyykö se paikallaan vai laskeeko se takaisin?", ja: "音をばらばらに聴くのではなく、小さな形として聴きましょう。上がりますか、同じ高さのままですか、それとも下がりますか？"
   },
   "Summe die kurze Melodie einmal im Kopf nach – dann finden deine Finger die Tasten viel leichter!": {
     fr: "Fredonne la courte mélodie une fois dans ta tête – tes doigts trouveront les touches bien plus vite !", es: "Tararea la breve melodía una vez en tu cabeza: ¡tus dedos encontrarán las teclas mucho más fácil!", it: "Canticchia mentalmente la breve melodia: le tue dita troveranno i tasti molto più facilmente!", pl: "Zanuć tę krótką melodię w myślach – wtedy palce znacznie łatwiej znajdą klawisze!",
@@ -40411,7 +40411,7 @@ registerColocatedPhrases({
     no: "Tonikamotklang",
     el: "Επιδεσπόζ.",
     fi: "Submediantti",
-    ja: "VIの和音"
+    ja: "下中和音"
   },
   "Neapolitaner": {
     fr: "Napolitaine",
@@ -40564,7 +40564,7 @@ registerColocatedPhrases({
     no: "Ikke bestått ennå · Mål: {n} %",
     el: "Όχι ακόμη επιτυχία · Στόχος: {n} %",
     fi: "Ei vielä läpäisty · Tavoite: {n} %",
-    ja: "まだ合格していません · 目標：{n} %"
+    ja: "まだ合格していません · 目標：{n}%"
   },
   "Gelöst": {
     fr: "Résolues",
@@ -40768,7 +40768,7 @@ registerColocatedPhrases({
     no: "Slik teller fremgangen: En øvelse får haken sin etter minst {solved} oppgaver på {days} ulike dager, når minst {first} av de siste {window} var riktige på første forsøk. Blir det senere færre enn {keep} av {window}, forsvinner haken igjen. Prøver teller fra {pass} %, artikler etter første lesning.",
     el: "Έτσι μετράει η πρόοδος: μια άσκηση παίρνει το τικ μετά από τουλάχιστον {solved} λυμένες ερωτήσεις σε {days} διαφορετικές μέρες, με τουλάχιστον {first} από τις τελευταίες {window} σωστές με την πρώτη. Αν αργότερα πέσουν κάτω από {keep} στις {window}, το τικ φεύγει πάλι. Οι εξετάσεις μετρούν από {pass} %, τα άρθρα όταν τα έχεις διαβάσει.",
     fi: "Näin edistyminen lasketaan: harjoitus saa merkin, kun olet ratkaissut vähintään {solved} tehtävää {days} eri päivänä ja viimeisistä {window} tehtävästä vähintään {first} meni heti oikein. Jos tulos laskee myöhemmin alle {keep}/{window}, merkki poistuu taas. Kokeet lasketaan mukaan {pass} %:n tuloksesta alkaen, artikkelit, kun olet lukenut ne.",
-    ja: "進み具合の数え方：チェックが付くのは、{days}日以上にわたって{solved}問以上に取り組み、直近{window}問のうち{first}問以上が一発正解のときです。そのあと{window}問中{keep}問を下回ると、チェックはいったん外れます。テストは{pass} %以上で合格、解説の記事は読み終えると完了になります。"
+    ja: "進み具合の数え方：チェックが付くのは、{days}日以上にわたって{solved}問以上に取り組み、直近{window}問のうち{first}問以上が一発正解のときです。そのあと{window}問中{keep}問を下回ると、チェックはいったん外れます。テストは{pass}%以上で合格、解説の記事は読み終えると完了になります。"
   },
   "1 Stufe": {
     fr: "1 niveau",
@@ -46820,7 +46820,7 @@ registerColocatedPhrases({
     sv: "Torr (0 %)",
     el: "Στεγνός (0 %)",
     fi: "Kuiva (0 %)",
-    ja: "ドライ（0 %）"
+    ja: "ドライ（0%）"
   },
   "3 Instrumente staffeln": {
     fr: "Placer 3 instruments en profondeur",

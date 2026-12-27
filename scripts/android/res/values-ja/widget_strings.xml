@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">練習を続ける</string>
+    <string name="lauscher_widget_continue_desc">前回の練習、または次のステップへすぐに進めます。</string>
+    <string name="lauscher_widget_continue_kicker_default">続きから</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">練習を続ける</string>
+
+    <string name="lauscher_widget_daily_round_label">今日の練習</string>
+    <string name="lauscher_widget_daily_round_desc">ウォームアップ、仕上げ、新しい課題を順番に進める今日の練習を始めます。</string>
+    <string name="lauscher_widget_daily_round_sub_default">ウォームアップ、仕上げ、新しい課題</string>
+
+    <string name="lauscher_widget_path_label">学習コースの続き</string>
+    <string name="lauscher_widget_path_desc">進行中の学習コースと進み具合を表示し、続きをすぐに開けます。</string>
+    <string name="lauscher_widget_path_title_default">学習コースを選ぶ</string>
+    <string name="lauscher_widget_path_sub_default">目標まで、一歩ずつ進めるコースです。</string>
+
+    <string name="lauscher_widget_home_label">ホーム（まとめ）</string>
+    <string name="lauscher_widget_home_desc">練習の続き、学習コース、今日の練習、苦手な組み合わせを1枚のカードにまとめます。</string>
+    <string name="lauscher_widget_tricky_context_default">今、苦手なもの</string>
+    <string name="lauscher_widget_tricky_action_default">聴き比べる</string>
+
+    <string name="lauscher_widget_overview_label">練習の記録</string>
+    <string name="lauscher_widget_overview_desc">週の目標と最近の練習日が一目でわかります。</string>
+    <string name="lauscher_widget_overview_title_default">練習の記録</string>
+    <string name="lauscher_widget_overview_sub_default">タップすると、Lauscherで記録を開きます。</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">外観</string>
+    <string name="lauscher_widget_look_hint">ライト、ダーク、または端末の設定に合わせる</string>
+    <string name="lauscher_widget_look_system">端末に合わせる</string>
+    <string name="lauscher_widget_look_light">ライト</string>
+    <string name="lauscher_widget_look_dark">ダーク</string>
+    <string name="lauscher_widget_look_opacity">不透明度</string>
+    <string name="lauscher_widget_look_save">保存</string>
+    <string name="lauscher_widget_look_cancel">キャンセル</string>
+</resources>

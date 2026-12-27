@@ -3422,7 +3422,7 @@ registerColocatedStatic({
     no: "Nashville-tallsystemet",
     el: "Nashville Number System",
     fi: "Nashvillen numerojärjestelmä",
-    ja: "ナッシュビル・ナンバー・システム"
+    ja: "ナッシュビル・ナンバー"
   },
   "tools.nashvilleSub": {
     de: "Tonarten-Diagramm & 12-Tonarten-Matrix",
@@ -11079,7 +11079,7 @@ registerColocatedStatic({
     no: "Konsertsal",
     el: "Αίθουσα συναυλιών",
     fi: "Konserttisali",
-    ja: "コンサートホール"
+    ja: "コンサート\u200Bホール"
   },
   "settings.themeMidnight": {
     de: "Mitternachts-Jazz",
@@ -11117,7 +11117,7 @@ registerColocatedStatic({
     no: "Analog-studio",
     el: "Αναλογικό στούντιο",
     fi: "Analogistudio",
-    ja: "アナログスタジオ"
+    ja: "アナログ\u200Bスタジオ"
   },
   "settings.themeCosmos": {
     de: "Klangkosmos",

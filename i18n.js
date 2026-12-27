@@ -356,6 +356,17 @@ function applyFrenchTypography(text) {
 }
 
 /**
+ * Japanisch: zusammengesetzte Texte wie „レベル 1 (入門)“ ohne Wortabstände und mit breiten Klammern schreiben.
+ * Lateinische Klammerinhalte wie „(C–E)“ bleiben, andere Sprachen kommen unverändert zurück.
+ */
+function joinJapaneseText(text) {
+  if (typeof text !== "string" || getAppLanguage() !== "ja") return text;
+  return text
+    .replace(/ ?\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, "（$1）")
+    .replace(/([\u3040-\u30ff\u4e00-\u9fff]) (?=\d)/g, "$1");
+}
+
+/**
  * Wendet applyFrenchTypography auf alle Texte eines Objekts/Arrays an (Ergebnis wird je Objekt gemerkt).
  * Funktionen in Objekten (z. B. `render: () => \`…\`` der Artikel) werden so umhüllt, dass ihr Ergebnis
  * ebenfalls angepasst wird.

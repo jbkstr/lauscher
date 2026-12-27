@@ -2154,7 +2154,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
 
       const lbl = document.createElement("span");
       lbl.className = "bar-label";
-      lbl.textContent = slot.solved ? `✓ ${slot.cell.short}` : (isCurrentTarget ? tr("Gesucht", "Target") : tr("Offen", "Pending"));
+      lbl.textContent = slot.solved ? `✓ ${slot.cell.short}` : (isCurrentTarget ? tr("Gesucht", "Target", { ja: "今ここ" }) : tr("Offen", "Pending", { ja: "これから" }));
 
       card.appendChild(tag);
       card.appendChild(mainText);
@@ -2286,7 +2286,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
         ? (ex.isSolved ? "✓" : "")
         : (isTarget
         ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : isCadence
-            ? tr("Gesucht", "Target")
+            ? tr("Gesucht", "Target", { ja: "出題" })
             : ((isChordQualityMode(ex.type) || ex.type === "chord-type-inversion")
                 ? tr("Akkord ?", "Chord ?")
                 : (ex.type === "chord-inversions"
@@ -2294,7 +2294,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
                     : (isRhythmMeter
                         ? tr("Taktart ?", "Meter ?")
                         : (isRhythmGroove
-                            ? tr("Gesucht", "Target")
+                            ? tr("Gesucht", "Target", { ja: "出題" })
                             : (isProdTone
                                 ? tr("Frequenz ?", "Freq ?")
                                 : (isProdEqNoise

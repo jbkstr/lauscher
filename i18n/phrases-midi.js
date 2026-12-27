@@ -1311,7 +1311,7 @@ registerColocatedPhrases({
     no: "Dur, moll, forminsket &amp; forstørret i alle 12 tonearter",
     el: "Μείζονα, ελάσσονα, ελαττωμένη και αυξημένη και στις 12 τονικότητες",
     fi: "Duuri, molli, vähennetty ja ylinouseva kaikissa 12 sävellajissa",
-    ja: "メジャー、マイナー、ディミニッシュ、オーグメントを12の調すべてで"
+    ja: "メジャー、マイナー、ディミニッシュ、オーギュメントを12の調すべてで"
   },
   "Stufe 3: Umkehrungen": {
     fr: "Niveau 3 : Renversements",
@@ -1628,7 +1628,7 @@ registerColocatedPhrases({
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
     fi: "Pentatoninen duuri",
-    ja: "メジャーペンタトニック"
+    ja: "メジャー\u200Bペンタトニック"
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -1645,7 +1645,7 @@ registerColocatedPhrases({
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
     fi: "Pentatoninen molli",
-    ja: "マイナーペンタトニック"
+    ja: "マイナー\u200Bペンタトニック"
   },
   "Basston": {
     fr: "Note de basse",
@@ -2376,7 +2376,7 @@ registerColocatedPhrases({
     nl: "Speel majeur, mineur, verminderd & overmatig in alle toonsoorten",
     el: "Παίξε μείζονα, ελάσσονα, ελαττωμένη και αυξημένη σε όλες τις τονικότητες",
     fi: "Soita duuri-, molli-, vähennettyjä ja ylinousevia kolmisointuja kaikissa sävellajeissa",
-    ja: "メジャー、マイナー、ディミニッシュ、オーグメントを、すべての調で弾く"
+    ja: "メジャー、マイナー、ディミニッシュ、オーギュメントを、すべての調で弾く"
   },
   "Akkorde greifen • Umkehrungen": {
     fr: "Jouer les accords • Renversements",
@@ -3277,6 +3277,6 @@ registerColocatedPhrases({
     nl: "Overmatig",
     el: "Αυξημένη",
     fi: "Ylinouseva",
-    ja: "オーグメント"
+    ja: "オーギュメント"
   }
 });

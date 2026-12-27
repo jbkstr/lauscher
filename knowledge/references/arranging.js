@@ -2455,7 +2455,7 @@ registerRenderers("arranging", {
       </div>
       <h4>メロディを1音も変えずに、感情の意味を変える</h4>
       <p>
-        とくに表情豊かな手法が<strong>リハーモナイズ</strong>です。メロディは100 %そのままで、下のコードだけを替えます。たとえば、素朴な<code>Cメジャー（I）</code>を、温かい<code>Fmaj7（IVmaj7）</code>、ほろ苦い<code>Fm6（iv6）</code>、豊かな<code>Am9（vi9）</code>に替えます。
+        とくに表情豊かな手法が<strong>リハーモナイズ</strong>です。メロディは100%そのままで、下のコードだけを替えます。たとえば、素朴な<code>Cメジャー（I）</code>を、温かい<code>Fmaj7（IVmaj7）</code>、ほろ苦い<code>Fm6（iv6）</code>、豊かな<code>Am9（vi9）</code>に替えます。
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ メロディ（E–D–C）と素朴な三和音（I–V–I）</button>

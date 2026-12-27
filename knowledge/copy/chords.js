@@ -2163,7 +2163,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       sv: "<strong>2. Kontrollera kvinten:</strong> Är ramen stabil (ren kvint), hopklämd (♭5 → dim / halvförminskat) eller drömskt uttänjd (♯5 → överstigande)?",
       el: "<strong>2. Έλεγξε την πέμπτη:</strong> Το πλαίσιο είναι γερό (καθαρή πέμπτη), στενεμένο (♭5 → ελαττωμένη / ημιελαττωμένη) ή τεντωμένο και ονειρικό (♯5 → αυξημένη);",
       fi: "<strong>2. Tarkista kvintti:</strong> Onko kehys tukeva (puhdas kvintti), kokoon puristunut (♭5 → dim / puolivähennetty) vai venytetty ja unenomainen (♯5 → ylinouseva)?",
-      ja: "<strong>2. 5度を確かめる：</strong>枠組みはしっかりしていますか（完全5度）、内側に縮んでいますか（♭5 → dim／ハーフディミニッシュ）、それとも広がって夢のようですか（♯5 → オーグメント）？"
+      ja: "<strong>2. 5度を確かめる：</strong>枠組みはしっかりしていますか（完全5度）、内側に縮んでいますか（♭5 → dim／ハーフディミニッシュ）、それとも広がって夢のようですか（♯5 → オーギュメント）？"
     }),
     text({
       "de": "<strong>3. Die Septime heraushören:</strong> Schwebt ein edler Glanz oben mit (<code>maj7</code>), drängt es stark vorwärts (<code>7</code>), oder klingt es weich-rund (<code>m7</code>)?",

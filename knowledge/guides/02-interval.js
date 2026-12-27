@@ -966,7 +966,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>主音パッドの上の音程（ストリングス ➔ ピアノ）</h5>
-          <p>温かい<strong>ストリングスのパッド</strong>が、主音を鳴らし続けます。少しあとに、その上で<strong>ピアノ</strong>が問題の音を弾きます。<strong>主音パッド</strong>（標準50 %）と<strong>音程</strong>の音量は、いつでも別々に調整できます。</p>
+          <p>温かい<strong>ストリングスのパッド</strong>が、主音を鳴らし続けます。少しあとに、その上で<strong>ピアノ</strong>が問題の音を弾きます。<strong>主音パッド</strong>（標準50%）と<strong>音程</strong>の音量は、いつでも別々に調整できます。</p>
         </div>
       </div>
 

@@ -1620,7 +1620,7 @@ registerColocatedTables({
       sv: "Timing och i blindo",
       el: "Συγχρονισμός και χτύπημα στα τυφλά",
       fi: "Ajoitus ja sokkolento",
-      ja: "タイミングとブラインドタップ"
+      ja: "タイミングと\u200Bブラインドタップ"
     }
   },
   keyNames: {
@@ -2910,7 +2910,7 @@ registerColocatedTables({
       sv: { label: "Tritonus", short: "Tritonus" },
       el: { label: "Τρίτονο", short: "Τρίτονο" },
       fi: { label: "Tritonus", short: "Tritonus" },
-      ja: { label: "トライトーン", short: "トライトーン" }
+      ja: { label: "トライトーン", short: "トライ\u200Bトーン" }
     },
     "P5": {
       en: { label: "Perfect 5th", short: "Perf. 5th" },
@@ -3164,7 +3164,7 @@ registerColocatedTables({
       sv: { symbol: "dim", label: "Förminskad treklang (1–♭3–♭5)", short: "Förminskat" },
       el: { symbol: "dim", label: "Ελαττωμένη τρίφωνη (1–♭3–♭5)", short: "Ελαττωμένη" },
       fi: { symbol: "dim", label: "Vähennetty kolmisointu (1–♭3–♭5)", short: "Vähenn." },
-      ja: { symbol: "dim", label: "減三和音（1–♭3–♭5）", short: "ディミニッシュ" }
+      ja: { symbol: "dim", label: "減三和音（1–♭3–♭5）", short: "減三和音" }
     },
     "aug": {
       en: { symbol: "aug", label: "Augmented Triad (1–3–♯5)", short: "Augmented" },
@@ -3182,7 +3182,7 @@ registerColocatedTables({
       sv: { symbol: "aug", label: "Överstigande treklang (1–3–♯5)", short: "Överstigande" },
       el: { symbol: "aug", label: "Αυξημένη τρίφωνη (1–3–♯5)", short: "Αυξημένη" },
       fi: { symbol: "aug", label: "Ylinouseva kolmisointu (1–3–♯5)", short: "Ylinous." },
-      ja: { symbol: "aug", label: "増三和音（1–3–♯5）", short: "オーギュメント" }
+      ja: { symbol: "aug", label: "増三和音（1–3–♯5）", short: "増三和音" }
     },
     "sus4": {
       en: { symbol: "sus4", label: "Suspended 4th (1–4–5)", short: "Sus 4" },
@@ -3290,7 +3290,7 @@ registerColocatedTables({
       sv: { symbol: "°7", label: "Förminskat septimackord (1–♭3–♭5–♭♭7)", short: "Förm. 7" },
       el: { symbol: "°7", label: "Ελαττωμένη με εβδόμη (1–♭3–♭5–♭♭7)", short: "Dim7" },
       fi: { symbol: "°7", label: "Vähennetty septimisointu (1–♭3–♭5–♭♭7)", short: "Dim 7" },
-      ja: { symbol: "°7", label: "減七の和音（1–♭3–♭5–♭♭7）", short: "ディミニッシュ7" }
+      ja: { symbol: "°7", label: "減七の和音（1–♭3–♭5–♭♭7）", short: "減七" }
     },
     "mMaj7": {
       en: { symbol: "m(maj7)", label: "Minor Major 7th (1–♭3–5–7)", short: "Min-Maj7" },
@@ -3308,7 +3308,7 @@ registerColocatedTables({
       sv: { symbol: "m(maj7)", label: "Moll med stor septima (1–♭3–5–7)", short: "Moll-maj7" },
       el: { symbol: "m(maj7)", label: "Ελάσσονα με μεγάλη εβδόμη (1–♭3–5–7)", short: "m(maj7)" },
       fi: { symbol: "m(maj7)", label: "Molli ja suuri septimi (1–♭3–5–7)", short: "Molli M7" },
-      ja: { symbol: "m(maj7)", label: "マイナーメジャーセブンス（1–♭3–5–7）", short: "マイナーメジャー7" }
+      ja: { symbol: "m(maj7)", label: "マイナーメジャーセブンス（1–♭3–5–7）", short: "マイナーM7" }
     },
     "maj9": {
       en: { symbol: "maj9", label: "Major 9th (1–3–5–7–9)", short: "Major 9" },
@@ -4132,7 +4132,7 @@ registerColocatedTables({
       sv: { roman: "Marsch", short: "Accent på 1 och 3", label: "Marsch (virvel på 1 och 3)" },
       el: { roman: "Εμβατήριο", short: "Τονισμός 1 και 3", label: "Εμβατήριο (snare στο 1 και 3)" },
       fi: { roman: "Marssi", short: "Paino 1 ja 3", label: "Marssi (virveli iskuilla 1 ja 3)" },
-      ja: { roman: "マーチ", short: "1・3拍目アクセント", label: "マーチ（スネアが1・3拍目）" }
+      ja: { roman: "マーチ", short: "1・3拍目", label: "マーチ（スネアが1・3拍目）" }
     },
     "backbeat": {
       en: { roman: "Backbeat", short: "Pop/Rock 2 & 4", label: "Backbeat (Snare on 2 & 4)" },
@@ -4150,7 +4150,7 @@ registerColocatedTables({
       sv: { roman: "Backbeat", short: "Pop/rock 2 och 4", label: "Backbeat (virvel på 2 och 4)" },
       el: { roman: "Backbeat", short: "Pop/rock 2 και 4", label: "Backbeat (snare στο 2 και 4)" },
       fi: { roman: "Backbeat", short: "Pop/rock 2 ja 4", label: "Backbeat (virveli iskuilla 2 ja 4)" },
-      ja: { roman: "バックビート", short: "ポップ・ロック 2・4", label: "バックビート（スネアが2・4拍目）" }
+      ja: { roman: "バックビート", short: "2・4拍目", label: "バックビート（スネアが2・4拍目）" }
     },
     "syncopation": {
       en: { roman: "Syncop.", short: "Upbeat “and”", label: "Syncopated Groove (Offbeats)" },
@@ -4710,7 +4710,7 @@ registerColocatedTables({
       sv: { roman: "Jonisk", short: "Dur (1 2 3 4 5 6 7)", label: "Jonisk (durskala)" },
       el: { roman: "Ιωνικός", short: "Μείζονα (1 2 3 4 5 6 7)", label: "Ιωνικός (μείζονα κλίμακα)" },
       fi: { roman: "Jooninen", short: "Duuri (1–7)", label: "Jooninen (duuriasteikko)" },
-      ja: { roman: "イオニア", short: "メジャー（1 2 3 4 5 6 7）", label: "イオニア（長音階）" }
+      ja: { roman: "イオニア", short: "メジャー", label: "イオニア（長音階）" }
     },
     "dorian": {
       en: { roman: "Dorian", short: "Minor w/ ♮6", label: "Dorian (1 2 ♭3 4 5 6 ♭7)" },

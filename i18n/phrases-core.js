@@ -1609,7 +1609,7 @@ registerColocatedPhrases({
     no: "Dur",
     el: "Μείζονα",
     fi: "Duuri",
-    ja: "メジャー"
+    ja: "長調"
   },
   "Dur & Hell": {
     fr: "Majeurs & Lumineux",
@@ -4693,7 +4693,7 @@ registerColocatedPhrases({
     no: "Klapp rytme etter gehør (tap-pad)",
     el: "Χτύπημα ρυθμού (επιφάνεια αφής)",
     fi: "Rytmin taputus (taputusalusta)",
-    ja: "リズムのまね打ち（タップパッド）"
+    ja: "リズムのまね打ち"
   },
   "Rhythmus-Diktat (4 Zählzeiten)": {
     fr: "Dictée rythmique (4 temps)",
@@ -15429,7 +15429,7 @@ registerColocatedPhrases({
     no: "bestått fra {n} %",
     el: "επιτυχία από {n} %",
     fi: "läpäisty tuloksella {n} % tai enemmän",
-    ja: "{n} %以上で合格"
+    ja: "{n}%以上で合格"
   },
   "Wissen · einmal lesen": {
     fr: "Connaissances · à lire une fois",
@@ -15728,7 +15728,7 @@ registerColocatedPhrases({
     no: "Beste {n} %",
     el: "Καλύτερο {n} %",
     fi: "Paras {n} %",
-    ja: "最高{n} %"
+    ja: "最高{n}%"
   },
   "Etappe {n} · {title}": {
     fr: "Étape {n} · {title}",
@@ -21440,7 +21440,7 @@ registerColocatedPhrases({
     no: "Metning {s} %, lysstyrke {v} %",
     el: "Κορεσμός {s}\u00a0%, φωτεινότητα {v}\u00a0%",
     fi: "Värikylläisyys {s} %, kirkkaus {v} %",
-    ja: "彩度{s} %、明度{v} %"
+    ja: "彩度{s}%、明度{v}%"
   },
   "Einschalten ging nicht: Auf diesem Gerät lässt sich gerade nichts speichern.": {
     fr: "Activation impossible : rien ne peut être enregistré sur cet appareil pour le moment.",

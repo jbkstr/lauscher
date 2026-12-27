@@ -1126,7 +1126,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat ditt första kategoriprov med minst 80 %.",
       el: "Πέρασες την πρώτη σου εξέταση κατηγορίας με τουλάχιστον 80 %.",
       fi: "Läpäisit ensimmäisen kategoriakokeesi vähintään tuloksella 80 %.",
-      ja: "分野別テストに80 %以上ではじめて合格しました。"
+      ja: "分野別テストに80%以上ではじめて合格しました。"
     }
   },
   "exam-allrounder": {
@@ -1152,7 +1152,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat prov i 3 olika kategorier (≥ 80 %).",
       el: "Πέρασες εξετάσεις σε 3 διαφορετικές κατηγορίες (≥ 80 %).",
       fi: "Kokeita läpäisty 3 eri kategoriassa (≥ 80 %).",
-      ja: "3つのカテゴリーでテストに合格しました（80 %以上）。"
+      ja: "3つのカテゴリーでテストに合格しました（80%以上）。"
     }
   },
   "exam-perfect": {
@@ -1178,7 +1178,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har gjort ett kategoriprov med hela 100 %.",
       el: "Ολοκλήρωσες μια εξέταση κατηγορίας με αλάνθαστο 100 %.",
       fi: "Kategoriakoe virheettä tuloksella 100 %.",
-      ja: "分野別テストで満点の100 %を取りました。"
+      ja: "分野別テストで満点の100%を取りました。"
     }
   },
   "exam-notation-pro": {
@@ -1204,7 +1204,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat notationsprovet ”Symboler, begrepp och förlopp” (≥ 80 %).",
       el: "Πέρασες την εξέταση σημειογραφίας «Σύμβολα, όροι και πορεία» (≥ 80 %).",
       fi: "Läpäisit nuottikokeen ”Merkit, termit ja kertaukset” (≥ 80 %).",
-      ja: "楽譜のテスト「記号・標語・進み方」に合格しました（80 %以上）。"
+      ja: "楽譜のテスト「記号・標語・進み方」に合格しました（80%以上）。"
     }
   },
   "exam-five-total": {
@@ -1230,7 +1230,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat 5 olika prov (≥ 80 %).",
       el: "Πέρασες 5 διαφορετικές εξετάσεις (≥ 80 %).",
       fi: "5 eri koetta läpäisty (≥ 80 %).",
-      ja: "5つのテストに合格しました（80 %以上）。"
+      ja: "5つのテストに合格しました（80%以上）。"
     }
   },
   "exam-strict-pass": {
@@ -1282,7 +1282,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat prov i 6 olika kategorier (≥ 80 %).",
       el: "Πέρασες εξετάσεις σε 6 διαφορετικές κατηγορίες (≥ 80 %).",
       fi: "Kokeita läpäisty 6 eri kategoriassa (≥ 80 %).",
-      ja: "6つのカテゴリーでテストに合格しました（80 %以上）。"
+      ja: "6つのカテゴリーでテストに合格しました（80%以上）。"
     }
   },
   "exam-complete-all": {
@@ -1308,7 +1308,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Du har klarat minst ett prov i alla 9 kategorier (≥ 80 %).",
       el: "Πέρασες τουλάχιστον μία εξέταση και στις 9 κατηγορίες (≥ 80 %).",
       fi: "Vähintään yksi koe läpäisty kaikissa 9 kategoriassa (≥ 80 %).",
-      ja: "9つのカテゴリーすべてで、少なくとも1つのテストに合格しました（80 %以上）。"
+      ja: "9つのカテゴリーすべてで、少なくとも1つのテストに合格しました（80%以上）。"
     }
   },
 

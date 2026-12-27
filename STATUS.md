@@ -18,12 +18,16 @@
 
 ## Gerade in Arbeit
 
+**Japanisch** (Claude 2, Zweig `claude/project-thread-159661`)
+- Fertig: alle App- und Wissenstexte, Glossar, Schrift Lauscher Sans JP, Silben mit ラ als Moll-Grundton, Android-Widget-Texte, Umbruchregeln.
+- Offen: Übungsansichten und Bedienhilfen auf Japanisch messen, danach Pull Request.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
-- [ ] Dänisch und Finnisch: Sync, danach Sprachwahl und Widgets auf iPhone und Android ansehen.
+- [ ] Dänisch, Finnisch und Japanisch: Sync, danach Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
@@ -48,7 +52,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Übersetzungen**
 
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
-- [ ] Japanisch: Sprachprofil und Begriffe als Entwurf im Glossar anlegen und abstimmen
+- [ ] Japanisch: Durchsicht durch jemanden mit Japanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
