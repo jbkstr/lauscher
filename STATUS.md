@@ -20,6 +20,8 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
+- Codex · `codex/danish-localization` · Dänisch: Sprachprofil und 128 Begriffe abgestimmt. Offen sind App, Wissen, Sprachpakete und Tests.
+
 ## Offen am Mac
 
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
