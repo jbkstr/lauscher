@@ -10,15 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136) |
+| 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136), [137](https://github.com/jbkstr/lauscher/pull/137) |
 | 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
 | 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
 | 27.12.2026 | Codex | „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Flöte und Klavier, Melodiegrafik, Mitsingen und Hörtest in allen 14 Sprachen | [133](https://github.com/jbkstr/lauscher/pull/133) |
 | 27.12.2026 | Gemini | Fünf Android-Homescreen-Widgets im Lauscher-Design (*Startseite-Kombi*, *Übe-Übersicht*, *Weiterüben*, *Tagesrunde*, *Weiter im Lernpfad*) mit Theme- & 14-Sprachen-Anbindung, Datumswechsel ohne App-Start, Sitzungsschutz und `sync-android.sh`-Integration | [132](https://github.com/jbkstr/lauscher/pull/132) |
 
 ## Gerade in Arbeit
-
-- **Widget-Einstellungen: Bezeichnungen sichtbar** (Account 1, Zweig `claude/project-thread-smpvwn`): „System“, „Hell“ und „Dunkel“ waren nur bei Auswahl zu lesen, dazu kräftigere Texte bei durchsichtigem Hintergrund. Fertig, es fehlt Jens' Ja zum Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
