@@ -33493,7 +33493,7 @@ registerColocatedPhrases({
     no: "Streng {n} ({name})",
     el: "Χορδή {n} ({name})",
     fi: "Kieli {n} ({name})",
-    ja: "第{n}弦（{name}）"
+    ja: "{n} {name}（第{n}弦）"
   },
   "Sechs Linien, sechs Saiten": {
     fr: "Six lignes, six cordes",
