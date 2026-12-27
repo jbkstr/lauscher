@@ -3541,6 +3541,51 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Prova med din favoritlåt</h3>
         <p>Välj en refräng du kan sjunga med i. Lyssna en gång och knacka bara basens rytm. Sjung med andra gången. Vad gör basen medan du håller ut en lång ton?</p>
         <p>Ljudets riktning kan också hjälpa dig att hitta ett instrument. I <strong>Stereobild och panorama</strong> hör du med hörlurar var det ligger mellan vänster och höger.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Skalan som aldrig tar slut","subtitle":"Lyssna på Shepard-skalan och upptäck hur tre stämmor bildar en oändlig trappa.","tag":"Ljudillusion","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Hur högt når skalan?</h2>
+        <p class="article-lead">Lauschebär har byggt en trappa av toner. Blunda och flytta handen en liten bit för varje steg. Var är handen när den sista tonen klingar ut?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Ljudtrappan</span><span class="demo-action">Spela</span></button>
+        <p>Hur mycket högre låter den sista tonen än den första? Försök uppskatta avståndet. Ett litet steg, en oktav eller kanske flera?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Bara början och slutet</span><span class="demo-action">Spela</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Hur långt kom du?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Du är tillbaka där du började. Efter tolv halvtoner hör du precis samma klang som i början. I det här exemplet gick du tre varv. Om du håller handen högt i luften nu har illusionen fungerat.</p>
+          </div>
+        </details>
+
+        <h3>Vem tar över?</h3>
+        <p>Föreställ dig tre personer som sjunger samma melodi. Den första sjunger lågt, den andra en oktav högre och den tredje ytterligare en oktav upp. Alla tre går uppåt tillsammans, en halvton i taget.</p>
+        <p>Den högsta stämman blir allt svagare. Samtidigt hör du en svag stämma nerifrån allt tydligare. På så sätt kan du följa stigningen trots att klangen som helhet ligger kvar i samma register. Den här illusionen kallas <strong>Shepard-skalan</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Lyssna på de tre stämmorna</h3>
+          <p>Lauschebär använder rena sinustoner. Varje stapel står för en klang under varvet. Höjden visar hur starkt stämman hörs i mixen. Börja högst upp.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Överst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spela</span></button>
+          <p>Tonerna stiger och försvinner nästan utan att du märker det. När slutar du höra dem?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Nederst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spela</span></button>
+          <p>Här börjar det med tystnad. Hör du hur de låga tonerna gradvis träder fram?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Mitten</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Spela</span></button>
+          <p>Den här stämman är starkast halvvägs. Den binder ihop de andra två.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Ett varv tillsammans</span><span class="demo-action">Spela</span></button>
+          <p>I slutet har den nedersta stämman samma tonhöjd och styrka som den mellersta hade i början. Den mellersta har tagit den överstas plats. Nu kan nästa varv börja.</p>
+        </div>
+
+        <h3>Går det att gå ner också?</h3>
+        <p>Ta trappan åt andra hållet. I vilken ände måste en stämma nu bli svagare för att vi ska kunna fortsätta neråt?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Nerför trappan</span><span class="demo-action">Spela</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Kontrollera riktningen</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Den här gången försvinner den nedersta stämman. En ny kommer in högst upp. Om du hör bytet kan du nästa gång försöka lyssna bara på avståndet mellan två klanger i följd.</p>
+          </div>
+        </details>
+
+        <h3>Nästa gång du lyssnar på musik</h3>
+        <p>Lyssna på basen nästa gång du hör en lång stigning före en refräng. Går den upp med melodin, ligger den kvar på en ton eller börjar den om längre ner på vägen? Lyssna på avsnittet två gånger och följ en ny stämma andra gången.</p>
+        <p>I frekvensträningen kan du öva på att skilja mellan lågt, mellanliggande och högt register med hjälp av enskilda sinustoner.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];

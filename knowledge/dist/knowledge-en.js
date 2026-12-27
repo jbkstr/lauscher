@@ -3582,6 +3582,51 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Try it with your favorite song</h3>
         <p>Pick a chorus you can sing along to. Listen once and tap just the rhythm of the bass. The second time, sing along. Where does the bass do something interesting while you hold a long note?</p>
         <p>Direction can help you pick out an instrument too. In <strong>Soundstage &amp; Panorama</strong>, use headphones to tell where it sits between left and right.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>How high does the scale go?</h2>
+        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
+        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+          </div>
+        </details>
+
+        <h3>Who takes the next step?</h3>
+        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
+        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Listen to the three layers</h3>
+          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>This voice is strongest halfway through. It ties the other two together.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
+          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+        </div>
+
+        <h3>Can you go down too?</h3>
+        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+          </div>
+        </details>
+
+        <h3>Next time you listen to music</h3>
+        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
+        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_EN = {"2,1":"<strong>Octave (2 : 1):</strong> Two long green root waves fit exactly <strong>4 half-length orange waves</strong>. In Track 3, the combined shape repeats identically at every dashed vertical mark — that’s why octaves almost fuse into one note.","3,2":"<strong>Perfect 5th (3 : 2):</strong> While the root completes 2 long green waves, the upper tone draws exactly <strong>3 orange waves</strong>. They lock cleanly together again every 2 cycles — steady, open, and full of power.","4,3":"<strong>Perfect 4th (4 : 3):</strong> 3 green cycles line up neatly with 4 orange cycles, then the whole pattern restarts in sync.","5,4":"<strong>Major 3rd (5 : 4):</strong> 4 green cycles meet 5 orange cycles. Track 3 draws a smooth, rolling wave — the warm sound behind major chords.","6,5":"<strong>Minor 3rd (6 : 5):</strong> 5 green cycles against 6 orange cycles — slightly tighter overlap than the Major 3rd, giving minor harmony its soulful color.","5,3":"<strong>Major 6th (5 : 3):</strong> Ratio 1.67 : 1 — the inversion of the Minor 3rd. Wide, singing, and nicely settled.","45,32":"<strong>Tritone (45 : 32):</strong> The orange wave crests refuse to line up cleanly with the green grid — watch Track 3 turn spiky and restless with tension!","16,15":"<strong>Minor 2nd (16 : 15):</strong> Both waves move at nearly the same speed, drifting slowly in and out of sync — creating those pulsing thick-and-thin swells in Track 3 (beating)."};
 const PHYSICS_OVERTONES_EN = [{"num":1,"note":"C2","ratio":"1× · Root","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Perf. 5th","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd Oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Maj 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Perf. 5th","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · Nat. 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd Oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Maj 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Maj 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · Alphorn Fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Perf. 5th","freq":784.92,"special":false}];

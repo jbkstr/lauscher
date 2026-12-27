@@ -3497,6 +3497,51 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Spróbuj z ulubioną piosenką</h3>
         <p>Wybierz refren, który umiesz zaśpiewać. Za pierwszym razem wystukaj tylko rytm basu. Za drugim zaśpiewaj. Co robi bas, kiedy trzymasz długi dźwięk?</p>
         <p>Kierunek, z którego dochodzi dźwięk, też pomaga odnaleźć instrument. W ćwiczeniu <strong>Scena stereo i Panorama</strong> załóż słuchawki i określ, gdzie między lewą a prawą stroną go słyszysz.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"Skala, która nigdy się nie kończy","subtitle":"Posłuchaj skali Sheparda i odkryj, jak trzy głosy tworzą schody bez końca.","tag":"Złudzenie słuchowe","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Jak wysoko sięga skala?</h2>
+        <p class="article-lead">Lauschebär zbudował schody z dźwięków. Zamknij oczy i przy każdym stopniu przesuń nieco dłoń. Gdzie jest twoja dłoń, gdy wybrzmiewa ostatni dźwięk?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Dźwiękowe schody</span><span class="demo-action">Odtwórz</span></button>
+        <p>O ile wyższy wydaje ci się ostatni dźwięk od pierwszego? Spróbuj ocenić odległość. Mały krok, oktawa, a może nawet kilka oktaw?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Tylko początek i koniec</span><span class="demo-action">Odtwórz</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Jak daleko udało ci się dojść?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Jesteś z powrotem w punkcie wyjścia. Po dwunastu półtonach słyszysz dokładnie to samo brzmienie co na początku. W tym przykładzie były trzy okrążenia. Jeśli trzymasz teraz dłoń wysoko w górze, złudzenie zadziałało.</p>
+          </div>
+        </details>
+
+        <h3>Kto przejmuje kolejną nutę?</h3>
+        <p>Wyobraź sobie trzy osoby śpiewające tę samą melodię. Pierwsza śpiewa nisko, druga o oktawę wyżej, a trzecia jeszcze o oktawę wyżej. Wszystkie trzy głosy wznoszą się razem, półton po półtonie.</p>
+        <p>Najwyższy głos stopniowo cichnie. Jednocześnie coraz wyraźniej słychać cichy głos dochodzący z dołu. Możesz więc śledzić ruch w górę, choć całość pozostaje w tym samym rejestrze. To złudzenie nazywamy <strong>skalą Sheparda</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Posłuchaj trzech warstw</h3>
+          <p>Lauschebär używa czystych tonów sinusoidalnych. Każdy słupek oznacza jedno współbrzmienie w cyklu. Jego wysokość pokazuje głośność danej warstwy w miksie. Zacznij od góry.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Góra</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Odtwórz</span></button>
+          <p>Dźwięki wznoszą się i zanikają niemal niepostrzeżenie. Kiedy przestajesz je słyszeć?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Dół</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Odtwórz</span></button>
+          <p>Tu na początku panuje cisza. Słyszysz, jak niskie dźwięki stopniowo wysuwają się na pierwszy plan?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Środek</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Odtwórz</span></button>
+          <p>Ten głos brzmi najgłośniej w połowie drogi. Łączy dwa pozostałe.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Jeden cykl razem</span><span class="demo-action">Odtwórz</span></button>
+          <p>Na końcu dolny głos brzmi tak samo wysoko i głośno jak środkowy na początku. Środkowy zajął miejsce górnego. Można rozpocząć kolejny cykl.</p>
+        </div>
+
+        <h3>A czy można też zejść?</h3>
+        <p>Rusz po schodach w drugą stronę. Na którym końcu musi teraz cichnąć głos, żeby można było schodzić bez końca?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Po schodach w dół</span><span class="demo-action">Odtwórz</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sprawdź kierunek</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Tym razem zanika najniższy głos. Na górze pojawia się nowy. Jeśli słyszysz zmianę, następnym razem skup się tylko na odległości między dwoma kolejnymi współbrzmieniami.</p>
+          </div>
+        </details>
+
+        <h3>Przy kolejnym słuchaniu muzyki</h3>
+        <p>Gdy usłyszysz długi pochód w górę przed refrenem, zwróć uwagę na bas. Czy wznosi się razem z melodią, trzyma jeden dźwięk, a może w pewnym momencie zaczyna od nowa niżej? Posłuchaj fragmentu dwa razy, za każdym razem śledząc inny głos.</p>
+        <p>W treningu częstotliwości możesz ćwiczyć rozróżnianie niskiego, średniego i wysokiego rejestru na pojedynczych tonach sinusoidalnych.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

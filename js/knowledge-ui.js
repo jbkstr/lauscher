@@ -446,6 +446,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     ids: [
       "art-physics-waves",
       "art-missing-fundamental",
+      "art-shepard",
       "art-temperament",
       "art-frequency-words",
       "art-world-music-cultures"
@@ -1996,6 +1997,24 @@ function buildDownbeatDemo(secondGroove, counted) {
   return { drums, piano, beatMs, offset, durationMs: beats * beatMs };
 }
 
+// Drei Oktavlagen im festen Frequenzfenster. Am Rand ist die ausgetauschte Stimme stumm.
+function buildShepardDemo(kind) {
+  const layer = ["low", "middle", "high"].indexOf(kind);
+  const rounds = kind === "up" || kind === "down" ? 3 : 1;
+  const steps = kind === "ends" ? [0, 12] : Array.from({ length: 12 * rounds + 1 }, (_, i) => i);
+  const stepMs = kind === "ends" ? 850 : rounds === 3 ? 290 : 400;
+  const frames = steps.map(i => {
+    const position = i === rounds * 12 ? 12 : i % 12;
+    const semitone = (kind === "down" ? 12 - position : position) - 6;
+    return [-12, 0, 12].map(offset => {
+      const distance = semitone + offset;
+      const weight = (1 + Math.cos(Math.PI * distance / 18)) / 2;
+      return { hz: 440 * 2 ** (distance / 12), weight };
+    }).filter((_, index) => layer < 0 || index === layer);
+  });
+  return { frames, stepMs };
+}
+
 function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FORM_PART_EIGHTH_MS, loopOffset = null) {
   const chips = btn.querySelectorAll(".form-part");
   const disclosure = btn.closest("details");
@@ -2348,7 +2367,17 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
   });
 
   // Melodie- und Phrasierungsbeispiele sowie die Hörminiaturen der Wissensartikel
-  rootEl.querySelectorAll(".hearing-the-band").forEach(article => {
+  rootEl.querySelectorAll(".shepard-levels").forEach(row => {
+    const kind = row.closest("button").dataset.playMelodyDemo.slice("shepard-".length);
+    const { frames } = buildShepardDemo(kind);
+    row.replaceChildren(...frames.map(([tone]) => {
+      const bar = document.createElement("span");
+      bar.className = "form-part";
+      bar.style.setProperty("--level", Math.round(tone.weight * 100) + "%");
+      return bar;
+    }));
+  });
+  rootEl.querySelectorAll(".hearing-the-band, .shepard").forEach(article => {
     article.addEventListener("keydown", event => {
       if (event.repeat && event.key === "Enter") event.preventDefault();
     });
@@ -2392,6 +2421,18 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
+      } else if (kind.startsWith("shepard-")) {
+        const { frames, stepMs } = buildShepardDemo(kind.slice("shepard-".length));
+        frames.forEach((frame, i) => {
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== currentId) return;
+            const atTime = baseAt + i * stepMs / 1000;
+            for (const { hz, weight } of frame) {
+              if (weight > 0) audioEngine.playFrequencies([hz], Math.min(0.55, stepMs / 1000 - 0.04), "sine", 0.18 * weight, atTime);
+            }
+          }, Math.max(0, i * stepMs - 90));
+        });
+        followKnowledgeDemo(btn, currentId, baseAt, frames.length * stepMs, stepMs);
       } else if (kind.startsWith("band-")) {
         const solo = kind.slice("band-".length);
         const band = buildSoundstageArrangement("chamber-pop");
