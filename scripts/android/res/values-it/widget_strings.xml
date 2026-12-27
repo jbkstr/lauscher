@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Obiettivo settimanale e ultimi giorni di pratica a colpo d’occhio.</string>
     <string name="lauscher_widget_overview_title_default">La tua panoramica di pratica</string>
     <string name="lauscher_widget_overview_sub_default">Tocca per aprire la panoramica in Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Aspetto</string>
+    <string name="lauscher_widget_look_hint">Chiaro, scuro o come il tuo dispositivo.</string>
+    <string name="lauscher_widget_look_system">Sistema</string>
+    <string name="lauscher_widget_look_light">Chiaro</string>
+    <string name="lauscher_widget_look_dark">Scuro</string>
+    <string name="lauscher_widget_look_opacity">Opacità</string>
+    <string name="lauscher_widget_look_save">Salva</string>
+    <string name="lauscher_widget_look_cancel">Annulla</string>
 </resources>

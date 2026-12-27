@@ -45,6 +45,13 @@ final class WidgetPainter {
     private static final float PAD = 16f;
     private static final float TILE = 40f;
     private static final float GAP = 12f;
+    private static final float BUTTON = 44f;
+    /** So weit wachsen Schrift, Symbol und Knopf einer Zeile höchstens mit, wenn das Widget höher ist als die Zeile der App. */
+    private static final float ROW_MAX_SCALE = 1.3f;
+    /** So klein darf ein langer Titel werden, bevor er mit … endet. */
+    private static final float TITLE_MIN_SCALE = 0.9f;
+    private static final float SCALE_STEP = 0.04f;
+    private static final String SEPARATOR = " · ";
     private static final int REGULAR = 400;
     private static final int MEDIUM = 500;
     private static final int BOLD = 700;
@@ -103,7 +110,7 @@ final class WidgetPainter {
 
     // ---------- SCHRIFT ----------
 
-    private static synchronized Typeface getTypeface(Context context, int weight) {
+    static synchronized Typeface getTypeface(Context context, int weight) {
         Typeface cached = TYPEFACES.get(weight);
         if (cached != null) return cached;
         int fontRes = weight >= BOLD ? R.font.lauscher_sans_bold : (weight >= MEDIUM ? R.font.lauscher_sans_medium : R.font.lauscher_sans_regular);
@@ -187,6 +194,11 @@ final class WidgetPainter {
             canvas.restore();
         }
 
+        /** Zweite Zeile, die mit „· “ beginnt, sieht nach einem Versehen aus */
+        boolean startsWithSeparator() {
+            return layout.getLineCount() > 1 && layout.getText().charAt(layout.getLineStart(1)) == '·';
+        }
+
         boolean isCut() {
             int last = layout.getLineCount() - 1;
             return last >= 0 && layout.getEllipsisCount(last) > 0;
@@ -198,12 +210,12 @@ final class WidgetPainter {
         return new TextBlock(value, size, lineHeight, weight, color, maxWidth, maxLines, Layout.Alignment.ALIGN_NORMAL, 0f);
     }
 
-    private TextBlock kicker(String value, float maxWidth) {
+    private TextBlock kicker(String value, float maxWidth, float scale) {
         if (value == null || value.isEmpty()) return null;
         String upper = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
             ? CaseMap.toUpper().apply(locale, value)
             : value.toUpperCase(locale);
-        return new TextBlock(upper, 10.5f, 14f, BOLD, palette.inkMuted, maxWidth, 1, Layout.Alignment.ALIGN_NORMAL, 0.04f);
+        return new TextBlock(upper, 10.5f * scale, 14f * scale, BOLD, palette.inkMuted, maxWidth, 1, Layout.Alignment.ALIGN_NORMAL, 0.04f);
     }
 
     private static float heightOf(TextBlock block) {
@@ -250,24 +262,26 @@ final class WidgetPainter {
         icon(item.icon, x + size / 4f, y + size / 4f, size / 2f, item.tileFg);
     }
 
-    private void progressBar(int pct, float x, float y, float w) {
-        fill(x, y, w, 4f, 2f, palette.surfaceWarm);
-        if (pct > 0) fill(x, y, Math.max(4f, w * Math.min(100, pct) / 100f), 4f, 2f, palette.sageStrong);
+    private void progressBar(int pct, float x, float y, float w, float h) {
+        fill(x, y, w, h, h / 2f, palette.surfaceWarm);
+        if (pct > 0) fill(x, y, Math.max(h, w * Math.min(100, pct) / 100f), h, h / 2f, palette.sageStrong);
     }
 
     /** Hauptknopf der App mit Abspielzeichen. Ohne Beschriftung wird er quadratisch. */
-    private void button(String label, float x, float y, float w, float h) {
-        fill(x, y, w, h, 12f, palette.btnPrimaryBg);
-        TextBlock text = text(label, 13.8f, 16.5f, BOLD, palette.btnPrimaryFg, w - 24f - 18f, 2);
+    private void button(String label, float x, float y, float w, float h, float scale) {
+        fill(x, y, w, h, 12f * h / BUTTON, palette.btnPrimaryBg);
+        TextBlock text = text(label, 13.8f * scale, 16.5f * scale, BOLD, palette.btnPrimaryFg, w - 22f - 13f * scale - 6f, 2);
         float textWidth = text != null ? text.w + 6f : 0f;
-        float start = x + (w - 13f - textWidth) / 2f;
-        icon(R.drawable.ic_widget_play, start, y + (h - 13f) / 2f, 13f, palette.btnPrimaryFg);
-        if (text != null) text.draw(start + 13f + 6f, y + (h - text.h) / 2f);
+        float play = 13f * scale;
+        float start = x + (w - play - textWidth) / 2f;
+        icon(R.drawable.ic_widget_play, start, y + (h - play) / 2f, play, palette.btnPrimaryFg);
+        if (text != null) text.draw(start + play + 6f, y + (h - text.h) / 2f);
     }
 
-    private float buttonWidth(String label, float max) {
-        TextBlock text = text(label, 13.8f, 16.5f, BOLD, palette.btnPrimaryFg, max - 32f - 19f, 2);
-        return text != null ? Math.min(max, text.w + 32f + 19f) : 44f;
+    private float buttonWidth(String label, float max, float scale) {
+        float around = 28f + 13f * scale + 6f;
+        TextBlock text = text(label, 13.8f * scale, 16.5f * scale, BOLD, palette.btnPrimaryFg, max - around, 2);
+        return text != null ? Math.min(max, text.w + around) : BUTTON;
     }
 
     // ---------- KARTEN ----------
@@ -281,25 +295,35 @@ final class WidgetPainter {
         }
     }
 
-    /** Zeile wie in der Aktionskarte der Startseite. */
+    /**
+     * Zeile wie in der Aktionskarte der Startseite. Ist sie höher als dort, wachsen Symbol, Knopf und Schrift mit,
+     * damit oben und unten derselbe Abstand bleibt wie an den Seiten.
+     */
     void drawRow(Item item, boolean divider) {
         if (divider) fill(0f, 0f, width, 1f, 0f, palette.borderSoft);
         boolean narrow = width < ROW_MIN_WIDTH;
+        float scale = Math.max(1f, Math.min(ROW_MAX_SCALE, Math.min(height / 72f, width / 290f)));
         float pad = narrow ? 12f : PAD;
         float x = pad;
         float end = width - pad;
 
         if (item.icon != 0) {
-            tile(item, x, (height - TILE) / 2f, TILE);
-            x += TILE + GAP;
+            // Neben einem langen Titel bleibt das Symbol klein, damit der Titel ganz hineinpasst
+            float widestTitle = width - pad - TILE * scale * 1.1f - GAP - 20f - GAP - pad;
+            TextBlock probe = rowTitle(item.title, TITLE_MIN_SCALE, widestTitle, 1);
+            float size = probe != null && probe.isCut() ? TILE : growWithRow(TILE, scale * 1.1f);
+            tile(item, x, (height - size) / 2f, size);
+            x += size + GAP;
         }
         if (!item.cta.isEmpty()) {
-            float w = narrow ? 44f : buttonWidth(item.cta, width * 0.5f);
+            float h = growWithRow(BUTTON, scale);
+            float labelScale = Math.min(scale, 1.1f);
+            float w = narrow ? h : buttonWidth(item.cta, width * 0.5f, labelScale);
             end -= w;
-            button(narrow ? "" : item.cta, end, (height - 44f) / 2f, w, 44f);
+            button(narrow ? "" : item.cta, end, (height - h) / 2f, w, h, labelScale);
             end -= GAP;
         } else if (!item.action.isEmpty()) {
-            TextBlock action = text(item.action, 12.5f, 15f, BOLD, palette.peachStrong, width * 0.4f, 2);
+            TextBlock action = text(item.action, 12.5f * scale, 15f * scale, BOLD, palette.peachStrong, width * 0.4f, 2);
             end -= action.w;
             // Der Block ist breiter als sein Text, deshalb an der tatsächlichen Textbreite ausrichten
             action.draw(end, (height - action.h) / 2f);
@@ -311,23 +335,83 @@ final class WidgetPainter {
         }
 
         float textWidth = end - x;
-        float room = height - 16f;
-        TextBlock title = text(item.title, 14.8f, 18f, BOLD, palette.inkPrimary, textWidth, 1);
+        float room = height - 14f;
+        float titleScale = scale;
+        TextBlock title = rowTitle(item.title, titleScale, textWidth, 1);
+        while (title != null && title.isCut() && titleScale > TITLE_MIN_SCALE) {
+            titleScale = Math.max(TITLE_MIN_SCALE, titleScale - SCALE_STEP);
+            title = rowTitle(item.title, titleScale, textWidth, 1);
+        }
         if (title != null && title.isCut() && (narrow || item.sub.isEmpty()) && room >= 36f) {
-            title = text(item.title, 14.8f, 18f, BOLD, palette.inkPrimary, textWidth, 2);
+            title = rowTitle(item.title, 1f, textWidth, 2);
         }
         room -= heightOf(title);
-        TextBlock kicker = room >= 14f ? kicker(item.kicker, textWidth) : null;
+        TextBlock kicker = room >= 14f * scale ? kicker(item.kicker, textWidth, scale) : null;
         room -= heightOf(kicker);
-        float bar = item.progress >= 0 && room >= 9f ? 9f : 0f;
+        float barHeight = scale >= 1.15f ? 5f : 4f;
+        float barGap = 5f * scale;
+        float bar = item.progress >= 0 && room >= barGap + barHeight ? barGap + barHeight : 0f;
         room -= bar;
-        TextBlock sub = text(item.sub, 12f, 15.4f, REGULAR, palette.inkMuted, textWidth, Math.min(narrow ? 1 : 2, (int) (room / 15f)));
+        // Die Unterzeile bleibt immer sichtbar kleiner als der Titel
+        TextBlock sub = rowSub(item.sub, Math.min(scale, Math.max(1f, titleScale * 1.08f)), textWidth, room, narrow ? 1 : 2, kicker == null, scale >= 1.15f);
 
         float y = (height - heightOf(title) - heightOf(kicker) - heightOf(sub) - bar) / 2f;
         y = drawText(kicker, x, y);
         y = drawText(title, x, y);
         y = drawText(sub, x, y);
-        if (bar > 0f) progressBar(item.progress, x, y + 5f, textWidth);
+        if (bar > 0f) progressBar(item.progress, x, y + barGap, textWidth, barHeight);
+    }
+
+    private float growWithRow(float base, float scale) {
+        return Math.max(base, Math.min(height - 2 * PAD, base * scale));
+    }
+
+    private TextBlock rowTitle(String value, float scale, float maxWidth, int maxLines) {
+        return text(value, 14.8f * scale, 18f * scale, BOLD, palette.inkPrimary, maxWidth, maxLines);
+    }
+
+    private TextBlock rowSubText(String value, float scale, float maxWidth, int maxLines) {
+        return text(value, 12f * scale, 15.4f * scale, REGULAR, palette.inkMuted, maxWidth, maxLines);
+    }
+
+    /**
+     * Unterzeile so groß wie möglich: möglichst in einer Zeile, sonst an einem „ · “ in zwei Zeilen geteilt
+     * („Etappe 1 von 4“ / „Weiter: …“), zuletzt frei umbrochen. In hohen Zeilen (roomy) lieber zwei große
+     * Zeilen als eine verkleinerte.
+     */
+    private TextBlock rowSub(String value, float scale, float maxWidth, float room, int maxLines, boolean split, boolean roomy) {
+        if (value.isEmpty() || room < 15f) return null;
+        float oneLineMin = roomy && split ? scale * 0.96f : 1f;
+        for (float k = scale; k >= oneLineMin - 0.001f; k -= SCALE_STEP) {
+            TextBlock line = rowSubText(value, k, maxWidth, 1);
+            if (line == null || (!line.isCut() && line.h <= room)) return line;
+        }
+        if (maxLines > 1 && split) {
+            for (float k = scale; k >= (roomy ? scale * 0.88f : 1f) - 0.001f; k -= SCALE_STEP) {
+                TextBlock lines = 2 * 15.4f * k <= room + 0.5f ? splitAtSeparator(value, k, maxWidth) : null;
+                if (lines != null) return lines;
+            }
+        }
+        for (float k = scale; k > 0.99f; k -= SCALE_STEP) {
+            TextBlock lines = rowSubText(value, k, maxWidth, Math.min(maxLines, (int) ((room + 0.5f) / (15.4f * k))));
+            if (lines != null && !lines.isCut() && !lines.startsWithSeparator()) return lines;
+        }
+        TextBlock smallSplit = maxLines > 1 && split && room >= 30f ? splitAtSeparator(value, 1f, maxWidth) : null;
+        if (smallSplit != null) return smallSplit;
+        return rowSubText(value, 1f, maxWidth, Math.min(maxLines, (int) (room / 15f)));
+    }
+
+    /** Teilt am Trennpunkt mit den ausgewogensten Zeilen, null wenn keine Teilung in die Breite passt. */
+    private TextBlock splitAtSeparator(String value, float scale, float maxWidth) {
+        TextBlock best = null;
+        for (int at = value.indexOf(SEPARATOR); at > 0; at = value.indexOf(SEPARATOR, at + 1)) {
+            String first = value.substring(0, at);
+            String second = value.substring(at + SEPARATOR.length());
+            if (rowSubText(first, scale, maxWidth, 1).isCut() || rowSubText(second, scale, maxWidth, 1).isCut()) continue;
+            TextBlock candidate = rowSubText(first + "\n" + second, scale, maxWidth, 2);
+            if (best == null || candidate.w < best.w) best = candidate;
+        }
+        return best;
     }
 
     /** Hohe oder schmale Kachel: Symbol oben, Text unten. Weiterüben trägt den Knopf über die volle Breite. */
@@ -337,8 +421,8 @@ final class WidgetPainter {
         float bottom = height - PAD;
         float top = PAD;
         if (hasButton) {
-            bottom -= 44f;
-            button(item.cta, PAD, bottom, w, 44f);
+            bottom -= BUTTON;
+            button(item.cta, PAD, bottom, w, BUTTON, 1f);
             bottom -= 10f;
         } else {
             tile(item, PAD, top, TILE);
@@ -349,7 +433,7 @@ final class WidgetPainter {
         float bar = item.progress >= 0 ? 11f : 0f;
         TextBlock title = text(item.title, 15.5f, 19f, BOLD, palette.inkPrimary, w, room - bar >= 53f ? 2 : 1);
         room -= heightOf(title) + bar;
-        TextBlock kicker = room >= 14f ? kicker(item.kicker, w) : null;
+        TextBlock kicker = room >= 14f ? kicker(item.kicker, w, 1f) : null;
         room -= heightOf(kicker);
         TextBlock sub = text(item.sub, 12f, 15.4f, REGULAR, palette.inkMuted, w, Math.min(4, (int) (room / 15f)));
         room -= heightOf(sub);
@@ -358,7 +442,7 @@ final class WidgetPainter {
         y = drawText(kicker, PAD, y);
         y = drawText(title, PAD, y);
         y = drawText(sub, PAD, y);
-        if (bar > 0f) progressBar(item.progress, PAD, y + 7f, w);
+        if (bar > 0f) progressBar(item.progress, PAD, y + 7f, w, 4f);
     }
 
     private float drawText(TextBlock block, float x, float y) {

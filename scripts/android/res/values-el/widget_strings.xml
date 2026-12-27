@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Εβδομαδιαίος στόχος και οι τελευταίες ημέρες εξάσκησης με μια ματιά.</string>
     <string name="lauscher_widget_overview_title_default">Η εξάσκησή σου με μια ματιά</string>
     <string name="lauscher_widget_overview_sub_default">Πάτησε για να ανοίξεις την επισκόπησή σου στο Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Εμφάνιση</string>
+    <string name="lauscher_widget_look_hint">Φωτεινή, σκοτεινή ή όπως η συσκευή σου.</string>
+    <string name="lauscher_widget_look_system">Σύστημα</string>
+    <string name="lauscher_widget_look_light">Φωτεινή</string>
+    <string name="lauscher_widget_look_dark">Σκοτεινή</string>
+    <string name="lauscher_widget_look_opacity">Αδιαφάνεια</string>
+    <string name="lauscher_widget_look_save">Αποθήκευση</string>
+    <string name="lauscher_widget_look_cancel">Ακύρωση</string>
 </resources>

@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Objetivo semanal y tus últimos días de práctica de un vistazo.</string>
     <string name="lauscher_widget_overview_title_default">Tu resumen de práctica</string>
     <string name="lauscher_widget_overview_sub_default">Toca para abrir tu resumen en Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Apariencia</string>
+    <string name="lauscher_widget_look_hint">Claro, oscuro o según tu dispositivo.</string>
+    <string name="lauscher_widget_look_system">Sistema</string>
+    <string name="lauscher_widget_look_light">Claro</string>
+    <string name="lauscher_widget_look_dark">Oscuro</string>
+    <string name="lauscher_widget_look_opacity">Opacidad</string>
+    <string name="lauscher_widget_look_save">Guardar</string>
+    <string name="lauscher_widget_look_cancel">Cancelar</string>
 </resources>

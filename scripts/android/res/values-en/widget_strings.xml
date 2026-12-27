@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Weekly goal progress and recent practice days at a glance.</string>
     <string name="lauscher_widget_overview_title_default">Your practice overview</string>
     <string name="lauscher_widget_overview_sub_default">Tap to open your overview in Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Appearance</string>
+    <string name="lauscher_widget_look_hint">Light, Dark, or matching your device.</string>
+    <string name="lauscher_widget_look_system">System</string>
+    <string name="lauscher_widget_look_light">Light</string>
+    <string name="lauscher_widget_look_dark">Dark</string>
+    <string name="lauscher_widget_look_opacity">Opacity</string>
+    <string name="lauscher_widget_look_save">Save</string>
+    <string name="lauscher_widget_look_cancel">Cancel</string>
 </resources>

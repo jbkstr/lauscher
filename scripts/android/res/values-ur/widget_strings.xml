@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">ہفتہ وار ہدف اور حالیہ مشق کے دن ایک نظر میں۔</string>
     <string name="lauscher_widget_overview_title_default">آپ کی مشق کا خلاصہ</string>
     <string name="lauscher_widget_overview_sub_default">Lauscher میں خلاصہ کھولنے کے لیے ٹیپ کریں۔</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">ظاہری انداز</string>
+    <string name="lauscher_widget_look_hint">روشن، تاریک یا آپ کے آلے کے مطابق۔</string>
+    <string name="lauscher_widget_look_system">سسٹم</string>
+    <string name="lauscher_widget_look_light">روشن</string>
+    <string name="lauscher_widget_look_dark">تاریک</string>
+    <string name="lauscher_widget_look_opacity">غیر شفافیت</string>
+    <string name="lauscher_widget_look_save">محفوظ کریں</string>
+    <string name="lauscher_widget_look_cancel">منسوخ کریں</string>
 </resources>

@@ -339,7 +339,7 @@ module.exports = (t) => {
     assert.ok(syncSrc.includes("LauscherWidgetsPlugin.dispatchFromIntent("));
     assert.ok(syncSrc.includes("LAUSCHER_TEXT_ZOOM_LOCK v2"));
     assert.ok(syncSrc.includes('WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"'));
-    assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v2"));
+    assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v3"));
     assert.ok(syncSrc.includes('android:launchMode="singleTask"'));
     assert.ok(storeSrc.includes("parseDayKeyToUtcDay("));
     assert.ok(storeSrc.includes("getDayOffset("));
@@ -358,7 +358,7 @@ module.exports = (t) => {
       assert.ok(rendererSrc.includes(fn), `WidgetRenderer.java fehlt ${fn}`);
     }
     // Hell und Dunkel müssen beide mitreisen, sonst bleibt das Widget nach dem Umschalten des Geräts falsch gefärbt
-    assert.match(rendererSrc, /setColorStateList\([^;]*light\.surfaceCard[^;]*dark\.surfaceCard/);
+    assert.match(rendererSrc, /setColorStateList\([^;]*bothModes \? light : single\(\)\)\.surfaceCard[^;]*bothModes \? dark : single\(\)\)\.surfaceCard/);
     assert.match(rendererSrc, /setIcon\([\s\S]{0,200}paint\(light[\s\S]{0,120}paint\(dark/);
     // DATE_CHANGED kommt seit Android 8 nicht mehr an, der Tageswechsel braucht den Wecker
     assert.ok(rendererSrc.includes("scheduleNewDayUpdate(context)"));
@@ -379,6 +379,9 @@ module.exports = (t) => {
       assert.ok(syncSrc.includes(`@xml/${p.xml}`), `${p.xml} fehlt im Manifest-Patch`);
       assert.ok(syncSrc.includes(`@string/${p.label}`), `${p.label} fehlt im Manifest-Patch`);
     }
+
+    const staticTexts = {};
+    require("vm").runInNewContext(fs.readFileSync(path.join(root, "i18n", "static.js"), "utf8"), { registerColocatedStatic: (texts) => Object.assign(staticTexts, texts) });
 
     // Alle definierten Ressourcen sammeln
     const drawables = new Set(fs.readdirSync(path.join(resDir, "drawable")).map(f => f.replace(/\.xml$/, "")));
@@ -463,13 +466,32 @@ module.exports = (t) => {
       assert.ok((m[1] === "font" ? fonts : drawables).has(m[2]), `WidgetPainter.java: unbekanntes R.${m[1]}.${m[2]}`);
     }
 
-    // Alle R.id.*, R.layout.*, R.color.*, R.string.* in WidgetRenderer.java gegen echte XML-Ressourcen prüfen
-    for (const m of rendererSrc.matchAll(/(?<!android\.)\bR\.(id|layout|color|string)\.([a-zA-Z0-9_]+)/g)) {
+    // Einstellungen je Widget: im Manifest, bei jedem Provider verlinkt, beim Entfernen aufgeräumt
+    const configSrc = fs.readFileSync(path.join(widgetsDir, "WidgetConfigActivity.java"), "utf8");
+    assert.ok(syncSrc.includes('android:name=".WidgetConfigActivity"') && syncSrc.includes("android.appwidget.action.APPWIDGET_CONFIGURE"));
+    for (const p of providers) {
+      const info = xmlFiles.find(f => f.sub === "xml" && f.name === `${p.xml}.xml`).content;
+      assert.ok(info.includes('android:configure="de.jbkstr.lauscher.WidgetConfigActivity"'), `${p.xml}: Einstellungen fehlen`);
+      assert.ok(info.includes('android:widgetFeatures="reconfigurable|configuration_optional"'), `${p.xml}: widgetFeatures fehlt`);
+      assert.ok(fs.readFileSync(path.join(widgetsDir, `${p.cls}.java`), "utf8").includes("WidgetLook.delete("), `${p.cls}: onDeleted räumt nicht auf`);
+    }
+    assert.ok(rendererSrc.includes('"setImageAlpha", look.backgroundAlpha()'), "Deckkraft muss bei jedem Zeichnen gesetzt werden");
+    // Wortlaut wie in den Einstellungen der App
+    for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-ar", "ar"]]) {
+      const xml = fs.readFileSync(path.join(resDir, dir, "widget_strings.xml"), "utf8");
+      for (const [key, i18nKey] of [["hint", "settings.appearanceHint"], ["system", "settings.appearanceSystem"], ["light", "settings.appearanceLight"], ["dark", "settings.appearanceDark"]]) {
+        const value = new RegExp(`name="lauscher_widget_look_${key}">([^<]*)<`).exec(xml)[1];
+        assert.strictEqual(value, staticTexts[i18nKey][lang], `${dir}: lauscher_widget_look_${key}`);
+      }
+    }
+
+    // Alle R.id.*, R.layout.*, R.color.*, R.string.* gegen echte XML-Ressourcen prüfen
+    for (const m of (rendererSrc + configSrc).matchAll(/(?<!android\.)\bR\.(id|layout|color|string)\.([a-zA-Z0-9_]+)/g)) {
       const [, kind, ref] = m;
-      if (kind === "id") assert.ok(layoutIds.has(ref), `WidgetRenderer.java: unbekannte R.id.${ref}`);
-      if (kind === "layout") assert.ok(layouts.has(ref), `WidgetRenderer.java: unbekanntes R.layout.${ref}`);
-      if (kind === "color") assert.ok(colorNames.has(ref), `WidgetRenderer.java: unbekannte R.color.${ref}`);
-      if (kind === "string") assert.ok(stringNames.has(ref), `WidgetRenderer.java: unbekannter R.string.${ref}`);
+      if (kind === "id") assert.ok(layoutIds.has(ref), `Widget-Java: unbekannte R.id.${ref}`);
+      if (kind === "layout") assert.ok(layouts.has(ref), `Widget-Java: unbekanntes R.layout.${ref}`);
+      if (kind === "color") assert.ok(colorNames.has(ref), `Widget-Java: unbekannte R.color.${ref}`);
+      if (kind === "string") assert.ok(stringNames.has(ref), `Widget-Java: unbekannter R.string.${ref}`);
     }
   });
 };

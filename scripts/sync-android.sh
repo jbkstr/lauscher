@@ -443,12 +443,12 @@ if s_new != s:
     print('  → android:launchMode="singleTask" für MainActivity im AndroidManifest abgesichert')
 PYEOF
 
-  # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern hochzählen)
+  # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern oder Activities hochzählen)
   python3 - "$MANIFEST" <<'PYEOF'
 import re, sys
 path = sys.argv[1]
 s = open(path, encoding="utf-8").read()
-marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v2 -->"
+marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v3 -->"
 marker_end = "<!-- LAUSCHER_WIDGET_RECEIVERS_END -->"
 block = f"""        {marker_begin}
         <receiver
@@ -521,6 +521,17 @@ block = f"""        {marker_begin}
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info_path" />
         </receiver>
+        <activity
+            android:name=".WidgetConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/lauscher_widget_look_heading"
+            android:taskAffinity=""
+            android:theme="@style/LauscherWidgetConfig">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
         {marker_end}"""
 
 pattern = re.compile(r'[ \t]*<!-- LAUSCHER_WIDGET_RECEIVERS v\d+ -->.*?<!-- LAUSCHER_WIDGET_RECEIVERS_END -->', re.DOTALL)

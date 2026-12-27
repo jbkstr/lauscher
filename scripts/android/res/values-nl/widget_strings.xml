@@ -24,4 +24,14 @@
     <string name="lauscher_widget_overview_desc">Weekdoel en je laatste oefendagen in één oogopslag.</string>
     <string name="lauscher_widget_overview_title_default">Je oefenoverzicht</string>
     <string name="lauscher_widget_overview_sub_default">Tik om je overzicht in Lauscher te openen.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Weergave</string>
+    <string name="lauscher_widget_look_hint">Licht, donker of zoals op je apparaat.</string>
+    <string name="lauscher_widget_look_system">Systeem</string>
+    <string name="lauscher_widget_look_light">Licht</string>
+    <string name="lauscher_widget_look_dark">Donker</string>
+    <string name="lauscher_widget_look_opacity">Dekking</string>
+    <string name="lauscher_widget_look_save">Opslaan</string>
+    <string name="lauscher_widget_look_cancel">Annuleren</string>
 </resources>
