@@ -3299,6 +3299,65 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Telefonun hoparlöründen gelen bas</h3>
         <p>Belki küçük bir hoparlörde fark etmişsindir. Bas çizgisinin en pes notalarını zar zor verir, ama sen yine de bası mırıldanabilirsin. Basın nereye gittiğini duymak için çoğu zaman doğuşkanlar yeter.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>Where’s the leap?</h2>
+        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+
+        <div class="article-highlight-box">
+          <h3>On its own, then in a phrase</h3>
+          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+          </div>
+        </div>
+
+        <h3>What makes it harder?</h3>
+        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
+        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+
+        <div class="article-highlight-box">
+          <h3>Work back one note from the long note</h3>
+          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+        </div>
+
+        <h3>Can you already hear the next note?</h3>
+        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+        </div>
+
+        <h3>How can a familiar song help?</h3>
+        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+
+        <div class="article-highlight-box">
+          <h3>Listening test with a new starting note</h3>
+          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Try it with your next song</h3>
+        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];
