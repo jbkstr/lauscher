@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
@@ -232,6 +233,8 @@ public class WidgetConfigActivity extends Activity {
             segment.setTextColor(new ColorStateList(states, new int[] { palette.btnPrimaryFg, palette.inkSecondary }));
             StateListDrawable background = new StateListDrawable();
             background.addState(states[0], rounded(palette.btnPrimaryBg, 11f));
+            // Auch ohne Auswahl eine (unsichtbare) Form: Sonst schneidet clip() das ganze Feld samt Text weg
+            background.addState(states[1], rounded(Color.TRANSPARENT, 11f));
             segment.setBackground(background);
             clip(segment);
         }

@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- **Widget-Einstellungen: Bezeichnungen sichtbar** (Account 1, Zweig `claude/project-thread-smpvwn`): „System“, „Hell“ und „Dunkel“ waren nur bei Auswahl zu lesen, dazu kräftigere Texte bei durchsichtigem Hintergrund. Fertig, es fehlt Jens' Ja zum Pull Request.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
