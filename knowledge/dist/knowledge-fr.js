@@ -3538,6 +3538,50 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>À ta prochaine écoute</h3>
         <p>La prochaine fois que tu entends une longue montée avant un refrain, écoute la basse. Monte-t-elle avec la mélodie, reste-t-elle sur une note ou repart-elle plus bas en cours de route ? Écoute deux fois le passage en suivant une voix différente à chaque fois.</p>
         <p>Dans l’entraînement aux fréquences, des sons sinusoïdaux isolés t’aident à distinguer le grave, le médium et l’aigu.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>Can you still hear the note when it goes quiet?</h2>
+        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+        </div>
+        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+
+        <div class="article-highlight-box">
+          <h3>Is the second note higher or lower?</h3>
+          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Why can you hear it before you can sing it?</h3>
+        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
+        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+
+        <h3>A little sharp or a whole octave up?</h3>
+        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+        </div>
+        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
+        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+
+        <h3>Coming in on the chorus</h3>
+        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
+        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

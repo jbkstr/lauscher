@@ -389,6 +389,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-musical-genres",
       "art-functional",
       "art-finding-key",
+      "art-matching-pitch",
       "art-review-mistakes",
       "art-earworms",
       "art-song-tricks",

@@ -3627,6 +3627,50 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>De volgende keer dat je muziek luistert</h3>
         <p>Let bij een lange stijgende lijn voor een refrein eens op de bas. Gaat die met de melodie mee omhoog, blijft hij op één toon of begint hij onderweg weer lager? Luister twee keer naar het fragment en volg telkens een andere stem.</p>
         <p>In de frequentietraining kun je met losse sinustonen oefenen om lage, middelhoge en hoge tonen te onderscheiden.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>Can you still hear the note when it goes quiet?</h2>
+        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+        </div>
+        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+
+        <div class="article-highlight-box">
+          <h3>Is the second note higher or lower?</h3>
+          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Why can you hear it before you can sing it?</h3>
+        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
+        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+
+        <h3>A little sharp or a whole octave up?</h3>
+        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+        </div>
+        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
+        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+
+        <h3>Coming in on the chorus</h3>
+        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
+        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];

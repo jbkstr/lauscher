@@ -3538,6 +3538,50 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bir dahaki sefere müzik dinlerken</h3>
         <p>Nakarattan önce uzun bir yükseliş duyduğunda basa dikkat et. Bas melodiyle birlikte mi yükseliyor, aynı notada mı kalıyor, yoksa bir noktada daha pesten mi başlıyor? O bölümü iki kez dinle ve her seferinde farklı bir sesi takip et.</p>
         <p>Frekans alıştırmasında tek tek sinüs tonlarını dinleyerek pes, orta ve tiz ses bölgelerini ayırt etme pratiği yapabilirsin.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Why can I hear the note but miss it when I sing?","subtitle":"Hold a note in your mind and hum it back without a microphone","tag":"Matching pitch","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>Can you still hear the note when it goes quiet?</h2>
+        <p class="article-lead">Pick a note you can hum comfortably. Let it fade away. Play it again in your head, then hum it on “mmm.” You won’t need a microphone for this experiment.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Low note</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middle note</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ High note</button>
+        </div>
+        <p>Keep humming and tap the same button again. Is your voice above the note, below it, or right on it? If you’re unsure, slide up a little as you hum. If the gap gets wider, try sliding down.</p>
+
+        <div class="article-highlight-box">
+          <h3>Is the second note higher or lower?</h3>
+          <p>Listen to both pairs and decide which way each one goes. Just listen for now. Then play each pair again and hum back only the second note.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Note pair B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Where do the two pairs end up?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Pair <strong>A</strong> goes up and pair <strong>B</strong> goes down. Both land on the same note. Keep humming the second note of A while you play B. The first note will sound above your voice. If you’ve held the pitch, the second will match it.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Check the target note</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Why can you hear it before you can sing it?</h3>
+        <p>To say “higher,” all you have to do is <strong>compare</strong> two notes. To sing one back, you also need to <strong>imagine</strong> the pitch in the silence. Then your voice has to <strong>start</strong> right on that pitch from the very first “mmm.” You can hear right away that you started too low and still need a moment to find the note.</p>
+        <p>Try again. This time, hum along while your note is still playing. Stop humming for a moment and come back in during the silence. Once that feels easy, wait an extra breath before you start.</p>
+
+        <h3>A little sharp or a whole octave up?</h3>
+        <p>Both examples start on the low note from earlier. How far would you have to move your voice up in each one?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Small difference</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ One octave</button>
+        </div>
+        <p>In the first example, the second note is less than a semitone higher. A small adjustment will do. In the second, both notes are <strong>D</strong>. The higher D vibrates twice as fast. The two notes blend so well that you might sing along a whole octave higher without noticing at first.</p>
+        <p>If the low D feels too low, pick the high D as your target. Now you can listen for small adjustments up or down in a range that feels comfortable.</p>
+
+        <h3>Coming in on the chorus</h3>
+        <p>Play the start of a familiar chorus and pause just after the first note. Go back a few seconds. Hum the note softly before the singer comes in. Where do you land when you try it again, this time singing the first word straight away?</p>
+        <p>If you’d like feedback through your microphone, try <strong>Sing Degrees</strong>.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];
