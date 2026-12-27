@@ -3299,6 +3299,65 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>El bajo en el altavoz del móvil</h3>
         <p>Quizá lo hayas notado con un altavoz pequeño. Apenas reproduce las notas más graves de una línea de bajo y aun así puedes tararearla. A menudo basta con los armónicos para seguir el movimiento del bajo.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"¿Por qué no reconozco los intervalos en las canciones?","subtitle":"Encuentra una tercera mayor en una melodía y canta la nota que falta.","tag":"Intervalos en canciones","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Experimento de escucha</span>
+        <h2>¿Dónde está el salto?</h2>
+        <p class="article-lead">Dos notas, un momento para pensar y ya sabes la respuesta. En una canción, mientras te lo piensas, la melodía ya va tres notas por delante. Prueba estas ideas para volver a encontrar ese pasaje.</p>
+
+        <div class="article-highlight-box">
+          <h3>Primero a solas, luego en la melodía</h3>
+          <p>Escucha las dos notas de la flauta y tararéalas. De Do a Mi hay cuatro semitonos de subida, una <strong>tercera mayor</strong>. Ahora escucha la melodía con piano. Levanta un dedo cuando oigas ese mismo salto en la flauta.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Solo Do y Mi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flauta con piano</button>
+          </div>
+        </div>
+
+        <h3>¿Por qué cuesta más?</h3>
+        <p>En el ejercicio ya sabes qué dos notas comparar. En una canción primero tienes que <strong>seguir una voz</strong> y <strong>elegir dos notas consecutivas</strong> de esa voz. Si pasas de una nota grave del piano a la flauta, oirás un intervalo muy distinto.</p>
+        <p>El ritmo también influye. Antes tenías tiempo de tararear el Do. En la melodía, el Mi llega apenas un cuarto de segundo después del Do. Ese Mi largo destaca mucho más. Úsalo como referencia.</p>
+
+        <div class="article-highlight-box">
+          <h3>Desde la nota larga, retrocede una nota</h3>
+          <p>Escucha la flauta sin piano. Canta con ella el Mi largo del medio. Vuelve a escuchar y añade la nota corta que va justo antes.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flauta sola</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">Mi</span><span data-pitch="D">Re</span><span class="target" data-pitch="C">Do</span><span class="target" data-pitch="E">Mi</span><span data-pitch="F">Fa</span><span data-pitch="D">Re</span><span data-pitch="C">Do</span>
+          </div>
+          <p>La flauta toca Mi – Re – <strong>Do – Mi</strong> – Fa – Re – Do. La tercera y la cuarta nota forman la tercera mayor que buscas.</p>
+        </div>
+
+        <h3>¿Ya oyes la nota siguiente?</h3>
+        <p>Esta vez la flauta se detiene después del Do. Imagina la nota siguiente y cántala con la sílaba «la». Luego escucha la frase entera y canta con la flauta sobre el acompañamiento del piano.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Hasta el Do</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Comprobar con piano</button>
+        </div>
+
+        <h3>¿Cómo te ayuda una canción conocida?</h3>
+        <p>El inicio de una canción puede ayudarte a identificar una tercera. Pero quizá solo reconozcas el salto si el ritmo y las notas siguientes también coinciden con la canción. Canta solo las dos primeras notas. Para después de la segunda. Canta el par deprisa, luego despacio y por último desde otra nota inicial.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prueba con otra nota inicial</h3>
+          <p>Las dos melodías empiezan con Sol y Fa. Escucha el salto de la <strong>segunda nota a la tercera</strong>. ¿En qué melodía sube la flauta una tercera mayor desde Fa?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodía A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodía B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Respuesta de la prueba</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodía B.</strong> De Fa a La hay cuatro semitonos, igual que de Do a Mi. En la melodía A la flauta pasa de Fa a La♭, solo tres semitonos de subida. Es una tercera menor. Canta el Fa en ambos ejemplos y fíjate en cuánto tienes que subir después.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>La próxima canción que escuches</h3>
+        <p>Busca una nota larga en el estribillo. Retrocede unos segundos. Canta solo la nota anterior y luego la nota larga. Repite las dos con la sílaba «la», sin la letra. Acabas de crear tu propio ejercicio de intervalos.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_ES = {"2,1":"<strong>Octava (2 : 1):</strong> En 2 ondas verdes largas caben exactamente <strong>4 ondas naranjas el doble de cortas</strong>. En la pista 3, el dibujo global se repite idéntico en cada línea de puntos: por eso la octava casi se funde en un solo sonido.","3,2":"<strong>Quinta justa (3 : 2):</strong> Mientras la fundamental traza 2 ondas verdes largas, la aguda dibuja exactamente <strong>3 ondas naranjas</strong>. Vuelven a coincidir limpiamente cada 2 ondas: estable, abierta y potente.","4,3":"<strong>Cuarta justa (4 : 3):</strong> 3 ondas verdes se encuentran justo con 4 ondas naranjas, y luego todo el patrón vuelve a empezar sincronizado desde cero.","5,4":"<strong>Tercera mayor (5 : 4):</strong> 4 ciclos verdes se cruzan con 5 ciclos naranjas. En la pista 3 se forma una curva suave y redonda: la calidez de los acordes mayores.","6,5":"<strong>Tercera menor (6 : 5):</strong> 5 ondas verdes contra 6 naranjas: un poco más apretado que la tercera mayor; ese ligero movimiento de onda da al menor su color emotivo.","5,3":"<strong>Sexta mayor (5 : 3):</strong> Proporción 1,67 : 1, la inversión de la tercera menor. Amplia, cantable y agradablemente asentada.","45,32":"<strong>Tritono (45 : 32):</strong> Las crestas naranjas se niegan a alinearse con la cuadrícula verde. Observa la pista 3: ¡una curva en dientes de sierra llena de tensión!","16,15":"<strong>Segunda menor (16 : 15):</strong> Las dos ondas tienen casi la misma velocidad, pero se van desfasando poco a poco, creando esos «vientres» gruesos y luego finos en la pista 3 (batimiento)."};
 const PHYSICS_OVERTONES_ES = [{"num":1,"note":"Do2","ratio":"1× · Fundam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2.ª octava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3.ª may.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7.ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3.ª octava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2.ª may.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3.ª may.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta j.","freq":784.92,"special":false}];

@@ -3299,6 +3299,65 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Telefonun hoparlöründen gelen bas</h3>
         <p>Belki küçük bir hoparlörde fark etmişsindir. Bas çizgisinin en pes notalarını zar zor verir, ama sen yine de bası mırıldanabilirsin. Basın nereye gittiğini duymak için çoğu zaman doğuşkanlar yeter.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Şarkılarda aralıkları neden tanıyamıyorum?","subtitle":"Melodideki büyük üçlüyü bul ve eksik notayı söyle.","tag":"Şarkılarda aralıklar","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Dinleme deneyi</span>
+        <h2>Sıçrama nerede?</h2>
+        <p class="article-lead">İki nota, düşünmek için kısa bir an ve cevabı buldun. Şarkıda ise sen daha düşünürken melodi üç nota ilerlemiş oluyor. O bölümü yeniden bulmak için birkaç yol dene.</p>
+
+        <div class="article-highlight-box">
+          <h3>Önce tek başına, sonra melodinin içinde</h3>
+          <p>Flütün çaldığı iki notayı dinle ve mırıldan. Do’dan Mi’ye çıkarken dört yarım ton, yani bir <strong>büyük üçlü</strong> duyarsın. Şimdi melodiyi piyano eşliğinde dinle. Flütte aynı sıçramayı duyduğun anda bir parmağını kaldır.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Yalnızca Do ve Mi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Piyano eşliğinde flüt</button>
+          </div>
+        </div>
+
+        <h3>Neden daha zor?</h3>
+        <p>Alıştırmada hangi iki notayı karşılaştıracağın belli. Şarkıda önce <strong>tek bir partiyi takip etmen</strong> ve o partide <strong>art arda gelen iki notayı seçmen</strong> gerekiyor. Piyanonun pes bir notasından flüte geçersen bambaşka bir aralık duyarsın.</p>
+        <p>Ritmin de etkisi var. İlk örnekte Do’yu mırıldanmak için zamanın vardı. Melodide ise Do’dan yalnızca çeyrek saniye sonra Mi geliyor. Uzun Mi çok daha belirgin. Oradan başlayabilirsin.</p>
+
+        <div class="article-highlight-box">
+          <h3>Uzun notadan bir nota geriye git</h3>
+          <p>Flütü piyanosuz dinle. Ortadaki uzun Mi’ye eşlik et. Bir daha dinle ve hemen öncesindeki kısa notayı da söyle.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Yalnız flüt</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">Mi</span><span data-pitch="D">Re</span><span class="target" data-pitch="C">Do</span><span class="target" data-pitch="E">Mi</span><span data-pitch="F">Fa</span><span data-pitch="D">Re</span><span data-pitch="C">Do</span>
+          </div>
+          <p>Flütün çaldığı notalar Mi – Re – <strong>Do – Mi</strong> – Fa – Re – Do. Aradığın büyük üçlüyü üçüncü ve dördüncü notalar oluşturuyor.</p>
+        </div>
+
+        <h3>Sıradaki notayı şimdiden duyabiliyor musun?</h3>
+        <p>Bu kez flüt Do’dan sonra susuyor. Sonraki notayı zihninde canlandır ve “la” hecesiyle söyle. Sonra müzik cümlesinin tamamını çal ve piyano eşliğinde flütle birlikte söyle.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Do’ya kadar</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Piyanoyla kontrol et</button>
+        </div>
+
+        <h3>Bildiğin bir şarkı nasıl yardımcı olur?</h3>
+        <p>Bildiğin bir şarkının başlangıcı üçlüyü tanımana yardımcı olabilir. Ama belki de sıçramayı yalnızca ritim ve sonraki notalar da şarkıyla örtüştüğünde tanıyorsun. Sadece ilk iki notayı söyle. İkinciden sonra dur. İki notayı önce hızlı, sonra yavaş, en son da başka bir başlangıç sesinden söyle.</p>
+
+        <div class="article-highlight-box">
+          <h3>Yeni bir başlangıç sesiyle dinleme testi</h3>
+          <p>İki melodi de Sol ve Fa ile başlıyor. <strong>İkinci notadan üçüncüye</strong> sıçramayı dinle. Hangi melodide flüt Fa’dan bir büyük üçlü yukarı çıkıyor?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ A melodisi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ B melodisi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Dinleme testinin cevabı</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>B melodisi.</strong> Fa’dan La’ya dört yarım ton var, tıpkı Do’dan Mi’ye olduğu gibi. A melodisinde flüt Fa’dan La♭’e yalnızca üç yarım ton çıkıyor. Bu bir küçük üçlü. İki örnekte de Fa’ya eşlik et ve ardından ne kadar tizleşmen gerektiğine dikkat et.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Bir sonraki şarkıda dene</h3>
+        <p>Nakaratta uzun bir nota bul. Birkaç saniye geri sar. Sadece uzun notanın hemen öncesindeki notayı ve ardından uzun notayı söyle. Sözleri bırakıp iki notayı “la” hecesiyle tekrarla. Böylece şarkıdan kendi aralık alıştırmanı oluşturdun.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_TR = {"2,1":"<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.","3,2":"<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.","4,3":"<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.","5,4":"<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.","6,5":"<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.","5,3":"<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.","45,32":"<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!","16,15":"<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."};
 const PHYSICS_OVERTONES_TR = [{"num":1,"note":"Do2","ratio":"1× · Kök ses","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Tam beşli","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · Büyük 3'lü","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Tam beşli","freq":392.46,"special":false},{"num":7,"note":"~Si♭4*","ratio":"7× · Doğal 7'li","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · Büyük 2'li","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · Büyük 3'lü","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa♯*","ratio":"11× · Alp Fa'sı","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Tam beşli","freq":784.92,"special":false}];

@@ -3285,6 +3285,65 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>فون کے اسپیکر سے بیس کی آواز</h3>
         <p>شاید آپ نے چھوٹے اسپیکر پر یہ محسوس کیا ہو۔ بیس لائن کے سب سے نیچے سُر اس پر بمشکل سنائی دیتے ہیں، پھر بھی آپ بیس لائن گنگنا سکتے ہیں۔ اکثر صرف اوورٹونز ہی سے اندازہ ہو جاتا ہے کہ بیس کس طرف جا رہی ہے۔</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"مجھے گانوں میں انٹرول کیوں پہچان میں نہیں آتے؟","subtitle":"دھن میں میجر تھرڈ تلاش کیجیے اور چھوٹا ہوا سُر گائیے۔","tag":"گانوں میں انٹرول","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>سُر کہاں چھلانگ لگاتا ہے؟</h2>
+        <p class="article-lead">دو سُر، سوچنے کے لیے ایک لمحہ اور جواب مل گیا۔ گانے میں آپ ابھی سوچ ہی رہے ہوتے ہیں کہ دھن تین سُر آگے نکل جاتی ہے۔ اس جگہ کو دوبارہ تلاش کرنے کے لیے یہ طریقے آزمائیے۔</p>
+
+        <div class="article-highlight-box">
+          <h3>پہلے الگ، پھر دھن کے بیچ میں</h3>
+          <p>بانسری کے دونوں سُر سنیے اور گنگنائیے۔ ⁦C⁩ سے ⁦E⁩ تک اوپر جانے میں چار سیمی ٹون کا فاصلہ ہے، یعنی ایک <strong>میجر تھرڈ</strong>۔ اب پیانو کے ساتھ دھن سنیے۔ بانسری پر وہی چھلانگ سنائی دے تو ایک انگلی اٹھائیے۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ صرف ⁦C⁩ اور ⁦E⁩</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ پیانو کے ساتھ بانسری</button>
+          </div>
+        </div>
+
+        <h3>یہ زیادہ مشکل کیوں ہے؟</h3>
+        <p>مشق میں آپ کو پہلے سے معلوم ہوتا ہے کہ کن دو سُروں کا موازنہ کرنا ہے۔ گانے میں پہلے <strong>ایک آواز پر دھیان دیجیے</strong> اور پھر <strong>اس کے دو لگاتار سُر چنیے</strong>۔ اگر آپ پیانو کے کسی نیچے سُر سے بانسری کی طرف دھیان لے جائیں تو بالکل مختلف انٹرول سنائی دے گا۔</p>
+        <p>تال کا بھی اثر ہوتا ہے۔ پہلے آپ کے پاس ⁦C⁩ گنگنانے کا وقت تھا۔ دھن میں ⁦C⁩ کے صرف چوتھائی سیکنڈ بعد ⁦E⁩ آ جاتا ہے۔ یہ لمبا ⁦E⁩ زیادہ نمایاں ہے۔ یہیں سے شروع کیجیے۔</p>
+
+        <div class="article-highlight-box">
+          <h3>لمبے سُر سے ایک سُر پیچھے جائیے</h3>
+          <p>پیانو کے بغیر بانسری سنیے۔ درمیان کا لمبا ⁦E⁩ ساتھ گائیے۔ دوبارہ سنیے اور اس سے ٹھیک پہلے والا مختصر سُر بھی ساتھ گائیے۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ صرف بانسری</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>بانسری کے سُر ہیں ⁦E ‑ D ‑ <strong>C ‑ E</strong> ‑ F ‑ D ‑ C⁩۔ تیسرا اور چوتھا سُر مل کر وہ میجر تھرڈ بناتے ہیں جس کی آپ کو تلاش ہے۔</p>
+        </div>
+
+        <h3>کیا اگلا سُر ابھی سے سنائی دے رہا ہے؟</h3>
+        <p>اس بار بانسری ⁦C⁩ کے بعد رک جاتی ہے۔ اگلے سُر کا تصور کیجیے اور اسے «لا» پر گائیے۔ پھر پورا ٹکڑا چلائیے اور پیانو کی سنگت میں بانسری کے ساتھ گائیے۔</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ ⁦C⁩ تک</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ پیانو کے ساتھ جانچیے</button>
+        </div>
+
+        <h3>جانا پہچانا گانا کیسے مدد کرتا ہے؟</h3>
+        <p>کسی مانوس گانے کی شروعات سے تھرڈ پہچاننے میں مدد مل سکتی ہے۔ لیکن شاید آپ کو چھلانگ اسی وقت پہچان میں آتی ہو جب تال اور اگلے سُر بھی گانے سے ملتے ہوں۔ صرف پہلے دو سُر گائیے۔ دوسرے کے بعد رک جائیے۔ دونوں سُر پہلے تیزی سے، پھر آہستہ اور آخر میں کسی اور ابتدائی سُر سے گائیے۔</p>
+
+        <div class="article-highlight-box">
+          <h3>نئے ابتدائی سُر کے ساتھ سماعت کا امتحان</h3>
+          <p>دونوں دھنیں ⁦G⁩ اور پھر ⁦F⁩ سے شروع ہوتی ہیں۔ <strong>دوسرے سُر سے تیسرے سُر تک</strong> کی چھلانگ پر دھیان دیجیے۔ کس دھن میں بانسری ⁦F⁩ سے ایک میجر تھرڈ اوپر جاتی ہے؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ دھن ⁦A⁩</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ دھن ⁦B⁩</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>امتحان کا جواب</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>دھن ⁦B⁩۔</strong> ⁦F⁩ سے ⁦A⁩ تک چار سیمی ٹون ہیں، بالکل جیسے ⁦C⁩ سے ⁦E⁩ تک۔ دھن ⁦A⁩ میں بانسری ⁦F⁩ سے ⁦A♭⁩ تک صرف تین سیمی ٹون اوپر جاتی ہے۔ یہ مائنر تھرڈ ہے۔ دونوں مثالوں میں ⁦F⁩ ساتھ گائیے اور غور کیجیے کہ اس کے بعد آپ کو کتنا اوپر جانا پڑتا ہے۔</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>اگلی بار گانا سنتے ہوئے</h3>
+        <p>گانے کے مکھڑے میں کوئی لمبا سُر تلاش کیجیے۔ چند سیکنڈ پیچھے جائیے۔ صرف اس سے ٹھیک پہلے والا سُر اور پھر وہ لمبا سُر گائیے۔ الفاظ کے بغیر دونوں سُر «لا» پر دہرائیے۔ یوں آپ نے گانے سے انٹرول کی اپنی مشق بنا لی۔</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};
 const PHYSICS_OVERTONES_UR = [{"num":1,"note":"C2","ratio":"1× · جڑ","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · آکٹیو","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · پرف۔ ففتھ","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2nd آکٹیو","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · میجر 3rd","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · پرف۔ ففتھ","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · قدرتی 7th","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3rd آکٹیو","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · میجر 2nd","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · میجر 3rd","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · الپہورن ما","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · پرف۔ ففتھ","freq":784.92,"special":false}];

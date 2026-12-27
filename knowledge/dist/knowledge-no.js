@@ -3388,6 +3388,65 @@ const KNOWLEDGE_ARTICLES_NO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bassen fra mobilhøyttaleren</h3>
         <p>Kanskje du har lagt merke til det med en liten høyttaler. Den gjengir knapt de dypeste tonene i en basslinje, men du kan likevel nynne med. Ofte er overtonene nok til at du kan følge bassen.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Hvorfor kjenner jeg ikke igjen intervaller i sanger?","subtitle":"Finn en stor ters i en melodi og syng tonen som mangler.","tag":"Intervaller i sanger","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Lytteforsøk</span>
+        <h2>Hvor er spranget?</h2>
+        <p class="article-lead">To toner, et øyeblikk til å tenke, og du vet svaret. I en sang er melodien allerede tre toner videre mens du ennå tenker. Prøv noen måter å finne igjen stedet på.</p>
+
+        <div class="article-highlight-box">
+          <h3>Først alene, så midt i melodien</h3>
+          <p>Lytt til de to fløytetonene og nynn dem etterpå. Fra C opp til E er det fire halvtoner, en <strong>stor ters</strong>. Spill nå melodien med piano. Løft en finger når du hører fløyten gjøre det samme spranget.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Bare C og E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Fløyte med piano</button>
+          </div>
+        </div>
+
+        <h3>Hvorfor er det vanskeligere?</h3>
+        <p>I øvelsen vet du allerede hvilke to toner du skal sammenligne. I en sang må du først <strong>følge én stemme</strong> og <strong>velge to toner som kommer rett etter hverandre</strong> i den stemmen. Hvis du går fra en dyp pianotone til fløyten, hører du et helt annet intervall.</p>
+        <p>Rytmen spiller også inn. I starten hadde du tid til å nynne C-en. I melodien kommer E-en bare et kvart sekund etter C-en. Den lange E-en er mye lettere å legge merke til. Begynn der.</p>
+
+        <div class="article-highlight-box">
+          <h3>Gå én tone tilbake fra den lange tonen</h3>
+          <p>Lytt til fløyten uten piano. Syng med på den lange E-en i midten. Lytt igjen og ta med den korte tonen rett før.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Fløyte alene</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>Fløyten spiller E – D – <strong>C – E</strong> – F – D – C. Den tredje og fjerde tonen danner den store tersen du leter etter.</p>
+        </div>
+
+        <h3>Hører du allerede neste tone?</h3>
+        <p>Nå stopper fløyten etter C-en. Se for deg hvordan neste tone klinger, og syng den på «la». Spill så hele frasen og syng med fløyten mens pianoet spiller til.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Til og med C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Sjekk med piano</button>
+        </div>
+
+        <h3>Hvordan kan en kjent sang hjelpe?</h3>
+        <p>Starten på en kjent sang kan hjelpe deg å sette navn på en ters. Men kanskje kjenner du bare igjen spranget når rytmen og de neste tonene også stemmer med sangen. Syng bare de to første tonene. Stopp etter den andre. Syng dem raskt, så langsomt og til slutt fra en annen utgangstone.</p>
+
+        <div class="article-highlight-box">
+          <h3>Lyttetest med ny utgangstone</h3>
+          <p>Begge melodiene begynner med G og F. Lytt til spranget fra <strong>andre til tredje tone</strong>. I hvilken melodi går fløyten en stor ters opp fra F?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodi A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodi B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Svar på lyttetesten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodi B.</strong> Fra F til A er det fire halvtoner, akkurat som fra C til E. I melodi A går fløyten fra F til Ass, bare tre halvtoner opp. Det er en liten ters. Syng med på F-en i begge eksemplene og legg merke til hvor langt opp du må etterpå.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Neste gang du hører en sang</h3>
+        <p>Finn en lang tone i refrenget. Spol noen sekunder tilbake. Syng bare tonen rett før og så den lange tonen. Gjenta de to tonene på «la» uten teksten. Nå har du laget din egen intervalløvelse av sangen.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NO = {"2,1":"<strong>Oktav (2 : 1):</strong> To lange grønne grunntonebølger rommer nøyaktig <strong>4 halv-lengde oransje bølger</strong>. I spor 3 gjentar den sammensatte formen seg identisk ved hvert stiplede merke – derfor smelter oktaver nesten sammen til én tone.","3,2":"<strong>Ren kvint (3 : 2):</strong> Mens grunntonen fullfører 2 lange grønne bølger, tegner den øvre tonen nøyaktig <strong>3 oransje bølger</strong>. De låser seg rent sammen igjen annenhver syklus – stødig, åpent og fullt av kraft.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 grønne sykluser faller pent sammen med 4 oransje sykluser, før hele mønsteret starter i takt igjen.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 grønne sykluser møter 5 oransje sykluser. Spor 3 tegner en myk, rullende bølge – den varme klangen bak durakkorder.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 grønne sykluser mot 6 oransje sykluser – litt tettere overlapping enn stor ters, som gir mollharmoni sin inderlige farge.","5,3":"<strong>Stor sekst (5 : 3):</strong> Forholdet 1,67 : 1 – omvendingen av liten ters. Vid, syngende og pent forankret.","45,32":"<strong>Tritonus (45 : 32):</strong> De oransje bølgetoppene nekter å falle sammen med det grønne rutenettet – se hvordan spor 3 blir taggete og urolig av spenning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Begge bølgene beveger seg i nesten samme hastighet og driver sakte inn og ut av takt – noe som skaper de pulserende tykk-og-tynn-svellingene i spor 3 (svevning)."};
 const PHYSICS_OVERTONES_NO = [{"num":1,"note":"C2","ratio":"1× · Grunntone","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · Ren kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2. oktav","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Stor ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · Ren kvint","freq":392.46,"special":false},{"num":7,"note":"~B4*","ratio":"7× · Naturseptim","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3. oktav","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Stor sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Stor ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11× · Alpehorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Ren kvint","freq":784.92,"special":false}];

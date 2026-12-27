@@ -4676,12 +4676,42 @@ button.account-row:focus-visible {
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
+#viewKnowledgeDetail .song-intervals .btn-tool,
 #viewKnowledgeDetail .fundamental-demo .btn-tool {
   min-height: 44px;
 }
 
 #viewKnowledgeDetail .fundamental-demo > .btn-tool {
   align-self: stretch;
+}
+
+.interval-contour {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.2rem;
+  max-width: 24rem;
+  margin: 0.35rem auto;
+  width: 100%;
+  color: var(--raccoon-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.interval-contour > span {
+  background: var(--surface-white);
+  border-radius: var(--radius-sm);
+  padding-block: 0.3rem;
+}
+
+.interval-contour [data-pitch="E"] { margin-top: 0.55rem; }
+.interval-contour [data-pitch="D"] { margin-top: 1.65rem; }
+.interval-contour [data-pitch="C"] { margin-top: 2.75rem; }
+
+.interval-contour > .target {
+  outline: 2px solid currentColor;
+  font-weight: 900;
 }
 
 .partial-strip {

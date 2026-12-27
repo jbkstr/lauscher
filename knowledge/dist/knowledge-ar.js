@@ -3353,6 +3353,65 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>الباص من مكبّر صوت الهاتف</h3>
         <p>ربما لاحظت هذا مع مكبّر صوت صغير. بالكاد يُسمع منه أغلظ نغمات خط الباص، ومع ذلك يمكنك أن تدندن معه. غالبًا ما تكفي التوافقيات لتتبع حركة الباص.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"لماذا لا أتعرّف على المسافات في الأغاني؟","subtitle":"اعثر على ثالثة كبيرة في لحن وغنِّ النغمة الناقصة.","tag":"المسافات في الأغاني","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">تجربة استماع</span>
+        <h2>أين القفزة؟</h2>
+        <p class="article-lead">نغمتان ولحظة للتفكير، وها أنت تعرف الإجابة. أما في الأغنية فيكون اللحن قد سبقك بثلاث نغمات وأنت لا تزال تفكر. جرّب هذه الطرق لتجد الموضع من جديد.</p>
+
+        <div class="article-highlight-box">
+          <h3>المسافة وحدها ثم وسط اللحن</h3>
+          <p>استمع إلى نغمتَي الفلوت ثم دندن بهما. من ⁦C⁩ صعودًا إلى ⁦E⁩ أربعة أنصاف أبعاد، أي <strong>ثالثة كبيرة</strong>. شغّل الآن اللحن بمصاحبة البيانو. ارفع إصبعًا حين تسمع الفلوت يقفز القفزة نفسها.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ ⁦C⁩ و⁦E⁩ فقط</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ فلوت مع بيانو</button>
+          </div>
+        </div>
+
+        <h3>لماذا يصعب الأمر؟</h3>
+        <p>في التمرين تعرف مسبقًا أيّ نغمتين ستقارن. في الأغنية عليك أولًا أن <strong>تتابع صوتًا واحدًا</strong> ثم <strong>تختار نغمتين متتاليتين</strong> فيه. إذا انتقلت من نغمة غليظة في البيانو إلى الفلوت فستسمع مسافة مختلفة تمامًا.</p>
+        <p>للإيقاع دور أيضًا. في البداية كان لديك وقت لتدندن بنغمة ⁦C⁩. في اللحن تأتي ⁦E⁩ بعد ⁦C⁩ بربع ثانية فقط. نغمة ⁦E⁩ الطويلة أوضح بكثير. ابدأ منها.</p>
+
+        <div class="article-highlight-box">
+          <h3>من النغمة الطويلة ارجع نغمة واحدة</h3>
+          <p>استمع إلى الفلوت من دون البيانو. غنِّ معه نغمة ⁦E⁩ الطويلة في الوسط. استمع مرة أخرى وأضف النغمة القصيرة التي تسبقها مباشرة.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ الفلوت وحده</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>يعزف الفلوت ⁦E ‑ D ‑ <strong>C ‑ E</strong> ‑ F ‑ D ‑ C⁩. المسافة بين النغمتين الثالثة والرابعة هي الثالثة الكبيرة التي تبحث عنها.</p>
+        </div>
+
+        <h3>هل تسمع النغمة التالية في خيالك؟</h3>
+        <p>هذه المرة يتوقف الفلوت بعد ⁦C⁩. تخيّل النغمة التالية وغنِّها على المقطع «لا». ثم شغّل الجملة كاملة وغنِّ مع الفلوت بمصاحبة البيانو.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ حتى نغمة ⁦C⁩</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ تحقّق مع البيانو</button>
+        </div>
+
+        <h3>كيف تساعدك أغنية مألوفة؟</h3>
+        <p>قد تساعدك بداية أغنية تعرفها على تمييز مسافة الثالثة. لكنك قد لا تتعرّف على القفزة إلا إذا تطابق الإيقاع والنغمات التالية أيضًا مع الأغنية. غنِّ أول نغمتين فقط. توقّف بعد الثانية. غنِّهما بسرعة ثم ببطء ثم غيّر نغمة البداية وغنِّهما من جديد.</p>
+
+        <div class="article-highlight-box">
+          <h3>اختبار سمعي بنغمة بداية جديدة</h3>
+          <p>يبدأ اللحنان بنغمة ⁦G⁩ ثم ⁦F⁩. استمع إلى القفزة من <strong>النغمة الثانية إلى الثالثة</strong>. في أيّ لحن يصعد الفلوت ثالثة كبيرة من ⁦F⁩؟</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ اللحن ⁦A⁩</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ اللحن ⁦B⁩</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>إجابة الاختبار السمعي</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>اللحن ⁦B⁩.</strong> من ⁦F⁩ إلى ⁦A⁩ أربعة أنصاف أبعاد، تمامًا كما من ⁦C⁩ إلى ⁦E⁩. في اللحن ⁦A⁩ يصعد الفلوت من ⁦F⁩ إلى ⁦A♭⁩ ثلاثة أنصاف أبعاد فقط. هذه ثالثة صغيرة. غنِّ نغمة ⁦F⁩ في المثالين ولاحظ كم عليك أن تصعد بعدها.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>مع الأغنية التالية</h3>
+        <p>ابحث عن نغمة طويلة في اللازمة. ارجع بضع ثوانٍ إلى الوراء. غنِّ فقط النغمة التي تسبقها مباشرة ثم النغمة الطويلة نفسها. كرّر النغمتين على المقطع «لا» من دون الكلمات. هكذا صنعت من الأغنية تمرينك الخاص على المسافات.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];
