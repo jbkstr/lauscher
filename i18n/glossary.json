@@ -231,6 +231,23 @@
       "tone": "du, roligt og opmuntrende. Giv én konkret lytteopgave ad gangen.",
       "brand": "Lauscher / Lauschebär",
       "notes": "Dänische Rechtschreibung, Anführungszeichen »…«. Klang: tone, Notenbild: node. Intervalle: stor/lille, Tongeschlecht: dur/mol. Niveau für Schwierigkeit, trin für Tonleiterstufen."
+    },
+    "fi": {
+      "name": "Suomi",
+      "htmlLang": "fi",
+      "dir": "ltr",
+      "defaultNotation": "de",
+      "noteNames": {
+        "chords": "Buchstaben nach Einstellung, standardmäßig H und B (Fis, Es).",
+        "keys": "Dur groß, Moll klein, mit Bindestrich: C-duuri, a-molli",
+        "singing": "Do, Re, Mi, Fa, Sol, La, Ti als relative Silben (Do = Grundton), in allen Sprachen gleich",
+        "examples": ["B-duuri", "H-duuri", "fis-molli", "a-molli"]
+      },
+      "tone": "sinä (Du-Form), rauhallinen, selkeä ja kannustava",
+      "avoid": ["te", "teidän", "teitä", "teille", "teillä", "*tte"],
+      "allow": ["\\ble\\W+te\\b", "\\bte\\W+(do|n)\\b", "\\bti/te\\b", "\\bte on kokosävelaskel", "\"te\":", "\"syllable\":\"te\"", "<strong>te</strong>"],
+      "brand": "Lauscher / Lauschebär",
+      "notes": "Klang: sävel, Notenbild: nuotti. Intervalle suuri/pieni/puhdas, Tongeschlecht duuri/molli. Akkordgrundton: pohjasävel, Grundton von Tonleiter, Modus und Bordun: perussävel. Niveau für Schwierigkeit: taso, Tonleiterstufe: aste. Anführungszeichen ”…”, Gedankenstrich mit Leerzeichen, geschütztes Leerzeichen vor % und Einheiten, Dezimalkomma. Intervallkürzel national p/s (pieni/suuri), P für puhdas. Platzhalter {key} (C-duuri, a-molli) darf Endungen tragen: {key}ssa, {key}n, {key}sta. Zweiteilige Namen wie {interval} (suuri terssi) nie beugen, sondern mit Doppelpunkt anschließen. Nach Zahlen steht der Partitiv (2 säveltä), nur nach 1 der Nominativ (1 sävel). Eigenname gebeugt: Lauscherin, Lauscherissa, Lauschebärin."
     }
   },
   "terms": {
@@ -252,7 +269,11 @@
         "ur": "ہوم",
         "ar": "الرئيسية",
         "el": "Αρχική",
-        "da": "Forside"
+        "da": "Forside",
+        "fi": "Etusivu"
+      },
+      "avoid": {
+        "fi": ["kotisivu"]
       }
     },
     "ui.account": {
@@ -273,7 +294,11 @@
         "ur": "میرا اکاؤنٹ",
         "ar": "حسابي",
         "el": "Ο λογαριασμός μου",
-        "da": "Min konto"
+        "da": "Min konto",
+        "fi": "Oma profiili"
+      },
+      "avoid": {
+        "fi": ["oma tili"]
       }
     },
     "ui.tools": {
@@ -294,7 +319,8 @@
         "ur": "اوزار",
         "ar": "الأدوات",
         "el": "Εργαλεία",
-        "da": "Værktøjer"
+        "da": "Værktøjer",
+        "fi": "Työkalut"
       }
     },
     "ui.knowledge": {
@@ -315,7 +341,8 @@
         "ur": "علم و معلومات",
         "ar": "المعرفة",
         "el": "Γνώσεις",
-        "da": "Viden"
+        "da": "Viden",
+        "fi": "Tietopankki"
       },
       "variants": {
         "ur": ["علم"]
@@ -339,7 +366,8 @@
         "ur": "ترتیبات",
         "ar": "الإعدادات",
         "el": "Ρυθμίσεις",
-        "da": "Indstillinger"
+        "da": "Indstillinger",
+        "fi": "Asetukset"
       },
       "variants": {
         "fr": ["réglages"]
@@ -363,7 +391,8 @@
         "ur": "مشق",
         "ar": "تمرين",
         "el": "Άσκηση",
-        "da": "Øvelse"
+        "da": "Øvelse",
+        "fi": "Harjoitus"
       },
       "avoid": {
         "de": ["Modul"],
@@ -376,7 +405,8 @@
         "uk": ["модуль вправ", "модулі вправ"],
         "ur": ["مشق ماڈیول*"],
         "ar": ["وحدة التمرين"],
-        "el": ["ενότητα ασκήσεων"]
+        "el": ["ενότητα ασκήσεων"],
+        "fi": ["moduuli*"]
       },
       "allow": {
         "de": ["Modul ‚Physik & Klang‘"]
@@ -403,11 +433,13 @@
         "ur": "لیول",
         "ar": "المستوى",
         "el": "Επίπεδο",
-        "da": "Niveau"
+        "da": "Niveau",
+        "fi": "Taso"
       },
       "avoid": {
         "ur": ["درجہ 1", "درجہ 2", "درجہ 3", "درجہ 4", "درجہ 5"],
-        "el": ["βαθμίδα δυσκολίας"]
+        "el": ["βαθμίδα δυσκολίας"],
+        "fi": ["vaikeusaste*"]
       },
       "allow": {
         "ur": ["درجہ 6-"]
@@ -431,7 +463,8 @@
         "ur": "روزانہ راؤنڈ",
         "ar": "جولة اليوم",
         "el": "Γύρος της ημέρας",
-        "da": "Dagens runde"
+        "da": "Dagens runde",
+        "fi": "Päivän kierros"
       }
     },
     "ui.learning_path": {
@@ -452,7 +485,8 @@
         "ur": "سیکھنے کا راستہ",
         "ar": "مسار التعلّم",
         "el": "Μονοπάτι μάθησης",
-        "da": "Læringsforløb"
+        "da": "Læringsforløb",
+        "fi": "Oppimispolku"
       }
     },
     "ui.exam": {
@@ -473,7 +507,8 @@
         "ur": "امتحان",
         "ar": "اختبار",
         "el": "Εξέταση",
-        "da": "Prøve"
+        "da": "Prøve",
+        "fi": "Koe"
       }
     },
     "ui.homework": {
@@ -494,7 +529,14 @@
         "ur": "ہوم ورک",
         "ar": "الواجبات",
         "el": "Εργασία",
-        "da": "Lektier"
+        "da": "Lektier",
+        "fi": "Kotitehtävät"
+      },
+      "variants": {
+        "fi": ["kotitehtävä"]
+      },
+      "avoid": {
+        "fi": ["läksy*"]
       }
     },
     "ui.milestones": {
@@ -515,13 +557,15 @@
         "ur": "سنگِ میل",
         "ar": "الإنجازات",
         "el": "Ορόσημα",
-        "da": "Milepæle"
+        "da": "Milepæle",
+        "fi": "Saavutukset"
       },
       "avoid": {
         "es": ["hito*"],
         "pl": ["kamie* milow*"],
         "tr": ["kilometre taş*"],
-        "el": ["επιτεύγματα"]
+        "el": ["επιτεύγματα"],
+        "fi": ["virstanpylvä*"]
       }
     },
     "ui.explorer_mode": {
@@ -542,11 +586,13 @@
         "ur": "ایکسپلورر موڈ",
         "ar": "وضع الاستكشاف",
         "el": "Λειτουργία εξερεύνησης",
-        "da": "Gå på opdagelse"
+        "da": "Gå på opdagelse",
+        "fi": "Löytöretkitila"
       },
       "variants": {
         "no": ["utforskermodus"],
-        "el": ["Εξερεύνηση"]
+        "el": ["Εξερεύνηση"],
+        "fi": ["löytöretki"]
       }
     },
     "ui.listen_only": {
@@ -567,7 +613,8 @@
         "ur": "صرف سنیں",
         "ar": "استماع فقط",
         "el": "Μόνο ακρόαση",
-        "da": "Lyt kun"
+        "da": "Lyt kun",
+        "fi": "Vain kuuntelu"
       }
     },
     "ui.listening_comparison": {
@@ -588,7 +635,8 @@
         "ur": "سماعتی موازنہ",
         "ar": "المقارنة السمعية",
         "el": "Σύγκριση ακοής",
-        "da": "Lyttesammenligning"
+        "da": "Lyttesammenligning",
+        "fi": "Kuunteluvertailu"
       }
     },
     "ui.comparison_round": {
@@ -609,7 +657,8 @@
         "ur": "راؤنڈ",
         "ar": "الجولة",
         "el": "Έλεγχος",
-        "da": "Runde"
+        "da": "Runde",
+        "fi": "Kierros"
       }
     },
     "ui.play_example": {
@@ -630,7 +679,8 @@
         "ur": "سنیں",
         "ar": "تشغيل",
         "el": "Άκου",
-        "da": "Afspil"
+        "da": "Afspil",
+        "fi": "Soita"
       },
       "variants": {
         "es": ["oír"],
@@ -657,7 +707,8 @@
         "ur": "سنیں",
         "ar": "استمع",
         "el": "Άκου",
-        "da": "Lyt"
+        "da": "Lyt",
+        "fi": "Kuuntele"
       },
       "sharedWith": {
         "fr": ["ui.play_example"],
@@ -686,7 +737,8 @@
         "ur": "دوبارہ",
         "ar": "إعادة",
         "el": "Ξανά",
-        "da": "En gang til"
+        "da": "En gang til",
+        "fi": "Uudelleen"
       },
       "variants": {
         "en": ["try again"],
@@ -719,7 +771,8 @@
         "ur": "اگلا",
         "ar": "التالي",
         "el": "Επόμενο",
-        "da": "Næste"
+        "da": "Næste",
+        "fi": "Seuraava"
       }
     },
     "ui.skip": {
@@ -740,7 +793,8 @@
         "ur": "چھوڑیں",
         "ar": "تخطّي",
         "el": "Παράλειψη",
-        "da": "Spring over"
+        "da": "Spring over",
+        "fi": "Ohita"
       },
       "variants": {
         "tr": ["atla"]
@@ -764,7 +818,8 @@
         "ur": "درست!",
         "ar": "صحيح!",
         "el": "Σωστά!",
-        "da": "Rigtigt!"
+        "da": "Rigtigt!",
+        "fi": "Oikein!"
       },
       "variants": {
         "en": ["right", "target"],
@@ -796,7 +851,8 @@
         "ur": "بالکل درست نہیں",
         "ar": "ليس تماماً",
         "el": "Όχι ακριβώς",
-        "da": "Ikke helt"
+        "da": "Ikke helt",
+        "fi": "Ei aivan"
       },
       "variants": {
         "es": ["casi"],
@@ -822,7 +878,8 @@
         "ur": "غیر جانبدار",
         "ar": "محايد",
         "el": "Ουδέτερο",
-        "da": "Neutral"
+        "da": "Neutral",
+        "fi": "Neutraali"
       }
     },
     "ui.share_settings": {
@@ -843,7 +900,8 @@
         "ur": "ترتیبات شیئر کریں",
         "ar": "مشاركة الإعدادات",
         "el": "Κοινοποίηση ρυθμίσεων",
-        "da": "Del indstillinger"
+        "da": "Del indstillinger",
+        "fi": "Jaa asetukset"
       }
     },
     "ui.tuner": {
@@ -864,7 +922,8 @@
         "ur": "ٹیونر",
         "ar": "الموالِف",
         "el": "Κουρδιστήρι",
-        "da": "Tuner"
+        "da": "Tuner",
+        "fi": "Viritysmittari"
       },
       "variants": {
         "nl": ["stemapparaat"]
@@ -888,7 +947,8 @@
         "ur": "آزاد مشق",
         "ar": "العزف الحر",
         "el": "Ελεύθερο παίξιμο",
-        "da": "Frit spil"
+        "da": "Frit spil",
+        "fi": "Vapaa soitto"
       }
     },
     "ui.vocal_warmup": {
@@ -909,7 +969,11 @@
         "ur": "ووکل وارم اپ",
         "ar": "الإحماء الصوتي",
         "el": "Ζέσταμα φωνής",
-        "da": "Opvarmning"
+        "da": "Opvarmning",
+        "fi": "Äänenavaus"
+      },
+      "avoid": {
+        "fi": ["äänen lämmittely"]
       }
     },
     "music.starting_note_interval": {
@@ -930,7 +994,8 @@
         "ur": "ابتدائی سُر",
         "ar": "نغمة البداية",
         "el": "Αρχική νότα",
-        "da": "Udgangstone"
+        "da": "Udgangstone",
+        "fi": "Lähtösävel"
       },
       "variants": {
         "sv": ["utgångston"]
@@ -954,7 +1019,8 @@
         "ur": "ابتدائی سُر",
         "ar": "نغمة البداية",
         "el": "Αρχική νότα",
-        "da": "Starttone"
+        "da": "Starttone",
+        "fi": "Aloitussävel"
       },
       "sharedWith": {
         "en": ["music.starting_note_interval"],
@@ -986,7 +1052,8 @@
         "ur": "بنیادی سُر",
         "ar": "القرار",
         "el": "Θεμέλιος",
-        "da": "Grundtone"
+        "da": "Grundtone",
+        "fi": "Perussävel"
       },
       "variants": {
         "es": ["tónica"],
@@ -996,12 +1063,14 @@
         "uk": ["тоніка"],
         "ur": ["جڑ"],
         "ar": ["النغمة الأساسية", "الأساس"],
-        "el": ["τονική", "βασική νότα"]
+        "el": ["τονική", "βασική νότα"],
+        "fi": ["pohjasävel"]
       },
       "avoid": {
         "es": ["nota raíz"],
         "it": ["nota radice"],
-        "el": ["νότα ρίζα", "ρίζα της συγχορδίας"]
+        "el": ["νότα ρίζα", "ρίζα της συγχορδίας"],
+        "fi": ["juurisävel*", "juuriääni*"]
       },
       "exceptions": {
         "pl": "„Pryma“ nur für den Grundton eines Akkords, „tonika“ für den einer Tonart.",
@@ -1026,12 +1095,14 @@
         "ur": "سیمی ٹون",
         "ar": "نصف بُعد",
         "el": "Ημιτόνιο",
-        "da": "halvtone"
+        "da": "halvtone",
+        "fi": "Puolisävelaskel"
       },
       "variants": {
         "ur": ["نیم سُر"],
         "ar": ["نصف نغمة", "نصف درجة"],
-        "tr": ["yarım ses"]
+        "tr": ["yarım ses"],
+        "fi": ["puoliaskel"]
       },
       "avoid": {
         "en": ["half step"],
@@ -1041,7 +1112,8 @@
         "nl": ["halve stap*"],
         "pl": ["półkrok*"],
         "uk": ["півкрок*"],
-        "el": ["μισό βήμα", "μισά βήματα"]
+        "el": ["μισό βήμα", "μισά βήματα"],
+        "fi": ["puolisointu*", "semitoni*"]
       },
       "allow": {
         "en": ["\\bhalf[- ]step\\s+down\\b", "\\bwhole\\s+and\\s+half\\s+steps?\\b", "\\bhalf[- ]step\\s+bends?\\b", "\\bbend up by a half step\\b"]
@@ -1068,18 +1140,21 @@
         "ur": "پورا سُر",
         "ar": "بُعد كامل",
         "el": "Τόνος",
-        "da": "heltone"
+        "da": "heltone",
+        "fi": "Kokosävelaskel"
       },
       "variants": {
         "en": ["whole step"],
         "tr": ["tam ton"],
-        "el": ["ολόκληρος τόνος"]
+        "el": ["ολόκληρος τόνος"],
+        "fi": ["kokoaskel"]
       },
       "exceptions": {
         "en": "Bei Bending und Tonleiter-Formeln sind 'whole-step bend' und 'whole and half steps' üblich."
       },
       "avoid": {
-        "el": ["ολόκληρο βήμα"]
+        "el": ["ολόκληρο βήμα"],
+        "fi": ["kokosointu*"]
       }
     },
     "music.interval": {
@@ -1100,7 +1175,8 @@
         "ur": "انٹرول",
         "ar": "المسافة",
         "el": "Διάστημα",
-        "da": "Interval"
+        "da": "Interval",
+        "fi": "Intervalli"
       },
       "variants": {
         "ur": ["وقفہ"],
@@ -1125,7 +1201,8 @@
         "ur": "آکٹیو",
         "ar": "أوكتاف",
         "el": "Οκτάβα",
-        "da": "Oktav"
+        "da": "Oktav",
+        "fi": "Oktaavi"
       },
       "variants": {
         "el": ["ογδόη"]
@@ -1149,11 +1226,13 @@
         "ur": "کورڈ",
         "ar": "تآلف",
         "el": "Συγχορδία",
-        "da": "Akkord"
+        "da": "Akkord",
+        "fi": "Sointu"
       },
       "avoid": {
         "ur": ["کارڈ*"],
-        "el": ["ακόρντο", "ακόρντα"]
+        "el": ["ακόρντο", "ακόρντα"],
+        "fi": ["akordi*"]
       },
       "allow": {
         "ur": ["کارڈز اور خانے", "دکھانے والے کارڈ", "کارڈ A، B یا C", "\\{web\\} والے کارڈ", "کوئیک اسٹارٹ کارڈز", "مشقوں کے کارڈز", "(?:Flat|Neutral)(?:<[^>]+>)?\\s*کارڈ", "بائیں کارڈ\\)"]
@@ -1180,11 +1259,13 @@
         "ur": "ٹرائڈ",
         "ar": "تآلف ثلاثي",
         "el": "Τρίφωνη συγχορδία",
-        "da": "Treklang"
+        "da": "Treklang",
+        "fi": "Kolmisointu"
       },
       "avoid": {
         "ur": ["ٹرائی ایڈ"],
-        "el": ["τριάδα συγχορδίας"]
+        "el": ["τριάδα συγχορδίας"],
+        "fi": ["triadi*"]
       },
       "variants": {
         "el": ["τρίφωνη"]
@@ -1208,10 +1289,15 @@
         "ur": "سیونتھ کورڈ",
         "ar": "تآلف سباعي",
         "el": "Συγχορδία με εβδόμη",
-        "da": "Septimakkord"
+        "da": "Septimakkord",
+        "fi": "Septimisointu"
       },
       "variants": {
-        "el": ["συγχορδία εβδόμης"]
+        "el": ["συγχορδία εβδόμης"],
+        "fi": ["nelisointu"]
+      },
+      "avoid": {
+        "fi": ["seitsemännen sointu*"]
       }
     },
     "music.inversion": {
@@ -1232,13 +1318,15 @@
         "ur": "انورژن",
         "ar": "الانقلاب",
         "el": "Αναστροφή",
-        "da": "Omvending"
+        "da": "Omvending",
+        "fi": "Käännös"
       },
       "variants": {
         "ur": ["اُلٹاؤ", "الٹ"]
       },
       "avoid": {
-        "el": ["αντιστροφή συγχορδίας"]
+        "el": ["αντιστροφή συγχορδίας"],
+        "fi": ["1. inversio*", "2. inversio*", "soinnun inversio*", "sointuinversio*"]
       }
     },
     "music.major": {
@@ -1259,7 +1347,8 @@
         "ur": "میجر",
         "ar": "كبير",
         "el": "Μείζονα",
-        "da": "Dur"
+        "da": "Dur",
+        "fi": "Duuri"
       },
       "avoid": {
         "nl": ["majoor*"],
@@ -1287,7 +1376,8 @@
         "ur": "مائنر",
         "ar": "صغير",
         "el": "Ελάσσονα",
-        "da": "Mol"
+        "da": "Mol",
+        "fi": "Molli"
       },
       "avoid": {
         "nl": ["minor toonsoort"],
@@ -1315,7 +1405,8 @@
         "ur": "کلید",
         "ar": "المقام",
         "el": "Τονικότητα",
-        "da": "Toneart"
+        "da": "Toneart",
+        "fi": "Sävellaji"
       },
       "variants": {
         "tr": ["tonalite"],
@@ -1328,7 +1419,8 @@
         "it": ["chiave maggiore", "chiave minore"],
         "pl": ["klucz durow*", "klucz molow*"],
         "uk": ["мажорний ключ", "мінорний ключ"],
-        "el": ["μείζον κλειδί", "έλασσον κλειδί", "μουσικό κλειδί"]
+        "el": ["μείζον κλειδί", "έλασσον κλειδί", "μουσικό κλειδί"],
+        "fi": ["musiikkiavain*"]
       }
     },
     "music.scale": {
@@ -1349,14 +1441,17 @@
         "ur": "اسکیل",
         "ar": "السلم الموسيقي",
         "el": "Κλίμακα",
-        "da": "Skala"
+        "da": "Skala",
+        "fi": "Asteikko"
       },
       "variants": {
         "pl": ["gama"],
-        "tr": ["dizi"]
+        "tr": ["dizi"],
+        "fi": ["sävelasteikko"]
       },
       "avoid": {
-        "el": ["σκάλα"]
+        "el": ["σκάλα"],
+        "fi": ["skaala*"]
       },
       "allow": {
         "el": ["μια σκάλα", "σαν σκάλα", "αναπνευστική σκάλα", "σκάλα( του)? (farinelli|φαρινέλι)"]
@@ -1380,11 +1475,15 @@
         "ur": "موڈز",
         "ar": "الأنماط",
         "el": "Τρόποι",
-        "da": "Kirketonearter"
+        "da": "Kirketonearter",
+        "fi": "Moodit"
       },
       "avoid": {
         "no": ["moduser*"],
         "el": ["μόντες", "δωρικ*", "φρυγικ*", "λυδικ*", "μιξολυδικ*", "λοκρικ*"]
+      },
+      "variants": {
+        "fi": ["kirkkosävellajit", "moodi"]
       }
     },
     "music.circle_of_fifths": {
@@ -1405,10 +1504,12 @@
         "ur": "سرکل آف ففتھس",
         "ar": "دائرة الخامسات",
         "el": "Κύκλος των πεμπτών",
-        "da": "Kvintcirklen"
+        "da": "Kvintcirklen",
+        "fi": "Kvinttiympyrä"
       },
       "avoid": {
-        "el": ["κύκλος των πέμπτων"]
+        "el": ["κύκλος των πέμπτων"],
+        "fi": ["viidesosien ympyrä*", "kvinttikehä*"]
       }
     },
     "music.tonic": {
@@ -1429,10 +1530,14 @@
         "ur": "ٹانک",
         "ar": "درجة القرار",
         "el": "Τονική",
-        "da": "Tonika"
+        "da": "Tonika",
+        "fi": "Toonika"
       },
       "variants": {
         "ar": ["التونيك", "القرار"]
+      },
+      "avoid": {
+        "fi": ["tonikki*"]
       }
     },
     "music.dominant": {
@@ -1453,7 +1558,8 @@
         "ur": "ڈومیننٹ",
         "ar": "المسيطرة",
         "el": "Δεσπόζουσα",
-        "da": "Dominant"
+        "da": "Dominant",
+        "fi": "Dominantti"
       },
       "variants": {
         "ar": ["المسيطر"]
@@ -1480,10 +1586,14 @@
         "ur": "سب ڈومیننٹ",
         "ar": "تحت المسيطرة",
         "el": "Υποδεσπόζουσα",
-        "da": "Subdominant"
+        "da": "Subdominant",
+        "fi": "Subdominantti"
       },
       "variants": {
         "ar": ["تحت المسيطر"]
+      },
+      "avoid": {
+        "fi": ["alidominantti*"]
       }
     },
     "music.leading_tone": {
@@ -1504,7 +1614,8 @@
         "ur": "لیڈنگ ٹون",
         "ar": "النغمة الحساسة",
         "el": "Προσαγωγέας",
-        "da": "Ledetone"
+        "da": "Ledetone",
+        "fi": "Johtosävel"
       },
       "avoid": {
         "no": ["leietone*", "ledende tone*"],
@@ -1512,7 +1623,8 @@
         "nl": ["leidende to*"],
         "pl": ["nut* prowadząc*"],
         "uk": ["вступн* тон*"],
-        "el": ["οδηγητικ* τόνο*", "οδηγός τόνος"]
+        "el": ["οδηγητικ* τόνο*", "οδηγός τόνος"],
+        "fi": ["johtava sävel", "johtavan sävelen", "johtoääni*"]
       }
     },
     "music.cadence": {
@@ -1533,16 +1645,19 @@
         "ur": "کیڈنس",
         "ar": "قفلة موسيقية",
         "el": "Πτώση",
-        "da": "Kadence"
+        "da": "Kadence",
+        "fi": "Kadenssi"
       },
       "variants": {
         "uk": ["зворот"],
-        "en": ["chord loop"]
+        "en": ["chord loop"],
+        "fi": ["lopuke"]
       },
       "avoid": {
         "ur": ["کیڈینس*"],
         "nl": ["cadans*"],
-        "el": ["καντέντσα*", "κατάληξη συγχορδιών"]
+        "el": ["καντέντσα*", "κατάληξη συγχορδιών"],
+        "fi": ["poljento*"]
       }
     },
     "music.cadence_endings": {
@@ -1563,7 +1678,8 @@
         "ur": "کیڈنس کی اقسام",
         "ar": "أنواع القفلات",
         "el": "Είδη πτώσεων",
-        "da": "Slutningstyper"
+        "da": "Slutningstyper",
+        "fi": "Lopukkeet"
       }
     },
     "music.modulation": {
@@ -1584,7 +1700,8 @@
         "ur": "ماڈیولیشن",
         "ar": "الانتقال المقامي",
         "el": "Μετατροπία",
-        "da": "Modulation"
+        "da": "Modulation",
+        "fi": "Modulaatio"
       },
       "variants": {
         "ar": ["الانتقال النغمي"]
@@ -1611,7 +1728,11 @@
         "ur": "سولفیج (سرگم)",
         "ar": "الصولفيج",
         "el": "Σολφέζ",
-        "da": "Solfège"
+        "da": "Solfège",
+        "fi": "Solmisaatio"
+      },
+      "variants": {
+        "fi": ["laulunimet"]
       }
     },
     "music.meter": {
@@ -1632,17 +1753,20 @@
         "ur": "ٹائم سگنیچر",
         "ar": "الوزن الإيقاعي",
         "el": "Ένδειξη μέτρου",
-        "da": "Taktart"
+        "da": "Taktart",
+        "fi": "Tahtilaji"
       },
       "variants": {
         "en": ["time sig", "meter"],
         "it": ["tempo"],
         "tr": ["ölçü"],
         "ar": ["الوزن"],
-        "el": ["μέτρο"]
+        "el": ["μέτρο"],
+        "fi": ["tahtiosoitus"]
       },
       "avoid": {
-        "el": ["υπογραφή χρόνου", "χρονική υπογραφή"]
+        "el": ["υπογραφή χρόνου", "χρονική υπογραφή"],
+        "fi": ["aikamerkin*", "aikamerkki*", "aika-allekirjoitu*"]
       }
     },
     "music.tie": {
@@ -1663,7 +1787,8 @@
         "ur": "ٹائی",
         "ar": "قوس الإطالة",
         "el": "Σύζευξη διαρκείας",
-        "da": "Bindebue"
+        "da": "Bindebue",
+        "fi": "Sidekaari"
       },
       "variants": {
         "fr": ["liaison"],
@@ -1675,7 +1800,11 @@
         "uk": ["ліга"],
         "ur": ["بندش"],
         "ar": ["الرباط"],
-        "el": ["σύζευξη"]
+        "el": ["σύζευξη"],
+        "fi": ["yhdyskaari"]
+      },
+      "avoid": {
+        "fi": ["solmio*"]
       }
     },
     "music.accidental": {
@@ -1696,14 +1825,17 @@
         "ur": "عارضی علامت",
         "ar": "علامة التحويل",
         "el": "Σημείο αλλοίωσης",
-        "da": "Løst fortegn"
+        "da": "Løst fortegn",
+        "fi": "Tilapäinen etumerkki"
       },
       "variants": {
         "de": ["Vorzeichen"],
-        "el": ["αλλοίωση"]
+        "el": ["αλλοίωση"],
+        "fi": ["etumerkki"]
       },
       "avoid": {
-        "el": ["τυχαίο σημείο"]
+        "el": ["τυχαίο σημείο"],
+        "fi": ["satunnainen merkki*", "vahinkomerk*"]
       }
     },
     "music.treble_clef": {
@@ -1724,7 +1856,11 @@
         "ur": "ٹریبل کلیف",
         "ar": "مفتاح صول",
         "el": "Κλειδί του σολ",
-        "da": "G-nøgle"
+        "da": "G-nøgle",
+        "fi": "G-avain"
+      },
+      "variants": {
+        "fi": ["diskanttiavain"]
       }
     },
     "music.bass_clef": {
@@ -1745,7 +1881,11 @@
         "ur": "باس کلیف",
         "ar": "مفتاح فا",
         "el": "Κλειδί του φα",
-        "da": "F-nøgle"
+        "da": "F-nøgle",
+        "fi": "F-avain"
+      },
+      "variants": {
+        "fi": ["bassoavain"]
       }
     },
     "music.drone": {
@@ -1766,14 +1906,17 @@
         "ur": "ڈرون",
         "ar": "بوردون",
         "el": "Ισοκράτης",
-        "da": "Bordun"
+        "da": "Bordun",
+        "fi": "Borduna"
       },
       "avoid": {
         "ur": ["ڈروون*"],
-        "el": ["ντρόουν", "κηφήνα*"]
+        "el": ["ντρόουν", "κηφήνα*"],
+        "fi": ["drooni*", "dronen", "dronea"]
       },
       "variants": {
-        "el": ["ίσο"]
+        "el": ["ίσο"],
+        "fi": ["bordunasävel"]
       }
     },
     "music.concert_pitch": {
@@ -1794,14 +1937,19 @@
         "ur": "حوالہ پِچ",
         "ar": "طبقة الضبط",
         "el": "Τόνος αναφοράς",
-        "da": "Kammertone"
+        "da": "Kammertone",
+        "fi": "Viritystaajuus"
       },
       "variants": {
         "nl": ["stemtoon"],
         "tr": ["referans frekans"],
         "ur": ["معیاری سُر"],
         "ar": ["تردد الدوزنة"],
-        "el": ["διαπασών"]
+        "el": ["διαπασών"],
+        "fi": ["viritysääni"]
+      },
+      "avoid": {
+        "fi": ["konserttikorkeu*"]
       }
     },
     "music.timbre": {
@@ -1822,10 +1970,15 @@
         "ur": "آواز کا رنگ",
         "ar": "لون الصوت",
         "el": "Ηχόχρωμα",
-        "da": "Klangfarve"
+        "da": "Klangfarve",
+        "fi": "Äänenväri"
       },
       "variants": {
-        "el": ["χροιά"]
+        "el": ["χροιά"],
+        "fi": ["sointiväri", "sointi"]
+      },
+      "avoid": {
+        "fi": ["timbre*", "äänensävy*"]
       }
     },
     "music.intonation": {
@@ -1846,11 +1999,13 @@
         "ur": "انٹونیشن",
         "ar": "التنغيم",
         "el": "Τονική ακρίβεια",
-        "da": "Intonation"
+        "da": "Intonation",
+        "fi": "Intonaatio"
       },
       "variants": {
         "ar": ["الضبط الصوتي"],
-        "el": ["ιντονάτσιο"]
+        "el": ["ιντονάτσιο"],
+        "fi": ["sävelpuhtaus"]
       }
     },
     "music.tablature": {
@@ -1871,7 +2026,8 @@
         "ur": "ٹیبلیچر",
         "ar": "تابلاتشر",
         "el": "Ταμπλατούρα",
-        "da": "Tabulatur"
+        "da": "Tabulatur",
+        "fi": "Tabulatuuri"
       }
     },
     "music.tab_symbols": {
@@ -1892,7 +2048,11 @@
         "ur": "بجانے کی علامتیں",
         "ar": "علامات العزف",
         "el": "σύμβολα",
-        "da": "Spilletegn"
+        "da": "Spilletegn",
+        "fi": "merkit"
+      },
+      "variants": {
+        "fi": ["soittomerkit"]
       }
     },
     "music.fretboard": {
@@ -1913,12 +2073,16 @@
         "ur": "گٹار فریٹ بورڈ",
         "ar": "رقبة الجيتار",
         "el": "Ταστιέρα",
-        "da": "Gribebræt"
+        "da": "Gribebræt",
+        "fi": "Otelauta"
       },
       "variants": {
         "fr": ["touche"],
         "nl": ["gitaartoets"],
         "es": ["diapasón"]
+      },
+      "avoid": {
+        "fi": ["sormilauta*"]
       }
     },
     "music.fret": {
@@ -1939,7 +2103,11 @@
         "ur": "فریٹ",
         "ar": "عتبة",
         "el": "Τάστο",
-        "da": "Bånd"
+        "da": "Bånd",
+        "fi": "Nauha"
+      },
+      "variants": {
+        "fi": ["nauhaväli"]
       }
     },
     "music.string": {
@@ -1960,7 +2128,8 @@
         "ur": "تار",
         "ar": "وتر",
         "el": "Χορδή",
-        "da": "Streng"
+        "da": "Streng",
+        "fi": "Kieli"
       }
     },
     "music.tone": {
@@ -1981,7 +2150,8 @@
         "ur": "سُر",
         "ar": "نغمة",
         "el": "Νότα",
-        "da": "Tone"
+        "da": "Tone",
+        "fi": "Sävel"
       },
       "variants": {
         "en": ["tone"],
@@ -1989,7 +2159,8 @@
         "fr": ["son"],
         "es": ["sonido"],
         "it": ["suono"],
-        "el": ["φθόγγος", "ήχος"]
+        "el": ["φθόγγος", "ήχος"],
+        "fi": ["ääni"]
       }
     },
     "music.written_note": {
@@ -2010,7 +2181,8 @@
         "ur": "نوٹ",
         "ar": "نوتة",
         "el": "Νότα",
-        "da": "Node"
+        "da": "Node",
+        "fi": "Nuotti"
       },
       "variants": {
         "ur": ["سُر"],
@@ -2043,11 +2215,15 @@
         "ur": "سُر کی اونچائی",
         "ar": "طبقة الصوت",
         "el": "Τονικό ύψος",
-        "da": "Tonehøjde"
+        "da": "Tonehøjde",
+        "fi": "Sävelkorkeus"
       },
       "variants": {
         "ur": ["سُر"],
         "el": ["ύψος"]
+      },
+      "avoid": {
+        "fi": ["äänenkorkeu*"]
       }
     },
     "music.scale_degree": {
@@ -2068,11 +2244,13 @@
         "ur": "درجہ",
         "ar": "درجة",
         "el": "Βαθμίδα",
-        "da": "Trin"
+        "da": "Trin",
+        "fi": "Sävelaste"
       },
       "variants": {
         "de": ["Stufe"],
-        "nl": ["toontrap"]
+        "nl": ["toontrap"],
+        "fi": ["aste"]
       }
     },
     "music.staff": {
@@ -2093,7 +2271,8 @@
         "ur": "اسٹاف",
         "ar": "المدرج",
         "el": "Πεντάγραμμο",
-        "da": "Nodesystem"
+        "da": "Nodesystem",
+        "fi": "Nuottiviivasto"
       },
       "variants": {
         "en": ["pitch naming"],
@@ -2109,7 +2288,8 @@
         "uk": ["позначення висот"],
         "ur": ["سُروں کے ناموں"],
         "ar": ["تسمية النغمات"],
-        "el": ["ονομασία των φθόγγων"]
+        "el": ["ονομασία των φθόγγων"],
+        "fi": ["sävelnimet", "sävelten nimet"]
       },
       "exceptions": {
         "de": "In den Einstellungen steht „Notensystem“ für die Schreibweise der Tonnamen, daher die abweichenden Übersetzungen dort."
@@ -2133,10 +2313,15 @@
         "ur": "کی سگنیچر",
         "ar": "دليل السلم",
         "el": "Οπλισμός",
-        "da": "Faste fortegn"
+        "da": "Faste fortegn",
+        "fi": "Etumerkintä"
       },
       "avoid": {
-        "el": ["υπογραφή κλειδιού", "υπογραφές κλειδι*"]
+        "el": ["υπογραφή κλειδιού", "υπογραφές κλειδι*"],
+        "fi": ["avaimen allekirjoitu*"]
+      },
+      "variants": {
+        "fi": ["etumerkit"]
       }
     },
     "music.sharp": {
@@ -2157,7 +2342,11 @@
         "ur": "شارپ",
         "ar": "دييز",
         "el": "Δίεση",
-        "da": "Kryds"
+        "da": "Kryds",
+        "fi": "Ylennysmerkki"
+      },
+      "avoid": {
+        "fi": ["terävä nuotti*", "terävä sävel*"]
       }
     },
     "music.flat": {
@@ -2178,7 +2367,8 @@
         "ur": "فلیٹ",
         "ar": "بيمول",
         "el": "Ύφεση",
-        "da": "b"
+        "da": "b",
+        "fi": "Alennusmerkki"
       },
       "variants": {
         "sv": ["♭-förtecken"],
@@ -2203,7 +2393,8 @@
         "ur": "نیچرل",
         "ar": "بيكار",
         "el": "Αναίρεση",
-        "da": "Opløsningstegn"
+        "da": "Opløsningstegn",
+        "fi": "Palautusmerkki"
       }
     },
     "music.measure": {
@@ -2224,7 +2415,8 @@
         "ur": "بار",
         "ar": "المازورة",
         "el": "Μέτρο",
-        "da": "Takt"
+        "da": "Takt",
+        "fi": "Tahti"
       },
       "variants": {
         "en": ["measure"]
@@ -2252,7 +2444,8 @@
         "ur": "بیٹ",
         "ar": "نبضة",
         "el": "Χτύπος",
-        "da": "Taktslag"
+        "da": "Taktslag",
+        "fi": "Isku"
       },
       "variants": {
         "de": ["Schlag"],
@@ -2279,7 +2472,11 @@
         "ur": "نبض",
         "ar": "النبض",
         "el": "Παλμός",
-        "da": "Puls"
+        "da": "Puls",
+        "fi": "Perussyke"
+      },
+      "variants": {
+        "fi": ["syke", "pulssi"]
       }
     },
     "music.rhythm": {
@@ -2300,7 +2497,8 @@
         "ur": "ردھم",
         "ar": "الإيقاع",
         "el": "Ρυθμός",
-        "da": "Rytme"
+        "da": "Rytme",
+        "fi": "Rytmi"
       }
     },
     "music.melody": {
@@ -2321,7 +2519,8 @@
         "ur": "دھن",
         "ar": "اللحن",
         "el": "Μελωδία",
-        "da": "Melodi"
+        "da": "Melodi",
+        "fi": "Melodia"
       },
       "variants": {
         "ur": ["دُھن"]
@@ -2345,7 +2544,8 @@
         "ur": "ہاف نوٹ",
         "ar": "نغمة بيضاء",
         "el": "Μισό",
-        "da": "Halvnode"
+        "da": "Halvnode",
+        "fi": "Puolinuotti"
       }
     },
     "music.quarter_note": {
@@ -2366,10 +2566,15 @@
         "ur": "کوارٹر نوٹ",
         "ar": "نغمة ربع",
         "el": "Τέταρτο",
-        "da": "Fjerdedelsnode"
+        "da": "Fjerdedelsnode",
+        "fi": "Neljäsosanuotti"
       },
       "avoid": {
-        "en": ["crotchet*"]
+        "en": ["crotchet*"],
+        "fi": ["neljännesnuot*"]
+      },
+      "variants": {
+        "fi": ["neljäsosa"]
       }
     },
     "music.eighth_note": {
@@ -2390,10 +2595,15 @@
         "ur": "آٹھواں نوٹ",
         "ar": "نغمة ذات سن",
         "el": "Όγδοο",
-        "da": "Ottendedelsnode"
+        "da": "Ottendedelsnode",
+        "fi": "Kahdeksasosanuotti"
       },
       "avoid": {
-        "en": ["quaver*", "semiquaver*"]
+        "en": ["quaver*", "semiquaver*"],
+        "fi": ["kahdeksannesnuot*"]
+      },
+      "variants": {
+        "fi": ["kahdeksasosa"]
       }
     },
     "music.dotted": {
@@ -2414,12 +2624,16 @@
         "ur": "ڈاٹڈ",
         "ar": "منقوطة",
         "el": "Παρεστιγμένο",
-        "da": "Punkteret"
+        "da": "Punkteret",
+        "fi": "Pisteellinen"
       },
       "variants": {
         "ur": ["نقطہ دار"],
         "it": ["puntat"],
         "el": ["παρεστιγμένη", "παρεστιγμένος"]
+      },
+      "avoid": {
+        "fi": ["pisteytetty*", "pisteytetyn*"]
       }
     },
     "music.rest": {
@@ -2440,7 +2654,8 @@
         "ur": "وقفہ",
         "ar": "سكتة",
         "el": "Παύση",
-        "da": "Pause"
+        "da": "Pause",
+        "fi": "Tauko"
       },
       "exceptions": {
         "ur": "وقفہ steht in älteren Texten auch für Intervall. Für Intervalle انٹرول nehmen."
@@ -2464,7 +2679,11 @@
         "ur": "ٹرپلیٹ",
         "ar": "ثلاثية",
         "el": "Τρίηχο",
-        "da": "Triol"
+        "da": "Triol",
+        "fi": "Trioli"
+      },
+      "avoid": {
+        "fi": ["tripletti*"]
       }
     },
     "music.syncopation": {
@@ -2485,7 +2704,11 @@
         "ur": "سنکوپیشن",
         "ar": "سنكوب",
         "el": "Συγκοπή",
-        "da": "Synkope"
+        "da": "Synkope",
+        "fi": "Synkooppi"
+      },
+      "avoid": {
+        "fi": ["synkopaatio*"]
       }
     },
     "music.slur": {
@@ -2506,10 +2729,12 @@
         "ur": "سلر",
         "ar": "قوس الربط",
         "el": "Σύζευξη έκφρασης",
-        "da": "Legatobue"
+        "da": "Legatobue",
+        "fi": "Legatokaari"
       },
       "variants": {
-        "el": ["λεγκάτο"]
+        "el": ["λεγκάτο"],
+        "fi": ["fraasikaari"]
       }
     },
     "music.unison": {
@@ -2530,7 +2755,8 @@
         "ur": "یونی سن",
         "ar": "أونيسون",
         "el": "Ταυτοφωνία",
-        "da": "Prim"
+        "da": "Prim",
+        "fi": "Priimi"
       },
       "variants": {
         "el": ["πρώτη"]
@@ -2554,7 +2780,8 @@
         "ur": "سیکنڈ",
         "ar": "ثانية",
         "el": "Δευτέρα",
-        "da": "Sekund"
+        "da": "Sekund",
+        "fi": "Sekunti"
       },
       "exceptions": {
         "de": "Als Zeiteinheit nach dem üblichen Wort der Sprache übersetzen."
@@ -2578,7 +2805,8 @@
         "ur": "تھرڈ",
         "ar": "ثالثة",
         "el": "Τρίτη",
-        "da": "Terts"
+        "da": "Terts",
+        "fi": "Terssi"
       },
       "variants": {
         "ur": ["تیسرا سُر"]
@@ -2602,7 +2830,8 @@
         "ur": "فورتھ",
         "ar": "رابعة",
         "el": "Τετάρτη",
-        "da": "Kvart"
+        "da": "Kvart",
+        "fi": "Kvartti"
       }
     },
     "music.fifth": {
@@ -2623,7 +2852,8 @@
         "ur": "ففتھ",
         "ar": "خامسة",
         "el": "Πέμπτη",
-        "da": "Kvint"
+        "da": "Kvint",
+        "fi": "Kvintti"
       },
       "variants": {
         "ur": ["پانچواں"]
@@ -2647,7 +2877,8 @@
         "ur": "سکستھ",
         "ar": "سادسة",
         "el": "Έκτη",
-        "da": "Sekst"
+        "da": "Sekst",
+        "fi": "Seksti"
       }
     },
     "music.seventh": {
@@ -2668,10 +2899,14 @@
         "ur": "سیونتھ",
         "ar": "سابعة",
         "el": "Εβδόμη",
-        "da": "Septim"
+        "da": "Septim",
+        "fi": "Septimi"
       },
       "variants": {
         "el": ["έβδομη"]
+      },
+      "avoid": {
+        "fi": ["seitsemäs intervalli"]
       }
     },
     "music.tritone": {
@@ -2692,13 +2927,15 @@
         "ur": "ٹرائی ٹون",
         "ar": "ترايتون",
         "el": "Τρίτονο",
-        "da": "Tritonus"
+        "da": "Tritonus",
+        "fi": "Tritonus"
       },
       "variants": {
         "ar": ["تريتون"]
       },
       "avoid": {
-        "ur": ["ٹرائٹون*"]
+        "ur": ["ٹرائٹون*"],
+        "fi": ["tritoni*"]
       }
     },
     "music.quality_major": {
@@ -2719,7 +2956,8 @@
         "ur": "میجر",
         "ar": "كبيرة",
         "el": "μεγάλη",
-        "da": "stor"
+        "da": "stor",
+        "fi": "suuri"
       },
       "variants": {
         "nl": ["groot"],
@@ -2730,6 +2968,9 @@
         "es": ["music.major"],
         "it": ["music.major"],
         "ur": ["music.major"]
+      },
+      "avoid": {
+        "fi": ["duuriterssi*", "suurterssi*"]
       }
     },
     "music.quality_minor": {
@@ -2750,7 +2991,8 @@
         "ur": "مائنر",
         "ar": "صغيرة",
         "el": "μικρή",
-        "da": "lille"
+        "da": "lille",
+        "fi": "pieni"
       },
       "variants": {
         "nl": ["klein"],
@@ -2761,6 +3003,9 @@
         "es": ["music.minor"],
         "it": ["music.minor"],
         "ur": ["music.minor"]
+      },
+      "avoid": {
+        "fi": ["molliterssi*", "pienterssi*"]
       }
     },
     "music.quality_perfect": {
@@ -2781,7 +3026,8 @@
         "ur": "پرفیکٹ",
         "ar": "تامة",
         "el": "καθαρή",
-        "da": "ren"
+        "da": "ren",
+        "fi": "puhdas"
       },
       "variants": {
         "ur": ["خالص"],
@@ -2789,7 +3035,8 @@
         "el": ["καθαρό"]
       },
       "avoid": {
-        "el": ["τέλεια πέμπτη", "τέλεια τετάρτη"]
+        "el": ["τέλεια πέμπτη", "τέλεια τετάρτη"],
+        "fi": ["täydellinen kvint*", "täydellinen kvart*", "täydellisen kvint*", "täydellisen kvart*"]
       }
     },
     "music.augmented": {
@@ -2810,10 +3057,14 @@
         "ur": "آگمینٹڈ",
         "ar": "زائد",
         "el": "αυξημένη",
-        "da": "forstørret"
+        "da": "forstørret",
+        "fi": "ylinouseva"
       },
       "variants": {
         "el": ["αυξημένο"]
+      },
+      "avoid": {
+        "fi": ["lisätty kvint*", "lisätty kolmisoin*"]
       }
     },
     "music.diminished": {
@@ -2834,14 +3085,16 @@
         "ur": "ڈمنشڈ",
         "ar": "ناقص",
         "el": "ελαττωμένη",
-        "da": "formindsket"
+        "da": "formindsket",
+        "fi": "vähennetty"
       },
       "variants": {
         "ur": ["ڈِمنشڈ"],
         "el": ["ελαττωμένο"]
       },
       "avoid": {
-        "el": ["μειωμένη συγχορδία", "μειωμένη πέμπτη"]
+        "el": ["μειωμένη συγχορδία", "μειωμένη πέμπτη"],
+        "fi": ["pienennetty sointu*"]
       }
     },
     "music.dominant_seventh": {
@@ -2862,7 +3115,8 @@
         "ur": "ڈومیننٹ سیونتھ کورڈ",
         "ar": "تآلف سباعي مسيطر",
         "el": "Δεσπόζουσα με εβδόμη",
-        "da": "Dominantseptimakkord"
+        "da": "Dominantseptimakkord",
+        "fi": "Dominanttiseptimisointu"
       },
       "variants": {
         "en": ["dominant seventh"],
@@ -2872,7 +3126,8 @@
         "sv": ["dominantseptima"],
         "tr": ["dominant yedili"],
         "ur": ["ڈومیننٹ سیونتھ"],
-        "el": ["συγχορδία εβδόμης της δεσπόζουσας"]
+        "el": ["συγχορδία εβδόμης της δεσπόζουσας"],
+        "fi": ["dominanttiseptimi"]
       }
     },
     "music.power_chord": {
@@ -2893,7 +3148,11 @@
         "ur": "پاور کورڈ",
         "ar": "باور كورد",
         "el": "Power chord",
-        "da": "Powerakkord"
+        "da": "Powerakkord",
+        "fi": "Voimasointu"
+      },
+      "avoid": {
+        "fi": ["tehosointu*", "power chord*"]
       }
     },
     "music.suspension": {
@@ -2914,10 +3173,14 @@
         "ur": "سسپنشن",
         "ar": "تعليق",
         "el": "Καθυστέρηση",
-        "da": "Forudhold"
+        "da": "Forudhold",
+        "fi": "Pidätys"
       },
       "exceptions": {
         "de": "Akkordsymbole sus2/sus4 heißen in den meisten Sprachen „suspended“ (suspendu, suspendido, sospeso, zawieszony, askıda, معلّق)."
+      },
+      "avoid": {
+        "fi": ["jousitus*", "ripustet*"]
       }
     },
     "music.chord_progression": {
@@ -2938,7 +3201,8 @@
         "ur": "کورڈ پروگریشن",
         "ar": "تتابع التآلفات",
         "el": "Διαδοχή συγχορδιών",
-        "da": "Akkordfølge"
+        "da": "Akkordfølge",
+        "fi": "Sointukulku"
       },
       "variants": {
         "no": ["akkordfølge"],
@@ -2947,7 +3211,8 @@
         "el": ["ακολουθία συγχορδιών"]
       },
       "avoid": {
-        "el": ["εξέλιξη συγχορδιών", "πρόοδος συγχορδιών"]
+        "el": ["εξέλιξη συγχορδιών", "πρόοδος συγχορδιών"],
+        "fi": ["sointujen eteneminen", "sointuprogressio*"]
       }
     },
     "music.root_position": {
@@ -2968,10 +3233,12 @@
         "ur": "روٹ پوزیشن",
         "ar": "الوضع الأساسي",
         "el": "Ευθεία κατάσταση",
-        "da": "Grundstilling"
+        "da": "Grundstilling",
+        "fi": "Perusmuoto"
       },
       "avoid": {
-        "el": ["θέση ρίζας", "ριζική θέση"]
+        "el": ["θέση ρίζας", "ριζική θέση"],
+        "fi": ["juuriasento*", "perusasento*"]
       }
     },
     "music.close_position": {
@@ -2992,7 +3259,8 @@
         "ur": "قریبی ترتیب",
         "ar": "الوضع الضيق",
         "el": "Κλειστή θέση",
-        "da": "Tæt beliggenhed"
+        "da": "Tæt beliggenhed",
+        "fi": "Ahdas asettelu"
       },
       "variants": {
         "en": ["close voicing"],
@@ -3002,7 +3270,8 @@
         "no": ["trangt leie", "lukket leie", "nært leie"],
         "sv": ["trångt läge", "tätt läge", "slutet läge"],
         "pl": ["pozycja zamknięta", "pozycja skupiona"],
-        "uk": ["закрита позиція"]
+        "uk": ["закрита позиція"],
+        "fi": ["suljettu asema*"]
       }
     },
     "music.open_position": {
@@ -3023,7 +3292,8 @@
         "ur": "کھلی ترتیب",
         "ar": "الوضع الواسع",
         "el": "Ανοιχτή θέση",
-        "da": "Spredt beliggenhed"
+        "da": "Spredt beliggenhed",
+        "fi": "Hajallinen asettelu"
       },
       "variants": {
         "en": ["open voicing"],
@@ -3033,7 +3303,8 @@
         "no": ["bredt leie", "åpent leie"],
         "sv": ["brett läge", "brett ackordläge", "öppet läge"],
         "pl": ["pozycja otwarta"],
-        "uk": ["відкрита позиція"]
+        "uk": ["відкрита позиція"],
+        "fi": ["laaja asettelu*", "avoin asema*"]
       }
     },
     "music.voicing": {
@@ -3054,7 +3325,14 @@
         "ur": "وائسنگ",
         "ar": "توزيع الأصوات",
         "el": "Voicing",
-        "da": "Voicing"
+        "da": "Voicing",
+        "fi": "Sointuhajotus"
+      },
+      "variants": {
+        "fi": ["hajotus", "asettelu"]
+      },
+      "avoid": {
+        "fi": ["voicingi*", "voicinge*"]
       }
     },
     "music.voice_leading": {
@@ -3075,11 +3353,15 @@
         "ur": "وائس لیڈنگ",
         "ar": "قيادة الأصوات",
         "el": "Κίνηση των φωνών",
-        "da": "Stemmeføring"
+        "da": "Stemmeføring",
+        "fi": "Äänenkuljetus"
       },
       "variants": {
         "it": ["condotta delle parti"],
         "el": ["οδήγηση των φωνών"]
+      },
+      "avoid": {
+        "fi": ["äänijohto*", "äänen johtami*"]
       }
     },
     "music.arpeggio": {
@@ -3100,7 +3382,8 @@
         "ur": "آرپیجیو",
         "ar": "أربيجيو",
         "el": "Αρπισμός",
-        "da": "Arpeggio"
+        "da": "Arpeggio",
+        "fi": "Murtosointu"
       },
       "variants": {
         "ar": ["آربيجيو", "arpeggio"],
@@ -3109,7 +3392,8 @@
         "tr": ["arpeggio"],
         "uk": ["arpeggio"],
         "ur": ["arpeggio"],
-        "el": ["arpeggio", "αρπέτζιο"]
+        "el": ["arpeggio", "αρπέτζιο"],
+        "fi": ["arpeggio"]
       },
       "exceptions": {
         "de": "„arpeggio“ klein geschrieben ist auch ein interner Wert und bleibt dann unübersetzt."
@@ -3133,14 +3417,17 @@
         "ur": "مکمل کیڈنس",
         "ar": "القفلة التامة",
         "el": "Τέλεια πτώση",
-        "da": "Helslutning"
+        "da": "Helslutning",
+        "fi": "Kokolopuke"
       },
       "variants": {
         "nl": ["volkomen cadens"],
-        "el": ["αυθεντική πτώση"]
+        "el": ["αυθεντική πτώση"],
+        "fi": ["autenttinen lopuke"]
       },
       "avoid": {
-        "en": ["perfect cadence*"]
+        "en": ["perfect cadence*"],
+        "fi": ["täydellinen kadenssi"]
       },
       "exceptions": {
         "en": "Amerikanische Namen in der ganzen App: authentic, half, deceptive, plagal."
@@ -3164,12 +3451,14 @@
         "ur": "نصف کیڈنس",
         "ar": "نصف قفلة",
         "el": "Μισή πτώση",
-        "da": "Halvslutning"
+        "da": "Halvslutning",
+        "fi": "Puolilopuke"
       },
       "avoid": {
         "en": ["imperfect cadence*"],
         "fr": ["cadence imparfaite"],
-        "el": ["ατελής πτώση"]
+        "el": ["ατελής πτώση"],
+        "fi": ["puolikadenssi*"]
       }
     },
     "music.deceptive_cadence": {
@@ -3190,7 +3479,8 @@
         "ur": "فریبی کیڈنس",
         "ar": "القفلة الخادعة",
         "el": "Απατηλή πτώση",
-        "da": "Skuffende slutning"
+        "da": "Skuffende slutning",
+        "fi": "Harhalopuke"
       },
       "variants": {
         "ur": ["دھوکا دہی کیڈنس"],
@@ -3202,7 +3492,8 @@
         "sv": ["vilseledande kadens*"],
         "no": ["villedende kadens*"],
         "nl": ["valse cadens*"],
-        "el": ["παραπλανητική πτώση", "διακοπτόμενη πτώση"]
+        "el": ["παραπλανητική πτώση", "διακοπτόμενη πτώση"],
+        "fi": ["petollinen kadenssi", "harhakadenssi*"]
       }
     },
     "music.plagal_cadence": {
@@ -3223,14 +3514,16 @@
         "ur": "پلیگل کیڈنس",
         "ar": "القفلة البلاغالية",
         "el": "Πλάγια πτώση",
-        "da": "Plagal slutning"
+        "da": "Plagal slutning",
+        "fi": "Plagaalinen lopuke"
       },
       "variants": {
         "no": ["plagalkadens"],
         "nl": ["plagale slot"]
       },
       "avoid": {
-        "el": ["πλαγιακή πτώση"]
+        "el": ["πλαγιακή πτώση"],
+        "fi": ["plagaalikadenssi*"]
       }
     },
     "music.relative_key": {
@@ -3251,13 +3544,15 @@
         "ur": "متعلقہ کی",
         "ar": "السلم القريب",
         "el": "Σχετική τονικότητα",
-        "da": "Paralleltoneart"
+        "da": "Paralleltoneart",
+        "fi": "Rinnakkaissävellaji"
       },
       "avoid": {
         "fr": ["tonalité parallèle*"],
         "es": ["tonalidad* paralela*"],
         "it": ["tonalità parallel*"],
-        "el": ["παράλληλη τονικότητα", "παράλληλες τονικότητες"]
+        "el": ["παράλληλη τονικότητα", "παράλληλες τονικότητες"],
+        "fi": ["suhteellinen sävellaji", "suhteellinen molli", "suhteellinen duuri"]
       }
     },
     "music.beating": {
@@ -3278,10 +3573,12 @@
         "ur": "دھڑکن",
         "ar": "الخفقان",
         "el": "Διακρότημα",
-        "da": "Svævning"
+        "da": "Svævning",
+        "fi": "Huojunta"
       },
       "avoid": {
-        "no": ["slagvirkning*", "sveving*"]
+        "no": ["slagvirkning*", "sveving*"],
+        "fi": ["lyönti-ilmiö*"]
       },
       "variants": {
         "el": ["διακροτήματα"]
@@ -3305,12 +3602,17 @@
         "ur": "اوورٹون",
         "ar": "نغمة توافقية",
         "el": "Αρμονικός",
-        "da": "Overtone"
+        "da": "Overtone",
+        "fi": "Yläsävel"
       },
       "variants": {
         "ar": ["التوافقيات"],
         "en": ["harmonic"],
-        "el": ["αρμονικοί", "υπέρτονος"]
+        "el": ["αρμονικοί", "υπέρτονος"],
+        "fi": ["yläsävelet", "osasävel", "osaääni"]
+      },
+      "avoid": {
+        "fi": ["ylisävel*", "yliääni*"]
       }
     },
     "music.characteristic_note": {
@@ -3331,7 +3633,8 @@
         "ur": "امتیازی سُر",
         "ar": "النغمة المميِّزة",
         "el": "Χαρακτηριστική νότα",
-        "da": "Karaktertone"
+        "da": "Karaktertone",
+        "fi": "Tunnussävel"
       },
       "variants": {
         "en": ["color note", "color tone", "character note"],
@@ -3360,15 +3663,18 @@
         "ur": "کان کی تربیت",
         "ar": "تدريب الأذن",
         "el": "Εξάσκηση της ακοής",
-        "da": "Hørelære"
+        "da": "Hørelære",
+        "fi": "Sävelkorvan harjoittelu"
       },
       "variants": {
         "de": ["Gehörbildung"],
         "no": ["gehørtrening"],
-        "el": ["εκπαίδευση της ακοής"]
+        "el": ["εκπαίδευση της ακοής"],
+        "fi": ["säveltapailu"]
       },
       "avoid": {
-        "el": ["εκπαίδευση αυτιών"]
+        "el": ["εκπαίδευση αυτιών"],
+        "fi": ["korvakoulutu*", "korvan harjoit*", "korvien harjoit*"]
       }
     },
     "music.dictation": {
@@ -3389,11 +3695,15 @@
         "ur": "ڈکٹیشن",
         "ar": "إملاء",
         "el": "Υπαγόρευση",
-        "da": "Diktat"
+        "da": "Diktat",
+        "fi": "Diktaatti"
       },
       "variants": {
         "ur": ["املا"],
         "el": ["ντικτέ"]
+      },
+      "avoid": {
+        "fi": ["sanelu*"]
       }
     },
     "music.sight_singing": {
@@ -3414,11 +3724,16 @@
         "ur": "نوٹ دیکھ کر گائیں",
         "ar": "الغناء من النوتة",
         "el": "Τραγούδι με πρώτη ανάγνωση",
-        "da": "Syng fra bladet"
+        "da": "Syng fra bladet",
+        "fi": "Prima vista -laulu"
       },
       "variants": {
         "en": ["sight singing"],
-        "el": ["prima vista"]
+        "el": ["prima vista"],
+        "fi": ["laulaminen suoraan nuoteista"]
+      },
+      "avoid": {
+        "fi": ["näkölaulu*"]
       }
     },
     "music.capo": {
@@ -3439,7 +3754,11 @@
         "ur": "کیپو",
         "ar": "الكابو",
         "el": "Καποτάστο",
-        "da": "Capo"
+        "da": "Capo",
+        "fi": "Capo"
+      },
+      "avoid": {
+        "fi": ["kapotasto*"]
       }
     },
     "music.open_string": {
@@ -3460,7 +3779,11 @@
         "ur": "کھلا تار",
         "ar": "وتر مطلق",
         "el": "Ανοιχτή χορδή",
-        "da": "Løs streng"
+        "da": "Løs streng",
+        "fi": "Vapaa kieli"
+      },
+      "avoid": {
+        "fi": ["avoin kieli", "avoimet kielet", "avointa kieltä"]
       }
     },
     "music.barre": {
@@ -3481,10 +3804,14 @@
         "ur": "بیری",
         "ar": "الباريه",
         "el": "Μπαρέ",
-        "da": "Barré"
+        "da": "Barré",
+        "fi": "Barré"
       },
       "sharedWith": {
         "es": ["music.capo"]
+      },
+      "variants": {
+        "fi": ["barré-ote"]
       }
     },
     "music.tuning": {
@@ -3505,11 +3832,13 @@
         "ur": "ٹیوننگ",
         "ar": "الدوزنة",
         "el": "Κούρδισμα",
-        "da": "Stemning"
+        "da": "Stemning",
+        "fi": "Viritys"
       },
       "variants": {
         "ar": ["الضبط"],
-        "tr": ["akort"]
+        "tr": ["akort"],
+        "fi": ["vire"]
       }
     },
     "music.metronome": {
@@ -3530,7 +3859,8 @@
         "ur": "میٹرونوم",
         "ar": "المترونوم",
         "el": "Μετρονόμος",
-        "da": "Metronom"
+        "da": "Metronom",
+        "fi": "Metronomi"
       }
     }
   }

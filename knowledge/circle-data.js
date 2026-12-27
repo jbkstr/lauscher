@@ -1321,4 +1321,114 @@ registerCircle({
       "trick": "Η μόνη που μαθαίνεις απέξω: μία μόνο ύφεση δίπλα στο κλειδί είναι πάντα Φα μείζονα.",
       "vibe": "Ζεστή και ποιμενική, αγαπημένη σε χορωδίες, κόρνα και φολκ μπαλάντες."
     }
+  },
+  fi: {
+    "C": {
+      "sig": "0 etumerkkiä",
+      "major": "C-duuri",
+      "minor": "a-molli",
+      "enharmonic": "",
+      "acc": "Ei ylennys- eikä alennusmerkkejä (vain pianon valkoiset koskettimet)",
+      "trick": "Kvinttiympyrän nollapiste kello 12:ssa: kaikki kantasävelet vertailukohtana.",
+      "vibe": "Avoin ja neutraali: ihanteellinen aloittelijoille, kuorolle ja nuotinlukuun."
+    },
+    "G": {
+      "sig": "1 ylennys (♯)",
+      "major": "G-duuri",
+      "minor": "e-molli",
+      "enharmonic": "",
+      "acc": "1♯: Fis (G:n johtosävel)",
+      "trick": "Viimeinen ylennys (Fis) + 1 puolisävelaskel ylös = G-duuri.",
+      "vibe": "Avoin ja soiva akustisella kitaralla, jousilla sekä folkissa ja popissa."
+    },
+    "D": {
+      "sig": "2 ylennystä (♯)",
+      "major": "D-duuri",
+      "minor": "h-molli",
+      "enharmonic": "",
+      "acc": "2♯: Fis, Cis",
+      "trick": "Viimeinen ylennys = Cis → 1 puolisävelaskel ylös = D-duuri.",
+      "vibe": "Säteilevä sävellaji jousille, rockille ja orkesterille."
+    },
+    "A": {
+      "sig": "3 ylennystä (♯)",
+      "major": "A-duuri",
+      "minor": "fis-molli",
+      "enharmonic": "",
+      "acc": "3♯: Fis, Cis, Gis",
+      "trick": "Viimeinen ylennys = Gis → 1 puolisävelaskel ylös = A-duuri.",
+      "vibe": "Lämmin ja kirkas kitaralla, viululla ja laulussa."
+    },
+    "E": {
+      "sig": "4 ylennystä (♯)",
+      "major": "E-duuri",
+      "minor": "cis-molli",
+      "enharmonic": "",
+      "acc": "4♯: Fis, Cis, Gis, Dis",
+      "trick": "Viimeinen ylennys = Dis → 1 puolisävelaskel ylös = E-duuri.",
+      "vibe": "Sähkökitaran, bluesin ja klassisen rockin kotikenttä."
+    },
+    "B": {
+      "sig": "5 ylennystä (♯) / 7♭",
+      "major": "H-duuri",
+      "minor": "gis-molli",
+      "enharmonic": "Enharmonisesti: Ces-duuri (7♭) / as-molli",
+      "acc": "5♯: Fis, Cis, Gis, Dis, Ais",
+      "trick": "Viimeinen ylennys = Ais → 1 puolisävelaskel ylös = H-duuri.",
+      "vibe": "Istuu yllättävän mukavasti sormiin pianolla (käyttää kaikkia 5:tä mustaa kosketinta)."
+    },
+    "F#": {
+      "sig": "6 ylennystä / 6 alennusta",
+      "major": "Fis-duuri",
+      "minor": "dis- / es-molli",
+      "enharmonic": "Enharmoninen silta kello 6:ssa: Fis-duuri (6♯) kuulostaa täsmälleen samalta kuin Ges-duuri (6♭: Ges–As–B–Ces–Des–Es–F).",
+      "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (tai 6♭: B, Es, As, Des, Ges, Ces)",
+      "trick": "Suoraan C-duuria vastapäätä (tritonuksen napa!): tästä eteenpäin alennusmerkit ovat usein helpompia lukea.",
+      "vibe": "Runsas, kiiltävä sointiväri, suosittu gospelissa, R&B:ssä ja impressionismissa."
+    },
+    "Db": {
+      "sig": "5 alennusta (♭) / 7♯",
+      "major": "Des-duuri",
+      "minor": "b-molli",
+      "enharmonic": "Enharmonisesti: Cis-duuri (7♯) / ais-molli",
+      "acc": "5♭: B, Es, As, Des, Ges",
+      "trick": "Toiseksi viimeinen alennus on Des → Des-duuri!",
+      "vibe": "Samettinen ja romanttinen, jazzpianistien ja balladien suosikki."
+    },
+    "Ab": {
+      "sig": "4 alennusta (♭)",
+      "major": "As-duuri",
+      "minor": "f-molli",
+      "enharmonic": "",
+      "acc": "4♭: B, Es, As, Des",
+      "trick": "Toiseksi viimeinen alennus = As → As-duuri.",
+      "vibe": "Pehmeä ja leveä: aito klassikko jazzstandardeille, soulille ja puhaltimille."
+    },
+    "Eb": {
+      "sig": "3 alennusta (♭)",
+      "major": "Es-duuri",
+      "minor": "c-molli",
+      "enharmonic": "",
+      "acc": "3♭: B, Es, As",
+      "trick": "Toiseksi viimeinen alennus = Es → Es-duuri.",
+      "vibe": "Jalo ja voimakas vaskille, alttosaksofonille ja sinfoniaorkesterille."
+    },
+    "Bb": {
+      "sig": "2 alennusta (♭)",
+      "major": "B-duuri",
+      "minor": "g-molli",
+      "enharmonic": "",
+      "acc": "2♭: B, Es",
+      "trick": "Toiseksi viimeinen alennus = B → B-duuri.",
+      "vibe": "Big bandin, trumpetin, klarinetin ja modernin jazzin näytössävellaji."
+    },
+    "F": {
+      "sig": "1 alennus (♭)",
+      "major": "F-duuri",
+      "minor": "d-molli",
+      "enharmonic": "",
+      "acc": "1♭: B (H alennetaan B:ksi)",
+      "trick": "Ainoa, joka opetellaan ulkoa: yksi alennusmerkki avaimen vieressä on aina F-duuri.",
+      "vibe": "Lämmin ja maanläheinen, kuorojen, käyrätorven ja folkballadien suosikki."
+    }
   }}, "circleData");

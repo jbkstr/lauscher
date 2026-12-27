@@ -1719,7 +1719,7 @@ function generateChordExercise(rootMidi, chordMode = "interval-chords") {
     toneDegrees: voicing.degrees,
     chordLevel: lvl,
     rootKey: state.currentKey,
-    keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
+    keyName: `${getChordRootLabel()} ${rootDisplay}`,
     targetIndex: 0,
     targetItem: {
       ...targetDef,
@@ -1768,7 +1768,7 @@ function generateChordInversionExercise(rootMidi) {
     inversionLevel: lvl,
     voicing: spacing,
     rootKey: state.currentKey,
-    keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
+    keyName: `${getChordRootLabel()} ${rootDisplay}`,
     targetIndex: 0,
     targetItem: {
       ...invDef,
@@ -1829,7 +1829,7 @@ function generateChordTypeInversionExercise(rootMidi) {
     inversionStep: parsed.stepIndex,
     voicing: voicing.spacing || spacing,
     rootKey: state.currentKey,
-    keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
+    keyName: `${getChordRootLabel()} ${rootDisplay}`,
     targetIndex: 0,
     targetItem: {
       ...texts.item,
@@ -1921,7 +1921,7 @@ function generateProdToneExercise() {
 
 function formatEqParamsLabel(boostDb, q) {
   const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
-  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel });
+  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel, fi: commaLabel });
 }
 
 function generateProdEqNoiseExercise() {
@@ -1980,7 +1980,7 @@ function getModesRootDisplayName(rootMidi) {
 
 function getModesRootSettingLabel(setting = getModesRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", da: "Automatisk", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα" });
+  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", da: "Automatisk", no: "Automatisk", pl: "Automatycznie", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα", fi: "Automaattinen" });
   return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(setting)]);
 }
 
@@ -2020,7 +2020,7 @@ function getChordRootBadgeText(ex) {
   const rootName = getChordRootKeyDisplayName(ex?.rootKey || state.currentKey);
   return getChordRootSetting() === "random"
     ? `${tr("Zufall", "Random")} • ${rootName} ▾`
-    : `${tf("Grundton {root}", "Root {root}", { root: rootName })} ▾`;
+    : `${tf("Grundton {root}", "Root {root}", { root: rootName }, { fi: "Pohjasävel {root}" })} ▾`;
 }
 
 function renderModesRootPopover() {
@@ -2159,7 +2159,7 @@ function renderModesRootPopover() {
   if (isChordRootSelectableMode(exType)) {
     const currentChordRoot = getChordRootSetting();
     const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
+    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:" });
     const chordRootHint = tr(
       "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
       "“Random”: a new root after every task.",
@@ -2175,7 +2175,8 @@ function renderModesRootPopover() {
         ur: "„بے ترتیب“: ہر سوال کے بعد نیا بنیادی سُر۔",
         ar: "«عشوائي»: نغمة أساسية جديدة بعد كل تمرين.",
         sv: "”Slump”: en ny grundton efter varje uppgift.",
-        el: "«Τυχαία»: νέα θεμέλιος μετά από κάθε άσκηση."
+        el: "«Τυχαία»: νέα θεμέλιος μετά από κάθε άσκηση.",
+        fi: "”Satunnainen”: uusi pohjasävel jokaisen tehtävän jälkeen."
       }
     );
     pop.innerHTML = `
@@ -2200,7 +2201,7 @@ function renderModesRootPopover() {
   }
   const current = getModesRootSetting();
   const options = ["auto", ...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:" });
+  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:" });
   const hint = tr(
     "„Automatisch“: C auf den Stufen 1–2, wechselnd auf Stufe 3.",
     "“Automatic”: C on levels 1–2, changing on level 3.",
@@ -2216,7 +2217,8 @@ function renderModesRootPopover() {
       ur: "„خودکار“: لیول 1–2 پر C، لیول 3 پر بدلتا ہوا۔",
       ar: "«تلقائي»: النغمة C في المستويين 1–2، ومتغيرة في المستوى 3.",
       sv: "”Automatiskt”: C på nivå 1–2, växlande på nivå 3.",
-      el: "«Αυτόματα»: Ντο στα επίπεδα 1–2, εναλλαγή στο επίπεδο 3."
+      el: "«Αυτόματα»: Ντο στα επίπεδα 1–2, εναλλαγή στο επίπεδο 3.",
+      fi: "”Automaattinen”: tasoilla 1–2 C, tasolla 3 vaihtuva."
     }
   );
   pop.innerHTML = `
@@ -3719,7 +3721,7 @@ function refreshExerciseLocalization(ex) {
     const rootKey = ex.rootKey || state.currentKey;
     const notesDisplay = formatChordGermanNotes(rootMidi, ex.offsets || def.offsets, rootKey, ex.toneDegrees || getChordToneDegrees(ex.targetItem?.key));
     const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
-    ex.keyName = `${tr("Grundton", "Root")} ${rootDisplay}`;
+    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
     Object.assign(ex.targetItem, def, { displayMain: notesDisplay });
     if (ex.bars?.[0]) {
       ex.bars[0].symbol = notesDisplay;
@@ -3741,7 +3743,7 @@ function refreshExerciseLocalization(ex) {
     const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
     const solvedShort = `${slashTitle} • ${invDef.short}`;
     const fullLabel = `${invDef.label} • ${slashTitle} (${chordDef.short})`;
-    ex.keyName = `${tr("Grundton", "Root")} ${rootDisplay}`;
+    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
     Object.assign(ex.targetItem, invDef, {
       label: fullLabel,
       displayMain: noteDisplay,
@@ -3761,7 +3763,7 @@ function refreshExerciseLocalization(ex) {
     const texts = buildChordTypeInversionTexts(ex.targetItem?.key, rootMidi, rootKey, ex.targetItem?.midis || [], ex.targetItem?.bassMidi, ex.targetItem?.toneDegrees || null);
     if (!texts) return;
     const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
-    ex.keyName = `${tr("Grundton", "Root")} ${rootDisplay}`;
+    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
     Object.assign(ex.targetItem, texts.item, {
       key: ex.targetItem.key,
       symbol: texts.slashTitle,

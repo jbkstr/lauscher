@@ -20,7 +20,8 @@ registerArticle({
     "ur": "ہم آہنگی اور تنافر: ناچتی آواز کی موجیں",
     "ar": "الائتلاف والتنافر: رقص الموجات الصوتية",
     sv: "Konsonans & dissonans: ljudvågor som dansar",
-    el: "Συμφωνία και διαφωνία: ηχητικά κύματα που χορεύουν"
+    el: "Συμφωνία και διαφωνία: ηχητικά κύματα που χορεύουν",
+    fi: "Konsonanssi ja dissonanssi: tanssivat ääniaallot"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "نسبتوں کی سادگی سے اندرونی کان اور موسیقی کے سیاق تک",
     "ar": "من بساطة النسب إلى عرض النطاق الحرج والسياق الموسيقي",
     sv: "Från enkla talförhållanden till kritisk bandbredd och musikaliskt sammanhang",
-    el: "Από τις απλές αναλογίες ως το κρίσιμο εύρος ζώνης και τα μουσικά συμφραζόμενα"
+    el: "Από τις απλές αναλογίες ως το κρίσιμο εύρος ζώνης και τα μουσικά συμφραζόμενα",
+    fi: "Yksinkertaisista lukusuhteista kriittiseen kaistaan ja musiikilliseen yhteyteen"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "فزکس اور صوتیات",
     "ar": "الفيزياء والصوتيات",
     sv: "Fysik & akustik",
-    el: "Φυσική και ακουστική"
+    el: "Φυσική και ακουστική",
+    fi: "Fysiikka ja akustiikka"
   }),
   render: articleBody(html({
     de: `
@@ -1793,6 +1796,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Μόνο του: Ντο4 + Σι4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ Σε πλαίσιο: Cmaj7 (Ντο–Μι–Σολ–Σι)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Fysiikka ja psykoakustiikka</span>
+        <h2>Dissonanssi ei ole ”väärin” – se vie eteenpäin!</h2>
+        <p class="article-lead">
+          Moni aloittelija pitää <strong>konsonanssia</strong> ”kauniina” ja <strong>dissonanssia</strong> ”rikkinäisenä”. Todellisuudessa ne ovat äänellä kerrotun tarinan jin ja jang: konsonanssi on <em>lepoa ja perille pääsyä</em>, dissonanssi <em>liikettä, maustetta ja kaipuuta</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Nopea kuuntelukoe: jännite tarvitsee purkauksen</h4>
+          <p>Kuuntele ensin puhdasta, paikallaan pysyvää konsonanssia – ja sitten kitkaa, joka purkautuu puhtaasti kotiin:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Vain puhdas konsonanssi (paikallaan)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Kitka → purkaus</button>
+          </div>
+        </div>
+
+        <h3>1. Ei mustavalkoista: neljä astetta</h3>
+        <p>
+          Pythagoras havaitsi jaetulla kielellä: mitä pienempiä kokonaislukuja taajuussuhteessa on, sitä saumattomammin kaksi säveltä sulautuu yhteen. Teoriassa intervallit jaetaan neljään selvästi erottuvaan ryhmään:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Täydellinen konsonanssi (täysi sulautuminen)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Oktaavi (2:1), puhdas kvintti (3:2) ja puhdas kvartti (4:3): niin puhtaat ja yhteen lukittuneet, että kuulet melkein yhden äänen – sopivat voimasointuihin, bordunaan ja kaikuviin lopetuksiin.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktaavi (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kvintti (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kvartti (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Epätäydellinen konsonanssi (lämmin ja värikäs)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Suuret ja pienet terssit ja sekstit: tarpeeksi itsenäisiä hehkumaan lämmintä duurin tai mollin tunnetta. Hauska tieto: varhaiskeskiajan teoreetikot pitivät terssejä dissonansseina, ennen kuin renessanssi teki niistä harmonian sydämen!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ S. terssi (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ P. terssi (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ S. seksti (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Pehmeä dissonanssi (sulavaa liikettä ja sielua)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">Suuri sekunti ja pieni septimi tuovat mukaan lempeän, liikkuvan kitkan – välttämätön bluesissa, sielukkaassa R&amp;B:ssä ja jazzin täyteläisissä septimisoinnuissa.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ S. sekunti (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ P. septimi (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Terävä dissonanssi (paljon energiaa ja karheutta)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">Pieni sekunti, suuri septimi ja tritonus törmäävät nopeaksi huojunnaksi – kuin Tappajahain kiertelevä hai tai johtosävel, joka nojaa kiireesti kotiin.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tritonus (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ S. septimi (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ P. sekunti (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Mitä korvassasi tapahtuu biologisesti?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kriittinen kaista (simpukka):</strong> Sisäkorvan basilaarikalvolla taajuuksien aistinsolut ovat vierekkäin. Kun kahden sävelen ero on alle noin 15–20 % hertseinä, ne ärsyttävät yhtä aikaa samoja karvasoluja – ja kuulemme ”karheutta”.</li>
+          <li><strong>Basson puuro (lower interval limit):</strong> Syvässä bassossa taajuudet ovat hertseinä paljon lähempänä toisiaan! Sävelten <code>C2</code> (65 Hz) ja <code>E2</code> (82 Hz) väli on vain 17 Hz – siksi muuten ”ystävällinen” suuri terssi osuu samaan kriittiseen kaistaan ja puuroutuu. Keskialueella (<code>C4 + E4</code>, väli yli 67 Hz) sama intervalli kukoistaa selkeänä.</li>
+          <li><strong>Hankaavat yläsävelet (Helmholtzin ilmiö):</strong> Jokainen luonnollinen sävel tuo mukanaan hiljaisempia yläsäveliä. Parissa <code>C4 + H4</code> (suuri septimi) C4:n 1. yläsävel on <code>C5</code> – ja se hankaa vain puolisävelaskeleen <code>H4</code>:n yläpuolella!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Ahdas ja karhea (matalalla)</h5>
+            <p>Kaksi säveltä puristuu sisäkorvassa samaan kriittiseen kaistaan:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ S. terssi bassossa (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ P. sekunti bassossa (C2+Des2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Avoin ja selkeä (keskialue / hajallinen asettelu)</h5>
+            <p>Täsmälleen sama intervalli erottuu selkeänä, kun se nostetaan tai levitetään:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ S. terssi keskialueella (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Laaja väli (C3+Des5)</button>
+          </div>
+        </div>
+
+        <h3>3. Yhteyden taika: kitkasta tulee hohdetta</h3>
+        <p>
+          Se, kuulostaako sävel purevalta vai kauniilta, riippuu harmonisesta yhteydestä yhtä paljon kuin pelkästä fysiikasta. Soita kaksi säveltä yksinään ja kuuntele sitten täsmälleen sama intervalli kokonaisessa soinnussa:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Koe: suuri septimi C + H (15 : 8)</h4>
+          <p>Yksinään <strong>C4 + H4</strong> puree terävästi. Lisää väliin E4 ja G4 (jolloin syntyy <strong>Cmaj7</strong>), niin korvasi kuulee yläsävelten täyteläisen tuen – terävyys muuttuu kultaiseksi jazzin lämmöksi!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Yksinään: C4 + H4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ Yhteydessä: Cmaj7 (C–E–G–H)</button>
           </div>
         </div>
       </div>

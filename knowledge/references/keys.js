@@ -2300,5 +2300,154 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>«Προσωπικότητα» των τονικοτήτων:</strong> Πριν από το συγκερασμένο κούρδισμα τα άνισα διαστήματα έδιναν σε κάθε τονικότητα τη δική της γεύση (ζεστή <em>Ρε♭</em>, λαμπερή <em>Ρε</em>). Σήμερα και οι 12 έχουν τα ίδια μαθηματικά. Τα πραγματικά όργανα όμως τις χρωματίζουν ακόμη διαφορετικά, με τις ανοιχτές χορδές, την ακουστική των πνευστών και την άνετη έκταση της φωνής.</p>
     </article>
   `;
+},
+  fi: function renderKeysReferenceHTML_FI(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_FI
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_FI.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_FI.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Perusajatus</span>
+        <span class="k-ratio-chip">Sävellaji ja etumerkintä</span>
+      </div>
+      <h4>Asteikko ja sävellaji: mikä tekee sävellajin?</h4>
+      <p>
+        <strong>Asteikko</strong> on vain säveliä korkeusjärjestyksessä (esim. C–D–E–F–G–A–H–C). <strong>Sävellaji</strong> kuvaa koko <em>vetovoimien järjestelmää</em> kotisävelen ympärillä: se määrää lepokohdan (<strong>toonika / perussävel</strong>), laadun (kirkas <strong>duuri</strong> tai tumma <strong>molli</strong>) ja sen, mitkä sävelet pysyvät <strong>etumerkinnän</strong> ansiosta ylennettyinä (♯) tai alennettuina (♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Miksi etumerkintöjä on?</strong> Jokainen duuriasteikko tarvitsee täsmälleen saman askelkaavan: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (puolisävelaskeleet asteiden 3–4 ja 7–8 välissä). Kun siirryt C:stä <code>G</code>:hen, 7. aste (<code>F</code>) on liian matala – ylennys <code>Fis</code>:ksi palauttaa todellisen johtosävelen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Etumerkintä ja tilapäiset etumerkit</strong> <strong>Etumerkintä</strong> on heti avaimen vieressä ja on voimassa koko kappaleen. Tahdin sisällä oleva <strong>tilapäinen etumerkki</strong> on voimassa vain tahtiviivaan asti ja tuo hetkellistä väriä.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Tutki silmin ja korvin:</strong> Avaa vuorovaikutteinen kvinttiympyrä, jossa ovat mukana soinnut ja modulaatiot.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Avaa kvinttiympyrä →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Kvinttiympyrän logiikka</span>
+        <span class="k-ratio-chip">3:2 → 12 sävellajia</span>
+      </div>
+      <h4>Miksi kaikki 12 sävellajia asettuvat siististi kellotauluksi</h4>
+      <p>
+        Heti oktaavin (2:1) jälkeen <strong>puhdas kvintti (3:2)</strong> on musiikin läheisin harmoninen side. Kun kuljet myötäpäivään kvinttejä ylöspäin (<code>C → G → D → A → E → H → Fis</code>), jokaisessa sävellajissa on yksi uusi <strong>ylennysmerkki (♯)</strong>. Kun kuljet vastapäivään kvarttiaskelin (<code>C → F → B → Es → As → Des → Ges</code>), jokainen askel tuo yhden uuden <strong>alennusmerkin (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Myötäpäivään: ylennysmerkkisävellajit (♯)</h5>
+          <p><strong>Duurisävellajien muistilause:</strong> <em>”Gorilla Dippasi Ananaksen Etikkaan Hirveän Fiksusti”</em> (G, D, A, E, H, Fis).<br><strong>Ylennysmerkkien järjestys:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (aina kvinttiä korkeammalta; uusin ylennysmerkki on aina 7. aste eli johtosävel!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Vastapäivään: alennusmerkkisävellajit (♭)</h5>
+          <p><strong>Duurisävellajien muistilause:</strong> <em>”Flamingon Bussissa Eeva Antoi Delfiinille Grahamleipää”</em> (F, B, Es, As, Des, Ges).<br><strong>Alennusmerkkien järjestys:</strong> <code>B – Es – As – Des – Ges – Ces</code>. Niksi: <strong>toiseksi viimeinen alennusmerkki</strong> on suoraan duurin toonika!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pythagoralainen komma ja enharmonia:</strong> 12 puhdasta kvinttiä (3:2) ylittää 7 oktaavia noin 23,5 sentillä (<em>pythagoralainen komma</em>). Nykyinen <strong>tasavireinen viritys</strong> jakaa pienen eron tasan kaikille 12 askeleelle, joten <code>Fis-duuri</code> (6♯) ja <code>Ges-duuri</code> (6♭) kohtaavat täsmälleen samoilla pianon koskettimilla.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Kaikki 12 sävellajia</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Suodata sävellajit etumerkinnän mukaan">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Kaikki 12 sävellajia</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (ei etumerkkejä)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Ylennysmerkit (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Alennusmerkit (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} ja rinnakkainen ${k.minorName}</h4>
+          <p><strong>Etumerkintä:</strong> ${k.accidentalList}</p>
+          <p><strong>Sävellajin omat kolmisoinnut:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="duuri">▶ Kadenssi: ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="molli">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Mollin 3 muotoa</span>
+        <span class="k-ratio-chip">Miksi mollilla on 3 asteikkoa</span>
+      </div>
+      <h4>Luonnollinen, harmoninen ja melodinen molli (esimerkkinä a-molli)</h4>
+      <p>
+        Duurilla on aina sama muoto, mutta mollissa käytetään kolmea toisiaan täydentävää muotoa. Luonnollisesta mollista puuttuu toonikaan johtava puolisävelaskel (<code>G → A</code> on kokosävelaskel ja vetää lempeämmin kuin <code>Gis → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Luonnollinen molli (aiolinen):</strong> Käyttää täsmälleen rinnakkaisduurinsa etumerkintää (<code>A–H–C–D–E–F–G–A</code>). Kansanomainen, luonnollinen, maanläheinen.</li>
+        <li><strong>Harmoninen molli:</strong> Korottaa 7. astetta (<code>G → Gis</code>), jolloin V asteen soinnusta tulee eteenpäin ajava <strong>duurimuotoinen dominantti (E7)</strong>. <code>F</code>:n ja <code>Gis</code>:n väliin jää eksoottinen 3 puolisävelaskelen hyppy.</li>
+        <li><strong>Melodinen molli:</strong> Tasoittaa hypyn sulavia laulu- ja bassolinjoja varten: nousussa korotetaan myös 6. aste (<code>F → Fis, G → Gis</code>). Klassisessa musiikissa linja palaa alas usein luonnollisena mollina, jazzissa korotettua muotoa soitetaan molempiin suuntiin.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Luonnollinen a-molli</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmoninen a-molli</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodinen a-molli</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Sävellajien suhteet ja modulaatio</span>
+        <span class="k-ratio-chip">Sävellajin vaihto</span>
+      </div>
+      <h4>Miten sävellajit liittyvät toisiinsa ja vaihtuvat sulavasti</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Rinnakkaissävellaji (3 puolisävelaskelta alempana)</strong> Samat sävelet ja sama etumerkintä: <code>C-duuri ↔ a-molli</code>, <code>G-duuri ↔ e-molli</code>. Painopisteen siirto tuntuu vaivattomalta ja luonnolliselta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Muunnossävellaji (sama perussävel)</strong> Perussävel pysyy, mutta duuri ja molli vaihtavat väriä: <code>C-duuri ↔ c-molli</code> (ero on 3 alennusmerkkiä!). Muuttaa tunnelman dramaattisesti, kuten kirkas ”pikardinen terssi”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Lähisukuiset sävellajit (ympyrän naapurit)</strong> Naapurit yhden askelen päässä myötä- tai vastapäivään (<code>C-duuri ↔ G-duuri</code> tai <code>F-duuri</code>) eroavat vain yhdestä sävelestä. Yhteiset soinnut (kuten <code>Am</code>) yhdistävät ne huomaamatta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kromaattiset mediantit ja puolisävelaskelen nosto</strong> Siirto terssin päähän (<code>C → As</code> tai <code>E</code>) vaihtaa monta etumerkkiä kerralla ja kuulostaa heti elokuvalta – ja koko- tai puolisävelaskelen nosto kappaleen lopussa antaa kertosäkeelle uutta energiaa.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Muunnossävellaji C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Medianttisiirto C → As → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transponoivat soittimet ja sävellajin väri</span>
+        <span class="k-ratio-chip">Yhteissoiton käytäntö</span>
+      </div>
+      <h4>Miksi puhaltajat lukevat eri etumerkintää kuin pianisti</h4>
+      <p>
+        Piano, jouset ja huilu lukevat <strong>soivassa sävelkorkeudessa (in C)</strong>, mutta monet puhaltimet transponoivat, jotta samat kirjoitetut sormitukset pätevät saman soitinperheen suurissa ja pienissä soittimissa:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B-vireiset soittimet (trumpetti, klarinetti, tenorisaksofoni):</strong> Kirjoitettu <code>C</code> soi sävelenä <code>B</code> (trumpetilla ja klarinetilla suuren sekunnin matalampana; tenorisaksofoni soi vielä oktaavin alempana, suuren noonin). Kun bändi soittaa <code>B-duurissa (2♭)</code>, trumpetisti lukee mukavasti <code>C-duuria (ei etumerkkejä)</code>!</li>
+        <li><strong>Es-vireiset soittimet (alttosaksofoni, baritonisaksofoni):</strong> Kirjoitettu <code>C</code> soi sävelenä <code>Es</code> (alttosaksofonilla suuren sekstin matalampana; baritonisaksofoni soi vielä oktaavin alempana). Kun yhtye svengaa <code>Es-duurissa (3♭)</code>, alttosaksofoni soittaa rennosti <code>C-duurissa</code>.</li>
+        <li><strong>F-vireiset soittimet (käyrätorvi, englannintorvi):</strong> Kirjoitettu <code>C</code> soi puhtaan kvintin matalampana sävelenä <code>F</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>Sävellajien ”persoonallisuus”:</strong> Ennen nykyistä tasavireistä viritystä epätasaiset intervallit antoivat jokaiselle sävellajille oman maun (lämmin <em>Des-duuri</em>, säihkyvä <em>D-duuri</em>). Nykyään kaikki 12 sävellajia ovat laskennallisesti samanlaisia – ja silti oikeat soittimet värittävät jokaisen omalla tavallaan vapaiden kielten, puhaltimien akustiikan ja mukavien lauluäänialojen vuoksi.</p>
+    </article>
+  `;
 }
 });

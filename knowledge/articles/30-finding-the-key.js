@@ -20,7 +20,8 @@ registerArticle({
     "ur": "سن کر کلید کیسے پہچانیں؟",
     "ar": "كيف تحدّد المقام بالسمع؟",
     "sv": "Hur hittar du tonarten på gehör?",
-    "el": "Πώς βρίσκεις την τονικότητα με το αυτί;"
+    "el": "Πώς βρίσκεις την τονικότητα με το αυτί;",
+    fi: "Miten sävellajin kuulee?"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "بنیادی سُر گنگنائیں اور میجر اور مائنر میں فرق سنیں",
     "ar": "دندن درجة القرار وميّز بين السلّم الكبير والصغير",
     "sv": "Nynna grundtonen och hör skillnad på dur och moll",
-    "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα"
+    "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα",
+    fi: "Hyräile kotisävel ja erota duuri mollista"
   }),
   tag: text({
     "de": "Tonart hören",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "کلید کی پہچان",
     "ar": "تحديد المقام",
     "sv": "Hitta tonarten",
-    "el": "Βρες την τονικότητα"
+    "el": "Βρες την τονικότητα",
+    fi: "Sävellajin kuuleminen"
   }),
   render: articleBody(html({
     de: `
@@ -866,6 +869,60 @@ registerArticle({
         <p>Πάτησε παύση λίγο πριν τελειώσει ένας στίχος του ρεφρέν. Σιγοτραγούδησε τη νότα με την οποία θα έκλεινες τον στίχο. Ψάξε τη στο πιάνο πλήκτρο πλήκτρο. Δεν χρειάζεται να έχεις απόλυτη ακοή. Παίξε πάνω σε αυτή τη νότα μια μείζονα και μια ελάσσονα τρίφωνη συγχορδία. Σύγκρινέ τες με το σημείο όπου ηρεμεί το ρεφρέν.</p>
         <p>Δοκίμασε και σε άλλο σημείο. Μια μελωδία μπορεί να τελειώνει και στην τρίτη ή την πέμπτη της τονικής συγχορδίας. Ακόμη κι αν ξέρεις όλες τις νότες, μπορεί να έχεις αμφιβολίες. Η Ντο μείζονα και η φυσική Λα ελάσσονα έχουν τις ίδιες επτά νότες. Σε ποια θέλεις να επιστρέφεις κάθε φορά, στο Ντο ή στο Λα;</p>
         <p>Ταιριάζουν και οι δύο; Κάποιες ακολουθίες συγχορδιών που επαναλαμβάνονται αφήνουν το ερώτημα ανοιχτό. Αν στο κουπλέ βρίσκεις ηρεμία σε άλλη νότα από ό,τι στο ρεφρέν, ίσως έχει αλλάξει η τονικότητα.</p>
+      </div>`,
+    fi: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Miten sinä päättäisit melodian?</h2>
+        <p class="article-lead">Huilu ja piano pysähtyvät juuri ennen loppua. Hyräile sävel, johon melodia mielestäsi kauniisti päättyisi. Kohta voit antaa sille nimen.</p>
+
+        <div class="article-highlight-box">
+          <h3>Etsi sävelesi</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia ilman loppua</button>
+          </div>
+          <p>Hyräile edelleen ja soita nämä sävelet yksitellen. Mikä niistä on sama kuin omasi? Oktaavia korkeampi tai matalampikin käy.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Mikä sävel tuntuu kodilta?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Huilu pysähtyy E:hen. Jäitkö hyräilemään tätä E:tä? Laskeudu kokeeksi kokosävelaskel <strong>D:hen</strong>. Kuuntele, miten pianon jännite purkautuu, kun saavut perille. D on tämän sävellajin <strong>toonika</strong> eli kotisävel.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Tarkista loppu</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Duuri vai molli?</h3>
+        <p>Hyräile samaa kotisäveltä molempien loppujen päällä. Huilu päätyy kummallakin kerralla D:hen. Kuuntele loppusoinnun korkeinta pianosäveltä.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-duuri</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-molli</button>
+        </div>
+        <p>Fis soi heti alussa. <strong>D-duuriloppu</strong> tuo sen takaisin. Toisessa lopussa vain tämä Fis laskee puolisävelaskelen F:ään. D:n yläpuolella olevasta suuresta terssistä tulee pieni terssi. Loppusoinnun väri muuttuu, mutta hyräilemäsi sävel pysyy samana.</p>
+
+        <div class="article-highlight-box">
+          <h3>Kokeile uudelleen ilman vihjeitä</h3>
+          <p>Huilu alkaa E:stä. Mihin haluaisit lopuksi päätyä? Hyräile loppusäveltäsi ja etsi se soittimelta. Kuuntele uudelleen pianon ensimmäinen sointu. Kuulostaako se duurilta vai mollilta?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Toinen melodia</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Paljasta sävellaji</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Nouse Gis:stä, viimeisestä huilulla kuulemastasi sävelestä, puolisävelaskel <strong>A:han</strong>. Piano palaa alkusointuunsa. A, C ja E muodostavat <strong>a-mollin</strong>. A-duuria varten nostaisit C:n Cis:iin.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Hyräile mukana A:ta</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Kokeile kappaleella</h3>
+        <p>Pysäytä kertosäe juuri ennen säkeen loppua. Hyräile sävel, johon päättäisit säkeen. Etsi se pianolta kosketin kerrallaan. Absoluuttista sävelkorvaa et tarvitse. Rakenna tälle sävelelle duuri- ja mollikolmisointu ja vertaa kumpaakin kohtaan, jossa kertosäe tulee lepoon.</p>
+        <p>Kokeile toista kohtaa kappaleessa. Melodia voi päättyä myös terssiin tai kvinttiin. Edes luettelo kaikista sävelistä ei aina ratkaise asiaa. C-duurissa ja luonnollisessa a-mollissa on samat seitsemän säveltä. Ratkaisevaa on, haluatko palata yhä uudelleen C:hen vai A:han.</p>
+        <p>Tuntuvatko molemmat mahdollisilta? Jotkin sointukierrot jättävät kysymyksen avoimeksi. Ja jos säkeistössä ja kertosäkeessä eri sävel tuntuu kodilta, sävellaji on ehkä vaihtunut.</p>
       </div>`
   }))
 });

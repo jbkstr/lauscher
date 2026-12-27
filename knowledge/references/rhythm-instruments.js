@@ -462,5 +462,39 @@ registerRenderers("rhythmInstruments", {
       ` : ""}
     </article>
   `).join("");
+},
+  fi: function renderRhythmInstrumentsHTML_FI(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_FI
+    : RHYTHM_INSTRUMENTS_DATA_FI.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Miten lyömäsoittimet jakavat saman grooven (taajuuksien työnjako):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Jokaisella soittimella on oma kaistansa, joten groove pysyy selkeänä: <strong>basari</strong> alhaalla, <strong>virveli</strong> keskialueella ja <strong>hi-hat ja shaker</strong> kimaltavat ylhäällä.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Bändigroove (basari + virveli + hi-hat + shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Rooli:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
 }
 });

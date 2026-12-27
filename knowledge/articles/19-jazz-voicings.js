@@ -20,7 +20,8 @@ registerArticle({
     "ur": "جاز وائسنگز سننا",
     "ar": "سماع توزيعات الجاز",
     sv: "Hör jazzvoicings",
-    el: "Άκου voicings της τζαζ"
+    el: "Άκου voicings της τζαζ",
+    fi: "Jazzhajotusten kuuleminen"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
     "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق",
     sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll",
-    el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη"
+    el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη",
+    fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "جاز ہارمونی",
     "ar": "هارمونية الجاز",
     sv: "Jazzharmonik",
-    el: "Αρμονία της τζαζ"
+    el: "Αρμονία της τζαζ",
+    fi: "Jazzharmonia"
   }),
   render: articleBody(html({
     de: `
@@ -371,6 +374,27 @@ registerArticle({
           <p>Από αυτή την ελαττωμένη πέμπτη αναγνωρίζεις την ημιελαττωμένη συγχορδία.</p>
         </div>
         <p>Για περισσότερη εξάσκηση με maj9, 7♭9 και 7♯9 δοκίμασε το επίπεδο 4 στις «Συγχορδίες (ταυτόχρονες)».</p>
+      </div>`,
+    fi: `
+      <div class="article-body">
+        <h2>Yksi sointu, kaksi hajotusta</h2>
+        <p class="article-lead">Hajotus (engl. voicing) kertoo, miten soinnun sävelet jakautuvat eri äänille. Kuuntele C7 kahdesti. Pohjasävel C pysyy bassossa. Mikä sävel siirtyy ylemmäs?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ C7, ahdas asettelu</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ C7, hajallinen asettelu</button>
+          <p>Terssi E hyppää oktaavin ylemmäs. Pieni septimi on nyt terssin alapuolella. Suomessa tämän sävelen nimi on B, kansainvälisesti B♭.</p>
+        </div>
+        <h3>Mitä voit jättää pois</h3>
+        <p>Kummastakin esimerkistä puuttuu kvintti G. C:n päällä jo suuri terssi ja pieni septimi tekevät soinnusta C7:n. Kun nostat septimiä puolisävelaskelen, saat Cmaj7:n. Lisää suuri nooni D, niin syntyy Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cmaj9 ilman kvinttiä</button>
+        <h3>Kun puolisävelaskel ratkaisee</h3>
+        <p>Seuraavissa kahdessa soinnussa on sama pohjasävel, sama pieni terssi ja sama pieni septimi. Etsi muiden sävelten joukosta kvintti G. Toisessa esimerkissä se laskee puolisävelaskelen.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cm7♭5</button>
+          <p>Juuri tästä vähennetystä kvintistä puolivähennetyn soinnun tunnistaa.</p>
+        </div>
+        <p>Sointuja maj9, 7♭9 ja 7♯9 voit harjoitella lisää harjoituksen ”Soinnut (yhtä aikaa)” tasolla 4.</p>
       </div>`
   }))
 });

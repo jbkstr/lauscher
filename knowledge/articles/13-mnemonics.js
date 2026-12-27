@@ -20,7 +20,8 @@ registerArticle({
     "ur": "موسیقی کے یادداشتی جملے اور آسان گر",
     "ar": "وسائل الحفظ الموسيقية وحيل الذاكرة",
     sv: "Minnesregler för musiken",
-    el: "Μνημονικοί κανόνες"
+    el: "Μνημονικοί κανόνες",
+    fi: "Musiikin muistisäännöt ja muistikikat"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "دائرہ خمس (Circle of Fifths)، نوٹیشن، کھلے تاروں، انٹرولز اور تال کے لیے مشہور یادداشتی طریقے",
     "ar": "عبارات حفظ كلاسيكية لدائرة الخامسات وقراءة المدرج والأوتار المفتوحة والمسافات والإيقاع",
     sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm",
-    el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό"
+    el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό",
+    fi: "Tuttuja muistilauseita kvinttiympyrään, nuotinlukuun, vapaisiin kieliin, intervalleihin ja rytmiin"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "یادداشت اور مشق",
     "ar": "وسائل الحفظ والتمرين",
     sv: "Minnesknep & praktik",
-    el: "Μνήμη και πράξη"
+    el: "Μνήμη και πράξη",
+    fi: "Muistin tuki ja harjoittelu"
   }),
   render: articleBody(html({
     de: `
@@ -2252,6 +2255,144 @@ registerArticle({
             <h5>Λέξεις για τον ρυθμό και συνταγές για τρίφωνες</h5>
             <p>
               <strong>Πες δυνατά τις υποδιαιρέσεις:</strong><br> • Τέταρτο (♩): <em>«Φως»</em> / <em>«Γη»</em><br> • Δύο όγδοα (♪♪): <em>«Μή-λο»</em> / <em>«Τρέ-χω»</em><br> • Τρίηχο ογδόων (3 στον χτύπο): <em>«Θά-λασ-σα»</em> / <em>«Τρί-η-χο»</em><br> • Τέσσερα δέκατα έκτα (4 στον χτύπο): <em>«Σο-κο-λά-τα»</em> / <em>«Πορ-το-κά-λι»</em><br> <strong>Συνταγή για τρίφωνες σε ημιτόνια:</strong><br> • <strong>Μείζονα = 4 + 3</strong> • <strong>Ελάσσονα = 3 + 4</strong><br> • <strong>Ελαττωμένη = 3 + 3</strong> • <strong>Αυξημένη = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Muistin tuki ja harjoittelu</span>
+        <h2>Musiikin muistisäännöt, jotka jäävät mieleen koko elämäksi</h2>
+        <p class="article-lead">
+          Miksi hassu lause gorillasta ja ananaksesta jää mieleen kymmenessä sekunnissa – mutta pelkkä kirjainrivi katoaa viidessä minuutissa? Aivomme rakastavat <strong>eläviä kuvia, tarinoita, riimejä ja rytmiä</strong>. Tässä on Lauscherin oma suomenkielinen kokoelma. Samat hahmot palaavat lauseesta toiseen, joten muistettavaa on vähän.
+        </p>
+
+        <h3>1. Kvinttiympyrä sekä ylennys- ja alennusmerkkien järjestys</h3>
+        <p>
+          Ylennysmerkit (<strong>♯</strong>) ja alennusmerkit (<strong>♭</strong>) ovat nuottiviivastolla aina täsmälleen samassa järjestyksessä – ja järjestykset ovat toistensa peilikuvia:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Ylennysmerkkien järjestys (♯): Fis – Cis – Gis – Dis – Ais – Eis – His</h5>
+            <p>
+              <strong>”<u>F</u>iksu <u>C</u>ecilian <u>G</u>orilla <u>D</u>ippasi <u>A</u>nanaksen <u>E</u>tikkaan <u>H</u>etkeksi”</strong><br> <em>Samalla lauseella:</em> duurisävellajit C:stä (0) myötäpäivään: ”<strong>G</strong>orilla <strong>D</strong>ippasi <strong>A</strong>nanaksen <strong>E</strong>tikkaan <strong>H</strong>irveän <strong>F</strong>iksusti”.<br> <strong>G</strong> (1♯), <strong>D</strong> (2♯), <strong>A</strong> (3♯), <strong>E</strong> (4♯), <strong>H</strong> (5♯), <strong>Fis</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Alennusmerkkien järjestys (♭): B – Es – As – Des – Ges – Ces – Fes</h5>
+            <p>
+              <strong>”<u>B</u>ussissa <u>E</u>eva <u>A</u>ntoi <u>D</u>elfiinille <u>G</u>rahamleipää, <u>C</u>ecilialle <u>F</u>etaa”</strong><br> <em>Samalla lauseella:</em> duurisävellajit C:stä vastapäivään: ”<strong>F</strong>lamingon <strong>B</strong>ussissa <strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää”.<br> <strong>F</strong> (1♭), <strong>B</strong> (2♭), <strong>Es</strong> (3♭), <strong>As</strong> (4♭), <strong>Des</strong> (5♭), <strong>Ges</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Kaksi pikakeinoa etumerkinnän lukemiseen</h4>
+          <ul class="article-steps-list">
+            <li><strong>Ylennysmerkit (♯):</strong> <em>Viimeinen ylennysmerkki oikealla</em> on aina <strong>johtosävel (Ti / 7. aste)</strong>. Nouse siitä <strong>puolisävelaskel</strong>, niin saat duurisävellajin nimen! (Esimerkki: viimeinen ylennysmerkki on <em>Cis</em> → puolisävelaskel ylös = <strong>D-duuri</strong>.)</li>
+            <li><strong>Alennusmerkit (♭):</strong> <em>Toiseksi viimeinen alennusmerkki</em> on suoraan duurisävellajin nimi! (Esimerkki: 3 alennusmerkkiä = B, <strong>Es</strong>, As → <strong>Es-duuri</strong>. Vain yksi ♭ on poikkeus: <strong>F-duuri</strong>.)</li>
+            <li><strong>Rinnakkaismolli:</strong> Laske duurin perussävelestä <strong>3 puolisävelaskelta (pieni terssi) alas</strong> (C-duuri → a-molli, G-duuri → e-molli).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Avaa vuorovaikutteinen kvinttiympyrä</button>
+        </div>
+
+        <h3>2. Nuottiviivaston viivat ja välit (G-, F- ja alttoavain)</h3>
+        <p>
+          Lue viivaston muistilauseet aina <strong>alimmasta viivasta tai välistä ylöspäin</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-avain • 4 väliä: F – A – C – E</strong>
+              <span><em>”<strong>F</strong>lamingo <strong>A</strong>ntoi <strong>C</strong>ecilialle <strong>E</strong>väät”</em>. Englanniksi välit muodostavat sanan <strong>FACE</strong> (kasvot).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>G-avain • 5 viivaa: E – G – H – D – F</strong>
+              <span><em>”<strong>E</strong>ilen <strong>G</strong>orilla <strong>H</strong>arjoitteli <strong>D</strong>idgeridoolla <strong>F</strong>uugaa”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>F-avain • 5 viivaa: G – H – D – F – A</strong>
+              <span><em>”<strong>G</strong>orilla <strong>H</strong>alaa <strong>D</strong>elfiiniä, <strong>F</strong>lamingo <strong>A</strong>uttaa”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>F-avain • 4 väliä: A – C – E – G</strong>
+              <span><em>”<strong>A</strong>nna <strong>C</strong>ecilialle <strong>E</strong>väät, <strong>G</strong>orilla!”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Avainten 3 kiintopistettä (G-, F- ja C-avain)</strong>
+              <span>• <strong>G-avain:</strong> Sisempi kierre kiertyy 2. viivan ympärille (<strong>g¹</strong>).<br>• <strong>F-avain:</strong> Kaksi pistettä on 4. viivan molemmin puolin (<strong>f</strong>).<br>• <strong>Alttoavain = C-avain:</strong> Keskikohta osoittaa suoraan 3. viivaan = <strong>keski-C (c¹)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Kitaran, basson, jousisoittimien ja ukulelen vapaat kielet</h3>
+        <p>
+          Kaikki kielten muistilauseet luetaan <strong>matalimmasta (paksuimmasta) kielestä korkeimpaan (ohuimpaan)</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kitara (6 kieltä: E – A – D – G – H – E):</strong> <em>”<strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää <strong>H</strong>unajalla <strong>E</strong>ilen”</em>.</li>
+          <li><strong>Bassokitara ja kontrabasso (4 kieltä: E – A – D – G):</strong> <em>”<strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää”</em> – samat kuin kitaran neljä matalinta kieltä, puhtain kvartein.</li>
+          <li><strong>Viulu (4 kieltä: G – D – A – E):</strong> <em>”<strong>G</strong>orilla <strong>D</strong>ippasi <strong>A</strong>nanaksen <strong>E</strong>tikkaan”</em> – nousevin puhtain kvintein!</li>
+          <li><strong>Alttoviulu ja sello (4 kieltä: C – G – D – A):</strong> <em>”<strong>C</strong>ecilian <strong>G</strong>orilla <strong>D</strong>ippasi <strong>A</strong>nanaksen”</em> – nousevia puhtaita kvinttejä C:stä alkaen.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>”<strong>G</strong>orilla ja <strong>C</strong>ecilia <strong>E</strong>tsivät <strong>A</strong>nanasta”</em> – perinteisesti viritys tarkistetaan korvakuulolta englanninkielisellä säkeellä <em>”My Dog Has Fleas”</em>!</li>
+        </ul>
+
+        <h3>4. Intervallien lauluankkurit (kuunneltavissa)</h3>
+        <p>
+          Yhdistä jokainen intervalli kahteen säveleen laulusta, jonka jo osaat ulkoa:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Pieni sekunti (1 ps) ja suuri sekunti (2 ps)</strong>
+              <span>• <strong>Pieni sekunti:</strong> <em>Tappajahain teema</em> ylöspäin / <em>Für Elise</em> alaspäin.<br>• <strong>Suuri sekunti:</strong> <em>Paljon onnea vaan</em> (2. ja 3. sävel) tai <em>Jaakko kulta</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ P. sekunti</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Pieni terssi (3 ps) ja suuri terssi (4 ps)</strong>
+              <span>• <strong>Pieni terssi:</strong> <em>Greensleeves</em> ylöspäin / <em>käen kukunta</em> tai <em>Hey Jude</em> alaspäin.<br>• <strong>Suuri terssi:</strong> <em>When the Saints</em> ylöspäin / <em>Summertime</em> alaspäin.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ S. terssi</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Puhdas kvartti (5 ps) ja tritonus (6 ps)</strong>
+              <span>• <strong>Puhdas kvartti:</strong> <em>Wagnerin häämarssi</em> tai <em>Amazing Grace</em>.<br>• <strong>Tritonus (ylin. 4 / väh. 5):</strong> <em>Simpsonit (”The Simp-sons”)</em> tai <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Puhdas kvintti (7 ps), suuri seksti (9 ps) ja oktaavi (12 ps)</strong>
+              <span>• <strong>Puhdas kvintti:</strong> <em>Tähtien sota (pääteema)</em> tai <em>Tuiki, tuiki, tähtönen</em>.<br>• <strong>Suuri seksti:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktaavi:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Kvintti</button>
+          </div>
+        </div>
+
+        <h3>5. Moodit, kolmisoinnut ja rytmisanat</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7 moodia järjestyksessä (valkoiset koskettimet C:stä H:hon)</h5>
+            <p>
+              <strong><u>J</u>ooninen – <u>D</u>oorinen – <u>F</u>ryyginen – <u>L</u>yydinen – <u>M</u>iksolyydinen – <u>A</u>iolinen – <u>L</u>okrinen</strong><br> Muistilause: <em>”<strong>J</strong>os <strong>D</strong>elfiini <strong>F</strong>uskaa, <strong>L</strong>inda <strong>M</strong>enee <strong>A</strong>ina <strong>L</strong>omalle”</em>.<br> <strong>Kuuntelun oikotie tunnussävelen avulla:</strong><br> • Duuri + kirkas <strong>♯4</strong> = <strong>lyydinen</strong><br> • Duuri + bluesmainen <strong>♭7</strong> = <strong>miksolyydinen</strong><br> • Molli + kirkas <strong>♮6</strong> = <strong>doorinen</strong><br> • Molli + eksoottinen <strong>♭2</strong> = <strong>fryyginen</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Rytmisanat ja kolmisointujen kaavat</h5>
+            <p>
+              <strong>Lausu rytmit ääneen:</strong><br> • Neljäsosanuotti (♩): <em>”Puu”</em> / <em>”Taa”</em><br> • Kaksi kahdeksasosaa (♪♪): <em>”Kis-sa”</em> / <em>”Ti-ti”</em><br> • Trioli (3 iskua kohti): <em>”Man-sik-ka”</em> / <em>”Tri-o-li”</em><br> • Neljä kuudestoistaosaa (4 iskua kohti): <em>”Li-mo-na-di”</em> / <em>”Ti-ri-ti-ri”</em><br> <strong>Kolmisoinnun resepti puolisävelaskelina:</strong><br> • <strong>Duuri = 4 + 3</strong> • <strong>Molli = 3 + 4</strong><br> • <strong>Vähennetty = 3 + 3</strong> • <strong>Ylinouseva = 4 + 4</strong>
             </p>
           </div>
         </div>

@@ -1118,7 +1118,8 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             ur: "{name}، سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
             ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
-            el: "{name}, πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;"
+            el: "{name}, πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
+            fi: "{name}, kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?"
           }
         )
       : tr(
@@ -1136,7 +1137,8 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             ur: "سُروں کے درمیان خاص طور پر تِیسرے سُروں (تھرڈز) پر دھیان دیں — یہ کون سا کورڈ تھا؟",
             ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
-            el: "Πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;"
+            el: "Πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
+            fi: "Kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?"
           }
         );
   }

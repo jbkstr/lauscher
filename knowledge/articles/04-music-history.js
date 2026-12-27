@@ -20,7 +20,8 @@ registerArticle({
     "ur": "موسیقی کی تاریخ اور ادوار",
     "ar": "تاريخ الموسيقى وعصورها",
     sv: "Musikhistoria & epoker",
-    el: "Ιστορία και εποχές της μουσικής"
+    el: "Ιστορία και εποχές της μουσικής",
+    fi: "Musiikin historia ja aikakaudet"
   }),
   subtitle: text({
     "de": "Sieben Stationen vom Mittelalter bis heute mit Hörbeispielen und Werktipps",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "قرونِ وسطیٰ سے آج تک سات ادوار، سننے کی مثالیں اور منتخب فن پارے",
     "ar": "سبع محطات من العصور الوسطى إلى اليوم مع أمثلة وأعمال للاستماع",
     sv: "Sju stationer från medeltiden till i dag, med lyssningsexempel och verk att upptäcka",
-    el: "Επτά σταθμοί από τον Μεσαίωνα ως σήμερα, με ηχητικά παραδείγματα και έργα για να συνεχίσεις την ακρόαση"
+    el: "Επτά σταθμοί από τον Μεσαίωνα ως σήμερα, με ηχητικά παραδείγματα και έργα για να συνεχίσεις την ακρόαση",
+    fi: "Seitsemän pysähdystä keskiajalta nykypäivään, mukana kuuntelunäytteitä ja teoksia, joihin tutustua"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سننا اور سیکھنا",
     "ar": "الاستماع والتعلّم",
     sv: "Lyssna och lära",
-    el: "Ακρόαση και μάθηση"
+    el: "Ακρόαση και μάθηση",
+    fi: "Kuuntelu ja oppiminen"
   }),
   render: variants({
     de: () => renderMusicHistoryArticle({
@@ -311,6 +314,23 @@ registerArticle({
       tipTitle: "Ένα στοιχείο σπάνια αρκεί",
       tip: "Σύγκρινε το παράδειγμα του μπαρόκ με το μινιμαλιστικό. Και τα δύο χρησιμοποιούν επανάληψη. Η φιγούρα πηγαίνει σε νέο ύψος ή μακραίνει; Περίγραψε τι ακούς πριν τοποθετήσεις τη μουσική σε μια εποχή.",
       world: "Μουσικά συστήματα του κόσμου"
+    }),
+    fi: () => renderMusicHistoryArticle({
+      heading: "Kuinka monta ääntä kuulet?",
+      lead: "Soita kaksi ensimmäistä esimerkkiä peräkkäin. Sävelmä pysyy samana. Mikä muuttuu, kun mukaan tulee toinen ääni?",
+      examples: "Vuosiluvut antavat karkean kuvan länsimaisen taidemusiikin vaiheista. Tyylit limittyvät. Painikkeista kuulet lyhyitä, tätä artikkelia varten kirjoitettuja esimerkkejä. Luetellut teokset ovat kuunteluvinkkejä.",
+      since: "Vuodesta 1945",
+      listen: "Kuuntele vaikkapa",
+      medieval: ["Keskiaika", "Hildegard Bingeniläinen kirjoitti lauluja luostarinsa jumalanpalveluksiin. Vaikka moni laulaisi saman sävelmän yhdessä, kuulet vain yhden melodialinjan. Tätä kutsutaan yksiäänisyydeksi. Keskiajalla kehittyi myös musiikkia, jossa on useita itsenäisiä ääniä.", "Yksi melodia"],
+      renaissance: ["Renessanssi", "Painetut nuotit auttoivat teoksia leviämään laajalle. Josquin des Prez’n moteteissa äänet poimivat ajatuksia toisiltaan. Kuuntele, miten alempi ääni toistaa ylemmän alun. Tätä kutsutaan imitaatioksi.", "Kaksi ääntä"],
+      baroque: ["Barokki", "Venetsiassa avattiin ensimmäiset julkiset oopperatalot. Vivaldista Bachiin säveltäjät käyttivät usein basso continuoa. Cembalon tai luutun kaltainen soitin soitti sointuja bassolinjan päälle. Tässä lyhyt kuvio siirtyy askelittain alaspäin basson yllä. Tätä kutsutaan sekvenssiksi.", "Sekvenssi"],
+      classical: ["Wieniläisklassismi", "Haydn, Mozart ja Beethoven muovasivat Wienin konserttielämää. Kuuntele säestyksen murtosointuja. Niiden yläpuolella melodia alkaa kahdesti samalla tavalla. Kumpi loppu kuulostaa kysymykseltä ja kumpi vastaukselta?", "Kysymys ja vastaus"],
+      romantic: ["Romantiikka", "Salongeissa ja konserttisaleissa pianistit saivat melodiat laulamaan. Clara Schumann ja Frédéric Chopin esiintyivät molemmat pianisteina. Seuraa ylintä ääntä, joka laskee puolisävelaskelin ja nousee lopussa taas.", "Kromaattinen linja"],
+      modern: ["Varhainen modernismi", "Pariisissa säveltäjät kokeilivat sointivärejä ja rytmejä. Stravinskyn baletti Kevätuhri on täynnä odottamattomia aksentteja. Laske tässä kahdeksan tasaista iskua. Aksentit ryhmittelevät ne kahdeksi kolmen ja yhdeksi kahden iskun ryhmäksi.", "Aksentit 3 + 3 + 2"],
+      contemporary: ["Sodanjälkeinen musiikki tähän päivään", "Elektroninen musiikki, minimalismi ja monet muut tyylit elävät rinnakkain. Steve Reich käyttää toistuvia kuvioita. Caroline Shaw yhdistää laulua, puhetta ja kuiskauksia teoksessa Partita for 8 Voices. Tässä esimerkissä kuvio saa jokaisella toistolla yhden sävelen lisää.", "Kasvava kuvio"],
+      tipTitle: "Yksi vihje riittää harvoin",
+      tip: "Vertaa barokin ja minimalismin esimerkkejä. Molemmissa käytetään toistoa. Siirtyykö kuvio uudelle korkeudelle vai kasvaako se pidemmäksi? Kuvaile kuulemaasi, ennen kuin sijoitat musiikin aikakauteen.",
+      world: "Maailman säveljärjestelmät"
     })
   })
 });

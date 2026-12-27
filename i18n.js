@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 15 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el)
+ * Standardsprache ist Deutsch ("de"); alle 16 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -126,6 +126,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "intl",
     tagline: "Άκου λίγο πιο προσεκτικά.",
     htmlLang: "el",
+    available: true,
+    placeholder: false
+  },
+  fi: {
+    code: "fi",
+    nativeName: "Suomi",
+    defaultNotation: "de",
+    defaultIntervalNotation: "de",
+    tagline: "Kuuntele hieman tarkemmin.",
+    htmlLang: "fi",
     available: true,
     placeholder: false
   },
@@ -586,6 +596,12 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   });
 }
 
+/** Grundton eines Akkords. Finnisch unterscheidet ihn (pohjasävel) vom Grundton einer Tonleiter (perussävel). */
+function getChordRootLabel(enText = "Root") {
+  const fi = { fi: "Pohjasävel" };
+  return enText === "Chord Root" ? tr("Grundton", "Chord Root", fi) : tr("Grundton", "Root", fi);
+}
+
 function setElementLocalizedText(el, text) {
   if (!el || typeof text !== "string") return;
   if (el.dataset?.i18nStacked === "1" || el.classList?.contains("opt-btn-stacked")) {
@@ -838,14 +854,19 @@ const INTERVAL_GERMAN_SYMBOLS = {
   "M10": "G10"
 };
 
+// Finnisch schreibt pieni/suuri: p3, s3. Das große P steht wie in den anderen Sprachen für reine Intervalle.
+const INTERVAL_FINNISH_LETTERS = { k: "p", G: "s" };
+
 /**
  * Formats an interval symbol according to the user's interval notation preference
- * ('de' -> P / G / k, 'intl' -> P / M / m).
+ * ('de' -> P / G / k, in Finnish P / s / p, 'intl' -> P / M / m).
  */
 function formatIntervalSymbol(keyOrSym) {
   const sym = String(keyOrSym || "");
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
-  return useGerman ? (INTERVAL_GERMAN_SYMBOLS[sym] || sym) : sym;
+  const national = useGerman ? INTERVAL_GERMAN_SYMBOLS[sym] : null;
+  if (!national) return sym;
+  return getAppLanguage() === "fi" ? INTERVAL_FINNISH_LETTERS[national[0]] + national.slice(1) : national;
 }
 
 function getLocalizedIntervalDef(key) {

@@ -19,7 +19,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "C2",
       "ar": "C2",
       sv: "C2",
-      el: "Ντο2"
+      el: "Ντο2",
+      fi: "C2"
     }),
     ratio: text({
       "de": "1x · Grundton",
@@ -36,7 +37,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "1× · جڑ",
       "ar": "1× · الأساسية",
       sv: "1x · grundton",
-      el: "1× · Θεμέλιος"
+      el: "1× · Θεμέλιος",
+      fi: "1× · Perusääni"
     }),
     freq: 65.41,
     special: false
@@ -58,7 +60,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "C3",
       "ar": "C3",
       sv: "C3",
-      el: "Ντο3"
+      el: "Ντο3",
+      fi: "C3"
     }),
     ratio: text({
       "de": "2x · Oktave",
@@ -75,7 +78,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "2× · آکٹیو",
       "ar": "2× · أوكتاف",
       sv: "2x · oktav",
-      el: "2× · Οκτάβα"
+      el: "2× · Οκτάβα",
+      fi: "2× · Oktaavi"
     }),
     freq: 130.82,
     special: false
@@ -97,7 +101,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "G3",
       "ar": "G3",
       sv: "G3",
-      el: "Σολ3"
+      el: "Σολ3",
+      fi: "G3"
     }),
     ratio: text({
       "de": "3x · Quinte",
@@ -114,7 +119,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "3× · پرف۔ ففتھ",
       "ar": "3× · خامسة تامة",
       sv: "3x · kvint",
-      el: "3× · Πέμπτη"
+      el: "3× · Πέμπτη",
+      fi: "3× · Kvintti"
     }),
     freq: 196.23,
     special: false
@@ -136,7 +142,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "C4",
       "ar": "C4",
       sv: "C4",
-      el: "Ντο4"
+      el: "Ντο4",
+      fi: "C4"
     }),
     ratio: text({
       "de": "4x · 2. Okt.",
@@ -153,7 +160,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "4× · 2nd آکٹیو",
       "ar": "4× · أوكتاف 2",
       sv: "4x · 2:a okt.",
-      el: "4× · 2η οκτ."
+      el: "4× · 2η οκτ.",
+      fi: "4× · 2. okt."
     }),
     freq: 261.64,
     special: false
@@ -175,7 +183,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "E4",
       "ar": "E4",
       sv: "E4",
-      el: "Μι4"
+      el: "Μι4",
+      fi: "E4"
     }),
     ratio: text({
       "de": "5x · Gr. Terz",
@@ -192,7 +201,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "5× · میجر 3rd",
       "ar": "5× · ثالثة كبيرة",
       sv: "5x · st. ters",
-      el: "5× · Μεγ. τρίτη"
+      el: "5× · Μεγ. τρίτη",
+      fi: "5× · S. terssi"
     }),
     freq: 327.05,
     special: false
@@ -214,7 +224,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "G4",
       "ar": "G4",
       sv: "G4",
-      el: "Σολ4"
+      el: "Σολ4",
+      fi: "G4"
     }),
     ratio: text({
       "de": "6x · Quinte",
@@ -231,7 +242,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "6× · پرف۔ ففتھ",
       "ar": "6× · خامسة تامة",
       sv: "6x · kvint",
-      el: "6× · Πέμπτη"
+      el: "6× · Πέμπτη",
+      fi: "6× · Kvintti"
     }),
     freq: 392.46,
     special: false
@@ -253,7 +265,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "~Bb4*",
       "ar": "~Bb4*",
       sv: "~B♭4*",
-      el: "~Σι♭4*"
+      el: "~Σι♭4*",
+      fi: " B♭4*"
     }),
     ratio: text({
       "de": "7x · Natur-7",
@@ -270,7 +283,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "7× · قدرتی 7th",
       "ar": "7× · سابعة طبيعية",
       sv: "7x · naturseptima",
-      el: "7× · Φυσ. 7η"
+      el: "7× · Φυσ. 7η",
+      fi: "7× · Luonnon-7"
     }),
     freq: 457.87,
     special: true
@@ -292,7 +306,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "C5",
       "ar": "C5",
       sv: "C5",
-      el: "Ντο5"
+      el: "Ντο5",
+      fi: "C5"
     }),
     ratio: text({
       "de": "8x · 3. Okt.",
@@ -309,7 +324,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "8× · 3rd آکٹیو",
       "ar": "8× · أوكتاف 3",
       sv: "8x · 3:e okt.",
-      el: "8× · 3η οκτ."
+      el: "8× · 3η οκτ.",
+      fi: "8× · 3. okt."
     }),
     freq: 523.28,
     special: false
@@ -331,7 +347,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "D5",
       "ar": "D5",
       sv: "D5",
-      el: "Ρε5"
+      el: "Ρε5",
+      fi: "D5"
     }),
     ratio: text({
       "de": "9x · Sekunde",
@@ -348,7 +365,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "9× · میجر 2nd",
       "ar": "9× · ثانية كبيرة",
       sv: "9x · sekund",
-      el: "9× · Δευτέρα"
+      el: "9× · Δευτέρα",
+      fi: "9× · Sekunti"
     }),
     freq: 588.69,
     special: false
@@ -370,7 +388,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "E5",
       "ar": "E5",
       sv: "E5",
-      el: "Μι5"
+      el: "Μι5",
+      fi: "E5"
     }),
     ratio: text({
       "de": "10x · Gr. Terz",
@@ -387,7 +406,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "10× · میجر 3rd",
       "ar": "10× · ثالثة كبيرة",
       sv: "10x · st. ters",
-      el: "10× · Μεγ. τρίτη"
+      el: "10× · Μεγ. τρίτη",
+      fi: "10× · S. terssi"
     }),
     freq: 654.1,
     special: false
@@ -409,7 +429,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "~F5/F#*",
       "ar": "~F5/F#*",
       sv: "~F5/Fiss*",
-      el: "~Φα5/Φα♯*"
+      el: "~Φα5/Φα♯*",
+      fi: " F5/Fis*"
     }),
     ratio: text({
       "de": "11x · Alphorn-Fa",
@@ -426,7 +447,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "11× · الپہورن ما",
       "ar": "11× · فا الألبورن",
       sv: "11x · alphornsfa",
-      el: "11× · Alphorn-Fa"
+      el: "11× · Alphorn-Fa",
+      fi: "11× · Alppitorven fa"
     }),
     freq: 719.51,
     special: true
@@ -448,7 +470,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "G5",
       "ar": "G5",
       sv: "G5",
-      el: "Σολ5"
+      el: "Σολ5",
+      fi: "G5"
     }),
     ratio: text({
       "de": "12x · Quinte",
@@ -465,7 +488,8 @@ registerData("PHYSICS_OVERTONES", [
       "ur": "12× · پرف۔ ففتھ",
       "ar": "12× · خامسة تامة",
       sv: "12x · kvint",
-      el: "12× · Πέμπτη"
+      el: "12× · Πέμπτη",
+      fi: "12× · Kvintti"
     }),
     freq: 784.92,
     special: false

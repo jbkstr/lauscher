@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "ur": "طریقہ کار • نوٹیشن اور اسٹاف ریڈنگ",
     "ar": "كيف يعمل • التدوين وقراءة النوتة",
     sv: "Guide • Notation & notläsning",
-    el: "Οδηγός • Σημειογραφία και ανάγνωση"
+    el: "Οδηγός • Σημειογραφία και ανάγνωση",
+    fi: "Näin se toimii: Nuotit ja nuotinluku"
   }),
   title: text({
     "de": "So funktioniert das Notenlesen-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "ur": "اسٹاف ریڈنگ کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب قراءة النوتة الفورية",
     sv: "Så fungerar notläsningsträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στην ανάγνωση"
+    el: "Πώς λειτουργεί η εξάσκηση στην ανάγνωση",
+    fi: "Näin nuotinlukuharjoitus toimii"
   }),
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "ur": "مختلف کلیف میں سُر، وقفے اور کورڈز پڑھیں، انہیں خود لکھیں اور جو سنیں اسے نوٹ کریں۔",
     "ar": "اقرأ النغمات والمسافات والتآلفات في مفاتيح مختلفة، واكتبها بنفسك، ودوّن ما تسمعه.",
     sv: "Läs toner, intervall och ackord i olika klaver, skriv dem själv och notera det du hör.",
-    el: "Διάβασε νότες, διαστήματα και συγχορδίες σε διάφορα κλειδιά, γράψε τα κι εσύ και σημείωσε αυτό που ακούς."
+    el: "Διάβασε νότες, διαστήματα και συγχορδίες σε διάφορα κλειδιά, γράψε τα κι εσύ και σημείωσε αυτό που ακούς.",
+    fi: "Lue nuotteja, intervalleja ja sointuja eri avaimilla, kirjoita niitä itse ja nuotinna kuulemasi."
   }),
   sections: html({
     de: `
@@ -728,6 +731,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Ήχος, μόνο ακρόαση και εξέταση</h4>
         <p>Πάνω από τις απαντήσεις το <strong>Ήχος νοτών: Ναι/Όχι</strong> κλείνει εντελώς τον ήχο για σιωπηλή ανάγνωση. Κάτω, το <strong>▶ Άκου τη νότα</strong> / <strong>▶ Άκου τη συγχορδία</strong> δίνει στην ελεύθερη εξάσκηση προαιρετική βοήθεια με ήχο. Στην <strong>εξέταση κατηγορίας</strong> γίνεται <strong>▶ Νότα-άγκυρα</strong> (<code>Σολ4</code> / <code>Φα3</code> / <code>Ντο4</code>), ώστε να μην προδίδει τη λύση. Δεξιά, το <strong>Μόνο ακρόαση</strong> διαβάζει αυτόματα με την <strong>ταχύτητα</strong> που διάλεξες (από <em>πολύ αργά</em> ως <em>πολύ γρήγορα</em>).</p>
+      </div>
+    `,
+    fi: `
+      <h3>Nuottien luku</h3>
+      <ul class="article-steps-list">
+        <li><strong>Yksittäiset nuotit:</strong> Avaimina <strong>G-avain</strong>, <strong>F-avain</strong>, <strong>alttoavain</strong>, <strong>tenoriavain</strong>, <strong>Avaimet sekaisin</strong> (vaihtuu 3 nuotin välein, pieni avain näyttää seuraavan) ja kaksirivinen <strong>kaksoisviivasto</strong> (G- ja F-avain pianon aaltosulkeella yhdistettynä); vasemmanpuoleinen palkki merkitsee haetun nuotin. Soita se alla olevilla koskettimilla, niin kuulet sen oikeassa oktaavissa ja rivi etenee.</li>
+        <li><strong>Sointujen luku:</strong> Viivastolla näkyy pinottuja kolmi- ja septimisointuja. Yksittäisten koskettimien sijaan valitset sopivan <strong>sointumerkin</strong> (esim. <code>E, Em, E7, Esus4</code>): taso 1 (kolmisoinnut G-avaimella), taso 2 (kolmisoinnut F-avaimella), taso 3 (käännökset molemmilla avaimilla) ja taso 4 (kaikki tyypit ja septimisoinnut).</li>
+        <li><strong>Intervallien luku:</strong> Melodisen intervallin nuotit ovat vierekkäin, harmonisen päällekkäin. Laske molemmat nuotit mukaan. Tasosta 3 alkaen nimeät myös laadun. Arvotut sävellajit vaihtuvat kahdeksan parin jälkeen.</li>
+        <li><strong>Nuotinluku eri sävellajeissa:</strong> Lue kokonaisia fraaseja, joiden viivaston alussa on ylennys- tai alennusmerkkejä.</li>
+        <li><strong>Prima vista -laulu:</strong> Kuulet ensimmäisen sävelen ja laulat nuotit omaan tahtiisi. Mikrofoni tarkistaa sävelkorkeudet.</li>
+        <li><strong>Väärät valinnat ja Ohita:</strong> Väärät koskettimet ja ruudut merkitään vääriksi ja rivi pysähtyy, joten voit rauhassa tarkistaa nuotin paikan, avaimen tai käännöksen. Napauta <strong>Ohita</strong>, niin näet ratkaisun ja pääset eteenpäin.</li>
+      </ul>
+
+      <h3>Nuottien kirjoitus</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intervallien kirjoitus:</strong> Napauta toinen nuotti viivastolle, valitse sen etumerkki ja tarkista.</li>
+        <li><strong>Sointujen kirjoitus:</strong> Lisää puuttuvat sävelet ahtaassa asettelussa basson yläpuolelle. Kun haluat muuttaa nuottia, valitse se alta.</li>
+      </ul>
+
+      <h3>Diktaatti</h3>
+      <ul class="article-steps-list">
+        <li><strong>Melodian aukot:</strong> Kuuntele koko melodia, valitse aukko ja napauta sen sävelkorkeus viivastolle. Rytmi on annettu valmiiksi.</li>
+        <li><strong>Rytmin nuotinnus:</strong> Kirjoita jokainen tahti vapaasti rytmiviivalle aika-arvoin, tauoin, pistein, sidekaarin ja triolein.</li>
+        <li><strong>Vapaa melodiadiktaatti:</strong> Valitse aika-arvo ja napauta sävelkorkeus viivastolle. Tässä kirjoitat itse sekä rytmin että sävelet.</li>
+        <li><strong>Kaksiääninen diktaatti:</strong> Kaksi ääntä soi yhtä aikaa. Aluksi kirjoitat niistä toisen, myöhemmin molemmat.</li>
+      </ul>
+
+      <h3>Musiikinteoria ja tabulatuuri</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tunnista sävellaji:</strong> Lue sävellaji etumerkinnästä. Sama etumerkintä voi tarkoittaa duuria tai mollia.</li>
+        <li><strong>Tunnista asteikko:</strong> Puolisävelaskeleet paljastavat tyypin.</li>
+        <li><strong>Lue tahtilaji:</strong> Jokainen hakanen merkitsee yhden iskun. Esimerkiksi tahtilajissa 2/2 (alla breve) on kaksi puolinuotin iskua ja tahtilajissa 4/4 neljä neljäsosaiskua.</li>
+        <li><strong>Merkit ja termit:</strong> Dynamiikka, tempo, artikulaatio, koristeet ja kertausmerkit kuten <strong>segno</strong> ja <strong>coda</strong>. Ne löydät ääniesimerkkeineen tietopankin kohdasta <strong>Esitysmerkinnät ja symbolit</strong>.</li>
+        <li><strong>Tabulatuuri:</strong> Lue lukuja ja sointuja kitaralle ja bassolle, aseta otteita ja kirjoita fraaseja korvakuulolta. Sille on omat oppaat.</li>
+      </ul>
+
+      <h3>Vaikeustasot ja etumerkinnät</h3>
+      <ul class="article-steps-list">
+        <li><strong>Yksittäiset nuotit:</strong> Taso 1 (5 viivaa ja 4 väliä), taso 2 (<code>±2 apuviivaa</code>), taso 3 (<code>±3 apuviivaa</code>) ja taso 4, jossa on tilapäisiä ylennyksiä ja alennuksia (<code>♯</code>/<code>♭</code>) tai <strong>palautusmerkkejä (<code>♮</code>)</strong>, kun etumerkintä on käytössä – suomalaisin (<code>H / B / Fis</code>) tai kansainvälisin nimin (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Etumerkinnät (1–6 ♯/♭):</strong> Valitse nuottien sivulla tai yläosan <strong>Sävellaji</strong>-painikkeesta mikä tahansa yksittäinen sävellaji tai vaihteleva valikoima (helppo, keskitaso, kaikki 12). Ylennys- ja alennusmerkit näkyvät vain avaimen vieressä kuten oikeissa nuoteissa.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Äänen säätö, Vain kuuntelu ja koe</h4>
+        <p>Syöttöalueen yläpuolella <strong>Nuotin ääni: päällä/pois</strong> mykistää äänen kokonaan, kun haluat lukea nuotteja hiljaa. Alla <strong>▶ Kuuntele sävel</strong> / <strong>▶ Kuuntele sointu</strong> antaa vapaassa harjoittelussa kuunteluvihjeen – <strong>kategoriakokeessa</strong> sen tilalla on <strong>▶ Vertailusävel</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), jotta vastaus ei paljastu. Oikealla <strong>Vain kuuntelu</strong> vie nuotinlukua eteenpäin itsestään valitsemallasi <strong>tempolla</strong> (<em>hyvin hidas</em> – <em>hyvin nopea</em>).</p>
       </div>
     `
   })

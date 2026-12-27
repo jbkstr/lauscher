@@ -19,7 +19,8 @@ registerColocatedStatic({
     sv: "Lauscher • Lyssna lite noggrannare.",
     da: "Lauscher • Lyt lidt nærmere.",
     no: "Lauscher • Lytt litt nøyere.",
-    el: "Lauscher • Άκου λίγο πιο προσεκτικά."
+    el: "Lauscher • Άκου λίγο πιο προσεκτικά.",
+    fi: "Lauscher • Kuuntele hieman tarkemmin."
   },
   "app.tagline": {
     de: "Genauer hinhören.",
@@ -36,7 +37,8 @@ registerColocatedStatic({
     sv: "Lyssna lite noggrannare.",
     da: "Lyt lidt nærmere.",
     no: "Lytt litt nøyere.",
-    el: "Άκου λίγο πιο προσεκτικά."
+    el: "Άκου λίγο πιο προσεκτικά.",
+    fi: "Kuuntele hieman tarkemmin."
   },
   "welcome.stepProgress": {
     de: "Schritt {n} von {total}",
@@ -53,7 +55,8 @@ registerColocatedStatic({
     sv: "Steg {n} av {total}",
     da: "Trin {n} af {total}",
     no: "Steg {n} av {total}",
-    el: "Βήμα {n} από {total}"
+    el: "Βήμα {n} από {total}",
+    fi: "Vaihe {n}/{total}"
   },
   "welcome.backBtn": {
     de: "← Zurück",
@@ -70,7 +73,8 @@ registerColocatedStatic({
     sv: "←\u00a0Tillbaka",
     da: "← Tilbage",
     no: "← Tilbake",
-    el: "←\u00a0Πίσω"
+    el: "←\u00a0Πίσω",
+    fi: "←\u00a0Takaisin"
   },
   "welcome.nextBtn": {
     de: "Weiter →",
@@ -87,7 +91,8 @@ registerColocatedStatic({
     sv: "Nästa\u00a0→",
     da: "Næste →",
     no: "Neste →",
-    el: "Επόμενο\u00a0→"
+    el: "Επόμενο\u00a0→",
+    fi: "Seuraava\u00a0→"
   },
   "welcome.autoNextTitle": {
     de: "Nach richtiger Lösung weiter?",
@@ -104,7 +109,8 @@ registerColocatedStatic({
     sv: "Vidare efter rätt svar?",
     da: "Fortsæt efter et rigtigt svar?",
     no: "Videre etter riktig løsning?",
-    el: "Αυτόματα στην επόμενη ερώτηση;"
+    el: "Αυτόματα στην επόμενη ερώτηση;",
+    fi: "Jatketaanko heti oikean vastauksen jälkeen?"
   },
   "welcome.autoNextSub": {
     de: "Bestimme, ob automatisch die nächste Aufgabe abgespielt wird.",
@@ -121,7 +127,8 @@ registerColocatedStatic({
     sv: "Välj om nästa uppgift ska spelas automatiskt efter ett rätt svar.",
     da: "Vælg, om den næste opgave skal begynde automatisk, når du svarer rigtigt.",
     no: "Velg om neste oppgave skal spilles av automatisk etter et riktig svar.",
-    el: "Διάλεξε αν η επόμενη άσκηση θα παίζει αυτόματα μετά από σωστή απάντηση."
+    el: "Διάλεξε αν η επόμενη άσκηση θα παίζει αυτόματα μετά από σωστή απάντηση.",
+    fi: "Valitse, soiko seuraava tehtävä automaattisesti heti oikean vastauksen jälkeen."
   },
   "welcome.autoNextOnTitle": {
     de: "Automatisch weiterspielen (Empfohlen)",
@@ -138,7 +145,8 @@ registerColocatedStatic({
     sv: "Fortsätt automatiskt (rekommenderas)",
     da: "Afspil næste opgave automatisk (anbefalet)",
     no: "Spill av neste automatisk (anbefalt)",
-    el: "Αυτόματα στο επόμενο (προτείνεται)"
+    el: "Αυτόματα στο επόμενο (προτείνεται)",
+    fi: "Seuraava automaattisesti (suositus)"
   },
   "welcome.autoNextOnDesc": {
     de: "Startet nach einer richtigen Antwort sofort die nächste Aufgabe für flüssigen Spielfluss.",
@@ -155,7 +163,8 @@ registerColocatedStatic({
     sv: "Startar nästa uppgift direkt efter lösningen så att övningen flyter på.",
     da: "Du hører den næste opgave, så snart du har svaret rigtigt.",
     no: "Starter neste oppgave umiddelbart etter et riktig svar for jevn flyt.",
-    el: "Μετά τη λύση ξεκινά αμέσως η επόμενη ερώτηση, για άνετη εξάσκηση χωρίς διακοπές."
+    el: "Μετά τη λύση ξεκινά αμέσως η επόμενη ερώτηση, για άνετη εξάσκηση χωρίς διακοπές.",
+    fi: "Seuraava tehtävä alkaa heti ratkaisun jälkeen, joten harjoittelu etenee sujuvasti ilman keskeytyksiä."
   },
   "welcome.autoNextOffTitle": {
     de: "Manuell abspielen",
@@ -172,7 +181,8 @@ registerColocatedStatic({
     sv: "Spela manuellt",
     da: "Manuel afspilning",
     no: "Manuell avspilling",
-    el: "Χειροκίνητη αναπαραγωγή"
+    el: "Χειροκίνητη αναπαραγωγή",
+    fi: "Soitto käsin"
   },
   "welcome.autoNextOffDesc": {
     de: "Wartet nach jeder Lösung, bis du bewusst selbst den nächsten Ton abspielst.",
@@ -189,7 +199,8 @@ registerColocatedStatic({
     sv: "Väntar efter varje lösning tills du själv trycker på Spela för nästa uppgift.",
     da: "Du bestemmer selv, hvornår den næste opgave begynder.",
     no: "Venter etter hver løsning til du selv spiller av neste tone.",
-    el: "Μετά από κάθε λύση περιμένει, μέχρι να πατήσεις εσύ αναπαραγωγή για την επόμενη άσκηση."
+    el: "Μετά από κάθε λύση περιμένει, μέχρι να πατήσεις εσύ αναπαραγωγή για την επόμενη άσκηση.",
+    fi: "Odottaa jokaisen ratkaisun jälkeen, kunnes itse käynnistät seuraavan tehtävän."
   },
   "welcome.profileTitle": {
     de: "Dein Musiker-Profil",
@@ -206,7 +217,8 @@ registerColocatedStatic({
     sv: "Din musikerprofil",
     da: "Din musikerprofil",
     no: "Din musikerprofil",
-    el: "Το μουσικό σου προφίλ"
+    el: "Το μουσικό σου προφίλ",
+    fi: "Oma muusikkoprofiilisi"
   },
   "welcome.profileSub": {
     de: "Wie darf dich Lauscher begrüßen und welche Instrumente spielst du?",
@@ -223,7 +235,8 @@ registerColocatedStatic({
     sv: "Vad ska Lauscher kalla dig, och vilka instrument spelar du?",
     da: "Hvad skal Lauscher kalde dig, og hvilke instrumenter spiller du?",
     no: "Hva kan Lauscher hilse deg som, og hvilke instrumenter spiller du?",
-    el: "Πώς να σε χαιρετά ο Lauscher και ποια όργανα παίζεις;"
+    el: "Πώς να σε χαιρετά ο Lauscher και ποια όργανα παίζεις;",
+    fi: "Miten Lauscher saa tervehtiä sinua, ja mitä soittimia soitat?"
   },
   "welcome.restoreTitle": {
     de: "Schon mal mit Lauscher geübt?",
@@ -240,7 +253,8 @@ registerColocatedStatic({
     sv: "Har du använt Lauscher förut?",
     da: "Har du øvet med Lauscher før?",
     no: "Har du øvd med Lauscher før?",
-    el: "Έχεις χρησιμοποιήσει ξανά τον Lauscher;"
+    el: "Έχεις χρησιμοποιήσει ξανά τον Lauscher;",
+    fi: "Oletko jo käyttänyt Lauscheria?"
   },
   "welcome.restoreSub": {
     de: "Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.",
@@ -257,7 +271,8 @@ registerColocatedStatic({
     sv: "Läs in din säkerhetskopia, så är ditt namn, dina framsteg, prov och milstolpar tillbaka direkt.",
     da: "Indlæs din sikkerhedskopi for at få dit navn, dine fremskridt, prøver og milepæle tilbage.",
     no: "Last inn sikkerhetskopien din – navn, øvingsstatus, prøver og milepæler er tilbake med én gang.",
-    el: "Φόρτωσε το αντίγραφό σου – όνομα, πρόοδος, εξετάσεις και ορόσημα επιστρέφουν αμέσως."
+    el: "Φόρτωσε το αντίγραφό σου – όνομα, πρόοδος, εξετάσεις και ορόσημα επιστρέφουν αμέσως.",
+    fi: "Lataa varmuuskopiosi – nimesi, edistymisesi, kokeesi ja saavutuksesi palaavat heti."
   },
   "welcome.restoreBtn": {
     de: "Sicherung laden",
@@ -274,7 +289,8 @@ registerColocatedStatic({
     sv: "Läs in säkerhetskopia",
     da: "Indlæs sikkerhedskopi",
     no: "Last inn sikkerhetskopi",
-    el: "Φόρτωση αντιγράφου"
+    el: "Φόρτωση αντιγράφου",
+    fi: "Lataa varmuuskopio"
   },
   "welcome.startTitle": {
     de: "Wie möchtest du anfangen?",
@@ -291,7 +307,8 @@ registerColocatedStatic({
     sv: "Hur vill du börja?",
     da: "Hvordan vil du begynde?",
     no: "Hvordan vil du begynne?",
-    el: "Πώς θέλεις να ξεκινήσεις;"
+    el: "Πώς θέλεις να ξεκινήσεις;",
+    fi: "Miten haluaisit aloittaa?"
   },
   "welcome.startSub": {
     de: "Die Auswahl ist freiwillig. Du kannst sie später ändern.",
@@ -308,7 +325,8 @@ registerColocatedStatic({
     sv: "Det här är valfritt. Du kan ändra det senare.",
     da: "Du vælger selv og kan altid ændre dit valg.",
     no: "Valget er frivillig. Du kan endre det senere.",
-    el: "Είναι προαιρετικό. Μπορείς να το αλλάξεις αργότερα."
+    el: "Είναι προαιρετικό. Μπορείς να το αλλάξεις αργότερα.",
+    fi: "Tämä on vapaaehtoista. Voit muuttaa valintaa myöhemmin."
   },
   "welcome.startNewTitle": {
     de: "Ich fange gerade erst an",
@@ -325,7 +343,8 @@ registerColocatedStatic({
     sv: "Jag har precis börjat",
     da: "Jeg er lige begyndt",
     no: "Jeg har nettopp begynt",
-    el: "Μόλις ξεκινώ"
+    el: "Μόλις ξεκινώ",
+    fi: "Olen vasta aloittamassa"
   },
   "welcome.startNewDesc": {
     de: "Kurze Einsteiger-Tour und leichte Lernpfade",
@@ -342,7 +361,8 @@ registerColocatedStatic({
     sv: "En kort nybörjartur och lätta lärstigar",
     da: "En kort introduktion og enkle læringsforløb",
     no: "Kort nybegynner-omvisning og enkle læringsstier",
-    el: "Μια σύντομη περιήγηση για αρχάριους και εύκολα μονοπάτια μάθησης"
+    el: "Μια σύντομη περιήγηση για αρχάριους και εύκολα μονοπάτια μάθησης",
+    fi: "Lyhyt aloituskierros ja helppoja oppimispolkuja"
   },
   "welcome.startKnownTitle": {
     de: "Ich weiß, was ich üben will",
@@ -359,7 +379,8 @@ registerColocatedStatic({
     sv: "Jag vet vad jag vill öva på",
     da: "Jeg ved, hvad jeg vil øve",
     no: "Jeg vet hva jeg vil øve på",
-    el: "Ξέρω τι θέλω να εξασκήσω"
+    el: "Ξέρω τι θέλω να εξασκήσω",
+    fi: "Tiedän, mitä haluan harjoitella"
   },
   "welcome.startKnownDesc": {
     de: "Eigener Schwerpunkt und passende Lernpfade",
@@ -376,7 +397,8 @@ registerColocatedStatic({
     sv: "Eget fokus och passande lärstigar",
     da: "Vælg dit fokus, og find et læringsforløb, der passer til dig",
     no: "Eget fokus og passende læringsstier",
-    el: "Η δική σου εστίαση και μονοπάτια μάθησης που ταιριάζουν"
+    el: "Η δική σου εστίαση και μονοπάτια μάθησης που ταιριάζουν",
+    fi: "Oma painopisteesi ja siihen sopivat oppimispolut"
   },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
@@ -393,7 +415,8 @@ registerColocatedStatic({
     sv: "Ditt fokusområde",
     da: "Dit fokus",
     no: "Ditt læringsfokus",
-    el: "Η εστίασή σου"
+    el: "Η εστίασή σου",
+    fi: "Harjoittelusi painopiste"
   },
   "welcome.focusSub": {
     de: "Worauf möchtest du dich zuerst konzentrieren?",
@@ -410,7 +433,8 @@ registerColocatedStatic({
     sv: "Vad vill du fokusera på först?",
     da: "Hvad vil du koncentrere dig om først?",
     no: "Hva vil du konsentrere deg om først?",
-    el: "Σε τι θέλεις να δώσεις πρώτα προτεραιότητα;"
+    el: "Σε τι θέλεις να δώσεις πρώτα προτεραιότητα;",
+    fi: "Mihin haluaisit keskittyä ensin?"
   },
   "welcome.pathsTitle": {
     de: "Ein konkretes Ziel? (optional)",
@@ -427,7 +451,8 @@ registerColocatedStatic({
     sv: "Ett konkret mål? (valfritt)",
     da: "Et konkret mål? (valgfrit)",
     no: "Et konkret mål? (valgfritt)",
-    el: "Συγκεκριμένος στόχος; (προαιρετικά)"
+    el: "Συγκεκριμένος στόχος; (προαιρετικά)",
+    fi: "Onko sinulla tietty tavoite? (valinnainen)"
   },
   "welcome.pathsSub": {
     de: "Ein Lernpfad führt dich in Etappen dorthin. Du findest ihn später auf der Startseite und kannst jederzeit wechseln.",
@@ -444,7 +469,8 @@ registerColocatedStatic({
     sv: "En lärstig tar dig dit i etapper. Du hittar den på startsidan sedan och kan byta när som helst.",
     da: "Et læringsforløb fører dig frem mod dit mål, trin for trin. Du finder det på forsiden og kan altid skifte til et andet.",
     no: "En læringssti leder deg dit i etapper. Du finner den senere på startsiden og kan bytte når som helst.",
-    el: "Ένα μονοπάτι μάθησης σε οδηγεί εκεί σταδιακά. Θα το βρεις αργότερα στην αρχική και μπορείς να το αλλάξεις όποτε θέλεις."
+    el: "Ένα μονοπάτι μάθησης σε οδηγεί εκεί σταδιακά. Θα το βρεις αργότερα στην αρχική και μπορείς να το αλλάξεις όποτε θέλεις.",
+    fi: "Oppimispolku vie sinut tavoitteeseen vaihe vaiheelta. Löydät sen myöhemmin etusivulta ja voit vaihtaa polkua milloin tahansa."
   },
   "welcome.skipTourBtn": {
     de: "Tour überspringen",
@@ -461,7 +487,8 @@ registerColocatedStatic({
     sv: "Hoppa över turen",
     da: "Spring introduktionen over",
     no: "Hopp over omvisningen",
-    el: "Παράλειψη περιήγησης"
+    el: "Παράλειψη περιήγησης",
+    fi: "Ohita kierros"
   },
   "welcome.begStep1Tag": {
     de: "Einsteiger-Tour • 1 / 3",
@@ -478,7 +505,8 @@ registerColocatedStatic({
     sv: "Nybörjartur • 1 / 3",
     da: "Introduktion • 1 / 3",
     no: "Nybegynner-omvisning • 1 / 3",
-    el: "Περιήγηση για αρχάριους • 1 / 3"
+    el: "Περιήγηση για αρχάριους • 1 / 3",
+    fi: "Aloituskierros • 1 / 3"
   },
   "welcome.begStep1Title": {
     de: "Die Bausteine der Musik – leicht erklärt",
@@ -495,7 +523,8 @@ registerColocatedStatic({
     sv: "Musikens byggstenar – enkelt förklarade",
     da: "Musikkens byggesten",
     no: "Musikkens byggesteiner – enkelt forklart",
-    el: "Τα δομικά στοιχεία της μουσικής, απλά"
+    el: "Τα δομικά στοιχεία της μουσικής, απλά",
+    fi: "Musiikin rakennuspalikat selkokielellä"
   },
   "welcome.begStep1Sub": {
     de: "Was für Musiker selbstverständlich klingt, besteht aus vier einfachen Grundideen:",
@@ -512,7 +541,8 @@ registerColocatedStatic({
     sv: "Begrepp som musiker tar för givna bygger på fyra enkla idéer:",
     da: "Når du lytter til musik, kan du begynde med at lægge mærke til fire ting.",
     no: "Det som virker selvfølgelig for musikere, består av fire enkle grunnideer:",
-    el: "Όροι που οι μουσικοί θεωρούν αυτονόητους βασίζονται σε τέσσερις απλές ιδέες:"
+    el: "Όροι που οι μουσικοί θεωρούν αυτονόητους βασίζονται σε τέσσερις απλές ιδέες:",
+    fi: "Muusikoille itsestään selvät termit palautuvat neljään yksinkertaiseen ajatukseen:"
   },
   "welcome.begTermIntervalsTitle": {
     de: "Intervalle (Ton-Abstände)",
@@ -529,7 +559,8 @@ registerColocatedStatic({
     sv: "Intervall (avstånd mellan toner)",
     da: "Intervaller (toneafstande)",
     no: "Intervaller (toneavstander)",
-    el: "Διαστήματα (αποστάσεις ανάμεσα σε νότες)"
+    el: "Διαστήματα (αποστάσεις ανάμεσα σε νότες)",
+    fi: "Intervallit (sävelten etäisyydet)"
   },
   "welcome.begTermIntervalsDesc": {
     de: "Ein Intervall ist einfach der Abstand zwischen zwei Tönen – wie zwei Treppenstufen. Liegen sie nah beieinander, klingt es nach einem kleinen Schritt; liegen sie weit auseinander, nach einem großen Sprung. Aus solchen Sprüngen entsteht jede Melodie.",
@@ -546,7 +577,8 @@ registerColocatedStatic({
     sv: "Ett intervall är helt enkelt avståndet mellan två toner – som trappsteg. Toner nära varandra låter som ett litet steg, toner långt ifrån varandra som ett stort språng. Alla melodier byggs av sådana steg och språng.",
     da: "Et interval er afstanden mellem to toner. Syng den første tone, og lyt til den næste. Er den tæt på, som et lille skridt, eller skal du tage et stort spring?",
     no: "Et intervall er rett og slett avstanden mellom to toner – som trinn i en trapp. Ligger de nær hverandre, høres det ut som et lite steg; ligger de langt fra hverandre, som et stort sprang. Alle melodier bygges av slike steg og sprang.",
-    el: "Διάστημα είναι απλώς η απόσταση ανάμεσα σε δύο νότες, όπως τα σκαλοπάτια μιας σκάλας. Οι κοντινές νότες ακούγονται σαν μικρό βήμα, οι μακρινές σαν μεγάλο πήδημα. Κάθε μελωδία χτίζεται από τέτοια βήματα και πηδήματα."
+    el: "Διάστημα είναι απλώς η απόσταση ανάμεσα σε δύο νότες, όπως τα σκαλοπάτια μιας σκάλας. Οι κοντινές νότες ακούγονται σαν μικρό βήμα, οι μακρινές σαν μεγάλο πήδημα. Κάθε μελωδία χτίζεται από τέτοια βήματα και πηδήματα.",
+    fi: "Intervalli on yksinkertaisesti kahden sävelen välinen etäisyys – kuin portaikon askelmat. Lähekkäiset sävelet kuulostavat pieneltä askelelta, kaukaiset suurelta hypyltä. Jokainen melodia rakentuu näistä askelista ja hypyistä."
   },
   "welcome.begTermChordsTitle": {
     de: "Akkorde (Zusammenklänge)",
@@ -563,7 +595,8 @@ registerColocatedStatic({
     sv: "Ackord (samklanger)",
     da: "Akkorder (samklange)",
     no: "Akkorder (samklanger)",
-    el: "Συγχορδίες (νότες που ηχούν μαζί)"
+    el: "Συγχορδίες (νότες που ηχούν μαζί)",
+    fi: "Soinnut (yhdessä soivat sävelet)"
   },
   "welcome.begTermChordsDesc": {
     de: "Wenn drei oder mehr Töne gleichzeitig erklingen, nennt man das einen Akkord. Die beiden wichtigsten Klangfarben sind Dur (wirkt oft hell, offen, strahlend) und Moll (wirkt oft weich, nachdenklich, warm).",
@@ -580,7 +613,8 @@ registerColocatedStatic({
     sv: "När tre eller fler toner klingar samtidigt bildar de ett ackord. De två viktigaste färgerna är dur (ofta ljus, öppen, solig) och moll (ofta mjuk, eftertänksam, varm).",
     da: "Når flere toner klinger sammen, kan de danne en akkord. Lyt til en durtreklang og en moltreklang med samme grundtone. Kun den midterste tone flytter sig, men hele klangen ændrer sig.",
     no: "Når tre eller flere toner klinger samtidig, kalles det en akkord. De to viktigste klangfargene er dur (virker ofte lys, åpen, strålende) og moll (virker ofte myk, ettertenksom, varm).",
-    el: "Όταν τρεις ή περισσότερες νότες ηχούν ταυτόχρονα, σχηματίζουν μια συγχορδία. Τα δύο σημαντικότερα χρώματα είναι η μείζονα (συχνά φωτεινή, ανοιχτή, ηλιόλουστη) και η ελάσσονα (συχνά απαλή, στοχαστική, ζεστή)."
+    el: "Όταν τρεις ή περισσότερες νότες ηχούν ταυτόχρονα, σχηματίζουν μια συγχορδία. Τα δύο σημαντικότερα χρώματα είναι η μείζονα (συχνά φωτεινή, ανοιχτή, ηλιόλουστη) και η ελάσσονα (συχνά απαλή, στοχαστική, ζεστή).",
+    fi: "Kun kolme säveltä tai useampi soi yhtä aikaa, syntyy sointu. Kaksi tärkeintä sointiväriä ovat duuri (usein kirkas, avoin, aurinkoinen) ja molli (usein pehmeä, mietteliäs, lämmin)."
   },
   "welcome.begTermCadencesTitle": {
     de: "Kadenzen (Harmonische Wegweiser)",
@@ -597,7 +631,8 @@ registerColocatedStatic({
     sv: "Kadenser (harmoniska vägvisare)",
     da: "Kadencer (musikalske afslutninger)",
     no: "Kadenser (harmoniske veivisere)",
-    el: "Πτώσεις (αρμονικοί δείκτες πορείας)"
+    el: "Πτώσεις (αρμονικοί δείκτες πορείας)",
+    fi: "Kadenssit (harmonian tienviitat)"
   },
   "welcome.begTermCadencesDesc": {
     de: "Eine Kadenz ist eine kurze Folge von Akkorden – wie Satzzeichen in einer Geschichte. Manche Akkorde bauen Spannung auf (wie ein Fragezeichen), andere führen wieder entspannt nach Hause zum Grundton (wie ein Punkt am Satzende).",
@@ -614,7 +649,8 @@ registerColocatedStatic({
     sv: "En kadens är en kort följd av ackord – som skiljetecken i en berättelse. Vissa ackord bygger upp spänning (som ett frågetecken), andra löser upp sig lugnt hem till tonikan (som en punkt i slutet av meningen).",
     da: "En kadence er en række akkorder, der kan få en frase til at lyde afsluttet eller åben. Lyt til den sidste akkord. Føles den som et punktum, eller venter du på mere?",
     no: "En kadens er en kort rekke av akkorder – som tegnsetting i en fortelling. Noen akkorder bygger opp spenning (som et spørsmålstegn), mens andre leder rolig hjem igjen til grunntonen (som et punktum på slutten av en setning).",
-    el: "Πτώση είναι μια σύντομη σειρά συγχορδιών, σαν τα σημεία στίξης σε μια ιστορία. Μερικές συγχορδίες δημιουργούν ένταση (σαν ερωτηματικό), άλλες επιστρέφουν ήρεμα στην τονική (σαν τελεία στο τέλος μιας πρότασης)."
+    el: "Πτώση είναι μια σύντομη σειρά συγχορδιών, σαν τα σημεία στίξης σε μια ιστορία. Μερικές συγχορδίες δημιουργούν ένταση (σαν ερωτηματικό), άλλες επιστρέφουν ήρεμα στην τονική (σαν τελεία στο τέλος μιας πρότασης).",
+    fi: "Kadenssi on lyhyt sointujen ketju – kuin välimerkit tarinassa. Jotkin soinnut luovat jännitettä (kuin kysymysmerkki), toiset taas palaavat levollisesti kotiin toonikalle (kuin piste lauseen lopussa)."
   },
   "welcome.begTermScalesTitle": {
     de: "Tonleitern, Solfège & Rhythmus",
@@ -631,7 +667,8 @@ registerColocatedStatic({
     sv: "Skalor, solfège och rytm",
     da: "Skalaer, solfège og rytme",
     no: "Skalaer, solfège og rytme",
-    el: "Κλίμακες, σολφέζ και ρυθμός"
+    el: "Κλίμακες, σολφέζ και ρυθμός",
+    fi: "Asteikot, solmisaatio ja rytmi"
   },
   "welcome.begTermScalesDesc": {
     de: "Eine Tonleiter ist der Ton-Vorrat eines Liedes. Mit Solfège (Do–Re–Mi) bekommt jede Stufe einen festen Rufnamen im Ohr, und der Rhythmus gibt der Musik ihren Puls, zu dem man automatisch mitwippt.",
@@ -648,7 +685,8 @@ registerColocatedStatic({
     sv: "En skala är det tonförråd som en låt använder. Solfège (Do–Re–Mi) ger varje skalsteg ett välbekant namn i örat, och rytmen ger den stadiga puls som du stampar takten till.",
     da: "En skala er en række toner i en bestemt rækkefølge. Med solfège synger du trinnene på stavelser som Do, Re og Mi. Prøv at holde pulsen med foden, mens du synger en rytme med korte og lange toner.",
     no: "En skala er toneforrådet til en sang. Med solfège (Do–Re–Mi) får hvert skalatrinn et fast kallenavn i øret, og rytmen gir musikken sin puls som man automatisk vipper med foten til.",
-    el: "Κλίμακα είναι το απόθεμα από νότες που χρησιμοποιεί ένα τραγούδι. Το σολφέζ (Do–Re–Mi) δίνει σε κάθε βαθμίδα ένα οικείο όνομα στο αυτί σου, ενώ ο ρυθμός δίνει τον σταθερό παλμό που χτυπάς με το πόδι."
+    el: "Κλίμακα είναι το απόθεμα από νότες που χρησιμοποιεί ένα τραγούδι. Το σολφέζ (Do–Re–Mi) δίνει σε κάθε βαθμίδα ένα οικείο όνομα στο αυτί σου, ενώ ο ρυθμός δίνει τον σταθερό παλμό που χτυπάς με το πόδι.",
+    fi: "Asteikko on sävelvarasto, josta kappale ammentaa. Solmisaatio (do–re–mi) antaa jokaiselle asteikon sävelelle tutun nimen korvassasi, ja rytmi tuo tasaisen perussykkeen, jonka tahdissa jalka naputtaa."
   },
   "welcome.begStep2Tag": {
     de: "Einsteiger-Tour • 2 / 3",
@@ -665,7 +703,8 @@ registerColocatedStatic({
     sv: "Nybörjartur • 2 / 3",
     da: "Introduktion • 2 / 3",
     no: "Nybegynner-omvisning • 2 / 3",
-    el: "Περιήγηση για αρχάριους • 2 / 3"
+    el: "Περιήγηση για αρχάριους • 2 / 3",
+    fi: "Aloituskierros • 2 / 3"
   },
   "welcome.begStep2Title": {
     de: "Was ist am Anfang sinnvoll zu üben?",
@@ -682,7 +721,8 @@ registerColocatedStatic({
     sv: "Vad är bra att öva först?",
     da: "Hvad skal jeg øve først?",
     no: "Hva er lurt å øve på først?",
-    el: "Τι έχει νόημα να εξασκήσεις πρώτα;"
+    el: "Τι έχει νόημα να εξασκήσεις πρώτα;",
+    fi: "Mitä kannattaa harjoitella ensin?"
   },
   "welcome.begStep2Sub": {
     de: "Du musst nicht alles auf einmal ausprobieren. Mit diesen 3 Schritten gelingt der Einstieg ganz entspannt:",
@@ -699,7 +739,8 @@ registerColocatedStatic({
     sv: "Du behöver inte prova allt på en gång. De här 3 lugna stegen är en bra början:",
     da: "Prøv disse tre trin i dit eget tempo.",
     no: "Du trenger ikke prøve alt på én gang. Med disse 3 stegene kommer du rolig i gang:",
-    el: "Δεν χρειάζεται να τα δοκιμάσεις όλα μαζί. Αυτά τα 3 ήπια βήματα είναι η ιδανική αρχή:"
+    el: "Δεν χρειάζεται να τα δοκιμάσεις όλα μαζί. Αυτά τα 3 ήπια βήματα είναι η ιδανική αρχή:",
+    fi: "Kaikkea ei tarvitse kokeilla kerralla. Nämä kolme rauhallista askelta ovat hyvä tapa aloittaa:"
   },
   "welcome.begTip1Title": {
     de: "1. Intervalle (Stufe 1) & „Nur hören“",
@@ -716,7 +757,8 @@ registerColocatedStatic({
     sv: "1. Intervall (nivå 1) och ”Bara lyssna”",
     da: "1. Intervaller (niveau 1) og »Lyt kun«",
     no: "1. Intervaller (nivå 1) og «Bare lytt»",
-    el: "1. Διαστήματα (Επίπεδο 1) και «Μόνο ακρόαση»"
+    el: "1. Διαστήματα (Επίπεδο 1) και «Μόνο ακρόαση»",
+    fi: "1. Intervallit (taso 1) ja ”Vain kuuntelu”"
   },
   "welcome.begTip1Desc": {
     de: "Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.",
@@ -733,7 +775,8 @@ registerColocatedStatic({
     sv: "Börja med ”Intervall • Nivå 1 (Nybörjare)”, som bara använder några få tydliga tonavstånd. Tips: Slå först på ”Bara lyssna” ovanför svaren, så kan du ta in klangerna utan frågepress.",
     da: "Begynd med »Intervaller« på niveau 1. Slå »Lyt kun« til, så du kan høre intervallerne uden at skulle svare. Prøv at nynne begge toner, og læg mærke til afstanden mellem dem.",
     no: "Start med «Intervaller • Nivå 1 (nybegynner)». Der finnes det bare noen få toneavstander som er lette å skille fra hverandre. Tips: Slå gjerne på «Bare lytt» over svarene først, så du kan ta inn klangene uten quiz-press.",
-    el: "Ξεκίνα με «Διαστήματα • Επίπεδο 1 (Αρχάριοι)», που έχει λίγες, ευδιάκριτες αποστάσεις. Συμβουλή: ενεργοποίησε πρώτα τη «Μόνο ακρόαση» πάνω από τις απαντήσεις, για να απορροφήσεις τους ήχους χωρίς πίεση."
+    el: "Ξεκίνα με «Διαστήματα • Επίπεδο 1 (Αρχάριοι)», που έχει λίγες, ευδιάκριτες αποστάσεις. Συμβουλή: ενεργοποίησε πρώτα τη «Μόνο ακρόαση» πάνω από τις απαντήσεις, για να απορροφήσεις τους ήχους χωρίς πίεση.",
+    fi: "Aloita harjoituksesta ”Intervallit • Taso 1 (Aloittelija)”, jossa on vain muutama selvästi erottuva etäisyys. Vinkki: kytke ensin vastausten yläpuolelta ”Vain kuuntelu” päälle, niin voit painaa soinnit mieleesi ilman tietovisapainetta."
   },
   "welcome.begTip2Title": {
     de: "2. Akkorde (Dur vs. Moll) & Rhythmus-Puls",
@@ -750,7 +793,8 @@ registerColocatedStatic({
     sv: "2. Ackord (dur eller moll) och rytmpuls",
     da: "2. Dur, mol og puls",
     no: "2. Akkorder (dur vs. moll) og rytmepuls",
-    el: "2. Συγχορδίες (μείζονα ή ελάσσονα) και ρυθμικός παλμός"
+    el: "2. Συγχορδίες (μείζονα ή ελάσσονα) και ρυθμικός παλμός",
+    fi: "2. Soinnut (duuri ja molli) ja rytmin syke"
   },
   "welcome.begTip2Desc": {
     de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
@@ -767,7 +811,8 @@ registerColocatedStatic({
     sv: "På ackordens startnivå ”Dur eller moll” kan du lita på magkänslan: låter det ljust (dur) eller mjukt och eftertänksamt (moll)? Under ”Rytm” kan du också trycka enkla takter på tryckplattan.",
     da: "Prøv »Dur eller mol« under »Akkorder«. Lyt efter tertsen. I mol ligger den en halvtone lavere end i dur. Under »Rytme« kan du holde pulsen med foden og trykke rytmen på skærmen.",
     no: "I nybegynnernivået «Dur eller moll» under akkorder er det bare magefølelsen som teller: høres den lys (dur) eller myk og ettertenksom (moll) ut? Under «Rytme» kan du dessuten klappe enkle takter etter på tap-paden.",
-    el: "Στο αρχικό επίπεδο συγχορδιών «Μείζονα ή ελάσσονα» εμπιστεύσου το ένστικτό σου: ακούγεται φωτεινή (μείζονα) ή απαλή και στοχαστική (ελάσσονα); Στον «Ρυθμό» μπορείς επίσης να χτυπήσεις απλά μέτρα στην επιφάνεια αφής."
+    el: "Στο αρχικό επίπεδο συγχορδιών «Μείζονα ή ελάσσονα» εμπιστεύσου το ένστικτό σου: ακούγεται φωτεινή (μείζονα) ή απαλή και στοχαστική (ελάσσονα); Στον «Ρυθμό» μπορείς επίσης να χτυπήσεις απλά μέτρα στην επιφάνεια αφής.",
+    fi: "Sointujen aloitustasolla ”Duuri vai molli” voit luottaa vaistoosi: kuulostaako sointu kirkkaalta (duuri) vai pehmeältä ja mietteliäältä (molli)? Kohdassa ”Rytmi” voit myös taputtaa yksinkertaisia tahteja lyöntialustalla."
   },
   "welcome.begTip3Title": {
     de: "3. Kurze Melodien (Do – Fa) & „Wissen“",
@@ -784,7 +829,8 @@ registerColocatedStatic({
     sv: "3. Korta melodier (Do – Fa) och ”Kunskap”",
     da: "3. Korte melodier (Do – Fa) og »Viden«",
     no: "3. Korte melodier (Do – Fa) og «Kunnskap»",
-    el: "3. Σύντομες μελωδίες (Do – Fa) και «Γνώσεις»"
+    el: "3. Σύντομες μελωδίες (Do – Fa) και «Γνώσεις»",
+    fi: "3. Lyhyet melodiat (do – fa) ja ”Tietopankki”"
   },
   "welcome.begTip3Desc": {
     de: "Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.",
@@ -801,7 +847,8 @@ registerColocatedStatic({
     sv: "Under ”Melodier” bygger du på ”Nivå 1: Do – Fa” korta fraser med bara 4 toner. När ett begrepp känns främmande trycker du på bokikonen (”Kunskap”) längst ner för interaktiva förklaringar med ljud.",
     da: "Vælg niveau 1 under »Melodier«. Her bruger du kun fire toner, Do, Re, Mi og Fa. Syng melodien for dig selv, før du svarer. Tryk på bogikonet »Viden« for at finde forklaringer og lydeksempler.",
     no: "Under «Melodier» bygger du opp korte tonefølger av bare 4 toner på «Nivå 1: Do – Fa». Og når et begrep virker ukjent, trykker du på bokikonet nederst («Kunnskap») – der er alt forklart med lydeksempler du kan trykke på.",
-    el: "Στις «Μελωδίες», το «Επίπεδο 1: Do – Fa» σου ζητά να ξαναχτίσεις σύντομες φράσεις με μόνο 4 νότες. Όταν ένας όρος σού είναι άγνωστος, πάτησε το εικονίδιο με το βιβλίο («Γνώσεις») στην κάτω γραμμή για διαδραστικές εξηγήσεις με ήχο."
+    el: "Στις «Μελωδίες», το «Επίπεδο 1: Do – Fa» σου ζητά να ξαναχτίσεις σύντομες φράσεις με μόνο 4 νότες. Όταν ένας όρος σού είναι άγνωστος, πάτησε το εικονίδιο με το βιβλίο («Γνώσεις») στην κάτω γραμμή για διαδραστικές εξηγήσεις με ήχο.",
+    fi: "Kohdassa ”Melodiat” harjoituksen ”Taso 1: Do–Fa” lyhyet fraasit rakennetaan vain neljästä sävelestä. Jos jokin termi tuntuu vieraalta, napauta alapalkin kirjakuvaketta (”Tietopankki”), niin saat selityksiä ja kuunteluesimerkkejä."
   },
   "welcome.begApplyPresetBtn": {
     de: "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen",
@@ -818,7 +865,8 @@ registerColocatedStatic({
     sv: "Välj rekommenderad start (Intervall • Nivå 1)",
     da: "Vælg det anbefalede udgangspunkt (Intervaller • Niveau 1)",
     no: "Velg anbefalt startpunkt (Intervaller • Nivå 1)",
-    el: "Επιλογή προτεινόμενης αρχής (Διαστήματα • Επίπεδο 1)"
+    el: "Επιλογή προτεινόμενης αρχής (Διαστήματα • Επίπεδο 1)",
+    fi: "Valitse suositeltu aloitus (Intervallit • Taso 1)"
   },
   "welcome.begApplyPresetDone": {
     de: "✓ Empfohlener Startpunkt (Intervalle • Stufe 1) ausgewählt",
@@ -835,7 +883,8 @@ registerColocatedStatic({
     sv: "✓ Rekommenderad start (Intervall • Nivå 1) vald",
     da: "✓ Intervaller • Niveau 1 er valgt",
     no: "✓ Anbefalt startpunkt (Intervaller • Nivå 1) valgt",
-    el: "✓ Επιλέχθηκε η προτεινόμενη αρχή (Διαστήματα • Επίπεδο 1)"
+    el: "✓ Επιλέχθηκε η προτεινόμενη αρχή (Διαστήματα • Επίπεδο 1)",
+    fi: "✓ Suositeltu aloitus (Intervallit • Taso 1) on valittu"
   },
   "welcome.begStep3Tag": {
     de: "Einsteiger-Tour • 3 / 3",
@@ -852,7 +901,8 @@ registerColocatedStatic({
     sv: "Nybörjartur • 3 / 3",
     da: "Introduktion • 3 / 3",
     no: "Nybegynner-omvisning • 3 / 3",
-    el: "Περιήγηση για αρχάριους • 3 / 3"
+    el: "Περιήγηση για αρχάριους • 3 / 3",
+    fi: "Aloituskierros • 3 / 3"
   },
   "welcome.begStep3Title": {
     de: "Lass dich am Anfang nicht erschlagen!",
@@ -869,7 +919,8 @@ registerColocatedStatic({
     sv: "Låt dig inte överväldigas i början!",
     da: "Tag én ting ad gangen",
     no: "Ikke la deg overvelde i starten!",
-    el: "Μην αγχώνεσαι στην αρχή!"
+    el: "Μην αγχώνεσαι στην αρχή!",
+    fi: "Älä anna alun säikäyttää!"
   },
   "welcome.begStep3Sub": {
     de: "Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:",
@@ -886,7 +937,8 @@ registerColocatedStatic({
     sv: "Några uppmuntrande ord innan du spelar din första ton:",
     da: "Et par råd, før du spiller din første tone",
     no: "Et ærlig ord med oppmuntring før du spiller din første tone:",
-    el: "Μια ειλικρινής ενθάρρυνση πριν παίξεις την πρώτη σου νότα:"
+    el: "Μια ειλικρινής ενθάρρυνση πριν παίξεις την πρώτη σου νότα:",
+    fi: "Vilpitön kannustus ennen ensimmäistä säveltä:"
   },
   "welcome.begEncourage1Title": {
     de: "Es ist völlig normal, sich anfangs überwältigt zu fühlen",
@@ -903,7 +955,8 @@ registerColocatedStatic({
     sv: "Det är helt normalt att känna sig överväldigad i början",
     da: "Det er helt normalt, at der er meget nyt",
     no: "Det er helt normalt å føle seg overveldet i starten",
-    el: "Είναι απολύτως φυσιολογικό να σου φαίνονται πολλά στην αρχή"
+    el: "Είναι απολύτως φυσιολογικό να σου φαίνονται πολλά στην αρχή",
+    fi: "On aivan normaalia, että alku tuntuu ylivoimaiselta"
   },
   "welcome.begEncourage1Desc": {
     de: "Begriffe wie „Quinte“, „Kadenz“, „Solfège“ oder „Notenschlüssel“ wirken am Anfang oft wie eine riesige Flut an Informationen. Wenn du dich davon erst einmal erschlagen fühlst oder oft danebenliegst, ist das vollkommen normal – und bedeutet niemals, dass du „unmusikalisch“ bist!",
@@ -920,7 +973,8 @@ registerColocatedStatic({
     sv: "Ord som ”kvint”, ”kadens”, ”solfège” eller ”klav” kan kännas som en jättevåg av information den första dagen. Om det känns mycket i början eller om du svarar fel ofta är det helt normalt – och det betyder aldrig att du är ”omusikalisk”!",
     da: "Kvint, kadence, solfège og nøgler kan vente. Start med at høre forskel på to toner. Hvis du er i tvivl, kan du lytte igen, før du svarer.",
     no: "Begreper som «kvint», «kadens», «solfège» eller «notenøkkel» kan føles som en stor flom av informasjon i starten. Hvis du føler deg overveldet eller svarer feil ofte i begynnelsen, er det helt normalt – og betyr aldri at du er «umusikalsk»!",
-    el: "Όροι όπως «πέμπτη», «πτώση», «σολφέζ» ή «κλειδί» μπορεί την πρώτη μέρα να μοιάζουν με τεράστιο κύμα πληροφοριών. Αν στην αρχή σου φαίνονται πολλά ή κάνεις πολλά λάθη, είναι απολύτως φυσιολογικό και δεν σημαίνει ποτέ ότι «δεν έχεις αυτί»!"
+    el: "Όροι όπως «πέμπτη», «πτώση», «σολφέζ» ή «κλειδί» μπορεί την πρώτη μέρα να μοιάζουν με τεράστιο κύμα πληροφοριών. Αν στην αρχή σου φαίνονται πολλά ή κάνεις πολλά λάθη, είναι απολύτως φυσιολογικό και δεν σημαίνει ποτέ ότι «δεν έχεις αυτί»!",
+    fi: "Sanat kuten ”kvintti”, ”kadenssi”, ”solmisaatio” tai ”nuottiavain” voivat tuntua ensimmäisenä päivänä valtavalta tietotulvalta. Jos kaikkea on alussa paljon tai vastaat usein väärin, se on aivan normaalia – eikä koskaan tarkoita, että olisit ”epämusikaalinen”!"
   },
   "welcome.begEncourage2Title": {
     de: "Das Geheimnis ist einfach, entspannt am Ball zu bleiben",
@@ -937,7 +991,8 @@ registerColocatedStatic({
     sv: "Hemligheten är att hålla i det i din egen takt",
     da: "Øv i dit eget tempo",
     no: "Hemmeligheten er å holde det gående i ditt eget tempo",
-    el: "Το μυστικό είναι να συνεχίζεις με τον δικό σου ρυθμό"
+    el: "Το μυστικό είναι να συνεχίζεις με τον δικό σου ρυθμό",
+    fi: "Salaisuus on jatkaa omaan tahtiin"
   },
   "welcome.begEncourage2Desc": {
     de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
@@ -954,7 +1009,8 @@ registerColocatedStatic({
     sv: "Ditt gehör växer precis som när du lär dig ett språk: med små, regelbundna steg. Redan 5 lugna minuter med några dagars mellanrum räcker. I Lauscher finns ingen poängpress. Varje fel svar är bara en gratis lyssningsjämförelse för ditt öra.",
     da: "Dit gehør udvikler sig, når du lytter lidt ad gangen og vender tilbage til øvelserne. Fem minutter med et par dages mellemrum er en fin start. Du behøver ikke jagte point.",
     no: "Musikalsk gehør vokser som et språk gjennom små, jevne vaner. Selv 5 rolige minutter med noen dagers mellomrom er nok. I Lauscher er det null poengpress: hvert feilsvar er bare en gratis sammenligning for øret ditt.",
-    el: "Το μουσικό αυτί αναπτύσσεται όπως μια ξένη γλώσσα: με μικρές, σταθερές συνήθειες. Αρκούν και 5 ήρεμα λεπτά κάθε λίγες μέρες. Στον Lauscher δεν υπάρχει πίεση για βαθμούς: κάθε λάθος είναι απλώς μια δωρεάν σύγκριση για το αυτί σου."
+    el: "Το μουσικό αυτί αναπτύσσεται όπως μια ξένη γλώσσα: με μικρές, σταθερές συνήθειες. Αρκούν και 5 ήρεμα λεπτά κάθε λίγες μέρες. Στον Lauscher δεν υπάρχει πίεση για βαθμούς: κάθε λάθος είναι απλώς μια δωρεάν σύγκριση για το αυτί σου.",
+    fi: "Sävelkorva kehittyy kuin kielitaito – pienillä, säännöllisillä tuokioilla. Jo viisi rauhallista minuuttia muutaman päivän välein riittää. Lauscherissa ei ole pistepaineita: jokainen väärä arvaus on vain ilmainen kuunteluvertailu korvallesi."
   },
   "welcome.begEncourage3Title": {
     de: "Nimm dir Zeit & nutze alle Hörhilfen",
@@ -971,7 +1027,8 @@ registerColocatedStatic({
     sv: "Ta god tid på dig och använd hjälpmedlen",
     da: "Brug lyttehjælpen, og hold pauser",
     no: "Ta deg god tid og bruk lyttehjelpen",
-    el: "Πάρε τον χρόνο σου και χρησιμοποίησε τα βοηθήματα ακρόασης"
+    el: "Πάρε τον χρόνο σου και χρησιμοποίησε τα βοηθήματα ακρόασης",
+    fi: "Ota aikasi ja käytä kuunteluapuja"
   },
   "welcome.begEncourage3Desc": {
     de: "Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!",
@@ -988,7 +1045,8 @@ registerColocatedStatic({
     sv: "Lyssna på starttonen så ofta du vill och jämför ditt val med lösningen efter ett fel svar. Ta en paus när huvudet känns fullt och fortsätt av nyfikenhet. Snart märker du hur mycket örat plötsligt känner igen av sig självt!",
     da: "Lyt til udgangstonen igen, når du har brug for det. Hvis du svarer forkert, så sammenlign dit svar med løsningen. Hvor hører du forskellen? Hold en pause, når du bliver træt.",
     no: "Lytt til «utgangstonen» igjen når du vil, og sammenlign valget ditt med løsningen etter et feilsvar. Ta en pause når hodet føles fullt, og fortsett med nysgjerrighet – snart vil du bli overrasket over hva øret ditt plutselig kjenner igjen helt av seg selv!",
-    el: "Άκου ξανά την «Αρχική νότα» όσες φορές θέλεις και μετά από λάθος σύγκρινε την επιλογή σου με τη λύση. Κάνε διάλειμμα όταν το κεφάλι σου γεμίσει και συνέχισε με περιέργεια. Σύντομα θα εκπλαγείς με όσα αναγνωρίζει ξαφνικά το αυτί σου!"
+    el: "Άκου ξανά την «Αρχική νότα» όσες φορές θέλεις και μετά από λάθος σύγκρινε την επιλογή σου με τη λύση. Κάνε διάλειμμα όταν το κεφάλι σου γεμίσει και συνέχισε με περιέργεια. Σύντομα θα εκπλαγείς με όσα αναγνωρίζει ξαφνικά το αυτί σου!",
+    fi: "Toista ”Lähtösävel” niin usein kuin haluat, ja vertaa väärän arvauksen jälkeen vastaustasi ratkaisuun. Pidä tauko, kun pää tuntuu täydeltä, ja jatka sitten uteliaana – pian hämmästyt, mitä kaikkea korvasi yhtäkkiä tunnistaa kuin itsestään!"
   },
   "welcome.greetBeginnerBtn": {
     de: "Komplett neu in der Musik? Einsteiger-Tour starten",
@@ -1005,7 +1063,8 @@ registerColocatedStatic({
     sv: "Helt ny i musiken? Starta nybörjarturen",
     da: "Helt ny i musik? Start introduktionen",
     no: "Helt ny i musikk? Start nybegynner-omvisningen",
-    el: "Νέα αρχή στη μουσική; Ξεκίνα την περιήγηση"
+    el: "Νέα αρχή στη μουσική; Ξεκίνα την περιήγηση",
+    fi: "Onko musiikki sinulle aivan uutta? Aloita aloituskierros"
   },
   "welcome.greetTitle": {
     de: "Hallo! Schön, dass du da bist.",
@@ -1022,7 +1081,8 @@ registerColocatedStatic({
     sv: "Hej! Vad kul att du är här.",
     da: "Hej! Hvor er det godt at se dig.",
     no: "Hei! Så hyggelig at du er her.",
-    el: "Γεια σου! Χαίρομαι που είσαι εδώ."
+    el: "Γεια σου! Χαίρομαι που είσαι εδώ.",
+    fi: "Hei! Mukava, että olet täällä."
   },
   "welcome.greetNamedTitle": {
     de: "Hallo, {name}! Schön, dass du da bist.",
@@ -1039,7 +1099,8 @@ registerColocatedStatic({
     sv: "Hej, {name}! Vad kul att du är här.",
     da: "Hej, {name}! Hvor er det godt at se dig.",
     no: "Hei, {name}! Så hyggelig at du er her.",
-    el: "Γεια σου, {name}! Καλώς ήρθες στον Lauscher."
+    el: "Γεια σου, {name}! Καλώς ήρθες στον Lauscher.",
+    fi: "Hei {name}! Tervetuloa Lauscheriin."
   },
   "welcome.greetBody": {
     de: "Ich bin Lauscher und freue mich darauf, mit dir zu hören, Noten zu entdecken und Musik zu verstehen. Viel Freude und Erfolg beim Lernen!",
@@ -1056,7 +1117,8 @@ registerColocatedStatic({
     sv: "Jag heter Lauschebär och ser fram emot att upptäcka gehörsträning, notläsning och musikteori tillsammans med dig. Ta den tid du behöver och ha riktigt kul!",
     da: "Jeg hedder Lauscher. Sammen skal vi lytte, læse noder og finde ud af, hvordan musikken hænger sammen. Tag dig god tid, og hav det sjovt!",
     no: "Jeg heter Lauscher og gleder meg til å øve hørelære, oppdage noter og forstå musikk sammen med deg. Ta deg god tid og ha det gøy med læringen!",
-    el: "Είμαι ο Lauscher και χαίρομαι που θα ανακαλύψουμε μαζί την ακοή, τις νότες και τη θεωρία της μουσικής. Πάρε τον χρόνο σου και καλή διασκέδαση!"
+    el: "Είμαι ο Lauscher και χαίρομαι που θα ανακαλύψουμε μαζί την ακοή, τις νότες και τη θεωρία της μουσικής. Πάρε τον χρόνο σου και καλή διασκέδαση!",
+    fi: "Minä olen Lauschebär, ja on ilo tutkia kanssasi sävelkorvaa, nuotteja ja musiikin teoriaa. Ota aikasi ja nauti oppimisesta!"
   },
   "welcome.continueBtn": {
     de: "Los geht’s →",
@@ -1073,7 +1135,8 @@ registerColocatedStatic({
     sv: "Nu kör vi\u00a0→",
     da: "Kom i gang →",
     no: "Kom i gang →",
-    el: "Ξεκινάμε\u00a0→"
+    el: "Ξεκινάμε\u00a0→",
+    fi: "Aloitetaan\u00a0→"
   },
   "welcome.redirectHint": {
     de: "Du wirst gleich zur Startseite weitergeleitet …",
@@ -1090,7 +1153,8 @@ registerColocatedStatic({
     sv: "Vi går till startsidan…",
     da: "Tager dig videre til forsiden …",
     no: "Tar deg videre til startsiden …",
-    el: "Σε πάω στην αρχική…"
+    el: "Σε πάω στην αρχική…",
+    fi: "Siirrytään etusivulle…"
   },
   "nav.skipToContent": {
     de: "Zum Inhalt",
@@ -1107,7 +1171,8 @@ registerColocatedStatic({
     sv: "Till innehållet",
     da: "Hop til indhold",
     no: "Hopp til innhold",
-    el: "Μετάβαση στο περιεχόμενο"
+    el: "Μετάβαση στο περιεχόμενο",
+    fi: "Siirry sisältöön"
   },
   "nav.backTitle": {
     de: "Zurück",
@@ -1124,7 +1189,8 @@ registerColocatedStatic({
     sv: "Tillbaka",
     da: "Tilbage",
     no: "Tilbake",
-    el: "Πίσω"
+    el: "Πίσω",
+    fi: "Takaisin"
   },
   "header.masterVolTitle": {
     de: "Master-Lautstärke",
@@ -1141,7 +1207,8 @@ registerColocatedStatic({
     sv: "Huvudvolym",
     da: "Hovedlydstyrke",
     no: "Hovedvolum",
-    el: "Γενική ένταση"
+    el: "Γενική ένταση",
+    fi: "Päävoimakkuus"
   },
   "header.muteTitle": {
     de: "Stummschalten",
@@ -1158,7 +1225,8 @@ registerColocatedStatic({
     sv: "Stäng av ljudet",
     da: "Dæmp lyd",
     no: "Demp lyd",
-    el: "Σίγαση ήχου"
+    el: "Σίγαση ήχου",
+    fi: "Mykistä ääni"
   },
   "header.unmuteTitle": {
     de: "Ton einschalten",
@@ -1175,7 +1243,8 @@ registerColocatedStatic({
     sv: "Slå på ljudet",
     da: "Slå lyden til",
     no: "Slå på lyd",
-    el: "Ενεργοποίηση ήχου"
+    el: "Ενεργοποίηση ήχου",
+    fi: "Ota ääni käyttöön"
   },
   "header.aboutTitle": {
     de: "Info, Hilfe & Rechtliches",
@@ -1192,7 +1261,8 @@ registerColocatedStatic({
     sv: "Info, hjälp och juridiskt",
     da: "Info, hjælp og juridisk",
     no: "Info, hjelp og juridisk",
-    el: "Πληροφορίες, βοήθεια και νομικά"
+    el: "Πληροφορίες, βοήθεια και νομικά",
+    fi: "Tietoa, ohje ja juridiset tiedot"
   },
   "header.aboutAria": {
     de: "Info, Hilfe & Rechtliches",
@@ -1209,7 +1279,8 @@ registerColocatedStatic({
     sv: "Info, hjälp och juridiskt",
     da: "Info, hjælp og juridisk",
     no: "Info, hjelp og juridisk",
-    el: "Πληροφορίες, βοήθεια και νομικά"
+    el: "Πληροφορίες, βοήθεια και νομικά",
+    fi: "Tietoa, ohje ja juridiset tiedot"
   },
   "header.mixerTitle": {
     de: "Lautstärke",
@@ -1226,7 +1297,8 @@ registerColocatedStatic({
     sv: "Volym",
     da: "Lydstyrke",
     no: "Volum",
-    el: "Ένταση"
+    el: "Ένταση",
+    fi: "Voimakkuus"
   },
   "header.settingsTitle": {
     de: "Einstellungen, Lautstärke & Theme",
@@ -1243,7 +1315,8 @@ registerColocatedStatic({
     sv: "Inställningar, volym och tema",
     da: "Indstillinger, lydstyrke og tema",
     no: "Innstillinger, volum og tema",
-    el: "Ρυθμίσεις, ένταση και θέμα"
+    el: "Ρυθμίσεις, ένταση και θέμα",
+    fi: "Asetukset, voimakkuus ja teema"
   },
   "header.settingsAria": {
     de: "Einstellungen",
@@ -1260,7 +1333,8 @@ registerColocatedStatic({
     sv: "Inställningar",
     da: "Indstillinger",
     no: "Innstillinger",
-    el: "Ρυθμίσεις"
+    el: "Ρυθμίσεις",
+    fi: "Asetukset"
   },
   "master.on": {
     de: "An",
@@ -1277,7 +1351,8 @@ registerColocatedStatic({
     sv: "På",
     da: "Til",
     no: "På",
-    el: "Ναι"
+    el: "Ναι",
+    fi: "Päällä"
   },
   "master.muted": {
     de: "Stumm",
@@ -1294,7 +1369,8 @@ registerColocatedStatic({
     sv: "Tyst",
     da: "Dæmpet",
     no: "Dempet",
-    el: "Σε σίγαση"
+    el: "Σε σίγαση",
+    fi: "Mykistetty"
   },
   "home.refreshQuoteTitle": {
     de: "Tippe für einen neuen Gedanken",
@@ -1311,7 +1387,8 @@ registerColocatedStatic({
     sv: "Tryck för en ny tanke",
     da: "Tryk for en ny tanke",
     no: "Trykk for en ny tanke",
-    el: "Πάτησε για μια νέα σκέψη"
+    el: "Πάτησε για μια νέα σκέψη",
+    fi: "Napauta, niin saat uuden ajatuksen"
   },
   "home.newQuote": {
     de: "Neuer Gedanke",
@@ -1328,7 +1405,8 @@ registerColocatedStatic({
     sv: "Ny tanke",
     da: "Ny tanke",
     no: "Ny tanke",
-    el: "Νέα σκέψη"
+    el: "Νέα σκέψη",
+    fi: "Uusi ajatus"
   },
   "home.continue": {
     de: "▶ Weiterüben",
@@ -1345,7 +1423,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Fortsätt öva",
     da: "▶ Fortsæt med at øve",
     no: "▶ Fortsett å øve",
-    el: "▶\u00a0Συνέχεια"
+    el: "▶\u00a0Συνέχεια",
+    fi: "▶\u00a0Jatka"
   },
   "home.continueKicker": {
     de: "Weiter mit",
@@ -1362,7 +1441,8 @@ registerColocatedStatic({
     sv: "Fortsätt med",
     da: "Fortsæt med",
     no: "Fortsett med",
-    el: "Συνέχισε με"
+    el: "Συνέχισε με",
+    fi: "Jatka tästä:"
   },
   "home.firstStartKicker": {
     de: "Dein Einstieg",
@@ -1379,7 +1459,8 @@ registerColocatedStatic({
     sv: "Din start",
     da: "Din start",
     no: "Din start",
-    el: "Το πρώτο σου βήμα"
+    el: "Το πρώτο σου βήμα",
+    fi: "Ensimmäinen askeleesi"
   },
   "home.firstStart": {
     de: "▶ Loslegen",
@@ -1396,7 +1477,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Kom igång",
     da: "▶ Sæt i gang",
     no: "▶ Sett i gang",
-    el: "▶\u00a0Πάμε"
+    el: "▶\u00a0Πάμε",
+    fi: "▶\u00a0Aloita"
   },
   "home.startHere": {
     de: "▶ Beginne hier",
@@ -1413,7 +1495,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Börja här",
     da: "▶ Begynd her",
     no: "▶ Begynn her",
-    el: "▶\u00a0Ξεκίνα εδώ"
+    el: "▶\u00a0Ξεκίνα εδώ",
+    fi: "▶\u00a0Aloita tästä"
   },
   "space.mixNewRowTitle": {
     de: "Neuer Mix",
@@ -1430,7 +1513,8 @@ registerColocatedStatic({
     sv: "Ny mix",
     da: "Nyt mix",
     no: "Ny miks",
-    el: "Νέο μιξ"
+    el: "Νέο μιξ",
+    fi: "Uusi yhdistelmä"
   },
   "space.mixNewRowSub": {
     de: "Mehrere Übungen als Übungsreihe verbinden",
@@ -1447,7 +1531,8 @@ registerColocatedStatic({
     sv: "Koppla ihop flera övningar till en övningskedja",
     da: "Sæt flere øvelser sammen i en række",
     no: "Koble sammen flere øvelser til en øvelsesrekke",
-    el: "Συνδύασε πολλές ασκήσεις σε μια σειρά εξάσκησης"
+    el: "Συνδύασε πολλές ασκήσεις σε μια σειρά εξάσκησης",
+    fi: "Yhdistä useita harjoituksia harjoitussarjaksi"
   },
   "space.mixesChainsHeading": {
     de: "Übe-Mixe",
@@ -1464,7 +1549,8 @@ registerColocatedStatic({
     sv: "Övningsmixar",
     da: "Øvningsmixer",
     no: "Øvingsmikser",
-    el: "Μιξ εξάσκησης"
+    el: "Μιξ εξάσκησης",
+    fi: "Harjoitusyhdistelmät"
   },
   "space.savedExercisesHeading": {
     de: "Gemerkte Übungen",
@@ -1481,7 +1567,8 @@ registerColocatedStatic({
     sv: "Sparade övningar",
     da: "Gemte øvelser",
     no: "Lagrede øvelser",
-    el: "Αποθηκευμένες ασκήσεις"
+    el: "Αποθηκευμένες ασκήσεις",
+    fi: "Tallennetut harjoitukset"
   },
   "space.mixChainLabel": {
     de: "Übungsreihe",
@@ -1498,7 +1585,8 @@ registerColocatedStatic({
     sv: "Övningskedja",
     da: "Øvelsesrække",
     no: "Øvelsesrekke",
-    el: "Σειρά ασκήσεων"
+    el: "Σειρά ασκήσεων",
+    fi: "Harjoitussarja"
   },
   "space.mixPickSavedLabel": {
     de: "Aus deinen gemerkten Übungen hinzufügen",
@@ -1515,7 +1603,8 @@ registerColocatedStatic({
     sv: "Lägg till från dina sparade övningar",
     da: "Tilføj fra gemte øvelser",
     no: "Legg til fra lagrede øvelser",
-    el: "Προσθήκη από τις αποθηκευμένες ασκήσεις"
+    el: "Προσθήκη από τις αποθηκευμένες ασκήσεις",
+    fi: "Lisää tallennetuista harjoituksista"
   },
   "space.mixPickSavedEmpty": {
     de: "Noch keine Übungen gemerkt. Tippe in einer Übung oben rechts auf das Teilen-Symbol und wähle „Übung merken“.",
@@ -1532,7 +1621,8 @@ registerColocatedStatic({
     sv: "Inga sparade övningar än. Tryck på delningsikonen högst upp till höger i en övning och välj ”Spara övning”.",
     da: "Ingen gemte øvelser endnu. Tryk på dele-symbolet øverst til højre i en øvelse og vælg »Gem øvelse«.",
     no: "Ingen lagrede øvelser ennå. Trykk på dele-symbolet øverst til høyre i en øvelse og velg «Lagre øvelse».",
-    el: "Δεν υπάρχουν ακόμη αποθηκευμένες ασκήσεις. Πάτησε το εικονίδιο κοινοποίησης πάνω δεξιά σε μια άσκηση και διάλεξε «Αποθήκευση άσκησης»."
+    el: "Δεν υπάρχουν ακόμη αποθηκευμένες ασκήσεις. Πάτησε το εικονίδιο κοινοποίησης πάνω δεξιά σε μια άσκηση και διάλεξε «Αποθήκευση άσκησης».",
+    fi: "Ei vielä tallennettuja harjoituksia. Napauta missä tahansa harjoituksessa oikean yläkulman jakokuvaketta ja valitse ”Tallenna harjoitus”."
   },
   "space.mixCatalogToggle": {
     de: "Übung direkt aus dem Katalog wählen",
@@ -1549,7 +1639,8 @@ registerColocatedStatic({
     sv: "Välj en övning direkt ur katalogen",
     da: "Vælg øvelse direkte fra kataloget",
     no: "Velg øvelse direkte fra katalogen",
-    el: "Επιλογή άσκησης απευθείας από τον κατάλογο"
+    el: "Επιλογή άσκησης απευθείας από τον κατάλογο",
+    fi: "Valitse harjoitus suoraan luettelosta"
   },
   "space.mixAddStepBtn": {
     de: "+ Zur Reihe hinzufügen",
@@ -1566,7 +1657,8 @@ registerColocatedStatic({
     sv: "+ Lägg till i kedjan",
     da: "+ Tilføj i rækken",
     no: "+ Legg til i rekken",
-    el: "+ Προσθήκη στη σειρά"
+    el: "+ Προσθήκη στη σειρά",
+    fi: "+ Lisää sarjaan"
   },
   "space.mixSaveAndStartBtn": {
     de: "Speichern & starten",
@@ -1583,7 +1675,8 @@ registerColocatedStatic({
     sv: "Spara och starta",
     da: "Gem og start",
     no: "Lagre og start",
-    el: "Αποθήκευση και έναρξη"
+    el: "Αποθήκευση και έναρξη",
+    fi: "Tallenna ja aloita"
   },
   "space.deleteCustomThemeBtn": {
     de: "Theme löschen",
@@ -1600,7 +1693,8 @@ registerColocatedStatic({
     sv: "Radera tema",
     da: "Slet tema",
     no: "Slett tema",
-    el: "Διαγραφή θέματος"
+    el: "Διαγραφή θέματος",
+    fi: "Poista teema"
   },
   "space.mixesHomeToggleLabel": {
     de: "Schnellstart auf der Startseite anzeigen",
@@ -1617,7 +1711,8 @@ registerColocatedStatic({
     sv: "Visa snabbstart på startsidan",
     da: "Vis hurtigstart på forsiden",
     no: "Vis hurtigstart på startsiden",
-    el: "Εμφάνιση γρήγορης έναρξης στην αρχική"
+    el: "Εμφάνιση γρήγορης έναρξης στην αρχική",
+    fi: "Näytä pika-aloitus etusivulla"
   },
   "home.quickStartAria": {
     de: "Schnellstart",
@@ -1634,7 +1729,8 @@ registerColocatedStatic({
     sv: "Snabbstart",
     da: "Hurtigstart",
     no: "Hurtigstart",
-    el: "Γρήγορη έναρξη"
+    el: "Γρήγορη έναρξη",
+    fi: "Pika-aloitus"
   },
   "space.mixModeGroupAria": {
     de: "Schnellstart-Quelle",
@@ -1651,7 +1747,8 @@ registerColocatedStatic({
     sv: "Källa för snabbstart",
     da: "Hurtigstart-kilde",
     no: "Hurtigstart-kilde",
-    el: "Πηγή γρήγορης έναρξης"
+    el: "Πηγή γρήγορης έναρξης",
+    fi: "Pika-aloituksen lähde"
   },
   "space.mixModeAuto": {
     de: "Automatisch",
@@ -1668,7 +1765,8 @@ registerColocatedStatic({
     sv: "Automatiskt",
     da: "Automatisk",
     no: "Automatisk",
-    el: "Αυτόματα"
+    el: "Αυτόματα",
+    fi: "Automaattinen"
   },
   "space.mixModeCustom": {
     de: "Eigene Mixe",
@@ -1685,7 +1783,8 @@ registerColocatedStatic({
     sv: "Egna mixar",
     da: "Egne mix",
     no: "Egne mikser",
-    el: "Δικά σου μιξ"
+    el: "Δικά σου μιξ",
+    fi: "Omat yhdistelmät"
   },
   "home.surpriseTitle": {
     de: "Zufällige Übung starten",
@@ -1702,7 +1801,8 @@ registerColocatedStatic({
     sv: "Starta en slumpad övning",
     da: "Start en tilfældig øvelse",
     no: "Start en tilfeldig øvelse",
-    el: "Έναρξη τυχαίας άσκησης"
+    el: "Έναρξη τυχαίας άσκησης",
+    fi: "Aloita satunnainen harjoitus"
   },
   "home.surprise": {
     de: "Zufall",
@@ -1719,7 +1819,8 @@ registerColocatedStatic({
     sv: "Slump",
     da: "Tilfældig",
     no: "Tilfeldig",
-    el: "Τυχαία"
+    el: "Τυχαία",
+    fi: "Yllätys"
   },
   "home.exercisesHeading": {
     de: "Gehörtraining & Musik",
@@ -1736,7 +1837,8 @@ registerColocatedStatic({
     sv: "Gehörsträning och musik",
     da: "Hørelære og musik",
     no: "Hørelære og musikk",
-    el: "Εξάσκηση της ακοής και μουσική"
+    el: "Εξάσκηση της ακοής και μουσική",
+    fi: "Sävelkorva ja musiikki"
   },
   "home.focusLegend": {
     de: "Dein Fokus",
@@ -1753,7 +1855,8 @@ registerColocatedStatic({
     sv: "Ditt fokus",
     da: "Dit fokus",
     no: "Ditt fokus",
-    el: "Η εστίασή σου"
+    el: "Η εστίασή σου",
+    fi: "Painopisteesi"
   },
   "home.studioHeading": {
     de: "Studio & Mixing",
@@ -1770,7 +1873,8 @@ registerColocatedStatic({
     sv: "Studio och mixning",
     da: "Studio og mixning",
     no: "Studio og miksing",
-    el: "Στούντιο και μίξη"
+    el: "Στούντιο και μίξη",
+    fi: "Studio ja miksaus"
   },
   "home.catIntervals": {
     de: "Intervalle",
@@ -1787,7 +1891,8 @@ registerColocatedStatic({
     sv: "Intervall",
     da: "Intervaller",
     no: "Intervaller",
-    el: "Διαστήματα"
+    el: "Διαστήματα",
+    fi: "Intervallit"
   },
   "home.catIntervalsDesc": {
     de: "Auf-, abwärts & harmonisch",
@@ -1804,7 +1909,8 @@ registerColocatedStatic({
     sv: "Uppåt, nedåt och harmoniskt",
     da: "Opad, nedad og harmonisk",
     no: "Oppover, nedover og harmonisk",
-    el: "Πάνω, κάτω και αρμονικά"
+    el: "Πάνω, κάτω και αρμονικά",
+    fi: "Ylös, alas ja yhtä aikaa"
   },
   "home.catChords": {
     de: "Akkorde",
@@ -1821,7 +1927,8 @@ registerColocatedStatic({
     sv: "Ackord",
     da: "Akkorder",
     no: "Akkorder",
-    el: "Συγχορδίες"
+    el: "Συγχορδίες",
+    fi: "Soinnut"
   },
   "home.catChordsDesc": {
     de: "Arpeggios, Vollklänge, Umkehrungen",
@@ -1838,7 +1945,8 @@ registerColocatedStatic({
     sv: "Arpeggion, hela ackord, omvändningar",
     da: "Arpeggioer, samklange, omvendinger",
     no: "Arpeggioer, samklanger, omvendinger",
-    el: "Αρπισμοί, συνηχήσεις, αναστροφές"
+    el: "Αρπισμοί, συνηχήσεις, αναστροφές",
+    fi: "Murrettuina, yhtä aikaa ja käännöksinä"
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
@@ -1855,7 +1963,8 @@ registerColocatedStatic({
     sv: "Arpeggion och hela ackord",
     da: "Arpeggioer og samklange",
     no: "Arpeggioer og samklanger",
-    el: "Αρπισμοί και ταυτόχρονες συγχορδίες"
+    el: "Αρπισμοί και ταυτόχρονες συγχορδίες",
+    fi: "Murrettuina ja yhtä aikaa"
   },
   "home.catCadences": {
     de: "Kadenzen",
@@ -1872,7 +1981,8 @@ registerColocatedStatic({
     sv: "Kadenser",
     da: "Kadencer",
     no: "Kadenser",
-    el: "Πτώσεις"
+    el: "Πτώσεις",
+    fi: "Kadenssit"
   },
   "home.catCadencesDesc": {
     de: "Akkordfolgen im Kontext",
@@ -1889,7 +1999,8 @@ registerColocatedStatic({
     sv: "Ackordföljder i sammanhang",
     da: "Akkordfølger i sammenhæng",
     no: "Akkordrekker i sammenheng",
-    el: "Διαδοχές συγχορδιών σε πλαίσιο"
+    el: "Διαδοχές συγχορδιών σε πλαίσιο",
+    fi: "Sointukulkuja asiayhteydessään"
   },
   "home.catSolfege": {
     de: "Solfège",
@@ -1906,7 +2017,8 @@ registerColocatedStatic({
     sv: "Solfège",
     da: "Solfège",
     no: "Solfège",
-    el: "Σολφέζ"
+    el: "Σολφέζ",
+    fi: "Solmisaatio"
   },
   "home.catSolfegeDesc": {
     de: "Do, Re, Mi in einer Tonart",
@@ -1923,7 +2035,8 @@ registerColocatedStatic({
     sv: "Do, re, mi i en tonart",
     da: "Do, Re, Mi i en toneart",
     no: "Do, Re, Mi i en toneart",
-    el: "Do, Re, Mi μέσα σε μια τονικότητα"
+    el: "Do, Re, Mi μέσα σε μια τονικότητα",
+    fi: "Do, re, mi sävellajin sisällä"
   },
   "home.catModes": {
     de: "Tonleitern & Modi",
@@ -1940,7 +2053,8 @@ registerColocatedStatic({
     sv: "Skalor och modus",
     da: "Skalaer og kirketonearter",
     no: "Skalaer og modi",
-    el: "Κλίμακες και τρόποι"
+    el: "Κλίμακες και τρόποι",
+    fi: "Asteikot ja moodit"
   },
   "home.catModesDesc": {
     de: "Kirchentonarten & Charaktertöne",
@@ -1957,7 +2071,8 @@ registerColocatedStatic({
     sv: "Kyrkotonarter och karaktärstoner",
     da: "Kirketonearter og karaktertoner",
     no: "Kirketonearter og karaktertoner",
-    el: "Τρόποι και χαρακτηριστικές νότες"
+    el: "Τρόποι και χαρακτηριστικές νότες",
+    fi: "Kirkkosävellajit ja tunnussävelet"
   },
   "home.catMelodies": {
     de: "Melodien",
@@ -1974,7 +2089,8 @@ registerColocatedStatic({
     sv: "Melodier",
     da: "Melodier",
     no: "Melodier",
-    el: "Μελωδίες"
+    el: "Μελωδίες",
+    fi: "Melodiat"
   },
   "home.catMelodiesDesc": {
     de: "Kurze Melodien nach Gehör",
@@ -1991,7 +2107,8 @@ registerColocatedStatic({
     sv: "Korta melodier på gehör",
     da: "Korte melodier på gehør",
     no: "Korte melodier på gehør",
-    el: "Σύντομες μελωδίες με το αυτί"
+    el: "Σύντομες μελωδίες με το αυτί",
+    fi: "Lyhyitä melodioita korvakuulolta"
   },
   "home.catRhythm": {
     de: "Rhythmus",
@@ -2008,7 +2125,8 @@ registerColocatedStatic({
     sv: "Rytm",
     da: "Rytme",
     no: "Rytme",
-    el: "Ρυθμός"
+    el: "Ρυθμός",
+    fi: "Rytmi"
   },
   "home.catRhythmDesc": {
     de: "Takt, Puls & Notenwerte",
@@ -2025,7 +2143,8 @@ registerColocatedStatic({
     sv: "Takt, puls och notvärden",
     da: "Takt, puls og nodeværdier",
     no: "Takt, puls og noteverdier",
-    el: "Μέτρο, παλμός και αξίες"
+    el: "Μέτρο, παλμός και αξίες",
+    fi: "Tahti, perussyke ja aika-arvot"
   },
   "home.catNotation": {
     de: "Notation",
@@ -2042,7 +2161,8 @@ registerColocatedStatic({
     sv: "Notation",
     da: "Notation",
     no: "Notasjon",
-    el: "Σημειογραφία"
+    el: "Σημειογραφία",
+    fi: "Nuotit"
   },
   "home.catNotationDesc": {
     de: "Noten lesen, Diktate & Tabulatur",
@@ -2059,7 +2179,8 @@ registerColocatedStatic({
     sv: "Notläsning, diktat och tabulatur",
     da: "Nodelæsning, diktat og tabulatur",
     no: "Notelesing, diktat og tabulatur",
-    el: "Ανάγνωση, υπαγόρευση, ταμπλατούρα"
+    el: "Ανάγνωση, υπαγόρευση, ταμπλατούρα",
+    fi: "Nuotinluku, diktaatit ja tabulatuuri"
   },
   "home.catNotationDescExplorer": {
     de: "Violin- & Bassschlüssel",
@@ -2076,7 +2197,8 @@ registerColocatedStatic({
     sv: "G-klav och basklav",
     da: "G- og F-nøgle",
     no: "Fiolin- og bassnøkkel",
-    el: "Κλειδί του σολ και του φα"
+    el: "Κλειδί του σολ και του φα",
+    fi: "G- ja F-avain"
   },
   "home.catProduction": {
     de: "Produktion",
@@ -2093,7 +2215,8 @@ registerColocatedStatic({
     sv: "Produktion",
     da: "Produktion",
     no: "Produksjon",
-    el: "Παραγωγή"
+    el: "Παραγωγή",
+    fi: "Tuotanto"
   },
   "home.catProductionDesc": {
     de: "Frequenzen, EQ im Noise & Stereobild (Panorama) heraushören",
@@ -2110,7 +2233,8 @@ registerColocatedStatic({
     sv: "Hör frekvenser, EQ-höjningar och panorering i stereobilden",
     da: "Lyt efter frekvenser, EQ i rosa støj og stereobillede (panorama)",
     no: "Hør ut frekvenser, EQ i rosa støy og stereobilde (panorama)",
-    el: "Συχνότητες, ενισχύσεις EQ και πανόραμα στον χώρο"
+    el: "Συχνότητες, ενισχύσεις EQ και πανόραμα στον χώρο",
+    fi: "Kuuntele taajuuksia, EQ-korostuksia ja panorointia"
   },
   "home.voiceHeading": {
     de: "Stimme & Chor",
@@ -2127,7 +2251,8 @@ registerColocatedStatic({
     sv: "Röst och kör",
     da: "Stemme og kor",
     no: "Stemme og kor",
-    el: "Φωνή και χορωδία"
+    el: "Φωνή και χορωδία",
+    fi: "Ääni ja kuoro"
   },
   "home.catWarmup": {
     de: "Singen",
@@ -2144,7 +2269,8 @@ registerColocatedStatic({
     sv: "Sång",
     da: "Sang",
     no: "Sang",
-    el: "Τραγούδι"
+    el: "Τραγούδι",
+    fi: "Laulaminen"
   },
   "home.catWarmupDesc": {
     de: "Atem, Sirenen, Einsingen, Tonleitern & Chorklang",
@@ -2161,7 +2287,8 @@ registerColocatedStatic({
     sv: "Andning, sirener, uppsjungning, skalor och körklang",
     da: "Åndedræt, sirener, opvarmning, skalaer og korklang",
     no: "Pust, sirener, oppvarming, skalaer og korklang",
-    el: "Αναπνοή, σειρήνες, ζέσταμα, κλίμακες και χορωδιακό ηχόχρωμα"
+    el: "Αναπνοή, σειρήνες, ζέσταμα, κλίμακες και χορωδιακό ηχόχρωμα",
+    fi: "Hengitys, sireenit, äänenavaus, asteikot ja kuorosointi"
   },
   "tools.metronomeTitle": {
     de: "Metronom",
@@ -2178,7 +2305,8 @@ registerColocatedStatic({
     sv: "Metronom",
     da: "Metronom",
     no: "Metronom",
-    el: "Μετρονόμος"
+    el: "Μετρονόμος",
+    fi: "Metronomi"
   },
   "tools.metronomeSub": {
     de: "Tap-Tempo, Zählzeiten, Unterteilungen & Profile",
@@ -2195,7 +2323,8 @@ registerColocatedStatic({
     sv: "Tap tempo, egna slag, underdelningar och profiler",
     da: "Tryk tempoet, slag, underdelinger og profiler",
     no: "Tap-tempo, slag, underdelinger og profiler",
-    el: "Tap tempo, δικά σου μέτρα, υποδιαιρέσεις και προφίλ"
+    el: "Tap tempo, δικά σου μέτρα, υποδιαιρέσεις και προφίλ",
+    fi: "Tempon naputus, omat iskut, alijaot ja profiilit"
   },
   "tools.tunerTitle": {
     de: "Tuner",
@@ -2212,7 +2341,8 @@ registerColocatedStatic({
     sv: "Stämapparat",
     da: "Tuner",
     no: "Stemmeapparat",
-    el: "Κουρδιστήρι"
+    el: "Κουρδιστήρι",
+    fi: "Viritysmittari"
   },
   "tools.tunerSub": {
     de: "Stimmgerät & präzise Tonhöhen-Anzeige per Mikrofon",
@@ -2229,7 +2359,8 @@ registerColocatedStatic({
     sv: "Kromatisk stämapparat och direkt tonhöjdsavkänning via mikrofon",
     da: "Tuner og præcis tonehøjdevisning via mikrofon",
     no: "Stemmeapparat og presis tonehøydevisning via mikrofon",
-    el: "Χρωματικό κουρδιστήρι και ζωντανή αναγνώριση ύψους από το μικρόφωνο"
+    el: "Χρωματικό κουρδιστήρι και ζωντανή αναγνώριση ύψους από το μικρόφωνο",
+    fi: "Kromaattinen viritysmittari ja sävelkorkeuden tunnistus mikrofonilla"
   },
   "tools.freeplayTitle": {
     de: "Freies Spiel",
@@ -2246,7 +2377,8 @@ registerColocatedStatic({
     sv: "Fritt spel",
     da: "Frit spil",
     no: "Fritt spill",
-    el: "Ελεύθερο παίξιμο"
+    el: "Ελεύθερο παίξιμο",
+    fi: "Vapaa soitto"
   },
   "tools.freeplaySub": {
     de: "Freie Klaviatur & Akkord-Flächen mit allen Mixer-Klängen",
@@ -2263,7 +2395,8 @@ registerColocatedStatic({
     sv: "Fri klaviatur och ackordplattor med alla mixerinstrument",
     da: "Frit klaviatur og akkordflader med alle mixerlyde",
     no: "Fritt klaviatur og akkordflater med alle mikserlyder",
-    el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών με όλα τα όργανα του μίκτη"
+    el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών με όλα τα όργανα του μίκτη",
+    fi: "Vapaa koskettimisto ja sointupadit kaikilla mikserin soittimilla"
   },
   "tools.fretboardTitle": {
     de: "Griffbrett",
@@ -2280,7 +2413,8 @@ registerColocatedStatic({
     sv: "Greppbräda",
     da: "Gribebræt",
     no: "Gripebrett",
-    el: "Ταστιέρα"
+    el: "Ταστιέρα",
+    fi: "Otelauta"
   },
   "tools.fretboardSub": {
     de: "Gitarren-Akkorde, Umkehrsuche & Tonleitern, auch als Tab",
@@ -2297,7 +2431,8 @@ registerColocatedStatic({
     sv: "Gitarrackord, omvänd ackordsökning och skalor, även som tabb",
     da: "Guitarakkorder, omvendt akkordsøgning og skalaer, også som tab",
     no: "Gitarakkorder, omvendt akkordsøk og skalaer, også som tab",
-    el: "Συγχορδίες κιθάρας, αντίστροφη αναζήτηση και κλίμακες, και σε ταμπλατούρα"
+    el: "Συγχορδίες κιθάρας, αντίστροφη αναζήτηση και κλίμακες, και σε ταμπλατούρα",
+    fi: "Kitarasoinnut, sointujen tunnistus ja asteikot, myös tabulatuurina"
   },
   "tools.circleTitle": {
     de: "Quintenzirkel",
@@ -2314,7 +2449,8 @@ registerColocatedStatic({
     sv: "Kvintcirkeln",
     da: "Kvintcirklen",
     no: "Kvintsirkel",
-    el: "Κύκλος των πεμπτών"
+    el: "Κύκλος των πεμπτών",
+    fi: "Kvinttiympyrä"
   },
   "tools.circleSub": {
     de: "Interaktives Klangrad, Akkorde, Vorzeichen & Modulation",
@@ -2331,7 +2467,8 @@ registerColocatedStatic({
     sv: "Interaktivt tonartshjul, ackord, förtecken och modulation",
     da: "Interaktivt toneartshjul, akkorder, fortegn og modulation",
     no: "Interaktivt toneartshjul, akkorder, fortegn og modulasjon",
-    el: "Διαδραστικός τροχός τονικοτήτων, συγχορδίες, οπλισμοί και μετατροπία"
+    el: "Διαδραστικός τροχός τονικοτήτων, συγχορδίες, οπλισμοί και μετατροπία",
+    fi: "Interaktiivinen sävellajiympyrä, soinnut, etumerkinnät ja modulaatio"
   },
   "tools.capoTitle": {
     de: "Kapodaster-Übersetzer",
@@ -2348,7 +2485,8 @@ registerColocatedStatic({
     sv: "Capoöversättare",
     da: "Capoberegner",
     no: "Kapo-oversetter",
-    el: "Μεταφραστής καποτάστου"
+    el: "Μεταφραστής καποτάστου",
+    fi: "Capomuunnin"
   },
   "tools.capoSub": {
     de: "Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen",
@@ -2365,7 +2503,8 @@ registerColocatedStatic({
     sv: "Räkna direkt om mellan klingande tonart, capoband och ackordgrepp",
     da: "Beregn klingende toneart, bånd og greb med capo",
     no: "Regn ut klingende toneart, kapobånd og grepformer direkte",
-    el: "Άμεση μετατροπή τονικότητας, καποτάστου και σχημάτων συγχορδιών"
+    el: "Άμεση μετατροπή τονικότητας, καποτάστου και σχημάτων συγχορδιών",
+    fi: "Muunna soiva sävellaji, capon nauha ja sointuotteet heti"
   },
   "tools.droneTitle": {
     de: "Bordun & Stimmton",
@@ -2382,7 +2521,8 @@ registerColocatedStatic({
     sv: "Bordun och stämton",
     da: "Bordun og stemmetone",
     no: "Bordun og stemmetone",
-    el: "Ισοκράτης και τόνος αναφοράς"
+    el: "Ισοκράτης και τόνος αναφοράς",
+    fi: "Borduna ja viritysääni"
   },
   "tools.droneSub": {
     de: "Dauerhafter Grundton, reine Quinte & Kammerton zum Üben",
@@ -2399,7 +2539,8 @@ registerColocatedStatic({
     sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
     da: "Vedvarende grundtone, ren kvint og kammertone til øvning",
     no: "Vedvarende grunntone, ren kvint og kammertone til øving",
-    el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση"
+    el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση",
+    fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi"
   },
   "tools.transposeTitle": {
     de: "Transponierende Instrumente",
@@ -2416,7 +2557,8 @@ registerColocatedStatic({
     sv: "Transponerande instrument",
     da: "Transponerende instrumenter",
     no: "Transponerende instrumenter",
-    el: "Μεταφερόμενα όργανα"
+    el: "Μεταφερόμενα όργανα",
+    fi: "Transponoivat soittimet"
   },
   "tools.transposeSub": {
     de: "Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente",
@@ -2433,7 +2575,8 @@ registerColocatedStatic({
     sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
     da: "Klingende og noteret toneart for B-, Es-, F-, A- og G-instrumenter",
     no: "Klingende og notert toneart for B-, Ess-, F-, A- og G-instrumenter",
-    el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ"
+    el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ",
+    fi: "Soiva ja kirjoitettu sävellaji B-, Es-, F-, A- ja G-vireisille soittimille"
   },
   "tools.pianoGuideTitle": {
     de: "Klaviatur",
@@ -2450,7 +2593,8 @@ registerColocatedStatic({
     sv: "Klaviatur",
     da: "Klaviatur",
     no: "Klaviatur",
-    el: "Πλήκτρα πιάνου"
+    el: "Πλήκτρα πιάνου",
+    fi: "Koskettimisto"
   },
   "tools.pianoGuideSub": {
     de: "Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche",
@@ -2467,7 +2611,8 @@ registerColocatedStatic({
     sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
     da: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøgning",
     no: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøk",
-    el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση"
+    el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση",
+    fi: "Pianosoinnut, käännökset, asteikot ja sointujen tunnistus"
   },
   "tools.groupPractice": {
     de: "Üben & Stimmen",
@@ -2484,7 +2629,8 @@ registerColocatedStatic({
     sv: "Öva och stämma",
     da: "Øvning og stemning",
     no: "Øving og stemming",
-    el: "Εξάσκηση και κούρδισμα"
+    el: "Εξάσκηση και κούρδισμα",
+    fi: "Harjoittelu ja viritys"
   },
   "tools.groupInstruments": {
     de: "Instrumente",
@@ -2501,7 +2647,8 @@ registerColocatedStatic({
     sv: "Instrument",
     da: "Instrumenter",
     no: "Instrumenter",
-    el: "Όργανα"
+    el: "Όργανα",
+    fi: "Soittimet"
   },
   "tools.groupTheory": {
     de: "Theorie & Umrechnen",
@@ -2518,7 +2665,8 @@ registerColocatedStatic({
     sv: "Teori och omräkning",
     da: "Teori og omregning",
     no: "Teori og omregning",
-    el: "Θεωρία και μετατροπείς"
+    el: "Θεωρία και μετατροπείς",
+    fi: "Teoria ja muunnokset"
   },
   "drone.statusReady": {
     de: "Bereit",
@@ -2535,7 +2683,8 @@ registerColocatedStatic({
     sv: "Redo",
     da: "Klar",
     no: "Klar",
-    el: "Έτοιμο"
+    el: "Έτοιμο",
+    fi: "Valmis"
   },
   "drone.statusPlaying": {
     de: "Klingt",
@@ -2552,7 +2701,8 @@ registerColocatedStatic({
     sv: "Klingar",
     da: "Klinger",
     no: "Klinger",
-    el: "Ηχεί"
+    el: "Ηχεί",
+    fi: "Soi"
   },
   "drone.startBtn": {
     de: "▶ Bordun starten",
@@ -2569,7 +2719,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Starta bordun",
     da: "▶ Start bordun",
     no: "▶ Start bordun",
-    el: "▶\u00a0Έναρξη ισοκράτη"
+    el: "▶\u00a0Έναρξη ισοκράτη",
+    fi: "▶\u00a0Käynnistä borduna"
   },
   "drone.stopBtn": {
     de: "■ Bordun stoppen",
@@ -2586,7 +2737,8 @@ registerColocatedStatic({
     sv: "■ Stoppa bordun",
     da: "■ Stop bordun",
     no: "■ Stopp bordun",
-    el: "■ Διακοπή ισοκράτη"
+    el: "■ Διακοπή ισοκράτη",
+    fi: "■ Pysäytä borduna"
   },
   "drone.voicingLabel": {
     de: "Schichtung",
@@ -2603,7 +2755,8 @@ registerColocatedStatic({
     sv: "Skiktning",
     da: "Voicing",
     no: "Voicing",
-    el: "Διάταξη"
+    el: "Διάταξη",
+    fi: "Kerrokset"
   },
   "drone.voicingRoot": {
     de: "Grundton",
@@ -2620,7 +2773,8 @@ registerColocatedStatic({
     sv: "Grundton",
     da: "Grundtone",
     no: "Grunntone",
-    el: "Θεμέλιος"
+    el: "Θεμέλιος",
+    fi: "Perussävel"
   },
   "drone.voicingFifth": {
     de: "Reine Quinte",
@@ -2637,7 +2791,8 @@ registerColocatedStatic({
     sv: "Ren kvint",
     da: "Ren kvint",
     no: "Ren kvint",
-    el: "Καθαρή πέμπτη"
+    el: "Καθαρή πέμπτη",
+    fi: "Puhdas kvintti"
   },
   "drone.voicingOctave": {
     de: "Oktave",
@@ -2654,7 +2809,8 @@ registerColocatedStatic({
     sv: "Oktav",
     da: "Oktav",
     no: "Oktav",
-    el: "Οκτάβα"
+    el: "Οκτάβα",
+    fi: "Oktaavi"
   },
   "drone.voicingFull": {
     de: "Voll",
@@ -2671,7 +2827,8 @@ registerColocatedStatic({
     sv: "Fyllig",
     da: "Fuld",
     no: "Full",
-    el: "Πλήρης"
+    el: "Πλήρης",
+    fi: "Täysi"
   },
   "drone.timbreLabel": {
     de: "Klangfarbe",
@@ -2688,7 +2845,8 @@ registerColocatedStatic({
     sv: "Klangfärg",
     da: "Klangfarve",
     no: "Klangfarge",
-    el: "Ηχόχρωμα"
+    el: "Ηχόχρωμα",
+    fi: "Äänenväri"
   },
   "drone.timbreStrings": {
     de: "Streicher",
@@ -2705,7 +2863,8 @@ registerColocatedStatic({
     sv: "Stråkar",
     da: "Strygere",
     no: "Strykere",
-    el: "Έγχορδα"
+    el: "Έγχορδα",
+    fi: "Jouset"
   },
   "drone.timbreTanpura": {
     de: "Tanpura",
@@ -2722,7 +2881,8 @@ registerColocatedStatic({
     sv: "Tanpura",
     da: "Tanpura",
     no: "Tanpura",
-    el: "Ταμπούρα Ινδίας"
+    el: "Ταμπούρα Ινδίας",
+    fi: "Tanpura"
   },
   "drone.timbreOrgan": {
     de: "Orgel",
@@ -2739,7 +2899,8 @@ registerColocatedStatic({
     sv: "Orgel",
     da: "Orgel",
     no: "Orgel",
-    el: "Όργανο"
+    el: "Όργανο",
+    fi: "Urut"
   },
   "drone.timbreSine": {
     de: "Sinus",
@@ -2756,7 +2917,8 @@ registerColocatedStatic({
     sv: "Sinus",
     da: "Sinus",
     no: "Sinus",
-    el: "Ημίτονο"
+    el: "Ημίτονο",
+    fi: "Siniaalto"
   },
   "drone.targetsTitle": {
     de: "Zieltöne darüber",
@@ -2773,7 +2935,8 @@ registerColocatedStatic({
     sv: "Måltoner ovanför",
     da: "Måltoner over",
     no: "Måltoner over",
-    el: "Νότες-στόχοι από πάνω"
+    el: "Νότες-στόχοι από πάνω",
+    fi: "Kohdesävelet bordunan päällä"
   },
   "drone.targetsSub": {
     de: "Tippe ein Intervall an, hör es über dem Bordun und sing oder spiel es nach.",
@@ -2790,7 +2953,8 @@ registerColocatedStatic({
     sv: "Tryck på ett intervall, hör det över bordunen och sjung eller spela det sedan själv.",
     da: "Tryk på et interval, hør det over bordunen, og syng eller spil det efter.",
     no: "Trykk på et intervall, hør det over bordunen, og syng eller spill det etter.",
-    el: "Πάτησε ένα διάστημα, άκουσέ το πάνω από τον ισοκράτη και μετά τραγούδησέ το ή παίξ’ το."
+    el: "Πάτησε ένα διάστημα, άκουσέ το πάνω από τον ισοκράτη και μετά τραγούδησέ το ή παίξ’ το.",
+    fi: "Napauta intervallia, kuuntele se bordunan päällä ja laula tai soita se sitten itse."
   },
   "drone.volumeLabel": {
     de: "Lautstärke",
@@ -2807,7 +2971,8 @@ registerColocatedStatic({
     sv: "Volym",
     da: "Lydstyrke",
     no: "Volum",
-    el: "Ένταση"
+    el: "Ένταση",
+    fi: "Voimakkuus"
   },
   "drone.a4Label": {
     de: "Kammerton",
@@ -2824,7 +2989,8 @@ registerColocatedStatic({
     sv: "Kammarton",
     da: "Kammertone",
     no: "Kammertone",
-    el: "Τόνος αναφοράς"
+    el: "Τόνος αναφοράς",
+    fi: "Viritystaajuus"
   },
   "drone.a4DownAria": {
     de: "Kammerton −1 Hz",
@@ -2841,7 +3007,8 @@ registerColocatedStatic({
     sv: "Kammarton −1\u00a0Hz",
     da: "Kammertone −1 Hz",
     no: "Kammertone −1 Hz",
-    el: "Τόνος αναφοράς −1\u00a0Hz"
+    el: "Τόνος αναφοράς −1\u00a0Hz",
+    fi: "Viritystaajuus −1\u00a0Hz"
   },
   "drone.a4UpAria": {
     de: "Kammerton +1 Hz",
@@ -2858,7 +3025,8 @@ registerColocatedStatic({
     sv: "Kammarton +1\u00a0Hz",
     da: "Kammertone +1 Hz",
     no: "Kammertone +1 Hz",
-    el: "Τόνος αναφοράς +1\u00a0Hz"
+    el: "Τόνος αναφοράς +1\u00a0Hz",
+    fi: "Viritystaajuus +1\u00a0Hz"
   },
   "drone.a4Hint": {
     de: "Der Kammerton gilt auch für den Tuner.",
@@ -2875,7 +3043,8 @@ registerColocatedStatic({
     sv: "Kammartonen gäller även för stämapparaten.",
     da: "Kammertonen gælder også for tuneren.",
     no: "Kammertonen gjelder også for stemmeapparatet.",
-    el: "Ο τόνος αναφοράς ισχύει και για το κουρδιστήρι."
+    el: "Ο τόνος αναφοράς ισχύει και για το κουρδιστήρι.",
+    fi: "Viritystaajuus koskee myös viritysmittaria."
   },
   "drone.jumpIntonation": {
     de: "Intonation →",
@@ -2892,7 +3061,8 @@ registerColocatedStatic({
     sv: "Intonation\u00a0→",
     da: "Intonation →",
     no: "Intonasjon →",
-    el: "Τονική ακρίβεια\u00a0→"
+    el: "Τονική ακρίβεια\u00a0→",
+    fi: "Intonaatio\u00a0→"
   },
   "pg.tabsAria": {
     de: "Klaviatur-Bereiche",
@@ -2909,7 +3079,8 @@ registerColocatedStatic({
     sv: "Pianots delar",
     da: "Klaviatur-områder",
     no: "Klaviatur-områder",
-    el: "Ενότητες πλήκτρων"
+    el: "Ενότητες πλήκτρων",
+    fi: "Koskettimiston osiot"
   },
   "pg.hintPlay": {
     de: "Tippe Tasten zum Anhören.",
@@ -2926,7 +3097,8 @@ registerColocatedStatic({
     sv: "Tryck på tangenter för att lyssna.",
     da: "Tryk på tangenter for at lytte.",
     no: "Trykk på tangenter for å lytte.",
-    el: "Πάτησε πλήκτρα για να τα ακούσεις."
+    el: "Πάτησε πλήκτρα για να τα ακούσεις.",
+    fi: "Napauta koskettimia kuunnellaksesi."
   },
   "pg.hintReverse": {
     de: "Tippe Tasten an – nochmal tippen nimmt sie weg.",
@@ -2943,7 +3115,8 @@ registerColocatedStatic({
     sv: "Tryck på tangenter för att lägga till dem, tryck igen för att ta bort.",
     da: "Tryk på tangenter – tryk igen for at fjerne dem.",
     no: "Trykk på tangenter – trykk igjen for å fjerne dem.",
-    el: "Πάτησε πλήκτρα για να τα προσθέσεις, πάτησε ξανά για να τα αφαιρέσεις."
+    el: "Πάτησε πλήκτρα για να τα προσθέσεις, πάτησε ξανά για να τα αφαιρέσεις.",
+    fi: "Lisää sävel napauttamalla kosketinta – poista se napauttamalla uudelleen."
   },
   "pg.emptyTitle": {
     de: "Tippe Tasten an",
@@ -2960,7 +3133,8 @@ registerColocatedStatic({
     sv: "Tryck på tangenter",
     da: "Tryk på tangenter",
     no: "Trykk på tangenter",
-    el: "Πάτησε πλήκτρα για αναγνώριση"
+    el: "Πάτησε πλήκτρα για αναγνώριση",
+    fi: "Napauta koskettimia"
   },
   "pg.emptySub": {
     de: "Wähle Töne auf der Klaviatur – hier erscheint live der erkannte Akkord.",
@@ -2977,7 +3151,8 @@ registerColocatedStatic({
     sv: "Välj toner på klaviaturen – det igenkända ackordet visas här direkt.",
     da: "Vælg toner på klaviaturet – her vises den genkendte akkord direkte.",
     no: "Velg toner på klaviaturet – her vises den gjenkjente akkorden direkte.",
-    el: "Διάλεξε νότες στα πλήκτρα. Η συγχορδία που αναγνωρίζεται εμφανίζεται εδώ αμέσως."
+    el: "Διάλεξε νότες στα πλήκτρα. Η συγχορδία που αναγνωρίζεται εμφανίζεται εδώ αμέσως.",
+    fi: "Valitse säveliä koskettimistolta – tunnistettu sointu näkyy tässä heti."
   },
   "pg.reverseCardTitle": {
     de: "Eigene Akkorde entschlüsseln",
@@ -2994,7 +3169,8 @@ registerColocatedStatic({
     sv: "Tolka egna ackord",
     da: "Tolk egne akkorder",
     no: "Tolk egne akkorder",
-    el: "Αποκωδικοποίησε δικές σου συγχορδίες"
+    el: "Αποκωδικοποίησε δικές σου συγχορδίες",
+    fi: "Tunnista omia sointuja"
   },
   "pg.reverseCardSub": {
     de: "Greife bis zu 7 Töne auf der Klaviatur – Akkord, Umkehrung und Basston erscheinen oben live. Nochmal tippen nimmt einen Ton weg.",
@@ -3011,7 +3187,8 @@ registerColocatedStatic({
     sv: "Spela upp till 7 toner på klaviaturen – ackord, omvändning och baston visas direkt ovanför. Tryck igen för att ta bort en ton.",
     da: "Tag indtil 7 toner på klaviaturet – akkord, omvending og bastone vises direkte øverst. Tryk igen for at fjerne en tone.",
     no: "Ta inntil 7 toner på klaviaturet – akkord, omvending og basstone vises direkte øverst. Trykk igjen for å fjerne en tone.",
-    el: "Παίξε έως 7 νότες στα πλήκτρα. Συγχορδία, αναστροφή και νότα μπάσου εμφανίζονται αμέσως από πάνω. Πάτησε ξανά για να αφαιρέσεις μια νότα."
+    el: "Παίξε έως 7 νότες στα πλήκτρα. Συγχορδία, αναστροφή και νότα μπάσου εμφανίζονται αμέσως από πάνω. Πάτησε ξανά για να αφαιρέσεις μια νότα.",
+    fi: "Soita koskettimistolla enintään 7 säveltä – sointu, käännös ja bassosävel näkyvät yläpuolella heti. Poista sävel napauttamalla sitä uudelleen."
   },
   "pg.openAsChord": {
     de: "Im Akkord-Reiter öffnen:",
@@ -3028,7 +3205,8 @@ registerColocatedStatic({
     sv: "Öppna i ackordfliken:",
     da: "Åbn i Akkord-fanen:",
     no: "Åpne i Akkord-fanen:",
-    el: "Άνοιγμα στην καρτέλα συγχορδιών:"
+    el: "Άνοιγμα στην καρτέλα συγχορδιών:",
+    fi: "Avaa Sointu-välilehdellä:"
   },
   "pg.rightHand": {
     de: "Rechte Hand",
@@ -3045,7 +3223,8 @@ registerColocatedStatic({
     sv: "Höger hand",
     da: "Højre hånd",
     no: "Høyre hånd",
-    el: "Δεξί χέρι"
+    el: "Δεξί χέρι",
+    fi: "Oikea käsi"
   },
   "tools.nashvilleTitle": {
     de: "Nashville-Zahlensystem",
@@ -3062,7 +3241,8 @@ registerColocatedStatic({
     sv: "Nashvillesystemet",
     da: "Nashville-talsystemet",
     no: "Nashville-tallsystemet",
-    el: "Nashville Number System"
+    el: "Nashville Number System",
+    fi: "Nashvillen numerojärjestelmä"
   },
   "tools.nashvilleSub": {
     de: "Tonarten-Diagramm & 12-Tonarten-Matrix",
@@ -3079,7 +3259,8 @@ registerColocatedStatic({
     sv: "Tonartsdiagram och matris med 12 tonarter",
     da: "Toneartsdiagram og 12-toneartsmatrise",
     no: "Toneartsdiagram og 12-toneartsmatrise",
-    el: "Διάγραμμα τονικότητας και πίνακας 12 τονικοτήτων"
+    el: "Διάγραμμα τονικότητας και πίνακας 12 τονικοτήτων",
+    fi: "Sävellajikaavio ja 12 sävellajin taulukko"
   },
   "tools.soonBadge": {
     de: "Bald",
@@ -3096,7 +3277,8 @@ registerColocatedStatic({
     sv: "Snart",
     da: "Snart",
     no: "Snart",
-    el: "Σύντομα"
+    el: "Σύντομα",
+    fi: "Tulossa"
   },
   "tools.previewBadge": {
     de: "Bald verfügbar",
@@ -3113,7 +3295,8 @@ registerColocatedStatic({
     sv: "Kommer snart",
     da: "Kommer snart",
     no: "Kommer snart",
-    el: "Διαθέσιμο σύντομα"
+    el: "Διαθέσιμο σύντομα",
+    fi: "Tulossa pian"
   },
   "tools.tunerPageTitle": {
     de: "Chromatischer Tuner",
@@ -3130,7 +3313,8 @@ registerColocatedStatic({
     sv: "Kromatisk stämapparat",
     da: "Kromatisk tuner",
     no: "Kromatisk stemmeapparat",
-    el: "Χρωματικό κουρδιστήρι"
+    el: "Χρωματικό κουρδιστήρι",
+    fi: "Kromaattinen viritysmittari"
   },
   "tools.tunerPageDesc": {
     de: "Live-Tonhöhenerkennung und Kammerton-Referenz direkt über das Mikrofon deines Geräts.",
@@ -3147,7 +3331,8 @@ registerColocatedStatic({
     sv: "Direkt tonhöjdsavkänning och stämton via enhetens mikrofon.",
     da: "Realtids tonehøjdegenkending og kammertone-reference direkte via mikrofonen på din enhed.",
     no: "Sanntids tonehøydegjenkjenning og kammertone-referanse direkte via mikrofonen på enheten din.",
-    el: "Ζωντανή αναγνώριση ύψους και αναφορά κουρδίσματος απευθείας από το μικρόφωνο της συσκευής."
+    el: "Ζωντανή αναγνώριση ύψους και αναφορά κουρδίσματος απευθείας από το μικρόφωνο της συσκευής.",
+    fi: "Sävelkorkeuden tunnistus reaaliajassa ja viritysääni suoraan laitteesi mikrofonin avulla."
   },
   "tuner.modeAuto": {
     de: "Automatisch",
@@ -3164,7 +3349,8 @@ registerColocatedStatic({
     sv: "Automatiskt",
     da: "Automatisk",
     no: "Automatisk",
-    el: "Αυτόματα"
+    el: "Αυτόματα",
+    fi: "Automaattinen"
   },
   "tuner.modeSingle": {
     de: "Einzelton",
@@ -3181,7 +3367,8 @@ registerColocatedStatic({
     sv: "Enskild ton",
     da: "Enkelttone",
     no: "Enkelttone",
-    el: "Μεμονωμένη νότα"
+    el: "Μεμονωμένη νότα",
+    fi: "Yksittäinen sävel"
   },
   "tuner.modeAria": {
     de: "Erkennung",
@@ -3198,7 +3385,8 @@ registerColocatedStatic({
     sv: "Avkänning",
     da: "Genkending",
     no: "Gjenkjenning",
-    el: "Αναγνώριση"
+    el: "Αναγνώριση",
+    fi: "Tunnistus"
   },
   "tuner.referenceBtn": {
     de: "Referenzton",
@@ -3215,7 +3403,8 @@ registerColocatedStatic({
     sv: "Referenston",
     da: "Referencetone",
     no: "Referansetone",
-    el: "Νότα αναφοράς"
+    el: "Νότα αναφοράς",
+    fi: "Viritysääni"
   },
   "tuner.a4Label": {
     de: "Kammerton",
@@ -3232,7 +3421,8 @@ registerColocatedStatic({
     sv: "Kammarton",
     da: "Kammertone",
     no: "Kammertone",
-    el: "Τόνος αναφοράς"
+    el: "Τόνος αναφοράς",
+    fi: "Viritystaajuus"
   },
   "tuner.a4DownAria": {
     de: "Kammerton tiefer",
@@ -3249,7 +3439,8 @@ registerColocatedStatic({
     sv: "Lägre kammarton",
     da: "Sænk kammertonen",
     no: "Senk kammertonen",
-    el: "Χαμήλωμα τόνου αναφοράς"
+    el: "Χαμήλωμα τόνου αναφοράς",
+    fi: "Laske viritystaajuutta"
   },
   "tuner.a4UpAria": {
     de: "Kammerton höher",
@@ -3266,7 +3457,8 @@ registerColocatedStatic({
     sv: "Högre kammarton",
     da: "Hev kammertonen",
     no: "Hev kammertonen",
-    el: "Ανέβασμα τόνου αναφοράς"
+    el: "Ανέβασμα τόνου αναφοράς",
+    fi: "Nosta viritystaajuutta"
   },
   "tuner.noteDownAria": {
     de: "Halbton tiefer",
@@ -3283,7 +3475,8 @@ registerColocatedStatic({
     sv: "Halvton ner",
     da: "Halvtone ned",
     no: "Halvtone ned",
-    el: "Ένα ημιτόνιο κάτω"
+    el: "Ένα ημιτόνιο κάτω",
+    fi: "Puolisävelaskel alas"
   },
   "tuner.noteUpAria": {
     de: "Halbton höher",
@@ -3300,7 +3493,8 @@ registerColocatedStatic({
     sv: "Halvton upp",
     da: "Halvtone op",
     no: "Halvtone opp",
-    el: "Ένα ημιτόνιο πάνω"
+    el: "Ένα ημιτόνιο πάνω",
+    fi: "Puolisävelaskel ylös"
   },
   "tuner.spectrumAria": {
     de: "Live-Frequenzspektrum",
@@ -3317,7 +3511,8 @@ registerColocatedStatic({
     sv: "Frekvensspektrum i realtid",
     da: "Realtids frekvensspektrum",
     no: "Sanntids frekvensspektrum",
-    el: "Ζωντανό φάσμα συχνοτήτων"
+    el: "Ζωντανό φάσμα συχνοτήτων",
+    fi: "Taajuusspektri reaaliajassa"
   },
   "tuner.viewModeAria": {
     de: "Anzeige",
@@ -3334,7 +3529,8 @@ registerColocatedStatic({
     sv: "Visning",
     da: "Visning",
     no: "Visning",
-    el: "Ένδειξη"
+    el: "Ένδειξη",
+    fi: "Näyttö"
   },
   "tuner.viewGauge": {
     de: "Zeiger",
@@ -3351,7 +3547,8 @@ registerColocatedStatic({
     sv: "Visare",
     da: "Viser",
     no: "Viser",
-    el: "Βελόνα"
+    el: "Βελόνα",
+    fi: "Osoitin"
   },
   "tuner.viewStrobe": {
     de: "Strobe",
@@ -3368,7 +3565,8 @@ registerColocatedStatic({
     sv: "Strob",
     da: "Strobe",
     no: "Strobe",
-    el: "Στροβοσκόπιο"
+    el: "Στροβοσκόπιο",
+    fi: "Strobo"
   },
   "tuner.strobeAria": {
     de: "Strobe-Anzeige",
@@ -3385,7 +3583,8 @@ registerColocatedStatic({
     sv: "Strobvisning",
     da: "Strobe-visning",
     no: "Strobe-visning",
-    el: "Στροβοσκοπική ένδειξη"
+    el: "Στροβοσκοπική ένδειξη",
+    fi: "Strobonäyttö"
   },
   "tools.freeplayPageTitle": {
     de: "Freies Spiel",
@@ -3402,7 +3601,8 @@ registerColocatedStatic({
     sv: "Fritt spel",
     da: "Frit spil",
     no: "Fritt spill",
-    el: "Ελεύθερο παίξιμο"
+    el: "Ελεύθερο παίξιμο",
+    fi: "Vapaa soitto"
   },
   "tools.freeplayPageDesc": {
     de: "Freie Klaviatur und Akkord-Flächen zum Ausprobieren, Improvisieren und Nachspielen mit deinen Mixer-Instrumenten.",
@@ -3419,7 +3619,8 @@ registerColocatedStatic({
     sv: "Fri klaviatur och ackordplattor för att improvisera, utforska klanger och spela till dina mixerinstrument.",
     da: "Prøv klaviaturet og akkordfelterne. Improvisér eller spil efter gehør med instrumenterne fra mixeren.",
     no: "Fritt klaviatur og akkordflater for å prøve ut, improvisere og spille etter med mikserinstrumentene dine.",
-    el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών για δοκιμές, αυτοσχεδιασμό και παίξιμο με τα όργανα του μίκτη σου."
+    el: "Ελεύθερα πλήκτρα και επιφάνειες συγχορδιών για δοκιμές, αυτοσχεδιασμό και παίξιμο με τα όργανα του μίκτη σου.",
+    fi: "Vapaa koskettimisto ja sointupadit improvisointiin, sointien tutkimiseen ja yhteissoittoon mikserisi soittimilla."
   },
   "tools.backBtn": {
     de: "← Zurück zu Werkzeuge",
@@ -3436,7 +3637,8 @@ registerColocatedStatic({
     sv: "←\u00a0Tillbaka till Verktyg",
     da: "← Tilbage til Værktøjer",
     no: "← Tilbake til Verktøy",
-    el: "←\u00a0Πίσω στα εργαλεία"
+    el: "←\u00a0Πίσω στα εργαλεία",
+    fi: "←\u00a0Takaisin työkaluihin"
   },
   "freeplay.playChord": {
     de: "▶ Akkord",
@@ -3453,7 +3655,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Ackord",
     da: "▶ Akkord",
     no: "▶ Akkord",
-    el: "▶\u00a0Συγχορδία"
+    el: "▶\u00a0Συγχορδία",
+    fi: "▶\u00a0Sointu"
   },
   "freeplay.playArp": {
     de: "↗ Arpeggio",
@@ -3470,7 +3673,8 @@ registerColocatedStatic({
     sv: "↗ Arpeggio",
     da: "↗ Arpeggio",
     no: "↗ Arpeggio",
-    el: "↗ Αρπισμός"
+    el: "↗ Αρπισμός",
+    fi: "↗ Arpeggio"
   },
   "freeplay.clear": {
     de: "✕ Leeren",
@@ -3487,7 +3691,8 @@ registerColocatedStatic({
     sv: "✕ Rensa",
     da: "✕ Tøm",
     no: "✕ Tøm",
-    el: "✕ Καθαρισμός"
+    el: "✕ Καθαρισμός",
+    fi: "✕ Tyhjennä"
   },
   "freeplay.modeAria": {
     de: "Spielmodus",
@@ -3504,7 +3709,8 @@ registerColocatedStatic({
     sv: "Spelläge",
     da: "Spillemodus",
     no: "Spillemodus",
-    el: "Τρόπος παιξίματος"
+    el: "Τρόπος παιξίματος",
+    fi: "Soittotapa"
   },
   "freeplay.modeLive": {
     de: "Frei",
@@ -3521,7 +3727,8 @@ registerColocatedStatic({
     sv: "Fritt",
     da: "Fri",
     no: "Fri",
-    el: "Ελεύθερα"
+    el: "Ελεύθερα",
+    fi: "Vapaa"
   },
   "freeplay.modeHold": {
     de: "Akkord bauen",
@@ -3538,7 +3745,8 @@ registerColocatedStatic({
     sv: "Bygg ackord",
     da: "Byg akkord",
     no: "Bygg akkord",
-    el: "Χτίσε συγχορδία"
+    el: "Χτίσε συγχορδία",
+    fi: "Rakenna sointu"
   },
   "freeplay.octDownAria": {
     de: "Oktave tiefer",
@@ -3555,7 +3763,8 @@ registerColocatedStatic({
     sv: "En oktav ner",
     da: "Oktav lavere",
     no: "Oktav lavere",
-    el: "Μία οκτάβα κάτω"
+    el: "Μία οκτάβα κάτω",
+    fi: "Oktaavi alas"
   },
   "freeplay.octUpAria": {
     de: "Oktave höher",
@@ -3572,7 +3781,8 @@ registerColocatedStatic({
     sv: "En oktav upp",
     da: "Oktav højere",
     no: "Oktav høyere",
-    el: "Μία οκτάβα πάνω"
+    el: "Μία οκτάβα πάνω",
+    fi: "Oktaavi ylös"
   },
   "freeplay.labelsBtn": {
     de: "Noten",
@@ -3589,7 +3799,8 @@ registerColocatedStatic({
     sv: "Noter",
     da: "Noder",
     no: "Noter",
-    el: "Νότες"
+    el: "Νότες",
+    fi: "Nuotit"
   },
   "freeplay.instrumentsTitle": {
     de: "6 Mixer-Instrumente",
@@ -3606,7 +3817,8 @@ registerColocatedStatic({
     sv: "6 mixerinstrument",
     da: "6 mixer-instrumenter",
     no: "6 mikser-instrumenter",
-    el: "6 όργανα μίκτη"
+    el: "6 όργανα μίκτη",
+    fi: "Mikserin 6 soitinta"
   },
   "freeplay.instrumentsSub": {
     de: "Tippe zum Zuschalten oder Mischen – dein Klang gilt live",
@@ -3623,7 +3835,8 @@ registerColocatedStatic({
     sv: "Tryck för att lägga till eller byta – hörs direkt",
     da: "Tryk for at slå til eller blande – lyden gælder med det samme",
     no: "Trykk for å slå på eller blande – lyden gjelder med én gang",
-    el: "Πάτησε για συνδυασμό ή αλλαγή, ακούγεται αμέσως"
+    el: "Πάτησε για συνδυασμό ή αλλαγή, ακούγεται αμέσως",
+    fi: "Lisää kerros tai vaihda napauttamalla – kuuluu heti"
   },
   "freeplay.openMixerBtn": {
     de: "Regler & Hall",
@@ -3640,7 +3853,8 @@ registerColocatedStatic({
     sv: "Reglage och reverb",
     da: "Greb og klang",
     no: "Spaker og klang",
-    el: "Ρυθμιστικά και αντήχηση"
+    el: "Ρυθμιστικά και αντήχηση",
+    fi: "Säätimet ja kaiku"
   },
   "freeplay.presetSolo": {
     de: "Solo Klavier",
@@ -3657,7 +3871,8 @@ registerColocatedStatic({
     sv: "Solopiano",
     da: "Solo piano",
     no: "Solo piano",
-    el: "Σόλο πιάνο"
+    el: "Σόλο πιάνο",
+    fi: "Soolopiano"
   },
   "freeplay.presetDuo": {
     de: "Duo",
@@ -3674,7 +3889,8 @@ registerColocatedStatic({
     sv: "Duo",
     da: "Duo",
     no: "Duo",
-    el: "Ντουέτο"
+    el: "Ντουέτο",
+    fi: "Duo"
   },
   "freeplay.presetEnsemble": {
     de: "Ensemble",
@@ -3691,7 +3907,8 @@ registerColocatedStatic({
     sv: "Ensemble",
     da: "Ensemble",
     no: "Ensemble",
-    el: "Σύνολο"
+    el: "Σύνολο",
+    fi: "Yhtye"
   },
   "freeplay.presetOrchestra": {
     de: "Orchester",
@@ -3708,7 +3925,8 @@ registerColocatedStatic({
     sv: "Orkester",
     da: "Orkester",
     no: "Orkester",
-    el: "Ορχήστρα"
+    el: "Ορχήστρα",
+    fi: "Orkesteri"
   },
   "freeplay.padsTitle": {
     de: "Akkord-Flächen & Impulse",
@@ -3725,7 +3943,8 @@ registerColocatedStatic({
     sv: "Ackordplattor och idéer",
     da: "Akkordflader og impulser",
     no: "Akkordflater og impulser",
-    el: "Επιφάνειες συγχορδιών και ιδέες"
+    el: "Επιφάνειες συγχορδιών και ιδέες",
+    fi: "Sointupadit ja ideat"
   },
   "freeplay.padsSub": {
     de: "Tippe einen Akkord an und verändere einzelne Tasten oben",
@@ -3742,7 +3961,8 @@ registerColocatedStatic({
     sv: "Tryck på ett ackord och ändra sedan enskilda tangenter ovanför",
     da: "Tryk på en akkord og skift enkelttangenter over",
     no: "Trykk på en akkord og endre enkelttangenter over",
-    el: "Πάτησε μια συγχορδία και μετά άλλαξε μεμονωμένα πλήκτρα από πάνω"
+    el: "Πάτησε μια συγχορδία και μετά άλλαξε μεμονωμένα πλήκτρα από πάνω",
+    fi: "Napauta sointua ja muokkaa sitten yksittäisiä koskettimia yläpuolella"
   },
   "freeplay.bridgeLabel": {
     de: "Direkt weiterüben:",
@@ -3759,7 +3979,8 @@ registerColocatedStatic({
     sv: "Öva vidare direkt:",
     da: "Øv videre med det samme:",
     no: "Øv videre med én gang:",
-    el: "Συνέχισε με εξάσκηση:"
+    el: "Συνέχισε με εξάσκηση:",
+    fi: "Jatka suoraan harjoittelua:"
   },
   "freeplay.jumpChords": {
     de: "Akkorde →",
@@ -3776,7 +3997,8 @@ registerColocatedStatic({
     sv: "Ackord\u00a0→",
     da: "Akkorder →",
     no: "Akkorder →",
-    el: "Συγχορδίες\u00a0→"
+    el: "Συγχορδίες\u00a0→",
+    fi: "Soinnut\u00a0→"
   },
   "freeplay.jumpIntervals": {
     de: "Intervalle →",
@@ -3793,7 +4015,8 @@ registerColocatedStatic({
     sv: "Intervall\u00a0→",
     da: "Intervaller →",
     no: "Intervaller →",
-    el: "Διαστήματα\u00a0→"
+    el: "Διαστήματα\u00a0→",
+    fi: "Intervallit\u00a0→"
   },
   "freeplay.jumpCadences": {
     de: "Kadenzen →",
@@ -3810,7 +4033,8 @@ registerColocatedStatic({
     sv: "Kadenser\u00a0→",
     da: "Kadencer →",
     no: "Kadenser →",
-    el: "Πτώσεις\u00a0→"
+    el: "Πτώσεις\u00a0→",
+    fi: "Kadenssit\u00a0→"
   },
   "fb.tabsAria": {
     de: "Griffbrett-Bereiche",
@@ -3827,7 +4051,8 @@ registerColocatedStatic({
     sv: "Greppbrädans delar",
     da: "Gribebræt-områder",
     no: "Gripebrett-områder",
-    el: "Ενότητες ταστιέρας"
+    el: "Ενότητες ταστιέρας",
+    fi: "Otelaudan osiot"
   },
   "fb.tabChords": {
     de: "Akkorde",
@@ -3844,7 +4069,8 @@ registerColocatedStatic({
     sv: "Ackord",
     da: "Akkorder",
     no: "Akkorder",
-    el: "Συγχορδίες"
+    el: "Συγχορδίες",
+    fi: "Soinnut"
   },
   "fb.tabReverse": {
     de: "Akkord finden",
@@ -3861,7 +4087,8 @@ registerColocatedStatic({
     sv: "Hitta ackord",
     da: "Find akkord",
     no: "Finn akkord",
-    el: "Εύρεση συγχορδίας"
+    el: "Εύρεση συγχορδίας",
+    fi: "Etsi sointu"
   },
   "fb.tabScales": {
     de: "Tonleitern",
@@ -3878,7 +4105,8 @@ registerColocatedStatic({
     sv: "Skalor",
     da: "Skalaer",
     no: "Skalaer",
-    el: "Κλίμακες"
+    el: "Κλίμακες",
+    fi: "Asteikot"
   },
   "fb.modifiedBadge": {
     de: "Bearbeitet",
@@ -3895,7 +4123,8 @@ registerColocatedStatic({
     sv: "Ändrat",
     da: "Ændret",
     no: "Endret",
-    el: "Τροποποιημένη"
+    el: "Τροποποιημένη",
+    fi: "Muokattu"
   },
   "fb.strumBtn": {
     de: "▶ Anschlagen",
@@ -3912,7 +4141,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Slå an",
     da: "▶ Slå an",
     no: "▶ Slå an",
-    el: "▶\u00a0Χτύπημα"
+    el: "▶\u00a0Χτύπημα",
+    fi: "▶\u00a0Komppaa"
   },
   "fb.pluckBtn": {
     de: "↗ Zupfen",
@@ -3929,7 +4159,8 @@ registerColocatedStatic({
     sv: "↗ Knäpp",
     da: "↗ Pluk",
     no: "↗ Plukk",
-    el: "↗ Τσίμπημα"
+    el: "↗ Τσίμπημα",
+    fi: "↗ Näppäile"
   },
   "fb.asTabBtn": {
     de: "Als Tab",
@@ -3946,7 +4177,8 @@ registerColocatedStatic({
     sv: "Som tabb",
     da: "Som tab",
     no: "Som tab",
-    el: "Ως ταμπλατούρα"
+    el: "Ως ταμπλατούρα",
+    fi: "Tabulatuurina"
   },
   "fb.prevPosAria": {
     de: "Vorherige Lage",
@@ -3963,7 +4195,8 @@ registerColocatedStatic({
     sv: "Föregående läge",
     da: "Forrige position",
     no: "Forrige posisjon",
-    el: "Προηγούμενη θέση"
+    el: "Προηγούμενη θέση",
+    fi: "Edellinen asema"
   },
   "fb.nextPosAria": {
     de: "Nächste Lage",
@@ -3980,7 +4213,8 @@ registerColocatedStatic({
     sv: "Nästa läge",
     da: "Næste position",
     no: "Neste posisjon",
-    el: "Επόμενη θέση"
+    el: "Επόμενη θέση",
+    fi: "Seuraava asema"
   },
   "fb.openAllBtn": {
     de: "◯ Alle offen",
@@ -3997,7 +4231,8 @@ registerColocatedStatic({
     sv: "◯ Alla lösa",
     da: "◯ Alle løse",
     no: "◯ Alle åpne",
-    el: "◯ Όλες ανοιχτές"
+    el: "◯ Όλες ανοιχτές",
+    fi: "◯ Kaikki vapaina"
   },
   "fb.clearAllBtn": {
     de: "✕ Leeren",
@@ -4014,7 +4249,8 @@ registerColocatedStatic({
     sv: "✕ Rensa",
     da: "✕ Tøm",
     no: "✕ Tøm",
-    el: "✕ Καθαρισμός"
+    el: "✕ Καθαρισμός",
+    fi: "✕ Tyhjennä"
   },
   "fb.showPositionsBtn": {
     de: "→ Alle Lagen",
@@ -4031,7 +4267,8 @@ registerColocatedStatic({
     sv: "→\u00a0Alla lägen",
     da: "→ Alle positioner",
     no: "→ Alle posisjoner",
-    el: "→\u00a0Όλες οι θέσεις"
+    el: "→\u00a0Όλες οι θέσεις",
+    fi: "→\u00a0Kaikki asemat"
   },
   "fb.labelModeAria": {
     de: "Beschriftung",
@@ -4048,7 +4285,8 @@ registerColocatedStatic({
     sv: "Etiketter",
     da: "Markering",
     no: "Merking",
-    el: "Ετικέτες"
+    el: "Ετικέτες",
+    fi: "Merkinnät"
   },
   "fb.lblNotes": {
     de: "Noten",
@@ -4065,7 +4303,8 @@ registerColocatedStatic({
     sv: "Noter",
     da: "Noder",
     no: "Noter",
-    el: "Νότες"
+    el: "Νότες",
+    fi: "Nuotit"
   },
   "fb.lblIntervals": {
     de: "Stufen",
@@ -4082,7 +4321,8 @@ registerColocatedStatic({
     sv: "Steg",
     da: "Trin",
     no: "Trinn",
-    el: "Βαθμίδες"
+    el: "Βαθμίδες",
+    fi: "Asteet"
   },
   "fb.lblFingers": {
     de: "Finger",
@@ -4099,7 +4339,8 @@ registerColocatedStatic({
     sv: "Fingrar",
     da: "Fingre",
     no: "Fingre",
-    el: "Δάχτυλα"
+    el: "Δάχτυλα",
+    fi: "Sormet"
   },
   "fb.rootLabel": {
     de: "Grundton",
@@ -4116,7 +4357,8 @@ registerColocatedStatic({
     sv: "Grundton",
     da: "Grundtone",
     no: "Grunntone",
-    el: "Θεμέλιος"
+    el: "Θεμέλιος",
+    fi: "Perussävel"
   },
   "fb.tuningLabel": {
     de: "Stimmung",
@@ -4133,7 +4375,8 @@ registerColocatedStatic({
     sv: "Stämning",
     da: "Stemning",
     no: "Stemming",
-    el: "Κούρδισμα"
+    el: "Κούρδισμα",
+    fi: "Viritys"
   },
   "fb.qualityLabel": {
     de: "Akkordtyp / Qualität",
@@ -4150,7 +4393,8 @@ registerColocatedStatic({
     sv: "Ackordtyp / kvalitet",
     da: "Akkordtype / kvalitet",
     no: "Akkordtype / kvalitet",
-    el: "Είδος συγχορδίας"
+    el: "Είδος συγχορδίας",
+    fi: "Sointutyyppi / laatu"
   },
   "fb.bassLabel": {
     de: "Basston (Umkehrung / Slash-Akkord)",
@@ -4167,7 +4411,8 @@ registerColocatedStatic({
     sv: "Baston (omvändning / slashackord)",
     da: "Bastone (omvending / slash-akkord)",
     no: "Basstone (omvending / slash-akkord)",
-    el: "Νότα μπάσου (αναστροφή / slash chord)"
+    el: "Νότα μπάσου (αναστροφή / slash chord)",
+    fi: "Bassosävel (käännös / kauttaviivasointu)"
   },
   "fb.reverseCardTitle": {
     de: "Eigene Griffe entschlüsseln",
@@ -4184,7 +4429,8 @@ registerColocatedStatic({
     sv: "Tolka egna grepp",
     da: "Tolk egne greb",
     no: "Tolk egne grep",
-    el: "Αποκωδικοποίησε δικές σου δακτυλοθεσίες"
+    el: "Αποκωδικοποίησε δικές σου δακτυλοθεσίες",
+    fi: "Tunnista omia otteita"
   },
   "fb.reverseCardSub": {
     de: "Tippe Bünde auf dem Griffbrett an – links am Sattel wechselst du zwischen Leersaite (◯) und gedämpft (✕).",
@@ -4201,7 +4447,8 @@ registerColocatedStatic({
     sv: "Tryck på banden på halsen. Vid sadeln till vänster växlar du strängar mellan lös\u00a0(◯) och dämpad\u00a0(✕).",
     da: "Tryk på bånd på gribebrættet – til venstre ved sadlen skifter du mellem løs streng (◯) og dæmpet (✕).",
     no: "Trykk på bånd på gripebrettet – til venstre ved sadelen bytter du mellom løs streng (◯) og dempet (✕).",
-    el: "Πάτησε τάστα στο μανίκι. Αριστερά, στον ζυγό, αλλάζεις τις χορδές σε ανοιχτές\u00a0(◯) ή βουβές\u00a0(✕)."
+    el: "Πάτησε τάστα στο μανίκι. Αριστερά, στον ζυγό, αλλάζεις τις χορδές σε ανοιχτές\u00a0(◯) ή βουβές\u00a0(✕).",
+    fi: "Napauta nauhavälejä otelaudalla – vasemmalla satulan kohdalla voit vaihtaa kielen vapaaksi\u00a0(◯) tai mykistetyksi\u00a0(✕)."
   },
   "fb.legendRoot": {
     de: "Grundton (1)",
@@ -4218,7 +4465,8 @@ registerColocatedStatic({
     sv: "Grundton (1)",
     da: "Grundtone (1)",
     no: "Grunntone (1)",
-    el: "Θεμέλιος (1)"
+    el: "Θεμέλιος (1)",
+    fi: "Perussävel (1)"
   },
   "fb.legendTone": {
     de: "Akkordton",
@@ -4235,7 +4483,8 @@ registerColocatedStatic({
     sv: "Ackordton",
     da: "Akkordtone",
     no: "Akkordtone",
-    el: "Νότα συγχορδίας"
+    el: "Νότα συγχορδίας",
+    fi: "Soinnun sävel"
   },
   "fb.legendOpen": {
     de: "Leersaite (0)",
@@ -4252,7 +4501,8 @@ registerColocatedStatic({
     sv: "Lös sträng (0)",
     da: "Løs streng (0)",
     no: "Løs streng (0)",
-    el: "Ανοιχτή χορδή (0)"
+    el: "Ανοιχτή χορδή (0)",
+    fi: "Vapaa kieli (0)"
   },
   "fb.legendChar": {
     de: "Charakterton / Blue Note",
@@ -4269,7 +4519,8 @@ registerColocatedStatic({
     sv: "Karaktärston / blue note",
     da: "Karaktertone / blue note",
     no: "Karaktertone / Blue Note",
-    el: "Χαρακτηριστική νότα / blue note"
+    el: "Χαρακτηριστική νότα / blue note",
+    fi: "Tunnussävel / blue note"
   },
   "fb.legendScaleTone": {
     de: "Leiterton",
@@ -4286,7 +4537,8 @@ registerColocatedStatic({
     sv: "Skalton",
     da: "Skalatone",
     no: "Skalatone",
-    el: "Νότα κλίμακας"
+    el: "Νότα κλίμακας",
+    fi: "Asteikon sävel"
   },
   "fb.scaleRootLabel": {
     de: "Grundton der Tonleiter",
@@ -4303,7 +4555,8 @@ registerColocatedStatic({
     sv: "Skalans grundton",
     da: "Skalaens grundtone",
     no: "Skalaens grunntone",
-    el: "Τονική της κλίμακας"
+    el: "Τονική της κλίμακας",
+    fi: "Asteikon perussävel"
   },
   "fb.scaleTypeLabel": {
     de: "Tonleiter / Modus",
@@ -4320,7 +4573,8 @@ registerColocatedStatic({
     sv: "Skala / modus",
     da: "Skala / kirketoneart",
     no: "Skala / modus",
-    el: "Κλίμακα / τρόπος"
+    el: "Κλίμακα / τρόπος",
+    fi: "Asteikko / moodi"
   },
   "fb.scalePositionLabel": {
     de: "Griffbrett-Lage (CAGED-Boxen)",
@@ -4337,7 +4591,8 @@ registerColocatedStatic({
     sv: "Läge på greppbrädan (CAGED-boxar)",
     da: "Gribebræt-position (CAGED-bokser)",
     no: "Gripebrett-posisjon (CAGED-bokser)",
-    el: "Θέση στην ταστιέρα (κουτιά CAGED)"
+    el: "Θέση στην ταστιέρα (κουτιά CAGED)",
+    fi: "Otelaudan asema (CAGED-kuviot)"
   },
   "fb.jumpTabPlace": {
     de: "Griffe setzen →",
@@ -4354,7 +4609,8 @@ registerColocatedStatic({
     sv: "Sätt greppen\u00a0→",
     da: "Find grebene →",
     no: "Finn grepene →",
-    el: "Βρες τα τάστα\u00a0→"
+    el: "Βρες τα τάστα\u00a0→",
+    fi: "Etsi otteet\u00a0→"
   },
   "fb.jumpTablature": {
     de: "Tabulatur →",
@@ -4371,7 +4627,8 @@ registerColocatedStatic({
     sv: "Tabulatur\u00a0→",
     da: "Tabulatur →",
     no: "Tabulatur →",
-    el: "Ταμπλατούρα\u00a0→"
+    el: "Ταμπλατούρα\u00a0→",
+    fi: "Tabulatuuri\u00a0→"
   },
   "fb.jumpModes": {
     de: "Tonleitern & Modi →",
@@ -4388,7 +4645,8 @@ registerColocatedStatic({
     sv: "Skalor och modus\u00a0→",
     da: "Skalaer og kirketonearter →",
     no: "Skalaer og modi →",
-    el: "Κλίμακες και τρόποι\u00a0→"
+    el: "Κλίμακες και τρόποι\u00a0→",
+    fi: "Asteikot ja moodit\u00a0→"
   },
   "knowledge.tabsAria": {
     de: "Wissensbereiche",
@@ -4405,7 +4663,8 @@ registerColocatedStatic({
     sv: "Kunskapsområden",
     da: "Vidensområder",
     no: "Kunnskapsområder",
-    el: "Ενότητες γνώσεων"
+    el: "Ενότητες γνώσεων",
+    fi: "Tietopankin osiot"
   },
   "knowledge.tabTheory": {
     de: "Theorie",
@@ -4422,7 +4681,8 @@ registerColocatedStatic({
     sv: "Teori",
     da: "Teori",
     no: "Teori",
-    el: "Θεωρία"
+    el: "Θεωρία",
+    fi: "Teoria"
   },
   "knowledge.tabArticles": {
     de: "Artikel",
@@ -4439,7 +4699,8 @@ registerColocatedStatic({
     sv: "Artiklar",
     da: "Artikler",
     no: "Artikler",
-    el: "Άρθρα"
+    el: "Άρθρα",
+    fi: "Artikkelit"
   },
   "knowledge.tabInstruments": {
     de: "Instrumente",
@@ -4456,7 +4717,8 @@ registerColocatedStatic({
     sv: "Instrument",
     da: "Instrumenter",
     no: "Instrumenter",
-    el: "Όργανα"
+    el: "Όργανα",
+    fi: "Soittimet"
   },
   "knowledge.refHeading": {
     de: "Referenzmaterialien",
@@ -4473,7 +4735,8 @@ registerColocatedStatic({
     sv: "Referensmaterial",
     da: "Referencemateriale",
     no: "Referansemateriale",
-    el: "Υλικό αναφοράς"
+    el: "Υλικό αναφοράς",
+    fi: "Hakuteokset"
   },
   "knowledge.groupPitchKeys": {
     de: "Töne & Tonarten",
@@ -4490,7 +4753,8 @@ registerColocatedStatic({
     sv: "Toner och tonarter",
     da: "Toner og tonearter",
     no: "Toner og tonearter",
-    el: "Νότες και τονικότητες"
+    el: "Νότες και τονικότητες",
+    fi: "Sävelet ja sävellajit"
   },
   "knowledge.groupHarmonyMelody": {
     de: "Harmonie & Melodie",
@@ -4507,7 +4771,8 @@ registerColocatedStatic({
     sv: "Harmoni och melodi",
     da: "Harmoni og melodi",
     no: "Harmoni og melodi",
-    el: "Αρμονία και μελωδία"
+    el: "Αρμονία και μελωδία",
+    fi: "Harmonia ja melodia"
   },
   "knowledge.groupRhythmNotation": {
     de: "Rhythmus & Noten",
@@ -4524,7 +4789,8 @@ registerColocatedStatic({
     sv: "Rytm och noter",
     da: "Rytme og noder",
     no: "Rytme og noter",
-    el: "Ρυθμός και σημειογραφία"
+    el: "Ρυθμός και σημειογραφία",
+    fi: "Rytmi ja nuotit"
   },
   "knowledge.groupVoicePractice": {
     de: "Stimme & Praxis",
@@ -4541,7 +4807,8 @@ registerColocatedStatic({
     sv: "Röst och praktik",
     da: "Stemme og praksis",
     no: "Stemme og praksis",
-    el: "Φωνή και πράξη"
+    el: "Φωνή και πράξη",
+    fi: "Ääni ja käytäntö"
   },
   "knowledge.groupSoundProduction": {
     de: "Klang & Produktion",
@@ -4558,7 +4825,8 @@ registerColocatedStatic({
     sv: "Klang och produktion",
     da: "Lyd og produktion",
     no: "Lyd og produksjon",
-    el: "Ήχος και παραγωγή"
+    el: "Ήχος και παραγωγή",
+    fi: "Sointi ja tuotanto"
   },
   "knowledge.instGroupFamilies": {
     de: "Instrumentenfamilien",
@@ -4575,7 +4843,8 @@ registerColocatedStatic({
     sv: "Instrumentfamiljer",
     da: "Instrumentfamilier",
     no: "Instrumentfamilier",
-    el: "Οικογένειες οργάνων"
+    el: "Οικογένειες οργάνων",
+    fi: "Soitinperheet"
   },
   "knowledge.instGroupModern": {
     de: "Elektronik & Ensembles",
@@ -4592,7 +4861,8 @@ registerColocatedStatic({
     sv: "Elektronik och ensembler",
     da: "Elektronik og ensembler",
     no: "Elektronikk og ensembler",
-    el: "Ηλεκτρονικά και σύνολα"
+    el: "Ηλεκτρονικά και σύνολα",
+    fi: "Elektroniikka ja kokoonpanot"
   },
   "knowledge.refIntervals": {
     de: "Intervalle",
@@ -4609,7 +4879,8 @@ registerColocatedStatic({
     sv: "Intervall",
     da: "Intervaller",
     no: "Intervaller",
-    el: "Διαστήματα"
+    el: "Διαστήματα",
+    fi: "Intervallit"
   },
   "knowledge.refIntervalsSub": {
     de: "Stimmungen, Lieder & Frequenzen",
@@ -4626,7 +4897,8 @@ registerColocatedStatic({
     sv: "Karaktär, låtar och frekvensförhållanden",
     da: "Stemninger, sanger og frekvensforhold",
     no: "Stemninger, sanger og frekvensforhold",
-    el: "Χαρακτήρας, τραγούδια και λόγοι συχνοτήτων"
+    el: "Χαρακτήρας, τραγούδια και λόγοι συχνοτήτων",
+    fi: "Luonne, muistilaulut ja taajuussuhteet"
   },
   "knowledge.refChords": {
     de: "Akkorde",
@@ -4643,7 +4915,8 @@ registerColocatedStatic({
     sv: "Ackord",
     da: "Akkorder",
     no: "Akkorder",
-    el: "Συγχορδίες"
+    el: "Συγχορδίες",
+    fi: "Soinnut"
   },
   "knowledge.refChordsSub": {
     de: "Aufbau, Typen, Umkehrungen & Symbole",
@@ -4660,7 +4933,8 @@ registerColocatedStatic({
     sv: "Uppbyggnad, typer, omvändningar och symboler",
     da: "Opbygning, typer, omvendinger og symboler",
     no: "Oppbygning, typer, omvendinger og symboler",
-    el: "Δομή, είδη, αναστροφές και σύμβολα"
+    el: "Δομή, είδη, αναστροφές και σύμβολα",
+    fi: "Rakenne, tyypit, käännökset ja merkinnät"
   },
   "knowledge.searchPlaceholder": {
     de: "Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …",
@@ -4677,7 +4951,8 @@ registerColocatedStatic({
     sv: "Sök kunskap (t.ex. tritonus, m7♭5, EQ, fermat)\u00a0…",
     da: "Søg i viden (f.eks. tritonus, m7♭5, EQ, fermat) …",
     no: "Søk i kunnskap (f.eks. tritonus, m7♭5, EQ, fermate) …",
-    el: "Αναζήτηση (π.χ. τρίτονο, m7♭5, EQ, κορώνα)\u00a0…"
+    el: "Αναζήτηση (π.χ. τρίτονο, m7♭5, EQ, κορώνα)\u00a0…",
+    fi: "Hae tietopankista (esim. tritonus, m7♭5, EQ, fermaatti)\u00a0…"
   },
   "knowledge.searchAria": {
     de: "Wissensbereich durchsuchen",
@@ -4694,7 +4969,8 @@ registerColocatedStatic({
     sv: "Sök i kunskapsdelen",
     da: "Søg i vidensdelen",
     no: "Søk i kunnskapsdelen",
-    el: "Αναζήτηση στις γνώσεις"
+    el: "Αναζήτηση στις γνώσεις",
+    fi: "Hae tietopankista"
   },
   "knowledge.searchClearAria": {
     de: "Suche leeren",
@@ -4711,7 +4987,8 @@ registerColocatedStatic({
     sv: "Rensa sökningen",
     da: "Ryd søgning",
     no: "Tøm søk",
-    el: "Καθαρισμός αναζήτησης"
+    el: "Καθαρισμός αναζήτησης",
+    fi: "Tyhjennä haku"
   },
   "knowledge.refMelody": {
     de: "Melodie & Songform",
@@ -4728,7 +5005,8 @@ registerColocatedStatic({
     sv: "Melodi och låtform",
     da: "Melodi og sangform",
     no: "Melodi og låtform",
-    el: "Μελωδία και μορφή τραγουδιού"
+    el: "Μελωδία και μορφή τραγουδιού",
+    fi: "Melodia ja laulun muoto"
   },
   "knowledge.refMelodySub": {
     de: "Motiv, Phrasierung, Frage–Antwort & Aufbau",
@@ -4745,7 +5023,8 @@ registerColocatedStatic({
     sv: "Motiv, frasering, fråga–svar och uppbyggnad",
     da: "Motiv, frasering, spørgsmål–svar og opbygning",
     no: "Motiv, frasering, spørsmål–svar og oppbygning",
-    el: "Μοτίβα, φράσεις, ερώτηση–απάντηση και δομή τραγουδιού"
+    el: "Μοτίβα, φράσεις, ερώτηση–απάντηση και δομή τραγουδιού",
+    fi: "Motiivit, fraseeraus, kysymys ja vastaus sekä laulun rakenne"
   },
   "knowledge.refCounterpoint": {
     de: "Kontrapunkt",
@@ -4762,7 +5041,8 @@ registerColocatedStatic({
     sv: "Kontrapunkt",
     da: "Kontrapunkt",
     no: "Kontrapunkt",
-    el: "Αντίστιξη"
+    el: "Αντίστιξη",
+    fi: "Kontrapunkti"
   },
   "knowledge.refCounterpointSub": {
     de: "Stimmführung, Gegenbewegung, Gattungen & Kanon",
@@ -4779,7 +5059,8 @@ registerColocatedStatic({
     sv: "Stämföring, motrörelse, arter och kanon",
     da: "Stemmeføring, modbevægelse, arter og kanon",
     no: "Stemmeføring, motbevegelse, arter og kanon",
-    el: "Κίνηση των φωνών, αντίθετη κίνηση, είδη και κανόνας"
+    el: "Κίνηση των φωνών, αντίθετη κίνηση, είδη και κανόνας",
+    fi: "Äänenkuljetus, vastaliike, lajikontrapunkti ja kaanon"
   },
   "knowledge.refCadences": {
     de: "Kadenzen",
@@ -4796,7 +5077,8 @@ registerColocatedStatic({
     sv: "Kadenser",
     da: "Kadencer",
     no: "Kadenser",
-    el: "Πτώσεις"
+    el: "Πτώσεις",
+    fi: "Kadenssit"
   },
   "knowledge.refCadencesSub": {
     de: "Harmonien & Pop-Formeln",
@@ -4813,7 +5095,8 @@ registerColocatedStatic({
     sv: "Harmonier och popformler",
     da: "Harmonier og pop-formler",
     no: "Harmonier og pop-formler",
-    el: "Διαδοχές συγχορδιών και συνταγές επιτυχίας"
+    el: "Διαδοχές συγχορδιών και συνταγές επιτυχίας",
+    fi: "Sointukulut ja hittikaavat"
   },
   "knowledge.refPhysics": {
     de: "Physik & Klang",
@@ -4830,7 +5113,8 @@ registerColocatedStatic({
     sv: "Fysik och klang",
     da: "Fysik og klang",
     no: "Fysikk og klang",
-    el: "Ήχος και φυσική"
+    el: "Ήχος και φυσική",
+    fi: "Fysiikka ja sointi"
   },
   "knowledge.refPhysicsSub": {
     de: "Wellen-Labor & Obertöne",
@@ -4847,7 +5131,8 @@ registerColocatedStatic({
     sv: "Våglabb och övertoner",
     da: "Bølgelaboratorium og overtoner",
     no: "Bølgelaboratorium og overtoner",
-    el: "Εργαστήριο κυμάτων, αρμονικοί και κούρδισμα"
+    el: "Εργαστήριο κυμάτων, αρμονικοί και κούρδισμα",
+    fi: "Aaltolaboratorio, yläsävelet ja viritys"
   },
   "knowledge.refSolfege": {
     de: "Solfège & Stufen",
@@ -4864,7 +5149,8 @@ registerColocatedStatic({
     sv: "Solfège och skalsteg",
     da: "Solfège og trin",
     no: "Solfège og trinn",
-    el: "Σολφέζ και βαθμίδες"
+    el: "Σολφέζ και βαθμίδες",
+    fi: "Solmisaatio ja asteet"
   },
   "knowledge.refSolfegeSub": {
     de: "Charakter der 7 Tonstufen in Dur & Moll",
@@ -4881,7 +5167,8 @@ registerColocatedStatic({
     sv: "De 7 skalstegens karaktär i dur och moll",
     da: "Karakteren til de 7 skalatrinene i dur og mol",
     no: "Karakteren til de 7 skalatrinnene i dur og moll",
-    el: "Οι 7 βαθμίδες σε μείζονα και ελάσσονα"
+    el: "Οι 7 βαθμίδες σε μείζονα και ελάσσονα",
+    fi: "Duurin ja mollin 7 astetta"
   },
   "knowledge.refRhythm": {
     de: "Rhythmus & Takte",
@@ -4898,7 +5185,8 @@ registerColocatedStatic({
     sv: "Rytm och takter",
     da: "Rytme og takter",
     no: "Rytme og takter",
-    el: "Ρυθμός και μέτρα"
+    el: "Ρυθμός και μέτρα",
+    fi: "Rytmi ja tahtilajit"
   },
   "knowledge.refRhythmSub": {
     de: "Puls, Notenwerte & Grooves",
@@ -4915,7 +5203,8 @@ registerColocatedStatic({
     sv: "Puls, notvärden och groove",
     da: "Puls, nodeværdier og grooves",
     no: "Puls, noteverdier og grooves",
-    el: "Παλμός, υποδιαιρέσεις και γκρουβ"
+    el: "Παλμός, υποδιαιρέσεις και γκρουβ",
+    fi: "Perussyke, alijaot ja groovet"
   },
   "knowledge.refVocals": {
     de: "Gesang & Stimme",
@@ -4932,7 +5221,8 @@ registerColocatedStatic({
     sv: "Sång och röst",
     da: "Sang og stemme",
     no: "Sang og stemme",
-    el: "Φωνή και τραγούδι"
+    el: "Φωνή και τραγούδι",
+    fi: "Laulu ja ääni"
   },
   "knowledge.refVocalsSub": {
     de: "Anatomie, Register & Chorsatz",
@@ -4949,7 +5239,8 @@ registerColocatedStatic({
     sv: "Anatomi, register och körsats",
     da: "Anatomi, registre og korsats",
     no: "Anatomi, registre og korsats",
-    el: "Ανατομία, φωνητικές περιοχές και χορωδία SATB"
+    el: "Ανατομία, φωνητικές περιοχές και χορωδία SATB",
+    fi: "Anatomia, rekisterit ja SATB-kuoro"
   },
   "knowledge.refIntonation": {
     de: "Intonation",
@@ -4966,7 +5257,8 @@ registerColocatedStatic({
     sv: "Intonation",
     da: "Intonation",
     no: "Intonasjon",
-    el: "Τονική ακρίβεια"
+    el: "Τονική ακρίβεια",
+    fi: "Intonaatio"
   },
   "knowledge.refIntonationSub": {
     de: "Cent, Schwebungen, reine Stimmung & Zusammenspiel",
@@ -4983,7 +5275,8 @@ registerColocatedStatic({
     sv: "Cent, svävningar, ren stämning och ensembler",
     da: "Cent, svævninger, ren stemning og sammenspil",
     no: "Cent, svevninger, ren stemming og samspill",
-    el: "Σεντς, διακροτήματα, φυσικό κούρδισμα και σύνολα"
+    el: "Σεντς, διακροτήματα, φυσικό κούρδισμα και σύνολα",
+    fi: "Sentit, huojunta, puhdas viritys ja yhteissointi"
   },
   "knowledge.refModes": {
     de: "Modi & Tonleitern",
@@ -5000,7 +5293,8 @@ registerColocatedStatic({
     sv: "Modus och skalor",
     da: "Kirketonearter og skalaer",
     no: "Modi og skalaer",
-    el: "Τρόποι και κλίμακες"
+    el: "Τρόποι και κλίμακες",
+    fi: "Moodit ja asteikot"
   },
   "knowledge.refModesSub": {
     de: "Kirchentonarten, Klangfarbe & Funktion",
@@ -5017,7 +5311,8 @@ registerColocatedStatic({
     sv: "Kyrkotonarter, klangfärg och funktion",
     da: "Kirketonearter, klangfarve og funktion",
     no: "Kirketonearter, klangfarge og funksjon",
-    el: "Τρόποι, χαρακτηριστικές νότες και λειτουργία"
+    el: "Τρόποι, χαρακτηριστικές νότες και λειτουργία",
+    fi: "Kirkkosävellajit, tunnussävelet ja tehtävät"
   },
   "knowledge.refKeys": {
     de: "Tonarten & Vorzeichen",
@@ -5034,7 +5329,8 @@ registerColocatedStatic({
     sv: "Tonarter och förtecken",
     da: "Tonearter og fortegn",
     no: "Tonearter og fortegn",
-    el: "Τονικότητες και οπλισμοί"
+    el: "Τονικότητες και οπλισμοί",
+    fi: "Sävellajit ja etumerkinnät"
   },
   "knowledge.refKeysSub": {
     de: "12 Tonarten, Vorzeichen & Moll-Varianten",
@@ -5051,7 +5347,8 @@ registerColocatedStatic({
     sv: "12 tonarter, förtecken och mollvarianter",
     da: "12 tonearter, fortegn og mol-varianter",
     no: "12 tonearter, fortegn og moll-varianter",
-    el: "12 τονικότητες, οπλισμοί και μορφές ελάσσονας"
+    el: "12 τονικότητες, οπλισμοί και μορφές ελάσσονας",
+    fi: "12 sävellajia, etumerkinnät ja mollin muodot"
   },
   "knowledge.refCircle": {
     de: "Quintenzirkel",
@@ -5068,7 +5365,8 @@ registerColocatedStatic({
     sv: "Kvintcirkeln",
     da: "Kvintcirklen",
     no: "Kvintsirkel",
-    el: "Κύκλος των πεμπτών"
+    el: "Κύκλος των πεμπτών",
+    fi: "Kvinttiympyrä"
   },
   "knowledge.refCircleSub": {
     de: "Grundidee, Leselogik, Nutzen & Praxis",
@@ -5085,7 +5383,8 @@ registerColocatedStatic({
     sv: "Grundidé, läsanvisning, nytta och praktik",
     da: "Grundidé, læselogik, nytte og praksis",
     no: "Grunnidé, leselogikk, nytte og praksis",
-    el: "Βασική ιδέα, λογική ανάγνωσης, οφέλη και εξάσκηση"
+    el: "Βασική ιδέα, λογική ανάγνωσης, οφέλη και εξάσκηση",
+    fi: "Perusidea, lukutapa, hyödyt ja käyttö"
   },
   "knowledge.refSingPlay": {
     de: "Singen & Spielen",
@@ -5102,7 +5401,8 @@ registerColocatedStatic({
     sv: "Sjunga och spela",
     da: "Syng og spil",
     no: "Synge og spille",
-    el: "Τραγούδι και παίξιμο"
+    el: "Τραγούδι και παίξιμο",
+    fi: "Laula ja soita"
   },
   "knowledge.refSingPlaySub": {
     de: "Koordination, Groove & Praxis-Übungen",
@@ -5119,7 +5419,8 @@ registerColocatedStatic({
     sv: "Koordination, groove och praktiska övningar",
     da: "Koordination, groove og praktiske øvelser",
     no: "Koordinasjon, groove og praktiske øvelser",
-    el: "Συντονισμός, ροή και πρακτικές ασκήσεις"
+    el: "Συντονισμός, ροή και πρακτικές ασκήσεις",
+    fi: "Koordinaatio, sujuvuus ja käytännön harjoitteita"
   },
   "knowledge.refNotation": {
     de: "Notenschrift & Schlüssel",
@@ -5136,7 +5437,8 @@ registerColocatedStatic({
     sv: "Notskrift och klaver",
     da: "Nodeskrift og nøgler",
     no: "Noteskrift og nøkler",
-    el: "Σημειογραφία και κλειδιά"
+    el: "Σημειογραφία και κλειδιά",
+    fi: "Nuottikirjoitus ja avaimet"
   },
   "knowledge.refNotationSub": {
     de: "Violin-, Bass- & Altschlüssel, Hilfslinien & Vorzeichen",
@@ -5153,7 +5455,8 @@ registerColocatedStatic({
     sv: "G-klav, basklav och altklav, hjälplinjer och förtecken",
     da: "G-, F- og altnøgle, hjælpelinjer og fortegn",
     no: "Fiolin-, bass- og altnøkkel, hjelpelinjer og fortegn",
-    el: "Κλειδί του σολ, του φα και του ντο, βοηθητικές γραμμές και αλλοιώσεις"
+    el: "Κλειδί του σολ, του φα και του ντο, βοηθητικές γραμμές και αλλοιώσεις",
+    fi: "G-, F- ja alttoavain, apuviivat ja etumerkit"
   },
   "knowledge.refNotationSymbols": {
     de: "Vortragszeichen & Symbole",
@@ -5170,7 +5473,8 @@ registerColocatedStatic({
     sv: "Föredragsbeteckningar och symboler",
     da: "Foredragstegn og symboler",
     no: "Foredragstegn og symboler",
-    el: "Ενδείξεις έκφρασης και σύμβολα"
+    el: "Ενδείξεις έκφρασης και σύμβολα",
+    fi: "Esitysmerkinnät ja symbolit"
   },
   "knowledge.refNotationSymbolsSub": {
     de: "Dynamik, Tempo, Artikulation, Coda & Ablauf",
@@ -5187,7 +5491,8 @@ registerColocatedStatic({
     sv: "Dynamik, tempo, artikulation, coda och ordningsföljd",
     da: "Dynamik, tempo, artikulation, coda og forløb",
     no: "Dynamikk, tempo, artikulasjon, coda og forløp",
-    el: "Δυναμική, τέμπο, άρθρωση, coda και πορεία του κομματιού"
+    el: "Δυναμική, τέμπο, άρθρωση, coda και πορεία του κομματιού",
+    fi: "Dynamiikka, tempo, artikulaatio, coda ja kertaukset"
   },
   "knowledge.refTablature": {
     de: "Tabulatur",
@@ -5204,7 +5509,8 @@ registerColocatedStatic({
     sv: "Tabulatur",
     da: "Tabulatur",
     no: "Tabulatur",
-    el: "Ταμπλατούρα"
+    el: "Ταμπλατούρα",
+    fi: "Tabulatuuri"
   },
   "knowledge.refTablatureSub": {
     de: "Tabs lesen: Linien, Zahlen, Rhythmus & Spielzeichen",
@@ -5221,7 +5527,8 @@ registerColocatedStatic({
     sv: "Läsa tabbar: linjer, siffror, rytm och speltecken",
     da: "Læs tabulatur: linjer, tal, rytme og spilletegn",
     no: "Lese tabs: linjer, tall, rytme og spilletegn",
-    el: "Ανάγνωση ταμπλατούρας: γραμμές, αριθμοί, ρυθμός και σύμβολα"
+    el: "Ανάγνωση ταμπλατούρας: γραμμές, αριθμοί, ρυθμός και σύμβολα",
+    fi: "Tabulatuurin luku: viivat, luvut, rytmi ja soittomerkit"
   },
   "knowledge.refProduction": {
     de: "Produktion & Mixing",
@@ -5238,7 +5545,8 @@ registerColocatedStatic({
     sv: "Produktion och mixning",
     da: "Produktion og mixning",
     no: "Produksjon og miksing",
-    el: "Παραγωγή και μίξη"
+    el: "Παραγωγή και μίξη",
+    fi: "Tuotanto ja miksaus"
   },
   "knowledge.refProductionSub": {
     de: "Frequenzen, EQ, Stereobild, Hall & Dynamik",
@@ -5255,7 +5563,8 @@ registerColocatedStatic({
     sv: "Frekvenser, EQ, stereobild, reverb och dynamik",
     da: "Frekvenser, EQ, stereobillede, rumklang og dynamik",
     no: "Frekvenser, EQ, stereobilde, romklang og dynamikk",
-    el: "Συχνότητες, EQ, στερεοφωνική εικόνα, αντήχηση και δυναμική"
+    el: "Συχνότητες, EQ, στερεοφωνική εικόνα, αντήχηση και δυναμική",
+    fi: "Taajuudet, EQ, stereokuva, kaiku ja dynamiikka"
   },
   "knowledge.refArranging": {
     de: "Arrangieren",
@@ -5272,7 +5581,8 @@ registerColocatedStatic({
     sv: "Arrangering",
     da: "Arrangering",
     no: "Arrangering",
-    el: "Ενορχήστρωση"
+    el: "Ενορχήστρωση",
+    fi: "Sovittaminen"
   },
   "knowledge.refArrangingSub": {
     de: "Stimmenverteilung, Spannungsbogen & Klangfarben",
@@ -5289,7 +5599,8 @@ registerColocatedStatic({
     sv: "Stämläggning, dramaturgi, lager och instrumentering",
     da: "Stemmefordeling, spændingskurve og klangfarver",
     no: "Stemmefordeling, spenningskurve og klangfarger",
-    el: "Voicings, καμπύλη μορφής, στρώματα και επιλογή οργάνων"
+    el: "Voicings, καμπύλη μορφής, στρώματα και επιλογή οργάνων",
+    fi: "Hajotukset, muodon kaari, kerrokset ja soitinnus"
   },
   "knowledge.articlesHeading": {
     de: "Artikel & Entdeckungen",
@@ -5306,7 +5617,8 @@ registerColocatedStatic({
     sv: "Artiklar och upptäckter",
     da: "Artikler og opdagelser",
     no: "Artikler og oppdagelser",
-    el: "Άρθρα και ανακαλύψεις"
+    el: "Άρθρα και ανακαλύψεις",
+    fi: "Artikkelit ja oivallukset"
   },
   "knowledge.articlesIntro": {
     de: "Vertiefende Hintergründe zu Geschichte, Psychologie, Gehirn und Improvisation – mit direkten Hörbeispielen.",
@@ -5323,7 +5635,8 @@ registerColocatedStatic({
     sv: "Fördjupande texter om historia, musikpsykologi, hjärnforskning och improvisation – med inbyggda ljudexempel.",
     da: "Uddybende baggrund om historie, musikpsykologi, hjerne og improvisation – med direkte lydeksempler.",
     no: "Utdypende bakgrunn om historie, musikkpsykologi, hjerne og improvisasjon – med direkte lydeksempler.",
-    el: "Εκτενή κείμενα για ιστορία, μουσική ψυχολογία, νευροεπιστήμη και αυτοσχεδιασμό, με ενσωματωμένα ηχητικά παραδείγματα."
+    el: "Εκτενή κείμενα για ιστορία, μουσική ψυχολογία, νευροεπιστήμη και αυτοσχεδιασμό, με ενσωματωμένα ηχητικά παραδείγματα.",
+    fi: "Syventäviä artikkeleita musiikin historiasta, psykologiasta, aivotutkimuksesta ja improvisoinnista – mukana kuunteluesimerkkejä."
   },
   "knowledge.instHeading": {
     de: "Instrumentenfamilien & Moderne Klänge",
@@ -5340,7 +5653,8 @@ registerColocatedStatic({
     sv: "Instrumentfamiljer och moderna klanger",
     da: "Instrumentfamilier og moderne klange",
     no: "Instrumentfamilier og moderne klanger",
-    el: "Οικογένειες οργάνων και σύγχρονος ήχος"
+    el: "Οικογένειες οργάνων και σύγχρονος ήχος",
+    fi: "Soitinperheet ja moderni sointi"
   },
   "knowledge.instIntro": {
     de: "Entdecke, wie Instrumente physikalisch klingen, welche Tonumfänge und Spielweisen sie prägen – von der Violine bis zum Synthesizer.",
@@ -5357,7 +5671,8 @@ registerColocatedStatic({
     sv: "Upptäck hur instrument bildar ljud, deras omfång, spelsätt och klangfärger – från violin till synt.",
     da: "Opdag hvordan instrumenter klinger fysisk, og hvilke toneomfang og spillemåder som præger dem – fra violin til synthesizer.",
     no: "Oppdag hvordan instrumenter klinger fysisk, og hvilke toneomfang og spillemåter som preger dem – fra fiolin til synthesizer.",
-    el: "Ανακάλυψε πώς παράγουν ήχο τα όργανα, τις εκτάσεις, τους τρόπους παιξίματος και τα ηχοχρώματά τους, από το βιολί ως το συνθεσάιζερ."
+    el: "Ανακάλυψε πώς παράγουν ήχο τα όργανα, τις εκτάσεις, τους τρόπους παιξίματος και τα ηχοχρώματά τους, από το βιολί ως το συνθεσάιζερ.",
+    fi: "Tutustu soitinten äänenmuodostukseen, äänialoihin, soittotapoihin ja sointiväreihin – viulusta syntetisaattoriin."
   },
   "knowledge.instStrings": {
     de: "Streichinstrumente",
@@ -5374,7 +5689,8 @@ registerColocatedStatic({
     sv: "Stråkinstrument",
     da: "Strygeinstrumenter",
     no: "Strykeinstrumenter",
-    el: "Έγχορδα με δοξάρι"
+    el: "Έγχορδα με δοξάρι",
+    fi: "Jousisoittimet"
   },
   "knowledge.instStringsSub": {
     de: "Violine, Viola, Cello & Kontrabass",
@@ -5391,7 +5707,8 @@ registerColocatedStatic({
     sv: "Violin, viola, cello och kontrabas",
     da: "Violin, bratsch, cello og kontrabas",
     no: "Fiolin, bratsj, cello og kontrabass",
-    el: "Βιολί, βιόλα, τσέλο και κοντραμπάσο"
+    el: "Βιολί, βιόλα, τσέλο και κοντραμπάσο",
+    fi: "Viulu, alttoviulu, sello ja kontrabasso"
   },
   "knowledge.instWoodwinds": {
     de: "Holzblasinstrumente",
@@ -5408,7 +5725,8 @@ registerColocatedStatic({
     sv: "Träblåsinstrument",
     da: "Treblæseinstrumenter",
     no: "Treblåseinstrumenter",
-    el: "Ξύλινα πνευστά"
+    el: "Ξύλινα πνευστά",
+    fi: "Puupuhaltimet"
   },
   "knowledge.instWoodwindsSub": {
     de: "Flöte, Oboe, Klarinette, Fagott & Saxophon",
@@ -5425,7 +5743,8 @@ registerColocatedStatic({
     sv: "Flöjt, oboe, klarinett, fagott och saxofon",
     da: "Fløjte, obo, klarinet, fagot og saxofon",
     no: "Fløyte, obo, klarinett, fagott og saksofon",
-    el: "Φλάουτο, όμποε, κλαρινέτο, φαγκότο και σαξόφωνο"
+    el: "Φλάουτο, όμποε, κλαρινέτο, φαγκότο και σαξόφωνο",
+    fi: "Huilu, oboe, klarinetti, fagotti ja saksofoni"
   },
   "knowledge.instBrass": {
     de: "Blechblasinstrumente",
@@ -5442,7 +5761,8 @@ registerColocatedStatic({
     sv: "Bleckblåsinstrument",
     da: "Messingblæseinstrumenter",
     no: "Messingblåseinstrumenter",
-    el: "Χάλκινα πνευστά"
+    el: "Χάλκινα πνευστά",
+    fi: "Vaskipuhaltimet"
   },
   "knowledge.instBrassSub": {
     de: "Trompete, Horn, Posaune & Tuba",
@@ -5459,7 +5779,8 @@ registerColocatedStatic({
     sv: "Trumpet, valthorn, trombon och tuba",
     da: "Trompet, horn, trombone og tuba",
     no: "Trompet, horn, trombone og tuba",
-    el: "Τρομπέτα, κόρνο, τρομπόνι και τούμπα"
+    el: "Τρομπέτα, κόρνο, τρομπόνι και τούμπα",
+    fi: "Trumpetti, käyrätorvi, pasuuna ja tuuba"
   },
   "knowledge.instKeyboards": {
     de: "Tasteninstrumente",
@@ -5476,7 +5797,8 @@ registerColocatedStatic({
     sv: "Klaverinstrument",
     da: "Tangentinstrumenter",
     no: "Tangentinstrumenter",
-    el: "Πληκτροφόρα"
+    el: "Πληκτροφόρα",
+    fi: "Kosketinsoittimet"
   },
   "knowledge.instKeyboardsSub": {
     de: "Klavier, Cembalo, Orgel & E-Piano",
@@ -5493,7 +5815,8 @@ registerColocatedStatic({
     sv: "Piano, cembalo, orgel och elpiano",
     da: "Piano, cembalo, orgel og elpiano",
     no: "Piano, cembalo, orgel og elpiano",
-    el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο και ηλεκτρικό πιάνο"
+    el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο και ηλεκτρικό πιάνο",
+    fi: "Piano, cembalo, urut ja sähköpiano"
   },
   "knowledge.instPlucked": {
     de: "Zupf- & Gitarren",
@@ -5510,7 +5833,8 @@ registerColocatedStatic({
     sv: "Knäppinstrument och gitarrer",
     da: "Guitar og klimpreinstrumenter",
     no: "Gitar og klimpreinstrumenter",
-    el: "Νυκτά και κιθάρες"
+    el: "Νυκτά και κιθάρες",
+    fi: "Näppäilysoittimet ja kitarat"
   },
   "knowledge.instPluckedSub": {
     de: "Akustik-, E-Gitarre, E-Bass & Harfe",
@@ -5527,7 +5851,8 @@ registerColocatedStatic({
     sv: "Akustisk gitarr, elgitarr, elbas och harpa",
     da: "Akustisk guitar, elguitar, elbas og harpe",
     no: "Akustisk gitar, elgitar, elbass og harpe",
-    el: "Ακουστική και ηλεκτρική κιθάρα, μπάσο και άρπα"
+    el: "Ακουστική και ηλεκτρική κιθάρα, μπάσο και άρπα",
+    fi: "Akustinen kitara, sähkökitara, bassokitara ja harppu"
   },
   "knowledge.instRhythm": {
     de: "Rhythmus-Instrumente",
@@ -5544,7 +5869,8 @@ registerColocatedStatic({
     sv: "Rytminstrument",
     da: "Rytmeinstrumenter",
     no: "Rytmeinstrumenter",
-    el: "Κρουστά και ντραμς"
+    el: "Κρουστά και ντραμς",
+    fi: "Lyömäsoittimet ja rummut"
   },
   "knowledge.instRhythmSub": {
     de: "Drumset, Percussion & Rollen",
@@ -5561,7 +5887,8 @@ registerColocatedStatic({
     sv: "Trumset, slagverk och roller",
     da: "Trommesæt, percussion og roller",
     no: "Trommesett, perkusjon og roller",
-    el: "Ντραμς, κρουστά χειρός και ρόλοι στο γκρουβ"
+    el: "Ντραμς, κρουστά χειρός και ρόλοι στο γκρουβ",
+    fi: "Rumpusetti, käsiperkussiot ja roolit groovessa"
   },
   "knowledge.instElectronic": {
     de: "Moderne & Elektronik",
@@ -5578,7 +5905,8 @@ registerColocatedStatic({
     sv: "Modernt och elektroniskt",
     da: "Moderne og elektronik",
     no: "Moderne og elektronikk",
-    el: "Ηλεκτρονικά και στούντιο"
+    el: "Ηλεκτρονικά και στούντιο",
+    fi: "Elektroniikka ja studio"
   },
   "knowledge.instElectronicSub": {
     de: "Synthesizer, Sampler, Drumcomputer & DAW",
@@ -5595,7 +5923,8 @@ registerColocatedStatic({
     sv: "Synt, sampler, trummaskin och DAW",
     da: "Synthesizer, sampler, trommemaskine og DAW",
     no: "Synthesizer, sampler, trommemaskin og DAW",
-    el: "Συνθεσάιζερ, σάμπλερ, drum machines και DAW"
+    el: "Συνθεσάιζερ, σάμπλερ, drum machines και DAW",
+    fi: "Syntikat, samplerit, rumpukoneet ja DAW"
   },
   "knowledge.instEnsembles": {
     de: "Orchester & Bands",
@@ -5612,7 +5941,8 @@ registerColocatedStatic({
     sv: "Orkestrar och band",
     da: "Orkester og band",
     no: "Orkester og band",
-    el: "Ορχήστρες και μπάντες"
+    el: "Ορχήστρες και μπάντες",
+    fi: "Orkesterit ja bändit"
   },
   "knowledge.instEnsemblesSub": {
     de: "Besetzungen, Klangrollen & Frequenzräume",
@@ -5629,7 +5959,8 @@ registerColocatedStatic({
     sv: "Besättningar, klangroller och frekvensutrymme",
     da: "Besetninger, klangroller og frekvensrum",
     no: "Besetninger, klangroller og frekvensrom",
-    el: "Σύνθεση συνόλου, ρόλοι και χώρος συχνοτήτων"
+    el: "Σύνθεση συνόλου, ρόλοι και χώρος συχνοτήτων",
+    fi: "Soitinnus, roolit ja taajuusalueet"
   },
   "space.localTag": {
     de: "Kein Punktestand",
@@ -5646,7 +5977,8 @@ registerColocatedStatic({
     sv: "Inga poäng",
     da: "Ingen pointtal",
     no: "Ingen poengsum",
-    el: "Χωρίς βαθμολογία"
+    el: "Χωρίς βαθμολογία",
+    fi: "Ei pisteitä"
   },
   "space.profileEditSummary": {
     de: "Profil bearbeiten",
@@ -5663,7 +5995,8 @@ registerColocatedStatic({
     sv: "Redigera profil",
     da: "Rediger profil",
     no: "Rediger profil",
-    el: "Επεξεργασία προφίλ"
+    el: "Επεξεργασία προφίλ",
+    fi: "Muokkaa profiilia"
   },
   "space.profileTitleDefault": {
     de: "Dein Musiker-Profil",
@@ -5680,7 +6013,8 @@ registerColocatedStatic({
     sv: "Din musikerprofil",
     da: "Din musikerprofil",
     no: "Din musikerprofil",
-    el: "Το μουσικό σου προφίλ"
+    el: "Το μουσικό σου προφίλ",
+    fi: "Oma muusikkoprofiilisi"
   },
   "space.profileSubDefault": {
     de: "Persönliche Vorlieben & entspannte Routinen – ganz ohne Fortschrittsdruck.",
@@ -5697,7 +6031,8 @@ registerColocatedStatic({
     sv: "Personliga inställningar och lugna övningsrutiner – helt utan prestationspress.",
     da: "Personlige præferencer og rolige rutiner – helt uden fremdriftspres.",
     no: "Personlige preferanser og rolige rutiner – helt uten fremdriftspress.",
-    el: "Προσωπικές προτιμήσεις και ήρεμες συνήθειες εξάσκησης, χωρίς καμία πίεση επίδοσης."
+    el: "Προσωπικές προτιμήσεις και ήρεμες συνήθειες εξάσκησης, χωρίς καμία πίεση επίδοσης.",
+    fi: "Omat asetuksesi ja rauhalliset harjoitusrutiinit – täysin ilman suorituspaineita."
   },
   "space.nameLabel": {
     de: "Rufname für die Begrüßung",
@@ -5714,7 +6049,8 @@ registerColocatedStatic({
     sv: "Namn för hälsningen",
     da: "Hvad hedder du?",
     no: "Navn til hilsen",
-    el: "Όνομα για τον χαιρετισμό"
+    el: "Όνομα για τον χαιρετισμό",
+    fi: "Nimi tervehdystä varten"
   },
   "space.namePlaceholder": {
     de: "z. B. Dein Name (optional)",
@@ -5731,7 +6067,8 @@ registerColocatedStatic({
     sv: "t.ex. ditt namn (valfritt)",
     da: "Dit navn (valgfrit)",
     no: "f.eks. Ditt navn (valgfritt)",
-    el: "π.χ. το όνομά σου (προαιρετικά)"
+    el: "π.χ. το όνομά σου (προαιρετικά)",
+    fi: "esim. nimesi (valinnainen)"
   },
   "space.roleLabel": {
     de: "Deine Rolle",
@@ -5748,7 +6085,8 @@ registerColocatedStatic({
     sv: "Din roll",
     da: "Din rolle",
     no: "Din rolle",
-    el: "Ο ρόλος σου"
+    el: "Ο ρόλος σου",
+    fi: "Roolisi"
   },
   "space.instrumentsLabel": {
     de: "Deine Instrumente",
@@ -5765,7 +6103,8 @@ registerColocatedStatic({
     sv: "Dina instrument",
     da: "Dine instrumenter",
     no: "Dine instrumenter",
-    el: "Τα όργανά σου"
+    el: "Τα όργανά σου",
+    fi: "Soittimesi"
   },
   "space.focusLabel": {
     de: "Trainings-Schwerpunkte",
@@ -5782,7 +6121,8 @@ registerColocatedStatic({
     sv: "Fokusområden i övningen",
     da: "Øvningsområder",
     no: "Øvingsområder",
-    el: "Τομείς εξάσκησης"
+    el: "Τομείς εξάσκησης",
+    fi: "Harjoittelun painopisteet"
   },
   "space.mixesTitle": {
     de: "Schnellstart & Mixe",
@@ -5799,7 +6139,8 @@ registerColocatedStatic({
     sv: "Snabbstart och mixar",
     da: "Hurtigstart og mixer",
     no: "Hurtigstart og mikser",
-    el: "Γρήγορη έναρξη και μιξ"
+    el: "Γρήγορη έναρξη και μιξ",
+    fi: "Pika-aloitus ja yhdistelmät"
   },
   "space.mixesSub": {
     de: "Persönliche Favoriten-Konfigurationen – direkt startbar, ganz ohne Bewertung.",
@@ -5816,7 +6157,8 @@ registerColocatedStatic({
     sv: "Dina favoritkombinationer – starta när som helst med ett tryck.",
     da: "Personlige favoritopsætning – klare til at startes med ét tryk, helt uden vurdering.",
     no: "Personlige favorittoppsett – klare til å startes med ett trykk, helt uten vurdering.",
-    el: "Οι αγαπημένες σου ρυθμίσεις, έτοιμες με ένα πάτημα."
+    el: "Οι αγαπημένες σου ρυθμίσεις, έτοιμες με ένα πάτημα.",
+    fi: "Omat suosikkiyhdistelmäsi – käynnistät ne yhdellä napautuksella."
   },
   "space.mixCreateBtn": {
     de: "+ Neuen Mix erstellen",
@@ -5833,7 +6175,8 @@ registerColocatedStatic({
     sv: "+ Skapa ny mix",
     da: "+ Lag ny mix",
     no: "+ Lag ny miks",
-    el: "+ Δημιουργία νέου μιξ"
+    el: "+ Δημιουργία νέου μιξ",
+    fi: "+ Luo uusi yhdistelmä"
   },
   "space.mixSaveCurrentBtn": {
     de: "Aktuelle Übung merken",
@@ -5850,7 +6193,8 @@ registerColocatedStatic({
     sv: "Spara aktuell övning",
     da: "Gem denne øvelse",
     no: "Lagre gjeldende øvelse",
-    el: "Αποθήκευση τρέχουσας άσκησης"
+    el: "Αποθήκευση τρέχουσας άσκησης",
+    fi: "Tallenna nykyinen harjoitus"
   },
   "space.mixNameLabel": {
     de: "Name des Mixes",
@@ -5867,7 +6211,8 @@ registerColocatedStatic({
     sv: "Mixens namn",
     da: "Navn på mixet",
     no: "Navn på miksen",
-    el: "Όνομα μιξ"
+    el: "Όνομα μιξ",
+    fi: "Yhdistelmän nimi"
   },
   "space.mixNamePlaceholder": {
     de: "z. B. Abend-Routine",
@@ -5884,7 +6229,8 @@ registerColocatedStatic({
     sv: "t.ex. Kvällsrutin",
     da: "f.eks. Aftenrutine",
     no: "f.eks. Kveldsrutine",
-    el: "π.χ. Βραδινή ρουτίνα"
+    el: "π.χ. Βραδινή ρουτίνα",
+    fi: "esim. Iltarutiini"
   },
   "space.mixModuleLabel": {
     de: "Übung",
@@ -5901,7 +6247,8 @@ registerColocatedStatic({
     sv: "Övning",
     da: "Øvelse",
     no: "Øvelse",
-    el: "Άσκηση"
+    el: "Άσκηση",
+    fi: "Harjoitus"
   },
   "space.mixLevelLabel": {
     de: "Stufe / Umfang",
@@ -5918,7 +6265,8 @@ registerColocatedStatic({
     sv: "Nivå / omfång",
     da: "Niveau / omfang",
     no: "Nivå / omfang",
-    el: "Επίπεδο / Έκταση"
+    el: "Επίπεδο / Έκταση",
+    fi: "Taso / laajuus"
   },
   "space.mixBpmLabel": {
     de: "Tempo",
@@ -5935,7 +6283,8 @@ registerColocatedStatic({
     sv: "Tempo",
     da: "Tempo",
     no: "Tempo",
-    el: "Τέμπο"
+    el: "Τέμπο",
+    fi: "Tempo"
   },
   "space.mixBpmDefault": {
     de: "Standardtempo",
@@ -5952,7 +6301,8 @@ registerColocatedStatic({
     sv: "Standardtempo",
     da: "Standardtempo",
     no: "Standardtempo",
-    el: "Τυπικό τέμπο"
+    el: "Τυπικό τέμπο",
+    fi: "Oletustempo"
   },
   "space.mixBpm70": {
     de: "70 BPM (Ruhig)",
@@ -5969,7 +6319,8 @@ registerColocatedStatic({
     sv: "70\u00a0BPM (lugnt)",
     da: "70 BPM (Rolig)",
     no: "70 BPM (Rolig)",
-    el: "70\u00a0BPM (ήρεμα)"
+    el: "70\u00a0BPM (ήρεμα)",
+    fi: "70\u00a0BPM (rauhallinen)"
   },
   "space.mixBpm85": {
     de: "85 BPM (Entspannt)",
@@ -5986,7 +6337,8 @@ registerColocatedStatic({
     sv: "85\u00a0BPM (avspänt)",
     da: "85 BPM (Afslappet)",
     no: "85 BPM (Avslappet)",
-    el: "85\u00a0BPM (χαλαρά)"
+    el: "85\u00a0BPM (χαλαρά)",
+    fi: "85\u00a0BPM (rento)"
   },
   "space.mixBpm95": {
     de: "95 BPM (Mittel)",
@@ -6003,7 +6355,8 @@ registerColocatedStatic({
     sv: "95\u00a0BPM (medel)",
     da: "95 BPM (Middel)",
     no: "95 BPM (Middels)",
-    el: "95\u00a0BPM (μέτρια)"
+    el: "95\u00a0BPM (μέτρια)",
+    fi: "95\u00a0BPM (keskitempo)"
   },
   "space.mixBpm110": {
     de: "110 BPM (Flott)",
@@ -6020,7 +6373,8 @@ registerColocatedStatic({
     sv: "110\u00a0BPM (raskt)",
     da: "110 BPM (Livlig)",
     no: "110 BPM (Livlig)",
-    el: "110\u00a0BPM (ζωηρά)"
+    el: "110\u00a0BPM (ζωηρά)",
+    fi: "110\u00a0BPM (reipas)"
   },
   "space.mixBpm125": {
     de: "125 BPM (Sportlich)",
@@ -6037,7 +6391,8 @@ registerColocatedStatic({
     sv: "125\u00a0BPM (sportigt)",
     da: "125 BPM (Frisk)",
     no: "125 BPM (Frisk)",
-    el: "125\u00a0BPM (γρήγορα)"
+    el: "125\u00a0BPM (γρήγορα)",
+    fi: "125\u00a0BPM (vauhdikas)"
   },
   "space.mixSaveBtn": {
     de: "Mix speichern",
@@ -6054,7 +6409,8 @@ registerColocatedStatic({
     sv: "Spara mix",
     da: "Gem mix",
     no: "Lagre miks",
-    el: "Αποθήκευση μιξ"
+    el: "Αποθήκευση μιξ",
+    fi: "Tallenna yhdistelmä"
   },
   "space.mixCancelBtn": {
     de: "Abbrechen",
@@ -6071,7 +6427,8 @@ registerColocatedStatic({
     sv: "Avbryt",
     da: "Annuller",
     no: "Avbryt",
-    el: "Ακύρωση"
+    el: "Ακύρωση",
+    fi: "Peruuta"
   },
   "space.notationTitle": {
     de: "Musikalische Schreibweise",
@@ -6088,7 +6445,8 @@ registerColocatedStatic({
     sv: "Musikaliskt skrivsätt",
     da: "Musikalsk skrivemåde",
     no: "Musikalsk skrivemåte",
-    el: "Μουσική γραφή"
+    el: "Μουσική γραφή",
+    fi: "Musiikin merkintätavat"
   },
   "space.notationSub": {
     de: "Tonnamen und Beschriftungen in deinen Übungen.",
@@ -6105,7 +6463,8 @@ registerColocatedStatic({
     sv: "Notnamn och beteckningar som används i dina övningar.",
     da: "Vælg, hvordan tonenavnene skal vises i dine øvelser.",
     no: "Tonenavn og merking som brukes i øvelsene dine.",
-    el: "Ονόματα νοτών και ετικέτες στις ασκήσεις σου."
+    el: "Ονόματα νοτών και ετικέτες στις ασκήσεις σου.",
+    fi: "Harjoituksissa käytettävät sävelnimet ja merkinnät."
   },
   "space.notationSystem": {
     de: "Notensystem",
@@ -6122,7 +6481,8 @@ registerColocatedStatic({
     sv: "Tonnamn",
     da: "Tonenavne",
     no: "Tonenavn",
-    el: "Ονομασία των φθόγγων"
+    el: "Ονομασία των φθόγγων",
+    fi: "Sävelnimet"
   },
   "space.notationDe": {
     de: "Deutsch (H / B / Cis)",
@@ -6139,7 +6499,8 @@ registerColocatedStatic({
     sv: "Traditionell (H / B / Ciss)",
     da: "Dansk (H / B / Cis)",
     no: "Norsk (H / B / Ciss)",
-    el: "Γερμανική (H / B / Cis)"
+    el: "Γερμανική (H / B / Cis)",
+    fi: "Suomalainen (H / B / Cis)"
   },
   "space.notationIntl": {
     de: "International (B / Bb / C#)",
@@ -6156,7 +6517,8 @@ registerColocatedStatic({
     sv: "Internationell (B / Bb / C#)",
     da: "International (B / Bb / C#)",
     no: "Internasjonal (B / Bb / C#)",
-    el: "Διεθνής (B / Bb / C#)"
+    el: "Διεθνής (B / Bb / C#)",
+    fi: "Kansainvälinen (B / Bb / C#)"
   },
   "space.intervalNotationSystem": {
     de: "Intervall-Namensgebung",
@@ -6173,7 +6535,8 @@ registerColocatedStatic({
     sv: "Intervallnamn",
     da: "Intervalnavn",
     no: "Intervallnavn",
-    el: "Ονομασία διαστημάτων"
+    el: "Ονομασία διαστημάτων",
+    fi: "Intervallien merkintä"
   },
   "space.intervalNotationDe": {
     de: "Deutsch (P / G / k)",
@@ -6190,7 +6553,8 @@ registerColocatedStatic({
     sv: "Tysk (P / G / k)",
     da: "Tysk (P / G / k)",
     no: "Tysk (P / G / k)",
-    el: "Γερμανική (P / G / k)"
+    el: "Γερμανική (P / G / k)",
+    fi: "Suomalainen (P / s / p)"
   },
   "space.intervalNotationIntl": {
     de: "International (P / M / m)",
@@ -6207,7 +6571,8 @@ registerColocatedStatic({
     sv: "Internationell (P / M / m)",
     da: "International (P / M / m)",
     no: "Internasjonal (P / M / m)",
-    el: "Διεθνής (P / M / m)"
+    el: "Διεθνής (P / M / m)",
+    fi: "Kansainvälinen (P / M / m)"
   },
   "space.solfegeLabelSystem": {
     de: "Klaviatur-Beschriftung (Solfège & Melodie)",
@@ -6224,7 +6589,8 @@ registerColocatedStatic({
     sv: "Etiketter på klaviaturen (solfège och melodi)",
     da: "Klaviatur-markering (solfège og melodi)",
     no: "Klaviatur-merking (solfège og melodi)",
-    el: "Ετικέτες πλήκτρων (σολφέζ και μελωδίες)"
+    el: "Ετικέτες πλήκτρων (σολφέζ και μελωδίες)",
+    fi: "Koskettimiston merkinnät (solmisaatio ja melodiat)"
   },
   "space.solfegeSyllables": {
     de: "Silben (Do – Ti)",
@@ -6241,7 +6607,8 @@ registerColocatedStatic({
     sv: "Stavelser (Do – Ti)",
     da: "Stavelser (Do – Ti)",
     no: "Stavelser (Do – Ti)",
-    el: "Συλλαβές (Do – Ti)"
+    el: "Συλλαβές (Do – Ti)",
+    fi: "Tavut (Do – Ti)"
   },
   "space.solfegeNumbers": {
     de: "Stufenzahlen (1 – 7)",
@@ -6258,7 +6625,8 @@ registerColocatedStatic({
     sv: "Skalsteg (1 – 7)",
     da: "Skalatrin (1 – 7)",
     no: "Skalatrinn (1 – 7)",
-    el: "Αριθμοί βαθμίδων (1 – 7)"
+    el: "Αριθμοί βαθμίδων (1 – 7)",
+    fi: "Asteiden numerot (1 – 7)"
   },
   "space.harmonyLabelSystem": {
     de: "Akkordbezeichnung (Kadenzen)",
@@ -6275,7 +6643,8 @@ registerColocatedStatic({
     sv: "Ackordbeteckning (kadenser)",
     da: "Akkordbetegnelse (kadencer)",
     no: "Akkordbetegnelse (kadenser)",
-    el: "Ετικέτες συγχορδιών (πτώσεις)"
+    el: "Ετικέτες συγχορδιών (πτώσεις)",
+    fi: "Sointujen merkintä (kadenssit)"
   },
   "space.harmonyRoman": {
     de: "Stufen (I – IV – V)",
@@ -6292,7 +6661,8 @@ registerColocatedStatic({
     sv: "Steg (I – IV – V)",
     da: "Trin (I – IV – V)",
     no: "Trinn (I – IV – V)",
-    el: "Βαθμίδες (I – IV – V)"
+    el: "Βαθμίδες (I – IV – V)",
+    fi: "Asteet (I – IV – V)"
   },
   "space.harmonyFunctions": {
     de: "Funktionen (T – S – D)",
@@ -6309,7 +6679,8 @@ registerColocatedStatic({
     sv: "Funktioner (T – S – D)",
     da: "Funktioner (T – S – D)",
     no: "Funksjoner (T – S – D)",
-    el: "Λειτουργίες (T – S – D)"
+    el: "Λειτουργίες (T – S – D)",
+    fi: "Tehot (T – S – D)"
   },
   "space.backupTitle": {
     de: "Lokal & Privat",
@@ -6326,7 +6697,8 @@ registerColocatedStatic({
     sv: "Lokalt och privat",
     da: "Lokalt og privat",
     no: "Lokalt og privat",
-    el: "Τοπικά και ιδιωτικά"
+    el: "Τοπικά και ιδιωτικά",
+    fi: "Paikallinen ja yksityinen"
   },
   "space.backupInfoAria": {
     de: "Infos zu Lokal & Privat",
@@ -6343,7 +6715,8 @@ registerColocatedStatic({
     sv: "Info om lokalt och privat",
     da: "Info om Lokalt og privat",
     no: "Info om Lokalt og privat",
-    el: "Πληροφορίες για «Τοπικά και ιδιωτικά»"
+    el: "Πληροφορίες για «Τοπικά και ιδιωτικά»",
+    fi: "Tietoa paikallisuudesta ja yksityisyydestä"
   },
   "space.privacyInfoLocalTitle": {
     de: "100 % lokal auf deinem Gerät",
@@ -6360,7 +6733,8 @@ registerColocatedStatic({
     sv: "100\u00a0% lokalt på din enhet",
     da: "100 % lokalt på din enhed",
     no: "100 % lokalt på enheten din",
-    el: "100\u00a0% τοπικά στη συσκευή σου"
+    el: "100\u00a0% τοπικά στη συσκευή σου",
+    fi: "100\u00a0% paikallisesti laitteellasi"
   },
   "space.privacyInfoLocalBody": {
     de: "Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
@@ -6377,7 +6751,8 @@ registerColocatedStatic({
     sv: "Inget konto, ingen egen server, ingen spårning. Lauscher sparar din profil, dina framsteg och dina inställningar lokalt på enheten (undantaget enhetens säkerhetskopior eller kopior du själv delar). Mikrofonen analyseras bara direkt och sparas aldrig som ljud.",
     da: "Ingen konto, ingen egen server, ingen sporing – Lauscher gemmer profil, øvestatus og indstillinger lokalt på din enhed (bortset fra enhedens sikkerhedskopier eller egne eksporter). Mikrofoninput analyseres kun direkte og gemmes aldrig som lyd.",
     no: "Ingen konto, ingen egen server, ingen sporing – Lauscher lagrer profil, øvingsstatus og innstillinger lokalt på enheten din (bortsett fra enhetens sikkerhetskopier eller egne eksporter). Mikrofoninndata analyseres bare direkte og lagres aldri som lyd.",
-    el: "Χωρίς λογαριασμό, χωρίς δικό μας διακομιστή, χωρίς παρακολούθηση. Ο Lauscher αποθηκεύει το προφίλ, την πρόοδο και τις ρυθμίσεις σου τοπικά στη συσκευή (εξαιρούνται αντίγραφα της συσκευής ή όσα μοιράζεσαι εσύ). Το μικρόφωνο αναλύεται μόνο ζωντανά και ποτέ δεν αποθηκεύεται ως ήχος."
+    el: "Χωρίς λογαριασμό, χωρίς δικό μας διακομιστή, χωρίς παρακολούθηση. Ο Lauscher αποθηκεύει το προφίλ, την πρόοδο και τις ρυθμίσεις σου τοπικά στη συσκευή (εξαιρούνται αντίγραφα της συσκευής ή όσα μοιράζεσαι εσύ). Το μικρόφωνο αναλύεται μόνο ζωντανά και ποτέ δεν αποθηκεύεται ως ήχος.",
+    fi: "Ei tiliä, ei omaa palvelinta, ei seurantaa – Lauscher tallentaa profiilisi, edistymisesi ja asetuksesi vain omalle laitteellesi (lukuun ottamatta laitteen varmuuskopioita ja itse jakamiasi varmuuskopioita). Mikrofonin signaali analysoidaan vain reaaliajassa, eikä sitä koskaan tallenneta äänenä."
   },
   "space.privacyInfoBackupTitle": {
     de: "Was „Profil sichern“ enthält",
@@ -6394,7 +6769,8 @@ registerColocatedStatic({
     sv: "Vad ”Säkerhetskopiera profil” innehåller",
     da: "Hvad »Sikkerhedskopier profil« indeholder",
     no: "Hva «Sikkerhetskopier profil» inneholder",
-    el: "Τι περιλαμβάνει το «Αντίγραφο προφίλ»"
+    el: "Τι περιλαμβάνει το «Αντίγραφο προφίλ»",
+    fi: "Mitä ”Varmuuskopioi profiili” sisältää"
   },
   "space.privacyInfoBackupBody": {
     de: "Eine unverschlüsselte Sicherungsdatei (.json) für den Gerätewechsel: Name & Instrumente, Übungsstand, Prüfungsverlauf, Meilensteine, eine gespeicherte Übungsstatistik, eigene Mixe, eigene Themes, Erinnerungen und Darstellung (ohne Eltern-PIN).",
@@ -6411,7 +6787,8 @@ registerColocatedStatic({
     sv: "En okrypterad säkerhetskopia (.json) för byte av enhet: namn och instrument, framsteg, provhistorik, milstolpar, eventuell sparad övningsstatistik, egna mixar, egna teman, påminnelser och visningsinställningar (utan föräldra-PIN).",
     da: "En ukrypteret sikkerhedskopifil (.json) for skift af enhed: navn og instrumenter, øvestatus, prøvehistorik, milepæle, eventuel gemt øvestatistik, egne mix, egne temaer, påmindelser og visningsindstillinger (uden forældre-PIN).",
     no: "En ukryptert sikkerhetskopifil (.json) for enhetsbytte: navn og instrumenter, øvingsstatus, prøvehistorikk, milepæler, eventuell lagret øvingsstatistikk, egne mikser, egne temaer, påminnelser og visningsinnstillinger (uten foreldre-PIN).",
-    el: "Ένα μη κρυπτογραφημένο αρχείο (.json) για αλλαγή συσκευής: όνομα και όργανα, πρόοδος, ιστορικό εξετάσεων, ορόσημα, τυχόν στατιστικά εξάσκησης, δικά σου μιξ και θέματα, υπενθυμίσεις και ρυθμίσεις εμφάνισης (χωρίς το γονικό PIN)."
+    el: "Ένα μη κρυπτογραφημένο αρχείο (.json) για αλλαγή συσκευής: όνομα και όργανα, πρόοδος, ιστορικό εξετάσεων, ορόσημα, τυχόν στατιστικά εξάσκησης, δικά σου μιξ και θέματα, υπενθυμίσεις και ρυθμίσεις εμφάνισης (χωρίς το γονικό PIN).",
+    fi: "Salaamaton varmuuskopiotiedosto (.json) laitteen vaihtoa varten: nimi ja soittimet, edistyminen, koehistoria, saavutukset, mahdollisesti tallennetut harjoitustilastot, omat yhdistelmät, omat teemat, muistutukset ja näyttöasetukset (ilman vanhempien PIN-koodia)."
   },
   "space.privacyInfoTransferTitle": {
     de: "Gerätewechsel & Wiederherstellen",
@@ -6428,7 +6805,8 @@ registerColocatedStatic({
     sv: "Byta enhet och återställa",
     da: "Skift af enhed og gendannelse",
     no: "Enhetsbytte og gjenoppretting",
-    el: "Αλλαγή συσκευής και επαναφορά"
+    el: "Αλλαγή συσκευής και επαναφορά",
+    fi: "Laitteen vaihto ja palautus"
   },
   "space.privacyInfoTransferBody": {
     de: "Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein Profil und Lernstand sind sofort wieder da. Die Übungsstatistik bleibt dort ausgeschaltet, bis du sie einschaltest. Die Datei lässt sich direkt über „Teilen“ übertragen.",
@@ -6445,7 +6823,8 @@ registerColocatedStatic({
     sv: "Öppna Lauscher på din nya enhet och tryck på ”Läs in profil”, så är din profil och dina framsteg tillbaka direkt. Övningsstatistiken är avstängd där tills du slår på den. Du kan föra över filen direkt via ”Dela”.",
     da: "Åbn Lauscher på den nye enhed og tryk på »Indlæs profil« – så er profilen og læringsstatus tilbage med det samme. Øvestatistikken forbliver slået fra der til du slår den til. Du kan overføre filen direkte via »Del«.",
     no: "Åpne Lauscher på den nye enheten og trykk på «Last inn profil» – så er profilen og læringsstatusen tilbake med én gang. Øvingsstatistikken forblir slått av der til du slår den på. Du kan overføre filen direkte via «Del».",
-    el: "Άνοιξε τον Lauscher στη νέα συσκευή και πάτησε «Φόρτωση προφίλ». Το προφίλ και η πρόοδός σου επιστρέφουν αμέσως. Τα στατιστικά εξάσκησης μένουν εκεί κλειστά, μέχρι να τα ενεργοποιήσεις. Μπορείς να μεταφέρεις το αρχείο απευθείας με «Κοινοποίηση»."
+    el: "Άνοιξε τον Lauscher στη νέα συσκευή και πάτησε «Φόρτωση προφίλ». Το προφίλ και η πρόοδός σου επιστρέφουν αμέσως. Τα στατιστικά εξάσκησης μένουν εκεί κλειστά, μέχρι να τα ενεργοποιήσεις. Μπορείς να μεταφέρεις το αρχείο απευθείας με «Κοινοποίηση».",
+    fi: "Avaa Lauscher uudella laitteella ja napauta ”Lataa profiili” – profiilisi ja edistymisesi palaavat heti. Harjoitustilastot pysyvät siellä pois päältä, kunnes kytket ne päälle. Voit siirtää tiedoston suoraan toiminnolla ”Jaa”."
   },
   "space.privacyInfoTipTitle": {
     de: "Wann sich eine Sicherung lohnt",
@@ -6462,7 +6841,8 @@ registerColocatedStatic({
     sv: "När en säkerhetskopia lönar sig",
     da: "Når en sikkerhedskopi er ekstra nyttig",
     no: "Når en sikkerhetskopi er ekstra nyttig",
-    el: "Πότε αξίζει ένα αντίγραφο"
+    el: "Πότε αξίζει ένα αντίγραφο",
+    fi: "Milloin varmuuskopio on erityisen hyödyllinen"
   },
   "space.privacyInfoTipBody": {
     de: "Vor einem Gerätewechsel, einer Neuinstallation oder dem Löschen von Browser-Daten. Im mobilen Safari empfiehlt sich eine gelegentliche Sicherung, da iOS ungenutzte Website-Daten nach 7 Tagen bereinigen kann.",
@@ -6479,7 +6859,8 @@ registerColocatedStatic({
     sv: "Innan du byter enhet, installerar om appen eller rensar webbläsardata. I Safari på mobilen rekommenderas en säkerhetskopia då och då, eftersom iOS kan radera oanvända webbplatsdata efter 7\u00a0dagar.",
     da: "Før et skift af enhed, ny installation eller sletning af browserdata. I mobil-Safari anbefales en sikkerhedskopi af og til, siden iOS kan slette ubrugte webstedsdata efter 7 dage.",
     no: "Før et enhetsbytte, ny installasjon eller sletting av nettleserdata. I mobil-Safari anbefales en sikkerhetskopi av og til, siden iOS kan slette ubrukte nettsteddata etter 7 dager.",
-    el: "Πριν από αλλαγή συσκευής, επανεγκατάσταση της εφαρμογής ή διαγραφή δεδομένων του προγράμματος περιήγησης. Στο Safari για κινητά συνιστάται ένα αντίγραφο κάπου κάπου, γιατί το iOS μπορεί να σβήσει αχρησιμοποίητα δεδομένα ιστοτόπων μετά από 7\u00a0ημέρες."
+    el: "Πριν από αλλαγή συσκευής, επανεγκατάσταση της εφαρμογής ή διαγραφή δεδομένων του προγράμματος περιήγησης. Στο Safari για κινητά συνιστάται ένα αντίγραφο κάπου κάπου, γιατί το iOS μπορεί να σβήσει αχρησιμοποίητα δεδομένα ιστοτόπων μετά από 7\u00a0ημέρες.",
+    fi: "Ennen laitteen vaihtoa, sovelluksen uudelleenasennusta tai selaintietojen tyhjennystä. Mobiili-Safarissa varmuuskopio kannattaa tehdä silloin tällöin, koska iOS voi poistaa käyttämättömien sivustojen tiedot 7\u00a0päivän jälkeen."
   },
   "space.privacyInfoDoneBtn": {
     de: "Verstanden",
@@ -6496,7 +6877,8 @@ registerColocatedStatic({
     sv: "Okej",
     da: "Forstået",
     no: "Forstått",
-    el: "Κατάλαβα"
+    el: "Κατάλαβα",
+    fi: "Selvä"
   },
   "space.safariStorageHint": {
     de: "Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.",
@@ -6513,7 +6895,8 @@ registerColocatedStatic({
     sv: "Info för Safari: iOS raderar lokala data för webbplatser som inte har öppnats på 7 dagar. Säkerhetskopiera din profil då och då. Som app på hemskärmen (”Dela → Lägg till på hemskärmen”) finns dina data kvar, men den börjar med ett eget lagringsutrymme. Säkerhetskopiera därför profilen först och läs in den där.",
     da: "Tip for Safari: iOS sletter lokale data for websider som ikke har været åbnet på 7 dage. Tag sikkerhedskopi af profilen af og til. Som app på hjemmeskærmen (»Del → Tilføj på hjemmeskærm«) beholdes dataene – men den starter med egen lagring, så sikkerhedskopier profilen først og last den ind der.",
     no: "Tips for Safari: iOS sletter lokale data for nettsider som ikke har vært åpnet på 7 dager. Ta sikkerhetskopi av profilen av og til. Som app på Hjem-skjermen («Del → Legg til på Hjem-skjerm») beholdes dataene – men den starter med egen lagring, så sikkerhetskopier profilen først og last den inn der.",
-    el: "Σημείωση για το Safari: το iOS διαγράφει τοπικά δεδομένα ιστοτόπων που δεν άνοιξαν για 7 ημέρες. Κράτα κάπου κάπου αντίγραφο του προφίλ σου. Ως εφαρμογή στην οθόνη Αφετηρίας («Κοινή χρήση → Προσθήκη στην οθόνη Αφετηρίας») τα δεδομένα διατηρούνται, αλλά ξεκινά με δικό της χώρο αποθήκευσης. Γι’ αυτό φτιάξε πρώτα αντίγραφο και φόρτωσέ το εκεί."
+    el: "Σημείωση για το Safari: το iOS διαγράφει τοπικά δεδομένα ιστοτόπων που δεν άνοιξαν για 7 ημέρες. Κράτα κάπου κάπου αντίγραφο του προφίλ σου. Ως εφαρμογή στην οθόνη Αφετηρίας («Κοινή χρήση → Προσθήκη στην οθόνη Αφετηρίας») τα δεδομένα διατηρούνται, αλλά ξεκινά με δικό της χώρο αποθήκευσης. Γι’ αυτό φτιάξε πρώτα αντίγραφο και φόρτωσέ το εκεί.",
+    fi: "Huomautus Safarista: iOS poistaa sellaisten verkkosivujen paikalliset tiedot, joita ei ole avattu 7 päivään. Varmuuskopioi profiilisi silloin tällöin. Kun lisäät sovelluksen Koti-valikkoon (”Jaa → Lisää Koti-valikkoon”), tietosi säilyvät – mutta sovellus aloittaa omalla tallennustilallaan, joten varmuuskopioi profiili ensin ja lataa se siellä."
   },
   "space.backupDisclosureSummary": {
     de: "Datensicherung & Profil zurücksetzen",
@@ -6530,7 +6913,8 @@ registerColocatedStatic({
     sv: "Säkerhetskopiering och återställning av profil",
     da: "Sikkerhedskopi og nulstil profil",
     no: "Sikkerhetskopi og tilbakestill profil",
-    el: "Αντίγραφο και επαναφορά προφίλ"
+    el: "Αντίγραφο και επαναφορά προφίλ",
+    fi: "Varmuuskopioi ja nollaa profiili"
   },
   "space.backupSub": {
     de: "Kein Server, kein Tracking – deine Vorlieben & Prüfungen bleiben lokal und lassen sich als Datei sichern.",
@@ -6547,7 +6931,8 @@ registerColocatedStatic({
     sv: "Ingen server, ingen spårning. Dina inställningar och din provhistorik stannar lokalt och kan sparas som en fil.",
     da: "Ingen server, ingen sporing – indstillingerne og dine prøver forbliver lokale og kan gemmes som en fil.",
     no: "Ingen server, ingen sporing – innstillingene og prøvene dine forblir lokale og kan lagres som en fil.",
-    el: "Χωρίς διακομιστή και παρακολούθηση. Προτιμήσεις και ιστορικό εξετάσεων μένουν τοπικά και αποθηκεύονται ως αρχείο."
+    el: "Χωρίς διακομιστή και παρακολούθηση. Προτιμήσεις και ιστορικό εξετάσεων μένουν τοπικά και αποθηκεύονται ως αρχείο.",
+    fi: "Ei palvelinta, ei seurantaa – asetuksesi ja koehistoriasi pysyvät omalla laitteellasi, ja voit varmuuskopioida ne tiedostona."
   },
   "space.exportBtn": {
     de: "Profil sichern",
@@ -6564,7 +6949,8 @@ registerColocatedStatic({
     sv: "Säkerhetskopiera profil",
     da: "Sikkerhedskopier profil",
     no: "Sikkerhetskopier profil",
-    el: "Αντίγραφο προφίλ"
+    el: "Αντίγραφο προφίλ",
+    fi: "Varmuuskopioi profiili"
   },
   "space.backupContents": {
     de: "„Profil sichern“ speichert alles für einen Gerätewechsel in einer Datei: Profil, Übungsstand, Prüfungsverlauf, Meilensteine und Darstellung.",
@@ -6581,7 +6967,8 @@ registerColocatedStatic({
     sv: "”Säkerhetskopiera profil” sparar allt du behöver för att byta enhet i en fil: profil, framsteg, provhistorik, milstolpar och visningsinställningar.",
     da: "»Sikkerhedskopier profil« gemmer alt for et skift af enhed i én fil: profil, øvestatus, prøvehistorik, milepæle og visningsindstillinger.",
     no: "«Sikkerhetskopier profil» lagrer alt for et enhetsbytte i én fil: profil, øvingsstatus, prøvehistorikk, milepæler og visningsinnstillinger.",
-    el: "Το «Αντίγραφο προφίλ» αποθηκεύει σε ένα αρχείο όλα όσα χρειάζεσαι για αλλαγή συσκευής: προφίλ, πρόοδο, ιστορικό εξετάσεων, ορόσημα και ρυθμίσεις εμφάνισης."
+    el: "Το «Αντίγραφο προφίλ» αποθηκεύει σε ένα αρχείο όλα όσα χρειάζεσαι για αλλαγή συσκευής: προφίλ, πρόοδο, ιστορικό εξετάσεων, ορόσημα και ρυθμίσεις εμφάνισης.",
+    fi: "”Varmuuskopioi profiili” tallentaa kaiken laitteen vaihtoon tarvittavan yhteen tiedostoon: profiilin, edistymisen, koehistorian, saavutukset ja näyttöasetukset."
   },
   "space.exportChooseHint": {
     de: "Wie möchtest du dein Profil sichern?",
@@ -6598,7 +6985,8 @@ registerColocatedStatic({
     sv: "Hur vill du säkerhetskopiera din profil?",
     da: "Hvordan vil du sikkerhedskopiere din profil?",
     no: "Hvordan vil du sikkerhetskopiere profilen din?",
-    el: "Πώς θέλεις να κρατήσεις αντίγραφο του προφίλ σου;"
+    el: "Πώς θέλεις να κρατήσεις αντίγραφο του προφίλ σου;",
+    fi: "Miten haluat varmuuskopioida profiilisi?"
   },
   "space.exportSaveLocalBtn": {
     de: "Auf Gerät speichern",
@@ -6615,7 +7003,8 @@ registerColocatedStatic({
     sv: "Spara på enheten",
     da: "Gem på enhed",
     no: "Lagre på enhet",
-    el: "Αποθήκευση στη συσκευή"
+    el: "Αποθήκευση στη συσκευή",
+    fi: "Tallenna laitteelle"
   },
   "space.exportShareBtn": {
     de: "Teilen …",
@@ -6632,7 +7021,8 @@ registerColocatedStatic({
     sv: "Dela\u00a0…",
     da: "Del …",
     no: "Del …",
-    el: "Κοινοποίηση\u00a0…"
+    el: "Κοινοποίηση\u00a0…",
+    fi: "Jaa\u00a0…"
   },
   "space.importBtn": {
     de: "Profil laden",
@@ -6649,7 +7039,8 @@ registerColocatedStatic({
     sv: "Läs in profil",
     da: "Indlæs profil",
     no: "Last inn profil",
-    el: "Φόρτωση προφίλ"
+    el: "Φόρτωση προφίλ",
+    fi: "Lataa profiili"
   },
   "profileImport.heading": {
     de: "Profil laden?",
@@ -6666,7 +7057,8 @@ registerColocatedStatic({
     sv: "Läsa in profilen?",
     da: "Indlæs profil?",
     no: "Laste inn profil?",
-    el: "Φόρτωση προφίλ;"
+    el: "Φόρτωση προφίλ;",
+    fi: "Ladataanko profiili?"
   },
   "profileImport.introWelcome": {
     de: "Lauscher übernimmt diese Sicherung mit Übungsstand, Prüfungen und Meilensteinen – die Einrichtung entfällt.",
@@ -6683,7 +7075,8 @@ registerColocatedStatic({
     sv: "Lauscher tar över säkerhetskopian med dina framsteg, prov och milstolpar – ingen konfigurering behövs.",
     da: "Lauscher indlæser dine fremskridt, prøver og milepæle fra sikkerhedskopien og springer opsætningen over.",
     no: "Lauscher tar i bruk denne sikkerhetskopien med øvingsstatus, prøver og milepæler – oppsettet hoppes over.",
-    el: "Ο Lauscher παίρνει από αυτό το αντίγραφο την πρόοδο, τις εξετάσεις και τα ορόσημά σου. Δεν χρειάζεται ρύθμιση."
+    el: "Ο Lauscher παίρνει από αυτό το αντίγραφο την πρόοδο, τις εξετάσεις και τα ορόσημά σου. Δεν χρειάζεται ρύθμιση.",
+    fi: "Lauscher ottaa käyttöön tämän varmuuskopion edistymisineen, kokeineen ja saavutuksineen – käyttöönottoa ei tarvita."
   },
   "profileImport.intro": {
     de: "Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.",
@@ -6700,7 +7093,8 @@ registerColocatedStatic({
     sv: "Säkerhetskopian ersätter din nuvarande profil på den här enheten – inklusive framsteg, prov och milstolpar.",
     da: "Sikkerhedskopien erstatter din nuværende profil på denne enhed – med øvestatus, prøver og milepæle.",
     no: "Sikkerhetskopien erstatter den nåværende profilen din på denne enheten – med øvingsstatus, prøver og milepæler.",
-    el: "Το αντίγραφο αντικαθιστά το τωρινό προφίλ σε αυτή τη συσκευή, μαζί με πρόοδο, εξετάσεις και ορόσημα."
+    el: "Το αντίγραφο αντικαθιστά το τωρινό προφίλ σε αυτή τη συσκευή, μαζί με πρόοδο, εξετάσεις και ορόσημα.",
+    fi: "Varmuuskopio korvaa tämän laitteen nykyisen profiilin – myös edistymisen, kokeet ja saavutukset."
   },
   "profileImport.dateLabel": {
     de: "Gesichert am",
@@ -6717,7 +7111,8 @@ registerColocatedStatic({
     sv: "Sparad den",
     da: "Gemt",
     no: "Lagret",
-    el: "Ημερομηνία"
+    el: "Ημερομηνία",
+    fi: "Tallennettu"
   },
   "profileImport.examsLabel": {
     de: "Prüfungen",
@@ -6734,7 +7129,8 @@ registerColocatedStatic({
     sv: "Prov",
     da: "Prøver",
     no: "Prøver",
-    el: "Εξετάσεις"
+    el: "Εξετάσεις",
+    fi: "Kokeet"
   },
   "profileImport.milestonesLabel": {
     de: "Meilensteine",
@@ -6751,7 +7147,8 @@ registerColocatedStatic({
     sv: "Milstolpar",
     da: "Milepæle",
     no: "Milepæler",
-    el: "Ορόσημα"
+    el: "Ορόσημα",
+    fi: "Saavutukset"
   },
   "profileImport.newerHint": {
     de: "Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.",
@@ -6768,7 +7165,8 @@ registerColocatedStatic({
     sv: "Säkerhetskopian kommer från en nyare version av Lauscher. Det som den här versionen inte känner till hoppas över.",
     da: "Denne sikkerhedskopi kommer fra en nyere version af Lauscher. Det som denne version ikke kender til endnu, bliver ikke taget med.",
     no: "Denne sikkerhetskopien kommer fra en nyere versjon av Lauscher. Det som denne versjonen ikke kjenner til ennå, blir ikke tatt med.",
-    el: "Το αντίγραφο προέρχεται από νεότερη έκδοση του Lauscher. Ό,τι δεν γνωρίζει ακόμη αυτή η έκδοση θα παραλειφθεί."
+    el: "Το αντίγραφο προέρχεται από νεότερη έκδοση του Lauscher. Ό,τι δεν γνωρίζει ακόμη αυτή η έκδοση θα παραλειφθεί.",
+    fi: "Tämä varmuuskopio on tehty Lauscherin uudemmalla versiolla. Kohdat, joita tämä versio ei vielä tunne, ohitetaan."
   },
   "profileImport.tip": {
     de: "Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.",
@@ -6785,7 +7183,8 @@ registerColocatedStatic({
     sv: "Tips: Säkerhetskopiera din nuvarande profil först om du vill behålla den.",
     da: "Tip: Sikkerhedskopier din nuværende profil først hvis du vil beholde den.",
     no: "Tips: Sikkerhetskopier din nåværende profil først hvis du vil beholde den.",
-    el: "Συμβουλή: αν θέλεις να κρατήσεις το τωρινό προφίλ, φτιάξε πρώτα αντίγραφό του."
+    el: "Συμβουλή: αν θέλεις να κρατήσεις το τωρινό προφίλ, φτιάξε πρώτα αντίγραφό του.",
+    fi: "Vinkki: varmuuskopioi ensin nykyinen profiilisi, jos haluat säilyttää sen."
   },
   "profileImport.cancelBtn": {
     de: "Abbrechen",
@@ -6802,7 +7201,8 @@ registerColocatedStatic({
     sv: "Avbryt",
     da: "Annuller",
     no: "Avbryt",
-    el: "Ακύρωση"
+    el: "Ακύρωση",
+    fi: "Peruuta"
   },
   "profileImport.confirmBtn": {
     de: "Laden & ersetzen",
@@ -6819,7 +7219,8 @@ registerColocatedStatic({
     sv: "Läs in och ersätt",
     da: "Indlæs og erstat",
     no: "Last inn og erstatt",
-    el: "Αντικατάσταση"
+    el: "Αντικατάσταση",
+    fi: "Lataa ja korvaa"
   },
   "space.resetBtn": {
     de: "Profil zurücksetzen",
@@ -6836,7 +7237,8 @@ registerColocatedStatic({
     sv: "Återställ profil",
     da: "Nulstil profil",
     no: "Tilbakestill profil",
-    el: "Επαναφορά προφίλ"
+    el: "Επαναφορά προφίλ",
+    fi: "Nollaa profiili"
   },
   "space.appResetBtn": {
     de: "App-Reset",
@@ -6853,7 +7255,8 @@ registerColocatedStatic({
     sv: "Återställning av appen",
     da: "Nulstil app",
     no: "Tilbakestill app",
-    el: "Επαναφορά εφαρμογής"
+    el: "Επαναφορά εφαρμογής",
+    fi: "Sovelluksen nollaus"
   },
   "space.examHistoryTitle": {
     de: "Prüfungsverlauf",
@@ -6870,7 +7273,8 @@ registerColocatedStatic({
     sv: "Provhistorik",
     da: "Prøvehistorik",
     no: "Prøvehistorikk",
-    el: "Ιστορικό εξετάσεων"
+    el: "Ιστορικό εξετάσεων",
+    fi: "Koehistoria"
   },
   "space.examHistorySub": {
     de: "Deine abgeschlossenen Kategorie-Prüfungen & Bestwerte (lokal auf deinem Gerät).",
@@ -6887,7 +7291,8 @@ registerColocatedStatic({
     sv: "Dina genomförda kategoriprov och personliga rekord (sparas lokalt på din enhet).",
     da: "Dine fuldførte kategoriprøver og bedste resultater (gemt lokalt på din enhed).",
     no: "Dine fullførte kategoriprøver og beste resultater (lagret lokalt på enheten din).",
-    el: "Οι ολοκληρωμένες εξετάσεις και τα καλύτερά σου αποτελέσματα (αποθηκευμένα τοπικά στη συσκευή)."
+    el: "Οι ολοκληρωμένες εξετάσεις και τα καλύτερά σου αποτελέσματα (αποθηκευμένα τοπικά στη συσκευή).",
+    fi: "Suorittamasi kategoriakokeet ja parhaat tuloksesi (tallennettu paikallisesti laitteellesi)."
   },
   "space.achievementsTitle": {
     de: "Meilensteine",
@@ -6904,7 +7309,8 @@ registerColocatedStatic({
     sv: "Milstolpar",
     da: "Milepæle",
     no: "Milepæler",
-    el: "Ορόσημα"
+    el: "Ορόσημα",
+    fi: "Saavutukset"
   },
   "space.achievementsSub": {
     de: "Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.",
@@ -6921,7 +7327,8 @@ registerColocatedStatic({
     sv: "Fina musikaliska minnen. Helt lokalt, utan press och kan stängas av när som helst.",
     da: "Små musikalske minder – 100 % lokalt, uden pres og altid mulig at slå fra.",
     no: "Små musikalske minner – 100 % lokalt, uten press og alltid mulig å slå av.",
-    el: "Μικρές μουσικές αναμνήσεις, 100 % τοπικά, χωρίς πίεση, και κρύβονται όποτε θέλεις."
+    el: "Μικρές μουσικές αναμνήσεις, 100 % τοπικά, χωρίς πίεση, και κρύβονται όποτε θέλεις.",
+    fi: "Pieniä musiikillisia muistoja – 100\u00a0% paikallisesti, ilman paineita ja milloin tahansa pois kytkettävissä."
   },
   "space.achievementsToggleAria": {
     de: "Meilensteine anzeigen",
@@ -6938,7 +7345,8 @@ registerColocatedStatic({
     sv: "Visa milstolpar",
     da: "Vis milepæle",
     no: "Vis milepæler",
-    el: "Εμφάνιση οροσήμων"
+    el: "Εμφάνιση οροσήμων",
+    fi: "Näytä saavutukset"
   },
   "space.examHistoryClear": {
     de: "Verlauf löschen",
@@ -6955,7 +7363,8 @@ registerColocatedStatic({
     sv: "Radera historik",
     da: "Slet historik",
     no: "Slett historikk",
-    el: "Διαγραφή ιστορικού"
+    el: "Διαγραφή ιστορικού",
+    fi: "Tyhjennä historia"
   },
   "space.examHistoryConfirmTitle": {
     de: "Prüfungsverlauf wirklich löschen?",
@@ -6972,7 +7381,8 @@ registerColocatedStatic({
     sv: "Vill du radera provhistoriken?",
     da: "Vil du virkelig slette prøvehistorikken?",
     no: "Vil du virkelig slette prøvehistorikken?",
-    el: "Διαγραφή ιστορικού εξετάσεων;"
+    el: "Διαγραφή ιστορικού εξετάσεων;",
+    fi: "Poistetaanko koehistoria?"
   },
   "space.examHistoryConfirmSub": {
     de: "Alle gespeicherten Prüfungsergebnisse und Bestwerte werden dauerhaft entfernt.",
@@ -6989,7 +7399,8 @@ registerColocatedStatic({
     sv: "Alla sparade provresultat och personliga rekord tas bort permanent.",
     da: "Alle gemte prøveresultater og personlige rekorder fjernes permanent.",
     no: "Alle lagrede prøveresultater og personlige rekorder fjernes permanent.",
-    el: "Όλα τα αποθηκευμένα αποτελέσματα και τα καλύτερά σου θα διαγραφούν οριστικά."
+    el: "Όλα τα αποθηκευμένα αποτελέσματα και τα καλύτερά σου θα διαγραφούν οριστικά.",
+    fi: "Kaikki tallennetut koetulokset ja parhaat tulokset poistetaan pysyvästi."
   },
   "space.examHistoryConfirmBtn": {
     de: "Endgültig löschen",
@@ -7006,7 +7417,8 @@ registerColocatedStatic({
     sv: "Radera permanent",
     da: "Slet permanent",
     no: "Slett permanent",
-    el: "Οριστική διαγραφή"
+    el: "Οριστική διαγραφή",
+    fi: "Poista lopullisesti"
   },
   "space.examHistoryCancelBtn": {
     de: "Abbrechen",
@@ -7023,7 +7435,8 @@ registerColocatedStatic({
     sv: "Avbryt",
     da: "Annuller",
     no: "Avbryt",
-    el: "Ακύρωση"
+    el: "Ακύρωση",
+    fi: "Peruuta"
   },
   "ex.keyBtnTitle": {
     de: "Tonart-Modus wählen",
@@ -7040,7 +7453,8 @@ registerColocatedStatic({
     sv: "Välj tonartsläge",
     da: "Vælg toneartmodus",
     no: "Velg toneartmodus",
-    el: "Επιλογή τρόπου τονικότητας"
+    el: "Επιλογή τρόπου τονικότητας",
+    fi: "Valitse sävellajitila"
   },
   "ex.notationKeyBtnTitle": {
     de: "Tonart & Generalvorzeichen fürs Notenlesen wählen",
@@ -7057,7 +7471,8 @@ registerColocatedStatic({
     sv: "Välj tonart för notläsning",
     da: "Vælg toneart og faste fortegn for nodelæsning",
     no: "Velg toneart og faste fortegn for notelesing",
-    el: "Επιλογή οπλισμού για ανάγνωση νοτών"
+    el: "Επιλογή οπλισμού για ανάγνωση νοτών",
+    fi: "Valitse nuotinluvun sävellaji"
   },
   "ex.notationPaceBtnTitle": {
     de: "Tempo für den Nur-Hören-Modus wählen",
@@ -7074,7 +7489,8 @@ registerColocatedStatic({
     sv: "Välj tempo för Bara lyssna",
     da: "Vælg tempo for »Lyt kun«",
     no: "Velg tempo for Bare lytt-modus",
-    el: "Επιλογή ταχύτητας για τη «Μόνο ακρόαση»"
+    el: "Επιλογή ταχύτητας για τη «Μόνο ακρόαση»",
+    fi: "Valitse Vain kuuntelu -tilan tempo"
   },
   "ex.paceSlowEdge": {
     de: "Langsam",
@@ -7091,7 +7507,8 @@ registerColocatedStatic({
     sv: "Långsamt",
     da: "Langsomt",
     no: "Sakte",
-    el: "Αργά"
+    el: "Αργά",
+    fi: "Hidas"
   },
   "ex.paceFastEdge": {
     de: "Schnell",
@@ -7108,7 +7525,8 @@ registerColocatedStatic({
     sv: "Snabbt",
     da: "Hurtigt",
     no: "Raskt",
-    el: "Γρήγορα"
+    el: "Γρήγορα",
+    fi: "Nopea"
   },
   "ex.notationPaceSliderAria": {
     de: "Tempo von langsam bis schnell",
@@ -7125,7 +7543,8 @@ registerColocatedStatic({
     sv: "Tempo från långsamt till snabbt",
     da: "Tempo fra langsomt til hurtigt",
     no: "Tempo fra sakte til raskt",
-    el: "Ταχύτητα από αργά έως γρήγορα"
+    el: "Ταχύτητα από αργά έως γρήγορα",
+    fi: "Tempo hitaasta nopeaan"
   },
   "ex.timeSigBtnTitle": {
     de: "Taktart wählen",
@@ -7142,7 +7561,8 @@ registerColocatedStatic({
     sv: "Välj taktart",
     da: "Vælg taktart",
     no: "Velg taktart",
-    el: "Επιλογή ένδειξης μέτρου"
+    el: "Επιλογή ένδειξης μέτρου",
+    fi: "Valitse tahtilaji"
   },
   "ex.melodyPulseTitle": {
     de: "Metrum-Puls während der Melodie ein-/ausschalten",
@@ -7159,7 +7579,8 @@ registerColocatedStatic({
     sv: "Slå på eller av taktpuls under melodin",
     da: "Slå taktpuls under melodien til eller fra",
     no: "Slå taktpuls under melodien av/på",
-    el: "Παλμός κατά τη μελωδία: ναι ή όχι"
+    el: "Παλμός κατά τη μελωδία: ναι ή όχι",
+    fi: "Näytä tai piilota syke melodian aikana"
   },
   "ex.bpmBtnTitle": {
     de: "Tempo-Schieberegler öffnen",
@@ -7176,7 +7597,8 @@ registerColocatedStatic({
     sv: "Öppna temporeglaget",
     da: "Åbn temporegulator",
     no: "Åpne temporegulator",
-    el: "Άνοιγμα ρυθμιστικού τέμπο"
+    el: "Άνοιγμα ρυθμιστικού τέμπο",
+    fi: "Avaa tempon liukusäädin"
   },
   "ex.tempoLabel": {
     de: "Tempo:",
@@ -7193,7 +7615,8 @@ registerColocatedStatic({
     sv: "Tempo:",
     da: "Tempo:",
     no: "Tempo:",
-    el: "Τέμπο:"
+    el: "Τέμπο:",
+    fi: "Tempo:"
   },
   "ex.random": {
     de: "Zufall",
@@ -7210,7 +7633,8 @@ registerColocatedStatic({
     sv: "Slump",
     da: "Tilfældig",
     no: "Tilfeldig",
-    el: "Τυχαία"
+    el: "Τυχαία",
+    fi: "Satunnainen"
   },
   "ex.keyLabel": {
     de: "Tonart:",
@@ -7227,7 +7651,8 @@ registerColocatedStatic({
     sv: "Tonart:",
     da: "Toneart:",
     no: "Toneart:",
-    el: "Τονικότητα:"
+    el: "Τονικότητα:",
+    fi: "Sävellaji:"
   },
   "ex.keyFixed": {
     de: "Fest auf C",
@@ -7244,7 +7669,8 @@ registerColocatedStatic({
     sv: "Fast på C",
     da: "Fast på C",
     no: "Fast på C",
-    el: "Σταθερά σε Ντο"
+    el: "Σταθερά σε Ντο",
+    fi: "Aina C"
   },
   "ex.keyEasy": {
     de: "Leichte (G, F, D, B)",
@@ -7261,7 +7687,8 @@ registerColocatedStatic({
     sv: "Lätta (G, F, D, Bess)",
     da: "Lette (G, F, D, B)",
     no: "Lette (G, F, D, B)",
-    el: "Εύκολες (Σολ, Φα, Ρε, Σι♭)"
+    el: "Εύκολες (Σολ, Φα, Ρε, Σι♭)",
+    fi: "Helpot (G, F, D, B)"
   },
   "ex.keyAll": {
     de: "Alle 12 (Zufall)",
@@ -7278,7 +7705,8 @@ registerColocatedStatic({
     sv: "Alla 12 (slump)",
     da: "Alle 12 (tilfældig)",
     no: "Alle 12 (tilfeldig)",
-    el: "Και οι 12 (τυχαία)"
+    el: "Και οι 12 (τυχαία)",
+    fi: "Kaikki 12 (satunnainen)"
   },
   "ex.timeSigLabel": {
     de: "Taktart:",
@@ -7295,7 +7723,8 @@ registerColocatedStatic({
     sv: "Taktart:",
     da: "Taktart:",
     no: "Taktart:",
-    el: "Μέτρο:"
+    el: "Μέτρο:",
+    fi: "Tahtilaji:"
   },
   "ex.waltz34": {
     de: "3/4 Walzer",
@@ -7312,7 +7741,8 @@ registerColocatedStatic({
     sv: "3/4 vals",
     da: "3/4 vals",
     no: "3/4 vals",
-    el: "3/4 βαλς"
+    el: "3/4 βαλς",
+    fi: "3/4 Valssi"
   },
   "ex.diagChosen": {
     de: "Deine Wahl",
@@ -7329,7 +7759,8 @@ registerColocatedStatic({
     sv: "Ditt val",
     da: "Dit valg",
     no: "Ditt valg",
-    el: "Η επιλογή σου"
+    el: "Η επιλογή σου",
+    fi: "Valintasi"
   },
   "ex.diagTarget": {
     de: "Gesucht",
@@ -7346,7 +7777,8 @@ registerColocatedStatic({
     sv: "Rätt svar",
     da: "Facit",
     no: "Fasit",
-    el: "Ζητείται"
+    el: "Ζητείται",
+    fi: "Haettu"
   },
   "ex.diagBass": {
     de: "Grundton",
@@ -7363,7 +7795,8 @@ registerColocatedStatic({
     sv: "Grundton",
     da: "Grundtone",
     no: "Grunntone",
-    el: "Θεμέλιος"
+    el: "Θεμέλιος",
+    fi: "Perussävel"
   },
   "ex.solfegeKeyTitle": {
     de: "Aktuelle Tonart (Tippen für Tonika-Akkord)",
@@ -7380,7 +7813,8 @@ registerColocatedStatic({
     sv: "Aktuell tonart (tryck för tonikaackord)",
     da: "Aktuelle toneart (tryk for tonikaakkord)",
     no: "Gjeldende toneart (trykk for tonikaakkord)",
-    el: "Τρέχουσα τονικότητα (πάτησε για τη συγχορδία της τονικής)"
+    el: "Τρέχουσα τονικότητα (πάτησε για τη συγχορδία της τονικής)",
+    fi: "Nykyinen sävellaji (napauta, niin kuulet toonikasoinnun)"
   },
   "ex.tonicBtnTitle": {
     de: "Tonika anspielen",
@@ -7397,7 +7831,8 @@ registerColocatedStatic({
     sv: "Spela tonikan",
     da: "Spil an tonika",
     no: "Spill an tonika",
-    el: "Παίξε την τονική"
+    el: "Παίξε την τονική",
+    fi: "Soita toonika"
   },
   "ex.tonicRefDefault": {
     de: "Tonika (I)",
@@ -7414,7 +7849,8 @@ registerColocatedStatic({
     sv: "Tonika (I)",
     da: "Tonika (I)",
     no: "Tonika (I)",
-    el: "Τονική (I)"
+    el: "Τονική (I)",
+    fi: "Toonika (I)"
   },
   "ex.repeatToneTitle": {
     de: "Gerade abgefragten Ton nochmal abspielen",
@@ -7431,7 +7867,8 @@ registerColocatedStatic({
     sv: "Spela den efterfrågade tonen igen",
     da: "Spil den forespurte tone igen",
     no: "Spill den forespurte tonen på nytt",
-    el: "Άκου ξανά τη νότα-στόχο"
+    el: "Άκου ξανά τη νότα-στόχο",
+    fi: "Toista kohdesävel"
   },
   "ex.repeatTone": {
     de: "Ton nochmal",
@@ -7448,7 +7885,8 @@ registerColocatedStatic({
     sv: "Tonen igen",
     da: "Tone igen",
     no: "Tone på nytt",
-    el: "Η νότα ξανά"
+    el: "Η νότα ξανά",
+    fi: "Sävel uudelleen"
   },
   "ex.dronePadVol": {
     de: "Grundton-Fläche",
@@ -7465,7 +7903,8 @@ registerColocatedStatic({
     sv: "Grundtonsmatta",
     da: "Bordun",
     no: "Grunntone-flate",
-    el: "Χαλί θεμέλιου"
+    el: "Χαλί θεμέλιου",
+    fi: "Perussävelmatto"
   },
   "ex.dronePadVolAria": {
     de: "Lautstärke der Grundton-Fläche",
@@ -7482,7 +7921,8 @@ registerColocatedStatic({
     sv: "Volym för grundtonsmattan",
     da: "Lydstyrke for bordun",
     no: "Volum for grunntone-flate",
-    el: "Ένταση για το χαλί θεμέλιου"
+    el: "Ένταση για το χαλί θεμέλιου",
+    fi: "Perussävelmaton voimakkuus"
   },
   "ex.droneToneVol": {
     de: "Intervall",
@@ -7499,7 +7939,8 @@ registerColocatedStatic({
     sv: "Intervall",
     da: "Interval",
     no: "Intervall",
-    el: "Διάστημα"
+    el: "Διάστημα",
+    fi: "Intervalli"
   },
   "ex.droneToneVolAria": {
     de: "Lautstärke des Intervalls",
@@ -7516,7 +7957,8 @@ registerColocatedStatic({
     sv: "Volym för intervallet",
     da: "Lydstyrke for intervallet",
     no: "Volum for intervallet",
-    el: "Ένταση διαστήματος"
+    el: "Ένταση διαστήματος",
+    fi: "Intervallin voimakkuus"
   },
   "ex.answerSoundOn": {
     de: "Notenton: An",
@@ -7533,7 +7975,8 @@ registerColocatedStatic({
     sv: "Notljud: på",
     da: "Nodelyd: Til",
     no: "Notelyd: På",
-    el: "Ήχος νοτών: Ναι"
+    el: "Ήχος νοτών: Ναι",
+    fi: "Nuotin ääni: päällä"
   },
   "ex.answerSoundTitle": {
     de: "Abspielen der richtigen Note ein-/ausschalten (Aus = stumm zur nächsten Note)",
@@ -7550,7 +7993,8 @@ registerColocatedStatic({
     sv: "Slå på eller av ljudet för rätt ton (av = tyst vidare till nästa not)",
     da: "Slå afspilning af den rigtige node til eller fra (Fra = stille til næste node)",
     no: "Slå avspilling av riktig note av/på (Av = stille til neste note)",
-    el: "Εναλλαγή του ήχου της σωστής νότας (Όχι = αθόρυβα στην επόμενη νότα)"
+    el: "Εναλλαγή του ήχου της σωστής νότας (Όχι = αθόρυβα στην επόμενη νότα)",
+    fi: "Oikean sävelen soitto päälle tai pois (pois = siirry hiljaa seuraavaan nuottiin)"
   },
   "ex.listenOnly": {
     de: "Nur hören",
@@ -7567,7 +8011,8 @@ registerColocatedStatic({
     sv: "Bara lyssna",
     da: "Lyt kun",
     no: "Bare lytt",
-    el: "Μόνο ακρόαση"
+    el: "Μόνο ακρόαση",
+    fi: "Vain kuuntelu"
   },
   "ex.listenOnlyTitle": {
     de: "Nur-Hören-Modus ein-/ausschalten",
@@ -7584,7 +8029,8 @@ registerColocatedStatic({
     sv: "Slå på eller av Bara lyssna",
     da: "Slå »Lyt kun« til eller fra",
     no: "Slå Bare lytt-modus av/på",
-    el: "Εναλλαγή της λειτουργίας «Μόνο ακρόαση»"
+    el: "Εναλλαγή της λειτουργίας «Μόνο ακρόαση»",
+    fi: "Vain kuuntelu -tila päälle tai pois"
   },
   "ex.listenOnlyAria": {
     de: "Nur-Hören-Modus",
@@ -7601,7 +8047,8 @@ registerColocatedStatic({
     sv: "Läget Bara lyssna",
     da: "Lyt kun",
     no: "Bare lytt-modus",
-    el: "Λειτουργία «Μόνο ακρόαση»"
+    el: "Λειτουργία «Μόνο ακρόαση»",
+    fi: "Vain kuuntelu -tila"
   },
   "ex.loopTitle": {
     de: "Endlosschleife umschalten",
@@ -7618,7 +8065,8 @@ registerColocatedStatic({
     sv: "Slå på eller av slinga",
     da: "Slå løkke til eller fra",
     no: "Slå sløyfe av/på",
-    el: "Εναλλαγή συνεχούς επανάληψης"
+    el: "Εναλλαγή συνεχούς επανάληψης",
+    fi: "Jatkuva toisto päälle tai pois"
   },
   "ex.loopAria": {
     de: "Endlosschleife",
@@ -7635,7 +8083,8 @@ registerColocatedStatic({
     sv: "Slinga",
     da: "Gentag i løkke",
     no: "Gjenta i sløyfe",
-    el: "Συνεχής επανάληψη"
+    el: "Συνεχής επανάληψη",
+    fi: "Jatkuva toisto"
   },
   "ex.playBtn": {
     de: "▶ Abspielen",
@@ -7652,7 +8101,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Spela",
     da: "▶ Afspil",
     no: "▶ Spill av",
-    el: "▶\u00a0Αναπαραγωγή"
+    el: "▶\u00a0Αναπαραγωγή",
+    fi: "▶\u00a0Soita"
   },
   "ex.skipTitle": {
     de: "Nächste Abfrage",
@@ -7669,7 +8119,8 @@ registerColocatedStatic({
     sv: "Nästa uppgift",
     da: "Næste opgave",
     no: "Neste oppgave",
-    el: "Επόμενη άσκηση"
+    el: "Επόμενη άσκηση",
+    fi: "Seuraava tehtävä"
   },
   "ex.skipLabel": {
     de: "Überspringen",
@@ -7686,7 +8137,8 @@ registerColocatedStatic({
     sv: "Hoppa över",
     da: "Spring over",
     no: "Hopp over",
-    el: "Παράλειψη"
+    el: "Παράλειψη",
+    fi: "Ohita"
   },
   "ex.examAbortBtn": {
     de: "Abbrechen",
@@ -7703,7 +8155,8 @@ registerColocatedStatic({
     sv: "Avbryt",
     da: "Annuller",
     no: "Avbryt",
-    el: "Ακύρωση"
+    el: "Ακύρωση",
+    fi: "Peruuta"
   },
   "ex.examAbortTitle": {
     de: "Prüfung wirklich abbrechen?",
@@ -7720,7 +8173,8 @@ registerColocatedStatic({
     sv: "Vill du avbryta provet?",
     da: "Vil du virkelig afbryde prøven?",
     no: "Vil du virkelig avbryte prøven?",
-    el: "Διακοπή εξέτασης;"
+    el: "Διακοπή εξέτασης;",
+    fi: "Keskeytetäänkö koe?"
   },
   "ex.examAbortSub": {
     de: "Der aktuelle Prüfdurchlauf wird nicht im Verlauf gespeichert.",
@@ -7737,7 +8191,8 @@ registerColocatedStatic({
     sv: "Ditt pågående prov sparas inte i historiken.",
     da: "Den insisterende prøven gemmes ikke i historikken.",
     no: "Den pågående prøven lagres ikke i historikken.",
-    el: "Η τωρινή πρόοδος στην εξέταση δεν θα αποθηκευτεί στο ιστορικό."
+    el: "Η τωρινή πρόοδος στην εξέταση δεν θα αποθηκευτεί στο ιστορικό.",
+    fi: "Kesken jäävää koetta ei tallenneta koehistoriaan."
   },
   "ex.examContinueBtn": {
     de: "Weiterprüfen",
@@ -7754,7 +8209,8 @@ registerColocatedStatic({
     sv: "Fortsätt provet",
     da: "Fortsæt prøven",
     no: "Fortsett prøven",
-    el: "Συνέχεια εξέτασης"
+    el: "Συνέχεια εξέτασης",
+    fi: "Jatka koetta"
   },
   "ex.examConfirmAbortBtn": {
     de: "Prüfung beenden",
@@ -7771,7 +8227,8 @@ registerColocatedStatic({
     sv: "Avsluta provet",
     da: "Afslut prøve",
     no: "Avslutt prøve",
-    el: "Τέλος εξέτασης"
+    el: "Τέλος εξέτασης",
+    fi: "Lopeta koe"
   },
   "warmup.defaultTitle": {
     de: "5-Minuten Einsingen",
@@ -7788,7 +8245,8 @@ registerColocatedStatic({
     sv: "5 minuters uppsjungning",
     da: "5-minutters opvarmning",
     no: "5-minutters oppvarming",
-    el: "Ζέσταμα φωνής 5 λεπτών"
+    el: "Ζέσταμα φωνής 5 λεπτών",
+    fi: "5 minuutin äänenavaus"
   },
   "warmup.voiceBtnTitle": {
     de: "Tonumfang wählen",
@@ -7805,7 +8263,8 @@ registerColocatedStatic({
     sv: "Välj röstomfång",
     da: "Vælg stemmeomfang",
     no: "Velg stemmeomfang",
-    el: "Επιλογή φωνητικής έκτασης"
+    el: "Επιλογή φωνητικής έκτασης",
+    fi: "Valitse ääniala"
   },
   "warmup.soundBtnTitle": {
     de: "Begleitklang wählen",
@@ -7822,7 +8281,8 @@ registerColocatedStatic({
     sv: "Välj kompljud",
     da: "Vælg akkompagnementslyd",
     no: "Velg akkompagnementslyd",
-    el: "Επιλογή ήχου συνοδείας"
+    el: "Επιλογή ήχου συνοδείας",
+    fi: "Valitse säestyksen sointi"
   },
   "warmup.voiceLabel": {
     de: "Tonumfang:",
@@ -7839,7 +8299,8 @@ registerColocatedStatic({
     sv: "Omfång:",
     da: "Toneomfang:",
     no: "Toneomfang:",
-    el: "Έκταση:"
+    el: "Έκταση:",
+    fi: "Ääniala:"
   },
   "warmup.voiceMixed": {
     de: "Chor-Mitte",
@@ -7856,7 +8317,8 @@ registerColocatedStatic({
     sv: "Körens mellanläge",
     da: "Kor-midt",
     no: "Kor-midt",
-    el: "Μέση χορωδίας"
+    el: "Μέση χορωδίας",
+    fi: "Kuoron keskiala"
   },
   "warmup.voiceSoprano": {
     de: "Sopran",
@@ -7873,7 +8335,8 @@ registerColocatedStatic({
     sv: "Sopran",
     da: "Sopran",
     no: "Sopran",
-    el: "Σοπράνο"
+    el: "Σοπράνο",
+    fi: "Sopraano"
   },
   "warmup.voiceAlto": {
     de: "Alt",
@@ -7890,7 +8353,8 @@ registerColocatedStatic({
     sv: "Alt",
     da: "Alt",
     no: "Alt",
-    el: "Άλτο"
+    el: "Άλτο",
+    fi: "Altto"
   },
   "warmup.voiceTenor": {
     de: "Tenor",
@@ -7907,7 +8371,8 @@ registerColocatedStatic({
     sv: "Tenor",
     da: "Tenor",
     no: "Tenor",
-    el: "Τενόρος"
+    el: "Τενόρος",
+    fi: "Tenori"
   },
   "warmup.voiceBass": {
     de: "Bass",
@@ -7924,7 +8389,8 @@ registerColocatedStatic({
     sv: "Bas",
     da: "Bas",
     no: "Bass",
-    el: "Μπάσο"
+    el: "Μπάσο",
+    fi: "Basso"
   },
   "warmup.soundLabel": {
     de: "Klang:",
@@ -7941,7 +8407,8 @@ registerColocatedStatic({
     sv: "Klang:",
     da: "Lyd:",
     no: "Lyd:",
-    el: "Ήχος:"
+    el: "Ήχος:",
+    fi: "Sointi:"
   },
   "warmup.soundPiano": {
     de: "Klavier",
@@ -7958,7 +8425,8 @@ registerColocatedStatic({
     sv: "Piano",
     da: "Piano",
     no: "Piano",
-    el: "Πιάνο"
+    el: "Πιάνο",
+    fi: "Piano"
   },
   "warmup.soundBoth": {
     de: "Klavier + Stimme",
@@ -7975,7 +8443,8 @@ registerColocatedStatic({
     sv: "Piano + röst",
     da: "Piano + stemme",
     no: "Piano + stemme",
-    el: "Πιάνο + φωνή"
+    el: "Πιάνο + φωνή",
+    fi: "Piano + ääni"
   },
   "warmup.soundVoice": {
     de: "Stimme",
@@ -7992,7 +8461,8 @@ registerColocatedStatic({
     sv: "Röst",
     da: "Stemme",
     no: "Stemme",
-    el: "Φωνή"
+    el: "Φωνή",
+    fi: "Ääni"
   },
   "warmup.semiDownTitle": {
     de: "Einen Halbton tiefer modulieren",
@@ -8009,7 +8479,8 @@ registerColocatedStatic({
     sv: "Gå en halvton ner",
     da: "Transponér én halvtone ned",
     no: "Transponer én halvtone ned",
-    el: "Μεταφορά ένα ημιτόνιο κάτω"
+    el: "Μεταφορά ένα ημιτόνιο κάτω",
+    fi: "Siirrä puolisävelaskel alaspäin"
   },
   "warmup.semiDown": {
     de: "−1 Halbton",
@@ -8026,7 +8497,8 @@ registerColocatedStatic({
     sv: "−1 halvton",
     da: "−1 halvtone",
     no: "−1 halvtone",
-    el: "−1 ημιτόνιο"
+    el: "−1 ημιτόνιο",
+    fi: "−1 puoliaskel"
   },
   "warmup.replayTitle": {
     de: "Aktuelles Muster wiederholen",
@@ -8043,7 +8515,8 @@ registerColocatedStatic({
     sv: "Upprepa aktuellt mönster",
     da: "Gentag aktuelle mønster",
     no: "Gjenta gjeldende mønster",
-    el: "Επανάληψη τρέχοντος μοτίβου"
+    el: "Επανάληψη τρέχοντος μοτίβου",
+    fi: "Toista nykyinen kuvio"
   },
   "warmup.replayStep": {
     de: "Nochmal",
@@ -8060,7 +8533,8 @@ registerColocatedStatic({
     sv: "Igen",
     da: "En gang til",
     no: "En gang til",
-    el: "Ξανά"
+    el: "Ξανά",
+    fi: "Uudelleen"
   },
   "warmup.semiUpTitle": {
     de: "Einen Halbton höher modulieren",
@@ -8077,7 +8551,8 @@ registerColocatedStatic({
     sv: "Gå en halvton upp",
     da: "Transponér én halvtone op",
     no: "Transponer én halvtone opp",
-    el: "Μεταφορά ένα ημιτόνιο πάνω"
+    el: "Μεταφορά ένα ημιτόνιο πάνω",
+    fi: "Siirrä puolisävelaskel ylöspäin"
   },
   "warmup.semiUp": {
     de: "+1 Halbton",
@@ -8094,7 +8569,8 @@ registerColocatedStatic({
     sv: "+1 halvton",
     da: "+1 halvtone",
     no: "+1 halvtone",
-    el: "+1 ημιτόνιο"
+    el: "+1 ημιτόνιο",
+    fi: "+1 puoliaskel"
   },
   "warmup.prevTitle": {
     de: "Vorherige Übung",
@@ -8111,7 +8587,8 @@ registerColocatedStatic({
     sv: "Föregående övning",
     da: "Forrige øvelse",
     no: "Forrige øvelse",
-    el: "Προηγούμενη άσκηση"
+    el: "Προηγούμενη άσκηση",
+    fi: "Edellinen harjoitus"
   },
   "warmup.startBtn": {
     de: "▶ Singen starten",
@@ -8128,7 +8605,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Börja sjunga",
     da: "▶ Begynd at synge",
     no: "▶ Begynn å synge",
-    el: "▶\u00a0Έναρξη τραγουδιού"
+    el: "▶\u00a0Έναρξη τραγουδιού",
+    fi: "▶\u00a0Aloita laulu"
   },
   "warmup.nextTitle": {
     de: "Nächste Übung",
@@ -8145,7 +8623,8 @@ registerColocatedStatic({
     sv: "Nästa övning",
     da: "Næste øvelse",
     no: "Neste øvelse",
-    el: "Επόμενη άσκηση"
+    el: "Επόμενη άσκηση",
+    fi: "Seuraava harjoitus"
   },
   "nav.mainAria": {
     de: "Hauptnavigation",
@@ -8162,7 +8641,8 @@ registerColocatedStatic({
     sv: "Huvudnavigering",
     da: "Hovednavigation",
     no: "Hovednavigasjon",
-    el: "Κύρια πλοήγηση"
+    el: "Κύρια πλοήγηση",
+    fi: "Päänavigointi"
   },
   "nav.home": {
     de: "Startseite",
@@ -8179,7 +8659,8 @@ registerColocatedStatic({
     sv: "Startsidan",
     da: "Forside",
     no: "Startside",
-    el: "Αρχική"
+    el: "Αρχική",
+    fi: "Etusivu"
   },
   "nav.tools": {
     de: "Werkzeuge",
@@ -8196,7 +8677,8 @@ registerColocatedStatic({
     sv: "Verktyg",
     da: "Værktøjer",
     no: "Verktøy",
-    el: "Εργαλεία"
+    el: "Εργαλεία",
+    fi: "Työkalut"
   },
   "nav.knowledge": {
     de: "Wissen",
@@ -8213,7 +8695,8 @@ registerColocatedStatic({
     sv: "Kunskap",
     da: "Viden",
     no: "Kunnskap",
-    el: "Γνώσεις"
+    el: "Γνώσεις",
+    fi: "Tietopankki"
   },
   "nav.space": {
     de: "Mein Konto",
@@ -8230,7 +8713,8 @@ registerColocatedStatic({
     sv: "Mitt konto",
     da: "Min konto",
     no: "Min konto",
-    el: "Ο λογαριασμός μου"
+    el: "Ο λογαριασμός μου",
+    fi: "Oma profiili"
   },
   "mixer.title": {
     de: "Lautstärke",
@@ -8247,7 +8731,8 @@ registerColocatedStatic({
     sv: "Volym",
     da: "Lydstyrke",
     no: "Volum",
-    el: "Ένταση"
+    el: "Ένταση",
+    fi: "Voimakkuus"
   },
   "mixer.tabsAria": {
     de: "Mixer-Bereich wählen",
@@ -8264,7 +8749,8 @@ registerColocatedStatic({
     sv: "Välj mixerdel",
     da: "Vælg mixerområde",
     no: "Velg mikserområde",
-    el: "Επιλογή ενότητας μίκτη"
+    el: "Επιλογή ενότητας μίκτη",
+    fi: "Valitse mikserin osio"
   },
   "mixer.tabLevels": {
     de: "Lautstärken",
@@ -8281,7 +8767,8 @@ registerColocatedStatic({
     sv: "Volymer",
     da: "Lydstyrke",
     no: "Volum",
-    el: "Εντάσεις"
+    el: "Εντάσεις",
+    fi: "Voimakkuudet"
   },
   "mixer.tabReverb": {
     de: "Klang & Hall",
@@ -8298,7 +8785,8 @@ registerColocatedStatic({
     sv: "Klang och reverb",
     da: "Klang og rumklang",
     no: "Klang og romklang",
-    el: "Ήχος και αντήχηση"
+    el: "Ήχος και αντήχηση",
+    fi: "Sointi ja kaiku"
   },
   "mixer.pianoTone": {
     de: "Klavierklang",
@@ -8315,7 +8803,8 @@ registerColocatedStatic({
     sv: "Pianoklang",
     da: "Pianoklang",
     no: "Pianoklang",
-    el: "Ήχος πιάνου"
+    el: "Ήχος πιάνου",
+    fi: "Pianon sointi"
   },
   "mixer.toneFocus": {
     de: "Fokus",
@@ -8332,7 +8821,8 @@ registerColocatedStatic({
     sv: "Fokus",
     da: "Fokus",
     no: "Fokus",
-    el: "Καθαρός"
+    el: "Καθαρός",
+    fi: "Selkeä"
   },
   "mixer.toneWarm": {
     de: "Warm",
@@ -8349,7 +8839,8 @@ registerColocatedStatic({
     sv: "Varm",
     da: "Varm",
     no: "Varm",
-    el: "Ζεστός"
+    el: "Ζεστός",
+    fi: "Lämmin"
   },
   "mixer.toneHint.focus": {
     de: "Klarer Anschlag, kurzer Ausklang. So hörst du einzelne Töne leichter heraus.",
@@ -8366,7 +8857,8 @@ registerColocatedStatic({
     sv: "Tydligt anslag och kort utklang gör det lättare att höra enskilda toner.",
     da: "Tydelig anslag og kort udklang. Sådan hører du enkelttoner lettere.",
     no: "Tydelig anslag og kort utklinging. Slik hører du enkelttoner lettere.",
-    el: "Καθαρή κρούση και σύντομο σβήσιμο. Έτσι ξεχωρίζεις πιο εύκολα μεμονωμένες νότες."
+    el: "Καθαρή κρούση και σύντομο σβήσιμο. Έτσι ξεχωρίζεις πιο εύκολα μεμονωμένες νότες.",
+    fi: "Selkeä aluke ja lyhyt sointi auttavat erottamaan yksittäiset sävelet."
   },
   "mixer.toneHint.natural": {
     de: "Ausgewogener Klang mit leicht versetzten Anschlägen im Akkord.",
@@ -8383,7 +8875,8 @@ registerColocatedStatic({
     sv: "Balanserad klang där ackordets toner sprids lätt.",
     da: "Afbalanceret klang med let spredte anslag i akkorden.",
     no: "Balansert klang med lett spredde anslag i akkorden.",
-    el: "Ισορροπημένος ήχος με μικρή χρονική απόσταση ανάμεσα στις νότες μιας συγχορδίας."
+    el: "Ισορροπημένος ήχος με μικρή χρονική απόσταση ανάμεσα στις νότες μιας συγχορδίας.",
+    fi: "Tasapainoinen sointi, jossa soinnun sävelet levittäytyvät hieman."
   },
   "mixer.toneHint.warm": {
     de: "Sanfte Höhen und längerer Ausklang für ruhige Begleitungen.",
@@ -8400,7 +8893,8 @@ registerColocatedStatic({
     sv: "Mjuk diskant och längre utklang för lugnt ackompanjemang.",
     da: "Blød diskant og længere udklang for rolig akkompagnement.",
     no: "Myk diskant og lengre utklinging for rolig akkompagnement.",
-    el: "Απαλά πρίμα και πιο μακρύ σβήσιμο για ήρεμη συνοδεία."
+    el: "Απαλά πρίμα και πιο μακρύ σβήσιμο για ήρεμη συνοδεία.",
+    fi: "Pehmeä diskantti ja pidempi sointi rauhalliseen säestykseen."
   },
   "mixer.toneLegacy": {
     de: "Dein bisheriger Klavierklang bleibt auch beim Raumwechsel erhalten.",
@@ -8417,7 +8911,8 @@ registerColocatedStatic({
     sv: "Din tidigare pianoklang är oförändrad när du byter rum.",
     da: "Du beholder din klaverlyd, når du skifter rum.",
     no: "Den tidligere pianoklangen din beholdes også når du bytter rom.",
-    el: "Ο προηγούμενος ήχος πιάνου μένει ίδιος, όταν αλλάζεις χώρο."
+    el: "Ο προηγούμενος ήχος πιάνου μένει ίδιος, όταν αλλάζεις χώρο.",
+    fi: "Aiemmin valittu pianon sointi pysyy samana, kun vaihdat tilaa."
   },
   "mixer.levelsHeading": {
     de: "Instrumente",
@@ -8434,7 +8929,8 @@ registerColocatedStatic({
     sv: "Instrument",
     da: "Instrumenter",
     no: "Instrumenter",
-    el: "Όργανα"
+    el: "Όργανα",
+    fi: "Soittimet"
   },
   "mixer.piano": {
     de: "Klavier",
@@ -8451,7 +8947,8 @@ registerColocatedStatic({
     sv: "Piano",
     da: "Piano",
     no: "Piano",
-    el: "Πιάνο"
+    el: "Πιάνο",
+    fi: "Piano"
   },
   "mixer.guitar": {
     de: "Gitarre",
@@ -8468,7 +8965,8 @@ registerColocatedStatic({
     sv: "Gitarr",
     da: "Guitar",
     no: "Gitar",
-    el: "Κιθάρα"
+    el: "Κιθάρα",
+    fi: "Kitara"
   },
   "mixer.strings": {
     de: "Streicher",
@@ -8485,7 +8983,8 @@ registerColocatedStatic({
     sv: "Stråkar",
     da: "Strygere",
     no: "Strykere",
-    el: "Έγχορδα"
+    el: "Έγχορδα",
+    fi: "Jouset"
   },
   "mixer.brass": {
     de: "Bläser",
@@ -8502,7 +9001,8 @@ registerColocatedStatic({
     sv: "Blås",
     da: "Blæsere",
     no: "Blåsere",
-    el: "Πνευστά"
+    el: "Πνευστά",
+    fi: "Puhaltimet"
   },
   "mixer.voice": {
     de: "Stimme",
@@ -8519,7 +9019,8 @@ registerColocatedStatic({
     sv: "Röst",
     da: "Stemme",
     no: "Stemme",
-    el: "Φωνή"
+    el: "Φωνή",
+    fi: "Ääni"
   },
   "mixer.bass": {
     de: "Bass",
@@ -8536,7 +9037,8 @@ registerColocatedStatic({
     sv: "Bas",
     da: "Bas",
     no: "Bass",
-    el: "Μπάσο"
+    el: "Μπάσο",
+    fi: "Basso"
   },
   "mixer.presetsHeading": {
     de: "Mix-Presets",
@@ -8553,7 +9055,8 @@ registerColocatedStatic({
     sv: "Mixförval",
     da: "Mix-forhåndsvalg",
     no: "Miks-forhåndsvalg",
-    el: "Έτοιμα μιξ"
+    el: "Έτοιμα μιξ",
+    fi: "Mikserin esiasetukset"
   },
   "mixer.presetDuo": {
     de: "Duo (Klavier & Gitarre)",
@@ -8570,7 +9073,8 @@ registerColocatedStatic({
     sv: "Duo (piano och gitarr)",
     da: "Duo (piano og guitar)",
     no: "Duo (piano og gitar)",
-    el: "Ντουέτο (πιάνο και κιθάρα)"
+    el: "Ντουέτο (πιάνο και κιθάρα)",
+    fi: "Duo (piano ja kitara)"
   },
   "mixer.presetEnsemble": {
     de: "Ensemble",
@@ -8587,7 +9091,8 @@ registerColocatedStatic({
     sv: "Ensemble",
     da: "Ensemble",
     no: "Ensemble",
-    el: "Σύνολο"
+    el: "Σύνολο",
+    fi: "Yhtye"
   },
   "mixer.presetOrchestra": {
     de: "Orchester (Streicher & Bläser)",
@@ -8604,7 +9109,8 @@ registerColocatedStatic({
     sv: "Orkester (stråkar och blås)",
     da: "Orkester (strygere og blæsere)",
     no: "Orkester (strykere og blåsere)",
-    el: "Ορχήστρα (έγχορδα και πνευστά)"
+    el: "Ορχήστρα (έγχορδα και πνευστά)",
+    fi: "Orkesteri (jouset ja puhaltimet)"
   },
   "mixer.presetPiano": {
     de: "Solo Klavier (Standard)",
@@ -8621,7 +9127,8 @@ registerColocatedStatic({
     sv: "Solopiano (standard)",
     da: "Solo piano (standard)",
     no: "Solo piano (standard)",
-    el: "Σόλο πιάνο (τυπικό)"
+    el: "Σόλο πιάνο (τυπικό)",
+    fi: "Soolopiano (oletus)"
   },
   "mixer.presetCustom": {
     de: "Benutzerdefiniert",
@@ -8638,7 +9145,8 @@ registerColocatedStatic({
     sv: "Anpassad",
     da: "Egendefineret",
     no: "Egendefinert",
-    el: "Προσαρμοσμένο"
+    el: "Προσαρμοσμένο",
+    fi: "Mukautettu"
   },
   "mixer.presetHint": {
     de: "Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.",
@@ -8655,7 +9163,8 @@ registerColocatedStatic({
     sv: "Om du flyttar reglagen själv växlar läget automatiskt till Anpassad.",
     da: "Manuelle ændringer på håndtagene skifter automatisk til Egendefineret.",
     no: "Manuelle endringer på spakene bytter automatisk til Egendefinert.",
-    el: "Αν αλλάξεις τα ρυθμιστικά, επιλέγεται αυτόματα το «Προσαρμοσμένο»."
+    el: "Αν αλλάξεις τα ρυθμιστικά, επιλέγεται αυτόματα το «Προσαρμοσμένο».",
+    fi: "Kun siirrät säätimiä käsin, valinnaksi vaihtuu automaattisesti Mukautettu."
   },
   "settings.title": {
     de: "App-Einstellungen",
@@ -8672,7 +9181,8 @@ registerColocatedStatic({
     sv: "Appinställningar",
     da: "Appindstillinger",
     no: "Appinnstillinger",
-    el: "Ρυθμίσεις εφαρμογής"
+    el: "Ρυθμίσεις εφαρμογής",
+    fi: "Sovelluksen asetukset"
   },
   "settings.groupAudio": {
     de: "Übungen",
@@ -8689,7 +9199,8 @@ registerColocatedStatic({
     sv: "Övningar",
     da: "Øvelser",
     no: "Øvelser",
-    el: "Ασκήσεις"
+    el: "Ασκήσεις",
+    fi: "Harjoittelu"
   },
   "settings.groupLanguageNotation": {
     de: "Sprache & Schreibweise",
@@ -8706,7 +9217,8 @@ registerColocatedStatic({
     sv: "Språk och skrivsätt",
     da: "Sprog og skrivemåde",
     no: "Språk og skrivemåte",
-    el: "Γλώσσα και μουσική γραφή"
+    el: "Γλώσσα και μουσική γραφή",
+    fi: "Kieli ja merkintätavat"
   },
   "settings.groupAppearance": {
     de: "Optik & Farbschema",
@@ -8723,7 +9235,8 @@ registerColocatedStatic({
     sv: "Utseende och färgschema",
     da: "Udseende og farvetema",
     no: "Utseende og fargetema",
-    el: "Εμφάνιση και θέματα"
+    el: "Εμφάνιση και θέματα",
+    fi: "Ulkoasu ja teemat"
   },
   "settings.defaultTempoHeading": {
     de: "Standardtempo",
@@ -8740,7 +9253,8 @@ registerColocatedStatic({
     sv: "Standardtempo",
     da: "Standardtempo",
     no: "Standardtempo",
-    el: "Τυπικό τέμπο"
+    el: "Τυπικό τέμπο",
+    fi: "Oletustempo"
   },
   "settings.defaultTempoHint": {
     de: "Wird beim Start einer Übung übernommen, bis du das Tempo in der Übung von Hand anpasst.",
@@ -8757,7 +9271,8 @@ registerColocatedStatic({
     sv: "Gäller när du öppnar en övning, tills du ändrar tempot i själva övningen.",
     da: "Bruges når du åbner en øvelse, helt til du ændrer tempoet i selve øvelsen.",
     no: "Brukes når du åpner en øvelse, helt til du endrer tempoet i selve øvelsen.",
-    el: "Ισχύει όταν ανοίγεις μια άσκηση, μέχρι να αλλάξεις το τέμπο μέσα της."
+    el: "Ισχύει όταν ανοίγεις μια άσκηση, μέχρι να αλλάξεις το τέμπο μέσα της.",
+    fi: "Käytetään harjoitusta avattaessa, kunnes muutat tempoa itse harjoituksessa."
   },
   "settings.pianoSoundHeading": {
     de: "Raumklang & Hall",
@@ -8774,7 +9289,8 @@ registerColocatedStatic({
     sv: "Rumsklang och reverb",
     da: "Rumklang og klangbillede",
     no: "Romklang og klangbilde",
-    el: "Ήχος χώρου και αντήχηση"
+    el: "Ήχος χώρου και αντήχηση",
+    fi: "Tilan sointi ja kaiku"
   },
   "settings.pianoSoundHint": {
     de: "Wähle den Raumklang und passe den Hall je Instrument an.",
@@ -8791,7 +9307,8 @@ registerColocatedStatic({
     sv: "Välj ett rum och justera reverb per instrument.",
     da: "Vælg rumklang og tilpas klangen for hvert instrument.",
     no: "Velg romklang og tilpass klangen for hvert instrument.",
-    el: "Διάλεξε ήχο χώρου και ρύθμισε την αντήχηση για κάθε όργανο."
+    el: "Διάλεξε ήχο χώρου και ρύθμισε την αντήχηση για κάθε όργανο.",
+    fi: "Valitse tilan sointi ja säädä kaikua soittimittain."
   },
   "settings.pianoCharAria": {
     de: "Raumcharakter",
@@ -8808,7 +9325,8 @@ registerColocatedStatic({
     sv: "Rummets karaktär",
     da: "Rumkarakter",
     no: "Romkarakter",
-    el: "Χαρακτήρας χώρου"
+    el: "Χαρακτήρας χώρου",
+    fi: "Tilan luonne"
   },
   "settings.pianoCharDry": {
     de: "Trocken",
@@ -8825,7 +9343,8 @@ registerColocatedStatic({
     sv: "Torr",
     da: "Tør",
     no: "Tørr",
-    el: "Στεγνός"
+    el: "Στεγνός",
+    fi: "Kuiva"
   },
   "settings.pianoCharNatural": {
     de: "Natürlich",
@@ -8842,7 +9361,8 @@ registerColocatedStatic({
     sv: "Naturlig",
     da: "Naturlig",
     no: "Naturlig",
-    el: "Φυσικός"
+    el: "Φυσικός",
+    fi: "Luonteva"
   },
   "settings.pianoCharConcert": {
     de: "Konzertsaal",
@@ -8859,7 +9379,8 @@ registerColocatedStatic({
     sv: "Konsertsal",
     da: "Koncertsal",
     no: "Konsertsal",
-    el: "Αίθουσα συναυλιών"
+    el: "Αίθουσα συναυλιών",
+    fi: "Sali"
   },
   "settings.reverbPerInstHeading": {
     de: "Hall pro Instrument",
@@ -8876,7 +9397,8 @@ registerColocatedStatic({
     sv: "Reverb per instrument",
     da: "Rumklang per instrument",
     no: "Romklang per instrument",
-    el: "Αντήχηση ανά όργανο"
+    el: "Αντήχηση ανά όργανο",
+    fi: "Kaiku soittimittain"
   },
   "settings.reverbInstAria": {
     de: "Instrument für Hall-Einstellung",
@@ -8893,7 +9415,8 @@ registerColocatedStatic({
     sv: "Instrument för reverbinställning",
     da: "Instrument for rumklang-indstilling",
     no: "Instrument for romklang-innstilling",
-    el: "Όργανο για ρύθμιση αντήχησης"
+    el: "Όργανο για ρύθμιση αντήχησης",
+    fi: "Soitin, jonka kaikua säädetään"
   },
   "settings.pianoReverbLabel": {
     de: "Raumhall",
@@ -8910,7 +9433,8 @@ registerColocatedStatic({
     sv: "Reverb",
     da: "Rumklang",
     no: "Romklang",
-    el: "Αντήχηση"
+    el: "Αντήχηση",
+    fi: "Kaiku"
   },
   "settings.pianoReverbAria": {
     de: "Instrumenten-Raumhall",
@@ -8927,7 +9451,8 @@ registerColocatedStatic({
     sv: "Rumsklang för instrument",
     da: "Rumklang for instrument",
     no: "Romklang for instrument",
-    el: "Αντήχηση οργάνου"
+    el: "Αντήχηση οργάνου",
+    fi: "Soittimen kaiku"
   },
   "settings.pianoTestBtn": {
     de: "▶ Klang testen",
@@ -8944,7 +9469,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Testa klangen",
     da: "▶ Test klangen",
     no: "▶ Test klangen",
-    el: "▶\u00a0Δοκιμή ήχου"
+    el: "▶\u00a0Δοκιμή ήχου",
+    fi: "▶\u00a0Kokeile sointia"
   },
   "settings.autoNextHeading": {
     de: "Nächste Abfragung automatisch abspielen",
@@ -8961,7 +9487,8 @@ registerColocatedStatic({
     sv: "Spela nästa uppgift automatiskt",
     da: "Afspil næste opgave automatisk",
     no: "Spill av neste oppgave automatisk",
-    el: "Αυτόματα στην επόμενη ερώτηση"
+    el: "Αυτόματα στην επόμενη ερώτηση",
+    fi: "Seuraava tehtävä automaattisesti"
   },
   "settings.autoNextHint": {
     de: "Spielt nach einer richtigen Lösung automatisch die nächste Aufgabe ab.",
@@ -8978,7 +9505,8 @@ registerColocatedStatic({
     sv: "Spelar nästa uppgift automatiskt efter ett rätt svar.",
     da: "Spiller automatisk af næste opgave efter et rigtigt svar.",
     no: "Spiller automatisk av neste oppgave etter et riktig svar.",
-    el: "Παίζει αυτόματα την επόμενη ερώτηση μετά από σωστή απάντηση."
+    el: "Παίζει αυτόματα την επόμενη ερώτηση μετά από σωστή απάντηση.",
+    fi: "Soittaa seuraavan tehtävän automaattisesti oikean vastauksen jälkeen."
   },
   "settings.answerSoundShort": {
     de: "Klang bei richtiger Antwort",
@@ -8995,7 +9523,8 @@ registerColocatedStatic({
     sv: "Ljud vid rätt svar",
     da: "Lyd ved rigtigt svar",
     no: "Lyd ved riktig svar",
-    el: "Ήχος στη σωστή απάντηση"
+    el: "Ήχος στη σωστή απάντηση",
+    fi: "Ääni oikeasta vastauksesta"
   },
   "settings.answerSoundHint": {
     de: "Intervalle, Kadenzen, Modi, Melodien und Rhythmen klingen kurz nach, beim Notenlesen ertönt die Note.",
@@ -9012,7 +9541,8 @@ registerColocatedStatic({
     sv: "Intervall, kadenser, modus, melodier och rytmer klingar ut en stund. Vid notläsning hör du tonen.",
     da: "Intervaller, kadencer, kirketonearter, melodier og rytmer klinger kort efter; ved nodelæsning hører du tonen.",
     no: "Intervaller, kadenser, modi, melodier og rytmer klinger kort etter; ved notelesing hører du tonen.",
-    el: "Διαστήματα, πτώσεις, τρόποι, μελωδίες και ρυθμοί ηχούν λίγο ακόμη. Στην ανάγνωση νοτών ακούς τη νότα."
+    el: "Διαστήματα, πτώσεις, τρόποι, μελωδίες και ρυθμοί ηχούν λίγο ακόμη. Στην ανάγνωση νοτών ακούς τη νότα.",
+    fi: "Intervallit, kadenssit, moodit, melodiat ja rytmit jäävät hetkeksi soimaan; nuotinluvussa kuulet sävelen."
   },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
@@ -9029,7 +9559,8 @@ registerColocatedStatic({
     sv: "Kortkommandon",
     da: "Tastaturgenveje",
     no: "Tastatursnarveier",
-    el: "Συντομεύσεις πληκτρολογίου"
+    el: "Συντομεύσεις πληκτρολογίου",
+    fi: "Pikanäppäimet"
   },
   "settings.keyShortcutsHint": {
     de: "Einzelne Buchstaben und Ziffern spielen Töne oder wählen Antworten.",
@@ -9046,7 +9577,8 @@ registerColocatedStatic({
     sv: "Enstaka bokstäver och siffror spelar toner eller väljer svar.",
     da: "Enkeltbogstaver og cifre spiller toner eller vælger svar.",
     no: "Enkeltbokstaver og sifre spiller toner eller velger svar.",
-    el: "Μεμονωμένα γράμματα και ψηφία παίζουν νότες ή επιλέγουν απαντήσεις."
+    el: "Μεμονωμένα γράμματα και ψηφία παίζουν νότες ή επιλέγουν απαντήσεις.",
+    fi: "Yksittäiset kirjaimet ja numerot soittavat säveliä tai valitsevat vastauksia."
   },
   "settings.exerciseHaptics": {
     de: "Vibration beim Üben",
@@ -9063,7 +9595,8 @@ registerColocatedStatic({
     sv: "Vibration vid övning",
     da: "Vibration under øvning",
     no: "Vibrasjon under øving",
-    el: "Δόνηση στην εξάσκηση"
+    el: "Δόνηση στην εξάσκηση",
+    fi: "Värinä harjoitellessa"
   },
   "settings.exerciseHapticsHint": {
     de: "Ein Impuls bei richtiger Antwort, zwei bei falscher. Keine Vibration bei MIDI-Eingabe.",
@@ -9080,7 +9613,8 @@ registerColocatedStatic({
     sv: "En puls för rätt svar, två för fel. Ingen vibration vid MIDI-inmatning.",
     da: "Ét støt ved rigtigt svar, to ved galt. Ingen vibration ved MIDI-inddata.",
     no: "Ett støt ved riktig svar, to ved galt. Ingen vibrasjon ved MIDI-inndata.",
-    el: "Μία δόνηση για σωστό, δύο για λάθος. Χωρίς δόνηση με είσοδο MIDI."
+    el: "Μία δόνηση για σωστό, δύο για λάθος. Χωρίς δόνηση με είσοδο MIDI.",
+    fi: "Yksi värähdys oikeasta vastauksesta, kaksi väärästä. MIDI-syötössä ei värinää."
   },
   "settings.autoNextAria": {
     de: "Nächste Abfragung automatisch abspielen",
@@ -9097,7 +9631,8 @@ registerColocatedStatic({
     sv: "Spela nästa uppgift automatiskt",
     da: "Afspil næste opgave automatisk",
     no: "Spill av neste oppgave automatisk",
-    el: "Αυτόματα στην επόμενη ερώτηση"
+    el: "Αυτόματα στην επόμενη ερώτηση",
+    fi: "Seuraava tehtävä automaattisesti"
   },
   "settings.tapLatencyHeading": {
     de: "Rhythmus: Tap-Verzögerung",
@@ -9114,7 +9649,8 @@ registerColocatedStatic({
     sv: "Rytm: tryckfördröjning",
     da: "Rytme: trykforsinkelse",
     no: "Rytme: trykkforsinkelse",
-    el: "Ρυθμός: καθυστέρηση χτυπήματος"
+    el: "Ρυθμός: καθυστέρηση χτυπήματος",
+    fi: "Rytmi: napautusviive"
   },
   "settings.tapLatencyHint": {
     de: "Gleicht verzögerten Ton bei Bluetooth-Kopfhörern fürs Nachklopfen aus.",
@@ -9131,7 +9667,8 @@ registerColocatedStatic({
     sv: "Kompenserar fördröjningen i Bluetooth-hörlurar när du trycker rytmer.",
     da: "Udjævner forsinket lyd i Bluetooth-hovedtelefoner når du klapper eller trykker rytmer.",
     no: "Utjevner forsinket lyd i Bluetooth-hodetelefoner når du klapper eller trykker rytmer.",
-    el: "Αντισταθμίζει την καθυστέρηση ακουστικών Bluetooth, όταν χτυπάς ρυθμούς."
+    el: "Αντισταθμίζει την καθυστέρηση ακουστικών Bluetooth, όταν χτυπάς ρυθμούς.",
+    fi: "Tasaa Bluetooth-kuulokkeiden viiveen, kun taputat rytmejä."
   },
   "settings.tapLatencyCalibrateBtn": {
     de: "Verzögerung messen",
@@ -9148,7 +9685,8 @@ registerColocatedStatic({
     sv: "Mät fördröjningen",
     da: "Mål forsinkelse",
     no: "Mål forsinkelse",
-    el: "Μέτρηση καθυστέρησης"
+    el: "Μέτρηση καθυστέρησης",
+    fi: "Mittaa viive"
   },
   "settings.tapLatencyResetBtn": {
     de: "Zurücksetzen",
@@ -9165,7 +9703,8 @@ registerColocatedStatic({
     sv: "Återställ",
     da: "Nulstil",
     no: "Tilbakestill",
-    el: "Επαναφορά"
+    el: "Επαναφορά",
+    fi: "Nollaa"
   },
   "settings.tapLatencyPad": {
     de: "Hier im Takt tippen",
@@ -9182,7 +9721,8 @@ registerColocatedStatic({
     sv: "Tryck här i takt",
     da: "Tryk her i takt",
     no: "Trykk her i takt",
-    el: "Χτύπα εδώ στον παλμό"
+    el: "Χτύπα εδώ στον παλμό",
+    fi: "Napauta tästä tahdissa"
   },
   "settings.singHeading": {
     de: "Mitsingen",
@@ -9199,7 +9739,8 @@ registerColocatedStatic({
     sv: "Sjung med",
     da: "Syng med",
     no: "Syng med",
-    el: "Τραγούδα μαζί"
+    el: "Τραγούδα μαζί",
+    fi: "Laula mukana"
   },
   "settings.singHint": {
     de: "Erinnert dich beim Üben ans Mitsingen und Mitsummen.",
@@ -9216,7 +9757,8 @@ registerColocatedStatic({
     sv: "Påminner dig om att sjunga eller nynna med när du övar.",
     da: "Minder dig på at synge eller nynne med mens du øver.",
     no: "Minner deg på å synge eller nynne med mens du øver.",
-    el: "Σου θυμίζει να τραγουδάς ή να σιγομουρμουρίζεις στην εξάσκηση."
+    el: "Σου θυμίζει να τραγουδάς ή να σιγομουρμουρίζεις στην εξάσκηση.",
+    fi: "Muistuttaa laulamaan tai hyräilemään mukana harjoitellessa."
   },
   "settings.singTipsLabel": {
     de: "Mitsing-Tipps",
@@ -9233,7 +9775,8 @@ registerColocatedStatic({
     sv: "Tips om att sjunga med",
     da: "Tip til at synge med",
     no: "Tips til å synge med",
-    el: "Συμβουλές για τραγούδι"
+    el: "Συμβουλές για τραγούδι",
+    fi: "Vinkkejä mukana laulamiseen"
   },
   "settings.singPauseLabel": {
     de: "Summ-Pause nach dem Abspielen (3 Sek.)",
@@ -9250,7 +9793,8 @@ registerColocatedStatic({
     sv: "Nynnpaus efter uppspelningen (3 sek.)",
     da: "Nynnepause efter afspilning (3 sek.)",
     no: "Nynnepause etter avspilling (3 sek.)",
-    el: "Παύση για μουρμούρισμα μετά την αναπαραγωγή (3 δευτ.)"
+    el: "Παύση για μουρμούρισμα μετά την αναπαραγωγή (3 δευτ.)",
+    fi: "Hyräilytauko soiton jälkeen (3 s)"
   },
   "settings.autoNextOn": {
     de: "Ein",
@@ -9267,7 +9811,8 @@ registerColocatedStatic({
     sv: "På",
     da: "Til",
     no: "På",
-    el: "Ναι"
+    el: "Ναι",
+    fi: "Päällä"
   },
   "settings.autoNextOff": {
     de: "Aus",
@@ -9284,7 +9829,8 @@ registerColocatedStatic({
     sv: "Av",
     da: "Fra",
     no: "Av",
-    el: "Όχι"
+    el: "Όχι",
+    fi: "Pois"
   },
   "settings.breakReminderHeading": {
     de: "Pausen-Erinnerung bei Übungen",
@@ -9301,7 +9847,8 @@ registerColocatedStatic({
     sv: "Pauspåminnelse i övningar",
     da: "Pausepåmindelse i øvelser",
     no: "Pausepåminnelse i øvelser",
-    el: "Υπενθύμιση διαλείμματος στις ασκήσεις"
+    el: "Υπενθύμιση διαλείμματος στις ασκήσεις",
+    fi: "Taukomuistutus harjoituksissa"
   },
   "settings.breakReminderHint": {
     de: "Erinnert dich beim Üben nach der gewählten Zeit an eine Pause.",
@@ -9318,7 +9865,8 @@ registerColocatedStatic({
     sv: "Påminner dig om att ta en paus efter vald övningstid.",
     da: "Minder dig på at tage en pause efter valgt øvetid.",
     no: "Minner deg på å ta en pause etter valgt øvetid.",
-    el: "Σου θυμίζει να κάνεις διάλειμμα μετά τον χρόνο που διάλεξες."
+    el: "Σου θυμίζει να κάνεις διάλειμμα μετά τον χρόνο που διάλεξες.",
+    fi: "Muistuttaa pitämään tauon valitsemasi harjoitusajan jälkeen."
   },
   "settings.breakReminderAria": {
     de: "Pausen-Erinnerung bei Übungen",
@@ -9335,7 +9883,8 @@ registerColocatedStatic({
     sv: "Pauspåminnelse i övningar",
     da: "Pausepåmindelse i øvelser",
     no: "Pausepåminnelse i øvelser",
-    el: "Υπενθύμιση διαλείμματος"
+    el: "Υπενθύμιση διαλείμματος",
+    fi: "Taukomuistutus harjoituksissa"
   },
   "settings.breakReminderIntervalLabel": {
     de: "Erinnerung nach",
@@ -9352,7 +9901,8 @@ registerColocatedStatic({
     sv: "Påminn efter",
     da: "Påmindelse efter",
     no: "Påminnelse etter",
-    el: "Υπενθύμιση μετά από"
+    el: "Υπενθύμιση μετά από",
+    fi: "Muistuta, kun on kulunut"
   },
   "settings.breakReminderSliderAria": {
     de: "Pausen-Erinnerung nach Minuten",
@@ -9369,7 +9919,8 @@ registerColocatedStatic({
     sv: "Pauspåminnelse efter antal minuter",
     da: "Pausepåmindelse i minutter",
     no: "Pausepåminnelse i minutter",
-    el: "Υπενθύμιση διαλείμματος σε λεπτά"
+    el: "Υπενθύμιση διαλείμματος σε λεπτά",
+    fi: "Taukomuistutuksen väli minuutteina"
   },
   "break.tag": {
     de: "Kurze Übe-Pause",
@@ -9386,7 +9937,8 @@ registerColocatedStatic({
     sv: "Kort övningspaus",
     da: "Kort øvningspause",
     no: "Kort øvingspause",
-    el: "Μικρό διάλειμμα"
+    el: "Μικρό διάλειμμα",
+    fi: "Lyhyt harjoitustauko"
   },
   "break.title": {
     de: "Zeit für eine kurze Pause",
@@ -9403,7 +9955,8 @@ registerColocatedStatic({
     sv: "Dags för en kort paus",
     da: "Tid for en kort pause",
     no: "Tid for en kort pause",
-    el: "Ώρα για ένα μικρό διάλειμμα"
+    el: "Ώρα για ένα μικρό διάλειμμα",
+    fi: "Aika pitää pieni tauko"
   },
   "break.takePauseBtn": {
     de: "Pause einlegen",
@@ -9420,7 +9973,8 @@ registerColocatedStatic({
     sv: "Ta en paus",
     da: "Tag en pause",
     no: "Ta en pause",
-    el: "Κάνε διάλειμμα"
+    el: "Κάνε διάλειμμα",
+    fi: "Pidä tauko"
   },
   "break.continueBtn": {
     de: "Weiterüben",
@@ -9437,7 +9991,8 @@ registerColocatedStatic({
     sv: "Fortsätt öva",
     da: "Fortsæt med at øve",
     no: "Fortsett å øve",
-    el: "Συνέχεια εξάσκησης"
+    el: "Συνέχεια εξάσκησης",
+    fi: "Jatka harjoittelua"
   },
   "break.disableBtn": {
     de: "Erinnerung ausschalten",
@@ -9454,7 +10009,8 @@ registerColocatedStatic({
     sv: "Stäng av påminnelsen",
     da: "Slå fra påmindelse",
     no: "Slå av påminnelse",
-    el: "Απενεργοποίηση υπενθύμισης"
+    el: "Απενεργοποίηση υπενθύμισης",
+    fi: "Kytke muistutus pois"
   },
   "settings.quickMixHeading": {
     de: "Quick-Mixe (Startseite)",
@@ -9471,7 +10027,8 @@ registerColocatedStatic({
     sv: "Snabbmixar (startsidan)",
     da: "Hurtigmixer (Forside)",
     no: "Hurtigmikser (Startside)",
-    el: "Γρήγορα μιξ (αρχική)"
+    el: "Γρήγορα μιξ (αρχική)",
+    fi: "Pikayhdistelmät (etusivu)"
   },
   "settings.quickMixHint": {
     de: "Verwalte deine Übe-Favoriten für die Startseite.",
@@ -9488,7 +10045,8 @@ registerColocatedStatic({
     sv: "Hantera dina favoritgenvägar till övningar på startsidan.",
     da: "Vælg dine favoritøvelser til forsiden.",
     no: "Administrer øvingsfavorittene dine for startsiden.",
-    el: "Διαχειρίσου τις αγαπημένες συντομεύσεις εξάσκησης για την αρχική."
+    el: "Διαχειρίσου τις αγαπημένες συντομεύσεις εξάσκησης για την αρχική.",
+    fi: "Hallitse etusivun suosikkiharjoituksiasi."
   },
   "settings.manageMixesBtn": {
     de: "Quick-Mixe anpassen →",
@@ -9505,7 +10063,8 @@ registerColocatedStatic({
     sv: "Anpassa snabbmixar\u00a0→",
     da: "Tilpas hurtigmixer →",
     no: "Tilpass hurtigmikser →",
-    el: "Προσαρμογή γρήγορων μιξ\u00a0→"
+    el: "Προσαρμογή γρήγορων μιξ\u00a0→",
+    fi: "Muokkaa pikayhdistelmiä\u00a0→"
   },
   "settings.languageHeading": {
     de: "Anwendungssprache",
@@ -9522,7 +10081,8 @@ registerColocatedStatic({
     sv: "Appens språk",
     da: "Appsprog",
     no: "Appspråk",
-    el: "Γλώσσα εφαρμογής"
+    el: "Γλώσσα εφαρμογής",
+    fi: "Sovelluksen kieli"
   },
   "settings.languageHint": {
     de: "Sprache der App sofort wechseln.",
@@ -9539,7 +10099,8 @@ registerColocatedStatic({
     sv: "Byt språk i appen direkt.",
     da: "Skift sprog i appen umiddelbart.",
     no: "Bytt språk i appen umiddelbart.",
-    el: "Αλλάζει αμέσως τη γλώσσα της εφαρμογής."
+    el: "Αλλάζει αμέσως τη γλώσσα της εφαρμογής.",
+    fi: "Vaihda sovelluksen kieli heti."
   },
   "settings.languageSelectAria": {
     de: "Anwendungssprache wählen",
@@ -9556,7 +10117,8 @@ registerColocatedStatic({
     sv: "Välj språk för appen",
     da: "Vælg appsprog",
     no: "Velg appspråk",
-    el: "Επιλογή γλώσσας εφαρμογής"
+    el: "Επιλογή γλώσσας εφαρμογής",
+    fi: "Valitse sovelluksen kieli"
   },
   "settings.langDe": {
     de: "Deutsch",
@@ -9573,7 +10135,8 @@ registerColocatedStatic({
     sv: "Deutsch",
     da: "Deutsch",
     no: "Deutsch",
-    el: "Deutsch"
+    el: "Deutsch",
+    fi: "Deutsch"
   },
   "settings.langEn": {
     de: "English",
@@ -9590,7 +10153,8 @@ registerColocatedStatic({
     sv: "English",
     da: "English",
     no: "English",
-    el: "English"
+    el: "English",
+    fi: "English"
   },
   "settings.langFr": {
     de: "Français",
@@ -9607,7 +10171,8 @@ registerColocatedStatic({
     sv: "Français",
     da: "Français",
     no: "Français",
-    el: "Français"
+    el: "Français",
+    fi: "Français"
   },
   "settings.langSoon": {
     de: "demnächst",
@@ -9624,7 +10189,8 @@ registerColocatedStatic({
     sv: "kommer snart",
     da: "kommer snart",
     no: "kommer snart",
-    el: "σύντομα"
+    el: "σύντομα",
+    fi: "tulossa pian"
   },
   "settings.appearanceHeading": {
     de: "Erscheinungsbild",
@@ -9641,7 +10207,8 @@ registerColocatedStatic({
     sv: "Utseende",
     da: "Udseende",
     no: "Utseende",
-    el: "Εμφάνιση"
+    el: "Εμφάνιση",
+    fi: "Ulkoasu"
   },
   "settings.appearanceAria": {
     de: "Erscheinungsbild",
@@ -9658,7 +10225,8 @@ registerColocatedStatic({
     sv: "Utseende",
     da: "Udseende",
     no: "Utseende",
-    el: "Εμφάνιση"
+    el: "Εμφάνιση",
+    fi: "Ulkoasu"
   },
   "settings.appearanceHint": {
     de: "Hell, Dunkel oder wie auf deinem Gerät.",
@@ -9675,7 +10243,8 @@ registerColocatedStatic({
     sv: "Ljust, mörkt eller som på din enhet.",
     da: "Lys, mørk eller som på din enhed.",
     no: "Lys, mørk eller som på enheten din.",
-    el: "Φωτεινή, σκοτεινή ή όπως η συσκευή σου."
+    el: "Φωτεινή, σκοτεινή ή όπως η συσκευή σου.",
+    fi: "Vaalea, tumma tai laitteesi mukaan."
   },
   "settings.stageStickerHeading": {
     de: "Lauschebär-Sticker in Übungen",
@@ -9692,7 +10261,8 @@ registerColocatedStatic({
     sv: "Lauschebär-klistermärke i övningar",
     da: "Lauschebär-klistermærke i øvelser",
     no: "Lauschebär-klistremerke i øvelser",
-    el: "Αυτοκόλλητο του Lauscher στις ασκήσεις"
+    el: "Αυτοκόλλητο του Lauscher στις ασκήσεις",
+    fi: "Lauschebär-tarra harjoituksissa"
   },
   "settings.stageStickerHint": {
     de: "Zeigt Lauschebär als kleinen Sticker auf der Übungsbühne. Ausgeschaltet bleibt die Bühne ganz schlicht.",
@@ -9709,7 +10279,8 @@ registerColocatedStatic({
     sv: "Visar tvättbjörnen som ett litet klistermärke på övningsscenen. Avstängt är scenen tom.",
     da: "Viser Lauschebär som et lille klistermærke på øvningsscenen. Slår du det fra, er scenen helt enkel.",
     no: "Viser Lauschebär som et lite klistremerke på øvingsscenen. Slått av forblir scenen helt enkel.",
-    el: "Δείχνει το ρακούν ως μικρό αυτοκόλλητο στη σκηνή της άσκησης. Αν το κλείσεις, η σκηνή μένει λιτή."
+    el: "Δείχνει το ρακούν ως μικρό αυτοκόλλητο στη σκηνή της άσκησης. Αν το κλείσεις, η σκηνή μένει λιτή.",
+    fi: "Näyttää pesukarhun pienenä tarrana harjoituksen näyttämöllä. Pois kytkettynä näyttämö pysyy pelkistettynä."
   },
   "settings.stageStickerAria": {
     de: "Lauschebär-Sticker auf der Übungsbühne zeigen",
@@ -9726,7 +10297,8 @@ registerColocatedStatic({
     sv: "Visa Lauschebär-klistermärket på övningsscenen",
     da: "Vis Lauschebär-klistermærke på øvningsscenen",
     no: "Vis Lauschebär-klistremerke på øvingsscenen",
-    el: "Εμφάνιση του αυτοκόλλητου στη σκηνή της άσκησης"
+    el: "Εμφάνιση του αυτοκόλλητου στη σκηνή της άσκησης",
+    fi: "Näytä Lauschebär-tarra harjoituksen näyttämöllä"
   },
   "settings.appearanceLight": {
     de: "Hell",
@@ -9743,7 +10315,8 @@ registerColocatedStatic({
     sv: "Ljust",
     da: "Lys",
     no: "Lys",
-    el: "Φωτεινή"
+    el: "Φωτεινή",
+    fi: "Vaalea"
   },
   "settings.appearanceDark": {
     de: "Dunkel",
@@ -9760,7 +10333,8 @@ registerColocatedStatic({
     sv: "Mörkt",
     da: "Mørk",
     no: "Mørk",
-    el: "Σκοτεινή"
+    el: "Σκοτεινή",
+    fi: "Tumma"
   },
   "settings.appearanceSystem": {
     de: "System",
@@ -9777,7 +10351,8 @@ registerColocatedStatic({
     sv: "System",
     da: "System",
     no: "System",
-    el: "Σύστημα"
+    el: "Σύστημα",
+    fi: "Järjestelmä"
   },
   "settings.themeHeading": {
     de: "Farbschema / Themes",
@@ -9794,7 +10369,8 @@ registerColocatedStatic({
     sv: "Färgschema / teman",
     da: "Farveopsætning / Temaer",
     no: "Fargeoppsett / Temaer",
-    el: "Χρώματα / Θέματα"
+    el: "Χρώματα / Θέματα",
+    fi: "Väriteemat"
   },
   "settings.themeHint": {
     de: "Farben für hellen und dunklen Modus.",
@@ -9811,7 +10387,8 @@ registerColocatedStatic({
     sv: "Färger för ljust och mörkt läge.",
     da: "Farver for lyst og mørkt tema.",
     no: "Farger for lys og mørk modus.",
-    el: "Χρωματικές παλέτες για φωτεινή και σκοτεινή εμφάνιση."
+    el: "Χρωματικές παλέτες για φωτεινή και σκοτεινή εμφάνιση.",
+    fi: "Väripaletit vaaleaan ja tummaan tilaan."
   },
   "settings.themeForest": {
     de: "Folk",
@@ -9828,7 +10405,8 @@ registerColocatedStatic({
     sv: "Folk",
     da: "Folk",
     no: "Folk",
-    el: "Folk"
+    el: "Folk",
+    fi: "Folk"
   },
   "settings.themeCoast": {
     de: "Klassik",
@@ -9845,7 +10423,8 @@ registerColocatedStatic({
     sv: "Klassiskt",
     da: "Klassisk",
     no: "Klassisk",
-    el: "Κλασική"
+    el: "Κλασική",
+    fi: "Klassinen"
   },
   "settings.themeDusk": {
     de: "Jazz",
@@ -9862,7 +10441,8 @@ registerColocatedStatic({
     sv: "Jazz",
     da: "Jazz",
     no: "Jazz",
-    el: "Τζαζ"
+    el: "Τζαζ",
+    fi: "Jazz"
   },
   "settings.themeAmbient": {
     de: "Ambient",
@@ -9879,7 +10459,8 @@ registerColocatedStatic({
     sv: "Ambient",
     da: "Ambient",
     no: "Ambient",
-    el: "Ambient"
+    el: "Ambient",
+    fi: "Ambient"
   },
   "settings.themeMetal": {
     de: "Metal",
@@ -9896,7 +10477,8 @@ registerColocatedStatic({
     sv: "Metal",
     da: "Metal",
     no: "Metal",
-    el: "Metal"
+    el: "Metal",
+    fi: "Metal"
   },
   "settings.themeConcert": {
     de: "Konzertsaal",
@@ -9913,7 +10495,8 @@ registerColocatedStatic({
     sv: "Konsertsal",
     da: "Koncertsal",
     no: "Konsertsal",
-    el: "Αίθουσα συναυλιών"
+    el: "Αίθουσα συναυλιών",
+    fi: "Konserttisali"
   },
   "settings.themeMidnight": {
     de: "Mitternachts-Jazz",
@@ -9930,7 +10513,8 @@ registerColocatedStatic({
     sv: "Midnattsjazz",
     da: "Midnats-jazz",
     no: "Midnatts-jazz",
-    el: "Τζαζ τα μεσάνυχτα"
+    el: "Τζαζ τα μεσάνυχτα",
+    fi: "Keskiyön jazz"
   },
   "settings.themeStudio": {
     de: "Analog-Studio",
@@ -9947,7 +10531,8 @@ registerColocatedStatic({
     sv: "Analog studio",
     da: "Analog-studio",
     no: "Analog-studio",
-    el: "Αναλογικό στούντιο"
+    el: "Αναλογικό στούντιο",
+    fi: "Analogistudio"
   },
   "settings.themeCosmos": {
     de: "Klangkosmos",
@@ -9964,7 +10549,8 @@ registerColocatedStatic({
     sv: "Klangkosmos",
     da: "Klangkosmos",
     no: "Klangkosmos",
-    el: "Κόσμος των ήχων"
+    el: "Κόσμος των ήχων",
+    fi: "Sointien kosmos"
   },
   "settings.themeActive": {
     de: "Aktiv",
@@ -9981,7 +10567,8 @@ registerColocatedStatic({
     sv: "Aktivt",
     da: "Aktiv",
     no: "Aktiv",
-    el: "Ενεργό"
+    el: "Ενεργό",
+    fi: "Aktiivinen"
   },
   "settings.themeSelect": {
     de: "Auswählen",
@@ -9998,7 +10585,8 @@ registerColocatedStatic({
     sv: "Välj",
     da: "Vælg",
     no: "Velg",
-    el: "Επιλογή"
+    el: "Επιλογή",
+    fi: "Valitse"
   },
   "settings.customizeThemesBtn": {
     de: "Eigenes Theme im Konto gestalten →",
@@ -10015,7 +10603,8 @@ registerColocatedStatic({
     sv: "Skapa eget tema i kontot\u00a0→",
     da: "Lag eget tema i kontoen →",
     no: "Lag eget tema i kontoen →",
-    el: "Δημιουργία δικού σου θέματος στον λογαριασμό\u00a0→"
+    el: "Δημιουργία δικού σου θέματος στον λογαριασμό\u00a0→",
+    fi: "Suunnittele oma teema profiilissasi\u00a0→"
   },
   "space.themesTitle": {
     de: "Farbdesigner",
@@ -10032,7 +10621,8 @@ registerColocatedStatic({
     sv: "Färgstudio",
     da: "Farvedesigner",
     no: "Fargedesigner",
-    el: "Σχεδιαστής χρωμάτων"
+    el: "Σχεδιαστής χρωμάτων",
+    fi: "Väristudio"
   },
   "space.chooseThemeInSettingsBtn": {
     de: "Theme auswählen →",
@@ -10049,7 +10639,8 @@ registerColocatedStatic({
     sv: "Välj tema\u00a0→",
     da: "Vælg tema →",
     no: "Velg tema →",
-    el: "Επιλογή θέματος\u00a0→"
+    el: "Επιλογή θέματος\u00a0→",
+    fi: "Valitse teema\u00a0→"
   },
   "space.themesSub": {
     de: "Gestalte bis zu 3 eigene Farbschemas mit R/G/B/A-Farbwähler. Auswählen kannst du sie – wie alle Themes – in den App-Einstellungen unter „Optik & Farbschema“.",
@@ -10066,7 +10657,8 @@ registerColocatedStatic({
     sv: "Skapa upp till 3 egna teman med färgväljaren R/G/B/A. Du väljer dem som alla andra teman i appinställningarna under ”Utseende och färgschema”.",
     da: "Lav op til 3 egne farvetemaer med R/G/B/A-farvevælger. Du vælger dem – som alle temaer – i appindstillingerne under »Udseende og farvetema«.",
     no: "Lag opptil 3 egne fargetemaer med R/G/B/A-fargevelger. Du velger dem – som alle temaer – i appinnstillingene under «Utseende og fargetema».",
-    el: "Φτιάξε έως 3 δικά σου θέματα με τον επιλογέα χρωμάτων R/G/B/A. Τα επιλέγεις, όπως κάθε θέμα, στις ρυθμίσεις της εφαρμογής στο «Εμφάνιση και θέματα»."
+    el: "Φτιάξε έως 3 δικά σου θέματα με τον επιλογέα χρωμάτων R/G/B/A. Τα επιλέγεις, όπως κάθε θέμα, στις ρυθμίσεις της εφαρμογής στο «Εμφάνιση και θέματα».",
+    fi: "Suunnittele enintään 3 omaa teemaa R/G/B/A-värivalitsimella. Valitset ne muiden teemojen tapaan sovelluksen asetuksista kohdasta ”Ulkoasu ja teemat”."
   },
   "space.customSlotsLabel": {
     de: "Deine 3 eigenen Theme-Plätze",
@@ -10083,7 +10675,8 @@ registerColocatedStatic({
     sv: "Dina 3 egna temaplatser",
     da: "Dine 3 egne temaplacer",
     no: "Dine 3 egne temaplasser",
-    el: "Οι 3 θέσεις για δικά σου θέματα"
+    el: "Οι 3 θέσεις για δικά σου θέματα",
+    fi: "3 omaa teemapaikkaasi"
   },
   "space.createCustomThemeBtn": {
     de: "Eigenes Theme kreieren",
@@ -10100,7 +10693,8 @@ registerColocatedStatic({
     sv: "Skapa eget tema",
     da: "Lag eget tema",
     no: "Lag eget tema",
-    el: "Δημιουργία δικού σου θέματος"
+    el: "Δημιουργία δικού σου θέματος",
+    fi: "Luo oma teema"
   },
   "space.editorSlotLabel": {
     de: "Speicherplatz (1–3)",
@@ -10117,7 +10711,8 @@ registerColocatedStatic({
     sv: "Plats (1–3)",
     da: "Lagringsplads (1–3)",
     no: "Lagringsplass (1–3)",
-    el: "Θέση αποθήκευσης (1–3)"
+    el: "Θέση αποθήκευσης (1–3)",
+    fi: "Tallennuspaikka (1–3)"
   },
   "space.customThemeNameLabel": {
     de: "Name des Themes",
@@ -10134,7 +10729,8 @@ registerColocatedStatic({
     sv: "Temats namn",
     da: "Navn på temaet",
     no: "Navn på temaet",
-    el: "Όνομα θέματος"
+    el: "Όνομα θέματος",
+    fi: "Teeman nimi"
   },
   "space.customThemeNamePlaceholder": {
     de: "z. B. Studio Warm",
@@ -10151,7 +10747,8 @@ registerColocatedStatic({
     sv: "t.ex. Studio varm",
     da: "f.eks. Studio Warm",
     no: "f.eks. Studio Warm",
-    el: "π.χ. Ζεστό στούντιο"
+    el: "π.χ. Ζεστό στούντιο",
+    fi: "esim. Studion lämpö"
   },
   "space.templateLabel": {
     de: "Basis-Vorlage",
@@ -10168,7 +10765,8 @@ registerColocatedStatic({
     sv: "Grundmall",
     da: "Grundmal",
     no: "Grunnmal",
-    el: "Βασικό πρότυπο"
+    el: "Βασικό πρότυπο",
+    fi: "Pohjateema"
   },
   "space.loadTemplateBtn": {
     de: "Laden",
@@ -10185,7 +10783,8 @@ registerColocatedStatic({
     sv: "Läs in",
     da: "Indlæs",
     no: "Last inn",
-    el: "Φόρτωση"
+    el: "Φόρτωση",
+    fi: "Lataa"
   },
   "space.pickRoleLabel": {
     de: "Farben anpassen (Antippen öffnet / schließt Color-Picker)",
@@ -10202,7 +10801,8 @@ registerColocatedStatic({
     sv: "Anpassa färger (tryck för att öppna / stänga väljaren)",
     da: "Tilpas farver (tryk for at åbne / lukke farvevælger)",
     no: "Tilpass farger (trykk for å åpne / lukke fargevelger)",
-    el: "Προσαρμογή χρωμάτων (πάτησε για άνοιγμα / κλείσιμο επιλογέα)"
+    el: "Προσαρμογή χρωμάτων (πάτησε για άνοιγμα / κλείσιμο επιλογέα)",
+    fi: "Muokkaa värejä (avaa tai sulje valitsin napauttamalla)"
   },
   "space.rgbaPickerLabel": {
     de: "Farbe per Color-Picker (R, G, B, A) anpassen",
@@ -10219,7 +10819,8 @@ registerColocatedStatic({
     sv: "Justera färg med färgväljaren (R, G, B, A)",
     da: "Tilpas farve med farvevælger (R, G, B, A)",
     no: "Tilpass farge med fargevelger (R, G, B, A)",
-    el: "Προσαρμογή χρώματος με επιλογέα RGBA"
+    el: "Προσαρμογή χρώματος με επιλογέα RGBA",
+    fi: "Säädä väriä RGBA-valitsimella"
   },
   "space.nativePickerTitle": {
     de: "System-Farbwähler öffnen",
@@ -10236,7 +10837,8 @@ registerColocatedStatic({
     sv: "Öppna systemets färgväljare",
     da: "Åbn systemets farvevælger",
     no: "Åpne systemets fargevelger",
-    el: "Άνοιγμα επιλογέα χρωμάτων συστήματος"
+    el: "Άνοιγμα επιλογέα χρωμάτων συστήματος",
+    fi: "Avaa järjestelmän värivalitsin"
   },
   "space.svPadLabel": {
     de: "Sättigung und Helligkeit",
@@ -10253,7 +10855,8 @@ registerColocatedStatic({
     sv: "Mättnad och ljusstyrka",
     da: "Mætning og lysstyrke",
     no: "Metning og lysstyrke",
-    el: "Κορεσμός και φωτεινότητα"
+    el: "Κορεσμός και φωτεινότητα",
+    fi: "Kylläisyys ja kirkkaus"
   },
   "space.hueLabel": {
     de: "Farbton",
@@ -10270,7 +10873,8 @@ registerColocatedStatic({
     sv: "Färgton",
     da: "Farvetone",
     no: "Fargetone",
-    el: "Απόχρωση"
+    el: "Απόχρωση",
+    fi: "Sävy"
   },
   "space.channelRedSliderLabel": {
     de: "Rot (R)",
@@ -10287,7 +10891,8 @@ registerColocatedStatic({
     sv: "Rött (R)",
     da: "Rød (R)",
     no: "Rød (R)",
-    el: "Κόκκινο (R)"
+    el: "Κόκκινο (R)",
+    fi: "Punainen (R)"
   },
   "space.channelRedValueLabel": {
     de: "Rotwert (R)",
@@ -10304,7 +10909,8 @@ registerColocatedStatic({
     sv: "Rödvärde (R)",
     da: "Rødværdi (R)",
     no: "Rødverdi (R)",
-    el: "Τιμή κόκκινου (R)"
+    el: "Τιμή κόκκινου (R)",
+    fi: "Punaisen arvo (R)"
   },
   "space.channelGreenSliderLabel": {
     de: "Grün (G)",
@@ -10321,7 +10927,8 @@ registerColocatedStatic({
     sv: "Grönt (G)",
     da: "Grøn (G)",
     no: "Grønn (G)",
-    el: "Πράσινο (G)"
+    el: "Πράσινο (G)",
+    fi: "Vihreä (G)"
   },
   "space.channelGreenValueLabel": {
     de: "Grünwert (G)",
@@ -10338,7 +10945,8 @@ registerColocatedStatic({
     sv: "Grönvärde (G)",
     da: "Grøn værdi (G)",
     no: "Grønnverdi (G)",
-    el: "Τιμή πράσινου (G)"
+    el: "Τιμή πράσινου (G)",
+    fi: "Vihreän arvo (G)"
   },
   "space.channelBlueSliderLabel": {
     de: "Blau (B)",
@@ -10355,7 +10963,8 @@ registerColocatedStatic({
     sv: "Blått (B)",
     da: "Blå (B)",
     no: "Blå (B)",
-    el: "Μπλε (B)"
+    el: "Μπλε (B)",
+    fi: "Sininen (B)"
   },
   "space.channelBlueValueLabel": {
     de: "Blauwert (B)",
@@ -10372,7 +10981,8 @@ registerColocatedStatic({
     sv: "Blåvärde (B)",
     da: "Blå værdi (B)",
     no: "Blåverdi (B)",
-    el: "Τιμή μπλε (B)"
+    el: "Τιμή μπλε (B)",
+    fi: "Sinisen arvo (B)"
   },
   "space.channelAlphaSliderLabel": {
     de: "Deckkraft (A)",
@@ -10389,7 +10999,8 @@ registerColocatedStatic({
     sv: "Täckning (A)",
     da: "Dækevne (A)",
     no: "Dekkevne (A)",
-    el: "Αδιαφάνεια (A)"
+    el: "Αδιαφάνεια (A)",
+    fi: "Peittävyys (A)"
   },
   "space.channelAlphaValueLabel": {
     de: "Deckkraftwert (A)",
@@ -10406,7 +11017,8 @@ registerColocatedStatic({
     sv: "Täckningsvärde (A)",
     da: "Dækevneværdi (A)",
     no: "Dekkevneverdi (A)",
-    el: "Τιμή αδιαφάνειας (A)"
+    el: "Τιμή αδιαφάνειας (A)",
+    fi: "Peittävyyden arvo (A)"
   },
   "space.livePreviewLabel": {
     de: "Live in der App ansehen",
@@ -10423,7 +11035,8 @@ registerColocatedStatic({
     sv: "Förhandsvisa direkt i appen",
     da: "Forhåndsvis direkte i appen",
     no: "Forhåndsvis direkte i appen",
-    el: "Ζωντανή προεπισκόπηση στην εφαρμογή"
+    el: "Ζωντανή προεπισκόπηση στην εφαρμογή",
+    fi: "Esikatsele sovelluksessa"
   },
   "space.saveCustomThemeBtn": {
     de: "Theme speichern & aktivieren",
@@ -10440,7 +11053,8 @@ registerColocatedStatic({
     sv: "Spara och aktivera tema",
     da: "Gem og aktiver tema",
     no: "Lagre og aktiver tema",
-    el: "Αποθήκευση και ενεργοποίηση θέματος"
+    el: "Αποθήκευση και ενεργοποίηση θέματος",
+    fi: "Tallenna ja ota teema käyttöön"
   },
   "space.cancelCustomThemeBtn": {
     de: "Schließen",
@@ -10457,7 +11071,8 @@ registerColocatedStatic({
     sv: "Stäng",
     da: "Luk",
     no: "Lukk",
-    el: "Κλείσιμο"
+    el: "Κλείσιμο",
+    fi: "Sulje"
   },
   "space.tplForestLight": {
     de: "Folk • Hell",
@@ -10474,7 +11089,8 @@ registerColocatedStatic({
     sv: "Folk • Ljust",
     da: "Folk • Lys",
     no: "Folk • Lys",
-    el: "Folk • Φωτεινό"
+    el: "Folk • Φωτεινό",
+    fi: "Folk • Vaalea"
   },
   "space.tplForestDark": {
     de: "Folk • Dunkel",
@@ -10491,7 +11107,8 @@ registerColocatedStatic({
     sv: "Folk • Mörkt",
     da: "Folk • Mørk",
     no: "Folk • Mørk",
-    el: "Folk • Σκοτεινό"
+    el: "Folk • Σκοτεινό",
+    fi: "Folk • Tumma"
   },
   "space.tplCoastLight": {
     de: "Klassik • Hell",
@@ -10508,7 +11125,8 @@ registerColocatedStatic({
     sv: "Klassiskt • Ljust",
     da: "Klassisk • Lys",
     no: "Klassisk • Lys",
-    el: "Κλασική • Φωτεινό"
+    el: "Κλασική • Φωτεινό",
+    fi: "Klassinen • Vaalea"
   },
   "space.tplCoastDark": {
     de: "Klassik • Dunkel",
@@ -10525,7 +11143,8 @@ registerColocatedStatic({
     sv: "Klassiskt • Mörkt",
     da: "Klassisk • Mørk",
     no: "Klassisk • Mørk",
-    el: "Κλασική • Σκοτεινό"
+    el: "Κλασική • Σκοτεινό",
+    fi: "Klassinen • Tumma"
   },
   "space.tplDuskLight": {
     de: "Jazz • Hell",
@@ -10542,7 +11161,8 @@ registerColocatedStatic({
     sv: "Jazz • Ljust",
     da: "Jazz • Lys",
     no: "Jazz • Lys",
-    el: "Τζαζ • Φωτεινό"
+    el: "Τζαζ • Φωτεινό",
+    fi: "Jazz • Vaalea"
   },
   "space.tplDuskDark": {
     de: "Jazz • Dunkel",
@@ -10559,7 +11179,8 @@ registerColocatedStatic({
     sv: "Jazz • Mörkt",
     da: "Jazz • Mørk",
     no: "Jazz • Mørk",
-    el: "Τζαζ • Σκοτεινό"
+    el: "Τζαζ • Σκοτεινό",
+    fi: "Jazz • Tumma"
   },
   "space.tplAmbientLight": {
     de: "Ambient • Hell",
@@ -10576,7 +11197,8 @@ registerColocatedStatic({
     sv: "Ambient • Ljust",
     da: "Ambient • Lys",
     no: "Ambient • Lys",
-    el: "Ambient • Φωτεινό"
+    el: "Ambient • Φωτεινό",
+    fi: "Ambient • Vaalea"
   },
   "space.tplAmbientDark": {
     de: "Ambient • Dunkel",
@@ -10593,7 +11215,8 @@ registerColocatedStatic({
     sv: "Ambient • Mörkt",
     da: "Ambient • Mørk",
     no: "Ambient • Mørk",
-    el: "Ambient • Σκοτεινό"
+    el: "Ambient • Σκοτεινό",
+    fi: "Ambient • Tumma"
   },
   "space.tplMetal": {
     de: "Metal • Dunkel",
@@ -10610,7 +11233,8 @@ registerColocatedStatic({
     sv: "Metal • Mörkt",
     da: "Metal • Mørk",
     no: "Metal • Mørk",
-    el: "Metal • Σκοτεινό"
+    el: "Metal • Σκοτεινό",
+    fi: "Metal • Tumma"
   },
   "metro.bpmEditTitle": {
     de: "Tippen, um BPM genau einzugeben",
@@ -10627,7 +11251,8 @@ registerColocatedStatic({
     sv: "Tryck för att ange exakt BPM",
     da: "Tryk for at skrive ind præcis BPM",
     no: "Trykk for å skrive inn nøyaktig BPM",
-    el: "Πάτησε για ακριβή τιμή BPM"
+    el: "Πάτησε για ακριβή τιμή BPM",
+    fi: "Napauta ja syötä tarkka BPM"
   },
   "metro.bpmEditAria": {
     de: "BPM genau eingeben",
@@ -10644,7 +11269,8 @@ registerColocatedStatic({
     sv: "Ange exakt BPM",
     da: "Skriv ind præcis BPM",
     no: "Skriv inn nøyaktig BPM",
-    el: "Εισαγωγή ακριβούς BPM"
+    el: "Εισαγωγή ακριβούς BPM",
+    fi: "Syötä tarkka BPM"
   },
   "metro.bpmInputAria": {
     de: "Genaue BPM eingeben (30–240)",
@@ -10661,7 +11287,8 @@ registerColocatedStatic({
     sv: "Ange exakt BPM (30–240)",
     da: "Skriv ind præcis BPM (30–240)",
     no: "Skriv inn nøyaktig BPM (30–240)",
-    el: "Εισαγωγή ακριβούς BPM (30–240)"
+    el: "Εισαγωγή ακριβούς BPM (30–240)",
+    fi: "Syötä tarkka BPM (30–240)"
   },
   "metro.tapTitle": {
     de: "Tippen für Live-Tempo (Tap-Tempo)",
@@ -10678,7 +11305,8 @@ registerColocatedStatic({
     sv: "Tryck för livetempo (tap tempo)",
     da: "Tryk for live-tempo (Tryk tempoet)",
     no: "Trykk for live-tempo (Tap-tempo)",
-    el: "Χτύπα για ζωντανό τέμπο (tap tempo)"
+    el: "Χτύπα για ζωντανό τέμπο (tap tempo)",
+    fi: "Naputa tempo reaaliajassa (Tap Tempo)"
   },
   "metro.tapLabel": {
     de: "TAP",
@@ -10695,7 +11323,8 @@ registerColocatedStatic({
     sv: "TAP",
     da: "TRYK",
     no: "TAP",
-    el: "TAP"
+    el: "TAP",
+    fi: "TAP"
   },
   "metro.tapHint": {
     de: "Tempo tippen",
@@ -10712,7 +11341,8 @@ registerColocatedStatic({
     sv: "Tryck in tempot",
     da: "Tryk tempo",
     no: "Trykk tempo",
-    el: "Χτύπα το τέμπο"
+    el: "Χτύπα το τέμπο",
+    fi: "Taputa tempo"
   },
   "metro.sliderAria": {
     de: "Tempo in BPM",
@@ -10729,7 +11359,8 @@ registerColocatedStatic({
     sv: "Tempo i BPM",
     da: "Tempo i BPM",
     no: "Tempo i BPM",
-    el: "Τέμπο σε BPM"
+    el: "Τέμπο σε BPM",
+    fi: "Tempo (BPM)"
   },
   "metro.startBtn": {
     de: "▶ Metronom starten",
@@ -10746,7 +11377,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Starta metronomen",
     da: "▶ Start metronom",
     no: "▶ Start metronom",
-    el: "▶\u00a0Έναρξη μετρονόμου"
+    el: "▶\u00a0Έναρξη μετρονόμου",
+    fi: "▶\u00a0Käynnistä metronomi"
   },
   "metro.beatsHeading": {
     de: "Zählzeiten & Betonung",
@@ -10763,7 +11395,8 @@ registerColocatedStatic({
     sv: "Taktslag och betoning",
     da: "Taktslag og betoning",
     no: "Taktslag og betoning",
-    el: "Χτύποι και τονισμοί"
+    el: "Χτύποι και τονισμοί",
+    fi: "Iskut ja painotukset"
   },
   "metro.beatRemoveTitle": {
     de: "Zählzeit entfernen",
@@ -10780,7 +11413,8 @@ registerColocatedStatic({
     sv: "Ta bort taktslag",
     da: "Fjern taktslag",
     no: "Fjern taktslag",
-    el: "Αφαίρεση χτύπου"
+    el: "Αφαίρεση χτύπου",
+    fi: "Poista isku"
   },
   "metro.beatAddTitle": {
     de: "Zählzeit hinzufügen",
@@ -10797,7 +11431,8 @@ registerColocatedStatic({
     sv: "Lägg till taktslag",
     da: "Tilføj taktslag",
     no: "Legg til taktslag",
-    el: "Προσθήκη χτύπου"
+    el: "Προσθήκη χτύπου",
+    fi: "Lisää isku"
   },
   "metro.presetsAria": {
     de: "Takt-Vorlagen",
@@ -10814,7 +11449,8 @@ registerColocatedStatic({
     sv: "Taktmallar",
     da: "Taktmaler",
     no: "Taktmaler",
-    el: "Έτοιμα μέτρα"
+    el: "Έτοιμα μέτρα",
+    fi: "Tahtilajien esiasetukset"
   },
   "metro.beatsAria": {
     de: "Zählzeiten",
@@ -10831,7 +11467,8 @@ registerColocatedStatic({
     sv: "Taktslag",
     da: "Taktslag",
     no: "Taktslag",
-    el: "Χτύποι"
+    el: "Χτύποι",
+    fi: "Iskut"
   },
   "metro.stateAccent": {
     de: "Akzent",
@@ -10848,7 +11485,8 @@ registerColocatedStatic({
     sv: "Accent",
     da: "Accent",
     no: "Aksent",
-    el: "Τονισμός"
+    el: "Τονισμός",
+    fi: "Aksentti"
   },
   "metro.stateNormal": {
     de: "Normal",
@@ -10865,7 +11503,8 @@ registerColocatedStatic({
     sv: "Normal",
     da: "Normal",
     no: "Normal",
-    el: "Κανονικό"
+    el: "Κανονικό",
+    fi: "Tavallinen"
   },
   "metro.stateMuted": {
     de: "Stumm",
@@ -10882,7 +11521,8 @@ registerColocatedStatic({
     sv: "Tyst",
     da: "Stille",
     no: "Stille",
-    el: "Σίγαση"
+    el: "Σίγαση",
+    fi: "Mykistä"
   },
   "metro.subdivLabel": {
     de: "Unterteilung:",
@@ -10899,7 +11539,8 @@ registerColocatedStatic({
     sv: "Underdelning:",
     da: "Underdeling:",
     no: "Underdeling:",
-    el: "Υποδιαίρεση:"
+    el: "Υποδιαίρεση:",
+    fi: "Alijako:"
   },
   "metro.sub1": {
     de: "1×",
@@ -10916,7 +11557,8 @@ registerColocatedStatic({
     sv: "1×",
     da: "1×",
     no: "1×",
-    el: "1×"
+    el: "1×",
+    fi: "1×"
   },
   "metro.sub2": {
     de: "2×",
@@ -10933,7 +11575,8 @@ registerColocatedStatic({
     sv: "2×",
     da: "2×",
     no: "2×",
-    el: "2×"
+    el: "2×",
+    fi: "2×"
   },
   "metro.sub3": {
     de: "3×",
@@ -10950,7 +11593,8 @@ registerColocatedStatic({
     sv: "3×",
     da: "3×",
     no: "3×",
-    el: "3×"
+    el: "3×",
+    fi: "3×"
   },
   "metro.sub4": {
     de: "4×",
@@ -10967,7 +11611,8 @@ registerColocatedStatic({
     sv: "4×",
     da: "4×",
     no: "4×",
-    el: "4×"
+    el: "4×",
+    fi: "4×"
   },
   "metro.subShuffle": {
     de: "Shuffle",
@@ -10984,7 +11629,8 @@ registerColocatedStatic({
     sv: "Shuffle",
     da: "Shuffle",
     no: "Shuffle",
-    el: "Shuffle"
+    el: "Shuffle",
+    fi: "Shuffle"
   },
   "metro.subShuffleTitle": {
     de: "Shuffle: Achtel im Triolen-Feeling (lang – kurz)",
@@ -11001,7 +11647,8 @@ registerColocatedStatic({
     sv: "Shuffle: åttondelar med triolkänsla (lång – kort)",
     da: "Shuffle: ottendedele med triolfølelse (lang – kort)",
     no: "Shuffle: åttendedeler med triolfølelse (lang – kort)",
-    el: "Shuffle: όγδοα με αίσθηση τρίηχου (μακρύ – κοντό)"
+    el: "Shuffle: όγδοα με αίσθηση τρίηχου (μακρύ – κοντό)",
+    fi: "Shuffle: kahdeksasosat triolipohjaisesti (pitkä – lyhyt)"
   },
   "metro.profilesHeading": {
     de: "Metronom-Profile",
@@ -11018,7 +11665,8 @@ registerColocatedStatic({
     sv: "Metronomprofiler",
     da: "Metronomprofiler",
     no: "Metronomprofiler",
-    el: "Προφίλ μετρονόμου"
+    el: "Προφίλ μετρονόμου",
+    fi: "Metronomiprofiilit"
   },
   "metro.profileNamePlaceholder": {
     de: "Profilname (z. B. 7/8 Funk · 116 BPM)",
@@ -11035,7 +11683,8 @@ registerColocatedStatic({
     sv: "Profilnamn (t.ex. 7/8 funk · 116\u00a0BPM)",
     da: "Profilnavn (f.eks. 7/8 Funk · 116 BPM)",
     no: "Profilnavn (f.eks. 7/8 Funk · 116 BPM)",
-    el: "Όνομα προφίλ (π.χ. 7/8 Funk · 116\u00a0BPM)"
+    el: "Όνομα προφίλ (π.χ. 7/8 Funk · 116\u00a0BPM)",
+    fi: "Profiilin nimi (esim. 7/8 Funk · 116\u00a0BPM)"
   },
   "metro.profileNameAria": {
     de: "Metronom-Profilname",
@@ -11052,7 +11701,8 @@ registerColocatedStatic({
     sv: "Namn på metronomprofil",
     da: "Navn på metronomprofil",
     no: "Navn på metronomprofil",
-    el: "Όνομα προφίλ μετρονόμου"
+    el: "Όνομα προφίλ μετρονόμου",
+    fi: "Metronomiprofiilin nimi"
   },
   "metro.saveProfileBtn": {
     de: "Speichern",
@@ -11069,7 +11719,8 @@ registerColocatedStatic({
     sv: "Spara",
     da: "Gem",
     no: "Lagre",
-    el: "Αποθήκευση"
+    el: "Αποθήκευση",
+    fi: "Tallenna"
   },
   "metro.soundHeading": {
     de: "Klick-Sounds",
@@ -11086,7 +11737,8 @@ registerColocatedStatic({
     sv: "Klickljud",
     da: "Klikkelyder",
     no: "Klikkelyder",
-    el: "Ήχοι κλικ"
+    el: "Ήχοι κλικ",
+    fi: "Klikin äänet"
   },
   "metro.soundDesc": {
     de: "Wähle aus verschiedenen Klick- und Percussion-Stimmen für dein Metronom.",
@@ -11103,7 +11755,8 @@ registerColocatedStatic({
     sv: "Välj mellan olika klick- och slagverksljud för metronomen.",
     da: "Vælg mellem forskellige klik- og percussionslyder til metronomen.",
     no: "Velg mellom ulike klikk- og perkusjonslyder til metronomen.",
-    el: "Διάλεξε ανάμεσα σε διάφορους ήχους κλικ και κρουστών για τον μετρονόμο σου."
+    el: "Διάλεξε ανάμεσα σε διάφορους ήχους κλικ και κρουστών για τον μετρονόμο σου.",
+    fi: "Valitse metronomille jokin klikki- tai perkussioääni."
   },
   "metro.soundStandard": {
     de: "Standard-Klick",
@@ -11120,7 +11773,8 @@ registerColocatedStatic({
     sv: "Standardklick",
     da: "Standard klik",
     no: "Standard klikk",
-    el: "Τυπικό κλικ"
+    el: "Τυπικό κλικ",
+    fi: "Perusklikki"
   },
   "metro.soundWoodblock": {
     de: "Woodblock",
@@ -11137,7 +11791,8 @@ registerColocatedStatic({
     sv: "Woodblock",
     da: "Woodblock",
     no: "Woodblock",
-    el: "Woodblock"
+    el: "Woodblock",
+    fi: "Puupalikka"
   },
   "metro.soundCowbell": {
     de: "Cowbell",
@@ -11154,7 +11809,8 @@ registerColocatedStatic({
     sv: "Koskälla",
     da: "Cowbell",
     no: "Cowbell",
-    el: "Cowbell"
+    el: "Cowbell",
+    fi: "Lehmänkello"
   },
   "metro.soundRimshot": {
     de: "Rimshot",
@@ -11171,7 +11827,8 @@ registerColocatedStatic({
     sv: "Rimshot",
     da: "Rimshot",
     no: "Rimshot",
-    el: "Rimshot"
+    el: "Rimshot",
+    fi: "Rimshot"
   },
   "metro.mixHeading": {
     de: "Lautstärke",
@@ -11188,7 +11845,8 @@ registerColocatedStatic({
     sv: "Volym",
     da: "Lydstyrke",
     no: "Volum",
-    el: "Ένταση"
+    el: "Ένταση",
+    fi: "Voimakkuus"
   },
   "metro.volMaster": {
     de: "Gesamtlautstärke",
@@ -11205,7 +11863,8 @@ registerColocatedStatic({
     sv: "Total volym",
     da: "Hovedlydstyrke",
     no: "Hovedvolum",
-    el: "Συνολική ένταση"
+    el: "Συνολική ένταση",
+    fi: "Kokonaisvoimakkuus"
   },
   "metro.volMasterAria": {
     de: "Gesamtlautstärke des Metronoms anpassen",
@@ -11222,7 +11881,8 @@ registerColocatedStatic({
     sv: "Justera metronomens totala volym",
     da: "Juster metronomens hovedlydstyrke",
     no: "Juster metronomens hovedvolum",
-    el: "Ρύθμιση συνολικής έντασης μετρονόμου"
+    el: "Ρύθμιση συνολικής έντασης μετρονόμου",
+    fi: "Säädä metronomin kokonaisvoimakkuutta"
   },
   "metro.volAccent": {
     de: "Akzente",
@@ -11239,7 +11899,8 @@ registerColocatedStatic({
     sv: "Accenter",
     da: "Accenter",
     no: "Aksenter",
-    el: "Τονισμοί"
+    el: "Τονισμοί",
+    fi: "Painotukset"
   },
   "metro.volAccentAria": {
     de: "Lautstärke der akzentuierten Zählzeiten anpassen",
@@ -11256,7 +11917,8 @@ registerColocatedStatic({
     sv: "Justera volymen för betonade slag",
     da: "Juster lydstyrken for betonede taktslag",
     no: "Juster volumet for betonte taktslag",
-    el: "Ρύθμιση έντασης τονισμένων χτύπων"
+    el: "Ρύθμιση έντασης τονισμένων χτύπων",
+    fi: "Säädä painollisten iskujen voimakkuutta"
   },
   "metro.volNormal": {
     de: "Normale Zählzeiten",
@@ -11273,7 +11935,8 @@ registerColocatedStatic({
     sv: "Vanliga slag",
     da: "Almindelige taktslag",
     no: "Vanlige taktslag",
-    el: "Κανονικοί χτύποι"
+    el: "Κανονικοί χτύποι",
+    fi: "Tavalliset iskut"
   },
   "metro.volNormalAria": {
     de: "Lautstärke der normalen Zählzeiten anpassen",
@@ -11290,7 +11953,8 @@ registerColocatedStatic({
     sv: "Justera volymen för vanliga slag",
     da: "Juster lydstyrken for almindelige taktslag",
     no: "Juster volumet for vanlige taktslag",
-    el: "Ρύθμιση έντασης κανονικών χτύπων"
+    el: "Ρύθμιση έντασης κανονικών χτύπων",
+    fi: "Säädä tavallisten iskujen voimakkuutta"
   },
   "settings.appResetHeading": {
     de: "App zurücksetzen",
@@ -11307,7 +11971,8 @@ registerColocatedStatic({
     sv: "Återställ appen",
     da: "Nulstil appen",
     no: "Tilbakestill appen",
-    el: "Επαναφορά εφαρμογής"
+    el: "Επαναφορά εφαρμογής",
+    fi: "Nollaa sovellus"
   },
   "settings.appResetHint": {
     de: "Löscht alle Daten auf diesem Gerät und startet neu.",
@@ -11324,7 +11989,8 @@ registerColocatedStatic({
     sv: "Raderar alla data på den här enheten och börjar om.",
     da: "Sletter alle data på denne enhed og starter igen.",
     no: "Sletter alle data på denne enheten og starter på nytt.",
-    el: "Διαγράφει όλα τα δεδομένα σε αυτή τη συσκευή και ξεκινά από την αρχή."
+    el: "Διαγράφει όλα τα δεδομένα σε αυτή τη συσκευή και ξεκινά από την αρχή.",
+    fi: "Poistaa kaikki tämän laitteen tiedot ja aloittaa alusta."
   },
   "settings.aboutHeading": {
     de: "Über die App",
@@ -11341,7 +12007,8 @@ registerColocatedStatic({
     sv: "Om appen",
     da: "Om appen",
     no: "Om appen",
-    el: "Για την εφαρμογή"
+    el: "Για την εφαρμογή",
+    fi: "Tietoa sovelluksesta"
   },
   "settings.openAboutBtn": {
     de: "Über Lauscher →",
@@ -11358,7 +12025,8 @@ registerColocatedStatic({
     sv: "Om Lauscher\u00a0→",
     da: "Om Lauscher →",
     no: "Om Lauscher →",
-    el: "Για τον Lauscher\u00a0→"
+    el: "Για τον Lauscher\u00a0→",
+    fi: "Tietoa Lauscherista\u00a0→"
   },
   "about.title": {
     de: "Über Lauscher",
@@ -11375,7 +12043,8 @@ registerColocatedStatic({
     sv: "Om Lauscher",
     da: "Om Lauscher",
     no: "Om Lauscher",
-    el: "Για τον Lauscher"
+    el: "Για τον Lauscher",
+    fi: "Tietoa Lauscherista"
   },
   "about.version": {
     de: "Version",
@@ -11392,7 +12061,8 @@ registerColocatedStatic({
     sv: "Version",
     da: "Version",
     no: "Versjon",
-    el: "Έκδοση"
+    el: "Έκδοση",
+    fi: "Versio"
   },
   "about.description": {
     de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
@@ -11409,7 +12079,8 @@ registerColocatedStatic({
     sv: "Lauscher är ditt lugna sällskap för gehörsträning och musikteori: intervall, ackord, skalor, rytm, notläsning, sång och studiolyssning – med prov, en kunskapsdel och verktyg som stämapparat, metronom och kvintcirkel. Ingen reklam, inget konto, ingen spårning – allt körs lokalt på din enhet.",
     da: "Lauscher er din rolige følgesvend for hørelære og musikteori: intervaller, akkorder, skalaer, rytme, nodelæsning, sang og studielyd – med prøver, vidensdel og værktøjer som tuner, metronom og kvintcirkel. Uden reklame, konto eller sporing, helt lokalt på din enhed.",
     no: "Lauscher er din rolige følgesvenn for hørelære og musikkteori: intervaller, akkorder, skalaer, rytme, notelesing, sang og studiolyd – med prøver, kunnskapsdel og verktøy som stemmeapparat, metronom og kvintsirkel. Uten reklame, konto eller sporing, helt lokalt på enheten din.",
-    el: "Ο Lauscher είναι ο ήρεμος σύντροφός σου για την ακοή και τη θεωρία της μουσικής: διαστήματα, συγχορδίες, κλίμακες, ρυθμός, νότες, τραγούδι και ακρόαση στούντιο, με εξετάσεις, γνώσεις και εργαλεία όπως κουρδιστήρι, μετρονόμος και κύκλος των πεμπτών. Χωρίς διαφημίσεις, χωρίς λογαριασμό, χωρίς παρακολούθηση. Όλα τρέχουν τοπικά στη συσκευή σου."
+    el: "Ο Lauscher είναι ο ήρεμος σύντροφός σου για την ακοή και τη θεωρία της μουσικής: διαστήματα, συγχορδίες, κλίμακες, ρυθμός, νότες, τραγούδι και ακρόαση στούντιο, με εξετάσεις, γνώσεις και εργαλεία όπως κουρδιστήρι, μετρονόμος και κύκλος των πεμπτών. Χωρίς διαφημίσεις, χωρίς λογαριασμό, χωρίς παρακολούθηση. Όλα τρέχουν τοπικά στη συσκευή σου.",
+    fi: "Lauscher on rauhallinen kumppanisi sävelkorvan harjoitteluun ja musiikin teoriaan: intervallit, soinnut, asteikot, rytmi, nuotinluku, laulu ja studiokuuntelu – sekä kokeet, tietopankki ja työkaluja kuten viritysmittari, metronomi ja kvinttiympyrä. Ei mainoksia, ei tiliä, ei seurantaa – kaikki toimii paikallisesti laitteellasi."
   },
   "about.linksHeading": {
     de: "Kontakt & Rechtliches",
@@ -11426,7 +12097,8 @@ registerColocatedStatic({
     sv: "Kontakt och juridiskt",
     da: "Kontakt og juridisk",
     no: "Kontakt og juridisk",
-    el: "Επικοινωνία και νομικά"
+    el: "Επικοινωνία και νομικά",
+    fi: "Yhteys ja juridiset tiedot"
   },
   "about.linkContact": {
     de: "Nachricht an den Entwickler / Kontakt",
@@ -11443,7 +12115,8 @@ registerColocatedStatic({
     sv: "Meddelande till utvecklaren / kontakt",
     da: "Melding til udvikleren / Kontakt",
     no: "Melding til utvikleren / Kontakt",
-    el: "Μήνυμα στον δημιουργό / Επικοινωνία"
+    el: "Μήνυμα στον δημιουργό / Επικοινωνία",
+    fi: "Viesti kehittäjälle / yhteydenotto"
   },
   "about.linkRate": {
     de: "App bewerten",
@@ -11460,7 +12133,8 @@ registerColocatedStatic({
     sv: "Betygsätt appen",
     da: "Vurder appen",
     no: "Vurder appen",
-    el: "Αξιολόγηση εφαρμογής"
+    el: "Αξιολόγηση εφαρμογής",
+    fi: "Arvioi sovellus"
   },
   "about.linkShare": {
     de: "Lauscher teilen",
@@ -11477,7 +12151,8 @@ registerColocatedStatic({
     sv: "Dela Lauscher",
     da: "Del Lauscher",
     no: "Del Lauscher",
-    el: "Μοιράσου τον Lauscher"
+    el: "Μοιράσου τον Lauscher",
+    fi: "Jaa Lauscher"
   },
   "about.linkWebVersion": {
     de: "Webversion",
@@ -11494,7 +12169,8 @@ registerColocatedStatic({
     sv: "Webbversion",
     da: "Netversion",
     no: "Nettversjon",
-    el: "Έκδοση web"
+    el: "Έκδοση web",
+    fi: "Verkkoversio"
   },
   "about.linkGetApp": {
     de: "Hol dir die App",
@@ -11511,7 +12187,8 @@ registerColocatedStatic({
     sv: "Skaffa appen",
     da: "Last ned appen",
     no: "Last ned appen",
-    el: "Απόκτησε την εφαρμογή"
+    el: "Απόκτησε την εφαρμογή",
+    fi: "Hanki sovellus"
   },
   "about.linkDonate": {
     de: "Lauscher unterstützen",
@@ -11528,7 +12205,8 @@ registerColocatedStatic({
     sv: "Stöd Lauscher",
     da: "Støt Lauscher",
     no: "Støtt Lauscher",
-    el: "Υποστήριξε τον Lauscher"
+    el: "Υποστήριξε τον Lauscher",
+    fi: "Tue Lauscheria"
   },
   "about.legalHeading": {
     de: "Rechtliches",
@@ -11545,7 +12223,8 @@ registerColocatedStatic({
     sv: "Juridiskt",
     da: "Juridisk",
     no: "Juridisk",
-    el: "Νομικά"
+    el: "Νομικά",
+    fi: "Juridiset tiedot"
   },
   "about.contactHeading": {
     de: "Kontakt & Teilen",
@@ -11562,7 +12241,8 @@ registerColocatedStatic({
     sv: "Kontakt och dela",
     da: "Kontakt og deling",
     no: "Kontakt og deling",
-    el: "Επικοινωνία και κοινοποίηση"
+    el: "Επικοινωνία και κοινοποίηση",
+    fi: "Yhteys ja jakaminen"
   },
   "about.linkImprint": {
     de: "Impressum",
@@ -11579,7 +12259,8 @@ registerColocatedStatic({
     sv: "Utgivaruppgifter",
     da: "Kolofon",
     no: "Kolofon",
-    el: "Στοιχεία εκδότη"
+    el: "Στοιχεία εκδότη",
+    fi: "Julkaisutiedot"
   },
   "about.linkPrivacy": {
     de: "Datenschutz",
@@ -11596,7 +12277,8 @@ registerColocatedStatic({
     sv: "Integritetspolicy",
     da: "Databeskyttelse",
     no: "Personvern",
-    el: "Απόρρητο"
+    el: "Απόρρητο",
+    fi: "Tietosuoja"
   },
   "about.linkTerms": {
     de: "Nutzungsbedingungen",
@@ -11613,7 +12295,8 @@ registerColocatedStatic({
     sv: "Användarvillkor",
     da: "Brugsvilkår",
     no: "Bruksvilkår",
-    el: "Όροι χρήσης"
+    el: "Όροι χρήσης",
+    fi: "Käyttöehdot"
   },
   "about.linkLicenses": {
     de: "Lizenzen",
@@ -11630,7 +12313,8 @@ registerColocatedStatic({
     sv: "Licenser",
     da: "Licenser",
     no: "Lisenser",
-    el: "Άδειες"
+    el: "Άδειες",
+    fi: "Lisenssit"
   },
   "about.placeholderHint": {
     de: "Dieser Bereich wird in einer späteren Version verknüpft.",
@@ -11647,7 +12331,8 @@ registerColocatedStatic({
     sv: "Den här delen kopplas in i en kommande version.",
     da: "Dette område bliver koblet til i en senere version.",
     no: "Dette området blir koblet til i en senere versjon.",
-    el: "Αυτή η ενότητα θα συνδεθεί σε μελλοντική έκδοση."
+    el: "Αυτή η ενότητα θα συνδεθεί σε μελλοντική έκδοση.",
+    fi: "Tämä osio otetaan käyttöön tulevassa versiossa."
   },
   "about.linkHelp": {
     de: "Hilfe",
@@ -11664,7 +12349,8 @@ registerColocatedStatic({
     sv: "Hjälp",
     da: "Hjælp",
     no: "Hjelp",
-    el: "Βοήθεια"
+    el: "Βοήθεια",
+    fi: "Ohje"
   },
   "about.linkHelpSub": {
     de: "Benutzung der App einfach erklärt",
@@ -11681,7 +12367,8 @@ registerColocatedStatic({
     sv: "Så använder du appen, enkelt förklarat",
     da: "Brugen af appen enkelt forklaret",
     no: "Bruken av appen enkelt forklart",
-    el: "Η χρήση της εφαρμογής με απλά λόγια"
+    el: "Η χρήση της εφαρμογής με απλά λόγια",
+    fi: "Sovelluksen käyttö selkeästi selitettynä"
   },
   "about.helpTitle": {
     de: "Hilfe",
@@ -11698,7 +12385,8 @@ registerColocatedStatic({
     sv: "Hjälp",
     da: "Hjælp",
     no: "Hjelp",
-    el: "Βοήθεια"
+    el: "Βοήθεια",
+    fi: "Ohje"
   },
   "about.helpIntro": {
     de: "Lauscher ist so aufgebaut, dass du ohne Vorkenntnisse sofort loslegen kannst. Hier findest du die Grundlagen auf einen Blick.",
@@ -11715,7 +12403,8 @@ registerColocatedStatic({
     sv: "Lauscher är gjord så att du kan komma igång direkt utan förkunskaper. Här är det viktigaste i korthet.",
     da: "Lauscher er bygget op så du kan sette i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
     no: "Lauscher er bygget opp slik at du kan sette i gang med én gang uten forkunnskaper. Her finner du det viktigste på ett sted.",
-    el: "Ο Lauscher είναι φτιαγμένος ώστε να ξεκινάς αμέσως, χωρίς προηγούμενες γνώσεις. Εδώ είναι τα βασικά με μια ματιά."
+    el: "Ο Lauscher είναι φτιαγμένος ώστε να ξεκινάς αμέσως, χωρίς προηγούμενες γνώσεις. Εδώ είναι τα βασικά με μια ματιά.",
+    fi: "Lauscher on tehty niin, että voit aloittaa heti ilman aiempaa kokemusta. Tässä tärkeimmät asiat yhdellä silmäyksellä."
   },
   "about.helpNavTitle": {
     de: "Die vier Bereiche unten",
@@ -11732,7 +12421,8 @@ registerColocatedStatic({
     sv: "De fyra flikarna längst ner",
     da: "De fire fanene nederst",
     no: "De fire fanene nederst",
-    el: "Οι τέσσερις ενότητες κάτω"
+    el: "Οι τέσσερις ενότητες κάτω",
+    fi: "Alareunan neljä osiota"
   },
   "about.helpNavHome": {
     de: "Alle Übungskategorien sowie Weiterüben, Tagesrunde und Lernpfade.",
@@ -11749,7 +12439,8 @@ registerColocatedStatic({
     sv: "Alla övningskategorier samt Fortsätt, Dagens runda och Lärstigar.",
     da: "Alle øvelseskategorier samt Fortsæt, Dagens runde og læringsforløb.",
     no: "Alle øvelseskategorier samt Fortsett, Dagens runde og læringsstier.",
-    el: "Όλες οι κατηγορίες ασκήσεων, μαζί με «Συνέχεια», «Γύρος της ημέρας» και «Μονοπάτια μάθησης»."
+    el: "Όλες οι κατηγορίες ασκήσεων, μαζί με «Συνέχεια», «Γύρος της ημέρας» και «Μονοπάτια μάθησης».",
+    fi: "Kaikki harjoituskategoriat sekä Jatka, Päivän kierros ja Oppimispolut."
   },
   "about.helpNavTools": {
     de: "Metronom, Stimmgerät (Tuner), Bordun, Klaviatur, Griffbrett, Quintenzirkel und mehr.",
@@ -11766,7 +12457,8 @@ registerColocatedStatic({
     sv: "Metronom, stämapparat, bordun, pianoguide, greppbräda, kvintcirkel och mer.",
     da: "Metronom, tuner (tuner), bordun, klaviatur, gribebræt, kvintcirkel og mere.",
     no: "Metronom, stemmeapparat (tuner), bordun, klaviatur, gripebrett, kvintsirkel og mer.",
-    el: "Μετρονόμος, κουρδιστήρι, ισοκράτης, πλήκτρα πιάνου, ταστιέρα, κύκλος των πεμπτών και άλλα."
+    el: "Μετρονόμος, κουρδιστήρι, ισοκράτης, πλήκτρα πιάνου, ταστιέρα, κύκλος των πεμπτών και άλλα.",
+    fi: "Metronomi, viritysmittari, borduna, koskettimisto, otelauta, kvinttiympyrä ja paljon muuta."
   },
   "about.helpNavKnowledge": {
     de: "Musiktheorie, Artikel und Instrumente mit Klangbeispielen zum Antippen – plus Suche oben.",
@@ -11783,7 +12475,8 @@ registerColocatedStatic({
     sv: "Musikteori, artiklar och instrument med ljudexempel att trycka på – och sökning högst upp.",
     da: "Musikteori, artikler og instrumenter med lydeksempler at trykke på – plus søg øverst.",
     no: "Musikkteori, artikler og instrumenter med lydeksempler å trykke på – pluss søk øverst.",
-    el: "Θεωρία της μουσικής, άρθρα και όργανα με ηχητικά παραδείγματα που παίζουν με ένα πάτημα, και αναζήτηση στην κορυφή."
+    el: "Θεωρία της μουσικής, άρθρα και όργανα με ηχητικά παραδείγματα που παίζουν με ένα πάτημα, και αναζήτηση στην κορυφή.",
+    fi: "Musiikin teoriaa, artikkeleita ja soittimia sekä napautettavia kuunteluesimerkkejä – haku löytyy ylhäältä."
   },
   "about.helpNavSpace": {
     de: "Übe-Kalender, Wochenziel, Prüfungs-Bestwerte, Meilensteine, eigene Mixe und Profil-Sicherung.",
@@ -11800,7 +12493,8 @@ registerColocatedStatic({
     sv: "Övningskalender, veckomål, bästa provresultat, milstolpar, egna mixar och säkerhetskopia av profilen.",
     da: "Øvningskalender, ugemål, prøveresultater, milepæle, egne mix og sikkerhedskopi af profilen.",
     no: "Øvingskalender, ukesmål, prøveresultater, milepæler, egne mikser og sikkerhetskopi av profilen.",
-    el: "Ημερολόγιο εξάσκησης, εβδομαδιαίος στόχος, καλύτερα αποτελέσματα εξετάσεων, ορόσημα, δικά σου μιξ και αντίγραφο προφίλ."
+    el: "Ημερολόγιο εξάσκησης, εβδομαδιαίος στόχος, καλύτερα αποτελέσματα εξετάσεων, ορόσημα, δικά σου μιξ και αντίγραφο προφίλ.",
+    fi: "Harjoituskalenteri, viikkotavoite, kokeiden parhaat tulokset, saavutukset, omat yhdistelmät ja profiilin varmuuskopiointi."
   },
   "about.helpExTitle": {
     de: "So funktioniert eine Übung",
@@ -11817,7 +12511,8 @@ registerColocatedStatic({
     sv: "Så fungerar en övning",
     da: "Sådan fungerer en øvelse",
     no: "Slik fungerer en øvelse",
-    el: "Πώς λειτουργεί μια άσκηση"
+    el: "Πώς λειτουργεί μια άσκηση",
+    fi: "Näin harjoitus toimii"
   },
   "about.helpExChoose": {
     de: "Wähle auf der Startseite eine Kategorie, dann einen Aufgabentyp und eine Stufe – Stufe\u00a01 startet immer leicht.",
@@ -11834,7 +12529,8 @@ registerColocatedStatic({
     sv: "Välj en kategori på startsidan, sedan övningstyp och nivå. Nivå\u00a01 börjar alltid lugnt.",
     da: "Vælg en kategori på forsiden, derefter en opgavetype og et niveau – niveau 1 begynder altid rolig.",
     no: "Velg en kategori på startsiden, deretter en oppgavetype og et nivå – nivå 1 begynner alltid rolig.",
-    el: "Διάλεξε στην αρχική μια κατηγορία, μετά είδος άσκησης και επίπεδο. Το επίπεδο\u00a01 ξεκινά πάντα απλά."
+    el: "Διάλεξε στην αρχική μια κατηγορία, μετά είδος άσκησης και επίπεδο. Το επίπεδο\u00a01 ξεκινά πάντα απλά.",
+    fi: "Valitse etusivulta kategoria, sitten harjoitus ja taso – taso\u00a01 alkaa aina rauhallisesti."
   },
   "about.helpExDock": {
     de: "Unten steuerst du den Klang: „Abspielen“ wiederholt die Aufgabe, das Schleifen-Symbol spielt sie fortlaufend und der Pfeil rechts springt weiter.",
@@ -11851,7 +12547,8 @@ registerColocatedStatic({
     sv: "Styr uppspelningen längst ner: ”Spela” upprepar uppgiften, slingikonen spelar den om och om igen och pilen till höger hoppar till nästa uppgift.",
     da: "Nederst styrer du lyden: »Afspil« gentager opgaven, løkke-symbolet spiller den fortløbende, og pilen til højre hopper videre til næste opgave.",
     no: "Nederst styrer du lyden: «Spill av» gjentar oppgaven, sløyfe-symbolet spiller den fortløpende, og pilen til høyre hopper videre til neste oppgave.",
-    el: "Κάτω ελέγχεις την αναπαραγωγή: το «Άκου» επαναλαμβάνει την άσκηση, το εικονίδιο επανάληψης την παίζει συνεχώς και το βέλος δεξιά πηγαίνει στην επόμενη."
+    el: "Κάτω ελέγχεις την αναπαραγωγή: το «Άκου» επαναλαμβάνει την άσκηση, το εικονίδιο επανάληψης την παίζει συνεχώς και το βέλος δεξιά πηγαίνει στην επόμενη.",
+    fi: "Ohjaa soittoa alareunasta: ”Soita” toistaa tehtävän, silmukkakuvake soittaa sitä jatkuvasti ja oikeanpuoleinen nuoli siirtää seuraavaan tehtävään."
   },
   "about.helpExPills": {
     de: "Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur hören“ an.",
@@ -11868,7 +12565,8 @@ registerColocatedStatic({
     sv: "Med de små knapparna högst upp ställer du in tempo, instrument, hjälpmedel eller läget ”Bara lyssna”.",
     da: "Via de små knapper øverst tilpasser du tempo, instrument, læringshjælp eller »Lyt kun«.",
     no: "Via de små knappene øverst tilpasser du tempo, instrument, læringshjelp eller modusen «Bare lytt».",
-    el: "Με τα μικρά κουμπιά επάνω προσαρμόζεις τέμπο, όργανο και βοηθήματα ή ανοίγεις τη «Μόνο ακρόαση»."
+    el: "Με τα μικρά κουμπιά επάνω προσαρμόζεις τέμπο, όργανο και βοηθήματα ή ανοίγεις τη «Μόνο ακρόαση».",
+    fi: "Yläreunan pienillä painikkeilla säädät tempoa, soitinta, oppimisapuja tai Vain kuuntelu -tilaa."
   },
   "about.helpExDemo": {
     de: "Neu in einer Übung? Tipp oben auf „Demo“ für eine kurze Vormach-Runde mit Klangbeispielen.",
@@ -11885,7 +12583,8 @@ registerColocatedStatic({
     sv: "Ny övning? Tryck på ”Demo” högst upp för en kort genomgång med ljudexempel.",
     da: "Ny i en øvelse? Tryk på »Demo« øverst for en kort gennemgang med lydeksempler.",
     no: "Ny i en øvelse? Trykk på «Demo» øverst for en kort gjennomgang med lydeksempler.",
-    el: "Πρώτη φορά σε μια άσκηση; Πάτησε επάνω «Demo» για μια σύντομη επίδειξη με ηχητικά παραδείγματα."
+    el: "Πρώτη φορά σε μια άσκηση; Πάτησε επάνω «Demo» για μια σύντομη επίδειξη με ηχητικά παραδείγματα.",
+    fi: "Onko harjoitus sinulle uusi? Napauta ylhäältä ”Demo”, niin saat lyhyen opastuksen kuunteluesimerkkeineen."
   },
   "about.helpLearnTitle": {
     de: "Ohne Punktedruck üben",
@@ -11902,7 +12601,8 @@ registerColocatedStatic({
     sv: "Öva utan poängpress",
     da: "Øv uden pointpres",
     no: "Øv uten poengpress",
-    el: "Εξάσκηση χωρίς πίεση για βαθμούς"
+    el: "Εξάσκηση χωρίς πίεση για βαθμούς",
+    fi: "Harjoittele ilman pistepaineita"
   },
   "about.helpLearnCompare": {
     de: "Daneben getippt? Kein Problem – du kannst deinen Tipp und die richtige Lösung sofort im Klang vergleichen und über „Warum?“ kurz nachlesen.",
@@ -11919,7 +12619,8 @@ registerColocatedStatic({
     sv: "Gissade du fel? Ingen fara – jämför ditt svar och lösningen direkt i ljud och tryck på ”Varför?” för en kort förklaring.",
     da: "Gættede du forkert? Lyt til dit svar og løsningen lige efter hinanden, og tryk på »Hvorfor?« for en kort forklaring.",
     no: "Tippet du feil? Ikke noe problem – du kan sammenligne svaret ditt og riktig løsning i lyd med én gang, og trykke på «Hvorfor?» for en kort forklaring.",
-    el: "Έκανες λάθος; Κανένα πρόβλημα. Σύγκρινε αμέσως με το αυτί την απάντησή σου και τη λύση και πάτησε «Γιατί;» για μια σύντομη εξήγηση."
+    el: "Έκανες λάθος; Κανένα πρόβλημα. Σύγκρινε αμέσως με το αυτί την απάντησή σου και τη λύση και πάτησε «Γιατί;» για μια σύντομη εξήγηση.",
+    fi: "Menikö arvaus ohi? Ei haittaa – vertaa heti omaa vastaustasi ja ratkaisua kuunnellen ja napauta ”Miksi?”, niin saat lyhyen selityksen."
   },
   "about.helpLearnModes": {
     de: "Die Tagesrunde auf der Startseite mischt automatisch passende Aufgaben; für einen kurzen Check hat jede Kategorie eine eigene Prüfung ohne Timer.",
@@ -11936,7 +12637,8 @@ registerColocatedStatic({
     sv: "Dagens runda på startsidan blandar automatiskt passande uppgifter. När du vill stämma av hur det går har varje kategori ett eget prov utan tidspress.",
     da: "Dagens runde på forsiden blander automatisk passende opgaver; ønsker du en hurtig tjek, har hver kategori sin egen prøve uden tidsbegrænsning.",
     no: "Dagens runde på startsiden blander automatisk passende oppgaver; ønsker du en rask sjekk, har hver kategori sin egen prøve uten tidsbegrensning.",
-    el: "Ο Γύρος της ημέρας στην αρχική συνδυάζει αυτόματα ασκήσεις που σου ταιριάζουν. Όποτε θέλεις να δεις πού βρίσκεσαι, κάθε κατηγορία έχει τη δική της εξέταση χωρίς χρονόμετρο."
+    el: "Ο Γύρος της ημέρας στην αρχική συνδυάζει αυτόματα ασκήσεις που σου ταιριάζουν. Όποτε θέλεις να δεις πού βρίσκεσαι, κάθε κατηγορία έχει τη δική της εξέταση χωρίς χρονόμετρο.",
+    fi: "Etusivun Päivän kierros kokoaa automaattisesti sopivia tehtäviä. Kun haluat tarkistaa taitosi, jokaisessa kategoriassa on oma koe ilman aikarajaa."
   },
   "about.helpTopTitle": {
     de: "Oben in der Leiste",
@@ -11953,7 +12655,8 @@ registerColocatedStatic({
     sv: "Högst upp i listen",
     da: "Øverst i linjen",
     no: "Øverst i linjen",
-    el: "Στην επάνω γραμμή"
+    el: "Στην επάνω γραμμή",
+    fi: "Yläpalkissa"
   },
   "about.helpTopAbout": {
     de: "Hilfe, Kontakt, Impressum & Datenschutz jederzeit mit einem Tipp erreichbar.",
@@ -11970,7 +12673,8 @@ registerColocatedStatic({
     sv: "Hjälp, kontakt, utgivaruppgifter och integritetspolicy är alltid ett tryck bort.",
     da: "Hjælp, kontakt, kolofon og databeskyttelse altid ét tryk væk.",
     no: "Hjelp, kontakt, kolofon og personvern alltid ett trykk unna.",
-    el: "Βοήθεια, επικοινωνία, στοιχεία εκδότη και απόρρητο, πάντα με ένα πάτημα."
+    el: "Βοήθεια, επικοινωνία, στοιχεία εκδότη και απόρρητο, πάντα με ένα πάτημα.",
+    fi: "Ohje, yhteystiedot, julkaisutiedot ja tietosuoja aina yhden napautuksen päässä."
   },
   "about.helpTopVolume": {
     de: "Gesamtlautstärke, Stummschaltung, Instrumenten-Mix und Raumhall.",
@@ -11987,7 +12691,8 @@ registerColocatedStatic({
     sv: "Huvudvolym, ljud av, instrumentmix och rumsklang.",
     da: "Hovedlydstyrke, dæmpning, instrumentmix og rumklang.",
     no: "Hovedvolum, demping, instrumentmiks og romklang.",
-    el: "Γενική ένταση, σίγαση, μίξη οργάνων και αντήχηση χώρου."
+    el: "Γενική ένταση, σίγαση, μίξη οργάνων και αντήχηση χώρου.",
+    fi: "Päävoimakkuus, mykistys, soittimien miksaus ja kaiku."
   },
   "about.helpTopSettings": {
     de: "Lautstärke & Instrumenten-Mix, Sprache (10\u00a0Sprachen), Farbschema & Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.",
@@ -12004,7 +12709,8 @@ registerColocatedStatic({
     sv: "Volym och instrumentmix, språk (11\u00a0språk), färgtema och ljust/mörkt läge, upptäckarläge för barn och nybörjare, tempovisning och MIDI-keyboard.",
     da: "Lydstyrke og instrumentmix, sprog, farvetema og lyst eller mørkt tema, »Gå på opdagelse« for børn og begyndere, tempovisning og MIDI-keyboard.",
     no: "Volum og instrumentmiks, språk (10 språk), fargetema og lys/mørk modus, Utforsker-modus for barn og nybegynnere, tempovisning og MIDI-keyboard.",
-    el: "Ένταση και μίξη οργάνων, γλώσσα, χρώματα και φωτεινή ή σκοτεινή εμφάνιση, Λειτουργία εξερεύνησης για παιδιά και αρχάριους, ένδειξη τέμπο και πλήκτρα MIDI."
+    el: "Ένταση και μίξη οργάνων, γλώσσα, χρώματα και φωτεινή ή σκοτεινή εμφάνιση, Λειτουργία εξερεύνησης για παιδιά και αρχάριους, ένδειξη τέμπο και πλήκτρα MIDI.",
+    fi: "Voimakkuus ja soittimien miksaus, kieli, väriteema sekä vaalea ja tumma tila, Löytöretkitila lapsille ja aloittelijoille, tempon näyttö ja MIDI-koskettimisto."
   },
   "settings.groupVolume": {
     de: "Lautstärke & Klang",
@@ -12021,7 +12727,8 @@ registerColocatedStatic({
     sv: "Volym och klang",
     da: "Lydstyrke og klang",
     no: "Lydstyrke og klang",
-    el: "Ένταση και ήχος"
+    el: "Ένταση και ήχος",
+    fi: "Voimakkuus ja sointi"
   },
   "settings.mixerRowTitle": {
     de: "Instrumenten-Mix & Hall",
@@ -12038,7 +12745,8 @@ registerColocatedStatic({
     sv: "Instrumentmix och\u00a0reverb",
     da: "Instrumentmix og klang",
     no: "Instrumentmiks og klang",
-    el: "Μίξη οργάνων και\u00a0αντήχηση"
+    el: "Μίξη οργάνων και\u00a0αντήχηση",
+    fi: "Soittimien miksaus ja\u00a0kaiku"
   },
   "settings.mixerRowSub": {
     de: "Instrumente, Klavierklang & Raumhall",
@@ -12055,7 +12763,8 @@ registerColocatedStatic({
     sv: "Instrument, pianoklang och\u00a0rumsklang",
     da: "Instrumenter, pianoklang og rumklang",
     no: "Instrumenter, pianoklang og romklang",
-    el: "Όργανα, ήχος πιάνου και\u00a0αντήχηση χώρου"
+    el: "Όργανα, ήχος πιάνου και\u00a0αντήχηση χώρου",
+    fi: "Soittimet, pianon sointi ja\u00a0kaiku"
   },
   "about.helpLocalTitle": {
     de: "Privat, offline & Profil sichern",
@@ -12072,7 +12781,8 @@ registerColocatedStatic({
     sv: "Privat, offline och spara profilen",
     da: "Privat, offline og sikkerhedskopi af profil",
     no: "Privat, offline og sikkerhetskopi av profil",
-    el: "Ιδιωτικά, εκτός σύνδεσης και αντίγραφο προφίλ"
+    el: "Ιδιωτικά, εκτός σύνδεσης και αντίγραφο προφίλ",
+    fi: "Yksityisyys, offline-käyttö ja profiilin varmuuskopio"
   },
   "about.helpLocalDesc": {
     de: "Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.",
@@ -12089,7 +12799,8 @@ registerColocatedStatic({
     sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
     da: "Lauscher kræver intet login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
     no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
-    el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή."
+    el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή.",
+    fi: "Lauscher ei vaadi kirjautumista ja toimii kerran ladattuna myös ilman verkkoyhteyttä. Profiilisi ja tuloksesi tallennetaan laitteellesi, eikä niitä lähetetä kehittäjälle. Oma profiili -osiossa voit milloin tahansa viedä profiilisi tiedostoon ja ladata sen toisella laitteella."
   },
   "about.helpTipTitle": {
     de: "Tipp für den Alltag",
@@ -12106,7 +12817,8 @@ registerColocatedStatic({
     sv: "Tips för vardagen",
     da: "Tip til hverdagen",
     no: "Tips til hverdagen",
-    el: "Συμβουλή για την καθημερινότητα"
+    el: "Συμβουλή για την καθημερινότητα",
+    fi: "Vinkki arkeen"
   },
   "about.helpTipDesc": {
     de: "Schon 5–10\u00a0Minuten ganz in Ruhe ein paar Mal pro Woche schärfen dein Ohr spürbar. Nutze Lauscher als Begleiter neben deinem Instrument oder Unterricht.",
@@ -12123,7 +12835,8 @@ registerColocatedStatic({
     sv: "Redan 5–10\u00a0lugna minuter några gånger i veckan skärper gehöret märkbart. Använd Lauscher som komplement till ditt instrument eller dina lektioner.",
     da: "Kun 5–10 minutter i ro og fred et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
     no: "Bare 5–10 minutter i ro og fred et par ganger i uken skjerper øret merkbart. Bruk Lauscher som følge ved siden av instrumentet eller undervisningen.",
-    el: "Ακόμη και 5–10\u00a0ήρεμα λεπτά λίγες φορές την εβδομάδα ακονίζουν αισθητά την ακοή σου. Ο Lauscher είναι ένας σύντροφος δίπλα στο όργανο ή στα μαθήματά σου."
+    el: "Ακόμη και 5–10\u00a0ήρεμα λεπτά λίγες φορές την εβδομάδα ακονίζουν αισθητά την ακοή σου. Ο Lauscher είναι ένας σύντροφος δίπλα στο όργανο ή στα μαθήματά σου.",
+    fi: "Jo 5–10\u00a0rauhallista minuuttia muutaman kerran viikossa terävöittää korvaasi selvästi. Käytä Lauscheria soittoharrastuksen tai soittotuntien rinnalla."
   },
   "ex.demoBtn": {
     de: "Demo",
@@ -12140,7 +12853,8 @@ registerColocatedStatic({
     sv: "Demo",
     da: "Demo",
     no: "Demo",
-    el: "Demo"
+    el: "Demo",
+    fi: "Demo"
   },
   "ex.demoBtnTitle": {
     de: "Übung einmal vormachen lassen",
@@ -12157,7 +12871,8 @@ registerColocatedStatic({
     sv: "Se övningen visas en gång",
     da: "Få øvelsen vist én gang",
     no: "Få øvelsen vist én gang",
-    el: "Δες μια σύντομη επίδειξη της άσκησης"
+    el: "Δες μια σύντομη επίδειξη της άσκησης",
+    fi: "Katso ja kuuntele lyhyt esimerkki"
   },
   "ex.demoBtnAria": {
     de: "Demo: Übung einmal vormachen",
@@ -12174,7 +12889,8 @@ registerColocatedStatic({
     sv: "Demo: visa övningen en gång",
     da: "Demo: vis øvelsen én gang",
     no: "Demo: vis øvelsen én gang",
-    el: "Demo: επίδειξη της άσκησης μία φορά"
+    el: "Demo: επίδειξη της άσκησης μία φορά",
+    fi: "Demo: näytä harjoitus kerran"
   },
   "settings.tutorialsHeading": {
     de: "Übungs-Tutorials (Vormachen)",
@@ -12191,7 +12907,8 @@ registerColocatedStatic({
     sv: "Övningsintroduktioner (visa hur)",
     da: "Øvningsvejledninger (vis først)",
     no: "Øvingsveiledninger (vis først)",
-    el: "Οδηγοί ασκήσεων (επίδειξη)"
+    el: "Οδηγοί ασκήσεων (επίδειξη)",
+    fi: "Harjoitusten esittelyt (demo)"
   },
   "settings.tutorialsHint": {
     de: "Zeigt bei neuen Übungen zuerst eine kurze Beispielrunde.",
@@ -12208,7 +12925,8 @@ registerColocatedStatic({
     sv: "Visar en kort exempelrunda innan du provar en ny övning.",
     da: "Viser først en kort eksempelrunde når du prøver en ny øvelse.",
     no: "Viser først en kort eksempelrunde når du prøver en ny øvelse.",
-    el: "Δείχνει πρώτα έναν σύντομο γύρο-παράδειγμα, όταν δοκιμάζεις μια νέα άσκηση."
+    el: "Δείχνει πρώτα έναν σύντομο γύρο-παράδειγμα, όταν δοκιμάζεις μια νέα άσκηση.",
+    fi: "Näyttää uuden harjoituksen alussa ensin lyhyen esimerkkikierroksen."
   },
   "settings.tutorialsAria": {
     de: "Übungs-Tutorials automatisch zeigen",
@@ -12225,7 +12943,8 @@ registerColocatedStatic({
     sv: "Visa övningsintroduktioner automatiskt",
     da: "Vis øvningsvejledninger automatisk",
     no: "Vis øvingsveiledninger automatisk",
-    el: "Αυτόματη εμφάνιση οδηγών ασκήσεων"
+    el: "Αυτόματη εμφάνιση οδηγών ασκήσεων",
+    fi: "Näytä harjoitusten esittelyt automaattisesti"
   },
   "settings.tutorialsResetBtn": {
     de: "Alle Einführungen erneut zeigen",
@@ -12242,7 +12961,8 @@ registerColocatedStatic({
     sv: "Visa alla introduktioner igen",
     da: "Vis alle introduktioner igen",
     no: "Vis alle introduksjoner på nytt",
-    el: "Εμφάνιση όλων των οδηγών ξανά"
+    el: "Εμφάνιση όλων των οδηγών ξανά",
+    fi: "Näytä kaikki esittelyt uudelleen"
   },
   "settings.midiHeading": {
     de: "Keyboard & Digitalpiano (USB & Bluetooth)",
@@ -12259,7 +12979,8 @@ registerColocatedStatic({
     sv: "Keyboard och digitalpiano (USB och Bluetooth)",
     da: "Keyboard og digitalpiano (USB og Bluetooth)",
     no: "Keyboard og digitalpiano (USB og Bluetooth)",
-    el: "Keyboard και ψηφιακό πιάνο (USB και Bluetooth)"
+    el: "Keyboard και ψηφιακό πιάνο (USB και Bluetooth)",
+    fi: "Kosketinsoitin ja sähköpiano (USB ja Bluetooth)"
   },
   "settings.midiHint": {
     de: "Verbinde dein E-Piano oder Keyboard, um direkt in den Übungen mitzuspielen.",
@@ -12276,7 +12997,8 @@ registerColocatedStatic({
     sv: "Anslut ditt digitalpiano eller keyboard för att spela direkt i övningarna.",
     da: "Forbind til el-pianoet eller dit keyboard for at spille med direkte i øvelserne.",
     no: "Koble til el-pianoet eller keyboardet ditt for å spille med direkte i øvelsene.",
-    el: "Σύνδεσε το ψηφιακό πιάνο ή το keyboard σου για να παίζεις απευθείας στις ασκήσεις."
+    el: "Σύνδεσε το ψηφιακό πιάνο ή το keyboard σου για να παίζεις απευθείας στις ασκήσεις.",
+    fi: "Yhdistä sähköpianosi tai koskettimistosi ja soita suoraan harjoituksissa."
   },
   "settings.midiAria": {
     de: "Keyboard verbinden",
@@ -12293,7 +13015,8 @@ registerColocatedStatic({
     sv: "Anslut keyboard",
     da: "Forbind til keyboard",
     no: "Koble til keyboard",
-    el: "Σύνδεση keyboard"
+    el: "Σύνδεση keyboard",
+    fi: "Yhdistä koskettimisto"
   },
   "settings.midiDeviceLabel": {
     de: "Dein Keyboard",
@@ -12310,7 +13033,8 @@ registerColocatedStatic({
     sv: "Ditt keyboard",
     da: "Dit keyboard",
     no: "Ditt keyboard",
-    el: "Το keyboard σου"
+    el: "Το keyboard σου",
+    fi: "Koskettimistosi"
   },
   "settings.midiActivateBtn": {
     de: "Keyboard jetzt verbinden",
@@ -12327,7 +13051,8 @@ registerColocatedStatic({
     sv: "Anslut keyboard nu",
     da: "Forbind til keyboard nu",
     no: "Koble til keyboard nå",
-    el: "Σύνδεση keyboard τώρα"
+    el: "Σύνδεση keyboard τώρα",
+    fi: "Yhdistä koskettimisto nyt"
   },
   "settings.midiRescanBtn": {
     de: "Geräte neu suchen",
@@ -12344,7 +13069,8 @@ registerColocatedStatic({
     sv: "Sök efter enheter igen",
     da: "Søg efter enheder igen",
     no: "Søk etter enheter på nytt",
-    el: "Νέα αναζήτηση συσκευών"
+    el: "Νέα αναζήτηση συσκευών",
+    fi: "Etsi laitteet uudelleen"
   },
   "settings.midiBleScanBtn": {
     de: "Keyboard per Bluetooth suchen",
@@ -12361,7 +13087,8 @@ registerColocatedStatic({
     sv: "Sök keyboard via Bluetooth",
     da: "Søg efter keyboard via Bluetooth",
     no: "Søk etter keyboard via Bluetooth",
-    el: "Αναζήτηση keyboard μέσω Bluetooth"
+    el: "Αναζήτηση keyboard μέσω Bluetooth",
+    fi: "Etsi kosketinsoitin Bluetoothilla"
   },
   "settings.midiAppSoundLabel": {
     de: "App-Klang beim Spielen auf dem Keyboard",
@@ -12378,7 +13105,8 @@ registerColocatedStatic({
     sv: "Appljud när du spelar på ditt keyboard",
     da: "App-lyd når du spiller på keyboardet",
     no: "App-lyd når du spiller på keyboardet",
-    el: "Ήχος εφαρμογής όταν παίζεις στο keyboard"
+    el: "Ήχος εφαρμογής όταν παίζεις στο keyboard",
+    fi: "Sovelluksen ääni, kun soitat omaa koskettimistoasi"
   },
   "settings.midiAppSoundAria": {
     de: "App-Klang beim Spielen auf dem Keyboard",
@@ -12395,7 +13123,8 @@ registerColocatedStatic({
     sv: "Appljud när du spelar på ditt keyboard",
     da: "App-lyd når du spiller på keyboardet",
     no: "App-lyd når du spiller på keyboardet",
-    el: "Ήχος εφαρμογής όταν παίζεις στο keyboard"
+    el: "Ήχος εφαρμογής όταν παίζεις στο keyboard",
+    fi: "Sovelluksen ääni, kun soitat omaa koskettimistoasi"
   },
   "settings.midiAppSoundHint": {
     de: "Aus, wenn du lieber den eigenen Klang deines Instruments hörst.",
@@ -12412,7 +13141,8 @@ registerColocatedStatic({
     sv: "Stäng av om du hellre hör ditt instruments eget ljud.",
     da: "Slå fra hvis du heller vil høre instrumentets egen klang.",
     no: "Slå av hvis du heller vil høre instrumentets egen klang.",
-    el: "Κλείσε το, αν προτιμάς να ακούς τον ήχο του δικού σου οργάνου."
+    el: "Κλείσε το, αν προτιμάς να ακούς τον ήχο του δικού σου οργάνου.",
+    fi: "Kytke pois, jos haluat kuulla oman soittimesi äänen."
   },
   "settings.midiLocalCtrlLabel": {
     de: "Eigenklang des Instruments stummschalten",
@@ -12429,7 +13159,8 @@ registerColocatedStatic({
     sv: "Tysta instrumentets eget ljud",
     da: "Dæmp instrumentets indebygde lyd",
     no: "Demp instrumentets innebygde lyd",
-    el: "Σίγαση του ήχου του οργάνου"
+    el: "Σίγαση του ήχου του οργάνου",
+    fi: "Mykistä soittimen oma ääni"
   },
   "settings.midiLocalCtrlAria": {
     de: "Keyboard-Eigenklang stummschalten",
@@ -12446,7 +13177,8 @@ registerColocatedStatic({
     sv: "Tysta keyboardets eget ljud",
     da: "Dæmp keyboardets egenlyd",
     no: "Demp keyboardets egenlyd",
-    el: "Σίγαση εσωτερικού ήχου του keyboard"
+    el: "Σίγαση εσωτερικού ήχου του keyboard",
+    fi: "Mykistä koskettimiston oma ääni"
   },
   "settings.midiLocalCtrlHint": {
     de: "Verhindert doppelten Klang beim Spielen. Klingt dein Instrument trotzdem mit, dreh einfach seine Lautstärke leise.",
@@ -12463,7 +13195,8 @@ registerColocatedStatic({
     sv: "Förhindrar dubbelt ljud när du spelar. Om instrumentet ändå låter kan du helt enkelt sänka dess volym.",
     da: "Forhindrer dobbelt lyd når du spiller. Høres instrumentet alligevel, skruer du kun ned lydstyrken på det.",
     no: "Forhindrer dobbel lyd når du spiller. Høres instrumentet likevel, skrur du bare ned volumet på det.",
-    el: "Αποτρέπει τον διπλό ήχο όταν παίζεις. Αν το όργανό σου ακούγεται ακόμη, χαμήλωσε απλώς την έντασή του."
+    el: "Αποτρέπει τον διπλό ήχο όταν παίζεις. Αν το όργανό σου ακούγεται ακόμη, χαμήλωσε απλώς την έντασή του.",
+    fi: "Estää kaksinkertaisen äänen soittaessa. Jos soittimesi kuuluu silti, käännä sen voimakkuus alas."
   },
   "settings.midiLocalCtrlRecoverHint": {
     de: "Bleibt dein Instrument später stumm, schalte es kurz aus und wieder ein.",
@@ -12480,7 +13213,8 @@ registerColocatedStatic({
     sv: "Om instrumentet senare förblir tyst kan du stänga av det och slå på det igen.",
     da: "Hvis instrumentet forbliver stille senere, slår du det kort af og på igen.",
     no: "Hvis instrumentet forblir stille senere, slår du det kort av og på igjen.",
-    el: "Αν αργότερα το όργανό σου μένει βουβό, κλείσ’ το και άνοιξέ το ξανά."
+    el: "Αν αργότερα το όργανό σου μένει βουβό, κλείσ’ το και άνοιξέ το ξανά.",
+    fi: "Jos soittimesi jää myöhemmin mykäksi, sammuta se ja käynnistä uudelleen."
   },
   "settings.midiExactOctaveLabel": {
     de: "Notenlesen: Exakte Oktave verlangen",
@@ -12497,7 +13231,8 @@ registerColocatedStatic({
     sv: "Notläsning: kräv exakt oktav",
     da: "Nodelæsning: kræv eksakt oktav",
     no: "Notelesing: krev eksakt oktav",
-    el: "Ανάγνωση νοτών: απαιτείται ακριβής οκτάβα"
+    el: "Ανάγνωση νοτών: απαιτείται ακριβής οκτάβα",
+    fi: "Nuotinluku: vaadi tarkka oktaavi"
   },
   "settings.midiExactOctaveAria": {
     de: "Notenlesen exakte Oktave",
@@ -12514,7 +13249,8 @@ registerColocatedStatic({
     sv: "Notläsning: exakt oktav",
     da: "Eksakt oktav ved nodelæsning",
     no: "Eksakt oktav ved notelesing",
-    el: "Ανάγνωση νοτών, ακριβής οκτάβα"
+    el: "Ανάγνωση νοτών, ακριβής οκτάβα",
+    fi: "Nuotinluvun tarkka oktaavi"
   },
   "settings.midiExactOctaveHint": {
     de: "Prüft beim Notenlesen die genaue Oktave (bei kleinen Keyboards ausschalten).",
@@ -12531,7 +13267,8 @@ registerColocatedStatic({
     sv: "Kontrollerar rätt oktav vid notläsning (stäng av för små keyboard).",
     da: "Tjekker også oktaven ved nodelæsning. Slå dette fra, hvis du bruger et lille keyboard.",
     no: "Sjekker nøyaktig oktav ved notelesing (slå av for små keyboard).",
-    el: "Ελέγχει την ακριβή οκτάβα στην ανάγνωση νοτών (κλείσ’ το για μικρά keyboard)."
+    el: "Ελέγχει την ακριβή οκτάβα στην ανάγνωση νοτών (κλείσ’ το για μικρά keyboard).",
+    fi: "Tarkistaa nuotinluvussa myös oktaavin (kytke pois, jos koskettimistosi on pieni)."
   },
   "settings.groupPracticeHelp": {
     de: "Übungen & Lernhilfen",
@@ -12548,7 +13285,8 @@ registerColocatedStatic({
     sv: "Övningar och hjälpmedel",
     da: "Øvelser og læringshjælp",
     no: "Øvelser og læringshjelp",
-    el: "Ασκήσεις και βοηθήματα"
+    el: "Ασκήσεις και βοηθήματα",
+    fi: "Harjoitukset ja oppimisavut"
   },
   "settings.groupBreaks": {
     de: "Pausen",
@@ -12565,7 +13303,8 @@ registerColocatedStatic({
     sv: "Pauser",
     da: "Pauser",
     no: "Pauser",
-    el: "Διαλείμματα"
+    el: "Διαλείμματα",
+    fi: "Tauot"
   },
   "settings.groupDevices": {
     de: "Geräte & Timing",
@@ -12582,7 +13321,8 @@ registerColocatedStatic({
     sv: "Enheter och timing",
     da: "Enheder og timing",
     no: "Enheter og timing",
-    el: "Συσκευές και συγχρονισμός"
+    el: "Συσκευές και συγχρονισμός",
+    fi: "Laitteet ja ajoitus"
   },
   "settings.groupAppData": {
     de: "App & Daten",
@@ -12599,7 +13339,8 @@ registerColocatedStatic({
     sv: "App och data",
     da: "App og data",
     no: "App og data",
-    el: "Εφαρμογή και δεδομένα"
+    el: "Εφαρμογή και δεδομένα",
+    fi: "Sovellus ja tiedot"
   },
   "settings.explorerSub": {
     de: "Kinder & Einsteiger · kurze Prüfungen",
@@ -12616,7 +13357,8 @@ registerColocatedStatic({
     sv: "Barn och nybörjare · korta prov",
     da: "Barn og begyndere · korte prøver",
     no: "Barn og nybegynnere · korte prøver",
-    el: "Παιδιά και αρχάριοι · σύντομες εξετάσεις"
+    el: "Παιδιά και αρχάριοι · σύντομες εξετάσεις",
+    fi: "Lapset ja aloittelijat · lyhyet kokeet"
   },
   "settings.explorerPinLabel": {
     de: "Eltern-PIN",
@@ -12633,7 +13375,8 @@ registerColocatedStatic({
     sv: "Föräldra-PIN",
     da: "Forældre-PIN",
     no: "Foreldre-PIN",
-    el: "Γονικό PIN"
+    el: "Γονικό PIN",
+    fi: "Vanhempien PIN-koodi"
   },
   "settings.explorerPinSub": {
     de: "Schützt Entdecker-Modus & Reset",
@@ -12650,7 +13393,8 @@ registerColocatedStatic({
     sv: "Skyddar upptäckarläge och återställning",
     da: "Beskytter »Gå på opdagelse« og nulstilling",
     no: "Beskytter utforskermodus og tilbakestilling",
-    el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά"
+    el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά",
+    fi: "Suojaa Löytöretkitilan ja nollauksen"
   },
   "settings.tutorialsShort": {
     de: "Übungs-Tutorials",
@@ -12667,7 +13411,8 @@ registerColocatedStatic({
     sv: "Övningsintroduktioner",
     da: "Øvningsvejledninger",
     no: "Øvingsveiledninger",
-    el: "Οδηγοί ασκήσεων"
+    el: "Οδηγοί ασκήσεων",
+    fi: "Harjoitusten esittelyt"
   },
   "settings.singPauseShort": {
     de: "Summ-Pause (3 Sek.)",
@@ -12684,7 +13429,8 @@ registerColocatedStatic({
     sv: "Nynnpaus (3 sek.)",
     da: "Nynnepause (3 sek.)",
     no: "Nynnepause (3 sek.)",
-    el: "Παύση για μουρμούρισμα (3 δευτ.)"
+    el: "Παύση για μουρμούρισμα (3 δευτ.)",
+    fi: "Hyräilytauko (3 s)"
   },
   "settings.singPauseSub": {
     de: "Kurze Pause nach dem Abspielen",
@@ -12701,7 +13447,8 @@ registerColocatedStatic({
     sv: "Kort paus efter uppspelningen",
     da: "Kort pause efter afspilning",
     no: "Kort pause etter avspilling",
-    el: "Σύντομη παύση μετά την αναπαραγωγή"
+    el: "Σύντομη παύση μετά την αναπαραγωγή",
+    fi: "Lyhyt tauko soiton jälkeen"
   },
   "settings.autoNextShort": {
     de: "Automatisch weiter",
@@ -12718,7 +13465,8 @@ registerColocatedStatic({
     sv: "Vidare automatiskt",
     da: "Automatisk videre",
     no: "Automatisk videre",
-    el: "Αυτόματα στο επόμενο"
+    el: "Αυτόματα στο επόμενο",
+    fi: "Siirry eteenpäin automaattisesti"
   },
   "settings.tempoBpmShort": {
     de: "Tempo in BPM",
@@ -12735,7 +13483,8 @@ registerColocatedStatic({
     sv: "Tempo i BPM",
     da: "Tempo i BPM",
     no: "Tempo i BPM",
-    el: "Τέμπο σε BPM"
+    el: "Τέμπο σε BPM",
+    fi: "Tempo (BPM)"
   },
   "settings.tempoBpmShortSub": {
     de: "Aus: einfach von langsam bis schnell",
@@ -12752,7 +13501,8 @@ registerColocatedStatic({
     sv: "Av: helt enkelt från långsamt till snabbt",
     da: "Af: kun fra langsomt til hurtigt",
     no: "Av: bare fra sakte til raskt",
-    el: "Όχι: απλώς από αργά έως γρήγορα"
+    el: "Όχι: απλώς από αργά έως γρήγορα",
+    fi: "Pois: vain hitaasta nopeaan"
   },
   "settings.exerciseHintsShortSub": {
     de: "Klangfarben, Wegweiser & Takt-Punkte",
@@ -12769,7 +13519,8 @@ registerColocatedStatic({
     sv: "Klangfärger, vägvisare och taktpunkter",
     da: "Klangfarver, vejvisere og taktpunkter",
     no: "Klangfarger, veivisere og taktpunkter",
-    el: "Χρώματα φθόγγων, δείκτες και κουκκίδες χτύπων"
+    el: "Χρώματα φθόγγων, δείκτες και κουκκίδες χτύπων",
+    fi: "Sävelten värit, tienviitat ja iskupisteet"
   },
   "settings.progressHintsShortSub": {
     de: "Knifflige Paare, Serie & Stand auf Kacheln",
@@ -12786,7 +13537,8 @@ registerColocatedStatic({
     sv: "Kluriga par, svit och status på plattorna",
     da: "Vanskelige par, serie og status på fliser",
     no: "Vanskelige par, serie og status på fliser",
-    el: "Δύσκολα ζευγάρια, σερί και πρόοδος στα πλακίδια"
+    el: "Δύσκολα ζευγάρια, σερί και πρόοδος στα πλακίδια",
+    fi: "Hankalat parit, putki ja edistyminen ruuduissa"
   },
   "settings.categoryDetails": {
     de: "Beschreibungen auf Auswahlseiten",
@@ -12803,7 +13555,8 @@ registerColocatedStatic({
     sv: "Beskrivningar på urvalssidor",
     da: "Beskrivelser på valgsider",
     no: "Beskrivelser på valgsider",
-    el: "Περιγραφές στις σελίδες επιλογής"
+    el: "Περιγραφές στις σελίδες επιλογής",
+    fi: "Kuvaukset valintasivuilla"
   },
   "settings.categoryDetailsShortSub": {
     de: "Erklärtexte bei Übungen, Stufen & Wissen direkt anzeigen",
@@ -12820,7 +13573,8 @@ registerColocatedStatic({
     sv: "Visa förklaringar i listor över övningar, nivåer och kunskap",
     da: "Vis forklaringer direkte i øvelses-, niveau- og vidensoversigter",
     no: "Vis forklaringer direkte i øvelses-, nivå- og kunnskapsoversikter",
-    el: "Εξηγήσεις στις λίστες ασκήσεων, επιπέδων και γνώσεων"
+    el: "Εξηγήσεις στις λίστες ασκήσεων, επιπέδων και γνώσεων",
+    fi: "Näytä selitykset harjoitus-, taso- ja tietopankkilistoissa"
   },
   "category.detailsLabel": {
     de: "Details",
@@ -12837,7 +13591,8 @@ registerColocatedStatic({
     sv: "Detaljer",
     da: "Detaljer",
     no: "Detaljer",
-    el: "Λεπτομέρειες"
+    el: "Λεπτομέρειες",
+    fi: "Lisätiedot"
   },
   "category.exerciseTypesHeading": {
     de: "Aufgabentypen",
@@ -12854,7 +13609,8 @@ registerColocatedStatic({
     sv: "Övningstyper",
     da: "Opgavetyper",
     no: "Oppgavetyper",
-    el: "Είδη ασκήσεων"
+    el: "Είδη ασκήσεων",
+    fi: "Tehtävätyypit"
   },
   "category.detailsToggleAria": {
     de: "Beschreibungen auf Auswahlseiten ein- oder ausblenden",
@@ -12871,7 +13627,8 @@ registerColocatedStatic({
     sv: "Visa eller dölj beskrivningar på urvalssidorna",
     da: "Vis eller skjul beskrivelser på valgsider",
     no: "Vis eller skjul beskrivelser på valgsider",
-    el: "Εμφάνιση ή απόκρυψη περιγραφών στις σελίδες επιλογής"
+    el: "Εμφάνιση ή απόκρυψη περιγραφών στις σελίδες επιλογής",
+    fi: "Näytä tai piilota valintasivujen kuvaukset"
   },
   "category.progressManageAria": {
     de: "Fortschritt verwalten",
@@ -12888,7 +13645,8 @@ registerColocatedStatic({
     sv: "Hantera framsteg",
     da: "Administrer fremgang",
     no: "Administrer fremgang",
-    el: "Διαχείριση προόδου"
+    el: "Διαχείριση προόδου",
+    fi: "Hallitse edistymistä"
   },
   "category.progressResetTitle": {
     de: "Fortschritt zurücksetzen",
@@ -12905,7 +13663,8 @@ registerColocatedStatic({
     sv: "Återställ framsteg",
     da: "Nulstil fremgang",
     no: "Tilbakestill fremgang",
-    el: "Μηδενισμός προόδου"
+    el: "Μηδενισμός προόδου",
+    fi: "Nollaa edistyminen"
   },
   "category.progressResetWhichAria": {
     de: "Welche Stufen?",
@@ -12922,7 +13681,8 @@ registerColocatedStatic({
     sv: "Vilka nivåer?",
     da: "Hvilke niveauer?",
     no: "Hvilke nivåer?",
-    el: "Ποια επίπεδα;"
+    el: "Ποια επίπεδα;",
+    fi: "Mitkä tasot?"
   },
   "category.progressResetSingle": {
     de: "Einzelne Stufe",
@@ -12939,7 +13699,8 @@ registerColocatedStatic({
     sv: "Enskild nivå",
     da: "Enkelt niveau",
     no: "Enkelt nivå",
-    el: "Ένα επίπεδο"
+    el: "Ένα επίπεδο",
+    fi: "Yksittäinen taso"
   },
   "category.progressResetSelectAria": {
     de: "Geübte Stufe auswählen",
@@ -12956,7 +13717,8 @@ registerColocatedStatic({
     sv: "Välj en övad nivå",
     da: "Vælg øvet niveau",
     no: "Velg øvd nivå",
-    el: "Επιλογή επιπέδου που εξασκήθηκε"
+    el: "Επιλογή επιπέδου που εξασκήθηκε",
+    fi: "Valitse harjoiteltu taso"
   },
   "category.progressResetNote": {
     de: "Übezeit, Kalender und Meilensteine bleiben erhalten.",
@@ -12973,7 +13735,8 @@ registerColocatedStatic({
     sv: "Övningstid, kalender och milstolpar ändras inte.",
     da: "Øvetid, kalender og milepæle beholdes.",
     no: "Øvingstid, kalender og milepæler beholdes.",
-    el: "Ο χρόνος εξάσκησης, το ημερολόγιο και τα ορόσημα δεν αλλάζουν."
+    el: "Ο χρόνος εξάσκησης, το ημερολόγιο και τα ορόσημα δεν αλλάζουν.",
+    fi: "Harjoitusaika, kalenteri ja saavutukset säilyvät ennallaan."
   },
   "settings.distanceHelpShortSub": {
     de: "Halbtöne, Klaviertasten oder Bünde",
@@ -12990,7 +13753,8 @@ registerColocatedStatic({
     sv: "Halvtoner, pianotangenter eller band",
     da: "Halvtoner, pianotangenter eller bånd",
     no: "Halvtoner, pianotangenter eller bånd",
-    el: "Ημιτόνια, πλήκτρα πιάνου ή τάστα"
+    el: "Ημιτόνια, πλήκτρα πιάνου ή τάστα",
+    fi: "Puolisävelaskelet, koskettimet tai nauhavälit"
   },
   "settings.breakReminderShort": {
     de: "Pausen-Erinnerung",
@@ -13007,7 +13771,8 @@ registerColocatedStatic({
     sv: "Pauspåminnelse",
     da: "Pausepåmindelse",
     no: "Pausepåminnelse",
-    el: "Υπενθύμιση διαλείμματος"
+    el: "Υπενθύμιση διαλείμματος",
+    fi: "Taukomuistutus"
   },
   "settings.tapLatencyShort": {
     de: "Tap-Verzögerung",
@@ -13024,7 +13789,8 @@ registerColocatedStatic({
     sv: "Tryckfördröjning",
     da: "Trykforsinkelse",
     no: "Trykkforsinkelse",
-    el: "Καθυστέρηση χτυπήματος"
+    el: "Καθυστέρηση χτυπήματος",
+    fi: "Napautusviive"
   },
   "settings.tapLatencyShortSub": {
     de: "Ausgleich für Bluetooth-Kopfhörer",
@@ -13041,7 +13807,8 @@ registerColocatedStatic({
     sv: "Kompenserar för Bluetooth-hörlurar",
     da: "Kompenserer for Bluetooth-hovedtelefoner",
     no: "Kompenserer for Bluetooth-hodetelefoner",
-    el: "Αντιστάθμιση για ακουστικά Bluetooth"
+    el: "Αντιστάθμιση για ακουστικά Bluetooth",
+    fi: "Tasaa Bluetooth-kuulokkeiden viiveen"
   },
   "settings.midiShort": {
     de: "Keyboard & E-Piano",
@@ -13058,7 +13825,8 @@ registerColocatedStatic({
     sv: "Keyboard och digitalpiano",
     da: "Keyboard og el-piano",
     no: "Keyboard og el-piano",
-    el: "Keyboard και ηλεκτρικό πιάνο"
+    el: "Keyboard και ηλεκτρικό πιάνο",
+    fi: "Koskettimisto ja sähköpiano"
   },
   "settings.midiShortSub": {
     de: "USB & Bluetooth (MIDI)",
@@ -13075,7 +13843,8 @@ registerColocatedStatic({
     sv: "USB och Bluetooth (MIDI)",
     da: "USB og Bluetooth (MIDI)",
     no: "USB og Bluetooth (MIDI)",
-    el: "USB και Bluetooth (MIDI)"
+    el: "USB και Bluetooth (MIDI)",
+    fi: "USB ja Bluetooth (MIDI)"
   },
   "settings.midiEnableLabel": {
     de: "MIDI aktivieren",
@@ -13092,7 +13861,8 @@ registerColocatedStatic({
     sv: "Aktivera MIDI",
     da: "Aktiver MIDI",
     no: "Aktiver MIDI",
-    el: "Ενεργοποίηση MIDI"
+    el: "Ενεργοποίηση MIDI",
+    fi: "Ota MIDI käyttöön"
   },
   "settings.languageShort": {
     de: "Sprache",
@@ -13109,7 +13879,8 @@ registerColocatedStatic({
     sv: "Språk",
     da: "Sprog",
     no: "Språk",
-    el: "Γλώσσα"
+    el: "Γλώσσα",
+    fi: "Kieli"
   },
   "settings.stageStickerShort": {
     de: "Lauschebär-Sticker",
@@ -13126,7 +13897,8 @@ registerColocatedStatic({
     sv: "Lauschebär-klistermärke",
     da: "Lauschebär-klistermærke",
     no: "Lauschebär-klistremerke",
-    el: "Αυτοκόλλητο του ρακούν"
+    el: "Αυτοκόλλητο του ρακούν",
+    fi: "Lauschebär-tarra"
   },
   "settings.stageStickerShortSub": {
     de: "Als Sticker auf der Übungsbühne",
@@ -13143,7 +13915,8 @@ registerColocatedStatic({
     sv: "Som klistermärke på övningsscenen",
     da: "Som klistermærke på øvningsscenen",
     no: "Som klistremerke på øvingsscenen",
-    el: "Ως αυτοκόλλητο στη σκηνή της άσκησης"
+    el: "Ως αυτοκόλλητο στη σκηνή της άσκησης",
+    fi: "Näkyy tarrana harjoituksen näyttämöllä"
   },
   "settings.transparencyShort": {
     de: "Transparenz reduzieren",
@@ -13160,7 +13933,8 @@ registerColocatedStatic({
     sv: "Minska genomskinlighet",
     da: "Reducer gennemsigtighed",
     no: "Reduser gjennomsiktighet",
-    el: "Λιγότερη διαφάνεια"
+    el: "Λιγότερη διαφάνεια",
+    fi: "Vähennä läpinäkyvyyttä"
   },
   "settings.transparencyShortSub": {
     de: "Untere Leiste deckend statt aus Glas",
@@ -13177,7 +13951,8 @@ registerColocatedStatic({
     sv: "Täckande list längst ner i stället för glas",
     da: "Tæt bundlinje i stedet for glas",
     no: "Tett bunnlinje i stedet for glass",
-    el: "Συμπαγής κάτω γραμμή αντί για γυαλί"
+    el: "Συμπαγής κάτω γραμμή αντί για γυαλί",
+    fi: "Peittävä alapalkki lasin sijaan"
   },
   "settings.themeShort": {
     de: "Farbschema",
@@ -13194,7 +13969,8 @@ registerColocatedStatic({
     sv: "Färgschema",
     da: "Farvetema",
     no: "Fargetema",
-    el: "Χρώματα"
+    el: "Χρώματα",
+    fi: "Väriteema"
   },
   "settings.customizeThemesLink": {
     de: "Im Konto gestalten",
@@ -13211,7 +13987,8 @@ registerColocatedStatic({
     sv: "Skapa i kontot",
     da: "Lag i kontoen",
     no: "Lag i kontoen",
-    el: "Σχεδίαση στον λογαριασμό"
+    el: "Σχεδίαση στον λογαριασμό",
+    fi: "Suunnittele profiilissa"
   },
   "settings.bonusThemesCap": {
     de: "Bonus-Themes",
@@ -13228,7 +14005,8 @@ registerColocatedStatic({
     sv: "Bonusteman",
     da: "Bonus-temaer",
     no: "Bonus-temaer",
-    el: "Πρόσθετα θέματα"
+    el: "Πρόσθετα θέματα",
+    fi: "Bonusteemat"
   },
   "settings.bonusThemesMilestoneCap": {
     de: "Meilensteine",
@@ -13245,7 +14023,8 @@ registerColocatedStatic({
     sv: "Milstolpar",
     da: "Milepæle",
     no: "Milepæler",
-    el: "Ορόσημα"
+    el: "Ορόσημα",
+    fi: "Saavutukset"
   },
   "settings.colorVisionTitle": {
     de: "Themes für Farbsehschwächen",
@@ -13262,7 +14041,8 @@ registerColocatedStatic({
     sv: "Teman för färgseende",
     da: "Temaer for farvesvaghed",
     no: "Temaer for fargesvakhet",
-    el: "Θέματα για διαταραχές έγχρωμης όρασης"
+    el: "Θέματα για διαταραχές έγχρωμης όρασης",
+    fi: "Värinäköteemat"
   },
   "settings.colorVisionShortSub": {
     de: "Für Rot, Grün, Blau oder ganz ohne Farben",
@@ -13279,7 +14059,8 @@ registerColocatedStatic({
     sv: "För rött, grönt, blått eller helt utan färger",
     da: "For rød, grøn, blå eller helt uden farver",
     no: "For rød, grønn, blå eller helt uten farger",
-    el: "Για κόκκινο, πράσινο, μπλε ή καθόλου χρώμα"
+    el: "Για κόκκινο, πράσινο, μπλε ή καθόλου χρώμα",
+    fi: "Punaisen, vihreän, sinisen tai kaikkien värien heikkoon erottamiseen"
   },
   "settings.colorVisionIntro": {
     de: "Jedes Theme trennt Richtig und Falsch über Farbe und Helligkeit. Fehler bekommen zusätzlich einen gestrichelten Rand.",
@@ -13296,7 +14077,8 @@ registerColocatedStatic({
     sv: "Varje tema skiljer rätt från fel med både färg och ljushet. Fel får dessutom en streckad kant.",
     da: "Hvert tema skiller rigtigt og galt med både farve og lysstyrke. Fejl får i tillæg en stiplet kant.",
     no: "Hvert tema skiller riktig og galt med både farge og lysstyrke. Feil får i tillegg en stiplet kant.",
-    el: "Κάθε θέμα ξεχωρίζει το σωστό από το λάθος και με το χρώμα και με τη φωτεινότητα. Τα λάθη έχουν επιπλέον διακεκομμένο περίγραμμα."
+    el: "Κάθε θέμα ξεχωρίζει το σωστό από το λάθος και με το χρώμα και με τη φωτεινότητα. Τα λάθη έχουν επιπλέον διακεκομμένο περίγραμμα.",
+    fi: "Jokainen teema erottaa oikean ja väärän sekä värillä että kirkkaudella. Virheet saavat lisäksi katkoviivareunuksen."
   },
   "settings.themeProtan": {
     de: "Rotsehschwäche",
@@ -13313,7 +14095,8 @@ registerColocatedStatic({
     sv: "Rödsvaghet",
     da: "Rød-svaghed",
     no: "Rød-svakhet",
-    el: "Αδυναμία στο κόκκινο"
+    el: "Αδυναμία στο κόκκινο",
+    fi: "Heikko punaisen erottaminen"
   },
   "settings.themeProtanDesc": {
     de: "Rot wirkt dunkel und fast wie Grün (Protanomalie, Protanopie)",
@@ -13330,7 +14113,8 @@ registerColocatedStatic({
     sv: "Rött ser mörkt ut och liknar grönt (protanomali, protanopi)",
     da: "Rødt ser mørkt ud og næsten som grønt (protanomali, protanopi)",
     no: "Rødt ser mørkt ut og nesten som grønt (protanomali, protanopi)",
-    el: "Το κόκκινο φαίνεται σκούρο και μοιάζει με πράσινο (πρωτανωμαλία, πρωτανωπία)"
+    el: "Το κόκκινο φαίνεται σκούρο και μοιάζει με πράσινο (πρωτανωμαλία, πρωτανωπία)",
+    fi: "Punainen näyttää tummalta ja vihreän kaltaiselta (protanomalia, protanopia)"
   },
   "settings.themeDeutan": {
     de: "Grünsehschwäche",
@@ -13347,7 +14131,8 @@ registerColocatedStatic({
     sv: "Grönsvaghet",
     da: "Grøn-svaghed",
     no: "Grønn-svakhet",
-    el: "Αδυναμία στο πράσινο"
+    el: "Αδυναμία στο πράσινο",
+    fi: "Heikko vihreän erottaminen"
   },
   "settings.themeDeutanDesc": {
     de: "Grün und Rot verschwimmen, die häufigste Form (Deuteranomalie, Deuteranopie)",
@@ -13364,7 +14149,8 @@ registerColocatedStatic({
     sv: "Grönt och rött flyter ihop, den vanligaste formen (deuteranomali, deuteranopi)",
     da: "Grønt og rødt glider over i hinanden, den almindeligste form (deuteranomali, deuteranopi)",
     no: "Grønt og rødt glir over i hverandre, den vanligste formen (deuteranomali, deuteranopi)",
-    el: "Το πράσινο και το κόκκινο μπερδεύονται, η συχνότερη μορφή (δευτερανωμαλία, δευτερανωπία)"
+    el: "Το πράσινο και το κόκκινο μπερδεύονται, η συχνότερη μορφή (δευτερανωμαλία, δευτερανωπία)",
+    fi: "Punainen ja vihreä sekoittuvat, yleisin muoto (deuteranomalia, deuteranopia)"
   },
   "settings.themeTritan": {
     de: "Blausehschwäche",
@@ -13381,7 +14167,8 @@ registerColocatedStatic({
     sv: "Blåsvaghet",
     da: "Blå-svaghed",
     no: "Blå-svakhet",
-    el: "Αδυναμία στο μπλε"
+    el: "Αδυναμία στο μπλε",
+    fi: "Heikko sinisen erottaminen"
   },
   "settings.themeTritanDesc": {
     de: "Blau wirkt wie Grün, Gelb wie Rosa, oft erst im Alter (Tritanomalie, Tritanopie)",
@@ -13398,7 +14185,8 @@ registerColocatedStatic({
     sv: "Blått liknar grönt och gult liknar rosa, ofta först senare i livet (tritanomali, tritanopi)",
     da: "Blåt ser ud som grønt og gult som rosa, ofte først senere i livet (tritanomali, tritanopi)",
     no: "Blått ser ut som grønt og gult som rosa, ofte først senere i livet (tritanomali, tritanopi)",
-    el: "Το μπλε μοιάζει με πράσινο και το κίτρινο με ροζ, συχνά μόνο σε μεγαλύτερη ηλικία (τριτανωμαλία, τριτανωπία)"
+    el: "Το μπλε μοιάζει με πράσινο και το κίτρινο με ροζ, συχνά μόνο σε μεγαλύτερη ηλικία (τριτανωμαλία, τριτανωπία)",
+    fi: "Sininen näyttää vihreältä ja keltainen vaaleanpunaiselta, usein vasta myöhemmällä iällä (tritanomalia, tritanopia)"
   },
   "settings.themeAchromat": {
     de: "Ohne Farben",
@@ -13415,7 +14203,8 @@ registerColocatedStatic({
     sv: "Utan färger",
     da: "Uden farver",
     no: "Uten farger",
-    el: "Χωρίς χρώματα"
+    el: "Χωρίς χρώματα",
+    fi: "Ilman värejä"
   },
   "settings.themeAchromatDesc": {
     de: "Nur Graustufen und wenig Blendung (Achromatopsie)",
@@ -13432,7 +14221,8 @@ registerColocatedStatic({
     sv: "Gråtoner med lite bländning (akromatopsi)",
     da: "Kun gråtoner og lidt genskin (akromatopsi)",
     no: "Bare gråtoner og lite gjenskinn (akromatopsi)",
-    el: "Αποχρώσεις του γκρι με λίγη αντανάκλαση (αχρωματοψία)"
+    el: "Αποχρώσεις του γκρι με λίγη αντανάκλαση (αχρωματοψία)",
+    fi: "Harmaan sävyjä ja vähän häikäisyä (akromatopsia)"
   },
   "settings.colorVisionSampleTitle": {
     de: "So sieht es gerade aus",
@@ -13449,7 +14239,8 @@ registerColocatedStatic({
     sv: "Så ser det ut just nu",
     da: "Sådan ser det ud præcis nu",
     no: "Slik ser det ut akkurat nå",
-    el: "Έτσι φαίνεται τώρα"
+    el: "Έτσι φαίνεται τώρα",
+    fi: "Näin se näyttää juuri nyt"
   },
   "settings.colorVisionSampleRight": {
     de: "Richtig",
@@ -13466,7 +14257,8 @@ registerColocatedStatic({
     sv: "Rätt",
     da: "Rigtigt",
     no: "Riktig",
-    el: "Σωστό"
+    el: "Σωστό",
+    fi: "Oikein"
   },
   "settings.colorVisionSampleWrong": {
     de: "Falsch",
@@ -13483,7 +14275,8 @@ registerColocatedStatic({
     sv: "Fel",
     da: "Galt",
     no: "Galt",
-    el: "Λάθος"
+    el: "Λάθος",
+    fi: "Väärin"
   },
   "settings.colorVisionSampleHint": {
     de: "Unsicher, welches passt? Tippe alle an und nimm das Theme, bei dem du die beiden Felder am leichtesten unterscheidest.",
@@ -13500,7 +14293,8 @@ registerColocatedStatic({
     sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt.",
     da: "Usikker på hvad som passer? Tryk på alle og vælg det temaet der du lettest skiller de to felter.",
     no: "Usikker på hva som passer? Trykk på alle og velg det temaet der du lettest skiller de to feltene.",
-    el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια."
+    el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια.",
+    fi: "Etkö ole varma, mikä sopii? Napauta jokaista ja pidä se teema, jolla erotat kaksi ruutua helpoimmin toisistaan."
   },
   "settings.colorVisionBackHint": {
     de: "Hell und Dunkel gelten wie gewohnt. Ein anderes Farbschema wählst du in der Übersicht.",
@@ -13517,7 +14311,8 @@ registerColocatedStatic({
     sv: "Ljust och mörkt fungerar som vanligt. För ett annat färgschema går du tillbaka till översikten.",
     da: "Lyst og mørkt tema fungerer som sædvanligt. Du kan vælge et andet farvetema i oversigten.",
     no: "Lys og mørk fungerer som vanlig. Du velger et annet fargeoppsett i oversikten.",
-    el: "Η φωτεινή και η σκοτεινή εμφάνιση λειτουργούν όπως πάντα. Για άλλα χρώματα, γύρισε στην επισκόπηση."
+    el: "Η φωτεινή και η σκοτεινή εμφάνιση λειτουργούν όπως πάντα. Για άλλα χρώματα, γύρισε στην επισκόπηση.",
+    fi: "Vaalea ja tumma tila toimivat kuten ennenkin. Jos haluat toisen väriteeman, palaa yleisnäkymään."
   },
   "settings.customThemesCap": {
     de: "Eigene Themes",
@@ -13534,7 +14329,8 @@ registerColocatedStatic({
     sv: "Egna teman",
     da: "Egne temaer",
     no: "Egne temaer",
-    el: "Δικά σου θέματα"
+    el: "Δικά σου θέματα",
+    fi: "Omat teemat"
   },
   "settings.manageMixesTitle": {
     de: "Übe-Mixe verwalten",
@@ -13551,7 +14347,8 @@ registerColocatedStatic({
     sv: "Hantera övningsmixar",
     da: "Administrer øvningsmixer",
     no: "Administrer øvingsmikser",
-    el: "Διαχείριση μιξ εξάσκησης"
+    el: "Διαχείριση μιξ εξάσκησης",
+    fi: "Hallitse harjoitusyhdistelmiä"
   },
   "settings.manageMixesShortSub": {
     de: "Schnellstart-Favoriten im Konto",
@@ -13568,7 +14365,8 @@ registerColocatedStatic({
     sv: "Snabbstartsfavoriter i kontot",
     da: "Hurtigstart-favoritter i kontoen",
     no: "Hurtigstart-favoritter i kontoen",
-    el: "Αγαπημένα γρήγορης έναρξης στον λογαριασμό"
+    el: "Αγαπημένα γρήγορης έναρξης στον λογαριασμό",
+    fi: "Pika-aloituksen suosikit profiilissa"
   },
   "settings.aboutRowTitle": {
     de: "Über Lauscher",
@@ -13585,7 +14383,8 @@ registerColocatedStatic({
     sv: "Om Lauscher",
     da: "Om Lauscher",
     no: "Om Lauscher",
-    el: "Για τον Lauscher"
+    el: "Για τον Lauscher",
+    fi: "Tietoa Lauscherista"
   },
   "settings.localFootnote": {
     de: "Alle Einstellungen bleiben lokal auf diesem Gerät.",
@@ -13602,7 +14401,8 @@ registerColocatedStatic({
     sv: "Alla inställningar stannar lokalt på den här enheten.",
     da: "Alle indstillinger gemmes lokalt på denne enhed.",
     no: "Alle innstillinger lagres lokalt på denne enheten.",
-    el: "Όλες οι ρυθμίσεις μένουν τοπικά σε αυτή τη συσκευή."
+    el: "Όλες οι ρυθμίσεις μένουν τοπικά σε αυτή τη συσκευή.",
+    fi: "Kaikki asetukset pysyvät tällä laitteella."
   },
   "settings.subBack": {
     de: "Zurück",
@@ -13619,7 +14419,8 @@ registerColocatedStatic({
     sv: "Tillbaka",
     da: "Tilbage",
     no: "Tilbake",
-    el: "Πίσω"
+    el: "Πίσω",
+    fi: "Takaisin"
   },
   "whySound.heading": {
     de: "Warum klingt das so?",
@@ -13636,7 +14437,8 @@ registerColocatedStatic({
     sv: "Varför låter det så?",
     da: "Hvorfor høres det sådan ud?",
     no: "Hvorfor høres det slik ut?",
-    el: "Γιατί ακούγεται έτσι;"
+    el: "Γιατί ακούγεται έτσι;",
+    fi: "Miksi se kuulostaa tältä?"
   },
   "whySound.btn": {
     de: "Warum? (mit Lösung)",
@@ -13653,7 +14455,8 @@ registerColocatedStatic({
     sv: "Varför? (med lösning)",
     da: "Hvorfor? (svar)",
     no: "Hvorfor? (med løsning)",
-    el: "Γιατί; (με λύση)"
+    el: "Γιατί; (με λύση)",
+    fi: "Miksi? (ratkaisu)"
   },
   "whySound.intro": {
     de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",
@@ -13670,7 +14473,8 @@ registerColocatedStatic({
     sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:",
     da: "Facit og dit valg side om side. Lyt til begge i ro og mak:",
     no: "Fasit og ditt valg side om side. Lytt til begge i ro og mak:",
-    el: "Στόχος και επιλογή σου, δίπλα δίπλα. Πάρε τον χρόνο σου και άκου και τα δύο:"
+    el: "Στόχος και επιλογή σου, δίπλα δίπλα. Πάρε τον χρόνο σου και άκου και τα δύο:",
+    fi: "Ratkaisu ja oma valintasi rinnakkain. Ota aikasi ja kuuntele molemmat:"
   },
   "whySound.backBtn": {
     de: "Weiter üben",
@@ -13687,7 +14491,8 @@ registerColocatedStatic({
     sv: "Fortsätt öva",
     da: "Fortsæt med at øve",
     no: "Fortsett å øve",
-    el: "Συνέχεια εξάσκησης"
+    el: "Συνέχεια εξάσκησης",
+    fi: "Jatka harjoittelua"
   },
   "common.close": {
     de: "Schließen",
@@ -13704,7 +14509,8 @@ registerColocatedStatic({
     sv: "Stäng",
     da: "Luk",
     no: "Lukk",
-    el: "Κλείσιμο"
+    el: "Κλείσιμο",
+    fi: "Sulje"
   },
   "homework.headerBtnTitle": {
     de: "Als Hausaufgabe teilen (Link & QR-Code)",
@@ -13721,7 +14527,8 @@ registerColocatedStatic({
     sv: "Dela som läxa (länk och QR-kod)",
     da: "Del som lektie (link og QR-kode)",
     no: "Del som lekse (lenke og QR-kode)",
-    el: "Κοινοποίηση ως εργασία (σύνδεσμος και κωδικός QR)"
+    el: "Κοινοποίηση ως εργασία (σύνδεσμος και κωδικός QR)",
+    fi: "Jaa kotitehtävänä (linkki ja QR-koodi)"
   },
   "homework.exerciseHeaderBtnTitle": {
     de: "Übung teilen (Link & QR-Code)",
@@ -13738,7 +14545,8 @@ registerColocatedStatic({
     sv: "Dela övning (länk och QR-kod)",
     da: "Del øvelse (link og QR-kode)",
     no: "Del øvelse (lenke og QR-kode)",
-    el: "Κοινοποίηση άσκησης (σύνδεσμος και κωδικός QR)"
+    el: "Κοινοποίηση άσκησης (σύνδεσμος και κωδικός QR)",
+    fi: "Jaa harjoitus (linkki ja QR-koodi)"
   },
   "homework.headerBtnAria": {
     de: "Als Hausaufgabe teilen",
@@ -13755,7 +14563,8 @@ registerColocatedStatic({
     sv: "Dela som läxa",
     da: "Del som lektie",
     no: "Del som lekse",
-    el: "Κοινοποίηση ως εργασία"
+    el: "Κοινοποίηση ως εργασία",
+    fi: "Jaa kotitehtävänä"
   },
   "homework.exerciseHeaderBtnAria": {
     de: "Übung teilen",
@@ -13772,7 +14581,8 @@ registerColocatedStatic({
     sv: "Dela övning",
     da: "Del øvelse",
     no: "Del øvelse",
-    el: "Κοινοποίηση άσκησης"
+    el: "Κοινοποίηση άσκησης",
+    fi: "Jaa harjoitus"
   },
   "homework.shareTitle": {
     de: "Hausaufgabe teilen",
@@ -13789,7 +14599,8 @@ registerColocatedStatic({
     sv: "Dela läxa",
     da: "Del lektie",
     no: "Del lekse",
-    el: "Κοινοποίηση εργασίας"
+    el: "Κοινοποίηση εργασίας",
+    fi: "Jaa kotitehtävä"
   },
   "homework.exerciseShareTitle": {
     de: "Übung teilen",
@@ -13806,7 +14617,8 @@ registerColocatedStatic({
     sv: "Dela övning",
     da: "Del øvelse",
     no: "Del øvelse",
-    el: "Κοινοποίηση άσκησης"
+    el: "Κοινοποίηση άσκησης",
+    fi: "Jaa harjoitus"
   },
   "homework.infoBtnAria": {
     de: "Infos zum Teilen und Merken",
@@ -13823,7 +14635,8 @@ registerColocatedStatic({
     sv: "Info om att dela och spara",
     da: "Info om deling og lagring",
     no: "Info om deling og lagring",
-    el: "Πληροφορίες για κοινοποίηση και αποθήκευση"
+    el: "Πληροφορίες για κοινοποίηση και αποθήκευση",
+    fi: "Tietoa jakamisesta ja tallentamisesta"
   },
   "homework.shareIntro": {
     de: "Teilen (Link & QR-Code): Lass deine Schülerin oder deinen Schüler den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server.",
@@ -13840,7 +14653,8 @@ registerColocatedStatic({
     sv: "Dela (länk och QR-kod): Låt din elev skanna QR-koden eller skicka länken. Den öppnar just den här övningen med alla aktuella inställningar, utan konto eller server.",
     da: "Del (link og QR-kode): Lad din elev scanne QR-koden, eller send linket. Det åbner præcis denne øvelse med aktuelle indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): La eleven din skanne QR-koden eller send lenken – den åpner nøyaktig denne øvelsen med gjeldende innstillinger, helt uten konto eller server.",
-    el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): ζήτησε να σαρωθεί ο κωδικός QR ή στείλε τον σύνδεσμο. Ανοίγει ακριβώς αυτή την άσκηση με όλες τις τωρινές ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
+    el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): ζήτησε να σαρωθεί ο κωδικός QR ή στείλε τον σύνδεσμο. Ανοίγει ακριβώς αυτή την άσκηση με όλες τις τωρινές ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή.",
+    fi: "Jaa (linkki ja QR-koodi): Anna oppilaasi skannata QR-koodi tai lähetä linkki – se avaa juuri tämän harjoituksen kaikkine nykyisine asetuksineen, ilman tiliä tai palvelinta."
   },
   "homework.exerciseShareIntro": {
     de: "Teilen (Link & QR-Code): Andere können den QR-Code scannen oder deinen Direktlink öffnen – die Übung startet dann exakt mit diesen Einstellungen, ganz ohne Konto oder Server.",
@@ -13857,7 +14671,8 @@ registerColocatedStatic({
     sv: "Dela (länk och QR-kod): Andra kan skanna QR-koden eller öppna din direktlänk. Övningen startar med exakt de här inställningarna, utan konto eller server.",
     da: "Del (link og QR-kode): Andre kan scanne QR-koden eller åbne dit direkte link – øvelsen starter da med præcis disse indstillinger, helt uden konto eller server.",
     no: "Del (lenke og QR-kode): Andre kan skanne QR-koden eller åpne direktelenken din – øvelsen starter da med nøyaktig disse innstillingene, helt uten konto eller server.",
-    el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): άλλοι μπορούν να σαρώσουν τον κωδικό QR ή να ανοίξουν τον άμεσο σύνδεσμο. Η άσκηση ξεκινά ακριβώς με αυτές τις ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή."
+    el: "Κοινοποίηση (σύνδεσμος και κωδικός QR): άλλοι μπορούν να σαρώσουν τον κωδικό QR ή να ανοίξουν τον άμεσο σύνδεσμο. Η άσκηση ξεκινά ακριβώς με αυτές τις ρυθμίσεις, χωρίς λογαριασμό ή διακομιστή.",
+    fi: "Jaa (linkki ja QR-koodi): Muut voivat skannata QR-koodin tai avata suoran linkin – harjoitus alkaa juuri näillä asetuksilla, ilman tiliä tai palvelinta."
   },
   "homework.saveIntro": {
     de: "Übung merken (lokal speichern): Sichert genau diese Übung auf deinem Gerät. Unter Konto → Schnellstart & Mixe kannst du sie jederzeit einzeln starten oder mit anderen Übungen zu einer eigenen Übungsreihe verbinden.",
@@ -13874,7 +14689,8 @@ registerColocatedStatic({
     sv: "Spara övning (sparas lokalt): Sparar just den här övningen på din enhet. Under Konto → Snabbstart och mixar kan du starta den separat när som helst eller kombinera den med andra sparade övningar till en egen övningskedja.",
     da: "Gem øvelse (gemmes lokalt): Gemr præcis denne øvelse på din enhed. Under Min konto → Hurtigstart og mixer kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øverække.",
     no: "Lagre øvelse (lagres lokalt): Lagrer akkurat denne øvelsen på enheten din. Under Min konto → Hurtigstart og mikser kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øvingsrekke.",
-    el: "Αποθήκευση άσκησης (τοπικά): αποθηκεύει ακριβώς αυτή την άσκηση στη συσκευή σου. Στον λογαριασμό → «Γρήγορη έναρξη και μιξ» μπορείς να την ξεκινήσεις όποτε θέλεις ή να τη συνδυάσεις με άλλες αποθηκευμένες ασκήσεις σε μια δική σου σειρά εξάσκησης."
+    el: "Αποθήκευση άσκησης (τοπικά): αποθηκεύει ακριβώς αυτή την άσκηση στη συσκευή σου. Στον λογαριασμό → «Γρήγορη έναρξη και μιξ» μπορείς να την ξεκινήσεις όποτε θέλεις ή να τη συνδυάσεις με άλλες αποθηκευμένες ασκήσεις σε μια δική σου σειρά εξάσκησης.",
+    fi: "Tallenna harjoitus (paikallisesti): Tallentaa juuri tämän harjoituksen laitteellesi. Kohdassa Oma profiili → Pika-aloitus ja yhdistelmät voit käynnistää sen milloin tahansa yksinään tai yhdistää sen muihin tallennettuihin harjoituksiin omaksi harjoitussarjaksi."
   },
   "homework.saveExerciseBtn": {
     de: "Übung merken",
@@ -13891,7 +14707,8 @@ registerColocatedStatic({
     sv: "Spara övning",
     da: "Gem øvelse",
     no: "Lagre øvelse",
-    el: "Αποθήκευση άσκησης"
+    el: "Αποθήκευση άσκησης",
+    fi: "Tallenna harjoitus"
   },
   "homework.linkLabel": {
     de: "Direktlink",
@@ -13908,7 +14725,8 @@ registerColocatedStatic({
     sv: "Direktlänk",
     da: "Direkte link",
     no: "Direktelenke",
-    el: "Άμεσος σύνδεσμος"
+    el: "Άμεσος σύνδεσμος",
+    fi: "Suora linkki"
   },
   "homework.copyLinkBtn": {
     de: "Link kopieren",
@@ -13925,7 +14743,8 @@ registerColocatedStatic({
     sv: "Kopiera länk",
     da: "Kopier link",
     no: "Kopier lenke",
-    el: "Αντιγραφή συνδέσμου"
+    el: "Αντιγραφή συνδέσμου",
+    fi: "Kopioi linkki"
   },
   "homework.shareNativeBtn": {
     de: "Teilen …",
@@ -13942,7 +14761,8 @@ registerColocatedStatic({
     sv: "Dela\u00a0…",
     da: "Del …",
     no: "Del …",
-    el: "Κοινοποίηση\u00a0…"
+    el: "Κοινοποίηση\u00a0…",
+    fi: "Jaa\u00a0…"
   },
   "homework.startHeading": {
     de: "Deine Hausaufgabe",
@@ -13959,7 +14779,8 @@ registerColocatedStatic({
     sv: "Din läxa",
     da: "Din lektie",
     no: "Leksen din",
-    el: "Η εργασία σου"
+    el: "Η εργασία σου",
+    fi: "Kotitehtäväsi"
   },
   "homework.exerciseStartHeading": {
     de: "Geteilte Übung",
@@ -13976,7 +14797,8 @@ registerColocatedStatic({
     sv: "Delad övning",
     da: "Delt øvelse",
     no: "Delt øvelse",
-    el: "Κοινοποιημένη άσκηση"
+    el: "Κοινοποιημένη άσκηση",
+    fi: "Jaettu harjoitus"
   },
   "homework.startLaunchBtn": {
     de: "▶ Loslegen",
@@ -13993,7 +14815,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Kom igång",
     da: "▶ Sæt i gang",
     no: "▶ Sett i gang",
-    el: "▶\u00a0Ξεκινάμε"
+    el: "▶\u00a0Ξεκινάμε",
+    fi: "▶\u00a0Aloita harjoittelu"
   },
   "homework.saveMixBtn": {
     de: "Als Übe-Mix speichern",
@@ -14010,7 +14833,8 @@ registerColocatedStatic({
     sv: "Spara som övningsmix",
     da: "Gem som øvningsmix",
     no: "Lagre som øvingsmiks",
-    el: "Αποθήκευση ως μιξ εξάσκησης"
+    el: "Αποθήκευση ως μιξ εξάσκησης",
+    fi: "Tallenna yhdistelmäksi"
   },
   "homework.laterBtn": {
     de: "Später",
@@ -14027,7 +14851,8 @@ registerColocatedStatic({
     sv: "Senare",
     da: "Senere",
     no: "Senere",
-    el: "Αργότερα"
+    el: "Αργότερα",
+    fi: "Myöhemmin"
   },
   "settings.shareTitle": {
     de: "Einstellungen teilen",
@@ -14044,7 +14869,8 @@ registerColocatedStatic({
     tr: "Ayarları paylaş",
     ar: "مشاركة الإعدادات",
     sv: "Dela inställningar",
-    el: "Κοινοποίηση ρυθμίσεων"
+    el: "Κοινοποίηση ρυθμίσεων",
+    fi: "Jaa asetukset"
   },
   "settings.shareSub": {
     de: "Per QR-Code oder Link, z. B. für Schüler oder Eltern",
@@ -14061,7 +14887,8 @@ registerColocatedStatic({
     tr: "QR kod veya bağlantıyla, ör. öğrenciler ya da ebeveynler için",
     ar: "عبر رمز QR أو رابط، مثلًا للطلاب أو الأهل",
     sv: "Med QR-kod eller länk, t.ex. för elever eller föräldrar",
-    el: "Με κωδικό QR ή σύνδεσμο, π.χ. για μαθητές ή γονείς"
+    el: "Με κωδικό QR ή σύνδεσμο, π.χ. για μαθητές ή γονείς",
+    fi: "QR-koodilla tai linkillä, esim. oppilaille tai vanhemmille"
   },
   "settings.shareIntro": {
     de: "Wähle, wie Lauscher bei der anderen Person eingestellt sein soll. Deine eigene App bleibt, wie sie ist.",
@@ -14078,7 +14905,8 @@ registerColocatedStatic({
     tr: "Lauscher’ın diğer kişide nasıl ayarlanacağını seç. Kendi uygulaman olduğu gibi kalır.",
     ar: "اختر كيف يجب ضبط Lauscher لدى الشخص الآخر. يبقى تطبيقك كما هو.",
     sv: "Välj hur Lauscher ska vara inställt hos den andra personen. Din egen app förblir som den är.",
-    el: "Διάλεξε πώς θα είναι ρυθμισμένος ο Lauscher για το άλλο άτομο. Η δική σου εφαρμογή μένει όπως είναι."
+    el: "Διάλεξε πώς θα είναι ρυθμισμένος ο Lauscher για το άλλο άτομο. Η δική σου εφαρμογή μένει όπως είναι.",
+    fi: "Valitse, millaisilla asetuksilla Lauscher avautuu toiselle. Oma sovelluksesi säilyy ennallaan."
   },
   "settings.shareNameLabel": {
     de: "Titel (optional)",
@@ -14095,7 +14923,8 @@ registerColocatedStatic({
     tr: "Başlık (isteğe bağlı)",
     ar: "العنوان (اختياري)",
     sv: "Titel (valfritt)",
-    el: "Τίτλος (προαιρετικά)"
+    el: "Τίτλος (προαιρετικά)",
+    fi: "Otsikko (valinnainen)"
   },
   "settings.shareNamePlaceholder": {
     de: "z. B. Für den Anfang",
@@ -14112,7 +14941,8 @@ registerColocatedStatic({
     tr: "ör. Başlangıç için",
     ar: "مثلًا: للبداية",
     sv: "t.ex. Till att börja med",
-    el: "π.χ. Για την αρχή"
+    el: "π.χ. Για την αρχή",
+    fi: "esim. Alkuun pääsy"
   },
   "settings.shareNameHint": {
     de: "Der Titel steht im Link. Schreib keine persönlichen Angaben hinein.",
@@ -14129,7 +14959,8 @@ registerColocatedStatic({
     tr: "Başlık bağlantıda yer alır. Kişisel bilgi yazma.",
     ar: "العنوان جزء من الرابط. لا تكتب فيه بيانات شخصية.",
     sv: "Titeln finns med i länken. Skriv inga personliga uppgifter i den.",
-    el: "Ο τίτλος είναι μέρος του συνδέσμου. Μη γράψεις σε αυτόν προσωπικά στοιχεία."
+    el: "Ο τίτλος είναι μέρος του συνδέσμου. Μη γράψεις σε αυτόν προσωπικά στοιχεία.",
+    fi: "Otsikko on osa linkkiä. Älä kirjoita siihen henkilötietoja."
   },
   "settings.shareCreateBtn": {
     de: "QR-Code & Link anzeigen",
@@ -14146,7 +14977,8 @@ registerColocatedStatic({
     tr: "QR kodu ve bağlantıyı göster",
     ar: "إظهار رمز QR والرابط",
     sv: "Visa QR-kod och länk",
-    el: "Εμφάνιση κωδικού QR και συνδέσμου"
+    el: "Εμφάνιση κωδικού QR και συνδέσμου",
+    fi: "Näytä QR-koodi ja linkki"
   },
   "settings.shareResetBtn": {
     de: "Zurück auf meine Einstellungen",
@@ -14163,7 +14995,8 @@ registerColocatedStatic({
     tr: "Kendi ayarlarıma dön",
     ar: "العودة إلى إعداداتي",
     sv: "Tillbaka till mina inställningar",
-    el: "Επιστροφή στις ρυθμίσεις μου"
+    el: "Επιστροφή στις ρυθμίσεις μου",
+    fi: "Palauta omat asetukseni"
   },
   "settings.pasteLinkTitle": {
     de: "Link einfügen",
@@ -14180,7 +15013,8 @@ registerColocatedStatic({
     tr: "Bağlantı yapıştır",
     ar: "لصق رابط",
     sv: "Klistra in länk",
-    el: "Επικόλληση συνδέσμου"
+    el: "Επικόλληση συνδέσμου",
+    fi: "Liitä linkki"
   },
   "settings.pasteLinkSub": {
     de: "Geteilte Einstellungen oder Hausaufgabe öffnen",
@@ -14197,7 +15031,8 @@ registerColocatedStatic({
     tr: "Paylaşılan ayarları veya ödevi aç",
     ar: "فتح إعدادات مشارَكة أو واجب منزلي",
     sv: "Öppna delade inställningar eller en läxa",
-    el: "Άνοιγμα κοινοποιημένων ρυθμίσεων ή εργασίας"
+    el: "Άνοιγμα κοινοποιημένων ρυθμίσεων ή εργασίας",
+    fi: "Avaa jaetut asetukset tai kotitehtävä"
   },
   "settings.pasteLinkIntro": {
     de: "Hast du einen Lauscher-Link bekommen? Kopiere ihn und füge ihn hier ein. Das klappt mit geteilten Einstellungen, Hausaufgaben und Lernpfaden.",
@@ -14214,7 +15049,8 @@ registerColocatedStatic({
     tr: "Bir Lauscher bağlantısı mı aldın? Kopyalayıp buraya yapıştır. Paylaşılan ayarlar, ödevler ve öğrenme yolları için kullanabilirsin.",
     ar: "هل وصلك رابط من Lauscher؟ انسخه والصقه هنا. يعمل ذلك مع الإعدادات المشارَكة والواجبات المنزلية ومسارات التعلّم.",
     sv: "Har du fått en Lauscher-länk? Kopiera den och klistra in den här. Det fungerar med delade inställningar, läxor och lärstigar.",
-    el: "Έλαβες σύνδεσμο του Lauscher; Αντίγραψέ τον και επικόλλησέ τον εδώ. Λειτουργεί για κοινοποιημένες ρυθμίσεις, εργασίες και μονοπάτια μάθησης."
+    el: "Έλαβες σύνδεσμο του Lauscher; Αντίγραψέ τον και επικόλλησέ τον εδώ. Λειτουργεί για κοινοποιημένες ρυθμίσεις, εργασίες και μονοπάτια μάθησης.",
+    fi: "Saitko Lauscher-linkin? Kopioi se ja liitä se tähän. Tämä toimii jaetuille asetuksille, kotitehtäville ja oppimispoluille."
   },
   "settings.pasteLinkLabel": {
     de: "Link",
@@ -14231,7 +15067,8 @@ registerColocatedStatic({
     tr: "Bağlantı",
     ar: "الرابط",
     sv: "Länk",
-    el: "Σύνδεσμος"
+    el: "Σύνδεσμος",
+    fi: "Linkki"
   },
   "settings.pasteLinkBtn": {
     de: "Link öffnen",
@@ -14248,7 +15085,8 @@ registerColocatedStatic({
     tr: "Bağlantıyı aç",
     ar: "فتح الرابط",
     sv: "Öppna länk",
-    el: "Άνοιγμα συνδέσμου"
+    el: "Άνοιγμα συνδέσμου",
+    fi: "Avaa linkki"
   },
   "settingsReceive.heading": {
     de: "Geteilte Einstellungen",
@@ -14265,7 +15103,8 @@ registerColocatedStatic({
     tr: "Paylaşılan ayarlar",
     ar: "إعدادات مشارَكة",
     sv: "Delade inställningar",
-    el: "Κοινοποιημένες ρυθμίσεις"
+    el: "Κοινοποιημένες ρυθμίσεις",
+    fi: "Jaetut asetukset"
   },
   "settingsReceive.note": {
     de: "Dein Name, dein Übungsstand und deine Ergebnisse bleiben, wie sie sind.",
@@ -14282,7 +15121,8 @@ registerColocatedStatic({
     tr: "Adın, ilerlemen ve sonuçların olduğu gibi kalır.",
     ar: "يبقى اسمك وتقدّمك ونتائجك كما هي.",
     sv: "Ditt namn, dina framsteg och dina resultat förblir som de är.",
-    el: "Το όνομα, η πρόοδος και τα αποτελέσματά σου μένουν όπως είναι."
+    el: "Το όνομα, η πρόοδος και τα αποτελέσματά σου μένουν όπως είναι.",
+    fi: "Nimesi, edistymisesi ja tuloksesi säilyvät ennallaan."
   },
   "settingsReceive.applyBtn": {
     de: "Übernehmen",
@@ -14299,7 +15139,8 @@ registerColocatedStatic({
     tr: "Uygula",
     ar: "تطبيق",
     sv: "Använd",
-    el: "Εφαρμογή"
+    el: "Εφαρμογή",
+    fi: "Ota käyttöön"
   },
   "settingsReceive.appHint": {
     de: "Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.",
@@ -14316,7 +15157,8 @@ registerColocatedStatic({
     tr: "Lauscher uygulama olarak yüklü mü? O zaman bağlantıyı kopyala ve oraya yapıştır: Ayarlar → “Bağlantı yapıştır”.",
     ar: "هل Lauscher مثبّت لديك كتطبيق؟ إذن انسخ الرابط والصقه هناك: الإعدادات ← «لصق رابط».",
     sv: "Har du Lauscher installerat som app? Kopiera då länken och klistra in den där: Inställningar → ”Klistra in länk”.",
-    el: "Έχεις εγκαταστήσει τον Lauscher ως εφαρμογή; Τότε αντίγραψε τον σύνδεσμο και επικόλλησέ τον εκεί: Ρυθμίσεις → «Επικόλληση συνδέσμου»."
+    el: "Έχεις εγκαταστήσει τον Lauscher ως εφαρμογή; Τότε αντίγραψε τον σύνδεσμο και επικόλλησέ τον εκεί: Ρυθμίσεις → «Επικόλληση συνδέσμου».",
+    fi: "Onko Lauscher asennettu laitteellesi sovelluksena? Kopioi silloin linkki ja liitä se sovelluksessa: Asetukset → ”Liitä linkki”."
   },
   "welcome.sharedTitle": {
     de: "Für dich eingestellt",
@@ -14333,7 +15175,8 @@ registerColocatedStatic({
     tr: "Senin için ayarlandı",
     ar: "مضبوط من أجلك",
     sv: "Inställt för dig",
-    el: "Ρυθμισμένο για σένα"
+    el: "Ρυθμισμένο για σένα",
+    fi: "Valmiiksi säädetty sinulle"
   },
   "welcome.sharedSub": {
     de: "Jemand hat dir passende Einstellungen für Lauscher geschickt. Du kannst später alles ändern.",
@@ -14350,7 +15193,8 @@ registerColocatedStatic({
     tr: "Biri sana uygun Lauscher ayarları gönderdi. Daha sonra her şeyi değiştirebilirsin.",
     ar: "أرسل إليك أحدهم إعدادات مناسبة لـ Lauscher. يمكنك تغيير كل شيء لاحقًا.",
     sv: "Någon har skickat dig inställningar för Lauscher som passar dig. Du kan ändra allt senare.",
-    el: "Κάποιος σου έστειλε ρυθμίσεις για τον Lauscher. Μπορείς να τα αλλάξεις όλα αργότερα."
+    el: "Κάποιος σου έστειλε ρυθμίσεις για τον Lauscher. Μπορείς να τα αλλάξεις όλα αργότερα.",
+    fi: "Joku lähetti sinulle Lauscherin asetukset. Voit muuttaa kaikkea myöhemmin."
   },
   "welcome.sharedDeclineBtn": {
     de: "Selbst einrichten",
@@ -14367,7 +15211,8 @@ registerColocatedStatic({
     tr: "Kendim ayarlayayım",
     ar: "سأضبطه بنفسي",
     sv: "Ställ in själv",
-    el: "Θα το ρυθμίσω εγώ"
+    el: "Θα το ρυθμίσω εγώ",
+    fi: "Säädä itse"
   },
   "welcome.pasteLinkBtn": {
     de: "Link mit Einstellungen bekommen?",
@@ -14384,7 +15229,8 @@ registerColocatedStatic({
     tr: "Ayar bağlantısı mı aldın?",
     ar: "هل وصلك رابط إعدادات؟",
     sv: "Har du fått en länk med inställningar?",
-    el: "Έλαβες σύνδεσμο με ρυθμίσεις;"
+    el: "Έλαβες σύνδεσμο με ρυθμίσεις;",
+    fi: "Saitko linkin, jossa on asetukset?"
   },
   "explorer.badge": {
     de: "Entdecker-Modus",
@@ -14401,7 +15247,8 @@ registerColocatedStatic({
     sv: "Upptäckarläge",
     da: "Gå på opdagelse",
     no: "Utforsker-modus",
-    el: "Λειτουργία εξερεύνησης"
+    el: "Λειτουργία εξερεύνησης",
+    fi: "Löytöretkitila"
   },
   "explorer.homeBadgeTitle": {
     de: "Entdecker-Modus in den Einstellungen verwalten",
@@ -14418,7 +15265,8 @@ registerColocatedStatic({
     sv: "Hantera upptäckarläget i inställningarna",
     da: "Administrer »Gå på opdagelse« i indstillingerne",
     no: "Administrer Utforsker-modus i innstillingene",
-    el: "Διαχείριση της Λειτουργίας εξερεύνησης στις ρυθμίσεις"
+    el: "Διαχείριση της Λειτουργίας εξερεύνησης στις ρυθμίσεις",
+    fi: "Hallitse Löytöretkitilaa asetuksissa"
   },
   "explorer.welcomeTitle": {
     de: "Für Kinder & Musik-Einsteiger",
@@ -14435,7 +15283,8 @@ registerColocatedStatic({
     sv: "För barn och nybörjare i musik",
     da: "For børn og begyndere i musik",
     no: "For barn og nybegynnere i musikk",
-    el: "Για παιδιά και αρχάριους στη μουσική"
+    el: "Για παιδιά και αρχάριους στη μουσική",
+    fi: "Lapsille ja musiikin aloittelijoille"
   },
   "explorer.welcomeDesc": {
     de: "Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.",
@@ -14452,7 +15301,8 @@ registerColocatedStatic({
     sv: "Visar bara grundövningarna och lugna prov. Du kan när som helst skapa en föräldra-PIN i inställningarna.",
     da: "Viser kun de vigtigste øvelser og enkle prøver. Du kan angiv en forældre-PIN senere i indstillingerne.",
     no: "Viser bare de viktigste øvelsene og enkle prøver. Du kan angi en foreldre-PIN senere i innstillingene.",
-    el: "Δείχνει μόνο τις βασικές ασκήσεις και ήπιες εξετάσεις. Μπορείς να ορίσεις γονικό PIN όποτε θέλεις στις ρυθμίσεις."
+    el: "Δείχνει μόνο τις βασικές ασκήσεις και ήπιες εξετάσεις. Μπορείς να ορίσεις γονικό PIN όποτε θέλεις στις ρυθμίσεις.",
+    fi: "Näyttää vain perusharjoitukset ja lempeät kokeet. Vanhempien PIN-koodin voit asettaa milloin tahansa asetuksissa."
   },
   "explorer.optAll": {
     de: "Alle Inhalte",
@@ -14469,7 +15319,8 @@ registerColocatedStatic({
     sv: "Allt innehåll",
     da: "Alt indhold",
     no: "Alt innhold",
-    el: "Όλο το περιεχόμενο"
+    el: "Όλο το περιεχόμενο",
+    fi: "Kaikki sisällöt"
   },
   "explorer.optOn": {
     de: "Entdecker-Modus",
@@ -14486,7 +15337,8 @@ registerColocatedStatic({
     sv: "Upptäckarläge",
     da: "Gå på opdagelse",
     no: "Utforsker-modus",
-    el: "Εξερεύνηση"
+    el: "Εξερεύνηση",
+    fi: "Löytöretkitila"
   },
   "explorer.settingsHeading": {
     de: "Entdecker-Modus (Kinder & Einsteiger)",
@@ -14503,7 +15355,8 @@ registerColocatedStatic({
     sv: "Upptäckarläge (barn och nybörjare)",
     da: "»Gå på opdagelse« (børn og begyndere)",
     no: "Utforsker-modus (barn og nybegynnere)",
-    el: "Λειτουργία εξερεύνησης (παιδιά και αρχάριοι)"
+    el: "Λειτουργία εξερεύνησης (παιδιά και αρχάριοι)",
+    fi: "Löytöretkitila (lapset ja aloittelijat)"
   },
   "explorer.settingsHint": {
     de: "Zeigt nur die wichtigsten Übungen und kurze 10-Fragen-Prüfungen. Hausaufgaben-Links funktionieren immer.",
@@ -14520,7 +15373,8 @@ registerColocatedStatic({
     sv: "Visar bara grundövningarna och korta prov med 10 frågor. Läxlänkar fungerar alltid.",
     da: "Viser kun de vigtigste øvelser og korte prøver med 10 spørgsmål. Lektie-links fungerer altid.",
     no: "Viser bare de viktigste øvelsene og korte prøver med 10 spørsmål. Lekse-lenker fungerer alltid.",
-    el: "Δείχνει μόνο τις βασικές ασκήσεις και σύντομες εξετάσεις με 10 ερωτήσεις. Οι σύνδεσμοι εργασιών λειτουργούν πάντα."
+    el: "Δείχνει μόνο τις βασικές ασκήσεις και σύντομες εξετάσεις με 10 ερωτήσεις. Οι σύνδεσμοι εργασιών λειτουργούν πάντα.",
+    fi: "Näyttää vain perusharjoitukset ja lyhyet 10 kysymyksen kokeet. Kotitehtävälinkit toimivat aina."
   },
   "explorer.pinSettingsHint": {
     de: "Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.",
@@ -14537,7 +15391,8 @@ registerColocatedStatic({
     sv: "Skyddar upptäckarläget och återställning av appen med en 4-siffrig PIN-kod.",
     da: "Beskytter »Gå på opdagelse« og nulstilling med en 4-cifret PIN.",
     no: "Beskytter Utforsker-modus og tilbakestilling med en 4-sifret PIN.",
-    el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά της εφαρμογής με τετραψήφιο PIN."
+    el: "Προστατεύει τη Λειτουργία εξερεύνησης και την επαναφορά της εφαρμογής με τετραψήφιο PIN.",
+    fi: "Suojaa Löytöretkitilan ja sovelluksen nollauksen 4-numeroisella PIN-koodilla."
   },
   "explorer.setPinBtn": {
     de: "Eltern-PIN festlegen",
@@ -14554,7 +15409,8 @@ registerColocatedStatic({
     sv: "Skapa föräldra-PIN",
     da: "Angiv forældre-PIN",
     no: "Angi foreldre-PIN",
-    el: "Ορισμός γονικού PIN"
+    el: "Ορισμός γονικού PIN",
+    fi: "Aseta vanhempien PIN-koodi"
   },
   "explorer.removePinBtn": {
     de: "PIN entfernen",
@@ -14571,7 +15427,8 @@ registerColocatedStatic({
     sv: "Ta bort PIN-koden",
     da: "Fjern PIN",
     no: "Fjern PIN",
-    el: "Αφαίρεση PIN"
+    el: "Αφαίρεση PIN",
+    fi: "Poista PIN-koodi"
   },
   "explorer.pinModalTitle": {
     de: "Eltern-PIN eingeben",
@@ -14588,7 +15445,8 @@ registerColocatedStatic({
     sv: "Ange föräldra-PIN",
     da: "Skriv ind forældre-PIN",
     no: "Skriv inn foreldre-PIN",
-    el: "Εισαγωγή γονικού PIN"
+    el: "Εισαγωγή γονικού PIN",
+    fi: "Anna vanhempien PIN-koodi"
   },
   "explorer.pinLabel": {
     de: "4-stellige PIN",
@@ -14605,7 +15463,8 @@ registerColocatedStatic({
     sv: "4-siffrig PIN-kod",
     da: "4-cifret PIN",
     no: "4-sifret PIN",
-    el: "Τετραψήφιο PIN"
+    el: "Τετραψήφιο PIN",
+    fi: "4-numeroinen PIN-koodi"
   },
   "explorer.pinConfirmLabel": {
     de: "PIN wiederholen",
@@ -14622,7 +15481,8 @@ registerColocatedStatic({
     sv: "Upprepa PIN-koden",
     da: "Gentag PIN",
     no: "Gjenta PIN",
-    el: "Επανάληψη PIN"
+    el: "Επανάληψη PIN",
+    fi: "Toista PIN-koodi"
   },
   "explorer.pinSetupNote": {
     de: "Bitte notiere dir diese PIN – da Lauscher ohne Konto und Server läuft, gibt es kein „PIN vergessen“ per E-Mail.",
@@ -14639,7 +15499,8 @@ registerColocatedStatic({
     sv: "Skriv gärna upp PIN-koden. Lauscher fungerar utan konto och server, så den kan inte återställas via e-post.",
     da: "Skriv ned denne PIN-en – siden Lauscher kører uden konto og server, findes det ingen »Glemt PIN« på e-post.",
     no: "Skriv ned denne PIN-en – siden Lauscher kjører uten konto og server, finnes det ingen «Glemt PIN» på e-post.",
-    el: "Σημείωσε κάπου αυτό το PIN. Ο Lauscher λειτουργεί χωρίς λογαριασμό και διακομιστή, γι’ αυτό δεν υπάρχει ανάκτηση με email."
+    el: "Σημείωσε κάπου αυτό το PIN. Ο Lauscher λειτουργεί χωρίς λογαριασμό και διακομιστή, γι’ αυτό δεν υπάρχει ανάκτηση με email.",
+    fi: "Kirjoita PIN-koodi muistiin – koska Lauscher toimii ilman tiliä ja palvelinta, koodia ei voi palauttaa sähköpostilla."
   },
   "explorer.pinCancelBtn": {
     de: "Abbrechen",
@@ -14656,7 +15517,8 @@ registerColocatedStatic({
     sv: "Avbryt",
     da: "Annuller",
     no: "Avbryt",
-    el: "Ακύρωση"
+    el: "Ακύρωση",
+    fi: "Peruuta"
   },
   "explorer.pinSubmitBtn": {
     de: "Entsperren",
@@ -14673,7 +15535,8 @@ registerColocatedStatic({
     sv: "Lås upp",
     da: "Lås op",
     no: "Lås opp",
-    el: "Ξεκλείδωμα"
+    el: "Ξεκλείδωμα",
+    fi: "Avaa lukitus"
   },
   "ex.intervalHelpTitle": {
     de: "Abstandshilfe (Halbtöne, Klaviertasten oder Gitarrenbünde)",
@@ -14690,7 +15553,8 @@ registerColocatedStatic({
     sv: "Avståndshjälp (halvtoner, pianotangenter eller gitarrband)",
     da: "Afstandshjælp (halvtoner, pianotangenter eller guitarbånd)",
     no: "Avstandshjelp (halvtoner, pianotangenter eller gitarbånd)",
-    el: "Βοήθημα απόστασης (ημιτόνια, πλήκτρα πιάνου ή τάστα κιθάρας)"
+    el: "Βοήθημα απόστασης (ημιτόνια, πλήκτρα πιάνου ή τάστα κιθάρας)",
+    fi: "Etäisyysapu (puolisävelaskelet, koskettimet tai kitaran nauhavälit)"
   },
   "ex.intervalHelpLabel": {
     de: "Abstandshilfe:",
@@ -14707,7 +15571,8 @@ registerColocatedStatic({
     sv: "Avståndshjälp:",
     da: "Afstandshjælp:",
     no: "Avstandshjelp:",
-    el: "Βοήθημα απόστασης:"
+    el: "Βοήθημα απόστασης:",
+    fi: "Etäisyysapu:"
   },
   "space.intervalDistanceHelp": {
     de: "Intervall-Abstandshilfe",
@@ -14724,7 +15589,8 @@ registerColocatedStatic({
     sv: "Avståndshjälp för intervall",
     da: "Afstandshjælp for intervaller",
     no: "Avstandshjelp for intervaller",
-    el: "Βοήθημα απόστασης για διαστήματα"
+    el: "Βοήθημα απόστασης για διαστήματα",
+    fi: "Intervallien etäisyysapu"
   },
   "space.intervalDistanceHelpHint": {
     de: "Zeigt Schritte & eine Mini-Ansicht für Anfänger und Kinder (im Entdecker-Modus automatisch aktiv).",
@@ -14741,7 +15607,8 @@ registerColocatedStatic({
     sv: "Visar steg och en liten bild för nybörjare och barn (automatiskt aktivt i upptäckarläget).",
     da: "Viser trin og en minivisning for begyndere og barn (automatisk på i »Gå på opdagelse«).",
     no: "Viser trinn og en minivisning for nybegynnere og barn (automatisk på i utforskermodus).",
-    el: "Δείχνει βήματα και ένα μικρό σχήμα για αρχάριους και παιδιά (ενεργό αυτόματα στη Λειτουργία εξερεύνησης)."
+    el: "Δείχνει βήματα και ένα μικρό σχήμα για αρχάριους και παιδιά (ενεργό αυτόματα στη Λειτουργία εξερεύνησης).",
+    fi: "Näyttää askelet ja pienen kuvan aloittelijoille ja lapsille (automaattisesti käytössä Löytöretkitilassa)."
   },
   "space.intervalHelpOff": {
     de: "Aus",
@@ -14758,7 +15625,8 @@ registerColocatedStatic({
     sv: "Av",
     da: "Fra",
     no: "Av",
-    el: "Όχι"
+    el: "Όχι",
+    fi: "Pois"
   },
   "space.intervalHelpSemitones": {
     de: "Halbtöne",
@@ -14775,7 +15643,8 @@ registerColocatedStatic({
     sv: "Halvtoner",
     da: "Halvtoner",
     no: "Halvtoner",
-    el: "Ημιτόνια"
+    el: "Ημιτόνια",
+    fi: "Puolisävelaskelet"
   },
   "space.intervalHelpKeys": {
     de: "Klaviertasten",
@@ -14792,7 +15661,8 @@ registerColocatedStatic({
     sv: "Pianotangenter",
     da: "Pianotangenter",
     no: "Pianotangenter",
-    el: "Πλήκτρα πιάνου"
+    el: "Πλήκτρα πιάνου",
+    fi: "Koskettimet"
   },
   "space.intervalHelpFrets": {
     de: "Gitarrenbünde",
@@ -14809,7 +15679,8 @@ registerColocatedStatic({
     sv: "Gitarrband",
     da: "Guitarbånd",
     no: "Gitarbånd",
-    el: "Τάστα κιθάρας"
+    el: "Τάστα κιθάρας",
+    fi: "Kitaran nauhavälit"
   },
   "ex.exerciseHintsTitle": {
     de: "Lernhilfen ein- oder ausschalten (Stimmung, Takt-Pulse, Mini-Klaviatur)",
@@ -14826,7 +15697,8 @@ registerColocatedStatic({
     sv: "Slå på eller av hjälpmedel (stämningstips, taktpunkter, miniklaviatur)",
     da: "Slå læringshjælp af eller på (stemning, taktpuls, miniklaviatur)",
     no: "Slå læringshjelp av eller på (stemning, taktpuls, miniklaviatur)",
-    el: "Εναλλαγή βοηθημάτων (διάθεση, κουκκίδες χτύπων, μικρά πλήκτρα)"
+    el: "Εναλλαγή βοηθημάτων (διάθεση, κουκκίδες χτύπων, μικρά πλήκτρα)",
+    fi: "Oppimisavut päälle tai pois (tunnelmavihjeet, iskupisteet, pikkukoskettimisto)"
   },
   "space.exerciseHints": {
     de: "Lernhilfen in Übungen",
@@ -14843,7 +15715,8 @@ registerColocatedStatic({
     sv: "Hjälpmedel i övningar",
     da: "Læringshjælp i øvelser",
     no: "Læringshjelp i øvelser",
-    el: "Βοηθήματα στις ασκήσεις"
+    el: "Βοηθήματα στις ασκήσεις",
+    fi: "Oppimisavut harjoituksissa"
   },
   "space.exerciseHintsHint": {
     de: "Zeigt Klangfarben bei Akkorden & Kadenzen, Zähl-Punkte bei Taktarten und Richtungs-Hinweise beim Solfège (im Entdecker-Modus automatisch aktiv).",
@@ -14860,7 +15733,8 @@ registerColocatedStatic({
     sv: "Visar stämningstips för ackord och kadenser, pulspunkter för taktarter och riktningstips i solfège (automatiskt aktivt i upptäckarläget).",
     da: "Viser klangfarver ved akkorder og kadencer, taktpunkter ved taktarter og retningshint ved solfège (automatisk på i »Gå på opdagelse«).",
     no: "Viser klangfarger ved akkorder og kadenser, taktpunkter ved taktarter og retningshint ved solfège (automatisk på i utforskermodus).",
-    el: "Δείχνει υποδείξεις διάθεσης για συγχορδίες και πτώσεις, κουκκίδες χτύπων για μέτρα και υποδείξεις κατεύθυνσης στο σολφέζ (ενεργά αυτόματα στη Λειτουργία εξερεύνησης)."
+    el: "Δείχνει υποδείξεις διάθεσης για συγχορδίες και πτώσεις, κουκκίδες χτύπων για μέτρα και υποδείξεις κατεύθυνσης στο σολφέζ (ενεργά αυτόματα στη Λειτουργία εξερεύνησης).",
+    fi: "Näyttää tunnelmavihjeitä sointuihin ja kadensseihin, iskupisteitä tahtilajeihin ja suuntavihjeitä solmisaatioon (automaattisesti käytössä Löytöretkitilassa)."
   },
   "space.progressHints": {
     de: "Fortschrittshinweise",
@@ -14877,7 +15751,8 @@ registerColocatedStatic({
     sv: "Framstegstips",
     da: "Fremgangshint",
     no: "Fremgangshint",
-    el: "Υποδείξεις προόδου"
+    el: "Υποδείξεις προόδου",
+    fi: "Edistymisvihjeet"
   },
   "space.progressHintsHint": {
     de: "Zeigt, was du gerade öfter verwechselst, und markiert deinen Stand auf den Übungs-Kacheln.",
@@ -14894,7 +15769,8 @@ registerColocatedStatic({
     sv: "Visar vad du blandar ihop oftare just nu och markerar din status på övningsplattorna.",
     da: "Viser hvad du for tiden forveksler oftere, og markerer status din på øvningsfliserne.",
     no: "Viser hva du for tiden forveksler oftere, og markerer statusen din på øvingsflisene.",
-    el: "Δείχνει τι μπερδεύεις συχνότερα αυτό τον καιρό και σημειώνει την πρόοδό σου στα πλακίδια των ασκήσεων."
+    el: "Δείχνει τι μπερδεύεις συχνότερα αυτό τον καιρό και σημειώνει την πρόοδό σου στα πλακίδια των ασκήσεων.",
+    fi: "Näyttää, mitä sekoitat tällä hetkellä useimmin, ja merkitsee edistymisesi harjoitusruutuihin."
   },
 
   "space.pathsTitle": {
@@ -14912,7 +15788,8 @@ registerColocatedStatic({
     sv: "Lärstig",
     da: "Læringsforløb",
     no: "Læringssti",
-    el: "Μονοπάτι μάθησης"
+    el: "Μονοπάτι μάθησης",
+    fi: "Oppimispolku"
   },
   "space.overviewTitle": {
     de: "Dein Übe-Überblick",
@@ -14929,7 +15806,8 @@ registerColocatedStatic({
     sv: "Din övningsöversikt",
     da: "Din øvningsoversigt",
     no: "Din øvingsoversikt",
-    el: "Η εξάσκησή σου με μια ματιά"
+    el: "Η εξάσκησή σου με μια ματιά",
+    fi: "Harjoittelusi yhdellä silmäyksellä"
   },
   "space.calTapHint": {
     de: "Tag antippen für Details",
@@ -14946,7 +15824,8 @@ registerColocatedStatic({
     sv: "Tryck på en dag för detaljer",
     da: "Tryk på en dag for detaljer",
     no: "Trykk på en dag for detaljer",
-    el: "Πάτησε μια μέρα για λεπτομέρειες"
+    el: "Πάτησε μια μέρα για λεπτομέρειες",
+    fi: "Napauta päivää, niin näet lisätiedot"
   },
   "space.overviewSub": {
     de: "Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.",
@@ -14963,7 +15842,8 @@ registerColocatedStatic({
     sv: "Dina övningsdagar – sparas lokalt på din enhet, utan krav på obrutna sviter.",
     da: "Dine øvedage – gemt lokalt på din enhed, uden seriepres.",
     no: "Øvingsdagene dine – lagret lokalt på enheten din, uten seriepress.",
-    el: "Οι μέρες εξάσκησής σου, αποθηκευμένες τοπικά στη συσκευή, χωρίς πίεση για σερί."
+    el: "Οι μέρες εξάσκησής σου, αποθηκευμένες τοπικά στη συσκευή, χωρίς πίεση για σερί.",
+    fi: "Harjoituspäiväsi – tallessa vain laitteellasi, ilman putkipaineita."
   },
   "space.trickyTitle": {
     de: "Gerade knifflig",
@@ -14980,7 +15860,8 @@ registerColocatedStatic({
     sv: "Klurigt just nu",
     da: "Svært præcis nu",
     no: "Vanskelig akkurat nå",
-    el: "Δύσκολα αυτό τον καιρό"
+    el: "Δύσκολα αυτό τον καιρό",
+    fi: "Juuri nyt hankalat"
   },
   "space.trickySub": {
     de: "Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.",
@@ -14997,7 +15878,8 @@ registerColocatedStatic({
     sv: "De här paren blandar du ihop oftare just nu. En kort jämförelse med 8 uppgifter hjälper.",
     da: "Disse parrene forveksler du lidt oftere nu. En kort sammenligning med 8 opgaver hjælper.",
     no: "Disse parene forveksler du litt oftere nå. En kort sammenligning med 8 oppgaver hjelper.",
-    el: "Αυτά τα ζευγάρια τα μπερδεύεις συχνότερα αυτό τον καιρό. Βοηθά μια σύντομη σύγκριση με 8 ασκήσεις."
+    el: "Αυτά τα ζευγάρια τα μπερδεύεις συχνότερα αυτό τον καιρό. Βοηθά μια σύντομη σύγκριση με 8 ασκήσεις.",
+    fi: "Sekoitat tällä hetkellä näitä pareja usein. Lyhyt 8 tehtävän vertailu auttaa."
   },
   "space.exerciseHintsOn": {
     de: "An",
@@ -15014,7 +15896,8 @@ registerColocatedStatic({
     sv: "På",
     da: "Til",
     no: "På",
-    el: "Ναι"
+    el: "Ναι",
+    fi: "Päällä"
   },
   "home.pathsHeading": {
     de: "Lernpfade",
@@ -15031,7 +15914,8 @@ registerColocatedStatic({
     sv: "Lärstigar",
     da: "Læringsforløb",
     no: "Læringsstier",
-    el: "Μονοπάτια μάθησης"
+    el: "Μονοπάτια μάθησης",
+    fi: "Oppimispolut"
   },
   "home.pathsEntryTitle": {
     de: "Ein Ziel wählen",
@@ -15048,7 +15932,8 @@ registerColocatedStatic({
     sv: "Välj ett mål",
     da: "Vælg et mål",
     no: "Velg et mål",
-    el: "Επιλογή στόχου"
+    el: "Επιλογή στόχου",
+    fi: "Valitse tavoite"
   },
   "home.pathsEntryDesc": {
     de: "Geführte Wege in Etappen – z. B. Chorsänger-Fit oder Songs nach Gehör",
@@ -15065,7 +15950,8 @@ registerColocatedStatic({
     sv: "Vägledda etapper, till exempel Redo för kören eller Låtar på gehör",
     da: "Guidede løb i etaper – f.eks. Klar for kor eller Lyder på gehør",
     no: "Veiledede løp i etapper – f.eks. Klar for kor eller Låter på gehør",
-    el: "Καθοδηγούμενες διαδρομές σε στάδια, π.χ. για χορωδία ή τραγούδια με το αυτί"
+    el: "Καθοδηγούμενες διαδρομές σε στάδια, π.χ. για χορωδία ή τραγούδια με το αυτί",
+    fi: "Ohjattuja reittejä vaiheittain – esim. Valmiina kuoroon tai Lauluja korvakuulolta"
   },
   "home.pathsEntryDescExplorer": {
     de: "Ein geführter Weg in Etappen: Erstes Instrumentenjahr",
@@ -15082,7 +15968,8 @@ registerColocatedStatic({
     sv: "En vägledd rutt i etapper: Första året på instrumentet",
     da: "Et guidet løb i etaper: Første år med instrument",
     no: "Et veiledet løp i etapper: Første år med instrument",
-    el: "Μια καθοδηγούμενη διαδρομή σε στάδια: Πρώτος χρόνος με το όργανο"
+    el: "Μια καθοδηγούμενη διαδρομή σε στάδια: Πρώτος χρόνος με το όργανο",
+    fi: "Ohjattu reitti vaiheittain: Ensimmäinen soittovuosi"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",
@@ -15099,7 +15986,8 @@ registerColocatedStatic({
     sv: "Dagens runda",
     da: "Dagens runde",
     no: "Dagens runde",
-    el: "Γύρος της ημέρας"
+    el: "Γύρος της ημέρας",
+    fi: "Päivän kierros"
   },
   "home.dailyRoundStart": {
     de: "Starten",
@@ -15116,7 +16004,8 @@ registerColocatedStatic({
     sv: "Starta",
     da: "Start",
     no: "Start",
-    el: "Έναρξη"
+    el: "Έναρξη",
+    fi: "Aloita"
   },
   "dailyRound.startHeading": {
     de: "Deine Tagesrunde",
@@ -15133,7 +16022,8 @@ registerColocatedStatic({
     sv: "Dagens runda",
     da: "Dagens runde",
     no: "Dagens runde",
-    el: "Ο Γύρος της ημέρας σου"
+    el: "Ο Γύρος της ημέρας σου",
+    fi: "Päivän kierroksesi"
   },
   "dailyRound.startSub": {
     de: "Kurze Teile, passend zu deinem Stand. Nach jeder richtigen Antwort geht es automatisch weiter.",
@@ -15150,7 +16040,8 @@ registerColocatedStatic({
     sv: "Korta delar som passar din nivå. Efter varje rätt svar går det vidare automatiskt.",
     da: "Korte deler som passer dit niveau. Efter hvert rigtigt svar går det automatisk videre.",
     no: "Korte deler som passer ditt nivå. Etter hvert riktig svar går det automatisk videre.",
-    el: "Σύντομα μέρη που ταιριάζουν στο επίπεδό σου. Μετά από κάθε σωστή απάντηση συνεχίζει αυτόματα."
+    el: "Σύντομα μέρη που ταιριάζουν στο επίπεδό σου. Μετά από κάθε σωστή απάντηση συνεχίζει αυτόματα.",
+    fi: "Lyhyitä osioita, jotka sopivat tasoosi. Oikean vastauksen jälkeen kierros jatkuu automaattisesti."
   },
   "dailyRound.lengthLabel": {
     de: "Länge",
@@ -15167,7 +16058,8 @@ registerColocatedStatic({
     sv: "Längd",
     da: "Længde",
     no: "Lengde",
-    el: "Διάρκεια"
+    el: "Διάρκεια",
+    fi: "Pituus"
   },
   "dailyRound.lengthShort": {
     de: "Kurz",
@@ -15184,7 +16076,8 @@ registerColocatedStatic({
     sv: "Kort",
     da: "Kort",
     no: "Kort",
-    el: "Σύντομος"
+    el: "Σύντομος",
+    fi: "Lyhyt"
   },
   "dailyRound.lengthNormal": {
     de: "Normal",
@@ -15201,7 +16094,8 @@ registerColocatedStatic({
     sv: "Normal",
     da: "Normal",
     no: "Normal",
-    el: "Κανονικό"
+    el: "Κανονικό",
+    fi: "Tavallinen"
   },
   "dailyRound.lengthLong": {
     de: "Lang",
@@ -15218,7 +16112,8 @@ registerColocatedStatic({
     sv: "Lång",
     da: "Lang",
     no: "Lang",
-    el: "Μεγάλος"
+    el: "Μεγάλος",
+    fi: "Pitkä"
   },
   "dailyRound.startBtn": {
     de: "▶ Runde starten",
@@ -15235,7 +16130,8 @@ registerColocatedStatic({
     sv: "▶\u00a0Starta rundan",
     da: "▶ Start runde",
     no: "▶ Start runde",
-    el: "▶\u00a0Έναρξη γύρου"
+    el: "▶\u00a0Έναρξη γύρου",
+    fi: "▶\u00a0Aloita kierros"
   },
   "dailyRound.weekLabel": {
     de: "Deine Woche",
@@ -15252,7 +16148,8 @@ registerColocatedStatic({
     sv: "Din vecka",
     da: "Din uge",
     no: "Uken din",
-    el: "Η εβδομάδα σου"
+    el: "Η εβδομάδα σου",
+    fi: "Viikkosi"
   },
   "dailyRound.doneBtn": {
     de: "Fertig für heute",
@@ -15269,7 +16166,8 @@ registerColocatedStatic({
     sv: "Klar för i dag",
     da: "Færdig for i dag",
     no: "Ferdig for i dag",
-    el: "Τέλος για σήμερα"
+    el: "Τέλος για σήμερα",
+    fi: "Tältä päivältä valmis"
   },
   "dailyRound.againBtn": {
     de: "Noch eine Runde",
@@ -15286,7 +16184,8 @@ registerColocatedStatic({
     sv: "En runda till",
     da: "En runde til",
     no: "En runde til",
-    el: "Άλλος ένας γύρος"
+    el: "Άλλος ένας γύρος",
+    fi: "Vielä yksi kierros"
   },
   "space.weeklyGoalTitle": {
     de: "Wochenziel",
@@ -15303,7 +16202,8 @@ registerColocatedStatic({
     sv: "Veckomål",
     da: "Ugemål",
     no: "Ukemål",
-    el: "Εβδομαδιαίος στόχος"
+    el: "Εβδομαδιαίος στόχος",
+    fi: "Viikkotavoite"
   },
   "space.weeklyGoalSub": {
     de: "Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.",
@@ -15320,7 +16220,8 @@ registerColocatedStatic({
     sv: "Valfritt: hur många dagar i veckan vill du öva? Vilodagar är alltid okej.",
     da: "Valgfrit: hvor mange dage i ugen vil du øve? Hviledage er helt i orden.",
     no: "Valgfritt: hvor mange dager i uken vil du øve? Hviledager er helt i orden.",
-    el: "Προαιρετικά: πόσες μέρες την εβδομάδα θέλεις να εξασκείσαι; Οι μέρες ξεκούρασης είναι πάντα εντάξει."
+    el: "Προαιρετικά: πόσες μέρες την εβδομάδα θέλεις να εξασκείσαι; Οι μέρες ξεκούρασης είναι πάντα εντάξει.",
+    fi: "Vapaaehtoinen: kuinka monena päivänä viikossa haluat harjoitella? Lepopäivät ovat aina sallittuja."
   },
   "space.weeklyGoalGroupAria": {
     de: "Wochenziel in Tagen pro Woche",
@@ -15337,7 +16238,8 @@ registerColocatedStatic({
     sv: "Veckomål i dagar per vecka",
     da: "Ugemål i dage per uge",
     no: "Ukemål i dager per uke",
-    el: "Εβδομαδιαίος στόχος σε μέρες ανά εβδομάδα"
+    el: "Εβδομαδιαίος στόχος σε μέρες ανά εβδομάδα",
+    fi: "Viikkotavoite päivinä viikossa"
   },
   "settings.localReminderHeading": {
     de: "Übe-Erinnerung",
@@ -15354,7 +16256,8 @@ registerColocatedStatic({
     sv: "Övningspåminnelse",
     da: "Øvningspåmindelse",
     no: "Øvingspåminnelse",
-    el: "Υπενθύμιση εξάσκησης"
+    el: "Υπενθύμιση εξάσκησης",
+    fi: "Harjoitusmuistutus"
   },
   "settings.localReminderHint": {
     de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
@@ -15371,7 +16274,8 @@ registerColocatedStatic({
     sv: "En vänlig påminnelse direkt på din enhet. Helt lokalt, utan moln, och lätt att stänga av när som helst.",
     da: "En venlig påmindelse direkte på din enhed – 100 % lokal, uden sky og enkel at slå af når som helst.",
     no: "En vennlig påminnelse direkte på enheten din – 100 % lokal, uten sky og enkel å slå av når som helst.",
-    el: "Μια διακριτική υπενθύμιση απευθείας από τη συσκευή σου, 100 % τοπικά, χωρίς cloud, και κλείνει εύκολα όποτε θέλεις."
+    el: "Μια διακριτική υπενθύμιση απευθείας από τη συσκευή σου, 100 % τοπικά, χωρίς cloud, και κλείνει εύκολα όποτε θέλεις.",
+    fi: "Lempeä muistutus suoraan laitteellasi – 100\u00a0% paikallisesti, ilman pilveä ja milloin tahansa helposti pois kytkettävissä."
   },
   "settings.localReminderToggleAria": {
     de: "Lokale Übe-Erinnerung ein- oder ausschalten",
@@ -15388,7 +16292,8 @@ registerColocatedStatic({
     sv: "Slå på eller av lokal övningspåminnelse",
     da: "Slå lokal øvningspåmindelse af eller på",
     no: "Slå lokal øvingspåminnelse av eller på",
-    el: "Εναλλαγή τοπικής υπενθύμισης εξάσκησης"
+    el: "Εναλλαγή τοπικής υπενθύμισης εξάσκησης",
+    fi: "Paikallinen harjoitusmuistutus päälle tai pois"
   },
   "settings.localReminderDaysLabel": {
     de: "Wochentage",
@@ -15405,7 +16310,8 @@ registerColocatedStatic({
     sv: "Veckodagar",
     da: "Ugedage",
     no: "Ukedager",
-    el: "Μέρες της εβδομάδας"
+    el: "Μέρες της εβδομάδας",
+    fi: "Viikonpäivät"
   },
   "settings.localReminderTimeLabel": {
     de: "Uhrzeit",
@@ -15422,7 +16328,8 @@ registerColocatedStatic({
     sv: "Klockslag",
     da: "Tidspunkt",
     no: "Tidspunkt",
-    el: "Ώρα"
+    el: "Ώρα",
+    fi: "Kellonaika"
   },
   "settings.localReminderTimeHint": {
     de: "Am leichtesten wird es zur Gewohnheit, wenn du etwas Festes wählst, zum Beispiel nach dem Frühstück oder vor dem Instrument.",
@@ -15439,7 +16346,8 @@ registerColocatedStatic({
     sv: "Det blir lättast en vana om du kopplar det till något fast, till exempel efter frukosten eller innan du spelar ditt instrument.",
     da: "Det bliver lettest en vane hvis du knytter det til noget fast, for eksempel efter frokost eller før du spiller på instrumentet.",
     no: "Det blir lettest en vane hvis du knytter det til noe fast, for eksempel etter frokost eller før du spiller på instrumentet.",
-    el: "Γίνεται πιο εύκολα συνήθεια όταν τη συνδέεις με κάτι σταθερό, όπως μετά το πρωινό ή πριν παίξεις το όργανό σου."
+    el: "Γίνεται πιο εύκολα συνήθεια όταν τη συνδέεις με κάτι σταθερό, όπως μετά το πρωινό ή πριν παίξεις το όργανό σου.",
+    fi: "Tottumus syntyy helpoimmin, kun liität sen johonkin tuttuun, esimerkiksi aamiaisen jälkeen tai ennen soittamista."
   },
   "settings.localReminderRhythmHint": {
     de: "Hast du an dem Tag schon geübt, kommt keine Erinnerung. Öffnest du Lauscher länger nicht, werden sie seltener und hören nach sechs Wochen auf.",
@@ -15456,7 +16364,8 @@ registerColocatedStatic({
     sv: "Har du redan övat den dagen kommer ingen påminnelse. Om du inte öppnar Lauscher på ett tag kommer de mer sällan och upphör efter sex veckor.",
     da: "Hvis du allerede har øvet den dagen, kommer det ingen påmindelse. Åbner du ikke Lauscher på en stund, bliver de sjældnere og stopper efter seks uger.",
     no: "Hvis du allerede har øvd den dagen, kommer det ingen påminnelse. Åpner du ikke Lauscher på en stund, blir de sjeldnere og stopper etter seks uker.",
-    el: "Αν έχεις ήδη εξασκηθεί εκείνη τη μέρα, δεν έρχεται υπενθύμιση. Αν δεν ανοίξεις τον Lauscher για καιρό, οι υπενθυμίσεις αραιώνουν και σταματούν μετά από έξι εβδομάδες."
+    el: "Αν έχεις ήδη εξασκηθεί εκείνη τη μέρα, δεν έρχεται υπενθύμιση. Αν δεν ανοίξεις τον Lauscher για καιρό, οι υπενθυμίσεις αραιώνουν και σταματούν μετά από έξι εβδομάδες.",
+    fi: "Jos olet jo harjoitellut samana päivänä, muistutusta ei tule. Jos et avaa Lauscheria vähään aikaan, muistutukset harvenevat ja loppuvat kuuden viikon jälkeen."
   },
   "settings.localReminderHourDownAria": {
     de: "Stunde verringern",
@@ -15473,7 +16382,8 @@ registerColocatedStatic({
     sv: "Minska timmen",
     da: "Reducer time",
     no: "Reduser time",
-    el: "Μείωση ώρας"
+    el: "Μείωση ώρας",
+    fi: "Vähennä tuntia"
   },
   "settings.localReminderHourUpAria": {
     de: "Stunde erhöhen",
@@ -15490,7 +16400,8 @@ registerColocatedStatic({
     sv: "Öka timmen",
     da: "Øg time",
     no: "Øk time",
-    el: "Αύξηση ώρας"
+    el: "Αύξηση ώρας",
+    fi: "Lisää tuntia"
   },
   "settings.localReminderMinDownAria": {
     de: "Minuten verringern",
@@ -15507,7 +16418,8 @@ registerColocatedStatic({
     sv: "Minska minuterna",
     da: "Reducer minutter",
     no: "Reduser minutter",
-    el: "Μείωση λεπτών"
+    el: "Μείωση λεπτών",
+    fi: "Vähennä minuutteja"
   },
   "settings.localReminderMinUpAria": {
     de: "Minuten erhöhen",
@@ -15524,7 +16436,8 @@ registerColocatedStatic({
     sv: "Öka minuterna",
     da: "Øg minutter",
     no: "Øk minutter",
-    el: "Αύξηση λεπτών"
+    el: "Αύξηση λεπτών",
+    fi: "Lisää minuutteja"
   },
   "welcome.reminderTitle": {
     de: "Erinnerung an deine Tagesrunde?",
@@ -15541,7 +16454,8 @@ registerColocatedStatic({
     sv: "Påminnelse om dagens runda?",
     da: "Påmindelse om dagens runde?",
     no: "Påminnelse om dagens runde?",
-    el: "Υπενθύμιση για τον Γύρο της ημέρας;"
+    el: "Υπενθύμιση για τον Γύρο της ημέρας;",
+    fi: "Muistutus päivän kierroksesta?"
   },
   "welcome.reminderSub": {
     de: "Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.",
@@ -15558,7 +16472,8 @@ registerColocatedStatic({
     sv: "Om du vill kan Lauscher skicka en vänlig påminnelse på valda dagar. Helt lokalt på din enhet och lätt att stänga av när som helst.",
     da: "Hvis du vil, kan Lauscher sende en venlig påmindelse på dagene du ønsker – 100 % lokalt på din enhed og altid mulig at slå fra.",
     no: "Hvis du vil, kan Lauscher sende en vennlig påminnelse på dagene du ønsker – 100 % lokalt på enheten din og alltid mulig å slå av.",
-    el: "Αν θέλεις, ο Lauscher μπορεί να στέλνει μια διακριτική υπενθύμιση τις μέρες που διαλέγεις, 100 % τοπικά στη συσκευή σου, και κλείνει εύκολα όποτε θέλεις."
+    el: "Αν θέλεις, ο Lauscher μπορεί να στέλνει μια διακριτική υπενθύμιση τις μέρες που διαλέγεις, 100 % τοπικά στη συσκευή σου, και κλείνει εύκολα όποτε θέλεις.",
+    fi: "Halutessasi Lauscher muistuttaa lempeästi valitseminasi päivinä – 100\u00a0% paikallisesti laitteellasi ja milloin tahansa helposti pois kytkettävissä."
   },
   "welcome.reminderOptNo": {
     de: "Lieber ohne",
@@ -15575,7 +16490,8 @@ registerColocatedStatic({
     sv: "Nej tack",
     da: "Helst uden",
     no: "Helst uten",
-    el: "Όχι, ευχαριστώ"
+    el: "Όχι, ευχαριστώ",
+    fi: "Ei kiitos"
   },
   "welcome.reminderOptYes": {
     de: "Ja, erinnern",
@@ -15592,7 +16508,8 @@ registerColocatedStatic({
     sv: "Ja, påminn mig",
     da: "Ja, min mig på det",
     no: "Ja, minn meg på det",
-    el: "Ναι, θύμισέ μου"
+    el: "Ναι, θύμισέ μου",
+    fi: "Kyllä, muistuta"
   },
   "welcome.statsTitle": {
     de: "Deine Übungsstatistik",
@@ -15609,7 +16526,8 @@ registerColocatedStatic({
     sv: "Din övningsstatistik",
     da: "Din øvestatistik",
     no: "Din øvingsstatistikk",
-    el: "Τα στατιστικά εξάσκησής σου"
+    el: "Τα στατιστικά εξάσκησής σου",
+    fi: "Harjoitustilastosi"
   },
   "welcome.statsSub": {
     de: "Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.",
@@ -15626,7 +16544,8 @@ registerColocatedStatic({
     sv: "Vill du se vilka dagar och hur länge du har övat? Då kan Lauscher spara din övningsstatistik på den här enheten.",
     da: "Vil du se hvilke dage og hvor længe du har øvet? Lauscher kan gemme din øvestatistik på denne enhed.",
     no: "Vil du se hvilke dager og hvor lenge du har øvd? Lauscher kan lagre øvingsstatistikken din på denne enheten.",
-    el: "Θέλεις να βλέπεις ποιες μέρες και πόση ώρα εξασκήθηκες; Για αυτό ο Lauscher μπορεί να αποθηκεύει τα στατιστικά εξάσκησής σου σε αυτή τη συσκευή."
+    el: "Θέλεις να βλέπεις ποιες μέρες και πόση ώρα εξασκήθηκες; Για αυτό ο Lauscher μπορεί να αποθηκεύει τα στατιστικά εξάσκησής σου σε αυτή τη συσκευή.",
+    fi: "Haluaisitko nähdä, minä päivinä ja kuinka kauan olet harjoitellut? Lauscher voi tallentaa sitä varten harjoitustilastosi tälle laitteelle."
   },
   "welcome.statsOptOff": {
     de: "Ohne Statistik",
@@ -15643,7 +16562,8 @@ registerColocatedStatic({
     sv: "Utan statistik",
     da: "Uden statistik",
     no: "Uten statistikk",
-    el: "Χωρίς στατιστικά"
+    el: "Χωρίς στατιστικά",
+    fi: "Ilman tilastoja"
   },
   "welcome.statsOptOn": {
     de: "Mit Statistik",
@@ -15660,7 +16580,8 @@ registerColocatedStatic({
     sv: "Med statistik",
     da: "Med statistik",
     no: "Med statistikk",
-    el: "Με στατιστικά"
+    el: "Με στατιστικά",
+    fi: "Tilastojen kanssa"
   },
   "welcome.statsNote": {
     de: "Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.",
@@ -15677,7 +16598,8 @@ registerColocatedStatic({
     sv: "Dina framsteg sparas även utan den här statistiken. Du kan ändra ditt beslut i inställningarna när som helst.",
     da: "Dine fremskridt gemmes også uden statistik. Du kan altid ændre dit valg i indstillingerne.",
     no: "Læringsfremgangen din beholdes også uten denne statistikken. Du kan endre valget når som helst i innstillingene.",
-    el: "Η πρόοδός σου διατηρείται και χωρίς αυτά τα στατιστικά. Μπορείς να αλλάξεις την απόφασή σου όποτε θέλεις στις ρυθμίσεις."
+    el: "Η πρόοδός σου διατηρείται και χωρίς αυτά τα στατιστικά. Μπορείς να αλλάξεις την απόφασή σου όποτε θέλεις στις ρυθμίσεις.",
+    fi: "Edistymisesi säilyy myös ilman näitä tilastoja. Voit muuttaa päätöstäsi asetuksissa milloin tahansa."
   },
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
@@ -15694,7 +16616,8 @@ registerColocatedStatic({
     sv: "Övningsstatistik: du bestämmer",
     da: "Øvestatistik: du bestemmer",
     no: "Øvingsstatistikk: du bestemmer",
-    el: "Στατιστικά εξάσκησης: εσύ αποφασίζεις"
+    el: "Στατιστικά εξάσκησης: εσύ αποφασίζεις",
+    fi: "Harjoitustilastot: sinä päätät"
   },
   "home.statsNoticeText": {
     de: "Lauscher speichert Übungstage und Übezeit nur noch, wenn du das möchtest. Zurzeit ist die Übungsstatistik ausgeschaltet. Dein Lernfortschritt bleibt in jedem Fall erhalten, und du kannst deine Wahl jederzeit in den Einstellungen ändern.",
@@ -15711,7 +16634,8 @@ registerColocatedStatic({
     sv: "Lauscher sparar nu övningsdagar och övningstid bara om du vill det. Övningsstatistiken är just nu avstängd. Dina framsteg sparas oavsett, och du kan ändra ditt val i inställningarna när som helst.",
     da: "Lauscher gemmer kun øvedage og øvetid, hvis du ønsker det. Øvestatistik er slået fra indtil videre. Dine fremskridt gemmes under alle omstændigheder. Du kan altid ændre dit valg i indstillingerne.",
     no: "Lauscher lagrer nå øvingsdager og øvingstid bare hvis du ønsker det. Foreløpig er øvingsstatistikken slått av. Læringsfremgangen din beholdes uansett, og du kan når som helst endre valget ditt i innstillingene.",
-    el: "Ο Lauscher αποθηκεύει πλέον μέρες και χρόνο εξάσκησης μόνο αν το θέλεις. Αυτή τη στιγμή τα στατιστικά εξάσκησης είναι κλειστά. Η πρόοδός σου διατηρείται έτσι κι αλλιώς και μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις στις ρυθμίσεις."
+    el: "Ο Lauscher αποθηκεύει πλέον μέρες και χρόνο εξάσκησης μόνο αν το θέλεις. Αυτή τη στιγμή τα στατιστικά εξάσκησης είναι κλειστά. Η πρόοδός σου διατηρείται έτσι κι αλλιώς και μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις στις ρυθμίσεις.",
+    fi: "Lauscher tallentaa harjoituspäivät ja harjoitusajan nyt vain, jos itse haluat. Harjoitustilastot ovat tällä hetkellä pois päältä. Edistymisesi säilyy joka tapauksessa, ja voit muuttaa valintaasi asetuksissa milloin tahansa."
   },
   "home.statsNoticeKept": {
     de: "Deine bisherige Statistik bleibt gespeichert, bis du sie in den Einstellungen löschst.",
@@ -15728,7 +16652,8 @@ registerColocatedStatic({
     sv: "Din tidigare statistik finns kvar tills du raderar den i inställningarna.",
     da: "Din tidligere statistik forbliver gemt til du sletter den i indstillingerne.",
     no: "Den tidligere statistikken din forblir lagret til du sletter den i innstillingene.",
-    el: "Τα παλιότερα στατιστικά σου μένουν αποθηκευμένα, μέχρι να τα διαγράψεις στις ρυθμίσεις."
+    el: "Τα παλιότερα στατιστικά σου μένουν αποθηκευμένα, μέχρι να τα διαγράψεις στις ρυθμίσεις.",
+    fi: "Aiemmat tilastosi pysyvät tallessa, kunnes poistat ne asetuksissa."
   },
   "home.statsNoticeOff": {
     de: "Ausgeschaltet lassen",
@@ -15745,7 +16670,8 @@ registerColocatedStatic({
     sv: "Låt den vara av",
     da: "Lad være slået fra",
     no: "La være avslått",
-    el: "Να μείνουν κλειστά"
+    el: "Να μείνουν κλειστά",
+    fi: "Pidä pois päältä"
   },
   "home.statsNoticeOn": {
     de: "Einschalten",
@@ -15762,7 +16688,8 @@ registerColocatedStatic({
     sv: "Slå på",
     da: "Slå på",
     no: "Slå på",
-    el: "Ενεργοποίηση"
+    el: "Ενεργοποίηση",
+    fi: "Kytke päälle"
   },
   "space.statsOffTitle": {
     de: "Übungsstatistik ist ausgeschaltet",
@@ -15779,7 +16706,8 @@ registerColocatedStatic({
     sv: "Övningsstatistiken är avstängd",
     da: "Øvestatistik er slået fra",
     no: "Øvingsstatistikk er slått av",
-    el: "Τα στατιστικά εξάσκησης είναι κλειστά"
+    el: "Τα στατιστικά εξάσκησης είναι κλειστά",
+    fi: "Harjoitustilastot ovat pois päältä"
   },
   "space.statsOffSub": {
     de: "Dein Lernfortschritt wird trotzdem gespeichert. Ändern kannst du das in den Einstellungen.",
@@ -15796,7 +16724,8 @@ registerColocatedStatic({
     sv: "Dina framsteg sparas ändå. Du kan ändra det i inställningarna.",
     da: "Dine fremskridt gemmes stadig. Du kan ændre dit valg i indstillingerne.",
     no: "Læringsfremgangen din lagres likevel. Du kan endre dette i innstillingene.",
-    el: "Η πρόοδός σου συνεχίζει να αποθηκεύεται. Μπορείς να το αλλάξεις στις ρυθμίσεις."
+    el: "Η πρόοδός σου συνεχίζει να αποθηκεύεται. Μπορείς να το αλλάξεις στις ρυθμίσεις.",
+    fi: "Edistymisesi tallennetaan silti. Voit muuttaa tätä asetuksissa."
   },
   "settings.practiceStats": {
     de: "Übungsstatistik speichern",
@@ -15813,7 +16742,8 @@ registerColocatedStatic({
     sv: "Spara övningsstatistik",
     da: "Gem øvestatistik",
     no: "Lagre øvingsstatistikk",
-    el: "Αποθήκευση στατιστικών εξάσκησης"
+    el: "Αποθήκευση στατιστικών εξάσκησης",
+    fi: "Tallenna harjoitustilastot"
   },
   "settings.practiceStatsDelete": {
     de: "Bisherige Statistik löschen",
@@ -15830,7 +16760,8 @@ registerColocatedStatic({
     sv: "Radera sparad statistik",
     da: "Slet gemt statistik",
     no: "Slett lagret statistikk",
-    el: "Διαγραφή παλιότερων στατιστικών"
+    el: "Διαγραφή παλιότερων στατιστικών",
+    fi: "Poista tallennetut tilastot"
   },
   "settings.practiceStatsDeleteSub": {
     de: "Lernfortschritt, Prüfungen und Meilensteine bleiben erhalten.",
@@ -15847,7 +16778,8 @@ registerColocatedStatic({
     sv: "Framsteg, prov och milstolpar finns kvar.",
     da: "Læringsfremgang, prøver og milepæle beholdes.",
     no: "Læringsfremgang, prøver og milepæler beholdes.",
-    el: "Η πρόοδος, οι εξετάσεις και τα ορόσημα διατηρούνται."
+    el: "Η πρόοδος, οι εξετάσεις και τα ορόσημα διατηρούνται.",
+    fi: "Edistyminen, kokeet ja saavutukset säilyvät."
   },
   "profileImport.statsLabel": {
     de: "Übungsstatistik mit laden",
@@ -15864,7 +16796,8 @@ registerColocatedStatic({
     sv: "Läs även in övningsstatistiken",
     da: "Last også ind øvestatistik",
     no: "Last også inn øvingsstatistikk",
-    el: "Φόρτωση και των στατιστικών εξάσκησης"
+    el: "Φόρτωση και των στατιστικών εξάσκησης",
+    fi: "Lataa myös harjoitustilastot"
   },
   "profileImport.statsHint": {
     de: "Die Sicherung enthält Übungstage und Übezeiten. Mit dem Schalter lädst du sie mit. Neue Übungstage speichert Lauscher trotzdem erst, wenn du die Statistik in den Einstellungen einschaltest.",
@@ -15881,6 +16814,7 @@ registerColocatedStatic({
     sv: "Säkerhetskopian innehåller övningsdagar och övningstider. Med reglaget läses de också in. Lauscher sparar nya övningsdagar först när du slår på statistiken i inställningarna.",
     da: "Sikkerhedskopien indeholder øvedage og øvningstider. Med kontakten laster du dem ind samtidig. Lauscher gemmer alligevel nye øvedage først når du slår på statistikken i indstillingerne.",
     no: "Sikkerhetskopien inneholder øvingsdager og øvingstider. Med bryteren laster du dem inn samtidig. Lauscher lagrer likevel nye øvingsdager først når du slår på statistikken i innstillingene.",
-    el: "Το αντίγραφο περιέχει μέρες και χρόνους εξάσκησης. Με τον διακόπτη φορτώνονται κι αυτά. Νέες μέρες εξάσκησης αποθηκεύονται μόνο αφού ενεργοποιήσεις τα στατιστικά στις ρυθμίσεις."
+    el: "Το αντίγραφο περιέχει μέρες και χρόνους εξάσκησης. Με τον διακόπτη φορτώνονται κι αυτά. Νέες μέρες εξάσκησης αποθηκεύονται μόνο αφού ενεργοποιήσεις τα στατιστικά στις ρυθμίσεις.",
+    fi: "Varmuuskopiossa on harjoituspäiviä ja harjoitusaikoja. Tällä kytkimellä myös ne ladataan. Uusia harjoituspäiviä Lauscher tallentaa silti vasta, kun kytket tilastot päälle asetuksissa."
   }
 });

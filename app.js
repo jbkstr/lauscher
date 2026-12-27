@@ -119,7 +119,8 @@ function showPendingPwaUpdatedNotice() {
           ur: "ورژن {ver} پر اپ ڈیٹ ہو گیا۔",
           ar: "تم التحديث إلى الإصدار {ver}.",
           sv: "Uppdaterad till version {ver}.",
-          el: "Έγινε ενημέρωση στην έκδοση {ver}."
+          el: "Έγινε ενημέρωση στην έκδοση {ver}.",
+          fi: "Päivitetty versioon {ver}."
         })
       : tr("Neue Version geladen.", "Updated to the latest version.", {
           fr: "Nouvelle version chargée.",
@@ -134,7 +135,8 @@ function showPendingPwaUpdatedNotice() {
           ur: "نیا ورژن لوڈ ہو گیا۔",
           ar: "تم تحميل الإصدار الجديد.",
           sv: "Ny version laddad.",
-          el: "Φορτώθηκε η νέα έκδοση."
+          el: "Φορτώθηκε η νέα έκδοση.",
+          fi: "Uusi versio ladattu."
         });
     showAppToast(msg, "success", 3600);
   }, 700);

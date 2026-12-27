@@ -20,7 +20,8 @@ registerArticle({
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
     "ar": "المغناطيسية الموسيقية: النغمة الحساسة والترايتون",
     sv: "Magnetism i örat: ledton & tritonus",
-    el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο"
+    el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο",
+    fi: "Musiikin vetovoima: johtosävel ja tritonus"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
     "ar": "كيف يجعل نصفا نغمة دماغك يتوق بشدة إلى الحلّ",
     sv: "Så får två halvtoner hjärnan att längta efter upplösning",
-    el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση"
+    el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση",
+    fi: "Miten kaksi puolisävelaskelta saa aivosi kaipaamaan purkausta"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "تناؤ اور حل",
     "ar": "التوتر والانفراج",
     sv: "Spänning & upplösning",
-    el: "Ένταση και λύση"
+    el: "Ένταση και λύση",
+    fi: "Jännite ja purkaus"
   }),
   render: articleBody(html({
     de: `
@@ -534,6 +537,38 @@ registerArticle({
           <h4>Άκου και τις δύο νότες-οδηγούς να κλείνουν προς τα μέσα:</h4>
           <p>Πρώτα ηχούν μαζί φα και σι με έντονη τριβή και μετά κλείνουν στο μι και στο ντο (καθαρή λύση):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Άκου το τρίτονο που κλείνει (φα+σι → μι+ντο)</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonian painovoima</span>
+        <h2>Miksi musiikki vetää meitä kotiin kuin painovoima?</h2>
+        <p class="article-lead">
+          Kun kuuntelemme tonaalista musiikkia, emme kuule säveliä irrallisina pisteinä – tunnemme niiden välillä magneettisia voimia. Suurimman työn tekee kaksi pientä puolisävelaskeleen mekanismia.
+        </p>
+
+        <h3>1. Johtosävel (7 → 1)</h3>
+        <p>
+          Duuriasteikossa 7. asteen (C-duurissa <strong>H</strong>) ja ylemmän toonikan (<strong>C</strong>) väli on vain yksi puolisävelaskel. Soita asteikkoa C:stä ylös H:hon ja pysähdy siihen, niin korvasi suorastaan vaatii viimeistä säveltä:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Asteikko pysähtyy H:hon (purkautumatta!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Kuuntele purkaus H → C</button>
+        </div>
+
+        <h3>2. Tritonuksen purkaus (V7 → I)</h3>
+        <p>
+          Lisää dominanttisointuun (G-duuri) pieni septimi (<strong>F</strong>), niin saat soinnun <strong>G7</strong>. Siinä kaksi säveltä hankaa <strong>tritonuksen</strong> päässä toisistaan:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>H</strong> (7. aste) haluaa nousta puolisävelaskeleen <strong>C</strong>:hen.</li>
+          <li><strong>F</strong> (4. aste) haluaa sulaa puolisävelaskeleen alas <strong>E</strong>:hen.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Kuuntele, miten molemmat johtavat sävelet painuvat sisäänpäin:</h4>
+          <p>Ensin F ja H soivat yhdessä terävässä jännitteessä, sitten ne puristuvat sisäänpäin E:ksi ja C:ksi (pelkkä vapautus):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Kuuntele tritonuksen purkaus (F+H → E+C)</button>
         </div>
       </div>
     `

@@ -265,4 +265,26 @@ registerCircle({
       "VI": "Επιδεσπόζ.",
       "VII": "Υποτονική"
     }
+  },
+  fi: {
+    "major": {
+      "I": "Toonika",
+      "ii": "II aste",
+      "iii": "III aste",
+      "IV": "Subdominantti",
+      "V": "Dominantti",
+      "V7": "Dom. 7",
+      "vi": "Rinnakkaismolli",
+      "vii°": "Väh. johtosävel"
+    },
+    "minor": {
+      "i": "Mollitoonika",
+      "ii°": "Vähennetty",
+      "III": "Rinnakkaisduuri",
+      "iv": "Mollisubdom.",
+      "v": "Luonn. dom.",
+      "V7": "Harm. dom. 7",
+      "VI": "VI aste",
+      "VII": "VII aste"
+    }
   }}, "circleRoles");
