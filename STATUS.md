@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Codex · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Claude 2 · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -20,8 +20,11 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
+- **Grauer Bildschirm bei Rückkehr in die Android-App** (Claude 2, Zweig `claude/project-thread-okasuw`): `WebViewWakeGuard` zeichnet die WebView nach der Rückkehr neu, Fensterhintergrund in App-Farbe statt Grau. Code und Tests fertig, es fehlen Pull Request und Gerätetest.
+
 ## Offen am Mac
 
+- [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.

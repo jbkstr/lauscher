@@ -3,7 +3,9 @@
 // Datums-/Wochenwechsel-Felder, Sitzungsschutz beim Antippen, Capacitor-Bridge & Java-Sync-Parität.
 "use strict";
 
+const { execFileSync } = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 module.exports = (t) => {
@@ -337,13 +339,65 @@ module.exports = (t) => {
     assert.ok(storeSrc.includes("isWithinSnapshotWeek("));
     assert.ok(syncSrc.includes("LauscherWidgetsPlugin.class"));
     assert.ok(syncSrc.includes("LauscherWidgetsPlugin.dispatchFromIntent("));
-    assert.ok(syncSrc.includes("LAUSCHER_TEXT_ZOOM_LOCK v2"));
+    assert.ok(syncSrc.includes("setTextZoom(100)"));
     assert.ok(syncSrc.includes('WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"'));
     assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v3"));
     assert.ok(syncSrc.includes('android:launchMode="singleTask"'));
     assert.ok(storeSrc.includes("parseDayKeyToUtcDay("));
     assert.ok(storeSrc.includes("getDayOffset("));
     assert.ok(storeSrc.includes("getTodayIndexInWeek("));
+  });
+
+  t.test("App-Rückkehr: MainActivity zeichnet die WebView neu, bestehende Projekte bekommen die neue Vorlage", { tier: "fast" }, () => {
+    const root = path.resolve(__dirname, "..", "..");
+    const syncSrc = fs.readFileSync(path.join(root, "scripts", "sync-android.sh"), "utf8");
+    const template = syncSrc.match(/cat > "\$MAIN_ACTIVITY" <<'EOF'\n([\s\S]*?)\nEOF\n/)[1];
+    const checked = syncSrc.match(/! grep -q "(LAUSCHER_MAIN_ACTIVITY v\d+)" "\$MAIN_ACTIVITY"/)[1];
+    // Ohne den geprüften Marker in der Vorlage würde jeder Sync die Datei neu schreiben
+    assert.ok(template.includes(`${checked}:`), `Vorlage ohne Marker ${checked}`);
+    assert.match(template, /void onResume\(\) \{[^}]*super\.onResume\(\);[^}]*wakeGuard\.onResume\(\);/);
+    assert.match(template, /void onPause\(\) \{[^}]*wakeGuard\.onPause\(\);/);
+    assert.ok(syncSrc.includes('cp "$WAKE_GUARD_SRC" "$ANDROID_JAVA_DIR/WebViewWakeGuard.java"'));
+    assert.ok(fs.existsSync(path.join(root, "scripts", "android", "WebViewWakeGuard.java")));
+  });
+
+  t.test("App-Rückkehr: Fensterhintergrund folgt der Waldlichtung statt dem AppCompat-Grau", { tier: "fast" }, () => {
+    const root = path.resolve(__dirname, "..", "..");
+    const cssBases = [...fs.readFileSync(path.join(root, "css", "tokens-themes.css"), "utf8")
+      .matchAll(/([^{}]*)\{[^{}]*?--bg-base:\s*(#[0-9A-Fa-f]{6})/g)];
+    const windowColor = (dir) => fs.readFileSync(path.join(root, "scripts", "android", "res", dir, "app_window_colors.xml"), "utf8")
+      .match(/name="lauscher_window_background">(#[0-9A-F]{6})</)[1];
+    const darkDefault = cssBases.find(([, selector]) => selector.includes('data-appearance="dark"'));
+    assert.strictEqual(windowColor("values"), cssBases[0][2]);
+    assert.strictEqual(windowColor("values-night"), darkDefault[2]);
+
+    // „--“ im Kommentar ist in XML verboten und lässt den Android-Build scheitern
+    const resDir = path.join(root, "scripts", "android", "res");
+    for (const rel of fs.readdirSync(resDir, { recursive: true }).filter(f => f.endsWith(".xml"))) {
+      for (const [, comment] of fs.readFileSync(path.join(resDir, rel), "utf8").matchAll(/<!--([\s\S]*?)-->/g)) {
+        assert.ok(!comment.includes("--") && !comment.endsWith("-"), `${rel}: „--“ im XML-Kommentar`);
+      }
+    }
+
+    const syncSrc = fs.readFileSync(path.join(root, "scripts", "sync-android.sh"), "utf8");
+    const script = syncSrc.match(/python3 - "\$STYLES_XML" <<'PYEOF'\n([\s\S]*?)\nPYEOF\n/)[1];
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lauscher-styles-"));
+    try {
+      const file = path.join(dir, "styles.xml");
+      const style = (name, items) => `    <style name="${name}" parent="X">\n${items}    </style>\n`;
+      const noTitle = '        <item name="windowNoTitle">true</item>\n';
+      const splash = '        <item name="android:background">@drawable/splash</item>\n';
+      const wanted = '        <item name="android:windowBackground">@color/lauscher_window_background</item>\n';
+      const old = '        <item name="android:windowBackground">@color/old</item>\n';
+      const wrap = (items) => `<resources>\n${style("AppTheme", noTitle)}${style("AppTheme.NoActionBar", items)}${style("AppTheme.NoActionBarLaunch", splash)}</resources>\n`;
+      for (const before of [noTitle, old + noTitle, noTitle + wanted]) {
+        fs.writeFileSync(file, wrap(before));
+        execFileSync("python3", ["-", file], { input: script });
+        assert.strictEqual(fs.readFileSync(file, "utf8"), wrap(noTitle + wanted));
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   t.test("Alle 5 Android-Widgets: Provider, Renderer, Layouts, Drawables, R.*-Referenzen, RTL & A11y", { tier: "fast" }, () => {
