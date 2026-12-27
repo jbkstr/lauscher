@@ -89,8 +89,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Stufe 3: Nach Gehör</h3>
       <ul class="article-steps-list">
-        <li><strong>Hören:</strong> Diesmal hörst du die Spielweise und suchst das passende Zeichen. Alle vier Antworten beginnen auf demselben Bund.</li>
-        <li><strong>Zwei Töne:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Hören:</strong> Alle Antworten beginnen auf demselben Bund. Hör genau hin und wähle das passende Zeichen.</li>
+        <li><strong>Aufwärts:</strong> Beim Hammer-on springt der zweite Ton ohne Anschlag hoch, beim Slide rutscht er Bund für Bund, beim Bending steigt er ohne Stufen.</li>
+        <li><strong>Abwärts:</strong> Hörst du ein zweites Zupfen? Dann sind es zwei Anschläge. Beim Pull-off springt der Ton direkt nach unten. Beim Slide hörst du kurz den Bund dazwischen.</li>
         <li><strong>Ein Ton:</strong> Bleibt er stehen, bebt er, oder steigt er um einen oder zwei Bünde?</li>
         <li><strong>Vergleichen:</strong> Nach einem Fehler spielst du mit <strong>Deine Wahl</strong> und <strong>Gesucht</strong> beide Klänge ab.</li>
       </ul>
@@ -137,8 +138,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Level 3: By ear</h3>
       <ul class="article-steps-list">
-        <li><strong>Listen:</strong> This time you hear the technique and look for the matching sign. All four answers start on the same fret.</li>
-        <li><strong>Two notes:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>Listen:</strong> All answers start on the same fret. Listen closely and choose the matching symbol.</li>
+        <li><strong>Going up:</strong> With a hammer-on the second note jumps up without a pluck, with a slide it moves fret by fret, and with a bend it rises without steps.</li>
+        <li><strong>Going down:</strong> Do you hear a second pluck? Then both notes are plucked. With a pull-off, the pitch drops straight down. With a slide, you briefly hear the fret in between.</li>
         <li><strong>One note:</strong> Does it stay, does it waver, or does it rise by one fret or two?</li>
         <li><strong>Compare:</strong> After a mistake, <strong>Your pick</strong> and <strong>Target</strong> play both sounds.</li>
       </ul>
@@ -185,8 +187,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Niveau 3 : à l’oreille</h3>
       <ul class="article-steps-list">
-        <li><strong>Écoute :</strong> Cette fois, tu entends la technique et tu cherches le signe qui convient. Les quatre réponses commencent sur la même case.</li>
-        <li><strong>Deux notes :</strong> Avec le hammer-on, la seconde note saute vers le haut sans attaque. Avec le slide, elle glisse case par case. Avec le bend, elle monte sans paliers.</li>
+        <li><strong>Écoute :</strong> Toutes les réponses partent de la même frette. Écoute bien et choisis le signe qui convient.</li>
+        <li><strong>En montant :</strong> Avec le hammer-on, la seconde note monte d’un coup sans nouvelle attaque. Avec le slide, elle glisse de frette en frette. Avec le bend, elle monte sans paliers.</li>
+        <li><strong>En descendant :</strong> Tu entends une seconde attaque ? Les deux notes sont alors pincées. Avec le pull-off, la note descend d’un coup. Avec le slide, tu entends brièvement la note de la frette intermédiaire.</li>
         <li><strong>Une note :</strong> Reste-t-elle stable, ondule-t-elle, ou monte-t-elle d’une ou de deux cases ?</li>
         <li><strong>Compare :</strong> Après une erreur, <strong>Ton choix</strong> et <strong>Recherché</strong> jouent les deux sons.</li>
       </ul>
@@ -233,8 +236,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Nivel 3: de oído</h3>
       <ul class="article-steps-list">
-        <li><strong>Escucha:</strong> Esta vez oyes la técnica y buscas el signo que encaja. Las cuatro respuestas empiezan en el mismo traste.</li>
-        <li><strong>Dos notas:</strong> En el hammer-on, la segunda nota salta hacia arriba sin pulsación. En el slide se desliza traste a traste. En el bend sube sin escalones.</li>
+        <li><strong>Escucha:</strong> Todas las opciones empiezan en el mismo traste. Escucha con atención y elige el signo que encaja.</li>
+        <li><strong>Al subir:</strong> En el hammer-on, la segunda nota sube de golpe sin otra pulsación. En el slide se desliza traste a traste. En el bend sube sin escalones.</li>
+        <li><strong>Al bajar:</strong> ¿Oyes una segunda pulsación? Entonces se pulsan las dos notas. En el pull-off, la nota baja de golpe. En el slide oyes un instante la nota del traste intermedio.</li>
         <li><strong>Una nota:</strong> ¿Se mantiene, ondula o sube uno o dos trastes?</li>
         <li><strong>Compara:</strong> Después de un error, <strong>Tu elección</strong> y <strong>Buscada</strong> reproducen los dos sonidos.</li>
       </ul>
@@ -281,8 +285,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Livello 3: a orecchio</h3>
       <ul class="article-steps-list">
-        <li><strong>Ascolta:</strong> Questa volta senti la tecnica e cerchi il segno giusto. Tutte e quattro le risposte iniziano sullo stesso tasto.</li>
-        <li><strong>Due note:</strong> Con l’hammer-on la seconda nota salta in su senza essere pizzicata. Con lo slide scivola tasto dopo tasto. Con il bend sale senza gradini.</li>
+        <li><strong>Ascolta:</strong> Tutte le risposte partono dallo stesso tasto. Ascolta bene e scegli il segno giusto.</li>
+        <li><strong>In salita:</strong> Con l’hammer-on la seconda nota sale di colpo senza un nuovo pizzico. Con lo slide scivola tasto dopo tasto. Con il bend sale senza gradini.</li>
+        <li><strong>In discesa:</strong> Senti un secondo pizzico? Allora entrambe le note sono pizzicate. Con il pull-off la nota scende di colpo. Con lo slide senti per un attimo la nota del tasto intermedio.</li>
         <li><strong>Una nota:</strong> Resta ferma, oscilla o sale di uno o due tasti?</li>
         <li><strong>Confronta:</strong> Dopo un errore, <strong>La tua scelta</strong> e <strong>Cercato</strong> riproducono i due suoni.</li>
       </ul>
@@ -329,8 +334,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Niveau 3: Op gehoor</h3>
       <ul class="article-steps-list">
-        <li><strong>Luisteren:</strong> Deze keer hoor je de speelwijze en zoek je het bijpassende teken. Alle vier de antwoorden beginnen op dezelfde fret.</li>
-        <li><strong>Twee tonen:</strong> Bij een hammer-on springt de tweede toon zonder aanslag omhoog, bij een slide glijdt hij fret voor fret, en bij een bend stijgt hij traploos.</li>
+        <li><strong>Luisteren:</strong> Alle antwoorden beginnen op dezelfde fret. Luister goed en kies het bijpassende teken.</li>
+        <li><strong>Omhoog:</strong> Bij een hammer-on springt de tweede toon zonder aanslag omhoog, bij een slide glijdt hij fret voor fret en bij een bend stijgt hij traploos.</li>
+        <li><strong>Omlaag:</strong> Hoor je een tweede aanslag? Dan zijn beide tonen aangeslagen. Bij een pull-off springt de toon meteen omlaag. Bij een slide hoor je even de toon van de fret ertussen.</li>
         <li><strong>Eén toon:</strong> Blijft hij stabiel, trilt hij, of stijgt hij één of twee frets?</li>
         <li><strong>Vergelijken:</strong> Na een fout speel je met <strong>Jouw keuze</strong> en <strong>Gezocht</strong> beide klanken af.</li>
       </ul>
@@ -377,8 +383,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Nivå 3: Etter gehør</h3>
       <ul class="article-steps-list">
-        <li><strong>Lytte:</strong> Denne gangen hører du spillemåten og leter etter riktig tegn. Alle fire svar begynner på samme bånd.</li>
-        <li><strong>To toner:</strong> Ved hammer-on hopper den andre tonen opp uten anslag, ved slide glir den bånd for bånd, ved bend stiger den uten trinn.</li>
+        <li><strong>Lytt:</strong> Alle svar begynner på samme bånd. Lytt nøye og velg tegnet som passer.</li>
+        <li><strong>Oppover:</strong> Ved hammer-on hopper den andre tonen opp uten nytt anslag, ved slide glir den bånd for bånd, og ved bend stiger den trinnløst.</li>
+        <li><strong>Nedover:</strong> Hører du et nytt anslag? Da er begge tonene slått an. Ved pull-off hopper tonen rett ned. Ved slide hører du kort tonen på båndet imellom.</li>
         <li><strong>Én tone:</strong> Blir den stående, dirrer den, eller stiger den med ett eller to bånd?</li>
         <li><strong>Sammenligne:</strong> Etter en feil spiller du av begge lydene med <strong>Ditt valg</strong> og <strong>Fasit</strong>.</li>
       </ul>
@@ -425,8 +432,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Poziom 3: ze słuchu</h3>
       <ul class="article-steps-list">
-        <li><strong>Słuchaj:</strong> Tym razem słyszysz technikę i szukasz pasującego znaku. Wszystkie cztery odpowiedzi zaczynają się na tym samym progu.</li>
-        <li><strong>Dwa dźwięki:</strong> Przy hammer-on drugi dźwięk przeskakuje w górę bez uderzenia. Przy slide ślizga się próg po progu. Przy bendzie podnosi się płynnie, bez stopni.</li>
+        <li><strong>Słuchaj:</strong> Wszystkie odpowiedzi zaczynają się na tym samym progu. Posłuchaj uważnie i wybierz pasujący znak.</li>
+        <li><strong>W górę:</strong> Przy hammer-on drugi dźwięk przeskakuje w górę bez ponownego szarpnięcia struny. Przy slide przesuwa się próg po progu, a przy bendzie wznosi się płynnie.</li>
+        <li><strong>W dół:</strong> Słyszysz drugie szarpnięcie? W takim razie struna została szarpnięta dwa razy. Przy pull-off dźwięk od razu przeskakuje w dół. Przy slide przez chwilę słychać dźwięk z pośredniego progu.</li>
         <li><strong>Jeden dźwięk:</strong> Stoi w miejscu, faluje, czy podnosi się o jeden albo dwa progi?</li>
         <li><strong>Porównaj:</strong> Po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba brzmienia.</li>
       </ul>
@@ -473,8 +481,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Seviye 3: Kulaktan</h3>
       <ul class="article-steps-list">
-        <li><strong>Dinle:</strong> Bu kez tekniği duyar ve uyan işareti ararsın. Dört cevap da aynı perdede başlar.</li>
-        <li><strong>İki ses:</strong> Hammer-on’da ikinci ses yeni bir vuruş olmadan yukarı sıçrar. Slide’da perde perde kayar. Bend’de basamaksız yükselir.</li>
+        <li><strong>Dinle:</strong> Tüm seçenekler aynı perdede başlar. Dikkatle dinle ve uygun işareti seç.</li>
+        <li><strong>Çıkarken:</strong> Hammer-on’da ikinci ses yeni bir vuruş olmadan yukarı sıçrar. Slide’da perde perde kayar. Bend’de kesintisiz yükselir.</li>
+        <li><strong>İnerken:</strong> İkinci bir vuruş duyuyor musun? O zaman iki ses için de tele ayrı ayrı vuruluyor. Pull-off’ta ses doğrudan aşağı sıçrar. Slide’da aradaki perdenin sesini kısa süre duyarsın.</li>
         <li><strong>Tek ses:</strong> Sabit mi kalıyor, dalgalanıyor mu, yoksa bir ya da iki perde yükseliyor mu?</li>
         <li><strong>Karşılaştır:</strong> Bir hatadan sonra <strong>Seçimin</strong> ve <strong>Aranan</strong> iki sesi de çalar.</li>
       </ul>
@@ -521,8 +530,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Рівень 3: на слух</h3>
       <ul class="article-steps-list">
-        <li><strong>Слухай:</strong> Цього разу ти чуєш техніку й шукаєш відповідний знак. Усі чотири відповіді починаються на тому самому ладу.</li>
-        <li><strong>Два звуки:</strong> У hammer-on другий звук стрибає вгору без щипка. У slide він ковзає лад за ладом. У бенді підвищується плавно, без сходинок.</li>
+        <li><strong>Слухай:</strong> Усі варіанти починаються на тому самому ладу. Уважно послухай і вибери відповідний знак.</li>
+        <li><strong>Угору:</strong> Під час hammer-on другий звук стрибає вгору без нового щипка. Під час слайду він ковзає лад за ладом, а під час бенду підвищується плавно, без сходинок.</li>
+        <li><strong>Униз:</strong> Чуєш другий щипок? Отже, струну защипнули двічі. Під час pull-off звук одразу стрибає вниз. Під час слайду на мить чути звук проміжного ладу.</li>
         <li><strong>Один звук:</strong> Він стоїть на місці, коливається чи підвищується на один або два лади?</li>
         <li><strong>Порівнюй:</strong> Після помилки <strong>Твій вибір</strong> і <strong>Шукаємо</strong> відтворюють обидва звучання.</li>
       </ul>
@@ -569,8 +579,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>لیول 3: سُن کر</h3>
       <ul class="article-steps-list">
-        <li><strong>سنیں:</strong> اس بار آپ تکنیک سنتے ہیں اور درست علامت ڈھونڈتے ہیں۔ چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔</li>
-        <li><strong>دو سُر:</strong> Hammer-on میں دوسرا سُر بغیر چھیڑے اوپر چھلانگ لگاتا ہے، slide میں فریٹ بہ فریٹ پھسلتا ہے، اور bend میں بغیر سیڑھیوں کے ہموار اوپر جاتا ہے۔</li>
+        <li><strong>سنیں:</strong> سبھی جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔ غور سے سنیں اور درست علامت چنیں۔</li>
+        <li><strong>اوپر جاتے وقت:</strong> Hammer-on میں تار دوبارہ چھیڑے بغیر دوسرا سُر یک دم اوپر جاتا ہے۔ Slide میں سُر ایک ایک فریٹ سے گزرتا ہے اور bend میں ہموار انداز میں بلند ہوتا ہے۔</li>
+        <li><strong>نیچے آتے وقت:</strong> کیا تار دوبارہ چھیڑنے کی آواز آئی؟ تو دونوں سُر الگ الگ چھیڑے گئے ہیں۔ Pull-off میں سُر یک دم نیچے آتا ہے۔ Slide میں بیچ کے فریٹ کا سُر ایک لمحے کے لیے سنائی دیتا ہے۔</li>
         <li><strong>ایک سُر:</strong> کیا وہ ٹھہرا رہتا ہے، لہراتا ہے، یا ایک یا دو فریٹ اونچا ہوتا ہے؟</li>
         <li><strong>موازنہ کریں:</strong> غلطی کے بعد <strong>آپ کا انتخاب</strong> اور <strong>مطلوبہ</strong> دونوں آوازیں بجاتے ہیں۔</li>
       </ul>
@@ -617,8 +628,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>المستوى 3: بالسمع</h3>
       <ul class="article-steps-list">
-        <li><strong>استمع:</strong> هذه المرة تسمع التقنية وتبحث عن العلامة المناسبة. تبدأ الإجابات الأربع من الحاجز نفسه.</li>
-        <li><strong>نغمتان:</strong> في الـ hammer-on تقفز النغمة الثانية إلى الأعلى دون نقرة، وفي الـ slide تنزلق حاجزًا بعد حاجز، وفي الـ bend ترتفع بسلاسة دون درجات.</li>
+        <li><strong>استمع:</strong> تبدأ كل الإجابات من العتبة نفسها. استمع جيدًا واختر العلامة المناسبة.</li>
+        <li><strong>صعودًا:</strong> في تقنية hammer-on تقفز النغمة الثانية إلى الأعلى من دون نقرة جديدة. وفي تقنية slide تنزلق من عتبة إلى أخرى، أما في تقنية bend فترتفع بسلاسة من دون درجات.</li>
+        <li><strong>هبوطًا:</strong> هل تسمع نقرة ثانية؟ إذن نُقرت كل نغمة على حدة. في تقنية pull-off تهبط النغمة مباشرة، وفي تقنية slide تسمع للحظة نغمة العتبة الواقعة بينهما.</li>
         <li><strong>نغمة واحدة:</strong> هل تثبت أم تتموّج أم ترتفع بمقدار حاجز أو حاجزين؟</li>
         <li><strong>قارن:</strong> بعد الخطأ يشغّل الزران <strong>اختيارك</strong> و<strong>مطلوب</strong> الصوتين.</li>
       </ul>
@@ -665,8 +677,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Nivå 3: på gehör</h3>
       <ul class="article-steps-list">
-        <li><strong>Lyssna:</strong> Den här gången hör du spelsättet och söker tecknet som passar. Alla fyra svaren börjar på samma band.</li>
-        <li><strong>Två toner:</strong> Vid hammer-on hoppar den andra tonen upp utan anslag, vid slide glider den band för band, vid bending stiger den steglöst.</li>
+        <li><strong>Lyssna:</strong> Alla svar börjar på samma band. Lyssna noga och välj det tecken som passar.</li>
+        <li><strong>Uppåt:</strong> Vid hammer-on hoppar den andra tonen upp utan nytt anslag, vid slide glider den band för band och vid bending stiger den steglöst.</li>
+        <li><strong>Nedåt:</strong> Hör du ett andra anslag? Då slås båda tonerna an. Vid pull-off hoppar tonen direkt ner. Vid slide hör du tonen på bandet emellan en kort stund.</li>
         <li><strong>En ton:</strong> Ligger den still, darrar den eller stiger den ett eller två band?</li>
         <li><strong>Jämför:</strong> Efter ett fel spelar du upp båda klangerna med <strong>Ditt val</strong> och <strong>Rätt svar</strong>.</li>
       </ul>
@@ -713,8 +726,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
 
       <h3>Επίπεδο 3: Με το αυτί</h3>
       <ul class="article-steps-list">
-        <li><strong>Άκου:</strong> Τώρα ακούς την τεχνική και ψάχνεις το σύμβολο που ταιριάζει. Και οι τέσσερις απαντήσεις ξεκινούν από το ίδιο τάστο.</li>
-        <li><strong>Δύο νότες:</strong> Στο hammer-on η δεύτερη νότα πηδά πιο πάνω χωρίς πενιά, στο slide πηγαίνει τάστο τάστο και στο bend ανεβαίνει χωρίς σκαλοπάτια.</li>
+        <li><strong>Άκου:</strong> Όλες οι απαντήσεις ξεκινούν από το ίδιο τάστο. Άκου προσεκτικά και διάλεξε το σύμβολο που ταιριάζει.</li>
+        <li><strong>Ανεβαίνοντας:</strong> Στο hammer-on η δεύτερη νότα ανεβαίνει απότομα χωρίς νέα πενιά. Στο slide ανεβαίνει τάστο τάστο και στο bend ανεβαίνει ομαλά, χωρίς ενδιάμεσα βήματα.</li>
+        <li><strong>Κατεβαίνοντας:</strong> Ακούς δεύτερη πενιά; Τότε και οι δύο νότες παίζονται με ξεχωριστή πενιά. Στο pull-off η νότα κατεβαίνει απότομα. Στο slide ακούς για λίγο τη νότα στο ενδιάμεσο τάστο.</li>
         <li><strong>Μία νότα:</strong> Μένει, κυματίζει ή ανεβαίνει ένα ή δύο τάστα;</li>
         <li><strong>Σύγκρινε:</strong> Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τους δύο ήχους.</li>
       </ul>

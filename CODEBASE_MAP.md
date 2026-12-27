@@ -87,15 +87,15 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3951–4966` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L4967–6217` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/tablature.css` (927 Zeilen)
+## `css/tablature.css` (935 Zeilen)
 
-- `L1–927` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+- `L1–935` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
 ## `css/color-vision.css` (673 Zeilen)
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (7600 Zeilen)
+## `css/exercise-fit-touch.css` (7612 Zeilen)
 
 - `L2–1887` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L1888–2859` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -103,12 +103,12 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3299–3732` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
 - `L3733–4094` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L4095–6239` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6240–7183` DIKTATE IM FLACHEN QUERFORMAT
-- `L7184–7384` GLAS-KNÖPFE, REGLER & SCHALTER
-- `L7385–7430` KOPFZEILE: INHALT LÄUFT WEICH AUS
-- `L7431–7489` UMSCHALTER: AUSWAHL ALS GLASPILLE
-- `L7490–7553` SUCHFELDER: GLASPILLE MIT LUPE
-- `L7554–7600` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L6240–7195` DIKTATE IM FLACHEN QUERFORMAT
+- `L7196–7396` GLAS-KNÖPFE, REGLER & SCHALTER
+- `L7397–7442` KOPFZEILE: INHALT LÄUFT WEICH AUS
+- `L7443–7501` UMSCHALTER: AUSWAHL ALS GLASPILLE
+- `L7502–7565` SUCHFELDER: GLASPILLE MIT LUPE
+- `L7566–7612` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (369 Zeilen)
 
@@ -184,7 +184,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-read.js`** (540 Z.): `buildTabReadExercise` (L121), `generateTabReadExercise` (L134), `renderTabReadPanel` (L241), `renderTabReadStage` (L268), `renderTabReadExercise` (L277), `renderTabReadAnswer` (L289), `playTabReadNote` (L332)
 - **`js/tab-phrases.js`** (366 Z.): `parseTabPhrase` (L20), `getTabPhrase` (L121), `getTabPhrasesForLevel` (L126), `getTabBeatMidi` (L137), `getTabSoundKey` (L143), `applyTabErrors` (L247), `pickTabOptionSet` (L298)
 - **`js/tab-ear.js`** (596 Z.): `pickTabEarMistake` (L49), `buildTabEarExercise` (L56), `generateTabEarExercise` (L87), `buildTabEarPicture` (L176), `renderTabEarCards` (L187), `renderTabEarNoteButtons` (L208), `renderTabEarAnswer` (L219)
-- **`js/tab-symbols.js`** (837 Z.): `pickTabSymbolChoices` (L260), `buildTabSymbolsExercise` (L273), `buildTabSymbolsEarExercise` (L287), `generateTabSymbolsExercise` (L308), `buildTabSymbolPicture` (L377), `buildTabSymbolCode` (L386), `renderTabSymbolsPanel` (L392)
+- **`js/tab-symbols.js`** (861 Z.): `pickTabSymbolChoices` (L280), `buildTabSymbolsExercise` (L293), `buildTabSymbolsEarExercise` (L307), `generateTabSymbolsExercise` (L328), `buildTabSymbolPicture` (L401), `buildTabSymbolCode` (L410), `renderTabSymbolsPanel` (L416)
 - **`js/tab-chords.js`** (635 Z.): `buildTabChordMovableGrip` (L84), `pickTabChordBrokenChoices` (L134), `pickTabChordBarreChoices` (L147), `pickTabChordChoices` (L159), `pickRandomTabChordItem` (L170), `buildTabChordsExercise` (L174), `generateTabChordsExercise` (L190)
 - **`js/tab-input.js`** (220 Z.): `getTabInputFrets` (L27), `getTabInputStringConfig` (L31), `getTabInputKey` (L35), `buildTabInputDot` (L64), `buildTabInputHTML` (L89), `syncTabInput` (L114), `handleTabInputKey` (L141)
 - **`js/tab-place.js`** (745 Z.): `buildTabPlaceExercise` (L111), `generateTabPlaceExercise` (L131), `renderTabPlaceAnswer` (L294), `syncTabPlaceFoot` (L319), `renderTabPlaceStage` (L348), `renderTabPlaceExercise` (L362), `playTabPlaceBeats` (L385)

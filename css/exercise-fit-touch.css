@@ -6623,8 +6623,20 @@
 #viewExercise:is(.fit-2, .fit-3):has(.tab-symbols-grid.is-by-ear) > #exerciseModuleCard {
   display: none;
 }
+/* Die Antwortkarten begrenzen die unsichtbare Tippfläche von Demo und Hörpaar. */
+@media (pointer: coarse) {
+  #viewExercise > .bottom-dock:has(> .tab-symbols-grid) :is(.exercise-demo-btn, .tonic-btn) {
+    min-height: 36px;
+  }
+}
 /* Flaches Querformat: Das Hörpaar steht neben „Demo“ statt darüber, sonst rutschen die Karten unter die Leiste */
 @media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise.fit-3 .tab-symbols-grid .tab-symbol-btn.is-sign {
+    padding-block: 0;
+  }
+  #viewExercise.fit-3 .tab-symbols-grid .tab-symbol-picture {
+    width: 88px;
+  }
   #viewExercise > .bottom-dock:has(> .tab-symbols-grid) > .tonic-ref-row.is-hear-pair:not(.hidden) {
     justify-content: flex-start;
     margin: 0;
