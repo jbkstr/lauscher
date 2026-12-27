@@ -3362,6 +3362,51 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Przy następnej piosence</h3>
         <p>Znajdź długi dźwięk w refrenie. Cofnij nagranie o kilka sekund. Zaśpiewaj tylko dźwięk tuż przed nim, a potem ten długi. Powtórz oba na sylabie „la”, bez słów. Tak z piosenki powstaje twoje własne ćwiczenie interwałów.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Gdzie jest „raz”?","subtitle":"Dołącz w środku groove’u i znajdź początek taktu.","tag":"Puls i takt","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Stopa już wybija puls. Kiedy powiesz „raz”?</h2>
+        <p class="article-lead">Włączasz radio. Zespół już gra i po kilku sekundach wystukujesz rytm stopą. Spróbuj powiedzieć „raz” w odpowiedniej chwili. Po czym poznasz początek nowego taktu?</p>
+        <div class="article-highlight-box">
+          <h3>Zacznij w środku taktu</h3>
+          <p>Wystukuj stopą jasne, równe uderzenia hi-hatu. Nie przerywaj ruchu stopy, a dłonią stukaj tylko tam, gdzie twoim zdaniem wypada „raz”. Na cztery stuknięcia stopą przypada jedno dłonią.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Odtwórz</span></button>
+          <p>Czy nagranie zaczyna się na raz, dwa, trzy czy cztery? Jeśli chcesz, posłuchaj jeszcze raz przed sprawdzeniem.</p>
+        </div>
+
+        <h3>Co podpowiada każdy instrument</h3>
+        <p>Tutaj <strong>hi-hat</strong> wyznacza puls. Uderzenia są równomierne. W <strong>takcie 4/4</strong> grupujesz miary po cztery. Pierwsza miara każdej grupy to „raz”.</p>
+        <p>Dźwięk <strong>werbla</strong> przypomina mocne klaśnięcie. W tym groovie werbel gra na dwa i cztery. Przy kolejnych klaśnięciach mów na przemian „dwa” i „cztery”. Jeśli zamienisz je miejscami, nadal będą pasować do werbla.</p>
+        <p>Teraz posłuchaj niskiego brzmienia <strong>bębna basowego</strong>. Słychać na zmianę pojedyncze uderzenie i dwa szybkie uderzenia. Które z nich zbiega się z wejściem fortepianu?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sprawdź groove A i licz razem z muzyką</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Zaczynasz na <strong>dwa</strong>. Licz „dwa – trzy i – cztery – <strong>raz</strong>”. Drugie niskie uderzenie wypada na „i”. Stopą utrzymuj stałe tempo. Dopiero przy czwartym stuknięciu stopą usłyszysz fortepian razem z pojedynczym uderzeniem bębna basowego.</p>
+            <p>Teraz każde „raz” zaznacza jasny stuk drewnianego klocka. Liczby pokazują, w którym miejscu taktu jesteś.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Licz z groovem A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Odtwórz</span></button>
+          </div>
+        </details>
+
+        <h3>Czy na „raz” musi być najgłośniej?</h3>
+        <p>Nie. „Raz” to miejsce w takcie. Zespół może wtedy zagrać cicho albo nawet zrobić pauzę. Policz głośno „raz, dwa, trzy, cztery”. Za drugim razem powiedz „raz” tylko w myślach i wróć do liczenia na głos na „dwa”. Stopa zaznaczy miejsce brakującej miary.</p>
+
+        <div class="article-highlight-box">
+          <h3>Spróbuj bez bębna basowego na „raz”</h3>
+          <p>Drugie nagranie zaczyna się w innym miejscu. Bęben basowy gra już tylko podwójne uderzenie. Znowu stukaj dłonią na „raz”. Na której mierze zaczyna się nagranie?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Odtwórz</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Sprawdź groove B i licz razem z muzyką</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Podwójne uderzenie zdradza <strong>trzecią miarę</strong>. Licz „trzy i – cztery – <strong>raz</strong>”. Fortepian wchodzi już przy trzecim stuknięciu stopą. Tu zaczyna się nowy takt, choć bęben basowy milczy.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Licz z groovem B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Odtwórz</span></button>
+          </div>
+        </details>
+
+        <h3>A w następnej piosence?</h3>
+        <p>Najpierw wystukuj puls bez liczenia. Posłuchaj, kiedy powtarza się figura basu lub zmienia się akord. Spróbuj tam powiedzieć „raz” i licz dalej przez kilka taktów. Czy za kolejnym razem też pasuje? Jeśli słyszysz tylko równy puls, może pasować kilka sposobów liczenia. Poczekaj, aż dołączy kolejny głos.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

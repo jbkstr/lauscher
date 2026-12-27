@@ -10,15 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136) |
+| 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
 | 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
 | 27.12.2026 | Codex | „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Flöte und Klavier, Melodiegrafik, Mitsingen und Hörtest in allen 14 Sprachen | [133](https://github.com/jbkstr/lauscher/pull/133) |
 | 27.12.2026 | Gemini | Fünf Android-Homescreen-Widgets im Lauscher-Design (*Startseite-Kombi*, *Übe-Übersicht*, *Weiterüben*, *Tagesrunde*, *Weiter im Lernpfad*) mit Theme- & 14-Sprachen-Anbindung, Datumswechsel ohne App-Start, Sitzungsschutz und `sync-android.sh`-Integration | [132](https://github.com/jbkstr/lauscher/pull/132) |
-| 26.12.2026 | Codex | „Der Ton, der gar nicht da ist“ zum fehlenden Grundton mit zwei Hörvergleichen, Frequenzanzeigen und Einstieg ins Frequenztraining in allen 14 Sprachen | [131](https://github.com/jbkstr/lauscher/pull/131) |
-| 26.12.2026 | Codex | „Warum klingt Dur manchmal traurig?“ mit drei Hörbeispielen zum Einfluss von Tempo und Oberstimme sowie Einstieg ins Kadenztraining in allen 14 Sprachen | [130](https://github.com/jbkstr/lauscher/pull/130) |
 
 ## Gerade in Arbeit
-
-- **Android-Widgets: Fläche und Einstellungen** (Account 1, Zweig `claude/project-thread-smpvwn`): Flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft. Fertig und mit echtem Android-Rendering (Android 11 und 14) geprüft. Es fehlen Jens' Ja zum Pull Request und der Test auf dem Gerät.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

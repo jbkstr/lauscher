@@ -3358,6 +3358,51 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>La prossima canzone che ascolti</h3>
         <p>Cerca una nota lunga nel ritornello. Torna indietro di qualche secondo. Canta solo la nota che la precede e poi la nota lunga. Ripeti le due note sulla sillaba «la», senza le parole. Hai appena creato il tuo esercizio sugli intervalli.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Dov’è l’uno?","subtitle":"Entra nel groove già avviato e trova l’inizio della battuta.","tag":"Pulsazione e battuta","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Il piede va già a tempo. Quando dici «uno»?</h2>
+        <p class="article-lead">Accendi la radio. Il gruppo sta già suonando e in pochi secondi batti il piede a tempo. Prova a dire «uno» al momento giusto. Da cosa capisci che inizia una nuova battuta?</p>
+        <div class="article-highlight-box">
+          <h3>Entra a metà battuta</h3>
+          <p>Batti il piede sui colpi acuti e regolari del charleston. Continua con il piede e batti la mano solo dove pensi che cada l’uno. Per ogni quattro colpi del piede, dai un colpo con la mano.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Riproduci</span></button>
+          <p>Il brano parte sul primo, secondo, terzo o quarto battito? Se vuoi, riascolta prima di controllare.</p>
+        </div>
+
+        <h3>Gli indizi di ogni strumento</h3>
+        <p>Qui il <strong>charleston</strong> ti dà la pulsazione. I colpi sono equidistanti. In una <strong>battuta di 4/4</strong> raggruppi i battiti a quattro a quattro. Il primo di ogni gruppo è l’uno.</p>
+        <p>Il <strong>rullante</strong> suona come un secco battito di mani. In questo groove cade sul due e sul quattro. Di’ «due» e «quattro» a colpi alterni. Anche se li scambi, coincidono sempre con il rullante.</p>
+        <p>Ora ascolta il suono grave della <strong>grancassa</strong>. Alterna un colpo singolo a due colpi ravvicinati. Quale dei due coincide con il pianoforte?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Controlla il groove A e conta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Entri sul <strong>secondo battito</strong>. Conta «due – tre e – quattro – <strong>uno</strong>». Il secondo colpo grave cade sulla «e». Mantieni il piede a tempo. Solo al quarto colpo del piede senti il pianoforte insieme al colpo singolo di grancassa.</p>
+            <p>Ora un colpo di legno acuto segna ogni uno. I numeri indicano dove ti trovi nella battuta.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Conta il groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Riproduci</span></button>
+          </div>
+        </details>
+
+        <h3>L’uno deve essere il colpo più forte?</h3>
+        <p>No. L’uno è una posizione nella battuta. Il gruppo può suonare piano in quel punto o persino lasciare una pausa. Conta «uno, due, tre, quattro» ad alta voce. Al giro successivo pensa l’uno in silenzio e riprendi a voce alta sul due. Il piede tiene il posto dell’uno.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prova senza grancassa sull’uno</h3>
+          <p>Il secondo esempio inizia in un punto diverso. La grancassa suona solo il colpo doppio. Batti di nuovo la mano sull’uno. Su quale battito inizia l’esempio?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Riproduci</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Controlla il groove B e conta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Il doppio colpo rivela il <strong>terzo battito</strong>. Conta «tre e – quattro – <strong>uno</strong>». Il pianoforte entra già al terzo colpo del piede. Lì inizia la nuova battuta anche se la grancassa tace.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Conta il groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Riproduci</span></button>
+          </div>
+        </details>
+
+        <h3>E nella prossima canzone?</h3>
+        <p>Prima batti il piede senza contare. Ascolta quando ricomincia una figura del basso o cambia un accordo. Prova a mettere lì il tuo uno e continua a contare per qualche battuta. Funziona anche al giro successivo? Se senti solo una pulsazione regolare, possono funzionare più modi di contare. Aspetta che entri un’altra voce.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};
 const PHYSICS_OVERTONES_IT = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Ottava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta g.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2ª ottava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ª magg.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta g.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3ª ottava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2ª magg.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ª magg.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta g.","freq":784.92,"special":false}];

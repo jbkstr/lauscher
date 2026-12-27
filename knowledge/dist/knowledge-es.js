@@ -3358,6 +3358,51 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>La próxima canción que escuches</h3>
         <p>Busca una nota larga en el estribillo. Retrocede unos segundos. Canta solo la nota anterior y luego la nota larga. Repite las dos con la sílaba «la», sin la letra. Acabas de crear tu propio ejercicio de intervalos.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"¿Dónde está el uno?","subtitle":"Entra en mitad del groove y encuentra el inicio del compás.","tag":"Pulso y compás","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escucha</span>
+        <h2>Ya sigues el pulso con el pie. ¿Cuándo dices «uno»?</h2>
+        <p class="article-lead">Enciendes la radio. La banda ya está tocando y en unos segundos sigues el ritmo con el pie. Intenta decir «uno» en el momento justo. ¿Qué te indica que empieza otro compás?</p>
+        <div class="article-highlight-box">
+          <h3>Entra en mitad del compás</h3>
+          <p>Marca con el pie los golpes agudos y regulares del charles. Sigue con el pie y da un toque con la mano solo donde creas que cae el uno. Por cada cuatro golpes del pie, da uno con la mano.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Reproducir</span></button>
+          <p>¿Empieza el fragmento en el primer, segundo, tercer o cuarto tiempo? Puedes volver a escucharlo antes de comprobarlo.</p>
+        </div>
+
+        <h3>Las pistas de cada instrumento</h3>
+        <p>Aquí el <strong>charles</strong> marca el pulso. Sus golpes están espaciados de manera regular. En un <strong>compás de 4/4</strong> agrupas los tiempos de cuatro en cuatro. El primero de cada grupo es el uno.</p>
+        <p>La <strong>caja</strong> suena como una palmada seca. En este groove cae en los tiempos dos y cuatro. Di «dos» y «cuatro» alternativamente con cada golpe. Si los intercambias, siguen coincidiendo con la caja.</p>
+        <p>Ahora escucha el sonido grave del <strong>bombo</strong>. Alterna un golpe suelto con dos golpes muy seguidos. ¿Cuál coincide con el piano?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Comprueba el groove A y cuenta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Entras en el <strong>segundo tiempo</strong>. Cuenta «dos – tres y – cuatro – <strong>uno</strong>». El segundo golpe grave cae en la «y». Mantén el pie a ritmo constante. En el cuarto golpe del pie oirás el piano junto al golpe suelto de bombo.</p>
+            <p>Un golpe agudo de madera marca ahora cada uno. Los números indican en qué tiempo del compás estás.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Contar el groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Reproducir</span></button>
+          </div>
+        </details>
+
+        <h3>¿Tiene que ser el uno el golpe más fuerte?</h3>
+        <p>No. El uno es una posición en el compás. La banda puede tocar suave en ese punto o incluso dejar un silencio. Cuenta «uno, dos, tres, cuatro» en voz alta. En la siguiente vuelta piensa el «uno» en silencio y vuelve a hablar en el «dos». El pie guarda el lugar del uno.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prueba sin bombo en el uno</h3>
+          <p>El segundo fragmento empieza en otro punto. El bombo solo toca el golpe doble. Vuelve a marcar el uno con la mano. ¿En qué tiempo empieza el fragmento?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Reproducir</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Comprueba el groove B y cuenta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>El golpe doble delata el <strong>tercer tiempo</strong>. Cuenta «tres y – cuatro – <strong>uno</strong>». El piano entra en el tercer golpe del pie. Ahí empieza el nuevo compás aunque el bombo calle.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Contar el groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Reproducir</span></button>
+          </div>
+        </details>
+
+        <h3>¿Y en la próxima canción?</h3>
+        <p>Empieza marcando el pulso sin contar. Escucha cuándo se repite un patrón del bajo o cambia un acorde. Prueba a colocar ahí el uno y sigue contando unos compases. ¿Encaja en la siguiente vuelta? Si solo oyes un pulso regular, puede haber varias formas de contar que encajen. Espera a que entre otra voz.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_ES = {"2,1":"<strong>Octava (2 : 1):</strong> En 2 ondas verdes largas caben exactamente <strong>4 ondas naranjas el doble de cortas</strong>. En la pista 3, el dibujo global se repite idéntico en cada línea de puntos: por eso la octava casi se funde en un solo sonido.","3,2":"<strong>Quinta justa (3 : 2):</strong> Mientras la fundamental traza 2 ondas verdes largas, la aguda dibuja exactamente <strong>3 ondas naranjas</strong>. Vuelven a coincidir limpiamente cada 2 ondas: estable, abierta y potente.","4,3":"<strong>Cuarta justa (4 : 3):</strong> 3 ondas verdes se encuentran justo con 4 ondas naranjas, y luego todo el patrón vuelve a empezar sincronizado desde cero.","5,4":"<strong>Tercera mayor (5 : 4):</strong> 4 ciclos verdes se cruzan con 5 ciclos naranjas. En la pista 3 se forma una curva suave y redonda: la calidez de los acordes mayores.","6,5":"<strong>Tercera menor (6 : 5):</strong> 5 ondas verdes contra 6 naranjas: un poco más apretado que la tercera mayor; ese ligero movimiento de onda da al menor su color emotivo.","5,3":"<strong>Sexta mayor (5 : 3):</strong> Proporción 1,67 : 1, la inversión de la tercera menor. Amplia, cantable y agradablemente asentada.","45,32":"<strong>Tritono (45 : 32):</strong> Las crestas naranjas se niegan a alinearse con la cuadrícula verde. Observa la pista 3: ¡una curva en dientes de sierra llena de tensión!","16,15":"<strong>Segunda menor (16 : 15):</strong> Las dos ondas tienen casi la misma velocidad, pero se van desfasando poco a poco, creando esos «vientres» gruesos y luego finos en la pista 3 (batimiento)."};
 const PHYSICS_OVERTONES_ES = [{"num":1,"note":"Do2","ratio":"1× · Fundam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2.ª octava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3.ª may.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7.ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3.ª octava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2.ª may.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3.ª may.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta j.","freq":784.92,"special":false}];

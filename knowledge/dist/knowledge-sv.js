@@ -3406,6 +3406,51 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Nästa gång du hör en låt</h3>
         <p>Leta upp en lång ton i refrängen. Spola tillbaka några sekunder. Sjung bara tonen precis före och sedan den långa tonen. Upprepa de två tonerna på ”la” utan texten. Nu har du gjort en egen intervallövning av låten.</p>
       </div>
+    `},{"id":"art-downbeat","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-rhythm",{size:24}):"","badgeClass":"badge-sage","title":"Var är ettan?","subtitle":"Hoppa in mitt i groovet och hitta början på takten.","tag":"Puls och takt","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Foten går redan i takt. När säger du ”ett”?</h2>
+        <p class="article-lead">Du slår på radion. Bandet spelar redan och efter några sekunder stampar du takten. Försök nu säga ”ett” i rätt ögonblick. Vad avslöjar att en ny takt börjar?</p>
+        <div class="article-highlight-box">
+          <h3>Börja mitt i takten</h3>
+          <p>Följ hi-hatens ljusa, jämna slag med foten. Håll foten i gång och slå med handen bara där du tror att ettan ligger. På fyra slag med foten går det ett slag med handen.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Spela</span></button>
+          <p>Börjar klippet på ett, två, tre eller fyra? Lyssna gärna en gång till innan du kollar.</p>
+        </div>
+
+        <h3>Vad instrumenten berättar</h3>
+        <p>Här ger <strong>hi-haten</strong> dig pulsen. Slagen kommer med jämna mellanrum. I <strong>4/4-takt</strong> grupperar du slagen fyra och fyra. Första slaget i varje grupp är ettan.</p>
+        <p>Ljudet från <strong>virveltrumman</strong> liknar en kraftig handklapp. I det här groovet hörs den på två och fyra. Säg omväxlande ”två” och ”fyra” vid varje klapp. Byter du plats på dem stämmer det fortfarande med virveltrumman.</p>
+        <p>Lyssna nu på den djupa <strong>bastrumman</strong>. Den växlar mellan ett ensamt slag och två täta slag. Vilket av dem sammanfaller med pianot?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Kolla groove A och räkna med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Du kommer in på <strong>tvåan</strong>. Räkna ”två – tre och – fyra – <strong>ett</strong>”. Det andra djupa slaget kommer på ”och”. Håll samma tempo med foten. Först på fjärde slaget med foten hör du pianot tillsammans med bastrummans enkelslag.</p>
+            <p>Nu markerar ett ljust slag på ett träblock varje etta. Siffrorna visar var i takten du är.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Räkna med i groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spela</span></button>
+          </div>
+        </details>
+
+        <h3>Måste ettan låta starkast?</h3>
+        <p>Nej. Ettan är en plats i takten. Bandet kan spela svagt där eller till och med lägga in en paus. Räkna ”ett, två, tre, fyra” högt. Nästa varv tänker du ”ett” tyst och börjar räkna högt igen på ”två”. Foten håller platsen åt ettan.</p>
+
+        <div class="article-highlight-box">
+          <h3>Prova utan bastrumma på ettan</h3>
+          <p>Det andra klippet börjar på ett annat ställe. Bastrumman spelar nu bara dubbelslaget. Slå med handen på ettan igen. På vilket slag börjar klippet?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Spela</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Kolla groove B och räkna med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Dubbelslaget avslöjar <strong>trean</strong>. Räkna ”tre och – fyra – <strong>ett</strong>”. Pianot kommer in redan vid tredje slaget med foten. Där börjar den nya takten fast bastrumman är tyst.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Räkna med i groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Spela</span></button>
+          </div>
+        </details>
+
+        <h3>Och i nästa låt?</h3>
+        <p>Följ pulsen med foten utan att räkna först. Lyssna efter när ett basmönster börjar om eller ett ackord byts. Prova att lägga ettan där och räkna vidare några takter. Stämmer det nästa varv också? Om du bara hör en jämn puls kan flera sätt att räkna passa. Vänta tills en ny stämma kommer in.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
 const PHYSICS_OVERTONES_SV = [{"num":1,"note":"C2","ratio":"1x · grundton","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2x · oktav","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3x · kvint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4x · 2:a okt.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5x · st. ters","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6x · kvint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7x · naturseptima","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8x · 3:e okt.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9x · sekund","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10x · st. ters","freq":654.1,"special":false},{"num":11,"note":"~F5/Fiss*","ratio":"11x · alphornsfa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12x · kvint","freq":784.92,"special":false}];
