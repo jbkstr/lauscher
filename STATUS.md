@@ -1,10 +1,10 @@
 # Aktueller Stand
 
-Übergabe zwischen allen, die an Lauscher arbeiten: Claude in Account 1 und Account 2 sowie Gemini. Chats und Projektdateien der anderen sind nicht sichtbar, diese Datei schon.
+Übergabe zwischen allen, die an Lauscher arbeiten: Claude 1 und Claude 2 (zwei Accounts) sowie Gemini. Chats und Projektdateien der anderen sind nicht sichtbar, diese Datei schon.
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Gemini · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Claude 1 · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -14,7 +14,7 @@
 | 27.12.2026 | Codex | „Warum höre ich den Ton, treffe ihn aber beim Singen nicht?“ mit Hörversuchen ohne Mikrofon, Oktavvergleich und Anschluss an „Stufen treffen“ in allen 14 Sprachen | [147](https://github.com/jbkstr/lauscher/pull/147) |
 | 27.12.2026 | Codex | Acht Notenmotive und eine sanfte Welle beim Spruchwechsel auf der Startseite. Mit Übungsstatistik und Fortschrittshinweisen kommt nach 1, 5 und 15 Übeminuten je eine Note dazu. Screenreader-Texte in allen 14 Sprachen. | [146](https://github.com/jbkstr/lauscher/pull/146) |
 | 27.12.2026 | Codex | Spielzeichen Stufe 3 mit 18 absteigenden Aufgaben zu zwei Anschlägen, Pull-off und Slide samt Hörvergleich und Anleitung in allen 14 Sprachen | [145](https://github.com/jbkstr/lauscher/pull/145) |
-| 27.12.2026 | Account 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
+| 27.12.2026 | Claude 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
 
 ## Gerade in Arbeit
 
