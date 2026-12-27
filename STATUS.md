@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+Codex · `codex/shepard-tonleiter` · „Die Tonleiter, die niemals endet“ in DE/EN mit drei einzeln hörbaren Oktavlagen. Offen sind Sprachentscheidung und Hörtest auf Geräten.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

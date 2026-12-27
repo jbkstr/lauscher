@@ -30,6 +30,7 @@ registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-modes-colors",
   "art-physics-waves",
   "art-missing-fundamental",
+  "art-shepard",
   "art-temperament",
   "art-frequency-words",
   "art-world-music-cultures"

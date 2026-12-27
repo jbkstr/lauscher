@@ -3547,6 +3547,51 @@ const KNOWLEDGE_ARTICLES_AR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>جرّب مع أغنيتك المفضلة</h3>
         <p>اختر لازمة تستطيع غناءها. في المرة الأولى انقر إيقاع الباص وحده. وفي الثانية غنِّ مع الأغنية. ماذا يفعل الباص وأنت تمدّ نغمة طويلة؟</p>
         <p>يساعدك اتجاه الصوت أيضًا على تمييز الآلة. في تمرين «<strong>المجال الستيريو والبانوراما</strong>» استخدم سماعات الرأس وحدّد موضع صوت الآلة بين اليسار واليمين.</p>
+      </div>`},{"id":"art-shepard","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("inst-electronic",{size:24}):"","badgeClass":"badge-sage","title":"The scale that never ends","subtitle":"Hear the Shepard scale and discover how three voices build an endless staircase.","tag":"Auditory illusion","render":() => `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Listening experiment</span>
+        <h2>How high does the scale go?</h2>
+        <p class="article-lead">Lauschebär has built a staircase out of sound. Close your eyes and move your hand a little with each step. Where is your hand when the last note fades?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>The sound staircase</span><span class="demo-action">Play</span></button>
+        <p>How much higher does the last note sound than the first? Take a guess. A small step, an octave or even several octaves?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Just the first and last notes</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>How far did you get?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>You’re back where you started. After twelve semitones you hear exactly the same sound as at the start. You went around three times in this example. If your hand is way up in the air, the illusion worked.</p>
+          </div>
+        </details>
+
+        <h3>Who takes the next step?</h3>
+        <p>Imagine three people singing the same melody. One voice sings low, the second an octave higher and the third another octave above that. All three climb together, one semitone at a time.</p>
+        <p>Now the highest voice gets quieter and quieter. At the same time a soft voice down below comes through more clearly. You can follow the climb even though the sound as a whole stays in the same range. This illusion is called the <strong>Shepard scale</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Listen to the three layers</h3>
+          <p>Lauschebär uses pure sine tones for the voices. Each bar represents one sound in the cycle. Its height shows the level of that layer in the mix. Start at the top.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>High layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>The notes rise and fade almost imperceptibly. When do you lose track of them?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Low layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>This one starts in silence. Can you hear the low notes gradually coming to the fore?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Middle layer</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Play</span></button>
+          <p>This voice is strongest halfway through. It ties the other two together.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>One cycle together</span><span class="demo-action">Play</span></button>
+          <p>At the end, the low voice matches the pitch and level of the middle voice at the start. The middle voice has taken the place of the high one. Now the next cycle can begin.</p>
+        </div>
+
+        <h3>Can you go down too?</h3>
+        <p>Turn the staircase around. Which end needs to fade away now for the descent to keep going?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Down the stairs</span><span class="demo-action">Play</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Check the direction</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>This time the lowest voice fades away. A new one comes in at the top. If you hear the changeover, try listening just to the distance between successive sounds next time.</p>
+          </div>
+        </details>
+
+        <h3>Next time you listen to music</h3>
+        <p>Listen to the bass the next time you hear a long climb into a chorus. Does it rise with the melody, stay on one note or start again lower down along the way? Play the passage twice and follow a different voice each time.</p>
+        <p>In frequency training you can practice telling low, middle and high registers apart using individual sine tones.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_AR = {"2,1":"<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.","3,2":"<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.","4,3":"<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.","5,4":"<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.","6,5":"<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.","5,3":"<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.","45,32":"<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!","16,15":"<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."};
 const PHYSICS_OVERTONES_AR = [{"num":1,"note":"C2","ratio":"1× · الأساسية","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · أوكتاف","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · خامسة تامة","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · أوكتاف 2","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · ثالثة كبيرة","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · خامسة تامة","freq":392.46,"special":false},{"num":7,"note":"~Bb4*","ratio":"7× · سابعة طبيعية","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · أوكتاف 3","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · ثانية كبيرة","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · ثالثة كبيرة","freq":654.1,"special":false},{"num":11,"note":"~F5/F#*","ratio":"11× · فا الألبورن","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · خامسة تامة","freq":784.92,"special":false}];
