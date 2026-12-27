@@ -3285,64 +3285,64 @@ const KNOWLEDGE_ARTICLES_UR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>فون کے اسپیکر سے بیس کی آواز</h3>
         <p>شاید آپ نے چھوٹے اسپیکر پر یہ محسوس کیا ہو۔ بیس لائن کے سب سے نیچے سُر اس پر بمشکل سنائی دیتے ہیں، پھر بھی آپ بیس لائن گنگنا سکتے ہیں۔ اکثر صرف اوورٹونز ہی سے اندازہ ہو جاتا ہے کہ بیس کس طرف جا رہی ہے۔</p>
       </div>
-    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"مجھے گانوں میں انٹرول کیوں پہچان میں نہیں آتے؟","subtitle":"دھن میں میجر تھرڈ تلاش کیجیے اور چھوٹا ہوا سُر گائیے۔","tag":"گانوں میں انٹرول","render":() => `
       <div class="article-body song-intervals">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Where’s the leap?</h2>
-        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+        <span class="k-card-tag tag-sage">سننے کا تجربہ</span>
+        <h2>سُر کہاں چھلانگ لگاتا ہے؟</h2>
+        <p class="article-lead">دو سُر، سوچنے کے لیے ایک لمحہ اور جواب مل گیا۔ گانے میں آپ ابھی سوچ ہی رہے ہوتے ہیں کہ دھن تین سُر آگے نکل جاتی ہے۔ اس جگہ کو دوبارہ تلاش کرنے کے لیے یہ طریقے آزمائیے۔</p>
 
         <div class="article-highlight-box">
-          <h3>On its own, then in a phrase</h3>
-          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <h3>پہلے الگ، پھر دھن کے بیچ میں</h3>
+          <p>بانسری کے دونوں سُر سنیے اور گنگنائیے۔ ⁦C⁩ سے ⁦E⁩ تک اوپر جانے میں چار سیمی ٹون کا فاصلہ ہے، یعنی ایک <strong>میجر تھرڈ</strong>۔ اب پیانو کے ساتھ دھن سنیے۔ بانسری پر وہی چھلانگ سنائی دے تو ایک انگلی اٹھائیے۔</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ صرف ⁦C⁩ اور ⁦E⁩</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ پیانو کے ساتھ بانسری</button>
           </div>
         </div>
 
-        <h3>What makes it harder?</h3>
-        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
-        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+        <h3>یہ زیادہ مشکل کیوں ہے؟</h3>
+        <p>مشق میں آپ کو پہلے سے معلوم ہوتا ہے کہ کن دو سُروں کا موازنہ کرنا ہے۔ گانے میں پہلے <strong>ایک آواز پر دھیان دیجیے</strong> اور پھر <strong>اس کے دو لگاتار سُر چنیے</strong>۔ اگر آپ پیانو کے کسی نیچے سُر سے بانسری کی طرف دھیان لے جائیں تو بالکل مختلف انٹرول سنائی دے گا۔</p>
+        <p>تال کا بھی اثر ہوتا ہے۔ پہلے آپ کے پاس ⁦C⁩ گنگنانے کا وقت تھا۔ دھن میں ⁦C⁩ کے صرف چوتھائی سیکنڈ بعد ⁦E⁩ آ جاتا ہے۔ یہ لمبا ⁦E⁩ زیادہ نمایاں ہے۔ یہیں سے شروع کیجیے۔</p>
 
         <div class="article-highlight-box">
-          <h3>Work back one note from the long note</h3>
-          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <h3>لمبے سُر سے ایک سُر پیچھے جائیے</h3>
+          <p>پیانو کے بغیر بانسری سنیے۔ درمیان کا لمبا ⁦E⁩ ساتھ گائیے۔ دوبارہ سنیے اور اس سے ٹھیک پہلے والا مختصر سُر بھی ساتھ گائیے۔</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ صرف بانسری</button>
           </div>
           <div class="interval-contour" dir="ltr" aria-hidden="true">
             <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
           </div>
-          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+          <p>بانسری کے سُر ہیں ⁦E ‑ D ‑ <strong>C ‑ E</strong> ‑ F ‑ D ‑ C⁩۔ تیسرا اور چوتھا سُر مل کر وہ میجر تھرڈ بناتے ہیں جس کی آپ کو تلاش ہے۔</p>
         </div>
 
-        <h3>Can you already hear the next note?</h3>
-        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <h3>کیا اگلا سُر ابھی سے سنائی دے رہا ہے؟</h3>
+        <p>اس بار بانسری ⁦C⁩ کے بعد رک جاتی ہے۔ اگلے سُر کا تصور کیجیے اور اسے «لا» پر گائیے۔ پھر پورا ٹکڑا چلائیے اور پیانو کی سنگت میں بانسری کے ساتھ گائیے۔</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ ⁦C⁩ تک</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ پیانو کے ساتھ جانچیے</button>
         </div>
 
-        <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <h3>جانا پہچانا گانا کیسے مدد کرتا ہے؟</h3>
+        <p>کسی مانوس گانے کی شروعات سے تھرڈ پہچاننے میں مدد مل سکتی ہے۔ لیکن شاید آپ کو چھلانگ اسی وقت پہچان میں آتی ہو جب تال اور اگلے سُر بھی گانے سے ملتے ہوں۔ صرف پہلے دو سُر گائیے۔ دوسرے کے بعد رک جائیے۔ دونوں سُر پہلے تیزی سے، پھر آہستہ اور آخر میں کسی اور ابتدائی سُر سے گائیے۔</p>
 
         <div class="article-highlight-box">
-          <h3>Listening test with a new starting note</h3>
-          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <h3>نئے ابتدائی سُر کے ساتھ سماعت کا امتحان</h3>
+          <p>دونوں دھنیں ⁦G⁩ اور پھر ⁦F⁩ سے شروع ہوتی ہیں۔ <strong>دوسرے سُر سے تیسرے سُر تک</strong> کی چھلانگ پر دھیان دیجیے۔ کس دھن میں بانسری ⁦F⁩ سے ایک میجر تھرڈ اوپر جاتی ہے؟</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ دھن ⁦A⁩</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ دھن ⁦B⁩</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>امتحان کا جواب</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+              <p><strong>دھن ⁦B⁩۔</strong> ⁦F⁩ سے ⁦A⁩ تک چار سیمی ٹون ہیں، بالکل جیسے ⁦C⁩ سے ⁦E⁩ تک۔ دھن ⁦A⁩ میں بانسری ⁦F⁩ سے ⁦A♭⁩ تک صرف تین سیمی ٹون اوپر جاتی ہے۔ یہ مائنر تھرڈ ہے۔ دونوں مثالوں میں ⁦F⁩ ساتھ گائیے اور غور کیجیے کہ اس کے بعد آپ کو کتنا اوپر جانا پڑتا ہے۔</p>
             </div>
           </details>
         </div>
 
-        <h3>Try it with your next song</h3>
-        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+        <h3>اگلی بار گانا سنتے ہوئے</h3>
+        <p>گانے کے مکھڑے میں کوئی لمبا سُر تلاش کیجیے۔ چند سیکنڈ پیچھے جائیے۔ صرف اس سے ٹھیک پہلے والا سُر اور پھر وہ لمبا سُر گائیے۔ الفاظ کے بغیر دونوں سُر «لا» پر دہرائیے۔ یوں آپ نے گانے سے انٹرول کی اپنی مشق بنا لی۔</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UR = {"2,1":"<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔","3,2":"<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔","4,3":"<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔","5,4":"<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کورڈز کی گرم آواز ہے۔","6,5":"<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔","5,3":"<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔","45,32":"<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!","16,15":"<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"};

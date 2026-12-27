@@ -3388,64 +3388,64 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>De bas uit je telefoon</h3>
         <p>Misschien ken je dit van een kleine luidspreker. Die geeft de laagste tonen van een baslijn nauwelijks weer en toch kun je de baslijn meeneuriën. Vaak zijn de boventonen genoeg om de bas te volgen.</p>
       </div>
-    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Waarom herken ik intervallen niet terug in liedjes?","subtitle":"Zoek een grote terts in een melodie en zing de ontbrekende toon.","tag":"Intervallen in liedjes","render":() => `
       <div class="article-body song-intervals">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Where’s the leap?</h2>
-        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Waar zit de sprong?</h2>
+        <p class="article-lead">Twee tonen, even nadenken en je weet het antwoord. In een liedje is de melodie al drie tonen verder terwijl jij nog nadenkt. Probeer eens wat je helpt om die plek terug te vinden.</p>
 
         <div class="article-highlight-box">
-          <h3>On its own, then in a phrase</h3>
-          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <h3>Eerst los, dan in de melodie</h3>
+          <p>Luister naar de twee fluittonen en neurie ze na. Van C omhoog naar E zijn het vier halve tonen, een <strong>grote terts</strong>. Speel nu de melodie met piano af. Steek een vinger op zodra je de fluit dezelfde sprong hoort maken.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Alleen C en E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Fluit met piano</button>
           </div>
         </div>
 
-        <h3>What makes it harder?</h3>
-        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
-        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+        <h3>Wat maakt het moeilijker?</h3>
+        <p>In de oefening weet je al welke twee tonen je moet vergelijken. In een liedje moet je eerst <strong>één stem volgen</strong> en daaruit <strong>twee opeenvolgende tonen kiezen</strong>. Als je van een lage pianotoon naar de fluit overschakelt, hoor je een heel ander interval.</p>
+        <p>Ook het ritme speelt mee. Eerst had je de tijd om de C na te neuriën. In de melodie komt de E al een kwart seconde na de C. Die lange E valt veel meer op. Gebruik die als houvast.</p>
 
         <div class="article-highlight-box">
-          <h3>Work back one note from the long note</h3>
-          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <h3>Ga vanaf de lange toon één toon terug</h3>
+          <p>Luister naar de fluit zonder piano. Zing de lange E in het midden mee. Luister nog eens en zing nu ook de korte toon vlak ervoor.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Alleen fluit</button>
           </div>
           <div class="interval-contour" dir="ltr" aria-hidden="true">
             <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
           </div>
-          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+          <p>De fluit speelt E – D – <strong>C – E</strong> – F – D – C. De derde en vierde toon vormen de grote terts die je zoekt.</p>
         </div>
 
-        <h3>Can you already hear the next note?</h3>
-        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <h3>Hoor je de volgende toon al?</h3>
+        <p>Nu stopt de fluit na de C. Stel je de volgende toon voor en zing hem op ‘la’. Speel daarna de hele zin af en zing met de fluit mee terwijl de piano begeleidt.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Tot en met de C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Controleren met piano</button>
         </div>
 
-        <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <h3>Hoe helpt een bekend liedje?</h3>
+        <p>Het begin van een liedje kan je helpen een terts te benoemen. Maar misschien herken je de sprong alleen als ook het ritme en de volgende tonen kloppen met het liedje. Zing alleen de eerste twee tonen. Stop na de tweede. Zing het paar eerst snel, dan langzaam en tot slot vanaf een andere begintoon.</p>
 
         <div class="article-highlight-box">
-          <h3>Listening test with a new starting note</h3>
-          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <h3>Luistertest met een andere begintoon</h3>
+          <p>Beide melodieën beginnen met G en F. Luister naar de sprong van de <strong>tweede naar de derde toon</strong>. In welke melodie gaat de fluit vanaf de F een grote terts omhoog?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodie A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodie B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Antwoord op de luistertest</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+              <p><strong>Melodie B.</strong> Van F naar A zijn het vier halve tonen, net als van C naar E. In melodie A gaat de fluit van F naar As, maar drie halve tonen omhoog. Dat is een kleine terts. Zing in beide voorbeelden de F mee en let op hoe ver je daarna omhoog moet.</p>
             </div>
           </details>
         </div>
 
-        <h3>Try it with your next song</h3>
-        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+        <h3>Bij het volgende liedje</h3>
+        <p>Zoek een lange toon in het refrein. Spoel een paar seconden terug. Zing alleen de toon vlak ervoor en dan de lange toon. Herhaal die twee tonen op ‘la’, zonder de tekst. Zo heb je van het liedje je eigen intervaloefening gemaakt.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};

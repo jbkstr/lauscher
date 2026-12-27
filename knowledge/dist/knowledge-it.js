@@ -3299,64 +3299,64 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Il basso dall’altoparlante del telefono</h3>
         <p>Forse l’hai notato con un piccolo altoparlante. Riproduce appena le note più gravi di una linea di basso, eppure riesci a canticchiarla. Spesso bastano gli armonici per seguire il movimento del basso.</p>
       </div>
-    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Perché non riconosco gli intervalli nelle canzoni?","subtitle":"Trova una terza maggiore in una melodia e canta la nota mancante.","tag":"Intervalli nelle canzoni","render":() => `
       <div class="article-body song-intervals">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Where’s the leap?</h2>
-        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+        <span class="k-card-tag tag-sage">Esperimento di ascolto</span>
+        <h2>Dov’è il salto?</h2>
+        <p class="article-lead">Due note, un attimo per pensarci e sai la risposta. In una canzone, mentre ci pensi, la melodia è già tre note più avanti. Prova a ritrovare quel passaggio con questi accorgimenti.</p>
 
         <div class="article-highlight-box">
-          <h3>On its own, then in a phrase</h3>
-          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <h3>Prima da solo, poi nella melodia</h3>
+          <p>Ascolta le due note del flauto e canticchiale. Dal Do al Mi si sale di quattro semitoni, una <strong>terza maggiore</strong>. Ora ascolta la melodia con il pianoforte. Alza un dito quando senti il flauto fare lo stesso salto.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Solo Do e Mi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flauto e pianoforte</button>
           </div>
         </div>
 
-        <h3>What makes it harder?</h3>
-        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
-        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+        <h3>Perché è più difficile?</h3>
+        <p>Nell’esercizio sai già quali note confrontare. In una canzone devi prima <strong>seguire una voce</strong> e <strong>scegliere due note consecutive</strong> di quella voce. Se passi da una nota grave del pianoforte al flauto, senti un intervallo completamente diverso.</p>
+        <p>Anche il ritmo conta. Prima avevi il tempo di canticchiare il Do. Nella melodia il Mi arriva appena un quarto di secondo dopo il Do. Quel Mi lungo si nota molto di più. Parti da lì.</p>
 
         <div class="article-highlight-box">
-          <h3>Work back one note from the long note</h3>
-          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <h3>Dalla nota lunga torna indietro di una nota</h3>
+          <p>Ascolta il flauto senza il pianoforte. Canta insieme al flauto il Mi lungo al centro. Riascolta e aggiungi la nota breve che lo precede.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flauto solo</button>
           </div>
           <div class="interval-contour" dir="ltr" aria-hidden="true">
-            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+            <span data-pitch="E">Mi</span><span data-pitch="D">Re</span><span class="target" data-pitch="C">Do</span><span class="target" data-pitch="E">Mi</span><span data-pitch="F">Fa</span><span data-pitch="D">Re</span><span data-pitch="C">Do</span>
           </div>
-          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+          <p>Il flauto suona Mi – Re – <strong>Do – Mi</strong> – Fa – Re – Do. La terza e la quarta nota formano la terza maggiore che cerchi.</p>
         </div>
 
-        <h3>Can you already hear the next note?</h3>
-        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <h3>Senti già la nota successiva?</h3>
+        <p>Stavolta il flauto si ferma dopo il Do. Immagina la nota successiva e cantala sulla sillaba «la». Poi ascolta la frase intera e canta insieme al flauto con l’accompagnamento del pianoforte.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Fino al Do</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Verifica col pianoforte</button>
         </div>
 
-        <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <h3>Come ti aiuta una canzone che conosci?</h3>
+        <p>L’inizio di una canzone può aiutarti a dare un nome a una terza. Ma forse riconosci il salto solo se anche il ritmo e le note successive coincidono con la canzone. Canta solo le prime due note. Fermati dopo la seconda. Cantale velocemente, poi lentamente e infine da un’altra nota iniziale.</p>
 
         <div class="article-highlight-box">
-          <h3>Listening test with a new starting note</h3>
-          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <h3>Prova con una nuova nota iniziale</h3>
+          <p>Entrambe le melodie iniziano con Sol e Fa. Ascolta il salto dalla <strong>seconda alla terza nota</strong>. In quale melodia il flauto sale di una terza maggiore a partire dal Fa?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodia A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodia B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Soluzione della prova</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+              <p><strong>Melodia B.</strong> Dal Fa al La ci sono quattro semitoni, come dal Do al Mi. Nella melodia A il flauto va dal Fa al La♭, salendo di soli tre semitoni. È una terza minore. Canta il Fa in entrambi gli esempi e nota di quanto devi salire subito dopo.</p>
             </div>
           </details>
         </div>
 
-        <h3>Try it with your next song</h3>
-        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+        <h3>La prossima canzone che ascolti</h3>
+        <p>Cerca una nota lunga nel ritornello. Torna indietro di qualche secondo. Canta solo la nota che la precede e poi la nota lunga. Ripeti le due note sulla sillaba «la», senza le parole. Hai appena creato il tuo esercizio sugli intervalli.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_IT = {"2,1":"<strong>Ottava (2 : 1):</strong> In 2 onde verdi lunghe entrano esattamente <strong>4 onde arancioni lunghe la metà</strong>. Nella traccia 3, il disegno complessivo si ripete identico a ogni linea tratteggiata: per questo l’ottava si fonde quasi in un unico suono.","3,2":"<strong>Quinta giusta (3 : 2):</strong> Mentre la fondamentale traccia 2 onde verdi lunghe, la nota acuta disegna esattamente <strong>3 onde arancioni</strong>. Tornano a coincidere in modo pulito ogni 2 onde: stabile, aperta e potente.","4,3":"<strong>Quarta giusta (4 : 3):</strong> 3 onde verdi si incontrano esattamente con 4 onde arancioni, e poi l’intero schema ricomincia sincronizzato da zero.","5,4":"<strong>Terza maggiore (5 : 4):</strong> 4 cicli verdi si incrociano con 5 cicli arancioni. Nella traccia 3 si forma una curva morbida e arrotondata: il calore degli accordi maggiori.","6,5":"<strong>Terza minore (6 : 5):</strong> 5 onde verdi contro 6 arancioni: un po’ più serrato della terza maggiore; quel leggero movimento d’onda dona al minore il suo colore emotivo.","5,3":"<strong>Sesta maggiore (5 : 3):</strong> Rapporto 1,67 : 1, il rivolto della terza minore. Ampia, cantabile e piacevolmente distesa.","45,32":"<strong>Tritono (45 : 32):</strong> Le creste arancioni si rifiutano di allinearsi alla griglia verde. Osserva la traccia 3: una curva a denti di sega carica di tensione!","16,15":"<strong>Seconda minore (16 : 15):</strong> Le due onde hanno quasi la stessa velocità, ma si sfasano pian piano creando quei rigonfiamenti prima larghi e poi sottili nella traccia 3 (battimento)."};

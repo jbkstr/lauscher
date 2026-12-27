@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/intervalle-in-songs` · „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Hörvergleich, Mitsingen und Selbsttest auf DE und EN umgesetzt. Weitere Sprachen nach Rücksprache.
+- `codex/intervalle-in-songs` · „Warum erkenne ich Intervalle in Songs nicht wieder?“ mit Hörvergleich, Mitsingen und Selbsttest in allen 14 Sprachen umgesetzt. Pull Request nach Rücksprache.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -3291,64 +3291,64 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Бас із динаміка телефона</h3>
         <p>Можливо, тобі знайоме це звучання маленького динаміка. Він ледь відтворює найнижчі ноти басової лінії, а ти все одно можеш її наспівувати. Часто самих обертонів досить, щоб стежити за рухом баса.</p>
       </div>
-    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Чому я не впізнаю інтервали в піснях?","subtitle":"Знайди в мелодії велику терцію й заспівай пропущену ноту.","tag":"Інтервали в піснях","render":() => `
       <div class="article-body song-intervals">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Where’s the leap?</h2>
-        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+        <span class="k-card-tag tag-sage">Слуховий експеримент</span>
+        <h2>Де ховається стрибок?</h2>
+        <p class="article-lead">Дві ноти, мить на роздуми — і ти знаєш відповідь. А в пісні, поки ти думаєш, мелодія вже на три ноти попереду. Спробуй кілька способів знову знайти це місце.</p>
 
         <div class="article-highlight-box">
-          <h3>On its own, then in a phrase</h3>
-          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <h3>Спочатку окремо, потім у мелодії</h3>
+          <p>Послухай дві ноти флейти й наспівай їх. Від До вгору до Мі чотири півтони, тобто <strong>велика терція</strong>. Тепер послухай мелодію з фортепіано. Підніми палець, щойно почуєш такий самий стрибок у партії флейти.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Лише До й Мі</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Флейта з фортепіано</button>
           </div>
         </div>
 
-        <h3>What makes it harder?</h3>
-        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
-        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+        <h3>Чому так складніше?</h3>
+        <p>У вправі ти вже знаєш, які дві ноти порівнювати. У пісні спершу треба <strong>стежити за одним голосом</strong> і <strong>вибрати в ньому дві ноти, що йдуть одна за одною</strong>. Якщо переключишся з низької ноти фортепіано на флейту, почуєш зовсім інший інтервал.</p>
+        <p>Ритм теж має значення. У першому прикладі був час наспівати До. У мелодії Мі звучить уже за чверть секунди після До. Це довге Мі набагато помітніше. Почни з нього.</p>
 
         <div class="article-highlight-box">
-          <h3>Work back one note from the long note</h3>
-          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <h3>Повернися на одну ноту назад від довгої</h3>
+          <p>Послухай флейту без фортепіано. Підспівай довге Мі посередині. Послухай іще раз і додай коротку ноту перед ним.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Лише флейта</button>
           </div>
           <div class="interval-contour" dir="ltr" aria-hidden="true">
-            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+            <span data-pitch="E">Мі</span><span data-pitch="D">Ре</span><span class="target" data-pitch="C">До</span><span class="target" data-pitch="E">Мі</span><span data-pitch="F">Фа</span><span data-pitch="D">Ре</span><span data-pitch="C">До</span>
           </div>
-          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+          <p>Флейта грає Мі – Ре – <strong>До – Мі</strong> – Фа – Ре – До. Третя й четверта ноти утворюють велику терцію, яку ти шукаєш.</p>
         </div>
 
-        <h3>Can you already hear the next note?</h3>
-        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <h3>Уже чуєш наступну ноту?</h3>
+        <p>Цього разу флейта замовкає після До. Уяви наступну ноту й заспівай її на склад «ла». Потім увімкни всю фразу й підспівуй флейті під акомпанемент фортепіано.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ До ноти До включно</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Перевірити з фортепіано</button>
         </div>
 
-        <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <h3>Як допомагає знайома пісня?</h3>
+        <p>Початок знайомої пісні може підказати, що ти чуєш терцію. Але, можливо, ти впізнаєш стрибок, лише коли ритм і наступні ноти теж збігаються з піснею. Заспівай тільки перші дві ноти. Зупинися після другої. Заспівай обидві швидко, потім повільно й нарешті від іншого початкового тону.</p>
 
         <div class="article-highlight-box">
-          <h3>Listening test with a new starting note</h3>
-          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <h3>Слуховий тест із новим початковим тоном</h3>
+          <p>Обидві мелодії починаються з нот Соль і Фа. Прислухайся до стрибка від <strong>другої ноти до третьої</strong>. У якій мелодії флейта піднімається від Фа на велику терцію?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Мелодія A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Мелодія B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Відповідь до слухового тесту</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+              <p><strong>Мелодія B.</strong> Від Фа до Ля чотири півтони, як і від До до Мі. У мелодії A флейта піднімається від Фа до Ля♭ лише на три півтони. Це мала терція. Підспівай Фа в обох прикладах і зверни увагу, наскільки вище треба співати далі.</p>
             </div>
           </details>
         </div>
 
-        <h3>Try it with your next song</h3>
-        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+        <h3>Коли слухатимеш наступну пісню</h3>
+        <p>Знайди довгу ноту в приспіві. Відмотай запис на кілька секунд назад. Заспівай лише ноту перед довгою, а потім саму довгу ноту. Повтори ці дві ноти без слів на склад «ла». Ось і твоя власна вправа на інтервали з пісні.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_UK = {"2,1":"<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.","3,2":"<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.","4,3":"<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.","5,4":"<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.","6,5":"<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.","5,3":"<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.","45,32":"<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!","16,15":"<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."};

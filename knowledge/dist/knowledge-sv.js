@@ -3347,64 +3347,64 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Basen från mobilens högtalare</h3>
         <p>Du kanske har märkt det med en liten högtalare. Den återger knappt de lägsta tonerna i en basgång, men ändå kan du nynna med. Ofta räcker övertonerna för att du ska kunna följa basgången.</p>
       </div>
-    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Why can’t I recognize intervals in songs?","subtitle":"Find a major third in a melody and sing the missing note.","tag":"Intervals in songs","render":() => `
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Varför känner jag inte igen intervall i låtar?","subtitle":"Hitta en stor ters i en melodi och sjung tonen som saknas.","tag":"Intervall i låtar","render":() => `
       <div class="article-body song-intervals">
-        <span class="k-card-tag tag-sage">Listening experiment</span>
-        <h2>Where’s the leap?</h2>
-        <p class="article-lead">Two notes, a moment to think, and you know the answer. In a song, the melody has already moved on by three notes while you’re still thinking. Try a few ways to find that spot again.</p>
+        <span class="k-card-tag tag-sage">Lyssningsexperiment</span>
+        <h2>Var finns språnget?</h2>
+        <p class="article-lead">Två toner, en stund att tänka och du vet svaret. I en låt har melodin redan hunnit tre toner längre medan du fortfarande funderar. Prova vad som hjälper dig att hitta tillbaka till rätt ställe.</p>
 
         <div class="article-highlight-box">
-          <h3>On its own, then in a phrase</h3>
-          <p>Listen to the two flute notes and hum them back. From C up to E is four semitones, a <strong>major third</strong>. Now play the melody with piano. Lift a finger when you hear the flute make that same leap.</p>
+          <h3>Först för sig, sedan mitt i melodin</h3>
+          <p>Lyssna på de två flöjttonerna och härma dem genom att nynna. Från C upp till E är det fyra halvtoner, en <strong>stor ters</strong>. Spela nu melodin med piano. Lyft ett finger när du hör flöjten göra samma språng.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C and E alone</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flute with piano</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Bara C och E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flöjt med piano</button>
           </div>
         </div>
 
-        <h3>What makes it harder?</h3>
-        <p>In an exercise, you already know which two notes to compare. In a song, you first have to <strong>follow one part</strong> and <strong>pick two consecutive notes</strong> in it. If you switch from a low piano note to the flute, you’ll hear a very different interval.</p>
-        <p>Rhythm matters, too. You had time to hum the C in the first example. In the melody the E comes just a quarter of a second after the C. That long E stands out much more. That gives you a place to start.</p>
+        <h3>Vad gör det svårare?</h3>
+        <p>I övningen vet du redan vilka två toner du ska jämföra. I en låt behöver du först <strong>följa en stämma</strong> och <strong>välja två toner som följer direkt på varandra</strong> i den stämman. Om du växlar från en låg pianoton till flöjten hör du ett helt annat intervall.</p>
+        <p>Rytmen spelar också in. Först hade du tid att nynna på C:et. I melodin kommer E:et bara en kvarts sekund efter C:et. Det långa E:et är mycket lättare att lägga märke till. Börja där.</p>
 
         <div class="article-highlight-box">
-          <h3>Work back one note from the long note</h3>
-          <p>Listen to the flute without the piano. Sing along with the long E in the middle. Listen again and add the short note just before it.</p>
+          <h3>Gå en ton tillbaka från den långa tonen</h3>
+          <p>Lyssna på flöjten utan piano. Sjung med i det långa E:et i mitten. Lyssna igen och ta med den korta tonen precis före.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flute alone</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Enbart flöjt</button>
           </div>
           <div class="interval-contour" dir="ltr" aria-hidden="true">
             <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
           </div>
-          <p>The flute plays E – D – <strong>C – E</strong> – F – D – C. The third and fourth notes form the major third you’re looking for.</p>
+          <p>Flöjten spelar E – D – <strong>C – E</strong> – F – D – C. Den tredje och fjärde tonen bildar den stora ters du letar efter.</p>
         </div>
 
-        <h3>Can you already hear the next note?</h3>
-        <p>This time the flute stops after C. Imagine the next note, then sing it on “la.” Play the whole phrase and sing along over the piano.</p>
+        <h3>Hör du redan nästa ton?</h3>
+        <p>Nu stannar flöjten efter C:et. Föreställ dig hur nästa ton låter och sjung den på ”la”. Spela sedan hela frasen och sjung med flöjten till pianots ackompanjemang.</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Up to C</button>
-          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Check with piano</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Till och med C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Kolla med piano</button>
         </div>
 
-        <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <h3>Hur kan en bekant låt hjälpa?</h3>
+        <p>Början av en låt kan hjälpa dig att sätta namn på en ters. Men kanske känner du bara igen språnget när rytmen och de följande tonerna också stämmer med låten. Sjung bara de två första tonerna. Stanna efter den andra. Sjung dem snabbt, sedan långsamt och till sist från en annan startton.</p>
 
         <div class="article-highlight-box">
-          <h3>Listening test with a new starting note</h3>
-          <p>Both melodies start with G and F. Listen for the leap from the <strong>second note to the third</strong>. In which melody does the flute go up a major third from F?</p>
+          <h3>Lyssningstest med ny startton</h3>
+          <p>Båda melodierna börjar med G och F. Lyssna efter språnget från <strong>andra till tredje tonen</strong>. I vilken melodi går flöjten upp en stor ters från F?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melody A</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melody B</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodi A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodi B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Listening test answer</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Svar på lyssningstestet</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p><strong>Melody B.</strong> From F to A is four semitones, just like C to E. In melody A the flute goes from F to A♭, up just three semitones. That’s a minor third. Sing the F in both examples and notice how far up you have to go next.</p>
+              <p><strong>Melodi B.</strong> Från F till A är det fyra halvtoner, precis som från C till E. I melodi A går flöjten från F till Ass, bara tre halvtoner upp. Det är en liten ters. Sjung med i F:et i båda exemplen och lägg märke till hur långt upp du behöver gå sedan.</p>
             </div>
           </details>
         </div>
 
-        <h3>Try it with your next song</h3>
-        <p>Find a long note in the chorus. Go back a few seconds. Sing just the note before it and then the long note itself. Repeat the two notes on “la” without the words. You’ve just turned a song into your own interval exercise.</p>
+        <h3>Nästa gång du hör en låt</h3>
+        <p>Leta upp en lång ton i refrängen. Spola tillbaka några sekunder. Sjung bara tonen precis före och sedan den långa tonen. Upprepa de två tonerna på ”la” utan texten. Nu har du gjort en egen intervallövning av låten.</p>
       </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_SV = {"2,1":"<strong>Oktav (2 : 1):</strong> På två långa gröna grundtonsvågor går exakt <strong>4 hälften så långa orange vågor</strong>. I spår 3 upprepas den gemensamma formen likadant vid varje streckad lodrät linje. Därför smälter oktaver nästan ihop till en enda ton.","3,2":"<strong>Ren kvint (3 : 2):</strong> Medan grundtonen gör 2 långa gröna vågor ritar den övre tonen exakt <strong>3 orange vågor</strong>. Varannan svängning möts de exakt igen: stabilt, öppet och kraftfullt.","4,3":"<strong>Ren kvart (4 : 3):</strong> 3 gröna svängningar passar exakt mot 4 orange, sedan börjar hela mönstret om i takt.","5,4":"<strong>Stor ters (5 : 4):</strong> 4 gröna svängningar möter 5 orange. Spår 3 ritar en mjuk, rullande våg, den varma klangen bakom durackorden.","6,5":"<strong>Liten ters (6 : 5):</strong> 5 gröna svängningar mot 6 orange. Vågorna ligger lite tätare än i den stora tersen och ger mollen dess själfulla färg.","5,3":"<strong>Stor sext (5 : 3):</strong> Förhållandet 1,67 : 1, den lilla tersens omvändning. Vid, sånglig och behagligt lugn.","45,32":"<strong>Tritonus (45 : 32):</strong> De orange vågtopparna vägrar passa in i det gröna rutnätet. Se hur spår 3 blir taggigt och oroligt av spänning!","16,15":"<strong>Liten sekund (16 : 15):</strong> Båda vågorna är nästan lika snabba och glider långsamt i och ur fas. Det ger de pulserande tjocka och tunna partierna i spår 3 (svävning)."};
