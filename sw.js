@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-d3acdce4e252";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-9111ccb0e401";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -231,7 +231,7 @@ const PRECACHE_KEYS = {
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=39c850ef45c2",
   "./js/notation-melody-entry.js": "./js/notation-melody-entry.js?h=a61591da9853",
   "./js/notation-rhythm-entry.js": "./js/notation-rhythm-entry.js?h=ee2312582df3",
-  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=a947ce0de1d7",
+  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=888dbb537b67",
   "./js/voice-dictation.js": "./js/voice-dictation.js?h=5d5c2bbdd183",
   "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
   "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=7434bc48c2a6",

@@ -119,6 +119,7 @@ const MELODY_DICT_LEVEL_CONFIGS = Object.freeze({
     barCount: 4,
     meters: Object.freeze(["4/4", "3/4", "6/8"]),
     minor: true,
+    crossBarTieChance: 0.45,
     patternsByMeter: Object.freeze({
       "4/4": Object.freeze([
         Object.freeze({ id: "md5_44_dqeh",   tokens: Object.freeze(["dq", "e", "h"]) }),
@@ -223,7 +224,7 @@ function melodyDictationLevelSub(level) {
     case 2: return tr("Dreiertakt mit Punktierungen", "Triple meter with dotted values");
     case 3: return tr("Vier Takte mit Pausen, Punktierung & Bindung", "Four bars with rests, dots & ties");
     case 4: return tr("Zusammengesetzter 6/8-Takt in Dur", "Compound 6/8 meter in major");
-    case 5: return tr("4/4, 3/4 & 6/8 mit erhöhtem Leitton", "4/4, 3/4 & 6/8 with raised leading tone");
+    case 5: return tr("4/4, 3/4 & 6/8 mit erhöhtem Leitton & Haltebögen", "4/4, 3/4 & 6/8 with raised leading tone & ties");
     case 6: return tr("Dur & harmonisch Moll · Kadenz & eigene Vorzeichen", "Major & harmonic minor · cadence & own key signature");
     default: return "";
   }
@@ -649,7 +650,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
 }
 
 // =====================================================================
-// Aufgaben-Generator (nutzt C1c-Spelling & resolveMelodyEntryNotes)
+// Aufgaben-Generator (nutzt C1c-Spelling & resolveMelodyDictationBars)
 // =====================================================================
 
 /**
@@ -707,63 +708,62 @@ function buildMelodyDictationTargetBars(sig, meterKey, patternList, degrees, min
   const scale = getSolfegeScaleSteps(minor ? "minor" : "major", minor ? "harmonic-minor" : "major");
   // Zuerst alle Events aus den Mustern parsen und den Klang-Anschlägen (ohne gebundene Folgenoten) Stufen zuweisen
   const rawBars = patternList.map(p => parseRhythmPatternTokens(p.tokens));
-  const timeline = [];
-  const pitches = [];
+  // Ein Haltebogen am Taktende bindet auch die erste Note des Folgetakts
   let degIdx = 0;
+  let tiedFromPrev = false;
+  let lastPitch = null;
 
-  rawBars.forEach((bar, barIdx) => {
-    let tiedFromPrev = false;
-    let lastPitch = null;
-    bar.forEach((ev, evIdx) => {
-      if (ev.kind === "note") {
-        let pitch;
-        if (tiedFromPrev && lastPitch) {
-          pitch = lastPitch;
-        } else {
-          const entry = degrees[Math.min(degIdx, degrees.length - 1)];
-          degIdx++;
-          let d;
-          let octShift = baseOctaveShift;
-          if (typeof entry === "object" && entry !== null) {
-            d = Number(entry.degreeIdx) || 0;
-            octShift += Number(entry.octaveShift) || 0;
-          } else {
-            const signed = Number(entry) || 0;
-            octShift += Math.floor(signed / 7) * 12;
-            d = ((signed % 7) + 7) % 7;
-          }
-          pitch = spellMelodyPitch(tonic.midi + scale[d].semitones + octShift, d, { keySig: sig, tonicLetter: tonic.letter });
-        }
-        timeline.push({ bar: barIdx, evIdx, gap: -1 });
-        pitches.push(pitch);
-        lastPitch = pitch;
-        tiedFromPrev = Boolean(ev.tiedToNext);
-      } else {
-        tiedFromPrev = false;
-        lastPitch = null;
-      }
-    });
-  });
-
-  // Takt-Vorzeichenregel zentral über C1c-Funktion resolveMelodyEntryNotes berechnen
-  const resolvedNotes = resolveMelodyEntryNotes(sig, timeline, pitches);
-  let notePtr = 0;
-  return rawBars.map(bar => bar.map(ev => {
-    if (ev.kind === "rest") {
-      return { kind: "rest", base: ev.base, dotted: ev.dotted, ticks: ev.ticks, tiedToNext: false, staffStep: null, sign: 0, accidental: null };
+  const bars = rawBars.map(bar => bar.map(ev => {
+    const { kind, base, dotted, ticks } = ev;
+    if (kind === "rest") {
+      tiedFromPrev = false;
+      lastPitch = null;
+      return { kind, base, dotted, ticks, tiedToNext: false, staffStep: null, sign: 0, accidental: null };
     }
-    const n = resolvedNotes[notePtr++];
-    return {
-      kind: "note",
-      base: ev.base,
-      dotted: ev.dotted,
-      ticks: ev.ticks,
-      tiedToNext: ev.tiedToNext,
-      staffStep: n.staffStep,
-      sign: n.shownAccidental,
-      accidental: n.accidental
-    };
+    let pitch = tiedFromPrev ? lastPitch : null;
+    if (!pitch) {
+      const entry = degrees[Math.min(degIdx, degrees.length - 1)];
+      degIdx++;
+      let d;
+      let octShift = baseOctaveShift;
+      if (typeof entry === "object" && entry !== null) {
+        d = Number(entry.degreeIdx) || 0;
+        octShift += Number(entry.octaveShift) || 0;
+      } else {
+        const signed = Number(entry) || 0;
+        octShift += Math.floor(signed / 7) * 12;
+        d = ((signed % 7) + 7) % 7;
+      }
+      pitch = spellMelodyPitch(tonic.midi + scale[d].semitones + octShift, d, { keySig: sig, tonicLetter: tonic.letter });
+    }
+    lastPitch = pitch;
+    tiedFromPrev = Boolean(ev.tiedToNext);
+    return { kind, base, dotted, ticks, tiedToNext: tiedFromPrev, staffStep: pitch.staffStep, sign: 0, accidental: pitch.accidental };
   }));
+
+  // Sichtbare Vorzeichen nach derselben Taktregel setzen, mit der auch bewertet und gezeichnet wird
+  const resolved = resolveMelodyDictationBars(sig, bars, { clefId: "treble", draftMode: false });
+  return bars.map((bar, b) => bar.map((ev, i) =>
+    ev.kind === "note" ? { ...ev, sign: resolved[b][i].note.shownAccidental } : ev
+  ));
+}
+
+/**
+ * Bindet eine zufällige kurze Schlussnote (höchstens ein Schlag) an die erste Note des Folgetakts,
+ * sodass eine Synkope über den Taktstrich entsteht. Ohne passende Stelle bleiben die Muster unverändert.
+ */
+function addMelodyDictationCrossBarTie(patterns, ticksPerBeat) {
+  const candidates = [];
+  for (let i = 0; i < patterns.length - 1; i++) {
+    const last = parseRhythmPatternTokens(patterns[i].tokens.slice(-1))[0];
+    const nextFirst = parseRhythmPatternTokens(patterns[i + 1].tokens.slice(0, 1))[0];
+    if (last.kind === "note" && last.ticks <= ticksPerBeat && nextFirst.kind === "note") candidates.push(i);
+  }
+  if (!candidates.length) return patterns;
+  const idx = candidates[Math.floor(Math.random() * candidates.length)];
+  return patterns.map((p, i) => i === idx
+    ? { id: `${p.id}~`, tokens: [...p.tokens.slice(0, -1), `${p.tokens[p.tokens.length - 1]}~`] }
+    : p);
 }
 
 function resolveMelodyDictationKeySigForLevel(level, keyMode, excludeSig = null) {
@@ -794,7 +794,7 @@ function pickMelodyDictationExerciseData(level, keySignatureId, preferredMeter =
   const pool = cfg.patternsByMeter[meterKey];
   const endings = cfg.endingByMeter[meterKey];
 
-  const chosen = [];
+  let chosen = [];
   for (let i = 0; i < cfg.barCount; i++) {
     const list = i === cfg.barCount - 1 ? endings : pool;
     const prevId = i > 0 ? chosen[i - 1].id : null;
@@ -803,11 +803,15 @@ function pickMelodyDictationExerciseData(level, keySignatureId, preferredMeter =
     chosen.push(src[Math.floor(Math.random() * src.length)]);
   }
 
-  // Anzahl neuer Ton-Anschläge (gebundene Folgenoten wiederholen ihre Vorgängernote)
+  if (cfg.crossBarTieChance && Math.random() < cfg.crossBarTieChance) {
+    chosen = addMelodyDictationCrossBarTie(chosen, meter.ticksPerBeat);
+  }
+
+  // Anzahl neuer Ton-Anschläge (gebundene Folgenoten wiederholen ihre Vorgängernote, auch über den Taktstrich)
   let attackCount = 0;
+  let tied = false;
   for (const pat of chosen) {
     const events = parseRhythmPatternTokens(pat.tokens);
-    let tied = false;
     for (const ev of events) {
       if (ev.kind === "note") {
         if (!tied) attackCount++;
@@ -1954,14 +1958,15 @@ function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xS
       const dotY = step % 2 === 0 ? y - 3 : y;
       evParts.push(`<circle cx="${(cx + 10.2).toFixed(1)}" cy="${dotY.toFixed(1)}" r="2.0" fill="currentColor"/>`);
     }
-    // Haltebogen (taktintern sowie taktübergreifend herein/hinaus)
+    // Haltebogen (taktintern sowie taktübergreifend herein/hinaus). Beide Hälften über den Taktstrich
+    // treffen sich dort waagerecht auf Scheitelhöhe, damit ein Bogen ohne Knick entsteht
     if (idx === 0 && (crossBarTieIn || ev.tiedFromPrevBar)) {
       const dir = stemUp ? 1 : -1;
       const lx = barLeftX != null ? barLeftX : (xStart - 16);
       const startY = y + dir * 6;
-      const ctrlY = y + dir * 13.5;
+      const topY = y + dir * 11;
       const midX = (lx + cx) / 2;
-      evParts.push(`<path class="melody-dict-tie is-cross-bar-in" d="M${lx.toFixed(1)} ${(startY + dir * 2).toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${(cx - 2).toFixed(1)} ${startY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
+      evParts.push(`<path class="melody-dict-tie is-cross-bar-in" d="M${lx.toFixed(1)} ${topY.toFixed(1)} Q${midX.toFixed(1)} ${topY.toFixed(1)} ${(cx - 2).toFixed(1)} ${startY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
     }
     if (ev.tiedToNext) {
       const dir = stemUp ? 1 : -1;
@@ -1976,8 +1981,8 @@ function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xS
         const rxEnd = barRightX != null ? barRightX : (xEnd + 11);
         const midX = (cx + rxEnd) / 2;
         const startY = y + dir * 6;
-        const ctrlY = y + dir * 13.5;
-        evParts.push(`<path class="melody-dict-tie is-cross-bar" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${rxEnd.toFixed(1)} ${(startY + dir * 2).toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
+        const topY = y + dir * 11;
+        evParts.push(`<path class="melody-dict-tie is-cross-bar" d="M${(cx + 2).toFixed(1)} ${startY.toFixed(1)} Q${midX.toFixed(1)} ${topY.toFixed(1)} ${rxEnd.toFixed(1)} ${topY.toFixed(1)}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>`);
       } else {
         const startY = y + dir * 6;
         const ctrlY = y + dir * 13;
@@ -2548,6 +2553,10 @@ registerExerciseMode(MELODY_DICT_MODE_ID, {
         tr(
           "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.",
           "An accidental applies to the same note in the same octave until the bar line. Errors are reported per bar for rhythm and pitch."
+        ),
+        tr(
+          "Klingt ein Ton über den Taktstrich weiter, notiere ihn in beiden Takten mit Haltebogen. Das Vorzeichen gilt dabei weiter.",
+          "If a note keeps sounding across the bar line, write it in both bars with a tie. The accidental carries over."
         )
       ],
       startCta: () => tr("Gemeinsam üben", "Practice together")

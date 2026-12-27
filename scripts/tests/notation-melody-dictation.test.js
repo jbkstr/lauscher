@@ -441,8 +441,10 @@ module.exports = t => {
         sb.updatePlayButtonUI(false);
         // Die Bühne verweist auf den Knopf, er spielt eine Melodie und keinen einzelnen Ton
         assert.match(sb.document.getElementById("playBtn").innerHTML, />Abspielen</, label);
-        const notes = ex.targetBars.length && sb.resolveMelodyDictationBars(ex.keySignatureId, ex.targetBars, { clefId: "treble", draftMode: false })
-          .reduce((sum, bar) => sum + sb.melodyBarToSoundSpans(bar).spans.length, 0);
+        // Ein über den Taktstrich gebundener Ton (Stufe 5) klingt durch und zählt als ein Anschlag
+        const notes = sb.melodyBarsToSoundSpans(
+          sb.resolveMelodyDictationBars(ex.keySignatureId, ex.targetBars, { clefId: "treble", draftMode: false }), ex.barTicks
+        ).spans.length;
         const chordCount = () => steps().filter(c => c.args[3] === "cadence").length;
 
         // Stufe 6 behält ihre Kadenz bei jedem Abspielen
@@ -864,6 +866,70 @@ module.exports = t => {
     const svg = sb.buildMelodyDictationSVG(ex);
     assert.ok(svg.includes("is-cross-bar\""), "Ausgehender Melodie-Haltebogen fehlt");
     assert.ok(svg.includes("is-cross-bar-in"), "Hereinkommender Melodie-Haltebogen fehlt");
+    // Beide Hälften treffen sich am Taktstrich im selben Punkt und laufen dort waagerecht: ein Bogen ohne Knick
+    const out = svg.match(/is-cross-bar" d="M\S+ \S+ Q\S+ (\S+) (\S+) (\S+)"/).slice(1).map(Number);
+    const inc = svg.match(/is-cross-bar-in" d="M(\S+) (\S+) Q\S+ (\S+) /).slice(1).map(Number);
+    assert.ok(Math.abs(out[1] - inc[0]) < 2, `Lücke am Taktstrich: ${out[1]} / ${inc[0]}`);
+    assert.deepEqual([out[0], inc[1], inc[2]], [out[2], out[2], out[2]]);
     assert.deepEqual(require("./lib/svg.js").checkMarkup(svg), []);
+  });
+
+  t.test("Taktübergreifende Haltebögen als Aufgabe: nur Stufe 5, gleicher Ton, Synkope, Vorzeichen & Musterlösung", { tier: "standard" }, (ctx) => {
+    ctx.resetAppState();
+    const crossTies = ex => ex.targetBars.slice(0, -1).filter(bar => bar[bar.length - 1].tiedToNext).length;
+    const n = ctx.iterations({ fast: 60, standard: 300, deep: 2000 });
+    for (const level of [1, 2, 3, 4, 6]) {
+      for (let i = 0; i < 20; i++) {
+        assert.equal(crossTies(sb.createMelodyDictationExercise({ level, keySignatureId: "none" })), 0, `Stufe ${level} ohne Bogen über den Taktstrich`);
+      }
+    }
+
+    const sigs = Object.keys(getLex("NOTATION_KEY_SIGNATURES"));
+    const tiedMeters = new Set();
+    let tiedCount = 0;
+    let tiedLeading = 0;
+    for (let i = 0; i < n; i++) {
+      const sig = sigs[i % sigs.length];
+      const ex = sb.createMelodyDictationExercise({ level: 5, keySignatureId: sig });
+      const count = crossTies(ex);
+      assert.ok(count <= 1, "Höchstens ein Bogen über den Taktstrich je Aufgabe");
+      assert.equal(ex.targetBars[3][ex.targetBars[3].length - 1].tiedToNext, false, "Der letzte Takt endet ohne offenen Bogen");
+      assert.equal(ex.patternIds.some(id => id.endsWith("~")), count === 1, "Der Aufgabenschlüssel unterscheidet die gebundene Fassung");
+
+      const resolved = sb.resolveMelodyDictationBars(sig, ex.targetBars, { clefId: "treble", draftMode: false });
+      const spans = Array.from(sb.melodyBarsToSoundSpans(resolved, ex.barTicks).spans);
+      assert.ok([0, 7].includes(((spans[spans.length - 1].midi - ex.rootMidi) % 12 + 12) % 12), "Die Melodie endet weiter auf Grundton oder Quinte");
+      assert.equal(sb.evaluateMelodyDictation(sig, ex.targetBars, ex.targetBars, ex.barTicks, "treble").status, "correct");
+      if (!count) continue;
+
+      tiedCount++;
+      tiedMeters.add(ex.meterKey);
+      const b = ex.targetBars.slice(0, -1).findIndex(bar => bar[bar.length - 1].tiedToNext);
+      const last = resolved[b][resolved[b].length - 1];
+      const first = resolved[b + 1][0];
+      assert.ok(last.ticks <= ex.ticksPerBeat, "Gebunden wird nur eine kurze Schlussnote");
+      assert.equal(first.kind, "note");
+      assert.equal(first.note.midi, last.note.midi);
+      assert.equal(first.tiedFromPrevBar, true);
+      assert.equal(first.sign, 0, "Die gebundene Note wiederholt das Vorzeichen nicht");
+      const line = (b + 1) * ex.barTicks;
+      assert.ok(spans.some(sp => sp.start < line && sp.end > line), "Der Ton klingt über den Taktstrich");
+      if (last.sign) tiedLeading++;
+
+      // Ohne den Bogen ist die Lösung falsch
+      const noTie = sb.cloneMelodyDictBars(ex.targetBars);
+      noTie[b][noTie[b].length - 1].tiedToNext = false;
+      const res = sb.evaluateMelodyDictation(sig, ex.targetBars, noTie, ex.barTicks, "treble");
+      assert.equal(res.status, "wrong");
+      assert.ok(Array.from(res.wrongBars).includes(b));
+    }
+    assert.ok(tiedCount > n * 0.2 && tiedCount < n * 0.65, `Bogen über den Taktstrich gelegentlich, nicht immer: ${tiedCount} von ${n}`);
+    assert.equal(tiedMeters.size, 3, "Alle drei Taktarten kommen mit Bogen vor");
+    if (n >= 300) assert.ok(tiedLeading > 0, "Auch der erhöhte Leitton wird gelegentlich übergebunden");
+
+    // Gebundener Leitton in a-Moll: Folgenote ohne Kreuz, ein neuer Anschlag im selben Takt braucht es wieder
+    const bars = sb.buildMelodyDictationTargetBars("none", "4/4",
+      [{ tokens: ["h", "q", "q~"] }, { tokens: ["q", "q", "h"] }], [0, 1, 6, 6, 7], true);
+    assert.deepEqual(Array.from(bars.flat(), ev => ev.sign), [0, 0, 1, 0, 1, 0]);
   });
 };
