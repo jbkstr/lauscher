@@ -19,8 +19,8 @@
 ## Gerade in Arbeit
 
 **Japanisch** (Claude 2, Zweig `claude/project-thread-159661`)
-- Fertig: alle App- und Wissenstexte, Glossar, Schrift Lauscher Sans JP, Silben mit ラ als Moll-Grundton, Android-Widget-Texte, Umbruchregeln.
-- Offen: Übungsansichten und Bedienhilfen auf Japanisch messen, danach Pull Request.
+- Fertig: alle App- und Wissenstexte, Glossar, Schrift Lauscher Sans JP, Silben mit ラ als Moll-Grundton, Android-Widget-Texte, Umbruchregeln. Alle Ansichten und Übungen auf Japanisch im Browser gemessen.
+- Offen: Pull Request nach Freigabe. Beim Zusammenführen mit Tschechisch die Sprachzahlen in README, RELEASING und i18n.md anpassen und die Pakete neu bauen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

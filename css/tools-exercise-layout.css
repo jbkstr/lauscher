@@ -1019,7 +1019,7 @@
   line-break: strict;
 }
 
-[data-lang="ja"] :is(h1, h2, h3, h4, h5, button, [role="button"], [class*="title"], [class*="label"], [class*="heading"], [class*="chip"], .stage-main) {
+[data-lang="ja"] :is(h1, h2, h3, h4, h5, button, [role="button"], [class*="title"], [class*="label"], [class*="heading"], [class*="chip"], [class*="prompt"], .stage-main, .stage-desc, #headerMainTitle) {
   word-break: auto-phrase;
 }
 

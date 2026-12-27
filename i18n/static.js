@@ -9540,7 +9540,7 @@ registerColocatedStatic({
     no: "Bass",
     el: "Μπάσο",
     fi: "Basso",
-    ja: "バス"
+    ja: "ベース"
   },
   "mixer.presetsHeading": {
     de: "Mix-Presets",
@@ -13568,7 +13568,7 @@ registerColocatedStatic({
     no: "Demo",
     el: "Demo",
     fi: "Demo",
-    ja: "Demo"
+    ja: "お手本"
   },
   "ex.demoBtnTitle": {
     de: "Übung einmal vormachen lassen",
@@ -15259,7 +15259,7 @@ registerColocatedStatic({
     no: "Hvorfor? (med løsning)",
     el: "Γιατί; (με λύση)",
     fi: "Miksi? (ratkaisu)",
-    ja: "なぜ？（答えを表示）"
+    ja: "理由と答え"
   },
   "whySound.intro": {
     de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",

@@ -6631,7 +6631,7 @@ registerColocatedPhrases({
     no: "Nashville-tallsystemet",
     el: "Nashville Number System",
     fi: "Nashvillen numerojärjestelmä",
-    ja: "ナッシュビル・ナンバー・システム"
+    ja: "ナッシュビル・ナンバー"
   },
   "Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen": {
     fr: "Convertir tonalité réelle, case du capo & positions d’accords",

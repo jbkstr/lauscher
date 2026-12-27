@@ -1221,7 +1221,7 @@ function renderFreeplayInstrumentGrid() {
     strings: typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.strings") : tr("Streicher", "Strings"),
     brass:   typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.brass")   : tr("Bläser", "Brass"),
     voice:   typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.voice")   : tr("Stimme", "Voice"),
-    bass:    typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.bass")    : tr("Bass", "Bass")
+    bass:    typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.bass")    : tr("Bass", "Bass", { ja: "ベース" })
   };
 
   grid.innerHTML = FREEPLAY_INSTRUMENT_KEYS.map(key => {

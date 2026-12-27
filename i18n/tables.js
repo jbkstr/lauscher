@@ -1620,7 +1620,7 @@ registerColocatedTables({
       sv: "Timing och i blindo",
       el: "Συγχρονισμός και χτύπημα στα τυφλά",
       fi: "Ajoitus ja sokkolento",
-      ja: "タイミングと\u200Bブラインドタップ"
+      ja: "タイミング練習"
     }
   },
   keyNames: {

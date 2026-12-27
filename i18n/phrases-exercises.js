@@ -11046,7 +11046,7 @@ registerColocatedPhrases({
     no: "Hør strykerflate",
     el: "Άκου το χαλί",
     fi: "Kuuntele matto",
-    ja: "主音パッドを聴く"
+    ja: "パッドを聴く"
   },
   "Streicher-Fläche hält den Grundton – gleich folgt das Klavier…": {
     fr: "La nappe de cordes tient la fondamentale – le piano arrive…",
