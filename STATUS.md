@@ -10,20 +10,19 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Codex | „Die Tonleiter, die niemals endet“ mit Shepard-Tonleiter in beiden Richtungen, drei einzeln hörbaren Oktavlagen und Pegelbalken in allen 14 Sprachen | [141](https://github.com/jbkstr/lauscher/pull/141) |
+| 27.12.2026 | Gemini | Master-Lautstärke bei Frischinstallation auf 85 % gesetzt und lokal (inkl. nativem Speicher-Spiegel) gespeichert; Bestands-Updates ohne gespeicherten Wert behalten 67 % | [140](https://github.com/jbkstr/lauscher/pull/140) |
 | 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 | 27.12.2026 | Codex | „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen, Dur-Moll-Vergleich und Solfège-Einstieg in allen 14 Sprachen | [138](https://github.com/jbkstr/lauscher/pull/138) |
 | 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136), [137](https://github.com/jbkstr/lauscher/pull/137) |
-| 27.12.2026 | Codex | „Wo ist die Eins?“ mit zwei Grooves, synchroner Zählhilfe und Einstieg ins Taktarttraining in allen 14 Sprachen | [135](https://github.com/jbkstr/lauscher/pull/135) |
-| 27.12.2026 | Account 1 | Android-Widgets im App-Design neu gezeichnet: App-Schrift und Theme-Farben, Übe-Überblick mit echtem Monatskalender, Hell/Dunkel nach Gerät, randlos mit sauberen Ecken, Tageswechsel per Wecker | [134](https://github.com/jbkstr/lauscher/pull/134) |
 
 ## Gerade in Arbeit
-
-Codex · `codex/shepard-tonleiter` · „Die Tonleiter, die niemals endet“ in allen 14 Sprachen mit drei einzeln hörbaren Oktavlagen. Offen ist der Hörtest auf Geräten.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
+- [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
 - [ ] Android: alle 5 Homescreen-Widgets testen, davor Sync (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
 - [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync

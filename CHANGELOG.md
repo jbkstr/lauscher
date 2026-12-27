@@ -14,6 +14,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “The note that isn’t there” lets you hear the missing fundamental, pick out individual overtones and compare two sounds with the same lowest frequency.
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 
+**Improved**
+- Fresh installations now start with a master volume of 85%. Changes to the master volume are saved locally on the device so restarts and app updates keep your volume setting, while existing installations keep their previous 67% level until you adjust the slider.
+
 **Fixed**
 - In the "Why? (with answer)" window, long labels on the button that leads to Knowledge now wrap onto two lines instead of running past its edge, for example in Norwegian, Swedish and Ukrainian. In Ukrainian, the arrow in "Neutral → Boosted" no longer sits on a line of its own, and a sentence about half cadences in Dutch now breaks in the right place.
 
