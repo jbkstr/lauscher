@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">مشق جاری رکھیں</string>
+    <string name="lauscher_widget_continue_desc">اپنی پچھلی مشق یا اگلے مرحلے پر سیدھے واپس جائیں۔</string>
+    <string name="lauscher_widget_continue_kicker_default">پچھلی مشق</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">مشق جاری رکھیں</string>
+
+    <string name="lauscher_widget_daily_round_label">روزانہ راؤنڈ</string>
+    <string name="lauscher_widget_daily_round_desc">وارم اپ، نکھار اور کچھ نیا شامل کرتے ہوئے اپنا روزانہ راؤنڈ شروع کریں۔</string>
+    <string name="lauscher_widget_daily_round_sub_default">وارم اپ، نکھار اور کچھ نیا</string>
+
+    <string name="lauscher_widget_path_label">سیکھنے کا راستہ</string>
+    <string name="lauscher_widget_path_desc">اپنے فعال راستے کی پیشرفت دیکھیں اور سیدھے وہاں جائیں۔</string>
+    <string name="lauscher_widget_path_title_default">سیکھنے کا راستہ چنیں</string>
+    <string name="lauscher_widget_path_sub_default">ہدف تک رہنمائی والے راستے – مرحلہ وار۔</string>
+
+    <string name="lauscher_widget_home_label">ہوم</string>
+    <string name="lauscher_widget_home_desc">مشق جاری رکھیں، سیکھنے کا راستہ، روزانہ راؤنڈ اور ابھی مشکل ایک ہی کارڈ میں۔</string>
+    <string name="lauscher_widget_tricky_context_default">ابھی مشکل</string>
+    <string name="lauscher_widget_tricky_action_default">موازنہ کریں</string>
+
+    <string name="lauscher_widget_overview_label">مشق کا خلاصہ</string>
+    <string name="lauscher_widget_overview_desc">ہفتہ وار ہدف اور حالیہ مشق کے دن ایک نظر میں۔</string>
+    <string name="lauscher_widget_overview_title_default">آپ کی مشق کا خلاصہ</string>
+    <string name="lauscher_widget_overview_sub_default">Lauscher میں خلاصہ کھولنے کے لیے ٹیپ کریں۔</string>
+</resources>

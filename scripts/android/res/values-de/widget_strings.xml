@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Weiterüben</string>
+    <string name="lauscher_widget_continue_desc">Direkt zurück in deine letzte Übung oder den nächsten Schritt.</string>
+    <string name="lauscher_widget_continue_kicker_default">Weiter mit</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Weiterüben</string>
+
+    <string name="lauscher_widget_daily_round_label">Tagesrunde</string>
+    <string name="lauscher_widget_daily_round_desc">Starte deine geführte Tagesrunde aus Aufwärmen, Feinschliff und Neuem.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Aufwärmen, Feinschliff &amp; Neues</string>
+
+    <string name="lauscher_widget_path_label">Weiter im Lernpfad</string>
+    <string name="lauscher_widget_path_desc">Zeigt deinen aktiven Lernpfad samt Fortschritt und führt direkt dorthin.</string>
+    <string name="lauscher_widget_path_title_default">Lernpfad wählen</string>
+    <string name="lauscher_widget_path_sub_default">Geführte Wege zu einem Ziel – in Etappen.</string>
+
+    <string name="lauscher_widget_home_label">Startseite (Kombi)</string>
+    <string name="lauscher_widget_home_desc">Weiterüben, Lernpfad, Tagesrunde und Gerade knifflig gemeinsam in einer Karte.</string>
+    <string name="lauscher_widget_tricky_context_default">Gerade knifflig</string>
+    <string name="lauscher_widget_tricky_action_default">Vergleichen</string>
+
+    <string name="lauscher_widget_overview_label">Übe-Übersicht</string>
+    <string name="lauscher_widget_overview_desc">Wochenziel und deine letzten Übungstage auf einen Blick.</string>
+    <string name="lauscher_widget_overview_title_default">Dein Übe-Überblick</string>
+    <string name="lauscher_widget_overview_sub_default">Tippen, um deine Übersicht in Lauscher zu öffnen.</string>
+</resources>

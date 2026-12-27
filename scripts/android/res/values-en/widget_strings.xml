@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Continue practicing</string>
+    <string name="lauscher_widget_continue_desc">Jump straight back into your last exercise or next step.</string>
+    <string name="lauscher_widget_continue_kicker_default">Continue with</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Continue</string>
+
+    <string name="lauscher_widget_daily_round_label">Daily round</string>
+    <string name="lauscher_widget_daily_round_desc">Start your guided daily round of warm-up, fine-tuning and something new.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Warm-up, fine-tuning &amp; something new</string>
+
+    <string name="lauscher_widget_path_label">Learning path</string>
+    <string name="lauscher_widget_path_desc">See your active learning path stage and open the next step.</string>
+    <string name="lauscher_widget_path_title_default">Choose a learning path</string>
+    <string name="lauscher_widget_path_sub_default">Guided routes to a goal – in stages.</string>
+
+    <string name="lauscher_widget_home_label">Home Hub</string>
+    <string name="lauscher_widget_home_desc">Continue practicing, learning path, daily round and tricky right now in one card.</string>
+    <string name="lauscher_widget_tricky_context_default">Tricky right now</string>
+    <string name="lauscher_widget_tricky_action_default">Compare</string>
+
+    <string name="lauscher_widget_overview_label">Practice overview</string>
+    <string name="lauscher_widget_overview_desc">Weekly goal progress and recent practice days at a glance.</string>
+    <string name="lauscher_widget_overview_title_default">Your practice overview</string>
+    <string name="lauscher_widget_overview_sub_default">Tap to open your overview in Lauscher.</string>
+</resources>

@@ -1503,6 +1503,7 @@ function initCapacitorNativeBridge() {
     if (isActive === false) {
       if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror(true);
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
+      if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync({ immediate: true });
       stopAllAudioSessionsForBackground();
       stopBreakReminderTicker();
     } else if (isActive === true) {
@@ -1519,6 +1520,7 @@ function initCapacitorNativeBridge() {
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
+      if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
       if (state?.currentView === "exercise" && state.breakReminder?.pausedOnBreak === false && state.profile?.breakReminderEnabled) {
         state.breakReminder.lastActivityWallMs = Date.now();
         startBreakReminderTicker();

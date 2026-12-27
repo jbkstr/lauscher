@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Devam et</string>
+    <string name="lauscher_widget_continue_desc">Son alıştırmana veya sıradaki adıma doğrudan dön.</string>
+    <string name="lauscher_widget_continue_kicker_default">Kaldığın yer</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Devam et</string>
+
+    <string name="lauscher_widget_daily_round_label">Günlük tur</string>
+    <string name="lauscher_widget_daily_round_desc">Isınma, ince ayar ve yenilik içeren rehberli günlük turunu başlat.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Isınma, ince ayar ve yenilik</string>
+
+    <string name="lauscher_widget_path_label">Öğrenme yolu</string>
+    <string name="lauscher_widget_path_desc">Etkin öğrenme yolunu ve ilerlemeni gösterir, doğrudan oraya açılır.</string>
+    <string name="lauscher_widget_path_title_default">Öğrenme yolu seç</string>
+    <string name="lauscher_widget_path_sub_default">Bir hedefe rehberli yollar – aşama aşama.</string>
+
+    <string name="lauscher_widget_home_label">Ana Sayfa</string>
+    <string name="lauscher_widget_home_desc">Devam et, öğrenme yolu, günlük tur ve şu an zorlayanlar tek kartta.</string>
+    <string name="lauscher_widget_tricky_context_default">Şu an zorlayanlar</string>
+    <string name="lauscher_widget_tricky_action_default">Karşılaştır</string>
+
+    <string name="lauscher_widget_overview_label">Çalışma özeti</string>
+    <string name="lauscher_widget_overview_desc">Haftalık hedefin ve son çalışma günlerin bir bakışta.</string>
+    <string name="lauscher_widget_overview_title_default">Çalışma özetin</string>
+    <string name="lauscher_widget_overview_sub_default">Lauscher içinde özetini açmak için dokun.</string>
+</resources>

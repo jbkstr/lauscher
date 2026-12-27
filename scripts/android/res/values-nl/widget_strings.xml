@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Verder oefenen</string>
+    <string name="lauscher_widget_continue_desc">Ga direct terug naar je laatste oefening of volgende stap.</string>
+    <string name="lauscher_widget_continue_kicker_default">Verder met</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Verder oefenen</string>
+
+    <string name="lauscher_widget_daily_round_label">Dagronde</string>
+    <string name="lauscher_widget_daily_round_desc">Start je begeleide dagronde met warming-up, fijnslijpen en iets nieuws.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Warming-up, fijnslijpen &amp; iets nieuws</string>
+
+    <string name="lauscher_widget_path_label">Leerpad</string>
+    <string name="lauscher_widget_path_desc">Toont je actieve leerpad met voortgang en opent het direct.</string>
+    <string name="lauscher_widget_path_title_default">Leerpad kiezen</string>
+    <string name="lauscher_widget_path_sub_default">Begeleide routes naar een doel – in etappes.</string>
+
+    <string name="lauscher_widget_home_label">Startpagina</string>
+    <string name="lauscher_widget_home_desc">Verder oefenen, leerpad, dagronde en nu even lastig samen in één kaart.</string>
+    <string name="lauscher_widget_tricky_context_default">Nu even lastig</string>
+    <string name="lauscher_widget_tricky_action_default">Vergelijken</string>
+
+    <string name="lauscher_widget_overview_label">Oefenoverzicht</string>
+    <string name="lauscher_widget_overview_desc">Weekdoel en je laatste oefendagen in één oogopslag.</string>
+    <string name="lauscher_widget_overview_title_default">Je oefenoverzicht</string>
+    <string name="lauscher_widget_overview_sub_default">Tik om je overzicht in Lauscher te openen.</string>
+</resources>

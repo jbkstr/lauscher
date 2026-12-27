@@ -877,6 +877,7 @@ class AppState {
       const kicker = document.getElementById("quickStartKicker")?.textContent;
       btn.setAttribute("aria-label", [kicker, title, sub, action].filter(Boolean).join(" – "));
     }
+    if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
   }
 }
 
@@ -1024,6 +1025,9 @@ function applyThemeAndAppearance() {
   }
   if (typeof renderSettingsCustomThemes === "function") {
     renderSettingsCustomThemes();
+  }
+  if (typeof scheduleAndroidWidgetSync === "function") {
+    scheduleAndroidWidgetSync();
   }
 }
 

@@ -424,6 +424,117 @@ if s_new != s:
     open(path, "w", encoding="utf-8").write(s_new)
     print("  → android:screenOrientation=\"unspecified\" im AndroidManifest gesetzt (Hoch- & Querformat)")
 PYEOF
+
+  # MainActivity auf singleTask absichern, damit Widget-Warmstarts zuverlässig über onNewIntent laufen
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+activity_re = re.compile(r'(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*)(>)', re.DOTALL)
+def ensure_single_task(match):
+    head, end = match.group(1), match.group(2)
+    if 'android:launchMode=' in head:
+        head_new = re.sub(r'android:launchMode="[^"]*"', 'android:launchMode="singleTask"', head, count=1)
+        return head_new + end
+    return head + '\n            android:launchMode="singleTask"' + end
+s_new = activity_re.sub(ensure_single_task, s, count=1)
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print('  → android:launchMode="singleTask" für MainActivity im AndroidManifest abgesichert')
+PYEOF
+
+  # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern hochzählen)
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+marker_begin = "<!-- LAUSCHER_WIDGET_RECEIVERS v2 -->"
+marker_end = "<!-- LAUSCHER_WIDGET_RECEIVERS_END -->"
+block = f"""        {marker_begin}
+        <receiver
+            android:name=".LauscherHomeWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_home_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_home" />
+        </receiver>
+        <receiver
+            android:name=".LauscherOverviewWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_overview_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_overview" />
+        </receiver>
+        <receiver
+            android:name=".LauscherContinueWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_continue_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_continue" />
+        </receiver>
+        <receiver
+            android:name=".LauscherDailyRoundWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_daily_round_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_daily_round" />
+        </receiver>
+        <receiver
+            android:name=".LauscherPathWidgetProvider"
+            android:exported="true"
+            android:label="@string/lauscher_widget_path_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_path" />
+        </receiver>
+        {marker_end}"""
+
+pattern = re.compile(r'[ \t]*<!-- LAUSCHER_WIDGET_RECEIVERS v\d+ -->.*?<!-- LAUSCHER_WIDGET_RECEIVERS_END -->', re.DOTALL)
+if pattern.search(s):
+    s_new = pattern.sub(block, s, count=1)
+elif "</application>" in s:
+    s_new = s.replace("</application>", block + "\n    </application>", 1)
+else:
+    s_new = s
+
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print("  → Android-Widget-Receiver im AndroidManifest aktualisiert")
+PYEOF
 fi
 
 # Version aus version.js → versionName / versionCode in android/app/build.gradle
@@ -469,10 +580,12 @@ PYEOF
   fi
 fi
 
-# Native Plugins (Rohmikrofon für Tuner + USB/Bluetooth-MIDI) kopieren & in MainActivity registrieren
+# Native Plugins (Rohmikrofon für Tuner, USB/Bluetooth-MIDI, Android-Widgets) kopieren & in MainActivity registrieren
 ANDROID_JAVA_DIR="$TARGET_DIR/android/app/src/main/java/de/jbkstr/lauscher"
 RAW_PLUGIN_SRC="$REPO_ROOT/scripts/android/RawAudioTunerPlugin.java"
 MIDI_PLUGIN_SRC="$REPO_ROOT/scripts/android/MidiInputPlugin.java"
+WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"
+WIDGETS_RES_DIR="$REPO_ROOT/scripts/android/res"
 if [ -d "$ANDROID_JAVA_DIR" ]; then
   if [ -f "$RAW_PLUGIN_SRC" ]; then
     cp "$RAW_PLUGIN_SRC" "$ANDROID_JAVA_DIR/RawAudioTunerPlugin.java"
@@ -480,12 +593,19 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
   if [ -f "$MIDI_PLUGIN_SRC" ]; then
     cp "$MIDI_PLUGIN_SRC" "$ANDROID_JAVA_DIR/MidiInputPlugin.java"
   fi
+  if [ -d "$WIDGETS_JAVA_DIR" ]; then
+    for JAVA_FILE in "$WIDGETS_JAVA_DIR"/*.java; do
+      [ -f "$JAVA_FILE" ] || continue
+      cp "$JAVA_FILE" "$ANDROID_JAVA_DIR/$(basename "$JAVA_FILE")"
+    done
+  fi
   MAIN_ACTIVITY="$ANDROID_JAVA_DIR/MainActivity.java"
   # Marker LAUSCHER_TEXT_ZOOM_LOCK: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
-  if [ -f "$MAIN_ACTIVITY" ] && { ! grep -q "RawAudioTunerPlugin" "$MAIN_ACTIVITY" || ! grep -q "MidiInputPlugin" "$MAIN_ACTIVITY" || ! grep -q "LAUSCHER_TEXT_ZOOM_LOCK v1" "$MAIN_ACTIVITY"; }; then
+  if [ -f "$MAIN_ACTIVITY" ] && { ! grep -q "RawAudioTunerPlugin" "$MAIN_ACTIVITY" || ! grep -q "MidiInputPlugin" "$MAIN_ACTIVITY" || ! grep -q "LauscherWidgetsPlugin" "$MAIN_ACTIVITY" || ! grep -q "LAUSCHER_TEXT_ZOOM_LOCK v2" "$MAIN_ACTIVITY"; }; then
     cat > "$MAIN_ACTIVITY" <<'EOF'
 package de.jbkstr.lauscher;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
 import com.getcapacitor.Bridge;
@@ -496,8 +616,17 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RawAudioTunerPlugin.class);
         registerPlugin(MidiInputPlugin.class);
+        registerPlugin(LauscherWidgetsPlugin.class);
         super.onCreate(savedInstanceState);
         lockWebViewTextZoom();
+        LauscherWidgetsPlugin.dispatchFromIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        LauscherWidgetsPlugin.dispatchFromIntent(intent);
     }
 
     @Override
@@ -506,7 +635,7 @@ public class MainActivity extends BridgeActivity {
         lockWebViewTextZoom();
     }
 
-    // LAUSCHER_TEXT_ZOOM_LOCK v1: Die Android-WebView skaliert Texte sonst mit der Systemschriftgröße,
+    // LAUSCHER_TEXT_ZOOM_LOCK v2: Die Android-WebView skaliert Texte sonst mit der Systemschriftgröße,
     // feste Pixelmaße (Kacheln, Schalter, Leisten) aber nicht – das Layout weicht dann von iOS ab
     // (WKWebView übernimmt die Systemschrift ebenfalls nicht). So zeigen beide Apps dasselbe Layout.
     private void lockWebViewTextZoom() {
@@ -517,8 +646,19 @@ public class MainActivity extends BridgeActivity {
     }
 }
 EOF
-    echo "  → MainActivity geschrieben (Plugins registriert, Text-Zoom wie unter iOS fixiert)"
+    echo "  → MainActivity geschrieben (Plugins & Widget-Intents registriert, Text-Zoom wie unter iOS fixiert)"
   fi
+fi
+
+# Widget-Ressourcen (Layouts, XML, Drawables, Strings) ins Android-Projekt übernehmen, falls vorhanden
+if [ -d "$WIDGETS_RES_DIR" ] && [ -d "$TARGET_DIR/android/app/src/main/res" ]; then
+  for RES_SUB in "$WIDGETS_RES_DIR"/*; do
+    [ -d "$RES_SUB" ] || continue
+    DEST_SUB="$TARGET_DIR/android/app/src/main/res/$(basename "$RES_SUB")"
+    mkdir -p "$DEST_SUB"
+    cp "$RES_SUB"/* "$DEST_SUB/"
+  done
+  echo "  → Android-Widget-Ressourcen übernommen"
 fi
 
 # App-Icon (adaptiv + Legacy, erzeugt von scripts/build-app-icons.py) ins Android-Projekt übernehmen.

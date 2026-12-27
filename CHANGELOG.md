@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Android home screen widgets in the Lauscher design: five link and overview widgets (**Home Hub**, **Practice Overview**, **Continue Practicing**, **Daily Round** and **Learning Path**) that follow your active Lauscher theme (including light/dark system appearance and all 14 languages), respect optional practice statistics and progress hints, update across date and week changes without opening the app, and jump straight to the matching view without interrupting a running exercise, exam, tuner or metronome.
 - “The note that isn’t there” lets you hear the missing fundamental, pick out individual overtones and compare two sounds with the same lowest frequency.
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 

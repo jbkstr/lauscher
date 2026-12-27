@@ -228,6 +228,34 @@ const SUITES = {
     title: "Lokale Übe-Erinnerungen",
     files: ["js/reminders.js"]
   },
+  "android-widgets": {
+    title: "Android-Homescreen-Widgets (Snapshot, Themes, Datumswechsel, Bridge & Sitzungsschutz)",
+    files: [
+      "js/android-widgets.js",
+      "scripts/android/widgets/*.java",
+      "scripts/android/res/drawable/*.xml",
+      "scripts/android/res/layout/*.xml",
+      "scripts/android/res/xml/*.xml",
+      "scripts/android/res/values/*.xml",
+      "scripts/android/res/values-night/*.xml",
+      "scripts/android/res/values-ar/*.xml",
+      "scripts/android/res/values-de/*.xml",
+      "scripts/android/res/values-el/*.xml",
+      "scripts/android/res/values-en/*.xml",
+      "scripts/android/res/values-es/*.xml",
+      "scripts/android/res/values-fr/*.xml",
+      "scripts/android/res/values-it/*.xml",
+      "scripts/android/res/values-nb/*.xml",
+      "scripts/android/res/values-nl/*.xml",
+      "scripts/android/res/values-no/*.xml",
+      "scripts/android/res/values-pl/*.xml",
+      "scripts/android/res/values-sv/*.xml",
+      "scripts/android/res/values-tr/*.xml",
+      "scripts/android/res/values-uk/*.xml",
+      "scripts/android/res/values-ur/*.xml",
+      "scripts/sync-android.sh"
+    ]
+  },
   "onboarding": {
     title: "Willkommens-Assistent & Startbildschirm",
     files: ["js/onboarding.js", "js/welcome-music.js", "js/closing-music-performance.js"]

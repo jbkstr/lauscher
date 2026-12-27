@@ -202,6 +202,7 @@ function refreshPracticeStatsViews() {
   renderDailyRoundWeekStrip();
   // Geplante Erinnerungen nennen das Wochenziel
   if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
+  if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync({ immediate: true });
 }
 
 function getPracticeStatsStatusText() {

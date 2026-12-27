@@ -1775,6 +1775,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initExerciseHaptics();
   if (typeof initLocalReminders === "function") initLocalReminders();
   applyThemeAndAppearance();
+  if (typeof initAndroidWidgets === "function") initAndroidWidgets();
   syncAutoNextControls();
   if (typeof initTapLatencySettings === "function") initTapLatencySettings();
   if (typeof initMidiModule === "function") initMidiModule();

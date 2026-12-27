@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Fortsett å øve</string>
+    <string name="lauscher_widget_continue_desc">Hopp rett tilbake til din siste øvelse eller neste steg.</string>
+    <string name="lauscher_widget_continue_kicker_default">Fortsett med</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Fortsett å øve</string>
+
+    <string name="lauscher_widget_daily_round_label">Dagens runde</string>
+    <string name="lauscher_widget_daily_round_desc">Start din veiledede runde med oppvarming, finpuss og noe nytt.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Oppvarming, finpuss &amp; nytt</string>
+
+    <string name="lauscher_widget_path_label">Læringssti</string>
+    <string name="lauscher_widget_path_desc">Viser din aktive læringssti med fremgang og åpner den direkte.</string>
+    <string name="lauscher_widget_path_title_default">Velg læringssti</string>
+    <string name="lauscher_widget_path_sub_default">Veiledede veier mot et mål – i etapper.</string>
+
+    <string name="lauscher_widget_home_label">Startside</string>
+    <string name="lauscher_widget_home_desc">Fortsett å øve, læringssti, dagens runde og vanskelig akkurat nå i ett kort.</string>
+    <string name="lauscher_widget_tricky_context_default">Vanskelig akkurat nå</string>
+    <string name="lauscher_widget_tricky_action_default">Sammenlign</string>
+
+    <string name="lauscher_widget_overview_label">Øvingsoversikt</string>
+    <string name="lauscher_widget_overview_desc">Ukesmål og dine siste øvingsdager med et raskt blikk.</string>
+    <string name="lauscher_widget_overview_title_default">Din øvingsoversikt</string>
+    <string name="lauscher_widget_overview_sub_default">Trykk for å åpne oversikten din i Lauscher.</string>
+</resources>

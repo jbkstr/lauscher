@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">متابعة التدرّب</string>
+    <string name="lauscher_widget_continue_desc">عد مباشرة إلى آخر تمرين أو إلى خطوتك التالية.</string>
+    <string name="lauscher_widget_continue_kicker_default">آخر تمرين</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">متابعة التدرّب</string>
+
+    <string name="lauscher_widget_daily_round_label">جولة اليوم</string>
+    <string name="lauscher_widget_daily_round_desc">ابدأ جولتك اليومية الموجهة من الإحماء والصقل وشيء جديد.</string>
+    <string name="lauscher_widget_daily_round_sub_default">إحماء وصقل وشيء جديد</string>
+
+    <string name="lauscher_widget_path_label">مسار التعلّم</string>
+    <string name="lauscher_widget_path_desc">يعرض مسار التعلّم النشط وتقدّمك ويفتحه مباشرة.</string>
+    <string name="lauscher_widget_path_title_default">اختر مسارًا</string>
+    <string name="lauscher_widget_path_sub_default">طرق موجَّهة نحو هدف – على مراحل.</string>
+
+    <string name="lauscher_widget_home_label">الرئيسية</string>
+    <string name="lauscher_widget_home_desc">متابعة التدرّب ومسار التعلّم وجولة اليوم وصعب حاليًا في بطاقة واحدة.</string>
+    <string name="lauscher_widget_tricky_context_default">صعب حاليًا</string>
+    <string name="lauscher_widget_tricky_action_default">قارن</string>
+
+    <string name="lauscher_widget_overview_label">نظرة على التمرّن</string>
+    <string name="lauscher_widget_overview_desc">الهدف الأسبوعي وآخر أيام التمرّن بنظرة سريعة.</string>
+    <string name="lauscher_widget_overview_title_default">نظرة على تمرّنك</string>
+    <string name="lauscher_widget_overview_sub_default">انقر لفتح نظرة عامة على تمرّنك في Lauscher.</string>
+</resources>
