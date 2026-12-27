@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Seguir practicando</string>
+    <string name="lauscher_widget_continue_desc">Vuelve directamente a tu último ejercicio o al siguiente paso.</string>
+    <string name="lauscher_widget_continue_kicker_default">Continúa con</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Seguir practicando</string>
+
+    <string name="lauscher_widget_daily_round_label">Ronda diaria</string>
+    <string name="lauscher_widget_daily_round_desc">Empieza tu ronda guiada de calentamiento, pulido y algo nuevo.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Calentamiento, pulido y algo nuevo</string>
+
+    <string name="lauscher_widget_path_label">Ruta de aprendizaje</string>
+    <string name="lauscher_widget_path_desc">Muestra tu ruta activa con su progreso y te lleva directamente allí.</string>
+    <string name="lauscher_widget_path_title_default">Elegir una ruta</string>
+    <string name="lauscher_widget_path_sub_default">Caminos guiados hacia un objetivo, por etapas.</string>
+
+    <string name="lauscher_widget_home_label">Inicio</string>
+    <string name="lauscher_widget_home_desc">Seguir practicando, ruta de aprendizaje, ronda diaria y difícil ahora mismo en una tarjeta.</string>
+    <string name="lauscher_widget_tricky_context_default">Difícil ahora mismo</string>
+    <string name="lauscher_widget_tricky_action_default">Comparar</string>
+
+    <string name="lauscher_widget_overview_label">Resumen de práctica</string>
+    <string name="lauscher_widget_overview_desc">Objetivo semanal y tus últimos días de práctica de un vistazo.</string>
+    <string name="lauscher_widget_overview_title_default">Tu resumen de práctica</string>
+    <string name="lauscher_widget_overview_sub_default">Toca para abrir tu resumen en Lauscher.</string>
+</resources>

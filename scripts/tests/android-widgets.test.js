@@ -145,6 +145,14 @@ module.exports = (t) => {
     assert.ok(todayCell, "Heutiger Tag muss im 28-Tage-Raster liegen");
     assert.ok(todayCell.lvl >= 1 && todayCell.lvl <= 3, "Heutiger Tag muss Aktivitätsstufe 1–3 haben");
     assert.strictEqual(todayCell.exam, true, "Prüfungstag muss markiert sein");
+
+    // Statistik wieder AUS, aber Altdaten behalten → Kalender bleibt sichtbar, Wochenziel pausiert
+    sb.localStorage.setItem("lauschebaer_practice_stats_v1", "off");
+    const legacySnap = sb.buildAndroidWidgetSnapshot(now);
+    assert.strictEqual(legacySnap.overview.statsEnabled, false);
+    assert.strictEqual(legacySnap.overview.showCalendar, true);
+    assert.strictEqual(legacySnap.overview.weeklyGoal, 0);
+    assert.strictEqual(legacySnap.overview.recentDays.length, 28);
   });
 
   t.test("Fortschrittshinweise aus: blendet Gerade knifflig und Wochenziel in Tagesrunde aus", { practiceStats: true, tier: "fast" }, (ctx) => {
@@ -354,19 +362,31 @@ module.exports = (t) => {
     const colorsXml = fs.readFileSync(path.join(resDir, "values", "widget_colors.xml"), "utf8");
     const nightColorsXml = fs.readFileSync(path.join(resDir, "values-night", "widget_colors.xml"), "utf8");
     const stringsDefault = fs.readFileSync(path.join(resDir, "values", "widget_strings.xml"), "utf8");
-    const stringsDe = fs.readFileSync(path.join(resDir, "values-de", "widget_strings.xml"), "utf8");
-    const stringsEn = fs.readFileSync(path.join(resDir, "values-en", "widget_strings.xml"), "utf8");
-
     const extractNames = (xml, tag) => new Set([...xml.matchAll(new RegExp(`<${tag}\\s+name="([^"]+)"`, "g"))].map(m => m[1]));
     const colorNames = extractNames(colorsXml, "color");
     const nightColorNames = extractNames(nightColorsXml, "color");
     const stringNames = extractNames(stringsDefault, "string");
-    const deStringNames = extractNames(stringsDe, "string");
-    const enStringNames = extractNames(stringsEn, "string");
 
     assert.deepStrictEqual([...nightColorNames].sort(), [...colorNames].sort(), "values-night/widget_colors.xml weicht von values/ ab");
-    assert.deepStrictEqual([...deStringNames].sort(), [...stringNames].sort(), "values-de/widget_strings.xml weicht von values/ ab");
-    assert.deepStrictEqual([...enStringNames].sort(), [...stringNames].sort(), "values-en/widget_strings.xml weicht von values/ ab");
+
+    // Alle 14 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
+    const expectedLocaleDirs = [
+      "values", "values-de", "values-en", "values-fr", "values-es", "values-it",
+      "values-nl", "values-nb", "values-no", "values-pl", "values-tr", "values-uk",
+      "values-ur", "values-ar", "values-sv", "values-el"
+    ];
+    for (const dir of expectedLocaleDirs) {
+      const strPath = path.join(resDir, dir, "widget_strings.xml");
+      assert.ok(fs.existsSync(strPath), `Fehlende Sprachdatei: ${dir}/widget_strings.xml`);
+      const xml = fs.readFileSync(strPath, "utf8");
+      const names = extractNames(xml, "string");
+      assert.deepStrictEqual([...names].sort(), [...stringNames].sort(), `${dir}/widget_strings.xml Schlüssel weichen von values/ ab`);
+      for (const m of xml.matchAll(/<string\s+name="([^"]+)">([\s\S]*?)<\/string>/g)) {
+        const [, key, val] = m;
+        assert.ok(val.trim().length > 0, `${dir}/widget_strings.xml: leerer Wert für ${key}`);
+        assert.ok(!/(?<!\\)'/.test(val), `${dir}/widget_strings.xml: unescaped ' in ${key} (bricht Android aapt2)`);
+      }
+    }
 
     // Alle Layouts & Provider-Infos auf gültige Referenzen, RemoteViews-Typen, RTL & A11y prüfen
     const xmlFiles = [];
@@ -384,7 +404,7 @@ module.exports = (t) => {
         }
       }
     }
-    assert.ok(xmlFiles.length >= 28, `Erwartet >= 28 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
+    assert.ok(xmlFiles.length >= 43, `Erwartet >= 43 Widget-XML-Dateien, gefunden: ${xmlFiles.length}`);
 
     for (const f of xmlFiles) {
       assert.ok(f.content.startsWith("<?xml version=\"1.0\" encoding=\"utf-8\"?>"), `${f.sub}/${f.name} fehlt XML-Kopf`);

@@ -18,12 +18,13 @@
 
 ## Gerade in Arbeit
 
-- **Android-Widgets (Phase 1–3 abgeschlossen):** Zweig `android_widgets_integration` · Plan lokal in `docs/android-widgets-plan.md`. Fertig: JS-Snapshot-Bridge (`js/android-widgets.js`), Capacitor-Plugin & Datums-/Wochenwechsel-Store, `WidgetRenderer.java`, alle 5 Widgets (*Startseite-Kombi*, *Übe-Übersicht* inkl. 7-Tage-Streifen & 4×7-Kalenderraster, *Weiterüben*, *Tagesrunde*, *Weiter im Lernpfad*), Manifest `v2` + Tests. Fehlend: Phase 4 (Picker-Strings für alle 14 Sprachen, TalkBack/A11y-Feinschliff, Doku & Gerätetests).
+- **Android-Widgets (Phase 1–4 fertig, bereit für Gerätetest & PR):** Zweig `android_widgets_integration` · Plan lokal in `docs/android-widgets-plan.md`. Fertig: JS-Snapshot-Bridge (`js/android-widgets.js`), Capacitor-Plugin & Datums-/Wochenwechsel-Store, `WidgetRenderer.java`, alle 5 Widgets (*Startseite-Kombi*, *Übe-Übersicht*, *Weiterüben*, *Tagesrunde*, *Weiter im Lernpfad*), Manifest `v2`, Widget-Picker-Strings in allen 14 App-Sprachen, `legal.js` (DE+EN), `native-apps.md`, `CHANGELOG.md` + Tests. Offen: Android-Gerätetest & PR nach Nutzer-Zustimmung.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
+- [ ] Android: alle 5 Homescreen-Widgets testen (Kalt-/Warmstart, Resize 2×2/4×1/4×2/4×3, Hell/Dunkel & Theme-Wechsel, Statistik aus/ein, Datumswechsel, TalkBack, RTL)
 - [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync
 - [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft

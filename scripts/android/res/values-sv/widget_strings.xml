@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Fortsätt öva</string>
+    <string name="lauscher_widget_continue_desc">Hoppa direkt tillbaka till din senaste övning eller nästa steg.</string>
+    <string name="lauscher_widget_continue_kicker_default">Fortsätt med</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Fortsätt öva</string>
+
+    <string name="lauscher_widget_daily_round_label">Dagens runda</string>
+    <string name="lauscher_widget_daily_round_desc">Starta din guidade runda med uppvärmning, finslipning och något nytt.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Uppvärmning, finslipning och något nytt</string>
+
+    <string name="lauscher_widget_path_label">Lärstig</string>
+    <string name="lauscher_widget_path_desc">Visar din aktiva lärstig med framsteg och öppnar den direkt.</string>
+    <string name="lauscher_widget_path_title_default">Välj lärstig</string>
+    <string name="lauscher_widget_path_sub_default">Vägledda rutter till ett mål – i etapper.</string>
+
+    <string name="lauscher_widget_home_label">Startsidan</string>
+    <string name="lauscher_widget_home_desc">Fortsätt öva, lärstig, dagens runda och klurigt just nu i ett kort.</string>
+    <string name="lauscher_widget_tricky_context_default">Klurigt just nu</string>
+    <string name="lauscher_widget_tricky_action_default">Jämför</string>
+
+    <string name="lauscher_widget_overview_label">Övningsöversikt</string>
+    <string name="lauscher_widget_overview_desc">Veckomål och dina senaste övningsdagar på ett ögonblick.</string>
+    <string name="lauscher_widget_overview_title_default">Din övningsöversikt</string>
+    <string name="lauscher_widget_overview_sub_default">Tryck för att öppna din översikt i Lauscher.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Продовжити</string>
+    <string name="lauscher_widget_continue_desc">Повернися одразу до останньої вправи або наступного кроку.</string>
+    <string name="lauscher_widget_continue_kicker_default">Остання вправа</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Продовжити</string>
+
+    <string name="lauscher_widget_daily_round_label">Щоденне коло</string>
+    <string name="lauscher_widget_daily_round_desc">Почни кероване коло з розминкою, шліфуванням і чимось новим.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Розминка, шліфування й нове</string>
+
+    <string name="lauscher_widget_path_label">Навчальний шлях</string>
+    <string name="lauscher_widget_path_desc">Показує активний навчальний шлях із прогресом і відкриває його одразу.</string>
+    <string name="lauscher_widget_path_title_default">Обрати шлях</string>
+    <string name="lauscher_widget_path_sub_default">Скеровані шляхи до мети – етапами.</string>
+
+    <string name="lauscher_widget_home_label">Головна</string>
+    <string name="lauscher_widget_home_desc">Продовжити, навчальний шлях, щоденне коло й зараз складно на одній картці.</string>
+    <string name="lauscher_widget_tricky_context_default">Зараз складно</string>
+    <string name="lauscher_widget_tricky_action_default">Порівняти</string>
+
+    <string name="lauscher_widget_overview_label">Огляд занять</string>
+    <string name="lauscher_widget_overview_desc">Тижнева ціль та останні дні занять з першого погляду.</string>
+    <string name="lauscher_widget_overview_title_default">Твій огляд занять</string>
+    <string name="lauscher_widget_overview_sub_default">Торкнися, щоб відкрити огляд у Lauscher.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Continuer</string>
+    <string name="lauscher_widget_continue_desc">Reprends directement ton dernier exercice ou ta prochaine étape.</string>
+    <string name="lauscher_widget_continue_kicker_default">Reprendre avec</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Continuer</string>
+
+    <string name="lauscher_widget_daily_round_label">Séance du jour</string>
+    <string name="lauscher_widget_daily_round_desc">Lance ta séance guidée mêlant échauffement, peaufinage et nouveauté.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Échauffement, peaufinage &amp; nouveauté</string>
+
+    <string name="lauscher_widget_path_label">Parcours</string>
+    <string name="lauscher_widget_path_desc">Affiche ton parcours actif et son avancée, et ouvre-le directement.</string>
+    <string name="lauscher_widget_path_title_default">Choisir un parcours</string>
+    <string name="lauscher_widget_path_sub_default">Des chemins guidés vers un objectif – par étapes.</string>
+
+    <string name="lauscher_widget_home_label">Accueil</string>
+    <string name="lauscher_widget_home_desc">Continuer, parcours, séance du jour et délicat en ce moment réunis dans une carte.</string>
+    <string name="lauscher_widget_tricky_context_default">Délicat en ce moment</string>
+    <string name="lauscher_widget_tricky_action_default">Comparer</string>
+
+    <string name="lauscher_widget_overview_label">Aperçu d’entraînement</string>
+    <string name="lauscher_widget_overview_desc">Objectif hebdomadaire et derniers jours d’entraînement en un coup d’œil.</string>
+    <string name="lauscher_widget_overview_title_default">Ton aperçu d’entraînement</string>
+    <string name="lauscher_widget_overview_sub_default">Appuie pour ouvrir ton aperçu dans Lauscher.</string>
+</resources>

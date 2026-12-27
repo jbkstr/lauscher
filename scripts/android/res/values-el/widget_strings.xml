@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Συνέχεια</string>
+    <string name="lauscher_widget_continue_desc">Επίστρεψε απευθείας στην τελευταία σου άσκηση ή στο επόμενο βήμα.</string>
+    <string name="lauscher_widget_continue_kicker_default">Συνέχισε με</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Συνέχεια</string>
+
+    <string name="lauscher_widget_daily_round_label">Γύρος της ημέρας</string>
+    <string name="lauscher_widget_daily_round_desc">Ξεκίνα τον καθοδηγούμενο γύρο με ζέσταμα, λεπτοδουλειά και κάτι νέο.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Ζέσταμα, λεπτοδουλειά και κάτι νέο</string>
+
+    <string name="lauscher_widget_path_label">Μονοπάτι μάθησης</string>
+    <string name="lauscher_widget_path_desc">Δείχνει το ενεργό μονοπάτι μάθησης με την πρόοδό σου και το ανοίγει αμέσως.</string>
+    <string name="lauscher_widget_path_title_default">Επιλογή μονοπατιού μάθησης</string>
+    <string name="lauscher_widget_path_sub_default">Καθοδηγούμενες διαδρομές προς έναν στόχο, σε στάδια.</string>
+
+    <string name="lauscher_widget_home_label">Αρχική</string>
+    <string name="lauscher_widget_home_desc">Συνέχεια, μονοπάτι μάθησης, γύρος της ημέρας και δύσκολα αυτό τον καιρό σε μία κάρτα.</string>
+    <string name="lauscher_widget_tricky_context_default">Δύσκολα αυτό τον καιρό</string>
+    <string name="lauscher_widget_tricky_action_default">Σύγκριση</string>
+
+    <string name="lauscher_widget_overview_label">Επισκόπηση εξάσκησης</string>
+    <string name="lauscher_widget_overview_desc">Εβδομαδιαίος στόχος και οι τελευταίες ημέρες εξάσκησης με μια ματιά.</string>
+    <string name="lauscher_widget_overview_title_default">Η εξάσκησή σου με μια ματιά</string>
+    <string name="lauscher_widget_overview_sub_default">Πάτησε για να ανοίξεις την επισκόπησή σου στο Lauscher.</string>
+</resources>

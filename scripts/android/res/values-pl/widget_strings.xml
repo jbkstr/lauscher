@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Kontynuuj</string>
+    <string name="lauscher_widget_continue_desc">Wróć od razu do ostatniego ćwiczenia lub kolejnego kroku.</string>
+    <string name="lauscher_widget_continue_kicker_default">Ostatnio ćwiczone</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Kontynuuj</string>
+
+    <string name="lauscher_widget_daily_round_label">Runda dnia</string>
+    <string name="lauscher_widget_daily_round_desc">Rozpocznij prowadzoną rundę z rozgrzewką, szlifowaniem i czymś nowym.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Rozgrzewka, szlifowanie i coś nowego</string>
+
+    <string name="lauscher_widget_path_label">Ścieżka nauki</string>
+    <string name="lauscher_widget_path_desc">Pokazuje aktywną ścieżkę nauki z postępem i prowadzi prosto do niej.</string>
+    <string name="lauscher_widget_path_title_default">Wybierz ścieżkę</string>
+    <string name="lauscher_widget_path_sub_default">Prowadzone drogi do celu – etapami.</string>
+
+    <string name="lauscher_widget_home_label">Start</string>
+    <string name="lauscher_widget_home_desc">Kontynuuj, ścieżka nauki, runda dnia i teraz trudne razem na jednej karcie.</string>
+    <string name="lauscher_widget_tricky_context_default">Teraz trudne</string>
+    <string name="lauscher_widget_tricky_action_default">Porównaj</string>
+
+    <string name="lauscher_widget_overview_label">Przegląd ćwiczeń</string>
+    <string name="lauscher_widget_overview_desc">Cel tygodniowy i ostatnie dni ćwiczeń na jeden rzut oka.</string>
+    <string name="lauscher_widget_overview_title_default">Twój przegląd ćwiczeń</string>
+    <string name="lauscher_widget_overview_sub_default">Dotknij, aby otworzyć swój przegląd w Lauscher.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Continua</string>
+    <string name="lauscher_widget_continue_desc">Torna subito al tuo ultimo esercizio o al passo successivo.</string>
+    <string name="lauscher_widget_continue_kicker_default">Riprendi con</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Continua</string>
+
+    <string name="lauscher_widget_daily_round_label">Giro del giorno</string>
+    <string name="lauscher_widget_daily_round_desc">Avvia il giro guidato tra riscaldamento, rifinitura e novità.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Riscaldamento, rifinitura e novità</string>
+
+    <string name="lauscher_widget_path_label">Percorso</string>
+    <string name="lauscher_widget_path_desc">Mostra il tuo percorso attivo con i progressi e lo apre subito.</string>
+    <string name="lauscher_widget_path_title_default">Scegli un percorso</string>
+    <string name="lauscher_widget_path_sub_default">Percorsi guidati verso un obiettivo, a tappe.</string>
+
+    <string name="lauscher_widget_home_label">Home</string>
+    <string name="lauscher_widget_home_desc">Continua, percorso, giro del giorno e difficile in questo momento in una scheda.</string>
+    <string name="lauscher_widget_tricky_context_default">Difficile in questo momento</string>
+    <string name="lauscher_widget_tricky_action_default">Confronta</string>
+
+    <string name="lauscher_widget_overview_label">Panoramica di pratica</string>
+    <string name="lauscher_widget_overview_desc">Obiettivo settimanale e ultimi giorni di pratica a colpo d’occhio.</string>
+    <string name="lauscher_widget_overview_title_default">La tua panoramica di pratica</string>
+    <string name="lauscher_widget_overview_sub_default">Tocca per aprire la panoramica in Lauscher.</string>
+</resources>
