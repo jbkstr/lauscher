@@ -120,7 +120,7 @@ Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-W
 
 ### Manueller Referenzlauf
 
-- **Lokal starten:** `python3 -m http.server 8000` (oder `Start-Lauscher.command`), dann `http://localhost:8000` (nie per `file://`, Chrome blockiert Schriften).
+- **Lokal starten:** `python3 -m http.server 8000` (auf dem Haupt-Mac auch per Doppelklick auf das nur lokale `Start-Lauscher.command`), dann `http://localhost:8000` (nie per `file://`, Chrome blockiert Schriften).
 - **Übungs-Layouts ([scripts/browser-smoke.js](../../scripts/browser-smoke.js)):** auf der lokalen Seite per `<script src="scripts/browser-smoke.js">` nachladen, dann `runLauscherSmoke({ viewports, langs, modes, kinds, levels, emulateNoContainerQueries, profilePatch })` (Standard: 375×667, 375×548, 667×300 · `de` · alle Modi, ca. 5 Min.; `emulateNoContainerQueries` stellt Safari 15.4–15.x nach; `profilePatch` z. B. für die Abstandshilfe); Ergebnis in `window.__lauscherSmoke` (`summary`, `failures`). Prüft alle Modi der Registry (niedrigste & höchste Stufe, neu, nach falscher und nach richtiger Antwort): kein Scrollen (`view.scrollHeight <= view.clientHeight`), Bühne ≥ `EXERCISE_MIN_STAGE_PX`, keine Überläufe, keine JS-Fehler; `localStorage` wird gesichert und zurückgeschrieben. Der iframe meldet sich als Maus-Gerät (`pointer: fine`) – Touch-Regeln nur per echter Viewport-Emulation prüfbar.
 - **Text-Layout ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js)):** passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`; Details & Selbsttest in [ui-testing.md](ui-testing.md).
 

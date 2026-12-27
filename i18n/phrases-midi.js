@@ -1680,19 +1680,19 @@ registerColocatedPhrases({
     no: "Søk på nytt",
     el: "Νέα αναζήτηση"
   },
-  "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über Start-Lauscher.command (http://localhost:8000), über https:// oder öffne lauscher-mobile.html in Chrome/Edge.": {
-    fr: "Ce navigateur bloque Web MIDI pour les fichiers locaux (file://). Ouvre Lauscher via Start-Lauscher.command (http://localhost:8000), en https:// ou ouvre lauscher-mobile.html dans Chrome/Edge.",
-    es: "Este navegador bloquea Web MIDI en archivos locales (file://). Abre Lauscher con Start-Lauscher.command (http://localhost:8000), mediante https:// o abre lauscher-mobile.html en Chrome/Edge.",
-    it: "Questo browser blocca Web MIDI per i file locali (file://). Apri Lauscher tramite Start-Lauscher.command (http://localhost:8000), su https:// oppure apri lauscher-mobile.html in Chrome/Edge.",
-    pl: "Ta przeglądarka blokuje Web MIDI dla plików lokalnych (file://). Otwórz Lauscher przez Start-Lauscher.command (http://localhost:8000), przez https:// lub otwórz lauscher-mobile.html w Chrome/Edge.",
-    uk: "Цей браузер блокує Web MIDI для локальних файлів (file://). Відкрий Lauscher через Start-Lauscher.command (http://localhost:8000), через https:// або відкрий lauscher-mobile.html у Chrome/Edge.",
-    ur: "یہ براؤزر مقامی فائلوں (file://) پر Web MIDI کو بند رکھتا ہے۔ Lauscher کو Start-Lauscher.command (http://localhost:8000) یا https:// کے ذریعے کھولیں، یا lauscher-mobile.html کو Chrome/Edge میں کھولیں۔",
-    tr: "Bu tarayıcı yerel dosyalarda (file://) Web MIDI’yi engeller. Lauscher’ı Start-Lauscher.command (http://localhost:8000) veya https:// üzerinden aç ya da lauscher-mobile.html dosyasını Chrome/Edge ile aç.",
-    ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر Start-Lauscher.command (http://localhost:8000) أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge.",
-    nl: "Via een lokaal bestand (file://) blokkeert deze browser Web MIDI om veiligheidsredenen. Open Lauscher via Start-Lauscher.command (http://localhost:8000), via https:// of open lauscher-mobile.html in Chrome/Edge.",
-    sv: "Den här webbläsaren blockerar Web MIDI för lokala filer (file://). Öppna Lauscher via Start-Lauscher.command (http://localhost:8000), via https:// eller öppna lauscher-mobile.html i Chrome/Edge.",
-    no: "Via en lokal fil (file://) blokkerer denne nettleseren Web MIDI av sikkerhetsgrunner. Åpne Lauscher via Start-Lauscher.command (http://localhost:8000), via https://, eller åpne lauscher-mobile.html i Chrome/Edge.",
-    el: "Αυτό το πρόγραμμα περιήγησης μπλοκάρει το Web MIDI για τοπικά αρχεία (file://). Άνοιξε τον Lauscher με το Start-Lauscher.command (http://localhost:8000), μέσω https:// ή άνοιξε το lauscher-mobile.html σε Chrome/Edge."
+  "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über http://localhost:8000, über https:// oder öffne lauscher-mobile.html in Chrome/Edge.": {
+    fr: "Ce navigateur bloque Web MIDI pour les fichiers locaux (file://). Ouvre Lauscher via http://localhost:8000, en https:// ou ouvre lauscher-mobile.html dans Chrome/Edge.",
+    es: "Este navegador bloquea Web MIDI en archivos locales (file://). Abre Lauscher en http://localhost:8000, mediante https:// o abre lauscher-mobile.html en Chrome/Edge.",
+    it: "Questo browser blocca Web MIDI per i file locali (file://). Apri Lauscher tramite http://localhost:8000, su https:// oppure apri lauscher-mobile.html in Chrome/Edge.",
+    pl: "Ta przeglądarka blokuje Web MIDI dla plików lokalnych (file://). Otwórz Lauscher przez http://localhost:8000, przez https:// lub otwórz lauscher-mobile.html w Chrome/Edge.",
+    uk: "Цей браузер блокує Web MIDI для локальних файлів (file://). Відкрий Lauscher через http://localhost:8000, через https:// або відкрий lauscher-mobile.html у Chrome/Edge.",
+    ur: "یہ براؤزر مقامی فائلوں (file://) پر Web MIDI کو بند رکھتا ہے۔ Lauscher کو http://localhost:8000 یا https:// کے ذریعے کھولیں، یا lauscher-mobile.html کو Chrome/Edge میں کھولیں۔",
+    tr: "Bu tarayıcı yerel dosyalarda (file://) Web MIDI’yi engeller. Lauscher’ı http://localhost:8000 veya https:// üzerinden aç ya da lauscher-mobile.html dosyasını Chrome/Edge ile aç.",
+    ar: "يحظر هذا المتصفح Web MIDI للملفات المحلية (file://). افتح Lauscher عبر http://localhost:8000 أو عبر https:// أو افتح lauscher-mobile.html في Chrome/Edge.",
+    nl: "Via een lokaal bestand (file://) blokkeert deze browser Web MIDI om veiligheidsredenen. Open Lauscher via http://localhost:8000, via https:// of open lauscher-mobile.html in Chrome/Edge.",
+    sv: "Den här webbläsaren blockerar Web MIDI för lokala filer (file://). Öppna Lauscher via http://localhost:8000, via https:// eller öppna lauscher-mobile.html i Chrome/Edge.",
+    no: "Via en lokal fil (file://) blokkerer denne nettleseren Web MIDI av sikkerhetsgrunner. Åpne Lauscher via http://localhost:8000, via https://, eller åpne lauscher-mobile.html i Chrome/Edge.",
+    el: "Αυτό το πρόγραμμα περιήγησης μπλοκάρει το Web MIDI για τοπικά αρχεία (file://). Άνοιξε τον Lauscher μέσω http://localhost:8000, μέσω https:// ή άνοιξε το lauscher-mobile.html σε Chrome/Edge."
   },
   "Web MIDI braucht eine sichere Verbindung (https:// oder localhost). Über unverschlüsseltes http:// sperrt der Browser den MIDI-Zugriff.": {
     fr: "Web MIDI nécessite une connexion sécurisée (https:// ou localhost). Le navigateur bloque le MIDI en http:// non chiffré.",

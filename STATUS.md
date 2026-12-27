@@ -18,6 +18,11 @@
 
 ## Gerade in Arbeit
 
+**Startdateien nur noch lokal** (Account 1, Zweig `claude/project-thread-vsta7j`)
+
+- Fertig: `Start-Lauscher.command` und `Start-Android-Studio.command` sind aus dem Repo und stehen in `.gitignore`, Verweise in README, Regeln und MIDI-Hinweis angepasst. Am Mac liegt eine Sicherung in `docs/lokale-starter/`.
+- Fehlt: Pull Request und Merge nach Ja. Git löscht beide Dateien am Mac beim nächsten Holen von `main`, danach aus der Sicherung zurücklegen.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
