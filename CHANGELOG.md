@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Why can I hear the note but miss it when I sing?” lets you hum back a note, compare two pairs that end on the same pitch and hear the difference between a slight pitch change and an octave, all without a microphone.
 - Eight musical motifs on the home screen with a gentle ripple when you ask Lauschebär for a new thought. With practice statistics and progress hints enabled, the staff starts with one note and gains another after 1, 5 and 15 minutes of active practice each day. Reduced motion keeps the staff still.
 - “The scale that never ends” lets you hear a Shepard scale in both directions, isolate its three layers and compare the first and last sounds.
 - “Why do I only hear the melody?” lets you follow the bass, drums and piano from a solo into the same full band mix.

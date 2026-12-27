@@ -3538,6 +3538,50 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>La próxima vez que escuches música</h3>
         <p>Cuando oigas una subida larga antes de un estribillo, presta atención al bajo. ¿Sube con la melodía, mantiene una nota o vuelve a empezar más abajo en algún momento? Escucha el pasaje dos veces y sigue una voz distinta cada vez.</p>
         <p>En el entrenamiento de frecuencias puedes practicar con tonos sinusoidales aislados para distinguir los registros grave, medio y agudo.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"¿Por qué oigo la nota pero no acierto al cantarla?","subtitle":"Retén una nota en la cabeza y tararéala sin micrófono","tag":"Afinar al cantar","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escucha</span>
+        <h2>¿Sigues oyendo la nota cuando se hace el silencio?</h2>
+        <p class="article-lead">Elige una nota que puedas tararear con facilidad. Deja que se apague. Vuelve a escucharla en tu cabeza y solo entonces tararéala con un «mmm». Para este experimento no necesitas micrófono.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Nota grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Nota media</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Nota aguda</button>
+        </div>
+        <p>Sigue tarareando y vuelve a pulsar el mismo botón. ¿Tu voz suena por encima de la nota, por debajo o justo a la misma altura? Si dudas, desliza la voz un poco hacia arriba. Si la distancia aumenta, prueba a bajar.</p>
+
+        <div class="article-highlight-box">
+          <h3>¿La segunda nota es más aguda o más grave?</h3>
+          <p>Escucha los dos pares de notas y decide si en cada uno se sube o se baja. De momento, solo escucha. Luego vuelve a reproducir cada par y tararea solo la segunda nota.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>¿En qué nota termina cada par?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>En el par <strong>A</strong> se sube y en el <strong>B</strong> se baja. Los dos terminan en la misma nota. Sigue tarareando la segunda nota de A mientras escuchas B. La primera nota de B suena por encima de tu voz. Si has mantenido la altura, la segunda coincide con tu voz.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Comparar con la nota de referencia</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>¿Por qué te resulta más fácil oír la nota que cantarla?</h3>
+        <p>Para decir «más aguda» basta con <strong>comparar</strong> dos notas. Para cantar una de ellas también tienes que <strong>imaginar</strong> su altura en el silencio. Y tu voz tiene que <strong>entrar</strong> justo a esa altura desde el primer «mmm». Puedes oír enseguida que has empezado demasiado grave y aun así tardar un momento en encontrar la nota.</p>
+        <p>Inténtalo otra vez. Ahora empieza a tararear mientras suena la nota. Para un momento y vuelve a entrar en el silencio. Cuando te resulte fácil, deja pasar una respiración más antes de entrar.</p>
+
+        <h3>¿Un poco más aguda o una octava por encima?</h3>
+        <p>Ambos ejemplos empiezan con la nota grave de antes. ¿Cuánto tendrías que subir la voz en cada caso?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Distancia pequeña</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Una octava</button>
+        </div>
+        <p>En el primer ejemplo, la segunda nota está menos de un semitono por encima de la primera. Basta con un pequeño ajuste. En el segundo oyes dos veces la nota <strong>Re</strong>. El Re agudo vibra el doble de rápido. Las dos notas se funden tan bien que puedes cantar una octava por encima sin darte cuenta al principio.</p>
+        <p>Si el Re grave te queda demasiado bajo, toma el Re agudo como referencia. Así, en una zona cómoda para tu voz, podrás oír si necesitas subir o bajar un poco.</p>
+
+        <h3>Tu entrada en el estribillo</h3>
+        <p>Pon el principio de un estribillo que conozcas bien y haz una pausa justo después de la primera nota. Retrocede unos segundos. Tararea la nota suavemente antes de que entre la voz. ¿En qué nota caes si vuelves a intentarlo cantando directamente la primera palabra?</p>
+        <p>Si quieres saber cómo has afinado con ayuda del micrófono, prueba «<strong>Cantar grados</strong>».</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_ES = {"2,1":"<strong>Octava (2 : 1):</strong> En 2 ondas verdes largas caben exactamente <strong>4 ondas naranjas el doble de cortas</strong>. En la pista 3, el dibujo global se repite idéntico en cada línea de puntos: por eso la octava casi se funde en un solo sonido.","3,2":"<strong>Quinta justa (3 : 2):</strong> Mientras la fundamental traza 2 ondas verdes largas, la aguda dibuja exactamente <strong>3 ondas naranjas</strong>. Vuelven a coincidir limpiamente cada 2 ondas: estable, abierta y potente.","4,3":"<strong>Cuarta justa (4 : 3):</strong> 3 ondas verdes se encuentran justo con 4 ondas naranjas, y luego todo el patrón vuelve a empezar sincronizado desde cero.","5,4":"<strong>Tercera mayor (5 : 4):</strong> 4 ciclos verdes se cruzan con 5 ciclos naranjas. En la pista 3 se forma una curva suave y redonda: la calidez de los acordes mayores.","6,5":"<strong>Tercera menor (6 : 5):</strong> 5 ondas verdes contra 6 naranjas: un poco más apretado que la tercera mayor; ese ligero movimiento de onda da al menor su color emotivo.","5,3":"<strong>Sexta mayor (5 : 3):</strong> Proporción 1,67 : 1, la inversión de la tercera menor. Amplia, cantable y agradablemente asentada.","45,32":"<strong>Tritono (45 : 32):</strong> Las crestas naranjas se niegan a alinearse con la cuadrícula verde. Observa la pista 3: ¡una curva en dientes de sierra llena de tensión!","16,15":"<strong>Segunda menor (16 : 15):</strong> Las dos ondas tienen casi la misma velocidad, pero se van desfasando poco a poco, creando esos «vientres» gruesos y luego finos en la pista 3 (batimiento)."};
 const PHYSICS_OVERTONES_ES = [{"num":1,"note":"Do2","ratio":"1× · Fundam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octava","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinta j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2.ª octava","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3.ª may.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinta j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7.ª nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3.ª octava","freq":523.28,"special":false},{"num":9,"note":"Re5","ratio":"9× · 2.ª may.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3.ª may.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa alpino","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinta j.","freq":784.92,"special":false}];

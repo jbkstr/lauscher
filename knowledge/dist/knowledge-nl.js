@@ -3627,6 +3627,50 @@ const KNOWLEDGE_ARTICLES_NL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>De volgende keer dat je muziek luistert</h3>
         <p>Let bij een lange stijgende lijn voor een refrein eens op de bas. Gaat die met de melodie mee omhoog, blijft hij op één toon of begint hij onderweg weer lager? Luister twee keer naar het fragment en volg telkens een andere stem.</p>
         <p>In de frequentietraining kun je met losse sinustonen oefenen om lage, middelhoge en hoge tonen te onderscheiden.</p>
+      </div>`},{"id":"art-matching-pitch","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("type-mic",{size:24}):"","badgeClass":"badge-sage","title":"Waarom hoor ik de toon wel, maar zing ik hem niet zuiver?","subtitle":"Onthoud een toon en neurie hem na zonder microfoon","tag":"Zuiver zingen","render":() => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Luisterproef</span>
+        <h2>Hoor je de toon nog als het stil wordt?</h2>
+        <p class="article-lead">Kies een toon die je makkelijk kunt neuriën. Laat hem uitklinken. Speel hem in gedachten nog eens af en neurie hem dan pas op ‘mmm’. Voor deze proef heb je geen microfoon nodig.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Lage toon</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Middelste toon</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Hoge toon</button>
+        </div>
+        <p>Blijf neuriën en tik nog eens op dezelfde knop. Klinkt je stem hoger dan de toon, lager of precies even hoog? Twijfel je, glijd dan met je stem een beetje omhoog. Wordt het verschil groter, probeer het dan omlaag.</p>
+
+        <div class="article-highlight-box">
+          <h3>Is de tweede toon hoger of lager?</h3>
+          <p>Luister naar beide paren en bepaal voor elk paar of het omhoog of omlaag gaat. Luister eerst alleen. Speel dan elk paar nog eens af en neurie alleen de tweede toon na.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Toonpaar A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Toonpaar B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Waar komen de twee toonparen uit?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Paar <strong>A</strong> gaat omhoog en paar <strong>B</strong> gaat omlaag. Ze komen allebei op dezelfde toon uit. Blijf de tweede toon van A neuriën terwijl je B afspeelt. De eerste toon van B klinkt hoger dan je stem. Heb je de toonhoogte vastgehouden, dan valt de tweede toon samen met je stem.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Vergelijk met de doeltoon</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Waarom lukt horen eerder dan zingen?</h3>
+        <p>Om ‘hoger’ te zeggen hoef je alleen maar twee tonen te <strong>vergelijken</strong>. Om een toon na te zingen moet je je de toonhoogte ook in de stilte kunnen <strong>voorstellen</strong>. En je stem moet vanaf de eerste ‘mmm’ precies op die hoogte <strong>inzetten</strong>. Je kunt meteen horen dat je te laag begon en toch even nodig hebben om de toon te vinden.</p>
+        <p>Probeer het nog eens. Neurie dit keer al mee terwijl de toon klinkt. Stop even en zet opnieuw in als het stil is. Gaat dat makkelijk, wacht dan een ademhaling langer voordat je inzet.</p>
+
+        <h3>Een beetje te hoog of een heel octaaf hoger?</h3>
+        <p>Beide voorbeelden beginnen met de lage toon van daarnet. Hoe ver zou je met je stem telkens omhoog moeten?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Klein verschil</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Een octaaf</button>
+        </div>
+        <p>In het eerste voorbeeld is de tweede toon minder dan een halve toon hoger. Een kleine correctie is genoeg. In het tweede hoor je twee keer een <strong>D</strong>. De hoge D trilt twee keer zo snel. De tonen passen zo goed bij elkaar dat je zomaar een octaaf hoger kunt meezingen zonder het meteen te merken.</p>
+        <p>Is de lage D te laag voor je, kies dan de hoge D als doeltoon. Nu zing je op een prettige hoogte en kun je horen of je nog iets omhoog of omlaag moet.</p>
+
+        <h3>Inzetten bij het refrein</h3>
+        <p>Speel het begin van een vertrouwd refrein af en pauzeer meteen na de eerste toon. Spoel een paar seconden terug. Neurie de toon zachtjes voordat de zang begint. Waar kom je uit als je het nog eens probeert en meteen het eerste woord zingt?</p>
+        <p>Wil je feedback via de microfoon? Probeer dan ‘<strong>Trappen zingen</strong>’.</p>
       </div>`}];
 const PHYSICS_WAVE_EXPLANATIONS_NL = {"2,1":"<strong>Octaaf (2 : 1):</strong> Op 2 lange groene grondgolven passen precies <strong>4 half zo lange oranje golven</strong>. In spoor 3 herhaalt het totaalbeeld zich bij elke verticale stippellijn exact hetzelfde – daarom smelten octaven bijna samen tot één toon.","3,2":"<strong>Reine kwint (3 : 2):</strong> Terwijl de grondtoon 2 lange groene golven maakt, tekent de hogere toon precies <strong>3 oranje golven</strong>. Elke 2 cycli komen ze weer strak samen – stabiel, open en vol kracht.","4,3":"<strong>Reine kwart (4 : 3):</strong> 3 groene golven sluiten precies aan op 4 oranje golven, waarna het hele patroon weer synchroon opnieuw begint.","5,4":"<strong>Grote terts (5 : 4):</strong> 4 groene golven op 5 oranje golven. Spoor 3 tekent een vloeiende, golvende mengvorm – dat is de warme klank achter majeurakkoorden.","6,5":"<strong>Kleine terts (6 : 5):</strong> 5 groene golven tegenover 6 oranje golven – iets dichter op elkaar dan de grote terts, wat mineurharmonie zijn gevoelvolle kleur geeft.","5,3":"<strong>Grote sext (5 : 3):</strong> Verhouding 1,67 : 1 – de omkering van de kleine terts. Klinkt breed, zangerig en aangenaam rustig.","45,32":"<strong>Tritonus (45 : 32):</strong> De oranje golftoppen passen bijna nergens netjes op het groene raster – kijk hoe spoor 3 hoekig en onrustig wordt vol spanning!","16,15":"<strong>Kleine secunde (16 : 15):</strong> Beide golven bewegen bijna even snel, maar lopen langzaam uit elkaar – dat zorgt voor de pulserende dikke en dunne buiken in spoor 3 (zweving)."};
 const PHYSICS_OVERTONES_NL = [{"num":1,"note":"C2","ratio":"1× · Grondtoon","freq":65.41,"special":false},{"num":2,"note":"C3","ratio":"2× · Octaaf","freq":130.82,"special":false},{"num":3,"note":"G3","ratio":"3× · R. kwint","freq":196.23,"special":false},{"num":4,"note":"C4","ratio":"4× · 2e oct.","freq":261.64,"special":false},{"num":5,"note":"E4","ratio":"5× · Gr. terts","freq":327.05,"special":false},{"num":6,"note":"G4","ratio":"6× · R. kwint","freq":392.46,"special":false},{"num":7,"note":"~B♭4*","ratio":"7× · Nat. 7e","freq":457.87,"special":true},{"num":8,"note":"C5","ratio":"8× · 3e oct.","freq":523.28,"special":false},{"num":9,"note":"D5","ratio":"9× · Gr. sec.","freq":588.69,"special":false},{"num":10,"note":"E5","ratio":"10× · Gr. terts","freq":654.1,"special":false},{"num":11,"note":"~F5/Fis*","ratio":"11× · Alpenhoorn-fa","freq":719.51,"special":true},{"num":12,"note":"G5","ratio":"12× · Reine kwint","freq":784.92,"special":false}];
