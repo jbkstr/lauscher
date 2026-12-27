@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ar": "كيف يعمل • الصولفيج",
     sv: "Guide • Solfège",
     el: "Οδηγός • Σολφέζ",
-    fi: "Näin se toimii: Solmisaatio"
+    fi: "Näin se toimii: Solmisaatio",
+    pt: "Como funciona • Solfejo"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ar": "كيف يعمل الصولفيج الوظيفي",
     sv: "Så fungerar solfègeträningen",
     el: "Πώς λειτουργεί το λειτουργικό σολφέζ",
-    fi: "Näin funktionaalinen solmisaatio toimii"
+    fi: "Näin funktionaalinen solmisaatio toimii",
+    pt: "Como funciona o solfejo relativo"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم.",
     sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten.",
     el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα.",
-    fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa."
+    fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa.",
+    pt: "O solfejo relativo (dó móvel) desenvolve o ouvido relativo em maior e menor: você aprende a reconhecer cada grau da escala (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou números) pela tensão e pela atração próprias dele dentro da tonalidade."
   }),
   sections: html({
     de: `
@@ -488,6 +491,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Apukeinot, laula mukana, nimet ja koe</h4>
         <p>Yläosan painike <strong>Laula mukana</strong> (halutessasi hyräilytauon kanssa) kutsuu laulamaan takaisin Do:hon / 1:een, ja <strong>BPM</strong> on aivan sen vieressä. Koskettimien yläpuolella ovat <strong>sävellajimerkki</strong> (napauta, niin kuulet duuri- tai mollitoonikan kolmisoinnun), <strong>Toonika (Do)</strong> ja <strong>Sävel uudelleen</strong>. Alla <strong>Jatkuva toisto</strong> kertaa haetun sävelen 3 sekunnin välein, ja <strong>Vain kuuntelu</strong> näyttää ratkaisut ja purkaukset itsestään. Vaihda <strong>tavujen</strong> ja <strong>numeroiden</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) välillä tai kytke <strong>Siirry eteenpäin automaattisesti</strong> milloin tahansa <strong>asetuksissa</strong> – ja tee <strong>kategoriakoe</strong> duurissa, mollissa, puoliskoissa, duuri ja molli sekaisin tai omassa sävellajissasi.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona cada rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Cadência de contexto:</strong> uma progressão curta de referência firma a tonalidade no ouvido: <code>I – vi – IV – V</code> em maior ou <code>i – VI – iv – V</code> em menor.</li>
+        <li><strong>2. Grau procurado:</strong> depois de uma pausa curta, você ouve um único grau da parte ativa da escala.</li>
+        <li><strong>3. Tocar no teclado:</strong> só as notas ativas têm nome (maior: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, menor: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>, ou <em>números da escala</em>), com uma tecla de borda de cada lado; as teclas inativas ficam apagadas.</li>
+        <li><strong>4. Erros em silêncio &amp; resolução natural:</strong> teclas erradas são marcadas sem som, para sua memória tonal continuar limpa. A tecla certa acende e toca a resolução funcional até a tônica (<code>Do–Fa</code> descendo, <code>Sol–Ti/Te</code> subindo).</li>
+      </ul>
+
+      <h3>Cantar graus</h3>
+      <p>Aqui é você quem canta: depois da cadência, aparece um grau da escala, e você o acerta com a voz. O Lauscher ouve pelo microfone.</p>
+
+      <h3>Maior, menor &amp; tonalidade própria (progressão dos níveis)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Níveis 1 &amp; 2 – Metades da escala (4 notas cada):</strong> começo tranquilo com só 4 teclas ativas: primeiro a metade inferior <code>Do–Fa</code>, depois a superior <code>Sol–Do</code>, sempre em <code>Dó maior</code> ou <code>Dó menor</code>.</li>
+        <li><strong>Níveis 3 &amp; 4 – Escala completa (1 oitava):</strong> os 7 graus sempre em <code>Dó maior</code> / <code>Dó menor</code> (nível 3) ou em uma tonalidade sorteada que vale para a sessão inteira (nível 4).</li>
+        <li><strong>Níveis 5 &amp; 6 – Várias oitavas:</strong> os graus saltam para oitavas mais graves ou mais agudas, sempre em <code>Dó maior</code> / <code>Dó menor</code> (nível 5) ou em uma tonalidade sorteada fixa (nível 6).</li>
+        <li><strong>Níveis 7 &amp; 8 – Mudanças de tonalidade:</strong> cada pergunta resolvida leva a uma nova tonalidade, primeiro dentro de 1 oitava (nível 7), depois em várias oitavas (nível 8).</li>
+        <li><strong>Maior &amp; menor em pé de igualdade:</strong> todos os níveis existem tanto em maior quanto em menor natural.</li>
+        <li><strong>Tonalidade própria (maior &amp; menor):</strong> escolha livremente maior ou menor, qualquer uma das 12 tonalidades (ou aleatória), a parte da escala (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>escala completa</code>) e a região de oitava, antes de começar ou a qualquer momento pelo selo clicável no canto superior direito do exercício.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ajudas, cantar junto, nomes &amp; prova</h4>
+        <p>No alto, o botão <strong>Cantar junto</strong> (com pausa opcional para murmurar) convida você a cantar de volta até Do / 1, e <strong>BPM</strong> fica logo ao lado. Acima do teclado estão o <strong>selo da tonalidade</strong> (toque para ouvir a tríade da tônica maior ou menor), <strong>Tônica (Do)</strong> e <strong>Repetir a nota</strong>. Abaixo, o <strong>botão de repetição</strong> repete a nota-alvo a cada 3 segundos, e <strong>Só ouvir</strong> revela e resolve automaticamente. Alterne quando quiser entre <strong>sílabas</strong> e <strong>números</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) ou ative <strong>Avançar automaticamente</strong> nos <strong>Ajustes</strong>. E faça a <strong>prova de categoria</strong>: maior, menor, metades, maior &amp; menor misturados ou a sua tonalidade própria.</p>
       </div>
     `
   })

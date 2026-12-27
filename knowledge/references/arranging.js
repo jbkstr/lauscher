@@ -2319,5 +2319,162 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  pt: function renderArrangingReferenceHTML_PT() {
+  return `
+    <!-- 1. What Is Arranging? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. O que é arranjo?</span>
+        <span class="k-ratio-chip">Esboço → partitura completa</span>
+      </div>
+      <h4>A arte de transformar uma ideia musical em uma paisagem sonora viva</h4>
+      <p>
+        Se a <strong>composição</strong> é a planta de uma música (melodia, acordes básicos e letra), o <strong>arranjo</strong> é toda a arquitetura, a luz, a paleta de cores e a encenação: <em>quem toca o quê, quando, em qual oitava, com que ritmo, dinâmica e timbre?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Instrumentação &amp; timbre</strong> Escolher quais instrumentos ou vozes levam a melodia principal, a linha de baixo, o tapete harmônico e o pulso rítmico, e como seus timbres se misturam.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Forma &amp; arco dramático</strong> Moldar a viagem emocional, de uma introdução íntima, passando por estrofes e pré-refrões, até o clímax, a ponte e o final.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Registro &amp; voicing</strong> Distribuir as notas entre graves profundos, médios quentes e agudos cintilantes, para que cada instrumento respire sem embolar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Textura, diálogo &amp; espaço</strong> Decidir quando todos tocam juntos (<em>tutti</em>), quando um único instrumento responde nas pausas da voz e quando o silêncio arrepia.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Purpose & Applications -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Para que serve na prática</span>
+        <span class="k-ratio-chip">Por que arranjar</span>
+      </div>
+      <h4>Para que serve um arranjo, e por que ele é tão importante?</h4>
+      <p>
+        A mesma música, com os mesmos quatro acordes, pode soar como <strong>balada íntima de piano</strong>, <strong>groove de funk envolvente</strong>, <strong>coro a cappella a quatro vozes</strong> ou <strong>trilha orquestral épica</strong>. O arranjo define o gênero, o peso emocional e a clareza:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Guiar o foco de quem ouve:</strong> o ouvido humano acompanha conscientemente no máximo <strong>2 a 3 elementos musicais ao mesmo tempo</strong>. Um bom arranjo abre espaço nos médios para a voz principal ou o solo, em vez de enterrá-los sob pistas concorrentes.
+        </li>
+        <li>
+          <strong>2. Traduzir emoção &amp; estilo:</strong> cordas sustentadas criam calor e amplitude, ataques precisos de metais injetam energia, e um violão dedilhado sozinho cria proximidade e fragilidade.
+        </li>
+        <li>
+          <strong>3. Evitar o cansaço do ouvido (o princípio das camadas):</strong> se todos os instrumentos tocam sem parar desde o compasso 1, quem ouve se desliga depois de 30 segundos. Ao acrescentar e retirar camadas de seção em seção, cada refrão e cada estrofe soam frescos.
+        </li>
+        <li>
+          <strong>4. Adaptar a música a grupos reais:</strong> para banda escolar, quarteto de cordas, coro SATB, big band de jazz ou piano solo, o arranjo ajusta a obra exatamente aos instrumentos, às extensões e às pessoas disponíveis.
+        </li>
+        <li>
+          <strong>5. Construir transições &amp; “cola” musical:</strong> anacruses, viradas de bateria, baixos que caminham, crescendos e paradas repentinas (<em>breaks</em>) ligam as seções de modo que cada passagem pareça inevitável.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. The 4 Musical Layers -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. O modelo de 4 camadas</span>
+        <span class="k-ratio-chip">Papéis musicais</span>
+      </div>
+      <h4>Os 4 papéis essenciais em quase todo arranjo</h4>
+      <p>
+        Na produção pop, no jazz ou na orquestra, arranjos claros dividem os instrumentos em <strong>quatro papéis funcionais distintos</strong>:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Principal / foco (primeiro plano):</strong> a voz ou o instrumento solista que leva a melodia e a história. Todo o resto apoia essa linha.</li>
+        <li><strong>2. Fundação (baixo &amp; groove):</strong> o baixo (elétrico, contrabaixo, tuba, mão esquerda do piano) e a bateria/percussão se encaixam para ancorar a fundamental harmônica e o pocket rítmico.</li>
+        <li><strong>3. Tapete harmônico &amp; acompanhamento (plano médio):</strong> cordas, coro, camas de órgão ou sintetizador ou acordes rítmicos de guitarra e piano dão cor harmônica e calor.</li>
+        <li><strong>4. Contracanto, viradas &amp; “ear candy”:</strong> respostas melódicas curtas, contralinhas ou brilhos agudos, colocados bem nos espaços em que a melodia principal respira.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Esboço cru (só melodia &amp; fundamental)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Arranjo completo em 4 camadas (groove + tapete + virada)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicings & Frequency Separation -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Registro &amp; voicings</span>
+        <span class="k-ratio-chip">Clareza ou embolado</span>
+      </div>
+      <h4>Por que alguns arranjos soam cristalinos e outros embolados</h4>
+      <p>
+        O erro mais comum em arranjos: piano, guitarra e cordas tocam acordes densos exatamente na mesma oitava média (<code>C3–C4</code>), escondem uns aos outros e apertam a voz principal.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>A regra dos harmônicos (amplo no grave, fechado no agudo):</strong> abaixo de <code>C3</code>, notas próximas caem na mesma banda crítica da audição. Terças ou segundas fechadas no baixo soam emboladas e roncam (<em>low-interval limit</em>). Mantenha o grave ancorado em <strong>fundamentais, oitavas e quintas</strong> e coloque terças, sétimas e tensões (<code>9, 11, 13</code>) nos registros médio e agudo!</li>
+        <li><strong>Posição fechada e aberta / drop 2:</strong> descer uma oitava a segunda nota mais aguda de um acorde fechado de quatro notas (<em>drop 2</em>) abre na hora um som cheio, amplo e cinematográfico para cordas, sopros ou coro.</li>
+        <li><strong>Ritmos complementares:</strong> se dois instrumentos usam um registro parecido, dê a eles ritmos contrastantes, por exemplo, semibreves sustentadas nas cordas com uma batida nítida de violão em semicolcheias.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Embolado: terças fechadas no grave</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Claro: voicing aberto de estúdio (amplo no grave, colorido no agudo)</button>
+      </div>
+    </article>
+
+    <!-- 5. Tension Over Time: Call & Response, Counterpoint & Drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Dinâmica &amp; diálogo</span>
+        <span class="k-ratio-chip">Pergunta e resposta • o drop</span>
+      </div>
+      <h4>Como manter uma música de 4 minutos interessante do começo ao fim</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Pergunta e resposta (call &amp; response):</strong> quando a voz termina uma frase e descansa por dois tempos, um lick de metais, um motivo de guitarra ou uma virada de piano responde bem nesse espaço livre, e o acompanhamento vira conversa.
+        </li>
+        <li>
+          <strong>Movimento contrário &amp; contracanto:</strong> um bom contracanto anda na <em>direção oposta</em> à melodia principal (sobe quando ela desce) ou se move quando ela sustenta uma nota longa.
+        </li>
+        <li>
+          <strong>Força pela subtração (“o drop”):</strong> muitas vezes, o maior impacto emocional não vem de mais cinco pistas, mas de <strong>tirar de repente</strong> quase tudo (deixar só voz e baixo ou bumbo por um compasso) antes de trazer o conjunto inteiro de volta.
+        </li>
+        <li>
+          <strong>Expansão de oitavas no refrão:</strong> dobrar a melodia uma oitava acima enquanto o baixo desce uma oitava abre a cortina das frequências para cima e para baixo.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Pergunta e resposta (melodia chama, acompanhamento responde)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Contraponto em movimento contrário (vozes se abrem)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonization & 5-Point Checklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Rearmonização &amp; checklist</span>
+        <span class="k-ratio-chip">Nova luz sobre as mesmas notas</span>
+      </div>
+      <h4>Mudar o sentido emocional sem mudar uma só nota da melodia</h4>
+      <p>
+        Uma das ferramentas mais expressivas do arranjo é a <strong>rearmonização</strong>: a melodia fica 100% idêntica, e os acordes por baixo mudam. Por exemplo, um simples <code>C (I)</code> dá lugar a um <code>Fmaj7 (IVmaj7)</code> quente, a um <code>Fm6 (iv6)</code> agridoce ou a um <code>Am9 (vi9)</code> cheio.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodia (Mi–Ré–Dó) sobre tríades simples (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Exatamente a mesma melodia, rearmonizada como no cinema</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>A checklist de 5 perguntas para os seus arranjos:</strong></div>
+        <div>1. <strong>Quem está sob o holofote agora?</strong> A cada momento, só um elemento deve pedir o foco principal.</div>
+        <div>2. <strong>Onde estão os espaços para respirar?</strong> Coloque viradas e contracantos nas pausas da melodia principal.</div>
+        <div>3. <strong>O grave está limpo?</strong> Evite terças fechadas abaixo de <code>C3</code> e ancore o baixo com fundamentais, quintas e oitavas.</div>
+        <div>4. <strong>Dá para ouvir na hora a diferença entre estrofe e refrão?</strong> Contraste a amplitude do registro, a densidade rítmica e o número de instrumentos.</div>
+        <div>5. <strong>O teste do mudo:</strong> silencie uma pista por um momento. Se a música não sentir falta dela, dê a essa parte um papel claro ou deixe-a de fora com coragem!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Para Conjuntos &amp; orquestras →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Para Cadências &amp; harmonia →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Para Física &amp; harmônicos →</button>
+      </div>
+    </article>
+  `;
 }
 });

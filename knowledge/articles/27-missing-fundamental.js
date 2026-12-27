@@ -21,7 +21,8 @@ registerArticle({
     "ar": "النغمة التي لا وجود لها",
     "sv": "Tonen som inte finns där",
     "el": "Η νότα που δεν υπάρχει",
-    fi: "Sävel, jota ei ole"
+    fi: "Sävel, jota ei ole",
+    pt: "A nota que nem está lá"
   }),
   subtitle: text({
     "de": "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "ماذا تسمع عندما يحذف ⁦Lauschebär⁩ أغلظ نغمة؟",
     "sv": "Vad hör du när Lauschebär tar bort den lägsta tonen?",
     "el": "Τι ακούς όταν ο Lauschebär αφαιρεί τον χαμηλότερο τόνο;",
-    fi: "Mitä kuulet, kun Lauschebär ottaa pois alimman äänen?"
+    fi: "Mitä kuulet, kun Lauschebär ottaa pois alimman äänen?",
+    pt: "O que você ouve quando o Lauschebär tira a nota mais grave?"
   }),
   tag: text({
     "de": "Psychoakustik",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الصوتيات النفسية",
     "sv": "Psykoakustik",
     "el": "Ψυχοακουστική",
-    fi: "Psykoakustiikka"
+    fi: "Psykoakustiikka",
+    pt: "Psicoacústica"
   }),
   render: articleBody(html({
     de: `
@@ -826,6 +829,54 @@ registerArticle({
         <p>Kun otat pois 660 ja 1 100 Hz, jäljellä on enää kaksi pyörää. Kun toinen on pyörähtänyt kerran, toinen on pyörähtänyt kahdesti. Molemmat pisteet ovat taas ylhäällä jo puolessa ajassa. Kuvio toistuu nyt 440 kertaa sekunnissa. Jos kuulit äsken matalan A:n, voit nyt kuulla sävelen hyppäävän <strong>oktaavin ylemmäs</strong>.</p>
         <h3>Bassoa puhelimen kaiuttimesta</h3>
         <p>Olet ehkä huomannut tämän pienellä kaiuttimella. Se tuskin toistaa bassolinjan matalimpia säveliä, ja silti voit hyräillä mukana. Yläsävelet kertovat usein, mihin basso on menossa.</p>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Você consegue continuar murmurando a mesma nota?</h2>
+        <p class="article-lead">O Lauschebär misturou cinco tons puros em um só som. Na segunda vez, ele deixa de fora o mais grave. Ouça em volume moderado, com fones, se quiser.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Primeiro ouvir, depois murmurar</h3>
+          <p>Toque o som 1 e murmure a nota que fica no ouvido. Agora toque o som 2. Você precisa murmurar mais agudo?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Som 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Som 2</button>
+          </div>
+        </div>
+
+        <p>O segundo som pode parecer mais fino ou mais claro, mas você consegue continuar murmurando na mesma altura. Nesse caso, a principal mudança está no <strong>timbre</strong>. Se você ouvir notas agudas separadas, ouça a nota grave sozinha e repita a comparação.</p>
+
+        <h3>Qual nota falta?</h3>
+        <p>O tom mais grave do som 1 vibra 220 vezes por segundo. Esse é o <strong>som fundamental</strong>, um Lá de 220 Hz. Acima dele há quatro <strong>harmônicos superiores</strong> em 440, 660, 880 e 1100 Hz. No som 2, o Lauschebär toca só esses quatro.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Desmonte o som 2</h3>
+          <p>Ouça primeiro a nota que falta. Depois observe como os quatro harmônicos soam agudos sozinhos. Você reconhece de novo o Lá grave quando os quatro tocam juntos?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Só 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Harmônicos um por um</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Harmônicos juntos</button>
+          </div>
+        </div>
+
+        <h3>De onde vem o Lá grave?</h3>
+        <p>Imagine quatro rodas, cada uma com um ponto vermelho na borda. Todos os pontos começam em cima. Quando a primeira roda completa duas voltas, as outras completam exatamente três, quatro e cinco. Agora todos os pontos estão em cima de novo.</p>
+        <p>Os quatro harmônicos vibram duas, três, quatro e cinco vezes mais rápido que o som fundamental ausente. O padrão conjunto se repete <strong>220 vezes por segundo</strong>. O ouvido pode perceber uma altura de 220 Hz, embora o app não toque nenhuma onda senoidal nessa frequência. Isso se chama <strong>fundamental ausente</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Desta vez, o Lá continua grave?</h3>
+          <p>Compare o som 2 com o som 3. O tom mais grave tocado ainda é 440 Hz. Os números abaixo das barras são frequências em hertz. Linhas tracejadas marcam tons ausentes.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Som 2 · Quatro harmônicos
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Som 3 · Só 440 e 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Sem 660 e 1100 Hz, sobram só duas rodas. Quando uma completa uma volta, a outra completa duas. Os dois pontos voltam ao topo na metade do tempo. O padrão agora se repete 440 vezes por segundo. Se antes você ouvia o Lá grave, talvez agora ouça a altura saltar <strong>uma oitava para cima</strong>.</p>
+        <h3>O grave no alto-falante do celular</h3>
+        <p>Talvez você já tenha notado isso em um alto-falante pequeno. Ele quase não reproduz as notas mais graves de uma linha de baixo, e mesmo assim dá para cantarolar junto. Muitas vezes, os harmônicos mostram para onde o baixo vai.</p>
       </div>
     `
   }))

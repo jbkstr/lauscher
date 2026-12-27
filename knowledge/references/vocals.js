@@ -2017,5 +2017,118 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  pt: function renderVocalsReferenceHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">A voz humana</span>
+        <span class="k-ratio-chip">O primeiro instrumento</span>
+      </div>
+      <h4>Como a voz humana produz som</h4>
+      <p>A voz reúne três sistemas mecânicos e acústicos em um só instrumento vivo. Ao contrário do violão ou da flauta, o seu “corpo” muda de forma em milissegundos e molda ao mesmo tempo altura, volume, harmônicos, vogais e consoantes.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. A fonte de energia (respiração &amp; apoio)</strong> Na inspiração, o <em>diafragma</em> desce e abre espaço para os pulmões. No canto, os músculos do abdômen e entre as costelas regulam uma <em>pressão de ar</em> constante abaixo das pregas vocais (“apoio”), em vez de apertar a garganta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. O vibrador (laringe &amp; pregas vocais)</strong> Na laringe há duas <em>pregas vocais</em> elásticas. O ar que passa as aproxima suavemente e as abre em pulsos (100 a 1.000 vezes por segundo, com ajuda do <em>efeito Bernoulli</em>), e surge um zumbido cru, rico em harmônicos.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. O ressonador (trato vocal &amp; formantes)</strong> A garganta, a boca e a cavidade nasal filtram esse zumbido. A posição da língua, da mandíbula, dos lábios e do palato mole desloca picos de ressonância chamados <em>formantes</em> e transforma um “U” quente em um “I” brilhante.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. O formante do cantor ( 3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Ouvir um acorde de coro em vogal</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registros &amp; técnicas</span>
+        <span class="k-ratio-chip">Cores da voz</span>
+      </div>
+      <h4>Registros vocais &amp; técnicas de canto</h4>
+      <p>A voz muda por completo conforme os músculos da laringe que trabalham e conforme vibra a massa inteira das pregas vocais ou só a borda fina:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Voz de peito (registro modal, M1)</strong> A massa inteira das pregas vocais vibra. O som é quente, firme e rico em harmônicos: é o registro natural da fala e a base de força do grave e do médio.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz de cabeça &amp; falsete (M2)</strong> As pregas vocais se alongam e afinam, e vibram sobretudo as bordas delicadas. O som é mais leve e flutuante, como uma flauta (voz de cabeça lírica e ligada, ou <em>falsete</em>, mais soproso).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz mista (mix / voix mixte)</strong> Faz a ponte sobre a <em>passagem</em> (a quebra de registro). O trabalho equilibrado dos músculos mantém o timbre ligado do grave ao agudo, sem salto repentino.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, teatro musical, gospel)</strong> Leva para o agudo o som cheio da voz de peito, com apoio forte e vogais claras: presença ousada e direta, em geral até cerca de D5–F5 (mulheres) ou A4–C5 (homens).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> Uma oscilação natural e relaxada da altura e da intensidade, em torno de 5–7 Hz. Aquece notas longas e ajuda a voz solista a se destacar no conjunto.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; canto harmônico</strong> No jazz, o <em>scat</em> imita solos de sopro com sílabas rítmicas (“shoo-be-doo”). No <em>canto harmônico (difônico)</em>, a língua amplifica com precisão um harmônico sobre um bordão, até soarem duas notas ao mesmo tempo!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Escrita coral (SATB)</span>
+        <span class="k-ratio-chip">Vozes &amp; extensões</span>
+      </div>
+      <h4>Dentro do coro: naipes SATB &amp; extensões vocais</h4>
+      <p>Coros mistos do mundo inteiro seguem a formação <strong>SATB</strong>, com o nome dos quatro naipes de cima para baixo. No Brasil, também se escreve SCTB. Grandes coros sinfônicos costumam dividir cada naipe em primeiros (mais agudos) e segundos (mais graves), o que dá oito vozes: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • extensão típica C4–C6</strong> A voz mais aguda, de mulheres ou crianças. Em geral leva a melodia, as notas de cima e o brilho cristalino dos acordes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Contralto (A) • extensão típica F3–E5</strong> A voz feminina grave (ou a de um contratenor). Dá calor ao interior do acorde (3ªs, 7ªs, retardos ricos), bem perto da melodia.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • extensão típica C3–A4</strong> A voz masculina aguda (muitas vezes escrita em clave de sol, soando uma oitava abaixo!). Liga as metades de cima e de baixo com contracantos líricos ou agudos brilhantes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Baixo (B) • extensão típica E2–E4</strong> O naipe masculino mais grave e a âncora acústica do coro. Muitas vezes canta a fundamental do acorde. Quando os baixos afinam bem, o resto do acorde se encaixa.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprano, barítono &amp; contratenor</strong> Três vozes intermediárias importantes: <em>mezzo</em> (A3–A5, ponte rica entre soprano e contralto), <em>barítono</em> (G2–G4, a voz masculina mais comum) e <em>contratenor</em> (homem na região do contralto, com falsete ou voz de cabeça bem trabalhados).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Outras formações</strong> <em>Coros femininos ou infantis (SSAA)</em> e <em>coros masculinos (TTBB / barbershop)</em> cantam em harmonias fechadas e cheias de brilho. Grupos modernos <em>a cappella</em> somam percussão vocal (beatbox) no lugar da bateria.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Extensão do soprano</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Extensão do contralto</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Extensão do tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundação do baixo</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Afinação &amp; escuta</span>
+        <span class="k-ratio-chip">Afinação pura</span>
+      </div>
+      <h4>Por que um coro a cappella pode soar mais puro que um piano</h4>
+      <p>O piano é afinado no <strong>temperamento igual de 12 notas</strong>: suas terças maiores ficam cerca de 14 cents altas (quase um sétimo de semitom), para que as doze tonalidades funcionem. Quem canta não está preso a trastes ou martelos fixos.</p>
+      <p>Sem acompanhamento, bons coros se ajustam por instinto às <strong>proporções da afinação pura</strong> (oitava 2:1, quinta 3:2, terça maior 5:4). Assim que a terça maior se encaixa sem batimentos, os harmônicos em comum se reforçam, e o acorde inteiro de repente soa mais cheio e brilhante (o “ring” do barbershop).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Montar voz por voz (baixo → soprano)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Acorde completo de coro SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Abrir o aquecimento vocal de 5 minutos</button>
+      </div>
+    </article>
+  `;
 }
 });

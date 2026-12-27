@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "كيف يعمل تمرين «علامات العزف»",
     sv: "Så fungerar ”Speltecken”",
     el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»",
-    fi: "Näin ”Soittomerkit” toimii"
+    fi: "Näin ”Soittomerkit” toimii",
+    pt: "Como funciona “Sinais da tablatura”"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
     sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet.",
     el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου.",
-    fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa."
+    fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa.",
+    pt: "Os números dizem onde tocar. Os sinais dizem como tocar a nota. Aqui você aprende as duas formas: a impressa e a das tablaturas da internet."
   }),
   sections: html({
     de: `
@@ -840,6 +843,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Ei yhtä vakiintunutta käytäntöä</h4>
         <p>Tabulatuurit eivät ole yhtenäisiä. Sama merkki voi näyttää erilaiselta tai tarkoittaa jotain muuta. Alussa tai lopussa on usein merkkien selitys, ja se ratkaisee.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Leia:</strong> às vezes você vê um sinal e procura o significado; às vezes é o contrário. <strong>Dica</strong> ajuda você.</li>
+        <li><strong>2. Responda:</strong> depois, o palco mostra o nome do sinal, e você ouve como ele soa. Antes disso, os dois revelariam a resposta.</li>
+        <li><strong>3. Erros:</strong> você descobre a que sinal pertence a sua escolha e pode tentar de novo. Os dois voltam mais tarde.</li>
+      </ul>
+
+      <h3>Nível 1: Sinais básicos</h3>
+      <ul class="article-steps-list">
+        <li><strong>Corda solta</strong> <code>0</code>: você toca a corda sem pressioná-la.</li>
+        <li><strong>Nota abafada</strong> <code>x</code>: a mão do braço só encosta na corda. Você ouve um clique, não uma nota clara.</li>
+        <li><strong>Números um sobre o outro:</strong> você toca todas as notas ao mesmo tempo.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: você toca só a primeira nota. Para a segunda, um dedo da mão do braço bate na corda.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: você puxa o dedo da corda, e a nota mais grave soa.</li>
+        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: o dedo desliza pela corda até a próxima casa, para cima ou para baixo.</li>
+        <li><strong>Bend</strong> <code>7b8</code>: você empurra a corda para o lado até a nota subir.</li>
+        <li><strong>Vibrato</strong> <code>7 </code>: o dedo que pressiona balança um pouco a corda, e a nota ondula.</li>
+      </ul>
+
+      <h3>Nível 2: Mais sinais</h3>
+      <ul class="article-steps-list">
+        <li><strong>Bend de semitom</strong> <code>7b8</code>: a seta indica ½. Você sobe um semitom, a distância de uma casa.</li>
+        <li><strong>Bend de um tom</strong> <code>7b9</code>: a seta indica “full”. Você sobe um tom inteiro, a distância de duas casas.</li>
+        <li><strong>Bend e release</strong> <code>7b9r7</code>: você sobe e deixa a corda voltar.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: o lado da mão que toca descansa de leve sobre as cordas, junto ao cavalete. O som fica curto e abafado. A linha tracejada mostra por quanto tempo.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: as notas continuam soando e se sobrepõem.</li>
+        <li><strong>Harmônico natural</strong> <code>&lt;12&gt;</code>: você encosta na corda exatamente em cima do traste, sem pressionar. A nota soa clara, como um sino.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: um dedo da mão que toca bate na casa.</li>
+        <li><strong>Trinado</strong> <code>5tr7</code>: você alterna rapidamente entre duas notas.</li>
+        <li><strong>Palhetada para baixo</strong> <code>d</code>: você toca para baixo, em direção ao chão. No papel, o sinal é quadrado e aberto embaixo.</li>
+        <li><strong>Palhetada para cima</strong> <code>u</code>: você toca para cima. No papel, o sinal parece um V.</li>
+        <li><strong>Número entre parênteses</strong> <code>(5)</code>: a nota só continua soando, ou você a toca baixinho. A legenda da tablatura diz qual dos dois.</li>
+      </ul>
+
+      <h3>Nível 3: De ouvido</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ouça:</strong> todas as respostas começam na mesma casa. Ouça com atenção e escolha o sinal certo.</li>
+        <li><strong>Para cima:</strong> no hammer-on, a segunda nota salta para cima sem novo toque; no slide, ela anda casa por casa; e no bend, sobe sem degraus.</li>
+        <li><strong>Para baixo:</strong> você ouve um segundo toque? Então as duas notas são tocadas. No pull-off, a altura cai direto. No slide, você ouve por um instante a casa do meio.</li>
+        <li><strong>Uma nota:</strong> ela fica parada, ondula ou sobe uma ou duas casas?</li>
+        <li><strong>Compare:</strong> depois de um erro, <strong>Sua escolha</strong> e <strong>Solução</strong> tocam os dois sons.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Sem padrão fixo</h4>
+        <p>As tablaturas não seguem um padrão único. O mesmo sinal pode ter outra aparência ou outro significado. Muitas vezes há uma legenda no começo ou no fim, e é ela que vale.</p>
       </div>
     `
   })

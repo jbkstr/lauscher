@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- **Brasilianisches Portugiesisch (`pt`, Claude 1)**, Zweig `claude/project-thread-8mswp2`. Fertig: Glossar, alle App-Texte und Wissenstexte eingebaut (Rohfassung). Fehlt: Sonderfälle im Code (Intervallkürzel 3m/3M/5J, Funktionssymbole Tr/Ta, Akkordgrundton „Fundamental“), Android-Widgets, Builds, fachliche Gegenprüfung, Tests, Browser-Prüfung, Doku.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا تعود أخطائي؟",
     sv: "Varför kommer mina fel tillbaka?",
     el: "Γιατί επιστρέφουν τα λάθη μου;",
-    fi: "Miksi virheeni palaavat?"
+    fi: "Miksi virheeni palaavat?",
+    pt: "Por que meus erros voltam?"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف يكرّر Lauscher ما تخلط بينه – ولماذا ينجح التعلّم الموزّع على فترات بهذا الشكل",
     sv: "Så tar Lauscher upp det du blandar ihop – och därför fungerar övning med pauser så bra",
     el: "Πώς ο Lauscher φέρνει πίσω ό,τι μπερδεύεις και γιατί η εξάσκηση με διαλείμματα λειτουργεί τόσο καλά",
-    fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin"
+    fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin",
+    pt: "Como o Lauscher traz de volta o que você confunde, e por que praticar com intervalos de tempo funciona tão bem"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "التعلّم والمنهج",
     sv: "Lärande & metod",
     el: "Μάθηση και μέθοδος",
-    fi: "Oppiminen ja menetelmä"
+    fi: "Oppiminen ja menetelmä",
+    pt: "Aprendizagem e método"
   }),
   render: articleBody(html({
     de: `
@@ -1129,6 +1132,73 @@ registerArticle({
           <li><strong>Älä ohita virheitä:</strong> Käytä väärän vastauksen jälkeen A/B-vertailun painikkeita ja kuuntele molemmat soinnit ajatuksella.</li>
           <li><strong>Lyhyesti ja usein:</strong> Monta lyhyttä harjoitushetkeä viikon mittaan sopii piteneviin väleihin täydellisesti.</li>
           <li><strong>Kuuntele, älä arvaa:</strong> Vilpitön virhe auttaa enemmän kuin onnekas osuma – se näyttää tarkasti, mitä korvasi vielä kaipaa.</li>
+        </ul>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Aprender com sistema</span>
+        <h2>Seus erros são seu plano de estudo pessoal</h2>
+        <p class="article-lead">
+          Talvez você já tenha notado: acabou de confundir uma sexta menor com uma sexta maior e, algumas perguntas depois, a mesma sexta menor aparece de novo. Não é coincidência. O Lauscher lembra o que você confunde e traz de volta até fixar, sem pontos, sem contadores, discretamente em segundo plano.
+        </p>
+
+        <h3>O que acontece nos bastidores</h3>
+        <ul class="article-steps-list">
+          <li><strong>Primeiro, uma pausa curta:</strong> um item confundido nunca volta logo em seguida, só 2–3 perguntas depois, no mínimo. Assim você precisa reconhecê-lo de verdade, e não só lembrar a última resposta.</li>
+          <li><strong>Depois, intervalos cada vez maiores:</strong> após o primeiro acerto, ele espera 5–8 perguntas; depois, 8–11. Cada espera é um pouco mais longa, exatamente como o conhecimento passa para a memória de longo prazo.</li>
+          <li><strong>Até fixar de verdade:</strong> só conta como aprendido depois de 2 acertos de primeira. Se você confundiu várias vezes, são necessários 3.</li>
+          <li><strong>O outro lado também:</strong> a resposta que você escolheu por engano também aparece uma vez. Toda confusão tem dois lados, e você treina os dois.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Como isso pode ser em uma sessão:</strong></div>
+          <div>Pergunta 4: você ouve a sexta menor como sexta maior. ✗</div>
+          <div>Pergunta 7: a sexta menor volta, e desta vez você acerta. ✓</div>
+          <div>Pergunta 8: para contrastar, a sexta maior toca uma vez.</div>
+          <div>Pergunta 14: a sexta menor mais uma vez, e você acerta de novo. ✓ Aprendida!</div>
+        </div>
+
+        <h3>De um dia para o outro: os pesos dos seus pontos fracos</h3>
+        <p>
+          A memória da sessão atual só dura enquanto o app está aberto. Para que itens difíceis não sumam ao reiniciar, o Lauscher também guarda pequenos <strong>pesos de pontos fracos</strong>: cada erro aumenta o peso de um item, e cada acerto de primeira o diminui. No sorteio normal, os candidatos difíceis aparecem então até quatro vezes mais.
+        </p>
+        <p>
+          E, como o progresso é real, os pesos diminuem sozinhos: depois de quatro dias, um erro antigo só conta metade. O que você já domina volta automaticamente à mistura normal.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Onde isso funciona</h5>
+            <p>Em todos os exercícios com respostas fixas: intervalos, acordes, graus de cadência, modos, solfejo, leitura de notas, fórmulas de compasso e faixas de frequência.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Onde não funciona, de propósito</h5>
+            <p>As provas continuam com sorteio justo, e o modo Só ouvir não é avaliado. Os pesos ficam só no seu aparelho e acompanham o backup do perfil.</p>
+          </div>
+        </div>
+
+        <h3>Por que isso funciona tão bem</h3>
+        <ul class="article-steps-list">
+          <li><strong>Repetição espaçada:</strong> Hermann Ebbinghaus descreveu a curva do esquecimento já no século XIX. Desde então, a pesquisa sobre memória a confirmou muitas vezes: o que repetimos com pausas crescentes fica por muito mais tempo do que o que decoramos de uma vez.</li>
+          <li><strong>Lembrar vale mais que ouvir de novo:</strong> cada repetição é um pequeno teste. Lembrar ativamente fortalece a memória mais que simplesmente ouvir outra vez.</li>
+          <li><strong>O contraste afia o ouvido:</strong> ouvir sons parecidos lado a lado ensina ao ouvido exatamente a diferença que importa.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: uma confusão típica</h4>
+          <p>A sexta menor e a maior estão a só um semitom uma da outra. Ouça as duas em seguida e preste atenção na cor: suave e saudosa ou aberta e clara?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Sexta menor</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Sexta maior</button>
+          </div>
+        </div>
+
+        <h3>Como aproveitar ao máximo</h3>
+        <ul class="article-steps-list">
+          <li><strong>Não passe correndo pelos erros:</strong> depois de uma resposta errada, use os botões de comparação A/B e ouça os dois sons com atenção.</li>
+          <li><strong>Pouco e muitas vezes:</strong> várias sessões curtas ao longo da semana combinam perfeitamente com os intervalos crescentes.</li>
+          <li><strong>Ouvir, não chutar:</strong> um erro sincero ajuda mais que um acerto na sorte: ele mostra exatamente do que seu ouvido ainda precisa.</li>
         </ul>
       </div>
     `

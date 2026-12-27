@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
     sv: "Så fungerar ”Läsa tabbar”",
     el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»",
-    fi: "Näin ”Tabulatuurin luku” toimii"
+    fi: "Näin ”Tabulatuurin luku” toimii",
+    pt: "Como funciona “Ler tablaturas”"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
     sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen.",
     el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα.",
-    fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen."
+    fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen.",
+    pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota."
   }),
   sections: html({
     de: `
@@ -440,6 +443,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Harjoittelu ilman ääntä</h4>
         <p>Vastausten yläpuolella olevasta kohdasta <strong>Nuotin ääni: päällä/pois</strong> voit mykistää sävelen, joka soi vastauksen jälkeen. <strong>Vain kuuntelu</strong> soittaa luvut peräkkäin ja kertoo ratkaisun.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Olhe o primeiro número:</strong> a pergunta é sempre sobre o primeiro número, em destaque. Os números claros depois dele vêm em seguida.</li>
+        <li><strong>2. Responda:</strong> no nível 1, toque na corda; a partir do nível 2, na nota do teclado. A oitava não importa.</li>
+        <li><strong>3. Ouça:</strong> depois de um acerto, a nota soa, e a fila avança. Toque em <strong>Ouvir a nota</strong> para ouvi-la antes.</li>
+        <li><strong>4. Erros:</strong> o palco mostra como contar até a resposta. O mesmo ponto volta mais tarde.</li>
+      </ul>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Nível 1, linhas e cordas:</strong> a corda Mi aguda fica em cima, e a Mi grave, embaixo. A 1ª corda é a mais aguda.</li>
+        <li data-tab-instrument="bass"><strong>Nível 1, linhas e cordas:</strong> a corda Sol, aguda, fica em cima, e a Mi, grave, embaixo. A 1ª corda é a mais aguda.</li>
+        <li><strong>Nível 2, notas até a casa 3:</strong> conte a partir da corda solta; cada casa é um semitom.</li>
+        <li><strong>Nível 3, primeira posição com ♯ e ♭:</strong> agora entram todas as notas até a casa 4.</li>
+        <li data-tab-instrument="guitar"><strong>Nível 4, casas 5 a 12:</strong> a casa 5 soa como a próxima corda solta mais aguda; na corda Sol, é a casa 4. Na casa 12, o nome da própria corda se repete.</li>
+        <li data-tab-instrument="bass"><strong>Nível 4, casas 5 a 12:</strong> a casa 5 soa como a próxima corda solta mais aguda. Na casa 12, o nome da própria corda se repete.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Praticar sem som</h4>
+        <p>Use <strong>Som da nota: ligado/desligado</strong>, acima das respostas, para silenciar a nota depois de cada resposta. <strong>Só ouvir</strong> toca os números um depois do outro e diz a solução.</p>
       </div>
     `
   })

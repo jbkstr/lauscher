@@ -21,7 +21,8 @@ registerArticle({
     "ar": "سماع توزيعات الجاز",
     sv: "Hör jazzvoicings",
     el: "Άκου voicings της τζαζ",
-    fi: "Jazzhajotusten kuuleminen"
+    fi: "Jazzhajotusten kuuleminen",
+    pt: "Ouvir voicings de jazz"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف تشكّل الثالثة والسابعة الصوت، ومتى تحسم الخامسة الفارق",
     sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll",
     el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη",
-    fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä"
+    fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä",
+    pt: "Como a terça e a sétima definem o som e quando a quinta é importante"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "هارمونية الجاز",
     sv: "Jazzharmonik",
     el: "Αρμονία της τζαζ",
-    fi: "Jazzharmonia"
+    fi: "Jazzharmonia",
+    pt: "Harmonia do jazz"
   }),
   render: articleBody(html({
     de: `
@@ -395,6 +398,27 @@ registerArticle({
           <p>Juuri tästä vähennetystä kvintistä puolivähennetyn soinnun tunnistaa.</p>
         </div>
         <p>Sointuja maj9, 7♭9 ja 7♯9 voit harjoitella lisää harjoituksen ”Soinnut (yhtä aikaa)” tasolla 4.</p>
+      </div>`,
+    pt: `
+      <div class="article-body">
+        <h2>Um acorde, dois voicings</h2>
+        <p class="article-lead">Voicing é a forma como as notas do acorde se distribuem entre as vozes. Ouça o C7 duas vezes. A fundamental Dó fica no baixo. Qual nota sobe?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 fechado</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 aberto</button>
+          <p>A terça, Mi, salta uma oitava para cima. A sétima menor fica agora abaixo da terça. Essa nota se chama Si♭: B♭ na notação internacional e B na alemã.</p>
+        </div>
+        <h3>O que dá para omitir</h3>
+        <p>Os dois exemplos omitem a quinta, Sol. Acima do Dó, a terça maior e a sétima menor já identificam o C7. Suba a sétima um semitom, e você tem o Cmaj7. Acrescente Ré, a nona maior, e surge o Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 sem quinta</button>
+        <h3>Quando um semitom decide</h3>
+        <p>Os próximos dois acordes têm a mesma fundamental, a mesma terça menor e a mesma sétima menor. Preste atenção na quinta, Sol, entre as outras notas. No segundo exemplo, ela desce um semitom.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>É essa quinta diminuta que faz o acorde meio-diminuto se destacar.</p>
+        </div>
+        <p>Para praticar mais maj9, 7♭9 e 7♯9, experimente o nível 4 de “Acordes (em bloco)”.</p>
       </div>`
   }))
 });

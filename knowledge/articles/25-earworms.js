@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا يعلق لحن في أذهاننا؟",
     "sv": "Varför får vi en öronmask?",
     "el": "Γιατί μας κολλάει μια μελωδία;",
-    fi: "Miksi saamme korvamatoja?"
+    fi: "Miksi saamme korvamatoja?",
+    pt: "Por que uma música gruda na cabeça?"
   }),
   subtitle: text({
     "de": "Wie Wiederholung, Erwartung und musikalisches Gedächtnis Melodien im Kopf kreisen lassen",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف تجعل الإعادة والتوقّع والذاكرة الموسيقية لحنًا يدور في ذهنك بلا توقّف",
     "sv": "Hur upprepning, förväntan och musikaliskt minne får en melodi att snurra i huvudet",
     "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό",
-    fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi"
+    fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi",
+    pt: "Como repetição, expectativa e memória musical fazem uma melodia girar na cabeça"
   }),
   tag: text({
     "de": "Hören & Gedächtnis",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الاستماع والذاكرة",
     "sv": "Lyssning & minne",
     "el": "Ακρόαση και μνήμη",
-    fi: "Kuuntelu ja muisti"
+    fi: "Kuuntelu ja muisti",
+    pt: "Escuta e memória"
   }),
   render: articleBody(html({
     de: `
@@ -1417,6 +1420,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Siirry melodian tietosivulle →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikkeli: Musiikillinen magnetismi →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkeli: Miksi virheeni palaavat yhä uudelleen? →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Escuta &amp; memória</span>
+        <h2>Um loop que o cérebro monta sozinho</h2>
+        <p class="article-lead">
+          Você ouve de passagem alguns compassos de uma música, e horas depois aquele trecho continua girando na cabeça. A psicologia da música chama isso de <strong>imagem musical involuntária</strong>; no dia a dia, é a famosa <strong>música chiclete</strong>. Uma melodia que gruda assim não é defeito do sistema, mas o resultado de <strong>repetição</strong>, <strong>expectativa</strong> e <strong>memória musical</strong> trabalhando juntas.
+        </p>
+
+        <h3>1. Repetição: por que o cérebro adora padrões</h3>
+        <p>
+          O que gruda quase nunca é a música inteira. Geralmente é um trecho compacto: o gancho do refrão ou um motivo curto de dois a quatro compassos. Pedaços desse tamanho cabem bem na memória de trabalho e se repetem sem esforço:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Contorno curto e cantável:</strong> melodias marcantes andam sobretudo em passos pequenos e fáceis de cantar (segundas e terças). O ouvido segue a linha com a naturalidade de uma frase falada.</li>
+          <li><strong>Um gancho marcante:</strong> liso demais fica previsível; saltado demais é difícil de guardar. Uma melodia gruda melhor quando uma linha calma por graus conjuntos se junta a <em>um</em> salto ou toque rítmico diferente.</li>
+          <li><strong>Repetição com uma pequena virada:</strong> quando o mesmo motivo volta logo, um pouco deslocado ou terminando em outra nota, ele parece familiar na hora e continua interessante.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Ouça &amp; compare: o que gruda mais?</h4>
+          <p>Os dois exemplos têm a mesma tonalidade e o mesmo andamento. O primeiro usa um motivo repetido com um gancho claro para cima; o segundo passeia por saltos amplos sem repetição:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Loop que gruda (motivo + gancho)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contraste: sem repetição</button>
+          </div>
+        </div>
+
+        <h3>2. Expectativa: a atração de um loop aberto</h3>
+        <p>
+          O cérebro nunca ouve música de forma passiva: está sempre prevendo o próximo passo. Ele antecipa o próximo tempo, o próximo grau e, acima de tudo, o alívio harmônico de voltar para a nota de casa (a <strong>tônica</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Pensamentos inacabados continuam ativos:</strong> quando uma frase conhecida para em um grau tenso, como a dominante ou a sensível, o ouvido percebe que falta a chegada. Como no <strong>efeito Zeigarnik</strong> das tarefas inacabadas, o cérebro mantém ideias musicais abertas mais perto da superfície do que as bem resolvidas.</li>
+          <li><strong>Feito para dar a volta:</strong> muitos refrões pop e loops de 4 acordes nunca repousam em uma tônica final. O último acorde e a anacruse se inclinam direto para o compasso 1: um loop infinito de propósito.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Sinta a atração: aberto ou resolvido?</h4>
+          <p>Ouça primeiro a versão aberta: ela para na sensível, <strong>Si</strong>, sobre a dominante, e a mente quase completa sozinha o <strong>Dó</strong> que falta. Depois ouça a mesma frase chegar em paz ao repouso:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Final aberto (puxa para a frente)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Final fechado (repousa)</button>
+          </div>
+        </div>
+
+        <h3>3. Memória musical: o loop da escuta interna</h3>
+        <p>
+          Você consegue ouvir uma melodia na cabeça sem caixa de som graças à <strong>alça fonológica</strong> da memória de trabalho. É o mesmo bloquinho mental que guarda um número de telefone enquanto você o repete em silêncio; só que aqui ele guarda altura, timbre e ritmo.
+        </p>
+        <p>
+          Nesse loop, escuta e movimento estão muito ligados: até cantar em silêncio, só na cabeça, ativa áreas motoras da voz, da respiração e do pulso. Quando uma melodia já está bem gravada na memória de longo prazo, ela costuma aparecer sempre que a atenção está só levemente ocupada: escovando os dentes, caminhando, no banho ou pegando no sono.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Gatilhos comuns do dia a dia</h5>
+            <p>Uma palavra solta da letra, um ritmo parecido, como passos ou a seta do carro, um lugar conhecido ou simplesmente uma rotina tranquila, com a mente em ponto morto.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Por que isso ajuda no treino auditivo</h5>
+            <p>É exatamente esse loop interno que move a <strong>audiação</strong>: ouvir por dentro, em silêncio, intervalos, graus da escala e melodias. Se músicas grudam na sua cabeça, sua memória musical já está bem acordada.</p>
+          </div>
+        </div>
+
+        <h3>4. Transformar em treino e deixar ir</h3>
+        <p>
+          Em vez de brigar com uma melodia teimosa, trate-a como um pequeno exercício de escuta: qual salto cria o gancho? A frase termina suspensa ou repousa com calma na tônica? Muitas vezes, essa mudança para a escuta curiosa já basta para desfazer o loop.
+        </p>
+        <p>
+          Se a música ainda se recusar a ir embora, quatro passos simples costumam ajudar:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Ouça até um final de verdade:</strong> dê ao cérebro a resolução que ele procura. Ouvir a música terminar com clareza muitas vezes fecha a expectativa aberta.</li>
+          <li><strong>Dê outra tarefa à memória de trabalho:</strong> uma palavra cruzada rápida, ler em voz alta ou fazer contas de cabeça usam o mesmo loop interno e empurram a melodia de lado com suavidade.</li>
+          <li><strong>Ouça uma melodia curta e resolvida:</strong> uma melodia simples com cadência final clara pode substituir o trecho preso na memória de trabalho.</li>
+          <li><strong>Não force:</strong> quem tenta com todas as forças <em>não</em> pensar em uma melodia fica conferindo se ela ainda está lá, e o loop recomeça a cada vez.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Ir para a referência de Melodia →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artigo: Magnetismo musical →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artigo: Por que meus erros voltam? →</button>
         </div>
       </div>
     `

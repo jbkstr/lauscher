@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
     sv: "Så fungerar ”Tabb på gehör”",
     el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»",
-    fi: "Näin ”Tabulatuuri korvakuulolta” toimii"
+    fi: "Näin ”Tabulatuuri korvakuulolta” toimii",
+    pt: "Como funciona “Tablatura de ouvido”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
     sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer.",
     el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος.",
-    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku."
+    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku.",
+    pt: "Você ouve uma frase curta e verifica qual tablatura combina com ela. É assim também que se percebe quando um número em uma tablatura da internet está errado."
   }),
   sections: html({
     de: `
@@ -488,6 +491,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Matalien sävelten kuuleminen</h4>
         <p>Tässä kuulokkeet ovat parhaat. Puhelimen kaiuttimet toistavat basson matalat sävelet vain hiljaa.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Ouça:</strong> toque em <strong>Ouvir</strong>. As três tablaturas começam no mesmo lugar. <strong>Primeira nota</strong> toca só a primeira nota, e <strong>Frase</strong> repete tudo.</li>
+        <li><strong>2. Compare:</strong> encontre os pontos em que as tablaturas diferem e preste atenção bem ali.</li>
+        <li><strong>3. Responda:</strong> toque na tablatura certa. A frase soa mais uma vez, com um marcador acompanhando. Um toque avança direto.</li>
+        <li><strong>4. Erros:</strong> o número diferente ganha uma moldura. Com <strong>Sua escolha</strong> e <strong>Solução</strong>, você compara os dois. A mesma frase volta mais tarde.</li>
+      </ul>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, para cima ou para baixo:</strong> três ou quatro notas. O que conta é onde a melodia sobe e onde desce.</li>
+        <li><strong>Nível 2, exatamente a casa certa:</strong> cinco notas. Um número está uma ou duas casas fora, ou duas notas estão trocadas.</li>
+        <li><strong>Nível 3, riffs com ritmo:</strong> um compasso depois de quatro cliques suaves. Hastes e barras de ligação mostram quais notas são curtas.</li>
+        <li><strong>Nível 4, encontrar o erro:</strong> agora há uma única tablatura, e um número dela está errado. Encontre a nota que soa diferente. A primeira está sempre certa. Depois de um erro, compare <strong>Como está escrito</strong> com <strong>Como é tocado</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Rápido demais?</h4>
+        <p>Reduza o andamento. Murmurar junto ajuda: quando você canta uma nota, fica mais fácil perceber se a próxima é mais aguda ou mais grave.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Ouvir as notas graves</h4>
+        <p>O ideal aqui são fones. O alto-falante do celular toca notas graves do baixo muito baixinho.</p>
       </div>
     `
   })

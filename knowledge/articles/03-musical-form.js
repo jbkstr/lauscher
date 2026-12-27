@@ -21,7 +21,8 @@ registerArticle({
     "ar": "الشكل الموسيقي",
     sv: "Formlära",
     el: "Μορφολογία",
-    fi: "Muoto-oppi"
+    fi: "Muoto-oppi",
+    pt: "Forma musical"
   }),
   subtitle: text({
     "de": "Liedformen, Rondo und Variationen hören, die Sonatenform verstehen",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "تمييز الصيغة الثنائية والثلاثية والروندو والتنويعات بالسمع",
     sv: "Hör hur delarna hänger ihop i två- och tredelad form, rondo och variationer",
     el: "Άκου πώς δένουν τα μέρη στη διμερή και την τριμερή μορφή, στο ρόντο και στις παραλλαγές",
-    fi: "Kuule, miten osat liittyvät toisiinsa kaksi- ja kolmiosaisessa muodossa, rondossa ja muunnelmissa"
+    fi: "Kuule, miten osat liittyvät toisiinsa kaksi- ja kolmiosaisessa muodossa, rondossa ja muunnelmissa",
+    pt: "Ouça como as partes se encaixam na forma binária, ternária, no rondó e nas variações"
   }),
   tag: text({
     "de": "Musikalische Form",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "استماع وتحليل",
     sv: "Musikalisk form",
     el: "Μουσική μορφή",
-    fi: "Musiikillinen muoto"
+    fi: "Musiikillinen muoto",
+    pt: "Ouvir a forma"
   }),
   extraCopy: {
     sentence: [
@@ -77,7 +80,8 @@ registerArticle({
         "ar": "الـ«Satz» يندفع إلى الأمام",
         sv: "Satsen tar sats",
         el: "Η πρόταση παίρνει φόρα",
-        fi: "Lauserakenne ottaa vauhtia"
+        fi: "Lauserakenne ottaa vauhtia",
+        pt: "A sentença toma impulso"
       }),
       text({
         "de": "Mit denselben drei Tönen kann auch ein Satz beginnen. Gemeint ist hier eine Melodieform, nicht der Satz einer Sonate. Die Idee erklingt sofort noch einmal, oft auf anderer Tonhöhe. Danach werden die Bausteine kürzer und drängen zum Schluss. Die Periode fragt und antwortet, der Satz läuft auf ein Ziel zu.",
@@ -95,7 +99,8 @@ registerArticle({
         "ar": "يمكن للنغمات الثلاث نفسها أن تبدأ بناءً لحنيًا آخر، يُسمّى بالألمانية «Satz» وبالإنجليزية «sentence». تتكرّر الفكرة فورًا، وغالبًا على ارتفاع مختلف. ثم تقصر العناصر وتندفع نحو القفلة. الجملة الدورية تسأل وتجيب، أما الـ«Satz» فيمضي نحو هدف.",
         sv: "En sats kan börja med samma tre toner. I musiken är det här ett sätt att bygga en melodi. Idén upprepas direkt, ofta på en annan tonhöjd. Sedan blir byggstenarna kortare och driver mot kadensen. En period frågar och svarar, en sats siktar mot ett mål.",
         el: "Μια πρόταση μπορεί να ξεκινά με τις ίδιες τρεις νότες. Στη μουσική «πρόταση» είναι ένας τρόπος να χτίζεις μια μελωδία. Η ιδέα επαναλαμβάνεται αμέσως, συχνά σε άλλο ύψος. Μετά τα δομικά στοιχεία μικραίνουν και σπρώχνουν προς την πτώση. Μια περίοδος ρωτά και απαντά, μια πρόταση τραβά προς έναν στόχο.",
-        fi: "Myös lauserakenne voi alkaa samoilla kolmella sävelellä. Musiikissa se tarkoittaa tapaa rakentaa melodia: ajatus toistetaan heti, usein eri korkeudelta. Sitten rakennuspalat lyhenevät ja työntyvät kohti lopuketta. Periodi kysyy ja vastaa, lauserakenne pyrkii maaliin."
+        fi: "Myös lauserakenne voi alkaa samoilla kolmella sävelellä. Musiikissa se tarkoittaa tapaa rakentaa melodia: ajatus toistetaan heti, usein eri korkeudelta. Sitten rakennuspalat lyhenevät ja työntyvät kohti lopuketta. Periodi kysyy ja vastaa, lauserakenne pyrkii maaliin.",
+        pt: "Uma sentença pode começar com as mesmas três notas. Na música, ela é um jeito de construir uma melodia. A ideia é repetida logo em seguida, muitas vezes em outra altura. Depois, os blocos ficam mais curtos e avançam para a cadência. O período pergunta e responde, a sentença corre para um objetivo."
       }),
       text({
         "de": "▶ Satz hören",
@@ -113,7 +118,8 @@ registerArticle({
         "ar": "▶ استمع إلى الـ«Satz»",
         sv: "▶ Lyssna på satsen",
         el: "▶ Άκου την πρόταση",
-        fi: "▶ Kuuntele lauserakenne"
+        fi: "▶ Kuuntele lauserakenne",
+        pt: "▶ Ouvir a sentença"
       })
     ],
     strophic: [
@@ -133,7 +139,8 @@ registerArticle({
         "ar": "الأغنية المقطعية",
         sv: "Strofisk visa",
         el: "Στροφικό τραγούδι",
-        fi: "Säkeistölaulu"
+        fi: "Säkeistölaulu",
+        pt: "Canção estrófica"
       }),
       text({
         "de": "Jede Strophe bringt neuen Text, die Musik bleibt gleich. So kannst du nach der ersten Strophe schon mitsingen. Viele Volkslieder funktionieren so, und auch Schubert hat das „Heidenröslein“ als Strophenlied vertont.",
@@ -151,7 +158,8 @@ registerArticle({
         "ar": "يحمل كل مقطع كلمات جديدة، لكن الموسيقى تبقى نفسها. بعد المقطع الأول يمكنك أن تشارك في الغناء. هكذا بُنيت أغانٍ شعبية كثيرة، وكذلك أغنية «Heidenröslein» لشوبرت.",
         sv: "Varje vers får ny text, men musiken är densamma. Efter en vers kan du redan sjunga med. Många folkvisor fungerar så, och även Schuberts ”Heidenröslein”.",
         el: "Κάθε στροφή φέρνει νέα λόγια, αλλά η μουσική μένει ίδια. Μετά από μία στροφή μπορείς ήδη να τραγουδήσεις μαζί. Έτσι λειτουργούν πολλά παραδοσιακά τραγούδια και το «Heidenröslein» του Σούμπερτ.",
-        fi: "Jokainen säkeistö tuo uudet sanat, mutta musiikki pysyy samana. Jo yhden säkeistön jälkeen voit laulaa mukana. Näin toimivat monet kansanlaulut ja myös Schubertin ”Heidenröslein”."
+        fi: "Jokainen säkeistö tuo uudet sanat, mutta musiikki pysyy samana. Jo yhden säkeistön jälkeen voit laulaa mukana. Näin toimivat monet kansanlaulut ja myös Schubertin ”Heidenröslein”.",
+        pt: "Cada estrofe traz uma letra nova, mas a música continua a mesma. Depois de uma estrofe, você já consegue cantar junto. Muitas canções populares são assim, e também “Heidenröslein”, de Schubert."
       })
     ],
     through: [
@@ -171,7 +179,8 @@ registerArticle({
         "ar": "التلحين المتواصل",
         sv: "Genomkomponerad",
         el: "Συνεχής σύνθεση",
-        fi: "Läpisävelletty"
+        fi: "Läpisävelletty",
+        pt: "Composição contínua"
       }),
       text({
         "de": "Hier bekommt jeder Abschnitt eigene Musik. So kann ein Lied seiner Geschichte Schritt für Schritt folgen, etwa in Schuberts „Erlkönig“. Dort hält das pochende Klavier alles zusammen. Hör auf die Grenzen: Kommt irgendwo etwas Bekanntes wieder?",
@@ -189,7 +198,8 @@ registerArticle({
         "ar": "هنا يحصل كل قسم على موسيقاه الخاصة. وهكذا تستطيع الأغنية أن تتبع قصتها خطوة خطوة، كما في «Erlkönig» لشوبرت. هناك يجمع البيانو كل شيء بنبضه المتواصل. أصغِ عند كل انتقال: هل يعود شيء مألوف؟",
         sv: "Här får varje avsnitt egen musik. Då kan sången följa sin berättelse steg för steg, som i Schuberts ”Erlkönig”. Där håller det dunkande pianot ihop allt. Lyssna vid varje gräns: kommer något välbekant tillbaka?",
         el: "Εδώ κάθε μέρος έχει τη δική του μουσική. Έτσι ένα τραγούδι ακολουθεί την ιστορία του βήμα βήμα, όπως στο «Erlkönig» του Σούμπερτ. Εκεί το πιάνο που σφυροκοπά κρατά τα πάντα ενωμένα. Άκου σε κάθε αλλαγή: επιστρέφει κάτι γνωστό;",
-        fi: "Tässä jokainen osa saa oman musiikkinsa. Näin laulu voi seurata tarinaansa askel askeleelta, kuten Schubertin ”Erlkönig” (Keijujen kuningas). Siinä pianon takova rytmi pitää kaiken koossa. Kuuntele jokaisessa rajakohdassa: palaako jotain tuttua?"
+        fi: "Tässä jokainen osa saa oman musiikkinsa. Näin laulu voi seurata tarinaansa askel askeleelta, kuten Schubertin ”Erlkönig” (Keijujen kuningas). Siinä pianon takova rytmi pitää kaiken koossa. Kuuntele jokaisessa rajakohdassa: palaako jotain tuttua?",
+        pt: "Aqui, cada parte ganha sua própria música. Assim, uma canção pode seguir a história passo a passo, como em “Erlkönig”, de Schubert. Ali, o piano pulsante mantém tudo unido. Em cada divisão, pergunte: volta algo conhecido?"
       })
     ],
     bar: [
@@ -209,7 +219,8 @@ registerArticle({
         "ar": "صيغة البار AAB",
         sv: "Barform AAB",
         el: "Μορφή Bar AAB",
-        fi: "Bar-muoto AAB"
+        fi: "Bar-muoto AAB",
+        pt: "Forma bar (AAB)"
       }),
       text({
         "de": "Zwei gleiche Teile, die Stollen, führen zu einem neuen dritten, dem Abgesang. Schon Minnesänger bauten ihre Strophen so, später auch viele Choräle, zum Beispiel „Wachet auf, ruft uns die Stimme“. Anders als bei AABA endet das Stück hier mit B.",
@@ -227,7 +238,8 @@ registerArticle({
         "ar": "يقود قسمان متطابقان، يُسمّى كل منهما «Stollen»، إلى قسم ثالث جديد هو «Abgesang». هكذا بنى شعراء المينيسنغر الألمان مقاطعهم، ثم تبعتهم كورالات كثيرة، مثل «Wachet auf, ruft uns die Stimme». وخلافًا لصيغة AABA تنتهي الموسيقى هنا عند B.",
         sv: "Två likadana avsnitt, så kallade Stollen, leder till ett nytt tredje, Abgesang. Så byggde de tyska minnesångarna sina strofer, och så byggdes senare många koraler, till exempel ”Wachet auf, ruft uns die Stimme”. Till skillnad från AABA slutar musiken här med B.",
         el: "Δύο ίδια μέρη, τα Stollen, οδηγούν σε ένα νέο τρίτο, το Abgesang. Έτσι έφτιαχναν τις στροφές τους οι Γερμανοί Minnesänger, το ίδιο και πολλά μεταγενέστερα χορικά όπως το «Wachet auf, ruft uns die Stimme». Σε αντίθεση με την AABA, εδώ η μουσική τελειώνει με το B.",
-        fi: "Kaksi samanlaista osaa, nimeltään Stollen, johtaa uuteen kolmanteen osaan, joka on Abgesang. Saksalaiset minnelaulajat rakensivat säkeistönsä näin, samoin monet myöhemmät koraalit, kuten ”Wachet auf, ruft uns die Stimme” (Sions väktare). Toisin kuin AABA:ssa, musiikki päättyy tässä B-osaan."
+        fi: "Kaksi samanlaista osaa, nimeltään Stollen, johtaa uuteen kolmanteen osaan, joka on Abgesang. Saksalaiset minnelaulajat rakensivat säkeistönsä näin, samoin monet myöhemmät koraalit, kuten ”Wachet auf, ruft uns die Stimme” (Sions väktare). Toisin kuin AABA:ssa, musiikki päättyy tässä B-osaan.",
+        pt: "Duas partes iguais, chamadas Stollen, levam a uma terceira nova, o Abgesang. Os Minnesänger alemães construíam assim suas estrofes, e mais tarde muitos corais, como “Wachet auf, ruft uns die Stimme”. Diferente de AABA, aqui a música termina com B."
       })
     ],
     blues: [
@@ -247,7 +259,8 @@ registerArticle({
         "ar": "بلوز الاثنتي عشرة مازورة",
         sv: "Tolvtaktsblues",
         el: "Δωδεκάμετρο μπλουζ",
-        fi: "Kahdentoista tahdin blues"
+        fi: "Kahdentoista tahdin blues",
+        pt: "Blues de doze compassos"
       }),
       text({
         "de": "Auch viele Bluesstrophen folgen AAB, hier als drei Zeilen zu je vier Takten. Die erste Zeile wird wiederholt, die dritte antwortet. Darunter wechseln die Akkorde auf der ersten, vierten und fünften Stufe: I, IV und V. Hör auf den Anfang jeder Zeile. Die zweite beginnt mit IV, die dritte mit V.",
@@ -265,7 +278,8 @@ registerArticle({
         "ar": "تتبع مقاطع كثيرة من البلوز أيضًا مخطط AAB، وهي هنا ثلاثة أسطر في كل منها أربع مازورات. يتكرّر السطر الأول، ويجيب الثالث. وتحتها تتبدّل التآلفات على الدرجات الأولى والرابعة والخامسة: I وIV وV. استمع إلى بداية كل سطر. يبدأ الثاني بـ IV والثالث بـ V.",
         sv: "Många bluesverser följer också AAB, här som tre rader med fyra takter var. Den första raden upprepas, den tredje svarar. Under dem växlar ackorden mellan första, fjärde och femte steget: I, IV och V. Lyssna på början av varje rad. Den andra börjar på IV, den tredje på V.",
         el: "Και πολλές στροφές του μπλουζ ακολουθούν την AAB, εδώ ως τρεις γραμμές των τεσσάρων μέτρων. Η πρώτη γραμμή επαναλαμβάνεται, η τρίτη απαντά. Από κάτω οι συγχορδίες κινούνται ανάμεσα στην πρώτη, την τέταρτη και την πέμπτη βαθμίδα: I, IV και V. Πρόσεξε την αρχή κάθε γραμμής. Η δεύτερη ξεκινά με IV, η τρίτη με V.",
-        fi: "Myös monet bluessäkeistöt noudattavat kaavaa AAB, tässä kolmena neljän tahdin säkeenä. Ensimmäinen säe toistetaan, kolmas vastaa. Alla soinnut liikkuvat ensimmäisen, neljännen ja viidennen asteen välillä: I, IV ja V. Kuuntele jokaisen säkeen alkua. Toinen alkaa IV asteelta, kolmas V asteelta."
+        fi: "Myös monet bluessäkeistöt noudattavat kaavaa AAB, tässä kolmena neljän tahdin säkeenä. Ensimmäinen säe toistetaan, kolmas vastaa. Alla soinnut liikkuvat ensimmäisen, neljännen ja viidennen asteen välillä: I, IV ja V. Kuuntele jokaisen säkeen alkua. Toinen alkaa IV asteelta, kolmas V asteelta.",
+        pt: "Muitas estrofes de blues também seguem AAB, aqui como três linhas de quatro compassos. A primeira linha é repetida, a terceira responde. Por baixo, os acordes circulam entre o primeiro, o quarto e o quinto graus: I, IV e V. Ouça o começo de cada linha. A segunda começa no IV, a terceira no V."
       })
     ],
     aaba: [
@@ -285,7 +299,8 @@ registerArticle({
         "ar": "صيغة الأغنية AABA",
         sv: "Sångform AABA",
         el: "Μορφή τραγουδιού AABA",
-        fi: "Laulumuoto AABA"
+        fi: "Laulumuoto AABA",
+        pt: "Forma canção AABA"
       }),
       text({
         "de": "Viele Jazz-Standards folgen diesem Plan, auch „Yesterday“ von den Beatles. Das Thema A erklingt gleich zweimal, bis du es im Ohr hast. Dann bringt B, die Bridge, etwas Neues und bleibt am Ende offen. Summ weiter, bevor A zurückkehrt. Oft dauert jeder Teil acht Takte, hier sind es nur zwei.",
@@ -303,7 +318,8 @@ registerArticle({
         "ar": "تسير على هذا المخطط مقطوعات كثيرة من كلاسيكيات الجاز، وكذلك أغنية «Yesterday» لفرقة البيتلز. يُعزف اللحن A مرتين حتى يعلق في أذنك. ثم يأتي B، أي الجسر، بشيء جديد ويترك نهايته مفتوحة. دندن بما تتوقّعه قبل أن يعود A. كثيرًا ما يدوم كل قسم ثماني مازورات. أما هنا فمازورتان فقط.",
         sv: "Många jazzstandards följer den här planen, och även ”Yesterday” med The Beatles. Temat A kommer två gånger, tills det sitter i örat. Sedan kommer B, sticket, med något nytt och ett öppet slut. Nynna det som borde komma härnäst, innan A återvänder. Varje del är ofta åtta takter lång. Här är den bara två.",
         el: "Πολλά στάνταρ της τζαζ ακολουθούν αυτό το σχέδιο, το ίδιο και το «Yesterday» των Beatles. Το θέμα A έρχεται δύο φορές, ώσπου να σου μείνει στο αυτί. Μετά το B, η γέφυρα, φέρνει κάτι νέο και αφήνει το τέλος ανοιχτό. Μουρμούρισε τι θα έπρεπε να ακολουθήσει, πριν επιστρέψει το A. Κάθε μέρος έχει συχνά οκτώ μέτρα. Εδώ έχει μόνο δύο.",
-        fi: "Tätä kaavaa noudattavat monet jazzstandardit ja myös Beatlesin ”Yesterday”. A-osan teema kuullaan kahdesti, kunnes se jää korvaan. Sitten B, väliosa, tuo jotain uutta ja jättää lopun avoimeksi. Hyräile, mitä seuraavaksi pitäisi tulla, ennen kuin A palaa. Usein jokainen osa on kahdeksan tahdin mittainen. Tässä se on vain kaksi tahtia."
+        fi: "Tätä kaavaa noudattavat monet jazzstandardit ja myös Beatlesin ”Yesterday”. A-osan teema kuullaan kahdesti, kunnes se jää korvaan. Sitten B, väliosa, tuo jotain uutta ja jättää lopun avoimeksi. Hyräile, mitä seuraavaksi pitäisi tulla, ennen kuin A palaa. Usein jokainen osa on kahdeksan tahdin mittainen. Tässä se on vain kaksi tahtia.",
+        pt: "Muitos standards de jazz seguem esse plano, e também “Yesterday”, dos Beatles. O tema A vem duas vezes, até ficar no ouvido. Depois, a ponte B traz algo novo e deixa o final em aberto. Murmure o que deveria vir antes de o A voltar. Muitas vezes, cada parte dura oito compassos. Aqui são só dois."
       })
     ],
     verseChorus: text({
@@ -322,7 +338,8 @@ registerArticle({
       "ar": "تتناوب في أغاني البوب والروك غالبًا الكوبليه واللازمة. يحمل كل كوبليه كلمات جديدة، أما اللازمة فتعود بالكلمات نفسها. اقرأ هنا كيف تنضم إليهما المقدمة وما قبل اللازمة والجسر:",
       sv: "Pop- och rocklåtar växlar oftast mellan vers och refräng. Varje vers har ny text, medan refrängen återkommer med samma ord. Läs här hur intro, brygga och stick passar in:",
       el: "Στην ποπ και στο ροκ συνήθως εναλλάσσονται κουπλέ και ρεφρέν. Κάθε κουπλέ έχει νέα λόγια, ενώ το ρεφρέν επιστρέφει με τα ίδια. Πώς δένουν μαζί τους η εισαγωγή, το προ-ρεφρέν και η γέφυρα, το διαβάζεις εδώ:",
-      fi: "Pop- ja rockkappaleissa vuorottelevat enimmäkseen säkeistö ja kertosäe. Jokaisessa säkeistössä on uudet sanat, kertosäe palaa samoin sanoin. Lue tästä, miten intro, esikertosäe ja väliosa sopivat mukaan:"
+      fi: "Pop- ja rockkappaleissa vuorottelevat enimmäkseen säkeistö ja kertosäe. Jokaisessa säkeistössä on uudet sanat, kertosäe palaa samoin sanoin. Lue tästä, miten intro, esikertosäe ja väliosa sopivat mukaan:",
+      pt: "Músicas de pop e rock costumam alternar estrofe e refrão. Cada estrofe tem letra nova, enquanto o refrão volta com as mesmas palavras. Veja aqui como introdução, pré-refrão e ponte se encaixam:"
     }),
     sonataKey: text({
       "de": "Hier hörst du einen ganzen Satz im Kleinformat. 1 steht für den Hauptsatz, 2 für den Seitensatz und der Pfeil für die Überleitung. 1′ ist der veränderte Hauptsatz.",
@@ -340,7 +357,8 @@ registerArticle({
       "ar": "إليك حركة كاملة مصغّرة. يرمز 1 إلى الموضوع الأول و2 إلى الموضوع الثاني، ويرمز السهم إلى المقطع الانتقالي. أما 1′ فهو الموضوع الأول بعد تحويله.",
       sv: "Här är en hel sats i miniatyr. 1 är huvudtemat, 2 är sidotemat och pilen är överledningen. 1′ är huvudtemat i förvandlad form.",
       el: "Εδώ έχεις ένα ολόκληρο μέρος σε μικρογραφία. Το 1 είναι το κύριο θέμα, το 2 το δεύτερο θέμα και το βέλος η γέφυρα. Το 1′ είναι το κύριο θέμα μεταμορφωμένο.",
-      fi: "Tässä on kokonainen osa pienoiskoossa. 1 on pääteema, 2 on sivuteema ja nuoli on ylimeno. 1′ on muunneltu pääteema."
+      fi: "Tässä on kokonainen osa pienoiskoossa. 1 on pääteema, 2 on sivuteema ja nuoli on ylimeno. 1′ on muunneltu pääteema.",
+      pt: "Aqui está um movimento inteiro em miniatura. 1 é o tema principal, 2 é o tema secundário e a seta é a transição. 1′ é o tema principal transformado."
     }),
     sonataCompare: text({
       "de": "Der lange Ton im Hauptsatz ist das C, der Grundton. Spiel Exposition und Reprise direkt nacheinander ab und summ ihn jeweils am Schluss. In der Exposition endet der Seitensatz auf einem anderen Ton, dem G. In der Reprise triffst du dein C eine Oktave tiefer wieder.",
@@ -358,7 +376,8 @@ registerArticle({
       "ar": "النغمة الطويلة في الموضوع الأول هي دو، النغمة الأساسية. شغّل العرض وإعادة العرض واحدًا بعد الآخر ودندن بهذه النغمة في نهاية كل منهما. في العرض ينتهي الموضوع الثاني على نغمة أخرى هي صول. وفي إعادة العرض تجد نغمة دو من جديد، أخفض بأوكتاف.",
       sv: "Den långa tonen i huvudtemat är C, hemtonen. Spela expositionen och återtagningen direkt efter varandra och nynna den i slutet av båda. I expositionen slutar sidotemat på en annan ton, G. I återtagningen möter du ditt C igen, en oktav lägre.",
       el: "Η μακριά νότα στο κύριο θέμα είναι το ντο, η νότα-σπίτι. Άκου τη μία μετά την άλλη την έκθεση και την επανέκθεση και μουρμούρισέ τη στο τέλος. Στην έκθεση το δεύτερο θέμα τελειώνει σε άλλη νότα, το σολ. Στην επανέκθεση συναντάς ξανά το ντο σου, μία οκτάβα πιο χαμηλά.",
-      fi: "Pääteeman pitkä sävel on C, kotisävel. Soita esittelyjakso ja kertausjakso peräkkäin ja hyräile sitä kummankin lopussa. Esittelyjaksossa sivuteema päättyy toiseen säveleen, G:hen. Kertausjaksossa kohtaat C:si uudelleen, oktaavia matalammalla."
+      fi: "Pääteeman pitkä sävel on C, kotisävel. Soita esittelyjakso ja kertausjakso peräkkäin ja hyräile sitä kummankin lopussa. Esittelyjaksossa sivuteema päättyy toiseen säveleen, G:hen. Kertausjaksossa kohtaat C:si uudelleen, oktaavia matalammalla.",
+      pt: "A nota longa no tema principal é Dó, a nota de casa. Ouça a exposição e a recapitulação uma após a outra e murmure essa nota no fim de cada uma. Na exposição, o tema secundário termina em outra nota, Sol. Na recapitulação, você reencontra o seu Dó, uma oitava abaixo."
     })
   },
   render: variants({
@@ -713,6 +732,28 @@ registerArticle({
       tipTitle: "Kartoita kappale korvakuulolta",
       tip: "Kirjoita lempikappaleestasi kirjainrivi. Merkitse ensimmäisellä kuuntelulla rajat taukojen tai vahvojen lopukkeiden kohdalle. Kuuntele uudelleen ja tarkista, tuoko jokainen raja uutta musiikkia. Jos seuraavassa säkeistössä sanat vaihtuvat mutta sävelmä pysyy samana, käytä samaa kirjainta.",
       more: "Melodia ja laulun muoto"
+    }),
+    pt: () => renderMusicalFormArticle({
+      heading: "Quando o começo volta?",
+      lead: "A forma musical é o jeito como as partes de uma obra se encaixam. Murmure o começo e depois procure repetição, variação e contraste. O que volta exatamente como você lembra? O que muda? O que soa totalmente novo?",
+      periodTitle: "Do motivo ao período",
+      period: "Um motivo é uma ideia curta e marcante. Vários motivos podem formar uma frase, que dá para cantar em uma só respiração. Ouça as mesmas três notas no começo de cada metade deste período. O antecedente deixa uma pergunta no ar. O consequente responde com uma cadência mais forte.",
+      periodPlay: "▶ Ouvir pergunta e resposta",
+      letters: "Para partes maiores, usamos letras. A primeira é A. Se ela volta sem mudança, escreva A de novo. Uma volta modificada é A′, e uma parte nova é B. Nestas miniaturas, cada parte dura dois compassos.",
+      binary: ["Forma binária", "A sobe em dois saltos e volta à nota inicial. B começa no agudo e desce em três notas mais longas. Aqui a música termina com B."],
+      ternary: ["Forma ternária", "O começo é o mesmo. Quando B terminar, murmure as primeiras notas de A. Desta vez, a parte inicial volta inteira e emoldura o meio."],
+      rondo: ["Rondó", "A volta sempre, como refrão. Episódios diferentes se alternam com ele. Você reconhece o C pelas três repetições rápidas de uma nota grave?"],
+      variations: ["Tema e variações", "O tema A continua audível em cada variação. Em A′, só o ritmo muda. Em A″, notas extras preenchem os saltos. Preste atenção na primeira e na última nota."],
+      sonataTitle: "Forma sonata",
+      sonata: "Uma sonata pode ter vários movimentos. A forma sonata descreve a construção de um único movimento. Observe em qual tonalidade um tema conhecido retorna.",
+      stages: [
+        ["Exposição", "O tema principal pode começar em Dó maior. Uma transição leva ao tema secundário, aqui em Sol maior."],
+        ["Desenvolvimento", "Um motivo curto passeia por várias tonalidades. Talvez você o reconheça só pelo ritmo."],
+        ["Recapitulação", "O tema principal retorna. Agora o tema secundário também está na tonalidade principal, Dó maior. Uma coda pode encerrar o movimento."]
+      ],
+      tipTitle: "Mapeie uma música de ouvido",
+      tip: "Escreva uma sequência de letras para uma música de que você gosta. Na primeira escuta, marque os limites nas pausas ou cadências fortes. Ouça de novo e verifique se cada limite traz música nova. Se na estrofe seguinte a letra muda, mas a melodia continua igual, mantenha a mesma letra no seu esquema.",
+      more: "Melodia e forma da canção"
     })
   })
 });

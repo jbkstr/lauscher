@@ -2449,5 +2449,154 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>Sävellajien ”persoonallisuus”:</strong> Ennen nykyistä tasavireistä viritystä epätasaiset intervallit antoivat jokaiselle sävellajille oman maun (lämmin <em>Des-duuri</em>, säihkyvä <em>D-duuri</em>). Nykyään kaikki 12 sävellajia ovat laskennallisesti samanlaisia – ja silti oikeat soittimet värittävät jokaisen omalla tavallaan vapaiden kielten, puhaltimien akustiikan ja mukavien lauluäänialojen vuoksi.</p>
     </article>
   `;
+},
+  pt: function renderKeysReferenceHTML_PT(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_PT
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_PT.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_PT.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Conceito central</span>
+        <span class="k-ratio-chip">Tonalidade &amp; armadura de clave</span>
+      </div>
+      <h4>Escala e tonalidade: o que faz uma tonalidade?</h4>
+      <p>
+        Uma <strong>escala</strong> são só notas em ordem de altura (por exemplo, Dó–Ré–Mi–Fá–Sol–Lá–Si–Dó). Uma <strong>tonalidade</strong> descreve todo o <em>sistema de gravidade</em> em torno de uma nota de casa: ela define seu ponto de repouso (<strong>tônica</strong>), seu caráter (<strong>maior</strong>, claro, ou <strong>menor</strong>, profundo) e quais notas ficam elevadas (♯) ou abaixadas (♭) pela <strong>armadura de clave</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Por que existem armaduras de clave?</strong> Toda escala maior segue exatamente a mesma fórmula: <code>T – T – st – T – T – T – st</code> (semitons entre 3–4 e 7–8). Se você passa de Dó para <code>Sol</code>, o 7º grau (<code>Fá</code>) fica baixo demais. Elevado a <code>Fá♯</code>, ele volta a ser a verdadeira sensível.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Armadura e acidentes ocorrentes</strong> A <strong>armadura</strong> fica logo depois da clave e vale para a peça inteira. Um <strong>acidente ocorrente</strong>, dentro do compasso, vale só até a barra, para uma cor harmônica passageira.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Explore com os olhos &amp; os ouvidos:</strong> abra o círculo das quintas interativo, com acordes &amp; modulações ao vivo.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Abrir o círculo das quintas →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. A lógica do círculo das quintas</span>
+        <span class="k-ratio-chip">3:2 → 12 centros tonais</span>
+      </div>
+      <h4>Por que as 12 tonalidades cabem direitinho em um relógio</h4>
+      <p>
+        Logo depois da oitava (2:1), a <strong>quinta justa (3:2)</strong> é o laço harmônico mais estreito da música. No sentido horário, por quintas ascendentes (<code>Dó → Sol → Ré → Lá → Mi → Si → Fá♯</code>), cada tonalidade ganha um novo <strong>sustenido (♯)</strong>. No anti-horário, por quartas (<code>Dó → Fá → Si♭ → Mi♭ → Lá♭ → Ré♭ → Sol♭</code>), cada passo acrescenta um novo <strong>bemol (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Sentido horário: tonalidades com ♯</h5>
+          <p><strong>Ordem das tonalidades:</strong> <em>Sol, Ré, Lá, Mi, Si, Fá♯</em>.<br><strong>Ordem dos sustenidos:</strong> <code>Fá♯ – Dó♯ – Sol♯ – Ré♯ – Lá♯ – Mi♯</code> (“<em>Fada doce sorri, recebe laranja, milho…</em>”: o sustenido mais novo é sempre o 7º grau, a sensível!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Sentido anti-horário: tonalidades com ♭</h5>
+          <p><strong>Ordem das tonalidades:</strong> <em>Fá, Si♭, Mi♭, Lá♭, Ré♭, Sol♭</em>.<br><strong>Ordem dos bemóis:</strong> <code>Si♭ – Mi♭ – Lá♭ – Ré♭ – Sol♭ – Dó♭</code> (“<em>Siri mistura laranja, recheio, sorvete, doce…</em>”). Atalho: o <strong>penúltimo bemol</strong> é o nome da tônica maior!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em  23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre os 12 passos, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Atlas completo das 12 tonalidades</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrar por armadura">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Todas as 12</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (sem acidentes)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Sustenidos (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Bemóis (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; relativa ${k.minorName}</h4>
+          <p><strong>Armadura:</strong> ${k.accidentalList}</p>
+          <p><strong>Tríades diatônicas:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="maior">▶ Cadência em ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="menor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. As 3 formas do menor</span>
+        <span class="k-ratio-chip">Por que o menor tem 3 escalas</span>
+      </div>
+      <h4>Menor natural, harmônica &amp; melódica (exemplo em Lá menor)</h4>
+      <p>
+        O maior tem uma única forma clara, mas a música em menor usa três formas complementares, porque a menor natural não tem uma sensível a um semitom da tônica (<code>Sol → Lá</code> é um tom inteiro e puxa com suavidade, sem o encaixe de <code>Sol♯ → Lá</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Menor natural (eólio):</strong> usa exatamente a armadura da relativa maior (<code>Lá–Si–Dó–Ré–Mi–Fá–Sol–Lá</code>). Folk, natural, terrosa.</li>
+        <li><strong>Menor harmônica:</strong> eleva o 7º grau (<code>Sol → Sol♯</code>), e o acorde V vira uma <strong>dominante maior (E7)</strong> cheia de impulso. Deixa um salto exótico de 3 semitons entre <code>Fá</code> e <code>Sol♯</code>.</li>
+        <li><strong>Menor melódica:</strong> suaviza esse salto para linhas fluidas de voz e baixo, elevando também o 6º grau na subida (<code>Fá → Fá♯, Sol → Sol♯</code>). Na descida, a música clássica costuma voltar à menor natural; o jazz toca a escala elevada nos dois sentidos.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Lá menor natural</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Lá menor harmônica</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Lá menor melódica</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Relações entre tonalidades &amp; modulação</span>
+        <span class="k-ratio-chip">Mudar de tonalidade</span>
+      </div>
+      <h4>Como as tonalidades se relacionam &amp; passam suavemente de uma a outra</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Relativas menor / maior (a 3 semitons de distância)</strong> Têm exatamente as mesmas notas e a mesma armadura: <code>Dó maior ↔ Lá menor</code>, <code>Sol maior ↔ Mi menor</code>. Mudar o centro soa natural e sem esforço.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Homônimas maior / menor (mesma tônica)</strong> Mantêm a mesma tônica e trocam a cor entre maior e menor: <code>Dó maior ↔ Dó menor</code> (3 bemóis de diferença!). Trazem mudanças de clima dramáticas, como a clara “terça de Picardia”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonalidades vizinhas (no círculo)</strong> Vizinhas a um passo no sentido horário ou anti-horário (<code>Dó maior ↔ Sol</code> ou <code>Fá</code>) diferem em uma única nota. Acordes comuns, ou acordes pivô (como <code>Am</code>), fazem a ligação sem que se perceba.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mediantes cromáticas &amp; modulação direta</strong> Um passo de terça (<code>Dó → Lá♭</code> ou <code>Mi</code>) troca muitos acidentes de uma vez e cria na hora uma magia de cinema. Já subir direto um semitom ou um tom no fim de um refrão dá um impulso de energia.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Homônimas C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediantes C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Instrumentos transpositores &amp; cor das tonalidades</span>
+        <span class="k-ratio-chip">Prática de conjunto</span>
+      </div>
+      <h4>Por que os sopros leem outra armadura que o piano</h4>
+      <p>
+        Piano, cordas e flauta leem o <strong>som real (em Dó)</strong>. Muitos sopros transpõem, para que a mesma nota escrita tenha o mesmo dedilhado nos tamanhos grandes e pequenos do instrumento:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Instrumentos em Si♭ (trompete, clarinete, sax tenor):</strong> um <code>Dó</code> escrito soa como <code>Si♭</code> real (uma 2ª maior abaixo no trompete e no clarinete; o sax tenor soa mais uma oitava abaixo, uma 9ª maior). Quando a banda toca em <code>Si♭ maior (2♭)</code>, o trompete lê tranquilo em <code>Dó maior (sem acidentes)</code>!</li>
+        <li><strong>Instrumentos em Mi♭ (sax alto, sax barítono):</strong> um <code>Dó</code> escrito soa como <code>Mi♭</code> real (uma 6ª maior abaixo no sax alto; o barítono soa mais uma oitava abaixo). Quando o conjunto toca em <code>Mi♭ maior (3♭)</code>, o sax alto passeia em <code>Dó maior</code>.</li>
+        <li><strong>Instrumentos em Fá (trompa, corne inglês):</strong> um <code>Dó</code> escrito soa uma 5ª justa abaixo, como <code>Fá</code> real.</li>
+      </ul>
+      <p class="k-tip"><strong>“Personalidade” das tonalidades:</strong> antes do temperamento igual moderno, a afinação desigual dava a cada tonalidade um sabor próprio (<em>Ré♭</em> quente, <em>Ré</em> brilhante). Hoje, as 12 seguem a mesma matemática. Mesmo assim, instrumentos de verdade ainda colorem cada uma de um jeito, por causa das cordas soltas, da acústica dos sopros e das regiões confortáveis da voz.</p>
+    </article>
+  `;
 }
 });

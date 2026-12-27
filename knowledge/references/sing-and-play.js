@@ -1936,5 +1936,121 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>Lauscherin lisävinkki:</strong> Kokeile harjoituksissa <strong>Solmisaatio</strong> ja <strong>Melodiat</strong> laulaa haettu sävel ääneen <em>ennen</em> kuin napautat kosketinta – näin korva, ääni ja kädet kytkeytyvät yhdeksi refleksiksi.</p>
     </article>
   `;
+},
+  pt: function renderSingAndPlayReferenceHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Por que a coordenação atrapalha</span>
+        <span class="k-ratio-chip">Piloto automático &amp; foco</span>
+      </div>
+      <h4>Por que cantar e tocar ao mesmo tempo parece tão difícil no começo</h4>
+      <p>
+        Assim que você toca e canta ao mesmo tempo, dois sistemas bem diferentes dividem o mesmo pulso: as <strong>mãos</strong> (memória motora, formas de acordes, batida) e a <strong>voz</strong> (respiração, altura, letra). A memória de trabalho simplesmente não consegue comandar dois padrões <em>totalmente novos</em> de uma vez.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Ponha pelo menos uma mão no piloto automático</strong> Se a voz e as mãos se atrapalham, o cérebro ainda está dirigindo as duas. A solução: treine o acompanhamento (ou a linha vocal) até ele andar sozinho, como quem sobe uma escada.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Primeiro o ritmo, depois a altura</strong> A maioria dos tropeços é rítmica, e não nota errada! Quando uma sílaba cai entre duas batidas ou teclas, as mãos travam, a não ser que os dois ritmos já estejam bem claros.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Primeiro cante em “lá” ou “du”</strong> Lembrar a letra consome muita atenção. Cantarolar a melodia em uma única sílaba neutra deixa a cabeça livre para a altura certa e o groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Um só pulso interno</strong> Deixe o pé ou o metrônomo mandar. A voz não corre atrás da mão, e a mão não espera a voz: <em>as duas</em> seguem o pulso.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Praticar bem em 5 passos</span>
+        <span class="k-ratio-chip">Método passo a passo</span>
+      </div>
+      <h4>A rotina de 5 passos que funciona em qualquer música</h4>
+      <p>
+        Em vez de recomeçar do compasso 1 e tropeçar toda vez na mesma ponte, divida a coordenação por alguns minutos em cinco passos focados:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. O teste da conversa (automatizar as mãos):</strong> repita só o groove ou o padrão de acordes por 1 a 2 minutos, até conseguir contar em voz alta até 20 ou conversar por cima sem problema. Se as mãos vacilam enquanto você fala, dê ao instrumento mais 5 minutos sozinho.
+        </li>
+        <li>
+          <strong>2. Fale a letra no ritmo:</strong> toque os acordes e <strong>fale a letra rigorosamente no tempo</strong>, em um tom confortável. Sem a melodia, você percebe na hora quais sílabas caem no tempo e quais caem entre as batidas.
+        </li>
+        <li>
+          <strong>3. Marque pontos de encontro:</strong> anote exatamente onde mão e voz se encontram: <em>“O polegar no baixo cai na palavra ‘noite’”</em> ou <em>“‘sol’ cai na batida para cima, bem entre 2 e 3”</em>. O cérebro coordena com facilidade em torno de âncoras concretas!
+        </li>
+        <li>
+          <strong>4. Simplifique os acordes &amp; repita 1–2 compassos:</strong> comece com literalmente <strong>um acorde no tempo 1</strong> e cante livremente por cima. Quando estiver firme, acrescente o tempo 3 e depois volte à batida ou ao dedilhado completo, sempre em trechos curtos de 1 a 2 compassos!
+        </li>
+        <li>
+          <strong>5. Câmera lenta (60%) &amp; “canto fantasma”:</strong> reduza o andamento quase à metade. Em entradas difíceis, primeiro só mexa os lábios ou pense a melodia enquanto toca; depois murmure baixinho; e então cante com voz plena.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Exercícios diários de independência</span>
+        <span class="k-ratio-chip">Experimente agora</span>
+      </div>
+      <h4>6 exercícios certeiros de coordenação &amp; independência</h4>
+      <p>
+        Bastam 5 a 8 minutos com um ou dois destes exercícios antes do repertório para ganhar independência muito mais rápido do que com repetição à força:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Exercício 1 – Falar &amp; contar:</strong> toque uma progressão tranquila de quatro acordes (<code>I – V – vi – IV</code>) com batida ou groove de piano constante, enquanto lê um parágrafo em voz alta ou conta de 20 até 1. Regra: o groove não pode balançar nem um milímetro.
+        </li>
+        <li>
+          <strong>Exercício 2 – Âncora no tempo 1:</strong> toque cada acorde uma única vez no tempo 1 (semibreve sustentada) e cante a estrofe inteira enquanto ele soa. Treina o fraseado, o controle da respiração e trocas de acorde suaves, sem pressa.
+        </li>
+        <li>
+          <strong>Exercício 3 – Afinar com o bordão:</strong> sustente uma quinta vazia (<code>C3 + G3</code>) no instrumento e cante melodias ou intervalos por cima. Treina a independência da afinação, sem distrair a mão esquerda.
+        </li>
+        <li>
+          <strong>Exercício 4 – Antecipações &amp; a armadilha do “4 e”:</strong> no pop e no soul, a voz entra muitas vezes meio tempo <em>antes</em> (no <code>4 e</code>), enquanto o violão ou o piano troca o acorde só no tempo 1. Marque semínimas constantes e cante frases que começam bem no “e”.
+        </li>
+        <li>
+          <strong>Exercício 5 – Baixo em movimento, voz parada:</strong> toque uma linha de baixo simples (por exemplo, <code>Dó – Fá – Sol – Dó</code>) enquanto a voz sustenta uma única nota (<code>Sol</code>, que sobre Fá vira por um momento a 9ª). Ou inverta: segure um acorde e cante escalas para cima e para baixo.
+        </li>
+        <li>
+          <strong>Exercício 6 – O teste de 20 segundos no celular:</strong> grave um trecho curto e ouça logo em seguida. De fora, você percebe na hora tempos perdidos ou pressa que não notou ao tocar.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Exercício 1: Groove para falar por cima</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Exercício 3: Bordão + melodia</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Exercício 4: Pulso e antecipação</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Exercício 5: Baixo em movimento, nota sustentada</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Dicas por instrumento &amp; armadilhas comuns</span>
+        <span class="k-ratio-chip">Violão, piano &amp; voz</span>
+      </div>
+      <h4>Conselhos que poupam semanas de frustração</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Violão: mantenha o pêndulo em movimento</strong> O antebraço que bate as cordas é um pêndulo de metrônomo que nunca para (<em>baixo – cima – baixo – cima</em>). Mesmo nas pausas ou em entradas sincopadas da voz, não pare o braço: só passe no ar, sem tocar as cordas.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: um ritmo de cada vez</strong> Comece só com <em>fundamentais da mão esquerda no tempo 1 + canto</em>. Depois acrescente tríades calmas na mão direita, no 1 e no 3. Acompanhamento em colcheias ou contracantos entram só no final.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Transponha para uma região confortável</strong> Forçar notas agudas desconfortáveis destrói na hora a coordenação das mãos. Não hesite em usar um <strong>capotraste</strong> ou transpor ±2 semitons, para a voz soar sem esforço.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Planeje a respiração como se fosse nota</strong> Muitos tropeços acontecem entre duas frases, e não no meio do compasso! Reserve de propósito um tempo de semínima para respirar antes do refrão, enquanto o instrumento segue firme por baixo.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Dica extra do Lauscher:</strong> nos exercícios <strong>Solfejo</strong> e <strong>Melodias</strong>, tente cantar a nota em voz alta <em>antes</em> de tocar na tecla. Assim ouvido, voz e mãos viram um único reflexo.</p>
+    </article>
+  `;
 }
 });

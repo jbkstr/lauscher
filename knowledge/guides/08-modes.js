@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ar": "كيف يعمل • السلالم والأنماط",
     sv: "Guide • Skalor & modus",
     el: "Οδηγός • Κλίμακες και τρόποι",
-    fi: "Näin se toimii: Asteikot ja moodit"
+    fi: "Näin se toimii: Asteikot ja moodit",
+    pt: "Como funciona • Escalas e modos"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ar": "كيف يعمل تدريب السلالم والأنماط",
     sv: "Så fungerar skal- & modusträningen",
     el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους",
-    fi: "Näin asteikko- ja moodiharjoitus toimii"
+    fi: "Näin asteikko- ja moodiharjoitus toimii",
+    pt: "Como funciona o treino de escalas e modos"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
     sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under.",
     el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω.",
-    fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana."
+    fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana.",
+    pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo."
   }),
   sections: html({
     de: `
@@ -280,6 +283,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Perussävelmatto, ankkurikvintti ja vertailu</h4>
         <p>Vertaa moodeja <strong>samalta perussäveleltä</strong> (esim. <strong>C-jooninen</strong> ja <strong>C-miksolyydinen</strong>), älä samojen valkoisten koskettimien kautta. Kytke näyttämön yläosasta <strong>”Perussävelmatto: päällä/pois”</strong>, niin lämmin jousiborduna soi tehtävän alla; napauta <strong>”Ankkurikvintti”</strong> (tai vasenta korttia) milloin tahansa, ja kuuntele virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> samalta perussäveleltä. Käytössäsi ovat myös <strong>Jatkuva toisto</strong>, <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios em resumo</h3>
+      <ul class="article-steps-list">
+        <li><strong>Reconhecer modos e escalas:</strong> primeiro soa uma <strong>quinta vazia</strong> neutra (tônica + 5ª, de propósito sem terça), depois a escala ascendente de 8 notas: o nível 1 ensina os 4 modos principais (<code>jônio, eólio, dórico, mixolídio</code>), o nível 2 traz os 7 em <code>Dó</code>, e o nível 3 muda a tônica.</li>
+        <li><strong>Nota característica &amp; cor:</strong> depois da quinta vazia, uma frase melódica destaca a nota típica de cada modo (<code>♯4</code> lídio, <code>♭7</code> mixolídio, <code>♮6</code> dórico, <code>♭2</code> frígio ou a sensível <code>♯7</code> na <strong>menor harmônica</strong>): modos maiores (nível 1), modos menores (nível 2) e os 7 modos + menor harmônica com tônica aleatória (nível 3).</li>
+        <li><strong>Cadências modais &amp; loops de acordes:</strong> ouça loops modais típicos de dois acordes (<code>i – IV</code> dórico, <code>I – ♭VII</code> mixolídio, <code>I – II</code> lídio, <code>i – ♭II</code> frígio), de 4 loops básicos em <code>Dó</code> (nível 1) até os 6 loops modais transpostos (nível 2). Um loop de acordes são dois acordes que se alternam sem parar e revelam a cor do modo.</li>
+        <li><strong>Tocar escalas e modos:</strong> toque a escala indicada, nota por nota, subindo, no seu teclado ou no teclado da tela. Primeiro vêm maior e menor, depois os modos gregos e então menor harmônica, menor melódica e as pentatônicas.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Base da tônica, quinta vazia &amp; comparação</h4>
+        <p>Pense em paralelo, não em relativo: compare modos a partir da <strong>mesma tônica</strong> (por exemplo, <strong>Dó jônio</strong> e <strong>Dó mixolídio</strong>). Use <strong>“Base da tônica: ligada/desligada”</strong>, no alto, para sustentar um tapete quente de cordas em qualquer exercício; toque em <strong>“Quinta vazia”</strong> (ou no cartão da esquerda) quando quiser e, depois de um erro, use <strong>Sua escolha</strong> e <strong>Solução</strong> para ouvir os dois modos sobre a mesma tônica. A <strong>repetição</strong>, <strong>Só ouvir</strong> e a <strong>prova de categoria</strong> também estão disponíveis.</p>
       </div>
     `
   })

@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ar": "كيف يعمل • المسافات الموسيقية",
     sv: "Guide • Intervall",
     el: "Οδηγός • Διαστήματα",
-    fi: "Näin se toimii: Intervallit"
+    fi: "Näin se toimii: Intervallit",
+    pt: "Como funciona • Intervalos"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ar": "كيف يعمل تدريب المسافات الموسيقية",
     sv: "Så fungerar intervallträningen",
     el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα",
-    fi: "Näin intervalliharjoitus toimii"
+    fi: "Näin intervalliharjoitus toimii",
+    pt: "Como funciona o treino de intervalos"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)",
     sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)",
     el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)",
-    fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)"
+    fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)",
+    pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)"
   }),
   sections: html({
     de: `
@@ -944,6 +947,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Laula mukana, vertaile ja tee koe</h4>
         <p>Yläosan painike <strong>Laula mukana</strong> (halutessasi hyräilytauon kanssa) kutsuu tuntemaan etäisyyden omalla äänelläsi. Sen alla <strong>Lähtösävel</strong> soittaa lähtösävelen uudelleen milloin tahansa; virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat intervallit täsmälleen samasta lähtösävelestä ja samaan suuntaan. <strong>Jatkuva toisto</strong> kertaa tauotta (kun asetuksissa on päällä <strong>Siirry eteenpäin automaattisesti</strong>, siirryt osumasta suoraan seuraavaan kysymykseen), <strong>Vain kuuntelu</strong> sopii rentoon kertaukseen, ja <strong>kategoriakokeen</strong> voit tehdä duurissa, mollissa, molemmissa sekaisin, kromaattisesti, laajuuden mukaan tai omassa sävellajissasi.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Ouvir intervalos</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Intervalos melódicos (ascendentes)</h5>
+          <p>Duas notas soam uma depois da outra, subindo: o compasso 1 traz a nota inicial sorteada (<code>F3–E4</code>), e no compasso 2 você identifica o salto para cima.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Intervalos melódicos (descendentes)</h5>
+          <p>Duas notas soam uma depois da outra, descendo: o compasso 1 começa em uma nota aguda sorteada (<code>F♯4–F5</code>), e no compasso 2 você identifica o salto para baixo. Um desafio clássico para o ouvido!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Intervalos harmônicos</h5>
+          <p>As duas notas soam ao mesmo tempo. Preste atenção na fusão ou no atrito. Os cartões resolvidos mostram as duas notas (por exemplo, <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervalos sobre a base da tônica (cordas ➔ piano)</h5>
+          <p>Uma <strong>base de cordas</strong> quente sustenta a nota de referência como tapete harmônico. Pouco depois, o <strong>piano</strong> toca acima dela a nota do intervalo. Com os controles <strong>Base da tônica</strong> (padrão 50%) e <strong>Intervalo</strong>, você ajusta o equilíbrio quando quiser.</p>
+        </div>
+      </div>
+
+      <h3>Mais exercícios</h3>
+      <ul class="article-steps-list">
+        <li><strong>Afinação:</strong> uma segunda nota soa acima de uma nota sustentada. Ela está baixa, afinada ou alta?</li>
+        <li><strong>Ler intervalos:</strong> duas notas aparecem na pauta. Escolha o intervalo correspondente.</li>
+        <li><strong>Cantar intervalos:</strong> a nota inicial toca, e você canta o intervalo indicado. O Lauscher ouve pelo microfone.</li>
+        <li><strong>Tocar intervalos:</strong> toque o intervalo indicado no seu teclado ou no teclado da tela.</li>
+      </ul>
+
+      <h3>Níveis: maior, menor, extensão, cromático &amp; tonalidade própria</h3>
+      <ul class="article-steps-list">
+        <li><strong>Iniciante (nível 1 em maior / menor 1):</strong> quatro intervalos básicos da tríade: uníssono (<code>1J</code>), 3ª maior (<code>3M</code> em maior) ou 3ª menor (<code>3m</code> em menor), 5ª justa (<code>5J</code>) e oitava (<code>8J</code>).</li>
+        <li><strong>Metade inferior 1–4 (nível 2 em maior / menor 2):</strong> o tetracorde inferior (4 intervalos): uníssono (<code>1J</code>), 2ª maior (<code>2M</code>), 3ª maior ou menor (<code>3M</code> / <code>3m</code>) e 4ª justa (<code>4J</code>).</li>
+        <li><strong>Metade superior 5–8 (nível 3 em maior / menor 3):</strong> o tetracorde superior (4 intervalos): 5ª justa (<code>5J</code>), 6ª maior ou menor (<code>6M</code> / <code>6m</code>), 7ª maior ou menor (<code>7M</code> / <code>7m</code>) e oitava (<code>8J</code>).</li>
+        <li><strong>Escala completa (nível 4 escala maior / menor 4 escala menor):</strong> os 8 intervalos diatônicos do uníssono à oitava, em maior ou menor natural.</li>
+        <li><strong>Por extensão:</strong> conjuntos fixos sem o uníssono, como em muitas provas: primeiro até a quinta, depois até a oitava e, por fim, com o trítono.</li>
+        <li><strong>Nível 5 – Cromático:</strong> os 15 intervalos do uníssono à 9ª maior (<code>9M</code>), com todos os menores e maiores e o trítono (<code>TT</code>).</li>
+        <li><strong>Tonalidade e modo próprios (treino de intervalos personalizado):</strong> escolha uma <strong>tônica</strong> fixa (<code>C</code> a <code>B</code>) ou <strong>Aleatória</strong>, uma <strong>escala ou um modo</strong> (<em>maior/jônio</em>, <em>menor natural/harmônica/melódica</em>, <em>dórico</em>, <em>frígio</em>, <em>lídio</em>, <em>mixolídio</em>, <em>lócrio</em>, <em>cromática</em>), a <strong>extensão</strong> (<em>iniciante</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) ou monte seu próprio conjunto de 2 a 8 intervalos, do uníssono à 10ª maior (<code>10M</code>). Tônica, escala e extensão também podem ser mudadas durante o exercício, no selo do canto superior direito.</li>
+      </ul>
+
+      <h3>Como funcionam as abreviaturas dos intervalos</h3>
+      <ul class="article-steps-list">
+        <li><strong>Número = distância na escala (<code>1</code>–<code>9</code>), letra = qualidade (cor):</strong> o número conta os nomes de notas a partir da nota inicial (<code>1</code> = uníssono, <code>2</code> = segunda, <code>3</code> = terça … até <code>9</code> = nona), e a letra define o tamanho exato em semitons.</li>
+        <li><strong><code>J</code> = justo (internacional <code>P</code>, de <em>perfect</em>):</strong> vale para uníssono (<code>1J</code>), 4ª (<code>4J</code>), 5ª (<code>5J</code>) e oitava (<code>8J</code>). Intervalos justos não se dividem em maiores e menores: eles se encaixam com clareza acústica aberta.</li>
+        <li><strong><code>M</code> &amp; <code>m</code>, depois do número (brasileira) ou antes dele (internacional):</strong> usados em segundas (<code>2</code>), terças (<code>3</code>), sextas (<code>6</code>), sétimas (<code>7</code>) e nonas (<code>9</code>):<br> – <strong><code>M</code> maiúsculo</strong> (<em>maior</em>) indica a versão mais ampla e clara (por exemplo, <code>3M</code> / <code>M3</code> = terça maior, 4 semitons).<br> – <strong><code>m</code> minúsculo</strong> (<em>menor</em>) é sempre <strong>1 semitom mais estreito</strong>, mais quente ou mais tenso (por exemplo, <code>3m</code> / <code>m3</code> = terça menor, 3 semitons). Atenção a <code>m</code> e <code>M</code>: são dois sons completamente diferentes!</li>
+        <li><strong><code>TT</code> = trítono:</strong> o eletrizante ponto médio de 6 semitons, que divide a oitava bem entre <code>4J</code> e <code>5J</code>.</li>
+      </ul>
+      <p><em>Mudar a notação:</em> você pode alternar quando quiser entre <strong>Brasileira (5J / 3M / 3m)</strong> e <strong>Internacional (P5 / M3 / m3)</strong> em <strong>Ajustes → Notação musical → Nomes dos intervalos</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Cantar junto, comparar &amp; prova</h4>
+        <p>O botão <strong>Cantar junto</strong>, no alto (com pausa opcional para murmurar), convida você a sentir a distância com a voz. Embaixo, <strong>Nota inicial</strong> toca de novo a primeira nota quando você quiser; depois de um erro, <strong>Sua escolha</strong> e <strong>Solução</strong> tocam os dois intervalos a partir da mesma nota inicial e na mesma direção. Use a <strong>repetição</strong> para tocar sem parar (ative <strong>Avançar automaticamente</strong> nos Ajustes para ir direto à próxima pergunta depois de um acerto), experimente <strong>Só ouvir</strong> para revisar com calma ou faça a <strong>prova de categoria</strong>: maior, menor, os dois misturados, cromática, por extensão ou na sua tonalidade própria.</p>
       </div>
     `
   })

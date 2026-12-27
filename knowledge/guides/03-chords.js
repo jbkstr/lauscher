@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ar": "كيف يعمل • التآلفات",
     sv: "Guide • Ackord",
     el: "Οδηγός • Συγχορδίες",
-    fi: "Näin se toimii: Soinnut"
+    fi: "Näin se toimii: Soinnut",
+    pt: "Como funciona • Acordes"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ar": "كيف يعمل تدريب التآلفات",
     sv: "Så fungerar ackordträningen",
     el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες",
-    fi: "Näin sointuharjoitus toimii"
+    fi: "Näin sointuharjoitus toimii",
+    pt: "Como funciona o treino de acordes"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "ar": "ابنِ تمييزاً فورياً لصفات التآلفات سواء عُزفت نغمةً بعد نغمة (أربيج صاعد أو هابط) أو معاً في وقت واحد — وتعلّم أيضاً تمييز أي نغمة من التآلف تستقر في الباس.",
     sv: "Lär dig känna igen ackordtyper direkt, både brutna ton för ton (arpeggio uppåt eller nedåt) och anslagna samtidigt, och hör vilken ackordton som ligger i basen.",
     el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο.",
-    fi: "Opit tunnistamaan sointutyypit heti, soivatpa ne sävel kerrallaan (murtosointuna ylös tai alas) tai yhtä aikaa – ja kuulemaan, mikä soinnun sävel on bassossa."
+    fi: "Opit tunnistamaan sointutyypit heti, soivatpa ne sävel kerrallaan (murtosointuna ylös tai alas) tai yhtä aikaa – ja kuulemaan, mikä soinnun sävel on bassossa.",
+    pt: "Aprenda a reconhecer na hora os tipos de acorde, tocados nota por nota (arpejo ascendente ou descendente) ou todos juntos, e a perceber qual nota do acorde está no baixo."
   }),
   sections: html({
     de: `
@@ -1112,6 +1115,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Harjoitteluvinkkejä</h4>
         <p><strong>Perussävel</strong> soittaa soinnun pohjasävelen uudelleen milloin tahansa; virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat soinnut täsmälleen samalta pohjasäveleltä, ja käännöksissä <strong>Kuuntele bassosävel</strong> soittaa alimman äänen yksinään. Käytössäsi ovat myös <strong>Jatkuva toisto</strong>, <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Arpejo de acorde (ascendente ↗)</h5>
+          <p>As notas do acorde soam uma por uma, de baixo para cima, para você seguir com clareza cada terça, quinta e sétima. Depois da resposta, o app as junta em um acorde completo.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Arpejo de acorde (descendente ↘)</h5>
+          <p>O acorde se desenrola de cima para baixo. Ótimo para quebrar o hábito de ouvir só subindo. Depois da resposta, o acorde completo em bloco revela a harmonia inteira.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Acordes (em bloco)</h5>
+          <p>Três a cinco notas soam juntas como uma só cor. Preste atenção na claridade geral ou na tensão. Os cartões resolvidos tocam um arpejo ascendente e mostram todas as notas (por exemplo, <code>C4 · E4 · G4 · B4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Inversões de acordes</h5>
+          <p>Descubra qual nota do acorde está no baixo: <code>baixo: 1</code> (estado fundamental), <code>baixo: 3</code> (1ª inversão), <code>baixo: 5</code> (2ª inversão) ou <code>baixo: 7</code> (3ª inversão). O baixo fica sempre na região média, para você julgar a tensão do voicing, e não se o som é grave ou agudo.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Tipo de acorde + inversão</h5>
+          <p>Identifique as duas coisas: toque no tipo de acorde e na inversão, em qualquer ordem. A conferência acontece quando os dois estiverem escolhidos. Combinações impossíveis, como tríade em 3ª inversão, ficam bloqueadas; depois de um erro, a parte certa continua selecionada.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Voicings de jazz</h5>
+          <p>Preste atenção em terças, sétimas e tensões em voicings variados e identifique o tipo de acorde.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Tocar acordes</h5>
+          <p>Toque o acorde indicado no seu teclado ou no teclado da tela; mais adiante, também com inversões e acordes de sétima.</p>
+        </div>
+      </div>
+
+      <h3>Níveis dos tipos de acorde</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível inicial – Maior ou menor:</strong> só essas duas cores, clara ou suave. Ideal antes de entrarem diminuto e aumentado.</li>
+        <li><strong>Nível 1 – Tríades básicas:</strong> as quatro tríades principais: maior (<code>maj</code>), menor (<code>m</code>), diminuta (<code>dim</code>) e aumentada (<code>aug</code>).</li>
+        <li><strong>Nível 2 – Sétimas &amp; sus:</strong> acrescenta quarta suspensa (<code>sus4</code>), sétima da dominante (<code>7</code>), sétima maior (<code>maj7</code>) e menor com sétima (<code>m7</code>).</li>
+        <li><strong>Nível 3 – Sétimas ampliadas:</strong> acrescenta <code>sus2</code>, meio-diminuto (<code>m7♭5</code>), diminuto com sétima (<code>°7</code>) e menor com sétima maior (<code>m(maj7)</code>).</li>
+        <li><strong>Nível 4 – Jazz &amp; tensões:</strong> as 15 cores de acorde, com extensões ricas de jazz como <code>maj9</code>, <code>7♭9</code> e <code>7♯9</code>.</li>
+        <li><strong>Nível 5 – Como na prova, a quatro vozes:</strong> maior, menor, aumentado, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code>, além de maior e menor com sexta acrescentada (<code>6</code>, <code>m6</code>). Estado fundamental, quatro vozes em posição fechada, entre G3 e C6.</li>
+      </ul>
+
+      <h3>Níveis das inversões</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1 – Tríade maior (3):</strong> estado fundamental (<code>baixo: 1</code>), 1ª inversão (<code>baixo: 3</code>) e 2ª inversão (<code>baixo: 5</code>).</li>
+        <li><strong>Nível 2 – Maior &amp; menor (3):</strong> as três posições da tríade, misturadas em acordes maiores claros e menores quentes.</li>
+        <li><strong>Nível 3 – Acordes de sétima (4):</strong> tétrades (<code>7</code>, <code>maj7</code>, <code>m7</code>), agora também com a 3ª inversão, com a sétima no baixo (<code>baixo: 7</code>).</li>
+        <li><strong>Nível 4 – Maior, menor &amp; diminuto (3):</strong> entra agora a tríade diminuta. A aumentada fica de fora de propósito: suas inversões soam como outras tríades aumentadas em estado fundamental.</li>
+        <li><strong>Nível 5 – Quatro vozes, posição fechada:</strong> baixo e três vozes superiores dentro de uma oitava; a nota do baixo é dobrada.</li>
+        <li><strong>Nível 6 – Quatro vozes, posição aberta:</strong> as vozes superiores se espalham por mais de uma oitava, como na escrita coral.</li>
+      </ul>
+
+      <h3>Níveis de tipo de acorde + inversão</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1 – Tríades:</strong> maior, menor e diminuta em estado fundamental, 1ª ou 2ª inversão.</li>
+        <li><strong>Nível 2 – Tríades a quatro vozes:</strong> os mesmos acordes em posição fechada e aberta.</li>
+        <li><strong>Nível 3 – Acordes de sétima:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> e <code>ø7</code>, incluindo a 3ª inversão.</li>
+        <li><strong>Nível 4 – Tríades &amp; sétimas:</strong> todos os sete tipos de acorde misturados, em posição fechada e aberta.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Dicas de prática</h4>
+        <p><strong>Fundamental</strong> toca de novo a fundamental do acorde quando você quiser; depois de um erro, <strong>Sua escolha</strong> e <strong>Solução</strong> tocam os dois acordes sobre a mesma fundamental, e nas inversões <strong>Ouvir a nota do baixo</strong> isola a voz mais grave. Você também pode usar a <strong>repetição</strong>, <strong>Só ouvir</strong> e a <strong>prova de categoria</strong>.</p>
       </div>
     `
   })
