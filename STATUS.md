@@ -44,7 +44,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
-- [ ] Melodiediktat: zwei neue Texte (Beschreibung der Stufe 5, dritter Hinweis der Einführung) in den 12 Sprachen außer Deutsch und Englisch, spätestens vor dem nächsten Release
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
 - [ ] Japanisch: Sprachprofil und Begriffe als Entwurf im Glossar anlegen und abstimmen
 

@@ -22101,20 +22101,6 @@ registerColocatedPhrases({
     no: "Sammensatt 6/8-takt i dur",
     el: "Σύνθετο μέτρο 6/8 σε μείζονα"
   },
-  "4/4, 3/4 & 6/8 mit erhöhtem Leitton": {
-    fr: "4/4, 3/4 & 6/8 avec sensible haussée",
-    es: "4/4, 3/4 y 6/8 con sensible elevada",
-    it: "4/4, 3/4 e 6/8 con sensibile innalzata",
-    pl: "4/4, 3/4 i 6/8 z podwyższonym dźwiękiem prowadzącym",
-    uk: "4/4, 3/4 і 6/8 із підвищеним ввідним тоном",
-    ur: "4/4، 3/4 اور 6/8 بڑھے ہوئے لیڈنگ ٹون کے ساتھ",
-    tr: "Tizleştirilmiş yeden sesli 4/4, 3/4 ve 6/8",
-    ar: "4/4 و3/4 و6/8 مع نغمة حساسة مرفوعة",
-    nl: "4/4, 3/4 & 6/8 met verhoogde leidtoon",
-    sv: "4/4, 3/4 och 6/8 med höjd ledton",
-    no: "4/4, 3/4 og 6/8 med hevet ledetone",
-    el: "4/4, 3/4 και 6/8 με υψωμένο προσαγωγέα"
-  },
   "Setze zuerst eine Note, um ihr ein Vorzeichen zu geben.": {
     fr: "Place d’abord une note pour lui ajouter une altération.",
     es: "Coloca primero una nota para añadirle una alteración.",
@@ -35890,5 +35876,33 @@ registerColocatedPhrases({
     ar: "الآلة أبعد إلى اليسار من اختيارك.",
     sv: "Instrumentet sitter längre åt vänster än ditt val.",
     el: "Το όργανο βρίσκεται πιο αριστερά από την επιλογή σου."
+  },
+  "4/4, 3/4 & 6/8 mit erhöhtem Leitton & Haltebögen": {
+    fr: "4/4, 3/4 & 6/8 avec sensible haussée & liaisons",
+    es: "4/4, 3/4 y 6/8 con sensible elevada y ligaduras",
+    it: "4/4, 3/4 e 6/8 con sensibile innalzata e legature",
+    nl: "4/4, 3/4 & 6/8 met verhoogde leidtoon & overbindingen",
+    no: "4/4, 3/4 og 6/8 med hevet ledetone og bindebuer",
+    pl: "4/4, 3/4 i 6/8 z podwyższonym dźwiękiem prowadzącym i łukami",
+    uk: "4/4, 3/4 і 6/8 із підвищеним ввідним тоном і лігами",
+    ur: "4/4، 3/4 اور 6/8 بڑھے ہوئے لیڈنگ ٹون اور ٹائی کے ساتھ",
+    tr: "Tizleştirilmiş yeden sesli ve uzatma bağlı 4/4, 3/4 ve 6/8",
+    ar: "4/4 و3/4 و6/8 مع نغمة حساسة مرفوعة وأقواس إطالة",
+    sv: "4/4, 3/4 och 6/8 med höjd ledton och bindebågar",
+    el: "4/4, 3/4 και 6/8 με υψωμένο προσαγωγέα και συζεύξεις"
+  },
+  "Klingt ein Ton über den Taktstrich weiter, notiere ihn in beiden Takten mit Haltebogen. Das Vorzeichen gilt dabei weiter.": {
+    fr: "Si une note continue de sonner après la barre de mesure, écris-la dans les deux mesures avec une liaison de prolongation. L’altération reste alors valable.",
+    es: "Si una nota sigue sonando más allá de la línea divisoria, anótala en ambos compases con una ligadura de prolongación. La alteración sigue siendo válida.",
+    it: "Se una nota continua a suonare oltre la stanghetta, scrivila in entrambe le battute con una legatura di valore. L’alterazione resta valida.",
+    nl: "Klinkt een noot door over de maatstreep, noteer die dan in beide maten met een overbinding. Het voorteken blijft daarbij gelden.",
+    no: "Klinger en tone videre over taktstreken, noterer du den i begge taktene med bindebue. Fortegnet gjelder da videre.",
+    pl: "Jeśli dźwięk trwa dalej za kreską taktową, zapisz go w obu taktach i połącz łukiem. Znak chromatyczny nadal wtedy obowiązuje.",
+    uk: "Якщо звук триває за тактовою рискою, запиши його в обох тактах із лігою подовження. Знак альтерації при цьому діє далі.",
+    ur: "اگر کوئی سُر بار لائن کے بعد بھی جاری رہے تو اسے دونوں بارز میں ٹائی کے ساتھ لکھیں۔ عارضی علامت اس پر بھی لاگو رہتی ہے۔",
+    tr: "Bir ses ölçü çizgisinden sonra da sürüyorsa onu her iki ölçüye de uzatma bağıyla yaz. Değiştirici işaret geçerli kalır.",
+    ar: "إذا استمرت النغمة بعد خط المازورة، فدوّنها في المازورتين مع قوس إطالة. وتبقى علامة التحويل سارية عليها.",
+    sv: "Om en ton klingar vidare över taktstrecket noterar du den i båda takterna med en bindebåge. Förtecknet fortsätter då att gälla.",
+    el: "Αν μια νότα συνεχίζει να ηχεί μετά τη διαστολή, γράψε την και στα δύο μέτρα με σύζευξη διαρκείας. Η αλλοίωση εξακολουθεί να ισχύει."
   }
 });
