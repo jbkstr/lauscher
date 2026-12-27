@@ -425,6 +425,24 @@ if s_new != s:
     print("  → android:screenOrientation=\"unspecified\" im AndroidManifest gesetzt (Hoch- & Querformat)")
 PYEOF
 
+  # MainActivity auf singleTask absichern, damit Widget-Warmstarts zuverlässig über onNewIntent laufen
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+activity_re = re.compile(r'(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*)(>)', re.DOTALL)
+def ensure_single_task(match):
+    head, end = match.group(1), match.group(2)
+    if 'android:launchMode=' in head:
+        head_new = re.sub(r'android:launchMode="[^"]*"', 'android:launchMode="singleTask"', head, count=1)
+        return head_new + end
+    return head + '\n            android:launchMode="singleTask"' + end
+s_new = activity_re.sub(ensure_single_task, s, count=1)
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print('  → android:launchMode="singleTask" für MainActivity im AndroidManifest abgesichert')
+PYEOF
+
   # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern hochzählen)
   python3 - "$MANIFEST" <<'PYEOF'
 import re, sys

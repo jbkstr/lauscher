@@ -311,6 +311,7 @@ module.exports = (t) => {
     assert.ok(syncSrc.includes("LAUSCHER_TEXT_ZOOM_LOCK v2"));
     assert.ok(syncSrc.includes('WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"'));
     assert.ok(syncSrc.includes("LAUSCHER_WIDGET_RECEIVERS v2"));
+    assert.ok(syncSrc.includes('android:launchMode="singleTask"'));
     assert.ok(storeSrc.includes("parseDayKeyToUtcDay("));
     assert.ok(storeSrc.includes("getDayOffset("));
     assert.ok(storeSrc.includes("getTodayIndexInWeek("));
