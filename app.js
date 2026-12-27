@@ -48,6 +48,9 @@ function canApplyPwaUpdateNow() {
   if (typeof audioEngine !== "undefined" && typeof audioEngine?.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) {
     return false;
   }
+  if (typeof audioEngine !== "undefined" && audioEngine?.activeStudioMixSession && !audioEngine.activeStudioMixSession.stopped) {
+    return false;
+  }
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
     if (onboarding && !onboarding.classList.contains("hidden")) return false;

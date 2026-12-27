@@ -236,13 +236,18 @@ function createSoftClipperCurve(samples = 4096) {
   return curve;
 }
 
+function dbToLinearGain(db) {
+  const n = Number(db);
+  return Number.isFinite(n) ? Math.pow(10, n / 20) : 1;
+}
+
 /**
  * Erzeugt synchron im RAM eine warme, dekorrelierte Stereo-Raum-Impulsantwort (ohne OfflineAudioContext!).
  * RMS-normiert für gleichmäßigen, kontrollierten Hall-Pegel ohne extremen Nachverstärkungs-Boost.
  */
 function buildNativeReverbIR(rawCtx, durationSec = 1.35, dampHz = 4800) {
   const sr = rawCtx.sampleRate || 44100;
-  const len = Math.max(1024, Math.floor(sr * Math.max(0.4, Math.min(2.2, durationSec))));
+  const len = Math.max(1024, Math.floor(sr * Math.max(0.25, Math.min(2.4, durationSec))));
   const buffer = rawCtx.createBuffer(2, len, sr);
   const attackSamples = Math.max(64, Math.floor(sr * 0.014));
   const preDelaySamples = Math.floor(sr * 0.012);
@@ -1214,6 +1219,8 @@ class AudioEngine {
     this.scheduledPercNodes = [];
     this.activeNoiseSession = null;
     this.activeDroneSession = null;
+    this.activeStudioMixSession = null;
+    this.studioReverbIRs = null;
     this.playbackId = 0;
 
     // Trockener Schutz-Limiter für Frequenz- & Noise-Training (-14 dBFS vor Master)
@@ -2316,9 +2323,16 @@ class AudioEngine {
       clearTimeout(this.activeNoiseSession.autoStopTimer);
     }
     this.activeNoiseSession = null;
+    if (this.activeStudioMixSession) {
+      this.stopStudioMixSession(this.activeStudioMixSession);
+    }
 
     this.activeDemoNodes.forEach(entry => {
       try {
+        if (entry.studioMixSession) {
+          this.stopStudioMixSession(entry);
+          return;
+        }
         if (entry.soundstageBus) {
           this.stopSoundstageBusEntry(entry);
           return;
@@ -5027,6 +5041,466 @@ class AudioEngine {
         createdBuses.forEach(bus => this.stopSoundstageBusEntry(bus));
       }, totalMs + 450);
     }
+    if (typeof options.onEnded === "function") {
+      this.registerTimer(() => {
+        if (this.playbackId !== currentId) return;
+        options.onEnded();
+      }, totalMs);
+    }
+    return totalMs;
+  }
+
+  /**
+   * Erzeugt und cacht drei kompakte, L2-normierte Studio-Hall-Impulsantworten (Raum, Platte, Saal),
+   * unabhängig von der persönlichen Raum-Einstellung des Nutzers. Auf Geräten mit liteReverb wird
+   * die maximale Länge zugunsten von Speicher & CPU sanft gedeckelt.
+   */
+  ensureStudioReverbIRs() {
+    if (!this.rawCtx || typeof this.rawCtx.createBuffer !== "function") return null;
+    if (this.studioReverbIRs && this.studioReverbIRs.rawCtx === this.rawCtx) {
+      return this.studioReverbIRs.buffers;
+    }
+    const lite = Boolean(this.liteReverb);
+    const buffers = {
+      room:  buildNativeReverbIR(this.rawCtx, 0.36, 3600),
+      plate: buildNativeReverbIR(this.rawCtx, lite ? 0.95 : 1.10, 6200),
+      hall:  buildNativeReverbIR(this.rawCtx, lite ? 1.55 : 2.15, 4400)
+    };
+    this.studioReverbIRs = { rawCtx: this.rawCtx, buffers };
+    return buffers;
+  }
+
+  stopStudioMixSession(session = this.activeStudioMixSession) {
+    if (!session || !session.studioMixSession || session.stopped) return;
+    session.stopped = true;
+    if (this.activeStudioMixSession === session) this.activeStudioMixSession = null;
+    this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== session);
+    const rawCtx = this.rawCtx;
+    const now = rawCtx?.currentTime || 0;
+    try {
+      if (session.headroomGain?.gain && rawCtx) {
+        session.headroomGain.gain.cancelScheduledValues(now);
+        session.headroomGain.gain.setTargetAtTime(0, now, 0.008);
+      }
+    } catch (_) {}
+    setTimeout(() => {
+      (session.allNodes || []).forEach(node => safeDisconnectAudioNode(node));
+    }, 90);
+  }
+
+  /**
+   * Schaltet eine laufende Studio-Mix-Sitzung nahtlos zwischen Neutral/Referenz (bypassed = true)
+   * und Bearbeitet/Mix (bypassed = false) um, ohne den Band-Loop neu zu starten.
+   */
+  setStudioMixBypass(isBypassed) {
+    const session = this.activeStudioMixSession;
+    if (!session || session.stopped || !this.rawCtx) return false;
+    const rawCtx = this.rawCtx;
+    const bypassed = Boolean(isBypassed);
+    session.bypassed = bypassed;
+
+    if (session.masterEq) {
+      const { eqFilter, eqMakeup, gainDb, makeupGain } = session.masterEq;
+      smoothSetAudioParam(eqFilter?.gain, bypassed ? 0 : gainDb, rawCtx, 0.012);
+      smoothSetAudioParam(eqMakeup?.gain, bypassed ? 1 : makeupGain, rawCtx, 0.012);
+    }
+
+    if (session.masterComp) {
+      const { cleanBranchGain, compBranchGain } = session.masterComp;
+      smoothSetAudioParam(cleanBranchGain?.gain, bypassed ? 1 : 0, rawCtx, 0.014);
+      smoothSetAudioParam(compBranchGain?.gain, bypassed ? 0 : 1, rawCtx, 0.014);
+    }
+
+    session.tracks.forEach(trBus => {
+      if (trBus.eqFilter) {
+        smoothSetAudioParam(trBus.eqFilter.gain, bypassed ? 0 : trBus.eqGainDb, rawCtx, 0.012);
+        if (trBus.eqMakeup) {
+          smoothSetAudioParam(trBus.eqMakeup.gain, bypassed ? 1 : trBus.eqMakeupGain, rawCtx, 0.012);
+        }
+      }
+      if (trBus.deltaGain) {
+        const targetLinear = bypassed ? 1 : dbToLinearGain(trBus.currentDeltaDb);
+        smoothSetAudioParam(trBus.deltaGain.gain, targetLinear, rawCtx, 0.012);
+      }
+      if (trBus.reverbCtrl) {
+        const rc = trBus.reverbCtrl;
+        if (trBus.dryGain) {
+          smoothSetAudioParam(trBus.dryGain.gain, bypassed ? rc.bypassDry : rc.activeDry, rawCtx, 0.014);
+        }
+        if (trBus.wetSendGain) {
+          smoothSetAudioParam(trBus.wetSendGain.gain, bypassed ? rc.bypassWet : rc.activeWet, rawCtx, 0.014);
+        }
+        if (trBus.airShelfFilter) {
+          smoothSetAudioParam(trBus.airShelfFilter.gain, bypassed ? 0 : rc.airShelfDb, rawCtx, 0.014);
+        }
+      }
+    });
+
+    return true;
+  }
+
+  /**
+   * Ändert den Pegel einer einzelnen Spur in einer laufenden Studio-Mix-Sitzung (z. B. Live-Fader
+   * in prod-balance) knackfrei in Echtzeit.
+   */
+  setStudioMixTrackDeltaDb(trackId, deltaDb) {
+    const session = this.activeStudioMixSession;
+    if (!session || session.stopped || !this.rawCtx) return false;
+    const trBus = session.tracks.get(trackId);
+    if (!trBus || !trBus.deltaGain) return false;
+    const clamped = Math.max(-18, Math.min(12, Number(deltaDb) || 0));
+    trBus.currentDeltaDb = clamped;
+    if (!session.bypassed) {
+      smoothSetAudioParam(trBus.deltaGain.gain, dbToLinearGain(clamped), this.rawCtx, 0.010);
+    }
+    return true;
+  }
+
+  /**
+   * Liefert die aktuelle Gain-Reduction des aktiven Studio-Kompressors in dB (<= 0, 0 im Bypass).
+   */
+  getStudioCompressorReductionDb() {
+    const session = this.activeStudioMixSession;
+    if (!session || session.stopped || session.bypassed || !session.masterComp?.comp) return 0;
+    const red = Number(session.masterComp.comp.reduction);
+    return Number.isFinite(red) ? red : 0;
+  }
+
+  /**
+   * Spielt einen mehrspurigen Band-Loop über eine isolierte Studio-Mix-Kette ab:
+   * - Spur-EQ, Live-Delta-dB, unabhängiger Studio-Hall-Bus (Raum/Platte/Saal) mit Pre-Delay & Luftdämpfung
+   * - Master-EQ und paralleler Master-Kompressor mit Auto-Makeup & knackfreiem Echtzeit-A/B-Crossfade
+   * - definierte Headroom-Reserve unterhalb von masterLimiter, damit Balance & Dynamik unverfälscht bleiben.
+   */
+  playStudioMix(arrangement, options = {}) {
+    if (!this.isInitialized || !this.rawCtx || !this.masterGain || !arrangement || !Array.isArray(arrangement.tracks)) return 0;
+    const rawCtx = this.rawCtx;
+    if ((rawCtx.state === "suspended" || rawCtx.state === "interrupted") && typeof rawCtx.resume === "function") {
+      try { Promise.resolve(rawCtx.resume()).catch(() => {}); } catch (_) {}
+    }
+
+    if (this.activeStudioMixSession) {
+      this.stopStudioMixSession(this.activeStudioMixSession);
+    }
+
+    const currentId = this.playbackId;
+    const bpm = Math.max(60, Math.min(160, Number(arrangement.bpm) || 100));
+    const beatSec = 60 / bpm;
+    const lookaheadMs = 120;
+    const baseAudioTime = this.getAudioTime() + Math.max(0.06, this.getScheduleLookaheadSec());
+    const soloTrackId = options.soloTrackId || null;
+    const focusTrackId = options.focusTrackId || null;
+    const bypassed = Boolean(options.bypassed);
+    const trackFxMap = (options.trackFx && typeof options.trackFx === "object") ? options.trackFx : {};
+    const defaultReverbSpace = ["room", "plate", "hall"].includes(options.defaultReverbSpace) ? options.defaultReverbSpace : "plate";
+
+    const tracks = soloTrackId
+      ? arrangement.tracks.filter(t => t && t.id === soloTrackId)
+      : arrangement.tracks;
+
+    if (!tracks.length) return 0;
+
+    const allNodes = [];
+    const trackNode = (node) => {
+      if (node) allNodes.push(node);
+      return node;
+    };
+
+    // 1. Studio-Summenbus → optional Master-EQ → optional paralleler Master-Kompressor → Headroom → masterGain
+    const studioSumBus = trackNode(rawCtx.createGain());
+    studioSumBus.gain.value = 1.0;
+
+    let masterChainOut = studioSumBus;
+    let masterEqState = null;
+
+    if (options.masterEq && typeof rawCtx.createBiquadFilter === "function") {
+      const freqHz = Math.max(40, Math.min(14000, Number(options.masterEq.freqHz) || 1000));
+      const qVal = Math.max(0.5, Math.min(6.0, Number(options.masterEq.q) || 1.6));
+      const gainDb = Math.max(-14, Math.min(12, Number(options.masterEq.gainDb) || 0));
+      const makeupGain = Number.isFinite(options.masterEq.makeupGain)
+        ? Math.max(0.55, Math.min(1.45, options.masterEq.makeupGain))
+        : 1.0;
+
+      const eqFilter = trackNode(rawCtx.createBiquadFilter());
+      eqFilter.type = "peaking";
+      eqFilter.frequency.value = freqHz;
+      eqFilter.Q.value = qVal;
+      eqFilter.gain.value = bypassed ? 0 : gainDb;
+
+      const eqMakeup = trackNode(rawCtx.createGain());
+      eqMakeup.gain.value = bypassed ? 1 : makeupGain;
+
+      masterChainOut.connect(eqFilter);
+      eqFilter.connect(eqMakeup);
+      masterChainOut = eqMakeup;
+      masterEqState = { eqFilter, eqMakeup, freqHz, qVal, gainDb, makeupGain };
+    }
+
+    let masterCompState = null;
+    if (options.masterComp && typeof rawCtx.createDynamicsCompressor === "function") {
+      const cfg = options.masterComp;
+      const preGainVal = Number.isFinite(cfg.preGain) ? Math.max(0.25, Math.min(4.0, cfg.preGain)) : 1.0;
+      const netMakeup = Number.isFinite(cfg.makeupGain) ? Math.max(0.4, Math.min(3.5, cfg.makeupGain)) : 1.0;
+
+      const cleanBranchGain = trackNode(rawCtx.createGain());
+      cleanBranchGain.gain.value = bypassed ? 1 : 0;
+
+      const preCompGain = trackNode(rawCtx.createGain());
+      preCompGain.gain.value = preGainVal;
+
+      const comp = trackNode(rawCtx.createDynamicsCompressor());
+      comp.threshold.value = Math.max(-50, Math.min(0, Number.isFinite(cfg.threshold) ? cfg.threshold : -24));
+      comp.knee.value = Math.max(0, Math.min(40, Number.isFinite(cfg.knee) ? cfg.knee : 6));
+      comp.ratio.value = Math.max(1, Math.min(20, Number.isFinite(cfg.ratio) ? cfg.ratio : 6));
+      comp.attack.value = Math.max(0.001, Math.min(0.25, Number.isFinite(cfg.attack) ? cfg.attack : 0.012));
+      comp.release.value = Math.max(0.02, Math.min(1.0, Number.isFinite(cfg.release) ? cfg.release : 0.12));
+
+      const compPostMakeup = trackNode(rawCtx.createGain());
+      compPostMakeup.gain.value = netMakeup / preGainVal;
+
+      const compBranchGain = trackNode(rawCtx.createGain());
+      compBranchGain.gain.value = bypassed ? 0 : 1;
+
+      const compMergeBus = trackNode(rawCtx.createGain());
+      compMergeBus.gain.value = 1.0;
+
+      masterChainOut.connect(cleanBranchGain);
+      cleanBranchGain.connect(compMergeBus);
+
+      masterChainOut.connect(preCompGain);
+      preCompGain.connect(comp);
+      comp.connect(compPostMakeup);
+      compPostMakeup.connect(compBranchGain);
+      compBranchGain.connect(compMergeBus);
+
+      masterChainOut = compMergeBus;
+      masterCompState = { preCompGain, comp, compPostMakeup, cleanBranchGain, compBranchGain };
+    }
+
+    const headroomDb = Number.isFinite(options.headroomDb) ? Math.max(-14, Math.min(0, options.headroomDb)) : -4.5;
+    const headroomGain = trackNode(rawCtx.createGain());
+    headroomGain.gain.value = dbToLinearGain(headroomDb);
+    masterChainOut.connect(headroomGain);
+    headroomGain.connect(this.masterGain);
+
+    // 2. Session-eigene Hall-Convolver je genutztem Raum (cachen nur die IR-Puffer)
+    const studioReverbReturns = { room: 0.62, plate: 0.66, hall: 0.72 };
+    const sessionReverbInputs = Object.create(null);
+    const getSessionReverbInput = (spaceKey) => {
+      const key = ["room", "plate", "hall"].includes(spaceKey) ? spaceKey : defaultReverbSpace;
+      if (sessionReverbInputs[key]) return sessionReverbInputs[key];
+      if (typeof rawCtx.createConvolver !== "function") return null;
+      const irs = this.ensureStudioReverbIRs();
+      if (!irs || !irs[key]) return null;
+      try {
+        const revIn = trackNode(rawCtx.createGain());
+        revIn.gain.value = 1.0;
+        const conv = trackNode(rawCtx.createConvolver());
+        conv.normalize = false;
+        conv.buffer = irs[key];
+        const revOut = trackNode(rawCtx.createGain());
+        revOut.gain.value = studioReverbReturns[key] || 0.65;
+        revIn.connect(conv);
+        conv.connect(revOut);
+        revOut.connect(studioSumBus);
+        sessionReverbInputs[key] = revIn;
+        return revIn;
+      } catch (_) {
+        return null;
+      }
+    };
+
+    // 3. Pro-Spur-Busse (Mono-Summierung → optional Spur-EQ → Panner → Base-Gain → Live-Delta-Gain → Dry/Wet)
+    const activeCount = tracks.length;
+    const mixScale = activeCount <= 1 ? 0.96 : Math.max(0.46, Math.min(0.84, 1 / Math.pow(activeCount / 1.5, 0.44)));
+    const sessionTracks = new Map();
+
+    tracks.forEach(track => {
+      if (!track || !Array.isArray(track.events) || !track.events.length) return;
+      const fx = trackFxMap[track.id] || {};
+      const isFocused = !focusTrackId || track.id === focusTrackId;
+      const duckFactor = isFocused ? 1.0 : 0.40;
+      const stemMult = SAMPLED_STEM_CONFIG[track.stem]?.fallbackMult || 0.78;
+      const baseGain = (Number.isFinite(track.gain) ? track.gain : 0.85) * stemMult * mixScale * duckFactor;
+
+      const monoInput = trackNode(rawCtx.createGain());
+      monoInput.gain.value = 1.0;
+      try {
+        monoInput.channelCount = 1;
+        monoInput.channelCountMode = "explicit";
+        monoInput.channelInterpretation = "speakers";
+      } catch (_) {}
+
+      let chain = monoInput;
+      let eqFilter = null;
+      let eqMakeup = null;
+      let eqGainDb = 0;
+      let eqMakeupGain = 1.0;
+
+      if (fx.eq && typeof rawCtx.createBiquadFilter === "function") {
+        const freqHz = Math.max(40, Math.min(14000, Number(fx.eq.freqHz) || 1000));
+        const qVal = Math.max(0.5, Math.min(6.0, Number(fx.eq.q) || 1.8));
+        eqGainDb = Math.max(-14, Math.min(12, Number(fx.eq.gainDb) || 0));
+        eqMakeupGain = Number.isFinite(fx.eq.makeupGain) ? Math.max(0.55, Math.min(1.45, fx.eq.makeupGain)) : 1.0;
+
+        eqFilter = trackNode(rawCtx.createBiquadFilter());
+        eqFilter.type = "peaking";
+        eqFilter.frequency.value = freqHz;
+        eqFilter.Q.value = qVal;
+        eqFilter.gain.value = bypassed ? 0 : eqGainDb;
+
+        eqMakeup = trackNode(rawCtx.createGain());
+        eqMakeup.gain.value = bypassed ? 1 : eqMakeupGain;
+
+        chain.connect(eqFilter);
+        eqFilter.connect(eqMakeup);
+        chain = eqMakeup;
+      }
+
+      if (typeof rawCtx.createStereoPanner === "function") {
+        const panner = trackNode(rawCtx.createStereoPanner());
+        panner.pan.value = Math.max(-1, Math.min(1, Number(track.pan) || 0));
+        chain.connect(panner);
+        chain = panner;
+      }
+
+      const baseGainNode = trackNode(rawCtx.createGain());
+      baseGainNode.gain.value = Math.max(0.01, Math.min(1.8, baseGain));
+      chain.connect(baseGainNode);
+
+      const initialDeltaDb = Math.max(-18, Math.min(12, Number(fx.deltaDb) || 0));
+      const deltaGain = trackNode(rawCtx.createGain());
+      deltaGain.gain.value = bypassed ? 1 : dbToLinearGain(initialDeltaDb);
+      baseGainNode.connect(deltaGain);
+
+      // Dry- & Raum-Aufteilung
+      const revCfg = fx.reverb && typeof fx.reverb === "object" ? fx.reverb : null;
+      const defaultWet = Number.isFinite(track.reverbSend)
+        ? Math.max(0, Math.min(0.85, track.reverbSend))
+        : (track.stem === "bass" || track.stem === "percussion" ? 0.04 : 0.12);
+
+      const activeDry = revCfg && Number.isFinite(revCfg.dry) ? Math.max(0.25, Math.min(1.25, revCfg.dry)) : 1.0;
+      const bypassDry = revCfg && Number.isFinite(revCfg.bypassDry) ? Math.max(0.25, Math.min(1.25, revCfg.bypassDry)) : 1.0;
+      const activeWet = revCfg && Number.isFinite(revCfg.wet) ? Math.max(0, Math.min(1.15, revCfg.wet)) : defaultWet;
+      const bypassWet = revCfg && Number.isFinite(revCfg.bypassWet) ? Math.max(0, Math.min(1.15, revCfg.bypassWet)) : (revCfg ? 0 : defaultWet);
+      const airShelfDb = revCfg && Number.isFinite(revCfg.airShelfDb) ? Math.max(-6, Math.min(0, revCfg.airShelfDb)) : 0;
+
+      const dryGain = trackNode(rawCtx.createGain());
+      dryGain.gain.value = bypassed ? bypassDry : activeDry;
+      deltaGain.connect(dryGain);
+
+      let dryOut = dryGain;
+      let airShelfFilter = null;
+      if (airShelfDb !== 0 && typeof rawCtx.createBiquadFilter === "function") {
+        airShelfFilter = trackNode(rawCtx.createBiquadFilter());
+        airShelfFilter.type = "highshelf";
+        airShelfFilter.frequency.value = 6000;
+        airShelfFilter.gain.value = bypassed ? 0 : airShelfDb;
+        dryGain.connect(airShelfFilter);
+        dryOut = airShelfFilter;
+      }
+      dryOut.connect(studioSumBus);
+
+      let wetSendGain = null;
+      if (activeWet > 0.005 || bypassWet > 0.005) {
+        const revDest = getSessionReverbInput(revCfg?.space || defaultReverbSpace);
+        if (revDest) {
+          wetSendGain = trackNode(rawCtx.createGain());
+          wetSendGain.gain.value = bypassed ? bypassWet : activeWet;
+          const preDelaySec = revCfg && Number.isFinite(revCfg.preDelaySec)
+            ? Math.max(0, Math.min(0.06, revCfg.preDelaySec))
+            : 0;
+          if (preDelaySec > 0.001 && typeof rawCtx.createDelay === "function") {
+            const preDelay = trackNode(rawCtx.createDelay(0.08));
+            preDelay.delayTime.value = preDelaySec;
+            deltaGain.connect(preDelay);
+            preDelay.connect(wetSendGain);
+          } else {
+            deltaGain.connect(wetSendGain);
+          }
+          wetSendGain.connect(revDest);
+        }
+      }
+
+      sessionTracks.set(track.id, {
+        monoInput,
+        eqFilter,
+        eqMakeup,
+        eqGainDb,
+        eqMakeupGain,
+        deltaGain,
+        currentDeltaDb: initialDeltaDb,
+        dryGain,
+        wetSendGain,
+        airShelfFilter,
+        reverbCtrl: revCfg ? { activeDry, bypassDry, activeWet, bypassWet, airShelfDb } : null
+      });
+    });
+
+    const session = {
+      studioMixSession: true,
+      stopped: false,
+      bypassed,
+      headroomGain,
+      masterEq: masterEqState,
+      masterComp: masterCompState,
+      tracks: sessionTracks,
+      allNodes
+    };
+    this.activeStudioMixSession = session;
+    this.activeDemoNodes.push(session);
+
+    // 4. Events zeitgenau einplanen (identische Timing-Logik wie playSoundstageMix)
+    let maxEndSec = Number(arrangement.durationSec) || 4.8;
+
+    tracks.forEach(track => {
+      const trBus = sessionTracks.get(track.id);
+      if (!trBus) return;
+      const isPerc = track.stem === "percussion";
+      const inst = !isPerc ? this[track.stem] : null;
+      if (!isPerc && !inst) return;
+
+      track.events.forEach(ev => {
+        const startSec = Math.max(0, (Number(ev.beat) || 0) * beatSec);
+        const durSec = Math.max(0.12, (Number(ev.durBeats) || 0.5) * beatSec);
+        const endSec = startSec + durSec;
+        if (endSec > maxEndSec) maxEndSec = endSec;
+
+        const targetAudioTime = baseAudioTime + startSec;
+        const timerDelayMs = Math.max(0, Math.round(startSec * 1000) - lookaheadMs);
+        const vel = Number.isFinite(ev.vel) ? Math.max(0.12, Math.min(1, ev.vel)) : 0.78;
+
+        this.registerTimer(() => {
+          if (!this.isInitialized || this.playbackId !== currentId || session.stopped) return;
+          if (isPerc) {
+            this.triggerPercussion(ev.percKind || "hat", targetAudioTime, vel, trBus.monoInput, "playback");
+          } else {
+            let playNotes = Array.isArray(ev.notes) ? ev.notes : [ev.notes];
+            if (track.stem === "guitar" && ev.guitarVoicing && playNotes.length >= 3) {
+              const voicing = getGuitarChordVoicing(playNotes, ev.bassNote || null);
+              if (voicing && voicing.length) playNotes = voicing;
+            }
+            const chordVel = playNotes.length > 1
+              ? Math.min(1, 0.96 / Math.sqrt(playNotes.length)) * vel
+              : vel;
+            inst.triggerAttackRelease(playNotes, durSec, targetAudioTime, chordVel, {
+              outputNode: trBus.monoInput,
+              dynamic: vel
+            });
+          }
+        }, timerDelayMs);
+      });
+    });
+
+    // Bei Hall-Übungen etwas mehr Ausklang zulassen, bevor die Busse abgebaut werden
+    const hasLongReverb = Boolean(sessionReverbInputs.hall);
+    const tailCleanupExtraMs = hasLongReverb ? 1100 : 500;
+    const totalMs = Math.round((maxEndSec + 0.35) * 1000);
+
+    this.registerTimer(() => {
+      this.stopStudioMixSession(session);
+    }, totalMs + tailCleanupExtraMs);
+
     if (typeof options.onEnded === "function") {
       this.registerTimer(() => {
         if (this.playbackId !== currentId) return;

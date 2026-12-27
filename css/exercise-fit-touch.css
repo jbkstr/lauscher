@@ -1214,6 +1214,10 @@
   gap: 2px;
 }
 
+#viewExercise .ss-reveal-compare.studio-compare-bar.is-count-3 {
+  width: min(100%, 348px);
+}
+
 #viewExercise .ss-compare-btn {
   border: 0;
   border-radius: var(--radius-sm);

@@ -76,6 +76,10 @@ class AppState {
       prodToneDifficulty: 1,
       prodEqNoiseDifficulty: 1,
       prodSoundstageDifficulty: 1,
+      prodEqMixDifficulty: 1,
+      prodBalanceDifficulty: 1,
+      prodReverbDifficulty: 1,
+      prodCompDifficulty: 1,
       intonationDifficulty: 1,   // Intonations-Trainer (js/intonation.js), Stufen 1–5
       modesScaleDifficulty: 1,
       modesCharDifficulty: 1,
