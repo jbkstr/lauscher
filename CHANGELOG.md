@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “Why can a major key sound sad?” lets you compare three versions of the same chord progression and hear how tempo and melody shape its mood.
 
 **Improved**
+- Level 3 of “Playing Symbols” now includes descending pairs. Listen for two plucks, a pull-off or a downward slide and compare your choice with the target after a mistake.
 - Fresh installations now start with a master volume of 85%. Changes to the master volume are saved locally on the device so restarts and app updates keep your volume setting, while existing installations keep their previous 67% level until you adjust the slider.
 
 **Fixed**

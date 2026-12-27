@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-d3acdce4e252";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-de91e9b6f336";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -175,7 +175,7 @@ const PRECACHE_KEYS = {
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=b1eabc1f95f9",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=b1a2860e4f6e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=dada084a3e43",
-  "./css/tablature.css": "./css/tablature.css?h=43cbe8876577",
+  "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=528afc49c08b",
   "./css/forced-colors.css": "./css/forced-colors.css?h=17bb354272ba",
@@ -243,7 +243,7 @@ const PRECACHE_KEYS = {
   "./js/tab-read.js": "./js/tab-read.js?h=9d66d8c29680",
   "./js/tab-phrases.js": "./js/tab-phrases.js?h=a753c643e175",
   "./js/tab-ear.js": "./js/tab-ear.js?h=d599fb12e30b",
-  "./js/tab-symbols.js": "./js/tab-symbols.js?h=d6a0c25862bc",
+  "./js/tab-symbols.js": "./js/tab-symbols.js?h=a71d9443ede8",
   "./js/tab-chords.js": "./js/tab-chords.js?h=4696bb2fa907",
   "./js/tab-input.js": "./js/tab-input.js?h=e8b76b0cfac6",
   "./js/tab-place.js": "./js/tab-place.js?h=0a8c9a7d36e5",
@@ -346,7 +346,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-ar.js": "./knowledge/dist/knowledge-ar.js?h=adeb80ce523b",
   "./knowledge/dist/knowledge-sv.js": "./knowledge/dist/knowledge-sv.js?h=38b405e841bf",
   "./knowledge/dist/knowledge-el.js": "./knowledge/dist/knowledge-el.js?h=6377f8282220",
-  "./legal.js": "./legal.js?h=543569a0bc2c",
+  "./legal.js": "./legal.js?h=628375188208",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",

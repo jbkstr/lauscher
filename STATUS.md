@@ -18,6 +18,8 @@
 
 ## Gerade in Arbeit
 
+- `codex/spielzeichen-abwaerts` · Spielzeichen Stufe 3 abwärts. Drei Karten, Klänge, Hinweise und Tests für alle 18 Aufgaben sind umgesetzt. Browser-, A11y- und Abschlussprüfung sowie weitere Sprachen stehen noch aus.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac

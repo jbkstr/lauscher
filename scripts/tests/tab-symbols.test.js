@@ -256,19 +256,21 @@ module.exports = t => {
   const earOptions = () => getLex("TAB_SYMBOL_EAR_OPTIONS");
   const earKeys = () => Object.keys(earOptions());
 
-  t.test("Stufe 3: vier Antworten auf demselben Bund, jede klingt und schreibt sich anders, Bild und Klang passen zusammen", { tier: "fast" }, ctx => {
+  t.test("Stufe 3: gleicher Anfang, gleiche Dauer, jede Antwort klingt und schreibt sich anders", { tier: "fast" }, ctx => {
     ctx.resetAppState();
     for (const key of earKeys()) {
+      const down = earOptions()[key].group === "down";
+      const count = down ? 3 : 4;
       for (const s of getLex("TAB_SYMBOL_EAR_STRINGS")) {
-        for (const f of getLex("TAB_SYMBOL_EAR_FRETS")) {
+        for (const f of getLex(down ? "TAB_SYMBOL_EAR_DOWN_FRETS" : "TAB_SYMBOL_EAR_FRETS")) {
           const ex = sb.buildTabSymbolsEarExercise(key, { s, f });
-          assert.equal(ex.choices.length, 4);
+          assert.equal(ex.choices.length, count);
           assert.ok(ex.choices.includes(key));
           const tabs = ex.choices.map(choice => earOptions()[choice].beats(ex.at));
           assert.ok(tabs.every(beats => beats[0].notes[0].s === s && beats[0].notes[0].f === f), "gleicher Anfang");
           assert.ok(tabs.flat().every(({ notes }) => notes[0].f <= 9), "nur einstellige Zahlen");
           for (const unique of [tabs.map(beats => JSON.stringify(beats)), ex.choices.map(choice => earOptions()[choice].web(f)), ex.choices.map(choice => sb.describeTabSymbolEarOption(ex, choice))]) {
-            assert.equal(new Set(unique).size, 4, unique.join(" | "));
+            assert.equal(new Set(unique).size, count, unique.join(" | "));
           }
           const strings = getLex("TAB_INSTRUMENTS").guitar;
           const sounds = tabs.map(beats => {
@@ -276,9 +278,36 @@ module.exports = t => {
             const end = beats.reduce((sum, beat) => sum + (beat.dur || 12) / 12 * 0.65, 0);
             return JSON.stringify(sb.planTabHits(beats, starts, end + 0.5, strings, false));
           });
-          assert.equal(new Set(sounds).size, 4, `${key}: zwei Antworten klingen gleich`);
+          assert.equal(new Set(sounds).size, count, `${key}: zwei Antworten klingen gleich`);
           // Gleich lang, sonst verriete die Dauer die Lösung
           assert.equal(new Set(tabs.map(beats => beats.reduce((sum, beat) => sum + (beat.dur || 12), 0))).size, 1, key);
+        }
+      }
+    }
+  });
+
+  t.test("Abwärts: 18 Aufgaben, gleiche Zielbünde in Tab, Vorlesetext und Hörprobe", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    assert.deepEqual(Array.from(getLex("TAB_SYMBOL_EAR_DOWN_FRETS")), [7, 8, 9]);
+    assert.equal(getLex("TAB_SYMBOL_EAR_BPM").down, 92);
+    const guitar = getLex("TAB_INSTRUMENTS").guitar;
+    for (const s of [3, 4]) for (const f of [7, 8, 9]) {
+      for (const [key, sign] of [["pluckDown", " "], ["pull", "p"], ["slideDown", "\\"]]) {
+        const ex = sb.buildTabSymbolsEarExercise(key, { s, f });
+        assert.deepEqual(Array.from(ex.choices), ["pluckDown", "pull", "slideDown"]);
+        const beats = earOptions()[key].beats(ex.at);
+        assert.deepEqual(Array.from(beats, b => [b.notes[0].s, b.notes[0].f]), [[s, f], [s, f - 2]]);
+        assert.equal(beats[0].tech || " ", sign);
+        const web = `${f}${sign}${f - 2}`;
+        assert.equal(earOptions()[key].web(f), web);
+        const description = sb.describeTabSymbolEarOption(ex, key);
+        assert.ok(description.includes(web) && description.split(".")[0].includes(String(f - 2)), description);
+        const hits = sb.planTabHits(beats, [0, 60 / 92], 120 / 92 + 0.5, guitar, false);
+        if (key === "pluckDown") {
+          assert.deepEqual(Array.from(hits, hit => hit.midis[0]), [guitar.strings[s] + f, guitar.strings[s] + f - 2]);
+        } else {
+          assert.equal(hits.length, 1);
+          assert.deepEqual([...new Set(hits[0].env.pitch.map(point => point[1]))], key === "pull" ? [0, -2] : [0, -1, -2]);
         }
       }
     }
@@ -293,7 +322,7 @@ module.exports = t => {
       return [];
     };
     for (const key of earKeys()) {
-      const ex = state.currentExercise = sb.buildTabSymbolsEarExercise(key, { s: 3, f: 5 });
+      const ex = state.currentExercise = sb.buildTabSymbolsEarExercise(key, { s: 3, f: 7 });
       sb.renderUI();
       sb.playSequence();
       timers.advance(400);
@@ -352,7 +381,7 @@ module.exports = t => {
     assert.ok(calls.length > 1, "nächste Aufgabe spielt sich vor");
   });
 
-  t.test("Stufe 3: Fehler bleiben von Stufe 1 und 2 getrennt, alle acht Zeichen kommen vor, keines zweimal hintereinander", ctx => {
+  t.test("Stufe 3: Fehler bleiben von Stufe 1 und 2 getrennt, alle elf Varianten kommen vor, keine zweimal hintereinander", ctx => {
     const { state } = setup(ctx, 3);
     const seen = new Set();
     let last = null;
@@ -360,6 +389,7 @@ module.exports = t => {
       sb.generateExercise();
       const ex = state.currentExercise;
       assert.equal(ex.reviewScope, "tab-symbols:ear");
+      assert.ok((earOptions()[ex.reviewKey].group === "down" ? [7, 8, 9] : [5, 6, 7]).includes(ex.at.f));
       assert.notEqual(ex.reviewKey, last);
       last = ex.reviewKey;
       seen.add(last);

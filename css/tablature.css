@@ -477,8 +477,16 @@
 
 .degrees-grid.tab-symbols-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* Zwei gleich breite Karten je Zeile, die dritte steht abwärts mittig. */
+.tab-symbols-grid > .tab-symbol-btn {
+  grid-column: span 2;
+}
+.tab-symbols-grid > .tab-symbol-btn:nth-child(3):last-child {
+  grid-column: 2 / span 2;
 }
 
 #viewExercise .tab-symbols-grid .tab-symbol-btn {
