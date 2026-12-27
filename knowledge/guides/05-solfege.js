@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ur": "طریقہ کار • سولفیج (سرگم)",
     "ar": "كيف يعمل • الصولفيج",
     sv: "Guide • Solfège",
-    el: "Οδηγός • Σολφέζ"
+    el: "Οδηγός • Σολφέζ",
+    fi: "Näin se toimii: Solmisaatio"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ur": "عملی سولفیج کیسے کام کرتا ہے",
     "ar": "كيف يعمل الصولفيج الوظيفي",
     sv: "Så fungerar solfègeträningen",
-    el: "Πώς λειτουργεί το λειτουργικό σολφέζ"
+    el: "Πώς λειτουργεί το λειτουργικό σολφέζ",
+    fi: "Näin funktionaalinen solmisaatio toimii"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "ur": "Movable-Do سولفیج میجر اور مائنر دونوں میں نسبتی سماعت تعمیر کرتا ہے: آپ کلید کے اندر ہر درجے (Do–Ti، Do–Re–Me–Fa–Sol–Le–Te یا نمبرز) کو اس کے مخصوص کھنچاؤ سے پہچاننا سیکھتے ہیں۔",
     "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم.",
     sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten.",
-    el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα."
+    el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα.",
+    fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa."
   }),
   sections: html({
     de: `
@@ -458,6 +461,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Βοήθειες, τραγούδι, ετικέτες και εξέταση</h4>
         <p>Επάνω το <strong>Τραγούδα μαζί</strong> (με προαιρετική παύση για μουρμούρισμα) σε καλεί να γυρίσεις με τη φωνή στο Do / 1. Δίπλα βρίσκονται τα <strong>BPM</strong>. Πάνω από τα πλήκτρα έχεις το <strong>σήμα τονικότητας</strong> (πάτησέ το για να ακούσεις την τρίφωνη της τονικής), <strong>Τονική (Do)</strong> και <strong>Η νότα ξανά</strong>. Κάτω, η <strong>Συνεχής επανάληψη</strong> παίζει τη νότα-στόχο κάθε 3 δευτερόλεπτα και το <strong>Μόνο ακρόαση</strong> αποκαλύπτει και λύνει αυτόματα. Στις <strong>Ρυθμίσεις εφαρμογής</strong> αλλάζεις όποτε θέλεις ανάμεσα σε <strong>συλλαβές</strong> και <strong>αριθμούς</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) και βάζεις το <strong>Αυτόματα επόμενο</strong>. Η <strong>εξέταση κατηγορίας</strong> υπάρχει για μείζονα, ελάσσονα, μισές κλίμακες, μείζονα και ελάσσονα ανάμεικτα ή τη δική σου τονικότητα.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin jokainen kierros toimii</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Johdatteleva kadenssi:</strong> Lyhyt sointukulku virittää korvasi sävellajiin – duurissa <code>I – vi – IV – V</code>, mollissa <code>i – VI – iv – V</code>.</li>
+        <li><strong>2. Haettu aste:</strong> Lyhyen tauon jälkeen kuulet yhden yksittäisen asteen valitulta asteikon alueelta.</li>
+        <li><strong>3. Soita se koskettimilla:</strong> Vain käytössä olevissa koskettimissa on nimet (duuri: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, molli: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> tai halutessasi <em>asteluvut</em>), ja kummallakin puolella on yksi reunakosketin; muut koskettimet jäävät himmeiksi.</li>
+        <li><strong>4. Hiljaiset virheet ja luonteva purkaus:</strong> Väärät koskettimet merkitään äänettömästi, jotta sävelmuistisi pysyy puhtaana. Oikea kosketin syttyy ja soittaa tehtävänsä mukaisen purkauksen takaisin kotiin (<code>Do–Fa</code> alaspäin, <code>Sol–Ti/Te</code> ylöspäin).</li>
+      </ul>
+
+      <h3>Laula sävelasteita</h3>
+      <p>Tässä laulat itse: kadenssin jälkeen näkyy sävelaste, johon osut äänelläsi. Lauscher kuuntelee mikrofonin kautta.</p>
+
+      <h3>Duuri, molli ja oma sävellaji (tasojen eteneminen)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tasot 1 ja 2 – Asteikon puoliskot (4 säveltä):</strong> Lempeä alku vain 4 koskettimella – ensin alempi puolisko <code>Do–Fa</code>, sitten ylempi <code>Sol–Do</code>, sävellajina kiinteä <code>C-duuri</code> tai <code>c-molli</code>.</li>
+        <li><strong>Tasot 3 ja 4 – Koko asteikko (1 oktaavi):</strong> Kaikki 7 astetta, sävellajina kiinteä <code>C-duuri</code> / <code>c-molli</code> (taso 3) tai arvottu sävellaji, joka pysyy samana koko harjoituksen (taso 4).</li>
+        <li><strong>Tasot 5 ja 6 – Useita oktaaveja:</strong> Haettu aste hyppää matalampiin tai korkeampiin oktaaveihin – kiinteässä <code>C-duurissa</code> / <code>c-mollissa</code> (taso 5) tai samana pysyvässä arvotussa sävellajissa (taso 6).</li>
+        <li><strong>Tasot 7 ja 8 – Vaihtuva sävellaji:</strong> Jokainen ratkaistu tehtävä vaihtaa uuteen sävellajiin – ensin 1 oktaavin sisällä (taso 7), sitten useissa oktaaveissa (taso 8).</li>
+        <li><strong>Duuri ja molli yhtä kattavasti:</strong> Kaikki tasot ovat käytössä samalla tavalla duurissa ja luonnollisessa mollissa.</li>
+        <li><strong>Oma sävellaji (duuri ja molli):</strong> Valitse vapaasti duuri tai molli, mikä tahansa 12 sävellajista (tai satunnainen), asteikon alue (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Koko sävellaji</code>) ja oktaaviala – ennen aloitusta tai milloin tahansa harjoituksen oikean yläkulman merkistä.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Apukeinot, laula mukana, nimet ja koe</h4>
+        <p>Yläosan painike <strong>Laula mukana</strong> (halutessasi hyräilytauon kanssa) kutsuu laulamaan takaisin Do:hon / 1:een, ja <strong>BPM</strong> on aivan sen vieressä. Koskettimien yläpuolella ovat <strong>sävellajimerkki</strong> (napauta, niin kuulet duuri- tai mollitoonikan kolmisoinnun), <strong>Toonika (Do)</strong> ja <strong>Sävel uudelleen</strong>. Alla <strong>Jatkuva toisto</strong> kertaa haetun sävelen 3 sekunnin välein, ja <strong>Vain kuuntelu</strong> näyttää ratkaisut ja purkaukset itsestään. Vaihda <strong>tavujen</strong> ja <strong>numeroiden</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) välillä tai kytke <strong>Siirry eteenpäin automaattisesti</strong> milloin tahansa <strong>asetuksissa</strong> – ja tee <strong>kategoriakoe</strong> duurissa, mollissa, puoliskoissa, duuri ja molli sekaisin tai omassa sävellajissasi.</p>
       </div>
     `
   })

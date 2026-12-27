@@ -20,7 +20,8 @@ registerArticle({
     "ur": "وہ سُر جو موجود ہی نہیں",
     "ar": "النغمة التي لا وجود لها",
     "sv": "Tonen som inte finns där",
-    "el": "Η νότα που δεν υπάρχει"
+    "el": "Η νότα που δεν υπάρχει",
+    fi: "Sävel, jota ei ole"
   }),
   subtitle: text({
     "de": "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "جب ⁦Lauschebär⁩ سب سے نیچا سُر ہٹا دیتا ہے تو آپ کو کیا سنائی دیتا ہے؟",
     "ar": "ماذا تسمع عندما يحذف ⁦Lauschebär⁩ أغلظ نغمة؟",
     "sv": "Vad hör du när Lauschebär tar bort den lägsta tonen?",
-    "el": "Τι ακούς όταν ο Lauschebär αφαιρεί τον χαμηλότερο τόνο;"
+    "el": "Τι ακούς όταν ο Lauschebär αφαιρεί τον χαμηλότερο τόνο;",
+    fi: "Mitä kuulet, kun Lauschebär ottaa pois alimman äänen?"
   }),
   tag: text({
     "de": "Psychoakustik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "صوتی ادراک",
     "ar": "الصوتيات النفسية",
     "sv": "Psykoakustik",
-    "el": "Ψυχοακουστική"
+    "el": "Ψυχοακουστική",
+    fi: "Psykoakustiikka"
   }),
   render: articleBody(html({
     de: `
@@ -775,6 +778,54 @@ registerArticle({
         <p>Αν αφαιρέσεις τα 660 και τα 1100 Hz, μένουν δύο τροχοί. Όσο ο ένας κάνει μία στροφή, ο άλλος κάνει δύο. Οι κουκκίδες επιστρέφουν στην κορυφή στον μισό χρόνο. Τώρα το μοτίβο επαναλαμβάνεται 440 φορές το δευτερόλεπτο. Αν πριν άκουγες το χαμηλό Λα, ίσως τώρα ακούσεις ένα άλμα <strong>μιας οκτάβας προς τα πάνω</strong>.</p>
         <h3>Το μπάσο από το ηχείο του κινητού</h3>
         <p>Ίσως το έχεις προσέξει σε ένα μικρό ηχείο. Με το ζόρι αναπαράγει τις χαμηλότερες νότες του μπάσου, κι όμως μπορείς να σιγοτραγουδήσεις τη γραμμή του. Συχνά οι αρμονικοί αρκούν για να ακολουθήσεις την κίνηση του μπάσου.</p>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Pystytkö hyräilemään yhä samaa säveltä?</h2>
+        <p class="article-lead">Lauschebär on sekoittanut viisi puhdasta siniääntä yhdeksi soinniksi. Toisella kerralla siitä puuttuu matalin. Kuuntele kohtuullisella voimakkuudella. Kokeile halutessasi kuulokkeilla.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Kuuntele ensin, hyräile sitten</h3>
+          <p>Soita ääni 1 ja hyräile säveltä, joka jää korvaasi. Soita nyt ääni 2. Pitääkö sinun hyräillä korkeampaa säveltä?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Ääni 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Ääni 2</button>
+          </div>
+        </div>
+
+        <p>Toinen ääni voi tuntua ohuemmalta tai kirkkaammalta, ja silti voit jatkaa hyräilyä samalta korkeudelta. Silloin kuulet ennen kaikkea <strong>sointivärin</strong> muuttuvan. Jos kuulet erillisiä korkeita säveliä, tee vertailu uudelleen kuunneltuasi ensin matalan sävelen yksinään.</p>
+
+        <h3>Mikä sävel puuttuu?</h3>
+        <p>Äänen 1 matalin sävel värähtelee 220 kertaa sekunnissa. Se on <strong>perusääni</strong>, A taajuudella 220 Hz. Sen yläpuolella on neljä <strong>yläsäveltä</strong> taajuuksilla 440, 660, 880 ja 1 100 Hz. Äänessä 2 Lauschebär soittaa vain nämä neljä.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Pura ääni 2 osiin</h3>
+          <p>Kuuntele ensin puuttuva sävel. Huomaa sitten, miten korkeita neljä yläsäveltä ovat yksitellen. Löydätkö matalan A:n taas, kun kaikki neljä soivat yhdessä?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz yksin</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Yläsävelet yksitellen</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Yläsävelet yhdessä</button>
+          </div>
+        </div>
+
+        <h3>Mistä matala A tulee?</h3>
+        <p>Kuvittele neljä pyörää, joiden jokaisen kehällä on punainen piste. Aluksi kaikki pisteet ovat ylhäällä. Kun ensimmäinen pyörä on pyörähtänyt kahdesti, muut ovat pyörähtäneet tasan kolme, neljä ja viisi kertaa. Nyt kaikki pisteet ovat taas ylhäällä.</p>
+        <p>Neljä yläsäveltä värähtelevät kaksi, kolme, neljä ja viisi kertaa niin nopeasti kuin puuttuva perusääni. Niiden yhteinen kuvio toistuu <strong>220 kertaa sekunnissa</strong>. Korvasi voi kuulla siitä sävelkorkeuden 220 Hz, vaikka sovellus ei soita sillä taajuudella lainkaan siniääntä. Tämä on nimeltään <strong>puuttuva perusääni</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Pysyykö A tälläkin kertaa matalana?</h3>
+          <p>Vertaa ääntä 2 ääneen 3. Matalin soitettu sävel on yhä 440 Hz. Pylväiden alla olevat luvut ovat taajuuksia hertseinä. Katkoviivat merkitsevät puuttuvia säveliä.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Ääni 2 · Neljä yläsäveltä
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Ääni 3 · Vain 440 ja 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Kun otat pois 660 ja 1 100 Hz, jäljellä on enää kaksi pyörää. Kun toinen on pyörähtänyt kerran, toinen on pyörähtänyt kahdesti. Molemmat pisteet ovat taas ylhäällä jo puolessa ajassa. Kuvio toistuu nyt 440 kertaa sekunnissa. Jos kuulit äsken matalan A:n, voit nyt kuulla sävelen hyppäävän <strong>oktaavin ylemmäs</strong>.</p>
+        <h3>Bassoa puhelimen kaiuttimesta</h3>
+        <p>Olet ehkä huomannut tämän pienellä kaiuttimella. Se tuskin toistaa bassolinjan matalimpia säveliä, ja silti voit hyräillä mukana. Yläsävelet kertovat usein, mihin basso on menossa.</p>
       </div>
     `
   }))

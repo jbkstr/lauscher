@@ -20,7 +20,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "پرفیکٹ یونی سن (ہم سُر)",
       "ar": "التطابق التام (أونيسون)",
       sv: "Ren prim",
-      el: "Καθαρή ταυτοφωνία"
+      el: "Καθαρή ταυτοφωνία",
+      fi: "Puhdas priimi"
     }),
     semitones: 0,
     ratio: "1 : 1",
@@ -39,7 +40,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "1 : 1 کا مطلب ہے دونوں نوٹس عین ایک ہی رفتار سے تھرتھراتے ہیں۔ جب پہلا نوٹ ایک چکر پورا کرتا ہے، دوسرا بھی ایک ہی چکر پورا کرتا ہے — یہ بالکل ایک ہی سُر ہے۔",
       "ar": "النسبة 1 : 1 تعني أن النغمتين تهتزان بالسرعة نفسها تماماً. بينما تُكمل النغمة الأولى دورة واحدة، تُكمل النغمة الثانية دورة واحدة — فهما نفس الطبقة الصوتية تماماً.",
       sv: "1 : 1 betyder att båda tonerna svänger exakt lika snabbt. När ton 1 gör en svängning gör ton 2 också en. Det är precis samma tonhöjd.",
-      el: "1 : 1 σημαίνει ότι και οι δύο νότες πάλλονται ακριβώς με την ίδια ταχύτητα. Όσο η νότα 1 κάνει έναν κύκλο, κάνει έναν και η νότα 2. Είναι το ίδιο ακριβώς ύψος."
+      el: "1 : 1 σημαίνει ότι και οι δύο νότες πάλλονται ακριβώς με την ίδια ταχύτητα. Όσο η νότα 1 κάνει έναν κύκλο, κάνει έναν και η νότα 2. Είναι το ίδιο ακριβώς ύψος.",
+      fi: "1 : 1 tarkoittaa, että molemmat sävelet värähtelevät täsmälleen yhtä nopeasti. Kun 1. sävel tekee yhden värähdyksen, myös 2. sävel tekee yhden – ne ovat sama sävelkorkeus."
     }),
     category: "pure",
     mood: text({
@@ -57,7 +59,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مکمل یکجہتی، ٹھہراؤ، ہم آہنگی",
       "ar": "اندماج كامل، نقطة استقرار، تطابق تام",
       sv: "Total sammansmältning, vila, identitet",
-      el: "Απόλυτη ένωση, σημείο ηρεμίας, ταυτότητα"
+      el: "Απόλυτη ένωση, σημείο ηρεμίας, ταυτότητα",
+      fi: "Täydellinen sulautuminen, lepopiste, samuus"
     }),
     physics: text({
       "de": "Beide Töne haben exakt dieselbe Frequenz (z. B. 261,6 Hz und 261,6 Hz). Die Schallwellen liegen deckungsgleich übereinander.",
@@ -74,7 +77,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "دونوں آوازوں کی فریکوئنسی بالکل برابر ہوتی ہے (مثلاً 261.6 Hz اور 261.6 Hz)۔ ان کی موجیں مکمل طور پر ہم قدم ہو جاتی ہیں۔",
       "ar": "تشترك النغمتان في التردد نفسه بالضبط (مثلاً 261.6 Hz و 261.6 Hz). تتطابق موجاتهما الصوتية في انسجام كامل.",
       sv: "Båda tonerna har exakt samma frekvens (t.ex. 261,6 Hz och 261,6 Hz). Ljudvågorna täcker varandra helt.",
-      el: "Οι δύο νότες έχουν ακριβώς την ίδια συχνότητα (π.χ. 261,6 Hz και 261,6 Hz). Τα κύματά τους συμπίπτουν απόλυτα."
+      el: "Οι δύο νότες έχουν ακριβώς την ίδια συχνότητα (π.χ. 261,6 Hz και 261,6 Hz). Τα κύματά τους συμπίπτουν απόλυτα.",
+      fi: "Molemmilla sävelillä on täsmälleen sama taajuus (esim. 261,6 Hz ja 261,6 Hz). Niiden ääniaallot osuvat täysin päällekkäin."
     }),
     songsAsc: text({
       "de": "„One Note Samba“ (Strophenmelodie auf einem Ton), Anfang von „Thank You for the Music“ (ABBA – erste zwei Silben)",
@@ -91,7 +95,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«One Note Samba» (ایک ہی سُر پر چلتی دھن)، ABBA کے «Thank You for the Music» کے ابتدائی دو بول",
       "ar": "«One Note Samba» (لحن المقطع على نغمة واحدة)، بداية «Thank You for the Music» (ABBA – أول مقطعين)",
       sv: "”One Note Samba” (versmelodin på en enda ton), början av ”Thank You for the Music” (ABBA – de två första stavelserna)",
-      el: "«One Note Samba» (μελωδία του κουπλέ σε μία μόνο νότα), αρχή του «Thank You for the Music» (ABBA, οι δύο πρώτες συλλαβές)"
+      el: "«One Note Samba» (μελωδία του κουπλέ σε μία μόνο νότα), αρχή του «Thank You for the Music» (ABBA, οι δύο πρώτες συλλαβές)",
+      fi: "”One Note Samba” (säkeistön melodia yhdellä sävelellä), ”Thank You for the Music” (ABBA – alun kaksi ensimmäistä tavua)"
     }),
     songsDesc: text({
       "de": "Jeder wiederholte Ton in Rhythmus-Hooks (z. B. „Poker Face“ – Lady Gaga im Intro)",
@@ -108,7 +113,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "کسی بھی ردھمک ہُک میں دہرایا جانے والا سُر (مثلاً «Poker Face» کا تعارف)",
       "ar": "أي نغمة متكررة في مقاطع إيقاعية (مثلاً مقدمة «Poker Face» لـ Lady Gaga)",
       sv: "Varje upprepad ton i rytmiska hookar (t.ex. introt till Lady Gagas ”Poker Face”)",
-      el: "Κάθε νότα που επαναλαμβάνεται σε ρυθμικά hook (π.χ. η αρχή του «Poker Face» της Lady Gaga)"
+      el: "Κάθε νότα που επαναλαμβάνεται σε ρυθμικά hook (π.χ. η αρχή του «Poker Face» της Lady Gaga)",
+      fi: "Mikä tahansa toistuva sävel rytmisissä koukuissa (esim. Lady Gagan ”Poker Face”, intro)"
     })
   },
   {
@@ -129,7 +135,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر سیکنڈ (کومل رے)",
       "ar": "ثانية صغيرة",
       sv: "Liten sekund",
-      el: "Μικρή δευτέρα"
+      el: "Μικρή δευτέρα",
+      fi: "Pieni sekunti"
     }),
     semitones: 1,
     ratio: "16 : 15",
@@ -148,7 +155,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "16 : 15 کا مطلب ہے اوپر والا سُر نیچے والے سے بس ذرا سا تیز تھرتھراتا ہے۔ ان کے عروج صرف ہر 16 چکروں میں ایک بار ملتے ہیں — جس سے بیچ میں تیز رگڑ (Beating) پیدا ہوتی ہے۔",
       "ar": "النسبة 16 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل جداً من النغمة الأدنى. لا تلتقي قممهما إلا مرة كل 16 دورة (أو 15 للنغمة الأدنى) — مما يُحدث تذبذباً صوتياً حاداً بينهما.",
       sv: "16 : 15 betyder att den övre tonen svänger bara lite snabbare än den undre. Topparna möts först efter 16 svängningar (eller 15 i den undre tonen), och däremellan uppstår skarp friktion.",
-      el: "16 : 15 σημαίνει ότι η ψηλότερη νότα πάλλεται ελάχιστα πιο γρήγορα από τη χαμηλότερη. Οι κορυφές τους συναντιούνται μόνο κάθε 16 κύκλους (15 της χαμηλής) και ενδιάμεσα γεννιούνται έντονα διακροτήματα."
+      el: "16 : 15 σημαίνει ότι η ψηλότερη νότα πάλλεται ελάχιστα πιο γρήγορα από τη χαμηλότερη. Οι κορυφές τους συναντιούνται μόνο κάθε 16 κύκλους (15 της χαμηλής) και ενδιάμεσα γεννιούνται έντονα διακροτήματα.",
+      fi: "16 : 15 tarkoittaa, että korkeampi sävel värähtelee vain hiukan nopeammin kuin matalampi. Huiput osuvat yhteen vasta joka 16. värähdyksellä (matalammalla sävelellä joka 15.) – välissä syntyy terävää huojuntaa."
     }),
     category: "tension",
     mood: text({
@@ -166,7 +174,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "تناؤ بھرا، سسپنس، رازدار، بے تاب (لیڈنگ ٹون!)",
       "ar": "مشدود، متسلل، غامض، مُلحّ (النغمة الحساسة!)",
       sv: "Hårt spänd, smygande, mystisk, angelägen (ledton!)",
-      el: "Σφιγμένη, καραδοκεί, μυστηριώδης, επίμονη (προσαγωγέας!)"
+      el: "Σφιγμένη, καραδοκεί, μυστηριώδης, επίμονη (προσαγωγέας!)",
+      fi: "Kireä, vaaniva, salaperäinen, kiirehtivä (johtosävel!)"
     }),
     physics: text({
       "de": "Erst nach 16 Schwingungen des oberen Tons treffen die Wellen wieder zusammen. Im Ohr liegen beide Töne so nah beieinander, dass eine deutliche akustische Reibung (Rauigkeit) entsteht.",
@@ -183,7 +192,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "دونوں موجوں کو دوبارہ ہم آہنگ ہونے میں 16 چکر لگتے ہیں۔ اندرونی کان میں اتنے قریب سُر ایک ساتھ بجنے پر واضح کھردرا پن محسوس ہوتا ہے۔",
       "ar": "تستغرق الموجتان 16 دورة لإعادة التزامن. وبسبب تقارب الطبقتين الشديد على الغشاء القاعدي للأذن الداخلية، ينشأ احتكاك صوتي مسموع بوضوح.",
       sv: "Vågorna behöver 16 svängningar för att mötas igen. Eftersom tonerna ligger så nära varandra på basilarmembranet i innerörat uppstår en tydligt hörbar strävhet.",
-      el: "Τα κύματα χρειάζονται 16 κύκλους για να ξανασυναντηθούν. Επειδή οι δύο νότες βρίσκονται πολύ κοντά πάνω στη βασική μεμβράνη του εσωτερικού αυτιού, ακούγεται έντονη τραχύτητα."
+      el: "Τα κύματα χρειάζονται 16 κύκλους για να ξανασυναντηθούν. Επειδή οι δύο νότες βρίσκονται πολύ κοντά πάνω στη βασική μεμβράνη του εσωτερικού αυτιού, ακούγεται έντονη τραχύτητα.",
+      fi: "Aallot tarvitsevat 16 värähdystä osuakseen taas yhteen. Koska molemmat sävelet ovat sisäkorvan basilaarikalvolla aivan vierekkäin, ne tuottavat selvästi kuuluvaa karheutta."
     }),
     songsAsc: text({
       "de": "„Der weiße Hai“ (Jaws-Thema: Dü-düm…), „Pink Panther“ (Auftakt), „Für Elise“ (als Wechselnote E–Dis–E)",
@@ -200,7 +210,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Jaws» کا تھیم (ڈَڈم…)، «Pink Panther»، «Für Elise» کی ابتدائی حرکت",
       "ar": "لحن فيلم «Jaws» (الفك المفترس)، «Pink Panther» (الخطوة الكروماتية الافتتاحية)، «Für Elise» (الموتيف E–D#–E)",
       sv: "”Hajen” (Jaws-temat: du-dum…), ”Rosa pantern” (det första kromatiska steget), ”Für Elise” (motivet E–Diss–E)",
-      el: "Θέμα του «Jaws» (ντα-νταμ…), «Pink Panther» (πρώτο χρωματικό βήμα), «Για την Ελίζα» (μοτίβο μι–ρε♯–μι)"
+      el: "Θέμα του «Jaws» (ντα-νταμ…), «Pink Panther» (πρώτο χρωματικό βήμα), «Για την Ελίζα» (μοτίβο μι–ρε♯–μι)",
+      fi: "”Tappajahain” teema (duu-dum…), ”Vaaleanpunainen pantteri” (alun kromaattinen askel), ”Für Elise” (aihe E–Dis–E)"
     }),
     songsDesc: text({
       "de": "„Für Elise“ (Beethoven – die ersten zwei Töne E → Dis), „Joy to the World“ (erster Schritt abwärts)",
@@ -217,7 +228,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Für Elise» (بیتھووین کے پہلے دو نوٹس E → D#)، کرسمس نغمہ «Joy to the World» کا پہلا قدم",
       "ar": "«Für Elise» (بيتهوفن – أول نغمتين E → D#)، «Joy to the World» (أول خطوة هابطة)",
       sv: "”Für Elise” (Beethoven – de två första tonerna E → Diss), ”Joy to the World” (det första steget nedåt)",
-      el: "«Για την Ελίζα» (Μπετόβεν, οι δύο πρώτες νότες μι → ρε♯), «Joy to the World» (πρώτο βήμα προς τα κάτω)"
+      el: "«Για την Ελίζα» (Μπετόβεν, οι δύο πρώτες νότες μι → ρε♯), «Joy to the World» (πρώτο βήμα προς τα κάτω)",
+      fi: "”Für Elise” (Beethoven – kaksi ensimmäistä säveltä E → Dis), ”Joy to the World” (ensimmäinen askel alaspäin)"
     })
   },
   {
@@ -238,7 +250,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر سیکنڈ (شدھ رے)",
       "ar": "ثانية كبيرة",
       sv: "Stor sekund",
-      el: "Μεγάλη δευτέρα"
+      el: "Μεγάλη δευτέρα",
+      fi: "Suuri sekunti"
     }),
     semitones: 2,
     ratio: "9 : 8",
@@ -257,7 +270,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "9 : 8 کا مطلب ہے نیچے والے سُر کی 8 تھرتھراہٹیں اوپر والے کی 9 تھرتھراہٹوں کے برابر آتی ہیں۔ اتنا قریب کہ جڑاؤ رہے، اور اتنا کھلا کہ واضح قدم محسوس ہو۔",
       "ar": "النسبة 9 : 8 تعني أن 8 اهتزازات من النغمة الأدنى تتزامن مع 9 اهتزازات من النغمة الأعلى. قريبتان بما يكفي للشعور بالاتصال، ومنفتحتان بما يكفي لتبدو كخطوة لحنية واضحة.",
       sv: "9 : 8 betyder att 8 svängningar i den undre tonen motsvarar 9 i den övre. Så nära att tonerna hör ihop, men så långt ifrån att det låter som ett tydligt melodiskt steg.",
-      el: "9 : 8 σημαίνει ότι 8 ταλαντώσεις της χαμηλής νότας συναντούν 9 της ψηλής. Αρκετά κοντά για να νιώθεις τη σύνδεση, αρκετά ανοιχτά για να ακούγεται καθαρό μελωδικό βήμα."
+      el: "9 : 8 σημαίνει ότι 8 ταλαντώσεις της χαμηλής νότας συναντούν 9 της ψηλής. Αρκετά κοντά για να νιώθεις τη σύνδεση, αρκετά ανοιχτά για να ακούγεται καθαρό μελωδικό βήμα.",
+      fi: "9 : 8 tarkoittaa, että matalamman sävelen 8 värähdystä vastaa korkeamman 9 värähdystä. Tarpeeksi lähellä tuntuakseen yhteenkuuluvalta, tarpeeksi avoin kuulostaakseen selvältä melodian askeleelta."
     }),
     category: "major",
     mood: text({
@@ -275,7 +289,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "فطری چلتا قدم، داستان گوئی، کھلا پن، دھن کا آغاز",
       "ar": "خطوة طبيعية، سردية، منفتحة، بداية لحن",
       sv: "Naturligt gångsteg, berättande, öppet, början på en melodi",
-      el: "Φυσικό βήμα περπατήματος, αφηγηματική, ανοιχτή, αρχή μιας μελωδίας"
+      el: "Φυσικό βήμα περπατήματος, αφηγηματική, ανοιχτή, αρχή μιας μελωδίας",
+      fi: "Luonnollinen kävelyaskel, kertova, avoin, melodian alku"
     }),
     physics: text({
       "de": "Das Verhältnis 9:8 entsteht, wenn man zwei reine Quinten übereinanderschichtet und eine Oktave abzieht. Es klingt wie eine sanfte Bewegung weg vom Grundton.",
@@ -292,7 +307,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "9:8 کی نسبت دو خالص ففتھس کو جوڑ کر ایک آکٹیو نیچے لانے سے بنتی ہے۔ یہ گھر سے نکلنے والے پہلے نرمی بھرے قدم جیسا لگتا ہے۔",
       "ar": "تنشأ النسبة 9:8 طبيعياً بتراكم خامستين تامتين ثم الهبوط بأوكتاف. تبدو كخطوة لطيفة للانطلاق من نقطة القرار.",
       sv: "Förhållandet 9:8 uppstår av sig självt när du staplar två rena kvinter och går ner en oktav. Det låter som ett mjukt steg hemifrån.",
-      el: "Η αναλογία 9:8 βγαίνει φυσικά όταν στοιβάξεις δύο φυσικές πέμπτες και κατέβεις μία οκτάβα. Ακούγεται σαν απαλό βήμα μακριά από το σπίτι."
+      el: "Η αναλογία 9:8 βγαίνει φυσικά όταν στοιβάξεις δύο φυσικές πέμπτες και κατέβεις μία οκτάβα. Ακούγεται σαν απαλό βήμα μακριά από το σπίτι.",
+      fi: "Suhde 9:8 syntyy luontevasti, kun kaksi puhdasta kvinttiä pinotaan päällekkäin ja laskeudutaan oktaavi. Se kuulostaa lempeältä askeleelta poispäin kotoa."
     }),
     songsAsc: text({
       "de": "„Happy Birthday“ (zweiter auf dritten Ton: „Hap-py BIRTH-day“), „Stille Nacht“, „Alle meine Entchen“ (C → D)",
@@ -309,7 +325,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Happy Birthday» کا آغاز، «Silent Night»، «Frère Jacques» (پہلے دو نوٹ C → D)",
       "ar": "«Happy Birthday»، «Silent Night»، «Frère Jacques» (أول نغمتين C → D)",
       sv: "”Happy Birthday” (”Hap-py BIRTH-day”), ”Stilla natt”, ”Broder Jakob” (de två första tonerna C → D)",
-      el: "«Happy Birthday» («Hap-py BIRTH-day»), «Άγια Νύχτα», «Frère Jacques» (οι δύο πρώτες νότες ντο → ρε)"
+      el: "«Happy Birthday» («Hap-py BIRTH-day»), «Άγια Νύχτα», «Frère Jacques» (οι δύο πρώτες νότες ντο → ρε)",
+      fi: "”Paljon onnea vaan” (toisesta kolmanteen säveleen: ”Pal-JON ON-nea”), ”Jouluyö, juhlayö”, ”Jaakko kulta” (kaksi ensimmäistä säveltä C → D)"
     }),
     songsDesc: text({
       "de": "„Yesterday“ (The Beatles – „Yes-ter-day“), „Mary Had a Little Lamb“",
@@ -326,7 +343,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Yesterday» (دی بیٹلز — «Yes-ter-day»)، «Mary Had a Little Lamb»",
       "ar": "«Yesterday» (The Beatles – «Yes-ter-day»)، «Mary Had a Little Lamb»",
       sv: "”Yesterday” (The Beatles – ”Yes-ter-day”), ”Mary Had a Little Lamb”",
-      el: "«Yesterday» (The Beatles, «Yes-ter-day»), «Mary Had a Little Lamb»"
+      el: "«Yesterday» (The Beatles, «Yes-ter-day»), «Mary Had a Little Lamb»",
+      fi: "”Yesterday” (The Beatles – ”Yes-ter-day”), ”Mary Had a Little Lamb”"
     })
   },
   {
@@ -347,7 +365,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر تھرڈ (کومل گا)",
       "ar": "ثالثة صغيرة",
       sv: "Liten ters",
-      el: "Μικρή τρίτη"
+      el: "Μικρή τρίτη",
+      fi: "Pieni terssi"
     }),
     semitones: 3,
     ratio: "6 : 5",
@@ -366,7 +385,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "6 : 5 کا مطلب ہے جب نیچے والا نوٹ 5 بار تھرتھراتا ہے تو اوپر والا 6 بار تھرتھراتا ہے۔ ایک متوازن نسبت جو نرم، پُردرد اور گہرا احساس دیتی ہے۔",
       "ar": "النسبة 6 : 5 تعني أنه بينما تهتز النغمة الأدنى 5 مرات، تهتز النغمة الأعلى 6 مرات. نسبة متماسكة ومستقرة تمنح صوتاً دافئاً وسلساً ومفعماً بالتعبير.",
       sv: "6 : 5 betyder att den övre tonen svänger 6 gånger medan den undre svänger 5. Ett tätt, stabilt förhållande som låter varmt, mjukt och uttrycksfullt.",
-      el: "6 : 5 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 5 φορές, η ψηλή πάλλεται 6. Μια μικρή, σταθερή αναλογία που ακούγεται ζεστή, απαλή και πολύ εκφραστική."
+      el: "6 : 5 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 5 φορές, η ψηλή πάλλεται 6. Μια μικρή, σταθερή αναλογία που ακούγεται ζεστή, απαλή και πολύ εκφραστική.",
+      fi: "6 : 5 tarkoittaa, että kun matalampi sävel värähtelee 5 kertaa, korkeampi värähtelee 6 kertaa. Tiivis, vakaa suhde, joka kuulostaa lämpimältä, pehmeältä ja hyvin ilmeikkäältä."
     }),
     category: "minor",
     mood: text({
@@ -384,7 +404,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "گہرا، گرمجوش، اداس، مٹی سے جڑا اور ذاتی",
       "ar": "تأملي، دافئ، حزين قليلاً، حميمي وعميق",
       sv: "Eftertänksam, varm, melankolisk, jordig och intim",
-      el: "Στοχαστική, ζεστή, μελαγχολική, γήινη και οικεία"
+      el: "Στοχαστική, ζεστή, μελαγχολική, γήινη και οικεία",
+      fi: "Mietteliäs, lämmin, kaihoisa, maanläheinen ja läheinen"
     }),
     physics: text({
       "de": "Mit 6:5 ist das Verhältnis noch sehr glatt (Konsonanz), liegt aber tiefer als die große Terz – das Grundrezept für jeden Moll-Akkord.",
@@ -401,7 +422,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "6:5 کی نسبت اب بھی نہایت ہموار (Consonant) ہے، مگر میجر تھرڈ سے نیچے رہتی ہے — یہی ہر مائنر کورڈ کی جذباتی جان ہے۔",
       "ar": "عند النسبة 6:5 يظل التوافق سلساً جداً (مؤتلفاً)، لكنه أخفض من الثالثة الكبيرة — وهو القلب العاطفي لكل تآلف صغير.",
       sv: "Med 6:5 är förhållandet fortfarande mycket enkelt (konsonant), men tonen ligger lägre än i den stora tersen. Det är den känslomässiga kärnan i varje mollackord.",
-      el: "Στο 6:5 η αναλογία είναι ακόμη πολύ ομαλή (σύμφωνη), αλλά πιο μικρή από τη μεγάλη τρίτη. Είναι ο συναισθηματικός πυρήνας κάθε ελάσσονας συγχορδίας."
+      el: "Στο 6:5 η αναλογία είναι ακόμη πολύ ομαλή (σύμφωνη), αλλά πιο μικρή από τη μεγάλη τρίτη. Είναι ο συναισθηματικός πυρήνας κάθε ελάσσονας συγχορδίας.",
+      fi: "Suhde 6:5 on yhä hyvin sulava (konsonoiva), mutta pienempi kuin suuri terssi – jokaisen mollisoinnun tunteen ydin."
     }),
     songsAsc: text({
       "de": "„Seven Nation Army“ (The White Stripes – erster Sprung im Bass-Riff), „Greensleeves“, „Smoke on the Water“ (erster Schritt)",
@@ -418,7 +440,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Seven Nation Army» (رف کی پہلی چھلانگ)، «Greensleeves»، «Smoke on the Water»",
       "ar": "«Seven Nation Army» (The White Stripes – أول قفزة في الريف)، «Greensleeves»، «Smoke on the Water» (أول خطوة)",
       sv: "”Seven Nation Army” (The White Stripes – riffets första språng), ”Greensleeves”, ”Smoke on the Water” (första steget)",
-      el: "«Seven Nation Army» (The White Stripes, πρώτο πήδημα του ριφ), «Greensleeves», «Smoke on the Water» (πρώτο βήμα)"
+      el: "«Seven Nation Army» (The White Stripes, πρώτο πήδημα του ριφ), «Greensleeves», «Smoke on the Water» (πρώτο βήμα)",
+      fi: "”Seven Nation Army” (The White Stripes – riffin ensimmäinen hyppy), ”Greensleeves”, ”Smoke on the Water” (ensimmäinen askel)"
     }),
     songsDesc: text({
       "de": "„Kuckucksruf“ im Wald (und „Kuckuck, Kuckuck, ruft’s aus dem Wald“), „Hey Jude“ (The Beatles – „Hey Jude“)",
@@ -435,7 +458,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Hey Jude» (پہلے دو لفظ)، جنگل میں کوئل کی کوکو، «This Old Man»",
       "ar": "«Hey Jude» (The Beatles – «Hey Jude»)، نداء طائر الوقواق الكلاسيكي، «This Old Man»",
       sv: "”Hey Jude” (The Beatles – ”Hey Jude”), gökens klassiska rop i skogen, ”This Old Man”",
-      el: "«Hey Jude» (The Beatles, «Hey Jude»), το κλασικό κάλεσμα του κούκου στο δάσος, «This Old Man»"
+      el: "«Hey Jude» (The Beatles, «Hey Jude»), το κλασικό κάλεσμα του κούκου στο δάσος, «This Old Man»",
+      fi: "Käen kukunta metsässä, ”Hey Jude” (The Beatles – ”Hey Jude”)"
     })
   },
   {
@@ -456,7 +480,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر تھرڈ (شدھ گا)",
       "ar": "ثالثة كبيرة",
       sv: "Stor ters",
-      el: "Μεγάλη τρίτη"
+      el: "Μεγάλη τρίτη",
+      fi: "Suuri terssi"
     }),
     semitones: 4,
     ratio: "5 : 4",
@@ -475,7 +500,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "5 : 4 کا مطلب ہے جڑ کے 4 چکروں میں اوپر والے سُر کے ٹھیک 5 چکر آتے ہیں۔ چھوٹے صحیح اعداد ہونے کے باعث دونوں سُر مل کر روشن میجر خوشبو بناتے ہیں۔",
       "ar": "النسبة 5 : 4 تعني أن 5 دورات من النغمة الأعلى تتناسب بوضوح مع 4 دورات من النغمة الأساسية. ولأن 5 و 4 عددان صحيحان صغيران، تندمج النغمتان في صوت كبير مشرق ومضيء.",
       sv: "5 : 4 betyder att 5 svängningar i den övre tonen ryms i 4 i grundtonen. Eftersom 5 och 4 är små heltal smälter tonerna ihop till en ljus, strålande durklang.",
-      el: "5 : 4 σημαίνει ότι 5 κύκλοι της ψηλής νότας χωρούν ακριβώς σε 4 της θεμελίου. Επειδή το 5 και το 4 είναι μικροί ακέραιοι, οι δύο νότες δένουν σε έναν φωτεινό, λαμπερό ήχο μείζονας."
+      el: "5 : 4 σημαίνει ότι 5 κύκλοι της ψηλής νότας χωρούν ακριβώς σε 4 της θεμελίου. Επειδή το 5 και το 4 είναι μικροί ακέραιοι, οι δύο νότες δένουν σε έναν φωτεινό, λαμπερό ήχο μείζονας.",
+      fi: "5 : 4 tarkoittaa, että ylemmän sävelen 5 värähdystä mahtuu tarkalleen perussävelen 4 värähdykseen. Koska 5 ja 4 ovat pieniä kokonaislukuja, sävelet sulautuvat kirkkaaksi, säteileväksi duurisoinniksi."
     }),
     category: "major",
     mood: text({
@@ -493,7 +519,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "روشن، دوستانہ، پُراعتماد، خوشگوار (میجر ٹرائڈ کا دل)",
       "ar": "مشرق، ودود، دافئ، واثق (قلب كل تآلف ثلاثي كبير)",
       sv: "Ljus, vänlig, varm, självsäker (hjärtat i varje durtreklang)",
-      el: "Φωτεινή, φιλική, ζεστή, σίγουρη (η καρδιά κάθε μείζονας τρίφωνης)"
+      el: "Φωτεινή, φιλική, ζεστή, σίγουρη (η καρδιά κάθε μείζονας τρίφωνης)",
+      fi: "Kirkas, ystävällinen, lämmin, itsevarma (jokaisen duurikolmisoinnun sydän)"
     }),
     physics: text({
       "de": "Das Verhältnis 5:4 taucht bereits als 5. Ton ganz von selbst in der natürlichen Obertonreihe jedes gesungenen oder gezupften Tons auf.",
@@ -510,7 +537,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "5:4 کی نسبت قدرتی اوورٹون سلسلے میں بالکل نچلے حصے (5ویں جزو) پر خود بخود پیدا ہوتی ہے۔",
       "ar": "تظهر النسبة 5:4 طبيعياً في أسفل سلسلة النغمات التوافقية العلوية (التوافقية الخامسة) في كل نغمة مُغنّاة أو منقورة.",
       sv: "Förhållandet 5:4 finns redan långt ner i övertonsserien (femte deltonen) i varje sjungen eller knäppt ton.",
-      el: "Η αναλογία 5:4 εμφανίζεται φυσικά πολύ χαμηλά στη σειρά των αρμονικών (5ος αρμονικός), σε κάθε νότα που τραγουδιέται ή τσιμπιέται."
+      el: "Η αναλογία 5:4 εμφανίζεται φυσικά πολύ χαμηλά στη σειρά των αρμονικών (5ος αρμονικός), σε κάθε νότα που τραγουδιέται ή τσιμπιέται.",
+      fi: "Suhde 5:4 esiintyy luonnostaan yläsävelsarjan alkupäässä (5. osasävel) jokaisessa lauletussa tai näpätyssä sävelessä."
     }),
     songsAsc: text({
       "de": "„Oh When the Saints“, „Morning Has Broken“ (Cat Stevens), „Kumbaya“",
@@ -527,7 +555,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«When the Saints Go Marching In»، «Morning Has Broken» (کیٹ اسٹیونز)، «Kumbaya»",
       "ar": "«When the Saints Go Marching In»، «Morning Has Broken» (Cat Stevens)، «Kumbaya»",
       sv: "”When the Saints Go Marching In”, ”Morning Has Broken” (Cat Stevens), ”Kumbaya”",
-      el: "«When the Saints Go Marching In», «Morning Has Broken» (Cat Stevens), «Kumbaya»"
+      el: "«When the Saints Go Marching In», «Morning Has Broken» (Cat Stevens), «Kumbaya»",
+      fi: "”When the Saints Go Marching In”, ”Morning Has Broken” (Cat Stevens), ”Kumbaya”"
     }),
     songsDesc: text({
       "de": "„Summertime“ (Gershwin), „Swing Low, Sweet Chariot“, Schicksalssinfonie (Beethoven – 5. Sinfonie)",
@@ -544,7 +573,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Summertime» (گرشون)، بیتھووین کی پانچویں سمفنی کا مشہور آغاز",
       "ar": "«Summertime» (Gershwin)، «Swing Low, Sweet Chariot»، افتتاحية السيمفونية الخامسة لبيتهوفن",
       sv: "”Summertime” (Gershwin), ”Swing Low, Sweet Chariot”, början av Beethovens femte symfoni",
-      el: "«Summertime» (Gershwin), «Swing Low, Sweet Chariot», αρχή της 5ης Συμφωνίας του Μπετόβεν"
+      el: "«Summertime» (Gershwin), «Swing Low, Sweet Chariot», αρχή της 5ης Συμφωνίας του Μπετόβεν",
+      fi: "”Summertime” (Gershwin), ”Swing Low, Sweet Chariot”, Beethovenin 5. sinfonian alku"
     })
   },
   {
@@ -565,7 +595,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "پرفیکٹ فورتھ (شدھ ما)",
       "ar": "رابعة تامة",
       sv: "Ren kvart",
-      el: "Καθαρή τετάρτη"
+      el: "Καθαρή τετάρτη",
+      fi: "Puhdas kvartti"
     }),
     semitones: 5,
     ratio: "4 : 3",
@@ -584,7 +615,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "4 : 3 کا مطلب ہے نیچے والے نوٹ کے 3 چکروں پر اوپر والا 4 چکر لگاتا ہے۔ ہر تیسری موج کی چوٹی پر دونوں دوبارہ ایک ساتھ جڑ جاتے ہیں!",
       "ar": "النسبة 4 : 3 تعني أنه بينما تهتز النغمة الأدنى 3 مرات، تهتز النغمة الأعلى 4 مرات. عند كل ثالث قمة موجية، تتطابق النغمتان مجدداً بدقة!",
       sv: "4 : 3 betyder att den övre tonen svänger 4 gånger medan den undre svänger 3. Efter var tredje svängning möts tonerna igen!",
-      el: "4 : 3 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 3 φορές, η ψηλή πάλλεται 4. Κάθε 3 κύματα οι δύο νότες κλειδώνουν ξανά μαζί!"
+      el: "4 : 3 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 3 φορές, η ψηλή πάλλεται 4. Κάθε 3 κύματα οι δύο νότες κλειδώνουν ξανά μαζί!",
+      fi: "4 : 3 tarkoittaa, että kun matalampi sävel värähtelee 3 kertaa, korkeampi värähtelee 4 kertaa. Joka kolmannella aallonhuipulla sävelet lukittuvat taas yhteen!"
     }),
     category: "pure",
     mood: text({
@@ -602,7 +634,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "بلند آواز پکار، پروقار، کشادہ اور کھلا",
       "ar": "ندائي، احتفالي، يشبه الأبواق، واسع ومنفتح",
       sv: "Ropande, högtidlig, fanfarlik, vidöppen",
-      el: "Σαν κάλεσμα, πανηγυρική, σαν φανφάρα, πλατιά"
+      el: "Σαν κάλεσμα, πανηγυρική, σαν φανφάρα, πλατιά",
+      fi: "Kutsuva, juhlava, fanfaarimainen, avoin"
     }),
     physics: text({
       "de": "Als Umkehrung der Quinte in die Oktave hat die Quarte das sehr glatte Verhältnis 4:3. Allein gespielt wirkt sie extrem stabil, über einem Bass kann sie aber nach Auflösung in die Terz verlangen.",
@@ -619,7 +652,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "آکٹیو کے اندر پرفیکٹ ففتھ کا عکس ہونے کے باعث فورتھ 4:3 کی صاف نسبت رکھتا ہے۔ اکیلا مضبوط لگتا ہے مگر باس کے اوپر اکثر ایک قدم نیچے تھرڈ پر اترنا چاہتا ہے۔",
       "ar": "باعتبارها انقلاباً للخامسة التامة داخل الأوكتاف، تحتفظ الرابعة بنسبة 4:3 النقية. تبدو صلبة بمفردها، لكنها فوق نغمة باس غالباً ما تميل للاستقرار خطوةً إلى الثالثة.",
       sv: "Som kvintens omvändning inom oktaven har kvarten det enkla förhållandet 4:3. Ensam låter den stensäker, men över en baston vill den ofta gå ett steg ner till tersen.",
-      el: "Ως αναστροφή της καθαρής πέμπτης μέσα στην οκτάβα, η τετάρτη έχει την καθαρή αναλογία 4:3. Μόνη της ακούγεται σταθερή σαν βράχος, αλλά πάνω από ένα μπάσο θέλει συχνά να κατέβει ένα βήμα, στην τρίτη."
+      el: "Ως αναστροφή της καθαρής πέμπτης μέσα στην οκτάβα, η τετάρτη έχει την καθαρή αναλογία 4:3. Μόνη της ακούγεται σταθερή σαν βράχος, αλλά πάνω από ένα μπάσο θέλει συχνά να κατέβει ένα βήμα, στην τρίτη.",
+      fi: "Puhtaan kvintin käännöksenä oktaavin sisällä kvartilla on selkeä suhde 4:3. Yksinään se kuulostaa kivenlujalta, mutta basson yläpuolella se haluaa usein laskeutua askeleen terssille."
     }),
     songsAsc: text({
       "de": "„Here Comes the Bride“ (Hochzeitsmarsch), „Harry Potter“ (Hedwig’s Theme – erster Sprung), „Amazing Grace“",
@@ -636,7 +670,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Here Comes the Bride» (شادی کا مارچ)، «Harry Potter» (پہلی چھلانگ)، «Amazing Grace»",
       "ar": "«Here Comes the Bride» (مارش الزفاف)، «Harry Potter» (أول قفزة في لحن هيدويغ)، «Amazing Grace»",
       sv: "”Bröllopsmarschen” (Wagner – ”Here Comes the Bride”), ”Harry Potter” (första språnget i Hedwigs tema), ”Amazing Grace”",
-      el: "«Here Comes the Bride» (γαμήλιο εμβατήριο), «Harry Potter» (πρώτο πήδημα του Hedwig’s Theme), «Amazing Grace»"
+      el: "«Here Comes the Bride» (γαμήλιο εμβατήριο), «Harry Potter» (πρώτο πήδημα του Hedwig’s Theme), «Amazing Grace»",
+      fi: "”Here Comes the Bride” (Wagnerin häämarssi), ”Harry Potter” (Hedwigin teeman ensimmäinen hyppy), ”Amazing Grace”"
     }),
     songsDesc: text({
       "de": "„Eine kleine Nachtmusik“ (Mozart – erstes Intervall), „Oh Come, All Ye Faithful“",
@@ -653,7 +688,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "موزارٹ کی «Eine kleine Nachtmusik» (پہلا انٹرول)، «O Come, All Ye Faithful»",
       "ar": "«Eine kleine Nachtmusik» (موتسارت – المسافة الأولى)، «O Come, All Ye Faithful»",
       sv: "”Eine kleine Nachtmusik” (Mozart – första intervallet), ”O Come, All Ye Faithful”",
-      el: "«Μια μικρή νυχτερινή μουσική» (Μότσαρτ, πρώτο διάστημα), «O Come, All Ye Faithful»"
+      el: "«Μια μικρή νυχτερινή μουσική» (Μότσαρτ, πρώτο διάστημα), «O Come, All Ye Faithful»",
+      fi: "”Eine kleine Nachtmusik” (Mozart – ensimmäinen intervalli), ”O Come, All Ye Faithful”"
     })
   },
   {
@@ -674,7 +710,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ٹرائی ٹون (تیور ما / فلیٹ 5th)",
       "ar": "ترايتون (رابعة زائدة / خامسة ناقصة)",
       sv: "Tritonus (överst. kvart / förm. kvint)",
-      el: "Τρίτονο (αυξημένη τετάρτη / ελαττωμένη πέμπτη)"
+      el: "Τρίτονο (αυξημένη τετάρτη / ελαττωμένη πέμπτη)",
+      fi: "Tritonus (ylin. kvartti / väh. kvintti)"
     }),
     semitones: 6,
     ratio: text({
@@ -692,7 +729,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "تقریباً 45 : 32",
       "ar": "تقريباً 45 : 32",
       sv: "ca 45 : 32",
-      el: "περίπου 45 : 32"
+      el: "περίπου 45 : 32",
+      fi: "noin 45 : 32"
     }),
     ratioExplain: text({
       "de": "45 : 32 bedeutet: Die beiden Wellen finden fast keinen gemeinsamen Rhythmus – erst nach 32 bzw. 45 Schwingungen treffen sie wieder aufeinander. Unser Ohr hört dieses ständige Gegeneinanderlaufen als knisternde Spannung!",
@@ -709,7 +747,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "45 : 32 کا مطلب ہے دونوں موجیں مشترکہ نقطے کے لیے ترستی ہیں — وہ 32 اور 45 چکروں کے بعد جا کر ملتی ہیں۔ کان اس کراس کرنٹ کو بجلی جیسا تناؤ محسوس کرتا ہے!",
       "ar": "النسبة 45 : 32 تعني أن الموجتين تجدان صعوبة في إيجاد أرضية مشتركة — لا تعودان للتزامن إلا بعد 32 و 45 دورة. وتسمع أذننا هذا التقاطع المستمر كتوتر متأجج!",
       sv: "45 : 32 betyder att vågorna nästan inte hittar någon gemensam nämnare. De möts först efter 32 och 45 svängningar. Örat hör den ständiga korsströmmen som knastrande spänning!",
-      el: "45 : 32 σημαίνει ότι τα δύο κύματα δύσκολα βρίσκουν κοινό σημείο. Συναντιούνται ξανά μόνο μετά από 32 και 45 κύκλους. Το αυτί ακούει αυτή τη συνεχή τριβή ως ηλεκτρισμένη ένταση!"
+      el: "45 : 32 σημαίνει ότι τα δύο κύματα δύσκολα βρίσκουν κοινό σημείο. Συναντιούνται ξανά μόνο μετά από 32 και 45 κύκλους. Το αυτί ακούει αυτή τη συνεχή τριβή ως ηλεκτρισμένη ένταση!",
+      fi: "45 : 32 tarkoittaa, että aaltojen on vaikea löytää yhteistä säveltä – ne osuvat yhteen vasta 32 ja 45 värähdyksen jälkeen. Korvamme kuulee tämän jatkuvan ristiaallokon rätisevänä jännitteenä!"
     }),
     category: "tension",
     mood: text({
@@ -727,7 +766,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "معلق، پُراسرار، برقی، نامکمل",
       "ar": "عائم، غامض، مكهرب، غير محلول",
       sv: "Svävande, mystisk, elektrisk, oupplöst",
-      el: "Αιωρούμενο, μυστηριώδες, ηλεκτρισμένο, άλυτο"
+      el: "Αιωρούμενο, μυστηριώδες, ηλεκτρισμένο, άλυτο",
+      fi: "Leijuva, salaperäinen, sähköistävä, purkautumaton"
     }),
     physics: text({
       "de": "Teilt die Oktave exakt in der Mitte (6 Halbtöne). Da die Wellen kein einfaches gemeinsames Vielfaches haben, entsteht eine markante Reibung, die im Dominantseptakkord (V7) als Motor der Musik dient.",
@@ -744,7 +784,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "آکٹیو کو عین آدھا (6 سیمی ٹونز) تقسیم کرتا ہے۔ سادہ نسبت نہ ہونے کی وجہ سے ڈومیننٹ سیونتھ (V7) کورڈز کا اصل انجن یہی ہے۔",
       "ar": "يقسم الأوكتاف إلى نصفين تماماً (6 أنصاف نغمات). ولأن الموجتين تفتقران إلى مضاعف مشترك بسيط، ينشأ احتكاك هارموني لا تخطئه الأذن — وهو المحرك داخل تآلفات الدومينانت السباعية (V7).",
       sv: "Delar oktaven exakt på mitten (6 halvtoner). Eftersom vågorna saknar en enkel gemensam nämnare uppstår en omisskännlig harmonisk friktion. Den är motorn i dominantseptimackordet (V7).",
-      el: "Χωρίζει την οκτάβα ακριβώς στη μέση (6 ημιτόνια). Επειδή τα κύματα δεν έχουν απλό κοινό πολλαπλάσιο, γεννιέται αλάνθαστη αρμονική τριβή. Είναι ο κινητήρας μέσα στις συγχορδίες της δεσπόζουσας με εβδόμη (V7)."
+      el: "Χωρίζει την οκτάβα ακριβώς στη μέση (6 ημιτόνια). Επειδή τα κύματα δεν έχουν απλό κοινό πολλαπλάσιο, γεννιέται αλάνθαστη αρμονική τριβή. Είναι ο κινητήρας μέσα στις συγχορδίες της δεσπόζουσας με εβδόμη (V7).",
+      fi: "Jakaa oktaavin täsmälleen kahtia (6 puolisävelaskelta). Koska aaltomuodoilla ei ole yksinkertaista yhteistä jaksoa, syntyy selvä harmoninen kitka – se on dominanttiseptimisoinnun (V7) moottori."
     }),
     songsAsc: text({
       "de": "„Die Simpsons“ (Titelmelodie: „The Simp-sons“), „Maria“ (West Side Story)",
@@ -761,7 +802,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«The Simpsons» کا تھیم («The Simp-sons»)، ویسٹ سائیڈ اسٹوری کا «Maria»",
       "ar": "لحن «The Simpsons» («The Simp-sons»)، «Maria» (West Side Story)",
       sv: "Temat till ”Simpsons” (”The Simp-sons”), ”Maria” (West Side Story)",
-      el: "Θέμα των «The Simpsons» («The Simp-sons»), «Maria» (West Side Story)"
+      el: "Θέμα των «The Simpsons» («The Simp-sons»), «Maria» (West Side Story)",
+      fi: "”Simpsonit”-teema (”The Simp-sons”), ”Maria” (West Side Story)"
     }),
     songsDesc: text({
       "de": "„Black Sabbath“ (Intro-Riff), „YYZ“ (Rush)",
@@ -778,7 +820,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Black Sabbath» کا تعارفی رف، Rush کا «YYZ»",
       "ar": "«Black Sabbath» (الريف الافتتاحي)، «YYZ» (Rush)",
       sv: "”Black Sabbath” (inledningsriffet), ”YYZ” (Rush)",
-      el: "«Black Sabbath» (πρώτο ριφ), «YYZ» (Rush)"
+      el: "«Black Sabbath» (πρώτο ριφ), «YYZ» (Rush)",
+      fi: "”Black Sabbath” (avausriffi), ”YYZ” (Rush)"
     })
   },
   {
@@ -799,7 +842,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "پرفیکٹ ففتھ (پا)",
       "ar": "خامسة تامة",
       sv: "Ren kvint",
-      el: "Καθαρή πέμπτη"
+      el: "Καθαρή πέμπτη",
+      fi: "Puhdas kvintti"
     }),
     semitones: 7,
     ratio: "3 : 2",
@@ -818,7 +862,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "3 : 2 کا مطلب ہے اوپر والا سُر جڑ سے ٹھیک ڈیڑھ گنا (1.5×) تیز تھرتھراتا ہے۔ دو لمبی نچلی موجوں میں تین اوپر والی موجیں بغیر کسی لرزش کے سما جاتی ہیں!",
       "ar": "النسبة 3 : 2 تعني أن النغمة الأعلى تهتز أسرع مرة ونصف بالضبط (1.5×) من النغمة الأساسية. موجتان طويلتان في الأسفل تحتضنان ثلاث موجات في الأعلى بلا أي اهتزاز — استقرار نقي!",
       sv: "3 : 2 betyder att den övre tonen svänger exakt en och en halv gång så snabbt som grundtonen. På två långa vågor går tre korta, helt utan svävning. Ren stabilitet!",
-      el: "3 : 2 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς μιάμιση φορά (1,5×) πιο γρήγορα από τη θεμέλιο. Σε δύο μακριά κύματα κάτω χωρούν τρία επάνω χωρίς κανένα τρέμουλο. Καθαρή σταθερότητα!"
+      el: "3 : 2 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς μιάμιση φορά (1,5×) πιο γρήγορα από τη θεμέλιο. Σε δύο μακριά κύματα κάτω χωρούν τρία επάνω χωρίς κανένα τρέμουλο. Καθαρή σταθερότητα!",
+      fi: "3 : 2 tarkoittaa, että ylempi sävel värähtelee täsmälleen puolitoista kertaa (1,5×) niin nopeasti kuin perussävel. Kahteen pitkään aaltoon mahtuu kolme lyhyempää ilman huojuntaa – puhdasta vakautta!"
     }),
     category: "pure",
     mood: text({
@@ -836,7 +881,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "بہادرانہ، طاقتور، مضبوط، شیشے کی طرح صاف (پاور کورڈز کی ریڑھ)",
       "ar": "بطولي، قوي، راسخ، شديد الصفاء (العمود الفقري لتآلفات الباور)",
       sv: "Heroisk, kraftfull, jordad, kristallklar (powerchordens ryggrad)",
-      el: "Ηρωική, δυνατή, γειωμένη, κρυστάλλινη (η ραχοκοκαλιά των power chords)"
+      el: "Ηρωική, δυνατή, γειωμένη, κρυστάλλινη (η ραχοκοκαλιά των power chords)",
+      fi: "Sankarillinen, voimakas, tukeva, kristallinkirkas (voimasointujen selkäranka)"
     }),
     physics: text({
       "de": "Nach der Oktave das einfachste Zahlenverhältnis überhaupt (3:2). Der obere Ton schwingt genau 1,5-mal so schnell wie der Grundton – deshalb klingen selbst verzerrte E-Gitarren mit Quinten (Powerchords) sauber.",
@@ -853,7 +899,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "آکٹیو کے بعد موسیقی کی سادہ ترین نسبت 3:2 ہے۔ یہی وجہ ہے کہ ڈسٹارشن والے راک گٹار پر بھی ففتھ کورڈز بالکل صاف گونجتے ہیں۔",
       "ar": "بعد الأوكتاف، تُعد 3:2 أبسط نسبة تردد في الموسيقى. وهذا الصفاء الفائق هو السبب في أن الجيتار الكهربائي المشوَّه بشدة يظل متماسكاً عند عزف الخامسات (Power Chords).",
       sv: "Efter oktaven är 3:2 musikens enklaste frekvensförhållande. Tack vare den klarheten låter kvinter (powerchords) tajta även på kraftigt distade elgitarrer.",
-      el: "Μετά την οκτάβα, το 3:2 είναι η πιο απλή αναλογία συχνοτήτων στη μουσική. Γι’ αυτό ακόμη και πολύ παραμορφωμένες ηλεκτρικές κιθάρες που παίζουν πέμπτες (power chords) ακούγονται σφιχτά."
+      el: "Μετά την οκτάβα, το 3:2 είναι η πιο απλή αναλογία συχνοτήτων στη μουσική. Γι’ αυτό ακόμη και πολύ παραμορφωμένες ηλεκτρικές κιθάρες που παίζουν πέμπτες (power chords) ακούγονται σφιχτά.",
+      fi: "Oktaavin jälkeen 3:2 on musiikin yksinkertaisin taajuussuhde. Tämän selkeyden ansiosta jopa voimakkaasti säröytynyt sähkökitara kuulostaa kvinteissä (voimasoinnuissa) tiukalta."
     }),
     songsAsc: text({
       "de": "„Star Wars“ (Main Theme), „Twinkle, Twinkle, Little Star“ (Morgen kommt der Weihnachtsmann), „Also sprach Zarathustra“",
@@ -870,7 +917,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Star Wars» (مرکزی تھیم)، «Twinkle, Twinkle, Little Star»، 2001 خلائی تھیم",
       "ar": "«Star Wars» (اللحن الرئيسي)، «Twinkle, Twinkle, Little Star»، «Also sprach Zarathustra» (2001)",
       sv: "”Star Wars” (huvudtemat), ”Blinka lilla stjärna”, ”Also sprach Zarathustra” (2001)",
-      el: "«Star Wars» (κύριο θέμα), «Twinkle, Twinkle, Little Star» («Φεγγαράκι μου λαμπρό»), «Τάδε έφη Ζαρατούστρα» (2001)"
+      el: "«Star Wars» (κύριο θέμα), «Twinkle, Twinkle, Little Star» («Φεγγαράκι μου λαμπρό»), «Τάδε έφη Ζαρατούστρα» (2001)",
+      fi: "”Tähtien sota” (pääteema), ”Tuiki, tuiki, tähtönen”, ”Also sprach Zarathustra” (2001)"
     }),
     songsDesc: text({
       "de": "„Familie Feuerstein“ (Flintstones), „Game of Thrones“ (Titelmelodie – erster Sprung abwärts)",
@@ -887,7 +935,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«The Flintstones» کا تھیم، «Game of Thrones» کا پہلا اترتا قدم",
       "ar": "لحن «The Flintstones»، «Game of Thrones» (اللحن الرئيسي – أول قفزة هابطة)",
       sv: "Temat till ”The Flintstones”, ”Game of Thrones” (huvudtemat – första språnget nedåt)",
-      el: "Θέμα των «The Flintstones», «Game of Thrones» (τίτλοι αρχής, πρώτο πήδημα προς τα κάτω)"
+      el: "Θέμα των «The Flintstones», «Game of Thrones» (τίτλοι αρχής, πρώτο πήδημα προς τα κάτω)",
+      fi: "”Kiviset ja Soraset” (tunnari), ”Game of Thrones” (tunnusmelodia – ensimmäinen hyppy alaspäin)"
     })
   },
   {
@@ -908,7 +957,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر سکستھ (کومل دھا)",
       "ar": "سادسة صغيرة",
       sv: "Liten sext",
-      el: "Μικρή έκτη"
+      el: "Μικρή έκτη",
+      fi: "Pieni seksti"
     }),
     semitones: 8,
     ratio: "8 : 5",
@@ -927,7 +977,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "8 : 5 کا مطلب ہے جڑ کے 5 چکر اوپر والے سُر کے 8 چکروں کے برابر ہیں۔ یہ کشادہ، لہر دار اور ہلکی سی آرزو سے بھرا محسوس ہوتا ہے۔",
       "ar": "النسبة 8 : 5 تعني أن 5 دورات من النغمة الأساسية تقابل 8 دورات من النغمة الأعلى. يمنح هذا التشكيل إحساساً رحباً جارفاً مشوباً بحنين رقيق.",
       sv: "8 : 5 betyder att 5 svängningar i grundtonen motsvarar 8 i den övre tonen. Klangen känns vid och svepande med en stråk av längtan.",
-      el: "8 : 5 σημαίνει ότι 5 κύκλοι της θεμελίου ταιριάζουν με 8 της ψηλής νότας. Ακούγεται πλατιά, γεμάτη κίνηση και με μια απαλή λαχτάρα."
+      el: "8 : 5 σημαίνει ότι 5 κύκλοι της θεμελίου ταιριάζουν με 8 της ψηλής νότας. Ακούγεται πλατιά, γεμάτη κίνηση και με μια απαλή λαχτάρα.",
+      fi: "8 : 5 tarkoittaa, että perussävelen 5 värähdystä vastaa ylemmän sävelen 8 värähdystä. Muoto tuntuu avaralta, kaartuvalta ja hieman kaihoisalta."
     }),
     category: "minor",
     mood: text({
@@ -945,7 +996,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "تڑپ بھرا، ڈرامائی، میٹھا اور اداس، فلمی رومانوی",
       "ar": "مشتاق، درامي، حلو ومُر، سينمائي رومانسي",
       sv: "Längtansfull, dramatisk, bitterljuv, filmiskt romantisk",
-      el: "Γεμάτη λαχτάρα, δραματική, γλυκόπικρη, κινηματογραφικά ρομαντική"
+      el: "Γεμάτη λαχτάρα, δραματική, γλυκόπικρη, κινηματογραφικά ρομαντική",
+      fi: "Kaipaava, dramaattinen, haikea, elokuvallisen romanttinen"
     }),
     physics: text({
       "de": "Die Umkehrung der großen Terz (8:5). Sie verbindet weiten melodischen Raum mit einer weichen Moll-Färbung.",
@@ -962,7 +1014,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر تھرڈ کا الٹاؤ (8:5)۔ یہ وسیع دھنی پھیلاؤ کو نرم مائنر رنگت کے ساتھ جوڑتا ہے۔",
       "ar": "هي انقلاب الثالثة الكبيرة (8:5). تجمع بين اتساع المدى اللحني ولون التآلف الصغير الناعم.",
       sv: "Den stora tersens omvändning (8:5). Förenar stort melodiskt omfång med mjuk mollfärg.",
-      el: "Η αναστροφή της μεγάλης τρίτης (8:5). Συνδυάζει μεγάλο μελωδικό άνοιγμα με απαλό χρώμα ελάσσονας."
+      el: "Η αναστροφή της μεγάλης τρίτης (8:5). Συνδυάζει μεγάλο μελωδικό άνοιγμα με απαλό χρώμα ελάσσονας.",
+      fi: "Suuren terssin käännös (8:5). Siinä yhdistyvät melodian laaja kaari ja pehmeä molliväri."
     }),
     songsAsc: text({
       "de": "„The Entertainer“ (Scott Joplin – nach dem Auftakt), „In My Life“ (The Beatles – Gitarren-Intro), „We Are Young“ (Fun.)",
@@ -979,7 +1032,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«The Entertainer» (اسکاٹ جوپلن)، دی بیٹلز کا «In My Life» گٹار تعارف، «We Are Young»",
       "ar": "«The Entertainer» (سكوت جوبلين – بعد النغمة التمهيدية)، «In My Life» (The Beatles – مقدمة الجيتار)، «We Are Young» (Fun.)",
       sv: "”The Entertainer” (Scott Joplin – efter upptakten), ”In My Life” (The Beatles – gitarrintrot), ”We Are Young” (Fun.)",
-      el: "«The Entertainer» (Scott Joplin, μετά την άρση), «In My Life» (The Beatles, εισαγωγή στην κιθάρα), «We Are Young» (Fun.)"
+      el: "«The Entertainer» (Scott Joplin, μετά την άρση), «In My Life» (The Beatles, εισαγωγή στην κιθάρα), «We Are Young» (Fun.)",
+      fi: "”The Entertainer” (Scott Joplin – kohotahdin jälkeen), ”In My Life” (The Beatles – kitaraintro), ”We Are Young” (Fun.)"
     }),
     songsDesc: text({
       "de": "„Love Story“ (Filmmelodie: Where Do I Begin)",
@@ -996,7 +1050,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Love Story» کا مرکزی تھیم (Where Do I Begin)",
       "ar": "لحن «Love Story» (Where Do I Begin)",
       sv: "Temat till ”Love Story” (Where Do I Begin)",
-      el: "Θέμα του «Love Story» (Where Do I Begin)"
+      el: "Θέμα του «Love Story» (Where Do I Begin)",
+      fi: "”Love Story” -teema (Where Do I Begin)"
     })
   },
   {
@@ -1017,7 +1072,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر سکستھ (شدھ دھا)",
       "ar": "سادسة كبيرة",
       sv: "Stor sext",
-      el: "Μεγάλη έκτη"
+      el: "Μεγάλη έκτη",
+      fi: "Suuri seksti"
     }),
     semitones: 9,
     ratio: "5 : 3",
@@ -1036,7 +1092,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "5 : 3 کا مطلب ہے جب جڑ 3 بار تھرتھراتی ہے تو اوپر والا سُر 5 بار تھرتھراتا ہے۔ چھوٹے اعداد اس وسیع چھلانگ کو گرمجوش اور گائیکی کے قابل بناتے ہیں۔",
       "ar": "النسبة 5 : 3 تعني أنه بينما تهتز النغمة الأساسية 3 مرات، تهتز النغمة الأعلى 5 مرات. الأعداد الصحيحة الصغيرة تمنح هذه القفزة الواسعة توهجاً غنائياً دافئاً بشكل خاص.",
       sv: "5 : 3 betyder att den övre tonen svänger 5 gånger medan grundtonen svänger 3. De små heltalen ger det stora språnget en särskilt varm, sånglig glöd.",
-      el: "5 : 3 σημαίνει ότι όσο η θεμέλιος πάλλεται 3 φορές, η ψηλή νότα πάλλεται 5. Οι μικροί ακέραιοι δίνουν σε αυτό το μεγάλο πήδημα μια ιδιαίτερα ζεστή, τραγουδιστή λάμψη."
+      el: "5 : 3 σημαίνει ότι όσο η θεμέλιος πάλλεται 3 φορές, η ψηλή νότα πάλλεται 5. Οι μικροί ακέραιοι δίνουν σε αυτό το μεγάλο πήδημα μια ιδιαίτερα ζεστή, τραγουδιστή λάμψη.",
+      fi: "5 : 3 tarkoittaa, että kun perussävel värähtelee 3 kertaa, ylempi sävel värähtelee 5 kertaa. Pienet kokonaisluvut antavat tälle suurelle hypylle erityisen lämpimän, laulavan hehkun."
     }),
     category: "major",
     mood: text({
@@ -1054,7 +1111,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ہشاش بشاش، دلکش، دیہاتی، خوش آمدید کہنے والا",
       "ar": "مرح، دافئ القلب، ريفي، مُرحِّب",
       sv: "Lyftande, hjärtlig, lantlig, inbjudande",
-      el: "Ανάλαφρη, εγκάρδια, ποιμενική, φιλόξενη"
+      el: "Ανάλαφρη, εγκάρδια, ποιμενική, φιλόξενη",
+      fi: "Keinuva, lämminhenkinen, maalaismaisen rauhallinen, kutsuva"
     }),
     physics: text({
       "de": "Das Verhältnis 5:3 ist eng mit der kleinen Terz verwandt und klingt sehr weich und gesanglich.",
@@ -1071,7 +1129,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر تھرڈ سے گہرا رشتہ رکھنے والی 5:3 کی نسبت نہایت ہموار اور گانے میں آسان ہے۔",
       "ar": "وثيقة الصلة بالثالثة الصغيرة (انقلابها)، وتبدو النسبة 5:3 سلسة وغنائية وسهلة الغناء طبيعياً.",
       sv: "Nära släkt med den lilla tersen (dess omvändning). Förhållandet 5:3 känns mjukt, lyriskt och naturligt att sjunga.",
-      el: "Στενή συγγενής της μικρής τρίτης (της αναστροφής της). Η αναλογία 5:3 ακούγεται ομαλή, λυρική και τραγουδιέται φυσικά."
+      el: "Στενή συγγενής της μικρής τρίτης (της αναστροφής της). Η αναλογία 5:3 ακούγεται ομαλή, λυρική και τραγουδιέται φυσικά.",
+      fi: "Läheistä sukua pienelle terssille (sen käännös): suhde 5:3 tuntuu sulavalta, lyyriseltä ja luonnolliselta laulaa."
     }),
     songsAsc: text({
       "de": "„My Bonnie Lies Over the Ocean“, „Hallelujah“ (Leonard Cohen – Auftakt im Refrain), „Dashing Through the Snow“ (Jingle Bells)",
@@ -1088,7 +1147,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«My Bonnie Lies Over the Ocean»، «Dashing Through the Snow» (Jingle Bells)",
       "ar": "«My Bonnie Lies Over the Ocean»، «Dashing Through the Snow» (Jingle Bells)، نغمة قناة NBC",
       sv: "”My Bonnie Lies Over the Ocean”, ”Dashing Through the Snow” (Jingle Bells), tv-bolaget NBC:s signal",
-      el: "«My Bonnie Lies Over the Ocean», «Dashing Through the Snow» (Jingle Bells), το σήμα του NBC"
+      el: "«My Bonnie Lies Over the Ocean», «Dashing Through the Snow» (Jingle Bells), το σήμα του NBC",
+      fi: "”My Bonnie Lies Over the Ocean”, ”Hallelujah” (Leonard Cohen – kertosäkeen kohotahti), ”Dashing Through the Snow” (Jingle Bells)"
     }),
     songsDesc: text({
       "de": "„Music of the Night“ (Phantom der Oper), „Man in the Mirror“ (Michael Jackson – „I’m gonna make a change“)",
@@ -1105,7 +1165,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Music of the Night» (Phantom)، مائیکل جیکسن کا «Man in the Mirror»",
       "ar": "«The Music of the Night» (شبح الأوبرا)، «Man in the Mirror» (مايكل جاكسون – «I’m gonna make a change»)",
       sv: "”The Music of the Night” (Fantomen på Operan), ”Man in the Mirror” (Michael Jackson – ”I’m gonna make a change”)",
-      el: "«The Music of the Night» (Phantom of the Opera), «Man in the Mirror» (Michael Jackson, «I’m gonna make a change»)"
+      el: "«The Music of the Night» (Phantom of the Opera), «Man in the Mirror» (Michael Jackson, «I’m gonna make a change»)",
+      fi: "”The Music of the Night” (Oopperan kummitus), ”Man in the Mirror” (Michael Jackson – ”I’m gonna make a change”)"
     })
   },
   {
@@ -1126,7 +1187,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر سیونتھ (کومل نی)",
       "ar": "سابعة صغيرة",
       sv: "Liten septima",
-      el: "Μικρή εβδόμη"
+      el: "Μικρή εβδόμη",
+      fi: "Pieni septimi"
     }),
     semitones: 10,
     ratio: "16 : 9",
@@ -1145,7 +1207,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "16 : 9 (یا قدرتی سلسلے میں 7 : 4) آکٹیو کی 2:1 رفتار سے ذرا پہلے رک جاتا ہے۔ یہی معمولی کمی بلوز، سول اور فنک کو ان کا پُرسکون جھول دیتی ہے۔",
       "ar": "النسبة 16 : 9 (أو 7 : 4 في السلسلة التوافقية الطبيعية) تتوقف قبل سرعة الأوكتاف 2:1 بقليل. هذا الفارق الطفيف يمنح البلوز والسول والفانك جاذبيتها المسترخية.",
       sv: "16 : 9 (i naturtonsserien även 7 : 4) betyder att den övre tonen nästan har oktavens dubbla hastighet (18:9 vore 2:1) men stannar strax under. Det ger det typiskt avslappnade draget i blues och soul.",
-      el: "Το 16 : 9 (ή 7 : 4 στη φυσική σειρά των αρμονικών) σταματά λίγο πριν από το 2:1 της οκτάβας. Αυτό το μικρό «σχεδόν» δίνει στο μπλουζ, στη soul και στη funk τη χαλαρή τους έλξη."
+      el: "Το 16 : 9 (ή 7 : 4 στη φυσική σειρά των αρμονικών) σταματά λίγο πριν από το 2:1 της οκτάβας. Αυτό το μικρό «σχεδόν» δίνει στο μπλουζ, στη soul και στη funk τη χαλαρή τους έλξη.",
+      fi: "16 : 9 (luonnonsävelsarjassa 7 : 4) jää juuri vajaaksi oktaavin 2:1-nopeudesta. Tämä pieni vajaus antaa bluesille, soulille ja funkille niiden rennon vedon."
     }),
     category: "tension",
     mood: text({
@@ -1163,7 +1226,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "بلوز جیسا، آرام دہ، روح پرور، نیچے کی طرف ہلکی کشش",
       "ar": "بلوزي، مسترخٍ، مفعم بالروح، مع ميل لطيف للهبوط",
       sv: "Bluesig, avslappnad, själfull, med ett mjukt drag nedåt",
-      el: "Μπλουζ, χαλαρή, με ψυχή και απαλή έλξη προς τα κάτω"
+      el: "Μπλουζ, χαλαρή, με ψυχή και απαλή έλξη προς τα κάτω",
+      fi: "Bluesmainen, rento, sielukas, vetää kevyesti alaspäin"
     }),
     physics: text({
       "de": "In der Naturtonreihe erscheint die Naturseptime sogar im Verhältnis 7:4. Sie nimmt der Musik die Strenge und gibt Blues, Funk und Jazz ihren entspannten Groove.",
@@ -1180,7 +1244,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "7ویں قدرتی اوورٹون (7:4) کے طور پر فطری طور پر ملتا ہے۔ سخت لگنے کے بجائے ڈومیننٹ سیونتھ گرووز میں جان ڈالتا ہے۔",
       "ar": "تظهر طبيعياً كالتوافقية السابعة (7:4). وبدلاً من أن تبدو قاسية، تُليّن الجمود الهارموني وتغذي إيقاعات تآلفات الدومينانت السباعية.",
       sv: "Finns naturligt som sjunde deltonen (7:4). Den låter inte hård utan mjukar upp harmoniken och driver grooves med dominantseptimackord.",
-      el: "Εμφανίζεται φυσικά ως 7ος αρμονικός (7:4). Δεν ακούγεται σκληρή, μαλακώνει την αρμονία και κινεί τα γκρουβ με συγχορδίες της δεσπόζουσας με εβδόμη."
+      el: "Εμφανίζεται φυσικά ως 7ος αρμονικός (7:4). Δεν ακούγεται σκληρή, μαλακώνει την αρμονία και κινεί τα γκρουβ με συγχορδίες της δεσπόζουσας με εβδόμη.",
+      fi: "Esiintyy luonnostaan 7. osasävelenä (7:4). Se ei kuulosta kovalta, vaan pehmentää harmonian jäykkyyttä ja kuljettaa dominanttiseptimin grooveja."
     }),
     songsAsc: text({
       "de": "„The Winner Takes It All“ (ABBA), „Somewhere“ (West Side Story – „There’s a place for us“), „Star Trek“ (Original-Thema)",
@@ -1197,7 +1262,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ABBA کا «The Winner Takes It All»، «Somewhere» (West Side Story)، پرانا «Star Trek» تھیم",
       "ar": "«The Winner Takes It All» (ABBA)، «Somewhere» (West Side Story – «There’s a place for us»)، لحن «Star Trek» الأصلي",
       sv: "”The Winner Takes It All” (ABBA), ”Somewhere” (West Side Story – ”There’s a place for us”), det ursprungliga ”Star Trek”-temat",
-      el: "«The Winner Takes It All» (ABBA), «Somewhere» (West Side Story, «There’s a place for us»), αρχικό θέμα του «Star Trek»"
+      el: "«The Winner Takes It All» (ABBA), «Somewhere» (West Side Story, «There’s a place for us»), αρχικό θέμα του «Star Trek»",
+      fi: "”The Winner Takes It All” (ABBA), ”Somewhere” (West Side Story – ”There’s a place for us”), alkuperäinen ”Star Trek” -teema"
     }),
     songsDesc: text({
       "de": "„Watermelon Man“ (Herbie Hancock)",
@@ -1214,7 +1280,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ہربی ہینکوک کا «Watermelon Man»",
       "ar": "«Watermelon Man» (هيربي هانكوك)",
       sv: "”Watermelon Man” (Herbie Hancock)",
-      el: "«Watermelon Man» (Herbie Hancock)"
+      el: "«Watermelon Man» (Herbie Hancock)",
+      fi: "”Watermelon Man” (Herbie Hancock)"
     })
   },
   {
@@ -1235,7 +1302,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر سیونتھ (شدھ نی)",
       "ar": "سابعة كبيرة",
       sv: "Stor septima",
-      el: "Μεγάλη εβδόμη"
+      el: "Μεγάλη εβδόμη",
+      fi: "Suuri septimi"
     }),
     semitones: 11,
     ratio: "15 : 8",
@@ -1254,7 +1322,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "15 : 8 عین 16 : 8 (2:1 آکٹیو) سے بس ایک باریک سیمی ٹون کم ہے! چونکہ دونوں سُر آکٹیو میں ملتے ملتے رہ جاتے ہیں، ان میں خواب ناک چمک پیدا ہوتی ہے۔",
       "ar": "النسبة 15 : 8 تقل بنصف نغمة ضئيل فقط عن 16 : 8 (الأوكتاف 2:1!). ولأن النغمتين تكادان تندمجان في تطابق الأوكتاف — دون أن تفعلا تماماً — تتلألآن بتوتر حاد ورقيق.",
       sv: "15 : 8 är bara en liten halvton från 16 : 8 (oktaven 2:1!). Eftersom tonerna nästan men inte riktigt når oktaven skimrar de av skarp spänning.",
-      el: "Από το 15 : 8 λείπει μόλις ένα μικρό ημιτόνιο ως το 16 : 8 (το 2:1 της οκτάβας!). Επειδή οι νότες σχεδόν, αλλά όχι εντελώς, γίνονται οκτάβα, λάμπουν με έντονη ένταση."
+      el: "Από το 15 : 8 λείπει μόλις ένα μικρό ημιτόνιο ως το 16 : 8 (το 2:1 της οκτάβας!). Επειδή οι νότες σχεδόν, αλλά όχι εντελώς, γίνονται οκτάβα, λάμπουν με έντονη ένταση.",
+      fi: "15 : 8 jää vain yhden pienen puolisävelaskeleen päähän suhteesta 16 : 8 (oktaavi 2:1!). Koska sävelet melkein – mutta eivät aivan – lukittuvat oktaaviksi, ne kimaltelevat terävää jännitettä."
     }),
     category: "tension",
     mood: text({
@@ -1272,7 +1341,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "خواب ناک اور مخملی (Maj7 کورڈ میں) یا تیز و برقی (اکیلے)",
       "ar": "حالم وثرِي (داخل تآلف Maj7) أو لاذع ومتوتر (بمفرده)",
       sv: "Drömsk och fyllig (i maj7-ackord) eller bitsk och spänd (ensam)",
-      el: "Ονειρική και πλούσια (μέσα σε maj7) ή δαγκωτή και τεταμένη (μόνη της)"
+      el: "Ονειρική και πλούσια (μέσα σε maj7) ή δαγκωτή και τεταμένη (μόνη της)",
+      fi: "Unenomainen ja täyteläinen (maj7-soinnussa) tai pureva ja jännittynyt (yksinään)"
     }),
     physics: text({
       "de": "Nur einen Halbton unter der Oktave (15:8). Allein gespielt reibt sie stark, aber eingebettet in einen Dur-Dreiklang (Cmaj7) klingt sie wie schwerelose Lounge- oder Filmmusik.",
@@ -1289,7 +1359,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "آکٹیو سے صرف ایک سیمی ٹون نیچے (15:8)۔ اکیلا بجے تو چبھتا ہے، مگر میجر ٹرائڈ (Cmaj7) میں گھل کر بہترین جاز گرمائش بن جاتا ہے۔",
       "ar": "أقل من الأوكتاف بنصف خطوة واحدة فقط (15:8). تحتك بحدة بالنغمة الأساسية عندما تُعزف منفردة، لكنها حين تُحتضن داخل تآلف ثلاثي كبير (Cmaj7) تتحول إلى دفء جازي آسر.",
       sv: "Bara en halvton under oktaven (15:8). Naken skaver den skarpt mot grundtonen, men inbäddad i en durtreklang (Cmaj7) blir den till varm, avslappnad jazz.",
-      el: "Μόνο ένα ημιτόνιο κάτω από την οκτάβα (15:8). Γυμνή τρίβεται έντονα με τη θεμέλιο, αλλά ντυμένη με μια μείζονα τρίφωνη (Cmaj7) γίνεται αβίαστη ζεστασιά της τζαζ."
+      el: "Μόνο ένα ημιτόνιο κάτω από την οκτάβα (15:8). Γυμνή τρίβεται έντονα με τη θεμέλιο, αλλά ντυμένη με μια μείζονα τρίφωνη (Cmaj7) γίνεται αβίαστη ζεστασιά της τζαζ.",
+      fi: "Vain puolisävelaskel oktaavin alapuolella (15:8). Yksinään se hankaa terävästi perussäveltä vasten, mutta duurikolmisoinnun ympäröimänä (Cmaj7) siitä tulee vaivatonta jazzin lämpöä."
     }),
     songsAsc: text({
       "de": "„Take On Me“ (a-ha – im Refrain), „Superman“ (Zwischenteil)",
@@ -1306,7 +1377,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "a-ha کا «Take On Me» کورس آغاز، نورا جونز کا «Don’t Know Why»",
       "ar": "«Take On Me» (a-ha – بداية اللازمة)، «Don’t Know Why» (نورا جونز)، «Superman» (الجسر)",
       sv: "”Take On Me” (a-ha – refrängens början), ”Don’t Know Why” (Norah Jones), ”Superman” (mellandelen)",
-      el: "«Take On Me» (a-ha, αρχή του ρεφρέν), «Don’t Know Why» (Norah Jones), «Superman» (γέφυρα)"
+      el: "«Take On Me» (a-ha, αρχή του ρεφρέν), «Don’t Know Why» (Norah Jones), «Superman» (γέφυρα)",
+      fi: "”Take On Me” (a-ha – kertosäkeen alku), ”Superman” (väliosa)"
     }),
     songsDesc: text({
       "de": "„I Love You“ (Cole Porter)",
@@ -1323,7 +1395,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "کول پورٹر کا «I Love You»",
       "ar": "«I Love You» (كول بورتر)",
       sv: "”I Love You” (Cole Porter)",
-      el: "«I Love You» (Cole Porter)"
+      el: "«I Love You» (Cole Porter)",
+      fi: "”I Love You” (Cole Porter)"
     })
   },
   {
@@ -1344,7 +1417,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "پرفیکٹ آکٹیو (تار سپتک)",
       "ar": "أوكتاف تام",
       sv: "Ren oktav",
-      el: "Καθαρή οκτάβα"
+      el: "Καθαρή οκτάβα",
+      fi: "Puhdas oktaavi"
     }),
     semitones: 12,
     ratio: "2 : 1",
@@ -1363,7 +1437,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "2 : 1 کا مطلب ہے اوپر والا سُر نیچے والے سے ٹھیک دگنی تیزی سے تھرتھراتا ہے (نصف طولِ موج)۔ ہر لمبی موج دو چھوٹی موجوں کو سمیٹ لیتی ہے — گویا ایک ہی سُر اونچائی پر!",
       "ar": "النسبة 2 : 1 تعني أن النغمة الأعلى تهتز بالضبط ضعف سرعة النغمة الأدنى (نصف الطول الموجي). كل موجة طويلة تحتضن موجتين قصيرتين بدقة — فتندمجان كأنهما نغمة واحدة!",
       sv: "2 : 1 betyder att den övre tonen svänger exakt dubbelt så snabbt som den undre (halva våglängden). Varje lång våg ramar in två korta, och de smälter nästan ihop till en enda ton!",
-      el: "2 : 1 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς δύο φορές πιο γρήγορα από τη χαμηλή (μισό μήκος κύματος). Κάθε μακρύ κύμα χωρά ακριβώς δύο κοντά. Οι νότες σχεδόν γίνονται μία!"
+      el: "2 : 1 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς δύο φορές πιο γρήγορα από τη χαμηλή (μισό μήκος κύματος). Κάθε μακρύ κύμα χωρά ακριβώς δύο κοντά. Οι νότες σχεδόν γίνονται μία!",
+      fi: "2 : 1 tarkoittaa, että ylempi sävel värähtelee täsmälleen kaksi kertaa niin nopeasti kuin alempi (puolet aallonpituudesta). Jokaiseen pitkään aaltoon mahtuu tarkasti kaksi lyhyttä – ne sulautuvat lähes yhdeksi säveleksi!"
     }),
     category: "pure",
     mood: text({
@@ -1381,7 +1456,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "وسعت، صفائی، تکمیل — ایک ہی نوٹ اونچی سطح پر",
       "ar": "رحابة، وضوح، اكتمال — نفس النغمة في مستوى أعلى",
       sv: "Rymd, klarhet, fullbordan: samma ton på en högre nivå",
-      el: "Απλωσιά, καθαρότητα, ολοκλήρωση: η ίδια νότα έναν όροφο ψηλότερα"
+      el: "Απλωσιά, καθαρότητα, ολοκλήρωση: η ίδια νότα έναν όροφο ψηλότερα",
+      fi: "Avaruus, selkeys, täydellisyys – sama sävel korkeammalla tasolla"
     }),
     physics: text({
       "de": "Exakt doppelte Frequenz (2:1). Wenn Männer und Frauen oder Kinder und Erwachsene ein Lied „gemeinsam“ singen, singen sie meist automatisch im Oktavabstand.",
@@ -1398,7 +1474,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "عین دگنی فریکوئنسی (2:1)۔ جب مرد، خواتین اور بچے «ایک ہی» دھن گاتے ہیں تو وہ قدرتی طور پر آکٹیو کے فاصلے پر گاتے ہیں۔",
       "ar": "مضاعفة تردد دقيقة (2:1). كلما غنّت أصوات مختلطة أو كبار وأطفال اللحن «نفسه» معاً، يغنون تلقائياً بفارق أوكتاف.",
       sv: "Exakt dubbel frekvens (2:1). När män och kvinnor eller vuxna och barn sjunger ”samma” melodi tillsammans sjunger de oftast helt naturligt på oktavavstånd.",
-      el: "Ακριβής διπλασιασμός της συχνότητας (2:1). Όταν ψηλές και χαμηλές φωνές ή μεγάλοι και παιδιά τραγουδούν μαζί την «ίδια» μελωδία, τραγουδούν συνήθως σε απόσταση οκτάβας."
+      el: "Ακριβής διπλασιασμός της συχνότητας (2:1). Όταν ψηλές και χαμηλές φωνές ή μεγάλοι και παιδιά τραγουδούν μαζί την «ίδια» μελωδία, τραγουδούν συνήθως σε απόσταση οκτάβας.",
+      fi: "Taajuuden täsmällinen kaksinkertaistuminen (2:1). Kun naiset, miehet ja lapset laulavat ”samaa” melodiaa yhdessä, he laulavat luonnostaan oktaavin päässä toisistaan."
     }),
     songsAsc: text({
       "de": "„Somewhere Over the Rainbow“ (Der Zauberer von Oz), „Singin’ in the Rain“",
@@ -1415,7 +1492,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Somewhere Over the Rainbow»، «Singin’ in the Rain»",
       "ar": "«Somewhere Over the Rainbow» (ساحر أوز)، «Singin’ in the Rain»",
       sv: "”Somewhere Over the Rainbow” (Trollkarlen från Oz), ”Singin’ in the Rain”",
-      el: "«Somewhere Over the Rainbow» (The Wizard of Oz), «Singin’ in the Rain»"
+      el: "«Somewhere Over the Rainbow» (The Wizard of Oz), «Singin’ in the Rain»",
+      fi: "”Somewhere Over the Rainbow” (Ihmemaa Oz), ”Singin’ in the Rain”"
     }),
     songsDesc: text({
       "de": "„Willow Weep for Me“",
@@ -1432,7 +1510,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Willow Weep for Me»",
       "ar": "«Willow Weep for Me»",
       sv: "”Willow Weep for Me”",
-      el: "«Willow Weep for Me»"
+      el: "«Willow Weep for Me»",
+      fi: "”Willow Weep for Me”"
     })
   },
   {
@@ -1453,7 +1532,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "مائنر نائنتھ",
       "ar": "تاسعة صغيرة",
       sv: "Liten nona",
-      el: "Μικρή ενάτη"
+      el: "Μικρή ενάτη",
+      fi: "Pieni nooni"
     }),
     semitones: 13,
     ratio: "32 : 15",
@@ -1472,7 +1552,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "32 : 15 کا مطلب ہے اوپر والا نوٹ جڑ کی دگنی رفتار سے ذرا سا تیز چلتا ہے (آکٹیو + مائنر سیکنڈ)۔ یہ غیر ہموار نسبت شعلہ دار اور ڈرامائی کاٹ دیتی ہے۔",
       "ar": "النسبة 32 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل من ضعف سرعة النغمة الأساسية (أوكتاف + ثانية صغيرة). هذه النسبة المتوترة تُنتج لدغة هارمونية نارية وحادة.",
       sv: "32 : 15 betyder att den övre tonen svänger lite mer än dubbelt så snabbt som grundtonen (oktav + liten sekund). Det krångliga förhållandet ger intensiv, eldig friktion.",
-      el: "32 : 15 σημαίνει ότι η ψηλή νότα πάλλεται λίγο πιο γρήγορα από το διπλάσιο της θεμελίου (οκτάβα + μικρή δευτέρα). Η δύσκολη αναλογία δίνει έντονο, φλογερό αρμονικό δάγκωμα."
+      el: "32 : 15 σημαίνει ότι η ψηλή νότα πάλλεται λίγο πιο γρήγορα από το διπλάσιο της θεμελίου (οκτάβα + μικρή δευτέρα). Η δύσκολη αναλογία δίνει έντονο, φλογερό αρμονικό δάγκωμα.",
+      fi: "32 : 15 tarkoittaa, että ylempi sävel värähtelee hieman yli kaksi kertaa niin nopeasti kuin perussävel (oktaavi + pieni sekunti). Hankala suhde tuottaa voimakkaan, tulisen harmonisen purevuuden."
     }),
     category: "tension",
     mood: text({
@@ -1490,7 +1571,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "اجنبی، ڈرامائی، شدید تناؤ (فلیمنکو اور جاز وائسنگز)",
       "ar": "شرقي وغرائبي، درامي، عالي التوتر (تآلفات الفلامنكو والجاز المعدّلة)",
       sv: "Exotisk, dramatisk, högspänd (flamenco & altererade jazzvoicings)",
-      el: "Εξωτική, δραματική, με μεγάλη ένταση (φλαμένκο και αλλοιωμένα voicings της τζαζ)"
+      el: "Εξωτική, δραματική, με μεγάλη ένταση (φλαμένκο και αλλοιωμένα voicings της τζαζ)",
+      fi: "Eksoottinen, dramaattinen, erittäin jännitteinen (flamenco ja muunnellut jazzhajotukset)"
     }),
     physics: text({
       "de": "Eine Oktave plus eine kleine Sekunde. Durch den großen Abstand klingt sie etwas offener als die enge kleine Sekunde, behält aber ihre dunkle Schärfe.",
@@ -1507,7 +1589,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ایک آکٹیو جمع ایک سیمی ٹون۔ زیادہ فاصلہ مائنر سیکنڈ کی قریبی رگڑ کو ذرا نرم کرتا ہے مگر گہری شدت برقرار رکھتا ہے۔",
       "ar": "أوكتاف مضاف إليه نصف نغمة. المسافة الأوسع تُخفف قليلاً من الاحتكاك القريب مقارنةً بالثانية الصغيرة، لكنها تحافظ على حدّتها الداكنة.",
       sv: "En oktav plus en halvton. Det större avståndet mildrar skärpan något jämfört med den lilla sekunden men behåller den mörka udden.",
-      el: "Μια οκτάβα και ένα ημιτόνιο. Η μεγαλύτερη απόσταση απαλύνει λίγο την τριβή σε σχέση με τη μικρή δευτέρα, αλλά κρατά τη σκοτεινή της κόψη."
+      el: "Μια οκτάβα και ένα ημιτόνιο. Η μεγαλύτερη απόσταση απαλύνει λίγο την τριβή σε σχέση με τη μικρή δευτέρα, αλλά κρατά τη σκοτεινή της κόψη.",
+      fi: "Oktaavi ja puolisävelaskel. Laajempi väli pehmentää kitkaa hieman pieneen sekuntiin verrattuna, mutta tumma terävyys säilyy."
     }),
     songsAsc: text({
       "de": "Verzierte Jazz-Dominanten (V7♭9) und Flamenco-Gitarrenläufe",
@@ -1524,7 +1607,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "الٹرڈ جاز ڈومیننٹ کورڈز (V7♭9) اور ہسپانوی فلیمنکو گٹار رنز",
       "ar": "تآلفات دومينانت الجاز المعدّلة (V7♭9) ومقاطع جيتار الفلامنكو الإسباني",
       sv: "Altererade dominantvoicings i jazz (V7♭9) och spanska flamencolöpningar på gitarr",
-      el: "Αλλοιωμένες δεσπόζουσες της τζαζ (V7♭9) και ισπανικά περάσματα κιθάρας στο φλαμένκο"
+      el: "Αλλοιωμένες δεσπόζουσες της τζαζ (V7♭9) και ισπανικά περάσματα κιθάρας στο φλαμένκο",
+      fi: "Jazzin muunnellut dominanttihajotukset (V7♭9) ja espanjalaisen flamencokitaran juoksutukset"
     }),
     songsDesc: text({
       "de": "Dramatische Filmmusik-Akzente",
@@ -1541,7 +1625,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "فلمی سسپنس کے اچانک جھٹکے",
       "ar": "لمسات درامية حادة في الموسيقى التصويرية للأفلام",
       sv: "Dramatiska accenter i filmmusik",
-      el: "Δραματικοί τονισμοί στη μουσική ταινιών"
+      el: "Δραματικοί τονισμοί στη μουσική ταινιών",
+      fi: "Elokuvamusiikin dramaattiset iskut"
     })
   },
   {
@@ -1562,7 +1647,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "میجر نائنتھ",
       "ar": "تاسعة كبيرة",
       sv: "Stor nona",
-      el: "Μεγάλη ενάτη"
+      el: "Μεγάλη ενάτη",
+      fi: "Suuri nooni"
     }),
     semitones: 14,
     ratio: "9 : 4",
@@ -1581,7 +1667,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "9 : 4 کا مطلب ہے جب گہری جڑ 4 چکر لگاتی ہے تو اوپر والا سُر 9 چکر پورا کرتا ہے (دگنی رفتار سے زیادہ)۔ یہ کھلا فاصلہ ہوا دار اور جدید رنگ پیدا کرتا ہے۔",
       "ar": "النسبة 9 : 4 تعني أنه بينما تهتز النغمة الأساسية العميقة 4 مرات، تُكمل النغمة الأعلى 9 دورات (أكثر من ضعف السرعة). المسافة الواسعة تمنح لوناً هوائياً مضيئاً وعصرياً.",
       sv: "9 : 4 betyder att den övre tonen gör 9 svängningar medan den djupa grundtonen gör 4 (mer än dubbelt så snabbt). Det stora avståndet ger en luftig, ljus och modern färg.",
-      el: "9 : 4 σημαίνει ότι όσο η βαθιά θεμέλιος πάλλεται 4 φορές, η ψηλή νότα κάνει 9 κύκλους (πάνω από διπλάσια ταχύτητα). Η μεγάλη απόσταση δίνει αέρινο, φωτεινό, μοντέρνο χρώμα."
+      el: "9 : 4 σημαίνει ότι όσο η βαθιά θεμέλιος πάλλεται 4 φορές, η ψηλή νότα κάνει 9 κύκλους (πάνω από διπλάσια ταχύτητα). Η μεγάλη απόσταση δίνει αέρινο, φωτεινό, μοντέρνο χρώμα.",
+      fi: "9 : 4 tarkoittaa, että kun syvä perussävel värähtelee 4 kertaa, ylempi sävel ehtii värähdellä 9 kertaa (yli kaksinkertaisella nopeudella). Laaja väli luo ilmavan, valoisan ja modernin värin."
     }),
     category: "major",
     mood: text({
@@ -1599,7 +1686,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ہوا دار، جدید، تیرتا ہوا اور مخملی (پاپ اور نیو سول رنگ)",
       "ar": "هوائي، عصري، عائم وثرِي (لون البوب والنيو-سول)",
       sv: "Luftig, modern, svävande och fyllig (färg i pop & neosoul)",
-      el: "Αέρινη, μοντέρνα, αιωρούμενη και πλούσια (χρώμα της ποπ και της neo-soul)"
+      el: "Αέρινη, μοντέρνα, αιωρούμενη και πλούσια (χρώμα της ποπ και της neo-soul)",
+      fi: "Ilmava, moderni, leijuva ja täyteläinen (popin ja neosoulin väri)"
     }),
     physics: text({
       "de": "Eine Oktave plus eine große Sekunde (oder zwei reine Quinten übereinander: C → G → D). Verleiht Akkorden (Add9 / Maj9) einen schimmernden, weiten Klang.",
@@ -1616,7 +1704,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "ایک آکٹیو جمع میجر سیکنڈ (یا دو جڑے ففتھس: C → G → D)۔ add9 اور maj9 کورڈز میں روشنی بکھیرتا ہے۔",
       "ar": "أوكتاف مضاف إليه ثانية كبيرة (أو خامستان متراكمتان: C → G → D). تضيف اتساعاً متلألئاً لتآلفات add9 و maj9.",
       sv: "En oktav plus en stor sekund (eller två staplade kvinter: C → G → D). Ger add9- och maj9-ackord skimrande bredd.",
-      el: "Μια οκτάβα και μια μεγάλη δευτέρα (ή δύο πέμπτες η μία πάνω στην άλλη: ντο → σολ → ρε). Δίνει λαμπερό πλάτος στις συγχορδίες add9 και maj9."
+      el: "Μια οκτάβα και μια μεγάλη δευτέρα (ή δύο πέμπτες η μία πάνω στην άλλη: ντο → σολ → ρε). Δίνει λαμπερό πλάτος στις συγχορδίες add9 και maj9.",
+      fi: "Oktaavi ja suuri sekunti (tai kaksi kvinttiä päällekkäin: C → G → D). Antaa add9- ja maj9-soinnuille hohtavaa leveyttä."
     }),
     songsAsc: text({
       "de": "„Every Breath You Take“ (The Police – das Gitarren-Arpeggio nutzt genau diese überstreckte None!)",
@@ -1633,7 +1722,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "«Every Breath You Take» (دی پولیس — مشہور گٹار آرپیجیو عین نائنتھ تک جاتا ہے!)",
       "ar": "«Every Breath You Take» (The Police – أربيج الجيتار الشهير يمتد مباشرة حتى التاسعة!)",
       sv: "”Every Breath You Take” (The Police – det kända gitarrarpeggiot sträcker sig ända upp till nonan!)",
-      el: "«Every Breath You Take» (The Police, ο χαρακτηριστικός αρπισμός της κιθάρας φτάνει ακριβώς ως την ενάτη!)"
+      el: "«Every Breath You Take» (The Police, ο χαρακτηριστικός αρπισμός της κιθάρας φτάνει ακριβώς ως την ενάτη!)",
+      fi: "”Every Breath You Take” (The Police – kitaran tunnusomainen murtosointukuvio ulottuu suoraan nooniin!)"
     }),
     songsDesc: text({
       "de": "Moderne Pop- und R&B-Klavier-Voicings",
@@ -1650,7 +1740,8 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ur": "جدید پاپ اور آر اینڈ بی پیانو وائسنگز",
       "ar": "توزيعات بيانو البوب و R&B الحديثة",
       sv: "Moderna pianovoicings i pop och R&B",
-      el: "Σύγχρονα voicings πιάνου στην ποπ και στο R&B"
+      el: "Σύγχρονα voicings πιάνου στην ποπ και στο R&B",
+      fi: "Popin ja R&B:n modernit pianohajotukset"
     })
   }
 ]);

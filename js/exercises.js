@@ -870,7 +870,8 @@ function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
     ur: "بنیادی سُر منتخب کریں",
     ar: "يمكن تغيير النغمة الأساسية",
     sv: "Grundtonen kan väljas",
-    el: "Πάτησε για επιλογή θεμέλιου"
+    el: "Πάτησε για επιλογή θεμέλιου",
+    fi: flagKey === "chordRootHintSeen" ? "Valitse pohjasävel napauttamalla" : "Valitse perussävel napauttamalla"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -927,7 +928,8 @@ function maybeShowCadenceKeyHint(keyBtn) {
     ur: "کلید تبدیل کریں",
     ar: "يمكن تغيير الطبقة الموسيقية",
     sv: "Tonarten kan ändras",
-    el: "Πάτησε για αλλαγή τονικότητας"
+    el: "Πάτησε για αλλαγή τονικότητας",
+    fi: "Vaihda sävellaji napauttamalla"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -964,9 +966,9 @@ function renderModesPadPopover() {
   if (!pop) return;
   const padOn = Boolean(state.settings.modesRootPad);
   const padPct = Math.round(getActiveDroneMixSettings().pad * 100);
-  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", nl: "Volume:", da: "Lydstyrke:", no: "Volum:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:", sv: "Volym:", el: "Ένταση:" });
-  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", nl: "Aan", da: "Til", no: "På", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل", sv: "På", el: "Ναι" });
-  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", nl: "Uit", da: "Fra", no: "Av", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف", sv: "Av", el: "Όχι" });
+  const volLabel = tr("Lautstärke:", "Volume:", { fr: "Volume :", es: "Volumen:", it: "Volume:", nl: "Volume:", da: "Lydstyrke:", no: "Volum:", pl: "Głośność:", tr: "Ses seviyesi:", uk: "Гучність:", ur: "آواز کی سطح:", ar: "مستوى الصوت:", sv: "Volym:", el: "Ένταση:", fi: "Voimakkuus:" });
+  const onLabel = tr("An", "On", { fr: "Oui", es: "Sí", it: "Sì", nl: "Aan", da: "Til", no: "På", pl: "Wł.", tr: "Açık", uk: "Увімк.", ur: "آن", ar: "تشغيل", sv: "På", el: "Ναι", fi: "Päällä" });
+  const offLabel = tr("Aus", "Off", { fr: "Non", es: "No", it: "No", nl: "Uit", da: "Fra", no: "Av", pl: "Wył.", tr: "Kapalı", uk: "Вимк.", ur: "آف", ar: "إيقاف", sv: "Av", el: "Όχι", fi: "Pois" });
   pop.innerHTML = `
     <div class="popover-pills-row">
       <button type="button" class="popover-pill-btn${padOn ? " active" : ""}" data-modes-pad="on" aria-pressed="${padOn}">${escapeHtml(onLabel)}</button>
@@ -975,7 +977,7 @@ function renderModesPadPopover() {
     ${padOn ? `
     <div class="modes-pad-vol-row">
       <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(volLabel))}</span>
-      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", da: "Lydstyrke på bordunn", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية", sv: "Volym för grundtonsmattan", el: "Ένταση για το χαλί θεμέλιου" }))}">
+      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", da: "Lydstyrke på bordunn", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية", sv: "Volym för grundtonsmattan", el: "Ένταση για το χαλί θεμέλιου", fi: "Perussävelmaton voimakkuus" }))}">
       <span id="modesPadVolVal" class="popover-val">${padPct}%</span>
     </div>` : ""}`;
   pop.querySelectorAll("[data-modes-pad]").forEach(btn => {
@@ -1029,7 +1031,8 @@ function updateRhythmDictationPrompt(ex, complete = false) {
       ur: "دھڑکن {step}/4 کا نمونہ:",
       ar: "نمط النبضة {step}/4:",
       sv: "Mönster för slag {step}/4:",
-      el: "Μοτίβο για τον χτύπο {step}/4:"
+      el: "Μοτίβο για τον χτύπο {step}/4:",
+      fi: "Kuvio iskulle {step}/4:"
     });
 }
 
@@ -1518,7 +1521,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
         ? tr("Tonart, Dur/Moll & Tonraum wählen", "Choose key, major/minor & range")
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
-            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου" }));
+            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel" }));
       if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
@@ -1645,12 +1648,12 @@ function syncExerciseTransportButtons(ex, flags) {
         isCadence
           ? (ex.tonality === "minor" ? tr("Tonika (i)", "Tonic (i)") : tr("Tonika (I)", "Tonic (I)"))
           : (isChordMode(ex.type)
-              ? tr("Grundton", "Chord Root")
+              ? getChordRootLabel("Chord Root")
               : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : tr("Tonika (Do)", "Tonic (Do)")));
     }
     if (tonicRefBtn) {
       tonicRefBtn.title = isChordMode(ex.type)
-        ? tr("Grundton anspielen", "Play the root note")
+        ? tr("Grundton anspielen", "Play the root note", { fi: "Soita pohjasävel" })
         : (ex.type.startsWith("interval") ? tr("Ausgangston anspielen", "Play the starting note") : tr("Tonika anspielen", "Play the tonic"));
     }
   }
@@ -1852,7 +1855,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               ur: "نوٹیشن دیکھ کر تھپکیں (بغیر کلک):",
               ar: "انقر من التدوين الموسيقي (بلا نقر متزامن):",
               sv: "Tryck från noter (utan klick):",
-              el: "Χτύπα από τις νότες (χωρίς κλικ):"
+              el: "Χτύπα από τις νότες (χωρίς κλικ):",
+              fi: "Taputa nuoteista (ilman klikkiä):"
             })
           : tr("Rhythmus vom Blatt tappen:", "Tap rhythm from notation:", {
               fr: "Frapper le rythme à vue :",
@@ -1866,7 +1870,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               ur: "نوٹیشن سے تال تھپکیں:",
               ar: "انقر الإيقاع من التدوين الموسيقي:",
               sv: "Tryck rytmen från noter:",
-              el: "Χτύπα τον ρυθμό από τις νότες:"
+              el: "Χτύπα τον ρυθμό από τις νότες:",
+              fi: "Taputa rytmi nuoteista:"
             }))
       : (ex.blind
           ? tr("Blindflug: im Takt weiterklopfen:", "Blind mode: keep tapping in time:", {
@@ -1881,7 +1886,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               ur: "بلائنڈ موڈ: تال برقرار رکھیں:",
               ar: "الوضع الأعمى: واصل النقر على الإيقاع:",
               sv: "I blindo: fortsätt trycka i takt:",
-              el: "Στα τυφλά: συνέχισε να χτυπάς στον παλμό:"
+              el: "Στα τυφλά: συνέχισε να χτυπάς στον παλμό:",
+              fi: "Sokkolento: jatka taputusta tahdissa:"
             })
           : tr("Rhythmus direkt nachklopfen:", "Tap the rhythm back:", {
               fr: "Reproduis le rythme :",
@@ -1895,7 +1901,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               ur: "تال کو دوبارہ تھپکیں:",
               ar: "أعد نقر الإيقاع:",
               sv: "Tryck efter rytmen direkt:",
-              el: "Χτύπα αμέσως τον ίδιο ρυθμό:"
+              el: "Χτύπα αμέσως τον ίδιο ρυθμό:",
+              fi: "Taputa rytmi perässä:"
             }));
   } else if (isRhythmGroove) {
     if (ex.bars.length === 1) barsGrid.classList.add("cols-1");
@@ -1920,7 +1927,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         ur: "کاؤ بیل کا زور کہاں ہے؟",
         ar: "أين تقع نبرة الجرس (Cowbell)؟",
         sv: "Var ligger koskällans accent?",
-        el: "Πού είναι ο τονισμός του cowbell;"
+        el: "Πού είναι ο τονισμός του cowbell;",
+        fi: "Missä on lehmänkellon aksentti?"
       });
     } else {
       if (moduleTitleEl) moduleTitleEl.textContent = tr("Snare-Timing (2 & 4)", "Snare Timing (2 & 4)");
@@ -1937,7 +1945,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         ur: "سنیئر: جلدی، عین وقت پر یا دیر سے؟",
         ar: "الطبل الجانبي (Snare): مبكر أم في الوقت تماماً أم متأخر؟",
         sv: "Virvel: tidigt, exakt eller sent?",
-        el: "Snare: νωρίς, στον παλμό ή αργά;"
+        el: "Snare: νωρίς, στον παλμό ή αργά;",
+        fi: "Virveli: edellä, tarkalleen vai jäljessä?"
       });
     }
   } else if (isProdTone) {
@@ -3279,7 +3288,7 @@ function getDiagBassButtonLabel(ex) {
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
   if (type.startsWith("interval") && type !== "interval-chords") return tr("Ausgangston", "Starting Note");
   if (type === "cadence") return tr("Basston hören", "Hear Bass Note");
-  return tr("Grundton", "Chord Root");
+  return getChordRootLabel("Chord Root");
 }
 
 /**

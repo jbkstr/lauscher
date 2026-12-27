@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ur": "طریقہ کار • اسکیلز اور موڈز",
     "ar": "كيف يعمل • السلالم والأنماط",
     sv: "Guide • Skalor & modus",
-    el: "Οδηγός • Κλίμακες και τρόποι"
+    el: "Οδηγός • Κλίμακες και τρόποι",
+    fi: "Näin se toimii: Asteikot ja moodit"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب السلالم والأنماط",
     sv: "Så fungerar skal- & modusträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους"
+    el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους",
+    fi: "Näin asteikko- ja moodiharjoitus toimii"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
     "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل.",
     sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under.",
-    el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω."
+    el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω.",
+    fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana."
   }),
   sections: html({
     de: `
@@ -263,6 +266,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Χαλί θεμέλιου, πέμπτη-άγκυρα και σύγκριση</h4>
         <p>Σύγκρινε τρόπους που ξεκινούν από την <strong>ίδια θεμέλιο</strong> (π.χ. <strong>Ντο ιωνικός</strong> με <strong>Ντο μιξολύδιος</strong>) και όχι τρόπους με τις ίδιες νότες. Με το <strong>«Χαλί θεμέλιου: Ναι/Όχι»</strong> στην κορυφή της σκηνής κρατάς έναν ζεστό ισοκράτη εγχόρδων κάτω από κάθε άσκηση. Η <strong>«Πέμπτη-άγκυρα»</strong> (ή η αριστερή κάρτα) παίζει όποτε θέλεις και μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τους δύο τρόπους από την ίδια θεμέλιο. Υπάρχουν επίσης <strong>Συνεχής επανάληψη</strong>, <strong>Μόνο ακρόαση</strong> και <strong>εξέταση κατηγορίας</strong>.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Harjoitukset yhdellä silmäyksellä</h3>
+      <ul class="article-steps-list">
+        <li><strong>Moodin / asteikon tunnistus:</strong> Ensin soi neutraali <strong>ankkurikvintti</strong> (perussävel + kvintti, tarkoituksella ilman terssiä), sitten nouseva kahdeksan sävelen asteikko: tasolla 1 opit 4 perusmoodia (<code>jooninen, aiolinen, doorinen, miksolyydinen</code>), tasolla 2 kaikki 7 <code>C</code>:stä alkaen, ja tasolla 3 perussävel vaihtelee.</li>
+        <li><strong>Tunnussävel ja sointiväri:</strong> Ankkurikvintin jälkeen melodinen käänne tuo esiin moodin tunnussävelen (lyydisen <code>♯4</code>, miksolyydisen <code>♭7</code>, doorisen <code>♮6</code>, fryygisen <code>♭2</code> tai <strong>harmonisen mollin</strong> johtosävelen <code>♯7</code>) – duurimoodeissa (taso 1), mollimoodeissa (taso 2) ja kaikissa 7 moodissa + harmonisessa mollissa vaihtelevilta perussäveliltä (taso 3).</li>
+        <li><strong>Modaaliset kadenssit ja sointuluupit:</strong> Kuuntele tunnusomaisia kahden soinnun luuppeja (doorinen <code>i – IV</code>, miksolyydinen <code>I – ♭VII</code>, lyydinen <code>I – II</code>, fryyginen <code>i – ♭II</code>) – ensin 4 tavallista sointuluuppia <code>C</code>:ssä (taso 1), lopuksi kaikki 6 modaalista sointuluuppia eri sävellajeissa (taso 2). Sointuluupissa kaksi sointua vuorottelee yhä uudelleen, ja moodin väri tulee esiin.</li>
+        <li><strong>Soita asteikkoja ja moodeja:</strong> Soita näytetty asteikko askel askeleelta ylöspäin omalla koskettimistollasi tai näytön koskettimilla. Ensin tulevat duuri ja molli, sitten kirkkosävellajit ja lopuksi harmoninen ja melodinen molli sekä pentatoniset asteikot.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Perussävelmatto, ankkurikvintti ja vertailu</h4>
+        <p>Vertaa moodeja <strong>samalta perussäveleltä</strong> (esim. <strong>C-jooninen</strong> ja <strong>C-miksolyydinen</strong>), älä samojen valkoisten koskettimien kautta. Kytke näyttämön yläosasta <strong>”Perussävelmatto: päällä/pois”</strong>, niin lämmin jousiborduna soi tehtävän alla; napauta <strong>”Ankkurikvintti”</strong> (tai vasenta korttia) milloin tahansa, ja kuuntele virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> samalta perussäveleltä. Käytössäsi ovat myös <strong>Jatkuva toisto</strong>, <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</p>
       </div>
     `
   })

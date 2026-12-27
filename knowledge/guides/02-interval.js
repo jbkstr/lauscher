@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ur": "طریقہ کار • انٹرولز",
     "ar": "كيف يعمل • المسافات الموسيقية",
     sv: "Guide • Intervall",
-    el: "Οδηγός • Διαστήματα"
+    el: "Οδηγός • Διαστήματα",
+    fi: "Näin se toimii: Intervallit"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ur": "انٹرولز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب المسافات الموسيقية",
     sv: "Så fungerar intervallträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα"
+    el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα",
+    fi: "Näin intervalliharjoitus toimii"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کورڈز اور اُلٹاؤ الگ <strong>کورڈز</strong> ماڈیول میں ہیں!)",
     "ar": "درّب أذنك على المسافات النقية بين نغمتين — لحنية صاعدة، لحنية هابطة، هارمونية متزامنة، ونغمات فوق وسادة وتريات ممتدة. وفي التمارين اللحنية وتمارين النغمة الممتدة، تتغير نغمة البداية في كل جولة ضمن نطاق بيانو أوسط واضح. (هل تبحث عن التآلفات الكاملة والانقلابات؟ لها قسمها المخصص <strong>التآلفات</strong>!)",
     sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)",
-    el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)"
+    el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)",
+    fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)"
   }),
   sections: html({
     de: `
@@ -887,6 +890,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Τραγούδι, σύγκριση και εξέταση</h4>
         <p>Το <strong>Τραγούδα μαζί</strong> επάνω (με προαιρετική παύση για μουρμούρισμα) καλεί τη φωνή σου να νιώσει την απόσταση. Κάτω, η <strong>Αρχική νότα</strong> παίζει ξανά το σημείο εκκίνησης. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τα δύο διαστήματα από την ίδια νότα και προς την ίδια κατεύθυνση. Με τη <strong>Συνεχή επανάληψη</strong> ακούς ξανά και ξανά (με το <strong>Αυτόματα επόμενο</strong> στις Ρυθμίσεις πηγαίνεις μετά από σωστή απάντηση κατευθείαν στην επόμενη ερώτηση), με το <strong>Μόνο ακρόαση</strong> επαναλαμβάνεις χαλαρά και με την <strong>εξέταση κατηγορίας</strong> δοκιμάζεις μείζονα, ελάσσονα, και τα δύο ανάμεικτα, χρωματικά, ανά έκταση ή δική σου τονικότητα.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Intervallien kuuleminen</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Intervallit melodisesti (nouseva)</h5>
+          <p>Kaksi säveltä soi peräkkäin ylöspäin: tahti 1 antaa arvotun lähtösävelen (<code>F3–E4</code>), tahdissa 2 nimeät hypyn ylöspäin.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Intervallit melodisesti (laskeva)</h5>
+          <p>Kaksi säveltä soi peräkkäin alaspäin: tahti 1 alkaa arvotusta yläsävelestä (<code>Fis4–F5</code>), tahdissa 2 nimeät hypyn alaspäin – korvan klassinen haaste!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Intervallit harmonisesti</h5>
+          <p>Molemmat sävelet soivat yhtä aikaa kaksisointuna. Kuuntele, sulautuvatko ne vai hankaavatko ne – ratkaisun jälkeen kortissa näkyvät molemmat sävelet (esim. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervallit perussävelmaton päällä (jouset ➔ piano)</h5>
+          <p>Lämmin <strong>jousimatto</strong> pitää perussäveltä harmonisena alustana. Pienen viiveen jälkeen <strong>piano</strong> soittaa haetun sävelen sen yläpuolelle – omilla liukusäätimillä <strong>Perussävelmatto</strong> (oletus 50 %) ja <strong>Intervalli</strong> säädät tasapainon milloin tahansa.</p>
+        </div>
+      </div>
+
+      <h3>Muita harjoituksia</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonaatio:</strong> Pitkän sävelen yläpuolella soi toinen sävel. Onko se alavireessä, puhdas vai ylävireessä?</li>
+        <li><strong>Intervallien luku:</strong> Nuottiviivastolla näkyy kaksi nuottia. Valitse niihin sopiva intervalli.</li>
+        <li><strong>Laula intervalleja:</strong> Lähtösävel soi, ja sinä laulat näytetyn intervallin. Lauscher kuuntelee mikrofonin kautta.</li>
+        <li><strong>Soita intervalleja:</strong> Soita näytetty intervalli omalla koskettimistollasi tai näytön koskettimilla.</li>
+      </ul>
+
+      <h3>Tasot: duuri, molli, laajuus, kromaattinen ja oma valinta</h3>
+      <ul class="article-steps-list">
+        <li><strong>Aloittelija (duuri taso 1 / molli 1):</strong> Neljä kolmisoinnun perusintervallia: priimi (<code>P1</code>), suuri terssi (duurissa <code>s3</code>) tai pieni terssi (mollissa <code>p3</code>), puhdas kvintti (<code>P5</code>) ja oktaavi (<code>P8</code>).</li>
+        <li><strong>Alempi puolisko 1–4 (duuri taso 2 / molli 2):</strong> Alempi tetrakordi (4 intervallia): priimi (<code>P1</code>), suuri sekunti (<code>s2</code>), suuri tai pieni terssi (<code>s3</code> / <code>p3</code>) ja puhdas kvartti (<code>P4</code>).</li>
+        <li><strong>Ylempi puolisko 5–8 (duuri taso 3 / molli 3):</strong> Ylempi tetrakordi (4 intervallia): puhdas kvintti (<code>P5</code>), suuri tai pieni seksti (<code>s6</code> / <code>p6</code>), suuri tai pieni septimi (<code>s7</code> / <code>p7</code>) ja oktaavi (<code>P8</code>).</li>
+        <li><strong>Koko asteikko (taso 4 duuriasteikko / molli 4 molliasteikko):</strong> Kaikki 8 diatonista intervallia priimistä oktaaviin duurissa tai luonnollisessa mollissa.</li>
+        <li><strong>Laajuuden mukaan:</strong> Kiinteitä valikoimia ilman priimiä, kuten monissa kokeissa: ensin kvinttiin asti, sitten oktaaviin ja lopuksi tritonuksen kanssa.</li>
+        <li><strong>Taso 5 – Kromaattinen:</strong> Kaikki 15 intervallia priimistä suureen nooniin (<code>s9</code>), mukana kaikki pienet ja suuret intervallit sekä tritonus (<code>TT</code>).</li>
+        <li><strong>Oma sävellaji ja moodit (oma intervalliharjoittelu):</strong> Valitse kiinteä <strong>perussävel</strong> (<code>C</code>–<code>H</code>) tai <strong>satunnainen</strong>, mikä tahansa <strong>asteikko tai kirkkosävellaji</strong> (<em>duuri/jooninen</em>, <em>luonnollinen/harmoninen/melodinen molli</em>, <em>doorinen</em>, <em>fryyginen</em>, <em>lyydinen</em>, <em>miksolyydinen</em>, <em>lokrinen</em>, <em>kromaattinen</em>) ja <strong>laajuus</strong> (<em>aloittelija</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) – tai kokoa oma 2–8 intervallin valikoimasi priimistä suureen desimiin (<code>s10</code>) asti. Perussävelen, asteikon ja laajuuden voit vaihtaa myös kesken harjoituksen oikean yläkulman merkistä.</li>
+      </ul>
+
+      <h3>Miten intervallimerkit toimivat</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kirjain = laatu (väri), numero = etäisyys asteikolla (<code>1</code>–<code>9</code>):</strong> Numero laskee sävelnimet lähtösävelestä alkaen (<code>1</code> = priimi, <code>2</code> = sekunti, <code>3</code> = terssi … <code>9</code> = nooni), ja edessä oleva kirjain täsmentää koon puolisävelaskelina.</li>
+        <li><strong>Iso <code>P</code> = puhdas:</strong> Priimi (<code>P1</code>), kvartti (<code>P4</code>), kvintti (<code>P5</code>) ja oktaavi (<code>P8</code>). Puhtaat intervallit eivät jakaudu suuriin ja pieniin – ne sulautuvat akustisesti avoimiksi ja kirkkaiksi.</li>
+        <li><strong><code>s</code> ja pieni <code>p</code> (suomalainen) tai <code>M</code> ja <code>m</code> (kansainvälinen):</strong> Käytetään sekunneissa (<code>2</code>), tersseissä (<code>3</code>), seksteissä (<code>6</code>), septimeissä (<code>7</code>) ja nooneissa (<code>9</code>):<br> – <strong><code>s</code></strong> (<em>suuri</em>) tai <strong><code>M</code></strong> (<em>major</em>) tarkoittaa laajempaa ja kirkkaampaa muotoa (esim. <code>s3</code> / <code>M3</code> = suuri terssi, 4 puolisävelaskelta).<br> – <strong><code>p</code></strong> (<em>pieni</em>) tai <strong><code>m</code></strong> (<em>minor</em>) on aina <strong>1 puolisävelaskelen suppeampi</strong> ja soi pehmeämmin tai jännitteisemmin (esim. <code>p3</code> / <code>m3</code> = pieni terssi, 3 puolisävelaskelta). Katso kirjaimen kokoa: iso <code>P</code> on puhdas, pieni <code>p</code> on pieni. Kansainvälisessä merkinnässä sama koskee kirjaimia <code>M</code> ja <code>m</code>!</li>
+        <li><strong><code>TT</code> = tritonus:</strong> Tunnusomainen 6 puolisävelaskelen hyppy tarkalleen kvartin (<code>P4</code>) ja kvintin (<code>P5</code>) välissä.</li>
+      </ul>
+      <p><em>Vaihda merkintätapa:</em> Voit milloin tahansa valita <strong>suomalaisen (P / s / p)</strong> tai <strong>kansainvälisen (P / M / m)</strong> merkinnän kohdassa <strong>Asetukset → Musiikin merkintätavat → Intervallien merkintä</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Laula mukana, vertaile ja tee koe</h4>
+        <p>Yläosan painike <strong>Laula mukana</strong> (halutessasi hyräilytauon kanssa) kutsuu tuntemaan etäisyyden omalla äänelläsi. Sen alla <strong>Lähtösävel</strong> soittaa lähtösävelen uudelleen milloin tahansa; virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat intervallit täsmälleen samasta lähtösävelestä ja samaan suuntaan. <strong>Jatkuva toisto</strong> kertaa tauotta (kun asetuksissa on päällä <strong>Siirry eteenpäin automaattisesti</strong>, siirryt osumasta suoraan seuraavaan kysymykseen), <strong>Vain kuuntelu</strong> sopii rentoon kertaukseen, ja <strong>kategoriakokeen</strong> voit tehdä duurissa, mollissa, molemmissa sekaisin, kromaattisesti, laajuuden mukaan tai omassa sävellajissasi.</p>
       </div>
     `
   })

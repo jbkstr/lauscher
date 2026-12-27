@@ -21,7 +21,8 @@ registerArticle({
     "ur": "کیا یہ ٹیب درست ہے؟",
     "ar": "هل هذا التابلاتشر صحيح؟",
     sv: "Stämmer den här tabben?",
-    el: "Είναι σωστή αυτή η ταμπλατούρα;"
+    el: "Είναι σωστή αυτή η ταμπλατούρα;",
+    fi: "Onko tämä tabulatuuri oikein?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -38,7 +39,8 @@ registerArticle({
     "ur": "سن کر جانچنے کے پانچ قدم کہ اعداد درست ہیں یا نہیں",
     "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
     sv: "Fem steg för att kontrollera med örat om siffrorna är rätt",
-    el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί"
+    el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί",
+    fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta"
   }),
   tag: text({
     "de": "Praxis",
@@ -55,7 +57,8 @@ registerArticle({
     "ur": "مشق",
     "ar": "تطبيق",
     sv: "Praktik",
-    el: "Πράξη"
+    el: "Πράξη",
+    fi: "Käytäntö"
   }),
   render: articleBody(html({
     de: `
@@ -1120,6 +1123,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Γνώσεις: Ταμπλατούρα →</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Käytäntö</span>
+        <h2>Pitääkö tämä tabulatuuri paikkansa?</h2>
+        <p class="article-lead">Internetin tabulatuurit ovat usein harrastajien korvakuulolta kirjoittamia. Jotkut ovat hyvin tarkkoja, toisissa on vääriä numeroita. Näillä viidellä askeleella selvität, voiko tabulatuuriin luottaa.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Esimerkkimme</h4>
+          <p>Tällainen riffi on tabulatuurin mukaan. Soitettuna yksi kohta kuulostaa erilaiselta. Löydätkö sen, ennen kuin luet eteenpäin?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Tabulatuurin mukaan</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Soitettuna</span></button>
+          </div>
+        </div>
+
+        <h3>1. Tarkista viritys ja capo</h3>
+        <p>Katso ensin tabulatuurin yläreunaan. Viritys ja capon nauha löytyvät yleensä sieltä. Jos <strong>kaikki kuulostaa yhtä paljon liian korkealta tai matalalta</strong>, numerot ovat luultavasti oikein ja vain capo tai viritys puuttuu.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samat otteet capolla ja ilman</h4>
+          <p>Kun capo on 2. nauhalla, koko riffi soi kokosävelaskelen korkeammalta.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Ilman capoa</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Capo 2. nauhalla</span></button>
+          </div>
+        </div>
+
+        <h3>2. Vertaa ensimmäistä säveltä</h3>
+        <p>Soita vain ensimmäinen sävel ja laula se perässä. Kuuntele sitten äänitteen alku. Onko sävel sama? Loput kannattaa tarkistaa vasta, kun alku on oikein.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Ensimmäinen sävel</span></button>
+        </div>
+
+        <h3>3. Seuraa melodiaa</h3>
+        <p>Hyräile melodiaa ja kulje sormella tabulatuuria pitkin. Kun sormesi siirtyy korkeammalle kielelle tai korkeammalle nauhalle, melodia yleensä nousee. Ole tarkkana, kun kieli vaihtuu: A-kielen 5. nauha kuulostaa täsmälleen samalta kuin vapaa D-kieli.</p>
+
+        <h3>4. Taputa rytmi</h3>
+        <p>Monista internetin tabulatuureista puuttuu rytmi. Taputa äänitteen mukana ja sano numerot samalla ääneen. Näin huomaat, mitkä sävelet ovat lyhyitä.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Samat numerot, eri rytmi</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Meidän riffimme</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Eri rytmi</span></button>
+          </div>
+        </div>
+
+        <h3>5. Tarkista epäilyttävät kohdat yksitellen</h3>
+        <p>Jos jokin kuulostaa väärältä, soita vain se sävel ja sitä edeltävä. Kokeile sitten yhtä nauhaa ylempää ja yhtä nauhaa alempaa. Usein kyse on vain yhdestä nauhasta tai viereisestä kielestä.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Ratkaisu</h4>
+          <p>Kolmas sävel oli väärin: tabulatuurissa oli A-kielen 2. nauha, mutta oikeasti soitetaan 3. nauhaa.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Tabulatuurin mukaan</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Soitettuna</span></button>
+          </div>
+        </div>
+
+        <h3>Myös sormitus voi olla eri</h3>
+        <p>Saman sävelen voi usein soittaa monessa paikassa. Jos videolla käytetään eri paikkaa kuin tabulatuurissa, molemmat voivat silti olla oikein. Ratkaisevaa on, mitä kuulet.</p>
+
+        <div class="article-highlight-box">
+          <h4>Tabulatuurit ovat vanhempia kuin luulet</h4>
+          <p>Luutunsoittajat kirjoittivat tabulatuureja jo yli 500 vuotta sitten. Vuonna 1507 Venetsiassa ilmestyivät ensimmäiset painetut luuttukirjat, tekijänä Francesco Spinacino. Italiassa korkein kieli oli tuolloin yleensä <strong>alimpana</strong>. Ranskassa käytettiin numeroiden sijaan <strong>kirjaimia</strong>: a tarkoitti vapaata kieltä, b 1. nauhaa. Vuonna 1536 espanjalainen Luis de Milán kirjoitti numeroita ja sijoitti korkeimman kielen ylimmäksi, aivan kuten nykyään.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tabulatuuri →</button>
         </div>
       </div>
     `

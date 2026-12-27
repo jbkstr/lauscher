@@ -20,7 +20,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "0 علامتیں",
       "ar": "0 علامات تحويل",
       sv: "0 förtecken",
-      el: "0 αλλοιώσεις"
+      el: "0 αλλοιώσεις",
+      fi: "0 etumerkkiä"
     }),
     majorName: text({
       "de": "C-Dur",
@@ -37,7 +38,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "C میجر",
       "ar": "C كبير",
       sv: "C-dur",
-      el: "Ντο μείζονα"
+      el: "Ντο μείζονα",
+      fi: "C-duuri"
     }),
     minorName: text({
       "de": "a-Moll",
@@ -54,7 +56,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "A مائنر",
       "ar": "A صغير",
       sv: "a-moll",
-      el: "Λα ελάσσονα"
+      el: "Λα ελάσσονα",
+      fi: "a-molli"
     }),
     rootMidi: 60,
     minorMidi: 57,
@@ -73,7 +76,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "کوئی شارپ یا فلیٹ نہیں (صرف سفید کنجیاں)",
       "ar": "بلا دييز أو بيمول (المفاتيح البيضاء فقط)",
       sv: "Inga kors eller b (bara stamtoner)",
-      el: "Χωρίς διέσεις και υφέσεις (μόνο λευκά πλήκτρα)"
+      el: "Χωρίς διέσεις και υφέσεις (μόνο λευκά πλήκτρα)",
+      fi: "Ei ylennyksiä eikä alennuksia (vain valkoiset koskettimet)"
     }),
     chords: text({
       "de": "I C · ii Dm · iii Em · IV F · V G · vi Am",
@@ -90,7 +94,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I C · ii Dm · iii Em · IV F · V G · vi Am",
       "ar": "I C · ii Dm · iii Em · IV F · V G · vi Am",
       sv: "I C · ii Dm · iii Em · IV F · V G · vi Am",
-      el: "I C · ii Dm · iii Em · IV F · V G · vi Am"
+      el: "I C · ii Dm · iii Em · IV F · V G · vi Am",
+      fi: "I C · ii Dm · iii Em · IV F · V G · vi Am"
     }),
     instrumentTip: text({
       "de": "Standard-Einstieg auf Klavier, Blockflöte & für Gesangs-Übungen",
@@ -107,7 +112,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "پیانو، بانسری اور ووکل وارم اپ کا کلاسک نقطہ آغاز",
       "ar": "نقطة البداية الكلاسيكية على البيانو والريكوردر وإحماء الصوت",
       sv: "Klassisk start på piano, blockflöjt & i sånguppvärmning",
-      el: "Κλασική αρχή στο πιάνο, στη φλογέρα και στο ζέσταμα φωνής"
+      el: "Κλασική αρχή στο πιάνο, στη φλογέρα και στο ζέσταμα φωνής",
+      fi: "Klassinen aloitussävellaji pianolla, nokkahuilulla ja äänenavauksessa"
     })
   },
   {
@@ -129,7 +135,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "G میجر",
       "ar": "G كبير",
       sv: "G-dur",
-      el: "Σολ μείζονα"
+      el: "Σολ μείζονα",
+      fi: "G-duuri"
     }),
     minorName: text({
       "de": "e-Moll",
@@ -146,7 +153,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "E مائنر",
       "ar": "E صغير",
       sv: "e-moll",
-      el: "Μι ελάσσονα"
+      el: "Μι ελάσσονα",
+      fi: "e-molli"
     }),
     rootMidi: 55,
     minorMidi: 52,
@@ -165,7 +173,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "1♯: F# (G تک لیڈنگ ٹون)",
       "ar": "1♯: F♯ (النغمة الحساسة نحو G)",
       sv: "1♯: fiss (ledton till G)",
-      el: "1♯: φα♯ (προσαγωγέας της σολ)"
+      el: "1♯: φα♯ (προσαγωγέας της σολ)",
+      fi: "1♯: fis (G-duurin johtosävel)"
     }),
     chords: text({
       "de": "I G · ii Am · iii Hm · IV C · V D · vi Em",
@@ -182,7 +191,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I G · ii Am · iii Bm · IV C · V D · vi Em",
       "ar": "I G · ii Am · iii Bm · IV C · V D · vi Em",
       sv: "I G · ii Am · iii Bm · IV C · V D · vi Em",
-      el: "I G · ii Am · iii Bm · IV C · V D · vi Em"
+      el: "I G · ii Am · iii Bm · IV C · V D · vi Em",
+      fi: "I G · ii Am · iii Hm · IV C · V D · vi Em"
     }),
     instrumentTip: text({
       "de": "Sehr beliebt bei Streichern (leere G/D/A/E-Saiten) & Akustikgitarre",
@@ -199,7 +209,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "اسٹرنگز (کھلے G/D/A/E تار) اور ایکوسٹک گٹار کی پسندیدہ کلید",
       "ar": "محبوب جداً للوتريات القوسية (الأوتار المطلقة G/D/A/E) والجيتار الأكوستيك",
       sv: "Älskad av stråkar (lösa strängar G/D/A/E) & akustisk gitarr",
-      el: "Αγαπημένη των εγχόρδων με δοξάρι (ανοιχτές χορδές σολ/ρε/λα/μι) και της ακουστικής κιθάρας"
+      el: "Αγαπημένη των εγχόρδων με δοξάρι (ανοιχτές χορδές σολ/ρε/λα/μι) και της ακουστικής κιθάρας",
+      fi: "Jousisoittajien (vapaat kielet G/D/A/E) ja akustisen kitaran suosikki"
     })
   },
   {
@@ -221,7 +232,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "D میجر",
       "ar": "D كبير",
       sv: "D-dur",
-      el: "Ρε μείζονα"
+      el: "Ρε μείζονα",
+      fi: "D-duuri"
     }),
     minorName: text({
       "de": "h-Moll",
@@ -238,7 +250,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "B مائنر",
       "ar": "B صغير",
       sv: "b-moll",
-      el: "Σι ελάσσονα"
+      el: "Σι ελάσσονα",
+      fi: "h-molli"
     }),
     rootMidi: 62,
     minorMidi: 59,
@@ -257,7 +270,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "2♯: F#, C#",
       "ar": "2♯: F♯, C♯",
       sv: "2♯: fiss, ciss",
-      el: "2♯: φα♯, ντο♯"
+      el: "2♯: φα♯, ντο♯",
+      fi: "2♯: fis, cis"
     }),
     chords: text({
       "de": "I D · ii Em · iii F#m · IV G · V A · vi Hm",
@@ -274,7 +288,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I D · ii Em · iii F#m · IV G · V A · vi Bm",
       "ar": "I D · ii Em · iii F♯m · IV G · V A · vi Bm",
       sv: "I D · ii Em · iii F#m · IV G · V A · vi Bm",
-      el: "I D · ii Em · iii F♯m · IV G · V A · vi Bm"
+      el: "I D · ii Em · iii F♯m · IV G · V A · vi Bm",
+      fi: "I D · ii Em · iii F#m · IV G · V A · vi Hm"
     }),
     instrumentTip: text({
       "de": "Brillante Orchester-Festtonart (Trompeten in D, Violine, Cello)",
@@ -291,7 +306,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "روشن اور پُروقار آرکسٹرا کلید (وائلن، چیلّو اور باروک ٹرمپٹ)",
       "ar": "مقام أوركسترالي مشرق واحتفالي (أبواق الباروك، الكمان، التشيلو)",
       sv: "Strålande festlig orkestertonart (barocktrumpeter, violin, cello)",
-      el: "Λαμπερή, γιορτινή ορχηστρική τονικότητα (τρομπέτες του μπαρόκ, βιολί, τσέλο)"
+      el: "Λαμπερή, γιορτινή ορχηστρική τονικότητα (τρομπέτες του μπαρόκ, βιολί, τσέλο)",
+      fi: "Loistelias, juhlava orkesterisävellaji (barokkitrumpetit, viulu, sello)"
     })
   },
   {
@@ -313,7 +329,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "A میجر",
       "ar": "A كبير",
       sv: "A-dur",
-      el: "Λα μείζονα"
+      el: "Λα μείζονα",
+      fi: "A-duuri"
     }),
     minorName: text({
       "de": "fis-Moll",
@@ -330,7 +347,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "F# مائنر",
       "ar": "F♯ صغير",
       sv: "fiss-moll",
-      el: "Φα♯ ελάσσονα"
+      el: "Φα♯ ελάσσονα",
+      fi: "fis-molli"
     }),
     rootMidi: 57,
     minorMidi: 54,
@@ -349,7 +367,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "3♯: F#, C#, G#",
       "ar": "3♯: F♯, C♯, G♯",
       sv: "3♯: fiss, ciss, giss",
-      el: "3♯: φα♯, ντο♯, σολ♯"
+      el: "3♯: φα♯, ντο♯, σολ♯",
+      fi: "3♯: fis, cis, gis"
     }),
     chords: text({
       "de": "I A · ii Hm · iii C#m · IV D · V E · vi F#m",
@@ -366,7 +385,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I A · ii Bm · iii C#m · IV D · V E · vi F#m",
       "ar": "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m",
       sv: "I A · ii Bm · iii C#m · IV D · V E · vi F#m",
-      el: "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m"
+      el: "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m",
+      fi: "I A · ii Hm · iii C#m · IV D · V E · vi F#m"
     }),
     instrumentTip: text({
       "de": "Offen, warm & brillant auf Gitarre und Streichinstrumenten",
@@ -383,7 +403,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "گٹار اور اسٹرنگز پر کھلی، چمکدار اور آرام دہ",
       "ar": "مفتوح ومشرق وسلس على الجيتار والوتريات معاً",
       sv: "Öppen, lysande och lättspelad på gitarr och stråkar",
-      el: "Ανοιχτή, λαμπερή και άνετη σε κιθάρα και έγχορδα"
+      el: "Ανοιχτή, λαμπερή και άνετη σε κιθάρα και έγχορδα",
+      fi: "Avoin, hehkuva ja vaivaton kitaralla ja jousilla"
     })
   },
   {
@@ -405,7 +426,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "E میجر",
       "ar": "E كبير",
       sv: "E-dur",
-      el: "Μι μείζονα"
+      el: "Μι μείζονα",
+      fi: "E-duuri"
     }),
     minorName: text({
       "de": "cis-Moll",
@@ -422,7 +444,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "C# مائنر",
       "ar": "C♯ صغير",
       sv: "ciss-moll",
-      el: "Ντο♯ ελάσσονα"
+      el: "Ντο♯ ελάσσονα",
+      fi: "cis-molli"
     }),
     rootMidi: 64,
     minorMidi: 61,
@@ -441,7 +464,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "4♯: F#, C#, G#, D#",
       "ar": "4♯: F♯, C♯, G♯, D♯",
       sv: "4♯: fiss, ciss, giss, diss",
-      el: "4♯: φα♯, ντο♯, σολ♯, ρε♯"
+      el: "4♯: φα♯, ντο♯, σολ♯, ρε♯",
+      fi: "4♯: fis, cis, gis, dis"
     }),
     chords: text({
       "de": "I E · ii F#m · iii G#m · IV A · V H · vi C#m",
@@ -458,7 +482,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I E · ii F#m · iii G#m · IV A · V B · vi C#m",
       "ar": "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m",
       sv: "I E · ii F#m · iii G#m · IV A · V B · vi C#m",
-      el: "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m"
+      el: "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m",
+      fi: "I E · ii F#m · iii G#m · IV A · V H · vi C#m"
     }),
     instrumentTip: text({
       "de": "Klassische E-Gitarren-, Blues- & Rock-Tonart (leere tiefe E-Saite)",
@@ -475,7 +500,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "الیکٹرک گٹار، بلوز اور کلاسک راک کی خاص کلید",
       "ar": "البصمة الأبرز للجيتار الكهربائي والبلوز والروك الكلاسيكي (وتر E الجهير المطلق)",
       sv: "Elgitarrens, bluesens & den klassiska rockens tonart (låg lös E-sträng)",
-      el: "Χαρακτηριστική για ηλεκτρική κιθάρα, μπλουζ και κλασικό ροκ (χαμηλή ανοιχτή χορδή μι)"
+      el: "Χαρακτηριστική για ηλεκτρική κιθάρα, μπλουζ και κλασικό ροκ (χαμηλή ανοιχτή χορδή μι)",
+      fi: "Sähkökitaran, bluesin ja klassisen rockin sävellaji (vapaa matala E-kieli)"
     })
   },
   {
@@ -497,7 +523,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "B میجر (= Cb میجر)",
       "ar": "B كبير (= Cb كبير)",
       sv: "B-dur (= Cess-dur)",
-      el: "Σι μείζονα (= Ντο♭ μείζονα)"
+      el: "Σι μείζονα (= Ντο♭ μείζονα)",
+      fi: "H-duuri (= Ces-duuri)"
     }),
     minorName: text({
       "de": "gis-Moll (= as-Moll)",
@@ -514,7 +541,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "G# مائنر (= Ab مائنر)",
       "ar": "G♯ صغير (= Ab صغير)",
       sv: "giss-moll (= ass-moll)",
-      el: "Σολ♯ ελάσσονα (= Λα♭ ελάσσονα)"
+      el: "Σολ♯ ελάσσονα (= Λα♭ ελάσσονα)",
+      fi: "gis-molli (= as-molli)"
     }),
     rootMidi: 59,
     minorMidi: 56,
@@ -533,7 +561,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "5♯: F#, C#, G#, D#, A# (این ہارمونک Cb میجر 7♭)",
       "ar": "5♯: F♯, C♯, G♯, D♯, A♯ (المرادف الإنهارموني لـ Cb كبير ذي 7♭)",
       sv: "5♯: fiss, ciss, giss, diss, aiss (enharmoniskt: Cess-dur med 7♭)",
-      el: "5♯: φα♯, ντο♯, σολ♯, ρε♯, λα♯ (εναρμόνια Ντο♭ μείζονα με 7♭)"
+      el: "5♯: φα♯, ντο♯, σολ♯, ρε♯, λα♯ (εναρμόνια Ντο♭ μείζονα με 7♭)",
+      fi: "5♯: fis, cis, gis, dis, ais (enharmonisesti Ces-duuri, 7♭)"
     }),
     chords: text({
       "de": "I H · ii C#m · iii D#m · IV E · V F# · vi G#m",
@@ -550,7 +579,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I B · ii C#m · iii D#m · IV E · V F# · vi G#m",
       "ar": "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m",
       sv: "I B · ii C#m · iii D#m · IV E · V F# · vi G#m",
-      el: "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m"
+      el: "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m",
+      fi: "I H · ii C#m · iii D#m · IV E · V F# · vi G#m"
     }),
     instrumentTip: text({
       "de": "Liegt durch alle 5 schwarzen Tasten erstaunlich bequem unter den Fingern am Klavier",
@@ -567,7 +597,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "پیانو پر پانچوں کالی کنجیوں کے فطری ملاپ سے انگلیوں کے نیچے حیران کن آرام دہ",
       "ar": "مريح على نحو مفاجئ على البيانو لأن المفاتيح السوداء الخمسة توافق شكل اليد الطبيعي",
       sv: "Förvånansvärt bekväm för pianofingrar, eftersom alla 5 svarta tangenter ligger naturligt i handen",
-      el: "Αναπάντεχα βολική στο πιάνο, γιατί και τα 5 μαύρα πλήκτρα πέφτουν φυσικά κάτω από τα δάχτυλα"
+      el: "Αναπάντεχα βολική στο πιάνο, γιατί και τα 5 μαύρα πλήκτρα πέφτουν φυσικά κάτω από τα δάχτυλα",
+      fi: "Pianolla yllättävän mukava sormille, koska kaikki 5 mustaa kosketinta osuvat luonnostaan kohdalleen"
     })
   },
   {
@@ -589,7 +620,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "F# میجر / Gb میجر",
       "ar": "F♯ كبير / Gb كبير",
       sv: "Fiss-dur / Gess-dur",
-      el: "Φα♯ μείζονα / Σολ♭ μείζονα"
+      el: "Φα♯ μείζονα / Σολ♭ μείζονα",
+      fi: "Fis-duuri / Ges-duuri"
     }),
     minorName: text({
       "de": "dis-Moll / es-Moll",
@@ -606,7 +638,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "D# مائنر / Eb مائنر",
       "ar": "D♯ صغير / Eb صغير",
       sv: "diss-moll / ess-moll",
-      el: "Ρε♯ ελάσσονα / Μι♭ ελάσσονα"
+      el: "Ρε♯ ελάσσονα / Μι♭ ελάσσονα",
+      fi: "dis-molli / es-molli"
     }),
     rootMidi: 54,
     minorMidi: 51,
@@ -625,7 +658,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "6♯ (F#, C#, G#, D#, A#, E#) یا 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
       "ar": "6♯ (F♯, C♯, G♯, D♯, A♯, E♯) أو 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
       sv: "6♯ (fiss, ciss, giss, diss, aiss, eiss) eller 6♭ (bess, ess, ass, dess, gess, cess)",
-      el: "6♯ (φα♯, ντο♯, σολ♯, ρε♯, λα♯, μι♯) ή 6♭ (σι♭, μι♭, λα♭, ρε♭, σολ♭, ντο♭)"
+      el: "6♯ (φα♯, ντο♯, σολ♯, ρε♯, λα♯, μι♯) ή 6♭ (σι♭, μι♭, λα♭, ρε♭, σολ♭, ντο♭)",
+      fi: "6♯ (fis, cis, gis, dis, ais, eis) tai 6♭ (b, es, as, des, ges, ces)"
     }),
     chords: text({
       "de": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm",
@@ -642,7 +676,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
       "ar": "I F♯/Gb · ii G♯m/Abm · IV B/Cb · V C♯/Db · vi D♯m/Ebm",
       sv: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
-      el: "I F♯/G♭ · ii G♯m/A♭m · iii A♯m/B♭m · IV B/C♭ · V C♯/D♭ · vi D♯m/E♭m"
+      el: "I F♯/G♭ · ii G♯m/A♭m · iii A♯m/B♭m · IV B/C♭ · V C♯/D♭ · vi D♯m/E♭m",
+      fi: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm"
     }),
     instrumentTip: text({
       "de": "Die Gegenüberstellung zu C-Dur im Zirkel (Tritonus-Pol!). Enharmonischer Brückenpunkt",
@@ -659,7 +694,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "دائرے میں C میجر کے عین مقابل (ٹرائی ٹون قطب) — این ہارمونک چوراہا",
       "ar": "مقابل C كبير تماماً في الدائرة (قطب الترايتون!). ملتقى الترادف الإنهارموني",
       sv: "Ligger mitt emot C-dur i cirkeln (tritonuspolen!). Enharmonisk vägkorsning",
-      el: "Ακριβώς απέναντι από την Ντο μείζονα στον κύκλο (πόλος του τριτόνου!). Εναρμόνιο σταυροδρόμι"
+      el: "Ακριβώς απέναντι από την Ντο μείζονα στον κύκλο (πόλος του τριτόνου!). Εναρμόνιο σταυροδρόμι",
+      fi: "Kvinttiympyrässä täsmälleen C-duuria vastapäätä (tritonuksen päässä!). Enharmonian risteys"
     })
   },
   {
@@ -681,7 +717,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "Db میجر (= C# میجر)",
       "ar": "Db كبير (= C♯ كبير)",
       sv: "Dess-dur (= Ciss-dur)",
-      el: "Ρε♭ μείζονα (= Ντο♯ μείζονα)"
+      el: "Ρε♭ μείζονα (= Ντο♯ μείζονα)",
+      fi: "Des-duuri (= Cis-duuri)"
     }),
     minorName: text({
       "de": "b-Moll (= ais-Moll)",
@@ -698,7 +735,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "Bb مائنر (= A# مائنر)",
       "ar": "Bb صغير (= A♯ صغير)",
       sv: "bess-moll (= aiss-moll)",
-      el: "Σι♭ ελάσσονα (= Λα♯ ελάσσονα)"
+      el: "Σι♭ ελάσσονα (= Λα♯ ελάσσονα)",
+      fi: "b-molli (= ais-molli)"
     }),
     rootMidi: 61,
     minorMidi: 58,
@@ -717,7 +755,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "5♭: Bb, Eb, Ab, Db, Gb (این ہارمونک C# میجر 7♯)",
       "ar": "5♭: Bb, Eb, Ab, Db, Gb (المرادف الإنهارموني لـ C♯ كبير ذي 7♯)",
       sv: "5♭: bess, ess, ass, dess, gess (enharmoniskt: Ciss-dur med 7♯)",
-      el: "5♭: σι♭, μι♭, λα♭, ρε♭, σολ♭ (εναρμόνια Ντο♯ μείζονα με 7♯)"
+      el: "5♭: σι♭, μι♭, λα♭, ρε♭, σολ♭ (εναρμόνια Ντο♯ μείζονα με 7♯)",
+      fi: "5♭: b, es, as, des, ges (enharmonisesti Cis-duuri, 7♯)"
     }),
     chords: text({
       "de": "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
@@ -734,7 +773,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
       "ar": "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
       sv: "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
-      el: "I D♭ · ii E♭m · iii Fm · IV G♭ · V A♭ · vi B♭m"
+      el: "I D♭ · ii E♭m · iii Fm · IV G♭ · V A♭ · vi B♭m",
+      fi: "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm"
     }),
     instrumentTip: text({
       "de": "Beliebte romantische Klavier-, Soul- & Jazzballaden-Tonart (samtig durch schwarze Tasten)",
@@ -751,7 +791,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "رومانوی پیانو، سول اور جاز بیلڈز کی مخملی کلید",
       "ar": "مفضل جداً في البيانو الرومانسي والسول وبالادات الجاز (مخملي تحت المفاتيح السوداء)",
       sv: "Älskad i romantisk pianomusik, soul & jazzballader (sammetslen på de svarta tangenterna)",
-      el: "Αγαπημένη για ρομαντικό πιάνο, soul και μπαλάντες της τζαζ (βελούδινη στα μαύρα πλήκτρα)"
+      el: "Αγαπημένη για ρομαντικό πιάνο, soul και μπαλάντες της τζαζ (βελούδινη στα μαύρα πλήκτρα)",
+      fi: "Romanttisen pianomusiikin, soulin ja jazzballadien rakastettu sävellaji (samettinen mustilla koskettimilla)"
     })
   },
   {
@@ -773,7 +814,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "Ab میجر",
       "ar": "Ab كبير",
       sv: "Ass-dur",
-      el: "Λα♭ μείζονα"
+      el: "Λα♭ μείζονα",
+      fi: "As-duuri"
     }),
     minorName: text({
       "de": "f-Moll",
@@ -790,7 +832,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "F مائنر",
       "ar": "F صغير",
       sv: "f-moll",
-      el: "Φα ελάσσονα"
+      el: "Φα ελάσσονα",
+      fi: "f-molli"
     }),
     rootMidi: 56,
     minorMidi: 53,
@@ -809,7 +852,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "4♭: Bb, Eb, Ab, Db",
       "ar": "4♭: Bb, Eb, Ab, Db",
       sv: "4♭: bess, ess, ass, dess",
-      el: "4♭: σι♭, μι♭, λα♭, ρε♭"
+      el: "4♭: σι♭, μι♭, λα♭, ρε♭",
+      fi: "4♭: b, es, as, des"
     }),
     chords: text({
       "de": "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
@@ -826,7 +870,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
       "ar": "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
       sv: "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
-      el: "I A♭ · ii B♭m · iii Cm · IV D♭ · V E♭ · vi Fm"
+      el: "I A♭ · ii B♭m · iii Cm · IV D♭ · V E♭ · vi Fm",
+      fi: "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm"
     }),
     instrumentTip: text({
       "de": "Sehr häufig in Jazz-Standards, Blasorchestern & Pop-Balladen",
@@ -843,7 +888,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "جاز اسٹینڈرڈز، ونڈ بینڈز اور R&B بیلڈز کی مقبول کلید",
       "ar": "نجم معايير الجاز وفرق النفخ وبالادات الـ R&B والبوب",
       sv: "Stor favorit för jazzstandards, blåsorkester & R&B-/popballader",
-      el: "Πολύ αγαπημένη για στάνταρ της τζαζ, μπάντες πνευστών και μπαλάντες R&B/ποπ"
+      el: "Πολύ αγαπημένη για στάνταρ της τζαζ, μπάντες πνευστών και μπαλάντες R&B/ποπ",
+      fi: "Jazzstandardien, puhallinorkesterien ja R&B-/popballadien suosikki"
     })
   },
   {
@@ -865,7 +911,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "Eb میجر",
       "ar": "Eb كبير",
       sv: "Ess-dur",
-      el: "Μι♭ μείζονα"
+      el: "Μι♭ μείζονα",
+      fi: "Es-duuri"
     }),
     minorName: text({
       "de": "c-Moll",
@@ -882,7 +929,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "C مائنر",
       "ar": "C صغير",
       sv: "c-moll",
-      el: "Ντο ελάσσονα"
+      el: "Ντο ελάσσονα",
+      fi: "c-molli"
     }),
     rootMidi: 63,
     minorMidi: 60,
@@ -901,7 +949,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "3♭: Bb, Eb, Ab",
       "ar": "3♭: Bb, Eb, Ab",
       sv: "3♭: bess, ess, ass",
-      el: "3♭: σι♭, μι♭, λα♭"
+      el: "3♭: σι♭, μι♭, λα♭",
+      fi: "3♭: b, es, as"
     }),
     chords: text({
       "de": "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
@@ -918,7 +967,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
       "ar": "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
       sv: "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
-      el: "I E♭ · ii Fm · iii Gm · IV A♭ · V B♭ · vi Cm"
+      el: "I E♭ · ii Fm · iii Gm · IV A♭ · V B♭ · vi Cm",
+      fi: "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm"
     }),
     instrumentTip: text({
       "de": "Helden-Tonart (Beethoven Eroica), Heimat für Altsaxophon & B-/Es-Bläser",
@@ -935,7 +985,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "بہادرانہ سمفنی کلید؛ آلٹو سیکسوفون اور براس کے لیے بہترین",
       "ar": "مقام سيمفوني بطولي (سيمفونية بيتهوفن «إيرويكا»)؛ مثالي للألتو ساكسفون والنحاسيات",
       sv: "Heroisk symfonitonart (Beethovens Eroica), passar altsaxofon & bleck perfekt",
-      el: "Ηρωική τονικότητα συμφωνιών (Μπετόβεν, «Ηρωική»), ιδανική για άλτο σαξόφωνο και χάλκινα"
+      el: "Ηρωική τονικότητα συμφωνιών (Μπετόβεν, «Ηρωική»), ιδανική για άλτο σαξόφωνο και χάλκινα",
+      fi: "Sankarillinen sinfoniasävellaji (Beethovenin Eroica); alttosaksofonin ja vaskien mieluisa alue"
     })
   },
   {
@@ -957,7 +1008,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "Bb میجر",
       "ar": "Bb كبير",
       sv: "Bess-dur",
-      el: "Σι♭ μείζονα"
+      el: "Σι♭ μείζονα",
+      fi: "B-duuri"
     }),
     minorName: text({
       "de": "g-Moll",
@@ -974,7 +1026,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "G مائنر",
       "ar": "G صغير",
       sv: "g-moll",
-      el: "Σολ ελάσσονα"
+      el: "Σολ ελάσσονα",
+      fi: "g-molli"
     }),
     rootMidi: 58,
     minorMidi: 55,
@@ -993,7 +1046,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "2♭: Bb, Eb",
       "ar": "2♭: Bb, Eb",
       sv: "2♭: bess, ess",
-      el: "2♭: σι♭, μι♭"
+      el: "2♭: σι♭, μι♭",
+      fi: "2♭: b, es"
     }),
     chords: text({
       "de": "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
@@ -1010,7 +1064,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
       "ar": "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
       sv: "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
-      el: "I B♭ · ii Cm · iii Dm · IV E♭ · V F · vi Gm"
+      el: "I B♭ · ii Cm · iii Dm · IV E♭ · V F · vi Gm",
+      fi: "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm"
     }),
     instrumentTip: text({
       "de": "Die Parade-Tonart für Jazz, Bigband, Blaskapelle & B-Trompete/Klarinette",
@@ -1027,7 +1082,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "جاز، بگ بینڈ، Bb ٹرمپٹ اور کلارنیٹ کی مرکزی کلید",
       "ar": "المقام الملكي للجاز والبيغ باند وفرق النفخ وآلات الترومبيت والكلارينيت في Bb",
       sv: "Vardagstonart för jazz, storband, blåsorkester & B♭-trumpet/klarinett",
-      el: "Καθημερινή τονικότητα για τζαζ, big band, μπάντες χάλκινων και τρομπέτες/κλαρινέτα σε Σι♭"
+      el: "Καθημερινή τονικότητα για τζαζ, big band, μπάντες χάλκινων και τρομπέτες/κλαρινέτα σε Σι♭",
+      fi: "Jazzin, big bandin, puhallinorkesterien sekä B-trumpettien ja B-klarinettien perussävellaji"
     })
   },
   {
@@ -1049,7 +1105,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "F میجر",
       "ar": "F كبير",
       sv: "F-dur",
-      el: "Φα μείζονα"
+      el: "Φα μείζονα",
+      fi: "F-duuri"
     }),
     minorName: text({
       "de": "d-Moll",
@@ -1066,7 +1123,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "D مائنر",
       "ar": "D صغير",
       sv: "d-moll",
-      el: "Ρε ελάσσονα"
+      el: "Ρε ελάσσονα",
+      fi: "d-molli"
     }),
     rootMidi: 53,
     minorMidi: 62,
@@ -1085,7 +1143,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "1♭: Bb (B♮ کو آدھا قدم نیچے کر کے Bb)",
       "ar": "1♭: Bb (خفض B الطبيعية إلى Bb)",
       sv: "1♭: bess (b blir bess)",
-      el: "1♭: σι♭ (η σι γίνεται σι♭)"
+      el: "1♭: σι♭ (η σι γίνεται σι♭)",
+      fi: "1♭: b (h alennettuna b:ksi)"
     }),
     chords: text({
       "de": "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
@@ -1102,7 +1161,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
       "ar": "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
       sv: "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
-      el: "I F · ii Gm · iii Am · IV B♭ · V C · vi Dm"
+      el: "I F · ii Gm · iii Am · IV B♭ · V C · vi Dm",
+      fi: "I F · ii Gm · iii Am · IV Bb · V C · vi Dm"
     }),
     instrumentTip: text({
       "de": "Warm-pastoraler Klang; Wohlfühltonart für Hörner, Flöten & Chöre",
@@ -1119,7 +1179,8 @@ registerData("KEYS_CIRCLE_DATA", [
       "ur": "گرم اور دیہاتی گونج؛ کورس، ہارن اور فلوٹ کے لیے آرام دہ",
       "ar": "طابع دافئ وريفي؛ مدى طبيعي ومريح للهورن والفلوت والكورالات",
       sv: "Varm, lantlig klang. Behagligt läge för horn, flöjt & kör",
-      el: "Ζεστός, ποιμενικός ήχος, άνετη περιοχή για κόρνα, φλάουτα και χορωδίες"
+      el: "Ζεστός, ποιμενικός ήχος, άνετη περιοχή για κόρνα, φλάουτα και χορωδίες",
+      fi: "Lämmin, rauhallinen sointi; käyrätorvien, huilujen ja kuorojen mukavuusalue"
     })
   }
 ]);

@@ -93,7 +93,7 @@ The **Knowledge** tab contains interactive theory modules with playable audio ex
 
 ## Languages, Themes & Account
 
-- **15 languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Dansk, Norsk, Polski, Svenska, Türkçe, Ελληνικά, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
+- **16 languages:** Deutsch, English, Español, Français, Italiano, Nederlands, Dansk, Norsk, Polski, Svenska, Suomi, Türkçe, Ελληνικά, Українська, اردو and العربية, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
 - **Themes:** 5 standard themes (*Forest Glade*, *Morning Dew*, *Dusk*, *Ambient*, *Metal*) + **4 unlockable milestone bonus themes** (*Concert Hall*, *Midnight*, *Analog Studio*, *Sound Cosmos*) + **4 color vision themes** (*Red-weak*, *Green-weak*, *Blue-weak*, *No color*), each with light/dark/system modes, plus 3 custom theme slots.
 - **Account:** musician profile, role, weekly goal, break reminder, milestones and musician titles.
 - **Stored on your device:** profile, practice progress and settings are kept in `localStorage` and are not sent to the developer. The web version also caches its files for offline use, and the native apps keep a backup copy in the app's own storage. Device backups may include app data. See the [privacy policy](https://jbkstr.github.io/lauscher/privacy.html?lang=en) and [legal notice](https://jbkstr.github.io/lauscher/imprint.html?lang=en). Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.
@@ -139,7 +139,7 @@ In a fresh checkout, fetch the samples first (needs access to the private sample
 scripts/samples.sh pull
 ```
 
-**Project check & logic tests** (file references, JS syntax, global name collisions, undefined names, dead DOM IDs, translations in all 15 languages, glossary, color contrast, PWA files, bundle status and more than 900 Node-VM logic tests):
+**Project check & logic tests** (file references, JS syntax, global name collisions, undefined names, dead DOM IDs, translations in all 16 languages, glossary, color contrast, PWA files, bundle status and more than 900 Node-VM logic tests):
 
 ```bash
 python3 scripts/check-project.py          # full check incl. logic tests

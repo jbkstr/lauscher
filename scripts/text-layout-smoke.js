@@ -179,7 +179,7 @@
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
-  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/ };
+  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/, fi: /[üÜß]/ };
   const GERMAN_CHAR_RE_DEFAULT = /[äöüÄÖÜß]/;
   const BRAND_RE = /Lauscheb(ä|ae)r\w*|Lauscher\w*/g;
 
@@ -1228,14 +1228,15 @@
         for (let i = 1; i < m[0].length; i++) {
           range.setStart(n, m.index + i);
           range.setEnd(n, m.index + i + 1);
-          const r = range.getClientRects()[0];
+          // Nach ­ (&shy;) liefert Chrome zuerst das Rechteck des Trennstrichs, dann das des Zeichens
+          const r = [...range.getClientRects()].at(-1);
           if (r && lineIndexOf(lines, r) !== tok.line) { breakAt = i; break; }
         }
         if (breakAt < 1) continue;
         // Der Rest des Wortes steht in der nächsten Zeile (wichtig für „Zeile beginnt mit …“)
         range.setStart(n, m.index + breakAt);
         range.setEnd(n, m.index + breakAt + 1);
-        const contRect = range.getClientRects()[0];
+        const contRect = [...range.getClientRects()].at(-1);
         if (contRect) tokens.push({ text: m[0].slice(breakAt), node: n, start: m.index + breakAt, line: lineIndexOf(lines, contRect), cont: true });
         const before = m[0][breakAt - 1];
         if (OK_BREAK_AFTER.has(before) || URLISH_RE.test(m[0])) continue;

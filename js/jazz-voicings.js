@@ -69,7 +69,7 @@ function generateJazzExercise() {
 
 function jazzToneRole(degree) {
   return {
-    1: tr("Grundton", "Root"), 3: tr("Terz", "Third"), 5: tr("Quinte", "Fifth"),
+    1: getChordRootLabel(), 3: tr("Terz", "Third"), 5: tr("Quinte", "Fifth"),
     7: tr("Septime", "Seventh"), 9: tr("None", "Ninth")
   }[degree];
 }

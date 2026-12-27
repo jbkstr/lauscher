@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
     sv: "Så fungerar ”Tabb på gehör”",
-    el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»"
+    el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»",
+    fi: "Näin ”Tabulatuuri korvakuulolta” toimii"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
     "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
     sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer.",
-    el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος."
+    el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος.",
+    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku."
   }),
   sections: html({
     de: `
@@ -458,6 +461,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Για να ακούς τις χαμηλές νότες</h4>
         <p>Εδώ βοηθούν πολύ τα ακουστικά. Τα ηχεία του κινητού παίζουν τις βαθιές νότες του μπάσου μόνο σιγά.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kuuntele:</strong> Napauta <strong>Soita</strong>. Kaikki kolme tabulatuuria alkavat samasta kohdasta. <strong>Ensimmäinen sävel</strong> soittaa vain ensimmäisen sävelen, <strong>Fraasi</strong> soittaa kaiken uudelleen.</li>
+        <li><strong>2. Vertaa:</strong> Etsi kohdat, joissa tabulatuurit eroavat, ja kuuntele tarkasti juuri siinä.</li>
+        <li><strong>3. Vastaa:</strong> Napauta sopivaa tabulatuuria. Fraasi soi vielä kerran, ja merkki kulkee mukana. Napautuksella siirryt heti eteenpäin.</li>
+        <li><strong>4. Virheet:</strong> Eroava luku saa kehyksen. <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat vertailtavaksi. Sama fraasi tulee myöhemmin uudelleen.</li>
+      </ul>
+
+      <h3>Neljä tasoa</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1, ylös vai alas:</strong> Kolme tai neljä säveltä. Ratkaisevaa on, missä melodia nousee ja missä laskee.</li>
+        <li><strong>Taso 2, täsmälleen oikea nauha:</strong> Viisi säveltä. Yksi luku on yhden tai kahden nauhan verran pielessä, tai kaksi säveltä on vaihtanut paikkaa.</li>
+        <li><strong>Taso 3, riffejä rytmin kanssa:</strong> Yksi tahti neljän hiljaisen klikin jälkeen. Varret ja palkit näyttävät, mitkä sävelet ovat lyhyitä.</li>
+        <li><strong>Taso 4, etsi virhe:</strong> Nyt tabulatuureja on vain yksi, ja yksi sen luvuista on väärin. Etsi sävel, joka kuulostaa erilaiselta. Ensimmäinen on aina oikein. Vertaa virheen jälkeen vaihtoehtoja <strong>Tabulatuurin mukaan</strong> ja <strong>Soitettuna</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Liian nopea?</h4>
+        <p>Hidasta tempoa. Hyräily auttaa: kun laulat sävelen mukana, huomaat helpommin, onko seuraava korkeampi vai matalampi.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Matalien sävelten kuuleminen</h4>
+        <p>Tässä kuulokkeet ovat parhaat. Puhelimen kaiuttimet toistavat basson matalat sävelet vain hiljaa.</p>
       </div>
     `
   })

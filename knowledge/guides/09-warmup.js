@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ur": "طریقہ کار • ووکل وارم اپ",
     "ar": "كيف يعمل • الإحماء الصوتي",
     sv: "Guide • Sång",
-    el: "Οδηγός • Τραγούδι"
+    el: "Οδηγός • Τραγούδι",
+    fi: "Näin se toimii: Laulaminen"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ur": "رہنمائی والا ووکل وارم اپ کیسے کام کرتا ہے",
     "ar": "كيف يعمل الإحماء الصوتي الموجَّه",
     sv: "Så fungerar sång- & rösträningen",
-    el: "Πώς λειτουργεί το καθοδηγούμενο ζέσταμα φωνής"
+    el: "Πώς λειτουργεί το καθοδηγούμενο ζέσταμα φωνής",
+    fi: "Näin ohjattu äänenavaus toimii"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ur": "کورس ریہرسل، گلوکاری سبق اور گھر کی مشق کے لیے: 5 میں سے کوئی بھی آواز کی رینج (SATB) چنیں اور 5 میں سے ایک پروگرام شروع کریں — سانس کے گولے، لائیو کی بورڈ اور سیمی ٹون کنٹرول کے ساتھ۔",
     "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم.",
     sv: "Perfekt inför körrepetitionen, sånglektionen eller egen övning: välj ett av 5 röstomfång (SATB) och starta ett av 7 strukturerade program, från intensiva andningsövningar och steglösa sirener till skalor, arpeggion och körklang.",
-    el: "Φτιαγμένο για πρόβες χορωδίας, μαθήματα φωνητικής και εξάσκηση στο σπίτι: διάλεξε μία από τις 5 εκτάσεις φωνής (SATB) και ξεκίνα ένα από τα 7 δομημένα προγράμματα, με κύκλο αναπνοής, ζωντανά πλήκτρα και άμεση αλλαγή τονικότητας."
+    el: "Φτιαγμένο για πρόβες χορωδίας, μαθήματα φωνητικής και εξάσκηση στο σπίτι: διάλεξε μία από τις 5 εκτάσεις φωνής (SATB) και ξεκίνα ένα από τα 7 δομημένα προγράμματα, με κύκλο αναπνοής, ζωντανά πλήκτρα και άμεση αλλαγή τονικότητας.",
+    fi: "Tehty kuoroharjoituksiin, laulutunneille ja kotiharjoitteluun: valitse yksi 5 äänialasta (SATB) ja käynnistä yksi 7 ohjelmasta – mukana hengityksen tahdittava pallo, elävä koskettimisto ja sävellajin säätö lennossa."
   }),
   sections: html({
     de: `
@@ -263,6 +266,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>Χειρισμός στο μάθημα και πλήκτρα</h4>
         <p>Με τα κουμπιά επάνω αλλάζεις όποτε θέλεις <strong>φωνητική έκταση (SATB)</strong>, <strong>ήχο</strong> (πιάνο, πιάνο + φωνή ή φωνή) και <strong>τέμπο</strong>. Με τα <strong>κουμπιά των φάσεων</strong> πηδάς κατευθείαν σε άλλο μέρος. Στη διάρκεια της άσκησης υπάρχουν τα <strong>«−1 / +1 ημιτόνιο»</strong> και <strong>«Ξανά»</strong>. Στα <strong>πλήκτρα</strong> από κάτω παίζεις μεμονωμένες νότες αναφοράς.</p>
+      </div>
+    `,
+    fi: `
+      <h3>7 valittavaa ohjelmaa ja äänenavauksen 4 vaihetta</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 ohjelmaa, joista valita:</strong> <strong>Murtosoinnut ja rekisterit</strong> ketteryyteen, <strong>Asteikot (duuri ja molli)</strong>, <strong>Hengitys ja tuki</strong> (4–7–8-rentoutus, Farinellin hengitysportaat 4–10 s, pitkä suhiseva uloshengitys enintään 20 s ja tukiharjoitus), <strong>Sireenit ja rekisterien virtaus</strong> (portaatonta liukua ja elävä sävelkorkeuskäyrä), <strong>Tiivis lämmittely (n. 3 min)</strong> tunnin nopeaan alkuun, <strong>5 minuutin täysi äänenavaus</strong> (kaikki 4 vaihetta, mukana duuri- ja molliasteikot) tai <strong>Kuorohengitys ja intonaatio</strong>.</li>
+        <li><strong>Vaihe 1 – Hengitys ja keho:</strong> Rauhallisesti sykkivä hengityspallo äänteillä <code>ffff / ssss</code> ja kevyet rytmiset impulssit (<code>P – T – K</code>) herättävät hengitystuen puristamatta kurkkua.</li>
+        <li><strong>Vaihe 2 – Resonanssi ja äänen sijoittelu:</strong> Kevyt hyminä ja huulipärinä (<code>Mmm / Brrr</code>) sekä laskevat kvinttihuokaukset (<code>5–4–3–2–1</code>) yhdistävät lempeästi rinta- ja päärekisterin sointia.</li>
+        <li><strong>Vaiheet 3 ja 4 – Asteikot, murtosoinnut ja kuorosointi:</strong> Kokonaiset oktaavin asteikot <strong>duurissa sekä luonnollisessa, harmonisessa ja melodisessa mollissa</strong> ja kolmisointujen ja oktaavin murtosoinnut siirtyvät itsestään puolisävelaskelin valitsemallasi äänialueella (<strong>kuoron keskiala, sopraano, altto, tenori tai basso</strong>), ja lopuksi tulevat vokaalien liuku (<code>U → O → A → E → I</code>) ja kerroksittain rakentuva SATB-loppusointu.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ohjaimet tunnin aikana ja koskettimet</h4>
+        <p>Vaihda yläosan painikkeista milloin tahansa <strong>äänialue (SATB)</strong>, <strong>sointi</strong> (piano, piano + ääni tai ääni) ja <strong>tempo</strong>, tai hyppää osiosta toiseen <strong>vaihepainikkeilla</strong>. Napauta kesken harjoituksen <strong>”−1 / +1 puoliaskel”</strong> ja <strong>”Uudelleen”</strong>, tai soita yksittäisiä vertailusäveliä suoraan alla olevilla <strong>koskettimilla</strong>.</p>
       </div>
     `
   })

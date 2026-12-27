@@ -20,7 +20,8 @@ registerArticle({
     "ur": "میری غلطیاں بار بار کیوں آتی ہیں؟",
     "ar": "لماذا تعود أخطائي؟",
     sv: "Varför kommer mina fel tillbaka?",
-    el: "Γιατί επιστρέφουν τα λάθη μου;"
+    el: "Γιατί επιστρέφουν τα λάθη μου;",
+    fi: "Miksi virheeni palaavat?"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "Lauscher آپ کی الجھنوں کو کیسے دہراتا ہے – اور وقفے وقفے سے سیکھنا اتنا مؤثر کیوں ہے",
     "ar": "كيف يكرّر Lauscher ما تخلط بينه – ولماذا ينجح التعلّم الموزّع على فترات بهذا الشكل",
     sv: "Så tar Lauscher upp det du blandar ihop – och därför fungerar övning med pauser så bra",
-    el: "Πώς ο Lauscher φέρνει πίσω ό,τι μπερδεύεις και γιατί η εξάσκηση με διαλείμματα λειτουργεί τόσο καλά"
+    el: "Πώς ο Lauscher φέρνει πίσω ό,τι μπερδεύεις και γιατί η εξάσκηση με διαλείμματα λειτουργεί τόσο καλά",
+    fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سیکھنا اور طریقہ",
     "ar": "التعلّم والمنهج",
     sv: "Lärande & metod",
-    el: "Μάθηση και μέθοδος"
+    el: "Μάθηση και μέθοδος",
+    fi: "Oppiminen ja menetelmä"
   }),
   render: articleBody(html({
     de: `
@@ -1059,6 +1062,73 @@ registerArticle({
           <li><strong>Μην προσπερνάς τα λάθη:</strong> Μετά από μια λάθος απάντηση χρησιμοποίησε τα κουμπιά για τη σύγκριση A/B και άκου συνειδητά και τους δύο ήχους.</li>
           <li><strong>Λίγο και συχνά:</strong> Πολλοί μικροί γύροι μέσα στην εβδομάδα ταιριάζουν τέλεια με τις αποστάσεις που μεγαλώνουν.</li>
           <li><strong>Άκου, μη μαντεύεις:</strong> Ένα ειλικρινές λάθος βοηθά περισσότερο από μια τυχερή επιτυχία. Δείχνει ακριβώς πού θέλει ακόμη τροφή το αυτί σου.</li>
+        </ul>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Oppimista järjestelmällisesti</span>
+        <h2>Virheesi ovat oma harjoitussuunnitelmasi</h2>
+        <p class="article-lead">
+          Ehkä olet jo huomannut sen: luulit pientä sekstiä suureksi, ja muutaman kysymyksen päästä juuri sama pieni seksti tulee uudelleen vastaan. Se ei ole sattumaa. Lauscher muistaa, mitä sekoitat keskenään, ja tuo sitä takaisin, kunnes se jää mieleen – ilman pisteitä, ilman laskureita, hiljaa taustalla.
+        </p>
+
+        <h3>Mitä taustalla tapahtuu</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ensin lyhyt tauko:</strong> Sekaannus ei koskaan palaa heti, vaan aikaisintaan 2–3 kysymyksen päästä. Silloin sinun täytyy todella tunnistaa se eikä vain muistaa edellistä vastaustasi.</li>
+          <li><strong>Sitten yhä pidemmin välein:</strong> Ensimmäisen oikean vastauksen jälkeen tauko on 5–8 kysymystä, sitten 8–11. Jokainen väli on vähän edellistä pidempi – juuri näin tieto siirtyy pitkäkestoiseen muistiin.</li>
+          <li><strong>Kunnes se todella pysyy:</strong> Tehtävä on opittu vasta, kun vastaat siihen kahdesti heti oikein. Jos sekoitit sen useita kertoja, tarvitaan kolme kertaa.</li>
+          <li><strong>Myös toinen puoli:</strong> Vastaus, jonka valitsit vahingossa, tulee sekin kerran kysyttäväksi. Jokaisessa sekaannuksessa on kaksi puolta – harjoittelet molempia.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Näin se voi näkyä yhdessä harjoituksessa:</strong></div>
+          <div>Kysymys 4: Kuulet pienen sekstin suurena sekstinä. ✗</div>
+          <div>Kysymys 7: Pieni seksti palaa – tällä kertaa oikein. ✓</div>
+          <div>Kysymys 8: Vertailuksi suuri seksti soi kerran.</div>
+          <div>Kysymys 14: Pieni seksti vielä kerran – taas oikein. ✓ Opittu!</div>
+        </div>
+
+        <h3>Päivästä toiseen: heikkojen kohtien painotukset</h3>
+        <p>
+          Meneillään olevan harjoituksen muisti säilyy vain niin kauan kuin sovellus on auki. Jotta vaikeat tehtävät eivät katoaisi uudelleenkäynnistyksessä, Lauscher tallentaa lisäksi pieniä <strong>painotuksia heikoille kohdille</strong>: jokainen virhe nostaa tehtävän painoa ja jokainen heti oikein annettu vastaus laskee sitä. Tavallisessa satunnaisvalinnassa vaikeat tehtävät tulevat silloin jopa neljä kertaa useammin.
+        </p>
+        <p>
+          Ja koska kehityt oikeasti, painotukset haalistuvat itsestään: neljän päivän päästä vanha virhe painaa enää puolet. Mitä olet tällä välin oppinut, palaa itsestään tavalliseen vaihteluun.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Missä se toimii</h5>
+            <p>Kaikissa harjoituksissa, joissa on valmiit vastausvaihtoehdot: intervallit, soinnut, kadenssien asteet, moodit, solmisaatio, nuottien luku, tahtilajit ja taajuusalueet.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Missä se on tarkoituksella pois päältä</h5>
+            <p>Kokeet arvotaan tasapuolisesti, eikä Vain kuuntelu -tilaa pisteytetä. Painotukset ovat vain omalla laitteellasi ja kulkevat mukana profiilin varmuuskopiossa.</p>
+          </div>
+        </div>
+
+        <h3>Miksi tämä toimii niin hyvin</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hajautettu kertaus:</strong> Hermann Ebbinghaus kuvasi unohtamiskäyrän jo 1800-luvulla. Muistitutkimus on sen jälkeen vahvistanut asian yhä uudelleen: mitä kertaamme pitenevin tauoin, pysyy mielessä paljon kauemmin kuin yhdellä kertaa päntätty.</li>
+          <li><strong>Mieleen palauttaminen voittaa uudelleen kuuntelun:</strong> Jokainen kertaus on pieni testi. Aktiivinen muistaminen vahvistaa muistijälkeä enemmän kuin pelkkä uudelleen kuuleminen.</li>
+          <li><strong>Kontrasti terävöittää korvaa:</strong> Kun samankaltaiset soinnit kuulee aivan peräkkäin, korva oppii juuri sen eron, joka ratkaisee.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: tyypillinen sekaannus</h4>
+          <p>Pienen ja suuren sekstin ero on vain yksi puolisävelaskel. Kuuntele molemmat peräkkäin ja keskity sävyyn: pehmeä ja haikea – vai avoin ja kirkas?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Pieni seksti</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Suuri seksti</button>
+          </div>
+        </div>
+
+        <h3>Näin saat siitä eniten irti</h3>
+        <ul class="article-steps-list">
+          <li><strong>Älä ohita virheitä:</strong> Käytä väärän vastauksen jälkeen A/B-vertailun painikkeita ja kuuntele molemmat soinnit ajatuksella.</li>
+          <li><strong>Lyhyesti ja usein:</strong> Monta lyhyttä harjoitushetkeä viikon mittaan sopii piteneviin väleihin täydellisesti.</li>
+          <li><strong>Kuuntele, älä arvaa:</strong> Vilpitön virhe auttaa enemmän kuin onnekas osuma – se näyttää tarkasti, mitä korvasi vielä kaipaa.</li>
         </ul>
       </div>
     `
