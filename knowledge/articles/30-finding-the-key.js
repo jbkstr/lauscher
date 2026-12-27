@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvordan finder du tonearten på gehør?",
     "no": "Hvordan finner du tonearten på gehør?",
     "pl": "Jak rozpoznać tonację ze słuchu?",
+    "cs": "Jak sluchem najít tóninu?",
     "tr": "Bir parçanın tonu kulaktan nasıl bulunur?",
     "uk": "Як визначити тональність на слух?",
     "ur": "سن کر کلید کیسے پہچانیں؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Nyn grundtonen og hør forskel på dur og mol",
     "no": "Nynn grunntonen og hør forskjell på dur og moll",
     "pl": "Zanuć pierwszy stopień gamy i odróżnij dur od moll",
+    "cs": "Zabroukat základní tón a rozlišit dur od moll",
     "tr": "Tonik sesi mırıldan ve majörle minörü ayırt et",
     "uk": "Наспівай тоніку й розрізни мажор і мінор",
     "ur": "بنیادی سُر گنگنائیں اور میجر اور مائنر میں فرق سنیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Find tonearten",
     "no": "Finn tonearten",
     "pl": "Rozpoznawanie tonacji",
+    "cs": "Poslech tóniny",
     "tr": "Tonu bulma",
     "uk": "Визначення тональності",
     "ur": "کلید کی پہچان",
@@ -545,6 +548,60 @@ registerArticle({
         <p>Zatrzymaj nagranie tuż przed końcem jednej z fraz refrenu. Zanuć dźwięk, którym chcesz ją zakończyć. Odszukaj go na fortepianie, klawisz po klawiszu. Nie potrzebujesz słuchu absolutnego. Zbuduj na tym dźwięku trójdźwięk durowy i molowy. Porównaj oba z miejscem, w którym napięcie w refrenie ustępuje.</p>
         <p>Spróbuj w innym miejscu. Melodia może się też kończyć na tercji lub kwincie akordu tonicznego. Nawet lista wszystkich dźwięków nie zawsze wystarcza. Gamy C-dur i a-moll naturalna mają te same siedem dźwięków. Do którego ciągle chcesz wracać, do C czy do A?</p>
         <p>Pasują oba? Niektóre zapętlone ciągi akordów pozostawiają tę kwestię otwartą. Jeśli w zwrotce inny dźwięk daje poczucie spoczynku niż w refrenie, być może zmieniła się tonacja.</p>
+      </div>`,
+    cs: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Jak by podle tebe měla melodie skončit?</h2>
+        <p class="article-lead">Flétna a klavír přestanou hrát těsně před závěrem. Zabroukej do ticha tón, na kterém by podle tebe mohla skladba skončit. Jak se jmenuje, zjistíš hned potom.</p>
+
+        <div class="article-highlight-box">
+          <h3>Tvůj tón ve srovnání</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodie bez závěru</button>
+          </div>
+          <p>Broukej dál a přehrávej si k tomu jednotlivé tóny. Který odpovídá tvému tónu? Když zpíváš o oktávu výš nebo níž, počítá se to také.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Který tón přináší klid?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Flétna zůstane stát na E. Zní u tebe dál E? Zkus teď přistát o celý tón níž na <strong>D</strong>. Poslechni si, jak se přitom uvolní napětí v klavíru. D je tady <strong>základní tón</strong> tóniny.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ověřit se závěrem</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dur, nebo moll?</h3>
+        <p>Broukej si u obou závěrů stejný základní tón. Flétna přistane v obou případech na D. U posledního akordu si všímej nejvyššího tónu klavíru.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D dur</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d moll</button>
+        </div>
+        <p>Hned na začátku slyšíš Fis. Závěr v <strong>D dur</strong> se k němu vrátí. U druhého závěru klesne jen toto Fis o půltón na F. Z velké tercie nad D se tak stane malá. Můžeš tedy změnit barvu závěrečného akordu, zatímco tvůj broukaný tón zůstává stejný.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ještě jednou bez nápovědy</h3>
+          <p>Flétna začíná na E. Kam chceš na konci dojít? Zabroukej svůj závěrečný tón a najdi ho na nástroji. Poslechni si ještě jednou první akord klavíru. Zní durově, nebo mollově?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Druhá melodie</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Odhalit tóninu</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Od posledního tónu flétny, Gis, to jde o půltón nahoru na <strong>A</strong>. Klavír se vrátí k prvnímu akordu. A, C a E dávají <strong>a moll</strong>. Pro A dur by se C muselo zvýšit na Cis.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Broukat s A</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Zkus to s písní</h3>
+        <p>Zastav těsně před koncem řádku refrénu. Zabroukej tón, na kterém by podle tebe měl řádek skončit. Hledej ho klávesu po klávese na klavíru. Absolutní sluch k tomu nepotřebuješ. Zahraj na tomto základním tónu durový a mollový kvintakord a oba porovnej s místem, kde se refrén uklidní.</p>
+        <p>Zopakuj to na druhém místě. Melodie může skončit i na tercii nebo kvintě. A někdy tóninu neprozradí ani všechny tóny dohromady. C dur a přirozená a moll mají stejných sedm tónů. Rozhoduje, jestli tě to pořád táhne zpátky k C, nebo k A.</p>
+        <p>Dává smysl obojí? Některé akordové smyčky to nechávají otevřené. A když se ve sloce usadí jiný základní tón než v refrénu, mohla se změnit tónina.</p>
       </div>`,
     tr: `
       <div class="article-body finding-key">

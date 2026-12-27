@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor træne gehøret?",
     "no": "Hvorfor trene gehøret?",
     "pl": "Po co ćwiczyć słuch muzyczny?",
+    "cs": "Proč vlastně trénovat sluch?",
     "tr": "Neden kulak eğitimi?",
     "uk": "Навіщо розвивати музичний слух?",
     "ur": "کان کی تربیت کیوں ضروری ہے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvad trænede ører giver dig, hvem det passer for, og hvordan du kommer i gang",
     "no": "Hva trente ører gir deg, hvem det passer for, og hvordan du kommer i gang",
     "pl": "Co otwiera wyćwiczone ucho, komu służy i jak zacząć mądrze",
+    "cs": "Co ti trénovaný sluch přinese, pro koho se hodí a jak začít",
     "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
     "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
     "ur": "تربیت یافتہ سماعت کیا دروازے کھولتی ہے، یہ کس کے لیے ہے اور آغاز کیسے کریں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Grundlag og motivation",
     "no": "Grunnlag og motivasjon",
     "pl": "Podstawy i motywacja",
+    "cs": "Základy a motivace",
     "tr": "Temeller & motivasyon",
     "uk": "Основи й мотивація",
     "ur": "بنیاد اور ترغیب",
@@ -552,6 +555,61 @@ registerArticle({
           <li><strong>Krótko i systematycznie:</strong> 5–10 skupionych minut cztery razy w tygodniu daje wielokrotnie więcej niż dwugodzinny maraton raz w niedzielę.</li>
           <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie porównaj <strong>Twój wybór</strong> z <strong>Szukane</strong>.</li>
           <li><strong>Ciekawość zamiast presji:</strong> Pomyłka uczy ucho równie mocno jak trafienie — to porównanie dwóch dźwięków obok siebie kalibruje percepcję.</li>
+        </ul>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Proč trénovat sluch?</span>
+        <h2>Most mezi tvou hlavou a hudbou</h2>
+        <p class="article-lead">
+          Možná to znáš: máš v hlavě melodii nebo posloucháš oblíbenou píseň – ale na nástroji pak dlouho zkoušíš, než najdeš správné tóny. <strong>Sluchová výchova</strong> trénuje přesně toto spojení: co zachytí tvé ucho, hned chápeš jako vzorec, napětí a rytmus.
+        </p>
+
+        <h3>Co ti trénink sluchu konkrétně přinese?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Rychleji odposloucháš melodie a písně:</strong> Místo hádání jednotlivých tónů hned poznáš skoky (<em>„To je kvinta nahoru!“</em>) a typické akordové postupy (<em>„To je I–V–vi–IV!“</em>).</li>
+          <li><strong>Volnější hra, improvizace a skládání:</strong> Kdo ví, jaký pocit vyvolá subdominanta, citlivý tón nebo synkopa, najde při jamování, psaní písní nebo v DAW s jistotou další zvuk, který sedí.</li>
+          <li><strong>Čistší zpěv a jistější souhra:</strong> Tvé ucho dřív pozná, jestli tón opravdu ladí, jak dva hlasy splývají a kde má kapela společný puls.</li>
+          <li><strong>Vnitřně slyšet noty a akordové značky:</strong> Akordový zápis nebo melodie už nejsou němý text – při čtení v duchu slyšíš, co přijde.</li>
+        </ul>
+
+        <h3>Pro koho se tento trénink hodí?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pro začátek a pro zvědavé uši (asi od 8 let)</h5>
+            <p>Nepotřebuješ roky výuky ani dokonalou znalost not. Učíš se hravě poslechem, porovnáváním a objevováním – a od začátku si buduješ skutečné porozumění zvuku.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pro hru na nástroj a zpěv</h5>
+            <p>Ideální, když hraješ na kytaru, klavír nebo dechový nástroj, nebo zpíváš, chceš méně záviset na notách a harmonické souvislosti vnímat přímo v kapele nebo ve sboru.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Pro psaní písní, beaty a produkci</h5>
+            <p>V DAW pomáhá trénovaný sluch rozpoznat kadence, basové linky, groovy a frekvenční role kopáku, malého bubnu a perkusí.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pro pokročilé a přípravu na zkoušky</h5>
+            <p>Úrovně až po tritónovou substituci, všechny chromatické intervaly a volné změny tóniny v solmizaci ti dají cílený trénink i na náročné látce.</p>
+          </div>
+        </div>
+
+        <h3>Největší mýtus: Je potřeba „absolutní sluch“?</h3>
+        <p>
+          <strong>Ne!</strong> Absolutní sluch (pojmenovat jediný tón úplně bez srovnání) má jen velmi málo lidí – a v hudební praxi ho skoro nepotřebuješ. Téměř celá hudba stojí na <strong>relativním (funkčním) sluchu</strong>: Jaký vztah mají tóny a akordy <em>k sobě navzájem</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Důkaz na místě: tvůj sluch poznává vztahy automaticky</h4>
+          <p>Ať v C dur, nebo v F dur: jakmile slyšíš souvislost, cítí tvé ucho napětí dominanty (<strong>V</strong>) a návrat domů na tóniku (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Poslechnout celou kadenci (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Jak se znatelně zlepšíš (pravidlo 10 minut)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Raději často a krátce než zřídka a dlouho:</strong> 5 až 10 minut čtyři dny v týdnu jasně porazí dvouhodinový nedělní maraton.</li>
+          <li><strong>Zapoj se aktivně:</strong> Hledaný tón si potichu broukej, vyťukávej puls nohou nebo po omylu porovnej <strong>Tvoji volbu</strong> s tím, co se <strong>hledá</strong>.</li>
+          <li><strong>Zvědavost místo tlaku:</strong> Každá chyba trénuje tvůj mozek stejně jako správná odpověď – jemné rozdíly se ucho naučí teprve přímým srovnáním.</li>
         </ul>
       </div>
     `,

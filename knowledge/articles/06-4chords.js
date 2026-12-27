@@ -15,6 +15,7 @@ registerArticle({
     "da": "4-akkord-fænomenet",
     "no": "4-akkord-fenomenet",
     "pl": "Fenomen 4 akordów",
+    "cs": "Fenomén 4 akordů",
     "tr": "4 akor fenomeni",
     "uk": "Феномен 4 акордів",
     "ur": "4 کورڈز کا حیرت انگیز راز",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvorfor hundredvis af verdenshits klarer sig med de samme fire trin",
     "no": "Hvorfor hundrevis av verdenshits klarer seg med de samme fire trinnene",
     "pl": "Dlaczego setki światowych hitów opierają się na jednej sekwencji",
+    "cs": "Proč si stovky světových hitů vystačí se stejnými čtyřmi stupni",
     "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
     "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
     "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کورڈز پر کیوں چلتے ہیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Kadencer og pop",
     "no": "Kadenser og pop",
     "pl": "Kadencje i pop",
+    "cs": "Kadence a pop",
     "tr": "Kadanslar & pop",
     "uk": "Каданси й поп-музика",
     "ur": "کیڈنسز اور پاپ",
@@ -408,6 +411,45 @@ registerArticle({
             Wielu producentów bierze te same cztery akordy, ale zaczyna pętlę od trzeciego taktu (od mola równoległego: <strong>vi – IV – I – V</strong>). Atmosfera od razu staje się mroczniejsza i bardziej dramatyczna (jak w <em>Numb</em> Linkin Park albo <em>Save Tonight</em> Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porównaj start od mola (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kadence v popu</span>
+        <h2>Proč stačí 4 akordy na 1 000 světových hitů?</h2>
+        <p class="article-lead">
+          Od Beatles (<em>Let It Be</em>) přes Toto (<em>Africa</em>) a Adele (<em>Someone Like You</em>) až po Green Day a Taylor Swift: znovu a znovu potkáváme přesně tentýž vzorec: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hned si ten vzorec poslechni (v C dur: C – G – Am – F):</h4>
+          <p>Všímej si, jak se nálada mění takt od taktu:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Přehrát popový postup (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Psychologie čtyř taktů</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Takt 1 – tónika (I):</strong> Všechno začíná stabilně, jasně a důvěrně. Hned víme, kde jsme doma.
+          </li>
+          <li>
+            <strong>Takt 2 – dominanta (V):</strong> Otevírá se prostor a vzniká první tah vpřed.
+          </li>
+          <li>
+            <strong>Takt 3 – paralelní mollový akord (vi):</strong> Tady se děje kouzlo! Místo návratu na tóniku zahne hudba do <em>klamného závěru</em>. Do písně se najednou přimísí teplá, lehce teskná emoce.
+          </li>
+          <li>
+            <strong>Takt 4 – subdominanta (IV):</strong> Čtvrtý takt otázku ještě definitivně neuzavře, ale působí jako otevřený nádech – ideální k plynulému skoku zpátky do taktu 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Trik s výchozím bodem</h4>
+          <p>
+            V mnoha produkcích zní přesně tytéž čtyři akordy, jen smyčka začíná na 3. akordu (tedy na paralelním mollovém akordu: <strong>vi – IV – I – V</strong>). Stejná smyčka hned zní dramatičtěji a vážněji (jako v <em>Numb</em> od Linkin Park nebo <em>Save Tonight</em> od Eagle-Eye Cherryho):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porovnat s mollovou variantou (vi – IV – I – V)</button>
         </div>
       </div>
     `,

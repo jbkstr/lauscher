@@ -15,6 +15,7 @@ registerArticle({
     "da": "Jazzfrasering og swing",
     "no": "Jazzfrasering og swing",
     "pl": "Frazowanie jazzowe i swing",
+    "cs": "Jazzové frázování a swing",
     "tr": "Caz cümleleme ve swing",
     "uk": "Джазове фразування та свінг",
     "ur": "جاز فریزنگ اور سوئنگ",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Akkordtoner, tilnærmelsestoner, synkoper og rette vs. swing-ottendedele",
     "no": "Akkordtoner, tilnærmingstoner, synkoper og rette vs. swing-åttendedeler",
     "pl": "Dźwięki akordu, podejścia chromatyczne, synkopy oraz ósemki równe i swingowe",
+    "cs": "Akordické tóny, přibližovací tóny, synkopy a rovné vs. swingové osminy",
     "tr": "Akor sesleri, kromatik yaklaşımlar, senkop ve düz ile swing sekizlikler",
     "uk": "Акордові звуки, хроматичні підходи, синкопи та рівні й свінгові восьмі",
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Jazz & melodi",
     "no": "Jazz & melodi",
     "pl": "Jazz i melodia",
+    "cs": "Jazz a melodie",
     "tr": "Caz ve melodi",
     "uk": "Джаз і мелодія",
     "ur": "جاز اور دھن",
@@ -265,6 +268,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Ta sama fraza: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Sama melodia w swingu</button>
           <p><strong>Wskazówka praktyczna:</strong> zastosowana tu proporcja 2:1 (jak triola z ćwierćnuty i ósemki) to uproszczony model ćwiczebny do kształcenia słuchu. W żywym jazzie swing nie jest sztywną siatką — zależnie od tempa, stylu i wyrazu bywa lżejszy, głębszy lub bardziej wyrównany. W dyktandzie w obu przypadkach zapisujesz te same ósemki.</p>
+        </div>
+      </div>`,
+    cs: `
+      <div class="article-body">
+        <h2>Akordické tóny a cílové tóny</h2>
+        <p class="article-lead">Jazzová melodie málokdy bloudí stupnicí bez cíle. Míří na slyšitelné opěrné body akordu – hlavně na tercii a septimu. Když motiv nad Cmaj7 přistane na velké septimě H, hned uslyšíš typickou jazzovou barvu.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv nad Cmaj7 (cílový tón H)</button>
+          <p>Při poslechu začni u prvního tónu a zjisti, na kterém akordickém tónu fráze spočine.</p>
+        </div>
+        <h3>Chromatické přibližovací tóny a synkopy</h3>
+        <p>Aby byl příchod na cílový tón napínavější, předsune se před něj často tón mimo stupnici o půltón níž nebo výš – například Fis před G nebo Es před E. Jazzové fráze zároveň rády dávají akcenty na lehké části taktu (na „a“ mezi dobami) a vážou je přes další dobu. Takové synkopy dodávají lince tah vpřed.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkopa a chromatické přiblížení</button>
+        <h3>Frázování nad ii–V–I</h3>
+        <p>V postupu Dm7 – G7 – Cmaj7 se vodicí tóny mění půltónovým krokem: F (septima z G7) klesne přímo na E (tercii z Cmaj7). Když při diktátu nejdřív sleduješ akordy, mnoho cílových tónů vyplyne skoro samo.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rovná fráze nad ii–V–I</button>
+        <h3>Rovné osminy vs. swing – stejný zápis, jiná hra</h3>
+        <p>V jazzu se swingové osminy skoro vždy zapisují jako obyčejné rovné osminy. Typický pocit dlouhá–krátká v rámci téže doby vznikne až při hře. Pomlky, ligatury, taktové čáry i doprovod si přitom nechávají pevné metrické místo.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Stejná fráze: rovně</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Stejná fráze: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Samotná swingová melodie</button>
+          <p><strong>Důležité pro praxi:</strong> Poměr 2:1, který tu používáme (jako triola ze čtvrťové a osminové noty), je zjednodušená cvičná varianta pro trénink sluchu. Ve skutečném jazzu není swing strnulý rastr – podle tempa, stylu a výrazu bývá lehčí, uvolněnější nebo ostřejší. V diktátu zapíšeš v obou případech stejné psané osminy.</p>
         </div>
       </div>`,
     tr: `

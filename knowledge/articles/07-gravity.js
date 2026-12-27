@@ -15,6 +15,7 @@ registerArticle({
     "da": "Magnetisme i øret: Ledetone og tritonus",
     "no": "Magnetisme i øret: Ledetone og tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
+    "cs": "Magnetismus v uchu: citlivý tón a tritón",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
     "uk": "Музичний магнетизм: ввідний тон і тритон",
     "ur": "موسیقی کی کشش: لیڈنگ ٹون اور ٹرائی ٹون",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvordan to halvtoner får vores hjerne til at længes efter opløsning",
     "no": "Hvordan to halvtoner får hjernen vår til å lengte etter oppløsning",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
+    "cs": "Jak dva půltóny probudí v našem mozku touhu po rozvodu",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
     "uk": "Як два кроки на півтон змушують мозок жадати розв’язання",
     "ur": "کیسے دو باریک آدھے قدم دماغ کو گھر لوٹنے کی تڑپ دیتے ہیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Spænding og opløsning",
     "no": "Spenning og oppløsning",
     "pl": "Napięcie i rozwiązanie",
+    "cs": "Napětí a rozvod",
     "tr": "Gerilim & çözülme",
     "uk": "Напруга й розв’язання",
     "ur": "تناؤ اور حل",
@@ -345,6 +348,38 @@ registerArticle({
           <h4>Usłysz, jak oba niestabilne dźwięki zamykają się do środka:</h4>
           <p>Najpierw F i H iskrzą razem w ostrym tarciu, po czym nieuchronnie schodzą się do E i C (czysty spokój):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Posłuchaj rozwiązania trytonu (F+H → E+C)</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmonická gravitace</span>
+        <h2>Proč nás hudba přitahuje jako magnet?</h2>
+        <p class="article-lead">
+          Když posloucháme hudbu, nevnímáme tóny odděleně, ale cítíme mezi nimi síly – skoro jako gravitaci nebo magnetismus. Hlavně za to mohou dva jevy.
+        </p>
+
+        <h3>1. Citlivý tón (7 → 1)</h3>
+        <p>
+          V durové stupnici leží mezi 7. tónem (v C dur <strong>H</strong>) a horním základním tónem (<strong>C</strong>) jen jediný půltón. Když zahraješ stupnici od C po H a najednou se zastavíš, ucho se doslova vzbouří:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Stupnice po H (bez rozvodu!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Poslechnout rozvod H → C</button>
+        </div>
+
+        <h3>2. Sevření tritónu (V7 → I)</h3>
+        <p>
+          Tah ještě zesílí, když k dominantě (G dur) přidáme malou septimu (tón <strong>F</strong>). V akordu <strong>G7</strong> se teď setkají dva tóny, které se o sebe třou ve vzdálenosti <strong>tritónu</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>H</strong> (7. stupeň) chce o půltón nahoru na <strong>C</strong>.</li>
+          <li><strong>F</strong> (4. stupeň) chce o půltón dolů na <strong>E</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Poslechni si jen tyto dva tóny, jak se sevřou dovnitř:</h4>
+          <p>Nejdřív zní F a H společně (napětí), potom klesnou dovnitř na E a C (uvolnění):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Poslechnout sevření tritónu (F+H → E+C)</button>
         </div>
       </div>
     `,

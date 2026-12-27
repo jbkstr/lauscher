@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor får vi en ørehænger?",
     "no": "Hvorfor får vi en øreorm?",
     "pl": "Dlaczego melodia chodzi nam po głowie?",
+    "cs": "Proč nám písnička uvízne v hlavě?",
     "tr": "Bir melodi neden aklımıza takılır?",
     "uk": "Чому мелодія застрягає в голові?",
     "ur": "کوئی دھن ہمارے ذہن میں کیوں اٹک جاتی ہے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvordan gentagelse, forventning og musikalsk hukommelse får en melodi til at gå i ring i hovedet",
     "no": "Hvordan gjentakelse, forventning og musikalsk minne får en melodi til å gå i ring i hodet",
     "pl": "Jak powtórzenie, oczekiwanie i pamięć muzyczna wprawiają melodię w niekończącą się pętlę",
+    "cs": "Jak opakování, očekávání a hudební paměť roztáčejí melodie v hlavě",
     "tr": "Tekrar, beklenti ve müzikal hafızanın bir melodiyi zihinde nasıl döndürdüğü",
     "uk": "Як повторення, очікування та музична пам’ять крутять мелодію в голові по колу",
     "ur": "تکرار، توقع اور موسیقی کی یادداشت کسی دھن کو ذہن میں کیسے گھماتی رہتی ہیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Lytning og hukommelse",
     "no": "Lytting og hukommelse",
     "pl": "Słuch i pamięć",
+    "cs": "Poslech a paměť",
     "tr": "Dinleme ve hafıza",
     "uk": "Слух і пам’ять",
     "ur": "سننا اور یادداشت",
@@ -822,6 +825,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Do przewodnika po melodii →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artykuł: Muzyczny magnetyzm →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artykuł: Dlaczego moje błędy wracają? →</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Poslech a paměť</span>
+        <h2>Nekonečná smyčka, kterou si mozek staví sám</h2>
+        <p class="article-lead">
+          V chůzi zaslechneš pár taktů písně – a o několik hodin později ti přesně tenhle řádek pořád běží hlavou. V psychologii hudby se tomu říká <strong>mimovolná hudební představa</strong>, v běžné řeči třeba <strong>ušní červ</strong>. Že se melodie drží tak tvrdošíjně, není chyba v systému, ale souhra <strong>opakování</strong>, <strong>očekávání</strong> a <strong>hudební paměti</strong>.
+        </p>
+
+        <h3>1. Opakování: proč tvůj mozek miluje vzorce</h3>
+        <p>
+          V hlavě skoro nikdy neuvízne celá píseň, ale kompaktní úsek – většinou refrén nebo krátký motiv o dvou až čtyřech taktech. Právě takové stavební díly dokáže mozek uchopit najednou a přehrávat je znovu a znovu:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Krátká, zpěvná kontura:</strong> Typické chytlavé melodie se pohybují převážně v malých, dobře zpívatelných krocích (sekundy a tercie). Tvé ucho sleduje linku bez námahy jako vyslovenou větu.</li>
+          <li><strong>Jediný výrazný háček:</strong> Příliš hladká melodie rychle nudí, příliš skákavá se skoro nedá zapamatovat. Obzvlášť chytlavá je, když na klidnou linku posadí <em>jeden</em> nápadný skok nebo malý rytmický posun.</li>
+          <li><strong>Opakování s lehkou obměnou:</strong> Když se tentýž motiv hned potom vrátí – trochu posunutý nebo se změněným cílovým tónem –, působí okamžitě povědomě a zároveň zůstává zajímavý.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: Co spíš uvízne?</h4>
+          <p>Obě ukázky mají stejnou tóninu i tempo. První staví na vracejícím se motivu s jasným skokem nahoru; druhá bloudí bez opakování širokými skoky:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Chytlavá smyčka (motiv + háček)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontrast: bez opakování</button>
+          </div>
+        </div>
+
+        <h3>2. Očekávání: tah otevřené smyčky</h3>
+        <p>
+          Tvůj mozek nikdy neposlouchá hudbu jen pasivně – pořád hádá o krok dopředu. Očekává další úder pulsu, další stupeň stupnice a hlavně harmonický rozvod zpátky na základní tón (<strong>tóniku</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Neúplné zůstává živější:</strong> Když známá fráze skončí na napjatém stupni – třeba na dominantě nebo citlivém tónu –, chybí uchu bod klidu. Podobně jako u <strong>efektu Zeigarnikové</strong> s nedokončenými úkoly drží mozek otevřené hudební myšlenky vzhůru déle než čistě uzavřené.</li>
+          <li><strong>Plynulý skok zpátky:</strong> Mnoho popových refrénů a smyček o 4 akordech na konci vůbec nespočine na klidné závěrečné tónice, ale harmonicky i rytmicky vede rovnou zpátky do prvního taktu. Konec připravuje začátek – hotová nekonečná smyčka.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Vnímej tah: otevřeno, nebo doma?</h4>
+          <p>Poslechni si nejdřív otevřenou verzi: skončí na citlivém tónu <strong>H</strong> nad dominantou, takže chybějící <strong>C</strong> si hlava doplní skoro sama. Potom si poslechni tutéž frázi s klidným závěrem:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Otevřený konec (žene se dál)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Uzavřený závěr (dorazí domů)</button>
+          </div>
+        </div>
+
+        <h3>3. Hudební paměť: vnitřní poslechová smyčka</h3>
+        <p>
+          To, že slyšíš melodii v hlavě bez reproduktoru, umožňuje <strong>fonologická smyčka</strong> v pracovní paměti. Je to tentýž krátký mezisklad, díky kterému si zapamatuješ telefonní číslo, když si ho neslyšně opakuješ – jen pro výšky tónů, barvy zvuku a rytmy.
+        </p>
+        <p>
+          Poslech a pohyb přitom úzce spolupracují: už při čistě vnitřním zpěvu se zapojují i motorické oblasti pro hlas, dech a takt. A čím častěji se melodie propojila v dlouhodobé paměti, tím snáz naskočí, jakmile tvoje pozornost není úplně zaměstnaná – při čištění zubů, procházce, sprchování nebo těsně před usnutím.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Typické spouštěče v běžném dni</h5>
+            <p>Jediné slovo z textu písně, podobný rytmus jako kroky nebo blinkr, známé místo nebo prostě klidná rutina, kdy mozek běží naprázdno.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tvoje výhoda při tréninku sluchu</h5>
+            <p>Právě tato vnitřní poslechová smyčka umožňuje <strong>audiaci</strong> – slyšet intervaly, stupně a melodie předem v duchu. Komu melodie uvíznou v hlavě, ten už má velmi bdělou hudební paměť.</p>
+          </div>
+        </div>
+
+        <h3>4. Jak uvízlou melodii využít – a jak se jí zbavit</h3>
+        <p>
+          Místo rozčilování nad neodbytnou melodií z ní můžeš udělat malé poslechové cvičení: Který skok tvoří ten výrazný háček? Stoupá linka na konci, nebo klidně klesá na základní tón? Často už toto vědomé naslouchání stačí, aby se smyčka přerušila.
+        </p>
+        <p>
+          Když melodie přesto nechce jít dál, pomohou čtyři prosté cesty:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Jednou doposlouchat až do skutečného závěru:</strong> Dej mozku chybějící rozvod. Jakmile píseň čistě dozní, otevřené očekávání se často uzavře samo.</li>
+          <li><strong>Zaměstnat vnitřní smyčku jinak:</strong> Krátká slovní hádanka, hlasité čtení nebo pár početních úloh využívají stejnou pracovní paměť a melodii vytlačí.</li>
+          <li><strong>Zahrát krátký protimotiv:</strong> Prostá, jasně uzavřená melodie může přepsat uvízlou stopu v pracovní paměti.</li>
+          <li><strong>Nevytlačovat ji silou:</strong> Kdo se nutí na píseň <em>nemyslet</em>, pořád kontroluje, jestli tam ještě je – a pokaždé tím smyčku spustí znovu.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Na přehled melodie →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Článek: Magnetismus v uchu →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Článek: Proč se moje chyby vracejí? →</button>
         </div>
       </div>
     `,

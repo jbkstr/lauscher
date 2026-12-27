@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor kender jeg ikke igen intervaller i sanger?",
     "no": "Hvorfor kjenner jeg ikke igjen intervaller i sanger?",
     "pl": "Dlaczego nie rozpoznaję interwałów w piosenkach?",
+    "cs": "Proč v písních nepoznávám intervaly?",
     "tr": "Şarkılarda aralıkları neden tanıyamıyorum?",
     "uk": "Чому я не впізнаю інтервали в піснях?",
     "ur": "مجھے گانوں میں انٹرول کیوں پہچان میں نہیں آتے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Find en stor terts i en melodi og syng tonen som mangler.",
     "no": "Finn en stor ters i en melodi og syng tonen som mangler.",
     "pl": "Znajdź w melodii tercję wielką i zaśpiewaj brakujący dźwięk.",
+    "cs": "Najdi v melodii velkou tercii a zazpívej chybějící tón.",
     "tr": "Melodideki büyük üçlüyü bul ve eksik notayı söyle.",
     "uk": "Знайди в мелодії велику терцію й заспівай пропущену ноту.",
     "ur": "دھن میں میجر تھرڈ تلاش کیجیے اور چھوٹا ہوا سُر گائیے۔",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Intervaller i sanger",
     "no": "Intervaller i sanger",
     "pl": "Interwały w piosenkach",
+    "cs": "Intervaly v písni",
     "tr": "Şarkılarda aralıklar",
     "uk": "Інтервали в піснях",
     "ur": "گانوں میں انٹرول",
@@ -598,6 +601,66 @@ registerArticle({
 
         <h3>Przy następnej piosence</h3>
         <p>Znajdź długi dźwięk w refrenie. Cofnij nagranie o kilka sekund. Zaśpiewaj tylko dźwięk tuż przed nim, a potem ten długi. Powtórz oba na sylabie „la”, bez słów. Tak z piosenki powstaje twoje własne ćwiczenie interwałów.</p>
+      </div>
+    `,
+    cs: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Kde se skrývá skok?</h2>
+        <p class="article-lead">Dva tóny, krátká pauza na rozmyšlenou, a víš to. V písni je melodie už o tři tóny dál, zatímco ty ještě přemýšlíš. Vyzkoušej, co ti pomůže to místo znovu najít.</p>
+
+        <div class="article-highlight-box">
+          <h3>Nejdřív samostatně, potom uprostřed</h3>
+          <p>Poslechni si oba tóny flétny a zabroukej je. Od C nahoru k E jsou to čtyři půltóny, <strong>velká tercie</strong>. Potom si přehraj melodii s klavírem. Zvedni prst, jakmile ve flétně uslyšíš stejný skok.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Samotné C a E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flétna s klavírem</button>
+          </div>
+        </div>
+
+        <h3>Proč je to těžší?</h3>
+        <p>Ve cvičení je předem jasné, které dva tóny máš porovnat. V písni musíš nejdřív <strong>sledovat jeden hlas</strong> a v něm <strong>vybrat dva po sobě jdoucí tóny</strong>. Když přeskočíš od hlubokého tónu klavíru k flétně, uslyšíš úplně jinou vzdálenost.</p>
+        <p>Svou roli hraje i rytmus. Předtím byl čas C zabroukat. V melodii nastoupí E už čtvrt sekundy po C. Toto dlouhé E je mnohem nápadnější. Právě tam můžeš začít.</p>
+
+        <div class="article-highlight-box">
+          <h3>Od dlouhého tónu o krok zpátky</h3>
+          <p>Poslechni si flétnu bez klavíru. Zpívej s ní dlouhé E uprostřed. Poslechni si ji znovu a přidej krátký tón těsně před ním.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Samotná flétna</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>Flétna hraje E – D – <strong>C – E</strong> – F – D – C. Třetí a čtvrtý tón tvoří hledanou tercii.</p>
+        </div>
+
+        <h3>Slyšíš už cílový tón předem?</h3>
+        <p>Teď flétna po C skončí. Krátce si další tón představ a zazpívej ho na „la“. Potom přehraj celé místo a tentokrát zpívej přes klavír.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Až k C</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Ověřit s klavírem</button>
+        </div>
+
+        <h3>Jak ti pomůže známý začátek písně?</h3>
+        <p>Začátek písně ti může pomoct tercii pojmenovat. Možná ale skok poznáš, jen když k písni sedí i rytmus a další tóny. Zazpívej proto jen první dva tóny své pomůcky. Po druhém se zastav. Zazpívej dvojici nejdřív rychle, potom pomalu a nakonec od jiného výchozího tónu.</p>
+
+        <div class="article-highlight-box">
+          <h3>Poslechový test s novým výchozím tónem</h3>
+          <p>Obě melodie začínají tóny G a F. Poslouchej skok od <strong>druhého ke třetímu tónu</strong>. Ve které melodii jde od F velká tercie nahoru?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodie A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodie B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Řešení poslechového testu</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodie B.</strong> Od F k A jsou to čtyři půltóny, přesně jako od C k E. V melodii A to jde od F k As, tedy jen tři půltóny nahoru. To je malá tercie. Zpívej v obou F a všímej si, jak daleko pak musíš nahoru.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>U další písně</h3>
+        <p>Najdi si v refrénu dlouhý tón. Přetoč o pár sekund zpátky. Zazpívej jen tón těsně před ním a potom dlouhý tón. Opakuj oba tóny bez textu na „la“. A z písně je tvoje vlastní úloha na intervaly.</p>
       </div>
     `,
     tr: `

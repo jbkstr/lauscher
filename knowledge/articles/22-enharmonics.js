@@ -15,6 +15,7 @@ registerArticle({
     "da": "Enharmonik: Er Fis det samme som Ges?",
     "no": "Enharmonikk: Er Fiss det samme som Gess?",
     "pl": "Enharmonia: czy Fis to to samo co Ges?",
+    "cs": "Enharmonika: Je Fis totéž co Ges?",
     "tr": "Anarmoni: Fa♯ ile Sol♭ aynı mı?",
     "uk": "Енгармонізм: чи F♯ — це те саме, що G♭?",
     "ur": "این ہارمونک سُر: کیا F♯‎ اور G♭‎ ایک ہی ہیں؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Én tangent, to navn: hvorfor skrivemåden afslører hvor en tone vil",
     "no": "Én tangent, to navn: hvorfor skrivemåten avslører hvor en tone vil",
     "pl": "Jeden klawisz, dwie nazwy: dlaczego zapis zdradza, dokąd zmierza dźwięk",
+    "cs": "Jedna klávesa, dvě jména: proč zápis prozradí, kam tón směřuje",
     "tr": "Tek tuş, iki ad: yazılış bir sesin nereye gitmek istediğini neden gösterir",
     "uk": "Одна клавіша, дві назви: чому запис показує, куди прагне звук",
     "ur": "ایک کنجی، دو نام: لکھنے کا طریقہ کیوں بتاتا ہے کہ سُر کہاں جانا چاہتا ہے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Harmoni & notation",
     "no": "Harmoni & notasjon",
     "pl": "Harmonia i notacja",
+    "cs": "Harmonie a notace",
     "tr": "Armoni ve notasyon",
     "uk": "Гармонія та нотація",
     "ur": "ہارمونی اور نوٹیشن",
@@ -957,6 +960,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">Zobacz znaki chromatyczne na pięciolinii →</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonie a notace</span>
+        <h2>Jedna klávesa, dvě jména</h2>
+        <p class="article-lead">
+          Mezi F a G leží na klavíru jediná černá klávesa. Jednou se jmenuje Fis, jindy Ges. Tónům, které znějí stejně, ale píšou se různě, říkáme <strong>enharmonické</strong>. Když jedno jméno nahradíš druhým, provádíš <strong>enharmonickou záměnu</strong>.
+        </p>
+
+        <h3>Tyto tóny sdílejí jednu klávesu</h3>
+        <ul class="article-steps-list">
+          <li><strong>Černé klávesy:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. České B se mezinárodně píše B♭.</li>
+          <li><strong>Bílé klávesy:</strong> Eis = F, Fes = E, His = C, Ces = H. I ony tedy můžou mít posuvku.</li>
+          <li><strong>Dvojité posuvky:</strong> Fisis (F s dvojkřížkem) = G, Heses (H s dvojitým béčkem) = A.</li>
+        </ul>
+
+        <h3>Proč jedno jméno nestačí</h3>
+        <p>
+          Durové a mollové stupnice používají každé písmeno notové abecedy přesně jednou. D dur se proto píše D – E – <strong>Fis</strong> – G – A – H – Cis. S Ges by ve stupnici stála dvě různá G a žádné F. V Des dur je to naopak: Des – Es – F – <strong>Ges</strong> – As – B – C. Tady by pořádek narušilo Fis.
+        </p>
+        <p>
+          Totéž platí pro akordy. Kvintakordy se stavějí z tercií, tedy z každého druhého písmena. c moll se píše C – Es – G. C – Dis – G zní na klavíru stejně, ale už nevypadá jako kvintakord.
+        </p>
+
+        <h3>Zápis ukazuje směr</h3>
+        <p>
+          Křížek často míří nahoru, béčko často dolů: Gis směřuje k A, As ke G. Poslechni si klávesu nejdřív samotnou a potom ve dvou prostředích.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: Gis, nebo As?</h4>
+          <p>Prostřední akord obsahuje v obou případech tutéž klávesu. V a moll je tercií E7 a jako citlivý tón táhne nahoru k A. V C dur je tercií f moll a klesá dolů na G.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Jen tón</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Jako Gis: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Jako As: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Tím mění jméno i intervaly. F – As je <strong>malá tercie</strong>, F – Gis <strong>zvětšená sekunda</strong>. Obě mají tři půltóny. Ucho rozhoduje podle souvislosti, noty toto rozhodnutí zachytí.
+        </p>
+
+        <h3>Jeden tritón, dva cíle</h3>
+        <p>
+          Obzvlášť zajímavé je to u tritónu. Klávesy H a F jsou v G7 a, zapsané jako Ces a F, také v Des7. Oba akordy tedy sdílejí své nejnapjatější jádro, a přesto se rozvádějí do úplně různých tónin.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: stejné napětí, dva rozvody</h4>
+          <p>H – F je zmenšená kvinta a stáhne se do C – E. Ces – F je zvětšená kvarta a otevře se do B – Ges.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Jen tritón</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Des7 → Ges</button>
+          </div>
+        </div>
+        <p>
+          Ve skladbách se takové dvojznačnosti využívají k překvapivým přechodům do vzdálených tónin. Říká se tomu <strong>enharmonická modulace</strong>. V jazzu se G7 rádo nahrazuje přímo akordem Des7, to je <strong>tritónová substituce</strong>.
+        </p>
+
+        <h3>I tóniny mají dvojníky</h3>
+        <p>
+          Fis dur (6 ♯) a Ges dur (6 ♭) leží na stejných klávesách a setkávají se dole v kvintovém kruhu. U ostatních dvojic většinou vyhraje zápis s menším počtem posuvek: Des dur (5 ♭) místo Cis dur (7 ♯), H dur (5 ♯) místo Ces dur (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Na kvintový kruh →</button>
+        </div>
+
+        <h3>Zní to opravdu vždycky stejně?</h3>
+        <p>
+          Na klavíru a klávesách ano, protože rovnoměrně temperované ladění má všechny půltóny stejně velké. V čistém ladění ne: když od C postavíš dvě čisté velké tercie nahoru, dojdeš na Gis. As leží čistou velkou tercii pod horním C a je asi o 41 centů výš, tedy skoro o polovinu půltónu.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: čisté Gis vs. čisté As</h4>
+          <p>Nejdřív porovnej jednotlivé tóny. Společně se o sebe zřetelně třou.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Čisté Gis</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Čisté As</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Obě společně</button>
+          </div>
+        </div>
+        <p>
+          Některé varhany a cembala v renesanci a baroku měly proto dělené černé klávesy. Kdo zpívá nebo hraje na smyčcový nástroj, přizpůsobuje výšku souvislosti dodnes. V melodiích se přitom citlivý tón jako Gis často posune ještě blíž ke svému cíli a vyjde výš než As.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Na článek o ladění →</button>
+        </div>
+
+        <h3>Jak najít správný zápis</h3>
+        <ul class="article-steps-list">
+          <li><strong>Zkontroluj tóninu:</strong> Když tón patří do stupnice, platí její předznamenání.</li>
+          <li><strong>Zkontroluj akord:</strong> Kvintakordy a septakordy piš tak, aby byly postavené z tercií.</li>
+          <li><strong>Zkontroluj směr:</strong> Chromatické průchody se nahoru většinou píšou s ♯ (F – Fis – G), dolů většinou s ♭ (G – Ges – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Podívat se na posuvky v notové osnově →</button>
         </div>
       </div>
     `,

@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvor er eneren?",
     "no": "Hvor er eneren?",
     "pl": "Gdzie jest „raz”?",
+    "cs": "Kde je jednička?",
     "tr": "Bir nerede?",
     "uk": "Де «раз»?",
     "ur": "پہلی بیٹ کہاں ہے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Kom ind midt i groovet og find starten på takten.",
     "no": "Kom inn midt i grooven og finn starten på takten.",
     "pl": "Dołącz w środku groove’u i znajdź początek taktu.",
+    "cs": "Naskoč doprostřed groovu a najdi začátek taktu.",
     "tr": "Groove’a ortasından katıl ve ölçünün başını bul.",
     "uk": "Долучися посеред груву й знайди початок такту.",
     "ur": "گروو کے بیچ سے ساتھ دیجیے اور بار کا آغاز تلاش کیجیے۔",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Puls og takt",
     "no": "Puls og takt",
     "pl": "Puls i takt",
+    "cs": "Puls a takt",
     "tr": "Nabız ve ölçü",
     "uk": "Пульс і такт",
     "ur": "نبض اور بار",
@@ -472,6 +475,52 @@ registerArticle({
 
         <h3>A w następnej piosence?</h3>
         <p>Najpierw wystukuj puls bez liczenia. Posłuchaj, kiedy powtarza się figura basu lub zmienia się akord. Spróbuj tam powiedzieć „raz” i licz dalej przez kilka taktów. Czy za kolejnym razem też pasuje? Jeśli słyszysz tylko równy puls, może pasować kilka sposobów liczenia. Poczekaj, aż dołączy kolejny głos.</p>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Noha už podupává. Ale kdy řekneš „jedna“?</h2>
+        <p class="article-lead">Zapneš rádio. Kapela už dávno hraje a za pár vteřin si podupáváš. Zkus teď ve správný okamžik říct „jedna“. Co ti prozradí, kde začíná nový takt?</p>
+        <div class="article-highlight-box">
+          <h3>Naskoč doprostřed taktu</h3>
+          <p>Podupávej si na rovnoměrné, jasné údery hi-hatu. Nech nohu běžet dál a rukou klepni jen tam, kde tušíš jedničku. Na čtyři doby nohou připadne jedno klepnutí rukou.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Přehrát</span></button>
+          <p>Začíná ukázka na jedničce, dvojce, trojce, nebo čtyřce? Klidně si ji poslechni ještě jednou, než se podíváš.</p>
+        </div>
+
+        <h3>Co ti prozradí jednotlivé nástroje</h3>
+        <p><strong>Hi-hat</strong> ti tady dává puls. Údery přicházejí ve stejných odstupech. V <strong>taktu 4/4</strong> spojíš vždy čtyři tyto údery do jedné skupiny. První úder každé skupiny je jednička.</p>
+        <p><strong>Malý buben</strong> zní jako silné tlesknutí. V tomto groovu sedí na dvojce a čtyřce. Ke každému tlesknutí řekni střídavě „dva“ a „čtyři“. Když obojí prohodíš, k malému bubnu to bude sedět pořád.</p>
+        <p>Teď poslouchej hluboký <strong>kopák</strong>. Jednou zahraje jediný úder, podruhé dva těsně za sebou. Který z nich zazní společně s klavírem?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Řešení groovu A a společné počítání</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Naskočíš na <strong>dvojce</strong>. Počítej „dva – tři a – čtyři – <strong>jedna</strong>“. Na „a“ slyšíš druhý hluboký úder. Noha zůstává ve stejném tempu. Teprve u čtvrtého dupnutí uslyšíš klavír společně s jednotlivým úderem kopáku.</p>
+            <p>Teď každou jedničku označí jasný úder na dřevo. Čísla ti ukazují, kde v taktu jsi.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Počítat s groovem A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Přehrát</span></button>
+          </div>
+        </details>
+
+        <h3>Musí být jednička nejhlasitější úder?</h3>
+        <p>Ne. Jednička je místo v taktu. Kapela tam může hrát tiše nebo dokonce nechat pomlku. Počítej jednou nahlas „jedna, dva, tři, čtyři“. Podruhé si jedničku jen mysli a nahlas začni až od „dva“. Noha chybějící jedničce drží místo.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ještě jeden pokus bez kopáku na jedničce</h3>
+          <p>Druhá ukázka začíná na jiném místě. Kopák hraje už jen dvojitý úder. Znovu klepni na jedničku. Na které době nahrávka naskočí?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Přehrát</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Řešení groovu B a společné počítání</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Dvojitý úder prozradí <strong>trojku</strong>. Počítej „tři a – čtyři – <strong>jedna</strong>“. Klavír nastoupí už u třetího dupnutí. Tam začíná nový takt, i když kopák mlčí.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Počítat s groovem B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Přehrát</span></button>
+          </div>
+        </details>
+
+        <h3>A co tvoje další píseň?</h3>
+        <p>Nejdřív si jen podupávej, bez počítání. Potom poslouchej, kde basový vzorec začíná znovu nebo kde se mění akord. Zkus tam svou jedničku a počítej pár taktů dál. Sedí i další kolo? Když je slyšet jen rovnoměrný puls, může sedět víc způsobů počítání. Počkej, až se přidá další hlas.</p>
       </div>
     `,
     tr: `

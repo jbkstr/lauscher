@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "da": "Vejledning • Akkorder",
     "no": "Veiledning • Akkorder",
     "pl": "Instrukcja • Akordy",
+    "cs": "Návod • Akordy",
     "tr": "Rehber • Akorlar",
     "uk": "Як це працює • Акорди",
     "ur": "طریقہ کار • کورڈز",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "da": "Sådan fungerer akkordtræningen",
     "no": "Slik fungerer akkordtreningen",
     "pl": "Jak działają ćwiczenia z akordów",
+    "cs": "Jak funguje trénink akordů",
     "tr": "Akor çalışması nasıl işler?",
     "uk": "Як працюють вправи на акорди",
     "ur": "کورڈز کی تربیت کیسے کام کرتی ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "da": "Træn akkordfarver både brudt som arpeggio (opad og nedad) og som fuld samklang – og lær målrettet at høre hvilken akkordtone som ligger nederst i bassen.",
     "no": "Tren akkordfarger både brutt som arpeggio (oppover og nedover) og som full samklang – og lær målrettet å høre hvilken akkordtone som ligger nederst i bassen.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
+    "cs": "Trénuj barvy akordů jak rozložené v arpeggiu (nahoru i dolů), tak v plném souzvuku – a uč se cíleně slyšet, který akordický tón leží úplně dole v basu.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     "uk": "Навчися миттєво впізнавати будову акорду як у розкладеному вигляді (арпеджіо вгору чи вниз), так і в одночасному співзвуччі — а також чути, який саме тон тримає бас.",
     "ur": "چاہے نوٹس ایک ایک کر کے بجیں (اوپر یا نیچے آرپیجیو) یا بیک وقت، کورڈز کی قسم فوراً پہچانیں — نیز جانیں کہ باس میں کون سا سُر بنیاد بنا رہا ہے۔",
@@ -650,6 +653,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>Wskazówki praktyczne</h4>
         <p>Przycisk <strong>Dźwięk podstawowy</strong> zawsze podaje prymę akordu; po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba akordy na tej samej podstawie, a w przewrotach <strong>Posłuchaj basu</strong> dodatkowo izoluje najniższy głos. Dostępne są też <strong>Pętla</strong>, <strong>Tylko słuchaj</strong> oraz <strong>Egzamin kategorii</strong>.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Cvičení</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akordové arpeggio (vzestupně ↗)</h5>
+          <p>Akordické tóny zazní po sobě zdola nahoru. Tercie, kvinty a septimy tak vyslechneš křišťálově jasně – po správné odpovědi aplikace akord krátce shrne do plného souzvuku.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akordové arpeggio (sestupně ↘)</h5>
+          <p>Akord se rozvine shora dolů. Ideální pro jisté rozpoznání stavby akordu i proti navyklému směru – po vyřešení zazní celý akord současně.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akordy (současně)</h5>
+          <p>Tři až pět tónů zní současně v plném souzvuku. Všímáš si celkového charakteru – po správné odpovědi arpeggio všechny tóny čistě rozloží (např. <code>C4 · E4 · G4 · H4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Obraty akordů</h5>
+          <p>Poznej, který akordický tón leží úplně dole v basu: <code>Bas: 1</code> (základní tvar), <code>Bas: 3</code> (1. obrat), <code>Bas: 5</code> (2. obrat) nebo <code>Bas: 7</code> (3. obrat). Basový tón přitom zůstává vždy ve střední poloze, aby rozhodovala barva, a ne absolutní výška.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Druh akordu + obrat</h5>
+          <p>Urči obojí najednou: klepni na druh akordu a na obrat v libovolném pořadí – hodnotí se, jakmile je zvoleno obojí. Nemožné dvojice jako kvintakord + 3. obrat jsou zablokované; po chybě zůstane správná část vybraná.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazzové voicingy</h5>
+          <p>Poslouchej tercii, septimu a tenze v různých polohách a urči druh akordu.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Hraní akordů</h5>
+          <p>Zahraj zobrazený akord na svých klávesách nebo na klaviatuře na obrazovce, později i s obraty a septakordy.</p>
+        </div>
+      </div>
+
+      <h3>Úrovně obtížnosti: druhy akordů</h3>
+      <ul class="article-steps-list">
+        <li><strong>Začátek – dur, nebo moll:</strong> Jen tyto dvě barvy, světlá, nebo měkká. Ideální, než přibude zmenšený a zvětšený kvintakord.</li>
+        <li><strong>Úroveň 1 – Jednoduché kvintakordy:</strong> Čtyři základní barvy: durový (<code>maj</code>), mollový (<code>m</code>), zmenšený (<code>dim</code>) a zvětšený (<code>aug</code>).</li>
+        <li><strong>Úroveň 2 – 7 a sus:</strong> Navíc kvartový průtah (<code>sus4</code>), dominantní septakord (<code>7</code>), velký durový septakord (<code>maj7</code>) a malý mollový septakord (<code>m7</code>).</li>
+        <li><strong>Úroveň 3 – Rozšířené septakordy:</strong> Se <code>sus2</code>, zmenšeně malým (<code>m7♭5</code>), zmenšeným (<code>°7</code>) a velkým mollovým septakordem (<code>m(maj7)</code>).</li>
+        <li><strong>Úroveň 4 – Jazz a tenze:</strong> Všech 15 druhů akordů až po barevná jazzová napětí jako <code>maj9</code>, <code>7♭9</code> a <code>7♯9</code>.</li>
+        <li><strong>Úroveň 5 – Čtyřhlasně jako u zkoušky:</strong> Durový, mollový, zvětšený, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> a dur i moll s přidanou velkou sextou (<code>6</code>, <code>m6</code>, sixte ajoutée) – v základním tvaru, čtyřhlasně v úzké harmonii mezi g a c³.</li>
+      </ul>
+
+      <h3>Úrovně obtížnosti: obraty akordů</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1 – Durový kvintakord (3):</strong> Základní tvar (<code>Bas: 1</code>), sextakord / 1. obrat (<code>Bas: 3</code>) a kvartsextakord / 2. obrat (<code>Bas: 5</code>).</li>
+        <li><strong>Úroveň 2 – Dur a moll (3):</strong> Všechny tři tvary se světlými durovými i měkkými mollovými kvintakordy.</li>
+        <li><strong>Úroveň 3 – Septakordy (4):</strong> Čtyřhlasé septakordy (<code>7</code>, <code>maj7</code>, <code>m7</code>) včetně 3. obratu se septimou v basu (<code>Bas: 7</code>).</li>
+        <li><strong>Úroveň 4 – Dur, moll a zmenšený (3):</strong> Teď i zmenšený kvintakord. Zvětšený schválně chybí: jeho obraty znějí jako jiné zvětšené kvintakordy v základním tvaru.</li>
+        <li><strong>Úroveň 5 – Čtyřhlasně, úzká harmonie:</strong> Bas a tři horní hlasy v rámci jedné oktávy; zdvojuje se basový tón.</li>
+        <li><strong>Úroveň 6 – Čtyřhlasně, široká harmonie:</strong> Horní hlasy jsou rozložené přes víc než oktávu – jako ve sborové sazbě.</li>
+      </ul>
+
+      <h3>Úrovně obtížnosti: druh akordu + obrat</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1 – Kvintakordy:</strong> Durový, mollový a zmenšený v základním tvaru, 1. nebo 2. obratu.</li>
+        <li><strong>Úroveň 2 – Kvintakordy čtyřhlasně:</strong> Tytéž akordy v úzké a široké harmonii.</li>
+        <li><strong>Úroveň 3 – Septakordy:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> a <code>ø7</code> včetně 3. obratu.</li>
+        <li><strong>Úroveň 4 – Kvintakordy a septakordy:</strong> Všech sedm druhů akordů dohromady, v úzké a široké harmonii.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tipy pro tvé cvičné kolo</h4>
+        <p>Tlačítko <strong>Základní tón</strong> zahraje kdykoli základní tón aktuální úlohy; po neúspěšném pokusu uslyšíš přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba akordy na stejném základu a u obratů <strong>Poslechnout basový tón</strong> navíc oddělí nejhlubší hlas. Využij také <strong>Smyčku</strong>, <strong>Jen poslech</strong> a <strong>zkoušku kategorie</strong>.</p>
       </div>
     `,
     tr: `

@@ -16,6 +16,7 @@ registerArticle({
     "da": "Piano: fra akkordark til sang",
     "no": "Piano: fra akkordark til låt",
     "pl": "Fortepian: od kartki z akordami do piosenki",
+    "cs": "Klavír: od akordového zápisu k písni",
     "tr": "Piyano: akor kâğıdından şarkıya",
     "uk": "Фортепіано: від аркуша з акордами до пісні",
     "ur": "پیانو: کورڈ شیٹ سے گانے تک",
@@ -34,6 +35,7 @@ registerArticle({
     "da": "Hvorfor bas i venstre hånd og treklange i højre endnu ikke lyder som sangen",
     "no": "Hvorfor bass i venstre hånd og treklanger i høyre ennå ikke låter som sangen",
     "pl": "Dlaczego bas w lewej i trójdźwięk w prawej ręce to jeszcze nie piosenka",
+    "cs": "Proč bas vlevo a kvintakord vpravo ještě neznějí jako ta píseň",
     "tr": "Solda bas ve sağda üçlü akor neden henüz şarkı gibi duyulmaz?",
     "uk": "Чому бас у лівій і тризвук у правій ще не звучать як пісня",
     "ur": "بائیں ہاتھ میں باس اور دائیں ہاتھ میں کورڈ ابھی گانے جیسے کیوں نہیں لگتے",
@@ -52,6 +54,7 @@ registerArticle({
     "da": "Pianopraksis",
     "no": "Pianopraksis",
     "pl": "Praktyka fortepianowa",
+    "cs": "Klavírní praxe",
     "tr": "Piyano uygulaması",
     "uk": "Фортепіанна практика",
     "ur": "پیانو کی مشق",
@@ -1570,6 +1573,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Narzędzie: Klawiatura →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Teoria: Śpiewaj i graj →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artykuł: Fenomen 4 akordów →</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praxe</span>
+        <h2>Od akordového zápisu k písni</h2>
+        <p class="article-lead">Akordy umíš. Vlevo hraješ bas, vpravo kvintakord, a přesto to nezní jako ta píseň. Není to tvými hmaty. V akordovém zápisu chybí většina toho, co slyšíš na nahrávce.</p>
+        <p>Chybí cesta basu, poloha tónů, rytmus, vstupy a výstavba. Tady přibývají jedno po druhém, vrstvu za vrstvou, pořád se stejnými čtyřmi akordy.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>V obou případech je v zápisu C, G, Am, F</h4>
+          <p>Poslechni si nejdřív obě verze. Na obrázku je každý řádek jedna klávesa, od vysokých po hluboké, a políčka ukazují, kdy zní. Když klepneš na akord, uslyšíš jen tento takt.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Podle zápisu</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Jako v písni</span></button>
+          </div>
+        </div>
+        <h3>1. Nejdřív poslouchej: Kdo co hraje?</h3>
+        <p>Na nahrávce hraje většinou celá kapela, ty máš dvě ruce. Nehraj proto všechno, ale přelož to nejdůležitější.</p>
+        <ul class="article-steps-list">
+          <li><strong>Basa a kopák</strong> se stanou levou rukou.</li>
+          <li><strong>Malý buben nebo tleskání</strong> se stanou akcenty vpravo, většinou na 2 a 4.</li>
+          <li><strong>Hi-hat nebo kytara</strong> se stanou tichými tóny mezi tím, často palcem.</li>
+          <li><strong>Smyčce a podklady</strong> se stanou drženými tóny a pedálem.</li>
+          <li><strong>Riff, který každý pozná,</strong> přijde nahoru do pravé ruky.</li>
+          <li><strong>Zpěv</strong> nehraješ. Necháš mu prostor.</li>
+        </ul>
+        <p>Poslechni si refrén třikrát: jednou jen basu, jednou jen bicí a jednou to, co by se ti chtělo broukat. Z toho vyber <strong>jednu basovou linku, jeden rytmus a jedno poznávací znamení</strong>. Víc je málokdy potřeba.</p>
+        <h3>2. Vlevo: Bas chce někam dojít</h3>
+        <p>Když dáš na 1 jen základní tón, stojí čtyři akordy vedle sebe. V písni hraje basa linku, která je spojuje. Jsou k tomu tři prostředky:</p>
+        <ul class="article-steps-list">
+          <li><strong>Převzít rytmus kopáku.</strong> Velmi častý je 1, „2 a“, 3.</li>
+          <li><strong>Jít po krocích místo skákání.</strong> U akordu G vezmi do basu H, potom jde C, H, A. V zápisu se to píše G/H, mezinárodně G/B.</li>
+          <li><strong>Těsně před změnou zahrát spojovací tón.</strong> Tady vede G od A k F a později od F zpátky k C.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Od základního tónu k lince</h4>
+          <p>Vpravo zůstává všechno stejné, mění se jen levá ruka.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Jen základní tóny</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Basová linka</span></button>
+          </div>
+        </div>
+        <h3>3. Vpravo: Zvuk místo kvintakordu</h3>
+        <p>V popových písních uslyšíš holý kvintakord méně často, než by se podle zápisu zdálo. Rozdíl dělají tři věci:</p>
+        <ul class="article-steps-list">
+          <li><strong>Jeden tón zůstává ležet.</strong> G se tu hodí ke všem čtyřem akordům. Z Am se tím stane Am7 a F zní bez své tercie A otevřeně a široce (Fsus2).</li>
+          <li><strong>Zdvojené tóny odpadnou.</strong> Když už je H v basu, vpravo ho znovu nepotřebuješ.</li>
+          <li><strong>Nejvíc se počítá nejvyšší tón.</strong> Slyšíme ho jako malou melodii, tady C, D, C, C. Když se tře se zpěvem, najdi jinou polohu.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Kvintakord, nebo otevřený zvuk?</h4>
+          <p>Basová linka je stejná. Vpravo se hýbe už jen to, co se hýbat musí.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Kvintakordy</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Otevřený zvuk</span></button>
+          </div>
+        </div>
+        <h3>4. Obě ruce hrají jeden groove</h3>
+        <p>Tady to často drhne nejvíc. Mnozí cvičí pravou a levou ruku zvlášť a potom je spojí. Groove ale vzniká až <strong>mezi</strong> rukama. Rozděl si k tomu pravou ruku: horní tóny přijdou na doby, palec hraje tiše mezi nimi. Spolu s basem tak vzniknou průběžné osminy jako u hi-hatu.</p>
+        <p>Vyťukej si to nejdřív na stole a říkej k tomu: „obě, palec, horní, obě, obě, palec, horní, palec“. Klávesy přidej, až to poběží hladce.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Drženě, nebo v groovu?</h4>
+          <p>Stejné tóny, jen jinak rozložené v taktu.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Držené akordy</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">S groovem</span></button>
+          </div>
+        </div>
+        <h3>5. Akord přichází dřív, než čekáš</h3>
+        <p>V mnoha popových písních se akord nemění na 1, ale už na „4 a“. Bas přesto přijde na 1. Tento malý posun dodá tah a bez něj zní píseň snadno příliš krotce. Na obrázku ukazuje čárkovaný rámeček tón, který ještě leží z předchozího taktu.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Na 1, nebo předsunutě?</h4>
+          <p>Všímej si přechodu mezi takty. Předsunutí cvič nejdřív jen na jediném místě, například před F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Změna na 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Předsunutě</span></button>
+          </div>
+        </div>
+        <h3>6. Hrát do mezer</h3>
+        <p>Když zrovna nikdo nezpívá, může klavír odpovědět. Stačí tři až pět tónů a poslední vede do dalšího akordu. V C dur se nad všechny čtyři akordy hodí <strong>C, D, E, G a A</strong>. Když má píseň známý riff, použij ho místo vlastního vstupu. Prozradí lidem rychleji než jakýkoli krásný akord, která píseň zrovna hraje.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Čtvrtý takt odpovídá</h4>
+          <p>Na obrázku vidíš takt se vstupem.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Bez vstupu</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Se vstupem</span></button>
+          </div>
+        </div>
+        <h3>7. Sloka a refrén nejsou stejné</h3>
+        <p>V celé písni se většinou vrací těch samých pár akordů. To, že se přesto něco vyvíjí, zařídí čtyři ovladače: kolik tónů, jak vysoko, jak hlasitě a jak pohyblivý je bas.</p>
+        <ul class="article-steps-list">
+          <li><strong>Předehra:</strong> samotný riff nebo samotné horní tóny.</li>
+          <li><strong>Sloka:</strong> dlouhý bas, málo tónů, hodně prostoru pro text.</li>
+          <li><strong>Před refrénem:</strong> nastoupí groove a zesiluje. Nebo necháš jednu dobu ticha.</li>
+          <li><strong>Refrén:</strong> vlevo oktávy (s malýma rukama jednotlivé basové tóny), vpravo plné akordy, akcenty na 2 a 4.</li>
+          <li><strong>Poslední sloka nebo bridge:</strong> ještě jednou skoro nic. Potom poslední refrén opravdu zapůsobí.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Čtyři takty sloky, čtyři takty refrénu</h4>
+          <p>Obě části mají stejné akordy a stejné tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Sloka, potom refrén</span></button>
+          </div>
+        </div>
+        <h3>8. Jaký typ je tvoje píseň?</h3>
+        <p>Ne každá píseň se houpe v osminách. Basovou linku a polohu si vezmeš s sebou, mění se jen rytmus. Uvedené písně zastupují daný styl, ukázky jsou naše vlastní malé vzorce.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Rozložené šestnáctiny</h4>
+          <p>Slyšíš rovnoměrné perlení jako v „Someone Like You“ od Adele. Vpravo střídáš dole, nahoře, uprostřed, nahoře, vlevo leží dlouhý bas. Zdůrazní se jen první tón každé čtveřice.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Rozložené šestnáctiny</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Tři, tři, dva</h4>
+          <p>Slyšíš kroužící vzorec, který se staví proti taktu, jako v „Clocks“ od Coldplay. Rozděl osm osmin na 3 + 3 + 2 a zdůrazni vždy nejvyšší tón. Noha přitom rovnoměrně ťuká čtvrtky.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Tři, tři, dva</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Balada v šestiosminovém taktu</h4>
+          <p>Můžeš počítat „1 2 3 4 5 6“ a pohupuješ se na 1 a 4 jako v „Hallelujah“ od Leonarda Cohena. Vlevo přijde bas na 1 a 4, vpravo jde akord nahoru a zase dolů.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Šestiosminová balada</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Kytarová píseň</h4>
+          <p>V originálu hraje hlavně kytara. Přenes její úderový vzorec, místo držení kvintakordů. Velmi rozšířený je „dolů, dolů nahoru, nahoru dolů nahoru“: vpravo na 1, 2, „2 a“, „3 a“, 4, „4 a“. Na 3 úder chybí, tam zaskočí levá ruka.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Kytarová píseň</span></button>
+          </div>
+        </div>
+        <h3>Jak na novou píseň</h3>
+        <ol class="article-steps-list">
+          <li><strong>Poslech:</strong> Refrén třikrát, jako nahoře. Do zápisu si poznamenej, kde hraje bas a jestli se akord mění na 1, nebo dřív.</li>
+          <li><strong>Bas:</strong> Hraj jen basovou linku a broukej si k ní melodii.</li>
+          <li><strong>Poloha:</strong> Najdi tón, který může zůstat ležet, a zapiš si nejvyšší tóny.</li>
+          <li><strong>Groove:</strong> Cvič ho jen se dvěma akordy dokola, pomalu, dokud u toho nedokážeš mluvit.</li>
+          <li><strong>Píseň:</strong> Zahraj všechno v jednom tahu. Potom sloku proředíš a nakonec přidáš riff a vstupy.</li>
+        </ol>
+        <h3>Když to drhne</h3>
+        <ul class="article-steps-list">
+          <li><strong>Je toho moc najednou:</strong> Vynech vrstvy, a to v tomto pořadí: vstupy, předsunutí, palec. Bas zůstává.</li>
+          <li><strong>Groove se při změně zadrhává:</strong> Cvič jen místo spoje, tedy poslední dobu jednoho taktu a první dobu dalšího.</li>
+          <li><strong>Zní to strnule:</strong> Zkontroluj hlasitosti. Nesou to bas a horní tóny, palec jen lehce tušíš.</li>
+          <li><strong>Slévá se to:</strong> U každého nového basového tónu pedál krátce zvedni a hned potom zase sešlápni. A vlevo hraj v hloubce jednotlivé tóny, kvinty nebo oktávy místo úzkých kvintakordů.</li>
+          <li><strong>Při zpěvu se všechno rozpadne:</strong> Vrať se o vrstvu zpátky, dokud obojí nepůjde dohromady.</li>
+          <li><strong>Nikdo nezpívá:</strong> Potom hraje pravá ruka nahoře melodii a pod ní jeden nebo dva akordické tóny na doby. Tóny mezi tím převezme levá ruka.</li>
+          <li><strong>Přes to všechno to zní špatně:</strong> Věř víc svému uchu než zápisu. Akordové zápisy z internetu často vynechávají basové tóny a rychlé změny.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Nástroj: Klaviatura →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Znalosti: Zpěv a doprovod →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Článek: Fenomén 4 akordů →</button>
         </div>
       </div>
     `,

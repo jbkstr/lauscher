@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "da": "Vejledning • Intervaller",
     "no": "Veiledning • Intervaller",
     "pl": "Instrukcja • Interwały",
+    "cs": "Návod • Intervaly",
     "tr": "Rehber • Aralıklar",
     "uk": "Як це працює • Інтервали",
     "ur": "طریقہ کار • انٹرولز",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "da": "Sådan fungerer intervaltræningen",
     "no": "Slik fungerer intervalltreningen",
     "pl": "Jak działają ćwiczenia z interwałów",
+    "cs": "Jak funguje trénink intervalů",
     "tr": "Aralık çalışması nasıl işler?",
     "uk": "Як працюють вправи на інтервали",
     "ur": "انٹرولز کی تربیت کیسے کام کرتی ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     "da": "Her skærper du øret for enkelte toneafstande mellem to toner – opad, nedad, samtidig og over en holdt strygerklang. Ved melodiske intervaller og strygerfladen skifter udgangstonen i hver opgave indenfor et godt hørbart mellemregister. (For hele akkorder og omvendinger findes den egne modulen <strong>Akkorder</strong>!)",
     "no": "Her skjerper du øret for enkelte toneavstander mellom to toner – oppover, nedover, samtidig og over en holdt strykerflate. Ved melodiske intervaller og strykerflaten skifter utgangstonen i hver oppgave innenfor et godt hørbart mellomregister. (For hele akkorder og omvendinger finnes den egne modulen <strong>Akkorder</strong>!)",
     "pl": "Trenuj rozpoznawanie czystych dwudźwięków — melodycznych w górę, w dół, harmonicznych oraz nad utrzymywaną plamą smyczków. W zadaniach melodycznych i z plamą dźwięk startowy losuje się w wygodnym rejestrze średnim. (Akordy i przewroty mają osobny dział <strong>Akordy</strong>!)",
+    "cs": "Tady si brousíš sluch na jednotlivé vzdálenosti mezi dvěma tóny – nahoru, dolů, současně i nad drženým smyčcovým podkladem. U melodických intervalů a intervalů nad podkladem se výchozí tón mění v každé úloze v dobře slyšitelné střední poloze. (Pro celé akordy a obraty je tu samostatná část <strong>Akordy</strong>!)",
     "tr": "Kulağını saf iki sesli uzaklıklar üzerinde keskinleştir: çıkıcı melodik, inici melodik, eşzamanlı armonik ve yaylı dem sesi üzerinde. Melodik ve dem modlarında başlangıç notası her soruda berrak bir orta bölgede değişir. (Akorlar ve çevrimler için <strong>Akorlar</strong> modülüne geç!)",
     "uk": "Тренуй розпізнавання чистих двозвуків — мелодичних висхідних, низхідних, гармонічних та інтервалів над підкладкою струнних. У мелодичних режимах і з підкладкою стартова нота щоразу змінюється у зручному середньому регістрі. (Акорди й обернення тепер в окремому модулі <strong>Акорди</strong>!)",
     "ur": "دو سُروں کے خالص فاصلوں پر سماعت تیز کریں — چڑھتے، اترتے، بیک وقت ہارمونک اور بنیادی سُر کے پیڈ پر۔ دھنی مشقوں اور پیڈ میں ابتدائی سُر ہر بار درمیانے رجسٹر میں بدلتا ہے۔ (مکمل کورڈز اور اُلٹاؤ الگ <strong>کورڈز</strong> ماڈیول میں ہیں!)",
@@ -560,6 +563,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Śpiewanie, porównywanie i Egzamin</h4>
         <p>Przycisk <strong>Śpiewaj</strong> u góry (z opcjonalną pauzą na nucenie) pomaga poczuć odległość głosem. Poniżej <strong>Dźwięk wyjściowy</strong> odtwarza nutę startową; po pomyłce <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba interwały od tej samej nuty i w tym samym kierunku. Przycisk <strong>Pętla</strong> zapętla odsłuch (<strong>Autonastępne</strong> znajdziesz w Ustawieniach), <strong>Tylko słuchaj</strong> prowadzi pasywny odsłuch, a <strong>Egzamin kategorii</strong> sprawdza dur, moll, oba razem, chromatykę, interwały według zakresu lub Twoją własną tonację.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Poslouchat intervaly</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Melodické intervaly (vzestupně)</h5>
+          <p>Dva tóny zazní po sobě směrem nahoru: takt 1 ukazuje náhodný výchozí tón (poloha <code>F3–E4</code>), takt 2 se ptá na skok nahoru k vyššímu cílovému tónu.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Melodické intervaly (sestupně)</h5>
+          <p>Dva tóny zazní po sobě směrem dolů: takt 1 začíná na náhodném vyšším výchozím tónu (poloha <code>Fis4–F5</code>), takt 2 se ptá na vzdálenost dolů – klasická poslechová výzva!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Harmonické intervaly</h5>
+          <p>Oba tóny znějí současně jako dvojzvuk. Všímáš si splynutí nebo tření – po správné odpovědi se nahoře ukážou oba tóny (např. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Intervaly nad drženým základním tónem (smyčce ➔ klavír)</h5>
+          <p>Teplý <strong>smyčcový podklad</strong> rozprostře základní tón jako zvukový koberec. Po krátké prodlevě zahraje nad ním <strong>klavír</strong> hledaný tón – dvěma ovladači <strong>Držený základní tón</strong> (výchozí hodnota 50 %) a <strong>Interval</strong> můžeš kdykoli upravit poměr hlasitostí.</p>
+        </div>
+      </div>
+
+      <h3>Další cvičení</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonace:</strong> Nad drženým tónem zazní druhý. Je moc nízko, čistě, nebo moc vysoko?</li>
+        <li><strong>Čtení intervalů:</strong> V notové osnově jsou dvě noty. Zvol správný interval.</li>
+        <li><strong>Zpívání intervalů:</strong> Zazní výchozí tón a ty zazpíváš zobrazený interval. Lauscher poslouchá přes mikrofon.</li>
+        <li><strong>Hraní intervalů:</strong> Zahraj zobrazený interval na svých klávesách nebo na klaviatuře na obrazovce.</li>
+      </ul>
+
+      <h3>Stavba úrovní: dur, moll, rozsah, chromaticky a volný výběr</h3>
+      <ul class="article-steps-list">
+        <li><strong>Začátečníci (úroveň 1 v dur / moll 1):</strong> Čtyři výrazné opěrné body kvintakordu (vzestupně, sestupně, současně nebo nad podkladem): prima (<code>č1</code>), velká tercie (<code>v3</code> v dur), případně malá tercie (<code>m3</code> v moll), čistá kvinta (<code>č5</code>) a oktáva (<code>č8</code>).</li>
+        <li><strong>Spodní polovina 1–4 (úroveň 2 v dur / moll 2):</strong> Spodní tetrachord se 4 intervaly: prima (<code>č1</code>), velká sekunda (<code>v2</code>), velká nebo malá tercie (<code>v3</code> / <code>m3</code>) a čistá kvarta (<code>č4</code>).</li>
+        <li><strong>Horní polovina 5–8 (úroveň 3 v dur / moll 3):</strong> Horní tetrachord se 4 intervaly: čistá kvinta (<code>č5</code>), velká nebo malá sexta (<code>v6</code> / <code>m6</code>), velká nebo malá septima (<code>v7</code> / <code>m7</code>) a oktáva (<code>č8</code>).</li>
+        <li><strong>Celá stupnice (úroveň 4 durová stupnice / moll 4 mollová stupnice):</strong> Všech 8 diatonických intervalů od výchozího tónu po oktávu v dur nebo v přirozené moll.</li>
+        <li><strong>Podle rozsahu:</strong> Pevný výběr bez primy, jako v mnoha zkouškách: nejdřív po kvintu, potom po oktávu, nakonec s tritónem.</li>
+        <li><strong>Úroveň 5 – Chromaticky:</strong> Všech 15 intervalů od primy po velkou nonu (<code>v9</code>) včetně všech malých a velkých intervalů a tritónu (<code>TT</code>).</li>
+        <li><strong>Volná tónina a mody (vlastní trénink intervalů):</strong> Zvol pevný <strong>základní tón</strong> (<code>C</code> až <code>H</code>) nebo <strong>Náhodně</strong>, <strong>stupnici nebo církevní modus</strong> (<em>dur/jónský</em>, <em>přirozená/harmonická/melodická moll</em>, <em>dórský</em>, <em>frygický</em>, <em>lydický</em>, <em>mixolydický</em>, <em>lokrický</em>, <em>chromatická</em>), <strong>rozsah</strong> (<em>Začátečníci</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>), nebo si sestav 2 až 8 vlastních intervalů – od primy po velkou decimu (<code>v10</code>). Základní tón, stupnici i rozsah můžeš měnit i přímo ve cvičení přes štítek vpravo nahoře.</li>
+      </ul>
+
+      <h3>Jak fungují zkratky intervalů</h3>
+      <ul class="article-steps-list">
+        <li><strong>Písmeno = barva zvuku (druh), číslo = počet stupňů (<code>1</code>–<code>9</code>):</strong> Číslo počítá názvy not od počátečního po cílový tón (např. <code>1</code> = prima, <code>2</code> = sekunda, <code>3</code> = tercie, … až <code>9</code> = nona). Písmeno prozradí přesnou velikost v půltónech.</li>
+        <li><strong><code>č</code> (mezinárodně <code>P</code>) = čistá (angl. <em>perfect</em>):</strong> Platí pro primu (<code>č1</code>), kvartu (<code>č4</code>), kvintu (<code>č5</code>) a oktávu (<code>č8</code>). Tyto intervaly nemají „velkou“ a „malou“ podobu – akusticky splývají obzvlášť stabilně a jasně.</li>
+        <li><strong><code>v</code> a <code>m</code> (česky) nebo <code>M</code> a <code>m</code> (mezinárodně):</strong> Používají se u sekundy (<code>2</code>), tercie (<code>3</code>), sexty (<code>6</code>), septimy (<code>7</code>) a nony (<code>9</code>):<br> – <strong><code>v</code></strong> (<em>velká</em>), mezinárodně <strong>velké <code>M</code></strong> (<em>major</em>), označuje větší, světlejší podobu (např. <code>v3</code> / <code>M3</code> = velká tercie, 4 půltóny).<br> – <strong><code>m</code></strong> (<em>malá</em>), mezinárodně <strong>malé <code>m</code></strong> (<em>minor</em>), je přesně o <strong>1 půltón užší</strong> a zní měkčeji nebo napjatěji (např. <code>m3</code> / <code>m3</code> = malá tercie, 3 půltóny). V mezinárodním zápisu pozorně rozlišuj malé <code>m</code> a velké <code>M</code>!</li>
+        <li><strong><code>TT</code> = tritón:</strong> Charakteristický skok o 6 půltónů přesně mezi kvartou (<code>č4</code>) a kvintou (<code>č5</code>).</li>
+      </ul>
+      <p><em>Změnit zápis:</em> V <strong>Nastavení aplikace → Hudební zápis → Zkratky intervalů</strong> můžeš kdykoli volit mezi <strong>České (č / v / m)</strong> a <strong>Mezinárodní (P / M / m)</strong>.</p>
+
+      <div class="article-highlight-box">
+        <h4>Zpívání, porovnávání a zkouška</h4>
+        <p>Štítek <strong>Zpívat s sebou</strong> nahoře (volitelně s pauzou na broukání) pomůže tvému hlasu vzdálenost procítit. Dole zahraje <strong>Výchozí tón</strong> kdykoli počáteční tón; po omylu zahrají <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba intervaly přesně od tohoto výchozího tónu a stejným směrem. <strong>Smyčka</strong> opakuje úlohu donekonečna (<strong>Automaticky dál</strong> v nastavení přejde po správné odpovědi rovnou na další), s <strong>Jen poslech</strong> běží kolo samo i s řešením – a <strong>zkouška kategorie</strong> existuje pro dur, moll, obojí dohromady, chromaticky, podle rozsahu i pro tvou volnou tóninu.</p>
       </div>
     `,
     tr: `

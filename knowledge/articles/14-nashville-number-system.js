@@ -15,6 +15,7 @@ registerArticle({
     "da": "Nashville-talsystemet",
     "no": "Nashville-tallsystemet",
     "pl": "System liczbowy Nashville",
+    "cs": "Nashvillský číselný systém",
     "tr": "Nashville Sayı Sistemi",
     "uk": "Система цифр Нешвілла",
     "ur": "نیش وِل نمبر سسٹم",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvordan trintal i stedet for akkordnavn lader et helt band transponere på sekunder",
     "no": "Hvordan trinntall i stedet for akkordnavn lar et helt band transponere på sekunder",
     "pl": "Jak cyfry zamiast nazw akordów pozwalają zespołowi transponować w kilka sekund",
+    "cs": "Jak čísla místo názvů akordů umožní celé kapele transponovat během vteřiny",
     "tr": "Akor adları yerine rakamlar kullanarak saniyeler içinde transpoze etmek",
     "uk": "Як цифри замість назв акордів дозволяють гурту миттєво транспонувати пісню",
     "ur": "کس طرح کورڈ کے ناموں کے بجائے ہندسے پورے بینڈ کو لمحوں میں اسکیل بدلنے دیتے ہیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Studio og praksis",
     "no": "Studio og praksis",
     "pl": "Studio i praktyka",
+    "cs": "Praxe a studio",
     "tr": "Stüdyo & pratik",
     "uk": "Студія та практика",
     "ur": "اسٹوڈیو اور مشق",
@@ -1259,6 +1262,141 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Otwórz narzędzie Nashville</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Otwórz tłumacz kapodastra</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiová praxe a harmonie</span>
+        <h2>Nashvillský číselný systém (Nashville Number System)</h2>
+        <p class="article-lead">
+          Představ si nahrávání: pět muzikantů slyší novou píseň úplně poprvé, za tři minuty si napíšou list s čísly jako <strong>1 – 5 – 6- – 4</strong> – a když zpěvák najednou zavolá <em>„Zkusme to o celý tón níž!“</em>, nikdo nezmění ani jedinou číslici. Přesně proto vznikl <strong>Nashville Number System</strong>.
+        </p>
+
+        <h3>1. Jak systém vznikl?</h3>
+        <p>
+          Kořeny systému leží v <strong>Nashvillu konce 50. let 20. století</strong> v okolí legendární <em>Music Row</em>:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. a The Jordanaires (konec 50. let):</strong> Jako doprovodní zpěváci Elvise Presleyho a bezpočtu country hvězd čelili Jordanaires každý den jiným zpěvákům a stále se měnícím tóninám. Aby čtyřhlasá pěvecká aranžmá bleskově přizpůsobil, začal Neal Matthews zapisovat harmonie ne pevnými písmeny, ale jednoduchými čísly stupňů stupnice.
+          </li>
+          <li>
+            <strong>Charlie McCoy a studiové řemeslo (60. léta):</strong> Virtuos na foukací harmoniku a multiinstrumentalista <strong>Charlie McCoy</strong> princip na začátku 60. let převzal a rozvinul ho pro celé rytmické sekce (kytara, basa, klavír, pedal steel, bicí). V nabitých tříhodinových frekvencích studiové elity (známé jako <em>Nashville A-Team</em>) se často musely natočit tři až čtyři písně za termín – bez hotových partitur.
+          </li>
+          <li>
+            <strong>Od tajného kódu ke světovému standardu:</strong> Protože jediný list s čísly funguje hned v libovolné tónině, dobyl systém už dávno nejen countryová studia, ale i popové, rockové, gospelové, chválové a koncertní kapely po celém světě.
+          </li>
+        </ul>
+
+        <h3>2. Jak to funguje?</h3>
+        <p>
+          Základní myšlenka je překvapivě jednoduchá: místo absolutních názvů akordů (jako <em>G, C, D, Em</em>) napíšeš <strong>stupeň v durové stupnici</strong> arabskou číslicí od <strong>1 do 7</strong>. Úplně nahoře na listu stojí jen jednou požadovaná tónina (např. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — Tři durové stupně (tónika, subdominanta, dominanta)</strong> <span>V základní podobě nemají žádnou značku navíc: v C dur jsou to <strong>C (1)</strong>, <strong>F (4)</strong> a <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — Tři mollové stupně</strong> <span>Malé minus (<strong>-</strong>) nebo <strong>m</strong> označuje moll: v C dur tedy <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> a <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — Zmenšený stupeň (nebo 5/7)</strong> <span>7. stupeň je od přírody zmenšený (v C dur: <strong>H°, mezinárodně B°</strong>). V popu a country se místo něj velmi často objevuje obrat <strong>5/7</strong> (G nad basovým tónem H)!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Rozdíl oproti římským stupňům (I – V – vi – IV)</h4>
+          <p>
+            Hudebně znamenají <strong>I – V – vi – IV</strong> a <strong>1 – 5 – 6- – 4</strong> přesně totéž. Římské číslice pocházejí z klasické harmonie – v hektickém studiu se ale arabské číslice píšou rukou mnohem rychleji a na notovém pultu je hned rozeznáš i ze dvou metrů (nikdo si nesplete <code>4</code> a <code>6-</code>, zatímco <code>iv</code> a <code>vi</code> vypadají v pološeru podobně!).
+          </p>
+        </div>
+
+        <h3>3. Nejdůležitější značky v zápisu (studiový těsnopis)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span> <span class="nns-legend-desc">Minus (nebo m) = mollový akord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span> <span class="nns-legend-desc">Lomítko = akord nad jiným basovým tónem</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span> <span class="nns-legend-desc">Podtrženo = 2 akordy v jednom taktu (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span> <span class="nns-legend-desc">Kosočtverec = zahrát jednou a nechat doznít</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span> <span class="nns-legend-desc">Kroužek = zmenšený kvintakord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span> <span class="nns-legend-desc">Push = předsunutý nástup (synkopa)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1 číslice = 1 celý takt:</strong> Když tam stojí <code>1  4  5  1</code>, má každý akord celý takt (většinou 4 doby).
+          </li>
+          <li>
+            <strong>Podtržení = split bar (rozdělený takt):</strong> Když jsou dvě čísla podtržená společně (<u>4 &nbsp; 5</u>), dělí se o jeden takt (každé má 2 doby).
+          </li>
+          <li>
+            <strong>Mollové písně ve studiu:</strong> Mnoho muzikantů v Nashvillu přemýšlí i u mollových písní od <em>paralelní durové stupnice</em>. Píseň v a moll pak bývá zapsaná pod „Key: C“ jako <strong>6- – 4 – 1 – 5</strong> – všechny navyklé číselné vzorce tak zůstanou hned po ruce.
+          </li>
+        </ul>
+
+        <h3>4. Typické studiové barvy a akordy s jiným basem</h3>
+        <p>
+          Kromě 7 základních stupňů potkáš skoro v každém moderním zápisu country, popu nebo gospelu těchto šest studiových klasik (příklad v <strong>C dur</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — První obrat s tercií v basu</strong> <span>Spojuje <strong>1 → 1/3 → 4</strong> (C → C/E → F) nádherně plynulou basovou linkou (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — Gospelový a popový průtah (zvuk 9sus4)</strong> <span>Před závěrečným akordem zní teple, vznášivě a ušlechtile – poznávací znamení tisíců balad 80. a 90. let.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/H) — Průchodný bas (h)</strong> <span>Ve studiu velmi často nahrazuje zmenšený 7° a přes klesající bas <strong>1 → 5/7 → 6-</strong> vede jemně dolů.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B / B♭) — Barva rocku a jižanského country</strong> <span>Vypůjčená z mixolydického modu (<strong>1 – ♭7 – 4 – 1</strong>, třeba v bezpočtu rockových hymen).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — Mollová subdominanta</strong> <span>Krátká změna <strong>4 → 4- → 1</strong> (F → Fm → C) hned vykouzlí v refrénu teskné filmové emoce.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D dur místo Dm) — Dominanta dominanty k 5</strong> <span>Když je durový akord na <strong>2</strong> zapsaný bez minusu, táhne velkou silou přímo do <strong>5</strong> (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Rovnou vyhledat v interaktivním diagramu</h4>
+          <p>
+            V <strong>nástroji Nashvillský číselný systém</strong> můžeš klepnout na kteroukoli z 12 tónin a hned si poslechnout všechny stupně – a v samostatném <strong>kapodastrovém překladači</strong> rovnou přepočítáš znějící tóninu, pražec a hmaty:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Otevřít nashvillský diagram</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Otevřít kapodastrový překladač</button>
         </div>
       </div>
     `,

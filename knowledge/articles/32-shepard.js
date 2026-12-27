@@ -15,6 +15,7 @@ registerArticle({
     "da": "Skalaen som aldrig tager slut",
     "no": "Skalaen som aldri tar slutt",
     "pl": "Skala, która nigdy się nie kończy",
+    "cs": "Stupnice, která nikdy nekončí",
     "tr": "Hiç bitmeyen gam",
     "uk": "Гама, що ніколи не закінчується",
     "ur": "وہ اسکیل جو کبھی ختم نہیں ہوتا",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hør Shepard-skalaen og opdag hvordan tre stemmer danner en endeløs trappe.",
     "no": "Hør Shepard-skalaen og oppdag hvordan tre stemmer danner en endeløs trapp.",
     "pl": "Posłuchaj skali Sheparda i odkryj, jak trzy głosy tworzą schody bez końca.",
+    "cs": "Poslechni si Shepardovu stupnici a objev, jak tři hlasy vytvoří nekonečné schody.",
     "tr": "Shepard gamını dinle ve üç sesin nasıl sonsuz bir merdiven oluşturduğunu keşfet.",
     "uk": "Послухай гаму Шепарда й дізнайся, як три голоси утворюють нескінченні сходи.",
     "ur": "شیپرڈ اسکیل سنیں اور جانیں کہ تین آوازیں مل کر ایسی سیڑھی کیسے بناتی ہیں جس کا کوئی سرا نہیں۔",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Lydillusion",
     "no": "Lydillusjon",
     "pl": "Złudzenie słuchowe",
+    "cs": "Sluchový klam",
     "tr": "İşitsel yanılsama",
     "uk": "Слухова ілюзія",
     "ur": "سماعت کا دھوکا",
@@ -473,6 +476,52 @@ registerArticle({
         <h3>Przy kolejnym słuchaniu muzyki</h3>
         <p>Gdy usłyszysz długi pochód w górę przed refrenem, zwróć uwagę na bas. Czy wznosi się razem z melodią, trzyma jeden dźwięk, a może w pewnym momencie zaczyna od nowa niżej? Posłuchaj fragmentu dwa razy, za każdym razem śledząc inny głos.</p>
         <p>W treningu częstotliwości możesz ćwiczyć rozróżnianie niskiego, średniego i wysokiego rejestru na pojedynczych tonach sinusoidalnych.</p>
+      </div>`,
+    cs: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Jak vysoko stupnice dojde?</h2>
+        <p class="article-lead">Lauschebär postavil schody z tónů. Zavři oči a s každým krokem posuň ruku o kousek. Kde bude tvoje ruka, až dozní poslední tón?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Zvukové schody</span><span class="demo-action">Přehrát</span></button>
+        <p>O kolik výš zní poslední tón než první? Zkus vzdálenost odhadnout. Malý krok, oktáva, nebo dokonce několik oktáv?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Jen začátek a konec</span><span class="demo-action">Přehrát</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Jak vysoko teď jsi?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Jsi zase na začátku. Po dvanácti půltónových krocích slyšíš znovu přesně počáteční zvuk. V této ukázce zazní celé kolo třikrát. Jestli je tvoje ruka teď vysoko nahoře, klam zafungoval.</p>
+          </div>
+        </details>
+
+        <h3>Kdo převezme další stupeň?</h3>
+        <p>Představ si, že tutéž melodii zpívají tři lidé. Jeden hlas zpívá hluboko, druhý o oktávu výš a třetí ještě o oktávu výš. Všichni stoupají společně půltón za půltónem.</p>
+        <p>Teď nejvyšší hlas postupně slábne. Zároveň zdola čím dál zřetelněji proniká slabý hlas. Díky tomu můžeš sledovat stoupání, i když zvuk jako celek zůstává ve stejné poloze. Tento sluchový klam se jmenuje <strong>Shepardova stupnice</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Poslechni si tři vrstvy</h3>
+          <p>Lauschebär k tomu používá čisté sinusové tóny. Každý sloupec představuje jeden zvuk z kola. Jeho výška ukazuje, jak hlasitě je daná vrstva přimíchaná. Poslouchej nejdřív nahoře.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Nahoře</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Přehrát</span></button>
+          <p>Tóny stoupají a skoro nepozorovaně přitom mizí. Od kdy je už neslyšíš?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Dole</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Přehrát</span></button>
+          <p>Tady to začíná tichem. Slyšíš, jak se hluboké tóny derou dopředu?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Uprostřed</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Přehrát</span></button>
+          <p>Tento hlas je nejsilnější v půlce cesty. Spojuje oba ostatní.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Jedno kolo společně</span><span class="demo-action">Přehrát</span></button>
+          <p>Na konci zní spodní hlas přesně stejně vysoko a stejně hlasitě jako prostřední na začátku. Prostřední převzal místo vrchního. Tím může začít další kolo.</p>
+        </div>
+
+        <h3>Jde to i dolů?</h3>
+        <p>Otoč schody obráceně. Na kterém konci teď musí hlas slábnout, aby sestup mohl jít pořád dál?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Schody dolů</span><span class="demo-action">Přehrát</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Ověřit směr</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Tentokrát mizí nejhlubší hlas. Nahoře přibývá nový. Když zaslechneš změnu, sleduj příště jen vzdálenost mezi dvěma po sobě jdoucími zvuky.</p>
+          </div>
+        </details>
+
+        <h3>Při dalším poslechu hudby</h3>
+        <p>Až příště uslyšíš dlouhé stoupání před refrénem, všímej si basu. Stoupá s melodií, zůstává ležet, nebo mezitím nastoupí znovu níž? Poslechni si to místo dvakrát a pokaždé sleduj jiný hlas.</p>
+        <p>V tréninku frekvencí si můžeš na jednotlivých sinusových tónech procvičit rozlišování hlubokých, středních a vysokých poloh.</p>
       </div>`,
     tr: `
       <div class="article-body shepard">

@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "da": "Sådan fungerer det • Kadencer",
     "no": "Slik fungerer det • Kadenser",
     "pl": "Instrukcja • Kadencje",
+    "cs": "Návod • Kadence",
     "tr": "Rehber • Kadanslar",
     "uk": "Як це працює • Каданси",
     "ur": "طریقہ کار • کیڈنسز",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "da": "Sådan fungerer kadencetræningen",
     "no": "Slik fungerer kadenstreningen",
     "pl": "Jak działają ćwiczenia z kadencji",
+    "cs": "Jak funguje trénink kadencí",
     "tr": "Kadans çalışması nasıl işler?",
     "uk": "Як влаштовані вправи на каданси",
     "ur": "کیڈنسز کی تربیت کیسے کام کرتی ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "da": "I stedet for at gætte isolerede akkorder hører du en hel firetakters progression i sammenhæng – i både <strong>dur</strong> og <strong>mol</strong> – og kender igen den manglende harmoniske funktionen ved spørgsmålstegnet. Du øver også slutningstyper, modulationer, jazzprogressioner og diktat.",
     "no": "I stedet for å gjette isolerte akkorder hører du en hel firetakters progresjon i sammenheng – i både <strong>dur</strong> og <strong>moll</strong> – og kjenner igjen den manglende harmoniske funksjonen ved spørsmålstegnet. Du øver også kadenstyper, modulasjoner, jazzprogresjoner og diktat.",
     "pl": "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania. Ćwiczysz też rodzaje kadencji, modulacje, progresje jazzowe i dyktanda.",
+    "cs": "Místo hádání jednotlivých akordů tu slyšíš celé čtyřtaktové akordové postupy v souvislosti – v <strong>dur</strong> i v <strong>moll</strong> – a určuješ hledaný stupeň u otazníku. K tomu patří druhy závěrů, modulace, jazzové spoje a diktáty.",
     "tr": "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın. Kadans türlerini, modülasyonları, caz yürüyüşlerini ve dikteleri de çalışırsın.",
     "uk": "Замість вгадування ізольованих акордів ти чуєш цілий чотиритактовий зворот у контексті — в <strong>мажорі</strong> та <strong>мінорі</strong> — і визначаєш функцію під знаком питання. Також вправляєш види кадансів, модуляції, джазові послідовності й диктанти.",
     "ur": "بغیر سیاق کے کورڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
@@ -515,6 +518,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>Sterowanie, Tryb słuchania i Egzamin</h4>
         <p>U góry zmienisz <strong>Tonację</strong> i <strong>Tempo (BPM)</strong>. Poniżej przyciski <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> oraz <strong>Powtórz akord</strong> dają bezpośrednie oparcie; <strong>Pętla</strong> zapętla odsłuch, a <strong>Tylko słuchaj</strong> prowadzi serię z automatycznym odkryciem odpowiedzi. Po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba akordy, a <strong>Posłuchaj basu</strong> gra sam bas. W <strong>Egzaminie kategorii</strong> masz jedną próbę na pytanie.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Najít chybějící akord (dur a moll)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Dur • Hledá se poslední akord</h5>
+          <p>Takty 1–3 jsou vidět a upevňují durovou tóninu. Slyšíš všechny čtyři takty a určíš chybějící akord pro <strong>takt 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Dur • Náhodný takt (1–4)</h5>
+          <p>Otazník se náhodně přesouvá na takt 1, 2, 3 nebo 4. I když se hledá takt 1, vždycky zůstane viditelná jedna tónika (<strong>I</strong>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Moll • Hledá se poslední akord</h5>
+          <p>Stejné poslechové úlohy ve skutečných mollových tóninách (např. <code>i–iv–V</code>): poslechni si tři takty kontextu a zvol chybějící mollovou funkci v <strong>taktu 4</strong>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Moll • Náhodný takt (1–4)</h5>
+          <p>Otazník je někde v taktech 1–4; pro jistou orientaci zůstává v zápisu vždy aspoň jedna viditelná mollová tónika (<strong>i</strong>).</p>
+        </div>
+      </div>
+
+      <h3>Úrovně obtížnosti (dur a moll)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1 – Základ (I–V / i–V):</strong> Čtyři základní pilíře: v dur <code>I, IV, V, vi</code>, v moll <code>i, iv, V, VI</code>.</li>
+        <li><strong>Úroveň 2 – Diatonické (ii–vi / ii°–VII):</strong> Všechny hlavní stupně patřící do tóniny (v dur včetně <code>ii</code> a <code>iii</code>; v moll včetně <code>ii°, III, v, V, VII</code>).</li>
+        <li><strong>Úroveň 3 – Rozšířené (V/V / N6):</strong> Vedle <code>V7</code> a mimotonální dominanty <code>V/V</code> se v moll objeví neapolský sextakord <code>N6</code>.</li>
+        <li><strong>Úroveň 4 – Jazz a tritón (♭II7 / iiø7):</strong> Plný rozsah až po tritónovou substituci <code>♭II7</code> a mollové <code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Úroveň 5 – Obraty (I⁶, I⁶₄–V, V⁶₅ …):</strong> Určit akord <em>i</em> obrat: sextakordy (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kvintsextakordy (<code>ii⁶₅</code>, <code>V⁶₅</code>) a průtažný kvartsextakord <code>I⁶₄</code> před dominantou – ve čtyřhlasé sazbě s vedeným basem (moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>Poznávání druhů závěrů</h3>
+      <p>Tady jsou zakryté takty 3 a 4. Určuješ, <strong>jak fráze končí</strong>. <strong>Autentický závěr</strong> (<code>V → I</code>, doma), <strong>poloviční závěr</strong> (<code>… → V</code>, otevřený), <strong>klamný závěr</strong> (<code>V → vi</code> nebo <code>V → VI</code>, překvapivý) a <strong>plagální závěr</strong> (<code>IV → I</code> nebo <code>iv → i</code>, jako „amen“). Úroveň 1 začíná autentickým a polovičním závěrem, úroveň 4 míchá všechny čtyři s obraty a průtažným kvartsextakordem. V moll zní vždy durová dominanta s citlivým tónem.</p>
+
+      <h3>Poznávání modulací</h3>
+      <p>Čtyři akordy upevní výchozí tóninu. Další čtyři vedou do nové tóniny. Z C dur vede dominanta do G dur, subdominanta do F dur a paralelní tónina do a moll. Z a moll jsou cílem e moll, d moll a C dur. Poslední dva akordy novou tóniku potvrdí.</p>
+
+      <h3>Další cvičení</h3>
+      <ul class="article-steps-list">
+        <li><strong>Závěr a akordy:</strong> Po tónice slyšíš závěr. Urči nejdřív druh závěru, potom akordy.</li>
+        <li><strong>Jazzové spoje:</strong> Poslechni si tóniku a potom postup. Doplň chybějící akordy, od <code>ii–V–I</code> až po tritónovou substituci.</li>
+        <li><strong>Diktát akordových postupů:</strong> Zapisuj čtyřhlasé akordové postupy. Na začátku stačí značky, později přibude obrat, bas a vrchní hlas.</li>
+      </ul>
+
+      <h3>Stupně, nebo funkce?</h3>
+      <p>Nad výběrem úrovní (nebo v nastavení v části „Označení akordů“) přepínáš mezi římskými stupni (<code>I – IV – V</code>) a funkčními značkami (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, v moll <code>t – s – D</code>). Číslo dole udává basový tón (<code>T₃</code> = tercie v basu). Tvůj postup přitom zůstává stejný.</p>
+
+      <div class="article-highlight-box">
+        <h4>Ovládání, Jen poslech a zkouška</h4>
+        <p>Nahoře v poli úlohy zvolíš <strong>tóninu</strong> a <strong>tempo (BPM)</strong>. Dole ti dají přímou oporu <strong>Tónika (I)</strong> / <strong>Tónika (i)</strong> a <strong>Akord ještě jednou</strong>; vlevo zapíná <strong>tlačítko Smyčka</strong> nekonečné opakování, vpravo <strong>Jen poslech</strong> automatický průchod. Po omylu si pomocí <strong>Tvoje volba</strong> a <strong>Hledá se</strong> porovnáš oba akordy a <strong>Poslechnout basový tón</strong> zahraje jen bas. Ve <strong>zkoušce kategorie</strong> máš na každou otázku jeden pokus.</p>
       </div>
     `,
     tr: `

@@ -15,6 +15,7 @@ registerArticle({
     "da": "Gåsehudstricket: Molsubdominant (iv → I)",
     "no": "Gåsehudtrikset: Mollsubdominant (iv → I)",
     "pl": "Chwyt na gęsią skórkę: molowe iv → I",
+    "cs": "Trik na husí kůži: mollová subdominanta (iv → I)",
     "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
     "uk": "Хід до мурашок: мінорна iv → I",
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Fra The Beatles til Radiohead og Disney: Når dur bliver kortvarig vemodig",
     "no": "Fra The Beatles til Radiohead og Disney: Når dur blir kortvarig vemodig",
     "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
+    "cs": "Od Beatles přes Radiohead po Disneyho: když dur na chvíli posmutní",
     "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
     "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Sangskriverhemmelighed",
     "no": "Låtskriverhemmelighet",
     "pl": "Sekret songwritingu",
+    "cs": "Tajemství psaní písní",
     "tr": "Beste sırrı",
     "uk": "Секрет сонграйтингу",
     "ur": "کمپوزیشن کا راز",
@@ -335,6 +338,36 @@ registerArticle({
           <li><strong>Oasis — „Don’t Look Back in Anger”</strong> (finał pre-chorusu)</li>
           <li><strong>Green Day — „Wake Me Up When September Ends”</strong></li>
           <li>Niezliczone finały filmów <strong>Disneya i Pixara</strong></li>
+        </ul>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonické barvy</span>
+        <h2>Nejkrásnější změna akordu v dějinách popu?</h2>
+        <p class="article-lead">
+          Představ si teplý letní den (durová tónika <strong>I</strong>), připluje světlý mrak (subdominanta <strong>IV</strong>) – a nebe se najednou na okamžik zbarví zlatě a melancholicky, než slunce znovu prorazí.
+        </p>
+
+        <h3>Co se děje při IV → iv → I?</h3>
+        <p>
+          V C dur je subdominantou <strong>akord F dur (F – A – C)</strong>. Když jeho prostřední tón <strong>A</strong> snížíme o půltón na <strong>As</strong>, vznikne <strong>f moll (iv)</strong>. Tento tón <strong>As</strong> je „vypůjčený“ z c moll a potom hebce sklouzne dál dolů na <strong>G</strong> z akordu C dur (<strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Poslechni si přímé srovnání:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Běžně: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ S mollovým trikem: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Slavné písně právě s tímto efektem</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – „In My Life“</strong></li>
+          <li><strong>Radiohead – „Creep“</strong> (celé sloky i refrén: G – H – C – Cm)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (před koncem refrénu)</li>
+          <li><strong>Green Day – „Wake Me Up When September Ends“</strong></li>
         </ul>
       </div>
     `,

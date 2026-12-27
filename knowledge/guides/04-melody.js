@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "da": "Vejledning • Melodier",
     "no": "Veiledning • Melodier",
     "pl": "Instrukcja • Melodie",
+    "cs": "Návod • Melodie",
     "tr": "Rehber • Melodiler",
     "uk": "Як це працює • Мелодії",
     "ur": "طریقہ کار • دھنیں",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "da": "Sådan fungerer meloditræningen",
     "no": "Slik fungerer meloditreningen",
     "pl": "Jak działa trening melodyczny",
+    "cs": "Jak funguje trénink melodií",
     "tr": "Melodi çalışması nasıl işler?",
     "uk": "Як працює мелодичне тренування",
     "ur": "دھنوں کی تربیت کیسے کام کرتی ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "da": "Her kobler du solfège-dit øre med ægte taktfølelse lige i nodesystemet: Efter en kort kadence og én takt optælling hører du en frase og løser den tone for tone. I tillæg kommer øvelser i at sammenligne fraser, lytte ud enkeltstemmer og synge.",
     "no": "Her kobler du solfège-øret ditt med ekte taktfølelse rett i notesystemet: Etter en kort kadens og én takt opptelling hører du en frase og løser den tone for tone. I tillegg kommer øvelser i å sammenligne fraser, lytte ut enkeltstemmer og synge.",
     "pl": "Połącz słyszenie stopni w tonacji z pulsem rytmicznym prosto na pięciolinii: po krótkiej kadencji i takcie odliczania słyszysz frazę i rozwiązujesz ją nuta po nucie. Inne ćwiczenia uczą porównywać, śledzić pojedyncze głosy i śpiewać.",
+    "cs": "Tady spojuješ svůj sluch ze solmizace se skutečným citem pro takt přímo v notové osnově: po krátké kadenci a jednom taktu odpočítání slyšíš frázi a řešíš ji tón po tónu. K tomu patří cvičení na porovnávání, vyslechnutí jednotlivých hlasů a zpěv.",
     "tr": "Solfej kulağını ritim duygunla doğrudan dizekte birleştir: kısa bir kadans ve bir ölçülük ön sayımdan sonra bir cümle duyar ve onu nota nota çözersin. Diğer alıştırmalarda karşılaştırır, tek sesleri takip eder ve şarkı söylersin.",
     "uk": "Поєднай ладовий слух із ритмом просто на нотному стані: після короткого кадансу й такту відліку ти чуєш фразу та розв’язуєш її нота за нотою. Інші вправи вчать порівнювати, стежити за окремими голосами й співати.",
     "ur": "اپنی سولفیج سماعت کو ردھم کے ساتھ براہِ راست اسٹاف پر جوڑیں: ایک مختصر کیڈنس اور ایک بار گنتی کے بعد آپ ایک فقرہ سنتے اور اسے سُر بہ سُر حل کرتے ہیں۔ دوسری مشقیں موازنہ کرنا، ایک آواز کا پیچھا کرنا اور گانا سکھاتی ہیں۔",
@@ -353,6 +356,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Frazy jazzowe:</strong> Krótkie motywy jazzowe: rozpoznawanie, uzupełnianie i na końcu dyktando swingowe.</li>
         <li><strong>Powtórz głos śpiewem:</strong> Posłuchaj kilku głosów, a potem zaśpiewaj ten wskazany bez akompaniamentu. Liczy się tylko kolejność dźwięków.</li>
         <li><strong>Powtarzaj melodie:</strong> Lauscher gra krótką melodię, a Ty ją powtarzasz głosem. Mikrofon ocenia każdy dźwięk.</li>
+      </ul>
+    `,
+    cs: `
+      <h3>Řešit melodie podle sluchu</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadence, odpočítání a skutečná notová osnova:</strong> Referenční kadence (<code>I – vi – IV – V</code>) naladí tvé ucho na tóninu. Po 1 taktu odpočítání zazní krátká fráze, zapsaná v notové osnově s 5 linkami.</li>
+        <li><strong>2. Volitelné styly melodie:</strong> Na stránce výběru volíš mezi <strong>Rytmická melodie</strong> (délky not už jsou v osnově, soustředíš se na výšku), <strong>Kombinovaný diktát</strong> (výšku na klaviatuře <em>i</em> délku noty <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> pod ní řešíš v libovolném pořadí) a <strong>Rovnoměrně (základ)</strong> (klidné půlové noty pro začátek).</li>
+        <li><strong>3. Krok za krokem v notách:</strong> Jakmile je nota úplně vyřešená, objeví se pod osnovou její <strong>solmizační slabika</strong> (nebo číslo stupně <code>1–7</code>) a pozornost se přesune na další otazník.</li>
+        <li><strong>4. Opakovat a klepat na jednotlivé tóny:</strong> Tlačítkem <strong>▶ Přehrát</strong> si celou frázi znovu poslechneš bez ztráty postupu. <strong>Tón znovu</strong> (nebo klepnutí na už vyřešenou či aktivní notu v osnově) zahraje jen tento tón s krátkým pulsem předem.</li>
+      </ul>
+
+      <h3>Úrovně, tóniny a ovládání</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1 – Do–Fa:</strong> Krátké fráze ze spodního tetrachordu (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Úroveň 2 – Sol–Do:</strong> Krátké fráze z horní části až po oktávu (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Úroveň 3 – Celá tónina:</strong> Všech sedm solmizačních stupňů (<code>Do</code> až <code>Do</code>).</li>
+        <li><strong>Úroveň 4 – Harmonická moll:</strong> Mollová stupnice se zvýšeným citlivým tónem (<code>Ti</code>).</li>
+        <li><strong>Úrovně 5 a 6 – Dlouhé fráze:</strong> Více tónů a skoky po kvintakordu, nejdřív v dur, potom v harmonické moll.</li>
+        <li><strong>Tónina a rozsah:</strong> Nad seznamem úrovní volíš <strong>C dur / c moll</strong> nebo <strong>Náhodné tóniny</strong> a <strong>1 oktáva</strong> nebo <strong>Více oktáv</strong>. Postup se počítá pro každou kombinaci zvlášť. „Také procvičeno“ uvádí u každé úrovně další kombinace, které už znáš.</li>
+        <li><strong>Pomocníci:</strong> Nahoře ovládáš <strong>tóninu</strong>, <strong>Puls: zap./vyp.</strong> a <strong>tempo (BPM)</strong>; dole jsou <strong>Tónika (Do)</strong>, <strong>Automaticky dál</strong> (vlevo), <strong>Jen poslech</strong> a <strong>zkouška kategorie</strong>.</li>
+      </ul>
+
+      <h3>Porovnávat a popisovat melodie</h3>
+      <p><strong>Hledání chyb sluchem:</strong> Porovnej A s B. Na úrovni 3 tvoří takt vždy dvě doby. Na úrovni 5 slyšíš jen jednu verzi. Počítej noty zleva a najdi nesprávný tón.</p>
+      <p><strong>Hudební znaky:</strong> Fráze zesiluje, nebo zeslabuje? U artikulace si všímej mezer a u tempa odstupů mezi začátky tónů. Rozlišit dur a moll ti pomůže tercie nad závěrečným tónem.</p>
+
+      <h3>Vícehlas, jazz a zpěv</h3>
+      <ul class="article-steps-list">
+        <li><strong>Vyslechnutí hlasů:</strong> Několik hlasů zní společně. Zvol zápis hlasu, na který se úloha ptá.</li>
+        <li><strong>Dvě poslechové otázky:</strong> Poslechni si frázi a odpověz na obě otázky, než si odpovědi zkontroluješ.</li>
+        <li><strong>Jazzové fráze:</strong> Krátké jazzové motivy, od poznávání přes doplňování až po swingový diktát.</li>
+        <li><strong>Zazpívat jeden hlas:</strong> Poslechni si několik hlasů a potom zazpívej jen ten hledaný. Počítá se pouze sled tónů.</li>
+        <li><strong>Zpívání melodií:</strong> Lauscher předehraje krátkou melodii a ty ji zazpíváš. Přes mikrofon dostaneš zpětnou vazbu ke každému tónu.</li>
       </ul>
     `,
     tr: `

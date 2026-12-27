@@ -15,6 +15,7 @@ registerArticle({
     "da": "At høre jazzvoicings",
     "no": "Å høre jazzvoicinger",
     "pl": "Słyszenie voicingów jazzowych",
+    "cs": "Jak slyšet jazzové voicingy",
     "tr": "Caz voicinglerini duymak",
     "uk": "Слухати джазові войсінги",
     "ur": "جاز وائسنگز سننا",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvordan terts og septim præger klangen og når kvinten afgør",
     "no": "Hvordan ters og septim preger klangen og når kvinten avgjør",
     "pl": "Jak tercja i septyma kształtują brzmienie i kiedy decyduje kwinta",
+    "cs": "Jak tercie a septima určují zvuk a kdy rozhoduje kvinta",
     "tr": "Üçlü ve yedilinin tınıyı nasıl şekillendirdiği ve beşlinin ne zaman belirleyici olduğu",
     "uk": "Як терція і септима формують звучання та коли вирішальною є квінта",
     "ur": "تھرڈ اور سیونتھ آواز کو کیسے ڈھالتے ہیں اور ففتھ کب فیصلہ کن ہوتا ہے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Jazzharmonik",
     "no": "Jazzharmonikk",
     "pl": "Harmonia jazzowa",
+    "cs": "Jazzová harmonie",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمونی",
@@ -248,6 +251,27 @@ registerArticle({
           <p>Dopiero ta kwinta zmniejszona sprawia, że akord półzmniejszony staje się wyraźnie słyszalny.</p>
         </div>
         <p>Aby poćwiczyć więcej z maj9, 7♭9 i 7♯9, wypróbuj poziom 4 w trybie „Akordy (Jednoczesne)”.</p>
+      </div>`,
+    cs: `
+      <div class="article-body">
+        <h2>Jeden akord, dvě úpravy</h2>
+        <p class="article-lead">Voicing je rozložení akordických tónů do hlasů. Poslechni si dvakrát C7. Základní tón C zůstává v basu. Který tón se přesune nahoru?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 úzce</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 široce</button>
+          <p>Tercie E skočí o oktávu nahoru. Malá septima teď leží pod tercií. V českém zápisu se jmenuje B, mezinárodně B♭.</p>
+        </div>
+        <h3>Co můžeš vynechat</h3>
+        <p>Obě ukázky se obejdou bez kvinty G. Nad C slyšíš už podle velké tercie a malé septimy, že je to C7. Když septimu zvýšíš o půltón, vznikne Cmaj7. S velkou nonou D z něj bude Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 bez kvinty</button>
+        <h3>Kdy rozhoduje půltón</h3>
+        <p>V dalších dvou akordech zůstává základní tón, malá tercie i malá septima stejná. Sleduj kvintu G mezi ostatními tóny. Ve druhé ukázce klesne o půltón.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Teprve podle zmenšené kvinty poznáš zmenšeně malý septakord.</p>
+        </div>
+        <p>Akordy maj9, 7♭9 a 7♯9 si procvičíš i v části „Akordy (současně)“ na úrovni 4.</p>
       </div>`,
     tr: `
       <div class="article-body">

@@ -15,6 +15,7 @@ registerArticle({
     "da": "Konsonans og dissonans: Når lydbølger danser",
     "no": "Konsonans og dissonans: Når lydbølger danser",
     "pl": "Konsonans i dysonans: taniec fal dźwiękowych",
+    "cs": "Konsonance a disonance: když tančí vzduchové vlny",
     "tr": "Konsonans ve disonans: dalgaların dansı",
     "uk": "Консонанс і дисонанс: танець звукових хвиль",
     "ur": "ہم آہنگی اور تنافر: ناچتی آواز کی موجیں",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Fra frekvensforhold og kritisk båndbredde til kontekstens magi",
     "no": "Fra frekvensforhold og kritisk båndbredde til kontekstens magi",
     "pl": "Od prostych proporcji liczbowych do pasma krytycznego ucha i kontekstu",
+    "cs": "Od spektra přes kritické pásmo až po kouzlo kontextu",
     "tr": "Basit sayı oranlarından iç kulaktaki kritik bantlara",
     "uk": "Від простих числових відношень до критичної смуги слуху та контексту",
     "ur": "نسبتوں کی سادگی سے اندرونی کان اور موسیقی کے سیاق تک",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Fysik og akustik",
     "no": "Fysikk og akustikk",
     "pl": "Fizyka i akustyka",
+    "cs": "Fyzika a akustika",
     "tr": "Fizik & akustik",
     "uk": "Фізика й акустика",
     "ur": "فزکس اور صوتیات",
@@ -1100,6 +1103,118 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Solo: C4 + H4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ W akordzie: Cmaj7 (C–E–G–H)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Fyzika a psychoakustika</span>
+        <h2>Disonance neznamená „špatně“ – ale napětí!</h2>
+        <p class="article-lead">
+          U <strong>konsonance</strong> si často představíme „hezké“ a u <strong>disonance</strong> „falešné“. Ve skutečnosti jsou to dva póly, díky kterým hudba vůbec dokáže vyprávět: konsonance je <em>příchod a odpočinek</em>, disonance je <em>výprava, podnět a motor</em> směrem k dalšímu zvuku.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Rychlý test: napětí potřebuje uvolnění</h4>
+          <p>Poslechni si akordový postup, který setrvává v čistém klidu – a hned vedle něj tření průtahu, které se osvobodivě uvolní:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Jen konsonance (staticky)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ S třením → rozvod</button>
+          </div>
+        </div>
+
+        <h3>1. Žádné černobílé vidění: spektrum o 4 stupních</h3>
+        <p>
+          Už Pythagoras objevil na rozdělené struně: čím menší celá čísla tvoří poměr frekvencí, tím silněji dva tóny splývají v jeden celek. Hudební teorie přitom rozlišuje čtyři jemné stupně:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Dokonalá konsonance (maximální splynutí)</span> <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Oktáva (2:1), kvinta (3:2) a kvarta (4:3): tak hladké a stabilní, že dva samostatné hlasy skoro nerozeznáš – ideální pro power chordy, otevřený bordun nebo závěrečné akordy.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktáva (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kvinta (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kvarta (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Nedokonalá konsonance (teplá a barevná)</span> <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Velká a malá tercie a také sexty: dost samostatné na to, aby durové a mollové barvy ožily. Zajímavost: v raném středověku se tercie ještě považovaly za disonanci – srdcem souzvuku se staly až v renesanci!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ V. tercie (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ M. tercie (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ V. sexta (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Mírná disonance (jemný podnět a plynutí)</span> <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">Velká sekunda a malá septima vytvářejí příjemné, pohyblivé tření – nepostradatelné pro jazzové septakordy, blues a moderní balady.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ V. sekunda (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ M. septima (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Ostrá disonance (vysoká energie a drsnost)</span> <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">Malá sekunda, velká septima a tritón do sebe narážejí s rychlými rázy – jako žralok z Čelistí nebo citlivý tón těsně před uvolněním.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tritón (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ V. septima (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ M. sekunda (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Co se přitom biologicky děje ve vnitřním uchu?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kritické pásmo (hlemýžď):</strong> Na bazilární membráně v hlemýždi leží receptory pro různé frekvence vedle sebe. Když jsou dva tóny moc blízko (rozdíl frekvencí pod asi 15–20 %), dostanou se do stresu současně tytéž vláskové buňky – vnímáme drsné třepotání („drsnost“).</li>
+          <li><strong>Basový efekt (Lower Interval Limit):</strong> V hlubokých basech jsou rozdíly v hertzech extrémně malé! Mezi <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) leží jen 17 Hz – jinak „přátelská“ velká tercie tu spadne do stejného kritického pásma a začne se slévat. Ve střední poloze (<code>C4 + E4</code>, rozdíl přes 67 Hz) zní tentýž interval zářivě jasně.</li>
+          <li><strong>Tření vyšších harmonických (Helmholtzův efekt):</strong> Každý přirozený tón s sebou nese slabé vyšší harmonické tóny. U <code>C4 + H4</code> (velká septima) je prvním vyšším harmonickým tónem od C4 tón <code>C5</code> – a ten se tře jen jediný půltón nad <code>H4</code>!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Těsné a drsné (hluboký rejstřík)</h5>
+            <p>Dva tóny se ve vnitřním uchu tlačí do stejného kritického pásma:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ V. tercie v basu (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ M. sekunda v basu (C2+Des2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Jasné a oddělené (střed / široko)</h5>
+            <p>Tentýž interval ve vyšší nebo širší poloze se čistě rozdělí:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ V. tercie uprostřed (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Široce rozložené (C3+Des5)</button>
+          </div>
+        </div>
+
+        <h3>3. Kouzlo kontextu: jak akord promění tření v lesk</h3>
+        <p>
+          Jestli tón působí ostře, nebo kouzelně, nerozhoduje jen fyzika, ale také tvá hudební paměť a tóny kolem. Zahraj dva tóny samostatně – a potom si poslechni přesně tentýž interval zasazený do plného akordu:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Experiment: velká septima C + H (15 : 8)</h4>
+          <p>Samostatně se <strong>C4 + H4</strong> v uchu ostře tře. Když ale mezi ně vložíš E4 a G4 (<strong>Cmaj7</strong>), slyší náš mozek teplý, soudržný akord – ostrost se promění ve zlatý jazzový lesk!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Samostatně: C4 + H4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ V kontextu: Cmaj7 (C–E–G–H)</button>
           </div>
         </div>
       </div>

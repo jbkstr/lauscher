@@ -15,6 +15,7 @@ registerArticle({
     "da": "Verdens musiksystemer: 12 toner, mikrotonalitet og kultur",
     "no": "Verdens musikksystemer: 12 toner, mikrotonalitet og kultur",
     "pl": "Systemy muzyczne świata: 12 dźwięków, mikrotonalność i kultura",
+    "cs": "Hudební systémy světa: 12 tónů, mikrotonalita a kultura",
     "tr": "Dünyanın müzik sistemleri: 12 nota, mikrotonalite ve kültür",
     "uk": "Музичні системи світу: 12 тонів, мікротональність і культура",
     "ur": "دنیا کے موسیقی نظام: 12 سُر، مائیکروٹونلٹی اور ثقافت",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvorfor det vestlige pianoet kun er én af mange klangverdener",
     "no": "Hvorfor det vestlige pianoet bare er én av mange klangverdener",
     "pl": "Dlaczego zachodni fortepian to tylko jeden z wielu światów brzmienia",
+    "cs": "Proč je západní klavír jen jedním z mnoha zvukových světů",
     "tr": "Batı piyanosu neden sayısız ses evreninden yalnızca biridir?",
     "uk": "Чому західне фортепіано — лише один із багатьох звукових всесвітів",
     "ur": "مغربی پیانو انسانیت کی بے شمار صوتی کائناتوں میں سے صرف ایک ہے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Verdensmusik og akustik",
     "no": "Verdensmusikk og akustikk",
     "pl": "Muzyka świata i akustyka",
+    "cs": "Hudba světa a akustika",
     "tr": "Dünya müzikleri & akustik",
     "uk": "Музика світу й акустика",
     "ur": "عالمی موسیقی اور صوتیات",
@@ -1488,6 +1491,157 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>Co zyskuje na tym Twoje ucho?</strong> Każda tradycja muzyczna kształci inną supermoc: zachodni system rozwija słuchanie funkcji akordowych i modulacji; Maqam oraz Raga wyostrzają Twój <strong>mikrotonalny radar</strong> i czystość intonacji w śpiewie lub grze na smyczkach; Gamelan i afrykańska polirytmia uwalniają od sztywnego liczenia taktów i osadzają rytm w całym ciele. Ćwicząc interwały w Lauscher, uczysz się słyszeć <em>relacje zamiast sztywnych etykiet</em> — a to otwiera drzwi do muzyki z każdego zakątka Ziemi.
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kultury, ladění a mikrotonalita</span>
+        <h2>Rastr 12 tónů je vynález – ne přírodní zákon</h2>
+        <p class="article-lead">
+          Kdo vyrůstá s klavírem, kytarou nebo západním popem, často považuje 12 pevných půltónů v oktávě za přirozený řád veškeré hudby. Pohled po celém světě ale ukazuje opak: jiné kultury zjemňují stupnice na 22 nebo dokonce 53 stupňů, vědomě ohýbají tóny mezi klávesami klavíru, ladí celé orchestry se záměrnými rázy – nebo vyprávějí hodinová dramata úplně bez západních akordových postupů.
+        </p>
+
+        <h3>1. Západní dilema: proč jsme klavír „lehce rozladili“</h3>
+        <p>
+          Ve fyzice kmitají intervaly v jednoduchých číselných poměrech (<em>čisté ladění</em>): čistá kvinta přesně <code>3:2</code> (asi 701,96 centu), čistá velká tercie <code>5:4</code> (386,31 centu). Když ale na sebe postavíš dvanáct čistých kvint, nedojdeš přesně o sedm oktáv výš – zbude malý přebytek asi <strong>23,5 centu</strong> (<em>pythagorejské koma</em>). Na nástroji s pevnými klávesami to znamená: když jednu tóninu naladíš křišťálově čistě, vzdálené tóniny zní krutě rozladěně.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Západní řešení (od 19. století → dodnes)</h5>
+            <p>Po staletích <em>dobře temperovaných ladění</em> (jako u Bacha, kde si každá tónina ještě nechávala vlastní zabarvení) se prosadilo <strong>rovnoměrně temperované dvanáctitónové ladění (12-TET)</strong>: všech 12 půltónů má matematicky přesně <code>100 centů</code>. Ucho za to platí malou cenu: každá velká tercie je asi o <strong>+14 centů</strong> moc vysoko a každá kvinta o <strong>−2 centy</strong> moc úzká – odměnou se ale dá volně modulovat mezi všemi 12 tóninami a vrstvit celé orchestry vícehlasně (<em>vertikálně</em>).</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Cesta mnoha světových kultur</h5>
+            <p>Tradice, které se soustředí na mistrovskou melodickou linku (<em>horizontálně</em>) nebo na ležící základní tón (<em>bordun / drone</em>), nepotřebují pevné akordové modulace napříč kvintovým kruhem. Stejně velkých půltónů se vědomě vzdávají – a získávají za to zvonivě čisté vyšší harmonické tóny, nejjemnější citové odstíny mezi klávesami a nespočet barev stupnic (<em>maqamat</em>, <em>rágy</em>, <em>dastgáh</em>).</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Poslechové srovnání: čistý přirozený kvintakord vs. západní klavír v 12-TET</h4>
+          <p>Poslechni si nejdřív fyzikálně čistý durový kvintakord (<code>4:5:6</code> – kvinta <code>3:2</code>, tercie <code>5:4</code>) – a hned potom tentýž akord C dur v rovnoměrně temperovaném ladění 12-TET. Všímej si jemného chvění v tercii 12-TET!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Čistý durový kvintakord (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Rovnoměrně temperovaný 12-TET (klavír)</button>
+          </div>
+        </div>
+
+        <h3>2. Co vlastně znamená „mikrotonalita“? (centy a komata)</h3>
+        <p>
+          Aby se daly výšky mimo náš klavírní rastr přesně měřit, dělí akustika každou oktávu na přesně <strong>1 200 centů</strong>. Každý západní půltón odpovídá přesně <code>100 centům</code> – mezi nimi ale leží obrovský vesmír:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>Co ucho ještě rozliší</strong> V dobré poslechové poloze poznají trénované uši už rozdíly od <strong>3 do 6 centů</strong> – hlavně u držených tónů díky jemným rázům nebo proměnám barvy.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Čtvrttón a tříčtvrtětón</strong> Skutečný <strong>čtvrttón</strong> má <code>50 centů</code>, neutrální <strong>tříčtvrtětón</strong> <code>150 centů</code> – ten nezní ani jako dur, ani jako moll, ale jako úplně svébytný svět.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Koma (asi 22–24 centů)</strong> V turecké teorii makamu se celý tón dělí na <strong>9 Holderových komat</strong> (po ~22,6 centu) – vzniká tak jemný rastr <strong>53 stupňů v oktávě</strong>!
+          </div>
+          <div class="physics-fact-item">
+            <strong>Tón jako pohyb, ne bod</strong> V mnoha kulturách není tón nehybným bodem na klávese, ale živou křivkou z náběhu, vibrata a doznívání kolem cílového středu.
+          </div>
+        </div>
+
+        <h3>3. Arabský, perský a turecký svět: maqam, makam a dastgáh</h3>
+        <p>
+          Od Atlantiku přes Káhiru, Bagdád a Teherán až po Istanbul nebije srdce umělé hudby v akordových postupech, ale v jemně vyladěných melodických cestách: <strong>maqamat</strong> (arabsky), <strong>makamlar</strong> (turecky) nebo <strong>dastgáh-há</strong> (persky, se čtvrttónovými značkami <em>koron</em> a <em>sori</em>). Místo celé sedmitónové stupnice jako pouhé suroviny se tu přemýšlí v malých buňkách o 3 až 5 tónech zvaných <strong>jins</strong> (mn. č. <em>ajnas</em>). Maqam je současně stupnice, upřednostňovaný směr frázování (<em>sayr</em> – kde melodie začíná, kde odpočívá, kam se rozvádí?) i citový stav duše.
+        </p>
+        <p>
+          Nejslavnějším poznávacím znamením tohoto světa jsou <strong>neutrální intervaly</strong> – třeba <em>neutrální tercie</em> kolem <strong>350 centů</strong> (přesně uprostřed mezi západní malou tercií s 300 centy a velkou tercií se 400 centy!). Na západním klavíru tento tón prostě neexistuje; na bezpražcových strunných nástrojích, jako je <em>úd</em>, nebo na podélné flétně <em>ney</em> tvoří naopak zářivý a zároveň měkký střed celých epoch.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Mikrotónový experiment: tři tercie v přímém srovnání (maqam Rast a Bayati)</h4>
+          <p>Poslechni si tentýž základní tón se západní velkou tercií (<code>400 ct</code>), arabskou neutrální tercií (<code>350 ct</code>) a západní malou tercií (<code>300 ct</code>) – potom skutečný obrat v <strong>maqamu Rast</strong> (s neutrálním 3. a 7. stupněm) a charakteristické čtvrttónové kývání <strong>maqamu Bayati</strong>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Velká vs. neutrální vs. malá tercie</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 a 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (krok 150 ct)</button>
+          </div>
+        </div>
+
+        <h3>4. Jižní Asie (Pákistán a Indie): rága, 22 šruti, tanpura a tála</h3>
+        <p>
+          V klasické hindustánské hudbě – hluboce zakořeněné v celé severní Indii a Pákistánu (třeba ve zpěvu <em>khyal</em>, v duchovním <em>qawwali</em> nebo ve hře na sitár, sarangi a bansuri) – spočívá všechno na jediném, nepřetržitě znějícím zvukovém koberci: na bordunu <strong>tanpury</strong> bohatém na vyšší harmonické tóny (většinou základní tón <code>Sa</code> a kvinta <code>Pa</code>). Protože harmonie stále nemění základní tón, nikdo nepotřebuje temperované kompromisní tóny.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22 šruti (jemné odstupňování):</strong> I když <em>rága</em> používá většinou 5, 6 nebo 7 hlavních stupňů (<em>svara</em>), vybírá systém z <strong>22 jemných mikrotónových poloh (šruti)</strong> v oktávě. Hluboko snížené <code>Ati-Komal Re</code> v ráze Bhairav leží asi 90 centů nad základním tónem <code>Sa</code>, tedy ještě o něco blíž než západní malá sekunda (100 centů) – a právě tím vzniká jeho slavnostní tíže úsvitu.</li>
+          <li><strong>Prostor mezi notami (meend, andolan a gamak):</strong> Na sitáru nebo ve zpěvu působí rovný, nehybný tón skoro nahý. Skutečná krása spočívá v <em>meendu</em> (hladké tažení od jednoho tónu ke druhému), <em>andolanu</em> (pomalé jemné kroužení kolem mikrotónu) a <em>gamaku</em> (silné ozdobné oblouky). Tónem není jednotlivý bod – příběh vypráví klenutý most mezi nimi.</li>
+          <li><strong>Rága a denní doba:</strong> Rága je hudební osobnost s cestou vzhůru (<em>aroha</em>) a dolů (<em>avaroha</em>), hlavním tónem (<em>vadi</em>) a vlastní denní dobou (ranní rágy jako <em>Bhairav</em> vs. noční rágy jako <em>Darbari Kanada</em>).</li>
+          <li><strong>Tála (cyklický čas):</strong> Místo pochodu v rovných taktech krouží rytmus <em>tably</em> v uzavřených cyklech, např. o 16 dobách (<em>teental</em>), 10 dobách (<em>jhaptal</em>) nebo 7 dobách (<em>rupak</em>), a pokaždé se vrací ke zlaté „jedničce“ – <strong>sam</strong>.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Zvuková ukázka: rága Bhairav nad znějícím bordunem tanpury (Sa–Pa)</h4>
+          <p>Vědomě si všímej velmi nízko posazeného druhého stupně (<code>Ati-Komal Re</code>) a napětí rovněž sníženého šestého stupně (<code>Komal Dha</code>), který pomalu klesá zpátky ke klidnému <code>Sa</code>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Rága Bhairav (tanpura + intonace 22 šruti)</button>
+          </div>
+        </div>
+
+        <h3>5. Indonésie (Jáva a Bali): gamelan, sléndro, pélog a mořské vlny</h3>
+        <p>
+          Málokterá tradice boří tabu naší západní školní hudby tak radikálně jako orchestr <strong>gamelan</strong> z Jávy a Bali. Nejde tu o obecně platné komorní <code>A = 440 Hz</code>: <strong>každý významný gamelan má své vlastní, nezaměnitelné celkové ladění!</strong> Dva soubory proto nemůžou jen tak hrát spolu – podobně jako si každý orchestr střeží svůj charakteristický zvuk.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Sléndro: 5 skoro stejně velkých kroků</h5>
+            <p>Nedělí oktávu na 12 půltónů, ale zhruba na <strong>5 podobně velkých vzdáleností</strong> kolem <code>240 centů</code>. Fascinující je, že v ideálním ladění sléndro neexistuje přesná západní velká tercie ani klasická čistá kvinta nebo kvarta – ucho západní akordová očekávání prostě pustí!</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pélog a ombak („mořská vlna“)</h5>
+            <p><strong>Pélog</strong> rozprostírá 7 nesouměrných tónů (zčásti těsné půltóny, zčásti obrovské skoky), ze kterých se vybírají pětitónové mody. Na Bali se navíc na metalofony hraje ve dvojicích: jeden nástroj se jmenuje <em>pengumbang</em> (o něco níž), jeho partner <em>pengisep</em> (asi o <strong>5–8 Hz výš</strong>). Když zaznějí společně, není to chyba, ale třpytivé, dýchající pulsování zvané <strong>ombak</strong> („vlna“).</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Řada sléndro (rovnoměrně po ~240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balijské třpytivé ombak (~7 Hz)</button>
+        </div>
+
+        <h3>6. Subsaharská Afrika a východní Asie: polyrytmika, blue notes a umění ticha</h3>
+        <ul class="article-steps-list">
+          <li><strong>Subsaharská Afrika – propojené cykly a asymetrie:</strong> Kde západní hudba často klene složité změny akordů, staví tradiční souborová hudba západní a střední Afriky dechberoucí architekturu rytmických sítí. Několik hráčů hraje současně v protikladných základních pulsech (<strong>3 proti 4</strong> nebo <strong>3 proti 2</strong>, tedy skutečná <em>polyrytmika</em>) a drží je pohromadě asymetrická vodicí figura na kovový zvon zvaná <strong>bell timeline</strong> (např. standardní vzorec ve 12/8 <code>x . x . x x . x . x . x</code>). Poslouchej pozorně – žádný part nevládne sám; celkovou melodii vytvoří až vzájemné zapadání do sebe a střídání výzvy a odpovědi (<em>call &amp; response</em>).</li>
+          <li><strong>Ze západní Afriky do blues, jazzu a popu (blue notes!):</strong> Když se zotročení afričtí hudebníci v Severní Americe setkali se západní kytarou, klavírem a žesťovými nástroji, jejich zpívané, lehce dolů ohnuté tercie, kvinty a septimy neseděly na pevné klávesy. Z tohoto setkání vznikly slavné mikrotónové <strong>blue notes</strong> – nejemotivnější „meziprostor“ v blues, gospelu, jazzu, soulu a rocku až dodnes!</li>
+          <li><strong>Východní Asie – barva zvuku, tlak prstu a princip „ma“:</strong> Tradiční čínská hudba (<em>guqin</em>, pentatonika s více než 100 technikami úhozu a tahu) nebo japonská hudba (bambusová flétna <em>shakuhachi</em>) používá často pět základních tónů (pentatonika), umění ale přesouvá hluboko do mikrotónových ohybů, dechových šumů a vědomého vnímání času <strong>ma (間)</strong> – napínavého ticha <em>mezi</em> dvěma zvuky, které má stejnou váhu jako samotný zahraný tón.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Bell timeline ve 12/8 + polyrytmus 4 proti 3</button>
+        </div>
+
+        <h3>7. Čtyři osy ve světovém srovnání – a co to znamená pro tvůj sluch</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. Tónový materiál a ladění</strong> <span>Západ: 12 pevných stupňů po 100 centech (12-TET). Ve světě: pětitónové sléndro (~240 ct), 22 šruti, makam s 53 komaty nebo klouzavá tónová centra.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. Vertikálně vs. horizontálně</strong> <span>Západní klasika a pop vyprávějí vícehlasými akordovými postupy. Maqam a rága vyprávějí mikrotónovým vedením linky a ozdobami nad jedním základním tónem.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. Zvukový ideál</strong> <span>Západní snaha o „čisté a klidné“ splynutí vs. třpytivé balijské <em>ombak</em>, drnčivá kobylka sitáru (<em>jawari</em>) nebo vzdušné alikvoty flétny.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. Vnímání času</strong> <span>Lineární takty 3/4 a 4/4 vs. uzavřené cykly (<em>tála</em>), propojená polyrytmika (timelines ve 12/8) nebo dýchající estetika pauz (<em>ma</em>).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>Co si z toho odnese tvůj sluch?</strong> Každá hudební tradice brousí určitou superschopnost vnímání: západní systém trénuje akordové funkce a modulaci; maqam a rága školí tvůj <strong>mikrotónový radar</strong> a nejjemnější intonaci při zpěvu nebo hře na smyčcové nástroje; gamelan a africká polyrytmika uvolňují strnulé počítání a ukotví tvůj smysl pro rytmus hluboko v těle. Když v Lauscheru posloucháš intervaly, hledáš vždycky <em>vztahy místo pouhých nálepek</em> – a právě tato zvědavost ti otevře každou zvukovou kulturu světa.
         </div>
       </div>
     `,

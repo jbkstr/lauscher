@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor hører jeg tonen, men bommer når jeg synger?",
     "no": "Hvorfor hører jeg tonen, men bommer når jeg synger?",
     "pl": "Dlaczego słyszę dźwięk, ale nie trafiam w niego głosem?",
+    "cs": "Proč tón slyším, ale při zpěvu ho netrefím?",
     "tr": "Notayı duyuyorum da söylerken neden tutturamıyorum?",
     "uk": "Чому я чую ноту, але не влучаю в неї, коли співаю?",
     "ur": "سُر سنائی تو دیتا ہے مگر گاتے وقت میرا سُر کیوں نہیں ملتا؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hold på en tone i hovedet og nyn den bagefter uden mikrofon",
     "no": "Hold på en tone i hodet og nynn den etterpå uten mikrofon",
     "pl": "Zapamiętaj dźwięk i zanuć go bez mikrofonu",
+    "cs": "Udržet tón v hlavě a zabroukat ho, úplně bez mikrofonu",
     "tr": "Bir sesi aklında tut ve mikrofona gerek kalmadan mırıldan",
     "uk": "Запам’ятай звук і наспівай його без мікрофона",
     "ur": "سُر کو ذہن میں رکھیں اور مائیکروفون کے بغیر گنگنائیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Træf tonen",
     "no": "Treff tonen",
     "pl": "Trafianie w dźwięk",
+    "cs": "Trefit tón",
     "tr": "Sesi tutturmak",
     "uk": "Як влучити в ноту",
     "ur": "سُر ملانا",
@@ -464,6 +467,51 @@ registerArticle({
         <h3>Twoje wejście w refrenie</h3>
         <p>Włącz początek dobrze znanego refrenu i zatrzymaj odtwarzanie zaraz po pierwszym dźwięku. Cofnij nagranie o kilka sekund. Zanuć cicho ten dźwięk, zanim usłyszysz śpiew. W jaki dźwięk trafisz, jeśli spróbujesz jeszcze raz i od razu zaśpiewasz pierwsze słowo?</p>
         <p>Jeśli chcesz sprawdzić swój śpiew za pomocą mikrofonu, wypróbuj ćwiczenie „<strong>Trafiaj stopnie</strong>”.</p>
+      </div>`,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Slyšíš tón, i když už je ticho?</h2>
+        <p class="article-lead">Vyber si tón, který se ti pohodlně brouká. Nech ho doznít. Přehraj si ho ještě jednou v duchu a teprve potom ho zabroukej na „mmm“. K tomuto pokusu nepotřebuješ mikrofon.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Hluboký tón</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Střední tón</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Vysoký tón</button>
+        </div>
+        <p>Broukej dál a klepni ještě jednou na stejné tlačítko. Je tvůj hlas nad tónem, pod ním, nebo přesně na něm? Když váháš, sklouzni při broukání kousek nahoru. Když se vzdálenost zvětší, zkus to dolů.</p>
+
+        <div class="article-highlight-box">
+          <h3>Je druhý tón vyšší, nebo nižší?</h3>
+          <p>Nejdřív jen poslouchej a u každé dvojice rozhodni, jestli jde nahoru, nebo dolů. Potom si každou dvojici přehraj znovu a zabroukej vždy jen druhý tón.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Dvojice tónů A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Dvojice tónů B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Kam vedou obě dvojice?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>U <strong>A</strong> to jde nahoru, u <strong>B</strong> dolů. Obě přistanou na stejném tónu. Broukej dál druhý tón z A a přitom přehraj B. První tón z B leží nad tvým hlasem. Jestli výška vydržela, druhý se trefí přesně do tvého broukaného tónu.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Cílový tón ke srovnání</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Proč jde poslech dřív než zpěv?</h3>
+        <p>Na „vyšší“ stačí dva tóny <strong>porovnat</strong>. K zazpívání je potřeba výšku si <strong>představit</strong> i v tichu. A tvůj hlas musí hned při prvním „mmm“ v této výšce <strong>nasadit</strong>. Můžeš tedy hned slyšet, že začátek byl moc nízko, a přesto potřebovat chvíli, než tón trefíš.</p>
+        <p>Zkus to ještě jednou. Tentokrát broukej, už když tvůj tón zní. Krátce přestaň a v tichu nasaď znovu. Když se to podaří, nech si před dalším nasazením o jeden nádech víc času.</p>
+
+        <h3>Těsně vedle, nebo o oktávu výš?</h3>
+        <p>Obě ukázky začínají hlubokým tónem shora. Jak daleko nahoru je potřeba hlas v každé z nich posunout?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Malá vzdálenost</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Oktáva</button>
+        </div>
+        <p>V první ukázce leží druhý tón výš o méně než půltón. Tam stačí malá oprava. Ve druhé slyšíš dvakrát <strong>D</strong>. U vysokého D kmitá tón dvakrát rychleji. Oba k sobě sedí tak dobře, že při zpěvu můžeš snadno přistát o celou oktávu výš a hned si toho nevšimnout.</p>
+        <p>Jestli je pro tebe hluboké D moc nízko, vezmi za cílový tón vysoké D. Teď můžeš ve své poloze slyšet, jestli musíš ještě kousek výš, nebo níž.</p>
+
+        <h3>Tvůj nástup v refrénu</h3>
+        <p>Přehraj začátek známého refrénu a hned po prvním tónu zastav. Přetoč o pár sekund zpátky. Zabroukej tón potichu ještě dřív, než hlas nastoupí. Kde přistaneš, když to potom zkusíš hned s prvním slovem?</p>
+        <p>Jestli chceš zpětnou vazbu přes mikrofon, vyzkoušej <strong>Zpívání stupňů</strong>.</p>
       </div>`,
     tr: `
       <div class="article-body">

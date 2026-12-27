@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor hører jeg altid kun melodien?",
     "no": "Hvorfor hører jeg alltid bare melodien?",
     "pl": "Dlaczego zawsze słyszę tylko melodię?",
+    "cs": "Proč slyším vždycky jen melodii?",
     "tr": "Neden hep sadece melodiyi duyuyorum?",
     "uk": "Чому я завжди чую лише мелодію?",
     "ur": "مجھے ہمیشہ صرف دھن ہی کیوں سنائی دیتی ہے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Find igen bas, trommer og piano når hele bandet spiller.",
     "no": "Finn igjen bass, trommer og piano når hele bandet spiller.",
     "pl": "Wyłów bas, perkusję i fortepian z brzmienia całego zespołu.",
+    "cs": "Najdi basu, bicí a klavír ve zvuku celé kapely.",
     "tr": "Tüm grup çalarken bası, davulu ve piyanoyu ayırt et.",
     "uk": "Розрізни бас, ударні й фортепіано, коли грає весь гурт.",
     "ur": "جب پورا بینڈ بجے تو بیس، ڈرم اور پیانو کی آوازیں الگ الگ پہچانیں۔",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Målrettet lytning",
     "no": "Målrettet lytting",
     "pl": "Słuchanie selektywne",
+    "cs": "Cílený poslech",
     "tr": "Odaklanarak dinleme",
     "uk": "Вибіркове слухання",
     "ur": "توجہ سے سننا",
@@ -401,6 +404,44 @@ registerArticle({
         <h3>Spróbuj z ulubioną piosenką</h3>
         <p>Wybierz refren, który umiesz zaśpiewać. Za pierwszym razem wystukaj tylko rytm basu. Za drugim zaśpiewaj. Co robi bas, kiedy trzymasz długi dźwięk?</p>
         <p>Kierunek, z którego dochodzi dźwięk, też pomaga odnaleźć instrument. W ćwiczeniu <strong>Scena stereo i Panorama</strong> załóż słuchawki i określ, gdzie między lewą a prawą stroną go słyszysz.</p>
+      </div>`,
+    cs: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Co si potom zabroukáš?</h2>
+        <p class="article-lead">Nech kapelu jednou zahrát. Až bude ticho, zabroukej nebo vyťukej to první, co ti zůstalo v uchu.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Celá kapela</span><span class="demo-action">Přehrát</span></button>
+        <p>Byly to čtyři vysoké tóny, které postupně klesají? Potom tvé ucho sledovalo smyčce. Možná tě ale zaujaly rychlé tóny klavíru nebo dunění velkého bubnu.</p>
+
+        <h3>Jeden hlas z mnoha</h3>
+        <p>Představ si, že sedíš s přáteli u plného stolu. Všichni mluví přes sebe. Potom zaslechneš své jméno a najednou dokážeš sledovat rozhovor na druhém konci.</p>
+        <p>I při poslechu hudby můžeš svou pozornost řídit. Tóny podobné barvy, které zůstávají ve stejné výšce nebo se pohybují po malých krocích, slyšíš snadno jako souvislou linku. Když si ji v duchu zpíváš, často u ní vydržíš.</p>
+        <p>Jak teď najít basu? Dej uchu něco, co dokáže znovu poznat. Lauschebär kvůli tomu nechá kapelu na chvíli odmlčet.</p>
+
+        <div class="article-highlight-box">
+          <h3>Nejdřív samostatně, potom společně</h3>
+          <p>Vyber si nástroj. Po dvou taktech začne znovu a ostatní se přidají. Zůstaň u svého hlasu. Se sluchátky uslyšíš basu často lépe než z reproduktoru telefonu.</p>
+          <p><strong>Basa</strong> · Broukej s ní čtyři hluboké tóny. Kam skočí poslední tón?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Basa, potom kapela</span><span class="demo-action">Přehrát</span></button>
+          <p><strong>Bicí</strong> · Na hluboké „bum“ se plácni do kolena a na jasnější úder tleskni. Zvládneš střídání i s kapelou?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Bicí, potom kapela</span><span class="demo-action">Přehrát</span></button>
+          <p><strong>Klavír</strong> · Nech prsty putovat po stole s prvními čtyřmi tóny. Slyšíš, jak další skupina začíná zase níž?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Klavír, potom kapela</span><span class="demo-action">Přehrát</span></button>
+        </div>
+
+        <h3>Teď bez náskoku</h3>
+        <p>Kapela tu hraje přesně jako na začátku. Tentokrát sleduj basu až do konce. Jdou basa a smyčce u posledního tónu stejným směrem?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Kapela ještě jednou</span><span class="demo-action">Přehrát</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Porovnat poslední dva tóny</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Basa skočí <strong>nahoru</strong>. Krátce potom jdou smyčce ještě o krok <strong>dolů</strong>. Přehraj si ukázku dvakrát a rukou kresli do vzduchu nejdřív jeden pohyb, potom druhý.</p>
+          </div>
+        </details>
+
+        <h3>U tvé oblíbené písně</h3>
+        <p>Vyber si refrén, který umíš zpívat. Jednou si ho poslechni a vyťukávej jen rytmus basy. Podruhé zase zpívej. Na kterém místě dělá basa něco zajímavého, zatímco ty držíš dlouhý tón?</p>
+        <p>Nástroj ti pomůže najít i směr. V části <strong>Stereo obraz a panorama</strong> uslyšíš se sluchátky, kde mezi levou a pravou stranou hraje.</p>
       </div>`,
     tr: `
       <div class="article-body hearing-the-band">

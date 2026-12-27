@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor høres dorisk ud som Santana?",
     "no": "Hvorfor høres dorisk ut som Santana?",
     "pl": "Dlaczego skala dorycka brzmi jak Santana?",
+    "cs": "Proč dórská zní jako Santana?",
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
     "uk": "Чому дорійський лад звучить як Сантана?",
     "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Én enkelt tone gør forskellen: sådan genkender du kirketonearter på deres karaktertone",
     "no": "Én enkelt tone gjør forskjellen: slik gjenkjenner du modi på karaktertonen sin",
     "pl": "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
+    "cs": "Rozhoduje jediný tón: tak poznáš mody podle charakteristického tónu",
     "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
     "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
     "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Kirketonearter & klangfarve",
     "no": "Modi & klangfarge",
     "pl": "Skale modalne i barwa",
+    "cs": "Mody a barva zvuku",
     "tr": "Modlar ve ses rengi",
     "uk": "Лади й звукове забарвлення",
     "ur": "موڈز اور آواز کا رنگ",
@@ -857,6 +860,95 @@ registerArticle({
             <li><strong>Najpierw zdecyduj: dur czy mol:</strong> Tercja nad toniką od razu dzieli wybór na pół.</li>
             <li><strong>Włącz podkład toniki:</strong> Nad trzymaną toniką znacznie wyraźniej słyszysz każde tarcie dźwięku charakterystycznego.</li>
             <li><strong>Nuć tonikę:</strong> Zwróć uwagę, który dźwięk wydaje się „obcy, ale piękny”. To prawie zawsze dźwięk charakterystyczny.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Poslouchat mody</span>
+        <h2>Sedm barev ze stejných sedmi tónů</h2>
+        <p class="article-lead">
+          Zahraj na klavíru jen bílé klávesy – jednou od C do C, jednou od D do D. Jsou to přesně tytéž tóny, a přesto jedno zní jako dětská písnička a druhé jako <em>„Oye Como Va“</em> od Santany. Důvod: se základním tónem se posune i místo, kde je hudba doma, a půltónové kroky se tím ocitnou jinde. Právě to dává každému modu jeho barvu.
+        </p>
+
+        <h3>Trik: vždycky porovnávej s dur nebo moll</h3>
+        <p>
+          Nikdo neslyší sedm stupnic zpaměti. Zkušené uši si místo toho kladou dvě otázky: <strong>Zní základní akord durově, nebo mollově?</strong> A potom: <strong>Který jediný tón se liší od běžného dur nebo moll?</strong> Tento tón se jmenuje <strong>charakteristický tón</strong> – je to celá osobnost modu.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydický = dur s ♯4</h5>
+            <p>Zvýšená kvarta bere dur pevnou půdu pod nohama: vznášivý, užaslý, filmový. Typický pro filmovou hudbu Johna Williamse, znělku <em>Simpsonových</em> a Joea Satrianiho.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Charakteristický obrat</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Kývání I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydický = dur s ♭7</h5>
+            <p>Malá septima dodá dur zemitost, uvolněnost a rockový zvuk – bez naléhavého citlivého tónu. Uslyšíš ho v písních <em>„Sweet Home Alabama“</em>, <em>„Norwegian Wood“</em> a v bezpočtu rockových a folkových riffů.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Charakteristický obrat</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Kývání I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dórský = moll s ♮6</h5>
+            <p>Velká sexta moll prosvětlí: cool, groovy, trochu nadějně. Žijí z ní <em>„Oye Como Va“</em>, <em>„So What“</em> Milese Davise a <em>„Scarborough Fair“</em>.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Charakteristický obrat</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Kývání i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygický = moll s ♭2</h5>
+            <p>Malá sekunda přímo nad základním tónem zní temně, španělsky a hrozivě – milují ji flamenco i metalové riffy.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Charakteristický obrat</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Kývání i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Sousedé s jediným rozdílem</h3>
+        <p>Nejvíc záměn vzniká mezi dvěma mody, které se liší jen jediným tónem. Poslechni si dvojice hned po sobě, vždy od základního tónu C:</p>
+        <p><strong>Jónský ↔ lydický:</strong> jen kvarta (F, nebo Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jónská</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C lydická</button>
+        </div>
+        <p><strong>Jónský ↔ mixolydický:</strong> jen septima (H, nebo B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jónská</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C mixolydická</button>
+        </div>
+        <p><strong>Aiolský ↔ dórský:</strong> jen sexta (As, nebo A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C aiolská</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C dórská</button>
+        </div>
+        <p><strong>Aiolský ↔ frygický:</strong> jen sekunda (D, nebo Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C aiolská</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C frygická</button>
+        </div>
+
+        <h3>Od světlého po tmavý</h3>
+        <p>
+          Když sedm modů seřadíš podle toho, kolik tónů je oproti lydickému sníženo, vznikne žebříček od nejsvětlejšího zvuku k nejtmavšímu: <strong>lydický → jónský → mixolydický → dórský → aiolský → frygický → lokrický</strong>. Každý krok doprava sníží přesně jeden tón. Lokrický je úplně dole: kvůli zmenšené kvintě nemá stabilní základní akord a objevuje se skoro jen v metalu a jazzu.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Na přehled modů →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tipy pro trénink modů</h4>
+          <ul class="article-steps-list">
+            <li><strong>Nejdřív rozhodni dur, nebo moll:</strong> Tercie nad základním tónem hned zmenší výběr na polovinu.</li>
+            <li><strong>Zapni držený základní tón:</strong> Nad ležícím základním tónem uslyšíš každé tření charakteristického tónu mnohem zřetelněji.</li>
+            <li><strong>Broukej si základní tón:</strong> Všímej si, který tón působí „cize, ale krásně“. To je skoro vždycky charakteristický tón.</li>
           </ul>
         </div>
       </div>

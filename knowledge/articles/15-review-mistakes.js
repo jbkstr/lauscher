@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor dukker fejlerne mine op igen?",
     "no": "Hvorfor dukker feilene mine opp igjen?",
     "pl": "Dlaczego moje błędy wracają?",
+    "cs": "Proč se moje chyby vracejí?",
     "tr": "Hatalarım neden geri geliyor?",
     "uk": "Чому мої помилки повертаються?",
     "ur": "میری غلطیاں بار بار کیوں آتی ہیں؟",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Hvordan Lauscher repeterer forvekslinger målrettet – og hvorfor fordelt øvning virker så godt",
     "no": "Hvordan Lauscher repeterer forvekslinger målrettet – og hvorfor fordelt øving virker så godt",
     "pl": "Jak Lauscher powtarza to, co mylisz – i dlaczego rozłożona w czasie nauka działa tak dobrze",
+    "cs": "Jak Lauscher cíleně opakuje záměny – a proč tak dobře funguje cvičení rozložené v čase",
     "tr": "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
     "uk": "Як Lauscher повторює те, що ти плутаєш, – і чому розподілене в часі навчання так добре працює",
     "ur": "Lauscher آپ کی الجھنوں کو کیسے دہراتا ہے – اور وقفے وقفے سے سیکھنا اتنا مؤثر کیوں ہے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Læring & metode",
     "no": "Læring & metode",
     "pl": "Nauka i metoda",
+    "cs": "Učení a metoda",
     "tr": "Öğrenme ve yöntem",
     "uk": "Навчання й метод",
     "ur": "سیکھنا اور طریقہ",
@@ -660,6 +663,73 @@ registerArticle({
           <li><strong>Nie przeskakuj błędów:</strong> Po złej odpowiedzi użyj przycisków porównania A/B i świadomie posłuchaj obu dźwięków.</li>
           <li><strong>Krótko i często:</strong> Kilka krótkich sesji rozłożonych na tydzień idealnie pasuje do rosnących odstępów.</li>
           <li><strong>Słuchaj zamiast zgadywać:</strong> Uczciwy błąd pomaga bardziej niż szczęśliwe trafienie – pokazuje dokładnie, gdzie twoje ucho wciąż potrzebuje pożywki.</li>
+        </ul>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Učení se systémem</span>
+        <h2>Tvoje chyby jsou tvůj osobní cvičební plán</h2>
+        <p class="article-lead">
+          Možná to znáš: malou sextu považuješ za velkou a o pár úloh později se právě ta malá sexta objeví znovu. To není náhoda. Lauscher si pamatuje, co zaměňuješ, a vrací to, dokud to nesedí – bez bodů, bez ukazatelů, úplně mimochodem.
+        </p>
+
+        <h3>Co se přitom děje na pozadí</h3>
+        <ul class="article-steps-list">
+          <li><strong>Nejdřív krátká pauza:</strong> Zaměněný prvek se nikdy nevrátí hned, ale nejdřív po 2–3 úlohách. Musíš ho tak opravdu znovu poznat, a ne si jen vybavit poslední odpověď.</li>
+          <li><strong>Potom s rostoucím odstupem:</strong> Po první správné odpovědi čeká 5–8 úloh, potom 8–11. Každý odstup je o něco větší – přesně tak putují znalosti do dlouhodobé paměti.</li>
+          <li><strong>Dokud to opravdu nesedí:</strong> Za naučené se považuje až po 2 správných odpovědích hned napoprvé. Po několika záměnách jsou potřeba 3.</li>
+          <li><strong>I druhá strana:</strong> Jednou přijde na řadu i mylně zvolená odpověď. Záměna má vždycky dvě strany – procvičíš obě.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>V cvičném kole to může vypadat takto:</strong></div>
+          <div>Úloha 4: Malou sextu považuješ za velkou. ✗</div>
+          <div>Úloha 7: Malá sexta se vrací – tentokrát správně. ✓</div>
+          <div>Úloha 8: Pro srovnání jednou zazní velká sexta.</div>
+          <div>Úloha 14: Ještě jednou malá sexta – zase správně. ✓ Naučeno!</div>
+        </div>
+
+        <h3>V průběhu dnů: váhy slabých míst</h3>
+        <p>
+          Paměť probíhajícího cvičného kola platí jen, dokud je aplikace otevřená. Aby obtížné věci po restartu prostě nezmizely, vytváří Lauscher navíc malé <strong>váhy slabých míst</strong>: každá chyba váhu prvku zvýší, každá správná odpověď hned napoprvé ji sníží. Při úplně běžném náhodném výběru se tak obtížní kandidáti vylosují až čtyřikrát častěji.
+        </p>
+        <p>
+          A protože pokrok je skutečný, váhy samy blednou: po čtyřech dnech se stará chyba počítá už jen napůl. Co už mezitím umíš, se tedy automaticky vrátí do běžného průměru.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Kde to působí</h5>
+            <p>Ve všech cvičeních s pevnými odpověďmi: intervaly, akordy, stupně kadencí, mody, solmizace, čtení not, druhy taktu a frekvenční pásma.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Kde schválně ne</h5>
+            <p>Ve zkouškách zůstává všechno spravedlivě náhodné a v režimu Jen poslech se nic nehodnotí. Váhy jsou uložené jen místně ve tvém zařízení a přenesou se s sebou, když si zálohuješ profil.</p>
+          </div>
+        </div>
+
+        <h3>Proč to tak dobře funguje</h3>
+        <ul class="article-steps-list">
+          <li><strong>Opakování rozložené v čase:</strong> Křivku zapomínání popsal už v 19. století Hermann Ebbinghaus. Výzkum paměti od té doby znovu a znovu potvrzuje: co opakujeme s rostoucími přestávkami, si pamatujeme mnohem déle než látku nabiflovanou najednou.</li>
+          <li><strong>Vybavovat místo pouhého poslechu:</strong> Každé opakování je malý test. Aktivní vzpomínání upevní stopu v paměti víc než další pouhý poslech.</li>
+          <li><strong>Kontrast brousí ucho:</strong> Když slyšíš podobné zvuky přímo proti sobě, naučí se tvé ucho právě ten rozdíl, na kterém záleží.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: typická záměna</h4>
+          <p>Malou a velkou sextu dělí jen jediný půltón. Poslechni si obě po sobě a všímej si barvy: měkká a teskná – nebo otevřená a zářivá?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Malá sexta</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Velká sexta</button>
+          </div>
+        </div>
+
+        <h3>Jak z toho vytěžit co nejvíc</h3>
+        <ul class="article-steps-list">
+          <li><strong>Chybu jen tak neodklepni:</strong> Po nesprávné odpovědi použij tlačítka pro srovnání A/B a oba zvuky si vědomě poslechni.</li>
+          <li><strong>Raději krátce a často:</strong> Několik krátkých cvičení rozložených do týdne se dokonale hodí k rostoucím odstupům.</li>
+          <li><strong>Poslouchat místo hádat:</strong> Upřímná chyba pomůže víc než šťastná trefa – ukáže přesně, kde tvé ucho ještě potřebuje potravu.</li>
         </ul>
       </div>
     `,

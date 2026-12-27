@@ -15,6 +15,7 @@ registerArticle({
     "da": "Huskeregler og musikalske trick",
     "no": "Huskeregler og musikalske triks",
     "pl": "Muzyczne mnemotechniki i wierszyki",
+    "cs": "Pomůcky k zapamatování",
     "tr": "Müzikte hafıza ipuçları",
     "uk": "Музичні мнемоніки та підказки",
     "ur": "موسیقی کے یادداشتی جملے اور آسان گر",
@@ -33,6 +34,7 @@ registerArticle({
     "da": "Klassiske huskeregler for kvintcirklen, nodelæsning, løse strenge, intervaller og rytme",
     "no": "Klassiske huskeregler for kvintsirkelen, notelesing, løse strenger, intervaller og rytme",
     "pl": "Najlepsze polskie wierszyki do koła kwintowego, kluczy, strun, interwałów i rytmu",
+    "cs": "Nejlepší říkadla a triky pro kvintový kruh, klíče, struny, intervaly a rytmus",
     "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
     "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
     "ur": "دائرہ خمس (Circle of Fifths)، نوٹیشن، کھلے تاروں، انٹرولز اور تال کے لیے مشہور یادداشتی طریقے",
@@ -51,6 +53,7 @@ registerArticle({
     "da": "Huskeregler og praksis",
     "no": "Huskeregler og praksis",
     "pl": "Wierszyki & Praktyka",
+    "cs": "Pomůcky a praxe",
     "tr": "İpuçları & hafıza",
     "uk": "Мнемоніки & Практика",
     "ur": "یادداشت اور مشق",
@@ -1394,6 +1397,161 @@ registerArticle({
               <strong>Budowa trójdźwięków (w półtonach):</strong><br>
               • <strong>Dur = 4 + 3</strong> • <strong>Moll = 3 + 4</strong><br>
               • <strong>Zmniejszony = 3 + 3</strong> • <strong>Zwiększony = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Pomůcky a praxe</span>
+        <h2>Pomůcky k zapamatování: hudební znalosti, které hned utkví</h2>
+        <p class="article-lead">
+          Proč si legrační větu o grilovaných houbách zapamatujeme za deset vteřin – zatímco suchá řada písmen se za pět minut vypaří? Náš mozek miluje <strong>obrazy, příběhy, rýmy a rytmus</strong>. Tady najdeš nejužitečnější pomůcky pro noty, tóniny, struny a intervaly na jednom místě.
+        </p>
+
+        <h3>1. Kvintový kruh a předznamenání tónin</h3>
+        <p>
+          V kvintovém kruhu postupují tóniny po směru hodinových ručiček v čistých kvintách nahoru (s každým krokem přibude jeden <strong>♯</strong>) a proti směru v kvintách dolů (s každým krokem přibude jedno <strong>♭</strong>):
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Tóniny s křížky (1♯ až 6♯): G – D – A – E – H – Fis</h5>
+            <p>
+              <strong>„<u>G</u>ustav <u>D</u>nes <u>A</u>si <u>E</u>legantně <u>H</u>raje <u>Fis</u>.“</strong><br>
+              Začátek je v C dur (bez předznamenání) → 1♯ = G dur, 2♯ = D dur, 3♯ = A dur, 4♯ = E dur, 5♯ = H dur, 6♯ = Fis dur.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tóniny s béčky (1♭ až 6♭): F – B – Es – As – Des – Ges</h5>
+            <p>
+              <strong>„<u>F</u>rantišek <u>B</u>rouká <u>Es</u>, <u>As</u>, <u>Des</u> i <u>Ges</u>.“</strong><br>
+              1♭ = F dur, 2♭ = B dur, 3♭ = Es dur, 4♭ = As dur, 5♭ = Des dur, 6♭ = Ges dur.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Dva profesionální triky, jak přečíst tóninu na začátku not</h4>
+          <ul class="article-steps-list">
+            <li><strong>U křížků (♯):</strong> <em>Úplně poslední křížek</em> vpravo v předznamenání je vždy <strong>citlivý tón (7. stupeň)</strong>. Jdi od něj <strong>o půltón výš</strong> – a máš durovou tóninu! (Příklad: poslední křížek je <em>Cis</em> → o půltón výš = <strong>D dur</strong>.)</li>
+            <li><strong>U béček (♭):</strong> <em>Předposlední ♭</em> rovnou prozradí jméno durové tóniny! (Příklad: 3 béčka = B, <strong>Es</strong>, As → <strong>Es dur</strong>. Jen 1♭ = <strong>F dur</strong> si zapamatuj zvlášť.)</li>
+            <li><strong>Jak najít paralelní mollovou tóninu:</strong> Od durového základního tónu jdi <strong>3 půltóny (malou tercii) dolů</strong> (nebo ji odečti na 6. stupni: C dur → a moll, G dur → e moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Rovnou na interaktivní kvintový kruh</button>
+        </div>
+
+        <h3>2. Linky a mezery v houslovém, basovém a altovém klíči</h3>
+        <p>
+          Při čtení not nemusíš odpočítávat každou linku zvlášť – s těmito větami (čtenými vždy <strong>zdola nahoru</strong>) máš hned pevnou oporu:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Houslový klíč • 4 mezery: F – A – C – E</strong>
+              <span>Zdola nahoru dávají anglické slovo <strong>„FACE“</strong> (obličej) – nebo větu: <em>„<strong>F</strong>enka <strong>A</strong>ndulka <strong>C</strong>upitá <strong>E</strong>legantně“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Houslový klíč • 5 linek: E – G – H – D – F</strong>
+              <span><em>„<strong>E</strong>va <strong>G</strong>riluje <strong>H</strong>ouby, <strong>D</strong>ana <strong>F</strong>azole“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basový klíč • 5 linek: G – H – D – F – A</strong>
+              <span><em>„<strong>G</strong>ustav <strong>H</strong>ledá <strong>D</strong>va <strong>F</strong>ialové <strong>A</strong>utobusy“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basový klíč • 4 mezery: A – C – E – G</strong>
+              <span><em>„<strong>A</strong>dam <strong>C</strong>inká <strong>E</strong>legantním <strong>G</strong>ongem“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3 opěrné body klíčů (klíč G, F a C)</strong>
+              <span>• <strong>Houslový klíč = klíč G:</strong> Spirála krouží kolem 2. linky (<strong>g¹</strong>).<br>• <strong>Basový klíč = klíč F:</strong> Dvě tečky ohraničují 4. linku (<strong>f</strong>). <em>Přepočítávací trik:</em> Každá nota v basovém klíči se jmenuje <strong>o dva stupně (o tercii) výš</strong> než na stejném místě v houslovém klíči (nejspodnější linka: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altový klíč = klíč C:</strong> Zářez uprostřed ukazuje přesně na 3. linku = <strong>jednočárkované c (c¹)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Prázdné struny na kytaře, base, smyčcích a ukulele</h3>
+        <p>
+          Všechny strunové pomůcky se říkají <strong>od nejhlubší (nejtlustší) k nejvyšší (nejtenčí) struně</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kytara (6 strun: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>ma <strong>A</strong> <strong>D</strong>an <strong>G</strong>rilují <strong>H</strong>romadu <strong>E</strong>mentálu“</em>.</li>
+          <li><strong>Baskytara a kontrabas (4 struny: E – A – D – G):</strong> <em>„<strong>E</strong>ma <strong>A</strong> <strong>D</strong>an <strong>G</strong>rilují“</em> – stejné jako čtyři hluboké kytarové struny (samé čisté kvarty nahoru).</li>
+          <li><strong>Housle (4 struny: G – D – A – E):</strong> <em>„<strong>G</strong>ustav <strong>D</strong>nes <strong>A</strong>si <strong>E</strong>legantně …“</em> – přesně první čtyři kroky kvintového kruhu v čistých kvintách nahoru!</li>
+          <li><strong>Viola a violoncello (4 struny: C – G – D – A):</strong> <em>„<strong>C</strong>yril <strong>G</strong>riluje <strong>D</strong>obré <strong>A</strong>vokádo“</em> – také čisté kvinty nahoru, od C.</li>
+          <li><strong>Ukulele (4 struny v ladění C: G – C – E – A):</strong> <em>„<strong>G</strong>orila <strong>C</strong>estuje <strong>E</strong>vropou <strong>A</strong>utobusem“</em> – a zvukem čtyři prázdné struny přesně sedí na anglický popěvek <em>„My Dog Has Fleas“</em>!</li>
+        </ul>
+
+        <h3>4. Hned poznat intervaly podle začátků písní</h3>
+        <p>
+          Nejsilnější pomůckou pro sluch jsou známé melodie, ve kterých zazní právě hledaný interval. Klepni na interval a poslechni si ho rovnou:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Malá sekunda (1 půltón) a velká sekunda (2 půltóny)</strong>
+              <span>• <strong>Malá sekunda:</strong> <em>Čelisti</em> nahoru / <em>Pro Elišku</em> dolů.<br>• <strong>Velká sekunda:</strong> <em>Kočka leze dírou</em> (tón 1→2) nebo <em>Hodně štěstí, zdraví</em> (po opakovaném tónu).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ m. 2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Malá tercie (3 půltóny) a velká tercie (4 půltóny)</strong>
+              <span>• <strong>Malá tercie:</strong> <em>Greensleeves</em> nahoru / <em>Skákal pes</em> nebo volání kukačky dolů.<br>• <strong>Velká tercie:</strong> <em>Ovčáci, čtveráci</em> nebo <em>Oh When the Saints</em> (nahoru), <em>Summertime</em> (dolů).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ v. 3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Čistá kvarta (5 půltónů) a tritón (6 půltónů)</strong>
+              <span>• <strong>Kvarta:</strong> Wagnerův <em>Svatební pochod</em> nebo <em>Chodíme, chodíme</em>.<br>• <strong>Tritón (zv. 4 / zm. 5):</strong> <em>Simpsonovi („The Simp-sons“)</em> nebo <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritón</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kvinta (7 půltónů), sexta (9 půltónů) a oktáva (12 půltónů)</strong>
+              <span>• <strong>Kvinta:</strong> <em>Hvězdné války (hlavní téma)</em> nebo <em>Twinkle, Twinkle, Little Star</em> (po opakovaném tónu).<br>• <strong>Velká sexta (9 půltónů):</strong> <em>U panského dvora</em> nebo <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktáva (12 půltónů):</strong> <em>Sil jsem proso</em> nebo <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Kvinta</button>
+          </div>
+        </div>
+
+        <h3>5. Církevní mody, kvintakordy a rytmická slova</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7 církevních modů ve správném pořadí</h5>
+            <p>
+              Odvozené od bílých kláves <strong>C – D – E – F – G – A – H</strong>:<br>
+              <strong><u>J</u>ónský – <u>d</u>órský – <u>f</u>rygický – <u>l</u>ydický – <u>m</u>ixolydický – <u>a</u>iolský – <u>l</u>okrický</strong><br>
+              Pomůcka: <em>„<strong>J</strong>ana <strong>D</strong>nes <strong>F</strong>otí <strong>L</strong>amy, <strong>M</strong>edvědy <strong>A</strong> <strong>L</strong>vy“</em>.<br>
+              <strong>Zkratka pro sluch podle charakteristického tónu:</strong><br>
+              • Dur + vysoká <strong>♯4</strong> (vznášivý) = <strong>lydický</strong><br>
+              • Dur + nízká <strong>♭7</strong> (bluesově rockový) = <strong>mixolydický</strong><br>
+              • Moll + světlá <strong>♮6</strong> = <strong>dórský</strong><br>
+              • Moll + tmavá <strong>♭2</strong> (flamenco) = <strong>frygický</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Slova pro rytmus a stavba kvintakordů</h5>
+            <p>
+              <strong>Rytmy říkat místo počítat:</strong><br>
+              • Čtvrťová nota (♩): <em>„krok“</em> / <em>„čaj“</em><br>
+              • Dvojice osmin (♪♪): <em>„ká-va“</em> / <em>„bě-žím“</em><br>
+              • Osminová triola (3 na 1 dobu): <em>„ma-li-na“</em> / <em>„ja-ho-da“</em><br>
+              • Čtyři šestnáctiny (4 na 1 dobu): <em>„čo-ko-lá-da“</em> / <em>„ka-ra-me-la“</em><br>
+              <strong>Vzdálenosti v kvintakordech (půltóny):</strong><br>
+              • <strong>Dur = 4 + 3</strong> (nejdřív velká, potom malá tercie)<br>
+              • <strong>Moll = 3 + 4</strong> (nejdřív malá, potom velká tercie)<br>
+              • <strong>Zmenšený = 3 + 3</strong> • <strong>Zvětšený = 4 + 4</strong>
             </p>
           </div>
         </div>

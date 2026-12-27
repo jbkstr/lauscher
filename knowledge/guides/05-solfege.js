@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "da": "Vejledning • Solfège",
     "no": "Veiledning • Solfège",
     "pl": "Instrukcja • Solfeż",
+    "cs": "Návod • Solmizace",
     "tr": "Rehber • Solfej",
     "uk": "Як це працює • Сольфеджіо",
     "ur": "طریقہ کار • سولفیج (سرگم)",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "da": "Sådan fungerer solfège-træningen",
     "no": "Slik fungerer solfège-treningen",
     "pl": "Jak działa solfeż funkcyjny",
+    "cs": "Jak funguje trénink solmizace",
     "tr": "Göreceli solfej (Hareketli Do) nasıl işler?",
     "uk": "Як працює функціональне сольфеджіо",
     "ur": "عملی سولفیج کیسے کام کرتا ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "da": "Solfège træner det relative gehøret i dur og mol: Du lærer at genkende hvert skalatrin (Do–Ti eller Do–Re–Me–Fa–Sol–Le–Te eller trintal) på sin typiske spænding og opløsningstrang indenfor en toneart.",
     "no": "Solfège trener det relative gehøret i dur og moll: Du lærer å gjenkjenne hvert skalatrinn (Do–Ti eller Do–Re–Me–Fa–Sol–Le–Te eller trinntall) på sin typiske spenning og oppløsningstrang innenfor en toneart.",
     "pl": "Solfeż relatywny (ruchome Do) wyrabia prawdziwy słuch względny w dur i moll: uczysz się rozpoznawać każdy stopień gamy (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te lub cyfry) po jego charakterystycznym ciążeniu w tonacji.",
+    "cs": "Solmizace školí relativní sluch v dur i moll: učíš se poznat každý stupeň (Do–Ti, případně Do–Re–Me–Fa–Sol–Le–Te nebo čísla stupňů) podle jeho typického napětí a tahu k rozvodu v dané tónině.",
     "tr": "Göreceli solfej (Hareketli Do), majör ve minörde göreceli kulağı inşa eder: her dereceyi (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te veya rakamlar) ton içindeki karakteristik geriliminden tanımayı öğrenirsin.",
     "uk": "Релятивне сольфеджіо (рухоме Do) формує відносний слух у мажорі та мінорі: ти вчишся впізнавати кожен ступінь ладу (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te або цифри) за його унікальним тяжінням у тональності.",
     "ur": "Movable-Do سولفیج میجر اور مائنر دونوں میں نسبتی سماعت تعمیر کرتا ہے: آپ کلید کے اندر ہر درجے (Do–Ti، Do–Re–Me–Fa–Sol–Le–Te یا نمبرز) کو اس کے مخصوص کھنچاؤ سے پہچاننا سیکھتے ہیں۔",
@@ -299,6 +302,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Pomoce, Śpiewanie, Etykiety i Egzamin</h4>
         <p>U góry <strong>Śpiewaj</strong> (opcjonalnie z <em>Pauzą na nucenie</em>) zachęca do zaśpiewania powrotu do Do / 1, tuż obok regulacji <strong>Tempo (BPM)</strong>. Nad klawiaturą znajdziesz <strong>plakietkę tonacji</strong> (gra akord toniki dur lub moll), <strong>Tonika (Do)</strong> oraz <strong>Powtórz dźwięk</strong>. <strong>Pętla</strong> powtarza szukaną nutę co 3 sekundy, a <strong>Tylko słuchaj</strong> rozwiązuje automatycznie. Przełączaj <strong>Sylaby</strong> vs. <strong>Cyfry</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) i <strong>Autonastępne</strong> w <strong>Ustawieniach</strong> — a <strong>Egzamin kategorii</strong> sprawdza Dur, Moll, Połówki, Dur i Moll naprzemiennie oraz Własną tonację.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Průběh každé úlohy</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadence pro kontext:</strong> Na začátku zazní ve zvoleném tempu referenční kadence – v dur <code>I – vi – IV – V</code>, v moll <code>i – VI – iv – V</code> –, aby se tvůj sluch v tónině jistě usadil.</li>
+        <li><strong>2. Hledaný tón:</strong> Po zřetelné pauze uslyšíš přesně jeden stupeň z aktivního tónového prostoru.</li>
+        <li><strong>3. Odpověď na klaviatuře:</strong> Popisky mají jen aktivní tóny daného cvičení (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> nebo volitelně <em>čísla stupňů</em>), na každém kraji je jedna okrajová klávesa; neaktivní klávesy jsou ztmavené.</li>
+        <li><strong>4. Zpětná vazba a rozvod:</strong> Nesprávná klávesa se potichu označí jako chybná, aby tvá představa tónu zůstala stabilní. Správná klávesa se rozsvítí a automaticky zahraje rozvod zpátky do tóniky (<code>Do–Fa</code> dolů, <code>Sol–Ti/Te</code> nahoru).</li>
+      </ul>
+
+      <h3>Zpívání stupňů</h3>
+      <p>Tady zpíváš ty: po kadenci se objeví stupeň a ty ho trefíš hlasem. Lauscher poslouchá přes mikrofon.</p>
+
+      <h3>Dur, moll a vlastní tónina (stavba úrovní)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úrovně 1 a 2 – Poloviny stupnice (po 4 tónech):</strong> Pozvolný začátek jen se 4 aktivními klávesami: nejdřív spodní polovina <code>Do–Fa</code>, potom horní polovina <code>Sol–Do</code> v pevné základní tónině (<code>C dur</code> nebo <code>c moll</code>).</li>
+        <li><strong>Úrovně 3 a 4 – Celá stupnice (1 oktáva):</strong> Všech 7 stupňů v <code>C dur</code> / <code>c moll</code> (úroveň 3) nebo v jiné, náhodně určené tónině pro celé cvičení (úroveň 4).</li>
+        <li><strong>Úrovně 5 a 6 – Více oktáv:</strong> Cílový tón skáče i do nižších nebo vyšších oktáv – pevně v <code>C dur</code> / <code>c moll</code> (úroveň 5) nebo v jedné pevné náhodné tónině (úroveň 6).</li>
+        <li><strong>Úrovně 7 a 8 – Změna tóniny:</strong> Po každé správné odpovědi se tónina změní – nejdřív v rámci jedné oktávy (úroveň 7), potom přes více oktáv (úroveň 8).</li>
+        <li><strong>Kompletně v dur i moll:</strong> Všechny úrovně jsou k dispozici zrcadlově pro dur i přirozenou moll.</li>
+        <li><strong>Vlastní tónina (dur a moll):</strong> Tónorod (dur/moll), libovolnou tóninu (všech 12 nebo náhodně), tónový prostor (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Celá tónina</code>) i polohu oktávy zvolíš volně – před začátkem nebo kdykoli přímo přes klikací štítek vpravo nahoře ve cvičení.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Pomůcky, zpěv, zápis a zkouška</h4>
+        <p>Nahoře tě <strong>Zpívat s sebou</strong> (volitelně s pauzou na broukání) zve k dozpívání zpátky na Do; vpravo vedle upravíš <strong>tempo (BPM)</strong>. Nad klaviaturou je <strong>tlačítko tóniny</strong> (zahraje durový nebo mollový akord tóniky), <strong>Tónika (Do)</strong> a <strong>Tón znovu</strong>. Dole opakuje <strong>tlačítko Smyčka</strong> cílový tón každé 3 sekundy, <strong>Jen poslech</strong> úlohu automaticky vyřeší i s rozvodem. Mezi <strong>slabikami</strong> a <strong>čísly stupňů</strong> (<code>1–7</code>, případně <code>♭3, ♭6, ♭7</code>) a také <strong>Automaticky dál</strong> přepínáš v <strong>nastavení aplikace</strong> – a <strong>zkouška kategorie</strong> prověří dur, moll, poloviny, střídání dur a moll i tvou vlastní tóninu.</p>
       </div>
     `,
     tr: `

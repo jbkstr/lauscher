@@ -16,6 +16,7 @@ registerArticle({
     "da": "Stemmer denne taben?",
     "no": "Stemmer denne taben?",
     "pl": "Czy ta tabulatura się zgadza?",
+    "cs": "Je tahle tabulatura správně?",
     "tr": "Bu Tab Doğru mu?",
     "uk": "Чи правильна ця табулатура?",
     "ur": "کیا یہ ٹیب درست ہے؟",
@@ -34,6 +35,7 @@ registerArticle({
     "da": "Fem trin for at tjekke med ørerne om tallene er rigtige",
     "no": "Fem steg for å sjekke med ørene om tallene er riktige",
     "pl": "Pięć kroków, by sprawdzić ze słuchu, czy liczby są poprawne",
+    "cs": "V pěti krocích sluchem ověřit, jestli čísla sedí",
     "tr": "Sayıların doğru olup olmadığını kulakla kontrol etmek için beş adım",
     "uk": "П’ять кроків, щоб перевірити на слух, чи правильні цифри",
     "ur": "سن کر جانچنے کے پانچ قدم کہ اعداد درست ہیں یا نہیں",
@@ -52,6 +54,7 @@ registerArticle({
     "da": "Praksis",
     "no": "Praksis",
     "pl": "Praktyka",
+    "cs": "Praxe",
     "tr": "Pratik",
     "uk": "Практика",
     "ur": "مشق",
@@ -697,6 +700,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tabulatura →</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Praxe</span>
+        <h2>Je tahle tabulatura správně?</h2>
+        <p class="article-lead">Tabulatury na internetu často píšou fanoušci podle sluchu. Některé jsou velmi přesné, v jiných jsou špatná čísla. V pěti krocích zjistíš, jestli se na tabulaturu dá spolehnout.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Náš příklad</h4>
+          <p>Takto je riff v tabulatuře. Zahraný ale zní na jednom místě jinak. Najdeš ho, než budeš číst dál?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Podle tabulatury</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Zahráno</span></button>
+          </div>
+        </div>
+
+        <h3>1. Vyjasni ladění a kapo</h3>
+        <p>Podívej se nejdřív na začátek tabulatury. Většinou tam stojí ladění a pražec kapodastru. Když ti zní <strong>všechno stejně</strong> vysoko nebo nízko vedle, jsou čísla asi správně a chybí jen kapo nebo ladění.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Stejné hmaty, s kapem a bez něj</h4>
+          <p>S kapem na 2. pražci zní celý riff o celý tón výš.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Bez kapa</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Kapo na 2. pražci</span></button>
+          </div>
+        </div>
+
+        <h3>2. Porovnej počáteční tón</h3>
+        <p>Zahraj jen první tón a zazpívej ho. Potom si poslechni začátek nahrávky. Je to stejný tón? Teprve když sedí začátek, má smysl zkoušet zbytek.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Počáteční tón</span></button>
+        </div>
+
+        <h3>3. Sleduj průběh sluchem</h3>
+        <p>Broukej si melodii a jeď prstem po tabulatuře. Když se prst přesune na vyšší strunu nebo vyšší pražec, jde melodie většinou nahoru. Pozor při změně struny: 5. pražec struny A zní stejně jako prázdná struna D.</p>
+
+        <h3>4. Vyťukej rytmus</h3>
+        <p>V mnoha internetových tabulaturách chybí rytmus. Ťukej ho s nahrávkou a říkej k tomu čísla. Tak poznáš, které tóny jsou krátké.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Stejná čísla, jiný rytmus</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Náš riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Jiný rytmus</span></button>
+          </div>
+        </div>
+
+        <h3>5. Podezřelá místa zkontroluj zvlášť</h3>
+        <p>Když něco zní falešně, zahraj jen tento tón a ten před ním. Potom zkus o pražec výš a o pražec níž. Často jde jen o jeden pražec nebo o sousední strunu.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Řešení</h4>
+          <p>Špatně byl třetí tón: v tabulatuře stál 2. pražec struny A, hraje se 3. pražec.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Podle tabulatury</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Zahráno</span></button>
+          </div>
+        </div>
+
+        <h3>I tvůj hmat může být jiný</h3>
+        <p>Tentýž tón bývá na několika místech. Když někdo ve videu hmatá jinde, než stojí v tabulatuře, můžou mít pravdu oba. Rozhoduje, co slyšíš.</p>
+
+        <div class="article-highlight-box">
+          <h4>Tabulatury jsou starší, než si myslíš</h4>
+          <p>Loutnisté zapisovali hudbu do tabulatur už před více než 500 lety. V roce 1507 vyšly v Benátkách první tištěné loutnové knihy, jejich autorem byl Francesco Spinacino. V Itálii byla tehdy nejvyšší struna většinou <strong>dole</strong>. Ve Francii se místo čísel používala <strong>písmena</strong>: a pro prázdnou strunu, b pro 1. pražec. Španěl Luis de Milán psal roku 1536 čísla a nejvyšší strunu umístil nahoru, stejně jako dnes.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Znalosti: Tabulatura →</button>
         </div>
       </div>
     `,

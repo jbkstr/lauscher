@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -31,6 +32,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "da": "Sådan fungerer »Tab-diktat«",
     "no": "Slik fungerer «Tab-diktat»",
     "pl": "Jak działa „Dyktando w tabulaturze”",
+    "cs": "Jak funguje „Diktát v tabulatuře“",
     "tr": "“Tab diktesi” nasıl işler?",
     "uk": "Як працює «Табулатурний диктант»",
     "ur": "«ٹیب ڈکٹیشن» کیسے کام کرتا ہے",
@@ -49,6 +51,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "da": "Du hører en kort frase og skriver den ned tone for tone som tab. Sådan øver du på det du behøver når du skal plukke dine egne sanger efter gehør.",
     "no": "Du hører en kort frase og skriver den ned tone for tone som tab. Slik øver du på det du trenger når du skal plukke dine egne sanger etter gehør.",
     "pl": "Słyszysz krótką frazę i zapisujesz ją w tabulaturze dźwięk po dźwięku. Ćwiczysz dokładnie to, czego potrzeba przy rozpracowywaniu utworów ze słuchu.",
+    "cs": "Slyšíš krátkou frázi a zapíšeš ji tón po tónu jako tabulaturu. Procvičíš si tak to, co potřebuješ při odposlechu vlastních písní.",
     "tr": "Kısa bir cümle duyar ve onu ses ses tab olarak yazarsın. Böylece şarkıları kulaktan çıkarmak için gereken beceriyi çalışırsın.",
     "uk": "Ти чуєш коротку фразу й записуєш її табулатурою нота за нотою. Саме це вміння потрібне, щоб підбирати пісні на слух.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر ٹیب میں لکھتے ہیں۔ گانے سُن کر نکالنے کے لیے یہی مہارت چاہیے۔",
@@ -371,6 +374,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Z klawiaturą</h4>
         <p>Strzałki przesuwają cię po gryfie, Enter lub spacja zapisuje dźwięk, a Delete go usuwa. Gdy skróty klawiszowe są włączone, cyfra od razu zapisuje ten próg na bieżącej strunie.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Poslouchej:</strong> Fráze zazní hned. Tlačítkem <strong>Poslechnout frázi</strong> si ji přehraješ, kolikrát chceš. Značka běží v tabulatuře a ukazuje, který tón právě zní.</li>
+        <li><strong>2. Piš:</strong> Na hmatníku klepni na strunu a pražec. Tón zazní, jeho číslo se objeví na označeném místě v tabulatuře a na řadu přijde další místo.</li>
+        <li><strong>3. Porovnej:</strong> <strong>Moje tabulatura</strong> zahraje, co je zatím zapsané. Klepni v tabulatuře na místo, které chceš slyšet a změnit. Tlačítko mazání tón zase odstraní.</li>
+        <li><strong>4. Zkontroluj:</strong> Hodnotí se až po klepnutí na <strong>Zkontrolovat</strong>. Co je správně, dostane fajfku a zůstane. U prvního nesprávného tónu se dozvíš, jestli je moc vysoko, nebo moc nízko.</li>
+      </ul>
+      <p>Tlačítkem <strong>Dál</strong> úlohu vyřešíš a uvidíš celou tabulaturu.</p>
+
+      <h3>Čtyři úrovně</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1, krátká fráze:</strong> Tři nebo čtyři tóny. První už je zapsaný.</li>
+        <li><strong>Úroveň 2, pět tónů:</strong> Malé melodie. První tón už je zapsaný.</li>
+        <li><strong>Úroveň 3, riffy:</strong> Jeden takt. Rytmus je pod linkami, ty hledáš tóny. Předem odpočítají čtyři tiché čtvrtky.</li>
+        <li><strong>Úroveň 4, bez počátečního tónu:</strong> Melodie a riffy, u kterých hledáš i první tón.</li>
+      </ul>
+
+      <h3>Kdy se tón počítá</h3>
+      <ul class="article-steps-list">
+        <li><strong>Rozhoduje zvuk:</strong> Mnoho tónů leží na několika strunách. Správné je každé místo, které zní stejně vysoko.</li>
+        <li><strong>Výřez pomáhá:</strong> Všechny tóny fráze leží v pěti pražcích, které vidíš.</li>
+        <li><strong>Počítá se první pokus:</strong> Potom můžeš v klidu opravovat.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Pro basu</h4>
+        <p>Nejlepší jsou sluchátka. Z reproduktoru telefonu se hluboké basové tóny ozývají jen slabě.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>S klávesnicí</h4>
+        <p>Šipkami se pohybuješ po hmatníku, Enter nebo mezerník zapíše tón, Delete ho smaže. Když jsou zapnuté klávesové zkratky, číslice zapíše pražec přímo na aktuální strunu.</p>
       </div>
     `,
     tr: `
