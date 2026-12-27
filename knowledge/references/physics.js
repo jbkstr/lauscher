@@ -3641,7 +3641,7 @@ registerRenderers("physics", {
         <div class="k-compare-box is-sage">
           <h5>Puhdas viritys (5:4)</h5>
           <p>Ei lainkaan huojuntaa – sulautuu pehmeästi yhteen, mutta ei toimi puhtaasti kaikissa sävellajeissa:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Puhdas terssi (5:4 · tasainen)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Luonnonpuhdas terssi (5:4 · tasainen)</button>
           <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Puhdas C-duurikolmisointu</button>
         </div>
         <div class="k-compare-box is-lilac">

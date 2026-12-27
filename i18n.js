@@ -596,6 +596,11 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   });
 }
 
+/** Grundton eines Akkords. Finnisch unterscheidet ihn (pohjasävel) vom Grundton einer Tonleiter (perussävel). */
+function getChordRootLabel(enText = "Root") {
+  return tr("Grundton", enText, { fi: "Pohjasävel" });
+}
+
 function setElementLocalizedText(el, text) {
   if (!el || typeof text !== "string") return;
   if (el.dataset?.i18nStacked === "1" || el.classList?.contains("opt-btn-stacked")) {

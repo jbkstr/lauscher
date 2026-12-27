@@ -319,7 +319,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       "ar": "رابعة تامة (4) + نغمة حساسة حادة (7 → 1)",
       sv: "Ren kvart (4) + skarp ledton (7 → 1)",
       el: "Φυσική τετάρτη (4) + κοφτερός προσαγωγέας (7 → 1)",
-      fi: "Puhdas kvartti (4) + terävä johtosävel (7 → 1)"
+      fi: "Puhdas kvartti (4) + voimakas johtosävel (7 → 1)"
     }),
     vamp: "I – IV – V – I",
     desc: text({

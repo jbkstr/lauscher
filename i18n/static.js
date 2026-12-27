@@ -848,7 +848,7 @@ registerColocatedStatic({
     da: "Vælg niveau 1 under »Melodier«. Her bruger du kun fire toner, Do, Re, Mi og Fa. Syng melodien for dig selv, før du svarer. Tryk på bogikonet »Viden« for at finde forklaringer og lydeksempler.",
     no: "Under «Melodier» bygger du opp korte tonefølger av bare 4 toner på «Nivå 1: Do – Fa». Og når et begrep virker ukjent, trykker du på bokikonet nederst («Kunnskap») – der er alt forklart med lydeksempler du kan trykke på.",
     el: "Στις «Μελωδίες», το «Επίπεδο 1: Do – Fa» σου ζητά να ξαναχτίσεις σύντομες φράσεις με μόνο 4 νότες. Όταν ένας όρος σού είναι άγνωστος, πάτησε το εικονίδιο με το βιβλίο («Γνώσεις») στην κάτω γραμμή για διαδραστικές εξηγήσεις με ήχο.",
-    fi: "Kohdassa ”Melodiat” harjoituksen ”Taso 1: Do – Fa” lyhyet fraasit rakennetaan vain neljästä sävelestä. Jos jokin termi tuntuu vieraalta, napauta alapalkin kirjakuvaketta (”Tietopankki”), niin saat selityksiä ja kuunteluesimerkkejä."
+    fi: "Kohdassa ”Melodiat” harjoituksen ”Taso 1: Do–Fa” lyhyet fraasit rakennetaan vain neljästä sävelestä. Jos jokin termi tuntuu vieraalta, napauta alapalkin kirjakuvaketta (”Tietopankki”), niin saat selityksiä ja kuunteluesimerkkejä."
   },
   "welcome.begApplyPresetBtn": {
     de: "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen",

@@ -1925,7 +1925,7 @@ registerRenderers("rhythm", {
         <li><strong>Neljäsosanuotit:</strong> Täsmälleen jokaisella perussykkeen iskulla (<em>1 – 2 – 3 – 4</em>).</li>
         <li><strong>Kahdeksasosanuotit:</strong> 2 tasaista ääntä iskua kohti (<em>1-ja – 2-ja</em>).</li>
         <li><strong>Triolit:</strong> 3 yhtä pitkää säveltä tasaisesti yhdellä iskulla (<em>tri-o-li – tri-o-li</em>).</li>
-        <li><strong>Kuudestoistaosanuotit:</strong> 4 nopeaa ääntä iskua kohti (<em>1-e-ja-e</em>) – funkgrooven ja trapin hi-hatin moottori.</li>
+        <li><strong>Kuudestoistaosanuotit:</strong> 4 nopeaa ääntä iskua kohti (<em>1-e-ja-a</em>) – funkgrooven ja trapin hi-hatin moottori.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Neljäsosat (1×)</button>

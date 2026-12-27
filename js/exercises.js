@@ -1521,7 +1521,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
         ? tr("Tonart, Dur/Moll & Tonraum wählen", "Choose key, major/minor & range")
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
-            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: "Valitse perussävel" }));
+            : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel" }));
       if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
@@ -1648,12 +1648,12 @@ function syncExerciseTransportButtons(ex, flags) {
         isCadence
           ? (ex.tonality === "minor" ? tr("Tonika (i)", "Tonic (i)") : tr("Tonika (I)", "Tonic (I)"))
           : (isChordMode(ex.type)
-              ? tr("Grundton", "Chord Root")
+              ? getChordRootLabel("Chord Root")
               : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : tr("Tonika (Do)", "Tonic (Do)")));
     }
     if (tonicRefBtn) {
       tonicRefBtn.title = isChordMode(ex.type)
-        ? tr("Grundton anspielen", "Play the root note")
+        ? tr("Grundton anspielen", "Play the root note", { fi: "Soita pohjasävel" })
         : (ex.type.startsWith("interval") ? tr("Ausgangston anspielen", "Play the starting note") : tr("Tonika anspielen", "Play the tonic"));
     }
   }
@@ -3288,7 +3288,7 @@ function getDiagBassButtonLabel(ex) {
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
   if (type.startsWith("interval") && type !== "interval-chords") return tr("Ausgangston", "Starting Note");
   if (type === "cadence") return tr("Basston hören", "Hear Bass Note");
-  return tr("Grundton", "Chord Root");
+  return getChordRootLabel("Chord Root");
 }
 
 /**

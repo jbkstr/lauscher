@@ -3712,7 +3712,7 @@ registerColocatedPhrases({
     da: "Tonekøn",
     no: "Tonekjønn",
     el: "Μείζονα ή ελάσσονα",
-    fi: "Sävellaatu"
+    fi: "Duuri vai molli"
   },
   "Tonart": {
     fr: "Tonalité",

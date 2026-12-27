@@ -500,7 +500,7 @@ const ACHIEVEMENTS_I18N = {
       ar: "أكملت برنامجاً كاملاً في وحدة «الغناء والإحماء».",
       sv: "Du har gjort ett helt pass i sångmodulen.",
       el: "Ολοκλήρωσες μια πλήρη σειρά ασκήσεων στο τραγούδι.",
-      fi: "Teit kokonaisen ohjelman Laulu-osiossa."
+      fi: "Teit kokonaisen ohjelman osiossa ”Laulaminen”."
     }
   },
   "blind-groove": {

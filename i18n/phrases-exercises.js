@@ -422,7 +422,7 @@ registerColocatedPhrases({
     da: "Lyt efter lydstyrke, spillemåde, tempo og tonekøn.",
     no: "Lytt etter lydstyrke, spillemåte, tempo og tonekjønn.",
     el: "Πρόσεξε ένταση, άρθρωση, τέμπο και αν είναι μείζονα ή ελάσσονα.",
-    fi: "Kuuntele voimakkuutta, artikulaatiota, tempoa ja sävellaatua."
+    fi: "Kuuntele voimakkuutta, artikulaatiota, tempoa ja sitä, onko kyse duurista vai mollista."
   },
   "Am Anfang": {
     fr: "Au début",
@@ -5290,7 +5290,7 @@ registerColocatedPhrases({
     da: "Kadence",
     no: "Kadens",
     el: "Πτώση",
-    fi: "Sointuluuppi"
+    fi: "Kadenssi"
   },
   "Kadenz (Takt 1–4)": {
     fr: "Cadence (Mesures 1–4)",
@@ -7358,7 +7358,7 @@ registerColocatedPhrases({
     da: "Hvilken akkord klinger?",
     no: "Hvilken akkord klinger?",
     el: "Ποια συγχορδία ακούς;",
-    fi: "Minkä sointutyypin kuulet?"
+    fi: "Minkä soinnun kuulet?"
   },
   "Welcher Akkordton liegt ganz unten im Bass?": {
     fr: "Quelle note de l’accord est tout en bas à la basse ?",
@@ -11711,7 +11711,7 @@ registerColocatedPhrases({
     da: "1. Tonekøn:",
     no: "1. Tonekjønn:",
     el: "1. Μείζονα ή ελάσσονα:",
-    fi: "1. Sävellaatu:"
+    fi: "1. Duuri vai molli:"
   },
   "2. Tonart:": {
     fr: "2. Tonalité :",
@@ -12495,7 +12495,7 @@ registerColocatedPhrases({
     da: "Tonekøn:",
     no: "Tonekjønn:",
     el: "Μείζονα ή ελάσσονα:",
-    fi: "Sävellaatu:"
+    fi: "Duuri vai molli:"
   },
   "Tonraum:": {
     fr: "Étendue :",
@@ -22670,7 +22670,7 @@ registerColocatedPhrases({
     uk: "Початковий звук", ur: "ابتدائی سُر", tr: "Başlangıç sesi", ar: "نغمة البداية",
     nl: "Starttoon", sv: "Startton",
     da: "Starttone",
-    no: "Starttone", el: "Αρχική νότα", fi: "Lähtösävel"
+    no: "Starttone", el: "Αρχική νότα", fi: "Aloitussävel"
   },
   "Tipp: Summe dich im Kopf leise von Do hoch bis {target}.": {
     fr: "Astuce : monte doucement dans ta tête de Do jusqu’à {target}.", es: "Consejo: sube suavemente en tu cabeza desde Do hasta {target}.", it: "Consiglio: sali piano nella testa da Do fino a {target}.", pl: "Wskazówka: policz w myślach po cichu od Do w górę do {target}.",
@@ -24594,7 +24594,7 @@ registerColocatedPhrases({
     da: "Hel",
     no: "Hel",
     el: "Ολόκληρο",
-    fi: "Koko"
+    fi: "Kokonuotti"
   },
   "Triolen-Achtel": {
     fr: "Croche de triolet",

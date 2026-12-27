@@ -6901,7 +6901,7 @@ registerColocatedPhrases({
     da: "Fortegn",
     no: "Fortegn",
     el: "Αλλοιώσεις",
-    fi: "Etumerkinnät"
+    fi: "Etumerkit"
   },
   "Modulation": {
     es: "Modulación",
@@ -19400,7 +19400,7 @@ registerColocatedPhrases({
     da: "Tempo og tonekøn",
     no: "Tempo og tonekjønn",
     el: "Τέμπο και τρόπος (μείζονα ή ελάσσονα)",
-    fi: "Tempo ja sävellaatu"
+    fi: "Tempo sekä duuri vai molli"
   },
   "Satzart und Form": {
     fr: "Texture et forme",
