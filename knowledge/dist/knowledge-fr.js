@@ -3299,6 +3299,65 @@ const KNOWLEDGE_ARTICLES_FR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Les basses sur ton téléphone</h3>
         <p>Tu l’as peut-être remarqué sur un petit haut-parleur. Il restitue à peine les notes les plus graves d’une ligne de basse, et pourtant tu peux la fredonner. Les harmoniques suffisent souvent pour suivre la basse.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Pourquoi je ne reconnais pas les intervalles dans les chansons ?","subtitle":"Repère une tierce majeure dans une mélodie et chante la note manquante.","tag":"Intervalles en chanson","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Expérience d’écoute</span>
+        <h2>Où se cache le saut ?</h2>
+        <p class="article-lead">Deux notes, un instant de réflexion et tu as la réponse. Dans une chanson, le temps d’y réfléchir, la mélodie a déjà avancé de trois notes. Essaie ces astuces pour retrouver le passage.</p>
+
+        <div class="article-highlight-box">
+          <h3>D’abord seul, puis dans la mélodie</h3>
+          <p>Écoute les deux notes de flûte et fredonne-les. De Do à Mi en montant, il y a quatre demi-tons, soit une <strong>tierce majeure</strong>. Écoute maintenant la mélodie avec le piano. Lève un doigt dès que tu entends la flûte faire le même saut.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Do et Mi seuls</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flûte et piano</button>
+          </div>
+        </div>
+
+        <h3>Pourquoi est-ce plus difficile ?</h3>
+        <p>Dans l’exercice, tu sais déjà quelles notes comparer. Dans une chanson, il faut d’abord <strong>suivre une voix</strong> et y <strong>choisir deux notes consécutives</strong>. Si tu passes d’une note grave du piano à la flûte, tu entends un tout autre intervalle.</p>
+        <p>Le rythme joue aussi. Au début, tu avais le temps de fredonner le Do. Dans la mélodie, le Mi arrive un quart de seconde après le Do. Ce long Mi se remarque bien plus facilement. Prends-le comme point de repère.</p>
+
+        <div class="article-highlight-box">
+          <h3>Remonte d’une note à partir de la note tenue</h3>
+          <p>Écoute la flûte sans le piano. Chante avec elle le long Mi du milieu. Réécoute et ajoute la note brève juste avant.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Flûte seule</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">Mi</span><span data-pitch="D">Ré</span><span class="target" data-pitch="C">Do</span><span class="target" data-pitch="E">Mi</span><span data-pitch="F">Fa</span><span data-pitch="D">Ré</span><span data-pitch="C">Do</span>
+          </div>
+          <p>La flûte joue Mi – Ré – <strong>Do – Mi</strong> – Fa – Ré – Do. Les troisième et quatrième notes forment la tierce majeure que tu cherches.</p>
+        </div>
+
+        <h3>Entends-tu déjà la note suivante ?</h3>
+        <p>Cette fois, la flûte s’arrête après le Do. Imagine la note suivante et chante-la sur « la ». Puis écoute toute la phrase et chante avec la flûte par-dessus le piano.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Jusqu’au Do</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Vérifier avec le piano</button>
+        </div>
+
+        <h3>Comment t’aider d’une chanson connue ?</h3>
+        <p>Le début d’une chanson peut t’aider à nommer une tierce. Mais peut-être ne reconnais-tu le saut qu’avec le rythme et la suite de la chanson. Chante juste les deux premières notes. Arrête-toi après la deuxième. Chante ces deux notes vite, puis lentement, puis à partir d’une autre note de départ.</p>
+
+        <div class="article-highlight-box">
+          <h3>Test avec une autre note de départ</h3>
+          <p>Les deux mélodies commencent par Sol et Fa. Écoute le saut de la <strong>deuxième à la troisième note</strong>. Dans quelle mélodie la flûte monte-t-elle d’une tierce majeure à partir du Fa ?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Mélodie A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Mélodie B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Réponse au test</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Mélodie B.</strong> De Fa à La, il y a quatre demi-tons, comme de Do à Mi. Dans la mélodie A, la flûte passe de Fa à La♭, soit trois demi-tons seulement. C’est une tierce mineure. Chante le Fa dans les deux exemples et compare la distance à parcourir en montant.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>À la prochaine chanson</h3>
+        <p>Repère une note tenue dans le refrain. Reviens quelques secondes en arrière. Chante juste la note qui précède, puis la note tenue. Reprends ces deux notes sur « la », sans les paroles. Tu viens de créer ton propre exercice d’intervalles.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_FR = {"2,1":"<strong>Octave (2 : 1) :</strong> Sur 2 longues ondes vertes rentrent exactement <strong>4 ondes orange deux fois plus courtes</strong>. Sur la piste 3, le dessin global se répète à l’identique à chaque trait pointillé — c’est pourquoi l’octave fusionne presque en un seul son.","3,2":"<strong>Quinte juste (3 : 2) :</strong> Pendant que la fondamentale trace 2 longues ondes vertes, l’aigu dessine exactement <strong>3 ondes orange</strong>. Elles retombent proprement ensemble toutes les 2 ondes — stable, ouvert et puissant.","4,3":"<strong>Quarte juste (4 : 3) :</strong> 3 vagues vertes rencontrent pile 4 vagues orange, puis tout le motif redémarre synchronisé à zéro.","5,4":"<strong>Tierce majeure (5 : 4) :</strong> 4 cycles verts croisent 5 cycles orange. Sur la piste 3 se forme une courbe douce et ronde — la chaleur des accords majeurs.","6,5":"<strong>Tierce mineure (6 : 5) :</strong> 5 vagues vertes contre 6 orange : un peu plus serré que la tierce majeure, c’est ce léger mouvement d’onde qui donne au mineur sa couleur émouvante.","5,3":"<strong>Sixte majeure (5 : 3) :</strong> Rapport 1,67 : 1 — le renversement de la tierce mineure. Large, chantant et agréablement posé.","45,32":"<strong>Triton (45 : 32) :</strong> Les sommets orange refusent de s’aligner sur la grille verte — observe la piste 3 : une courbe en dents de scie pleine de tension !","16,15":"<strong>Seconde mineure (16 : 15) :</strong> Les deux ondes ont presque la même vitesse, mais glissent peu à peu en décalage — créant ces « ventres » épais puis fins sur la piste 3 (battement)."};
 const PHYSICS_OVERTONES_FR = [{"num":1,"note":"Do2","ratio":"1× · Fondam.","freq":65.41,"special":false},{"num":2,"note":"Do3","ratio":"2× · Octave","freq":130.82,"special":false},{"num":3,"note":"Sol3","ratio":"3× · Quinte j.","freq":196.23,"special":false},{"num":4,"note":"Do4","ratio":"4× · 2e Octave","freq":261.64,"special":false},{"num":5,"note":"Mi4","ratio":"5× · 3ce maj.","freq":327.05,"special":false},{"num":6,"note":"Sol4","ratio":"6× · Quinte j.","freq":392.46,"special":false},{"num":7,"note":"~Sib4*","ratio":"7× · 7e nat.","freq":457.87,"special":true},{"num":8,"note":"Do5","ratio":"8× · 3e Octave","freq":523.28,"special":false},{"num":9,"note":"Ré5","ratio":"9× · 2de maj.","freq":588.69,"special":false},{"num":10,"note":"Mi5","ratio":"10× · 3ce maj.","freq":654.1,"special":false},{"num":11,"note":"~Fa5/Fa#*","ratio":"11× · Fa cor","freq":719.51,"special":true},{"num":12,"note":"Sol5","ratio":"12× · Quinte j.","freq":784.92,"special":false}];

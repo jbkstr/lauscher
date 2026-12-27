@@ -3303,6 +3303,65 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Bas z głośnika telefonu</h3>
         <p>Może znasz ten efekt z małego głośnika. Ledwo odtwarza najniższe dźwięki linii basu, a mimo to możesz ją zanucić. Często wystarczą same alikwoty, żeby śledzić przebieg linii basu.</p>
       </div>
+    `},{"id":"art-song-intervals","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-intervals",{size:24}):"","badgeClass":"badge-sage","title":"Dlaczego nie rozpoznaję interwałów w piosenkach?","subtitle":"Znajdź w melodii tercję wielką i zaśpiewaj brakujący dźwięk.","tag":"Interwały w piosenkach","render":() => `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Eksperyment słuchowy</span>
+        <h2>Gdzie jest skok?</h2>
+        <p class="article-lead">Dwa dźwięki, chwila namysłu i znasz odpowiedź. W piosence, zanim się zastanowisz, melodia jest już trzy dźwięki dalej. Sprawdź, co pomoże ci odnaleźć to miejsce.</p>
+
+        <div class="article-highlight-box">
+          <h3>Najpierw osobno, potem w melodii</h3>
+          <p>Posłuchaj dwóch dźwięków fletu i zanuć je. Od C w górę do E są cztery półtony, czyli <strong>tercja wielka</strong>. Teraz posłuchaj melodii z fortepianem. Unieś palec, gdy usłyszysz ten sam skok we flecie.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Tylko C i E</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flet z fortepianem</button>
+          </div>
+        </div>
+
+        <h3>Dlaczego jest trudniej?</h3>
+        <p>W ćwiczeniu wiesz już, które dwa dźwięki porównać. W piosence trzeba najpierw <strong>śledzić jeden głos</strong> i <strong>wybrać w nim dwa kolejne dźwięki</strong>. Jeśli przeniesiesz uwagę z niskiego dźwięku fortepianu na flet, usłyszysz zupełnie inny interwał.</p>
+        <p>Rytm też ma znaczenie. Na początku był czas, żeby zanucić C. W melodii E pojawia się zaledwie ćwierć sekundy po C. Długie E znacznie łatwiej zauważyć. Zacznij od niego.</p>
+
+        <div class="article-highlight-box">
+          <h3>Od długiego dźwięku cofnij się o jeden</h3>
+          <p>Posłuchaj fletu bez fortepianu. Zaśpiewaj razem z fletem długie E w środku melodii. Posłuchaj jeszcze raz i dodaj krótki dźwięk tuż przed nim.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Sam flet</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>Flet gra E – D – <strong>C – E</strong> – F – D – C. Trzeci i czwarty dźwięk tworzą szukaną tercję wielką.</p>
+        </div>
+
+        <h3>Czy słyszysz już kolejny dźwięk?</h3>
+        <p>Tym razem flet milknie po C. Wyobraź sobie kolejny dźwięk i zaśpiewaj go na sylabie „la”. Potem włącz całą frazę i śpiewaj razem z fletem przy akompaniamencie fortepianu.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Do C włącznie</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Sprawdź z fortepianem</button>
+        </div>
+
+        <h3>Jak pomaga znajoma piosenka?</h3>
+        <p>Początek znajomej piosenki może pomóc ci nazwać tercję. Może się jednak zdarzyć, że rozpoznajesz skok tylko wtedy, gdy zgadzają się też rytm i kolejne dźwięki. Zaśpiewaj tylko dwa pierwsze dźwięki. Zatrzymaj się po drugim. Zaśpiewaj je szybko, potem wolno, a na koniec od innego dźwięku wyjściowego.</p>
+
+        <div class="article-highlight-box">
+          <h3>Próba z nowym dźwiękiem wyjściowym</h3>
+          <p>Obie melodie zaczynają się od G i F. Posłuchaj skoku od <strong>drugiego do trzeciego dźwięku</strong>. W której melodii flet idzie od F o tercję wielką w górę?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodia A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodia B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Rozwiązanie próby słuchowej</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodia B.</strong> Od F do A są cztery półtony, tak jak od C do E. W melodii A flet przechodzi od F do As, czyli tylko o trzy półtony w górę. To tercja mała. Zaśpiewaj F w obu przykładach i zwróć uwagę, o ile wyżej trzeba potem zaśpiewać.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Przy następnej piosence</h3>
+        <p>Znajdź długi dźwięk w refrenie. Cofnij nagranie o kilka sekund. Zaśpiewaj tylko dźwięk tuż przed nim, a potem ten długi. Powtórz oba na sylabie „la”, bez słów. Tak z piosenki powstaje twoje własne ćwiczenie interwałów.</p>
+      </div>
     `}];
 const PHYSICS_WAVE_EXPLANATIONS_PL = {"2,1":"<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.","3,2":"<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.","4,3":"<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.","5,4":"<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.","6,5":"<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.","5,3":"<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.","45,32":"<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!","16,15":"<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."};
 const PHYSICS_OVERTONES_PL = [{"num":1,"note":"C","ratio":"1× · Podstawa","freq":65.41,"special":false},{"num":2,"note":"c","ratio":"2× · Oktawa","freq":130.82,"special":false},{"num":3,"note":"g","ratio":"3× · Kwinta","freq":196.23,"special":false},{"num":4,"note":"c¹","ratio":"4× · 2. oktawa","freq":261.64,"special":false},{"num":5,"note":"e¹","ratio":"5× · Tercja w.","freq":327.05,"special":false},{"num":6,"note":"g¹","ratio":"6× · Kwinta","freq":392.46,"special":false},{"num":7,"note":"~b¹*","ratio":"7× · Nat. 7","freq":457.87,"special":true},{"num":8,"note":"c²","ratio":"8× · 3. oktawa","freq":523.28,"special":false},{"num":9,"note":"d²","ratio":"9× · Sek. w.","freq":588.69,"special":false},{"num":10,"note":"e²","ratio":"10× · Tercja w.","freq":654.1,"special":false},{"num":11,"note":"~f²/fis²*","ratio":"11× · Alpej. F","freq":719.51,"special":true},{"num":12,"note":"g²","ratio":"12× · Kwinta","freq":784.92,"special":false}];

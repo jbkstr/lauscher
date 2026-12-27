@@ -391,6 +391,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-review-mistakes",
       "art-earworms",
       "art-song-tricks",
+      "art-song-intervals",
       "art-mnemonics",
       "art-check-tabs"
     ],
@@ -1920,6 +1921,33 @@ function buildMusicalGenreSteps(genre) {
   return steps.sort((a, b) => a.ms - b.ms);
 }
 
+// Große Terz im Song: dieselbe Flötenstimme solo, mit Klavier und zum Weitersingen.
+function buildSongIntervalSteps(variant) {
+  const melody = [
+    ["E4", 0, 480], ["D4", 500, 230], ["C4", 750, 230], ["E4", 1000, 720],
+    ["F4", 1750, 230], ["D4", 2000, 480], ["C4", 2500, 1050]
+  ];
+  const flute = ([note, ms, length]) => ({ instrument: "flute", notes: [note], ms, dur: length / 1000 });
+  if (variant === "pair") return [flute(["C4", 0, 560]), flute(["E4", 600, 720])];
+  if (variant === "prompt") return melody.slice(0, 3).map(flute);
+  if (variant === "solo") return melody.map(flute);
+  if (variant === "song") {
+    const chords = [
+      { ms: 0, notes: ["C3", "G3", "E4"], dur: 0.92 },
+      { ms: 1000, notes: ["A2", "E3", "C4"], dur: 0.92 },
+      { ms: 2000, notes: ["G2", "F3", "B3"], dur: 0.45 },
+      { ms: 2500, notes: ["C3", "E3", "G3"], dur: 1.1 }
+    ];
+    return melody.map(flute).concat(chords.map(chord => ({ ...chord, instrument: "piano", gain: 0.38 })))
+      .sort((a, b) => a.ms - b.ms);
+  }
+  if (variant !== "a" && variant !== "b") return [];
+  // Im Hörtest ändert sich nur der dritte Ton.
+  const target = variant === "a" ? "Ab4" : "A4";
+  return [["G4", 0, 400], ["F4", 420, 400], [target, 840, 610],
+    ["G4", 1470, 190], ["F4", 1680, 800]].map(flute);
+}
+
 function followKnowledgeDemo(btn, currentId, baseAt, durationMs, partMs = 8 * FORM_PART_EIGHTH_MS) {
   const chips = btn.querySelectorAll(".form-part");
   const action = btn.querySelector(".demo-action");
@@ -2307,6 +2335,8 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key] || SONATA_FORM_EXAMPLES[key]);
         playSteps(steps);
         followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)), key === "blues" ? BLUES_BAR_MS : undefined);
+      } else if (kind.startsWith("song-interval-")) {
+        playSteps(buildSongIntervalSteps(kind.slice("song-interval-".length)));
       } else if (kind === "stepwise") {
         // Bogen-Kontur: Stufenweise + gezielter Quartsprung (E->A) + ruhiger Ausgleich abwärts
         playSteps([
