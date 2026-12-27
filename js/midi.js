@@ -1524,8 +1524,8 @@ function getMidiStatusSummaryText() {
     const secure = typeof window !== "undefined" ? window.isSecureContext : true;
     if (proto === "file:") {
       return tr(
-        "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über Start-Lauscher.command (http://localhost:8000), über https:// oder öffne lauscher-mobile.html in Chrome/Edge.",
-        "This browser blocks Web MIDI for local files (file://). Open Lauscher via Start-Lauscher.command (http://localhost:8000), over https://, or open lauscher-mobile.html in Chrome/Edge."
+        "Über eine lokale Datei (file://) sperrt dieser Browser Web MIDI aus Sicherheitsgründen. Öffne Lauscher über http://localhost:8000, über https:// oder öffne lauscher-mobile.html in Chrome/Edge.",
+        "This browser blocks Web MIDI for local files (file://). Open Lauscher via http://localhost:8000, over https://, or open lauscher-mobile.html in Chrome/Edge."
       );
     }
     if (secure === false) {

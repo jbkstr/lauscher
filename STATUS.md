@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Codex · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 27.12.2026, Account 1 · veröffentlicht ist `0.64.0-beta` (Build 83), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Account 1 | `Start-Lauscher.command` und `Start-Android-Studio.command` gibt es nur noch lokal am Haupt-Mac, Sicherung in `docs/lokale-starter/` | [142](https://github.com/jbkstr/lauscher/pull/142) |
 | 27.12.2026 | Codex | „Die Tonleiter, die niemals endet“ mit Shepard-Tonleiter in beiden Richtungen, drei einzeln hörbaren Oktavlagen und Pegelbalken in allen 14 Sprachen | [141](https://github.com/jbkstr/lauscher/pull/141) |
 | 27.12.2026 | Gemini | Master-Lautstärke bei Frischinstallation auf 85 % gesetzt und lokal (inkl. nativem Speicher-Spiegel) gespeichert; Bestands-Updates ohne gespeicherten Wert behalten 67 % | [140](https://github.com/jbkstr/lauscher/pull/140) |
 | 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 | 27.12.2026 | Codex | „Wie hört man die Tonart heraus?“ mit zwei Hörversuchen, Dur-Moll-Vergleich und Solfège-Einstieg in allen 14 Sprachen | [138](https://github.com/jbkstr/lauscher/pull/138) |
-| 27.12.2026 | Account 1 | Android-Widgets: flache Widgets nutzen ihre Höhe besser, dazu Einstellungen je Widget (langes Drücken) für Hell/Dunkel und Deckkraft mit Vorschau | [136](https://github.com/jbkstr/lauscher/pull/136), [137](https://github.com/jbkstr/lauscher/pull/137) |
 
 ## Gerade in Arbeit
 

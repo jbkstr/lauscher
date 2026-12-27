@@ -125,7 +125,7 @@ All JavaScript files are classic scripts that `index.html` loads in a fixed orde
 
 ## Run Locally & Test
 
-**On macOS:** double-click [`Start-Lauscher.command`](Start-Lauscher.command). Or start any static web server:
+Start any static web server in the project folder:
 
 ```bash
 python3 -m http.server 8000
