@@ -7,6 +7,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
 
+**Improved**
+- The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
+
 ## 0.65.0-beta (Build 84) – 2026-12-27
 
 **Added**
