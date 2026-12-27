@@ -10,19 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 27.12.2026 | Account 1 | Melodiediktat: Stufe 5 stellt Aufgaben mit Haltebögen über den Taktstrich, dazu größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten) und immer sichtbare Notenlinien | [144](https://github.com/jbkstr/lauscher/pull/144) |
 | 27.12.2026 | Account 1 | Test zur Shepard-Tonleiter verträgt winzige Rundungsunterschiede zwischen Node-Versionen, App unverändert | [143](https://github.com/jbkstr/lauscher/pull/143) |
 | 27.12.2026 | Account 1 | `Start-Lauscher.command` und `Start-Android-Studio.command` gibt es nur noch lokal am Haupt-Mac, Sicherung in `docs/lokale-starter/` | [142](https://github.com/jbkstr/lauscher/pull/142) |
 | 27.12.2026 | Codex | „Die Tonleiter, die niemals endet“ mit Shepard-Tonleiter in beiden Richtungen, drei einzeln hörbaren Oktavlagen und Pegelbalken in allen 14 Sprachen | [141](https://github.com/jbkstr/lauscher/pull/141) |
 | 27.12.2026 | Gemini | Master-Lautstärke bei Frischinstallation auf 85 % gesetzt und lokal (inkl. nativem Speicher-Spiegel) gespeichert; Bestands-Updates ohne gespeicherten Wert behalten 67 % | [140](https://github.com/jbkstr/lauscher/pull/140) |
-| 27.12.2026 | Codex | „Warum höre ich immer nur die Melodie?“ mit Bass, Schlagzeug und Klavier erst solo, dann in der Band und Einstieg ins Panoramatraining in allen 14 Sprachen | [139](https://github.com/jbkstr/lauscher/pull/139) |
 
 ## Gerade in Arbeit
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
-
-- **Haltebögen über den Taktstrich im Melodiediktat** (Account 1, Zweig `claude/project-thread-ajv8tp`)
-  - Fertig: Aufgaben in Stufe 5, Hinweis in der Einführung, Bogen ohne Knick am Taktstrich, größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten), Tests, Changelog, Texte DE+EN.
-  - Fehlt: zwei Texte in den 12 weiteren Sprachen, Pull Request nach Ja des Nutzers.
 
 ## Offen am Mac
 
@@ -48,6 +44,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
+- [ ] Melodiediktat: zwei neue Texte (Beschreibung der Stufe 5, dritter Hinweis der Einführung) in den 12 Sprachen außer Deutsch und Englisch, spätestens vor dem nächsten Release
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
 - [ ] Japanisch: Sprachprofil und Begriffe als Entwurf im Glossar anlegen und abstimmen
 
