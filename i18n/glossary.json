@@ -138,7 +138,7 @@
       },
       "tone": "ty (Du-Form), klidný, srozumitelný a povzbudivý",
       "avoid": ["vy", "vám", "vás", "vámi", "váš", "vaš*", "*jte", "*ěte"],
-      "allow": ["\\b(dítěte|děvčete|zvířete|knížete|světe|květe)\\b"],
+      "allow": ["\\b(dítěte|děvčete|zvířete|knížete|světe|květe)\\b", "l</strong>vy"],
       "brand": "Lauscher / Lauschebär",
       "notes": "Begriffe nach tschechischer Musiklehre (ZUŠ, Konservatorium). Klang: tón, Notenbild: nota. Intervalle velká/malá/čistá, Kürzel v/m/č (v3, m3, č5). Tongeschlecht dur/moll, Adjektiv durový/mollový. Kvintakord für den Dreiklang, seine Umkehrungen sextakord und kvartsextakord. Schlussarten heißen závěr, die Akkordfolge kadence. Úroveň für Schwierigkeit, stupeň für die Tonleiterstufe. Anführungszeichen „…“, Gedankenstrich mit Leerzeichen, geschütztes Leerzeichen vor % und Einheiten, Dezimalkomma. Zahlformen über tf() mit 3 Formen (1 | 2–4 | 0 und 5+): {n} {n|půltón|půltóny|půltónů}. Platzhalter {key} (C dur, a moll) und {interval} (velká tercie) nie beugen: mit Doppelpunkt, Klammer oder „v tónině {key}“ anschließen. Eigennamen werden gebeugt: Lauscher (v Lauscheru), Lauschebär (Lauschebära, Lauschebärem). Keine Vergangenheitsformen, die das Geschlecht der Person zeigen (cvičil), sondern Präsens oder unpersönlich."
     },
@@ -719,7 +719,7 @@
         "nl": "Voorspelen",
         "no": "Spill av",
         "pl": "Odtwórz",
-        "cs": "Přehrát",
+        "cs": "Předehrát",
         "sv": "Spela upp",
         "tr": "Dinle",
         "uk": "Прослухати",
@@ -815,7 +815,7 @@
         "nl": "Volgende",
         "no": "Neste",
         "pl": "Dalej",
-        "cs": "Další",
+        "cs": "Dál",
         "sv": "Nästa",
         "tr": "İleri",
         "uk": "Далі",
@@ -2053,6 +2053,9 @@
       "variants": {
         "el": ["ίσο"],
         "fi": ["bordunasävel"]
+      },
+      "allow": {
+        "cs": ["sp-drone"]
       }
     },
     "music.concert_pitch": {
@@ -2785,8 +2788,7 @@
       },
       "avoid": {
         "en": ["quaver*", "semiquaver*"],
-        "fi": ["kahdeksannesnuot*"],
-        "cs": ["osmin* not"]
+        "fi": ["kahdeksannesnuot*"]
       },
       "variants": {
         "fi": ["kahdeksasosa"]
@@ -2875,6 +2877,9 @@
       "avoid": {
         "fi": ["tripletti*"],
         "cs": ["triplet*"]
+      },
+      "allow": {
+        "cs": ["sub-triplet"]
       }
     },
     "music.syncopation": {

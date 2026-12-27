@@ -2247,7 +2247,7 @@ registerRenderers("physics", {
       </div>
       <h4>Proč žádný klavír na světě není naladěný „úplně čistě“</h4>
       <p>
-        Zvláštní rozmar fyziky: když navrstvíš 12 dokonalých kvint (3:2), skončíš o kousek moc vysoko – asi o <strong>23,5 centu</strong> výš než 7 přesných oktáv! Kdyby ladič naladil C dur úplně čistě, vzdálené tóniny jako Fis dur by zněly příšerně falešně.
+        Zvláštní rozmar fyziky: když navrstvíš 12 čistých kvint (3:2), skončíš o kousek moc vysoko – asi o <strong>23,5 centu</strong> výš než 7 přesných oktáv! Kdyby ladič naladil C dur úplně čistě, vzdálené tóniny jako Fis dur by zněly příšerně falešně.
       </p>
       <p>
         Chytrý kompromis naší moderní hudby se jmenuje <strong>rovnoměrně temperované ladění</strong>: oktáva se prostě rozdělí na 12 přesně stejných krůčků. Každá píseň teď sice funguje v každé tónině – naše velká tercie (C–E) je ale na každém klavíru asi o <strong>14 centů výš</strong> než čistá přirozená tercie. Poslechni si rozdíl mezi teoretickým čistým laděním a skutečnou nahrávkou klavíru:

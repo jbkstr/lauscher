@@ -247,7 +247,7 @@ for (const lang of ["de", "en", ...langs]) {
   }
 }
 
-// 1. Check index.html data-i18n keys across all 16 languages
+// 1. Check index.html data-i18n keys across all 17 languages
 const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], da: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [], el: [], fi: [], cs: [] };
 for (const key of staticKeys) {
   const base = I18N_STATIC[key];
@@ -720,7 +720,7 @@ def main() -> int:
         test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
-        f"{stats.get('staticKeys', '?')} data-i18n-Keys (16 Sprachen), "
+        f"{stats.get('staticKeys', '?')} data-i18n-Keys (17 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
         + (f", Glossar ({glossary_stats['terms']} Begriffe)" if glossary_stats and glossary_stats.get("terms") else "")

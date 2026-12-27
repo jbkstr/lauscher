@@ -864,8 +864,8 @@ registerRenderers("modes", {
       <h4>Jak skládat modálně a nesklouznout do běžného dur</h4>
       <ul class="k-physics-list">
         <li><strong>Vyhni se tritónové pasti:</strong> V klasickém C dur tvoří <code>F</code> a <code>H</code> dohromady tritón akordu G7, který silně táhne k C. V dórském modu (D) nebo mixolydickém (G) se vyhni dlouhým obratům V7→I základní durové tóniny, jinak tvůj modus ztratí vlastní domov.</li>
-        <li><strong>Používej modální střídání akordů:</strong> Místo složitých funkčních řetězů o 4 akordech se modální skladby většinou pohupují mezi základním akordem a právě tím sousedním akordem, který nese <strong>charakteristický tón</strong> (např. <code>Cm – F</code> v C dórské obsahuje světlé <code>A</code>).</li>
-        <li><strong>Prodleva (drone):</strong> Držený základní tón + kvinta v basu modus hned ukotví – ucho automaticky slyší každý stupeň stupnice jako napětí vůči tomuto centru.</li>
+        <li><strong>Používej modální střídání akordů:</strong> Místo složitých funkčních řetězů o 4 akordech se modální skladby většinou pohupují mezi základním akordem a právě tím sousedním akordem, který nese <strong>charakteristický tón</strong> (např. <code>Cm – F</code> v C dórském modu obsahuje světlé <code>A</code>).</li>
+        <li><strong>Prodleva (bordun):</strong> Držený základní tón + kvinta v basu modus hned ukotví – ucho automaticky slyší každý stupeň stupnice jako napětí vůči tomuto centru.</li>
       </ul>
     </article>
   `;

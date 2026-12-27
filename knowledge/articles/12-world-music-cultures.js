@@ -1514,7 +1514,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Cesta mnoha světových kultur</h5>
-            <p>Tradice, které se soustředí na mistrovskou melodickou linku (<em>horizontálně</em>) nebo na ležící základní tón (<em>bordun / drone</em>), nepotřebují pevné akordové modulace napříč kvintovým kruhem. Stejně velkých půltónů se vědomě vzdávají – a získávají za to zvonivě čisté vyšší harmonické tóny, nejjemnější citové odstíny mezi klávesami a nespočet barev stupnic (<em>maqamat</em>, <em>rágy</em>, <em>dastgáh</em>).</p>
+            <p>Tradice, které se soustředí na mistrovskou melodickou linku (<em>horizontálně</em>) nebo na ležící základní tón (<em>bordun</em>), nepotřebují pevné akordové modulace napříč kvintovým kruhem. Stejně velkých půltónů se vědomě vzdávají – a získávají za to zvonivě čisté vyšší harmonické tóny, nejjemnější citové odstíny mezi klávesami a nespočet barev stupnic (<em>maqamat</em>, <em>rágy</em>, <em>dastgáh</em>).</p>
           </div>
         </div>
 

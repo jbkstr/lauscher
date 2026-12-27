@@ -157,7 +157,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       "da": "Plagal kadence (amen)",
       "no": "Plagalkadensen («Amen-slutt»)",
       "pl": "Kadencja plagalna (Zakończenie „Amen”)",
-      "cs": "Plagální kadence („amen“)",
+      "cs": "Plagální závěr („amen“)",
       "tr": "Plagal («Amin») kadansı",
       "uk": "Плагальний каданс («Амінь»-завершення)",
       "ur": "پلیگل کیڈنس («آمین» اختتام)",

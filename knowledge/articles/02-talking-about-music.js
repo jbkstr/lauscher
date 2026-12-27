@@ -1627,7 +1627,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>A. Nálada a citový tón</h5>
-            <p>Udělej krok dál než „smutné“ a „veselé“: Zní to spíš <em>konejšivě, teskně, toužebně, bezpečně, smířlivě, hrdě, hravě, posměšně, neklidně, tajemně, zranitelně</em>, nebo <em>hořkosladce</em>? Obzvlášť přesné je pojmenovat směs: <em>„Na první pohled lehké, ale s vážným podtónem.“</em></p>
+            <p>Udělej krok dál než „smutné“ a „veselé“: Zní to spíš <em>konejšivě, teskně, toužebně, bezpečně, smířlivě, hrdě, hravě, posměšně, neklidně, tajemně, zranitelně</em>, nebo <em>hořkosladce</em>? Obzvlášť přesné je pojmenovat směs: <em>„Na první pohled lehké, ale s vážným nádechem.“</em></p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>B. Prostor, blízkost a hustota</h5>

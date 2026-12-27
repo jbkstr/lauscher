@@ -178,7 +178,7 @@ registerData("SOLFEGE_STEPS_MINOR", [
       "da": "♭3. trin (lille terts)",
       "no": "♭3. trinn (liten ters)",
       "pl": "♭3. stopień (tercja mała)",
-      "cs": "♭3. stupeň (mollová tercie)",
+      "cs": "♭3. stupeň (malá tercie)",
       "tr": "♭3. derece (minör üçlü)",
       "uk": "♭3-й ступінь (мала терція)",
       "ur": "♭تیسرا درجہ (چھوٹی تیسری)",

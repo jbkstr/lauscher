@@ -178,7 +178,7 @@ registerData("SOLFEGE_STEPS", [
       "da": "3. trin (stor terts)",
       "no": "3. trinn (stor ters)",
       "pl": "III stopień (Medianta / tercja wielka)",
-      "cs": "3. stupeň (durová tercie)",
+      "cs": "3. stupeň (velká tercie)",
       "tr": "3. derece (büyük üçlü)",
       "uk": "III ступінь (медіанта / велика терція)",
       "ur": "تیسرا درجہ (میجر تھرڈ • سرگم: شدھ گا)",
