@@ -932,4 +932,36 @@ module.exports = t => {
       [{ tokens: ["h", "q", "q~"] }, { tokens: ["q", "q", "h"] }], [0, 1, 6, 6, 7], true);
     assert.deepEqual(Array.from(bars.flat(), ev => ev.sign), [0, 0, 1, 0, 1, 0]);
   });
+
+  t.test("Notenbild: vier Takte in einer oder zwei Zeilen, Notenlinien über der Taktfläche, größere Noten je Zeile", (ctx) => {
+    ctx.resetAppState();
+    const count = (svg, re) => (svg.match(re) || []).length;
+    const { checkMarkup } = require("./lib/svg.js");
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      for (const sig of ["none", "Eb", "F#", "Gb"]) {
+        const ex = sb.createMelodyDictationExercise({ level, keySignatureId: sig });
+        const bars = ex.targetBars.length;
+        ex.draftBars = sb.cloneMelodyDictBars(ex.targetBars);
+        for (const systems of [1, 2]) {
+          const layout = sb.getMelodyDictStaffLayout(ex, systems);
+          const rows = systems === 2 && bars === 4 ? 2 : 1;
+          assert.equal(layout.systems, rows, `Stufe ${level}: Zeilen`);
+          assert.equal(layout.perSystem, bars / rows);
+          layout.rows.forEach(row => {
+            assert.ok(row.barW >= 132, `Stufe ${level} (${sig}): Takt zu schmal ${row.barW}`);
+            assert.ok(Math.abs(row.headerW + row.barW * layout.perSystem + 10 - layout.width) < 1e-6, "Jede Zeile füllt die Breite");
+          });
+          ex.staffSystems = systems;
+          const svg = sb.buildMelodyDictationSVG(ex);
+          assert.deepEqual(checkMarkup(svg), []);
+          assert.equal(count(svg, /<g class="melody-dict-bar/g), bars, "Alle Takte sind gezeichnet");
+          assert.equal(count(svg, /class="melody-time-sig"/g), 1, "Taktart nur in der ersten Zeile");
+          assert.equal(count(svg, /class="notation-staff-line"/g), 5 * (rows + bars));
+          assert.match(svg, /melody-dict-bar-bg"[^>]*\/><line class="notation-staff-line"/, "Notenlinien liegen über der Taktfläche");
+        }
+      }
+    }
+    const ex = sb.createMelodyDictationExercise({ level: 5, keySignatureId: "none" });
+    assert.ok(sb.getMelodyDictStaffLayout(ex, 2).width < 0.65 * sb.getMelodyDictStaffLayout(ex, 1).width, "Zwei Zeilen erlauben deutlich größere Noten");
+  });
 };

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.64.0-beta-b83-9111ccb0e401";
+const CACHE_NAME = "lauscher-0.64.0-beta-b83-de226e4cbc3b";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -177,7 +177,7 @@ const PRECACHE_KEYS = {
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=dada084a3e43",
   "./css/tablature.css": "./css/tablature.css?h=43cbe8876577",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=528afc49c08b",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=702352a70808",
   "./css/forced-colors.css": "./css/forced-colors.css?h=17bb354272ba",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",
@@ -219,7 +219,7 @@ const PRECACHE_KEYS = {
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=77eec259edb6",
   "./js/exercises.js": "./js/exercises.js?h=24bfcc95fd41",
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=0567b0a92c0d",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=67dde8bf0598",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=b078f07dc44f",
   "./js/playback.js": "./js/playback.js?h=9d11fbead263",
   "./js/musical-moments.js": "./js/musical-moments.js?h=cd56c8de8f71",
@@ -231,7 +231,7 @@ const PRECACHE_KEYS = {
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=39c850ef45c2",
   "./js/notation-melody-entry.js": "./js/notation-melody-entry.js?h=a61591da9853",
   "./js/notation-rhythm-entry.js": "./js/notation-rhythm-entry.js?h=ee2312582df3",
-  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=888dbb537b67",
+  "./js/notation-melody-dictation.js": "./js/notation-melody-dictation.js?h=6a7f0987fb6d",
   "./js/voice-dictation.js": "./js/voice-dictation.js?h=5d5c2bbdd183",
   "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
   "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=7434bc48c2a6",

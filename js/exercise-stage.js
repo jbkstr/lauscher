@@ -243,10 +243,11 @@ function fitExerciseLayout(reset = true) {
       const naturalH = grandStaffSvg.clientWidth * vb.height / vb.width;
       return grandStaffSvg.getBoundingClientRect().height >= naturalH * 0.9;
     };
+    const getMinStageH = () => view.classList.contains("fit-4")
+      ? EXERCISE_MIN_STAGE_PX_FIT4
+      : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
     const fits = () => {
-      const minStageH = view.classList.contains("fit-4")
-        ? EXERCISE_MIN_STAGE_PX_FIT4
-        : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
+      const minStageH = getMinStageH();
       return view.scrollHeight <= view.clientHeight + 1 &&
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
         (!stageCard || getStageCardOverflowPx(stageCard, { mascotNeutralized: Boolean(stageMascot) }) <= 2) &&
@@ -294,7 +295,18 @@ function fitExerciseLayout(reset = true) {
     };
 
     // Das Mitsing-Fenster ist ein Pillen-Fenster (.module-inline-popover) und wird oben mit ausgeblendet
-    const level = runLevels(floor);
+    // Melodiediktat: erst mit kleinstem Notenbild messen, dann bekommt es den freien Platz
+    const melodyEx = state.currentExercise?.isMelodyDictation ? state.currentExercise : null;
+    if (melodyEx) applyMelodyDictStaffHeight(melodyEx, MELODY_DICT_STAFF_MIN_PX);
+    let level = runLevels(floor);
+    if (melodyEx) {
+      level = fitMelodyDictationStaff(melodyEx, level, {
+        reset,
+        applyLevel,
+        fits,
+        getSpare: () => (stageWrap?.clientHeight || 0) - getMinStageH()
+      });
+    }
 
     if (view.scrollHeight > view.clientHeight + 1) view.classList.add("fit-overflow");
     view.dataset.fitLevel = String(level);

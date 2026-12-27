@@ -1996,6 +1996,39 @@ function buildMelodyDictationBarSvg(resolvedEvents, { ticksPerBeat, barTicks, xS
   return parts.join("");
 }
 
+// Höhe eines Notensystems samt Taktnummer und Füllbalken, Höhe zweier Systeme = 2 ×
+const MELODY_DICT_SYSTEM_H = 122;
+const MELODY_DICT_STAFF_MIN_PX = 58; // Grundhöhe beim Einpassen, darunter wird die Übung nicht verdichtet gemessen
+const MELODY_DICT_STAFF_GOOD_SCALE = 0.68; // gut 8 px zwischen zwei Notenlinien
+const MELODY_DICT_STAFF_MAX_SCALE = 1.1;
+
+/**
+ * Maße des Notenbilds für eine oder zwei Zeilen. Zwei Takte je Zeile bekommen auf dem Handy
+ * deutlich größere Noten als vier nebeneinander. Die zweite Zeile spart den Platz der Taktart.
+ */
+function getMelodyDictStaffLayout(ex, systems = 1) {
+  const showSolution = Boolean(ex.entryResult);
+  const sigCount = getNotationKeySignatureSteps(ex.melodyClef || "treble", showSolution ? ex.keySignatureId : getMelodyDictDraftKeySignatureId(ex)).length;
+  const reservedSigSlots = ex.selfKeySignature ? Math.max(3, sigCount) : sigCount;
+  const sigPitch = reservedSigSlots > 4 ? 9.5 : 10.5;
+  const sigRight = reservedSigSlots ? 50 + (reservedSigSlots - 1) * sigPitch + 9 : 46;
+  const count = ex.targetBars.length;
+  const rowCount = systems === 2 && count > 2 ? 2 : 1;
+  const perSystem = Math.ceil(count / rowCount);
+  const headers = Array.from({ length: rowCount }, (_, sys) => sigRight + (sys ? 8 : 29));
+  const width = Math.max(perSystem <= 2 ? 372 : 0, headers[0] + perSystem * (perSystem <= 2 ? 136 : 132) + 10);
+  return {
+    systems: rowCount,
+    perSystem,
+    reservedSigSlots,
+    sigPitch,
+    sigRight,
+    width,
+    height: rowCount * MELODY_DICT_SYSTEM_H,
+    rows: headers.map(headerW => ({ headerW, barW: (width - 10 - headerW) / perSystem }))
+  };
+}
+
 function buildMelodyDictationSVG(ex) {
   const showSolution = Boolean(ex.entryResult);
   const displaySigId = showSolution ? ex.keySignatureId : getMelodyDictDraftKeySignatureId(ex);
@@ -2005,13 +2038,16 @@ function buildMelodyDictationSVG(ex) {
   const clefId = ex.melodyClef || "treble";
   const sigItems = getNotationKeySignatureSteps(clefId, displaySigId);
   const startX = 6;
-  const reservedSigSlots = ex.selfKeySignature ? Math.max(3, sigItems.length) : sigItems.length;
-  const sigPitch = reservedSigSlots > 4 ? 9.5 : 10.5;
+  const layout = getMelodyDictStaffLayout(ex, ex.staffSystems);
+  const { reservedSigSlots, perSystem, width } = layout;
+  const systemOf = b => Math.floor(b / perSystem);
+  const inSystem = (sys, html) => sys ? `<g transform="translate(0 ${sys * MELODY_DICT_SYSTEM_H})">${html}</g>` : html;
+  const sigPitch = layout.sigPitch;
   const sigStartX = startX + 44;
   const sigHtml = sigItems.map((ks, i) =>
     getNotationAccidentalGlyphSVG(ks.accidental, sigStartX + i * sigPitch, notationStepToY(ks.staffStep), 0.88)
   ).join("");
-  const sigRight = reservedSigSlots ? sigStartX + (reservedSigSlots - 1) * sigPitch + 9 : startX + 40;
+  const { sigRight } = layout;
   const keySigBoxHtml = ex.selfKeySignature ? (() => {
     const boxX = sigStartX - 8;
     const boxW = Math.max(30, sigRight - boxX + 2);
@@ -2026,27 +2062,34 @@ function buildMelodyDictationSVG(ex) {
   })() : "";
   const timeX = sigRight + 11;
   const [meterTop, meterBottom] = String(ex.meterKey || "4/4").split("/");
-  const headerW = timeX + 18;
-  const barW = count <= 2 ? 185 : 132;
-  const width = headerW + count * barW + 10;
   const endX = width - 6;
 
-  const staffLines = [0, 2, 4, 6, 8].map(st => {
+  // Abschnittsweise über der Taktfläche, sonst verdeckt deren Farbe im gewählten oder geprüften Takt die Linien
+  const staffLines = (x1, x2) => [0, 2, 4, 6, 8].map(st => {
     const ly = notationStepToY(st);
-    return `<line class="notation-staff-line" x1="${startX}" y1="${ly}" x2="${endX}" y2="${ly}"/>`;
+    return `<line class="notation-staff-line" x1="${x1.toFixed(1)}" y1="${ly}" x2="${x2.toFixed(1)}" y2="${ly}"/>`;
   }).join("");
 
   const timeHtml = `<g class="melody-time-sig" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="currentColor">
     <text x="${timeX}" y="83.5">${escapeHtml(meterTop || "4")}</text>
     <text x="${timeX}" y="107.5">${escapeHtml(meterBottom || "4")}</text>
   </g>`;
+  // Jede Zeile beginnt mit Schlüssel und Vorzeichen, die Taktart steht nur in der ersten
+  const systemHeads = Array.from({ length: layout.systems }, (_, sys) => inSystem(sys, `
+    ${staffLines(startX, layout.rows[sys].headerW)}
+    ${sys ? "" : keySigBoxHtml}
+    ${getNotationClefGlyphSVG(clefId, startX + 8, 1, 1)}
+    ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}
+    ${sys ? "" : timeHtml}`)).join("");
 
   const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
   const wrongSet = new Set(ex.wrongBars || []);
   const barParts = [];
 
   for (let b = 0; b < count; b++) {
-    const bx = headerW + b * barW;
+    const sys = systemOf(b);
+    const { headerW, barW } = layout.rows[sys];
+    const bx = headerW + (b - sys * perSystem) * barW;
     const isActive = !showSolution && ex.activeBar === b;
     const isPlaying = ex.playingBar === b;
     const isWrong = !showSolution && wrongSet.has(b);
@@ -2065,14 +2108,15 @@ function buildMelodyDictationSVG(ex) {
     const ratio = Math.min(1, used / Math.max(1, ex.barTicks));
     const fillCls = used === ex.barTicks ? "is-full" : used > ex.barTicks ? "is-over" : "is-partial";
 
-    barParts.push(`<g class="${cls}" data-melody-bar="${b}">`);
-    barParts.push(`<rect class="melody-dict-bar-bg" x="${(bx + 2).toFixed(1)}" y="24" width="${(barW - 4).toFixed(1)}" height="128" rx="8"/>`);
+    const parts = [`<g class="${cls}" data-melody-bar="${b}">`];
+    parts.push(`<rect class="melody-dict-bar-bg" x="${(bx + 2).toFixed(1)}" y="28" width="${(barW - 4).toFixed(1)}" height="119" rx="8"/>`);
     const barEndX = bx + barW;
+    parts.push(staffLines(bx, (b + 1) % perSystem === 0 || b === count - 1 ? endX : barEndX));
     if (b === count - 1) {
-      barParts.push(`<line x1="${(barEndX - 5).toFixed(1)}" y1="64" x2="${(barEndX - 5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.3"/>`);
-      barParts.push(`<line x1="${(barEndX - 1.5).toFixed(1)}" y1="64" x2="${(barEndX - 1.5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="3.4"/>`);
+      parts.push(`<line x1="${(barEndX - 5).toFixed(1)}" y1="64" x2="${(barEndX - 5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.3"/>`);
+      parts.push(`<line x1="${(barEndX - 1.5).toFixed(1)}" y1="64" x2="${(barEndX - 1.5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="3.4"/>`);
     } else {
-      barParts.push(`<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`);
+      parts.push(`<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`);
     }
 
     const curLast = resolvedBars[b]?.[resolvedBars[b].length - 1];
@@ -2083,7 +2127,7 @@ function buildMelodyDictationSVG(ex) {
       && curLast.note.midi === nextFirst.note.midi && curLast.note.staffStep === nextFirst.note.staffStep
     );
     const crossBarTieIn = Boolean(resolvedBars[b]?.[0]?.tiedFromPrevBar);
-    barParts.push(buildMelodyDictationBarSvg(resolvedBars[b], {
+    parts.push(buildMelodyDictationBarSvg(resolvedBars[b], {
       ticksPerBeat: ex.ticksPerBeat,
       barTicks: ex.barTicks,
       xStart: bx + 17,
@@ -2100,22 +2144,19 @@ function buildMelodyDictationSVG(ex) {
 
     const trackX = bx + 10;
     const trackW = barW - 20;
-    barParts.push(`<rect class="rhythm-entry-fill-track" x="${trackX.toFixed(1)}" y="142" width="${trackW.toFixed(1)}" height="4" rx="2"/>`);
+    parts.push(`<rect class="rhythm-entry-fill-track" x="${trackX.toFixed(1)}" y="140.5" width="${trackW.toFixed(1)}" height="4" rx="2"/>`);
     if (ratio > 0) {
-      barParts.push(`<rect class="rhythm-entry-fill-bar ${fillCls}" x="${trackX.toFixed(1)}" y="142" width="${(trackW * ratio).toFixed(1)}" height="4" rx="2"/>`);
+      parts.push(`<rect class="rhythm-entry-fill-bar ${fillCls}" x="${trackX.toFixed(1)}" y="140.5" width="${(trackW * ratio).toFixed(1)}" height="4" rx="2"/>`);
     }
-    barParts.push(`<text class="rhythm-entry-bar-num" x="${(bx + 9).toFixed(1)}" y="39" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">${b + 1}</text>`);
-    barParts.push(buildEntryStatusMarkSVG(isWrong ? "wrong" : isCorrect ? "correct" : "", bx + 19, 39));
-    barParts.push("</g>");
+    parts.push(`<text class="rhythm-entry-bar-num" x="${(bx + 9).toFixed(1)}" y="41" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">${b + 1}</text>`);
+    parts.push(buildEntryStatusMarkSVG(isWrong ? "wrong" : isCorrect ? "correct" : "", bx + 19, 41));
+    parts.push("</g>");
+    barParts.push(inSystem(sys, parts.join("")));
   }
 
   const desc = melodyDictationDescription(ex);
-  return `<svg class="notation-staff-svg melody-staff-svg melody-dict-svg" viewBox="0 18 ${width} 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(desc)}" dir="ltr">
-    ${staffLines}
-    ${keySigBoxHtml}
-    ${getNotationClefGlyphSVG(clefId, startX + 8, 1, 1)}
-    ${sigHtml ? `<g class="notation-keysig-layer">${sigHtml}</g>` : ""}
-    ${timeHtml}
+  return `<svg class="notation-staff-svg melody-staff-svg melody-dict-svg" viewBox="0 27 ${width} ${layout.height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(desc)}" dir="ltr">
+    ${systemHeads}
     ${barParts.join("")}
   </svg>`;
 }
@@ -2216,12 +2257,57 @@ function renderMelodyDictationStage(ex) {
   renderStageStreakUI();
 }
 
+function applyMelodyDictStaffHeight(ex, px = ex.staffHeight) {
+  const svg = document.querySelector("#melodyDictPanel > svg");
+  if (svg && px) svg.style.maxHeight = `${px}px`;
+}
+
+/**
+ * Teil von fitExerciseLayout(): gibt dem Notenbild den Platz, den die Bühne übrig lässt. Vier Takte stehen in zwei
+ * Zeilen, sobald die Noten dadurch merklich größer werden. Bleiben sie zu klein, wird bis fit-3 weiter verdichtet.
+ * Innerhalb einer Aufgabe (reset = false) bleibt die Zeilenzahl, und das Notenbild wird höchstens kleiner.
+ */
+function fitMelodyDictationStaff(ex, level, { reset, applyLevel, fits, getSpare }) {
+  const svg = document.querySelector("#melodyDictPanel > svg");
+  if (!svg) return level;
+  const choices = (reset ? [1, 2] : [ex.staffSystems || 1])
+    .filter(systems => systems === 1 || ex.targetBars.length > 2)
+    .map(systems => ({ systems, layout: getMelodyDictStaffLayout(ex, systems) }));
+  let best = null;
+  for (let l = level; l <= Math.max(level, reset ? 3 : 0); l++) {
+    if (l > level) {
+      applyLevel(l);
+      if (!fits()) continue;
+    }
+    const budget = MELODY_DICT_STAFF_MIN_PX + Math.max(0, getSpare() - 2);
+    for (const { systems, layout } of choices) {
+      const scale = Math.min(MELODY_DICT_STAFF_MAX_SCALE, svg.clientWidth / layout.width, budget / layout.height);
+      if (!best || (best.scale < 0.95 && scale > best.scale * 1.1)) best = { scale, systems, level: l, height: Math.floor(scale * layout.height) };
+    }
+    if (best.scale >= MELODY_DICT_STAFF_GOOD_SCALE) break;
+  }
+  applyLevel(best.level);
+  const previous = reset ? Infinity : (ex.staffHeight || Infinity);
+  ex.staffHeight = Math.max(MELODY_DICT_STAFF_MIN_PX, Math.min(previous, best.height));
+  if (best.systems !== (ex.staffSystems || 1)) {
+    ex.staffSystems = best.systems;
+    renderMelodyDictationView({ ex });
+  } else applyMelodyDictStaffHeight(ex);
+  // Die Bühne verdichtet ihren Text sprunghaft (Container-Queries), deshalb am Ergebnis nachmessen
+  while (best.level <= 3 && ex.staffHeight > MELODY_DICT_STAFF_MIN_PX && !fits()) {
+    ex.staffHeight = Math.max(MELODY_DICT_STAFF_MIN_PX, ex.staffHeight - 6);
+    applyMelodyDictStaffHeight(ex);
+  }
+  return best.level;
+}
+
 function renderMelodyDictationView({ ex = state.currentExercise } = {}) {
   if (!ex || !ex.isMelodyDictation) return;
   const barsGrid = document.getElementById("barsGrid");
   if (barsGrid) {
     barsGrid.className = "bars-grid is-notation is-melody-dictation" + (ex.selfKeySignature ? " has-self-keysig" : "");
     barsGrid.innerHTML = `<div id="melodyDictPanel" class="notation-staff-panel melody-dict-panel${(ex.wrongBars.length || ex.keySigOk === false) ? " is-wrong" : ""}${["correct", "redundant"].includes(ex.entryResult) ? " is-correct" : ""}" dir="ltr">${buildMelodyDictationSVG(ex)}</div>`;
+    applyMelodyDictStaffHeight(ex);
     const panel = document.getElementById("melodyDictPanel");
     const svg = panel?.querySelector("svg");
     if (svg && !ex.entryResult) {
@@ -2245,7 +2331,11 @@ function renderMelodyDictationView({ ex = state.currentExercise } = {}) {
         const matrix = svg.getScreenCTM?.();
         if (!matrix) return;
         const point = new window.DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-        const step = Math.round((point.y - notationStepToY(0)) / (notationStepToY(1) - notationStepToY(0)));
+        // Neben den Takten zählt nur die Zeile, in der der aktive Takt steht
+        const sys = Math.floor(ex.activeBar / getMelodyDictStaffLayout(ex, ex.staffSystems).perSystem);
+        const y = point.y - sys * MELODY_DICT_SYSTEM_H;
+        if (y < 27 || y > 27 + MELODY_DICT_SYSTEM_H) return;
+        const step = Math.round((y - notationStepToY(0)) / (notationStepToY(1) - notationStepToY(0)));
         appendMelodyDictationNote(ex, step);
       });
     }

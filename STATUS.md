@@ -21,7 +21,7 @@
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 - **Haltebögen über den Taktstrich im Melodiediktat** (Account 1, Zweig `claude/project-thread-ajv8tp`)
-  - Fertig: Aufgaben in Stufe 5, Hinweis in der Einführung, Bogen ohne Knick am Taktstrich, Tests, Changelog, Texte DE+EN.
+  - Fertig: Aufgaben in Stufe 5, Hinweis in der Einführung, Bogen ohne Knick am Taktstrich, größeres Notenbild (auf dem Handy zwei Zeilen zu je zwei Takten), Tests, Changelog, Texte DE+EN.
   - Fehlt: zwei Texte in den 12 weiteren Sprachen, Pull Request nach Ja des Nutzers.
 
 ## Offen am Mac
@@ -36,7 +36,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern
 - [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
-- [ ] iPhone und Android: Melodiediktat Stufe 5 mit Haltebogen über den Taktstrich anhören, ganz und mit „Takt nochmal“.
+- [ ] iPhone und Android: Melodiediktat Stufe 5 mit Haltebogen über den Taktstrich anhören, ganz und mit „Takt nochmal“. Dabei Größe des Notenbilds und Tippen in der zweiten Zeile ansehen.
 
 ## Offene Punkte
 
