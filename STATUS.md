@@ -10,15 +10,17 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [PR](https://github.com/jbkstr/lauscher/pulls) |
 | 28.12.2026 | Gemini | Vier große Kern-Dateien modularisiert: `audio.js`, `js/categories.js`, `js/exam.js` und `js/profile.js` verhaltenskompatibel in 15 fokussierte Module aufgeteilt (inkl. Suite-Katalog, Regel-Dateikarte & Native-Sync). | [178](https://github.com/jbkstr/lauscher/pull/178) |
 | 28.12.2026 | Claude 1 | Release 0.67.0-beta (Build 86) mit allem seit Build 85, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.67.0-beta) |
 | 28.12.2026 | Codex | „Wechselndes Instrument“ gleicht die Lautheit nach Tonlage und Spielweise an, auch bei klingenden Antworten. Die Gitarre behält alle vorgegebenen Akkordtöne und Lagen. | [176](https://github.com/jbkstr/lauscher/pull/176) |
 | 28.12.2026 | Claude 2 | „Wechselndes Instrument“ unter Lautstärke: jede Aufgabe mit einem anderen Instrument (`js/instrument-mix.js`). Die Klangwahl bleibt nach dem Neustart erhalten (Profil-Schema 29). In allen 21 Sprachen. | [175](https://github.com/jbkstr/lauscher/pull/175) |
-| 28.12.2026 | Claude 2 | Übungsnamen: Übe-Überblick, Mixe, Hausaufgaben und Prüfungen nennen jede Übung wie ihre Übungsseite, in allen 21 Sprachen. Quelle sind `label` in `js/catalogs.js` und `mixModes` in `i18n/tables.js`, ein Test vergleicht alles. A11y-Prüfung: Fehlalarm beim Kontrast im Konto behoben. | [174](https://github.com/jbkstr/lauscher/pull/174) |
 
 ## Gerade in Arbeit
 
-- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig & komplett verifiziert (`finish.py`, `browser-check.py`, Headless-Chrome-Kaltstart- & Mobile-Bundle-Check): generischer `ensureLazyModuleLoaded`-Loader + 14 neue Lazy-Module (~938 KB unkomprimiertes JS). Wartet auf Freigabe für Native-Sync & PR.
+Zurzeit nichts.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
