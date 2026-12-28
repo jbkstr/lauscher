@@ -4546,7 +4546,9 @@ class AudioEngine {
 
     // In Kadenzen greift die Gitarre echte Gitarren-Akkorde (eigener Griff über 4–6 Saiten, angeschlagen)
     // statt der Klavier-Lage; ohne passenden Griff spielt sie die übergebenen Töne
-    const guitarVoicing = !harmonicVoices && _mode === "cadence" && timingOpts?.guitarVoicing !== false
+    // Beim Instrumentenwechsel bleiben Lage, Stimmen und Bass der Aufgabe auch im Vergleich erhalten.
+    const rotating = typeof INSTRUMENT_ROTATION_TRIMS !== "undefined" && this.stemTrims === INSTRUMENT_ROTATION_TRIMS;
+    const guitarVoicing = !rotating && !harmonicVoices && _mode === "cadence" && timingOpts?.guitarVoicing !== false
       && uniqNotes.length >= 3 && activeChordStems.includes("guitar")
       ? getGuitarChordVoicing(uniqNotes, bassNote)
       : null;

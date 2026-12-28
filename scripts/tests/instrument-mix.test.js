@@ -110,6 +110,28 @@ module.exports = (t) => {
     });
   });
 
+  t.test("Wechselnd: Gitarre behält enge und weite Lage, Quinte und Kadenzbass", { tier: "fast" }, () => {
+    const engine = getLex("new AudioEngine()");
+    engine.rawCtx = { currentTime: 0 };
+    engine.isInitialized = true;
+    const played = [];
+    engine.guitar = { triggerAttackRelease(notes) { played.push([...notes]); } };
+    const guitar = { ...PIANO, piano: 0, guitar: 0.9 };
+    engine.setMixerGains(guitar, getLex("INSTRUMENT_ROTATION_TRIMS"));
+    const c7 = ["C4", "E4", "G4", "A#4"];
+    const cases = [c7, ...["close", "open"].map(spacing =>
+      [...sb.buildChordVoicingForSpacing(60, "maj", 1, spacing, "C").notes])];
+    for (const notes of cases) {
+      engine.playStep(notes, 1.2, null, "cadence");
+      assert.deepEqual(played.pop(), notes);
+    }
+    engine.playStep(c7, 1, "E3", "cadence");
+    assert.deepEqual(played.pop(), ["E3", ...c7]);
+    engine.setMixerGains(guitar);
+    engine.playStep(c7, 1.2, null, "cadence");
+    assert.deepEqual(played.pop(), [...sb.getGuitarChordVoicing(c7)], "eigener Mix behält Gitarrengriffe");
+  });
+
   t.test("Fehlende Aufnahmen laden einzeln, bis dahin wechselt nur, was bereit ist", { tier: "fast" }, ctx => {
     withRotation(ctx, ["piano"], () => {
       const asked = [];

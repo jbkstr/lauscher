@@ -12,6 +12,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “Play comparison after mistakes” in the settings: after a wrong answer, your pick and then the target sound play automatically, and the matching button is outlined while it sounds. Any new answer or playback stops it. Off by default, never in exams, and included in backups and shared settings.
 
 **Improved**
+- Rotating Instrument preserves chord spacing, inversions and all chord tones on guitar, including comparisons after mistakes.
 - “Just listening today” and the listening breaks in the daily round now show the name of the sound twice as large, with a smaller Lauschebär above it.
 - Screenshot library 3.2 adds the band mixing overview, four solved studio exercises and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
 - Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
