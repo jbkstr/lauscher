@@ -63,20 +63,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2743–3009` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3010–4261` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6418 Zeilen)
+## `css/input-landscape-tools.css` (6427 Zeilen)
 
 - `L2–390` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L391–818` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
 - `L819–942` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
-- `L943–2148` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
-- `L2149–3607` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L3608–4009` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L4010–4163` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L4164–5030` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L5031–5635` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5636–5948` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L5949–6244` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L6245–6418` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L943–2157` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
+- `L2158–3616` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+- `L3617–4018` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L4019–4172` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L4173–5039` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L5040–5644` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5645–5957` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L5958–6253` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L6254–6427` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
 ## `css/account-categories-hubs.css` (6291 Zeilen)
 
@@ -231,7 +231,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/closing-music.js`** (176 Z.): `noteClosingMusicPlayed` (L38), `resetClosingMusicHistory` (L42), `getClosingMusicMaterial` (L47), `pickClosingMusic` (L78), `startClosingMusic` (L107), `renderClosingMusic` (L141), `stopClosingMusic` (L163)
 - **`js/listening-pause-score.js`** (177 Z.): `LISTENING_PAUSES` (L14)
 - **`js/listening-pause-performance.js`** (342 Z.): `PAUSE_FADE_SEC` (L17), `PAUSE_LAST_REST_SEC` (L18), `PAUSE_BOW_SEC` (L19), `PAUSE_STRENGTH` (L20), `PAUSE_GESTURES` (L27), `PAUSE_ECHO_DB` (L40), `PAUSE_BOWING` (L49)
-- **`js/listening-pause.js`** (450 Z.): `noteListeningPausePlayed` (L51), `pickListeningPause` (L69), `buildListeningSession` (L92), `startListeningSession` (L154), `openListeningPause` (L165), `playListeningPause` (L195), `closeListeningPause` (L302)
+- **`js/listening-pause.js`** (451 Z.): `noteListeningPausePlayed` (L51), `pickListeningPause` (L69), `buildListeningSession` (L92), `startListeningSession` (L154), `openListeningPause` (L165), `playListeningPause` (L195), `closeListeningPause` (L302)
 - **`js/welcome-music.js`** (184 Z.): `WELCOME_MUSIC_ENABLED` (L12), `WELCOME_MUSIC_STEMS` (L14), `prepareWelcomeMusic` (L161), `canPlayWelcomeMusic` (L165), `isWelcomeMusicSettled` (L170), `startWelcomeMusic` (L175), `fadeOutWelcomeMusic` (L182)
 - **`js/daily-round.js`** (1154 Z.): `pickDailyRoundPolishTarget` (L199), `pickDailyRoundRefreshTarget` (L270), `pickDailyRoundWarmupTarget` (L306), `pickDailyRoundClosingTarget` (L339), `pickDailyRoundImpulseTarget` (L365), `buildDailyRoundPlan` (L392), `applyDailyRoundBlockSettings` (L536)
 - **`js/practice-mix.js`** (1198 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L130), `saveExerciseToProfile` (L259), `applyPracticeMixStepSettings` (L370), `stopPracticeMixTicker` (L397), `startPracticeMixTicker` (L412), `startPracticeMix` (L509)

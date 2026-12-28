@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Quick tests in learning paths: “Know this already? Take a quick test” below a stage checks its open exercises with a few tasks each and marks off what you get right almost every time. Exercises you don’t pass stay open and can be retested the next day. “Mastered” is still earned only by practicing. The wording of the link varies from stage to stage.
 
 **Improved**
+- “Just listening today” and the listening breaks in the daily round now show the name of the sound twice as large, with a smaller Lauschebär above it.
 - Screenshot library 3.2 adds the band mixing overview, four solved studio exercises and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
 - Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
 
