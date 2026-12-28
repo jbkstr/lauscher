@@ -20,7 +20,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "كيف يعمل • الإيقاع",
     sv: "Guide • Rytm",
     el: "Οδηγός • Ρυθμός",
-    fi: "Näin se toimii: Rytmi"
+    fi: "Näin se toimii: Rytmi",
+    pt: "Como funciona • Ritmo",
+    ja: "仕組み • リズム"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -39,7 +41,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "كيف يعمل تدريب الإيقاع",
     sv: "Så fungerar rytmträningen",
     el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό",
-    fi: "Näin rytmiharjoitus toimii"
+    fi: "Näin rytmiharjoitus toimii",
+    pt: "Como funciona o treino de ritmo",
+    ja: "リズムの練習の仕組み"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -58,7 +62,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
     sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
     el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
-    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa."
+    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
+    pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora.",
+    ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。"
   }),
   sections: html({
     de: `
@@ -167,10 +173,10 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <h3>Øvelserne i oversigt</h3>
       <ul class="article-steps-list">
         <li><strong>Genkende taktart og metrum:</strong> Hør to takter percussion (med betonet <code>1</code>) og skeln mellem <code>4/4</code> og <code>3/4</code> (niveau 1), <code>2/4</code> og <code>6/8</code> (niveau 2) samt odde taktarter <code>5/4</code> og <code>7/8</code> (niveau 3). Nedenfor giver <strong>Fjerdedelspuls</strong> altid grundmetrumet.</li>
-        <li><strong>Rytmediktat:</strong> Efter 1 takt optælling klinger en rytme på clave. Op til niveau 4 løser du et mønster slag for slag, fra fjerdedele, ottendedele og pauser via offbeats og trioler til sekstendedele og synkoper. Fra niveau 5 hører du flere takter og vælger det rigtige nodebillede for hver af dem. Her hjælper <strong>Metronom (1–4)</strong>, <strong>Slag igen</strong> eller <strong>Takt igen</strong> og <strong>Auto-næste</strong> dig.</li>
-        <li><strong>Puls og ekko:</strong> Klap med i pulsen til alle felterne er fulde. Senere bestemmer du også taktarten eller klapper to takter efter.</li>
-        <li><strong>Klap efter gehør:</strong> Du hører optælling og mønster og klapper rytmen efter på <strong>Tryk-Pad</strong> (eller <code>mellemrumstasten</code>). <strong>Klik: På/Af</strong> og <strong>Afspil</strong> hjælper dig; på niveau 4 (<em>Blindflyvning</em>) stilner klikket under din runde.</li>
-        <li><strong>Klap fra noder:</strong> Her falder afspilningen bort. Du læser rytmen direkte fra nodesystemet og klapper den til metronomen efter 1 takt optælling (niveau 4: <em>Uden metronom</em>).</li>
+        <li><strong>Rytmediktat:</strong> Efter 1 takt indtælling klinger en rytme på clave. Op til niveau 4 løser du et mønster slag for slag, fra fjerdedele, ottendedele og pauser via offbeats og trioler til sekstendedele og synkoper. Fra niveau 5 hører du flere takter og vælger det rigtige nodebillede for hver af dem. Her hjælper <strong>Metronom (1–4)</strong>, <strong>Slag igen</strong> eller <strong>Takt igen</strong> og <strong>Auto-næste</strong> dig.</li>
+        <li><strong>Puls og ekko:</strong> Klap med i pulsen til alle felter er fulde. Senere bestemmer du også taktarten eller klapper to takter efter.</li>
+        <li><strong>Klap efter gehør:</strong> Du hører indtælling og mønster og klapper rytmen efter på <strong>Tryk-Pad</strong> (eller <code>mellemrumstasten</code>). <strong>Klik: Til/Fra</strong> og <strong>Afspil</strong> hjælper dig; på niveau 4 (<em>Blindflyvning</em>) stilner klikket under din runde.</li>
+        <li><strong>Klap fra noder:</strong> Her falder afspilningen bort. Du læser rytmen direkte fra nodesystemet og klapper den til metronomen efter 1 takt indtælling (niveau 4: <em>Uden metronom</em>).</li>
         <li><strong>Tidslinje:</strong> Efter klapen ser du for hvert slag om det var <code>præcis</code>, <code>nær</code>, <code>bommet</code> eller <code>for meget</code>.</li>
         <li><strong>Groove, accenter og mikrotiming:</strong> Niveau 1 skiller mellem <em>groovestiler</em> (march, backbeat, synkope, swing, 3 mod 2), niveau 2 finder koklokke-<em>offbeat-accenten</em> (<code>1</code>–<code>4+</code>), niveau 3 træner <em>mikrotiming (±55 ms)</em> og niveau 4 <em>professionel-timing (±28 ms)</em> (for tidlig, præcis »in the pocket« eller laid-back).</li>
       </ul>
@@ -348,6 +354,40 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Harjoitteluvinkkejä ja kategoriakoe</h4>
         <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios em resumo</h3>
+      <ul class="article-steps-list">
+        <li><strong>Fórmula de compasso &amp; métrica:</strong> ouça dois compassos de percussão (com acento no tempo <code>1</code>) e distinga <code>4/4</code> &amp; <code>3/4</code> (nível 1), <code>2/4</code> &amp; <code>6/8</code> (nível 2) e os compassos irregulares <code>5/4</code> &amp; <code>7/8</code> (nível 3). Use <strong>Pulso em semínimas</strong> quando quiser, como referência neutra.</li>
+        <li><strong>Ditado rítmico:</strong> depois de um compasso de contagem, a clave toca um ritmo. Até o nível 4, você resolve um padrão tempo por tempo: de semínimas, colcheias &amp; pausas, passando por contratempos &amp; tercinas, até semicolcheias e síncopes. A partir do nível 5, você ouve vários compassos e escolhe a notação certa de cada um. <strong>Metrônomo (1–4)</strong>, <strong>Tempo de novo</strong> ou <strong>Compasso de novo</strong> e <strong>Avançar automaticamente</strong> ajudam.</li>
+        <li><strong>Pulso e eco:</strong> bata junto com o pulso até preencher todos os quadros. Mais adiante, você também identifica o compasso ou repete dois compassos em eco.</li>
+        <li><strong>Bater o ritmo:</strong> o Lauscher conta e toca o padrão, e você o repete batendo na <strong>área</strong> (ou na <code>barra de espaço</code>). <strong>Clique: ligado/desligado</strong> e <strong>Ouvir o padrão</strong> ajudam; no nível 4 (<em>às cegas</em>), o clique some durante a sua vez.</li>
+        <li><strong>Ritmo: bater pela partitura:</strong> aqui não há exemplo sonoro. Leia o ritmo direto da pauta e bata com o metrônomo depois de 1 compasso de contagem (nível 4: <em>sem metrônomo</em>).</li>
+        <li><strong>Linha do tempo:</strong> depois de bater, você vê em cada batida se ela foi <code>exata</code>, <code>próxima</code>, <code>perdida</code> ou <code>a mais</code>.</li>
+        <li><strong>Groove, acentos &amp; microtempo:</strong> o nível 1 reconhece <em>estilos de groove</em> (marcha, backbeat, síncope, swing, 3 contra 2), o nível 2 localiza o <em>acento do cowbell no contratempo</em> (<code>1</code>–<code>4e</code>), o nível 3 treina <em>microtempo (±55 ms)</em> e o nível 4 <em>microtempo profissional (±28 ms)</em> (adiantado, no tempo ou atrasado / laid back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Dicas de prática &amp; prova de categoria</h4>
+        <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
+      </div>
+    `,
+    ja: `
+      <h3>練習の一覧</h3>
+      <ul class="article-steps-list">
+        <li><strong>拍子：</strong>打楽器の2小節（<code>1</code>拍目にアクセント）を聴いて、<code>4/4</code>と<code>3/4</code>（レベル1）、<code>2/4</code>と<code>6/8</code>（レベル2）、変拍子の<code>5/4</code>と<code>7/8</code>（レベル3）を聴き分けます。<strong>4分音符の拍</strong>で、いつでも基準の拍を確かめられます。</li>
+        <li><strong>リズム聴音：</strong>1小節のカウントのあと、クラベスでリズムが鳴ります。レベル4までは、1つのリズムを1拍ずつ解きます。4分音符、8分音符、休符から、裏拍、3連符、16分音符、シンコペーションへ進みます。レベル5からは数小節を聴き、小節ごとに合う楽譜を選びます。<strong>メトロノーム（1–4）</strong>、<strong>拍をもう一度</strong>または<strong>小節をもう一度</strong>、<strong>自動で次へ</strong>が助けになります。</li>
+        <li><strong>拍とこだま：</strong>すべての枠が埋まるまで、拍に合わせて叩きます。進むと、拍子を答えたり、2小節をまねして返したりします。</li>
+        <li><strong>リズムを叩いて返す：</strong>Lauscherがカウントして手本を鳴らし、続けて<strong>タップパッド</strong>（または<code>スペースキー</code>）で叩いて返します。<strong>クリック：オン／オフ</strong>と<strong>手本を再生</strong>が助けになります。レベル4（<em>ブラインドモード</em>）では、叩く番の間、クリックが消えます。</li>
+        <li><strong>楽譜のリズムを叩く：</strong>ここには音のお手本がありません。五線のリズムを読み、1小節のカウントのあと、メトロノームに合わせて叩きます（レベル4：<em>メトロノームなし</em>）。</li>
+        <li><strong>タイムライン：</strong>叩いたあと、拍ごとに<code>ぴったり</code>、<code>惜しい</code>、<code>抜け</code>、<code>余分</code>のどれだったかがわかります。</li>
+        <li><strong>グルーヴ、アクセント、細かなタイミング：</strong>レベル1では<em>グルーヴの種類</em>（行進、バックビート、シンコペーション、スウィング、3対2）、レベル2では<em>カウベルの裏拍アクセント</em>（<code>1</code>〜<code>4と</code>）、レベル3では<em>細かなタイミング（±55 ms）</em>、レベル4では<em>上級のタイミング（±28 ms）</em>（前ノリ、ジャスト、後ノリ）を聴き分けます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>練習のコツと分野テスト</h4>
+        <p><strong>リズムを叩いて返す</strong>は、<strong>クリックをオン</strong>にして、80〜95 BPMほどから始めましょう。<strong>自動で次へ</strong>は左下で切り替えられます。拍が安定してきたら、<strong>ブラインドモード</strong>、<strong>メトロノームなしで楽譜のリズムを叩く</strong>練習、<strong>聴くだけ</strong>、<strong>分野テスト</strong>に挑戦しましょう。</p>
       </div>
     `
   })

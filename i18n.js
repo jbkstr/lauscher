@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 17 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, cs)
+ * Standardsprache ist Deutsch ("de"); alle 19 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -146,6 +146,26 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "de",
     tagline: "Kuuntele hieman tarkemmin.",
     htmlLang: "fi",
+    available: true,
+    placeholder: false
+  },
+  pt: {
+    code: "pt",
+    nativeName: "Português (Brasil)",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "de",
+    tagline: "Ouça com um pouco mais de atenção.",
+    htmlLang: "pt-BR",
+    available: true,
+    placeholder: false
+  },
+  ja: {
+    code: "ja",
+    nativeName: "日本語",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "もう少し、耳をすませて。",
+    htmlLang: "ja",
     available: true,
     placeholder: false
   },
@@ -353,6 +373,17 @@ function applyFrenchTypography(text) {
     .replace(FRENCH_TYPO_AFTER_RE, "«\u202F");
   if (text.indexOf("<") === -1) return fixPart(text);
   return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
+}
+
+/**
+ * Japanisch: zusammengesetzte Texte wie „レベル 1 (入門)“ ohne Wortabstände und mit breiten Klammern schreiben.
+ * Lateinische Klammerinhalte wie „(C–E)“ bleiben, andere Sprachen kommen unverändert zurück.
+ */
+function joinJapaneseText(text) {
+  if (typeof text !== "string" || getAppLanguage() !== "ja") return text;
+  return text
+    .replace(/ ?\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, "（$1）")
+    .replace(/([\u3040-\u30ff\u4e00-\u9fff]) (?=\d)/g, "$1");
 }
 
 /**
@@ -608,16 +639,16 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   });
 }
 
-/** Grundton eines Akkords. Finnisch unterscheidet ihn (pohjasävel) vom Grundton einer Tonleiter (perussävel). */
+/** Grundton eines Akkords. Finnisch, Portugiesisch und Japanisch unterscheiden ihn (pohjasävel, fundamental, 根音) vom Grundton einer Tonleiter (perussävel, tônica, 主音). */
 function getChordRootLabel(enText = "Root") {
-  const fi = { fi: "Pohjasävel" };
-  return enText === "Chord Root" ? tr("Grundton", "Chord Root", fi) : tr("Grundton", "Root", fi);
+  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音" };
+  return enText === "Chord Root" ? tr("Grundton", "Chord Root", own) : tr("Grundton", "Root", own);
 }
 
 function setElementLocalizedText(el, text) {
   if (!el || typeof text !== "string") return;
   if (el.dataset?.i18nStacked === "1" || el.classList?.contains("opt-btn-stacked")) {
-    const m = text.match(/^(.*?)\s*(\([^()]+\))$/);
+    const m = text.match(/^(.*?)\s*(\([^()]+\)|（[^（）]+）)$/);
     if (m && typeof document !== "undefined" && typeof document.createElement === "function") {
       el.innerHTML = "";
       const mainSpan = document.createElement("span");
@@ -869,16 +900,23 @@ const INTERVAL_GERMAN_SYMBOLS = {
 // Finnisch schreibt pieni/suuri: p3, s3. Das große P steht wie in den anderen Sprachen für reine Intervalle.
 const INTERVAL_FINNISH_LETTERS = { k: "p", G: "s" };
 
+/** Brasilianische Kürzel: Zahl vorn, dann menor, maior oder justa (3m, 3M, 5J). TT bleibt. */
+function formatBrazilianIntervalSymbol(sym) {
+  const match = /^([mMP])(\d+)$/.exec(sym);
+  return match ? match[2] + (match[1] === "P" ? "J" : match[1]) : sym;
+}
+
 // Tschechisch schreibt alle Kürzel klein und kennzeichnet auch reine Intervalle: č5, v3, m3, zv4, zm5.
 const INTERVAL_CZECH_PREFIXES = { P: "č", M: "v", m: "m", A: "zv", d: "zm" };
 
 /**
  * Formats an interval symbol according to the user's interval notation preference
- * ('de' -> P / G / k, in Finnish P / s / p, in Czech č / v / m, 'intl' -> P / M / m).
+ * ('de' -> P / G / k, in Finnish P / s / p, in Portuguese 5J / 3M / 3m, in Czech č / v / m, 'intl' -> P / M / m).
  */
 function formatIntervalSymbol(keyOrSym) {
   const sym = String(keyOrSym || "");
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  if (useGerman && getAppLanguage() === "pt") return formatBrazilianIntervalSymbol(sym);
   if (useGerman && getAppLanguage() === "cs") {
     return sym.replace(/^([PMmAd])(?=\d+$)/, (_m, quality) => INTERVAL_CZECH_PREFIXES[quality]);
   }
@@ -908,10 +946,10 @@ function getLocalizedSolfegeStepLabel(stepKey, deFallback) {
 function getLocalizedMelodyRange(rangeKey) {
   if (MELODY_RANGE_CONFIG[rangeKey]?.longPhrase) {
     const mode = rangeKey === "long-minor" ? tr("Harmonisch Moll", "Harmonic Minor") : tr("Dur", "Major");
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", MELODY_RANGE_CONFIG[rangeKey].tonality), label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
   }
   if (rangeKey === "harmonic-minor") {
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: tr("Harmonisch Moll", "Harmonic Minor") };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", "minor"), label: tr("Harmonisch Moll", "Harmonic Minor") };
   }
   return localizeEntryByTable(MELODY_RANGE_CONFIG[rangeKey], "melodyRanges", rangeKey);
 }

@@ -1075,7 +1075,9 @@ function notifyStorageSaveFailed() {
       ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي».",
       sv: "Inställningarna kunde inte sparas – lagringen är full eller blockerad. Spara din profil via ”Säkerhetskopiera profil”.",
       el: "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων. Ο χώρος είναι γεμάτος ή κλειδωμένος. Κράτα αντίγραφο με το «Αντίγραφο προφίλ».",
-      fi: "Asetuksia ei voitu tallentaa – tallennustila on täynnä tai estetty. Tee varmuuskopio toiminnolla ”Varmuuskopioi profiili”."
+      fi: "Asetuksia ei voitu tallentaa – tallennustila on täynnä tai estetty. Tee varmuuskopio toiminnolla ”Varmuuskopioi profiili”.",
+      pt: "Não foi possível salvar os ajustes: o armazenamento está cheio ou bloqueado. Faça backup do seu perfil com “Fazer backup do perfil”.",
+      ja: "設定を保存できませんでした。保存容量がいっぱいか、保存が制限されています。「プロフィールをバックアップ」で保存してください。"
     }
   ), "error", 6500);
 }

@@ -13,7 +13,7 @@ registerArticle({
     "es": "¿Es correcta esta tablatura?",
     "it": "Questa tablatura è giusta?",
     "nl": "Klopt deze tab?",
-    "da": "Stemmer denne taben?",
+    "da": "Passer tabulaturen?",
     "no": "Stemmer denne taben?",
     "pl": "Czy ta tabulatura się zgadza?",
     "cs": "Je tahle tabulatura správně?",
@@ -23,7 +23,9 @@ registerArticle({
     "ar": "هل هذا التابلاتشر صحيح؟",
     sv: "Stämmer den här tabben?",
     el: "Είναι σωστή αυτή η ταμπλατούρα;",
-    fi: "Onko tämä tabulatuuri oikein?"
+    fi: "Onko tämä tabulatuuri oikein?",
+    pt: "Esta tablatura está certa?",
+    ja: "このタブ譜、合っている？"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -42,7 +44,9 @@ registerArticle({
     "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
     sv: "Fem steg för att kontrollera med örat om siffrorna är rätt",
     el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί",
-    fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta"
+    fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta",
+    pt: "Cinco passos para conferir de ouvido se os números estão certos",
+    ja: "数字が正しいかを耳で確かめる、5つのステップ"
   }),
   tag: text({
     "de": "Praxis",
@@ -61,7 +65,9 @@ registerArticle({
     "ar": "تطبيق",
     sv: "Praktik",
     el: "Πράξη",
-    fi: "Käytäntö"
+    fi: "Käytäntö",
+    pt: "Prática",
+    ja: "実践"
   }),
   render: articleBody(html({
     de: `
@@ -493,21 +499,21 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
-        <h2>Stemmer denne taben?</h2>
-        <p class="article-lead">Tabs på internet er ofte skrevet ned af fans efter øret. Nogle er meget nøjagtige, mens andre har fejl tal. Med fem trin finder du ud om du kan stole på en tab.</p>
+        <h2>Passer tabulaturen?</h2>
+        <p class="article-lead">Mange tabulaturer på nettet er skrevet af folk, der har lyttet sig frem til tonerne. Nogle rammer præcist, andre indeholder fejl. Her får du fem trin til selv at tjekke en tabulatur.</p>
 
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkWritten"></div>
           <h4>Vores eksempel</h4>
-          <p>Sådan står riffet i taben. Når det spilles, klinger det anderledes på ét sted. Finder du det før du læser videre?</p>
+          <p>Sådan står riffet i tabulaturen. Når det spilles, klinger det anderledes på ét sted. Finder du det før du læser videre?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som skrevet</span></button>
             <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spillet</span></button>
           </div>
         </div>
 
         <h3>1. Afklar stemning og capo</h3>
-        <p>Se først på starten af taben. Der står almindeligvis stemningen og hvilket bånd capoen sidder på. Klinger <strong>alt lige langt</strong> for lyst eller for mørkt hos dig, er tallene trolig rigtige og kun capo eller stemning mangler.</p>
+        <p>Se først på starten af tabulaturen. Der står almindeligvis stemningen og hvilket bånd capoen sidder på. Klinger <strong>alt lige langt</strong> for lyst eller for mørkt hos dig, er tallene trolig rigtige og kun capo eller stemning mangler.</p>
         <div class="article-highlight-box tab-example">
           <h4>Samme greb, med og uden capo</h4>
           <p>Med capo i 2. bånd klinger hele riffet én heltone lysere.</p>
@@ -524,10 +530,10 @@ registerArticle({
         </div>
 
         <h3>3. Lyt med på forløbet</h3>
-        <p>Nyn melodien og følg taben med fingeren. Flytter fingeren sig til en lysere streng eller et højere bånd, går melodien som regel opad. Pas på ved strengeskifte: 5. bånd på A-strengen klinger præcis ens som den åbn D-strengen.</p>
+        <p>Nyn melodien og følg tabulaturen med fingeren. Flytter fingeren sig til en lysere streng eller et højere bånd, går melodien som regel opad. Pas på ved strengeskifte: 5. bånd på A-strengen klinger præcis ens som den løse D-streng.</p>
 
         <h3>4. Klap rytmen</h3>
-        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og si tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
+        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og sig tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
         <div class="article-highlight-box tab-example">
           <h4>Samme tal, anden rytme</h4>
           <div class="k-btn-row">
@@ -537,23 +543,23 @@ registerArticle({
         </div>
 
         <h3>5. Tjek mistenkelige steder enkeltvis</h3>
-        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte er det kun snak om ét bånd fejl eller nabostrengen.</p>
+        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte drejer det sig ofte kun om ét bånd fejl eller nabostrengen.</p>
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkPlayed"></div>
           <h4>Løsningen</h4>
-          <p>Den tredje tone var fejl: I taben stod 2. bånd på A-strengen, men det er 3. bånd som spilles.</p>
+          <p>Den tredje tone var forkert. I tabulaturen står der 2. bånd på A-strengen, men du hørte en tone spillet på 3. bånd.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som skrevet</span></button>
             <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spillet</span></button>
           </div>
         </div>
 
         <h3>Dit greb kan også være anderledes</h3>
-        <p>Den samme tone findes ofte flere steder. Tager nogle et andet greb i en video end det som står i taben, kan begge alligevel ha lige. Det afgørende er hvad du hører.</p>
+        <p>Du kan ofte spille den samme tone flere steder på gribebrættet. Hvis en guitarist i en video bruger et andet greb end det, der står i tabulaturen, kan begge dele være rigtige. Lyt efter, om tonehøjden passer.</p>
 
         <div class="article-highlight-box">
           <h4>Tabs er ældre end du tror</h4>
-          <p>Allerede for over 500 år siden skrev lutspillere i tabulatur. I 1507 kom de første trykte lutbøger ud i Venezia, laget af Francesco Spinacino. I Italia stod den lyseste streng den gang almindeligvis <strong>nederst</strong>. I Frankrig brugte man <strong>bogstaver</strong> i stedet for tal: a for den løse streng, b for 1. bånd. Spanieren Luis de Milán skrev tal i 1536 og satte den lyseste streng øverst, sådan vi gør i dag.</p>
+          <p>Lutspillere brugte tabulatur for mere end 500 år siden. I 1507 udkom Francesco Spinacinos lutbøger i Venedig. I italiensk tabulatur stod den lyseste streng dengang som regel <strong>nederst</strong>. I Frankrig brugte man <strong>bogstaver</strong> i stedet for tal. Et a betød en løs streng, et b første bånd. I 1536 skrev spanieren Luis de Milán med tal og satte den lyseste streng øverst, som vi gør i dag.</p>
         </div>
 
         <div class="k-btn-row">
@@ -1268,6 +1274,148 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tabulatuuri →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Prática</span>
+        <h2>Esta tablatura está certa?</h2>
+        <p class="article-lead">As tablaturas da internet muitas vezes são escritas por fãs, de ouvido. Algumas são muito precisas; outras têm números errados. Estes cinco passos mostram se dá para confiar em uma tablatura.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Nosso exemplo</h4>
+          <p>Este é o riff como está na tablatura. Quando ele é tocado, um ponto soa diferente. Você encontra antes de continuar lendo?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Como está escrito</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Como é tocado</span></button>
+          </div>
+        </div>
+
+        <h3>1. Confira afinação e capotraste</h3>
+        <p>Olhe primeiro o alto da tablatura. É ali que costumam estar a afinação e a casa do capotraste. Se <strong>tudo soa grave ou agudo demais na mesma medida</strong>, os números provavelmente estão certos, e só falta o capotraste ou a afinação.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Mesmas posições, com e sem capotraste</h4>
+          <p>Com capotraste na casa 2, o riff inteiro soa um tom acima.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Sem capotraste</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Capotraste na casa 2</span></button>
+          </div>
+        </div>
+
+        <h3>2. Compare a primeira nota</h3>
+        <p>Toque só a primeira nota e repita cantando. Depois, ouça o começo da gravação. É a mesma nota? Só vale a pena conferir o resto quando o começo está certo.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Primeira nota</span></button>
+        </div>
+
+        <h3>3. Siga a melodia</h3>
+        <p>Murmure a melodia e acompanhe a tablatura com o dedo. Quando o dedo vai para uma corda mais aguda ou uma casa mais alta, a melodia costuma subir. Cuidado na troca de corda: a casa 5 da corda Lá soa exatamente como a corda Ré solta.</p>
+
+        <h3>4. Bata o ritmo</h3>
+        <p>Muitas tablaturas da internet não mostram o ritmo. Bata junto com a gravação e fale os números. Assim você percebe quais notas são curtas.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Mesmos números, outro ritmo</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Nosso riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Outro ritmo</span></button>
+          </div>
+        </div>
+
+        <h3>5. Confira os pontos suspeitos um por um</h3>
+        <p>Se algo soar torto, toque só essa nota e a anterior. Depois experimente uma casa acima e uma casa abaixo. Muitas vezes é só uma casa ou a corda vizinha.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>A solução</h4>
+          <p>A terceira nota estava errada: a tablatura mostra a casa 2 na corda Lá, mas toca-se a casa 3.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Como está escrito</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Como é tocado</span></button>
+          </div>
+        </div>
+
+        <h3>Sua digitação também pode ser outra</h3>
+        <p>Muitas vezes, dá para tocar a mesma nota em vários lugares. Se alguém em um vídeo usa um lugar diferente do da tablatura, os dois podem estar certos. O que conta é o que você ouve.</p>
+
+        <div class="article-highlight-box">
+          <h4>A tablatura é mais antiga do que parece</h4>
+          <p>Alaudistas já escreviam tablaturas há mais de 500 anos. Em 1507, saíram em Veneza os primeiros livros impressos para alaúde, de Francesco Spinacino. Na Itália, a corda mais aguda costumava ficar <strong>embaixo</strong>. Na França, usavam-se <strong>letras</strong> em vez de números: a para a corda solta, b para a casa 1. Em 1536, o espanhol Luis de Milán escreveu números e pôs a corda mais aguda em cima, como hoje.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tablatura →</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">実践</span>
+        <h2>このタブ譜、合っている？</h2>
+        <p class="article-lead">インターネットのタブ譜の多くは、ファンが耳で書いたものです。とても正確なものも、間違った数字があるものもあります。この5つのステップで、信用できるタブ譜かどうかがわかります。</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>ここで使う例</h4>
+          <p>タブ譜に書かれたリフです。実際の演奏では、1か所だけ違って聞こえます。読み進める前に、見つけられますか？</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">書かれたとおり</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">弾かれたとおり</span></button>
+          </div>
+        </div>
+
+        <h3>1. チューニングとカポを確かめる</h3>
+        <p>まず、タブ譜のいちばん上を見ましょう。多くの場合、そこにチューニングとカポの位置が書かれています。<strong>全体が同じだけ高い、または低い</strong>なら、数字はおそらく正しく、カポかチューニングが抜けているだけです。</p>
+        <div class="article-highlight-box tab-example">
+          <h4>同じ形、カポありとカポなし</h4>
+          <p>2フレットにカポを付けると、リフ全体が全音1つ高くなります。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">カポなし</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">2フレットにカポ</span></button>
+          </div>
+        </div>
+
+        <h3>2. 最初の音を比べる</h3>
+        <p>最初の音だけを弾いて、声に出して歌ってみましょう。次に、録音の始まりを聴きます。同じ音ですか？ 始まりが合ってから、続きを確かめましょう。</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">最初の音</span></button>
+        </div>
+
+        <h3>3. メロディを追う</h3>
+        <p>メロディをハミングしながら、タブ譜を指でなぞりましょう。指が高い弦や大きいフレットへ動くとき、メロディはふつう上がります。弦が変わるところは注意が必要です。A弦の5フレットは、開放のD弦とまったく同じ音です。</p>
+
+        <h3>4. リズムを叩く</h3>
+        <p>インターネットのタブ譜には、リズムが書かれていないことがよくあります。録音に合わせて手で叩きながら、数字を声に出しましょう。どの音が短いかがわかります。</p>
+        <div class="article-highlight-box tab-example">
+          <h4>同じ数字、違うリズム</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">ここのリフ</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">違うリズム</span></button>
+          </div>
+        </div>
+
+        <h3>5. あやしいところを1つずつ確かめる</h3>
+        <p>違って聞こえるところは、その音と、1つ前の音だけを弾きます。次に、1フレット上と1フレット下を試しましょう。1フレット違うだけか、隣の弦だった、ということがよくあります。</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>答え</h4>
+          <p>3つ目の音が間違いでした。タブ譜ではA弦の2フレットですが、実際には3フレットを弾いています。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">書かれたとおり</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">弾かれたとおり</span></button>
+          </div>
+        </div>
+
+        <h3>押さえる場所が違ってもよい</h3>
+        <p>同じ音を、いくつかの場所で弾けることがよくあります。動画の人がタブ譜と違う場所を使っていても、どちらも正しいことがあります。決め手は、聞こえる音です。</p>
+
+        <div class="article-highlight-box">
+          <h4>タブ譜は、思ったより古い</h4>
+          <p>リュート奏者は、500年以上前からタブ譜を書いていました。1507年、ヴェネツィアで、フランチェスコ・スピナチーノによる最初の印刷されたリュート曲集が出版されました。当時のイタリアでは、多くの場合、いちばん高い弦が<strong>いちばん下</strong>でした。フランスでは、数字の代わりに<strong>文字</strong>を使いました。開放弦がa、1フレットがbです。1536年には、スペインのルイス・デ・ミランが、今と同じように、数字で書き、いちばん高い弦をいちばん上に置きました。日本の箏や三味線にも、弦や場所を示す独自の楽譜（文化譜など）があります。</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">理論：タブ譜 →</button>
         </div>
       </div>
     `

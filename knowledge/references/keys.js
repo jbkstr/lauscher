@@ -482,12 +482,12 @@ registerRenderers("keys", {
       </div>
       <h4>Skala vs. toneart: hvad gør egentlig en toneart?</h4>
       <p>
-        En <strong>skala</strong> er simpelthen en række toner ordnet efter tonehøjde (f.eks. C–D–E–F–G–A–H–C). En <strong>toneart</strong> beskriver hele det <em>magnetiske tyngdekraftsystemet</em> rundt en hjemtone: den bestemmer hvilepunktet dit (<strong>tonika / grundtone</strong>), karakteren (lys <strong>dur</strong> vs. dyb <strong>mol</strong>) og hvilke toner som holdes fast hævet (♯) eller sænket (♭) gennem de <strong>faste fortegnene</strong>.
+        En <strong>skala</strong> er simpelthen en række toner ordnet efter tonehøjde (f.eks. C–D–E–F–G–A–H–C). En <strong>toneart</strong> beskriver hele det <em>magnetiske tyngdekraftsystemet</em> rundt en hjemtone: den bestemmer dit hvilepunkt (<strong>tonika / grundtone</strong>), karakteren (lys <strong>dur</strong> vs. dyb <strong>mol</strong>) og hvilke toner som holdes fast hævet (♯) eller sænket (♭) gennem de <strong>faste fortegnene</strong>.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Hvorfor findes fortegn?</strong>
-          Hver durskala kræver præcis samme trinformel: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (halvtone mellem 3–4 og 7–8). Flytter du fra C op til <code>G</code>, ligger 7. trin (<code>F</code>) for lavt – ved at hæve den til <code>Fis</code> gendanter du den ægte ledetone.
+          I alle durskalaer er afstanden mellem trinnene <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code>. Der er en halvtone mellem trin 3 og 4 og mellem trin 7 og 8. Spil på de hvide tangenter fra <code>G</code> til G. Hæv nu det syvende trin fra <code>F</code> til <code>Fis</code>. Kan du høre, hvordan den nye ledetone leder op til G?
         </div>
         <div class="physics-fact-item">
           <strong>Faste fortegn vs. tilfældige fortegn</strong>
@@ -513,14 +513,14 @@ registerRenderers("keys", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Med klokken: krysstonearter (♯)</h5>
-          <p><strong>Rækkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fis</em>.<br><strong>Rækkefølge på kryssene:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: »<em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>« – det nyeste krydset er altid 7. trin / ledetonen!).</p>
+          <p><strong>Rækkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fis</em>.<br><strong>Rækkefølge på krydserne:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: »<em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>« – det nyeste kryds er altid 7. trin / ledetonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mod klokken: b-tonearter (♭)</h5>
           <p><strong>Rækkefølge på b-tonearter:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Rækkefølge på b-ene:</strong> <code>B – Es – As – Des – Ges – Ces</code> (huskeregel: »<em>Kun En Abe Danser Gerne Cha-cha</em>«). Tommelfingerregel: den <strong>næst sidste b-en</strong> giver dig durtonika!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskellen jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenterne.</p>
+      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskel jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenter.</p>
     </article>
 
     <div class="section-heading-row">
@@ -609,9 +609,9 @@ registerRenderers("keys", {
         <span class="k-card-tag tag-sage">6. Transponerende instrumenter &amp; toneartsfarve</span>
         <span class="k-ratio-chip">Ensemblepraksis</span>
       </div>
-      <h4>Hvorfor blæseinstrumenter læser andre fortegn end pianoet</h4>
+      <h4>Hvorfor blæseinstrumenter læser andre fortegn end klaveret</h4>
       <p>
-        Mens piano, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
+        Mens klaver, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
       </p>
       <ul class="k-physics-list">
         <li><strong>B-instrumenter (trompet, klarinet, tenorsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>B</code> (en stor sekund lavere på trompet og klarinet; tenorsaxofon klinger endnu én oktav lavere, en stor none). Når bandet spiller i <code>b-dur (2♭)</code>, læser trompeten kun <code>c-dur (0 fort.)</code>!</li>
@@ -2591,6 +2591,305 @@ registerRenderers("keys", {
         <li><strong>F-vireiset soittimet (käyrätorvi, englannintorvi):</strong> Kirjoitettu <code>C</code> soi puhtaan kvintin matalampana sävelenä <code>F</code>.</li>
       </ul>
       <p class="k-tip"><strong>Sävellajien ”persoonallisuus”:</strong> Ennen nykyistä tasavireistä viritystä epätasaiset intervallit antoivat jokaiselle sävellajille oman maun (lämmin <em>Des-duuri</em>, säihkyvä <em>D-duuri</em>). Nykyään kaikki 12 sävellajia ovat laskennallisesti samanlaisia – ja silti oikeat soittimet värittävät jokaisen omalla tavallaan vapaiden kielten, puhaltimien akustiikan ja mukavien lauluäänialojen vuoksi.</p>
+    </article>
+  `;
+},
+  pt: function renderKeysReferenceHTML_PT(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_PT
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_PT.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_PT.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Conceito central</span>
+        <span class="k-ratio-chip">Tonalidade &amp; armadura de clave</span>
+      </div>
+      <h4>Escala e tonalidade: o que faz uma tonalidade?</h4>
+      <p>
+        Uma <strong>escala</strong> são só notas em ordem de altura (por exemplo, Dó–Ré–Mi–Fá–Sol–Lá–Si–Dó). Uma <strong>tonalidade</strong> descreve todo o <em>sistema de gravidade</em> em torno de uma nota de casa: ela define seu ponto de repouso (<strong>tônica</strong>), seu caráter (<strong>maior</strong>, claro, ou <strong>menor</strong>, profundo) e quais notas ficam elevadas (♯) ou abaixadas (♭) pela <strong>armadura de clave</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Por que existem armaduras de clave?</strong> Toda escala maior segue exatamente a mesma fórmula: <code>T – T – st – T – T – T – st</code> (semitons entre 3–4 e 7–8). Se você passa de Dó para <code>Sol</code>, o 7º grau (<code>Fá</code>) fica baixo demais. Elevado a <code>Fá♯</code>, ele volta a ser a verdadeira sensível.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Armadura e acidentes ocorrentes</strong> A <strong>armadura</strong> fica logo depois da clave e vale para a peça inteira. Um <strong>acidente ocorrente</strong>, dentro do compasso, vale só até a barra, para uma cor harmônica passageira.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Explore com os olhos &amp; os ouvidos:</strong> abra o círculo das quintas interativo, com acordes &amp; modulações ao vivo.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Abrir o círculo das quintas →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. A lógica do círculo das quintas</span>
+        <span class="k-ratio-chip">3:2 → 12 centros tonais</span>
+      </div>
+      <h4>Por que as 12 tonalidades cabem direitinho em um relógio</h4>
+      <p>
+        Logo depois da oitava (2:1), a <strong>quinta justa (3:2)</strong> é o laço harmônico mais estreito da música. No sentido horário, por quintas ascendentes (<code>Dó → Sol → Ré → Lá → Mi → Si → Fá♯</code>), cada tonalidade ganha um novo <strong>sustenido (♯)</strong>. No anti-horário, por quartas (<code>Dó → Fá → Si♭ → Mi♭ → Lá♭ → Ré♭ → Sol♭</code>), cada passo acrescenta um novo <strong>bemol (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Sentido horário: tonalidades com ♯</h5>
+          <p><strong>Ordem das tonalidades:</strong> <em>Sol, Ré, Lá, Mi, Si, Fá♯</em>.<br><strong>Ordem dos sustenidos:</strong> <code>Fá♯ – Dó♯ – Sol♯ – Ré♯ – Lá♯ – Mi♯</code> (“<em>Fada doce sorri, recebe laranja, milho…</em>”: o sustenido mais novo é sempre o 7º grau, a sensível!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Sentido anti-horário: tonalidades com ♭</h5>
+          <p><strong>Ordem das tonalidades:</strong> <em>Fá, Si♭, Mi♭, Lá♭, Ré♭, Sol♭</em>.<br><strong>Ordem dos bemóis:</strong> <code>Si♭ – Mi♭ – Lá♭ – Ré♭ – Sol♭ – Dó♭</code> (“<em>Siri mistura laranja, recheio, sorvete, doce…</em>”). Atalho: o <strong>penúltimo bemol</strong> é o nome da tônica maior!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em  23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre os 12 passos, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Atlas completo das 12 tonalidades</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrar por armadura">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Todas as 12</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (sem acidentes)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Sustenidos (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Bemóis (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; relativa ${k.minorName}</h4>
+          <p><strong>Armadura:</strong> ${k.accidentalList}</p>
+          <p><strong>Tríades diatônicas:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="maior">▶ Cadência em ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="menor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. As 3 formas do menor</span>
+        <span class="k-ratio-chip">Por que o menor tem 3 escalas</span>
+      </div>
+      <h4>Menor natural, harmônica &amp; melódica (exemplo em Lá menor)</h4>
+      <p>
+        O maior tem uma única forma clara, mas a música em menor usa três formas complementares, porque a menor natural não tem uma sensível a um semitom da tônica (<code>Sol → Lá</code> é um tom inteiro e puxa com suavidade, sem o encaixe de <code>Sol♯ → Lá</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Menor natural (eólio):</strong> usa exatamente a armadura da relativa maior (<code>Lá–Si–Dó–Ré–Mi–Fá–Sol–Lá</code>). Folk, natural, terrosa.</li>
+        <li><strong>Menor harmônica:</strong> eleva o 7º grau (<code>Sol → Sol♯</code>), e o acorde V vira uma <strong>dominante maior (E7)</strong> cheia de impulso. Deixa um salto exótico de 3 semitons entre <code>Fá</code> e <code>Sol♯</code>.</li>
+        <li><strong>Menor melódica:</strong> suaviza esse salto para linhas fluidas de voz e baixo, elevando também o 6º grau na subida (<code>Fá → Fá♯, Sol → Sol♯</code>). Na descida, a música clássica costuma voltar à menor natural; o jazz toca a escala elevada nos dois sentidos.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Lá menor natural</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Lá menor harmônica</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Lá menor melódica</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Relações entre tonalidades &amp; modulação</span>
+        <span class="k-ratio-chip">Mudar de tonalidade</span>
+      </div>
+      <h4>Como as tonalidades se relacionam &amp; passam suavemente de uma a outra</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Relativas menor / maior (a 3 semitons de distância)</strong> Têm exatamente as mesmas notas e a mesma armadura: <code>Dó maior ↔ Lá menor</code>, <code>Sol maior ↔ Mi menor</code>. Mudar o centro soa natural e sem esforço.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Homônimas maior / menor (mesma tônica)</strong> Mantêm a mesma tônica e trocam a cor entre maior e menor: <code>Dó maior ↔ Dó menor</code> (3 bemóis de diferença!). Trazem mudanças de clima dramáticas, como a clara “terça de Picardia”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonalidades vizinhas (no círculo)</strong> Vizinhas a um passo no sentido horário ou anti-horário (<code>Dó maior ↔ Sol</code> ou <code>Fá</code>) diferem em uma única nota. Acordes comuns, ou acordes pivô (como <code>Am</code>), fazem a ligação sem que se perceba.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mediantes cromáticas &amp; modulação direta</strong> Um passo de terça (<code>Dó → Lá♭</code> ou <code>Mi</code>) troca muitos acidentes de uma vez e cria na hora uma magia de cinema. Já subir direto um semitom ou um tom no fim de um refrão dá um impulso de energia.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Homônimas C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediantes C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Instrumentos transpositores &amp; cor das tonalidades</span>
+        <span class="k-ratio-chip">Prática de conjunto</span>
+      </div>
+      <h4>Por que os sopros leem outra armadura que o piano</h4>
+      <p>
+        Piano, cordas e flauta leem o <strong>som real (em Dó)</strong>. Muitos sopros transpõem, para que a mesma nota escrita tenha o mesmo dedilhado nos tamanhos grandes e pequenos do instrumento:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Instrumentos em Si♭ (trompete, clarinete, sax tenor):</strong> um <code>Dó</code> escrito soa como <code>Si♭</code> real (uma 2ª maior abaixo no trompete e no clarinete; o sax tenor soa mais uma oitava abaixo, uma 9ª maior). Quando a banda toca em <code>Si♭ maior (2♭)</code>, o trompete lê tranquilo em <code>Dó maior (sem acidentes)</code>!</li>
+        <li><strong>Instrumentos em Mi♭ (sax alto, sax barítono):</strong> um <code>Dó</code> escrito soa como <code>Mi♭</code> real (uma 6ª maior abaixo no sax alto; o barítono soa mais uma oitava abaixo). Quando o conjunto toca em <code>Mi♭ maior (3♭)</code>, o sax alto passeia em <code>Dó maior</code>.</li>
+        <li><strong>Instrumentos em Fá (trompa, corne inglês):</strong> um <code>Dó</code> escrito soa uma 5ª justa abaixo, como <code>Fá</code> real.</li>
+      </ul>
+      <p class="k-tip"><strong>“Personalidade” das tonalidades:</strong> antes do temperamento igual moderno, a afinação desigual dava a cada tonalidade um sabor próprio (<em>Ré♭</em> quente, <em>Ré</em> brilhante). Hoje, as 12 seguem a mesma matemática. Mesmo assim, instrumentos de verdade ainda colorem cada uma de um jeito, por causa das cordas soltas, da acústica dos sopros e das regiões confortáveis da voz.</p>
+    </article>
+  `;
+},
+  ja: function renderKeysReferenceHTML_JA(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_JA
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_JA.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_JA.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 基本の考え方</span>
+        <span class="k-ratio-chip">調性と調号</span>
+      </div>
+      <h4>音階と調：調とはいったい何？</h4>
+      <p>
+        <strong>音階</strong>は、音を高さの順に並べたものです（例：C–D–E–F–G–A–B–C）。<strong>調</strong>は、中心になる音のまわりにできる<em>引力の仕組み</em>全体を表します。落ち着く場所（<strong>主音</strong>）、種類（明るい<strong>長調</strong>か、深みのある<strong>短調</strong>か）、そして<strong>調号</strong>によってどの音に♯や♭が付くかを決めます。
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>調号はなぜあるの？</strong> 長音階は、いつもまったく同じ並びです：<code>全 – 全 – 半 – 全 – 全 – 全 – 半</code>（3と4の間、7と8の間が半音）。Cから<code>G</code>に移ると、第7音（<code>F</code>）が低すぎます。<code>F♯</code>に上げると、本来の導音に戻ります。
+        </div>
+        <div class="physics-fact-item">
+          <strong>調号と臨時記号</strong>
+          <strong>調号</strong>は音部記号のすぐ右に書かれ、曲全体に効きます。小節の中の<strong>臨時記号</strong>は、次の小節線までだけ効き、一時的に響きの色を変えます。
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>見て、聴いて確かめる：</strong>コードと転調をその場で聴ける、動く五度圏を開きましょう。</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">五度圏を開く →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 五度圏の仕組み</span>
+        <span class="k-ratio-chip">3:2 → 12の調</span>
+      </div>
+      <h4>12の調が、時計のようにきれいに並ぶわけ</h4>
+      <p>
+        オクターブ（2:1）の次に強い音の結びつきが、<strong>完全5度（3:2）</strong>です。5度ずつ時計回りに進むと（<code>C → G → D → A → E → B → F♯</code>）、調ごとに新しい<strong>♯</strong>が1つ増えます。4度ずつ反時計回りに進むと（<code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>）、1歩ごとに新しい<strong>♭</strong>が1つ増えます。
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>時計回り：♯の調</h5>
+          <p><strong>♯の調の順番：</strong><em>G、D、A、E、B、F♯</em>。<br><strong>♯の付く順番：</strong><code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code>（「<em>ファ・ド・ソ・レ・ラ・ミ・シ</em>」と覚えます。いちばん新しい♯は、いつも第7音、つまり導音です！）</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>反時計回り：♭の調</h5>
+          <p><strong>♭の調の順番：</strong><em>F、B♭、E♭、A♭、D♭、G♭</em>。<br><strong>♭の付く順番：</strong><code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code>（「<em>シ・ミ・ラ・レ・ソ・ド・ファ</em>」と覚えます）。コツ：<strong>最後から2番目の♭</strong>が、長調の主音です！</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>ピタゴラスコンマと異名同音：</strong>純正な3:2の5度を12回重ねると、7オクターブを約23.5セント超えてしまいます（<em>ピタゴラスコンマ</em>）。今の<strong>12平均律</strong>は、このわずかなずれを12の歩みに均等に分けています。そのため<code>嬰ヘ長調</code>（♯6つ）と<code>変ト長調</code>（♭6つ）は、まったく同じ鍵盤でぴったり重なります。</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. 12の調の図鑑</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filter keys by signature">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">12の調すべて</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am（調号なし）</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">♯の調</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">♭の調</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName}と平行短調${k.minorName}</h4>
+          <p><strong>調号：</strong>${k.accidentalList}</p>
+          <p><strong>音階の上の三和音：</strong><code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}のカデンツ</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 短音階の3つの種類</span>
+        <span class="k-ratio-chip">短音階が3つあるわけ</span>
+      </div>
+      <h4>自然・和声・旋律短音階（イ短調の例）</h4>
+      <p>
+        長音階の形は1つですが、短調の音楽は、互いに補い合う3つの形を使います。自然短音階には、主音へ半音で進む導音がないからです（<code>G → A</code>は全音で、<code>G♯ → A</code>ほど強く引っぱりません）。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>自然短音階（エオリア）：</strong>平行長調とまったく同じ調号を使います（<code>A–B–C–D–E–F–G–A</code>）。素朴で、自然で、落ち着いた響きです。</li>
+        <li><strong>和声短音階：</strong>第7音を上げます（<code>G → G♯</code>）。すると、Vのコードが推進力のある<strong>メジャーのドミナント（E7）</strong>になります。<code>F</code>と<code>G♯</code>の間には、異国風の、半音3つ分の跳躍（増2度）が残ります。</li>
+        <li><strong>旋律短音階：</strong>歌やベースがなめらかに進めるように、上行では第6音も上げて、その跳躍をなくします（<code>F → F♯、G → G♯</code>）。クラシックでは、下行で自然短音階に戻ることが多く、ジャズでは、上行でも下行でも上げた形を使います。</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ イ短調の自然短音階</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ イ短調の和声短音階</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ イ短調の旋律短音階</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. 調どうしの関係と転調</span>
+        <span class="k-ratio-chip">調を変える</span>
+      </div>
+      <h4>調はどう関係し、どうなめらかにつながる？</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>平行調（半音3つ分の差）</strong> まったく同じ音と調号を使います：<code>ハ長調 ↔ イ短調</code>、<code>ト長調 ↔ ホ短調</code>。中心が移るだけなので、とても自然です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>同主調（主音が同じ）</strong> 主音はそのままで、長調と短調の色だけが入れ替わります：<code>ハ長調 ↔ ハ短調</code>（♭3つ分の差！）。明るい「ピカルディの3度」のように、気分を劇的に変えます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>近親調（五度圏の隣）</strong> 時計回りか反時計回りに1つ隣の調（<code>ハ長調 ↔ ト長調</code>や<code>ヘ長調</code>）は、音が1つしか違いません。両方の調に共通の和音（<code>Am</code>など）が、気づかないうちに橋渡しをします。
+        </div>
+        <div class="physics-fact-item">
+          <strong>3度関係の転調と、終盤の半音上げ</strong> 3度離れた調への移動（<code>C → A♭</code>や<code>E</code>）は、たくさんの調号が一度に変わり、映画のような魔法が生まれます。J-POPでもおなじみの、最後のサビで半音か全音上げる転調は、一気に勢いを加えます。
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ 同主調 C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ 3度関係 C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. 移調楽器と調の色</span>
+        <span class="k-ratio-chip">合奏の実際</span>
+      </div>
+      <h4>管楽器の調号が、ピアノと違うわけ</h4>
+      <p>
+        ピアノ、弦楽器、フルートの楽譜は<strong>実音（C）</strong>で書かれます。一方、多くの管楽器は移調して書かれます。大きさの違う楽器でも、同じ指づかいで吹けるようにするためです。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B♭管（トランペット、クラリネット、テナーサックス）：</strong>楽譜の<code>C</code>が、実音の<code>B♭</code>で鳴ります（トランペットとクラリネットでは長2度下。テナーサックスはさらに1オクターブ低く、長9度下）。合奏が<code>変ロ長調（♭2つ）</code>のとき、トランペットの楽譜は、すっきりした<code>ハ長調（調号なし）</code>です！</li>
+        <li><strong>E♭管（アルトサックス、バリトンサックス）：</strong>楽譜の<code>C</code>が、実音の<code>E♭</code>で鳴ります（アルトサックスでは長6度下。バリトンサックスはさらに1オクターブ下）。合奏が<code>変ホ長調（♭3つ）</code>のとき、アルトサックスは楽々と<code>ハ長調</code>で吹いています。</li>
+        <li><strong>F管（ホルン、イングリッシュ・ホルン）：</strong>楽譜の<code>C</code>が、完全5度下の実音<code>F</code>で鳴ります。</li>
+      </ul>
+      <p class="k-tip"><strong>調の「性格」：</strong>平均律が広まる前は、音程の広さがそろっていなかったので、調ごとに独特の味わいがありました（温かい<em>変ニ長調</em>、輝かしい<em>ニ長調</em>）。今の12の調は、計算の上では同じです。それでも本物の楽器では、開放弦、管の響き、歌いやすい音域によって、調ごとに色が違います。</p>
     </article>
   `;
 }

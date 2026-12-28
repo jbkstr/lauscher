@@ -22,7 +22,9 @@ registerArticle({
     "ar": "الأنواع الموسيقية",
     sv: "Musikaliska genrer",
     el: "Μουσικά είδη",
-    fi: "Musiikin lajit"
+    fi: "Musiikin lajit",
+    pt: "Gêneros musicais",
+    ja: "音楽のジャンル"
   }),
   subtitle: text({
     "de": "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
@@ -41,7 +43,9 @@ registerArticle({
     "ar": "من السوناتا إلى القدّاس الجنائزي. من يعزف ولأيّ مناسبة؟",
     sv: "Från sonat till rekviem. Vem spelar musiken, och vid vilket tillfälle?",
     el: "Από τη σονάτα ως το ρέκβιεμ. Ποιοι παίζουν τη μουσική και για ποια περίσταση;",
-    fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?"
+    fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?",
+    pt: "Da sonata ao réquiem. Quem faz a música e em que ocasião?",
+    ja: "ソナタからレクイエムまで。誰が、どんな機会に演奏する？"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -60,7 +64,9 @@ registerArticle({
     "ar": "الاستماع والتعلّم",
     sv: "Lyssna och lära",
     el: "Ακρόαση και μάθηση",
-    fi: "Kuuntelu ja oppiminen"
+    fi: "Kuuntelu ja oppiminen",
+    pt: "Ouvir e aprender",
+    ja: "聴く・学ぶ"
   }),
   render: variants({
     de: () => renderMusicalGenresArticle({
@@ -149,22 +155,22 @@ registerArticle({
     }),
     da: () => renderMusicalGenresArticle({
       heading: "Hvad kan instrumenterne fortelle dig?",
-      lead: "En violin og et piano spiller sammen. Gør det stykke automatisk til en sonate? Besætningen giver dig et første spor. Også anledningen, teksten og opbygningen hjælper dig med at kende igen genren eller værktypen.",
+      lead: "Du hører en violin og et klaver. Er det nok til at afgøre, om stykket er en sonate? Instrumenterne giver dig et første fingerpeg. Lyt også til formen og en eventuel tekst, og overvej, hvilken anledning musikken er skrevet til.",
       exampleTitle: "Ét værk, tre spørgsmål",
       example: "Hvad er Beethovens femte? En symfoni – det er genren. Hvordan er første sats bygget op? Den følger sonatesatsformen. Hvilken epoke tilhører den? Wienerklassicismen.",
       demos: "Knapperne spiller korte eksempler skrevet for denne artikel. Anbefalingerne er hele værk du kan udforske på egen hånd.",
       listen: "Lyt gerne til",
       instruments: "Hvem spiller melodien?",
-      sonata: ["Sonate", "En sonate har ofte flere satser. Den kan være skrevet for ét instrument alene eller for to instrumenter. Her svarer pianoet violinen, og de afslutter sammen.", "Violin og piano"],
-      quartet: ["Strygekvartet", "Navnet beskriver både gruppen og et værk skrevet for den. To violiner, en bratsch og en cello spiller hver sin selvstendige stemme. Tæl indsatserne fra det dybeste til det lyseste instrument.", "Fire indsatser"],
+      sonata: ["Sonate", "En sonate har ofte flere satser. Den kan være skrevet for ét instrument alene eller for to instrumenter. Her svarer klaveret violinen, og de afslutter sammen.", "Violin og klaver"],
+      quartet: ["Strygekvartet", "Navnet beskriver både gruppen og et værk skrevet for den. To violiner, en bratsch og en cello spiller hver sin selvstændige stemme. Tæl indsatserne fra det dybeste til det lyseste instrument.", "Fire indsatser"],
       symphony: ["Symfoni", "En symfoni er et orkesterværk, som regel i flere satser. Enkelte instrumenter kan tre frem et øjeblik. Hør hvordan messingblæserne overtager melodien fra strygerne.", "Orkester"],
-      concerto: ["Solokoncert", "Et soloinstrument er orkesterets samtalepartner. Begyndelsen er den samme som i symfonieksemplet. Denne gang svarer et piano med et hurtigt løb før hele orkesteret vender tilbage. Tutti betyder alle sammen.", "Solo og tutti"],
+      concerto: ["Solokoncert", "Et soloinstrument er orkesterets samtalepartner. Begyndelsen er den samme som i symfonieksemplet. Denne gang svarer et klaver med et hurtigt løb før hele orkesteret vender tilbage. Tutti betyder alle sammen.", "Solo og tutti"],
       movement: "Hvordan bevæger musikken sig?",
       march: ["March", "Et jævnt trin driver en march fremover, ofte i 2/4- eller 4/4-takt. Tæl én, to gennem eksemplet. Den dybe bastone falder på én.", "Todelt taktart"],
       waltz: ["Vals", "En vals er en dans i tredelt taktart. Melodien bruger her de samme toner som marchen. Hvor mange lette akkorder følger nu efter hver bastone?", "Tredelt taktart"],
       suite: ["Suite", "En suite samler flere fritstående stykker. En baroksuite indeholder ofte danser som allemande, courante, sarabande og gigue. En suite kan også bestå af musik fra en ballet."],
       voices: "Hvilken historie fortæller stemmen?",
-      lied: ["Kunstsang (Lied)", "En kunstsang, på tysk kaldt Lied, sætter ofte musik til et digt for sangstemme og piano. Pianoet kan male stemningen eller kommentere teksten. Her gentager pianoet den ordløse sanglinjen.", "Stemme og piano"],
+      lied: ["Kunstsang (Lied)", "En kunstsang, på tysk kaldt Lied, sætter ofte musik til et digt for sangstemme og klaver. Klaveret kan male stemningen eller kommentere teksten. Her gentager klaveret den ordløse sanglinje.", "Stemme og klaver"],
       opera: ["Opera", "Sangere spiller roller i et drama på scenen. Recitativet følger ofte talerytmen. I en arie kan en rollefigur dvæle længere ved en følelse."],
       oratorio: ["Oratorium", "Solister, kor og orkester fortæller ofte en bibelsk historie, som regel uden scenografi. Oratorier indeholder også arier og recitativer. På én enkelt arie hører man sjældent om det er en opera eller et oratorium."],
       texts: "Hvilken tekst sættes det musik til?",
@@ -172,7 +178,7 @@ registerArticle({
       mass: ["Messe", "En messe sætter musik til liturgiske tekster som Kyrie, Gloria, Credo, Sanctus og Agnus Dei. Hør hvordan fire korstemmer bevæger sig sammen i samme rytme fra akkord til akkord.", "Fire korstemmer"],
       requiem: ["Rekviem", "Et rekviem var oprindelig en dødsmesse. Navnet kommer fra åbningsordene »Requiem aeternam«, som betyder evig hvile. Senere komponister har også skrevet mindeværk med frit valgte tekster."],
       tipTitle: "Lyt én gang til",
-      tip: "Sammenlign symfonien og solokoncerten. Hvem svarer på den samme åbningen? I et helt værk kan du lytte efter om det instrument stadig tager ledelsen. En kort solo alene er ikke nok til at kende igen en solokoncert.",
+      tip: "Sammenlign symfonien og solokoncerten. Hvem svarer på den samme åbning? I et helt værk kan du lytte efter om det instrument stadig tager ledelsen. En kort solo alene er ikke nok til at genkende en solokoncert.",
       more: "Orkestre og ensembler"
     }),
     no: () => renderMusicalGenresArticle({
@@ -538,6 +544,62 @@ registerArticle({
       tipTitle: "Kuuntele uudelleen",
       tip: "Vertaa sinfoniaa ja soolokonserttoa. Kuka vastaa samaan alkuun? Kuuntele kokonaisessa teoksessa, nouseeko tämä soitin toistuvasti johtoon. Pelkkä lyhyt soolo ei riitä konserton tunnistamiseen.",
       more: "Orkesterit ja yhtyeet"
+    }),
+    pt: () => renderMusicalGenresArticle({
+      heading: "O que os instrumentos revelam?",
+      lead: "Um violino e um piano tocam juntos. Isso faz da obra uma sonata? A formação dá a primeira pista. A ocasião, o texto e a construção também ajudam a identificar o gênero, ou seja, o tipo de obra.",
+      exampleTitle: "Uma obra, três perguntas",
+      example: "O que é a Quinta de Beethoven? Uma sinfonia: esse é o gênero. Como é construído o primeiro movimento? Em forma sonata. A que período pertence? Ao Classicismo vienense.",
+      demos: "Os botões tocam exemplos curtos escritos para este artigo. As recomendações são obras completas para você explorar à parte.",
+      listen: "Para ouvir",
+      instruments: "Quem fica com a melodia?",
+      sonata: ["Sonata", "Uma sonata costuma ter vários movimentos. Pode ser escrita para um instrumento sozinho ou para dois. Aqui o piano responde ao violino. Eles terminam juntos.", "Violino e piano"],
+      quartet: ["Quarteto de cordas", "O nome vale para o grupo e para uma obra escrita para ele. Dois violinos, uma viola e um violoncelo tocam cada um a sua parte. Conte as entradas, do instrumento mais grave ao mais agudo.", "Quatro entradas"],
+      symphony: ["Sinfonia", "Uma sinfonia é uma obra para orquestra, geralmente em vários movimentos. Instrumentos isolados podem se destacar por um momento. Ouça como os metais assumem a melodia das cordas.", "Orquestra"],
+      concerto: ["Concerto para solista", "Um instrumento solista dialoga com a orquestra. O começo é igual ao do exemplo da sinfonia. Desta vez, um piano responde com uma passagem rápida, e depois a orquestra inteira volta. Tutti significa todos juntos.", "Solo e tutti"],
+      movement: "Como a música se move?",
+      march: ["Marcha", "Um passo constante move a marcha, muitas vezes em 2/4 ou 4/4. Conte um, dois durante o exemplo. A nota grave do baixo cai no um.", "Compasso binário"],
+      waltz: ["Valsa", "A valsa é uma dança em compasso ternário. Aqui a melodia usa as mesmas alturas da marcha. Quantos acordes leves vêm agora depois de cada nota do baixo?", "Compasso ternário"],
+      suite: ["Suíte", "Uma suíte reúne várias peças independentes. A suíte barroca costuma incluir danças como allemande, courante, sarabanda e giga. Uma suíte também pode usar música de um balé."],
+      voices: "Que história a voz conta?",
+      lied: ["Canção de câmara", "A canção de câmara, ou Lied em alemão, costuma pôr em música um poema para voz e piano. O piano pode pintar a cena ou comentar o texto. Aqui ele ecoa a linha vocal, cantada sem palavras.", "Voz e piano"],
+      opera: ["Ópera", "Cantores interpretam personagens de um drama no palco. O recitativo costuma seguir o ritmo da fala. Na ária, um personagem pode se demorar em um sentimento."],
+      oratorio: ["Oratório", "Solistas, coro e orquestra muitas vezes contam uma história bíblica, em geral sem encenação. Oratórios também têm árias e recitativos. Uma única ária raramente revela se você está ouvindo uma ópera ou um oratório."],
+      texts: "Que palavras são cantadas?",
+      cantata: ["Cantata", "Uma cantata costuma reunir várias partes para vozes e instrumentos. Pode ser sacra ou profana. Bach escreveu muitas cantatas de igreja para domingos e dias festivos específicos."],
+      mass: ["Missa", "Uma missa põe em música textos litúrgicos como Kyrie, Gloria, Credo, Sanctus e Agnus Dei. Ouça como quatro vozes do coro passam de acorde em acorde no mesmo ritmo.", "Quatro vozes do coro"],
+      requiem: ["Réquiem", "O réquiem era originalmente uma missa pelos mortos. O nome vem das palavras iniciais “Requiem aeternam”, que significam descanso eterno. Mais tarde, também se escreveram obras em memória com textos de escolha livre."],
+      tipTitle: "Ouça de novo",
+      tip: "Compare a sinfonia com o concerto para solista. Quem responde ao mesmo começo? Em uma obra completa, observe se esse instrumento assume o papel principal várias vezes. Um solo breve sozinho não basta para identificar um concerto.",
+      more: "Orquestras e conjuntos"
+    }),
+    ja: () => renderMusicalGenresArticle({
+      heading: "楽器から何がわかる？",
+      lead: "ヴァイオリンとピアノがいっしょに演奏しています。それならソナタでしょうか？ 編成は最初の手がかりです。機会、歌詞、組み立ても、ジャンル（曲種）を知る助けになります。",
+      exampleTitle: "1つの作品に、3つの問い",
+      example: "ベートーヴェンの「運命」（交響曲第5番）とは何でしょう？ 交響曲、これがジャンルです。第1楽章はどう組み立てられている？ ソナタ形式です。どの時代？ ウィーン古典派です。",
+      demos: "ボタンでは、この記事のために作った短い例が流れます。おすすめは、別に聴ける完全な作品です。",
+      listen: "おすすめの作品",
+      instruments: "誰がメロディを受け持つ？",
+      sonata: ["ソナタ", "ソナタは、いくつかの楽章でできていることが多い曲です。1つの楽器だけのためのものも、2つの楽器のためのものもあります。ここでは、ピアノがヴァイオリンに答え、最後はいっしょに終わります。", "ヴァイオリンとピアノ"],
+      quartet: ["弦楽四重奏", "この名前は、編成と、そのための曲の両方を指します。2つのヴァイオリン、ヴィオラ、チェロが、それぞれ別の声部を弾きます。いちばん低い楽器から高い楽器まで、入ってくる順に数えてみましょう。", "4つの入り"],
+      symphony: ["交響曲", "交響曲はオーケストラのための曲で、多くはいくつかの楽章でできています。1つの楽器が短く主役になることもあります。金管が弦からメロディを受け取るのを聴きましょう。", "オーケストラ"],
+      concerto: ["協奏曲", "独奏楽器が、オーケストラと向き合います。始まりは交響曲の例と同じです。今度はピアノがすばやい走句で答え、オーケストラ全体が戻ります。「トゥッティ」は、全員でという意味です。", "ソロとトゥッティ"],
+      movement: "音楽はどう動く？",
+      march: ["行進曲", "行進曲は、一定の歩く拍で進みます。多くは2/4か4/4拍子です。例の間、「1、2」と数えましょう。低い音は1拍目に来ます。", "2拍子"],
+      waltz: ["ワルツ", "ワルツは3拍子の踊りです。ここのメロディは、行進曲と同じ高さの音を使っています。低い音のあとに、軽い和音はいくつ続きますか？", "3拍子"],
+      suite: ["組曲", "組曲は、いくつかの曲を1つにまとめたものです。バロックの組曲には、アルマンド、クーラント、サラバンド、ジーグなどの舞曲がよく入っています。バレエの音楽から組曲を作ることもあります。"],
+      voices: "声はどんな物語を語る？",
+      lied: ["芸術歌曲（リート）", "芸術歌曲（ドイツ語でリート）は、多くの場合、詩を声とピアノのために作曲したものです。ピアノは情景を描いたり、言葉に答えたりします。ここでは、歌詞のない歌の線を、ピアノがこだまします。", "声とピアノ"],
+      opera: ["オペラ", "歌手が舞台で役を演じます。レチタティーヴォは、話す言葉のリズムに近い歌い方です。アリアでは、1つの感情をじっくり味わえます。"],
+      oratorio: ["オラトリオ", "独唱、合唱、オーケストラが、多くは聖書の物語を、ふつう舞台装置や演技なしで語ります。オラトリオにもアリアとレチタティーヴォがあります。アリア1曲だけでは、オペラかオラトリオかは、なかなかわかりません。"],
+      texts: "どんな言葉に作曲されている？",
+      cantata: ["カンタータ", "カンタータは、声と楽器のためのいくつかの部分を組み合わせた曲です。宗教的なものも、世俗的なものもあります。バッハは、決まった日曜日や祝日のために、多くの教会カンタータを書きました。"],
+      mass: ["ミサ曲", "ミサ曲は、キリエ、グロリア、クレド、サンクトゥス、アニュス・デイなど、典礼の言葉に作曲したものです。4つの合唱の声部が、同じリズムで和音から和音へ進むのを聴きましょう。", "合唱の4つの声部"],
+      requiem: ["レクイエム", "レクイエムは、もともと死者のためのミサ曲です。最初の言葉「Requiem aeternam」（永遠の安息を）から、この名前が付きました。のちの作曲家は、自由に選んだ言葉で追悼の作品も書きました。"],
+      tipTitle: "もう一度聴いてみる",
+      tip: "交響曲と協奏曲の例を比べましょう。同じ始まりに、答えるのは誰ですか？ 完全な作品では、その楽器が何度も主役になるかに注目します。短いソロが1回あるだけでは、協奏曲とは言えません。",
+      more: "オーケストラとアンサンブル"
     })
   })
 });

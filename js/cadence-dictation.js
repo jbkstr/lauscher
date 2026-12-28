@@ -257,7 +257,7 @@ function getCadenceDictationOptionSignature(degKey, labelMode = null, { includeI
     ? labelMode === "functions"
     : (typeof isHarmonyFunctionLabelsActive === "function" && isHarmonyFunctionLabelsActive());
   const roman = HARMONIC_DATA.degrees[degKey]?.roman || String(degKey);
-  const symbol = useFunctions ? (DEGREE_FUNCTION_SYMBOLS[degKey] || roman) : roman;
+  const symbol = useFunctions ? (localizeFunctionSymbol(DEGREE_FUNCTION_SYMBOLS[degKey]) || roman) : roman;
   return includeInversion ? `${symbol}|inv${meta.inv}` : symbol;
 }
 

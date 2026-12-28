@@ -1013,6 +1013,25 @@
   transform: scaleX(-1);
 }
 
+/* JAPANISCH: Fließtext läuft wie im Buchsatz durch, nur nie mit ー oder kleinen Kana am Zeilenanfang. Überschriften und
+   Knöpfe umbrechen nach Satzteilen (Chrome, sonst normal), damit Katakana-Wörter ganz bleiben. */
+:root[data-lang="ja"] {
+  line-break: strict;
+}
+
+[data-lang="ja"] :is(h1, h2, h3, h4, h5, button, [role="button"], [class*="title"], [class*="label"], [class*="heading"], [class*="chip"], .stage-main, .stage-desc, .hero-quote-text, #headerMainTitle) {
+  word-break: auto-phrase;
+}
+
+[data-lang="ja"] :is(p, li, dd) {
+  word-break: normal;
+}
+
+/* Dichte Kanji brauchen in langen Wissenstexten mehr Zeilenabstand als lateinische Buchstaben */
+[data-lang="ja"] :is(#knowledgeDetailContent, #categoryHelpContent) :is(p, li, dd) {
+  line-height: 1.75;
+}
+
 /* Musikalische Inseln bleiben strikt links-nach-rechts */
 [dir="rtl"] .piano-keyboard,
 [dir="rtl"] .solfege-keyboard-wrap,

@@ -20,7 +20,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -39,7 +41,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "كيف يعمل تمرين «التابلاتشر بالسمع»",
     sv: "Så fungerar ”Tabb på gehör”",
     el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»",
-    fi: "Näin ”Tabulatuuri korvakuulolta” toimii"
+    fi: "Näin ”Tabulatuuri korvakuulolta” toimii",
+    pt: "Como funciona “Tablatura de ouvido”",
+    ja: "「耳で選ぶタブ譜」の仕組み"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -48,7 +52,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "es": "Oyes una frase corta y compruebas qué tablatura coincide con ella. Así también notas si un número está mal en una tablatura de internet.",
     "it": "Senti una breve frase e controlli quale tablatura le corrisponde. Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
     "nl": "Je hoort een korte frase en kijkt welke tab daarbij past. Zo merk je ook bij tabs van internet meteen of een cijfer niet klopt.",
-    "da": "Du hører en kort frase og tjekker hvilken tab som passer. Sådan mærker du også om et tal i en tab fra internet ikke stemmer.",
+    "da": "Lyt til en kort frase, og vælg den tabulatur, der passer til det, du hører. På samme måde kan du finde fejl i tabs på nettet.",
     "no": "Du hører en kort frase og sjekker hvilken tab som passer. Slik merker du også om et tall i en tab fra internett ikke stemmer.",
     "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
     "cs": "Slyšíš krátkou frázi a zjišťuješ, která tabulatura k ní sedí. I u tabulatur z internetu tak poznáš, že některé číslo nesouhlasí.",
@@ -58,7 +62,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "ar": "تسمع جملة قصيرة وتتحقق أي تابلاتشر يطابقها. هكذا تلاحظ الرقم الخاطئ حتى في تابلاتشر من الإنترنت.",
     sv: "Du hör en kort fras och kontrollerar vilken tabb som passar. Så märker du också när en siffra i en tabb från nätet inte stämmer.",
     el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος.",
-    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku."
+    fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku.",
+    pt: "Você ouve uma frase curta e verifica qual tablatura combina com ela. É assim também que se percebe quando um número em uma tablatura da internet está errado.",
+    ja: "短いフレーズを聴き、合うタブ譜を確かめます。インターネットのタブ譜の数字が間違っていることにも、気づけるようになります。"
   }),
   sections: html({
     de: `
@@ -226,9 +232,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     da: `
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lytte:</strong> Tryk på <strong>Afspil</strong>. Alle tre tabene starter på samme sted. <strong>Starttone</strong> spiller kun den første tone, <strong>Frase</strong> spiller alt én gang til.</li>
-        <li><strong>2. Sammenligne:</strong> Find stederne der tabene skiller sig fra hinanden, og lyt ekstra nøje præcis der.</li>
-        <li><strong>3. Svare:</strong> Tryk på taben som passer. Bagefter klinger frasen én gang til, og markeringen følger med. Ét tryk går straks videre.</li>
+        <li><strong>1. Lyt:</strong> Tryk på <strong>Afspil</strong>. Alle tre tabulaturer begynder med samme tone. Med <strong>Starttone</strong> hører du kun den første tone. Med <strong>Frase</strong> hører du hele frasen igen.</li>
+        <li><strong>2. Sammenlign:</strong> Find de steder, hvor tabulaturerne er forskellige. Lyt ekstra godt efter netop dér.</li>
+        <li><strong>3. Svar:</strong> Tryk på den tabulatur, der passer. Nu hører du frasen igen, mens markeringen følger tonerne. Tryk igen for at gå videre.</li>
         <li><strong>4. Fejl:</strong> Tallet som afviger bliver rammet ind. Med <strong>Dit valg</strong> og <strong>Facit</strong> hører du begge i sammenligning. Den samme frase kommer tilbage senere.</li>
       </ul>
 
@@ -236,8 +242,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <ul class="article-steps-list">
         <li><strong>Niveau 1, op eller ned:</strong> Tre eller fire toner. Det afgørende er hvor melodien stiger og hvor den falder.</li>
         <li><strong>Niveau 2, på båndet præcis:</strong> Fem toner. Ét tal ligger ét til to bånd fejl, eller to toner er byttet om.</li>
-        <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille optælingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
-        <li><strong>Niveau 4, finde fejlen:</strong> Nu findes det kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som i taben</strong> med <strong>Spillet</strong>.</li>
+        <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille indtællingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
+        <li><strong>Niveau 4, finde fejlen:</strong> Nu er der kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som skrevet</strong> med <strong>Spillet</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -518,6 +524,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Matalien sävelten kuuleminen</h4>
         <p>Tässä kuulokkeet ovat parhaat. Puhelimen kaiuttimet toistavat basson matalat sävelet vain hiljaa.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Ouça:</strong> toque em <strong>Ouvir</strong>. As três tablaturas começam no mesmo lugar. <strong>Primeira nota</strong> toca só a primeira nota, e <strong>Frase</strong> repete tudo.</li>
+        <li><strong>2. Compare:</strong> encontre os pontos em que as tablaturas diferem e preste atenção bem ali.</li>
+        <li><strong>3. Responda:</strong> toque na tablatura certa. A frase soa mais uma vez, com um marcador acompanhando. Um toque avança direto.</li>
+        <li><strong>4. Erros:</strong> o número diferente ganha uma moldura. Com <strong>Sua escolha</strong> e <strong>Solução</strong>, você compara os dois. A mesma frase volta mais tarde.</li>
+      </ul>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, para cima ou para baixo:</strong> três ou quatro notas. O que conta é onde a melodia sobe e onde desce.</li>
+        <li><strong>Nível 2, exatamente a casa certa:</strong> cinco notas. Um número está uma ou duas casas fora, ou duas notas estão trocadas.</li>
+        <li><strong>Nível 3, riffs com ritmo:</strong> um compasso depois de quatro cliques suaves. Hastes e barras de ligação mostram quais notas são curtas.</li>
+        <li><strong>Nível 4, encontrar o erro:</strong> agora há uma única tablatura, e um número dela está errado. Encontre a nota que soa diferente. A primeira está sempre certa. Depois de um erro, compare <strong>Como está escrito</strong> com <strong>Como é tocado</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Rápido demais?</h4>
+        <p>Reduza o andamento. Murmurar junto ajuda: quando você canta uma nota, fica mais fácil perceber se a próxima é mais aguda ou mais grave.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Ouvir as notas graves</h4>
+        <p>O ideal aqui são fones. O alto-falante do celular toca notas graves do baixo muito baixinho.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 聴く：</strong><strong>再生</strong>をタップします。3つのタブ譜は、どれも同じ場所から始まります。<strong>最初の音</strong>は最初の音だけを、<strong>フレーズ</strong>は全体をもう一度鳴らします。</li>
+        <li><strong>2. 比べる：</strong>タブ譜の違っているところを見つけ、そこに耳をすませましょう。</li>
+        <li><strong>3. 答える：</strong>合うタブ譜をタップします。フレーズがもう一度流れ、印がいっしょに動きます。タップすると、すぐ次へ進みます。</li>
+        <li><strong>4. 間違えたとき：</strong>違っている数字に枠が付きます。<strong>自分の答え</strong>と<strong>正解</strong>で、両方を聴き比べられます。同じフレーズが、あとでもう一度出てきます。</li>
+      </ul>
+
+      <h3>4つのレベル</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1、上がる・下がる：</strong>3〜4音。メロディがどこで上がり、どこで下がるかが決め手です。</li>
+        <li><strong>レベル2、正確なフレット：</strong>5音。1つの数字が1〜2フレットずれているか、2つの音が入れ替わっています。</li>
+        <li><strong>レベル3、リズムつきのリフ：</strong>静かなクリック4回のあとに1小節。符尾と連桁が、短い音を示します。</li>
+        <li><strong>レベル4、間違いを見つける：</strong>タブ譜は1つだけで、その中の数字が1つ間違っています。違って聞こえる音を見つけましょう。最初の音はいつも合っています。間違えたら、<strong>書かれたとおり</strong>と<strong>弾かれたとおり</strong>を聴き比べてください。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>速すぎるときは</h4>
+        <p>テンポを下げましょう。ハミングも役に立ちます。音を歌ってみると、次の音が高いか低いかがわかりやすくなります。</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>低い音を聴く</h4>
+        <p>ここではヘッドホンがおすすめです。スマートフォンのスピーカーでは、低いベース音がほとんど聞こえません。</p>
       </div>
     `
   })

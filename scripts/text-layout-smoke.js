@@ -176,6 +176,8 @@
   const PUNCT_START_RE = /^(?:[?!:;»…›)\]}]|%(?!\d))/u;
   // Im Dänischen öffnen » und › ein Zitat. Am Zeilenanfang stören hier « und ‹.
   const PUNCT_START_DA_RE = /^(?:[?!:;«…‹)\]}]|%(?!\d))/u;
+  const CJK_RE = /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/;
+  const KATAKANA_RE = /[\u30a1-\u30fa\u30fc]/;
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
@@ -1240,6 +1242,9 @@
         if (contRect) tokens.push({ text: m[0].slice(breakAt), node: n, start: m.index + breakAt, line: lineIndexOf(lines, contRect), cont: true });
         const before = m[0][breakAt - 1];
         if (OK_BREAK_AFTER.has(before) || URLISH_RE.test(m[0])) continue;
+        // Japanisch bricht zwischen fast allen Zeichen um. Störend sind nur zerteilte Katakana-Wörter in Knöpfen und Überschriften.
+        const after = m[0][breakAt];
+        if ((CJK_RE.test(before) || CJK_RE.test(after)) && !(emphasized && KATAKANA_RE.test(before) && KATAKANA_RE.test(after))) continue;
         const shown = `${m[0].slice(0, breakAt)}|${m[0].slice(breakAt)}`;
         if (ctx.style(n.parentElement).hyphens === "auto") {
           if (emphasized) add("hyphen-control", "warn", owner, sample, shown);

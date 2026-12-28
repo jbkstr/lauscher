@@ -383,24 +383,24 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>Hvorfor det føles så svært at synge og spille samtidig i starten</h4>
       <p>
-        I det øjeblikket du spiller og synger samtidig, deler to helt forskellige systemer præcis den samme puls: <strong>hænderne</strong> dine (muskelhukommelse, akkordgrep, anslag) og <strong>stemmen</strong> din (pust, tonehøjde, tekst). Arbejdsminnet kan simpelthen ikke styre to <em>helt nye</em> mønstre samtidig.
+        Når du spiller og synger samtidig, skal du holde en fælles puls. Dine <strong>hænder</strong> skal finde akkordgrebene og spille rytmen. Din <strong>stemme</strong> skal ramme tonerne og forme ordene. Det kan være svært at lære to <em>helt nye</em> mønstre på én gang. Øv dem først hver for sig.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Sæt mindst én hånd på autopilot</strong>
-          Hver gang stemme og hænder kolliderer, styrer hjernen begge aktivt endnu. Løsning: øv akkompagnementet (eller sanglinjen) til det går af sig selv, som at gå i en trappe.
+          Øv akkompagnementet for sig, til du kan spille det uden at tænke over hver bevægelse. Så kan du bedre lytte til din sangstemme, mens du spiller.
         </div>
         <div class="physics-fact-item">
           <strong>Lås rytmen først, derefter tonehøjden</strong>
-          De fleste stop er rytmiske, ikke sure toner! Så snart en stavelse falder mellem to slag eller tangentanslag, stanser hænderne – med mindre begge rytmer først er samkørt.
+          Sig teksten i rytme, mens du spiller. Læg mærke til, hvor en stavelse falder mellem to slag. Kan du holde pulsen i hænderne, mens du siger den?
         </div>
         <div class="physics-fact-item">
-          <strong>Nyn først på »La« eller »Du«</strong>
-          At huske sangtekst tager enorm hjernekapacitet. Ved at nynne melodien på én neutral stavelse først frigør du opmærksomhed til ren tonehøjde og groove.
+          <strong>Syng først på »la« eller »du«</strong>
+          Syng hele melodien på én stavelse. Så kan du koncentrere dig om tonehøjde og rytme. Syng derefter den samme frase med tekst.
         </div>
         <div class="physics-fact-item">
           <strong>Én fælles indre puls</strong>
-          Lad foden eller en metronom holde en rolig puls – stemmen jager ikke hånden, og hånden venter ikke på stemmen; <em>begge</em> hægter sig på slaget.
+          Markér pulsen med foden, eller brug en metronom. Lad <em>både</em> stemmen og hænderne følge den samme puls.
         </div>
       </div>
     </article>
@@ -408,27 +408,27 @@ registerRenderers("singAndPlay", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-sage">2. Effektiv øvning i 5 trin</span>
-        <span class="k-ratio-chip">Fremgangsmåte</span>
+        <span class="k-ratio-chip">Fremgangsmåde</span>
       </div>
       <h4>En metode i fem trin til alle sange</h4>
       <p>
-        I stedet for altid at starte fra takt 1 og snuble over den samme overgang hver gang, deler du koordineringen kort op i fem målrettede trin:
+        Hvis du går i stå det samme sted hver gang, så begynd lige før den svære overgang. Prøv disse fem trin.
       </p>
       <ul class="article-steps-list">
         <li>
-          <strong>1. Snakketesten (automatiser hænderne):</strong> Spil kun groovet eller akkordmønsteret i loop i 1–2 minutter, til du kan tælle højt til 20 eller småsnakke rolig samtidig. Hakker hånden mens du snakker, giv instrumentet 5 minutter alene først.
+          <strong>1. Spil og tæl højt.</strong> Gentag det samme akkordmønster i et minut eller to. Kan du tælle til 20, mens du spiller? Hvis pulsen bliver ujævn, så øv akkompagnementet alene lidt endnu.
         </li>
         <li>
-          <strong>2. Snak teksten i rytmen:</strong> Slå an akkorderne mens du <strong>siger teksten stramt i takt</strong> på én behagelig taletone. Når sangmelodien er borte, kender du straks hvilke stavelser som falder på slaget og hvilke som ligger imellem.
+          <strong>2. Sig teksten i rytme.</strong> Spil akkorderne, mens du <strong>siger teksten uden melodi</strong>. Hvilke stavelser falder på slagene, og hvilke falder imellem?
         </li>
         <li>
-          <strong>3. Marker fysiske ankerpunkter:</strong> Find nøjagtige mødepunkter: <em>»Bastommelfingeren rammer på ordet ‘nat’«</em> eller <em>»‘fri’ falder præcis på opslaget mellem 2 og 3.«</em> Hjernen koordinerer uanstrengt rundt konkrete anker!
+          <strong>3. Find de steder, hvor stemme og hænder mødes.</strong> Sig højt, hvad du gør. Det kan f.eks. være <em>»Jeg spiller bastonen på ordet ‘nat’«</em> eller <em>»Jeg synger ‘fri’ på ‘og’ mellem 2 og 3«</em>.
         </li>
         <li>
-          <strong>4. Ribb ned akkorderne &amp; loop 1–2 takter:</strong> Begynd bogstaveligt talt med <strong>ét akkordslag på slag 1</strong> og syng frit over. Når det sidder støt, tilføj slag 3 og hent så tilbage hele slag- eller klimpremønsteret – altid i stramme looper på 1–2 takter!
+          <strong>4. Gør akkompagnementet enklere, og gentag en eller to takter.</strong> Spil kun <strong>én akkord på første slag</strong>, mens du synger. Spil også på tredje slag, når det går sikkert. Prøv til sidst med hele rytmen. Bliv ved de samme takter, til du kan synge og spille på én gang.
         </li>
         <li>
-          <strong>5. Langsomt film (60 %) &amp; »spøgelsessang«:</strong> Halver næsten tempoet. Ved drejningerne indsatser former du melodien lydløst med munden én runde mens du spiller, nynner den lavt i næste runde og synger derefter ud for fuldt.
+          <strong>5. Sæt tempoet ned.</strong> Prøv med 60 % af det normale tempo. Spil først, mens du former ordene lydløst med munden. Nyn melodien næste gang. Syng så med tekst.
         </li>
       </ul>
     </article>
@@ -444,22 +444,22 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Øvelse 1 – Snakke- &amp; tælletjek:</strong> Spil en blød fireakkordsprogression (<code>I – V – vi – IV</code>) med jævnt guitar- eller pianomønster mens du læser højt et afsnit eller tæller baglæns fra 20 til 1. Regel: groovet får ikke vakle en millimeter.
+          <strong>Øvelse 1 – Hold pulsen, mens du taler.</strong> Spil en akkordfølge (<code>I – V – vi – IV</code>) med et jævnt rytmemønster på guitar eller klaver. Tæl samtidig baglæns fra 20 til 1. Hør efter, om tempoet ændrer sig.
         </li>
         <li>
-          <strong>Øvelse 2 – Slag-1-anker:</strong> Spil hver akkord én gang på slag 1 (som holdt helnode) og syng hele verset over den åbn klangen. Sådan træner du frasering, åndedrætskontrol og bløde akkordskifter uden hastværk.
+          <strong>Øvelse 2 – Spil på første slag.</strong> Vælg en sang i 4/4 med én akkord i hver takt. Spil akkorden på første slag, og lad den klinge hele takten. Syng verset, og lyt efter, hvordan melodien bevæger sig over de lange akkorder.
         </li>
         <li>
-          <strong>Øvelse 3 – Bordun-intonation:</strong> Hold en åben grundtone + kvint som bordun (<code>C3 + G3</code>) på instrumentet mens du synger melodier eller intervaller over. Træner renhed uden forstyrelse fra akkordskifter.
+          <strong>Øvelse 3 – Syng over en bordun.</strong> Hold grundtonen og kvinten (<code>C3 + G3</code>), mens du synger en melodi. Lyt til hver tone i forhold til de to faste toner.
         </li>
         <li>
-          <strong>Øvelse 4 – Foregribelse &amp; »4-og«-fælden:</strong> Pop- og soulvokal kommer ofte ind et halvt slag <em>tidligere</em> (på <code>4-og</code>) mens guitar eller piano skifter stramt på slag 1. Klap jævne fjerdedele og syng fraser som starter præcis på »og«.
+          <strong>Øvelse 4 – Begynd mellem slagene.</strong> Lad stemmen begynde et halvt slag <em>før</em> akkordskiftet. Tæl »1 og 2 og 3 og 4 og«. Syng på <code>4-og</code>, og skift først akkord på næste 1-slag.
         </li>
         <li>
-          <strong>Øvelse 5 – Bevægelig bas vs. holdt sangtone:</strong> Loop en enkel baslinje (f.eks. <code>C – F – G – C</code>) mens stemmen holder én stabilt tone (<code>G</code>, kort en none over F) – eller snu det: hold én fast akkord og syng skalaer blødt op og ned.
+          <strong>Øvelse 5 – Hold tonen, mens bassen bevæger sig.</strong> Gentag en enkel baslinje (<code>C – F – G – C</code>), mens du synger et langt <code>G</code>. Hør, hvordan samklangen ændrer sig. Prøv så det omvendte. Hold en akkord, og syng en skala op og ned.
         </li>
         <li>
-          <strong>Øvelse 6 – 20-sekunders mobiltjek:</strong> Tag op én kort loop på mobilen og lyt lige tilbage. At lytte uden at spille selv afslører straks tabte slag eller jagende tempo.
+          <strong>Øvelse 6 – Optag 20 sekunder.</strong> Optag en kort passage på mobilen. Lyt til optagelsen, og klap pulsen. Er der steder, hvor du springer et slag over eller sætter tempoet op?
         </li>
       </ul>
       <div class="k-btn-row">
@@ -473,28 +473,28 @@ registerRenderers("singAndPlay", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-lilac">4. Instrumenttips &amp; almindelige fejl</span>
-        <span class="k-ratio-chip">Guitar, piano &amp; stemme</span>
+        <span class="k-ratio-chip">Guitar, klaver &amp; stemme</span>
       </div>
-      <h4>Instrumentspecifikke tip som sparer dig for uger med frustration</h4>
+      <h4>Sådan øver du med guitar, klaver og stemme</h4>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>Guitar: hold pendelen i gang</strong>
-          Slaghånden fungerer som en uafbrudt metronompendel (<em>Ned – Op – Ned – Op</em>). Stop aldrig underarmen, heller ikke ved pauser eller synkoperede sangoptakter – kun spring over strengene i luften.
+          <strong>Guitar – hold hånden i bevægelse</strong>
+          Lad hånden følge pulsen (<em>ned – op – ned – op</em>). Når guitaren har pause, kan du fortsætte bevægelsen uden at ramme strengene.
         </div>
         <div class="physics-fact-item">
-          <strong>Piano: byg én rytme ad gangen</strong>
-          Start rent med <em>grundtoner i venstre hånd på slag 1 + sang</em>. Læg så til rolige treklange i højre hånd på 1 og 3. Travle ottendedelskomp eller modmelodier kommer helt til slut.
+          <strong>Klaver: byg én rytme ad gangen</strong>
+          Syng, mens du spiller <em>grundtonen i venstre hånd på første slag</em>. Tilføj derefter treklange i højre hånd på slag 1 og 3. Vent med ottendedelsrytmer og modmelodier, til du kan holde pulsen.
         </div>
         <div class="physics-fact-item">
-          <strong>Transponér til et behagelig beliggenhed</strong>
-          At presse sig op til ubehagelig høje sangtoner ødelægger håndkoordineringen umiddelbart. Ikke nøl med at sette på en <strong>capo</strong> eller transponere ±2 halvtoner så stemmen bærer afslappet.
+          <strong>Vælg en toneart, der passer til din stemme</strong>
+          Prøv sangens højeste og dybeste toner. Kan du synge begge dele uden at spænde? Prøv ellers at flytte sangen en eller to halvtoner op eller ned. På guitar kan du bruge en <strong>capo</strong> til at hæve tonearten med de samme greb.
         </div>
         <div class="physics-fact-item">
-          <strong>Planlæg pusten som noder</strong>
-          Man snubler ofte præcis mellem sætninger i stedet for midt i en takt! Sæt bevidst af ét fjerdedelsslag til at trække vejret før omkvædet begynder, mens instrumentet går rolig videre.
+          <strong>Planlæg, hvor du vil trække vejret</strong>
+          Markér en vejrtrækningspause i teksten, f.eks. lige før omkvædet. Øv overgangen langsomt, og lad hænderne holde pulsen, mens du trækker vejret.
         </div>
       </div>
-      <p class="k-tip"><strong>Lauscher-bonustips:</strong> Prøv i øvelserne <strong>Solfège</strong> og <strong>Melodier</strong> i Lauscher at synge måltonen højt <em>før</em> du trykker på tangenten – sådan kobler du øre, stemme og hænder til én direkte refleks.</p>
+      <p class="k-tip"><strong>Prøv i Lauscher:</strong> I <strong>Solfège</strong> og <strong>Melodier</strong> kan du synge den tone, du forventer at høre, <em>før</em> du trykker på tangenten. Sammenlign det, du sang, med det, du hører.</p>
     </article>
   `;
 },
@@ -2046,6 +2046,238 @@ registerRenderers("singAndPlay", {
         </div>
       </div>
       <p class="k-tip"><strong>Lauscherin lisävinkki:</strong> Kokeile harjoituksissa <strong>Solmisaatio</strong> ja <strong>Melodiat</strong> laulaa haettu sävel ääneen <em>ennen</em> kuin napautat kosketinta – näin korva, ääni ja kädet kytkeytyvät yhdeksi refleksiksi.</p>
+    </article>
+  `;
+},
+  pt: function renderSingAndPlayReferenceHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Por que a coordenação atrapalha</span>
+        <span class="k-ratio-chip">Piloto automático &amp; foco</span>
+      </div>
+      <h4>Por que cantar e tocar ao mesmo tempo parece tão difícil no começo</h4>
+      <p>
+        Assim que você toca e canta ao mesmo tempo, dois sistemas bem diferentes dividem o mesmo pulso: as <strong>mãos</strong> (memória motora, formas de acordes, batida) e a <strong>voz</strong> (respiração, altura, letra). A memória de trabalho simplesmente não consegue comandar dois padrões <em>totalmente novos</em> de uma vez.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Ponha pelo menos uma mão no piloto automático</strong> Se a voz e as mãos se atrapalham, o cérebro ainda está dirigindo as duas. A solução: treine o acompanhamento (ou a linha vocal) até ele andar sozinho, como quem sobe uma escada.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Primeiro o ritmo, depois a altura</strong> A maioria dos tropeços é rítmica, e não nota errada! Quando uma sílaba cai entre duas batidas ou teclas, as mãos travam, a não ser que os dois ritmos já estejam bem claros.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Primeiro cante em “lá” ou “du”</strong> Lembrar a letra consome muita atenção. Cantarolar a melodia em uma única sílaba neutra deixa a cabeça livre para a altura certa e o groove.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Um só pulso interno</strong> Deixe o pé ou o metrônomo mandar. A voz não corre atrás da mão, e a mão não espera a voz: <em>as duas</em> seguem o pulso.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Praticar bem em 5 passos</span>
+        <span class="k-ratio-chip">Método passo a passo</span>
+      </div>
+      <h4>A rotina de 5 passos que funciona em qualquer música</h4>
+      <p>
+        Em vez de recomeçar do compasso 1 e tropeçar toda vez na mesma ponte, divida a coordenação por alguns minutos em cinco passos focados:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. O teste da conversa (automatizar as mãos):</strong> repita só o groove ou o padrão de acordes por 1 a 2 minutos, até conseguir contar em voz alta até 20 ou conversar por cima sem problema. Se as mãos vacilam enquanto você fala, dê ao instrumento mais 5 minutos sozinho.
+        </li>
+        <li>
+          <strong>2. Fale a letra no ritmo:</strong> toque os acordes e <strong>fale a letra rigorosamente no tempo</strong>, em um tom confortável. Sem a melodia, você percebe na hora quais sílabas caem no tempo e quais caem entre as batidas.
+        </li>
+        <li>
+          <strong>3. Marque pontos de encontro:</strong> anote exatamente onde mão e voz se encontram: <em>“O polegar no baixo cai na palavra ‘noite’”</em> ou <em>“‘sol’ cai na batida para cima, bem entre 2 e 3”</em>. O cérebro coordena com facilidade em torno de âncoras concretas!
+        </li>
+        <li>
+          <strong>4. Simplifique os acordes &amp; repita 1–2 compassos:</strong> comece com literalmente <strong>um acorde no tempo 1</strong> e cante livremente por cima. Quando estiver firme, acrescente o tempo 3 e depois volte à batida ou ao dedilhado completo, sempre em trechos curtos de 1 a 2 compassos!
+        </li>
+        <li>
+          <strong>5. Câmera lenta (60%) &amp; “canto fantasma”:</strong> reduza o andamento quase à metade. Em entradas difíceis, primeiro só mexa os lábios ou pense a melodia enquanto toca; depois murmure baixinho; e então cante com voz plena.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Exercícios diários de independência</span>
+        <span class="k-ratio-chip">Experimente agora</span>
+      </div>
+      <h4>6 exercícios certeiros de coordenação &amp; independência</h4>
+      <p>
+        Bastam 5 a 8 minutos com um ou dois destes exercícios antes do repertório para ganhar independência muito mais rápido do que com repetição à força:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Exercício 1 – Falar &amp; contar:</strong> toque uma progressão tranquila de quatro acordes (<code>I – V – vi – IV</code>) com batida ou groove de piano constante, enquanto lê um parágrafo em voz alta ou conta de 20 até 1. Regra: o groove não pode balançar nem um milímetro.
+        </li>
+        <li>
+          <strong>Exercício 2 – Âncora no tempo 1:</strong> toque cada acorde uma única vez no tempo 1 (semibreve sustentada) e cante a estrofe inteira enquanto ele soa. Treina o fraseado, o controle da respiração e trocas de acorde suaves, sem pressa.
+        </li>
+        <li>
+          <strong>Exercício 3 – Afinar com o bordão:</strong> sustente uma quinta vazia (<code>C3 + G3</code>) no instrumento e cante melodias ou intervalos por cima. Treina a independência da afinação, sem distrair a mão esquerda.
+        </li>
+        <li>
+          <strong>Exercício 4 – Antecipações &amp; a armadilha do “4 e”:</strong> no pop e no soul, a voz entra muitas vezes meio tempo <em>antes</em> (no <code>4 e</code>), enquanto o violão ou o piano troca o acorde só no tempo 1. Marque semínimas constantes e cante frases que começam bem no “e”.
+        </li>
+        <li>
+          <strong>Exercício 5 – Baixo em movimento, voz parada:</strong> toque uma linha de baixo simples (por exemplo, <code>Dó – Fá – Sol – Dó</code>) enquanto a voz sustenta uma única nota (<code>Sol</code>, que sobre Fá vira por um momento a 9ª). Ou inverta: segure um acorde e cante escalas para cima e para baixo.
+        </li>
+        <li>
+          <strong>Exercício 6 – O teste de 20 segundos no celular:</strong> grave um trecho curto e ouça logo em seguida. De fora, você percebe na hora tempos perdidos ou pressa que não notou ao tocar.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Exercício 1: Groove para falar por cima</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Exercício 3: Bordão + melodia</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Exercício 4: Pulso e antecipação</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Exercício 5: Baixo em movimento, nota sustentada</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Dicas por instrumento &amp; armadilhas comuns</span>
+        <span class="k-ratio-chip">Violão, piano &amp; voz</span>
+      </div>
+      <h4>Conselhos que poupam semanas de frustração</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Violão: mantenha o pêndulo em movimento</strong> O antebraço que bate as cordas é um pêndulo de metrônomo que nunca para (<em>baixo – cima – baixo – cima</em>). Mesmo nas pausas ou em entradas sincopadas da voz, não pare o braço: só passe no ar, sem tocar as cordas.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: um ritmo de cada vez</strong> Comece só com <em>fundamentais da mão esquerda no tempo 1 + canto</em>. Depois acrescente tríades calmas na mão direita, no 1 e no 3. Acompanhamento em colcheias ou contracantos entram só no final.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Transponha para uma região confortável</strong> Forçar notas agudas desconfortáveis destrói na hora a coordenação das mãos. Não hesite em usar um <strong>capotraste</strong> ou transpor ±2 semitons, para a voz soar sem esforço.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Planeje a respiração como se fosse nota</strong> Muitos tropeços acontecem entre duas frases, e não no meio do compasso! Reserve de propósito um tempo de semínima para respirar antes do refrão, enquanto o instrumento segue firme por baixo.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Dica extra do Lauscher:</strong> nos exercícios <strong>Solfejo</strong> e <strong>Melodias</strong>, tente cantar a nota em voz alta <em>antes</em> de tocar na tecla. Assim ouvido, voz e mãos viram um único reflexo.</p>
+    </article>
+  `;
+},
+  ja: function renderSingAndPlayReferenceHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. なぜうまくそろわないのか</span>
+        <span class="k-ratio-chip">自動化と集中</span>
+      </div>
+      <h4>弾きながら歌うのが、はじめは難しいわけ</h4>
+      <p>
+        弾きながら歌うと、2つのまったく別の仕組みが、同じ拍を分け合います。<strong>手</strong>（動きの記憶、コードの形、ストローク）と、<strong>声</strong>（息、音の高さ、歌詞）です。作業記憶は、2つの<em>新しい</em>動きを同時に細かく管理できません。
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>少なくとも片方の手は自動で</strong> 声と手がぶつかるのは、脳がまだ両方を意識して動かしているからです。伴奏（または歌）を、階段を上るように自然にできるまで練習しましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>音の高さより先にリズムを</strong> つまずきの多くは、音の間違いではなくリズムです！ 歌詞の音がストロークや打鍵の間に来ると、手が止まってしまいます。先に両方のリズムを整理しておきましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>まずは「ラ」や「ルー」で</strong> 歌詞を覚えると、脳の力をたくさん使います。はじめはメロディを1つの音（ことば）で歌うと、音の高さとグルーヴに集中できます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>共通の拍を1つ</strong> 足で軽く刻む拍か、メトロノームを基準にしましょう。声が手を追うのでも、手が声を待つのでもなく、<em>両方</em>が拍に合わせます。
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 5つのステップで効果的に練習する</span>
+        <span class="k-ratio-chip">1歩ずつ進む方法</span>
+      </div>
+      <h4>どんな曲にも使える、確かな5つのステップ</h4>
+      <p>
+        毎回1小節目からやり直して、同じところでつまずく代わりに、5つのステップに分けて練習しましょう。
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. 会話テスト（手を自動に）：</strong>伴奏の形だけを1〜2分繰り返し、声に出して20まで数えたり、おしゃべりしたりできるようにします。話すと手が乱れるなら、楽器だけであと5分練習しましょう。
+        </li>
+        <li>
+          <strong>2. 歌詞をリズムで話す：</strong>コードを弾きながら、<strong>歌詞をリズムどおりに</strong>、楽な高さで話します。メロディがないので、どの音が拍に乗り、どの音が拍の間に来るかがすぐにわかります。
+        </li>
+        <li>
+          <strong>3. 目印を決める：</strong>合わせる場所を具体的に決めます。<em>「『夜』のところで親指の低音」</em>、<em>「『空』は2と3の間のアップストローク」</em>のように。脳は、具体的な目印があると、ずっと楽に動きを合わせられます！
+        </li>
+        <li>
+          <strong>4. 伴奏を減らし、1〜2小節を繰り返す：</strong>はじめは<strong>1拍目にコードを1回だけ</strong>弾いて、その上で自由に歌います。安定したら3拍目を加え、最後にストロークやアルペジオを全部戻します。いつも1〜2小節の短い繰り返しで！
+        </li>
+        <li>
+          <strong>5. スローモーション（60%）と「無音で歌う」：</strong>テンポを半分近くまで落とします。難しい入りでは、まず弾きながら頭の中で歌い、次に小さくハミング、最後に普通の声で歌います。
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. 手と声を独立させる毎日の練習</span>
+        <span class="k-ratio-chip">今すぐ試せる</span>
+      </div>
+      <h4>手と声を独立させる、6つの練習</h4>
+      <p>
+        レパートリーの前に、1つか2つを5〜8分やるだけで、ただ繰り返すよりずっと早く身につきます。
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>練習1 – 話す、数える：</strong>なめらかな4つのコード（<code>I – V – vi – IV</code>）を安定して弾きながら、文章を声に出して読むか、20から1まで逆に数えます。グルーヴは、少しも揺らさないこと。
+        </li>
+        <li>
+          <strong>練習2 – 1拍目だけ弾く：</strong>どのコードも1拍目に1回だけ弾いて（全音符）、その響きの上で1番を通して歌います。フレーズ、息づかい、落ち着いたコードチェンジの練習になります。
+        </li>
+        <li>
+          <strong>練習3 – 持続音の上で歌う：</strong>根音と5度（<code>C3 + G3</code>）を楽器で伸ばし、その上でメロディや音程を歌います。手の動きに気を取られずに、音の高さの独立を鍛えます。
+        </li>
+        <li>
+          <strong>練習4 – 先取りと「4と」の落とし穴：</strong>ポップスやソウルの歌は、半拍<em>早く</em>（<code>「4と」</code>で）入ることがよくあります。ギターやピアノのコードは1拍目で変わります。4分音符を刻みながら、ちょうど「と」で始まるフレーズを歌いましょう。
+        </li>
+        <li>
+          <strong>練習5 – 動く低音と、伸ばす声：</strong>簡単なベースの動き（例：<code>C – F – G – C</code>）を弾きながら、声は1つの音（<code>G</code>。Fの上では一瞬9度になります）を伸ばします。逆に、コードを伸ばしながら音階を上下に歌うのもよい練習です。
+        </li>
+        <li>
+          <strong>練習6 – 20秒の録音チェック：</strong>短い繰り返しをスマートフォンで録音し、すぐに聴きます。外から聴くと、抜けた拍や走ったところがすぐに見つかります。
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 練習1：話すためのグルーヴ</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ 練習3：持続音＋メロディ</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ 練習4：拍と先取り</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ 練習5：動く低音、伸ばす音</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 楽器のコツと、よくある落とし穴</span>
+        <span class="k-ratio-chip">ギター、ピアノ、声</span>
+      </div>
+      <h4>何週間もの苦労を減らす、楽器ごとのコツ</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>ギター：振り子を止めない</strong> ストロークの腕は、止まらないメトロノームの振り子です（<em>ダウン – アップ – ダウン – アップ</em>）。休符でも、歌がずれて入るところでも、腕は動かし続け、弦に触れずに空振りします。
+        </div>
+        <div class="physics-fact-item">
+          <strong>ピアノ：リズムを1つずつ重ねる</strong> はじめは<em>左手の根音を1拍目に＋歌</em>だけ。次に、右手の落ち着いた三和音を1拍目と3拍目に加えます。細かい8分音符や対旋律は、いちばん最後です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>楽に歌える高さに移調する</strong> 高すぎる音で力むと、手の動きもすぐに乱れます。遠慮なく<strong>カポ</strong>を使うか、±2半音ほど移調して、声が楽に出る高さにしましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>息つぎも音符のように決めておく</strong> つまずきは、小節の途中よりも、行と行の間でよく起こります！ サビの前に、4分音符1つ分の息つぎをわざと入れましょう。楽器はその間も落ち着いて弾き続けます。
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscherのコツ：</strong><strong>階名</strong>や<strong>メロディ</strong>の練習で、鍵盤をタップする<em>前に</em>、問題の音を声に出して歌ってみましょう。耳、声、手が1つにつながります。</p>
     </article>
   `;
 }

@@ -145,7 +145,7 @@ function getPianoInversionLabel(invIdx) {
       fr: "État fondamental", es: "Posición fundamental", it: "Stato fondamentale", nl: "Grondligging", da: "Grundstilling", no: "Grunnstilling",
       pl: "Postać zasadnicza",
       cs: "Základní tvar", tr: "Kök pozisyonu", uk: "Основний вид",
-      ur: "بنیادی پوزیشن", ar: "الوضع الأساسي", sv: "Grundläge", el: "Ευθεία κατάσταση", fi: "Perusmuoto"
+      ur: "بنیادی پوزیشن", ar: "الوضع الأساسي", sv: "Grundläge", el: "Ευθεία κατάσταση", fi: "Perusmuoto", pt: "Estado fundamental", ja: "基本形"
     });
   }
   if (invIdx === 1) {
@@ -153,7 +153,7 @@ function getPianoInversionLabel(invIdx) {
       fr: "1er renversement", es: "1.ª inversión", it: "1° rivolto", nl: "1e omkering", da: "1. omvending", no: "1. omvending",
       pl: "1. przewrót",
       cs: "1. obrat", tr: "1. Çevrim", uk: "1-ше обернення",
-      ur: "پہلی الٹ پوزیشن", ar: "الانقلاب الأول", sv: "1:a omvändningen", el: "1η αναστροφή", fi: "1. käännös"
+      ur: "پہلی الٹ پوزیشن", ar: "الانقلاب الأول", sv: "1:a omvändningen", el: "1η αναστροφή", fi: "1. käännös", pt: "1ª inversão", ja: "第1転回形"
     });
   }
   if (invIdx === 2) {
@@ -161,14 +161,14 @@ function getPianoInversionLabel(invIdx) {
       fr: "2e renversement", es: "2.ª inversión", it: "2° rivolto", nl: "2e omkering", da: "2. omvending", no: "2. omvending",
       pl: "2. przewrót",
       cs: "2. obrat", tr: "2. Çevrim", uk: "2-ге обернення",
-      ur: "دوسری الٹ پوزیشن", ar: "الانقلاب الثاني", sv: "2:a omvändningen", el: "2η αναστροφή", fi: "2. käännös"
+      ur: "دوسری الٹ پوزیشن", ar: "الانقلاب الثاني", sv: "2:a omvändningen", el: "2η αναστροφή", fi: "2. käännös", pt: "2ª inversão", ja: "第2転回形"
     });
   }
   return tr("3. Umkehrung", "3rd Inversion", {
     fr: "3e renversement", es: "3.ª inversión", it: "3° rivolto", nl: "3e omkering", da: "3. omvending", no: "3. omvending",
     pl: "3. przewrót",
     cs: "3. obrat", tr: "3. Çevrim", uk: "3-тє обернення",
-    ur: "تیسری الٹ پوزیشن", ar: "الانقلاب الثالث", sv: "3:e omvändningen", el: "3η αναστροφή", fi: "3. käännös"
+    ur: "تیسری الٹ پوزیشن", ar: "الانقلاب الثالث", sv: "3:e omvändningen", el: "3η αναστροφή", fi: "3. käännös", pt: "3ª inversão", ja: "第3転回形"
   });
 }
 
@@ -271,7 +271,9 @@ function computePianoScaleNotes(rootPc, scaleId, rootLetter = null) {
   const fullSteps = [...scale.intervals, 12];
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   // Schwedisch und Norwegisch: Halb- und Ganzton beginnen beide mit H (halvton/halvtone, helton/heltone), deshalb stehen dort Zahlen
-  const [halfToken, wholeToken] = ["da", "sv", "no", "fi", "cs"].includes(lang) ? ["½", "1"] : ["H", lang === "de" ? "G" : "W"];
+  const [halfToken, wholeToken] = lang === "ja" ? ["半", "全"] : ["da", "sv", "no", "fi", "cs"].includes(lang) ? ["½", "1"]
+    : lang === "pt" ? ["st", "T"] // semitom, tom
+      : ["H", lang === "de" ? "G" : "W"];
   for (let i = 0; i < fullSteps.length - 1; i++) {
     const diff = fullSteps[i + 1] - fullSteps[i];
     if (diff === 1) stepTokens.push(halfToken);
@@ -473,7 +475,7 @@ function renderPianoGuideKeyboard(keyMeta, letters = FREEPLAY_ROOT_LETTERS) {
       fr: "Clavier de Do3 à Mi5", es: "Teclado de Do3 a Mi5", it: "Tastiera da Do3 a Mi5", nl: "Klavier C3 tot E5", da: "Klaviatur C3 til E5", no: "Klaviatur C3 til E5",
       pl: "Klawiatura od C3 do E5",
       cs: "Klaviatura C3 až E5", tr: "C3 – E5 Piyano Klavyesi", uk: "Клавіатура від C3 до E5",
-      ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5", sv: "Klaviatur C3 till E5", el: "Πλήκτρα πιάνου C3 έως E5", fi: "Koskettimisto C3–E5"
+      ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5", sv: "Klaviatur C3 till E5", el: "Πλήκτρα πιάνου C3 έως E5", fi: "Koskettimisto C3–E5", pt: "Teclado de C3 a E5", ja: "ピアノの鍵盤 C3〜E5"
     }))}">
       ${whites.join("")}
       ${blacks.join("")}

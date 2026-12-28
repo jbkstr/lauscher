@@ -386,9 +386,9 @@ registerRenderers("rhythm", {
         <span class="k-card-tag tag-peach">1. Puls &amp; taktarter</span>
         <span class="k-ratio-chip">Metrum</span>
       </div>
-      <h4>Hvad som holder ethvert musikstykke sammen i takt</h4>
+      <h4>Hvad der holder ethvert musikstykke sammen i takt</h4>
       <p>
-        Næsten all musik trækker vejret på en jævn hjerterytme: <strong>pulsen (eller slaget)</strong>. Hvor hurtigt pulsen går, måles i <strong>BPM</strong> (<em>Beats per Minute</em>, slag per minut). En <strong>taktart</strong> samler slagene i faste, gentoge takter – tydeligst mærkbart på det betonede <strong>første slaget</strong>.
+        Næsten all musik trækker vejret på en jævn hjerterytme: <strong>pulsen (eller slaget)</strong>. Hvor hurtigt pulsen går, måles i <strong>BPM</strong> (<em>Beats per Minute</em>, slag per minut). En <strong>taktart</strong> samler slagene i faste, gentagne takter – tydeligst mærkbart på det betonede <strong>første slaget</strong>.
       </p>
 
       <div class="physics-fact-grid">
@@ -449,7 +449,7 @@ registerRenderers("rhythm", {
       </div>
       <h4>Hør hver underdeling over den samme stabile puls</h4>
       <p>
-        I midten går den faste fjerdedelspulsen. Tryk på et hvilket som helst mønster yderst for at bytte sømløst på næste slag – eller slå på <strong>Auto-tur</strong> med klokken.
+        I midten går den faste fjerdedelspuls. Tryk på et hvilket som helst mønster yderst for at bytte sømløst på næste slag – eller slå på <strong>Auto-tur</strong> med klokken.
       </p>
       <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
     </article>
@@ -472,7 +472,7 @@ registerRenderers("rhythm", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Synkope &amp; swing / shuffle</h5>
-          <p>En <strong>synkope</strong> flytter trykket til de ubetonede »og«-slagene. I <strong>swing</strong> ruller ottendedelerne ujævnt (omtrent i et spændstig 2:1-triolforhold i stedet for lige 1:1).</p>
+          <p>En <strong>synkope</strong> kan opstå, når du betoner et svagt slag eller binder en tone hen over et stærkere slag. I <strong>swing</strong> er den første af to ottendedele typisk længere end den anden. Forholdet varierer med tempo og spillestil.</p>
           <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Synkoperet groove</button>
           <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingfølelse</button>
         </div>
@@ -2107,6 +2107,254 @@ registerRenderers("rhythm", {
       </div>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Kuuntele polyrytmi ”3 vastaan 2”</button>
+      </div>
+    </article>
+  `;
+},
+  pt: function renderRhythmReferenceHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Pulso &amp; fórmula de compasso</span>
+        <span class="k-ratio-chip">Métrica</span>
+      </div>
+      <h4>O que mantém qualquer peça unida no tempo</h4>
+      <p>
+        Quase toda música respira com uma batida regular chamada <strong>pulso</strong>. A velocidade do pulso (o andamento) é medida em <strong>BPM</strong> (<em>batidas por minuto</em>). A <strong>fórmula de compasso</strong> reúne esses tempos em compassos que se repetem, e você sente isso melhor no <strong>tempo forte (tempo 1)</strong>, o mais acentuado.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Compasso 4/4 (quaternário simples)</strong>
+          <span>Quatro tempos de semínima por compasso (<strong>1</strong>–2–3–4). A base de quase todo pop, rock, hip-hop e funk.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Compasso 3/4 (ternário, valsa)</strong>
+          <span>Três tempos de semínima por compasso (<strong>1</strong>–2–3). Rodopia em círculos (<em>Danúbio Azul</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Compasso 6/8 (binário composto)</strong>
+          <span>Seis colcheias em dois grupos de três que rolam (<strong>1</strong>-2-3-<strong>4</strong>-5-6): a sensação típica de baladas amplas (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Compasso 5/4 (assimétrico)</strong>
+          <span>Agrupamento desigual de 3 + 2 (ou 2 + 3), famoso pelo clássico de jazz <em>Take Five</em>, de Dave Brubeck, e pelo tema de <em>Missão: Impossível</em>.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 quaternário</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 valsa</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 rolando</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 assimétrico (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Figuras &amp; subdivisões</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Como um único tempo se divide</h4>
+      <p>
+        Enquanto o bumbo ancora o pulso constante, os músicos dividem cada tempo em ondas menores (<strong>subdivisão</strong>). Um <strong>ponto</strong> logo depois da nota aumenta sua duração em metade e cria os saltos típicos de “longa-curta”.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Semibreves &amp; mínimas:</strong> sons longos de 4 ou 2 tempos.</li>
+        <li><strong>Semínimas:</strong> exatamente em cada pulso (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Colcheias:</strong> duas notas iguais por tempo (<em>1 e – 2 e</em>).</li>
+        <li><strong>Tercinas:</strong> três notas iguais encaixadas em um tempo (<em>ter-ci-na – ter-ci-na</em>).</li>
+        <li><strong>Semicolcheias:</strong> quatro notas nítidas por tempo (<em>1-e-e-a</em>), o motor dos grooves de funk e dos chimbais de trap.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Semínimas (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Colcheias (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Tercinas (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Semicolcheias (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. A roda do ritmo</span>
+        <span class="k-ratio-chip">9 padrões · 1 tempo</span>
+      </div>
+      <h4>Ouça cada subdivisão sobre o mesmo pulso constante</h4>
+      <p>
+        No centro está o pulso constante de semínimas. Toque em um padrão externo, e a troca acontece sem emendas no próximo tempo. Ou ligue o <strong>Tour automático</strong>, no sentido horário.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove, backbeat &amp; swing</span>
+        <span class="k-ratio-chip">Tempo ou contratempo</span>
+      </div>
+      <h4>Por que o mesmo 4/4 pode soar tão diferente</h4>
+      <p>
+        Se um ritmo marcha duro ou faz a cabeça balançar na hora, depende de onde caem os acentos:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Marcha ou backbeat (2 &amp; 4)</h5>
+          <p>Acentos nos tempos <strong>1 &amp; 3</strong> soam como marcha de banda. Passe o estalo da caixa para <strong>2 &amp; 4</strong> (o <em>backbeat</em>), e nascem o pop, o rock e o soul modernos!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marcha (1 &amp; 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Síncope &amp; swing / shuffle</h5>
+          <p>A <strong>síncope</strong> desloca o acento para partes fracas (o “e”). No <strong>swing</strong>, as colcheias rolam desiguais (cerca de 2:1, com sensação de tercina, em vez do 1:1 reto).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Groove sincopado</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Sensação de swing</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Polirritmia &amp; músicas-âncora</span>
+        <span class="k-ratio-chip">3 contra 2</span>
+      </div>
+      <h4>Dois relógios ao mesmo tempo + músicas famosas para lembrar</h4>
+      <p>
+        A <strong>polirritmia</strong> sobrepõe duas grades de pulso diferentes ao mesmo tempo. A mais famosa é <strong>3 contra 2</strong>: o bloco de madeira divide o compasso em 3, enquanto o bumbo marca 2 golpes iguais no mesmo espaço. Lembra de Física &amp; som? Essa mesma proporção <code>3:2</code>, em alturas, é uma 5ª justa!
+      </p>
+      <div class="k-meta-box">
+        <strong>Ligue compassos a músicas inesquecíveis:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>Compasso 4/4:</strong> “We Will Rock You” (Queen) • “Billie Jean” (Michael Jackson)</li>
+          <li><strong>Compasso 3/4:</strong> “Piano Man” (Billy Joel) • valsa vienense clássica</li>
+          <li><strong>Compasso 6/8:</strong> “Nothing Else Matters” (Metallica) • “We Are the Champions” (Queen)</li>
+          <li><strong>Compasso 5/4:</strong> “Take Five” (Dave Brubeck) • “Missão: Impossível”</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Ouvir a polirritmia “3 contra 2”</button>
+      </div>
+    </article>
+  `;
+},
+  ja: function renderRhythmReferenceHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 拍と拍子</span>
+        <span class="k-ratio-chip">拍子</span>
+      </div>
+      <h4>どんな曲も時間でまとめているもの</h4>
+      <p>
+        ほとんどすべての音楽は、<strong>拍（ビート）</strong>という一定の鼓動とともに息づいています。拍の速さは<strong>BPM</strong>（<em>beats per minute</em>＝1分間の拍の数）で表します。<strong>拍子</strong>は、拍を繰り返す小節にまとめます。いちばんはっきり感じられるのは、アクセントのある<strong>1拍目（強拍）</strong>です。
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4拍子</strong>
+          <span>1小節に4分音符4拍（<strong>1</strong>–2–3–4）。ポップス、ロック、ヒップホップ、ファンクのほとんどを支えています。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4拍子（ワルツ）</strong>
+          <span>1小節に4分音符3拍（<strong>1</strong>–2–3）。くるくる回る感じです（<em>「美しく青きドナウ」</em>、<em>「ピアノ・マン」</em>）。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8拍子（複合2拍子）</strong>
+          <span>8分音符6つを、3つずつ2つの波にまとめます（<strong>1</strong>-2-3-<strong>4</strong>-5-6）。大きく揺れるバラードでおなじみです（<em>「ナッシング・エルス・マターズ」</em>）。</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4拍子（変拍子）</strong>
+          <span>3＋2（または2＋3）の不均等なまとまり。デイヴ・ブルーベックのジャズの名曲<em>「テイク・ファイヴ」</em>や、<em>「スパイ大作戦」（ミッション：インポッシブル）</em>のテーマで有名です。</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4拍子</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 ワルツ</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 揺れる拍子</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 変拍子（3+2）</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 音符の長さと拍の分割</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>1つの鼓動は、どう分けられる？</h4>
+      <p>
+        バスドラムが一定の拍を支える間に、奏者は拍をさらに細かく分けます（<strong>分割</strong>）。音符のすぐ右に<strong>付点</strong>を付けると、長さが半分だけ延び、「長い–短い」と弾むリズムになります。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>全音符と2分音符：</strong>4拍または2拍続く、長く伸びる音。</li>
+        <li><strong>4分音符：</strong>1拍ごとに1つ（<em>1 – 2 – 3 – 4</em>、ター）。</li>
+        <li><strong>8分音符：</strong>1拍に均等に2つ（<em>1と – 2と</em>、タタ）。</li>
+        <li><strong>3連符：</strong>1拍に均等に3つ（<em>タタタ – タタタ</em>）。</li>
+        <li><strong>16分音符：</strong>1拍に4つ（<em>タカタカ</em>）。ファンクのグルーヴやトラップのハイハットの原動力です。</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ 4分音符（1×）</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ 8分音符（2×）</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ 3連符（3×）</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ 16分音符（4×）</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. リズムの輪</span>
+        <span class="k-ratio-chip">9つの形 · 1拍</span>
+      </div>
+      <h4>同じ拍の上で、すべての分割を聴く</h4>
+      <p>
+        真ん中で4分音符の拍が続きます。外側の形をタップすると、次の拍からなめらかに切り替わります。<strong>自動めぐり</strong>をオンにすると、時計回りに順番に進みます。
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. グルーヴ、バックビート、スウィング</span>
+        <span class="k-ratio-chip">表拍と裏拍</span>
+      </div>
+      <h4>同じ4/4拍子でも、ノリがまったく違うわけ</h4>
+      <p>
+        リズムがきっちり行進するか、思わず体が揺れるかは、アクセントの場所で決まります。
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>行進とバックビート（2と4）</h5>
+          <p><strong>1拍目と3拍目</strong>を強くすると、行進曲のようになります。スネアを<strong>2拍目と4拍目</strong>に移せば（<em>バックビート</em>）、ポップス、ロック、ソウルの始まりです！</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ 行進（1と3）</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ バックビート（2と4）</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>シンコペーションとスウィング／シャッフル</h5>
+          <p><strong>シンコペーション</strong>は、強調を弱い裏拍（「と」）へずらします。<strong>スウィング</strong>では、8分音符が不均等に転がります（1:1ではなく、3連符のようなおよそ2:1）。</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ シンコペーションのグルーヴ</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ スウィングのノリ</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. ポリリズムと、曲を手がかりに</span>
+        <span class="k-ratio-chip">3対2</span>
+      </div>
+      <h4>同時に動く2つの時計と、おなじみの曲</h4>
+      <p>
+        <strong>ポリリズム</strong>は、2つの違う拍の刻みを同時に重ねます。いちばん有名なのが<strong>3対2</strong>です（ウッドブロックが小節を3つに、バスドラムが同じ長さを均等に2つに分けます）。「物理と音」を思い出してください。音の高さでは、まったく同じ<code>3:2</code>の比率が完全5度です！
+      </p>
+      <div class="k-meta-box">
+        <strong>忘れられない曲で拍子を覚える：</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4拍子：</strong>「ウィ・ウィル・ロック・ユー」（クイーン）•「ビリー・ジーン」（マイケル・ジャクソン）</li>
+          <li><strong>3/4拍子：</strong>「ピアノ・マン」（ビリー・ジョエル）•ウィンナ・ワルツ</li>
+          <li><strong>6/8拍子：</strong>「ナッシング・エルス・マターズ」（メタリカ）•「伝説のチャンピオン」（クイーン）</li>
+          <li><strong>5/4拍子：</strong>「テイク・ファイヴ」（デイヴ・ブルーベック）•「スパイ大作戦」のテーマ</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ 「3対2」のポリリズムを聴く</button>
       </div>
     </article>
   `;

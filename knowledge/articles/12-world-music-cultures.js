@@ -22,7 +22,9 @@ registerArticle({
     "ar": "الأنظمة الموسيقية في العالم: 12 نغمة، الميكروتونالية والثقافة",
     sv: "Världens musiksystem: 12 toner, mikrotonalitet & kultur",
     el: "Μουσικά συστήματα του κόσμου: 12 νότες, μικροτονικότητα και πολιτισμός",
-    fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri"
+    fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri",
+    pt: "Sistemas musicais do mundo: 12 notas, microtons e cultura",
+    ja: "世界の音階と音律：12の音、微分音、文化"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -31,7 +33,7 @@ registerArticle({
     "es": "Por qué el piano occidental es solo un universo sonoro entre muchos",
     "it": "Perché il pianoforte occidentale è solo un universo sonoro tra tanti",
     "nl": "Waarom de westerse piano slechts één van de klankwerelden van de mensheid is",
-    "da": "Hvorfor det vestlige pianoet kun er én af mange klangverdener",
+    "da": "Hvorfor det vestlige klaver kun er én af mange klangverdener",
     "no": "Hvorfor det vestlige pianoet bare er én av mange klangverdener",
     "pl": "Dlaczego zachodni fortepian to tylko jeden z wielu światów brzmienia",
     "cs": "Proč je západní klavír jen jedním z mnoha zvukových světů",
@@ -41,7 +43,9 @@ registerArticle({
     "ar": "لماذا يُعدّ البيانو الغربي مجرد واحد من عوالم الإنسان الصوتية",
     sv: "Varför det västerländska pianot bara är ett av mänsklighetens klanguniversum",
     el: "Γιατί το δυτικό πιάνο είναι μόνο ένας από τους ηχητικούς κόσμους της ανθρωπότητας",
-    fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista"
+    fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista",
+    pt: "Por que o piano ocidental é só um dos universos sonoros da humanidade",
+    ja: "西洋のピアノは、たくさんある音の宇宙の1つにすぎない"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -60,7 +64,9 @@ registerArticle({
     "ar": "موسيقى العالم والصوتيات",
     sv: "Världsmusik & akustik",
     el: "Μουσικές του κόσμου και ακουστική",
-    fi: "Maailmanmusiikki ja akustiikka"
+    fi: "Maailmanmusiikki ja akustiikka",
+    pt: "Música do mundo e acústica",
+    ja: "世界の音楽と音響"
   }),
   render: articleBody(html({
     de: `
@@ -1020,39 +1026,39 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Kulturer, stemning og mikrotonalitet</span>
-        <h2>12-tonerutenettet er en opfindelse – ikke en naturlov</h2>
+        <h2>Tolv lige store halvtoner er én måde at dele oktaven på</h2>
         <p class="article-lead">
-          Vokser man op med piano, guitar eller vestlig popmusik, føles 12 faste halvtoner per oktav let som den naturlige grundordningen for all musik. Et blik udover i verden viser derimod det modsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trin, bøjer toner lige gennem sprækkerne mellem klavertangenterne, stemmer hele orkestre med bevidst svævning – eller fortæller timeslange dramaer helt uden vestlige akkordfølger.
+          Hvis du er vokset op med klaver, guitar eller vestlig popmusik, kan det virke indlysende at dele oktaven i tolv lige store halvtoner. Andre musiktraditioner giver dig helt andre lytteoplevelser. Læg f.eks. mærke til små forskelle i tonehøjde, glidende overgange mellem toner og svævninger mellem instrumenter.
         </p>
 
-        <h3>1. Det vestlige kompromiset: Hvorfor vi »stemte pianoet lille skævt«</h3>
+        <h3>1. Det vestlige kompromis: Hvorfor vi »stemte klaveret lille skævt«</h3>
         <p>
-          I fysiken svinger de reneste intervaller i enkle heltalsforhold (<em>ren stemning</em>): En ren kvint svinger i præcis <code>3:2</code> (ca. 701,96 cent), og en ren stor terts i <code>5:4</code> (386,31 cent). Stabler man derimod tolv rene kvinter oven på hinanden, lander man ikke præcis syv oktaver højere – det bliver et lille overskud på omtrent <strong>23,5 cent</strong> (det <em>pythagoræiske komma</em>). På et fast tangentinstrument betyder det at dersom du stemmer én toneart krystalklart rent, vil fjerne tonearter klinge smertefuldt surt.
+          I fysikken svinger de reneste intervaller i enkle heltalsforhold (<em>ren stemning</em>): En ren kvint svinger i præcis <code>3:2</code> (ca. 701,96 cent), og en ren stor terts i <code>5:4</code> (386,31 cent). Stabler man derimod tolv rene kvinter oven på hinanden, lander man ikke præcis syv oktaver højere – det bliver et lille overskud på omtrent <strong>23,5 cent</strong> (det <em>pythagoræiske komma</em>). På et fast tangentinstrument betyder det at dersom du stemmer én toneart krystalklart rent, vil fjerne tonearter klinge smertefuldt surt.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>Det vestlige valget (1800-tallet → i dag)</h5>
-            <p>Efter århundreder med forskellige <em>veltempererede</em> stemninger (som hos Bach, der hver toneart beholdt sit eget særpræg) vant <strong>12-toners ligesvævende stemning (12-TET)</strong> frem: Alle 12 halvtoner er matematisk låst til præcis <code>100 cent</code>. Øret betaler en subtil akustisk pris for dette – hver stor terts er rundt <strong>+14 cent</strong> for høj og hver kvint <strong>−2 cent</strong> for trang – men belønningen er fri modulation mellem alle 12 tonearter og mægtig flerstemmig harmonik (<em>vertikal</em> arkitektur).</p>
+            <h5>Det vestlige valg (1800-tallet → i dag)</h5>
+            <p>I forskellige <em>veltempererede</em> stemninger kan samme interval klinge lidt forskelligt fra toneart til toneart. I <strong>ligesvævende stemning (12-TET)</strong> er alle tolv halvtoner præcis <code>100 cent</code>. Sammenlignet med rene intervaller er den store terts ca. <strong>14 cent højere</strong> og kvinten ca. <strong>2 cent lavere</strong>. Til gengæld kan du flytte en melodi op eller ned uden at ændre afstandene mellem tonerne. Prøv at spille den i to tonearter, og lyt til den <em>samme</em> vending begge gange.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Vejen mange andre musiktraditioner valgte</h5>
-            <p>Traditioner som bygger på mesterlig melodisk fortellerkunst (<em>horisontal</em> arkitektur) over en liggende grundtone (<em>bordun / drone</em>), behøver aldrig at modulere akkorder gennem kvintcirklen. Ved at give slip på lige store halvtoner beholder de klokkerene overtoner, udtryksfulde mikro-nuancer mellem tangenterne og rige klangverdener (<em>Maqamat</em>, <em>Ragaer</em>, <em>Dastgāh</em>).</p>
+            <p>Traditioner som bygger på mesterlig melodisk fortællekunst (<em>horisontal</em> arkitektur) over en liggende grundtone (<em>bordun / drone</em>), behøver aldrig at modulere akkorder gennem kvintcirklen. Ved at give slip på lige store halvtoner beholder de klokkerene overtoner, udtryksfulde mikro-nuancer mellem tangenterne og rige klangverdener (<em>Maqamat</em>, <em>Ragaer</em>, <em>Dastgāh</em>).</p>
           </div>
         </div>
 
         <div class="article-highlight-box">
-          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-piano</h4>
-          <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor terts <code>5:4</code>) – og lige efterpå den samme C-durakkorden i ligesvævende stemning (12-TET). Læg mærke til den svage flimringen i 12-TET-tertsen!</p>
+          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-klaver</h4>
+          <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor terts <code>5:4</code>) – og lige efterpå den samme C-durakkord i ligesvævende stemning (12-TET). Læg mærke til den svage flimring i 12-TET-tertsen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren naturtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET (piano)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET (klaver)</button>
           </div>
         </div>
 
         <h3>2. Hvad betyder egentlig »mikrotonalitet«? (Cent og komma)</h3>
         <p>
-          For at måle tonehøjder udenfor det vestlige klaviatur deler akustikere hver oktav i præcis <strong>1 200 cent</strong>. Hver almindelig halvtone på pianoet tilsvarer præcis <code>100 cent</code> – men mellem disse mærker skjuler det sig et helt univers:
+          For at måle tonehøjder udenfor det vestlige klaviatur deler akustikere hver oktav i præcis <strong>1 200 cent</strong>. Hver almindelig halvtone på klaveret svarer til præcis <code>100 cent</code> – men mellem disse mærker skjuler det sig et helt univers:
         </p>
 
         <div class="physics-fact-grid">
@@ -1066,7 +1072,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Kommaet (ca. 22–24 cent)</strong>
-            I tyrkisk Makam-teori deles en heltone ind i <strong>9 holdrianske kommaer</strong> (ca. 22,6 cent hver) – det giver et finmasket rutenet på <strong>53 trin per oktav</strong>!
+            I tyrkisk Makam-teori deles en heltone ind i <strong>9 holdrianske kommaer</strong> (ca. 22,6 cent hver) – det giver et finmasket gitter på <strong>53 trin per oktav</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>Tone som bevægelse, ikke punkt</strong>
@@ -1076,15 +1082,15 @@ registerArticle({
 
         <h3>3. Arabiske, persiske og tyrkiske traditioner: Maqam, Makam og Dastgāh</h3>
         <p>
-          Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet af den klassiske kunstmusiken ikke i akkordfølger, men i fint afstemte melodiske veje: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for at se en syvtoners skala som rent råmateriale tænker man i små 3- til 5-toners byggesten kaldt <strong>Jins</strong> (flertal <em>Ajnas</em>). En Maqam bestemmer både intonationsnuancer, foretrukket melodisk forløb (<em>Sayr</em> – hvor frasen starter, hviler og løser sig op) og emotionel stemning.
+          Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet af den klassiske kunstmusik ikke i akkordfølger, men i fint afstemte melodiske veje: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for at se en syvtoners skala som rent råmateriale tænker man i små 3- til 5-toners byggesten kaldt <strong>Jins</strong> (flertal <em>Ajnas</em>). En Maqam bestemmer både intonationsnuancer, foretrukket melodisk forløb (<em>Sayr</em> – hvor frasen starter, hviler og løser sig op) og emotionel stemning.
         </p>
         <p>
-          Det mest kendte kendetegnet er de <strong>neutrale intervallerne</strong> – særlig den <em>neutrale tertsen</em> rundt <strong>350 cent</strong> (midt mellem en lille terts på 300 cent og en stor terts på 400 cent!). På et vestlig piano findes simpelthen ikke denne tone; på båndløse strengeinstrumenter som <em>Oud</em> eller langfløjten <em>Ney</em> stråler den derimod med en varm, lysende dybde som bærer århundreder af repertoire.
+          Lyt efter de <strong>neutrale intervaller</strong>. En <em>neutral terts</em> på ca. <strong>350 cent</strong> ligger midt mellem en lille og en stor terts i ligesvævende stemning. Den præcise tonehøjde afhænger af den musikalske sammenhæng. På et almindeligt klaver har du ingen tangent til denne tone. På en båndløs lut som <em>oud</em> eller en fløjte som <em>ney</em> kan musikeren forme intervallet undervejs.
         </p>
 
         <div class="article-highlight-box">
           <h4>Mikrotonelaboratorium: Tre tertser side om side (Maqam Rast og Bayati)</h4>
-          <p>Sammenlign samme grundtone med vestlig stor terts (<code>400 ct</code>), arabisk neutral terts (<code>350 ct</code>) og vestlig lille terts (<code>300 ct</code>) – og hør derefter <strong>Maqam Rast</strong> (med neutralt 3. og 7. trin) samt den karakteristiske kvarttonevendingen i <strong>Maqam Bayati</strong>:</p>
+          <p>Sammenlign samme grundtone med vestlig stor terts (<code>400 ct</code>), arabisk neutral terts (<code>350 ct</code>) og vestlig lille terts (<code>300 ct</code>) – og hør derefter <strong>Maqam Rast</strong> (med neutralt 3. og 7. trin) samt den karakteristiske kvarttonevending i <strong>Maqam Bayati</strong>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Stor vs. neutral vs. lille terts</button>
             <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 og 1050 ct)</button>
@@ -1094,18 +1100,18 @@ registerArticle({
 
         <h3>4. Syd-Asia (Pakistan og India): Raga, 22 shrutier, tanpura og tala</h3>
         <p>
-          I nordindisk og pakistansk klassisk tradition – fra <em>Khyal</em>-sang og åndelig <em>Qawwali</em> til sitar, sarangi og bansuri – hviler hele det musikalske lærredet over én sammenhængende, overtonerik klangflade: den glitrende bordun fra <strong>tanpuraen</strong> (almindeligvis grundtone <code>Sa</code> og kvint <code>Pa</code>). Fordi harmonikken ikke stadig skifter grundtone, er nødvendigt ingen tempererede kompromisser.
+          I nordindisk og pakistansk klassisk tradition – fra <em>Khyal</em>-sang og åndelig <em>Qawwali</em> til sitar, sarangi og bansuri – hviler hele det musikalske lærred over én sammenhængende, overtonerig klangflade: den glitrende bordun fra <strong>tanpuraen</strong> (almindeligvis grundtone <code>Sa</code> og kvint <code>Pa</code>). Fordi harmonikken ikke stadig skifter grundtone, er nødvendigt ingen tempererede kompromisser.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruger 5, 6 eller 7 hovedtrin (<em>Svara</em>), hentes intonationen fra <strong>22 fine mikrotonale positioner (shrutier)</strong> i oktaven. Den dybt sænkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grundtonen <code>Sa</code> – lidt nærmere end pianoets lille sekund (100 cent) – og skaber lige den højtidelige morgengry-tyngden.</li>
-          <li><strong>Rummet mellem tonerne (Meend, Andolan og Gamak):</strong> På sitar eller i sang opleves en lige, ubevægelig tone ofte som nøgen. Den virkelige kunsten ligger i <em>Meend</em> (sømløse glidninger mellem toner), <em>Andolan</em> (langsom, meditativ svingning rundt en mikrotone) og <em>Gamak</em> (kraftfulde forsiringsbuer). Musikken lever lige meget i de buede broer mellem tonerne som i selve måltonerne.</li>
+          <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruger 5, 6 eller 7 hovedtrin (<em>Svara</em>), hentes intonationen fra <strong>22 fine mikrotonale positioner (shrutier)</strong> i oktaven. Den dybt sænkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grundtonen <code>Sa</code> – lidt nærmere end klaverets lille sekund (100 cent) – og skaber lige den højtidelige stemning ved solopgang.</li>
+          <li><strong>Rummet mellem tonerne (Meend, Andolan og Gamak):</strong> På sitar eller i sang opleves en lige, ubevægelig tone ofte som nøgen. Den virkelige kunst ligger i <em>Meend</em> (sømløse glidninger mellem toner), <em>Andolan</em> (langsom, meditativ svingning rundt en mikrotone) og <em>Gamak</em> (kraftfulde forsiringsbuer). Musikken lever lige meget i de buede broer mellem tonerne som i selve måltonerne.</li>
           <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighed med regler for opgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedhviletone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mod midnats-ragaer som <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (cyklisk tid):</strong> I stedet for at marchere lige fremover gennem taktstreger kredser rytmen på <em>tabla</em> i lukkede cyklusser – for eksempel 16 slag (<em>Teental</em>), 10 slag (<em>Jhaptal</em>) eller 7 slag (<em>Rupak</em>) – som altid vender hjem til eneren, den magnetiske <strong>Sam</strong>.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Lytteeksempel: Raga Bhairav over klingende tanpura-bordun (Sa–Pa)</h4>
-          <p>Lyt bevidst efter det ekstra dybt ansatte andretrinet (<code>Ati-Komal Re</code>) og spændingen i det sænkede sjettetrinet (<code>Komal Dha</code>) når linjen falder tilbage til <code>Sa</code>:</p>
+          <p>Lyt bevidst efter det ekstra dybt ansatte andretrinet (<code>Ati-Komal Re</code>) og spændingen i det sænkede sjette trin (<code>Komal Dha</code>) når linjen falder tilbage til <code>Sa</code>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + 22-shruti-intonation)</button>
           </div>
@@ -1135,8 +1141,8 @@ registerArticle({
         <h3>6. Afrika syd for Sahara og Øst-Asia: Polyrytmik, blue notes og stilhedens kunst</h3>
         <ul class="article-steps-list">
           <li><strong>Afrika syd for Sahara – sammenvævede cyklusser og tidslinjemønstre:</strong> Der europæiske symfonier bygger vertikale akkordharmonier, væver traditionelle vest- og centralafrikanske ensembler imponerende arkitektoniske rytmenet. Flere musikere spiller forskellige grundpulser samtidig (<strong>3 mod 4</strong> eller <strong>3 mod 2</strong> – ægte <em>polyrytmik</em>), holdt sammen af et asymmetrisk jernklokkemønster kaldt en <strong>Bell Timeline</strong> (for eksempel den klassiske 12/8-figuren <code>x . x . x x . x . x . x</code>). Ingen enkeltstemme dominerer; fælles sammenspil (interlocking) og kald-og-svar (<em>Call &amp; Response</em>) skaber helheden.</li>
-          <li><strong>Hvordan Vest-Afrika formet blues, jazz og pop (blue notes!):</strong> Da slavebundne afrikanske musikere mødte vestlige guitarer, pianoer og messingblæsere i Nord-Amerika, passet ikke deres fleksible, let sænkede tertser, kvinter og septimer ind på faste bånd og pianotangenter. Dette mødet fødte de mikrotonale <strong>blue notes</strong> – selve det emotionele hjerteslag i blues, gospel, jazz, soul og rock frem til i dag.</li>
-          <li><strong>Øst-Asia – klangfarve, fingertryk og »Ma«:</strong> Klassisk kinesisk musik (<em>Guqin</em>-citer med over 100 anslags- og glidetekniker) og japansk musik (bambusfløjten <em>Shakuhachi</em>) tager ofte udgangspunkt i fem toner (pentatonik), men lægger enorme nuancer i tonebøjning, pustelyder og estetikken rundt <strong>Ma (間)</strong> – den spændingsfyldte stilheden <em>mellem</em> tonerne som bærer lige stor vægt som selve klangen.</li>
+          <li><strong>Hvordan Vest-Afrika formet blues, jazz og pop (blue notes!):</strong> Da slavebundne afrikanske musikere mødte vestlige guitarer, klaverer og messingblæsere i Nord-Amerika, passet ikke deres fleksible, let sænkede tertser, kvinter og septimer ind på faste bånd og klavertangenter. Dette mødet fødte de mikrotonale <strong>blue notes</strong> – selve det følelsesmæssige hjerteslag i blues, gospel, jazz, soul og rock frem til i dag.</li>
+          <li><strong>Øst-Asia – klangfarve, fingertryk og »Ma«:</strong> Klassisk kinesisk musik (<em>Guqin</em>-citer med over 100 anslags- og glidetekniker) og japansk musik (bambusfløjten <em>Shakuhachi</em>) tager ofte udgangspunkt i fem toner (pentatonik), men lægger enorme nuancer i tonebøjning, åndedrætslyde og estetikken rundt <strong>Ma (間)</strong> – den spændingsfyldte stilhed <em>mellem</em> tonerne som bærer lige stor vægt som selve klangen.</li>
         </ul>
 
         <div class="k-btn-row">
@@ -1172,7 +1178,7 @@ registerArticle({
         </div>
 
         <div class="k-song-ref">
-          <strong>Hvad tager dit øre med sig fra dette?</strong> Hver musiktradition skærper sin egen superkraft: Vestlig harmonik træner akkordfunktioner og modulation; Maqam og Raga skærper din <strong>mikrotonale radar</strong> og intonation i sang og strygeinstrumenter; gamelan og afrikansk polyrytmik løser op stiv takttælling og forankrer pulsen i hele kroppen. Når du træner intervaller i Lauscher, lytter du altid efter <em>sammenhænge i stedet for rene mærkelapper</em> – og den nysgerrigheden åbner døren til alle verdens klangkulturer.
+          <strong>Hvad tager dit øre med sig fra dette?</strong> Hver musiktradition skærper sin egen superkraft: Vestlig harmonik træner akkordfunktioner og modulation; Maqam og Raga skærper din <strong>mikrotonale radar</strong> og intonation i sang og strygeinstrumenter; gamelan og afrikansk polyrytmik løser op stiv takttælling og forankrer pulsen i hele kroppen. Når du træner intervaller i Lauscher, lytter du altid efter <em>sammenhænge i stedet for rene mærkelapper</em> – og den nysgerrighed åbner døren til alle verdens klangkulturer.
         </div>
       </div>
     `,
@@ -2743,6 +2749,316 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>Mitä korvasi saa tästä?</strong> Jokainen perinne harjoittaa omaa musiikillista supervoimaansa: länsimainen harmonia terävöittää sointujen tehtävien ja modulaation kuulemista; maqam ja raga herkistävät <strong>mikrotonaalisen tutkasi</strong> sekä laulun ja jousisoittimien intonaation; gamelan ja afrikkalainen polyrytmi irrottavat jäykästä tahtien laskemisesta ja ankkuroivat grooven koko kehoon. Aina kun harjoittelet intervalleja Lauscherissa, kuuntelet <em>suhteita etkä jäykkiä nimiä</em> – ja juuri tämä uteliaisuus avaa jokaisen musiikkikulttuurin maailmassa.
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Culturas, afinação &amp; microtonalidade</span>
+        <h2>A grade de 12 notas é uma invenção, não uma lei da natureza</h2>
+        <p class="article-lead">
+          Para quem cresce com piano, violão e pop ocidental, 12 semitons fixos por oitava parecem a arquitetura natural de toda música. Mas, olhando para o mundo, o quadro é muito mais rico: há tradições que dividem a oitava em 22 ou 53 passos sutis, curvam notas pelas frestas entre as teclas do piano, afinam instrumentos em pares com batimentos propositais ou desenvolvem dramas de uma hora sem nenhuma progressão de acordes ocidental.
+        </p>
+
+        <h3>1. O acordo ocidental: por que “desafinamos” um pouco o piano</h3>
+        <p>
+          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> ( 701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>A escolha do Ocidente (séc. XIX → hoje)</h5>
+            <p>Depois de séculos de afinações desiguais <em>bem temperadas</em> (como em Bach, onde cada tonalidade tinha personalidade própria), o Ocidente padronizou o <strong>temperamento igual de 12 notas (12-TET)</strong>: cada semitom tem matematicamente <code>100 cents</code>. O ouvido paga um preço acústico sutil (toda terça maior fica cerca de <strong>+14 cents</strong> alta, e toda quinta, <strong>−2 cents</strong> estreita) em troca de modulação ilimitada pelas 12 tonalidades e de uma harmonia a várias vozes grandiosa (arquitetura <em>vertical</em>).</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>O caminho de muitas tradições do mundo</h5>
+            <p>Músicas centradas na arte de contar histórias com a melodia (arquitetura <em>horizontal</em>), sobre uma nota de referência contínua (<em>bordão</em>), não precisam modular acordes pelas 12 tonalidades. Sem semitons todos iguais, elas mantêm harmônicos puros e ressonantes, exploram nuances expressivas entre as notas ocidentais e constroem mundos sonoros imensos (<em>maqamat</em>, <em>ragas</em>, <em>dastgāh</em>).</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Laboratório de escuta: tríade pura natural e piano em 12-TET</h4>
+          <p>Ouça primeiro a tríade maior acusticamente pura (<code>4:5:6</code>: quinta <code>3:2</code>, terça maior <code>5:4</code>) e logo depois o mesmo acorde de Dó maior no temperamento igual (12-TET). Repare no leve cintilar da terça maior no 12-TET!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Tríade pura (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Temperamento igual (12-TET)</button>
+          </div>
+        </div>
+
+        <h3>2. O que “microtonalidade” significa de verdade? (cents &amp; comas)</h3>
+        <p>
+          Para medir alturas fora da grade do teclado ocidental, a acústica divide cada oitava em exatamente <strong>1.200 cents</strong>. Cada semitom do piano tem <code>100 cents</code>, mas entre essas marcas existe um universo expressivo enorme:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>O que o ouvido humano percebe</strong> No registro médio, ouvintes treinados percebem com segurança diferenças de apenas <strong>3 a 6 cents</strong>, sobretudo sobre um bordão contínuo, por batimentos sutis ou mudanças de cor.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Surgem melodias que não soam nem claras como maior nem tristes como menor, mas profundamente equilibradas.
+          </div>
+          <div class="physics-fact-item">
+            <strong>A coma ( 22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> ( 22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
+          </div>
+          <div class="physics-fact-item">
+            <strong>A nota como movimento, não como ponto</strong> Em grande parte do mundo, uma nota não é uma tecla estática, mas um gesto vivo de glissandos, vibratos e atrações em torno de um centro.
+          </div>
+        </div>
+
+        <h3>3. Tradições árabes, persas &amp; turcas: maqam, makam &amp; dastgāh</h3>
+        <p>
+          Do Marrocos a Istambul, passando por Cairo, Bagdá e Teerã, a música clássica não vive de progressões de acordes, mas de caminhos melódicos muito expressivos: <strong>maqamat</strong> (árabe), <strong>makamlar</strong> (turco) e <strong>dastgāh-hā</strong> (persa, com sinais microtonais como <em>koron</em> e <em>sori</em>). Em vez de tratar uma escala de sete notas como matéria-prima estática, os músicos trabalham com pequenos blocos de 3 a 5 notas chamados <strong>jins</strong> (plural <em>ajnas</em>). Um maqam define ao mesmo tempo as nuances de afinação, o percurso melódico preferido (<em>sayr</em>: onde a frase começa, vira e se resolve) e o caráter emocional.
+        </p>
+        <p>
+          Sua marca sonora mais típica é o <strong>intervalo neutro</strong>, sobretudo a <em>terça neutra</em>, em torno de <strong>350 cents</strong> (bem no meio entre a terça menor de 300 cents e a maior de 400!). No piano ocidental, essa nota simplesmente não existe; em instrumentos sem trastes, como o <em>oud</em>, ou na flauta <em>ney</em>, ela irradia um calor luminoso e agridoce que está no coração de séculos de repertório.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Laboratório microtonal: três terças lado a lado (maqam rast &amp; bayati)</h4>
+          <p>Compare, sobre a mesma tônica, a terça maior ocidental (<code>400 ct</code>), a terça neutra árabe (<code>350 ct</code>) e a terça menor ocidental (<code>300 ct</code>). Depois explore o <strong>maqam rast</strong> (com 3º e 7º graus neutros) e a inflexão típica de três quartos de tom do <strong>maqam bayati</strong>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 3ª maior, neutra e menor</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam bayati (passo de 150 ct)</button>
+          </div>
+        </div>
+
+        <h3>4. Sul da Ásia (Paquistão &amp; Índia): raga, 22 shrutis, tanpura &amp; tala</h3>
+        <p>
+          Nas tradições clássicas do norte da Índia e do Paquistão (a arte vocal do <em>khyal</em>, o <em>qawwali</em> devocional, sitar, sarangi e bansuri), toda a música repousa sobre uma referência contínua e cheia de harmônicos: o bordão cintilante da <strong>tanpura</strong> (geralmente tônica <code>Sa</code> e quinta <code>Pa</code>). Como a harmonia não salta de fundamental em fundamental, ninguém precisa de concessões do temperamento.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22 shrutis (âncoras microtonais):</strong> um <em>raga</em> usa 5, 6 ou 7 graus principais (<em>svara</em>), mas a afinação se serve de <strong>22 posições microtonais delicadas (shrutis)</strong> na oitava. Por exemplo, o <code>ati-komal Re</code>, bem abaixado, do raga bhairav fica cerca de 90 cents acima da tônica <code>Sa</code>, um pouco mais perto dela que a segunda menor do piano (100 cents), e cria sua gravidade solene de amanhecer.</li>
+          <li><strong>O espaço vivo entre as notas (meend, andolan &amp; gamak):</strong> no sitar ou na voz, uma nota rígida, sem ornamento, muitas vezes parece vazia. A verdadeira arte está no <em>meend</em> (curvas deslizantes sem emenda entre as notas), no <em>andolan</em> (oscilação lenta e meditativa em torno de um microtom) e no <em>gamak</em> (arcos ornamentais vigorosos). A música vive tanto nas pontes curvas entre as notas quanto nos destinos.</li>
+          <li><strong>Raga &amp; hora do dia:</strong> um raga é uma personalidade melódica completa, com regras para subir (<em>aroha</em>) e descer (<em>avaroha</em>), uma nota principal (<em>vadi</em>) e até uma hora ideal (ragas da manhã, como <em>bhairav</em>, e da meia-noite, como <em>darbari kanada</em>).</li>
+          <li><strong>Tala (tempo cíclico):</strong> em vez de marchar de compasso em compasso, o ritmo da <em>tabla</em> gira em ciclos fechados, como 16 tempos (<em>teental</em>), 10 tempos (<em>jhaptal</em>) ou 7 tempos (<em>rupak</em>), e sempre volta ao primeiro tempo, o magnético <strong>sam</strong>.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Laboratório de escuta: raga bhairav sobre bordão de tanpura (Sa–Pa)</h4>
+          <p>Preste muita atenção no segundo grau, especialmente baixo (<code>ati-komal Re</code>), e no sexto grau abaixado (<code>komal Dha</code>), enquanto a linha volta a pousar em <code>Sa</code>:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga bhairav (tanpura + afinação de 22 shrutis)</button>
+          </div>
+        </div>
+
+        <h3>5. Indonésia (Java &amp; Bali): gamelão, sléndro, pélog &amp; ondas do mar</h3>
+        <p>
+          Poucas tradições desafiam tanto as certezas ocidentais quanto os conjuntos de bronze de Java e Bali, os <strong>gamelões</strong>. Não existe um diapasão universal como <code>A = 440 Hz</code>: <strong>cada gamelão importante tem sua própria afinação exclusiva, bem guardada!</strong> Em geral, dois conjuntos diferentes nem podem tocar juntos, como se cada um tivesse uma voz própria e viva.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Sléndro: cinco passos quase iguais</h5>
+            <p>Divide a oitava não em 12 partes, mas em cerca de <strong>5 passos largos</strong>, com média de <code>240 cents</code> cada. Um sléndro ideal não contém nem a terça maior ocidental padrão nem quinta ou quarta pura. O ouvido aprende a se soltar dos hábitos da tríade ocidental.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pélog &amp; ombak (a “onda” cintilante)</h5>
+            <p>O <strong>pélog</strong> tem 7 notas assimétricas (passos estreitos misturados a saltos largos), das quais se formam modos de 5 notas. No gamelão balinês, os metalofones de bronze são afinados em pares: um <em>pengumbang</em> (um pouco mais grave) e seu gêmeo <em>pengisep</em> ( <strong>5–8 Hz mais agudo</strong>). Tocados juntos, produzem o <strong>ombak</strong> (“onda do mar”), uma pulsação acústica proposital, em que a leve diferença de afinação é apreciada como a alma do som do conjunto.</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de  240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês ( 7 Hz)</button>
+        </div>
+
+        <h3>6. África Subsaariana &amp; Leste Asiático: polirritmia, blue notes &amp; a arte do silêncio</h3>
+        <ul class="article-steps-list">
+          <li><strong>África Subsaariana: ciclos entrelaçados &amp; linhas-guia:</strong> onde sinfonias europeias tecem harmonias verticais, conjuntos tradicionais da África Ocidental e Central constroem teias rítmicas impressionantes. Pulsos contrastantes se encaixam ao mesmo tempo (<strong>3 contra 4</strong> ou <strong>3 contra 2</strong>: <em>polirritmia</em> de verdade), ancorados por um padrão assimétrico de sino de ferro, a <strong>linha-guia</strong> ou <em>time line</em> (como o padrão clássico em 12/8 <code>x . x . x x . x . x . x</code>, ouvido também no agogô do candomblé). Nenhuma voz domina sozinha; o encaixe coletivo e a <em>pergunta e resposta</em> criam o groove vivo.</li>
+          <li><strong>Como a África Ocidental transformou o blues, o jazz &amp; o pop (blue notes!):</strong> quando músicos africanos escravizados encontraram violões, pianos e metais ocidentais na América do Norte, suas 3as, 5as e 7as vocais, fluidas e abaixadas, não cabiam nos trastes e teclas rígidos do temperamento igual. Desse choque cultural nasceram as <strong>blue notes</strong> microtonais, o coração expressivo do blues, do gospel, do jazz, do soul e do rock até hoje.</li>
+          <li><strong>Leste Asiático: timbre, inflexão &amp; “ma”:</strong> a música clássica chinesa (cítara <em>guqin</em>, com mais de 100 técnicas de toque e deslize) e a japonesa (flauta de bambu <em>shakuhachi</em>) costumam se apoiar em âncoras pentatônicas e colocam imensa nuance em inflexões de altura, texturas de sopro e na estética do <strong>ma (間)</strong>: o silêncio carregado <em>entre</em> as notas pesa tanto na expressão quanto o próprio som.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Linha-guia em 12/8 + polirritmia 4 contra 3</button>
+        </div>
+
+        <h3>7. Quatro eixos entre culturas &amp; o que seu ouvido ganha com isso</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. Material sonoro &amp; afinação</strong>
+              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas ( 240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. Arquitetura vertical e horizontal</strong>
+              <span>A harmonia ocidental anda por acordes empilhados. Maqam e raga tecem linhas microtonais refinadas sobre uma âncora tonal contínua.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. Ideal sonoro</strong>
+              <span>Fusão harmônica limpa, batimentos cintilantes do <em>ombak</em> balinês, harmônicos zumbidos da ponte do sitar (<em>jawari</em>) ou a ressonância soprada do bambu.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. Sensação de tempo musical</strong>
+              <span>Compassos lineares em 3/4 e 4/4, ciclos circulares de <em>tala</em>, linhas-guia assimétricas em 12/8 ou o silêncio amplo e contemplativo (<em>ma</em>).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>O que seu ouvido ganha com isso?</strong> Cada tradição treina um superpoder musical diferente: a harmonia ocidental afia a escuta de funções &amp; modulações; maqam e raga ajustam seu <strong>radar microtonal</strong> e a afinação na voz e nas cordas; gamelão e polirritmia africana rompem a contagem rígida de compassos e ancoram o groove no corpo inteiro. Ao treinar intervalos no Lauscher, você procura <em>relações, não rótulos rígidos</em>. Essa curiosidade abre as portas de todas as culturas musicais do planeta.
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">文化、音律、微分音</span>
+        <h2>12の音の網目は「発明」。自然の法則ではない</h2>
+        <p class="article-lead">
+          ピアノやギター、西洋のポップスとともに育つと、1オクターブに12の決まった半音があることが、音楽の当たり前の姿に思えるかもしれません。でも世界を見わたすと、ずっと豊かな風景が広がります。オクターブを22や53の細かい歩みに分ける伝統、ピアノの鍵盤の間をすべるように音を曲げる伝統、2台1組の楽器をわざとうなりが出るように調律する伝統、西洋のコード進行を1つも使わずに1時間もの物語を語る伝統があります。
+        </p>
+
+        <h3>1. 西洋の折り合い：なぜピアノを少し「ずらして」調律したのか</h3>
+        <p>
+          物理では、いちばん澄んだ音程は、単純な整数の比で振動します（<em>純正律</em>）。純正な5度は<code>3:2</code>（約701.96セント）、純正な長3度は<code>5:4</code>（386.31セント）です。ところが純正な5度を12回重ねても、7オクターブ上にぴったりとは着きません。約<strong>23.5セント</strong>行きすぎてしまいます（<em>ピタゴラスコンマ</em>）。鍵盤楽器で1つの調を完全に純正に合わせると、遠い調はひどく外れて聞こえます。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>西洋の選択（19世紀から今日まで）</h5>
+            <p>何世紀もの間、不均等な<em>ウェル・テンペラメント</em>（バッハの時代のように、調ごとに性格がある音律）が使われたあと、西洋では<strong>12平均律（12-TET）</strong>が標準になりました。どの半音も、数学的にちょうど<code>100セント</code>です。耳は小さな代償を払います。長3度はどれも約<strong>14セント</strong>高く、5度はどれも約<strong>2セント</strong>狭くなります。その代わり、12の調すべてに自由に転調でき、声部が高く積み重なる和声（<em>縦</em>の構造）が手に入りました。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>世界の多くの伝統が選んだ道</h5>
+            <p>持続する基準の音（<em>ドローン／ブルドン</em>）の上で、巧みな旋律の物語（<em>横</em>の構造）を中心にする音楽は、和音で12の調をめぐる必要がありません。等しい半音を使わないので、倍音が澄んだまま残り、西洋の音の間にある表情豊かな微妙な色合いが使え、広大な音の世界（<em>マカーム</em>、<em>ラーガ</em>、<em>ダストガー</em>）が生まれます。</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>聴く実験：純正な三和音と、西洋の12平均律のピアノ</h4>
+          <p>まず音響的に純正な長三和音（<code>4:5:6</code>。5度は<code>3:2</code>、長3度は<code>5:4</code>）を聴き、続けて同じハ長調の和音を12平均律で聴きましょう。12平均律の長3度の、わずかな揺らぎに気づきますか？</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ 純正な三和音（4:5:6）</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ 12平均律</button>
+          </div>
+        </div>
+
+        <h3>2. 「微分音」とは？（セントとコンマ）</h3>
+        <p>
+          西洋の鍵盤の外にある音の高さを測るため、音響学ではオクターブをちょうど<strong>1,200セント</strong>に分けます。ピアノの半音は<code>100セント</code>。でもその間には、表情豊かな広い世界があります。
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>人の耳が聴き分けられる差</strong> 中音域では、訓練した耳なら、わずか<strong>3〜6セント</strong>の違いにも気づきます。とくに持続音に重ねると、小さなうなりや音色の変化でわかります。
+          </div>
+          <div class="physics-fact-item">
+            <strong>四分音と中立の歩み</strong> 本物の<strong>四分音</strong>は<code>50セント</code>、中立の<strong>四分の三音</strong>は<code>150セント</code>です。長調のように明るくも、短調のように悲しくもない、独特の落ち着いた旋律が生まれます。
+          </div>
+          <div class="physics-fact-item">
+            <strong>コンマ（約22〜24セント）</strong> トルコのマカーム理論では、全音を<strong>9つのホルダーのコンマ</strong>（1つ約22.6セント）に分けます。オクターブ全体では、とても細かい<strong>53の音の網目</strong>になります！
+          </div>
+          <div class="physics-fact-item">
+            <strong>音は点ではなく、動き</strong> 世界の多くの地域では、音は止まった鍵盤の1打ではありません。すべり、ヴィブラート、中心の高さのまわりの引力からなる、生きた身ぶりです。
+          </div>
+        </div>
+
+        <h3>3. アラブ、ペルシア、トルコの伝統：マカームとダストガー</h3>
+        <p>
+          モロッコからカイロ、バグダード、テヘランを経てイスタンブールまで、古典の芸術音楽はコード進行ではなく、表情豊かな旋律の道筋の中に息づいています。<strong>マカーム</strong>（アラブ）、<strong>マカム</strong>（トルコ）、<strong>ダストガー</strong>（ペルシア。<em>コロン</em>や<em>ソリ</em>という微分音の記号を使う）です。7音の音階を固定した材料として扱うのではなく、<strong>ジンス</strong>（複数形<em>アジュナース</em>）と呼ばれる、3〜5音の小さな部品で組み立てます。マカームは、細かな音律、好んで進む旋律の道（<em>サイル</em>。どこで始まり、向きを変え、落ち着くか）、感情の性格を、まとめて決めています。
+        </p>
+        <p>
+          いちばん特徴的なのが<strong>中立の音程</strong>です。とくに<em>中立3度</em>は約<strong>350セント</strong>で、短3度（300セント）と長3度（400セント）のちょうど真ん中です！ 西洋のピアノには、この高さがありません。フレットのない<em>ウード</em>や、葦笛の<em>ナーイ（ネイ）</em>では、明るくほろ苦い温かさで輝き、何世紀ものレパートリーの中心になっています。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>微分音の実験：3つの3度を並べる（マカーム・ラーストとバヤーティー）</h4>
+          <p>同じ根音の上で、西洋の長3度（<code>400セント</code>）、アラブの中立3度（<code>350セント</code>）、西洋の短3度（<code>300セント</code>）を比べましょう。続いて<strong>マカーム・ラースト</strong>（中立の第3音と第7音）と、<strong>マカーム・バヤーティー</strong>の特徴的な四分音の動きを聴きます：</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 長3度・中立3度・短3度</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ マカーム・ラースト（350と1050セント）</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ マカーム・バヤーティー（150セントの動き）</button>
+          </div>
+        </div>
+
+        <h3>4. 南アジア（パキスタンとインド）：ラーガ、22のシュルティ、タンプーラ、ターラ</h3>
+        <p>
+          北インドとパキスタンの古典音楽には、声楽の<em>カヤール</em>、信仰の歌<em>カッワーリー</em>、シタール、サーランギー、バーンスリーなどがあります。すべては、途切れることのない、倍音豊かな1つの基準の上に成り立っています。<strong>タンプーラ</strong>のきらめく持続音（ふつう主音<code>サ</code>と5度<code>パ</code>）です。和音が根音から根音へ跳ばないので、平均律の折り合いも必要ありません。
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22のシュルティ（微分音の目印）：</strong><em>ラーガ</em>が使う主な音（<em>スヴァラ</em>）は5、6、7つですが、音程は、オクターブの中の<strong>22の細かな位置（シュルティ）</strong>から選ばれます。たとえばラーガ・バイラヴの、とても低い<code>アティ・コーマル・レ</code>は、主音<code>サ</code>の約90セント上。ピアノの短2度（100セント）より少し近く、夜明けの荘厳な重みを生みます。</li>
+          <li><strong>音と音の間で生きる（ミーンド、アーンドーラン、ガマク）：</strong>シタールや声では、飾りのないまっすぐな音は、物足りなく感じられることがよくあります。本当の芸は、<em>ミーンド</em>（音と音をつなぐなめらかなすべり）、<em>アーンドーラン</em>（微分音のまわりのゆっくりした揺れ）、<em>ガマク</em>（力強い装飾）に宿ります。音楽は、着いた先の音と同じくらい、その間の曲線の中に生きています。</li>
+          <li><strong>ラーガと時間：</strong>ラーガは、1つの旋律の人格のようなものです。上行（<em>アーローハ</em>）と下行（<em>アヴァローハ</em>）の決まり、中心になる音（<em>ヴァーディー</em>）、さらにふさわしい時刻（朝の<em>バイラヴ</em>、真夜中の<em>ダルバーリー・カーナダー</em>など）まで決まっています。</li>
+          <li><strong>ターラ（めぐる時間）：</strong><em>タブラ</em>のリズムは、小節線をまっすぐ進むのではなく、閉じた輪をめぐります。16拍（<em>ティーンタール</em>）、10拍（<em>ジャプタール</em>）、7拍（<em>ルーパク</em>）などです。そして、磁石のような1拍目、<strong>サム</strong>に、いつも戻ってきます。</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>聴く実験：タンプーラの持続音（サ–パ）の上のラーガ・バイラヴ</h4>
+          <p>とくに低い第2音（<code>アティ・コーマル・レ</code>）と、下げた第6音（<code>コーマル・ダ</code>）に注目しましょう。旋律は<code>サ</code>へ戻って落ち着きます：</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ ラーガ・バイラヴ（タンプーラと22シュルティの音程）</button>
+          </div>
+        </div>
+
+        <h3>5. インドネシア（ジャワとバリ）：ガムラン、スレンドロ、ペロッグ、海の波</h3>
+        <p>
+          ジャワとバリの青銅の合奏<strong>ガムラン</strong>ほど、西洋の常識を大きく揺さぶる伝統は、なかなかありません。<code>A = 440 Hz</code>のような共通の基準はなく、<strong>主なガムランの楽団は、それぞれ大切に守られた独自の調律をもっています！</strong> 2つの楽団がいっしょに演奏することさえ、ふつうはできません。どの楽団も、自分だけの生きた声を守っているのです。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>スレンドロ：ほぼ等しい5つの歩み</h5>
+            <p>オクターブを12ではなく、およそ<strong>5つの広い歩み</strong>に分けます。1つは平均して約<code>240セント</code>です。大切なのは、理想的なスレンドロには、西洋の長3度も、純正な5度や4度もないことです。耳を、西洋の三和音の習慣から解き放ってくれます。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>ペロッグとオンバック（きらめく「波」）</h5>
+            <p><strong>ペロッグ</strong>は、不均等な7つの音（狭い歩みと広い跳躍）をもち、そこから5音の旋法を選びます。バリのガムランでは、青銅の鍵盤打楽器を2台1組で調律します。少し低い<em>プングンバン</em>と、相棒の<em>プンギサップ</em>（<strong>5〜8 Hz高い</strong>）です。いっしょに鳴らすと<strong>オンバック</strong>（「海の波」）が生まれます。わざと作るうなりで、わずかなずれが、合奏の響きの魂として大切にされています。</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ スレンドロ（ほぼ等しい約240セント）</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ バリのオンバック（約7 Hzのうなり）</button>
+        </div>
+
+        <h3>6. サハラ以南のアフリカと東アジア：ポリリズム、ブルーノート、静けさの芸術</h3>
+        <ul class="article-steps-list">
+          <li><strong>サハラ以南のアフリカ – かみ合う輪とタイムライン：</strong>ヨーロッパの交響曲が縦の和声を織るのに対し、西アフリカや中央アフリカの伝統的な合奏は、息をのむようなリズムの網を作ります。対照的な拍を同時にかみ合わせ（<strong>3対4</strong>や<strong>3対2</strong>、本物の<em>ポリリズム</em>）、鉄のベルの不均等な型<strong>ベル・タイムライン</strong>（12/8の<code>x . x . x x . x . x . x</code>など）が全体を導きます。1つの声が支配するのではなく、みんなのかみ合いと<em>コール＆レスポンス</em>が、生きたグルーヴを生みます。</li>
+          <li><strong>西アフリカが、ブルース、ジャズ、ポップスを変えた（ブルーノート！）：</strong>奴隷として連れて来られたアフリカの人々が、北アメリカで西洋のギター、ピアノ、金管に出会ったとき、声のように自在に下がる3度、5度、7度は、平均律の固いフレットや鍵盤には収まりませんでした。この文化の出会いから、微分音の<strong>ブルーノート</strong>が生まれました。今のブルース、ゴスペル、ジャズ、ソウル、ロックの、表情豊かな鼓動です。</li>
+          <li><strong>東アジア – 音色、指の表情、「間（ま）」：</strong>中国の古典音楽（<em>古琴</em>には100を超える触れ方やすべりの技法があります）も、日本の音楽（竹の<em>尺八</em>など）も、五音音階を中心にすることが多く、音の揺れ、息の質感、そして<strong>間（ま）</strong>の美しさに、とても細やかな表情を込めます。音と音の<em>あいだ</em>の張りつめた静けさが、音そのものと同じくらいの重みをもちます。</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8のベル・タイムライン＋4対3のポリリズム</button>
+        </div>
+
+        <h3>7. 文化を見わたす4つの軸と、耳が得るもの</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. 音の材料と音律</strong>
+              <span>西洋：12の固定した100セントの歩み（12平均律）。世界：5音のスレンドロ（約240セント）、22のシュルティ、53コンマのマカーム、自在に動く声の中心音。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. 縦の構造と横の構造</strong>
+              <span>西洋の和声は、積み重ねた和音で動きます。マカームやラーガは、途切れない基準の音の上に、細やかな微分音の線を織ります。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. 理想の響き</strong>
+              <span>きれいに溶け合う響きか、バリの<em>オンバック</em>のきらめくうなりか、シタールの駒（<em>ジャワーリー</em>）が生む「ビーン」という倍音か、竹の息まじりの響き（尺八）か。日本の三味線の「さわり」も、同じ仲間です。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. 音楽の時間</strong>
+              <span>まっすぐ進む3/4や4/4の小節か、めぐる<em>ターラ</em>か、不均等な12/8のタイムラインか、ゆったりと瞑想的な静けさ（<em>間</em>）か。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>耳は何を得る？</strong> どの伝統も、それぞれ違う力を育てます。西洋の和声は、コードの働きや転調を聴く力を、マカームとラーガは<strong>微分音のレーダー</strong>と、歌や弦楽器の音程を、ガムランとアフリカのポリリズムは、小節線を数える癖を破り、グルーヴを体全体に根づかせます。Lauscherで音程を練習するとき、聴いているのは<em>名札ではなく、音の関係</em>です。その好奇心が、地球のすべての音楽文化への扉を開きます。
         </div>
       </div>
     `

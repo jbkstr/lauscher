@@ -1009,7 +1009,8 @@ function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false, scale
   const homeHi = activeKind === "home";
   const openHi = activeKind === "open";
   const pullHi = activeKind === "pull";
-  const names = scale === "harmonic-minor" ? getSolfegeScaleSteps("minor", scale).map(step => step.syllable)
+  const names = scale === "harmonic-minor" ? getSolfegeScaleSteps("minor", scale).map(step => getSolfegeSyllableName(step.syllable, "minor"))
+    : getAppLanguage() === "ja" ? getSolfegeScaleSteps(isMinor ? "minor" : "major").map(step => getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major"))
     : isMinor ? ["La", "Ti", "Do", "Re", "Mi", "Fa", "Si", "La"]
     : ["Do", "Re", "Mi", "Fa", "Sol", "La", "Ti", "Do"];
   const lblPull = escapeHtml(tr("zieht heim!", "pulls home!"));

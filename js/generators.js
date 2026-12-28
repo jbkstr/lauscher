@@ -1612,8 +1612,8 @@ function getSingDegreeLevelConfig(level = state?.settings?.singDegreeDifficulty)
   return SING_DEGREE_LEVELS[lvl] || SING_DEGREE_LEVELS[1];
 }
 
-function getSingDegreeStepLabel(step) {
-  return getSolfegeDisplayLabel(step?.syllable || "Do");
+function getSingDegreeStepLabel(step, tonality) {
+  return getSolfegeDisplayLabel(step?.syllable || "Do", tonality);
 }
 
 function generateSingDegreeExercise() {
@@ -1647,7 +1647,7 @@ function generateSingDegreeExercise() {
     const n = buildChordNotes(cadenceRootMidi, HARMONIC_DATA.degrees[dk]);
     return { notes: n.chordNotes, bass: n.bassNote };
   });
-  const stepLabel = getSingDegreeStepLabel(step);
+  const stepLabel = getSingDegreeStepLabel(step, tonality);
 
   state.currentExercise = {
     type: "sing-degree",
@@ -1671,7 +1671,7 @@ function generateSingDegreeExercise() {
       displayMain: stepLabel
     },
     bars: [
-      { symbol: keyInfo.keyName, label: tr("Tonart", "Key"), short: `${getSolfegeDisplayLabel("Do")} = ${midiToGermanNote(tonicMidi, keyInfo.preferFlat).replace(/[0-9]/g, "")}`, notes: [midiToNote(tonicMidi)], bass: null },
+      { symbol: keyInfo.keyName, label: tr("Tonart", "Key"), short: `${getSolfegeDisplayLabel("Do", tonality)} = ${midiToGermanNote(tonicMidi, keyInfo.preferFlat).replace(/[0-9]/g, "")}`, notes: [midiToNote(tonicMidi)], bass: null },
       { symbol: stepLabel, label: getLocalizedSolfegeStepLabel(step.key, step.label), short: stepLabel, notes: [midiToNote(targetMidi)], bass: null, key: step.key }
     ],
     choices: activeKeys,
@@ -1921,7 +1921,7 @@ function generateProdToneExercise() {
 
 function formatEqParamsLabel(boostDb, q) {
   const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
-  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, cs: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel, fi: commaLabel });
+  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, cs: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel, fi: commaLabel, pt: commaLabel, ja: `+${boostDb} dB • Q ${q}` });
 }
 
 function generateProdEqNoiseExercise() {
@@ -1980,7 +1980,7 @@ function getModesRootDisplayName(rootMidi) {
 
 function getModesRootSettingLabel(setting = getModesRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", da: "Automatisk", no: "Automatisk", pl: "Automatycznie", cs: "Automaticky", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα", fi: "Automaattinen" });
+  if (setting === "auto") return tr("Automatisch", "Automatic", { fr: "Automatique", es: "Automático", it: "Automatico", nl: "Automatisch", da: "Automatisk", no: "Automatisk", pl: "Automatycznie", cs: "Automaticky", tr: "Otomatik", uk: "Автоматично", ur: "خودکار", ar: "تلقائي", sv: "Automatiskt", el: "Αυτόματα", fi: "Automaattinen", pt: "Automático", ja: "自動" });
   return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(setting)]);
 }
 
@@ -2020,7 +2020,7 @@ function getChordRootBadgeText(ex) {
   const rootName = getChordRootKeyDisplayName(ex?.rootKey || state.currentKey);
   return getChordRootSetting() === "random"
     ? `${tr("Zufall", "Random")} • ${rootName} ▾`
-    : `${tf("Grundton {root}", "Root {root}", { root: rootName }, { fi: "Pohjasävel {root}" })} ▾`;
+    : `${tf("Grundton {root}", "Root {root}", { root: rootName }, { fi: "Pohjasävel {root}", pt: "Fundamental {root}", ja: "根音 {root}" })} ▾`;
 }
 
 function renderModesRootPopover() {
@@ -2036,8 +2036,8 @@ function renderModesRootPopover() {
     const curOct = state.settings.solfegeCustomOctave === "multi" ? "multi" : "single";
     const keyOrder = ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"];
     const rangeDefs = [
-      { id: "do-fa",  label: "Do–Fa" },
-      { id: "sol-do", label: "Sol–Do" },
+      { id: "do-fa",  label: getSolfegeRangeName("do-fa", curTonality) },
+      { id: "sol-do", label: getSolfegeRangeName("sol-do", curTonality) },
       { id: "full",   label: tr("Ganze Tonart", "Full Scale") }
     ];
     pop.innerHTML = `
@@ -2159,7 +2159,7 @@ function renderModesRootPopover() {
   if (isChordRootSelectableMode(exType)) {
     const currentChordRoot = getChordRootSetting();
     const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", cs: "Základní tón:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:" });
+    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", cs: "Základní tón:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:", pt: "Fundamental:", ja: "根音：" });
     const chordRootHint = tr(
       "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
       "“Random”: a new root after every task.",
@@ -2177,7 +2177,9 @@ function renderModesRootPopover() {
         ar: "«عشوائي»: نغمة أساسية جديدة بعد كل تمرين.",
         sv: "”Slump”: en ny grundton efter varje uppgift.",
         el: "«Τυχαία»: νέα θεμέλιος μετά από κάθε άσκηση.",
-        fi: "”Satunnainen”: uusi pohjasävel jokaisen tehtävän jälkeen."
+        fi: "”Satunnainen”: uusi pohjasävel jokaisen tehtävän jälkeen.",
+        pt: "“Aleatória”: uma nova fundamental depois de cada tarefa.",
+        ja: "「ランダム」：1問ごとに新しい根音になります。"
       }
     );
     pop.innerHTML = `
@@ -2202,7 +2204,7 @@ function renderModesRootPopover() {
   }
   const current = getModesRootSetting();
   const options = ["auto", ...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", cs: "Základní tón:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:" });
+  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", cs: "Základní tón:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:", pt: "Tônica:", ja: "主音：" });
   const hint = tr(
     "„Automatisch“: C auf den Stufen 1–2, wechselnd auf Stufe 3.",
     "“Automatic”: C on levels 1–2, changing on level 3.",
@@ -2220,7 +2222,9 @@ function renderModesRootPopover() {
       ar: "«تلقائي»: النغمة C في المستويين 1–2، ومتغيرة في المستوى 3.",
       sv: "”Automatiskt”: C på nivå 1–2, växlande på nivå 3.",
       el: "«Αυτόματα»: Ντο στα επίπεδα 1–2, εναλλαγή στο επίπεδο 3.",
-      fi: "”Automaattinen”: tasoilla 1–2 C, tasolla 3 vaihtuva."
+      fi: "”Automaattinen”: tasoilla 1–2 C, tasolla 3 vaihtuva.",
+      pt: "“Automática”: C nos níveis 1–2, variando no nível 3.",
+      ja: "「自動」：レベル1〜2はC、レベル3では変わります。"
     }
   );
   pop.innerHTML = `
@@ -2264,7 +2268,7 @@ function buildModesExercise(exType, level, levelCfg) {
     : (exType === "modes-cadence" ? "cadence" : "scale");
   const kindLabel = modeKind === "char"
     ? tr("Charakterton", "Color Tone")
-    : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop") : tr("Tonleiter", "Scale"));
+    : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ" }) : tr("Tonleiter", "Scale"));
 
   state.currentExercise = {
     type: exType,
@@ -3868,7 +3872,7 @@ function refreshExerciseLocalization(ex) {
     const modeKind = ex.modeKind || (ex.type === "modes-char" ? "char" : (ex.type === "modes-cadence" ? "cadence" : "scale"));
     const kindLabel = modeKind === "char"
       ? tr("Charakterton", "Color Tone")
-      : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop") : tr("Tonleiter", "Scale"));
+      : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ" }) : tr("Tonleiter", "Scale"));
     ex.levelLabel = getLocalizedModeLevelLabel(modeKind, ex.level);
     ex.keyName = `${tr("Grundton", "Root")} ${ex.rootLabel}`;
     Object.assign(ex.targetItem, def, { displayMain: def.roman });

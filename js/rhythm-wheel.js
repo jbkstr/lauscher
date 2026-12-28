@@ -30,7 +30,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1", en: "1", fr: "1", es: "1", it: "1", nl: "1", da: "1", no: "1",
       pl: "1",
-      cs: "1", tr: "1", uk: "1", ur: "1", ar: "1", sv: "1", el: "1", fi: "1"
+      cs: "1", tr: "1", uk: "1", ur: "1", ar: "1", sv: "1", el: "1", fi: "1", pt: "1", ja: "タン"
     },
     takadimi: "Ta",
     kodaly: "Ta"
@@ -49,7 +49,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 +", en: "1 &", fr: "1 et", es: "1 y", it: "1 e", nl: "1 en", da: "1 og", no: "1 og",
       pl: "1 i",
-      cs: "1 &", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و", sv: "1 och", el: "1 και", fi: "1 +"
+      cs: "1 &", tr: "1 ve", uk: "1 і", ur: "1 +", ar: "1 و", sv: "1 och", el: "1 και", fi: "1 +", pt: "1 e", ja: "タタ"
     },
     takadimi: "Ta-di",
     kodaly: "Ti-ti"
@@ -68,7 +68,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1-er-lei", en: "1-trip-let", fr: "1-2-3", es: "1-2-3", it: "1-2-3", nl: "1-tri-ool", da: "1-tri-ol", no: "1-tri-ol",
       pl: "1-2-3",
-      cs: "tri-o-la", tr: "1-2-3", uk: "1-2-3", ur: "1-2-3", ar: "1-2-3", sv: "1-tri-ol", el: "τρί-η-χο", fi: "tri-o-li"
+      cs: "tri-o-la", tr: "1-2-3", uk: "1-2-3", ur: "1-2-3", ar: "1-2-3", sv: "1-tri-ol", el: "τρί-η-χο", fi: "tri-o-li", pt: "ter-ci-na", ja: "タタタ"
     },
     takadimi: "Ta-ki-da",
     kodaly: "Tri-o-la"
@@ -87,7 +87,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 + a", en: "1 & a", fr: "1 et a", es: "1 y a", it: "1 e a", nl: "1 en a", da: "1 og a", no: "1 og a",
       pl: "1 i a",
-      cs: "1 & a", tr: "1 ve a", uk: "1 і а", ur: "1 + a", ar: "1 و أ", sv: "1 och a", el: "1 και α", fi: "1 + a"
+      cs: "1 & a", tr: "1 ve a", uk: "1 і а", ur: "1 + a", ar: "1 و أ", sv: "1 och a", el: "1 και α", fi: "1 + a", pt: "1 e a", ja: "タッタカ"
     },
     takadimi: "Ta-di-mi",
     kodaly: "Ti-tiri"
@@ -106,7 +106,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 e +", en: "1 e &", fr: "1 e et", es: "1 e y", it: "1 i e", nl: "1 e en", da: "1 e og", no: "1 e og",
       pl: "1 e i",
-      cs: "1 e &", tr: "1 e ve", uk: "1 є і", ur: "1 e +", ar: "1 إ و", sv: "1 e och", el: "1 ε και", fi: "1 e +"
+      cs: "1 e &", tr: "1 e ve", uk: "1 є і", ur: "1 e +", ar: "1 إ و", sv: "1 e och", el: "1 ε και", fi: "1 e +", pt: "1 i e", ja: "タカタッ"
     },
     takadimi: "Ta-ka-di",
     kodaly: "Tiri-ti"
@@ -125,7 +125,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 e · a", en: "1 e · a", fr: "1 e · a", es: "1 e · a", it: "1 i · a", nl: "1 e · a", da: "1 e · a", no: "1 e · a",
       pl: "1 e · a",
-      cs: "1 e · a", tr: "1 e · a", uk: "1 є · а", ur: "1 e · a", ar: "1 إ · أ", sv: "1 e · a", el: "1 ε · α", fi: "1 e · a"
+      cs: "1 e · a", tr: "1 e · a", uk: "1 є · а", ur: "1 e · a", ar: "1 إ · أ", sv: "1 e · a", el: "1 ε · α", fi: "1 e · a", pt: "1 i · a", ja: "タカーカ"
     },
     takadimi: "Ta-ka-mi",
     kodaly: "Ti-ta-ti"
@@ -144,7 +144,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 · · a", en: "1 · · a", fr: "1 · · a", es: "1 · · a", it: "1 · · a", nl: "1 · · a", da: "1 · · a", no: "1 · · a",
       pl: "1 · · a",
-      cs: "1 · · a", tr: "1 · · a", uk: "1 · · а", ur: "1 · · a", ar: "1 · · أ", sv: "1 · · a", el: "1 · · α", fi: "1 · · a"
+      cs: "1 · · a", tr: "1 · · a", uk: "1 · · а", ur: "1 · · a", ar: "1 · · أ", sv: "1 · · a", el: "1 · · α", fi: "1 · · a", pt: "1 · · a", ja: "タッカ"
     },
     takadimi: "Ta · mi",
     kodaly: "Tim-ri"
@@ -163,7 +163,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 e · ·", en: "1 e · ·", fr: "1 e · ·", es: "1 e · ·", it: "1 i · ·", nl: "1 e · ·", da: "1 e · ·", no: "1 e · ·",
       pl: "1 e · ·",
-      cs: "1 e · ·", tr: "1 e · ·", uk: "1 є · ·", ur: "1 e · ·", ar: "1 إ · ·", sv: "1 e · ·", el: "1 ε · ·", fi: "1 e · ·"
+      cs: "1 e · ·", tr: "1 e · ·", uk: "1 є · ·", ur: "1 e · ·", ar: "1 إ · ·", sv: "1 e · ·", el: "1 ε · ·", fi: "1 e · ·", pt: "1 i · ·", ja: "タカッ"
     },
     takadimi: "Ta-ka ·",
     kodaly: "Ri-tim"
@@ -182,7 +182,7 @@ const RHYTHM_WHEEL_FIGURES = [
     count: {
       de: "1 e + a", en: "1 e & a", fr: "1 e et a", es: "1 e y a", it: "1 i e a", nl: "1 e en a", da: "1 e og a", no: "1 e og a",
       pl: "1 e i a",
-      cs: "1 e & a", tr: "1 e ve a", uk: "1 є і а", ur: "1 e + a", ar: "1 إ و أ", sv: "1 e och a", el: "1 ε και α", fi: "1 e + a"
+      cs: "1 e & a", tr: "1 e ve a", uk: "1 є і а", ur: "1 e + a", ar: "1 إ و أ", sv: "1 e och a", el: "1 ε και α", fi: "1 e + a", pt: "1 i e a", ja: "タカタカ"
     },
     takadimi: "Ta-ka-di-mi",
     kodaly: "Tiri-tiri"
@@ -212,6 +212,7 @@ function getRhythmWheelCurrentLang() {
 }
 
 function getRhythmWheelDefaultLabelMode(lang) {
+  if (lang === "ja") return "count";
   return (lang === "de" || lang === "en") ? "words" : "takadimi";
 }
 

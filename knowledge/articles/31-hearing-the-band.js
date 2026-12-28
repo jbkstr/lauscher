@@ -22,7 +22,9 @@ registerArticle({
     "ar": "لماذا لا أسمع دائمًا إلا اللحن؟",
     "sv": "Varför hör jag alltid bara melodin?",
     "el": "Γιατί ακούω πάντα μόνο τη μελωδία;",
-    fi: "Miksi kuulen vain melodian?"
+    fi: "Miksi kuulen vain melodian?",
+    pt: "Por que só ouço a melodia?",
+    ja: "なぜメロディしか聞こえない？"
   }),
   subtitle: text({
     "de": "Finde Bass, Schlagzeug und Klavier im Klang der ganzen Band wieder.",
@@ -31,7 +33,7 @@ registerArticle({
     "es": "Distingue el bajo, la batería y el piano cuando toca toda la banda.",
     "it": "Ritrova il basso, la batteria e il pianoforte quando suona tutta la band.",
     "nl": "Herken bas, drums en piano als de hele band speelt.",
-    "da": "Find igen bas, trommer og piano når hele bandet spiller.",
+    "da": "Find igen bas, trommer og klaver når hele bandet spiller.",
     "no": "Finn igjen bass, trommer og piano når hele bandet spiller.",
     "pl": "Wyłów bas, perkusję i fortepian z brzmienia całego zespołu.",
     "cs": "Najdi basu, bicí a klavír ve zvuku celé kapely.",
@@ -41,7 +43,9 @@ registerArticle({
     "ar": "ميّز صوت الباص والطبول والبيانو حين تعزف الفرقة كلها.",
     "sv": "Hitta bas, trummor och piano när hela bandet spelar.",
     "el": "Ξεχώρισε το μπάσο, τα ντραμς και το πιάνο όταν παίζει όλο το συγκρότημα.",
-    fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa."
+    fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa.",
+    pt: "Destaque baixo, bateria e piano quando a banda inteira toca.",
+    ja: "バンド全体の演奏から、ベース、ドラム、ピアノを聴き取る"
   }),
   tag: text({
     "de": "Gezielt hinhören",
@@ -60,7 +64,9 @@ registerArticle({
     "ar": "الاستماع المركّز",
     "sv": "Riktat lyssnande",
     "el": "Εστιασμένη ακρόαση",
-    fi: "Kohdennettu kuuntelu"
+    fi: "Kohdennettu kuuntelu",
+    pt: "Escuta direcionada",
+    ja: "的をしぼって聴く"
   }),
   render: articleBody(html({
     de: `
@@ -297,22 +303,22 @@ registerArticle({
         <h2>Hvad nynner du bagefter?</h2>
         <p class="article-lead">Hør på bandet én gang. Når det bliver stille, nynner eller banker du det første du husker.</p>
         <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hele bandet</span><span class="demo-action">Afspil</span></button>
-        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller lagde mærke til de hurtige pianotoner eller dunkene fra stortrommen.</p>
+        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller lagde mærke til de hurtige klavertoner eller dunkene fra stortrommen.</p>
 
         <h3>Én stemme blandt mange</h3>
         <p>Tænk dig at du sidder sammen med venner rundt et fuldt bord. Alle snakker i munden på hinanden. Så hører du dit navn og kan pludselig følge samtalen i den anden enden af bordet.</p>
         <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsætter du gerne at følge den.</p>
-        <p>Hvordan finder du bassen? Giv øret noget at kende igen. Lauschebär ber resten af bandet tag en lille pause.</p>
+        <p>Hvordan finder du bassen? Giv øret noget at genkende. Lauschebär ber resten af bandet tag en lille pause.</p>
 
         <div class="article-highlight-box">
           <h3>Først alene, så sammen</h3>
-          <p>Vælg et instrument. Efter to takter begynder det igen, og de andre spiller med. Fortsæt at følge dit instrument. Du hører ofte bassen bedre med hovedtelefoner end gennem mobilhøjttaleren.</p>
+          <p>Vælg ét instrument. Efter to takter begynder det forfra, og resten af bandet spiller med. Bliv ved med at følge det samme instrument. Bassen er ofte nemmere at høre i hovedtelefoner end gennem telefonens højttaler.</p>
           <p><strong>Bas</strong> · Nyn med på de fire dybe toner. Hvilken vej hopper den sidste tone?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunket og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
+          <p><strong>Trommer</strong> · Slå på knæet, når du hører det dybe slag, og klap i hænderne, når du hører det lyse. Kan du blive ved, når resten af bandet kommer med?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Piano</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Afspil</span></button>
+          <p><strong>Klaver</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Klaver, så band</span><span class="demo-action">Afspil</span></button>
         </div>
 
         <h3>Nu uden forspring</h3>
@@ -321,7 +327,7 @@ registerArticle({
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Sammenlign de to sidste toner</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne endnu et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den andre.</p>
+            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne endnu et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den anden.</p>
           </div>
         </details>
 
@@ -708,6 +714,82 @@ registerArticle({
         <h3>Kokeile lempikappaleellasi</h3>
         <p>Valitse kertosäe, jonka osaat laulaa mukana. Kuuntele kerran ja taputa vain basson rytmi. Laula toisella kerralla mukana. Missä basso tekee jotain kiinnostavaa sillä aikaa, kun pidät pitkää säveltä?</p>
         <p>Myös suunta voi auttaa erottamaan soittimen. Harjoituksessa <strong>Äänikuva ja panorointi</strong> kuuntelet kuulokkeilla, missä kohdassa vasemman ja oikean välissä soitin on.</p>
+      </div>`,
+    pt: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>O que você vai repetir?</h2>
+        <p class="article-lead">Deixe a banda tocar uma vez. Quando ficar em silêncio, murmure ou bata a primeira coisa que ficou no seu ouvido.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>A banda inteira</span><span class="demo-action">Tocar</span></button>
+        <p>Foram quatro notas agudas, cada uma mais grave que a anterior? Você seguiu as cordas. Talvez tenham sido as notas rápidas do piano ou a batida grave do bumbo.</p>
+
+        <h3>Uma voz entre muitas</h3>
+        <p>Imagine uma mesa cheia de amigos. Todo mundo fala ao mesmo tempo. Aí você ouve o seu nome e, de repente, consegue acompanhar a conversa na outra ponta.</p>
+        <p>Na música, também dá para mudar o foco da atenção. Quando as notas têm o mesmo timbre e ficam na mesma altura ou andam em passos pequenos, é fácil ouvi-las como uma linha só. E, quando você começa a cantar junto na cabeça, costuma ficar com ela.</p>
+        <p>Então, como encontrar o baixo? Dê ao ouvido algo que ele reconheça. O Lauschebär pede ao resto da banda que espere um momento.</p>
+
+        <div class="article-highlight-box">
+          <h3>Primeiro sozinho, depois juntos</h3>
+          <p>Escolha um instrumento. Depois de dois compassos, ele recomeça, e os outros entram. Fique com a sua voz. Com fones, o baixo pode ser mais fácil de ouvir que no alto-falante do celular.</p>
+          <p><strong>Baixo</strong> · Murmure junto as quatro notas graves. Para que lado vai o salto da última?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Baixo, depois banda</span><span class="demo-action">Tocar</span></button>
+          <p><strong>Bateria</strong> · Bata no joelho com o golpe grave e bata palma no golpe mais claro. Você consegue continuar alternando quando a banda entra?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Bateria, depois banda</span><span class="demo-action">Tocar</span></button>
+          <p><strong>Piano</strong> · Caminhe com os dedos sobre a mesa nas quatro primeiras notas. Você ouve que o próximo grupo recomeça mais grave?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, depois banda</span><span class="demo-action">Tocar</span></button>
+        </div>
+
+        <h3>Agora sem ajuda</h3>
+        <p>Aqui está a mesma mixagem do começo. Siga o baixo até o fim. Na última nota, o baixo e as cordas se movem na mesma direção?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Ouvir a banda de novo</span><span class="demo-action">Tocar</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Comparar as duas últimas notas</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>O baixo salta <strong>para cima</strong>. Pouco depois, as cordas dão mais um passo <strong>para baixo</strong>. Toque o trecho duas vezes e desenhe cada movimento no ar com a mão, um de cada vez.</p>
+          </div>
+        </details>
+
+        <h3>Experimente com a sua música favorita</h3>
+        <p>Escolha um refrão que você sabe cantar. Na primeira vez, só bata o ritmo do baixo. Na segunda, cante junto. Onde o baixo faz algo interessante enquanto você segura uma nota longa?</p>
+        <p>A direção também ajuda a destacar um instrumento. Em <strong>Palco sonoro e panorama</strong>, use fones para descobrir onde ele está entre esquerda e direita.</p>
+      </div>`,
+    ja: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>最初に口ずさむのは、何？</h2>
+        <p class="article-lead">バンドの演奏を、1回鳴らしましょう。静かになったら、最初に耳に残ったものを、ハミングするか叩いてみます。</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>バンド全体</span><span class="demo-action">再生</span></button>
+        <p>だんだん低くなる、4つの高い音でしたか？ それならストリングスを追っていました。ピアノのすばやい音や、キックドラムの低い音が耳に残ったかもしれません。</p>
+
+        <h3>たくさんの声の中の、1つの声</h3>
+        <p>友だちと、にぎやかなテーブルに座っているところを思い浮かべてください。みんなが同時に話しています。そのとき、自分の名前が聞こえると、急に、いちばん端の会話も追えるようになります。</p>
+        <p>音楽でも、注意を移すことができます。音色が同じで、同じ高さか、小さな歩みで動く音は、1本の線として聞こえやすくなります。頭の中でいっしょに歌い始めると、その線についていきやすくなります。</p>
+        <p>では、ベースはどう見つける？ 耳に目印をあげましょう。Lauschebärが、ほかの楽器に少しの間休んでもらいます。</p>
+
+        <div class="article-highlight-box">
+          <h3>まずソロで、次にみんなで</h3>
+          <p>楽器を1つ選びましょう。2小節のあと、もう一度始まって、ほかの楽器も加わります。自分の声部についていきましょう。スマートフォンのスピーカーより、ヘッドホンのほうがベースを聴き取りやすくなります。</p>
+          <p><strong>ベース</strong> · 4つの低い音をいっしょにハミングしましょう。最後の音は、どちらへ跳びますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>ベース、次にバンド</span><span class="demo-action">再生</span></button>
+          <p><strong>ドラム</strong> · 低い音で膝を叩き、明るい音で手を叩きましょう。バンドが加わっても、交互に続けられますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>ドラム、次にバンド</span><span class="demo-action">再生</span></button>
+          <p><strong>ピアノ</strong> · 最初の4つの音に合わせて、指を机の上で歩かせましょう。次のまとまりが、また低いところから始まるのが聞こえますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>ピアノ、次にバンド</span><span class="demo-action">再生</span></button>
+        </div>
+
+        <h3>今度は、目印なしで</h3>
+        <p>はじめに聴いたのと同じミックスです。最後までベースを追いましょう。ベースとストリングスは、最後の音で同じ方向へ動きますか？</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>もう一度バンドを聴く</span><span class="demo-action">再生</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>最後の2つの音を比べる</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>ベースは<strong>上へ</strong>跳びます。少しあとに、ストリングスがもう1歩<strong>下へ</strong>進みます。例を2回鳴らして、それぞれの動きを、1つずつ手で空中に描いてみましょう。</p>
+          </div>
+        </details>
+
+        <h3>好きな曲で試してみる</h3>
+        <p>いっしょに歌えるサビを選びます。1回目は、ベースのリズムだけを叩きます。2回目は、いっしょに歌います。自分が長い音を伸ばしている間、ベースがおもしろい動きをするのはどこですか？</p>
+        <p>方向も、楽器を聴き取る助けになります。<strong>ステレオ音場と定位</strong>の練習では、ヘッドホンで、楽器が左右のどこにあるかを聴き分けます。</p>
       </div>`
   }))
 });

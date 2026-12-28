@@ -231,7 +231,7 @@ const report = {
   }
 };
 
-const langs = ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "cs"];
+const langs = ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
 const I18N_STATIC = vm.runInContext("I18N_STATIC", sandbox);
 const I18N_STATIC_BY_LANG = vm.runInContext("I18N_STATIC_BY_LANG", sandbox);
 const LOCALIZED_TABLES_BY_LANG = vm.runInContext("LOCALIZED_TABLES_BY_LANG", sandbox);
@@ -247,8 +247,8 @@ for (const lang of ["de", "en", ...langs]) {
   }
 }
 
-// 1. Check index.html data-i18n keys across all 17 languages
-const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], da: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [], el: [], fi: [], cs: [] };
+// 1. Check index.html data-i18n keys across all 19 languages
+const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], nl: [], da: [], no: [], pl: [], tr: [], uk: [], ur: [], ar: [], sv: [], el: [], fi: [], pt: [], ja: [], cs: [] };
 for (const key of staticKeys) {
   const base = I18N_STATIC[key];
   if (!base || typeof base.de !== "string") missingStaticByLang.de.push(key);
@@ -387,7 +387,7 @@ function extractCallSkeleton(src, openParenIdx) {
 }
 
 const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,)/g;
-const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), nl: new Set(), da: new Set(), no: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set(), sv: new Set(), el: new Set(), fi: new Set(), cs: new Set() };
+const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), nl: new Set(), da: new Set(), no: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set(), sv: new Set(), el: new Set(), fi: new Set(), pt: new Set(), ja: new Set(), cs: new Set() };
 for (const rel of appScripts) {
   const src = fs.readFileSync(path.join(root, rel), "utf8");
   let m;
@@ -720,7 +720,7 @@ def main() -> int:
         test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
-        f"{stats.get('staticKeys', '?')} data-i18n-Keys (17 Sprachen), "
+        f"{stats.get('staticKeys', '?')} data-i18n-Keys (19 Sprachen), "
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
         + (f", Glossar ({glossary_stats['terms']} Begriffe)" if glossary_stats and glossary_stats.get("terms") else "")

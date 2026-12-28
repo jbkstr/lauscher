@@ -22,7 +22,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "التطابق التام (أونيسون)",
       sv: "Ren prim",
       el: "Καθαρή ταυτοφωνία",
-      fi: "Puhdas priimi"
+      fi: "Puhdas priimi",
+      pt: "Uníssono justo",
+      ja: "完全1度"
     }),
     semitones: 0,
     ratio: "1 : 1",
@@ -43,7 +45,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 1 : 1 تعني أن النغمتين تهتزان بالسرعة نفسها تماماً. بينما تُكمل النغمة الأولى دورة واحدة، تُكمل النغمة الثانية دورة واحدة — فهما نفس الطبقة الصوتية تماماً.",
       sv: "1 : 1 betyder att båda tonerna svänger exakt lika snabbt. När ton 1 gör en svängning gör ton 2 också en. Det är precis samma tonhöjd.",
       el: "1 : 1 σημαίνει ότι και οι δύο νότες πάλλονται ακριβώς με την ίδια ταχύτητα. Όσο η νότα 1 κάνει έναν κύκλο, κάνει έναν και η νότα 2. Είναι το ίδιο ακριβώς ύψος.",
-      fi: "1 : 1 tarkoittaa, että molemmat sävelet värähtelevät täsmälleen yhtä nopeasti. Kun 1. sävel tekee yhden värähdyksen, myös 2. sävel tekee yhden – ne ovat sama sävelkorkeus."
+      fi: "1 : 1 tarkoittaa, että molemmat sävelet värähtelevät täsmälleen yhtä nopeasti. Kun 1. sävel tekee yhden värähdyksen, myös 2. sävel tekee yhden – ne ovat sama sävelkorkeus.",
+      pt: "1 : 1 significa que as duas notas vibram exatamente na mesma velocidade. Enquanto a nota 1 completa um ciclo, a nota 2 também completa um. Elas têm a mesma altura.",
+      ja: "1 : 1は、2つの音がまったく同じ速さで振動しているという意味です。1つ目の音が1回振動する間に、2つ目の音も1回振動します。つまり、まったく同じ高さの音です。"
     }),
     category: "pure",
     mood: text({
@@ -63,7 +67,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "اندماج كامل، نقطة استقرار، تطابق تام",
       sv: "Total sammansmältning, vila, identitet",
       el: "Απόλυτη ένωση, σημείο ηρεμίας, ταυτότητα",
-      fi: "Täydellinen sulautuminen, lepopiste, samuus"
+      fi: "Täydellinen sulautuminen, lepopiste, samuus",
+      pt: "Fusão total, repouso, identidade",
+      ja: "完全な溶け合い、落ち着き、同一"
     }),
     physics: text({
       "de": "Beide Töne haben exakt dieselbe Frequenz (z. B. 261,6 Hz und 261,6 Hz). Die Schallwellen liegen deckungsgleich übereinander.",
@@ -82,7 +88,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تشترك النغمتان في التردد نفسه بالضبط (مثلاً 261.6 Hz و 261.6 Hz). تتطابق موجاتهما الصوتية في انسجام كامل.",
       sv: "Båda tonerna har exakt samma frekvens (t.ex. 261,6 Hz och 261,6 Hz). Ljudvågorna täcker varandra helt.",
       el: "Οι δύο νότες έχουν ακριβώς την ίδια συχνότητα (π.χ. 261,6 Hz και 261,6 Hz). Τα κύματά τους συμπίπτουν απόλυτα.",
-      fi: "Molemmilla sävelillä on täsmälleen sama taajuus (esim. 261,6 Hz ja 261,6 Hz). Niiden ääniaallot osuvat täysin päällekkäin."
+      fi: "Molemmilla sävelillä on täsmälleen sama taajuus (esim. 261,6 Hz ja 261,6 Hz). Niiden ääniaallot osuvat täysin päällekkäin.",
+      pt: "As duas notas têm exatamente a mesma frequência (por exemplo, 261,6 Hz e 261,6 Hz). As ondas se sobrepõem em alinhamento completo.",
+      ja: "2つの音は、まったく同じ周波数です（たとえば261.6 Hzと261.6 Hz）。音の波がぴったり重なります。"
     }),
     songsAsc: text({
       "de": "„One Note Samba“ (Strophenmelodie auf einem Ton), Anfang von „Thank You for the Music“ (ABBA – erste zwei Silben)",
@@ -101,7 +109,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«One Note Samba» (لحن المقطع على نغمة واحدة)، بداية «Thank You for the Music» (ABBA – أول مقطعين)",
       sv: "”One Note Samba” (versmelodin på en enda ton), början av ”Thank You for the Music” (ABBA – de två första stavelserna)",
       el: "«One Note Samba» (μελωδία του κουπλέ σε μία μόνο νότα), αρχή του «Thank You for the Music» (ABBA, οι δύο πρώτες συλλαβές)",
-      fi: "”One Note Samba” (säkeistön melodia yhdellä sävelellä), ”Thank You for the Music” (ABBA – alun kaksi ensimmäistä tavua)"
+      fi: "”One Note Samba” (säkeistön melodia yhdellä sävelellä), ”Thank You for the Music” (ABBA – alun kaksi ensimmäistä tavua)",
+      pt: "“Samba de uma nota só” (Tom Jobim, melodia da estrofe em uma única nota), começo de “Thank You for the Music” (ABBA, duas primeiras sílabas)",
+      ja: "「ワン・ノート・サンバ」（同じ高さが続く歌い出し）、ABBA「サンキュー・フォー・ザ・ミュージック」の冒頭（最初の2音節）"
     }),
     songsDesc: text({
       "de": "Jeder wiederholte Ton in Rhythmus-Hooks (z. B. „Poker Face“ – Lady Gaga im Intro)",
@@ -120,7 +130,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أي نغمة متكررة في مقاطع إيقاعية (مثلاً مقدمة «Poker Face» لـ Lady Gaga)",
       sv: "Varje upprepad ton i rytmiska hookar (t.ex. introt till Lady Gagas ”Poker Face”)",
       el: "Κάθε νότα που επαναλαμβάνεται σε ρυθμικά hook (π.χ. η αρχή του «Poker Face» της Lady Gaga)",
-      fi: "Mikä tahansa toistuva sävel rytmisissä koukuissa (esim. Lady Gagan ”Poker Face”, intro)"
+      fi: "Mikä tahansa toistuva sävel rytmisissä koukuissa (esim. Lady Gagan ”Poker Face”, intro)",
+      pt: "Qualquer nota repetida em ganchos rítmicos (por exemplo, a introdução de “Poker Face”, de Lady Gaga)",
+      ja: "リズミカルなフックで繰り返される音（レディー・ガガ「ポーカー・フェイス」の冒頭など）"
     })
   },
   {
@@ -143,7 +155,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ثانية صغيرة",
       sv: "Liten sekund",
       el: "Μικρή δευτέρα",
-      fi: "Pieni sekunti"
+      fi: "Pieni sekunti",
+      pt: "2ª menor",
+      ja: "短2度"
     }),
     semitones: 1,
     ratio: "16 : 15",
@@ -164,7 +178,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 16 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل جداً من النغمة الأدنى. لا تلتقي قممهما إلا مرة كل 16 دورة (أو 15 للنغمة الأدنى) — مما يُحدث تذبذباً صوتياً حاداً بينهما.",
       sv: "16 : 15 betyder att den övre tonen svänger bara lite snabbare än den undre. Topparna möts först efter 16 svängningar (eller 15 i den undre tonen), och däremellan uppstår skarp friktion.",
       el: "16 : 15 σημαίνει ότι η ψηλότερη νότα πάλλεται ελάχιστα πιο γρήγορα από τη χαμηλότερη. Οι κορυφές τους συναντιούνται μόνο κάθε 16 κύκλους (15 της χαμηλής) και ενδιάμεσα γεννιούνται έντονα διακροτήματα.",
-      fi: "16 : 15 tarkoittaa, että korkeampi sävel värähtelee vain hiukan nopeammin kuin matalampi. Huiput osuvat yhteen vasta joka 16. värähdyksellä (matalammalla sävelellä joka 15.) – välissä syntyy terävää huojuntaa."
+      fi: "16 : 15 tarkoittaa, että korkeampi sävel värähtelee vain hiukan nopeammin kuin matalampi. Huiput osuvat yhteen vasta joka 16. värähdyksellä (matalammalla sävelellä joka 15.) – välissä syntyy terävää huojuntaa.",
+      pt: "16 : 15 significa que a nota de cima vibra só um pouquinho mais rápido que a de baixo. Os picos só coincidem a cada 16 ciclos (ou 15 da nota grave), e nesse meio-tempo surge um batimento forte.",
+      ja: "16 : 15は、上の音が下の音よりほんの少しだけ速く振動しているという意味です。波の山がそろうのは16回に1度（下の音では15回に1度）だけ。その間に、鋭いうなりが生まれます。"
     }),
     category: "tension",
     mood: text({
@@ -184,7 +200,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "مشدود، متسلل، غامض، مُلحّ (النغمة الحساسة!)",
       sv: "Hårt spänd, smygande, mystisk, angelägen (ledton!)",
       el: "Σφιγμένη, καραδοκεί, μυστηριώδης, επίμονη (προσαγωγέας!)",
-      fi: "Kireä, vaaniva, salaperäinen, kiirehtivä (johtosävel!)"
+      fi: "Kireä, vaaniva, salaperäinen, kiirehtivä (johtosävel!)",
+      pt: "Tensa, espreitando, misteriosa, urgente (sensível!)",
+      ja: "張りつめた、忍び寄る、謎めいた、差し迫った（導音！）"
     }),
     physics: text({
       "de": "Erst nach 16 Schwingungen des oberen Tons treffen die Wellen wieder zusammen. Im Ohr liegen beide Töne so nah beieinander, dass eine deutliche akustische Reibung (Rauigkeit) entsteht.",
@@ -203,7 +221,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تستغرق الموجتان 16 دورة لإعادة التزامن. وبسبب تقارب الطبقتين الشديد على الغشاء القاعدي للأذن الداخلية، ينشأ احتكاك صوتي مسموع بوضوح.",
       sv: "Vågorna behöver 16 svängningar för att mötas igen. Eftersom tonerna ligger så nära varandra på basilarmembranet i innerörat uppstår en tydligt hörbar strävhet.",
       el: "Τα κύματα χρειάζονται 16 κύκλους για να ξανασυναντηθούν. Επειδή οι δύο νότες βρίσκονται πολύ κοντά πάνω στη βασική μεμβράνη του εσωτερικού αυτιού, ακούγεται έντονη τραχύτητα.",
-      fi: "Aallot tarvitsevat 16 värähdystä osuakseen taas yhteen. Koska molemmat sävelet ovat sisäkorvan basilaarikalvolla aivan vierekkäin, ne tuottavat selvästi kuuluvaa karheutta."
+      fi: "Aallot tarvitsevat 16 värähdystä osuakseen taas yhteen. Koska molemmat sävelet ovat sisäkorvan basilaarikalvolla aivan vierekkäin, ne tuottavat selvästi kuuluvaa karheutta.",
+      pt: "As ondas levam 16 ciclos para se reencontrar. Como as duas notas ficam muito próximas na membrana basilar do ouvido interno, a aspereza é bem audível.",
+      ja: "波が再びそろうまで、16回の振動が必要です。2つの音は内耳の基底膜の上でとても近くにあるので、はっきりとしたざらつきが聞こえます。"
     }),
     songsAsc: text({
       "de": "„Der weiße Hai“ (Jaws-Thema: Dü-düm…), „Pink Panther“ (Auftakt), „Für Elise“ (als Wechselnote E–Dis–E)",
@@ -222,7 +242,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "لحن فيلم «Jaws» (الفك المفترس)، «Pink Panther» (الخطوة الكروماتية الافتتاحية)، «Für Elise» (الموتيف E–D#–E)",
       sv: "”Hajen” (Jaws-temat: du-dum…), ”Rosa pantern” (det första kromatiska steget), ”Für Elise” (motivet E–Diss–E)",
       el: "Θέμα του «Jaws» (ντα-νταμ…), «Pink Panther» (πρώτο χρωματικό βήμα), «Για την Ελίζα» (μοτίβο μι–ρε♯–μι)",
-      fi: "”Tappajahain” teema (duu-dum…), ”Vaaleanpunainen pantteri” (alun kromaattinen askel), ”Für Elise” (aihe E–Dis–E)"
+      fi: "”Tappajahain” teema (duu-dum…), ”Vaaleanpunainen pantteri” (alun kromaattinen askel), ”Für Elise” (aihe E–Dis–E)",
+      pt: "Tema de “Tubarão” (tum-dum…), “A Pantera Cor-de-Rosa” (passo cromático inicial), “Für Elise” (motivo Mi–Ré♯–Mi)",
+      ja: "「ジョーズ」のテーマ（ダーダン…）、「ピンク・パンサー」（冒頭の半音の動き）、「エリーゼのために」（E–D♯–Eの動き）"
     }),
     songsDesc: text({
       "de": "„Für Elise“ (Beethoven – die ersten zwei Töne E → Dis), „Joy to the World“ (erster Schritt abwärts)",
@@ -241,7 +263,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Für Elise» (بيتهوفن – أول نغمتين E → D#)، «Joy to the World» (أول خطوة هابطة)",
       sv: "”Für Elise” (Beethoven – de två första tonerna E → Diss), ”Joy to the World” (det första steget nedåt)",
       el: "«Για την Ελίζα» (Μπετόβεν, οι δύο πρώτες νότες μι → ρε♯), «Joy to the World» (πρώτο βήμα προς τα κάτω)",
-      fi: "”Für Elise” (Beethoven – kaksi ensimmäistä säveltä E → Dis), ”Joy to the World” (ensimmäinen askel alaspäin)"
+      fi: "”Für Elise” (Beethoven – kaksi ensimmäistä säveltä E → Dis), ”Joy to the World” (ensimmäinen askel alaspäin)",
+      pt: "“Für Elise” (Beethoven, duas primeiras notas Mi → Ré♯), “Joy to the World” (primeiro passo para baixo)",
+      ja: "「エリーゼのために」（ベートーヴェン、最初の2音E → D♯）、「もろびとこぞりて」（最初の下行）"
     })
   },
   {
@@ -264,7 +288,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ثانية كبيرة",
       sv: "Stor sekund",
       el: "Μεγάλη δευτέρα",
-      fi: "Suuri sekunti"
+      fi: "Suuri sekunti",
+      pt: "2ª maior",
+      ja: "長2度"
     }),
     semitones: 2,
     ratio: "9 : 8",
@@ -285,7 +311,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 9 : 8 تعني أن 8 اهتزازات من النغمة الأدنى تتزامن مع 9 اهتزازات من النغمة الأعلى. قريبتان بما يكفي للشعور بالاتصال، ومنفتحتان بما يكفي لتبدو كخطوة لحنية واضحة.",
       sv: "9 : 8 betyder att 8 svängningar i den undre tonen motsvarar 9 i den övre. Så nära att tonerna hör ihop, men så långt ifrån att det låter som ett tydligt melodiskt steg.",
       el: "9 : 8 σημαίνει ότι 8 ταλαντώσεις της χαμηλής νότας συναντούν 9 της ψηλής. Αρκετά κοντά για να νιώθεις τη σύνδεση, αρκετά ανοιχτά για να ακούγεται καθαρό μελωδικό βήμα.",
-      fi: "9 : 8 tarkoittaa, että matalamman sävelen 8 värähdystä vastaa korkeamman 9 värähdystä. Tarpeeksi lähellä tuntuakseen yhteenkuuluvalta, tarpeeksi avoin kuulostaakseen selvältä melodian askeleelta."
+      fi: "9 : 8 tarkoittaa, että matalamman sävelen 8 värähdystä vastaa korkeamman 9 värähdystä. Tarpeeksi lähellä tuntuakseen yhteenkuuluvalta, tarpeeksi avoin kuulostaakseen selvältä melodian askeleelta.",
+      pt: "9 : 8 significa que 8 vibrações da nota grave coincidem com 9 da nota aguda. Perto o bastante para parecerem ligadas e abertas o bastante para soar como um passo melódico claro.",
+      ja: "9 : 8は、下の音が8回振動する間に、上の音が9回振動するという意味です。つながりを感じられるほど近く、はっきりした旋律の一歩に聞こえるだけの幅もあります。"
     }),
     category: "major",
     mood: text({
@@ -305,7 +333,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "خطوة طبيعية، سردية، منفتحة، بداية لحن",
       sv: "Naturligt gångsteg, berättande, öppet, början på en melodi",
       el: "Φυσικό βήμα περπατήματος, αφηγηματική, ανοιχτή, αρχή μιας μελωδίας",
-      fi: "Luonnollinen kävelyaskel, kertova, avoin, melodian alku"
+      fi: "Luonnollinen kävelyaskel, kertova, avoin, melodian alku",
+      pt: "Passo natural, narrativa, aberta, começo de melodia",
+      ja: "自然な歩み、語りかけるよう、開けた、メロディの始まり"
     }),
     physics: text({
       "de": "Das Verhältnis 9:8 entsteht, wenn man zwei reine Quinten übereinanderschichtet und eine Oktave abzieht. Es klingt wie eine sanfte Bewegung weg vom Grundton.",
@@ -324,7 +354,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تنشأ النسبة 9:8 طبيعياً بتراكم خامستين تامتين ثم الهبوط بأوكتاف. تبدو كخطوة لطيفة للانطلاق من نقطة القرار.",
       sv: "Förhållandet 9:8 uppstår av sig självt när du staplar två rena kvinter och går ner en oktav. Det låter som ett mjukt steg hemifrån.",
       el: "Η αναλογία 9:8 βγαίνει φυσικά όταν στοιβάξεις δύο φυσικές πέμπτες και κατέβεις μία οκτάβα. Ακούγεται σαν απαλό βήμα μακριά από το σπίτι.",
-      fi: "Suhde 9:8 syntyy luontevasti, kun kaksi puhdasta kvinttiä pinotaan päällekkäin ja laskeudutaan oktaavi. Se kuulostaa lempeältä askeleelta poispäin kotoa."
+      fi: "Suhde 9:8 syntyy luontevasti, kun kaksi puhdasta kvinttiä pinotaan päällekkäin ja laskeudutaan oktaavi. Se kuulostaa lempeältä askeleelta poispäin kotoa.",
+      pt: "A proporção 9:8 surge ao empilhar duas quintas puras e descer uma oitava. Soa como um passo suave para longe de casa.",
+      ja: "9:8の比は、純正な5度を2つ重ねて1オクターブ下げると、自然に生まれます。家からそっと一歩踏み出すような響きです。"
     }),
     songsAsc: text({
       "de": "„Happy Birthday“ (zweiter auf dritten Ton: „Hap-py BIRTH-day“), „Stille Nacht“, „Alle meine Entchen“ (C → D)",
@@ -343,7 +375,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Happy Birthday»، «Silent Night»، «Frère Jacques» (أول نغمتين C → D)",
       sv: "”Happy Birthday” (”Hap-py BIRTH-day”), ”Stilla natt”, ”Broder Jakob” (de två första tonerna C → D)",
       el: "«Happy Birthday» («Hap-py BIRTH-day»), «Άγια Νύχτα», «Frère Jacques» (οι δύο πρώτες νότες ντο → ρε)",
-      fi: "”Paljon onnea vaan” (toisesta kolmanteen säveleen: ”Pal-JON ON-nea”), ”Jouluyö, juhlayö”, ”Jaakko kulta” (kaksi ensimmäistä säveltä C → D)"
+      fi: "”Paljon onnea vaan” (toisesta kolmanteen säveleen: ”Pal-JON ON-nea”), ”Jouluyö, juhlayö”, ”Jaakko kulta” (kaksi ensimmäistä säveltä C → D)",
+      pt: "“Parabéns pra você” (da 2ª para a 3ª nota: “Pa-ra-béns”), “Noite feliz”, “Frère Jacques” (duas primeiras notas Dó → Ré)",
+      ja: "「チューリップ」（「さいた」の最初の2音ド → レ）、「かえるの合唱」、「さくらさくら」（「さくら」のラ → シ）、「ハッピー・バースデー・トゥー・ユー」"
     }),
     songsDesc: text({
       "de": "„Yesterday“ (The Beatles – „Yes-ter-day“), „Mary Had a Little Lamb“",
@@ -362,7 +396,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Yesterday» (The Beatles – «Yes-ter-day»)، «Mary Had a Little Lamb»",
       sv: "”Yesterday” (The Beatles – ”Yes-ter-day”), ”Mary Had a Little Lamb”",
       el: "«Yesterday» (The Beatles, «Yes-ter-day»), «Mary Had a Little Lamb»",
-      fi: "”Yesterday” (The Beatles – ”Yes-ter-day”), ”Mary Had a Little Lamb”"
+      fi: "”Yesterday” (The Beatles – ”Yes-ter-day”), ”Mary Had a Little Lamb”",
+      pt: "“Yesterday” (The Beatles, “Yes-ter-day”), “Atirei o pau no gato” (“A-ti-rei”)",
+      ja: "「メリーさんのひつじ」、「イエスタデイ」（ザ・ビートルズ、歌い出し）"
     })
   },
   {
@@ -385,7 +421,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ثالثة صغيرة",
       sv: "Liten ters",
       el: "Μικρή τρίτη",
-      fi: "Pieni terssi"
+      fi: "Pieni terssi",
+      pt: "Terça menor",
+      ja: "短3度"
     }),
     semitones: 3,
     ratio: "6 : 5",
@@ -406,7 +444,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 6 : 5 تعني أنه بينما تهتز النغمة الأدنى 5 مرات، تهتز النغمة الأعلى 6 مرات. نسبة متماسكة ومستقرة تمنح صوتاً دافئاً وسلساً ومفعماً بالتعبير.",
       sv: "6 : 5 betyder att den övre tonen svänger 6 gånger medan den undre svänger 5. Ett tätt, stabilt förhållande som låter varmt, mjukt och uttrycksfullt.",
       el: "6 : 5 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 5 φορές, η ψηλή πάλλεται 6. Μια μικρή, σταθερή αναλογία που ακούγεται ζεστή, απαλή και πολύ εκφραστική.",
-      fi: "6 : 5 tarkoittaa, että kun matalampi sävel värähtelee 5 kertaa, korkeampi värähtelee 6 kertaa. Tiivis, vakaa suhde, joka kuulostaa lämpimältä, pehmeältä ja hyvin ilmeikkäältä."
+      fi: "6 : 5 tarkoittaa, että kun matalampi sävel värähtelee 5 kertaa, korkeampi värähtelee 6 kertaa. Tiivis, vakaa suhde, joka kuulostaa lämpimältä, pehmeältä ja hyvin ilmeikkäältä.",
+      pt: "6 : 5 significa que, enquanto a nota grave vibra 5 vezes, a aguda vibra 6. Uma proporção compacta e estável, que soa quente, macia e muito expressiva.",
+      ja: "6 : 5は、下の音が5回振動する間に、上の音が6回振動するという意味です。まとまりのよい安定した比で、温かく、やわらかく、表情豊かに響きます。"
     }),
     category: "minor",
     mood: text({
@@ -426,7 +466,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تأملي، دافئ، حزين قليلاً، حميمي وعميق",
       sv: "Eftertänksam, varm, melankolisk, jordig och intim",
       el: "Στοχαστική, ζεστή, μελαγχολική, γήινη και οικεία",
-      fi: "Mietteliäs, lämmin, kaihoisa, maanläheinen ja läheinen"
+      fi: "Mietteliäs, lämmin, kaihoisa, maanläheinen ja läheinen",
+      pt: "Pensativa, quente, melancólica, terrena e íntima",
+      ja: "もの思いにふけるよう、温かい、哀愁のある、素朴で親密"
     }),
     physics: text({
       "de": "Mit 6:5 ist das Verhältnis noch sehr glatt (Konsonanz), liegt aber tiefer als die große Terz – das Grundrezept für jeden Moll-Akkord.",
@@ -445,7 +487,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "عند النسبة 6:5 يظل التوافق سلساً جداً (مؤتلفاً)، لكنه أخفض من الثالثة الكبيرة — وهو القلب العاطفي لكل تآلف صغير.",
       sv: "Med 6:5 är förhållandet fortfarande mycket enkelt (konsonant), men tonen ligger lägre än i den stora tersen. Det är den känslomässiga kärnan i varje mollackord.",
       el: "Στο 6:5 η αναλογία είναι ακόμη πολύ ομαλή (σύμφωνη), αλλά πιο μικρή από τη μεγάλη τρίτη. Είναι ο συναισθηματικός πυρήνας κάθε ελάσσονας συγχορδίας.",
-      fi: "Suhde 6:5 on yhä hyvin sulava (konsonoiva), mutta pienempi kuin suuri terssi – jokaisen mollisoinnun tunteen ydin."
+      fi: "Suhde 6:5 on yhä hyvin sulava (konsonoiva), mutta pienempi kuin suuri terssi – jokaisen mollisoinnun tunteen ydin.",
+      pt: "Com 6:5, a proporção ainda é bem suave (consonante), mas fica abaixo da 3ª maior. É o coração emocional de todo acorde menor.",
+      ja: "6:5の比はまだとてもなめらか（協和）ですが、長3度より低い位置にあります。すべての短三和音の、感情の核となる音程です。"
     }),
     songsAsc: text({
       "de": "„Seven Nation Army“ (The White Stripes – erster Sprung im Bass-Riff), „Greensleeves“, „Smoke on the Water“ (erster Schritt)",
@@ -464,7 +508,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Seven Nation Army» (The White Stripes – أول قفزة في الريف)، «Greensleeves»، «Smoke on the Water» (أول خطوة)",
       sv: "”Seven Nation Army” (The White Stripes – riffets första språng), ”Greensleeves”, ”Smoke on the Water” (första steget)",
       el: "«Seven Nation Army» (The White Stripes, πρώτο πήδημα του ριφ), «Greensleeves», «Smoke on the Water» (πρώτο βήμα)",
-      fi: "”Seven Nation Army” (The White Stripes – riffin ensimmäinen hyppy), ”Greensleeves”, ”Smoke on the Water” (ensimmäinen askel)"
+      fi: "”Seven Nation Army” (The White Stripes – riffin ensimmäinen hyppy), ”Greensleeves”, ”Smoke on the Water” (ensimmäinen askel)",
+      pt: "“Seven Nation Army” (The White Stripes, primeiro salto do riff), “Greensleeves”, “Smoke on the Water” (primeiro passo)",
+      ja: "「春の小川」（「はるの」のミ → ソ）、「グリーンスリーブス」、「スモーク・オン・ザ・ウォーター」（最初の動き）、「セヴン・ネイション・アーミー」（リフの最初の跳躍）"
     }),
     songsDesc: text({
       "de": "„Kuckucksruf“ im Wald (und „Kuckuck, Kuckuck, ruft’s aus dem Wald“), „Hey Jude“ (The Beatles – „Hey Jude“)",
@@ -483,7 +529,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Hey Jude» (The Beatles – «Hey Jude»)، نداء طائر الوقواق الكلاسيكي، «This Old Man»",
       sv: "”Hey Jude” (The Beatles – ”Hey Jude”), gökens klassiska rop i skogen, ”This Old Man”",
       el: "«Hey Jude» (The Beatles, «Hey Jude»), το κλασικό κάλεσμα του κούκου στο δάσος, «This Old Man»",
-      fi: "Käen kukunta metsässä, ”Hey Jude” (The Beatles – ”Hey Jude”)"
+      fi: "Käen kukunta metsässä, ”Hey Jude” (The Beatles – ”Hey Jude”)",
+      pt: "“Hey Jude” (The Beatles, “Hey Jude”), “Garota de Ipanema” (“O-lha”), o canto do cuco",
+      ja: "「ちょうちょう」（ソ → ミ）、「どんぐりころころ」、カッコウの鳴き声、「ヘイ・ジュード」（ザ・ビートルズ、歌い出し）"
     })
   },
   {
@@ -506,7 +554,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ثالثة كبيرة",
       sv: "Stor ters",
       el: "Μεγάλη τρίτη",
-      fi: "Suuri terssi"
+      fi: "Suuri terssi",
+      pt: "Terça maior",
+      ja: "長3度"
     }),
     semitones: 4,
     ratio: "5 : 4",
@@ -527,7 +577,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 5 : 4 تعني أن 5 دورات من النغمة الأعلى تتناسب بوضوح مع 4 دورات من النغمة الأساسية. ولأن 5 و 4 عددان صحيحان صغيران، تندمج النغمتان في صوت كبير مشرق ومضيء.",
       sv: "5 : 4 betyder att 5 svängningar i den övre tonen ryms i 4 i grundtonen. Eftersom 5 och 4 är små heltal smälter tonerna ihop till en ljus, strålande durklang.",
       el: "5 : 4 σημαίνει ότι 5 κύκλοι της ψηλής νότας χωρούν ακριβώς σε 4 της θεμελίου. Επειδή το 5 και το 4 είναι μικροί ακέραιοι, οι δύο νότες δένουν σε έναν φωτεινό, λαμπερό ήχο μείζονας.",
-      fi: "5 : 4 tarkoittaa, että ylemmän sävelen 5 värähdystä mahtuu tarkalleen perussävelen 4 värähdykseen. Koska 5 ja 4 ovat pieniä kokonaislukuja, sävelet sulautuvat kirkkaaksi, säteileväksi duurisoinniksi."
+      fi: "5 : 4 tarkoittaa, että ylemmän sävelen 5 värähdystä mahtuu tarkalleen perussävelen 4 värähdykseen. Koska 5 ja 4 ovat pieniä kokonaislukuja, sävelet sulautuvat kirkkaaksi, säteileväksi duurisoinniksi.",
+      pt: "5 : 4 significa que 5 ciclos da nota de cima cabem direitinho em 4 ciclos da nota de baixo. Como 5 e 4 são números inteiros pequenos, as duas se fundem em um som maior claro e radiante.",
+      ja: "5 : 4は、下の音が4回振動する間に、上の音が5回振動するという意味です。5も4も小さな整数なので、2つの音は明るく輝く、長調の響きに溶け合います。"
     }),
     category: "major",
     mood: text({
@@ -547,7 +599,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "مشرق، ودود، دافئ، واثق (قلب كل تآلف ثلاثي كبير)",
       sv: "Ljus, vänlig, varm, självsäker (hjärtat i varje durtreklang)",
       el: "Φωτεινή, φιλική, ζεστή, σίγουρη (η καρδιά κάθε μείζονας τρίφωνης)",
-      fi: "Kirkas, ystävällinen, lämmin, itsevarma (jokaisen duurikolmisoinnun sydän)"
+      fi: "Kirkas, ystävällinen, lämmin, itsevarma (jokaisen duurikolmisoinnun sydän)",
+      pt: "Clara, amigável, quente, confiante (o coração de toda tríade maior)",
+      ja: "明るい、親しみやすい、温かい、自信に満ちた（長三和音の核）"
     }),
     physics: text({
       "de": "Das Verhältnis 5:4 taucht bereits als 5. Ton ganz von selbst in der natürlichen Obertonreihe jedes gesungenen oder gezupften Tons auf.",
@@ -566,7 +620,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تظهر النسبة 5:4 طبيعياً في أسفل سلسلة النغمات التوافقية العلوية (التوافقية الخامسة) في كل نغمة مُغنّاة أو منقورة.",
       sv: "Förhållandet 5:4 finns redan långt ner i övertonsserien (femte deltonen) i varje sjungen eller knäppt ton.",
       el: "Η αναλογία 5:4 εμφανίζεται φυσικά πολύ χαμηλά στη σειρά των αρμονικών (5ος αρμονικός), σε κάθε νότα που τραγουδιέται ή τσιμπιέται.",
-      fi: "Suhde 5:4 esiintyy luonnostaan yläsävelsarjan alkupäässä (5. osasävel) jokaisessa lauletussa tai näpätyssä sävelessä."
+      fi: "Suhde 5:4 esiintyy luonnostaan yläsävelsarjan alkupäässä (5. osasävel) jokaisessa lauletussa tai näpätyssä sävelessä.",
+      pt: "A proporção 5:4 aparece bem no começo da série harmônica (5º parcial) de toda nota cantada ou tocada em uma corda.",
+      ja: "5:4の比は、歌声や弦の音に含まれる倍音列の、すぐ下のほう（第5倍音）に自然に現れます。"
     }),
     songsAsc: text({
       "de": "„Oh When the Saints“, „Morning Has Broken“ (Cat Stevens), „Kumbaya“",
@@ -585,7 +641,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«When the Saints Go Marching In»، «Morning Has Broken» (Cat Stevens)، «Kumbaya»",
       sv: "”When the Saints Go Marching In”, ”Morning Has Broken” (Cat Stevens), ”Kumbaya”",
       el: "«When the Saints Go Marching In», «Morning Has Broken» (Cat Stevens), «Kumbaya»",
-      fi: "”When the Saints Go Marching In”, ”Morning Has Broken” (Cat Stevens), ”Kumbaya”"
+      fi: "”When the Saints Go Marching In”, ”Morning Has Broken” (Cat Stevens), ”Kumbaya”",
+      pt: "“When the Saints Go Marching In”, “Morning Has Broken” (Cat Stevens), “Kumbaya”",
+      ja: "「聖者の行進」、「クンバヤ」、「雨にぬれた朝」（キャット・スティーヴンス）"
     }),
     songsDesc: text({
       "de": "„Summertime“ (Gershwin), „Swing Low, Sweet Chariot“, Schicksalssinfonie (Beethoven – 5. Sinfonie)",
@@ -604,7 +662,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Summertime» (Gershwin)، «Swing Low, Sweet Chariot»، افتتاحية السيمفونية الخامسة لبيتهوفن",
       sv: "”Summertime” (Gershwin), ”Swing Low, Sweet Chariot”, början av Beethovens femte symfoni",
       el: "«Summertime» (Gershwin), «Swing Low, Sweet Chariot», αρχή της 5ης Συμφωνίας του Μπετόβεν",
-      fi: "”Summertime” (Gershwin), ”Swing Low, Sweet Chariot”, Beethovenin 5. sinfonian alku"
+      fi: "”Summertime” (Gershwin), ”Swing Low, Sweet Chariot”, Beethovenin 5. sinfonian alku",
+      pt: "“Summertime” (Gershwin), “Swing Low, Sweet Chariot”, começo da 5ª Sinfonia de Beethoven",
+      ja: "玄関のチャイム「ピンポーン」、救急車のサイレン「ピーポー」、ベートーヴェンの交響曲第5番「運命」の冒頭、「サマータイム」（ガーシュウィン）"
     })
   },
   {
@@ -627,7 +687,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "رابعة تامة",
       sv: "Ren kvart",
       el: "Καθαρή τετάρτη",
-      fi: "Puhdas kvartti"
+      fi: "Puhdas kvartti",
+      pt: "4ª justa",
+      ja: "完全4度"
     }),
     semitones: 5,
     ratio: "4 : 3",
@@ -648,7 +710,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 4 : 3 تعني أنه بينما تهتز النغمة الأدنى 3 مرات، تهتز النغمة الأعلى 4 مرات. عند كل ثالث قمة موجية، تتطابق النغمتان مجدداً بدقة!",
       sv: "4 : 3 betyder att den övre tonen svänger 4 gånger medan den undre svänger 3. Efter var tredje svängning möts tonerna igen!",
       el: "4 : 3 σημαίνει ότι όσο η χαμηλή νότα πάλλεται 3 φορές, η ψηλή πάλλεται 4. Κάθε 3 κύματα οι δύο νότες κλειδώνουν ξανά μαζί!",
-      fi: "4 : 3 tarkoittaa, että kun matalampi sävel värähtelee 3 kertaa, korkeampi värähtelee 4 kertaa. Joka kolmannella aallonhuipulla sävelet lukittuvat taas yhteen!"
+      fi: "4 : 3 tarkoittaa, että kun matalampi sävel värähtelee 3 kertaa, korkeampi värähtelee 4 kertaa. Joka kolmannella aallonhuipulla sävelet lukittuvat taas yhteen!",
+      pt: "4 : 3 significa que, enquanto a nota grave vibra 3 vezes, a aguda vibra 4. A cada 3º pico da onda grave, as duas voltam a coincidir!",
+      ja: "4 : 3は、下の音が3回振動する間に、上の音が4回振動するという意味です。下の音の波の山3つごとに、2つの音はまたぴったりそろいます！"
     }),
     category: "pure",
     mood: text({
@@ -668,7 +732,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ندائي، احتفالي، يشبه الأبواق، واسع ومنفتح",
       sv: "Ropande, högtidlig, fanfarlik, vidöppen",
       el: "Σαν κάλεσμα, πανηγυρική, σαν φανφάρα, πλατιά",
-      fi: "Kutsuva, juhlava, fanfaarimainen, avoin"
+      fi: "Kutsuva, juhlava, fanfaarimainen, avoin",
+      pt: "Chamado, solene, como fanfarra, bem aberta",
+      ja: "呼びかけるよう、厳か、ファンファーレのよう、広く開けた"
     }),
     physics: text({
       "de": "Als Umkehrung der Quinte in die Oktave hat die Quarte das sehr glatte Verhältnis 4:3. Allein gespielt wirkt sie extrem stabil, über einem Bass kann sie aber nach Auflösung in die Terz verlangen.",
@@ -687,7 +753,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "باعتبارها انقلاباً للخامسة التامة داخل الأوكتاف، تحتفظ الرابعة بنسبة 4:3 النقية. تبدو صلبة بمفردها، لكنها فوق نغمة باس غالباً ما تميل للاستقرار خطوةً إلى الثالثة.",
       sv: "Som kvintens omvändning inom oktaven har kvarten det enkla förhållandet 4:3. Ensam låter den stensäker, men över en baston vill den ofta gå ett steg ner till tersen.",
       el: "Ως αναστροφή της καθαρής πέμπτης μέσα στην οκτάβα, η τετάρτη έχει την καθαρή αναλογία 4:3. Μόνη της ακούγεται σταθερή σαν βράχος, αλλά πάνω από ένα μπάσο θέλει συχνά να κατέβει ένα βήμα, στην τρίτη.",
-      fi: "Puhtaan kvintin käännöksenä oktaavin sisällä kvartilla on selkeä suhde 4:3. Yksinään se kuulostaa kivenlujalta, mutta basson yläpuolella se haluaa usein laskeutua askeleen terssille."
+      fi: "Puhtaan kvintin käännöksenä oktaavin sisällä kvartilla on selkeä suhde 4:3. Yksinään se kuulostaa kivenlujalta, mutta basson yläpuolella se haluaa usein laskeutua askeleen terssille.",
+      pt: "Como inversão da 5ª justa dentro da oitava, a 4ª tem a proporção limpa de 4:3. Sozinha, soa firme como rocha; acima de um baixo, muitas vezes quer descer um grau até a 3ª.",
+      ja: "4度は、オクターブの中で完全5度を転回した音程で、すっきりした4:3の比をもちます。単独ではとても安定していますが、バスの上では、3度へ下りて落ち着こうとすることがよくあります。"
     }),
     songsAsc: text({
       "de": "„Here Comes the Bride“ (Hochzeitsmarsch), „Harry Potter“ (Hedwig’s Theme – erster Sprung), „Amazing Grace“",
@@ -706,7 +774,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Here Comes the Bride» (مارش الزفاف)، «Harry Potter» (أول قفزة في لحن هيدويغ)، «Amazing Grace»",
       sv: "”Bröllopsmarschen” (Wagner – ”Here Comes the Bride”), ”Harry Potter” (första språnget i Hedwigs tema), ”Amazing Grace”",
       el: "«Here Comes the Bride» (γαμήλιο εμβατήριο), «Harry Potter» (πρώτο πήδημα του Hedwig’s Theme), «Amazing Grace»",
-      fi: "”Here Comes the Bride” (Wagnerin häämarssi), ”Harry Potter” (Hedwigin teeman ensimmäinen hyppy), ”Amazing Grace”"
+      fi: "”Here Comes the Bride” (Wagnerin häämarssi), ”Harry Potter” (Hedwigin teeman ensimmäinen hyppy), ”Amazing Grace”",
+      pt: "“Hino Nacional Brasileiro” (“Ou-vi-ram”), “Marcha nupcial” (Wagner), “Harry Potter” (Tema de Edwiges, primeiro salto), “Amazing Grace”",
+      ja: "「蛍の光」、「赤とんぼ」、「荒城の月」（「はるこう」のミ → ラ）、「結婚行進曲」（ワーグナー）、「アメイジング・グレイス」"
     }),
     songsDesc: text({
       "de": "„Eine kleine Nachtmusik“ (Mozart – erstes Intervall), „Oh Come, All Ye Faithful“",
@@ -725,7 +795,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Eine kleine Nachtmusik» (موتسارت – المسافة الأولى)، «O Come, All Ye Faithful»",
       sv: "”Eine kleine Nachtmusik” (Mozart – första intervallet), ”O Come, All Ye Faithful”",
       el: "«Μια μικρή νυχτερινή μουσική» (Μότσαρτ, πρώτο διάστημα), «O Come, All Ye Faithful»",
-      fi: "”Eine kleine Nachtmusik” (Mozart – ensimmäinen intervalli), ”O Come, All Ye Faithful”"
+      fi: "”Eine kleine Nachtmusik” (Mozart – ensimmäinen intervalli), ”O Come, All Ye Faithful”",
+      pt: "“Eine kleine Nachtmusik” (Mozart, primeiro intervalo), “Adeste fideles” (“Ó, vinde, fiéis”)",
+      ja: "「アイネ・クライネ・ナハトムジーク」（モーツァルト、最初の音程）、「神の御子は今宵しも」"
     })
   },
   {
@@ -748,7 +820,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "ترايتون (رابعة زائدة / خامسة ناقصة)",
       sv: "Tritonus (överst. kvart / förm. kvint)",
       el: "Τρίτονο (αυξημένη τετάρτη / ελαττωμένη πέμπτη)",
-      fi: "Tritonus (ylin. kvartti / väh. kvintti)"
+      fi: "Tritonus (ylin. kvartti / väh. kvintti)",
+      pt: "Trítono (4ª aum. / 5ª dim.)",
+      ja: "トライトーン（三全音、増4度／減5度）"
     }),
     semitones: 6,
     ratio: text({
@@ -768,7 +842,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تقريباً 45 : 32",
       sv: "ca 45 : 32",
       el: "περίπου 45 : 32",
-      fi: "noin 45 : 32"
+      fi: "noin 45 : 32",
+      pt: "aprox. 45 : 32",
+      ja: "約45 : 32"
     }),
     ratioExplain: text({
       "de": "45 : 32 bedeutet: Die beiden Wellen finden fast keinen gemeinsamen Rhythmus – erst nach 32 bzw. 45 Schwingungen treffen sie wieder aufeinander. Unser Ohr hört dieses ständige Gegeneinanderlaufen als knisternde Spannung!",
@@ -787,7 +863,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 45 : 32 تعني أن الموجتين تجدان صعوبة في إيجاد أرضية مشتركة — لا تعودان للتزامن إلا بعد 32 و 45 دورة. وتسمع أذننا هذا التقاطع المستمر كتوتر متأجج!",
       sv: "45 : 32 betyder att vågorna nästan inte hittar någon gemensam nämnare. De möts först efter 32 och 45 svängningar. Örat hör den ständiga korsströmmen som knastrande spänning!",
       el: "45 : 32 σημαίνει ότι τα δύο κύματα δύσκολα βρίσκουν κοινό σημείο. Συναντιούνται ξανά μόνο μετά από 32 και 45 κύκλους. Το αυτί ακούει αυτή τη συνεχή τριβή ως ηλεκτρισμένη ένταση!",
-      fi: "45 : 32 tarkoittaa, että aaltojen on vaikea löytää yhteistä säveltä – ne osuvat yhteen vasta 32 ja 45 värähdyksen jälkeen. Korvamme kuulee tämän jatkuvan ristiaallokon rätisevänä jännitteenä!"
+      fi: "45 : 32 tarkoittaa, että aaltojen on vaikea löytää yhteistä säveltä – ne osuvat yhteen vasta 32 ja 45 värähdyksen jälkeen. Korvamme kuulee tämän jatkuvan ristiaallokon rätisevänä jännitteenä!",
+      pt: "45 : 32 significa que as duas ondas têm dificuldade para se encontrar: só voltam a coincidir depois de 32 e 45 ciclos. O ouvido percebe essa contracorrente constante como tensão que estala!",
+      ja: "45 : 32では、2つの波がなかなかそろいません。32回と45回の振動で、ようやく再び重なります。耳はこの絶え間ないすれ違いを、ぴりぴりした緊張として聴き取ります！"
     }),
     category: "tension",
     mood: text({
@@ -807,7 +885,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "عائم، غامض، مكهرب، غير محلول",
       sv: "Svävande, mystisk, elektrisk, oupplöst",
       el: "Αιωρούμενο, μυστηριώδες, ηλεκτρισμένο, άλυτο",
-      fi: "Leijuva, salaperäinen, sähköistävä, purkautumaton"
+      fi: "Leijuva, salaperäinen, sähköistävä, purkautumaton",
+      pt: "Flutuante, misterioso, eletrizante, sem resolução",
+      ja: "宙に浮いた、神秘的、しびれるよう、解決しない"
     }),
     physics: text({
       "de": "Teilt die Oktave exakt in der Mitte (6 Halbtöne). Da die Wellen kein einfaches gemeinsames Vielfaches haben, entsteht eine markante Reibung, die im Dominantseptakkord (V7) als Motor der Musik dient.",
@@ -826,7 +906,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "يقسم الأوكتاف إلى نصفين تماماً (6 أنصاف نغمات). ولأن الموجتين تفتقران إلى مضاعف مشترك بسيط، ينشأ احتكاك هارموني لا تخطئه الأذن — وهو المحرك داخل تآلفات الدومينانت السباعية (V7).",
       sv: "Delar oktaven exakt på mitten (6 halvtoner). Eftersom vågorna saknar en enkel gemensam nämnare uppstår en omisskännlig harmonisk friktion. Den är motorn i dominantseptimackordet (V7).",
       el: "Χωρίζει την οκτάβα ακριβώς στη μέση (6 ημιτόνια). Επειδή τα κύματα δεν έχουν απλό κοινό πολλαπλάσιο, γεννιέται αλάνθαστη αρμονική τριβή. Είναι ο κινητήρας μέσα στις συγχορδίες της δεσπόζουσας με εβδόμη (V7).",
-      fi: "Jakaa oktaavin täsmälleen kahtia (6 puolisävelaskelta). Koska aaltomuodoilla ei ole yksinkertaista yhteistä jaksoa, syntyy selvä harmoninen kitka – se on dominanttiseptimisoinnun (V7) moottori."
+      fi: "Jakaa oktaavin täsmälleen kahtia (6 puolisävelaskelta). Koska aaltomuodoilla ei ole yksinkertaista yhteistä jaksoa, syntyy selvä harmoninen kitka – se on dominanttiseptimisoinnun (V7) moottori.",
+      pt: "Divide a oitava exatamente ao meio (6 semitons). Como as ondas não têm um múltiplo comum simples, surge um atrito harmônico inconfundível: o motor dentro dos acordes de sétima da dominante (V7).",
+      ja: "オクターブをちょうど半分に分けます（半音6つ）。波形に単純な公倍数がないので、独特のぶつかりが生まれます。属七の和音（V7）を動かす原動力です。"
     }),
     songsAsc: text({
       "de": "„Die Simpsons“ (Titelmelodie: „The Simp-sons“), „Maria“ (West Side Story)",
@@ -845,7 +927,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "لحن «The Simpsons» («The Simp-sons»)، «Maria» (West Side Story)",
       sv: "Temat till ”Simpsons” (”The Simp-sons”), ”Maria” (West Side Story)",
       el: "Θέμα των «The Simpsons» («The Simp-sons»), «Maria» (West Side Story)",
-      fi: "”Simpsonit”-teema (”The Simp-sons”), ”Maria” (West Side Story)"
+      fi: "”Simpsonit”-teema (”The Simp-sons”), ”Maria” (West Side Story)",
+      pt: "Tema de “Os Simpsons” (“The Simp-sons”), “Maria” (West Side Story)",
+      ja: "「ザ・シンプソンズ」のテーマ（歌い出し）、「マリア」（ウエスト・サイド・ストーリー）"
     }),
     songsDesc: text({
       "de": "„Black Sabbath“ (Intro-Riff), „YYZ“ (Rush)",
@@ -864,7 +948,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Black Sabbath» (الريف الافتتاحي)، «YYZ» (Rush)",
       sv: "”Black Sabbath” (inledningsriffet), ”YYZ” (Rush)",
       el: "«Black Sabbath» (πρώτο ριφ), «YYZ» (Rush)",
-      fi: "”Black Sabbath” (avausriffi), ”YYZ” (Rush)"
+      fi: "”Black Sabbath” (avausriffi), ”YYZ” (Rush)",
+      pt: "“Black Sabbath” (riff inicial), “YYZ” (Rush)",
+      ja: "「黒い安息日」（ブラック・サバス、冒頭のリフ）、「YYZ」（ラッシュ）"
     })
   },
   {
@@ -887,7 +973,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "خامسة تامة",
       sv: "Ren kvint",
       el: "Καθαρή πέμπτη",
-      fi: "Puhdas kvintti"
+      fi: "Puhdas kvintti",
+      pt: "Quinta justa",
+      ja: "完全5度"
     }),
     semitones: 7,
     ratio: "3 : 2",
@@ -908,7 +996,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 3 : 2 تعني أن النغمة الأعلى تهتز أسرع مرة ونصف بالضبط (1.5×) من النغمة الأساسية. موجتان طويلتان في الأسفل تحتضنان ثلاث موجات في الأعلى بلا أي اهتزاز — استقرار نقي!",
       sv: "3 : 2 betyder att den övre tonen svänger exakt en och en halv gång så snabbt som grundtonen. På två långa vågor går tre korta, helt utan svävning. Ren stabilitet!",
       el: "3 : 2 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς μιάμιση φορά (1,5×) πιο γρήγορα από τη θεμέλιο. Σε δύο μακριά κύματα κάτω χωρούν τρία επάνω χωρίς κανένα τρέμουλο. Καθαρή σταθερότητα!",
-      fi: "3 : 2 tarkoittaa, että ylempi sävel värähtelee täsmälleen puolitoista kertaa (1,5×) niin nopeasti kuin perussävel. Kahteen pitkään aaltoon mahtuu kolme lyhyempää ilman huojuntaa – puhdasta vakautta!"
+      fi: "3 : 2 tarkoittaa, että ylempi sävel värähtelee täsmälleen puolitoista kertaa (1,5×) niin nopeasti kuin perussävel. Kahteen pitkään aaltoon mahtuu kolme lyhyempää ilman huojuntaa – puhdasta vakautta!",
+      pt: "3 : 2 significa que a nota de cima vibra exatamente uma vez e meia (1,5×) mais rápido que a de baixo. Duas ondas longas abrigam três curtas sem nenhuma oscilação: pura estabilidade!",
+      ja: "3 : 2は、上の音が根音のちょうど1.5倍の速さで振動しているという意味です。下の長い波2つに、上の波3つがぴったり収まります。揺れがなく、とても安定しています！"
     }),
     category: "pure",
     mood: text({
@@ -928,7 +1018,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "بطولي، قوي، راسخ، شديد الصفاء (العمود الفقري لتآلفات الباور)",
       sv: "Heroisk, kraftfull, jordad, kristallklar (powerchordens ryggrad)",
       el: "Ηρωική, δυνατή, γειωμένη, κρυστάλλινη (η ραχοκοκαλιά των power chords)",
-      fi: "Sankarillinen, voimakas, tukeva, kristallinkirkas (voimasointujen selkäranka)"
+      fi: "Sankarillinen, voimakas, tukeva, kristallinkirkas (voimasointujen selkäranka)",
+      pt: "Heroica, poderosa, firme, cristalina (a espinha dorsal dos power chords)",
+      ja: "勇ましい、力強い、どっしりした、澄みきった（パワーコードの土台）"
     }),
     physics: text({
       "de": "Nach der Oktave das einfachste Zahlenverhältnis überhaupt (3:2). Der obere Ton schwingt genau 1,5-mal so schnell wie der Grundton – deshalb klingen selbst verzerrte E-Gitarren mit Quinten (Powerchords) sauber.",
@@ -947,7 +1039,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "بعد الأوكتاف، تُعد 3:2 أبسط نسبة تردد في الموسيقى. وهذا الصفاء الفائق هو السبب في أن الجيتار الكهربائي المشوَّه بشدة يظل متماسكاً عند عزف الخامسات (Power Chords).",
       sv: "Efter oktaven är 3:2 musikens enklaste frekvensförhållande. Tack vare den klarheten låter kvinter (powerchords) tajta även på kraftigt distade elgitarrer.",
       el: "Μετά την οκτάβα, το 3:2 είναι η πιο απλή αναλογία συχνοτήτων στη μουσική. Γι’ αυτό ακόμη και πολύ παραμορφωμένες ηλεκτρικές κιθάρες που παίζουν πέμπτες (power chords) ακούγονται σφιχτά.",
-      fi: "Oktaavin jälkeen 3:2 on musiikin yksinkertaisin taajuussuhde. Tämän selkeyden ansiosta jopa voimakkaasti säröytynyt sähkökitara kuulostaa kvinteissä (voimasoinnuissa) tiukalta."
+      fi: "Oktaavin jälkeen 3:2 on musiikin yksinkertaisin taajuussuhde. Tämän selkeyden ansiosta jopa voimakkaasti säröytynyt sähkökitara kuulostaa kvinteissä (voimasoinnuissa) tiukalta.",
+      pt: "Depois da oitava, 3:2 é a proporção de frequência mais simples da música. Essa clareza extrema explica por que até guitarras muito distorcidas tocando quintas (power chords) continuam soando firmes.",
+      ja: "オクターブに次いで、3:2は音楽でいちばん単純な周波数比です。この澄んだ響きのおかげで、強く歪ませたエレキギターの5度（パワーコード）も、引き締まって聞こえます。"
     }),
     songsAsc: text({
       "de": "„Star Wars“ (Main Theme), „Twinkle, Twinkle, Little Star“ (Morgen kommt der Weihnachtsmann), „Also sprach Zarathustra“",
@@ -966,7 +1060,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Star Wars» (اللحن الرئيسي)، «Twinkle, Twinkle, Little Star»، «Also sprach Zarathustra» (2001)",
       sv: "”Star Wars” (huvudtemat), ”Blinka lilla stjärna”, ”Also sprach Zarathustra” (2001)",
       el: "«Star Wars» (κύριο θέμα), «Twinkle, Twinkle, Little Star» («Φεγγαράκι μου λαμπρό»), «Τάδε έφη Ζαρατούστρα» (2001)",
-      fi: "”Tähtien sota” (pääteema), ”Tuiki, tuiki, tähtönen”, ”Also sprach Zarathustra” (2001)"
+      fi: "”Tähtien sota” (pääteema), ”Tuiki, tuiki, tähtönen”, ”Also sprach Zarathustra” (2001)",
+      pt: "“Star Wars” (tema principal), “Brilha, brilha, estrelinha” (“Twinkle, Twinkle”), “Also sprach Zarathustra” (2001)",
+      ja: "「きらきら星」（「きらきら」のド → ソ）、「スター・ウォーズ」（メインテーマ）、「ツァラトゥストラはかく語りき」（映画「2001年宇宙の旅」）"
     }),
     songsDesc: text({
       "de": "„Familie Feuerstein“ (Flintstones), „Game of Thrones“ (Titelmelodie – erster Sprung abwärts)",
@@ -985,7 +1081,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "لحن «The Flintstones»، «Game of Thrones» (اللحن الرئيسي – أول قفزة هابطة)",
       sv: "Temat till ”The Flintstones”, ”Game of Thrones” (huvudtemat – första språnget nedåt)",
       el: "Θέμα των «The Flintstones», «Game of Thrones» (τίτλοι αρχής, πρώτο πήδημα προς τα κάτω)",
-      fi: "”Kiviset ja Soraset” (tunnari), ”Game of Thrones” (tunnusmelodia – ensimmäinen hyppy alaspäin)"
+      fi: "”Kiviset ja Soraset” (tunnari), ”Game of Thrones” (tunnusmelodia – ensimmäinen hyppy alaspäin)",
+      pt: "Tema de “Os Flintstones”, “Game of Thrones” (tema principal, primeiro salto para baixo)",
+      ja: "「メヌエット ト長調」（ペツォルト。「ラヴァーズ・コンチェルト」の元の曲、最初の2音）、「ゲーム・オブ・スローンズ」（メインテーマ、最初の下行）"
     })
   },
   {
@@ -1008,7 +1106,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "سادسة صغيرة",
       sv: "Liten sext",
       el: "Μικρή έκτη",
-      fi: "Pieni seksti"
+      fi: "Pieni seksti",
+      pt: "6ª menor",
+      ja: "短6度"
     }),
     semitones: 8,
     ratio: "8 : 5",
@@ -1029,7 +1129,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 8 : 5 تعني أن 5 دورات من النغمة الأساسية تقابل 8 دورات من النغمة الأعلى. يمنح هذا التشكيل إحساساً رحباً جارفاً مشوباً بحنين رقيق.",
       sv: "8 : 5 betyder att 5 svängningar i grundtonen motsvarar 8 i den övre tonen. Klangen känns vid och svepande med en stråk av längtan.",
       el: "8 : 5 σημαίνει ότι 5 κύκλοι της θεμελίου ταιριάζουν με 8 της ψηλής νότας. Ακούγεται πλατιά, γεμάτη κίνηση και με μια απαλή λαχτάρα.",
-      fi: "8 : 5 tarkoittaa, että perussävelen 5 värähdystä vastaa ylemmän sävelen 8 värähdystä. Muoto tuntuu avaralta, kaartuvalta ja hieman kaihoisalta."
+      fi: "8 : 5 tarkoittaa, että perussävelen 5 värähdystä vastaa ylemmän sävelen 8 värähdystä. Muoto tuntuu avaralta, kaartuvalta ja hieman kaihoisalta.",
+      pt: "8 : 5 significa que 5 ciclos da nota de baixo correspondem a 8 da nota de cima. A forma soa ampla, envolvente e tingida de uma saudade suave.",
+      ja: "8 : 5は、根音が5回振動する間に、上の音が8回振動するという意味です。広がりがあり、のびやかで、ほのかなあこがれを帯びた響きです。"
     }),
     category: "minor",
     mood: text({
@@ -1049,7 +1151,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "مشتاق، درامي، حلو ومُر، سينمائي رومانسي",
       sv: "Längtansfull, dramatisk, bitterljuv, filmiskt romantisk",
       el: "Γεμάτη λαχτάρα, δραματική, γλυκόπικρη, κινηματογραφικά ρομαντική",
-      fi: "Kaipaava, dramaattinen, haikea, elokuvallisen romanttinen"
+      fi: "Kaipaava, dramaattinen, haikea, elokuvallisen romanttinen",
+      pt: "Saudosa, dramática, agridoce, romântica como no cinema",
+      ja: "あこがれ、劇的、ほろ苦い、映画のようにロマンティック"
     }),
     physics: text({
       "de": "Die Umkehrung der großen Terz (8:5). Sie verbindet weiten melodischen Raum mit einer weichen Moll-Färbung.",
@@ -1068,7 +1172,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "هي انقلاب الثالثة الكبيرة (8:5). تجمع بين اتساع المدى اللحني ولون التآلف الصغير الناعم.",
       sv: "Den stora tersens omvändning (8:5). Förenar stort melodiskt omfång med mjuk mollfärg.",
       el: "Η αναστροφή της μεγάλης τρίτης (8:5). Συνδυάζει μεγάλο μελωδικό άνοιγμα με απαλό χρώμα ελάσσονας.",
-      fi: "Suuren terssin käännös (8:5). Siinä yhdistyvät melodian laaja kaari ja pehmeä molliväri."
+      fi: "Suuren terssin käännös (8:5). Siinä yhdistyvät melodian laaja kaari ja pehmeä molliväri.",
+      pt: "A inversão da 3ª maior (8:5). Une amplitude melódica a uma cor menor suave.",
+      ja: "長3度を転回した音程です（8:5）。旋律の大きな広がりと、やわらかな短調の色合いを合わせもっています。"
     }),
     songsAsc: text({
       "de": "„The Entertainer“ (Scott Joplin – nach dem Auftakt), „In My Life“ (The Beatles – Gitarren-Intro), „We Are Young“ (Fun.)",
@@ -1087,7 +1193,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«The Entertainer» (سكوت جوبلين – بعد النغمة التمهيدية)، «In My Life» (The Beatles – مقدمة الجيتار)، «We Are Young» (Fun.)",
       sv: "”The Entertainer” (Scott Joplin – efter upptakten), ”In My Life” (The Beatles – gitarrintrot), ”We Are Young” (Fun.)",
       el: "«The Entertainer» (Scott Joplin, μετά την άρση), «In My Life» (The Beatles, εισαγωγή στην κιθάρα), «We Are Young» (Fun.)",
-      fi: "”The Entertainer” (Scott Joplin – kohotahdin jälkeen), ”In My Life” (The Beatles – kitaraintro), ”We Are Young” (Fun.)"
+      fi: "”The Entertainer” (Scott Joplin – kohotahdin jälkeen), ”In My Life” (The Beatles – kitaraintro), ”We Are Young” (Fun.)",
+      pt: "“Manhã de Carnaval” (Luiz Bonfá, “Ma-nhã”), “The Entertainer” (Scott Joplin, depois da anacruse), “In My Life” (The Beatles, introdução de guitarra)",
+      ja: "「黒いオルフェ」（カーニバルの朝、歌い出し）、「ジ・エンターテイナー」（スコット・ジョプリン、弱起のあと）、「イン・マイ・ライフ」（ザ・ビートルズ、ギターのイントロ）"
     }),
     songsDesc: text({
       "de": "„Love Story“ (Filmmelodie: Where Do I Begin)",
@@ -1106,7 +1214,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "لحن «Love Story» (Where Do I Begin)",
       sv: "Temat till ”Love Story” (Where Do I Begin)",
       el: "Θέμα του «Love Story» (Where Do I Begin)",
-      fi: "”Love Story” -teema (Where Do I Begin)"
+      fi: "”Love Story” -teema (Where Do I Begin)",
+      pt: "Tema de “Love Story” (Where Do I Begin)",
+      ja: "「ある愛の詩」のテーマ"
     })
   },
   {
@@ -1129,7 +1239,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "سادسة كبيرة",
       sv: "Stor sext",
       el: "Μεγάλη έκτη",
-      fi: "Suuri seksti"
+      fi: "Suuri seksti",
+      pt: "6ª maior",
+      ja: "長6度"
     }),
     semitones: 9,
     ratio: "5 : 3",
@@ -1150,7 +1262,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 5 : 3 تعني أنه بينما تهتز النغمة الأساسية 3 مرات، تهتز النغمة الأعلى 5 مرات. الأعداد الصحيحة الصغيرة تمنح هذه القفزة الواسعة توهجاً غنائياً دافئاً بشكل خاص.",
       sv: "5 : 3 betyder att den övre tonen svänger 5 gånger medan grundtonen svänger 3. De små heltalen ger det stora språnget en särskilt varm, sånglig glöd.",
       el: "5 : 3 σημαίνει ότι όσο η θεμέλιος πάλλεται 3 φορές, η ψηλή νότα πάλλεται 5. Οι μικροί ακέραιοι δίνουν σε αυτό το μεγάλο πήδημα μια ιδιαίτερα ζεστή, τραγουδιστή λάμψη.",
-      fi: "5 : 3 tarkoittaa, että kun perussävel värähtelee 3 kertaa, ylempi sävel värähtelee 5 kertaa. Pienet kokonaisluvut antavat tälle suurelle hypylle erityisen lämpimän, laulavan hehkun."
+      fi: "5 : 3 tarkoittaa, että kun perussävel värähtelee 3 kertaa, ylempi sävel värähtelee 5 kertaa. Pienet kokonaisluvut antavat tälle suurelle hypylle erityisen lämpimän, laulavan hehkun.",
+      pt: "5 : 3 significa que, enquanto a nota de baixo vibra 3 vezes, a de cima vibra 5. Os números inteiros pequenos dão a esse salto amplo um brilho especialmente quente e vocal.",
+      ja: "5 : 3は、根音が3回振動する間に、上の音が5回振動するという意味です。小さな整数の比が、この広い跳躍に、歌うような温かい輝きを与えます。"
     }),
     category: "major",
     mood: text({
@@ -1170,7 +1284,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "مرح، دافئ القلب، ريفي، مُرحِّب",
       sv: "Lyftande, hjärtlig, lantlig, inbjudande",
       el: "Ανάλαφρη, εγκάρδια, ποιμενική, φιλόξενη",
-      fi: "Keinuva, lämminhenkinen, maalaismaisen rauhallinen, kutsuva"
+      fi: "Keinuva, lämminhenkinen, maalaismaisen rauhallinen, kutsuva",
+      pt: "Animada, calorosa, pastoral, convidativa",
+      ja: "軽やか、心温まる、牧歌的、迎え入れるよう"
     }),
     physics: text({
       "de": "Das Verhältnis 5:3 ist eng mit der kleinen Terz verwandt und klingt sehr weich und gesanglich.",
@@ -1189,7 +1305,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "وثيقة الصلة بالثالثة الصغيرة (انقلابها)، وتبدو النسبة 5:3 سلسة وغنائية وسهلة الغناء طبيعياً.",
       sv: "Nära släkt med den lilla tersen (dess omvändning). Förhållandet 5:3 känns mjukt, lyriskt och naturligt att sjunga.",
       el: "Στενή συγγενής της μικρής τρίτης (της αναστροφής της). Η αναλογία 5:3 ακούγεται ομαλή, λυρική και τραγουδιέται φυσικά.",
-      fi: "Läheistä sukua pienelle terssille (sen käännös): suhde 5:3 tuntuu sulavalta, lyyriseltä ja luonnolliselta laulaa."
+      fi: "Läheistä sukua pienelle terssille (sen käännös): suhde 5:3 tuntuu sulavalta, lyyriseltä ja luonnolliselta laulaa.",
+      pt: "Parente próxima da 3ª menor (sua inversão), a proporção 5:3 soa suave, lírica e natural de cantar.",
+      ja: "転回すると短3度になる、近い関係の音程です。5:3の比はなめらかで叙情的に響き、歌いやすく感じられます。"
     }),
     songsAsc: text({
       "de": "„My Bonnie Lies Over the Ocean“, „Hallelujah“ (Leonard Cohen – Auftakt im Refrain), „Dashing Through the Snow“ (Jingle Bells)",
@@ -1208,7 +1326,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«My Bonnie Lies Over the Ocean»، «Dashing Through the Snow» (Jingle Bells)، نغمة قناة NBC",
       sv: "”My Bonnie Lies Over the Ocean”, ”Dashing Through the Snow” (Jingle Bells), tv-bolaget NBC:s signal",
       el: "«My Bonnie Lies Over the Ocean», «Dashing Through the Snow» (Jingle Bells), το σήμα του NBC",
-      fi: "”My Bonnie Lies Over the Ocean”, ”Hallelujah” (Leonard Cohen – kertosäkeen kohotahti), ”Dashing Through the Snow” (Jingle Bells)"
+      fi: "”My Bonnie Lies Over the Ocean”, ”Hallelujah” (Leonard Cohen – kertosäkeen kohotahti), ”Dashing Through the Snow” (Jingle Bells)",
+      pt: "“My Bonnie Lies Over the Ocean”, “Dashing Through the Snow” (estrofe de Jingle Bells), vinheta da NBC",
+      ja: "「マイ・ボニー」、「ジングルベル」（出だしの「走れそりよ」の部分）"
     }),
     songsDesc: text({
       "de": "„Music of the Night“ (Phantom der Oper), „Man in the Mirror“ (Michael Jackson – „I’m gonna make a change“)",
@@ -1227,7 +1347,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«The Music of the Night» (شبح الأوبرا)، «Man in the Mirror» (مايكل جاكسون – «I’m gonna make a change»)",
       sv: "”The Music of the Night” (Fantomen på Operan), ”Man in the Mirror” (Michael Jackson – ”I’m gonna make a change”)",
       el: "«The Music of the Night» (Phantom of the Opera), «Man in the Mirror» (Michael Jackson, «I’m gonna make a change»)",
-      fi: "”The Music of the Night” (Oopperan kummitus), ”Man in the Mirror” (Michael Jackson – ”I’m gonna make a change”)"
+      fi: "”The Music of the Night” (Oopperan kummitus), ”Man in the Mirror” (Michael Jackson – ”I’m gonna make a change”)",
+      pt: "“The Music of the Night” (O Fantasma da Ópera), “Man in the Mirror” (Michael Jackson, “I’m gonna make a change”)",
+      ja: "「ザ・ミュージック・オブ・ザ・ナイト」（オペラ座の怪人）、「マン・イン・ザ・ミラー」（マイケル・ジャクソン、歌い出し）"
     })
   },
   {
@@ -1250,7 +1372,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "سابعة صغيرة",
       sv: "Liten septima",
       el: "Μικρή εβδόμη",
-      fi: "Pieni septimi"
+      fi: "Pieni septimi",
+      pt: "7ª menor",
+      ja: "短7度"
     }),
     semitones: 10,
     ratio: "16 : 9",
@@ -1271,7 +1395,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 16 : 9 (أو 7 : 4 في السلسلة التوافقية الطبيعية) تتوقف قبل سرعة الأوكتاف 2:1 بقليل. هذا الفارق الطفيف يمنح البلوز والسول والفانك جاذبيتها المسترخية.",
       sv: "16 : 9 (i naturtonsserien även 7 : 4) betyder att den övre tonen nästan har oktavens dubbla hastighet (18:9 vore 2:1) men stannar strax under. Det ger det typiskt avslappnade draget i blues och soul.",
       el: "Το 16 : 9 (ή 7 : 4 στη φυσική σειρά των αρμονικών) σταματά λίγο πριν από το 2:1 της οκτάβας. Αυτό το μικρό «σχεδόν» δίνει στο μπλουζ, στη soul και στη funk τη χαλαρή τους έλξη.",
-      fi: "16 : 9 (luonnonsävelsarjassa 7 : 4) jää juuri vajaaksi oktaavin 2:1-nopeudesta. Tämä pieni vajaus antaa bluesille, soulille ja funkille niiden rennon vedon."
+      fi: "16 : 9 (luonnonsävelsarjassa 7 : 4) jää juuri vajaaksi oktaavin 2:1-nopeudesta. Tämä pieni vajaus antaa bluesille, soulille ja funkille niiden rennon vedon.",
+      pt: "16 : 9 (ou 7 : 4 na série harmônica natural) para pouco antes da velocidade 2:1 da oitava. Essa pequena falta dá ao blues, ao soul e ao funk sua atração descontraída.",
+      ja: "16 : 9（自然倍音列では7 : 4）は、オクターブの2:1にわずかに届きません。この小さな不足が、ブルース、ソウル、ファンクのくつろいだ引力を生みます。"
     }),
     category: "tension",
     mood: text({
@@ -1291,7 +1417,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "بلوزي، مسترخٍ، مفعم بالروح، مع ميل لطيف للهبوط",
       sv: "Bluesig, avslappnad, själfull, med ett mjukt drag nedåt",
       el: "Μπλουζ, χαλαρή, με ψυχή και απαλή έλξη προς τα κάτω",
-      fi: "Bluesmainen, rento, sielukas, vetää kevyesti alaspäin"
+      fi: "Bluesmainen, rento, sielukas, vetää kevyesti alaspäin",
+      pt: "Blueseira, relaxada, cheia de soul, com uma leve atração para baixo",
+      ja: "ブルージー、ゆったり、ソウルフル、下へそっと引かれる"
     }),
     physics: text({
       "de": "In der Naturtonreihe erscheint die Naturseptime sogar im Verhältnis 7:4. Sie nimmt der Musik die Strenge und gibt Blues, Funk und Jazz ihren entspannten Groove.",
@@ -1310,7 +1438,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تظهر طبيعياً كالتوافقية السابعة (7:4). وبدلاً من أن تبدو قاسية، تُليّن الجمود الهارموني وتغذي إيقاعات تآلفات الدومينانت السباعية.",
       sv: "Finns naturligt som sjunde deltonen (7:4). Den låter inte hård utan mjukar upp harmoniken och driver grooves med dominantseptimackord.",
       el: "Εμφανίζεται φυσικά ως 7ος αρμονικός (7:4). Δεν ακούγεται σκληρή, μαλακώνει την αρμονία και κινεί τα γκρουβ με συγχορδίες της δεσπόζουσας με εβδόμη.",
-      fi: "Esiintyy luonnostaan 7. osasävelenä (7:4). Se ei kuulosta kovalta, vaan pehmentää harmonian jäykkyyttä ja kuljettaa dominanttiseptimin grooveja."
+      fi: "Esiintyy luonnostaan 7. osasävelenä (7:4). Se ei kuulosta kovalta, vaan pehmentää harmonian jäykkyyttä ja kuljettaa dominanttiseptimin grooveja.",
+      pt: "Aparece na natureza como o 7º harmônico (7:4). Em vez de soar dura, suaviza a rigidez harmônica e alimenta os grooves com sétima da dominante.",
+      ja: "第7倍音（7:4）として自然に現れます。きつく響くのではなく、ハーモニーの硬さを和らげ、属七の和音のグルーヴを動かします。"
     }),
     songsAsc: text({
       "de": "„The Winner Takes It All“ (ABBA), „Somewhere“ (West Side Story – „There’s a place for us“), „Star Trek“ (Original-Thema)",
@@ -1329,7 +1459,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«The Winner Takes It All» (ABBA)، «Somewhere» (West Side Story – «There’s a place for us»)، لحن «Star Trek» الأصلي",
       sv: "”The Winner Takes It All” (ABBA), ”Somewhere” (West Side Story – ”There’s a place for us”), det ursprungliga ”Star Trek”-temat",
       el: "«The Winner Takes It All» (ABBA), «Somewhere» (West Side Story, «There’s a place for us»), αρχικό θέμα του «Star Trek»",
-      fi: "”The Winner Takes It All” (ABBA), ”Somewhere” (West Side Story – ”There’s a place for us”), alkuperäinen ”Star Trek” -teema"
+      fi: "”The Winner Takes It All” (ABBA), ”Somewhere” (West Side Story – ”There’s a place for us”), alkuperäinen ”Star Trek” -teema",
+      pt: "“The Winner Takes It All” (ABBA), “Somewhere” (West Side Story, “There’s a place for us”), tema original de “Star Trek”",
+      ja: "「サムウェア」（ウエスト・サイド・ストーリー、歌い出し）、「スター・トレック」の最初のテーマ、「ザ・ウィナー」（ABBA）"
     }),
     songsDesc: text({
       "de": "„Watermelon Man“ (Herbie Hancock)",
@@ -1348,7 +1480,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Watermelon Man» (هيربي هانكوك)",
       sv: "”Watermelon Man” (Herbie Hancock)",
       el: "«Watermelon Man» (Herbie Hancock)",
-      fi: "”Watermelon Man” (Herbie Hancock)"
+      fi: "”Watermelon Man” (Herbie Hancock)",
+      pt: "“Watermelon Man” (Herbie Hancock)",
+      ja: "「ウォーターメロン・マン」（ハービー・ハンコック）"
     })
   },
   {
@@ -1371,7 +1505,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "سابعة كبيرة",
       sv: "Stor septima",
       el: "Μεγάλη εβδόμη",
-      fi: "Suuri septimi"
+      fi: "Suuri septimi",
+      pt: "7ª maior",
+      ja: "長7度"
     }),
     semitones: 11,
     ratio: "15 : 8",
@@ -1392,7 +1528,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 15 : 8 تقل بنصف نغمة ضئيل فقط عن 16 : 8 (الأوكتاف 2:1!). ولأن النغمتين تكادان تندمجان في تطابق الأوكتاف — دون أن تفعلا تماماً — تتلألآن بتوتر حاد ورقيق.",
       sv: "15 : 8 är bara en liten halvton från 16 : 8 (oktaven 2:1!). Eftersom tonerna nästan men inte riktigt når oktaven skimrar de av skarp spänning.",
       el: "Από το 15 : 8 λείπει μόλις ένα μικρό ημιτόνιο ως το 16 : 8 (το 2:1 της οκτάβας!). Επειδή οι νότες σχεδόν, αλλά όχι εντελώς, γίνονται οκτάβα, λάμπουν με έντονη ένταση.",
-      fi: "15 : 8 jää vain yhden pienen puolisävelaskeleen päähän suhteesta 16 : 8 (oktaavi 2:1!). Koska sävelet melkein – mutta eivät aivan – lukittuvat oktaaviksi, ne kimaltelevat terävää jännitettä."
+      fi: "15 : 8 jää vain yhden pienen puolisävelaskeleen päähän suhteesta 16 : 8 (oktaavi 2:1!). Koska sävelet melkein – mutta eivät aivan – lukittuvat oktaaviksi, ne kimaltelevat terävää jännitettä.",
+      pt: "15 : 8 fica só um pequeno semitom antes de 16 : 8 (a oitava 2:1!). Como as notas quase se encaixam em oitava, mas não chegam lá, cintilam com uma tensão nítida.",
+      ja: "15 : 8は、16 : 8（2:1のオクターブ！）にほんの半音だけ足りません。もう少しでオクターブに溶け合いそうで溶け合わないので、くっきりとした緊張がきらめきます。"
     }),
     category: "tension",
     mood: text({
@@ -1412,7 +1550,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "حالم وثرِي (داخل تآلف Maj7) أو لاذع ومتوتر (بمفرده)",
       sv: "Drömsk och fyllig (i maj7-ackord) eller bitsk och spänd (ensam)",
       el: "Ονειρική και πλούσια (μέσα σε maj7) ή δαγκωτή και τεταμένη (μόνη της)",
-      fi: "Unenomainen ja täyteläinen (maj7-soinnussa) tai pureva ja jännittynyt (yksinään)"
+      fi: "Unenomainen ja täyteläinen (maj7-soinnussa) tai pureva ja jännittynyt (yksinään)",
+      pt: "Sonhadora e farta (dentro de um acorde maj7) ou cortante e tensa (isolada)",
+      ja: "夢のように豊か（メジャーセブンスの中で）、または鋭く張りつめた（単独で）"
     }),
     physics: text({
       "de": "Nur einen Halbton unter der Oktave (15:8). Allein gespielt reibt sie stark, aber eingebettet in einen Dur-Dreiklang (Cmaj7) klingt sie wie schwerelose Lounge- oder Filmmusik.",
@@ -1431,7 +1571,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أقل من الأوكتاف بنصف خطوة واحدة فقط (15:8). تحتك بحدة بالنغمة الأساسية عندما تُعزف منفردة، لكنها حين تُحتضن داخل تآلف ثلاثي كبير (Cmaj7) تتحول إلى دفء جازي آسر.",
       sv: "Bara en halvton under oktaven (15:8). Naken skaver den skarpt mot grundtonen, men inbäddad i en durtreklang (Cmaj7) blir den till varm, avslappnad jazz.",
       el: "Μόνο ένα ημιτόνιο κάτω από την οκτάβα (15:8). Γυμνή τρίβεται έντονα με τη θεμέλιο, αλλά ντυμένη με μια μείζονα τρίφωνη (Cmaj7) γίνεται αβίαστη ζεστασιά της τζαζ.",
-      fi: "Vain puolisävelaskel oktaavin alapuolella (15:8). Yksinään se hankaa terävästi perussäveltä vasten, mutta duurikolmisoinnun ympäröimänä (Cmaj7) siitä tulee vaivatonta jazzin lämpöä."
+      fi: "Vain puolisävelaskel oktaavin alapuolella (15:8). Yksinään se hankaa terävästi perussäveltä vasten, mutta duurikolmisoinnun ympäröimänä (Cmaj7) siitä tulee vaivatonta jazzin lämpöä.",
+      pt: "Só um semitom abaixo da oitava (15:8). Sozinha, fricciona com força contra a nota de baixo; envolvida por uma tríade maior (Cmaj7), vira calor de jazz sem esforço.",
+      ja: "オクターブのわずか半音下です（15:8）。単独では根音と鋭くぶつかりますが、長三和音に包まれると（Cmaj7）、くつろいだジャズの温かさに変わります。"
     }),
     songsAsc: text({
       "de": "„Take On Me“ (a-ha – im Refrain), „Superman“ (Zwischenteil)",
@@ -1450,7 +1592,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Take On Me» (a-ha – بداية اللازمة)، «Don’t Know Why» (نورا جونز)، «Superman» (الجسر)",
       sv: "”Take On Me” (a-ha – refrängens början), ”Don’t Know Why” (Norah Jones), ”Superman” (mellandelen)",
       el: "«Take On Me» (a-ha, αρχή του ρεφρέν), «Don’t Know Why» (Norah Jones), «Superman» (γέφυρα)",
-      fi: "”Take On Me” (a-ha – kertosäkeen alku), ”Superman” (väliosa)"
+      fi: "”Take On Me” (a-ha – kertosäkeen alku), ”Superman” (väliosa)",
+      pt: "“Take On Me” (a-ha, começo do refrão), “Don’t Know Why” (Norah Jones), “Superman” (ponte)",
+      ja: "「テイク・オン・ミー」（a-ha、サビの冒頭）、「ドント・ノー・ホワイ」（ノラ・ジョーンズ）、「スーパーマン」（中間部）"
     }),
     songsDesc: text({
       "de": "„I Love You“ (Cole Porter)",
@@ -1469,7 +1613,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«I Love You» (كول بورتر)",
       sv: "”I Love You” (Cole Porter)",
       el: "«I Love You» (Cole Porter)",
-      fi: "”I Love You” (Cole Porter)"
+      fi: "”I Love You” (Cole Porter)",
+      pt: "“I Love You” (Cole Porter)",
+      ja: "「アイ・ラヴ・ユー」（コール・ポーター）"
     })
   },
   {
@@ -1492,7 +1638,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أوكتاف تام",
       sv: "Ren oktav",
       el: "Καθαρή οκτάβα",
-      fi: "Puhdas oktaavi"
+      fi: "Puhdas oktaavi",
+      pt: "8ª justa",
+      ja: "完全8度（オクターブ）"
     }),
     semitones: 12,
     ratio: "2 : 1",
@@ -1513,7 +1661,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 2 : 1 تعني أن النغمة الأعلى تهتز بالضبط ضعف سرعة النغمة الأدنى (نصف الطول الموجي). كل موجة طويلة تحتضن موجتين قصيرتين بدقة — فتندمجان كأنهما نغمة واحدة!",
       sv: "2 : 1 betyder att den övre tonen svänger exakt dubbelt så snabbt som den undre (halva våglängden). Varje lång våg ramar in två korta, och de smälter nästan ihop till en enda ton!",
       el: "2 : 1 σημαίνει ότι η ψηλή νότα πάλλεται ακριβώς δύο φορές πιο γρήγορα από τη χαμηλή (μισό μήκος κύματος). Κάθε μακρύ κύμα χωρά ακριβώς δύο κοντά. Οι νότες σχεδόν γίνονται μία!",
-      fi: "2 : 1 tarkoittaa, että ylempi sävel värähtelee täsmälleen kaksi kertaa niin nopeasti kuin alempi (puolet aallonpituudesta). Jokaiseen pitkään aaltoon mahtuu tarkasti kaksi lyhyttä – ne sulautuvat lähes yhdeksi säveleksi!"
+      fi: "2 : 1 tarkoittaa, että ylempi sävel värähtelee täsmälleen kaksi kertaa niin nopeasti kuin alempi (puolet aallonpituudesta). Jokaiseen pitkään aaltoon mahtuu tarkasti kaksi lyhyttä – ne sulautuvat lähes yhdeksi säveleksi!",
+      pt: "2 : 1 significa que a nota de cima vibra exatamente duas vezes mais rápido que a de baixo (metade do comprimento de onda). Cada onda longa abriga duas curtas com perfeição. As duas quase se fundem em uma só nota!",
+      ja: "2 : 1は、上の音が下の音のちょうど2倍の速さで振動しているという意味です（波長は半分）。長い波1つに、短い波2つがぴったり収まり、ほとんど1つの音のように溶け合います！"
     }),
     category: "pure",
     mood: text({
@@ -1533,7 +1683,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "رحابة، وضوح، اكتمال — نفس النغمة في مستوى أعلى",
       sv: "Rymd, klarhet, fullbordan: samma ton på en högre nivå",
       el: "Απλωσιά, καθαρότητα, ολοκλήρωση: η ίδια νότα έναν όροφο ψηλότερα",
-      fi: "Avaruus, selkeys, täydellisyys – sama sävel korkeammalla tasolla"
+      fi: "Avaruus, selkeys, täydellisyys – sama sävel korkeammalla tasolla",
+      pt: "Amplitude, clareza, completude: a mesma nota em outro andar",
+      ja: "広がり、澄んだ響き、完成。同じ音が1段高いところに"
     }),
     physics: text({
       "de": "Exakt doppelte Frequenz (2:1). Wenn Männer und Frauen oder Kinder und Erwachsene ein Lied „gemeinsam“ singen, singen sie meist automatisch im Oktavabstand.",
@@ -1552,7 +1704,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "مضاعفة تردد دقيقة (2:1). كلما غنّت أصوات مختلطة أو كبار وأطفال اللحن «نفسه» معاً، يغنون تلقائياً بفارق أوكتاف.",
       sv: "Exakt dubbel frekvens (2:1). När män och kvinnor eller vuxna och barn sjunger ”samma” melodi tillsammans sjunger de oftast helt naturligt på oktavavstånd.",
       el: "Ακριβής διπλασιασμός της συχνότητας (2:1). Όταν ψηλές και χαμηλές φωνές ή μεγάλοι και παιδιά τραγουδούν μαζί την «ίδια» μελωδία, τραγουδούν συνήθως σε απόσταση οκτάβας.",
-      fi: "Taajuuden täsmällinen kaksinkertaistuminen (2:1). Kun naiset, miehet ja lapset laulavat ”samaa” melodiaa yhdessä, he laulavat luonnostaan oktaavin päässä toisistaan."
+      fi: "Taajuuden täsmällinen kaksinkertaistuminen (2:1). Kun naiset, miehet ja lapset laulavat ”samaa” melodiaa yhdessä, he laulavat luonnostaan oktaavin päässä toisistaan.",
+      pt: "Duplicação exata da frequência (2:1). Quando vozes mistas, ou adultos e crianças, cantam “a mesma” melodia juntos, cantam naturalmente a uma oitava de distância.",
+      ja: "周波数がちょうど2倍です（2:1）。男声と女声、大人と子どもが「同じ」メロディを歌うと、自然に1オクターブ離れて歌っています。"
     }),
     songsAsc: text({
       "de": "„Somewhere Over the Rainbow“ (Der Zauberer von Oz), „Singin’ in the Rain“",
@@ -1571,7 +1725,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Somewhere Over the Rainbow» (ساحر أوز)، «Singin’ in the Rain»",
       sv: "”Somewhere Over the Rainbow” (Trollkarlen från Oz), ”Singin’ in the Rain”",
       el: "«Somewhere Over the Rainbow» (The Wizard of Oz), «Singin’ in the Rain»",
-      fi: "”Somewhere Over the Rainbow” (Ihmemaa Oz), ”Singin’ in the Rain”"
+      fi: "”Somewhere Over the Rainbow” (Ihmemaa Oz), ”Singin’ in the Rain”",
+      pt: "“Over the Rainbow” (O Mágico de Oz), “Singin’ in the Rain”",
+      ja: "「虹の彼方に」（オズの魔法使い）、「星に願いを」（ピノキオ）、時報の「ポ・ポ・ポ・ポーン」、「雨に唄えば」"
     }),
     songsDesc: text({
       "de": "„Willow Weep for Me“",
@@ -1590,7 +1746,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Willow Weep for Me»",
       sv: "”Willow Weep for Me”",
       el: "«Willow Weep for Me»",
-      fi: "”Willow Weep for Me”"
+      fi: "”Willow Weep for Me”",
+      pt: "“Willow Weep for Me”",
+      ja: "「柳よ泣いておくれ」"
     })
   },
   {
@@ -1613,7 +1771,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تاسعة صغيرة",
       sv: "Liten nona",
       el: "Μικρή ενάτη",
-      fi: "Pieni nooni"
+      fi: "Pieni nooni",
+      pt: "9ª menor",
+      ja: "短9度"
     }),
     semitones: 13,
     ratio: "32 : 15",
@@ -1634,7 +1794,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 32 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل من ضعف سرعة النغمة الأساسية (أوكتاف + ثانية صغيرة). هذه النسبة المتوترة تُنتج لدغة هارمونية نارية وحادة.",
       sv: "32 : 15 betyder att den övre tonen svänger lite mer än dubbelt så snabbt som grundtonen (oktav + liten sekund). Det krångliga förhållandet ger intensiv, eldig friktion.",
       el: "32 : 15 σημαίνει ότι η ψηλή νότα πάλλεται λίγο πιο γρήγορα από το διπλάσιο της θεμελίου (οκτάβα + μικρή δευτέρα). Η δύσκολη αναλογία δίνει έντονο, φλογερό αρμονικό δάγκωμα.",
-      fi: "32 : 15 tarkoittaa, että ylempi sävel värähtelee hieman yli kaksi kertaa niin nopeasti kuin perussävel (oktaavi + pieni sekunti). Hankala suhde tuottaa voimakkaan, tulisen harmonisen purevuuden."
+      fi: "32 : 15 tarkoittaa, että ylempi sävel värähtelee hieman yli kaksi kertaa niin nopeasti kuin perussävel (oktaavi + pieni sekunti). Hankala suhde tuottaa voimakkaan, tulisen harmonisen purevuuden.",
+      pt: "32 : 15 significa que a nota de cima vibra um pouco mais que o dobro da de baixo (oitava + 2ª menor). A proporção incômoda gera uma mordida harmônica intensa e ardente.",
+      ja: "32 : 15は、上の音が根音の2倍より少しだけ速く振動しているという意味です（オクターブ＋短2度）。割り切れない比が、燃えるような強い緊張を生みます。"
     }),
     category: "tension",
     mood: text({
@@ -1654,7 +1816,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "شرقي وغرائبي، درامي، عالي التوتر (تآلفات الفلامنكو والجاز المعدّلة)",
       sv: "Exotisk, dramatisk, högspänd (flamenco & altererade jazzvoicings)",
       el: "Εξωτική, δραματική, με μεγάλη ένταση (φλαμένκο και αλλοιωμένα voicings της τζαζ)",
-      fi: "Eksoottinen, dramaattinen, erittäin jännitteinen (flamenco ja muunnellut jazzhajotukset)"
+      fi: "Eksoottinen, dramaattinen, erittäin jännitteinen (flamenco ja muunnellut jazzhajotukset)",
+      pt: "Exótica, dramática, muito tensa (flamenco e voicings alterados do jazz)",
+      ja: "異国風、劇的、強い緊張（フラメンコやオルタードのジャズヴォイシング）"
     }),
     physics: text({
       "de": "Eine Oktave plus eine kleine Sekunde. Durch den großen Abstand klingt sie etwas offener als die enge kleine Sekunde, behält aber ihre dunkle Schärfe.",
@@ -1673,7 +1837,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أوكتاف مضاف إليه نصف نغمة. المسافة الأوسع تُخفف قليلاً من الاحتكاك القريب مقارنةً بالثانية الصغيرة، لكنها تحافظ على حدّتها الداكنة.",
       sv: "En oktav plus en halvton. Det större avståndet mildrar skärpan något jämfört med den lilla sekunden men behåller den mörka udden.",
       el: "Μια οκτάβα και ένα ημιτόνιο. Η μεγαλύτερη απόσταση απαλύνει λίγο την τριβή σε σχέση με τη μικρή δευτέρα, αλλά κρατά τη σκοτεινή της κόψη.",
-      fi: "Oktaavi ja puolisävelaskel. Laajempi väli pehmentää kitkaa hieman pieneen sekuntiin verrattuna, mutta tumma terävyys säilyy."
+      fi: "Oktaavi ja puolisävelaskel. Laajempi väli pehmentää kitkaa hieman pieneen sekuntiin verrattuna, mutta tumma terävyys säilyy.",
+      pt: "Uma oitava mais um semitom. A distância maior suaviza um pouco o atrito em relação à 2ª menor, mas conserva o lado sombrio.",
+      ja: "オクターブと半音1つ。間が広いので、短2度よりぶつかりは少し和らぎますが、暗い鋭さは残ります。"
     }),
     songsAsc: text({
       "de": "Verzierte Jazz-Dominanten (V7♭9) und Flamenco-Gitarrenläufe",
@@ -1692,7 +1858,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تآلفات دومينانت الجاز المعدّلة (V7♭9) ومقاطع جيتار الفلامنكو الإسباني",
       sv: "Altererade dominantvoicings i jazz (V7♭9) och spanska flamencolöpningar på gitarr",
       el: "Αλλοιωμένες δεσπόζουσες της τζαζ (V7♭9) και ισπανικά περάσματα κιθάρας στο φλαμένκο",
-      fi: "Jazzin muunnellut dominanttihajotukset (V7♭9) ja espanjalaisen flamencokitaran juoksutukset"
+      fi: "Jazzin muunnellut dominanttihajotukset (V7♭9) ja espanjalaisen flamencokitaran juoksutukset",
+      pt: "Voicings alterados de dominante no jazz (V7♭9) e escalas de violão flamenco",
+      ja: "ジャズのオルタードドミナント（V7♭9）、スペインのフラメンコギターのフレーズ"
     }),
     songsDesc: text({
       "de": "Dramatische Filmmusik-Akzente",
@@ -1711,7 +1879,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "لمسات درامية حادة في الموسيقى التصويرية للأفلام",
       sv: "Dramatiska accenter i filmmusik",
       el: "Δραματικοί τονισμοί στη μουσική ταινιών",
-      fi: "Elokuvamusiikin dramaattiset iskut"
+      fi: "Elokuvamusiikin dramaattiset iskut",
+      pt: "Acentos dramáticos de trilha de cinema",
+      ja: "映画音楽の劇的なアクセント"
     })
   },
   {
@@ -1734,7 +1904,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "تاسعة كبيرة",
       sv: "Stor nona",
       el: "Μεγάλη ενάτη",
-      fi: "Suuri nooni"
+      fi: "Suuri nooni",
+      pt: "9ª maior",
+      ja: "長9度"
     }),
     semitones: 14,
     ratio: "9 : 4",
@@ -1755,7 +1927,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "النسبة 9 : 4 تعني أنه بينما تهتز النغمة الأساسية العميقة 4 مرات، تُكمل النغمة الأعلى 9 دورات (أكثر من ضعف السرعة). المسافة الواسعة تمنح لوناً هوائياً مضيئاً وعصرياً.",
       sv: "9 : 4 betyder att den övre tonen gör 9 svängningar medan den djupa grundtonen gör 4 (mer än dubbelt så snabbt). Det stora avståndet ger en luftig, ljus och modern färg.",
       el: "9 : 4 σημαίνει ότι όσο η βαθιά θεμέλιος πάλλεται 4 φορές, η ψηλή νότα κάνει 9 κύκλους (πάνω από διπλάσια ταχύτητα). Η μεγάλη απόσταση δίνει αέρινο, φωτεινό, μοντέρνο χρώμα.",
-      fi: "9 : 4 tarkoittaa, että kun syvä perussävel värähtelee 4 kertaa, ylempi sävel ehtii värähdellä 9 kertaa (yli kaksinkertaisella nopeudella). Laaja väli luo ilmavan, valoisan ja modernin värin."
+      fi: "9 : 4 tarkoittaa, että kun syvä perussävel värähtelee 4 kertaa, ylempi sävel ehtii värähdellä 9 kertaa (yli kaksinkertaisella nopeudella). Laaja väli luo ilmavan, valoisan ja modernin värin.",
+      pt: "9 : 4 significa que, enquanto a nota grave vibra 4 vezes, a de cima completa 9 ciclos (mais que o dobro da velocidade). A distância ampla cria uma cor arejada, luminosa e moderna.",
+      ja: "9 : 4は、低い根音が4回振動する間に、上の音が9回振動するという意味です（2倍以上の速さ）。広い間隔が、軽やかで明るい、現代的な色合いを生みます。"
     }),
     category: "major",
     mood: text({
@@ -1775,7 +1949,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "هوائي، عصري، عائم وثرِي (لون البوب والنيو-سول)",
       sv: "Luftig, modern, svävande och fyllig (färg i pop & neosoul)",
       el: "Αέρινη, μοντέρνα, αιωρούμενη και πλούσια (χρώμα της ποπ και της neo-soul)",
-      fi: "Ilmava, moderni, leijuva ja täyteläinen (popin ja neosoulin väri)"
+      fi: "Ilmava, moderni, leijuva ja täyteläinen (popin ja neosoulin väri)",
+      pt: "Arejada, moderna, flutuante e farta (cor de pop e neo soul)",
+      ja: "軽やか、現代的、浮遊感、豊か（ポップスやネオソウルの色合い）"
     }),
     physics: text({
       "de": "Eine Oktave plus eine große Sekunde (oder zwei reine Quinten übereinander: C → G → D). Verleiht Akkorden (Add9 / Maj9) einen schimmernden, weiten Klang.",
@@ -1794,7 +1970,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "أوكتاف مضاف إليه ثانية كبيرة (أو خامستان متراكمتان: C → G → D). تضيف اتساعاً متلألئاً لتآلفات add9 و maj9.",
       sv: "En oktav plus en stor sekund (eller två staplade kvinter: C → G → D). Ger add9- och maj9-ackord skimrande bredd.",
       el: "Μια οκτάβα και μια μεγάλη δευτέρα (ή δύο πέμπτες η μία πάνω στην άλλη: ντο → σολ → ρε). Δίνει λαμπερό πλάτος στις συγχορδίες add9 και maj9.",
-      fi: "Oktaavi ja suuri sekunti (tai kaksi kvinttiä päällekkäin: C → G → D). Antaa add9- ja maj9-soinnuille hohtavaa leveyttä."
+      fi: "Oktaavi ja suuri sekunti (tai kaksi kvinttiä päällekkäin: C → G → D). Antaa add9- ja maj9-soinnuille hohtavaa leveyttä.",
+      pt: "Uma oitava mais uma 2ª maior (ou duas quintas empilhadas: Dó → Sol → Ré). Dá amplitude cintilante aos acordes add9 e maj9.",
+      ja: "オクターブと長2度です（または5度を2つ重ねた形：C → G → D）。add9やmaj9のコードに、きらめく広がりを加えます。"
     }),
     songsAsc: text({
       "de": "„Every Breath You Take“ (The Police – das Gitarren-Arpeggio nutzt genau diese überstreckte None!)",
@@ -1813,7 +1991,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "«Every Breath You Take» (The Police – أربيج الجيتار الشهير يمتد مباشرة حتى التاسعة!)",
       sv: "”Every Breath You Take” (The Police – det kända gitarrarpeggiot sträcker sig ända upp till nonan!)",
       el: "«Every Breath You Take» (The Police, ο χαρακτηριστικός αρπισμός της κιθάρας φτάνει ακριβώς ως την ενάτη!)",
-      fi: "”Every Breath You Take” (The Police – kitaran tunnusomainen murtosointukuvio ulottuu suoraan nooniin!)"
+      fi: "”Every Breath You Take” (The Police – kitaran tunnusomainen murtosointukuvio ulottuu suoraan nooniin!)",
+      pt: "“Every Breath You Take” (The Police: o famoso arpejo de guitarra se estica até a 9ª!)",
+      ja: "「見つめていたい」（ザ・ポリス。おなじみのギターのアルペジオが、9度まで一気に広がります！）"
     }),
     songsDesc: text({
       "de": "Moderne Pop- und R&B-Klavier-Voicings",
@@ -1832,7 +2012,9 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "ar": "توزيعات بيانو البوب و R&B الحديثة",
       sv: "Moderna pianovoicings i pop och R&B",
       el: "Σύγχρονα voicings πιάνου στην ποπ και στο R&B",
-      fi: "Popin ja R&B:n modernit pianohajotukset"
+      fi: "Popin ja R&B:n modernit pianohajotukset",
+      pt: "Voicings de piano do pop e do R&B modernos",
+      ja: "現代のポップスやR&Bのピアノヴォイシング"
     })
   }
 ]);
