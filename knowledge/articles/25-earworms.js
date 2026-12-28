@@ -578,7 +578,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Lytning og hukommelse</span>
         <h2>En evig løkke som din hjerne bygger selv</h2>
         <p class="article-lead">
-          Du hører nogle få takter af en sang i forbifarten – og timer senere går præcis den linje stadig i ring i dit hoved. Inden musikpsykologi kaldes dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen simpelthen en <strong>ørehænger</strong>. At en melodi fester sig så godt, er ingen fejl i systemet, men samspillet mellem <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong>.
+          Du hører et par takter af en sang i forbifarten. Flere timer senere kører den samme lille stump stadig rundt i hovedet. Musikpsykologer kalder det en <strong>ufrivillig musikalsk forestilling</strong>. Til daglig taler vi om en <strong>ørehænger</strong>. Lyt efter, hvordan <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong> spiller sammen.
         </p>
 
         <h3>1. Gentagelse: hvorfor hjernen elsker mønstre</h3>
@@ -588,7 +588,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
           <li><strong>Én tydelig krog:</strong> bliver det for glat, mister vi interessen; bliver det for hoppende, er det svært at huske. En melodi sætter sig bedst når en rolig trinvis linje har <em>ét</em> tydelig spring eller en lille rytmisk forskydning.</li>
-          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med en gang – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
+          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med det samme – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
         </ul>
 
         <div class="article-highlight-box">
@@ -602,16 +602,16 @@ registerArticle({
 
         <h3>2. Forventning: dragsuget i en åben løkke</h3>
         <p>
-          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
+          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsning tilbage til grundtonen (<strong>tonika</strong>).
         </p>
         <ul class="article-steps-list">
-          <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>
+          <li><strong>En uafsluttet frase kan blive hængende:</strong> Syng en kendt melodi, og stop på ledetonen lige før grundtonen. Kan du høre den sidste tone for dit indre øre? Det minder om <strong>Zeigarnik-effekten</strong>, hvor uafsluttede opgaver bliver ved med at optage os.</li>
           <li><strong>Bygget for at rulle videre:</strong> mange popomkvæd og 4-akkordsløkker lander aldrig helt til ro på en slut-tonika, men leder harmonisk og rytmisk lige tilbage til første takt. Slutningen forbereder starten – en færdig evighedsløkke.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Mærk draget: åben eller færdig?</h4>
-          <p>Lyt først til den åbn versionen: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
+          <p>Lyt først til den åbne version: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Åben slut (trækker videre)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lukket slut (kommer til ro)</button>
@@ -620,16 +620,16 @@ registerArticle({
 
         <h3>3. Musikalsk hukommelse: den indre lytteløkke</h3>
         <p>
-          Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
+          Når du gentager et telefonnummer for dig selv, bruger du en del af arbejdshukommelsen, der kaldes den <strong>fonologiske løkke</strong>. Prøv noget lignende med en kort melodi. Kan du høre rytmen og tonerne for dit indre øre, når musikken er holdt op?
         </p>
         <p>
-          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
+          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, åndedræt og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Almindelige udløsere i hverdagen</h5>
-            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbeid.</p>
+            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbejde.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Din fordel i hørelæren</h5>
@@ -646,7 +646,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Hør sangen helt til en ægte slut:</strong> giv hjernen opløsningen den venter på. Når sangen afsluttes ordentlig, falder ofte den åben forventningen til ro.</li>
-          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> en kort ordgåde, højtlæsning eller lidt hovedregning bruger den samme indre løkken og dytter melodien til side.</li>
+          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> Læs højt, løs en ordgåde, eller prøv lidt hovedregning. Det kan hjælpe dig med at flytte opmærksomheden væk fra melodien.</li>
           <li><strong>Spil en kort, afrundet melodi:</strong> et enkelt motiv med en tydelig slutkadence kan overskrive det fastlåste klip.</li>
           <li><strong>Ikke tving den bort:</strong> prøver du hårdt at <em>ikke</em> tænke på sangen, tjekker du hele tiden om den stadig er der – og starter løkken igen.</li>
         </ul>

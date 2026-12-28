@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Brazilian Portuguese for the interface, ear training, theory articles and Android widgets, with Brazilian music terms, note names (Dó, Ré, Mi), interval symbols such as 3m, 3M and 5J, function symbols Tr and Ta, song examples from Brazil and mnemonics written for Portuguese.
 
 **Improved**
+- Revised Danish ear training and theory texts, including cadence recognition, rhythmic grouping, intonation, singing, tablature and studio exercises. Corrected Norwegian wording and added Danish glossary checks.
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
 
 **Fixed**

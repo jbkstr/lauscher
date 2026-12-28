@@ -13,7 +13,7 @@ registerArticle({
     "es": "¿Es correcta esta tablatura?",
     "it": "Questa tablatura è giusta?",
     "nl": "Klopt deze tab?",
-    "da": "Stemmer denne taben?",
+    "da": "Passer tabulaturen?",
     "no": "Stemmer denne taben?",
     "pl": "Czy ta tabulatura się zgadza?",
     "tr": "Bu Tab Doğru mu?",
@@ -493,21 +493,21 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
-        <h2>Stemmer denne taben?</h2>
-        <p class="article-lead">Tabs på internet er ofte skrevet ned af fans efter øret. Nogle er meget nøjagtige, mens andre har fejl tal. Med fem trin finder du ud om du kan stole på en tab.</p>
+        <h2>Passer tabulaturen?</h2>
+        <p class="article-lead">Mange tabulaturer på nettet er skrevet af folk, der har lyttet sig frem til tonerne. Nogle rammer præcist, andre indeholder fejl. Her får du fem trin til selv at tjekke en tabulatur.</p>
 
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkWritten"></div>
           <h4>Vores eksempel</h4>
-          <p>Sådan står riffet i taben. Når det spilles, klinger det anderledes på ét sted. Finder du det før du læser videre?</p>
+          <p>Sådan står riffet i tabulaturen. Når det spilles, klinger det anderledes på ét sted. Finder du det før du læser videre?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som skrevet</span></button>
             <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spillet</span></button>
           </div>
         </div>
 
         <h3>1. Afklar stemning og capo</h3>
-        <p>Se først på starten af taben. Der står almindeligvis stemningen og hvilket bånd capoen sidder på. Klinger <strong>alt lige langt</strong> for lyst eller for mørkt hos dig, er tallene trolig rigtige og kun capo eller stemning mangler.</p>
+        <p>Se først på starten af tabulaturen. Der står almindeligvis stemningen og hvilket bånd capoen sidder på. Klinger <strong>alt lige langt</strong> for lyst eller for mørkt hos dig, er tallene trolig rigtige og kun capo eller stemning mangler.</p>
         <div class="article-highlight-box tab-example">
           <h4>Samme greb, med og uden capo</h4>
           <p>Med capo i 2. bånd klinger hele riffet én heltone lysere.</p>
@@ -524,10 +524,10 @@ registerArticle({
         </div>
 
         <h3>3. Lyt med på forløbet</h3>
-        <p>Nyn melodien og følg taben med fingeren. Flytter fingeren sig til en lysere streng eller et højere bånd, går melodien som regel opad. Pas på ved strengeskifte: 5. bånd på A-strengen klinger præcis ens som den åbn D-strengen.</p>
+        <p>Nyn melodien og følg tabulaturen med fingeren. Flytter fingeren sig til en lysere streng eller et højere bånd, går melodien som regel opad. Pas på ved strengeskifte: 5. bånd på A-strengen klinger præcis ens som den løse D-streng.</p>
 
         <h3>4. Klap rytmen</h3>
-        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og si tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
+        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og sig tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
         <div class="article-highlight-box tab-example">
           <h4>Samme tal, anden rytme</h4>
           <div class="k-btn-row">
@@ -537,23 +537,23 @@ registerArticle({
         </div>
 
         <h3>5. Tjek mistenkelige steder enkeltvis</h3>
-        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte er det kun snak om ét bånd fejl eller nabostrengen.</p>
+        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte drejer det sig ofte kun om ét bånd fejl eller nabostrengen.</p>
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkPlayed"></div>
           <h4>Løsningen</h4>
-          <p>Den tredje tone var fejl: I taben stod 2. bånd på A-strengen, men det er 3. bånd som spilles.</p>
+          <p>Den tredje tone var forkert. I tabulaturen står der 2. bånd på A-strengen, men du hørte en tone spillet på 3. bånd.</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som i taben</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Som skrevet</span></button>
             <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Spillet</span></button>
           </div>
         </div>
 
         <h3>Dit greb kan også være anderledes</h3>
-        <p>Den samme tone findes ofte flere steder. Tager nogle et andet greb i en video end det som står i taben, kan begge alligevel ha lige. Det afgørende er hvad du hører.</p>
+        <p>Du kan ofte spille den samme tone flere steder på gribebrættet. Hvis en guitarist i en video bruger et andet greb end det, der står i tabulaturen, kan begge dele være rigtige. Lyt efter, om tonehøjden passer.</p>
 
         <div class="article-highlight-box">
           <h4>Tabs er ældre end du tror</h4>
-          <p>Allerede for over 500 år siden skrev lutspillere i tabulatur. I 1507 kom de første trykte lutbøger ud i Venezia, laget af Francesco Spinacino. I Italia stod den lyseste streng den gang almindeligvis <strong>nederst</strong>. I Frankrig brugte man <strong>bogstaver</strong> i stedet for tal: a for den løse streng, b for 1. bånd. Spanieren Luis de Milán skrev tal i 1536 og satte den lyseste streng øverst, sådan vi gør i dag.</p>
+          <p>Lutspillere brugte tabulatur for mere end 500 år siden. I 1507 udkom Francesco Spinacinos lutbøger i Venedig. I italiensk tabulatur stod den lyseste streng dengang som regel <strong>nederst</strong>. I Frankrig brugte man <strong>bogstaver</strong> i stedet for tal. Et a betød en løs streng, et b første bånd. I 1536 skrev spanieren Luis de Milán med tal og satte den lyseste streng øverst, som vi gør i dag.</p>
         </div>
 
         <div class="k-btn-row">

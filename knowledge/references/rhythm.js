@@ -386,9 +386,9 @@ registerRenderers("rhythm", {
         <span class="k-card-tag tag-peach">1. Puls &amp; taktarter</span>
         <span class="k-ratio-chip">Metrum</span>
       </div>
-      <h4>Hvad som holder ethvert musikstykke sammen i takt</h4>
+      <h4>Hvad der holder ethvert musikstykke sammen i takt</h4>
       <p>
-        Næsten all musik trækker vejret på en jævn hjerterytme: <strong>pulsen (eller slaget)</strong>. Hvor hurtigt pulsen går, måles i <strong>BPM</strong> (<em>Beats per Minute</em>, slag per minut). En <strong>taktart</strong> samler slagene i faste, gentoge takter – tydeligst mærkbart på det betonede <strong>første slaget</strong>.
+        Næsten all musik trækker vejret på en jævn hjerterytme: <strong>pulsen (eller slaget)</strong>. Hvor hurtigt pulsen går, måles i <strong>BPM</strong> (<em>Beats per Minute</em>, slag per minut). En <strong>taktart</strong> samler slagene i faste, gentagne takter – tydeligst mærkbart på det betonede <strong>første slaget</strong>.
       </p>
 
       <div class="physics-fact-grid">
@@ -449,7 +449,7 @@ registerRenderers("rhythm", {
       </div>
       <h4>Hør hver underdeling over den samme stabile puls</h4>
       <p>
-        I midten går den faste fjerdedelspulsen. Tryk på et hvilket som helst mønster yderst for at bytte sømløst på næste slag – eller slå på <strong>Auto-tur</strong> med klokken.
+        I midten går den faste fjerdedelspuls. Tryk på et hvilket som helst mønster yderst for at bytte sømløst på næste slag – eller slå på <strong>Auto-tur</strong> med klokken.
       </p>
       <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
     </article>
@@ -472,7 +472,7 @@ registerRenderers("rhythm", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Synkope &amp; swing / shuffle</h5>
-          <p>En <strong>synkope</strong> flytter trykket til de ubetonede »og«-slagene. I <strong>swing</strong> ruller ottendedelerne ujævnt (omtrent i et spændstig 2:1-triolforhold i stedet for lige 1:1).</p>
+          <p>En <strong>synkope</strong> kan opstå, når du betoner et svagt slag eller binder en tone hen over et stærkere slag. I <strong>swing</strong> er den første af to ottendedele typisk længere end den anden. Forholdet varierer med tempo og spillestil.</p>
           <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Synkoperet groove</button>
           <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingfølelse</button>
         </div>

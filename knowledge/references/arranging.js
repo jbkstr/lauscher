@@ -501,11 +501,11 @@ registerRenderers("arranging", {
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Instrumentering &amp; klangfarve</strong>
-          Vælge hvilke instrumenter eller stemmer som bærer hovedmelodien, baslinjen, harmoniske tæpper og rytmisk puls – og hvordan klangfarverne deres smelter sammen.
+          Vælge hvilke instrumenter eller stemmer som bærer hovedmelodien, baslinjen, harmoniske tæpper og rytmisk puls – og hvordan deres klangfarver smelter sammen.
         </div>
         <div class="physics-fact-item">
           <strong>Form &amp; spændingsbue</strong>
-          Forme den følelsesmæssige rejsen, fra intim intro gennem vers og før-omkvæd til højdepunkt, bro og outro.
+          Forme den følelsesmæssige rejse, fra intim intro gennem vers og før-omkvæd til højdepunkt, bro og outro.
         </div>
         <div class="physics-fact-item">
           <strong>Register &amp; akkordlegging (voicing)</strong>
@@ -526,23 +526,23 @@ registerRenderers("arranging", {
       </div>
       <h4>Hvad bruger du arrangering til – og hvorfor gør det så stor forskel?</h4>
       <p>
-        Præcis den samme sangen med de samme fire akkorder kan lyde som en <strong>intim pianoballade</strong>, en <strong>drivende funkgroove</strong>, et <strong>firestemt a cappella-korværk</strong> eller <strong>episk orkestral filmmusik</strong>. Arrangementet afgør genre, følelsesmæssigt tyngde og gennemsigtighed:
+        Præcis den samme sang med de samme fire akkorder kan lyde som en <strong>intim klaverballade</strong>, en <strong>drivende funkgroove</strong>, et <strong>firestemt a cappella-korværk</strong> eller <strong>episk orkestral filmmusik</strong>. Arrangementet afgør genre, følelsesmæssigt tyngde og gennemsigtighed:
       </p>
       <ul class="article-steps-list">
         <li>
           <strong>1. Styre lytterens opmærksomhed:</strong> Menneskeøret kan bevidst følge højst <strong>2 til 3 musikalske elementer samtidig</strong>. Et godt arrangement skaber rum i mellemtonen for vokal eller solomelodi i stedet for at begrave dem under konkurrerende stemmer.
         </li>
         <li>
-          <strong>2. Oversette følelse &amp; stil:</strong> Liggende strygerakkorder skaber varme og vidde, stramme blæserstøt giver energi, og én enkelt fingerspillet guitar giver nærhed og sårbarhed.
+          <strong>2. Oversette følelse &amp; stil:</strong> Liggende strygerakkorder skaber varme og vidde, stramme blæserstød giver energi, og én enkelt fingerspillet guitar giver nærhed og sårbarhed.
         </li>
         <li>
           <strong>3. Undgå lyttetræthed (lagdelingsprincippet):</strong> Hvis alle instrumenter spiller uafbrudt fra takt 1, falder øret af efter 30 sekunder. Ved at lægge til og tag bort lag del for del forbliver hvert omkvæd og vers friskt.
         </li>
         <li>
-          <strong>4. Tilpasse musikken til ægte ensembler:</strong> Enten du skriver for skoleband, strygekvartet, SATB-kor, storband eller solopiano: arrangering skræddersyr stykket til tilgængelige instrumenter, toneomfang og udøvere.
+          <strong>4. Tilpasse musikken til ægte ensembler:</strong> Enten du skriver for skoleband, strygekvartet, SATB-kor, storband eller soloklaver: arrangering skræddersyr stykket til tilgængelige instrumenter, toneomfang og udøvere.
         </li>
         <li>
-          <strong>5. Bygge overganger &amp; »musikalsk lim«:</strong> Optakter, trommefills, vandrende baslinjer, crescendoer og brat stilheder (<em>breaks</em>) binder delene sammen så hver overgang føles selvfølgelig.
+          <strong>5. Lyt efter overgange:</strong> Optakter, trommefills, basgange, crescendoer og korte ophold (<em>breaks</em>) kan binde to dele af musikken sammen. Hvad varsler det næste afsnit?
         </li>
       </ul>
     </article>
@@ -555,12 +555,12 @@ registerRenderers("arranging", {
       </div>
       <h4>De 4 kerneopgaver i næsten ethvert arrangement</h4>
       <p>
-        Enten det er popproduktioner, jazzensembler eller orkesterpartiturer: klare arrangementer fordeler instrumenterne i <strong>fire tydelige funktionele roller</strong>:
+        Enten det er popproduktioner, jazzensembler eller orkesterpartiturer: klare arrangementer fordeler instrumenterne i <strong>fire tydelige funktionelle roller</strong>:
       </p>
       <ul class="k-physics-list">
         <li><strong>1. Hovedmelodi / fokus (forgrund):</strong> Sangstemmen eller soloinstrumentet som bærer hovedmelodien og fortællingen. Alt andet støtter denne linje.</li>
-        <li><strong>2. Fundament (bas &amp; groove):</strong> Bas (elbas, kontrabas, tuba, venstre hånd på piano) og trommer/percussion låser sig sammen for at forankre grundtonen og pulsen.</li>
-        <li><strong>3. Harmonisk fyld &amp; komp (mellemgrund):</strong> Strygere, korakkorder, orgel-/synthpads eller rytmiske guitar-/pianoakkorder giver harmonisk farve og varme.</li>
+        <li><strong>2. Fundament (bas &amp; groove):</strong> Bas (elbas, kontrabas, tuba, venstre hånd på klaver) og trommer/percussion låser sig sammen for at forankre grundtonen og pulsen.</li>
+        <li><strong>3. Harmonisk fyld &amp; komp (mellemgrund):</strong> Strygere, korakkorder, orgel-/synthpads eller rytmiske guitar-/klaverakkorder giver harmonisk farve og varme.</li>
         <li><strong>4. Modmelodi, fills &amp; accenter:</strong> Korte melodiske svar, modstemmer eller lyse accenter placeret præcis i pustepauserne til hovedmelodien.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
@@ -577,12 +577,12 @@ registerRenderers("arranging", {
       </div>
       <h4>Hvorfor nogle arrangementer lyder glasklare – og andre mudret</h4>
       <p>
-        Den almindeligste fejlen i arrangering er at la piano, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
+        Den almindeligste fejl i arrangering er at la klaver, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
       </p>
       <ul class="k-physics-list">
         <li><strong>Overtoneregelen (vidt i bassen, tæt i diskanten):</strong> Under <code>C3</code> falder tætte toner ind i samme kritiske bånd i øret. Tætte tertser eller sekunder i bassen lyder mudret og urolig (<em>Low-Interval Limit</em>). Forankre dybet med <strong>grundtoner, oktaver og kvinter</strong>, og læg tertser, septimer og farvetoner (<code>9, 11, 13</code>) i mellemtonen og diskanten!</li>
         <li><strong>Tæt beliggenhed vs. åbent / Drop-2-beliggenhed:</strong> Ved at flytte den næst øverste tonen i en tæt firklang én oktav ned (<em>Drop-2</em>) får du umiddelbart en rik, bred, filmisk klang for strygere, blæsere eller kor.</li>
-        <li><strong>Rytmisk udfylding:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
+        <li><strong>Rytmisk udfyldning:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Grumsete: tætte tertser pakket sammen i bassen</button>
@@ -599,7 +599,7 @@ registerRenderers("arranging", {
       <h4>Sådan holder du et 4-minutters stykke spændende fra start til slut</h4>
       <ul class="article-steps-list">
         <li>
-          <strong>Spørgsmål &amp; svar (Call &amp; Response):</strong> Når sangstemmen afslutter en frase og har to slag pause, svarer et blæserløb, guitarmotiv eller klaverfill præcis i det åbn rummet – sådan bliver akkompagnement en samtale.
+          <strong>Spørgsmål &amp; svar (Call &amp; Response):</strong> Når sangstemmen afslutter en frase og har to slag pause, svarer et blæserløb, guitarmotiv eller klaverfill præcis i det åbne rum – sådan bliver akkompagnement en samtale.
         </li>
         <li>
           <strong>Modbevægelse &amp; modmelodi:</strong> En stærk modmelodi går i <em>modsat retning</em> af hovedmelodien (stiger når vokalen synker) eller bevæger sig mens hovedmelodien holder en lang tone.
@@ -620,7 +620,7 @@ registerRenderers("arranging", {
     <!-- 6. Reharmonisering & 5-punkts sjekkliste -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; tjekkliste</span>
+        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; tjekliste</span>
         <span class="k-ratio-chip">Nyt lys på samme toner</span>
       </div>
       <h4>Skift stemningen uden at forandre én eneste tone i melodien</h4>
@@ -632,9 +632,9 @@ registerRenderers("arranging", {
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Præcis samme melodi filmisk reharmoniseret</button>
       </div>
       <div class="k-meta-box">
-        <div><strong>5-spørgsmåls tjekkliste for dine egne arrangementer:</strong></div>
+        <div><strong>5-spørgsmåls tjekliste for dine egne arrangementer:</strong></div>
         <div>1. <strong>Hvem står i rampelyset præcis nu?</strong> Kun ét element bør kræve hovedrollen om gangen.</div>
-        <div>2. <strong>Hvor er pusterommerne?</strong> Placer fills og modstemmer i pauserne til hovedmelodien.</div>
+        <div>2. <strong>Hvor er der plads?</strong> Læg fills og modstemmer i hovedmelodiens pauser.</div>
         <div>3. <strong>Er bassen overskuelig?</strong> Undgå tætte tertser under <code>C3</code> – forankre bassen med grundtoner, kvinter og oktaver.</div>
         <div>4. <strong>Hører du straks forskellen mellem vers og omkvæd?</strong> Varier registerbredde, rytmisk tæthed og antal instrumenter.</div>
         <div>5. <strong>Mute-testen:</strong> Slå fra ét spor et øjeblik. Hvis sangen ikke savner det, giv stemmen en tydelig egen rolle – eller våg at droppe den!</div>

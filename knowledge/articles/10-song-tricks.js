@@ -12,7 +12,7 @@ registerArticle({
     "es": "Las mejores canciones de referencia para los intervalos",
     "it": "Le migliori canzoni di riferimento per gli intervalli",
     "nl": "De beste nummers als ezelsbruggetje voor het herkennen van intervallen",
-    "da": "De bedste sang-huskereglerne for intervaller",
+    "da": "De bedste huskeregler for intervaller",
     "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
     "tr": "Aralıklar için en iyi referans şarkılar",
@@ -291,9 +291,9 @@ registerArticle({
     da: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Huskeregler</span>
-        <h2>Genkend intervaller straks på kendte sangåpninger</h2>
+        <h2>Genkend intervaller straks på kendte sangindledninger</h2>
         <p class="article-lead">
-          Den raskeste mentale genvejen for at genkende ethvert tonespring er at forbind det til de to første toner i en uforglemmelig melodi. Her er snydesedlen din for opadgående intervaller:
+          Tænk på begyndelsen af en melodi, du kender. Syng kun det første spring. Prøv så at synge det fra en anden begyndelsestone. Her er nogle melodier, der kan hjælpe dig med at huske intervaller opad.
         </p>
 
         <div class="song-cheat-grid">
@@ -342,7 +342,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Ren kvint (P5)</strong>
-              <span>Star Wars / Blinke, blinke stjernelill</span>
+              <span>Star Wars / Blinke, blinke, stjernelille</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P5">▶ Lyt</button>
           </div>

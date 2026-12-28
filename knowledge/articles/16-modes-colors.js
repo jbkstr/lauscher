@@ -12,7 +12,7 @@ registerArticle({
     "es": "¿Por qué el dórico suena a Santana?",
     "it": "Perché il dorico suona come Santana?",
     "nl": "Waarom klinkt dorisch als Santana?",
-    "da": "Hvorfor høres dorisk ud som Santana?",
+    "da": "Hvorfor lyder dorisk som Santana?",
     "no": "Hvorfor høres dorisk ut som Santana?",
     "pl": "Dlaczego skala dorycka brzmi jak Santana?",
     "tr": "Doryen mod neden Santana gibi tınlıyor?",
@@ -602,18 +602,18 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Høre kirketonearter</span>
         <h2>Syv farver fra de samme syv toner</h2>
         <p class="article-lead">
-          Spil kun de hvide tangenter på pianoet – én gang fra C til C, én gang fra D til D. Det er præcis de samme toner, og alligevel høres den ene ud som en børnesang og den anden som Santanas <em>»Oye Como Va«</em>. Grunden: Når grundtonen flytter sig, flytter »hjemme« sig med den, og dermed havner halvtone-trinnene på andre steder. Præcis det giver hver kirketoneart sin farve.
+          Spil på de hvide tangenter fra C til C og derefter fra D til D. Lad hver skala falde til ro på sin grundtone. Tonerne er de samme, men halvtonetrinnene ligger nu andre steder i forhold til grundtonen. I den anden skala kan du genkende den doriske klang fra Santanas <em>»Oye Como Va«</em>.
         </p>
 
         <h3>Tricket: Sammenlign altid med dur eller mol</h3>
         <p>
-          Ingen hører syv skalaer udenad. Trænede ører stiller i stedet to spørgsmål: <strong>Høres grundakkorden ud som dur eller mol?</strong> Og derefter: <strong>Hvilken ene tone skiller sig fra almindelig dur eller mol?</strong> Denne tone hedder <strong>karaktertone</strong> – den er hele personligheden til kirketonearten.
+          Begynd med to spørgsmål. <strong>Har grundakkorden en stor eller en lille terts?</strong> Sammenlign derefter med dur eller ren mol. <strong>Hvilke trin lyder anderledes?</strong> En tone, der er særlig tydelig for en kirketoneart, kaldes en <strong>karaktertone</strong>. I dorisk er det den store sekst.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>Lydisk = dur med ♯4</h5>
-            <p>Den forstørrede kvarten løfter dur fra bakken: svævende, undrende, filmisk. Typisk for John Williams’ filmmusik, kendingsmelodien til <em>The Simpsons</em> og Joe Satriani.</p>
+            <p>Den forstørrede kvart løfter dur fra bakken: svævende, undrende, filmisk. Typisk for John Williams’ filmmusik, kendingsmelodien til <em>The Simpsons</em> og Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Karaktervending</button>
               <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
@@ -637,7 +637,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Frygisk = mol med ♭2</h5>
-            <p>Den lave sekunden lige over grundtonen høres mørk, spansk og truende ud – flamenco og metalriff elsker den.</p>
+            <p>Den lave sekund lige over grundtonen høres mørk, spansk og truende ud – flamenco og metalriff elsker den.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karaktervending</button>
               <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – ♭II</button>
@@ -681,7 +681,7 @@ registerArticle({
           <ul class="article-steps-list">
             <li><strong>Afgør dur eller mol først:</strong> Tertsen over grundtonen halverer udvalget umiddelbart.</li>
             <li><strong>Aktivér grundtone-drone:</strong> Over en liggende grundtone hører du hver mindste gnidning fra karaktertonen meget tydeligere.</li>
-            <li><strong>Nyn grundtonen med:</strong> Læg mærke til hvilken tone som føles »fremmed, men vakker«. Det er næsten altid karaktertonen.</li>
+            <li><strong>Nyn grundtonen:</strong> Lyt efter den tone, der giver kirketonearten sit særlige præg. Prøv f.eks. at sammenligne den sjette tone i dorisk og naturlig mol med samme grundtone.</li>
           </ul>
         </div>
       </div>

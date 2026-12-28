@@ -8,19 +8,19 @@ const ACHIEVEMENTS_I18N = {
     title: { de: "Erste Etappe", en: "First Stage",
       fr: "Première étape", es: "Primera etapa", it: "Prima tappa", nl: "Eerste etappe", da: "Første etape", no: "Første etappe", pl: "Pierwszy etap", tr: "İlk aşama", uk: "Перший етап", ur: "پہلا مرحلہ", ar: "المرحلة الأولى", sv: "Första etappen", el: "Πρώτο στάδιο", fi: "Ensimmäinen etappi", pt: "Primeira etapa" },
     desc: { de: "Deine erste Lernpfad-Etappe abgeschlossen.", en: "Completed your first learning path stage.",
-      fr: "Tu as terminé la première étape de ton parcours.", es: "Has completado tu primera etapa de una ruta de aprendizaje.", it: "Hai completato la tua prima tappa di un percorso.", nl: "Je eerste leerpad-etappe voltooid.", da: "Fuldført din første etape i et læringsforløb.", no: "Fullført din første etappe i en læringssti.", pl: "Twój pierwszy etap ścieżki nauki ukończony.", tr: "İlk öğrenme yolu aşamanı tamamladın.", uk: "Ти завершив свій перший етап навчального шляху.", ur: "تم نے سیکھنے کے راستے کا پہلا مرحلہ مکمل کر لیا۔", ar: "أكملت أول مرحلة في مسار تعلّمك.", sv: "Du har klarat din första etapp på en lärstig.", el: "Ολοκλήρωσες το πρώτο σου στάδιο σε μονοπάτι μάθησης.", fi: "Ensimmäinen oppimispolun vaihe suoritettu.", pt: "Você concluiu a primeira etapa de uma trilha." }
+      fr: "Tu as terminé la première étape de ton parcours.", es: "Has completado tu primera etapa de una ruta de aprendizaje.", it: "Hai completato la tua prima tappa di un percorso.", nl: "Je eerste leerpad-etappe voltooid.", da: "Du har gennemført første etape af et læringsforløb.", no: "Fullført din første etappe i en læringssti.", pl: "Twój pierwszy etap ścieżki nauki ukończony.", tr: "İlk öğrenme yolu aşamanı tamamladın.", uk: "Ти завершив свій перший етап навчального шляху.", ur: "تم نے سیکھنے کے راستے کا پہلا مرحلہ مکمل کر لیا۔", ar: "أكملت أول مرحلة في مسار تعلّمك.", sv: "Du har klarat din första etapp på en lärstig.", el: "Ολοκλήρωσες το πρώτο σου στάδιο σε μονοπάτι μάθησης.", fi: "Ensimmäinen oppimispolun vaihe suoritettu.", pt: "Você concluiu a primeira etapa de uma trilha." }
   },
   "path-first-complete": {
     title: { de: "Am Ziel", en: "Reached the Goal",
       fr: "Objectif atteint", es: "Meta alcanzada", it: "Obiettivo raggiunto", nl: "Doel bereikt", da: "I mål", no: "I mål", pl: "U celu", tr: "Hedefe ulaştın", uk: "Мети досягнуто", ur: "منزل پر", ar: "بلغت الهدف", sv: "Framme vid målet", el: "Στον προορισμό", fi: "Perillä", pt: "Objetivo alcançado" },
     desc: { de: "Deinen ersten Lernpfad abgeschlossen.", en: "Completed your first learning path.",
-      fr: "Tu as terminé ton premier parcours.", es: "Has completado tu primera ruta de aprendizaje.", it: "Hai completato il tuo primo percorso.", nl: "Je eerste leerpad voltooid.", da: "Fuldført dit første læringsforløb.", no: "Fullført din første læringssti.", pl: "Twoja pierwsza ścieżka nauki ukończona.", tr: "İlk öğrenme yolunu tamamladın.", uk: "Ти завершив свій перший навчальний шлях.", ur: "تم نے سیکھنے کا پہلا راستہ مکمل کر لیا۔", ar: "أكملت أول مسار تعلّم لك.", sv: "Du har klarat din första lärstig.", el: "Ολοκλήρωσες το πρώτο σου μονοπάτι μάθησης.", fi: "Ensimmäinen oppimispolku suoritettu.", pt: "Você concluiu sua primeira trilha de aprendizagem." }
+      fr: "Tu as terminé ton premier parcours.", es: "Has completado tu primera ruta de aprendizaje.", it: "Hai completato il tuo primo percorso.", nl: "Je eerste leerpad voltooid.", da: "Du har gennemført dit første læringsforløb.", no: "Fullført din første læringssti.", pl: "Twoja pierwsza ścieżka nauki ukończona.", tr: "İlk öğrenme yolunu tamamladın.", uk: "Ти завершив свій перший навчальний шлях.", ur: "تم نے سیکھنے کا پہلا راستہ مکمل کر لیا۔", ar: "أكملت أول مسار تعلّم لك.", sv: "Du har klarat din första lärstig.", el: "Ολοκλήρωσες το πρώτο σου μονοπάτι μάθησης.", fi: "Ensimmäinen oppimispolku suoritettu.", pt: "Você concluiu sua primeira trilha de aprendizagem." }
   },
   "path-three-complete": {
     title: { de: "Drei Wege zum Ziel", en: "Three Paths to the Goal",
       fr: "Trois chemins vers l’objectif", es: "Tres caminos hacia la meta", it: "Tre percorsi verso l’obiettivo", nl: "Drie paden naar het doel", da: "Tre veje til målet", no: "Tre veier til målet", pl: "Trzy drogi do celu", tr: "Hedefe üç yol", uk: "Три шляхи до мети", ur: "منزل کی طرف تین راستے", ar: "ثلاثة مسارات نحو الهدف", sv: "Tre vägar till målet", el: "Τρεις δρόμοι για τον στόχο", fi: "Kolme tietä perille", pt: "Três caminhos até o objetivo" },
     desc: { de: "Drei Lernpfade abgeschlossen.", en: "Completed three learning paths.",
-      fr: "Tu as terminé trois parcours.", es: "Has completado tres rutas de aprendizaje.", it: "Hai completato tre percorsi.", nl: "Drie leerpaden voltooid.", da: "Fuldført tre læringsforløb.", no: "Fullført tre læringsstier.", pl: "Trzy ścieżki nauki ukończone.", tr: "Üç öğrenme yolunu tamamladın.", uk: "Завершено три навчальні шляхи.", ur: "تم نے سیکھنے کے تین راستے مکمل کر لیے۔", ar: "أكملت ثلاثة مسارات تعلّم.", sv: "Du har klarat tre lärstigar.", el: "Ολοκλήρωσες τρία μονοπάτια μάθησης.", fi: "Kolme oppimispolkua suoritettu.", pt: "Você concluiu três trilhas de aprendizagem." }
+      fr: "Tu as terminé trois parcours.", es: "Has completado tres rutas de aprendizaje.", it: "Hai completato tre percorsi.", nl: "Drie leerpaden voltooid.", da: "Du har gennemført tre læringsforløb.", no: "Fullført tre læringsstier.", pl: "Trzy ścieżki nauki ukończone.", tr: "Üç öğrenme yolunu tamamladın.", uk: "Завершено три навчальні шляхи.", ur: "تم نے سیکھنے کے تین راستے مکمل کر لیے۔", ar: "أكملت ثلاثة مسارات تعلّم.", sv: "Du har klarat tre lärstigar.", el: "Ολοκλήρωσες τρία μονοπάτια μάθησης.", fi: "Kolme oppimispolkua suoritettu.", pt: "Você concluiu três trilhas de aprendizagem." }
   },
 
   // ===== 1. ENTDECKER =====
@@ -37,7 +37,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has resuelto tu primer ejercicio en Lauscher.",
       it: "Hai risolto il tuo primo esercizio in Lauscher.",
       nl: "Je allereerste oefening in Lauscher opgelost.",
-      da: "Løst din aller første øvelse i Lauscher.",
+      da: "Du har løst din første opgave i Lauscher.",
       no: "Løst din aller første øvelse i Lauscher.",
       pl: "Rozwiązano pierwsze ćwiczenie w Lauscher.",
       uk: "Виконано першу вправу в Lauscher.",
@@ -63,7 +63,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has probado 5 categorías de ejercicios distintas.",
       it: "Hai provato 5 diverse categorie di esercizi.",
       nl: "5 verschillende oefencategorieën uitgeprobeerd.",
-      da: "Prøvet ud 5 forskellige øvelseskategorier.",
+      da: "Du har prøvet fem forskellige øvelseskategorier.",
       no: "Prøvd ut 5 ulike øvelseskategorier.",
       pl: "Wypróbowano 5 różnych kategorii ćwiczeń.",
       uk: "Випробувано 5 різних категорій вправ.",
@@ -89,7 +89,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has explorado 4 módulos o artículos en el centro de Saber.",
       it: "Hai esplorato 4 moduli o articoli nella sezione Teoria.",
       nl: "4 verschillende modules of artikelen in de Kennishub verkend.",
-      da: "Udforsket 4 forskellige moduler eller artikler i vidensdelen.",
+      da: "Du har udforsket fire emner eller artikler under Viden.",
       no: "Utforsket 4 ulike moduler eller artikler i kunnskapsdelen.",
       pl: "Przejrzano 4 różne moduły lub artykuły w bazie wiedzy.",
       uk: "Переглянуто 4 різні розділи чи статті в базі знань.",
@@ -106,7 +106,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Werkzeugkasten", en: "Toolbox Pro", fr: "Boîte à outils", es: "Caja de herramientas",
       it: "Cassetta degli attrezzi",
-      nl: "Gereedschapskist", da: "Værktøjkasse", no: "Verktøykasse", pl: "Zestaw narzędzi", uk: "Набір інструментів", ur: "ٹول باکس ماہر", tr: "Araç Kutusu Ustası", ar: "ماهر الأدوات", sv: "Verktygslådan", el: "Εργαλειοθήκη", fi: "Työkalupakki", pt: "Caixa de ferramentas"
+      nl: "Gereedschapskist", da: "Værktøjskasse", no: "Verktøykasse", pl: "Zestaw narzędzi", uk: "Набір інструментів", ur: "ٹول باکس ماہر", tr: "Araç Kutusu Ustası", ar: "ماهر الأدوات", sv: "Verktygslådan", el: "Εργαλειοθήκη", fi: "Työkalupakki", pt: "Caixa de ferramentas"
     },
     desc: {
       de: "3 verschiedene Musik-Werkzeuge geöffnet (z. B. Metronom, Tuner, Griffbrett).",
@@ -115,7 +115,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has abierto 3 herramientas musicales distintas (ej. Metrónomo, Afinador, Mástil).",
       it: "Hai aperto 3 strumenti diversi (es. Metronomo, Accordatore, Tastiera).",
       nl: "3 verschillende muziektools geopend (bijv. metronoom, stemapparaat, toets).",
-      da: "Åbnet 3 forskellige musikværktøj (f.eks. metronom, stemmer, gribebræt).",
+      da: "Du har åbnet tre musikværktøjer, f.eks. metronomen, tuneren og gribebrættet.",
       no: "Åpnet 3 ulike musikkverktøy (f.eks. metronom, stemmer, gripebrett).",
       pl: "Otwarto 3 różne narzędzia muzyczne (np. Metronom, Stroik, Gryf).",
       uk: "Відкрито 3 різні музичні інструменти (напр. Метроном, Тюнер, Гриф).",
@@ -167,7 +167,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has probado las 9 categorías de ejercicios de Lauscher.",
       it: "Hai provato tutte e 9 le categorie di esercizi di Lauscher.",
       nl: "Alle 9 oefencategorieën van Lauscher uitgeprobeerd.",
-      da: "Prøvet ud alle 9 øvelseskategorier i Lauscher.",
+      da: "Du har prøvet alle ni øvelseskategorier i Lauscher.",
       no: "Prøvd ut alle 9 øvelseskategorier i Lauscher.",
       pl: "Wypróbowano wszystkie 9 kategorii ćwiczeń w Lauscher.",
       uk: "Випробувано всі 9 категорій вправ у Lauscher.",
@@ -193,7 +193,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has abierto 7 herramientas musicales distintas al menos una vez.",
       it: "Hai aperto 7 strumenti musicali diversi almeno una volta.",
       nl: "7 verschillende muziektools minstens één keer geopend.",
-      da: "Åbnet 7 forskellige musikværktøjer mindst én gang.",
+      da: "Du har åbnet syv forskellige musikværktøjer mindst én gang.",
       no: "Åpnet 7 ulike musikkverktøy minst én gang.",
       pl: "Otwarto 7 różnych narzędzi muzycznych co najmniej raz.",
       tr: "7 farklı müzik aracını en az bir kez açtın.",
@@ -219,7 +219,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has explorado 12 artículos o guías en el centro de Saber.",
       it: "Hai esplorato 12 articoli o riferimenti nella sezione Teoria.",
       nl: "12 verschillende artikelen of naslagwerken in de Kennishub verkend.",
-      da: "Udforsket 12 forskellige artikler eller opslagsværk i vidensdelen.",
+      da: "Du har udforsket 12 forskellige artikler eller opslagsværker under Viden.",
       no: "Utforsket 12 ulike artikler eller oppslagsverk i kunnskapsdelen.",
       pl: "Przejrzano 12 różnych artykułów lub materiałów w bazie wiedzy.",
       uk: "Опрацьовано 12 різних статей або довідників у базі знань.",
@@ -261,7 +261,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas tu primer nivel: 17 de los últimos 20 ejercicios bien a la primera, practicando en dos días.",
       it: "Padroneggi il tuo primo livello: 17 degli ultimi 20 compiti giusti al primo colpo, esercitandoti in due giorni.",
       nl: "Je eerste niveau goed onder de knie: 17 van de laatste 20 opgaven meteen goed, op twee dagen geoefend.",
-      da: "Dit første niveau sidder trygt: 17 af de sidste 20 opgaver rigtigt på første forsøg, øvet på to forskellige dage.",
+      da: "Du mestrer dit første niveau. Du har øvet på to forskellige dage og svaret rigtigt i første forsøg på 17 af de seneste 20 opgaver.",
       no: "Ditt første nivå sitter trygt: 17 av de siste 20 oppgavene riktig på første forsøk, øvd på to ulike dager.",
       pl: "Pierwszy poziom opanowany: 17 z ostatnich 20 zadań dobrze za pierwszym razem, ćwiczono w dwa różne dni.",
       tr: "İlk seviyen oturdu: son 20 görevin 17’si ilk denemede doğru, iki ayrı günde çalıştın.",
@@ -282,7 +282,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Base sólida",
       it: "Basi solide",
       nl: "Stevig fundament",
-      da: "Solid grundlag",
+      da: "Solidt grundlag",
       no: "Solid grunnlag",
       pl: "Solidny fundament",
       tr: "Sağlam Temel",
@@ -301,7 +301,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas cinco niveles.",
       it: "Padroneggi cinque livelli.",
       nl: "Vijf niveaus onder de knie.",
-      da: "Fem niveauer sidder trygt.",
+      da: "Du mestrer fem niveauer.",
       no: "Fem nivåer sitter trygt.",
       pl: "Opanowano pięć poziomów.",
       tr: "Beş seviye tam oturdu.",
@@ -322,7 +322,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Oído versátil",
       it: "Orecchio versatile",
       nl: "Veelzijdig gehoor",
-      da: "Alsidig gehør",
+      da: "Alsidigt gehør",
       no: "Allsidig gehør",
       pl: "Wszechstronne ucho",
       tr: "Çok Yönlü Kulak",
@@ -341,7 +341,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas al menos un nivel en 5 categorías de ejercicios distintas.",
       it: "Padroneggi almeno un livello in 5 diverse categorie di esercizi.",
       nl: "In 5 verschillende oefencategorieën telkens één niveau onder de knie.",
-      da: "Ét niveau sidder trygt i 5 forskellige øvelseskategorier.",
+      da: "Du mestrer et niveau i hver af fem forskellige øvelseskategorier.",
       no: "Ett nivå sitter trygt i 5 ulike øvelseskategorier.",
       pl: "Opanowano co najmniej jeden poziom w 5 różnych kategoriach ćwiczeń.",
       tr: "5 farklı alıştırma kategorisinin her birinde bir seviye oturdu.",
@@ -362,7 +362,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Se queda en el oído",
       it: "Resta nell’orecchio",
       nl: "Blijft hangen",
-      da: "Bliver i øret",
+      da: "Det hænger ved",
       no: "Blir i øret",
       pl: "Zostaje w uchu",
       tr: "Kulakta Kalır",
@@ -381,7 +381,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Sigues dominando un nivel 90 días después de su último repaso.",
       it: "Padroneggi ancora un livello 90 giorni dopo l’ultimo ripasso.",
       nl: "Een beheerst niveau ook 90 dagen na de laatste opfrisbeurt nog steeds onder de knie.",
-      da: "Et mestret niveau sidder stadig 90 dage efter sidste opfriskning.",
+      da: "Du mestrer stadig et niveau 90 dage efter sidste genopfriskning.",
       no: "Et mestret nivå sitter fortsatt 90 dager etter siste oppfriskning.",
       pl: "Opanowany poziom nadal pewny 90 dni po ostatniej powtórce.",
       tr: "Oturmuş bir seviye, son tazelemeden 90 gün sonra bile hâlâ yerinde.",
@@ -398,7 +398,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Im Flow", en: "In the Flow", fr: "Dans le flow", es: "En sintonía",
       it: "Nel flusso",
-      nl: "In de flow", da: "I flytsonen", no: "I flytsonen", pl: "W rytmie", uk: "У потоці", ur: "روانی میں", tr: "Akışta", ar: "في الانسجام", sv: "I flytet", el: "Σε ροή", fi: "Flow päällä", pt: "No embalo"
+      nl: "In de flow", da: "Godt i gang", no: "I flytsonen", pl: "W rytmie", uk: "У потоці", ur: "روانی میں", tr: "Akışta", ar: "في الانسجام", sv: "I flytet", el: "Σε ροή", fi: "Flow päällä", pt: "No embalo"
     },
     desc: {
       de: "5 richtige Antworten hintereinander in einer Sitzung.",
@@ -424,7 +424,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Ganz Ohr", en: "All Ears", fr: "Tout ouïe", es: "Todo oídos",
       it: "Tutto orecchi",
-      nl: "Eén en al oor", da: "Spidset øre", no: "Spisset øre", pl: "Czujne ucho", uk: "Увесь в увазі", ur: "مکمل توجہ", tr: "Can Kulağı", ar: "كلي آذان صاغية", sv: "Idel öra", el: "Όλο αυτιά", fi: "Pelkkänä korvana", pt: "Só ouvidos"
+      nl: "Eén en al oor", da: "Spidse ører", no: "Spisset øre", pl: "Czujne ucho", uk: "Увесь в увазі", ur: "مکمل توجہ", tr: "Can Kulağı", ar: "كلي آذان صاغية", sv: "Idel öra", el: "Όλο αυτιά", fi: "Pelkkänä korvana", pt: "Só ouvidos"
     },
     desc: {
       de: "10 richtige Antworten hintereinander in einer Sitzung.",
@@ -459,7 +459,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en clave de sol, otro en clave de fa y otro en clave de do en 3.ª.",
       it: "Padroneggi un livello in chiave di violino, uno in chiave di basso e uno in chiave di contralto.",
       nl: "In de viool-, bas- en altsleutel telkens één niveau onder de knie.",
-      da: "Ét niveau sidder trygt i violin-, bas- og altnøgle.",
+      da: "Du mestrer et niveau i hver af de tre nøgler, G-nøglen, F-nøglen og altnøglen.",
       no: "Ett nivå sitter trygt i fiolin-, bass- og altnøkkel.",
       pl: "Opanowano po jednym poziomie w kluczu wiolinowym, basowym i altowym.",
       tr: "Sol, Fa ve Do (Alto) anahtarlarının her birinde bir seviye oturdu.",
@@ -485,7 +485,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas el nivel «Estructura y saltos» o «Todo» en «Símbolos e indicaciones».",
       it: "Padroneggi il livello «Struttura e ritornelli» o «Tutto» in «Simboli e indicazioni».",
       nl: "In “Symbolen & termen” het niveau “Verloop & vorm” of “Alle” onder de knie.",
-      da: "Niveauet »Forløb & form« eller »Alle« sidder trygt i »Symboler og begreber«.",
+      da: "Niveauet »Forløb & form« eller »Alle« sidder sikkert i »Symboler og begreber«.",
       no: "Nivået «Forløp & form» eller «Alle» sitter trygt i «Symboler og begreper».",
       pl: "Opanowano poziom „Przebieg i forma” lub „Wszystkie” w ćwiczeniu „Symbole i oznaczenia”.",
       tr: "“Semboller ve İşaretler” alıştırmasında “Akış ve Form” veya “Tümü” seviyesi oturdu.",
@@ -511,7 +511,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has completado un programa entero en el módulo de Canto.",
       it: "Hai completato un programma intero nella sezione Canto.",
       nl: "Een volledig programma in het onderdeel “Zingen” voltooid.",
-      da: "Fuldført et helt program i delen »Sang«.",
+      da: "Du har gennemført et helt program under Sang.",
       no: "Fullført et helt program i delen «Sang».",
       pl: "Ukończono pełny program w module Śpiew.",
       uk: "Завершено повну програму в розділі «Спів».",
@@ -563,7 +563,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel de intervalos con tritono («Todos los intervalos» o «Hasta la octava con tritono»).",
       it: "Padroneggi un livello di intervalli con tritono («Tutti gli intervalli» o «Fino all’ottava con tritono»).",
       nl: "Een intervalniveau met tritonus onder de knie (“Alle intervallen” of “Tot het octaaf met tritonus”).",
-      da: "Et intervalniveau med tritonus sidder trygt (»Alle intervaller« eller »Op til oktaven med tritonus«).",
+      da: "Et intervalniveau med tritonus sidder sikkert (»Alle intervaller« eller »Op til oktaven med tritonus«).",
       no: "Et intervallnivå med tritonus sitter trygt («Alle intervaller» eller «Opp til oktaven med tritonus»).",
       pl: "Opanowano poziom interwałów z trytonem („Wszystkie interwały” lub „Do oktawy z trytonem”).",
       tr: "Triton içeren bir aralık seviyesi oturdu (“Tüm Aralıklar” veya “Triton dahil sekizliye kadar”).",
@@ -615,7 +615,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel de intervalos en cada uno de los 4 modos de escucha (ascendente, descendente, armónico y bordón).",
       it: "Padroneggi un livello di intervalli in ognuna delle 4 modalità di ascolto (ascendente, discendente, armonico e bordone).",
       nl: "In alle 4 luistermodi telkens één intervalniveau onder de knie (Stijgend, Dalend, Gelijktijdig & Grondtoon-drone).",
-      da: "Ét intervalniveau sidder trygt i alle 4 lyttemåder (stigende, synkende, samtidig og bordun).",
+      da: "Du mestrer samme intervalniveau i alle fire varianter. Du har genkendt intervaller opad, nedad, samtidig og over en bordun.",
       no: "Ett intervallnivå sitter trygt i alle 4 lyttemåter (stigende, synkende, samtidig og bordun).",
       pl: "Opanowano po jednym poziomie interwałów w każdym z 4 trybów słuchania (w górę, w dół, harmonicznie i z burdonem).",
       tr: "4 dinleme modunun her birinde bir aralık seviyesi oturdu (çıkıcı, inici, armonik ve dem sesi).",
@@ -641,7 +641,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en «Inversiones de acordes» o «Tipo de acorde + inversión».",
       it: "Padroneggi un livello in «Rivolti di accordi» o «Tipo di accordo + rivolto».",
       nl: "Een niveau in “Akkoordomkeringen” of “Akkoordtype + ligging” onder de knie.",
-      da: "Et niveau i »Akkordomvendinger« eller »Akkordtype + omvending« sidder trygt.",
+      da: "Et niveau i »Akkordomvendinger« eller »Akkordtype + omvending« sidder sikkert.",
       no: "Et nivå i «Akkordomvendinger» eller «Akkordtype + omvending» sitter trygt.",
       pl: "Opanowano poziom w ćwiczeniu „Przewroty akordów” lub „Rodzaj akordu + przewrót”.",
       tr: "“Akor Çevrimleri” veya “Akor türü + çevrim” alıştırmasında bir seviye oturdu.",
@@ -667,7 +667,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en modo menor de «Cadencias» o «Tipos de cadencia».",
       it: "Padroneggi un livello in minore di «Cadenze» o «Tipi di cadenza».",
       nl: "Een mineurniveau in “Cadensen” of “Slotformules” onder de knie.",
-      da: "Et molniveau i »Kadencer« eller »Slutningstyper« sidder trygt.",
+      da: "Et molniveau i »Kadencer« eller »Slutningstyper« sidder sikkert.",
       no: "Et mollnivå i «Kadenser» eller «Kadenstyper» sitter trygt.",
       pl: "Opanowano poziom molowy w ćwiczeniu „Kadencje” lub „Rodzaje kadencji”.",
       tr: "“Kadanslar” veya “Kadans türleri” alıştırmasında bir minör seviye oturdu.",
@@ -693,7 +693,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas tres niveles de «Cadencias» o «Tipos de cadencia», en mayor o menor.",
       it: "Padroneggi tre livelli di «Cadenze» o «Tipi di cadenza», in maggiore o minore.",
       nl: "Drie niveaus in “Cadensen” of “Slotformules” onder de knie, in majeur of mineur.",
-      da: "Tre niveauer i »Kadencer« eller »Slutningstyper« sidder trygt, i dur eller mol.",
+      da: "Tre niveauer i »Kadencer« eller »Slutningstyper« sidder sikkert, i dur eller mol.",
       no: "Tre nivåer i «Kadenser» eller «Kadenstyper» sitter trygt, i dur eller moll.",
       pl: "Opanowano trzy poziomy w ćwiczeniach „Kadencje” lub „Rodzaje kadencji”, w dur lub moll.",
       tr: "“Kadanslar” veya “Kadans türleri” alıştırmalarında majör veya minör üç seviye oturdu.",
@@ -710,7 +710,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Modi-Reisender", en: "Modal Traveler", fr: "Voyageur modal", es: "Viajero modal",
       it: "Viaggiatore modale",
-      nl: "Modale reiziger", da: "Modusreisende", no: "Modusreisende", pl: "Podróżnik modalny", uk: "Мандрівник ладами", ur: "موڈل مسافر", tr: "Mod Yolcusu", ar: "رحّالة المقامات", sv: "Modusresenär", el: "Ταξίδι στους τρόπους", fi: "Moodien matkaaja", pt: "Viajante modal"
+      nl: "Modale reiziger", da: "På opdagelse i kirketonearterne", no: "Modusreisende", pl: "Podróżnik modalny", uk: "Мандрівник ладами", ur: "موڈل مسافر", tr: "Mod Yolcusu", ar: "رحّالة المقامات", sv: "Modusresenär", el: "Ταξίδι στους τρόπους", fi: "Moodien matkaaja", pt: "Viajante modal"
     },
     desc: {
       de: "In allen 3 Modi-Übungen sitzt je eine Stufe sicher (Tonleitern, Charakterton & Kadenzen).",
@@ -719,7 +719,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en cada uno de los 3 ejercicios de modos (escalas, nota característica y cadencias).",
       it: "Padroneggi un livello in ognuno dei 3 esercizi sui modi (scale, nota caratteristica e cadenze).",
       nl: "In alle 3 modi-oefeningen telkens één niveau onder de knie (Toonladders, Karakteristieke toon & Cadensen).",
-      da: "Ét niveau sidder trygt i alle 3 modusøvelser (skalaer, karaktertone og kadencer).",
+      da: "Du mestrer et niveau i hver af de tre øvelser med kirketonearter. Du har lyttet til skalaer, karaktertoner og kadencer.",
       no: "Ett nivå sitter trygt i alle 3 modusøvelser (skalaer, karaktertone og kadenser).",
       pl: "Opanowano po jednym poziomie w każdym z 3 ćwiczeń modalnych (skale, dźwięk charakterystyczny i kadencje).",
       tr: "3 mod alıştırmasının her birinde bir seviye oturdu (diziler, karakteristik nota ve kadanslar).",
@@ -745,7 +745,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has reproducido 10 frases melódicas sin una sola nota equivocada.",
       it: "Hai riprodotto 10 frasi melodiche senza una sola nota sbagliata.",
       nl: "10 melodiefrasen nagespeeld zonder ook maar één foute noot.",
-      da: "Spillet efter 10 melodifraser uden en eneste fejl tone.",
+      da: "Du har gengivet ti melodiske fraser uden en eneste forkert tone.",
       no: "Spilt etter 10 melodifraser uten en eneste feil tone.",
       pl: "Odtworzono 10 fraz melodycznych bez ani jednego błędnego dźwięku.",
       tr: "10 melodi cümlesini tek bir yanlış nota olmadan çaldın.",
@@ -762,7 +762,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Solfège-Kompass", en: "Solfège Compass", fr: "Boussole solfège", es: "Brújula de solfeo",
       it: "Bussola del solfeggio",
-      nl: "Solfègekompas", da: "Solfègekompass", no: "Solfègekompass", pl: "Kompas solfeżu", uk: "Компас сольфеджіо", ur: "سولفیج قطب نما", tr: "Solfej Pusulası", ar: "بوصلة الصولفيج", sv: "Solfègekompass", el: "Πυξίδα σολφέζ", fi: "Solmisaation kompassi", pt: "Bússola do solfejo"
+      nl: "Solfègekompas", da: "Solfègekompas", no: "Solfègekompass", pl: "Kompas solfeżu", uk: "Компас сольфеджіо", ur: "سولفیج قطب نما", tr: "Solfej Pusulası", ar: "بوصلة الصولفيج", sv: "Solfègekompass", el: "Πυξίδα σολφέζ", fi: "Solmisaation kompassi", pt: "Bússola do solfejo"
     },
     desc: {
       de: "Drei Solfège-Stufen sitzen sicher.",
@@ -771,7 +771,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas tres niveles de solfeo.",
       it: "Padroneggi tre livelli di solfeggio.",
       nl: "Drie Solfège-niveaus onder de knie.",
-      da: "Tre solfègenivåer sidder trygt.",
+      da: "Du mestrer tre niveauer i solfège.",
       no: "Tre solfègenivåer sitter trygt.",
       pl: "Opanowano trzy poziomy solfeżu.",
       tr: "Üç solfej seviyesi oturdu.",
@@ -797,7 +797,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en «Frecuencias» y otro en «Ecualización en ruido rosa».",
       it: "Padroneggi un livello in «Frequenze» e uno in «EQ nel rumore rosa».",
       nl: "In “Frequenties” en in “Roze ruis-EQ” elk een niveau goed onder de knie.",
-      da: "Ét niveau sidder trygt i både »Frekvenser« og »EQ i rosa støj«.",
+      da: "Ét niveau sidder sikkert i både »Frekvenser« og »EQ i rosa støj«.",
       no: "Ett nivå sitter trygt i både «Frekvenser» og «EQ i rosa støy».",
       pl: "Opanowano po jednym poziomie w ćwiczeniach „Częstotliwości” i „EQ w szumie różowym”.",
       tr: "“Frekanslar” ve “Pembe Gürültü EQ” alıştırmalarının her birinde bir seviye oturdu.",
@@ -823,7 +823,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel de «Imagen estéreo y Panorama».",
       it: "Padroneggi un livello di «Immagine stereo e Panorama».",
       nl: "Een niveau in “Stereobeeld & Panorama” goed onder de knie.",
-      da: "Et niveau i »Stereobillede & panorama« sidder trygt.",
+      da: "Et niveau i »Stereobillede & panorama« sidder sikkert.",
       no: "Et nivå i «Stereobilde & panorama» sitter trygt.",
       pl: "Opanowano poziom w ćwiczeniu „Scena stereo i Panorama”.",
       tr: "“Ses Sahnesi ve Panorama” alıştırmasında bir seviye oturdu.",
@@ -839,7 +839,7 @@ const ACHIEVEMENTS_I18N = {
   "studio-mix-console": {
     title: {
       de: "Mischpult-Gehör", en: "Mixing Desk Ear", fr: "Oreille de console", es: "Oído de mesa",
-      it: "Orecchio da mixer", nl: "Mengtafelgehoor", da: "Mixebord-øre", no: "Miksebord-øre", pl: "Ucho realizatora",
+      it: "Orecchio da mixer", nl: "Mengtafelgehoor", da: "Øre for mix", no: "Miksebord-øre", pl: "Ucho realizatora",
       uk: "Слух мікшерного пульта", ur: "مکسنگ کنسول کان", tr: "Miks Masası Kulağı",
       ar: "أذن طاولة المكساج", sv: "Mixeröra", el: "Αυτί κονσόλας",
       fi: "Miksauspöydän korva",
@@ -852,7 +852,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Un nivel dominado en dos ejercicios de mezcla (EQ, Balance, Reverberación o Compresión).",
       it: "Un livello padroneggiato in due esercizi di mix (EQ, Bilanciamento, Riverbero o Compressione).",
       nl: "Een niveau onder de knie in twee bandmix-oefeningen (EQ, Balans, Galm of Compressie).",
-      da: "Ét niveau mestret i to bandmix-øvelser (EQ, Balance, Rumklang eller Kompression).",
+      da: "Du mestrer et niveau i to øvelser med bandmix (EQ, balance, rumklang eller kompression).",
       no: "Ett nivå mestret i to bandmiks-øvelser (EQ, Balanse, Romklang eller Kompresjon).",
       pl: "Opanowano po jednym poziomie w dwóch ćwiczeniach miksu (EQ, Balans, Pogłos lub Kompresja).",
       tr: "İki grup miksi alıştırmasında (EQ, Denge, Reverb veya Kompresyon) birer seviye oturdu.",
@@ -878,7 +878,7 @@ const ACHIEVEMENTS_I18N = {
       es: "En el nivel 4, has situado los 3 instrumentos de una mezcla a la primera.",
       it: "Al livello 4 hai posizionato tutti e 3 gli strumenti di un mix al primo colpo.",
       nl: "Op niveau 4 alle 3 de instrumenten van een mix in één keer precies in het panorama geplaatst.",
-      da: "Placeret alle 3 instrumenter i en mix på niveau 4 præcis i panoramaet på første forsøg.",
+      da: "Du har placeret alle tre instrumenter rigtigt i stereobilledet i første forsøg på niveau 4.",
       no: "Plassert alle 3 instrumenter i en miks på nivå 4 nøyaktig i panoramaet på første forsøk.",
       pl: "Na poziomie 4 bezbłędnie rozmieszczono wszystkie 3 instrumenty miksu za pierwszym razem.",
       uk: "На рівні 4 з першої спроби точно розміщено всі 3 інструменти міксу.",
@@ -895,7 +895,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Gipfelstürmer", en: "Summit Seeker", fr: "Vers le sommet", es: "Cima musical",
       it: "In vetta",
-      nl: "Topklimmer", da: "Toptur", no: "Topptur", pl: "Zdobywca szczytów", uk: "Підкорювач вершин", ur: "بلندیوں کا مسافر", tr: "Zirve Yolcusu", ar: "قاهر القمم", sv: "Toppbestigare", el: "Στην κορυφή", fi: "Huipulle kiipeäjä", pt: "Rumo ao topo"
+      nl: "Topklimmer", da: "Til tops", no: "Topptur", pl: "Zdobywca szczytów", uk: "Підкорювач вершин", ur: "بلندیوں کا مسافر", tr: "Zirve Yolcusu", ar: "قاهر القمم", sv: "Toppbestigare", el: "Στην κορυφή", fi: "Huipulle kiipeäjä", pt: "Rumo ao topo"
     },
     desc: {
       de: "Die höchste Stufe einer Übung sitzt sicher.",
@@ -904,7 +904,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas el nivel más alto de un ejercicio.",
       it: "Padroneggi il livello più alto di un esercizio.",
       nl: "Het hoogste niveau van een oefening goed onder de knie.",
-      da: "Det højeste niveau i en øvelse sidder trygt.",
+      da: "Det højeste niveau i en øvelse sidder sikkert.",
       no: "Det høyeste nivået i en øvelse sitter trygt.",
       pl: "Opanowano najwyższy poziom dowolnego ćwiczenia.",
       tr: "Bir alıştırmanın en yüksek seviyesi oturdu.",
@@ -930,7 +930,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has acertado a la primera 5 elementos fallados cuando volvieron a aparecer.",
       it: "Hai azzeccato al primo colpo 5 elementi sbagliati prima quando sono tornati.",
       nl: "5 eerder gemiste opgaven bij het herhalen in één keer goed opgelost.",
-      da: "Løst 5 tidligere forvekslede opgaver rigtigt på første forsøg da de kom tilbage.",
+      da: "Du har svaret rigtigt i første forsøg på fem opgaver, du tidligere havde svært ved.",
       no: "Løst 5 tidligere forvekslede oppgaver riktig på første forsøk da de kom tilbake.",
       pl: "Rozwiązano za pierwszym razem 5 wcześniej pomylonych zadań po ich powrocie.",
       uk: "З першої спроби розв’язано 5 завдань, у яких раніше була помилка.",
@@ -958,7 +958,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel del sistema de piano (claves de sol y fa juntas).",
       it: "Padroneggi un livello sul doppio pentagramma (chiave di violino e di basso insieme).",
       nl: "Een niveau met de dubbele notenbalk goed onder de knie (viool- en bassleutel samen).",
-      da: "Mestret et niveau i dobbelt nodesystem (diskant- og F-nøgle sammen).",
+      da: "Du mestrer et niveau med både G- og F-nøgle i samme nodesystempar.",
       no: "Mestret et nivå i dobbelt notesystem (diskant- og bassnøkkel sammen).",
       pl: "Opanowano poziom w systemie fortepianowym (klucz wiolinowy i basowy razem).",
       tr: "Piyano portesinde bir seviye oturdu (Sol ve Fa anahtarları birlikte).",
@@ -1010,7 +1010,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas el nivel 3 de «Cifrado de compás», con 5/4 y 7/8.",
       it: "Padroneggi il livello 3 di «Indicazione di tempo», con 5/4 e 7/8.",
       nl: "Het maatsoort-niveau met 5/4 en 7/8 goed onder de knie (niveau 3).",
-      da: "Mestret taktart-niveauet med 5/4 og 7/8 (niveau 3).",
+      da: "Du mestrer niveau 3 med taktarterne 5/4 og 7/8.",
       no: "Mestret taktart-nivået med 5/4 og 7/8 (nivå 3).",
       pl: "Opanowano poziom 3 w ćwiczeniu „Metrum”, z 5/4 i 7/8.",
       tr: "“Ölçü Birimi” alıştırmasında 5/4 ve 7/8 içeren 3. seviye oturdu.",
@@ -1062,7 +1062,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Dominas un nivel en uno de los ejercicios cantados, por ejemplo «Cantar intervalos».",
       it: "Padroneggi un livello in uno degli esercizi cantati, ad esempio «Cantare gli intervalli».",
       nl: "Een niveau in een van de nazingoefeningen goed onder de knie, bijvoorbeeld in “Intervallen zingen”.",
-      da: "Mestret et niveau i en af eftersangsøvelserne, for eksempel »Syng intervaller«.",
+      da: "Du mestrer et niveau i en øvelse, hvor du synger efter, f.eks. »Syng intervaller«.",
       no: "Mestret et nivå i en av ettersyngingsøvelsene, for eksempel «Syng intervaller».",
       pl: "Opanowano poziom w jednym z ćwiczeń śpiewanych, np. „Trafiaj interwały”.",
       tr: "Söyleme alıştırmalarından birinde, örneğin “Aralıkları tuttur” alıştırmasında, bir seviye oturdu.",
@@ -1168,7 +1168,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has completado un examen de categoría con un 100 %.",
       it: "Hai completato un esame di categoria con il 100%.",
       nl: "Een categorie-examen met de volle 100% afgerond.",
-      da: "Fuldført en kategoriprøve med fejlfrie 100 %.",
+      da: "Du har svaret rigtigt på alle spørgsmål i en kategoriprøve.",
       no: "Fullført en kategoriprøve med feilfrie 100 %.",
       pl: "Ukończono egzamin kategorii z pełnym wynikiem 100%.",
       uk: "Завершено іспит категорії з результатом 100%.",
@@ -1246,7 +1246,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has aprobado un examen estricto (corrección al final y máx. 2 escuchas).",
       it: "Hai superato un esame rigoroso (esito alla fine e max 2 ascolti).",
       nl: "Een examen onder strenge voorwaarden gehaald (feedback achteraf & max. 2× luisteren).",
-      da: "Bestået en prøve under strenge vilkår (tilbagemelding til slut og maks 2 afspilninger).",
+      da: "Du har bestået en prøve med højst to afspilninger og først fået feedback til sidst.",
       no: "Bestått en prøve under strenge vilkår (tilbakemelding til slutt og maks 2 avspillinger).",
       pl: "Zdano egzamin w trybie ścisłym (wyniki na końcu i maks. 2 odsłuchy).",
       uk: "Складено іспит у суворому режимі (перевірка в кінці та макс. 2 прослуховування).",
@@ -1289,7 +1289,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Vollendete Hörbildung", en: "Complete Ear", fr: "Oreille accomplie", es: "Oído completo",
       it: "Orecchio completo",
-      nl: "Compleet gehoor", da: "Fullendt hørelære", no: "Fullendt hørelære", pl: "Pełny słuch", uk: "Досконалий слух", ur: "مکمل سماعت", tr: "Eksiksiz Kulak", ar: "الأذن المتكاملة", sv: "Fulländat gehör", el: "Ολοκληρωμένο αυτί", fi: "Täydellinen korva", pt: "Percepção completa"
+      nl: "Compleet gehoor", da: "Hele vejen rundt", no: "Fullendt hørelære", pl: "Pełny słuch", uk: "Досконалий слух", ur: "مکمل سماعت", tr: "Eksiksiz Kulak", ar: "الأذن المتكاملة", sv: "Fulländat gehör", el: "Ολοκληρωμένο αυτί", fi: "Täydellinen korva", pt: "Percepção completa"
     },
     desc: {
       de: "In allen 9 Kategorien mindestens eine Prüfung bestanden (≥ 80 %).",
@@ -1340,7 +1340,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has practicado en 3 días distintos — sin presión de rachas.",
       it: "Ti sei allenato in 3 giorni diversi — senza alcuna pressione.",
       nl: "Op 3 verschillende dagen geoefend – helemaal zonder reeksdruk.",
-      da: "Øvet på 3 forskellige dage – helt uden pres på ubrudt række.",
+      da: "Du har øvet på tre forskellige dage. De behøver ikke at ligge i træk.",
       no: "Øvd på 3 ulike dager – helt uten press på ubrutt rekke.",
       pl: "Ćwiczono w 3 różne dni — bez presji codziennych serii.",
       uk: "Заняття в 3 різні дні — без жодного тиску серій.",
@@ -1366,7 +1366,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has practicado en 7 días en total — las pausas no borran nada.",
       it: "Ti sei allenato in 7 giorni in totale — le pause non azzerano nulla.",
       nl: "In totaal op 7 verschillende dagen geoefend – pauzes wissen je voortgang niet.",
-      da: "Øvet på 7 forskellige dage totalt – pauser nulstiller ingenting.",
+      da: "Du har øvet på syv forskellige dage. Alle øvedage tæller, også når du holder pauser.",
       no: "Øvd på 7 ulike dager totalt – pauser nullstiller ingenting.",
       pl: "Ćwiczono łącznie w 7 różnych dni — przerwy niczego nie resetują.",
       uk: "Заняття в 7 різних днів загалом — паузи нічого не обнуляють.",
@@ -1392,7 +1392,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has practicado con Lauscher en 21 días distintos.",
       it: "Ti sei allenato con Lauscher in 21 giorni diversi.",
       nl: "In totaal op 21 verschillende dagen met Lauscher geoefend.",
-      da: "Øvet med Lauscher på 21 forskellige dage totalt.",
+      da: "Du har øvet med Lauscher på 21 forskellige dage.",
       no: "Øvd med Lauscher på 21 ulike dager totalt.",
       pl: "Ćwiczono z Lauscher w 21 różnych dni.",
       uk: "Заняття з Lauscher у 21 різний день.",
@@ -1435,7 +1435,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Fester Klang-Begleiter", en: "Trusted Companion", fr: "Compagnon fidèle", es: "Compañero fiel",
       it: "Compagno fedele",
-      nl: "Trouwe metgezel", da: "Trofast klangfølger", no: "Trofast klangfølger", pl: "Wierny towarzysz", uk: "Вірний супутник", ur: "مستقل ساتھی", tr: "Sadık Yol Arkadaşı", ar: "رفيق الموسيقى", sv: "Trogen klangkamrat", el: "Σταθερή συντροφιά στον ήχο", fi: "Uskollinen kumppani", pt: "Companhia fiel"
+      nl: "Trouwe metgezel", da: "Trofast lytter", no: "Trofast klangfølger", pl: "Wierny towarzysz", uk: "Вірний супутник", ur: "مستقل ساتھی", tr: "Sadık Yol Arkadaşı", ar: "رفيق الموسيقى", sv: "Trogen klangkamrat", el: "Σταθερή συντροφιά στον ήχο", fi: "Uskollinen kumppani", pt: "Companhia fiel"
     },
     desc: {
       de: "An 50 verschiedenen Tagen insgesamt mit Lauscher geübt.",
@@ -1444,7 +1444,7 @@ const ACHIEVEMENTS_I18N = {
       es: "Has practicado con Lauscher en 50 días distintos.",
       it: "Ti sei allenato con Lauscher in 50 giorni diversi.",
       nl: "In totaal op 50 verschillende dagen met Lauscher geoefend.",
-      da: "Øvet med Lauscher på 50 forskellige dage totalt.",
+      da: "Du har øvet med Lauscher på 50 forskellige dage.",
       no: "Øvd med Lauscher på 50 ulike dager totalt.",
       pl: "Ćwiczono z Lauscher w 50 różnych dni.",
       uk: "Заняття з Lauscher у 50 різних днів.",
@@ -1487,7 +1487,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Halbe Stunde im Flow", en: "Half an Hour in Flow", fr: "Demi-heure dans le flow", es: "Media hora en racha",
       it: "Mezz’ora nel flusso",
-      nl: "Halfuur in de flow", da: "Halvtime i flyt", no: "Halvtime i flyt", pl: "Pół godziny w rytmie", uk: "Пів години в потоці", ur: "آدھا گھنٹہ روانی میں", tr: "Akışta Yarım Saat", ar: "نصف ساعة من الانسجام", sv: "En halvtimme i flytet", el: "Μισή ώρα σε ροή", fi: "Puoli tuntia flow’ssa", pt: "Meia hora no embalo"
+      nl: "Halfuur in de flow", da: "En halv times fordybelse", no: "Halvtime i flyt", pl: "Pół godziny w rytmie", uk: "Пів години в потоці", ur: "آدھا گھنٹہ روانی میں", tr: "Akışta Yarım Saat", ar: "نصف ساعة من الانسجام", sv: "En halvtimme i flytet", el: "Μισή ώρα σε ροή", fi: "Puoli tuntia flow’ssa", pt: "Meia hora no embalo"
     },
     desc: {
       de: "An einem Tag 30 Minuten aktiv geübt.",
@@ -1591,7 +1591,7 @@ const ACHIEVEMENTS_I18N = {
     title: {
       de: "Fleißiges Ohr", en: "Dedicated Ear", fr: "Oreille assidue", es: "Oído constante",
       it: "Orecchio allenato",
-      nl: "IJverig oor", da: "Flittig øre", no: "Flittig øre", pl: "Pilne ucho", uk: "Старанний слух", ur: "محنتی سماعت", tr: "Çalışkan Kulak", ar: "أذن مجتهدة", sv: "Flitigt öra", el: "Επιμελές αυτί", fi: "Ahkera korva", pt: "Ouvido dedicado"
+      nl: "IJverig oor", da: "Flittigt øre", no: "Flittig øre", pl: "Pilne ucho", uk: "Старанний слух", ur: "محنتی سماعت", tr: "Çalışkan Kulak", ar: "أذن مجتهدة", sv: "Flitigt öra", el: "Επιμελές αυτί", fi: "Ahkera korva", pt: "Ouvido dedicado"
     },
     desc: {
       de: "250 Übungsaufgaben insgesamt gelöst.",
@@ -1766,10 +1766,10 @@ const ACHIEVEMENTS_UI_I18N = {
   bonusToast:    { de: "Bonus-Theme freigeschaltet:", en: "Bonus theme unlocked:", fr: "Thème bonus débloqué :", es: "Tema extra desbloqueado:", it: "Tema bonus sbloccato:", nl: "Bonusthema vrijgespeeld:", da: "Bonustema låst op:", no: "Bonustema låst opp:", pl: "Odblokowano motyw bonusowy:", uk: "Відкрито бонусну тему:", ur: "بونس تھیم کھل گئی:", tr: "Bonus tema açıldı:", ar: "تم فتح سمة إضافية:", sv: "Bonustema upplåst:", el: "Ξεκλειδώθηκε πρόσθετο θέμα:", fi: "Bonusteema avattu:", pt: "Tema bônus desbloqueado:" },
   bonusHeading:  { de: "Freischaltbare Bonus-Themes", en: "Unlockable Bonus Themes", fr: "Thèmes bonus à débloquer", es: "Temas extra desbloqueables", it: "Temi bonus sbloccabili", nl: "Vrij te spelen bonusthema's", da: "Bonustemaer som kan låses op", no: "Bonustemaer som kan låses opp", pl: "Bonusowe motywy do odblokowania", uk: "Бонусні теми за досягнення", ur: "کھولنے کے قابل بونس تھیمز", tr: "Açılabilir Bonus Temalar", ar: "سمات إضافية قابلة للفتح", sv: "Bonusteman att låsa upp", el: "Πρόσθετα θέματα που ξεκλειδώνουν", fi: "Avattavat bonusteemat", pt: "Temas bônus para desbloquear" },
   lockAt:        { de: "Ab {n} Meilensteinen", en: "At {n} milestones", fr: "Dès {n} jalons", es: "Con {n} logros", it: "Con {n} traguardi", nl: "Vanaf {n} mijlpalen", da: "Fra {n} milepæle", no: "Fra {n} milepæler", pl: "Od {n} osiągnięć", uk: "Від {n} досягнень", ur: "{n} سنگِ میل پر", tr: "{n} dönüm noktasından itibaren", ar: "عند {n} إنجازات", sv: "Från {n} milstolpar", el: "Από {n} ορόσημα", fi: "{n} saavutuksesta alkaen", pt: "A partir de {n} conquistas" },
-  lockNeedMore:  { de: "Noch {n} Meilensteine bis zu diesem Bonus-Theme.", en: "{n} more milestones to unlock this bonus theme.", fr: "Encore {n} jalons pour débloquer ce thème bonus.", es: "Faltan {n} logros para desbloquear este tema.", it: "Mancano {n} traguardi per sbloccare questo tema.", nl: "Nog {n} mijlpalen tot dit bonusthema.", da: "{n} milepæle igen til dette bonustemaet.", no: "{n} milepæler igjen til dette bonustemaet.", pl: "Jeszcze {n} osiągnięć do odblokowania tego motywu.", uk: "Ще {n} досягнень до відкриття цієї теми.", ur: "اس بونس تھیم کے لیے مزید {n} سنگِ میل درکار ہیں۔", tr: "Bu bonus tema için {n} dönüm noktası daha gerekli.", ar: "يتبقى {n} إنجازات لفتح هذه السمة الإضافية.", sv: "{n} milstolpar till för att låsa upp det här bonustemat.", el: "Ορόσημα που λείπουν για αυτό το πρόσθετο θέμα: {n}.", fi: "Saavutuksia vielä jäljellä tähän bonusteemaan: {n}.", pt: "Faltam {n} conquistas para este tema bônus." },
+  lockNeedMore:  { de: "Noch {n} Meilensteine bis zu diesem Bonus-Theme.", en: "{n} more milestones to unlock this bonus theme.", fr: "Encore {n} jalons pour débloquer ce thème bonus.", es: "Faltan {n} logros para desbloquear este tema.", it: "Mancano {n} traguardi per sbloccare questo tema.", nl: "Nog {n} mijlpalen tot dit bonusthema.", da: "{n} milepæle igen til dette bonustema.", no: "{n} milepæler igjen til dette bonustemaet.", pl: "Jeszcze {n} osiągnięć do odblokowania tego motywu.", uk: "Ще {n} досягнень до відкриття цієї теми.", ur: "اس بونس تھیم کے لیے مزید {n} سنگِ میل درکار ہیں۔", tr: "Bu bonus tema için {n} dönüm noktası daha gerekli.", ar: "يتبقى {n} إنجازات لفتح هذه السمة الإضافية.", sv: "{n} milstolpar till för att låsa upp det här bonustemat.", el: "Ορόσημα που λείπουν για αυτό το πρόσθετο θέμα: {n}.", fi: "Saavutuksia vielä jäljellä tähän bonusteemaan: {n}.", pt: "Faltam {n} conquistas para este tema bônus." },
   unlockedWord:  { de: "Freigeschaltet", en: "Unlocked", fr: "Débloqué", es: "Desbloqueado", it: "Sbloccato", nl: "Vrijgespeeld", da: "Låst op", no: "Låst opp", pl: "Odblokowano", uk: "Відкрито", ur: "کھل گیا", tr: "Açıldı", ar: "مفتوحة", sv: "Upplåst", el: "Ξεκλειδώθηκε", fi: "Avattu", pt: "Desbloqueado" },
   titleLabel:    { de: "Freigeschalteter Profil-Titel", en: "Unlocked Profile Title", fr: "Titre de profil débloqué", es: "Título de perfil desbloqueado", it: "Titolo profilo sbloccato", nl: "Vrijgespeelde profieltitel", da: "Oplåst profiltitel", no: "Opplåst profiltittel", pl: "Odblokowany tytuł profilu", uk: "Відкрите звання профілю", ur: "کھلا ہوا پروفائل لقب", tr: "Açılan Profil Unvanı", ar: "لقب الملف الشخصي المفتوح", sv: "Upplåst profiltitel", el: "Τίτλος προφίλ που ξεκλειδώθηκε", fi: "Avattu profiilititteli", pt: "Título de perfil desbloqueado" },
-  hiddenNote:    { de: "Meilensteine & Benachrichtigungen sind ausgeblendet. Du kannst sie jederzeit wieder einschalten.", en: "Milestones & notifications are hidden. You can turn them back on anytime.", fr: "Les jalons et notifications sont masqués. Tu peux les réactiver à tout moment.", es: "Los logros y avisos están ocultos. Puedes volver a activarlos cuando quieras.", it: "Traguardi e avvisi sono nascosti. Puoi riattivarli in qualsiasi momento.", nl: "Mijlpalen en meldingen zijn verborgen. Je kunt ze altijd weer inschakelen.", da: "Milepæle og varsler er skjult. Du kan slå dem på igen når som helst.", no: "Milepæler og varsler er skjult. Du kan slå dem på igjen når som helst.", pl: "Osiągnięcia i powiadomienia są ukryte. Możesz je włączyć ponownie w każdej chwili.", uk: "Досягнення та сповіщення приховано. Їх можна ввімкнути знову будь-коли.", ur: "سنگِ میل اور اطلاعات چھپائی گئی ہیں۔ آپ انہیں کسی بھی وقت دوبارہ آن کر سکتے ہیں۔", tr: "Dönüm noktaları ve bildirimler gizlendi. İstediğin zaman tekrar açabilirsin.", ar: "تم إخفاء الإنجازات والإشعارات. يمكنك إعادة تفعيلها في أي وقت.", sv: "Milstolpar och meddelanden är dolda. Du kan slå på dem igen när som helst.", el: "Τα ορόσημα και οι ειδοποιήσεις είναι κρυμμένα. Μπορείς να τα εμφανίσεις ξανά όποτε θέλεις.", fi: "Saavutukset ja ilmoitukset on piilotettu. Voit ottaa ne takaisin käyttöön milloin tahansa.", pt: "As conquistas e os avisos estão ocultos. Você pode ativá-los de novo quando quiser." },
+  hiddenNote:    { de: "Meilensteine & Benachrichtigungen sind ausgeblendet. Du kannst sie jederzeit wieder einschalten.", en: "Milestones & notifications are hidden. You can turn them back on anytime.", fr: "Les jalons et notifications sont masqués. Tu peux les réactiver à tout moment.", es: "Los logros y avisos están ocultos. Puedes volver a activarlos cuando quieras.", it: "Traguardi e avvisi sono nascosti. Puoi riattivarli in qualsiasi momento.", nl: "Mijlpalen en meldingen zijn verborgen. Je kunt ze altijd weer inschakelen.", da: "Milepæle og beskeder er skjult. Du kan altid slå dem til igen.", no: "Milepæler og varsler er skjult. Du kan slå dem på igjen når som helst.", pl: "Osiągnięcia i powiadomienia są ukryte. Możesz je włączyć ponownie w każdej chwili.", uk: "Досягнення та сповіщення приховано. Їх можна ввімкнути знову будь-коли.", ur: "سنگِ میل اور اطلاعات چھپائی گئی ہیں۔ آپ انہیں کسی بھی وقت دوبارہ آن کر سکتے ہیں۔", tr: "Dönüm noktaları ve bildirimler gizlendi. İstediğin zaman tekrar açabilirsin.", ar: "تم إخفاء الإنجازات والإشعارات. يمكنك إعادة تفعيلها في أي وقت.", sv: "Milstolpar och meddelanden är dolda. Du kan slå på dem igen när som helst.", el: "Τα ορόσημα και οι ειδοποιήσεις είναι κρυμμένα. Μπορείς να τα εμφανίσεις ξανά όποτε θέλεις.", fi: "Saavutukset ja ilmoitukset on piilotettu. Voit ottaa ne takaisin käyttöön milloin tahansa.", pt: "As conquistas e os avisos estão ocultos. Você pode ativá-los de novo quando quiser." },
   nextThemeSub: { de: "Noch {n} Meilensteine bis zum nächsten Bonus-Theme", en: "{n} more milestones to the next bonus theme", fr: "Encore {n} jalons avant le prochain thème bonus", es: "Faltan {n} logros para el próximo tema extra", it: "Ancora {n} traguardi al prossimo tema bonus", nl: "Nog {n} mijlpalen tot het volgende bonusthema", da: "{n} milepæle igen til næste bonustema", no: "{n} milepæler igjen til neste bonustema", pl: "Jeszcze {n} osiągnięć do następnego motywu bonusowego", uk: "Ще {n} досягнень до наступної бонусної теми", ur: "اگلی بونس تھیم تک مزید {n} سنگِ میل", tr: "Sonraki bonus temaya {n} dönüm noktası kaldı", ar: "بقي {n} إنجازات حتى السمة الإضافية التالية", sv: "{n} milstolpar till nästa bonustema", el: "Ορόσημα έως το επόμενο πρόσθετο θέμα: {n}", fi: "Saavutuksia seuraavaan bonusteemaan: {n}", pt: "Faltam {n} conquistas para o próximo tema bônus" },
   allThemesTitle: { de: "Alle Bonus-Themes freigeschaltet", en: "All bonus themes unlocked", fr: "Tous les thèmes bonus débloqués", es: "Todos los temas extra desbloqueados", it: "Tutti i temi bonus sbloccati", nl: "Alle bonusthema's vrijgespeeld", da: "Alle bonustemaer er låst op", no: "Alle bonustemaer er låst opp", pl: "Wszystkie motywy bonusowe odblokowane", uk: "Усі бонусні теми відкрито", ur: "تمام بونس تھیمز کھل گئیں", tr: "Tüm bonus temaların kilidi açıldı", ar: "تم فتح جميع السمات الإضافية", sv: "Alla bonusteman upplåsta", el: "Όλα τα πρόσθετα θέματα ξεκλειδώθηκαν", fi: "Kaikki bonusteemat avattu", pt: "Todos os temas bônus desbloqueados" },
   expandSummary: { de: "Sammlung anzeigen ({unlocked} / {total})", en: "Show collection ({unlocked} / {total})", fr: "Afficher la collection ({unlocked} / {total})", es: "Mostrar colección ({unlocked} / {total})", it: "Mostra raccolta ({unlocked} / {total})", nl: "Verzameling tonen ({unlocked} / {total})", da: "Vis samling ({unlocked} / {total})", no: "Vis samling ({unlocked} / {total})", pl: "Pokaż kolekcję ({unlocked} / {total})", uk: "Показати колекцію ({unlocked} / {total})", ur: "مجموعہ دیکھیں ({unlocked} / {total})", tr: "Koleksiyonu göster ({unlocked} / {total})", ar: "عرض المجموعة ({unlocked} / {total})", sv: "Visa samlingen ({unlocked} / {total})", el: "Εμφάνιση συλλογής ({unlocked} / {total})", fi: "Näytä kokoelma ({unlocked} / {total})", pt: "Mostrar coleção ({unlocked} / {total})" },
@@ -1781,7 +1781,7 @@ const ACHIEVEMENTS_UI_I18N = {
   unlockEarned:  { de: "Verdient mit {n} Meilensteinen", en: "Earned with {n} milestones", fr: "Obtenu avec {n} jalons", es: "Conseguido con {n} logros", it: "Ottenuto con {n} traguardi", nl: "Verdiend met {n} mijlpalen", da: "Fortjent med {n} milepæle", no: "Fortjent med {n} milepæler", pl: "Zdobyte za {n} osiągnięć", uk: "Отримано за {n} досягнень", ur: "{n} سنگِ میل سے حاصل کی", tr: "{n} dönüm noktasıyla kazanıldı", ar: "حصلت عليها بـ {n} إنجازات", sv: "Förtjänat med {n} milstolpar", el: "Το κέρδισες με {n} ορόσημα", fi: "Ansaittu {n} saavutuksella", pt: "Conquistado com {n} conquistas" },
   unlockApply:   { de: "Jetzt aktivieren", en: "Use it now", fr: "L’activer maintenant", es: "Activarlo ahora", it: "Attivalo ora", nl: "Nu activeren", da: "Aktiver nu", no: "Aktiver nå", pl: "Włącz teraz", uk: "Увімкнути зараз", ur: "ابھی لگائیں", tr: "Şimdi kullan", ar: "استخدمها الآن", sv: "Aktivera nu", el: "Ενεργοποίηση τώρα", fi: "Ota käyttöön nyt", pt: "Usar agora" },
   unlockLater:   { de: "Später", en: "Later", fr: "Plus tard", es: "Más tarde", it: "Più tardi", nl: "Later", da: "Senere", no: "Senere", pl: "Później", uk: "Пізніше", ur: "بعد میں", tr: "Sonra", ar: "لاحقًا", sv: "Senare", el: "Αργότερα", fi: "Myöhemmin", pt: "Depois" },
-  taglineConcert: { de: "Polierter Klavierlack, warmes Alabaster und seidiges Champagner-Gold: die ruhige Ausstrahlung eines großen Konzertsaals.", en: "Polished piano lacquer, warm alabaster and silky champagne gold: the calm presence of a grand concert hall.", fr: "Laque de piano, albâtre chaleureux et or champagne soyeux : la sérénité d’une grande salle de concert.", es: "Laca de piano, alabastro cálido y oro champán sedoso: la serena presencia de una gran sala de conciertos.", it: "Lacca di pianoforte, alabastro caldo e oro champagne setoso: la presenza calma di una grande sala da concerto.", nl: "Gepolijste pianolak, warm albast en zijdezacht champagnegoud: de rustige uitstraling van een grote concertzaal.", da: "Poleret klaverlak, varm alabast og silkeblødt champagneguld: den rolige udstrålingen fra en stor koncertsal.", no: "Polert pianolakk, varm alabast og silkemykt champagnegull: den rolige utstrålingen fra en stor konsertsal.", pl: "Lakier fortepianowy, ciepły alabaster i jedwabiste szampańskie złoto: spokojny blask wielkiej sali koncertowej.", uk: "Полірований рояльний лак, теплий алебастр і шовковисте шампанське золото: спокійна велич великої концертної зали.", ur: "پالش شدہ پیانو لیکر، گرم سنگِ مرمر اور ریشمی شیمپین سنہرا رنگ: بڑے کنسرٹ ہال کا پُرسکون وقار۔", tr: "Parlak piyano cilası, sıcak alabaster ve ipeksi şampanya altını: büyük bir konser salonunun dingin ihtişamı.", ar: "طلاء البيانو المصقول والمرمر الدافئ وذهب الشمبانيا الحريري: حضور هادئ لقاعة حفلات كبرى.", sv: "Polerad pianolack, varm alabaster och silkeslent champagneguld: lugnet i en stor konsertsal.", el: "Γυαλιστερή λάκα πιάνου, ζεστό αλάβαστρο και μεταξένιο χρυσό σαμπάνιας: η ήρεμη παρουσία μιας μεγάλης αίθουσας συναυλιών.", fi: "Kiillotettua pianolakkaa, lämmintä alabasteria ja silkkistä samppanjankultaa: suuren konserttisalin rauha.", pt: "Laca de piano polida, alabastro quente e um toque de ouro champanhe: a presença serena de uma grande sala de concerto." },
+  taglineConcert: { de: "Polierter Klavierlack, warmes Alabaster und seidiges Champagner-Gold: die ruhige Ausstrahlung eines großen Konzertsaals.", en: "Polished piano lacquer, warm alabaster and silky champagne gold: the calm presence of a grand concert hall.", fr: "Laque de piano, albâtre chaleureux et or champagne soyeux : la sérénité d’une grande salle de concert.", es: "Laca de piano, alabastro cálido y oro champán sedoso: la serena presencia de una gran sala de conciertos.", it: "Lacca di pianoforte, alabastro caldo e oro champagne setoso: la presenza calma di una grande sala da concerto.", nl: "Gepolijste pianolak, warm albast en zijdezacht champagnegoud: de rustige uitstraling van een grote concertzaal.", da: "Poleret klaverlak, varm alabast og silkeblødt champagneguld: den rolige udstråling fra en stor koncertsal.", no: "Polert pianolakk, varm alabast og silkemykt champagnegull: den rolige utstrålingen fra en stor konsertsal.", pl: "Lakier fortepianowy, ciepły alabaster i jedwabiste szampańskie złoto: spokojny blask wielkiej sali koncertowej.", uk: "Полірований рояльний лак, теплий алебастр і шовковисте шампанське золото: спокійна велич великої концертної зали.", ur: "پالش شدہ پیانو لیکر، گرم سنگِ مرمر اور ریشمی شیمپین سنہرا رنگ: بڑے کنسرٹ ہال کا پُرسکون وقار۔", tr: "Parlak piyano cilası, sıcak alabaster ve ipeksi şampanya altını: büyük bir konser salonunun dingin ihtişamı.", ar: "طلاء البيانو المصقول والمرمر الدافئ وذهب الشمبانيا الحريري: حضور هادئ لقاعة حفلات كبرى.", sv: "Polerad pianolack, varm alabaster och silkeslent champagneguld: lugnet i en stor konsertsal.", el: "Γυαλιστερή λάκα πιάνου, ζεστό αλάβαστρο και μεταξένιο χρυσό σαμπάνιας: η ήρεμη παρουσία μιας μεγάλης αίθουσας συναυλιών.", fi: "Kiillotettua pianolakkaa, lämmintä alabasteria ja silkkistä samppanjankultaa: suuren konserttisalin rauha.", pt: "Laca de piano polida, alabastro quente e um toque de ouro champanhe: a presença serena de uma grande sala de concerto." },
   taglineMidnight: { de: "Neonlicht, Ziegelwand und Bernstein-Spots: Willkommen im Club nach Mitternacht.", en: "Neon lights, brick walls and amber spotlights: welcome to the club after midnight.", fr: "Néons, mur de briques et projecteurs ambrés : bienvenue au club après minuit.", es: "Neón, pared de ladrillo y focos ámbar: bienvenido al club después de medianoche.", it: "Neon, muro di mattoni e luci ambrate: benvenuto nel club dopo mezzanotte.", nl: "Neonlicht, bakstenen muren en amberkleurige spots: welkom in de club na middernacht.", da: "Neonlys, murstensvægge og ravfarvede spotter: velkommen til klubben efter midnat.", no: "Neonlys, mursteinsvegger og ravfargede spotter: velkommen til klubben etter midnatt.", pl: "Neony, ceglana ściana i bursztynowe reflektory: witaj w klubie po północy.", uk: "Неон, цегляна стіна й бурштинові прожектори: ласкаво просимо до клубу після опівночі.", ur: "نیون روشنیاں، اینٹوں کی دیوار اور کہربائی اسپاٹ لائٹس: آدھی رات کے بعد کلب میں خوش آمدید۔", tr: "Neon ışıklar, tuğla duvar ve kehribar spotlar: gece yarısından sonra kulübe hoş geldin.", ar: "أضواء نيون وجدار من الطوب وأضواء كهرمانية: مرحبًا بك في النادي بعد منتصف الليل.", sv: "Neonljus, tegelväggar och bärnstensfärgade spotlights: välkommen till klubben efter midnatt.", el: "Φώτα νέον, τοίχοι από τούβλο και κεχριμπαρένιοι προβολείς: καλώς ήρθες στο κλαμπ μετά τα μεσάνυχτα.", fi: "Neonvaloja, tiiliseiniä ja meripihkanvärisiä kohdevaloja: tervetuloa klubille keskiyön jälkeen.", pt: "Luzes neon, paredes de tijolo e refletores âmbar: boas-vindas ao clube depois da meia-noite." },
   taglineStudio:   { de: "Gefrästes Aluminium, mechanische Taster, eingelassene VU-Displays und klare Signal-LEDs: Regieraum-Präzision zum Anfassen.", en: "Milled aluminium, tactile push-buttons, recessed VU displays and crisp signal LEDs: control-room precision at your fingertips.", fr: "Aluminium usiné, touches mécaniques, VU-mètres encastrés et LED de signal précises : la précision d’une régie au bout des doigts.", es: "Aluminio mecanizado, botones táctiles, vúmetros empotrados y ledes de señal nítidos: precisión de sala de control en tus manos.", it: "Alluminio fresato, tasti meccanici, VU-meter incassati e LED di segnale nitidi: precisione da regia a portata di mano.", nl: "Gefreesd aluminium, tastbare drukknoppen, verzonken VU-displays en heldere signaal-leds: precisie uit de regiekamer binnen handbereik.", da: "Fræset aluminium, mekaniske trykknapper, indfældede VU-metre og tydelige signal-LED-er: kontrolrumspræcision lige i hænderne.", no: "Frest aluminium, mekaniske trykknapper, innfelte VU-metere og tydelige signal-LED-er: kontrollromspresisjon rett i hendene.", pl: "Frezowane aluminium, mechaniczne przyciski, wpuszczone wskaźniki VU i wyraźne diody LED: precyzja reżyserki na wyciągnięcie ręki.", uk: "Фрезерований алюміній, тактильні клавіші, вбудовані VU-дисплеї та чіткі сигнальні індикатори: точність апаратної у твоїх руках.", ur: "تراشے ہوئے ایلومینیم، میکینیکل بٹن، اندر جڑے VU ڈسپلے اور واضح سگنل ایل ای ڈیز: کنٹرول روم کی درستگی آپ کے ہاتھوں میں۔", tr: "İşlenmiş alüminyum, mekanik tuşlar, gömülü VU ekranları ve net sinyal LED’leri: kontrol odası hassasiyeti parmaklarının ucunda.", ar: "ألومنيوم مصقول وأزرار ميكانيكية وشاشات قياس غائرة ومؤشرات إشارة واضحة: دقة غرفة التحكم بين يديك.", sv: "Fräst aluminium, taktila tryckknappar, nedsänkta VU-displayer och klara signallampor: kontrollrummets precision vid dina fingertoppar.", el: "Φρεζαρισμένο αλουμίνιο, απτά κουμπιά, ενδείξεις VU και καθαρά LED: η ακρίβεια του control room στα δάχτυλά σου.", fi: "Jyrsittyä alumiinia, tuntuvia painikkeita, upotettuja VU-mittareita ja kirkkaita merkkivaloja: tarkkaamon täsmällisyyttä sormenpäissäsi.", pt: "Alumínio fresado, botões táteis, medidores VU embutidos e LEDs nítidos: a precisão da sala de controle na ponta dos dedos." },
   taglineCosmos:   { de: "Tiefes Sternen-Indigo, tanzendes Polarlicht und Sphärenharmonie unter dem Nachthimmel.", en: "Deep starlight indigo, drifting aurora light and harmony of the spheres beneath the night sky.", fr: "Indigo étoilé, aurores boréales mouvantes et harmonie des sphères sous le ciel nocturne.", es: "Índigo estrellado, auroras boreales y armonía de las esferas bajo el cielo nocturno.", it: "Indaco stellato, aurore boreali e armonia delle sfere sotto il cielo notturno.", nl: "Diep sterrenindigo, zwevend poollicht en harmonie der sferen onder de nachthemel.", da: "Dyb stjerneindigo, dansende nordlys og sfærernes harmoni under nattehimlen.", no: "Dyp stjerneindigo, dansende nordlys og sfærenes harmoni under nattehimmelen.", pl: "Głęboki gwiezdny indygo, zorza polarna i harmonia sfer pod nocnym niebem.", uk: "Глибоке зоряне індиго, полярне сяйво й гармонія сфер під нічним небом.", ur: "گہرا ستاروں بھرا نیلا آسمان، قطبی روشنی اور رات کے تلے کائناتی ہم آہنگی۔", tr: "Derin yıldız çividi, süzülen kuzey ışıkları ve gece göğü altında kürelerin armonisi.", ar: "نيليّ النجوم العميق وشفق قطبي متماوج وتناغم الأفلاك تحت سماء الليل.", sv: "Djup stjärnljusindigo, drivande norrsken och sfärernas harmoni under natthimlen.", el: "Βαθύ αστρικό ινδικό, σέλας που ταξιδεύει και αρμονία των σφαιρών κάτω από τον νυχτερινό ουρανό.", fi: "Syvää tähti-indigoa, vaeltavia revontulia ja sfäärien harmoniaa yötaivaan alla.", pt: "Índigo profundo de estrelas, aurora em movimento e a harmonia das esferas sob o céu da noite." }

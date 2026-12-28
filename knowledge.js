@@ -334,7 +334,7 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
         fr: "Comment les instruments se partagent un groove (répartition des fréquences) :",
         es: "Cómo se reparten un groove los instrumentos (división de frecuencias):",
         it: "Come gli strumenti si dividono un groove (spazio di frequenza):", nl: "Zo verdelen instrumenten een groove (frequentieverdeling):",
-        da: "Sådan deler instrumenter på en groove (frekvensfordeling):",
+        da: "Sådan deler instrumenter på et groove (frekvensfordeling):",
         no: "Slik deler instrumenter på en groove (frekvensfordeling):",
         pl: "Jak instrumenty dzielą między sobą groove (podział pasm):",
         tr: "Enstrümanlar bir groove’u nasıl paylaşır (frekans paylaşımı):",

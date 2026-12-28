@@ -1476,7 +1476,7 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         "es": "«The Scientist» / himnos al piano de Coldplay",
         "it": "«The Scientist» / inni al pianoforte dei Coldplay",
         "nl": "“The Scientist” / pianohymnes van Coldplay",
-        "da": "»The Scientist« / pianohymner af Coldplay",
+        "da": "»The Scientist« / klaverballader af Coldplay",
         "no": "«The Scientist» / pianohymner av Coldplay",
         "pl": "„The Scientist” i fortepianowe hymny Coldplay",
         "tr": "«The Scientist» / Coldplay piyano marşları",

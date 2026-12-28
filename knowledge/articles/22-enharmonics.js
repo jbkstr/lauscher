@@ -668,22 +668,22 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoni &amp; notation</span>
         <h2>Én tangent, to navn</h2>
         <p class="article-lead">
-          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navnet med det andet kaldes <strong>enharmonisk forveksling</strong>.
+          Mellem F og G er der én sort tangent. Tonen kan hedde Fis eller Ges. På et ligesvævende klaver er de to toner <strong>enharmonisk ens</strong>. Når du skriver den samme klang med et andet tonenavn, kaldes det en <strong>enharmonisk omtydning</strong>.
         </p>
 
         <h3>Disse toner deler samme tangent</h3>
         <ul class="article-steps-list">
           <li><strong>Sorte tangenter:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Det dansk-tyske B hedder internationalt B♭.</li>
-          <li><strong>Hvide tangenter:</strong> Eis = F, Fes = E, His = C, Ces = H. Også hvide tangenter kan altså ha fortegn.</li>
+          <li><strong>Hvide tangenter</strong> Eis = F, Fes = E, His = C, Ces = H. Et fortegn kan altså også føre til en hvid tangent.</li>
           <li><strong>Dobbelte fortegn:</strong> Fisis (F med dobbeltkryds) = G, Hesses (H med dobbelt-b) = A.</li>
         </ul>
 
         <h3>Hvorfor ét navn ikke er nok</h3>
         <p>
-          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G-er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
+          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G’er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
         </p>
         <p>
-          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på pianoet, men ser ikke længere ud som en treklang.
+          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på klaveret, men ser ikke længere ud som en treklang.
         </p>
 
         <h3>Skrivemåden viser retningen</h3>
@@ -692,7 +692,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: Gis eller As?</h4>
-          <p>Den midterste akkord indeholder den samme tangent begge gangene. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
+          <p>Den midterste akkord indeholder den samme tangent begge gange. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Kun tonen</button>
           </div>
@@ -702,7 +702,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Også intervaller skifter navn på denne måden. F – As er en <strong>lille terts</strong>, F – Gis en <strong>forstørret sekund</strong>. Begge spænder over tre halvtoner. Øret afgør ud fra sammenhængen, og notationen holder fast på denne afgørelsen.
+          Tæl først tonenavnene. Fra F til As er der tre navne, F, G og A. Derfor er F–As en <strong>lille terts</strong>. Fra F til Gis er der kun to navne, F og G. Derfor er F–Gis en <strong>forstørret sekund</strong>. Begge intervaller spænder over tre halvtoner og lyder ens i ligesvævende stemning.
         </p>
 
         <h3>Én tritonus, to mål</h3>
@@ -721,7 +721,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Komponister udnyder sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
+          Komponister udnytter sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
         </p>
 
         <h3>Også tonearter har dobbeltgængere</h3>
@@ -734,7 +734,7 @@ registerArticle({
 
         <h3>Klinger det virkelig altid ens?</h3>
         <p>
-          På piano og keyboard gør det det, for ligesvævende temperatur gør alle halvtoner lige store. I ren stemning derimod: Går man op to rene store tertser fra C, havner man på en Gis. As ligger én ren stor terts under den øvre C-en og er rundt 41 cent højere, altså næsten en halv halvtone.
+          På et ligesvævende klaver er Gis og As den samme tangent. Prøv nu at tænke i rene tertser. Går du to rene store tertser op fra C, får du Gis. Går du en ren stor terts ned fra det høje C, får du As. I denne stemning ligger As ca. 41 cent højere end Gis, næsten en halv halvtone.
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: ren Gis mod ren As</h4>
@@ -746,7 +746,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere målet sit og bliver højere end As.
+          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere sit mål og bliver højere end As.
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artiklen om stemning →</button>

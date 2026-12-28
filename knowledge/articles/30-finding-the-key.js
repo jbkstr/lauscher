@@ -391,14 +391,14 @@ registerArticle({
       <div class="article-body finding-key">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
         <h2>Hvordan ville du afsluttet melodien?</h2>
-        <p class="article-lead">Fløjten og pianoet stopper lige før slutningen. Nyn den tone du synes stykket kan slutte på. Snart kan du sette navn på den.</p>
+        <p class="article-lead">Fløjten og klaveret stopper lige før slutningen. Nyn den tone du synes stykket kan slutte på. Snart kan du sætte navn på den.</p>
 
         <div class="article-highlight-box">
           <h3>Sammenlign din tone</h3>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodi uden slut</button>
           </div>
-          <p>Fortsæt at nynne og spil én tone om gangen. Hvilken stemmer med din? En oktav højere eller lavere tæller også.</p>
+          <p>Fortsæt med at nynne og spil én tone ad gangen. Hvilken stemmer med din? En oktav højere eller lavere tæller også.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
             <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
@@ -407,14 +407,14 @@ registerArticle({
           <details class="knowledge-card k-accordion">
             <summary class="k-accordion-summary"><strong>Hvilken tone giver ro?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>Fløjten stopper på E. Nynnet du videre på E? Prøv at gå en heltone ned til <strong>D</strong>. Hør hvordan spændingen i pianostemmen løser sig op. D er <strong>grundtonen</strong> i denne toneart.</p>
+              <p>Fløjten stopper på E. Nynnet du videre på E? Prøv at gå en heltone ned til <strong>D</strong>. Hør hvordan spændingen i klaverstemmen løser sig op. D er <strong>grundtonen</strong> i denne toneart.</p>
               <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Tjek med slutningen</button>
             </div>
           </details>
         </div>
 
         <h3>Dur eller mol?</h3>
-        <p>Nyn den samme grundtone til begge afslutninger. Fløjten lander på D begge gangene. Lyt efter den højeste pianotone i den sidste akkord.</p>
+        <p>Nyn den samme grundtone til begge afslutninger. Fløjten lander på D begge gange. Lyt efter den højeste klavertone i den sidste akkord.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ d-dur</button>
           <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-mol</button>
@@ -423,21 +423,21 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h3>Prøv igen uden hint</h3>
-          <p>Fløjten begynder på E. Hvor vil du lande? Nyn din sluttone og find den på et instrument. Lyt til den første pianoakkord igen. Høres den ud som dur eller mol?</p>
+          <p>Fløjten begynder på E. Hvor får du lyst til at slutte? Nyn din sluttone, og find den på et instrument. Lyt så til den første klaverakkord igen. Lyder den som dur eller mol?</p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Andre melodi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Anden melodi</button>
           </div>
           <details class="knowledge-card k-accordion">
             <summary class="k-accordion-summary"><strong>Vis tonearten</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>Fra Gis, den sidste tone i fløjten, går du en halvtone op til <strong>A</strong>. Pianoet vender tilbage til den første akkord. A, C og E giver <strong>a-mol</strong>. For at få a-dur må du hæve C til Cis.</p>
+              <p>Fra Gis, den sidste tone i fløjten, går du en halvtone op til <strong>A</strong>. Klaveret vender tilbage til den første akkord. A, C og E giver <strong>a-mol</strong>. For at få a-dur må du hæve C til Cis.</p>
               <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Nyn med på A</button>
             </div>
           </details>
         </div>
 
         <h3>Prøv med en sang</h3>
-        <p>Sæt sangen på pause lige før slutningen af en linje i omkvædet. Nyn tonen du ville afsluttet linjen på. Find den på pianoet, tangent for tangent. Du behøver ikke absolut gehør. Spil en durtreklang og en moltreklang med denne grundtone. Sammenlign dem med stedet der omkvædet falder til ro.</p>
+        <p>Sæt sangen på pause lige før slutningen af en linje i omkvædet. Nyn tonen du ville afsluttet linjen på. Find den på klaveret, tangent for tangent. Du behøver ikke absolut gehør. Spil en durtreklang og en moltreklang med denne grundtone. Sammenlign dem med stedet der omkvædet falder til ro.</p>
         <p>Prøv et andet sted i sangen. En melodi kan også slutte på tertsen eller kvinten. Selv om du kender alle toner, kan du stadig være i tvivl. c-dur og naturlig a-mol har de samme syv toner. Hvilken tone vil du stadig tilbage til, C eller A?</p>
         <p>Passer begge? Nogle akkordfølger som går i løkke, giver ikke noget klart svar. Og hvis du finder ro på en anden tone i verset end i omkvædet, kan tonearten ha skiftet.</p>
       </div>`,

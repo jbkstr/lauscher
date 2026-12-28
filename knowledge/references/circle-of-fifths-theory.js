@@ -324,20 +324,20 @@ registerRenderers("circleOfFifthsTheory", {
   return `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">1. Den store ideen</span>
+        <span class="k-card-tag tag-sage">1. Grundideen</span>
         <span class="k-ratio-chip">3:2 • 12 tonearter</span>
       </div>
       <h4>Hvad er kvintcirklen – og hvorfor er den en cirkel?</h4>
       <p>
-        Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>én b (♭)</strong> til på hvert trin.
+        Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>ét b (♭)</strong> til på hvert trin.
       </p>
       <p>
-        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenterne. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
+        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenter. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Med klokken (+1 ♯) • Kvinter opad</h5>
-          <p><code>C → G → D → A → E → H → Fis</code><br>Klangen bliver lysere trin for trin. Rækkefølge på kryssene: <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: <em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>).</p>
+          <p><code>C → G → D → A → E → H → Fis</code><br>Klangen bliver lysere trin for trin. Rækkefølge på krydserne: <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: <em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mod klokken (+1 ♭) • Kvarter opad</h5>
@@ -382,7 +382,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Direkte akkordkart for sangskrivning &amp; jamming</strong>
-            Se på blokken med 3 felt i cirklen over: tonika din plus venstre og højre nabo giver dig <strong>alle 6 vigtigste diatoniske akkorder</strong> i tonearten (<code>IV – I – V</code> yderst + <code>ii – vi – iii</code> inderst)! Tusindvis af pop-, rock-, vise- og gospelhits bruger ingenting udenfor denne kompakte blokken.
+            Se på blokken med 3 felt i cirklen over: tonika din plus venstre og højre nabo giver dig <strong>alle 6 vigtigste diatoniske akkorder</strong> i tonearten (<code>IV – I – V</code> yderst + <code>ii – vi – iii</code> inderst)! Tusindvis af pop-, rock-, vise- og gospelhits bruger ingenting udenfor denne kompakte blok.
           </div>
           <div class="physics-fact-item">
             <strong>2. Uanstrengt transponering &amp; capobrug</strong>
@@ -390,7 +390,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>3. Naturlige toneartskifter (modulationer)</strong>
-            Nabofelt skiller sig kun med <strong>én enkelt tone</strong> (6 af 7 toner er lige!), så overganger fra vers til bro lyder silkebløde. At hoppe lige over cirklen (6 trin / tritonuspol) ændrer næsten hver tone for maksimal filmisk kontrast.
+            To nabotonearter i kvintcirklen har seks af syv toner til fælles. Kun <strong>én tone</strong> ændrer sig. Prøv først at skifte fra c-dur til g-dur. Sammenlign så med et spring tværs over cirklen fra c-dur til fis-dur. Hvor hører du den største kontrast?
           </div>
           <div class="physics-fact-item">
             <strong>4. Hurtigere hørelære &amp; nodelæsning</strong>
@@ -413,9 +413,9 @@ registerRenderers("circleOfFifthsTheory", {
       </summary>
       <div class="k-accordion-body">
         <ul class="k-physics-list">
-          <li><strong>Bryd »kun C &amp; G«-vanen:</strong> Tag en ny frase, skala eller akkordkadence og flyt ét trin med klokken hver dag (<code>C → G → D → A</code>) eller mod klokken gennem de blæserevenlige b-tonearterne (<code>F → B → Es → As</code>). På 12 dage har du udforsket hele klaviaturet eller halsen.</li>
-          <li><strong>Lyt til kvintcirkelsekvenser (<code>vi–ii–V–I</code>):</strong> Tæl bagud mod kl. 12: hver akkord virker som en lille dominant som trækker mod næste felt! Tryk på afspil under for at høre denne magnetiske tiltrækningen i c-dur.</li>
-          <li><strong>Lån én nabofarve (bidominanter):</strong> Spiller du i c-dur og vil ha ekstra driv ind mod <code>G (V)</code>? Gå ét trin med klokken for at hente <code>Fis</code> og forvandle mol-<code>ii (Dm)</code> til en lys <strong>D7 (V/V)</strong> som peger lige mod G!</li>
+          <li><strong>Bryd »kun C &amp; G«-vanen:</strong> Tag en ny frase, skala eller akkordkadence og flyt ét trin med klokken hver dag (<code>C → G → D → A</code>) eller mod klokken gennem de blæserevenlige b-tonearter (<code>F → B → Es → As</code>). På 12 dage har du udforsket hele klaviaturet eller halsen.</li>
+          <li><strong>Lyt til kvintcirkelsekvenser (<code>vi–ii–V–I</code>):</strong> Tæl bagud mod kl. 12: hver akkord virker som en lille dominant som trækker mod næste felt! Tryk på afspil under for at høre denne magnetiske tiltrækning i c-dur.</li>
+          <li><strong>Lån én nabofarve (bidominanter):</strong> Spiller du i c-dur og vil have ekstra driv ind mod <code>G (V)</code>? Gå ét trin med klokken for at hente <code>Fis</code> og forvandle mol-<code>ii (Dm)</code> til en lys <strong>D7 (V/V)</strong> som peger lige mod G!</li>
           <li><strong>Kontraster varme og lyse retninger i lyder:</strong> At gå mod venstre i cirklen (<code>I → IV → ♭VII</code>) lyder jordnært, sjælfuldt og afslappet; at klatre mod højre (<code>I → V → V/V</code>) driver spænding og lyshed fremover.</li>
         </ul>
         <div class="k-btn-row">

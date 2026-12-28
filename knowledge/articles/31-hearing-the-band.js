@@ -31,7 +31,7 @@ registerArticle({
     "es": "Distingue el bajo, la batería y el piano cuando toca toda la banda.",
     "it": "Ritrova il basso, la batteria e il pianoforte quando suona tutta la band.",
     "nl": "Herken bas, drums en piano als de hele band speelt.",
-    "da": "Find igen bas, trommer og piano når hele bandet spiller.",
+    "da": "Find igen bas, trommer og klaver når hele bandet spiller.",
     "no": "Finn igjen bass, trommer og piano når hele bandet spiller.",
     "pl": "Wyłów bas, perkusję i fortepian z brzmienia całego zespołu.",
     "tr": "Tüm grup çalarken bası, davulu ve piyanoyu ayırt et.",
@@ -297,22 +297,22 @@ registerArticle({
         <h2>Hvad nynner du bagefter?</h2>
         <p class="article-lead">Hør på bandet én gang. Når det bliver stille, nynner eller banker du det første du husker.</p>
         <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Hele bandet</span><span class="demo-action">Afspil</span></button>
-        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller lagde mærke til de hurtige pianotoner eller dunkene fra stortrommen.</p>
+        <p>Var det fire lyse toner som blev stadig dybere? Da fulgte du strygerne. Måske du heller lagde mærke til de hurtige klavertoner eller dunkene fra stortrommen.</p>
 
         <h3>Én stemme blandt mange</h3>
         <p>Tænk dig at du sidder sammen med venner rundt et fuldt bord. Alle snakker i munden på hinanden. Så hører du dit navn og kan pludselig følge samtalen i den anden enden af bordet.</p>
         <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsætter du gerne at følge den.</p>
-        <p>Hvordan finder du bassen? Giv øret noget at kende igen. Lauschebär ber resten af bandet tag en lille pause.</p>
+        <p>Hvordan finder du bassen? Giv øret noget at genkende. Lauschebär ber resten af bandet tag en lille pause.</p>
 
         <div class="article-highlight-box">
           <h3>Først alene, så sammen</h3>
-          <p>Vælg et instrument. Efter to takter begynder det igen, og de andre spiller med. Fortsæt at følge dit instrument. Du hører ofte bassen bedre med hovedtelefoner end gennem mobilhøjttaleren.</p>
+          <p>Vælg ét instrument. Efter to takter begynder det forfra, og resten af bandet spiller med. Bliv ved med at følge det samme instrument. Bassen er ofte nemmere at høre i hovedtelefoner end gennem telefonens højttaler.</p>
           <p><strong>Bas</strong> · Nyn med på de fire dybe toner. Hvilken vej hopper den sidste tone?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunket og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
+          <p><strong>Trommer</strong> · Slå på knæet, når du hører det dybe slag, og klap i hænderne, når du hører det lyse. Kan du blive ved, når resten af bandet kommer med?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Piano</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
-          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Afspil</span></button>
+          <p><strong>Klaver</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Klaver, så band</span><span class="demo-action">Afspil</span></button>
         </div>
 
         <h3>Nu uden forspring</h3>
@@ -321,7 +321,7 @@ registerArticle({
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Sammenlign de to sidste toner</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne endnu et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den andre.</p>
+            <p>Bassen hopper <strong>op</strong>. Lige efter går strygerne endnu et trin <strong>ned</strong>. Afspil uddraget to gange og tegn først den ene bevægelse i luften med hånden, så den anden.</p>
           </div>
         </details>
 
