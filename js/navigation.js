@@ -712,7 +712,8 @@ function openMixerModal() {
   }
 }
 
-function openSettingsModal(focusSection = null) {
+// subKey (z. B. "midi") öffnet gleich die passende Unter-Ansicht, „Zurück“ führt von dort in die Übersicht
+function openSettingsModal(subKey = null) {
   const prevModal = getOpenModalName();
   if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
   if (prevModal !== "settings") {
@@ -724,11 +725,7 @@ function openSettingsModal(focusSection = null) {
       pushAppHistory("settings");
     }
   }
-  if (focusSection === "midi") {
-    requestAnimationFrame(() => {
-      document.getElementById("midiSettingsSection")?.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
-    });
-  }
+  if (subKey) openSettingsSubView(subKey);
 }
 
 // Barrierefreiheit der Modals: Fokus hinein, Hintergrund inert, Fokus beim Schließen zurück
@@ -916,6 +913,8 @@ function closeSettingsSubView() {
   if (body) body.scrollTop = _settingsMainScrollTop;
   const opener = mainPane?.querySelector(`[data-settings-sub-open="${prevSub}"]`);
   const focusTarget = opener && !opener.closest(".hidden") ? opener : dialog;
+  // Direkt geöffnete Unter-Ansicht (openSettingsModal("midi")): Die Zeile kann außerhalb des sichtbaren Teils liegen
+  if (focusTarget === opener) opener?.scrollIntoView?.({ block: "nearest" });
   try { focusTarget?.focus({ preventScroll: true }); } catch (_) {}
 }
 

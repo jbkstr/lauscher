@@ -17,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - German: the Tuner is now called “Stimmgerät” everywhere in the app, in the theory article on temperament and in the privacy policy.
 
 **Fixed**
+- “Connect keyboard …” in exercises and the keyboard button in Free Play now open “Keyboard & digital piano” directly, where you can turn on MIDI, instead of the settings overview.
 - EQ, volume balance, reverb and compression now show their own task, mix style and level instead of a harmonic interval question. In portrait mode on phones, the depth label sits below the instrument name so both remain readable. Holding Enter after a correct answer no longer starts the comparison playback.
 
 ## 0.66.0-beta (Build 85) – 2026-12-28
