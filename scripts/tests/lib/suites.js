@@ -63,7 +63,7 @@ const SUITES = {
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
-    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
+    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",
@@ -143,7 +143,7 @@ const SUITES = {
   },
   "exam": {
     title: "Prüfungsmodus",
-    files: ["js/exam.js"]
+    files: ["js/exam.js", "js/exam-setup.js", "js/exam-review.js"]
   },
   "homework": {
     title: "Hausaufgaben- & Mix-Links, QR-Code",

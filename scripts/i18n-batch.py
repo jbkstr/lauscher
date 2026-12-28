@@ -81,6 +81,8 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/musical-moments-rhythm.js": "i18n/phrases-exercises.js",
     "js/stage-moments.js": "i18n/phrases-exercises.js",
     "js/exam.js": "i18n/phrases-exercises.js",
+    "js/exam-setup.js": "i18n/phrases-exercises.js",
+    "js/exam-review.js": "i18n/phrases-exercises.js",
     "js/categories.js": "i18n/phrases-exercises.js",
     "js/categories-progress.js": "i18n/phrases-exercises.js",
     "js/categories-intervals.js": "i18n/phrases-exercises.js",

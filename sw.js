@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.66.0-beta-b85-45b7891a5be7";
+const CACHE_NAME = "lauscher-0.66.0-beta-b85-fece37bc9b29";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -138,7 +138,9 @@ const PRECACHE_URLS = [
   "./js/piano-guide.js",
   "./js/piano-comping.js",
   "./js/onboarding.js",
+  "./js/exam-setup.js",
   "./js/exam.js",
+  "./js/exam-review.js",
   "./js/hearing-comparison.js",
   "./js/practice-insights.js",
   "./js/musical-encore.js",
@@ -174,7 +176,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=15249ff22221",
+  "./index.html": "./index.html?h=4aabd3d7cdae",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -302,7 +304,9 @@ const PRECACHE_KEYS = {
   "./js/piano-guide.js": "./js/piano-guide.js?h=fd85785ab251",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/onboarding.js": "./js/onboarding.js?h=40ab904165f5",
-  "./js/exam.js": "./js/exam.js?h=fabc6db97891",
+  "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
+  "./js/exam.js": "./js/exam.js?h=94a916efe316",
+  "./js/exam-review.js": "./js/exam-review.js?h=88bf02361deb",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=ab1933bf1856",
   "./js/practice-insights.js": "./js/practice-insights.js?h=b04704539a18",
   "./js/musical-encore.js": "./js/musical-encore.js?h=82b17b002110",
