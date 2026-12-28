@@ -114,12 +114,12 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–435` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5233 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5236 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L612), `#viewCategory` (L905), `#viewPaths` (L912), `#viewPathDetail` (L915), `#viewCategoryHelp` (L922), `#viewExamSetup` (L929), `#viewTools` (L936), `#viewKnowledge` (L1085), `#viewKnowledgeDetail` (L1534), `#viewSpace` (L1541), `#viewExercise` (L1766), `#viewExamResult` (L2052), `#viewWarmup` (L2059), `#viewMetronome` (L2160), `#viewTuner` (L2295), `#viewFreeplay` (L2383), `#viewFretboard` (L2485), `#viewCircle` (L2663), `#viewCapo` (L2670), `#viewNashville` (L2677), `#viewDrone` (L2698), `#viewTranspose` (L2797), `#viewPianoGuide` (L2804)
 - **Modals:** `#exerciseTutorialBackdrop` (L2030), `#mixerBackdrop` (L3021), `#settingsBackdrop` (L3172), `#breakReminderBackdrop` (L4100), `#themeUnlockBackdrop` (L4117), `#homeworkShareBackdrop` (L4136), `#homeworkStartBackdrop` (L4180), `#settingsReceiveBackdrop` (L4204), `#whySoundBackdrop` (L4228), `#hearingComparisonBackdrop` (L4247), `#dailyRoundBackdrop` (L4288), `#explorerPinBackdrop` (L4364), `#accountSheetBackdrop` (L4404), `#profileImportBackdrop` (L4687), `#aboutBackdrop` (L4739)
 - **Kern-Anker:** `#startupSplash` (L159), `#welcomeOnboarding` (L198), `#exerciseModuleCard` (L1793), `#bottomNav` (L2951), `#a11yAnnouncer` (L5033)
-- **Skript-Ladeliste:** ab `L171` (179 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L171` (182 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -156,8 +156,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3988 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L500), `renderKnowledgeHub` (L525), `renderKnowledgeRefIntervals` (L660), `renderKnowledgeRefChords` (L744), `renderKnowledgeRefCadences` (L805), `renderKnowledgeRefPhysics` (L869)
 - **`js/rhythm-wheel.js`** (862 Z.): `getRhythmWheelCurrentLang` (L209), `getRhythmWheelDefaultLabelMode` (L214), `buildRhythmWheelNotationSvg` (L255), `renderRhythmWheelSvg` (L394), `renderRhythmWheelInfoStrip` (L511), `startRhythmWheel` (L684), `stopRhythmWheel` (L719)
+- **`js/categories-progress.js`** (1328 Z.): `renderNodeRefreshHint` (L584), `closeCategoryProgressResetPopover` (L1000), `renderCategoryProgressResetDropdown` (L1020), `closeCategoryProgressResetDropdown` (L1045), `renderCategoryProgressResetPopover` (L1076), `syncCategoryProgressResetButton` (L1115), `openCategoryProgressResetPopover` (L1142)
 - **`js/categories-notation.js`** (946 Z.): `openTablaturePage` (L31), `renderTabInstrumentSwitchHtml` (L82), `renderTablaturePageHtml` (L100), `buildNotationSectionsCatalog` (L193), `renderNotationDictationLinksHtml` (L362), `renderNotationTypeMenu` (L370), `buildNotationTypeMenuItems` (L384)
-- **`js/categories.js`** (5039 Z.): `renderNodeRefreshHint` (L583), `closeCategoryProgressResetPopover` (L999), `renderCategoryProgressResetDropdown` (L1019), `closeCategoryProgressResetDropdown` (L1044), `renderCategoryProgressResetPopover` (L1075), `syncCategoryProgressResetButton` (L1114), `openCategoryProgressResetPopover` (L1141)
+- **`js/categories-intervals.js`** (638 Z.): `buildIntervalCategoryCatalog` (L11), `renderIntervalSingSubpage` (L191), `renderIntervalMidiSubpage` (L255), `renderIntervalIntonationSubpage` (L319), `renderIntervalCustomSubpage` (L387), `renderIntervalStandardSubpage` (L562), `renderIntervalCategoryPage` (L621)
+- **`js/categories.js`** (2649 Z.): `fitCategoryNodeCircleLabels` (L38), `syncCategoryDetailsUI` (L61), `initCategoryDetailsToggle` (L168), `renderCategoryTypeTile` (L236), `renderCategoryLevelTiles` (L251), `pickCategoryTonalitySectionId` (L301), `renderCategoryTonalitySegment` (L307)
+- **`js/categories-quickmix.js`** (450 Z.): `buildAutoQuickMixSequences` (L22), `isAutoQuickMixAllowedInExplorer` (L169), `getCategoryForPracticeNodeKey` (L182), `buildAutoQuickMixRecencyIndex` (L190), `compareAutoQuickMixCandidates` (L220), `getAutoQuickMixSuggestions` (L241), `formatAutoQuickMixDisplay` (L357)
 - **`js/generators.js`** (4051 Z.): `pickDueSessionReviewEntry` (L131), `pickSessionReviewKey` (L147), `pickTargetKeyWithSessionReview` (L176), `noteReviewConfusion` (L254), `pickWeightedReviewItem` (L291), `noteSessionReviewAnswer` (L315), `noteNotationReviewAnswer` (L351)
 - **`js/notation-intervals.js`** (197 Z.): `isNotationIntervalMode` (L4), `getNotationIntervalVariant` (L8), `getNotationIntervalTitle` (L13), `getNotationIntervalPrompt` (L17), `getNotationIntervalHint` (L21), `getNotationIntervalLevelLabel` (L25), `playNotationInterval` (L182)
 - **`js/entry-editor.js`** (83 Z.): `stepEntrySelection` (L11), `createEntryKeyHandler` (L24), `isEntryUndoKey` (L48), `formatEntryStatusLabel` (L53), `getEntryStatusClass` (L60), `formatEntrySelectionLabel` (L65), `buildEntryStatusMarkSVG` (L76)

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.66.0-beta-b85-c773986be42a";
+const CACHE_NAME = "lauscher-0.66.0-beta-b85-45b7891a5be7";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -65,8 +65,11 @@ const PRECACHE_URLS = [
   "./js/a11y-focus.js",
   "./js/knowledge-ui.js",
   "./js/rhythm-wheel.js",
+  "./js/categories-progress.js",
   "./js/categories-notation.js",
+  "./js/categories-intervals.js",
   "./js/categories.js",
+  "./js/categories-quickmix.js",
   "./js/generators.js",
   "./js/notation-intervals.js",
   "./js/entry-editor.js",
@@ -171,7 +174,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=dd3e8507e31d",
+  "./index.html": "./index.html?h=15249ff22221",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -226,8 +229,11 @@ const PRECACHE_KEYS = {
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=108100cb93c6",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=9c3c7b6c514a",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=0e25443bfb89",
+  "./js/categories-progress.js": "./js/categories-progress.js?h=ce5b50e3034b",
   "./js/categories-notation.js": "./js/categories-notation.js?h=b98b2ef9344a",
-  "./js/categories.js": "./js/categories.js?h=d6680828ba7a",
+  "./js/categories-intervals.js": "./js/categories-intervals.js?h=82ed50a892e1",
+  "./js/categories.js": "./js/categories.js?h=8b97d1f4d1e3",
+  "./js/categories-quickmix.js": "./js/categories-quickmix.js?h=1ddbe2ad87dd",
   "./js/generators.js": "./js/generators.js?h=7bca02254ba4",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=9e47d05e0750",
   "./js/entry-editor.js": "./js/entry-editor.js?h=9012f6f36337",

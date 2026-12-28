@@ -51,7 +51,7 @@ const SUITES = {
   },
   "progress": {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
-    files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
+    files: ["js/categories.js", "js/categories-progress.js", "js/categories-intervals.js", "js/categories-quickmix.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
@@ -155,11 +155,11 @@ const SUITES = {
   },
   "explorer": {
     title: "Entdecker-Modus & Eltern-PIN",
-    files: ["js/explorer.js"]
+    files: ["js/explorer.js", "js/categories-quickmix.js"]
   },
   "practice-mix": {
     title: "Gemerkte Übungen & Übe-Mixe",
-    files: ["js/practice-mix.js"]
+    files: ["js/practice-mix.js", "js/categories-quickmix.js"]
   },
   "learning-paths": {
     title: "Lernpfade",
@@ -218,7 +218,7 @@ const SUITES = {
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
     files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/themes-mascot.js",
-      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js"]
+      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js", "js/categories-progress.js"]
   },
   "achievements": {
     title: "Meilensteine, Titel & Bonus-Themes",

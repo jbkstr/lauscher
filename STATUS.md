@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Monolithen aufteilen** (`code_refactoring_recommendations`): Fertig: `audio.js` (`audio-voices`, `audio-demos`, `audio-studio`). Offen: `js/categories.js`, `js/exam.js`, `js/profile.js`.
+- **Monolithen aufteilen** (`code_refactoring_recommendations`): Fertig: `audio.js`, `js/categories.js` (`categories-progress`, `categories-intervals`, `categories-quickmix`). Offen: `js/exam.js`, `js/profile.js`.
 
 ## Offen am Mac
 
