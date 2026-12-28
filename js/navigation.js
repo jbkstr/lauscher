@@ -1004,6 +1004,7 @@ const PILL_POPOVER_PAIRS = Object.freeze([
   ["inlineIntervalHelpPopover", "intervalHelpChipBtn"],
   ["inlineModesRootPopover", "targetBarBadge"],
   ["inlineModesPadPopover", "modesPadBtn"],
+  ["droneMixStrip", "droneMixBtn"],
   ["inlineSingVoicePopover", "singVoiceChipBtn"],
   ["inlineMidiPopover", "exerciseMidiChipBtn"],
   ["warmupVoicePopover", "warmupVoiceBtn"],

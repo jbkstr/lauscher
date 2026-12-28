@@ -17,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
 
 **Fixed**
+- Improved touch targets in compact exercise layouts and volume settings. Drone interval volume controls open in a dedicated popover; long transposition labels wrap as complete buttons, and rhythm-entry titles avoid automatic hyphenation.
 - Dutch: chord names now match the chords. Sixteen of the seventeen names were shifted by one, so a minor triad was labeled “Majeurdrieklank”.
 - Finnish, Portuguese and Greek: the minor buttons in the key atlas now play the minor cadence instead of the major one.
 - Finnish and Greek: the examples in “Hearing jazz voicings” now play the exact voicing described in the text.

@@ -1448,7 +1448,8 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
     "./samples/mascot-metal-hd-bundle.js",
     ...["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2",
-    "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2"
+    "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2",
+    "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
     assert.ok(typeof runtimeKeys[lazyRel] === "string" && runtimeKeys[lazyRel].includes("?h="), `${lazyRel} muss im hash-versionierten Runtime-Cache stehen`);
@@ -1892,8 +1893,8 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
   assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
   assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
   for (const lang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"]) {
-    // In Japan zählt man Rhythmen mit タン, タタ und タカタカ, das steht dort unter „count“
-    const expected = lang === "ja" ? "count" : "takadimi";
+    // In Japan (タン, タタ, タカタカ) und Korea (1 & 2 &) zählt man Rhythmen, das steht dort unter „count“
+    const expected = ["ja", "ko"].includes(lang) ? "count" : "takadimi";
     assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), expected, `Standard für ${lang} sollte ${expected} sein`);
     const modes = [...sb.getRhythmWheelAvailableModes(lang)].map(m => m.id);
     assert.deepEqual(modes, ["takadimi", "count", "kodaly"]);

@@ -3085,6 +3085,7 @@ button.account-row:focus-visible {
 /* Lernpfad-Zeilen: Titel neben Fortschritts-Badge – ganze Wörter umbrechen statt „Cifrad-o“;
    nur überlange Einzelwörter dürfen notfalls brechen */
 #viewCategory [data-launch-notation="notation-scales"] .node-title,
+#viewCategory [data-launch-notation="notation-rhythm-entry"] .node-title,
 #viewPaths .lp-path-row .node-title,
 #viewPathDetail .lp-step-row .node-title,
 #viewPathDetail .lp-step-row .node-sub {
@@ -5248,6 +5249,17 @@ button.account-row:focus-visible {
   grid-auto-columns: auto;
 }
 
+/* Lange Richtungsnamen sollen als ganze Segmente in die nächste Zeile wechseln. */
+#viewTranspose .transpose-dir-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+#viewTranspose .transpose-dir-group .k-filter-pill {
+  flex: 1 1 max-content;
+  white-space: normal;
+  min-width: 0;
+}
+
 /* Reiter nach Inhalt verteilen („Akkord finden“, uk „Знайти акорд“ sind länger als die beiden anderen) */
 :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs {
   grid-template-columns: repeat(3, auto);
@@ -5292,6 +5304,15 @@ button.account-row:focus-visible {
   min-height: 36px;
   font-size: 0.84rem;
   padding-inline: 0.36rem;
+}
+
+/* Transposition ist eine scrollbare Werkzeugseite. Ton- und Richtungstasten
+   können ihre volle Bedienhöhe auch bei langen Beschriftungen einnehmen. */
+@media (pointer: coarse) {
+  #viewTranspose .transpose-dir-group .k-filter-pill,
+  #viewTranspose .fb-root-btn {
+    min-height: 44px;
+  }
 }
 
 #viewTuner .tuner-view-btn,
