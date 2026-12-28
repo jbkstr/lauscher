@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miten sävellajin kuulee?",
     pt: "Como descobrir a tonalidade de ouvido?",
     ja: "耳で調を見つけるには？",
-    ko: "조성은 어떻게 알아들을까요?"
+    ko: "조성은 어떻게 알아들을까요?",
+    hu: "Hogyan halljuk ki a hangnemet?"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Hyräile kotisävel ja erota duuri mollista",
     pt: "Murmure a nota de casa e distinga maior e menor",
     ja: "「家」の音をハミングして、長調と短調を聴き分ける",
-    ko: "으뜸음을 흥얼거리고 장조와 단조 구별하기"
+    ko: "으뜸음을 흥얼거리고 장조와 단조 구별하기",
+    hu: "Az alaphang eldúdolása, a dúr és a moll megkülönböztetése"
   }),
   tag: text({
     "de": "Tonart hören",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Sävellajin kuuleminen",
     pt: "Ouvir a tonalidade",
     ja: "調を見つける",
-    ko: "조성 듣기"
+    ko: "조성 듣기",
+    hu: "Hangnem hallás után"
   }),
   render: articleBody(html({
     de: `
@@ -1151,6 +1154,60 @@ registerArticle({
         <p>후렴 한 줄이 끝나기 직전에 멈추세요. 그 줄을 끝내고 싶은 음을 흥얼거리세요. 피아노에서 건반을 하나씩 눌러 그 음을 찾으세요. 절대음감은 필요 없어요. 그 으뜸음 위에 장3화음과 단3화음을 쳐 보고, 후렴이 편안해지는 곳과 견주어 보세요.</p>
         <p>다른 곳에서도 되풀이해 보세요. 멜로디는 3음이나 5음에서 끝나기도 해요. 게다가 모든 음을 다 모아도 조성을 알 수 없을 때가 있어요. 다장조와 자연단음계의 가단조는 똑같은 일곱 음을 써요. 중요한 것은 자꾸 C(도)로 돌아가고 싶은지, A(라)로 돌아가고 싶은지예요.</p>
         <p>둘 다 그럴듯한가요? 어떤 코드 루프는 일부러 열어 둬요. 그리고 벌스와 후렴에서 다른 으뜸음이 자리 잡는다면 조가 바뀐 것일 수 있어요.</p>
+      </div>`,
+    hu: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Te hogyan fejeznéd be a dallamot?</h2>
+        <p class="article-lead">A fuvola és a zongora kevéssel a befejezés előtt elhallgat. Dúdold bele a csendbe azt a hangot, amelyen szerinted véget érhetne a darab. Hogy mi a neve, rögtön kiderítheted.</p>
+
+        <div class="article-highlight-box">
+          <h3>A te hangod összehasonlításban</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Dallam befejezés nélkül</button>
+          </div>
+          <p>Dúdolj tovább, és játszd hozzá egyenként a hangokat. Melyik találja el a tiédet? Ha egy oktávval magasabban vagy mélyebben énekelsz, az is jó.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Melyik hang hoz nyugalmat?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>A fuvola az E-n áll meg. Tovább dúdoltad az E-t? Próbálj most egy egészhanggal mélyebben, a <strong>D</strong>-n megérkezni. Figyeld meg, hogyan oldódik közben a zongora feszültsége. Itt a D a hangnem <strong>alaphangja</strong>.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ellenőrzés befejezéssel</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Dúr vagy moll?</h3>
+        <p>Dúdold mindkét befejezésnél ugyanazt az alaphangot. A fuvola mindkétszer a D-re érkezik. Az utolsó akkordnál figyelj a zongora legmagasabb hangjára.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ D-dúr</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-moll</button>
+        </div>
+        <p>Már az elején hallasz egy Fiszt. A <strong>D-dúr</strong> befejezés ezt veszi elő újra. A második befejezésnél csak ez a Fisz csúszik egy félhanggal lejjebb, az F-re. Így lesz a D fölötti nagy tercből kis terc. Ezzel megváltoztathatod a záróakkord színét, miközben a dúdolt hangod ugyanaz marad.</p>
+
+        <div class="article-highlight-box">
+          <h3>Még egyszer, segítség nélkül</h3>
+          <p>A fuvola az E-n kezd. Hová szeretnél a végén megérkezni? Dúdold el a záróhangodat, és keresd meg egy hangszeren. Figyelj még egyszer az első zongoraakkordra. Dúrnak vagy mollnak hangzik?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Második dallam</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>A hangnem felfedése</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Az utolsó fuvolahangtól, a Gisztől egy félhanggal feljebb jutunk az <strong>A</strong>-ra. A zongora visszatér az első akkordhoz. Az A, a C és az E együtt <strong>a-moll</strong>. Az A-dúrhoz a C-t Ciszre kellene emelned.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Dúdold vele az A-t</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Próbáld ki egy dallal</h3>
+        <p>Állj meg kevéssel egy refrénsor vége előtt. Dúdold azt a hangot, amelyen befejeznéd a sort. Keresd meg billentyűről billentyűre egy zongorán. Ehhez nem kell abszolút hallás. Játssz erre az alaphangra egy dúr és egy moll hármashangzatot, és hasonlítsd össze mindkettőt azzal a hellyel, ahol a refrén megnyugszik.</p>
+        <p>Ismételd meg ezt egy másik helyen is. Egy dallam a tercen vagy a kvinten is végződhet. És néha még az összes hang együtt sem árulja el a hangnemet. A C-dúr és a természetes a-moll ugyanazon a hét hangon osztozik. Az a döntő, hogy újra meg újra a C-hez vagy az A-hoz vágysz-e vissza.</p>
+        <p>Mindkettő lehetséges marad? Néhány akkordkör ezt nyitva hagyja. Ha pedig a versszakban más alaphang szilárdul meg, mint a refrénben, akkor lehet, hogy hangnemet váltott a dal.</p>
       </div>`
   }))
 });

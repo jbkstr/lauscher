@@ -1746,5 +1746,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  hu: function renderModesReferenceHTML_HU(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_HU
+    : MODES_ENCYCLOPEDIA_HU.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Alapelv</span>
+        <span class="k-ratio-chip">Relatív és párhuzamos</span>
+      </div>
+      <h4>Mik pontosan a móduszok (modális hangsorok)?</h4>
+      <p>
+        <strong>Módusz</strong> akkor születik, ha ugyanazt a hangkészletet használjuk, de egy másik hangot teszünk meg nyugvó <strong>alaphangnak (tonális központnak)</strong>. A zongora fehér billentyűin (a C-dúr hangkészletén) így a kezdőhangtól függően az egész- és félhanglépések egészen más sora adódik: <code>D-től</code> <em>dór</em>, <code>E-től</code> <em>fríg</em>, <code>F-től</code> <em>líd</em>, <code>G-től</code> <em>mixolíd</em>, <code>A-tól</code> <em>eol</em>, <code>H-tól</code> <em>lokriszi</em>. Szolmizálva: a dór <em>ré-</em>, a fríg <em>mi-</em>, a líd <em>fá-</em>, a mixolíd <em>szó-</em> végű hangsor – így ismered a magyar népdalokból is.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relatív (azonos billentyűk)</h5>
+          <p>Elmélethez és fogásképekhez jó: „a D-dór pontosan ugyanazokat a hangokat használja, mint a C-dúr.” A fülnek viszont csalóka, mert gyakran még a C cseng tovább benne.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Azonos alaphangról</h5>
+          <p><strong>A hallás kulcsa:</strong> játszd el mind a 7 móduszt <code>C-ről</code>! Ekkor egyetlen karakterhang azonnal megmutatja a hangulatváltást (pl. <code>C → fisz</code> = líd, <code>C → b</code> = mixolíd).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">A hangzásspektrum</span>
+        <span class="k-ratio-chip">Világos → sötét</span>
+      </div>
+      <h4>Világossági sorrend (a kvintkörön)</h4>
+      <p>
+        Ha a 7 móduszt nem fokok (1–7), hanem <strong>világosságuk</strong> szerint rendezed, móduszról móduszra pontosan <strong>egyetlen hang lép egy félhanggal lejjebb</strong> – pontosan a kvintkör mentén:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Líd (♯4)</span>
+        <span class="mode-spec-chip">2. Ión</span>
+        <span class="mode-spec-chip">3. Mixolíd (♭7)</span>
+        <span class="mode-spec-chip">4. Dór (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eol (+♭6)</span>
+        <span class="mode-spec-chip">6. Fríg (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokriszi (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Móduszok szűrése">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Mind (${MODES_ENCYCLOPEDIA_HU.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Dúr jellegű (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Moll jellegű (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollváltozatok (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (példa ${m.rootLabel} alaphangról)</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Karakterhang:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Lépések:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skála (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordinga: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Zeneszerzői gyakorlat</span>
+        <span class="k-ratio-chip">Így marad szilárd a módusz</span>
+      </div>
+      <h4>Hogyan írj modálisan anélkül, hogy átbillennél a szokásos dúrba</h4>
+      <ul class="k-physics-list">
+        <li><strong>Kerüld a tritónuszcsapdát:</strong> a klasszikus C-dúrban az <code>F</code> és a <code>H</code> együtt a G7 akkord tritónuszát adja, amely keményen C felé húz. Dórban (D) vagy mixolídban (G) kerüld a törzsdúr hosszú V7→I fordulatait, különben a móduszod elveszíti a saját otthonát.</li>
+        <li><strong>Használj modális akkordingát:</strong> összetett, négyakkordos funkciós láncok helyett a modális darabok többnyire az alapakkord és pontosan az a szomszédos akkord között ingáznak, amely a <strong>karakterhangot</strong> hordozza (pl. a <code>Cm – F</code> C-dórban a világos <code>A</code> hangot tartalmazza).</li>
+        <li><strong>Orgonapont (bordun):</strong> egy kitartott alaphang + kvint a basszusban azonnal lehorgonyozza a móduszt – a fül minden skálafokot önkéntelenül ehhez a központhoz mért feszültségként hall.</li>
+      </ul>
+    </article>
+  `;
 }
 });

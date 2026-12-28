@@ -781,7 +781,7 @@ class AppState {
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
         fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura", cs: "Klaviatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", pt: "Teclado", ja: "ピアノガイド", ko: "건반"
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", pt: "Teclado", ja: "ピアノガイド", ko: "건반", hu: "Billentyűzet"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
@@ -800,7 +800,8 @@ class AppState {
         fi: "Pianosoinnut, käännökset, asteikot ja sointujen tunnistus",
         pt: "Acordes de piano, inversões, escalas e identificador de acordes",
         ja: "ピアノコード、転回形、音階、コードの逆引き",
-        ko: "피아노 코드, 자리바꿈, 음계, 코드 찾기"
+        ko: "피아노 코드, 자리바꿈, 음계, 코드 찾기",
+        hu: "Zongoraakkordok, fordítások, skálák és akkordkereső"
       });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
@@ -813,7 +814,7 @@ class AppState {
         fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", da: "Bordun & referencetone", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton",
         cs: "Bordun a ladicí tón", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", pt: "Bordão e nota de referência", ja: "ドローンと基準音", ko: "지속음과 기준음"
+        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", pt: "Bordão e nota de referência", ja: "ドローンと基準音", ko: "지속음과 기준음", hu: "Bordun és hangolóhang"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
@@ -832,14 +833,15 @@ class AppState {
         fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi",
         pt: "Tônica contínua, quinta justa e Lá (A4) de referência para praticar",
         ja: "主音のドローン、純正5度、A4の基準音で練習をサポート",
-        ko: "연습할 때 쓰는 으뜸음 지속음, 순정5도, 기준음"
+        ko: "연습할 때 쓰는 으뜸음 지속음, 순정5도, 기준음",
+        hu: "Folyamatos alaphang, tiszta kvint és kamarahang a gyakorláshoz"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
         fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", da: "Transponerende instrumenter", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące",
         cs: "Transponující nástroje", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器", ko: "이조 악기"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器", ko: "이조 악기", hu: "Transzponáló hangszerek"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
@@ -858,7 +860,8 @@ class AppState {
         fi: "Soiva ja kirjoitettu sävellaji B-, Es-, F-, A- ja G-vireisille soittimille",
         pt: "Tonalidade real e escrita para instrumentos em Si♭, Mi♭, Fá, Lá e Sol",
         ja: "B♭、E♭、F、A、G管の実音の調と記譜の調",
-        ko: "B♭, E♭, F, A, G조 악기의 실음 조성과 기보 조성"
+        ko: "B♭, E♭, F, A, G조 악기의 실음 조성과 기보 조성",
+        hu: "Hangzó és írott hangnem B-, Esz-, F-, A- és G-hangszerekhez"
       });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");
@@ -1652,8 +1655,8 @@ const SOLFEGE_DEGREE_NUMBERS = {
   "Ti": "7", "Te": "♭7"
 };
 /**
- * Japanisch und Koreanisch singen mit beweglichem Do in eigener Schrift. In Moll liegt der Grundton
- * wie in den dortigen Lehrplänen auf La (ラ, 라), intern bleiben Do, Re, Me … die Schlüssel.
+ * Japanisch, Koreanisch und Ungarisch singen mit beweglichem Do in eigener Schreibung. In Moll liegt der Grundton
+ * wie in den dortigen Lehrplänen auf La (ラ, 라, Lá nach Kodály), intern bleiben Do, Re, Me … die Schlüssel.
  */
 const SOLFEGE_NAMES_BY_LANG = {
   ja: {
@@ -1663,6 +1666,10 @@ const SOLFEGE_NAMES_BY_LANG = {
   ko: {
     major: { Do: "도", Re: "레", Mi: "미", Fa: "파", Sol: "솔", La: "라", Ti: "시" },
     minor: { Do: "라", Re: "시", Me: "도", Mi: "도♯", Fa: "레", Sol: "미", Le: "파", La: "파♯", Te: "솔", Ti: "솔♯" }
+  },
+  hu: {
+    major: { Do: "Dó", Re: "Ré", Mi: "Mi", Fa: "Fá", Sol: "Szó", La: "Lá", Ti: "Ti" },
+    minor: { Do: "Lá", Re: "Ti", Me: "Dó", Mi: "Di", Fa: "Ré", Sol: "Mi", Le: "Fá", La: "Fi", Te: "Szó", Ti: "Szi" }
   }
 };
 const SOLFEGE_RANGE_DASH_BY_LANG = { ja: "〜", ko: "\u2060~\u2060" };
@@ -1857,7 +1864,7 @@ function getHarmonicMinorSolfegeRow() {
   return ["Do", "Re", "Me", "Fa", "Sol", "Le", "Ti"].map(s => getSolfegeSyllableName(s, "minor")).join(" · ");
 }
 
-/** Japanisch und Koreanisch: Bereichsangaben in übersetzten Texten („ド〜ファ“, „도~파“) für Moll auf La als Grundton umstellen. */
+/** Japanisch, Koreanisch und Ungarisch: Bereichsangaben in übersetzten Texten („ド〜ファ“, „도~파“) für Moll auf La als Grundton umstellen. */
 function adaptSolfegeRangeText(text, tonality) {
   if (tonality !== "minor" || !SOLFEGE_NAMES_BY_LANG[getAppLanguage()]) return text;
   return ["do-fa", "sol-do", "full"].reduce(

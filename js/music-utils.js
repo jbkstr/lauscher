@@ -62,7 +62,9 @@ function noteToMidi(noteStr) {
 
 /** Schwedisch und Norwegisch nutzen H und B wie im Deutschen, schreiben die Endungen aber mit Doppel-s: Ciss, Ess, Ass, Hessess. */
 function localizeGermanNoteName(name) {
-  return typeof getAppLanguage === "function" && ["sv", "no"].includes(getAppLanguage()) ? name.replace(/s/g, "ss") : name;
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  if (lang === "hu") return name.replace(/s/g, "sz"); // Cisz, Esz, Asz, Ceszesz
+  return ["sv", "no"].includes(lang) ? name.replace(/s/g, "ss") : name;
 }
 
 function midiToGermanNote(midi, preferFlat = false) {

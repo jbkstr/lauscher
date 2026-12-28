@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     fi: "Näin ”Etsi otteet” toimii",
     pt: "Como funciona “Marcar as casas”",
     ja: "「フレットを探す」の仕組み",
-    ko: "‘운지 놓기’는 이렇게 해요"
+    ko: "‘운지 놓기’는 이렇게 해요",
+    hu: "Így működik a „Fogások elhelyezése”"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla.",
     pt: "Aqui é você quem marca: leia uma nota ou um acorde e toque na corda e na casa certas no braço.",
     ja: "ここでは、自分で場所を決めます。音やコードを読んで、指板の弦とフレットをタップしましょう。",
-    ko: "여기서는 직접 놓아요. 음이나 코드를 읽고 지판에서 줄과 프렛을 눌러요."
+    ko: "여기서는 직접 놓아요. 음이나 코드를 읽고 지판에서 줄과 프렛을 눌러요.",
+    hu: "Itt te rakod le az ujjakat: elolvasol egy hangot vagy akkordot, és a fogólapon a húrra és a bundra koppintasz."
   }),
   sections: html({
     de: `
@@ -708,6 +711,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>키보드로</h4>
         <p>화살표 키로 지판 위를 움직이고, Enter나 스페이스 바로 칸을 누르고, Del로 줄을 비워요. 키보드 단축키가 켜져 있으면 숫자를 눌러 지금 줄의 프렛을 바로 놓을 수 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Olvasd el:</strong> a feladatmező megnevez egy hangot vagy akkordot. A fogólap úgy fekszik, mint a tabban, a magas húr felül van.</li>
+        <li><strong>2. Helyezd el:</strong> koppints a húrra és a bundra. Minden hang megszólal. Akkordoknál a második koppintás <strong>X</strong>-et csinál a hangból: ezt a húrt nem játszod. A harmadik koppintás újra kiüríti a mezőt. Ha ugyanazon a húron másik bundra koppintasz, az ujj oda kerül.</li>
+        <li><strong>3. Értékelés:</strong> az egyes hangok azonnal számítanak. Akkordoknál akkor koppints az <strong>Ellenőrzés</strong> gombra, amikor kész a fogásod.</li>
+        <li><strong>4. Hiba:</strong> csak azt jelöljük meg, ami nem illik. A <strong>Keresett</strong> gombbal meghallgatod, hogyan kell szólnia az akkordnak. A <strong>Tovább</strong> gombbal felfeded a megoldást.</li>
+      </ul>
+
+      <h3>Az öt szint</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint, egy hang:</strong> törzshangok a 4. bundig. Egy helyes hely elég, a gyűrűk utána megmutatják a többit.</li>
+        <li><strong>2. szint, minden hely:</strong> mind a tizenkét hang, részletekben a 12. bundig. Itt minden helyet megkeresel, ahol a hang megtalálható.</li>
+        <li><strong>3. szint, nyitott fogások:</strong> nyolc akkord üres húrokkal.</li>
+        <li><strong>4. szint, szeptimakkordok:</strong> nyolc nyitott fogás szeptimmel.</li>
+        <li><strong>5. szint, barré és power chordok:</strong> eltolható formák a 9. bundig, üres húrok nélkül.</li>
+      </ul>
+      <p>Az 1. és a 2. szint basszusgitárra is elérhető, az akkordszintek csak gitárra.</p>
+
+      <h3>Mikor számít helyesnek egy fogás</h3>
+      <ul class="article-steps-list">
+        <li><strong>Csak akkordhangok:</strong> egyetlen hang sem tartozik máshová, és egy sem hiányzik. Szeptimakkordoknál a kvint hiányozhat, mint a szokásos C7-ben.</li>
+        <li><strong>Alaphang alul:</strong> a legmélyebb hang az alaphang.</li>
+        <li><strong>Eljátszható:</strong> négy ujj elegendő hozzá. Nem kell a legismertebb fogásnak lennie, és gyakran három húr is elég.</li>
+        <li><strong>Néma húrok:</strong> az X-szel jelölt és az érintetlen húr egyformán számít, egyik sem szól. Az X segít a gondolkodásban, de nem kötelező. A megszólaló üres húron 0 áll.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Billentyűzettel</h4>
+        <p>A nyílbillentyűkkel mozogsz a fogólapon, az Enter vagy a szóköz a mezőre koppint, a Delete kiüríti a húrt. Ha be vannak kapcsolva a gyorsbillentyűk, egy számjegy közvetlenül beállítja a bundot az aktuális húron.</p>
       </div>
     `
   })

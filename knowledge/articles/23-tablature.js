@@ -26,7 +26,8 @@ registerArticle({
     fi: "Onko tämä tabulatuuri oikein?",
     pt: "Esta tablatura está certa?",
     ja: "このタブ譜、合っている？",
-    ko: "이 타브, 맞을까요?"
+    ko: "이 타브, 맞을까요?",
+    hu: "Jó ez a tab?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -48,7 +49,8 @@ registerArticle({
     fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta",
     pt: "Cinco passos para conferir de ouvido se os números estão certos",
     ja: "数字が正しいかを耳で確かめる、5つのステップ",
-    ko: "숫자가 맞는지 다섯 단계로 귀로 확인하기"
+    ko: "숫자가 맞는지 다섯 단계로 귀로 확인하기",
+    hu: "Öt lépésben ellenőrizd füllel, helyesek-e a számok"
   }),
   tag: text({
     "de": "Praxis",
@@ -70,7 +72,8 @@ registerArticle({
     fi: "Käytäntö",
     pt: "Prática",
     ja: "実践",
-    ko: "실전"
+    ko: "실전",
+    hu: "Gyakorlat"
   }),
   render: articleBody(html({
     de: `
@@ -1490,6 +1493,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">지식: 타브 악보 →</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Gyakorlat</span>
+        <h2>Jó ez a tab?</h2>
+        <p class="article-lead">Az internetes tabokat gyakran rajongók írják le hallás után. Némelyik nagyon pontos, másokban hibás számok állnak. Öt lépésben kiderítheted, megbízhatsz-e egy tabban.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>A példánk</h4>
+          <p>Így áll a riff a tabban. Eljátszva egy helyen másként szól. Megtalálod, mielőtt továbbolvasnál?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Ahogy a tabban áll</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Eljátszva</span></button>
+          </div>
+        </div>
+
+        <h3>1. Tisztázd a hangolást és a kápót</h3>
+        <p>Nézd meg először a tab elejét. Ott szerepel többnyire a hangolás és a kápó bundja. Ha nálad <strong>minden egyformán</strong> túl magas vagy túl mély, a számok valószínűleg helyesek, és csak a kápó vagy a hangolás hiányzik.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Ugyanazok a fogások, kápóval és kápó nélkül</h4>
+          <p>A 2. bundra tett kápóval az egész riff egy egészhanggal magasabban szól.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Kápó nélkül</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Kápó a 2. bundon</span></button>
+          </div>
+        </div>
+
+        <h3>2. Hasonlítsd össze a kezdőhangot</h3>
+        <p>Játszd el csak az első hangot, és énekeld utána. Aztán hallgasd meg a felvétel elejét. Ugyanaz a hang? Csak akkor érdemes továbbmenni, ha a kezdés stimmel.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Kezdőhang</span></button>
+        </div>
+
+        <h3>3. Kövesd füllel a dallam irányát</h3>
+        <p>Dúdold a dallamot, és húzd végig az ujjad a tabon. Ha az ujjad magasabb húrra vagy magasabb bundra lép, a dallam többnyire felfelé megy. Vigyázz a húrváltásnál: az A-húr 5. bundja ugyanúgy szól, mint az üres D-húr.</p>
+
+        <h3>4. Kopogd el a ritmust</h3>
+        <p>Sok internetes tabból hiányzik a ritmus. Kopogd együtt a felvétellel, és mondd hozzá a számokat. Így észreveszed, melyik hangok rövidek.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Ugyanazok a számok, más ritmus</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">A mi riffünk</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Más ritmussal</span></button>
+          </div>
+        </div>
+
+        <h3>5. Vizsgáld meg külön a gyanús helyeket</h3>
+        <p>Ha valami hamisan szól, játszd el csak azt a hangot és az előtte állót. Aztán próbáld ki egy bunddal feljebb és eggyel lejjebb. Gyakran csak egy bundról vagy a szomszédos húrról van szó.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>Megoldás</h4>
+          <p>A harmadik hang volt hibás: a tabban az A-húr 2. bundja állt, valójában a 3. bund szól.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Ahogy a tabban áll</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Eljátszva</span></button>
+          </div>
+        </div>
+
+        <h3>A te fogásod is lehet más</h3>
+        <p>Ugyanaz a hang gyakran több helyen is megtalálható. Ha valaki a videóban máshol fogja le, mint a tabban, attól még mindkettő helyes lehet. Az a döntő, amit hallasz.</p>
+
+        <div class="article-highlight-box">
+          <h4>A tab régebbi, mint gondolnád</h4>
+          <p>A lantjátékosok már több mint 500 éve tabulatúrát írtak. 1507-ben jelentek meg Velencében az első nyomtatott lantkönyvek, Francesco Spinacino művei. Itáliában akkoriban többnyire <strong>alul</strong> volt a legmagasabb húr. Franciaországban számok helyett <strong>betűket</strong> használtak: az a az üres húrt, a b az 1. bundot jelölte. A spanyol Luis de Milán 1536-ban számokat írt, és felülre tette a legmagasabb húrt, ahogyan ma szokás.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Tudástár: tabulatúra →</button>
         </div>
       </div>
     `

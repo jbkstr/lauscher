@@ -2482,5 +2482,134 @@ registerRenderers("rhythm", {
       </div>
     </article>
   `;
+},
+  hu: function renderRhythmReferenceHTML_HU() {
+  return `
+    <!-- 1. Puls & Taktarten -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Lüktetés és ütemfajták</span>
+        <span class="k-ratio-chip">Metrum</span>
+      </div>
+      <h4>Mi tartja össze belülről a zenét</h4>
+      <p>
+        Szinte minden zenének van egyenletes szívverése, a <strong>lüktetés (beat)</strong>. Hogy milyen gyorsan ver, azt a <strong>BPM-ben megadott tempó</strong> (<em>beats per minute</em>, ütés percenként) mondja meg. Az <strong>ütemfajta</strong> visszatérő csoportokba foglalja ezeket az ütéseket – többnyire a hangsúlyos <strong>egyről</strong> ismered fel.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4-es ütem (az alapeset)</strong>
+          <span>Ütemenként négy negyed (<strong>1</strong>–2–3–4). Szinte minden pop-, rock-, hiphop- és funkszám otthona.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4-es ütem (keringő)</strong>
+          <span>Ütemenként három negyed (<strong>1</strong>–2–3). Lendületes, körbeforgó (<em>Kék Duna keringő</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8-os ütem (ringó)</strong>
+          <span>Hat nyolcad két gyors hármas csoportban (<strong>1</strong>-2-3-<strong>4</strong>-5-6): ideális epikus balladákhoz (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4-es ütem (páratlan metrum)</strong>
+          <span>3 + 2 (vagy 2 + 3) összetétele, a <em>Take Five</em> című jazzklasszikusból vagy a <em>Mission: Impossible</em> témájából ismerős. A váltakozó és páratlan ütemek a magyar népzenében és Bartóknál is otthonosak.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4-es ütem</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4-es keringő</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8-os ringó ütem</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4-es ütem (3+2)</button>
+      </div>
+    </article>
+
+    <!-- 2. Notenwerte & Unterteilungen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Hangértékek és felosztások</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Hogyan osztható fel egyetlen szívdobbanás</h4>
+      <p>
+        Miközben a mély nagydob pontosan ugyanazt az alaplüktetést tartja, a közte lévő idő egyre finomabban osztható (<strong>felosztás, subdivision</strong>). A <strong>pontozás</strong> (pont a hangjegy után) pontosan a felével hosszabbítja meg a hang értékét – így születnek a jellegzetes „hosszú–rövid” (<em>tim-ri</em>) motívumok.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Egész- és félkották:</strong> zengő felületek, 4, illetve 2 ütésig tartanak (<em>tá-á</em> = félkotta).</li>
+        <li><strong>Negyedek:</strong> ütésenként pontosan 1 hang (<em>1 – 2 – 3 – 4</em>, <em>tá</em>).</li>
+        <li><strong>Nyolcadok:</strong> ütésenként 2 egyenletes hang (<em>1 és – 2 és</em>, <em>ti-ti</em>).</li>
+        <li><strong>Triolák:</strong> 3 egyenletes hang ugyanannyi idő alatt (<em>tri-o-la</em>).</li>
+        <li><strong>Tizenhatodok:</strong> ütésenként 4 gyors hang (<em>tiri-tiri</em>) – a funk és a rap-lábcinek motorja.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Negyedek (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Nyolcadok (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Triolák (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tizenhatodok (4×)</button>
+      </div>
+    </article>
+
+    <!-- 3. Das Rhythmus-Rad (interaktiv) -->
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. A ritmuskerék</span>
+        <span class="k-ratio-chip">9 figura · 1 ütés</span>
+      </div>
+      <h4>Minden felosztás ugyanazon a lüktetésen</h4>
+      <p>
+        Középen az állandó negyedlüktetés fut. Koppints kívül egy figurára, hogy zökkenőmentesen ugyanarra a lüktetésre halld – vagy indítsd el az <strong>automatikus körutat</strong> az óramutató járása szerint.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <!-- 4. Backbeat, Synkope & Swing -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove és időzítés</span>
+        <span class="k-ratio-chip">Onbeat és offbeat</span>
+      </div>
+      <h4>Miért groove-olhat ugyanaz a 4/4 egészen másként</h4>
+      <p>
+        Hogy egy darab mereven menetel-e, vagy azonnal bólogatásra csábít, az a hangsúlyok helyétől függ:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Induló és backbeat (2 és 4)</h5>
+          <p>Ha a pergő az <strong>1-et és a 3-at</strong> hangsúlyozza, súlyos induló születik. Amint a pergő a <strong>2-re és a 4-re</strong> vándorol (<em>backbeat</em>), modern pop, rock és soul lesz belőle!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Induló (1 és 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 és 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Szinkópa és swing / shuffle</h5>
+          <p>A <strong>szinkópa</strong> (<em>ti-tá-ti</em>) a hangsúlytalan „és”-re (offbeat) tolja a hangsúlyt. <strong>Swingnél</strong> a nyolcadokat egyenlőtlenül, rugalmasan játsszuk (1:1 helyett kb. 2:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Szinkópált groove</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingérzet</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Polyrhythmik & Song-Anker -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Poliritmus és dalok mint támpontok</span>
+        <span class="k-ratio-chip">3 a 2 ellen</span>
+      </div>
+      <h4>Két idősík egyszerre + ismert dalpéldák</h4>
+      <p>
+        A <strong>poliritmusnál</strong> két ellentétes lüktetésrács rakódik egyszerre egymásra – leggyakrabban <strong>3 a 2 ellen</strong> (a fatömb 3-ig számol, miközben a nagydob ugyanannyi idő alatt 2 egyenletes ütést tesz). Emlékszel a hang fizikájára? Pontosan ugyanez a <code>3:2</code> arány hangközként tiszta kvintként szól!
+      </p>
+      <div class="k-meta-box">
+        <strong>Jegyezd meg az ütemfajtákat ismert dalokkal:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4:</strong> „We Will Rock You” (Queen) • „Billie Jean” (Michael Jackson)</li>
+          <li><strong>3/4:</strong> „Piano Man” (Billy Joel) • klasszikus bécsi keringő</li>
+          <li><strong>6/8:</strong> „Nothing Else Matters” (Metallica) • „We Are the Champions” (Queen)</li>
+          <li><strong>5/4:</strong> „Take Five” (Dave Brubeck) • „Mission: Impossible”</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ „3 a 2 ellen” poliritmus meghallgatása</button>
+      </div>
+    </article>
+  `;
 }
 });

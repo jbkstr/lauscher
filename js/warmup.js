@@ -452,6 +452,7 @@ const WARMUP_STEP_CATALOG = {
     vowelsEl: ["Ουουου…", "Οοοο…", "Αααα…", "Εεεε…", "Ιιιι…"],
     vowelsJa: ["ウー…", "オー…", "アー…", "エー…", "イー…"],
     vowelsKo: ["우…", "오…", "아…", "에…", "이…"],
+    vowelsHu: ["Uuuu…", "Oooo…", "Áááá…", "Eeee…", "Iiii…"],
     vowelsNo: ["Oooo…", "Åååå…", "Aaaa…", "Eeee…", "Iiii…"],
     keyOffsets: [0, 2, 4, 5],
     cueChordBeats: 1.35,
@@ -1722,6 +1723,8 @@ function runCurrentWarmupRound() {
                       ? (step.vowelsNl || step.vowelsDe)
                     : lang === "el"
                       ? (step.vowelsEl || step.vowelsDe)
+                    : lang === "hu"
+                      ? (step.vowelsHu || step.vowelsDe)
                       : (lang === "en" ? step.vowelsEn : step.vowelsDe);
     const stepMs = (step.vowelStepBeats || 1.9) * beatMs;
     const tonicNote = midiToNote(tonicMidi);

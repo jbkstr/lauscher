@@ -25,7 +25,8 @@ registerArticle({
     fi: "Neljän soinnun ilmiö",
     pt: "O fenômeno dos 4 acordes",
     ja: "4つのコードの不思議",
-    ko: "네 코드 현상"
+    ko: "네 코드 현상",
+    hu: "A négyakkordos jelenség"
   }),
   subtitle: text({
     "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miksi sadat hitit rakentuvat täsmälleen samoista neljästä soinnusta",
     pt: "Por que centenas de sucessos se apoiam exatamente nos mesmos quatro acordes",
     ja: "何百ものヒット曲が、まったく同じ4つのコードでできているわけ",
-    ko: "수많은 세계적 히트곡이 같은 네 코드로 충분한 까닭"
+    ko: "수많은 세계적 히트곡이 같은 네 코드로 충분한 까닭",
+    hu: "Miért elég több száz világslágerhez ugyanaz a négy fok"
   }),
   tag: text({
     "de": "Kadenzen & Pop",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kadenssit ja pop",
     pt: "Cadências e pop",
     ja: "カデンツとポップス",
-    ko: "코드 진행과 팝"
+    ko: "코드 진행과 팝",
+    hu: "Kadenciák és pop"
   }),
   render: articleBody(html({
     de: `
@@ -839,6 +842,45 @@ registerArticle({
             많은 프로듀서가 똑같은 네 코드를 쓰면서 루프를 세 번째 코드, 곧 마이너 코드인 vi에서 시작해요(<strong>vi – IV – I – V</strong>). 그러면 같은 루프가 바로 더 극적이고 진지하게 들려요. 린킨 파크의 <em>Numb</em>나 이글아이 체리의 <em>Save Tonight</em>이 그래요:
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ 마이너로 시작하는 버전 (vi – IV – I – V) 비교하기</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kadenciák a popzenében</span>
+        <h2>Miért elég 4 akkord 1000 világslágerhez?</h2>
+        <p class="article-lead">
+          A Beatlestől (<em>Let It Be</em>) a Totón (<em>Africa</em>) és Adele-en át (<em>Someone Like You</em>) egészen a Green Dayig és Taylor Swiftig: újra meg újra pontosan ugyanazzal a képlettel találkozunk: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hallgasd meg a képletet (C-dúrban: C – G – Am – F):</h4>
+          <p>Figyeld meg, hogyan változik a hangulat ütemről ütemre:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Popkadencia (I – V – vi – IV) lejátszása</button>
+        </div>
+
+        <h3>A 4 ütem lélektana</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1. ütem – tonika (I):</strong> minden stabilan, világosan és ismerősen kezdődik. Azonnal tudjuk, hol vagyunk otthon.
+          </li>
+          <li>
+            <strong>2. ütem – domináns (V):</strong> kitágul a tér, és megjelenik az első előrelendület.
+          </li>
+          <li>
+            <strong>3. ütem – a párhuzamos moll (vi):</strong> itt történik a varázslat! A zene nem tér vissza a tonikára, hanem <em>álzárlatba</em> kanyarodik. Hirtelen meleg, enyhén borongós érzés vegyül a dalba.
+          </li>
+          <li>
+            <strong>4. ütem – szubdomináns (IV):</strong> a negyedik ütem még nem válaszolja meg végleg a kérdést, hanem úgy hat, mint egy nyitott belégzés – tökéletes ahhoz, hogy zökkenőmentesen visszaugorjunk az 1. ütemre!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>A kezdőpont trükkje</h4>
+          <p>
+            Sok producer pontosan ugyanezt a négy akkordot használja, de a kört egyszerűen a 3. akkordon indítja (tehát a párhuzamos mollon: <strong>vi – IV – I – V</strong>). Ugyanaz a loop azonnal drámaibb és komolyabb lesz (mint a Linkin Park <em>Numb</em> vagy Eagle-Eye Cherry <em>Save Tonight</em> című dalában):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Mollváltozat (vi – IV – I – V) összehasonlítása</button>
         </div>
       </div>
     `

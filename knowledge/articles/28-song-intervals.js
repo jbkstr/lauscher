@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi en tunnista intervalleja lauluista?",
     pt: "Por que não reconheço intervalos nas músicas?",
     ja: "曲の中だと、なぜ音程がわからない？",
-    ko: "왜 노래 속에서는 음정을 못 알아볼까요?"
+    ko: "왜 노래 속에서는 음정을 못 알아볼까요?",
+    hu: "Miért nem ismerem fel a hangközöket a dalokban?"
   }),
   subtitle: text({
     "de": "Finde eine große Terz in einer Melodie und sing den fehlenden Ton.",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Etsi suuri terssi melodiasta ja laula puuttuva sävel.",
     pt: "Encontre a terça maior em uma melodia e cante a nota que falta.",
     ja: "メロディの中の長3度を見つけて、足りない音を歌う",
-    ko: "멜로디에서 장3도를 찾고 빠진 음을 불러 보세요."
+    ko: "멜로디에서 장3도를 찾고 빠진 음을 불러 보세요.",
+    hu: "Találj meg egy nagy tercet egy dallamban, és énekeld el a hiányzó hangot."
   }),
   tag: text({
     "de": "Intervalle im Song",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Intervallit lauluissa",
     pt: "Intervalos em músicas",
     ja: "曲の中の音程",
-    ko: "노래 속 음정"
+    ko: "노래 속 음정",
+    hu: "Hangközök a dalokban"
   }),
   render: articleBody(html({
     de: `
@@ -1270,6 +1273,66 @@ registerArticle({
 
         <h3>다음 노래에서는</h3>
         <p>후렴에서 긴 음 하나를 찾으세요. 몇 초 앞으로 되감으세요. 바로 앞의 음만 부르고, 그다음 긴 음을 부르세요. 가사 없이 ‘라’로 두 음을 되풀이하세요. 이제 노래에서 나만의 음정 문제를 만든 거예요.</p>
+      </div>
+    `,
+    hu: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Hol rejtőzik az ugrás?</h2>
+        <p class="article-lead">Két hang, egy rövid szünet a gondolkodáshoz, és már tudod is. A dalban a dallam már három hanggal előrébb jár, amíg te még gondolkodsz. Próbáld ki, mi segít megtalálni a helyét.</p>
+
+        <div class="article-highlight-box">
+          <h3>Előbb egyedül, aztán a sűrűjében</h3>
+          <p>Hallgasd meg a két fuvolahangot, és dúdold utánuk. A C-től felfelé az E-ig négy félhang van, ez egy <strong>nagy terc</strong>. Aztán játszd le a dallamot zongorával. Emeld fel az ujjad, amint ugyanezt az ugrást hallod a fuvolán.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C és E egyedül</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Fuvola zongorával</button>
+          </div>
+        </div>
+
+        <h3>Miért nehezebb ez?</h3>
+        <p>A gyakorlatban már tudjuk, melyik két hangot kell összehasonlítani. A dalban előbb <strong>követned kell egy szólamot</strong>, és abból <strong>ki kell választanod két egymást követő hangot</strong>. Ha a mély zongorahangról a fuvolára ugrasz, egészen más távolságot hallasz.</p>
+        <p>A ritmus is beleszól. Az imént volt időd eldúdolni a C-t. A dallamban már negyed másodperccel a C után megszólal az E. Ez a hosszú E sokkal feltűnőbb. Éppen itt fogódzkodhatsz meg.</p>
+
+        <div class="article-highlight-box">
+          <h3>Lépj vissza egyet a hosszú hangtól</h3>
+          <p>Hallgasd meg a fuvolát zongora nélkül. Énekeld a középen lévő hosszú E-t. Hallgasd meg még egyszer, és vedd hozzá a közvetlenül előtte álló rövid hangot.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Fuvola egyedül</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>A fuvola ezt játssza: E – D – <strong>C – E</strong> – F – D – C. A harmadik és a negyedik hang adja a keresett tercet.</p>
+        </div>
+
+        <h3>Hallod már a célhangot?</h3>
+        <p>A fuvola most a C után elhallgat. Képzeld el röviden a következő hangot, és énekeld el „lá”-zva. Utána játszd le az egész részletet, és ezúttal énekelj a zongora fölött is.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ A C-ig</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Ellenőrzés zongorával</button>
+        </div>
+
+        <h3>Hogyan segít egy ismerős dalkezdet?</h3>
+        <p>Egy dalkezdet segíthet megnevezni egy tercet. De lehet, hogy az ugrást csak akkor ismered fel, ha a ritmus és a következő hangok is a dalhoz illenek. Énekeld ezért csak az emlékeztető dalod első két hangját. A második után állj meg. Énekeld a párt előbb gyorsan, aztán lassan, végül más kiindulóhangról.</p>
+
+        <div class="article-highlight-box">
+          <h3>Halláspróba új kiindulóhanggal</h3>
+          <p>Mindkét dallam G-vel és F-fel kezdődik. Figyelj a <strong>második és a harmadik hang</strong> közötti ugrásra. Melyik dallamban megy az F-ről egy nagy terccel felfelé?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ A dallam</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ B dallam</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>A halláspróba megoldása</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>A B dallam.</strong> Az F-től az A-ig négy félhang van, pontosan annyi, mint C-től E-ig. Az A dallamban az F-ről az Aszra lép, tehát csak három félhanggal felfelé. Ez kis terc. Énekeld mindkettőnél az F-et, és figyeld meg, mennyit kell utána felfelé menned.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>A következő dalnál</h3>
+        <p>Keress a refrénben egy hosszú hangot. Tekerj vissza néhány másodpercet. Énekeld el csak a közvetlenül előtte álló hangot, majd a hosszú hangot. Ismételd el a két hangot szöveg nélkül, „lá”-zva. Ezzel saját hangközfeladatot készítettél magadnak a dalból.</p>
       </div>
     `
   }))

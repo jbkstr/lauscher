@@ -2241,22 +2241,22 @@ function renderCustomThemeContrastReport(report) {
   const stateText = {
     ok: tr("gut lesbar", "easy to read", {
       fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", nl: "goed leesbaar", da: "godt læsbar", no: "godt lesbar", pl: "dobrze czytelny", cs: "dobře čitelné",
-      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο", fi: "helppolukuinen", pt: "fácil de ler", ja: "読みやすい", ko: "잘 보여요"
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة", sv: "lätt att läsa", el: "ευανάγνωστο", fi: "helppolukuinen", pt: "fácil de ler", ja: "読みやすい", ko: "잘 보여요", hu: "jól olvasható"
     }),
     adjusted: tr("angepasst", "adjusted", {
       fr: "ajusté", es: "ajustado", it: "regolato", nl: "aangepast", da: "tilpasset", no: "tilpasset", pl: "dopasowany", cs: "upraveno",
-      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο", fi: "mukautettu", pt: "ajustado", ja: "自動調整", ko: "조정됨"
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل", sv: "anpassad", el: "προσαρμοσμένο", fi: "mukautettu", pt: "ajustado", ja: "自動調整", ko: "조정됨", hu: "igazítva"
     }),
     low: tr("schwer lesbar", "hard to read", {
       fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", nl: "moeilijk leesbaar", da: "svært at læse", no: "vanskelig å lese", pl: "słabo czytelny", cs: "špatně čitelné",
-      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο", fi: "vaikealukuinen", pt: "difícil de ler", ja: "読みにくい", ko: "잘 안 보여요"
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة", sv: "svår att läsa", el: "δυσανάγνωστο", fi: "vaikealukuinen", pt: "difícil de ler", ja: "読みにくい", ko: "잘 안 보여요", hu: "nehezen olvasható"
     })
   };
   const rows = [
     {
       label: tr("Haupttext", "Main text", {
         fr: "Texte principal", es: "Texto principal", it: "Testo principale", nl: "Hoofdtekst", da: "Hovedtekst", no: "Hovedtekst", pl: "Tekst główny", cs: "Hlavní text",
-        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο", fi: "Pääteksti", pt: "Texto principal", ja: "本文", ko: "본문"
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي", sv: "Huvudtext", el: "Κύριο κείμενο", fi: "Pääteksti", pt: "Texto principal", ja: "本文", ko: "본문", hu: "Fő szöveg"
       }),
       part: report.mainText
     },
@@ -2264,7 +2264,7 @@ function renderCustomThemeContrastReport(report) {
     {
       label: tr("Statustexte", "Status text", {
         fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", nl: "Statusteksten", da: "Statustekster", no: "Statustekster", pl: "Teksty statusu", cs: "Stavové texty",
-        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης", fi: "Tilatekstit", pt: "Textos de status", ja: "状態の文字", ko: "상태 표시"
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة", sv: "Statustexter", el: "Κείμενα κατάστασης", fi: "Tilatekstit", pt: "Textos de status", ja: "状態の文字", ko: "상태 표시", hu: "Állapotszövegek"
       }),
       part: report.statusText
     }
@@ -2297,7 +2297,8 @@ function renderCustomThemeContrastReport(report) {
         fi: "Pääteksti erottuu taustasta huonosti – valitse tummempi tai vaaleampi väri.",
         pt: "O texto principal quase não se destaca do fundo. Escolha uma cor mais escura ou mais clara.",
         ja: "本文が背景に埋もれています。もっと濃い色か、明るい色を選んでください。",
-        ko: "본문이 배경과 거의 구별되지 않아요. 더 어둡거나 더 밝은 색을 고르세요."
+        ko: "본문이 배경과 거의 구별되지 않아요. 더 어둡거나 더 밝은 색을 고르세요.",
+        hu: "A fő szöveg alig válik el a háttértől – válassz sötétebb vagy világosabb színt."
       }
     ));
   }
@@ -2322,13 +2323,14 @@ function renderCustomThemeContrastReport(report) {
         fi: "Lauscher säätää liian heikosti erottuvia tekstivärejä automaattisesti, jotta teksti pysyy luettavana. Täyttövärit pysyvät valitsemissasi väreissä.",
         pt: "O Lauscher ajusta automaticamente cores de texto com pouco contraste para manter a leitura fácil. As superfícies mantêm a sua cor.",
         ja: "コントラストが足りない文字色は、Lauscherが読みやすいように自動で調整します。塗りの色はそのままです。",
-        ko: "대비가 부족한 글자색은 읽기 쉽도록 Lauscher가 자동으로 조정해요. 배경 면의 색은 그대로예요."
+        ko: "대비가 부족한 글자색은 읽기 쉽도록 Lauscher가 자동으로 조정해요. 배경 면의 색은 그대로예요.",
+        hu: "A túl kevés kontrasztú betűszíneket a Lauscher magától igazítja, hogy a szövegek olvashatók maradjanak. A felületek megtartják a választott színt."
       }
     ));
   }
   const heading = tr("Lesbarkeit", "Readability", {
     fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", nl: "Leesbaarheid", da: "Læsbarhed", no: "Lesbarhet", pl: "Czytelność", cs: "Čitelnost",
-    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα", fi: "Luettavuus", pt: "Legibilidade", ja: "読みやすさ", ko: "읽기 쉬운 정도"
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة", sv: "Läsbarhet", el: "Αναγνωσιμότητα", fi: "Luettavuus", pt: "Legibilidade", ja: "読みやすさ", ko: "읽기 쉬운 정도", hu: "Olvashatóság"
   });
   wrap.innerHTML = `
     <div class="theme-contrast-head">${escapeHtml(heading)}</div>
@@ -3824,7 +3826,8 @@ function getProfileResetConfirmLabel(secondsLeft = 0) {
     fi: "Nollaa lopullisesti",
     pt: "Redefinir definitivamente",
     ja: "完全にリセット",
-    ko: "완전히 초기화"
+    ko: "완전히 초기화",
+    hu: "Végleges visszaállítás"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3837,7 +3840,7 @@ function armProfileResetConfirm() {
 
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta", pt: "Cancelar", ja: "キャンセル", ko: "취소" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta", pt: "Cancelar", ja: "キャンセル", ko: "취소", hu: "Mégse" });
   if (label) label.textContent = cancelLabel;
   btn?.classList.add("is-cancel-mode");
 
@@ -3865,7 +3868,8 @@ function armProfileResetConfirm() {
         fi: "Nollataanko profiilisi varmasti? Nimi, edistyminen, koehistoria, saavutukset ja omat teemat menetetään – tätä ei voi perua. Vinkki: tee ensin varmuuskopio yläpuolen toiminnolla ”Varmuuskopioi profiili”.",
         pt: "Redefinir mesmo o perfil? Nome, progresso, histórico de provas, conquistas e temas próprios serão perdidos, e isso não pode ser desfeito. Dica: faça antes um backup com “Fazer backup do perfil”, acima.",
         ja: "本当にプロフィールをリセットしますか？ 名前、練習の進み具合、テストの履歴、実績、自作のテーマが失われ、元に戻せません。ヒント：先に、上の「プロフィールをバックアップ」で保存しておきましょう。",
-        ko: "프로필을 정말 초기화할까요? 이름, 연습 진도, 테스트 기록, 업적, 내 테마가 사라지고 되돌릴 수 없어요. 팁: 먼저 위의 ‘프로필 백업’으로 백업해 두세요."
+        ko: "프로필을 정말 초기화할까요? 이름, 연습 진도, 테스트 기록, 업적, 내 테마가 사라지고 되돌릴 수 없어요. 팁: 먼저 위의 ‘프로필 백업’으로 백업해 두세요.",
+        hu: "Biztosan visszaállítod a profilt? A név, a haladás, a vizsgák, a mérföldkövek és a saját témák elvesznek – ez nem vonható vissza. Tipp: előbb mentsd el a profilodat fent a „Profil mentése” gombbal."
       }
     );
   }
@@ -3979,7 +3983,8 @@ function getAppResetConfirmLabel(secondsLeft = 0) {
     fi: "Poista kaikki lopullisesti",
     pt: "Excluir tudo definitivamente",
     ja: "すべて完全に削除",
-    ko: "모두 완전히 삭제"
+    ko: "모두 완전히 삭제",
+    hu: "Minden végleges törlése"
   });
   return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
 }
@@ -3993,7 +3998,7 @@ function armAppResetConfirm() {
   const btn = document.getElementById("appResetBtn");
   const titleEl = document.getElementById("appResetBtnTitle");
   const subEl = document.getElementById("appResetBtnSub");
-  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta", pt: "Cancelar", ja: "キャンセル", ko: "취소" });
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", nl: "Annuleren", da: "Annuller", no: "Avbryt", pl: "Anuluj", cs: "Zrušit", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء", sv: "Avbryt", el: "Ακύρωση", fi: "Peruuta", pt: "Cancelar", ja: "キャンセル", ko: "취소", hu: "Mégse" });
   if (titleEl) {
     titleEl.textContent = cancelLabel;
     subEl?.classList.add("hidden");
@@ -4025,7 +4030,8 @@ function armAppResetConfirm() {
         fi: "Poistetaanko varmasti kaikki? Asetukset, teemat ja profiilisi menetetään – tätä ei voi perua. Vinkki: varmuuskopioi ensin profiilisi kohdassa Oma profiili → Varmuuskopiointi.",
         pt: "Excluir mesmo tudo? Ajustes, temas e seu perfil serão perdidos, e isso não pode ser desfeito. Dica: faça antes um backup do perfil em Conta → Backup.",
         ja: "本当にすべて削除しますか？ 設定、テーマ、プロフィールが失われ、元に戻せません。ヒント：先に、アカウント → バックアップでプロフィールを保存しておきましょう。",
-        ko: "정말 모두 삭제할까요? 설정, 테마, 프로필이 사라지고 되돌릴 수 없어요. 팁: 먼저 마이페이지 → 백업에서 프로필을 백업해 두세요."
+        ko: "정말 모두 삭제할까요? 설정, 테마, 프로필이 사라지고 되돌릴 수 없어요. 팁: 먼저 마이페이지 → 백업에서 프로필을 백업해 두세요.",
+        hu: "Biztosan mindent törölsz? A beállítások, a témák és a profil elvesznek – ez nem vonható vissza. Tipp: előbb mentsd el a profilodat a Profilom → Adatmentés alatt."
       }
     );
   }

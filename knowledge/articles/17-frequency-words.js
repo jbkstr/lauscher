@@ -25,7 +25,8 @@ registerArticle({
     fi: "Vatsa, reuna ja ilma",
     pt: "Corpo, mordida e ar",
     ja: "芯、エッジ、空気感",
-    ko: "배, 엣지, 에어"
+    ko: "배, 엣지, 에어",
+    hu: "Test, él és levegő"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat",
     pt: "Como engenheiros de som falam sobre frequências, e o que significam as faixas dos exercícios de produção",
     ja: "エンジニアは周波数をどう話す？ 音楽制作の練習に出てくる帯域の意味",
-    ko: "음향 엔지니어는 주파수를 어떻게 말할까요. 그리고 프로덕션 연습의 대역이 뜻하는 것"
+    ko: "음향 엔지니어는 주파수를 어떻게 말할까요. 그리고 프로덕션 연습의 대역이 뜻하는 것",
+    hu: "Hogyan beszélnek a hangtechnikusok a frekvenciákról – és mit jelentenek a sávok a produkciós gyakorlatokban"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Tuotanto ja miksaus",
     pt: "Produção e mixagem",
     ja: "音楽制作とミックス",
-    ko: "프로덕션과 믹싱"
+    ko: "프로덕션과 믹싱",
+    hu: "Produkció és keverés"
   }),
   render: variants({
     de: () => `
@@ -1389,6 +1392,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">‘프로덕션’ 자료 보기 →</button>
+        </div>
+      </div>
+    `,
+    hu: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Frekvenciák hallása</span>
+        <h2>Térkép 20 Hz-től 20 kHz-ig</h2>
+        <p class="article-lead">
+          A stúdióban szinte senki sem mondja: „Kérek 3 dB-lel többet 2,5 kHz-en.” Inkább ezt hallod: „A gitárnak több él kell”, „Sáros a keverék” vagy „Adj egy kis levegőt az éneknek”. E képek mögött elég pontos frekvenciatartományok vannak. Aki ismeri őket, azonnal megérti a keverési tanácsokat – és a produkciós gyakorlatokban gyorsabban a helyükre teszi a sávokat.
+        </p>
+
+        <p>
+          A fülünk nagyjából 20 Hz és 20 kHz között hall, a felső határ a korral csökken. Mivel a hangmagasságot nem lineárisan, hanem arányokban érzékeljük, a frekvencia minden megkétszereződése egy oktáv: a 63 → 125 → 250 → 500 Hz a fülednek egyforma lépés, bár a számok egyre nagyobbat ugranak.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Halláspróba: egyszer végig a spektrumon</h4>
+          <p>Egy szinuszhang oktávonként vándorol 63 Hz-től 12 kHz-ig. A legaljához és a legtetejéhez jó fejhallgató kell – a telefon hangszórója alig szólaltatja meg a szélsőségeket. Kérlek, halkan kezdd!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Szinuszvándorlás 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>A sávok és beceneveik</h3>
+        <p>Minden gomb előbb semlegesen szólaltatja meg a rózsazajt, aztán erőteljes kiemeléssel az adott sávban – pontosan úgy, mint az EQ-gyakorlatban. Figyeld meg, mi változik, és keress rá saját szót.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Mélyek: alap és nyomás</h5>
+            <p>Itt lakik a lábdob, a basszus és a mély hangszerek alaphangja. A szubbasszust inkább a testedben érzed, mint hallod. Ha túl sok: dübörgő, dongó. Ha túl kevés: vékony és erőtlen.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mélyközép: melegség vagy sár</h5>
+            <p>Itt szinte minden hangszernek van energiája, ezért ez a tartomány gyorsan feltorlódik. Egy kevés meleg és telt, a túl sok sáros vagy dobozhangú. Keveréskor itt vágnak a leggyakrabban.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Közép: test és mag</h5>
+            <p>A gitár, a zongora és az ének központja. Ha túl sok, orrhangú, bádogos vagy telefonszerű, ha túl kevés, üreges. Itt dől el, felismerhető marad-e egy hangszer.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Jelenlét: él és érthetőség</h5>
+            <p>Itt a legérzékenyebb a fülünk. Némi kiemelés előretolja az éneket és a gitárt, és érthetővé teszi a mássalhangzókat. A túl sok gyorsan kemény, agresszív és fárasztó lesz.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Magasak: csillogás és levegő</h5>
+            <p>6–8 kHz körül vannak a sziszegő hangok és a cintányérok (ha túl sok: éles és sziszegő), fölöttük a ragyogás és a „levegő”, amelytől a keverék nyitott és igényes hangzású.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Miért szavak számok helyett?</h3>
+        <p>
+          A számok pontosak, a szavak azt írják le, amit hallasz. Ráadásul minden frekvenciaadat valójában tartomány: a széles EQ (mint az EQ-gyakorlat 1. szintjén) csaknem egy oktávra hat, a sebészi EQ (3. szint) csak egy keskeny csíkra. Az olyan szó, mint az „él”, ezért környéket jelent, nem pontos pontot.
+        </p>
+        <div class="k-song-ref">
+          <strong>Profi fogás: „boost and sweep”:</strong> a hangmérnökök erősen kiemelnek egy keskeny sávot, és lassan végigpásztázzák vele a spektrumot, amíg a zavaró rész hangossá nem válik. Aztán pontosan ott vágnak. Az EQ-gyakorlat ezt a hallást fejleszti.
+        </div>
+
+        <h3>Védd a füledet</h3>
+        <p>
+          A frekvenciagyakorlás halkan sikerül a legjobban. Nagy hangerőn a mélyek és a magasak hangosabbnak tűnnek, mint amilyenek, és a fül gyorsan elfárad. Úgy állítsd be a hangerőt, hogy közben még rendesen beszélgethetnél, és 20–30 perc után tarts szünetet.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Tudástár: produkció →</button>
         </div>
       </div>
     `

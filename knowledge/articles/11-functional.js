@@ -25,7 +25,8 @@ registerArticle({
     fi: "Suhteellinen vai absoluuttinen sävelkorva",
     pt: "Ouvido relativo e ouvido absoluto",
     ja: "相対音感と絶対音感",
-    ko: "상대음감과 절대음감"
+    ko: "상대음감과 절대음감",
+    hu: "Relatív vagy abszolút hallás"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miksi sointujen tehtävien kuuleminen on arjessa hyödyllisempää kuin pelkkien sävelten nimeäminen",
     pt: "Por que ouvir as funções ajuda mais no dia a dia do que dar nome às notas",
     ja: "ふだんの音楽で、音名よりも「役割」を聴くほうが役立つわけ",
-    ko: "음의 역할을 듣는 것이 음이름 맞히기보다 훨씬 음악적인 까닭"
+    ko: "음의 역할을 듣는 것이 음이름 맞히기보다 훨씬 음악적인 까닭",
+    hu: "Miért sokkal zeneibb a funkciós hallás a puszta hangtalálgatásnál"
   }),
   tag: text({
     "de": "Methode",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Menetelmä",
     pt: "Método",
     ja: "方法",
-    ko: "방법"
+    ko: "방법",
+    hu: "Módszer"
   }),
   render: articleBody(html({
     de: `
@@ -609,6 +612,33 @@ registerArticle({
 
         <p>
           그래서 여기서는 <strong>기능으로 듣는 상대음감</strong>을 연습해요. 음이나 화음이 전체에서 어떤 <em>역할</em>을 하는지 귀가 배워요. 이 힘은 바로 12개 조 모두에서 통해요. 한국의 음악 수업에서 계이름(이동도법)으로 노래하는 것도 같은 생각이에요!
+        </p>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Háttér és didaktika</span>
+        <h2>Miért fontosabbak a viszonyok a frekvenciáknál</h2>
+        <p class="article-lead">
+          Sokan azt hiszik, a „jó hallás” azt jelenti, hogy egy csésze csörrenésekor azonnal rávágjuk: „Ez egy Fisz volt!” (ez az úgynevezett <em>abszolút hallás</em>). Valójában azonban a zene egészen másként működik.
+        </p>
+
+        <h3>Egyetlen hangnak még nincs érzése</h3>
+        <p>
+          Ugyanaz az <strong>E</strong> hang <strong>C-dúrban</strong> meleg, ragyogó és nyugodt (mert ott a nagy terc, a <em>mi</em>). Ha viszont pontosan ugyanezt az <strong>E</strong> hangot <strong>F-dúrban</strong> játsszuk, hirtelen feszült és sürgető lesz (mert ott ő a vezetőhang, a <em>ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Az ahakísérlet: ugyanaz az E4 két szerepben</h4>
+          <p>Hallgasd meg kétszer pontosan ugyanazt a célhangot, az <strong>E4</strong>-et – egyszer C-dúr akkord után (nyugalom), egyszer F-dúr akkord után (feszültség):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 C-dúrban (nyugodt mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 F-dúrban (feszült ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Éppen ezért gyakoroljuk itt a <strong>funkciós (relatív) hallást</strong>: a füled megtanulja, milyen <em>szerepet</em> játszik egy hang vagy akkord az egészben – és ez a képesség azonnal mind a 12 hangnemben működik!
         </p>
       </div>
     `

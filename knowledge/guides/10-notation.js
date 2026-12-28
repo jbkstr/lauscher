@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     fi: "Näin se toimii: Nuotit ja nuotinluku",
     pt: "Como funciona • Notação e leitura",
     ja: "仕組み • 楽譜と初見読譜",
-    ko: "안내 • 기보와 악보 읽기"
+    ko: "안내 • 기보와 악보 읽기",
+    hu: "Útmutató • Kotta és kottaolvasás"
   }),
   title: text({
     "de": "So funktioniert das Notenlesen-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     fi: "Näin nuotinlukuharjoitus toimii",
     pt: "Como funciona o treino de leitura",
     ja: "初見読譜の練習の仕組み",
-    ko: "악보 읽기 연습은 이렇게 해요"
+    ko: "악보 읽기 연습은 이렇게 해요",
+    hu: "Így működik a kottaolvasó gyakorlat"
   }),
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     fi: "Lue nuotteja, intervalleja ja sointuja eri avaimilla, kirjoita niitä itse ja nuotinna kuulemasi.",
     pt: "Leia notas, intervalos e acordes em várias claves, escreva-os você mesmo e anote o que ouve.",
     ja: "いろいろな音部記号で音符、音程、コードを読み、自分でも書き、聴いた音楽を書き取ります。",
-    ko: "여러 음자리표에서 음표, 음정, 화음을 읽고, 직접 만들고, 들은 것을 귀로 받아써요."
+    ko: "여러 음자리표에서 음표, 음정, 화음을 읽고, 직접 만들고, 들은 것을 귀로 받아써요.",
+    hu: "Olvass hangokat, hangközöket és akkordokat különböző kulcsokban, építs ilyeneket te magad, és írd le hallás után, amit hallasz."
   }),
   sections: html({
     de: `
@@ -968,6 +971,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>소리 조절, 듣기만 &amp; 테스트</h4>
         <p>입력 칸 위의 <strong>음표 소리: 켜짐/꺼짐</strong>으로 소리를 끄면 아주 조용히 악보를 읽을 수 있어요. 아래쪽의 <strong>▶ 음 듣기</strong>나 <strong>▶ 코드 듣기</strong>는 왼쪽의 문제를 도움 삼아 들려줘요. <strong>분야별 테스트</strong>에서는 정답이 드러나지 않도록 이 버튼이 <strong>▶ 기준음</strong>(<code>G4</code> / <code>F3</code> / <code>C4</code>)으로 바뀌어요. 오른쪽의 <strong>듣기만</strong>은 고른 <strong>빠르기</strong>(<em>아주 느리게</em>~<em>아주 빠르게</em>)로 자동으로 읽어 줘요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Kottaolvasás</h3>
+      <ul class="article-steps-list">
+        <li><strong>Egyes hangok:</strong> <strong>violin-</strong>, <strong>basszus-</strong>, <strong>alt-</strong> és <strong>tenorkulcsban</strong>, a <strong>Minden kulcs vegyesen</strong> szinten (3 hangonként vált, kis kulcsjelzéssel), valamint a kétsoros <strong>zongorakottában</strong> (violin- és basszuskulcs együtt) bal oldalt világít az aktuális célhang. Alul, a klaviatúrán koppintasz rá – találat után a sor simán továbblép.</li>
+        <li><strong>Akkordok olvasása:</strong> egymásra épített hármashangzatok és szeptimakkordok jelennek meg közvetlenül a vonalrendszerben. Egyes billentyűk helyett alul <strong>akkordjeles csempék</strong> közül választasz (pl. <code>E, Em, E7, Esus4</code>): 1. szint violinkulcsban, 2. szint basszuskulcsban, 3. szint fordításokkal mindkét kulcsban, 4. szint minden típussal és szeptimakkorddal.</li>
+        <li><strong>Hangközök olvasása:</strong> dallami formában a hangok egymás mellett, harmonikus formában egymás fölött állnak. Mindkét hangot számold bele. A 3. szinttől a minőség is számít. Véletlen módban nyolc hangpár után vált a hangnem.</li>
+        <li><strong>Lapról olvasás hangnemekben:</strong> olvass egész frázisokat a sor elején álló előjegyzéssel.</li>
+        <li><strong>Éneklés lapról:</strong> meghallgatod a kezdőhangot, és a saját tempódban elénekled a hangokat. A mikrofon a hangmagasságokat ellenőrzi.</li>
+        <li><strong>Tévedés és kihagyás:</strong> a téves billentyűt vagy csempét hibásnak jelöljük, és a sor megáll, hogy nyugodtan ellenőrizhesd a helyet, a kulcsot vagy a fordítást. A <strong>Kihagyás</strong> gombbal látod a megoldást, és továbblépsz.</li>
+      </ul>
+
+      <h3>Te magad építed</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hangközök építése:</strong> koppintsd a második hangot a vonalrendszerbe, válaszd ki a módosítójelét, és ellenőrizd.</li>
+        <li><strong>Akkordok építése:</strong> tedd a hiányzó hangokat szűk fekvésben a basszus fölé. Módosításhoz alul válassz ki egy hangot.</li>
+      </ul>
+
+      <h3>Diktálások</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hiányos dallam:</strong> hallgasd meg az egész dallamot, válassz egy üres helyet, és koppintsd a hangmagasságot a vonalrendszerbe. A ritmus adott.</li>
+        <li><strong>Ritmus lejegyzése:</strong> írj le szabadon minden ütemet a ritmussorba, hangértékekkel, szünetekkel, pontozással, átkötésekkel és triolákkal.</li>
+        <li><strong>Dallamdiktálás (szabadon):</strong> válaszd ki a hangértéket, és koppintsd a hangmagasságot a vonalrendszerbe. Itt a ritmust és a hangokat is te írod.</li>
+        <li><strong>Kétszólamú diktálás:</strong> két szólam szól együtt. Kezdetben az egyiket jegyzed le, később mindkettőt.</li>
+      </ul>
+
+      <h3>Zeneelmélet és tabulatúra</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hangnem meghatározása:</strong> olvasd le a hangnemet az előjegyzésről. Ugyanaz az előjegyzés dúrt és mollt is jelenthet.</li>
+        <li><strong>Skála felismerése:</strong> a félhanglépések elárulják a típust.</li>
+        <li><strong>Ütemfajta leolvasása:</strong> minden kapocs egy ütést jelöl. Így ismered fel például a két félkottányi ütést a 2/2-es ütemben (alla breve) és a négy negyedet a 4/4-es ütemben.</li>
+        <li><strong>Jelek és előadói utasítások:</strong> dinamika, tempó, artikuláció, díszítések és sorrendi jelek, mint a <strong>segno</strong> és a <strong>coda</strong>. A Tudástárban utánanézhetsz: az <strong>Előadási jelek és szimbólumok</strong> hangzó példákat is tartalmaz.</li>
+        <li><strong>Tabulatúra:</strong> olvass számokat és akkordokat gitárra és basszusgitárra, helyezz el fogásokat, és írj le frázisokat hallás után. Ezekhez külön útmutatók vannak.</li>
+      </ul>
+
+      <h3>Nehézségi szintek és előjegyzés</h3>
+      <ul class="article-steps-list">
+        <li><strong>Egyes hangok:</strong> 1. szint (5 vonal és 4 vonalköz), 2. szint (<code>±2 pótvonal</code>), 3. szint (<code>±3 pótvonal</code>) és 4. szint módosítójelekkel (<code>♯</code>/<code>♭</code>, illetve <code>♮</code> feloldójel bekapcsolt hangnemnél) – magyar (<code>H / B / Fisz</code>) vagy nemzetközi írásmóddal (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Előjegyzés (1–6 ♯/♭):</strong> a választóoldal tetején vagy közben, a feladat fejlécében lévő <strong>Hangnem</strong> gombbal választhatsz egyes hangnemeket vagy váltakozó csoportokat (könnyű, közepes, mind a 12). Az előjegyzés a sor elején áll, mint egy valódi kottafüzetben.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hangvezérlés, Csak hallgatás és vizsga</h4>
+        <p>A beviteli mező fölött a <strong>Hang: be/ki</strong> némítja a megszólalást, ha teljesen hangtalanul szeretnél lapról olvasni. Alul a <strong>▶ Hang meghallgatása</strong>, illetve a <strong>▶ Akkord meghallgatása</strong> választható hallási segítségként megszólaltatja a bal oldali célt – a <strong>kategóriavizsgában</strong> a gomb <strong>▶ Támaszhanggá</strong> alakul (<code>g'</code> / <code>f</code> / <code>c'</code>), hogy ne árulja el a megoldást. Jobbra a <strong>Csak hallgatás</strong> indítja el az önműködő olvasást választható <strong>tempóval</strong> (<em>nagyon lassútól</em> <em>nagyon gyorsig</em>).</p>
       </div>
     `
   })

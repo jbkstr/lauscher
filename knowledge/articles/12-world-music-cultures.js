@@ -25,7 +25,8 @@ registerArticle({
     fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri",
     pt: "Sistemas musicais do mundo: 12 notas, microtons e cultura",
     ja: "世界の音階と音律：12の音、微分音、文化",
-    ko: "세계의 음악 체계: 12음, 미분음, 문화"
+    ko: "세계의 음악 체계: 12음, 미분음, 문화",
+    hu: "A világ zenei rendszerei: 12 hang, mikrotonalitás és kultúra"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista",
     pt: "Por que o piano ocidental é só um dos universos sonoros da humanidade",
     ja: "西洋のピアノは、たくさんある音の宇宙の1つにすぎない",
-    ko: "서양 피아노가 수많은 소리 세계 가운데 하나일 뿐인 까닭"
+    ko: "서양 피아노가 수많은 소리 세계 가운데 하나일 뿐인 까닭",
+    hu: "Miért csak egy a sok hangzásvilág közül a nyugati zongora"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Maailmanmusiikki ja akustiikka",
     pt: "Música do mundo e acústica",
     ja: "世界の音楽と音響",
-    ko: "세계 음악과 음향"
+    ko: "세계 음악과 음향",
+    hu: "Világzene és akusztika"
   }),
   render: articleBody(html({
     de: `
@@ -3221,6 +3224,165 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>귀는 여기서 무엇을 얻을까요?</strong> 음악 전통마다 특별한 듣기 능력을 갈고닦아요. 서양 체계는 화음의 기능과 조바꿈을 길러 줘요. 마캄과 라가는 노래하거나 현악기를 연주할 때 필요한 <strong>미분음 레이더</strong>와 섬세한 인토네이션을 길러 줘요. 가믈란과 아프리카 폴리리듬은 딱딱한 박 세기를 풀어 주고 리듬 감각을 몸 깊이 심어 줘요. Lauscher에서 음정을 들을 때도 언제나 <em>이름표가 아니라 관계</em>를 찾는 거예요. 바로 그 호기심이 세상의 모든 소리 문화를 열어 줘요.
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kultúrák, hangolás és mikrotonalitás</span>
+        <h2>A 12 hangos rács találmány – nem természeti törvény</h2>
+        <p class="article-lead">
+          Aki zongorával, gitárral vagy nyugati popzenével nő fel, gyakran az oktávonkénti 12 rögzített félhangot tartja minden zene természetes alaprendjének. Ha azonban körülnézünk a világban, épp az ellenkezőjét látjuk: más kultúrák 22 vagy akár 53 fokozatra finomítják a skálát, tudatosan a zongorabillentyűk közé hajlítják a hangokat, egész zenekarokat hangolnak szándékos lebegéssel – vagy órákig tartó drámákat mesélnek el nyugati akkordmenetek nélkül.
+        </p>
+
+        <h3>1. A nyugati dilemma: miért „hangoltuk el” kicsit a zongorát</h3>
+        <p>
+          A természetben a hangközök egyszerű számarányokban rezegnek (<em>tiszta hangolás</em>): a tiszta kvint aránya pontosan <code>3:2</code> (kb. 701,96 cent), a tiszta nagy tercé <code>5:4</code> (386,31 cent). Ha azonban tizenkét tiszta kvintet egymásra építünk, nem pontosan hét oktávval feljebb érkezünk – marad egy kis többlet, nagyjából <strong>23,5 cent</strong> (a <em>püthagoraszi komma</em>). Egy kötött hangolású billentyűs hangszeren ez azt jelenti: ha az egyik hangnemet kristálytisztára hangolod, a távoli hangnemek szörnyen hamisak lesznek.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>A nyugati megoldás (a 19. századtól máig)</h5>
+            <p>A <em>jól temperált hangolások</em> évszázadai után (mint Bachnál, ahol még minden hangnemnek megvolt a maga színe) az <strong>egyenletes lebegésű 12 fokú hangolás (12-TET)</strong> terjedt el: mind a 12 félhang matematikailag pontosan <code>100 cent</code>. Ezért a fülünk halk árat fizet: minden nagy terc nagyjából <strong>+14 centtel</strong> tágabb, minden kvint pedig <strong>−2 centtel</strong> szűkebb a tisztánál – jutalmul viszont mind a 12 hangnem között szabadon modulálhatunk, és egész zenekarok szólamait rétegezhetjük egymásra (<em>függőlegesen</em>).</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Sok más kultúra útja</h5>
+            <p>Azoknak a hagyományoknak, amelyek a mesteri dallamvonalra (<em>vízszintesen</em>) vagy a kitartott alaphangra (<em>bordun / drone</em>) összpontosítanak, nincs szükségük a kvintkörön átívelő akkordmodulációkra. Tudatosan lemondanak az egyforma félhangokról – és cserébe csengően tiszta felhangokat, a billentyűk közötti legfinomabb érzelmi árnyalatokat és számtalan skálaszínt nyernek (<em>maqamat</em>, <em>ragák</em>, <em>dastgāh</em>).</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Halláspróba: tiszta természetes hármashangzat és nyugati 12-TET zongora</h4>
+          <p>Hallgasd meg előbb a fizikailag tiszta dúr hármashangzatot (<code>4:5:6</code> – kvint <code>3:2</code>, terc <code>5:4</code>) – majd közvetlenül utána ugyanazt a C-dúr akkordot egyenletes 12-TET hangolásban. Figyelj a 12-TET terc halk vibrálására!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Tiszta dúr hármashangzat (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Egyenletes 12-TET (zongora)</button>
+          </div>
+        </div>
+
+        <h3>2. Mit jelent valójában a „mikrotonalitás”? (Centek és kommák)</h3>
+        <p>
+          Hogy a zongora rácsán túli hangmagasságokat is pontosan mérhessék, az akusztikusok minden oktávot pontosan <strong>1200 centre</strong> osztanak. Minden nyugati félhang pontosan <code>100 cent</code> – közöttük azonban óriási világegyetem rejtőzik:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>Amit a fül még megkülönböztet</strong>
+            Jó hallható fekvésben a gyakorlott fül már <strong>3–6 cent</strong> eltérést is észrevesz – különösen kitartott hangoknál, a finom lebegésből vagy a színváltásból.
+          </div>
+          <div class="physics-fact-item">
+            <strong>Negyedhang és háromnegyedhang</strong>
+            Egy valódi <strong>negyedhang</strong> <code>50 cent</code>, egy semleges <strong>háromnegyedhang</strong> <code>150 cent</code> – ez utóbbi se dúrnak, se mollnak nem hangzik, hanem egy egészen önálló világnak.
+          </div>
+          <div class="physics-fact-item">
+            <strong>A komma (kb. 22–24 cent)</strong>
+            A török makámelmélet az egészhangot <strong>9 Holder-kommára</strong> osztja (egyenként ~22,6 cent) – így <strong>oktávonként 53 fokozatú</strong> finom rács jön létre!
+          </div>
+          <div class="physics-fact-item">
+            <strong>A hang mozgás, nem pont</strong>
+            Sok kultúrában a hang nem mozdulatlan pont egy zongorabillentyűn, hanem egy célközpont köré rajzolt, élő ív rácsúszásból, vibratóból és lecsengésből.
+          </div>
+        </div>
+
+        <h3>3. Arab, perzsa és török világ: maqam, makám és dastgāh</h3>
+        <p>
+          Az Atlanti-óceántól Kairón, Bagdadon és Teheránon át Isztambulig a műzene szíve nem akkordmenetekben dobog, hanem a legfinomabban összehangolt dallamutakban: a <strong>maqamat</strong> (arab), a <strong>makamlar</strong> (török) vagy a <strong>dastgāh-ha</strong> (perzsa, a <em>koron</em> és <em>sori</em> negyedhangjelekkel) világában. A teljes hétfokú skála mint puszta nyersanyag helyett itt kis, 3–5 hangos sejtekben gondolkodnak, ezek neve <strong>jins</strong> (többes száma <em>ajnas</em>). A maqam egyszerre skála, kedvelt dallamirány (<em>sayr</em> – hol indul a dallam, hol pihen meg, merre oldódik?) és lelkiállapot.
+        </p>
+        <p>
+          E világ leghíresebb védjegyei a <strong>semleges hangközök</strong> – például a <em>semleges terc</em> nagyjából <strong>350 centtel</strong> (pontosan félúton a nyugati kis terc 300 és a nagy terc 400 centje között!). Egy nyugati zongorán ez a hang egyszerűen nem létezik; a bund nélküli húros hangszereken, mint az <em>úd</em>, vagy a <em>ney</em> nevű fuvolán viszont egész korszakok ragyogó, mégis lágy középpontja.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Mikrohang-kísérlet: három terc közvetlen összehasonlításban (maqam rast és bayati)</h4>
+          <p>Hallgasd meg ugyanazt az alaphangot nyugati nagy terccel (<code>400 ct</code>), arab semleges terccel (<code>350 ct</code>) és nyugati kis terccel (<code>300 ct</code>) – utána egy valódi dallamfordulatot <strong>maqam rastban</strong> (semleges III. és VII. fokkal), valamint a <strong>maqam bayati</strong> jellegzetes negyedhangos ingamozgását:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Nagy, semleges és kis terc</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam rast (350 és 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam bayati (150 ct-es lépés)</button>
+          </div>
+        </div>
+
+        <h3>4. Dél-Ázsia (Pakisztán és India): rága, 22 sruti, tanpura és tala</h3>
+        <p>
+          A klasszikus hindusztáni zenében – amely egész Észak-Indiában és Pakisztánban mélyen gyökerezik (például a <em>khyal</em> és a spirituális <em>qawwali</em> énekében, vagy szitáron, szárangin és bánszurin) – minden egyetlen, szüntelenül rezgő hangszőnyegen nyugszik: a <strong>tanpura</strong> felhangokban gazdag bordunján (többnyire a <code>Sa</code> alaphang és a <code>Pa</code> kvint). Mivel a harmónia nem váltogatja folyton az alaphangot, senkinek sincs szüksége temperált, kompromisszumos hangokra.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22 sruti (mikrofokozat):</strong> bár egy <em>rága</em> többnyire 5, 6 vagy 7 fő fokot (<em>szvara</em>) használ, a rendszer oktávonként <strong>22 finom mikrohang-helyből (sruti)</strong> választ. A Bhairav rága mélyen leszállított <code>Ati-Komal Re</code> hangja nagyjából 90 centtel még közelebb van az alaphanghoz, mint a nyugati kis szekund (100 cent) – és éppen ettől lesz olyan ünnepélyes, hajnalian súlyos.</li>
+          <li><strong>A hangok közötti tér (meend, andolan és gamak):</strong> szitáron vagy énekhangon az egyenes, mozdulatlan hang szinte csupasznak számít. Az igazi szépség a <em>meendben</em> (sima csúszás egyik hangról a másikra), az <em>andolanban</em> (egy mikrohang lassú, gyengéd körüljárása) és a <em>gamakban</em> (erőteljes díszítőívek) rejlik. Nem az egyetlen pont a hang – a köztük ívelő híd meséli el a történetet.</li>
+          <li><strong>Rága és napszak:</strong> a rága zenei személyiség, felfelé (<em>aroha</em>) és lefelé vezető úttal (<em>avaroha</em>), fő nyugvóhanggal (<em>vadi</em>) és saját napszakkal (reggeli rágák, mint a <em>Bhairav</em>, és éjszakai rágák, mint a <em>Darbari Kanada</em>).</li>
+          <li><strong>Tala (ciklikus idő):</strong> a ritmus nem egyenes ütemekben menetel előre, hanem a <em>tablán</em> zárt ciklusokban kering, pl. 16 ütéssel (<em>teental</em>), 10 ütéssel (<em>jhaptal</em>) vagy 7 ütéssel (<em>rupak</em>), és mindig visszatér az arany „egyhez” – ez a <strong>sam</strong>.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Hangzó példa: Bhairav rága rezgő tanpurabordun fölött (Sa–Pa)</h4>
+          <p>Figyelj tudatosan a nagyon mélyen intonált második fokra (<code>Ati-Komal Re</code>) és a szintén leszállított hatodik fok (<code>Komal Dha</code>) feszültségére, amint lassan visszaereszkedik a nyugvó <code>Sa</code> hangra:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Bhairav rága (tanpura + 22 srutis intonáció)</button>
+          </div>
+        </div>
+
+        <h3>5. Indonézia (Jáva és Bali): gamelán, sléndro, pélog és tengerhullámok</h3>
+        <p>
+          Aligha dönt nagyobb tabukat a nyugati iskolai zeneoktatásban bármely más hagyomány, mint a jávai és balinéz <strong>gamelán</strong> zenekar. Itt nem az általános érvényű kamarahangról, az <code>A = 440 Hz</code>-ről van szó: <strong>minden jelentős gamelánegyüttesnek teljesen saját, összetéveszthetetlen hangolása van!</strong> Két együttest ezért nem lehet egyszerűen együtt megszólaltatni – ahogyan minden zenekar őrzi a maga jellegzetes hangzását.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Sléndro: 5 csaknem egyforma lépés</h5>
+            <p>Az oktávot nem 12 félhangra, hanem nagyjából <strong>5 hasonló nagyságú távolságra</strong> osztja, egyenként kb. <code>240 centtel</code>. A lenyűgöző benne: egy ideális sléndro hangolásban nincs se pontos nyugati nagy terc, se klasszikus tiszta kvint vagy kvart – a fül egyszerűen elengedi a nyugati akkordokhoz fűződő elvárásait!</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Pélog és ombak (a „tengerhullám”)</h5>
+            <p>A <strong>pélog</strong> 7 aszimmetrikus hangot feszít ki (hol szűk félhangokat, hol óriási ugrásokat), ebből választanak ötfokú móduszokat. Balin a metallofonokat ráadásul párban szólaltatják meg: az egyik hangszer neve <em>pengumbang</em> (kissé mélyebb), a párjáé <em>pengisep</em> (nagyjából <strong>5–8 Hz-cel magasabb</strong>). Együtt megütve nem hiba születik, hanem az <strong>ombak</strong> („hullám”) nevű csillogó, lélegző lüktetés.</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro sor (~240 ct, egyenletes)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balinéz ombak-csillogás (~7 Hz)</button>
+        </div>
+
+        <h3>6. Szubszaharai Afrika és Kelet-Ázsia: poliritmika, blue note-ok és a csend művészete</h3>
+        <ul class="article-steps-list">
+          <li><strong>Szubszaharai Afrika – egymásba fogódzó ciklusok és aszimmetria:</strong> ahol a nyugati zene gyakran összetett akkordváltásokból épül, ott a hagyományos nyugat- és közép-afrikai együttesek lélegzetelállító ritmushálókat építenek. Több zenész játszik egyszerre ellentétes alaplüktetésben (<strong>3 a 4 ellen</strong> vagy <strong>3 a 2 ellen</strong>, tehát valódi <em>poliritmikában</em>), és egy aszimmetrikus fémes vezérfigura, a <strong>bell timeline</strong> tartja össze őket (pl. a 12/8-os alapminta: <code>x . x . x x . x . x . x</code>). Figyelj jól – egyik szólam sem uralkodik egyedül; az összfonódás (<em>interlocking</em>) és a hívás-válasz váltakozása (<em>call &amp; response</em>) adja ki együtt a teljes dallamot.</li>
+          <li><strong>Nyugat-Afrikából a bluesba, a jazzbe és a popba (blue note-ok!):</strong> amikor a rabszolgasorba hurcolt afrikai zenészek Észak-Amerikában találkoztak a nyugati gitárral, zongorával és rézfúvósokkal, énekelt, kissé lefelé hajlított terceik, kvintjeik és szeptimjeik nem illettek a rögzített zongorabillentyűkre. Ebből a találkozásból születtek a híres mikrotonális <strong>blue note-ok</strong> – a blues, a gospel, a jazz, a soul és a rock legérzelmesebb „köztes tere” mind a mai napig!</li>
+          <li><strong>Kelet-Ázsia – hangszín, ujjnyomás és a „ma” elve:</strong> a hagyományos kínai (<em>guqin</em>, pentatónia több mint 100 pengetési és húzási technikával) és japán zene (<em>shakuhachi</em> bambuszfuvola) gyakran öt alaphangot használ (pentatónia), de a művészetet mélyen a mikrohangos hajlításokba, a lélegzet zajába és a <strong>ma (間)</strong> tudatos időérzetébe helyezi – ez a két hangzás <em>közötti</em> feszült csend, amelynek ugyanakkora súlya van, mint magának a megszólaló hangnak.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8-os bell timeline + 4 a 3 ellen poliritmika</button>
+        </div>
+
+        <h3>7. Négy tengely a világ összehasonlításában – és mit jelent ez a hallásodnak</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. Hangkészlet és hangolás</strong>
+              <span>Nyugat: 12 rögzített, 100 centes fokozat (12-TET). Világszerte: ötfokú sléndro (~240 ct), 22 sruti, 53 kommás makám vagy csúszó hangközpontok.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. Függőleges és vízszintes</strong>
+              <span>A nyugati klasszikus és popzene többszólamú akkordmenetekkel mesél. A maqam és a rága mikrotonális dallamvezetéssel és díszítéssel mesél egy alaphang fölött.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. Hangzásideál</strong>
+              <span>A nyugati törekvés a „tisztán nyugodt” összeolvadásra, szemben a balinéz <em>ombak</em>-csillogással, a szitár zizegő húrlábával (<em>jawari</em>) vagy a levegős fuvolafelhangokkal.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. Időérzet</strong>
+              <span>Egyenes vonalú 3/4-es és 4/4-es ütemek, szemben a zárt ciklusokkal (<em>tala</em>), az egymásba fonódó poliritmikával (12/8-os timeline-ok) vagy a lélegző szünetek esztétikájával (<em>ma</em>).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>Mit visz magával ebből a füled?</strong> Minden zenei hagyomány egy-egy sajátos hallási szuperképességet élesít: a nyugati rendszer az akkordfunkciókat és a modulációt gyakoroltatja; a maqam és a rága a <strong>mikrohang-radarodat</strong> és a legfinomabb intonációt edzi éneklés közben vagy vonós hangszereken; a gamelán és az afrikai poliritmika feloldja a merev számolást, és mélyen a testedbe gyökerezteti a ritmusérzéked. Amikor a Lauscherben hangközöket hallgatsz, mindig <em>viszonyokat keresel, nem puszta címkéket</em> – és éppen ez a kíváncsiság nyitja meg előtted a világ minden hangkultúráját.
         </div>
       </div>
     `

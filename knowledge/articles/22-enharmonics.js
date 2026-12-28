@@ -25,7 +25,8 @@ registerArticle({
     fi: "Enharmonia: onko Fis sama kuin Ges?",
     pt: "Enarmonia: Fá♯ é igual a Sol♭?",
     ja: "異名同音：F♯とG♭は同じ音？",
-    ko: "딴이름한소리: F♯과 G♭은 같은 음일까요?"
+    ko: "딴이름한소리: F♯과 G♭은 같은 음일까요?",
+    hu: "Enharmónia: ugyanaz a Fisz, mint a Gesz?"
   }),
   subtitle: text({
     "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Yksi kosketin, kaksi nimeä: miksi kirjoitusasu kertoo, minne sävel haluaa",
     pt: "Uma tecla, dois nomes: por que a escrita mostra para onde a nota quer ir",
     ja: "1つの鍵盤、2つの名前。書き方で、音の行き先がわかる",
-    ko: "건반은 하나, 이름은 둘. 적는 방법이 음이 가려는 곳을 알려 주는 까닭"
+    ko: "건반은 하나, 이름은 둘. 적는 방법이 음이 가려는 곳을 알려 주는 까닭",
+    hu: "Egy billentyű, két név: miért árulja el az írásmód, merre tart egy hang"
   }),
   tag: text({
     "de": "Harmonie & Notation",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Harmonia ja nuottikirjoitus",
     pt: "Harmonia e notação",
     ja: "和声と記譜",
-    ko: "화성과 기보"
+    ko: "화성과 기보",
+    hu: "Harmónia és hangjegyírás"
   }),
   render: articleBody(html({
     de: `
@@ -2069,6 +2072,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">오선 위의 임시표 보기 →</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmónia és hangjegyírás</span>
+        <h2>Egy billentyű, két név</h2>
+        <p class="article-lead">
+          A zongorán az F és a G között egyetlen fekete billentyű van. Hol Fisz a neve, hol Gesz. Az egyformán szóló, de másképp írt hangokat <strong>enharmonikusan egyenlőnek</strong> nevezzük. Aki az egyik nevet a másikra cseréli, <strong>enharmonikus átértelmezést</strong> végez.
+        </p>
+
+        <h3>Ezek a hangok egy billentyűn osztoznak</h3>
+        <ul class="article-steps-list">
+          <li><strong>Fekete billentyűk:</strong> Cisz = Desz, Disz = Esz, Fisz = Gesz, Gisz = Asz, Aisz = B. A magyar B nemzetközi jelölése B♭.</li>
+          <li><strong>Fehér billentyűk:</strong> Eisz = F, Fesz = E, Hisz = C, Cesz = H. Tehát ezek előtt is állhat módosítójel.</li>
+          <li><strong>Kettős módosítójelek:</strong> Fiszisz (F kettőskereszttel) = G, Heszesz (H kettős bével) = A.</li>
+        </ul>
+
+        <h3>Miért nem elég egy név</h3>
+        <p>
+          A dúr és a moll skálák minden törzshangot pontosan egyszer használnak. A D-dúr ezért D – E – <strong>Fisz</strong> – G – A – H – Cisz. Gesszel két különböző G állna a skálában, F viszont egy sem. Desz-dúrban fordítva van: Desz – Esz – F – <strong>Gesz</strong> – Asz – B – C. Itt a Fisz zavarná meg a rendet.
+        </p>
+        <p>
+          Ugyanez érvényes az akkordokra. A hármashangzatok tercekből épülnek, tehát minden második törzshangból. A c-mollt így írjuk: C – Esz – G. A C – Disz – G a zongorán ugyanúgy szól, de már nem úgy néz ki, mint egy hármashangzat.
+        </p>
+
+        <h3>Az írásmód mutatja az irányt</h3>
+        <p>
+          A kereszt gyakran felfelé mutat, a bé gyakran lefelé: a Gisz az A felé törekszik, az Asz a G felé. Hallgasd meg előbb a billentyűt önmagában, aztán két környezetben.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Halláspróba: Gisz vagy Asz?</h4>
+          <p>A középső akkordban mindkétszer ugyanaz a billentyű szól. A-mollban az E7 terce, és vezetőhangként felfelé, az A-ra húz. C-dúrban az f-moll terce, és lefelé, a G-re süllyed.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Csak a hang</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Giszként: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Aszként: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Ettől a hangközök neve is megváltozik. Az F – Asz <strong>kis terc</strong>, az F – Gisz <strong>bővített szekund</strong>. Mindkettő három félhang. A fül az összefüggés alapján dönt, a kotta ezt a döntést rögzíti.
+        </p>
+
+        <h3>Egy tritónusz, két cél</h3>
+        <p>
+          A tritónusznál válik igazán izgalmassá a dolog. A H és az F billentyű benne van a G7-ben, és Cesz–F írásmóddal a Desz7-ben is. A két akkord tehát osztozik legfeszültebb magján, mégis egészen különböző hangnemekbe oldódik.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Halláspróba: ugyanaz a feszültség, két oldás</h4>
+          <p>A H – F szűkített kvint, és befelé, a C – E tercre húzódik össze. A Cesz – F bővített kvart, és kifelé, a B – Gesz hangokra nyílik.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Csak a tritónusz</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Desz7 → Gesz</button>
+          </div>
+        </div>
+        <p>
+          A zeneszerzők az ilyen kétértelműséget arra használják, hogy meglepő módon távoli hangnembe váltsanak. Ennek neve <strong>enharmonikus moduláció</strong>. A jazzben a G7-et szívesen cserélik közvetlenül Desz7-re, ez a <strong>tritónuszhelyettesítés</strong>.
+        </p>
+
+        <h3>A hangnemeknek is van hasonmásuk</h3>
+        <p>
+          A Fisz-dúr (6 ♯) és a Gesz-dúr (6 ♭) ugyanazokon a billentyűkön szól, és a kvintkör alján találkozik. Más pároknál többnyire a kevesebb előjegyzésű írásmód győz: Desz-dúr (5 ♭) a Cisz-dúr (7 ♯) helyett, H-dúr (5 ♯) a Cesz-dúr (7 ♭) helyett.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Tovább a kvintkörhöz →</button>
+        </div>
+
+        <h3>Valóban mindig ugyanúgy szól?</h3>
+        <p>
+          Zongorán és billentyűs hangszeren igen, mert az egyenletes hangolás minden félhangot egyformává tesz. Tiszta hangolásban nem: ha a C-től két tiszta nagy tercet építünk felfelé, egy Giszhez jutunk. Az Asz egy tiszta nagy terccel van a felső C alatt, és nagyjából 41 centtel magasabb, tehát majdnem egy fél félhanggal.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Halláspróba: tiszta Gisz és tiszta Asz</h4>
+          <p>Hasonlítsd össze előbb külön a két hangot. Együtt jól hallhatóan súrlódnak.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Tiszta Gisz</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Tiszta Asz</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ A kettő együtt</button>
+          </div>
+        </div>
+        <p>
+          Ezért néhány reneszánsz és barokk orgonának és csembalónak osztott fekete billentyűi voltak. Aki énekel vagy vonós hangszeren játszik, a hangmagasságot ma is az összefüggéshez igazítja. Dallamokban egy olyan vezetőhang, mint a Gisz, gyakran még közelebb is húzódik a céljához, és magasabb lesz az Asznál.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Tovább a hangolásról szóló cikkhez →</button>
+        </div>
+
+        <h3>Így találod meg a helyes írásmódot</h3>
+        <ul class="article-steps-list">
+          <li><strong>Nézd meg a hangnemet:</strong> ha a hang a skálához tartozik, annak az előjegyzése érvényes.</li>
+          <li><strong>Nézd meg az akkordot:</strong> a hármashangzatokat és szeptimakkordokat úgy írd le, hogy tercekből épüljenek fel.</li>
+          <li><strong>Nézd meg az irányt:</strong> a kromatikus átmenőhangokat felfelé többnyire ♯ jellel írjuk (F – Fisz – G), lefelé többnyire ♭ jellel (G – Gesz – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Módosítójelek a vonalrendszerben →</button>
         </div>
       </div>
     `

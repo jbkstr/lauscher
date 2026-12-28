@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     fi: "Näin ”Tabulatuuridiktaatti” toimii",
     pt: "Como funciona “Ditado em tablatura”",
     ja: "「タブ譜の聴音」の仕組み",
-    ko: "‘타브 받아쓰기’는 이렇게 해요"
+    ko: "‘타브 받아쓰기’는 이렇게 해요",
+    hu: "Így működik a „Tabdiktálás”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta.",
     pt: "Você ouve uma frase curta e a escreve em tablatura, nota por nota. É a habilidade necessária para tirar músicas de ouvido.",
     ja: "短いフレーズを聴いて、1音ずつタブ譜に書き取ります。曲を耳コピするときに必要な力です。",
-    ko: "짧은 프레이즈를 듣고 한 음씩 타브로 적어요. 좋아하는 노래를 귀로 딸 때 필요한 힘을 길러요."
+    ko: "짧은 프레이즈를 듣고 한 음씩 타브로 적어요. 좋아하는 노래를 귀로 딸 때 필요한 힘을 길러요.",
+    hu: "Hallasz egy rövid frázist, és hangról hangra leírod tabként. Így azt gyakorlod, amire a saját dalaid hallás utáni leírásához szükséged van."
   }),
   sections: html({
     de: `
@@ -768,6 +771,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>키보드로</h4>
         <p>화살표 키로 지판 위를 움직이고, Enter나 스페이스 바로 음을 적고, Del로 지워요. 키보드 단축키가 켜져 있으면 숫자를 눌러 지금 줄의 프렛을 바로 적을 수 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Hallgasd meg:</strong> a frázis azonnal megszólal. A <strong>Frázis meghallgatása</strong> gombbal annyiszor hallgathatod, ahányszor szeretnéd. Egy jelölés halad végig a tabon, és mutatja, éppen melyik hang szól.</li>
+        <li><strong>2. Írd le:</strong> koppints a fogólapon a húrra és a bundra. A hang megszólal, a száma a tab megjelölt helyére kerül, és jön a következő hely.</li>
+        <li><strong>3. Hasonlítsd össze:</strong> <strong>Az én tabom</strong> lejátssza, amit eddig leírtál. Koppints a tab egyik helyére, hogy meghallgasd és módosítsd. A törlés gomb újra kivesz egy hangot.</li>
+        <li><strong>4. Ellenőrizd:</strong> csak az <strong>Ellenőrzés</strong> gombbal értékelünk. Ami helyes, pipát kap, és a helyén marad. Az első hibás hangról megtudod, túl magas vagy túl mély-e.</li>
+      </ul>
+      <p>A <strong>Tovább</strong> gombbal felfeded a feladat megoldását, és látod az egész tabot.</p>
+
+      <h3>A négy szint</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint, rövid frázis:</strong> három vagy négy hang. Az első már a helyén van.</li>
+        <li><strong>2. szint, öt hang:</strong> kis dallamok. Az első hang már a helyén van.</li>
+        <li><strong>3. szint, riffek:</strong> egy ütem. A ritmus a vonalak alatt áll, te a hangokat keresed. Négy halk negyed számol be.</li>
+        <li><strong>4. szint, kezdőhang nélkül:</strong> dallamok és riffek, amelyeknek az első hangját is te találod meg.</li>
+      </ul>
+
+      <h3>Mikor számít helyesnek egy hang</h3>
+      <ul class="article-steps-list">
+        <li><strong>A hangzás dönt:</strong> sok hang több húron is megtalálható. Minden hely helyes, amelyik ugyanolyan magasan szól.</li>
+        <li><strong>A részlet segít:</strong> a frázis minden hangja abban az öt bundban van, amelyet látsz.</li>
+        <li><strong>Az első próbálkozás számít:</strong> utána nyugodtan javíthatsz.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Basszusgitárhoz</h4>
+        <p>Lehetőleg használj fejhallgatót. A telefon hangszórójából a mély basszushangok csak halkan jönnek.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Billentyűzettel</h4>
+        <p>A nyílbillentyűkkel mozogsz a fogólapon, az Enter vagy a szóköz leírja a hangot, a Delete törli. Ha be vannak kapcsolva a gyorsbillentyűk, egy számjegy közvetlenül beírja a bundot az aktuális húron.</p>
       </div>
     `
   })

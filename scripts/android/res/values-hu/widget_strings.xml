@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Gyakorlás folytatása</string>
+    <string name="lauscher_widget_continue_desc">Vissza az utolsó gyakorlatodhoz vagy a következő lépéshez.</string>
+    <string name="lauscher_widget_continue_kicker_default">Folytatás</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Gyakorlok tovább</string>
+
+    <string name="lauscher_widget_daily_round_label">Napi kör</string>
+    <string name="lauscher_widget_daily_round_desc">Vezetett napi kör indítása: bemelegítés, csiszolás és valami új.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Bemelegítés, csiszolás és valami új</string>
+
+    <string name="lauscher_widget_path_label">Tanulási út</string>
+    <string name="lauscher_widget_path_desc">Megmutatja a megkezdett tanulási utadat és a haladásodat, és egyenesen oda vezet.</string>
+    <string name="lauscher_widget_path_title_default">Tanulási út választása</string>
+    <string name="lauscher_widget_path_sub_default">Vezetett utak egy célhoz – szakaszokban.</string>
+
+    <string name="lauscher_widget_home_label">Kezdőlap (minden egyben)</string>
+    <string name="lauscher_widget_home_desc">Gyakorlás, tanulási út, napi kör és ami most épp nehéz, egyetlen kártyán.</string>
+    <string name="lauscher_widget_tricky_context_default">Most épp nehéz</string>
+    <string name="lauscher_widget_tricky_action_default">Összehasonlítás</string>
+
+    <string name="lauscher_widget_overview_label">Gyakorlási áttekintés</string>
+    <string name="lauscher_widget_overview_desc">A heti célod és a legutóbbi gyakorlónapjaid egy pillantásra.</string>
+    <string name="lauscher_widget_overview_title_default">Gyakorlásod áttekintése</string>
+    <string name="lauscher_widget_overview_sub_default">Koppints, és megnyílik az áttekintésed a Lauscherben.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Megjelenés</string>
+    <string name="lauscher_widget_look_hint">Világos, sötét vagy az eszközöd szerint.</string>
+    <string name="lauscher_widget_look_system">Rendszer</string>
+    <string name="lauscher_widget_look_light">Világos</string>
+    <string name="lauscher_widget_look_dark">Sötét</string>
+    <string name="lauscher_widget_look_opacity">Fedettség</string>
+    <string name="lauscher_widget_look_save">Mentés</string>
+    <string name="lauscher_widget_look_cancel">Mégse</string>
+</resources>

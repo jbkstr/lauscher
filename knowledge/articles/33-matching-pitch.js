@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?",
     pt: "Por que ouço a nota, mas não acerto ao cantar?",
     ja: "聴こえているのに、なぜ歌うとずれる？",
-    ko: "들리는데 왜 부르면 그 음이 안 나올까요?"
+    ko: "들리는데 왜 부르면 그 음이 안 나올까요?",
+    hu: "Miért hallom a hangot, és miért nem találom el éneklés közben?"
   }),
   subtitle: text({
     "de": "Einen Ton im Kopf behalten und nachsummen, ganz ohne Mikrofon",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia",
     pt: "Guarde uma nota na mente e murmure-a sem microfone",
     ja: "音を頭の中に保って、マイクなしでハミングで返す",
-    ko: "음 하나를 머릿속에 간직했다가 따라 흥얼거리기. 마이크는 전혀 필요 없어요"
+    ko: "음 하나를 머릿속에 간직했다가 따라 흥얼거리기. 마이크는 전혀 필요 없어요",
+    hu: "Egy hang fejben tartása és utánadúdolása, mikrofon nélkül"
   }),
   tag: text({
     "de": "Töne treffen",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Säveleen osuminen",
     pt: "Acertar as notas",
     ja: "音の高さを合わせる",
-    ko: "음 맞추기"
+    ko: "음 맞추기",
+    hu: "Hangok eltalálása"
   }),
   render: articleBody(html({
     de: `
@@ -971,6 +974,51 @@ registerArticle({
         <h3>후렴에서 들어가기</h3>
         <p>익숙한 후렴의 처음을 재생하고 첫 음 바로 다음에 멈추세요. 몇 초 앞으로 되감으세요. 노래가 들어오기 전에 그 음을 미리 작게 흥얼거리세요. 그다음 바로 첫 낱말로 불러 보면 어디에 닿나요?</p>
         <p>마이크로 확인하고 싶다면 <strong>음도 맞혀 부르기</strong>를 해 보세요.</p>
+      </div>`,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Hallod még a hangot, amikor csend van?</h2>
+        <p class="article-lead">Válassz egy hangot, amelyet kényelmesen el tudsz dúdolni. Hagyd elhalni. Játszd le gondolatban még egyszer, és csak utána dúdold el „mmm”-mel. Ehhez a kísérlethez nem kell mikrofon.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Mély hang</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Közepes hang</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Magas hang</button>
+        </div>
+        <p>Dúdolj tovább, és koppints még egyszer ugyanarra a gombra. A hangod a megszólaló hang fölött van, alatta vagy pontosan rajta? Ha bizonytalan vagy, dúdolás közben csússz egy kicsit feljebb. Ha nő a távolság, próbáld lefelé.</p>
+
+        <div class="article-highlight-box">
+          <h3>A második hang magasabb vagy mélyebb?</h3>
+          <p>Először csak hallgasd, és döntsd el minden hangpárnál, felfelé vagy lefelé megy-e. Aztán játszd le mindegyik párt még egyszer, és mindig csak a második hangot dúdold utána.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ A hangpár</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ B hangpár</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Hová vezet a két hangpár?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Az <strong>A</strong> felfelé, a <strong>B</strong> lefelé megy. Mindkettő ugyanarra a hangra érkezik. Dúdold tovább az A második hangját, miközben lejátszod a B-t. A B első hangja a hangod fölött van. Ha megtartottad a magasságot, a második pontosan eltalálja a dúdolt hangodat.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Célhang összehasonlításul</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Miért megy a hallás már az éneklés előtt?</h3>
+        <p>A „magasabb” eldöntéséhez elég két hangot <strong>összehasonlítani</strong>. Ahhoz, hogy utánaénekeld, a hangmagasságot a csendben is <strong>el kell képzelned</strong>. A hangodnak pedig már az első „mmm”-nél ezen a magasságon kell <strong>megszólalnia</strong>. Lehet tehát, hogy azonnal hallod, túl mélyen kezdted, és mégis kell egy pillanat, míg eltalálod a hangot.</p>
+        <p>Próbáld meg még egyszer. Ezúttal már akkor dúdold, amikor a hangod szól. Hagyd abba röviden, és a csendben szólalj meg újra. Ha sikerül, hagyj egy lélegzetvétellel több időt a következő megszólalás előtt.</p>
+
+        <h3>Épphogy mellé, vagy egy oktávval feljebb?</h3>
+        <p>Mindkét példa a fenti mély hanggal kezdődik. Mennyivel kellene feljebb mozdítanod a hangodat az egyik és a másik esetben?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Kis távolság</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Egy oktáv</button>
+        </div>
+        <p>Az első példában a második hang kevesebb mint egy félhanggal magasabb. Ide elég egy kis igazítás. A másodikban kétszer hallasz <strong>D</strong>-t. A magas D kétszer olyan gyorsan rezeg. A kettő annyira összeillik, hogy éneklés közben könnyen egy egész oktávval feljebb érkezhetsz anélkül, hogy azonnal észrevennéd.</p>
+        <p>Ha a mély D túl mély neked, a magas D legyen a célhangod. Így a saját fekvésedben hallhatod, kell-e még egy kicsit feljebb vagy lejjebb menned.</p>
+
+        <h3>A belépésed a refrénben</h3>
+        <p>Játszd le egy ismerős refrén elejét, és állj meg rögtön az első hang után. Tekerj vissza néhány másodpercet. Dúdold el halkan a hangot, még mielőtt belép az ének. Hová érkezel, ha utána rögtön az első szóval próbálod?</p>
+        <p>Ha a mikrofonon keresztül szeretnél visszajelzést, próbáld ki a <strong>Fokok eltalálása</strong> gyakorlatot.</p>
       </div>`
   }))
 });

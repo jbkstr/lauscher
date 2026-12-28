@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     fi: "Näin se toimii: Tuotanto ja miksaus",
     pt: "Como funciona • Produção e mixagem",
     ja: "仕組み • 音楽制作とミックス",
-    ko: "안내 • 프로덕션과 믹싱"
+    ko: "안내 • 프로덕션과 믹싱",
+    hu: "Útmutató • Produkció és keverés"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     fi: "Näin tuotanto- ja miksausharjoitus toimii",
     pt: "Como funciona o treino de produção e mixagem",
     ja: "音楽制作とミックスの練習の仕組み",
-    ko: "프로덕션과 믹싱 연습은 이렇게 해요"
+    ko: "프로덕션과 믹싱 연습은 이렇게 해요",
+    hu: "Így működik a produkciós és keverési gyakorlat"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio.",
     pt: "Treine o ouvido de estúdio, dos fundamentos até a mix da banda: tons senoidais isolados e EQ em ruído rosa, além de panorama, reforço e corte de EQ, equilíbrio de volumes, profundidade do reverb e compressão em grooves multipista reais.",
     ja: "基礎からバンドミックスまで、スタジオの耳を育てます。単独のサイン波、ピンクノイズのEQに加えて、本物のマルチトラックのグルーヴで、定位、EQのブースト／カット、音量バランス、リバーブの奥行き、コンプレッションを練習します。",
-    ko: "스튜디오에서 필요한 귀를 기초부터 밴드 믹스까지 길러요. 순수한 사인파와 핑크 노이즈 EQ, 그리고 진짜 멀티트랙 그루브에서 듣는 스테레오 이미지, EQ 부스트/컷, 음량 밸런스, 리버브 깊이, 컴프레션이 있어요."
+    ko: "스튜디오에서 필요한 귀를 기초부터 밴드 믹스까지 길러요. 순수한 사인파와 핑크 노이즈 EQ, 그리고 진짜 멀티트랙 그루브에서 듣는 스테레오 이미지, EQ 부스트/컷, 음량 밸런스, 리버브 깊이, 컴프레션이 있어요.",
+    hu: "Fejleszd a stúdióhallásodat az alapoktól az együttes keverékéig: tiszta szinuszhangok és EQ rózsazajban, valamint sztereókép, EQ-kiemelés és -vágás, hangerőegyensúly, zengésmélység és kompresszió valódi többsávos groove-okon."
   }),
   sections: html({
     de: `
@@ -408,6 +411,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>헤드폰, 청력 보호 &amp; 테스트</h4>
         <p><strong>스테레오 이미지와 패닝</strong>에는 밀폐형이나 개방형 <strong>헤드폰</strong>(또는 잘 배치한 스튜디오 모니터)이 좋아요. 밴드 믹스 연습은 밖에서 휴대폰으로도 또렷하게 들리도록 맞춰 두었어요. −14 dBFS 보호 리미터, 2–4 kHz 부근의 크기 보정, 부드러운 전환이 귀를 지치게 하는 피크를 막아 줘요. 틀린 다음에는 <strong>왜 그럴까요? (정답 포함)</strong>, 바로 하는 <strong>원음 비교</strong>, 스테레오 이미지에서는 찾는 악기를 살짝 키우는 <strong>또렷하게</strong>가 도와줘요. 자신이 생기면 <strong>분야별 테스트</strong>에 도전하세요. 스튜디오 믹스 테스트 <strong>레벨 5 (EQ와 밸런스)</strong>와 <strong>레벨 6 (공간과 다이내믹)</strong>까지 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>A gyakorlatok</h3>
+      <ul class="article-steps-list">
+        <li><strong>Frekvenciák felismerése (szinusz):</strong> hallgass meg egy kiegyenlített szinuszhangot a szubbasszus (<code>63 Hz</code>) és a levegős magasak (<code>12 kHz</code>) között <strong>5 sávban</strong>, <strong>8 oktávsávban</strong> vagy <strong>12 sávban</strong>, és rendeld a helyére. A <strong>„Ref: 1 kHz”</strong> gombbal bármikor újrakalibrálhatod a füledet.</li>
+        <li><strong>EQ-kiemelés rózsazajban:</strong> <strong>szabad gyakorlásban</strong> a rózsazaj azonnal, folyamatosan indul a kiemelt cél-EQ-val (1. szint: széles EQ, <code>+10 dB / Q 1,6</code>, 2. szint: oktáv-EQ, <code>+8,5 dB / Q 2,6</code>, 3. szint: sebészi, <code>+7 dB / Q 4,2</code>). A felső <strong>Semleges</strong> kártyával vagy a <strong>„Semleges meghallgatása”</strong> gombbal bármikor semleges zajra válthatsz. <strong>Csak hallgatás</strong> módban az alkalmazás előbb röviden <em>semleges zajt</em>, aztán hosszabban az <em>EQ-kiemelést</em> játssza, és rövid gondolkodási idő után magától megmutatja a sávot.</li>
+        <li><strong>Sztereókép és panoráma:</strong> hallgass rövid, többsávos zenekari hangszereléseket (pl. <em>soul-funk, akusztikus pop, jazz-bossa, kamarapop</em>), és keresd meg a kérdezett hangszert bal és jobb között: az <strong>1. szint</strong> <strong>5 zónát</strong> kérdez (<code>L 100%</code>-tól <code>R 100%</code>-ig), a <strong>2. szint</strong> <strong>7 árnyalatra</strong> finomít, a <strong>3. szint</strong> <strong>fokozatmentes szabályzót</strong> használ (<code>±15%</code> tűréssel), a <strong>4. szinten</strong> pedig <strong>3 hangszert egyszerre</strong> helyezel el a színpadon. Az <strong>ismétlés (loop)</strong> magától bekapcsol; a <strong>„B / J próba”</strong> gombbal ellenőrzöd a fejhallgatód oldalait, a megoldás után pedig a <strong>félkör alakú színpad</strong>, valamint a <strong>„Teljes keverék” / „Szóló”</strong> gomb mutatja az egész keveréket.</li>
+        <li><strong>EQ az együttes keverékében (kiemelés és vágás):</strong> hallgass parametrikus EQ-beavatkozásokat közvetlenül az egész együttesen vagy egyetlen sávon – az <strong>5 fő sávtól (+ kiemelés)</strong> a <strong>kiemelésen és vágáson</strong> meg a <strong>7 sávon</strong> át az <strong>egyetlen hangszerig a keverékben</strong> (élő A/B váltóval a <strong>Semlegeshez</strong> képest és szóló összehasonlítással a megoldás után).</li>
+        <li><strong>Hangerőegyensúly:</strong> becsüld meg egy hangszer jelszintjének eltérését <strong>5 vagy 7 dB-zónában</strong>, vagy a <strong>3. és 4. szinten</strong> egy, illetve két hangszert húzz <strong>élő faderekkel</strong> pontosan a kiegyensúlyozott referenciára (<code>±1,5 dB</code> tűréssel).</li>
+        <li><strong>Zengésmélység és tér:</strong> ismerd fel a keverék harmadik dimenzióját – mennyire közel vagy mélyen áll egy hangszer a térben (<strong>3 vagy 4 mélységi réteg</strong>), különböztesd meg a <strong>termek méretét</strong> (<em>száraz · kis terem · lemez · nagyterem</em>), és a <strong>4. szinten</strong> rendezz el <strong>3 hangszert</strong> elölről hátrafelé a térben.</li>
+        <li><strong>Kompresszió és dinamika:</strong> gyakorold a dinamika meghallását hangossági trükk nélkül (önműködő hangosságkiegyenlítéssel): ismerd fel <strong>A/B összehasonlításban</strong> a kompresszált keveréket, különböztesd meg a <strong>kompresszió erősségét</strong>, az <strong>attack-időt</strong> (<em>gyors / lágy</em> vagy <em>lassú / ütős</em>) és a <strong>dinamikai karaktert</strong> (<em>ütős · lágy · pumpáló</em>) – a megoldás után jelleggörbével és élő gain reduction mérővel.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Fejhallgató, hallásvédelem és vizsga</h4>
+        <p>A <strong>Sztereókép és panoráma</strong> gyakorlathoz zárt vagy nyitott <strong>fejhallgatót</strong> ajánlunk (vagy gondosan beállított stúdiómonitort); az együttes keverékével dolgozó gyakorlatok úgy vannak kalibrálva, hogy útközben, mobileszközön is jól hallhatók maradjanak. Egy −14 dBFS-es védőlimiter, a 2–4 kHz körüli hangosságkiegyenlítés és a lágy átúsztatások megakadályozzák a fárasztó csúcsokat. Sikertelen próbálkozás után segít a <strong>Miért? (megoldással)</strong>, a közvetlen <strong>összehasonlítás a semlegessel</strong>, a sztereóképnél pedig a keresett hangszer finom <strong>kiemelése</strong>. Ha biztos vagy a dolgodban, tedd próbára magad a <strong>kategóriavizsgában</strong> – egészen a stúdiókeverési vizsgákig: <strong>5. szint (EQ és egyensúly)</strong> és <strong>6. szint (tér és dinamika)</strong>.</p>
       </div>
     `
   })

@@ -25,7 +25,8 @@ registerArticle({
     fi: "Musiikin vetovoima: johtosävel ja tritonus",
     pt: "Magnetismo musical: sensível e trítono",
     ja: "音楽の引力：導音とトライトーン",
-    ko: "귓속의 자석: 이끎음과 트라이톤"
+    ko: "귓속의 자석: 이끎음과 트라이톤",
+    hu: "Mágnesesség a fülben: vezetőhang és tritónusz"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten kaksi puolisävelaskelta saa aivosi kaipaamaan purkausta",
     pt: "Como dois semitons fazem seu cérebro pedir resolução",
     ja: "2つの半音が、解決を求めさせるわけ",
-    ko: "반음 두 개가 어떻게 해결을 바라게 만들까요"
+    ko: "반음 두 개가 어떻게 해결을 바라게 만들까요",
+    hu: "Hogyan kelti fel két félhang az agyunkban az oldás vágyát"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Jännite ja purkaus",
     pt: "Tensão e resolução",
     ja: "緊張と解放",
-    ko: "긴장과 해결"
+    ko: "긴장과 해결",
+    hu: "Feszültség és oldás"
   }),
   render: articleBody(html({
     de: `
@@ -709,6 +712,38 @@ registerArticle({
           <h4>두 음만 따로, 안으로 모이는 소리를 들어 보세요:</h4>
           <p>먼저 F와 B가 함께 울리고(긴장), 그다음 안쪽의 E와 C로 모여요(해결):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ 트라이톤의 해결 (F+B → E+C) 듣기</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Harmóniai gravitáció</span>
+        <h2>Miért vonz minket mágnesként a zene?</h2>
+        <p class="article-lead">
+          Amikor zenét hallgatunk, a hangokat nem elszigetelten észleljük, hanem erőket érzünk közöttük – szinte mint a gravitáció vagy a mágnesesség. Elsősorban két jelenség felelős ezért.
+        </p>
+
+        <h3>1. A vezetőhang (7 → 1)</h3>
+        <p>
+          A dúr skálában a 7. hang (C-dúrban a <strong>H</strong>) és a felső alaphang (<strong>C</strong>) között csak egyetlen félhanglépés van. Ha egy skálát C-től H-ig játszunk, és hirtelen megállunk, a fülünk szabályosan fellázad:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skála H-ig (feloldatlanul!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Oldás: H → C</button>
+        </div>
+
+        <h3>2. A tritónusz összeomlása (V7 → I)</h3>
+        <p>
+          Még erősebb a vonzás, ha a dominánshoz (G-dúr) hozzátesszük a kis szeptimet (az <strong>F</strong> hangot). Ekkor a <strong>G7</strong> akkordban két olyan hang találkozik, amely egy <strong>tritónusz</strong> távolságában súrlódik:
+        </p>
+        <ul class="article-steps-list">
+          <li>A <strong>H</strong> (VII. fok) egy félhanggal felfelé, a <strong>C</strong>-re akar lépni.</li>
+          <li>Az <strong>F</strong> (IV. fok) egy félhanggal lefelé, az <strong>E</strong>-re akar lépni.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hallgasd meg külön a két hangot, amint befelé omlanak:</h4>
+          <p>Előbb F és H együtt szól (feszültség), aztán befelé, az E-re és a C-re esnek (feloldódás):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Tritónusz összeomlása (F+H → E+C)</button>
         </div>
       </div>
     `

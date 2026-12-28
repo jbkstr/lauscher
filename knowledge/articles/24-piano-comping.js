@@ -26,7 +26,8 @@ registerArticle({
     fi: "Piano: sointulapusta lauluksi",
     pt: "Piano: da folha de cifras à música",
     ja: "ピアノ：コード譜から、曲らしい伴奏へ",
-    ko: "피아노: 코드 악보에서 노래로"
+    ko: "피아노: 코드 악보에서 노래로",
+    hu: "Zongora: az akkordos laptól a dalig"
   }),
   subtitle: text({
     "de": "Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen",
@@ -48,7 +49,8 @@ registerArticle({
     fi: "Miksi basso vasemmalla ja kolmisoinnut oikealla eivät vielä kuulosta laululta",
     pt: "Por que baixo na esquerda e tríades na direita ainda não soam como a música",
     ja: "左手にベース、右手に三和音。それだけでは、まだあの曲に聞こえないわけ",
-    ko: "왼손 베이스와 오른손 3화음만으로는 아직 그 노래처럼 들리지 않는 까닭"
+    ko: "왼손 베이스와 오른손 3화음만으로는 아직 그 노래처럼 들리지 않는 까닭",
+    hu: "Miért nem szól még úgy, mint a dal, ha balban a basszus, jobbban a hármashangzat"
   }),
   tag: text({
     "de": "Klavierpraxis",
@@ -70,7 +72,8 @@ registerArticle({
     fi: "Pianonsoiton käytäntö",
     pt: "Prática de piano",
     ja: "ピアノの実践",
-    ko: "피아노 실전"
+    ko: "피아노 실전",
+    hu: "Zongoragyakorlat"
   }),
   render: articleBody(html({
     de: `
@@ -3430,6 +3433,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">도구: 건반 →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">지식: 노래하며 연주하기 →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">글: 네 코드 현상 →</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Gyakorlat</span>
+        <h2>Az akkordos laptól a dalig</h2>
+        <p class="article-lead">Tudod az akkordokat. Bal kézzel a basszust játszod, jobbal a hármashangzatot, és mégsem úgy szól, mint a dal. Ez nem a fogásaidon múlik. Az akkordos lapról hiányzik a legtöbb abból, amit a felvételen hallasz.</p>
+        <p>Hiányzik a basszus útja, a hangok fekvése, a ritmus, a közbevetések és a felépítés. Itt ezek egymás után, rétegről rétegre kerülnek hozzá, mindig ugyanazzal a négy akkorddal.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Mindkétszer C, G, Am, F áll a lapon</h4>
+          <p>Hallgasd meg előbb mindkét változatot. A képen minden sor egy billentyű, a magastól a mélyig, a négyzetek pedig azt mutatják, mikor szól. Ha rákoppintasz egy akkordra, csak azt az ütemet hallod.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Ahogy a lapon áll</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Mint a dalban</span></button>
+          </div>
+        </div>
+        <h3>1. Először hallgass: ki mit játszik?</h3>
+        <p>A felvételen többnyire egész zenekar játszik, neked két kezed van. Ne játssz tehát utána mindent, hanem fordítsd le a legfontosabbat.</p>
+        <ul class="article-steps-list">
+          <li><strong>A basszus és a lábdob</strong> lesz a bal kéz.</li>
+          <li><strong>A pergő vagy a taps</strong> hangsúllyá válik a jobb kézben, többnyire a 2-n és a 4-en.</li>
+          <li><strong>A lábcin vagy a gitár</strong> halk közbülső hangokká válik, gyakran a hüvelykujjal.</li>
+          <li><strong>A vonósok és a hangszőnyegek</strong> kitartott hangokká és pedállá válnak.</li>
+          <li><strong>A riff, amelyet mindenki felismer,</strong> felülre, a jobb kézbe kerül.</li>
+          <li><strong>Az éneket</strong> nem játszod. Helyet hagysz neki.</li>
+        </ul>
+        <p>Hallgasd meg háromszor a refrént: egyszer csak a basszusra, egyszer csak a dobra figyelve, egyszer pedig arra, amit te dúdolnál. Ebből kiválasztasz <strong>egy basszusmenetet, egy ritmust és egy ismertetőjelet</strong>. Ritkán kell ennél több.</p>
+        <h3>2. Bal kéz: a basszus tart valahová</h3>
+        <p>Ha csak az alaphangot teszed az 1-re, négy akkord áll egymás mellett. A dalban a basszus olyan vonalat játszik, amely összeköti őket. Erre három eszköz van:</p>
+        <ul class="article-steps-list">
+          <li><strong>Vedd át a lábdob ritmusát.</strong> Nagyon gyakori az 1, „2 és”, 3.</li>
+          <li><strong>Lépj, ne ugorj.</strong> A G akkordnál tedd a H-t a basszusba, így a menet C, H, A lesz. A lapon ez G/H, nemzetközi jelöléssel G/B.</li>
+          <li><strong>Közvetlenül a váltás előtt játssz egy összekötő hangot.</strong> Itt egy G vezet A-ról F-re, később pedig F-ről vissza C-re.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Az alaphangtól a basszusmenetig</h4>
+          <p>A jobb kéz változatlan, csak a bal kéz más.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Csak alaphangok</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Basszusmenet</span></button>
+          </div>
+        </div>
+        <h3>3. Jobb kéz: hangzás a hármashangzat helyett</h3>
+        <p>Popdalokban ritkábban hallod a csupasz hármashangzatot, mint a lap alapján gondolnád. Három dolog teszi a különbséget:</p>
+        <ul class="article-steps-list">
+          <li><strong>Egy hang fekve marad.</strong> Itt a G mind a négy akkordhoz illik. Az Am így Am7 lesz, az F pedig az A terce nélkül nyitottan és tágasan szól (Fsus2).</li>
+          <li><strong>A kettőzött hangok kimaradnak.</strong> Ha a H már a basszusban van, a jobb kézben nem kell még egyszer.</li>
+          <li><strong>A legfelső hang számít a legtöbbet.</strong> Kis dallamként halljuk, itt C, D, C, C. Ha súrlódik az énekkel, keress másik fekvést.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Hármashangzat vagy nyitott hangzás?</h4>
+          <p>A basszusmenet ugyanaz. A jobb kézben már csak az mozog, aminek mozognia kell.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Hármashangzatok</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Nyitott hangzás</span></button>
+          </div>
+        </div>
+        <h3>4. A két kéz egyetlen groove-ot játszik</h3>
+        <p>Gyakran itt akad el leginkább a dolog. Sokan külön gyakorolják a jobb és a bal kezet, aztán összerakják a kettőt. A groove azonban csak a két kéz <strong>között</strong> születik meg. Oszd fel ehhez a jobb kezet: a felső hangok az ütésekre kerülnek, a hüvelykujj halkan játszik közöttük. A basszussal együtt ebből folyamatos nyolcadok lesznek, mint egy lábcinnél.</p>
+        <p>Kopogd el előbb az asztalon, és mondd hozzá: „mindkettő, hüvelyk, fent, mindkettő, mindkettő, hüvelyk, fent, hüvelyk”. Csak akkor jöhetnek a billentyűk, ha ez már gördülékeny.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Kitartva vagy groove-ban?</h4>
+          <p>Ugyanazok a hangok, csak másként elosztva az ütemben.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Kitartott akkordok</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Groove-val</span></button>
+          </div>
+        </div>
+        <h3>5. Az akkord hamarabb jön, mint gondolnád</h3>
+        <p>Sok popdalban az akkord nem az 1-en vált, hanem már a „4 és”-en. A basszus ennek ellenére az 1-en jön. Ez a kis eltolás lendületet ad, nélküle egy dal hamar jólfésült lesz. A képen a szaggatott keret azt a hangot jelöli, amelyik még az előző ütemből szól.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Az 1-en vagy előrehozva?</h4>
+          <p>Figyeld az ütemek közötti átmenetet. Az előrehozást először csak egyetlen helyen gyakorold, például az F előtt.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Váltás az 1-en</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Előrehozva</span></button>
+          </div>
+        </div>
+        <h3>6. Játék a résekben</h3>
+        <p>Ha épp senki sem énekel, a zongora válaszolhat. Három-öt hang elég, és az utolsó a következő akkordba vezet. C-dúrban a <strong>C, D, E, G és A</strong> mind a négy akkord fölött jól szól. Ha a dalnak van ismert riffje, azt használd a saját közbevetésed helyett. Minden szép akkordnál gyorsabban elárulja az embereknek, melyik dal szól.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>A negyedik ütem válaszol</h4>
+          <p>A képen a közbevetés ütemét látod.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Közbevetés nélkül</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Közbevetéssel</span></button>
+          </div>
+        </div>
+        <h3>7. A versszak és a refrén nem egyforma</h3>
+        <p>Többnyire az egész dalban ugyanaz a néhány akkord tér vissza. Hogy mégis történik valami, az négy szabályozón múlik: hány hang szól, milyen magasan, milyen hangosan, és mennyire mozgékony a basszus.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> a riff vagy a felső hangok egyedül.</li>
+          <li><strong>Versszak:</strong> hosszú basszus, kevés hang, sok hely a szövegnek.</li>
+          <li><strong>A refrén előtt:</strong> belép a groove, és egyre hangosabb. Vagy hagysz egy ütésnyi csendet.</li>
+          <li><strong>Refrén:</strong> oktávok a bal kézben (kis kéznél egyes basszushangok), telt akkordok a jobban, hangsúlyok a 2-n és a 4-en.</li>
+          <li><strong>Utolsó versszak vagy bridge:</strong> még egyszer szinte semmi. Ettől hat az utolsó refrén.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Négy ütem versszak, négy ütem refrén</h4>
+          <p>A két rész akkordjai és tempója ugyanaz.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Versszak, aztán refrén</span></button>
+          </div>
+        </div>
+        <h3>8. Milyen típusú a dalod?</h3>
+        <p>Nem minden dal ringatózik nyolcadokban. A basszusmenetet és a fekvést magaddal viszed, csak a ritmus változik. Az említett dalok a játékmódot képviselik, a példák saját kis minták.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Felbontott tizenhatodok</h4>
+          <p>Egyenletes gyöngyözést hallasz, mint Adele „Someone Like You” című dalában. Jobb kézzel lent, fent, középen, fent között váltakozol, balban hosszú basszus szól. Csak minden négyes csoport első hangja hangsúlyos.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Felbontott tizenhatodok</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Három, három, kettő</h4>
+          <p>Körben forgó mintát hallasz, amely szembemegy az ütemmel, mint a Coldplay „Clocks” című dalában. Oszd a nyolc nyolcadot 3 + 3 + 2 részre, és mindig a legfelső hangot hangsúlyozd. A lábad közben egyenletes negyedeket kopog.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Három, három, kettő</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Hatnyolcados ballada</h4>
+          <p>Számolhatod, hogy „1 2 3 4 5 6”, és az 1-re és a 4-re ringatózol, mint Leonard Cohen „Hallelujah” című dalában. Bal kézben az 1-en és a 4-en jön a basszus, jobbban az akkord felfut, majd újra le.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Hatnyolcados ballada</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Gitáros dal</h4>
+          <p>Az eredetiben főként gitár játszik. Vidd át a pengetésmintáját ahelyett, hogy hármashangzatokat tartanál ki. Nagyon elterjedt a „le, le-fel, fel-le-fel”: jobb kézzel az 1, 2, „2 és”, „3 és”, 4, „4 és” helyen. A 3-on hiányzik az ütés, oda ugrik be a bal kéz.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Gitáros dal</span></button>
+          </div>
+        </div>
+        <h3>Így közelíts egy új dalhoz</h3>
+        <ol class="article-steps-list">
+          <li><strong>Hallgatás:</strong> a refrén háromszor, mint fent. Jelöld a lapon, hol játszik a basszus, és hogy az akkord az 1-en vagy korábban vált-e.</li>
+          <li><strong>Basszus:</strong> játszd csak a basszusmenetet, és dúdold hozzá a dallamot.</li>
+          <li><strong>Fekvés:</strong> keresd meg azt a hangot, amely fekve maradhat, és írd fel a legfelső hangokat.</li>
+          <li><strong>Groove:</strong> gyakorold csak két akkorddal körben, lassan, amíg közben beszélni is tudsz.</li>
+          <li><strong>Dal:</strong> játszd végig egyhuzamban. Utána ritkítsd meg a versszakot, és végül tedd hozzá a riffet és a közbevetéseket.</li>
+        </ol>
+        <h3>Ha megakadsz</h3>
+        <ul class="article-steps-list">
+          <li><strong>Túl sok egyszerre:</strong> hagyj el rétegeket, mégpedig ebben a sorrendben: közbevetések, előrehozás, hüvelykujj. A basszus marad.</li>
+          <li><strong>A groove megakad a váltásnál:</strong> gyakorold csak az illesztést, tehát az ütem utolsó és a következő ütem első ütését.</li>
+          <li><strong>Merev a hangzás:</strong> ellenőrizd a hangerőket. A basszus és a felső hangok hordoznak, a hüvelykujjat szinte csak sejteni.</li>
+          <li><strong>Összemosódik:</strong> minden új basszushangnál emeld fel röviden a pedált, és közvetlenül utána nyomd le újra. Bal kézzel pedig a mélyben egyes hangokat, kvinteket vagy oktávokat játssz a szűk hármashangzatok helyett.</li>
+          <li><strong>Énekléskor minden szétesik:</strong> lépj vissza egy réteget, amíg a kettő együtt nem megy.</li>
+          <li><strong>Senki sem énekel:</strong> akkor a jobb kéz felül a dallamot játssza, alatta egy-két akkordhanggal az ütéseken. A közbülső hangokat a bal kéz veszi át.</li>
+          <li><strong>Mindezek ellenére hibásan szól:</strong> bízz jobban a füledben, mint a lapban. Az internetes akkordos lapokról gyakran hiányoznak a basszushangok és a gyors váltások.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Eszköz: Klaviatúra →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Tudástár: Éneklés és játék →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Cikk: A négyakkordos jelenség →</button>
         </div>
       </div>
     `

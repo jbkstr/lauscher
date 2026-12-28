@@ -3042,5 +3042,160 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>조의 ‘성격’:</strong> 평균율이 널리 쓰이기 전에는 음정의 크기가 고르지 않아서 조마다 독특한 맛이 있었어요(따뜻한 <em>내림라장조</em>, 눈부신 <em>라장조</em>). 오늘날 12개의 조는 계산으로는 똑같아요. 그래도 진짜 악기에서는 개방현, 관의 울림, 노래하기 편한 음역 때문에 조마다 색이 달라요.</p>
     </article>
   `;
+},
+  hu: function renderKeysReferenceHTML_HU(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_HU
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_HU.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_HU.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Alapok</span>
+        <span class="k-ratio-chip">Tonalitás és előjegyzés</span>
+      </div>
+      <h4>Skála és hangnem: mitől hangnem a hangnem?</h4>
+      <p>
+        A <strong>skála</strong> a hangok puszta sorrendje magasság szerint (pl. C–D–E–F–G–A–H–C). A <strong>hangnem</strong> ezzel szemben az egész <em>zenei viszonyrendszert</em> írja le egy központ körül: megmondja, melyik hang a nyugvópontunk (<strong>alaphang / tonika</strong>), hogy a jellege <strong>dúr</strong> (nagy terc, világos és nyitott) vagy <strong>moll</strong> (kis terc, komoly és mély), és mely hangokat emeli fel (♯) vagy szállítja le (♭) tartósan az <strong>előjegyzés</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Miért van egyáltalán szükség előjegyzésre?</strong>
+          Minden dúr skála pontosan ugyanazokat a távolságokat kéri: <code>E – E – F – E – E – E – F</code> (E = egészhang, F = félhang; félhangok a 3–4. és a 7–8. fok között). Ha C helyett <code>G</code>-ről indulunk, a 7. hang, az <code>F</code> egy félhanggal túl mélyen van – a valódi vezetőhangot csak a <code>Fisz (♯)</code> teremti meg.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Előjegyzés és ütemen belüli módosítójel</strong>
+          Az <strong>előjegyzés</strong> közvetlenül a kulcs után áll, és az egész darabra érvényes (vagyis a hangnemet határozza meg). Az ütemben álló <strong>alkalmi módosítójel</strong> csak arra a hangra, ugyanabban az oktávban és csak a következő ütemvonalig érvényes.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Nézd és hallgasd:</strong> fedezd fel az interaktív kvintkört akkordokkal és modulációkkal.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Kvintkör →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. A kvintkör logikája</span>
+        <span class="k-ratio-chip">3:2 → 12 központ</span>
+      </div>
+      <h4>Miért rendeződik körbe mind a 12 hangnem</h4>
+      <p>
+        Az oktáv (2:1) után a <strong>tiszta kvint (3:2)</strong> a legerősebb akusztikai rokonság. Ha egyre újabb kvinteket raksz egymásra (<code>C → G → D → A → E → H → Fisz</code>), a kvintkörön <strong>az óramutató járása szerint</strong> haladsz – minden lépésnél egyetlen <strong>kereszt (♯)</strong> jön hozzá. Ha kvartonként haladsz a másik irányba (<code>C → F → B → Esz → Asz → Desz → Gesz</code>), minden lépésnél új <strong>bé (♭)</strong> születik.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Jobbra: keresztes hangnemek (♯)</h5>
+          <p><strong>Emlékeztető a dúrokhoz:</strong> <em>„Gyere, Dalolj Az Erdőben Halkan Fütyülve!”</em> (G, D, A, E, H, Fisz).<br><strong>A ♯-ek sorrendje:</strong> <code>fisz – cisz – gisz – disz – aisz – eisz</code> (mindig egy kvinttel feljebb; a legújabb ♯ mindig a 7. hang, a vezetőhang!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Balra: bés hangnemek (♭)</h5>
+          <p><strong>Emlékeztető a dúrokhoz:</strong> <em>„Fáradt Béka Este Alszik, Délben Guggol.”</em> (F, B, Esz, Asz, Desz, Gesz).<br><strong>A ♭-k sorrendje:</strong> <code>b – esz – asz – desz – gesz – cesz</code>. Fogás: az <strong>utolsó előtti ♭</strong> közvetlenül elárulja a dúr alaphangot!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Püthagoraszi komma és enharmónia:</strong> 12 tiszta természetes kvint (3:2) parányival magasabb, mint 7 oktáv (kb. 23,46 cent – ez a <em>püthagoraszi komma</em>). Csak a mai <strong>egyenletesen temperált hangolás</strong> osztja el ezt a parányi hibát mind a 12 félhangra, így a <code>Fisz-dúr</code> (6♯) és a <code>Gesz-dúr</code> (6♭) pontosan ugyanarra a billentyűre és hangzásra esik.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. A hangnemek teljes atlasza</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Hangnemek szűrése előjegyzés szerint">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">Mind a 12 központ</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / a (nincs előj.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">Kereszt (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">Bé (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} és párhuzamosa: ${k.minorName}</h4>
+          <p><strong>Előjegyzés:</strong> ${k.accidentalList}</p>
+          <p><strong>A hangnem saját akkordjai:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadencia: ${k.majorName.split(" ")[0]}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName.split(" ")[0]}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. A moll 3 változata</span>
+        <span class="k-ratio-chip">Miért van a mollnak 3 skálája</span>
+      </div>
+      <h4>Természetes, összhangzatos és dallamos moll (az a-moll példáján)</h4>
+      <p>
+        Míg a dúrnak mindig pontosan egy alakja van, az európai zene mollban mindjárt három változattal dolgozik. Az ok: a természetes mollban hiányzik a 7. és a 8. fok közötti félhangos vezetőhang (a <code>G → A</code> egészhang, és gyengébben húz, mint a <code>Gisz → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Természetes moll:</strong> szigorúan a párhuzamos dúr előjegyzését használja (<code>a-h-c-d-e-f-g-a</code>, szolmizálva <em>lá-ti-dó-ré-mi-fá-szó-lá</em>). Lágy, archaikus, népdalszerű.</li>
+        <li><strong>Összhangzatos moll:</strong> felemeli a 7. fokot (<code>g → gisz</code>, <em>szó → szi</em>), hogy az V. fokon valódi <strong>dúr domináns (E7)</strong> szülessen. Az <code>f</code> és a <code>gisz</code> között jellegzetesen drámai másfél hangos lépés keletkezik.</li>
+        <li><strong>Dallamos moll:</strong> hajlékony ének- és basszusvonalakhoz elsimítja ezt az ugrást: felfelé a 6. fokot is felemeli (<code>f → fisz, g → gisz</code>, <em>fá → fi, szó → szi</em>); a klasszikus zenében lefelé többnyire természetesen tér vissza. A jazzben a felemelt alak végig megmarad.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Természetes a-moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Összhangzatos a-moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Dallamos a-moll</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Rokonságok és moduláció</span>
+        <span class="k-ratio-chip">Hangnemváltás</span>
+      </div>
+      <h4>Hogyan függenek össze a hangnemek, és hogyan mennek át egymásba</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Párhuzamos hangnem (3 félhanggal mélyebben)</strong>
+          Pontosan ugyanaz a hangkészlete és az előjegyzése: <code>C-dúr ↔ a-moll</code>, <code>G-dúr ↔ e-moll</code>. Az átmenet gyakran teljesen észrevétlen, elég hozzá a súlypont áthelyezése.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Azonos alaphangú hangnem (maggiore–minore)</strong>
+          Ugyanazon a központon marad, de dúr és moll között vált: <code>C-dúr ↔ c-moll</code> (különbség: 3 előjegyzés!). Erős érzelmi színváltás (kivilágosodás, mint a „pikárdiai terc”, vagy elsötétülés).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kvintrokonság (szomszédok a körön)</strong>
+          A kör pontosan bal vagy jobb oldali szomszédai (<code>C-dúr ↔ G-dúr</code> vagy <code>F-dúr</code>) egyetlen hangban különböznek. Közös akkordokon át (pl. <code>Am</code>) folyékony, átértelmező modulációk sikerülnek.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tercrokonság és közvetlen rükkung</strong>
+          A terclépések (pl. <code>C-dúr → Asz-dúr</code> vagy <code>E-dúr</code>) egyszerre sok előjegyzést cserélnek ki, és mozibűvöletet teremtenek. A <em>rükkung</em>, vagyis az egész hangnem eltolása (+1 vagy +2 félhang a dal végén), egy csapásra növeli az energiát.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Maggiore–minore: C ↔ c</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Tercrokonság: C → Asz → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transzponáló hangszerek és hangzás</span>
+        <span class="k-ratio-chip">Gyakorlat az együttesben</span>
+      </div>
+      <h4>Miért olvasnak a fúvósok más hangnemet, mint a zongora</h4>
+      <p>
+        Míg a zongorát, a hegedűt vagy a fuvolát <strong>C-ben (hangzó magasságban)</strong> írják, sok fúvós hangszer transzponáltan olvas, hogy ugyanaz a fogás a különböző méretű hangszereken is ugyanaz az írott hang maradjon:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B hangszerek (trombita, klarinét, tenorszaxofon):</strong> az írott <code>C</code> hangzó <code>B (Bb)</code> – trombitán és klarinéton egy nagy szekunddal mélyebben, tenorszaxofonon még egy oktávval (nagy nóna). Ha a zenekar <code>B-dúrban (2♭)</code> szól, a trombitás kényelmesen <code>C-dúrt (előjegyzés nélkül)</code> olvas!</li>
+        <li><strong>Esz hangszerek (altszaxofon, baritonszaxofon):</strong> az írott <code>C</code> hangzó <code>Esz (Eb)</code> (altszaxofonon egy nagy szexttel, baritonszaxofonon még egy oktávval mélyebben). A hangzó <code>Esz-dúrhoz (3♭)</code> az altszaxofon könnyed <code>C-dúrt</code> olvas.</li>
+        <li><strong>F hangszerek (kürt, angolkürt):</strong> az írott <code>C</code> hangzó <code>F</code>, vagyis egy tiszta kvinttel mélyebb az írottnál.</li>
+      </ul>
+      <p class="k-tip"><strong>A hangnemek karaktere:</strong> a modern, egyenletesen temperált hangolás előtt minden hangnem érezhetően másként szólt az enyhén eltérő tercek és kvintek miatt (<em>a Desz-dúr bársonyosan lágy</em>, <em>a D-dúr ragyogó</em>). Ma számszerűen mind a 12 hangnem pontosan egyforma – sajátos karakterüket azonban továbbra is az <strong>énekhang és a hangszerek fekvései</strong> formálják (üres húrok, rezonanciák és megszokott felrakások).</p>
+    </article>
+  `;
 }
 });

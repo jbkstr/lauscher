@@ -2588,7 +2588,7 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
       nextCard.setAttribute("role", "button");
       nextCard.setAttribute("tabindex", "0");
       const nl = nextCard.querySelector(".bar-label");
-      if (nl) nl.textContent = tr("Gesucht", "Target", { ja: "今ここ", ko: "지금" });
+      if (nl) nl.textContent = tr("Gesucht", "Target", { ja: "今ここ", ko: "지금", hu: "Keresett" });
     }
     updateRhythmDictationPrompt(ex);
     // Taktweise nennt nur das Abzeichen den nächsten Takt („Takt 2 / 4“), die Frage bleibt gleich

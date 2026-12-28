@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi duuri voi kuulostaa surulliselta?",
     pt: "Por que uma música em maior pode soar triste?",
     ja: "長調なのに、なぜ悲しく聞こえる？",
-    ko: "장조는 왜 가끔 슬프게 들릴까요?"
+    ko: "장조는 왜 가끔 슬프게 들릴까요?",
+    hu: "Miért hangzik a dúr néha szomorúnak?"
   }),
   subtitle: text({
     "de": "Vier Akkorde, drei Fassungen. Was machen Tempo und Melodie mit der Stimmung?",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Neljä sointua, kolme versiota. Miten tempo ja melodia muuttavat tunnelmaa?",
     pt: "Quatro acordes, três versões. Como andamento e melodia mudam o clima?",
     ja: "4つのコード、3つのバージョン。テンポとメロディで気分はどう変わる？",
-    ko: "네 코드, 세 가지 버전. 빠르기와 멜로디는 분위기를 어떻게 바꿀까요?"
+    ko: "네 코드, 세 가지 버전. 빠르기와 멜로디는 분위기를 어떻게 바꿀까요?",
+    hu: "Négy akkord, három változat. Mit tesz a tempó és a dallam a hangulattal?"
   }),
   tag: text({
     "de": "Dur & Gefühl",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Duuri ja tunne",
     pt: "Maior e emoção",
     ja: "長調と気分",
-    ko: "장조와 감정"
+    ko: "장조와 감정",
+    hu: "Dúr és érzelem"
   }),
   render: articleBody(html({
     de: `
@@ -770,6 +773,41 @@ registerArticle({
         <h3>다시 승강장으로</h3>
         <p>C를 한 번 더 재생하고, 누군가 드디어 기차에서 내리는 모습을 떠올려 보세요. 그다음 같은 버전을 떠나는 기차의 모습과 함께 들어 보세요. 느낌이 달라지나요? 머릿속의 이야기도 느낌을 만들어요.</p>
         <p><strong>다음에 노래를 들을 때는</strong> 먼저 분위기를 말로 그려 보세요. 그다음 빠르기를 듣고 멜로디를 따라 불러 보세요. 마지막에야 끝 화음이 장화음인지 단화음인지 확인하세요. 그러면 헤어짐이 장조로 들려도 둘을 나누어 들을 수 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hallási kísérlet</span>
+        <h2>Viszontlátás vagy búcsú?</h2>
+        <p class="article-lead">Két ember integet egymásnak a peronon. Most érkezik a vonat, vagy éppen indul? Hallgasd meg mindkét változatot. Szerinted melyik melyik jelenethez illik?</p>
+
+        <div class="article-highlight-box">
+          <h3>Mi változik másodszorra?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Lendületesen</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Lassan</button>
+          </div>
+        </div>
+
+        <p>Mindkét változatban ezt hallod: <strong>C-dúr, F-dúr, G-dúr és újra C-dúr</strong>. Még a legmagasabb hangok is pontosan ugyanúgy emelkednek. A B-ben azonban két és félszer annyi idő telik el a következő akkordig. Énekeld a legmagasabb hangot. Érzed a harmadik akkordnál, milyen sokáig vársz az utolsó hangra?</p>
+
+        <h3>Mit árul el a „dúr” szó?</h3>
+        <p>Ha együtt játszod a C, az E és a G hangot, C-dúr hármashangzatot hallasz. Az E egy nagy terccel van a C fölött. Erről ismered fel itt a dúrt. Hogy a zene vidámnak, nyugodtnak vagy borongósnak hat-e rád, az attól is függ, <strong>hogyan mozognak a hangok</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Most kövesd a legmagasabb hangot</h3>
+          <p>Hasonlítsd össze a B-t és a C-t. Mindkettő egyformán lassú. Dúdold előbb az egyik vonalat, aztán a másikat.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Felfelé</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Lefelé</button>
+          </div>
+        </div>
+
+        <p>A B-ben a felső szólam lépésről lépésre emelkedik az alaphangig <strong>(G – A – H – C)</strong>. A C-ben ereszkedik <strong>(C – A – G – E)</strong>. Az összes többi szólam ugyanaz marad. Az ereszkedő vonal sóhajnak hangozhat. Talán megkönnyebbülést is hallasz benne.</p>
+        <p>Próbáld ki a saját hangoddal. Mondd ki kétszer: „Viszlát!”, egyszer gyorsan és emelkedő hanggal, aztán lassan és ereszkedő hanggal. Másodszorra talán már egy kis búcsú is cseng benne. Az ilyen ismerős mozgásokat egy dallamban is meghallhatjuk.</p>
+        <h3>Vissza a peronra</h3>
+        <p>Játszd le még egyszer a C-t, és képzeld el, hogy végre leszáll valaki a vonatról. Aztán hallgasd meg ugyanazt a változatot az induló vonat képével. Megváltozik a benyomásod? A fejedben lévő történet is alakítja, amit érzel.</p>
+        <p><strong>A következő dalnál</strong> előbb írd le a hangulatot. Aztán figyelj a tempóra, és énekeld a dallamot. Csak utána nézd meg, dúr vagy moll-e a záróakkord. Így szét tudod választani a kettőt, akkor is, ha egy búcsú dúrban szól.</p>
       </div>
     `
   }))

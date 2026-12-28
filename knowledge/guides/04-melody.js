@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     fi: "Näin se toimii: Melodiat",
     pt: "Como funciona • Melodias",
     ja: "仕組み • メロディ",
-    ko: "안내 • 멜로디"
+    ko: "안내 • 멜로디",
+    hu: "Útmutató • Dallamok"
   }),
   title: text({
     "de": "So funktioniert das Melodie-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     fi: "Näin melodiaharjoitus toimii",
     pt: "Como funciona o treino de melodias",
     ja: "メロディの練習の仕組み",
-    ko: "멜로디 연습은 이렇게 해요"
+    ko: "멜로디 연습은 이렇게 해요",
+    hu: "Így működik a dallamgyakorlat"
   }),
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     fi: "Yhdistät solmisaatiokorvasi oikeisiin musiikillisiin fraaseihin suoraan viiden viivan nuottiviivastolla: lyhyen kadenssin ja yhden tahdin sisäänlaskun jälkeen kuulet fraasin ja ratkaiset sen sävel kerrallaan. Muissa harjoituksissa vertaat fraaseja, seuraat yksittäisiä stemmoja ja laulat.",
     pt: "Junte o ouvido de solfejo com frases musicais de verdade, direto na pauta de 5 linhas: depois de uma cadência curta e um compasso de contagem, você ouve uma frase e a resolve nota por nota. Outros exercícios são para comparar frases, seguir uma voz e cantar.",
     ja: "階名を聴き取る耳を、本物のフレーズと五線に結びつけます。短いカデンツと1小節のカウントのあとにフレーズが流れ、1音ずつ解いていきます。ほかの練習では、フレーズを比べたり、1つの声部を追ったり、歌ったりします。",
-    ko: "계이름을 듣는 귀와 진짜 박자 감각을 오선 위에서 하나로 이어요. 짧은 화음 진행과 예비 박 한 마디 다음에 프레이즈가 들리고, 한 음씩 풀어 가요. 비교하기, 한 성부 골라 듣기, 노래하기 연습도 있어요."
+    ko: "계이름을 듣는 귀와 진짜 박자 감각을 오선 위에서 하나로 이어요. 짧은 화음 진행과 예비 박 한 마디 다음에 프레이즈가 들리고, 한 음씩 풀어 가요. 비교하기, 한 성부 골라 듣기, 노래하기 연습도 있어요.",
+    hu: "Itt a szolmizációs hallásodat valódi ütemérzékkel kötöd össze, közvetlenül a vonalrendszerben: egy rövid kadencia és egy ütem beszámolás után hallasz egy frázist, és hangról hangra megoldod. Ehhez jönnek az összehasonlító, az egyes szólamokat kihallgató és az éneklős gyakorlatok."
   }),
   sections: html({
     de: `
@@ -728,6 +731,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>재즈 프레이즈:</strong> 짧은 재즈 동기를 알아듣기부터 채우기, 스윙 받아쓰기까지 해요.</li>
         <li><strong>한 성부 따라 부르기:</strong> 여러 성부를 듣고, 문제에 나온 성부만 불러요. 음의 순서만 채점해요.</li>
         <li><strong>멜로디 맞혀 부르기:</strong> Lauscher가 짧은 멜로디를 들려주면 따라 불러요. 마이크로 음마다 결과를 알려 줘요.</li>
+      </ul>
+    `,
+    hu: `
+      <h3>Dallamok megoldása hallás után</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadencia, beszámolás és valódi vonalrendszer:</strong> egy viszonyító kadencia (<code>I – vi – IV – V</code>) ráhangolja a füled a hangnemre. 1 ütem beszámolás után megszólal egy rövid frázis, és kottaképként is megjelenik az ötvonalas rendszerben.</li>
+        <li><strong>2. Választható dallamstílusok:</strong> a választóoldalon ezek közül választhatsz: <strong>Ritmikus dallam</strong> (a hangértékek már a kottában állnak, a hangmagasságra figyelsz), <strong>Teljes diktálás</strong> (a hangmagasságot a klaviatúrán <em>és</em> alatta a hangértéket – <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> – tetszőleges sorrendben oldod meg) és <strong>Egyenletes (alapok)</strong> (nyugodt félkották kezdésnek).</li>
+        <li><strong>3. Megoldás lépésről lépésre a kottában:</strong> amint megoldottál egy hangot, közvetlenül a hangjegy alatt megjelenik a szolmizációs neve (vagy fokszáma, <code>1–7</code>), és a fókusz a következő kérdőjelre lép.</li>
+        <li><strong>4. Ismétlés és egyes hangok megkoppintása:</strong> a <strong>▶ Lejátszás</strong> gombbal újra meghallgathatod az egész frázist, a haladásod elvesztése nélkül. A <strong>Hang újra</strong> (vagy egy már megoldott, illetve aktív hangjegy megkoppintása) célzottan csak azt a hangot játssza le, rövid előlüktetéssel.</li>
+      </ul>
+
+      <h3>Szintek, hangnemek és vezérlés</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint – Dó–Fá:</strong> rövid frázisok az alsó tetrachordból (<code>dó, ré, mi, fá</code>).</li>
+        <li><strong>2. szint – Szó–Dó:</strong> rövid frázisok a felső tartományból az oktávig (<code>szó, lá, ti, dó</code>).</li>
+        <li><strong>3. szint – Teljes hangnem:</strong> mind a hét szolmizációs hang (<code>dó</code>-tól <code>dó</code>-ig).</li>
+        <li><strong>4. szint – Összhangzatos moll:</strong> a moll skála felemelt vezetőhanggal (<code>szi</code>).</li>
+        <li><strong>5. és 6. szint – Hosszú frázisok:</strong> több hang és hármashangzat-ugrások, előbb dúrban, aztán összhangzatos mollban.</li>
+        <li><strong>Hangnem és terjedelem:</strong> a szintek listája fölött választhatsz: <strong>C-dúr / c-moll</strong> vagy <strong>Véletlen hangnemek</strong>, és <strong>1 oktáv</strong> vagy <strong>Több oktáv</strong>. A haladás minden összeállításnál külön számít. Az „Ezt is gyakoroltad” felirat minden szintnél megnevezi a többi összeállítást, amelyet már ismersz.</li>
+        <li><strong>Segítségek:</strong> felül állítod a <strong>hangnemet</strong>, a <strong>lüktetést (be/ki)</strong> és a <strong>tempót (BPM)</strong>; alul van a <strong>Tonika (alaphang)</strong>, az <strong>automatikus továbblépés</strong> (balra), a <strong>Csak hallgatás</strong> és a <strong>kategóriavizsga</strong>.</li>
+      </ul>
+
+      <h3>Dallamok összehasonlítása és leírása</h3>
+      <p><strong>Hibakeresés hallás után:</strong> hasonlítsd össze az A-t a B-vel. A 3. szinten két-két ütés alkot egy ütemet. Az 5. szinten csak egy változatot hallasz. Számold a hangokat balról, és találd meg a hibásat.</p>
+      <p><strong>Zenei jellemzők:</strong> erősödik vagy halkul a frázis? Az artikulációnál a résekre figyelj, a tempónál a hangok kezdete közötti távolságokra. A záróhang fölötti terc segít megkülönböztetni a dúrt a molltól.</p>
+
+      <h3>Többszólamúság, jazz és éneklés</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hallgasd a szólamokat:</strong> több szólam szól együtt. Válaszd ki a megnevezett szólam kottaképét.</li>
+        <li><strong>Két hallgatási kérdés:</strong> hallgass meg egy frázist, és válaszolj mindkét kérdésre, mielőtt ellenőrzöd.</li>
+        <li><strong>Jazzfrázisok:</strong> rövid jazzmotívumok, a felismeréstől a kiegészítésen át a swingdiktálásig.</li>
+        <li><strong>Egy szólam utánaéneklése:</strong> hallgass meg több szólamot, majd énekeld el egyedül a kérdezettet. Csak a hangok sorrendje számít.</li>
+        <li><strong>Dallamok eltalálása:</strong> a Lauscher eljátszik egy rövid dallamot, te pedig utánaénekled. A mikrofonon keresztül minden hanghoz visszajelzést kapsz.</li>
       </ul>
     `
   })

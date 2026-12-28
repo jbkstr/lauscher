@@ -25,7 +25,8 @@ registerArticle({
     fi: "Musiikin muistisäännöt ja muistikikat",
     pt: "Truques de memória para a música",
     ja: "音楽の覚え方と記憶のコツ",
-    ko: "음악 공부 암기법"
+    ko: "음악 공부 암기법",
+    hu: "Emlékeztetők a zenetanuláshoz"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Tuttuja muistilauseita kvinttiympyrään, nuotinlukuun, vapaisiin kieliin, intervalleihin ja rytmiin",
     pt: "Frases para lembrar o círculo das quintas, o pentagrama, as cordas soltas, os intervalos e o ritmo",
     ja: "五度圏、五線の読み方、開放弦、音程、リズムの、昔からの覚え方",
-    ko: "5도권, 음자리표, 줄, 음정, 리듬을 쉽게 외우는 방법"
+    ko: "5도권, 음자리표, 줄, 음정, 리듬을 쉽게 외우는 방법",
+    hu: "A legjobb mondatok a kvintkörhöz, a kulcsokhoz, a húrokhoz, a hangközökhöz és a ritmushoz"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Muistin tuki ja harjoittelu",
     pt: "Memória e prática",
     ja: "覚え方と練習",
-    ko: "암기법과 실전"
+    ko: "암기법과 실전",
+    hu: "Emlékeztetők és gyakorlat"
   }),
   render: articleBody(html({
     de: `
@@ -2997,6 +3000,163 @@ registerArticle({
               • <strong>장3화음 = 4 + 3</strong> (먼저 장3도, 그다음 단3도)<br>
               • <strong>단3화음 = 3 + 4</strong> (먼저 단3도, 그다음 장3도)<br>
               • <strong>감3화음 = 3 + 3</strong> • <strong>증3화음 = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Emlékeztetők és gyakorlat</span>
+        <h2>Emlékeztetők a zenetanuláshoz: tudás, amely azonnal megmarad</h2>
+        <p class="article-lead">
+          Miért jegyzünk meg tíz másodperc alatt egy vicces mondatot egy fürge cicáról – miközben a száraz betűsorok öt perc múlva már el is tűntek? Az agyunk szereti a <strong>képeket, a történeteket, a rímeket és a ritmust</strong>. Itt egy helyen megtalálod a leghasznosabb emlékeztetőket kottához, hangnemekhez, húrokhoz és hangközökhöz.
+        </p>
+
+        <h3>1. Kvintkör és a hangnemek előjegyzése</h3>
+        <p>
+          A kvintkörben a hangnemek az óramutató járásával megegyező irányban tiszta kvintekkel lépnek felfelé (minden lépésnél eggyel több a <strong>♯</strong>), ellenkező irányban kvintekkel lefelé (minden lépésnél eggyel több a <strong>♭</strong>):
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Keresztes hangnemek (1♯–6♯): G – D – A – E – H – Fisz</h5>
+            <p>
+              <strong>„<u>G</u>yere, <u>D</u>alolj <u>A</u>z <u>E</u>rdőben <u>H</u>alkan <u>F</u>ütyülve!”</strong><br>
+              <em>A keresztek sorrendje:</em> „<strong>F</strong>ürge <strong>C</strong>ica <strong>G</strong>ombolyagot <strong>D</strong>obál, <strong>A</strong>ztán <strong>E</strong>ste <strong>H</strong>everészik.”<br>
+              Kiindulás a C-dúr (nincs előjegyzés) → 1♯ = G-dúr, 2♯ = D-dúr, 3♯ = A-dúr, 4♯ = E-dúr, 5♯ = H-dúr, 6♯ = Fisz-dúr.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Bés hangnemek (1♭–6♭): F – B – Esz – Asz – Desz – Gesz</h5>
+            <p>
+              <strong>„<u>F</u>áradt <u>B</u>éka <u>E</u>ste <u>A</u>lszik, <u>D</u>élben <u>G</u>uggol.”</strong><br>
+              <em>A bék sorrendje:</em> „<strong>B</strong>átor <strong>E</strong>gér <strong>A</strong>lmát <strong>D</strong>ézsmál, <strong>G</strong>esztenyét <strong>C</strong>ipel <strong>F</strong>észkébe.”<br>
+              1♭ = F-dúr, 2♭ = B-dúr, 3♭ = Esz-dúr, 4♭ = Asz-dúr, 5♭ = Desz-dúr, 6♭ = Gesz-dúr.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Két gyors profi trükk a hangnem leolvasásához a kotta elején</h4>
+          <ul class="article-steps-list">
+            <li><strong>Kereszteknél (♯):</strong> az előjegyzés jobb szélén álló <em>legutolsó kereszt</em> mindig a <strong>vezetőhang (VII. fok)</strong>. Lépj onnan <strong>egy félhanggal feljebb</strong> – és már meg is van a dúr hangnem! (Példa: az utolsó kereszt a <em>Cisz</em> → egy félhanggal feljebb = <strong>D-dúr</strong>.)</li>
+            <li><strong>Béknél (♭):</strong> az <em>utolsó előtti ♭</em> közvetlenül elárulja a dúr hangnem nevét! (Példa: 3 bé = B, <strong>Esz</strong>, Asz → <strong>Esz-dúr</strong>. Csak az 1♭ = <strong>F-dúr</strong> esetet kell külön megjegyezned.)</li>
+            <li><strong>A párhuzamos moll hangnem megkeresése:</strong> számolj a dúr alaphangjától <strong>3 félhangot (egy kis tercet) lefelé</strong> (vagy olvasd le a VI. fokon: C-dúr → a-moll, G-dúr → e-moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Tovább az interaktív kvintkörhöz</button>
+        </div>
+
+        <h3>2. Vonalak és vonalközök violin-, basszus- és altkulcsban</h3>
+        <p>
+          Kottaolvasáskor nem kell minden vonalat külön leszámolnod – ezekkel a mondatokkal (mindig <strong>alulról felfelé</strong> olvasva) azonnal biztos támpontod van:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Violinkulcs • 4 vonalköz: F – A – C – E</strong>
+              <span>Alulról felfelé olvasva az angol <strong>„FACE”</strong> (arc) szót adja ki – vagy ezt a mondatot: <em>„<strong>F</strong>áradt <strong>A</strong> <strong>C</strong>ica <strong>E</strong>ste.”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Violinkulcs • 5 vonal: E – G – H – D – F</strong>
+              <span><em>„<strong>E</strong>gy <strong>G</strong>ólya <strong>H</strong>ajnalban <strong>D</strong>alolva <strong>F</strong>ürdik.”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basszuskulcs • 5 vonal: G – H – D – F – A</strong>
+              <span><em>„<strong>G</strong>azdag <strong>H</strong>úsleves <strong>D</strong>élben <strong>F</strong>riss <strong>A</strong>sztalon.”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Basszuskulcs • 4 vonalköz: A – C – E – G</strong>
+              <span><em>„<strong>A</strong>pró <strong>C</strong>inke <strong>E</strong>ste <strong>G</strong>ubbaszt.”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>A 3 kulcs támpontja (G-, F- és C-kulcs)</strong>
+              <span>• <strong>Violinkulcs = G-kulcs:</strong> a csigavonal a 2. vonalat (<strong>g'</strong>) öleli körül.<br>• <strong>Basszuskulcs = F-kulcs:</strong> a két pont a 4. vonalat (<strong>f</strong>) fogja közre. <em>Átszámítási trükk:</em> a basszuskulcsban minden hang neve <strong>két fokkal (egy terccel) magasabb</strong>, mint ugyanazon a helyen a violinkulcsban (legalsó vonal: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altkulcs = C-kulcs:</strong> a középső bemélyedés pontosan a 3. vonalra mutat = ez az <strong>egyvonalas C (c')</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Üres húrok gitáron, basszusgitáron, vonósokon és ukulelén</h3>
+        <p>
+          A húrokra szóló mondatokat alapesetben <strong>a legmélyebb (legvastagabb) húrtól a legmagasabb (legvékonyabb) felé</strong> mondjuk:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitár (6 húr: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>z <strong>A</strong> <strong>D</strong>allam <strong>G</strong>itáron <strong>H</strong>angzik <strong>E</strong>l.”</em></li>
+          <li><strong>Basszusgitár és nagybőgő (4 húr: E – A – D – G):</strong> <em>„<strong>E</strong>z <strong>A</strong> <strong>D</strong>allam <strong>G</strong>ördül.”</em> – ugyanaz, mint a gitár négy mély húrja (csupa tiszta kvart felfelé).</li>
+          <li><strong>Hegedű (4 húr: G – D – A – E):</strong> <em>„<strong>G</strong>yere, <strong>D</strong>alolj <strong>A</strong>z <strong>E</strong>rdőben!”</em> – pontosan a kvintkör első négy lépése tiszta kvintekkel felfelé!</li>
+          <li><strong>Brácsa és cselló (4 húr: C – G – D – A):</strong> <em>„<strong>C</strong>ica <strong>G</strong>ombolyagot <strong>D</strong>obál <strong>A</strong>lattam.”</em> – ugyancsak tiszta kvintek felfelé, C-től.</li>
+          <li><strong>Ukulele (4 húr C-hangolásban: G – C – E – A):</strong> <em>„<strong>G</strong>yors <strong>C</strong>ica <strong>E</strong>ste <strong>A</strong>lszik.”</em> – és a négy üres húr hangzása pontosan illik a <em>„My Dog Has Fleas”</em> dallamára!</li>
+        </ul>
+
+        <h3>4. Hangközök felismerése dalkezdetekről</h3>
+        <p>
+          A hallásod legerősebb kapaszkodói azok az ismert dallamok, amelyeknek az első két hangja éppen a keresett hangközt adja. Koppints egy hangközre, és azonnal meghallgathatod:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kis szekund (1 félhang) és nagy szekund (2 félhang)</strong>
+              <span>• <strong>Kis szekund:</strong> <em>A cápa (Jaws)</em> felfelé / <em>Für Elise</em> lefelé.<br>• <strong>Nagy szekund:</strong> <em>János bácsi</em> (1. → 2. hang) vagy <em>Happy Birthday</em> (az ismételt hang után).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ k2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kis terc (3 félhang) és nagy terc (4 félhang)</strong>
+              <span>• <strong>Kis terc:</strong> <em>Greensleeves</em> felfelé / <em>Zsipp-zsupp, kender-zsupp</em> vagy <em>Hey Jude</em> lefelé (szó–mi).<br>• <strong>Nagy terc:</strong> <em>Boci, boci tarka</em> vagy <em>Oh When the Saints</em> (felfelé), <em>Summertime</em> (lefelé).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ N3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tiszta kvart (5 félhang) és tritónusz (6 félhang)</strong>
+              <span>• <strong>Kvart:</strong> <em>Nászinduló (Lohengrin)</em> vagy <em>Amazing Grace</em>.<br>• <strong>Tritónusz (bőv. 4 / szűk. 5):</strong> <em>A Simpson család („The Simp-sons”)</em> vagy <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritónusz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kvint (7 félhang), szext (9 félhang) és oktáv (12 félhang)</strong>
+              <span>• <strong>Kvint:</strong> <em>Ábécédé, rajtam kezdé</em> vagy <em>Star Wars (főtéma)</em>.<br>• <strong>Nagy szext (9 félhang):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktáv (12 félhang):</strong> <em>Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Kvint</button>
+          </div>
+        </div>
+
+        <h3>5. Modális hangsorok, hármashangzatok és ritmusnevek</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>A 7 modális hangsor (módusz) helyes sorrendben</h5>
+            <p>
+              A <strong>C – D – E – F – G – A – H</strong> fehér billentyűkből levezetve:<br>
+              <strong><u>I</u>ón – <u>D</u>ór – <u>F</u>ríg – <u>L</u>íd – <u>M</u>ixolíd – <u>E</u>ol – <u>L</u>okriszi</strong><br>
+              Emlékeztető: <em>„<strong>I</strong>ldi <strong>D</strong>élben <strong>F</strong>agyit <strong>L</strong>akmározott, <strong>M</strong>ari <strong>E</strong>pret <strong>L</strong>opkodott.”</em><br>
+              <strong>Hallás utáni rövidítés a karakterhanggal:</strong><br>
+              • dúr + magas <strong>♯4</strong> (lebegő) = <strong>líd</strong><br>
+              • dúr + mély <strong>♭7</strong> (bluesos, rockos) = <strong>mixolíd</strong><br>
+              • moll + világos <strong>♮6</strong> = <strong>dór</strong><br>
+              • moll + sötét <strong>♭2</strong> (flamenco) = <strong>fríg</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ritmusnevek, szavak és a hármashangzatok képlete</h5>
+            <p>
+              <strong>Mondjuk a ritmust, ne számoljuk:</strong><br>
+              • Negyed (♩): <em>„tá”</em> / <em>„Lépj!”</em><br>
+              • Nyolcadpár (♪♪): <em>„ti-ti”</em> / <em>„al-ma”</em><br>
+              • Nyolcadtriola (3 egy ütésre): <em>„tri-o-la”</em> / <em>„ka-ka-ó”</em><br>
+              • Négy tizenhatod (4 egy ütésre): <em>„ti-ri-ti-ri”</em> / <em>„cso-ko-lá-dé”</em><br>
+              <strong>Hármashangzatok távolságai (félhangban):</strong><br>
+              • <strong>Dúr = 4 + 3</strong> (előbb nagy terc, aztán kis terc)<br>
+              • <strong>Moll = 3 + 4</strong> (előbb kis terc, aztán nagy terc)<br>
+              • <strong>Szűkített = 3 + 3</strong> • <strong>Bővített = 4 + 4</strong>
             </p>
           </div>
         </div>

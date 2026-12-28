@@ -1871,4 +1871,114 @@ registerCircle({
       "trick": "이것만은 외워 두세요. ♭이 1개면 언제나 바장조예요.",
       "vibe": "따뜻하고 전원 같은 소리예요. 합창, 호른, 포크 발라드에서 사랑받아요."
     }
+  },
+  hu: {
+    "C": {
+      "sig": "nincs előjegyzés",
+      "major": "C-dúr",
+      "minor": "a-moll",
+      "enharmonic": "",
+      "acc": "Se kereszt, se bé (csak a zongora fehér billentyűi)",
+      "trick": "A kvintkör nullpontja 12 óránál: a módosítatlan törzshangok jelentik a kiindulást minden más hangnemhez.",
+      "vibe": "Nyitott, semleges, ideális kezdéshez, kórushoz és klasszikus etűdökhöz."
+    },
+    "G": {
+      "sig": "1 kereszt (♯)",
+      "major": "G-dúr",
+      "minor": "e-moll",
+      "enharmonic": "",
+      "acc": "1♯: fisz (G vezetőhangja)",
+      "trick": "Az utolsó kereszt (fisz) + 1 félhang felfelé = G-dúr.",
+      "vibe": "Kedvelt akusztikus gitáron, vonósokon, a népzenében és a popban."
+    },
+    "D": {
+      "sig": "2 kereszt (♯)",
+      "major": "D-dúr",
+      "minor": "h-moll",
+      "enharmonic": "",
+      "acc": "2♯: fisz, cisz",
+      "trick": "Az utolsó kereszt cisz → egy félhanggal feljebb van a D-dúr.",
+      "vibe": "A vonósok, a rock és az ünnepi zene ragyogó hangneme."
+    },
+    "A": {
+      "sig": "3 kereszt (♯)",
+      "major": "A-dúr",
+      "minor": "fisz-moll",
+      "enharmonic": "",
+      "acc": "3♯: fisz, cisz, gisz",
+      "trick": "Utolsó kereszt = gisz → egy félhanggal feljebb = A-dúr.",
+      "vibe": "Meleg és ragyogó gitáron, hegedűn és énekben."
+    },
+    "E": {
+      "sig": "4 kereszt (♯)",
+      "major": "E-dúr",
+      "minor": "cisz-moll",
+      "enharmonic": "",
+      "acc": "4♯: fisz, cisz, gisz, disz",
+      "trick": "Utolsó kereszt = disz → egy félhanggal feljebb = E-dúr.",
+      "vibe": "A gitár, a blues és a rock erős otthona (üres mély E-húr)."
+    },
+    "B": {
+      "sig": "5 kereszt (♯) / 7♭",
+      "major": "H-dúr",
+      "minor": "gisz-moll",
+      "enharmonic": "Enharmonikusan: Cesz-dúr (7♭) / asz-moll",
+      "acc": "5♯: fisz, cisz, gisz, disz, aisz",
+      "trick": "Utolsó kereszt = aisz → egy félhanggal feljebb = H-dúr.",
+      "vibe": "Zongorán az 5 fekete billentyű miatt meglepően kényelmes."
+    },
+    "F#": {
+      "sig": "6 kereszt / 6 bé",
+      "major": "Fisz-dúr",
+      "minor": "disz- / esz-moll",
+      "enharmonic": "Enharmonikus híd 6 óránál: a Fisz-dúr (6♯) pontosan úgy szól, mint a Gesz-dúr (6♭: Gesz–Asz–B–Cesz–Desz–Esz–F).",
+      "acc": "6♯: fisz, cisz, gisz, disz, aisz, eisz  (vagy 6♭: b, esz, asz, desz, gesz, cesz)",
+      "trick": "Pontosan szemközt a C-dúrral (tritónuszpólus!): innentől többnyire kényelmesebb béket olvasni.",
+      "vibe": "Gazdag, csillogó szín – kedvelt a gospelben, az R&B-ben és az impresszionizmusban."
+    },
+    "Db": {
+      "sig": "5 bé (♭) / 7♯",
+      "major": "Desz-dúr",
+      "minor": "b-moll",
+      "enharmonic": "Enharmonikusan: Cisz-dúr (7♯) / aisz-moll",
+      "acc": "5♭: b, esz, asz, desz, gesz",
+      "trick": "Az utolsó előtti bé a desz → tehát Desz-dúr!",
+      "vibe": "Bársonyos, romantikus – jazz-zongoristák és soulballadák kedvence."
+    },
+    "Ab": {
+      "sig": "4 bé (♭)",
+      "major": "Asz-dúr",
+      "minor": "f-moll",
+      "enharmonic": "",
+      "acc": "4♭: b, esz, asz, desz",
+      "trick": "Utolsó előtti bé = asz → Asz-dúr.",
+      "vibe": "Lágy és mély – jazzsztenderdek, soul és fúvósok klasszikusa."
+    },
+    "Eb": {
+      "sig": "3 bé (♭)",
+      "major": "Esz-dúr",
+      "minor": "c-moll",
+      "enharmonic": "",
+      "acc": "3♭: b, esz, asz",
+      "trick": "Utolsó előtti bé = esz → Esz-dúr.",
+      "vibe": "Nemes és hősies – rézfúvósoknak, altszaxofonnak és szimfóniáknak."
+    },
+    "Bb": {
+      "sig": "2 bé (♭)",
+      "major": "B-dúr",
+      "minor": "g-moll",
+      "enharmonic": "",
+      "acc": "2♭: b, esz",
+      "trick": "Utolsó előtti bé = b → B-dúr.",
+      "vibe": "A big bandek, a trombiták, a klarinétok és a modern jazz fő hangneme."
+    },
+    "F": {
+      "sig": "1 bé (♭)",
+      "major": "F-dúr",
+      "minor": "d-moll",
+      "enharmonic": "",
+      "acc": "1♭: b (a h-ból b lesz)",
+      "trick": "Az egyetlen, amelyet külön jegyezz meg: egy bé a kulcsnál mindig F-dúr (vagy párhuzamosa, d-moll).",
+      "vibe": "Meleg, pásztori szín, amelyet kórusok, kürtök és népi balladák kedvelnek."
+    }
   }}, "circleData");

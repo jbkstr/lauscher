@@ -548,7 +548,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
       nextCard.setAttribute("role", "button");
       nextCard.setAttribute("tabindex", "0");
       const nextLbl = nextCard.querySelector(".bar-label");
-      if (nextLbl) nextLbl.textContent = tr("Gesucht", "Target", { ja: "今ここ", ko: "지금" });
+      if (nextLbl) nextLbl.textContent = tr("Gesucht", "Target", { ja: "今ここ", ko: "지금", hu: "Keresett" });
     }
 
     updateRhythmDictationPrompt(ex);
@@ -1126,6 +1126,8 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "batida registrada" : "batidas registradas"}`;
     } else if (lang === "ja") {
       subEl.textContent = `${session.tapsMs.length}回記録しました`;
+    } else if (lang === "hu") {
+      subEl.textContent = `${session.tapsMs.length} ütés rögzítve`;
     } else if (lang === "ko") {
       subEl.textContent = `${session.tapsMs.length}번 기록했어요`;
     } else if (lang === "sv") {

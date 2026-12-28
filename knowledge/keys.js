@@ -25,7 +25,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "0 etumerkkiä",
       pt: "0 acidentes",
       ja: "調号なし",
-      ko: "조표 없음"
+      ko: "조표 없음",
+      hu: "Előjegyzés nélkül"
     }),
     majorName: text({
       "de": "C-Dur",
@@ -47,7 +48,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "C-duuri",
       pt: "Dó maior",
       ja: "ハ長調",
-      ko: "다장조"
+      ko: "다장조",
+      hu: "C-dúr"
     }),
     minorName: text({
       "de": "a-Moll",
@@ -69,7 +71,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "a-molli",
       pt: "Lá menor",
       ja: "イ短調",
-      ko: "가단조"
+      ko: "가단조",
+      hu: "a-moll"
     }),
     rootMidi: 60,
     minorMidi: 57,
@@ -93,7 +96,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Ei ylennyksiä eikä alennuksia (vain valkoiset koskettimet)",
       pt: "Sem sustenidos nem bemóis (só teclas brancas)",
       ja: "♯も♭もなし（白鍵だけ）",
-      ko: "♯도 ♭도 없어요 (원음만)"
+      ko: "♯도 ♭도 없어요 (원음만)",
+      hu: "Se kereszt, se bé az előjegyzésben (csak törzshangok)"
     }),
     chords: text({
       "de": "I C · ii Dm · iii Em · IV F · V G · vi Am",
@@ -115,7 +119,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I C · ii Dm · iii Em · IV F · V G · vi Am",
       pt: "I C · ii Dm · iii Em · IV F · V G · vi Am",
       ja: "I C · ii Dm · iii Em · IV F · V G · vi Am",
-      ko: "I C · ii Dm · iii Em · IV F · V G · vi Am"
+      ko: "I C · ii Dm · iii Em · IV F · V G · vi Am",
+      hu: "I C · ii Dm · iii Em · IV F · V G · vi Am"
     }),
     instrumentTip: text({
       "de": "Standard-Einstieg auf Klavier, Blockflöte & für Gesangs-Übungen",
@@ -137,7 +142,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Klassinen aloitussävellaji pianolla, nokkahuilulla ja äänenavauksessa",
       pt: "Ponto de partida clássico para piano, flauta doce e aquecimento vocal",
       ja: "ピアノ、リコーダー、発声練習の定番の出発点",
-      ko: "피아노, 리코더, 노래 연습을 시작하는 기본 조"
+      ko: "피아노, 리코더, 노래 연습을 시작하는 기본 조",
+      hu: "Szokásos kezdés zongorán, furulyán és énekgyakorlatokhoz"
     })
   },
   {
@@ -164,7 +170,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "G-duuri",
       pt: "Sol maior",
       ja: "ト長調",
-      ko: "사장조"
+      ko: "사장조",
+      hu: "G-dúr"
     }),
     minorName: text({
       "de": "e-Moll",
@@ -186,7 +193,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "e-molli",
       pt: "Mi menor",
       ja: "ホ短調",
-      ko: "마단조"
+      ko: "마단조",
+      hu: "e-moll"
     }),
     rootMidi: 55,
     minorMidi: 52,
@@ -210,7 +218,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "1♯: fis (G-duurin johtosävel)",
       pt: "1♯: Fá♯ (sensível que leva a Sol)",
       ja: "♯1つ：F#（Gへの導音）",
-      ko: "1♯: F♯ (G의 이끎음)"
+      ko: "1♯: F♯ (G의 이끎음)",
+      hu: "1♯: fisz (G vezetőhangja)"
     }),
     chords: text({
       "de": "I G · ii Am · iii Hm · IV C · V D · vi Em",
@@ -232,7 +241,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I G · ii Am · iii Hm · IV C · V D · vi Em",
       pt: "I G · ii Am · iii Bm · IV C · V D · vi Em",
       ja: "I G · ii Am · iii Bm · IV C · V D · vi Em",
-      ko: "I G · ii Am · iii Bm · IV C · V D · vi Em"
+      ko: "I G · ii Am · iii Bm · IV C · V D · vi Em",
+      hu: "I G · ii Am · iii Hm · IV C · V D · vi Em"
     }),
     instrumentTip: text({
       "de": "Sehr beliebt bei Streichern (leere G/D/A/E-Saiten) & Akustikgitarre",
@@ -254,7 +264,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Jousisoittajien (vapaat kielet G/D/A/E) ja akustisen kitaran suosikki",
       pt: "Queridinha das cordas com arco (cordas soltas Sol/Ré/Lá/Mi) e do violão",
       ja: "弦楽器（開放弦G/D/A/E）とアコースティックギターに愛される調",
-      ko: "현악기(개방현 G/D/A/E)와 어쿠스틱 기타에서 아주 인기 있어요"
+      ko: "현악기(개방현 G/D/A/E)와 어쿠스틱 기타에서 아주 인기 있어요",
+      hu: "Nagyon kedvelt a vonósoknál (üres G/D/A/E-húr) és akusztikus gitáron"
     })
   },
   {
@@ -281,7 +292,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "D-duuri",
       pt: "Ré maior",
       ja: "ニ長調",
-      ko: "라장조"
+      ko: "라장조",
+      hu: "D-dúr"
     }),
     minorName: text({
       "de": "h-Moll",
@@ -303,7 +315,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "h-molli",
       pt: "Si menor",
       ja: "ロ短調",
-      ko: "나단조"
+      ko: "나단조",
+      hu: "h-moll"
     }),
     rootMidi: 62,
     minorMidi: 59,
@@ -327,7 +340,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "2♯: fis, cis",
       pt: "2♯: Fá♯, Dó♯",
       ja: "2♯: F#, C#",
-      ko: "2♯: F♯, C♯"
+      ko: "2♯: F♯, C♯",
+      hu: "2♯: fisz, cisz"
     }),
     chords: text({
       "de": "I D · ii Em · iii F#m · IV G · V A · vi Hm",
@@ -349,7 +363,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I D · ii Em · iii F#m · IV G · V A · vi Hm",
       pt: "I D · ii Em · iii F♯m · IV G · V A · vi Bm",
       ja: "I D · ii Em · iii F#m · IV G · V A · vi Bm",
-      ko: "I D · ii Em · iii F♯m · IV G · V A · vi Bm"
+      ko: "I D · ii Em · iii F♯m · IV G · V A · vi Bm",
+      hu: "I D · ii Em · iii F#m · IV G · V A · vi Hm"
     }),
     instrumentTip: text({
       "de": "Brillante Orchester-Festtonart (Trompeten in D, Violine, Cello)",
@@ -371,7 +386,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Loistelias, juhlava orkesterisävellaji (barokkitrumpetit, viulu, sello)",
       pt: "Tonalidade festiva e brilhante da orquestra (trompetes barrocos, violino, violoncelo)",
       ja: "輝かしく祝祭的なオーケストラの調（バロックトランペット、ヴァイオリン、チェロ）",
-      ko: "화려한 오케스트라의 축제 조 (D조 트럼펫, 바이올린, 첼로)"
+      ko: "화려한 오케스트라의 축제 조 (D조 트럼펫, 바이올린, 첼로)",
+      hu: "Ragyogó, ünnepi zenekari hangnem (D trombiták, hegedű, cselló)"
     })
   },
   {
@@ -398,7 +414,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "A-duuri",
       pt: "Lá maior",
       ja: "イ長調",
-      ko: "가장조"
+      ko: "가장조",
+      hu: "A-dúr"
     }),
     minorName: text({
       "de": "fis-Moll",
@@ -420,7 +437,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "fis-molli",
       pt: "Fá♯ menor",
       ja: "嬰ヘ短調",
-      ko: "올림바단조"
+      ko: "올림바단조",
+      hu: "fisz-moll"
     }),
     rootMidi: 57,
     minorMidi: 54,
@@ -444,7 +462,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "3♯: fis, cis, gis",
       pt: "3♯: Fá♯, Dó♯, Sol♯",
       ja: "3♯: F#, C#, G#",
-      ko: "3♯: F♯, C♯, G♯"
+      ko: "3♯: F♯, C♯, G♯",
+      hu: "3♯: fisz, cisz, gisz"
     }),
     chords: text({
       "de": "I A · ii Hm · iii C#m · IV D · V E · vi F#m",
@@ -466,7 +485,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I A · ii Hm · iii C#m · IV D · V E · vi F#m",
       pt: "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m",
       ja: "I A · ii Bm · iii C#m · IV D · V E · vi F#m",
-      ko: "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m"
+      ko: "I A · ii Bm · iii C♯m · IV D · V E · vi F♯m",
+      hu: "I A · ii Hm · iii C#m · IV D · V E · vi F#m"
     }),
     instrumentTip: text({
       "de": "Offen, warm & brillant auf Gitarre und Streichinstrumenten",
@@ -488,7 +508,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Avoin, hehkuva ja vaivaton kitaralla ja jousilla",
       pt: "Aberta, luminosa e fácil no violão e nas cordas",
       ja: "ギターや弦楽器で、開放的に、輝かしく、楽に響く調",
-      ko: "기타와 현악기에서 열려 있고 따뜻하고 화려해요"
+      ko: "기타와 현악기에서 열려 있고 따뜻하고 화려해요",
+      hu: "Nyitott, meleg és ragyogó gitáron és vonós hangszereken"
     })
   },
   {
@@ -515,7 +536,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "E-duuri",
       pt: "Mi maior",
       ja: "ホ長調",
-      ko: "마장조"
+      ko: "마장조",
+      hu: "E-dúr"
     }),
     minorName: text({
       "de": "cis-Moll",
@@ -537,7 +559,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "cis-molli",
       pt: "Dó♯ menor",
       ja: "嬰ハ短調",
-      ko: "올림다단조"
+      ko: "올림다단조",
+      hu: "cisz-moll"
     }),
     rootMidi: 64,
     minorMidi: 61,
@@ -561,7 +584,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "4♯: fis, cis, gis, dis",
       pt: "4♯: Fá♯, Dó♯, Sol♯, Ré♯",
       ja: "4♯: F#, C#, G#, D#",
-      ko: "4♯: F♯, C♯, G♯, D♯"
+      ko: "4♯: F♯, C♯, G♯, D♯",
+      hu: "4♯: fisz, cisz, gisz, disz"
     }),
     chords: text({
       "de": "I E · ii F#m · iii G#m · IV A · V H · vi C#m",
@@ -583,7 +607,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I E · ii F#m · iii G#m · IV A · V H · vi C#m",
       pt: "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m",
       ja: "I E · ii F#m · iii G#m · IV A · V B · vi C#m",
-      ko: "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m"
+      ko: "I E · ii F♯m · iii G♯m · IV A · V B · vi C♯m",
+      hu: "I E · ii F#m · iii G#m · IV A · V H · vi C#m"
     }),
     instrumentTip: text({
       "de": "Klassische E-Gitarren-, Blues- & Rock-Tonart (leere tiefe E-Saite)",
@@ -605,7 +630,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Sähkökitaran, bluesin ja klassisen rockin sävellaji (vapaa matala E-kieli)",
       pt: "Tonalidade típica de guitarra, blues e rock clássico (corda Mi grave solta)",
       ja: "エレキギター、ブルース、クラシックロックの代表的な調（低いE弦の開放）",
-      ko: "일렉트릭 기타, 블루스, 록의 단골 조 (낮은 E 개방현)"
+      ko: "일렉트릭 기타, 블루스, 록의 단골 조 (낮은 E 개방현)",
+      hu: "Klasszikus elektromosgitár-, blues- és rockhangnem (üres mély E-húr)"
     })
   },
   {
@@ -632,7 +658,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "H-duuri (= Ces-duuri)",
       pt: "Si maior (= Dó♭ maior)",
       ja: "ロ長調（＝変ハ長調）",
-      ko: "나장조 (= 내림다장조)"
+      ko: "나장조 (= 내림다장조)",
+      hu: "H-dúr (= Cesz-dúr)"
     }),
     minorName: text({
       "de": "gis-Moll (= as-Moll)",
@@ -654,7 +681,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "gis-molli (= as-molli)",
       pt: "Sol♯ menor (= Lá♭ menor)",
       ja: "嬰ト短調（＝変イ短調）",
-      ko: "올림사단조 (= 내림가단조)"
+      ko: "올림사단조 (= 내림가단조)",
+      hu: "gisz-moll (= asz-moll)"
     }),
     rootMidi: 59,
     minorMidi: 56,
@@ -678,7 +706,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "5♯: fis, cis, gis, dis, ais (enharmonisesti Ces-duuri, 7♭)",
       pt: "5♯: Fá♯, Dó♯, Sol♯, Ré♯, Lá♯ (enarmônica de Dó♭ maior, com 7♭)",
       ja: "♯5つ：F#、C#、G#、D#、A#（異名同音の変ハ長調は♭7つ）",
-      ko: "5♯: F♯, C♯, G♯, D♯, A♯ (딴이름한소리: ♭ 7개의 내림다장조)"
+      ko: "5♯: F♯, C♯, G♯, D♯, A♯ (딴이름한소리: ♭ 7개의 내림다장조)",
+      hu: "5♯: fisz, cisz, gisz, disz, aisz (enharmonikusan: Cesz-dúr 7♭-vel)"
     }),
     chords: text({
       "de": "I H · ii C#m · iii D#m · IV E · V F# · vi G#m",
@@ -700,7 +729,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I H · ii C#m · iii D#m · IV E · V F# · vi G#m",
       pt: "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m",
       ja: "I B · ii C#m · iii D#m · IV E · V F# · vi G#m",
-      ko: "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m"
+      ko: "I B · ii C♯m · iii D♯m · IV E · V F♯ · vi G♯m",
+      hu: "I H · ii C#m · iii D#m · IV E · V F# · vi G#m"
     }),
     instrumentTip: text({
       "de": "Liegt durch alle 5 schwarzen Tasten erstaunlich bequem unter den Fingern am Klavier",
@@ -722,7 +752,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Pianolla yllättävän mukava sormille, koska kaikki 5 mustaa kosketinta osuvat luonnostaan kohdalleen",
       pt: "Surpreendentemente confortável no piano, porque os dedos caem naturalmente nas 5 teclas pretas",
       ja: "5つの黒鍵をすべて使うので、ピアノでは意外なほど指になじむ調",
-      ko: "검은건반 5개를 모두 써서 피아노에서 손에 놀랄 만큼 편하게 잡혀요"
+      ko: "검은건반 5개를 모두 써서 피아노에서 손에 놀랄 만큼 편하게 잡혀요",
+      hu: "Mind az 5 fekete billentyű miatt meglepően kényelmesen esik kézre a zongorán"
     })
   },
   {
@@ -749,7 +780,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Fis-duuri / Ges-duuri",
       pt: "Fá♯ maior / Sol♭ maior",
       ja: "嬰ヘ長調／変ト長調",
-      ko: "올림바장조 / 내림사장조"
+      ko: "올림바장조 / 내림사장조",
+      hu: "Fisz-dúr / Gesz-dúr"
     }),
     minorName: text({
       "de": "dis-Moll / es-Moll",
@@ -771,7 +803,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "dis-molli / es-molli",
       pt: "Ré♯ menor / Mi♭ menor",
       ja: "嬰ニ短調／変ホ短調",
-      ko: "올림라단조 / 내림마단조"
+      ko: "올림라단조 / 내림마단조",
+      hu: "disz-moll / esz-moll"
     }),
     rootMidi: 54,
     minorMidi: 51,
@@ -795,7 +828,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "6♯ (fis, cis, gis, dis, ais, eis) tai 6♭ (b, es, as, des, ges, ces)",
       pt: "6♯ (Fá♯, Dó♯, Sol♯, Ré♯, Lá♯, Mi♯) ou 6♭ (Si♭, Mi♭, Lá♭, Ré♭, Sol♭, Dó♭)",
       ja: "♯6つ（F#、C#、G#、D#、A#、E#）または♭6つ（Bb、Eb、Ab、Db、Gb、Cb）",
-      ko: "6♯ (F♯, C♯, G♯, D♯, A♯, E♯) 또는 6♭ (B♭, E♭, A♭, D♭, G♭, C♭)"
+      ko: "6♯ (F♯, C♯, G♯, D♯, A♯, E♯) 또는 6♭ (B♭, E♭, A♭, D♭, G♭, C♭)",
+      hu: "6♯ (fisz, cisz, gisz, disz, aisz, eisz) vagy 6♭ (b, esz, asz, desz, gesz, cesz)"
     }),
     chords: text({
       "de": "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm",
@@ -817,7 +851,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm",
       pt: "I F♯/G♭ · ii G♯m/A♭m · iii A♯m/B♭m · IV B/C♭ · V C♯/D♭ · vi D♯m/E♭m",
       ja: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
-      ko: "I F♯/G♭ · ii G♯m/A♭m · iii A♯m/B♭m · IV B/C♭ · V C♯/D♭ · vi D♯m/E♭m"
+      ko: "I F♯/G♭ · ii G♯m/A♭m · iii A♯m/B♭m · IV B/C♭ · V C♯/D♭ · vi D♯m/E♭m",
+      hu: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm"
     }),
     instrumentTip: text({
       "de": "Die Gegenüberstellung zu C-Dur im Zirkel (Tritonus-Pol!). Enharmonischer Brückenpunkt",
@@ -839,7 +874,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Kvinttiympyrässä täsmälleen C-duuria vastapäätä (tritonuksen päässä!). Enharmonian risteys",
       pt: "Exatamente do lado oposto a Dó maior no círculo (polo do trítono!). Encruzilhada enarmônica",
       ja: "五度圏でハ長調の真向かい（トライトーンの対極！）。異名同音の分かれ道",
-      ko: "5도권에서 다장조의 맞은편(트라이톤 거리!)이에요. 딴이름한소리로 이어지는 다리예요"
+      ko: "5도권에서 다장조의 맞은편(트라이톤 거리!)이에요. 딴이름한소리로 이어지는 다리예요",
+      hu: "A C-dúrral szemközt a körön (tritónuszpólus!). Enharmonikus átjáró"
     })
   },
   {
@@ -866,7 +902,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Des-duuri (= Cis-duuri)",
       pt: "Ré♭ maior (= Dó♯ maior)",
       ja: "変ニ長調（＝嬰ハ長調）",
-      ko: "내림라장조 (= 올림다장조)"
+      ko: "내림라장조 (= 올림다장조)",
+      hu: "Desz-dúr (= Cisz-dúr)"
     }),
     minorName: text({
       "de": "b-Moll (= ais-Moll)",
@@ -888,7 +925,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "b-molli (= ais-molli)",
       pt: "Si♭ menor (= Lá♯ menor)",
       ja: "変ロ短調（＝嬰イ短調）",
-      ko: "내림나단조 (= 올림가단조)"
+      ko: "내림나단조 (= 올림가단조)",
+      hu: "b-moll (= aisz-moll)"
     }),
     rootMidi: 61,
     minorMidi: 58,
@@ -912,7 +950,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "5♭: b, es, as, des, ges (enharmonisesti Cis-duuri, 7♯)",
       pt: "5♭: Si♭, Mi♭, Lá♭, Ré♭, Sol♭ (enarmônica de Dó♯ maior, com 7♯)",
       ja: "♭5つ：Bb、Eb、Ab、Db、Gb（異名同音の嬰ハ長調は♯7つ）",
-      ko: "5♭: B♭, E♭, A♭, D♭, G♭ (딴이름한소리: ♯ 7개의 올림다장조)"
+      ko: "5♭: B♭, E♭, A♭, D♭, G♭ (딴이름한소리: ♯ 7개의 올림다장조)",
+      hu: "5♭: b, esz, asz, desz, gesz (enharmonikusan: Cisz-dúr 7♯-tel)"
     }),
     chords: text({
       "de": "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
@@ -934,7 +973,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
       pt: "I D♭ · ii E♭m · iii Fm · IV G♭ · V A♭ · vi B♭m",
       ja: "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm",
-      ko: "I D♭ · ii E♭m · iii Fm · IV G♭ · V A♭ · vi B♭m"
+      ko: "I D♭ · ii E♭m · iii Fm · IV G♭ · V A♭ · vi B♭m",
+      hu: "I Db · ii Ebm · iii Fm · IV Gb · V Ab · vi Bbm"
     }),
     instrumentTip: text({
       "de": "Beliebte romantische Klavier-, Soul- & Jazzballaden-Tonart (samtig durch schwarze Tasten)",
@@ -956,7 +996,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Romanttisen pianomusiikin, soulin ja jazzballadien rakastettu sävellaji (samettinen mustilla koskettimilla)",
       pt: "Tonalidade querida do piano romântico, do soul e das baladas de jazz (aveludada nas teclas pretas)",
       ja: "ロマンティックなピアノ曲、ソウル、ジャズバラードに愛される調（黒鍵の上でなめらかな弾き心地）",
-      ko: "낭만주의 피아노곡, 소울, 재즈 발라드에서 사랑받는 조 (검은건반 덕분에 벨벳 같아요)"
+      ko: "낭만주의 피아노곡, 소울, 재즈 발라드에서 사랑받는 조 (검은건반 덕분에 벨벳 같아요)",
+      hu: "Kedvelt romantikus zongora-, soul- és jazzballada-hangnem (bársonyos a fekete billentyűktől)"
     })
   },
   {
@@ -983,7 +1024,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "As-duuri",
       pt: "Lá♭ maior",
       ja: "変イ長調",
-      ko: "내림가장조"
+      ko: "내림가장조",
+      hu: "Asz-dúr"
     }),
     minorName: text({
       "de": "f-Moll",
@@ -1005,7 +1047,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "f-molli",
       pt: "Fá menor",
       ja: "ヘ短調",
-      ko: "바단조"
+      ko: "바단조",
+      hu: "f-moll"
     }),
     rootMidi: 56,
     minorMidi: 53,
@@ -1029,7 +1072,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "4♭: b, es, as, des",
       pt: "4♭: Si♭, Mi♭, Lá♭, Ré♭",
       ja: "♭4つ：Bb、Eb、Ab、Db",
-      ko: "4♭: B♭, E♭, A♭, D♭"
+      ko: "4♭: B♭, E♭, A♭, D♭",
+      hu: "4♭: b, esz, asz, desz"
     }),
     chords: text({
       "de": "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
@@ -1051,7 +1095,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
       pt: "I A♭ · ii B♭m · iii Cm · IV D♭ · V E♭ · vi Fm",
       ja: "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm",
-      ko: "I A♭ · ii B♭m · iii Cm · IV D♭ · V E♭ · vi Fm"
+      ko: "I A♭ · ii B♭m · iii Cm · IV D♭ · V E♭ · vi Fm",
+      hu: "I Ab · ii Bbm · iii Cm · IV Db · V Eb · vi Fm"
     }),
     instrumentTip: text({
       "de": "Sehr häufig in Jazz-Standards, Blasorchestern & Pop-Balladen",
@@ -1073,7 +1118,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Jazzstandardien, puhallinorkesterien ja R&B-/popballadien suosikki",
       pt: "Uma das favoritas de standards de jazz, bandas de sopro e baladas de R&B/pop",
       ja: "ジャズスタンダード、吹奏楽、R&B／ポップバラードで大人気の調",
-      ko: "재즈 스탠더드, 취주악, 팝 발라드에 아주 자주 나와요"
+      ko: "재즈 스탠더드, 취주악, 팝 발라드에 아주 자주 나와요",
+      hu: "Nagyon gyakori jazzsztenderdekben, fúvószenekarokban és popballadákban"
     })
   },
   {
@@ -1100,7 +1146,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Es-duuri",
       pt: "Mi♭ maior",
       ja: "変ホ長調",
-      ko: "내림마장조"
+      ko: "내림마장조",
+      hu: "Esz-dúr"
     }),
     minorName: text({
       "de": "c-Moll",
@@ -1122,7 +1169,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "c-molli",
       pt: "Dó menor",
       ja: "ハ短調",
-      ko: "다단조"
+      ko: "다단조",
+      hu: "c-moll"
     }),
     rootMidi: 63,
     minorMidi: 60,
@@ -1146,7 +1194,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "3♭: b, es, as",
       pt: "3♭: Si♭, Mi♭, Lá♭",
       ja: "♭3つ：Bb、Eb、Ab",
-      ko: "3♭: B♭, E♭, A♭"
+      ko: "3♭: B♭, E♭, A♭",
+      hu: "3♭: b, esz, asz"
     }),
     chords: text({
       "de": "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
@@ -1168,7 +1217,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
       pt: "I E♭ · ii Fm · iii Gm · IV A♭ · V B♭ · vi Cm",
       ja: "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm",
-      ko: "I E♭ · ii Fm · iii Gm · IV A♭ · V B♭ · vi Cm"
+      ko: "I E♭ · ii Fm · iii Gm · IV A♭ · V B♭ · vi Cm",
+      hu: "I Eb · ii Fm · iii Gm · IV Ab · V Bb · vi Cm"
     }),
     instrumentTip: text({
       "de": "Helden-Tonart (Beethoven Eroica), Heimat für Altsaxophon & B-/Es-Bläser",
@@ -1190,7 +1240,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Sankarillinen sinfoniasävellaji (Beethovenin Eroica); alttosaksofonin ja vaskien mieluisa alue",
       pt: "Tonalidade sinfônica heroica (Eroica de Beethoven); ideal para sax alto e metais",
       ja: "英雄的な交響曲の調（ベートーヴェン「英雄」）。アルトサックスや金管楽器がよく響く調",
-      ko: "영웅의 조(베토벤 “영웅”), 알토 색소폰과 B♭조·E♭조 관악기의 고향"
+      ko: "영웅의 조(베토벤 “영웅”), 알토 색소폰과 B♭조·E♭조 관악기의 고향",
+      hu: "A hősi hangnem (Beethoven: Eroica), az altszaxofon és a B/Esz fúvósok otthona"
     })
   },
   {
@@ -1217,7 +1268,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "B-duuri",
       pt: "Si♭ maior",
       ja: "変ロ長調",
-      ko: "내림나장조"
+      ko: "내림나장조",
+      hu: "B-dúr"
     }),
     minorName: text({
       "de": "g-Moll",
@@ -1239,7 +1291,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "g-molli",
       pt: "Sol menor",
       ja: "ト短調",
-      ko: "사단조"
+      ko: "사단조",
+      hu: "g-moll"
     }),
     rootMidi: 58,
     minorMidi: 55,
@@ -1263,7 +1316,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "2♭: b, es",
       pt: "2♭: Si♭, Mi♭",
       ja: "♭2つ：Bb、Eb",
-      ko: "2♭: B♭, E♭"
+      ko: "2♭: B♭, E♭",
+      hu: "2♭: b, esz"
     }),
     chords: text({
       "de": "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
@@ -1285,7 +1339,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
       pt: "I B♭ · ii Cm · iii Dm · IV E♭ · V F · vi Gm",
       ja: "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm",
-      ko: "I B♭ · ii Cm · iii Dm · IV E♭ · V F · vi Gm"
+      ko: "I B♭ · ii Cm · iii Dm · IV E♭ · V F · vi Gm",
+      hu: "I Bb · ii Cm · iii Dm · IV Eb · V F · vi Gm"
     }),
     instrumentTip: text({
       "de": "Die Parade-Tonart für Jazz, Bigband, Blaskapelle & B-Trompete/Klarinette",
@@ -1307,7 +1362,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Jazzin, big bandin, puhallinorkesterien sekä B-trumpettien ja B-klarinettien perussävellaji",
       pt: "O pão de cada dia do jazz, da big band, das bandas de música e dos trompetes e clarinetes em Si♭",
       ja: "ジャズ、ビッグバンド、吹奏楽、B♭管のトランペットやクラリネットの基本の調",
-      ko: "재즈, 빅 밴드, 취주악, B♭ 트럼펫과 클라리넷의 대표 조"
+      ko: "재즈, 빅 밴드, 취주악, B♭ 트럼펫과 클라리넷의 대표 조",
+      hu: "A jazz, a big band, a fúvószenekar és a B trombita/klarinét kedvenc hangneme"
     })
   },
   {
@@ -1334,7 +1390,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "F-duuri",
       pt: "Fá maior",
       ja: "ヘ長調",
-      ko: "바장조"
+      ko: "바장조",
+      hu: "F-dúr"
     }),
     minorName: text({
       "de": "d-Moll",
@@ -1356,7 +1413,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "d-molli",
       pt: "Ré menor",
       ja: "ニ短調",
-      ko: "라단조"
+      ko: "라단조",
+      hu: "d-moll"
     }),
     rootMidi: 53,
     minorMidi: 62,
@@ -1380,7 +1438,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "1♭: b (h alennettuna b:ksi)",
       pt: "1♭: Si♭ (o Si desce para Si♭)",
       ja: "♭1つ：Bb（BがBbに下がる）",
-      ko: "1♭: B♭ (B를 반음 내려요)"
+      ko: "1♭: B♭ (B를 반음 내려요)",
+      hu: "1♭: b (a h-ból b lesz)"
     }),
     chords: text({
       "de": "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
@@ -1402,7 +1461,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
       pt: "I F · ii Gm · iii Am · IV B♭ · V C · vi Dm",
       ja: "I F · ii Gm · iii Am · IV Bb · V C · vi Dm",
-      ko: "I F · ii Gm · iii Am · IV B♭ · V C · vi Dm"
+      ko: "I F · ii Gm · iii Am · IV B♭ · V C · vi Dm",
+      hu: "I F · ii Gm · iii Am · IV Bb · V C · vi Dm"
     }),
     instrumentTip: text({
       "de": "Warm-pastoraler Klang; Wohlfühltonart für Hörner, Flöten & Chöre",
@@ -1424,7 +1484,8 @@ registerData("KEYS_CIRCLE_DATA", [
       fi: "Lämmin, rauhallinen sointi; käyrätorvien, huilujen ja kuorojen mukavuusalue",
       pt: "Ressonância quente e pastoral; região confortável para trompas, flautas e coros",
       ja: "温かく牧歌的な響き。ホルン、フルート、合唱が心地よく響く音域",
-      ko: "따뜻하고 전원 같은 소리. 호른, 플루트, 합창이 편안한 조"
+      ko: "따뜻하고 전원 같은 소리. 호른, 플루트, 합창이 편안한 조",
+      hu: "Melegen pásztori hangzás; kényelmes hangnem kürtöknek, fuvoláknak és kórusoknak"
     })
   }
 ]);

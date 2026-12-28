@@ -25,7 +25,8 @@ registerArticle({
     fi: "Musiikin lajit",
     pt: "Gêneros musicais",
     ja: "音楽のジャンル",
-    ko: "음악 장르"
+    ko: "음악 장르",
+    hu: "Zenei műfajok"
   }),
   subtitle: text({
     "de": "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?",
     pt: "Da sonata ao réquiem. Quem faz a música e em que ocasião?",
     ja: "ソナタからレクイエムまで。誰が、どんな機会に演奏する？",
-    ko: "소나타부터 레퀴엠까지. 누가, 무엇을 위해 연주할까요?"
+    ko: "소나타부터 레퀴엠까지. 누가, 무엇을 위해 연주할까요?",
+    hu: "A szonátától a requiemig. Kik játsszák, és mire való?"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kuuntelu ja oppiminen",
     pt: "Ouvir e aprender",
     ja: "聴く・学ぶ",
-    ko: "듣기와 배우기"
+    ko: "듣기와 배우기",
+    hu: "Hallgatás és tanulás"
   }),
   render: variants({
     de: () => renderMusicalGenresArticle({
@@ -631,6 +634,34 @@ registerArticle({
       tipTitle: "한 번 더 들어 보세요",
       tip: "교향곡과 협주곡을 견주어 보세요. 똑같은 시작에 누가 대답하나요? 작품 전체를 들을 때는 그 악기가 거듭 앞장서는지 살펴보세요. 짧은 독주 하나만으로는 협주곡이라고 할 수 없어요.",
       more: "오케스트라와 앙상블"
+    }),
+    hu: () => renderMusicalGenresArticle({
+      heading: "Mit árul el a hangszer-összeállítás?",
+      lead: "Egy hegedű és egy zongora együtt játszik. Ez már szonáta? A hangszer-összeállítás az első támpont. A műfajhoz, vagyis a mű fajtájához az alkalom, a szöveg és a felépítés is számít.",
+      exampleTitle: "Egy mű, három kérdés",
+      example: "Mi Beethoven Ötödikje? Szimfónia, ez a műfaja. Hogyan épül fel az első tétel? Szonátaformát követ. Melyik korszakba tartozik a mű? A bécsi klasszikába.",
+      demos: "A gombok rövid példákat játszanak le, amelyeket ehhez a cikkhez írtunk. A „Hallgasd meg” alatt mindig találsz egy művet a folytatáshoz.",
+      listen: "Hallgasd meg",
+      instruments: "Ki veszi át a dallamot?",
+      sonata: ["Szonáta", "A szonátának gyakran több tétele van. Szólhat egyetlen hangszerre vagy kettőre is. Itt a zongora felel a hegedűnek. A végén együtt játszanak.", "Hegedű és zongora"],
+      quartet: ["Vonósnégyes", "A név az együttest és a neki írt művet is jelöli. Két hegedű, brácsa és cselló játszik, mindegyik saját szólamot. Számold a belépéseket a legmélyebb hangszertől a legmagasabbig.", "Négy belépés"],
+      symphony: ["Szimfónia", "A szimfónia zenekari mű, többnyire több tétellel. Egyes hangszerek rövid időre előtérbe léphetnek. Figyeld meg, hogyan veszik át a rézfúvósok a dallamot a vonósoktól.", "Zenekar"],
+      concerto: ["Versenymű", "Egy szólóhangszer társként áll szemben a zenekarral. Az eleje úgy szól, mint a szimfónia példájában. Ezúttal egy zongora felel gyors futammal, majd visszatér az egész zenekar. Ha mindenki együtt játszik, azt tuttinak hívjuk.", "Szóló és tutti"],
+      movement: "Hogyan mozog a zene?",
+      march: ["Induló", "Az indulót egyenletes lépés jellemzi, gyakran 2/4-es vagy 4/4-es ütemben. A példában számold végig: egy, két. A mély basszushang az egyre esik.", "Páros ütem"],
+      waltz: ["Keringő", "A keringő hármas lüktetésű tánc. A dallam hangjai itt ugyanazok, mint az indulónál. Hány könnyű akkordot hallasz most minden basszushang után?", "Páratlan ütem"],
+      suite: ["Szvit", "A szvit több önálló darabot fűz össze. A barokk szvitben gyakran táncok követik egymást, például allemande, courante, sarabande és gigue. Egy balett zenéjéből is összeállhat szvit."],
+      voices: "Mit mesél az énekhang?",
+      lied: ["Műdal", "Gyakran egy verset zenésít meg énekhangra és zongorára. A zongora hallhatóvá teheti a történéseket, vagy kommentálhatja az éneket. Itt a szöveg nélküli énekszólam dallamát veszi át.", "Ének és zongora"],
+      opera: ["Opera", "A színpadon énekesek keltik életre egy történet szereplőit. A recitativo gyakran a beszéd ritmusát követi. Az áriában a szereplő elidőzhet egy érzésnél."],
+      oratorio: ["Oratórium", "Szólóénekesek, kórus és zenekar gyakran bibliai történetet mesélnek el, többnyire színpadi játék nélkül. Itt is vannak áriák és recitativók. Egyetlen ária ezért ritkán árulja el, hogy operát vagy oratóriumot hallasz."],
+      texts: "Milyen szöveget zenésítettek meg?",
+      cantata: ["Kantáta", "A kantáta gyakran több énekes és hangszeres részt kapcsol össze. Lehet egyházi vagy világi. Bach sok egyházi kantátát írt meghatározott vasárnapokra és ünnepekre."],
+      mass: ["Mise", "A mise liturgikus szövegeket zenésít meg: Kyrie, Gloria, Credo, Sanctus és Agnus Dei. Figyeld meg a példában, hogyan lép négy kórusszólam azonos ritmusban akkordról akkordra.", "Négy kórusszólam"],
+      requiem: ["Requiem", "A requiem eredetileg gyászmise. Nevét az első szavakról kapta: „Requiem aeternam” – örök nyugalmat. Később szabad formájú művek is születtek az elhunytak emlékére."],
+      tipTitle: "Hallgasd meg még egyszer",
+      tip: "Hasonlítsd össze a szimfóniát és a versenyművet. Ki felel ugyanarra a kezdetre? Egy teljes műnél figyeld meg, hogy ez a hangszer újra meg újra átveszi-e a vezetést. Egyetlen rövid szóló még nem bizonyítja, hogy versenyművet hallasz.",
+      more: "Zenekar és együttesek"
     })
   })
 });

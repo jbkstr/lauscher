@@ -22,7 +22,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
     fi: "Elektroniset ja studiosoittimet",
     pt: "Instrumentos eletrônicos e de estúdio",
     ja: "電子楽器とスタジオの楽器",
-    ko: "현대 악기와 전자 악기"
+    ko: "현대 악기와 전자 악기",
+    hu: "Modern és elektronikus hangszerek"
   }),
   subtitle: text({
     "de": "Synthesizer-Bausteine, FM, Sampler, Effekte & DAW",
@@ -44,7 +45,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
     fi: "Syntetisaattorin rakennuspalat, FM, samplerit, tehosteet ja DAW",
     pt: "Blocos do sintetizador, FM, samplers, efeitos e DAW",
     ja: "シンセサイザーの仕組み、FM、サンプラー、エフェクト、DAW",
-    ko: "신시사이저의 구성 요소, FM, 샘플러, 이펙트, DAW"
+    ko: "신시사이저의 구성 요소, FM, 샘플러, 이펙트, DAW",
+    hu: "A szintetizátor építőelemei, FM, sampler, effektek és DAW"
   }),
   icon: variants({de: "inst-electronic"}),
   intro: {
@@ -68,7 +70,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       fi: "Äänisuunnittelu ja tuotanto",
       pt: "Sound design e produção",
       ja: "音作りと音楽制作",
-      ko: "사운드 디자인과 프로덕션"
+      ko: "사운드 디자인과 프로덕션",
+      hu: "Hangtervezés és produkció"
     }),
     tagClass: "tag-sage",
     chip: text({
@@ -91,7 +94,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       fi: "Elektrofoninen ja digitaalinen",
       pt: "Eletrofones e digitais",
       ja: "電子楽器とデジタル",
-      ko: "전자 악기와 디지털"
+      ko: "전자 악기와 디지털",
+      hu: "Elektrofon és digitális"
     }),
     heading: text({
       "de": "Vom Naturinstrument zur freien Konstruktion der Klangwelle",
@@ -113,7 +117,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       fi: "Fyysisestä resonanssista aaltomuodon suoraan muovaamiseen",
       pt: "Da ressonância física à modelagem direta da onda",
       ja: "物の共鳴から、波形を直接作る世界へ",
-      ko: "자연의 악기에서 소리 물결을 자유롭게 설계하기까지"
+      ko: "자연의 악기에서 소리 물결을 자유롭게 설계하기까지",
+      hu: "A természetes hangszertől a hanghullám szabad építéséig"
     }),
     body: text({
       "de": "Bei akustischen Instrumenten gibt die Physik von Holz, Messing oder Fell die Klangfarbe weitgehend vor. Elektronische Klangerzeuger beginnen dagegen beim elektrischen Signal oder mathematischen Wellenformen: Du baust selbst, wie viele Obertöne vorhanden sind, wie schnell der Ton einschwingt und wie er sich im Raum bewegt.",
@@ -135,7 +140,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       fi: "Akustiset soittimet saavat sointinsa puusta, messingistä tai nahasta. Elektroniset soittimet lähtevät pelkästä sähköjännitteestä tai digitaalisesta aaltomuodosta – voit itse päättää tarkasti, kuinka monta yläsäveltä äänessä on, kuinka nopeasti sävel alkaa ja miten se kehittyy.",
       pt: "Instrumentos acústicos devem o timbre à madeira, ao metal ou à pele. Instrumentos eletrônicos partem de tensões elétricas puras ou de ondas digitais: você decide exatamente quantos harmônicos existem, com que rapidez a nota ataca e como ela evolui no tempo.",
       ja: "アコースティック楽器の音色は、木や金属、皮から生まれます。電子楽器の出発点は、電圧やデジタルの波形です。倍音の量、音の立ち上がりの速さ、時間とともにどう変わるかを、細かく作り込めます。",
-      ko: "어쿠스틱 악기는 나무, 황동, 가죽의 물리가 음색을 거의 정해요. 전자 음원은 전기 신호나 수학적인 파형에서 출발해요. 배음이 얼마나 있는지, 음이 얼마나 빨리 시작하는지, 공간에서 어떻게 움직이는지를 직접 만들어요."
+      ko: "어쿠스틱 악기는 나무, 황동, 가죽의 물리가 음색을 거의 정해요. 전자 음원은 전기 신호나 수학적인 파형에서 출발해요. 배음이 얼마나 있는지, 음이 얼마나 빨리 시작하는지, 공간에서 어떻게 움직이는지를 직접 만들어요.",
+      hu: "Az akusztikus hangszereknél a fa, a sárgaréz vagy a bőr fizikája nagyrészt meghatározza a hangszínt. Az elektronikus hangkeltők viszont az elektromos jelnél vagy matematikai hullámformáknál kezdődnek: te magad építed fel, hány felhang legyen, milyen gyorsan szólaljon meg a hang, és hogyan mozogjon a térben."
     })
   },
   items: [
@@ -160,7 +166,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Subtraktiiviset syntetisaattorit (analogi ja virtuaalianalogi)",
         pt: "Sintetizadores subtrativos (analógicos e virtuais)",
         ja: "減算方式のシンセサイザー（アナログ、バーチャルアナログ）",
-        ko: "감산 합성 신시사이저 (아날로그와 버추얼 아날로그)"
+        ko: "감산 합성 신시사이저 (아날로그와 버추얼 아날로그)",
+        hu: "Szubtraktív szintetizátorok (analóg és virtuális analóg)"
       }),
       icon: variants({de: "inst-synth-analog"}),
       tag: text({
@@ -183,7 +190,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Oskillaattori + suodin + verhokäyrä",
         pt: "Oscilador + filtro + envelope",
         ja: "オシレーター＋フィルター＋エンベロープ",
-        ko: "오실레이터 + 필터 + 엔벨로프"
+        ko: "오실레이터 + 필터 + 엔벨로프",
+        hu: "Oszcillátor + szűrő + burkológörbe"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -206,7 +214,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Koko kuuloalue (20 Hz:n alabassosta korkeimpiin ääniin)",
         pt: "Toda a faixa audível (do subgrave de 20 Hz ao superagudo)",
         ja: "聞こえる範囲すべて（20 Hzのサブベースから最高音まで）",
-        ko: "제한 없음 (서브 베이스 20 Hz부터 초고음까지)"
+        ko: "제한 없음 (서브 베이스 20 Hz부터 초고음까지)",
+        hu: "Tetszőleges (20 Hz-es szubbasszustól az ultramagasakig)"
       }),
       tuning: text({
         "de": "Volt/Oktave oder MIDI (inkl. Mikrotonalität)",
@@ -228,7 +237,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Voltti/oktaavi tai MIDI (myös mikrotonaalisesti)",
         pt: "Volt/oitava ou MIDI (também microtonal)",
         ja: "Volt/OctまたはMIDI（微分音も可能）",
-        ko: "볼트/옥타브 또는 MIDI (미분음 포함)"
+        ko: "볼트/옥타브 또는 MIDI (미분음 포함)",
+        hu: "Volt/oktáv vagy MIDI (mikrotonalitással is)"
       }),
       role: text({
         "de": "Fette Bässe, Sägezahn-Leads, warme Flächenpads",
@@ -250,7 +260,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Valtavat bassot, sahalaitasoolot ja täyteläiset analogimatot",
         pt: "Baixos massivos, leads de dente de serra e pads analógicos cheios",
         ja: "重厚なベース、ノコギリ波のリード、豊かなアナログパッド",
-        ko: "두꺼운 베이스, 톱니파 리드, 따뜻한 패드"
+        ko: "두꺼운 베이스, 톱니파 리드, 따뜻한 패드",
+        hu: "Telt basszusok, fűrészfogú szólóhangok, meleg padek"
       }),
       earTip: text({
         "de": "Satter, obertonreicher Grundklang, der sich durch Öffnen und Schließen des Resonanz-Filters fließend von dumpf nach strahlend verwandelt.",
@@ -272,7 +283,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Täyteläinen, yläsävelrikas ydin, joka liukuu portaatta tummasta ja vaimeasta säteileväksi, kun resonoiva suodin avautuu ja sulkeutuu.",
         pt: "Um núcleo rico em harmônicos, que vai suavemente do escuro e abafado ao radiante quando o filtro ressonante abre e fecha.",
         ja: "倍音のぎっしり詰まった音が、レゾナンスのかかったフィルターの開閉で、暗くこもった音から輝く音へなめらかに変わります。",
-        ko: "배음이 많고 꽉 찬 바탕 소리가, 레조넌스 필터를 열고 닫으면 먹먹한 소리에서 눈부신 소리로 물 흐르듯 바뀌어요."
+        ko: "배음이 많고 꽉 찬 바탕 소리가, 레조넌스 필터를 열고 닫으면 먹먹한 소리에서 눈부신 소리로 물 흐르듯 바뀌어요.",
+        hu: "Telt, felhanggazdag alaphangzás, amely a rezonáns szűrő nyitásával és zárásával folyamatosan tompából ragyogóvá alakul."
       }),
       desc: text({
         "de": "Das berühmteste Prinzip seit dem Minimoog: <strong>1. Oszillator (VCO)</strong> erzeugt obertonreiche Grundwellen wie <em>Sägezahn</em> (alle Obertöne – fett & streicherartig), <em>Rechteck/Puls</em> (Rechteck nur ungeradzahlige, schmaler Puls auch gerade – hohl bis nasal) oder <em>Dreieck/Sinus</em> (weich/sub). <strong>2. Filter (VCF)</strong> schneidet per <em>Cutoff</em> und <em>Resonanz</em> Obertöne ab („Wow“-Filterfahrten!). <strong>3. Hüllkurve (ADSR)</strong> regelt Attack, Decay, Sustain und Release.",
@@ -294,7 +306,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Minimoogin klassinen rakenne: <strong>1. Oskillaattori (VCO)</strong> tuottaa yläsävelrikkaita raaka-aaltomuotoja, kuten <em>sahalaita-aallon</em> (kaikki osasävelet – täyteläinen ja jousimainen), <em>kanttiaallon ja pulssin</em> (kanttiaallossa vain parittomat osasävelet, kapeampi pulssi tuo mukaan parillisia – ontosta nasaaliin) tai <em>kolmio- ja siniaallon</em> (puhdas/alabasso). <strong>2. Suodin (VCF)</strong> muotoilee kirkkautta <em>rajataajuuden (cutoff)</em> ja <em>resonanssin</em> liikkeillä! <strong>3. Verhokäyrä (ADSR)</strong> muotoilee vaiheet attack, decay, sustain ja release.",
         pt: "A arquitetura clássica do Minimoog: <strong>1. Oscilador (VCO)</strong> gera ondas brutas ricas em harmônicos, como <em>dente de serra</em> (todos os harmônicos: cheia, como cordas), <em>quadrada/pulso</em> (a quadrada só tem harmônicos ímpares; pulsos mais estreitos trazem também os pares: de oca a nasal) ou <em>triangular/senoidal</em> (pura/sub). <strong>2. Filtro (VCF)</strong> molda o brilho com varreduras de <em>cutoff</em> e <em>ressonância</em>! <strong>3. Envelope (ADSR)</strong> define ataque, decaimento, sustentação e release.",
         ja: "Minimoogでおなじみの構成です。<strong>1. オシレーター（VCO）</strong>は、倍音の豊かな元の波形を作ります。<em>ノコギリ波</em>（すべての倍音。太く、弦のよう）、<em>矩形波／パルス波</em>（矩形波は奇数倍音だけ、幅を狭めると偶数倍音も加わる。うつろな音から鼻にかかった音まで）、<em>三角波／サイン波</em>（純粋、低音向き）などです。<strong>2. フィルター（VCF）</strong>は、<em>カットオフ</em>と<em>レゾナンス</em>で明るさを変えます。<strong>3. エンベロープ（ADSR）</strong>は、アタック、ディケイ、サスティン、リリースを決めます。",
-        ko: "미니무그 이후 가장 유명한 원리예요. <strong>1. 오실레이터 (VCO)</strong>가 배음이 많은 기본 파형을 만들어요. <em>톱니파</em>(모든 배음: 두껍고 현악기 같아요), <em>사각파/펄스파</em>(사각파는 홀수 배음뿐, 좁은 펄스파는 짝수 배음도: 속이 빈 소리에서 콧소리까지), <em>삼각파/사인파</em>(부드럽고 낮은 소리)가 있어요. <strong>2. 필터 (VCF)</strong>는 <em>컷오프</em>와 <em>레조넌스</em>로 배음을 깎아요(‘와우’ 하는 필터 움직임!). <strong>3. 엔벨로프 (ADSR)</strong>는 어택, 디케이, 서스테인, 릴리스를 정해요."
+        ko: "미니무그 이후 가장 유명한 원리예요. <strong>1. 오실레이터 (VCO)</strong>가 배음이 많은 기본 파형을 만들어요. <em>톱니파</em>(모든 배음: 두껍고 현악기 같아요), <em>사각파/펄스파</em>(사각파는 홀수 배음뿐, 좁은 펄스파는 짝수 배음도: 속이 빈 소리에서 콧소리까지), <em>삼각파/사인파</em>(부드럽고 낮은 소리)가 있어요. <strong>2. 필터 (VCF)</strong>는 <em>컷오프</em>와 <em>레조넌스</em>로 배음을 깎아요(‘와우’ 하는 필터 움직임!). <strong>3. 엔벨로프 (ADSR)</strong>는 어택, 디케이, 서스테인, 릴리스를 정해요.",
+        hu: "A leghíresebb elv a Minimoog óta: <strong>1. az oszcillátor (VCO)</strong> felhanggazdag alaphullámokat kelt, például <em>fűrészfogat</em> (minden felhang – telt és vonósszerű), <em>négyszög- vagy impulzushullámot</em> (a négyszög csak páratlan felhangokat, a keskeny impulzus párosakat is tartalmaz – üregestől orrhangúig) vagy <em>háromszög- és szinuszhullámot</em> (lágy, szub). <strong>2. A szűrő (VCF)</strong> <em>cutoff</em> és <em>rezonancia</em> segítségével felhangokat vág le („váó”-szűrőmenetek!). <strong>3. A burkológörbe (ADSR)</strong> az attacket, a decayt, a sustaint és a release-t szabályozza."
       }),
       demos: [
         {
@@ -318,7 +331,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Sahalaitasoolo (legato)",
             pt: "Lead de dente de serra (legato)",
             ja: "ノコギリ波のリード（レガート）",
-            ko: "톱니파 리드 (레가토)"
+            ko: "톱니파 리드 (레가토)",
+            hu: "Fűrészfogú szólóhang (legato)"
           }),
           style: "synth-saw",
           notes: "C3,E3,G3,B3,C4",
@@ -347,7 +361,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Suotimen liuku (cutoff + resonanssi)",
             pt: "Varredura de filtro (cutoff + ressonância)",
             ja: "フィルタースイープ（カットオフ＋レゾナンス）",
-            ko: "필터 스위프 (컷오프 + 레조넌스)"
+            ko: "필터 스위프 (컷오프 + 레조넌스)",
+            hu: "Szűrőpásztázás (cutoff + rezonancia)"
           }),
           style: "synth-filter",
           notes: "C2,G2,C3,E3",
@@ -375,7 +390,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Lämmin analogimatto",
             pt: "Pad analógico quente",
             ja: "温かいアナログパッド",
-            ko: "따뜻한 아날로그 패드"
+            ko: "따뜻한 아날로그 패드",
+            hu: "Meleg analóg pad"
           }),
           style: "synth-pad",
           notes: "C3,G3,B3,D4,E4",
@@ -405,7 +421,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "FM-, wavetable- ja granulaarisynteesi",
         pt: "Síntese FM, wavetable e granular",
         ja: "FM、ウェーブテーブル、グラニュラーシンセシス",
-        ko: "FM, 웨이브테이블, 그래뉼러 합성"
+        ko: "FM, 웨이브테이블, 그래뉼러 합성",
+        hu: "FM-, hullámtábla- és granuláris szintézis"
       }),
       icon: variants({de: "inst-synth-fm"}),
       tag: text({
@@ -428,7 +445,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Digitaaliset äänimaailmat",
         pt: "Mundos sonoros digitais",
         ja: "デジタルの音の世界",
-        ko: "디지털 소리의 세계"
+        ko: "디지털 소리의 세계",
+        hu: "Digitális hangzásvilágok"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -451,7 +469,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Puhtaista sävelistä eläviin elokuvallisiin kudoksiin",
         pt: "De sons limpos a texturas de cinema em evolução",
         ja: "澄んだ音から、変化し続ける映画のような響きまで",
-        ko: "잡음 같은 질감까지 아주 자유롭게"
+        ko: "잡음 같은 질감까지 아주 자유롭게",
+        hu: "Rendkívül rugalmas, egészen a zörejes textúrákig"
       }),
       tuning: text({
         "de": "Digital exakt / frei stimmbar",
@@ -473,7 +492,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Digitaalisen tarkka / vapaasti viritettävä",
         pt: "Precisão digital / afinação livre",
         ja: "サンプル単位で正確／微調律も可能",
-        ko: "디지털로 정확하게 / 자유롭게 조율"
+        ko: "디지털로 정확하게 / 자유롭게 조율",
+        hu: "Digitálisan pontos / szabadon hangolható"
       }),
       role: text({
         "de": "80er-Glocken-E-Pianos, EDM-Bässe & Film-Sounddesign",
@@ -495,7 +515,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "80-luvun lasikellot ja sähköpianot, moderni basso ja äänimaisemat",
         pt: "Sinos vítreos e pianos elétricos dos anos 80, baixos modernos e paisagens sonoras",
         ja: "1980年代のガラスのような鐘とエレピ、現代的なベース、サウンドスケープ",
-        ko: "1980년대의 종소리 같은 일렉트릭 피아노, EDM 베이스, 영화 사운드 디자인"
+        ko: "1980년대의 종소리 같은 일렉트릭 피아노, EDM 베이스, 영화 사운드 디자인",
+        hu: "80-as évekbeli harangszerű elektromos zongorák, EDM-basszusok és filmes hangtervezés"
       }),
       earTip: text({
         "de": "Glasklare, glockige oder metallisch schimmernde Obertöne, die sich im Einschwingmoment blitzschnell verändern.",
@@ -517,7 +538,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Lasimaiset, kellomaiset tai metallisesti hohtavat yläsävelet, jotka muuttuvat nopeasti alukkeen aikana.",
         pt: "Harmônicos vítreos, como sinos, ou metálicos e cintilantes, que mudam rapidamente durante o ataque.",
         ja: "ガラスや鐘、金属のようにきらめく倍音が、鳴り始めにすばやく変化します。",
-        ko: "유리처럼 맑고 종 같거나 금속처럼 반짝이는 배음이 첫소리에서 순식간에 변해요."
+        ko: "유리처럼 맑고 종 같거나 금속처럼 반짝이는 배음이 첫소리에서 순식간에 변해요.",
+        hu: "Kristálytiszta, harangszerű vagy fémesen csillogó felhangok, amelyek a megszólalás pillanatában villámgyorsan változnak."
       }),
       desc: text({
         "de": "<strong>FM-Synthese</strong> (berühmt durch den Yamaha DX7) moduliert die Frequenz einer Welle mit einer zweiten hörbaren Welle – so entstehen komplexe metallische Glocken, crispe E-Pianos und zupfige Slap-Bässe ohne Filter. <strong>Wavetable-Synths</strong> morphen nahtlos zwischen gespeicherten Einzelwellenformen, während <strong>Granular-Synthese</strong> Aufnahmen in winzige Klangkörnchen („Grains“, 10–50 ms) zerlegt und neu schichtet.",
@@ -539,7 +561,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "<strong>FM-synteesi</strong> (legendaarinen Yamaha DX7) moduloi yhden aallon taajuutta toisella äänitaajuudella – siitä syntyy jäisiä metallikelloja, napakoita 80-luvun sähköpianoja ja kumisia slap-bassoja ilman suodinta. <strong>Wavetable-syntetisaattorit</strong> liukuvat sulavasti aaltomuodosta toiseen, ja <strong>granulaarisyntetisaattorit</strong> pilkkovat äänitteen pieniksi 10–50 ms:n rakeiksi ja kutovat ne uudelleen hohtaviksi pilviksi.",
         pt: "A <strong>síntese FM</strong> (lendária no Yamaha DX7) modula a frequência de uma onda com outra em velocidade de áudio e cria, sem filtro, sinos metálicos gelados, pianos elétricos nítidos dos anos 80 e baixos de slap elásticos. Os <strong>sintetizadores wavetable</strong> deslizam suavemente por ondas em transformação, e os <strong>granulares</strong> picam gravações em grãos minúsculos de 10–50 ms e as tecem de novo em nuvens cintilantes.",
         ja: "<strong>FM音源</strong>（ヤマハのDX7で有名）は、1つの波形の速さを、もう1つの波形で高速に揺らします。フィルターなしで、冷たい金属の鐘、くっきりした1980年代のエレピ、ゴムのようなスラップベースを作れます。<strong>ウェーブテーブル</strong>は、たくさんの波形の間をなめらかに移り変わり、<strong>グラニュラー</strong>は、録音を10〜50 msの細かな粒に刻み、きらめく音の雲に織り直します。",
-        ko: "<strong>FM 합성</strong>(야마하 DX7로 유명해졌어요)은 한 파형의 주파수를 두 번째 가청 주파수 파형으로 변조해요. 그래서 필터 없이도 복잡한 금속 종소리, 또렷한 일렉트릭 피아노, 뜯는 듯한 슬랩 베이스가 생겨요. <strong>웨이브테이블 신시사이저</strong>는 저장된 파형 사이를 매끄럽게 오가고, <strong>그래뉼러 합성</strong>은 녹음을 아주 작은 소리 알갱이(‘그레인’, 10–50 ms)로 쪼개 새로 쌓아요."
+        ko: "<strong>FM 합성</strong>(야마하 DX7로 유명해졌어요)은 한 파형의 주파수를 두 번째 가청 주파수 파형으로 변조해요. 그래서 필터 없이도 복잡한 금속 종소리, 또렷한 일렉트릭 피아노, 뜯는 듯한 슬랩 베이스가 생겨요. <strong>웨이브테이블 신시사이저</strong>는 저장된 파형 사이를 매끄럽게 오가고, <strong>그래뉼러 합성</strong>은 녹음을 아주 작은 소리 알갱이(‘그레인’, 10–50 ms)로 쪼개 새로 쌓아요.",
+        hu: "Az <strong>FM-szintézis</strong> (a Yamaha DX7 tette híressé) egy hullám frekvenciáját egy másik, hallható sebességű hullámmal modulálja – így születnek szűrő nélkül összetett fémes harangok, ropogós elektromos zongorák és csattanós slap basszusok. A <strong>hullámtáblás szintetizátorok</strong> varratmentesen alakulnak át tárolt hullámformák között, a <strong>granuláris szintézis</strong> pedig apró hangszemcsékre („grain”, 10–50 ms) bontja és újrarétegezi a felvételeket."
       }),
       demos: [
         {
@@ -563,7 +586,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "FM-kellot / DX7-luonne",
             pt: "Sinos FM / caráter do DX7",
             ja: "FMの鐘／DX7のような音",
-            ko: "FM 종소리 / DX7의 성격"
+            ko: "FM 종소리 / DX7의 성격",
+            hu: "FM-harangok / DX7-karakter"
           }),
           style: "fm-bell",
           notes: "C5,G4,E5,B4,C5",
@@ -592,7 +616,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Leijuva matto",
             pt: "Voicing de pad flutuante",
             ja: "漂うパッドのヴォイシング",
-            ko: "떠 있는 듯한 패드 보이싱"
+            ko: "떠 있는 듯한 패드 보이싱",
+            hu: "Lebegő padfelrakás"
           }),
           style: "synth-pad",
           notes: "A2,E3,G3,B3,D4",
@@ -622,7 +647,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Samplerit, Mellotron ja rumpukoneet (808 / 909 / MPC)",
         pt: "Samplers, Mellotron e baterias eletrônicas (808 / 909 / MPC)",
         ja: "サンプラー、メロトロン、リズムマシン（808／909／MPC）",
-        ko: "샘플러, 멜로트론, 드럼 머신 (808 / 909 / MPC)"
+        ko: "샘플러, 멜로트론, 드럼 머신 (808 / 909 / MPC)",
+        hu: "Sampler, mellotron és dobgép (808 / 909 / MPC)"
       }),
       icon: variants({de: "inst-drum-machine"}),
       tag: text({
@@ -645,7 +671,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Samplaus ja askelsekvensointi",
         pt: "Sampling e step sequencing",
         ja: "サンプリングとステップシーケンス",
-        ko: "샘플링과 스텝 시퀀싱"
+        ko: "샘플링과 스텝 시퀀싱",
+        hu: "Mintavételezés és lépésszekvencer"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -668,7 +695,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Koko sävelala näytteen nopeutta muuttamalla",
         pt: "Toda a extensão, por resampling",
         ja: "サンプルの高さを変えて、全音域に対応",
-        ko: "피치 시프트로 모든 음역"
+        ko: "피치 시프트로 모든 음역",
+        hu: "Teljes spektrum hangmagasság-eltolással"
       }),
       tuning: text({
         "de": "Chromatisch spielbar über Tastatur & Pads",
@@ -690,7 +718,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Soitettavissa kromaattisesti koskettimilla ja padeilla",
         pt: "Tocável cromaticamente com teclas e pads",
         ja: "鍵盤やパッドで半音階に演奏できる",
-        ko: "건반과 패드로 반음씩 연주 가능"
+        ko: "건반과 패드로 반음씩 연주 가능",
+        hu: "Kromatikusan játszható billentyűzeten és padeken"
       }),
       role: text({
         "de": "Hip-Hop, House, Techno, Pop-Beats & Orchester-Mockups",
@@ -712,7 +741,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Hiphop, house, techno, popbiitit ja orkesterijäljitelmät",
         pt: "Hip-hop, house, techno, beats de pop e maquetes orquestrais",
         ja: "ヒップホップ、ハウス、テクノ、ポップスのビート、オーケストラのデモ",
-        ko: "힙합, 하우스, 테크노, 팝 비트, 오케스트라 목업"
+        ko: "힙합, 하우스, 테크노, 팝 비트, 오케스트라 목업",
+        hu: "Hiphop, house, techno, popbeatek és zenekari vázlatok"
       }),
       earTip: text({
         "de": "Die 808-Sub-Bass-Linie hörst du als runden, tiefen Sinus-Druck mit kurzem Kick-Stoß ganz am Anfang.",
@@ -734,7 +764,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "808-alabassolinjan tunnistat pyöreästä, syvästä siniäänestä ja lyhyestä basarin iskusta aivan alussa.",
         pt: "Uma linha de baixo sub de 808 se reconhece pelo peso senoidal redondo e profundo, com um punch curto de bumbo logo no começo.",
         ja: "808のサブベースは、丸く深いサイン波の重みと、鳴り始めの短いキックの一撃でわかります。",
-        ko: "808 서브 베이스 라인은 맨 처음에 짧은 킥이 있고, 둥글고 깊은 사인파의 압력으로 들려요."
+        ko: "808 서브 베이스 라인은 맨 처음에 짧은 킥이 있고, 둥글고 깊은 사인파의 압력으로 들려요.",
+        hu: "A 808-as szubbasszusmenetet kerek, mély szinusznyomásként hallod, a legelején rövid lábdobütéssel."
       }),
       desc: text({
         "de": "Ein <strong>Sampler</strong> nimmt beliebige reale Klänge (Chöre, Schallplatten, Alltagsgeräusche) auf und macht sie chromatisch spielbar (Vorläufer war das analoge Tonband-<em>Mellotron</em>, bekannt u. a. durch die Beatles!). Legendäre <strong>Drumcomputer</strong> wie die Roland <em>TR-808</em> schufen ikonische elektronische Kicks, Claps und Cowbells – die abklingende 808-Kick-Sinuswelle dient im Hip-Hop und Trap heute direkt als spielbare Sub-Bass-Melodie!",
@@ -756,7 +787,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "<strong>Sampleri</strong> tallentaa minkä tahansa todellisen äänen – kuoron, vinyylibreikin, askeleet – ja jakaa sen koskettimistolle (edelläkävijänä nauhoihin perustuva <em>Mellotron</em>!). Klassiset rumpukoneet, kuten Rolandin <em>TR-808</em>, antoivat meille ikoniset synteettiset virvelit, taputukset ja lehmänkellot – ja kun sen vaimeneva siniääninen basari venytetään pitkäksi, siitä syntyy modernin hiphopin ja trapin alabassomelodia!",
         pt: "Um <strong>sampler</strong> captura qualquer som real (coros, breaks de vinil, passos) e o distribui pelo teclado (o <em>Mellotron</em>, de fita, já antecipava a ideia!). Baterias eletrônicas clássicas, como a Roland <em>TR-808</em>, nos deram caixas, palmas e cowbells sintéticas icônicas. E o decaimento prolongado do seu bumbo senoidal vira direto as melodias de sub do hip-hop e do trap atuais!",
         ja: "<strong>サンプラー</strong>は、合唱、レコードのブレイク、足音など、あらゆる音を取り込んで鍵盤に割り当てます（テープを使った<em>メロトロン</em>がその先駆けです！）。ローランドの<em>TR-808</em>のような名機は、おなじみの電子的なスネア、クラップ、カウベルを生みました。長く伸ばしたサイン波のキックは、今のヒップホップやトラップのサブベースのメロディになっています。",
-        ko: "<strong>샘플러</strong>는 어떤 실제 소리든(합창, 음반, 일상의 소리) 녹음해서 반음씩 연주할 수 있게 해요(조상은 아날로그 테이프 악기 <em>멜로트론</em>으로, 비틀스 덕분에 유명해요!). 롤랜드 <em>TR-808</em> 같은 전설적인 <strong>드럼 머신</strong>은 상징적인 전자 킥, 클랩, 카우벨을 만들었어요. 서서히 사그라지는 808 킥의 사인파는 오늘날 힙합과 트랩에서 그대로 연주하는 서브 베이스 선율이 되었어요!"
+        ko: "<strong>샘플러</strong>는 어떤 실제 소리든(합창, 음반, 일상의 소리) 녹음해서 반음씩 연주할 수 있게 해요(조상은 아날로그 테이프 악기 <em>멜로트론</em>으로, 비틀스 덕분에 유명해요!). 롤랜드 <em>TR-808</em> 같은 전설적인 <strong>드럼 머신</strong>은 상징적인 전자 킥, 클랩, 카우벨을 만들었어요. 서서히 사그라지는 808 킥의 사인파는 오늘날 힙합과 트랩에서 그대로 연주하는 서브 베이스 선율이 되었어요!",
+        hu: "A <strong>sampler</strong> tetszőleges valódi hangokat (kórust, hanglemezt, hétköznapi zajokat) vesz fel, és kromatikusan játszhatóvá teszi őket (előfutára a többek között a Beatlestől ismert, analóg magnószalagos <em>mellotron</em> volt!). A legendás <strong>dobgépek</strong>, például a Roland <em>TR-808</em>, ikonikus elektronikus lábdobokat, tapsokat és kolompokat teremtettek – a 808-as lecsengő szinuszhulláma a hiphopban és a trapben ma közvetlenül játszható szubbasszus-dallamként szolgál!"
       }),
       demos: [
         {
@@ -780,7 +812,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Kuuntele 808-alabassolinja",
             pt: "Ouvir linha de baixo sub de 808",
             ja: "808のサブベースを聴く",
-            ko: "808 서브 베이스 라인 듣기"
+            ko: "808 서브 베이스 라인 듣기",
+            hu: "808-as szubbasszusmenet meghallgatása"
           }),
           style: "sub-808",
           notes: "C2,C2,Eb2,G2,C2",
@@ -811,7 +844,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Tehosteet ja äänen muokkaus (kaiku, viive, chorus, särö)",
         pt: "Efeitos e modelagem do som (reverb, delay, chorus, drive)",
         ja: "エフェクトと音作り（リバーブ、ディレイ、コーラス、歪み）",
-        ko: "이펙트와 소리 다듬기 (리버브, 딜레이, 코러스, 드라이브)"
+        ko: "이펙트와 소리 다듬기 (리버브, 딜레이, 코러스, 드라이브)",
+        hu: "Effektek és hangformálás (zengés, delay, chorus, drive)"
       }),
       icon: variants({de: "inst-effects-pedal"}),
       tag: text({
@@ -834,7 +868,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Tila, liike ja kyllästys",
         pt: "Espaço, movimento e saturação",
         ja: "空間、動き、飽和感",
-        ko: "공간, 움직임, 새추레이션"
+        ko: "공간, 움직임, 새추레이션",
+        hu: "Tér, mozgás és telítés"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -857,7 +892,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Minkä tahansa signaalin jälkeen – akustisen tai elektronisen",
         pt: "Depois de qualquer sinal, acústico ou eletrônico",
         ja: "アコースティックでも電子音でも、どんな信号にも",
-        ko: "어쿠스틱이든 전자음이든 모든 신호 뒤에"
+        ko: "어쿠스틱이든 전자음이든 모든 신호 뒤에",
+        hu: "Minden jel mögött – akusztikus vagy elektronikus"
       }),
       tuning: text({
         "de": "Dry / Wet-Mischverhältnis",
@@ -879,7 +915,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Kuivan ja märän sekoitussuhde",
         pt: "Proporção entre dry e wet",
         ja: "ドライ／ウェットの割合",
-        ko: "드라이/웨트 비율"
+        ko: "드라이/웨트 비율",
+        hu: "Dry / wet keverési arány"
       }),
       role: text({
         "de": "Räumliche Tiefe, rhythmische Echos & Klangcharakter",
@@ -901,7 +938,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Tilan syvyys, rytmiset kaiut ja sointiväri",
         pt: "Profundidade espacial, ecos rítmicos e cor sonora",
         ja: "空間の奥行き、リズミカルなこだま、音の色づけ",
-        ko: "공간의 깊이, 리듬 있는 메아리, 소리의 성격"
+        ko: "공간의 깊이, 리듬 있는 메아리, 소리의 성격",
+        hu: "Térbeli mélység, ritmikus visszhangok és hangkarakter"
       }),
       earTip: text({
         "de": "Hall legt eine weiche Raumfahne um den Ton; Delay wiederholt ihn klar als rhythmisches Echo.",
@@ -923,7 +961,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Kaiku kietoo sävelen pehmeään tilan häntään; viive toistaa sen selvästi rytmisenä kaikuna.",
         pt: "O reverb envolve a nota em uma cauda suave de sala; o delay a repete com nitidez, como eco rítmico.",
         ja: "リバーブは音をなめらかな残響で包み、ディレイははっきりしたこだまとして繰り返します。",
-        ko: "리버브는 음 둘레에 부드러운 공간의 여운을 깔고, 딜레이는 음을 리듬 있는 메아리로 또렷이 되풀이해요."
+        ko: "리버브는 음 둘레에 부드러운 공간의 여운을 깔고, 딜레이는 음을 리듬 있는 메아리로 또렷이 되풀이해요.",
+        hu: "A zengés puha térfátylat borít a hang köré; a delay tiszta, ritmikus visszhangként ismétli."
       }),
       desc: text({
         "de": "Effekte sind längst eigenständige Instrumente: <strong>Reverb (Hall)</strong> simuliert echte Räume von der Wohnzimmer-Kammer bis zur Kathedrale. <strong>Delay (Echo)</strong> erzeugt rhythmische Wiederholungen. <strong>Chorus & Phaser</strong> schweben durch winzige Zeit- und Phasenverschiebungen, während <strong>Saturation / Overdrive</strong> warme Obertöne hinzufügt.",
@@ -945,7 +984,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Tehosteista on tullut soittimia: <strong>kaiku (reverb)</strong> jäljittelee todellisia tiloja kodikkaasta huoneesta valtavaan katedraaliin. <strong>Viive (delay)</strong> luo rytmisiä kaikuja. <strong>Chorus ja phaser</strong> hohtavat pienten ajan ja vaiheen siirtojen ansiosta, ja <strong>saturaatio ja overdrive</strong> lisäävät lämpimiä, karheita yläsäveliä.",
         pt: "Os efeitos viraram instrumentos por mérito próprio: o <strong>reverb</strong> simula espaços reais, de quartos aconchegantes a catedrais imensas. O <strong>delay</strong> cria ecos rítmicos. <strong>Chorus &amp; phaser</strong> cintilam com pequenos deslocamentos de tempo e fase, e a <strong>saturação / overdrive</strong> acrescenta harmônicos quentes e um pouco de aspereza.",
         ja: "エフェクトは、今ではそれ自体が楽器です。<strong>リバーブ</strong>は、小さな部屋から大聖堂まで、本物の空間をまねます。<strong>ディレイ</strong>は、リズミカルなこだまを作ります。<strong>コーラスとフェイザー</strong>は、わずかな時間や位相のずれできらめき、<strong>サチュレーション／オーバードライブ</strong>は、温かい倍音の歪みを加えます。",
-        ko: "이펙트는 이미 하나의 악기예요. <strong>리버브</strong>는 거실만 한 방부터 대성당까지 실제 공간을 흉내 내요. <strong>딜레이(에코)</strong>는 리듬 있는 되풀이를 만들어요. <strong>코러스와 페이저</strong>는 아주 작은 시간차와 위상차로 일렁이고, <strong>새추레이션/오버드라이브</strong>는 따뜻한 배음을 더해요."
+        ko: "이펙트는 이미 하나의 악기예요. <strong>리버브</strong>는 거실만 한 방부터 대성당까지 실제 공간을 흉내 내요. <strong>딜레이(에코)</strong>는 리듬 있는 되풀이를 만들어요. <strong>코러스와 페이저</strong>는 아주 작은 시간차와 위상차로 일렁이고, <strong>새추레이션/오버드라이브</strong>는 따뜻한 배음을 더해요.",
+        hu: "Az effektek rég önálló hangszerek: a <strong>reverb (zengés)</strong> valódi tereket utánoz a szobányi kamrától a katedrálisig. A <strong>delay (visszhang)</strong> ritmikus ismétléseket kelt. A <strong>chorus és a phaser</strong> apró idő- és fáziseltolásokkal lebeg, a <strong>saturation / overdrive</strong> pedig meleg felhangokat ad hozzá."
       }),
       demos: [
         {
@@ -969,7 +1009,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Kuiva ääni",
             pt: "Sinal seco (dry)",
             ja: "加工なしの音",
-            ko: "드라이 (이펙트 없음)"
+            ko: "드라이 (이펙트 없음)",
+            hu: "Száraz (dry)"
           }),
           style: "fx-dry",
           notes: "A3,C4,E4,A4",
@@ -998,7 +1039,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "+ Kaiku (tila)",
             pt: "+ Reverb (espaço)",
             ja: "＋リバーブ（空間）",
-            ko: "+ 리버브 (공간)"
+            ko: "+ 리버브 (공간)",
+            hu: "+ zengés (reverb)"
           }),
           style: "fx-reverb",
           notes: "A3,C4,E4,A4",
@@ -1027,7 +1069,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "+ Viive (toisto)",
             pt: "+ Delay (eco)",
             ja: "＋ディレイ（こだま）",
-            ko: "+ 딜레이 (에코)"
+            ko: "+ 딜레이 (에코)",
+            hu: "+ visszhang (delay)"
           }),
           style: "fx-delay",
           notes: "A3,C4,E4,A4",
@@ -1058,7 +1101,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "DAW, virtuaalisoittimet ja studiomiksi",
         pt: "DAW, instrumentos virtuais e mix de estúdio",
         ja: "DAW、ソフト音源、スタジオミックス",
-        ko: "DAW, 가상 악기, 스튜디오 믹스"
+        ko: "DAW, 가상 악기, 스튜디오 믹스",
+        hu: "DAW, virtuális hangszerek és stúdiókeverés"
       }),
       icon: variants({de: "inst-daw"}),
       tag: text({
@@ -1081,7 +1125,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Modernin studion työpöytä",
         pt: "A bancada do estúdio moderno",
         ja: "現代のスタジオの作業台",
-        ko: "현대 스튜디오의 작업대"
+        ko: "현대 스튜디오의 작업대",
+        hu: "A modern stúdió munkapadja"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -1104,7 +1149,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Tietokoneeseen perustuva musiikkiympäristö",
         pt: "Ambiente musical no computador",
         ja: "コンピューターの音楽制作環境",
-        ko: "소프트웨어 환경 (컴퓨터 속 스튜디오)"
+        ko: "소프트웨어 환경 (컴퓨터 속 스튜디오)",
+        hu: "Szoftverkörnyezet (stúdió a számítógépen)"
       }),
       tuning: text({
         "de": "Echtzeit-Pitch & Automation",
@@ -1126,7 +1172,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Reaaliaikainen sävelkorkeus ja automaatio",
         pt: "Pitch em tempo real e automação",
         ja: "リアルタイムのピッチとオートメーション",
-        ko: "실시간 피치와 오토메이션"
+        ko: "실시간 피치와 오토메이션",
+        hu: "Valós idejű hangmagasság és automatizálás"
       }),
       role: text({
         "de": "Komposition, Arrangement, Mixing & Mastering",
@@ -1148,7 +1195,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Säveltäminen, sovittaminen, miksaus ja masterointi",
         pt: "Compor, arranjar, mixar e masterizar",
         ja: "作曲、編曲、ミキシング、マスタリング",
-        ko: "작곡, 편곡, 믹싱, 마스터링"
+        ko: "작곡, 편곡, 믹싱, 마스터링",
+        hu: "Zeneszerzés, hangszerelés, keverés és mastering"
       }),
       earTip: text({
         "de": "Gute Mixes wirken aufgeräumt, weil EQ, Kompression und Panorama jedem Klang seinen klaren Platz geben.",
@@ -1170,7 +1218,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Hyvä miksi tuntuu selkeältä ja avoimelta, koska EQ, kompressio ja panorointi antavat jokaiselle äänelle oman paikan.",
         pt: "Boas mixes soam limpas e abertas porque EQ, compressão e panorama dão a cada som um lugar claro.",
         ja: "良いミックスがすっきり聞こえるのは、EQ、コンプレッション、パンで、どの音にもはっきりした居場所があるからです。",
-        ko: "좋은 믹스가 정돈되어 들리는 까닭은 EQ, 컴프레션, 패닝이 소리마다 또렷한 자리를 주기 때문이에요."
+        ko: "좋은 믹스가 정돈되어 들리는 까닭은 EQ, 컴프레션, 패닝이 소리마다 또렷한 자리를 주기 때문이에요.",
+        hu: "A jó keverés rendezettnek hat, mert az EQ, a kompresszió és a panoráma minden hangnak világos helyet ad."
       }),
       desc: text({
         "de": "Heute ersetzt eine <em>Digital Audio Workstation (DAW)</em> ganze Bandmaschinen und Tonstudios: Über <strong>MIDI</strong> steuert man präzise Notenwerte und Dynamik an Software-Synthesizer oder gigantische Orchester-Sample-Libraries. Im Mix formen <strong>Equalizer (EQ)</strong> die Frequenzräume, <strong>Kompressoren</strong> bändigen Lautstärkesprünge, und <strong>Automation</strong> hält den Song lebendig.",
@@ -1192,7 +1241,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
         fi: "Nykyaikainen <em>digitaalinen äänityöasema (DAW)</em> kokoaa nauhurit, laiteräkit ja kokonaiset virtuaaliorkesterit yhdelle näytölle. <strong>MIDIllä</strong> ohjaat ohjelmistosyntetisaattoreita ja gigatavujen näytekirjastoja, <strong>taajuuskorjaimella (EQ)</strong> muotoilet taajuustilaa, <strong>kompressorilla</strong> hillitset huippuja ja <strong>automaatiolla</strong> pidät kappaleen elossa.",
         pt: "Uma <em>Digital Audio Workstation (DAW)</em> moderna reúne em uma só tela gravadores, racks de equipamentos e orquestras virtuais inteiras. Por <strong>MIDI</strong> você controla sintetizadores de software ou bibliotecas de samples de vários gigabytes; depois, molda o espaço das frequências com <strong>equalizadores (EQ)</strong>, doma picos com <strong>compressores</strong> e mantém a música viva com <strong>automação</strong>.",
         ja: "今の<em>DAW（デジタル・オーディオ・ワークステーション）</em>には、テープレコーダー、機材の棚、オーケストラ全体が、1つの画面に収まっています。<strong>MIDI</strong>でソフトシンセや何ギガバイトもの音源を鳴らし、<strong>イコライザー（EQ）</strong>で周波数を整え、<strong>コンプレッサー</strong>で音量の山をならし、<strong>オートメーション</strong>で曲に動きをつけます。",
-        ko: "오늘날에는 <em>디지털 오디오 워크스테이션 (DAW)</em> 하나가 테이프 녹음기와 녹음실 전체를 대신해요. <strong>MIDI</strong>로 소프트웨어 신시사이저나 거대한 오케스트라 샘플 라이브러리에 음길이와 셈여림을 정밀하게 보내요. 믹스에서는 <strong>이퀄라이저 (EQ)</strong>가 주파수 공간을 다듬고, <strong>컴프레서</strong>가 갑자기 튀는 크기를 다스리고, <strong>오토메이션</strong>이 곡을 살아 있게 해요."
+        ko: "오늘날에는 <em>디지털 오디오 워크스테이션 (DAW)</em> 하나가 테이프 녹음기와 녹음실 전체를 대신해요. <strong>MIDI</strong>로 소프트웨어 신시사이저나 거대한 오케스트라 샘플 라이브러리에 음길이와 셈여림을 정밀하게 보내요. 믹스에서는 <strong>이퀄라이저 (EQ)</strong>가 주파수 공간을 다듬고, <strong>컴프레서</strong>가 갑자기 튀는 크기를 다스리고, <strong>오토메이션</strong>이 곡을 살아 있게 해요.",
+        hu: "Ma egy <em>digitális audio-munkaállomás (DAW)</em> egész magnóparkokat és hangstúdiókat helyettesít: <strong>MIDI-n</strong> keresztül pontos hangértékeket és dinamikát küldesz szoftveres szintetizátoroknak vagy óriási zenekari hangmintatáraknak. A keverésben az <strong>equalizer (EQ)</strong> formálja a frekvenciatereket, a <strong>kompresszorok</strong> megszelídítik a hangerőugrásokat, az <strong>automatizálás</strong> pedig életben tartja a dalt."
       }),
       demos: [
         {
@@ -1216,7 +1266,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
             fi: "Kuuntele lämmin syntetisaattorikerros",
             pt: "Ouvir camada quente de sintetizador",
             ja: "温かいシンセの音を聴く",
-            ko: "따뜻한 신스 레이어 듣기"
+            ko: "따뜻한 신스 레이어 듣기",
+            hu: "Meleg szintiréteg meghallgatása"
           }),
           style: "synth-pad",
           notes: "F2,C3,A3,E4",
@@ -1247,7 +1298,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
       fi: "Jokaisen syntetisaattorin 4 perusosaa",
       pt: "Os 4 blocos básicos de todo sintetizador",
       ja: "どのシンセサイザーにもある4つの部品",
-      ko: "모든 신시사이저의 기본 요소 4가지"
+      ko: "모든 신시사이저의 기본 요소 4가지",
+      hu: "Minden szintetizátor 4 alapeleme"
     }),
     facts: [
       {
@@ -1271,7 +1323,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "1. Oskillaattori (OSC)",
           pt: "1. Oscilador (OSC)",
           ja: "1. オシレーター（OSC）",
-          ko: "1. 오실레이터 (OSC)"
+          ko: "1. 오실레이터 (OSC)",
+          hu: "1. Oszcillátor (OSC)"
         }),
         text: text({
           "de": "Liefert die rohe Grundwelle (Sinus, Dreieck, Sägezahn, Rechteck) und bestimmt Tonhöhe und Ausgangs-Obertongehalt.",
@@ -1293,7 +1346,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "Tuottaa raaka-aaltomuodon (sini, kolmio, sahalaita, kantti) ja määrää sävelkorkeuden ja yläsävelten lähtökohdan.",
           pt: "Gera a onda bruta (senoidal, triangular, dente de serra, quadrada) e define a altura e os harmônicos iniciais.",
           ja: "元になる波形（サイン波、三角波、ノコギリ波、矩形波）を作り、音の高さと最初の倍音を決めます。",
-          ko: "다듬지 않은 기본 파형(사인파, 삼각파, 톱니파, 사각파)을 만들고, 음높이와 처음의 배음 양을 정해요."
+          ko: "다듬지 않은 기본 파형(사인파, 삼각파, 톱니파, 사각파)을 만들고, 음높이와 처음의 배음 양을 정해요.",
+          hu: "A nyers alaphullámot adja (szinusz, háromszög, fűrészfog, négyszög), és meghatározza a hangmagasságot meg a kiinduló felhangtartalmat."
         })
       },
       {
@@ -1317,7 +1371,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "2. Suodin (VCF)",
           pt: "2. Filtro (VCF)",
           ja: "2. フィルター（VCF）",
-          ko: "2. 필터 (VCF)"
+          ko: "2. 필터 (VCF)",
+          hu: "2. Szűrő (VCF)"
         }),
         text: text({
           "de": "Formt die Helligkeit wie ein Bildhauer: Ein Tiefpass nimmt Höhen weg, <em>Resonanz</em> betont die Grenzfrequenz.",
@@ -1339,7 +1394,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "Veistää kirkkautta kuin taltta: alipäästösuodin karsii diskanttia, ja <em>resonanssi</em> korostaa rajataajuutta.",
           pt: "Esculpe o brilho como um cinzel: um passa-baixas tira agudos, e a <em>ressonância</em> reforça a frequência de corte.",
           ja: "彫刻刀のように明るさを削ります。ローパスは高い音を減らし、<em>レゾナンス</em>はカットオフ周波数を強調します。",
-          ko: "조각가처럼 밝기를 다듬어요. 로 패스는 고음을 덜어 내고, <em>레조넌스</em>는 컷오프 주파수를 강조해요."
+          ko: "조각가처럼 밝기를 다듬어요. 로 패스는 고음을 덜어 내고, <em>레조넌스</em>는 컷오프 주파수를 강조해요.",
+          hu: "Szobrászként formálja a világosságot: az aluláteresztő szűrő elveszi a magasakat, a <em>rezonancia</em> kiemeli a határfrekvenciát."
         })
       },
       {
@@ -1363,7 +1419,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "3. Verhokäyrä (ADSR)",
           pt: "3. Envelope (ADSR)",
           ja: "3. エンベロープ（ADSR）",
-          ko: "3. 엔벨로프 (ADSR)"
+          ko: "3. 엔벨로프 (ADSR)",
+          hu: "3. Burkológörbe (ADSR)"
         }),
         text: text({
           "de": "Legt den zeitlichen Verlauf fest: <em>Attack</em> (Einschwingen), <em>Decay</em> (Abfall), <em>Sustain</em> (Haltepegel), <em>Release</em> (Ausklang).",
@@ -1385,7 +1442,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "Muotoilee voimakkuutta tai suodinta ajassa: <em>attack</em> (nousu), <em>decay</em> (lasku), <em>sustain</em> (pito) ja <em>release</em> (vaimeneminen).",
           pt: "Molda volume ou filtro no tempo: <em>attack</em> (subida), <em>decay</em> (queda), <em>sustain</em> (nível mantido) e <em>release</em> (final).",
           ja: "音量やフィルターの時間変化を決めます。<em>アタック</em>（立ち上がり）、<em>ディケイ</em>（減衰）、<em>サスティン</em>（保つ高さ）、<em>リリース</em>（余韻）です。",
-          ko: "시간에 따른 변화를 정해요. <em>어택</em>(시작), <em>디케이</em>(줄어듦), <em>서스테인</em>(유지되는 크기), <em>릴리스</em>(사그라짐)."
+          ko: "시간에 따른 변화를 정해요. <em>어택</em>(시작), <em>디케이</em>(줄어듦), <em>서스테인</em>(유지되는 크기), <em>릴리스</em>(사그라짐).",
+          hu: "Az időbeli lefolyást rögzíti: <em>attack</em> (felfutás), <em>decay</em> (esés), <em>sustain</em> (kitartási szint), <em>release</em> (lecsengés)."
         })
       },
       {
@@ -1409,7 +1467,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "4. LFO (modulaatio)",
           pt: "4. LFO (modulação)",
           ja: "4. LFO（モジュレーション）",
-          ko: "4. LFO (변조)"
+          ko: "4. LFO (변조)",
+          hu: "4. LFO (moduláció)"
         }),
         text: text({
           "de": "Ein unhörbar langsamer Oszillator (0,1–10 Hz), der Tonhöhe (Vibrato), Lautstärke (Tremolo) oder Filter rhythmisch bewegt.",
@@ -1431,7 +1490,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "electronic", {
           fi: "Hidas, kuulumaton oskillaattori (0,1–10 Hz), joka liikuttaa rytmisesti sävelkorkeutta (vibrato), voimakkuutta (tremolo) tai suotimen rajataajuutta.",
           pt: "Um oscilador lento, abaixo do audível (0,1–10 Hz), que move ritmicamente a altura (vibrato), o volume (tremolo) ou o filtro.",
           ja: "耳には聞こえないゆっくりした振動（0.1〜10 Hz）が、音の高さ（ヴィブラート）、音量（トレモロ）、フィルターのカットオフを周期的に揺らします。",
-          ko: "귀에 들리지 않을 만큼 느린 오실레이터(0.1–10 Hz)예요. 음높이(비브라토), 크기(트레몰로), 필터를 규칙적으로 움직여요."
+          ko: "귀에 들리지 않을 만큼 느린 오실레이터(0.1–10 Hz)예요. 음높이(비브라토), 크기(트레몰로), 필터를 규칙적으로 움직여요.",
+          hu: "Hallhatatlanul lassú oszcillátor (0,1–10 Hz), amely ritmikusan mozgatja a hangmagasságot (vibrató), a hangerőt (tremolo) vagy a szűrőt."
         })
       }
     ]

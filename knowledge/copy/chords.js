@@ -22,7 +22,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "1. Perusperiaate",
     pt: "1. Princípio básico",
     ja: "1. 基本の考え方",
-    ko: "1. 기본 원리"
+    ko: "1. 기본 원리",
+    hu: "1. Alapelv"
   }),
   sec1Chip: text({
     "de": "Terzschichtung",
@@ -44,7 +45,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Terssien pinoaminen",
     pt: "Terças empilhadas",
     ja: "3度の積み重ね",
-    ko: "3도 쌓기"
+    ko: "3도 쌓기",
+    hu: "Tercépítkezés"
   }),
   sec1Title: text({
     "de": "Was ist ein Akkord – und wie baut man ihn?",
@@ -66,7 +68,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Mikä sointu on – ja miten se rakentuu?",
     pt: "O que é um acorde e como ele é construído?",
     ja: "コードとは？ どう作られる？",
-    ko: "화음이란 무엇이고, 어떻게 만들까요?"
+    ko: "화음이란 무엇이고, 어떻게 만들까요?",
+    hu: "Mi az akkord – és hogyan építjük fel?"
   }),
   sec1Lead: text({
     "de": "Ein <strong>Akkord</strong> entsteht, sobald mindestens <strong>drei verschiedene Töne</strong> gleichzeitig (oder direkt nacheinander als zerlegtes <em>Arpeggio</em>) erklingen und eine gemeinsame harmonische Einheit bilden. Das klassische Bauprinzip heißt <strong>Terzschichtung</strong>: Man startet auf einem Ton der Tonleiter, überspringt den nächsten, nimmt den übernächsten – und stapelt so Grundton (<code>1</code>), Terz (<code>3</code>), Quinte (<code>5</code>) und bei Vierklängen die Septime (<code>7</code>).",
@@ -88,7 +91,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "<strong>Sointu</strong> syntyy, kun vähintään <strong>kolme eri säveltä</strong> soi yhdessä (tai peräkkäin <em>murtosointuna</em>) yhtenä harmonisena kokonaisuutena. Klassinen resepti on <strong>terssien pinoaminen</strong>: aloita asteikon sävelestä, hyppää yhden yli ja ota seuraava – näin päällekkäin asettuvat pohjasävel (<code>1</code>), terssi (<code>3</code>), kvintti (<code>5</code>) ja nelisoinnuissa myös septimi (<code>7</code>).",
     pt: "Um <strong>acorde</strong> surge quando pelo menos <strong>três notas diferentes</strong> soam juntas (ou uma após a outra, como <em>arpejo</em>) como uma unidade harmônica. A receita clássica são as <strong>terças empilhadas</strong>: comece em uma nota da escala, pule uma, pegue a próxima. Assim se empilham fundamental (<code>1</code>), terça (<code>3</code>), quinta (<code>5</code>) e, em acordes de quatro notas, a sétima (<code>7</code>).",
     ja: "<strong>コード（和音）</strong>は、<strong>高さの違う音が3つ以上</strong>、同時に（または順番に<em>アルペジオ</em>として）鳴り、1つの響きとしてまとまったものです。基本の作り方は<strong>3度の積み重ね</strong>。音階の1音から始めて1つ飛ばし、また次を重ねます。根音（<code>1</code>）、第3音（<code>3</code>）、第5音（<code>5</code>）、4つの音なら第7音（<code>7</code>）が加わります。",
-    ko: "<strong>화음(코드)</strong>은 적어도 <strong>서로 다른 음 세 개</strong>가 동시에(또는 펼친 <em>아르페지오</em>로 바로 이어서) 울려 하나의 어울림을 이룰 때 생겨요. 고전적인 만드는 원리는 <strong>3도 쌓기</strong>예요. 음계의 한 음에서 시작해 다음 음을 건너뛰고 그다음 음을 골라요. 이렇게 근음(<code>1</code>), 3음(<code>3</code>), 5음(<code>5</code>), 네 음 화음이면 7음(<code>7</code>)까지 쌓아 올려요."
+    ko: "<strong>화음(코드)</strong>은 적어도 <strong>서로 다른 음 세 개</strong>가 동시에(또는 펼친 <em>아르페지오</em>로 바로 이어서) 울려 하나의 어울림을 이룰 때 생겨요. 고전적인 만드는 원리는 <strong>3도 쌓기</strong>예요. 음계의 한 음에서 시작해 다음 음을 건너뛰고 그다음 음을 골라요. 이렇게 근음(<code>1</code>), 3음(<code>3</code>), 5음(<code>5</code>), 네 음 화음이면 7음(<code>7</code>)까지 쌓아 올려요.",
+    hu: "<strong>Akkord</strong> akkor születik, amikor legalább <strong>három különböző hang</strong> egyszerre (vagy közvetlenül egymás után, <em>arpeggióként</em> felbontva) szól, és közös harmóniai egységet alkot. A klasszikus építési elv a <strong>tercépítkezés</strong>: a skála egyik hangjáról indulunk, a következőt átugorjuk, az azutánit felvesszük – így kerül egymásra az alaphang (<code>1</code>), a terc (<code>3</code>), a kvint (<code>5</code>), a négyeshangzatoknál pedig a szeptim (<code>7</code>)."
   }),
   sec1MajorTitle: text({
     "de": "Dur-Dreiklang (4 + 3 Halbtöne)",
@@ -110,7 +114,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Duurikolmisointu (4 + 3 puolisävelaskelta)",
     pt: "Tríade maior (4 + 3 semitons)",
     ja: "長三和音（半音4＋3）",
-    ko: "장3화음 (반음 4 + 3개)"
+    ko: "장3화음 (반음 4 + 3개)",
+    hu: "Dúr hármashangzat (4 + 3 félhang)"
   }),
   sec1MajorText: text({
     "de": "Unten liegt eine <strong>große Terz</strong> (4 HT, z. B. <code>C → E</code>), oben drauf eine <strong>kleine Terz</strong> (3 HT, <code>E → G</code>). Zusammen spannen sie eine reine Quinte (7 HT) auf – hell, klar und stabil.",
@@ -132,7 +137,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Alhaalla <strong>suuri terssi</strong> (4 ps, esim. <code>C → E</code>) ja sen päällä <strong>pieni terssi</strong> (3 ps, <code>E → G</code>). Yhdessä ne muodostavat puhtaan kvintin (7 ps) – kirkkaan, selkeän ja vakaan.",
     pt: "Uma <strong>terça maior</strong> embaixo (4 st, por exemplo, <code>C → E</code>) e uma <strong>terça menor</strong> em cima (3 st, <code>E → G</code>). Juntas formam uma quinta justa (7 st): som claro, limpo e estável.",
     ja: "下に<strong>長3度</strong>（半音4つ、<code>C → E</code>など）、上に<strong>短3度</strong>（半音3つ、<code>E → G</code>）。合わせて完全5度（半音7つ）になり、明るく、澄んで、安定した響きです。",
-    ko: "아래에 <strong>장3도</strong>(반음 4개, 예: <code>C → E</code>), 그 위에 <strong>단3도</strong>(반음 3개, <code>E → G</code>)가 있어요. 합치면 완전5도(반음 7개)예요. 밝고 맑고 안정돼요."
+    ko: "아래에 <strong>장3도</strong>(반음 4개, 예: <code>C → E</code>), 그 위에 <strong>단3도</strong>(반음 3개, <code>E → G</code>)가 있어요. 합치면 완전5도(반음 7개)예요. 밝고 맑고 안정돼요.",
+    hu: "Alul egy <strong>nagy terc</strong> (4 félhang, pl. <code>C → E</code>), fölötte egy <strong>kis terc</strong> (3 félhang, <code>E → G</code>) áll. Együtt tiszta kvintet (7 félhang) feszítenek ki – világosat, tisztát és stabilat."
   }),
   sec1MinorTitle: text({
     "de": "Moll-Dreiklang (3 + 4 Halbtöne)",
@@ -154,7 +160,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Mollikolmisointu (3 + 4 puolisävelaskelta)",
     pt: "Tríade menor (3 + 4 semitons)",
     ja: "短三和音（半音3＋4）",
-    ko: "단3화음 (반음 3 + 4개)"
+    ko: "단3화음 (반음 3 + 4개)",
+    hu: "Moll hármashangzat (3 + 4 félhang)"
   }),
   sec1MinorText: text({
     "de": "Unten liegt die <strong>kleine Terz</strong> (3 HT, <code>C → Es</code>), oben die <strong>große Terz</strong> (4 HT, <code>Es → G</code>). Dieselbe reine Quinte außen, aber ein Halbton tiefer in der Mitte färbt den Klang warm und nachdenklich.",
@@ -176,7 +183,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Alhaalla <strong>pieni terssi</strong> (3 ps, <code>C → Es</code>) ja sen päällä <strong>suuri terssi</strong> (4 ps, <code>Es → G</code>). Reunoilla on sama puhdas kvintti, mutta kun keskimmäinen sävel laskee puolisävelaskeleen, tunnelmasta tulee lämmin ja mietteliäs.",
     pt: "Uma <strong>terça menor</strong> embaixo (3 st, <code>C → E♭</code>) e uma <strong>terça maior</strong> em cima (4 st, <code>E♭ → G</code>). A moldura de quinta justa é a mesma, mas a nota do meio, um semitom abaixo, deixa o clima quente e pensativo.",
     ja: "下に<strong>短3度</strong>（半音3つ、<code>C → E♭</code>）、上に<strong>長3度</strong>（半音4つ、<code>E♭ → G</code>）。外側の完全5度は同じですが、まん中の音が半音低いだけで、温かく、もの思いにふけるような気分になります。",
-    ko: "아래에 <strong>단3도</strong>(반음 3개, <code>C → E♭</code>), 위에 <strong>장3도</strong>(반음 4개, <code>E♭ → G</code>)가 있어요. 바깥은 똑같은 완전5도인데, 가운데 음이 반음 낮아서 소리가 따뜻하고 생각에 잠긴 듯해요."
+    ko: "아래에 <strong>단3도</strong>(반음 3개, <code>C → E♭</code>), 위에 <strong>장3도</strong>(반음 4개, <code>E♭ → G</code>)가 있어요. 바깥은 똑같은 완전5도인데, 가운데 음이 반음 낮아서 소리가 따뜻하고 생각에 잠긴 듯해요.",
+    hu: "Alul a <strong>kis terc</strong> (3 félhang, <code>C → Esz</code>), felül a <strong>nagy terc</strong> (4 félhang, <code>Esz → G</code>) áll. Kívül ugyanaz a tiszta kvint, de középen egy félhanggal mélyebb hang melegre és elgondolkodóra színezi a hangzást."
   }),
   sec1BtnBuildMaj: text({
     "de": "▶ Dur schichten (C – E – G)",
@@ -198,7 +206,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Rakenna duuri (C – E – G)",
     pt: "▶ Empilhar maior (C – E – G)",
     ja: "▶ メジャーを積み重ねる（C – E – G）",
-    ko: "▶ 장3화음 쌓기 (C – E – G)"
+    ko: "▶ 장3화음 쌓기 (C – E – G)",
+    hu: "▶ Dúr felépítése (C – E – G)"
   }),
   sec1BtnBuildMin: text({
     "de": "▶ Moll schichten (C – Es – G)",
@@ -220,7 +229,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Rakenna molli (C – Es – G)",
     pt: "▶ Empilhar menor (C – E♭ – G)",
     ja: "▶ マイナーを積み重ねる（C – E♭ – G）",
-    ko: "▶ 단3화음 쌓기 (C – E♭ – G)"
+    ko: "▶ 단3화음 쌓기 (C – E♭ – G)",
+    hu: "▶ Moll felépítése (C – Esz – G)"
   }),
   sec1BtnCompare: text({
     "de": "▶ Direktvergleich: Dur ↔ Moll",
@@ -242,7 +252,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Vertaa: duuri ↔ molli",
     pt: "▶ Comparar: maior ↔ menor",
     ja: "▶ 聴き比べ：メジャー ↔ マイナー",
-    ko: "▶ 바로 비교: 장화음 ↔ 단화음"
+    ko: "▶ 바로 비교: 장화음 ↔ 단화음",
+    hu: "▶ Közvetlen összehasonlítás: dúr ↔ moll"
   }),
   lexTag: text({
     "de": "2. Akkord-Lexikon",
@@ -264,7 +275,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "2. Sointusanakirja",
     pt: "2. Enciclopédia de acordes",
     ja: "2. コード事典",
-    ko: "2. 코드 사전"
+    ko: "2. 코드 사전",
+    hu: "2. Akkordlexikon"
   }),
   lexChip: text({
     "de": "18 Typen zum Anhören",
@@ -286,7 +298,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "18 tyyppiä kuunneltavaksi",
     pt: "18 tipos para ouvir",
     ja: "聴ける18種類",
-    ko: "들어 볼 수 있는 18종류"
+    ko: "들어 볼 수 있는 18종류",
+    hu: "18 meghallgatható típus"
   }),
   lexTitle: text({
     "de": "Alle wichtigen Akkordtypen auf einen Blick",
@@ -308,7 +321,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kaikki tärkeät sointutyypit yhdellä silmäyksellä",
     pt: "Todos os tipos de acorde importantes em um só lugar",
     ja: "大切なコードの種類を一目で",
-    ko: "중요한 코드 종류를 한눈에"
+    ko: "중요한 코드 종류를 한눈에",
+    hu: "Minden fontos akkordtípus egy helyen"
   }),
   lexIntro: text({
     "de": "Filtere nach Akkordfamilie und höre jeden Akkord über dem Grundton <code>C</code> als <strong>Vollklang</strong> oder zerlegt als <strong>Arpeggio</strong> – exakt passend zu den vier Stufen im Akkord-Training plus den wichtigsten Songbook-Farben.",
@@ -330,7 +344,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Suodata ryhmittäin ja kuuntele jokainen <code>C</code>:n päälle rakennettu sointu joko <strong>yhtä aikaa</strong> tai <strong>murtosointuna</strong> – mukana ovat sointuharjoitusten kaikki neljä tasoa ja laulukirjojen tärkeimmät värit.",
     pt: "Filtre por família e ouça cada acorde sobre <code>C</code> <strong>em bloco</strong> ou como <strong>arpejo</strong>. Estão aqui os quatro níveis dos exercícios de acordes e outras cores importantes dos songbooks.",
     ja: "種類ごとに絞りこみ、<code>C</code>の上に作ったコードを、<strong>同時に</strong>、または<strong>アルペジオ</strong>で聴けます。コード練習の4つのレベルすべてと、楽譜集でよく見る響きをそろえました。",
-    ko: "코드 종류별로 골라 보고, 근음 <code>C</code> 위의 코드를 모두 <strong>블록 코드</strong>나 <strong>아르페지오</strong>로 들어 보세요. 코드 연습의 네 레벨에 꼭 맞고, 노래책에 가장 자주 나오는 색도 더했어요."
+    ko: "코드 종류별로 골라 보고, 근음 <code>C</code> 위의 코드를 모두 <strong>블록 코드</strong>나 <strong>아르페지오</strong>로 들어 보세요. 코드 연습의 네 레벨에 꼭 맞고, 노래책에 가장 자주 나오는 색도 더했어요.",
+    hu: "Szűrj akkordcsalád szerint, és hallgasd meg mindegyik akkordot a <code>C</code> alaphang fölött <strong>egyszerre</strong> megszólaltatva vagy <strong>arpeggióként</strong> felbontva – pontosan az akkordgyakorlatok négy szintjéhez igazítva, a legfontosabb daloskönyvszínekkel kiegészítve."
   }),
   filterAria: text({
     "de": "Akkordtypen filtern",
@@ -352,7 +367,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Suodata sointutyyppejä",
     pt: "Filtrar tipos de acorde",
     ja: "コードの種類を絞りこむ",
-    ko: "코드 종류 고르기"
+    ko: "코드 종류 고르기",
+    hu: "Akkordtípusok szűrése"
   }),
   filterAll: text({
     "de": "Alle",
@@ -374,7 +390,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kaikki",
     pt: "Todas",
     ja: "すべて",
-    ko: "모두"
+    ko: "모두",
+    hu: "Mind"
   }),
   filterTriad: text({
     "de": "Dreiklänge",
@@ -396,7 +413,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kolmisoinnut",
     pt: "Tríades",
     ja: "三和音",
-    ko: "3화음"
+    ko: "3화음",
+    hu: "Hármashangzatok"
   }),
   filterSus: text({
     "de": "Sus & Farbe",
@@ -418,7 +436,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Sus ja väri",
     pt: "Sus e cor",
     ja: "susと色合い",
-    ko: "sus와 색"
+    ko: "sus와 색",
+    hu: "Sus és szín"
   }),
   filterSeventh: text({
     "de": "Septakkorde",
@@ -440,7 +459,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Septimisoinnut",
     pt: "Acordes de sétima",
     ja: "七の和音",
-    ko: "7화음"
+    ko: "7화음",
+    hu: "Szeptimakkordok"
   }),
   filterExtended: text({
     "de": "Jazz & Optionen",
@@ -462,7 +482,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Jazz ja lisäsävelet",
     pt: "Jazz e tensões",
     ja: "ジャズとテンション",
-    ko: "재즈와 텐션"
+    ko: "재즈와 텐션",
+    hu: "Jazz és színezőhangok"
   }),
   lblNotesC: text({
     "de": "Töne über C:",
@@ -484,7 +505,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Sävelet C:stä:",
     pt: "Notas sobre C:",
     ja: "Cの上の構成音：",
-    ko: "C 위의 음:"
+    ko: "C 위의 음:",
+    hu: "Hangok C fölött:"
   }),
   lblStructure: text({
     "de": "Aufbau:",
@@ -506,7 +528,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Rakenne:",
     pt: "Estrutura:",
     ja: "構造：",
-    ko: "구조:"
+    ko: "구조:",
+    hu: "Felépítés:"
   }),
   lblCharacter: text({
     "de": "Klangcharakter:",
@@ -528,7 +551,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Sointiväri:",
     pt: "Caráter:",
     ja: "性格：",
-    ko: "소리의 성격:"
+    ko: "소리의 성격:",
+    hu: "Hangzáskarakter:"
   }),
   lblUsage: text({
     "de": "Praxis & Hör-Anker:",
@@ -550,7 +574,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Käyttö ja kuuntelun kiintopiste:",
     pt: "Uso e dica de escuta:",
     ja: "使われ方と聴き分け：",
-    ko: "쓰임새와 듣기 요령:"
+    ko: "쓰임새와 듣기 요령:",
+    hu: "Gyakorlat és hallási támpont:"
   }),
   btnBlock: text({
     "de": "▶ Vollklang",
@@ -572,7 +597,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Yhtä aikaa",
     pt: "▶ Em bloco",
     ja: "▶ 同時に",
-    ko: "▶ 블록 코드"
+    ko: "▶ 블록 코드",
+    hu: "▶ Egyszerre"
   }),
   btnArpUp: text({
     "de": "▶ Arpeggio ↗",
@@ -594,7 +620,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Murtosointu ↗",
     pt: "▶ Arpejo ↗",
     ja: "▶ アルペジオ ↗",
-    ko: "▶ 아르페지오 ↗"
+    ko: "▶ 아르페지오 ↗",
+    hu: "▶ Arpeggio ↗"
   }),
   btnArpDown: text({
     "de": "▶ Arpeggio ↘",
@@ -616,7 +643,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Murtosointu ↘",
     pt: "▶ Arpejo ↘",
     ja: "▶ アルペジオ ↘",
-    ko: "▶ 아르페지오 ↘"
+    ko: "▶ 아르페지오 ↘",
+    hu: "▶ Arpeggio ↘"
   }),
   sec3Tag: text({
     "de": "3. Umkehrungen & Slash-Chords",
@@ -638,7 +666,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "3. Käännökset ja kauttaviivasoinnut",
     pt: "3. Inversões e acordes com baixo",
     ja: "3. 転回形と分数コード",
-    ko: "3. 자리바꿈과 슬래시 코드"
+    ko: "3. 자리바꿈과 슬래시 코드",
+    hu: "3. Fordítások és törtakkordok"
   }),
   sec3Chip: text({
     "de": "Bass: 1 • 3 • 5 • 7",
@@ -660,7 +689,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Basso: 1 • 3 • 5 • 7",
     pt: "Baixo: 1 • 3 • 5 • 7",
     ja: "バス：1 • 3 • 5 • 7",
-    ko: "베이스: 1 • 3 • 5 • 7"
+    ko: "베이스: 1 • 3 • 5 • 7",
+    hu: "Basszus: 1 • 3 • 5 • 7"
   }),
   sec3Title: text({
     "de": "Warum der tiefste Ton den Charakter eines Akkords verändert",
@@ -682,7 +712,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Miksi alin sävel muuttaa soinnun tuntua",
     pt: "Por que a nota mais grave muda a sensação do acorde",
     ja: "いちばん低い音がコードの感じを変える理由",
-    ko: "가장 낮은 음이 화음의 성격을 바꾸는 까닭"
+    ko: "가장 낮은 음이 화음의 성격을 바꾸는 까닭",
+    hu: "Miért változtatja meg a legmélyebb hang az akkord karakterét"
   }),
   sec3Lead: text({
     "de": "Solange ein Akkord dieselben Töne enthält (z. B. <code>C, E, G</code>), bleibt es ein C-Dur-Akkord – aber je nachdem, <strong>welcher Ton ganz unten im Bass</strong> liegt, ändert sich seine Stabilität und Bewegungsrichtung dramatisch:",
@@ -704,7 +735,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kun soinnussa on samat sävelet (esim. <code>C, E, G</code>), se on yhä C-duurisointu – mutta se, mikä sävel on <strong>alimpana bassossa</strong>, muuttaa merkittävästi sen painoa, sulavuutta ja vetoa:",
     pt: "Enquanto o acorde tem as mesmas notas (por exemplo, <code>C, E, G</code>), continua sendo Dó maior. Mas a nota que fica <strong>no baixo</strong> muda bastante seu peso, sua fluidez e sua atração:",
     ja: "使う音が同じ（<code>C、E、G</code>など）なら、どれもCメジャーコードです。それでも、どの音が<strong>いちばん下のバス</strong>にあるかで、重さ、なめらかさ、引力が大きく変わります。",
-    ko: "같은 음(예: <code>C, E, G</code>)으로 되어 있으면 언제나 C 메이저 코드예요. 하지만 <strong>어느 음이 맨 아래 베이스에</strong> 있는지에 따라 안정감과 나아가는 방향이 크게 달라져요:"
+    ko: "같은 음(예: <code>C, E, G</code>)으로 되어 있으면 언제나 C 메이저 코드예요. 하지만 <strong>어느 음이 맨 아래 베이스에</strong> 있는지에 따라 안정감과 나아가는 방향이 크게 달라져요:",
+    hu: "Amíg egy akkord ugyanazokból a hangokból áll (pl. <code>C, E, G</code>), C-dúr akkord marad – de attól függően, hogy <strong>melyik hang van legalul, a basszusban</strong>, drámaian megváltozik a stabilitása és a mozgásiránya:"
   }),
   sec3Steps: [
     text({
@@ -727,7 +759,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Perusmuoto (<code>Basso: 1</code>, esim. <code>C</code>):</strong> Pohjasävel on alimpana (<code>C–E–G</code>). Suurin vakaus – ihanteellinen alkuihin ja lopetuksiin.",
       pt: "<strong>Estado fundamental (<code>baixo: 1</code>, por exemplo, <code>C</code>):</strong> a fundamental está embaixo (<code>C–E–G</code>). Máxima estabilidade, ideal para começos e resoluções finais.",
       ja: "<strong>基本形（<code>バス：1</code>、<code>C</code>など）：</strong>根音がいちばん下にあります（<code>C–E–G</code>）。いちばん安定していて、曲の始まりや終わりの解決にぴったりです。",
-      ko: "<strong>기본위치 (<code>베이스: 1</code>, 예: <code>C</code>):</strong> 근음이 맨 아래에 있어요(<code>C–E–G</code>). 가장 안정되고 단단해서 시작과 끝에 딱 맞아요."
+      ko: "<strong>기본위치 (<code>베이스: 1</code>, 예: <code>C</code>):</strong> 근음이 맨 아래에 있어요(<code>C–E–G</code>). 가장 안정되고 단단해서 시작과 끝에 딱 맞아요.",
+      hu: "<strong>Alaphelyzet (<code>basszus: 1</code>, pl. <code>C</code>):</strong> az alaphang van alul (<code>C–E–G</code>). A legstabilabb, földhözragadt, ideális kezdéshez és befejezéshez."
     }),
     text({
       "de": "<strong>1. Umkehrung • Sextakkord (<code>Bass: 3</code>, z. B. <code>C/E</code>, Generalbass <code>6</code>):</strong> Die Terz liegt im Bass (<code>E–G–C</code>). Klingt leichter, fließender und verbindet Nachbarakkorde geschmeidig.",
@@ -749,7 +782,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>1. käännös (<code>Basso: 3</code>, esim. <code>C/E</code>, kenraalibassossa <code>6</code>):</strong> Terssi on bassossa (<code>E–G–C</code>). Kevyempi ja sulavampi, sopii hyvin asteittain kulkeviin bassolinjoihin.",
       pt: "<strong>1ª inversão (<code>baixo: 3</code>, por exemplo, <code>C/E</code>, baixo cifrado <code>6</code>):</strong> a terça está no baixo (<code>E–G–C</code>). Mais leve e fluida, ótima para linhas de baixo por grau conjunto.",
       ja: "<strong>第1転回形（<code>バス：3</code>、<code>C/E</code>など、数字付き低音では<code>6</code>）：</strong>第3音がバスです（<code>E–G–C</code>）。軽くなめらかで、順次進行するベースラインに向いています。",
-      ko: "<strong>첫째자리바꿈 • 6화음 (<code>베이스: 3</code>, 예: <code>C/E</code>, 통주저음 <code>6</code>):</strong> 3음이 베이스에 있어요(<code>E–G–C</code>). 더 가볍고 흐르는 듯하며 이웃 화음을 매끄럽게 이어 줘요."
+      ko: "<strong>첫째자리바꿈 • 6화음 (<code>베이스: 3</code>, 예: <code>C/E</code>, 통주저음 <code>6</code>):</strong> 3음이 베이스에 있어요(<code>E–G–C</code>). 더 가볍고 흐르는 듯하며 이웃 화음을 매끄럽게 이어 줘요.",
+      hu: "<strong>1. fordítás • szextakkord (<code>basszus: 3</code>, pl. <code>C/E</code>, számozott basszus <code>6</code>):</strong> a terc van a basszusban (<code>E–G–C</code>). Könnyebb, folyékonyabb, és simán köti össze a szomszédos akkordokat."
     }),
     text({
       "de": "<strong>2. Umkehrung • Quartsextakkord (<code>Bass: 5</code>, z. B. <code>C/G</code>, Generalbass <code>6/4</code>):</strong> Die Quinte liegt im Bass (<code>G–C–E</code>). Schwebend und gespannt – wirkt vor der Dominante oft wie ein Anlauf zur Schlusskadenz.",
@@ -771,7 +805,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>2. käännös (<code>Basso: 5</code>, esim. <code>C/G</code>, kenraalibassossa <code>6/4</code>):</strong> Kvintti on bassossa (<code>G–C–E</code>). Leijuva ja odottava – toimii usein ponnahduslautana lopukkeeseen.",
       pt: "<strong>2ª inversão (<code>baixo: 5</code>, por exemplo, <code>C/G</code>, baixo cifrado <code>6/4</code>):</strong> a quinta está no baixo (<code>G–C–E</code>). Suspensa e cheia de expectativa, muitas vezes prepara uma cadência.",
       ja: "<strong>第2転回形（<code>バス：5</code>、<code>C/G</code>など、数字付き低音では<code>6/4</code>）：</strong>第5音がバスです（<code>G–C–E</code>）。宙に浮いて何かを待つ響きで、カデンツへの踏み切り台になることがよくあります。",
-      ko: "<strong>둘째자리바꿈 • 6/4화음 (<code>베이스: 5</code>, 예: <code>C/G</code>, 통주저음 <code>6/4</code>):</strong> 5음이 베이스에 있어요(<code>G–C–E</code>). 떠 있는 듯 팽팽해요. 딸림화음 앞에서 종지로 가는 도움닫기처럼 들릴 때가 많아요."
+      ko: "<strong>둘째자리바꿈 • 6/4화음 (<code>베이스: 5</code>, 예: <code>C/G</code>, 통주저음 <code>6/4</code>):</strong> 5음이 베이스에 있어요(<code>G–C–E</code>). 떠 있는 듯 팽팽해요. 딸림화음 앞에서 종지로 가는 도움닫기처럼 들릴 때가 많아요.",
+      hu: "<strong>2. fordítás • kvartszextakkord (<code>basszus: 5</code>, pl. <code>C/G</code>, számozott basszus <code>6/4</code>):</strong> a kvint van a basszusban (<code>G–C–E</code>). Lebegő és feszült – a domináns előtt gyakran nekifutás a zárókadenciához."
     }),
     text({
       "de": "<strong>3. Umkehrung bei Vierklängen (<code>Bass: 7</code>, z. B. <code>G7/F</code>, Generalbass <code>2</code>):</strong> Die Septime liegt ganz unten! Sie drängt fast zwingend einen Schritt abwärts in die Terz des Zielakkords (<code>G7/F → C/E</code>).",
@@ -793,7 +828,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Septimisoinnun 3. käännös (<code>Basso: 7</code>, esim. <code>G7/F</code>, kenraalibassossa <code>2</code>):</strong> Septimi on bassossa! Se vetää voimakkaasti askeleen alaspäin kohdesoinnun terssiin (<code>G7/F → C/E</code>).",
       pt: "<strong>3ª inversão, em acordes de sétima (<code>baixo: 7</code>, por exemplo, <code>G7/F</code>, baixo cifrado <code>2</code>):</strong> a sétima está no baixo! Ela puxa com força um grau abaixo, para a terça do acorde seguinte (<code>G7/F → C/E</code>).",
       ja: "<strong>七の和音の第3転回形（<code>バス：7</code>、<code>G7/F</code>など、数字付き低音では<code>2</code>）：</strong>第7音がバスです！ 一歩下へ強く引かれ、次のコードの第3音へ進みます（<code>G7/F → C/E</code>）。",
-      ko: "<strong>7화음의 셋째자리바꿈 (<code>베이스: 7</code>, 예: <code>G7/F</code>, 통주저음 <code>2</code>):</strong> 7음이 맨 아래에 있어요! 거의 언제나 한 음 내려가 다음 화음의 3음으로 가려고 해요(<code>G7/F → C/E</code>)."
+      ko: "<strong>7화음의 셋째자리바꿈 (<code>베이스: 7</code>, 예: <code>G7/F</code>, 통주저음 <code>2</code>):</strong> 7음이 맨 아래에 있어요! 거의 언제나 한 음 내려가 다음 화음의 3음으로 가려고 해요(<code>G7/F → C/E</code>).",
+      hu: "<strong>3. fordítás négyeshangzatoknál (<code>basszus: 7</code>, pl. <code>G7/F</code>, számozott basszus <code>2</code>):</strong> a szeptim van legalul! Szinte kényszerítően húz egy lépéssel lefelé, a célakkord tercére (<code>G7/F → C/E</code>)."
     }),
     text({
       "de": "<strong>Slash-Chords lesen (<code>Akkord/Bass</code>):</strong> Links vom Schrägstrich steht der Akkord, rechts der tiefste Basston. <code>C/E</code> ist eine Umkehrung; <code>F/G</code> setzt sogar einen akkordfremden Bass darunter (ergibt den berühmten schwebenden Pop-Klang <code>G9sus4</code>).",
@@ -815,7 +851,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Kauttaviivasointujen lukeminen (<code>sointu/basso</code>):</strong> Kauttaviivan vasemmalla puolella on sointu, oikealla alin bassosävel. <code>C/E</code> on käännös; soinnussa <code>F/G</code> bassossa on jopa sointuun kuulumaton sävel (siitä syntyy popin tuttu leijuva <code>G9sus4</code>-sointi).",
       pt: "<strong>Ler acordes com baixo (<code>acorde/baixo</code>):</strong> à esquerda da barra está o acorde, à direita a nota mais grave. <code>C/E</code> é uma inversão; <code>F/G</code> coloca no baixo até uma nota estranha ao acorde (e surge o típico som flutuante do pop, <code>G9sus4</code>).",
       ja: "<strong>分数コードの読み方（<code>コード／バス</code>）：</strong>斜線の左がコード、右がいちばん低いバス音です。<code>C/E</code>は転回形ですが、<code>F/G</code>のように、コードに含まれない音をバスに置くこともあります（ポップスでおなじみの、漂うような<code>G9sus4</code>の響きになります）。",
-      ko: "<strong>슬래시 코드 읽기 (<code>코드/베이스</code>):</strong> 빗금 왼쪽은 코드, 오른쪽은 가장 낮은 베이스음이에요. <code>C/E</code>는 자리바꿈이에요. <code>F/G</code>는 코드에 없는 음을 베이스에 놓아서, 떠 있는 듯한 유명한 팝의 소리 <code>G9sus4</code>가 돼요."
+      ko: "<strong>슬래시 코드 읽기 (<code>코드/베이스</code>):</strong> 빗금 왼쪽은 코드, 오른쪽은 가장 낮은 베이스음이에요. <code>C/E</code>는 자리바꿈이에요. <code>F/G</code>는 코드에 없는 음을 베이스에 놓아서, 떠 있는 듯한 유명한 팝의 소리 <code>G9sus4</code>가 돼요.",
+      hu: "<strong>Törtakkordok olvasása (<code>akkord/basszus</code>):</strong> a perjeltől balra az akkord, jobbra a legmélyebb basszushang áll. A <code>C/E</code> egy fordítás; az <code>F/G</code> viszont akkordidegen basszust tesz alá (ez a híres lebegő pophangzás, a <code>G9sus4</code>)."
     })
   ],
   sec3BtnRoot: text({
@@ -838,7 +875,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Perusmuoto (C)",
     pt: "▶ Estado fundamental (C)",
     ja: "▶ 基本形（C）",
-    ko: "▶ 기본위치 (C)"
+    ko: "▶ 기본위치 (C)",
+    hu: "▶ Alaphelyzet (C)"
   }),
   sec3BtnInv1: text({
     "de": "▶ 1. Umkehrung (C/E)",
@@ -860,7 +898,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ 1. käännös (C/E)",
     pt: "▶ 1ª inversão (C/E)",
     ja: "▶ 第1転回形（C/E）",
-    ko: "▶ 첫째자리바꿈 (C/E)"
+    ko: "▶ 첫째자리바꿈 (C/E)",
+    hu: "▶ 1. fordítás (C/E)"
   }),
   sec3BtnInv2: text({
     "de": "▶ 2. Umkehrung (C/G)",
@@ -882,7 +921,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ 2. käännös (C/G)",
     pt: "▶ 2ª inversão (C/G)",
     ja: "▶ 第2転回形（C/G）",
-    ko: "▶ 둘째자리바꿈 (C/G)"
+    ko: "▶ 둘째자리바꿈 (C/G)",
+    hu: "▶ 2. fordítás (C/G)"
   }),
   sec3BtnInv3: text({
     "de": "▶ 3. Umkehrung (G7/F → C/E)",
@@ -904,7 +944,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ 3. käännös (G7/F → C/E)",
     pt: "▶ 3ª inversão (G7/F → C/E)",
     ja: "▶ 第3転回形（G7/F → C/E）",
-    ko: "▶ 셋째자리바꿈 (G7/F → C/E)"
+    ko: "▶ 셋째자리바꿈 (G7/F → C/E)",
+    hu: "▶ 3. fordítás (G7/F → C/E)"
   }),
   sec3BtnWalkdown: text({
     "de": "▶ Bass-Walkdown (C – G/H – Am – C/G – F)",
@@ -926,7 +967,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Laskeva bassolinja (C – G/H – Am – C/G – F)",
     pt: "▶ Baixo descendente (C – G/B – Am – C/G – F)",
     ja: "▶ 下行するベース（C – G/B – Am – C/G – F）",
-    ko: "▶ 걸어 내려가는 베이스 (C – G/B – Am – C/G – F)"
+    ko: "▶ 걸어 내려가는 베이스 (C – G/B – Am – C/G – F)",
+    hu: "▶ Lépcsőző basszus lefelé (C – G/H – Am – C/G – F)"
   }),
   sec4Tag: text({
     "de": "4. Diatonische Stufenakkorde",
@@ -948,7 +990,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "4. Sävellajin omat soinnut",
     pt: "4. Acordes do campo harmônico",
     ja: "4. ダイアトニックコード",
-    ko: "4. 음계에서 나오는 화음"
+    ko: "4. 음계에서 나오는 화음",
+    hu: "4. Diatonikus akkordok a fokokon"
   }),
   sec4Chip: text({
     "de": "Tonleiter → Akkorde",
@@ -970,7 +1013,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Asteikko → soinnut",
     pt: "Escala → acordes",
     ja: "音階 → コード",
-    ko: "음계 → 화음"
+    ko: "음계 → 화음",
+    hu: "Skála → akkordok"
   }),
   sec4Title: text({
     "de": "Welche Akkorde automatisch in einer Tonart stecken",
@@ -992,7 +1036,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Mitkä soinnut kuuluvat luontaisesti sävellajiin",
     pt: "Quais acordes pertencem naturalmente a uma tonalidade",
     ja: "調の中に自然にあるコード",
-    ko: "한 조에 저절로 들어 있는 화음"
+    ko: "한 조에 저절로 들어 있는 화음",
+    hu: "Mely akkordok vannak benne eleve egy hangnemben"
   }),
   sec4Lead: text({
     "de": "Schichtet man auf jeder der 7 Stufen einer Tonleiter zwei Terzen <em>nur aus den eigenen Tönen der Tonleiter</em>, entsteht ein festes Muster aus Dur-, Moll- und verminderten Akkorden – <strong>in jeder Dur- oder Moll-Tonart identisch!</strong> Tippe auf eine Stufe, um sie direkt zu hören:",
@@ -1014,7 +1059,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kun pinoat asteikon jokaiselle 7 asteelle kaksi terssiä <em>pelkillä asteikon sävelillä</em>, saat pysyvän sarjan duuri-, molli- ja vähennettyjä sointuja – <strong>samanlaisen jokaisessa duuri- ja mollisävellajissa!</strong> Napauta mitä tahansa astetta, niin kuulet sen heti:",
     pt: "Empilhe duas terças sobre cada um dos 7 graus usando <em>só as notas da escala</em> e surge uma sequência fixa de acordes maiores, menores e diminutos, <strong>igual em toda tonalidade maior ou menor!</strong> É o campo harmônico. Toque em qualquer grau para ouvir:",
     ja: "音階の7つの音それぞれの上に、<em>その音階の音だけ</em>を使って3度を2つ重ねると、メジャー、マイナー、ディミニッシュの決まった並びになります。<strong>どの長調でも、またどの短調でも、並び方は同じです！</strong> 度数をタップして、すぐに聴いてみましょう：",
-    ko: "음계의 일곱 음마다 <em>그 음계의 음만으로</em> 3도를 두 번 쌓으면 장화음, 단화음, 감화음의 정해진 무늬가 나와요. <strong>장조끼리, 단조끼리는 어느 조에서나 똑같아요!</strong> 화음을 눌러 바로 들어 보세요:"
+    ko: "음계의 일곱 음마다 <em>그 음계의 음만으로</em> 3도를 두 번 쌓으면 장화음, 단화음, 감화음의 정해진 무늬가 나와요. <strong>장조끼리, 단조끼리는 어느 조에서나 똑같아요!</strong> 화음을 눌러 바로 들어 보세요:",
+    hu: "Ha egy skála mind a 7 fokára <em>csak a skála saját hangjaiból</em> két tercet építünk, dúr, moll és szűkített akkordok rögzített mintája jön létre – <strong>minden dúr, illetve moll hangnemben ugyanaz!</strong> Koppints egy fokra, és azonnal meghallgathatod:"
   }),
   sec4MajorLabel: text({
     "de": "C-Dur (alle weißen Tasten) – Großbuchstabe = Dur, Kleinbuchstabe = Moll:",
@@ -1036,7 +1082,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "C-duuri (kaikki valkoiset koskettimet) – isot numerot = duuri, pienet = molli:",
     pt: "Dó maior (só teclas brancas). Maiúsculas = maior, minúsculas = menor:",
     ja: "ハ長調（白鍵だけ）。大文字＝メジャー、小文字＝マイナー：",
-    ko: "다장조 (모두 흰건반). 대문자 = 장화음, 소문자 = 단화음:"
+    ko: "다장조 (모두 흰건반). 대문자 = 장화음, 소문자 = 단화음:",
+    hu: "C-dúr (csupa fehér billentyű) – nagybetű = dúr, kisbetű = moll:"
   }),
   sec4MinorLabel: text({
     "de": "a-Moll (natürlich) – dieselben Tasten, aber ab Stufe vi gedacht:",
@@ -1058,7 +1105,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "a-molli (luonnollinen) – täsmälleen samat koskettimet, mutta alku on vi asteella:",
     pt: "Lá menor (natural). As mesmas teclas, ouvidas a partir do vi:",
     ja: "イ短調（自然短音階）。まったく同じ鍵盤を、viから始めます：",
-    ko: "가단조 (자연단음계). 건반은 같지만 여섯째 음 ‘라’에서 시작해요:"
+    ko: "가단조 (자연단음계). 건반은 같지만 여섯째 음 ‘라’에서 시작해요:",
+    hu: "a-moll (természetes) – ugyanazok a billentyűk, de a vi. foktól számolva:"
   }),
   sec4MajorDegrees: [
     {
@@ -1083,7 +1131,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "C",
         pt: "C",
         ja: "C",
-        ko: "C"
+        ko: "C",
+        hu: "C"
       }),
       sub: text({
         "de": "Cmaj7 • Dur",
@@ -1105,7 +1154,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Cmaj7 • Duuri",
         pt: "Cmaj7 • Maior",
         ja: "Cmaj7 • 長",
-        ko: "Cmaj7 • 장"
+        ko: "Cmaj7 • 장",
+        hu: "Cmaj7 • dúr"
       }),
       cls: "is-major",
       seq: "48:60,64,67"
@@ -1132,7 +1182,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Dm",
         pt: "Dm",
         ja: "Dm",
-        ko: "Dm"
+        ko: "Dm",
+        hu: "Dm"
       }),
       sub: text({
         "de": "Dm7 • Moll",
@@ -1154,7 +1205,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Dm7 • Molli",
         pt: "Dm7 • Menor",
         ja: "Dm7 • 短",
-        ko: "Dm7 • 단"
+        ko: "Dm7 • 단",
+        hu: "Dm7 • moll"
       }),
       cls: "is-minor",
       seq: "50:62,65,69"
@@ -1181,7 +1233,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Em",
         pt: "Em",
         ja: "Em",
-        ko: "Em"
+        ko: "Em",
+        hu: "Em"
       }),
       sub: text({
         "de": "Em7 • Moll",
@@ -1203,7 +1256,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Em7 • Molli",
         pt: "Em7 • Menor",
         ja: "Em7 • 短",
-        ko: "Em7 • 단"
+        ko: "Em7 • 단",
+        hu: "Em7 • moll"
       }),
       cls: "is-minor",
       seq: "52:64,67,71"
@@ -1230,7 +1284,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "F",
         pt: "F",
         ja: "F",
-        ko: "F"
+        ko: "F",
+        hu: "F"
       }),
       sub: text({
         "de": "Fmaj7 • Dur",
@@ -1252,7 +1307,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Fmaj7 • Duuri",
         pt: "Fmaj7 • Maior",
         ja: "Fmaj7 • 長",
-        ko: "Fmaj7 • 장"
+        ko: "Fmaj7 • 장",
+        hu: "Fmaj7 • dúr"
       }),
       cls: "is-major",
       seq: "53:65,69,72"
@@ -1279,7 +1335,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "G",
         pt: "G",
         ja: "G",
-        ko: "G"
+        ko: "G",
+        hu: "G"
       }),
       sub: text({
         "de": "G7 • Dur",
@@ -1301,7 +1358,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "G7 • Duuri",
         pt: "G7 • Maior",
         ja: "G7 • 長",
-        ko: "G7 • 장"
+        ko: "G7 • 장",
+        hu: "G7 • dúr"
       }),
       cls: "is-major",
       seq: "55:67,71,74"
@@ -1328,7 +1386,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Am",
         pt: "Am",
         ja: "Am",
-        ko: "Am"
+        ko: "Am",
+        hu: "Am"
       }),
       sub: text({
         "de": "Am7 • Moll",
@@ -1350,7 +1409,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Am7 • Molli",
         pt: "Am7 • Menor",
         ja: "Am7 • 短",
-        ko: "Am7 • 단"
+        ko: "Am7 • 단",
+        hu: "Am7 • moll"
       }),
       cls: "is-minor",
       seq: "57:69,72,76"
@@ -1377,7 +1437,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "H°",
         pt: "B°",
         ja: "B°",
-        ko: "B°"
+        ko: "B°",
+        hu: "H°"
       }),
       sub: text({
         "de": "Hm7♭5 • Verm.",
@@ -1399,7 +1460,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Hm7♭5 • Väh.",
         pt: "Bm7♭5 • Dim.",
         ja: "Bm7♭5 • 減",
-        ko: "Bm7♭5 • 감"
+        ko: "Bm7♭5 • 감",
+        hu: "Hm7♭5 • szűk."
       }),
       cls: "is-dim",
       seq: "59:71,74,77"
@@ -1428,7 +1490,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Am",
         pt: "Am",
         ja: "Am",
-        ko: "Am"
+        ko: "Am",
+        hu: "Am"
       }),
       sub: text({
         "de": "Am7 • Moll",
@@ -1450,7 +1513,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Am7 • Molli",
         pt: "Am7 • Menor",
         ja: "Am7 • 短",
-        ko: "Am7 • 단"
+        ko: "Am7 • 단",
+        hu: "Am7 • moll"
       }),
       cls: "is-minor",
       seq: "45:57,60,64"
@@ -1477,7 +1541,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "H°",
         pt: "B°",
         ja: "B°",
-        ko: "B°"
+        ko: "B°",
+        hu: "H°"
       }),
       sub: text({
         "de": "Hm7♭5 • Verm.",
@@ -1499,7 +1564,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Hm7♭5 • Väh.",
         pt: "Bm7♭5 • Dim.",
         ja: "Bm7♭5 • 減",
-        ko: "Bm7♭5 • 감"
+        ko: "Bm7♭5 • 감",
+        hu: "Hm7♭5 • szűk."
       }),
       cls: "is-dim",
       seq: "47:59,62,65"
@@ -1526,7 +1592,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "C",
         pt: "C",
         ja: "C",
-        ko: "C"
+        ko: "C",
+        hu: "C"
       }),
       sub: text({
         "de": "Cmaj7 • Dur",
@@ -1548,7 +1615,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Cmaj7 • Duuri",
         pt: "Cmaj7 • Maior",
         ja: "Cmaj7 • 長",
-        ko: "Cmaj7 • 장"
+        ko: "Cmaj7 • 장",
+        hu: "Cmaj7 • dúr"
       }),
       cls: "is-major",
       seq: "48:60,64,67"
@@ -1575,7 +1643,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Dm",
         pt: "Dm",
         ja: "Dm",
-        ko: "Dm"
+        ko: "Dm",
+        hu: "Dm"
       }),
       sub: text({
         "de": "Dm7 • Moll",
@@ -1597,7 +1666,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Dm7 • Molli",
         pt: "Dm7 • Menor",
         ja: "Dm7 • 短",
-        ko: "Dm7 • 단"
+        ko: "Dm7 • 단",
+        hu: "Dm7 • moll"
       }),
       cls: "is-minor",
       seq: "50:62,65,69"
@@ -1624,7 +1694,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Em",
         pt: "Em",
         ja: "Em",
-        ko: "Em"
+        ko: "Em",
+        hu: "Em"
       }),
       sub: text({
         "de": "Em7 (oft E7)",
@@ -1646,7 +1717,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Em7 (usein E7)",
         pt: "Em7 (ou E7)",
         ja: "Em7（またはE7）",
-        ko: "Em7 (흔히 E7)"
+        ko: "Em7 (흔히 E7)",
+        hu: "Em7 (gyakran E7)"
       }),
       cls: "is-minor",
       seq: "52:64,67,71"
@@ -1673,7 +1745,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "F",
         pt: "F",
         ja: "F",
-        ko: "F"
+        ko: "F",
+        hu: "F"
       }),
       sub: text({
         "de": "Fmaj7 • Dur",
@@ -1695,7 +1768,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Fmaj7 • Duuri",
         pt: "Fmaj7 • Maior",
         ja: "Fmaj7 • 長",
-        ko: "Fmaj7 • 장"
+        ko: "Fmaj7 • 장",
+        hu: "Fmaj7 • dúr"
       }),
       cls: "is-major",
       seq: "53:65,69,72"
@@ -1722,7 +1796,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "G",
         pt: "G",
         ja: "G",
-        ko: "G"
+        ko: "G",
+        hu: "G"
       }),
       sub: text({
         "de": "G7 • Dur",
@@ -1744,7 +1819,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "G7 • Duuri",
         pt: "G7 • Maior",
         ja: "G7 • 長",
-        ko: "G7 • 장"
+        ko: "G7 • 장",
+        hu: "G7 • dúr"
       }),
       cls: "is-major",
       seq: "55:67,71,74"
@@ -1770,7 +1846,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Kuuntele C-duurin kaikki 7 astetta (I → vii° → I)",
     pt: "▶ Ouvir os 7 graus em Dó maior (I → vii° → I)",
     ja: "▶ ハ長調の7つのコードを聴く（I → vii° → I）",
-    ko: "▶ 다장조의 일곱 화음 (I → vii° → I)"
+    ko: "▶ 다장조의 일곱 화음 (I → vii° → I)",
+    hu: "▶ Mind a 7 fok C-dúrban (I → vii° → I)"
   }),
   sec4BtnMinScale: text({
     "de": "▶ Alle 7 Stufen in a-Moll (i → VII → i)",
@@ -1792,7 +1869,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Kuuntele a-mollin kaikki 7 astetta (i → VII → i)",
     pt: "▶ Ouvir os 7 graus em Lá menor (i → VII → i)",
     ja: "▶ イ短調の7つのコードを聴く（i → VII → i）",
-    ko: "▶ 가단조의 일곱 화음 (i → VII → i)"
+    ko: "▶ 가단조의 일곱 화음 (i → VII → i)",
+    hu: "▶ Mind a 7 fok a-mollban (i → VII → i)"
   }),
   sec5Tag: text({
     "de": "5. Optionstöne, Voicings & Stimmführung",
@@ -1814,7 +1892,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "5. Lisäsävelet, hajotukset ja äänenkuljetus",
     pt: "5. Tensões, voicings e condução de vozes",
     ja: "5. テンション、ヴォイシング、声部の動き",
-    ko: "5. 텐션, 보이싱, 성부 진행"
+    ko: "5. 텐션, 보이싱, 성부 진행",
+    hu: "5. Színezőhangok, felrakások és szólamvezetés"
   }),
   sec5Chip: text({
     "de": "9 • 11 • 13 & Voice Leading",
@@ -1836,7 +1915,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "9 • 11 • 13 ja äänenkuljetus",
     pt: "9 • 11 • 13 e condução de vozes",
     ja: "9 • 11 • 13と声部の動き",
-    ko: "9 • 11 • 13과 성부 진행"
+    ko: "9 • 11 • 13과 성부 진행",
+    hu: "9 • 11 • 13 és szólamvezetés"
   }),
   sec5Title: text({
     "de": "Vom Grundgriff zum edlen Klangbild",
@@ -1858,7 +1938,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Perusotteista ammattimaiseen sointiin",
     pt: "Das formas básicas à harmonia de som profissional",
     ja: "基本の形から、プロのような響きへ",
-    ko: "기본 코드에서 고급스러운 소리로"
+    ko: "기본 코드에서 고급스러운 소리로",
+    hu: "Az alapfogástól a nemes hangzásig"
   }),
   sec5Items: [
     text({
@@ -1881,7 +1962,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Mitä 9, 11 ja 13 tarkoittavat?</strong> Kun lasket oktaavin (<code>8</code>) yli, <code>2</code>:sta tulee <strong>nooni</strong> (9), <code>4</code>:stä <strong>undesimi</strong> (11) ja <code>6</code>:sta <strong>tredesimi</strong> (13) oktaavia ylempänä – siellä ne hohtavat yläpuolisina väreinä eivätkä hankaa tiiviisti pohjasäveltä vasten.",
       pt: "<strong>O que significam 9, 11 e 13?</strong> Contando além da oitava (<code>8</code>), a <code>2</code> vira <strong>nona</strong>, a <code>4</code> vira <strong>décima primeira</strong> e a <code>6</code> vira <strong>décima terceira</strong>, uma oitava acima. Lá elas brilham como cores, em vez de friccionar de perto com a fundamental.",
       ja: "<strong>9、11、13とは？</strong> オクターブ（<code>8</code>）を越えて数え続けると、<code>2</code>は<strong>9度</strong>、<code>4</code>は<strong>11度</strong>、<code>6</code>は<strong>13度</strong>になります。1オクターブ高いので、根音と狭くぶつからず、上のほうで色合いとしてきらめきます。",
-      ko: "<strong>9, 11, 13은 무슨 뜻일까요?</strong> 옥타브(<code>8</code>)를 넘어 계속 세면 <code>2</code>는 <strong>9음</strong>, <code>4</code>는 <strong>11음</strong>, <code>6</code>은 <strong>13음</strong>으로 한 옥타브 위에 놓여요. 거기서는 근음과 거의 부딪치지 않고, 위에서 은은하게 색을 더해 줘요."
+      ko: "<strong>9, 11, 13은 무슨 뜻일까요?</strong> 옥타브(<code>8</code>)를 넘어 계속 세면 <code>2</code>는 <strong>9음</strong>, <code>4</code>는 <strong>11음</strong>, <code>6</code>은 <strong>13음</strong>으로 한 옥타브 위에 놓여요. 거기서는 근음과 거의 부딪치지 않고, 위에서 은은하게 색을 더해 줘요.",
+      hu: "<strong>Mit jelent a 9, a 11 és a 13?</strong> Ha az oktávon (<code>8</code>) túl is számolunk, a <code>2</code>-ből <strong>nóna (9)</strong>, a <code>4</code>-ből <strong>undecima (11)</strong>, a <code>6</code>-ból <strong>tredecima (13)</strong> lesz egy oktávval feljebb – ott alig súrlódnak már az alaphanggal, inkább színként csillognak fölötte."
     }),
     text({
       "de": "<strong>Die häufigste Verwechslung – <code>sus2</code> vs. <code>add9</code> vs. <code>maj9</code> vs. <code>9</code>:</strong> <code>Csus2</code> ersetzt die Terz (<code>1–2–5</code>). <code>Cadd9</code> behält die Terz, hat aber <em>keine</em> Septime (<code>1–3–5–9</code>). <code>Cmaj9</code> enthält die <em>große</em> Septime (<code>1–3–5–7–9</code>), während schlichtes <code>C9</code> die <em>kleine</em> Dominant-Septime (<code>1–3–5–♭7–9</code>) mitbringt!",
@@ -1903,7 +1985,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Yleisin sekaannus – <code>sus2</code>, <code>add9</code>, <code>maj9</code> vai <code>9</code>:</strong> <code>Csus2</code> korvaa terssin (<code>1–2–5</code>). <code>Cadd9</code> säilyttää terssin, mutta septimiä <em>ei</em> ole (<code>1–3–5–9</code>). <code>Cmaj9</code> sisältää <em>suuren</em> septimin (<code>1–3–5–7–9</code>), kun taas pelkkä <code>C9</code> tarkoittaa <em>pientä</em> eli dominanttiseptimiä (<code>1–3–5–♭7–9</code>)!",
       pt: "<strong>A confusão número 1: <code>sus2</code>, <code>add9</code>, <code>maj9</code> ou <code>9</code>:</strong> <code>Csus2</code> troca a terça (<code>1–2–5</code>). <code>Cadd9</code> mantém a terça <em>sem</em> sétima (<code>1–3–5–9</code>). <code>Cmaj9</code> traz a sétima <em>maior</em> (<code>1–3–5–7–9</code>), e um simples <code>C9</code> já inclui a sétima menor <em>da dominante</em> (<code>1–3–5–♭7–9</code>)!",
       ja: "<strong>いちばん間違えやすい違い：<code>sus2</code>、<code>add9</code>、<code>maj9</code>、<code>9</code>：</strong><code>Csus2</code>は第3音を置き換えます（<code>1–2–5</code>）。<code>Cadd9</code>は第3音が残り、7thは<em>ありません</em>（<code>1–3–5–9</code>）。<code>Cmaj9</code>には<em>長</em>7度が入り（<code>1–3–5–7–9</code>）、ただの<code>C9</code>には<em>属七</em>の短7度が入ります（<code>1–3–5–♭7–9</code>）！",
-      ko: "<strong>가장 많이 헷갈리는 <code>sus2</code>, <code>add9</code>, <code>maj9</code>, <code>9</code>:</strong> <code>Csus2</code>는 3음 자리에 2음을 넣어요(<code>1–2–5</code>). <code>Cadd9</code>는 3음이 있지만 7음이 <em>없어요</em>(<code>1–3–5–9</code>). <code>Cmaj9</code>에는 <em>장</em>7도 음이 있고(<code>1–3–5–7–9</code>), 그냥 <code>C9</code>에는 <em>단</em>7도 음이 있어요(<code>1–3–5–♭7–9</code>)!"
+      ko: "<strong>가장 많이 헷갈리는 <code>sus2</code>, <code>add9</code>, <code>maj9</code>, <code>9</code>:</strong> <code>Csus2</code>는 3음 자리에 2음을 넣어요(<code>1–2–5</code>). <code>Cadd9</code>는 3음이 있지만 7음이 <em>없어요</em>(<code>1–3–5–9</code>). <code>Cmaj9</code>에는 <em>장</em>7도 음이 있고(<code>1–3–5–7–9</code>), 그냥 <code>C9</code>에는 <em>단</em>7도 음이 있어요(<code>1–3–5–♭7–9</code>)!",
+      hu: "<strong>A leggyakoribb félreértés – <code>sus2</code>, <code>add9</code>, <code>maj9</code> és <code>9</code>:</strong> a <code>Csus2</code> helyettesíti a tercet (<code>1–2–5</code>). A <code>Cadd9</code> megtartja a tercet, de <em>nincs</em> szeptimje (<code>1–3–5–9</code>). A <code>Cmaj9</code> a <em>nagy</em> szeptimet tartalmazza (<code>1–3–5–7–9</code>), az egyszerű <code>C9</code> viszont a <em>kis</em> szeptimet hozza magával (<code>1–3–5–♭7–9</code>)!"
     }),
     text({
       "de": "<strong>Guide Tones (Terz &amp; Septime):</strong> Terz (<code>3</code>) und Septime (<code>7</code>) definieren den kompletten Charakter eines Vierklangs. Die reine Quinte (<code>5</code>) steckt ohnehin schon im Obertonspektrum des Grundtons und darf in vollen Jazz- oder Band-Voicings problemlos weggelassen werden.",
@@ -1925,7 +2008,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Johtavat sävelet (terssi ja septimi):</strong> Terssi (<code>3</code>) ja septimi (<code>7</code>) määräävät septimisoinnun laadun lähes kokonaan. Puhdas kvintti (<code>5</code>) soi vahvana jo pohjasävelen yläsävelissä, joten sen voi turvallisesti jättää pois täyteläisistä jazz- ja bändihajotuksista.",
       pt: "<strong>Notas-guia (terça &amp; sétima):</strong> a terça (<code>3</code>) e a sétima (<code>7</code>) definem quase todo o caráter de um acorde de sétima. A quinta justa (<code>5</code>) já é forte nos harmônicos da fundamental e pode ser omitida sem problema em voicings de jazz ou com banda.",
       ja: "<strong>ガイドトーン（3rdと7th）：</strong>第3音（<code>3</code>）と第7音（<code>7</code>）で、七の和音の性格はほぼ決まります。完全5度（<code>5</code>）は根音の倍音にもともと強く含まれるので、豊かなジャズやバンドのヴォイシングでは省いてもかまいません。",
-      ko: "<strong>가이드 톤 (3음과 7음):</strong> 3음(<code>3</code>)과 7음(<code>7</code>)이 네 음 코드의 성격을 모두 정해요. 완전5도 음(<code>5</code>)은 어차피 근음의 배음 속에 들어 있어서, 꽉 찬 재즈나 밴드 보이싱에서는 빼도 괜찮아요."
+      ko: "<strong>가이드 톤 (3음과 7음):</strong> 3음(<code>3</code>)과 7음(<code>7</code>)이 네 음 코드의 성격을 모두 정해요. 완전5도 음(<code>5</code>)은 어차피 근음의 배음 속에 들어 있어서, 꽉 찬 재즈나 밴드 보이싱에서는 빼도 괜찮아요.",
+      hu: "<strong>Vezérhangok (guide tones: terc és szeptim):</strong> a terc (<code>3</code>) és a szeptim (<code>7</code>) határozza meg egy négyeshangzat egész karakterét. A tiszta kvint (<code>5</code>) amúgy is benne van az alaphang felhangjai között, ezért a telt jazz- vagy zenekari felrakásokból gond nélkül elhagyható."
     }),
     text({
       "de": "<strong>Stimmführung (Voice Leading):</strong> Statt mit jedem Akkordwechsel die ganze Hand weit über die Tasten oder das Griffbrett springen zu lassen, lässt man <strong>gemeinsame Töne liegen</strong> und bewegt die übrigen Stimmen nur um 1–2 Halbtöne. Sofort klingt selbst eine einfache Pop-Folge ruhig, professionell und sanglich.",
@@ -1947,7 +2031,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>Äänenkuljetus:</strong> Älä hypi koko kädellä perusmuodosta toiseen jokaisessa soinnunvaihdossa, vaan <strong>pidä yhteiset sävelet paikallaan</strong> ja siirrä muita ääniä vain 1–2 puolisävelaskelta. Silloin jo yksinkertainen neljän soinnun popkierto kuulostaa heti sulavalta ja laulavalta.",
       pt: "<strong>Condução de vozes:</strong> em vez de saltar com a mão inteira de um estado fundamental a outro a cada troca, <strong>mantenha paradas as notas em comum</strong> e mova as outras vozes só 1 ou 2 semitons. Até um simples loop pop de 4 acordes soa na hora fluido e cantável.",
       ja: "<strong>声部の動き（ヴォイスリーディング）：</strong>コードが変わるたびに基本形から基本形へ手ごと跳ぶのではなく、<strong>共通する音はそのまま残し</strong>、ほかの音を半音1〜2つ分だけ動かしましょう。簡単な4コードのループでも、すぐになめらかで歌うような響きになります。",
-      ko: "<strong>성부 진행 (Voice Leading):</strong> 코드가 바뀔 때마다 손 전체가 건반이나 지판 위를 멀리 뛰는 대신, <strong>같은 음은 그대로 두고</strong> 나머지 성부만 반음 1–2개 움직여요. 그러면 단순한 팝 진행도 바로 차분하고 전문가답고 노래하듯 들려요."
+      ko: "<strong>성부 진행 (Voice Leading):</strong> 코드가 바뀔 때마다 손 전체가 건반이나 지판 위를 멀리 뛰는 대신, <strong>같은 음은 그대로 두고</strong> 나머지 성부만 반음 1–2개 움직여요. 그러면 단순한 팝 진행도 바로 차분하고 전문가답고 노래하듯 들려요.",
+      hu: "<strong>Szólamvezetés (voice leading):</strong> ahelyett, hogy minden akkordváltásnál az egész kezünk messzire ugrana a billentyűkön vagy a fogólapon, a <strong>közös hangokat fekve hagyjuk</strong>, és a többi szólamot csak 1–2 félhanggal mozdítjuk. Így egy egyszerű popmenet is azonnal nyugodt, profi és énekelhető lesz."
     })
   ],
   sec5BtnCompare9: text({
@@ -1970,7 +2055,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Vertaa: Csus2 → Cadd9 → Cmaj9",
     pt: "▶ Comparar: Csus2 → Cadd9 → Cmaj9",
     ja: "▶ 聴き比べ：Csus2 → Cadd9 → Cmaj9",
-    ko: "▶ 비교: Csus2 → Cadd9 → Cmaj9"
+    ko: "▶ 비교: Csus2 → Cadd9 → Cmaj9",
+    hu: "▶ Összehasonlítás: Csus2 → Cadd9 → Cmaj9"
   }),
   sec5BtnJumpy: text({
     "de": "▶ Hüpfende Grundstellungen (C – Am – F – G – C)",
@@ -1992,7 +2078,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Hyppiviä perusmuotoja (C – Am – F – G – C)",
     pt: "▶ Estados fundamentais aos saltos (C – Am – F – G – C)",
     ja: "▶ 跳びはねる基本形（C – Am – F – G – C）",
-    ko: "▶ 뛰어다니는 기본위치 (C – Am – F – G – C)"
+    ko: "▶ 뛰어다니는 기본위치 (C – Am – F – G – C)",
+    hu: "▶ Ugráló alaphelyzetek (C – Am – F – G – C)"
   }),
   sec5BtnSmooth: text({
     "de": "▶ Weiches Voice Leading (gleiche Akkorde, kleinste Wege)",
@@ -2014,7 +2101,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "▶ Sulava äänenkuljetus (samat soinnut, pienet askeleet)",
     pt: "▶ Condução de vozes suave (mesmos acordes, passos mínimos)",
     ja: "▶ なめらかな声部の動き（同じコード、小さな動き）",
-    ko: "▶ 부드러운 성부 진행 (같은 코드, 가장 짧은 길)"
+    ko: "▶ 부드러운 성부 진행 (같은 코드, 가장 짧은 길)",
+    hu: "▶ Lágy szólamvezetés (ugyanazok az akkordok, a legkisebb utak)"
   }),
   sec6Tag: text({
     "de": "6. Lead-Sheet-Spickzettel",
@@ -2036,7 +2124,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "6. Lunttilappu sointumerkkeihin",
     pt: "6. Guia rápido de cifras",
     ja: "6. コード譜の早見表",
-    ko: "6. 코드 기호 쪽지"
+    ko: "6. 코드 기호 쪽지",
+    hu: "6. Puska az akkordjelekhez"
   }),
   sec6Chip: text({
     "de": "Symbole lesen",
@@ -2058,7 +2147,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Merkkien lukeminen",
     pt: "Ler símbolos",
     ja: "記号を読む",
-    ko: "기호 읽기"
+    ko: "기호 읽기",
+    hu: "Jelek olvasása"
   }),
   sec6Title: text({
     "de": "Akkordsymbole weltweit sicher entziffern",
@@ -2080,7 +2170,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Näin luet sointumerkkejä missä tahansa",
     pt: "Como ler cifras em qualquer lugar",
     ja: "どこでも使えるコード記号の読み方",
-    ko: "전 세계 코드 기호를 자신 있게 읽기"
+    ko: "전 세계 코드 기호를 자신 있게 읽기",
+    hu: "Akkordjelek biztos megfejtése a világ bármely kottájában"
   }),
   sec6Intro: text({
     "de": "In Songbooks, Real Books und Pop-Charts existieren oft mehrere Kurzschreibweisen für denselben Akkord. Diese Übersicht übersetzt die wichtigsten Zeichen auf einen Blick:",
@@ -2102,7 +2193,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Laulukirjoissa, jazzin Real Bookissa ja popnuoteissa samasta soinnusta käytetään usein erilaisia lyhenteitä. Tässä on nopea käännöstaulukko:",
     pt: "Songbooks, Real Books de jazz e cifras de pop usam muitas abreviações para o mesmo acorde. Aqui está a tabela rápida de tradução:",
     ja: "歌本、ジャズの曲集、ポップスのコード譜では、同じコードがいろいろな書き方で表されます。すぐに使える対応表です。",
-    ko: "노래책, 리얼북, 팝 차트에서는 같은 코드를 여러 가지로 줄여 적어요. 이 표는 가장 중요한 기호를 한눈에 풀어 줘요:"
+    ko: "노래책, 리얼북, 팝 차트에서는 같은 코드를 여러 가지로 줄여 적어요. 이 표는 가장 중요한 기호를 한눈에 풀어 줘요:",
+    hu: "A daloskönyvekben, a Real Bookokban és a popkottákban gyakran több rövidítés is létezik ugyanarra az akkordra. Ez az áttekintés lefordítja a legfontosabb jeleket:"
   }),
   sec6Rows: [
     {
@@ -2127,7 +2219,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Duurikolmisointu (1–3–5)",
         pt: "Tríade maior (1–3–5)",
         ja: "長三和音（1–3–5）",
-        ko: "장3화음 (1–3–5)"
+        ko: "장3화음 (1–3–5)",
+        hu: "Dúr hármashangzat (1–3–5)"
       })
     },
     {
@@ -2152,7 +2245,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Mollikolmisointu (1–♭3–5)",
         pt: "Tríade menor (1–♭3–5)",
         ja: "短三和音（1–♭3–5）",
-        ko: "단3화음 (1–♭3–5)"
+        ko: "단3화음 (1–♭3–5)",
+        hu: "Moll hármashangzat (1–♭3–5)"
       })
     },
     {
@@ -2177,7 +2271,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Dominanttiseptimisointu (duuri + pieni septimi: 1–3–5–♭7)",
         pt: "Sétima da dominante (maior + sétima menor: 1–3–5–♭7)",
         ja: "属七の和音（長三和音＋短7度：1–3–5–♭7）",
-        ko: "딸림7화음 (장화음 + 단7도: 1–3–5–♭7)"
+        ko: "딸림7화음 (장화음 + 단7도: 1–3–5–♭7)",
+        hu: "Domináns szeptimakkord (dúr + kis 7: 1–3–5–♭7)"
       })
     },
     {
@@ -2202,7 +2297,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Suurseptimisointu (duuri + suuri septimi: 1–3–5–7)",
         pt: "Sétima maior (maior + sétima maior: 1–3–5–7). No Brasil, também C7M ou, mais antigo, C7+",
         ja: "メジャーセブンス（長三和音＋長7度：1–3–5–7）",
-        ko: "메이저 7 (장화음 + 장7도: 1–3–5–7)"
+        ko: "메이저 7 (장화음 + 장7도: 1–3–5–7)",
+        hu: "Nagy szeptimakkord (dúr + nagy 7: 1–3–5–7)"
       })
     },
     {
@@ -2227,7 +2323,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Molliseptimisointu (molli + pieni septimi: 1–♭3–5–♭7)",
         pt: "Menor com sétima (menor + sétima menor: 1–♭3–5–♭7)",
         ja: "マイナーセブンス（短三和音＋短7度：1–♭3–5–♭7）",
-        ko: "마이너 7 (단화음 + 단7도: 1–♭3–5–♭7)"
+        ko: "마이너 7 (단화음 + 단7도: 1–♭3–5–♭7)",
+        hu: "Moll szeptimakkord (moll + kis 7: 1–♭3–5–♭7)"
       })
     },
     {
@@ -2252,7 +2349,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Vähennetty kolmisointu / vähennetty septimisointu",
         pt: "Tríade diminuta / diminuto com sétima",
         ja: "減三和音／減七の和音",
-        ko: "감3화음 / 감7화음"
+        ko: "감3화음 / 감7화음",
+        hu: "Szűkített hármashangzat / szűkített szeptimakkord"
       })
     },
     {
@@ -2277,7 +2375,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Puolivähennetty septimisointu (1–♭3–♭5–♭7)",
         pt: "Meio-diminuto (1–♭3–♭5–♭7)",
         ja: "ハーフディミニッシュ（1–♭3–♭5–♭7）",
-        ko: "하프 디미니쉬드 7 (1–♭3–♭5–♭7)"
+        ko: "하프 디미니쉬드 7 (1–♭3–♭5–♭7)",
+        hu: "Félszűkített szeptimakkord (1–♭3–♭5–♭7)"
       })
     },
     {
@@ -2302,7 +2401,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Ylinouseva kolmisointu (1–3–♯5)",
         pt: "Tríade aumentada (1–3–♯5)",
         ja: "増三和音（1–3–♯5）",
-        ko: "증3화음 (1–3–♯5)"
+        ko: "증3화음 (1–3–♯5)",
+        hu: "Bővített hármashangzat (1–3–♯5)"
       })
     },
     {
@@ -2327,7 +2427,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Pidätys: terssin paikalla kvartti tai sekunti",
         pt: "Suspenso: quarta ou segunda no lugar da terça",
         ja: "サスペンデッド：第3音の代わりに4度か2度",
-        ko: "서스펜디드: 3음 대신 4음이나 2음"
+        ko: "서스펜디드: 3음 대신 4음이나 2음",
+        hu: "Késleltetés: a terc helyén 4, illetve 2"
       })
     },
     {
@@ -2352,7 +2453,8 @@ registerData("CHORDS_REFERENCE_COPY", {
         fi: "Lisätty nooni (ei septimiä) · suuri seksti · kauttaviivabasso E",
         pt: "Nona acrescentada (sem sétima) · Maior com sexta · Baixo em Mi",
         ja: "9度を追加（7thなし）· 長6度 · バスがE",
-        ko: "9음 추가 (7음 없음) · 메이저 6 · 베이스 E의 슬래시 코드"
+        ko: "9음 추가 (7음 없음) · 메이저 6 · 베이스 E의 슬래시 코드",
+        hu: "Hozzáadott 9 (7 nélkül) · szextakkord (C6) · törtakkord E basszussal"
       })
     }
   ],
@@ -2376,7 +2478,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "<strong>Tarkkaile isoja ja pieniä kirjaimia sekä sävelnimiä:</strong> <code>CM7</code> (iso M) tarkoittaa <em>suurta septimiä</em>, <code>Cm7</code> (pieni m) taas <em>molliseptimisointua</em>. Suomessa kansainvälinen <code>B</code> on perinteisesti <code>H</code> ja <code>B♭</code> on <code>B</code> – voit valita haluamasi sävelnimet asetuksissa.",
     pt: "<strong>Atenção às maiúsculas e às diferenças entre países:</strong> <code>CM7</code> (M maiúsculo; no Brasil, quase sempre C7M) significa <em>sétima maior</em>, enquanto <code>Cm7</code> (m minúsculo) significa <em>menor com sétima</em>. Em partituras alemãs e da Europa Central, o <code>B</code> internacional se escreve <code>H</code>, e o <code>B♭</code> se escreve <code>B</code>. Nos Ajustes, você escolhe a notação que preferir.",
     ja: "<strong>大文字・小文字と、国による音名の違いに注意：</strong><code>CM7</code>（大文字のM）は<em>メジャーセブンス</em>、<code>Cm7</code>（小文字のm）は<em>マイナーセブンス</em>です。ドイツ式の音名では、英語式の<code>B</code>を<code>H</code>、<code>B♭</code>を<code>B</code>と書きます。日本でも、オーケストラや吹奏楽ではドイツ式がよく使われます。表示する音名は、設定で選べます。",
-    ko: "<strong>대문자와 소문자에 주의하세요:</strong> <code>CM7</code>(대문자 M)은 <em>메이저 7</em>, <code>Cm7</code>(소문자 m)은 <em>마이너 7</em>이에요. 독일 악보에서는 국제 표기 <code>B</code>를 <code>H</code>로, <code>B♭</code>을 <code>B</code>로 적기도 해요. 원하는 음이름 표기는 앱 설정에서 고를 수 있어요."
+    ko: "<strong>대문자와 소문자에 주의하세요:</strong> <code>CM7</code>(대문자 M)은 <em>메이저 7</em>, <code>Cm7</code>(소문자 m)은 <em>마이너 7</em>이에요. 독일 악보에서는 국제 표기 <code>B</code>를 <code>H</code>로, <code>B♭</code>을 <code>B</code>로 적기도 해요. 원하는 음이름 표기는 앱 설정에서 고를 수 있어요.",
+    hu: "<strong>Figyelj a kis- és nagybetűre, valamint a magyar H/B-re:</strong> nemzetközileg a <code>CM7</code> (nagy M) jelentése <em>major 7</em>, a <code>Cm7</code> (kis m) jelentése <em>minor 7</em>. A magyar írásmódban a nemzetközi <code>B</code> neve <code>H</code>, a <code>B♭</code> neve pedig <code>B</code> – az alkalmazás beállításaiban szabadon megválaszthatod az írásmódot."
   }),
   sec7Tag: text({
     "de": "7. Gehörbildungs-Kompass",
@@ -2398,7 +2501,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "7. Sävelkorvan kompassi",
     pt: "7. Bússola para o ouvido",
     ja: "7. 耳を育てる羅針盤",
-    ko: "7. 음감 훈련 나침반"
+    ko: "7. 음감 훈련 나침반",
+    hu: "7. Hallásfejlesztő iránytű"
   }),
   sec7Chip: text({
     "de": "4-Schritte-Methode",
@@ -2420,7 +2524,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Neljän askeleen menetelmä",
     pt: "Método de 4 passos",
     ja: "4つの手順",
-    ko: "4단계 방법"
+    ko: "4단계 방법",
+    hu: "4 lépéses módszer"
   }),
   sec7Title: text({
     "de": "So erkennst du Akkorde im Gehörtraining sicher",
@@ -2442,7 +2547,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Näin tunnistat soinnut varmasti korvakuulolta",
     pt: "Como reconhecer acordes de ouvido com segurança",
     ja: "コードを確実に聴き分けるには",
-    ko: "음감 훈련에서 코드를 확실히 알아듣는 방법"
+    ko: "음감 훈련에서 코드를 확실히 알아듣는 방법",
+    hu: "Így ismered fel biztosan az akkordokat a hallásgyakorlatokban"
   }),
   sec7Steps: [
     text({
@@ -2465,7 +2571,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>1. Tunne perusväri:</strong> Tuntuuko keskusta kirkkaalta (duuri), lämpimän pehmeältä (molli), avoimen leijuvalta (sus2/sus4) vai symmetrisen jännittyneeltä (dim/aug)?",
       pt: "<strong>1. Sinta a cor básica:</strong> o centro soa claro (maior), quente e suave (menor), aberto e flutuante (sus2/sus4) ou simétrico e tenso (dim/aug)?",
       ja: "<strong>1. 基本の色合いを感じる：</strong>まん中は明るいですか（メジャー）、温かくやわらかいですか（マイナー）、開けて漂っていますか（sus2／sus4）、それとも均等に張りつめていますか（dim／aug）？",
-      ko: "<strong>1. 바탕색 느끼기:</strong> 알맹이가 밝은가요(장화음), 따뜻하고 부드러운가요(단화음), 떠 있는 듯 열려 있나요(sus2/sus4), 아니면 팽팽하고 대칭적인가요(감화음/증화음)?"
+      ko: "<strong>1. 바탕색 느끼기:</strong> 알맹이가 밝은가요(장화음), 따뜻하고 부드러운가요(단화음), 떠 있는 듯 열려 있나요(sus2/sus4), 아니면 팽팽하고 대칭적인가요(감화음/증화음)?",
+      hu: "<strong>1. Érezd meg az alapszínt:</strong> a hangzás magja világos (dúr), melegen lágy (moll), lebegőn nyitott (sus2/sus4) vagy feszülten szimmetrikus (dim/aug)?"
     }),
     text({
       "de": "<strong>2. Die Quinte prüfen:</strong> Ist das Gerüst stabil (reine 5), gedrückt-eng (♭5 → vermindert / halbvermindert) oder auseinandergezogen-verträumt (♯5 → übermäßig)?",
@@ -2487,7 +2594,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>2. Tarkista kvintti:</strong> Onko kehys tukeva (puhdas kvintti), kokoon puristunut (♭5 → dim / puolivähennetty) vai venytetty ja unenomainen (♯5 → ylinouseva)?",
       pt: "<strong>2. Confira a quinta:</strong> a moldura é firme (quinta justa), apertada para dentro (♭5 → diminuto / meio-diminuto) ou esticada e sonhadora (♯5 → aumentado)?",
       ja: "<strong>2. 5度を確かめる：</strong>枠組みはしっかりしていますか（完全5度）、内側に縮んでいますか（♭5 → dim／ハーフディミニッシュ）、それとも広がって夢のようですか（♯5 → オーギュメント）？",
-      ko: "<strong>2. 5음 확인하기:</strong> 뼈대가 안정되나요(완전5도), 눌린 듯 좁은가요(♭5 → 감화음 / 하프 디미니쉬드), 아니면 벌어져서 꿈같은가요(♯5 → 증화음)?"
+      ko: "<strong>2. 5음 확인하기:</strong> 뼈대가 안정되나요(완전5도), 눌린 듯 좁은가요(♭5 → 감화음 / 하프 디미니쉬드), 아니면 벌어져서 꿈같은가요(♯5 → 증화음)?",
+      hu: "<strong>2. Ellenőrizd a kvintet:</strong> stabil a váz (tiszta 5), nyomottan szűk (♭5 → szűkített / félszűkített) vagy széthúzott, álmodozó (♯5 → bővített)?"
     }),
     text({
       "de": "<strong>3. Die Septime heraushören:</strong> Schwebt ein edler Glanz oben mit (<code>maj7</code>), drängt es stark vorwärts (<code>7</code>), oder klingt es weich-rund (<code>m7</code>)?",
@@ -2509,7 +2617,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>3. Kuuntele septimiä:</strong> Kuuletko ylhäällä lasimaisen hohteen (<code>maj7</code>), kiireisen vedon eteenpäin (<code>7</code>) vai pehmeän, lempeän tyynyn (<code>m7</code>)?",
       pt: "<strong>3. Procure a sétima:</strong> você ouve em cima um brilho de vidro (<code>maj7</code>), uma puxada para a frente (<code>7</code>) ou uma almofada macia (<code>m7</code>)?",
       ja: "<strong>3. 7thに耳をすます：</strong>上のほうでガラスのようにきらめきますか（<code>maj7</code>）、前へ強く引っぱりますか（<code>7</code>）、それとも、なめらかでまろやかですか（<code>m7</code>）？",
-      ko: "<strong>3. 7음 듣기:</strong> 위에서 고급스러운 윤기가 떠 있나요(<code>maj7</code>), 앞으로 힘차게 밀고 가나요(<code>7</code>), 아니면 부드럽고 둥근가요(<code>m7</code>)?"
+      ko: "<strong>3. 7음 듣기:</strong> 위에서 고급스러운 윤기가 떠 있나요(<code>maj7</code>), 앞으로 힘차게 밀고 가나요(<code>7</code>), 아니면 부드럽고 둥근가요(<code>m7</code>)?",
+      hu: "<strong>3. Halld ki a szeptimet:</strong> nemes fény lebeg fölötte (<code>maj7</code>), erősen előretör (<code>7</code>), vagy lágyan kerek (<code>m7</code>)?"
     }),
     text({
       "de": "<strong>4. Für Umkehrungen den tiefsten Ton mitsingen:</strong> Summe erst den tiefsten Ton im Bass und teste im Kopf, ob er sich wie das stabile Fundament (<code>1</code>), die leichte Terz (<code>3</code>) oder die schwebende Quinte (<code>5</code>) anfühlt.",
@@ -2531,7 +2640,8 @@ registerData("CHORDS_REFERENCE_COPY", {
       fi: "<strong>4. Hyräile käännöksissä alinta säveltä:</strong> Laula ensin bassosävel ja tunnustele, onko se tukeva perusta (<code>1</code>), kevyempi terssi (<code>3</code>) vai leijuva kvintti (<code>5</code>).",
       pt: "<strong>4. Em inversões, murmure a nota mais grave:</strong> cante primeiro o baixo e sinta se ele é a base firme de casa (<code>1</code>), a terça mais leve (<code>3</code>) ou a quinta flutuante (<code>5</code>).",
       ja: "<strong>4. 転回形では、いちばん低い音をハミングする：</strong>先にバス音を歌い、それがどっしりした土台（<code>1</code>）、軽い第3音（<code>3</code>）、漂う第5音（<code>5</code>）のどれに感じられるかを確かめましょう。",
-      ko: "<strong>4. 자리바꿈은 가장 낮은 음을 함께 부르기:</strong> 먼저 베이스의 가장 낮은 음을 흥얼거리고, 단단한 바탕(<code>1</code>), 가벼운 3음(<code>3</code>), 떠 있는 5음(<code>5</code>) 가운데 어느 느낌인지 머릿속으로 살펴보세요."
+      ko: "<strong>4. 자리바꿈은 가장 낮은 음을 함께 부르기:</strong> 먼저 베이스의 가장 낮은 음을 흥얼거리고, 단단한 바탕(<code>1</code>), 가벼운 3음(<code>3</code>), 떠 있는 5음(<code>5</code>) 가운데 어느 느낌인지 머릿속으로 살펴보세요.",
+      hu: "<strong>4. Fordításoknál énekeld a legmélyebb hangot:</strong> dúdold előbb a basszus legmélyebb hangját, és próbáld ki fejben, stabil alapnak (<code>1</code>), könnyű tercnek (<code>3</code>) vagy lebegő kvintnek (<code>5</code>) érzed-e."
     })
   ],
   sec7JumpIntervals: text({
@@ -2554,7 +2664,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Intervalleihin →",
     pt: "Para Intervalos →",
     ja: "音程へ →",
-    ko: "음정으로 가기 →"
+    ko: "음정으로 가기 →",
+    hu: "Hangközök →"
   }),
   sec7JumpCadences: text({
     "de": "Zu Kadenzen & Harmonien →",
@@ -2576,7 +2687,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kadensseihin ja harmoniaan →",
     pt: "Para Cadências e harmonias →",
     ja: "カデンツとハーモニーへ →",
-    ko: "화음 진행과 화성으로 가기 →"
+    ko: "화음 진행과 화성으로 가기 →",
+    hu: "Kadenciák és harmóniák →"
   }),
   sec7JumpCircle: text({
     "de": "Zum Quintenzirkel →",
@@ -2598,7 +2710,8 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kvinttiympyrään →",
     pt: "Para Círculo das quintas →",
     ja: "五度圏へ →",
-    ko: "5도권으로 가기 →"
+    ko: "5도권으로 가기 →",
+    hu: "Kvintkör →"
   }),
   sec7JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -2620,6 +2733,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Sovittamiseen →",
     pt: "Para Arranjo →",
     ja: "編曲へ →",
-    ko: "편곡으로 가기 →"
+    ko: "편곡으로 가기 →",
+    hu: "Hangszerelés →"
   })
 });

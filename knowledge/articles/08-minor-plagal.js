@@ -25,7 +25,8 @@ registerArticle({
     fi: "Kylmien väreiden sointukulku: molli-iv → I",
     pt: "O acorde do arrepio: iv menor → I",
     ja: "鳥肌の立つ進行：短調のivからIへ",
-    ko: "소름 돋는 비결: 단조의 버금딸림화음 (iv → I)"
+    ko: "소름 돋는 비결: 단조의 버금딸림화음 (iv → I)",
+    hu: "A libabőrös trükk: moll szubdomináns (iv → I)"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi",
     pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce",
     ja: "ビートルズからレディオヘッド、ディズニーまで：長調がほろ苦くなる瞬間",
-    ko: "비틀스부터 라디오헤드, 디즈니까지: 장조가 잠깐 애틋해질 때"
+    ko: "비틀스부터 라디오헤드, 디즈니까지: 장조가 잠깐 애틋해질 때",
+    hu: "A Beatlestől a Radioheaden át a Disneyig: amikor a dúr egy pillanatra elborong"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Laulunteon salaisuus",
     pt: "Segredo de compositor",
     ja: "作曲の秘密",
-    ko: "곡 쓰기의 비밀"
+    ko: "곡 쓰기의 비밀",
+    hu: "A dalírás titka"
   }),
   render: articleBody(html({
     de: `
@@ -685,6 +688,36 @@ registerArticle({
           <li><strong>라디오헤드 – “Creep”</strong> (벌스와 후렴 내내: G – B – C – Cm)</li>
           <li><strong>오아시스 – “Don’t Look Back in Anger”</strong> (후렴이 끝나기 전)</li>
           <li><strong>그린 데이 – “Wake Me Up When September Ends”</strong></li>
+        </ul>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmóniai színek</span>
+        <h2>A poptörténet legszebb akkordváltása?</h2>
+        <p class="article-lead">
+          Képzelj el egy meleg nyári napot (dúr tonika, <strong>I</strong>), feltűnik egy világos felhő (szubdomináns, <strong>IV</strong>) – és az ég hirtelen egy pillanatra aranyló-mélabús színt ölt, mielőtt újra áttör a nap.
+        </p>
+
+        <h3>Mi történik a IV → iv → I menetben?</h3>
+        <p>
+          C-dúrban a szubdomináns egy <strong>F-dúr akkord (F – A – C)</strong>. Ha a középső <strong>A</strong> hangot egy félhanggal leszállítjuk <strong>Asz</strong>-ra, <strong>f-moll (iv)</strong> lesz belőle. Ezt az <strong>Asz</strong> hangot a c-mollból „kölcsönözzük”, és utána vajpuhán siklik tovább lefelé a C-dúr akkord <strong>G</strong> hangjára (<strong>A → Asz → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hallgasd meg a közvetlen összehasonlítást:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Szokásos: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Molltrükkel: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Híres dalok pontosan ezzel a hatással</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – „In My Life”</strong></li>
+          <li><strong>Radiohead – „Creep”</strong> (az összes versszak és a refrén: G – H – C – Cm)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger”</strong> (a refrén vége előtt)</li>
+          <li><strong>Green Day – „Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
     `
