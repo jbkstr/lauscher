@@ -779,6 +779,8 @@ class EarLabSampledInstrument {
         ? Math.max(0.05, Math.min(1.5, envOverride.gainMult))
         : 1.0;
       voiceVel *= gainMult;
+      // Erst nach Anschlagsstufe und Akkordbalance anwenden, ohne den Mixer umzuschalten.
+      if (envOverride?.rotationGain) voiceVel *= envOverride.rotationGain(targetMidi);
 
       const envGain = this.rawCtx.createGain();
       const gainParam = envGain.gain;
@@ -4558,7 +4560,10 @@ class AudioEngine {
         const inst = this[stemKey];
         if (!inst) return;
         const stemOffset = sampleEnsembleOffsetSec(stemKey);
-        const env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
+        let env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
+        if (rotating) {
+          env = { ...env, rotationGain: midi => rotationNoteGain(stemKey, midi, _mode, timingOpts?.phrase, dur) };
+        }
         if (harmonicVoices) {
           const extra = phrasing && stemKey === "guitar" ? .006 : 0;
           harmonicVoices.forEach((v, i) => inst.triggerAttackRelease([v.note], v.dur - i * extra,

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-**codex/instrumentenwechsel-audio** · „Wechselnd“ behält die Akkordlagen auf der Gitarre. Offen sind Lautheitsausgleich für Aufgaben und Antworten sowie Vergleichsmessungen.
+**codex/instrumentenwechsel-audio** · „Wechselnd“ behält Gitarrenlagen und gleicht Aufgaben und Antworten je Tonlage und Spielweise an. Noch offen sind der Abschluss des Audio-Audits und der native Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
