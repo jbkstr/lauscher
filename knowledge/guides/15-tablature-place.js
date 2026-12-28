@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "كيف يعمل تمرين «وضع الأصابع»",
     sv: "Så fungerar ”Sätt greppen”",
     el: "Πώς λειτουργεί το «Βρες τα τάστα»",
-    fi: "Näin ”Etsi otteet” toimii"
+    fi: "Näin ”Etsi otteet” toimii",
+    pt: "Como funciona “Marcar as casas”"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
     sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan.",
     el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα.",
-    fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla."
+    fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla.",
+    pt: "Aqui é você quem marca: leia uma nota ou um acorde e toque na corda e na casa certas no braço."
   }),
   sections: html({
     de: `
@@ -568,6 +571,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Näppäimistöllä</h4>
         <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti napauttaa kohtaa ja Delete tyhjentää kielen. Kun pikanäppäimet ovat käytössä, numeronäppäin asettaa kyseisen nauhan nykyiselle kielelle.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Leia:</strong> o palco mostra o nome de uma nota ou de um acorde. O braço está disposto como na tablatura, com a corda aguda em cima.</li>
+        <li><strong>2. Marque:</strong> toque na corda e na casa. Cada nota soa. Nos acordes, um segundo toque transforma a nota em <strong>X</strong>: essa corda não é tocada. O terceiro toque limpa o lugar. Toque em outra casa da mesma corda para mover o dedo.</li>
+        <li><strong>3. Confira:</strong> notas contam na hora. Nos acordes, toque em <strong>Conferir</strong> quando a forma estiver pronta.</li>
+        <li><strong>4. Erros:</strong> só o que não serve é marcado. <strong>Solução</strong> mostra então como o acorde deveria soar. <strong>Próximo</strong> mostra a resposta.</li>
+      </ul>
+
+      <h3>Os cinco níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, uma nota:</strong> notas naturais até a casa 4. Basta um lugar certo; depois, círculos mostram os outros.</li>
+        <li><strong>Nível 2, todos os lugares:</strong> as doze notas em trechos até a casa 12. Aqui você procura todos os lugares em que a nota está.</li>
+        <li><strong>Nível 3, acordes abertos:</strong> oito acordes com cordas soltas.</li>
+        <li><strong>Nível 4, acordes de sétima:</strong> oito acordes abertos com sétima.</li>
+        <li><strong>Nível 5, pestana e power chords:</strong> formas móveis até a casa 9, sem cordas soltas.</li>
+      </ul>
+      <p>Os níveis 1 e 2 também existem para baixo; os níveis de acordes são só para violão e guitarra.</p>
+
+      <h3>Quando uma forma vale</h3>
+      <ul class="article-steps-list">
+        <li><strong>Só notas do acorde:</strong> nenhuma nota sobra e nenhuma falta. Em acordes de sétima, a quinta pode ficar de fora, como no C7 comum.</li>
+        <li><strong>Fundamental embaixo:</strong> a nota mais grave é a fundamental.</li>
+        <li><strong>Tocável:</strong> quatro dedos bastam. Não precisa ser a forma mais conhecida, e muitas vezes três cordas já são suficientes.</li>
+        <li><strong>Cordas em silêncio:</strong> uma corda com X e uma corda sem marca valem o mesmo: nenhuma soa. O X ajuda a pensar, mas não é obrigatório. Uma corda solta que soa leva o 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Usar o teclado do computador</h4>
+        <p>As setas movem você pelo braço, Enter ou espaço marca o lugar, e Delete limpa a corda. Com os atalhos de teclado ativos, uma tecla numérica marca a casa correspondente na corda atual.</p>
       </div>
     `
   })

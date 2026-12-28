@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "كيف يعمل تمرين «إملاء التابلاتشر»",
     sv: "Så fungerar ”Tabbdiktat”",
     el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»",
-    fi: "Näin ”Tabulatuuridiktaatti” toimii"
+    fi: "Näin ”Tabulatuuridiktaatti” toimii",
+    pt: "Como funciona “Ditado em tablatura”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع.",
     sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör.",
     el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί.",
-    fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta."
+    fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta.",
+    pt: "Você ouve uma frase curta e a escreve em tablatura, nota por nota. É a habilidade necessária para tirar músicas de ouvido."
   }),
   sections: html({
     de: `
@@ -616,6 +619,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Näppäimistöllä</h4>
         <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti kirjoittaa sävelen ja Delete poistaa sen. Kun pikanäppäimet ovat käytössä, numeronäppäin kirjoittaa kyseisen nauhan nykyiselle kielelle.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Ouça:</strong> a frase toca logo. <strong>Ouvir a frase</strong> repete quantas vezes você quiser. Um marcador percorre a tablatura e mostra qual nota está soando.</li>
+        <li><strong>2. Escreva:</strong> toque na corda e na casa, no braço. A nota soa, o número aparece no lugar marcado da tablatura, e o próximo lugar fica ativo.</li>
+        <li><strong>3. Compare:</strong> <strong>Minha tablatura</strong> toca o que você já escreveu. Toque em um lugar da tablatura para ouvi-lo e mudá-lo. A tecla de apagar remove uma nota.</li>
+        <li><strong>4. Confira:</strong> nada conta até você tocar em <strong>Conferir</strong>. Notas certas ganham um sinal de visto e ficam. Na primeira nota errada, você descobre se ela está grave ou aguda demais.</li>
+      </ul>
+      <p><strong>Próximo</strong> resolve a tarefa e mostra a tablatura completa.</p>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, frase curta:</strong> três ou quatro notas. A primeira já está dada.</li>
+        <li><strong>Nível 2, cinco notas:</strong> melodias curtas. A primeira nota já está dada.</li>
+        <li><strong>Nível 3, riffs:</strong> um compasso. O ritmo está escrito abaixo das linhas, e você encontra as notas. Quatro tempos suaves fazem a contagem.</li>
+        <li><strong>Nível 4, sem a primeira nota:</strong> melodias e riffs em que você também encontra a primeira nota.</li>
+      </ul>
+
+      <h3>Quando uma nota vale</h3>
+      <ul class="article-steps-list">
+        <li><strong>O som decide:</strong> muitas notas podem ser tocadas em mais de uma corda. Todo lugar com exatamente a mesma altura está certo.</li>
+        <li><strong>O trecho ajuda:</strong> todas as notas da frase estão dentro das cinco casas que você vê.</li>
+        <li><strong>A primeira tentativa conta:</strong> depois disso, você pode melhorar com calma.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Para baixo elétrico</h4>
+        <p>O ideal aqui são fones. O alto-falante do celular toca notas graves do baixo muito baixinho.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Usar o teclado do computador</h4>
+        <p>As setas movem você pelo braço, Enter ou espaço escreve a nota, e Delete a apaga. Com os atalhos de teclado ativos, uma tecla numérica escreve a casa correspondente na corda atual.</p>
       </div>
     `
   })

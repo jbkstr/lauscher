@@ -18,7 +18,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "1. ما هو التنغيم (ضبط الطبقة)؟",
     sv: "1. Vad är intonation?",
     el: "1. Τι είναι η τονική ακρίβεια;",
-    fi: "1. Mitä intonaatio on?"
+    fi: "1. Mitä intonaatio on?",
+    pt: "1. O que é afinação?"
   }),
   sec1Chip: text({
     "de": "Cent & Feinabstimmung",
@@ -36,7 +37,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "السنت والضبط الدقيق",
     sv: "Cent & finstämning",
     el: "Σεντς και λεπτό κούρδισμα",
-    fi: "Sentit ja hienosäätö"
+    fi: "Sentit ja hienosäätö",
+    pt: "Cents e ajuste fino"
   }),
   sec1Title: text({
     "de": "Mehr als „richtig oder falsch“ – die Kunst des exakten Treffens",
@@ -54,7 +56,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "أكثر من «صح أو خطأ» — فنّ إصابة النغمة بدقّة تامّة",
     sv: "Mer än ”rätt eller fel” – konsten att träffa tonen rent",
     el: "Κάτι παραπάνω από «σωστό ή λάθος»: η τέχνη να πετυχαίνεις καθαρά τη νότα",
-    fi: "Enemmän kuin ”oikein tai väärin” – taito osua säveleen puhtaasti"
+    fi: "Enemmän kuin ”oikein tai väärin” – taito osua säveleen puhtaasti",
+    pt: "Mais que “certo ou errado”: a arte de acertar a altura com precisão"
   }),
   sec1Lead: text({
     "de": "<strong>Intonation</strong> bedeutet, einen Ton nicht nur ungefähr, sondern im Klangzusammenhang exakt sauber zu treffen – bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen messen Musiker:innen in <strong>Cent</strong>: 100 Cent sind genau ein Halbton, 1.200 Cent eine Oktave.",
@@ -72,7 +75,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "يعني <strong>التنغيم</strong> إصابة النغمة بنقاء داخل السياق الموسيقي — نسبةً إلى نغمة أساس أو تآلف أو فرقة، لا بمعزل عنها. يقيس الموسيقيون الانحرافات الدقيقة بوحدة <strong>السنت</strong>: <span dir=\"ltr\">100 cents</span> تساوي نصف بُعد، و<span dir=\"ltr\">1,200 cents</span> تساوي أوكتافاً كاملاً.",
     sv: "<strong>Intonation</strong> betyder att träffa en tonhöjd exakt i sitt musikaliska sammanhang: i förhållande till en grundton, ett ackord eller en ensemble och inte bara för sig. Musiker mäter små avvikelser i <strong>cent</strong>: 100 cent är en halvton och 1 200 cent är en oktav.",
     el: "<strong>Τονική ακρίβεια</strong> σημαίνει να πετυχαίνεις τη νότα ακριβώς μέσα στο μουσικό περιβάλλον: σε σχέση με μια θεμέλιο, μια συγχορδία ή ένα σύνολο, όχι μόνο απομονωμένα. Τις πολύ μικρές αποκλίσεις τις μετράμε σε <strong>σεντς</strong>: 100 σεντς είναι ένα ημιτόνιο και 1.200 σεντς μια οκτάβα.",
-    fi: "<strong>Intonaatio</strong> tarkoittaa osumista säveleen täsmälleen oikein musiikillisessa yhteydessä – suhteessa perussäveleen, sointuun tai yhtyeeseen, ei vain yksinään. Muusikot mittaavat pieniä poikkeamia <strong>sentteinä</strong>: 100 senttiä on yksi puolisävelaskel ja 1 200 senttiä yksi oktaavi."
+    fi: "<strong>Intonaatio</strong> tarkoittaa osumista säveleen täsmälleen oikein musiikillisessa yhteydessä – suhteessa perussäveleen, sointuun tai yhtyeeseen, ei vain yksinään. Muusikot mittaavat pieniä poikkeamia <strong>sentteinä</strong>: 100 senttiä on yksi puolisävelaskel ja 1 200 senttiä yksi oktaavi.",
+    pt: "<strong>Afinar</strong> é acertar bem a altura no contexto musical: em relação a uma tônica, a um acorde ou ao conjunto, e não só isoladamente. Pequenos desvios são medidos em <strong>cents</strong>: 100 cents são um semitom, e 1.200 cents, uma oitava."
   }),
   sec1LeftTitle: text({
     "de": "Zu tief (flat, − Cent)",
@@ -90,7 +94,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "منخفض (فلات، <span dir=\"ltr\">− cents</span>)",
     sv: "För lågt (flat, − cent)",
     el: "Πολύ χαμηλά (flat, − σεντς)",
-    fi: "Liian matala (alavireinen, − senttiä)"
+    fi: "Liian matala (alavireinen, − senttiä)",
+    pt: "Baixo demais (flat, − cents)"
   }),
   sec1LeftText: text({
     "de": "Klingt matt, schwer oder „hängend“. Im Chor, bei Streichern und Bläsern passiert das oft bei sinkender Körperspannung oder in absteigenden Linien.",
@@ -108,7 +113,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "يبدو باهتاً أو ثقيلاً أو «هابطاً». يحدث كثيراً في الكورال والوتريات وآلات النفخ عند ضعف دعم النفس أو في الجمل الهابطة.",
     sv: "Låter matt, tungt eller ”hängande”. I kör, stråk och blås händer det oftast när andningsstödet tappar kraft eller i fallande linjer.",
     el: "Ακούγεται μουντά, βαριά ή «κρεμασμένα». Σε χορωδίες, έγχορδα και πνευστά συμβαίνει συνήθως όταν πέφτει η στήριξη της αναπνοής ή σε γραμμές που κατεβαίνουν.",
-    fi: "Kuulostaa himmeältä, raskaalta tai ”roikkuvalta”. Kuorossa, jousissa ja puhaltimissa näin käy useimmin, kun hengitystuki heikkenee tai linja laskee."
+    fi: "Kuulostaa himmeältä, raskaalta tai ”roikkuvalta”. Kuorossa, jousissa ja puhaltimissa näin käy useimmin, kun hengitystuki heikkenee tai linja laskee.",
+    pt: "Soa opaco, pesado ou “caído”. No canto coral, nas cordas e nos sopros, acontece mais quando o apoio respiratório cede ou em linhas descendentes."
   }),
   sec1RightTitle: text({
     "de": "Zu hoch (sharp, + Cent)",
@@ -126,7 +132,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "مرتفع (شارب، <span dir=\"ltr\">+ cents</span>)",
     sv: "För högt (sharp, + cent)",
     el: "Πολύ ψηλά (sharp, + σεντς)",
-    fi: "Liian korkea (ylävireinen, + senttiä)"
+    fi: "Liian korkea (ylävireinen, + senttiä)",
+    pt: "Alto demais (sharp, + cents)"
   }),
   sec1RightText: text({
     "de": "Klingt eng, gedrückt oder schrill. Entsteht häufig bei zu viel Druck, Luft oder Anspannung – besonders in hohen Lagen und bei lauten Stellen.",
@@ -144,7 +151,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "يبدو مشدوداً أو ضيّقاً أو حادّاً. ينتج غالباً عن فرط الضغط أو التوتر أو دفع الهواء — خصوصاً في الطبقات العالية والمقاطع القوية.",
     sv: "Låter pressat, ansträngt eller vasst. Beror ofta på för mycket spänning, lufttryck eller greppkraft, särskilt i högt läge och starka partier.",
     el: "Ακούγεται σφιγμένα, πιεσμένα ή στριγκά. Συχνά φταίει η υπερβολική ένταση, η πίεση του αέρα ή το δυνατό πάτημα, ειδικά στις ψηλές περιοχές και στα δυνατά σημεία.",
-    fi: "Kuulostaa kireältä, puristetulta tai liian kirkkaalta. Syynä on usein liika jännitys, ilmanpaine tai puristusvoima – etenkin korkealla ja voimakkaasti soitettaessa."
+    fi: "Kuulostaa kireältä, puristetulta tai liian kirkkaalta. Syynä on usein liika jännitys, ilmanpaine tai puristusvoima – etenkin korkealla ja voimakkaasti soitettaessa.",
+    pt: "Soa apertado, forçado ou estridente. Costuma vir de excesso de tensão, pressão de ar ou força nos dedos, sobretudo no agudo e em trechos fortes."
   }),
   sec1BtnFlat: text({
     "de": "▶ Zu tief (−25 ct)",
@@ -162,7 +170,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ منخفض (<span dir=\"ltr\">−25 ct</span>)",
     sv: "▶ För lågt (−25 ct)",
     el: "▶ Πολύ χαμηλά (−25 ct)",
-    fi: "▶ Liian matala (−25 ct)"
+    fi: "▶ Liian matala (−25 ct)",
+    pt: "▶ Baixo demais (−25 ct)"
   }),
   sec1BtnClean: text({
     "de": "▶ Sauber (0 ct)",
@@ -180,7 +189,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ مضبوط (<span dir=\"ltr\">0 ct</span>)",
     sv: "▶ Rent (0 ct)",
     el: "▶ Σωστά (0 ct)",
-    fi: "▶ Puhdas (0 ct)"
+    fi: "▶ Puhdas (0 ct)",
+    pt: "▶ Afinado (0 ct)"
   }),
   sec1BtnSharp: text({
     "de": "▶ Zu hoch (+25 ct)",
@@ -198,7 +208,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ مرتفع (<span dir=\"ltr\">+25 ct</span>)",
     sv: "▶ För högt (+25 ct)",
     el: "▶ Πολύ ψηλά (+25 ct)",
-    fi: "▶ Liian korkea (+25 ct)"
+    fi: "▶ Liian korkea (+25 ct)",
+    pt: "▶ Alto demais (+25 ct)"
   }),
   sec2Tag: text({
     "de": "2. Schwebungen hören",
@@ -216,7 +227,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "2. سماع النبضات الصوتية",
     sv: "2. Hör svävningar",
     el: "2. Άκου τα διακροτήματα",
-    fi: "2. Huojunnan kuuleminen"
+    fi: "2. Huojunnan kuuleminen",
+    pt: "2. Ouvir batimentos"
   }),
   sec2Chip: text({
     "de": "Akustischer Kompass",
@@ -234,7 +246,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "البوصلة السمعية",
     sv: "Akustisk kompass",
     el: "Ακουστική πυξίδα",
-    fi: "Akustinen kompassi"
+    fi: "Akustinen kompassi",
+    pt: "Bússola acústica"
   }),
   sec2Title: text({
     "de": "Warum das Ohr Verstimmungen als „Wabern“ spürt",
@@ -252,7 +265,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "لماذا تشعر الأذن بعدم الضبط كـ «تموّج»؟",
     sv: "Varför örat upplever orena toner som ett ”vibrerande”",
     el: "Γιατί το αυτί σου νιώθει το ξεκούρδισμα σαν «τρέμουλο»",
-    fi: "Miksi korvasi kuulee epäpuhtaan sävelen ”aaltoiluna”"
+    fi: "Miksi korvasi kuulee epäpuhtaan sävelen ”aaltoiluna”",
+    pt: "Por que o ouvido sente notas desafinadas como uma “ondulação”"
   }),
   sec2Lead: text({
     "de": "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz. Wie schnell, hängt auch von der Tonhöhe ab: Bei a¹ (440 Hz) ergeben 30 Cent etwa 8 Schwebungen pro Sekunde, 10 Cent etwa 2,5 – eine Oktave tiefer nur halb so viele.",
@@ -270,7 +284,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "عندما تنحرف نغمتان قليلاً إحداهما عن الأخرى، تتعزّز موجتاهما وتضعفان بالتناوب، فيظهر نبض إيقاعي يُعرف بـ <strong>النبضات (Beating)</strong>. كلّما زاد الانحراف تسارع الارتجاف؛ وحين تستقرّ النغمة في مكانها الصحيح يبطؤ التموّج حتى يختفي في صفاء هادئ. وتتوقف السرعة أيضاً على الطبقة: عند A4 (440 Hz) يعطي انحراف 30 سنتاً نحو 8 نبضات في الثانية، و10 سنتات نحو 2.5 — وفي الأوكتاف الأدنى نصف ذلك.",
     sv: "När två toner är lite ostämda mot varandra förstärker och släcker ljudvågorna varandra omväxlande. Då uppstår en rytmisk pulsering som kallas <strong>svävning</strong>. Ju längre ifrån varandra tonerna ligger, desto snabbare vibrerar det. Närmar sig tonen rätt läge blir vågorna långsammare och försvinner i en lugn klang. Hastigheten beror också på tonhöjden: vid A4 (440 Hz) ger 30 cent ungefär 8 svävningar i sekunden och 10 cent ungefär 2,5. En oktav lägre är det bara hälften så många.",
     el: "Όταν δύο νότες είναι ελαφρά ξεκούρδιστες μεταξύ τους, τα ηχητικά κύματα πότε ενισχύονται και πότε αλληλοαναιρούνται. Έτσι γεννιέται ένας ρυθμικός παλμός, το <strong>διακρότημα</strong>. Όσο πιο μακριά βρίσκονται, τόσο πιο γρήγορα τρέμει ο ήχος. Όσο πλησιάζει η νότα στο σωστό ύψος, τα κύματα αργούν και χάνονται σε μια ήρεμη λάμψη. Η ταχύτητα εξαρτάται και από το ύψος: στη λα4 (440 Hz), 30 σεντς δίνουν περίπου 8 διακροτήματα το δευτερόλεπτο και 10 σεντς περίπου 2,5. Μία οκτάβα πιο κάτω είναι τα μισά.",
-    fi: "Kun kaksi säveltä on hieman eri vireessä, niiden ääniaallot vuoroin vahvistavat ja vaimentavat toisiaan. Syntyy rytmistä sykintää, jota kutsutaan <strong>huojunnaksi</strong>. Mitä kauempana sävelet ovat toisistaan, sitä nopeampaa se on. Kun sävel liukuu vireeseen, aallot hidastuvat ja katoavat tasaiseen hohteeseen. Nopeus riippuu myös sävelkorkeudesta: yksiviivaisen A:n (440 Hz) kohdalla 30 senttiä tuottaa noin 8 huojahdusta sekunnissa ja 10 senttiä noin 2,5 – oktaavia alempana vain puolet siitä."
+    fi: "Kun kaksi säveltä on hieman eri vireessä, niiden ääniaallot vuoroin vahvistavat ja vaimentavat toisiaan. Syntyy rytmistä sykintää, jota kutsutaan <strong>huojunnaksi</strong>. Mitä kauempana sävelet ovat toisistaan, sitä nopeampaa se on. Kun sävel liukuu vireeseen, aallot hidastuvat ja katoavat tasaiseen hohteeseen. Nopeus riippuu myös sävelkorkeudesta: yksiviivaisen A:n (440 Hz) kohdalla 30 senttiä tuottaa noin 8 huojahdusta sekunnissa ja 10 senttiä noin 2,5 – oktaavia alempana vain puolet siitä.",
+    pt: "Quando duas notas estão levemente desafinadas entre si, suas ondas sonoras ora se reforçam, ora se cancelam, criando uma pulsação rítmica chamada <strong>batimento</strong>. Quanto maior a distância, mais rápida a ondulação. Conforme a nota entra na afinação, as ondas ficam mais lentas e somem em um brilho estável. A velocidade também depende da altura: em A4 (440 Hz), 30 cents dão cerca de 8 batimentos por segundo e 10 cents, cerca de 2,5. Uma oitava abaixo, só a metade."
   }),
   sec2Facts: [
     {
@@ -290,7 +305,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "<span dir=\"ltr\">±30–35 ct</span> (واضح)",
         sv: "±30–35 ct (tydligt)",
         el: "±30–35 ct (καθαρά)",
-        fi: "±30–35 ct (selvä)"
+        fi: "±30–35 ct (selvä)",
+        pt: "±30–35 ct (claro)"
       }),
       desc: text({
         "de": "Schnelles, unruhiges Flirren – leicht zu hören und ideal für den Einstieg.",
@@ -308,7 +324,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "ارتجاف سريع وقلق — سهل التمييز ومثالي للبداية.",
         sv: "Snabbt, oroligt vibrerande. Lätt att upptäcka och perfekt att börja med.",
         el: "Γρήγορο, ανήσυχο τρέμουλο. Αναγνωρίζεται εύκολα και είναι ιδανικό για αρχή.",
-        fi: "Nopeaa, levotonta värinää – helppo huomata ja ihanteellinen aluksi."
+        fi: "Nopeaa, levotonta värinää – helppo huomata ja ihanteellinen aluksi.",
+        pt: "Ondulação rápida e inquieta: fácil de notar e ideal para começar."
       })
     },
     {
@@ -328,7 +345,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "<span dir=\"ltr\">±15–20 ct</span> (متوسط)",
         sv: "±15–20 ct (medel)",
         el: "±15–20 ct (μέτρια)",
-        fi: "±15–20 ct (keskitaso)"
+        fi: "±15–20 ct (keskitaso)",
+        pt: "±15–20 ct (médio)"
       }),
       desc: text({
         "de": "Klar hörbares Pulsieren wie ein sanftes Tremolo über dem Klang.",
@@ -346,7 +364,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "نبض مسموع بوضوح يشبه تريمولو ناعماً فوق الصوت.",
         sv: "Tydlig pulsering, som ett mjukt tremolo ovanpå klangen.",
         el: "Αισθητός παλμός, σαν απαλό τρέμολο πάνω στον ήχο.",
-        fi: "Selvää sykintää, kuin kevyt tremolo äänen päällä."
+        fi: "Selvää sykintää, kuin kevyt tremolo äänen päällä.",
+        pt: "Pulsação nítida, como um tremolo suave por cima do som."
       })
     },
     {
@@ -366,7 +385,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "<span dir=\"ltr\">±5–10 ct</span> (دقيق)",
         sv: "±5–10 ct (fint)",
         el: "±5–10 ct (λεπτά)",
-        fi: "±5–10 ct (hieno)"
+        fi: "±5–10 ct (hieno)",
+        pt: "±5–10 ct (fino)"
       }),
       desc: text({
         "de": "Langsames, träges Wogen – der Feinbereich für Chor, Orchester und Studio.",
@@ -384,7 +404,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "تموّج بطيء وهادئ — نطاق الدقّة للجوقة والأوركسترا والاستوديو.",
         sv: "Långsamt, trögt böljande. Precisionsområdet för kör, orkester och studio.",
         el: "Αργό, νωχελικό φούσκωμα. Η ζώνη ακρίβειας για χορωδία, ορχήστρα και στούντιο.",
-        fi: "Hidasta, laiskaa aaltoilua – kuorojen, orkesterien ja studiotyön tarkkuusalue."
+        fi: "Hidasta, laiskaa aaltoilua – kuorojen, orkesterien ja studiotyön tarkkuusalue.",
+        pt: "Ondas lentas e preguiçosas: a zona de precisão de coros, orquestras e estúdios."
       })
     },
     {
@@ -404,7 +425,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "<span dir=\"ltr\">0 ct</span> (مستقر تماماً)",
         sv: "0 ct (på plats)",
         el: "0 ct (κλειδωμένα)",
-        fi: "0 ct (lukittunut)"
+        fi: "0 ct (lukittunut)",
+        pt: "0 ct (encaixado)"
       }),
       desc: text({
         "de": "Ruhiges Leuchten und spürbare Resonanz – der Ton „rastet ein“.",
@@ -422,7 +444,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "إشراق هادئ ورنين مفتوح — «تستقر» النغمة في موضعها.",
         sv: "Lugn strålglans och öppen resonans. Tonen ”klickar på plats”.",
         el: "Ήρεμη λάμψη και ανοιχτή αντήχηση. Η νότα «κουμπώνει στη θέση της».",
-        fi: "Rauhallinen hohde ja avoin sointi – sävel ”loksahtaa paikalleen”."
+        fi: "Rauhallinen hohde ja avoin sointi – sävel ”loksahtaa paikalleen”.",
+        pt: "Brilho calmo e ressonância aberta: a nota “encaixa” no lugar."
       })
     }
   ],
@@ -442,7 +465,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ نبض سريع (<span dir=\"ltr\">+30 ct</span>)",
     sv: "▶ Snabbt vibrerande (+30 ct)",
     el: "▶ Γρήγορο τρέμουλο (+30 ct)",
-    fi: "▶ Nopea värinä (+30 ct)"
+    fi: "▶ Nopea värinä (+30 ct)",
+    pt: "▶ Ondulação rápida (+30 ct)"
   }),
   sec2BtnSlow: text({
     "de": "▶ Langsames Wogen (+10 ct)",
@@ -460,7 +484,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ تموّج بطيء (<span dir=\"ltr\">+10 ct</span>)",
     sv: "▶ Långsamt böljande (+10 ct)",
     el: "▶ Αργός κυματισμός (+10 ct)",
-    fi: "▶ Hidas aaltoilu (+10 ct)"
+    fi: "▶ Hidas aaltoilu (+10 ct)",
+    pt: "▶ Ondas lentas (+10 ct)"
   }),
   sec2BtnLocked: text({
     "de": "▶ Eingerastet (0 ct)",
@@ -478,7 +503,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ مستقر تماماً (<span dir=\"ltr\">0 ct</span>)",
     sv: "▶ På plats (0 ct)",
     el: "▶ Κλειδωμένα (0 ct)",
-    fi: "▶ Lukittunut (0 ct)"
+    fi: "▶ Lukittunut (0 ct)",
+    pt: "▶ Encaixado (0 ct)"
   }),
   sec3Tag: text({
     "de": "3. Reine vs. gleichstufige Stimmung",
@@ -496,7 +522,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "3. الضبط الخالص مقابل التعديل المتساوي",
     sv: "3. Ren eller liksvävande stämning",
     el: "3. Φυσικό και συγκερασμένο κούρδισμα",
-    fi: "3. Puhdas vai tasavireinen"
+    fi: "3. Puhdas vai tasavireinen",
+    pt: "3. Afinação pura e temperamento igual"
   }),
   sec3Chip: text({
     "de": "Warum 5 : 4 einrastet",
@@ -514,7 +541,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "لماذا تستقر نسبة <span dir=\"ltr\">5 : 4</span>",
     sv: "Varför 5 : 4 klickar på plats",
     el: "Γιατί το 5 : 4 κλειδώνει",
-    fi: "Miksi 5 : 4 lukittuu"
+    fi: "Miksi 5 : 4 lukittuu",
+    pt: "Por que 5 : 4 se encaixa"
   }),
   sec3Title: text({
     "de": "Im Akkord klingt „rein“ anders als am Klavier",
@@ -532,7 +560,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "في التآلف، «المضبوط» يختلف صوته عن البيانو",
     sv: "I ett ackord låter ”rent” annorlunda än på pianot",
     el: "Μέσα σε μια συγχορδία το «σωστά» ακούγεται αλλιώς από ό,τι στο πιάνο",
-    fi: "Soinnussa ”puhdas” kuulostaa erilaiselta kuin pianossa"
+    fi: "Soinnussa ”puhdas” kuulostaa erilaiselta kuin pianossa",
+    pt: "No acorde, “afinado” soa diferente do piano"
   }),
   sec3Lead: text({
     "de": "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong> (jeder Halbton genau 100 Cent), damit alle 24 Tonarten gleichermaßen funktionieren. Stimmen, Streicher und Bläser können jeden Ton flexibel anpassen und stimmen Akkorde <strong>rein</strong>, sodass sich die Obertöne ohne Schwebung treffen:",
@@ -550,7 +579,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "يعتمد البيانو <strong>التعديل المتساوي</strong> (كل نصف بُعد يساوي <span dir=\"ltr\">100 cents</span> تماماً) لتعمل السلالم الـ 24 بالتساوي. أمّا الصوت البشري والوتريات وآلات النفخ فتستطيع تعديل كل نغمة حيّاً وضبط التآلفات بـ <strong>الضبط الخالص</strong> حتى تتطابق التوافقيات بلا نبضات:",
     sv: "Ett piano är <strong>liksvävande</strong> stämt (varje halvton är exakt 100 cent), så att alla 24 tonarter fungerar lika bra. Röster, stråkar och blåsare kan justera varje ton i stunden och stämma ackord i <strong>ren stämning</strong>, så att övertonerna möts utan svävningar:",
     el: "Το πιάνο έχει <strong>συγκερασμένο κούρδισμα</strong> (κάθε ημιτόνιο είναι ακριβώς 100 σεντς), ώστε να λειτουργούν εξίσου καλά και οι 24 τονικότητες. Οι φωνές, τα έγχορδα και τα πνευστά μπορούν να διορθώνουν κάθε νότα ζωντανά και να κουρδίζουν τις συγχορδίες σε <strong>φυσικό κούρδισμα</strong>, ώστε οι αρμονικοί να ταιριάζουν χωρίς διακροτήματα:",
-    fi: "Piano on <strong>tasavireinen</strong> (jokainen puolisävelaskel on täsmälleen 100 senttiä), jotta kaikki 24 sävellajia toimivat yhtä hyvin. Laulajat, jousisoittajat ja puhaltajat voivat säätää jokaista säveltä soiton aikana ja virittää soinnut <strong>puhtaiksi</strong>, jolloin yläsävelet osuvat yhteen ilman huojuntaa:"
+    fi: "Piano on <strong>tasavireinen</strong> (jokainen puolisävelaskel on täsmälleen 100 senttiä), jotta kaikki 24 sävellajia toimivat yhtä hyvin. Laulajat, jousisoittajat ja puhaltajat voivat säätää jokaista säveltä soiton aikana ja virittää soinnut <strong>puhtaiksi</strong>, jolloin yläsävelet osuvat yhteen ilman huojuntaa:",
+    pt: "O piano usa o <strong>temperamento igual</strong> (cada semitom tem exatamente 100 cents), para que as 24 tonalidades funcionem igualmente bem. Vozes, cordas e sopros podem ajustar cada nota ao vivo e afinar acordes em <strong>afinação pura</strong>, de modo que os harmônicos se alinhem sem batimentos:"
   }),
   sec3Ratios: [
     {
@@ -570,7 +600,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الأوكتاف (<span dir=\"ltr\">2 : 1</span>)",
         sv: "Oktav (2 : 1)",
         el: "Οκτάβα (2 : 1)",
-        fi: "Oktaavi (2 : 1)"
+        fi: "Oktaavi (2 : 1)",
+        pt: "Oitava (2 : 1)"
       }),
       offset: "0 ct",
       desc: text({
@@ -589,7 +620,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "متطابق في النظامين — ساكن تماماً ومفتوح بلا احتكاك.",
         sv: "Likadan i båda systemen: helt stilla, öppen och utan friktion.",
         el: "Ίδια και στα δύο συστήματα: απόλυτα ήρεμη, ανοιχτή και χωρίς τριβή.",
-        fi: "Sama molemmissa järjestelmissä – täysin tyyni, avoin ja kitkaton."
+        fi: "Sama molemmissa järjestelmissä – täysin tyyni, avoin ja kitkaton.",
+        pt: "Idêntica nos dois sistemas: totalmente calma, aberta e sem atrito."
       })
     },
     {
@@ -609,7 +641,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الخامسة التامّة (<span dir=\"ltr\">3 : 2</span>)",
         sv: "Ren kvint (3 : 2)",
         el: "Καθαρή πέμπτη (3 : 2)",
-        fi: "Puhdas kvintti (3 : 2)"
+        fi: "Puhdas kvintti (3 : 2)",
+        pt: "Quinta justa pura (3 : 2)"
       }),
       offset: "+2 ct",
       desc: text({
@@ -628,7 +661,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "أوسع من البيانو بسنتَين فقط — العمود الفقري الثابت لأي فرقة.",
         sv: "Bara 2 cent vidare än på pianot. Den stabila ryggraden i alla ensembler.",
         el: "Μόλις 2 σεντς πιο μεγάλη από ό,τι στο πιάνο, η σταθερή ραχοκοκαλιά κάθε συνόλου.",
-        fi: "Vain 2 senttiä suurempi kuin pianossa – jokaisen yhtyeen vakaa selkäranka."
+        fi: "Vain 2 senttiä suurempi kuin pianossa – jokaisen yhtyeen vakaa selkäranka.",
+        pt: "Só 2 cents minúsculos maior que no piano: a espinha dorsal estável de qualquer conjunto."
       })
     },
     {
@@ -648,7 +682,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الثالثة الكبيرة (<span dir=\"ltr\">5 : 4</span>)",
         sv: "Stor ters (5 : 4)",
         el: "Μεγάλη τρίτη (5 : 4)",
-        fi: "Suuri terssi (5 : 4)"
+        fi: "Suuri terssi (5 : 4)",
+        pt: "Terça maior (5 : 4)"
       }),
       offset: "−14 ct",
       desc: text({
@@ -667,7 +702,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "أخفض بوضوح من البيانو! هذا الاسترخاء الطفيف يمنح التآلف الكبير دفئاً واستقراراً مشرقاً.",
         sv: "Märkbart lägre än på pianot! I ett durackord ger just den avspänningen en varm och lysande klang.",
         el: "Αισθητά πιο χαμηλή από ό,τι στο πιάνο! Σε μια μείζονα συγχορδία αυτή η μικρή χαλάρωση κάνει τον ήχο να κλειδώνει ζεστά και λαμπερά.",
-        fi: "Selvästi matalampi kuin pianossa! Duurisoinnussa juuri tämä pieni rentoutuminen luo lämpimän, hohtavan lukittumisen."
+        fi: "Selvästi matalampi kuin pianossa! Duurisoinnussa juuri tämä pieni rentoutuminen luo lämpimän, hohtavan lukittumisen.",
+        pt: "Bem mais baixa que no piano! No acorde maior, esse leve relaxamento cria o encaixe quente e luminoso."
       })
     },
     {
@@ -687,7 +723,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الثالثة الصغيرة (<span dir=\"ltr\">6 : 5</span>)",
         sv: "Liten ters (6 : 5)",
         el: "Μικρή τρίτη (6 : 5)",
-        fi: "Pieni terssi (6 : 5)"
+        fi: "Pieni terssi (6 : 5)",
+        pt: "Terça menor (6 : 5)"
       }),
       offset: "+16 ct",
       desc: text({
@@ -706,7 +743,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "أعلى بوضوح من البيانو — تمنح التآلف الصغير صفاءً هادئاً بدل الثقل.",
         sv: "Märkbart högre än på pianot. Ger mollackord klart lugn i stället för grumlig spänning.",
         el: "Αισθητά πιο ψηλή από ό,τι στο πιάνο. Δίνει στις ελάσσονες συγχορδίες καθαρή ηρεμία αντί για θολή ένταση.",
-        fi: "Selvästi korkeampi kuin pianossa – antaa mollisoinnuille kirkkaan levon sumuisen jännitteen sijaan."
+        fi: "Selvästi korkeampi kuin pianossa – antaa mollisoinnuille kirkkaan levon sumuisen jännitteen sijaan.",
+        pt: "Bem mais alta que no piano: dá aos acordes menores uma calma clara em vez de uma tensão turva."
       })
     }
   ],
@@ -726,7 +764,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "<strong>مهم للتمرين:</strong> لذلك يُعَدّ <em>الضبط الخالص</em> نسبةً إلى نغمة البردون أو التآلف هو «المضبوط» في مدرّب التنغيم — تماماً كما يضبط الكورال والوتريات وآلات النفخ في العزف الحي.",
     sv: "<strong>Bra att veta för träningen:</strong> I intonationsträningen räknas <em>ren stämning</em> mot bordunen eller ackordet som ”rent”, precis som körer, stråkkvartetter och blåsgrupper stämmer på riktigt.",
     el: "<strong>Χρήσιμο για την εξάσκηση:</strong> Στην άσκηση τονικής ακρίβειας ως «σωστά» μετράει το <em>φυσικό κούρδισμα</em> πάνω από τον ισοκράτη ή τη συγχορδία, όπως ακριβώς κουρδίζουν στην πράξη χορωδίες, κουαρτέτα εγχόρδων και σύνολα πνευστών.",
-    fi: "<strong>Hyvä tietää harjoitellessa:</strong> Intonaatioharjoituksessa ”puhdas” tarkoittaa <em>puhdasta viritystä</em> suhteessa bordunaan tai sointuun – juuri niin kuorot, jousikvartetit ja puhallinyhtyeet virittävät oikeasti."
+    fi: "<strong>Hyvä tietää harjoitellessa:</strong> Intonaatioharjoituksessa ”puhdas” tarkoittaa <em>puhdasta viritystä</em> suhteessa bordunaan tai sointuun – juuri niin kuorot, jousikvartetit ja puhallinyhtyeet virittävät oikeasti.",
+    pt: "<strong>Importante para o treino:</strong> no Treino de afinação, a <em>afinação pura</em> em relação ao bordão ou ao acorde conta como “afinado”, do jeito que coros, quartetos de cordas e naipes de sopro afinam na vida real."
   }),
   sec3BtnThirdEt: text({
     "de": "▶ Dur-Terz gleichstufig (+14 ct)",
@@ -744,7 +783,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ ثالثة كبيرة بالتعديل المتساوي (<span dir=\"ltr\">+14 ct</span>)",
     sv: "▶ Durters liksvävande (+14 ct)",
     el: "▶ Μεγάλη τρίτη συγκερασμένη (+14 ct)",
-    fi: "▶ Suuri terssi tasavireisenä (+14 ct)"
+    fi: "▶ Suuri terssi tasavireisenä (+14 ct)",
+    pt: "▶ 3ª maior no temperamento igual (+14 ct)"
   }),
   sec3BtnThirdJust: text({
     "de": "▶ Dur-Terz rein (5 : 4)",
@@ -762,7 +802,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ ثالثة كبيرة خالصة (<span dir=\"ltr\">5 : 4</span>)",
     sv: "▶ Durters ren (5 : 4)",
     el: "▶ Μεγάλη τρίτη φυσική (5 : 4)",
-    fi: "▶ Suuri terssi puhtaana (5 : 4)"
+    fi: "▶ Suuri terssi puhtaana (5 : 4)",
+    pt: "▶ 3ª maior pura (5 : 4)"
   }),
   sec3BtnChordCompare: text({
     "de": "▶ Dur-Akkord: gleichstufig → rein",
@@ -780,7 +821,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ تآلف كبير: متساوٍ ← خالص",
     sv: "▶ Durackord: liksvävande → rent",
     el: "▶ Μείζονα συγχορδία: συγκερασμένη → φυσική",
-    fi: "▶ Duurisointu: tasavireinen → puhdas"
+    fi: "▶ Duurisointu: tasavireinen → puhdas",
+    pt: "▶ Acorde maior: temperado → puro"
   }),
   sec4Tag: text({
     "de": "4. Intonation im Zusammenklang",
@@ -798,7 +840,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "4. التنغيم داخل السياق الموسيقي",
     sv: "4. Intonation i samklang",
     el: "4. Τονική ακρίβεια μέσα στο σύνολο",
-    fi: "4. Intonaatio yhteissoinnissa"
+    fi: "4. Intonaatio yhteissoinnissa",
+    pt: "4. Afinação conforme o contexto"
   }),
   sec4Chip: text({
     "de": "Harmonie & Melodie",
@@ -816,7 +859,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "الهارموني واللحن",
     sv: "Harmoni och melodi",
     el: "Αρμονία και μελωδία",
-    fi: "Harmonia ja melodia"
+    fi: "Harmonia ja melodia",
+    pt: "Harmonia e melodia"
   }),
   sec4Title: text({
     "de": "Dieselbe Note braucht je nach Rolle eine andere Feinabstimmung",
@@ -834,7 +878,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "النغمة نفسها تحتاج ضبطاً دقيقاً مختلفاً حسب دورها",
     sv: "Samma ton behöver olika finstämning beroende på sin roll",
     el: "Η ίδια νότα θέλει άλλο λεπτό κούρδισμα ανάλογα με τον ρόλο της",
-    fi: "Sama sävel viritetään eri tavalla sen tehtävän mukaan"
+    fi: "Sama sävel viritetään eri tavalla sen tehtävän mukaan",
+    pt: "A mesma nota pede ajustes finos diferentes conforme o seu papel"
   }),
   sec4Lead: text({
     "de": "Gute Intonation ist nicht starr – Musizierende balancieren ständig zwischen <strong>vertikalem</strong> (Akkord-) und <strong>horizontalem</strong> (Melodie-)Hören:",
@@ -852,7 +897,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "التنغيم الجيّد ليس جامداً أبداً؛ فالموسيقي يوازن باستمرار بين الاستماع <strong>العمودي</strong> (التآلفي) و<strong>الأفقي</strong> (اللحني):",
     sv: "Bra intonation är aldrig stel. Musiker växlar hela tiden mellan att lyssna <strong>vertikalt</strong> (i ackordet) och <strong>horisontellt</strong> (i melodin):",
     el: "Η καλή τονική ακρίβεια δεν είναι ποτέ άκαμπτη. Ακούμε συνεχώς και <strong>κάθετα</strong> (στη συγχορδία) και <strong>οριζόντια</strong> (στη μελωδία):",
-    fi: "Hyvä intonaatio ei ole koskaan jäykkä – muusikot tasapainottavat jatkuvasti <strong>pystysuoraa</strong> (soinnut) ja <strong>vaakasuoraa</strong> (melodia) kuuntelua:"
+    fi: "Hyvä intonaatio ei ole koskaan jäykkä – muusikot tasapainottavat jatkuvasti <strong>pystysuoraa</strong> (soinnut) ja <strong>vaakasuoraa</strong> (melodia) kuuntelua:",
+    pt: "Afinar bem nunca é algo rígido. Quem toca ou canta equilibra o tempo todo a escuta <strong>vertical</strong> (do acorde) e a <strong>horizontal</strong> (da melodia):"
   }),
   sec4Items: [
     text({
@@ -871,7 +917,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>ثالثات التآلف (عمودياً):</strong> أرخِ الثالثة الكبيرة قليلاً (<span dir=\"ltr\">−14 ct</span>) في التآلف الكبير الممتد، وارفع الثالثة الصغيرة بلطف (<span dir=\"ltr\">+16 ct</span>) في الصغير حتى تختفي النبضات.",
       sv: "<strong>Tersen i ackordet (vertikalt):</strong> Sänk stora terser lite (−14 ct) i liggande durackord och höj små terser försiktigt (+16 ct) i mollackord, tills vibrerandet försvinner.",
       el: "<strong>Τρίτες της συγχορδίας (κάθετα):</strong> Σε κρατημένες μείζονες συγχορδίες χαλάρωσε λίγο τη μεγάλη τρίτη (−14 ct) και σε ελάσσονες ανέβασε απαλά τη μικρή (+16 ct), ώσπου να χαθεί το τρέμουλο.",
-      fi: "<strong>Sointujen terssit (pystysuora):</strong> Laske pitkien duurisointujen suurta terssiä hieman (−14 ct) ja nosta mollisointujen pientä terssiä kevyesti (+16 ct), kunnes värinä katoaa."
+      fi: "<strong>Sointujen terssit (pystysuora):</strong> Laske pitkien duurisointujen suurta terssiä hieman (−14 ct) ja nosta mollisointujen pientä terssiä kevyesti (+16 ct), kunnes värinä katoaa.",
+      pt: "<strong>Terças do acorde (vertical):</strong> em acordes sustentados, relaxe um pouco as terças maiores (−14 ct) e eleve de leve as terças menores (+16 ct), até a ondulação sumir."
     }),
     text({
       "de": "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
@@ -889,7 +936,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار.",
       sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. B på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget.",
       el: "<strong>Προσαγωγέας (οριζόντια):</strong> Στη μελωδία ο προσαγωγέας (π.χ. σι προς ντο) γέρνει συχνά ελάχιστα προς τα πάνω, προς τη νότα που τον περιμένει, για πιο εκφραστική έλξη.",
-      fi: "<strong>Johtosävelet (vaakasuora):</strong> Melodiassa johtosävel (esim. H ennen C:tä) nojaa usein hieman ylöspäin kohti kohdesäveltään, mikä lisää ilmeikästä vetoa."
+      fi: "<strong>Johtosävelet (vaakasuora):</strong> Melodiassa johtosävel (esim. H ennen C:tä) nojaa usein hieman ylöspäin kohti kohdesäveltään, mikä lisää ilmeikästä vetoa.",
+      pt: "<strong>Sensíveis (horizontal):</strong> em linhas melódicas, a sensível (por exemplo, Si indo para Dó) costuma ficar um pouquinho mais alta, inclinada para a nota de chegada, para aumentar a atração."
     }),
     text({
       "de": "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
@@ -907,7 +955,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>الأساس والخامسة كمرساة:</strong> يحمل الباص والخامسة القاعدة. وحين يثبتان، تجد الثالثات والسادسات مكانها بسهولة.",
       sv: "<strong>Grundton &amp; kvint som ankare:</strong> Basen och kvinten är golvet i harmoniken. När de sitter stabilt faller terser och sexter nästan av sig själva på plats.",
       el: "<strong>Θεμέλιος και πέμπτη ως άγκυρες:</strong> Το μπάσο και η πέμπτη χτίζουν το αρμονικό πάτωμα. Όταν στέκουν σταθερά σαν βράχος, οι τρίτες και οι έκτες μπαίνουν στη θέση τους σχεδόν μόνες τους.",
-      fi: "<strong>Pohjasävel ja kvintti ankkureina:</strong> Basso ja kvintti rakentavat harmonian lattian. Kun ne ovat kivenlujasti paikallaan, terssit ja sekstit asettuvat lähes itsestään."
+      fi: "<strong>Pohjasävel ja kvintti ankkureina:</strong> Basso ja kvintti rakentavat harmonian lattian. Kun ne ovat kivenlujasti paikallaan, terssit ja sekstit asettuvat lähes itsestään.",
+      pt: "<strong>Fundamental &amp; quinta como âncoras:</strong> o baixo e a quinta formam o chão harmônico. Quando estão firmes, as terças e sextas se encaixam quase sozinhas."
     }),
     text({
       "de": "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
@@ -925,7 +974,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>الشدّة والطبقة:</strong> عند تصاعد الصوت أو في الطبقات العالية تميل الأصوات والآلات للارتفاع — حافظ على الاسترخاء واستمع نحو الباص.",
       sv: "<strong>Styrka &amp; läge:</strong> Vid crescendon och höga toner glider röster och instrument lätt för högt. Håll kroppen avslappnad och lyssna nedåt mot basen.",
       el: "<strong>Ένταση και περιοχή:</strong> Τα crescendo και οι ψηλές νότες σπρώχνουν εύκολα φωνές και όργανα προς τα πάνω. Μείνε χαλαρά και άκου προς τα κάτω, προς το μπάσο.",
-      fi: "<strong>Voimakkuus ja korkeus:</strong> Crescendo ja korkeat sävelet nostavat helposti laulajan tai soittimen ylävireiseksi – pysy rentona ja kuuntele alaspäin bassoa."
+      fi: "<strong>Voimakkuus ja korkeus:</strong> Crescendo ja korkeat sävelet nostavat helposti laulajan tai soittimen ylävireiseksi – pysy rentona ja kuuntele alaspäin bassoa.",
+      pt: "<strong>Volume &amp; registro:</strong> crescendos e notas agudas facilmente puxam vozes e instrumentos para cima. Mantenha o corpo solto e ouça para baixo, na direção do baixo."
     })
   ],
   sec4BtnChordSharp: text({
@@ -944,7 +994,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ تآلف كبير: ثالثة مرتفعة (<span dir=\"ltr\">+18 ct</span> فوق النقية)",
     sv: "▶ Durackord: tersen för hög (+18 ct över ren)",
     el: "▶ Μείζονα συγχορδία: τρίτη πολύ ψηλά (+18 ct πάνω από τη φυσική)",
-    fi: "▶ Duurisointu: terssi liian korkea (+18 ct yli puhtaan)"
+    fi: "▶ Duurisointu: terssi liian korkea (+18 ct yli puhtaan)",
+    pt: "▶ Acorde maior: 3ª alta demais (+18 ct acima da pura)"
   }),
   sec4BtnChordJust: text({
     "de": "▶ Dur-Akkord: rein gestimmt",
@@ -962,7 +1013,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ تآلف كبير: ضبط خالص",
     sv: "▶ Durackord: rent stämt",
     el: "▶ Μείζονα συγχορδία: φυσικό κούρδισμα",
-    fi: "▶ Duurisointu: puhtaaksi viritetty"
+    fi: "▶ Duurisointu: puhtaaksi viritetty",
+    pt: "▶ Acorde maior: afinação pura"
   }),
   sec4BtnMinorJust: text({
     "de": "▶ Moll-Akkord: rein gestimmt",
@@ -980,7 +1032,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "▶ تآلف صغير: ضبط خالص",
     sv: "▶ Mollackord: rent stämt",
     el: "▶ Ελάσσονα συγχορδία: φυσικό κούρδισμα",
-    fi: "▶ Mollisointu: puhtaaksi viritetty"
+    fi: "▶ Mollisointu: puhtaaksi viritetty",
+    pt: "▶ Acorde menor: afinação pura"
   }),
   sec5Tag: text({
     "de": "5. Typische Fallen in der Praxis",
@@ -998,7 +1051,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "5. أخطاء شائعة في العزف والغناء",
     sv: "5. Vanliga fällor i praktiken",
     el: "5. Συνηθισμένες παγίδες στην πράξη",
-    fi: "5. Käytännön tyypilliset sudenkuopat"
+    fi: "5. Käytännön tyypilliset sudenkuopat",
+    pt: "5. Armadilhas típicas na prática"
   }),
   sec5Chip: text({
     "de": "Stimme, Streicher, Bläser",
@@ -1016,7 +1070,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "الصوت، الوتريات، النفخ",
     sv: "Röst, stråk, blås",
     el: "Φωνή, έγχορδα, πνευστά",
-    fi: "Laulu, jouset, puhaltimet"
+    fi: "Laulu, jouset, puhaltimet",
+    pt: "Voz, cordas, sopros"
   }),
   sec5Title: text({
     "de": "Worauf unterschiedliche Instrumente besonders achten",
@@ -1034,7 +1089,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "ما الذي تنتبه إليه الآلات المختلفة خصوصاً؟",
     sv: "Vad olika instrument behöver se upp med",
     el: "Τι προσέχει κάθε όργανο",
-    fi: "Mihin eri soittimissa kannattaa kiinnittää huomiota"
+    fi: "Mihin eri soittimissa kannattaa kiinnittää huomiota",
+    pt: "O que cada instrumento precisa observar"
   }),
   sec5Lead: text({
     "de": "Jedes Instrument hat eigene Intonations-Tücken – wer sie kennt, korrigiert blitzschnell nach Gehör:",
@@ -1052,7 +1108,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "لكل آلة ميولها الخاصة في التنغيم؛ ومعرفتها تتيح تصحيح الطبقة فوراً بالأذن:",
     sv: "Varje instrument har sina egna fällor när det gäller intonation. Känner du till dem kan du justera på gehör på en bråkdel av en sekund:",
     el: "Κάθε όργανο έχει τις δικές του ιδιοτροπίες στην τονική ακρίβεια. Αν τις ξέρεις, διορθώνεις με το αυτί σε κλάσματα του δευτερολέπτου:",
-    fi: "Jokaisella soittimella on intonaatiossa omat oikkunsa – kun tunnet ne, korjaat kuulemasi hetkessä:"
+    fi: "Jokaisella soittimella on intonaatiossa omat oikkunsa – kun tunnet ne, korjaat kuulemasi hetkessä:",
+    pt: "Cada instrumento tem suas manias de afinação. Quem as conhece corrige de ouvido em uma fração de segundo:"
   }),
   sec5Tips: [
     {
@@ -1072,7 +1129,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الغناء والكورال",
         sv: "Sång &amp; kör",
         el: "Τραγούδι και χορωδία",
-        fi: "Laulu ja kuoro"
+        fi: "Laulu ja kuoro",
+        pt: "Canto &amp; coro"
       }),
       desc: text({
         "de": "Absteigende Linien und lange Haltetöne sinken oft ab; große Terzen im Schlussakkord dafür lieber entspannt und nicht hochdrücken.",
@@ -1090,7 +1148,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "تميل الجمل الهابطة والنغمات الطويلة للهبوط؛ وفي المقابل يُفضّل إبقاء الثالثة الكبيرة في التآلف الختامي مسترخية دون دفعها للأعلى.",
         sv: "Fallande fraser och långa toner sjunker lätt för lågt. Håll omvänt durtersen avslappnad i slutackord i stället för att pressa upp den.",
         el: "Οι φράσεις που κατεβαίνουν και οι μακριές νότες τείνουν να πέφτουν. Αντίθετα, στις μεγάλες τρίτες του τέλους μείνε χαλαρά αντί να τις σπρώχνεις προς τα πάνω.",
-        fi: "Laskevat fraasit ja pitkät sävelet vajoavat helposti alavireisiksi; päätöksen suuri terssi kannattaa taas pitää rentona eikä puristaa sitä ylävireiseksi."
+        fi: "Laskevat fraasit ja pitkät sävelet vajoavat helposti alavireisiksi; päätöksen suuri terssi kannattaa taas pitää rentona eikä puristaa sitä ylävireiseksi.",
+        pt: "Frases descendentes e notas longas sustentadas tendem a cair. Já nas terças maiores finais, mantenha a nota relaxada em vez de empurrá-la para cima."
       })
     },
     {
@@ -1110,7 +1169,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الوتريات (الكمان، التشيلو …)",
         sv: "Stråkar (violin, cello …)",
         el: "Έγχορδα (βιολί, τσέλο\u00a0…)",
-        fi: "Jouset (viulu, sello …)"
+        fi: "Jouset (viulu, sello …)",
+        pt: "Cordas (violino, violoncelo …)"
       }),
       desc: text({
         "de": "Leere Saiten als reine Quinten-Referenz nutzen und beim Lagenwechsel den Zielton erst innerlich hören, dann greifen.",
@@ -1128,7 +1188,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "استعن بالأوتار المطلقة كمرجع لخامسات خالصة، واسمع النغمة المستهدفة داخلياً قبل الانتقال بين المواضع.",
         sv: "Använd lösa strängar som rena kvintreferenser och hör måltonen inom dig före varje lägesbyte.",
         el: "Χρησιμοποίησε τις ανοιχτές χορδές ως αναφορά για καθαρές πέμπτες και άκου μέσα σου τη νότα-στόχο πριν αλλάξεις θέση.",
-        fi: "Käytä vapaita kieliä puhtaiden kvinttien vertailukohtana ja kuule kohdesävel mielessäsi ennen asemanvaihtoa."
+        fi: "Käytä vapaita kieliä puhtaiden kvinttien vertailukohtana ja kuule kohdesävel mielessäsi ennen asemanvaihtoa.",
+        pt: "Use as cordas soltas como referência de quintas puras e ouça por dentro a nota de chegada antes de mudar de posição."
       })
     },
     {
@@ -1148,7 +1209,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "آلات النفخ (الخشبية والنحاسية)",
         sv: "Blåsare (trä &amp; bleck)",
         el: "Πνευστά (ξύλινα και χάλκινα)",
-        fi: "Puhaltimet (puu- ja vaskipuhaltimet)"
+        fi: "Puhaltimet (puu- ja vaskipuhaltimet)",
+        pt: "Sopros (madeiras &amp; metais)"
       }),
       desc: text({
         "de": "Ansatz, Luftführung und Raumtemperatur verschieben einzelne Töne – regelmäßiges Üben mit Bordun schult den automatischen Ausgleich.",
@@ -1166,7 +1228,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "وضعية الفم وتدفق الهواء ودرجة الحرارة تغيّر بعض النغمات — التمرين مع البردون يبني تصحيحاً تلقائياً.",
         sv: "Embouchure, luftflöde och rumstemperatur förskjuter vissa toner. Skalor över en bordun bygger upp en automatisk korrigering.",
         el: "Το στόμα, η ροή του αέρα και η θερμοκρασία του χώρου μετακινούν συγκεκριμένες νότες. Με κλίμακες πάνω από ισοκράτη η διόρθωση γίνεται αντανακλαστική.",
-        fi: "Ansatsi, ilmavirta ja huoneen lämpötila siirtävät yksittäisiä säveliä – kun harjoittelet asteikkoja bordunan päällä, korjaaminen muuttuu refleksiksi."
+        fi: "Ansatsi, ilmavirta ja huoneen lämpötila siirtävät yksittäisiä säveliä – kun harjoittelet asteikkoja bordunan päällä, korjaaminen muuttuu refleksiksi.",
+        pt: "Embocadura, coluna de ar e temperatura da sala deslocam certas notas. Praticar escalas sobre um bordão cria um reflexo automático de correção."
       })
     },
     {
@@ -1186,7 +1249,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الغيتار والدستانات",
         sv: "Gitarr &amp; band",
         el: "Κιθάρα και τάστα",
-        fi: "Kitara ja nauhat"
+        fi: "Kitara ja nauhat",
+        pt: "Violão, guitarra &amp; trastes"
       }),
       desc: text({
         "de": "Zu fester Griffdruck oder seitliches Ziehen macht Töne zu hoch; Saiten direkt hinter dem Bundstäbchen mit leichtem Druck greifen.",
@@ -1204,7 +1268,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         "ar": "الضغط الزائد أو شدّ الوتر جانبياً يرفع النغمة؛ اضغط خلف الدستان مباشرةً بضغط خفيف.",
         sv: "Trycker du för hårt eller drar strängen åt sidan blir tonen för hög. Tryck lätt precis bakom bandet.",
         el: "Αν πατάς πολύ δυνατά ή τραβάς τη χορδή στο πλάι, η νότα ανεβαίνει. Πάτα ακριβώς πίσω από το μεταλλικό έλασμα, με όσο λιγότερη πίεση γίνεται.",
-        fi: "Liian kova painaminen tai kielen vetäminen sivulle nostaa säveltä; paina kieltä aivan nauhan takaa mahdollisimman kevyesti."
+        fi: "Liian kova painaminen tai kielen vetäminen sivulle nostaa säveltä; paina kieltä aivan nauhan takaa mahdollisimman kevyesti.",
+        pt: "Apertar demais ou puxar a corda para o lado deixa a nota alta. Pressione logo atrás do traste, com o mínimo de força."
       })
     }
   ],
@@ -1224,7 +1289,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "6. بوصلة التمرين لأذن دقيقة",
     sv: "6. Övningskompass för fina öron",
     el: "6. Πυξίδα εξάσκησης για λεπτό αυτί",
-    fi: "6. Harjoittelun kompassi tarkoille korville"
+    fi: "6. Harjoittelun kompassi tarkoille korville",
+    pt: "6. Bússola de prática para ouvidos finos"
   }),
   sec6Chip: text({
     "de": "Praxis-Strategie",
@@ -1242,7 +1308,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "استراتيجية عملية",
     sv: "Övningsstrategi",
     el: "Στρατηγική στην πράξη",
-    fi: "Harjoittelustrategia"
+    fi: "Harjoittelustrategia",
+    pt: "Estratégia de treino"
   }),
   sec6Title: text({
     "de": "In 4 Schritten zu sicherer Intonation",
@@ -1260,7 +1327,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "4 خطوات نحو تنغيم واثق",
     sv: "Säker intonation i 4 steg",
     el: "4 βήματα για σίγουρη τονική ακρίβεια",
-    fi: "4 askelta varmaan intonaatioon"
+    fi: "4 askelta varmaan intonaatioon",
+    pt: "4 passos para afinar com segurança"
   }),
   sec6Lead: text({
     "de": "Intonation ist kein angeborenes Talent, sondern gezielte Gewöhnung – schon wenige Minuten täglich über einem ruhigen Bezugston verändern das Hören spürbar:",
@@ -1278,7 +1346,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "دقّة التنغيم ليست موهبة فطرية، بل عادة سمعية — بضع دقائق يومياً فوق نغمة مرجعية ثابتة تصقل الأذن بوضوح:",
     sv: "Fin intonation är ingen medfödd gåva utan tränad vana. Några minuter om dagen mot en stabil referens skärper hörseln märkbart:",
     el: "Η λεπτή τονική ακρίβεια δεν είναι έμφυτο χάρισμα, είναι εξασκημένη οικειότητα. Λίγα λεπτά την ημέρα πάνω από μια σταθερή αναφορά αρκούν για να ακονίσουν αισθητά την ακοή σου:",
-    fi: "Tarkka intonaatio ei ole synnynnäinen lahja, vaan harjoiteltu tottumus. Jo muutama minuutti päivässä vakaata vertailusäveltä vasten terävöittää kuuloasi selvästi:"
+    fi: "Tarkka intonaatio ei ole synnynnäinen lahja, vaan harjoiteltu tottumus. Jo muutama minuutti päivässä vakaata vertailusäveltä vasten terävöittää kuuloasi selvästi:",
+    pt: "Ouvir afinação fina não é um dom de nascença: é familiaridade treinada. Poucos minutos por dia com uma referência estável já afiam bastante o ouvido:"
   }),
   sec6Steps: [
     text({
@@ -1297,7 +1366,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>1. دع الأساس يستقرّ أولاً:</strong> استمع للبردون أو التآلف لحظة قبل الحكم — ابحث عن «الاستقرار» الهادئ لا عن نغمة معزولة.",
       sv: "<strong>1. Låt grunden landa först:</strong> Lyssna in dig på bordunen eller ackordet en stund innan du bedömer. Leta efter lugnet när tonen är på plats, inte efter en enskild tonhöjd.",
       el: "<strong>1. Άφησε πρώτα τη βάση να κατακαθίσει:</strong> Άκου για λίγο τον ισοκράτη ή τη συγχορδία πριν κρίνεις. Ψάξε το ήρεμο «κλείδωμα» και όχι μια απομονωμένη νότα.",
-      fi: "<strong>1. Anna perustan asettua ensin:</strong> Kuuntele bordunaa tai sointua hetki ennen kuin arvioit – etsi rauhallista ”lukittumista”, älä irrallista sävelkorkeutta."
+      fi: "<strong>1. Anna perustan asettua ensin:</strong> Kuuntele bordunaa tai sointua hetki ennen kuin arvioit – etsi rauhallista ”lukittumista”, älä irrallista sävelkorkeutta.",
+      pt: "<strong>1. Deixe a base assentar primeiro:</strong> absorva o bordão ou o acorde por um momento antes de julgar. Procure a calma do “encaixe”, não uma altura isolada."
     }),
     text({
       "de": "<strong>2. Leise mitsummen:</strong> Bei Unsicherheit zuerst den Bezugston und dann den Zielton kurz mitsummen – oft spürt der Körper sofort, ob der Ton nach oben oder unten will.",
@@ -1315,7 +1385,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>2. دندِن بخفوت:</strong> عند الشك، دندِن المرجع أولاً ثم النغمة المستهدفة — غالباً ما يشعر الجسد فوراً هل تميل للصعود أم للهبوط.",
       sv: "<strong>2. Nynna tyst med:</strong> När du är osäker, nynna referensen och sedan måltonen. Rösten känner ofta direkt om den vill uppåt eller nedåt.",
       el: "<strong>2. Μουρμούρισε σιγά μαζί:</strong> Αν έχεις αμφιβολία, μουρμούρισε την αναφορά και μετά τη νότα-στόχο. Η φωνή σου νιώθει συχνά αμέσως αν θέλει να πάει πάνω ή κάτω.",
-      fi: "<strong>2. Hyräile hiljaa mukana:</strong> Jos olet epävarma, hyräile ensin vertailusävel ja sitten kohdesävel – äänesi tuntee usein heti, haluaako se ylös vai alas."
+      fi: "<strong>2. Hyräile hiljaa mukana:</strong> Jos olet epävarma, hyräile ensin vertailusävel ja sitten kohdesävel – äänesi tuntee usein heti, haluaako se ylös vai alas.",
+      pt: "<strong>2. Murmure baixinho junto:</strong> na dúvida, murmure a referência e depois a nota-alvo. Muitas vezes a voz sente na hora se quer subir ou descer."
     }),
     text({
       "de": "<strong>3. Kopfhörer &amp; mittlere Lautstärke:</strong> Gerade bei ±5–15 Cent sind feine Schwebungen über Kopfhörer deutlich klarer als über kleine Handylautsprecher.",
@@ -1333,7 +1404,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>3. سمّاعات الرأس ومستوى صوت معتدل:</strong> خصوصاً بين <span dir=\"ltr\">±5–15 cents</span> تكون النبضات الدقيقة أوضح بكثير عبر السمّاعات مقارنةً بمكبّر الهاتف.",
       sv: "<strong>3. Hörlurar på måttlig volym:</strong> Särskilt vid ±5–15 cent hörs fina svävningar mycket tydligare i hörlurar än i mobilens små högtalare.",
       el: "<strong>3. Χρησιμοποίησε ακουστικά σε μέτρια ένταση:</strong> Ειδικά στα ±5–15 σεντς τα λεπτά διακροτήματα ακούγονται πολύ πιο καθαρά στα ακουστικά παρά στα μικρά ηχεία του κινητού.",
-      fi: "<strong>3. Käytä kuulokkeita kohtuullisella voimakkuudella:</strong> Etenkin ±5–15 sentin erossa hieno huojunta kuuluu kuulokkeilla paljon selvemmin kuin puhelimen pienestä kaiuttimesta."
+      fi: "<strong>3. Käytä kuulokkeita kohtuullisella voimakkuudella:</strong> Etenkin ±5–15 sentin erossa hieno huojunta kuuluu kuulokkeilla paljon selvemmin kuin puhelimen pienestä kaiuttimesta.",
+      pt: "<strong>3. Use fones em volume moderado:</strong> sobretudo com ±5–15 cents, os batimentos sutis são muito mais claros nos fones do que no alto-falante minúsculo do celular."
     }),
     text({
       "de": "<strong>4. Bordun + Trainer kombinieren:</strong> Spiele oder singe langsame Tonleitern zum Werkzeug <em>Bordun &amp; Stimmton</em> und verfeinere dein Urteil im <em>Intonations-Trainer</em> von Stufe 1 bis 5.",
@@ -1351,7 +1423,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       "ar": "<strong>4. اجمع بين البردون والمدرّب:</strong> اعزف أو غنّ سلالم بطيئة مع أداة <em>البردون ونغمة الضبط</em>، ثم صقل حكمك من المستوى 1 إلى 5 في <em>مدرّب التنغيم</em>.",
       sv: "<strong>4. Kombinera bordun och träning:</strong> Spela eller sjung långsamma skalor med verktyget <em>Bordun & referenston</em> och skärp sedan omdömet från nivå 1 till 5 i <em>Intonationsträning</em>.",
       el: "<strong>4. Συνδύασε ισοκράτη και άσκηση:</strong> Παίξε ή τραγούδησε αργές κλίμακες πάνω από το εργαλείο <em>Ισοκράτης και τόνος αναφοράς</em> και μετά ακόνισε την κρίση σου από το επίπεδο 1 ως το 5 στην <em>Τονική ακρίβεια</em>.",
-      fi: "<strong>4. Yhdistä borduna ja harjoitus:</strong> Soita tai laula hitaita asteikkoja työkalun <em>Borduna ja vertailusävel</em> päälle ja terävöitä sitten arviointikykyäsi <em>intonaatioharjoituksessa</em> tasolta 1 tasolle 5."
+      fi: "<strong>4. Yhdistä borduna ja harjoitus:</strong> Soita tai laula hitaita asteikkoja työkalun <em>Borduna ja vertailusävel</em> päälle ja terävöitä sitten arviointikykyäsi <em>intonaatioharjoituksessa</em> tasolta 1 tasolle 5.",
+      pt: "<strong>4. Combine o bordão com o treino:</strong> toque ou cante escalas lentas sobre a ferramenta <em>Bordão e nota de referência</em>; depois afie seu julgamento do nível 1 ao 5 no <em>Treino de afinação</em>."
     })
   ],
   sec6JumpIntervals: text({
@@ -1370,7 +1443,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "إلى المسافات الموسيقية ←",
     sv: "Till intervallen →",
     el: "Στα διαστήματα →",
-    fi: "Intervalleihin →"
+    fi: "Intervalleihin →",
+    pt: "Para Intervalos →"
   }),
   sec6JumpVocals: text({
     "de": "Zu Gesang &amp; Stimme →",
@@ -1388,7 +1462,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "إلى الصوت والغناء ←",
     sv: "Till sång &amp; röst →",
     el: "Στη φωνή και το τραγούδι →",
-    fi: "Lauluun ja ääneen →"
+    fi: "Lauluun ja ääneen →",
+    pt: "Para Canto &amp; voz →"
   }),
   sec6JumpPhysics: text({
     "de": "Zu Physik &amp; Klang →",
@@ -1406,7 +1481,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "إلى الفيزياء والصوت ←",
     sv: "Till fysik &amp; klang →",
     el: "Στη φυσική και τον ήχο →",
-    fi: "Fysiikkaan ja ääneen →"
+    fi: "Fysiikkaan ja ääneen →",
+    pt: "Para Física &amp; som →"
   }),
   sec6JumpTemperament: text({
     "de": "Artikel: Stimmung &amp; Komma →",
@@ -1424,6 +1500,7 @@ registerData("INTONATION_REFERENCE_COPY", {
     "ar": "مقال: التعديل والكوما ←",
     sv: "Artikel: Stämning &amp; komma →",
     el: "Άρθρο: Κούρδισμα και κόμμα →",
-    fi: "Artikkeli: Viritys ja komma →"
+    fi: "Artikkeli: Viritys ja komma →",
+    pt: "Artigo: Temperamento &amp; coma →"
   })
 });

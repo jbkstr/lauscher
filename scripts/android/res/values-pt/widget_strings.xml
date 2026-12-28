@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Continuar praticando</string>
+    <string name="lauscher_widget_continue_desc">Direto para o último exercício ou o próximo passo.</string>
+    <string name="lauscher_widget_continue_kicker_default">Continue aqui</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Continuar</string>
+
+    <string name="lauscher_widget_daily_round_label">Rodada do dia</string>
+    <string name="lauscher_widget_daily_round_desc">Comece a rodada guiada: aquecimento, ajuste fino e algo novo.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Aquecimento, ajuste fino e algo novo</string>
+
+    <string name="lauscher_widget_path_label">Trilha de aprendizagem</string>
+    <string name="lauscher_widget_path_desc">Veja seu progresso e abra a trilha em andamento.</string>
+    <string name="lauscher_widget_path_title_default">Escolher uma trilha</string>
+    <string name="lauscher_widget_path_sub_default">Caminhos guiados até o objetivo, passo a passo.</string>
+
+    <string name="lauscher_widget_home_label">Início</string>
+    <string name="lauscher_widget_home_desc">Continue praticando, veja sua trilha, faça a rodada do dia ou treine o que está difícil agora.</string>
+    <string name="lauscher_widget_tricky_context_default">Difícil no momento</string>
+    <string name="lauscher_widget_tricky_action_default">Comparar</string>
+
+    <string name="lauscher_widget_overview_label">Resumo da prática</string>
+    <string name="lauscher_widget_overview_desc">Sua meta semanal e seus últimos dias de prática em um relance.</string>
+    <string name="lauscher_widget_overview_title_default">Resumo da sua prática</string>
+    <string name="lauscher_widget_overview_sub_default">Toque para abrir o resumo no Lauscher.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Aparência</string>
+    <string name="lauscher_widget_look_hint">Claro, escuro ou igual ao do aparelho.</string>
+    <string name="lauscher_widget_look_system">Sistema</string>
+    <string name="lauscher_widget_look_light">Claro</string>
+    <string name="lauscher_widget_look_dark">Escuro</string>
+    <string name="lauscher_widget_look_opacity">Opacidade</string>
+    <string name="lauscher_widget_look_save">Salvar</string>
+    <string name="lauscher_widget_look_cancel">Cancelar</string>
+</resources>

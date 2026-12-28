@@ -21,7 +21,8 @@ registerArticle({
     "ar": "الأنواع الموسيقية",
     sv: "Musikaliska genrer",
     el: "Μουσικά είδη",
-    fi: "Musiikin lajit"
+    fi: "Musiikin lajit",
+    pt: "Gêneros musicais"
   }),
   subtitle: text({
     "de": "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "من السوناتا إلى القدّاس الجنائزي. من يعزف ولأيّ مناسبة؟",
     sv: "Från sonat till rekviem. Vem spelar musiken, och vid vilket tillfälle?",
     el: "Από τη σονάτα ως το ρέκβιεμ. Ποιοι παίζουν τη μουσική και για ποια περίσταση;",
-    fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?"
+    fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?",
+    pt: "Da sonata ao réquiem. Quem faz a música e em que ocasião?"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الاستماع والتعلّم",
     sv: "Lyssna och lära",
     el: "Ακρόαση και μάθηση",
-    fi: "Kuuntelu ja oppiminen"
+    fi: "Kuuntelu ja oppiminen",
+    pt: "Ouvir e aprender"
   }),
   render: variants({
     de: () => renderMusicalGenresArticle({
@@ -507,6 +510,34 @@ registerArticle({
       tipTitle: "Kuuntele uudelleen",
       tip: "Vertaa sinfoniaa ja soolokonserttoa. Kuka vastaa samaan alkuun? Kuuntele kokonaisessa teoksessa, nouseeko tämä soitin toistuvasti johtoon. Pelkkä lyhyt soolo ei riitä konserton tunnistamiseen.",
       more: "Orkesterit ja yhtyeet"
+    }),
+    pt: () => renderMusicalGenresArticle({
+      heading: "O que os instrumentos revelam?",
+      lead: "Um violino e um piano tocam juntos. Isso faz da obra uma sonata? A formação dá a primeira pista. A ocasião, o texto e a construção também ajudam a identificar o gênero, ou seja, o tipo de obra.",
+      exampleTitle: "Uma obra, três perguntas",
+      example: "O que é a Quinta de Beethoven? Uma sinfonia: esse é o gênero. Como é construído o primeiro movimento? Em forma sonata. A que período pertence? Ao Classicismo vienense.",
+      demos: "Os botões tocam exemplos curtos escritos para este artigo. As recomendações são obras completas para você explorar à parte.",
+      listen: "Para ouvir",
+      instruments: "Quem fica com a melodia?",
+      sonata: ["Sonata", "Uma sonata costuma ter vários movimentos. Pode ser escrita para um instrumento sozinho ou para dois. Aqui o piano responde ao violino. Eles terminam juntos.", "Violino e piano"],
+      quartet: ["Quarteto de cordas", "O nome vale para o grupo e para uma obra escrita para ele. Dois violinos, uma viola e um violoncelo tocam cada um a sua parte. Conte as entradas, do instrumento mais grave ao mais agudo.", "Quatro entradas"],
+      symphony: ["Sinfonia", "Uma sinfonia é uma obra para orquestra, geralmente em vários movimentos. Instrumentos isolados podem se destacar por um momento. Ouça como os metais assumem a melodia das cordas.", "Orquestra"],
+      concerto: ["Concerto para solista", "Um instrumento solista dialoga com a orquestra. O começo é igual ao do exemplo da sinfonia. Desta vez, um piano responde com uma passagem rápida, e depois a orquestra inteira volta. Tutti significa todos juntos.", "Solo e tutti"],
+      movement: "Como a música se move?",
+      march: ["Marcha", "Um passo constante move a marcha, muitas vezes em 2/4 ou 4/4. Conte um, dois durante o exemplo. A nota grave do baixo cai no um.", "Compasso binário"],
+      waltz: ["Valsa", "A valsa é uma dança em compasso ternário. Aqui a melodia usa as mesmas alturas da marcha. Quantos acordes leves vêm agora depois de cada nota do baixo?", "Compasso ternário"],
+      suite: ["Suíte", "Uma suíte reúne várias peças independentes. A suíte barroca costuma incluir danças como allemande, courante, sarabanda e giga. Uma suíte também pode usar música de um balé."],
+      voices: "Que história a voz conta?",
+      lied: ["Canção de câmara", "A canção de câmara, ou Lied em alemão, costuma pôr em música um poema para voz e piano. O piano pode pintar a cena ou comentar o texto. Aqui ele ecoa a linha vocal, cantada sem palavras.", "Voz e piano"],
+      opera: ["Ópera", "Cantores interpretam personagens de um drama no palco. O recitativo costuma seguir o ritmo da fala. Na ária, um personagem pode se demorar em um sentimento."],
+      oratorio: ["Oratório", "Solistas, coro e orquestra muitas vezes contam uma história bíblica, em geral sem encenação. Oratórios também têm árias e recitativos. Uma única ária raramente revela se você está ouvindo uma ópera ou um oratório."],
+      texts: "Que palavras são cantadas?",
+      cantata: ["Cantata", "Uma cantata costuma reunir várias partes para vozes e instrumentos. Pode ser sacra ou profana. Bach escreveu muitas cantatas de igreja para domingos e dias festivos específicos."],
+      mass: ["Missa", "Uma missa põe em música textos litúrgicos como Kyrie, Gloria, Credo, Sanctus e Agnus Dei. Ouça como quatro vozes do coro passam de acorde em acorde no mesmo ritmo.", "Quatro vozes do coro"],
+      requiem: ["Réquiem", "O réquiem era originalmente uma missa pelos mortos. O nome vem das palavras iniciais “Requiem aeternam”, que significam descanso eterno. Mais tarde, também se escreveram obras em memória com textos de escolha livre."],
+      tipTitle: "Ouça de novo",
+      tip: "Compare a sinfonia com o concerto para solista. Quem responde ao mesmo começo? Em uma obra completa, observe se esse instrumento assume o papel principal várias vezes. Um solo breve sozinho não basta para identificar um concerto.",
+      more: "Orquestras e conjuntos"
     })
   })
 });

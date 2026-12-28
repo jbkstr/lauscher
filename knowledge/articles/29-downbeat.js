@@ -21,7 +21,8 @@ registerArticle({
     "ar": "أين النبضة الأولى؟",
     "sv": "Var är ettan?",
     "el": "Πού είναι το ένα;",
-    fi: "Missä ykkönen on?"
+    fi: "Missä ykkönen on?",
+    pt: "Onde está o “1”?"
   }),
   subtitle: text({
     "de": "Steig mitten im Groove ein und finde den Taktanfang.",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "انضمّ إلى الإيقاع من منتصفه واعثر على بداية المازورة.",
     "sv": "Hoppa in mitt i groovet och hitta början på takten.",
     "el": "Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου.",
-    fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen."
+    fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen.",
+    pt: "Entre no meio de um groove e encontre o primeiro tempo do compasso."
   }),
   tag: text({
     "de": "Puls & Takt",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "النبض والمازورة",
     "sv": "Puls och takt",
     "el": "Παλμός και μέτρο",
-    fi: "Perussyke ja tahti"
+    fi: "Perussyke ja tahti",
+    pt: "Pulso e compasso"
   }),
   render: articleBody(html({
     de: `
@@ -794,6 +797,52 @@ registerArticle({
 
         <h3>Kokeile seuraavassa kappaleessa</h3>
         <p>Naputa ensin laskematta. Etsi kohta, jossa bassokuvio alkaa alusta tai sointu vaihtuu. Kokeile laskea siitä yhdestä alkaen ja jatka muutama tahti. Sopiiko se vielä seuraavallakin kierroksella? Jos kuulet vain tasaisen sykkeen, monta laskutapaa voi sopia. Odota silloin toisen äänen mukaantuloa.</p>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>O pé já está batendo. Quando você diz “um”?</h2>
+        <p class="article-lead">Você liga o rádio. A banda já está tocando, e em poucos segundos você bate o pé junto. Agora tente dizer “um” no momento certo. O que mostra quando um novo compasso começa?</p>
+        <div class="article-highlight-box">
+          <h3>Entrar no meio do compasso</h3>
+          <p>Bata o pé com os toques claros e constantes do chimbal. Mantenha o pé batendo e bata a mão só onde você acha que cai o tempo 1. A mão deve bater uma vez a cada quatro batidas do pé.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Tocar</span></button>
+          <p>O trecho começa no tempo um, dois, três ou quatro? Ouça de novo, se quiser, antes de conferir a resposta.</p>
+        </div>
+
+        <h3>O que cada instrumento revela</h3>
+        <p>O <strong>chimbal</strong> dá o pulso aqui. Os toques têm a mesma distância entre si. Em <strong>4/4</strong>, você agrupa esses tempos de quatro em quatro. O primeiro tempo de cada grupo é o tempo forte do compasso, o “um”.</p>
+        <p>A <strong>caixa</strong> soa como uma palma seca. Neste groove, ela cai nos tempos dois e quatro. Diga “dois” e “quatro” alternadamente a cada palma. Se você trocar os dois, eles também combinam com a caixa.</p>
+        <p>Agora preste atenção no <strong>bumbo</strong> grave. Ele alterna entre um golpe só e dois golpes bem próximos. Qual deles coincide com o piano?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Conferir o groove A e contar junto</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Você entra no <strong>tempo dois</strong>. Conte “dois – três e – quatro – <strong>um</strong>”. O segundo golpe grave cai no “e”. Mantenha o pé constante. Só na quarta batida do pé você ouve o piano junto com o golpe único do bumbo.</p>
+            <p>Um clique claro de madeira marca agora cada tempo 1. Os números mostram onde você está no compasso.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Contar o groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Tocar</span></button>
+          </div>
+        </details>
+
+        <h3>O tempo 1 precisa ser o mais forte?</h3>
+        <p>Não. O tempo 1 é uma posição no compasso. A banda pode tocar baixinho ali ou até deixar uma pausa. Conte “um, dois, três, quatro” em voz alta. Na próxima vez, só pense o “um” e volte no “dois”. O pé guarda o lugar do tempo que falta.</p>
+
+        <div class="article-highlight-box">
+          <h3>Agora sem bumbo no tempo 1</h3>
+          <p>O segundo trecho começa em outro lugar. O bumbo toca agora só o golpe duplo. Bata a mão de novo no tempo 1. Em qual tempo o trecho começa?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Tocar</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Conferir o groove B e contar junto</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>O golpe duplo revela o <strong>tempo três</strong>. Conte “três e – quatro – <strong>um</strong>”. O piano entra na terceira batida do pé. É ali que começa o novo compasso, embora o bumbo fique em silêncio.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Contar o groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Tocar</span></button>
+          </div>
+        </details>
+
+        <h3>Experimente com a sua próxima música</h3>
+        <p>Primeiro bata junto sem contar. Procure um padrão de baixo que recomeça ou uma troca de acorde. Tente contar a partir do um ali e continue por alguns compassos. Ainda combina na próxima volta? Se você só ouve um pulso constante, várias contagens podem servir. Espere outra voz entrar.</p>
       </div>
     `
   }))

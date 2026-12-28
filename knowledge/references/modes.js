@@ -1399,5 +1399,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  pt: function renderModesReferenceHTML_PT(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_PT
+    : MODES_ENCYCLOPEDIA_PT.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Princípio central</span>
+        <span class="k-ratio-chip">Mesmas notas ou mesma tônica</span>
+      </div>
+      <h4>O que são exatamente os modos?</h4>
+      <p>
+        Um <strong>modo</strong> surge quando você usa exatamente a mesma coleção de notas, mas elege outra nota como <strong>centro de repouso (tônica)</strong>. Fique só nas teclas brancas do piano (notas de Dó maior), e cada nota inicial cria um padrão próprio de tons e semitons: comece no <code>Ré</code> para o <em>dórico</em>, no <code>Mi</code> para o <em>frígio</em>, no <code>Fá</code> para o <em>lídio</em>, no <code>Sol</code> para o <em>mixolídio</em>, no <code>Lá</code> para o <em>eólio</em> ou no <code>Si</code> para o <em>lócrio</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Mesmas teclas (modos relativos)</h5>
+          <p>Prático para a geografia do teclado: “Ré dórico usa exatamente as mesmas teclas que Dó maior.” Para o ouvido, porém, é difícil no começo, porque o Dó continua querendo soar como casa.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Mesma tônica (modos paralelos)!</h5>
+          <p><strong>A chave do treino auditivo:</strong> toque os 7 modos começando no <code>Dó</code>! Agora, uma única nota característica revela logo o clima (por exemplo, <code>Dó → Fá♯</code> = lídio, <code>Dó → Si♭</code> = mixolídio).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">O espectro de brilho dos modos</span>
+        <span class="k-ratio-chip">Claro → escuro</span>
+      </div>
+      <h4>Em ordem de brilho (como no círculo das quintas)</h4>
+      <p>
+        Ordene os 7 modos gregos do mais claro ao mais escuro, em vez de grau 1–7, e cada passo baixa literalmente <strong>uma única nota em um semitom</strong>, como no círculo das quintas:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lídio (♯4)</span>
+        <span class="mode-spec-chip">2. Jônio</span>
+        <span class="mode-spec-chip">3. Mixolídio (♭7)</span>
+        <span class="mode-spec-chip">4. Dórico (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Eólio (+♭6)</span>
+        <span class="mode-spec-chip">6. Frígio (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lócrio (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrar modos">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Todos (${MODES_ENCYCLOPEDIA_PT.length})</button>
+      <button class="k-filter-pill ${familyFilter === "maior" ? "active" : ""}" aria-pressed="${familyFilter === "maior"}" data-mfilter="major">Família maior (3)</button>
+      <button class="k-filter-pill ${familyFilter === "menor" ? "active" : ""}" aria-pressed="${familyFilter === "menor"}" data-mfilter="minor">Família menor (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Variantes do menor (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "maior" ? "tag-peach" : m.family === "menor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (exemplo em ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Nota característica:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Fórmula de tons e semitons:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Escala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Loop de acordes: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Composição &amp; harmonia modal</span>
+        <span class="k-ratio-chip">Segurar o centro modal</span>
+      </div>
+      <h4>Como compor no modo sem escorregar de volta para o maior</h4>
+      <ul class="k-physics-list">
+        <li><strong>Contorne o trítono da tonalidade de origem:</strong> dentro das notas de Dó maior, <code>Fá</code> e <code>Si</code> formam o trítono do G7, que puxa o ouvido direto para o Dó. Compondo em Ré dórico ou Sol mixolídio? Não insista em G7 → C, e o seu modo continua no centro do palco.</li>
+        <li><strong>Aposte em loops modais de dois acordes:</strong> em vez de longas sequências de quatro acordes, grooves modais balançam de leve entre o acorde da tônica e o vizinho que mostra a <strong>nota característica</strong> (por exemplo, <code>Cm – F</code> em Dó dórico destaca o <code>Lá</code> luminoso).</li>
+        <li><strong>Ancore com um bordão:</strong> tônica + 5ª vazia sustentadas no baixo fixam na hora a casa modal, e cada cor melódica brilha com clareza por cima.</li>
+      </ul>
+    </article>
+  `;
 }
 });

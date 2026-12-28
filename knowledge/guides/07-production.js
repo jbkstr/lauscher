@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "كيف يعمل • الإنتاج والمكساج",
     sv: "Guide • Produktion & mixning",
     el: "Οδηγός • Παραγωγή και μίξη",
-    fi: "Näin se toimii: Tuotanto ja miksaus"
+    fi: "Näin se toimii: Tuotanto ja miksaus",
+    pt: "Como funciona • Produção e mixagem"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "كيف يعمل تدريب الإنتاج والمكساج",
     sv: "Så fungerar produktions- & mixträningen",
     el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη",
-    fi: "Näin tuotanto- ja miksausharjoitus toimii"
+    fi: "Näin tuotanto- ja miksausharjoitus toimii",
+    pt: "Como funciona o treino de produção e mixagem"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "ar": "درّب أذن الاستوديو لديك من الأساسيات وصولًا إلى مزيج الفرقة: موجات جيبية نقية ومعادل EQ في الضوضاء الوردية، إلى جانب توزيع البانوراما والمجال الستيريو، وتعزيز/خفض الـ EQ، وتوازن الصوت، وعمق الصدى، والضغط على إيقاعات حقيقية متعددة المسارات.",
     sv: "Träna ditt studioöra från grunderna rakt in i bandmixen: rena sinustoner och rosa brus-EQ samt stereobild, EQ-boost/cut, volymbalans, reverbdjup och kompression på riktiga flerspårsgrooves.",
     el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove.",
-    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio."
+    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio.",
+    pt: "Treine o ouvido de estúdio, dos fundamentos até a mix da banda: tons senoidais isolados e EQ em ruído rosa, além de panorama, reforço e corte de EQ, equilíbrio de volumes, profundidade do reverb e compressão em grooves multipista reais."
   }),
   sections: html({
     de: `
@@ -328,6 +331,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Kuulokkeet, kuulon suojelu ja koe</h4>
         <p>Käytä <strong>kuulokkeita</strong> (tai tasapainoisia stereokaiuttimia) harjoituksessa <strong>Äänikuva ja panorointi</strong>; bändimiksiharjoitukset on säädetty niin, että erot kuulee myös puhelimen kaiuttimesta ja tavallisista kuulokkeista. Korviasi suojaavat sisäänrakennettu −14 dBFS:n rajoitin, kuulokäyrän mukainen kompensointi noin 2–4 kilohertsin kohdalla ja pehmeät häivytykset. Virheen jälkeen auttavat <strong>Miksi? (ja ratkaisu)</strong>, suora vertailu <strong>neutraaliin</strong> ja äänikuvassa halutessasi haetun soittimen kevyt <strong>korostus</strong>. Kun olosi on varma, testaa itsesi <strong>kategoriakokeessa</strong> – mukana ovat myös studiomiksauksen kokeet <strong>tasolla 5 (EQ ja tasapaino)</strong> ja <strong>tasolla 6 (tila ja dynamiikka)</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios</h3>
+      <ul class="article-steps-list">
+        <li><strong>Reconhecer frequências (tom senoidal):</strong> ouça um tom senoidal com volume equilibrado, do subgrave (<code>63 Hz</code>) ao ar (<code>12 kHz</code>), em <strong>5 faixas principais</strong>, <strong>8 faixas de oitava</strong> ou <strong>12 faixas</strong>. Toque em <strong>“Ref.: 1 kHz”</strong> quando quiser recalibrar o ouvido.</li>
+        <li><strong>Reforço de EQ em ruído rosa:</strong> na <strong>prática livre</strong>, o ruído rosa contínuo começa direto <strong>com o reforço de EQ ativo</strong> (nível 1: EQ largo <code>+10 dB / Q 1,6</code>, nível 2: EQ de oitava <code>+8,5 dB / Q 2,6</code>, nível 3: cirúrgico <code>+7 dB / Q 4,2</code>). Alterne quando quiser entre o som com reforço e o original pelo cartão <strong>Neutro</strong>, no alto, ou pelo botão <strong>“Ouvir neutro”</strong>. No modo <strong>Só ouvir</strong>, o app toca primeiro o ruído neutro, depois passa ao <em>reforço de EQ</em>, por mais tempo, e então revela a faixa automaticamente.</li>
+        <li><strong>Palco sonoro e panorama:</strong> ouça grooves curtos de banda com várias pistas (<em>soul-funk, pop acústico, jazz bossa, pop de câmara</em>) e localize o instrumento pedido entre esquerda e direita: o <strong>nível 1</strong> usa <strong>5 zonas</strong> (<code>L 100%</code> a <code>R 100%</code>), o <strong>nível 2</strong> refina para <strong>7 posições</strong>, o <strong>nível 3</strong> tem um <strong>controle contínuo de pan</strong> (tolerância <code>±15%</code>), e no <strong>nível 4</strong> você posiciona <strong>3 instrumentos de uma vez</strong> no palco. A <strong>repetição</strong> liga sozinha, o <strong>“Teste L / R”</strong> confere os lados do fone e, depois da resposta, o <strong>palco em semicírculo</strong> e <strong>“Mix completa” / “Solo”</strong> permitem examinar a mix.</li>
+        <li><strong>EQ no mix da banda (reforço e corte):</strong> reconheça ajustes de EQ paramétrico na banda inteira ou em uma única pista, de <strong>5 faixas principais (+reforço)</strong> a <strong>reforço e corte</strong>, <strong>7 faixas</strong> e <strong>uma pista dentro da mix</strong> (com comparação A/B ao vivo com <strong>Neutro</strong> e solo depois da resposta).</li>
+        <li><strong>Equilíbrio de volumes:</strong> avalie a diferença de volume de um instrumento em <strong>5 ou 7 zonas de dB</strong> ou, nos <strong>níveis 3 e 4</strong>, mova <strong>um ou dois faders ao vivo</strong> até a pista combinar com a mix de referência equilibrada (tolerância <code>±1,5 dB</code>).</li>
+        <li><strong>Profundidade do reverb e espaço:</strong> ouça a terceira dimensão da mix. Perceba se um instrumento está perto ou longe (<strong>3 ou 4 camadas de profundidade</strong>), distinga <strong>tamanhos de espaço</strong> (<em>seco · sala pequena · plate · sala de concerto</em>) e, no <strong>nível 4</strong>, distribua <strong>3 instrumentos</strong> da frente para o fundo.</li>
+        <li><strong>Compressão e dinâmica:</strong> treine a escuta da dinâmica sem truques de volume (com compensação automática de ganho): encontre a mix comprimida na <strong>comparação A/B</strong>, distinga a <strong>intensidade da compressão</strong>, o <strong>tempo de ataque</strong> (<em>rápido / macio</em> ou <em>lento / estalado</em>) e o <strong>caráter da dinâmica</strong> (<em>punchy · smooth · pumping</em>), com curva de transferência e medidor de redução de ganho ao vivo depois da resposta.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Fones, segurança auditiva &amp; prova</h4>
+        <p>Use <strong>fones</strong> (ou monitores estéreo equilibrados) em <strong>Palco sonoro e panorama</strong>; os exercícios de mix da banda também são calibrados para que as diferenças continuem claras no alto-falante do celular e em fones comuns. Um limiter de segurança em −14 dBFS, a compensação de volume percebido em torno de 2–4 kHz e transições suaves protegem seus ouvidos. Depois de um erro, <strong>Por quê? (com solução)</strong>, a comparação ao vivo com <strong>Neutro</strong> e um leve <strong>destaque de foco</strong> opcional na pista procurada ajudam você a se localizar. Quando tiver confiança, teste-se na <strong>prova de categoria</strong>, incluindo as provas de mix de estúdio no <strong>nível 5 (EQ e equilíbrio)</strong> e no <strong>nível 6 (espaço e dinâmica)</strong>.</p>
       </div>
     `
   })

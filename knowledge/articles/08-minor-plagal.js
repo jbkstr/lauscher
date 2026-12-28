@@ -21,7 +21,8 @@ registerArticle({
     "ar": "حركة القشعريرة: الصغير iv → I",
     sv: "Gåshudstricket: moll-iv → I",
     el: "Η κίνηση που φέρνει ανατριχίλα: iv → I",
-    fi: "Kylmien väreiden sointukulku: molli-iv → I"
+    fi: "Kylmien väreiden sointukulku: molli-iv → I",
+    pt: "O acorde do arrepio: iv menor → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
     sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
     el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη",
-    fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi"
+    fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi",
+    pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "سرّ التأليف",
     sv: "Låtskrivarhemlighet",
     el: "Μυστικό τραγουδοποιίας",
-    fi: "Laulunteon salaisuus"
+    fi: "Laulunteon salaisuus",
+    pt: "Segredo de compositor"
   }),
   render: articleBody(html({
     de: `
@@ -551,6 +554,37 @@ registerArticle({
           <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (aivan esikertosäkeen lopussa)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
           <li>Lukemattomat <strong>Disneyn ja Pixarin loppukohtaukset</strong></li>
+        </ul>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Cor harmônica</span>
+        <h2>A troca de acordes mais comovente do pop?</h2>
+        <p class="article-lead">
+          Imagine uma tarde ensolarada de verão (tônica maior <strong>I</strong>), uma nuvem clara que passa (subdominante <strong>IV</strong>) e, por um instante comovente, a luz fica dourada e nostálgica antes de o sol voltar.
+        </p>
+
+        <h3>O que acontece em IV → iv → I?</h3>
+        <p>
+          Em Dó maior, a subdominante é a <strong>tríade de Fá maior (F – A – C)</strong>. Baixe a nota do meio, <strong>Lá</strong>, um semitom, até <strong>Lá♭</strong>, e ela vira <strong>Fá menor (iv)</strong>. Esse <strong>Lá♭</strong> emprestado vem de Dó menor, a tonalidade homônima, e desliza sem emendas até o <strong>Sol</strong> em Dó maior (criando uma linha cromática aveludada: <strong>Lá → Lá♭ → Sol</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ouça a comparação direta:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Normal: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Truque menor: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Músicas famosas com esse movimento</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles, “In My Life”</strong></li>
+          <li><strong>Radiohead, “Creep”</strong> (o loop da estrofe e do refrão: G – B – C – Cm)</li>
+          <li><strong>Oasis, “Don’t Look Back in Anger”</strong> (bem no fim do pré-refrão)</li>
+          <li><strong>Green Day, “Wake Me Up When September Ends”</strong></li>
+          <li>Inúmeros <strong>finais da Disney &amp; Pixar</strong></li>
         </ul>
       </div>
     `

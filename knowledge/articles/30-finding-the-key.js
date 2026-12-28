@@ -21,7 +21,8 @@ registerArticle({
     "ar": "كيف تحدّد المقام بالسمع؟",
     "sv": "Hur hittar du tonarten på gehör?",
     "el": "Πώς βρίσκεις την τονικότητα με το αυτί;",
-    fi: "Miten sävellajin kuulee?"
+    fi: "Miten sävellajin kuulee?",
+    pt: "Como descobrir a tonalidade de ouvido?"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "دندن درجة القرار وميّز بين السلّم الكبير والصغير",
     "sv": "Nynna grundtonen och hör skillnad på dur och moll",
     "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα",
-    fi: "Hyräile kotisävel ja erota duuri mollista"
+    fi: "Hyräile kotisävel ja erota duuri mollista",
+    pt: "Murmure a nota de casa e distinga maior e menor"
   }),
   tag: text({
     "de": "Tonart hören",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "تحديد المقام",
     "sv": "Hitta tonarten",
     "el": "Βρες την τονικότητα",
-    fi: "Sävellajin kuuleminen"
+    fi: "Sävellajin kuuleminen",
+    pt: "Ouvir a tonalidade"
   }),
   render: articleBody(html({
     de: `
@@ -923,6 +926,60 @@ registerArticle({
         <p>Pysäytä kertosäe juuri ennen säkeen loppua. Hyräile sävel, johon päättäisit säkeen. Etsi se pianolta kosketin kerrallaan. Absoluuttista sävelkorvaa et tarvitse. Rakenna tälle sävelelle duuri- ja mollikolmisointu ja vertaa kumpaakin kohtaan, jossa kertosäe tulee lepoon.</p>
         <p>Kokeile toista kohtaa kappaleessa. Melodia voi päättyä myös terssiin tai kvinttiin. Edes luettelo kaikista sävelistä ei aina ratkaise asiaa. C-duurissa ja luonnollisessa a-mollissa on samat seitsemän säveltä. Ratkaisevaa on, haluatko palata yhä uudelleen C:hen vai A:han.</p>
         <p>Tuntuvatko molemmat mahdollisilta? Jotkin sointukierrot jättävät kysymyksen avoimeksi. Ja jos säkeistössä ja kertosäkeessä eri sävel tuntuu kodilta, sävellaji on ehkä vaihtunut.</p>
+      </div>`,
+    pt: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Como você terminaria a melodia?</h2>
+        <p class="article-lead">A flauta e o piano param logo antes do fim. Murmure a nota que daria à melodia um final satisfatório. O nome dela, você descobre já já.</p>
+
+        <div class="article-highlight-box">
+          <h3>Encontre a sua nota</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ Melodia sem o final</button>
+          </div>
+          <p>Continue murmurando e toque estas notas uma por uma. Qual é igual à sua? Uma oitava acima ou abaixo também vale.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Dó</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ Ré</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ Mi</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Qual nota parece a casa?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>A flauta para em Mi. Você continuou murmurando esse Mi? Experimente descer um tom até <strong>Ré</strong>. Ouça como a tensão do piano se desfaz quando você chega. Ré é a <strong>tônica</strong>, a nota de casa desta tonalidade.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Conferir o final</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Maior ou menor?</h3>
+        <p>Murmure a mesma nota de casa sobre os dois finais. Nas duas vezes, a flauta pousa em Ré. Preste atenção na nota mais aguda do piano no acorde final.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ Ré maior</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ Ré menor</button>
+        </div>
+        <p>Você ouve o Fá♯ logo no começo. O final em <strong>Ré maior</strong> o traz de volta. No segundo final, só esse Fá♯ desce um semitom, até Fá. A terça maior acima de Ré vira uma terça menor. A cor do acorde final muda, e a nota que você murmura continua a mesma.</p>
+
+        <div class="article-highlight-box">
+          <h3>Mais uma vez, sem ajuda</h3>
+          <p>A flauta começa em Mi. Onde você quer pousar no final? Murmure sua nota final e encontre-a em um instrumento. Ouça de novo o primeiro acorde do piano. Ele soa maior ou menor?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ Segunda melodia</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Revelar a tonalidade</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>Do Sol♯, a última nota da flauta, suba um semitom até <strong>Lá</strong>. O piano volta ao acorde inicial. Lá, Dó e Mi formam <strong>Lá menor</strong>. Para Lá maior, o Dó subiria para Dó♯.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Murmurar junto em Lá</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Experimente com uma música</h3>
+        <p>Pause logo antes do fim de um verso do refrão. Murmure a nota com que você terminaria o verso. Procure-a no piano, tecla por tecla. Você não precisa de ouvido absoluto para isso. Monte sobre essa nota uma tríade maior e uma menor e compare cada uma com o ponto em que o refrão repousa.</p>
+        <p>Teste um segundo ponto da música. Uma melodia também pode terminar na terça ou na quinta. Nem uma lista de todas as notas resolve sempre a dúvida: Dó maior e Lá menor natural têm as mesmas sete notas. O que conta é se você quer sempre voltar para Dó ou para Lá.</p>
+        <p>As duas parecem possíveis? Alguns loops de acordes deixam a questão em aberto. E, se a nota de casa parece outra na estrofe e no refrão, talvez a tonalidade tenha mudado.</p>
       </div>`
   }))
 });

@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا أسمع النغمة ولا أصيبها حين أغنّي؟",
     "sv": "Varför hör jag tonen men missar den när jag sjunger?",
     "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;",
-    fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?"
+    fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?",
+    pt: "Por que ouço a nota, mas não acerto ao cantar?"
   }),
   subtitle: text({
     "de": "Einen Ton im Kopf behalten und nachsummen, ganz ohne Mikrofon",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "احتفظ بنغمة في ذهنك ثم دندنها من دون ميكروفون",
     "sv": "Håll kvar en ton i huvudet och nynna den utan mikrofon",
     "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο",
-    fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia"
+    fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia",
+    pt: "Guarde uma nota na mente e murmure-a sem microfone"
   }),
   tag: text({
     "de": "Töne treffen",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "إصابة النغمة",
     "sv": "Träffa tonen",
     "el": "Πώς να πετύχεις τη νότα",
-    fi: "Säveleen osuminen"
+    fi: "Säveleen osuminen",
+    pt: "Acertar as notas"
   }),
   render: articleBody(html({
     de: `
@@ -779,6 +782,51 @@ registerArticle({
         <h3>Mukaan kertosäkeeseen</h3>
         <p>Soita tutun kertosäkeen alku ja pysäytä heti ensimmäisen sävelen jälkeen. Palaa muutama sekunti taaksepäin. Hyräile sävel hiljaa ennen kuin laulu alkaa. Mihin osut, kun yrität uudelleen ja laulat ensimmäisen sanan suoraan?</p>
         <p>Jos haluat palautetta mikrofonin kautta, kokeile harjoitusta <strong>Laula sävelasteita</strong>.</p>
+      </div>`,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Você ainda ouve a nota quando ela se cala?</h2>
+        <p class="article-lead">Escolha uma nota confortável para murmurar. Deixe-a sumir. Ouça-a de novo na cabeça e então murmure em “mmm”. Este experimento não precisa de microfone.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Nota grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Nota média</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Nota aguda</button>
+        </div>
+        <p>Continue murmurando e toque no mesmo botão outra vez. Sua voz está acima da nota, abaixo ou exatamente nela? Na dúvida, deslize um pouco para cima. Se a distância aumentar, tente deslizar para baixo.</p>
+
+        <div class="article-highlight-box">
+          <h3>A segunda nota é mais aguda ou mais grave?</h3>
+          <p>Ouça os dois pares e decida para que lado cada um vai. Por enquanto, só ouça. Depois toque cada par de novo e repita murmurando só a segunda nota.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Onde os dois pares chegam?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>O par <strong>A</strong> sobe e o par <strong>B</strong> desce. Os dois chegam à mesma nota. Continue murmurando a segunda nota de A enquanto toca B. A primeira nota soa acima da sua voz. Se você manteve a altura, a segunda coincide com ela.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Conferir a nota-alvo</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Por que você ouve antes de conseguir cantar?</h3>
+        <p>Para dizer “mais aguda”, basta <strong>comparar</strong> duas notas. Para repetir uma delas cantando, também é preciso <strong>imaginar</strong> a altura no silêncio. Depois, a voz precisa <strong>começar</strong> exatamente nessa altura, desde o primeiro “mmm”. Dá para ouvir na hora que você começou baixo demais e mesmo assim precisar de um momento para achar a nota.</p>
+        <p>Tente de novo. Desta vez, murmure junto enquanto a nota ainda soa. Pare por um momento e volte no silêncio. Quando isso ficar fácil, espere mais uma respiração antes de começar.</p>
+
+        <h3>Um pouquinho alto ou uma oitava inteira acima?</h3>
+        <p>Os dois exemplos começam na nota grave de antes. Quanto a sua voz precisaria subir em cada um?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Pequena diferença</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Uma oitava</button>
+        </div>
+        <p>No primeiro exemplo, a segunda nota está menos de um semitom acima. Uma pequena correção basta. No segundo, as duas notas são <strong>Ré</strong>. O Ré agudo vibra duas vezes mais rápido. As duas notas se fundem tão bem que talvez você cante uma oitava inteira acima sem perceber de início.</p>
+        <p>Se o Ré grave for grave demais para você, use o Ré agudo como alvo. Agora você pode prestar atenção em pequenas correções para cima ou para baixo em uma região confortável.</p>
+
+        <h3>Entrar no refrão</h3>
+        <p>Toque o começo de um refrão conhecido e pause logo depois da primeira nota. Volte alguns segundos. Murmure a nota baixinho antes de a voz entrar. Onde você chega quando tenta de novo, desta vez cantando logo a primeira palavra?</p>
+        <p>Se quiser um retorno pelo microfone, experimente <strong>Cantar graus</strong>.</p>
       </div>`
   }))
 });

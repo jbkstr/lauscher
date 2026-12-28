@@ -21,7 +21,8 @@ registerArticle({
     "ar": "القلب والحدّة والهواء",
     sv: "Kropp, kant & luft",
     el: "Σώμα, κόψη και αέρας",
-    fi: "Vatsa, reuna ja ilma"
+    fi: "Vatsa, reuna ja ilma",
+    pt: "Corpo, mordida e ar"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
     sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna",
     el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής",
-    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat"
+    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat",
+    pt: "Como engenheiros de som falam sobre frequências, e o que significam as faixas dos exercícios de produção"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الإنتاج والمزج",
     sv: "Produktion och mixning",
     el: "Παραγωγή και μίξη",
-    fi: "Tuotanto ja miksaus"
+    fi: "Tuotanto ja miksaus",
+    pt: "Produção e mixagem"
   }),
   render: variants({
     de: () => `
@@ -1113,6 +1116,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Siirry tuotannon tietosivulle →</button>
+        </div>
+      </div>
+    `,
+    pt: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Ouvir frequências</span>
+        <h2>Um mapa de 20 Hz a 20 kHz</h2>
+        <p class="article-lead">
+          No estúdio, quase ninguém diz: “Mais 3 dB em 2,5 kHz, por favor.” O que se ouve é: “A guitarra precisa de mais mordida”, “A mix está embolada” ou “Dá um pouco de ar para a voz”. Por trás dessas imagens há faixas de frequência bem definidas. Quem as conhece entende dicas de mixagem na hora e localiza as faixas mais rápido nos exercícios de produção.
+        </p>
+
+        <p>
+          Ouvimos mais ou menos de 20 Hz a 20 kHz, e o limite superior cai com a idade. Como percebemos a altura em proporções, e não de forma linear, cada duplicação da frequência é uma oitava: 63 → 125 → 250 → 500 Hz são passos iguais para o ouvido, embora os números saltem cada vez mais.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: uma volta pelo espectro</h4>
+          <p>Um tom senoidal sobe em oitavas de 63 Hz a 12 kHz. Para o extremo grave e o extremo agudo, você precisa de bons fones; o alto-falante do celular quase não reproduz essas pontas. Comece em volume baixo!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Subida senoidal 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>As faixas e seus apelidos</h3>
+        <p>Cada botão toca ruído rosa, primeiro neutro e depois com um forte reforço naquela faixa, exatamente como no exercício de EQ. Observe o que muda e encontre sua própria palavra para isso.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Graves: base &amp; punch</h5>
+            <p>Aqui moram o bumbo, o baixo e as fundamentais dos instrumentos graves. O subgrave se sente mais no corpo do que se ouve. Demais: retumbante, com ronco. De menos: fino e fraco.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Médios-graves: calor ou embolado</h5>
+            <p>Quase todo instrumento tem energia aqui, e por isso a faixa enche rápido. Um pouco soa quente e cheio; demais soa embolado ou encaixotado. É aqui que as mixes mais recebem cortes.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Médios: corpo &amp; núcleo</h5>
+            <p>O centro de guitarra, piano e voz. Demais soa nasal, como lata ou telefone; de menos, soa oco. Esta faixa decide se um instrumento continua reconhecível.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Presença: mordida &amp; clareza</h5>
+            <p>Aqui o ouvido é mais sensível. Um pequeno reforço traz voz e guitarra para a frente e deixa as consoantes claras. Demais logo fica áspero, agressivo e cansativo.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Agudos: brilho &amp; ar</h5>
+            <p>Em torno de 6–8 kHz moram os sons de S e os pratos (demais: cortante e chiado); acima disso, o brilho e o “ar” que fazem uma mix soar aberta e refinada.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Por que palavras em vez de números?</h3>
+        <p>
+          Números são precisos, palavras descrevem o que se ouve. E toda indicação de frequência é, na verdade, uma faixa: um EQ largo (como no nível 1 do exercício de EQ) age em quase uma oitava; um EQ cirúrgico (nível 3), só em uma tira estreita. Uma palavra como “mordida” indica, portanto, uma vizinhança, e não um ponto exato.
+        </p>
+        <div class="k-song-ref">
+          <strong>Truque profissional “reforçar &amp; varrer”:</strong> engenheiros de som reforçam bastante uma faixa estreita e a passeiam devagar pelo espectro, até o problema saltar aos ouvidos. É exatamente ali que cortam. O exercício de EQ treina esse tipo de escuta.
+        </div>
+
+        <h3>Proteja seus ouvidos</h3>
+        <p>
+          O treino de frequências funciona melhor em volume baixo. Com o som alto, graves e agudos parecem mais fortes do que são, e o ouvido cansa rápido. Ajuste o volume para ainda conseguir conversar normalmente e faça uma pausa depois de 20–30 minutos.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Ir para a referência de Produção →</button>
         </div>
       </div>
     `

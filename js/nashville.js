@@ -193,7 +193,7 @@ function resolveNnsToken(token, keyEntry, mode = "major") {
     quality: direct.quality,
     roman: direct.roman,
     fnKey: direct.fnKey,
-    fnSym: direct.fnSym,
+    fnSym: localizeFunctionSymbol(direct.fnSym),
     roleKey: direct.roleKey
   };
 }

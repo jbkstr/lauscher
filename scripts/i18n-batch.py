@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glossary  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_LANGS = ("fr", "es", "it", "nl", "da", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el", "fi")
+TARGET_LANGS = ("fr", "es", "it", "nl", "da", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el", "fi", "pt")
 ALL_LANGS = ("de", "en") + TARGET_LANGS
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}")
 SUSPICIOUS_RE = re.compile(r"\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}")

@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا لا أتعرّف على المسافات في الأغاني؟",
     "sv": "Varför känner jag inte igen intervall i låtar?",
     "el": "Γιατί δεν αναγνωρίζω τα διαστήματα στα τραγούδια;",
-    fi: "Miksi en tunnista intervalleja lauluista?"
+    fi: "Miksi en tunnista intervalleja lauluista?",
+    pt: "Por que não reconheço intervalos nas músicas?"
   }),
   subtitle: text({
     "de": "Finde eine große Terz in einer Melodie und sing den fehlenden Ton.",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "اعثر على ثالثة كبيرة في لحن وغنِّ النغمة الناقصة.",
     "sv": "Hitta en stor ters i en melodi och sjung tonen som saknas.",
     "el": "Βρες μια μεγάλη τρίτη σε μια μελωδία και τραγούδησε τη νότα που λείπει.",
-    fi: "Etsi suuri terssi melodiasta ja laula puuttuva sävel."
+    fi: "Etsi suuri terssi melodiasta ja laula puuttuva sävel.",
+    pt: "Encontre a terça maior em uma melodia e cante a nota que falta."
   }),
   tag: text({
     "de": "Intervalle im Song",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "المسافات في الأغاني",
     "sv": "Intervall i låtar",
     "el": "Διαστήματα στα τραγούδια",
-    fi: "Intervallit lauluissa"
+    fi: "Intervallit lauluissa",
+    pt: "Intervalos em músicas"
   }),
   render: articleBody(html({
     de: `
@@ -1018,6 +1021,66 @@ registerArticle({
 
         <h3>Kokeile seuraavassa kappaleessa</h3>
         <p>Etsi kertosäkeestä pitkä sävel. Palaa muutama sekunti taaksepäin. Laula vain sitä edeltävä sävel ja sitten itse pitkä sävel. Toista molemmat tavulla ”la” ilman sanoja. Teit juuri kappaleesta oman intervalliharjoituksen.</p>
+      </div>
+    `,
+    pt: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Onde está o salto?</h2>
+        <p class="article-lead">Duas notas, um momento para pensar, e você sabe a resposta. Em uma música, a melodia já andou três notas enquanto você ainda pensa. Experimente alguns caminhos para reencontrar o ponto.</p>
+
+        <div class="article-highlight-box">
+          <h3>Primeiro sozinho, depois na frase</h3>
+          <p>Ouça as duas notas da flauta e repita murmurando. De Dó até Mi, para cima, são quatro semitons: uma <strong>terça maior</strong>. Agora toque a melodia com piano. Levante um dedo quando ouvir a flauta dar o mesmo salto.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ Só Dó e Mi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Flauta com piano</button>
+          </div>
+        </div>
+
+        <h3>O que torna mais difícil?</h3>
+        <p>No exercício, você já sabe quais duas notas comparar. Na música, primeiro é preciso <strong>seguir uma voz</strong> e nela <strong>escolher duas notas vizinhas</strong>. Se você passar de uma nota grave do piano para a flauta, vai ouvir um intervalo bem diferente.</p>
+        <p>O ritmo também conta. No primeiro exemplo, houve tempo para murmurar o Dó. Na melodia, o Mi vem só um quarto de segundo depois do Dó. O Mi longo se destaca muito mais. Esse é o seu ponto de partida.</p>
+
+        <div class="article-highlight-box">
+          <h3>Volte uma nota a partir da nota longa</h3>
+          <p>Ouça a flauta sem piano. Cante junto o Mi longo do meio. Ouça de novo e acrescente a nota curta logo antes dele.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Só a flauta</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">Mi</span><span data-pitch="D">Ré</span><span class="target" data-pitch="C">Dó</span><span class="target" data-pitch="E">Mi</span><span data-pitch="F">Fá</span><span data-pitch="D">Ré</span><span data-pitch="C">Dó</span>
+          </div>
+          <p>A flauta toca Mi – Ré – <strong>Dó – Mi</strong> – Fá – Ré – Dó. A terceira e a quarta nota formam a terça maior que você procura.</p>
+        </div>
+
+        <h3>Você já ouve a próxima nota?</h3>
+        <p>Desta vez, a flauta para depois do Dó. Imagine a próxima nota e então cante-a com a sílaba “na”. Toque a frase inteira e cante junto por cima do piano.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Até o Dó</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Conferir com piano</button>
+        </div>
+
+        <h3>Como uma música conhecida pode ajudar?</h3>
+        <p>O começo de uma música conhecida pode ajudar você a reconhecer uma terça. Mas talvez você só perceba o salto quando o ritmo e as notas seguintes também combinam com a música. Experimente cantar só as duas primeiras notas. Pare depois da segunda. Cante o par rápido, depois devagar e depois a partir de outra nota inicial.</p>
+
+        <div class="article-highlight-box">
+          <h3>Teste de escuta com nova nota inicial</h3>
+          <p>As duas melodias começam com Sol e Fá. Preste atenção no salto da <strong>segunda para a terceira nota</strong>. Em qual melodia a flauta sobe uma terça maior a partir de Fá?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodia A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodia B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Solução do teste de escuta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodia B.</strong> De Fá a Lá são quatro semitons, como de Dó a Mi. Na melodia A, a flauta vai de Fá a Lá♭, só três semitons para cima. É uma terça menor. Cante o Fá nos dois exemplos e observe até onde você precisa subir em seguida.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Experimente com a sua próxima música</h3>
+        <p>Encontre uma nota longa no refrão. Volte alguns segundos. Cante só a nota anterior e depois a própria nota longa. Repita as duas notas em “na”, sem a letra. Você acaba de transformar uma música em seu próprio exercício de intervalos.</p>
       </div>
     `
   }))

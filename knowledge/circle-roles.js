@@ -287,4 +287,26 @@ registerCircle({
       "VI": "VI aste",
       "VII": "VII aste"
     }
+  },
+  pt: {
+    "major": {
+      "I": "Tônica",
+      "ii": "Supertônica",
+      "iii": "Mediante",
+      "IV": "Subdom.",
+      "V": "Dominante",
+      "V7": "Dom. 7ª",
+      "vi": "Relativa men.",
+      "vii°": "Sensível dim."
+    },
+    "minor": {
+      "i": "Tônica men.",
+      "ii°": "Diminuto",
+      "III": "Relativa mai.",
+      "iv": "Subdom. men.",
+      "v": "Dom. natural",
+      "V7": "Dom. harm. 7",
+      "VI": "Submediante",
+      "VII": "Subtônica"
+    }
   }}, "circleRoles");

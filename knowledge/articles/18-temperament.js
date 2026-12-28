@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا البيانو غير مضبوط عن قصد؟",
     sv: "Varför är pianot ostämt med flit?",
     el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;",
-    fi: "Miksi piano on tarkoituksella epävireessä?"
+    fi: "Miksi piano on tarkoituksella epävireessä?",
+    pt: "Por que o piano é desafinado de propósito?"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف",
     sv: "Ren och liksvävande stämning, det pythagoreiska kommat och vad ”Sweetened” betyder i stämapparaten",
     el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι",
-    fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa"
+    fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa",
+    pt: "Afinação pura e temperamento igual, a coma pitagórica e o que “Sweetened” significa no afinador"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الضبط والصوتيات",
     sv: "Stämning & akustik",
     el: "Κούρδισμα και ακουστική",
-    fi: "Viritys ja akustiikka"
+    fi: "Viritys ja akustiikka",
+    pt: "Afinação e acústica"
   }),
   render: articleBody(html({
     de: `
@@ -1289,6 +1292,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Avaa viritysmittari →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Afinação &amp; acústica</span>
+        <h2>Um acordo que você ouve todos os dias</h2>
+        <p class="article-lead">
+          A rigor, um piano recém-afinado está levemente desafinado em quase todos os intervalos, e isso é totalmente de propósito. Só assim dá para tocar nas 24 tonalidades maiores e menores no mesmo teclado. Por trás disso há um problema matemático que ocupa os músicos há mais de 2.000 anos.
+        </p>
+
+        <h3>Intervalos puros: proporções simples</h3>
+        <p>
+          Quando duas notas soam especialmente calmas juntas, suas frequências formam uma proporção simples: oitava <strong>2 : 1</strong>, quinta <strong>3 : 2</strong>, terça maior <strong>5 : 4</strong>. Os harmônicos então coincidem exatamente, e não há batimentos.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Ir para “Consonância e dissonância” →</button>
+        </div>
+
+        <h3>O problema: doze quintas não fecham a conta</h3>
+        <p>
+          Empilhe doze quintas puras (Dó – Sol – Ré – Lá – Mi – …) e você volta ao Dó, sete oitavas acima. Em teoria. Na realidade, a torre de quintas fica um pouquinho alta demais: (3/2)¹² dá cerca de 129,75, mas sete oitavas são exatamente 2⁷ = 128. Essa diferença de cerca de 23,5 cents, quase um quarto de semitom, chama-se <strong>coma pitagórica</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: a coma</h4>
+          <p>Primeiro, o Dó normal; depois, os dois ao mesmo tempo: o Dó do fim das doze quintas puras (trazido de volta à oitava inicial) junto com o original. A ondulação é a diferença que precisa sumir em algum lugar do sistema.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Dó original</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Dó das quintas + Dó original</button>
+          </div>
+        </div>
+
+        <h3>A solução: todos os semitons do mesmo tamanho</h3>
+        <p>O <strong>temperamento igual</strong> divide a coma por igual entre as doze quintas. Cada semitom tem exatamente o mesmo tamanho (100 cents). As consequências:</p>
+        <ul class="article-steps-list">
+          <li><strong>Quintas:</strong> quase 2 cents menores, praticamente puras. No máximo, ouve-se um batimento lento.</li>
+          <li><strong>Terças maiores:</strong> cerca de 14 cents maiores que as puras. Com atenção, você percebe um cintilar rápido no som.</li>
+          <li><strong>Em troca:</strong> todas as tonalidades soam igualmente boas, e modular ou transpor não tem limites.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: pura e temperada</h4>
+          <p>Preste atenção na ondulação rápida da terça temperada; na terça pura, o som fica parado. Nas quintas, a diferença é bem menor.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Terça maior pura (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Terça maior temperada</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Quinta pura (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Quinta temperada</button>
+          </div>
+        </div>
+
+        <h3>Um olhar para a história</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pitagórica (Idade Média)</h5>
+            <p>Quintas puras, mas terças muito altas. Combinava com música construída sobretudo com quintas e oitavas.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mesotônica (Renascimento &amp; início do Barroco)</h5>
+            <p>Terças maiores puras, mas uma “quinta do lobo” inutilizável. Tonalidades distantes soavam azedas e eram evitadas.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Bem temperada &amp; igual</h5>
+            <p><em>O cravo bem temperado</em> de Bach (1722) mostrou que dá para tocar nas 24 tonalidades, ainda com leves diferenças de cor. O temperamento totalmente igual se impôs no século XIX e é o padrão hoje.</p>
+          </div>
+        </div>
+
+        <h3>O que o afinador tem a ver com isso</h3>
+        <ul class="article-steps-list">
+          <li><strong>Igual:</strong> o ajuste padrão. Cada corda é afinada na altura do temperamento igual.</li>
+          <li><strong>Sweetened (violão e guitarra, em “Afinação”):</strong> os trastes seguem o temperamento igual, mas, ao pressionar, a tensão da corda e a força do dedo puxam muitas notas um pouco para cima. Por isso, a afinação sweetened abaixa a maioria das cordas em 0,5 a pouco mais de 2 cents, com a corda Si como referência. Acordes abertos nas primeiras casas soam mais redondos.</li>
+          <li><strong>Railsback (piano, em “Alongamento”):</strong> as cordas do piano são rígidas, e por isso seus harmônicos ficam um pouco altos. Quem afina pianos estica então as oitavas: graves mais baixos, agudos mais altos, com até 30 cents nos extremos. A curva leva o nome do físico O. L. Railsback.</li>
+          <li><strong>Diapasão:</strong> 440 Hz para o Lá é o padrão internacional. Muitas orquestras afinam um pouco mais alto, em 442 ou 443 Hz; grupos barrocos, muitas vezes mais baixo, em 415 Hz. No afinador, você ajusta o valor no controle do Lá.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Abrir o afinador →</button>
         </div>
       </div>
     `

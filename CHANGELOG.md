@@ -7,6 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
 - Finnish for the interface, ear training, theory articles and Android widgets, with H/B note names, Finnish key names (C-duuri, a-molli), interval symbols such as p3 and s3, and mnemonics written for Finnish.
+- Brazilian Portuguese for the interface, ear training, theory articles and Android widgets, with Brazilian music terms, note names (Dó, Ré, Mi), interval symbols such as 3m, 3M and 5J, function symbols Tr and Ta, song examples from Brazil and mnemonics written for Portuguese.
 
 **Improved**
 - Revised Danish ear training and theory texts, including cadence recognition, rhythmic grouping, intonation, singing, tablature and studio exercises. Corrected Norwegian wording and added Danish glossary checks.

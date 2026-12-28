@@ -21,7 +21,8 @@ registerArticle({
     "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
     sv: "Varför låter dorisk som Santana?",
     el: "Γιατί ο δώριος θυμίζει Santana;",
-    fi: "Miksi doorinen kuulostaa Santanalta?"
+    fi: "Miksi doorinen kuulostaa Santanalta?",
+    pt: "Por que o dórico lembra Santana?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -39,7 +40,8 @@ registerArticle({
     "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
     sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston",
     el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα",
-    fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä"
+    fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä",
+    pt: "Uma única nota faz a diferença: como reconhecer os modos pela nota característica"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -57,7 +59,8 @@ registerArticle({
     "ar": "الأنماط ولون الصوت",
     sv: "Modus & klangfärg",
     el: "Τρόποι και ηχόχρωμα",
-    fi: "Moodit ja sointiväri"
+    fi: "Moodit ja sointiväri",
+    pt: "Modos e cor sonora"
   }),
   render: articleBody(html({
     de: `
@@ -1480,6 +1483,95 @@ registerArticle({
             <li><strong>Päätä ensin, onko kyse duurista vai mollista:</strong> Terssi perussävelen yläpuolella puolittaa vaihtoehdot heti.</li>
             <li><strong>Kytke perussävelen borduna päälle:</strong> Pitkän perussävelen päällä kuulet tunnussävelen jokaisen hankauksen paljon selvemmin.</li>
             <li><strong>Hyräile perussäveltä mukana:</strong> Huomaa, mikä sävel tuntuu ”vieraalta mutta kauniilta”. Se on melkein aina tunnussävel.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Ouvir modos</span>
+        <h2>Sete cores com as mesmas sete notas</h2>
+        <p class="article-lead">
+          Toque só as teclas brancas do piano: uma vez de Dó a Dó, outra de Ré a Ré. São exatamente as mesmas notas, mas uma soa como cantiga infantil e a outra como <em>“Oye Como Va”</em>, de Santana. O motivo: quando a tônica muda de lugar, a casa muda junto, e os semitons caem em outros pontos. É isso que dá a cada modo a sua cor.
+        </p>
+
+        <h3>O truque: compare sempre com maior ou menor</h3>
+        <p>
+          Ninguém decora sete escalas de ouvido. Ouvidos treinados fazem duas perguntas: <strong>o acorde de casa soa maior ou menor?</strong> E depois: <strong>qual única nota difere do maior ou menor comum?</strong> Essa nota se chama <strong>nota característica</strong>. Ela é toda a personalidade do modo.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lídio = maior com ♯4</h5>
+            <p>A quarta elevada tira o maior do chão: flutuante, cheio de encanto, cinematográfico. Típico das trilhas de John Williams, do tema de <em>Os Simpsons</em> e de Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Frase característica</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Loop I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolídio = maior com ♭7</h5>
+            <p>A sétima abaixada deixa o maior terroso, relaxado e roqueiro, sem a pressão da sensível. Ouça em <em>“Sweet Home Alabama”</em>, em <em>“Norwegian Wood”</em>, no baião e em inúmeros riffs de rock e folk.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Frase característica</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Loop I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dórico = menor com ♮6</h5>
+            <p>A sexta maior ilumina o menor: cool, com groove, um pouco esperançoso. <em>“Oye Como Va”</em>, <em>“So What”</em>, de Miles Davis, e <em>“Scarborough Fair”</em> vivem disso.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Frase característica</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Loop i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frígio = menor com ♭2</h5>
+            <p>A segunda abaixada, logo acima da tônica, soa escura, espanhola e ameaçadora. O flamenco e os riffs de metal adoram.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Frase característica</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Loop i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Vizinhos com só uma diferença</h3>
+        <p>A maioria das confusões acontece entre dois modos que diferem em uma única nota. Ouça os pares em seguida, sempre a partir de Dó:</p>
+        <p><strong>Jônio ↔ lídio:</strong> só a quarta muda (Fá ou Fá♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Dó jônio</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Dó lídio</button>
+        </div>
+        <p><strong>Jônio ↔ mixolídio:</strong> só a sétima muda (Si ou Si♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Dó jônio</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Dó mixolídio</button>
+        </div>
+        <p><strong>Eólio ↔ dórico:</strong> só a sexta muda (Lá♭ ou Lá)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Dó eólio</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Dó dórico</button>
+        </div>
+        <p><strong>Eólio ↔ frígio:</strong> só a segunda muda (Ré ou Ré♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Dó eólio</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Dó frígio</button>
+        </div>
+
+        <h3>Do claro ao escuro</h3>
+        <p>
+          Ordene os sete modos pelo número de notas abaixadas em relação ao lídio, e você tem uma escada do som mais claro ao mais escuro: <strong>lídio → jônio → mixolídio → dórico → eólio → frígio → lócrio</strong>. Cada passo para a direita abaixa exatamente uma nota. O lócrio fica bem embaixo: com a quinta diminuta, não tem um acorde de casa estável e aparece quase só no metal e no jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Ir para a referência de modos →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Dicas para os exercícios de modos</h4>
+          <ul class="article-steps-list">
+            <li><strong>Decida primeiro entre maior e menor:</strong> a terça acima da tônica já corta as opções pela metade.</li>
+            <li><strong>Ligue a base da tônica:</strong> sobre uma tônica contínua, cada atrito da nota característica fica muito mais claro.</li>
+            <li><strong>Murmure a tônica junto:</strong> observe qual nota parece “estranha, mas bonita”. Quase sempre é a nota característica.</li>
           </ul>
         </div>
       </div>

@@ -22,7 +22,8 @@ registerArticle({
     "ar": "هل هذا التابلاتشر صحيح؟",
     sv: "Stämmer den här tabben?",
     el: "Είναι σωστή αυτή η ταμπλατούρα;",
-    fi: "Onko tämä tabulatuuri oikein?"
+    fi: "Onko tämä tabulatuuri oikein?",
+    pt: "Esta tablatura está certa?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -40,7 +41,8 @@ registerArticle({
     "ar": "خمس خطوات لتتحقق بأذنك من صحة الأرقام",
     sv: "Fem steg för att kontrollera med örat om siffrorna är rätt",
     el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί",
-    fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta"
+    fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta",
+    pt: "Cinco passos para conferir de ouvido se os números estão certos"
   }),
   tag: text({
     "de": "Praxis",
@@ -58,7 +60,8 @@ registerArticle({
     "ar": "تطبيق",
     sv: "Praktik",
     el: "Πράξη",
-    fi: "Käytäntö"
+    fi: "Käytäntö",
+    pt: "Prática"
   }),
   render: articleBody(html({
     de: `
@@ -1194,6 +1197,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tabulatuuri →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Prática</span>
+        <h2>Esta tablatura está certa?</h2>
+        <p class="article-lead">As tablaturas da internet muitas vezes são escritas por fãs, de ouvido. Algumas são muito precisas; outras têm números errados. Estes cinco passos mostram se dá para confiar em uma tablatura.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>Nosso exemplo</h4>
+          <p>Este é o riff como está na tablatura. Quando ele é tocado, um ponto soa diferente. Você encontra antes de continuar lendo?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Como está escrito</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Como é tocado</span></button>
+          </div>
+        </div>
+
+        <h3>1. Confira afinação e capotraste</h3>
+        <p>Olhe primeiro o alto da tablatura. É ali que costumam estar a afinação e a casa do capotraste. Se <strong>tudo soa grave ou agudo demais na mesma medida</strong>, os números provavelmente estão certos, e só falta o capotraste ou a afinação.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Mesmas posições, com e sem capotraste</h4>
+          <p>Com capotraste na casa 2, o riff inteiro soa um tom acima.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Sem capotraste</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">Capotraste na casa 2</span></button>
+          </div>
+        </div>
+
+        <h3>2. Compare a primeira nota</h3>
+        <p>Toque só a primeira nota e repita cantando. Depois, ouça o começo da gravação. É a mesma nota? Só vale a pena conferir o resto quando o começo está certo.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">Primeira nota</span></button>
+        </div>
+
+        <h3>3. Siga a melodia</h3>
+        <p>Murmure a melodia e acompanhe a tablatura com o dedo. Quando o dedo vai para uma corda mais aguda ou uma casa mais alta, a melodia costuma subir. Cuidado na troca de corda: a casa 5 da corda Lá soa exatamente como a corda Ré solta.</p>
+
+        <h3>4. Bata o ritmo</h3>
+        <p>Muitas tablaturas da internet não mostram o ritmo. Bata junto com a gravação e fale os números. Assim você percebe quais notas são curtas.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>Mesmos números, outro ritmo</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Nosso riff</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">Outro ritmo</span></button>
+          </div>
+        </div>
+
+        <h3>5. Confira os pontos suspeitos um por um</h3>
+        <p>Se algo soar torto, toque só essa nota e a anterior. Depois experimente uma casa acima e uma casa abaixo. Muitas vezes é só uma casa ou a corda vizinha.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>A solução</h4>
+          <p>A terceira nota estava errada: a tablatura mostra a casa 2 na corda Lá, mas toca-se a casa 3.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">Como está escrito</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">Como é tocado</span></button>
+          </div>
+        </div>
+
+        <h3>Sua digitação também pode ser outra</h3>
+        <p>Muitas vezes, dá para tocar a mesma nota em vários lugares. Se alguém em um vídeo usa um lugar diferente do da tablatura, os dois podem estar certos. O que conta é o que você ouve.</p>
+
+        <div class="article-highlight-box">
+          <h4>A tablatura é mais antiga do que parece</h4>
+          <p>Alaudistas já escreviam tablaturas há mais de 500 anos. Em 1507, saíram em Veneza os primeiros livros impressos para alaúde, de Francesco Spinacino. Na Itália, a corda mais aguda costumava ficar <strong>embaixo</strong>. Na França, usavam-se <strong>letras</strong> em vez de números: a para a corda solta, b para a casa 1. Em 1536, o espanhol Luis de Milán escreveu números e pôs a corda mais aguda em cima, como hoje.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tablatura →</button>
         </div>
       </div>
     `

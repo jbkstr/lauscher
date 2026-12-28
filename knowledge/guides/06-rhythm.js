@@ -19,7 +19,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "كيف يعمل • الإيقاع",
     sv: "Guide • Rytm",
     el: "Οδηγός • Ρυθμός",
-    fi: "Näin se toimii: Rytmi"
+    fi: "Näin se toimii: Rytmi",
+    pt: "Como funciona • Ritmo"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -37,7 +38,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "كيف يعمل تدريب الإيقاع",
     sv: "Så fungerar rytmträningen",
     el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό",
-    fi: "Näin rytmiharjoitus toimii"
+    fi: "Näin rytmiharjoitus toimii",
+    pt: "Como funciona o treino de ritmo"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -55,7 +57,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
     sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
     el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
-    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa."
+    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
+    pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora."
   }),
   sections: html({
     de: `
@@ -328,6 +331,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Harjoitteluvinkkejä ja kategoriakoe</h4>
         <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios em resumo</h3>
+      <ul class="article-steps-list">
+        <li><strong>Fórmula de compasso &amp; métrica:</strong> ouça dois compassos de percussão (com acento no tempo <code>1</code>) e distinga <code>4/4</code> &amp; <code>3/4</code> (nível 1), <code>2/4</code> &amp; <code>6/8</code> (nível 2) e os compassos irregulares <code>5/4</code> &amp; <code>7/8</code> (nível 3). Use <strong>Pulso em semínimas</strong> quando quiser, como referência neutra.</li>
+        <li><strong>Ditado rítmico:</strong> depois de um compasso de contagem, a clave toca um ritmo. Até o nível 4, você resolve um padrão tempo por tempo: de semínimas, colcheias &amp; pausas, passando por contratempos &amp; tercinas, até semicolcheias e síncopes. A partir do nível 5, você ouve vários compassos e escolhe a notação certa de cada um. <strong>Metrônomo (1–4)</strong>, <strong>Tempo de novo</strong> ou <strong>Compasso de novo</strong> e <strong>Avançar automaticamente</strong> ajudam.</li>
+        <li><strong>Pulso e eco:</strong> bata junto com o pulso até preencher todos os quadros. Mais adiante, você também identifica o compasso ou repete dois compassos em eco.</li>
+        <li><strong>Bater o ritmo:</strong> o Lauscher conta e toca o padrão, e você o repete batendo na <strong>área</strong> (ou na <code>barra de espaço</code>). <strong>Clique: ligado/desligado</strong> e <strong>Ouvir o padrão</strong> ajudam; no nível 4 (<em>às cegas</em>), o clique some durante a sua vez.</li>
+        <li><strong>Ritmo: bater pela partitura:</strong> aqui não há exemplo sonoro. Leia o ritmo direto da pauta e bata com o metrônomo depois de 1 compasso de contagem (nível 4: <em>sem metrônomo</em>).</li>
+        <li><strong>Linha do tempo:</strong> depois de bater, você vê em cada batida se ela foi <code>exata</code>, <code>próxima</code>, <code>perdida</code> ou <code>a mais</code>.</li>
+        <li><strong>Groove, acentos &amp; microtempo:</strong> o nível 1 reconhece <em>estilos de groove</em> (marcha, backbeat, síncope, swing, 3 contra 2), o nível 2 localiza o <em>acento do cowbell no contratempo</em> (<code>1</code>–<code>4e</code>), o nível 3 treina <em>microtempo (±55 ms)</em> e o nível 4 <em>microtempo profissional (±28 ms)</em> (adiantado, no tempo ou atrasado / laid back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Dicas de prática &amp; prova de categoria</h4>
+        <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
       </div>
     `
   })
