@@ -754,13 +754,13 @@ class AppState {
       // Das Tempo steht groß direkt darunter in der Kopfkarte – im Header nur die Zählzeiten
       el.textContent = tf("{n} Zählzeiten", "{n} beats", { n: beatLen });
     } else if (this.currentView === "tuner") {
-      mainTitle.textContent = tr("Tuner", "Tuner");
+      mainTitle.textContent = tr("Stimmgerät", "Tuner");
       const tp = typeof getTunerPrefs === "function" ? getTunerPrefs() : null;
       const tInst = tp ? TUNER_INSTRUMENTS[tp.instrument] : null;
       const tTun = tInst?.tunings ? tInst.tunings[tp.tuning] : null;
       el.textContent = tInst
         ? `${tr(tInst.de, tInst.en)}${tTun ? ` • ${tr(tTun.de, tTun.en)}` : ""}`
-        : tr("Stimmgerät & Tonhöhen-Anzeige", "Chromatic tuner & pitch meter");
+        : tr("Chromatische Tonhöhen-Anzeige", "Chromatic tuner & pitch meter");
     } else if (this.currentView === "freeplay") {
       mainTitle.textContent = tr("Freies Spiel", "Free Play");
       el.textContent = tr("Freies Ausprobieren mit Klaviatur & Klängen", "Explore notes & sounds freely");

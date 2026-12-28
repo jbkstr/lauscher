@@ -1033,6 +1033,19 @@ module.exports = (t) => {
     sb.setModalVisibility(null);
     assert.strictEqual(rows.midi.focusCalls, 0);
     assert.strictEqual(sb.isSettingsSubViewOpen(), false);
+
+    // „Keyboard verbinden …“ in den Übungen: gleich die MIDI-Unter-Ansicht, „Zurück“ zeigt die Zeile in der Übersicht
+    let shown = 0;
+    rows.midi.scrollIntoView = () => { shown++; };
+    sb.openSettingsModal("midi");
+    assert.strictEqual(sb.getOpenModalName(), "settings");
+    assert.strictEqual(sb.isSettingsSubViewOpen(), true, "openSettingsModal(\"midi\") bleibt in der Übersicht");
+    assert.ok(dom.el("settingsMainPane").classList.contains("hidden"));
+    sb.closeSettingsSubView();
+    assert.deepStrictEqual([rows.midi.focusCalls, shown], [1, 1]);
+    sb.setModalVisibility(null);
+    sb.openSettingsModal();
+    assert.strictEqual(sb.isSettingsSubViewOpen(), false, "Einstellungen öffnen sich nicht in der Übersicht");
   });
 
   t.test("Semantik: Schieberegler haben einen Namen, Lautstärken werden in Prozent angesagt", { tier: "fast" }, (ctx) => {

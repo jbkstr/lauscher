@@ -14172,7 +14172,7 @@ registerColocatedPhrases({
     ko: "연습과 조율, 악기, 이론 도우미",
     hu: "Gyakorlás és hangolás, hangszerek, elméleti segédek"
   },
-  "Tuner": {
+  "Stimmgerät": {
     fr: "Accordeur",
     es: "Afinador",
     it: "Accordatore",
@@ -14193,7 +14193,7 @@ registerColocatedPhrases({
     ko: "튜너",
     hu: "Hangoló"
   },
-  "Stimmgerät & Tonhöhen-Anzeige": {
+  "Chromatische Tonhöhen-Anzeige": {
     fr: "Accordeur chromatique & diapason",
     es: "Afinador cromático y diapasón",
     it: "Accordatore cromatico e indicatore di intonazione",
@@ -14267,7 +14267,7 @@ registerColocatedPhrases({
     tr: "Mikrofon erişimi hazır (HTTPS / localhost aktif).",
     ar: "الوصول إلى الميكروفون جاهز (HTTPS / localhost نشط)."
   },
-  "Hinweis: Für den Tuner ist später HTTPS oder http://localhost erforderlich – auf file:// oder unverschlüsseltem LAN-HTTP blockieren Browser das Mikrofon.": {
+  "Hinweis: Für das Stimmgerät ist später HTTPS oder http://localhost erforderlich – auf file:// oder unverschlüsseltem LAN-HTTP blockieren Browser das Mikrofon.": {
     fr: "Remarque : l’accordeur nécessitera HTTPS ou http://localhost — les navigateurs bloquent le microphone sur file:// ou HTTP local non chiffré.",
     es: "Nota: el afinador necesitará HTTPS o http://localhost; los navegadores bloquean el micrófono en file:// o en HTTP local sin cifrar.",
     it: "Nota: per l’accordatore è necessario HTTPS o http://localhost — su file:// o HTTP locale non cifrato i browser bloccano il microfono.",

@@ -15,9 +15,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Screenshot library 3.2 adds the band mixing overview, four solved studio exercises and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
 - Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
 - Every exercise now has one name everywhere. The practice overview, mixes, homework, exams and saved exercises use the same name as the exercise page, for example “Frequency Recognition” instead of “Isolated Frequencies”. Saved exercises with an old default name are renamed automatically, names you chose yourself stay.
+- German: the Tuner is now called “Stimmgerät” everywhere in the app, in the theory article on temperament and in the privacy policy.
 
 **Fixed**
 - The day overview in your practice calendar now shows the proper name for every exercise. 23 of them, such as “Two listening questions”, appeared under an internal key like “aural-features”. Cadence endings count toward Cadences instead of Intervals, also for days already saved, and minor cadences are listed separately from now on. In Explorer Mode, areas that are hidden can no longer be opened from there. The recap after a practice mix no longer shows internal IDs of jazz motifs. Combined exams no longer repeat their name in the day overview, the exam history and the result.
+- “Connect keyboard …” in exercises and the keyboard button in Free Play now open “Keyboard & digital piano” directly, where you can turn on MIDI, instead of the settings overview.
 - EQ, volume balance, reverb and compression now show their own task, mix style and level instead of a harmonic interval question. In portrait mode on phones, the depth label sits below the instrument name so both remain readable. Holding Enter after a correct answer no longer starts the comparison playback.
 
 ## 0.66.0-beta (Build 85) – 2026-12-28

@@ -11,10 +11,10 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 28.12.2026 | Claude 2 | Übungsnamen: Übe-Überblick, Mixe, Hausaufgaben und Prüfungen nennen jede Übung wie ihre Übungsseite, in allen 21 Sprachen. Quelle sind `label` in `js/catalogs.js` und `mixModes` in `i18n/tables.js`, ein Test vergleicht alles. A11y-Prüfung: Fehlalarm beim Kontrast im Konto behoben. | [174](https://github.com/jbkstr/lauscher/pull/174) |
+| 28.12.2026 | Claude 2 | Das Werkzeug „Tuner“ heißt auf Deutsch jetzt überall „Stimmgerät“ (App, Wissen, Rechtstexte, Glossar mit `avoid`). Andere Sprachen unverändert. | [173](https://github.com/jbkstr/lauscher/pull/173) |
+| 28.12.2026 | Claude 2 | „Keyboard verbinden …“ in Übungen und der Keyboard-Knopf im Freien Spiel öffnen gleich „Keyboard & E-Piano“ (`openSettingsModal("midi")`). | [172](https://github.com/jbkstr/lauscher/pull/172) |
 | 28.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“: neuer Schalter, anfangs aus. Nach einem Fehler klingt erst die eigene Wahl, dann der gesuchte Klang (`autoPlayWrongAnswerCompare` in `js/playback.js`). In allen 21 Sprachen. | [171](https://github.com/jbkstr/lauscher/pull/171) |
 | 28.12.2026 | Claude 2 | Erklärung zur Barrierefreiheit (`ACCESSIBILITY.md`, EN + DE): Ziel, Prüfstand, bekannte Einschränkungen, Meldewege. Bei neuen oder behobenen Barrieren mitpflegen. | [170](https://github.com/jbkstr/lauscher/pull/170) |
-| 28.12.2026 | Gemini | Wissensartikel „Die Kodály-Methode“ (`34-kodaly-method.js`) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA. In allen 21 Sprachen übersetzt und im Browser gemessen. | [169](https://github.com/jbkstr/lauscher/pull/169) |
-| 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
 
 ## Gerade in Arbeit
 
@@ -24,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen, davor Sync
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Kurztest unter einer Lernpfad-Etappe mit VoiceOver und TalkBack durchgehen, vom Textlink bis zur Ergebnisseite.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.

@@ -121,7 +121,7 @@ const ACHIEVEMENTS_I18N = {
       nl: "Gereedschapskist", da: "Værktøjskasse", no: "Verktøykasse", pl: "Zestaw narzędzi", cs: "Bedna s nářadím", uk: "Набір інструментів", ur: "ٹول باکس ماہر", tr: "Araç Kutusu Ustası", ar: "ماهر الأدوات", sv: "Verktygslådan", el: "Εργαλειοθήκη", fi: "Työkalupakki", pt: "Caixa de ferramentas", ja: "道具の達人", ko: "도구 상자", hu: "Szerszámosláda"
     },
     desc: {
-      de: "3 verschiedene Musik-Werkzeuge geöffnet (z. B. Metronom, Tuner, Griffbrett).",
+      de: "3 verschiedene Musik-Werkzeuge geöffnet (z. B. Metronom, Stimmgerät, Griffbrett).",
       en: "Opened 3 different music tools (e.g. Metronome, Tuner, Fretboard).",
       fr: "Tu as ouvert 3 outils musicaux différents (ex. Métronome, Accordeur, Manche).",
       es: "Has abierto 3 herramientas musicales distintas (ej. Metrónomo, Afinador, Mástil).",

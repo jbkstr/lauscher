@@ -5597,7 +5597,7 @@ registerColocatedPhrases({
     ko: "모든 음",
     hu: "Minden hang"
   },
-  "Tuner stoppen": {
+  "Stimmgerät stoppen": {
     fr: "Arrêter l’accordeur",
     es: "Detener el afinador",
     it: "Ferma accordatore",
@@ -5618,7 +5618,7 @@ registerColocatedPhrases({
     ko: "튜너 멈추기",
     hu: "Hangoló leállítása"
   },
-  "Tuner starten": {
+  "Stimmgerät starten": {
     fr: "Démarrer l’accordeur",
     es: "Iniciar el afinador",
     it: "Avvia accordatore",
@@ -5765,7 +5765,7 @@ registerColocatedPhrases({
     ko: "마이크를 켜지 못했어요.",
     hu: "A mikrofont nem sikerült elindítani."
   },
-  "Tuner pausiert.": {
+  "Stimmgerät pausiert.": {
     fr: "Accordeur en pause.",
     es: "Afinador en pausa.",
     it: "Accordatore in pausa.",
@@ -5933,7 +5933,7 @@ registerColocatedPhrases({
     ko: "블루투스 마이크를 쓰고 있어요. 더 정확하게 맞추려면 기기의 내장 마이크가 좋아요.",
     hu: "Bluetooth-mikrofon aktív – a pontosabb hangoláshoz inkább a beépített mikrofont használd."
   },
-  "Tippe auf „Tuner starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.": {
+  "Tippe auf „Stimmgerät starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.": {
     fr: "Touche « Démarrer l’accordeur » – la première fois, ton appareil demande l’accès au micro.",
     es: "Toca «Iniciar el afinador»: la primera vez, tu dispositivo pedirá acceso al micrófono.",
     it: "Tocca «Avvia accordatore» – la prima volta il dispositivo chiederà l’accesso al microfono.",

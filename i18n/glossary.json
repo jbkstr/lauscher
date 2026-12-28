@@ -403,7 +403,7 @@
     },
     "ui.tools": {
       "category": "ui",
-      "note": "Werkzeug-Ansicht (Metronom, Tuner, Bordun, Griffbrett, Klaviatur …)",
+      "note": "Werkzeug-Ansicht (Metronom, Stimmgerät, Bordun, Griffbrett, Klaviatur …)",
       "translations": {
         "de": "Werkzeuge",
         "en": "Tools",
@@ -1182,9 +1182,9 @@
     },
     "ui.tuner": {
       "category": "ui",
-      "note": "Mikrofon-Stimmgerät unter Werkzeuge",
+      "note": "Werkzeug mit Mikrofon. Auf Deutsch „Stimmgerät“, nicht „Tuner“",
       "translations": {
-        "de": "Tuner",
+        "de": "Stimmgerät",
         "en": "Tuner",
         "fr": "Accordeur",
         "es": "Afinador",
@@ -1208,6 +1208,12 @@
       },
       "variants": {
         "nl": ["stemapparaat"]
+      },
+      "avoid": {
+        "de": ["Tuner"]
+      },
+      "allow": {
+        "de": ["data-open-tuner", "\"target\":\"tuner\""]
       }
     },
     "ui.free_play": {
