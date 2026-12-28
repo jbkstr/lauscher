@@ -1084,5 +1084,106 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Generischer Lazy-Modul-Loader: Deduplizierung, Fehler-Retry, Abhängigkeiten & Idempotenz", { tier: "fast" }, async () => {
+    const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    assert.ok(
+      indexHtml.includes('data-lazy-module="tutorial-recipes" data-lazy-src="js/tutorial-recipes.js"'),
+      "js/tutorial-recipes.js muss als data-lazy-module-Platzhalter in index.html stehen"
+    );
+
+    const origQuery = sb.document.querySelector;
+    const origCreate = sb.document.createElement;
+    const origAppend = sb.document.head.appendChild;
+    const created = [];
+    let depLoaded = false;
+    let mainLoaded = false;
+    let initCalls = 0;
+
+    try {
+      vm.runInContext(`
+        LAZY_MODULE_SPECS["__test_dep"] = { check: () => globalThis.__testDepLoaded === true, label: "Test-Dep" };
+        LAZY_MODULE_SPECS["__test_main"] = {
+          deps: ["__test_dep"],
+          check: () => globalThis.__testMainLoaded === true,
+          init: () => { globalThis.__testInitCalls = (globalThis.__testInitCalls || 0) + 1; },
+          label: "Test-Main"
+        };
+        _lazyModuleLoads.delete("__test_dep");
+        _lazyModuleLoads.delete("__test_main");
+        _lazyModuleInited.delete("__test_dep");
+        _lazyModuleInited.delete("__test_main");
+      `, sb);
+      sb.__testDepLoaded = false;
+      sb.__testMainLoaded = false;
+      sb.__testInitCalls = 0;
+
+      sb.document.querySelector = (sel) => {
+        if (sel === 'script[data-lazy-module="__test_dep"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "js/__test_dep.js" : null) };
+        }
+        if (sel === 'script[data-lazy-module="__test_main"][data-lazy-src]') {
+          return { getAttribute: (k) => (k === "data-lazy-src" ? "js/__test_main.js" : null) };
+        }
+        return null;
+      };
+      sb.document.createElement = () => {
+        const el = { src: "", async: false, onload: null, onerror: null, removed: false, remove() { this.removed = true; } };
+        created.push(el);
+        return el;
+      };
+      sb.document.head.appendChild = (el) => el;
+
+      // 1. In-Flight-Deduplizierung & Fehler-Retry
+      const pFail1 = sb.ensureLazyModuleLoaded("__test_main");
+      const pFail2 = sb.ensureLazyModuleLoaded("__test_main");
+      assert.strictEqual(pFail1, pFail2, "Parallele Aufrufe teilen sich dasselbe In-Flight-Promise");
+      await Promise.resolve();
+      assert.strictEqual(created.length, 1, "Abhängigkeit wird zuerst einzeln geladen");
+      assert.strictEqual(created[0].src, "js/__test_dep.js");
+      created[0].onerror();
+      assert.strictEqual(await pFail1, false, "Fehlgeschlagene Abhängigkeit bricht Ladevorgang mit false ab");
+      assert.strictEqual(created[0].removed, true, "Fehlgeschlagenes <script> wird entfernt");
+
+      // 2. Zweiter Versuch nach Fehler lädt sequenziell erst dep, dann main, und ruft init() genau einmal auf
+      const pOk = sb.ensureLazyModuleLoaded("__test_main");
+      await Promise.resolve();
+      assert.strictEqual(created.length, 2, "Nach Fehler ist ein erneuter Versuch möglich");
+      assert.strictEqual(created[1].src, "js/__test_dep.js");
+      sb.__testDepLoaded = true;
+      depLoaded = true;
+      created[1].onload();
+      await new Promise((r) => setTimeout(r, 0));
+      assert.strictEqual(created.length, 3, "Nach erfolgreicher Abhängigkeit wird das Zielmodul geladen");
+      assert.strictEqual(created[2].src, "js/__test_main.js");
+      sb.__testMainLoaded = true;
+      mainLoaded = true;
+      created[2].onload();
+      assert.strictEqual(await pOk, true, "Erfolgreiche Abhängigkeitskette liefert true");
+      initCalls = sb.__testInitCalls;
+      assert.strictEqual(initCalls, 1, "init() wird beim ersten Laden genau einmal aufgerufen");
+
+      // 3. Bereits geladenes Modul (wie im Mobile-Bundle) liefert sofort true ohne neues <script> und ohne Doppel-Init
+      assert.strictEqual(await sb.ensureLazyModuleLoaded("__test_main"), true);
+      assert.strictEqual(created.length, 3, "Kein weiteres <script> bei bereits geladenem Modul");
+      assert.strictEqual(sb.__testInitCalls, 1, "init() ist idempotent");
+      assert.ok(depLoaded && mainLoaded);
+    } finally {
+      sb.document.querySelector = origQuery;
+      sb.document.createElement = origCreate;
+      sb.document.head.appendChild = origAppend;
+      vm.runInContext(`
+        delete LAZY_MODULE_SPECS["__test_dep"];
+        delete LAZY_MODULE_SPECS["__test_main"];
+        delete globalThis.__testDepLoaded;
+        delete globalThis.__testMainLoaded;
+        delete globalThis.__testInitCalls;
+        _lazyModuleLoads.delete("__test_dep");
+        _lazyModuleLoads.delete("__test_main");
+        _lazyModuleInited.delete("__test_dep");
+        _lazyModuleInited.delete("__test_main");
+      `, sb);
+    }
+  });
+
   // =====================================================
 };

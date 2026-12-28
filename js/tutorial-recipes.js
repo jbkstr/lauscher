@@ -3256,10 +3256,3 @@ TUTORIAL_RECIPES["notation-chord-build"] = {
   },
   scaffold: { anchorText: chordEntryHint, tipText: notationBuildPrompt, ahaText: () => tr("Richtig!", "Correct!") }
 };
-
-function getTutorialRecipe(groupId) {
-  if (groupId && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)) {
-    return TUTORIAL_RECIPES[groupId];
-  }
-  return findRegisteredTutorialRecipe(groupId);
-}

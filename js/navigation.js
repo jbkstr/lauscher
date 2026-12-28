@@ -138,49 +138,127 @@ function closeAboutSubPane() {
   return false;
 }
 
-let _legalLazyLoad = null;
+// ---------- Generisches Lazy-Loading für nachladbare App-Module ----------
+// Platzhalter in index.html: <script type="text/plain" data-lazy-module="KEY" data-lazy-src="PFAD"></script>
+// Im Mobile-Bundle (lauscher-mobile.html) sind alle Skripte inline eingebettet – check() liefert dann sofort true.
+
+const LAZY_MODULE_SPECS = {
+  legal: {
+    check: () => typeof getLegalDocument === "function",
+    label: "Rechtstexte"
+  },
+  "tutorial-recipes": {
+    check: () => typeof TUTORIAL_RECIPES !== "undefined",
+    label: "Tutorial-Rezepte"
+  }
+};
+
+const _lazyModuleLoads = new Map();
+const _lazyModuleInited = new Set();
+
+function isLazyModuleLoaded(key) {
+  const spec = LAZY_MODULE_SPECS[key];
+  return spec ? Boolean(spec.check()) : false;
+}
+
+function runLazyModuleInitOnce(key) {
+  if (_lazyModuleInited.has(key)) return;
+  const spec = LAZY_MODULE_SPECS[key];
+  _lazyModuleInited.add(key);
+  if (spec && typeof spec.init === "function") {
+    try {
+      spec.init();
+    } catch (err) {
+      console.warn(`Lazy-Modul-Init (${spec.label || key}):`, err);
+    }
+  }
+}
+
+function ensureLazyModuleLoaded(key) {
+  const spec = LAZY_MODULE_SPECS[key];
+  if (!spec) return Promise.resolve(false);
+  if (spec.check()) {
+    runLazyModuleInitOnce(key);
+    return Promise.resolve(true);
+  }
+  const existing = _lazyModuleLoads.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    if (Array.isArray(spec.deps) && spec.deps.length) {
+      const depsOk = await ensureLazyModulesLoaded(spec.deps);
+      if (!depsOk) return false;
+      if (spec.check()) {
+        runLazyModuleInitOnce(key);
+        return true;
+      }
+    }
+
+    const placeholder = typeof document !== "undefined"
+      ? document.querySelector(`script[data-lazy-module="${key}"][data-lazy-src]`)
+      : null;
+    const src = placeholder?.getAttribute("data-lazy-src");
+    if (!src) return false;
+
+    const loaded = await new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = () => {
+        const ok = Boolean(spec.check());
+        if (!ok) script.remove?.();
+        resolve(ok);
+      };
+      script.onerror = () => {
+        script.remove?.();
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+
+    if (loaded) {
+      runLazyModuleInitOnce(key);
+    }
+    return loaded;
+  })().finally(() => {
+    _lazyModuleLoads.delete(key);
+  });
+
+  _lazyModuleLoads.set(key, promise);
+  return promise;
+}
+
+async function ensureLazyModulesLoaded(keys) {
+  if (!Array.isArray(keys) || !keys.length) return true;
+  for (const key of keys) {
+    const ok = await ensureLazyModuleLoaded(key);
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function prefetchLazyModuleOnIdle(key) {
+  if (!LAZY_MODULE_SPECS[key] || isLazyModuleLoaded(key)) return;
+  if (typeof navigator !== "undefined" && navigator.connection?.saveData) return;
+  const run = () => { ensureLazyModuleLoaded(key).catch(() => {}); };
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(run, { timeout: 4000 });
+  } else {
+    setTimeout(run, 1500);
+  }
+}
 
 function ensureLegalScriptLoaded(onLoaded) {
   if (typeof getLegalDocument === "function") {
     if (typeof onLoaded === "function") onLoaded();
     return Promise.resolve(true);
   }
-  if (_legalLazyLoad) {
-    if (typeof onLoaded === "function") _legalLazyLoad.callbacks.push(onLoaded);
-    return _legalLazyLoad.promise;
-  }
-  const placeholder = typeof document !== "undefined"
-    ? document.querySelector('script[data-lazy-module="legal"][data-lazy-src]')
-    : null;
-  if (!placeholder) return Promise.resolve(false);
-  const src = placeholder.getAttribute("data-lazy-src");
-  if (!src) return Promise.resolve(false);
-
-  const record = { callbacks: typeof onLoaded === "function" ? [onLoaded] : [], promise: null };
-  record.promise = new Promise(resolve => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = true;
-    script.onload = () => {
-      const ok = typeof getLegalDocument === "function";
-      if (!ok) {
-        _legalLazyLoad = null;
-        script.remove?.();
-      }
-      record.callbacks.splice(0).forEach(fn => {
-        try { fn(); } catch (err) { console.warn("Rechtstext nach Nachladen:", err); }
-      });
-      resolve(ok);
-    };
-    script.onerror = () => {
-      _legalLazyLoad = null;
-      script.remove?.();
-      resolve(false);
-    };
-    document.head.appendChild(script);
+  return ensureLazyModuleLoaded("legal").then((ok) => {
+    if (ok && typeof onLoaded === "function") {
+      try { onLoaded(); } catch (err) { console.warn("Rechtstext nach Nachladen:", err); }
+    }
+    return ok;
   });
-  _legalLazyLoad = record;
-  return record.promise;
 }
 
 function openAboutLegal(kind = "privacy") {

@@ -197,7 +197,7 @@ self.addEventListener("message", (event) => {
     return;
   }
   if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
-    const urls = event.data.urls.slice(0, 8);
+    const urls = event.data.urls.slice(0, 32);
     event.waitUntil((async () => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
       for (const rel of urls) {

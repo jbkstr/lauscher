@@ -229,8 +229,12 @@ function initPwaServiceWorker() {
           const worker = readyReg?.active;
           if (!worker || typeof worker.postMessage !== "function") return;
           const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
-          const urls = ["./knowledge/dist/knowledge-de.js", "./legal.js"];
+          const urls = ["./knowledge/dist/knowledge-de.js"];
           if (lang && lang !== "de") urls.push(`./knowledge/dist/knowledge-${lang}.js`);
+          document.querySelectorAll("script[data-lazy-module][data-lazy-src]").forEach((el) => {
+            const src = el.getAttribute("data-lazy-src");
+            if (src) urls.push(src.startsWith("./") ? src : `./${src}`);
+          });
           try { worker.postMessage({ type: "WARM_RUNTIME", urls }); } catch (_) {}
         }).catch(() => {});
       }

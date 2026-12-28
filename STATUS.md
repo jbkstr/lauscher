@@ -18,9 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: generischer `ensureLazyModuleLoaded`-Loader (`js/navigation.js`) + `js/tutorial-recipes.js` (191 KB) + SW-`WARM_RUNTIME`-Ausbau. Offen: Werkzeuge/`warmup.js`, Wissen/Farbdesigner/Prüfungen, Browser-Prüfung.
 
 ## Offen am Mac
 
